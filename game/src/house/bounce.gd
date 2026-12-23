@@ -232,10 +232,11 @@ func close() -> void:
 ## How bright it is for an eye at p that looks along ahead: the whole room and what lies in front of it. 0: not known yet, -1: p is outside.
 func brightness(p: Vector3, ahead: Vector3) -> float:
 	if not _asked and _frame % 4 == 0:
-		_asked = true
-		_rd.texture_get_data_async(_tex.g, 0, func(d: PackedByteArray) -> void:
+		var e := _rd.texture_get_data_async(_tex.g, 0, func(d: PackedByteArray) -> void:
 			_seen = d
 			_asked = false)
+		_asked = e == OK
+		if e != OK: push_warning("Bounce: the card did not take the question, error %d" % e)
 	if _seen.is_empty(): return 0.0
 	var room := -1
 	for i in ROOMS:
