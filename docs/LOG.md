@@ -1,5 +1,17 @@
 # Diary (newest first)
 
+## 2026-12-23, T05b kitchen
+- Built: cabinets with 21 doors and drawers (`Leaf`), two lids, sink, stove, refrigerator, dishwasher, bar, table, shelf, cat corner, printed things, 4 lamps, 11 stations, 66 loose things. Tools for the other rooms: `kitchen_parts.gd`.
+- Night: the hood lamp burns at 0.045 and the hall lamp at 0.08, so the moon and the polished stone carry the picture.
+- Decision: boards behind a shut door have no collision until it opens (`KitchenParts.inside`). Otherwise the cat jumps through the door onto the shelf.
+- Decision: every piece throws its shadow with one simple mesh (`KitchenParts.build`, `build_boxy`). Draws fell from about 550 to 266 by day.
+- Proof: `t_kitchen` 27 ok (doors, 25 places with the cat, sheets at four hours). 0.84 to 1.51 ms and 228 to 290 draws at 2560 x 1440. First start 1.1 s, later 0.5 s.
+- Lesson: `pow()` of a value just below zero is no number. Mirrors copied one such pixel of the clear glass in every frame, until black spots covered the tiles. Clamp first.
+- Lesson: the usual shadow atlas has places of different sizes. Lamps without a big place were drawn again in every frame, 1400 useless draws in the evening. All places have one size now.
+- Changed outside my files: lamp hours of kitchen and hall in `light.gd`, one line in `quality.gd`, the clamp in `glass.gdshader`, and `bounce.gdshaderinc`: edges in the mirror picture get four rays (about 0.1 ms).
+- Not done: kettle, toaster, coffee machine and the can of the trash do not move. Loose things are only stand-ins until T07. The glass of water is nearly invisible at night.
+- Reviews: one answer from Gemini, two of its five points repaired. Codex wrote the small objects and the printed things, both were changed afterwards.
+
 ## 2026-12-23, T05a living room
 - Built: `rooms/living.gd` (table `AT`: place of every piece) and `furniture/living_*.gd`: velvet sofa with clawed corners, deep wool rug, fireplace that follows the clock, bookcase, piano with 88 keys, television and records with their cables, window seat with an open drawer as a bed, cat tree, plants, pictures, clock. 72 loose things, 13 stations.
 - Free place for the fir tree: `TREE` = (-0.36, 0, 3.90), 1.3 m wide, 2.2 m high. A test keeps it free.
