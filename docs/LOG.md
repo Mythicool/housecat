@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-23, T08a the body of Robin is finished
+- Built: a soft face (bumps that fade like bells instead of lumps), messy dark brown hair (900 locks, 3000 loose hairs), brows, lashes, freckles, round glasses, a watch, teeth, tongue, nails. Outfits day, pyjama and robe with `HumanBody.wear(name)`. One plain mesh throws the shadow.
+- Decision: the strands of a lock and the nails are drawn by the shader, not by the mesh. The scalp is dark skin below the locks, there is no cap. The left sleeve of the sweater is pushed back, so the watch can be seen.
+- Decision: every surface lies in `user://cache`. It takes 3.2 s to make them once and 0.03 s to read them (the whole body 0.5 s). The very first start needs about 3.5 s more, because the driver compiles the shape.
+- Proof: `t_human` 13 ok in the studio (weights, cache, outfits, every face value changes the picture) and 2 ok in the house: 0.43 ms by day and 0.58 ms in the evening at 2560 x 1440, 10 draws. A close-up of the head cost 1.0 ms. `check.sh` clean, `t_boot` ok.
+- Lesson: a bone that is set in every picture makes the lamps near Robin draw all their shadows again: 250 to 540 draws and 1.5 ms of processor time. So the body touches a bone only when its value changes.
+- Lesson: a plain shadow mesh must lie below the deepest fold, else it throws stains on the cloth.
+- Weak: the skin is flat in soft light. Hair is almost black against a window. The robe opens over the lap when Robin sits. The hands are smooth like wax from near.
+- Not done: Gemini refused again (`Individual quota reached`), so all pictures were judged here. There is no `boot.gd`, so Robin is not in the game yet.
+
 ## 2026-12-23, T08 the human, first part: a body that stands still
 - Built: `HumanBones` (70 bones, helper bones against collapsing joints), `HumanMake` (all pieces from one distance function), `HumanBody` with skin, knitted rust sweater, corduroy trousers, wool socks with a pattern, eyes. Lids, brows, smile and lips have formulas, but nobody has tried them yet.
 - Decision: the shader works out the way of the threads from the place in the rest pose. So stitches follow arms, trunk and feet, and only real seams show.

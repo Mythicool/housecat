@@ -7,13 +7,13 @@ It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The
 
 ## Where it stands (2026-12-23)
 - Done and committed: house with seven furnished rooms, light, snow, cat body, cat motion, cat controls, all sound, 359 loose things that fall, break and spill, paw, mouth, and the key `use` (eat, drink, scratch, open, sleep, litter, knead).
-- Begun: the human (T08). Robin stands in a test room with sweater, trousers, socks, face and hands. No hair, no glasses, no motion, not in the game yet.
+- Begun: the human (T08). The body of Robin is finished (T08a): face with all expressions, hair, glasses, watch, three outfits, cache. It has no motion and is not in the game yet.
 - Missing: needs, score, wishes, menus, saving (T09), the mind of the human (T10), set pieces (T12), Windows build (T13).
 
 ## Next 3 steps
 The main session starts one session per task in this folder, one after the other, checks the result and starts the next one.
-1. T08 in three sessions, brief `docs/briefs/T08.md`, plan with all numbers `docs/briefs/T08_plan.md`. T08a: finish the body. T08b: motion (stand, walk, sit, lie, reach). T08c: finding the way, doors, holding things and the cat, public functions, round trip test.
-2. T15, speed of the house (only `src/house`), then T09, brief `docs/briefs/T09.md`. `World.sim.take(need, amount)` is already called by the things to use.
+1. T08b: motion (stand, walk, sit, lie, reach) and `src/human/boot.gd`, brief `docs/briefs/T08.md`, plan with all numbers `docs/briefs/T08_plan.md`. Then T08c: finding the way, doors, holding things and the cat, public functions, round trip test.
+2. T15, speed of the house (only `src/house`). By day `MoverLamps` keeps two far lamps for Robin that give almost no light, they cost 250 draws when Robin moves. Then T09, brief `docs/briefs/T09.md`. `World.sim.take(need, amount)` is already called by the things to use.
 3. T10: write the brief first. Then T12, T13 and T14 as on the board. Export a Windows build in T13.
 
 ## How to work here
@@ -28,7 +28,7 @@ With all things and the cat: 56 to 101 pictures per second at 2560 x 1440 while 
 ## Known errors
 - Live bench: after a change of `shaders/human/shape.gdshaderinc` the old shape stays until `src/human/human_make.gd` is refreshed too.
 - `Workspace requires trust approval before starting a session.` It stopped new sessions on 2026-12-22. On 2026-12-23 a new session started without it. If it comes back, only the user can approve the folder. Never edit the trust settings.
-- Gemini answered `Individual quota reached` on 2026-12-23. No review since then.
+- Gemini answered `Individual quota reached` on 2026-12-23, twice (T07, T08a). No review since then.
 - `board: sync failed (non-generated conflict or network). Rebase aborted; nothing lost.` The agent board keeps new posts on this PC only.
 - The dots at the edge of the sunlight on the floor come from the soft shadow of the sun. Better quality costs 2.8 ms in a window of 1280 x 720, so it stays.
 

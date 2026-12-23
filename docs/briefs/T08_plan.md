@@ -1,19 +1,25 @@
-# T08 handover (session 1, 2026-12-23). The body stands in its rest pose, nothing moves yet.
-The brief is `docs/briefs/T08.md`. This file is the plan for the rest of it. State of commit 8fe2355. Everything below marked PLAN is thought through but not written.
+# T08 handover (after T08a, 2026-12-23). The body is finished and stands in its rest pose, nothing moves yet.
+The brief is `docs/briefs/T08.md`. This file is the plan for T08b (motion) and T08c (way, doors, hands). Everything marked PLAN is thought through but not written.
 
 ## What exists
 | File | What it does |
 |---|---|
 | src/human/human_bones.gd | 70 bones: names, parents, places (mm), `joint() parent() id() build() binds() glsl()`, hand axes, finger tables |
-| src/human/human_make.gd | `specs` (box, cell, triangles of each piece), `arrays(pieces)`, `pack()`, `mesh()`. No cache yet |
-| src/human/human_face.gd | both eyeballs in one mesh |
-| src/human/human_body.gd | `HumanBody`: skin, clothes, eyes, materials, values lids brow_up brow_in smile pucker part pupil gaze breath bends |
-| shaders/human/shape.gdshaderinc | the shape: PART 0 head, 1 hands, 2 sweater, 3 trousers, 4 socks (5 to 9 are planned, see its head) and the bone weights |
-| shaders/human/face.gdshaderinc | lines of lids, lips, brows. Shared by shape, skin, eye |
-| shaders/human/moves.gdshaderinc | blink, brows, smile, lips as formulas in the rest pose |
-| shaders/human/cloth.gdshaderinc, cloth.gdshader | folds, way of the threads: knit, ribs, corduroy, Fair Isle socks |
-| shaders/human/skin.gdshader, eye.gdshader | skin with warm shadow edges, iris behind the cornea |
-| tests/t_human.gd | body test, 4 ok, sheets human_body and human_near. `clay(t, ["head"])` for the live bench |
+| src/human/human_make.gd | `parts()` gives all surfaces, from the cache or new. `SPECS` (box, cell, triangles of each piece), `OUTFITS`, `arrays()`, `shadow()` |
+| src/human/human_hair.gd | locks, loose hairs, brows, lashes. `comb()` may run in a thread, `finish(mesher)` not |
+| src/human/human_extras.gd, human_face.gd | glasses, watch, teeth, tongue; the eyeballs |
+| src/human/human_body.gd | `HumanBody`, the only thing that motion needs, see below |
+| shaders/human/ | shape (PART 0 to 7, plus 10: plain for the shadow), face lines, moves of the face, cloth, skin, eye, hair, extras, glass |
+| tests/t_human.gd | the test. For the live bench: `faces(t, robin, "file")`, `sit(robin)` (a sitting pose with all helper bones), `clay(t, ["head"])`, `square(t, size)` |
+
+## What motion uses (all on HumanBody)
+- `skel`: turn the bones with `set_bone_pose_rotation(HumanBones.id("thigh_l"), ...)`. `sit()` in `t_human.gd` shows the right signs: thigh +86 degrees around x bends the hip, shin -84 bends the knee, forearm +78 bends the elbow.
+- Set a bone only when its value has changed. A moving skeleton makes the two strongest lamps draw their shadows again (250 to 540 draws). When Robin stands or sits still, let the bones rest and use the values below, they cost nothing.
+- `lids` (left, right: -0.4 wide open, 0 normal, 0.5 sleepy, 1 shut), `brow_up` (left, right: -1 .. 1), `brow_in` 0 .. 1, `smile` -1 .. 1 (rest 0.2), `pucker` 0 .. 1, `part` 0 .. 1 (upper lip goes up), `pupil` 0 .. 1 (rest 0.35), `gaze` (radians, right and up, up to about 0.5), `breath` 0 .. 1 (the chest), `bends` (elbow left, right, knee left, right in radians: folds in the cloth), `clock` (hour on the watch).
+- The mouth opens with the bone `jaw`: -8 degrees around x for a laugh or a word, -26 for a yawn. The light in the mouth follows by itself. The table `FACES` in `t_human.gd` has eight faces that were looked at.
+- `wear("day" | "pyjama" | "robe")` changes clothes and shadow at once. The watch is only worn by day. `glasses = false` takes the glasses off, for the night.
+- Hair and hems lag behind by themselves (spring in `_hang`, limit 3 cm). Lower hair at the back is bound to the neck by up to 70 percent.
+- `MoverLamps.add(body, World.SEE_HUMAN, 0.9)` once, after the body is in the tree. The shadow comes from the mesh `shade`, all others cast none.
 
 Rest pose: arms 38 degrees out, legs spread, soles flat, looks along -z. No bone is turned in it, so a global turn is the way from the rest pose (as in CatMotionRig).
 Standing on straight legs puts the hips about 6 mm higher than at rest (0.905).
@@ -25,16 +31,11 @@ Helper bones groin, knee, shoulder, elbow want HALF of the turn of their joint, 
 - The first compile of the shape takes 2.2 to 2.8 s, later 0.2 s (the driver keeps it). The body then takes 1.7 s without a cache.
 - A slice function that is negative inside (`oval`) must be closed like a box, not with length() + min().
 - An eye opening measured as an angle also cuts the nose: limit it by the distance from the ball.
-
-## Left to do on the body
-1. Face: still a bald mannequin. Softer between brows and nose, cheeks less lumpy, nose wings. Small marks on the chin where two grids meet.
-2. Hair (PLAN): a dark cap from the shape (PART 8) and ribbons on it. About 200 locks, 8 points each, in a small float texture. Each of about 12000 ribbons (6 rows, VERTEX_ID like shaders/cat/hair.gdshader) belongs to a lock and is pulled to its tip. The locks can sway. Messy, dark brown, to the neck. Brows and lashes: ribbons that call move_face(move_lids(h)).
-3. Round glasses, watch, teeth, tongue in one mesh "extras". Lenses with a thin mirror.
-4. One shadow mesh (PART 9, all pieces without folds, 2.5 mm inside), the visible meshes cast none. The shaders already use LIGHT_VERTEX.
-5. Cache like CatBodyMake: `SdfMesher.held/hold`, key = all texts. Limits: 4 s once, 0.6 s later. Maybe compile in a thread early.
-6. Outfits: pyjama (5, 6) and bathrobe (7) reuse sweater_trunk, sleeve and trousers with other numbers. Textures cotton and terry are there.
-7. MoverLamps.add(body, World.SEE_HUMAN, 0.9). Look at it in the house at 13 and 19 o'clock from 0.3 m. Measure below 1 ms.
-8. boot.gd at 600 only when Robin can stand. Without motion a figure with spread arms would appear in the game.
+- `HumanMake.SPECS` and `OUTFITS` are constants, so `t.fresh` changes them. A static variable would keep its old value.
+- The cache looks at the texts of shape, face, cloth, bones and maker. A change there makes everything again (3 s). Shaders that only draw are not part of it.
+- Cloth thinner than two cells of its grid gets holes: cuffs and hems need a finer box (`detail`).
+- Robe: the skirt goes with both thighs, half of each in the middle. When Robin sits it opens over the lap. Its hem is at 0.505 m.
+- Not tried yet: a head that looks far down or up (hair and collar), arms above the shoulder, fingers around a mug.
 
 ## Motion (PLAN)
 - `Human` (Node3D, World.human) moves in physics ticks with process_physics_priority -5, before the cat, or a carried cat lags behind. Draw with get_global_transform_interpolated(), numbers blended between ticks as in CatMotion.
@@ -54,4 +55,5 @@ Helper bones groin, knee, shoulder, elbow want HALF of the turn of their joint, 
 - Beds: the headboard is at -z, so lying at `bed` the head points to -z. `bed_edge` faces +x. The duvet is a thick solid cloth.
 
 ## Suggested split
-T08a finish the body (points 1 to 8). T08b motion with stand, walk, sit, lie, reach. T08c way, doors, holding, the cat on the arm, public functions, round trip test.
+T08a the body: done. T08b motion with stand, walk, sit, lie, reach. T08c way, doors, holding, the cat on the arm, public functions, round trip test.
+`src/human/boot.gd` (number 600) comes with T08b, as soon as Robin can stand. Let it call `HumanMake.parts()` behind the loading screen.
