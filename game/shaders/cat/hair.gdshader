@@ -24,7 +24,7 @@ void vertex() {
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
 	live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);
 	bool free_ = CUSTOM1.w > 1.5;         // tufts in the ears: they follow their own direction
-	float long_ = COLOR.r * 0.030 * (free_ ? 0.7 + 0.5 * r.x : 0.86 + 0.24 * r.x) * (1.0 - 0.5 * (CUSTOM1.y > 0.5 && CUSTOM0.y < 0.026 ? toe_gap(CUSTOM0.xyz * 1000.0) : 0.0));
+	float long_ = COLOR.r * 0.030 * pressed(CUSTOM0.xyz) * (free_ ? 0.7 + 0.5 * r.x : 0.86 + 0.24 * r.x) * (1.0 - 0.5 * (CUSTOM1.y > 0.5 && CUSTOM0.y < 0.026 ? toe_gap(CUSTOM0.xyz * 1000.0) : 0.0));
 	vec2 a = rise_of(CUSTOM0.w, CUSTOM1.x) + (r.y - 0.5) * 0.18;
 	vec3 b = normalize(cross(n, t));
 	t = normalize(t + b * (r.z - 0.5) * 0.45);

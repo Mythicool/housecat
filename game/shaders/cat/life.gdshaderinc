@@ -5,6 +5,8 @@ uniform vec2 lids = vec2(0.0);           // left, right: -0.3 wide open, 0 norma
 uniform float breath = 0.0;              // 0 empty .. 1 full
 uniform float puff = 0.0;                // 0 calm .. 1 every hair stands up
 uniform float wet = 0.0;
+uniform vec4 collar = vec4(0.0);         // xyz: axis of the collar, w: 1 = the cat wears it
+uniform vec3 collar_at = vec3(0.0);      // its middle, millimetres
 const vec3 EYE_AT = vec3(18.0, 288.0, -234.0);        // the joint "eye_r" in cat_body_bones.gd
 
 // Moves the lids in the rest pose. rest: metres. Returns the new place, "turn" is the turn about the axis of the lids.
@@ -47,6 +49,11 @@ void live(vec3 rest, float on_head, inout vec3 v, inout vec3 n, inout vec3 t) {
 	vec3 c = (rest - vec3(0.0, 0.165, -0.005)) / vec3(0.07, 0.06, 0.09);
 	v += n * breath * 0.0028 * exp(-dot(c, c));
 }
+
+float press(float s) { return mix(0.12, 1.0, s > 0.0 ? smoothstep(3.0, 24.0, s) : smoothstep(-3.0, -13.0, s)); }      // longer on the side of the head
+
+// The collar presses the fur down. Returns how much of its length is left. rest: metres.
+float pressed(vec3 rest) { return mix(1.0, press(dot(rest * 1000.0 - collar_at, collar.xyz)), collar.w); }
 
 // Angle between hair and skin at the root and at the tip, radians. flat_: 0 plush .. 1 lies close to the skin.
 vec2 rise_of(float flat_, float on_head) {

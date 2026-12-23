@@ -1,7 +1,8 @@
 // The shape of the cat as distance functions. Millimetres inside, metres outside. x to the right, y up, -z ahead, rest pose.
 // The skin is modelled without fur: the coat adds 3 mm on the face and paws and up to 9 mm on the body.
-// PART 0: the whole skin without the lower jaw. PART 1: the lower jaw. PART 2: like 0, but without the bed of the nose, for the coat.
-// map leaves the distances to trunk, front legs, hind legs and tail in more[0..3] for the bone weights.
+// PART 0: the skin. PART 1: the same for the coat, without the bed of the nose and with a wider gap between the lips.
+// map leaves the distances to trunk, front legs, hind legs and tail in more[0..3] for the bone weights, and in more[4] the distance to the
+// head with its mouth shut.
 // The joints (J_HEAD, B_HEAD ...) come from cat_body_bones.gd.
 
 // --- the trunk: slices along z. x: z, y: top, z: bottom, w: half width.  TRUNK_WIDE: height of the widest place.
@@ -66,7 +67,7 @@ float ear(vec3 e, out float bowl) {
 }
 
 // --- groups of the body. Each one is kept, because the bone weights need to know what is near.
-float g_trunk, g_head, g_front, g_hind, g_tail;
+float g_trunk, g_head, g_front, g_hind, g_tail, g_full;
 
 float eye_opening(vec3 h);
 
@@ -84,29 +85,27 @@ float head_full(vec3 q) {
 	return smin(d, ball(q - vec3(18.0, 0.0, 0.0), 12.3), 1.2);                           // lids over the eyeball
 }
 
-// Below zero where the jaw belongs: under the mouth line and in front of a slanted line from the corner of the mouth to the throat.
-float jaw_part(vec3 q) { return max(q.y - mouth_line(q), mouth_back(q)); }
-float mouth_room(vec3 q) { return ell(q - vec3(0.0, -17.5, -9.0), vec3(7.5, 5.5, 11.5)); }
+// The gap between the lips ends at the corner of the mouth. Behind the lips is a room for tongue and teeth.
+float lip_gap(vec3 q, float wide) { return max(abs(q.y - mouth_line(q)) - wide, mouth_back(q)); }
+float mouth_room(vec3 q) { return ell(q - vec3(0.0, -17.7, -8.5), vec3(9.0, 5.6, 12.0)); }
 
-float upper_head(vec3 q) {
-	float d = smax(head_full(q), -jaw_part(q), mix(0.28, 0.12, smoothstep(-8.0, -1.0, mouth_back(q))));
-	if (PART != 2) d = smax(d, -max(nose_outline(q.xy) - 0.05, q.z + 18.0), 0.35);                 // a bed for the leather of the nose
-	return max(d, -mouth_room(q));
+float skull(vec3 q) {
+	float d = head_full(q);
+	g_full = d;
+	d = smax(d, -lip_gap(q, PART == 1 ? 0.62 : 0.24), 0.12);
+	if (PART == 0) d = smax(d, -max(nose_outline(q.xy) - 0.05, q.z + 18.0), 0.35);                 // a bed for the leather of the nose
+	return smax(d, -mouth_room(q), 0.9);
 }
 
-float lower_jaw(vec3 q) {
-	float back = mouth_back(q);
-	// a little narrower than the upper lip, and at the corner of the mouth its edge hides under the cheek
-	float d = head_full(q) + 0.12 + 0.28 * smoothstep(-3.0, -9.0, back) + 0.9 * smoothstep(0.5, 5.0, back);
-	d = smax(d, q.y - mouth_line(q) - 1.8 * smoothstep(-6.5, -3.0, back), 0.25);
-	d = smax(d, back - 11.0, 2.0);
-	return max(d, -mouth_room(q));
+// How much a place of the head moves with the lower jaw: all below the gap of the mouth, and less and less towards the ear and the throat.
+float jaw_share(vec3 h) {
+	float over = h.y - mouth_line(h), back = mouth_back(h);
+	return mix(smoothstep(9.0, -9.0, over), step(over, 0.0), smoothstep(0.0, -7.0, back)) * smoothstep(29.0, 5.0, back);
 }
 
 float head(vec3 h) {
 	vec3 q = vec3(abs(h.x), h.yz);
-	if (PART == 1) return lower_jaw(q);
-	float d = upper_head(q);
+	float d = skull(q);
 	vec3 e = q - vec3(18.0, 0.0, 0.0);
 	float bowl, leaf = ear(to_ear(q), bowl);
 	d = smin(smax(d, -bowl, 1.0), leaf, 1.6);
@@ -194,11 +193,11 @@ float body(vec3 p) {
 
 float map(vec3 p) {
 	float d = body(p * 1000.0);
-	if (PART == 1) d = g_head;
 	more[0] = g_trunk;
 	more[1] = g_front;
 	more[2] = g_hind;
 	more[3] = g_tail;
+	more[4] = g_full;
 	return d * 0.001;
 }
 
@@ -267,9 +266,12 @@ void paint(inout Point o) {
 	hind *= 1.0 - tail_;
 	vec3 e = to_ear(h);
 	float bowl, leaf = ear(e, bowl);
-	float ear_ = smoothstep(3.0, 0.5, leaf) * smoothstep(1.0, 9.0, e.y);
+	float ear_ = smoothstep(3.0, 0.5, leaf) * smoothstep(-2.0, 13.0, e.y);
 	float rest = (1.0 - front) * (1.0 - hind) * (1.0 - tail_);
 	weigh_spine(p, rest * (1.0 - ear_));
+	float chew = jaw_share(h);
+	weight_of[B_JAW] = weight_of[B_HEAD] * chew;
+	weight_of[B_HEAD] *= 1.0 - chew;
 	weight_of[B_EAR_L + right] += rest * ear_;
 	weigh_front(q, right * 5, front);
 	weigh_hind(q, right * 4, hind);
@@ -335,12 +337,11 @@ void paint(inout Point o) {
 	flat_ = mix(flat_, 0.95, near_ear);
 
 	// bare skin. The exact borders are drawn by the shaders (bare_at), here only what they cannot see
-	float mouth = smoothstep(0.7, 0.2, mouth_room(h)) * head_;
+	float mouth = smoothstep(-0.8, -2.0, more[4]) * smoothstep(-10.0, -12.0, h.y) * head_;       // deeper than the lips
 	vec3 sole_at = p.z < 0.0 ? vec3(J_TOES.x, 0.0, J_TOES.z) : vec3(J_FOOT.x, 0.0, J_FOOT.z);
 	float sole = smoothstep(0.7, 0.2, pads(q - sole_at)) * smoothstep(0.35, -0.1, n.y) * step(p.y, 8.0);
 	len *= mix(0.45, 1.0, mix(shade, 1.0, smoothstep(4.0, 12.0, len)));
 	len *= 1.0 - max(mouth, sole);
-	if (PART == 1) len *= smoothstep(6.5, 1.0, mouth_back(h)) * smoothstep(0.5, -0.8, h.y - mouth_line(h));
 
 	// paler places
 	float pale = under * 0.9 + smoothstep(-0.1, -0.8, n.z) * smoothstep(-95.0, -125.0, p.z) * smoothstep(235.0, 200.0, p.y) * 0.7;
@@ -349,8 +350,4 @@ void paint(inout Point o) {
 	o.color = vec4(len / 30.0, clamp(pale, 0.0, 1.0), max(mouth, sole), 1.0 - mouth);
 	o.custom0 = vec4(o.p, flat_);
 	o.custom1 = vec4(head_, max(front, hind), tail_, shade);
-	if (PART == 1) {
-		for (int b = 0; b < BONES; b++) weight_of[b] = 0.0;
-		weight_of[B_JAW] = 1.0;
-	}
 }

@@ -5,6 +5,7 @@ uniform vec3 fur_dark : source_color = vec3(0.215, 0.226, 0.255);
 uniform vec3 fur_pale : source_color = vec3(0.535, 0.535, 0.540);
 uniform vec3 fur_under : source_color = vec3(0.455, 0.452, 0.455);
 uniform float stripes : hint_range(0.0, 1.0) = 0.50;
+uniform float white : hint_range(0.0, 1.0) = 0.0;       // 1: white bib, belly, muzzle and paws
 group_uniforms;
 
 float band(float x, float a, float b) { return smoothstep(a, b, sin(x * 6.28318)); }
@@ -34,12 +35,18 @@ float tabby(vec3 p, vec4 part) {
 // Colour of a hair. tip: 0 root .. 1 tip, id: random number of the hair.
 vec3 hair_color(vec3 p, vec4 part, float pale, float tip, float id) {
 	float dark = tabby(p, part) * stripes * (1.0 - 0.75 * pale);
-	vec3 c = mix(fur_color, fur_dark, dark);
+	vec3 c = mix(fur_color, fur_dark, dark), below = fur_under;
 	c = mix(c, fur_pale, pale * 0.80);
+	if (white > 0.0) {
+		float wob = 0.14 * (noise(p * 0.11) - 0.5), sock = p.z < 0.0 ? 46.0 : 70.0;
+		float w = white * max(smoothstep(0.36, 0.48, pale + wob), smoothstep(sock + 3.0, sock - 3.0, p.y + 50.0 * wob));
+		c = mix(c, vec3(0.84, 0.82, 0.79), w);
+		below = mix(below, vec3(0.80, 0.78, 0.75), w);
+	}
 	vec3 h = p - vec3(0.0, 288.0, -234.0);
 	float round_eye = length(vec2(abs(h.x) - 18.0, h.y));
-	c = mix(c, fur_pale, part.x * 0.45 * smoothstep(18.0, 12.0, round_eye) * step(h.z, 8.0));
-	c = mix(mix(fur_under, c, 0.35), c, smoothstep(0.10, 0.55, tip));
+	c = mix(c, fur_pale, part.x * 0.45 * smoothstep(18.0, 12.0, round_eye) * step(h.z, 8.0) * (1.0 - white));
+	c = mix(mix(below, c, 0.35), c, smoothstep(0.10, 0.55, tip));
 	c *= mix(1.0, 0.74, smoothstep(0.55, 1.0, tip) * (1.0 - 0.8 * pale));
 	float lips = part.x > 0.5 && h.z < -10.0 ? smoothstep(1.5, 0.3, abs(h.y - mouth_line(vec3(abs(h.x), h.yz)))) * smoothstep(13.0, 6.0, abs(h.x)) : 0.0;
 	return c * (1.0 - 0.55 * lips) * (0.79 + 0.35 * id + 0.35 * smoothstep(0.955, 0.985, id) * (1.0 - part.x));          // every hair its own tone, a few are silver

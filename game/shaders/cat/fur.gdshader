@@ -23,7 +23,7 @@ varying float long_;                      // length of the hair, metres
 varying vec4 lean;                        // way of the hair along the skin for the next step down (view space), w: height of that step
 
 void vertex() {
-	long_ = COLOR.r * 0.030;
+	long_ = COLOR.r * 0.030 * pressed(CUSTOM0.xyz);
 	mask = COLOR;
 	part = CUSTOM1;
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
