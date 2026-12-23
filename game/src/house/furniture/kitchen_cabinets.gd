@@ -1,0 +1,362 @@
+class_name KitchenCabinets
+extends RefCounted
+## The two runs of cabinets along the north and the west wall: hollow boxes with shelves, stone, tiles, sink and tap, wall cupboards, cooker hood. The machines stand in the gaps (KitchenMachines).
+## x values of the north run are those of the house. All fronts are Leafs, so everything opens.
+
+const P := preload("res://src/house/furniture/kitchen_parts.gd")
+const BACK := 0.012
+const TOP := P.TOP
+const FACE := P.FACE
+const KICK := P.KICK
+const UNDER := P.TOP - P.STONE       ## lower side of the stone
+const LOW := 1.42                    ## wall cupboards: lower side, upper side, depth
+const HIGH := 2.13
+const SLIM := 0.31
+const WALLS := [-5.946, -5.303, -4.687, -3.7125, -3.1075, -2.3025, -1.706]     ## middle of the boards between the units of the north run
+const SINK := -4.20                  ## middle of the sink
+
+
+# =====================================================================  lower cabinets
+static func north(root: Node3D) -> void:
+	var f := P.NORTH
+	var k := Kit.new()
+	k.frame = f
+	var gi := Mats.color("painted_wood", P.SAGE)
+	var gi_in := Mats.color("birch")
+	for x: float in WALLS:
+		P.board(k, Vector3(x - 0.009, KICK, BACK), Vector3(x + 0.009, UNDER, FACE - 0.001), P.m(k, &"birch"), 0.0)
+		P.board(k, Vector3(x - 0.009, KICK, FACE - 0.002), Vector3(x + 0.009, UNDER, FACE), P.paint(k), 0.0)          # the painted edge that shows in the gaps between the fronts
+		P.solid(root, f, Vector3(x - 0.009, KICK, 0.0), Vector3(x + 0.009, UNDER, FACE), &"wood", gi_in)
+	for i in WALLS.size() - 1:
+		if i == 1: continue                                                       # the dishwasher
+		var a: float = WALLS[i] + 0.009
+		var b: float = WALLS[i + 1] - 0.009
+		P.board(k, Vector3(a, KICK, BACK), Vector3(b, KICK + 0.018, FACE - 0.001), P.m(k, &"birch"), 0.0)
+		P.board(k, Vector3(a, KICK + 0.018, BACK - 0.008), Vector3(b, UNDER, BACK), P.m(k, &"birch"), 0.0)
+		P.solid(root, f, Vector3(a, 0.0, 0.0), Vector3(b, KICK + 0.018, FACE), &"wood", gi_in)
+		P.solid(root, f, Vector3(a, KICK, 0.0), Vector3(b, UNDER, BACK), &"wood", gi_in)
+		if i in [0, 4, 5]:
+			var y := 0.40 if i < 5 else 0.475
+			P.board(k, Vector3(a, y, BACK), Vector3(b, y + 0.018, FACE - (0.07 if i < 5 else 0.004)), P.m(k, &"birch" if i < 5 else &"oak"), 0.0012)
+			P.solid(root, f, Vector3(a, y, 0.0), Vector3(b, y + 0.018, FACE - 0.03), &"wood", gi_in)
+	P.board(k, Vector3(-5.99, UNDER - 0.012, FACE - 0.05), Vector3(SINK - 0.41, UNDER, FACE), P.paint(k), 0.0)
+	P.board(k, Vector3(SINK + 0.41, UNDER - 0.012, FACE - 0.05), Vector3(-1.665, UNDER, FACE), P.paint(k), 0.0)
+	P.board(k, Vector3(-5.99, 0.0, FACE - 0.062), Vector3(-1.665, KICK, FACE - 0.050), P.paint(k), 0.001)
+	# fillers at both ends and beside the sink
+	for x: Array in [[-5.996, -5.949, KICK + 0.004], [-1.703, -1.664, KICK + 0.004], [-4.685, SINK - 0.401, 0.655], [SINK + 0.401, -3.715, 0.655]]:
+		P.board(k, Vector3(x[0], x[2], FACE - 0.002), Vector3(x[1], UNDER - 0.003, FACE + P.THICK), P.paint(k), 0.0018)
+	# the open unit at the end has a frame
+	for x: float in [-2.2935, -1.7150]: P.board(k, Vector3(x - 0.0150, KICK + 0.004, FACE - 0.001), Vector3(x + 0.0150, UNDER - 0.003, FACE + P.THICK - 0.002), P.paint(k), 0.0018)
+	P.board(k, Vector3(-2.279, UNDER - 0.050, FACE - 0.001), Vector3(-1.730, UNDER - 0.003, FACE + P.THICK - 0.003), P.paint(k), 0.0018)
+	P.shade(root, f, Vector3(-3.70, KICK, 0.05), Vector3(-3.11, UNDER, 0.50), gi_in)                               # full of drawers
+	_stone(k, root)
+	_sink(k, root)
+	_tiles(k)
+	_inside(k)
+	k.build(root, "NorthRun")
+	# fronts
+	var g := 0.0015
+	var row := [0.105, 0.732, 0.735, 0.885]                                                                        # doors and the row of drawers above them
+	P.drawer(root, "DrawerLeft", f, _r(WALLS[0] + g, row[2], WALLS[1] - g, row[3]), FACE, P.SAGE, _cutlery)
+	P.door(root, "DoorLeft", f, _r(WALLS[0] + g, row[0], WALLS[1] - g, row[1]), FACE, true, P.SAGE)
+	P.door(root, "SinkLeft", f, _r(WALLS[2] + g, row[0], SINK - g, 0.652), FACE, true, P.SAGE)
+	P.door(root, "SinkRight", f, _r(SINK + g, row[0], WALLS[3] - g, 0.652), FACE, false, P.SAGE)
+	for i in 3:
+		var y: Array = [[0.105, 0.422], [0.425, 0.732], [0.735, 0.885]][i]
+		P.drawer(root, "Drawer%d" % i, f, _r(WALLS[3] + g, y[0], WALLS[4] - g, y[1]), FACE, P.SAGE, [_towels, _boxes, _cutlery][i], i == 2)
+	var mid: float = (WALLS[4] + WALLS[5]) * 0.5
+	P.drawer(root, "DrawerMid", f, _r(WALLS[4] + g, row[2], mid - g, row[3]), FACE, P.SAGE, _tools)
+	P.drawer(root, "DrawerRight", f, _r(mid + g, row[2], WALLS[5] - g, row[3]), FACE, P.SAGE, _tools)
+	P.door(root, "DoorMid", f, _r(WALLS[4] + g, row[0], mid - g, row[1]), FACE, true, P.SAGE).place(0.035)       # never shut properly
+	P.door(root, "DoorRight", f, _r(mid + g, row[0], WALLS[5] - g, row[1]), FACE, false, P.SAGE)
+
+
+static func _r(x0: float, y0: float, x1: float, y1: float) -> Rect2: return Rect2(x0, y0, x1 - x0, y1 - y0)
+
+
+## Points are (x, distance from the wall).
+static func _plate(k: Kit, points: Array) -> void:
+	var o := []
+	for p: Vector2 in points: o.append(Vector2(p.x, -p.y))
+	k.shift = false                                   # the veins run on over the joints
+	k.extrude(o, P.STONE, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(0, TOP - P.STONE * 0.5, 0)), P.stone(k), 0.0035)
+	k.shift = true
+
+
+static func _stone(k: Kit, root: Node3D) -> void:
+	var a := SINK - 0.392
+	var b := SINK + 0.392
+	var west := -6.6 + P.DEEP
+	var corner := []
+	for i in 5: corner.append(Vector2(west + 0.02, P.DEEP + 0.02) + Vector2.from_angle(PI * (1.5 - i * 0.125)) * 0.02)        # the inner corner is round
+	_plate(k, [Vector2(-6.6, 0), Vector2(a, 0), Vector2(a, P.DEEP)] + corner + [Vector2(west, 0.690), Vector2(-6.6, 0.690)])
+	_plate(k, [Vector2(a, 0), Vector2(b, 0), Vector2(b, 0.088), Vector2(a, 0.088)])
+	_plate(k, [Vector2(b, 0), Vector2(-1.663, 0), Vector2(-1.663, P.DEEP), Vector2(b, P.DEEP)])
+	_plate(k, [Vector2(-6.6, 1.300), Vector2(west, 1.300), Vector2(west, 1.490), Vector2(-6.6, 1.490)])
+	var gi := Mats.color("stone_counter")
+	for r: Array in [[-6.6, 0.0, a, P.DEEP], [-6.6, P.DEEP, west, 0.690], [a, 0.0, b, 0.088], [b, 0.0, -1.663, P.DEEP], [-6.6, 1.300, west, 1.490]]:
+		P.solid(root, P.NORTH, Vector3(r[0], UNDER, r[1]), Vector3(r[2], TOP, r[3]), &"stone", gi)
+
+
+## A sink of white fireclay with its front in the row of the cabinets, and a tap with two valves.
+static func _sink(k: Kit, root: Node3D) -> void:
+	var at := Vector3(SINK, 0.655, 0.354)
+	P.loft(k, Vector2(0.798, 0.532), 0.016, [[-0.012, 0.0], [0.0, 0.004], [0.0, 0.252], [-0.027, 0.254], [-0.030, 0.235], [-0.038, 0.050], [-0.062, 0.026], [-0.16, 0.022], [-0.235, 0.020]], at, P.m(k, &"porcelain"), 0.007, 5, true, Vector2(-0.03, 0.05))
+	k.lathe([[0.0, 0.0], [0.043, 0.0], [0.043, 0.0025], [0.036, 0.003], [0.030, -0.003], [0.0, -0.004]], at + Vector3(0, 0.0205, 0), P.m(k, &"chrome"), 0.0008, 24)
+	for i in 6:
+		var w := TAU * i / 6.0
+		k.cylinder(0.0045, 0.0006, at + Vector3(cos(w) * 0.017, 0.0168, sin(w) * 0.017), P.dark(k), 0.0)
+	var f := P.NORTH
+	var gi := Mats.color("porcelain")
+	P.solid(root, f, at + Vector3(-0.399, 0.0, -0.266), at + Vector3(0.399, 0.022, 0.266), &"ceramic", gi)
+	P.solid(root, f, at + Vector3(-0.399, 0.0, 0.236), at + Vector3(0.399, 0.253, 0.266), &"ceramic", gi)
+	P.solid(root, f, at + Vector3(-0.399, 0.0, -0.266), at + Vector3(0.399, 0.253, -0.236), &"ceramic")
+	for s: float in [-1.0, 1.0]: P.solid(root, f, at + Vector3(minf(s * 0.369, s * 0.399), 0.0, -0.266), at + Vector3(maxf(s * 0.369, s * 0.399), 0.253, 0.266), &"ceramic")
+	# tap
+	var z := 0.058
+	for s: float in [-1.0, 1.0]:
+		var c := Vector3(SINK + s * 0.095, TOP, z)
+		k.lathe([[0.0, 0.0], [0.024, 0.0], [0.024, 0.005], [0.016, 0.010], [0.0125, 0.014], [0.0125, 0.052], [0.0165, 0.058], [0.0165, 0.078], [0.011, 0.084], [0.009, 0.098], [0.0, 0.098]], c, P.brass(k), 0.0015, 20)
+		for w: float in [0.35, 0.35 + PI * 0.5]:
+			var d := Vector3(cos(w), 0, sin(w)) * 0.031
+			k.rod(c + Vector3(0, 0.103, 0) - d, c + Vector3(0, 0.103, 0) + d, [0.0052, 0.0052], P.brass(k), 2)
+		k.sphere(Vector3(0.0095, 0.006, 0.0095), c + Vector3(0, 0.109, 0), P.m(k, &"porcelain"), 12)
+	k.rod(Vector3(SINK - 0.095, TOP + 0.067, z), Vector3(SINK + 0.095, TOP + 0.067, z), 0.0105, P.brass(k), 0)
+	k.lathe([[0.0, 0.050], [0.0175, 0.050], [0.0175, 0.090], [0.013, 0.096], [0.0, 0.096]], Vector3(SINK, TOP, z), P.brass(k), 0.002, 20)
+	var y := TOP + 0.09
+	k.tube([Vector3(SINK, y, z), Vector3(SINK, y + 0.12, z), Vector3(SINK, y + 0.205, z + 0.012), Vector3(SINK, y + 0.253, z + 0.065), Vector3(SINK, y + 0.258, z + 0.120), Vector3(SINK, y + 0.225, z + 0.172),
+		Vector3(SINK, y + 0.165, z + 0.190), Vector3(SINK, y + 0.125, z + 0.192)], [0.0118, 0.0112, 0.0112, 0.0110, 0.0108, 0.0106, 0.0106, 0.0112], P.HERE, P.brass(k), true, 1, 14)
+	k.cylinder(0.0085, 0.001, Vector3(SINK, y + 0.1235, z + 0.192), P.dark(k), 0.0)
+	P.solid(root, f, Vector3(SINK - 0.012, TOP, z - 0.012), Vector3(SINK + 0.012, TOP + 0.33, z + 0.012), &"metal")
+	# drain pipe with its bend, seen when the doors stand open
+	k.tube([at + Vector3(0, 0.0, 0), at + Vector3(0, -0.10, 0), at + Vector3(0, -0.18, 0.0), at + Vector3(0.03, -0.215, 0), at + Vector3(0.07, -0.19, 0), at + Vector3(0.075, -0.14, 0), at + Vector3(0.075, -0.13, -0.10), at + Vector3(0.075, -0.13, -0.33)],
+		0.021, P.HERE, P.m(k, &"plastic", Color(0.86, 0.86, 0.84)), true, 0, 12)
+
+
+## White tiles between the stone and the cupboards. The pattern runs on around the corner.
+static func _tiles(k: Kit) -> void:
+	var z := 0.009
+	var north := func(x0: float, y0: float, x1: float, y1: float) -> void:
+		k.quad(Vector3(x0, y1, z), Vector3(x1, y1, z), Vector3(x1, y0, z), Vector3(x0, y0, z), P.m(k, &"subway_tile"), Vector2(x0 + 6.6, 1.0 + TOP - y1))
+	north.call(-6.6, TOP, -5.31, LOW + 0.005)
+	north.call(-5.31, TOP, -3.09, 1.034)
+	north.call(-3.09, TOP, -1.662, LOW + 0.005)
+	for x: float in [-5.31, -3.09]: P.board(k, Vector3(x - 0.004, 1.034, 0), Vector3(x + 0.004, LOW, z + 0.0015), P.white(k), 0.001)
+	var home := k.frame
+	k.frame = P.WEST
+	k.quad(Vector3(-0.035, LOW + 0.005, z), Vector3(1.455, LOW + 0.005, z), Vector3(1.455, TOP, z), Vector3(-0.035, TOP, z), P.m(k, &"subway_tile"), Vector2(-1.49, 1.0 + TOP - LOW - 0.005))
+	k.quad(Vector3(0.11, 1.64, z), Vector3(0.81, 1.64, z), Vector3(0.81, LOW + 0.005, z), Vector3(0.11, LOW + 0.005, z), P.m(k, &"subway_tile"), Vector2(-1.345, 1.0 + TOP - 1.64))
+	P.board(k, Vector3(-0.039, TOP, 0), Vector3(-0.030, LOW + 0.012, z + 0.002), P.white(k), 0.001)
+	P.board(k, Vector3(-0.035, LOW + 0.004, 0), Vector3(0.113, LOW + 0.012, z + 0.002), P.white(k), 0.001)
+	k.frame = home
+
+
+## The narrow unit beside the stove, its side towards the table, and the filler in the corner.
+static func west(root: Node3D) -> void:
+	var f := P.WEST
+	var k := Kit.new()
+	k.frame = f
+	var gi := Mats.color("painted_wood", P.SAGE)
+	P.board(k, Vector3(0.0, 0.0, 0.004), Vector3(0.018, UNDER, FACE), P.paint(k), 0.0)
+	P.board(k, Vector3(0.139, KICK, 0.004), Vector3(0.157, UNDER, FACE), P.paint(k), 0.0)
+	P.board(k, Vector3(0.018, KICK, 0.004), Vector3(0.139, KICK + 0.018, FACE), P.paint(k), 0.0)
+	P.board(k, Vector3(0.0, 0.0, FACE - 0.062), Vector3(0.157, KICK, FACE - 0.050), P.paint(k), 0.001)
+	P.board(k, Vector3(0.766, KICK + 0.004, FACE - 0.03), Vector3(0.849, UNDER - 0.003, FACE + P.THICK), P.paint(k), 0.0018)
+	P.board(k, Vector3(0.766, 0.0, FACE - 0.062), Vector3(0.91, KICK, FACE - 0.050), P.paint(k), 0.001)
+	k.frame = f * Kit.put(0, 0, 0, -90)
+	P.front(k, 0.006, KICK - 0.096, FACE + P.THICK - 0.006, UNDER - 0.007, 0.0, P.paint(k))
+	k.build(root, "WestRun")
+	P.solid(root, f, Vector3(-0.02, 0.0, 0.0), Vector3(0.018, UNDER, FACE + 0.01), &"wood", gi)
+	P.solid(root, f, Vector3(0.139, 0.0, 0.0), Vector3(0.157, UNDER, FACE), &"wood")
+	P.solid(root, f, Vector3(0.018, 0.0, 0.0), Vector3(0.139, KICK + 0.018, FACE), &"wood", gi)
+	P.solid(root, f, Vector3(0.766, 0.0, 0.0), Vector3(1.455, UNDER, FACE + P.THICK), &"wood", gi)
+	# a rack that pulls out, with bottles and trays
+	var l := P.drawer(root, "TrayRack", f, _r(0.0015, 0.105, 0.1555, 0.885), FACE, P.SAGE, func(d: Kit, _b: AABB) -> void:
+		for z: float in [-0.10, -0.19]: d.lathe([[0.0, 0.0], [0.031, 0.0], [0.033, 0.01], [0.033, 0.17], [0.012, 0.215], [0.012, 0.25], [0.0, 0.25]], Vector3(0, 0.034, z), P.m(d, &"gloss", Color(0.24, 0.30, 0.13)), 0.004, 18)
+		for i in 3: d.box(Vector3(0.004, 0.30, 0.16 + 0.02 * i), Vector3(-0.025 + 0.022 * i, 0.185, -0.35), P.m(d, &"brushed_metal"), 0.001), false)
+	l.sound = &"drawer"
+
+
+# =====================================================================  wall cupboards
+static func wall_units(root: Node3D) -> void:
+	var k := Kit.new()
+	var gi := Mats.color("painted_wood", P.WHITE)
+	k.frame = P.NORTH
+	_box(k, root, P.NORTH, -6.6, -5.345, [-5.808], P.WHITE, gi)
+	_box(k, root, P.NORTH, -3.055, -1.664, [-2.6035, -2.153], P.WHITE, gi, 2)
+	k.frame = P.WEST
+	_box(k, root, P.WEST, 0.800, 1.455, [], P.WHITE, gi)
+	# crown along the upper edge. Behind it is a low rim, so a cat on top is half hidden
+	k.frame = P.HERE
+	var profile := [[0.0, 0.0], [0.004, 0.0], [0.010, 0.012], [0.026, 0.030], [0.034, 0.036], [0.034, 0.050], [0.016, 0.050], [0.012, 0.006], [0.0, 0.006]]
+	var z := -5.0 + SLIM + P.THICK - 0.004
+	var x := -6.6 + SLIM + P.THICK - 0.004
+	var y := HIGH - 0.008
+	k.trim(profile, [Vector3(x, y, -4.345), Vector3(x, y, z), Vector3(-5.343, y, z), Vector3(-5.343, y, -4.998)], Vector3.UP, P.white(k))
+	k.trim(profile, [Vector3(-3.057, y, -4.998), Vector3(-3.057, y, z), Vector3(-1.664, y, z)], Vector3.UP, P.white(k))
+	_crockery(k)
+	k.build(root, "WallUnits")
+	var g := 0.0015
+	var lo := LOW - 0.002
+	var hi := HIGH - 0.004
+	P.door(root, "CupboardCorner", P.NORTH, _r(-6.262, lo, -5.808 - g, hi), SLIM, true, P.WHITE)
+	P.door(root, "CupboardGlass", P.NORTH, _r(-5.808 + g, lo, -5.347, hi), SLIM, false, P.WHITE, _glass_front.bind(_r(-5.808 + g, lo, -5.347, hi)))
+	P.door(root, "CupboardWest", P.WEST, _r(0.802, lo, 1.120, hi), SLIM, true, P.WHITE)
+	P.door(root, "CupboardMugs", P.NORTH, _r(-3.053, lo, -2.6035 - g, hi), SLIM, true, P.WHITE)
+	var treats := P.door(root, "CupboardTreats", P.NORTH, _r(-2.6035 + g, lo, -2.153 - g, hi), SLIM, false, P.WHITE)
+	treats.set_meta("treats", true)
+	treats.add_to_group("treat_cupboard")
+	treats.latch = 0.9
+
+
+## A hollow box with two shelves inside, open at the front. walls: x of the boards between the doors. open: the last field (counted from here) has oak shelves and no door.
+static func _box(k: Kit, root: Node3D, f: Transform3D, a: float, b: float, walls: Array, color: Color, gi: Color, open := -1) -> void:
+	var list := [a + 0.009] + walls + [b - 0.009]
+	for x: float in list:
+		P.board(k, Vector3(x - 0.009, LOW, 0.002), Vector3(x + 0.009, HIGH, SLIM), P.m(k, &"painted_wood", color), 0.001)
+		P.solid(root, f, Vector3(x - 0.009, LOW, 0.0), Vector3(x + 0.009, HIGH, SLIM), &"wood", gi)
+	for i in list.size() - 1:
+		var x0: float = list[i] + 0.009
+		var x1: float = list[i + 1] - 0.009
+		for y: float in [LOW, LOW + 0.232, LOW + 0.464]:
+			var deep := SLIM - (0.0 if y == LOW else 0.025)
+			var oak := i == open and y > LOW
+			P.board(k, Vector3(x0, y, 0.004), Vector3(x1, y + (0.024 if oak else 0.018), deep), P.oak(k) if oak else P.m(k, &"painted_wood", color), 0.0015)
+			P.solid(root, f, Vector3(x0, y, 0.0), Vector3(x1, y + (0.024 if oak else 0.018), deep), &"wood", gi)
+	P.board(k, Vector3(a, LOW, 0.0), Vector3(b, HIGH, 0.004), P.m(k, &"painted_wood", color), 0.0)
+	P.board(k, Vector3(a, HIGH - 0.018, 0.004), Vector3(b, HIGH, SLIM), P.m(k, &"painted_wood", color), 0.001)
+	P.solid(root, f, Vector3(a, HIGH - 0.018, 0.0), Vector3(b, HIGH, SLIM + P.THICK), &"wood", gi)
+
+
+## A door with six small panes.
+static func _glass_front(k: Kit, r: Rect2) -> void:
+	var z := SLIM
+	var w := P.RAIL
+	k.trim([[0.0, 0.0], [0.0, P.THICK], [-w, P.THICK], [-w, 0.0]], [Vector3(r.position.x, r.position.y, z), Vector3(r.end.x, r.position.y, z), Vector3(r.end.x, r.end.y, z), Vector3(r.position.x, r.end.y, z)], Vector3.BACK, P.white(k), true, 0.0018)
+	var c := Vector3(r.get_center().x, r.get_center().y, z + 0.010)
+	var iw := r.size.x - w * 2.0
+	var ih := r.size.y - w * 2.0
+	k.box(Vector3(0.018, ih + 0.004, 0.016), c, P.white(k), 0.003)
+	for s: float in [-1.0, 1.0]: k.box(Vector3(iw + 0.004, 0.018, 0.0156), c + Vector3(0, s * ih / 6.0, 0), P.white(k), 0.003)
+	k.quad(c + Vector3(-iw * 0.5, ih * 0.5, 0), c + Vector3(iw * 0.5, ih * 0.5, 0), c + Vector3(iw * 0.5, -ih * 0.5, 0), c + Vector3(-iw * 0.5, -ih * 0.5, 0), P.m(k, &"glass"))
+	P.knob(k, Vector3(r.position.x + w * 0.5, r.position.y + 0.075, z + P.THICK))
+
+
+# =====================================================================  cooker hood
+## A wooden hood with curved shoulders. The lamp in it burns at night (KitchenLife).
+static func hood(root: Node3D) -> void:
+	var f := P.WEST
+	var k := Kit.new()
+	k.frame = f
+	var cx := 0.46
+	var y0 := 1.745
+	var y1 := 2.30
+	var wide := func(v: float) -> float: return lerpf(0.29, 0.61, pow(v, 2.3))
+	var deep := func(v: float) -> float: return lerpf(0.235, 0.455, pow(v, 2.3))
+	k.sheet(2, 12, func(u: float, v: float) -> Vector3: return Vector3(cx + (u - 0.5) * wide.call(v), lerpf(y1, y0, v), deep.call(v)), P.HERE, P.white(k), Vector2(0.6, 0.6))
+	k.sheet(2, 12, func(u: float, v: float) -> Vector3: return Vector3(cx - 0.5 * wide.call(v), lerpf(y1, y0, v), u * deep.call(v)), P.HERE, P.white(k), Vector2(0.45, 0.6))
+	k.sheet(2, 12, func(u: float, v: float) -> Vector3: return Vector3(cx + 0.5 * wide.call(v), lerpf(y1, y0, v), (1.0 - u) * deep.call(v)), P.HERE, P.white(k), Vector2(0.45, 0.6))
+	P.board(k, Vector3(cx - 0.145, y1 - 0.004, 0.0), Vector3(cx + 0.145, 2.6, 0.235), P.white(k), 0.003)
+	# band of oak around the lower edge
+	k.trim([[0.0, 0.0], [0.012, 0.0], [0.012, 0.118], [0.022, 0.128], [0.022, 0.148], [0.0, 0.148]], [Vector3(cx - 0.305, 1.60, 0.0), Vector3(cx - 0.305, 1.60, 0.455), Vector3(cx + 0.305, 1.60, 0.455), Vector3(cx + 0.305, 1.60, 0.0)], Vector3.UP, P.oak(k), false, 0.003)
+	# steel inside, with a filter of wire and two lamps
+	P.board(k, Vector3(cx - 0.303, 1.615, 0.002), Vector3(cx + 0.303, 1.625, 0.453), P.m(k, &"brushed_metal"), 0.0)
+	k.box(Vector3(0.40, 0.006, 0.25), Vector3(cx, 1.612, 0.20), P.m(k, &"brushed_metal"), 0.002)
+	for i in 11: k.box(Vector3(0.38, 0.003, 0.010), Vector3(cx, 1.608, 0.095 + i * 0.021), P.dark(k), 0.0)
+	for i in 3: k.cylinder(0.008, 0.007, Transform3D(P.OUT.basis, Vector3(cx + 0.10 + i * 0.03, 1.655, 0.467)), P.brass(k), 0.001)
+	k.build(root, "Hood")
+	var gi := Mats.color("painted_wood", P.WHITE)
+	P.solid(root, f, Vector3(cx - 0.317, 1.60, 0.0), Vector3(cx + 0.317, 1.75, 0.467), &"wood", gi)
+	P.solid(root, f, Vector3(cx - 0.21, 1.75, 0.0), Vector3(cx + 0.21, 1.98, 0.32), &"wood", gi)
+	P.solid(root, f, Vector3(cx - 0.15, 1.98, 0.0), Vector3(cx + 0.15, 2.6, 0.24), &"wood", gi)
+
+
+# =====================================================================  what lies in the cupboards
+static func _inside(k: Kit) -> void:
+	var floor_y := KICK + 0.018
+	# left: pots
+	for p: Array in [[-5.76, floor_y, 0.30, 0.115, 0.16], [-5.48, floor_y, 0.27, 0.095, 0.12], [-5.72, 0.418, 0.27, 0.10, 0.075]]:
+		k.lathe([[0.0, 0.0], [p[3], 0.0], [p[3], p[4]], [p[3] + 0.004, p[4] + 0.003], [p[3] - 0.002, p[4]], [p[3] - 0.002, 0.004], [0.0, 0.004]], Vector3(p[0], p[1], p[2]), P.m(k, &"brushed_metal"), 0.004, 28)
+		for s: float in [-1.0, 1.0]: k.tube([Vector3(p[0] - 0.03, p[1] + p[4] * 0.8, p[2] + s * p[3]), Vector3(p[0], p[1] + p[4] * 0.8, p[2] + s * (p[3] + 0.035)), Vector3(p[0] + 0.03, p[1] + p[4] * 0.8, p[2] + s * p[3])], 0.004, P.HERE, P.m(k, &"brushed_metal"), true, 0, 6)
+	# below the sink: bottles and a bucket
+	var i := 0
+	for c: Color in [Color(0.90, 0.75, 0.10), Color(0.20, 0.45, 0.75), Color(0.88, 0.88, 0.86), Color(0.75, 0.20, 0.18)]:
+		k.lathe([[0.0, 0.0], [0.036, 0.0], [0.038, 0.01], [0.036, 0.15], [0.014, 0.20], [0.014, 0.225], [0.018, 0.226], [0.018, 0.25], [0.0, 0.25]], Vector3(-4.56 + i * 0.095, floor_y, 0.14 + 0.03 * (i % 2)), P.m(k, &"plastic", c), 0.004, 16)
+		i += 1
+	k.lathe([[0.0, 0.0], [0.095, 0.0], [0.125, 0.22], [0.130, 0.222], [0.121, 0.218], [0.092, 0.004], [0.0, 0.004]], Vector3(-3.90, floor_y, 0.28), P.m(k, &"plastic", Color(0.30, 0.42, 0.44)), 0.002, 28)
+	# middle: plates and bowls
+	for y in 7: k.lathe([[0.0, 0.0], [0.055, 0.0], [0.115, 0.014], [0.115, 0.017], [0.055, 0.004], [0.0, 0.004]], Vector3(-2.90, 0.418 + y * 0.0075, 0.25), P.m(k, &"porcelain"), 0.0012, 32)
+	for y in 4: k.lathe([[0.0, 0.0], [0.035, 0.0], [0.072, 0.045], [0.075, 0.062], [0.071, 0.062], [0.066, 0.045], [0.0, 0.006]], Vector3(-2.52, 0.418 + y * 0.018, 0.24), P.m(k, &"glazed_ceramic", Color(0.55, 0.66, 0.70)), 0.0015, 28)
+	k.lathe([[0.0, 0.0], [0.07, 0.0], [0.135, 0.12], [0.139, 0.121], [0.137, 0.115], [0.068, 0.006], [0.0, 0.006]], Vector3(-2.55, floor_y, 0.28), P.m(k, &"glazed_ceramic", Color(0.93, 0.86, 0.70)), 0.002, 36)
+	# the open unit: a crate with potatoes, enamel pots above
+	for s: float in [-1.0, 1.0]:
+		for y in 3: P.board(k, Vector3(-2.21, floor_y + 0.012 + y * 0.062, 0.29 + s * 0.17 - 0.004), Vector3(-1.80, floor_y + 0.060 + y * 0.062, 0.29 + s * 0.17 + 0.004), P.m(k, &"birch"), 0.001)
+		P.board(k, Vector3(-2.005 + s * 0.200 - 0.006, floor_y, 0.12), Vector3(-2.005 + s * 0.200 + 0.006, floor_y + 0.20, 0.46), P.m(k, &"birch"), 0.001)
+	var r := RandomNumberGenerator.new()
+	r.seed = 8
+	for n in 26:
+		var layer := n / 13
+		var q := Vector3(-2.15 + (n % 13 % 5) * 0.072 + r.randf_range(-0.012, 0.012), floor_y + 0.055 + layer * 0.055 + r.randf_range(-0.01, 0.01), 0.17 + (n % 13 / 5) * 0.095 + r.randf_range(-0.012, 0.012))
+		var skin := Color(0.62, 0.47, 0.30).lerp(Color(0.74, 0.60, 0.40), r.randf())
+		k.sphere(Vector3(r.randf_range(0.030, 0.042), r.randf_range(0.025, 0.032), r.randf_range(0.026, 0.034)), Transform3D(Basis.from_euler(Vector3(r.randf(), r.randf() * 6.0, r.randf())), q), P.m(k, &"leather", skin), 12)
+
+
+static func _crockery(k: Kit) -> void:
+	k.frame = P.NORTH
+	for y in 6: k.lathe([[0.0, 0.0], [0.055, 0.0], [0.108, 0.013], [0.108, 0.016], [0.055, 0.004], [0.0, 0.004]], Vector3(-5.69, LOW + 0.018 + y * 0.0075, 0.15), P.m(k, &"porcelain"), 0.0012, 32)
+	for y in 4: k.lathe([[0.0, 0.0], [0.030, 0.0], [0.062, 0.035], [0.066, 0.055], [0.062, 0.055], [0.057, 0.035], [0.0, 0.006]], Vector3(-5.46, LOW + 0.018 + y * 0.016, 0.15), P.m(k, &"porcelain"), 0.0015, 28)
+	for i in 4: k.lathe([[0.0, 0.0], [0.028, 0.0], [0.034, 0.11], [0.0325, 0.11], [0.027, 0.006], [0.0, 0.006]], Vector3(-5.72 + (i % 2) * 0.085, LOW + 0.250, 0.10 + 0.10 * (i / 2)), P.m(k, &"glass"), 0.0008, 24)
+	for i in 3: k.lathe([[0.0, 0.0], [0.032, 0.0], [0.034, 0.003], [0.006, 0.008], [0.004, 0.075], [0.022, 0.092], [0.036, 0.125], [0.031, 0.180], [0.0298, 0.180], [0.0345, 0.125], [0.020, 0.094], [0.0, 0.088]], Vector3(-5.52 + (i % 2) * 0.09, LOW + 0.250, 0.09 + 0.09 * (i / 2.0)), P.m(k, &"glass"), 0.0008, 24)
+	k.lathe([[0.0, 0.0], [0.05, 0.0], [0.085, 0.06], [0.080, 0.13], [0.050, 0.165], [0.055, 0.185], [0.051, 0.185], [0.046, 0.165], [0.074, 0.13], [0.0, 0.01]], Vector3(-5.66, LOW + 0.482, 0.15), P.m(k, &"glazed_ceramic", Color(0.46, 0.60, 0.66)), 0.002, 32)
+	k.lathe([[0.0, 0.0], [0.06, 0.0], [0.11, 0.05], [0.112, 0.09], [0.107, 0.09], [0.10, 0.05], [0.0, 0.008]], Vector3(-5.47, LOW + 0.482, 0.15), P.m(k, &"porcelain"), 0.002, 32)
+	# mugs behind the next door
+	var i := 0
+	for c: Color in [Color(0.80, 0.42, 0.30), Color(0.93, 0.90, 0.82), Color(0.36, 0.48, 0.52), Color(0.86, 0.70, 0.36), Color(0.93, 0.90, 0.82)]:
+		_mug(k, Vector3(-2.97 + (i % 4) * 0.095, LOW + (0.018 if i < 4 else 0.25), 0.16), c)
+		i += 1
+	P.carton(k, &"cereal", &"cereal_side", Vector3(0.19, 0.205, 0.055), Kit.put(-2.86, LOW + 0.482, 0.16, 6), Color(0.09, 0.13, 0.30))
+	# the treasure
+	P.carton(k, &"treats_box", &"cereal_side", Vector3(0.17, 0.13, 0.06), Kit.put(-2.48, LOW + 0.018, 0.17, -8), Color(0.33, 0.18, 0.42))
+	for x: float in [-2.34, -2.25]:
+		P.card(k, &"treats", Kit.put(x, LOW + 0.018 + 0.085, 0.13 + (x + 2.34) * 0.4, 0, -8), Vector2(0.115, 0.165), 0.012)
+		P.card(k, &"treats", Kit.put(x, LOW + 0.018 + 0.085, 0.128 + (x + 2.34) * 0.4, 180, 8), Vector2(0.115, 0.165), 0.012)
+	for y in 3: for x in 2: _tin(k, Vector3(-2.52 + x * 0.09, LOW + 0.25 + y * 0.040, 0.15))
+
+
+static func _tin(k: Kit, at: Vector3) -> void:
+	k.lathe([[0.0, 0.0], [0.040, 0.0], [0.041, 0.002], [0.0395, 0.004], [0.0395, 0.035], [0.041, 0.037], [0.040, 0.039], [0.037, 0.037], [0.0, 0.037]], at, P.m(k, &"chrome"), 0.0006, 24)
+	P.label(k, &"tin", 0.0398, 0.031, at + Vector3(0, 0.004, 0), -180, 180)
+
+
+static func _mug(k: Kit, at: Vector3, c: Color) -> void:
+	k.lathe([[0.0, 0.0], [0.033, 0.0], [0.039, 0.006], [0.040, 0.086], [0.0375, 0.089], [0.035, 0.086], [0.034, 0.010], [0.0, 0.008]], at, P.m(k, &"glazed_ceramic", c), 0.0015, 24)
+	k.tube([at + Vector3(0.037, 0.072, 0), at + Vector3(0.060, 0.074, 0), at + Vector3(0.068, 0.049, 0), at + Vector3(0.058, 0.026, 0), at + Vector3(0.037, 0.020, 0)], 0.0050, P.HERE, P.m(k, &"glazed_ceramic", c), true, 0, 8)
+
+
+# --- drawers ---
+static func _cutlery(k: Kit, b: AABB) -> void:
+	var n := maxi(3, int(b.size.x / 0.085))
+	for i in range(1, n): P.board(k, Vector3(b.position.x + b.size.x * i / n - 0.003, b.position.y, b.position.z), Vector3(b.position.x + b.size.x * i / n + 0.003, b.position.y + 0.045, b.end.z), P.m(k, &"birch"), 0.0)
+	for i in n:
+		for j in 4:
+			var p := Vector3(b.position.x + b.size.x * (i + 0.5) / n + (j - 1.5) * 0.008, b.position.y + 0.004 + j * 0.003, b.end.z - 0.03 - j * 0.004)
+			k.rod(p, p + Vector3(0.002 * j, 0, -0.13), [0.0045, 0.0022], P.m(k, &"chrome"), 2)
+			k.sphere(Vector3(0.011, 0.0025, 0.024), p + Vector3(0.002 * j, 0, -0.15), P.m(k, &"chrome"), 8)
+
+
+static func _tools(k: Kit, b: AABB) -> void:
+	for i in 5:
+		var p := Vector3(b.position.x + 0.05 + i * (b.size.x - 0.1) / 4.0, b.position.y + 0.012, b.end.z - 0.03)
+		k.rod(p, p + Vector3(0.01 * (i % 3 - 1), 0, -0.24), [0.008, 0.005], P.m(k, &"birch") if i % 2 == 0 else P.m(k, &"black_metal"), 2)
+		k.sphere(Vector3(0.026, 0.006, 0.034), p + Vector3(0.012 * (i % 3 - 1), 0, -0.27), P.m(k, &"birch") if i % 2 == 0 else P.m(k, &"chrome"), 12)
+
+
+static func _towels(k: Kit, b: AABB) -> void:
+	var c := [Color(0.90, 0.88, 0.82), Color(0.44, 0.52, 0.42), Color(0.75, 0.36, 0.28), Color(0.88, 0.80, 0.62), Color(0.38, 0.46, 0.55), Color(0.90, 0.88, 0.82)]
+	for i in 6: k.pillow(Vector3(b.size.x / 3.2, 0.05, 0.19), Vector3(b.position.x + b.size.x * (i % 3 + 0.5) / 3.0, b.position.y + 0.028, b.position.z + 0.11 + 0.20 * (i / 3)), P.m(k, &"cotton", c[i]), 0.0, 0.02, 0.8)
+
+
+static func _boxes(k: Kit, b: AABB) -> void:
+	for i in 4:
+		var c: Color = [Color(0.72, 0.30, 0.22), Color(0.30, 0.42, 0.36), Color(0.88, 0.78, 0.50), Color(0.86, 0.85, 0.82)][i]
+		k.box(Vector3(0.05, 0.05, 0.30), Vector3(b.position.x + 0.05 + i * 0.075, b.position.y + 0.026, b.get_center().z), P.m(k, &"paper", c), 0.001)
