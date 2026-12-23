@@ -1,0 +1,89 @@
+extends Node
+## Starts the game. It collects the boot steps of all modules, runs them in order, shows real progress, then starts play or a test.
+## Command line after "--":  --auto=t_shots runs tests/t_shots.gd   --mods=core,gen,cat loads only these modules   --hour=8   --fresh ignores saved settings
+
+const MODULES: Array[String] = ["core", "gen", "house", "props", "cat", "human", "sim", "audio", "ui"]
+const TIMES := "user://boot_times.json"
+
+var loading: Node                ## has tell(share: float, words: String) and finish()
+var timings := {}
+
+
+func _ready() -> void:
+	World.main = self
+	World.stage = $Stage
+	World.read_args()
+	if World.is_test:            # a locked or dark screen must not slow a test down
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		Engine.max_fps = int(World.arg("fps", "60"))
+	_make_loading()
+	await get_tree().process_frame
+	await _boot()
+	World.is_booted = true
+	World.booted.emit()
+	if World.is_test: _start_test(World.arg("auto"))
+
+
+func _boot() -> void:
+	var wanted := World.arg("mods")
+	var steps: Array[Dictionary] = []
+	for m in MODULES:
+		if wanted != "" and not wanted.split(",").has(m): continue
+		var p := "res://src/%s/boot.gd" % m
+		if not ResourceLoader.exists(p): continue
+		for s: Dictionary in load(p).steps(): steps.append(s)
+	steps.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.at < b.at)
+	var known := _known_times()
+	var total := 0.0
+	for s in steps: total += known.get(s.name, 0.3)
+	var done := 0.0
+	for s in steps:
+		loading.tell(done / maxf(total, 0.001), s.name)
+		await get_tree().process_frame
+		var t0 := Time.get_ticks_usec()
+		await s.run.call()
+		timings[s.name] = (Time.get_ticks_usec() - t0) / 1e6
+		done += known.get(s.name, 0.3)
+	loading.tell(1.0, "Ready")
+	await get_tree().process_frame
+	loading.finish()
+	var f := FileAccess.open(TIMES, FileAccess.WRITE)
+	if f: f.store_string(JSON.stringify(timings))
+
+
+func _known_times() -> Dictionary:
+	if not FileAccess.file_exists(TIMES): return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(TIMES))
+	return d if d is Dictionary else {}
+
+
+func _make_loading() -> void:
+	if ResourceLoader.exists("res://src/ui/loading.gd"): loading = load("res://src/ui/loading.gd").new()
+	else: loading = PlainLoading.new()
+	add_child(loading)
+
+
+func _start_test(test: String) -> void:
+	var p := "res://tests/%s.gd" % test
+	if not ResourceLoader.exists(p):
+		print("RESULT no such test: ", test)
+		get_tree().quit(2)
+		return
+	var n: Node = load(p).new()
+	n.name = "Test"
+	add_child(n)
+
+
+## Used until the ui module brings its own loading screen.
+class PlainLoading extends CanvasLayer:
+	var _l := Label.new()
+	func _ready() -> void:
+		layer = 100
+		var r := ColorRect.new()
+		r.color = Color(0.055, 0.05, 0.047)
+		r.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(r)
+		_l.set_anchors_preset(Control.PRESET_CENTER)
+		add_child(_l)
+	func tell(share: float, words: String) -> void: _l.text = "%d%%  %s" % [int(share * 100.0), words]
+	func finish() -> void: queue_free()

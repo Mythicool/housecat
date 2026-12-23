@@ -1,0 +1,8 @@
+.api/
+.godot/
+shots/
+build/
+*.tmp
+game/.godot/
+game/override.cfg
+.claude/settings.local.json
