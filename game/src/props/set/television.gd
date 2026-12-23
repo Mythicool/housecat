@@ -30,10 +30,11 @@ func _ready() -> void:
 	if World.light:
 		World.light.add_lamp(&"tv", self, Color(0.72, 0.84, 1.0), 0.35, 4.0, Vector3(0, 0, 0.35))
 		(World.light.lamps[&"tv"].light as Light3D).shadow_enabled = false
+		(World.light.lamps[&"tv"].light as Light3D).light_specular = 0.0          # else the lamp is a white spot on its own screen
 	for p in Props.all:
 		if p.kind != &"remote": continue
 		_remotes.append(p)
-		PawPlaces.add(p, p.look.box.grow(0.022), func(_i: int, _at: Vector3) -> void: _button(p))
+		PawPlaces.add(p, p.look.box.grow(0.035), func(_i: int, _at: Vector3) -> void: _button(p))
 	for x: float in [-0.42, 0.0, 0.42]:
 		PawUse.add(_screen, Vector3(x, -0.20, 0.0), 0.14, func() -> String: return "Catch the birds" if is_on else "", scare)
 	set_physics_process(false)

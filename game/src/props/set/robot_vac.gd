@@ -189,7 +189,10 @@ func start(by: StringName = &"cat") -> void:
 func go_home() -> void:
 	if state == DOCK: return
 	_going_home = true
-	_goals = _way_to(_home.origin + Vector3(-0.42, 0, 0))
+	var door := Vector3(-2.15, 0, -3.87)            # through the kitchen: that door stands open
+	_goals = _way_to(door) if Plan.room_at(global_position) != &"utility" else ([] as Array[Vector3])
+	if not _goals.is_empty(): _goals.append(Vector3(-1.10, 0, -3.80))
+	_goals.append(_home.origin + Vector3(-0.42, 0, 0))
 	_clean = 0.0
 	_fresh_goal()
 

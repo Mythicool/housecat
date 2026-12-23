@@ -48,7 +48,7 @@ vec3 place(float u, float v) {
 	a *= 1.0 - 0.72 * tight;
 	float s = pow(v, 1.25);
 	vec3 p = vec3((u - 0.5) * wide * (1.0 + 0.10 * v) + 0.010 * sin(u * folds * TAU * 2.0 + v), -v * high, r * a);
-	float gather = claw.z * exp(-du * du * 1.2) * exp(-pow((v - claw.y) * 3.0, 2.0));
+	float gather = claw.z * exp(-du * du * 1.2) * exp(-(v - claw.y) * (v - claw.y) * 9.0);
 	p.x += (claw.x - u) * wide * 0.42 * gather;
 	p.z += 0.035 * gather;
 	p.x += c.x * s;

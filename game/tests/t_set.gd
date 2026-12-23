@@ -224,8 +224,8 @@ func _curtain() -> void:
 	await ticks(90)
 	expect(not c._awake, "nobody near: it sleeps")
 	# running past
-	var side := foot + Vector3(1.0, 0, -0.35)
-	await stand(side, side + Vector3.LEFT)
+	var side := foot + Vector3(-1.5, 0, -0.30)       # on the other side stands the plant
+	await stand(side, side + Vector3.RIGHT)
 	hold("run")
 	hold("forward")
 	var most := 0.0
@@ -256,7 +256,7 @@ func _curtain() -> void:
 			up = maxf(up, cat.global_position.y)
 			if cat.global_position.y > 1.75: release("forward")
 			elif cat.global_position.y < 1.5: hold("forward")
-		if World.args.has("film") and i % 180 == 0: _shots.append(await picture(480))
+		if World.args.has("film") and i % 120 == 0: _shots.append(await picture(480))
 		if c.is_down(): break
 	release("forward")
 	expect(held > 60 and up > 1.2, "it climbs: %d ticks, %.2f m high" % [held, up])
