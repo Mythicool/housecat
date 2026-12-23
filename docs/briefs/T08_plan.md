@@ -1,5 +1,5 @@
 # T08 handover (after T08b, 2026-12-23). The body is finished and moves, Robin is in the game (`src/human/boot.gd`).
-The brief is `docs/briefs/T08.md`. This file is for T08c (way, doors, hands, the cat on the arm). Everything marked PLAN is thought through but not written.
+The brief is `docs/briefs/T08.md`. This file is for T08c (way, doors, hands, the cat on the arm). 
 
 ## What exists
 | File | What it does |
@@ -76,11 +76,32 @@ To read on `motion`: `posture` (stand sit lie), `settled()`, `hand_at(i)`, `palm
 - Measure at `--fixed-fps 240`. The test finds jumps of 4.5 mm per picture and turns that stand alone.
 - Nothing may set bones beside `HumanMotionRig`, it remembers what it has written.
 
-## Finding the way (PLAN)
-- AStarGrid2D, cells of 5 to 6 cm, from the solid boxes between 0.06 and 1.75 m height. Weight by free space (0.30 m is comfortable, 0.19 m the least), then string pulling. Doors count as open at 88 degrees, their leaf is an obstacle there.
-- Door openings are 0.85 m wide. Free gap at angle a = 2 * width * sin(a / 2). All doors swing into the rooms, so from inside one steps back.
-- The cat in the way: walk round it, step over it, or stop. Stumble now and then.
+## T08c: way, doors, hands (built, `tests/t_human_way.gd` proves it)
+| File | What it does |
+|---|---|
+| human_map.gd | the free floor as a grid (0.2 s at the start), `search().work(usec)` in pieces, `gates()`, `near()`, `room()` |
+| human_trip.gd | one way through the house: legs from door to door, pushes, pulls and shuts doors, watches the cat |
+| human_hands.gd | what is in the hands: loose things, handles of furniture, the broom, the cat on the arm. `spot()` finds the place to stand for a hand |
+
+| Order on `World.human` | What it does |
+|---|---|
+| `go_to(where, style)` | station name, Vector3 or Transform3D. Then `arrived`, or `lost` |
+| `use(station)` | goes there and stands, sits or lies down (`bed`, `sofa_nap` over their edge) |
+| `pick_up(thing, side)`, `put_down(side, place)`, `put_back(side)`, `drop(side)`, `held(side)` | Robin walks near first. Cups stay level, books hang from the hand |
+| `open(leaf, amount)`, `close(leaf)` | every `Leaf`: refrigerator, cupboards, drawers, lids |
+| `take_cat()`, `put_cat(place)`, `stroke_cat(seconds)` | on the arm Robin walks and opens doors with the right hand. `hands.cat_left` when it jumps off |
+| `sweep(place, seconds)`, `put_broom()` | fetches the broom first |
+| `sees(node)`, `say(line, mood)` | view cone and free line; lips move, voice from the mouth |
+
+Signals: `arrived`, `lost(order)` (no way, hands full, thing gone), `finished(order)`, `wait_for_cat`, `tripped(cat)`. `clumsy` 0 .. 1: how often a cat between the feet makes Robin stumble.
+
+Traps
+- `lost` also comes when the cat blocks a narrow place for 9 s. Then the mind has to do something (call it, lift it, wait).
+- A new order ends the old one at any moment, but what is in the hands stays there. `drop()` or `put_down()` empties them.
+- `_begin` with a new order lets go of handles. Marks of the hands hang on Human and are set in the physics tick, things in the hand in `_process` after the motion.
+- The cat on the arm follows `rig.chest_at`, not Human: else it is lifted over the head of a bent Robin.
+- Feet: when a foot is left farther behind than the cycle thinks, the cycle hurries (`late` in `_travel`). Without it a start in a curve slid by 6 cm.
+- Tests without pictures: `get_viewport().disable_3d = true` and `--fps=0` run fast. `RenderingServer.render_loop_enabled = false` floods the log with errors of the bounce light.
+
 - Beds: the headboard is at -z, so lying at `bed` the head points to -z. `bed_edge` faces +x. The duvet is a thick solid cloth.
 
-## Suggested split
-T08a the body and T08b the motion: done. T08c: way, doors, holding, the cat on the arm, public functions of the contract, round trip test.
