@@ -19,7 +19,7 @@ static func door(s: Score, of: String) -> void:
 	match of:
 		"shut":
 			s.take(0.75, {"room": 0.4, "drive": 0.1})
-			var p := some(s, PANEL)
+			var p := MakeMatter.thick(s, PANEL, 1.0)
 			s.hit(0.004, p, 1.0, 1.0, 900.0, 0.0016)
 			s.hit(0.026, p, 0.45, 1.05, 1200.0, 0.001)
 			s.hit(s.r(0.06, 0.09), p, 0.14, 1.1, 700.0, 0.002)
@@ -33,7 +33,7 @@ static func door(s: Score, of: String) -> void:
 			click(s, 0.017, -10.0, 2600.0)
 		"bump":                                  # the door knocks against its stopper
 			s.take(0.5, {"room": 0.35})
-			var p := some(s, PANEL, 1.15)
+			var p := MakeMatter.thick(s, PANEL, 1.15)
 			s.hit(0.003, p, 1.0, 1.0, 500.0, 0.004)
 			s.hit(s.r(0.05, 0.08), p, 0.3, 1.05, 450.0, 0.004)
 			s.ring(0.0)
@@ -53,12 +53,12 @@ static func door(s: Score, of: String) -> void:
 			s.hit(0.05, l, 1.0, 1.05, 0.0, 0.0001)
 			s.hit(s.r(0.21, 0.27), l, 0.7, 0.92, 0.0, 0.0002)
 			s.ring(0.0)
-			s.hit(0.05, some(s, PANEL, 1.8), 1.0, 1.0, 800.0, 0.001)
+			s.hit(0.05, MakeMatter.thick(s, PANEL, 1.8), 1.0, 1.0, 800.0, 0.001)
 			s.ring(-5.0)
 			s.air(0.004, 0.06, -10.0, {"kind": Score.GRAINS, "burst": 0.001, "power": 1.5, "a": [Score.BAND, 1.0]}, {"fa": 2700, "rate": 300, "gain": [0, 0.4, 0.04, 1, 0.055, 0]})
 		"knock":
 			s.take(0.95, {"room": 0.35})
-			var p := some(s, [[168, 48, 0.9], [312, 62, 1.0], [518, 80, 0.8], [845, 115, 0.55], [1390, 180, 0.3], [92, 45, 0.6]])
+			var p := MakeMatter.thick(s, [[168, 48, 0.9], [312, 62, 1.0], [518, 80, 0.8], [845, 115, 0.55], [1390, 180, 0.3], [92, 45, 0.6]], 1.0, 3)
 			var t := 0.004
 			for i in 3 + s.rng.randi_range(0, 1):
 				s.hit(t, p, s.r(0.75, 1.0), s.near(1.0, 0.02), 1900.0, 0.0011)
@@ -67,7 +67,7 @@ static func door(s: Score, of: String) -> void:
 			s.ring(0.0)
 		"front":                                 # the heavy one, with the bolt
 			s.take(1.0, {"room": 0.4, "drive": 0.15})
-			var p := some(s, PANEL, 0.8)
+			var p := MakeMatter.thick(s, PANEL, 0.8)
 			s.hit(0.004, p, 1.0, 1.0, 800.0, 0.002)
 			s.hit(0.03, p, 0.5, 1.04, 1000.0, 0.0015)
 			s.ring(0.0)
@@ -107,9 +107,10 @@ static func leaf(s: Score, of: String) -> void:
 	var at := 0.003
 	if k.has("slides"):                          # runners, then the end
 		at = 0.30 if way == "open" else 0.14
-		s.air(0.0, at + 0.02, -5.0 if way != "stop" else -14.0, {"kind": Score.GRAINS, "burst": 0.0016, "power": 1.4, "a": [Score.BAND, 1.3], "body": [[190, 80, 0.8], [390, 110, 0.7], [760, 160, 0.5]], "gust": 14.0},
-			{"fa": 1400, "rate": 900, "gust": 0.4, "gain": [0, 0, 0.04, 0.7, at, 1, at + 0.018, 0]})
-	var board := some(s, PANEL, k.board) if k.board > 0.0 else MakeMatter.tones(s, "plastic", k.plastic)
+		var move := [0, 0, at * 0.3, 0.8, at * 0.8, 1, at, 0.7, at + 0.018, 0]
+		s.air(0.0, at + 0.02, -3.0 if way != "stop" else -14.0, {"a": [Score.LOW, 1.4], "gust": 19.0, "body": [[130, 90, 0.8], [240, 110, 1.0], [430, 150, 0.8], [780, 220, 0.5], [1350, 320, 0.3]]}, {"fa": 1500, "gust": 0.45, "dry": 0.6, "body": 0.5, "gain": move})       # wood rubs on wood
+		s.air(0.0, at + 0.02, -9.0 if way != "stop" else -18.0, {"a": [Score.BAND, 1.6], "gust": 25.0}, {"fa": 3200, "gust": 0.5, "gain": move})
+	var board := MakeMatter.thick(s, PANEL, k.board) if k.board > 0.0 else MakeMatter.tones(s, "plastic", k.plastic)
 	var dull := 2200.0 if way == "shut" else 1500.0
 	s.hit(at, board, 1.0, 1.0, dull, 0.0008)
 	if way != "open":
@@ -117,6 +118,7 @@ static func leaf(s: Score, of: String) -> void:
 		s.hit(at + s.r(0.06, 0.09), board, 0.13, 1.06, dull * 0.7, 0.001)
 	if k.has("metal"): s.hit(at, MakeMatter.tones(s, "metal", k.metal), 0.5, 1.0, 2500.0, 0.0006, 4.0)
 	s.ring(-1.0 if way != "open" else -5.0)
+	if k.board > 0.0: MakeMatter.rough(s, at, PANEL.slice(1), -4.0 if way != "open" else -9.0, dull * 1.3, 0.035, k.board)
 	click(s, at, k.latch[1] + (3.0 if way == "open" else 0.0), k.latch[0], 0.004)
 	if way == "open" and not k.has("slides"):    # hinges
 		s.air(0.04, 0.32, -9.0, {"kind": Score.PULSES, "jitter": 0.22, "power": 0.6, "body": [[610, 70, 0.8], [1050, 90, 1.0], [1720, 130, 0.7], [2600, 180, 0.4]]}, {"rate": [0, 85, 0.3, 140], "dry": 0.05, "gain": [0, 0, 0.08, 1, 0.31, 0]})
@@ -204,13 +206,13 @@ static func fridge(s: Score, of: String) -> void:
 		"open":
 			s.take(0.6, {"room": 0.3})
 			s.air(0.0, 0.12, 0.0, {"a": [Score.BAND, 0.9]}, {"fa": [0, 500, 0.06, 1500, 0.11, 700], "gain": [0, 0, 0.03, 1, 0.055, 0.8, 0.07, 0.15, 0.11, 0]})
-			s.hit(0.06, some(s, PANEL, 1.3), 1.0, 1.0, 400.0, 0.004)
+			s.hit(0.06, MakeMatter.thick(s, PANEL, 1.3), 1.0, 1.0, 400.0, 0.004)
 			s.ring(-3.0)
 			for i in 7: s.hit(0.09 + s.r(0.0, 0.25), MakeMatter.tones(s, "glass", s.r(0.6, 1.2)), s.r(0.2, 1.0), 1.0, 5000.0, 0.0002, 5.0)
 			s.ring(-9.0)
 		"shut":
 			s.take(0.6, {"room": 0.3})
-			s.hit(0.003, some(s, PANEL, 1.05), 1.0, 1.0, 420.0, 0.005)
+			s.hit(0.003, MakeMatter.thick(s, PANEL, 1.05), 1.0, 1.0, 420.0, 0.005)
 			s.ring(0.0)
 			s.air(0.0, 0.12, -6.0, {"a": [Score.LOW, 1.2]}, {"fa": 900, "gain": [0, 0, 0.006, 1, 0.11, 0]})
 			for i in 9: s.hit(0.012 + pow(s.r(0.0, 1.0), 1.6) * 0.3, MakeMatter.tones(s, "glass", s.r(0.6, 1.2)), s.r(0.2, 1.0), 1.0, 5500.0, 0.0002, 5.0)
@@ -222,16 +224,22 @@ static func washer(s: Score, of: String) -> void:
 		s.take(12.0, {"loop": 0.8, "room": 0.2, "rumble": 32.0})
 		var g := [0, 0.0, 0.5, 1, 5.0, 1, 5.5, 0.05, 6.4, 0.05, 6.9, 1, 11.6, 1, 12.1, 0.05, 12.8, 0.0]
 		var hum := [0, 60.0, 0.5, 118.0, 5.0, 118.0, 5.5, 50.0, 6.4, 50.0, 6.9, 118.0, 11.6, 118.0, 12.1, 50.0]
-		s.air(0.0, 12.8, -2.0, {"kind": Score.PULSES, "jitter": 0.02, "power": 0.15, "body": [[118, 25, 1.0], [236, 35, 0.7], [354, 45, 0.45], [590, 60, 0.3], [945, 90, 0.2], [1650, 140, 0.1]]}, {"rate": hum, "gain": g, "dry": 0.02})
-		s.air(0.0, 12.8, -1.0, {"a": [Score.BAND, 1.3], "beat": 0.86, "gust": 7.0, "wobble": 0.9}, {"fa": 620, "beat": 0.75, "gust": 0.6, "gain": g})
-		s.air(0.0, 12.8, -8.0, {"a": [Score.BAND, 1.1], "beat": 0.86, "gust": 11.0, "wobble": 0.8}, {"fa": 1900, "beat": 0.85, "gust": 0.7, "gain": g})
+		s.air(0.0, 12.8, 0.0, {"kind": Score.PULSES, "jitter": 0.02, "power": 0.15, "body": [[118, 25, 1.0], [236, 35, 0.8], [354, 45, 0.6], [590, 60, 0.45], [945, 90, 0.35], [1650, 140, 0.2]]}, {"rate": hum, "gain": g, "dry": 0.02})
+		s.air(0.0, 12.8, -6.0, {"a": [Score.BAND, 1.5], "gust": 9.0, "wobble": 0.5}, {"fa": 1500, "gust": 0.35, "gain": g})
+		s.air(0.0, 12.8, -5.0, {"kind": Score.GRAINS, "burst": 0.012, "power": 2.2, "a": [Score.BAND, 1.0], "wobble": 0.7}, {"fa": 900, "rate": 11, "gain": g})                 # water splashes
+		var b := s.tones([[1.0, 0.05, 1.0]])
+		for i in 90:
+			var at := s.r(0.3, 12.0)
+			var f := s.r(260.0, 820.0)
+			if fmod(at, 6.4) < 5.0: s.hit(at, b, pow(s.r(0.2, 1.0), 2.0), f, 0.0, 0.003, f * 0.8, s.r(0.5, 2.5))
+		s.ring(-7.0)
 		var t := 0.35
-		while t < 12.0:
+		while t < 12.0:                          # clothes are lifted and fall
 			if fmod(t, 6.4) < 5.0:
 				var f := s.near(1.0, 0.12)
 				s.hit(t, MakeMatter.under(s, "fabric", f), s.r(0.5, 1.0), 1.0, 260.0, 0.012)
 				s.hit(t + s.r(0.08, 0.2), MakeMatter.under(s, "fabric", f * 1.2), s.r(0.2, 0.5), 1.0, 300.0, 0.012)
-			t += 1.16
+			t += s.near(1.16, 0.08)
 		s.ring(0.0)
 	else:
 		s.take(6.0, {"loop": 0.8, "room": 0.2, "rumble": 28.0})
@@ -256,10 +264,10 @@ static func robot(s: Score, of: String) -> void:
 				l.append([k[0] * 1.0037, 0.0, k[1] * 0.6])
 				l.append([k[0] * 0.9952, 0.0, k[1] * 0.4])
 			s.hit(0.0, s.tones(l), 1.0, 1.0, 0.0, 0.05)
-			s.ring(-7.0)
-			s.air(0.0, 6.8, 0.0, {"a": [Score.BAND, 1.3], "gust": 5.0}, {"fa": 2100, "gust": 0.22})
-			s.air(0.0, 6.8, -4.0, {"a": [Score.LOW, 1.2], "gust": 8.0}, {"fa": 420, "gust": 0.3})
-			s.air(0.0, 6.8, -8.0, {"kind": Score.PULSES, "jitter": 0.14, "power": 0.6, "burst": 0.006, "click": 0.4, "a": [Score.BAND, 1.1], "body": [[330, 80, 0.7], [790, 110, 0.7], [1600, 170, 0.5]]}, {"rate": 8.5, "fa": 2600, "body": 0.5})
+			s.ring(-1.0)
+			s.air(0.0, 6.8, 0.0, {"a": [Score.BAND, 1.6], "b": [Score.LOW, 1.2], "gust": 5.0, "body": [[584, 60, 0.6], [1168, 80, 0.5]]}, {"fa": 900, "fb": 2600, "gust": 0.18, "body": 0.3})       # air through a narrow mouth
+			s.air(0.0, 6.8, -3.0, {"kind": Score.PULSES, "jitter": 0.05, "power": 0.3, "body": [[210, 60, 0.8], [430, 80, 1.0], [860, 110, 0.7], [1720, 170, 0.4]]}, {"rate": 73, "dry": 0.05})      # the motor
+			s.air(0.0, 6.8, -9.0, {"kind": Score.PULSES, "jitter": 0.14, "power": 0.6, "burst": 0.006, "click": 0.4, "a": [Score.BAND, 1.1], "body": [[330, 80, 0.7], [790, 110, 0.7], [1600, 170, 0.5]]}, {"rate": 8.5, "fa": 2300, "body": 0.5})      # the side brush
 		"bump":
 			s.take(0.35, {"room": 0.3})
 			s.hit(0.001, MakeMatter.under(s, "plastic", 0.9), 1.0, 1.0, 1500.0, 0.0015)
@@ -277,14 +285,15 @@ static func kitchen(s: Score, of: String) -> void:
 	match of:
 		"kettle":                                # nine seconds from the first murmur to the click
 			s.take(9.4, {"room": 0.2, "fade_out": 0.4})
-			s.air(0.0, 9.3, 0.0, {"a": [Score.LOW, 1.2], "gust": 9.0}, {"fa": [0, 700, 3.5, 1900, 6.5, 1300, 8.6, 900, 9.3, 500], "gust": 0.35, "gain": [0, 0, 1.0, 0.12, 4.0, 0.55, 6.5, 0.8, 8.6, 1, 9.3, 0]})
-			s.air(0.0, 9.3, -7.0, {"a": [Score.BAND, 1.2], "gust": 14.0}, {"fa": [0, 2600, 4.5, 3400, 8.6, 1800], "gust": 0.5, "gain": [0, 0, 1.5, 0.15, 4.5, 1, 6.5, 0.7, 8.6, 0.5, 9.1, 0]})
+			s.air(0.0, 9.3, -2.0, {"a": [Score.LOW, 1.2], "gust": 4.0}, {"fa": [0, 600, 3.0, 1500, 6.0, 1100, 8.6, 800, 9.3, 500], "gust": 0.15, "gain": [0, 0, 0.8, 0.10, 3.0, 0.45, 5.5, 0.5, 8.6, 0.7, 9.3, 0]})
+			s.air(0.0, 9.0, -5.0, {"kind": Score.GRAINS, "burst": 0.0012, "click": 1.0, "power": 2.6, "a": [Score.BAND, 1.3]}, {"fa": 1900, "rate": [0, 4, 1.5, 25, 4.0, 190, 6.0, 60, 9.0, 20], "gain": [0, 0, 0.4, 0.5, 3.5, 1, 6.0, 0.6, 9.0, 0]})      # the first small bubbles crackle on the plate
 			var b := s.tones([[1.0, 0.05, 1.0]])
-			for i in 110:
-				var t := 9.0 * pow(s.r(0.35, 1.0), 0.6)
-				var f := s.r(260.0, 900.0)
-				if t < 9.0: s.hit(t, b, s.r(0.2, 1.0) * t / 9.0, f, 0.0, 0.002, f, s.r(2.0, 6.0))
-			s.ring(-7.0)
+			for i in 170:                        # then big ones roll
+				var t := 8.7 * pow(s.r(0.12, 1.0), 0.45)
+				var big := clampf((t - 3.0) / 5.0, 0.0, 1.0)
+				var f := s.r(520.0, 1100.0) * lerpf(1.0, 0.42, big)
+				s.hit(t, b, s.r(0.25, 1.0) * (0.15 + big), f, 0.0, 0.003, f * 0.9, s.r(1.0, 4.0))
+			s.ring(0.0)
 			s.hit(8.62, some(s, LATCH, 0.7), 1.0, 1.0, 0.0, 0.0002)
 			s.hit(8.632, MakeMatter.under(s, "plastic"), 1.0, 1.0, 0.0, 0.0008)
 			s.ring(-3.0)
@@ -380,8 +389,8 @@ static func small(s: Score, of: String) -> void:
 				{"rate": [0, a, long * 0.4, a * 1.9, long, a * 1.2], "gust": 0.5, "dry": 0.04, "gain": [0, 0, 0.05, 1, long * 0.6, 0.7, long, 0]})
 		"beam":                                  # the old house moves in the cold
 			s.take(0.6, {"room": 0.6})
-			s.hit(0.002, some(s, PANEL, 1.7), 1.0, 1.0, 700.0, 0.0015)
-			if s.r(0.0, 1.0) < 0.5: s.hit(s.r(0.08, 0.25), some(s, PANEL, 1.9), 0.4, 1.0, 600.0, 0.0015)
+			s.hit(0.002, MakeMatter.thick(s, PANEL, 1.7), 1.0, 1.0, 700.0, 0.0015)
+			if s.r(0.0, 1.0) < 0.5: s.hit(s.r(0.08, 0.25), MakeMatter.thick(s, PANEL, 1.9), 0.4, 1.0, 600.0, 0.0015)
 			s.ring(0.0)
 		"curtain":
 			s.take(0.75, {"room": 0.2})

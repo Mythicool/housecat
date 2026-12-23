@@ -43,7 +43,7 @@ func _step(beat: int, strength: float) -> void:
 	var db := 12.0 * log(clampf(strength, 0.01, 1.3) / 0.14) / 2.302585
 	Sfx.play(StringName("step_" + on), at, db)
 	var v := absf(cat.speed)
-	if v > 2.0 and on in HARD: Sfx.play(StringName("tick_" + on), at, clampf((v - 3.0) * 1.8, -5.0, 5.0))
+	if v > 2.0 and on in HARD: Sfx.play(StringName("tick_" + on), at, clampf((v - 3.0) * 1.8 - 5.0, -9.0, 1.0))
 	if not cat.sneaking: _ring(strength * (1.4 if beat % 2 == 0 else 0.7))
 
 

@@ -12,7 +12,7 @@ static func step(s: Score, of: String) -> void:
 	var w := of.split("_")
 	var shoe := w[0] == "shoe"
 	s.take(0.42, {"room": 0.3})
-	var set_ := s.tones((HEEL[w[0]][w[1]] as Array).map(func(t: Array) -> Array: return [s.near(t[0], 0.07), s.near(t[1], 0.12), t[2] * s.r(0.7, 1.1)]))
+	var set_ := MakeMatter.thick(s, HEEL[w[0]][w[1]], 1.0, 3, 0.12)
 	var soft := 0.010 if not shoe else (0.0009 if w[1] != "carpet" else 0.008)
 	var roll := s.r(0.075, 0.115)
 	s.hit(0.004, set_, 1.0, 1.0, 0.0, soft)
@@ -62,12 +62,12 @@ static func work(s: Score, of: String) -> void:
 	match of:
 		"chop":
 			s.take(1.5, {"room": 0.25})
-			var board := s.tones([[172, 48, 0.9], [318, 62, 1.0], [560, 85, 0.8], [930, 125, 0.6], [1600, 190, 0.4], [2700, 300, 0.25]])
+			var board := MakeMatter.thick(s, [[172, 48, 0.9], [318, 62, 1.0], [560, 85, 0.8], [930, 125, 0.6], [1600, 190, 0.4], [2700, 300, 0.25]])
 			var knife := MakeMatter.tones(s, "metal", 2.4)
 			var t := 0.004
 			for i in 7:
 				s.hit(t, board, s.r(0.6, 1.0), s.near(1.0, 0.03), 0.0, 0.0005)
-				s.hit(t, knife, 0.16, 1.0, 0.0, 0.0001, 9.0)
+				s.hit(t, knife, 0.28, 1.0, 0.0, 0.0001, 6.0)
 				MakeHouse.click(s, t, s.r(-14.0, -10.0), 2600.0, 0.004)
 				t += s.near(0.19, 0.08)
 			s.ring(0.0)
@@ -93,24 +93,26 @@ static func work(s: Score, of: String) -> void:
 			s.air(0.31, 0.1, -7.0, {"a": [Score.HIGH, 1.1]}, {"fa": 3000, "gain": [0, 1, 0.03, 0.5, 0.09, 0]})
 			s.air(0.42, 0.76, -3.0, {"kind": Score.PULSES, "jitter": 0.18, "power": 0.6, "burst": 0.0018, "click": 1.0, "a": [Score.HIGH, 1.2], "body": [[870, 60, 0.7], [1500, 80, 1.0], [2600, 120, 0.8], [4300, 190, 0.6]]}, {"rate": [0, 70, 0.4, 150, 0.74, 240], "fa": 1200, "dry": 0.5, "body": 0.7, "gain": [0, 0, 0.05, 0.7, 0.6, 1, 0.74, 0]})
 		"treats":                                # a bag of treats is shaken
-			s.take(0.95, {"room": 0.2})
-			for i in 3:
-				var t := 0.01 + i * s.near(0.26, 0.06)
-				s.air(t, 0.24, -1.5 * i, {"kind": Score.GRAINS, "burst": 0.0005, "click": 1.0, "power": 2.6, "a": [Score.HIGH, 1.3]}, {"fa": 2900, "rate": [0, 1300, 0.1, 500, 0.23, 60], "gain": [0, 0, 0.012, 1, 0.09, 0.5, 0.23, 0]})
-				for k in s.rng.randi_range(6, 10): s.hit(t + pow(s.r(0.0, 1.0), 1.4) * 0.12, s.tones([[s.r(700.0, 1500.0), 330, 1.0], [s.r(1700.0, 2900.0), 420, 0.7]]), s.r(0.3, 1.0), 1.0, 0.0, 0.0004)
-			s.ring(-1.0)
+			s.take(1.15, {"room": 0.2})
+			for i in 4:
+				var t := 0.01 + i * s.near(0.25, 0.06)
+				s.air(t, 0.2, -5.0 - i, {"kind": Score.GRAINS, "burst": 0.0004, "click": 1.0, "power": 3.0, "a": [Score.HIGH, 1.3]}, {"fa": 3300, "rate": [0, 500, 0.1, 260, 0.19, 60], "gain": [0, 0, 0.03, 1, 0.12, 0.5, 0.19, 0]})        # the bag
+				for k in s.rng.randi_range(18, 26):      # hard little pillows knock against each other, to and fro
+					var u := s.r(0.0, 0.085) + (0.11 if k % 2 == 0 else 0.0)
+					s.hit(t + u, s.tones([[s.r(900.0, 1900.0), 420, 1.0], [s.r(2100.0, 3800.0), 560, 0.8], [s.r(4000.0, 6000.0), 800, 0.4]]), pow(s.r(0.25, 1.0), 1.8), 1.0, 0.0, 0.0002)
+			s.ring(0.0)
 		"kibble":                                # dry food falls into the bowl
 			s.take(1.7, {"room": 0.25})
 			var bowl := MakeMatter.tones(s, "ceramic", 0.8)
 			var bits := MakeMatter.bits(s, 10, 900.0, 3400.0, 220.0, 40.0)
-			for i in 95:
+			for i in 80:
 				var u := s.r(0.0, 1.0)
 				var t := 0.02 + u * 1.15 + s.r(0.0, 0.1)
 				var deep := 1.0 - 0.75 * u       # the first ones hit the bowl, the last ones hit food
-				s.hit(t, bits[i % 10], s.r(0.3, 1.0), s.near(1.0, 0.15), 0.0, 0.0002)
-				if s.r(0.0, 1.0) < deep: s.hit(t, bowl, s.r(0.1, 0.5) * deep, s.near(1.0, 0.02), 0.0, 0.0002, 1.5)
+				s.hit(t, bits[i % 10], pow(s.r(0.3, 1.0), 2.0), s.near(1.0, 0.15), 0.0, 0.0002)
+				if s.r(0.0, 1.0) < deep: s.hit(t, bowl, s.r(0.2, 0.8) * deep, s.near(1.0, 0.02), 0.0, 0.0002, 1.5)
 			s.ring(0.0)
-			s.air(0.0, 1.35, -7.0, {"kind": Score.GRAINS, "burst": 0.0008, "power": 1.8, "a": [Score.BAND, 1.3]}, {"fa": 3300, "rate": [0, 500, 0.3, 900, 1.3, 200], "gain": [0, 0, 0.1, 1, 1.0, 0.8, 1.33, 0]})
+			s.air(0.0, 1.35, -14.0, {"kind": Score.GRAINS, "burst": 0.0008, "power": 1.8, "a": [Score.BAND, 1.3]}, {"fa": 3300, "rate": [0, 500, 0.3, 900, 1.3, 200], "gain": [0, 0, 0.1, 1, 1.0, 0.8, 1.33, 0]})
 		"sweep":
 			var long := s.r(0.45, 0.6)
 			s.take(long + 0.05, {"room": 0.2})

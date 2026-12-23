@@ -111,19 +111,20 @@ static func throat(s: Score, at: float, length: float, db: float, pitch: float, 
 
 ## Birds behind glass: the jaw trembles, short bleats and teeth.
 static func chatter(s: Score) -> void:
-	var n := s.rng.randi_range(8, 14)
-	s.take(n * 0.098 + 0.2, {"room": 0.10})
-	var p := s.near(780.0, 0.06)
+	var n := s.rng.randi_range(9, 14)
+	s.take(n * 0.118 + 0.25, {"room": 0.12})
+	var p := s.near(840.0, 0.06)
 	var t := 0.01
-	var teeth := s.tones([[s.near(3300), 420, 1.0], [s.near(5200), 560, 0.8], [s.near(7600), 700, 0.5], [s.near(1500), 300, 0.4]])
-	for i in n:
-		var g := s.r(-5.0, 0.0) - (4.0 if i < 2 else 0.0)
-		var l := s.r(0.032, 0.052)
-		s.voice(t, l + 0.02, g, CAT, {"pitch": [0, p * 0.86, l * 0.4, p * s.near(1.12, 0.05), l, p * 0.9], "voice": [0, 0, 0.004, 1, l * 0.6, 0.8, l, 0], "breath": [0, 1.6, 0.012, 0.4, l, 0], "tense": 0.8, "rough": 0.25,
-			"f1": [0, 800, l * 0.4, 1450, l, 900], "f2": [0, 3300, l, 2900], "f3": 5100, "f4": 7500})
-		s.hit(t, teeth, db_to_linear(g) * s.r(0.4, 1.0), s.near(1.0, 0.06), 0.0, 0.0001)
-		t += s.r(0.072, 0.11)
-	s.ring(-10.0)
+	var teeth := s.tones([[s.near(2300), 420, 1.0], [s.near(3900), 560, 0.8], [s.near(1100), 300, 0.5]])
+	for i in n:                                  # ek-ek-ek-ek, small bleats that never get finished
+		var g := s.r(-4.0, 0.0) - (4.0 if i < 2 else 0.0)
+		var l := s.r(0.055, 0.078)
+		var q := p * s.near(1.0, 0.07) * (1.0 + 0.10 * sin(i * 0.7))
+		s.voice(t, l + 0.02, g, CAT, {"pitch": [0, q * 0.80, l * 0.35, q * 1.16, l, q * 0.88], "voice": [0, 0, 0.010, 1, l * 0.7, 0.75, l, 0], "breath": [0, 0.4, 0.012, 0.35, l, 0.2], "tense": 0.75, "rough": 0.35,
+			"f1": [0, 760, l * 0.4, 1300, l, 820], "f2": [0, 2900, l * 0.4, 2700, l, 2500], "f3": 4900, "f4": 7200, "nose": [0, 0.3, 0.02, 0, l, 0.2]})
+		s.hit(t + l, teeth, db_to_linear(g) * s.r(0.3, 1.0), s.near(1.0, 0.06), 0.0, 0.0002)
+		t += s.r(0.095, 0.135)
+	s.ring(-19.0)
 
 
 static func hiss(s: Score) -> void:
@@ -138,14 +139,16 @@ static func hiss(s: Score) -> void:
 
 
 static func growl(s: Score) -> void:
-	var long := s.r(1.7, 2.5)
-	s.take(long + 0.05, {"room": 0.10})
-	var p := s.near(118.0, 0.08)
+	var long := s.r(2.2, 3.0)
+	s.take(long + 0.05, {"room": 0.12})
+	var p := s.near(205.0, 0.08)
 	var o := CAT.duplicate()
-	o.merge({"trill_hz": s.near(31.0, 0.1), "jitter": 0.03, "shimmer": 0.2, "drift": 0.035, "dark": 1400.0, "bright": 8000.0}, true)
-	s.voice(0.0, long, 0.0, o, {"pitch": [0, p * 0.9, long * 0.3, p * 1.15, long * 0.55, p * 1.35, long * 0.8, p * 1.1, long, p * 0.8], "voice": [0, 0, 0.12, 0.6, long * 0.5, 1, long * 0.85, 0.7, long, 0],
-		"tense": [0, 0.5, long * 0.5, 0.85, long, 0.5], "rough": 0.85, "breath": 0.5, "trill": 0.45, "nose": 0.35, "f1": [0, 560, long * 0.5, 760, long, 560], "f2": [0, 1650, long * 0.5, 1950, long, 1600], "f3": 4100, "f4": 6500, "wide": 1.3})
-	s.air(0.0, long, -16.0, {"a": [Score.BAND, 1.0], "gust": 28.0}, {"fa": 1900, "gust": 0.8, "gain": [0, 0, 0.2, 1, long * 0.8, 0.8, long, 0]})
+	o.merge({"trill_hz": s.near(24.0, 0.1), "jitter": 0.035, "shimmer": 0.25, "drift": 0.04, "dark": 1000.0, "bright": 7000.0}, true)
+	# mrrrr-ooow-rrr: it starts behind closed teeth, opens a little and closes again
+	s.voice(0.0, long, 0.0, o, {"pitch": [0, p * 0.72, long * 0.25, p * 0.9, long * 0.5, p * 1.45, long * 0.66, p * 1.30, long * 0.85, p * 0.95, long, p * 0.7], "voice": [0, 0, 0.15, 0.5, long * 0.5, 1, long * 0.85, 0.6, long, 0],
+		"tense": [0, 0.35, long * 0.5, 0.8, long, 0.4], "rough": [0, 0.8, long * 0.5, 0.45, long, 0.9], "breath": [0, 0.5, long * 0.5, 0.35, long, 0.6], "trill": [0, 0.35, long * 0.4, 0.12, long * 0.65, 0.12, long, 0.4], "nose": [0, 0.7, long * 0.45, 0.1, long * 0.7, 0.1, long, 0.6],
+		"f1": [0, 420, long * 0.5, 900, long * 0.7, 780, long, 430], "f2": [0, 1500, long * 0.5, 2050, long * 0.7, 1600, long, 1300], "f3": 4100, "f4": 6500, "wide": 1.4})
+	s.air(0.0, long, -14.0, {"a": [Score.BAND, 1.1], "gust": 26.0}, {"fa": [0, 1200, long * 0.5, 2100, long, 1200], "gust": 0.7, "gain": [0, 0, 0.2, 1, long * 0.8, 0.8, long, 0]})
 
 
 ## The mouth says meow and nothing comes out. Hard to refuse.

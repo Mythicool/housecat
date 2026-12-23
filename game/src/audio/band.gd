@@ -265,8 +265,8 @@ func _sneak(beat: float) -> void:
 		_bass = _near(c[0], clampi(_bass, 31, 43))
 		_strike("bass", _bass, 0, 0.62, beat / RATE * 1.5)
 	if half == 5 and rng.randf() < 0.4: _strike("bass", _near(_chord(8)[0], _bass) - 1, 0, 0.42, beat / RATE * 0.5)
-	if half in [2, 6]: _hit("stir", 0, 0.34)
-	if half == 6 and rng.randf() < 0.3: _hit("stick", 0, 0.30, 0.3)
+	if half in [2, 6] and rng.randf() < 0.7: _hit("hat", 0, 0.30, -0.3)
+	if half == 5 and rng.randf() < 0.25: _hit("stick", 0, 0.30, 0.3)
 	if bar % 2 == 1 and half == 3 and rng.randf() < 0.6:
 		var v: Array = CHORD[c[1]][0]
 		_strike("piano", 60 + c[0] + v[0], 0, 0.30, beat / RATE * 0.4)

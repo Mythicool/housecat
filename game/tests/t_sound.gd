@@ -2,6 +2,7 @@ extends Bench
 ## Sounds. Needs a window, because the graphics card makes the samples:
 ##   TAG=sound bash tools/gd.sh 300 --audio-driver Dummy --resolution 320x200 -- --auto=t_sound --mods=core,audio
 ##   --tape[=purr,glass]                       also records scenes as the player hears them (with echo and distance) as wav files into shots/sound, for tools/ask_gemini.sh
+##   --life  (without --mods)                  the whole game: the cat walks and runs through the house, recorded as life.wav, with the cost per picture
 ##   --bank=purr,alarm                         writes the first takes of these names from the bank into --dir
 ##   --make=cat.step:wood:3,meow.call_:ask     only renders these takes into --dir (maker : word : how many), to work on recipes
 ## With the Dummy driver nothing is heard in the room. Without it this test refuses to make noise.
@@ -16,6 +17,9 @@ func go() -> void:
 	if World.arg("bank") != "":
 		for n in World.arg("bank").split(","):
 			for i in mini(Sfx.bank.takes[n].size(), 2): (Sfx.bank.takes[n][i][0] as AudioStreamWAV).save_to_wav(dir.path_join("%s_%d.wav" % [n, i]))
+		return
+	if World.args.has("life"):
+		await _life()
 		return
 	Ambience.on = false
 	Music.on = false
@@ -134,20 +138,20 @@ func _scenes(which: String) -> void:
 	AudioServer.add_bus_effect(0, _tape)
 	var all := {
 		"steps": [2.6, _trot], "meow": [2.4, func() -> void: Sfx.play(&"meow_ask", HERE)], "meow_demand": [2.2, func() -> void: Sfx.play(&"meow_demand", HERE)], "meow_yowl": [3.4, func() -> void: Sfx.play(&"meow_yowl", Vector3(-1, 0.2, -1.6))],
-		"meow_greet": [1.4, func() -> void: Sfx.play(&"meow_greet", HERE)], "meow_chatter": [2.0, func() -> void: Sfx.play(&"meow_chatter", HERE)], "meow_hiss": [1.8, func() -> void: Sfx.play(&"meow_hiss", HERE)], "meow_growl": [3.2, func() -> void: Sfx.play(&"meow_growl", HERE)],
+		"meow_greet": [1.4, func() -> void: Sfx.play(&"meow_greet", HERE)], "meow_chatter": [2.4, func() -> void: Sfx.play(&"meow_chatter", HERE)], "meow_hiss": [1.8, func() -> void: Sfx.play(&"meow_hiss", HERE)], "meow_growl": [3.8, func() -> void: Sfx.play(&"meow_growl", HERE)],
 		"meow_protest": [1.8, func() -> void: Sfx.play(&"meow_protest", HERE)],
 		"purr": [6.0, _loop.bind(&"purr", 5.4)], "bell": [1.6, _row.bind(&"bell", 6, 0.21)], "crunch": [3.0, _row.bind(&"crunch", 7, 0.36)], "lap": [3.0, _row.bind(&"lap", 10, 0.27)], "dig": [2.8, _row.bind(&"dig", 5, 0.5)], "scratch": [2.4, _row.bind(&"claw_fabric", 5, 0.4)],
-		"lick": [2.6, _row.bind(&"lick", 5, 0.46)], "hairball": [4.2, func() -> void: Sfx.play(&"hairball", HERE)],
+		"lick": [3.4, _row.bind(&"lick", 7, 0.42)], "hairball": [4.8, func() -> void: Sfx.play(&"hairball", HERE)],
 		"glass": [2.4, _fall.bind(&"break_glass")], "drink": [2.0, _fall.bind(&"break_drink")], "mug": [2.0, _fall.bind(&"break_ceramic")], "spoon": [1.8, _bounce.bind(&"metal", &"tile", 0.07)], "book": [1.4, _bounce.bind(&"paper", &"wood", 0.4)], "cup": [1.6, _bounce.bind(&"ceramic", &"wood", 0.25)],
 		"paper": [1.6, _row.bind(&"tear_paper", 2, 0.75)], "crinkle": [2.0, _row.bind(&"crinkle_paper", 2, 0.8)], "keys": [1.6, _row.bind(&"keys", 2, 0.5)], "slide": [3.0, _loop.bind(&"slide_ceramic", 2.4)], "spring": [2.2, func() -> void: Sfx.play(&"spring", HERE)],
 		"clock": [5.2, _loop.bind(&"clock", 5.0)], "door": [2.6, _door], "knock": [1.8, func() -> void: Sfx.play(&"knock", HERE + Vector3(1.5, 1, 0))], "drawer": [2.2, _drawer], "typing": [2.6, _typing], "switch": [1.0, func() -> void: Sfx.play(&"switch", HERE)],
-		"fridge": [5.0, _loop.bind(&"fridge", 4.6)], "washer": [6.0, _loop.bind(&"washer", 5.6)], "robot": [4.0, _loop.bind(&"robot", 3.6)], "kettle": [9.6, func() -> void: Sfx.play(&"kettle", HERE)], "phone": [2.8, func() -> void: Sfx.play(&"phone", HERE)],
+		"fridge": [5.0, _loop.bind(&"fridge", 4.6)], "washer": [6.0, _loop.bind(&"washer", 5.6)], "robot": [4.0, _loop.bind(&"robot", 3.6)], "kettle": [11.4, func() -> void: Sfx.play(&"kettle", HERE)], "phone": [2.8, func() -> void: Sfx.play(&"phone", HERE)],
 		"doorbell": [3.0, func() -> void: Sfx.play(&"doorbell", HERE + Vector3(2, 1.5, 0))], "alarm": [2.4, _loop.bind(&"alarm", 2.0)], "tv": [6.0, _loop.bind(&"tv", 5.6)],
-		"tap": [3.4, _loop.bind(&"tap", 3.0)], "drops": [3.6, _row.bind(&"drop", 5, 0.62)], "shower": [4.0, _loop.bind(&"shower", 3.6)], "flush": [6.6, func() -> void: Sfx.play(&"flush", HERE)], "splash": [1.8, func() -> void: Sfx.play(&"splash", HERE)],
+		"tap": [3.4, _loop.bind(&"tap", 3.0)], "drops": [3.6, _row.bind(&"drop", 5, 0.62)], "shower": [4.0, _loop.bind(&"shower", 3.6)], "flush": [7.6, func() -> void: Sfx.play(&"flush", HERE)], "splash": [1.8, func() -> void: Sfx.play(&"splash", HERE)],
 		"fire": [6.0, _loop.bind(&"fire", 5.6)], "wind": [7.0, _loop.bind(&"wind", 6.6)], "bird": [2.8, func() -> void: Sfx.play(&"bird_robin", HERE)], "crow": [2.4, func() -> void: Sfx.play(&"bird_crow", HERE)], "church": [5.0, func() -> void: Sfx.play(&"church_bell", HERE)],
 		"shoes": [3.4, _walk.bind(&"foot_shoe_wood", 6, 0.52)], "treats": [1.8, func() -> void: Sfx.play(&"treats", HERE)], "kibble": [2.0, func() -> void: Sfx.play(&"kibble", HERE)], "can": [1.8, func() -> void: Sfx.play(&"can_open", HERE)], "chop": [2.0, func() -> void: Sfx.play(&"chop", HERE)],
 		"talk": [5.0, _talk.bind("Hey SMOKEY, blah blah blah blah blah. Blah blah FOOD?", &"happy")], "scold": [4.0, _talk.bind("SMOKEY! No! Blah blah blah, OFF!", &"scold")], "baby": [5.0, _talk.bind("Aww, blah blah KITTY, blah blah blah?", &"baby_talk")],
-		"laugh": [2.0, func() -> void: Sfx.play(&"laugh", HERE + Vector3.UP)], "snore": [4.6, func() -> void: Sfx.play(&"snore", HERE)], "yawn": [3.0, func() -> void: Sfx.play(&"yawn", HERE)], "sigh": [1.8, func() -> void: Sfx.play(&"sigh", HERE)], "sneeze": [1.6, func() -> void: Sfx.play(&"sneeze_human", HERE)], "pspsps": [1.4, func() -> void: Sfx.play(&"pspsps", HERE)],
+		"laugh": [2.0, func() -> void: Sfx.play(&"laugh", HERE + Vector3.UP)], "snore": [5.2, func() -> void: Sfx.play(&"snore", HERE)], "yawn": [3.8, func() -> void: Sfx.play(&"yawn", HERE)], "sigh": [1.8, func() -> void: Sfx.play(&"sigh", HERE)], "sneeze": [1.6, func() -> void: Sfx.play(&"sneeze_human", HERE)], "pspsps": [1.7, func() -> void: Sfx.play(&"pspsps", HERE)],
 		"music_walk": [16.0, _band.bind(0.5, 0.0, 15.0)], "music_wild": [11.0, _band.bind(0.5, 1.0, 10.0)], "music_night": [16.0, _band.bind(0.1, 0.0, 15.0)], "music_sneak": [14.0, _band.bind(0.2, 0.0, 13.0)]}
 	var names := all.keys() if which == "1" else Array(which.split(","))
 	var table := PackedStringArray()
@@ -180,11 +184,14 @@ func _walk(n: StringName, count: int, gap: float) -> void:
 		Sfx.play(n, HERE + Vector3(-1.5 + i * 0.5, 0, 0))
 		await secs(gap * randf_range(0.96, 1.04))
 
+## Three metres of trot: two paws at a time, about seven beats a second, as CatSounds plays it.
 func _trot() -> void:
-	for i in 16:
-		Sfx.play(&"step_wood", HERE + Vector3(-0.6 + i * 0.08, 0, 0), 8.0 * randf_range(0.8, 1.1))
-		Sfx.play(&"tick_wood", HERE + Vector3(-0.6 + i * 0.08, 0, 0), 3.0)
-		await secs((0.085 if i % 2 == 0 else 0.15) * randf_range(0.92, 1.08))
+	for i in 14:
+		for k in 2:
+			Sfx.play(&"step_wood", HERE + Vector3(-1.4 + i * 0.2 + k * 0.2, 0, 0), 9.0 * randf_range(0.8, 1.1) - k * 2.0)
+			if randf() < 0.4: Sfx.play(&"tick_wood", HERE + Vector3(-1.4 + i * 0.2, 0, 0), -7.0)
+			await secs(0.045 if k == 0 else 0.0)
+		await secs(0.115 * randf_range(0.92, 1.1))
 
 func _fall(n: StringName) -> void:
 	Sfx.play(n, HERE)
@@ -242,6 +249,36 @@ func _loudness(w: AudioStreamWAV) -> Array:
 		e += (float(x) * x - e) * 0.00045
 		top = maxf(top, e)
 	return [linear_to_db(maxf(sqrt(top) / 32768.0, 1e-5)), linear_to_db(maxf(peak / 32768.0, 1e-5))]
+
+
+# =====================================================================  the whole game
+
+func _life() -> void:
+	if not expect(AudioServer.get_driver_name() == "Dummy", "nobody is woken up (use --audio-driver Dummy)"): return
+	AudioServer.set_bus_mute(0, false)
+	AudioServer.add_bus_effect(0, _tape)
+	Music.on = false
+	var bot := CatBot.new(self)
+	await bot.ticks(60)
+	for part: Array in [["life", [[-2.2, 1.6, false], [-3.6, 0.0, false], [-3.6, -2.6, false], [-3.6, 0.0, true], [-2.0, 1.7, true]]], ["life_music", [[-3.6, 0.0, false], [-3.6, -2.4, true], [-3.6, 0.0, true], [-2.0, 1.7, false]]]]:
+		Music.on = part[0] == "life_music"
+		if Music.on: (World.main.get_node("Music") as Music).visit(60.0)
+		_tape.set_recording_active(true)
+		Sfx.cost_usec = 0
+		Sfx.played = 0
+		var f0 := Engine.get_process_frames()
+		for w: Array in part[1]: await bot.go(Vector3(w[0], 0, w[1]), 0.25, w[2], 9.0)
+		if part[0] == "life": Sfx.play(&"break_glass", World.cat.global_position + Vector3(0.6, 0, 0.3))
+		else: await press("jump", 0.1)
+		await secs(3.0)
+		var ms := Sfx.cost_usec / 1000.0 / (Engine.get_process_frames() - f0)
+		_tape.set_recording_active(false)
+		var w := _tape.get_recording()
+		w.save_to_wav(dir.path_join(part[0] + ".wav"))
+		var l := _loudness(w)
+		print("  %s  %.0f s, loudest moment %.0f dB, peak %.0f dB, %d sounds, %.3f ms per frame" % [part[0], w.get_length(), l[0], l[1], Sfx.played, ms])
+		expect(Sfx.played > 20 and l[1] < -0.3, "steps are heard and nothing is clipped")
+		expect(ms < 0.5, "sound costs less than 0.5 ms per frame in the whole game (%.2f)" % ms)
 
 
 # =====================================================================  for work on recipes

@@ -49,7 +49,23 @@ static func tones(s: Score, stuff: String, pitch := 1.0, wild := 0.5) -> int:
 
 
 static func under(s: Score, on: String, pitch := 1.0) -> int:
-	return s.tones((UNDER[on].tones as Array).map(func(t: Array) -> Array: return [s.near(t[0] * pitch, 0.07), s.near(t[1], 0.12), t[2] * s.r(0.7, 1.1)]))
+	if on in ["metal", "glass", "ceramic"]: return s.tones((UNDER[on].tones as Array).map(func(t: Array) -> Array: return [s.near(t[0] * pitch, 0.07), s.near(t[1], 0.12), t[2] * s.r(0.7, 1.1)]))
+	return thick(s, UNDER[on].tones, pitch)
+
+
+## Boards, floors and boxes have far more tones than a list can name, so every tone of the list becomes a small crowd. With only a few clean tones a plank sounds like a drop of water.
+static func thick(s: Score, list: Array, pitch := 1.0, crowd := 4, spread := 0.16) -> int:
+	var out := []
+	for t: Array in list:
+		for i in crowd: out.append([t[0] * pitch * (1.0 + s.r(-spread, spread)), t[1] * s.r(0.9, 2.0), t[2] * s.r(0.2, 1.0)])
+	return s.tones(out)
+
+
+## The rough side of a blow: a very short rush that goes through the tones of a board.
+static func rough(s: Score, at: float, list: Array, db: float, hz: float, long := 0.03, pitch := 1.0) -> void:
+	var body := []
+	for t: Array in list: body.append([s.near(t[0] * pitch, 0.1), t[1] * 1.4, t[2]])
+	s.air(at, long * 2.0, db, {"a": [Score.LOW, 1.3], "glide": 0.0004, "body": body.slice(0, 8)}, {"fa": hz, "dry": 0.35, "gain": [0, 1, long * 0.12, 0.7, long * 0.6, 0.16, long * 1.9, 0]})
 
 
 ## The scratch of a contact: a very short rush of noise.
@@ -100,7 +116,7 @@ static func soft_hit(s: Score, stuff: String, size: String) -> void:
 	match stuff:
 		"paper":                                 # a book or a letter: a slap, a thud and pages that settle
 			s.take(0.4 if size != "l" else 0.55, {"room": 0.25})
-			var pages := s.tones([[s.near(150) * big, 60, 1.0], [s.near(265) * big, 85, 0.8], [s.near(430) * big, 120, 0.5], [s.near(760) * big, 170, 0.3]])
+			var pages := thick(s, [[150, 60, 1.0], [265, 85, 0.8], [430, 120, 0.5], [760, 170, 0.3]], big)
 			s.hit(0.001, pages, 1.0, 1.0, 900.0, 0.0018)
 			s.hit(s.r(0.025, 0.05), pages, 0.35, 1.05, 700.0, 0.002)
 			s.ring(0.0 if size != "s" else -8.0)
@@ -132,6 +148,7 @@ static func thud(s: Score, on: String) -> void:
 	s.hit(0.001, set_, 1.0, 1.0, 2600.0, u.up)
 	s.hit(s.r(0.02, 0.06), set_, s.r(0.15, 0.35), 1.03, 1500.0, u.up * 1.4)
 	s.ring(0.0)
+	if not on in ["metal", "glass", "ceramic"]: rough(s, 0.0, u.tones, -3.0, 2300.0 if on in ["wood", "plastic", "stone", "tile"] else 900.0, 0.03 if on != "wood" else 0.04)
 	touch(s, 0.0, u.touch)
 	if on in ["paper", "plant"]:
 		s.air(0.01, 0.3, -4.0, {"kind": Score.GRAINS, "burst": 0.003, "power": 2.0, "a": [Score.BAND, 1.0]}, {"fa": 3000, "rate": 260, "gain": [0, 1, 0.08, 0.5, 0.28, 0]})
@@ -259,11 +276,12 @@ static func slide(s: Score, of: String) -> void:
 		s.air(0.0, 4.5, 0.0, {"a": [Score.BAND, 1.3], "gust": 13.0}, {"fa": 1300, "gust": 0.5})
 		s.air(0.0, 4.5, -9.0, {"a": [Score.LOW, 1.3], "gust": 5.0}, {"fa": 260, "gust": 0.5})
 		return
-	var body: Array = {"ceramic": [[1250, 160, 0.5], [1840, 200, 0.6], [2900, 260, 0.5], [160, 90, 0.7], [330, 120, 0.7], [610, 150, 0.6]], "glass": [[1900, 90, 0.6], [2900, 120, 0.6], [4400, 160, 0.4], [170, 90, 0.6], [350, 120, 0.5]],
-		"wood": [[150, 90, 1.0], [310, 110, 0.9], [560, 140, 0.7], [940, 180, 0.5], [1500, 230, 0.3]], "metal": [[640, 40, 0.5], [1010, 50, 0.6], [1430, 60, 0.5], [2400, 80, 0.5], [3900, 120, 0.4], [180, 90, 0.6]]}[of]
-	s.air(0.0, 4.5, 0.0, {"a": [Score.BAND, 1.8], "body": body, "gust": 7.0}, {"fa": 2300, "gust": 0.35, "dry": 0.85, "body": 0.22})
-	s.air(0.0, 4.5, -3.0, {"kind": Score.GRAINS, "power": 2.8, "burst": 0.0015, "click": 0.6, "a": [Score.BAND, 1.4], "body": body, "gust": 6.0}, {"fa": 2600, "rate": 130, "gust": 0.5, "dry": 0.8, "body": 0.35})
-	s.air(0.0, 4.5, -10.0, {"a": [Score.LOW, 1.2], "gust": 8.0}, {"fa": 330, "gust": 0.4})
+	var body: Array = {"ceramic": [[1250, 160, 0.3], [2900, 260, 0.3], [160, 90, 0.7], [330, 120, 0.7], [610, 150, 0.6]], "glass": [[1900, 90, 0.3], [4400, 160, 0.3], [170, 90, 0.6], [350, 120, 0.5]],
+		"wood": [[150, 90, 1.0], [310, 110, 0.9], [560, 140, 0.7], [940, 180, 0.5], [1500, 230, 0.3]], "metal": [[640, 40, 0.3], [1430, 60, 0.3], [3900, 120, 0.3], [180, 90, 0.6]]}[of]
+	var hz: float = {"ceramic": 2700.0, "glass": 3600.0, "wood": 1500.0, "metal": 3300.0}[of]
+	s.air(0.0, 4.5, 0.0, {"a": [Score.BAND, 1.9], "gust": 9.0, "wobble": 0.35}, {"fa": hz, "gust": 0.45})                       # the smooth hush of two surfaces
+	s.air(0.0, 4.5, -5.0, {"a": [Score.LOW, 1.3], "gust": 13.0, "body": body}, {"fa": 1200, "gust": 0.6, "dry": 0.2, "body": 0.8})   # the board below hums along, unevenly
+	s.air(0.0, 4.5, -9.0, {"kind": Score.GRAINS, "power": 3.0, "burst": 0.0010, "click": 0.8, "a": [Score.BAND, 1.5], "gust": 5.0}, {"fa": hz * 1.3, "rate": 45, "gust": 0.6})        # grit
 
 
 # =====================================================================  paper, cloth, small things
