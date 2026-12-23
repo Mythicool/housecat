@@ -1,0 +1,204 @@
+class_name TexBaker
+extends RefCounted
+## Makes tileable textures with relief on the graphics card, directly in its memory. One texture is one GLSL file in shaders/tex (see lib.gdshaderinc for the tools there).
+##   TexBaker.get_set(&"oak") -> {albedo, relief, tile, gain}
+## albedo: colour, alpha = the free mask of the texture. relief: normal in red and green (slopes times gain), roughness in blue, shade in alpha.
+## Drawing one texture takes a few milliseconds, so the pictures are made again at every start. Only the translated shaders are kept (user://cache/tex, hash of the source in the name).
+## Translating is slow the first time (0.2 to 1 s each, the graphics driver keeps the result). It runs on all cores beside the other boot steps. A texture is a gray stand-in
+## until its shader is ready; TexBaker.finish() waits for all of them.
+
+const DIR := "res://shaders/tex/"
+const CACHE := "user://cache/tex/"
+const PARTS: Array[String] = ["lib", "surface", "finish"]
+const HEAD := "#version 450\nlayout(push_constant, std430) uniform P { ivec2 size; vec2 mm; int step_no; float gain; float shade; int zero; } pc;\n#define ZERO pc.zero\n"
+
+static var _sets := {}           ## name -> finished set
+static var _pipes := {}          ## name -> [shader, pipeline], filled by the worker threads
+static var _tasks := {}          ## name -> number of the running job
+static var _queue: Array[StringName] = []    ## textures that wait for their shader
+static var _dummies: Array[RID] = []
+static var _pumping := false
+static var times := {}           ## name -> [milliseconds to translate, milliseconds in the driver]
+
+
+## Starts to translate many textures at once, without waiting.
+static func warm(list: Array) -> void:
+	DirAccess.make_dir_recursive_absolute(CACHE)
+	for n: StringName in [&"finish"] + list:
+		if _pipes.has(n) or _tasks.has(n) or _source(n) == "": continue
+		_pipes[n] = []
+		_tasks[n] = WorkerThreadPool.add_task(_translate.bind(n, _source(n)), false, "texture " + n)
+
+
+## Waits until every texture that was asked for is drawn. tell(share) shows the progress.
+static func finish(tell := Callable()) -> void:
+	var all := _queue.size()
+	while not _queue.is_empty():
+		if tell.is_valid(): tell.call(1.0 - _queue.size() / float(all))
+		await World.get_tree().process_frame
+
+
+static func get_set(name: StringName) -> Dictionary:
+	if _sets.has(name): return _sets[name]
+	var src := _source(name)
+	if src == "": return {}
+	var s := {
+		"albedo": Texture2DRD.new(), "relief": Texture2DRD.new(), "px": Vector2i(_vec(src, "PX", Vector2(1024, 1024))),
+		"tile": _vec(src, "TILE", Vector2.ONE), "gain": _vec(src, "GAIN", Vector2(2, 2)).x, "shade": _vec(src, "SHADE", Vector2.ONE).x,
+	}
+	_sets[name] = s
+	warm([name])
+	_queue.append(name)
+	if not _pumping: _pump.call_deferred()
+	return s
+
+
+## Forgets a texture, so that the next get_set draws it again. The live bench uses it after a change of the file.
+static func forget(name: StringName) -> void:
+	_pipes.erase(name)
+	_sets.erase(name)
+
+
+static func _pump() -> void:
+	if _pumping: return
+	_pumping = true
+	while not _queue.is_empty():
+		var t0 := Time.get_ticks_msec()
+		for n: StringName in _queue.duplicate():
+			if not _ready(&"finish") or not _ready(n): continue
+			_queue.erase(n)
+			if not _pipes[n].is_empty(): RenderingServer.call_on_render_thread(_bake.bind(n, _sets[n]))
+			if Time.get_ticks_msec() - t0 > 12: break
+		await World.get_tree().process_frame
+	_pumping = false
+
+static func _ready(n: StringName) -> bool:
+	if not _tasks.has(n): return true
+	if not WorkerThreadPool.is_task_completed(_tasks[n]): return false
+	WorkerThreadPool.wait_for_task_completion(_tasks[n])
+	_tasks.erase(n)
+	return true
+
+
+# --- translating ---
+static func _read(file: String) -> String:
+	var r := load(DIR + file + ".gdshaderinc") as ShaderInclude
+	return r.code if r else ""
+
+static func _source(name: StringName) -> String:
+	if name == &"finish": return HEAD + _read("lib") + _read("finish")
+	if not ResourceLoader.exists(DIR + name + ".gdshaderinc"): return ""
+	return HEAD + _read("lib") + _read(name) + _read("surface")
+
+static func _vec(src: String, key: String, fallback: Vector2) -> Vector2:
+	var e := RegEx.create_from_string("#define\\s+%s\\s+(?:i?vec2\\()?([-0-9.]+)(?:\\s*,\\s*([-0-9.]+))?" % key)
+	var m := e.search(src)
+	if m == null: return fallback
+	var a := m.get_string(1).to_float()
+	return Vector2(a, m.get_string(2).to_float() if m.get_string(2) != "" else a)
+
+## Runs in a worker thread.
+static func _translate(name: StringName, src: String) -> void:
+	var rd := RenderingServer.get_rendering_device()
+	var t0 := Time.get_ticks_msec()
+	var file := CACHE + "%s_%s.spv" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
+	var spv := RDShaderSPIRV.new()
+	if FileAccess.file_exists(file): spv.bytecode_compute = FileAccess.get_file_as_bytes(file)
+	else:
+		var s := RDShaderSource.new()
+		s.source_compute = src
+		spv = rd.shader_compile_spirv_from_source(s)
+		if spv.compile_error_compute != "":
+			push_error("SHADER ERROR in shaders/tex/%s: %s" % [name, _explain(spv.compile_error_compute, src)])
+			return
+		for old in DirAccess.get_files_at(CACHE):
+			if old.begins_with(name + "_") and old.length() == file.get_file().length(): DirAccess.remove_absolute(CACHE + old)
+		var f := FileAccess.open(file, FileAccess.WRITE)
+		if f: f.store_buffer(spv.bytecode_compute)
+	var t1 := Time.get_ticks_msec()
+	var sh := rd.shader_create_from_spirv(spv)
+	var pipe := rd.compute_pipeline_create(sh)
+	times[name] = [t1 - t0, Time.get_ticks_msec() - t1]
+	_pipes[name] = [sh, pipe]
+
+## Adds the text of the wrong lines to a message of the translator.
+static func _explain(msg: String, src: String) -> String:
+	var lines := src.split("\n")
+	var out := PackedStringArray()
+	for l in msg.split("\n"):
+		var m := RegEx.create_from_string("ERROR: \\d+:(\\d+)").search(l)
+		if m and int(m.get_string(1)) <= lines.size(): out.append("%s   >> %s" % [l, lines[int(m.get_string(1)) - 1].strip_edges()])
+	return "\n".join(out.slice(0, 6))
+
+
+# --- drawing ---
+static func _bake(name: StringName, s: Dictionary) -> void:
+	var rd := RenderingServer.get_rendering_device()
+	var px: Vector2i = s.px
+	var levels := int(floor(log(maxi(px.x, px.y)) / log(2.0))) + 1
+	var a := _texture(rd, px, levels)
+	var b := _texture(rd, px, levels)
+	var raw := _texture(rd, px, 1, RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+	if _dummies.is_empty():
+		for i in 3: _dummies.append(_texture(rd, Vector2i(4, 4), 1))
+	var fin: Array = _pipes[&"finish"]
+	var views_a: Array[RID] = []
+	var views_b: Array[RID] = []
+	for i in levels:
+		views_a.append(rd.texture_create_shared_from_slice(RDTextureView.new(), a, 0, i))
+		views_b.append(rd.texture_create_shared_from_slice(RDTextureView.new(), b, 0, i))
+	var l := rd.compute_list_begin()
+	rd.compute_list_bind_compute_pipeline(l, _pipes[name][1])
+	rd.compute_list_bind_uniform_set(l, _uniforms(rd, [raw, views_a[0]], _pipes[name][0]), 0)
+	_push(rd, l, px, s, 0)
+	rd.compute_list_dispatch(l, ceili(px.x / 8.0), ceili(px.y / 8.0), 1)
+	rd.compute_list_add_barrier(l)
+	rd.compute_list_bind_compute_pipeline(l, fin[1])
+	rd.compute_list_bind_uniform_set(l, _uniforms(rd, [raw, _dummies[0], _dummies[1], _dummies[2], views_b[0]], fin[0]), 0)
+	_push(rd, l, px, s, 1)
+	rd.compute_list_dispatch(l, ceili(px.x / 8.0), ceili(px.y / 8.0), 1)
+	var size := px
+	for i in levels - 1:
+		rd.compute_list_add_barrier(l)
+		rd.compute_list_bind_uniform_set(l, _uniforms(rd, [raw, views_a[i], views_b[i], views_a[i + 1], views_b[i + 1]], fin[0]), 0)
+		_push(rd, l, size, s, 2)
+		size = (size / 2).max(Vector2i.ONE)
+		rd.compute_list_dispatch(l, ceili(size.x / 8.0), ceili(size.y / 8.0), 1)
+	rd.compute_list_end()
+	rd.free_rid(raw)
+	(s.albedo as Texture2DRD).texture_rd_rid = a
+	(s.relief as Texture2DRD).texture_rd_rid = b
+
+static func _push(rd: RenderingDevice, l: int, size: Vector2i, s: Dictionary, step: int) -> void:
+	var p := PackedByteArray()
+	p.resize(32)
+	p.encode_s32(0, size.x)
+	p.encode_s32(4, size.y)
+	p.encode_float(8, s.tile.x * 1000.0 / s.px.x)
+	p.encode_float(12, s.tile.y * 1000.0 / s.px.y)
+	p.encode_s32(16, step)
+	p.encode_float(20, s.gain)
+	p.encode_float(24, s.shade)
+	rd.compute_list_set_push_constant(l, p, p.size())
+
+static func _uniforms(rd: RenderingDevice, images: Array[RID], shader: RID) -> RID:
+	var list: Array[RDUniform] = []
+	for i in images.size():
+		var u := RDUniform.new()
+		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
+		u.binding = i
+		u.add_id(images[i])
+		list.append(u)
+	return rd.uniform_set_create(list, shader, 0)
+
+static func _texture(rd: RenderingDevice, px: Vector2i, levels: int, format := RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM) -> RID:
+	var f := RDTextureFormat.new()
+	f.width = px.x
+	f.height = px.y
+	f.mipmaps = levels
+	f.format = format
+	f.usage_bits = RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT | RenderingDevice.TEXTURE_USAGE_STORAGE_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT
+	if format == RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM:      # the engine reads the same memory once as sRGB and once as plain numbers
+		f.add_shareable_format(RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM)
+		f.add_shareable_format(RenderingDevice.DATA_FORMAT_R8G8B8A8_SRGB)
+	return rd.texture_create(f, RDTextureView.new())
