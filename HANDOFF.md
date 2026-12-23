@@ -16,9 +16,9 @@ A house-cat life simulator in Godot 4.7.2, everything made by code. The user wen
 |---|---|
 | Where it runs | Windows game on this PC, started by a double-click |
 | View | Low camera behind the cat, a key for the cat's own eyes |
-| Look | Mock-up A by day, B by night, paper stickers from C, record player from D |
+| Look | Described in words in `docs/DESIGN.md`. The user wants no pictures in the project at all, not even as references |
 | House | One floor, seven rooms, snowy December with a fir tree |
 | Who lives there | One human, Robin, works from home. Speech is babble, subtitles show what a cat understands |
 | Goals | Free roaming with daily wishes and big plans. Nobody dies, no fail screen |
 | Length of a day | 24 minutes, naps make time fly |
-| "No assets" | No image, sound, model or font file in the game. Results made by the code may be kept on disk |
+| "No assets" | Said twice by the user: everything is code, no image, sound, model or font file anywhere in the project. Results made by the code may be kept on disk |

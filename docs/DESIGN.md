@@ -11,13 +11,15 @@ You are a small gray cat in a house that looks real. You roam, you nap, you caus
 A failure would be: it looks like programmer art, the cat slides like a box, there is nothing new to do after five minutes, or it crashes.
 
 ## Look
-- Day: `mockups/ref_day.jpg`. Honey oak floor, warm low sun through big windows, dust in the light, moss-green sofa, cream rug, fir tree with warm lights.
-- Night: `mockups/ref_night.jpg`. Blue moonlight, one warm light source, glossy counters, deep but readable shadows.
-- Screen display: tiny. Torn paper notes with handwriting and small key prompts. Feedback for chaos as hand-drawn paper stickers (`ref_leap.jpg`). No bars that fill the screen.
+There are no reference pictures. The look is described in words, and we judge our own screenshots against real houses and real cats.
+- **Day.** A clear winter morning in a lived-in home. The sun is low, comes in from the side and from behind, and draws long bright bars across a honey-coloured oak floor. The varnish shines where it is smooth and is dull in the scratches. Sunlight is warm, shadows are cooler and never black, because floor and walls throw light back. Dust floats in the beams. White plaster, a moss-green velvet sofa with clawed arms, a chunky cream knitted blanket, a thick cream wool rug, a dark fir tree with small warm lights and red and clear glass balls, old wood shelves full of books, plants on the sill, frost in the window corners, and snow outside that is brighter than the room.
+- **Night.** Three in the morning. Blue moonlight through a window and one warm light: a lamp in the hall or the open refrigerator. The dark stone counter mirrors both. The cat is a soft dark shape with a bright rim of fur, and its eyes shine. Shadows are deep, but you always see where you can walk.
+- **Action.** Sharp and frozen like a sports photograph: flying soil, shards and paper, drops of water that catch the light.
+- Screen display: tiny. Torn paper notes with handwriting (drawn by code, stroke by stroke) and small key prompts. Feedback for chaos as hand-drawn paper stickers. No bars that fill the screen.
 - The camera is low (0.35 to 0.6 m) and close behind the cat, so people and furniture look huge. A key switches to the cat's own eyes.
 
 ## The cat
-Smokey (the player can change the name). Small blue-gray shorthair, faint darker tabby stripes, dense plush fur, paler muzzle, chest and belly, round copper-green eyes with slit pupils that react to light and mood, dusty pink-gray nose, long white whiskers, thin dark-red collar with a brass bell. Shoulder height 0.25 m, body length 0.46 m without the tail, tail 0.28 m, 4.2 kg.
+Smokey (the player can change the name). The fur looks like dense plush: soft pale undercoat, dark tips, a bright fuzzy edge against the light. The head is round with full cheeks and a small muzzle, the ears stand wide apart, the eyes are big and calm, the look is a little guilty. Small blue-gray shorthair, faint darker tabby stripes, dense plush fur, paler muzzle, chest and belly, round copper-green eyes with slit pupils that react to light and mood, dusty pink-gray nose, long white whiskers, thin dark-red collar with a brass bell. Shoulder height 0.25 m, body length 0.46 m without the tail, tail 0.28 m, 4.2 kg.
 
 Moves: walk 0.7 m/s, trot 1.8, run 5, sneak 0.35, zoomies 7. Jumps up to 1.7 m high. Always lands on the feet. Fits through gaps 0.16 m high.
 

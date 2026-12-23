@@ -1,4 +1,0 @@
-These are design mock-ups for a realistic third-person house-cat life simulator for PC. Each one looks like a crisp in-engine screenshot of a finished high-end game, 16:9, physically based lighting, real materials, soft global illumination, shallow depth of field, slight film grain. No watermark, no browser chrome, no mouse cursor, no logos of real companies.
-The camera is low, about 40 cm above the floor, close behind or beside the cat, so furniture and people look huge.
-The hero is always the same cat: a small blue-gray domestic shorthair kitty with faint darker gray tabby stripes, dense plush fur with a visible soft undercoat, a paler gray muzzle, chest and belly, round copper-green eyes with slit pupils, a dusty pink-gray nose, long white whiskers and a thin dark-red collar with a small brass bell.
-The game's display on screen is tiny and sparse: at most one small handwritten paper note in a corner and one short prompt. Text is short and legible.
