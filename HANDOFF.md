@@ -4,11 +4,12 @@ A house-cat life simulator in Godot 4.7.2, everything made by code. The user wen
 
 ## Next 3 steps
 1. When T01 (house shell), T02 (cat body) and T03 (cat control) are done: look at their pictures, run `tools/check.sh` and `t_boot`, commit the board.
-2. Start T04 (cat motion), T05 (kitchen and living room), T06 (sound), then T07 to T13 in the order of the board. At most three sessions at once, each with its own folders, same checkout, no worktrees (merging needs the user).
+2. Start T04 (cat motion), T05 (kitchen and living room), T06 (sound), then T07 to T13 in the order of the board. At most three agents at once, each with its own folders, same checkout, no worktrees (merging needs the user).
 3. Export a Windows build as soon as the cat can walk through a furnished house, then ask Gemini (pictures) and Codex (code) for reviews and turn the answers into new tasks.
 
 ## Known errors
-None yet.
+- `Workspace requires trust approval before starting a session.` New sessions in this folder fail with it since `git init` made the folder its own repository. Only the user can approve the folder (never edit the trust settings). Until then every task runs as a fresh background agent inside the main session. The task texts are in `docs/briefs/`.
+- The sessions named "Housecat T01", "T02" and "T03" never started. Do not start them again, agents do that work.
 
 ## Answers chosen for the user (all can be changed)
 | Question | Answer in use |
