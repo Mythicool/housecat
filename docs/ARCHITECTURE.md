@@ -34,6 +34,8 @@ Modules send news with `Bus` signals (read `src/core/bus.gd`, every signal is ex
 
 **Mats** (`src/gen/mats.gd`): `Mats.of("oak_floor", tint, scale) -> Material`. Textures are made on the graphics card at start, tile without a seam, have mipmaps, and are kept in `user://cache` under a name with a hash of their source. An unknown name returns a gray material and prints one warning.
 
+**Keep** (`src/gen/keep.gd`): `Keep.write(file, fill)` for every file in `user://cache`. Many programs share that folder, so nobody may see half a file.
+
 **SdfMesher** (`src/gen/sdf_mesher.gd`): turns a distance function written in GLSL into a smooth mesh with bone weights on the graphics card. Used for the cat, the human and other soft shapes.
 
 **Cat** (`src/cat/cat.gd`, `World.cat`): a CharacterBody3D, origin on the floor between the paws, -Z to the nose. On a climbed surface that surface is the floor (+Y away from it, -Z up). Helpers: `CatGround CatLeap CatClimb CatActs CatFinder`.
@@ -54,7 +56,7 @@ holding: Node3D         # thing in the mouth
 gesture                 # "swat" or "push", set by the paw module, becomes the pose while the cat stands
 pace, energy_burst, locked         # set by others: factor for all speeds, 1 = zoomies ready, true = keys do nothing
 is_busy() is_hidden() is_warm()    # is_warm: metadata "warm" on the floor or on the thing of the action
-do_verb(verb, what)     # walks to what.spot (Transform3D in the world), turns, what.begin(cat), what.tick(cat, delta) until false, what.end(cat)
+do_verb(verb, what)     # walks to what.spot (Transform3D in the world), turns, what.begin(cat), what.tick(cat, delta) until false, what.end(cat). Called off before begin: what.cancel(cat)
                         # the pose is what.pose, or it follows from the verb (CatActs.POSES). what = null: on the spot, 3.5 s
 carry(by, at) release(push) start_zoomies() meow(kind) teleport(pos, yaw)
 signals: stepped(beat, strength) landed(fall_speed, height) clawed(body, at, strength) bumped(body, at, speed)
@@ -84,7 +86,7 @@ Axes: at rest every bone has the axes of the cat, x right, y up, z to the tail, 
 **CatUse, CatPaw, CatMouth** (nodes `Use`, `Paw`, `Mouth` of the cat), for the prompts on the screen: `Use.best`, `Use.words()`, signal `changed`. `Paw.target`, signals `swatted(what, at)` and `pushing(what, seconds)`. `Mouth.near`, signals `took` and `dropped`, `take(prop)`, `drop()`.
 Rooms name places to sleep with `Plan.nest(at, "Curl up in the box")`. A body (or the piece around it) with the metadata `scratch` can be scratched, one in the group `climbable` is allowed to be.
 
-**Prop** (`src/props/prop.gd`): RigidBody3D for loose things. `kind title surf worth holds home room breaks_at can_carry is_toy is_broken carried`. `Props.make(&"mug", at, {"color": c, "holds": "tea"}, asleep := true) -> Prop`, kinds and weights are in `prop_kinds.gd`. Move it with `shove(at, impulse, by)`, or call `touch(by)` first: `by_cat()` says if the cat caused what happens now, also over a chain of things. `Props.all`, `Props.near(at, reach)`, `World.props.smash(prop, at)`, `World.props.pour(prop)`. A hand that carries a thing sets `carried` and `freeze`, see `CatMouth._grab`.
+**Prop** (`src/props/prop.gd`): RigidBody3D for loose things. `kind title surf worth holds home room breaks_at can_carry is_toy is_broken carried`. `Props.make(&"mug", at, {"color": c, "holds": "tea"}, asleep := true) -> Prop`, kinds and weights are in `prop_kinds.gd`. Move it with `shove(at, impulse, by)`, or call `touch(by)` first: `by_cat()` says if the cat caused what happens now, also over a chain of things. `Props.all`, `Props.near(at, reach)`, `World.props.smash(prop, at)`, `World.props.pour(prop)`. A hand that carries a thing sets `carried` and `freeze`, see `CatMouth._grab`. While it carries, it calls `Props.follow_room(prop)`, or the thing disappears with its old room.
 **Mess** (group `mess`): `Spills.pour(kind, from, liters, velocity, by_cat)` makes a `Puddle` or a heap of `Grains`, both have `clean(share) -> bool` (true = gone). Shards are bodies in the group `shard`, `PropShards.near(at, reach)` finds them for a broom.
 
 **Human** (`src/human/human.gd`, `World.human`): `patience love activity sees(node) hear(...) go_to(station) say(line)`. Furniture registers standing and sitting places with `Plan.station(...)`. Ready now: `go_to use sit lie walk pick_up put_down open close take_cat put_cat stroke_cat sweep sees say look play`, see the header of `human.gd` and the tables in `docs/briefs/T08_plan.md`. `patience love activity hear` come with T10.

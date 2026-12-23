@@ -29,7 +29,7 @@ func go() -> void:
 	per = clampi(roundi(1.0 / 60.0 / get_process_delta_time()), 1, 8)
 	var only := World.arg("film").split(",", false)
 	for name_of: String in ["stand", "walk", "trot", "run", "sneak", "stop", "turn", "sit", "loaf", "lie", "curl", "jump", "leap", "down", "fall", "land",
-			"swat", "push", "groom", "eat", "drink", "scratch", "stalk", "stretch", "dig", "climb", "edge", "face", "more", "close"]:
+			"swat", "rise", "push", "groom", "eat", "drink", "scratch", "stalk", "stretch", "dig", "climb", "edge", "face", "more", "close"]:
 		if not only.is_empty() and not only.has(name_of): continue
 		release_all()
 		await ticks(3)
@@ -281,6 +281,21 @@ func _film_swat() -> void:
 	m.paw_target = cat.global_position + Vector3(0.03, 0.12, -0.26)
 	cat.gesture = &"swat"
 	await sheet_of("swat", 12, 2)
+
+
+## A tap of the paw while the cat lies like a loaf: it gets up and strikes.
+func _film_rise() -> void:
+	await place()
+	cat.acts.rest = &"loaf"
+	await ticks(80)
+	cat.acts.free_paw()
+	cat.gesture = &"swat"
+	m.paw_target = cat.global_transform * Vector3(0.02, 0.10, -0.30)
+	m.paw_side = 1
+	await sheet_of("rise", 12, 2)
+	cat.gesture = &""
+	m.paw_target = null
+	m.paw_side = 0
 
 
 func _film_push() -> void:

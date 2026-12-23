@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-23, T17 the 28 faults of the Codex review
+- Checked: every point against the code. 26 entries are real (24 different faults), two were left out by order. The verdicts are in `docs/briefs/T17.md`.
+- Repaired: 23 of them. Among them: the mouth took things through closed doors, a tap of the paw did nothing while the cat lay, a cat hung in the air when its post vanished, a thing that scraped down a wall did not count as fallen, a break could cost 78 ms, music had gaps while somebody spoke.
+- Built: `Keep` (files of the shared cache are written under a name of their own and renamed), `CatActs.free_paw`, `what.cancel(cat)`, `Props.follow_room`, `Props._find_lost`, `Puddle.wet`.
+- Found by wild play and repaired: a running cat stopped dead when it used something, and things outside of the walls fell for ever.
+- Proof: the new parts `t_props --only=hands,breaks,wet`, `t_gym --only=gone`, `t_sound --faults`, `_rates` in `t_motion` failed before and are ok now. `t_gym`, `t_props`, `t_use`, `t_sound`, `t_cat_house`, `t_boot` ok, wild play with seven seeds ok.
+- Not ok: `t_exit` crashes at the end since the machines of T12 (T12 knows). `t_motion`: only the loaf pose, since the new shape of T16.
+- Not done: the first start still freezes for 3 s (sound 3), the mesher has one device for one thread. Speed was not measured with `QUIET=1`. Looked at: only the cat that gets up from the loaf and strikes (`t_motion --film=rise`).
+- Lesson: a test must never damage files in `user://cache`, all sessions and the finished game read them. Mine cut a sound program in half for some seconds.
+
 ## 2026-12-23, T08c Robin goes anywhere and uses the hands
 - Built: `HumanTrip` (`go_to`: legs from door to door, pushes, pulls and shuts doors by hand), the cat in the way (round it, over it, wait, stumble), `HumanHands` (mug, book, broom, every `Leaf`, the cat on the arm), `sees`, `say` from the mouth, a sleeping Robin is solid and warm.
 - Decision: the floor map answers in pieces of 1.5 ms, the longest single piece was 3.9 ms. A whole way still costs up to 8 ms, spread over some ticks.

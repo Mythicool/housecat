@@ -21,7 +21,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T13 | Whole game: bot playthrough, speed, loading, Windows build | all | T09 T10 | open |
 | T14 | Outside reviews by Gemini (pictures, sounds) and Codex (code) | docs/reviews | T13 | open |
 | T16 | Smokey looks like a plush gray cat from the camera of the game: colour, fur, outline, paws, rest poses. See `docs/briefs/T16.md` | `src/cat/cat_body*`, `shaders/cat` | T02 | done |
-| T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | running |
+| T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | done: 24 real faults, 23 repaired, first start still freezes 3 s (sound 3) |
 
 ## Who works now (2026-12-23, 15:00)
 The user changed the Claude account at 14:35. One new main session leads, and five sessions work side by side in this folder: T08c, T12, T15, T16, T17. When one of them ends, the main session starts T09.
