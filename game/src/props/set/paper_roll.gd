@@ -117,6 +117,7 @@ func _make_way() -> void:
 	var long := 0.09
 	var p := mid
 	var way := 1.0
+	var height := 0.0022
 	var fresh := []                      # what was laid just now does not lift itself
 	for i in points:
 		fold += STEP
@@ -134,10 +135,11 @@ func _make_way() -> void:
 		var arch := sin(PI * fold / long) * 0.018
 		var cell := Vector2i((p * 28.0).round())
 		var low: float = map.get(cell, 0.0)
-		for q: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]: low = maxf(low, map.get(cell + q, 0.0) - 0.004)
+		for q: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]: low = maxf(low, map.get(cell + q, 0.0) - 0.008)
 		var y := low + 0.0022
-		y = minf(y, 0.13)
-		fresh.append([cell, y + 0.0030 + arch * 0.35])
+		height = lerpf(height, minf(y, 0.075), 0.30)          # paper sinks slowly from one fold to the next, it does not hang down like a cloth
+		y = height
+		fresh.append([cell, y + 0.0014 + arch * 0.10])
 		if fresh.size() > 7:
 			var old: Array = fresh.pop_front()
 			for q: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0)]: map[old[0] + q] = maxf(map.get(old[0] + q, 0.0), old[1])

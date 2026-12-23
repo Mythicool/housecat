@@ -22,7 +22,7 @@ void fragment() {
 	float y = UV.y * long;
 	float glint = smoothstep(0.55, 1.0, sin(y * 170.0 - game_time * 43.0 + UV.x * 12.6) * sin(y * 61.0 - game_time * 29.0));
 	ALBEDO = vec3(0.75, 0.80, 0.82);
-	ALPHA = clamp(0.10 + 0.55 * pow(e, 2.0) + 0.28 * glint, 0.0, 0.9);
+	ALPHA = clamp(0.22 + 0.60 * pow(e, 1.5) + 0.40 * glint, 0.0, 0.95);
 	ROUGHNESS = 0.04;
 	SPECULAR = 0.55;
 	if (gi_on > 0.5) {

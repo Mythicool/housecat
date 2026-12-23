@@ -22,7 +22,7 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = vec3(0.80, 0.85, 0.87);
+	ALBEDO = vec3(0.42, 0.47, 0.49);
 	ROUGHNESS = 0.05;
 	SPECULAR = 0.6;
 	if (gi_on > 0.5) {
