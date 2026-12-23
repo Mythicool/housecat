@@ -1,0 +1,298 @@
+class_name CatMotion
+extends Node
+## Moves the body of the cat. It reads the public state of Cat, turns the bones of CatBody and sets its face, once per picture. No game rules in here.
+##
+## The order in every picture: choose a still pose and give it life (CatMotionActs, CatMotionAir) -> blend from what was shown (CatMotionPoses)
+## -> paws in the world (CatMotionPaws, CatMotionGait) -> swing, lean, landing and look on top -> trunk, legs (CatMotionRig) -> tail -> face.
+##
+## Others may set the moods, purr, paw_target and paw_side, and read paw_at(), mouth(), paw_out and the signal struck.
+## A paw at work: set cat.gesture to "push" (the paw follows paw_target) or "swat" (it strikes through paw_target 0.17 s after the start, then "struck" is sent).
+## Extra poses for things to do (what.pose): rub, knead, stretch, besides the poses of the contract.
+
+signal struck(side: int, at: Vector3)            ## the paw of a swat is at its target. side: 1 right, -1 left
+
+const P := preload("res://src/cat/cat_motion_poses.gd")
+## Seconds until the old pose is gone.
+const TIMES := {&"stand": 0.32, &"walk": 0.26, &"trot": 0.22, &"run": 0.17, &"sneak": 0.30, &"stalk": 0.34, &"skid": 0.15, &"land": 0.17, &"gather": 0.10, &"air": 0.10,
+	&"climb": 0.16, &"sit": 0.44, &"loaf": 0.55, &"lie": 0.62, &"side": 0.80, &"curl": 0.95, &"stretch": 0.60, &"lunge": 0.50, &"groom": 0.42, &"eat": 0.38, &"drink": 0.38,
+	&"scratch": 0.32, &"dig": 0.30, &"knead": 0.45, &"rub": 0.40, &"push": 0.24, &"swat": 0.10, &"carried": 0.30}
+const RESTS: Array[StringName] = [&"loaf", &"lie", &"side", &"curl"]
+
+# --- set by others ---
+var cat: Cat
+var body: CatBody
+var mood_happy := 0.4            ## 0..1: tail up, slow blinks
+var mood_scared := 0.0           ## ears flat, low, tail puffed
+var mood_annoyed := 0.0          ## ears back, tail beats
+var mood_playful := 0.0          ## wide pupils, ears ahead
+var purr := 0.0                  ## 0..1, only used while the sounds of the cat are missing
+var paw_target: Variant = null   ## Vector3 or null: where the paw of push and swat goes, world
+var paw_side := 0                ## 1 right, -1 left, 0 the nearer one
+
+# --- to read ---
+var paw_out := 0.0               ## 0..1: how far a paw is taken off for push or swat
+var title: StringName = &"stand" ## the pose that is drawn. It knows more than cat.pose: gather, air, side, curl, stretch, lunge
+var cost_usec := 0
+
+var rig: CatMotionRig
+var gait: CatMotionGait
+var paws: CatMotionPaws
+var poses: CatMotionPoses
+var air: CatMotionAir
+var acts: CatMotionActs
+var tail: CatMotionTail
+var face: CatMotionFace
+var claws_out := 0.0
+var shape := PackedVector3Array()                ## the pose of this picture with everything on it
+
+var _x := Transform3D.IDENTITY
+var _t := 0.0
+var _free := PackedByteArray([0, 0, 0, 0])
+var _was_free := PackedByteArray([0, 0, 0, 0])
+var _speed := 0.0                                ## a little behind cat.speed, to feel how fast the cat gets faster
+var _gain := 0.0
+var _trail := 0.0                                ## the hips point the old way for a moment when the cat turns
+var _lean := 0.0
+var _shift := Vector3.ZERO                       ## the trunk stays above the paws
+var _sink := Vector2.ZERO                        ## how far a landing pushes down chest and hips, metres
+var _sink_v := Vector2.ZERO
+var _hit := 0.0
+var _hit_in := 0.0
+var _fresh := true
+
+
+func _ready() -> void:
+	process_priority = -5                        # after the cat (-10), before its body (0) and the camera
+	rig = CatMotionRig.new(body.skel)
+	gait = CatMotionGait.new()
+	paws = CatMotionPaws.new(cat, rig, gait)
+	poses = CatMotionPoses.new()
+	air = CatMotionAir.new(cat, rig, paws)
+	face = CatMotionFace.new(self)
+	acts = CatMotionActs.new(self)
+	tail = CatMotionTail.new(body.skel)
+	cat.landed.connect(_landed)
+
+
+func _exit_tree() -> void:
+	face.close()
+
+
+# --- for others ---
+
+## The tip of a front paw in the world. side: 1 right, -1 left.
+func paw_at(side: int) -> Vector3:
+	var i := 3 if side > 0 else 1
+	return _x * rig.tip[i]
+
+
+## Where a carried thing hangs: between the teeth, -z ahead.
+func mouth() -> Transform3D:
+	return _x * Transform3D(Basis(rig.head), rig.head_at + rig.head * Vector3(0.0, -0.014, -0.086))
+
+
+func head_at() -> Vector3:
+	return _x * rig.head_at
+
+
+# --- every picture ---
+
+func _process(delta: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	var dt := clampf(delta, 0.0004, 0.05)
+	_t += dt
+	var x := cat.get_global_transform_interpolated().orthonormalized()
+	var inv := x.affine_inverse()
+	if _fresh or x.origin.distance_to(_x.origin) > 0.35 + 16.0 * dt: _start_again(x)
+	_x = x
+	gait.tick(cat, dt)
+	_watch(dt)
+
+	var next := _choose(dt)
+	var changed := next != title
+	if changed:
+		acts.begin(next, title)
+	var old := title
+	title = next
+	var goal := P.still(&"stand" if title == &"gather" else title, acts.is_mirrored(title)).duplicate()
+	_free.fill(0)
+	paws.exact = false
+	paws.hurry = 0.0
+	paws.calm = 0.0
+	paws.slant.fill(0.0)
+	match title:
+		&"gather": air.gather(goal, _free)
+		&"air": air.fly(goal, _free, dt, inv)
+		&"climb":
+			if cat.mode == Cat.Mode.CLIMB: air.climb(goal, gait)
+			else: air.pull_up(goal, _free, inv)
+		&"land": paws.hurry = 0.085
+		&"skid": _free.fill(1)                   # braced legs that slide with the body
+		_: acts.shape(title, goal, _free, dt, inv)
+	_upright(goal)
+	if changed: poses.change(goal, _time(title, old))
+	for i in 4:
+		if _free[i] != _was_free[i] and not changed: poses.change_one(P.PAW + i, goal[P.PAW + i])
+	_was_free = _free.duplicate()
+	poses.tick(goal, dt)
+
+	_follow_hips(goal)
+	paws.tick(dt, x, goal, poses.now, _free, _gain)
+	shape = poses.now.duplicate()
+	gait.sway(shape)
+	_swing(shape, goal, dt)
+	face.look(dt, x, inv, shape)
+	rig.trunk(shape, paws.place, paws.held)
+	acts.after_trunk(poses.now)
+	_legs()
+	tail.tick(dt, cat, rig, x, inv, shape)
+	rig.write(tail.ids)
+	face.tick(dt, x, shape)
+	cost_usec = Time.get_ticks_usec() - t0
+
+
+## The cat was put somewhere else: nothing of the old place counts.
+func _start_again(x: Transform3D) -> void:
+	_fresh = false
+	paws.put_down(x, P.still(&"stand"))
+	tail.reset(x, poses.now)
+	_trail = 0.0
+	_shift = Vector3.ZERO
+
+
+func _choose(dt: float) -> StringName:
+	if cat.mode == Cat.Mode.LEAP and not cat.jump.is_empty() and float(cat.jump.t) <= 0.0: return &"gather"
+	if air.is_flying(): return &"air"
+	if cat.mode == Cat.Mode.CLIMB or cat.mode == Cat.Mode.GLIDE: return &"climb"
+	return acts.title(dt)
+
+
+func _time(now: StringName, old: StringName) -> float:
+	var s: float = TIMES.get(now, 0.3)
+	if old in RESTS and not now in RESTS and now != &"stretch": s = maxf(minf(s, 0.45), 0.26)
+	return s
+
+
+## Speeds, moods and springs that need every picture.
+func _watch(dt: float) -> void:
+	_speed += (cat.speed - _speed) * (1.0 - exp(-dt / 0.055))
+	_gain = clampf((cat.speed - _speed) / 0.055, -30.0, 22.0) if cat.mode == Cat.Mode.GROUND else 0.0
+	var ground := cat.mode == Cat.Mode.GROUND
+	var follow := 9.0 + 4.0 * absf(cat.speed)
+	_trail = clampf((_trail - (cat.turn * dt if ground else 0.0)) * exp(-follow * dt), -0.62, 0.62)
+	var lean := clampf(cat.turn * cat.speed * 0.021, -0.36, 0.36) * lerpf(0.8, 1.0, gait.gallop) if ground else 0.0
+	_lean = lerpf(_lean, lean, 1.0 - exp(-11.0 * dt))
+	if _hit_in > 0.0:
+		_hit_in -= dt
+		if _hit_in <= 0.0: _sink_v.y += _hit * 0.9
+	var steps := 2 if dt > 0.012 else 1
+	for i in steps:
+		_sink_v += (_sink * -380.0 - _sink_v * 25.0) * (dt / steps)
+		_sink += _sink_v * (dt / steps)
+	_sink = _sink.clamp(Vector2(-0.02, -0.02), Vector2(0.058, 0.065))
+	var claws := 0.0
+	if title == &"climb" or title == &"scratch" or cat.mode == Cat.Mode.CLIMB: claws = 1.0
+	elif title == &"swat": claws = 0.35 + 0.6 * mood_annoyed
+	elif title == &"air": claws = 0.8 if not cat.jump.is_empty() and (cat.jump.kind == &"cling" or cat.jump.kind == &"catch" or cat.jump.kind == &"pounce") else 0.25
+	elif cat.skid > 0.3 or title == &"knead" or title == &"dig": claws = 0.5
+	elif title == &"stretch": claws = 0.7
+	claws_out = claws
+	var asleep := title == &"curl" or title == &"side"
+	tail.tip = maxf(maxf(0.9 * maxf(cat.wiggle, 0.3) if cat.stalking else 0.0, mood_annoyed * 0.9), maxf(0.10 if title == &"sit" or title == &"loaf" or title == &"lie" else 0.0, 0.5 * acts.twitch)) * (0.5 if asleep else 1.0)
+	tail.lash = smoothstep(0.45, 1.0, mood_annoyed) * (0.0 if asleep else 1.0)
+	if face.purr == null and fposmod(_t, 2.0) < dt and World.main: face.purr = World.main.get_node_or_null("CatSounds")
+
+
+func _landed(fall_speed: float, _height: float) -> void:
+	_hit = clampf(fall_speed * 0.30, 0.12, 1.7)
+	_sink_v.x += _hit
+	_hit_in = 0.045
+
+
+## What all standing and going poses share: low roofs, a flag of joy, a thing in the mouth.
+func _upright(goal: PackedVector3Array) -> void:
+	var stands := title == &"stand" or title == &"walk" or title == &"trot" or title == &"push" or title == &"swat"
+	var goes := stands or title == &"run" or title == &"sneak" or title == &"land"
+	if goes:
+		var low := cat.draw_crouch if title != &"sneak" else clampf(cat.draw_crouch * 2.0 - 1.0, 0.0, 1.0)
+		if low > 0.01:
+			var flat := P.still(&"crawl")
+			for i in P.SIZE: goal[i] = goal[i].lerp(flat[i], low)
+	if stands:
+		var joy := mood_happy + 0.17 * sin(_t * 0.13 + 0.6) + 0.14 * sin(_t * 0.31) - mood_scared - mood_annoyed
+		var flag := smoothstep(0.22, 0.72, joy) * (1.0 - cat.draw_crouch) * smoothstep(0.3, 0.6, cat.roof)
+		if title == &"push" or title == &"swat": flag *= 0.4
+		goal[P.TAIL_UP] = goal[P.TAIL_UP].lerp(Vector3(1.12, 1.42, 0.55), flag)
+		goal[P.TAIL_SIDE] = goal[P.TAIL_SIDE].lerp(Vector3(0.0, 0.06, 0.5), flag)
+		tail.shiver = smoothstep(0.8, 1.0, mood_happy) * flag
+	else: tail.shiver = 0.0
+	var fear := maxf(mood_scared, face.fright * 0.8)
+	if goes and fear > 0.01:
+		goal[P.HIPS].y -= 0.035 * fear
+		goal[P.TURN].x -= 0.05 * fear
+		goal[P.NECK] -= Vector3(0.40, 0.30, 0.0) * fear
+		goal[P.TAIL_UP] = goal[P.TAIL_UP].lerp(Vector3(-0.95, -0.75, -0.1), fear * (1.0 - face.fright * 0.7))
+	if goes and is_instance_valid(cat.holding):
+		goal[P.NECK] += Vector3(0.26, 0.22, 0.0)
+		goal[P.HEAD].x += 0.10
+		goal[P.LOOK].y *= 0.4
+
+
+## The hind paws belong below the hips, also while these swing out in a turn.
+func _follow_hips(goal: PackedVector3Array) -> void:
+	if cat.mode != Cat.Mode.GROUND: return
+	for i in [0, 2]:
+		goal[P.PAW + i].x += 0.055 * _trail
+		goal[P.LAY + i].y += 0.6 * _trail
+	for i in [1, 3]: goal[P.LAY + i].y -= 0.3 * _trail
+
+
+## Everything that the body does on top of its pose: it bends into the turn, leans, gives way after a landing and follows the slope.
+func _swing(p: PackedVector3Array, goal: PackedVector3Array, dt: float) -> void:
+	p[P.TURN].y += _trail
+	p[P.LOW].y -= 0.62 * _trail
+	p[P.HIGH].y -= 0.73 * _trail
+	p[P.HIPS].x += 0.055 * _trail - 0.12 * sin(_lean)
+	p[P.TURN].z += _lean
+	if cat.mode != Cat.Mode.GROUND:
+		p[P.HIPS].y -= _sink.y
+		p[P.TURN].x += (_sink.y - _sink.x) / CatMotionRig.BACK
+		return
+	var off := Vector3.ZERO
+	if not gait.moving and _free.count(0) == 4:
+		for i in 4: off += paws.place[i] - goal[P.PAW + i]
+		off *= 0.25 * 0.45
+	off.y = 0.0
+	_shift = _shift.lerp(off.limit_length(0.03), 1.0 - exp(-7.0 * dt))
+	p[P.HIPS] += _shift
+	var push := clampf(_gain * 0.0021, -0.030, 0.026)
+	p[P.HIPS].z -= push
+	p[P.HIPS].y -= absf(push) * 0.35 + _sink.y
+	p[P.TURN].x += clampf(_gain * 0.0055, -0.09, 0.11) + (_sink.y - _sink.x) / CatMotionRig.BACK
+	p[P.LOW].x -= (_sink.x + _sink.y) * 1.6
+	p[P.HIGH].x += (_sink.x + _sink.y) * 0.5
+	p[P.NECK].x -= _sink.x * 2.0
+	if title == &"stand" or title == &"sit" or title == &"loaf" or title == &"lie":
+		p[P.HIGH].x += 0.010 * body.breath
+		p[P.NECK].x -= 0.008 * body.breath
+	var slope := cat.draw_tilt
+	if absf(slope) > 0.002:
+		p[P.HIPS] = Quaternion(Vector3.RIGHT, slope) * p[P.HIPS]
+		p[P.TURN].x += slope
+		p[P.NECK] += Vector3(0.45, 0.25, 0.0) * slope
+	p[P.HIPS].y += cat.draw_lift
+
+
+func _legs() -> void:
+	for i in 4:
+		var front := i & 1 == 1
+		var lay := shape[P.LAY + i]
+		var foot := paws.foot[i]
+		var at := paws.place[i]
+		var soft := 1.0 - lay.z if front else shape[P.BEND].z
+		if soft > 0.0 and paws.state[i] == CatMotionPaws.HELD:
+			var over := rig.chest if front else rig.hips
+			foot = foot.slerp(over * Quaternion(Vector3.UP, lay.y), soft)
+			at = poses.now[P.PAW + i] + foot * Vector3(0.0, CatMotionRig.SOLE, 0.0)
+		var lift := (paws.load_[i] - 0.5) * 2.0 * lerpf(0.0045, 0.010, gait.sneak) * gait.go
+		rig.leg(i, at, foot, lay.x + (paws.flex[i] if front else paws.flex[i] * lay.z), lay.z, paws.flex[i], shape[P.BEND].y if front else shape[P.BEND].x, paws.toe[i], lift, paws.grip[i])
