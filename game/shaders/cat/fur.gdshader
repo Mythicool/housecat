@@ -46,13 +46,15 @@ void vertex() {
 vec2 strand(vec3 p, float h, vec4 tuft) {
 	vec3 way = (tuft.xyz * 2.0 - 1.0) * 1.6 * tuft_tile / 16.0;
 	vec2 s = texture(strands, (p + way * clump * h * h) / (strand_tile * mix(1.0, 0.72, part.x))).rg;
-	return vec2(s.r * mix(0.80, 1.06, tuft.a) * 1.12, s.g);
+	return vec2(s.r * tuft.a * 1.12, s.g);
 }
 
 void fragment() {
 	float h = root.w;
 	vec3 at = root.xyz;
 	vec4 tuft = texture(tufts, at / tuft_tile);
+	float lump = texture(tufts, at / (tuft_tile * 3.1) + 0.37).a;
+	tuft.a = mix(0.66, 1.04, tuft.a) * mix(0.80, 1.10, lump);       // tufts and larger lumps of uneven height
 	vec2 s = strand(at, h, tuft);
 	if (h > s.x && STEPS > 0) {
 		// Between this layer and the next one down: follow the line of sight, so a hair is a line and not a row of dots.
@@ -78,7 +80,9 @@ void fragment() {
 	float seam = smoothstep(0.0, 0.20, s.x - h);              // a hair is round: its sides turn away and are darker
 	float calm = 0.72 * part.x;                               // on the face the single hairs do the drawing
 	ALBEDO = hair_color(at * 1000.0, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.50, 1.06, seam), 0.90, calm) * mix(1.0, 0.45, wet);
-	cover_ = (1.0 - h) * long_ * 1000.0;
+	// From far away single hairs melt together. Then what counts is how the coat looks on average: mostly tips.
+	float melt = smoothstep(0.22, 0.75, length(dFdx(root.xyz)) * 1000.0);
+	cover_ = mix((1.0 - h) * long_ * 1000.0, 3.2, melt * 0.85);
 	AO = exp(-cover_ * 0.11);
 	AO_LIGHT_AFFECT = 0.0;
 	ROUGHNESS = 0.8;

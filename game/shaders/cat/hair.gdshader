@@ -14,6 +14,7 @@ uniform float tuft_tile = 0.045;
 uniform float clump = 0.55;
 uniform float thick = 0.000085;           // metres
 uniform float amount = 1.0;
+const float THIN = 0.45;                  // no ribbon is thinner than this many pixels
 varying vec3 tone;
 
 void vertex() {
@@ -41,7 +42,7 @@ void vertex() {
 	hair = normalize(m * (n * sin(now) + t * cos(now)));
 	vec3 nv = normalize(m * n), eye = normalize(-at.xyz);
 	float pixel = 2.0 * -at.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
-	float want = thick * mix(1.0, 0.72, CUSTOM1.x) * (1.0 - 0.75 * s * s), wide = max(want, pixel * 0.8);
+	float want = thick * mix(1.0, 0.72, CUSTOM1.x) * (1.0 - 0.75 * s * s), wide = max(want, pixel * THIN);
 	vec3 across = normalize(cross(hair, eye));
 	at.xyz += across * side * wide * 0.5;
 	VERTEX = (inverse(MODELVIEW_MATRIX) * at).xyz;
@@ -52,7 +53,9 @@ void vertex() {
 	tone *= mix(1.0, 0.45, wet);
 	// thin hairs that would be smaller than a pixel become fewer, not dimmer, so nothing flickers
 	float root_pixel = 2.0 * -(MODELVIEW_MATRIX * vec4(v, 1.0)).z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
-	bool gone = r2.y > amount * clamp(thick / (root_pixel * 0.8) * 1.6, 0.0, 1.0) || dot(nv, eye) < -0.45 || long_ < 0.0012;
+	float share = clamp(thick / (root_pixel * THIN) * 1.25, 0.0, 1.0), facing = dot(nv, eye);
+	tone = mix(tone, hair_color(mm, CUSTOM1, COLOR.g, 0.8, 0.5), free_ ? 0.0 : 0.6 * smoothstep(1.0, 0.4, share));
+	bool gone = r2.y > amount * share || facing < -0.45 || long_ < 0.0012;
 	if (!free_ && CUSTOM1.x > 0.5) {
 		vec2 bare = bare_at(mm - vec3(0.0, EYE_AT.yz));
 		if (max(bare.x, bare.y) > 0.2 || nose_solid(mm - vec3(0.0, EYE_AT.yz)) < 0.9) gone = true;
