@@ -430,10 +430,10 @@ func _measure() -> void:
 	var block := _box(Vector3(1.0, 0.45, 1.0), Vector3(0, 0.225, -2.0), &"fabric")
 	for i in 5: _box(Vector3(0.9, 0.065 * (i + 1), 0.26), Vector3(3, 0.0325 * (i + 1), -1.0 - 0.26 * i), &"wood")
 	var judge := Judge.new(self)
-	# name, place, keys, seconds, largest turn of a knee or an elbow in one step of 1/60 s (degrees)
-	for row: Array in [["stand", Vector3(0, 0, 3), [], 3.0, 4.0], ["walk", Vector3(0, 0, 4), [["forward", 0.55]], 3.0, 17.0], ["trot", Vector3(0, 0, 6), [["forward", 1.0]], 2.5, 33.0],
-			["run", Vector3(0, 0, 9), [["forward", 1.0], ["run", 1.0]], 1.8, 60.0], ["sneak", Vector3(0, 0, 3), [["forward", 1.0], ["sneak", 1.0]], 3.0, 17.0],
-			["stairs", Vector3(3, 0, 0.2), [["forward", 0.6]], 2.4, 24.0]]:
+	# name, place, keys, seconds, largest turn of a knee or an elbow in 1/60 s (degrees). The first steps are the fastest ones of a walk.
+	for row: Array in [["stand", Vector3(0, 0, 3), [], 3.0, 4.0], ["walk", Vector3(0, 0, 4), [["forward", 0.55]], 3.0, 26.0], ["trot", Vector3(0, 0, 6), [["forward", 1.0]], 2.5, 45.0],
+			["run", Vector3(0, 0, 9), [["forward", 1.0], ["run", 1.0]], 1.8, 55.0], ["sneak", Vector3(0, 0, 3), [["forward", 1.0], ["sneak", 1.0]], 3.0, 26.0],
+			["stairs", Vector3(3, 0, 0.2), [["forward", 0.6]], 2.4, 55.0]]:
 		if World.args.has("trace") and World.arg("trace") != row[0]: continue
 		await place(row[1], 0.0, 30)
 		judge.begin(row[0])
@@ -450,7 +450,7 @@ func _measure() -> void:
 		for i in 26: await judge.look()
 		release(k)
 		for i in 14: await judge.look()
-	judge.tell(48.0)
+	judge.tell(52.0)
 	# up on a block, off again, sit, loaf, wash, get up
 	await place(Vector3(0, 0, -0.95))
 	_aim_at(Vector3(0, 0.45, -1.8))

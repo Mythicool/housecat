@@ -45,7 +45,8 @@ var _goal := PackedVector3Array()        ## where it will land, world
 var _goal_s := PackedVector3Array()      ## the same in the space that the cat will have then
 var _aside := PackedVector3Array()       ## how much of that is for an edge
 var _goal_up := PackedVector3Array()
-var _way_from := PackedVector3Array()
+var _yaw_from := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])       ## how the paw was turned when it lifted, in the space of the cat
+var _yaw_goal := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])       ## how it will be turned when it lands
 var _way_to := PackedVector3Array()
 var _goal_on: Array[Node3D] = [null, null, null, null]
 var _on: Array[Node3D] = [null, null, null, null]
@@ -72,6 +73,7 @@ var _nudge := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vect
 var _homes := PackedVector3Array()
 var _yaws := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _x := Transform3D.IDENTITY
+var _x_was := Transform3D.IDENTITY       ## the same in the picture before
 var _inv := Transform3D.IDENTITY
 var _v := Vector3.ZERO                   ## speed of the cat in its own space
 var _gain := 0.0                         ## how fast it gets faster, along the body
@@ -83,7 +85,7 @@ func _init(of: Cat, r: CatMotionRig, g: CatMotionGait) -> void:
 	cat = of
 	rig = r
 	gait = g
-	for l: PackedVector3Array in [at, up, way, place, _from, _from_s, _out_s, _in_s, _goal, _goal_s, _aside, _goal_up, _way_from, _way_to, _mark, _homes]: l.resize(4)
+	for l: PackedVector3Array in [at, up, way, place, _from, _from_s, _out_s, _in_s, _goal, _goal_s, _aside, _goal_up, _way_to, _mark, _homes]: l.resize(4)
 	up.fill(Vector3.UP)
 	_goal_up.fill(Vector3.UP)
 
@@ -103,6 +105,7 @@ func put_down(x: Transform3D, goal: PackedVector3Array) -> void:
 ## x: the cat as it is drawn. goal: the pose that is wanted. now: what is shown. free: 1 for each paw that the pose takes off the floor.
 ## num: the numbers of the controller, see CatMotion.
 func tick(dt: float, x: Transform3D, goal: PackedVector3Array, now: PackedVector3Array, free: PackedByteArray, num: PackedFloat32Array, gain: float) -> void:
+	_x_was = _x
 	_x = x
 	_inv = x.affine_inverse()
 	_dt = dt
@@ -132,9 +135,9 @@ func tick(dt: float, x: Transform3D, goal: PackedVector3Array, now: PackedVector
 func _let_go(i: int) -> void:
 	foot[i] = rig.sole[i]
 	_blend[i] = 1
-	var p := _x * (rig.paw[i] - foot[i] * Vector3(0.0, CatMotionRig.SOLE, 0.0))
+	var p := _x_was * (rig.paw[i] - foot[i] * Vector3(0.0, CatMotionRig.SOLE, 0.0))
 	_find_floor(i, p)
-	if _goal[i].distance_to(p) < 0.012 and (foot[i] * Vector3.UP).y > 0.9:
+	if _goal[i].distance_to(p) < 0.014 and (foot[i] * Vector3.UP).y > 0.9:
 		_way_to[i] = _x.basis * (foot[i] * Vector3.FORWARD)
 		_put(i)
 	else: _lift(i, p, true)
@@ -174,7 +177,7 @@ func _stand(i: int, dt: float) -> void:
 ## A paw lifts when its time in the cycle has come, or when it is as far behind as it gets in a full stride. It lands when its next time to stand begins.
 func _travel(dt: float) -> void:
 	var swing := 1.0 - gait.duty
-	var most_behind := gait.duty * gait.stride * 0.5 * 1.08 + 0.012
+	var most_behind := minf(gait.duty * gait.stride * 0.5 * 1.08 + 0.012, 0.05 + 0.25 * _v.length())       # less when the cat almost turns on the spot
 	var back := -_v.normalized()
 	for i in 4:
 		var f := fposmod(gait.phase - gait.land[i], 1.0)
@@ -191,7 +194,8 @@ func _travel(dt: float) -> void:
 			var beside := (off - back * behind).length()
 			var h := _inv.basis * way[i]
 			var twist := absf(angle_difference(atan2(-h.x, -h.z), _yaws[i]))
-			if not due and behind < most_behind and beside < 0.055 and twist < 0.9 and not ((behind > 0.0 or beside > 0.03) and _too_far(i)): continue
+			var crossed := s.x * (1.0 if i < 2 else -1.0)             # how far it is on the wrong side of the body
+			if not due and behind < most_behind and beside < 0.055 and twist < 0.9 and crossed < 0.03 and not ((behind > 0.0 or beside > 0.03) and _too_far(i)): continue
 			_lift(i, at[i], false)
 			_span[i] = clampf(1.0 - f, swing * 0.72, swing * 1.3)
 			_out_s[i] = (_drift(_from_s[i]) * (_span[i] * gait.cycle)).limit_length(1.1)
@@ -200,7 +204,7 @@ func _travel(dt: float) -> void:
 		if _by_time[i]: u[i] += part
 		else:
 			var want := 1.0 if f < 0.5 and u[i] > 0.4 else 1.0 - (1.0 - f) / _span[i]
-			u[i] = clampf(want, u[i] + part * 0.5, u[i] + part * 1.6)
+			u[i] = clampf(want, u[i] + part * 0.5, u[i] + part * lerpf(1.0, 1.7, minf(u[i] * 2.0, 1.0)))
 			_time[i] = clampf(time, 0.09, 0.20)              # when the cat stops now, the step ends by time
 		if u[i] >= 0.999:
 			_come_down(i)
@@ -223,8 +227,10 @@ func _settle(dt: float) -> void:
 		u[i] += dt / _time[i]
 		if u[i] >= 0.999: _come_down(i)
 		else: _aim(i, (1.0 - u[i]) * _time[i], time * 0.7 if quick else 0.0)
-	for i in 4:                                              # out of reach: it cannot wait for its turn
-		if state[i] == DOWN and _too_far(i): _step(i, minf(time, 0.12), 0.0)
+	for i in 4:                                              # out of reach, or far off after a quick turn: it cannot wait for its turn
+		if state[i] != DOWN: continue
+		var off := _inv * at[i] - _homes[i]
+		if _too_far(i) or off.x * off.x + off.z * off.z > 0.0095: _step(i, minf(time, 0.12), 0.0)
 	if ups() >= (2 if quick or exact or hurry > 0.0 else 1): return
 	var worst := 1.0
 	var who := -1
@@ -259,7 +265,8 @@ func _lift(i: int, from: Vector3, from_air: bool) -> void:
 	_from[i] = from
 	_from_s[i] = _inv * from
 	_out_s[i] = Vector3.ZERO
-	_way_from[i] = way[i] if not from_air else _x.basis * _heading(_yaws[i])
+	var h0 := _inv.basis * way[i]
+	_yaw_from[i] = atan2(-h0.x, -h0.z) if not from_air else _yaws[i]
 	_from_air[i] = 1 if from_air else 0
 	_by_time[i] = _from_air[i]
 	_foot_from[i] = foot[i]
@@ -304,12 +311,12 @@ func _aim(i: int, t: float, half: float) -> void:
 	_goal_s[i] = _goal_s[i].lerp(home, soft)
 	var secs := _time[i] if _by_time[i] or not gait.moving else _span[i] * gait.cycle
 	_in_s[i] = _in_s[i].lerp((_drift(home) * secs).limit_length(1.1), soft)
-	_way_to[i] = _x.basis * _heading(_yaws[i] + a + b)
+	_yaw_goal[i] = lerpf(_yaw_goal[i], _yaws[i] + b, soft)
 	var p := _x * (_goal_s[i].rotated(Vector3.UP, a) + ((_v + v) * (0.5 * t)).limit_length(0.55).rotated(Vector3.UP, a * 0.5))
 	var n := _x.basis.y
 	if _look[i] % 2 == 1:
 		_find_floor(i, p)
-		if cat.mode == Cat.Mode.GROUND and u[i] < 0.6 and (_look[i] == 1 or absf(_goal[i].y - _scanned[i]) > 0.012): _scan(i)
+		if cat.mode == Cat.Mode.GROUND and u[i] < 0.6 and not _from_air[i] and (_look[i] == 1 or absf(_goal[i].y - _scanned[i]) > 0.012): _scan(i)
 	else: _goal[i] = p + _x.basis * _aside[i].rotated(Vector3.UP, a) + n * (_goal[i] - p).dot(n)
 	var c := (_inv.basis * (_goal[i] - p)).rotated(Vector3.UP, -a)
 	_aside[i] = _aside[i].lerp(Vector3(c.x, 0.0, c.z), 1.0 - exp(-24.0 * _dt))
@@ -319,7 +326,7 @@ func _aim(i: int, t: float, half: float) -> void:
 func _in_reach(i: int, p: Vector3) -> Vector3:
 	var foot_at := p + Vector3(0.0, CatMotionRig.SOLE, 0.0)
 	var w := foot_at - rig.joint_for(i, foot_at)
-	var most := rig.reach[i] - 0.007
+	var most := rig.reach[i] - 0.007 - minf(0.2 * absf(_rise[i]), 0.012)         # on stairs the trunk goes up at the same time
 	var flat := Vector3(w.x, 0.0, w.z)
 	var wide := sqrt(maxf(most * most - w.y * w.y, 0.0025))
 	return p if flat.length() <= wide else p - flat * (1.0 - wide / flat.length())
@@ -374,6 +381,7 @@ func _come_down(i: int) -> void:
 	var h := _feel(p + n * 0.05, p - n * 0.05)
 	_goal[i] = h.position if not h.is_empty() else p
 	if not h.is_empty(): _goal_up[i] = h.normal
+	_way_to[i] = _x.basis * _heading(_yaw_goal[i])
 	_put(i)
 
 
@@ -477,9 +485,7 @@ func _result(i: int, now: PackedVector3Array, dt: float) -> void:
 		_was_up[i] = s.y - from_y
 		if _from_air[i] and from_y > 0.05: s.z -= sin(PI * t) * 0.4 * from_y          # from the face to the floor: around, not through the chest
 		n = _inv.basis * up[i].lerp(_goal_up[i], smoothstep(0.3, 0.8, t))
-		var yaw_a := _inv.basis * _way_from[i]
-		var yaw_b := _inv.basis * _way_to[i]
-		d = _heading(lerp_angle(atan2(-yaw_a.x, -yaw_a.z), atan2(-yaw_b.x, -yaw_b.z), e))
+		d = _heading(lerpf(_yaw_from[i], _yaw_goal[i], e))
 		fold = smoothstep(0.0, 0.40, t) * (1.0 - smoothstep(0.42, 0.86, t)) * clampf(_high[i] / 0.03, 0.4, 1.35)
 		off = smoothstep(0.0, 0.14, t) * (1.0 - smoothstep(0.84, 1.0, t))
 		held[i] = 0.0
@@ -514,4 +520,4 @@ func _result(i: int, now: PackedVector3Array, dt: float) -> void:
 
 ## How far the toes may hang down (-) when the sole is this high, without going into the floor.
 static func _hang(high: float) -> float:
-	return 0.38 - asin(clampf((high + CatMotionRig.SOLE) / 0.0217, 0.0, 1.0))
+	return 0.38 - asin(clampf((high + CatMotionRig.SOLE - 0.002) / 0.0217, 0.0, 1.0))
