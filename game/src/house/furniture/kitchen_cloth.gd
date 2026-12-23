@@ -18,16 +18,24 @@ static func towel(k: Kit, at: Transform3D, width: float, front: float, back: flo
 		var hang := maxf(-s, s - arc)
 		var side := 1.0 if s > arc * 0.5 else -1.0
 		var a := clampf(s / arc, 0.0, 1.0) * PI
-		var soft := clampf(hang / 0.16, 0.0, 1.0)
-		var wave := soft * (0.0055 * sin(u * 15.0 + n.get_noise_2d(s, side) * 2.0) + 0.012 * n.get_noise_2d(u * 0.9, s * 1.2 + side * 4.0))
-		x *= 1.0 - 0.035 * soft + 0.02 * n.get_noise_1d(s * 2.0)
-		return Vector3(x, (r + 0.002) * sin(a) - maxf(hang, 0.0) - r - 0.0015 * soft * absf(x) * 8.0, side * (r + 0.002) * absf(cos(a)) + wave + 0.004 * soft * side)
+		var soft := smoothstep(0.0, 0.20, hang)                     # folds grow from the bar down
+		var low := hang / (front if side > 0.0 else back)
+		var turn := u * TAU + 0.5 * n.get_noise_2d(s * 0.8, side * 3.0)
+		var fold := 0.62 * sin(turn * 1.55 + 0.9) + 0.38 * sin(turn * 2.9 + 2.3 + 0.8 * low)
+		fold = signf(fold) * pow(absf(fold), 0.8)                   # round backs, narrow valleys
+		# the front leans forward and the back hangs flatter, so the two halves never cut through each other
+		var wave := soft * ((0.009 + 0.0125 * fold) if side > 0.0 else (-0.003 + 0.0045 * fold)) + 0.006 * soft * n.get_noise_2d(u * 0.9, s * 1.2 + side * 4.0)
+		var corner := pow(absf(u * 2.0 - 1.0), 5.0) * smoothstep(0.72, 1.0, low) * side
+		x *= 1.0 - 0.085 * soft + 0.02 * n.get_noise_1d(s * 2.0)    # folds take away width
+		x += 0.010 * soft * side * low
+		var y := (r + 0.002) * sin(a) - hang * (1.0 + 0.055 * (u - 0.5) * side) - r - 0.004 * soft * fold + 0.010 * corner
+		return Vector3(x, y, side * (r + 0.002) * absf(cos(a)) + wave + maxf(corner, 0.0) * 0.012)
 	# strips side by side: cloth, stripe, cloth ... They share their edges, so the stripes follow every fold
 	var cuts := [0.0, 0.055, 0.085, 0.105, 0.120, 0.880, 0.895, 0.915, 0.945, 1.0]
 	for i in cuts.size() - 1:
 		var a: float = cuts[i]
 		var b: float = cuts[i + 1]
-		k.sheet(14 if b - a > 0.5 else 1, 26, func(u: float, v: float) -> Vector3: return over.call(lerpf(a, b, u), v), at, P.m(k, &"cotton", colors[i % 2], 2.0), Vector2(width * (b - a), all), 0.0028)
+		k.sheet(30 if b - a > 0.5 else 2, 30, func(u: float, v: float) -> Vector3: return over.call(lerpf(a, b, u), v), at, P.m(k, &"cotton", colors[i % 2], 2.0), Vector2(width * (b - a), all), 0.0028)
 
 
 ## A linen blind, pulled up into soft folds. at: middle of the upper edge, +z looks into the room.

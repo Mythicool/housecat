@@ -31,7 +31,7 @@ var exposure := 0.0              ## what the eye makes of the brightness of the 
 
 ## When the lamps of the house burn: [on, off, brightness]. Lamps that are not listed wait for switch().
 const HOURS := {
-	&"ceiling_kitchen": [[6.6, 8.2, 0.8], [16.1, 22.0, 0.4]], &"ceiling_living": [[16.1, 22.6, 1.0]], &"ceiling_hall": [[16.1, 22.6, 1.0], [22.6, 7.4, 0.12]],
+	&"ceiling_kitchen": [[6.6, 8.2, 0.8], [16.1, 22.0, 0.4]], &"ceiling_living": [[16.1, 22.6, 1.0]], &"ceiling_hall": [[16.1, 22.6, 1.0], [22.6, 7.4, 0.08]],
 	&"ceiling_entry": [[17.0, 21.0, 0.8]], &"ceiling_bedroom": [[6.5, 7.6, 0.8], [21.6, 22.6, 0.8]], &"ceiling_office": [[8.6, 9.6, 0.8], [15.8, 17.2, 1.0]],
 	&"ceiling_bath": [[7.7, 8.4, 1.0], [22.0, 22.4, 1.0]], &"street": [[16.0, 8.0, 1.0]],
 }

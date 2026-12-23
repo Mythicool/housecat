@@ -87,7 +87,7 @@ static func _oven(root: Node3D, f: Transform3D, front: float) -> void:
 	k.box(Vector3(w, h, deep - 0.004), Vector3(0, h * 0.5, -deep * 0.5 + 0.002), P.enamel(k), 0.005)
 	k.box(Vector3(0.40, 0.285, 0.003), Vector3(0, 0.275, 0.0012), P.black_glass(k), 0.0012)
 	var q := Vector2(0.2025, 0.145)
-	k.trim([[0.0, 0.0], [0.0, 0.0035], [-0.007, 0.0035], [-0.007, 0.0]], [Vector3(-q.x, 0.275 - q.y, 0.0), Vector3(q.x, 0.275 - q.y, 0.0), Vector3(q.x, 0.275 + q.y, 0.0), Vector3(-q.x, 0.275 + q.y, 0.0)], Vector3.BACK, P.m(k, &"chrome"), true, 0.001)
+	k.trim([[0.0, 0.0], [0.0, 0.0030], [-0.010, 0.0030], [-0.010, 0.0]], [Vector3(-q.x, 0.275 - q.y, 0.0), Vector3(q.x, 0.275 - q.y, 0.0), Vector3(q.x, 0.275 + q.y, 0.0), Vector3(-q.x, 0.275 + q.y, 0.0)], Vector3.BACK, P.m(k, &"brushed_metal", Color(0.86, 0.85, 0.83)), true, 0.0)       # chrome with a bevel this thin breaks into dashes from one metre away
 	k.box(Vector3(w - 0.05, h - 0.06, 0.006), Vector3(0, h * 0.5, -deep + 0.001), P.m(k, &"gloss", Color(0.05, 0.05, 0.055)), 0.002)
 	P.bar(k, Vector3(-0.235, 0.505, 0.0), Vector3(0.235, 0.505, 0.0), 0.046, 0.0085, P.m(k, &"chrome"))
 	KitchenCloth.towel(k, Kit.put(-0.075, 0.5135, 0.046), 0.27, 0.36, 0.24, [Color(0.93, 0.91, 0.85), Color(0.62, 0.30, 0.24)], 0.0100)
