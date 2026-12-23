@@ -341,6 +341,17 @@ func _solid_under(p: Vector3) -> bool:
 	return _look_down(p.x, p.z, p.y + 0.05, p.y - 0.045)
 
 
+## Is there a floor on both sides of the place, along this line? When one side is missing the place moves to the other one. Returns 0 to 2.
+func _both_sides(s: Spot, way: Vector3) -> int:
+	var one := _solid_under(s.at + way * 0.06)
+	var two := _solid_under(s.at - way * 0.06)
+	if one == two: return 2 if one else 0
+	var back := way * (0.055 if one else -0.055)
+	if not _solid_under(s.at + back * 2.0) or not _room_at(s.at + back): return 1
+	s.hold(s.body, s.at + back)
+	return 2
+
+
 func _room_at(p: Vector3) -> bool:
 	_ball.transform.origin = p + Vector3.UP * CatArc.BALL_UP
 	return cat.space.intersect_shape(_ball, 1).is_empty()
@@ -354,8 +365,8 @@ func _fits(s: Spot) -> bool:
 		s.hold(s.body, s.at - dir * 0.05)       # a narrow board: closer to the edge
 		if not _solid_under(s.at) or not _room_at(s.at): return false
 	var across := Vector3(-dir.z, 0.0, dir.x)
-	var along := int(_solid_under(s.at + dir * 0.055)) + int(_solid_under(s.at - dir * 0.055))
-	var beside := int(_solid_under(s.at + across * 0.055)) + int(_solid_under(s.at - across * 0.055))
+	var along := _both_sides(s, dir)
+	var beside := _both_sides(s, across)
 	if along + beside < 3 and along < 2 and beside < 2: return false
 	var h := s.at + Vector3.UP * 0.16
 	if cat.ray(h, h + dir * (Cat.NOSE + 0.02)).is_empty(): return true

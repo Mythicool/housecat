@@ -72,6 +72,7 @@ func go(to: Vector3, near := 0.06, run := false, seconds := 9.0) -> bool:
 		var off := absf(wrapf(yaw_to(cat.global_position, to) - cam.yaw, -PI, PI))
 		var want := 1.0 if far > 0.5 else clampf(0.42 + far * 0.9, 0.42, 0.9)
 		if off > 0.5: want = 0.0
+		if cat.ground_move.blocked > 0.6 and left % 40 == 0: t.press("jump", 0.05)      # something stands in the way: up and over it
 		if run and far < 1.6:
 			t.release("run")
 			run = false
