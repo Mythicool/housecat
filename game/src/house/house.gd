@@ -1,0 +1,26 @@
+class_name House
+extends Node3D
+## The empty house. World.house. Rooms get their furniture from other files, which add their nodes here.
+
+var doors := {}                  ## name of the opening -> Door
+
+
+func build_shell() -> void:
+	name = "House"
+	Shell.new().build(self)
+	for n: StringName in Plan.OPENINGS:
+		var o: Dictionary = Plan.OPENINGS[n]
+		match o.kind:
+			"door", "front":
+				var d := Door.make(n, o)
+				doors[n] = d
+				add_child(d)
+			"window": Openings.window(self, n, o)
+			"slider": Openings.slider(self, n, o)
+	Openings.finish_panes(self)
+
+
+func build_fixtures() -> void:
+	Fixtures.radiators(self)
+	Fixtures.plates(self)
+	Fixtures.ceiling_lamps(self)

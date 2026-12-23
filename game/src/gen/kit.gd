@@ -96,7 +96,7 @@ func box(size: Vector3, at: Variant, mat: Variant, bevel := -1.0) -> void:
 			var a := base + j * k + i
 			tri.append(Vector3(a, a + 1, a + k + 1))
 			tri.append(Vector3(a, a + k + 1, a + k))
-	_add(mat, xf, v, n, t, uv, tri)
+	raw(mat, xf, v, n, t, uv, tri)
 
 
 ## Turned on a lathe: points [radius, height] from the bottom to the top. Hollow things go up outside and down inside. round: radius of the corners.
@@ -134,7 +134,7 @@ func lathe(profile: Array, at: Variant, mat: Variant, round := 0.0015, sides := 
 			var b := a + m + 1
 			if p[j].x > 1e-5: tri.append(Vector3(a, b + 1, a + 1))
 			if p[j + 1].x > 1e-5: tri.append(Vector3(a, b, b + 1))
-	_add(mat, xf, v, n, t, uv, tri)
+	raw(mat, xf, v, n, t, uv, tri)
 
 
 ## A round bar standing on `at`.
@@ -232,7 +232,7 @@ func tube(points: Array, radius: Variant, at: Variant, mat: Variant, smooth := t
 			var b := a + m + 1
 			tri.append(Vector3(a, b, b + 1))
 			tri.append(Vector3(a, b + 1, a + 1))
-	_add(mat, xf, v, n, t, uv, tri)
+	raw(mat, xf, v, n, t, uv, tri)
 
 
 ## A straight round bar between two points.
@@ -314,7 +314,7 @@ func extrude(outline: Array, depth: float, at: Variant, mat: Variant, bevel := 0
 			var cw := (inset[c] - inset[a]).cross(inset[d] - inset[a]) < 0.0
 			if cw == (s > 0.0): tri.append(Vector3(base + a, base + c, base + d))
 			else: tri.append(Vector3(base + a, base + d, base + c))
-	_add(mat, xf, v, n, t, uv, tri)
+	raw(mat, xf, v, n, t, uv, tri)
 
 
 ## A board lying flat (x by z, thickness y) with round corners.
@@ -401,7 +401,7 @@ func trim(profile: Array, path: Array, up: Vector3, mat: Variant, closed := fals
 				var z := v[base + cut[i + 2]]
 				if (y - x).cross(z - x).dot(nn) < 0.0: tri.append(Vector3(base + cut[i], base + cut[i + 1], base + cut[i + 2]))
 				else: tri.append(Vector3(base + cut[i], base + cut[i + 2], base + cut[i + 1]))
-	_add(mat, xf, v, n, t, uv, tri)
+	raw(mat, xf, v, n, t, uv, tri)
 
 
 ## A cushion lying flat: size.x by size.z, size.y thick. plump: how full it is. piping: a cord along the seam (0 = none, else its radius). border: height of a side band, 0 for a throw pillow,
@@ -486,6 +486,22 @@ func sheet(nu: int, nv: int, f: Callable, at: Variant, mat: Variant, size := Vec
 	_grid(c, 1, rim, xf, mat, off, Vector2((size.x + size.y) * 2.0, thick), true)
 
 
+## A flat piece with four corners, seen from the front: top left, top right, bottom right, bottom left. uv: the texture place of the first corner in metres, right is +u, down is +v.
+func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, mat: Variant, uv := Vector2.ZERO) -> void:
+	var r := (b - a).normalized()
+	var n := (d - a).cross(r).normalized()
+	var down := r.cross(n)
+	var v := PackedVector3Array([a, b, c, d])
+	var tx := PackedVector2Array()
+	for p in v: tx.append(Vector2((p - a).dot(r), (p - a).dot(down)) + uv)
+	var xf := _xf(HERE)
+	var w := (xf.basis * r).normalized()
+	var t := PackedVector4Array()
+	t.resize(4)
+	t.fill(Vector4(w.x, w.y, w.z, 1.0))
+	raw(mat, xf, v, PackedVector3Array([n, n, n, n]), t, tx, PackedVector3Array([Vector3(0, 1, 2), Vector3(0, 2, 3)]))
+
+
 ## Adds another mesh, for example one from a ready-made shape. mat: null keeps the materials of the mesh.
 func add(mesh: Mesh, at: Variant, mat: Variant = null) -> void:
 	var xf := _xf(at)
@@ -503,7 +519,7 @@ func add(mesh: Mesh, at: Variant, mat: Variant = null) -> void:
 			t.append(Vector4(q.x, q.y, q.z, 1.0 if tg.is_empty() else tg[i * 4 + 3]))
 		var tri := PackedVector3Array()
 		for i in range(0, idx.size(), 3): tri.append(Vector3(idx[i], idx[i + 1], idx[i + 2]))
-		_add(mat if mat != null else mesh.surface_get_material(s), xf, v, a[Mesh.ARRAY_NORMAL], t, uv, tri)
+		raw(mat if mat != null else mesh.surface_get_material(s), xf, v, a[Mesh.ARRAY_NORMAL], t, uv, tri)
 
 
 # =====================================================================  results
@@ -587,7 +603,8 @@ func _offset() -> Vector2:
 	_parts += 1
 	return (GOLDEN * float(_parts)).posmod(1.0) * 7.0 if shift else Vector2.ZERO
 
-func _add(mat: Variant, xf: Transform3D, v: PackedVector3Array, n: PackedVector3Array, t: PackedVector4Array, uv: PackedVector2Array, tri: PackedVector3Array) -> void:
+## Adds finished points. t: direction of +u, w is 1 when v goes down seen from the front. tri: three vertex numbers each, clockwise seen from the front.
+func raw(mat: Variant, xf: Transform3D, v: PackedVector3Array, n: PackedVector3Array, t: PackedVector4Array, uv: PackedVector2Array, tri: PackedVector3Array) -> void:
 	var m: Material = mat if mat is Material else Mats.of(mat)
 	if not _bufs.has(m): _bufs[m] = Buf.new()
 	var b: Buf = _bufs[m]
@@ -646,7 +663,7 @@ func _grid(nu: int, nv: int, f: Callable, xf: Transform3D, mat: Variant, off: Ve
 			else:
 				tri.append(Vector3(a, a + 1, a + w + 1))
 				tri.append(Vector3(a, a + w + 1, a + w))
-	_add(mat, xf, v, n, t, uv, tri)
+	raw(mat, xf, v, n, t, uv, tri)
 	return [v, n]
 
 

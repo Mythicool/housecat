@@ -59,6 +59,42 @@ const OPENINGS := {
 	&"bedroom_south": {"kind": "window", "run": "x", "at": 5.0, "from": 3.8, "to": 5.4, "sill": 0.6, "head": 2.2},
 }
 
+## What the floor of a room is made of (names for Mats.of). Every other room has oak_floor.
+const FLOORS := {&"kitchen": &"checker_tile", &"utility": &"square_tile", &"bath": &"hex_tile"}
+
+## Colour of the walls. The ceiling and all painted wood are white.
+const PAINT := {
+	&"kitchen": Color(0.905, 0.900, 0.835), &"utility": Color(0.86, 0.885, 0.875), &"bath": Color(0.86, 0.90, 0.885), &"office": Color(0.775, 0.795, 0.735),
+	&"hall": Color(0.935, 0.895, 0.815), &"entry": Color(0.935, 0.895, 0.815), &"living": Color(0.945, 0.915, 0.86), &"bedroom": Color(0.755, 0.815, 0.835),
+}
+
+## Cast iron radiators. at: middle of the back on the wall, yaw: which way they face (degrees, 0 = -z), size: width and height. They are warm, cats like that.
+const RADIATORS := {
+	&"living": {"at": Vector3(-6.6, 0.0, 0.85), "yaw": -90.0, "size": Vector2(1.15, 0.58)},
+	&"office": {"at": Vector3(6.6, 0.0, -2.9), "yaw": 90.0, "size": Vector2(1.2, 0.58)},
+	&"bedroom": {"at": Vector3(6.6, 0.0, 2.1), "yaw": 90.0, "size": Vector2(1.3, 0.44)},
+	&"hall": {"at": Vector3(0.55, 0.0, -2.34), "yaw": 180.0, "size": Vector2(0.75, 0.70)},
+}
+
+## Ceiling lamps: where they hang and what they look like (globe, drum, paper, dome, school).
+const CEILING_LAMPS := {
+	&"kitchen": {"at": Vector3(-4.1, CEIL, -2.9), "look": "globe"}, &"living": {"at": Vector3(-3.1, CEIL, 2.0), "look": "drum"},
+	&"hall": {"at": Vector3(-0.2, CEIL, -1.7), "look": "school"}, &"entry": {"at": Vector3(1.4, CEIL, 3.1), "look": "school"},
+	&"bedroom": {"at": Vector3(4.5, CEIL, 2.0), "look": "paper"}, &"office": {"at": Vector3(4.75, CEIL, -3.0), "look": "dome"},
+	&"bath": {"at": Vector3(1.65, CEIL, -3.7), "look": "globe"}, &"utility": {"at": Vector3(-0.6, CEIL, -3.7), "look": "school"},
+}
+
+## Light switches (1.12 m high) and wall sockets (0.28 m high): place on the wall and which way they face in degrees (0 = -z, 90 = -x, -90 = +x, 180 = +z).
+const SWITCHES := [
+	[Vector3(-5.18, 0, -1.06), 0.0], [Vector3(-1.66, 0, -2.36), 90.0], [Vector3(0.34, 0, 0.78), 90.0], [Vector3(0.46, 0, 3.02), -90.0], [Vector3(2.96, 0, -2.38), -90.0],
+	[Vector3(2.46, 0, 1.27), -90.0], [Vector3(1.10, 0, -2.46), 0.0], [Vector3(-1.32, 0, -2.46), 0.0], [Vector3(0.0, 0, -2.34), 180.0],
+]
+const SOCKETS := [
+	[Vector3(-6.6, 0, 3.2), -90.0], [Vector3(0.34, 0, 4.2), 90.0], [Vector3(-1.4, 0, -0.94), 180.0], [Vector3(-3.0, 0, 5.0), 0.0], [Vector3(-1.54, 0, -1.12), -90.0],
+	[Vector3(2.34, 0, 3.4), 90.0], [Vector3(3.6, 0, -0.94), 180.0], [Vector3(6.6, 0, 4.2), 90.0], [Vector3(2.46, 0, 3.6), -90.0], [Vector3(6.6, 0, -4.4), 90.0],
+	[Vector3(4.4, 0, -1.06), 0.0], [Vector3(3.4, 0, -5.0), 180.0], [Vector3(-2.2, 0, -5.0), 180.0], [Vector3(0.34, 0, -3.2), 90.0],
+]
+
 ## Places where the human stands, sits or lies. Furniture code registers them: Plan.station("desk", Transform3D(...), "sit"). -Z of the transform is where they face.
 ## poses: stand, sit, lie. Names: bed, desk, stove, sink, fridge, coffee, counter, table, sofa, armchair, tv, front_door, wardrobe, shower, toilet, basin, washer, litter, bowl, bookcase, tree, window
 static var stations := {}
