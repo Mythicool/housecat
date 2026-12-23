@@ -7,6 +7,8 @@ const SHAPE := preload("res://shaders/cat/shape.gdshaderinc")
 const LAYERS := 32               ## of the coat
 const HAIR_CELL := 0.0023        ## one longer hair for every cell of this size (metres)
 const FACE_CELL := 0.00092       ## on the head the hairs are short and stand closer
+const HAIR_ROWS := 4             ## cross lines of a ribbon
+const FACE_ROWS := 3
 const SKIN_BOX := AABB(Vector3(-0.09, -0.004, -0.30), Vector3(0.18, 0.372, 0.75))
 const HEAD_BOX := AABB(Vector3(-0.066, 0.220, -0.272), Vector3(0.132, 0.132, 0.096))     ## places with small forms get a finer grid
 const EYE_BOX := AABB(Vector3(-0.0315, 0.2765, -0.2500), Vector3(0.063, 0.0230, 0.0170))
@@ -17,21 +19,20 @@ const HIND_PAWS := AABB(Vector3(-0.058, -0.003, 0.086), Vector3(0.116, 0.036, 0.
 static var log_text := ""        ## how long the steps took when something had to be made
 
 
-static func skin() -> Array: return SdfMesher.kept("cat_skin", _key(), _skin)
-static func nose() -> Array: return SdfMesher.kept("cat_nose", CatBodyFace.nose_text() + _own(), CatBodyFace.nose_arrays)
-static func hair() -> Array: return SdfMesher.kept("cat_hair", _key() + _text("res://src/cat/cat_body_hair.gd"), _hair)
-static func whiskers() -> Array: return SdfMesher.kept("cat_whiskers", _key() + _text("res://src/cat/cat_body_hair.gd"), _whiskers)
-static func face_hair() -> Array: return SdfMesher.kept("cat_down", _key() + _text("res://src/cat/cat_body_hair.gd"), _face_hair)
+# Every part is one surface in the format of CatBodyFur.pack.
+static func skin() -> Dictionary: return SdfMesher.kept("cat_skin", _key(), _skin)
+static func coat() -> Dictionary: return SdfMesher.kept("cat_coat", _key(), _coat)
+static func hair() -> Dictionary: return SdfMesher.kept("cat_hair", _key(), _hair)
+static func face_hair() -> Dictionary: return SdfMesher.kept("cat_down", _key(), _face_hair)
+static func whiskers() -> Dictionary: return SdfMesher.kept("cat_whiskers", _key(), _whiskers)
+static func nose() -> Dictionary: return SdfMesher.kept("cat_nose", CatBodyFace.nose_text() + _own(), func() -> Dictionary: return _plain(CatBodyFace.nose_arrays()))
 
 ## Collar, claws, teeth, tongue: see CatBodyExtras.make
-static func extras() -> Dictionary: return SdfMesher.kept("cat_extras", _key() + _text("res://src/cat/cat_body_extras.gd"), func() -> Dictionary: return CatBodyExtras.make(_mesher()))
-
-## [arrays of one layer, triangles of all layers]
-static func coat() -> Array: return SdfMesher.kept("cat_coat", _key(), _coat)
+static func extras() -> Dictionary: return SdfMesher.kept("cat_extras", _key() + _text("res://src/cat/cat_body_extras.gd"), _extras)
 
 
 static func _text(script: String) -> String: return (load(script) as GDScript).source_code
-static func _own() -> String: return "%d %s %s" % [VERSION, _text("res://src/cat/cat_body_make.gd"), _text("res://src/gen/sdf_mesher.gd")]
+static func _own() -> String: return "%d" % VERSION + _text("res://src/cat/cat_body_make.gd") + _text("res://src/cat/cat_body_hair.gd") + _text("res://src/cat/cat_body_fur.gd") + _text("res://src/gen/sdf_mesher.gd")
 static func _key() -> String: return _source() + _own()
 
 
@@ -54,39 +55,42 @@ static func finish() -> void:
 	_tool = null
 
 
-static func _skin() -> Array:
-	var m := _mesher()
-	return m.mesh({"bounds": SKIN_BOX, "cell": 0.0028, "triangles": 24000, "error": 0.0002, "detail": [
+static func _plain(a: Array) -> Dictionary: return CatBodyFur.pack(a, 1, a[Mesh.ARRAY_INDEX])
+
+
+static func _skin() -> Dictionary:
+	return _plain(_mesher().mesh({"bounds": SKIN_BOX, "cell": 0.0028, "triangles": 24000, "error": 0.0002, "detail": [
 		{"bounds": HEAD_BOX, "cell": 0.0009, "triangles": 26000, "error": 0.00008, "detail": [
 			{"bounds": EYE_BOX, "cell": 0.00045, "triangles": 16000, "error": 0.00003},
 			{"bounds": MOUTH_BOX, "cell": 0.00030, "triangles": 12000, "error": 0.00004}]},
 		{"bounds": FRONT_PAWS, "cell": 0.0011, "triangles": 9000, "error": 0.0001},
-		{"bounds": HIND_PAWS, "cell": 0.0011, "triangles": 9000, "error": 0.0001}]})
+		{"bounds": HIND_PAWS, "cell": 0.0011, "triangles": 9000, "error": 0.0001}]}))
 
 
-static func _coat() -> Array:
-	var m := _mesher()
-	var a := m.mesh({"part": 1, "bounds": SKIN_BOX, "cell": 0.0040, "triangles": 7000, "error": 0.0010, "detail": [
+static func _coat() -> Dictionary:
+	var a := _mesher().mesh({"part": 1, "bounds": SKIN_BOX, "cell": 0.0040, "triangles": 7000, "error": 0.0010, "detail": [
 		{"bounds": HEAD_BOX, "cell": 0.0012, "triangles": 6500, "error": 0.00035, "detail": [
 			{"bounds": EYE_BOX, "cell": 0.0008, "triangles": 7000, "error": 0.000025},      # small triangles, because the lids bend them
 			{"bounds": MOUTH_BOX, "cell": 0.0006, "triangles": 1800, "error": 0.0002}]},
 		{"bounds": FRONT_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004},
 		{"bounds": HIND_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004}]})
-	return [a, CatBodyFur.layer_ids(a[Mesh.ARRAY_INDEX], a[Mesh.ARRAY_VERTEX].size(), LAYERS)]
+	return CatBodyFur.pack(a, LAYERS, CatBodyFur.layer_ids(a[Mesh.ARRAY_INDEX], a[Mesh.ARRAY_VERTEX].size(), LAYERS))
 
 
-static func _hair() -> Array:
+static func _hair() -> Dictionary:
 	var m := _mesher()
-	var a := CatBodyHair.roots(m, SKIN_BOX, HAIR_CELL)
-	a = SdfMesher.joined(a, CatBodyHair.ear_tufts(m, 420))
-	return a
+	return _ribbons(SdfMesher.joined(CatBodyHair.roots(m, SKIN_BOX, HAIR_CELL), CatBodyHair.ear_tufts(m, 420)), HAIR_ROWS)
 
 
-static func _whiskers() -> Array:
-	var m := _mesher()
-	var a := CatBodyHair.whiskers(m)
-	return a
+static func _face_hair() -> Dictionary: return _ribbons(CatBodyHair.roots(_mesher(), HEAD_BOX, FACE_CELL, 1), FACE_ROWS)
+static func _whiskers() -> Dictionary: return _ribbons(CatBodyHair.whiskers(_mesher()), CatBodyHair.WHISKER_ROWS)
 
 
-static func _face_hair() -> Array:
-	return CatBodyHair.roots(_mesher(), HEAD_BOX, FACE_CELL, 1)
+static func _ribbons(roots: Array, rows: int) -> Dictionary:
+	return CatBodyFur.pack(roots, rows * 2, CatBodyFur.ribbon_ids(roots[Mesh.ARRAY_VERTEX].size(), rows))
+
+
+static func _extras() -> Dictionary:
+	var d := CatBodyExtras.make(_mesher())
+	d.mesh = _plain(d.mesh)
+	return d

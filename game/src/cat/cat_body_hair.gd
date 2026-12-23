@@ -8,27 +8,6 @@ static func roots(m: SdfMesher, bounds: AABB, cell: float, part := 0) -> Array:
 	return m.dots({"part": part, "bounds": bounds, "cell": cell, "scatter": 0.95})
 
 
-## Ribbons from roots: every corner of a ribbon is a copy of its root, the shader does the rest. order: how many rows of two corners.
-static func ribbons(base: Array, rows: int) -> Array:
-	var n: int = base[Mesh.ARRAY_VERTEX].size()
-	var a := CatBodyFur.copies(base, rows * 2)
-	var ids := PackedInt32Array()
-	ids.resize(n * (rows - 1) * 6)
-	var at := 0
-	for i in n:
-		for r in rows - 1:
-			var p := i + r * 2 * n
-			ids[at] = p
-			ids[at + 1] = p + n
-			ids[at + 2] = p + 2 * n
-			ids[at + 3] = p + n
-			ids[at + 4] = p + 3 * n
-			ids[at + 5] = p + 2 * n
-			at += 6
-	a[Mesh.ARRAY_INDEX] = ids
-	return a
-
-
 ## Long soft hairs that grow from the front rim of the ear across its opening.
 static func ear_tufts(m: SdfMesher, count: int) -> Array:
 	var rng := RandomNumberGenerator.new()
@@ -63,7 +42,7 @@ static func ear_tufts(m: SdfMesher, count: int) -> Array:
 		a[Mesh.ARRAY_NORMAL][i] = n
 		for k in 3: a[Mesh.ARRAY_TANGENT][i * 4 + k] = dir[i][k]
 		a[Mesh.ARRAY_COLOR][i] = Color(long[i] / 30.0, 1.0, 0.0, 1.0)
-		a[Mesh.ARRAY_CUSTOM1][i * 4 + 3] = 2.0      # tells the shader that this is a tuft
+		a[Mesh.ARRAY_CUSTOM0][i * 4 + 3] = 2.0      # tells the shader that this is a tuft
 	return a
 
 

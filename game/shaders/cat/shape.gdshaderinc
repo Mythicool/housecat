@@ -345,7 +345,7 @@ void paint(inout Point o) {
 
 	// paler places
 	float pale = under * 0.9 + smoothstep(-0.1, -0.8, n.z) * smoothstep(-95.0, -125.0, p.z) * smoothstep(235.0, 200.0, p.y) * 0.7;
-	pale = mix(pale, smoothstep(-6.0, -20.0, h.y) * smoothstep(14.0, -14.0, h.z) + smoothstep(-22.0, -30.0, h.y), head_);
+	pale = mix(pale, smoothstep(-3.0, -15.0, h.y) * smoothstep(8.0, -14.0, h.z) + smoothstep(-22.0, -30.0, h.y), head_);
 	pale = mix(pale, clamp(-nq.x * 0.9, 0.0, 1.0), max(front, hind));
 	o.color = vec4(len / 30.0, clamp(pale, 0.0, 1.0), max(mouth, sole), 1.0 - mouth);
 	o.custom0 = vec4(o.p, flat_);

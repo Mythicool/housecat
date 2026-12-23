@@ -23,7 +23,7 @@ void vertex() {
 	vec3 r = hash3(CUSTOM0.xyz * 4111.0), r2 = hash3(CUSTOM0.xyz * 3001.0 + 9.0);
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
 	live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);
-	bool free_ = CUSTOM1.w > 1.5;         // tufts in the ears: they follow their own direction
+	bool free_ = CUSTOM0.w > 1.5;         // tufts in the ears: they follow their own direction
 	float long_ = COLOR.r * 0.030 * pressed(CUSTOM0.xyz) * (free_ ? 0.7 + 0.5 * r.x : 0.86 + 0.24 * r.x) * (1.0 - 0.5 * (CUSTOM1.y > 0.5 && CUSTOM0.y < 0.026 ? toe_gap(CUSTOM0.xyz * 1000.0) : 0.0));
 	vec2 a = rise_of(CUSTOM0.w, CUSTOM1.x) + (r.y - 0.5) * 0.18;
 	vec3 b = normalize(cross(n, t));
@@ -51,7 +51,7 @@ void vertex() {
 	vec3 mm = CUSTOM0.xyz * 1000.0;
 	tone = free_ ? fur_pale * (0.7 + 0.5 * r2.x) : hair_color(mm, CUSTOM1, COLOR.g, 0.35 + 0.65 * h, r2.x);
 	float gap_ = CUSTOM1.y > 0.5 && mm.y < 26.0 ? toe_gap(mm) : 0.0;
-	tone *= mix(1.0, 0.45, wet) * mix(0.55, 1.0, min(CUSTOM1.w, 1.0)) * (1.0 - 0.6 * gap_);
+	tone *= mix(1.0, 0.45, wet) * mix(0.55, 1.0, CUSTOM1.w) * (1.0 - 0.6 * gap_);
 	// thin hairs that would be smaller than a pixel become fewer, not dimmer, so nothing flickers
 	float root_pixel = 2.0 * -(MODELVIEW_MATRIX * vec4(v, 1.0)).z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
 	float share = clamp(thick / (root_pixel * THIN) * 1.25, 0.0, 1.0), facing = dot(nv, eye);

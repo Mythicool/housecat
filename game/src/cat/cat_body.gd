@@ -8,7 +8,7 @@ signal jingled(strength: float)  ## the bell was shaken, 0..1
 
 ## Colours of other cats. Every key is a value of shaders/cat/coat.gdshaderinc, "skin" and "nose" are the bare places.
 const COATS := {
-	&"gray": {fur_color = Color(0.365, 0.380, 0.415), fur_dark = Color(0.215, 0.226, 0.255), fur_pale = Color(0.535, 0.535, 0.540), fur_under = Color(0.455, 0.452, 0.455),
+	&"gray": {fur_color = Color(0.365, 0.380, 0.415), fur_dark = Color(0.215, 0.226, 0.255), fur_pale = Color(0.60, 0.598, 0.60), fur_under = Color(0.455, 0.452, 0.455),
 		stripes = 0.50, white = 0.0, skin = Color(0.17, 0.155, 0.165), nose = Color(0.455, 0.375, 0.385)},
 	&"solid": {fur_color = Color(0.345, 0.362, 0.400), fur_dark = Color(0.30, 0.315, 0.35), fur_pale = Color(0.42, 0.43, 0.455), fur_under = Color(0.42, 0.425, 0.44),
 		stripes = 0.12, white = 0.0, skin = Color(0.15, 0.14, 0.15), nose = Color(0.27, 0.25, 0.27)},
@@ -76,15 +76,12 @@ func build() -> void:
 	var strands := CatBodyFur.volume(1, 128, 24)
 	var tufts := CatBodyFur.volume(2, 64, 16)
 	var one := CatBodyMake.coat()
-	var layered := CatBodyFur.copies(one[0], CatBodyMake.LAYERS)
-	layered[Mesh.ARRAY_INDEX] = one[1]
-	coat = _instance("Coat", layered, "res://shaders/cat/fur.gdshader", false)
-	_give(coat, {"points": one[0][Mesh.ARRAY_VERTEX].size(), "layers": float(CatBodyMake.LAYERS), "strands": strands, "tufts": tufts})
-	hairs = _hairs("Hairs", CatBodyMake.hair(), 5, tufts)
-	down = _hairs("Down", CatBodyMake.face_hair(), 4, tufts)
-	var whisk := CatBodyMake.whiskers()
-	whisker_mesh = _instance("Whiskers", CatBodyHair.ribbons(whisk, CatBodyHair.WHISKER_ROWS), "res://shaders/cat/whisker.gdshader", false)
-	_give(whisker_mesh, {"points": whisk[Mesh.ARRAY_VERTEX].size(), "rows": CatBodyHair.WHISKER_ROWS})
+	coat = _instance("Coat", one, "res://shaders/cat/fur.gdshader", false)
+	_give(coat, {"points": one.vertex_count, "layers": float(CatBodyMake.LAYERS), "strands": strands, "tufts": tufts})
+	hairs = _hairs("Hairs", CatBodyMake.hair(), "res://shaders/cat/hair.gdshader")
+	down = _hairs("Down", CatBodyMake.face_hair(), "res://shaders/cat/hair.gdshader")
+	for h in [hairs, down]: _give(h, {"tufts": tufts})
+	whisker_mesh = _hairs("Whiskers", CatBodyMake.whiskers(), "res://shaders/cat/whisker.gdshader")
 	nose = _instance("Nose", CatBodyMake.nose(), "res://shaders/cat/nose.gdshader")
 	_hang = CatBodyMake.extras()
 	extras = _instance("Extras", _hang.mesh, "res://shaders/cat/extras.gdshader")
@@ -216,10 +213,10 @@ func _wear() -> void:
 	for m in _mats: m.set_shader_parameter("collar_at", CatBodyExtras.COLLAR_AT)
 
 
-## Ribbons for single hairs. rows: cross lines of one ribbon.
-func _hairs(title: String, roots: Array, rows: int, tufts: Texture3D) -> MeshInstance3D:
-	var mi := _instance(title, CatBodyHair.ribbons(roots, rows), "res://shaders/cat/hair.gdshader", false)
-	_give(mi, {"points": roots[Mesh.ARRAY_VERTEX].size(), "rows": rows, "tufts": tufts})
+## Ribbons: every hair has two corners in each row.
+func _hairs(title: String, part: Dictionary, shader: String) -> MeshInstance3D:
+	var mi := _instance(title, part, shader, false)
+	_give(mi, {"points": part.vertex_count, "rows": part.times / 2})
 	return mi
 
 
@@ -227,12 +224,11 @@ func _give(m: MeshInstance3D, values: Dictionary) -> void:
 	for k: String in values: (m.material_override as ShaderMaterial).set_shader_parameter(k, values[k])
 
 
-func _instance(title: String, arrays: Array, shader: String, shadow := true) -> MeshInstance3D:
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, SdfMesher.flags())
+func _instance(title: String, part: Dictionary, shader: String, shadow := true) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.name = title
-	mi.mesh = mesh
+	mi.mesh = CatBodyFur.unpack(part)
+	mi.extra_cull_margin = 0.05          # hairs and layers stand out of the box of the skin
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var m := ShaderMaterial.new()
 	m.shader = load(shader)
