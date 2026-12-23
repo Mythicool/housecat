@@ -14,6 +14,9 @@ It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The
 The user changed the Claude account at 14:35. One main session leads. Five sessions work side by side in this folder, each has a brief in `docs/briefs/`: T08c (Robin finds the way), T12 (set pieces), T15 (speed and stutter), T16 (the looks of the cat), T17 (28 faults from the Codex review).
 The older sessions of this project, also those on the other account, must not go on. Their work was moved to these five.
 
+## First Windows build (2026-12-23, 14:51, commit d7bc5ce)
+`build/Housecat/Housecat.exe`, 106 MB, not in git. `bash tools/export.sh` builds it from the last commit in 50 s. `bash tools/play_build.sh` plays it with `t_demo`: 4 ok, the cat runs and pushes a mug off the table. The start takes 11 s. Not tried by hand: mouse and window of a person. It has no title, no menu and no key to leave it yet (T09), so one closes it with Alt+F4.
+
 ## Next 3 steps
 1. When one of the five ends: check its result against its brief, then start T09 (needs, score, wishes, menus, saving), brief `docs/briefs/T09.md`, in a new session. `World.sim.take(need, amount)` is already called by the things to use.
 2. When T08c is done: write the brief for T10 (the mind of Robin) and start it. A session that ends early leaves its state in its brief under "STATE", start a fresh one with the same brief.
@@ -30,6 +33,8 @@ The older sessions of this project, also those on the other account, must not go
 With all things and the cat: 56 to 101 pictures per second at 2560 x 1440 while other programs kept two cores busy. That was before T15. Now every view needs at most 1560 draws with cat and Robin (`t_shadows`), the limit is 2500. The kitchen at 19 o'clock went from 45 to 52 pictures per second, all other rooms are above 60.
 
 ## Known errors
+- `Failed to compress SPIR-V into smolv`, then `Parameter "shader" is null`: one program read a file in `user://cache` while another one wrote it. Start again. T17 repairs it.
+- A release build keeps its messages in a buffer. When it is killed, the log is empty. `tools/play_build.sh` switches that off with an `override.cfg` beside the program.
 - Live bench: after a change of `shaders/human/shape.gdshaderinc` the old shape stays until `src/human/human_make.gd` is refreshed too.
 - `Workspace requires trust approval before starting a session.` It stopped new sessions on 2026-12-22. On 2026-12-23 a new session started without it. If it comes back, only the user can approve the folder. Never edit the trust settings.
 - Gemini answered `Individual quota reached` on 2026-12-23, twice (T07, T08a). No review since then.

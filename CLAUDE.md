@@ -36,5 +36,5 @@ bash tools/ask_gemini.sh "Look at a.jpg. What looks fake?" shots/x/a.jpg
 - `tests/bench.gd` is the base of all tests: `look`, `snap`, `sheet`, `press`, `mouse`, `expect`, `perf`.
 - A changed constant, a new file or a new `class_name` needs a new start (run `check.sh` first, it registers new files).
 - Tests take turns: three places for all sessions, the rest waits. Speed tests run alone with `QUIET=1`. Test windows lie outside the screens. Details: `docs/briefs/COMMON.md`.
-- `bash tools/export.sh` builds `build/Housecat/Housecat.exe` from the last commit.
+- `bash tools/export.sh` builds `build/Housecat/Housecat.exe` from the last commit, `bash tools/play_build.sh` tests it.
 - Stop only programs that you started. Another Godot game (Castor) may be running on this PC.
