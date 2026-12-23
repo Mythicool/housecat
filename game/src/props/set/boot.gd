@@ -61,7 +61,7 @@ static func taps() -> void:
 	var basin := World.get_tree().get_first_node_in_group(&"tap") as Node3D
 	if basin:
 		var at := basin.global_transform * Transform3D(Basis.IDENTITY, Vector3(0, 0.162, 0.16))
-		RunningTap.place(basin, at, 0.694, {"title": "bathroom tap", "drain": Vector2(0.0, 0.046), "half": Vector2(0.205, 0.130), "rim": 0.130, "spill_at": at * Vector3(0, -at.origin.y + 0.02, 0.42)})
+		RunningTap.place(basin, at, 0.694, {"title": "bathroom tap", "is_bed": true, "drain": Vector2(0.0, 0.046), "half": Vector2(0.205, 0.130), "rim": 0.130, "spill_at": at * Vector3(0, -at.origin.y + 0.02, 0.42)})
 
 
 static func machines() -> void:

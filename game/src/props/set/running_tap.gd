@@ -16,6 +16,7 @@ var bottom := 0.2                ## metres from the spout down to the basin
 var rim := 0.2                   ## metres from the bottom to the edge over which it runs
 var drain := Vector2.ZERO        ## from the stream to the drain, in the space of the basin
 var half := Vector2(0.3, 0.2)    ## half of the water when the basin is full
+var is_bed := false              ## the cat likes to sleep in this basin, then a closed tap is only offered from close by, to a cat that looks up at it
 var spill_at := Vector3.ZERO     ## in the world: where the water comes down when it runs over
 
 var _flow := 0.0
@@ -192,6 +193,11 @@ class Drink extends Interact:
 		verb = &"drink" if tap.is_on else &"swat"
 		prompt = "Drink from the tap" if tap.is_on else "Turn on the tap"
 		var p := tap.global_transform * Vector3(0, -tap.bottom, 0)
+		if tap.is_bed and not tap.is_on:
+			if Vector2(p.x - cat.global_position.x, p.z - cat.global_position.z).length() > 0.33: return false
+			var eye := cat.view_from()
+			var aim := cat.view_dir()
+			if aim.dot((tap.global_position - eye).normalized()) < aim.dot((p - eye).normalized()): return false
 		# the nearest place from which the nose reaches the stream, in the basin or beside it, wherever the cat stands now
 		var here := cat.global_position
 		var least := 0.55

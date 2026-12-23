@@ -348,6 +348,7 @@ func _tap() -> void:
 		var from := t.global_transform * (Vector3(0.26, -t.bottom + 0.01, 0.10) if t.half.x > 0.3 else Vector3(0.0, 0.0, 0.0))
 		if t.half.x < 0.3: from = Vector3(t.global_position.x, 0.86, t.global_position.z) + t.global_basis.x * 0.29 + t.global_basis.z * 0.03
 		await stand(from, Vector3(p.x, from.y, p.z))
+		await bot.look_at(t.global_position)
 		await ticks(20)
 		var words := use.words()
 		await press("use", 0.06)
