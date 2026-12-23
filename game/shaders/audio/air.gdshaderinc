@@ -1,5 +1,7 @@
-// Air, friction, grains and motors: noise, single grains or a row of pulses, through two filters and a small body that rings. One run makes a whole layer, sample after sample.
-// head: [seed, samples, place / 64, keys, first key, kind, burst, power, jitter, type a, damp a, type b, damp b, gust Hz, wobble, beat Hz, colour Hz, glide, tones, (Hz, fade, strength) x 8, click]
+// Air, friction, grains and motors: noise, single grains or a row of pulses, through two filters and a small body that rings. One run makes one piece of a layer, sample after sample.
+// Long layers are cut into pieces that are worked out side by side and melt into each other, everything that swells and glides follows the time of the whole layer.
+// head: [seed, samples, place / 64, keys, first key, kind, burst, power, jitter, type a, damp a, type b, damp b, gust Hz, wobble, beat Hz, colour Hz, glide, tones, (Hz, fade, strength) x 8, click,
+//        rumble Hz, start of this piece, run-up, fade in, fade out (samples)]
 // key: [time, gain, filter a Hz, filter b Hz, rate, gust, beat, dry, body]
 layout(local_size_x = 32) in;
 
@@ -46,23 +48,33 @@ void main() {
 	float fade = burst > 0.0 ? exp(-1.0 / (burst * SR)) : 0.0;
 	bool has_body = d[h + 18] > 0.0;
 	float click = d[h + 43];
+	int start = int(d[h + 45]), before = int(d[h + 46]);
+	float fade_in = d[h + 47], fade_out = d[h + 48];
+	seed_ += uint(start) * 31u;
+	float kr = tan(PI * d[h + 44] / SR), ar = 1.0 / (1.0 + kr * (kr + 1.4142));
+	vec2 zr = vec2(0);
 	vec4 p1a, p2a, p3a, p1b, p2b, p3b, y1a = vec4(0), y2a = vec4(0), y1b = vec4(0), y2b = vec4(0);
 	tone(h + 19, p1a, p2a, p3a);
 	tone(h + 23, p1b, p2b, p3b);
 	vec2 za = vec2(0), zb = vec2(0);
 	vec3 ca = vec3(0), cb = vec3(0), da, db;
 	vec4 p0 = vec4(0), p1 = vec4(0);
-	float low = 0.0, env = 0.0, ph = 0.999, wait = 1.0, am = 1.0;
+	float low = 0.0, env = 0.0, ph = start == 0 ? 0.999 : rnd(), wait = 1.0, am = 1.0;
 	int seg = 0;
-	[[dont_unroll]] for (int b = 0; b < n; b += BLOCK) {
-		float t = float(b + BLOCK) / SR;
+	[[dont_unroll]] for (int b = -before; b < n; b += BLOCK) {
+		float t = float(start + b + BLOCK) / SR;
 		while (seg < keys - 2 && t > d[kp + (seg + 1) * 9]) seg++;
 		int k0 = kp + seg * 9, k1 = keys > 1 ? k0 + 9 : k0;
 		float x = clamp((t - d[k0]) / max(d[k1] - d[k0], 1e-5), 0.0, 1.0);
 		vec4 q0 = mix(vec4(d[k0 + 1], d[k0 + 2], d[k0 + 3], d[k0 + 4]), vec4(d[k1 + 1], d[k1 + 2], d[k1 + 3], d[k1 + 4]), x);
 		vec4 q1 = mix(vec4(d[k0 + 5], d[k0 + 6], d[k0 + 7], d[k0 + 8]), vec4(d[k1 + 5], d[k1 + 6], d[k1 + 7], d[k1 + 8]), x);
-		float was = b == 0 ? 0.0 : p0.x * am;
-		if (b == 0) { p0 = q0; p1 = q1; p0.x = d[kp + 1]; was = p0.x; }
+		float was = p0.x * am;
+		if (b == -before) {
+			p0 = q0;
+			p1 = q1;
+			if (start == 0) p0.x = d[kp + 1];
+			was = p0.x;
+		}
 		p0 += (q0 - p0) * glide;
 		p1 += (q1 - p1) * glide;
 		float g = 0.5 + 0.5 * wander(t * gust_hz, s0 + 3.0);
@@ -70,7 +82,7 @@ void main() {
 		float now = p0.x * am;
 		float o = exp2(wobble * wander(t * gust_hz * 1.37, s0 + 11.0));
 		vec3 na = svf(max(p0.y * o, 10.0), ka), nb = svf(max(p0.z * o, 10.0), kb);
-		if (b == 0) { ca = na; cb = nb; }
+		if (b == -before) { ca = na; cb = nb; }
 		da = (na - ca) / float(BLOCK);
 		db = (nb - cb) / float(BLOCK);
 		float step_ = p0.w / SR;
@@ -104,7 +116,15 @@ void main() {
 				v = p1b * y1b + p2b * y2b + p3b * y;
 				y2b = y1b; y1b = v; z += dot(v, vec4(1));
 			}
-			w[at + b + i] = y * p1.z + z * p1.w;
+			y = y * p1.z + z * p1.w;
+			float r3 = y - zr.y, r1 = ar * zr.x + kr * ar * r3, r2 = zr.y + kr * ar * zr.x + kr * kr * ar * r3;       // nothing below the rumble
+			zr = vec2(2.0 * r1 - zr.x, 2.0 * r2 - zr.y);
+			y -= 1.4142 * r1 + r2;
+			int k = b + i;
+			if (k < 0) continue;
+			if (float(k) < fade_in) y *= sin(float(k) / fade_in * PI * 0.5);
+			if (float(n - k) < fade_out) y *= sin(float(n - k) / fade_out * PI * 0.5);
+			w[at + k] = y;
 		}
 	}
 }

@@ -103,10 +103,11 @@ const TABLE := [
 	["door_latch", "house.door", 3, -25.0, {"of": "latch"}],
 	["door_front", "house.door", 2, -13.0, {"of": "front"}],
 	["knock", "house.door", 3, -17.0, {"of": "knock"}],
-	["cupboard_open", "house.cupboard", 3, -24.0, {"of": "open"}],
-	["cupboard_shut", "house.cupboard", 4, -20.0, {"of": "shut"}],
-	["drawer", "house.cupboard", 4, -19.0, {"of": "drawer"}],
+	["%s", "house.leaf", 3, -23.0, {"each": ["cupboard_open", "drawer_open", "oven_open", "trash_open", "piano_lid_open", "plastic_lid_open", "wardrobe_open", "washer_door_open", "toilet_lid_open", "laptop_open"]}],
+	["%s", "house.leaf", 4, -20.0, {"each": ["cupboard_shut", "drawer_shut", "oven_shut", "trash_shut", "piano_lid_shut", "plastic_lid_shut", "wardrobe_shut", "washer_door_shut", "toilet_lid_shut", "laptop_shut"]}],
+	["%s", "house.leaf", 2, -24.0, {"each": ["cupboard_stop", "drawer_stop", "oven_stop", "fridge_stop", "trash_stop", "piano_lid_stop"]}],
 	# --- machines and small things of the house
+	["clock", "house.clock", 1, -41.0, {"of": "both", "loop": true}],           # tick, tock, one each second
 	["clock_tick", "house.clock", 4, -41.0, {"of": "tick", "vary": 0.0}],
 	["clock_tock", "house.clock", 4, -41.0, {"of": "tock", "vary": 0.0}],
 	["radiator_tick", "house.radiator", 6, -36.0, {"of": "tick", "vary": 0.08}],
@@ -211,12 +212,15 @@ const ALSO := {
 	&"meow": &"meow_ask", &"cat_sneeze": &"sneeze", &"human_sneeze": &"sneeze_human", &"door_open": &"door_latch", &"door_close": &"door_shut", &"front_door": &"door_front", &"handle": &"door_latch", &"water_drop": &"drop", &"dripping": &"drip",
 	&"water": &"tap", &"tap_run": &"tap", &"water_tap": &"tap", &"toilet": &"flush", &"toilet_flush": &"flush", &"paper_roll": &"unroll", &"toilet_paper": &"unroll", &"glass_shard": &"shard_glass", &"vase_break": &"break_glass", &"mug_break": &"break_ceramic",
 	&"plate_break": &"break_ceramic", &"pot_break": &"break_pot", &"plant_break": &"break_pot", &"bulb_break": &"break_ball", &"bauble_break": &"break_ball", &"window_break": &"break_glass", &"rip": &"tear_cloth", &"tear": &"tear_paper", &"rip_paper": &"tear_paper",
-	&"eat": &"crunch", &"eat_dry": &"crunch", &"eat_wet": &"chew", &"drink": &"lap", &"groom": &"lick", &"litter": &"dig", &"clock": &"clock_tick", &"fridge_hum": &"fridge", &"fridge_close": &"fridge_shut", &"vacuum": &"robot", &"robot_vacuum": &"robot",
+	&"eat": &"crunch", &"eat_dry": &"crunch", &"eat_wet": &"chew", &"drink": &"lap", &"groom": &"lick", &"litter": &"dig", &"fridge_hum": &"fridge", &"fridge_close": &"fridge_shut", &"vacuum": &"robot", &"robot_vacuum": &"robot",
 	&"robot_start": &"robot_chime", &"robot_stuck": &"robot_sad", &"keyboard": &"key", &"typing": &"key", &"key_press": &"key", &"mouse": &"mouse_click", &"light_switch": &"switch", &"lamp": &"switch", &"phone_ring": &"phone", &"bell_door": &"doorbell", &"alarm_clock": &"alarm",
-	&"television": &"tv", &"fireplace": &"fire", &"radiator": &"radiator_tick", &"creak": &"floor_creak", &"cupboard": &"cupboard_open", &"cupboard_close": &"cupboard_shut", &"drawer_open": &"drawer", &"pan": &"sizzle", &"stove": &"igniter", &"cook": &"sizzle",
+	&"television": &"tv", &"fireplace": &"fire", &"radiator": &"radiator_tick", &"creak": &"floor_creak", &"cupboard": &"cupboard_open", &"cupboard_close": &"cupboard_shut", &"drawer": &"drawer_open", &"drawer_close": &"drawer_shut", &"pan": &"sizzle", &"stove": &"igniter", &"cook": &"sizzle",
 	&"boil": &"kettle", &"broom": &"sweep", &"vomit": &"hairball", &"food_pour": &"kibble", &"treat": &"treats", &"tin": &"can_open", &"parcel": &"unpack", &"photo": &"camera", &"applause": &"clap", &"psst": &"pspsps", &"door_stopper": &"spring", &"doorstop": &"spring",
 	&"box": &"crinkle_box", &"bag": &"crinkle_bag", &"paper": &"crinkle_paper", &"cardboard": &"crinkle_box", &"ornaments": &"baubles", &"tree_shake": &"baubles", &"clothes": &"cloth", &"bubble": &"plop", &"owl": &"bird_owl", &"crow": &"bird_crow", &"bird": &"bird_sparrow",
 	&"click": &"ui_pick", &"ui_click": &"ui_pick", &"ui_hover": &"ui_tick", &"ui_move": &"ui_tick", &"ui_open": &"ui_note", &"ui_close": &"ui_note", &"ui_page": &"ui_note", &"ui_done": &"ui_wish", &"ui_points": &"ui_sticker", &"ui_write": &"ui_pencil"}
+
+## Sfx.loop asked for a single sound: this is the endless one.
+const LOOP_OF := {&"clock_tick": &"clock", &"clock_tock": &"clock", &"robot_chime": &"robot"}
 
 ## A surface that has no sounds of its own sounds like this one.
 const LIKE := {"fur": "skin", "hair": "skin", "body": "skin", "leather": "fabric", "velvet": "fabric", "linen": "fabric", "wool": "fabric", "blanket": "fabric", "cloth": "fabric", "rug": "carpet", "sisal": "carpet", "rope": "carpet", "cork": "wood", "bark": "wood", "wicker": "wood",

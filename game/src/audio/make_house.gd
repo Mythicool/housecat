@@ -83,38 +83,68 @@ static func touch_(s: Score, at: float, db: float) -> void:
 	click(s, at, db, 1500.0, 0.005)
 
 
-static func cupboard(s: Score, of: String) -> void:
-	match of:
-		"open":
-			s.take(0.45, {"room": 0.3})
-			s.hit(0.004, some(s, PANEL, 3.1), 0.5, 1.0, 1800.0, 0.001)
-			s.ring(0.0)
-			click(s, 0.002, -6.0, 2300.0)
-			s.air(0.03, 0.35, -8.0, {"kind": Score.PULSES, "jitter": 0.2, "power": 0.6, "body": [[610, 70, 0.8], [1050, 90, 1.0], [1720, 130, 0.7], [2600, 180, 0.4]]}, {"rate": [0, 95, 0.3, 150], "dry": 0.05, "gain": [0, 0, 0.08, 1, 0.33, 0]})
-		"shut":
-			s.take(0.4, {"room": 0.3})
-			var p := some(s, PANEL, 2.3)
-			s.hit(0.002, p, 1.0, 1.0, 2200.0, 0.0007)
-			s.hit(s.r(0.03, 0.05), p, 0.35, 1.04, 1700.0, 0.0008)
-			s.hit(s.r(0.065, 0.09), p, 0.12, 1.06, 1500.0, 0.001)
-			s.ring(0.0)
-			click(s, 0.001, -9.0, 2400.0)
-		"drawer":                                # slides, stops, and the spoons fly forward
-			s.take(0.95, {"room": 0.3})
-			s.air(0.0, 0.4, -3.0, {"kind": Score.GRAINS, "burst": 0.0016, "power": 1.4, "a": [Score.BAND, 1.3], "body": [[190, 80, 0.8], [390, 110, 0.7], [760, 160, 0.5]], "gust": 14.0}, {"fa": 1400, "rate": 900, "gust": 0.4, "gain": [0, 0, 0.05, 0.6, 0.36, 1, 0.39, 0]})
-			s.hit(0.39, some(s, PANEL, 2.0), 1.0, 1.0, 1500.0, 0.001)
-			s.ring(-1.0)
-			for i in s.rng.randi_range(8, 13): s.hit(0.39 + pow(s.r(0.0, 1.0), 2.0) * 0.32, MakeMatter.tones(s, "metal", s.r(2.0, 3.4)), s.r(0.2, 1.0), 1.0, 9000.0, 0.0001, s.r(2.0, 6.0))
-			s.ring(-3.0)
+## Doors, drawers and lids of furniture. pitch and loud parts of the board, latch: a small click [Hz, dB], what rattles inside [material, pitch, how many, dB]
+const LEAF := {
+	"cupboard": {"board": 2.4, "latch": [2300, -7.0], "inside": ["ceramic", 1.3, 2, -19.0]},
+	"drawer": {"board": 2.0, "latch": [1900, -12.0], "inside": ["metal", 2.6, 9, -4.0], "slides": true},
+	"oven": {"board": 1.5, "metal": 0.62, "latch": [1500, -9.0], "inside": ["metal", 0.9, 4, -9.0]},
+	"fridge": {"board": 1.1, "latch": [900, -9.0], "inside": ["glass", 0.9, 7, -7.0]},
+	"trash": {"board": 0.0, "plastic": 0.75, "latch": [1700, -8.0]},
+	"piano_lid": {"board": 1.25, "latch": [1300, -14.0], "strings": true},
+	"plastic_lid": {"board": 0.0, "plastic": 1.25, "latch": [2600, -9.0]},
+	"wardrobe": {"board": 1.35, "latch": [1700, -9.0], "inside": ["metal", 2.9, 3, -20.0]},
+	"washer_door": {"board": 0.0, "plastic": 0.62, "latch": [2100, -3.0]},
+	"toilet_lid": {"board": 0.0, "plastic": 1.0, "latch": [2900, -8.0], "inside": ["ceramic", 0.55, 1, -6.0]},
+	"laptop": {"board": 0.0, "plastic": 1.7, "latch": [3300, -8.0]}}
+
+
+static func leaf(s: Score, of: String) -> void:
+	var cut := of.rfind("_")
+	var k: Dictionary = LEAF[of.left(cut)]
+	var way := of.substr(cut + 1)
+	var hard: float = {"open": 0.35, "shut": 1.0, "stop": 0.6}[way]
+	s.take(1.6 if k.has("strings") else (0.75 if k.has("inside") else 0.45), {"room": 0.3})
+	var at := 0.003
+	if k.has("slides"):                          # runners, then the end
+		at = 0.30 if way == "open" else 0.14
+		s.air(0.0, at + 0.02, -5.0 if way != "stop" else -14.0, {"kind": Score.GRAINS, "burst": 0.0016, "power": 1.4, "a": [Score.BAND, 1.3], "body": [[190, 80, 0.8], [390, 110, 0.7], [760, 160, 0.5]], "gust": 14.0},
+			{"fa": 1400, "rate": 900, "gust": 0.4, "gain": [0, 0, 0.04, 0.7, at, 1, at + 0.018, 0]})
+	var board := some(s, PANEL, k.board) if k.board > 0.0 else MakeMatter.tones(s, "plastic", k.plastic)
+	var dull := 2200.0 if way == "shut" else 1500.0
+	s.hit(at, board, 1.0, 1.0, dull, 0.0008)
+	if way != "open":
+		s.hit(at + s.r(0.026, 0.05), board, 0.35, 1.04, dull * 0.8, 0.0009)
+		s.hit(at + s.r(0.06, 0.09), board, 0.13, 1.06, dull * 0.7, 0.001)
+	if k.has("metal"): s.hit(at, MakeMatter.tones(s, "metal", k.metal), 0.5, 1.0, 2500.0, 0.0006, 4.0)
+	s.ring(-1.0 if way != "open" else -5.0)
+	click(s, at, k.latch[1] + (3.0 if way == "open" else 0.0), k.latch[0], 0.004)
+	if way == "open" and not k.has("slides"):    # hinges
+		s.air(0.04, 0.32, -9.0, {"kind": Score.PULSES, "jitter": 0.22, "power": 0.6, "body": [[610, 70, 0.8], [1050, 90, 1.0], [1720, 130, 0.7], [2600, 180, 0.4]]}, {"rate": [0, 85, 0.3, 140], "dry": 0.05, "gain": [0, 0, 0.08, 1, 0.31, 0]})
+	if k.has("inside"):
+		var n: Array = k.inside
+		for i in int(n[2]): s.hit(at + pow(s.r(0.0, 1.0), 1.7) * 0.26, MakeMatter.tones(s, n[0], n[1] * s.r(0.75, 1.3)), s.r(0.2, 1.0), 1.0, 6500.0, 0.0002, s.r(2.0, 6.0))
+		s.ring(n[3] + 6.0 * hard - 6.0)
+	if k.has("strings"):                         # every string of the piano answers a little
+		var l := []
+		for i in 34: l.append([55.0 * pow(2.0, s.r(0.0, 4.2)), s.r(1.6, 4.0), s.r(0.2, 1.0) * exp(-i * 0.02)])
+		s.hit(at, s.tones(l), 1.0, 1.0, 900.0, 0.004)
+		s.ring(-13.0 + 5.0 * hard)
 
 
 ## A wall clock with a wooden case. The wheel stops, slips and is caught again, three small clicks within a fiftieth of a second.
 static func clock(s: Score, of: String) -> void:
+	if of == "both":
+		s.take(8.0, {"loop": 0.05, "room": 0.45})
+		for i in 8: _beat(s, 0.1 + i, 1.0 if i % 2 == 0 else 0.84)
+		return
 	s.take(0.28, {"room": 0.45})
-	var up := 1.0 if of == "tick" else 0.84
+	_beat(s, 0.0, 1.0 if of == "tick" else 0.84)
+
+
+static func _beat(s: Score, at: float, up: float) -> void:
 	var gear := some(s, [[2550 * up, 620, 1.0], [3900 * up, 760, 0.8], [5600 * up, 900, 0.6], [7900 * up, 1200, 0.3], [1480 * up, 420, 0.5]], 1.0, 0.02)
 	var case_ := some(s, [[248 * up, 88, 0.8], [402 * up, 105, 1.0], [655 * up, 135, 0.8], [1060 * up, 200, 0.5]], 1.0, 0.015)
-	var beats := [[0.001, 0.45], [s.near(0.0078, 0.05), 1.0], [s.near(0.0195, 0.05), 0.55]]
+	var beats := [[at + 0.001, 0.45], [at + s.near(0.0078, 0.05), 1.0], [at + s.near(0.0195, 0.05), 0.55]]
 	for b: Array in beats: s.hit(b[0], gear, b[1], s.near(1.0, 0.03), 0.0, 0.0001)
 	s.ring(0.0)
 	for b: Array in beats: s.hit(b[0], case_, b[1], 1.0, 0.0, 0.0006)

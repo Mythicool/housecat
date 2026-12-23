@@ -1,6 +1,6 @@
 // Voices of cats, people, birds and hinges: a row of glottis pulses and breath under formants that move. One run makes a whole layer.
 // head: [seed, samples, place / 64, keys, first key, glide of the pitch, glide of the mouth, jitter, shimmer, vibrato Hz, vibrato, drift, trill Hz, width 1..4, f5, w5, f6, w6,
-//        nose Hz, nose hole Hz, whistle, breath from Hz, dark Hz, bright Hz, open time tense, open time soft, leak]
+//        nose Hz, nose hole Hz, whistle, breath from Hz, dark Hz, bright Hz, open time tense, open time soft, leak, rumble Hz]
 // key: [time, pitch, voice, breath, tense, f1, f2, f3, f4, rough, hiss, hiss Hz, hiss width, nose, trill, wide, gain]
 layout(local_size_x = 32) in;
 
@@ -34,6 +34,8 @@ void main() {
 	float hp = 1.0 - exp(-TAU * d[h + 24] / SR);
 	float dark = d[h + 25], bright = d[h + 26], oq_tense = d[h + 27], oq_soft = d[h + 28], leak = d[h + 29];
 	vec3 cn = pole(nose, 110.0);
+	float kr = tan(PI * d[h + 30] / SR), ar = 1.0 / (1.0 + kr * (kr + 1.4142));
+	vec2 zr = vec2(0);
 	vec4 a = vec4(0), m = vec4(0), r = vec4(0), q = vec4(0);         // pitch voice breath tense | mouth | rough hiss hissHz hissWidth | nose trill wide gain
 	vec3 c1, c2, c3, c4, n1, n2, n3, n4, cz = vec3(1, 0, 0), nz;
 	vec2 z1 = vec2(0), z2 = vec2(0), z3 = vec2(0), z4 = vec2(0), z5 = vec2(0), z6 = vec2(0), zn = vec2(0), zz = vec2(0), zh = vec2(0);
@@ -116,7 +118,10 @@ void main() {
 			tph += turn;
 			if (tph >= 1.0) { tph -= 1.0; deep = 1.0 - 0.3 * rnd(); }
 			float tr = 1.0 - mix(q0.y, q.y, k) * deep * (0.5 + 0.5 * cos(TAU * tph));
-			w[at + b + i] = y * tr * mix(q0.w, q.w, k);
+			y *= tr * mix(q0.w, q.w, k);
+			float r3 = y - zr.y, r1 = ar * zr.x + kr * ar * r3, r2 = zr.y + kr * ar * zr.x + kr * kr * ar * r3;       // nothing below the rumble
+			zr = vec2(2.0 * r1 - zr.x, 2.0 * r2 - zr.y);
+			w[at + b + i] = y - 1.4142 * r1 - r2;
 		}
 	}
 }

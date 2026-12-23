@@ -13,6 +13,7 @@ var seconds := 0.0                             ## how long the last build took
 var from_cache := false
 var bytes := 0
 var log_text := ""
+var _unsaved := ""
 
 
 ## Fills the bank. tell(share) shows the progress. y must be open.
@@ -22,9 +23,8 @@ func fill(y: Synth, tell: Callable) -> void:
 	from_cache = _load(file)
 	if not from_cache:
 		_build(y, tell)
-		seconds = (Time.get_ticks_usec() - t0) / 1e6
-		if not y.failed: _save.call_deferred(file)
-	else: seconds = (Time.get_ticks_usec() - t0) / 1e6
+		if not y.failed: _unsaved = file
+	seconds = (Time.get_ticks_usec() - t0) / 1e6
 	tell.call(1.0)
 
 
@@ -121,17 +121,19 @@ func _load(file: String) -> bool:
 	return takes.size() == rows.size()
 
 
-func _save(file: String) -> void:
-	WorkerThreadPool.add_task(func() -> void:
-		DirAccess.make_dir_recursive_absolute(CACHE)
-		for old in DirAccess.get_files_at(CACHE):
-			if old.begins_with("bank_"): DirAccess.remove_absolute(CACHE + old)
-		var list := {}
-		for n: StringName in takes: list[n] = takes[n].map(func(t: Array) -> Array: return [t[0].data.size(), t[0].loop_mode != AudioStreamWAV.LOOP_DISABLED, t[1]])
-		var f := FileAccess.open(file + ".new", FileAccess.WRITE)
-		if f == null: return
-		f.store_var(list)
-		for n: StringName in takes:
-			for t: Array in takes[n]: f.store_buffer(t[0].data)
-		f.close()
-		DirAccess.rename_absolute(file + ".new", file), false, "keep sounds")
+## Keeps a new bank for the next start (80 MB, half a second). Sfx calls it when the game can already play.
+func save() -> void:
+	if _unsaved == "": return
+	DirAccess.make_dir_recursive_absolute(CACHE)
+	for old in DirAccess.get_files_at(CACHE):
+		if old.begins_with("bank_"): DirAccess.remove_absolute(CACHE + old)
+	var list := {}
+	for n: StringName in takes: list[n] = takes[n].map(func(t: Array) -> Array: return [t[0].data.size(), t[0].loop_mode != AudioStreamWAV.LOOP_DISABLED, t[1]])
+	var f := FileAccess.open(_unsaved + ".new", FileAccess.WRITE)
+	if f == null: return
+	f.store_var(list)
+	for n: StringName in takes:
+		for t: Array in takes[n]: f.store_buffer(t[0].data)
+	f.close()
+	DirAccess.rename_absolute(_unsaved + ".new", _unsaved)
+	_unsaved = ""

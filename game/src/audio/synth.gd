@@ -5,7 +5,7 @@ extends RefCounted
 
 const DIR := "res://shaders/audio/"
 const CACHE := "user://cache/sound/"
-const USES := {"ring": [0, 1], "air": [0, 1], "throat": [0, 1], "level": [0, 1, 2], "blend": [0, 1, 2], "press": [0, 1, 2, 3]}      ## buffers of each program
+const USES := {"ring": [0, 1], "air": [0, 1], "throat": [0, 1], "weigh": [0, 1, 2], "tally": [0, 1, 2], "blend": [0, 1, 2], "press": [0, 1, 2, 3]}      ## buffers of each program
 
 var rd: RenderingDevice
 var log_text := ""
@@ -15,6 +15,7 @@ var _bufs: Array[RID] = []
 var _open: Score
 var _out: RID
 var _info: RID
+var _info_at := 0
 
 
 ## False when there is no graphics card to work with (a run without a window).
@@ -52,15 +53,18 @@ func begin(s: Score) -> void:
 	_open = s
 	var all := s.d
 	var at := {}
-	for part: Array in [["ring", s.rings], ["air", s.airs], ["throat", s.throats], ["level", s.layers], ["refs", s.refs], ["blend", s.takes], ["press", s.pressed]]:
+	for part: Array in [["ring", s.rings], ["air", s.airs], ["throat", s.throats], ["pieces", s.pieces], ["layers", s.layers], ["refs", s.refs], ["takes", s.takes], ["whole", s.whole_takes], ["sums", s.take_sums], ["press", s.pressed]]:
 		at[part[0]] = all.size()
 		all.append_array(part[1])
-	for i in s.takes.size() / 10: all[at.blend + i * 10 + 3] += at.refs
-	var layer_count := s.layers.size() / 2
-	var take_count := s.takes.size() / 10
+	var layers := s.layers.size() / 3
+	var takes := s.samples.size()
+	for i in takes: all[at.takes + i * 6 + 3] += at.refs
+	# in info: loudness of layers, loudness of takes, then the blocks of both
+	_info_at = layers * 3
+	var blocks := (layers + takes) * 3
 	var data := _buffer(all.size() * 4, all.to_byte_array())
 	var work := _buffer(maxi(s.used, 1) * 256)
-	_info = _buffer((layer_count * 2 + take_count * 3) * 4)
+	_info = _buffer((blocks + (s.blocks + s.take_blocks) * 2) * 4)
 	_out = _buffer(maxi(s.out, 1) * 4)
 	var b := [data, work, _info, _out]
 	var l := rd.compute_list_begin()
@@ -68,11 +72,17 @@ func begin(s: Score) -> void:
 	_run(l, "air", b, [at.air, s.airs.size(), 0, 0], ceili(s.airs.size() / 32.0))
 	_run(l, "throat", b, [at.throat, s.throats.size(), 0, 0], ceili(s.throats.size() / 32.0))
 	rd.compute_list_add_barrier(l)
-	_run(l, "level", b, [at.level, layer_count, 0, 0], ceili(layer_count / 32.0))
+	_run(l, "weigh", b, [at.pieces, s.pieces.size() / 3, blocks, 0], ceili(s.blocks / 64.0))
 	rd.compute_list_add_barrier(l)
-	_run(l, "blend", b, [at.blend, take_count, at.level, layer_count * 2], ceili(take_count / 32.0))
+	_run(l, "tally", b, [at.layers, layers, 0, blocks], ceili(layers / 32.0))
 	rd.compute_list_add_barrier(l)
-	_run(l, "press", b, [at.press, take_count, layer_count * 2, 0], s.press_tiles)
+	_run(l, "blend", b, [at.takes, takes, 0, 0], s.blend_tiles)
+	rd.compute_list_add_barrier(l)
+	_run(l, "weigh", b, [at.whole, takes, blocks + s.blocks * 2, 0], ceili(s.take_blocks / 64.0))
+	rd.compute_list_add_barrier(l)
+	_run(l, "tally", b, [at.sums, takes, _info_at, blocks + s.blocks * 2], ceili(takes / 32.0))
+	rd.compute_list_add_barrier(l)
+	_run(l, "press", b, [at.press, takes, _info_at, 0], s.press_tiles)
 	rd.compute_list_end()
 	rd.submit()
 
@@ -81,15 +91,19 @@ func begin(s: Score) -> void:
 func finish() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if _open == null: return out
+	var t0 := Time.get_ticks_usec()
 	rd.sync()
+	note("sync", t0)
+	t0 = Time.get_ticks_usec()
 	var s := _open
 	_open = null
 	if not failed:
 		var pcm := rd.buffer_get_data(_out)
 		var info := rd.buffer_get_data(_info).to_float32_array()
-		var at := s.layers.size()
+		note("read", t0)
+		var at := _info_at
 		for i in s.samples.size():
-			var gain := 0.9 / maxf(info[at + i * 3 + 2], 1e-9)
+			var gain := 0.9 / maxf(info[at + i * 3 + 2] * (1.0 + 0.4 * s.pressed[i * 10 + 8]), 1e-9)
 			out.append({"pcm": pcm.slice(s.starts[i] * 4, s.starts[i] * 4 + s.samples[i] * 2), "n": s.samples[i], "loop": s.loops[i],
 				"loud": linear_to_db(maxf(info[at + i * 3] * gain, 1e-6)), "average": linear_to_db(maxf(info[at + i * 3 + 1] * gain, 1e-6))})
 	for r in _bufs: rd.free_rid(r)
