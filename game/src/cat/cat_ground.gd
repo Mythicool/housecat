@@ -346,6 +346,7 @@ func _step(before: Transform3D, motion: Vector3) -> bool:
 ## Returns the share of this speed that the cat keeps. 0 = it does not give way.
 func _push(b: Object, at: Vector3, n: Vector3, hard: float, dt: float) -> float:
 	touch_age = 0.0
+	if b is Prop: (b as Prop).touch(&"cat")          # it may be frozen until now
 	if b is RigidBody3D and not (b as RigidBody3D).freeze:
 		var r := b as RigidBody3D
 		var share := Cat.MASS / (Cat.MASS + r.mass)

@@ -47,6 +47,12 @@ func attach(room: StringName, node: Node3D) -> void:
 	node.visible = _left.get(room, 1.0) > 0.0
 
 
+## The node has gone to another room.
+func move(node: Node3D, from: StringName, to: StringName) -> void:
+	if _extra.has(from): _extra[from].erase(node)
+	attach(to, node)
+
+
 func is_open(door: StringName) -> bool:
 	if door == &"" or World.house == null or not World.house.doors.has(door): return true
 	return World.house.doors[door].angle > 0.03

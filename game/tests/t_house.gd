@@ -1,5 +1,5 @@
 extends Bench
-## The house by numbers, without pictures: the light grids fit the plan, the cat can stand and walk everywhere, doors open when pushed, lamps switch.   tools/gd.sh 60 -- --auto=t_house --mods=core,gen,house
+## The empty house by numbers, without pictures (use --rooms=none, or rugs and tubs stand on the measured floors): the light grids fit the plan, the cat can stand and walk everywhere, doors open when pushed, lamps switch.   tools/gd.sh 60 -- --auto=t_house --mods=core,gen,house
 func go() -> void:
 	_grids()
 	await wait(3)
