@@ -19,7 +19,7 @@ const COATS := {
 }
 
 var skel: Skeleton3D
-var pupil := 0.45                ## 0 thin slit .. 1 wide open circle
+var pupil := 0.45                ## 0 thin slit in the sun .. 0.45 wide oval in a room .. 1 circle in the dark
 var lids := 0.0                  ## -0.3 wide open, 0 normal, 1 closed
 var wink := Vector2.ZERO         ## added to lids: left, right
 var gaze := Vector2.ZERO         ## where the eyes look from the middle: x to the right, y up, radians
@@ -71,23 +71,23 @@ func build() -> void:
 	skel = CatBodyBones.build()
 	add_child(skel)
 	for b in ["head", "jaw", "ear_l", "ear_r"]: _bone[b] = skel.find_bone(b)
-	_head_rest = skel.get_bone_global_rest(_bone.head).affine_inverse()
-	skin = _instance("Skin", CatBodyMake.skin(), "res://shaders/cat/skin.gdshader")
-	var strands := CatBodyFur.volume(1, 128, 24)
-	var tufts := CatBodyFur.volume(2, 64, 16)
-	var one := CatBodyMake.coat()
-	coat = _instance("Coat", one, "res://shaders/cat/fur.gdshader", false)
-	_give(coat, {"points": one.vertex_count, "layers": float(CatBodyMake.LAYERS), "strands": strands, "tufts": tufts})
-	hairs = _hairs("Hairs", CatBodyMake.hair(), "res://shaders/cat/hair.gdshader")
-	down = _hairs("Down", CatBodyMake.face_hair(), "res://shaders/cat/hair.gdshader")
+	_head_rest = CatBodyBones.unbind(_bone.head)
+	var parts := CatBodyMake.parts()
+	var strands := CatBodyFur.volume(parts.strands)
+	var tufts := CatBodyFur.volume(parts.tufts)
+	skin = _instance("Skin", parts.skin, "res://shaders/cat/skin.gdshader")
+	coat = _instance("Coat", parts.coat, "res://shaders/cat/fur.gdshader")
+	_give(coat, {"points": parts.coat.points, "layers": float(CatBodyMake.LAYERS), "gap": CatBodyFur.GAP, "strands": strands, "tufts": tufts})
+	_instance("Shadow", parts.shadow, "res://shaders/cat/shadow.gdshader").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	hairs = _hairs("Hairs", parts.hair, "res://shaders/cat/hair.gdshader")
+	down = _hairs("Down", parts.down, "res://shaders/cat/hair.gdshader")
 	for h in [hairs, down]: _give(h, {"tufts": tufts})
-	whisker_mesh = _hairs("Whiskers", CatBodyMake.whiskers(), "res://shaders/cat/whisker.gdshader")
-	nose = _instance("Nose", CatBodyMake.nose(), "res://shaders/cat/nose.gdshader")
-	_hang = CatBodyMake.extras()
-	extras = _instance("Extras", _hang.mesh, "res://shaders/cat/extras.gdshader")
-	CatBodyMake.finish()
+	whisker_mesh = _hairs("Whiskers", parts.whiskers, "res://shaders/cat/whisker.gdshader")
+	nose = _instance("Nose", parts.nose, "res://shaders/cat/nose.gdshader")
+	extras = _instance("Extras", parts.extras, "res://shaders/cat/extras.gdshader")
+	_hang = parts.extras.hang
 	_hang.from = []
-	for i in 4: _hang.from.append(skel.get_bone_global_rest(_hang.bones[i]).affine_inverse())
+	for i in 4: _hang.from.append(CatBodyBones.unbind(_hang.bones[i]))
 	bell = MeshInstance3D.new()
 	bell.name = "Bell"
 	bell.mesh = CatBodyExtras.bell()
@@ -110,6 +110,7 @@ func _make_eyes() -> void:
 		holder.bone_name = "eye_l" if side < 0.0 else "eye_r"
 		var e := MeshInstance3D.new()
 		e.mesh = ball
+		e.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/cat/eye.gdshader")
 		m.set_shader_parameter("side", side)
@@ -122,7 +123,7 @@ func _make_eyes() -> void:
 func _process(delta: float) -> void:
 	for i in 2:
 		var turn := Vector2(gaze.x - 0.03 * (i * 2 - 1), gaze.y)
-		_eyes[i].basis = Basis.from_euler(Vector3(turn.y, -turn.x, 0.0))
+		_eyes[i].basis = Basis.from_euler(Vector3(turn.y, -turn.x, 0.0)) * CatBodyFace.EYE_BIG
 		_eye_mats[i].set_shader_parameter("pupil", clampf(pupil, 0.0, 1.0))
 		_eye_mats[i].set_shader_parameter("look", turn)
 		_eye_mats[i].set_shader_parameter("shut", lids + wink[i])
@@ -136,7 +137,9 @@ func _process(delta: float) -> void:
 		m.set_shader_parameter("breath", breath)
 		m.set_shader_parameter("puff", puff)
 		m.set_shader_parameter("wet", wet)
-	_give(extras, {"claws": clampf(claws, 0.0, 1.0), "tongue": clampf(tongue, 0.0, 1.0), "jaw_up": skel.get_bone_global_pose(_bone.jaw).basis.y})
+	var gape := smoothstep(0.0, 0.12, maxf(jaw, tongue))
+	_give(skin, {"mouth_open": gape})
+	_give(extras, {"mouth_open": gape, "claws": clampf(claws, 0.0, 1.0), "tongue": clampf(tongue, 0.0, 1.0), "jaw_up": skel.get_bone_global_pose(_bone.jaw).basis.y})
 	_give(whisker_mesh, {"forward": clampf(whiskers, -1.0, 1.0), "sway": _whisker_sway(delta)})
 	if collar: _swing_bell(delta)
 
@@ -215,8 +218,8 @@ func _wear() -> void:
 
 ## Ribbons: every hair has two corners in each row.
 func _hairs(title: String, part: Dictionary, shader: String) -> MeshInstance3D:
-	var mi := _instance(title, part, shader, false)
-	_give(mi, {"points": part.vertex_count, "rows": part.times / 2})
+	var mi := _instance(title, part, shader)
+	_give(mi, {"points": part.points, "rows": part.times / 2})
 	return mi
 
 
@@ -224,17 +227,17 @@ func _give(m: MeshInstance3D, values: Dictionary) -> void:
 	for k: String in values: (m.material_override as ShaderMaterial).set_shader_parameter(k, values[k])
 
 
-func _instance(title: String, part: Dictionary, shader: String, shadow := true) -> MeshInstance3D:
+func _instance(title: String, part: Dictionary, shader: String) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.name = title
-	mi.mesh = CatBodyFur.unpack(part)
+	mi.mesh = CatBodyFur.mesh(part)
 	mi.extra_cull_margin = 0.05          # hairs and layers stand out of the box of the skin
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF          # the mesh "Shadow" does it for all
 	var m := ShaderMaterial.new()
 	m.shader = load(shader)
 	mi.material_override = m
 	_mats.append(m)
 	skel.add_child(mi)
 	mi.skeleton = NodePath("..")
-	mi.skin = skel.create_skin_from_rest_transforms()
+	mi.skin = CatBodyBones.binds()
 	return mi

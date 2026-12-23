@@ -36,6 +36,8 @@ const ORDER := ["root", "hips", "spine1", "spine2", "spine3", "chest", "neck1", 
 	"thigh_l", "shin_l", "hock_l", "foot_l", "thigh_r", "shin_r", "hock_r", "foot_r",
 	"tail1", "tail2", "tail3", "tail4", "tail5", "tail6", "tail7", "tail8"]
 const TAIL_STEP := Vector3(0.0, -8.0, 34.0)      ## from one tail joint to the next, millimetres
+const HEAD_BIG := 1.07           ## the bone "head" has this scale in its rest pose: a slightly large head makes the cat young. Keep it: turn
+                                 ## the bone with set_bone_pose_rotation, which leaves the scale alone
 
 
 ## Place of a joint in the rest pose, in metres.
@@ -60,9 +62,21 @@ static func build() -> Skeleton3D:
 	for i in ORDER.size():
 		var p := parent(ORDER[i])
 		if p != "": s.set_bone_parent(i, ORDER.find(p))
-		s.set_bone_rest(i, Transform3D(Basis.IDENTITY, joint(ORDER[i]) - (joint(p) if p != "" else Vector3.ZERO)))
+		var size := HEAD_BIG if ORDER[i] == "head" else 1.0
+		s.set_bone_rest(i, Transform3D(Basis.from_scale(Vector3.ONE * size), joint(ORDER[i]) - (joint(p) if p != "" else Vector3.ZERO)))
 	s.reset_bone_poses()
 	return s
+
+
+## What binds a mesh to the bones. The meshes are made for a head without its extra size.
+static func binds() -> Skin:
+	var k := Skin.new()
+	for i in ORDER.size(): k.add_bind(i, unbind(i))
+	return k
+
+
+## From the space of the cat to a bone of the shape.
+static func unbind(bone: int) -> Transform3D: return Transform3D(Basis.IDENTITY, -joint(ORDER[bone]))
 
 
 ## The same joints as GLSL constants (millimetres, right side), so that shape and skeleton can never disagree.

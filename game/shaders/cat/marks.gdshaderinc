@@ -55,23 +55,25 @@ vec2 ear_leaf(vec3 e) {
 vec2 bare_at(vec3 h) {
 	h.x = abs(h.x);
 	vec3 e = h - vec3(18.0, 0.0, 0.0);
-	float bald = 0.0, r = length(e);
+	float bald = 0.0, r = length(e) / EYE_BIG;
 	if (r < 15.0 && h.z < -3.0) {
 		vec3 k = eye_space(e);
 		vec2 u = k.xy / max(k.z, 2.0) * 10.5;
 		float d = smax(max(u.y - lid_up(u.x), lid_down(u.x) - u.y) * 0.75, abs(u.x + 0.2) - EYE_WIDE + 0.45, 0.8);
 		bald = max(smoothstep(0.85, 0.45, d), step(r, 11.4));
 	}
-	if (h.z < -14.0) {
+	if (h.z < -14.0 && h.x < 9.0 && h.y < -2.0 && h.y > -23.0) {
 		bald = max(bald, smoothstep(0.42, 0.12, nose_solid(h)));
 		bald = max(bald, smoothstep(0.55, 0.25, abs(h.y - mouth_line(h))) * smoothstep(8.5, 7.0, h.x));
 		bald = max(bald, smoothstep(0.42, 0.22, h.x) * step(h.y, -11.0) * step(mouth_line(h), h.y));
 	}
 	float ear = 0.0;
-	if (h.y > 6.0 && h.z > 2.0) {
+	if (h.y > 6.0 && h.z > 2.0 && h.x > 8.0) {
 		vec3 a = to_ear(h);
-		vec2 leaf = ear_leaf(a);
-		ear = smoothstep(-0.35, 0.35, leaf.x) * step(leaf.x, 14.0) * step(leaf.y, 1.5) * step(-7.0, a.y) * step(a.z, 3.2);
+		if (a.y > -7.0 && a.z < 3.2 && a.z > -16.0) {
+			vec2 leaf = ear_leaf(a);
+			ear = smoothstep(-0.35, 0.35, leaf.x) * step(leaf.x, 14.0) * step(leaf.y, 1.5);
+		}
 	}
 	return vec2(bald, ear);
 }

@@ -34,6 +34,16 @@ static func ear_tufts(m: SdfMesher, count: int) -> Array:
 		pos.append(p * Vector3(side, 1, 1))
 		dir.append(q * Vector3(side, 1, 1))
 		long.append(rng.randf_range(10.0, 18.0) * (1.0 - 0.45 * t) * (1.0 if inner else 0.6))
+	for i in count * 3:                                   # a soft pale fringe along the whole rim
+		var side := 1.0 if i % 2 == 0 else -1.0
+		var out := 1.0 if rng.randf() < 0.5 else -1.0
+		var t := rng.randf_range(0.02, 0.985)
+		var w := 18.0 * pow(maxf(1.0 - t * t, 0.0), 0.72) + 0.4
+		var e := Vector3(1.8 * sin(3.14 * t) + out * (w - 0.5), t * 41.0, rng.randf_range(-0.9, 0.2))
+		var d := Vector3(out * lerpf(0.75, 0.25, t), 0.75 + rng.randfn(0.0, 0.12), rng.randf_range(-0.25, 0.35)).normalized()
+		pos.append((foot + (x * e.x + y * e.y + z * e.z) * 0.001) * Vector3(side, 1, 1))
+		dir.append((x * d.x + y * d.y + z * d.z) * Vector3(side, 1, 1))
+		long.append(rng.randf_range(3.0, 5.4) * (1.0 - 0.35 * t))
 	var a := m.paint(pos)
 	for i in pos.size():
 		a[Mesh.ARRAY_VERTEX][i] = pos[i]

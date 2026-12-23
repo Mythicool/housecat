@@ -5,10 +5,11 @@ extends RefCounted
 const VERSION := 1               ## raise it when the numbers in this file change, so that old results are thrown away
 const SHAPE := preload("res://shaders/cat/shape.gdshaderinc")
 const LAYERS := 32               ## of the coat
-const HAIR_CELL := 0.0023        ## one longer hair for every cell of this size (metres)
-const FACE_CELL := 0.00092       ## on the head the hairs are short and stand closer
-const HAIR_ROWS := 4             ## cross lines of a ribbon
+const HAIR_CELL := 0.0025        ## one longer hair for every cell of this size (metres)
+const FACE_CELL := 0.00100       ## on the head the hairs are short and stand closer
+const HAIR_ROWS := 3             ## cross lines of a ribbon
 const FACE_ROWS := 3
+const VOLUMES := {"strands": [1, 128, 24], "tufts": [2, 64, 16]}        ## mode, texels along an edge, cells along an edge
 const SKIN_BOX := AABB(Vector3(-0.09, -0.004, -0.30), Vector3(0.18, 0.372, 0.75))
 const HEAD_BOX := AABB(Vector3(-0.066, 0.220, -0.272), Vector3(0.132, 0.132, 0.096))     ## places with small forms get a finer grid
 const EYE_BOX := AABB(Vector3(-0.0315, 0.2765, -0.2500), Vector3(0.063, 0.0230, 0.0170))
@@ -19,16 +20,49 @@ const HIND_PAWS := AABB(Vector3(-0.058, -0.003, 0.086), Vector3(0.116, 0.036, 0.
 static var log_text := ""        ## how long the steps took when something had to be made
 
 
-# Every part is one surface in the format of CatBodyFur.pack.
-static func skin() -> Dictionary: return SdfMesher.kept("cat_skin", _key(), _skin)
-static func coat() -> Dictionary: return SdfMesher.kept("cat_coat", _key(), _coat)
-static func hair() -> Dictionary: return SdfMesher.kept("cat_hair", _key(), _hair)
-static func face_hair() -> Dictionary: return SdfMesher.kept("cat_down", _key(), _face_hair)
-static func whiskers() -> Dictionary: return SdfMesher.kept("cat_whiskers", _key(), _whiskers)
-static func nose() -> Dictionary: return SdfMesher.kept("cat_nose", CatBodyFace.nose_text() + _own(), func() -> Dictionary: return _plain(CatBodyFace.nose_arrays()))
+## Every mesh of the cat, unfolded (see CatBodyFur), and the two volumes for the fur as "strands" and "tufts" (list of images).
+## What is in the cache is read on all cores. What is missing is made one after the other, and the triangle lists are worked out beside it.
+static func parts() -> Dictionary:
+	var nose_key := CatBodyFace.nose_text() + _own() + _text("res://src/cat/cat_body_face.gd")
+	var makers := {"skin": [_skin, _key()], "coat": [_coat, _key()], "shadow": [_shadow, _key()], "hair": [_hair, _key()], "down": [_face_hair, _key()],
+		"whiskers": [_whiskers, _key()], "nose": [_nose, nose_key], "extras": [_extras, _key() + _text("res://src/cat/cat_body_extras.gd")]}
+	var out := {}
+	var lock := Mutex.new()
+	var put := func(title: String, v: Variant) -> void:
+		lock.lock()
+		out[title] = v
+		lock.unlock()
+	var jobs: Array[int] = []
+	for title: String in makers:
+		jobs.append(WorkerThreadPool.add_task(func() -> void:
+			var v: Variant = SdfMesher.held("cat_" + title, makers[title][1])
+			if v != null: put.call(title, CatBodyFur.unfold(v)), true))
+	for title: String in VOLUMES:
+		jobs.append(WorkerThreadPool.add_task(func() -> void:
+			var v: Variant = SdfMesher.held("fur_" + title, CatBodyFur.volume_key(VOLUMES[title][1], VOLUMES[title][2]))
+			if v != null: put.call(title, CatBodyFur.slices(v, VOLUMES[title][1])), true))
+	_join(jobs)
+	for title: String in VOLUMES:
+		if out.has(title): continue
+		var v: Array = VOLUMES[title]
+		var data := CatBodyFur.bake(v[0], v[1], v[2])
+		SdfMesher.hold("fur_" + title, CatBodyFur.volume_key(v[1], v[2]), data)
+		out[title] = CatBodyFur.slices(data, v[1])
+	for title: String in makers:
+		if out.has(title): continue
+		var part: Dictionary = makers[title][0].call()
+		jobs.append(WorkerThreadPool.add_task(func() -> void:
+			CatBodyFur.finish(part)
+			SdfMesher.hold("cat_" + title, makers[title][1], part)
+			put.call(title, CatBodyFur.unfold(part))))
+	_join(jobs)
+	_clean()
+	return out
 
-## Collar, claws, teeth, tongue: see CatBodyExtras.make
-static func extras() -> Dictionary: return SdfMesher.kept("cat_extras", _key() + _text("res://src/cat/cat_body_extras.gd"), _extras)
+
+static func _join(jobs: Array[int]) -> void:
+	for j in jobs: WorkerThreadPool.wait_for_task_completion(j)
+	jobs.clear()
 
 
 static func _text(script: String) -> String: return (load(script) as GDScript).source_code
@@ -47,15 +81,15 @@ static func _mesher() -> SdfMesher:
 	return _tool
 
 
-## Call it when all parts are made.
-static func finish() -> void:
+static func _clean() -> void:
+	_arrays.clear()
 	if _tool == null: return
 	log_text = _tool.log_text
 	_tool.free_all()
 	_tool = null
 
 
-static func _plain(a: Array) -> Dictionary: return CatBodyFur.pack(a, 1, a[Mesh.ARRAY_INDEX])
+static func _plain(a: Array) -> Dictionary: return CatBodyFur.pack(a, 1, func() -> PackedInt32Array: return a[Mesh.ARRAY_INDEX])
 
 
 static func _skin() -> Dictionary:
@@ -67,14 +101,26 @@ static func _skin() -> Dictionary:
 		{"bounds": HIND_PAWS, "cell": 0.0011, "triangles": 9000, "error": 0.0001}]}))
 
 
-static func _coat() -> Dictionary:
-	var a := _mesher().mesh({"part": 1, "bounds": SKIN_BOX, "cell": 0.0040, "triangles": 7000, "error": 0.0010, "detail": [
+static var _arrays := []         ## one layer of the coat, for coat and shadow
+
+static func _layer() -> Array:
+	if _arrays.is_empty(): _arrays = _mesher().mesh({"part": 1, "bounds": SKIN_BOX, "cell": 0.0040, "triangles": 7000, "error": 0.0010, "detail": [
 		{"bounds": HEAD_BOX, "cell": 0.0012, "triangles": 6500, "error": 0.00035, "detail": [
 			{"bounds": EYE_BOX, "cell": 0.0008, "triangles": 7000, "error": 0.000025},      # small triangles, because the lids bend them
 			{"bounds": MOUTH_BOX, "cell": 0.0006, "triangles": 1800, "error": 0.0002}]},
 		{"bounds": FRONT_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004},
 		{"bounds": HIND_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004}]})
-	return CatBodyFur.pack(a, LAYERS, CatBodyFur.layer_ids(a[Mesh.ARRAY_INDEX], a[Mesh.ARRAY_VERTEX].size(), LAYERS))
+	return _arrays
+
+
+static func _coat() -> Dictionary:
+	var a := _layer().duplicate()
+	return CatBodyFur.pack(a, LAYERS, func() -> PackedInt32Array: return CatBodyFur.layer_ids(a, LAYERS), true)
+
+
+## One layer of the coat alone casts the shadow.
+static func _shadow() -> Dictionary: return _plain(_layer().duplicate())
+static func _nose() -> Dictionary: return _plain(CatBodyFace.nose_arrays())
 
 
 static func _hair() -> Dictionary:
@@ -87,10 +133,12 @@ static func _whiskers() -> Dictionary: return _ribbons(CatBodyHair.whiskers(_mes
 
 
 static func _ribbons(roots: Array, rows: int) -> Dictionary:
-	return CatBodyFur.pack(roots, rows * 2, CatBodyFur.ribbon_ids(roots[Mesh.ARRAY_VERTEX].size(), rows))
+	return CatBodyFur.pack(roots, rows * 2, func() -> PackedInt32Array: return CatBodyFur.ribbon_ids(roots[Mesh.ARRAY_VERTEX].size(), rows))
 
 
 static func _extras() -> Dictionary:
 	var d := CatBodyExtras.make(_mesher())
-	d.mesh = _plain(d.mesh)
-	return d
+	var part := _plain(d.mesh)
+	d.erase("mesh")
+	part.hang = d
+	return part

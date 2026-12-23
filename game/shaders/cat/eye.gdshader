@@ -4,9 +4,9 @@ render_mode shadows_disabled;
 // Eye space: millimetres, -z is where the eye looks, y up.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "eye_shape.gdshaderinc"
-uniform vec3 iris_inner : source_color = vec3(0.60, 0.37, 0.16);
-uniform vec3 iris_middle : source_color = vec3(0.50, 0.49, 0.24);
-uniform vec3 iris_outer : source_color = vec3(0.29, 0.42, 0.26);
+uniform vec3 iris_inner : source_color = vec3(0.50, 0.31, 0.145);
+uniform vec3 iris_middle : source_color = vec3(0.355, 0.415, 0.205);
+uniform vec3 iris_outer : source_color = vec3(0.195, 0.345, 0.225);
 uniform vec3 shine_back : source_color = vec3(0.55, 1.0, 0.60);
 uniform float pupil = 0.35;
 uniform float shut = 0.0;
@@ -42,6 +42,7 @@ void fragment() {
 	// the pupil: two arcs that meet above and below, a circle when it is wide open
 	float a = mix(0.50, 6.5, pow(pupil, 0.9)), b = mix(6.0, 6.5, pupil), big = (a * a + b * b) / (2.0 * a);
 	float hole = length(vec2(abs(hit.x) + big - a, hit.y)) - big;
+	hole = mix(hole, ell2(hit, vec2(a, b)), smoothstep(0.15, 0.55, pupil));       // the wider it opens, the rounder its ends
 	float px = max(fwidth(hole), 0.02);
 	in_pupil = smoothstep(px, -px, hole);
 
@@ -51,7 +52,7 @@ void fragment() {
 	float fine = noise(vec3(cos(ang) * 11.0, sin(ang) * 11.0, far * 0.55 + wave)) * 0.55 + noise(vec3(cos(ang) * 27.0, sin(ang) * 27.0, far * 0.9)) * 0.45;
 	float sharp = smoothstep(0.30, 0.05, px);
 	fine *= sharp;
-	vec3 c = mix(iris_inner, iris_middle, smoothstep(0.02, 0.38, t + fine * 0.10));
+	vec3 c = mix(iris_inner, iris_middle, smoothstep(0.00, 0.30, t + fine * 0.12));
 	c = mix(c, iris_outer, smoothstep(0.35, 0.95, t + fine * 0.12));
 	c *= 0.80 + 0.42 * fine + 0.12 * noise(vec3(hit * 1.1, 9.0));
 	c *= mix(0.45, 1.0, smoothstep(0.0, 0.10, t));                          // dark hem of the pupil
@@ -64,7 +65,7 @@ void fragment() {
 	vec3 e = at;
 	e = vec3(cos(look.x) * e.x + sin(look.x) * e.z, e.y, cos(look.x) * e.z - sin(look.x) * e.x);
 	e = vec3(e.x, cos(look.y) * e.y - sin(look.y) * e.z, sin(look.y) * e.y + cos(look.y) * e.z);
-	vec3 k = eye_space(e * vec3(side, 1.0, 1.0));
+	vec3 k = eye_space(e * vec3(side, 1.0, 1.0) * EYE_BIG);
 	vec2 u = k.xy / max(k.z, 2.0) * 10.5;
 	float line = mix(lid_down(u.x), lid_up(u.x), 0.22);
 	float above = mix(lid_up(u.x), line, shut) - u.y, below = u.y - mix(lid_down(u.x), line, shut);

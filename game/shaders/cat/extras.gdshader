@@ -4,6 +4,7 @@ shader_type spatial;
 uniform float claws = 0.0;               // 0 hidden .. 1 out
 uniform float tongue = 0.0;              // 0 in the mouth .. 1 far out
 uniform vec3 jaw_up = vec3(0.0, 1.0, 0.0);
+uniform float mouth_open = 0.0;          // behind closed lips it is dark
 uniform vec3 collar_color : source_color = vec3(0.42, 0.105, 0.115);
 uniform float collar_on = 1.0;
 varying float kind;
@@ -56,9 +57,9 @@ void fragment() {
 		m = 0.85 * (1.0 - hole);
 		rough += 0.10 * noise(at * 1.7) + 0.5 * hole;
 	}
+	if (kind > 0.5 && kind < 2.5) { c *= mix(0.05, 1.0, mouth_open); rough = mix(1.0, rough, mouth_open); }
 	ALBEDO = c;
 	ROUGHNESS = clamp(rough, 0.05, 1.0);
 	METALLIC = m;
 	SPECULAR = 0.5;
-	if (kind > 1.5 && kind < 2.5) SSS_STRENGTH = 0.15;
 }

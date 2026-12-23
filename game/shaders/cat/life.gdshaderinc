@@ -15,7 +15,7 @@ vec3 close_lids(vec3 rest, out vec3 axis, out float turn) {
 	axis = vec3(1.0, 0.0, 0.0);
 	float side = rest.x < 0.0 ? -1.0 : 1.0, shut = rest.x < 0.0 ? lids.x : lids.y;
 	vec3 e = rest * 1000.0 * vec3(side, 1.0, 1.0) - EYE_AT;
-	float r = length(e);
+	float r = length(e) / EYE_BIG;
 	if (r > 22.0 || abs(shut) < 0.002) return rest;
 	vec3 k = eye_space(e);
 	if (k.z < 0.0) return rest;
@@ -42,7 +42,7 @@ float live(vec3 rest, float on_head, inout vec3 v, inout vec3 n, inout vec3 t) {
 		vec3 to = close_lids(rest, axis, turn);
 		if (turn != 0.0) {
 			v += mat3(head_now) * (to - rest);
-			axis = mat3(head_now) * axis;
+			axis = normalize(mat3(head_now) * axis);
 			n = spin(n, axis, turn);
 			t = spin(t, axis, turn);
 		}

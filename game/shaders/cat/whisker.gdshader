@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, shadows_disabled, depth_draw_never;
+render_mode cull_disabled, depth_draw_never;
 // Whiskers: ribbons that turn to the camera, thick at the root and thin at the tip. All corners carry the data of the root.
 // NORMAL: direction at the root, TANGENT: where it bends to, COLOR: r length / 0.1 m, g bend, b 1 = on the lip (moves), a random.
 uniform mat4 head_now = mat4(1.0);

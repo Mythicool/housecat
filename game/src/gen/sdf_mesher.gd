@@ -184,18 +184,28 @@ static func flags() -> int:
 
 ## Keeps the result of a slow maker in user://cache. key: everything that changes the result, for example all shader texts.
 static func kept(title: String, key: String, make: Callable) -> Variant:
-	var path := "user://cache/%s_%s.bin" % [title, key.md5_text().left(12)]
-	if FileAccess.file_exists(path):
-		var f := FileAccess.open(path, FileAccess.READ)
-		var v: Variant = f.get_var()
-		if v != null: return v
-	var made: Variant = make.call()
+	var v: Variant = held(title, key)
+	if v == null:
+		v = make.call()
+		hold(title, key, v)
+	return v
+
+
+## The kept result or null. May be called from any thread, like hold.
+static func held(title: String, key: String) -> Variant:
+	var f := FileAccess.open(_place(title, key), FileAccess.READ)
+	return f.get_var() if f else null
+
+
+static func hold(title: String, key: String, v: Variant) -> void:
 	DirAccess.make_dir_recursive_absolute("user://cache")
 	for old in DirAccess.get_files_at("user://cache"):
 		if old.begins_with(title + "_"): DirAccess.remove_absolute("user://cache/" + old)
-	var w := FileAccess.open(path, FileAccess.WRITE)
-	if w: w.store_var(made)
-	return made
+	var f := FileAccess.open(_place(title, key), FileAccess.WRITE)
+	if f: f.store_var(v)
+
+
+static func _place(title: String, key: String) -> String: return "user://cache/%s_%s.bin" % [title, key.md5_text().left(12)]
 
 
 # --- the work ---
@@ -224,21 +234,22 @@ func _surface(spec: Dictionary, scatter: float, faces: bool) -> Array:
 	var ab := _buffer(line.size() * 4, line.to_byte_array())
 	var fb := _buffer(total * 4)
 	var cb := _buffer(total * 4)
-	var vb := _buffer(ROOM * 16)
+	var room := clampi(total / 4, 4096, ROOM)              # large buffers cost time, and a surface never crosses a quarter of the cells
+	var vb := _buffer(room * 16)
 	var zero := PackedByteArray()
 	zero.resize(16)
 	var nb := _buffer(16, zero)
 	var kb := _buffer(16)
 	var groups := Vector3i(ceili(g.x / 4.0), ceili(g.y / 4.0), ceili(g.z / 4.0))
 	_run(1, {0: ab, 1: fb, 3: vb, 7: kb}, g, Vector4.ZERO, groups)
-	_run(2, {0: ab, 1: fb, 2: cb, 3: vb, 5: nb}, g, Vector4(scatter, 0, 0, ROOM), groups)
+	_run(2, {0: ab, 1: fb, 2: cb, 3: vb, 5: nb}, g, Vector4(scatter, 0, 0, room), groups)
 	var ib := RID()
 	if faces:
-		ib = _buffer(ROOM * 24)
-		_run(3, {1: fb, 2: cb, 4: ib, 5: nb}, g, Vector4(0, 0, 0, ROOM * 6), groups)
+		ib = _buffer(room * 24)
+		_run(3, {1: fb, 2: cb, 4: ib, 5: nb}, g, Vector4(0, 0, 0, room * 6), groups)
 	if failed: return _clear([])
 	var count := _rd.buffer_get_data(nb).to_int32_array()
-	if count[0] == 0 or count[0] > ROOM or count[1] > ROOM * 6:
+	if count[0] == 0 or count[0] > room or count[1] > room * 6:
 		push_error("SdfMesher: %d vertices, %d indices in a grid of %s" % [count[0], count[1], g])
 		failed = true
 		return _clear([])

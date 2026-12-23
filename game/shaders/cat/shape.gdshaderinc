@@ -77,12 +77,12 @@ float head_full(vec3 q) {
 	d = smin(d, ell(q - vec3(24.0, -9.0, 8.0), vec3(10.0, 11.0, 15.0)), 3.0);           // cheekbone
 	d = smin(d, ell(q - vec3(23.0, 4.0, 11.0), vec3(9.0, 11.0, 12.0)), 2.5);            // temple
 	d = smin(d, ell(q - vec3(20.0, -16.5, 16.0), vec3(13.5, 12.5, 16.0)), 3.5);         // cheek
-	d = smin(d, ell(q - vec3(14.0, 12.0, 3.0), vec3(9.0, 6.0, 8.0)), 2.5);              // brow
+	d = smin(d, ell(q - vec3(14.0, 15.0, 3.0), vec3(9.5, 5.5, 8.0)), 3.0);              // brow
 	d = smin(d, flat_cone(q, vec3(0.0, 0.6, -5.0), vec3(0.0, -7.4, -20.6), 8.2, 5.4, vec3(0, 1, 0), 0.72), 2.4);  // bridge of the nose
 	d = smin(d, ell(q - vec3(7.0, -14.2, -17.0), vec3(7.8, 6.8, 9.7)), 1.2);            // whisker pads
 	d = smin(d, ell(q - vec3(0.0, -23.6, -14.0), vec3(7.4, 5.2, 8.2)), 1.0);            // chin
 	d = smax(d, -cone(q, vec3(0.0, -12.0, -28.5), vec3(0.0, -19.0, -26.5), 1.0, 1.0), 0.8);  // cleft of the upper lip
-	return smin(d, ball(q - vec3(18.0, 0.0, 0.0), 12.3), 1.2);                           // lids over the eyeball
+	return smin(d, ball(q - vec3(18.0, 0.0, 0.0), 12.3 * EYE_BIG), 1.4);                           // lids over the eyeball
 }
 
 // The gap between the lips ends at the corner of the mouth. Behind the lips is a room for tongue and teeth.
@@ -109,7 +109,7 @@ float head(vec3 h) {
 	vec3 e = q - vec3(18.0, 0.0, 0.0);
 	float bowl, leaf = ear(to_ear(q), bowl);
 	d = smin(smax(d, -bowl, 1.0), leaf, 1.6);
-	d = max(d, -ball(e, 10.9));                                                          // room for the eyeball
+	d = max(d, -ball(e, 10.9 * EYE_BIG));                                                          // room for the eyeball
 	return smax(d, -eye_opening(e), 0.5);
 }
 
@@ -117,7 +117,7 @@ float eye_opening(vec3 e) {
 	vec3 k = eye_space(e);
 	vec2 u = k.xy / max(k.z, 2.0) * 10.5;
 	float d = max(u.y - lid_up(u.x), lid_down(u.x) - u.y) * 0.75;
-	return max(smax(d, abs(u.x + 0.2) - EYE_WIDE + 0.45, 0.8), max(-k.z, length(e) - 15.0));
+	return max(smax(d, abs(u.x + 0.2) - EYE_WIDE + 0.45, 0.8) * EYE_BIG, max(-k.z, length(e) - 15.0 * EYE_BIG));
 }
 
 float front_leg(vec3 q) {
@@ -235,7 +235,7 @@ void weigh_front(vec3 q, int side, float amount) {
 
 void weigh_hind(vec3 q, int side, float amount) {
 	float r = share(B_THIGH_L + side, amount, gate(13.0, dot(q - J_SHIN, normalize(vec3(0.05, -0.99, 0.06)))));
-	r = share(B_SHIN_L + side, r, gate(6.5, dot(q - J_HOCK, normalize(vec3(0.0, -0.62, 0.78)))));
+	r = share(B_SHIN_L + side, r, gate(6.5, max(dot(q - J_HOCK, normalize(vec3(0.0, -0.62, 0.78))), J_HOCK.y - 22.0 - q.y)));      // the plane would cut the toes too, so it ends below the hock
 	r = share(B_HOCK_L + side, r, gate(5.0, dot(q - J_FOOT, normalize(vec3(0.0, -0.45, -0.89)))));
 	weight_of[B_FOOT_L + side] += r;
 }
@@ -307,7 +307,7 @@ void paint(inout Point o) {
 
 	// round the eyes the hair turns away from the slit
 	vec3 from_eye = h - vec3(18.0, 0.0, 0.0);
-	float eye_edge = length(from_eye);
+	float eye_edge = length(from_eye) / EYE_BIG;
 	vec3 away = from_eye - nq * dot(from_eye, nq);
 	if (p.x < 0.0) away.x = -away.x;
 	o.along = normalize(lie + away / max(length(away), 0.01) * 1.7 * smoothstep(19.0, 12.0, eye_edge) * head_);
@@ -315,9 +315,9 @@ void paint(inout Point o) {
 	// the length of the fur, millimetres
 	float len = mix(16.0, 24.0, under * smoothstep(-120.0, -60.0, p.z));
 	len = mix(len, 20.0, smoothstep(-90.0, -130.0, p.z));
-	float on_face = mix(3.6, 8.0, smoothstep(-20.0, 14.0, h.z));
-	on_face = mix(on_face, 16.0, smoothstep(2.0, 26.0, h.z) * smoothstep(14.0, 28.0, h.x) * smoothstep(14.0, -6.0, h.y));
-	on_face = mix(on_face, 15.0, smoothstep(22.0, 50.0, h.z));
+	float on_face = mix(4.0, 11.0, smoothstep(-20.0, 10.0, h.z));
+	on_face = mix(on_face, 20.0, smoothstep(-2.0, 24.0, h.z) * smoothstep(13.0, 27.0, h.x) * smoothstep(14.0, -6.0, h.y));
+	on_face = mix(on_face, 17.0, smoothstep(18.0, 46.0, h.z));
 	on_face = mix(on_face, 9.0, smoothstep(-20.0, -30.0, h.y) * smoothstep(-16.0, 0.0, h.z));
 	on_face = mix(on_face, 1.6, smoothstep(18.0, 12.0, eye_edge));
 	on_face = mix(0.9, on_face, smoothstep(0.3, 6.0, nose_solid(h)));
@@ -327,14 +327,14 @@ void paint(inout Point o) {
 	len = mix(len, leg_len, max(front, hind));
 	len = mix(len, 18.0, tail_);
 	float near_ear = max(ear_, smoothstep(5.0, 1.5, leaf) * smoothstep(-9.0, -3.0, e.y) * head_);
-	len = mix(len, mix(5.0, 2.6, clamp(e.y / EAR_LONG, 0.0, 1.0)), near_ear);
+	len = mix(len, mix(8.5, 3.4, clamp(e.y / (0.8 * EAR_LONG), 0.0, 1.0)), near_ear);
 
 	// how flat it lies: 0 plush, 1 close to the skin
 	float flat_ = mix(0.42, 0.25, under);
-	flat_ = mix(flat_, mix(0.95, 0.45, smoothstep(5.0, 32.0, h.z)), head_);
+	flat_ = mix(flat_, mix(0.90, 0.40, smoothstep(-14.0, 20.0, h.z)), head_);
 	flat_ = mix(flat_, mix(0.85, 0.50, smoothstep(60.0, 170.0, p.y)), max(front, hind));
 	flat_ = mix(flat_, mix(0.35, 0.85, smoothstep(180.0, 265.0, p.z - J_TAIL1.z)), tail_);
-	flat_ = mix(flat_, 0.95, near_ear);
+	flat_ = mix(flat_, mix(0.70, 0.95, clamp(e.y / 20.0, 0.0, 1.0)), near_ear);
 
 	// bare skin. The exact borders are drawn by the shaders (bare_at), here only what they cannot see
 	float mouth = smoothstep(-0.8, -2.0, more[4]) * smoothstep(-10.0, -12.0, h.y) * head_;       // deeper than the lips

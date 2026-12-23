@@ -32,22 +32,34 @@ float tabby(vec3 p, vec4 part) {
 	return clamp(mix(d, max(brow, cheek * 0.8), part.x), 0.0, 1.0);
 }
 
-// Colour of a hair. tip: 0 root .. 1 tip, id: random number of the hair.
-vec3 hair_color(vec3 p, vec4 part, float pale, float tip, float id) {
+// Colours of the coat at a place: of the hair (result) and of the soft wool below it. Costly, so ask only once.
+vec3 coat_color(vec3 p, vec4 part, float pale, out vec3 below) {
 	float dark = tabby(p, part) * stripes * (1.0 - 0.75 * pale);
-	vec3 c = mix(fur_color, fur_dark, dark), below = fur_under;
-	c = mix(c, fur_pale, pale * 0.80);
+	vec3 c = mix(fur_color, fur_dark, dark);
+	below = fur_under;
+	c = mix(c, fur_pale, pale * mix(0.80, 0.92, part.x));
 	if (white > 0.0) {
 		float wob = 0.14 * (noise(p * 0.11) - 0.5), sock = p.z < 0.0 ? 46.0 : 70.0;
 		float w = white * max(smoothstep(0.36, 0.48, pale + wob), smoothstep(sock + 3.0, sock - 3.0, p.y + 50.0 * wob));
 		c = mix(c, vec3(0.84, 0.82, 0.79), w);
 		below = mix(below, vec3(0.80, 0.78, 0.75), w);
 	}
-	vec3 h = p - vec3(0.0, 288.0, -234.0);
-	float round_eye = length(vec2(abs(h.x) - 18.0, h.y));
-	c = mix(c, fur_pale, part.x * 0.32 * smoothstep(18.0, 12.0, round_eye) * step(h.z, 8.0) * (1.0 - white));
+	if (part.x > 0.5) {
+		vec3 h = p - vec3(0.0, 288.0, -234.0);
+		float round_eye = length(vec2(abs(h.x) - 18.0, h.y));
+		c = mix(c, fur_pale, part.x * 0.32 * smoothstep(20.0, 13.5, round_eye) * step(h.z, 8.0) * (1.0 - white));
+		if (h.z < -10.0) {
+			float lips = smoothstep(1.5, 0.3, abs(h.y - mouth_line(vec3(abs(h.x), h.yz)))) * smoothstep(13.0, 6.0, abs(h.x));
+			c *= 1.0 - 0.55 * lips;
+			below *= 1.0 - 0.55 * lips;
+		}
+	}
+	return c;
+}
+
+// The tone of one hair. tip: 0 root .. 1 tip, id: random number of the hair.
+vec3 hair_tone(vec3 c, vec3 below, vec4 part, float pale, float tip, float id) {
 	c = mix(mix(below, c, 0.35), c, smoothstep(0.10, 0.55, tip));
 	c *= mix(1.0, 0.74, smoothstep(0.55, 1.0, tip) * (1.0 - 0.8 * pale));
-	float lips = part.x > 0.5 && h.z < -10.0 ? smoothstep(1.5, 0.3, abs(h.y - mouth_line(vec3(abs(h.x), h.yz)))) * smoothstep(13.0, 6.0, abs(h.x)) : 0.0;
-	return c * (1.0 - 0.55 * lips) * (0.79 + 0.35 * id + 0.35 * smoothstep(0.955, 0.985, id) * (1.0 - part.x));          // every hair its own tone, a few are silver
+	return c * (0.79 + 0.35 * id + 0.35 * smoothstep(0.955, 0.985, id) * (1.0 - part.x));      // every hair its own tone, a few are silver
 }
