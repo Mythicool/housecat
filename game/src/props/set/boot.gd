@@ -17,6 +17,13 @@ static func steps() -> Array:
 			var holder := World.get_tree().get_first_node_in_group(&"paper_holder") as Node3D
 			if holder: PaperRoll.place(holder)
 			taps()},
+		{"at": 418, "name": "Waking the machines", "run": machines},
+		{"at": 522, "name": "Dipping paws in ink", "run": func() -> void:
+			var cat := World.cat as Cat
+			if cat == null: return
+			cat.add_child(PawPlaces.new(cat))
+			var paw := cat.get_node_or_null("Paw") as CatPaw
+			if Television.now and paw: Television.now.listen(paw)},
 	]
 
 
@@ -55,3 +62,17 @@ static func taps() -> void:
 	if basin:
 		var at := basin.global_transform * Transform3D(Basis.IDENTITY, Vector3(0, 0.162, 0.16))
 		RunningTap.place(basin, at, 0.694, {"title": "bathroom tap", "drain": Vector2(0.0, 0.046), "half": Vector2(0.205, 0.130), "rim": 0.130, "spill_at": at * Vector3(0, -at.origin.y + 0.02, 0.42)})
+
+
+static func machines() -> void:
+	var tree := World.get_tree()
+	var piano := World.house.find_child("LivingPiano", true, false) as LivingPiano
+	if piano: PianoCat.place(piano)
+	var tv := tree.get_first_node_in_group(&"tv_screen") as MeshInstance3D
+	if tv: Television.place(tv)
+	var platter := World.house.find_child("Platter", true, false) as Node3D
+	var arm := World.house.find_child("Tonearm", true, false) as Node3D
+	if platter and arm: RecordPlayer.place(platter, arm)
+	var keys := tree.get_first_node_in_group(&"keyboard") as Node3D
+	var screen := tree.get_first_node_in_group(&"desk_screen") as MeshInstance3D
+	if keys and screen: TypingCat.place(keys, screen)

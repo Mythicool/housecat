@@ -60,7 +60,9 @@ var _pupil_speed := Vector2.ZERO
 var _y := 0.0
 var _said := {}
 var _going_home := false
-var _dock_y := 0.0
+var _rider := false              ## the cat sits on it with the key "use"
+var stay := STAY
+var _dirt_at := Vector3.INF
 
 
 static func place(dock: Node3D) -> RobotVac:
@@ -68,7 +70,7 @@ static func place(dock: Node3D) -> RobotVac:
 	r.name = "RobotVac"
 	World.stage.add_child(r)
 	# the front of the dock looks west
-	r._home = dock.global_transform * Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-0.115, 0.016, 0))
+	r._home = dock.global_transform * Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-0.165, 0.016, 0))
 	r.global_transform = r._home
 	r._yaw = r._home.basis.get_euler().y
 	r._y = r._home.origin.y
@@ -95,6 +97,9 @@ func _ready() -> void:
 	add_child(_look)
 	_draw_it()
 	MoverLamps.add(_look, SEE, 0.06)
+	var seat := Ride.new()
+	seat.robot = self
+	seat.put_on(self, Vector3(0, HIGH, 0), 0.14)
 	Bus.hour_passed.connect(func(hour: int, _day: int) -> void:
 		if hour == 11 and state == DOCK: start(&"clock"))
 
@@ -129,15 +134,15 @@ func _draw_it() -> void:
 	for s: float in [-1.0, 1.0]:
 		var a := s * 0.27
 		var eye := Node3D.new()
-		eye.transform = Transform3D(Basis(Vector3.UP, -a) * Basis(Vector3.RIGHT, 0.5), Vector3(sin(a) * 0.158, 0.0815, -cos(a) * 0.158))
+		eye.transform = Transform3D(Basis(Vector3.UP, -a) * Basis(Vector3.RIGHT, 0.16), Vector3(sin(a) * 0.1715, 0.056, -cos(a) * 0.1715))
 		_look.add_child(eye)
 		var e := Kit.new()
-		e.sphere(Vector3(0.0165, 0.0165, 0.007), Vector3.ZERO, Mats.of("gloss", Color(0.97, 0.97, 0.97)), 20)
+		e.sphere(Vector3(0.0205, 0.0205, 0.006), Vector3.ZERO, Mats.of("gloss", Color(0.97, 0.97, 0.97)), 20)
 		e.build(eye, "Eye", Kit.HERE, false)
 		var pupil := Node3D.new()
 		eye.add_child(pupil)
 		var p := Kit.new()
-		p.sphere(Vector3(0.0085, 0.0085, 0.003), Vector3(0, 0, -0.0052), Mats.of("gloss", Color(0.015, 0.015, 0.018)), 16)
+		p.sphere(Vector3(0.0105, 0.0105, 0.0025), Vector3(0, 0, -0.0048), Mats.of("gloss", Color(0.015, 0.015, 0.018)), 16)
 		p.build(pupil, "Pupil", Kit.HERE, false)
 		_eyes.append(pupil)
 	_brush = Node3D.new()
@@ -228,7 +233,7 @@ func _once(kind: StringName, points: int) -> void:
 
 func _physics_process(dt: float) -> void:
 	var cat := World.cat as Cat
-	var on := cat != null and cat.floor_body == self and cat.mode == Cat.Mode.GROUND
+	var on := cat != null and (_rider or cat.floor_body == self and cat.mode == Cat.Mode.GROUND)
 	if on and not _was_on: _stepped_on()
 	_was_on = on
 	if state == DOCK:
@@ -241,10 +246,9 @@ func _physics_process(dt: float) -> void:
 	match state:
 		LEAVE:
 			_back -= dt
-			_roll(-SPEED * 0.8 * dt if _back > 0.0 else 0.0, dt)
+			_roll(SPEED * 0.8 * dt, dt)
 			if _back <= 0.0:
-				_turn = PI * randf_range(0.42, 0.55)
-				state = TURN
+				state = DRIVE
 				_next_room()
 		DRIVE: _drive(dt, on)
 		BACK:
@@ -311,7 +315,7 @@ func _next_room() -> void:
 		var s := signf((there - _through(o)).dot(across))
 		_goals.append(_through(o, across * -s))
 		_goals.append(_through(o, across * s))
-	_clean = STAY
+	_clean = stay
 	_fresh_goal()
 
 
@@ -368,6 +372,7 @@ func _hits(way: float, far: float, ridden_now: bool) -> Dictionary:
 	_q.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (0.038 + tall * 0.5) + ahead * far)
 	for h: Dictionary in get_world_3d().direct_space_state.intersect_shape(_q, 6):
 		var b := h.collider as Node3D
+		if b is Prop and ((b as Prop).kind in JAMS or (b as Prop).kind in SNACKS): continue
 		if b is Prop and (b as Prop).mass < 0.45:
 			if ahead.dot((b as Prop).center() - global_position) > 0.0: _push(b as Prop, ahead)
 			continue
@@ -411,8 +416,8 @@ func _roll(way: float, dt: float) -> void:
 
 func _jiggle(dt: float, v: Vector2) -> void:
 	_pupil_speed += (-_pupil * 160.0 - _pupil_speed * 3.0 - v * 2.0 + Vector2(0, -0.0)) * dt
-	_pupil = (_pupil + _pupil_speed * dt).limit_length(0.0072)
-	for e in _eyes: e.position = Vector3(_pupil.x, -0.0045 + _pupil.y, 0).limit_length(0.0078)
+	_pupil = (_pupil + _pupil_speed * dt).limit_length(0.0085)
+	for e in _eyes: e.position = Vector3(_pupil.x, -0.0055 + _pupil.y, 0).limit_length(0.0092)
 	if state == DOCK:
 		_wobble = maxf(_wobble - dt * 1.6, 0.0)
 		_look.rotation = Vector3(sin(_wobble * 22.0) * _wobble * 0.05, 0, cos(_wobble * 19.0) * _wobble * 0.03)
@@ -421,15 +426,16 @@ func _jiggle(dt: float, v: Vector2) -> void:
 func _park(dt: float) -> void:
 	var to := _home.origin - global_position
 	to.y = 0.0
-	if to.length() < 0.012 or (_since > 14.0):
+	var turned := absf(wrapf(_home.basis.get_euler().y - _yaw, -PI, PI)) < 0.03
+	if to.length() < 0.012 and turned or _since > 16.0:
 		_yaw = _home.basis.get_euler().y
 		_y = _home.origin.y
 		global_transform = _home
 		_close()
 		return
 	_since += dt
-	var off := wrapf(_home.basis.get_euler().y - _yaw, -PI, PI) if to.length() < 0.10 else wrapf(atan2(to.x, to.z) - _yaw, -PI, PI)        # backwards into the dock? No: nose first, as it looks
-	if to.length() >= 0.10: off = wrapf(atan2(-to.x, -to.z) - _yaw, -PI, PI)
+	# it drives up with its back to the dock, as it wants to leave again
+	var off := wrapf((_home.basis.get_euler().y if to.length() < 0.10 else atan2(to.x, to.z)) - _yaw, -PI, PI)
 	_yaw += clampf(off, -SPIN * dt, SPIN * dt)
 	var p := global_position + to.normalized() * minf(SPEED * 0.5 * dt, to.length())
 	if absf(off) < 0.3 or to.length() < 0.10:
@@ -475,8 +481,6 @@ func _dirt() -> Variant:
 			_dirt_at = p
 	return _dirt_at if _dirt_at != Vector3.INF else null
 
-var _dirt_at := Vector3.INF
-
 
 func _eat() -> void:
 	var mouth := global_position
@@ -495,8 +499,9 @@ func _eat() -> void:
 		eaten += 0.02
 		Sfx.play(&"tick_plastic", mouth)
 		s.queue_free()
-	for p in Props.near(mouth, RADIUS - 0.02):
-		if p.carried or p.global_position.y > 0.06: continue
+	for p in Props.near(mouth, RADIUS + 0.09):
+		var to := p.global_position - mouth
+		if p.carried or p.global_position.y > 0.08 or to.length() > RADIUS and to.normalized().dot(-global_basis.z) < 0.5: continue
 		if p.kind in SNACKS:
 			Props.all.erase(p)
 			p.queue_free()
@@ -546,6 +551,40 @@ func _get_wet(p: Puddle) -> void:
 func _draw_smear(dt: float) -> void:
 	if state == DRIVE: _wet_left -= SPEED * dt
 	if is_instance_valid(_smear): _smear.add(global_position + global_basis.z * 0.10, global_basis.x, _wet_left / 2.4)
+
+
+## The key "use": the cat gets on, sits down and is driven through the house. That presses the button, too.
+class Ride extends Interact:
+	var robot: RobotVac
+
+	func _init() -> void:
+		super()
+		verb = &"sit"
+		prompt = "Ride it"
+		rank = 1.4
+
+	func can(cat: Cat) -> bool:
+		_follow()
+		var d := spot.origin - cat.global_position
+		if absf(d.y) > 0.25: return false
+		return cat.finder.on_top(cat.global_position, spot.origin, null, Vector3(d.x, 0, d.z).normalized(), true, true) != null
+
+	func _follow() -> void:
+		var x := robot.global_transform
+		spot = Transform3D(Basis(Vector3.UP, robot._yaw), x.origin + x.basis.z * 0.02 + Vector3.UP * HIGH)
+
+	func begin(cat: Cat) -> void:
+		super(cat)
+		robot._rider = true
+
+	func tick(_cat: Cat, dt: float) -> bool:
+		time += dt
+		_follow()
+		pose = &"sit" if time < 14.0 else &"loaf"
+		return true
+
+	func end(_cat: Cat) -> void:
+		robot._rider = false
 
 
 ## What a robot makes of a puddle: a long wet stripe. In the group "mess", clean(share) wipes it away.

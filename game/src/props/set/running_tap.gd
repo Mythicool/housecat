@@ -192,16 +192,21 @@ class Drink extends Interact:
 		verb = &"drink" if tap.is_on else &"swat"
 		prompt = "Drink from the tap" if tap.is_on else "Turn on the tap"
 		var p := tap.global_transform * Vector3(0, -tap.bottom, 0)
-		for y: float in [p.y + 0.02, cat.global_position.y]:                # in the basin, or beside it
-			for far: float in [0.235, 0.29, 0.34]:
-				var s: Variant = around(cat, Vector3(p.x, y, p.z), far)
-				if s == null: continue
-				var high: float = (s as Transform3D).origin.y
-				if absf(high - cat.global_position.y) > 0.09: continue
-				spot = s
-				mouth = Vector3(p.x, minf(high + 0.155, tap.global_position.y - 0.03), p.z)
-				return true
-		return false
+		# the nearest place from which the nose reaches the stream, in the basin or beside it, wherever the cat stands now
+		var here := cat.global_position
+		var least := 0.55
+		for far: float in [0.235, 0.29, 0.34]:
+			for i in 16:
+				var yaw := TAU * i / 16.0
+				var at := Vector3(p.x + sin(yaw) * far, here.y, p.z + cos(yaw) * far)
+				var way := Vector2(at.x - here.x, at.z - here.z).length() + (far - 0.235)
+				if way >= least: continue
+				var h := cat.ray(at + Vector3.UP * 0.12, at + Vector3.DOWN * 0.09)
+				if h.is_empty() or (h.normal as Vector3).y < 0.85 or not cat.finder._room_at((h.position as Vector3) + Vector3.UP * 0.005): continue
+				least = way
+				spot = Transform3D(Basis(Vector3.UP, yaw), h.position)
+				mouth = Vector3(p.x, minf(spot.origin.y + 0.155, tap.global_position.y - 0.03), p.z)
+		return least < 0.55
 
 	func begin(cat: Cat) -> void:
 		super(cat)

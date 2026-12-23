@@ -127,22 +127,25 @@ func _robot() -> void:
 	if not expect(r != null and r.state == RobotVac.DOCK, "the robot sleeps in its dock"): return
 	# the cat steps onto it by itself
 	var p := r.global_position
-	await stand(p + Vector3(-0.75, 0, 0.0), p)
-	hold("forward")
-	for i in 120:
+	await stand(p + Vector3(-0.48, 0, 0.0), p)
+	var seat: Interact = r.find_children("*", "Area3D", true, false)[0]
+	var d := seat.spot.origin - cat.global_position
+	print("        offered: ", (cat.get_node("Use") as CatUse).words(), ", can: ", seat.can(cat), ", room: ", cat.finder._room_at(seat.spot.origin), ", on top: ", cat.finder.on_top(cat.global_position, seat.spot.origin, null, d.normalized(), false, true) != null)
+	await press("use", 0.06)
+	for i in 150:
 		await ticks(1)
-		if cat.floor_body == r: break
-	release("forward")
-	expect(cat.floor_body == r, "the cat steps up")
+		if r._rider: break
+	expect(r._rider, "the cat gets on")
 	await ticks(60)
 	expect(r.state != RobotVac.DOCK, "its step starts it")
 	var from := r.global_position
 	var rode := 0
 	for i in 420:
 		await ticks(1)
-		if cat.floor_body == r: rode += 1
+		if cat.global_position.distance_to(r.global_position) < 0.16: rode += 1
 		if World.args.has("film") and i % 30 == 0: _shots.append(await picture(480))
 	expect(rode > 240 and r.ridden > 2.0, "the cat rides: %d of 420 ticks, the robot came %.2f m far" % [rode, r.global_position.distance_to(from)])
+	cat.acts.stop()
 	# a heap, a sock and a puddle in the hall, right before it
 	cat.teleport(Vector3(2.2, 0, 3.0), 0.0)
 	r.global_position = Vector3(-0.9, 0.0, -1.7)
@@ -175,14 +178,16 @@ func _robot() -> void:
 func _round() -> void:
 	var r := RobotVac.now
 	cat.teleport(Vector3(4.5, 0.0, 4.0), 0.0)
-	Engine.physics_ticks_per_second = 240
+	r.stay = 7.0
+	Engine.physics_ticks_per_second = 360
 	Engine.max_physics_steps_per_frame = 32
-	Engine.time_scale = 4.0
+	Engine.time_scale = 6.0
 	Bus.hour_passed.emit(11, 1)
 	var rooms := {}
 	var n := 0
-	while r.state != RobotVac.DOCK and n < 60 * 400:
+	while r.state != RobotVac.DOCK and n < 60 * 330:
 		await get_tree().physics_frame
+		if n % 1800 == 0: print("        %d s: %s, leg %d, goals %d, state %d" % [n / 60, r.global_position, r._leg, r._goals.size(), r.state])
 		n += 1
 		rooms[Plan.room_at(r.global_position)] = rooms.get(Plan.room_at(r.global_position), 0) + 1
 		if r.is_stuck(): r.help()
@@ -382,6 +387,87 @@ func _tap() -> void:
 	await ticks(40)
 	expect(not t.is_on and not t._stream.visible, "shut() ends it")
 	if not _shots.is_empty(): paste("set_tap_film", _shots, 5)
+
+
+# =====================================================================  piano, television, record player, keyboard
+
+func _machines() -> void:
+	points.clear()
+	# piano: walk along the keys
+	var piano := (World.house.find_child("LivingPiano", true, false) as LivingPiano)
+	var pc := piano.get_node("PianoCat") as PianoCat
+	await stand(piano.global_transform * Vector3(-0.42, 0.722, -0.475), piano.global_transform * Vector3(0.5, 0.722, -0.475))
+	await _walk(1.1)
+	expect(pc.notes >= 6, "the cat plays %d notes on the piano, at %s" % [pc.notes, cat.global_position])
+	if World.args.has("film"): await _shoot(piano.global_transform * Vector3(0.35, 1.25, -1.3), piano.global_transform * Vector3(0.0, 0.8, -0.4))
+	cat.teleport(Vector3(-3.0, 0, 0.4), 0.0)
+	await ticks(20)
+	var held := 0
+	for h: Array in pc._held: held += h.size()
+	expect(held == 0, "no key stays down")
+	# keyboard
+	var kb := TypingCat.now
+	var k := kb._keys.global_transform
+	await stand(k * Vector3(-0.05, 0.03, 0.0), k * Vector3(0.6, 0.03, 0.0))
+	await ticks(100)
+	expect(kb.typed > 12, "a cat on the keyboard types %d letters" % kb.typed)
+	kb._fresh = 200
+	for i in 600:
+		await ticks(1)
+		if World.args.has("film") and i == 10: await _shoot(k * Vector3(0.03, 0.30, 0.45), k * Vector3(0.03, 0.27, -0.42))
+		if kb.sent > 0: break
+	expect(kb.sent == 1, "the letter goes out, %s" % points)
+	await ticks(60)
+	if World.args.has("film"): await _shoot(k * Vector3(0.03, 0.30, 0.45), k * Vector3(0.03, 0.27, -0.42))
+	# television
+	var tv := Television.now
+	expect(tv._remotes.size() > 0, "%d remote controls" % tv._remotes.size())
+	if not tv._remotes.is_empty():
+		var r := tv._remotes[0].global_position
+		cat.teleport(r + Vector3(0.0, 0.03, 0.09), 0.0)
+		await ticks(40)
+		print("        the remote lies at ", r, ", the cat stands at ", cat.global_position)
+		if not expect(tv.is_on, "a paw on the remote switches it on"): tv.switch(true)
+	var x := tv.global_transform
+	cat.teleport(x * Vector3(-0.2, -0.40, 0.22), atan2(x.basis.z.x, x.basis.z.z))
+	await ticks(70)
+	if World.args.has("film"): await _shoot(x * Vector3(0.35, -0.20, 1.5), x * Vector3(0, -0.05, 0))
+	points.erase(&"tv_paw")
+	await press("paw", 0.06)
+	await ticks(30)
+	expect(points.get(&"tv_paw", 0) > 0, "a paw on the glass scares the birds")
+	if World.args.has("film"): await _shoot(x * Vector3(0.35, -0.20, 1.5), x * Vector3(0, -0.05, 0))
+	tv.switch(false)
+	# record player
+	var rp := RecordPlayer.now
+	var y := rp.global_transform
+	var from := y * Vector3(0.52, -0.07, 0.0)
+	await stand(from, rp.global_position)
+	await press("paw", 0.06)
+	await ticks(40)
+	expect(rp.is_on, "a paw starts the record")
+	await ticks(150)
+	for i in 5:
+		await press("paw", 0.06)
+		await ticks(45)
+	expect(rp.is_hanging(), "after five scratches it hangs: %d, %s" % [rp.scratches, points])
+	if World.args.has("film"): await _shoot(y * Vector3(0.35, 0.40, -0.55), y * Vector3(0.05, 0.02, 0))
+	rp.stop()
+	if not _shots.is_empty(): paste("set_machines_film", _shots, 3)
+
+
+func _walk(seconds: float) -> void:
+	hold("forward", 0.6)
+	await ticks(int(seconds * 60.0))
+	release("forward")
+	await ticks(10)
+
+
+func _shoot(from: Vector3, to: Vector3, fov := 50.0) -> void:
+	look(from, to, fov)
+	await wait(24)
+	_shots.append(await picture(640))
+	game_view()
 
 
 var _shots: Array[Image] = []

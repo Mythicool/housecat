@@ -117,6 +117,7 @@ func _make_way() -> void:
 	var long := 0.09
 	var p := mid
 	var way := 1.0
+	var fresh := []                      # what was laid just now does not lift itself
 	for i in points:
 		fold += STEP
 		if fold > long:
@@ -124,8 +125,8 @@ func _make_way() -> void:
 			long = n.randf_range(0.07, 0.17)
 			way = -way
 			turn += n.randf_range(-0.55, 0.75)
-			var spread := minf(0.05 + i * STEP * 0.022, 0.30)
-			var goal := Vector2(n.randf_range(-1.0, 1.0) * spread, 0.20 + n.randf_range(-0.35, 1.0) * spread)
+			var spread := minf(0.06 + i * STEP * 0.032, 0.42)
+			var goal := Vector2(n.randf_range(-1.0, 1.0) * spread, 0.22 + n.randf_range(-0.30, 1.3) * spread)
 			mid = mid.lerp(goal, 0.6)
 		var d := Vector2(sin(turn), cos(turn)) * way
 		p += d * STEP * 0.8 + (mid - p) * 0.10
@@ -135,7 +136,11 @@ func _make_way() -> void:
 		var low: float = map.get(cell, 0.0)
 		for q: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]: low = maxf(low, map.get(cell + q, 0.0) - 0.004)
 		var y := low + 0.0022
-		for q: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0)]: map[cell + q] = maxf(map.get(cell + q, 0.0), y + 0.0030)
+		y = minf(y, 0.13)
+		fresh.append([cell, y + 0.0030 + arch * 0.35])
+		if fresh.size() > 7:
+			var old: Array = fresh.pop_front()
+			for q: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0)]: map[old[0] + q] = maxf(map.get(old[0] + q, 0.0), old[1])
 		_way.append(Vector3(p.x, _floor + y + arch, p.y))
 
 
