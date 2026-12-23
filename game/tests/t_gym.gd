@@ -681,7 +681,7 @@ func _test_floor() -> void:
 	await bot.look(-PI * 0.5)
 	for i in gym.toys.size():
 		gym.toys[i].linear_velocity = Vector3.ZERO
-		gym.toys[i].global_position = Vector3(-0.7 + 0.4 * i, 0.05, 0.9)
+		gym.toys[i].global_position = Vector3(-0.7 + 0.4 * i, 0.05, cat.global_position.z)       # on the line that the cat walks now
 	await bot.ticks(5)
 	var toy := gym.toys[0].global_position
 	hold("forward")
