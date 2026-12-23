@@ -33,7 +33,9 @@ var exposure := 0.0              ## what the eye makes of the brightness of the 
 const HOURS := {
 	&"ceiling_kitchen": [[6.6, 8.2, 0.8], [16.1, 22.0, 0.4]], &"ceiling_living": [[16.1, 22.6, 1.0]], &"ceiling_hall": [[16.1, 22.6, 1.0], [22.6, 7.4, 0.08]],
 	&"ceiling_entry": [[17.0, 21.0, 0.8]], &"ceiling_bedroom": [[6.5, 7.6, 0.8], [21.6, 22.6, 0.8]], &"ceiling_office": [[8.6, 9.6, 0.8], [15.8, 17.2, 1.0]],
-	&"ceiling_bath": [[7.7, 8.4, 1.0], [22.0, 22.4, 1.0]], &"street": [[16.0, 8.0, 1.0]],
+	&"ceiling_bath": [[7.7, 8.4, 1.0], [22.0, 22.4, 1.0]], &"bath_mirror": [[7.7, 8.5, 1.0], [16.1, 22.5, 0.45]], &"desk": [[8.7, 12.4, 0.8], [14.6, 18.0, 1.0]],
+	&"ceiling_utility": [[7.0, 22.4, 0.6]],         # no window in there, and the human always forgets this lamp
+	&"street": [[16.0, 8.0, 1.0]],
 }
 
 ## Colour of the sun for its height in degrees, linear light. A camera sets its white between sun and sky, so the sun at noon is only a little warm.
@@ -76,6 +78,7 @@ func _ready() -> void:
 	moon.name = "Moon"
 	moon.shadow_enabled = true
 	moon.light_angular_distance = 0.8
+	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS          # its shadows are soft and dim
 	moon.directional_shadow_max_distance = 22.0
 	moon.directional_shadow_pancake_size = 80.0
 	moon.shadow_bias = 0.02
@@ -262,7 +265,7 @@ func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.905, 0.775), e
 	l.position = at
 	l.visible = false
 	node.add_child(l)
-	lamps[id] = {"node": node, "light": l, "on": false, "full": l.light_energy, "bright": 1.0, "reach": reach}
+	lamps[id] = {"node": node, "light": l, "on": false, "near": true, "full": l.light_energy, "bright": 1.0, "reach": reach}       # near: see VisibleRooms
 	_lamp_hours()
 
 
@@ -281,7 +284,7 @@ func add_street(id: StringName, node: Node3D, at: Vector3) -> void:
 	node.add_child(l)
 	l.look_at_from_position(at, Vector3(-2.6, 0.0, 3.0), Vector3.UP)
 	l.visible = false
-	lamps[id] = {"node": node, "light": l, "on": false, "full": l.light_energy, "bright": 1.0, "reach": 26.0, "street": true}
+	lamps[id] = {"node": node, "light": l, "on": false, "near": true, "full": l.light_energy, "bright": 1.0, "reach": 26.0, "street": true}
 	_lamp_hours()
 
 
@@ -291,7 +294,7 @@ func switch(id: StringName, on: bool, brightness := 1.0) -> void:
 	if l.on == on and l.bright == brightness: return
 	l.on = on
 	l.bright = brightness
-	l.light.visible = on
+	l.light.visible = on and l.near
 	l.light.light_energy = l.full * brightness
 	bounce.hurry()
 	for g: Node in (l.node as Node).find_children("*", "GeometryInstance3D", true, false): (g as GeometryInstance3D).set_instance_shader_parameter(&"on", brightness if on else 0.0)

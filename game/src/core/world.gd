@@ -13,6 +13,8 @@ const L_PAW := 1 << 6
 const L_DEBRIS := 1 << 7
 const L_CAMERA := 1 << 8
 const SOLID := L_WORLD | L_FURNITURE   ## everything the cat can stand on that does not move by itself
+const SEE_CAT := 1 << 10         ## picture layers (VisualInstance3D.layers) of bodies that always move, see src/house/mover_lamps.gd
+const SEE_HUMAN := 1 << 11
 
 var main: Node
 var stage: Node3D                ## every 3D thing goes under here

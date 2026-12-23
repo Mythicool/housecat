@@ -87,6 +87,7 @@ Axes: at rest every bone has the axes of the cat, x right, y up, z to the tail, 
 **Human** (`src/human/human.gd`, `World.human`): `patience love activity sees(node) hear(...) go_to(station) say(line)`. Furniture registers standing and sitting places with `Plan.station(...)`.
 
 **Light** (`src/house/light.gd`, `World.light`): follows `World.clock.hour`. `add_lamp(id, node, color, energy, reach)` and `switch(id, on)`.
+**VisibleRooms** (`World.house.view`): hides the furniture of rooms that the eye cannot see. Things that belong to a room join it with `view.attach(room, node)`. **MoverLamps**: every body that always moves needs `MoverLamps.add(root of its looks, World.SEE_CAT or World.SEE_HUMAN, height of its middle)`, else each lamp near it draws all its shadows again in every picture.
 
 ## Speed limits
 Target: 60 frames per second at 2560 x 1440, quality 2, on the RX 6800 XT with a weak processor (i7-2600K, 4 cores of 2011).

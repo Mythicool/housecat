@@ -12,7 +12,7 @@ func go() -> void:
 	var cat: Cat = World.cat
 	var bot := CatBot.new(self)
 	var watch := CatWatch.new()
-	watch.home = AABB(Vector3(-6.7, -0.05, -5.1), Vector3(13.4, 2.6, 10.2))
+	watch.home = AABB(Vector3(-6.77, -0.05, -5.17), Vector3(13.54, 2.6, 10.34))       # up to the glass, the cat may sit in a window
 	add_child(watch)
 	await bot.ticks(30)
 	fast(World.arg("slow") == "")

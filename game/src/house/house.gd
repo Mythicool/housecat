@@ -4,6 +4,7 @@ extends Node3D
 
 var doors := {}                  ## name of the opening -> Door
 var garden: Garden
+var view: VisibleRooms            ## which rooms are drawn. Loose things join their room with view.attach(room, node)
 
 
 func build_shell() -> void:

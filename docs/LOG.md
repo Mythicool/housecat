@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-23, T11 bedroom, office, bath, hall, utility room, and half of the work for the processor
+- Codex drafted the five rooms from `docs/briefs/codex`, the main session looked at them at four hours, repaired them and switched them on. The drafts were good: bed with a duvet, wardrobe with clothes, desk with a work place, claw foot tub, coats and shoes, washer and dryer.
+- Repaired: whole wardrobes and desks were climbable like curtains (only the scarf in the hall is now). Lamps on desk, bath mirror and in the hall burnt all night, they follow hours in `light.gd` now. The utility room has no window, so its lamp burns by day.
+- New `VisibleRooms` (`World.house.view`): furniture is drawn only in rooms that the eye can see through doors and arches. New `MoverLamps`: the cat has a picture layer of its own, only the two strongest lamps near it throw its shadow, the others light it with a twin lamp without shadows.
+- Why: a lamp draws its shadows again as soon as something moves in its light. The breathing cat made eleven lamps do that in every picture, 4800 draws. Evening in the bedroom: 5313 draws before, 1222 now, 48 pictures per second before, 105 now (2560 x 1440). The picture is the same.
+- `shadow_caster_mask` does not help, the lamp still draws again. Only `light_cull_mask` cuts the tie between lamp and thing.
+- Proof: `t_rooms` 11 ok (nothing in a doorway, at least 91 pictures per second in every room by day and in the evening). `t_cat_house` 21 ok with four seeds in all seven rooms. `t_house --rooms=none` 45 ok. Boot 8.3 s in 27 steps.
+- Not done: a hanging chair cloth has a hard edge, the shelves are empty until the loose things exist (T07).
+
 ## 2026-12-23, T04 motion of the cat
 - Built: `CatMotion` with nine helpers: still poses, gaits, paws that stand in the world, legs that follow the paws, back, flight, climbing, tail, face, breath. It only reads `Cat` and turns the bones of `CatBody`.
 - For others: moods (`mood_happy mood_scared mood_annoyed mood_playful`), `paw_target` and `paw_side` for push and swat, `paw_at()`, `mouth()`, signal `struck`. Extra poses for things to do: `rub knead stretch`.

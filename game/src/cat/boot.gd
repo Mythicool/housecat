@@ -43,6 +43,7 @@ static func _real_body(cat: Cat) -> void:
 	motion.name = "Motion"
 	motion.set("cat", cat)
 	motion.set("body", body)
+	MoverLamps.add(body, World.SEE_CAT, 0.15)
 	cat.add_child(motion)
 
 

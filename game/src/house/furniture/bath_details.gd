@@ -1,0 +1,145 @@
+class_name BathDetails
+extends RefCounted
+## Wall finishes and the things that make the small room warm at paw height.
+
+const P := preload("res://src/house/furniture/bath_parts.gd")
+
+
+static func walls(root: Node3D) -> void:
+	var k := Kit.new()
+	k.shift = false
+	# Inside faces of the 12 cm partitions are 6 cm inside the room lines.
+	for x: float in [0.466, 2.834]:
+		P.board(k, root, Vector3(0.012, 1.12, 2.47), Vector3(x, 0.64, -3.705), &"subway_tile")
+		P.board(k, root, Vector3(0.024, 0.028, 2.47), Vector3(x, 1.214, -3.705), &"porcelain")
+		P.board(k, root, Vector3(0.024, 0.08, 2.47), Vector3(x, 0.04, -3.705), &"porcelain")
+	# North trim stays below the actual 1.20 m sill in Plan, as well as the brief's sill.
+	P.board(k, root, Vector3(2.35, 1.09, 0.012), Vector3(1.65, 0.625, -4.988), &"subway_tile")
+	P.board(k, root, Vector3(2.35, 0.024, 0.024), Vector3(1.65, 1.182, -4.981), &"porcelain")
+	P.board(k, root, Vector3(2.35, 0.08, 0.024), Vector3(1.65, 0.04, -4.981), &"porcelain")
+	# Stop outside the door casing, not merely outside its clear opening.
+	for span: Vector2 in [Vector2(0.478, 1.20), Vector2(2.25, 2.822)]:
+		var width := span.y - span.x
+		var x := (span.x + span.y) * 0.5
+		P.board(k, root, Vector3(width, 1.12, 0.012), Vector3(x, 0.64, -2.466), &"subway_tile")
+		P.board(k, root, Vector3(width, 0.028, 0.024), Vector3(x, 1.214, -2.475), &"porcelain")
+		P.board(k, root, Vector3(width, 0.08, 0.024), Vector3(x, 0.04, -2.475), &"porcelain")
+	# A few discoloured caulk seams sit where water collects, rather than random dirt.
+	for z: float in [-4.68, -4.08, -3.48]:
+		k.box(Vector3(0.0015, 0.002, 0.19), Vector3(0.480, 0.083, z), P.m(k, &"rubber", Color(0.63, 0.64, 0.57)), 0)
+	k.build(root, "TileWainscot")
+
+
+static func towels(root: Node3D) -> void:
+	var rail := Node3D.new()
+	rail.name = "TowelRail"
+	rail.transform = Kit.put(0.48, 0, -2.79, 90)
+	root.add_child(rail)
+	var k := Kit.new()
+	for x: float in [-0.275, 0.275]:
+		k.sphere(Vector3(0.025, 0.025, 0.007), Vector3(x, 1.15, 0), P.m(k, &"brass"))
+		k.rod(Vector3(x, 1.15, 0), Vector3(x, 1.15, 0.085), 0.008, P.m(k, &"brass"))
+	k.rod(Vector3(-0.275, 1.15, 0.085), Vector3(0.275, 1.15, 0.085), 0.009, P.m(k, &"brass"))
+	P.solid(rail, Vector3(0.55, 0.018, 0.018), Kit.put(0, 1.15, 0.085), &"brass")
+	k.build(rail, "Rail")
+	for i in 2:
+		var towel := Node3D.new()
+		towel.name = "FoldedTowel%d" % i
+		towel.position = Vector3(-0.135 + i * 0.27, 1.16, 0.085)
+		rail.add_child(towel)
+		towel.set_meta("scratch", true)
+		k = Kit.new()
+		var drop := 0.46 if i == 0 else 0.38
+		var color := P.CREAM if i == 0 else P.SAGE
+		# One continuous sheet goes up the short back, over the bar and down the front.
+		k.sheet(32, 44, func(u: float, v: float) -> Vector3:
+			var fold := 0.013 * sin(u * TAU * 4.0 + 0.3) + 0.003 * sin(u * 47.0)
+			var a := v * PI
+			var y := -absf(cos(a)) * (drop if v > 0.5 else drop * 0.68)
+			return Vector3((u - 0.5) * 0.225, y + 0.004 * sin(u * 19.0), (-0.014 if v < 0.5 else 0.014) + fold + sin(a) * 0.006), Kit.HERE, P.m(k, &"terry", color), Vector2(0.31, drop * 1.7), 0.0025)
+		for end: float in [0.04, 0.96]:
+			var y := -drop * (0.68 if end < 0.5 else 1.0) + 0.025
+			var points: Array = []
+			for j in 33:
+				var u := j / 32.0
+				points.append(Vector3((u - 0.5) * 0.225, y + 0.004 * sin(u * 19), (-0.014 if end < 0.5 else 0.014) + 0.013 * sin(u * TAU * 4 + 0.3)))
+			k.tube(points, 0.0014, Kit.HERE, P.m(k, &"cotton", color.darkened(0.13)), false, 0, 5)
+		k.build(towel, "TerryFolds")
+
+
+static func shelf(root: Node3D) -> void:
+	var k := Kit.new()
+	P.board(k, root, Vector3(0.66, 0.025, 0.18), Vector3(2.45, P.SHELF_TOP - 0.0125, -4.88), &"oak")
+	for x: float in [2.20, 2.68]:
+		k.tube([Vector3(x, 1.17, -4.973), Vector3(x, 1.30, -4.85), Vector3(x, 1.36, -4.82)], 0.008, Kit.HERE, P.m(k, &"brass"), false)
+		k.box(Vector3(0.026, 0.19, 0.008), Vector3(x, 1.26, -4.976), P.m(k, &"brass"))
+		for y: float in [1.19, 1.33]:
+			k.sphere(0.003, Vector3(x, y, -4.97), P.m(k, &"black_metal"), 8)
+	k.build(root, "BottleShelf")
+
+
+static func basket(root: Node3D) -> void:
+	var k := Kit.new()
+	k.frame = Transform3D(Basis.IDENTITY, P.BASKET)
+	P.loft(k, Vector2(0.40, 0.38), 0.09, [[-0.025, 0.015], [-0.018, 0], [0, 0.52], [0, 0.54], [-0.012, 0.54], [-0.014, 0.025], [-0.035, 0.020]], Vector3.ZERO, P.m(k, &"wicker"), true)
+	P.ring(k, 0.406, 0.386, 0.09, 0.53, Vector3.ZERO, P.m(k, &"wicker"), 0.009)
+	P.board(k, root, Vector3(0.35, 0.02, 0.33), Vector3(0, 0.01, 0), &"wicker")
+	for x: float in [-0.19, 0.19]:
+		P.solid(root, Vector3(0.02, 0.51, 0.30), k.frame * Kit.put(x, 0.275, 0), &"wicker")
+	for z: float in [-0.18, 0.18]:
+		P.solid(root, Vector3(0.35, 0.51, 0.02), k.frame * Kit.put(0, 0.275, z), &"wicker")
+	# A cloth liner curls over the rim; it belongs to the basket rather than the props list.
+	P.loft(k, Vector2(0.385, 0.365), 0.08, [[-0.004, 0.46], [0.004, 0.525], [0.016, 0.536], [0.021, 0.50]], Vector3.ZERO, P.m(k, &"linen", P.CREAM))
+	k.build(root, "LaundryBasket")
+	# Hinge on the aisle side: the raised lid then clears the towels on the west wall.
+	var lid := Leaf.hinge(root, "BasketLid", Kit.put(P.BASKET.x + 0.20, 0.548, P.BASKET.z), Vector3.BACK, -100, 0.65)
+	k = Kit.new()
+	k.slab(Vector3(0.412, 0.023, 0.392), 0.085, Vector3(-0.20, 0.0115, 0), P.m(k, &"wicker"), 0.004)
+	k.tube([Vector3(-0.235, 0.022, 0), Vector3(-0.224, 0.048, 0), Vector3(-0.176, 0.048, 0), Vector3(-0.165, 0.022, 0)], 0.007, Kit.HERE, P.m(k, &"leather", Color(0.43, 0.27, 0.16)))
+	k.build(lid, "WovenLid")
+	lid.solid(Vector3(0.39, 0.023, 0.37), Vector3(-0.20, 0.0115, 0), &"wood", Mats.color("wicker"))
+	lid.handle = Vector3(-0.20, 0.048, 0)
+	lid.falls = 2.0
+
+
+static func floor_things(root: Node3D) -> void:
+	_mat(root)
+	var k := Kit.new()
+	k.frame = Transform3D(Basis.IDENTITY, P.STOOL)
+	P.board(k, root, Vector3(0.30, 0.032, 0.30), Vector3(0, 0.304, 0), &"oak", Color.WHITE, 0.012)
+	for x: float in [-0.115, 0.115]:
+		for z: float in [-0.115, 0.115]:
+			k.rod(Vector3(x * 1.25, 0.012, z * 1.25), Vector3(x, 0.288, z), [0.013, 0.018], P.m(k, &"oak"))
+			P.solid(root, Vector3(0.032, 0.288, 0.032), k.frame * Kit.put(x * 1.12, 0.144, z * 1.12), &"oak")
+		k.rod(Vector3(x * 1.15, 0.10, -0.135), Vector3(x * 1.15, 0.10, 0.135), 0.009, P.m(k, &"oak"))
+	# Pale nicks on the exposed front edge show where it is used as a step.
+	for i in 6:
+		k.box(Vector3(0.009 + 0.003 * (i % 2), 0.001, 0.003), Vector3(-0.09 + i * 0.031, 0.3195, 0.137), P.m(k, &"birch"), 0.0003)
+	k.build(root, "SmallStool")
+	k = Kit.new()
+	P.board(k, root, Vector3(0.30, 0.035, 0.28), Vector3(2.54, 0.0265, -2.83), &"gloss", Color(0.83, 0.85, 0.81), 0.012)
+	for x: float in [2.43, 2.65]:
+		for z: float in [-2.93, -2.73]:
+			P.board(k, root, Vector3(0.024, 0.009, 0.024), Vector3(x, 0.0045, z), &"rubber")
+	for x: float in [2.465, 2.615]:
+		k.slab(Vector3(0.105, 0.003, 0.17), 0.012, Vector3(x, 0.0455, -2.80), P.m(k, &"rubber", P.SAGE))
+	k.box(Vector3(0.095, 0.003, 0.038), Vector3(2.54, 0.046, -2.925), P.m(k, &"porcelain"))
+	for i in 11:
+		k.box(Vector3(0.001, 0.0005, 0.007 if i % 5 else 0.013), Vector3(2.5 + i * 0.008, 0.0477, -2.925), P.m(k, &"black_metal"), 0)
+	k.rod(Vector3(2.54, 0.048, -2.936), Vector3(2.558, 0.048, -2.918), 0.001, P.m(k, &"copper"))
+	k.build(root, "MechanicalScales")
+
+
+static func _mat(root: Node3D) -> void:
+	var k := Kit.new()
+	k.frame = Transform3D(Basis.IDENTITY, P.MAT)
+	P.board(k, root, Vector3(0.58, 0.014, 0.64), Vector3(0, 0.007, 0), &"terry", P.CREAM, 0.006)
+	# Low loops catch grazing light at cat height; 768 tufts merge into one mesh.
+	for row in 32:
+		for col in 24:
+			var x := -0.275 + col * 0.024
+			var z := -0.303 + row * 0.0195
+			var h := 0.008 + 0.002 * sin(col * 2.1 + row * 1.7)
+			k.tube([Vector3(x - 0.003, 0.014, z), Vector3(x, 0.014 + h, z + 0.002), Vector3(x + 0.003, 0.014, z + 0.003)], 0.0014, Kit.HERE, P.m(k, &"terry", P.CREAM), false, 0, 4)
+	P.ring(k, 0.572, 0.632, 0.02, 0.014, Vector3.ZERO, P.m(k, &"cotton", P.CREAM.darkened(0.12)), 0.003)
+	k.build(root, "LoopPileBathMat")

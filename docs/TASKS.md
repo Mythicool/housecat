@@ -11,11 +11,11 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T05a | Living room furniture | `src/house/rooms/living.gd`, `src/house/furniture/living_*` | T01 | done |
 | T05b | Kitchen furniture | `src/house/rooms/kitchen.gd`, `src/house/furniture/kitchen_*` | T01 | done |
 | T06 | Sound: synth, steps, impacts, purr, meows, house, music | `src/audio`, `shaders/audio` | - | done |
-| T07 | Loose things, breaking, spills, paw, mouth | `src/props`, `src/cat/cat_paw.gd` | T01 T03 | open |
+| T07 | Loose things, breaking, spills, paw, mouth | `src/props`, `src/cat/cat_paw.gd` | T01 T03 | running |
 | T08 | Human body and walking | `src/human` | T02 | open |
 | T09 | Needs, mischief, wishes, notes, prompts, menus, save | `src/sim`, `src/ui` | T03 | open |
 | T10 | Human mind: day plan, senses, reactions, speech | `src/human` | T08 T07 | open |
-| T11 | Bedroom, bath, office, hall, utility: first drafts by Codex (`docs/briefs/codex`), then checked and finished | `src/house/rooms`, `src/house/furniture` | T05 | running (drafts) |
+| T11 | Bedroom, bath, office, hall, utility: drafts by Codex (`docs/briefs/codex`), checked and finished | `src/house/rooms`, `src/house/furniture` | T05 | done |
 | T12 | Set pieces: fir tree, toilet paper, keyboard, television, piano, record player, robot vacuum, curtains, blanket | `src/props/set` | T07 T11 | open |
 | T13 | Whole game: bot playthrough, speed, loading, Windows build | all | T09 T10 | open |
 | T14 | Outside reviews by Gemini (pictures, sounds) and Codex (code) | docs/reviews | T13 | open |
