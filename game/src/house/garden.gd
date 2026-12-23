@@ -1,12 +1,12 @@
 class_name Garden
 extends Node3D
 ## What stands outside of the windows: snow, fence, bare trees, firs, bushes, a bird feeder, neighbour houses, a street lamp, falling snow. World.house.garden.
-## It is only seen through glass, so it is simple. snowfall 0..1 changes how much snow is in the air.
+## It is only seen through glass, so it is simple. snowfall 0..1 changes how much snow is in the air, and how thick the clouds are.
 
 const GROUND := -0.38            ## the garden lies lower than the floor of the house
 const FEEDER := Vector3(-1.9, GROUND, 8.6)      ## the bird feeder, in front of the big window
 
-var snowfall := 0.35: set = set_snowfall
+var snowfall := 0.10: set = set_snowfall       ## 0 none, 0.1 a few flakes from a clear sky, 0.5 soft snow, 1 thick
 var _flakes: Array[GPUParticles3D] = []
 var _window_mat: ShaderMaterial
 var _rng := RandomNumberGenerator.new()
@@ -312,6 +312,7 @@ func _snow_in_the_air() -> void:
 
 func set_snowfall(v: float) -> void:
 	snowfall = clampf(v, 0.0, 1.0)
+	if World.light: World.light.overcast = smoothstep(0.2, 0.7, snowfall)
 	for g in _flakes:
 		g.amount_ratio = snowfall
 		g.emitting = snowfall > 0.01

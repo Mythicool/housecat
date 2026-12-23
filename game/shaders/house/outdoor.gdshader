@@ -46,5 +46,5 @@ void fragment() {
 	IRRADIANCE = vec4(l * 0.75 + sky_side * 0.15, 1.0);
 	RADIANCE = vec4(l * 0.5, 1.0);
 	float d = length(VERTEX);
-	FOG = vec4(sky_side * (0.72 - 0.30 * night), 1.0 - exp(-max(d - 9.0, 0.0) * 0.0085));
+	FOG = vec4(sky_side * (0.72 - 0.30 * night), 1.0 - exp(-max(d - 12.0, 0.0) * 0.0045));
 }

@@ -8,7 +8,7 @@ global uniform vec3 sun_color;
 global uniform float night;
 uniform float milk = 0.0;           // 1: bath window, nothing can be seen through it
 uniform float frost = 1.0;          // how far the ice has grown
-uniform float filter_day = 0.42;    // part of the outside light that is taken away by day
+uniform float filter_day = 0.58;    // part of the outside light that is taken away by day
 varying vec3 wpos;
 varying vec3 wn;
 
@@ -50,10 +50,11 @@ void fragment() {
 	if (grow > 0.03) needle = ferns(w) * smoothstep(0.05, 0.30, grow);
 	float cover = clamp(ice * (0.42 + 0.35 * needle) + needle * 0.42, 0.0, 0.88);
 	// breath, wiped places, nose prints at the height of a cat
-	float haze = 0.030 * fbm(w * 5.0) + 0.030 * smoothstep(0.55, 0.8, fbm(w * 21.0)) * smoothstep(0.9, 0.3, UV.y);
+	float haze = 0.008 * fbm(w * 5.0) + 0.012 * smoothstep(0.55, 0.8, fbm(w * 21.0)) * smoothstep(0.9, 0.3, UV.y);
 	cover = max(cover + haze, milk * (0.90 + 0.06 * uneven));
+	// ice and milk glass throw the light of the garden into the room
 	float behind = max(dot(sun_dir, -wn), 0.0);
-	vec3 glow = sun_color * (0.05 + 0.30 * behind) + vec3(0.20, 0.27, 0.38) * (1.0 - night) * 1.4 + vec3(0.010, 0.014, 0.026) * night;
+	vec3 glow = sky_side * 0.42 + sky_down * 0.16 + sun_color * 0.10 * behind;
 	ALBEDO = vec3(0.62, 0.68, 0.74) * cover * 0.55;
 	EMISSION = glow * cover * vec3(0.90, 0.95, 1.0);
 	ROUGHNESS = mix(0.035 + 0.05 * uneven, 0.55, clamp(cover * 1.6, 0.0, 1.0));

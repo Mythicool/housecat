@@ -82,7 +82,7 @@ static func ceiling_lamps(root: Node3D) -> void:
 		n.position = l.at
 		root.add_child(n)
 		var k := Kit.new()
-		var glow := glow_mat(Color(1.0, 0.86, 0.68))
+		var glow := glow_mat(Color(1.0, 0.90, 0.76))
 		var brass := Mats.of("brass")
 		var y := -0.3                            # height of the light under the ceiling
 		k.lathe([[0.0, -0.030], [0.030, -0.030], [0.052, -0.016], [0.058, 0.0], [0.0, 0.0]], Kit.HERE, brass if l.look != "paper" else Mats.of("painted_wood"), 0.003)
@@ -123,7 +123,7 @@ static func ceiling_lamps(root: Node3D) -> void:
 				k.lathe(ins, Kit.HERE, Mats.of("gloss"), 0.0, 48)
 				k.sphere(0.036, Vector3(0, -0.588, 0), glow, 12)
 		k.build(n, "Body")
-		if World.light: World.light.add_lamp(StringName("ceiling_" + room), n, Color(1.0, 0.86, 0.68), 1.0, 7.0, Vector3(0, y, 0))
+		if World.light: World.light.add_lamp(StringName("ceiling_" + room), n, Color(1.0, 0.905, 0.775), 1.0, 7.0, Vector3(0, y, 0))
 
 
 ## A thing that shines when its lamp is on (bulbs, white glass). The light module sets the instance value `on`.
@@ -137,7 +137,7 @@ static func glow_mat(color: Color) -> Material:
 
 ## Cloth or paper around a lamp: lit from inside, with the weave showing.
 static func shade_mat(color: Color) -> Material:
-	var m: ShaderMaterial = glow_mat(Color(1.0, 0.80, 0.56))
+	var m: ShaderMaterial = glow_mat(Color(1.0, 0.85, 0.66))
 	m.set_shader_parameter("body", color)
 	m.set_shader_parameter("strength", 0.34)
 	m.set_shader_parameter("weave", 1.0)

@@ -58,6 +58,27 @@ static func forget(name: StringName) -> void:
 	_sets.erase(name)
 
 
+## Gives the memory of the card back when the game ends.
+static func close() -> void:
+	var rd := RenderingServer.get_rendering_device()
+	for n: StringName in _tasks: WorkerThreadPool.wait_for_task_completion(_tasks[n])
+	_queue.clear()
+	for n: StringName in _sets:
+		for t: Texture2DRD in [_sets[n].albedo, _sets[n].relief]:
+			var r := t.texture_rd_rid
+			t.texture_rd_rid = RID()
+			if r.is_valid(): rd.free_rid(r)
+	for r in _dummies: rd.free_rid(r)
+	for n: StringName in _pipes:
+		if _pipes[n].size() == 2:
+			rd.free_rid(_pipes[n][1])
+			rd.free_rid(_pipes[n][0])
+	_sets.clear()
+	_pipes.clear()
+	_tasks.clear()
+	_dummies.clear()
+
+
 static func _pump() -> void:
 	if _pumping: return
 	_pumping = true

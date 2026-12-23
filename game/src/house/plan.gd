@@ -51,9 +51,9 @@ const OPENINGS := {
 	&"porch": {"kind": "slider", "run": "x", "at": 5.0, "from": -5.6, "to": -3.2, "sill": 0.0, "head": 2.25},
 	&"living_south": {"kind": "window", "run": "x", "at": 5.0, "from": -2.6, "to": -0.6, "sill": 0.45, "head": 2.2},
 	&"living_west": {"kind": "window", "run": "z", "at": -6.6, "from": 0.1, "to": 1.6, "sill": 0.75, "head": 2.2},
-	&"kitchen_north": {"kind": "window", "run": "x", "at": -5.0, "from": -4.9, "to": -3.5, "sill": 1.12, "head": 2.15},
+	&"kitchen_north": {"kind": "window", "run": "x", "at": -5.0, "from": -5.2, "to": -3.2, "sill": 1.12, "head": 2.2},
 	&"kitchen_west": {"kind": "window", "run": "z", "at": -6.6, "from": -3.4, "to": -2.2, "sill": 0.95, "head": 2.15},
-	&"bath_north": {"kind": "window", "run": "x", "at": -5.0, "from": 1.3, "to": 2.0, "sill": 1.35, "head": 2.1},
+	&"bath_north": {"kind": "window", "run": "x", "at": -5.0, "from": 1.1, "to": 2.1, "sill": 1.2, "head": 2.2},
 	&"office_east": {"kind": "window", "run": "z", "at": 6.6, "from": -3.7, "to": -2.1, "sill": 0.8, "head": 2.2},
 	&"bedroom_east": {"kind": "window", "run": "z", "at": 6.6, "from": 1.2, "to": 3.0, "sill": 0.6, "head": 2.2},
 	&"bedroom_south": {"kind": "window", "run": "x", "at": 5.0, "from": 3.8, "to": 5.4, "sill": 0.6, "head": 2.2},
@@ -64,8 +64,8 @@ const FLOORS := {&"kitchen": &"checker_tile", &"utility": &"square_tile", &"bath
 
 ## Colour of the walls. The ceiling and all painted wood are white.
 const PAINT := {
-	&"kitchen": Color(0.905, 0.900, 0.835), &"utility": Color(0.86, 0.885, 0.875), &"bath": Color(0.86, 0.90, 0.885), &"office": Color(0.775, 0.795, 0.735),
-	&"hall": Color(0.935, 0.895, 0.815), &"entry": Color(0.935, 0.895, 0.815), &"living": Color(0.945, 0.915, 0.86), &"bedroom": Color(0.755, 0.815, 0.835),
+	&"kitchen": Color(0.925, 0.915, 0.88), &"utility": Color(0.895, 0.905, 0.895), &"bath": Color(0.885, 0.91, 0.90), &"office": Color(0.80, 0.82, 0.775),
+	&"hall": Color(0.93, 0.912, 0.875), &"entry": Color(0.93, 0.912, 0.875), &"living": Color(0.935, 0.922, 0.892), &"bedroom": Color(0.785, 0.832, 0.85),
 }
 
 ## Cast iron radiators. at: middle of the back on the wall, yaw: which way they face (degrees, 0 = -z), size: width and height. They are warm, cats like that.

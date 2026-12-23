@@ -1,6 +1,10 @@
 extends Bench
 ## Shows the materials: a ball, a block and a flat piece of each, in the light of a window from the side.  --only=oak,velvet
+## --means=1 measures the average colour of every material instead and compares it with the list in Mats.
 func go() -> void:
+	if World.arg("means") != "":
+		await means(self)
+		return
 	studio(World.stage)
 	var list: Array = Mats.LIST.keys()
 	if World.arg("only") != "": list = Array(World.arg("only").split(","))
@@ -73,3 +77,44 @@ static func add_sample(n: String, at: Vector3) -> void:
 	l.position = at + Vector3(0, 0.03, 0.55)
 	l.rotation_degrees.x = -60
 	World.stage.add_child(l)
+
+
+## Looks straight down on 1.5 m of every material in even white light and takes the average.
+static func means(t: Bench) -> void:
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color.BLACK
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color.WHITE
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	e.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	var w := WorldEnvironment.new()
+	w.environment = e
+	World.stage.add_child(w)
+	var p := MeshInstance3D.new()
+	p.mesh = PlaneMesh.new()
+	(p.mesh as PlaneMesh).size = Vector2(6, 6)
+	World.stage.add_child(p)
+	for n: StringName in Mats.LIST:
+		var d: Dictionary = Mats.LIST[n]
+		if str(d.get("kind", "")) in ["glass", "frosted"] or d.has("metal"): continue
+		var k := Kit.new()
+		k.shift = false
+		k.quad(Vector3(-1, 0, -1), Vector3(1, 0, -1), Vector3(1, 0, 1), Vector3(-1, 0, 1), Mats.of(n))
+		p.mesh = k.mesh()
+		await TexBaker.finish()
+		t.look(Vector3(0, 1.5, 0), Vector3.ZERO, 50.0)
+		await t.wait(4)
+		var i := await t.picture(0)
+		var sum := Vector3.ZERO
+		var count := 0
+		var s := i.get_height()
+		for y in range(0, s, 7): for x in range((i.get_width() - s) / 2, (i.get_width() + s) / 2, 7):
+			var c := i.get_pixel(x, y).srgb_to_linear()
+			sum += Vector3(c.r, c.g, c.b)
+			count += 1
+		sum /= count
+		var got := Color(sum.x, sum.y, sum.z).linear_to_srgb()
+		var given: Color = d.mean
+		var off := maxf(absf(got.r - given.r), maxf(absf(got.g - given.g), absf(got.b - given.b)))
+		t.expect(off < 0.045, "%-16s Color(%.2f, %.2f, %.2f)   list %.2f, %.2f, %.2f" % [n, got.r, got.g, got.b, given.r, given.g, given.b])

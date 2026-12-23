@@ -124,7 +124,7 @@ vec3 rgb2hsv(vec3 c) {
 vec3 hsv2rgb(vec3 c) { vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0); return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y); }
 
 // --- wood ---
-struct Wood { float ring; float early; float fibre; float pore; float fleck; float knot; float tone; };
+struct Wood { float ring; float early; float fibre; float pore; float fleck; float knot; float halo; float tone; };      // halo: darker wood around a knot
 
 // One sawn board. x along the grain in metres, repeats after len. y across, in metres from its middle. id picks the tree and the cut.
 // ring_mm: distance of the year rings. pores.x: share of open pores in the spring wood, pores.y: in the rest. knots: share of boards with a knot
@@ -137,12 +137,15 @@ Wood board(float x, float y, float len, int id, float ring_mm, vec2 pores, float
 	float deep = 0.014 + a.y * 0.045 + 0.022 * gnoise(vec2(u * 2.0, 3.5), ivec2(2, 64), id * 7 + 2) + 0.007 * gnoise(vec2(u * 5.0, 3.5), ivec2(5, 64), id * 7 + 3);
 	float dy = y - side;
 	float kn = 0.0, push = 0.0;
+	w.halo = 0.0;
 	if (c.x < knots) {
 		float R = mix(0.003, 0.009, c.y);
 		float dx = (fract(u - b.x + 0.5) - 0.5) * len;
 		float e = length(vec2(dx / 1.7, y - (b.y - 0.5) * 0.09));
 		push = 0.014 * exp(-e * e / (R * R * 7.0)) * sign(dy + 1e-5);
-		kn = 1.0 - smoothstep(0.75 * R, 1.05 * R, e + 0.0006 * gnoise(vec2(u * len * 300.0, y * 300.0), ivec2(int(len * 300.0), 4096), id));
+		float rag = e + 0.0011 * gnoise(vec2(u * round(len * 260.0), y * 260.0), ivec2(int(round(len * 260.0)), 4096), id);
+		kn = (1.0 - smoothstep(0.45 * R, 1.10 * R, rag)) * (0.70 + 0.30 * smoothstep(0.0, 0.5 * R, abs(rag - 0.55 * R)));
+		w.halo = exp(-e * e / (R * R * 5.0));
 	}
 	float r = sqrt(dy * dy + deep * deep) + abs(push);
 	r += 0.0011 * gnoise(vec2(u * round(len * 9.0), y * 55.0), ivec2(int(round(len * 9.0)), 4096), id * 7 + 4);

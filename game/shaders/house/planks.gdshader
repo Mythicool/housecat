@@ -59,11 +59,12 @@ void fragment() {
 	float ey = plank.y * 0.5 - abs(across);
 	float e0 = (x - cut0) * plank.x, e1 = (cut1 - x) * plank.x;
 	float ex = min(e0, e1);
-	float open_y = clamp((gap * 0.5 - ey) / px + 0.5, 0.0, 1.0) * clamp(gap / px, 0.0, 1.0);
-	float open_x = clamp((gap * 0.5 - ex) / pl + 0.5, 0.0, 1.0) * clamp(gap / pl, 0.0, 1.0);
+	// (two neighbour pixels always share the full width of a thin line, so far lines do not break into dots)
+	float open_y = clamp(1.0 - max(ey - gap * 0.5, 0.0) / px, 0.0, 1.0) * min(gap / px, 1.0);
+	float open_x = clamp(1.0 - max(ex - gap * 0.5, 0.0) / pl, 0.0, 1.0) * min(gap / pl, 1.0);
 	float open = max(open_y, open_x);
-	float ry = clamp(1.0 - ey / edge, 0.0, 1.0) * clamp(edge / px, 0.0, 1.0);
-	float rx = clamp(1.0 - ex / edge, 0.0, 1.0) * clamp(edge / pl, 0.0, 1.0);
+	float ry = clamp(1.0 - ey / max(edge, px), 0.0, 1.0) * min(edge / px, 1.0);
+	float rx = clamp(1.0 - ex / max(edge, pl), 0.0, 1.0) * min(edge / pl, 1.0);
 	vec2 lean = vec2(rx * rx * (e0 < e1 ? -1.0 : 1.0), -ry * ry * sign(across)) * 0.55;
 	// planks never lie perfectly flat
 	lean += (vec2(h.x, g.y) - 0.5) * vec2(0.004, 0.010) + vec2(0.0, across / plank.y * 0.012 * (g.z - 0.3));
@@ -71,10 +72,10 @@ void fragment() {
 
 	vec3 col = c.rgb * tint.rgb;
 	float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
-	col = mix(vec3(l), col, 0.86 + 0.28 * g.x) * (0.80 + 0.40 * g.y) * mix(vec3(1.0), vec3(1.05, 0.97, 0.88), g.z);
+	col = mix(vec3(l), col, 0.60 + 0.20 * g.x) * (0.95 + 0.42 * g.y) * mix(vec3(1.0), vec3(1.05, 0.97, 0.88), g.z);
 	col *= (0.92 + 0.16 * wide.r) * (0.95 + 0.10 * wc.r) * (1.0 + 0.10 * wc.b);
 	col *= 1.0 - 0.22 * max(rx, ry);
-	col = mix(col, vec3(0.018, 0.012, 0.008), open * 0.92);
+	col = mix(col, vec3(0.040, 0.027, 0.018), open * 0.90);
 	ALBEDO = col;
 	float rough = r.z * shine * (0.86 + 0.24 * h.z) + (w.z - 0.4) * 0.55 + (wide.g - 0.5) * 0.18;
 	ROUGHNESS = clamp(mix(rough, 0.95, open), 0.12, 1.0);

@@ -34,7 +34,7 @@ vec4 gi_irradiance(vec3 p, vec3 n) {
 // A plain corner between two walls stays almost bright, because the walls light each other. Only places with something in front of them get dark.
 float gi_block(vec3 p, vec3 n, float d) {
 	float o = max(d - gi_dist(p + n * d), 0.0) / d;
-	return o < 1.0 ? 0.22 * o * o : min(0.22 + (o - 1.0) * 1.5, 1.0);
+	return o < 1.0 ? 0.15 * o * o : min(0.15 + (o - 1.0) * 1.5, 1.0);
 }
 float gi_shade(vec3 p, vec3 n) {
 	return clamp(1.0 - 0.30 * gi_block(p, n, 0.09) - 0.42 * gi_block(p, n, 0.21) - 0.40 * gi_block(p, n, 0.45), 0.10, 1.0);
@@ -49,7 +49,7 @@ vec3 gi_mirror(vec3 p, vec3 dir, float ro) {
 	for (int i = 0; i < GI_ROOMS; i++) {
 		vec4 r = GI_RECT[i];
 		vec2 o = max(max(r.xy - p.xz, p.xz - r.zw), vec2(0.0));
-		float w = 1.0 - (o.x + o.y) / 0.13;
+		float w = 1.0 - (o.x + o.y) / GI_WALL;
 		if (w <= 0.0) continue;
 		vec3 lo = vec3(r.x, 0.0, r.y), hi = vec3(r.z, GI_TOP, r.w);
 		vec3 q = clamp(p, lo + 0.004, hi - 0.004);

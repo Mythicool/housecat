@@ -5,6 +5,7 @@ const vec3 GI_SPAN = vec3(14.4, 3.2, 13.6);
 const int GI_ROOMS = 8;
 const float GI_EDGE = 0.07;                        // distance of the outer probes from the walls
 const float GI_TOP = 2.6;
+const float GI_WALL = 0.115;                       // rooms blend into each other over this distance in a passage. Less than a wall is thick, or light shines through at corners
 const vec3 GI_CELLS = vec3(82.0, 7.0, 15.0);      // size of the probe texture
 // free space of a room: x0, z0, x1, z1
 const vec4 GI_RECT[8] = {
@@ -51,7 +52,7 @@ vec4 gi_rooms(vec3 q, vec3 n) {
 	for (int i = 0; i < GI_ROOMS; i++) {
 		vec4 r = GI_RECT[i];
 		vec2 o = max(max(r.xy - q.xz, q.xz - r.zw), vec2(0.0));
-		float w = 1.0 - (o.x + o.y) / 0.13;
+		float w = 1.0 - (o.x + o.y) / GI_WALL;
 		if (w <= 0.0) continue;
 		vec3 g = GI_GRID[i];
 		vec2 t = clamp((q.xz - r.xy - GI_EDGE) / (r.zw - r.xy - 2.0 * GI_EDGE), vec2(0.0), vec2(1.0));

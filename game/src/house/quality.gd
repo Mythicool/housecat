@@ -1,0 +1,29 @@
+class_name Quality
+extends RefCounted
+## Picture quality of the whole game. It follows Cfg "video/quality" (0 low, 1 medium, 2 high, 3 ultra) and "video/render_scale" (0 = from the quality).
+## Below full size the picture is enlarged by FSR 2, which also smooths edges. At full size MSAA does that: thin branches stay whole and moving fur leaves no trail.
+
+const LEVELS := [
+	{"scale": 0.59, "msaa": 0, "shadow": 2048, "lamp": 2048, "soft": 1, "ssr": false, "fog": false, "ssao": 0},
+	{"scale": 0.77, "msaa": 0, "shadow": 4096, "lamp": 2048, "soft": 2, "ssr": false, "fog": true, "ssao": 1},
+	{"scale": 1.0, "msaa": 2, "shadow": 4096, "lamp": 4096, "soft": 3, "ssr": true, "fog": true, "ssao": 2},
+	{"scale": 1.0, "msaa": 3, "shadow": 8192, "lamp": 8192, "soft": 4, "ssr": true, "fog": true, "ssao": 3},
+]
+
+
+static func apply(vp: Viewport, env: Environment) -> void:
+	var l: Dictionary = LEVELS[clampi(int(Cfg.v("video/quality")), 0, 3)]
+	var scale: float = Cfg.v("video/render_scale")
+	if scale <= 0.0: scale = l.scale
+	var small := scale < 0.99
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if small else Viewport.SCALING_3D_MODE_BILINEAR
+	vp.scaling_3d_scale = scale
+	vp.msaa_3d = (l.msaa if not small else 0) as Viewport.MSAA
+	vp.positional_shadow_atlas_size = l.lamp
+	vp.use_debanding = true
+	RenderingServer.directional_shadow_atlas_set_size(l.shadow, true)
+	RenderingServer.directional_soft_shadow_filter_set_quality(l.soft)
+	RenderingServer.positional_soft_shadow_filter_set_quality(l.soft)
+	RenderingServer.environment_set_ssao_quality(l.ssao, l.ssao < 3, 0.5, 2, 50.0, 300.0)
+	env.ssr_enabled = l.ssr
+	env.volumetric_fog_enabled = l.fog

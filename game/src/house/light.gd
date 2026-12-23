@@ -7,9 +7,11 @@ extends Node3D
 const LAT := deg_to_rad(45.0)
 const TILT := deg_to_rad(-23.44)
 const STRETCH := 0.953           ## a little slower than the real sun: up at 7:30, down at 16:30
+const EYE := 0.62                ## exposure where the light is 1
+const ADAPT := 0.85              ## 1 would make every room equally bright
+const DARKEST := 0.055           ## below this the eye gives up
 
 var env: Environment
-var attr: CameraAttributesPractical
 var sun: DirectionalLight3D
 var moon: DirectionalLight3D
 var sky_mat: ShaderMaterial
@@ -21,9 +23,11 @@ var sky_up := Vector3.ZERO       ## light of the sky: from above, from the horiz
 var sky_side := Vector3.ZERO
 var sky_down := Vector3.ZERO
 var _hour := -99.0
+var overcast := 0.0: set = set_overcast      ## 0 clear sky .. 1 thick snow clouds. The garden sets it together with the snowfall
 var automatic := true            ## lamps follow their hours. The human sets it to false when they take over the switches
 var _ray_to := Vector3.UP        ## sun by day, moon by night
 var _ray_light := Vector3.ZERO
+var exposure := 0.0              ## what the eye makes of the brightness of the room
 
 ## When the lamps of the house burn: [on, off, brightness]. Lamps that are not listed wait for switch().
 const HOURS := {
@@ -32,15 +36,20 @@ const HOURS := {
 	&"ceiling_bath": [[7.7, 8.4, 1.0], [22.0, 22.4, 1.0]], &"street": [[16.0, 8.0, 1.0]],
 }
 
+## Colour of the sun for its height in degrees, linear light. A camera sets its white between sun and sky, so the sun at noon is only a little warm.
+const SUN := [
+	[0.0, Vector3(1.0, 0.36, 0.11)], [3.0, Vector3(1.0, 0.56, 0.28)], [7.0, Vector3(1.0, 0.75, 0.51)], [13.0, Vector3(1.0, 0.87, 0.72)], [21.0, Vector3(1.0, 0.94, 0.84)],
+]
+
 ## Colours of the sky for the height of the sun in degrees: [height, above, horizon], linear light.
 const SKY := [
-	[-12.0, Vector3(0.0040, 0.0068, 0.0170), Vector3(0.0130, 0.0150, 0.0260)],
+	[-12.0, Vector3(0.0060, 0.0110, 0.0280), Vector3(0.0160, 0.0215, 0.0400)],
 	[-6.0, Vector3(0.0150, 0.0270, 0.0720), Vector3(0.0700, 0.0620, 0.0950)],
 	[-2.0, Vector3(0.0600, 0.1000, 0.2300), Vector3(0.3600, 0.2700, 0.3000)],
 	[1.0, Vector3(0.1500, 0.2200, 0.4200), Vector3(0.7600, 0.5400, 0.4600)],
 	[5.0, Vector3(0.2800, 0.4100, 0.7200), Vector3(1.1500, 0.9400, 0.7900)],
-	[12.0, Vector3(0.4000, 0.6000, 1.0500), Vector3(1.4000, 1.3600, 1.3800)],
-	[22.0, Vector3(0.4700, 0.7200, 1.2600), Vector3(1.5000, 1.6200, 1.8000)],
+	[12.0, Vector3(0.3700, 0.5900, 1.0800), Vector3(1.2000, 1.3200, 1.5200)],
+	[22.0, Vector3(0.4300, 0.7100, 1.3000), Vector3(1.2200, 1.4600, 1.8400)],
 ]
 
 
@@ -88,10 +97,9 @@ func _ready() -> void:
 	env.tonemap_exposure = 1.0
 	env.ssao_enabled = true
 	env.ssao_radius = 0.35
-	env.ssao_intensity = 2.2
+	env.ssao_intensity = 1.6
 	env.ssao_power = 1.4
 	env.ssao_light_affect = 0.06
-	env.ssr_enabled = true
 	env.ssr_max_steps = 64
 	env.ssr_fade_in = 0.12
 	env.ssr_fade_out = 1.5
@@ -99,27 +107,26 @@ func _ready() -> void:
 	env.glow_enabled = true
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
 	env.glow_intensity = 0.5
-	env.volumetric_fog_enabled = true
-	env.volumetric_fog_density = 0.012
+	env.volumetric_fog_density = 0.013
 	env.volumetric_fog_albedo = Color(1, 1, 1)
-	env.volumetric_fog_anisotropy = 0.55
+	env.volumetric_fog_anisotropy = 0.45
 	env.volumetric_fog_length = 14.0
 	env.volumetric_fog_ambient_inject = 0.0
 	env.volumetric_fog_gi_inject = 0.0
 	env.tonemap_agx_contrast = 1.32
-	# The eye gets used to dark rooms, but only up to a point: night stays night
-	attr = CameraAttributesPractical.new()
-	attr.auto_exposure_enabled = true
-	attr.auto_exposure_scale = 0.17                    # brightness of the finished picture on average
-	attr.auto_exposure_min_sensitivity = 44.0          # these two are limits for the measured brightness, times 800
-	attr.auto_exposure_max_sensitivity = 400.0
-	attr.auto_exposure_speed = 1.2 if not World.is_test else 12.0
 	var w := WorldEnvironment.new()
 	w.environment = env
-	w.camera_attributes = attr
 	add_child(w)
+	add_child(Dust.make())
+	Quality.apply(get_viewport(), env)
+	Cfg.changed.connect(func(k: String) -> void:
+		if k in ["video/quality", "video/render_scale"]: Quality.apply(get_viewport(), env))
 	bounce = Bounce.new()
 	_follow_clock(true)
+
+
+func _exit_tree() -> void:
+	bounce.close()
 
 
 ## Reads the solid boxes again. Call it after furniture was built or taken away.
@@ -144,7 +151,7 @@ static func sun_at(hour: float) -> Vector3:
 	return Vector3(-west, up, south).normalized()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_follow_clock(false)
 	var list := []
 	for id: StringName in lamps:
@@ -154,6 +161,21 @@ func _process(_delta: float) -> void:
 		var c := o.light_color.srgb_to_linear() * o.light_energy
 		list.append([o.global_position, Vector3(c.r, c.g, c.b), l.reach])
 	bounce.step(_ray_to, _ray_light, sky_up, sky_side, sky_down, list)
+	_adapt(delta)
+
+
+## Automatic exposure. It follows the light of the room and of the side one looks at, not the picture itself, so a black cat close to the camera does not turn the room white.
+## The eye never makes up for everything: a dark room stays darker than a bright one.
+func _adapt(delta: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null: return
+	var l := bounce.brightness(cam.global_position, -cam.global_basis.z)
+	if l == 0.0: return
+	if l < 0.0: l = sky_side.y
+	var want := EYE * pow(maxf(l, DARKEST), -ADAPT)
+	var speed := 1.3 if not World.is_test else 20.0
+	exposure = want if exposure == 0.0 else exp(lerpf(log(exposure), log(want), 1.0 - exp(-delta * speed)))
+	env.tonemap_exposure = exposure
 
 
 func _follow_clock(force: bool) -> void:
@@ -163,19 +185,19 @@ func _follow_clock(force: bool) -> void:
 	var d := sun_at(hour)
 	elevation = rad_to_deg(asin(d.y))
 	night = 1.0 - smoothstep(-7.0, 1.0, elevation)
-	var low := clampf(elevation / 21.0, 0.0, 1.0)
-	var c := Color(1.0, 0.60, 0.33).lerp(Color(1.0, 0.82, 0.62), smoothstep(0.0, 0.30, low)).lerp(Color(1.0, 0.935, 0.86), smoothstep(0.22, 1.0, low))
+	var cv: Vector3 = _between(SUN, elevation)[0]
+	var c := Color(cv.x, cv.y, cv.z).linear_to_srgb()
 	sun.look_at_from_position(d * 50.0, Vector3.ZERO, Vector3.UP)
 	sun.light_color = c
-	sun.light_energy = 9.0 * smoothstep(-0.6, 9.0, elevation) if elevation > -0.6 else 0.0
+	sun.light_energy = 9.0 * smoothstep(-0.6, 9.0, elevation) * (1.0 - 0.96 * overcast) if elevation > -0.6 else 0.0
 	sun.visible = elevation > -0.6
 	# the moon stands high in the south at midnight in winter
 	var m := sun_at(fposmod(hour + 12.0, 24.0))
 	m.y = absf(m.y) + 0.35
 	m = Vector3(m.x, maxf(m.y, 0.3), absf(m.z) + 0.2).normalized()
 	moon.look_at_from_position(m * 50.0, Vector3.ZERO, Vector3.UP)
-	moon.light_color = Color(0.60, 0.72, 1.0)
-	moon.light_energy = 0.16 * smoothstep(0.55, 1.0, night)
+	moon.light_color = Color(0.66, 0.79, 1.0)
+	moon.light_energy = 0.19 * smoothstep(0.55, 1.0, night) * (1.0 - 0.9 * overcast)
 	moon.visible = moon.light_energy > 0.001
 	_sky_colors(d, c)
 	if elevation > -0.6:
@@ -187,9 +209,10 @@ func _follow_clock(force: bool) -> void:
 		_ray_to = m
 		_ray_light = Vector3(cl.r, cl.g, cl.b)
 	sky_mat.set_shader_parameter("sun", d)
-	sky_mat.set_shader_parameter("sun_light", Vector3(c.r, c.g, c.b))
+	sky_mat.set_shader_parameter("sun_light", cv * sun.light_energy)
 	sky_mat.set_shader_parameter("moon", m)
 	sky_mat.set_shader_parameter("dark", night)
+	sky_mat.set_shader_parameter("clouds", lerpf(0.30, 1.0, overcast))
 	RenderingServer.global_shader_parameter_set(&"sun_dir", _ray_to)
 	RenderingServer.global_shader_parameter_set(&"sun_color", _ray_light)
 	RenderingServer.global_shader_parameter_set(&"night", night)
@@ -199,25 +222,40 @@ func _follow_clock(force: bool) -> void:
 	_lamp_hours()
 
 
-func _sky_colors(d: Vector3, c: Color) -> void:
+func set_overcast(v: float) -> void:
+	overcast = clampf(v, 0.0, 1.0)
+	if env: _follow_clock(true)
+
+
+## The values of a table for a height of the sun.
+static func _between(table: Array, height: float) -> Array:
 	var i := 0
-	while i < SKY.size() - 2 and elevation > SKY[i + 1][0]: i += 1
-	var f := clampf((elevation - SKY[i][0]) / (SKY[i + 1][0] - SKY[i][0]), 0.0, 1.0)
-	sky_up = (SKY[i][1] as Vector3).lerp(SKY[i + 1][1], f)
-	sky_side = (SKY[i][2] as Vector3).lerp(SKY[i + 1][2], f)
+	while i < table.size() - 2 and height > table[i + 1][0]: i += 1
+	var f := clampf((height - table[i][0]) / (table[i + 1][0] - table[i][0]), 0.0, 1.0)
+	var r := []
+	for k in range(1, table[i].size()): r.append((table[i][k] as Vector3).lerp(table[i + 1][k], f))
+	return r
+
+
+func _sky_colors(d: Vector3, c: Color) -> void:
+	var s := _between(SKY, elevation)
+	var gray: float = (s[0].y + s[1].y) * 0.5            # clouds spread the light evenly
+	sky_up = s[0].lerp(Vector3(0.94, 1.0, 1.08) * gray * 1.10, overcast)
+	sky_side = s[1].lerp(Vector3(0.95, 1.0, 1.06) * gray * 0.85, overcast)
 	var l := c.srgb_to_linear() * sun.light_energy * maxf(d.y, 0.0)
 	sky_down = (Vector3(l.r, l.g, l.b) + sky_up * 0.55 + sky_side * 0.45) * 0.82
 
 
 # =====================================================================  lamps
 ## Registers a lamp. node: the thing that is a lamp (its glowing parts use the glow shader). energy 1 is a 60 watt bulb. reach in metres. at: place of the bulb inside the node.
-func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.86, 0.68), energy := 1.0, reach := 6.0, at := Vector3.ZERO) -> void:
+func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.905, 0.775), energy := 1.0, reach := 6.0, at := Vector3.ZERO) -> void:
 	var l := OmniLight3D.new()
 	l.light_color = color
 	l.light_energy = energy * 2.0
 	l.omni_range = reach
 	l.omni_attenuation = 2.0        # like real light, and like the probes count it
-	l.light_size = 0.06
+	l.light_size = 0.0              # a real size gives nicer shadows, but costs 3.4 ms for all lamps together at 2560 x 1440
+	l.shadow_blur = 1.4
 	l.shadow_enabled = true
 	l.shadow_bias = 0.03
 	l.position = at
@@ -231,11 +269,11 @@ func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.86, 0.68), ene
 func add_street(id: StringName, node: Node3D, at: Vector3) -> void:
 	var l := SpotLight3D.new()
 	l.light_color = Color(1.0, 0.66, 0.36)
-	l.light_energy = 26.0
+	l.light_energy = 9.0
 	l.spot_range = 26.0
 	l.spot_angle = 62.0
 	l.spot_attenuation = 2.0
-	l.light_size = 0.08
+	l.shadow_blur = 1.4
 	l.shadow_enabled = true
 	l.shadow_bias = 0.04
 	l.light_volumetric_fog_energy = 0.6

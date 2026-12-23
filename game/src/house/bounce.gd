@@ -1,9 +1,9 @@
 class_name Bounce
 extends RefCounted
-## Bounce light, worked out by the graphics card in every frame. About 6000 light probes stand in the rooms. Each one sends 48 rays through a rough copy of the house
+## Bounce light, worked out by the graphics card in every frame. About 6000 light probes stand in the rooms. Each one sends rays through a rough copy of the house, 8 in every frame,
 ## (all boxes with the metadata `gi`), sees what the sun, the sky and the lamps light up there, and remembers it. The materials read the probes (shaders/house/gi.gdshaderinc).
 ## Compared on 2026-12-22 at 1080p: VoxelGI 1.8 ms, dark lines in corners, no light from the sky. SDFGI 0.9 ms, good contrast, but it needs every detailed mesh, lags and jumps
-## when the camera runs. This one: under 0.4 ms, no leaks because every room has its own grid, all lamps, the sky and endless bounces.
+## when the camera runs. This one: 0.35 ms by day, 0.55 ms with all lamps, at any size of the picture (measured with t_cost), no leaks because every room has its own grid, all lamps, the sky and endless bounces.
 
 const VOXEL := 0.05
 const SIZE := Vector3i(288, 64, 272)            ## of the distance field
@@ -13,9 +13,15 @@ const THIN := 0.075                             ## thinner boxes would fall thro
 const VIEW := 256                               ## pixels of the round room pictures, and how far every blur level spreads (tangent of the angle)
 const BLUR: Array[float] = [0.0, 0.10, 0.20, 0.38, 0.65, 1.0]
 const ROOMS := 8
+## Free space of the rooms (x, z, width, depth) and their part of the probe texture: first column, number along x, number along z. The same numbers stand in gi_core.gdshaderinc.
+const RECT: Array[Rect2] = [Rect2(-6.60, -5.00, 4.94, 3.94), Rect2(-1.54, -5.00, 1.88, 2.54), Rect2(0.46, -5.00, 2.38, 2.54), Rect2(2.96, -5.00, 3.64, 3.94),
+	Rect2(-1.54, -2.34, 4.38, 1.28), Rect2(0.46, -1.06, 1.88, 6.06), Rect2(-6.60, -0.94, 6.94, 5.94), Rect2(2.46, -0.94, 4.14, 5.94)]
+const GRID: Array[Vector3i] = [Vector3i(0, 12, 10), Vector3i(12, 6, 7), Vector3i(18, 7, 7), Vector3i(25, 10, 10), Vector3i(35, 12, 4), Vector3i(47, 6, 15), Vector3i(53, 18, 15), Vector3i(71, 11, 15)]
+const EDGE := 0.07
+const TOP := 2.6
 
-var strength := 1.0
 var boxes := 0
+var paused := false                             ## for measuring
 var _rd: RenderingDevice
 var _pipes := []                                ## [shader, pipeline] for filling the field and for the probes
 var _tex := {}                                  ## name -> RID
@@ -25,9 +31,11 @@ var _now_buf: RID
 var _sets := []
 var _frame := 0
 var _quick := 0                                 ## frames that learn fast, after a lamp was switched or the clock jumped
+var _stir := 0                                  ## frames that learn a little faster, while a door moves
 var _nodes: Array = []                          ## [node, last transform]
 var _look := 0
-var _dirty: Array[AABB] = []
+var _seen: PackedByteArray                      ## the green probes in normal memory, a few frames old
+var _asked := false
 
 
 func _init() -> void:
@@ -130,6 +138,7 @@ func _watch() -> void:
 		e[1] = now
 	if moved.size == Vector3.ZERO: return
 	_upload()
+	_stir = 40
 	var o := Vector3(-7.2, -0.2, -5.6)
 	var from := Vector3i(((moved.position - o) / VOXEL).floor()).clamp(Vector3i.ZERO, SIZE)
 	var to := Vector3i(((moved.end - o) / VOXEL).ceil()).clamp(Vector3i.ZERO, SIZE)
@@ -139,7 +148,7 @@ func _watch() -> void:
 # =====================================================================  every frame
 ## sun, sky: linear light. lamps: Array of [place, light (linear colour * energy), reach]
 func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down: Vector3, lamps: Array) -> void:
-	if _nodes.is_empty(): return
+	if _nodes.is_empty() or paused: return
 	_watch()
 	if _sets.is_empty(): _make_sets()
 	var d := PackedFloat32Array()
@@ -152,19 +161,30 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 	var bytes := d.to_byte_array()
 	_rd.buffer_update(_now_buf, 0, bytes.size(), bytes)
 	_frame += 1
-	var blend := 0.045
+	_rd.capture_timestamp("bounce")
+	var blend := 0.007
+	var rays := 8
 	if _quick > 0:
-		_quick -= 1
-		blend = 0.35 if _quick > 12 else 0.15
+		rays = 24
+		blend = 0.30 if _quick > 14 else 0.10
+	elif _stir > 0:
+		rays = 12
+		blend = 0.03
+	_quick = maxi(_quick - 1, 0)
+	_stir = maxi(_stir - 1, 0)
 	var l := _rd.compute_list_begin()
 	_rd.compute_list_bind_compute_pipeline(l, _pipes[1][1])
 	_rd.compute_list_bind_uniform_set(l, _sets[1], 0)
-	_push(l, Vector3i.ZERO, CELLS, 0, blend)
+	_push(l, Vector3i.ZERO, CELLS, rays, blend)
 	_rd.compute_list_dispatch(l, ceili(CELLS.x / 4.0), ceili(CELLS.y / 4.0), ceili(CELLS.z / 4.0))
 	_rd.compute_list_end()
-	_room_picture(_frame % ROOMS, 1.0 if _quick > 0 else 0.35)
-	if _quick > 0: _room_picture((_frame + 4) % ROOMS, 1.0)
+	_rd.capture_timestamp("bounce pictures")
+	if _quick > 0:
+		_room_picture(_frame % ROOMS, 1.0)
+		_room_picture((_frame + 4) % ROOMS, 1.0)
+	elif _frame % 2 == 0: _room_picture((_frame / 2) % ROOMS, 0.5)
 	for c: String in ["r", "g", "b"]: _rd.texture_copy(_tex["new_" + c], _tex[c], Vector3.ZERO, Vector3.ZERO, Vector3(CELLS), 0, 0, 0, 0)
+	_rd.capture_timestamp("bounce done")
 
 
 ## One room in every frame: its round picture for mirror images, then the blurred levels.
@@ -184,9 +204,70 @@ func _room_picture(room: int, blend: float) -> void:
 	_rd.compute_list_end()
 
 
+## Milliseconds on the graphics card for the last finished frame: probes, room pictures. The engine does not count this in the time of the picture.
+func cost() -> Vector2:
+	var t := [0, 0]
+	for i in _rd.get_captured_timestamps_count():
+		var n := _rd.get_captured_timestamp_name(i)
+		if n == "bounce": t[0] = _rd.get_captured_timestamp_gpu_time(i)
+		elif n == "bounce pictures": t[1] = _rd.get_captured_timestamp_gpu_time(i)
+		elif n == "bounce done": return Vector2(t[1] - t[0], _rd.get_captured_timestamp_gpu_time(i) - t[1]) / 1e6
+	return Vector2.ZERO
+
+
 ## The next moments learn quickly (a lamp was switched, the clock jumped).
 func hurry(frames := 24) -> void:
 	_quick = maxi(_quick, frames)
+
+
+## Gives everything back when the game ends. The card may still owe an answer to brightness(). It would call this script after the scripts are gone, which crashes, so fetch it now.
+func close() -> void:
+	paused = true
+	if _asked: _rd.texture_get_data(_tex.g, 0)
+	RenderingServer.global_shader_parameter_set(&"gi_on", 0.0)
+	for n: String in _shown: _shown[n].texture_rd_rid = RID()
+	for k: String in _tex:
+		if k.begins_with("view_") and _tex[k].is_valid(): _rd.free_rid(_tex[k])
+	for k: String in _tex:
+		if not k.begins_with("view_") and _tex[k].is_valid(): _rd.free_rid(_tex[k])
+	for b: RID in [_box_buf, _now_buf]: if b.is_valid(): _rd.free_rid(b)
+	for p: Array in _pipes: for r: RID in [p[1], p[0]]: if r.is_valid(): _rd.free_rid(r)
+	_tex.clear()
+
+
+# =====================================================================  for the exposure
+## How bright it is for an eye at p that looks along ahead: the whole room and what lies in front of it. 0: not known yet, -1: p is outside.
+func brightness(p: Vector3, ahead: Vector3) -> float:
+	if not _asked and _frame % 4 == 0:
+		_asked = true
+		_rd.texture_get_data_async(_tex.g, 0, func(d: PackedByteArray) -> void:
+			_seen = d
+			_asked = false)
+	if _seen.is_empty(): return 0.0
+	var room := -1
+	for i in ROOMS:
+		if RECT[i].grow(0.08).has_point(Vector2(p.x, p.z)): room = i
+	if room < 0 or p.y > TOP + 0.1: return -1.0
+	var g := GRID[room]
+	var sum := 0.0
+	var n := 0
+	for z in range(0, g.z, 2):
+		for x in range((z / 2) % 2, g.y, 2):
+			sum += _seen.decode_half(_place(g.x + x, 1 + (x + z) % 5, z))
+			n += 1
+	sum /= n
+	var r := RECT[room]
+	var o := _place(g.x + _step(p.x - r.position.x, r.size.x, g.y), _step(p.y, TOP, CELLS.y), _step(p.z - r.position.y, r.size.y, g.z))
+	var m := maxf(_seen.decode_half(o), 1e-6)
+	var d := Vector3(_seen.decode_half(o + 2), _seen.decode_half(o + 4), _seen.decode_half(o + 6))
+	return sqrt(maxf(sum, 1e-6) * maxf(m + d.dot(ahead), m * 0.1))
+
+
+static func _place(x: int, y: int, z: int) -> int:
+	return ((z * CELLS.y + y) * CELLS.x + x) * 8
+
+static func _step(at: float, size: float, count: int) -> int:
+	return clampi(roundi((at - EDGE) / (size - EDGE * 2.0) * (count - 1)), 0, count - 1)
 
 
 # =====================================================================  inside

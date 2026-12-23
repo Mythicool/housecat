@@ -54,9 +54,6 @@ layout(set = 0, binding = 8, rgba16f) uniform restrict image2D out_view;
 //CORE
 const int RAYS = 48;
 
-uint seed;
-float rnd() { seed = seed * 1664525u + 1013904223u; uint w = ((seed >> ((seed >> 28u) + 4u)) ^ seed) * 277803737u; w = (w >> 22u) ^ w; return float(w) / 4294967295.0; }
-
 // Walks from p along d. Returns the distance to the first box, or -1 when the ray leaves the house.
 float march(vec3 p, vec3 d, float far_end) {
 	float t = 0.02;
@@ -80,33 +77,15 @@ vec3 shade(vec3 q) {
 	float c = dot(n, now.sun_to.xyz);
 	if (c > 0.0 && now.sun_light.w > 0.0 && march(o, now.sun_to.xyz, 40.0) < 0.0) l += now.sun_light.rgb * c * 0.78;      // window bars and glass take a fifth
 	int m = int(now.sun_to.w);
-#if MODE == 2
 	for (int i = pc.zero; i < m; i++) {
 		vec3 v = now.lamps[i].at_reach.xyz - o; float d = max(length(v), 0.14);
 		float reach = max(1.0 - pow(d / now.lamps[i].at_reach.w, 4.0), 0.0), cl = dot(n, v) / d;
-		if (cl <= 0.0 || reach <= 0.0) continue;
+		vec3 give = now.lamps[i].light.rgb * max(cl, 0.0) / (d * d) * reach * reach;
+		if (give.r + give.g < 0.004) continue;                              // most lamps are in other rooms
 		float hit = march(o, v / d, d - 0.16);
-		if (hit < 0.0 || hit > d - 0.18) l += now.lamps[i].light.rgb * cl / (d * d) * reach * reach;
+		if (hit < 0.0 || hit > d - 0.18) l += give;
 	}
 	return a * l;
-#else
-	// one lamp per ray, chosen by its strength at this place
-	float sum = 0.0; int pick = -1; float w_pick = 0.0;
-	for (int i = pc.zero; i < m; i++) {
-		vec3 v = now.lamps[i].at_reach.xyz - o; float d2 = max(dot(v, v), 0.02);
-		float reach = 1.0 - pow(sqrt(d2) / now.lamps[i].at_reach.w, 4.0);
-		reach = max(reach, 0.0);
-		float w = max(dot(n, v), 0.0) / (d2 * sqrt(d2)) * reach * reach * dot(now.lamps[i].light.rgb, vec3(0.3, 0.5, 0.2));
-		sum += w;
-		if (w > 0.0 && rnd() * sum < w) { pick = i; w_pick = w; }
-	}
-	if (pick >= 0) {
-		vec3 v = now.lamps[pick].at_reach.xyz - o; float d = length(v);
-		float hit = march(o, v / d, d - 0.16);
-		if (hit < 0.0 || hit > d - 0.18) l += now.lamps[pick].light.rgb / max(dot(now.lamps[pick].light.rgb, vec3(0.3, 0.5, 0.2)), 1e-5) * sum;
-	}
-	return a * l;
-#endif
 }
 
 #if MODE == 1
@@ -126,18 +105,22 @@ void main() {
 		p += gi_normal(p) * (0.06 - s);
 	}
 	p = clamp(p, vec3(r.x + 0.02, 0.03, r.y + 0.02), vec3(r.z - 0.02, GI_TOP - 0.03, r.w - 0.02));
-	seed = uint(c.x + c.y * 131 + c.z * 7919 + pc.frame * 104729) * 2654435761u;
-	rnd();
-	float u0 = rnd(), a0 = rnd() * 6.2831853;
+	// pc.count rays now, all 48 directions after some frames, then the whole set turns. The turns follow the golden ratio, not chance: together they cover
+	// all directions evenly and the light does not waver. Few rays for all probes are much faster than many rays for few probes, the card likes company.
+	uint h = uint(c.x + c.y * 131 + c.z * 7919) * 2654435761u; h ^= h >> 15u;
+	int first = pc.frame * pc.count + int(h & 31u);
 	vec4 sr = vec4(0.0), sg = vec4(0.0), sb = vec4(0.0);
-	for (int i = pc.zero; i < RAYS; i++) {
+	for (int j = pc.zero; j < pc.count; j++) {
+		int k = first + j, i = ((k % RAYS) * 29) % RAYS;
+		float turn = float((k / RAYS) % 4096);
+		float u0 = fract(float(h & 1023u) / 1024.0 + turn * 0.7548776662), a0 = fract(float(h >> 22u) / 1024.0 + turn * 0.5698402910) * 6.2831853;
 		float z = 1.0 - 2.0 * fract((float(i) + u0) / float(RAYS));
-		float a = a0 + float(i) * 2.3999632, h = sqrt(max(1.0 - z * z, 0.0));
-		vec3 d = vec3(cos(a) * h, z, sin(a) * h);
+		float a = a0 + float(i) * 2.3999632, w = sqrt(max(1.0 - z * z, 0.0));
+		vec3 d = vec3(cos(a) * w, z, sin(a) * w);
 		float hit = march(p, d, 40.0);
 		vec3 l = hit < 0.0 ? gi_sky(d) * 0.80 : shade(p + d * hit);
 		l = min(l, vec3(6.0));
-		vec4 b = vec4(1.0, d) / float(RAYS);
+		vec4 b = vec4(1.0, d) / float(pc.count);
 		sr += b * l.r; sg += b * l.g; sb += b * l.b;
 	}
 	vec3 uvw = (vec3(c) + 0.5) / GI_CELLS;
