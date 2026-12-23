@@ -1,29 +1,35 @@
 # Handoff: Housecat
 
-A house-cat life simulator in Godot 4.7.2, everything made by code. The user said on 2026-12-22: keep going until told to stop, one new session per task, use Gemini or Codex for reviews when helpful. On 2026-12-23 the user said again: start a new session before starting T08. Rules are in `CLAUDE.md`, the game in `docs/DESIGN.md`, the parts in `docs/ARCHITECTURE.md`, the board in `docs/TASKS.md`, the diary in `docs/LOG.md`.
+## Goal, in the words of the user
+"Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. [...] continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
+On 2026-12-23 the user also said: "start a new session before starting T08".
+It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The parts: `docs/ARCHITECTURE.md`. The board: `docs/TASKS.md`. The diary: `docs/LOG.md`.
 
 ## Where it stands (2026-12-23)
-Done and committed: house with seven furnished rooms, light, snow, cat body, cat motion, cat controls, sound, 359 loose things that fall, break and spill, paw, mouth, and the key `use` (eat, drink, scratch, open, sleep, litter, knead). There are no needs, no score, no menu and no saving yet.
-The human (T08) is begun, not done: Robin's body stands in a test room in its rest pose with sweater, trousers, socks, face and hands. It has no hair and no glasses, it cannot move, and it is not in the game yet.
+- Done and committed: house with seven furnished rooms, light, snow, cat body, cat motion, cat controls, all sound, 359 loose things that fall, break and spill, paw, mouth, and the key `use` (eat, drink, scratch, open, sleep, litter, knead).
+- Begun: the human (T08). Robin stands in a test room with sweater, trousers, socks, face and hands. No hair, no glasses, no motion, not in the game yet.
+- Missing: needs, score, wishes, menus, saving (T09), the mind of the human (T10), set pieces (T12), Windows build (T13).
 
 ## Next 3 steps
-1. T08 goes on, brief `docs/briefs/T08.md`. Read the plan with all numbers first: `C:/Users/USER/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/side-session-notes/local_a3a3c178-94cf-486e-9833-9c38ff4a1634/T08_handover.md`. It is too big for one session. Take it in three: T08a finish the body (face, hair, glasses, shadow mesh, cache, pyjama, bathrobe), T08b motion (stand, walk, sit, lie, reach), T08c way, doors, holding things and the cat, public functions.
-   First action: `TAG=human bash tools/gd.sh 50 --resolution 1280x720 -- --mods=core,gen --auto=t_human`, then look at `shots/human_body.jpg` and `shots/human_near.jpg`.
-2. T09, needs, mischief, wishes, screen, menus, saving: brief `docs/briefs/T09.md`. One session. `World.sim.take(need, amount)` is already called by the things to use.
-3. T10, the mind of the human: no brief yet, write it first. Then T12, T13 and T14 as on the board. Export a Windows build in T13.
-
-## Speed
-With all things and the cat: 56 to 101 pictures per second at 2560 x 1440 while other programs kept two cores busy. The kitchen needs 3120 draws (limit 2500). T15 on the board says how to get them down. It can run beside T08, because it only touches `src/house`.
+The main session starts one session per task in this folder, one after the other, checks the result and starts the next one.
+1. T08 in three sessions, brief `docs/briefs/T08.md`, plan with all numbers `docs/briefs/T08_plan.md`. T08a: finish the body. T08b: motion (stand, walk, sit, lie, reach). T08c: finding the way, doors, holding things and the cat, public functions, round trip test.
+2. T15, speed of the house (only `src/house`), then T09, brief `docs/briefs/T09.md`. `World.sim.take(need, amount)` is already called by the things to use.
+3. T10: write the brief first. Then T12, T13 and T14 as on the board. Export a Windows build in T13.
 
 ## How to work here
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
-- After a change to furniture, cat or things: `t_cat_house`, `t_props` (parts calm, fall, push, play), `t_use`, and `t_gym` in parts (`--only=`).
+- After a change to furniture, cat or things: `t_cat_house`, `t_props` (parts calm, fall, push, play, land), `t_use`, and `t_gym` in parts (`--only=`). `t_exit` tests a clean end of the program.
+- Two sessions at once slow each other down on this computer and spoil the speed tests.
 - The disk D: has 18 GB left. Keep `shots/` small.
+
+## Speed
+With all things and the cat: 56 to 101 pictures per second at 2560 x 1440 while other programs kept two cores busy. The kitchen needs 3120 draws, the limit is 2500. When the cat moves near a lamp, 870 of them are furniture shadows that are drawn again. T15 is the answer to that.
 
 ## Known errors
 - Live bench: after a change of `shaders/human/shape.gdshaderinc` the old shape stays until `src/human/human_make.gd` is refreshed too.
-- `Workspace requires trust approval before starting a session.` New sessions in this folder failed with it on 2026-12-22, because `git init` made the folder its own repository. Only the user can approve the folder. Never edit the trust settings.
+- `Workspace requires trust approval before starting a session.` It stopped new sessions on 2026-12-22. On 2026-12-23 a new session started without it. If it comes back, only the user can approve the folder. Never edit the trust settings.
 - Gemini answered `Individual quota reached` on 2026-12-23. No review since then.
+- `board: sync failed (non-generated conflict or network). Rebase aborted; nothing lost.` The agent board keeps new posts on this PC only.
 - The dots at the edge of the sunlight on the floor come from the soft shadow of the sun. Better quality costs 2.8 ms in a window of 1280 x 720, so it stays.
 
 ## Answers chosen for the user (all can be changed)
@@ -37,3 +43,6 @@ With all things and the cat: 56 to 101 pictures per second at 2560 x 1440 while 
 | Goals | Free roaming with daily wishes and big plans. Nobody dies, no fail screen |
 | Length of a day | 24 minutes, naps make time fly |
 | "No assets" | Said twice by the user: everything is code, no image, sound, model or font file anywhere in the project. Results made by the code may be kept on disk |
+
+## Open questions for the user
+None. Nothing waits for an answer.
