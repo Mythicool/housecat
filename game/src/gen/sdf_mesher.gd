@@ -37,7 +37,21 @@ func free_all() -> void:
 
 
 ## Gives the arrays of a mesh (see Mesh.ARRAY_*). spec: bounds, cell, fine (list of [axis, from, to, cell]), triangles (0 = keep all), error (metres).
+## detail: list of {bounds, cell, triangles, error}, up to 4 boxes that get their own finer grid. The pieces overlap a little at the borders.
 func mesh(spec: Dictionary) -> Array:
+	var parts: Array = spec.get("detail", [])
+	if parts.is_empty(): return _piece(spec)
+	var all: Array = []
+	var rough := spec.duplicate()
+	rough.holes = parts.map(func(d: Dictionary) -> AABB: return (d.bounds as AABB).grow(-1.6 * float(spec.cell)))
+	for s: Dictionary in [rough] + parts:
+		var one := _piece(s)
+		if failed: return []
+		all = one if all.is_empty() else joined(all, one)
+	return all
+
+
+func _piece(spec: Dictionary) -> Array:
 	var raw := _surface(spec, 0.0, true)
 	if failed: return []
 	var pos: PackedVector3Array = raw[0]
@@ -70,7 +84,7 @@ static func simplify(pos: PackedVector3Array, ids: PackedInt32Array, triangles: 
 	st.create_from_arrays(a)
 	var box := AABB(pos[0], Vector3.ZERO)
 	for i in range(0, pos.size(), 97): box = box.expand(pos[i])
-	var less := st.generate_lod(error / maxf(box.get_longest_axis_size(), 0.001), triangles * 3)
+	var less := st.generate_lod(error / maxf(box.get_longest_axis_size(), 0.001), mini(triangles * 3, ids.size()))
 	var to := PackedInt32Array()
 	to.resize(pos.size())
 	var kept := PackedVector3Array()
@@ -115,6 +129,22 @@ func paint(pos: PackedVector3Array) -> Array:
 	return _clear(a)
 
 
+## Two meshes in one.
+static func joined(a: Array, b: Array) -> Array:
+	var n: int = a[Mesh.ARRAY_VERTEX].size()
+	var out := []
+	out.resize(Mesh.ARRAY_MAX)
+	for k in Mesh.ARRAY_MAX:
+		if a[k] == null or b[k] == null: continue
+		var both: Variant = a[k].duplicate()
+		if k == Mesh.ARRAY_INDEX:
+			for i: int in b[k]: both.append(i + n)
+		else:
+			both.append_array(b[k])
+		out[k] = both
+	return out
+
+
 ## The format flags that go with these arrays: custom0 and custom1 hold four floats each.
 static func flags() -> int:
 	return (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
@@ -152,6 +182,10 @@ func _surface(spec: Dictionary, scatter: float, faces: bool) -> Array:
 	line.append_array(xs)
 	line.append_array(ys)
 	line.append_array(zs)
+	var holes: Array = spec.get("holes", [])
+	for i in 4:
+		var h: AABB = holes[i] if i < holes.size() else AABB(Vector3.ONE * 9e9, Vector3.ZERO)
+		line.append_array([h.position.x, h.position.y, h.position.z, h.end.x, h.end.y, h.end.z])
 	var ab := _buffer(line.size() * 4, line.to_byte_array())
 	var fb := _buffer(total * 4)
 	var cb := _buffer(total * 4)

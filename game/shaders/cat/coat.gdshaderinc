@@ -1,9 +1,9 @@
 // The colours of the coat, worked out from the rest place of a hair. Another cat only needs other numbers.
 group_uniforms coat;
-uniform vec3 fur_color : source_color = vec3(0.475, 0.495, 0.535);
-uniform vec3 fur_dark : source_color = vec3(0.275, 0.290, 0.325);
-uniform vec3 fur_pale : source_color = vec3(0.700, 0.695, 0.690);
-uniform vec3 fur_under : source_color = vec3(0.600, 0.595, 0.590);
+uniform vec3 fur_color : source_color = vec3(0.415, 0.432, 0.470);
+uniform vec3 fur_dark : source_color = vec3(0.245, 0.258, 0.290);
+uniform vec3 fur_pale : source_color = vec3(0.600, 0.598, 0.600);
+uniform vec3 fur_under : source_color = vec3(0.520, 0.515, 0.515);
 uniform float stripes : hint_range(0.0, 1.0) = 0.55;
 group_uniforms;
 
@@ -19,7 +19,7 @@ float tabby(vec3 p, vec4 part) {
 	float leg = band(p.y / 18.0 + wob * 0.25 + 0.012 * p.z, 0.10, 0.80) * smoothstep(20.0, 45.0, p.y) * broken;
 	float t = (p.z - 166.0) / 0.973;
 	float ring = max(band(t / 31.0 + wob * 0.12, -0.10, 0.65) * 0.9, smoothstep(228.0, 246.0, t));
-	vec3 h = p - vec3(0.0, 283.0, -252.0);
+	vec3 h = p - vec3(0.0, 288.0, -234.0);
 	float back = max(h.z + 8.0, 0.0), v = abs(h.x) / (1.0 + 0.022 * back);
 	float brow = band((v - 1.6) / 7.2, 0.10, 0.85) * smoothstep(16.5, 13.0, v) * smoothstep(6.0, 15.0, h.y);
 	float cheek = band((h.y + 0.30 * h.z + 1.0) / 15.0, 0.25, 0.9) * smoothstep(22.0, 28.0, abs(h.x)) * smoothstep(-28.0, -20.0, h.y) * smoothstep(10.0, 2.0, h.y);
@@ -32,7 +32,7 @@ vec3 hair_color(vec3 p, vec4 part, float pale, float tip, float id) {
 	float dark = tabby(p, part) * stripes * (1.0 - 0.75 * pale);
 	vec3 c = mix(fur_color, fur_dark, dark);
 	c = mix(c, fur_pale, pale * 0.80);
-	vec3 h = p - vec3(0.0, 283.0, -252.0);
+	vec3 h = p - vec3(0.0, 288.0, -234.0);
 	float round_eye = length(vec2(abs(h.x) - 18.0, h.y));
 	c = mix(c, fur_pale, part.x * 0.45 * smoothstep(18.0, 12.0, round_eye) * step(h.z, 8.0));
 	c = mix(mix(fur_under, c, 0.35), c, smoothstep(0.10, 0.55, tip));

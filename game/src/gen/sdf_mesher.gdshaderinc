@@ -18,6 +18,15 @@ layout(local_size_x = 64) in;
 #if PASS <= 2
 layout(set = 0, binding = 0, std430) restrict readonly buffer Axes { float axis[]; };
 vec3 corner(ivec3 c) { return vec3(axis[c.x], axis[grid.x + c.y], axis[grid.x + grid.y + c.z]); }
+// Boxes that are left out because a finer grid covers them. Their corners follow the grid lines in the same buffer.
+bool left_out(vec3 p) {
+	int at_ = grid.x + grid.y + grid.z;
+	for (int i = 0; i < 4; i++, at_ += 6) {
+		vec3 a = vec3(axis[at_], axis[at_ + 1], axis[at_ + 2]), b = vec3(axis[at_ + 3], axis[at_ + 4], axis[at_ + 5]);
+		if (all(greaterThan(p, a)) && all(lessThan(p, b))) return true;
+	}
+	return false;
+}
 #endif
 layout(set = 0, binding = 1, std430) restrict buffer Field { float field[]; };
 uint at(ivec3 c) { return uint(c.x) + uint(grid.x) * (uint(c.y) + uint(grid.y) * uint(c.z)); }
@@ -68,7 +77,7 @@ void main() {
 	ivec3 c = ivec3(gl_GlobalInvocationID);
 	if (any(greaterThanEqual(c, grid.xyz))) return;
 	uint slot = NONE;
-	if (all(lessThan(c, grid.xyz - 1))) {
+	if (all(lessThan(c, grid.xyz - 1)) && !left_out(corner(c))) {
 		float d[8];
 		int inside = 0;
 		for (int i = 0; i < 8; i++) {

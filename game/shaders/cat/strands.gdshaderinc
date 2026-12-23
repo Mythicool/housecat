@@ -33,8 +33,8 @@ void main() {
 		vec3 to_ = vec3(k) + 0.5 + (r - 0.5) * 0.9 - p;
 		float d = length(to_);
 #if MODE == 1
-		float tall = 0.42 + 0.58 * a.x, wide = 0.62 + 0.20 * a.y;
-		float v = tall * (1.0 - d * d / (wide * wide));
+		float tall = 0.62 + 0.38 * a.x, wide = 0.78 + 0.22 * a.y, f = d / wide;
+		float v = tall * (1.0 - f * f * f);
 		if (v > best) { best = v; id = a.z; }
 #else
 		if (d < best) { best = d; id = a.z; way = to_; }

@@ -4,6 +4,7 @@ render_mode cull_back, shadows_disabled;
 // COLOR: r length / 30 mm, g paler, b bare, a shade.  CUSTOM0: rest place, lie.  CUSTOM1: share of head, leg, tail, inside of the ear.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "life.gdshaderinc"
+#include "marks.gdshaderinc"
 #include "coat.gdshaderinc"
 uniform sampler3D strands : filter_linear_mipmap, repeat_enable;
 uniform sampler3D tufts : filter_linear_mipmap, repeat_enable;
@@ -47,6 +48,10 @@ void fragment() {
 	vec2 s = texture(strands, at / strand_tile).rg;
 	float tall = s.r * mix(0.80, 1.06, tuft.a) * 1.12;
 	if (h > tall || long_ < 0.0005) discard;
+	if (part.x > 0.5) {
+		vec2 bare = bare_at(root.xyz * 1000.0 - vec3(0.0, EYE_AT.yz));
+		if (max(bare.x, bare.y) > 0.5) discard;
+	}
 	float tip = h / tall;
 	vec3 mm = at * 1000.0;
 	ALBEDO = hair_color(mm, part, mask.g, tip, s.g) * mix(1.0, 0.45, wet);

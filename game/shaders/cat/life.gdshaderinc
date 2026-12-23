@@ -5,7 +5,7 @@ uniform vec2 lids = vec2(0.0);           // left, right: -0.3 wide open, 0 norma
 uniform float breath = 0.0;              // 0 empty .. 1 full
 uniform float puff = 0.0;                // 0 calm .. 1 every hair stands up
 uniform float wet = 0.0;
-const vec3 EYE_AT = vec3(18.0, 283.0, -252.0);
+const vec3 EYE_AT = vec3(18.0, 288.0, -234.0);        // the joint "eye_r" in cat_body_bones.gd
 
 // Moves the lids in the rest pose. rest: metres. Returns the new place, "turn" is the turn about the axis of the lids.
 vec3 close_lids(vec3 rest, out vec3 axis, out float turn) {

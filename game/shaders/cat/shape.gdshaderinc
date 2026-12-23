@@ -13,9 +13,9 @@ const float TRUNK_WIDE[TRUNK_N] = float[](182, 178, 176, 172, 170, 171, 176, 184
 // --- the head: slices along z, measured from the middle between the eyes.
 const int HEAD_N = 11;
 const vec4 HEAD[HEAD_N] = vec4[](
-	vec4(-32, -9, -15, 5), vec4(-28, -5.5, -22, 9), vec4(-22, -1.5, -27.5, 12), vec4(-15, 3.8, -29.5, 14.5), vec4(-8, 9.5, -30, 18.5),
-	vec4(1, 17.5, -30, 25), vec4(12, 23.5, -29.5, 29.5), vec4(24, 25.5, -28, 31), vec4(36, 23.5, -25, 29.5), vec4(48, 17.5, -20, 25), vec4(57, 9, -13, 17));
-const float HEAD_WIDE[HEAD_N] = float[](-12, -14, -16, -16, -13, -9, -7, -6, -5, -4, -3);
+	vec4(-24.0, -8, -17, 8), vec4(-21.5, -4.6, -22, 10.5), vec4(-18, -1.2, -26, 12.5), vec4(-13, 3.4, -29, 15), vec4(-7, 9.5, -30.5, 18.5),
+	vec4(1, 19, -31, 25), vec4(12, 26, -31, 31), vec4(24, 27.5, -29, 33), vec4(36, 25, -26, 31.5), vec4(48, 18, -21, 27), vec4(57, 9, -14, 19));
+const float HEAD_WIDE[HEAD_N] = float[](-12.5, -14.5, -16, -16, -13, -9, -7, -6, -5, -4, -3);
 
 const vec3 EYES = vec3(0.0, J_EYE.y, J_EYE.z);      // the middle between the eyes, origin of all head measures
 
@@ -57,26 +57,11 @@ float head_base(vec3 h) {
 	return length(vec2(max(d, 0.0), h.z - z)) + min(d, 0.0) - 3.0;
 }
 
-// --- the ear: a curved leaf. In its own space y runs along the ear, z points out of the opening, x to the outer edge.
-const vec3 EAR_FOOT = vec3(23.0, 15.0, 18.0);
-const float EAR_LONG = 48.0;
-mat3 ear_axes() {
-	vec3 y = normalize(vec3(0.37, 0.93, 0.02));
-	vec3 z = vec3(0.52, 0.0, -0.85);
-	z = normalize(z - y * dot(z, y));
-	return mat3(cross(z, y), y, z);
-}
-vec3 to_ear(vec3 h) { return (h - EAR_FOOT) * ear_axes(); }
-// Below zero inside the leaf. "bowl" is below zero in the hollow in front of it.
+// Below zero inside the leaf of the ear. "bowl" is below zero in the hollow in front of it.
 float ear(vec3 e, out float bowl) {
-	float t = clamp(e.y / EAR_LONG, 0.0, 1.0);
-	float w = 17.0 * pow(max(1.0 - pow(t, 1.6), 0.0), 0.8) + 0.4;
-	float x = e.x - 1.6 * sin(3.14 * t), u = clamp(x / w, -1.1, 1.1);
-	float deep = 13.0 * (1.0 - 0.85 * t * t), away = 2.0 * deep * u / w;
-	float c = inversesqrt(1.0 + away * away), z = (e.z + deep * (1.0 - u * u)) * c;
-	float rim = max((abs(x) - w) * 0.85, e.y - EAR_LONG);
-	bowl = max(max(1.0 - z, e.z - 2.0), max(rim + 1.0, -e.y - 7.0));
-	return smax(smax(abs(z) - 1.0, rim, 0.4), -e.y - 12.0, 1.0);
+	vec2 leaf = ear_leaf(e);
+	bowl = max(max(1.0 - leaf.x, e.z - 2.5), max(leaf.y + 1.0, -e.y - 7.0));
+	return smax(smax(abs(leaf.x) - 1.05, leaf.y, 0.45), -e.y - 12.0, 1.0);
 }
 
 // --- groups of the body. Each one is kept, because the bone weights need to know what is near.
@@ -84,22 +69,47 @@ float g_trunk, g_head, g_front, g_hind, g_tail;
 
 float eye_opening(vec3 h);
 
+// The head with the mouth shut, without ears and eyes.
+float head_full(vec3 q) {
+	float d = head_base(q);
+	d = smin(d, ell(q - vec3(24.0, -9.0, 8.0), vec3(10.0, 11.0, 15.0)), 3.0);           // cheekbone
+	d = smin(d, ell(q - vec3(23.0, 4.0, 11.0), vec3(9.0, 11.0, 12.0)), 2.5);            // temple
+	d = smin(d, ell(q - vec3(19.5, -17.0, 17.0), vec3(13.0, 12.0, 15.0)), 3.0);         // cheek
+	d = smin(d, ell(q - vec3(14.0, 12.0, 3.0), vec3(9.0, 6.0, 8.0)), 2.5);              // brow
+	d = smin(d, cone(q, vec3(0.0, 5.0, -7.0), vec3(0.0, -6.4, -21.5), 5.8, 4.6), 1.6);  // bridge of the nose
+	d = smin(d, ell(q - vec3(6.4, -14.4, -17.2), vec3(7.4, 6.2, 9.0)), 0.7);            // whisker pads
+	d = smin(d, ell(q - vec3(0.0, -23.6, -14.0), vec3(7.4, 5.2, 8.2)), 1.0);            // chin
+	return smin(d, ball(q - vec3(18.0, 0.0, 0.0), 12.3), 1.2);                           // lids over the eyeball
+}
+
+// Below zero where the jaw belongs: under the mouth line and in front of a slanted line from the corner of the mouth to the throat.
+float jaw_part(vec3 q) { return max(q.y - mouth_line(q), mouth_back(q)); }
+float mouth_room(vec3 q) { return ell(q - vec3(0.0, -17.5, -9.0), vec3(7.5, 5.5, 11.5)); }
+
+float upper_head(vec3 q) {
+	float d = smax(head_full(q), -jaw_part(q), 0.25);
+	return max(d, -mouth_room(q));
+}
+
+float lower_jaw(vec3 q) {
+	float back = mouth_back(q);
+	float d = head_full(q) + 0.5 + 1.2 * smoothstep(-2.0, 3.0, back);        // a little narrower than the upper lip
+	d = smax(d, q.y - mouth_line(q), 0.25);
+	d = smax(d, back - 11.0, 2.0);
+	return max(d, -mouth_room(q));
+}
+
 float head(vec3 h) {
 	vec3 q = vec3(abs(h.x), h.yz);
-	float d = head_base(q);
-	d = smin(d, ell(q - vec3(24.0, -9.0, 6.0), vec3(10.0, 11.0, 15.0)), 3.0);           // cheekbone
-	d = smin(d, ell(q - vec3(20.0, -16.0, 15.0), vec3(12.0, 11.0, 15.0)), 3.0);         // cheek
-	d = smin(d, ell(q - vec3(15.5, 13.0, -2.0), vec3(10.0, 6.0, 7.0)), 2.0);            // brow
-	d = smin(d, cone(q, vec3(0.0, 3.0, -12.0), vec3(0.0, -8.0, -28.0), 6.0, 4.6), 2.0); // bridge of the nose
-	d = smin(d, ell(q - vec3(7.8, -15.5, -21.0), vec3(8.4, 7.2, 9.0)), 1.2);            // whisker pads
-	d = smin(d, ell(q - vec3(0.0, -25.5, -19.0), vec3(8.5, 6.0, 8.0)), 1.2);            // chin
+#if PART == 1
+	return lower_jaw(q);
+#endif
+	float d = upper_head(q);
 	vec3 e = q - vec3(18.0, 0.0, 0.0);
-	d = smin(d, ball(e, 12.3), 1.2);                                                     // lids over the eyeball
 	float bowl, leaf = ear(to_ear(q), bowl);
 	d = smin(smax(d, -bowl, 1.0), leaf, 1.6);
 	d = max(d, -ball(e, 10.9));                                                          // room for the eyeball
-	d = smax(d, -eye_opening(e), 0.5);
-	return d;
+	return smax(d, -eye_opening(e), 0.5);
 }
 
 float eye_opening(vec3 e) {
@@ -151,8 +161,8 @@ float body(vec3 p) {
 	d = smin(d, ell(p - vec3(0, 197, 142), vec3(33, 36, 33)), 5.0);                     // rump
 	d = smin(d, ell(p - vec3(0, 134, 80), vec3(20, 13, 34)), 5.0);                      // loose belly skin
 	g_trunk = d;
-	float neck = cone(p, vec3(0, 200, -108), vec3(0, 262, -200), 37.0, 26.0);
-	neck = smin(neck, cone(p, vec3(0, 166, -126), vec3(0, 250, -212), 22.0, 17.0), 6.0);
+	float neck = cone(p, vec3(0, 202, -104), EYES + vec3(0, -14, 44), 38.0, 27.0);
+	neck = smin(neck, cone(p, vec3(0, 168, -126), EYES + vec3(0, -24, 26), 24.0, 17.0), 6.0);
 	g_trunk = smin(g_trunk, neck, 7.0);
 	g_head = head(p - EYES);
 	g_front = front_leg(q);
@@ -166,12 +176,18 @@ float body(vec3 p) {
 	return smin(d, g_head, 4.0);
 }
 
-float map(vec3 p) { return body(p * 1000.0) * 0.001; }
+float map(vec3 p) {
+#if PART == 1
+	return head(p * 1000.0 - EYES) * 0.001;
+#else
+	return body(p * 1000.0) * 0.001;
+#endif
+}
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // What every point of the skin knows: bone weights, lie and length of the fur, masks.
-// o.color: r fur length / 30 mm, g paler coat, b bare skin (lips, lids, inside of the ears, pads), a shade in folds
-// o.custom0: rest place in metres, w how flat the fur lies.  o.custom1: how much head, leg, tail, inside of an ear
+// o.color: r fur length / 30 mm, g paler coat, b bare skin (pads, mouth), a 0 inside the mouth
+// o.custom0: rest place in metres.  o.custom1: how much head, leg, tail
 
 float gate(float half_width, float x) { return smoothstep(-half_width, half_width, x); }
 
@@ -273,23 +289,25 @@ void paint(inout Point o) {
 	leg_len = mix(leg_len, 3.2, smoothstep(26.0, 14.0, p.y));
 	len = mix(len, leg_len, max(front, hind));
 	len = mix(len, 18.0, tail_);
-	float inside = ear_ * smoothstep(0.1, 0.5, dot(nq, ear_axes()[2])) + smoothstep(1.5, 0.2, bowl) * head_;
-	inside = clamp(inside, 0.0, 1.0);
-	len = mix(len, mix(4.0, 2.4, clamp(e.y / EAR_LONG, 0.0, 1.0)), ear_);
-	len *= 1.0 - inside;
+	len = mix(len, mix(4.0, 2.2, clamp(e.y / EAR_LONG, 0.0, 1.0)), ear_);
 
-	// bare skin
-	float open_ = eye_opening(h - vec3(18.0, 0.0, 0.0));
-	float lid = smoothstep(1.3, 0.5, max(open_, eye_edge - 15.0));
+	// bare skin. The exact borders are drawn by the shaders (bare_at), here only what they cannot see
+	float mouth = smoothstep(0.7, 0.2, mouth_room(h)) * head_;
 	float sole = smoothstep(2.5, 1.0, p.y) * max(front, hind);
-	float bare = max(max(lid, sole), inside);
-	len *= 1.0 - max(lid, sole);
+	len *= 1.0 - max(mouth, sole);
+#if PART == 1
+	len *= smoothstep(4.0, -2.0, mouth_back(h));
+#endif
 
 	// paler places
 	float pale = under * 0.9 + smoothstep(-0.1, -0.8, n.z) * smoothstep(-95.0, -125.0, p.z) * smoothstep(235.0, 200.0, p.y) * 0.7;
 	pale = mix(pale, smoothstep(-6.0, -20.0, h.y) * smoothstep(14.0, -14.0, h.z) + smoothstep(-22.0, -30.0, h.y), head_);
 	pale = mix(pale, clamp(-nq.x * 0.9, 0.0, 1.0), max(front, hind));
-	o.color = vec4(len / 30.0, clamp(pale, 0.0, 1.0), bare, 1.0);
+	o.color = vec4(len / 30.0, clamp(pale, 0.0, 1.0), max(mouth, sole), 1.0 - mouth);
 	o.custom0 = vec4(o.p, 0.0);
-	o.custom1 = vec4(head_, max(front, hind), tail_, inside);
+	o.custom1 = vec4(head_, max(front, hind), tail_, 0.0);
+#if PART == 1
+	for (int b = 0; b < BONES; b++) weight_of[b] = 0.0;
+	weight_of[B_JAW] = 1.0;
+#endif
 }
