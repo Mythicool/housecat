@@ -6,7 +6,7 @@ static func steps() -> Array:
 		{"at": 400, "name": "Putting mugs too close to the edge", "run": place},
 		{"at": 520, "name": "Sharpening claws", "run": _cat_tools},
 		{"at": 530, "name": "Practising accidents", "run": _practise},
-	]
+	] + preload("res://src/props/set/boot.gd").steps()          # tree, robot, curtains ...
 
 
 static func _cat_tools() -> void:
