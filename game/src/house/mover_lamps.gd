@@ -9,6 +9,7 @@ extends Node
 const KEEP := [1, 1, 2, 3]       ## by quality
 const WEAK := 0.02               ## a lamp with less than this share of the strongest one is not worth a twin
 const FAINT := 0.06              ## a shadow is only worth it when the lamp gives this share of the light at the place of the mover
+const SHARED := 1.5              ## a lamp that already draws its shadows for somebody else costs nothing more, so it is taken before one that is a little stronger
 const HOLD := 0.6                ## seconds that a lamp counts as clear after the last ray got through
 
 var on := true
@@ -76,7 +77,9 @@ func _choose(m: Dictionary, delta: float) -> void:
 		else: m.sight[id] = m.sight.get(id, 0.0) - delta
 		best = maxf(best, power)
 		var worth: bool = power > FAINT * m.bright * (0.7 if m.own.has(id) else 1.0) and m.sight[id] > 0.0 or not on
-		list.append([power * (1.35 if m.own.has(id) else 1.0) if worth else 0.0, id, power])       # the present choice wins a draw
+		var liked := 1.35 if m.own.has(id) else 1.0               # the present choice wins a draw
+		if movers.any(func(o: Dictionary) -> bool: return not is_same(o, m) and o.own.has(id)): liked *= SHARED
+		list.append([power * liked if worth else 0.0, id, power])
 	list.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
 	var keep: int = KEEP[clampi(int(Cfg.v("video/quality")), 0, 3)] if on else list.size()
 	m.own.clear()

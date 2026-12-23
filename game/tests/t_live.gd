@@ -27,7 +27,9 @@ func go() -> void:
 		await get_tree().process_frame
 		if not FileAccess.file_exists(cmd) or DirAccess.dir_exists_absolute(quiet):
 			var idle := (Time.get_ticks_msec() - last) / 1000.0
-			if idle > 2.0: Engine.max_fps = 5                    # nobody looks, so leave the computer to the others
+			if idle > 2.0:                                       # nobody looks, so leave the computer to the others
+				Engine.max_fps = 5
+				OS.delay_msec(150)                               # with --fixed-fps the limit above does nothing, and a resting bench took a whole core from every speed test
 			if idle > rest:
 				print("closed after %d s without a piece" % rest)
 				return

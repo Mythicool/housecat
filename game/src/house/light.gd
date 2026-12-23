@@ -78,7 +78,7 @@ func _ready() -> void:
 	moon.name = "Moon"
 	moon.shadow_enabled = true
 	moon.light_angular_distance = 0.8
-	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS          # its shadows are soft and dim
+	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL          # its shadows are soft and dim. Two parts would draw the house twice in every picture
 	moon.directional_shadow_max_distance = 22.0
 	moon.directional_shadow_pancake_size = 80.0
 	moon.shadow_bias = 0.02

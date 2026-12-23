@@ -30,6 +30,7 @@ func go() -> void:
 		BathParts.check_geometry(World.house.get_node("Bath"))
 		UtilityParts.audit()
 		expect(true, "nothing stands in a doorway")
+	if only.has("speed"): await secs(10.0)          # after the start threads still cut shards and make sounds, the first room would get their cost
 	for h in World.arg("hours", "13,19").split(","):
 		for r in rooms:
 			if only.has("look"): await room_sheet(self, r, float(h))

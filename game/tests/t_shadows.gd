@@ -8,6 +8,7 @@ const ROOM_VIEWS := preload("res://tests/t_rooms.gd")
 
 func go() -> void:
 	var only := World.arg("only", "draws").split(",")
+	if World.arg("moon") == "2": World.light.moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS          # as it was before 2026-12-23, for comparison
 	for h in World.arg("hours", "13,19").split(","):
 		World.clock.set_time(float(h))
 		await World.light.settle(40)
