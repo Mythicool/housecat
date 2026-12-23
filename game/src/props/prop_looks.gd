@@ -5,6 +5,8 @@ extends RefCounted
 class Look:
 	var mesh: ArrayMesh
 	var fill: ArrayMesh              ## what is inside: tea, soil with a plant. null when there is nothing
+	var shade: ArrayMesh             ## all parts in one, only for the shadow. null when the mesh has one part anyway
+	var fill_shade: ArrayMesh
 	var fit := Vector3.ONE           ## the mesh is drawn with this scale, so that it fills the size that the room asked for
 	var box := AABB()                ## after fitting
 	var shapes: Array = []           ## [Shape3D, Transform3D] ...
@@ -38,6 +40,8 @@ static func _make(kind: StringName, o: Dictionary) -> Look:
 	l.mesh = k.mesh()
 	l.fill = f.mesh()
 	if l.fill.get_surface_count() == 0: l.fill = null
+	l.shade = _shade(k)
+	l.fill_shade = _shade(f)
 	var b := l.mesh.get_aabb()
 	if o.get("size") is Vector3 and not o.get("upright", false):
 		var want: Vector3 = o.size
@@ -49,6 +53,28 @@ static func _make(kind: StringName, o: Dictionary) -> Look:
 	l.sight = clampf(long * 90.0, 3.5, 16.0)
 	l.shapes = _shapes(PropKinds.of(kind)[2], l, kind)
 	return l
+
+
+## A lamp draws every material of a thing again for its shadow. One plain mesh for all of them is enough. Glass throws none.
+static func _shade(k: Kit) -> ArrayMesh:
+	var v := PackedVector3Array()
+	var tri := PackedVector3Array()
+	var parts := 0
+	for mat: Material in k._bufs:
+		if mat.resource_name in [&"glass", &"frosted"]: continue
+		var b: Kit.Buf = k._bufs[mat]
+		var base := float(v.size())
+		v.append_array(b.v)
+		tri.append_array(Transform3D(Basis.IDENTITY, Vector3(base, base, base)) * b.tri)
+		parts += 1
+	if parts < 2: return null
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = v
+	a[Mesh.ARRAY_INDEX] = PackedInt32Array(Array(tri.to_byte_array().to_float32_array()))
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	return m
 
 
 static func _build(k: Kit, f: Kit, kind: StringName, o: Dictionary) -> bool:

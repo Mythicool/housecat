@@ -31,6 +31,7 @@ var _v := Vector3.ZERO           ## flat speed of a free fall
 var _vy := 0.0
 var _top := 0.0                  ## highest point since the paws left the floor
 var _floor_y := 0.0              ## where they left it
+var _still := 0.0                ## seconds of a fall in which nothing moved
 var _prey: Node
 var _hold := 0.0                 ## GLIDE: seconds of hanging before the pull
 var _pull := 0.3
@@ -260,6 +261,7 @@ func fall(flat: Vector3, up: float) -> void:
 	_v = Vector3(flat.x, 0.0, flat.z)
 	_vy = up
 	_t = 0.0
+	_still = 0.0
 	_top = cat.global_position.y
 	_floor_y = _top
 	cat.air_left = maxf(2.0 * up / CatArc.G, 0.15)       # a first guess, _fall knows it better in the next tick
@@ -283,8 +285,10 @@ func _fall(dt: float) -> void:
 	cat.global_basis = now.slerp(Basis(Vector3.UP, cat.yaw), 1.0 - exp(-13.0 * dt)).orthonormalized()
 	cat.velocity = _v + Vector3.UP * _vy
 	var into := _v
+	var before := cat.global_position
 	cat.move_and_slide()
 	var p := cat.global_position
+	_still = _still + dt if _t > 0.1 and p.distance_squared_to(before) < 0.000002 else 0.0
 	_top = maxf(_top, p.y)
 	_v = Vector3(cat.velocity.x, 0.0, cat.velocity.z)
 	if cat.is_on_wall() and kind == &"hop" and _vy > -2.0 and p.y > _floor_y + 0.05:
@@ -305,6 +309,11 @@ func _fall(dt: float) -> void:
 		var hit := -_vy
 		cat.ground_move.start_with(_v * (0.85 if cat.wish.length() > 0.2 else 0.35))
 		touch_down(hit, _top - p.y, under.collider if not under.is_empty() else null)
+	elif _still > 0.2:
+		# wedged, as behind a leaning cushion: what does not fall any more has landed. Over a gap it goes back to the last good place
+		_still = 0.0
+		if deep < 0.15: touch_down(0.5, 0.0, under.collider)
+		else: cat.teleport(cat._safe[-1].origin, cat.yaw)
 	elif _vy < 1.5 and _t > 0.04: _try_edge()
 	if _t > 4.0: cat.teleport(cat.global_position + Vector3.UP * 0.1, cat.yaw)
 

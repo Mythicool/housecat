@@ -5,6 +5,10 @@ extends Bench
 ## From the live bench: await load("res://tests/t_rooms.gd").room_sheet(t, "bedroom", 13.0)
 
 const VIEWS := {
+	"living": [[Vector3(-5.4, 0.35, 4.0), Vector3(-1.0, 0.6, 0.6), 64.0], [Vector3(-0.4, 0.35, -0.2), Vector3(-5.6, 0.6, 3.6), 64.0],
+		[Vector3(-3.3, 0.35, -0.4), Vector3(-2.2, 0.5, 4.4), 64.0], [Vector3(-2.6, 0.40, 3.6), Vector3(-6.0, 0.8, 1.0), 64.0]],
+	"kitchen": [[Vector3(-2.5, 0.35, -1.5), Vector3(-5.4, 0.7, -4.6), 64.0], [Vector3(-6.0, 0.35, -4.2), Vector3(-2.6, 0.7, -1.6), 64.0],
+		[Vector3(-4.6, 1.25, -2.6), Vector3(-4.0, 0.95, -4.8), 60.0], [Vector3(-3.0, 0.35, -3.8), Vector3(-5.8, 0.4, -1.4), 64.0]],
 	"bedroom": [[Vector3(2.75, 0.35, 0.75), Vector3(5.2, 0.5, 0.2), 64.0], [Vector3(6.2, 0.40, 4.4), Vector3(3.6, 0.6, 0.0), 64.0],
 		[Vector3(4.6, 0.35, 4.5), Vector3(4.6, 0.6, -0.8), 64.0], [Vector3(4.9, 0.95, 0.9), Vector3(3.0, 0.75, 3.6), 64.0]],
 	"office": [[Vector3(3.15, 0.35, -1.7), Vector3(5.2, 0.6, -4.6), 64.0], [Vector3(6.2, 0.40, -4.2), Vector3(3.6, 0.6, -1.6), 64.0],

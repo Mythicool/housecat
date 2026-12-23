@@ -130,15 +130,15 @@ func below(feet: Vector3, dir: Vector3) -> Spot:
 	return _best()
 
 
-## A place that somebody else chose, such as the top of a low box. Null when the cat cannot stand there or cannot get there.
-func on_top(feet: Vector3, p: Vector3, body: Object, dir: Vector3, need_way := true) -> Spot:
+## A place that somebody else chose, such as the top of a low box. Null when the cat cannot stand there or cannot get there. narrow: a basin or a basket, in which it curls up anyway.
+func on_top(feet: Vector3, p: Vector3, body: Object, dir: Vector3, need_way := true, narrow := false) -> Spot:
 	_feet = feet
 	var s := Spot.new()
 	s.hold(body, p)
 	s.rise = p.y - feet.y
 	s.yaw = atan2(-dir.x, -dir.z)
 	s.normal = -dir
-	return s if _fits(s) and (not need_way or _way(s)) else null
+	return s if (_room_at(p) if narrow else _fits(s)) and (not need_way or _way(s)) else null
 
 
 ## The place for a pounce onto a point. The thing that lies there does not matter, only the floor below it.

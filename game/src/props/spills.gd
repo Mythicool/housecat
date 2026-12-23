@@ -81,6 +81,7 @@ static func _puddle(kind: StringName, at: Vector3, surf: StringName) -> Puddle:
 	p.kind = kind
 	World.props.add_child(p)
 	p.begin(at, surf)
+	if Uses.DRINKS.has(kind): Uses.Lick.new(p, &"drink")
 	return p
 
 

@@ -6,6 +6,7 @@ const P := preload("res://src/house/furniture/bedroom_parts.gd")
 
 
 static func stations() -> void:
+	Plan.nest(Kit.put(4.95, 0.62, 0.75, 70), "Curl up on the bed")
 	Plan.station(&"bed", Kit.put(4.65, 0.59, 0.12), &"lie")
 	Plan.station(&"bed_edge", Kit.put(5.39, 0.56, 0.45, -90), &"sit")
 	Plan.station(&"wardrobe", Kit.put(3.67, 0, 2.55, 90))

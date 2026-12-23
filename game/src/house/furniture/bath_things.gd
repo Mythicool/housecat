@@ -6,6 +6,7 @@ const P := preload("res://src/house/furniture/bath_parts.gd")
 
 
 static func stations() -> void:
+	Plan.nest(P.BASIN * Kit.put(0, 0.70, 0.255, 90), "Curl up in the basin")
 	Plan.station(&"toilet", P.TOILET * Kit.put(0, 0.435, 0.36, 180), &"sit")
 	Plan.station(&"basin", P.BASIN * Kit.put(0, 0, 0.86), &"stand")
 	Plan.station(&"shower", Kit.put(P.TUB.x, 0.21, -4.18), &"stand")

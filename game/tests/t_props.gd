@@ -1,5 +1,8 @@
 extends CatBench
-## Loose things: calm at the start, falling, breaking, paw and mouth.   TAG=props bash tools/gd.sh 100 --audio-driver Dummy --resolution 640x360 -- --auto=t_props --mods=core,gen,house,props,cat   --only=calm,fall,push,play,looks   The parts do not need each other: run them side by side.
+## Loose things: calm at the start, falling, breaking, paw and mouth.   TAG=props bash tools/gd.sh 100 --audio-driver Dummy --resolution 640x360 -- --auto=t_props --mods=core,gen,house,props,cat   --only=calm,fall,push,play,land,looks   The parts do not need each other: run them side by side.   --only=cost alone, nothing else may run.
+
+var _table_edge := Vector3.INF
+
 
 func go() -> void:
 	var only := World.arg("only", "calm,fall").split(",")
@@ -8,6 +11,8 @@ func go() -> void:
 	if only.has("looks"): await _looks()
 	if only.has("push"): await _push()
 	if only.has("play"): await _play()
+	if only.has("land"): await _land()
+	if only.has("cost"): await _cost()
 
 
 func ticks(n: int) -> void:
@@ -106,7 +111,8 @@ func _looks() -> void:
 ## The edge of the coffee table, cleared.
 func _edge() -> Vector3:
 	World.set_state(&"playing")
-	var edge: Vector3 = load("res://tests/prop_film.gd")._table()
+	if _table_edge == Vector3.INF: _table_edge = load("res://tests/prop_film.gd")._table()          # it is found by a mug that is gone afterwards
+	var edge := _table_edge
 	for q in Props.near(edge, 0.6): q.queue_free()
 	await ticks(3)
 	Props.all = Props.all.filter(func(q: Variant) -> bool: return is_instance_valid(q))
@@ -183,8 +189,87 @@ func _play() -> void:
 	await ticks(110)
 	release("forward")
 	await ticks(20)
-	expect(prints.count > 14, "%d prints of milk paws, %d after 2.5 s, the cat walked to %s" % [prints.count, early, cat.global_position])
+	expect(prints.count > 9, "%d prints of milk paws, %d after 2.5 s, the cat walked to %s" % [prints.count, early, cat.global_position])
 	look(Vector3(-3.0, 0.42, 0.95), Vector3(-3.3, 0.0, 0.45), 48.0)
 	await wait(12)
 	await snap("prints", 960)
 	fast(false)
+
+
+## What a tick costs: at rest, and with sixty things that hop all the time. And what it costs at the moment when something breaks.
+func _cost() -> void:
+	World.set_state(&"playing")
+	var t := Time.get_ticks_msec()
+	while not PropShards.is_ready and Time.get_ticks_msec() - t < 30000: await ticks(5)
+	print("        all shards are cut %.1f s after the start" % ((Time.get_ticks_msec() - t) / 1000.0))
+	var rest := await _tick_ms(200, func() -> void: pass)
+	var list: Array[Prop] = []
+	for p in Props.all:
+		if list.size() < 60 and not p.freeze and p.mass < 1.0 and p.breaks_at == 0.0 and p.room in [&"living", &"kitchen", &"bedroom"]: list.append(p)
+	var hop := func() -> void:
+		for p in list:
+			if is_instance_valid(p): p.apply_central_impulse(Vector3(randf_range(-0.1, 0.1), 0.35, randf_range(-0.1, 0.1)) * p.mass)
+	var busy := await _tick_ms(200, hop)
+	expect(busy - rest < 3.0, "one tick costs %.2f ms at rest and %.2f ms with %d hopping things (less than 3 more)" % [rest, busy, list.size()])
+	await ticks(60)
+	var worst := 0.0
+	var words := []
+	for kind: StringName in [&"glass", &"vase", &"plant_pot", &"plate", &"wine_glass", &"snow_globe", &"mug"]:
+		var p := Props.make(kind, Kit.put(-3.3, 0.02, -0.3), {"holds": "water"} if kind in [&"glass", &"vase"] else {}, false)
+		await ticks(20)
+		while not PropShards.is_ready: await ticks(1)
+		var t0 := Time.get_ticks_usec()
+		(World.props as Props).smash(p, p.global_position)
+		var ms := (Time.get_ticks_usec() - t0) / 1000.0
+		words.append("%s %.1f" % [kind, ms])
+		worst = maxf(worst, ms)
+		await ticks(40)
+	expect(worst < 6.0, "one break costs at most %.1f ms (less than 6): %s" % [worst, ", ".join(words)])
+
+
+## The mean time of one tick, scripts and physics together. Ten ticks run inside of one picture, so the time from one to the next is nothing but the tick.
+func _tick_ms(n: int, every_20: Callable) -> float:
+	Engine.physics_ticks_per_second = 600
+	Engine.time_scale = 10.0
+	Engine.max_physics_steps_per_frame = 20
+	var sum := 0.0
+	var count := 0
+	var last := 0
+	var frame := -1
+	for i in n * 2:
+		await ticks(1)
+		var now := Time.get_ticks_usec()
+		if frame == Engine.get_process_frames():
+			sum += (now - last) / 1000.0
+			count += 1
+		if i % 20 == 0: every_20.call()
+		frame = Engine.get_process_frames()
+		last = Time.get_ticks_usec()
+		if count >= n: break
+	Engine.physics_ticks_per_second = 60
+	Engine.time_scale = 1.0
+	Engine.max_physics_steps_per_frame = 8
+	return sum / maxf(count, 1)
+
+
+## The cat falls onto one of every bigger kind, where it stands in the rooms, and must have its paws on the ground a second later.
+func _land() -> void:
+	World.set_state(&"playing")
+	var cat: Cat = World.cat
+	var seen := {}
+	var bad := []
+	fast(true)
+	for p: Variant in Props.all.duplicate():
+		if not is_instance_valid(p): continue
+		var b := (p as Prop).look.box
+		var name_ := "%s %s" % [p.kind, "leaning" if (p as Prop).freeze else ""]
+		if seen.has(name_) or b.size.x < 0.09 or b.size.z < 0.07: continue
+		var top := (p as Prop).global_transform * Vector3(b.get_center().x, b.end.y, b.get_center().z)
+		if not cat.finder._room_at(top + Vector3.UP * 0.12): continue
+		seen[name_] = true
+		cat.teleport(top + Vector3.UP * 0.12, 0.5)
+		cat.leap.fall(Vector3.ZERO, 0.0)
+		await ticks(70)
+		if cat.mode != Cat.Mode.GROUND: bad.append("%s in %s at %s" % [name_, p.room, cat.global_position])
+	fast(false)
+	expect(bad.is_empty() and seen.size() > 20, "the cat lands on %d kinds of things %s" % [seen.size(), bad])

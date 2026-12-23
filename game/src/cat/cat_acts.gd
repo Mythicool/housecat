@@ -233,8 +233,8 @@ func _verb_tick(dt: float) -> void:
 		WALK:
 			var d := s.origin - cat.global_position
 			var flat := Vector2(d.x, d.z).length()
-			if absf(d.y) > 0.09 and flat < 1.6:
-				var place := cat.finder.on_top(cat.global_position, s.origin, null, d.normalized())
+			if (absf(d.y) > 0.09 or is_walled(s.origin)) and flat < 1.6:
+				var place := cat.finder.on_top(cat.global_position, s.origin, null, d.normalized(), true, verb == &"nap")
 				if place: cat.leap.go(place)
 				else: stop()
 			elif flat < 0.03 or (flat < 0.3 and cat.ground_move.blocked > 0.1): _settle()
@@ -252,6 +252,12 @@ func _verb_tick(dt: float) -> void:
 			if is_instance_valid(what) and what.has_method(&"tick"):
 				if not what.call(&"tick", cat, dt): stop()
 			elif _time > 3.5: stop()
+
+
+## Is there a wall on the way, as around a box? Then the cat jumps, although the floor behind it is not higher.
+func is_walled(p: Vector3) -> bool:
+	var up := Vector3.UP * 0.10
+	return not cat.ray(cat.global_position + up, p + up).is_empty()
 
 
 func _settle() -> void:

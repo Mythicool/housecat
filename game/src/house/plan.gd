@@ -113,6 +113,14 @@ static func loose_thing(kind: StringName, at: Transform3D, options := {}) -> voi
 	loose.append({"kind": kind, "at": at, "options": options})
 
 
+## Good places for a cat to sleep. -Z is where the nose points, the height is measured again at the start. words: what the screen says, "Curl up in the box". wide: from how far the cat finds it, more for a box with flaps.
+static var nests: Array[Dictionary] = []
+
+
+static func nest(at: Transform3D, words := "Curl up", wide := 0.20) -> void:
+	nests.append({"at": at, "words": words, "wide": wide})
+
+
 static func room_at(p: Vector3) -> StringName:
 	for r: StringName in ROOMS:
 		if (ROOMS[r] as Rect2).has_point(Vector2(p.x, p.z)): return r

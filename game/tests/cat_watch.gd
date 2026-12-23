@@ -155,4 +155,5 @@ func report(t: Bench) -> void:
 		for s in _where: print("          ", s)
 	print("        cat   mean %.3f ms, 95 of 100 below %.3f, longest %.2f" % [a, share(_tick_cost, 0.95) / 1000.0, share(_tick_cost, 1.0) / 1000.0])
 	print("        eye   mean %.3f ms, 95 of 100 below %.3f, longest %.2f" % [b, share(_view_cost, 0.95) / 1000.0, share(_view_cost, 1.0) / 1000.0])
-	t.expect(a + b < 1.0, "cat and eye together cost %.2f ms per picture (less than 1)" % (a + b))
+	if not World.args.has("side"): t.expect(a + b < 1.0,          # side by side with other programs the time says nothing
+		 "cat and eye together cost %.2f ms per picture (less than 1)" % (a + b))

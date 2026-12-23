@@ -10,7 +10,7 @@ Each folder in `game/src/` is a module with one owner at a time. A module adds i
 | core | 0 | bus, shared references, clock, settings, controls | autoloads `Bus` `World` `Cfg`, `Clock`, `Controls` |
 | gen | 100 | tools that make meshes, textures and shapes | `Kit`, `Mats`, `TexBaker`, `SdfMesher` |
 | house | 200 | plan, walls, doors, windows, light, sky, garden, furniture per room (300) | `Plan`, `World.house`, `World.light` |
-| props | 400 | loose things, breaking, spills, paw contact | `Props`, `Prop`, `Spills`, `Interact` |
+| props | 400 | loose things, breaking, spills, prints, things to use | `Props`, `Prop`, `Spills`, `Grains`, `PropShards`, `Interact`, `Uses` |
 | cat | 500 | controller, camera, body, motion, mouth, paw | `World.cat` |
 | human | 600 | body, walking, mind, speech | `World.human` |
 | sim | 700 | needs, mischief, wishes, events of the day, save | `World.sim` |
@@ -80,9 +80,12 @@ Axes: at rest every bone has the axes of the cat, x right, y up, z to the tail, 
 
 **Sound** (`src/audio`): `Sfx.play(name, pos, db)`, `Sfx.loop(name, node) -> handle` with `Sfx.tune` and `Sfx.stop`, `Sfx.impact(a, b, speed, pos, size)`, `Sfx.ui(name)`. All names are in `names.gd`. `Voice.say(words, mood)` returns the seconds it lasts, `Voice.mouth()` is 0..1 for the face of the human. `Music.tension`, `Music.wild` and `CatSounds.content` follow the game by themselves while they are below 0. Tests are silent, `--sound` turns the sound on.
 
-**Interact** (`src/props/interact.gd`): an Area3D (layer `L_INTERACT`) on a thing that the cat can use. `verb`, `prompt` (short words), `priority`, `spot: Transform3D` (where the cat stands or lies), `can(cat) -> bool`, `begin(cat)`, `tick(cat, delta) -> bool` (false = finished), `end(cat)`.
+**Interact** (`src/props/interact.gd`): an Area3D (layer `L_INTERACT`) on a thing that the cat can use with the key `use`. `verb`, `prompt` (short words), `rank`, `spot: Transform3D` (where the cat stands or lies), `mouth`, `can(cat) -> bool`, `begin(cat)`, `tick(cat, dt) -> bool` (false = finished), `end(cat)`. Ready ones in `uses.gd`: `Bowl` (`left`, `fill()`), `Sip` (a glass or mug), `Lick` (spilled milk), `Scratch`, `Open` (doors and drawers), `Litter`, `Nest`, `Knead`. They tell the needs with `Interact.give(need, amount)`, which calls `World.sim.take(need, amount)`: food water claws litter comfort.
+**CatUse, CatPaw, CatMouth** (nodes `Use`, `Paw`, `Mouth` of the cat), for the prompts on the screen: `Use.best`, `Use.words()`, signal `changed`. `Paw.target`, signals `swatted(what, at)` and `pushing(what, seconds)`. `Mouth.near`, signals `took` and `dropped`, `take(prop)`, `drop()`.
+Rooms name places to sleep with `Plan.nest(at, "Curl up in the box")`. A body (or the piece around it) with the metadata `scratch` can be scratched, one in the group `climbable` is allowed to be.
 
-**Prop** (`src/props/prop.gd`): RigidBody3D for loose things. `kind title surf worth fragile holds carry home`. `Props.make("mug", at, {color = ...}) -> Prop`. `last_touch` tells who moved it last (cat, human, thing) and when, so mischief is only counted when the cat caused it.
+**Prop** (`src/props/prop.gd`): RigidBody3D for loose things. `kind title surf worth holds home room breaks_at can_carry is_toy is_broken carried`. `Props.make(&"mug", at, {"color": c, "holds": "tea"}, asleep := true) -> Prop`, kinds and weights are in `prop_kinds.gd`. Move it with `shove(at, impulse, by)`, or call `touch(by)` first: `by_cat()` says if the cat caused what happens now, also over a chain of things. `Props.all`, `Props.near(at, reach)`, `World.props.smash(prop, at)`, `World.props.pour(prop)`. A hand that carries a thing sets `carried` and `freeze`, see `CatMouth._grab`.
+**Mess** (group `mess`): `Spills.pour(kind, from, liters, velocity, by_cat)` makes a `Puddle` or a heap of `Grains`, both have `clean(share) -> bool` (true = gone). Shards are bodies in the group `shard`, `PropShards.near(at, reach)` finds them for a broom.
 
 **Human** (`src/human/human.gd`, `World.human`): `patience love activity sees(node) hear(...) go_to(station) say(line)`. Furniture registers standing and sitting places with `Plan.station(...)`.
 

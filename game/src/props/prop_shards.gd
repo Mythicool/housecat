@@ -15,20 +15,28 @@ class Piece:
 
 static var _made := {}
 static var _job := -1            ## the piece of work that is running in the background
+static var _todo: Array = []
+static var _running := false
 static var _stop := false
+static var is_ready := false     ## all kinds are cut, a break costs little from now on
 static var _bodies: Array[RigidBody3D] = []
 static var _still: Array[Node3D] = []
+static var _skin: PhysicsMaterial
 
 
-## Cuts the pieces of all things that can break, one after the other in the background.
+## Cuts the pieces of these things, one after the other in the background. Things that were cut before cost nothing.
 static func prepare(list: Array[Prop]) -> void:
-	var todo := {}
 	for p in list:
-		if p.breaks_at > 0.0: todo[_key(p)] = p
+		if p.breaks_at > 0.0 and not _made.has(_key(p)): _todo.append(p)
+	if _running: return
+	_running = true
+	is_ready = false
 	_stop = false
-	for key: String in todo:
-		if not is_instance_valid(todo[key]) or _made.has(key): continue
-		var p: Prop = todo[key]
+	while not _todo.is_empty():
+		var next: Variant = _todo.pop_front()
+		if not is_instance_valid(next) or _made.has(_key(next)): continue
+		var p: Prop = next
+		var key := _key(p)
 		_mats(p)
 		var kind := p.kind
 		var wall := PropWalls.of(kind, p.options)
@@ -38,14 +46,20 @@ static func prepare(list: Array[Prop]) -> void:
 			_store.call_deferred(key, made), false, "shards")
 		while not WorkerThreadPool.is_task_completed(_job):
 			await World.get_tree().process_frame
-			if _stop: return
+			if _stop:
+				_running = false
+				return
 		WorkerThreadPool.wait_for_task_completion(_job)
 		_job = -1
+		await World.get_tree().process_frame               # the pieces are stored at the end of the picture
+	_running = false
+	is_ready = true
 
 
 ## The house goes away. Without this the program can end while a thread still cuts, and that is a crash.
 static func stop() -> void:
 	_stop = true
+	_todo.clear()
 	if _job >= 0: WorkerThreadPool.wait_for_task_completion(_job)
 	_job = -1
 
@@ -97,6 +111,10 @@ static func burst(p: Prop, at: Vector3, speed: float) -> void:
 	if p.kind == &"picture_frame": turn = Basis.IDENTITY
 	var middle := p.center()
 	var strong := clampf(speed / 3.5, 0.5, 1.8)
+	if _skin == null:
+		_skin = PhysicsMaterial.new()
+		_skin.friction = 0.5
+		_skin.bounce = 0.18
 	for piece: Piece in _made[key]:
 		var b := RigidBody3D.new()
 		var c := CollisionShape3D.new()
@@ -113,21 +131,19 @@ static func burst(p: Prop, at: Vector3, speed: float) -> void:
 		b.continuous_cd = true
 		b.set_meta(&"surf", p.surf)
 		b.set_meta(&"kind", p.kind)
-		var skin := PhysicsMaterial.new()
-		skin.friction = 0.5
-		skin.bounce = 0.18
-		b.physics_material_override = skin
+		b.physics_material_override = _skin
 		var x := f * Transform3D(turn, Vector3.ZERO) * Transform3D(Basis.IDENTITY, piece.center)
-		World.props.add_child(b)
-		b.global_transform = x.orthonormalized()
+		b.transform = x.orthonormalized()
 		var out := (x.origin - middle)
 		out.y = absf(out.y) * 0.4
 		var near := clampf(1.0 - x.origin.distance_to(at) / 0.14, 0.0, 1.0)
 		b.linear_velocity = p.linear_velocity * 0.45 + out.normalized() * randf_range(0.25, 0.9) * strong * (0.6 + near) + Vector3.UP * randf_range(0.2, 1.0) * strong * (0.35 + near)
 		b.angular_velocity = Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * 9.0 * strong
 		b.add_to_group(&"shard")
+		World.props.add_child(b)                                # last, so that the body enters the world once and finished
 		_bodies.append(b)
-	Grains.burst(&"glass_dust" if p.surf == &"glass" or p.kind == &"picture_frame" else &"clay_dust", at + Vector3.UP * 0.004, 34, 1.5 * strong)
+	var dust := &"glass_dust" if p.surf == &"glass" or p.kind == &"picture_frame" else &"clay_dust"
+	Props.later(func() -> void: Grains.burst(dust, at + Vector3.UP * 0.004, 30, 1.5 * strong))
 	_limit()
 
 

@@ -17,14 +17,14 @@ static func litter(root: Node3D) -> void:
 		var x := (u - 0.5) * 0.284
 		var z := (v - 0.5) * 0.382
 		return Vector3(x, _height(x, z), z)
-	k.sheet(32, 42, sand, Kit.HERE, P.mat(k, &"cork", Color(0.98, 0.91, 0.75)), Vector2(0.284, 0.382), 0.002)
+	k.sheet(32, 42, sand, Kit.HERE, P.mat(k, &"plaster", Color(0.66, 0.63, 0.57)), Vector2(0.284, 0.382), 0.002)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3506
 	for i in 550:
 		var x := rng.randf_range(-0.139, 0.139)
 		var z := rng.randf_range(-0.187, 0.187)
 		var r := rng.randf_range(0.0011, 0.0022)
-		k.sphere(Vector3(r, r * 0.65, r * 0.81), Kit.put(x, _height(x, z) + r * 0.3, z, rng.randf() * 360), P.mat(k, &"cork", Color(0.82, 0.81, 0.74).lerp(Color(1.23, 1.16, 0.94), rng.randf())), 6)
+		k.sphere(Vector3(r, r * 0.65, r * 0.81), Kit.put(x, _height(x, z) + r * 0.3, z, rng.randf() * 360), P.mat(k, &"plaster", Color(0.56, 0.54, 0.50).lerp(Color(0.86, 0.83, 0.76), rng.randf())), 6)
 	k.build(root, "TrayAndGrains")
 	# 48 contacts follow the height field, so paws do not hover above the central hollow.
 	for iz in 8:
@@ -32,7 +32,7 @@ static func litter(root: Node3D) -> void:
 			var x := (ix + 0.5) * 0.284 / 6.0 - 0.142
 			var z := (iz + 0.5) * 0.382 / 8.0 - 0.191
 			var h := _height(x, z)
-			Kit.solid(root, Vector3(0.284 / 6, h, 0.382 / 8), f * Kit.put(x, h * 0.5, z), &"stone", Mats.color(&"cork", Color(0.98, 0.91, 0.75)))
+			Kit.solid(root, Vector3(0.284 / 6, h, 0.382 / 8), f * Kit.put(x, h * 0.5, z), &"stone", Mats.color(&"plaster", Color(0.66, 0.63, 0.57)))
 	for s: float in [-1.0, 1.0]:
 		Kit.solid(root, Vector3(0.012, 0.092, 0.43), f * Kit.put(s * 0.166, 0.052, 0), &"plastic", Mats.color(&"plastic", P.BLUE))
 		Kit.solid(root, Vector3(0.32, 0.092, 0.012), f * Kit.put(0, 0.052, s * 0.216), &"plastic", Mats.color(&"plastic", P.BLUE))

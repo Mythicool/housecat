@@ -98,8 +98,9 @@ func _feel(pose: StringName, dt: float) -> void:
 		if pose in [&"loaf", &"lie", &"sleep", &"sit"] and float(cat.pose_time) > 5.0:
 			want = 0.0 if pose == &"sit" else 0.35
 			if cat.has_method(&"is_warm") and cat.is_warm(): want += 0.3
+		if pose == &"knead": want = 0.7
 		if _petted > 0.0: want = 1.0
-		if cat.is_busy() and pose != &"sleep" and _petted <= 0.0: want = 0.0
+		if cat.is_busy() and not pose in [&"sleep", &"loaf", &"knead"] and _petted <= 0.0: want = 0.0
 	_mood = move_toward(_mood, want, dt * (0.14 if want > _mood else 0.45))
 	purring = _mood
 	if _mood > 0.03 and _purr == 0: _purr = Sfx.loop(&"purr", cat)

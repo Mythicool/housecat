@@ -21,6 +21,7 @@ Read `docs/DESIGN.md` (what the game is) and `docs/ARCHITECTURE.md` (how the par
 ```
 bash tools/check.sh                                            # all scripts, 10 s
 TAG=x bash tools/gd.sh 60 --resolution 1280x720 -- --auto=t_boot      # one test with a time limit
+bash tools/side.sh <<< "x1 60 --auto=t_props --mods=core,gen,house,props,cat --only=calm"      # many parts side by side, one per line, never for speed
 BENCH=x bash tools/live.sh start --resolution 1280x720 -- --mods=core,gen,house   # open bench, run it in the background
 BENCH=x bash tools/live.sh <<'X'                               # look again in seconds
 t.fresh(["shaders/fur.gdshader"])

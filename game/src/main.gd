@@ -47,6 +47,7 @@ func _boot() -> void:
 	loading.tell(1.0, "Ready")
 	await get_tree().process_frame
 	loading.finish()
+	if World.is_test and World.arg("auto") != "t_boot": return          # half a house has other times, and tests that run side by side would write over each other
 	var f := FileAccess.open(TIMES, FileAccess.WRITE)
 	if f: f.store_string(JSON.stringify(timings))
 

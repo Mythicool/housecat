@@ -59,6 +59,18 @@ func covers(p: Vector3) -> bool:
 	return s > 0.38 + _dry * 0.75
 
 
+## The wet place that is nearest to a point.
+func nearest(p: Vector3) -> Vector3:
+	var best := global_position
+	var least := INF
+	for b in _blobs:
+		var d := Vector2(p.x - b.x, p.z - b.y).length() - b.z * 0.5
+		if d < least and _time > b.w + 0.3:
+			least = d
+			best = Vector3(b.x, global_position.y, b.y)
+	return best
+
+
 func clean(share := 0.34) -> bool:
 	_dry += share
 	return _dry >= 1.0

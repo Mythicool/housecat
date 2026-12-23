@@ -1,5 +1,19 @@
 # Diary (newest first)
 
+## 2026-12-23, T07 loose things, breaking, spills, paw, mouth, things to use
+- Built: 359 loose things of 88 kinds as real bodies (`Prop`), shards cut from the real wall of the thing, puddles, heaps, paw prints, claw marks. The paw swats and pushes slowly, the mouth carries. Key `use`: eat, drink, lick up milk, scratch, open 18 doors and drawers, litter box, knead, seven places to curl up (also the box and the washbasin).
+- Decision: the paw is a real moving ball. Its height follows the view: looking down pushes the foot of a glass, looking up tips it over.
+- Decision: a break is spread over three ticks: shards, dust, liquid. All heaps of a kind share one set of grains, and a boot step makes one of each mess behind the loading screen.
+- Proof: `t_props` calm, fall, push, play and cost ok (20 of 20 things pushed over the edge with the real key, nothing moves at the start). `t_use` ok. `t_gym` ok, `t_house` 45 ok. `t_cat_house` ok with two seeds, cat and eye cost 0.80 ms. `t_boot` ok, start 11.7 s.
+- Cost: one tick 1.7 ms at rest, 2.8 ms with 60 hopping things, one break at most 4.6 ms. Plants had 21 materials each, now 2, and every thing throws its shadow with one mesh.
+- Weak: with all things and the cat the rooms run at 56 to 101 pictures per second (2560 x 1440, two cores busy with other programs). The kitchen needs 3120 draws, the limit is 2500. When the cat moves near a lamp, 870 of them are furniture shadows that are drawn again. See T15.
+- Lesson: a body that jumps to a new place counts as very fast for the physics. The ball of the paw jumped to its start and struck mugs at 6 m/s. It now waits three ticks before it may touch anything.
+- Lesson: a program that ends while a worker thread still runs crashes. Whoever starts one stops it in `_exit_tree` (`t_exit` tests it).
+- New tool: `tools/side.sh` runs parts of tests side by side. Tests that do not need the eye use `fast(true)`.
+- Changed outside my files: nests in five rooms, gray litter, the cat jumps over walls to a nest (`cat_acts.gd`, `cat_finder.gd`), it purrs when it kneads, tests no longer write the start times.
+- Found and fixed: a cat that is wedged behind a cushion "fell" forever. Now it lands (`cat_leap.gd`).
+- Not done: running tap (now in T12), things that chip before they break. No review by Gemini, its allowance is used up.
+
 ## 2026-12-23, T11 bedroom, office, bath, hall, utility room, and half of the work for the processor
 - Codex drafted the five rooms from `docs/briefs/codex`, the main session looked at them at four hours, repaired them and switched them on. The drafts were good: bed with a duvet, wardrobe with clothes, desk with a work place, claw foot tub, coats and shoes, washer and dryer.
 - Repaired: whole wardrobes and desks were climbable like curtains (only the scarf in the hall is now). Lamps on desk, bath mirror and in the hall burnt all night, they follow hours in `light.gd` now. The utility room has no window, so its lamp burns by day.

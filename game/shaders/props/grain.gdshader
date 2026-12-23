@@ -8,15 +8,22 @@ uniform float life = 60.0;          // seconds until they shrink away, 0 = they 
 uniform float rough = 0.8;
 uniform float spec = 0.4;
 uniform float gone = 0.0;           // 1 = swept or wiped away
+uniform float fall = 0.0;           // a prepared heap (flight below 0): how far it falls, metres
+uniform float yaw = 0.0;            // and how the whole heap is turned
 global uniform float game_time;
 varying vec3 tone;
 
 void vertex() {
 	float wait = COLOR.a * 10.0;
 	float t = max(game_time - born - wait, 0.0);
+	vec3 way = INSTANCE_CUSTOM.xyz;
 	float T = max(INSTANCE_CUSTOM.w, 0.001);
+	if (INSTANCE_CUSTOM.w < 0.0) {
+		way = vec3(cos(yaw) * way.x + sin(yaw) * way.z, max(way.y + fall, 0.0), cos(yaw) * way.z - sin(yaw) * way.x);
+		T = sqrt(way.y / 4.9) + 0.05;
+	}
 	float s = min(t / T, 1.0);
-	vec3 away = INSTANCE_CUSTOM.xyz * (1.0 - s) + vec3(0.0, 4.9 * T * T * (s - s * s), 0.0);
+	vec3 away = way * (1.0 - s) + vec3(0.0, 4.9 * T * T * (s - s * s), 0.0);
 	float spin = (1.0 - s) * 11.0 * T * (1.0 + fract(float(INSTANCE_ID) * 0.618) * 2.0);
 	mat3 r = mat3(vec3(cos(spin), 0.0, -sin(spin)), vec3(0.0, 1.0, 0.0), vec3(sin(spin), 0.0, cos(spin))) * mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, cos(spin), sin(spin)), vec3(0.0, -sin(spin), cos(spin)));
 	float size = game_time < born + wait ? 0.0 : 1.0;

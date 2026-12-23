@@ -10,6 +10,7 @@ static var all: Array[Prop] = []
 static var hits: Array = []                ## [prop, other body, speed, place, normal, height that it fell]
 static var tipped: Array[Prop] = []
 static var fell_count := 0
+static var _later: Array[Callable] = []    ## one of these is done in every tick, so that one tick does not carry a whole accident
 
 
 static func now() -> float:
@@ -31,6 +32,8 @@ static func make(kind: StringName, at: Transform3D, o := {}, quiet := true) -> P
 	if World.house and World.house.view: World.house.view.attach(p.room, p)
 	p.sleeping_state_changed.connect(func() -> void: _rested(p))
 	all.append(p)
+	if Uses.DRINKS.has(StringName(p.holds)): Uses.Sip.new(p)
+	if World.is_booted and p.breaks_at > 0.0: PropShards.prepare([p])
 	return p
 
 
@@ -58,6 +61,7 @@ static func near(at: Vector3, reach: float) -> Array[Prop]:
 
 func _init() -> void:
 	name = "Props"
+	_later.clear()
 	all.clear()
 	hits.clear()
 	tipped.clear()
@@ -65,6 +69,12 @@ func _init() -> void:
 
 func _exit_tree() -> void:
 	PropShards.stop()
+	Grains.forget()
+
+
+## Dust, puddles and heaps may come a tick later than the bang.
+static func later(work: Callable) -> void:
+	_later.append(work)
 
 
 ## The house is ready: where a thing lies now is where it belongs.
@@ -93,6 +103,9 @@ func _physics_process(_delta: float) -> void:
 		hits.clear()
 		tipped.clear()
 		return
+	if not _later.is_empty():
+		var work: Callable = _later.pop_front()
+		if work.is_valid(): work.call()
 	if not hits.is_empty():
 		var list := hits
 		hits = []
@@ -127,8 +140,8 @@ func smash(p: Prop, at: Vector3, _normal := Vector3.UP, speed := 4.0) -> void:
 	var by_cat := p.by_cat()
 	Sfx.play({&"glass": &"break_drink", &"wine_glass": &"break_drink", &"plant_pot": &"break_pot", &"egg": &"break_egg", &"snow_globe": &"break_ball"}.get(p.kind, &"break_glass" if p.surf == &"glass" or p.kind == &"picture_frame" else &"break_ceramic"), at)
 	World.noise(at, 0.25 if p.kind == &"egg" else 0.75, &"break", p)
-	if p.holds != "": pour(p)
 	PropShards.burst(p, at, speed)
+	if p.holds != "": later(pour.bind(p))
 	p.visible = false
 	p.collision_layer = 0
 	p.collision_mask = 0

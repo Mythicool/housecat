@@ -15,6 +15,9 @@ const RECORDS := 0.70
 
 ## The numbers of the places come from the table AT of the room.
 static func stations(place: Callable) -> void:
+	Plan.nest((place.call(&"cat_bed") as Transform3D) * Kit.put(0, 0.05, 0), "Curl up in your bed")
+	Plan.nest((place.call(&"window_seat") as Transform3D) * Kit.put(0.45, SEAT, -0.22, 90), "Curl up by the window")
+	Plan.nest((place.call(&"armchair") as Transform3D) * Kit.put(0.0, 0.47, -0.06, 60), "Curl up in the armchair")
 	var sofa: Transform3D = place.call(&"sofa")
 	for s: Array in [[&"sofa", 0.0], [&"sofa_left", -0.61], [&"sofa_right", 0.61]]: Plan.station(s[0], sofa * Kit.put(s[1], 0.45, -0.10), &"sit")
 	Plan.station(&"sofa_nap", sofa * Kit.put(0, 0.47, 0.02, -90), &"lie")

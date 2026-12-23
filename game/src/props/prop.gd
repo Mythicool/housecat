@@ -67,18 +67,29 @@ func setup(of_kind: StringName, o: Dictionary) -> void:
 		c.shape = s[0]
 		c.transform = s[1]
 		add_child(c)
-	_mesh(look.mesh)
-	if look.fill: _fill = _mesh(look.fill)
+	_mesh(look.mesh, look.shade)
+	if look.fill: _fill = _mesh(look.fill, look.fill_shade)
 
 
-func _mesh(m: Mesh) -> MeshInstance3D:
+func _mesh(m: Mesh, shade: Mesh = null) -> MeshInstance3D:
 	var i := MeshInstance3D.new()
 	i.mesh = m
 	i.scale = look.fit
 	i.visibility_range_end = look.sight
-	if look.box.get_longest_axis_size() < 0.022: i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(i)
+	if look.box.get_longest_axis_size() < 0.05: i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	elif shade:
+		i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var s := MeshInstance3D.new()
+		s.mesh = shade
+		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		s.visibility_range_end = minf(look.sight, 8.0)
+		i.add_child(s)                           # it hangs on the looks, so it has their size and disappears with them
 	return i
+
+
+func _exit_tree() -> void:
+	if is_queued_for_deletion(): Props.all.erase(self)
 
 
 ## Somebody moves it. by: cat or human. The impulse is in newton seconds at a point in the world.

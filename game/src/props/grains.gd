@@ -16,13 +16,16 @@ const KINDS := {
 	&"nuts": [Color(0.55, 0.34, 0.18), Color(0.70, 0.47, 0.27), Vector3(0.0160, 0.0130, 0.0190), 0.6, 0.3, 0.0], &"shells": [Color(0.93, 0.85, 0.76), Color(0.84, 0.70, 0.62), Vector3(0.0170, 0.0060, 0.0150), 0.4, 0.4, 0.0],
 	&"buttons": [Color(0.66, 0.24, 0.20), Color(0.22, 0.35, 0.48), Vector3(0.0120, 0.0028, 0.0120), 0.35, 0.5, 0.0], &"drops": [Color(0.80, 0.86, 0.88), Color(0.92, 0.96, 0.97), Vector3(0.0040, 0.0040, 0.0040), 0.05, 0.5, 0.35],
 	&"crumbs": [Color(0.78, 0.55, 0.30), Color(0.88, 0.68, 0.42), Vector3(0.0034, 0.0026, 0.0030), 0.9, 0.1, 0.0], &"litter": [Color(0.80, 0.77, 0.72), Color(0.66, 0.63, 0.60), Vector3(0.0030, 0.0024, 0.0028), 0.95, 0.1, 0.0],
+	&"fluff": [Color(0.96, 0.95, 0.93), Color(0.78, 0.76, 0.73), Vector3(0.0070, 0.0018, 0.0034), 1.0, 0.0, 45.0],
 	&"kibble": [Color(0.45, 0.26, 0.13), Color(0.55, 0.33, 0.17), Vector3(0.0095, 0.0060, 0.0095), 0.8, 0.2, 0.0], &"feathers": [Color(0.95, 0.94, 0.92), Color(0.85, 0.83, 0.80), Vector3(0.0180, 0.0010, 0.0060), 0.9, 0.1, 0.0],
 }
 
 static var _meshes := {}
+static var _heaps := {}           ## kind -> [MultiMesh, Mound or null], see template()
 var kind: StringName
 var left := 1.0                  ## how much of it is still there
 var mound: Mound
+var _mat := ShaderMaterial.new()
 
 
 static func burst(of: StringName, at: Vector3, count: int, speed: float, tint := Color.WHITE) -> Grains:
@@ -45,46 +48,70 @@ static func burst(of: StringName, at: Vector3, count: int, speed: float, tint :=
 	return g
 
 
-## Falls from a place down to the ground and piles up. wide: radius of the heap, seconds: how long it pours.
-## body: the height of a closed heap below the grains, compared with its radius. 0 = only grains.
+## Falls from a place down to the ground and piles up. wide: radius of the heap, seconds: how long it pours, body: the height of a closed heap below the grains, compared with its radius (0 = only grains).
+## On flat ground all heaps of a kind share one prepared set of grains and only turn it, so a heap costs less than a millisecond.
 static func heap(of: StringName, from: Vector3, count: int, wide: float, seconds := 0.5, drift := Vector3.ZERO, body := 0.0) -> Grains:
-	var g := _new(of, count, from)
-	var ground := _Ground.new(from, wide * 2.2)
-	var size: Vector3 = KINDS[of][2]
-	var pile := count * size.x * size.y * size.z * 1.9 / (wide * wide)         # height of the middle
 	var middle := from + Vector3(drift.x, 0, drift.z) * 0.12
-	var m: Mound = null
-	if body > 0.0 and ground.is_flat():                    # on the edge of a shelf everything runs down
-		m = Mound.new(of, wide * 0.50, wide * 0.50 * body, seconds)
-		g.add_child(m)
-		m.global_position = Vector3(middle.x, ground.under(middle), middle.z)
-		g.mound = m
+	var ground := _Ground.new(middle, wide * 2.2)
+	var g := _new(of, 0 if ground.is_flat() else count, middle)
+	if ground.is_flat():
+		var set_: Array = template(of, count, wide, seconds, body)
+		var y := ground.under(middle)
+		g.multimesh = set_[0]
+		g.global_position.y = y
+		g.rotation.y = randf() * TAU
+		g._mat.set_shader_parameter("fall", maxf(from.y - y, 0.01))
+		g._mat.set_shader_parameter("yaw", g.rotation.y)
+		if set_[1]:
+			g.mound = (set_[1] as Mound).again()
+			g.add_child(g.mound)
+	else:
+		for i in count:
+			var a := randf() * TAU
+			var r := wide * absf(randfn(0.0, 0.42))
+			var end := middle + Vector3(cos(a) * r, 0, sin(a) * r)
+			end.y = ground.under(end) + g._half_height()
+			var start := from + Vector3(randf_range(-0.012, 0.012), randf_range(-0.01, 0.01), randf_range(-0.012, 0.012))
+			g._put(i, end, start - end, sqrt(maxf(2.0 * (start.y - end.y), 0.0) / 9.8) + 0.05, randf() * seconds, Color.WHITE)
+	g.add_to_group(&"mess")
+	if Uses.SNACKS.has(of): Uses.Lick.new(g, &"eat")
+	return g
+
+
+## The prepared grains of one kind on flat ground, and the body below them or null. The way down is left open (flight below 0), the shader takes it from the uniform "fall".
+static func template(of: StringName, count: int, wide: float, seconds: float, body: float) -> Array:
+	if _heaps.has(of): return _heaps[of]
+	var g := Grains.new()
+	g.kind = of
+	g.multimesh = _multi(of, count)
+	var m: Mound = Mound.new(of, wide * 0.50, wide * 0.50 * body, seconds) if body > 0.0 else null
+	var size: Vector3 = KINDS[of][2]
+	var pile := count * size.x * size.y * size.z * 1.9 / (wide * wide)         # height of the middle without a body
 	for i in count:
 		var a := randf() * TAU
 		var r := wide * absf(randfn(0.0, 0.42))
-		var end := from + Vector3(cos(a) * r, 0, sin(a) * r) + Vector3(drift.x, 0, drift.z) * randf_range(0.05, 0.22)
-		var low := ground.under(end)
-		end.y = low + g._half_height() + (pile * maxf(1.0 - r / wide * 1.3, 0.0) * randf() if m == null else m.height(end - m.global_position))
-		var start := from + Vector3(randf_range(-0.012, 0.012), randf_range(-0.01, 0.01), randf_range(-0.012, 0.012))
-		var flight := sqrt(maxf(2.0 * (start.y - end.y), 0.0) / 9.8) + 0.05
-		g._put(i, end, start - end, flight, randf() * seconds, Color.WHITE)
-	g.add_to_group(&"mess")
-	return g
+		var end := Vector3(cos(a) * r, 0, sin(a) * r)
+		end.y = g._half_height() + (m.height(end) if m else pile * maxf(1.0 - r / wide * 1.3, 0.0) * randf())
+		var away := Vector3(randf_range(-0.012, 0.012) - end.x, -end.y, randf_range(-0.012, 0.012) - end.z)
+		g._put(i, end, away, -1.0, randf() * seconds, Color.WHITE)
+	_heaps[of] = [g.multimesh, m]
+	g.free()
+	return _heaps[of]
+
+
+## The prepared heaps are nodes that hang nowhere, so nobody else frees them.
+static func forget() -> void:
+	for h: Array in _heaps.values():
+		if h[1]: (h[1] as Node).free()
+	_heaps.clear()
 
 
 static func _new(of: StringName, count: int, at: Vector3) -> Grains:
 	var g := Grains.new()
 	g.kind = of
 	var k: Array = KINDS.get(of, KINDS[&"clay_dust"])
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = true
-	mm.use_custom_data = true
-	mm.mesh = _mesh(k[2])
-	mm.instance_count = count
-	mm.custom_aabb = AABB(Vector3(-1.6, -1.6, -1.6), Vector3(3.2, 3.4, 3.2))
-	g.multimesh = mm
-	var m := ShaderMaterial.new()
+	if count > 0: g.multimesh = _multi(of, count)
+	var m := g._mat
 	m.shader = load("res://shaders/props/grain.gdshader")
 	m.set_shader_parameter("born", World._time)
 	m.set_shader_parameter("life", k[5])
@@ -97,6 +124,17 @@ static func _new(of: StringName, count: int, at: Vector3) -> Grains:
 	g.global_position = at
 	if k[5] > 0.0: World.get_tree().create_timer(k[5] + 6.0).timeout.connect(g.queue_free)
 	return g
+
+
+static func _multi(of: StringName, count: int) -> MultiMesh:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.use_custom_data = true
+	mm.mesh = _mesh((KINDS.get(of, KINDS[&"clay_dust"]) as Array)[2])
+	mm.instance_count = count
+	mm.custom_aabb = AABB(Vector3(-1.6, -1.6, -1.6), Vector3(3.2, 3.4, 3.2))
+	return mm
 
 
 static func _mesh(size: Vector3) -> Mesh:
@@ -123,7 +161,7 @@ func _half_height() -> float:
 func _put(i: int, end: Vector3, away: Vector3, flight: float, wait: float, tint: Color) -> void:
 	var k: Array = KINDS.get(kind, KINDS[&"clay_dust"])
 	var lie := Basis.from_euler(Vector3(randf_range(-0.3, 0.3), randf() * TAU, randf_range(-0.3, 0.3))).scaled(Vector3.ONE * randf_range(0.65, 1.35))
-	multimesh.set_instance_transform(i, Transform3D(lie, end - global_position))
+	multimesh.set_instance_transform(i, Transform3D(lie, end - (global_position if is_inside_tree() else Vector3.ZERO)))
 	multimesh.set_instance_custom_data(i, Color(away.x, away.y, away.z, flight))
 	var c: Color = (k[0] as Color).lerp(k[1], randf()) * tint
 	c.a = wait * 0.1
@@ -132,6 +170,7 @@ func _put(i: int, end: Vector3, away: Vector3, flight: float, wait: float, tint:
 
 ## Sweeps a share of it away. Returns true when nothing is left.
 func clean(share := 0.34) -> bool:
+	if left == 1.0: multimesh = multimesh.duplicate()          # other heaps share it
 	left = maxf(left - share, 0.0)
 	multimesh.visible_instance_count = int(multimesh.instance_count * left)
 	if mound: mound.shrink(left)
@@ -148,21 +187,19 @@ class _Ground:
 	func _init(center: Vector3, wide: float) -> void:
 		at = center
 		reach = maxf(wide, 0.03)
-		for z in 5:
-			for x in 5:
-				var p := center + Vector3((x - 2) * 0.5 * reach, 0, (z - 2) * 0.5 * reach)
+		for z in 3:
+			for x in 3:
+				var p := center + Vector3((x - 1) * reach, 0, (z - 1) * reach)
 				var h := World.ray(p + Vector3.UP * 0.02, p + Vector3.DOWN * 3.0)
 				y.append(h.position.y if not h.is_empty() else 0.0)
 
 	func is_flat() -> bool:
 		for h in y:
-			if absf(h - y[12]) > 0.008: return false
+			if absf(h - y[4]) > 0.008: return false
 		return true
 
 	func under(p: Vector3) -> float:
-		var x := clampi(roundi((p.x - at.x) / reach * 2.0) + 2, 0, 4)
-		var z := clampi(roundi((p.z - at.z) / reach * 2.0) + 2, 0, 4)
-		return y[z * 5 + x]
+		return y[clampi(roundi((p.z - at.z) / reach) + 1, 0, 2) * 3 + clampi(roundi((p.x - at.x) / reach) + 1, 0, 2)]
 
 
 ## The closed body of a heap, so that no floor shows between the grains. It rises while it is poured.
@@ -174,7 +211,8 @@ class Mound extends MeshInstance3D:
 	var _wave := PackedFloat32Array()
 	var _mat := ShaderMaterial.new()
 
-	func _init(of: StringName, r: float, h: float, seconds: float) -> void:
+	func _init(of: StringName = &"", r := 0.1, h := 0.02, seconds := 0.5) -> void:
+		if of == &"": return                          # again() fills it
 		_r = r
 		_h = h
 		var a := randf() * TAU
@@ -194,6 +232,17 @@ class Mound extends MeshInstance3D:
 		cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		visibility_range_end = 9.0
 		mesh = _build()
+
+	## The same heap once more, poured now.
+	func again() -> Mound:
+		var n := Mound.new()
+		n.mesh = mesh
+		n.cast_shadow = cast_shadow
+		n.visibility_range_end = visibility_range_end
+		n._mat = _mat.duplicate()
+		n._mat.set_shader_parameter("born", World._time)
+		n.material_override = n._mat
+		return n
 
 	func _rim(angle: float) -> float:
 		var f := fposmod(angle, TAU) / TAU * SIDES
