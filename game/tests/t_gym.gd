@@ -197,7 +197,7 @@ func _test_random() -> void:
 		if spot == null or spot.is_floor() or spot.kind == &"cling": continue
 		done_jumps += 1
 		var from := cat.global_position
-		await bot.jump(3.5)
+		spot = await bot.jump(3.5)
 		var p := cat.global_position
 		var off := p.distance_to(spot.at)
 		if off > 0.03 or not bot.is_calm():
@@ -523,9 +523,11 @@ func _test_edges() -> void:
 		jumped[0] = 0
 		await press("jump", 0.05)
 		await bot.until(func() -> bool: return cat.mode == Cat.Mode.FALL and cat.air_left < 0.07, 1.5)
+		var early := cat.air_left
 		await press("jump", 0.03)
 		await bot.ticks(12)
 		await bot.until(func() -> bool: return bot.is_calm(), 2.0)
+		if jumped[0] != 2: print("        try %d: %d jumps, key %.3f s before the landing, mode %d, at %s, yaw %.2f, kind %s" % [tries, jumped[0], early, cat.mode, _v(cat.global_position), cat.yaw, cat.leap.kind])
 	expect(jumped[0] == 2, "a jump key just before the landing still counts (try %d)" % tries)
 	Bus.cat_did.disconnect(count)
 

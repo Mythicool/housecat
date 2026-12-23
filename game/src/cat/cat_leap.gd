@@ -173,6 +173,7 @@ func _take_off(feet: Vector3) -> void:
 	_shift = feet - arc.from
 	_in_air = true
 	_basis = cat.global_basis.orthonormalized()
+	cat.air_left = arc.time
 	cat.mode = Cat.Mode.LEAP
 	cat.jump.merge({"kind": kind, "from": feet, "to": arc.to, "height": arc.height, "time": arc.time}, true)
 
@@ -261,6 +262,7 @@ func fall(flat: Vector3, up: float) -> void:
 	_t = 0.0
 	_top = cat.global_position.y
 	_floor_y = _top
+	cat.air_left = maxf(2.0 * up / CatArc.G, 0.15)       # a first guess, _fall knows it better in the next tick
 	cat.lift = 0.0
 	cat.skid = 0.0
 	cat.at_edge = false

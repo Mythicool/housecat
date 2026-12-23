@@ -112,8 +112,11 @@ func jump(seconds := 2.5) -> CatFinder.Spot:
 	var s := cat.finder.spot
 	var was := cat.mode
 	t.hold("jump")
+	for i in 30:                                                # after a slow picture the key arrives late. What counts is the mark that was there when the jump began
+		if cat.mode != was: break
+		if cat.finder.spot: s = cat.finder.spot
+		await ticks()
 	await ticks(4)
-	await until(func() -> bool: return cat.mode != was, 0.5)     # after a slow picture the key arrives late. Without this the cat seems to have landed before it jumps
 	t.release("jump")
 	await until(func() -> bool: return is_calm(), seconds)
 	return s
