@@ -115,7 +115,7 @@ static func burst(p: Prop, at: Vector3, speed: float) -> void:
 		if not _running: prepare([])
 		while _running and not _made.has(key): await World.get_tree().process_frame
 		if not is_instance_valid(p) or not p.is_inside_tree() or not _made.has(key): return
-	p.visible = false
+	p.vanish()
 	var mats := _mats(p)
 	var f := p.global_transform
 	var hit := f.affine_inverse() * at
@@ -171,6 +171,16 @@ static func _limit() -> void:
 		_still.append(b)
 	_still = _still.filter(func(b: Variant) -> bool: return is_instance_valid(b))
 	while _still.size() > STILL - MOST: _still.pop_front().queue_free()
+
+
+static var _turn := 0
+
+## A shard that fell out of the world would fall for ever.
+static func forget_lost() -> void:
+	if _bodies.is_empty(): return
+	_turn = (_turn + 1) % _bodies.size()
+	var b: Variant = _bodies[_turn]
+	if is_instance_valid(b) and (b as Node3D).global_position.y < -1.0: (b as Node).queue_free()
 
 
 ## Shards near a place, for the broom of the human.

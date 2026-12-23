@@ -9,7 +9,7 @@ static var wild := -1.0
 static var on := true
 static var playing := Band.REST                ## what the band does now, see Band
 
-const AHEAD := 0.27                            ## seconds of music that are ready in advance. A spoken line may keep the sound thread for a while
+const AHEAD := 0.29                            ## seconds of music that are ready in advance. A spoken line may keep the sound thread for a while
 const PLAY := [45.0, 80.0]
 const PAUSE := [50.0, 120.0]
 

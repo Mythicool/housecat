@@ -10,6 +10,10 @@ static var all: Array[Prop] = []
 static var hits: Array = []                ## [prop, other body, speed, place, normal, height that it fell]
 static var tipped: Array[Prop] = []
 static var fell_count := 0
+static var found := 0                      ## lost things that came back, for the tests
+const INSIDE := AABB(Vector3(-6.85, -0.4, -5.25), Vector3(13.7, 9.0, 10.5))       ## the house up to the outside of its walls
+
+static var _turn := 0
 static var _later: Array[Callable] = []    ## one of these is done in every tick, so that one tick does not carry a whole accident
 
 
@@ -113,6 +117,7 @@ func _physics_process(_delta: float) -> void:
 		hits.clear()
 		tipped.clear()
 		return
+	_find_lost()
 	if not _later.is_empty():
 		var work: Callable = _later.pop_front()
 		if work.is_valid(): work.call()
@@ -126,6 +131,27 @@ func _physics_process(_delta: float) -> void:
 		tipped = []
 		for p in list:
 			if is_instance_valid(p) and not p.is_broken and p.holds != "": pour(p)
+
+
+## A thing that was pressed through a wall or fell out of the world comes back to its place, one that never had a place in the house to the room beside it.
+## One thing and one shard in every tick, so all of them are seen within some seconds.
+func _find_lost() -> void:
+	PropShards.forget_lost()
+	if all.is_empty(): return
+	_turn = (_turn + 1) % all.size()
+	var p: Variant = all[_turn]
+	if not is_instance_valid(p) or (p as Prop).carried or INSIDE.has_point((p as Prop).global_position): return
+	var thing := p as Prop
+	if thing.global_position.y > -0.4 and not INSIDE.has_point(thing.home.origin): return             # it belongs outside
+	var to := thing.home
+	to.origin = Vector3(clampf(to.origin.x, -6.3, 6.3), maxf(to.origin.y, 0.0) + 0.01, clampf(to.origin.z, -4.7, 4.7))
+	thing.global_transform = to
+	thing.linear_velocity = Vector3.ZERO
+	thing.angular_velocity = Vector3.ZERO
+	thing.reset_physics_interpolation()
+	thing.start_again()
+	found += 1
+	follow_room(thing)
 
 
 func _hit(p: Prop, other: Variant, speed: float, at: Vector3, normal: Vector3, fell: float) -> void:

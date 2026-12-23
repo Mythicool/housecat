@@ -23,6 +23,7 @@ class Bite extends Node3D:
 	var pose: StringName = &"eat"
 	var mouth := Vector3.ZERO        ## where the nose goes
 	var work: Callable
+	var thing: Variant               ## the Prop, it may be gone before the bite
 	var time := 0.0
 	var done := false
 
@@ -115,7 +116,9 @@ func take(p: Prop) -> void:
 	b.spot = cat.global_transform
 	b.mouth = p.center()
 	b.global_position = p.center()
-	b.work = func() -> void: _grab(p)
+	b.thing = p
+	b.work = func() -> void:
+		if is_instance_valid(b.thing): _grab(b.thing)
 	if not cat.do_verb(&"pick", b): b.queue_free()
 
 
@@ -156,8 +159,10 @@ func drop(push := Vector3.ZERO) -> void:
 	p.linear_velocity = cat.velocity * 0.7 + push
 	p.touch(&"cat")
 	p.add_collision_exception_with(cat)
+	var id := p.get_instance_id()                    # it may break and be gone within this time
 	get_tree().create_timer(0.5).timeout.connect(func() -> void:
-		if is_instance_valid(p): p.remove_collision_exception_with(cat))
+		var q := instance_from_id(id) as Prop
+		if q: q.remove_collision_exception_with(cat))
 	Bus.cat_did.emit(&"drop", p)
 	dropped.emit(p, p.global_position)
 	if World.human and World.human.global_position.distance_to(p.global_position) < 1.3: Bus.cute.emit(&"gift", p.global_position, 0.6)

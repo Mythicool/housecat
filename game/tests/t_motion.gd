@@ -36,8 +36,8 @@ func go() -> void:
 		await call("_film_" + name_of)
 	if World.args.has("quick"): return
 	release_all()
-	_rates()
 	await _measure()
+	_rates()                         # last, it bends the inside of the motion by hand
 
 
 func ticks(n := 1) -> void:

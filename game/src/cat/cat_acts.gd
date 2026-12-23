@@ -7,6 +7,7 @@ extends RefCounted
 ## The pose is what.pose, or it follows from the verb. A push on the stick ends the action. While it runs the cat stays on the spot, also when the spot moves (a lap).
 
 const SLEEP_HOLD := 0.5          ## seconds of holding the rest key until the cat sleeps
+const SLOW := 0.7                ## metres per second. A faster cat brakes first and comes back to the spot
 const REACH := 2.3               ## longest pounce
 const CYCLE: Array[StringName] = [&"sit", &"loaf", &"lie"]
 const RISE := {&"sit": 0.08, &"groom": 0.1, &"loaf": 0.18, &"lie": 0.24, &"sleep": 0.42}         ## seconds to get up
@@ -245,7 +246,7 @@ func _verb_tick(dt: float) -> void:
 				var place := cat.finder.on_top(cat.global_position, s.origin, null, d.normalized(), true, verb == &"nap")
 				if place: cat.leap.go(place)
 				else: stop()
-			elif flat < 0.03 or (flat < 0.3 and cat.ground_move.blocked > 0.1): _settle()
+			elif flat < 0.03 and cat.ground_move.vel.length() < SLOW or (flat < 0.3 and cat.ground_move.blocked > 0.1): _settle()
 			elif _time > 3.0: stop()
 		SETTLE:
 			var u := clampf(_time / 0.22, 0.0, 1.0)

@@ -114,6 +114,22 @@ func _exit_tree() -> void:
 	Props.leave_room(self)
 
 
+## It is somewhere else now. The way there was no fall and no hit.
+func start_again() -> void:
+	_air = 0.0
+	_top = global_position.y
+	_v = Vector3.ZERO
+	_w = Vector3.ZERO
+	who = &""
+
+
+## Its shards take its place. The meshes go, not the node: a room that comes into view again shows its nodes.
+func vanish() -> void:
+	visible = false
+	for c in get_children():
+		if c is MeshInstance3D: (c as MeshInstance3D).visible = false
+
+
 ## Somebody moves it. by: cat or human. The impulse is in newton seconds at a point in the world.
 func shove(at: Vector3, impulse: Vector3, by: StringName = &"cat") -> void:
 	touch(by)
