@@ -346,7 +346,7 @@ func _look_around() -> void:
 
 func _stay_safe(dt: float) -> void:
 	_safe_wait -= dt
-	if _safe_wait > 0.0: return
+	if _safe_wait > 0.0 or mode == Mode.CARRIED: return          # on the arm of a person it may touch a door frame
 	_safe_wait = 0.25
 	_core.transform.origin = global_position + global_basis.y * RADIUS
 	var inside := not space.intersect_shape(_core, 1).is_empty()
