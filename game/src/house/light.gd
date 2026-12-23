@@ -43,7 +43,7 @@ const SUN := [
 
 ## Colours of the sky for the height of the sun in degrees: [height, above, horizon], linear light.
 const SKY := [
-	[-12.0, Vector3(0.0060, 0.0110, 0.0280), Vector3(0.0160, 0.0215, 0.0400)],
+	[-12.0, Vector3(0.0085, 0.0170, 0.0460), Vector3(0.0190, 0.0310, 0.0640)],
 	[-6.0, Vector3(0.0150, 0.0270, 0.0720), Vector3(0.0700, 0.0620, 0.0950)],
 	[-2.0, Vector3(0.0600, 0.1000, 0.2300), Vector3(0.3600, 0.2700, 0.3000)],
 	[1.0, Vector3(0.1500, 0.2200, 0.4200), Vector3(0.7600, 0.5400, 0.4600)],
@@ -135,9 +135,9 @@ func refresh() -> void:
 
 
 ## Waits until light and exposure have settled, for tests that jump to another hour.
-func settle(frames := 50) -> void:
+func settle(frames := 90) -> void:
 	_follow_clock(true)
-	bounce.hurry(frames - 6)
+	bounce.hurry()
 	for i in frames: await get_tree().process_frame
 
 
@@ -188,8 +188,9 @@ func _follow_clock(force: bool) -> void:
 	var cv: Vector3 = _between(SUN, elevation)[0]
 	var c := Color(cv.x, cv.y, cv.z).linear_to_srgb()
 	sun.look_at_from_position(d * 50.0, Vector3.ZERO, Vector3.UP)
+	sun.light_angular_distance = lerpf(0.22, 0.6, smoothstep(2.0, 9.0, elevation))      # a very low sun shines past far trees, their shadows would get so wide that they turn to noise
 	sun.light_color = c
-	sun.light_energy = 9.0 * smoothstep(-0.6, 9.0, elevation) * (1.0 - 0.96 * overcast) if elevation > -0.6 else 0.0
+	sun.light_energy = 9.0 * smoothstep(-0.6, 9.0, elevation) * pow(1.0 - overcast, 1.5) if elevation > -0.6 else 0.0
 	sun.visible = elevation > -0.6
 	# the moon stands high in the south at midnight in winter
 	var m := sun_at(fposmod(hour + 12.0, 24.0))
@@ -269,7 +270,7 @@ func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.905, 0.775), e
 func add_street(id: StringName, node: Node3D, at: Vector3) -> void:
 	var l := SpotLight3D.new()
 	l.light_color = Color(1.0, 0.66, 0.36)
-	l.light_energy = 9.0
+	l.light_energy = 5.0
 	l.spot_range = 26.0
 	l.spot_angle = 62.0
 	l.spot_attenuation = 2.0

@@ -11,6 +11,7 @@ uniform sampler2D tex_relief : filter_linear_mipmap, repeat_enable;
 uniform vec2 tile = vec2(1.0);
 uniform float gain = 0.0;
 uniform float snow = 1.0;           // how much snow lies on it
+uniform float boards = 0.0;         // height of the wall boards in metres, 0 = none
 uniform float ground = 0.0;         // 1: this is the snow cover itself, with footprints of wind and glitter
 varying vec3 wp;
 varying vec3 wn;
@@ -33,6 +34,10 @@ void fragment() {
 		vec2 s = (r.xy * 2.0 - 1.0) / gain * (1.0 - 0.7 * ground);
 		NORMAL = normalize(NORMAL + TANGENT * s.x + BINORMAL * s.y);
 		rough = r.z;
+	}
+	if (boards > 0.0) {
+		float b = fract(wp.y / boards), w = fwidth(wp.y) / boards;
+		a *= mix(1.0, 0.62 + 0.38 * smoothstep(0.0, 0.10 + w, b) - 0.06 * b, clamp(0.35 / max(w, 1e-4) - 0.4, 0.0, 1.0));
 	}
 	float n = noise(wp.xz * 9.0 + wp.y * 3.0) * 0.6 + noise(wp.xz * 31.0 + wp.y * 11.0) * 0.4;
 	float cover = max(smoothstep(0.42, 0.62, wn.y + (n - 0.5) * 0.5) * snow, ground);

@@ -21,6 +21,7 @@ func _ready() -> void:
 	_bushes()
 	_feeder()
 	_neighbours()
+	_far_woods()
 	_street_lamp()
 	_snow_in_the_air()
 	set_snowfall(snowfall)
@@ -150,27 +151,26 @@ func _branch(k: Kit, m: Material, from: Vector3, dir: Vector3, length: float, r:
 		_branch(k, m, at, (d * cos(open) + side * sin(open)).normalized(), length * _rng.randf_range(0.58, 0.82), rad[-1] * (0.95 if i == 0 else _rng.randf_range(0.55, 0.8)), depth + 1)
 
 
-## A fir of 3.4 m: rings of drooping arms, each arm a bent, jagged leaf of needles with snow on top.
+## A fir of 3.4 m. The arms stand in a spiral, so no floors can be seen, the lower ones hang, the upper ones reach up. Each arm is a bent, jagged leaf of needles.
 func _fir(k: Kit) -> void:
-	var needles := mat(&"", Color(0.105, 0.165, 0.115), 0.85, 1.0, true)
-	k.tube([Vector3(0, 0, 0), Vector3(0, 3.3, 0)], [0.07, 0.01], Kit.HERE, mat(&"bark", Color(0.6, 0.55, 0.5), 0.3), false, 0, 6)
-	var rings := 15
-	for r in rings:
-		var f := r / float(rings - 1)
-		var y := lerpf(0.45, 3.15, f)
-		var reach := lerpf(1.18, 0.12, pow(f, 0.85))
-		var n := int(lerpf(13.0, 5.0, f))
-		for i in n:
-			var yaw := TAU * (i + 0.5 * (r % 2) + _rng.randf_range(-0.2, 0.2)) / n
-			var len := reach * _rng.randf_range(0.82, 1.12)
-			var wide := len * 0.42 + 0.05
-			var droop := _rng.randf_range(0.22, 0.42)
-			var id := _rng.randf() * 9.0
-			var arm := func(u: float, v: float) -> Vector3:
-				var s := (u - 0.5) * 2.0
-				var w := wide * sin(PI * minf(v * 0.85 + 0.12, 1.0)) * (0.72 + 0.28 * absf(sin(v * 19.0 + id)))
-				return Vector3(s * w, -droop * len * v * v + 0.10 * len * v - 0.16 * absf(s) * w, -len * v)
-			k.sheet(4, 6, arm, Transform3D(Basis(Vector3.UP, yaw), Vector3(0, y, 0)), needles)
+	var needles := mat(&"", Color(0.085, 0.140, 0.100), 0.72, 1.0, true)
+	k.tube([Vector3(0, 0, 0), Vector3(0, 3.35, 0)], [0.07, 0.008], Kit.HERE, mat(&"bark", Color(0.6, 0.55, 0.5), 0.3), false, 0, 6)
+	var arms := 118
+	for i in arms:
+		var f := i / float(arms - 1)
+		var y := lerpf(0.42, 3.28, pow(f, 0.88)) + _rng.randf_range(-0.05, 0.05)
+		var len := (1.12 * pow(1.0 - f, 0.92) + 0.10) * _rng.randf_range(0.72, 1.16)
+		var wide := len * 0.30 + 0.05
+		var lift := lerpf(-0.10, 0.75, f * f)
+		var droop := _rng.randf_range(0.30, 0.55) * (1.0 - 0.5 * f)
+		var id := _rng.randf() * 9.0
+		var arm := func(u: float, v: float) -> Vector3:
+			var side := (u - 0.5) * 2.0
+			var jag := 0.62 + 0.38 * absf(sin(v * 13.0 + id + absf(side)))
+			var w := wide * pow(sin(PI * minf(v * 0.80 + 0.16, 1.0)), 0.8) * jag
+			return Vector3(side * w, len * (lift * v - droop * v * v) - 0.45 * absf(side) * w, -len * v * (1.0 - 0.10 * absf(side)))
+		k.sheet(4, 7, arm, Transform3D(Basis(Vector3.UP, i * 2.39996 + _rng.randf_range(-0.3, 0.3)), Vector3(0, y, 0)), needles)
+	k.lathe([[0.0, 3.20], [0.045, 3.22], [0.02, 3.42], [0.0, 3.55]], Kit.HERE, needles, 0.0, 5)
 
 
 func _bushes() -> void:
@@ -209,34 +209,74 @@ func _neighbours() -> void:
 	_window_mat = ShaderMaterial.new()
 	_window_mat.shader = load("res://shaders/house/far_window.gdshader")
 	var i := 0
-	for h: Array in [[Vector3(-15.0, 0, 34.0), 0.15, Vector3(11, 5.4, 8), Color(0.72, 0.66, 0.58)], [Vector3(9.0, 0, 38.0), -0.2, Vector3(9.5, 5.6, 8), Color(0.50, 0.26, 0.21)], [Vector3(27.0, 0, 26.0), -0.8, Vector3(10, 5.0, 8), Color(0.62, 0.68, 0.72)],
-			[Vector3(-30.0, 0, 10.0), 1.4, Vector3(10, 5.2, 8), Color(0.78, 0.74, 0.64)], [Vector3(30.0, 0, -4.0), -1.5, Vector3(9, 5.0, 8), Color(0.70, 0.50, 0.36)], [Vector3(-4.0, 0, -31.0), 3.1, Vector3(11, 5.4, 8), Color(0.60, 0.64, 0.60)]]:
+	for h: Array in [[Vector3(-15.0, 0, 34.0), 0.15, Vector3(11, 5.4, 8), Color(0.74, 0.69, 0.60), 0.17], [Vector3(9.0, 0, 38.0), -0.2, Vector3(9.5, 5.6, 8), Color(0.80, 0.62, 0.56), 0.0], [Vector3(27.0, 0, 26.0), -0.8, Vector3(10, 5.0, 8), Color(0.55, 0.62, 0.67), 0.20],
+			[Vector3(-30.0, 0, 10.0), 1.4, Vector3(10, 5.2, 8), Color(0.80, 0.76, 0.66), 0.18], [Vector3(30.0, 0, -4.0), -1.5, Vector3(9, 5.0, 8), Color(0.86, 0.72, 0.62), 0.0], [Vector3(-4.0, 0, -31.0), 3.1, Vector3(11, 5.4, 8), Color(0.60, 0.64, 0.58), 0.17]]:
 		i += 1
 		var k := Kit.new()
 		var p: Vector3 = h[0]
-		p.y = height(p.x, p.z)
+		p.y = height(p.x, p.z) - 0.1
 		k.frame = Transform3D(Basis(Vector3.UP, h[1]), p)
 		var s: Vector3 = h[2]
-		var wall := mat(&"", h[3], 1.0)
-		k.box(s, Vector3(0, s.y * 0.5, 0), wall, 0.02)
+		# painted boards or brick
+		var wall := mat(&"brick" if h[4] == 0.0 else &"", h[3], 0.6)
+		wall.set_shader_parameter("boards", h[4])
+		var white := mat(&"", Color(0.86, 0.85, 0.82), 1.0)
+		k.box(s, Vector3(0, s.y * 0.5, 0), wall, 0.0)
 		var peak := s.z * 0.36
-		k.extrude([[-s.z * 0.5, 0.0], [s.z * 0.5, 0.0], [0.0, peak]], s.x - 0.1, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, s.y, 0)), wall, 0.0)
-		var roof := mat(&"", Color(0.25, 0.23, 0.23), 1.0)
+		k.extrude([[-s.z * 0.5, 0.0], [s.z * 0.5, 0.0], [0.0, peak]], s.x - 0.02, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, s.y, 0)), wall, 0.0)
+		var tiles := mat(&"", Color(0.21, 0.19, 0.19), 0.0)
+		var snow := mat(&"", Color.WHITE, 1.0)
 		var slope := atan2(peak, s.z * 0.5)
 		var len := s.z * 0.5 / cos(slope) + 0.55
-		for e: float in [-1.0, 1.0]: k.box(Vector3(s.x + 0.9, 0.22, len), Transform3D(Basis(Vector3.RIGHT, slope * e), Vector3(0, s.y + peak * 0.5 - 0.02, e * s.z * 0.25)), roof, 0.05)
-		k.box(Vector3(0.7, 1.6, 0.7), Vector3(s.x * 0.28, s.y + peak * 0.9, 0.6), mat(&"brick", Color.WHITE, 1.0), 0.02)
+		for e: float in [-1.0, 1.0]:
+			var on := Transform3D(Basis(Vector3.RIGHT, slope * e), Vector3(0, s.y + peak * 0.5 + 0.02, e * s.z * 0.25))
+			k.box(Vector3(s.x + 0.9, 0.12, len), on, tiles, 0.0)
+			k.box(Vector3(s.x + 0.86, 0.05, len + 0.03), on * Kit.put(0, -0.085, 0), white, 0.0)
+			k.box(Vector3(s.x + 0.80, 0.20, len - 0.10), on * Kit.put(0, 0.14, 0), snow, 0.08)
+		k.box(Vector3(0.7, 1.7, 0.6), Vector3(s.x * 0.28, s.y + peak * 0.92, 0.5), mat(&"brick", Color.WHITE, 1.0), 0.0)
+		k.box(Vector3(0.78, 0.16, 0.68), Vector3(s.x * 0.28, s.y + peak * 0.92 + 0.90, 0.5), snow, 0.06)
 		for f: float in [-1.0, 1.0]:
 			for y: float in [1.55, 4.15]:
 				for w in 4:
-					k.tint = Color(_rng.randf(), _rng.randf(), _rng.randf())
 					var x := (w - 1.5) * s.x / 4.4
 					var z := f * (s.z * 0.5 + 0.03)
-					var a := Vector3(x - 0.55 * f, y + 0.7, z)
-					var b := Vector3(x + 0.55 * f, y + 0.7, z)
+					if y < 2.0 and w == 1:                    # the door, with a small lamp above it
+						k.box(Vector3(1.10, 2.15, 0.10), Vector3(x, 1.08, z), white, 0.0)
+						k.box(Vector3(0.92, 2.00, 0.12), Vector3(x, 1.02, z), mat(&"", Color(0.20, 0.27, 0.25), 0.0), 0.0)
+						k.box(Vector3(1.7, 0.30, 1.0), Vector3(x, 0.12, z + f * 0.4), snow, 0.04)
+						continue
+					k.box(Vector3(1.30, 1.62, 0.08), Vector3(x, y, z), white, 0.0)
+					k.box(Vector3(1.42, 0.12, 0.20), Vector3(x, y - 0.80, z + f * 0.03), snow, 0.03)
+					k.tint = Color(_rng.randf(), _rng.randf(), _rng.randf())
+					var a := Vector3(x - 0.55 * f, y + 0.7, z + 0.05 * f)
+					var b := Vector3(x + 0.55 * f, y + 0.7, z + 0.05 * f)
 					k.quad(a, b, b - Vector3(0, 1.4, 0), a - Vector3(0, 1.4, 0), _window_mat)
-		k.tint = Color.WHITE
+					k.tint = Color.WHITE
 		k.build(self, "Neighbour%d" % i, Kit.HERE, false)
+
+
+## The edge of a forest behind the last houses, two jagged strips in the haze.
+func _far_woods() -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = 9
+	noise.frequency = 1.0
+	for layer in 2:
+		var r := 78.0 + 22.0 * layer
+		var k := Kit.new()
+		var n := 1500
+		var tops := PackedFloat32Array()
+		for i in n + 1:
+			var a := TAU * i / n
+			var c := Vector2(cos(a), sin(a))
+			var hill := 3.8 + 2.0 * layer + 2.6 * noise.get_noise_2dv(c * 2.2 + Vector2(layer * 5.0, 0)) + 1.6 * noise.get_noise_2dv(c * 11.0)
+			tops.append(hill + (_rng.randf_range(0.8, 2.6) if i % 2 == 0 else _rng.randf_range(-0.6, 0.2)))
+		tops[n] = tops[0]
+		var f := func(u: float, v: float) -> Vector3:
+			var i := roundi(u * n)
+			var a := TAU * i / n
+			return Vector3(-cos(a) * r, lerpf(tops[i], -1.5, v), sin(a) * r)
+		k.sheet(n, 1, f, Kit.HERE, mat(&"", Color(0.17, 0.215, 0.215) if layer == 0 else Color(0.27, 0.32, 0.345), 0.35, 1.0, true))
+		k.build(self, "Woods%d" % layer, Kit.HERE, false)
 
 
 func _street_lamp() -> void:

@@ -30,8 +30,7 @@ var _box_buf: RID
 var _now_buf: RID
 var _sets := []
 var _frame := 0
-var _quick := 0                                 ## frames that learn fast, after a lamp was switched or the clock jumped
-var _stir := 0                                  ## frames that learn a little faster, while a door moves
+var _age := 0                                   ## frames since the light changed suddenly (a lamp was switched, the clock jumped)
 var _nodes: Array = []                          ## [node, last transform]
 var _look := 0
 var _seen: PackedByteArray                      ## the green probes in normal memory, a few frames old
@@ -86,7 +85,7 @@ func gather() -> void:
 	boxes = _nodes.size()
 	_upload()
 	_fill(Vector3i.ZERO, SIZE)
-	_quick = 30
+	_age = 0
 
 
 func _upload() -> void:
@@ -138,7 +137,7 @@ func _watch() -> void:
 		e[1] = now
 	if moved.size == Vector3.ZERO: return
 	_upload()
-	_stir = 40
+	_age = mini(_age, 70)
 	var o := Vector3(-7.2, -0.2, -5.6)
 	var from := Vector3i(((moved.position - o) / VOXEL).floor()).clamp(Vector3i.ZERO, SIZE)
 	var to := Vector3i(((moved.end - o) / VOXEL).ceil()).clamp(Vector3i.ZERO, SIZE)
@@ -162,16 +161,10 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 	_rd.buffer_update(_now_buf, 0, bytes.size(), bytes)
 	_frame += 1
 	_rd.capture_timestamp("bounce")
-	var blend := 0.007
-	var rays := 8
-	if _quick > 0:
-		rays = 24
-		blend = 0.30 if _quick > 14 else 0.10
-	elif _stir > 0:
-		rays = 12
-		blend = 0.03
-	_quick = maxi(_quick - 1, 0)
-	_stir = maxi(_stir - 1, 0)
+	# after a jump the average starts anew: the first pictures count a lot, later ones less and less, until the light is calm
+	var blend := clampf(3.0 / (_age + 5.0), 0.007, 0.5)
+	var rays := 24 if _age < 45 else 8
+	_age += 1
 	var l := _rd.compute_list_begin()
 	_rd.compute_list_bind_compute_pipeline(l, _pipes[1][1])
 	_rd.compute_list_bind_uniform_set(l, _sets[1], 0)
@@ -179,7 +172,7 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 	_rd.compute_list_dispatch(l, ceili(CELLS.x / 4.0), ceili(CELLS.y / 4.0), ceili(CELLS.z / 4.0))
 	_rd.compute_list_end()
 	_rd.capture_timestamp("bounce pictures")
-	if _quick > 0:
+	if _age < 45:
 		_room_picture(_frame % ROOMS, 1.0)
 		_room_picture((_frame + 4) % ROOMS, 1.0)
 	elif _frame % 2 == 0: _room_picture((_frame / 2) % ROOMS, 0.5)
@@ -215,9 +208,9 @@ func cost() -> Vector2:
 	return Vector2.ZERO
 
 
-## The next moments learn quickly (a lamp was switched, the clock jumped).
-func hurry(frames := 24) -> void:
-	_quick = maxi(_quick, frames)
+## Call it when the light changes suddenly: the probes then learn quickly for a moment.
+func hurry() -> void:
+	_age = 0
 
 
 ## Gives everything back when the game ends. The card may still owe an answer to brightness(). It would call this script after the scripts are gone, which crashes, so fetch it now.
