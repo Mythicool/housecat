@@ -11,7 +11,7 @@ extends RefCounted
 
 const PLAIN := {"tex": &"", "surf": &"wood", "color": Color(0.5, 0.5, 0.5), "rough": 0.6, "mean": Color(0.5, 0.5, 0.5)}
 
-## tex: file in shaders/tex. mean: average colour (measured with t_mats --means). kind: house (the common one), cloth, thin (leaves, curtains), planks, glass, frosted. set: values for the shader.
+## tex: file in shaders/tex. mean: average colour (measured with t_mats --means). kind: house (the common one), cloth, velvet, thin (leaves, curtains), planks, glass, frosted. set: values for the shader.
 const LIST := {
 	# floors and walls
 	&"oak_floor": {"tex": &"oak_floor", "kind": "planks", "surf": &"wood", "mean": Color(0.725, 0.575, 0.44)},
@@ -36,7 +36,7 @@ const LIST := {
 	&"linen": {"tex": &"linen", "kind": "cloth", "surf": &"fabric", "mean": Color(0.81, 0.80, 0.77), "set": {"sheen": 0.25}},
 	&"cotton": {"tex": &"cotton", "kind": "cloth", "surf": &"fabric", "mean": Color(0.92, 0.91, 0.90), "set": {"sheen": 0.12}},
 	&"curtain": {"tex": &"cotton", "surf": &"fabric", "mean": Color(0.92, 0.91, 0.90), "shiny": 0.1, "kind": "thin", "set": {"through": Color(0.62, 0.60, 0.56)}},
-	&"velvet": {"tex": &"velvet", "kind": "cloth", "surf": &"fabric", "mean": Color(0.50, 0.50, 0.50), "set": {"sheen": 0.85, "facing": 0.62, "edge_power": 1.9}},
+	&"velvet": {"tex": &"velvet", "kind": "velvet", "surf": &"fabric", "mean": Color(0.50, 0.50, 0.50)},
 	&"corduroy": {"tex": &"corduroy", "kind": "cloth", "surf": &"fabric", "mean": Color(0.71, 0.71, 0.71), "set": {"sheen": 0.55, "facing": 0.85, "edge_power": 2.4}},
 	&"knit": {"tex": &"knit", "kind": "cloth", "surf": &"fabric", "mean": Color(0.75, 0.73, 0.70), "set": {"sheen": 0.45}},
 	&"terry": {"tex": &"terry", "kind": "cloth", "surf": &"fabric", "mean": Color(0.72, 0.72, 0.71), "set": {"sheen": 0.40}},
@@ -80,6 +80,7 @@ static func of(name: Variant, tint := Color.WHITE, scale := 1.0) -> Material:
 	var m: Material
 	match str(d.get("kind", "house")):
 		"cloth": m = _shader("cloth", d, tint, scale)
+		"velvet": m = _shader("velvet", d, tint, scale)
 		"thin": m = _shader("thin", d, tint, scale)
 		"planks": m = _planks(d, tint, scale)
 		"glass": m = _shader("glass", d, tint, scale)
