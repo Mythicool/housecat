@@ -1,0 +1,349 @@
+class_name HumanMotionFeet
+extends RefCounted
+## Where the two feet are, and how Robin walks. A foot that stands is fixed in the world until it steps. That is why nothing slides.
+##
+## Walking: the way travelled drives the step cycle ("phase", 0 = the left heel comes down, half a cycle later the right one). A foot stands for the share DUTY:
+## it lands with the toes up, rolls around the heel, is flat, then the heel rises around the ball of the foot while the toes stay on the floor.
+## The place of the next step is worked out on the way itself, so steps fit into curves and the last step ends beside the other foot.
+## Standing and turning on the spot: a foot steps when it is too far from its place below the body. The hips move above the other foot first.
+
+const P := preload("res://src/human/human_motion_poses.gd")
+enum { DOWN, STEP }
+enum { SPEED, STRIDE, DUTY, LAND, PUSH, RISE, LIFT, WIDE, SINK, BOB, SWAY, TWIST, LIST, SWING, ELBOW, RAISE, OUT, LEAN, SLUMP, NOD, NUMBERS }
+
+## speed m/s, step length = STRIDE * sqrt(speed), share that a foot stands, toes up at the landing, heel up at the end, heel always up (degrees), height of a step, half the width (m),
+## hips lower (m), hips up and down, hips to the side (m), turn and tilt of the hips, swing of the arms, elbow, arms ahead, arms out, trunk ahead, back round, head down (degrees)
+const STYLES := {
+	&"walk": [0.95, 0.60, 0.62, 18.0, 55.0, 0.0, 1.0, 0.052, 0.0, 1.0, 0.022, 4.5, 3.6, 15.0, 17.0, -2.0, 11.0, 3.0, 0.0, -3.0],
+	&"tired": [0.52, 0.50, 0.69, 6.0, 32.0, 0.0, 0.42, 0.068, 0.012, 0.6, 0.030, 2.4, 3.0, 5.0, 12.0, 1.0, 9.0, 4.0, 17.0, -17.0],
+	&"hurry": [1.65, 0.62, 0.585, 20.0, 58.0, 0.0, 1.1, 0.042, 0.004, 0.85, 0.016, 6.0, 3.6, 24.0, 56.0, -9.0, 14.0, 8.0, 3.0, -2.0],
+	&"tiptoe": [0.42, 0.60, 0.70, 0.0, 12.0, 34.0, 2.7, 0.060, 0.032, 0.5, 0.032, 2.0, 1.5, 4.0, 62.0, 16.0, 30.0, 7.0, 10.0, -14.0],
+}
+const HOME := 0.098              ## half the distance of standing feet
+const OUTWARD := 0.12            ## the toes point outwards a little, radians
+const BALL := Vector3(0.008, 0.024, -0.120)      ## what a foot turns around, from the floor below the ankle: the joint of the toes ..
+const HEEL := Vector3(0.0, 0.036, 0.018)         ## .. and the middle of the round heel
+const ANKLE := Vector3(0.0, 0.080, 0.0)
+const D := PI / 180.0
+
+signal landed(i: int, at: Vector3, surf: StringName)
+
+var style: StringName = &"walk"
+var s := PackedFloat32Array()    ## the numbers of the style, blended
+var phase := 0.0
+var go := 0.0                    ## 0 stands .. 1 walks
+var gain := 0.0                  ## 0 .. 1, how much of a full step a slow step is
+var walks := false
+var state := PackedInt32Array([DOWN, DOWN])
+var at := PackedVector3Array([Vector3.ZERO, Vector3.ZERO])       ## the floor below the ankle of a flat foot, world
+var yaw := PackedFloat32Array([0.0, 0.0])
+var u := PackedFloat32Array([0.0, 0.0])                          ## how much of a step is done
+var busy := false                ## a foot is in the air or will soon be
+var heel_up := 0.0               ## for squatting: the heels rise, radians
+
+# what the legs need, in the space of the human
+var place := PackedVector3Array([Vector3.ZERO, Vector3.ZERO])    ## the ankles
+var turn: Array[Quaternion] = [Quaternion.IDENTITY, Quaternion.IDENTITY]
+var toe := PackedFloat32Array([0.0, 0.0])
+var shift := HumanSpring.new()   ## the hips move above the standing foot
+
+var _from := PackedVector3Array([Vector3.ZERO, Vector3.ZERO])
+var _yaw_from := PackedFloat32Array([0.0, 0.0])
+var _goal := PackedVector3Array([Vector3.ZERO, Vector3.ZERO])
+var _yaw_goal := PackedFloat32Array([0.0, 0.0])
+var _surf: Array[StringName] = [&"wood", &"wood"]
+var _timed := PackedByteArray([0, 0])                            ## 1 = a step on the spot: it takes _time seconds
+var _time := PackedFloat32Array([0.45, 0.45])
+var _ready := PackedByteArray([1, 1])                            ## 0 = it has come down and waits until the cycle has begun again
+var _since := PackedFloat32Array([1.0, 1.0])                     ## cycles since it came down
+var _big := PackedFloat32Array([1.0, 1.0])
+var _pitch := PackedFloat32Array([0.0, 0.0])
+var _rest: Array[HumanSpring] = [HumanSpring.new(), HumanSpring.new()]        ## what is left of an old turn of the foot after a sudden change
+var _next := -1                  ## this foot steps as soon as the hips are above the other one
+var _wait := 0.0
+var _pause := 0.0
+var _yaw := 0.0
+var _x := Transform3D.IDENTITY
+var _floor := 0.0
+
+
+func _init() -> void: s = PackedFloat32Array(STYLES.walk)
+
+
+## Both feet at once below the body, after a jump through space.
+func put_down(x: Transform3D) -> void:
+	_x = x
+	_yaw = x.basis.get_euler().y
+	_floor = x.origin.y
+	walks = false
+	go = 0.0
+	gain = 0.0
+	_next = -1
+	shift.put(Vector3.ZERO)
+	for i in 2:
+		state[i] = DOWN
+		_ready[i] = 1
+		yaw[i] = _yaw - OUTWARD * HumanMotionRig.SIDE[i]
+		at[i] = _on_floor(i, x * Vector3(HOME * HumanMotionRig.SIDE[i], 0.0, HumanMotionPoses.ANKLE_BACK))
+		_rest[i].put(Vector3.ZERO)
+		_pitch[i] = 0.0
+
+
+## Half the length of a cycle at a speed.
+func step_long(v: float) -> float: return maxf(s[STRIDE] * sqrt(maxf(v, 0.0)), 0.20)
+
+
+## x: the human as it is drawn. way: null or the way with the metres that are done. to_yaw: where the body will look in the end. free: Robin stands on the feet and may step.
+func tick(dt: float, x: Transform3D, v: float, way: Human.Way, gone: float, to_yaw: float, free: bool) -> void:
+	_x = x
+	_yaw = x.basis.get_euler().y
+	_floor = x.origin.y
+	var goal: Array = STYLES[style]
+	var e := 1.0 - exp(-7.0 * dt)
+	for k in NUMBERS: s[k] = goal[k] if absf(goal[k] - s[k]) < 0.0005 else lerpf(s[k], goal[k], e)
+	var was := walks
+	walks = way != null and way.length - gone > 0.004
+	go = move_toward(go, 1.0 if walks and v > 0.04 else 0.0, dt * (3.2 if walks else 2.6))
+	gain = lerpf(gain, clampf(v / 0.75, 0.0, 1.0), 1.0 - exp(-9.0 * dt)) if walks or gain > 0.001 else 0.0
+	_pause -= dt
+	if walks:
+		if not was: _set_off(way, gone)
+		_travel(dt, v, way, gone)
+	else:
+		if was: _halt()
+		if free: _settle(dt, to_yaw)
+	busy = state[0] == STEP or state[1] == STEP or _next >= 0
+	_above(dt, free)
+	for i in 2: _result(i, dt)
+
+
+# --- walking ---
+
+func _set_off(way: Human.Way, gone: float) -> void:
+	_next = -1
+	var first := 0 if angle_difference(_yaw, way.yaw(gone + 0.4)) > 0.0 else 1        # a turn to the left begins with the left foot
+	var ahead := way.at(gone + 0.4) - _x.origin
+	if absf((at[0] - at[1]).dot(ahead)) > 0.06: first = 0 if (at[0] - at[1]).dot(ahead) < 0.0 else 1        # or the foot that is behind
+	for i in 2:
+		if state[i] == STEP: first = i
+	var before := _pitch.duplicate()
+	phase = fposmod(s[DUTY] - (0.055 if state[first] == DOWN else -u[first] * (1.0 - s[DUTY])) - 0.5 * first, 1.0)
+	for i in 2:
+		_ready[i] = 1
+		_since[i] = 1.0
+		_timed[i] = 0
+	for i in 2: _rest[i].put(Vector3(before[i] - _want(i), 0.0, 0.0))
+
+
+func _halt() -> void:
+	_pause = 0.10
+	for i in 2:
+		if state[i] == DOWN: _rest[i].put(Vector3(_pitch[i] - _want(i), 0.0, 0.0))
+
+
+## Something about the turn of a foot changes suddenly. The difference fades away.
+func _change(i: int, what: Callable) -> void:
+	var before := _pitch[i]
+	what.call()
+	_rest[i].put(Vector3(before - _want(i), 0.0, 0.0))
+
+
+func _travel(dt: float, v: float, way: Human.Way, gone: float) -> void:
+	var stride := 2.0 * step_long(v)
+	var step := v * dt / stride
+	var duty := s[DUTY]
+	phase = fposmod(phase + step, 1.0)
+	for i in 2:
+		var f := fposmod(phase + 0.5 * i, 1.0)
+		_since[i] += step
+		if state[i] == DOWN:
+			if f < duty: _ready[i] = 1
+			elif _ready[i] == 1:
+				_aim(i, way, gone, (1.0 - f) * stride, stride)
+				if _goal[i].distance_to(at[i]) > 0.03: _lift(i, false)
+				else: _ready[i] = 0
+		else:
+			u[i] = minf(u[i] + maxf(step / (1.0 - duty), dt / (0.85 if style == &"tiptoe" else 0.62)), 1.0)
+			if u[i] < 0.86: _aim(i, way, gone, (1.0 - u[i]) * (1.0 - duty) * stride, stride)
+			if u[i] >= 1.0: _land(i)
+
+
+## Where foot i comes down when the body still travels "left" metres until then.
+func _aim(i: int, way: Human.Way, gone: float, left: float, stride: float) -> void:
+	var body := minf(gone + left, way.length)
+	var ahead := 0.26 * stride + 0.056
+	var there := minf(body + ahead, way.length)
+	var last := smoothstep(way.length - 0.10, way.length, there)
+	var y := way.yaw(there)
+	var side: float = HumanMotionRig.SIDE[i]
+	var b := Basis(Vector3.UP, y)
+	var p := way.at(there) + b * Vector3(side * lerpf(s[WIDE], HOME, last), 0.0, HumanMotionPoses.ANKLE_BACK)
+	_goal[i] = _on_floor(i, p)
+	_yaw_goal[i] = y - OUTWARD * side * lerpf(0.7, 1.0, last)
+	_big[i] = clampf((there - body) / 0.26, 0.15, 1.0)
+
+
+func _lift(i: int, timed: bool) -> void:
+	_change(i, func() -> void:
+		state[i] = STEP
+		u[i] = 0.0
+		_from[i] = at[i]
+		_yaw_from[i] = yaw[i]
+		_timed[i] = 1 if timed else 0)
+
+
+func _land(i: int) -> void:
+	at[i] = _goal[i]
+	yaw[i] = _yaw_goal[i]
+	_change(i, func() -> void:
+		state[i] = DOWN
+		_ready[i] = 0
+		_since[i] = 0.0)
+	_pause = 0.05
+	landed.emit(i, at[i], _surf[i])
+
+
+# --- standing ---
+
+func _settle(dt: float, to_yaw: float) -> void:
+	for i in 2:
+		if state[i] == DOWN: continue
+		u[i] = minf(u[i] + dt / (_time[i] if _timed[i] == 1 else 0.55), 1.0)
+		if u[i] < 0.75: _home(i, to_yaw, (1.0 - u[i]) * _time[i])
+		if u[i] >= 1.0: _land(i)
+	if state[0] == STEP or state[1] == STEP: return
+	if _next >= 0:
+		_wait -= dt
+		if _wait <= 0.0:
+			_home(_next, to_yaw, _time[_next])
+			_lift(_next, true)
+			_next = -1
+		return
+	if _pause > 0.0: return
+	var left := angle_difference(_yaw, to_yaw)
+	var turns := absf(left) > 0.12
+	var worst := 1.0
+	for i in 2:
+		_home(i, to_yaw, 0.0)
+		var off := Vector2(_goal[i].x - at[i].x, _goal[i].z - at[i].z).length()
+		var bent := absf(angle_difference(yaw[i], _yaw_goal[i]))
+		var score := off / (0.09 if turns else 0.035) + bent / (0.50 if turns else 0.16)
+		if turns and (i == 0) == (left > 0.0): score *= 1.5          # the foot on the inside opens the turn
+		if score <= worst: continue
+		worst = score
+		_next = i
+		_time[i] = clampf(0.30 + 0.5 * off + 0.10 * bent, 0.30, 0.55) * (1.35 if style == &"tired" else 1.0)
+		_wait = 0.07 if turns else 0.13
+		_big[i] = clampf(off / 0.3 + bent * 0.25, 0.25, 0.9)
+
+
+## The place of a foot below the body, as the body will stand in some seconds.
+func _home(i: int, to_yaw: float, seconds: float) -> void:
+	var side: float = HumanMotionRig.SIDE[i]
+	var y := _yaw + clampf(angle_difference(_yaw, to_yaw), -Human.TURN * seconds, Human.TURN * seconds)
+	_goal[i] = _on_floor(i, _x.origin + Basis(Vector3.UP, y) * Vector3(side * HOME, 0.0, HumanMotionPoses.ANKLE_BACK))
+	_yaw_goal[i] = y - OUTWARD * side
+
+
+## The weight goes to the foot that stands.
+func _above(dt: float, free: bool) -> void:
+	var inv := _x.affine_inverse()
+	var want := Vector3.ZERO
+	if free and not walks:
+		var on := -1
+		if _next >= 0: on = 1 - _next
+		elif state[0] == STEP and u[0] < 0.7: on = 1
+		elif state[1] == STEP and u[1] < 0.7: on = 0
+		if on >= 0:
+			var p := inv * at[on]
+			want = Vector3(p.x * 0.42, 0.0, (p.z - HumanMotionPoses.ANKLE_BACK) * 0.6)
+		else:
+			var m := inv * ((at[0] + at[1]) * 0.5)
+			want = Vector3(m.x, 0.0, m.z - HumanMotionPoses.ANKLE_BACK) * 0.7
+	shift.tick(want.limit_length(0.10), 9.0, dt)
+
+
+# --- the shape of a step ---
+
+static func _ease(a: float) -> float: return smoothstep(0.0, 1.0, a)
+
+
+## Turn of the foot that the cycle wants now, radians, + = toes up.
+func _want(i: int) -> float:
+	var up := s[RISE] * D * maxf(go, 0.0)
+	if state[i] == STEP and _timed[i] == 1: return -0.42 * _big[i] * _ease(u[i] / 0.3) * (1.0 - _ease((u[i] - 0.3) / 0.5)) - up - heel_up
+	var amount := lerpf(0.35, 1.0, gain)
+	var push := s[PUSH] * D * amount
+	var land := s[LAND] * D * amount * _big[i]
+	if state[i] == STEP: return -push * (1.0 - _ease(u[i] / 0.72)) + land * _ease((u[i] - 0.5) / 0.45) - up - heel_up
+	if not walks: return -up - heel_up
+	var x := clampf((fposmod(phase + 0.5 * i, 1.0) / s[DUTY] - 0.55) / 0.45, 0.0, 1.0) if _ready[i] == 1 else 0.0
+	return land * (1.0 - _ease(_since[i] / (0.15 * s[DUTY]))) - push * _ease(x * x) - up - heel_up
+
+
+func _result(i: int, dt: float) -> void:
+	var inv := _x.affine_inverse()
+	var side: float = HumanMotionRig.SIDE[i]
+	var pitch := _want(i) + _rest[i].tick(Vector3.ZERO, 14.0, dt).x
+	_pitch[i] = pitch
+	var p := at[i]
+	var y := yaw[i]
+	var round_heel := 1.0 if pitch > 0.0 else 0.0
+	var flat := 1.0
+	var high := 0.0
+	if state[i] == STEP:
+		var k := u[i]
+		var e := _ease(k)
+		p = _from[i].lerp(_goal[i], e)
+		p.y = lerpf(_from[i].y, _goal[i].y, _ease(k / 0.6))
+		y = lerp_angle(_yaw_from[i], _yaw_goal[i], _ease(k * 1.15))
+		round_heel = e * (1.0 - clampf(s[RISE] * go * 0.1, 0.0, 1.0))
+		flat = 1.0 - _ease(k / 0.35)
+		var long := _from[i].distance_to(_goal[i])
+		var top := 0.038 * s[LIFT] * clampf(0.45 + long, 0.6, 1.0) if _timed[i] == 0 else 0.030 + 0.030 * _big[i]
+		high = top * _ease(k / 0.3) * (1.0 - 0.70 * _ease((k - 0.35) / 0.4)) * (1.0 - _ease((k - 0.8) / 0.2))
+	var ball := Vector3(BALL.x * side, BALL.y, BALL.z)
+	var pivot := ball.lerp(HEEL, round_heel)
+	var r := Quaternion(Vector3.RIGHT, pitch)
+	var here := pivot + r * (ANKLE - pivot) + Vector3(0.0, 0.0, HEEL.y * maxf(pitch, 0.0) * round_heel)         # the round heel rolls, it does not turn on one spot
+	var w := Quaternion(Vector3.UP, y)
+	place[i] = inv * (p + w * here + Vector3(0.0, high, 0.0))
+	turn[i] = inv.basis.get_rotation_quaternion() * w * r
+	toe[i] = clampf(-pitch, 0.0, 0.9) * flat + 0.10 * (1.0 - flat)
+
+
+## The floor below a point, also a rug. Everything that is no floor counts as the plain floor.
+func _on_floor(i: int, p: Vector3) -> Vector3:
+	p.y = _floor
+	var h := World.ray(p + Vector3.UP * 0.30, p + Vector3.DOWN * 0.12)
+	if h.is_empty(): return p
+	if h.normal.y > 0.8 and absf(h.position.y - _floor) < 0.07:
+		p.y = h.position.y
+		_surf[i] = World.surface(h.collider)
+	return p
+
+
+# --- what the rest of the body does in a walk ---
+
+## Adds the swing of hips, back and arms to a pose.
+func sway(p: PackedVector3Array) -> void:
+	if go <= 0.0005: return
+	var w := phase * TAU
+	var a := _ease(go)
+	var part := a * lerpf(0.45, 1.0, gain)
+	var long := step_long(lerpf(0.2, maxf(s[SPEED], 0.2), gain))
+	p[P.HIPS].x -= part * s[SWAY] * cos(w - 0.31 * TAU)
+	p[P.HIPS].y += a * (-0.053 * long * long - s[SINK]) + part * 0.047 * long * long * s[BOB] * cos(2.0 * (w - 0.30 * TAU))
+	var yaw_hips := -part * s[TWIST] * D * cos(w)
+	var list := -part * s[LIST] * D * cos(w - 0.20 * TAU)
+	var yaw_chest := part * s[TWIST] * 1.1 * D * cos(w - 0.03 * TAU)
+	p[P.TURN] += Vector3(-0.55 * s[LEAN] * D * a, yaw_hips, list)
+	p[P.LOW] += Vector3((-0.35 * s[SLUMP] - 0.30 * s[LEAN]) * D * a, 0.45 * (yaw_chest - yaw_hips), -0.65 * list)
+	p[P.HIGH] += Vector3((-0.65 * s[SLUMP] - 0.15 * s[LEAN]) * D * a, 0.55 * (yaw_chest - yaw_hips), -0.50 * list)
+	p[P.HEAD].x += s[NOD] * D * a
+	for i in 2:
+		var swing := (1.0 if i == 1 else -1.0) * cos(w - 0.05 * TAU)
+		var late := (1.0 if i == 1 else -1.0) * cos(w - 0.12 * TAU)
+		p[P.ARM + i] += Vector3((s[RAISE] + s[SWING] * swing * lerpf(0.4, 1.0, gain)) * D * a, (s[OUT] - 11.0) * D * a, 0.0)
+		p[P.FORE + i].x += (s[ELBOW] - 15.0 + 0.55 * s[SWING] * late) * D * a
+		p[P.HAND + i].z += 0.30 * smoothstep(30.0, 56.0, s[ELBOW]) * (1.0 - clampf(s[RISE] * 0.1, 0.0, 1.0)) * a          # who hurries has half closed hands
