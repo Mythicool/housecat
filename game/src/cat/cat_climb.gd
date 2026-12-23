@@ -134,7 +134,9 @@ func tick(dt: float) -> void:
 	else:
 		_still += dt
 		move.y = -SLIP * smoothstep(0.3, 1.2, _still)
-	if move.y < 0.0 and _reach_floor(p, n): return
+	if move.y < 0.0 and _reach_floor(p, n):
+		if cat.mode != Cat.Mode.CLIMB: return
+		move.y = 0.0                                 # no room to step off
 	if move.y > 0.0 and _over_the_top(p, n, up): return
 	var q := p + (right * move.x + up * move.y) * dt
 	var h := _hold_at(q, n, (right * move.x + up * move.y).normalized())
@@ -181,13 +183,14 @@ func _head_room(p: Vector3, n: Vector3, up: Vector3) -> float:
 	return 1.0 if h.is_empty() or is_climbable(h.collider) else a.distance_to(h.position) - 0.23
 
 
+## Is the floor just below? Then the cat steps off, unless something stands close in front of the wall. The jump key works there too.
 func _reach_floor(p: Vector3, n: Vector3) -> bool:
 	var a := p + n * 0.12
 	var h := cat.ray(a, a + Vector3.DOWN * 0.16, World.SOLID | World.L_PROPS)
 	if h.is_empty() or h.normal.y < 0.8: return false
 	var flat := Vector3(n.x, 0.0, n.z).normalized()
 	var mid := Vector3(p.x, h.position.y + CatArc.BALL_UP, p.z) + flat * 0.1
-	if not cat.ray(mid, mid + flat * 0.17).is_empty(): return false       # something stands close in front of it. The jump key still works
+	if not cat.ray(mid, mid + flat * 0.17).is_empty(): return true
 	let_go()
 	cat.leap.step_off(Transform3D(Basis(Vector3.UP, atan2(flat.x, flat.z)), Vector3(p.x, h.position.y, p.z) + flat * 0.2), 0.22)
 	return true

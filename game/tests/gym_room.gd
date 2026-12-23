@@ -135,6 +135,10 @@ func _strange_things() -> void:
 	var p := box(Vector3(0.09, 1.7, 0.09), Vector3(-9.0, 0.85, 0.9), Color(0.6, 0.5, 0.35))
 	p.add_to_group(&"climbable")
 	station(&"square", Vector3(-9.0, 0, 0.1), Vector3(-9.0, 0.6, 0.86))
+	# a curtain with a thin board 20 cm in front of it, like the back of a sofa
+	var tight := box(Vector3(0.7, 2.0, 0.03), Vector3(-9.0, 1.02, -2.0), Color(0.7, 0.6, 0.6), &"fabric")
+	tight.add_to_group(&"climbable")
+	box(Vector3(0.9, 0.6, 0.03), Vector3(-9.0, 0.3, -1.77), Color(0.5, 0.45, 0.4))
 	var tree := StaticBody3D.new()
 	tree.collision_layer = World.L_FURNITURE
 	tree.collision_mask = 0

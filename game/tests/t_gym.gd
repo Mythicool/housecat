@@ -419,7 +419,28 @@ func _test_strange() -> void:
 		release("back")
 		var down := await bot.until(func() -> bool: return bot.is_calm(), 3.0)
 		expect(down and cat.global_position.y < 0.02, "and jumps off it: %s" % _v(cat.global_position))
-	await bot.go(Vector3(-8.4, 0, 3.39), 0.12)
+	# down a curtain behind a sofa: no room to step off, so the cat stops just above the floor and does not go through the board
+	cat.teleport(Vector3(-9.0, 0.61, -1.77), 0.0)
+	await bot.ticks(10)
+	await bot.look_at(Vector3(-9.0, 1.2, -1.98))
+	await bot.ticks(16)
+	await _cling()
+	var held := cat.mode == Cat.Mode.CLIMB
+	hold("back")
+	await bot.ticks(150)
+	var low := cat.global_position
+	release("back")
+	expect(held and cat.mode == Cat.Mode.CLIMB and low.y > 0.02 and low.y < 0.2, "climbs down behind a board and stops above the floor: %s" % _v(low))
+	hold("forward")
+	await bot.ticks(90)
+	release("forward")
+	expect(cat.mode == Cat.Mode.CLIMB and cat.global_position.y > 0.5, "and can climb up again: %s" % _v(cat.global_position))
+	hold("back")
+	await press("jump", 0.05)
+	release("back")
+	await bot.until(func() -> bool: return bot.is_calm(), 3.0)
+	cat.teleport(Vector3(-8.4, 0, 3.39), 0.0)
+	await bot.ticks(10)
 	await bot.go(Vector3(-6.6, 0, 3.39), 0.15)
 
 
