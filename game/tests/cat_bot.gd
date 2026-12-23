@@ -26,6 +26,14 @@ func until(test: Callable, seconds := 2.0) -> bool:
 	return test.call()
 
 
+## Waits until a pressed or released stick has reached the cat. Keys arrive once per picture, and pictures can be slow on this PC. Returns the ticks.
+func arrived(pressed: bool) -> int:
+	for i in 40:
+		if (cat.wish.length() > 0.05) == pressed: return i
+		await ticks()
+	return 40
+
+
 static func yaw_to(from: Vector3, to: Vector3) -> float:
 	return atan2(from.x - to.x, from.z - to.z)
 

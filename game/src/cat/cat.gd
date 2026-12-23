@@ -256,6 +256,11 @@ func _physics_process(dt: float) -> void:
 	cost_usec = Time.get_ticks_usec() - t0
 
 
+## A jump key that came shortly before the landing waits until the legs can jump again.
+func keep_jump_key(seconds: float) -> void:
+	if _jump_wait > 0.0: _jump_wait = maxf(_jump_wait, seconds)
+
+
 func may_jump() -> bool:
 	match mode:
 		Mode.GROUND: return recover < 0.45

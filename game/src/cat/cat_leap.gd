@@ -361,6 +361,7 @@ func touch_down(fall_speed: float, height: float, on: Object = null) -> void:
 	cat.velocity = Vector3.ZERO
 	cat.recover = 1.0
 	recover_time = clampf(0.09 + 0.032 * fall_speed, 0.12, 0.36)
+	cat.keep_jump_key(recover_time)
 	var surf := World.surface(on, cat.floor_surf)
 	cat.floor_surf = surf
 	var soft := 0.4 if surf == &"carpet" or surf == &"fabric" else 1.0
