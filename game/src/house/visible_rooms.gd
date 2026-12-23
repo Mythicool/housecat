@@ -54,6 +54,11 @@ func move(node: Node3D, from: StringName, to: StringName) -> void:
 	attach(to, node)
 
 
+## The node leaves the lists: its room no longer shows or hides it.
+func detach(node: Node3D, room: StringName) -> void:
+	if _extra.has(room): _extra[room].erase(node)
+
+
 func is_open(door: StringName) -> bool:
 	if door == &"" or World.house == null or not World.house.doors.has(door): return true
 	return World.house.doors[door].angle > 0.03
