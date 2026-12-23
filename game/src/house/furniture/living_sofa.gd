@@ -3,7 +3,9 @@ extends RefCounted
 ## The moss green velvet sofa with clawed corners and a knitted blanket, and the old leather armchair. Both look towards -z, `at` is the floor below their middle.
 ## The solid boxes of the arms have the metadata `scratch` = true. LivingSofa.scratch(body, 0.1) makes the marks on that corner a little worse.
 
-const GREEN := Color(0.50, 0.575, 0.325)
+const GREEN := Color(0.50, 0.585, 0.355)
+const CORD := Color(1.45, 1.45, 1.45)            ## the cords along the seams: their pile is spread by the bend, so they look paler
+const HIDE := Color(0.53, 0.305, 0.175)
 const WIDE := 2.16
 const DEEP := 0.94
 const ARM := 0.17                ## width of an arm
@@ -22,7 +24,7 @@ static func scratch(body: Node, more: float) -> void:
 
 
 static func sofa(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("Sofa")
 	k.frame = at
 	var velvet: ShaderMaterial = Mats.of("velvet", GREEN).duplicate()
 	velvet.resource_name = &"velvet"
@@ -35,7 +37,9 @@ static func sofa(root: Node3D, at: Transform3D) -> void:
 		var arm := LivingSoft.block(k, Vector3(ARM, ARM_H - FREE, DEEP - 0.03), Vector3(s * x, (ARM_H + FREE) * 0.5, 0.0), velvet, {"radius": 0.060, "bulge": Vector3(0.012, 0.012, 0.006), "seed": 8 + int(s),
 			"bend": func(p: Vector3, n: Vector3, u: Vector3) -> Vector3:      # the top is worn down a little where elbows and cats lie
 				return Vector3(0, -0.010 * maxf(n.y, 0.0) * exp(-pow((p.z + 0.12) / 0.16, 2.0)), 0)})
-		arm.piping(2, -1.0, 0.0042)
+		k.tint = CORD
+		arm.piping(2, -1.0, 0.0040)
+		k.tint = Color.WHITE
 	# three seat cushions, the middle one is used the most
 	var w := inner / 3.0
 	for i in 3:
@@ -46,7 +50,9 @@ static func sofa(root: Node3D, at: Transform3D) -> void:
 			"bend": func(p: Vector3, n: Vector3, u: Vector3) -> Vector3:
 				var y := -deep * exp(-(pow((p.x - off) / 0.17, 2.0) + pow((p.z - 0.03) / 0.20, 2.0))) if p.y > 0.0 else 0.0
 				return Vector3(0, y, 0)})
-		seat.piping(1, 1.0, 0.0042).piping(1, -1.0, 0.0042)
+		k.tint = CORD
+		seat.piping(1, 1.0, 0.0040).piping(1, -1.0, 0.0040)
+		k.tint = Color.WHITE
 		# back cushions: heavy at the bottom, soft at the top, a dent where heads lean
 		var back := LivingSoft.block(k, Vector3(w - 0.010, 0.47, 0.20), Kit.put((i - 1) * w + [0.004, 0.0, -0.003][i], FREE + 0.150 + 0.165 + 0.225, 0.225, 0, 13, [0.8, -0.6, -1.2][i]), velvet,
 			{"radius": 0.050, "bulge": Vector3(0.006, 0.004, 0.040), "fold": 0.0055, "seed": 31 + i, "step": 0.04,
@@ -54,7 +60,9 @@ static func sofa(root: Node3D, at: Transform3D) -> void:
 				var slump := 0.5 - 0.5 * u.y
 				var top := smoothstep(0.35, 1.0, u.y)
 				return Vector3(0, -0.022 * top * (1.0 - u.x * u.x) - 0.010 * deep * 40.0 * top, (0.024 * slump - 0.030 * top) * signf(p.z) * absf(u.z))})
-		back.piping(2, -1.0, 0.0042)
+		k.tint = CORD
+		back.piping(2, -1.0, 0.0040)
+		k.tint = Color.WHITE
 	# legs of turned walnut with brass feet
 	for lx: float in [-1.0, 0.0, 1.0]: for z: float in [-0.36, 0.37]:
 		if lx == 0.0 and z < 0.0: continue
@@ -71,7 +79,7 @@ static func sofa(root: Node3D, at: Transform3D) -> void:
 		spots[i] = Vector4(p.x, p.y, p.z, spots[i].w)
 	velvet.set_shader_parameter("claw", spots)
 	_blanket(k, x)
-	LivingTools.build(k, root, "Sofa")
+	k.place(root)
 	# solid boxes. The top of the seat lies a little below the cloth, so paws sink in
 	var gi := Mats.color("velvet", GREEN)
 	Kit.solid(root, Vector3(inner, 0.297, DEEP - 0.12), at * Kit.put(0, FREE + 0.1485, -0.02), &"fabric", gi)
@@ -84,11 +92,12 @@ static func sofa(root: Node3D, at: Transform3D) -> void:
 
 
 ## Loose ends of thread at a scratched corner.
-static func _threads(k: Kit, spot: Vector4, count: int, id: int) -> void:
+static func _threads(k: LivingKit, spot: Vector4, count: int, id: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 90 + id
 	var out := Vector3(signf(spot.x) * 0.7, 0, signf(spot.z) * 0.7)
 	var mat := Mats.of("cotton", Color(0.66, 0.68, 0.50))
+	k.quiet = true
 	for i in count:
 		var side := rng.randf_range(-1.0, 1.0)
 		# the corner is round: start on the arc
@@ -102,10 +111,11 @@ static func _threads(k: Kit, spot: Vector4, count: int, id: int) -> void:
 		k.tint = Color.WHITE.lerp(Color(0.62, 0.72, 0.45), rng.randf())
 		k.tube([base - dir * 0.002, p, q], [0.0007, 0.0006, 0.0004], Kit.HERE, mat, true, 0, 3)
 	k.tint = Color.WHITE
+	k.quiet = false
 
 
 ## A chunky knitted blanket, thrown over the left arm. It hangs outside almost to the floor, with folds and tassels.
-static func _blanket(k: Kit, x: float) -> void:
+static func _blanket(k: LivingKit, x: float) -> void:
 	var wool := Mats.of("knit", Color(1.0, 0.975, 0.92), 2.3)
 	var n := FastNoiseLite.new()
 	n.seed = 12
@@ -141,9 +151,9 @@ static func _blanket(k: Kit, x: float) -> void:
 # =====================================================================  armchair
 ## A club chair of cognac leather, worn at the edges.
 static func armchair(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("Armchair")
 	k.frame = at
-	var hide_ := Mats.of("leather", Color(0.545, 0.295, 0.155))
+	var hide_ := Mats.of("leather", HIDE, 0.7)
 	var w := 0.84
 	var d := 0.86
 	var arm := 0.165
@@ -165,9 +175,10 @@ static func armchair(root: Node3D, at: Transform3D) -> void:
 		k.lathe([[0.0, 0.0], [0.014, 0.0], [0.017, 0.004], [0.029, 0.120], [0.029, 0.176], [0.0, 0.176]], Vector3(c.x * (w * 0.5 - 0.09), 0, c.y * (d * 0.5 - 0.10)), Mats.of("walnut"), 0.002)
 	# brass nails along the front of the arms and below the seat
 	var brass := Mats.of("brass")
+	k.quiet = true
 	for i in 27: k.sphere(Vector3(0.0048, 0.0048, 0.0026), Vector3((i - 13) * inner / 27.0, 0.187, 0.02 - (d - 0.12) * 0.5 - 0.003), brass, 8)
-	LivingTools.build(k, root, "Armchair")
-	var gi := Mats.color("leather", Color(0.545, 0.295, 0.155))
+	k.place(root)
+	var gi := Mats.color("leather", HIDE)
 	Kit.solid(root, Vector3(inner, 0.285, d - 0.14), at * Kit.put(0, 0.3175, 0), &"fabric", gi)
 	Kit.solid(root, Vector3(w - 0.12, 0.60, 0.17), at * Kit.put(0, 0.60, 0.325, 0, 12), &"fabric", gi)
 	for s: float in [-1.0, 1.0]: Kit.solid(root, Vector3(arm, 0.42, d - 0.06), at * Kit.put(s * (w - arm) * 0.5, 0.385, 0), &"fabric", gi).set_meta("scratch", true)

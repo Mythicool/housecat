@@ -36,7 +36,7 @@ static func height() -> float:
 
 
 static func bookcase(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("Bookcase")
 	k.frame = at
 	var wood := Mats.of("oak", Color(0.66, 0.56, 0.48))
 	var h := height()
@@ -63,7 +63,7 @@ static func bookcase(root: Node3D, at: Transform3D) -> void:
 			var w: float = part[1]
 			if part[0] != "free": _fill(root, k, rng, at, part, x, shelf_y(i), LEVELS[i])
 			x += w
-	LivingTools.build(k, root, "Bookcase")
+	k.place(root)
 
 
 static func _fill(root: Node3D, k: Kit, rng: RandomNumberGenerator, at: Transform3D, part: Array, x0: float, y: float, free: float) -> void:
@@ -133,9 +133,10 @@ static func book(k: Kit, at: Transform3D, size: Vector3, color: Color, hard := t
 	var tri := PackedVector3Array()
 	var xf := k.frame * at
 	var tx := (xf.basis * Vector3(-1, 0, 0)).normalized()
+	var known: bool = k is LivingKit and (k as LivingKit).known
 	# the round back, seen from the front from the left (+x) to the right
 	var bulge := minf(t * 0.16, 0.005) if hard else 0.0004
-	for i in 6:
+	for i in 0 if known else 6:
 		var f := i / 5.0
 		var a := (f - 0.5) * 2.0
 		for e in 2:
@@ -143,7 +144,7 @@ static func book(k: Kit, at: Transform3D, size: Vector3, color: Color, hard := t
 			n.append(Vector3(-a * bulge * 4.0 / t, 0, -1).normalized())
 			uv.append(Vector2(_count + 0.01 + 0.98 * f, h / t * e))
 			tg.append(Vector4(tx.x, tx.y, tx.z, 1.0))
-	for i in 5: tri.append_array([Vector3(i * 2, i * 2 + 2, i * 2 + 3), Vector3(i * 2, i * 2 + 3, i * 2 + 1)])
+	for i in 0 if known else 5: tri.append_array([Vector3(i * 2, i * 2 + 2, i * 2 + 3), Vector3(i * 2, i * 2 + 3, i * 2 + 1)])
 	k.tint = color
 	_raw(k, xf, v, n, tg, uv, tri, Vector2(h / t, 1.0 if hard else 0.0))
 	# boards. Their colour is the one of the back

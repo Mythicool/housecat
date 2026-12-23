@@ -29,7 +29,7 @@ static func picture(k: Kit, at: Transform3D, art: int, size: Vector2, frame: Var
 
 ## Black iron brackets and a thick oak board. at: middle of the back edge at the wall, y is the top of the board.
 static func shelf(root: Node3D, at: Transform3D, size: Vector3) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("WallShelf")
 	k.frame = at
 	var oak := Mats.of("oak", Color(0.80, 0.70, 0.60))
 	k.box(size, Vector3(0, -size.y * 0.5, -size.z * 0.5), oak, 0.004)
@@ -38,7 +38,7 @@ static func shelf(root: Node3D, at: Transform3D, size: Vector3) -> void:
 		k.box(Vector3(0.025, 0.004, size.z - 0.03), Vector3(x, -size.y - 0.002, -size.z * 0.5 + 0.015), "black_metal", 0.001)
 		k.box(Vector3(0.025, 0.14, 0.004), Vector3(x, -size.y - 0.072, -0.002), "black_metal", 0.001)
 		k.tube([Vector3(x, -size.y - 0.130, -0.006), Vector3(x, -size.y - 0.075, -0.045), Vector3(x, -size.y - 0.006, -size.z + 0.045)], 0.0045, Kit.HERE, "black_metal")
-	LivingTools.build(k, root, "WallShelf")
+	k.place(root)
 	Kit.solid(root, size, at * Kit.put(0, -size.y * 0.5, -size.z * 0.5), &"wood", Mats.color("oak", Color(0.80, 0.70, 0.60)))
 
 
@@ -72,7 +72,7 @@ const CUSHION := 0.068
 
 ## A bench below the window with two drawers and a long cushion. at: floor in the middle of its back. Returns the drawers.
 static func window_seat(root: Node3D, at: Transform3D) -> Array[Leaf]:
-	var k := Kit.new()
+	var k := LivingKit.start("WindowSeat")
 	k.frame = at
 	var white := Mats.of("painted_wood")
 	var s := SEAT
@@ -88,7 +88,7 @@ static func window_seat(root: Node3D, at: Transform3D) -> Array[Leaf]:
 	pad.piping(1, 1.0, 0.0036).piping(1, -1.0, 0.0036)
 	for i in 8:                          # quilting buttons
 		for z: float in [-0.13, -0.31]: k.sphere(Vector3(0.0085, 0.0035, 0.0085), Vector3((i - 3.5) * 0.26, s.y + CUSHION - 0.001, z), cloth, 10)
-	LivingTools.build(k, root, "WindowSeat")
+	k.place(root)
 	var gi := Color(0.90, 0.88, 0.85)
 	Kit.solid(root, Vector3(s.x, 0.024 + CUSHION - 0.012, s.z), at * Kit.put(0, s.y - 0.024 + (CUSHION + 0.012) * 0.5, -s.z * 0.5), &"fabric", Mats.color("linen", Color(0.80, 0.60, 0.30)))
 	for x: float in [-1.0, 0.0, 1.0]: Kit.solid(root, Vector3(0.022, s.y - 0.024, s.z - 0.012), at * Kit.put(x * (s.x - 0.022) * 0.5, (s.y - 0.024) * 0.5, -s.z * 0.5 + 0.006), &"wood", gi)

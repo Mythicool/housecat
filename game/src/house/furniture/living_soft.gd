@@ -16,6 +16,7 @@ var fold: float
 var step: float
 var grain := -1
 var bend: Callable
+var known := false
 var _noise := FastNoiseLite.new()
 
 
@@ -24,6 +25,11 @@ static func block(k: Kit, size: Vector3, at: Variant, mat: Variant, o := {}) -> 
 	s.k = k
 	s.at = at
 	s.mat = mat
+	var mem := k as LivingKit
+	s.known = mem != null and mem.known
+	if s.known:                              # its mesh is kept in a file, only the material counts
+		mem.only(mat)
+		return s
 	s.half = size * 0.5
 	s.r = minf(o.get("radius", 0.035), minf(size.x, minf(size.y, size.z)) * 0.499)
 	s.bulge = o.get("bulge", Vector3(0.008, 0.008, 0.008))
@@ -44,10 +50,14 @@ static func block(k: Kit, size: Vector3, at: Variant, mat: Variant, o := {}) -> 
 
 ## A cord along the edge between one face (axis 0 x, 1 y, 2 z, side 1 or -1) and its neighbours.
 func piping(axis: int, side: float, radius: float, cord: Variant = null) -> LivingSoft:
-	var pts := []
-	for p in rim(axis, side): pts.append(p)
-	pts.append(pts[0])
+	var pts := [Vector3.ZERO]
+	if not known:
+		pts.clear()
+		for p in rim(axis, side): pts.append(p)
+		pts.append(pts[0])
+	if k is LivingKit: (k as LivingKit).quiet = true
 	k.tube(pts, radius, at, cord if cord != null else mat, false, 0, 7)
+	if k is LivingKit: (k as LivingKit).quiet = false
 	return self
 
 

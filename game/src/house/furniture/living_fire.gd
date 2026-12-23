@@ -3,7 +3,7 @@ extends Node3D
 ## The brick chimney with a log fire that lives: it burns high in the evening, low by day, and only glows in the night. `at` is the floor at the wall, below the middle, it looks towards -z.
 ## fire.strength is 0 (cold) .. 1 (a good fire). It follows FIRE as long as `automatic` is true. The light of the flames flickers with them.
 
-const WIDE := 1.44
+const WIDE := 1.433                        ## six bricks, half a brick and the joints between them
 const DEEP := 0.42
 const OPEN := Vector2(0.74, 0.65)          ## the opening, its top lies on a joint
 const ROW := Plan.CEIL / 36.0
@@ -40,7 +40,7 @@ static func make(root: Node3D, at: Transform3D) -> LivingFire:
 
 # =====================================================================  bricks and beam
 func _chimney() -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("Chimney")
 	var clay := Mats.of("terracotta", Color(0.84, 0.80, 0.82))
 	var mortar := Mats.of("plaster", Color(0.52, 0.485, 0.44))
 	var rng := RandomNumberGenerator.new()
@@ -57,6 +57,7 @@ func _chimney() -> void:
 		_face(k, Vector3(s * x, 0, 0 if s > 0.0 else z), Vector3(s * x, 0, z if s > 0.0 else 0.0), Plan.CEIL, mortar)
 	_face(k, Vector3(o.x, o.y, z), Vector3(-o.x, o.y, z), Plan.CEIL, mortar)
 	k.shift = true
+	k.quiet = true                             # the mortar behind them throws the same shadow
 	for row in 36:
 		var y := (row + 0.5) * ROW
 		var even := row % 2 == 0
@@ -79,6 +80,7 @@ func _chimney() -> void:
 	for i in 10:
 		k.tint = _clay_color(rng, (i - 4.5) * 0.074, 0.75)
 		k.box(Vector3(BRICK.y, ROW * 3.0 - JOINT, BRICK.z), Transform3D(Basis(Vector3(0, 0, 1), rng.randf_range(-0.006, 0.006)), Vector3((i - 4.5) * 0.074, o.y + ROW * 1.5, -DEEP + BRICK.z * 0.5 - 0.004 + rng.randf_range(-0.001, 0.001))), clay, 0.005)
+	k.quiet = false
 	k.tint = Color.WHITE
 	k.box(Vector3(OPEN.x + 0.12, 0.006, 0.09), Vector3(0, o.y + 0.002, -DEEP + 0.055), "black_metal", 0.001)
 	_firebox(k)
@@ -93,7 +95,7 @@ func _chimney() -> void:
 		var pts := []
 		for q: Array in prof: pts.append(Vector2(q[0], q[1]))
 		k.extrude(pts, 0.075, Transform3D(Basis(Vector3(0, 0, -1), Vector3.UP, Vector3(1, 0, 0)), Vector3(s * 0.56, SHELF - 0.115 - 0.174, -DEEP + 0.002)), oak, 0.004)
-	LivingTools.build(k, self, "Chimney")
+	k.place(self)
 	_stockings()
 	var red := Color(0.47, 0.32, 0.27)
 	for s: float in [-1.0, 1.0]: Kit.solid(self, Vector3((WIDE - OPEN.x) * 0.5, Plan.CEIL, DEEP), Vector3(s * (WIDE + OPEN.x) * 0.25, Plan.CEIL * 0.5, -DEEP * 0.5), &"stone", red)
@@ -176,7 +178,7 @@ func _fire() -> void:
 	# coals: a heap of lumps, hot in the middle
 	k.tint = Color(0.8, 0.75, 0)
 	k.sheet(26, 12, func(u: float, v: float) -> Vector3:
-		var p := Vector2((0.5 - u) * 0.56, (v - 0.5) * 0.30)
+		var p := Vector2((u - 0.5) * 0.56, (v - 0.5) * 0.30)
 		var h := 0.030 * exp(-pow(p.x / 0.2, 2.0) - pow(p.y / 0.12, 2.0)) + 0.012 * sin(p.x * 61.0 + p.y * 40.0) * sin(p.y * 73.0)
 		return Vector3(p.x, HEARTH + 0.004 + maxf(h, 0.0), z + p.y), Kit.HERE, _coal, Vector2(0.56, 0.30))
 	for i in 70:
@@ -203,6 +205,7 @@ func _fire() -> void:
 	add_child(_tongues)
 	World.light.add_lamp(&"fire", self, Color(1.0, 0.60, 0.29), 1.15, 6.0, Vector3(0, 0.33, -0.31))
 	World.light.switch(&"fire", true)
+	(World.light.lamps[&"fire"].light as Light3D).shadow_blur = 3.2          # flames are wide
 
 
 ## Upright cards for the flames. The shader turns them to the eye.
@@ -268,7 +271,7 @@ func _process(dt: float) -> void:
 # =====================================================================  things around it
 ## Three knitted stockings hang from the beam.
 func _stockings() -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("Stockings")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6
 	for s: Array in [[-0.36, Color(0.70, 0.12, 0.10), Color(0.95, 0.92, 0.86)], [-0.08, Color(0.90, 0.87, 0.79), Color(0.62, 0.11, 0.10)], [0.21, Color(0.20, 0.33, 0.24), Color(0.95, 0.92, 0.86)]]:
@@ -287,24 +290,24 @@ func _stockings() -> void:
 			var p: Vector2 = (line[i] as Vector2).cubic_interpolate(line[i + 1], line[maxi(i - 1, 0)], line[mini(i + 2, line.size() - 1)], t)
 			var d := ((line[mini(i + 1, line.size() - 1)] as Vector2) - (line[maxi(i - 1, 0)] as Vector2)).normalized().lerp(((line[mini(i + 2, line.size() - 1)] as Vector2) - (line[i] as Vector2)).normalized(), t).normalized()
 			var side := Vector2(-d.y, d.x)
-			var a := TAU * u
+			var a := -TAU * u
 			var w := side * cos(a) * lerpf(wide[i], wide[i + 1], t)
 			return Vector3(p.x + w.x, p.y + w.y, sin(a) * lerpf(thick[i], thick[i + 1], t) + 0.004 * sin(p.y * 40.0 + a * 2.0))
 		k.sheet(22, 26, body, Kit.HERE, knit, Vector2(0.27, 0.52))
 		k.tint = s[2]
 		k.sheet(22, 5, func(u: float, v: float) -> Vector3:
-			var a := TAU * u
+			var a := -TAU * u
 			return Vector3(cos(a) * (0.0765 + 0.003 * sin(v * PI)), 0.006 - v * 0.072, sin(a) * (0.0290 + 0.003 * sin(v * PI))), Kit.HERE, Mats.of("terry", Color.WHITE), Vector2(0.27, 0.07))
-		k.lathe([[0.0, 0.0], [1.0, 0.0]], Transform3D(Basis.from_scale(Vector3(0.074, 1, 0.026)), Vector3(0, -0.004, 0)), Mats.of("terry", Color.WHITE), 0.0, 18)
+		k.lathe([[1.0, 0.0], [0.0, 0.0]], Transform3D(Basis.from_scale(Vector3(0.074, 1, 0.026)), Vector3(0, -0.004, 0)), Mats.of("terry", Color.WHITE), 0.0, 18)
 		k.tube([Vector3(-0.060, -0.004, 0), Vector3(-0.066, 0.030, 0.004), Vector3(-0.058, 0.044, 0.010), Vector3(-0.050, 0.030, 0.004), Vector3(-0.056, -0.004, 0)], 0.0028, Kit.HERE, Mats.of("terry", Color.WHITE), true, 0, 6)
 		k.tint = Color.WHITE
 		k.tube([Vector3(-0.058, 0.070, 0.050), Vector3(-0.058, 0.060, 0.020), Vector3(-0.058, 0.036, 0.006), Vector3(-0.058, 0.044, -0.006)], 0.0022, Kit.HERE, "brass", true, 2, 7)
-	LivingTools.build(k, self, "Stockings")
+	k.place(self)
 
 
 ## Poker, shovel and brush on an iron stand.
 func _tools() -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("FireTools")
 	k.frame = Kit.put(-0.585, HEARTH, -DEEP - 0.20)
 	var iron := Mats.of("black_metal")
 	var brass := Mats.of("brass", Color(0.92, 0.88, 0.80))
@@ -324,13 +327,13 @@ func _tools() -> void:
 			2:
 				k.lathe([[0.0, 0.0], [0.030, 0.0], [0.033, 0.075], [0.026, 0.090], [0.0, 0.092]], h + Vector3(0, 0.040, 0), Mats.of("sisal", Color(0.45, 0.34, 0.24)), 0.002)
 				k.lathe([[0.0, 0.0], [0.027, 0.0], [0.025, 0.018], [0.008, 0.026], [0.0, 0.026]], h + Vector3(0, 0.128, 0), iron, 0.001)
-	LivingTools.build(k, self, "FireTools")
+	k.place(self)
 	Kit.solid(self, Vector3(0.15, 0.62, 0.15), k.frame * Kit.put(0, 0.31, 0), &"metal")
 
 
 ## A basket of birch wood beside the fire.
 func _wood() -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("LogBasket")
 	k.frame = Kit.put(0.585, HEARTH, -DEEP - 0.215)
 	k.lathe([[0.0, 0.0], [0.135, 0.0], [0.150, 0.02], [0.168, 0.11], [0.174, 0.200], [0.166, 0.200], [0.160, 0.11], [0.142, 0.025], [0.0, 0.012]], Kit.HERE, "wicker", 0.002, 44)
 	for y: float in [0.200, 0.010]:
@@ -342,7 +345,7 @@ func _wood() -> void:
 	rng.seed = 13
 	for l: Array in [[-0.055, -0.050, 0.042, 5.0, -3.0], [0.030, -0.062, 0.038, -4.0, -5.0], [0.062, 0.020, 0.044, -8.0, 3.0], [-0.020, 0.040, 0.046, 3.0, 6.0], [-0.075, 0.025, 0.032, 9.0, 4.0], [0.015, -0.010, 0.030, -2.0, -4.0]]:
 		log_(k, rng, Kit.put(l[0], 0.030, l[1], rng.randf() * 360.0, l[4], l[3]), l[2], rng.randf_range(0.30, 0.37), rng.randf() < 0.6)
-	LivingTools.build(k, self, "LogBasket")
+	k.place(self)
 	Kit.solid(self, Vector3(0.29, 0.23, 0.29), k.frame * Kit.put(0, 0.115, 0), &"wood", Color(0.40, 0.29, 0.18))
 
 

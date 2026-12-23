@@ -50,7 +50,7 @@ void fragment() {
 	pile = normalize(NORMAL + TANGENT * lie.x + BINORMAL * lie.y);
 	float vf = dot(VIEW, pile);
 	float flank = sqrt(max(1.0 - vf * vf, 0.0));
-	float bright = mix(0.30, 1.16, pow(flank, 1.7));
+	float bright = mix(0.36, 1.20, pow(flank, 1.6));
 	vec3 a = c.rgb * tint.rgb * COLOR.rgb;
 	vec3 pale = mix(a, vec3(dot(a, vec3(0.2126, 0.7152, 0.0722))), 0.22) * 2.1 + 0.015;
 	a = mix(a * bright, pale, 0.62 * sheen * pow(flank, 6.0));

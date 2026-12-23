@@ -9,7 +9,7 @@ const SHADE := Color(0.95, 0.89, 0.77)
 
 ## Oak, three planks wide, with a lower shelf of slats where a cat can lie.
 static func coffee(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("CoffeeTable")
 	k.frame = at
 	var oak := Mats.of("oak", Color(0.90, 0.84, 0.76))
 	var s := COFFEE
@@ -28,7 +28,7 @@ static func coffee(root: Node3D, at: Transform3D) -> void:
 	# lower shelf: two rails and nine slats with gaps
 	for z: float in [-1.0, 1.0]: k.rod(Vector3(-s.x * 0.5 + 0.055, 0.145, z * (s.z * 0.5 - 0.043)), Vector3(s.x * 0.5 - 0.055, 0.145, z * (s.z * 0.5 - 0.043)), 0.009, oak)
 	for i in 13: k.box(Vector3(0.046, 0.011, s.z - 0.090), Vector3((i - 6) * 0.0745, 0.1585, 0), oak, 0.002)
-	LivingTools.build(k, root, "CoffeeTable")
+	k.place(root)
 	var gi := Mats.color("oak", Color(0.90, 0.84, 0.76))
 	Kit.solid(root, Vector3(s.x, 0.030, s.z), at * Kit.put(0, s.y - 0.015, 0), &"wood", gi)
 	Kit.solid(root, Vector3(0.95, 0.014, s.z - 0.09), at * Kit.put(0, 0.157, 0), &"wood")
@@ -38,7 +38,7 @@ static func coffee(root: Node3D, at: Transform3D) -> void:
 
 ## A small round walnut table on three legs.
 static func side(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("SideTable")
 	k.frame = at
 	var y := SIDE_H
 	k.lathe([[0.0, y - 0.024], [0.205, y - 0.024], [0.222, y - 0.012], [0.222, y - 0.004], [0.216, y], [0.206, y - 0.0025], [0.0, y - 0.003]], Kit.HERE, "walnut", 0.0015, 56)
@@ -46,20 +46,20 @@ static func side(root: Node3D, at: Transform3D) -> void:
 		var a := TAU * i / 3.0 + 0.4
 		k.tube([Vector3(cos(a) * 0.125, y - 0.022, sin(a) * 0.125), Vector3(cos(a) * 0.195, 0.0, sin(a) * 0.195)], [0.0165, 0.0095], Kit.HERE, "walnut", false, 1, 16)
 	k.lathe([[0.0, y - 0.050], [0.14, y - 0.050], [0.15, y - 0.045], [0.15, y - 0.022]], Kit.HERE, "walnut", 0.002, 40)
-	LivingTools.build(k, root, "SideTable")
+	k.place(root)
 	Kit.solid(root, Vector3(0.38, 0.026, 0.38), at * Kit.put(0, y - 0.014, 0), &"wood", Mats.color("walnut"))
 
 
 ## Three legs of birch that carry a plant pot. Returns the height of the ring.
 static func stand(root: Node3D, at: Transform3D, h := 0.46, r := 0.125) -> float:
-	var k := Kit.new()
+	var k := LivingKit.start("PlantStand")
 	k.frame = at
 	var wood := Mats.of("birch", Color(0.92, 0.84, 0.74))
 	for i in 4:
 		var a := TAU * (i + 0.5) / 4.0
 		k.box(Vector3(0.022, h + 0.09, 0.030), Transform3D(Basis(Vector3.UP, -a), Vector3(cos(a) * (r + 0.012), (h + 0.09) * 0.5, sin(a) * (r + 0.012))), wood, 0.004)
 	for a: float in [45.0, -45.0]: k.box(Vector3(r * 2.0 + 0.004, 0.026, 0.020), Kit.put(0, h - 0.013 - (0.0 if a > 0.0 else 0.0262), 0, a), wood, 0.002)
-	LivingTools.build(k, root, "PlantStand")
+	k.place(root)
 	return h
 
 
@@ -89,6 +89,7 @@ static func floor_lamp(root: Node3D, at: Transform3D) -> void:
 	Kit.solid(root, Vector3(0.20, 0.022, 0.20), at * Kit.put(0, 0.011, 0), &"metal")
 	Kit.solid(root, Vector3(0.024, 1.40, 0.024), at * Kit.put(0, 0.70, 0), &"metal")
 	World.light.add_lamp(&"floor_lamp", n, Color(1.0, 0.86, 0.68), 0.80, 6.0, Vector3(0, 1.49, 0))
+	LivingShade.soften(&"floor_lamp", 57.0, 125.0)
 
 
 ## Glazed clay with a linen shade, for a cabinet. Id: table_lamp. `at` is the place it stands on.
@@ -107,6 +108,7 @@ static func table_lamp(root: Node3D, at: Transform3D) -> void:
 	k.build(n, "Body")
 	Kit.solid(root, Vector3(0.12, 0.24, 0.12), at * Kit.put(0, 0.12, 0), &"ceramic")
 	World.light.add_lamp(&"table_lamp", n, Color(1.0, 0.86, 0.68), 0.55, 4.5, Vector3(0, 0.365, 0))
+	LivingShade.soften(&"table_lamp", 47.0, 124.0)
 
 
 ## outer: lower and upper edge of the cloth [radius, height]

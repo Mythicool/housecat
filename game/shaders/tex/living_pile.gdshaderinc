@@ -15,7 +15,7 @@ Surf surface(vec2 uv) {
 	tall *= mix(0.72, 1.0, smoothstep(0.0, 0.16, c.edge));
 	Surf s;
 	s.h = tall * 9.0;
-	s.col = vec3(0.90, 0.865, 0.79) * (0.90 + 0.13 * r.z) * (0.88 + 0.14 * fib) * (0.95 + 0.07 * ply);
+	s.col = vec3(0.93, 0.90, 0.84) * (0.90 + 0.13 * r.z) * (0.88 + 0.14 * fib) * (0.95 + 0.07 * ply);
 	s.rough = 0.95;
 	s.ao = 0.7 + 0.3 * body; s.mask = tall;
 	return s;

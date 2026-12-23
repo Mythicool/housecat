@@ -28,7 +28,7 @@ float words(vec2 p, float seed, float count) {
 	if (f.x > 1.0) return 0.0;
 	float k = floor(rnd(n, seed + 3.0) * 8.0);
 	vec2 a = abs(f - 0.5);
-	float w = 0.13;
+	float w = 0.105;
 	float left = step(f.x, w * 1.4), right = step(1.0 - w * 1.4, f.x), low = step(f.y, w), high = step(1.0 - w, f.y), mid = step(a.y, w * 0.5), post = step(a.x, w * 0.7);
 	float ring = step(0.5 - w * 1.4, length(a * vec2(1.0, 0.98))) * step(length(a * vec2(1.0, 0.98)), 0.51);
 	float slant = step(abs(f.x - f.y), w), back = step(abs(f.x - 1.0 + f.y), w);
@@ -64,13 +64,13 @@ void fragment() {
 	}
 	if (a > 0.45 && a < 0.75) field = step(0.15, y) * step(y, 0.15 + 0.20 + 0.25 * b);      // a coloured field behind the title
 	// title: runs down along the back on narrow books, stands across on thick ones
-	float size = 0.44 + 0.14 * d;
+	float size = 0.26 + 0.20 * d;                                    // height of the letters over the width of the back
 	float room = tall * 0.56;
 	float letters = floor(room / (size * 0.72));
 	float t = 0.0;
 	if (tall > 3.4) {
-		t = words(vec2((p.y - tall * 0.17) / (size * 0.72), 1.0 - (0.5 + (0.5 - p.x) / size)), id, min(letters, 7.0 + floor(9.0 * b)));
-		t = max(t, words(vec2((p.y - tall * 0.80) / (0.26 * 0.72), 1.0 - (0.5 + (0.5 - p.x) / 0.26)), id + 50.0, min(floor(tall * 0.13 / (0.26 * 0.72)), 8.0)));
+		t = words(vec2((p.y - tall * 0.17) / (size * 0.72), 1.0 - (0.5 + (0.5 - p.x) / size)), id, min(letters, 9.0 + floor(14.0 * b)));
+		t = max(t, words(vec2((p.y - tall * 0.78) / (0.20 * 0.72), 1.0 - (0.5 + (0.5 - p.x) / 0.20)), id + 50.0, min(floor(tall * 0.13 / (0.20 * 0.72)), 9.0)));
 	} else {
 		for (int i = 0; i < 3; i++) t = max(t, words(vec2((p.x - 0.14) / 0.135, 1.0 - (p.y - tall * 0.20 - float(i) * 0.24) / 0.17), id + float(i) * 7.0, 5.0 - float(i)));
 		t = max(t, words(vec2((p.x - 0.22) / 0.10, 1.0 - (p.y - tall * 0.72) / 0.11), id + 40.0, 5.0));

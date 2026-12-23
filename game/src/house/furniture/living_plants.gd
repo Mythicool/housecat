@@ -6,14 +6,14 @@ static var _stalk: Material
 
 
 static func monstera(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("Monstera")
 	k.frame = at
 	_stalk = Mats.of("leaf", Color(0.95, 1.05, 0.75), 0.6)
 	# a big glazed pot on a dish
 	var glaze := Mats.of("glazed_ceramic", Color(0.86, 0.80, 0.70))
 	k.lathe([[0.0, 0.0], [0.155, 0.0], [0.180, 0.012], [0.186, 0.024], [0.178, 0.024], [0.150, 0.008], [0.0, 0.008]], Kit.HERE, "terracotta", 0.002, 48)
 	k.lathe([[0.0, 0.012], [0.112, 0.012], [0.122, 0.020], [0.158, 0.17], [0.172, 0.285], [0.176, 0.300], [0.166, 0.306], [0.158, 0.290], [0.150, 0.262], [0.0, 0.262]], Kit.HERE, glaze, 0.003, 52)
-	k.sheet(20, 6, func(u: float, v: float) -> Vector3: return Vector3(cos(TAU * u) * v * 0.156, 0.268 + 0.012 * sin(u * 25.0) * v * (1.0 - v) + 0.010 * (1.0 - v), sin(TAU * u) * v * 0.156), Kit.HERE, "soil", Vector2(0.95, 0.16))
+	k.sheet(20, 6, func(u: float, v: float) -> Vector3: return Vector3(cos(TAU * u) * v * 0.156, 0.268 + 0.012 * sin(u * 25.0) * v * (1.0 - v) + 0.010 * (1.0 - v), -sin(TAU * u) * v * 0.156), Kit.HERE, "soil", Vector2(0.95, 0.16))
 	k.rod(Vector3(0.02, 0.24, 0.03), Vector3(0.035, 1.18, 0.05), 0.017, Mats.of("bark"), 2)      # moss pole
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 9
@@ -37,13 +37,15 @@ static func monstera(root: Node3D, at: Transform3D) -> void:
 		k.tint = Color(0.60, 0.47, 0.33)
 		k.tube([Vector3(0.03, y, 0.04), Vector3(0.03 + cos(a) * 0.07, y - 0.05, 0.04 + sin(a) * 0.07), Vector3(cos(a) * 0.10, y - 0.20, sin(a) * 0.10), Vector3(cos(a) * 0.09, 0.27, sin(a) * 0.09)], 0.0035, Kit.HERE, _stalk, true, 0, 5)
 	k.tint = Color.WHITE
-	LivingTools.build(k, root, "Monstera")
+	k.place(root)
 	Kit.solid(root, Vector3(0.27, 0.27, 0.27), at * Kit.put(0, 0.135, 0), &"ceramic", Color(0.75, 0.70, 0.61))
 	Kit.solid(root, Vector3(0.60, 0.62, 0.60), at * Kit.put(0, 0.95, 0), &"plant", Color(0.22, 0.34, 0.14), 0)      # only for the light: a cat walks through leaves
 
 
 ## A leaf of about `size` metres, hanging from the end of its stalk. Every half is made of fingers that grow together near the middle vein.
-static func _monstera_leaf(k: Kit, rng: RandomNumberGenerator, tip: Vector3, out: Vector3, size: float, droop: float) -> void:
+static func _monstera_leaf(k: LivingKit, rng: RandomNumberGenerator, tip: Vector3, out: Vector3, size: float, droop: float) -> void:
+	var leaf := Mats.of("leaf", Color.WHITE, 0.42)
+	if k.known: return k.only(leaf)
 	var side := out.cross(Vector3.UP).normalized()
 	var roll := rng.randf_range(-0.3, 0.3)
 	# the leaf plane: `down` runs along the middle vein, `up` is its upper side
@@ -53,8 +55,6 @@ static func _monstera_leaf(k: Kit, rng: RandomNumberGenerator, tip: Vector3, out
 	up = up.rotated(down, roll)
 	var fingers := 6 if size > 0.29 else 5
 	var green := Color(0.80, 0.95, 0.72).lerp(Color(1.05, 1.12, 0.62), rng.randf() * 0.5)
-	var leaf := Mats.of("leaf")
-	var hole := rng.randf()
 	for s: float in [-1.0, 1.0]:
 		for i in fingers:
 			var a := i / float(fingers)
@@ -71,13 +71,17 @@ static func _monstera_leaf(k: Kit, rng: RandomNumberGenerator, tip: Vector3, out
 				var fall := size * (0.10 * v * v + 0.20 * f * f)
 				var fold := 0.10 * size * v * (1.0 - v)                                  # both halves rise a little from the middle vein
 				var quilt := 0.012 * size * sin(PI * u) * sin(PI * clampf(v * 1.3, 0.0, 1.0))
-				var end := 1.0 - 0.06 * pow(absf(u - 0.5) * 2.0, 2.0) * smoothstep(0.7, 1.0, v)
+				var end := 1.0 - (0.16 if cut > 0.0 else 0.05) * pow(absf(u - 0.5) * 2.0, 2.4) * smoothstep(0.55, 1.0, v)
 				return tip + side * (s * w * v * end) + down * (along + back + 0.22 * size * v * v * f) + up * (fold - fall + quilt)
 			k.tint = green * rng.randf_range(0.93, 1.06)
 			k.tint.a = 1.0
 			k.sheet(4, 7, part, Kit.HERE, leaf, Vector2(size / fingers, size * 0.56))
+			var rib := []
+			for j in 6: rib.append((part.call(0.5, j / 5.0 * 0.93) as Vector3) + up * 0.0008)
+			k.tint = Color(1.45, 1.40, 1.05)
+			k.tube(rib, [size * 0.0060, size * 0.0050, size * 0.0042, size * 0.0032, size * 0.0022, size * 0.0010], Kit.HERE, leaf, false, 0, 4)
 	# middle vein
-	k.tint = Color(1.5, 1.45, 1.15)
+	k.tint = Color(1.6, 1.55, 1.2)
 	var line := []
 	for i in 7:
 		var f := i / 6.0
@@ -88,11 +92,11 @@ static func _monstera_leaf(k: Kit, rng: RandomNumberGenerator, tip: Vector3, out
 
 ## Heart shaped leaves on long vines that hang over the edge of a shelf (towards -z).
 static func pothos(root: Node3D, at: Transform3D, falls := [0.62, 0.85, 0.45, 0.70, 0.34]) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("Pothos")
 	k.frame = at
 	var stalk := Mats.of("leaf", Color(1.0, 1.05, 0.7), 0.6)
 	k.lathe([[0.0, 0.0], [0.050, 0.0], [0.054, 0.004], [0.070, 0.095], [0.073, 0.112], [0.067, 0.115], [0.064, 0.098], [0.0, 0.096]], Kit.HERE, Mats.of("glazed_ceramic", Color(0.55, 0.60, 0.62)), 0.002, 40)
-	k.lathe([[0.0, 0.102], [0.03, 0.103], [0.066, 0.099]], Kit.HERE, "soil", 0.0, 24)
+	k.lathe([[0.066, 0.099], [0.03, 0.103], [0.0, 0.102]], Kit.HERE, "soil", 0.0, 24)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 17
 	for i in 16:                                    # leaves of the crown
@@ -121,10 +125,11 @@ static func pothos(root: Node3D, at: Transform3D, falls := [0.62, 0.85, 0.45, 0.
 			k.tube([line[j], line[j] + d * 0.015 + Vector3(0, 0.014, 0), q], 0.0011, Kit.HERE, stalk, true, 0, 4)
 			_heart(k, rng, q, d, rng.randf_range(0.050, 0.082) * (1.0 - 0.35 * j / line.size()))
 	k.tint = Color.WHITE
-	LivingTools.build(k, root, "Pothos")
+	k.place(root)
 
 
-static func _heart(k: Kit, rng: RandomNumberGenerator, at: Vector3, out: Vector3, size: float) -> void:
+static func _heart(k: LivingKit, rng: RandomNumberGenerator, at: Vector3, out: Vector3, size: float) -> void:
+	if k.known: return k.only("leaf")
 	var droop := rng.randf_range(0.5, 1.2)
 	var side := out.cross(Vector3.UP).normalized()
 	var down := (out * cos(droop) - Vector3.UP * sin(droop)).normalized()
@@ -138,16 +143,16 @@ static func _heart(k: Kit, rng: RandomNumberGenerator, at: Vector3, out: Vector3
 
 
 static func fern(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("Fern")
 	k.frame = at
 	k.lathe([[0.0, 0.0], [0.080, 0.0], [0.085, 0.005], [0.108, 0.150], [0.116, 0.152], [0.118, 0.182], [0.106, 0.184], [0.102, 0.155], [0.0, 0.150]], Kit.HERE, "terracotta", 0.002, 44)
-	k.lathe([[0.0, 0.160], [0.05, 0.161], [0.103, 0.156]], Kit.HERE, "soil", 0.0, 24)
+	k.lathe([[0.103, 0.156], [0.05, 0.161], [0.0, 0.160]], Kit.HERE, "soil", 0.0, 24)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 23
-	var leaf := Mats.of("leaf", Color(1.0, 1.0, 0.85), 0.5)
-	for i in 34:
+	var leaf := Mats.of("leaf", Color(1.15, 1.22, 0.70), 0.35)
+	for i in 46:
 		var a := i * 2.39996 + rng.randf_range(-0.2, 0.2)
-		var inner := i / 34.0
+		var inner := i / 46.0
 		var out := Vector3(cos(a), 0, sin(a))
 		var long := lerpf(0.30, 0.42, rng.randf()) * lerpf(0.65, 1.0, inner)
 		var rise := lerpf(1.35, 0.62, inner)                     # inner fronds stand, outer ones hang over
@@ -161,7 +166,7 @@ static func fern(root: Node3D, at: Transform3D) -> void:
 		k.tint = Color(0.80, 0.85, 0.45)
 		k.tube(line, [0.0018, 0.0016, 0.0015, 0.0014, 0.0013, 0.0012, 0.0011, 0.0010, 0.0009, 0.0008, 0.0007, 0.0006, 0.0005], Kit.HERE, leaf, false, 0, 4)
 		k.tint = Color(1.05, 1.18, 0.70).lerp(Color(0.80, 0.98, 0.60), rng.randf())
-		var pairs := 21
+		var pairs := 27
 		var v := PackedVector3Array()
 		var n := PackedVector3Array()
 		var t := PackedVector4Array()
@@ -174,10 +179,10 @@ static func fern(root: Node3D, at: Transform3D) -> void:
 			var p: Vector3 = (line[m] as Vector3).lerp(line[m + 1], g - m)
 			var d := ((line[m + 1] as Vector3) - (line[m] as Vector3)).normalized()
 			var up := side.cross(d).normalized()
-			var len := long * 0.20 * pow(sin(PI * pow(f * 0.94 + 0.04, 0.75)), 0.8)
+			var len := long * 0.235 * pow(sin(PI * pow(f * 0.94 + 0.04, 0.75)), 0.8)
 			for s: float in [-1.0, 1.0]:
 				var way := (side * s + d * 0.42 - up * 0.22).normalized()
-				var w := long * 0.021
+				var w := long * 0.026
 				var base := v.size()
 				# a small leaf of four triangles, bent down at its end
 				for q: Array in [[0.0, -0.8, 0.0], [0.0, 0.8, 0.0], [0.45, -1.0, 0.015], [0.45, 1.0, 0.015], [1.0, 0.1, -0.10]]:
@@ -191,5 +196,5 @@ static func fern(root: Node3D, at: Transform3D) -> void:
 			t[j] = Vector4(w.x, w.y, w.z, 1.0)
 		k.raw(leaf, k.frame, v, n, t, uv, tri)
 	k.tint = Color.WHITE
-	LivingTools.build(k, root, "Fern")
+	k.place(root)
 	Kit.solid(root, Vector3(0.18, 0.17, 0.18), at * Kit.put(0, 0.085, 0), &"ceramic")

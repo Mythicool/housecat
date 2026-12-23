@@ -33,9 +33,8 @@ static func steps() -> Array:
 			LivingPiano.make(root(), place(&"piano"))
 			LivingPiano.stool(root(), place(&"stool"))},
 		{"at": 310, "name": "Tangling cables", "run": func() -> void:
-			var media: GDScript = load("res://src/house/furniture/living_media.gd") if ResourceLoader.exists("res://src/house/furniture/living_media.gd") else null
-			if media: media.television(root(), place(&"tv"))
-			if media: media.records(root(), place(&"records"))
+			LivingMedia.television(root(), place(&"tv"))
+			LivingMedia.records(root(), place(&"records"))
 			LivingTables.table_lamp(root(), place(&"records") * Kit.put(0.37, LivingThings.RECORDS, 0.04, 30))},
 		{"at": 312, "name": "Watering the plants", "run": func() -> void:
 			var r := root()
@@ -50,6 +49,8 @@ static func steps() -> Array:
 			LivingCat.basket(r, place(&"toys"))},
 		{"at": 319, "name": "Trimming the lamps", "run": func() -> void:
 			root().add_child(LivingHours.new())
+			LivingShade.soften(&"ceiling_living", 64.0, 116.0, Color(0.23, 0.18, 0.125), 0.55, 0.80)      # the linen drum on the ceiling
+			LivingShade.trim()
 			var on_shelf := func(what: StringName) -> Transform3D: return place(what) * (Kit.put(0, SHELF_Y, 0) if what == &"wall_shelf" else Kit.HERE)
 			LivingThings.stations(on_shelf)
 			LivingThings.list(on_shelf)},

@@ -5,7 +5,7 @@ extends RefCounted
 
 
 static func television(root: Node3D, at: Transform3D) -> Node3D:
-	var k := Kit.new()
+	var k := LivingKit.start("TelevisionCabinet")
 	k.frame = at
 	var wood := Mats.of("walnut")
 	var black := Mats.of("plastic", Color(0.035, 0.036, 0.040))
@@ -52,7 +52,7 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 	quad.size = Vector2(1.226, 0.690)
 	screen.mesh = quad
 	screen.material_override = Mats.plain(Color(0.010, 0.010, 0.012), 0.09)
-	screen.transform = at * Kit.put(0, 0.9255, -0.0555, 180)
+	screen.transform = at * Kit.put(0, 0.928, -0.0555, 180)
 	screen.add_to_group("tv_screen")
 	root.add_child(screen)
 	_glow(root, at * Kit.put(0.53, 0.570, -0.0558), Vector3(0.003, 0.002, 0.001), Color(1, 0.025, 0.01), 0.3, "Standby")
@@ -63,8 +63,9 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 		_speaker(k, wood, black, rubber, metal)
 		Kit.solid(root, Vector3(0.155, 0.265, 0.185), at * speaker_at * Kit.put(0, 0.1405, 0), &"wood", gi)
 	k.frame = at
+	k.quiet = true
 	_tv_wires(k, black, white, rubber, metal)
-	LivingTools.build(k, root, "TelevisionCabinet")
+	k.place(root)
 	return screen
 
 
@@ -77,11 +78,14 @@ static func _tv_door(root: Node3D, at: Transform3D, left: bool, wood: Material, 
 	var centre := sign_x * 0.263
 	k.box(Vector3(0.526, 0.278, 0.006), Vector3(centre, 0.139, 0), wood, 0.001)
 	for y: float in [0.009, 0.269]:
-		k.box(Vector3(0.526, 0.018, 0.012), Vector3(centre, y, -0.009), wood, 0.001)
+		k.extrude([[-0.263, -0.009], [0.263, -0.009], [0.263, 0.009], [-0.263, 0.009]],
+			0.012, Vector3(centre, y, -0.009), wood, 0.001)
 	for x: float in [0.009, 0.517]:
-		k.box(Vector3(0.018, 0.242, 0.012), Vector3(sign_x * x, 0.139, -0.009), wood, 0.001)
+		k.extrude([[-0.009, -0.121], [0.009, -0.121], [0.009, 0.121], [-0.009, 0.121]],
+			0.012, Vector3(sign_x * x, 0.139, -0.009), wood, 0.001, true)
 	for i in 30:
-		k.box(Vector3(0.010, 0.240, 0.012), Vector3(sign_x * (0.031 + i * 0.016), 0.139, -0.009), wood, 0.0008)
+		k.extrude([[-0.005, -0.120], [0.005, -0.120], [0.005, 0.120], [-0.005, 0.120]], 0.012,
+			Vector3(sign_x * (0.031 + i * 0.016), 0.139, -0.009), wood, 0.0008, true)
 	door.handle = Vector3(sign_x * 0.491, 0.145, -0.026)
 	k.rod(Vector3(sign_x * 0.491, 0.145, -0.015), door.handle, 0.003, brass)
 	k.sphere(0.007, door.handle, brass, 12)
@@ -130,7 +134,7 @@ static func _tv_wires(k: Kit, black: Material, white: Material, rubber: Material
 	k.tube([Vector3(0.35, 0.276, 0.379), Vector3(0.358, 0.20, 0.379), Vector3(0.38, 0.08, 0.374),
 		Vector3(0.40, 0.010, 0.369), Vector3(0.43, 0.0036, 0.315), Vector3(0.39, 0.0036, 0.281),
 		Vector3(0.34, 0.010, 0.30), Vector3(0.35, 0.023, 0.345)], 0.0036, Kit.HERE, white, true, 1, 6)
-	for x: float in [-0.44, 0.49]:
+	for x: float in [-0.62, 0.60]:
 		k.box(Vector3(0.095, 0.034, 0.056), Kit.put(x, 0.017, 0.311, x * 36), black, 0.004)
 	# Start points belong to the four TV plugs, console, router, box and speakers.
 	var starts: Array[Vector3] = [Vector3(-0.19, 0.690, 0.032), Vector3(-0.085, 0.690, 0.032),
@@ -141,15 +145,18 @@ static func _tv_wires(k: Kit, black: Material, white: Material, rubber: Material
 		var r := rng.randf_range(0.0022, 0.0036)
 		var start := starts[i]
 		var drop_x := clampf(start.x + rng.randf_range(-0.09, 0.09), -0.79, 0.79)
-		var lane := 0.241 + i * 0.012
+		var lane := 0.235 + i * 0.005
 		var end := Vector3(-0.003 + (i % 4) * 0.068, 0.073, 0.345)
-		if i >= 4: end = Vector3(rng.randf_range(-0.65, 0.66), r, rng.randf_range(0.25, 0.38))
-		var floor_y := r + (i % 3) * 0.008
+		if i >= 4: end = Vector3(rng.randf_range(-0.65, 0.66), r, rng.randf_range(0.25, 0.30))
+		if i == 4: end = Vector3(-0.62, 0.017, 0.28)
+		if i == 8: end = Vector3(0.60, 0.017, 0.28)
+		var floor_y := r + 0.001
+		if i == 5: end = Vector3(-0.407, 0.004, 0.30)
 		var points: Array = [start, Vector3(start.x, start.y + 0.008, 0.18),
 			Vector3(drop_x, maxf(start.y - 0.075, 0.14), lane), Vector3(drop_x + 0.025, 0.075, lane),
-			Vector3(drop_x + 0.05, floor_y + 0.010, lane), Vector3(drop_x + 0.09, floor_y, lane + 0.018),
-			Vector3(end.x + 0.09, floor_y, 0.380), Vector3(end.x - 0.06, floor_y, 0.285),
-			Vector3(end.x - 0.04, floor_y + 0.008, 0.258), end]
+			Vector3(drop_x + 0.05, floor_y + 0.008, lane), Vector3(drop_x + 0.09, floor_y + 0.002, lane + 0.018),
+			Vector3(end.x + 0.09, floor_y + (i % 3) * 0.006, 0.300), Vector3(end.x - 0.06, floor_y + 0.001, 0.250), end]
+		if i < 4: points.insert(points.size() - 1, Vector3(end.x, 0.09, 0.308))
 		# Leads from above must clear the rear edge of the cabinet's top.
 		if start.y > 0.5:
 			points[1] = Vector3(start.x, maxf(0.535, start.y - 0.10), 0.23)
@@ -159,9 +166,9 @@ static func _tv_wires(k: Kit, black: Material, white: Material, rubber: Material
 		if i == 7:
 			k.tint = Color(0.08, 0.23, 0.68)
 			cable_mat = white
-		k.tube(points, r, Kit.HERE, cable_mat, true, 1, 6 if i % 2 == 0 else 5)
+		k.tube(points, r, Kit.HERE, cable_mat, true, 1, 5)
 		k.tint = Color.WHITE
-		if i >= 4:
+		if i >= 4 and i != 5:
 			k.box(Vector3(0.011, 0.008, 0.022), end + Vector3(0, 0.004, 0), black, 0.001)
 			k.box(Vector3(0.008, 0.005, 0.006), end + Vector3(0, 0.004, -0.012), metal, 0.0)
 	# Four loose turns form an extension of the console lead, held at one point.
@@ -171,12 +178,16 @@ static func _tv_wires(k: Kit, black: Material, white: Material, rubber: Material
 			var a := TAU * j / 10.0
 			coil.append(Vector3(-0.47 + 0.063 * cos(a), 0.004 + (turn + j / 10.0) * 0.005, 0.30 + 0.045 * sin(a)))
 		k.tube(coil, 0.0022, Kit.HERE, rubber, true, 1, 5)
+	k.tube([Vector3(-0.407, 0.024, 0.30), Vector3(-0.395, 0.020, 0.31), Vector3(-0.37, 0.007, 0.32),
+		Vector3(-0.34, 0.003, 0.31), Vector3(-0.31, 0.003, 0.29), Vector3(-0.29, 0.004, 0.29)],
+		0.0022, Kit.HERE, rubber, true, 1, 5)
+	k.box(Vector3(0.012, 0.008, 0.022), Vector3(-0.29, 0.005, 0.29), black, 0.001)
 	k.box(Vector3(0.007, 0.028, 0.012), Vector3(-0.407, 0.014, 0.30), black, 0.0005)
 	k.box(Vector3(0.025, 0.001, 0.004), Kit.put(-0.393, 0.027, 0.30, 15), black, 0.0)
 
 
 static func records(root: Node3D, at: Transform3D) -> Dictionary:
-	var k := Kit.new()
+	var k := LivingKit.start("RecordCabinet")
 	k.frame = at
 	var wood := Mats.of("oak", Color(0.93, 0.86, 0.78))
 	var walnut := Mats.of("walnut")
@@ -230,7 +241,7 @@ static func records(root: Node3D, at: Transform3D) -> Dictionary:
 			Vector3(x - 0.02, 0.12, z), Vector3(x - 0.04, 0.005, z), Vector3(x - 0.12, 0.003, z),
 			Vector3(x - 0.17, 0.003, z - 0.015)], 0.0022, Kit.HERE, rubber, true, 1, 5)
 		k.box(Vector3(0.012, 0.007, 0.019), Vector3(x - 0.17, 0.004, z - 0.015), black, 0.001)
-	LivingTools.build(k, root, "RecordCabinet")
+	k.place(root)
 	return {"platter": platter, "arm": arm, "lid": lid}
 
 
@@ -300,7 +311,7 @@ static func _platter(root: Node3D, player: Transform3D, metal: Material, rubber:
 	platter.name = "Platter"
 	platter.transform = player * Kit.put(-0.042, 0.074, -0.003)
 	root.add_child(platter)
-	var k := Kit.new()
+	var k := LivingKit.start("Disc")
 	k.lathe([[0, 0], [0.148, 0], [0.150, 0.002], [0.150, 0.014], [0.148, 0.016], [0, 0.016]], Kit.HERE, metal, 0.0, 64)
 	# Individual dark dots catch the low view, without a texture or another material.
 	for row in 2:
@@ -319,7 +330,7 @@ static func _platter(root: Node3D, player: Transform3D, metal: Material, rubber:
 	k.lathe([[0.034, 0.0201], [0.037, 0.0201]], Kit.HERE, paper, 0.0, 48)
 	k.tint = Color.WHITE
 	k.cylinder(0.003, 0.013, Vector3(0, 0.0235, 0), metal, 0.0005)
-	LivingTools.build(k, platter, "Disc")
+	k.place(platter)
 	return platter
 
 
@@ -330,7 +341,7 @@ static func _tonearm(k: Kit, root: Node3D, player: Transform3D, black: Material,
 	root.add_child(arm)
 	k.cylinder(0.020, 0.012, Vector3(0.155, 0.079, 0.111), metal)
 	k.cylinder(0.009, 0.024, Vector3(0.155, 0.091, 0.111), black)
-	var a := Kit.new()
+	var a := LivingKit.start("Arm")
 	a.tube([Vector3(0, 0.018, 0.046), Vector3(0, 0.018, 0), Vector3(0.002, 0.018, -0.065),
 		Vector3(0.016, 0.014, -0.115), Vector3(0.016, 0.010, -0.165), Vector3(0.003, 0.010, -0.209)],
 		0.003, Kit.HERE, metal, true, 1, 10)
@@ -339,9 +350,9 @@ static func _tonearm(k: Kit, root: Node3D, player: Transform3D, black: Material,
 	a.box(Vector3(0.008, 0.008, 0.012), Vector3(0, 0.003, -0.224), black, 0.001)
 	a.tube([Vector3(0.007, 0.011, -0.214), Vector3(0.024, 0.014, -0.220), Vector3(0.027, 0.020, -0.226)],
 		0.0012, Kit.HERE, metal, true, 1, 6)
-	LivingTools.build(a, arm, "Arm")
-	k.cylinder(0.006, 0.020, Vector3(0.17, 0.083, -0.038), black)
-	k.box(Vector3(0.014, 0.004, 0.009), Vector3(0.17, 0.095, -0.038), black, 0.001)
+	a.place(arm)
+	k.cylinder(0.006, 0.025, Vector3(0.17, 0.0855, -0.038), black)
+	k.box(Vector3(0.014, 0.004, 0.009), Vector3(0.17, 0.099, -0.038), black, 0.001)
 	k.rod(Vector3(0.18, 0.080, 0.09), Vector3(0.19, 0.102, 0.07), 0.0015, metal)
 	return arm
 
@@ -369,7 +380,7 @@ static func _lid(k: Kit, root: Node3D, player: Transform3D, black: Material) -> 
 static func _legs(k: Kit, xs: Array, z: float, wood: Material) -> void:
 	for x: float in xs:
 		for s: float in [-1.0, 1.0]:
-			k.tube([Vector3(x + signf(x) * 0.018, 0.010, s * (z + 0.018)), Vector3(x, 0.180, s * z)],
+			k.tube([Vector3(x + signf(x) * 0.018, 0.0015, s * (z + 0.018)), Vector3(x, 0.180, s * z)],
 				[0.010, 0.016], Kit.HERE, wood, false, 1, 12)
 
 

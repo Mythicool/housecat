@@ -1,10 +1,9 @@
 class_name LivingRug
 extends Node3D
-## The thick wool rug. Its pile is drawn in layers, like the coat of the cat. Paws sink in and leave prints that rise again within a minute.
+## The thick wool rug. Its shader looks for the single tufts of wool below one flat mesh (shaders/house/living_rug.gdshader). Paws sink in and leave prints that rise again within a minute.
 ## rug.stamp(place, 0.022, 0.8) presses it down: radius in metres, depth 0..1. The rug does it by itself for the paws of the cat, feet of people can use it too.
 
 const SIZE := Vector2(2.7, 1.9)
-const LAYERS := 20
 const BASE := 0.008              ## woven ground
 const TOP := 0.016               ## here paws find hold
 const CELL := 0.0125             ## metres per pixel of the prints
@@ -29,44 +28,48 @@ func _build() -> void:
 	_tread = Image.create(px.x, px.y, false, Image.FORMAT_RGF)
 	_tread.fill(Color(0, -1000, 0))
 	_tread_tex = ImageTexture.create_from_image(_tread)
-	var wool := Mats.of("carpet", Color(0.93, 0.89, 0.82))
+	var hidden := ShaderMaterial.new()
+	hidden.shader = load("res://shaders/house/living_hidden.gdshader")
 	var k := Kit.new()
-	k.slab(Vector3(SIZE.x, BASE, SIZE.y), 0.012, Vector3(0, BASE * 0.5, 0), wool, 0.003)
+	k.slab(Vector3(SIZE.x, BASE, SIZE.y), 0.012, Vector3(0, BASE * 0.5, 0), hidden, 0.003)
 	# whipped edge, thicker than the ground
 	var ring := []
 	for p: Vector2 in Kit.round_rect(SIZE.x, SIZE.y, 0.02, 3): ring.append(Vector3(p.x, 0.0062, p.y))
 	ring.append(ring[0])
-	k.tube(ring, 0.0062, Kit.HERE, wool, false, 0, 7)
-	_fringe(k)
+	k.tube(ring, 0.0062, Kit.HERE, Mats.of("sisal", Color(1.0, 0.96, 0.90), 0.6), false, 0, 7)
 	k.build(self, "Ground", Kit.HERE, false)
-	# the grid of one layer
+	_fringe()
+	# upper side of the pile, and a rim that goes down to the ground
 	var nx := 72
 	var nz := 50
 	var v := PackedVector3Array()
 	var uv := PackedVector2Array()
+	var uv2 := PackedVector2Array()
 	var n := PackedVector3Array()
 	var tri := PackedInt32Array()
-	for j in nz + 1: for i in nx + 1:
-		var p := Vector2(i / float(nx) - 0.5, j / float(nz) - 0.5) * (SIZE - Vector2(0.006, 0.006))
+	var w := nx + 3
+	for j in nz + 3: for i in w:
+		var p := Vector2(clampi(i - 1, 0, nx) / float(nx) - 0.5, clampi(j - 1, 0, nz) / float(nz) - 0.5) * (SIZE - Vector2(0.006, 0.006))
+		var low := i == 0 or j == 0 or i == w - 1 or j == nz + 2
 		v.append(Vector3(p.x, BASE, p.y))
 		uv.append(p)
+		uv2.append(Vector2(0.0 if low else 1.0, 0.0))
 		n.append(Vector3.UP)
-	for j in nz: for i in nx:
-		var a := j * (nx + 1) + i
-		tri.append_array([a, a + 1, a + nx + 2, a, a + nx + 2, a + nx + 1])
-	var t := PackedFloat32Array()
-	for i in v.size(): t.append_array([1.0, 0.0, 0.0, 1.0])
+	for j in nz + 2: for i in w - 1:
+		var a := j * w + i
+		tri.append_array([a, a + 1, a + w + 1, a, a + w + 1, a + w])
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = v
 	arrays[Mesh.ARRAY_NORMAL] = n
-	arrays[Mesh.ARRAY_TANGENT] = t
 	arrays[Mesh.ARRAY_TEX_UV] = uv
+	arrays[Mesh.ARRAY_TEX_UV2] = uv2
 	arrays[Mesh.ARRAY_INDEX] = tri
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/house/living_rug.gdshader")
+	m.render_priority = -100
 	var s := TexBaker.get_set(&"living_pile")
 	m.set_shader_parameter("tex_col", s.albedo)
 	m.set_shader_parameter("tex_relief", s.relief)
@@ -74,30 +77,38 @@ func _build() -> void:
 	m.set_shader_parameter("gain", s.gain)
 	m.set_shader_parameter("tread", _tread_tex)
 	m.set_shader_parameter("size", SIZE)
-	m.set_shader_parameter("layers", float(LAYERS))
+	m.set_shader_parameter("ground", BASE)
 	mesh.surface_set_material(0, m)
-	var places := []
-	for i in LAYERS: places.append(Kit.HERE)
-	Kit.spread(self, "Pile", mesh, places, false).custom_aabb = AABB(Vector3(-SIZE.x, -0.05, -SIZE.y) * 0.51, Vector3(SIZE.x, 0.2, SIZE.y) * 1.02)
+	var top := MeshInstance3D.new()
+	top.name = "Pile"
+	top.mesh = mesh
+	top.custom_aabb = AABB(Vector3(-SIZE.x * 0.5, 0.0, -SIZE.y * 0.5), Vector3(SIZE.x, 0.05, SIZE.y))
+	top.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	top.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	add_child(top)
 	Kit.solid(self, Vector3(SIZE.x, TOP, SIZE.y), Vector3(0, TOP * 0.5, 0), &"carpet", Color(0.86, 0.82, 0.74)).name = "RugSolid"
 
 
-## Knotted fringe at the two short ends.
-func _fringe(k: Kit) -> void:
+## Knotted fringe at the two short ends: three different knots, many times.
+func _fringe() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
 	var cord := Mats.of("cotton", Color(0.93, 0.88, 0.79))
+	var places := [[], [], []]
 	for s: float in [-1.0, 1.0]:
 		var z := -SIZE.y * 0.5 + 0.012
 		while z < SIZE.y * 0.5 - 0.01:
-			var a := Vector3(s * (SIZE.x * 0.5 + 0.004), 0.0055, z)
-			k.sphere(Vector3(0.0050, 0.0042, 0.0046), a + Vector3(s * 0.007, 0, 0), cord, 8)
-			for j in 3:
-				var side := rng.randf_range(-0.012, 0.012)
-				var far := rng.randf_range(0.050, 0.068)
-				var y := rng.randf_range(0.0014, 0.0030)
-				k.tube([a + Vector3(s * 0.007, -0.001, 0), a + Vector3(s * far * 0.55, y - 0.0050, side * 0.4 + (j - 1) * 0.002), a + Vector3(s * far, y - 0.0052, side + (j - 1) * 0.003)], [0.0016, 0.0015, 0.0010], Kit.HERE, cord, true, 1, 4)
-			z += rng.randf_range(0.014, 0.018)
+			places[rng.randi() % 3].append(Kit.put(s * (SIZE.x * 0.5 + 0.004), 0.0, z, -90.0 * s + rng.randf_range(-9, 9)) * Transform3D(Basis.from_scale(Vector3(1, 1, rng.randf_range(0.85, 1.1))), Vector3.ZERO))
+			z += rng.randf_range(0.013, 0.017)
+	for i in 3:
+		var k := Kit.new()
+		k.sphere(Vector3(0.0034, 0.0031, 0.0046), Vector3(0, 0.0045, -0.007), cord, 8)
+		for j in 3:
+			var side := rng.randf_range(-0.010, 0.010) + (j - 1) * 0.004
+			var far := rng.randf_range(0.050, 0.066)
+			var y := rng.randf_range(0.0016, 0.0030)
+			k.tube([Vector3(0, 0.0045, -0.007), Vector3(side * 0.4, y, -far * 0.55), Vector3(side, y * 0.8, -far)], [0.0017, 0.0015, 0.0010], Kit.HERE, cord, true, 0, 4)
+		Kit.spread(self, "Fringe%d" % i, k.mesh(), places[i], false)
 
 
 func _ready() -> void:

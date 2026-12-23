@@ -56,7 +56,7 @@ func key_at(world_point: Vector3) -> int:
 
 
 func _build() -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("WalnutCase")
 	k.frame = Transform3D.IDENTITY
 	var wood := Mats.of("walnut", TINT)
 	var brass := Mats.plain(Color(0.63, 0.46, 0.22), 0.38, 0.85)
@@ -100,7 +100,7 @@ func _build() -> void:
 		var pedal := [[-0.294, 0.0805], [-0.345, 0.076], [-0.401, 0.061], [-0.411, 0.059],
 			[-0.415, 0.054], [-0.410, 0.0495], [-0.399, 0.050], [-0.343, 0.065], [-0.294, 0.0695]]
 		k.extrude(pedal, 0.024, Kit.put(x, 0, 0, -90), brass, 0.002)
-	LivingTools.build(k, self, "WalnutCase")
+	k.place(self)
 	Kit.solid(self, Vector3(1.52, 0.026, 0.375), Kit.put(0, 1.202, -0.185), &"wood", gi)
 	Kit.solid(self, Vector3(1.46, 1.19, 0.30), Kit.put(0, 0.595, -0.15), &"wood", gi)
 	bed = Kit.solid(self, Vector3(1.40, 0.115, 0.27), Kit.put(0, 0.6595, -0.465), &"wood", gi)
@@ -182,14 +182,14 @@ static func _taper(k: Kit, foot: Vector3, height: float, bottom: float, top: flo
 
 
 static func stool(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
+	var k := LivingKit.start("PianoStool")
 	k.frame = at
 	var wood := Mats.of("walnut", TINT)
 	var leather := Mats.of("leather", Color(0.30, 0.16, 0.11))
 	k.slab(Vector3(0.60, 0.030, 0.35), 0.012, Vector3(0, 0.4225, 0), wood)
 	k.pillow(Vector3(0.58, 0.070, 0.33), Vector3(0, 0.455, 0), leather, 0.0, 0.035)
 	# Press the cushion mesh down around six buttons, keeping its sewn border intact.
-	var buf: Kit.Buf = k._bufs[leather]
+	var buf: Kit.Buf = Kit.Buf.new() if k.known else k._bufs[leather]      # an empty one when the finished mesh comes from the file
 	var inverse := at.affine_inverse()
 	# The lower cushion cap is buried in the board, including its shadow.
 	var exposed := PackedVector3Array()
@@ -228,5 +228,5 @@ static func stool(root: Node3D, at: Transform3D) -> void:
 		for z: float in [-0.132, 0.132]:
 			_taper(k, Vector3(side * 0.251, 0.018, z), 0.3895, 0.027, 0.042, wood)
 			k.box(Vector3(0.033, 0.018, 0.033), Vector3(side * 0.251, 0.009, z), wood, 0.003)
-	LivingTools.build(k, root, "PianoStool")
+	k.place(root)
 	Kit.solid(root, Vector3(0.60, 0.10, 0.35), at * Kit.put(0, 0.44, 0), &"fabric", Mats.color("leather", Color(0.30, 0.16, 0.11)))

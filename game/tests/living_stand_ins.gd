@@ -13,12 +13,12 @@ static func place(parent: Node3D) -> void:
 		var p: Vector3 = (t.at as Transform3D).origin
 		if Plan.room_at(p) != &"living" and p.x > -6.6 and p.z < 5.0: continue
 		var part := "%d_%d" % [int(p.x / 2.2), int(p.z / 2.2)]
-		if not by.has(part): by[part] = Kit.new()
-		var k: Kit = by[part]
+		if not by.has(part): by[part] = LivingKit.new()
+		var k: LivingKit = by[part]
 		k.frame = t.at
 		if not _own(k, t.kind, t.options) and kitchen: kitchen.call(&"thing", k, t.kind, t.options)
 		k.tint = Color.WHITE
-	for part: String in by: LivingTools.build(by[part], root, "Loose_" + part)
+	for part: String in by: (by[part] as LivingKit).place(root, "Loose_" + part)
 
 
 static func _own(k: Kit, kind: StringName, o: Dictionary) -> bool:
@@ -73,9 +73,9 @@ static func _own(k: Kit, kind: StringName, o: Dictionary) -> bool:
 			for y: float in [0.071, 0.007]: k.box(Vector3(0.134, 0.016, 0.038), Vector3(0, y, 0), Mats.of("brushed_metal"), 0.004)
 			k.lathe([[0.0, 0.0], [0.029, 0.0], [0.029, 0.018], [0.025, 0.020], [0.025, 0.038], [0.021, 0.038], [0.019, 0.030], [0.0, 0.028]], Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 0.038, -0.018)), Mats.of("black_metal"), 0.001)
 		&"paper_sheet":
-			k.box(Vector3(0.21, 0.0006, 0.29), Vector3(0, 0, -0.145), Mats.of("paper", Color(0.97, 0.95, 0.89)), 0.0)
-			for i in 40: k.box(Vector3(0.175, 0.0003, 0.0006), Vector3(0, 0.0005, -0.030 - (i / 5) * 0.030 - (i % 5) * 0.0036), Mats.plain(Color(0.2, 0.19, 0.18), 0.8), 0.0)
-			for i in 90: k.box(Vector3(0.0036, 0.0003, 0.0028), Vector3(-0.080 + (i % 12) * 0.0145 + 0.003 * sin(i * 2.3), 0.0006, -0.032 - (i / 12) * 0.030 - 0.0018 * ((i * 7) % 8)), Mats.plain(Color(0.1, 0.1, 0.1), 0.8), 0.0)
+			k.box(Vector3(0.21, 0.0006, 0.29), Vector3(0, 0, 0), Mats.of("paper", Color(0.97, 0.95, 0.89)), 0.0)
+			for i in 40: k.box(Vector3(0.175, 0.0003, 0.0006), Vector3(0, 0.0005, -0.115 + (i / 5) * 0.030 + (i % 5) * 0.0036), Mats.plain(Color(0.2, 0.19, 0.18), 0.8), 0.0)
+			for i in 90: k.box(Vector3(0.0036, 0.0003, 0.0028), Vector3(-0.080 + (i % 12) * 0.0145 + 0.003 * sin(i * 2.3), 0.0006, -0.113 + (i / 12) * 0.030 + 0.0018 * ((i * 7) % 8)), Mats.plain(Color(0.1, 0.1, 0.1), 0.8), 0.0)
 		&"metronome":
 			var wood := Mats.of("walnut")
 			for i in 1: k.lathe([[0.075, 0.0], [0.080, 0.004], [0.080, 0.018], [0.068, 0.024], [0.034, 0.205], [0.0, 0.222]], Transform3D(Basis(Vector3.UP, PI * 0.25)), wood, 0.002, 4)
@@ -83,8 +83,8 @@ static func _own(k: Kit, kind: StringName, o: Dictionary) -> bool:
 			k.box(Vector3(0.016, 0.014, 0.006), Kit.put(0.019, 0.155, -0.040, 0, 9, -6), Mats.of("brass"), 0.001)
 		&"record":
 			k.box(Vector3(0.315, 0.0032, 0.315), Vector3(0, 0.0016, 0), Mats.of("paper", Color(0.72, 0.40, 0.22)), 0.0005)
-			k.lathe([[0.0, 0.0034], [0.095, 0.0034]], Kit.HERE, Mats.of("paper", Color(0.93, 0.86, 0.68)), 0.0, 40)
-			k.lathe([[0.0, 0.0036], [0.050, 0.0036]], Kit.put(0.03, 0, 0.03), Mats.of("paper", Color(0.16, 0.26, 0.30)), 0.0, 40)
+			k.lathe([[0.095, 0.0034], [0.0, 0.0034]], Kit.HERE, Mats.of("paper", Color(0.93, 0.86, 0.68)), 0.0, 40)
+			k.lathe([[0.050, 0.0036], [0.0, 0.0036]], Kit.put(0.03, 0, 0.03), Mats.of("paper", Color(0.16, 0.26, 0.30)), 0.0, 40)
 		&"controller":
 			var white := Mats.of("plastic", Color(0.90, 0.90, 0.90))
 			k.slab(Vector3(0.10, 0.030, 0.060), 0.028, Vector3(0, 0.028, -0.01), white, 0.012)

@@ -78,7 +78,7 @@ static func list(place: Callable) -> void:
 	put.call(&"metronome", t * Kit.put(0.40, PIANO, -0.22, 10))
 	put.call(&"vase", t * Kit.put(0.60, PIANO, -0.25), {"color": Color(0.86, 0.82, 0.72), "holds": "dry flowers"})
 	put.call(&"candle", t * Kit.put(0.18, PIANO, -0.26), {"color": Color(0.62, 0.14, 0.11)})
-	for i in 3: put.call(&"paper_sheet", t * Kit.put(-0.13 + i * 0.13, 1.000, -0.334 - 0.002 * i, [2, -1, 3][i], 82), {"text": "music"})
+	for i in 3: put.call(&"paper_sheet", t * Kit.put(-0.13 + i * 0.13, 1.143, -0.327 - 0.002 * i, [2, -1, 3][i], -84), {"text": "music"})
 	# --- television cabinet and record cabinet
 	t = place.call(&"tv")
 	put.call(&"controller", t * Kit.put(-0.22, TV, -0.150, 25))
