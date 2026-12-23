@@ -22,6 +22,7 @@ var tip := PackedByteArray([0, 0])               ## 1 = the tip of the index fin
 var palm := PackedVector3Array([Vector3.ZERO, Vector3.ZERO])
 var grip := PackedFloat32Array([-1.0, -1.0])     ## 0 flat .. 1 fist, -1 = as the pose or the play wants it
 var sits := false
+var thick := 0.0                 ## how much cloth lies on the thighs, metres (the skirt of a bathrobe)
 
 var _q: Array[Quaternion] = [Quaternion.IDENTITY, Quaternion.IDENTITY]        ## what was shown, in the space of the chest
 var _n := PackedVector3Array([Vector3.ZERO, Vector3.ZERO])                    ## elbow, roll, flex
@@ -33,7 +34,9 @@ var _soft_n: Array[HumanSpring] = [HumanSpring.new(), HumanSpring.new()]
 var _soft_dev: Array[HumanSpring] = [HumanSpring.new(), HumanSpring.new()]
 var _clav: Array[HumanSpring] = [HumanSpring.new(), HumanSpring.new()]
 var _rate := PackedFloat32Array([9.0, 9.0])
-var _turned := PackedByteArray([0, 0])           ## 1 = the job has just changed
+var _turned := PackedByteArray([0, 0])           ## 1 = the job has just changed, 2 = one picture later
+var _goal_q: Array[Quaternion] = [Quaternion.IDENTITY, Quaternion.IDENTITY]
+var _goal_n := PackedVector3Array([Vector3.ZERO, Vector3.ZERO])
 var _curl: Array[PackedFloat32Array] = [PackedFloat32Array([0.3, 0.3, 0.3, 0.3, 0.3]), PackedFloat32Array([0.3, 0.3, 0.3, 0.3, 0.3])]
 var _need: Array[Vector4] = [Vector4.ZERO, Vector4.ZERO]
 var _need_for := PackedVector3Array([Vector3.INF, Vector3.INF])
@@ -170,10 +173,16 @@ func tick(dt: float, p: PackedVector3Array, inv: Transform3D) -> void:
 			bend = p[P.FORE + i].x
 		var n := Vector3(bend, wrist.x, wrist.y)
 		if _turned[i] == 1:
-			_turned[i] = 0
+			_turned[i] = 2
 			_soft_q[i].put(HumanSpring.from_turn(_q[i] * q.inverse()), _q_speed[i].limit_length(6.0))
 			_soft_n[i].put(_n[i] - n, _n_speed[i].limit_length(6.0))
 			_soft_dev[i].put(Vector3(_dev[i] - wrist.z, 0.0, 0.0))
+		elif _turned[i] == 2:                    # the new goal moves too, so the rest must not have that speed twice
+			_turned[i] = 0
+			_soft_q[i].speed -= (HumanSpring.from_turn(q * _goal_q[i].inverse()) / dt).limit_length(12.0)
+			_soft_n[i].speed -= ((n - _goal_n[i]) / dt).limit_length(12.0)
+		_goal_q[i] = q
+		_goal_n[i] = n
 		var shown := (HumanSpring.to_turn(_soft_q[i].tick(Vector3.ZERO, _rate[i], dt)) * q).normalized()
 		n += _soft_n[i].tick(Vector3.ZERO, _rate[i], dt)
 		if n.x < 0.13: n.x = 0.03 + 0.10 * exp((n.x - 0.13) / 0.10)               # an elbow never snaps straight
@@ -191,7 +200,7 @@ func tick(dt: float, p: PackedVector3Array, inv: Transform3D) -> void:
 
 ## Where a hand rests on the thigh: nearer to the body when the thighs lead down from a high seat.
 func on_thigh(i: int) -> Vector3:
-	return rig.hip[i].lerp(rig.knee[i], lerpf(0.60, 0.40, smoothstep(0.04, 0.20, rig.hip[i].y - rig.knee[i].y))) + Vector3(-0.012 * HumanMotionRig.SIDE[i], 0.078, 0.0)
+	return rig.hip[i].lerp(rig.knee[i], lerpf(0.60, 0.40, smoothstep(0.04, 0.20, rig.hip[i].y - rig.knee[i].y))) + Vector3(-0.012 * HumanMotionRig.SIDE[i], 0.078 + thick, 0.0)
 
 
 ## Low things are taken with the palm down, things beside with an upright hand, high ones with the palm turned ahead a little.

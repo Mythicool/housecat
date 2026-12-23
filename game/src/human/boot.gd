@@ -19,9 +19,8 @@ static func make() -> void:
 	MoverLamps.add(robin.body, World.SEE_HUMAN, 0.9)
 
 
-## Before the sink, where one can look out of the window. Or --robin=x,z,degrees.
+## In the middle of the kitchen with a look out of the window: no cupboard is blocked, and the cat sees Robin from the living room. Or --robin=x,z,degrees.
 static func _place() -> Transform3D:
 	var a := World.arg("robin").split_floats(",")
-	if a.size() == 3: return Transform3D(Basis(Vector3.UP, deg_to_rad(a[2])), Vector3(a[0], 0.0, a[1]))
-	if Plan.stations.has(&"sink"): return Transform3D((Plan.stations[&"sink"].at as Transform3D).basis.orthonormalized(), (Plan.stations[&"sink"].at as Transform3D).origin * Vector3(1, 0, 1))
-	return Transform3D(Basis.IDENTITY, Vector3(-4.2, 0.0, -3.9))
+	if a.size() != 3: a = PackedFloat64Array([-4.60, -3.20, 12.0])
+	return Transform3D(Basis(Vector3.UP, deg_to_rad(a[2])), Vector3(a[0], 0.0, a[1]))

@@ -258,6 +258,7 @@ func _process(delta: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	var dt := clampf(delta, 0.0004, 0.05)
 	var x := human.get_global_transform_interpolated().orthonormalized()
+	arms.thick = 0.024 if body.outfit == "robe" else 0.0
 	if _fresh or x.origin.distance_to(_x.origin) > 0.4: _start_again(x)
 	_x = x
 	_inv = x.affine_inverse()

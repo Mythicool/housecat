@@ -332,7 +332,18 @@ func _follow() -> void:
 	if sits:
 		var l := motion.lap()
 		_lap_shape.transform = Transform3D(l.basis, l.origin + l.basis.y * 0.028)
-	if _lap_shape.disabled == sits: _lap_shape.disabled = not sits
+	if _lap_shape.disabled == sits:
+		_lap_shape.disabled = not sits
+		if not sits: _cat_off_lap()
+
+
+## A cat on the lap jumps down when Robin gets up, ahead and to the side, so that it does not fall between legs and seat.
+func _cat_off_lap() -> void:
+	var cat := World.cat as Cat
+	if cat == null or cat.mode != Cat.Mode.GROUND or cat.floor_body != lap: return
+	var side := 1.0 if (global_transform.affine_inverse() * cat.global_position).x >= 0.0 else -1.0
+	cat.acts.stop()
+	cat.leap.fall(global_basis * Vector3(1.15 * side, 0.0, -1.25), 1.5)
 
 
 func _shapes(on: bool) -> void:

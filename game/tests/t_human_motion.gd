@@ -5,8 +5,8 @@ extends Bench
 ## At 240 pictures per second a real jump of a joint stays a jump, while a fast but smooth motion gets small.
 ## films: walk tired hurry tiptoe start turn stand sit rise stool lie over bend reach plays       measures: walk styles square turn sit lie reach plays rest cost
 
-const SHEETS := ["walk", "tired", "hurry", "tiptoe", "start", "turn", "stand", "sit", "rise", "stool", "lie", "over", "bend", "reach", "plays"]
-const PARTS := ["walk", "styles", "square", "turn", "sit", "lie", "reach", "plays", "rest", "cost"]
+const SHEETS := ["walk", "tired", "hurry", "tiptoe", "start", "turn", "stand", "sit", "rise", "stool", "lie", "over", "bend", "reach", "plays", "close", "house"]
+const PARTS := ["walk", "styles", "square", "turn", "sit", "lie", "reach", "plays", "rest", "cost", "cat"]
 ## ten points for a hand: side, place before Robin (x right, y up, z back)
 const POINTS := [["r", Vector3(0.22, 1.10, -0.45)], ["l", Vector3(-0.25, 1.02, -0.50)], ["r", Vector3(0.30, 1.78, -0.32)], ["l", Vector3(-0.10, 1.45, -0.55)], ["r", Vector3(0.62, 1.20, -0.15)],
 	["l", Vector3(-0.30, 0.72, -0.52)], ["r", Vector3(0.12, 0.42, -0.50)], ["l", Vector3(-0.15, 0.05, -0.38)], ["r", Vector3(0.28, 0.04, -0.42)], ["r", Vector3(-0.18, 0.95, -0.46)]]
@@ -20,8 +20,9 @@ var things: Array[Node] = []
 func go() -> void:
 	dir = dir.path_join("robin")
 	DirAccess.make_dir_recursive_absolute(dir)
-	if World.house == null: _stage()
-	get_viewport().msaa_3d = Viewport.MSAA_4X
+	if World.house == null:
+		_stage()
+		get_viewport().msaa_3d = Viewport.MSAA_4X
 	robin = World.human
 	if robin == null:
 		robin = Human.new()
@@ -235,6 +236,55 @@ func _film_plays() -> void:
 	save("plays", rows)
 
 
+## Hands, wrists and neck from near.
+func _film_close() -> void:
+	var rows := []
+	var shots := [[&"", Vector3(0.75, 0.95, -0.75), Vector3(0.24, 0.86, 0.0), 26.0, 0.5], [&"type", Vector3(-0.75, 1.55, -0.95), Vector3(0.0, 1.10, -0.36), 30.0, 1.5], [&"drink", Vector3(0.75, 1.50, -1.0), Vector3(0.05, 1.50, -0.10), 30.0, 1.9],
+		[&"phone", Vector3(0.9, 1.45, -0.9), Vector3(0.05, 1.32, -0.2), 34.0, 1.5], [&"hips", Vector3(1.2, 1.25, -1.0), Vector3(0.15, 1.10, 0.0), 32.0, 1.4], [&"facepalm", Vector3(0.5, 1.45, -1.2), Vector3(0.03, 1.50, -0.1), 30.0, 1.5],
+		[&"yawn", Vector3(-0.7, 1.45, -1.1), Vector3(-0.03, 1.50, -0.1), 30.0, 1.7], [&"point", Vector3(-0.9, 1.35, -1.1), Vector3(0.12, 1.36, -0.4), 36.0, 1.5], [&"sweep", Vector3(1.0, 1.2, -1.3), Vector3(0.05, 1.08, -0.25), 34.0, 1.4]]
+	for v: Array in shots:
+		if World.arg("plays") != "" and not World.arg("plays").split(",").has(String(v[0])): continue
+		await place()
+		if v[0] != &"": robin.play(v[0])
+		await ticks(int(v[4] * 60.0))
+		await moment(rows, [[v[1], v[2], v[3]]], Vector2i(400, 400))
+	await place()
+	robin.sit(seat(0.45))
+	await ticks(190)
+	await moment(rows, [[Vector3(0.9, 1.05, -0.75), Vector3(0.08, 0.64, 0.10), 34.0]], Vector2i(400, 400))
+	var all: Array[Image] = []
+	all.append_array(rows[0])
+	paste("close", all, 5)
+
+
+## In the real house: Robin in the kitchen, then on the way to the living room, seen by a cat. --mods=core,gen,house,props,human
+func _film_house() -> void:
+	robin.teleport(Vector3(-4.6, 0, -3.2), deg_to_rad(12.0))
+	World.clock.hour = float(World.arg("hour", "9.5"))
+	robin.dress(World.clock.hour)
+	await World.light.settle()
+	var rows := []
+	await ticks(30)
+	await moment(rows, [[Vector3(-3.1, 0.3, -1.3), Vector3(-4.5, 1.0, -3.2), 58.0]], Vector2i(480, 480), Vector3.ZERO)
+	robin.play(&"drink")
+	await ticks(110)
+	await moment(rows, [[Vector3(-5.6, 0.3, -4.0), Vector3(-4.6, 1.05, -3.2), 66.0]], Vector2i(480, 480), Vector3.ZERO)
+	robin.stop_play()
+	robin.walk([Vector3(-3.7, 0, -2.3), Vector3(-3.5, 0, 0.6)])
+	await ticks(150)
+	for i in 3:
+		await moment(rows, [[Vector3(-3.2, 0.3, 1.4), Vector3(-3.55, 0.92, -0.6), 66.0]], Vector2i(480, 480), Vector3.ZERO)
+		await ticks(28)
+	await ticks(150)
+	robin.look(Vector3(-2.7, 0.2, 1.5))
+	robin.crouch(25.0, 0.95)
+	await ticks(130)
+	await moment(rows, [[Vector3(-2.7, 0.25, 1.6), Vector3(-3.4, 0.68, 0.6), 62.0]], Vector2i(480, 480), Vector3.ZERO)
+	var all: Array[Image] = []
+	all.append_array(rows[0])
+	paste("house_%s" % World.arg("hour", "9"), all, 3)
+
+
 # --- measures ---
 
 func _part_walk(j: Judge) -> void:
@@ -277,7 +327,7 @@ func _part_turn(j: Judge) -> void:
 
 
 func _part_sit(j: Judge) -> void:
-	for h: float in [0.38, 0.47, 0.72]:
+	for h: float in ([0.38, 0.47, 0.72] if World.arg("seat") == "" else [float(World.arg("seat"))]):
 		await place()
 		var s := seat(h)
 		await ticks(4)
@@ -399,6 +449,62 @@ func _part_cost(_j: Judge) -> void:
 	expect(worst < 1.2, "the scripts cost at most %.2f ms per picture" % worst)
 
 
+## With the cat (--mods=core,gen,cat): it cannot walk through Robin, is pushed aside softly, and jumps onto the lap.
+func _part_cat(_j: Judge) -> void:
+	var cat: Cat = World.cat
+	if cat == null: return
+	World.cam.set_process(false)
+	await place()
+	cat.teleport(Vector3(0.0, 0.0, -1.0), PI)
+	World.cam.yaw = PI
+	await ticks(20)
+	hold("forward", 0.6)
+	var near := INF
+	for i in 120:
+		await ticks(1)
+		near = minf(near, Vector2(cat.global_position.x, cat.global_position.z).length())
+	release("forward")
+	expect(near > 0.19, "a cat that walks against the legs stays outside: %.0f mm from the middle" % (near * 1000.0))
+	await place(Vector3(0, 0, 2.0))
+	cat.teleport(Vector3(0.02, 0.0, 0.6), 1.2)
+	await ticks(20)
+	robin.walk([Vector3(0, 0, -1.4)])
+	var fast := 0.0
+	var high := 0.0
+	var last := cat.global_position
+	near = INF
+	for i in 300:
+		await ticks(1)
+		fast = maxf(fast, cat.global_position.distance_to(last) * 60.0)
+		high = maxf(high, cat.global_position.y)
+		last = cat.global_position
+		near = minf(near, Vector2(last.x - robin.global_position.x, last.z - robin.global_position.z).length())
+	expect(near > 0.15 and fast < 3.0 and high < 0.05 and robin.way == null, "Robin walks against the cat: it is pushed aside with %.1f m/s at most, %.0f mm high, never nearer than %.0f mm" % [fast, high * 1000.0, near * 1000.0])
+	await place()
+	robin.sit(seat(0.45))
+	await ticks(170)
+	cat.teleport(Vector3(0.0, 0.0, -0.75), PI)
+	var top := robin.global_transform * (robin._lap_shape.transform * Vector3(0.0, 0.05, 0.02))
+	World.cam.set_process(true)
+	World.cam.yaw = CatBot.yaw_to(cat.global_position, top)
+	World.cam.pitch = CatCamera.RESTING
+	await ticks(10)
+	CatBot.new(self).look_at(top)
+	await ticks(30)
+	await press("jump", 0.1)
+	await ticks(100)
+	World.cam.set_process(false)
+	expect(cat.floor_body == robin.lap and cat.is_warm(), "the cat jumps onto the lap and it is warm: it stands at %s on %s, the lap is at %s" % [cat.global_position.snappedf(0.01), cat.floor_body, top.snappedf(0.01)])
+	await moment(_cat_rows, [[Vector3(1.5, 0.9, -1.4), Vector3(0, 0.65, 0.1), 44.0], NEAR], Vector2i(420, 480))
+	robin.stand()
+	await ticks(170)
+	expect(cat.mode == Cat.Mode.GROUND and cat.global_position.y < 0.03, "Robin gets up, the cat lands on the floor: %s" % cat.global_position.snappedf(0.01))
+	save("lap", _cat_rows)
+
+
+var _cat_rows := []
+
+
 ## Looks at the real bones in every picture.
 class Judge extends RefCounted:
 	const WATCH := ["hips", "chest", "head", "thigh_l", "thigh_r", "shin_l", "shin_r", "foot_l", "foot_r", "upperarm_l", "upperarm_r", "forearm_l", "forearm_r", "hand_l", "hand_r"]
@@ -461,6 +567,8 @@ class Judge extends RefCounted:
 
 	func _picture() -> void:
 		n += 1
+		if World.args.has("trace") and absi(n - int(World.arg("trace"))) < 6:
+			print("  %d job %d elbow %.3f q %.2f n %s wrist %s shoulder %s chest %s" % [n, m.arms.job[0], m.arms._n[0].x, m.arms._q_speed[0].length(), m.arms._n_speed[0].snappedf(0.01), (m.rig.wrist[0] * 1000.0).snappedf(0.1), (m.rig.shoulder[0] * 1000.0).snappedf(0.1), (m.rig.chest_at * 1000.0).snappedf(0.1)])
 		for i in 2: _foot(i)
 		for i in 2:
 			_hinge("upperarm", "forearm", "hand", i, 1.0)
