@@ -49,7 +49,7 @@ func nudge_view(yaw: float, pitch: float, share := 0.25) -> void:
 
 
 func look(yaw: float, pitch := CatCamera.RESTING) -> void:
-	for i in 40:
+	for i in 300:                                              # long enough for slow pictures
 		if absf(wrapf(yaw - cam.yaw, -PI, PI)) < 0.01 and absf(pitch - cam.pitch) < 0.01: return
 		nudge_view(yaw, pitch, 0.35)
 		await ticks()
@@ -57,12 +57,14 @@ func look(yaw: float, pitch := CatCamera.RESTING) -> void:
 
 ## Looks at a point: the middle of the picture (where the player aims) lies on it.
 func look_at(p: Vector3) -> void:
-	for i in 50:
+	var steady := 0
+	for i in 300:
 		var d := p - cam.global_position
 		var pitch := -atan2(d.y, Vector2(d.x, d.z).length()) - CatCamera.OVER
 		nudge_view(yaw_to(cam.global_position, p), clampf(pitch, CatCamera.HIGHEST, CatCamera.LOWEST), 0.3)
 		await ticks()
-		if absf(wrapf(yaw_to(cam.global_position, p) - cam.yaw, -PI, PI)) < 0.02 and i > 12: break
+		steady = steady + 1 if absf(wrapf(yaw_to(cam.global_position, p) - cam.yaw, -PI, PI)) < 0.02 else 0
+		if steady > 12: break
 
 
 ## Walks or runs to a place in a straight line. True when it came there.
