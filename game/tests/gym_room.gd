@@ -26,6 +26,10 @@ void fragment() {
 ## name -> {stand: where the cat stands before the jump, top: height, at: the middle of the top}
 var stations := {}
 var door: RigidBody3D
+var robot: AnimatableBody3D      ## a flat round thing that drives in a circle
+var leg: AnimatableBody3D        ## the leg of a person who walks to and fro
+var moving := false
+var _time := 0.0
 var toys: Array[RigidBody3D] = []
 var _shader := Shader.new()
 
@@ -50,6 +54,7 @@ func _ready() -> void:
 	_door(Vector3(-7.5, 0.0, 2.99))
 	_furniture(oak)
 	_soft_things()
+	_strange_things()
 
 
 func box(size: Vector3, at: Vector3, color: Color, surf := &"wood", layer := World.L_FURNITURE, rough := 0.7) -> StaticBody3D:
@@ -86,6 +91,80 @@ func _paint(color: Color, rough := 0.7) -> ShaderMaterial:
 	mat.set_shader_parameter(&"tint", color)
 	mat.set_shader_parameter(&"rough", rough)
 	return mat
+
+
+func _physics_process(dt: float) -> void:
+	if not moving: return
+	_time += dt
+	var a := _time * 0.45
+	robot.global_transform = Transform3D(Basis(Vector3.UP, -a), Vector3(-1.0 + cos(a) * 0.6, 0.005, -2.4 + sin(a) * 0.6))
+	leg.position.x = 5.4 + sin(_time * 1.1) * 0.6
+
+
+## Things that move, and climbable things of every kind.
+func _strange_things() -> void:
+	robot = AnimatableBody3D.new()
+	robot.collision_layer = World.L_FURNITURE
+	robot.collision_mask = 0
+	robot.set_meta("surf", &"plastic")
+	_round(robot, 0.17, 0.17, 0.085, Color(0.2, 0.2, 0.22), Vector3(0, 0.0425, 0))
+	robot.position = Vector3(-0.4, 0.005, -2.4)
+	add_child(robot)
+	leg = AnimatableBody3D.new()
+	leg.collision_layer = World.L_HUMAN
+	leg.collision_mask = 0
+	leg.set_meta("surf", &"fabric")
+	_round(leg, 0.075, 0.06, 0.9, Color(0.35, 0.36, 0.5), Vector3(0, 0.45, 0))
+	leg.position = Vector3(5.4, 0, 0.9)
+	leg.add_to_group(&"climbable")
+	add_child(leg)
+	# a curtain that can be walked through: an area
+	var c := Area3D.new()
+	c.collision_layer = World.L_INTERACT
+	c.collision_mask = 0
+	c.set_meta("surf", &"fabric")
+	_fill(c, Vector3(1.0, 2.0, 0.05), Color(0.65, 0.45, 0.4), 0.9)
+	c.position = Vector3(-9.0, 1.05, -5.6)
+	c.add_to_group(&"climbable")
+	add_child(c)
+	station(&"area", Vector3(-9.0, 0, -4.9), Vector3(-9.0, 0.7, -5.57))
+	# a square post without a top, and a fir tree: a trunk inside of a cone
+	var p := box(Vector3(0.09, 1.7, 0.09), Vector3(-9.0, 0.85, 0.9), Color(0.6, 0.5, 0.35))
+	p.add_to_group(&"climbable")
+	station(&"square", Vector3(-9.0, 0, 0.1), Vector3(-9.0, 0.6, 0.86))
+	var tree := StaticBody3D.new()
+	tree.collision_layer = World.L_FURNITURE
+	tree.collision_mask = 0
+	tree.set_meta("surf", &"plant")
+	_round(tree, 0.55, 0.05, 1.7, Color(0.12, 0.25, 0.14), Vector3(0, 1.1, 0))
+	tree.position = Vector3(-9.0, 0, 5.0)
+	tree.add_to_group(&"climbable")
+	add_child(tree)
+	station(&"tree", Vector3(-9.0, 0, 3.8), Vector3(-9.0, 0.5, 4.5))
+
+
+## A round thing with a wide foot and a narrow top.
+func _round(b: Node3D, foot: float, top: float, h: float, color: Color, at: Vector3) -> void:
+	var c := CollisionShape3D.new()
+	var s := ConvexPolygonShape3D.new()
+	var points := PackedVector3Array()
+	for i in 20:
+		var a := TAU * i / 20.0
+		points.append(Vector3(cos(a) * foot, -h * 0.5, sin(a) * foot))
+		points.append(Vector3(cos(a) * top, h * 0.5, sin(a) * top))
+	s.points = points
+	c.shape = s
+	c.position = at
+	b.add_child(c)
+	var m := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.bottom_radius = foot
+	mesh.top_radius = top
+	mesh.height = h
+	m.mesh = mesh
+	m.material_override = _paint(color)
+	m.position = at
+	b.add_child(m)
 
 
 func station(key: StringName, stand: Vector3, at: Vector3) -> void:

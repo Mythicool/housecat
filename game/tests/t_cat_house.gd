@@ -1,4 +1,4 @@
-extends Bench
+extends CatBench
 ## The cat in the real house: a bot walks through every room and door with keys and mouse, then presses wild keys for a while.
 ## run:   TAG=gym bash tools/gd.sh 300 --resolution 960x540 -- --auto=t_cat_house --mods=core,gen,house,cat --standin      longer: --wild=120
 
@@ -15,6 +15,7 @@ func go() -> void:
 	watch.home = AABB(Vector3(-6.7, -0.05, -5.1), Vector3(13.4, 2.6, 10.2))
 	add_child(watch)
 	await bot.ticks(30)
+	fast(World.arg("slow") == "")
 	watch.on = true
 	for w: Array in WAY:
 		var to := Vector3(w[0], 0, w[1])

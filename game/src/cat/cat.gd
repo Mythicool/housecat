@@ -75,6 +75,7 @@ var climb: CatClimb
 var acts: CatActs
 var finder: CatFinder
 var cost_usec := 0               ## time spent in the last tick, for the tests
+var rescues := 0                 ## how often the cat had to be put back, because it was lost or stuck inside of something
 var _jump_wait := 0.0
 var _q := PhysicsRayQueryParameters3D.new()
 var _was := [0.0, 0.0, 0.0, 0.0]
@@ -349,6 +350,7 @@ func _stay_safe(dt: float) -> void:
 		var back := _safe[0]
 		push_warning("The cat was lost at %s and is back at %s" % [p, back.origin])
 		_buried = 0
+		rescues += 1
 		teleport(back.origin, back.basis.get_euler().y)
 	elif mode == Mode.GROUND and not inside and is_on_floor():
 		_safe.append(global_transform)

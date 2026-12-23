@@ -280,17 +280,15 @@ func _climbable() -> void:
 		var d := n.global_position - chest
 		d.y = 0.0
 		if d.length() > 0.05 and d.length() < CLIMB_REACH + 0.4 and d.normalized().dot(_aim) > 0.86: ways.append(d.normalized())
+	if cat.climb.known().is_empty(): return
 	for w in ways:
-		var h: Dictionary = cat.climb.feel(chest, chest + w * CLIMB_REACH)
-		if h.is_empty(): continue
-		var far := Vector2(h.position.x - _feet.x, h.position.z - _feet.z).length()
-		var eye_far := Vector2(h.position.x - _eye.x, h.position.z - _eye.z).length()
+		var eye_far := (_feet - _eye).dot(_aim) + 0.5
 		var want := _eye.y + _look.y / maxf(Vector2(_look.x, _look.z).length(), 0.1) * eye_far        # as high as the eye looks
 		var y := clampf(want, _feet.y + 0.4, _feet.y + 1.1)
 		while y > _feet.y + 0.3:
-			var up := Vector3(chest.x, y, chest.z)
-			var t: Dictionary = cat.climb.feel(up, up + w * (far + 0.4))
-			if not t.is_empty():
+			var from := Vector3(chest.x, y, chest.z)
+			var t: Dictionary = cat.climb.feel(from, from + w * CLIMB_REACH)
+			if not t.is_empty() and absf(t.normal.y) < 0.7:
 				var s := _note(t.collider, t.position, w, &"cling")
 				if s: s.normal = t.normal
 				break

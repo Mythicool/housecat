@@ -151,7 +151,7 @@ func tick(dt: float) -> void:
 	on = h.collider
 	var t := on.global_transform.affine_inverse()
 	_p = t * (h.position as Vector3)
-	_n = (t.basis * n.slerp(h.normal, 1.0 - exp(-16.0 * dt)) if dt > 0.0 and n.dot(h.normal) > -0.5 else t.basis * (h.normal as Vector3)).normalized()
+	_n = (t.basis * (h.normal as Vector3)).normalized()          # only the drawn body turns softly, see below
 	n = (on.global_basis * _n).normalized()
 	b = CatLeap.on_wall(n)
 	# the head leans a little to where the cat goes
@@ -170,7 +170,7 @@ func tick(dt: float) -> void:
 func _hold_at(q: Vector3, n: Vector3, way: Vector3) -> Dictionary:
 	var h := feel(q + n * 0.1, q - n * 0.12)
 	if not h.is_empty() or way == Vector3.ZERO: return h
-	var over := q + way * 0.02 - n * 0.04
+	var over := q + way * 0.03 - n * 0.02
 	return feel(over, over - way * 0.12)
 
 

@@ -79,6 +79,7 @@ func report(t: Bench) -> void:
 	print("-- all the time, %d pictures, %d ticks" % [_view_cost.size(), _tick_cost.size()])
 	t.expect(_lost.is_empty(), "the cat never left the world")
 	for s in _lost: print("        ", s)
+	t.expect(_cat.rescues == 0, "the cat was never stuck inside of something (%d times)" % _cat.rescues)
 	t.expect(_bad == 0, "the eye was never inside of something (%d pictures)" % _bad)
 	for s in _inside: print("        ", s)
 	t.expect(_jumps.is_empty(), "the speed on the floor has no jumps")

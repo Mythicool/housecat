@@ -1,7 +1,7 @@
-extends Bench
+extends CatBench
 ## The gym of the cat. A bot plays with key and mouse events only and checks speeds, jumps, climbing, tight places and the camera.
-## run:   TAG=gym bash tools/gd.sh 400 --resolution 960x540 -- --auto=t_gym --mods=core,cat --standin
-## part:  --only=speeds,jumps,random,tight,climb,edges,floor,acts,view        other random jumps: --seed=7
+## run (about 4 minutes):   TAG=gym bash tools/gd.sh 500 --resolution 960x540 -- --auto=t_gym --mods=core,cat --standin
+## part:  --only=speeds,jumps,random,tight,climb,strange,edges,floor,acts,view        other random jumps: --seed=7
 
 var gym: GymRoom
 var bot: CatBot
@@ -24,12 +24,14 @@ func go() -> void:
 	await bot.ticks(20)
 	watch.on = true
 	var only := World.arg("only").split(",", false)
-	for part: String in ["speeds", "jumps", "tight", "climb", "edges", "floor", "acts", "random", "view"]:
+	for part: String in ["speeds", "jumps", "tight", "climb", "strange", "edges", "floor", "acts", "random", "view"]:
 		if not only.is_empty() and not only.has(part): continue
 		print("-- ", part)
+		fast(not part in ["speeds", "floor", "view"] and World.arg("slow") == "")       # these three measure time
 		await call("_test_" + part)
 		bot.let_go_all()
 		if cat.global_position.y > 0.05: await bot.go(Vector3(cat.global_position.x, 0, 0), 0.3)
+	fast(false)
 	watch.on = false
 	watch.report(self)
 
@@ -321,6 +323,82 @@ func _test_climb() -> void:
 	expect(down and cat.global_basis.y.y > 0.999, "jumps off the curtain and lands on its feet at %s" % _v(cat.global_position))
 
 
+# --- things that move, and other shapes to climb ---
+
+func _test_strange() -> void:
+	# ride the robot
+	await bot.visit(Vector3(-0.4, 0, -1.5))
+	await bot.look(0.0)
+	hold("forward")
+	var up := await bot.until(func() -> bool: return cat.global_position.y > 0.08 and cat.mode == Cat.Mode.GROUND, 3.0)
+	release("forward")
+	await bot.ticks(30)
+	gym.moving = true
+	await bot.ticks(30)
+	var place := gym.robot.global_transform.affine_inverse() * cat.global_position
+	var angle := wrapf(cat.yaw - gym.robot.global_basis.get_euler().y, -PI, PI)
+	await bot.ticks(300)
+	var now := gym.robot.global_transform.affine_inverse() * cat.global_position
+	var turned := absf(wrapf(cat.yaw - gym.robot.global_basis.get_euler().y - angle, -PI, PI))
+	expect(up and now.distance_to(place) < 0.03 and turned < 0.1, "rides on the robot for 5 seconds: slipped %.0f mm, turned %.2f radians against it" % [now.distance_to(place) * 1000.0, turned])
+	gym.moving = false
+	await bot.go(Vector3(-1.0, 0, 0), 0.2)
+	# up the leg of a person who walks
+	await bot.visit(Vector3(5.4, 0, 0.1))
+	await bot.look_at(Vector3(gym.leg.global_position.x, 0.5, 0.85))
+	await bot.ticks(16)
+	await _cling()
+	expect(cat.mode == Cat.Mode.CLIMB and cat.climb.on == gym.leg, "climbs the leg of a person")
+	var side := cat.global_position.x - gym.leg.global_position.x
+	gym.moving = true
+	await bot.ticks(150)
+	var off := absf(cat.global_position.x - gym.leg.global_position.x - side)
+	expect(cat.mode == Cat.Mode.CLIMB and off < 0.02, "and stays on it while the person walks (%.0f mm beside)" % (off * 1000.0))
+	gym.moving = false
+	hold("back")
+	await press("jump", 0.05)
+	release("back")
+	await bot.until(func() -> bool: return bot.is_calm(), 2.0)
+	# a curtain without a body, a square post, a fir tree
+	for key: StringName in [&"square", &"tree", &"area"]:
+		var s: Dictionary = gym.stations[key]
+		if cat.global_position.x > -7.5:
+			await bot.visit(Vector3(-6.7, 0, 0))
+			await bot.go(Vector3(-6.7, 0, 3.39))
+			await bot.go(Vector3(-8.3, 0, 3.39), 0.12)
+		await bot.go(Vector3(-8.2, 0, (s.stand as Vector3).z), 0.12)
+		await bot.go(s.stand, 0.08)
+		await bot.look_at(s.at)
+		await bot.ticks(16)
+		await _cling()
+		var on := cat.mode == Cat.Mode.CLIMB
+		hold("forward")
+		await bot.ticks(75)
+		release("forward")
+		var high := cat.global_position.y
+		var n := cat.global_basis.y
+		hold("right")
+		await bot.ticks(60)
+		release("right")
+		var around := rad_to_deg(n.angle_to(cat.global_basis.y))
+		expect(on and high > 1.0 and cat.mode == Cat.Mode.CLIMB, "climbs the %s to %.2f m, then around it (%.0f degrees)" % [key, high, around])
+		hold("back")
+		await press("jump", 0.05)
+		release("back")
+		var down := await bot.until(func() -> bool: return bot.is_calm(), 3.0)
+		expect(down and cat.global_position.y < 0.02, "and jumps off it: %s" % _v(cat.global_position))
+	await bot.go(Vector3(-8.4, 0, 3.39), 0.12)
+	await bot.go(Vector3(-6.6, 0, 3.39), 0.15)
+
+
+func _cling() -> void:
+	hold("jump")
+	await bot.ticks(4)
+	release("jump")
+	await bot.until(func() -> bool: return cat.mode == Cat.Mode.CLIMB, 1.5)
+	await bot.ticks(15)
+
+
 # --- edges and steps ---
 
 func _test_edges() -> void:
@@ -345,6 +423,12 @@ func _test_edges() -> void:
 	release("forward")
 	await bot.ticks(30)
 	expect(stopped and cat.global_position.y > 0.5, "stops at an edge: %s" % _v(cat.global_position))
+	hold("sneak")
+	hold("forward")
+	await bot.ticks(90)
+	bot.let_go_all()
+	expect(cat.global_position.y > 0.5, "a sneaking cat never goes over the edge by itself")
+	await bot.ticks(20)
 	hold("forward", 0.7)
 	var went := await bot.until(func() -> bool: return cat.mode == Cat.Mode.LEAP, 1.5)
 	var kind: StringName = cat.jump.kind if went else &"none"
