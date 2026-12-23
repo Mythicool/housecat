@@ -94,6 +94,9 @@ func let_go() -> void:
 
 func grab(s: CatFinder.Spot) -> void:
 	on = s.body as CollisionObject3D
+	if on == null or not on.is_inside_tree():        # it broke or was taken away while the cat was on its way
+		_fall_off()
+		return
 	var t := on.global_transform.affine_inverse()
 	_p = t * s.now()
 	_n = (t.basis * s.normal).normalized()

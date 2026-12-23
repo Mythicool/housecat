@@ -69,7 +69,7 @@ func pose() -> StringName:
 
 
 ## Ends everything at once, for example because the cat jumps.
-func stop() -> void:
+func stop() -> void:                             # what.end() follows only after what.begin(). what.cancel() tells a thing that it was called off before
 	rest = &""
 	_rise = 0.0
 	_key = -1.0
@@ -81,7 +81,15 @@ func stop() -> void:
 	verb = &""
 	what = null
 	_stage = NONE
-	if was_doing and is_instance_valid(w) and w.has_method(&"end"): w.call(&"end", cat)
+	if not is_instance_valid(w): return
+	var last := &"end" if was_doing else &"cancel"
+	if w.has_method(last): w.call(last, cat)
+
+
+## A paw is needed. Sitting it is free, from every other way to rest the cat gets up first.
+func free_paw() -> void:
+	if rest == &"" or rest == &"sit" and cat.roof > 0.37: return
+	rest = &""
 
 
 ## Somebody has pressed a key or moved the view.

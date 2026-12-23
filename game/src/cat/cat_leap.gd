@@ -33,6 +33,7 @@ var _top := 0.0                  ## highest point since the paws left the floor
 var _floor_y := 0.0              ## where they left it
 var _still := 0.0                ## seconds of a fall in which nothing moved
 var _prey: Node
+var _let: Array[RID] = []        ## the thing that the cat has just let go, it may touch the paws on the way
 var _hold := 0.0                 ## GLIDE: seconds of hanging before the pull
 var _pull := 0.3
 var _start := Transform3D.IDENTITY
@@ -134,6 +135,7 @@ func _prepare(w: float) -> void:
 	_wait = w
 	_wait_all = w
 	_in_air = false
+	_let = []
 	coyote = 0.0
 	cat.mode = Cat.Mode.LEAP
 	var to := spot.now() if spot else cat.global_position + cat.ground_move.vel * 0.35
@@ -196,12 +198,12 @@ func _fly(dt: float) -> void:
 	var goal := hang_point(spot) if spot.kind == &"catch" else spot.now()
 	var p := arc.at(minf(_t, arc.time)) + (goal - arc.to) * arc.share(_t)
 	_top = maxf(_top, p.y)
-	if _t >= arc.time:
-		_arrive(goal)
-		return
-	if spot.kind == &"land" and _something_at(p):
+	if _something_at(p):
 		var v := arc.velocity(_t)
 		fall(Vector3(v.x, 0.0, v.z) * -0.15, minf(v.y, 0.0))
+		return
+	if _t >= arc.time:
+		_arrive(goal)
 		return
 	var u := _t / arc.time
 	p += _shift * (1.0 - smoothstep(0.0, 0.3, u))
@@ -222,7 +224,9 @@ func _fly(dt: float) -> void:
 
 ## Something came into the way after the jump was chosen: a door, a person.
 func _something_at(p: Vector3) -> bool:
-	return cat.finder.is_blocked(p)
+	var but := _let.duplicate()
+	if spot.kind == &"cling" and spot.body is CollisionObject3D: but.append((spot.body as CollisionObject3D).get_rid())
+	return cat.finder.is_blocked(p, but)
 
 
 func _arrive(goal: Vector3) -> void:
@@ -238,7 +242,7 @@ func _arrive(goal: Vector3) -> void:
 			var keep := cat.wish.length() > 0.3 and cat.wish.normalized().dot(flat.normalized()) > 0.5
 			var most := 3.6 if absf(spot.rise) < 0.25 and (cat.running or cat.zooming) else 0.6      # a running cat runs on over low things
 			cat.ground_move.start_with((flat * 0.9).limit_length(most) if keep else Vector3.ZERO)
-			if kind == &"pounce": Bus.cat_did.emit(&"pounce_hit", _prey)
+			if kind == &"pounce": Bus.cat_did.emit(&"pounce_hit", _prey if is_instance_valid(_prey) else null)
 			touch_down(-v.y, _top - goal.y, spot.body)
 	_prey = null
 
@@ -451,7 +455,9 @@ func scramble(to: Transform3D, body: Object, n: Vector3) -> void:
 
 ## From a climbed surface through the air to a place.
 func leave_wall(s: CatFinder.Spot) -> void:
+	var held := cat.climb.held()
 	go(s)
+	_let = held
 	cat.climb.let_go()
 	_take_off(cat.global_position)
 
@@ -471,7 +477,14 @@ func _slide_over(dt: float) -> void:
 	var a := _hang.origin.lerp(_via, s)
 	var b := _via.lerp(_end.origin, s)
 	var basis := _hang.basis.orthonormalized().slerp(_end.basis, smoothstep(0.3, 1.0, u))
-	cat.global_transform = Transform3D(basis, a.lerp(b, s))
+	var at := a.lerp(b, s)
+	var but: Array[RID] = []
+	if spot and spot.body is CollisionObject3D: but.append((spot.body as CollisionObject3D).get_rid())
+	if cat.finder.is_run_through(at + basis.y * CatArc.BALL_UP, but):        # a door or a person came into the way
+		cat.climbing = {}
+		fall(_hang.basis.y * 0.8, 0.0)
+		return
+	cat.global_transform = Transform3D(basis, at)
 	cat.climbing = {"normal": basis.y, "up": 1.0, "side": 0.0, "reach": u, "surf": spot.surf if spot else cat.floor_surf, "body": spot.body if spot else null}
 	if u < 1.0: return
 	cat.climbing = {}

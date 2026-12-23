@@ -17,6 +17,8 @@ var _speed := PackedVector3Array()
 var _parts := PackedVector3Array()               ## how much each piece takes from root, middle and tip of the pose
 var _floor := PackedFloat32Array([0.0, 0.0, 0.0])        ## height of the floor below root, middle and tip, seen from the cat
 var _turn := 0
+var _next := 0.0                 ## seconds until the next line down
+var _age := PackedFloat32Array([0.0, 0.0, 0.0])          ## seconds since each of the three places was felt
 var _t := 0.0
 var _root := Vector3.INF
 var _root_v := Vector3.ZERO
@@ -72,7 +74,7 @@ func tick(dt: float, cat: Cat, rig: CatMotionRig, x: Transform3D, inv: Transform
 		pull = ((_root_v - v) / dt).limit_length(26.0) * 0.55         # it is thrown back when the hips speed up
 		_root_v = v if v.length() < 14.0 else Vector3.ZERO
 	_root = root
-	_feel_floor(cat, x)
+	_feel_floor(dt, cat, x)
 	var turn_yaw := Quaternion(Vector3.UP, hips_yaw)
 	var q := rig.hips
 	var before := rig.hips * REST
@@ -111,15 +113,19 @@ func tick(dt: float, cat: Cat, rig: CatMotionRig, x: Transform3D, inv: Transform
 		at += o * LONG
 
 
-## One line down in every second picture is enough.
-func _feel_floor(cat: Cat, x: Transform3D) -> void:
-	_turn = (_turn + 1) % 6
-	if _turn & 1 == 1: return
-	var k := _turn / 2
+## One line down thirty times a second is enough, one after the other for the three places.
+func _feel_floor(dt: float, cat: Cat, x: Transform3D) -> void:
+	for i in 3: _age[i] += dt
+	_next -= dt
+	if _next > 0.0001: return
+	_next = maxf(_next + 1.0 / 30.0, 0.0)
+	_turn = (_turn + 1) % 3
+	var k := _turn
 	var far := [0.03, 0.13, 0.25][k] as float
 	var d := _dir[[0, 3, 6][k] as int]
 	var p := _root + (d - x.basis.y * d.dot(x.basis.y)) * far
 	var top := p + x.basis.y * 0.06
 	var h := cat.ray(top, p - x.basis.y * 0.55)
 	var deep := (h.position as Vector3 - x.origin).dot(x.basis.y) if not h.is_empty() else -0.6
-	_floor[k] = lerpf(_floor[k], clampf(deep, -0.6, 0.12), 0.5)
+	_floor[k] = lerpf(_floor[k], clampf(deep, -0.6, 0.12), 1.0 - exp(-7.0 * _age[k]))
+	_age[k] = 0.0

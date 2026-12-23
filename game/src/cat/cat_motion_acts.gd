@@ -127,7 +127,7 @@ func shape(which: StringName, goal: PackedVector3Array, free: PackedByteArray, d
 
 
 ## Called when the head has its place: the washing paw meets the mouth, the mouth meets the food.
-func after_trunk(p: PackedVector3Array) -> void:
+func after_trunk(p: PackedVector3Array, dt: float) -> void:
 	if _reach > 0.0:
 		rig.stretch_neck(_food - rig.head * CatMotionRig.MOUTH, smoothstep(0.0, 1.0, _reach))
 	if _wash <= 0.0: return
@@ -136,7 +136,7 @@ func after_trunk(p: PackedVector3Array) -> void:
 	var to := rig.head_at + rig.head * Vector3(0.004 * side, -0.016, -0.090)
 	if _stage == 0:
 		if _lick_at.distance_to(to) > 0.05: _lick_at = to
-		_lick_at = _lick_at.lerp(to, 0.06)               # the paw is held still, the head nods over it
+		_lick_at = _lick_at.lerp(to, 1.0 - exp(-3.7 * dt))               # the paw is held still, the head nods over it
 		to = _lick_at
 	else:
 		var w := fposmod(_stage_t / 0.86, 1.0) * WIPE.size()

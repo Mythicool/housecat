@@ -36,6 +36,7 @@ func go() -> void:
 		await call("_film_" + name_of)
 	if World.args.has("quick"): return
 	release_all()
+	_rates()
 	await _measure()
 
 
@@ -743,3 +744,28 @@ func _box(size: Vector3, at: Vector3, surf: StringName, seen := true) -> StaticB
 	b.position = at
 	World.stage.add_child(b)
 	return b
+
+
+## Tail and washing paw follow equally fast at every picture rate. The motion is worked out by hand here, for 0.15 s.
+func _rates() -> void:
+	var floors := []
+	var licks := []
+	var w := World.cat.global_transform as Transform3D
+	for fps: int in [30, 60, 144]:
+		m.tail._floor = PackedFloat32Array([0.4, 0.4, 0.4])
+		m.acts._wash = 1.0
+		m.acts._stage = 0
+		m.acts.side = 1.0
+		m.paws.state[3] = CatMotionPaws.HELD
+		m.acts._lick_at = m.rig.head_at + m.rig.head * Vector3(0.004, -0.016, -0.090) + Vector3(0, 0.04, 0)
+		for i in roundi(0.15 * fps):
+			m.tail.tick(1.0 / fps, cat, m.rig, w, w.affine_inverse(), m.poses.now)
+			m.acts.callv("after_trunk", [m.poses.now.duplicate(), 1.0 / fps].slice(0, m.acts.get_method_argument_count("after_trunk")))
+		var far := 0.0
+		for f in m.tail._floor: far += absf(f) / 3.0
+		floors.append(snappedf(far, 0.001))
+		licks.append(snappedf(m.acts._lick_at.distance_to(m.rig.head_at + m.rig.head * Vector3(0.004, -0.016, -0.090)) * 1000.0, 0.1))
+	m.acts._wash = 0.0
+	m.paws.state[3] = 0
+	expect(floors.max() - floors.min() < 0.07, "the tail finds a new floor equally fast at 30, 60 and 144 pictures per second: %s m left" % [floors])
+	expect(licks.max() - licks.min() < 3.0, "the washing paw follows the head equally fast: %s mm left" % [licks])

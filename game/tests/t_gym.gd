@@ -1,7 +1,7 @@
 extends CatBench
 ## The gym of the cat. A bot plays with key and mouse events only and checks speeds, jumps, climbing, tight places and the camera.
 ## run (about 4 minutes):   TAG=gym bash tools/gd.sh 500 --resolution 960x540 -- --auto=t_gym --mods=core,cat --standin
-## part:  --only=speeds,jumps,random,ways,tight,climb,strange,edges,floor,acts,view        other random jumps: --seed=7
+## part:  --only=speeds,jumps,random,ways,tight,climb,strange,edges,floor,acts,view,gone        other random jumps: --seed=7
 
 var gym: GymRoom
 var bot: CatBot
@@ -24,7 +24,7 @@ func go() -> void:
 	await bot.ticks(20)
 	watch.on = true
 	var only := World.arg("only").split(",", false)
-	for part: String in ["speeds", "jumps", "tight", "climb", "strange", "edges", "floor", "acts", "random", "ways", "view"]:
+	for part: String in ["speeds", "jumps", "tight", "climb", "strange", "edges", "floor", "acts", "random", "ways", "view", "gone"]:
 		if not only.is_empty() and not only.has(part): continue
 		print("-- ", part)
 		fast(not part in ["speeds", "edges", "floor", "view"] and World.arg("slow") == "")       # these measure time
@@ -866,3 +866,56 @@ func _test_view() -> void:
 	await press("view", 0.05)
 	await bot.ticks(20)
 	expect(not cam.eyes, "and back behind the cat")
+
+
+# --- things that disappear or come into the way ---
+
+func _catch_spot(shelf: Node3D, at: Vector3) -> CatFinder.Spot:
+	var s := CatFinder.Spot.new()
+	s.kind = &"catch"
+	s.hold(shelf, at)
+	s.normal = Vector3.BACK
+	return s
+
+
+## High above the room, where nothing else stands.
+func _test_gone() -> void:
+	watch.on = false
+	var y := 10.0
+	gym.box(Vector3(4, 0.2, 4), Vector3(0, y - 0.1, 0), Color.GRAY)
+	var shelf := gym.box(Vector3(1.0, 1.0, 0.8), Vector3(0, y + 0.5, -1.4), Color.GRAY)      # its front is at z = -1
+	# the post is gone while the cat leaps up on it
+	var post := gym.box(Vector3(0.12, 2.0, 0.12), Vector3(1.5, y + 1.0, 0.0), Color.GRAY, &"fabric")
+	post.add_to_group(&"climbable")
+	cat.teleport(Vector3(1.5, y + 0.6, 0.06), 0.0)
+	cat.mode = Cat.Mode.CLIMB
+	cat.leap.scramble(Transform3D(CatLeap.on_wall(Vector3.BACK), Vector3(1.5, y + 0.9, 0.06)), post, Vector3.BACK)
+	await bot.ticks(4)
+	post.free()
+	await bot.ticks(120)
+	expect(cat.mode == Cat.Mode.GROUND and cat.climbing.is_empty(), "the post is gone in the middle of a leap: mode %d at %s" % [cat.mode, _v(cat.global_position)])
+	# a door swings between the cat and the edge that it flies to
+	for free_way: bool in [true, false]:
+		cat.teleport(Vector3(0, y + 0.002, -0.15), 0.0)
+		await bot.ticks(20)
+		cat.leap.go(_catch_spot(shelf, Vector3(0, y + 1.0, -1.0 - CatFinder.INSET)))
+		await bot.until(func() -> bool: return cat.mode == Cat.Mode.LEAP and cat.leap._in_air, 1.0)
+		var flies := cat.leap.kind == &"catch"
+		var door := gym.box(Vector3(1.4, 2.0, 0.03), Vector3(0 if not free_way else 3, y + 1.0, -0.62), Color.GRAY, &"wood")
+		var far := 0.0
+		for i in 120:
+			await bot.ticks()
+			far = minf(far, cat.global_position.z)
+		if free_way: expect(flies and cat.global_position.z < -1.0 and cat.mode == Cat.Mode.GROUND, "catches the edge and pulls itself up: %s" % _v(cat.global_position))
+		else: expect(flies and far > -0.62 and cat.mode == Cat.Mode.GROUND, "a door that comes into the way of a jump to an edge stops the cat (it came to z %.2f, the door is at -0.62)" % far)
+		door.free()
+	# a board stands behind the edge while the cat pulls itself up
+	cat.teleport(Vector3(0, y + 0.78, -0.96), 0.0)
+	cat.leap.hang(_catch_spot(shelf, Vector3(0, y + 1.0, -1.0 - CatFinder.INSET)), 0.14, 0.36)
+	await bot.ticks(5)
+	var board := gym.box(Vector3(1.0, 0.8, 0.02), Vector3(0, y + 1.4, -1.05), Color.GRAY)
+	await bot.ticks(120)
+	expect(cat.global_position.z > -1.0 and cat.mode == Cat.Mode.GROUND, "a board that comes behind the edge stops the pull: %s" % _v(cat.global_position))
+	board.free()
+	cat.teleport(Vector3.ZERO, 0.0)
+	await bot.ticks(10)

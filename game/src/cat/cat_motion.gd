@@ -156,7 +156,7 @@ func _process(delta: float) -> void:
 	_swing(shape, goal, dt)
 	face.look(dt, x, inv, shape)
 	rig.trunk(shape, paws.place, paws.held, dt)
-	acts.after_trunk(poses.now)
+	acts.after_trunk(poses.now, dt)
 	_legs()
 	tail.tick(dt, cat, rig, x, inv, shape)
 	rig.write(tail.ids)

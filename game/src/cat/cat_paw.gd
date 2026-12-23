@@ -64,6 +64,7 @@ func is_working() -> bool:
 
 ## Swats at a thing now, for tests and for a playful cat.
 func swat(at: Node3D = target) -> void:
+	cat.acts.free_paw()
 	target = at
 	if at is Prop: point = _touch_point(at)
 	mode = SWAT
@@ -78,6 +79,7 @@ func swat(at: Node3D = target) -> void:
 func _physics_process(dt: float) -> void:
 	_time += dt
 	var free := cat.mode == Cat.Mode.GROUND and not cat.locked and not cat.is_busy() and not cat.stalking
+	if mode != NONE and not free: _end()                 # the cat has begun something else
 	if mode == NONE: _choose(free and absf(cat.speed) < 1.2)
 	_keys(dt, free)
 	match mode:
@@ -199,6 +201,7 @@ func _struck(side: int, at: Vector3) -> void:
 # --- slow push ---
 
 func _start_push() -> void:
+	cat.acts.free_paw()
 	var p := target as Prop
 	var b := p.look.box
 	var from := _shoulder()

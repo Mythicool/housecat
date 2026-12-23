@@ -22,15 +22,16 @@ class Spot:
 	var at := Vector3.ZERO               ## where the paws stand in the end
 	var normal := Vector3.UP             ## of the surface. For catch: away from the wall below the edge
 	var yaw := 0.0                       ## where the nose points in the end
-	var body: Node3D
+	var body: Node3D:                     ## null when it is gone: a search and a jump take many ticks, and things break in the meantime
+		get: return body if is_instance_valid(body) else null
 	var surf: StringName = &"wood"
 	var rise := 0.0                      ## height above the feet of the cat, when it was chosen
 	var score := 0.0                     ## smaller is better
 	var arc: CatArc
 	var _local := Vector3.ZERO
 
-	func hold(b: Object, p: Vector3) -> void:
-		body = b as Node3D
+	func hold(b: Variant, p: Vector3) -> void:
+		body = b as Node3D if is_instance_valid(b) else null
 		at = p
 		if body: _local = body.global_transform.affine_inverse() * p
 		surf = World.surface(body)
@@ -57,6 +58,7 @@ var _q := PhysicsRayQueryParameters3D.new()
 var _down := RayCast3D.new()     ## looks down from above. As a node it costs less than half of a query
 var _ball := PhysicsShapeQueryParameters3D.new()
 var _thin := PhysicsShapeQueryParameters3D.new()
+var _core := PhysicsShapeQueryParameters3D.new()
 
 
 func _init(of: Cat) -> void:
@@ -69,6 +71,10 @@ func _init(of: Cat) -> void:
 	t.radius = 0.045
 	_thin.shape = t
 	_thin.collision_mask = World.SOLID
+	var c := SphereShape3D.new()
+	c.radius = 0.02
+	_core.shape = c
+	_core.collision_mask = World.SOLID
 	_q.collision_mask = World.SOLID | World.L_PROPS
 	_down.enabled = false
 	_down.top_level = true
@@ -155,9 +161,18 @@ func way_from(s: Spot, feet: Vector3, flat := false) -> bool:
 	return _way(s, flat)
 
 
-func is_blocked(p: Vector3) -> bool:
+## but: bodies that may be touched.
+func is_blocked(p: Vector3, but: Array[RID] = []) -> bool:
 	_thin.transform.origin = p + Vector3.UP * CatArc.BALL_UP
+	_thin.exclude = but
 	return not cat.space.intersect_shape(_thin, 1).is_empty()
+
+
+## Is something solid in the middle of the body? For the pull over an edge, where the cat is close to everything.
+func is_run_through(middle: Vector3, but: Array[RID]) -> bool:
+	_core.transform.origin = middle
+	_core.exclude = but
+	return not cat.space.intersect_shape(_core, 1).is_empty()
 
 
 ## Does the player still want what the last search began with? limit: cosine of the angle that may be between.
