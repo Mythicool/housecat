@@ -357,13 +357,34 @@ func _faults() -> void:
 	Music.tension = -1.0
 	# half a file, as after a crash or on a full disk
 	var y := Synth.new()
+	y.dir = "user://cache/t17/"                 # a place of its own: other programs read the real ones at the same time
 	y.open()
-	for f in DirAccess.get_files_at(Synth.CACHE):
-		if not f.begins_with("band_") or not f.ends_with(".spv"): continue
-		var size := _half(Synth.CACHE + f)
+	y._pipe("band")
+	var shader: Array = y._pipes.get("band", [])
+	y._pipes.erase("band")
+	for f in DirAccess.get_files_at(y.dir):
+		var size := _half(y.dir + f)
 		y._pipe("band")
-		expect(y._pipes.has("band") and (y._pipes.band[1] as RID).is_valid() and FileAccess.get_file_as_bytes(Synth.CACHE + f).size() == size, "half a sound program is made again")
+		expect(y._pipes.has("band") and (y._pipes.band[1] as RID).is_valid() and FileAccess.get_file_as_bytes(y.dir + f).size() == size, "half a sound program is made again")
+		DirAccess.remove_absolute(y.dir + f)
+	if shader.size() == 2: y.rd.free_rid(shader[0])          # the pipeline goes with it
 	y.close()
+	DirAccess.remove_absolute("user://cache/t17")
+	# four writers and four readers of one file at the same time
+	var torn := [0]
+	var big := PackedByteArray()
+	big.resize(400000)
+	var jobs := []
+	for w in 4:
+		jobs.append(WorkerThreadPool.add_task(func() -> void:
+			for i in 40: TexBaker.keep("user://cache/t17_all.program", big)))
+		jobs.append(WorkerThreadPool.add_task(func() -> void:
+			for i in 40:
+				var got := FileAccess.get_file_as_bytes("user://cache/t17_all.program")
+				if not got.is_empty() and got.size() != big.size() + 32: torn[0] += 1))
+	for j: int in jobs: WorkerThreadPool.wait_for_task_completion(j)
+	expect(torn[0] == 0 and TexBaker.kept("user://cache/t17_all.program") != null, "nobody reads half a file while others write it (%d times)" % torn[0])
+	DirAccess.remove_absolute("user://cache/t17_all.program")
 	var src := TexBaker._source(&"finish")
 	TexBaker.translate_text("t17", src)
 	for f in DirAccess.get_files_at(TexBaker.CACHE):

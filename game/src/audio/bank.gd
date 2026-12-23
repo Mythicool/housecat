@@ -137,18 +137,11 @@ func _load(file: String) -> bool:
 ## Keeps a new bank for the next start (80 MB, half a second). Sfx calls it when the game can already play.
 func save() -> void:
 	if _unsaved == "": return
-	DirAccess.make_dir_recursive_absolute(CACHE)
-	for old in DirAccess.get_files_at(CACHE):
-		if old.begins_with("bank_"): DirAccess.remove_absolute(CACHE + old)
 	var list := {}
 	for n: StringName in takes: list[n] = takes[n].map(func(t: Array) -> Array: return [t[0].data.size(), t[0].loop_mode != AudioStreamWAV.LOOP_DISABLED, t[1]])
-	var f := FileAccess.open(_unsaved + ".new", FileAccess.WRITE)
-	if f == null: return
-	f.store_var(list)
-	for n: StringName in takes:
-		for t: Array in takes[n]: f.store_buffer(t[0].data)
-	var whole := f.get_error() == OK           # else the disk is full
-	f.close()
-	if whole: DirAccess.rename_absolute(_unsaved + ".new", _unsaved)
-	else: DirAccess.remove_absolute(_unsaved + ".new")
+	Keep.only(_unsaved, "bank_")               # first, it is large
+	Keep.write(_unsaved, func(f: FileAccess) -> void:
+		f.store_var(list)
+		for n: StringName in takes:
+			for t: Array in takes[n]: f.store_buffer(t[0].data))
 	_unsaved = ""

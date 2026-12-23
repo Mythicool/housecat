@@ -5,6 +5,8 @@ extends RefCounted
 
 const DIR := "res://shaders/audio/"
 const CACHE := "user://cache/sound/"
+
+var dir := CACHE                 ## a test keeps its programs elsewhere, others read these
 const USES := {"ring": [0, 1], "air": [0, 1], "throat": [0, 1], "weigh": [0, 1, 2], "tally": [0, 1, 2], "blend": [0, 1, 2], "press": [0, 1, 2, 3], "band": [0, 1, 2]}      ## buffers of each program
 
 var rd: RenderingDevice
@@ -163,7 +165,7 @@ func _pipe(name: String) -> bool:
 	if failed: return false
 	var t0 := Time.get_ticks_usec()
 	var src: String = (load(DIR + "head.gdshaderinc") as ShaderInclude).code + (load(DIR + name + ".gdshaderinc") as ShaderInclude).code
-	var file := CACHE + "%s_%s.spv" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
+	var file := dir + "%s_%s.program" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
 	var spv := TexBaker.kept(file)
 	if spv == null:
 		var s := RDShaderSource.new()
@@ -173,9 +175,8 @@ func _pipe(name: String) -> bool:
 			push_error("SHADER ERROR in sound program %s: %s" % [name, _explain(spv.compile_error_compute, src)])
 			failed = true
 			return false
-		for old in DirAccess.get_files_at(CACHE):
-			if old.begins_with(name + "_"): DirAccess.remove_absolute(CACHE + old)
 		TexBaker.keep(file, spv.bytecode_compute)
+		Keep.only(file, name + "_")
 	note("translate " + name, t0)
 	t0 = Time.get_ticks_usec()
 	var shader := rd.shader_create_from_spirv(spv)

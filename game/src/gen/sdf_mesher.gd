@@ -200,11 +200,9 @@ static func held(title: String, key: String) -> Variant:
 
 
 static func hold(title: String, key: String, v: Variant) -> void:
-	DirAccess.make_dir_recursive_absolute("user://cache")
-	for old in DirAccess.get_files_at("user://cache"):
-		if old.begins_with(title + "_"): DirAccess.remove_absolute("user://cache/" + old)
-	var f := FileAccess.open(_place(title, key), FileAccess.WRITE)
-	if f: f.store_var(v)
+	var file := _place(title, key)
+	Keep.write(file, func(f: FileAccess) -> void: f.store_var(v))
+	Keep.only(file, title + "_")
 
 
 ## The programs of the mesher are part of every name: whoever changes them gets new shapes.

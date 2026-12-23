@@ -141,7 +141,7 @@ static func translate_text(name: String, src: String) -> Array:
 	DirAccess.make_dir_recursive_absolute(CACHE)
 	var rd := RenderingServer.get_rendering_device()
 	var t0 := Time.get_ticks_msec()
-	var file := CACHE + "%s_%s.spv" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
+	var file := CACHE + "%s_%s.program" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
 	var spv := kept(file)
 	if spv == null:
 		var s := RDShaderSource.new()
@@ -150,9 +150,8 @@ static func translate_text(name: String, src: String) -> Array:
 		if spv.compile_error_compute != "":
 			push_error("SHADER ERROR in %s: %s" % [name, _explain(spv.compile_error_compute, src)])
 			return []
-		for old in DirAccess.get_files_at(CACHE):
-			if old.begins_with(name + "_") and old.length() == file.get_file().length(): DirAccess.remove_absolute(CACHE + old)
 		keep(file, spv.bytecode_compute)
+		Keep.only(file, name + "_")
 	var t1 := Time.get_ticks_msec()
 	var sh := rd.shader_create_from_spirv(spv)
 	var pipe := rd.compute_pipeline_create(sh)
@@ -162,7 +161,7 @@ static func translate_text(name: String, src: String) -> Array:
 	return [sh, pipe]
 
 
-## A translated program from the cache, or null. The file ends with a mark of its content, so half a file (a crash, a full disk) or an old one is not used. Any thread.
+## A translated program from the cache, or null. The file ends with a mark of its content, so a damaged one is not used. Any thread.
 static func kept(file: String) -> RDShaderSPIRV:
 	var all := FileAccess.get_file_as_bytes(file) if FileAccess.file_exists(file) else PackedByteArray()
 	if all.size() <= 32: return null
@@ -174,10 +173,10 @@ static func kept(file: String) -> RDShaderSPIRV:
 
 
 static func keep(file: String, code: PackedByteArray) -> void:
-	var f := FileAccess.open(file, FileAccess.WRITE)
-	if f == null: return
-	f.store_buffer(code)
-	f.store_buffer(_mark(code).to_ascii_buffer())
+	if code.is_empty(): return
+	Keep.write(file, func(f: FileAccess) -> void:
+		f.store_buffer(code)
+		f.store_buffer(_mark(code).to_ascii_buffer()))
 
 
 static func _mark(code: PackedByteArray) -> String:

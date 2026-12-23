@@ -173,11 +173,8 @@ func _finish() -> Dictionary:
 		v.append_array(b.v)
 	var d := {"seen": seen, "dark": [v, _index(tri)], "materials": _mats.size()}
 	if _title == "" or _fresh: return d
-	DirAccess.make_dir_recursive_absolute(DIR)
-	for old in DirAccess.get_files_at(DIR):
-		if old.begins_with(_title + "_"): DirAccess.remove_absolute(DIR + old)
-	var f := FileAccess.open_compressed(_file(), FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
-	if f: f.store_var(d)
+	Keep.write(_file(), func(f: FileAccess) -> void: f.store_var(d), true)
+	Keep.only(_file(), _title + "_")
 	return d
 
 

@@ -367,11 +367,9 @@ static func _draw_prints(host: Node, key: String) -> Image:
 	var i := vp.get_texture().get_image()
 	vp.queue_free()
 	if i == null: return null
-	DirAccess.make_dir_recursive_absolute(PRINTS)
-	for old in DirAccess.get_files_at(PRINTS): DirAccess.remove_absolute(PRINTS + old)
 	i.convert(Image.FORMAT_RGB8)
-	var f := FileAccess.open_compressed(key, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
-	if f: f.store_buffer(i.get_data())
+	Keep.write(key, func(f: FileAccess) -> void: f.store_buffer(i.get_data()), true)
+	Keep.only(key, "")
 	return i
 
 
