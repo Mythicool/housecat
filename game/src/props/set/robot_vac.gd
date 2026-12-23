@@ -192,7 +192,12 @@ func go_home() -> void:
 	if state == DOCK: return
 	_going_home = true
 	var door := Vector3(-2.15, 0, -3.87)            # through the kitchen: that door stands open
-	_goals = _way_to(door) if Plan.room_at(global_position) != &"utility" else ([] as Array[Vector3])
+	var room := Plan.room_at(global_position)
+	_goals = [] as Array[Vector3]
+	if room == &"kitchen": _goals = _way_to(door)
+	elif room != &"utility":
+		_goals = _way_to(Vector3(-2.25, 0, -1.70))   # the map believes that the other door is open, so the kitchen comes first
+		_goals.append_array(_way_to(door, _goals[-1]))
 	if not _goals.is_empty(): _goals.append(Vector3(-1.10, 0, -3.80))
 	_goals.append(_home.origin + Vector3(-0.42, 0, 0))
 	_clean = 0.0
@@ -299,7 +304,7 @@ func _fresh_goal() -> void:
 
 
 ## The corners of a way over the free floor. Robin's map knows it.
-func _way_to(to: Vector3) -> Array[Vector3]:
+func _way_to(to: Vector3, start := global_position) -> Array[Vector3]:
 	var list: Array[Vector3] = []
 	var map: HumanMap = World.human.get("map") if World.human else null
 	if map == null:
@@ -307,8 +312,8 @@ func _way_to(to: Vector3) -> Array[Vector3]:
 		map = _own_map
 	var goal := map.near(to)
 	if goal == Vector3.INF: goal = to
-	var from := map.near(global_position)
-	var route := map.way(from if from != Vector3.INF else global_position, goal)
+	var from := map.near(start)
+	var route := map.way(from if from != Vector3.INF else start, goal)
 	if route: list.assign(route.points)
 	if list.is_empty(): list.append(goal)
 	return list
@@ -359,11 +364,12 @@ func _drive(dt: float, ridden_now: bool) -> void:
 				_best = far
 				_since = 0.0
 			_since += dt
-			if _since > 14.0:                      # it does not get past: it looks for a way from here, and after some time it cleans where it is
+			if _since > 9.0:                      # it does not get past: it looks for a way from here, and after some time it cleans where it is
 				var last: Vector3 = _goals[-1]
 				_lost += 1
 				_fresh_goal()
-				if _lost < 5: _goals = _way_to(last)
+				if _lost < 4 and _going_home: go_home()
+				elif _lost < 3: _goals = _way_to(last)
 				elif _going_home: _give_up()
 				else:
 					_goals.clear()

@@ -12,6 +12,7 @@ var _mat := ShaderMaterial.new()
 var _glow := 0.0
 var _hum := -1
 var _chirp := 1.0
+var _pressed := -100.0
 var _remotes: Array[Prop] = []
 
 
@@ -54,6 +55,8 @@ func listen(paw: CatPaw) -> void:
 
 
 func _button(remote: Prop) -> void:
+	if Props.now() - _pressed < 1.2: return        # a cat has four paws, one step is one press
+	_pressed = Props.now()
 	Sfx.play(&"switch", remote.global_position, -4.0)
 	switch(not is_on)
 
