@@ -46,8 +46,8 @@ void fragment() {
 	} else if (kind == STRAP) {
 		float grain = noise(rest * 1.1) * 0.6 + noise(rest * 2.7) * 0.4, across = abs(fract(UV.x + 0.25) - 0.5) * 4.0;       // 0 .. 2 around the bar
 		c = vec3(0.115, 0.050, 0.022) * (1.0 + 0.30 * grain);
-		float stitch = smoothstep(0.10, 0.04, abs(abs(across - 1.0) - 0.62)) * step(0.45, fract(UV.y / 2.6));
-		c = mix(c, vec3(0.42, 0.30, 0.18), stitch * 0.8);
+		float stitch = smoothstep(0.045, 0.015, abs(abs(across - 1.0) - 0.66)) * step(0.35, fract(UV.y / 2.0));
+		c = mix(c, vec3(0.30, 0.20, 0.11), stitch * 0.8);
 		rough = 0.55 + 0.1 * grain;
 	} else if (kind == DIAL) {
 		vec2 p = UV;

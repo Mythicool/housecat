@@ -168,7 +168,7 @@ void fragment() {
 		n = normalize(n + lean * min(1.0, 2.2 / max(length(lean), 0.001)));
 	}
 	if (!FRONT_FACING) n = -n;
-	float dark = 1.0 - 0.85 * COLOR.g;                                         // inside of a hem
+	float dark = 1.0 - (sweater ? 0.80 : 0.55) * COLOR.g;                                         // inside of a hem
 	a *= dark;
 	// wool and pile are brighter where they turn away from the eye, because fibres stand up
 	float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0), sheen = pyjama ? 0.12 : is_leg ? 0.35 : robe ? 0.7 : 0.5;
@@ -177,7 +177,7 @@ void fragment() {
 	NORMAL = n;
 	ROUGHNESS = 0.94;
 	SPECULAR = 0.25;
-	AO = shade * t.w * mix(1.0, 0.25, COLOR.g);
+	AO = shade * t.w * mix(1.0, sweater ? 0.25 : 0.45, COLOR.g);
 	AO_LIGHT_AFFECT = 0.55;
 	LIGHT_VERTEX = VERTEX + NORMAL * 0.004;
 	if (gi_on > 0.5) {

@@ -146,6 +146,25 @@ static func put(robin: HumanBody, face: Array) -> void:
 	robin.skel.set_bone_pose_rotation(HumanBones.id("jaw"), Quaternion(Vector3.RIGHT, deg_to_rad(-face[2])))
 
 
+## Sits with bent arms: a look at the joints and at the lap. It also shows how the helper bones are used: they take half of the turn of their joint.
+static func sit(robin: HumanBody, on := true) -> void:
+	var k := robin.skel
+	k.reset_bone_poses()
+	if not on: return
+	for s: String in ["_l", "_r"]:
+		var side := 1.0 if s == "_r" else -1.0
+		for b: Array in [["thigh", Vector3(86, 0, 0)], ["groin", Vector3(43, 0, 0)], ["shin", Vector3(-84, 0, 0)], ["knee", Vector3(-42, 0, 0)]]:
+			k.set_bone_pose_rotation(HumanBones.id(b[0] + s), Quaternion(Vector3.RIGHT, deg_to_rad(b[1].x)))
+		var swing := Quaternion(Vector3.BACK, deg_to_rad(-31.0 * side)) * Quaternion(Vector3.RIGHT, deg_to_rad(18.0))
+		k.set_bone_pose_rotation(HumanBones.id("upperarm" + s), swing)
+		k.set_bone_pose_rotation(HumanBones.id("arm1" + s), swing)
+		k.set_bone_pose_rotation(HumanBones.id("shoulder" + s), Quaternion.IDENTITY.slerp(swing, 0.5))
+		var bend := swing.inverse() * Quaternion(Vector3.RIGHT, deg_to_rad(78.0)) * swing
+		k.set_bone_pose_rotation(HumanBones.id("forearm" + s), bend)
+		k.set_bone_pose_rotation(HumanBones.id("elbow" + s), Quaternion.IDENTITY.slerp(bend, 0.5))
+	robin.bends = Vector4(1.36, 1.36, 1.47, 1.47)
+
+
 static func faces(t: Bench, robin: HumanBody, file: String, size := 420) -> void:
 	var list: Array[Image] = []
 	var m := Vector3(0, 1.592, -0.05)

@@ -8,12 +8,20 @@ uniform vec3 skin_tone : source_color = vec3(0.80, 0.605, 0.50);
 uniform vec3 blush : source_color = vec3(0.80, 0.42, 0.34);
 uniform vec3 lip_tone : source_color = vec3(0.70, 0.40, 0.36);
 uniform vec3 freckle : source_color = vec3(0.55, 0.36, 0.25);
+uniform mat3 hand_axes;                  // nails: places and axes in the space of the right hand, see HumanBody._nails
+uniform vec3 hand_at;
+uniform vec3 nail_at[5];
+uniform vec3 nail_side[5];
+uniform vec3 nail_way[5];
+uniform float nail_r[5];
 uniform float freckles = 0.55;
 uniform vec3 hair_tone : source_color = vec3(0.150, 0.098, 0.066);
 uniform float soft_gain = 1.25;          // faces count a little more in soft light than walls do, because everybody looks at them
 varying vec3 rest;
 varying vec4 mask;
 varying flat float piece;
+
+vec3 q_hand(vec3 mm) { return vec3(abs(mm.x), mm.yz); }
 
 void vertex() {
 	rest = CUSTOM0.xyz;
@@ -62,13 +70,24 @@ void fragment() {
 		rough = mix(rough, 0.22, wet);
 		c *= mix(vec3(1.0), vec3(0.93, 0.90, 0.89), smoothstep(-118.0, -150.0, h.y));
 	} else {
-		c = mix(c, blush, 0.20 + 0.18 * n2);
-		c = mix(c, vec3(0.86, 0.66, 0.58), mask.g * 0.85);                                                              // nails
-		rough = mix(0.56, 0.28, mask.g);
+		c = mix(c, blush, 0.16 + 0.16 * n2 + 0.10 * n1);
+		rough = 0.56;
+		vec3 g = (q_hand(mm) - hand_at) * hand_axes;                                                                    // into the space of the hand
+		for (int f = 0; f < 5; f++) {
+			vec3 n = g - nail_at[f], way = nail_way[f], side = nail_side[f];
+			float r = nail_r[f], a = dot(n, side) / (r * 0.76), b = dot(n, way) / (r * 1.02), up = dot(n, cross(way, side));
+			if (abs(a) > 1.4 || abs(b) > 1.6 || up < -r * 0.45) continue;
+			float d = pow(pow(abs(a), 3.0) + pow(abs(b), 3.0), 0.333), px = fwidth(d) + 0.02, on_ = smoothstep(1.0 + px, 1.0 - px, d);
+			c *= 1.0 - 0.22 * exp(-pow((d - 1.05) / 0.09, 2.0));                                                         // the fold of skin around it
+			vec3 tone = mix(vec3(0.80, 0.555, 0.475), vec3(0.86, 0.70, 0.62), smoothstep(-0.55, -0.85, b - 0.25 * a * a));      // with a pale moon at its root
+			tone = mix(tone, vec3(0.88, 0.80, 0.72), smoothstep(0.80, 0.90, b + 0.12 * a * a));
+			c = mix(c, tone, on_ * 0.85);
+			rough = mix(rough, 0.33, on_);
+		}
 	}
 	// pores, only near the eye
 	float close = smoothstep(1.2, 0.3, -VERTEX.z);
-	vec3 bump = vec3(noise(mm * 1.9), noise(mm * 1.9 + 17.0), noise(mm * 1.9 + 41.0)) * close * 0.045 * (1.0 - mask.g);
+	vec3 bump = vec3(noise(mm * 1.9), noise(mm * 1.9 + 17.0), noise(mm * 1.9 + 41.0)) * close * 0.045;
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(bump, 0.0)).xyz);
 	ALBEDO = c;
 	ROUGHNESS = rough;

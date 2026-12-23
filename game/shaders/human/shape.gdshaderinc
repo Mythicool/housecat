@@ -173,15 +173,11 @@ float hand(vec3 h) {
 		float g = cone(h, a, b, ra * 0.98, rb * 0.95);
 		g = smin(g, cone(h, b, c, rb * 0.96, rc * 0.97), 0.8);
 		g = smin(g, cone(h, c, end, rc * 0.97, re), 0.8);
-		g = smin(g, ball(h - b - vec3(0.0, 0.8, 0.0), rb * 0.95), 2.2);                                   // knuckles
-		g = smin(g, ball(h - c - vec3(0.0, 0.5, 0.0), rc * 0.95), 2.0);
-		vec3 way = normalize(e - c), side = f == 0 ? normalize(cross(vec3(0.35, 1.0, 0.0), way)) : normalize(cross(up, way)), top = cross(way, side);
+		g = smin(g, ball(h - b - vec3(0.0, 0.8, 0.0), rb * 0.90), 2.0);                                   // knuckles
+		g = smin(g, ball(h - c - vec3(0.0, 0.5, 0.0), rc * 0.89), 1.8);
+		vec3 way = normalize(e - c), top = cross(way, normalize(f == 0 ? cross(vec3(0.35, 1.0, 0.0), way) : cross(up, way)));
 		g = smin(g, ell(h - mix(c, end, 0.75) + top * 1.5, vec3(re * 0.95, re * 0.95, re * 1.35)), 0.8);    // the soft tip
-		vec3 n = h - (end + top * (re - 0.95) - way * 1.2);
-		vec3 l = vec3(dot(n, side), dot(n, top), dot(n, way));
-		l.y += 0.055 * l.x * l.x;                                                                         // a nail is bent across
-		float nail = box(l, vec3(re * 0.74, 0.62, re * 0.98), 0.6);
-		g = smin(g, nail, 0.18);
+		g = smax(g, dot(h - end, top) - re * 0.86, 1.2);                                                  // flat below the nail, which the skin shader paints
 		if (f > 0) {
 			d = smin(d, ball(h - a - vec3(0.0, 1.5, 0.0), ra * 0.95), 3.0);                                // knuckles of the fist
 			all = smin(all, g, 1.4);
@@ -205,7 +201,7 @@ vec4 leg(vec3 q) { return tube(q, J_THIGH, J_SHIN, J_FOOT, vec3(0.0, 0.0, -1.0))
 const int SWEATER_N = 11;
 const vec4 SWEATER[SWEATER_N] = vec4[](
 	vec4(862.0, -108.0, 172.0, 124.0), vec4(926.0, -110.0, 173.0, 123.0), vec4(948.0, -127.0, 184.0, 132.0), vec4(985.0, -133.0, 188.0, 129.0), vec4(1080.0, -129.0, 182.0, 113.0),
-	vec4(1180.0, -127.0, 176.0, 111.0), vec4(1280.0, -123.0, 170.0, 116.0), vec4(1350.0, -109.0, 166.0, 114.0), vec4(1400.0, -87.0, 158.0, 105.0), vec4(1434.0, -59.0, 124.0, 94.0), vec4(1462.0, -36.0, 78.0, 82.0));
+	vec4(1180.0, -127.0, 176.0, 111.0), vec4(1280.0, -123.0, 170.0, 116.0), vec4(1350.0, -109.0, 166.0, 114.0), vec4(1400.0, -87.0, 158.0, 105.0), vec4(1434.0, -59.0, 124.0, 103.0), vec4(1462.0, -36.0, 78.0, 100.0));
 TABLE(sweater_at, SWEATER_N, SWEATER)
 
 float around(vec3 p, float mid) { return atan(p.x, -(p.z - mid)); }
@@ -253,7 +249,7 @@ float trunk(vec3 p, vec3 q, int style, float plain) {
 	float d = oval(vec2(p.x, p.z - mid), vec2(s.y, deep) - 12.0, 2.35) - 12.0 - f;
 	g_fold = high;
 	d = smax(d, HEM[style] - p.y + (style == 2 ? 5.0 * sin(a * 3.0 + 1.0) : 0.0), style == 0 ? 5.0 : 2.5);
-	return smax(d, p.y - 1456.0, 6.0);
+	return smax(d, p.y - 1456.0 - 0.31 * clamp(p.z - 22.0, 0.0, 90.0), 6.0);                        // higher behind, up to the collar
 }
 
 const float ARM_1 = length(J_FOREARM - J_UPPERARM);
@@ -302,10 +298,11 @@ float top_piece(vec3 p, int style, float plain) {
 	if (plain > 0.5) return d;
 	vec3 c = p - vec3(0.0, 1447.0, 22.0);
 	c.yz = vec2(c.y * 0.955 - c.z * 0.296, c.z * 0.955 + c.y * 0.296);                          // the neck leans ahead
+	float below = mix(60.0, 6.0, smoothstep(0.0, 45.0, p.z));                                    // how deep the hole for the neck goes: behind it the back begins
 	if (style == 0) {
 		// the neck: a hole and a thick ribbed ring around it
 		float ring = oval(c.xz, vec2(77.0, 74.0), 2.0);
-		d = smax(d, -max(ring + 4.0, -c.y - 60.0), 5.0);
+		d = smax(d, -max(ring + 4.0, -c.y - below), 5.0);
 		float band = length(vec2(max(abs(c.y - 5.0) - 9.0, 0.0), ring)) - 7.2;
 		d = smin(d, band, 2.5);
 	} else {
@@ -313,11 +310,11 @@ float top_piece(vec3 p, int style, float plain) {
 		bool robe = style == 2;
 		float whole = d, deep = robe ? 1322.0 : 1378.0, slope = robe ? 0.50 : 0.84, front = smoothstep(10.0, -10.0, p.z);
 		float vee = (abs(p.x) - (p.y - deep) * slope) / sqrt(1.0 + slope * slope), ring = oval(c.xz, vec2(70.0, 68.0), 2.0);
-		float hole = smin(max(ring, -c.y - 60.0), max(vee, p.z + 10.0), 5.0);
+		float hole = smin(max(ring, -c.y - below), max(vee, p.z + 10.0), 5.0);
 		float over = robe ? mix(74.0, 26.0, smoothstep(1045.0, 1330.0, p.y)) : 12.0;                 // where the upper side of the front ends
 		whole -= (robe ? 4.5 : 1.7) * smoothstep(0.0, robe ? 2.5 : 1.2, over - p.x) * smoothstep(-160.0, -60.0, p.x) * front * smoothstep(deep + 4.0, deep - 16.0, p.y);
 		d = smax(whole, -hole, 1.5);
-		float wide = robe ? 58.0 : 40.0, e = smin(ring, mix(1e3, vee, front), 5.0);
+		float wide = robe ? 58.0 : 40.0, e = smin(ring < 0.0 && c.y > -6.0 ? ring : length(vec2(max(ring, 0.0), min(c.y + 6.0, 0.0))), mix(1e3, vee, front), 5.0);      // away from the edge of the opening
 		float flap = max(abs(whole - (robe ? 6.5 : 3.6)) - (robe ? 5.0 : 1.7), abs(e - wide * 0.5) - wide * 0.5);
 		if (!robe) {
 			vec2 k = vec2(abs(p.x), p.y) - vec2(66.0, 1408.0);                                      // the notch between collar and lapel
@@ -336,7 +333,7 @@ float top_piece(vec3 p, int style, float plain) {
 	}
 	// look into the hem and into the cuffs
 	vec3 s = trunk_at(max(p.y, HEM[style]), style);
-	float inner = oval(vec2(p.x, p.z - (s.x + s.z) * 0.5), vec2(s.y, (s.z - s.x) * 0.5) - (style == 0 ? 9.0 : style == 1 ? 12.0 : 17.0), 2.35);
+	float inner = oval(vec2(p.x, p.z - (s.x + s.z) * 0.5), vec2(s.y, (s.z - s.x) * 0.5) - (style == 0 ? 9.0 : style == 1 ? 13.0 : 20.0), 2.35);
 	float in_hem = max(inner, p.y - HEM[style] - (style == 2 ? 330.0 : 80.0));
 	vec4 l = arm(q);
 	float in_cuff = max(l.y - thick.w + 5.5, sleeve_end(p.x, style) - 44.0 - l.x);
@@ -412,7 +409,7 @@ float sock(vec3 p, float fat) {
 }
 
 // ------------------------------------------------------------------------------------------------------------------------
-// PART + 10: the same piece plain and 2.5 mm thinner. All of them together throw the shadow.
+// PART + 10: the same piece plain and thinner. All of them together throw the shadow.
 float map(vec3 p) {
 	p *= 1000.0;
 	float d = 1e3, plain = PART >= 10 ? 1.0 : 0.0;
@@ -437,7 +434,7 @@ float map(vec3 p) {
 	} else {
 		d = top_piece(p, piece == 2 ? 0 : piece == 5 ? 1 : 2, plain);
 	}
-	d += 2.5 * plain;
+	d += plain * (piece < 2 || piece == 4 ? 2.5 : 9.0);                    // deeper than the valleys of the folds, or it throws stains on them
 	more[0] = g_a;
 	more[1] = g_b;
 	more[2] = g_fold;
@@ -447,7 +444,7 @@ float map(vec3 p) {
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // What every point knows: bone weights, and for the shaders
-// o.color: r openness to the light, g nail or inside of a hem, b inside of the mouth, a height of the fold (1 = on top)
+// o.color: r openness to the light, g inside of a hem, b inside of the mouth, a height of the fold (1 = on top)
 // o.custom0: rest place in metres, w which piece (the number of the PART).
 // o.custom1: free
 float gate(float half_width, float x) { return smoothstep(-half_width, half_width, x); }
@@ -515,19 +512,6 @@ void weigh_hand(vec3 q, int side) {
 	}
 }
 
-float nail_at(vec3 h) {
-	float m = 0.0;
-	for (int f = 0; f < 5; f++) {
-		vec3 c = FINGER[f * 4 + 2], e = FINGER[f * 4 + 3];
-		float re = FINGER_R[f * 4 + 3];
-		vec3 way = normalize(e - c), side = f == 0 ? normalize(cross(vec3(0.35, 1.0, 0.0), way)) : normalize(cross(vec3(0.0, 1.0, 0.0), way)), top = cross(way, side);
-		vec3 n = h - (e - way * re + top * (re - 0.95) - way * 1.2), l = vec3(dot(n, side), dot(n, top), dot(n, way));
-		l.y += 0.055 * l.x * l.x;
-		m = max(m, smoothstep(0.35, -0.05, box(l, vec3(re * 0.74, 1.3, re * 0.98), 0.6)) * step(0.0, l.y + 0.8));
-	}
-	return m;
-}
-
 void paint(inout Point o) {
 	vec3 p = o.p * 1000.0, q = vec3(abs(p.x), p.yz), h = q - EYES;
 	int right = p.x > 0.0 ? 1 : 0, piece = PART % 10;
@@ -549,7 +533,6 @@ void paint(inout Point o) {
 		o.color.b = smoothstep(-0.7, -2.2, g_b) * smoothstep(-50.0, -54.0, h.y) * step(h.z, 45.0);          // deeper than the lips
 	} else if (piece == 1) {
 		weigh_hand(q, right);
-		o.color.g = nail_at(transpose(HAND_AXES) * (q - J_HAND));
 	} else if (piece != 3 && piece != 4 && piece != 6) {
 		float on_arm = gate(17.0, g_a - g_b) * smoothstep(60.0, 120.0, q.x) * smoothstep(1000.0, 1060.0, p.y + 0.6 * max(q.x - 200.0, 0.0));
 		float top = smoothstep(1360.0, 1420.0, p.y) * smoothstep(70.0, 130.0, q.x) * (1.0 - on_arm);           // the cloth on the shoulder goes with the collar bone

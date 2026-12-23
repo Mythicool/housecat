@@ -78,8 +78,29 @@ func wear(what: String) -> void:
 func _threads() -> void:
 	var m := clothes.material_override as ShaderMaterial
 	for j: String in ["upperarm", "forearm", "hand", "thigh", "shin", "foot"]: m.set_shader_parameter("j_" + j, HumanBones.joint(j + "_r") * 1000.0)
+	_nails()
 	_cloth("knit", &"knit")
 	_cloth("pile", &"terry")
+
+
+## Tells the skin where the nails lie, from the same table that shapes the fingers.
+func _nails() -> void:
+	var at: Array[Vector3] = []
+	var sides: Array[Vector3] = []
+	var ways: Array[Vector3] = []
+	var wide: Array[float] = []
+	for f in HumanBones.FINGERS:
+		var p := HumanBones.finger(f)
+		var r: float = (HumanBones.THUMB_THICK if f == "thumb" else HumanBones.FINGER[f][3])[3]
+		var way := (p[3] - p[2]).normalized()
+		var side := (Vector3(0.35, 1, 0) if f == "thumb" else Vector3.UP).cross(way).normalized()
+		at.append(p[3] - way * (r + 0.4) + way.cross(side) * r * 0.86)
+		sides.append(side)
+		ways.append(way)
+		wide.append(r)
+	var m := skin.material_override as ShaderMaterial
+	for v: Array in [["hand_axes", HumanBones.hand_axes()], ["hand_at", HumanBones.joint("hand_r") * 1000.0], ["nail_at", at], ["nail_side", sides], ["nail_way", ways], ["nail_r", wide]]:
+		m.set_shader_parameter(v[0], v[1])
 
 
 func _cloth(slot: String, texture: StringName) -> void:

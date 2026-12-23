@@ -25,17 +25,19 @@ const SPECS := {
 		{"bounds": AABB(Vector3(0.0620, 1.555, -0.018), Vector3(0.034, 0.080, 0.052)), "cell": 0.0011, "triangles": 3500, "error": 0.00012}]},
 	"hand_r": {"part": 1, "bounds": AABB(Vector3(0.420, 0.795, -0.135), Vector3(0.230, 0.270, 0.180)), "cell": 0.0013, "triangles": 9000, "error": 0.00014},
 	"hand_l": {"part": 1, "bounds": AABB(Vector3(-0.650, 0.795, -0.135), Vector3(0.230, 0.270, 0.180)), "cell": 0.0013, "triangles": 9000, "error": 0.00014},
-	"sweater": {"part": 2, "bounds": AABB(Vector3(-0.590, 0.850, -0.170), Vector3(1.180, 0.640, 0.340)), "cell": 0.0046, "triangles": 26000, "error": 0.0006},
+	"sweater": {"part": 2, "bounds": AABB(Vector3(-0.590, 0.850, -0.170), Vector3(1.180, 0.640, 0.340)), "cell": 0.0046, "triangles": 24000, "error": 0.0006, "detail": [
+		{"bounds": AABB(Vector3(-0.535, 0.985, -0.095), Vector3(0.150, 0.130, 0.130)), "cell": 0.0021, "triangles": 3500, "error": 0.0003},
+		{"bounds": AABB(Vector3(0.415, 0.925, -0.105), Vector3(0.150, 0.130, 0.130)), "cell": 0.0021, "triangles": 3500, "error": 0.0003}]},
 	"trousers": {"part": 3, "bounds": AABB(Vector3(-0.290, 0.090, -0.140), Vector3(0.580, 0.935, 0.300)), "cell": 0.0046, "triangles": 17000, "error": 0.0006},
 	"sock_r": {"part": 4, "bounds": AABB(Vector3(0.105, -0.004, -0.185), Vector3(0.150, 0.226, 0.305)), "cell": 0.0024, "triangles": 5000, "error": 0.0004},
 	"sock_l": {"part": 4, "bounds": AABB(Vector3(-0.255, -0.004, -0.185), Vector3(0.150, 0.226, 0.305)), "cell": 0.0024, "triangles": 5000, "error": 0.0004},
-	"shirt": {"part": 5, "bounds": AABB(Vector3(-0.590, 0.795, -0.180), Vector3(1.180, 0.710, 0.360)), "cell": 0.0046, "triangles": 24000, "error": 0.0005, "detail": [
-		{"bounds": AABB(Vector3(-0.140, 1.200, -0.180), Vector3(0.280, 0.305, 0.300)), "cell": 0.0021, "triangles": 13000, "error": 0.00025}]},
+	"shirt": {"part": 5, "bounds": AABB(Vector3(-0.590, 0.795, -0.180), Vector3(1.180, 0.710, 0.360)), "cell": 0.0046, "triangles": 17000, "error": 0.0007, "detail": [
+		{"bounds": AABB(Vector3(-0.140, 1.200, -0.180), Vector3(0.280, 0.305, 0.300)), "cell": 0.0023, "triangles": 9000, "error": 0.00032}]},
 	"collar": {"part": 5, "bounds": AABB(Vector3(-0.100, 1.330, -0.160), Vector3(0.200, 0.175, 0.265)), "cell": 0.0023, "triangles": 7000, "error": 0.0003},
 	"bottoms": {"part": 6, "bounds": AABB(Vector3(-0.315, 0.045, -0.150), Vector3(0.630, 0.980, 0.325)), "cell": 0.0050, "triangles": 16000, "error": 0.0006},
 	"legs": {"part": 6, "bounds": AABB(Vector3(-0.315, 0.045, -0.150), Vector3(0.630, 0.815, 0.325)), "cell": 0.0050, "triangles": 14000, "error": 0.0006},
-	"robe": {"part": 7, "bounds": AABB(Vector3(-0.600, 0.490, -0.200), Vector3(1.200, 1.015, 0.400)), "cell": 0.0052, "triangles": 26000, "error": 0.0006, "detail": [
-		{"bounds": AABB(Vector3(-0.150, 0.985, -0.200), Vector3(0.300, 0.520, 0.330)), "cell": 0.0028, "triangles": 16000, "error": 0.0003}]},
+	"robe": {"part": 7, "bounds": AABB(Vector3(-0.600, 0.490, -0.200), Vector3(1.200, 1.015, 0.400)), "cell": 0.0052, "triangles": 19000, "error": 0.0008, "detail": [
+		{"bounds": AABB(Vector3(-0.150, 0.985, -0.200), Vector3(0.300, 0.520, 0.330)), "cell": 0.0028, "triangles": 10000, "error": 0.0004}]},
 }
 
 static var log_text := ""
