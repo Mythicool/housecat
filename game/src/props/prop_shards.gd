@@ -57,10 +57,15 @@ static func prepare(list: Array[Prop]) -> void:
 
 
 ## The house goes away. Without this the program can end while a thread still cuts, and that is a crash.
+## The cutter reads a mesh back from the graphics card. Only the main thread can answer, so it must go on answering while it waits, or both wait for ever.
 static func stop() -> void:
 	_stop = true
 	_todo.clear()
-	if _job >= 0: WorkerThreadPool.wait_for_task_completion(_job)
+	if _job < 0: return
+	while not WorkerThreadPool.is_task_completed(_job):
+		RenderingServer.force_sync()
+		OS.delay_msec(1)
+	WorkerThreadPool.wait_for_task_completion(_job)
 	_job = -1
 
 
