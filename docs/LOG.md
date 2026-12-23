@@ -1,5 +1,13 @@
 # Diary (newest first)
 
+## 2026-12-23, T08 the human, first part: a body that stands still
+- Built: `HumanBones` (70 bones, helper bones against collapsing joints), `HumanMake` (all pieces from one distance function), `HumanBody` with skin, knitted rust sweater, corduroy trousers, wool socks with a pattern, eyes. Lids, brows, smile and lips have formulas, but nobody has tried them yet.
+- Decision: the shader works out the way of the threads from the place in the rest pose. So stitches follow arms, trunk and feet, and only real seams show.
+- Proof: `t_human` 4 ok (weights add up, left and right are apart, the socks stand on the floor). The body takes 1.7 s without a cache.
+- Not done: hair, glasses, watch, shadow mesh, cache, pyjama, bathrobe, all motion, way finding, public functions. There is no `boot.gd`, so Robin is not in the game. Not looked at in the light of the house, cost on the graphics card not measured. Gemini was not asked.
+- Weak: the face is still a bald mannequin with lumpy cheeks.
+- Why it stops here: the session was half full. The plan with all numbers for walk, sitting and way finding lies in the shared notes, see `HANDOFF.md`.
+
 ## 2026-12-23, T07 loose things, breaking, spills, paw, mouth, things to use
 - Built: 359 loose things of 88 kinds as real bodies (`Prop`), shards cut from the real wall of the thing, puddles, heaps, paw prints, claw marks. The paw swats and pushes slowly, the mouth carries. Key `use`: eat, drink, lick up milk, scratch, open 18 doors and drawers, litter box, knead, seven places to curl up (also the box and the washbasin).
 - Decision: the paw is a real moving ball. Its height follows the view: looking down pushes the foot of a glass, looking up tips it over.
