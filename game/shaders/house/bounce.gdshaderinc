@@ -89,6 +89,13 @@ vec3 shade(vec3 q) {
 }
 
 #if MODE == 1
+// The old value, mixed a little with its neighbours in the same room. This takes away cloudy spots on walls that get their light only through a door.
+vec4 calm(sampler3D t, ivec3 c, ivec3 lo, ivec3 hi, float k) {
+	vec4 s = texelFetch(t, max(c - ivec3(1, 0, 0), lo), 0) + texelFetch(t, min(c + ivec3(1, 0, 0), hi), 0) + texelFetch(t, max(c - ivec3(0, 1, 0), lo), 0)
+		+ texelFetch(t, min(c + ivec3(0, 1, 0), hi), 0) + texelFetch(t, max(c - ivec3(0, 0, 1), lo), 0) + texelFetch(t, min(c + ivec3(0, 0, 1), hi), 0);
+	return mix(texelFetch(t, c, 0), s / 6.0, k);
+}
+
 void main() {
 	ivec3 c = ivec3(gl_GlobalInvocationID);
 	if (any(greaterThanEqual(c, ivec3(GI_CELLS)))) return;
@@ -123,11 +130,11 @@ void main() {
 		vec4 b = vec4(1.0, d) / float(pc.count);
 		sr += b * l.r; sg += b * l.g; sb += b * l.b;
 	}
-	vec3 uvw = (vec3(c) + 0.5) / GI_CELLS;
 	float k = pc.blend;
-	imageStore(out_r, c, mix(textureLod(gi_r, uvw, 0.0), sr, k));
-	imageStore(out_g, c, mix(textureLod(gi_g, uvw, 0.0), sg, k));
-	imageStore(out_b, c, mix(textureLod(gi_b, uvw, 0.0), sb, k));
+	ivec3 lo = ivec3(int(g.x), 0, 0), hi = ivec3(int(g.x + g.y) - 1, int(GI_CELLS.y) - 1, int(g.z) - 1);
+	imageStore(out_r, c, mix(calm(gi_r, c, lo, hi, k), sr, k));
+	imageStore(out_g, c, mix(calm(gi_g, c, lo, hi, k), sg, k));
+	imageStore(out_b, c, mix(calm(gi_b, c, lo, hi, k), sb, k));
 }
 #else
 // direction of a pixel, the border takes the pixel from the other side

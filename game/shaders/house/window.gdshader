@@ -71,3 +71,16 @@ void fragment() {
 		RADIANCE = vec4(gi_mirror(wp + wn * 0.18, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), n), ROUGHNESS), 1.0);
 	}
 }
+
+// Lamps make a bright spot in the glass. Sun and moon are left out: a pane gets no shadow, so they would shine on its inner side right through the house. Their part comes from behind (glow).
+void light() {
+	if (!LIGHT_IS_DIRECTIONAL) {
+		float nl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+		vec3 h = normalize(LIGHT + VIEW);
+		float nh = clamp(dot(NORMAL, h), 0.0, 1.0), a = max(ROUGHNESS * ROUGHNESS, 0.003);
+		float d = a * a / (PI * pow(nh * nh * (a * a - 1.0) + 1.0, 2.0));
+		float f = 0.04 + 0.96 * pow(1.0 - clamp(dot(LIGHT, h), 0.0, 1.0), 5.0);
+		DIFFUSE_LIGHT += LIGHT_COLOR / PI * ATTENUATION * nl;
+		SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * nl * min(d, 400.0) * f * 0.25;
+	}
+}
