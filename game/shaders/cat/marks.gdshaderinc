@@ -82,5 +82,5 @@ vec2 bare_at(vec3 h) {
 float toe_gap(vec3 p) {
 	vec3 q = vec3(abs(p.x), p.yz) - (p.z < 0.0 ? vec3(33.0, 0.0, -93.0) : vec3(35.0, 0.0, 128.0));
 	float w = mix(5.6, 7.2, smoothstep(0.0, -14.0, q.z)), k = clamp(round(q.x / w), -1.0, 1.0);
-	return smoothstep(1.7, 0.3, abs(q.x - w * k)) * smoothstep(-1.0, -9.0, q.z) * smoothstep(25.0, 17.0, p.y);
+	return smoothstep(1.5, 0.2, abs(q.x - w * k)) * smoothstep(-7.0, -15.0, q.z) * smoothstep(19.0, 11.0, p.y) * 0.6;
 }

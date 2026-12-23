@@ -8,8 +8,8 @@
 // --- the trunk: slices along z. x: z, y: top, z: bottom, w: half width.  TRUNK_WIDE: height of the widest place.
 const int TRUNK_N = 11;
 const vec4 TRUNK[TRUNK_N] = vec4[](
-	vec4(-124, 214, 150, 29), vec4(-105, 230, 131, 35.5), vec4(-80, 240, 122, 39), vec4(-50, 238, 118.5, 41), vec4(-15, 233, 118, 43.5),
-	vec4(20, 232, 119.5, 43.5), vec4(55, 234, 123, 41), vec4(90, 236, 130, 38), vec4(125, 235, 145, 36), vec4(150, 228, 156, 32), vec4(168, 215, 172, 22));
+	vec4(-124, 217, 146, 35), vec4(-105, 233, 127, 43), vec4(-80, 242, 118, 47.5), vec4(-50, 241, 114, 49.5), vec4(-15, 237, 112.5, 51.5),
+	vec4(20, 236, 113, 51.5), vec4(55, 237, 117, 49.5), vec4(90, 239, 125, 47.5), vec4(125, 238, 141, 45), vec4(150, 231, 153, 40), vec4(168, 218, 170, 28));
 const float TRUNK_WIDE[TRUNK_N] = float[](182, 178, 176, 172, 170, 171, 176, 184, 190, 192, 194);
 
 // --- the head: slices along z, measured from the middle between the eyes.
@@ -76,7 +76,7 @@ float head_full(vec3 q) {
 	float d = head_base(q);
 	d = smin(d, ell(q - vec3(24.0, -9.0, 8.0), vec3(10.0, 11.0, 15.0)), 3.0);           // cheekbone
 	d = smin(d, ell(q - vec3(23.0, 4.0, 11.0), vec3(9.0, 11.0, 12.0)), 2.5);            // temple
-	d = smin(d, ell(q - vec3(20.0, -16.5, 16.0), vec3(13.5, 12.5, 16.0)), 3.5);         // cheek
+	d = smin(d, ell(q - vec3(21.0, -16.5, 17.5), vec3(16.5, 14.0, 17.5)), 4.0);         // cheek
 	d = smin(d, ell(q - vec3(14.0, 15.0, 3.0), vec3(9.5, 5.5, 8.0)), 3.0);              // brow
 	d = smin(d, flat_cone(q, vec3(0.0, 0.6, -5.0), vec3(0.0, -7.4, -20.6), 8.2, 5.4, vec3(0, 1, 0), 0.72), 2.4);  // bridge of the nose
 	d = smin(d, ell(q - vec3(7.0, -14.2, -17.0), vec3(7.8, 6.8, 9.7)), 1.2);            // whisker pads
@@ -124,9 +124,9 @@ float front_leg(vec3 q) {
 	float d = flat_cone(q, vec3(21, 233, -86), vec3(34, 190, -124), 12.0, 17.0, normalize(vec3(1, 0.25, 0)), 0.72);     // shoulder blade
 	d = smin(d, flat_cone(q, vec3(36, 186, -124), vec3(36, 130, -72), 19.0, 14.5, vec3(1, 0, 0), 0.85), 5.0);           // upper arm
 	d = smin(d, flat_cone(q, vec3(26, 212, -62), vec3(35, 138, -60), 16.0, 12.5, vec3(1, 0, 0), 0.75), 5.0);            // triceps
-	d = smin(d, cone(q, J_FOREARM + vec3(0, 2, 2), J_HAND + vec3(0, 4, 0), 14.2, 8.0), 3.0);
-	d = smin(d, ell(q - vec3(37.0, 106.0, -73.0), vec3(12.8, 26.0, 14.0)), 2.0);                                         // muscle below the elbow
-	d = smin(d, cone(q, J_HAND, J_TOES + vec3(0, 4, 2), 8.6, 9.6), 2.0);
+	d = smin(d, cone(q, J_FOREARM + vec3(0, 2, 2), J_HAND + vec3(0, 4, 0), 16.0, 9.2), 4.0);
+	d = smin(d, ell(q - vec3(37.0, 106.0, -73.0), vec3(14.6, 30.0, 16.5)), 5.0);                                         // muscle below the elbow
+	d = smin(d, cone(q, J_HAND, J_TOES + vec3(0, 4, 2), 9.6, 11.0), 2.5);
 	return d;
 }
 
@@ -139,44 +139,44 @@ float pads(vec3 q) {
 	return min(d, ell(q - vec3(10.4, 3.2, -11.8), vec3(3.5, 2.8, 4.8)));
 }
 
-// Four bent toes on a round palm. They touch each other, with a clear furrow between them.
+// Four bent toes on a round palm. They melt into each other: under the fur one sees only shallow furrows near the front.
 float paw(vec3 q, float back) {
-	float d = ell(q - vec3(0.0, 12.5, back), vec3(12.6, 9.6, 12.0));
+	float d = ell(q - vec3(0.0, 12.5, back), vec3(14.2, 10.6, 13.0));
 	for (int i = 0; i < 4; i++) {
 		float x = float(i) - 1.5, far = abs(x) < 1.0 ? 1.0 : 0.0;
 		vec3 a = vec3(x * 5.6, 13.5 + 2.0 * far, back - 1.0), b = vec3(x * 6.9, 11.6 + 2.6 * far, -8.5 - 5.0 * far), c = vec3(x * 7.2, 7.4, -14.2 - 6.0 * far);
-		float toe = smin(cone(q, a, b, 6.4, 5.8), cone(q, b, c, 5.8, 5.9), 0.8);
-		d = smin(d, toe, 0.35);
+		float toe = smin(cone(q, a, b, 6.8, 6.6), cone(q, b, c, 6.6, 6.5), 0.8);
+		d = smin(d, toe, 1.5);
 	}
 	d = smax(d, 1.7 - q.y, 0.8);
 	return smin(d, pads(q), 0.3);
 }
 
 float hind_leg(vec3 q) {
-	float d = flat_cone(q, vec3(23, 194, 130), vec3(38, 134, 78), 33.0, 19.0, vec3(1, 0, 0), 0.66);                     // thigh
-	d = smin(d, flat_cone(q, vec3(20, 188, 152), vec3(36, 112, 120), 21.0, 12.0, vec3(1, 0, 0), 0.8), 6.0);             // hamstrings
-	d = smin(d, cone(q, J_SHIN + vec3(-1, -1, 3), J_HOCK + vec3(0, 3, -1), 16.0, 8.2), 4.0);
+	float d = flat_cone(q, vec3(23, 194, 130), vec3(39, 134, 78), 36.0, 22.0, vec3(1, 0, 0), 0.74);                     // thigh
+	d = smin(d, flat_cone(q, vec3(20, 188, 152), vec3(36, 110, 122), 25.0, 15.0, vec3(1, 0, 0), 0.84), 8.0);             // hamstrings
+	d = smin(d, cone(q, J_SHIN + vec3(-1, -1, 3), J_HOCK + vec3(0, 3, -1), 18.0, 9.2), 5.0);
 	d = smin(d, flat_cone(q, vec3(38, 120, 106), vec3(35, 80, 150), 13.5, 5.5, vec3(1, 0, 0), 0.8), 4.0);               // calf
 	d = smin(d, cone(q, J_HOCK, vec3(35, 74, 158), 8.2, 5.6), 1.5);                                                     // heel
-	d = smin(d, cone(q, J_HOCK + vec3(0, -2, 0), J_FOOT + vec3(0, 4, 2), 8.2, 9.0), 2.0);
+	d = smin(d, cone(q, J_HOCK + vec3(0, -2, 0), J_FOOT + vec3(0, 4, 2), 9.0, 10.5), 2.5);
 	return d;
 }
 
 float tail(vec3 p) {
 	vec3 a = J_TAIL1 + vec3(0.0, -2.0, -12.0), b = J_TAIL1 + TAIL_STEP * 2.0, c = J_TAIL1 + TAIL_STEP * 7.9;
-	return smin(cone(p, a, b, 14.0, 9.6), cone(p, b, c, 9.6, 4.2), 1.0);
+	return smin(cone(p, a, b, 19.0, 12.0), cone(p, b, c, 12.0, 6.4), 2.0);
 }
 
 float body(vec3 p) {
 	vec3 q = vec3(abs(p.x), p.yz);
 	float d = trunk(p);
-	d = smin(d, ell(p - vec3(0, 174, -118), vec3(27, 32, 22)), 6.0);                    // breast
-	d = smin(d, ell(p - vec3(0, 197, 142), vec3(33, 36, 33)), 5.0);                     // rump
-	d = smin(d, ell(p - vec3(0, 134, 80), vec3(20, 13, 34)), 5.0);                      // loose belly skin
+	d = smin(d, ell(p - vec3(0, 174, -118), vec3(34, 35, 26)), 7.0);                    // breast
+	d = smin(d, ell(p - vec3(0, 197, 142), vec3(42, 38, 35)), 6.0);                     // rump
+	d = smin(d, ell(p - vec3(0, 134, 80), vec3(26, 15, 36)), 6.0);                      // loose belly skin
 	g_trunk = d;
-	float neck = cone(p, vec3(0, 202, -104), EYES + vec3(0, -14, 44), 38.0, 27.0);
-	neck = smin(neck, cone(p, vec3(0, 174, -118), EYES + vec3(0, -24, 27), 25.0, 17.5), 6.0);
-	g_trunk = smin(g_trunk, neck, 7.0);
+	float neck = cone(p, vec3(0, 202, -104), EYES + vec3(0, -14, 44), 45.0, 33.5);
+	neck = smin(neck, cone(p, vec3(0, 174, -118), EYES + vec3(0, -24, 27), 34.0, 26.0), 8.0);
+	g_trunk = smin(g_trunk, neck, 10.0);
 	g_head = head(p - EYES);
 	g_front = front_leg(q);
 	g_front = smin(g_front, paw(q - vec3(J_TOES.x, 0.0, J_TOES.z), 2.0), 2.6);
@@ -313,19 +313,20 @@ void paint(inout Point o) {
 	o.along = normalize(lie + away / max(length(away), 0.01) * 1.7 * smoothstep(19.0, 12.0, eye_edge) * head_);
 
 	// the length of the fur, millimetres
-	float len = mix(16.0, 24.0, under * smoothstep(-120.0, -60.0, p.z));
+	float len = mix(17.0, 24.0, under * smoothstep(-120.0, -60.0, p.z));
 	len = mix(len, 20.0, smoothstep(-90.0, -130.0, p.z));
 	float on_face = mix(4.0, 11.0, smoothstep(-20.0, 10.0, h.z));
-	on_face = mix(on_face, 20.0, smoothstep(-2.0, 24.0, h.z) * smoothstep(13.0, 27.0, h.x) * smoothstep(14.0, -6.0, h.y));
-	on_face = mix(on_face, 17.0, smoothstep(18.0, 46.0, h.z));
+	on_face = mix(on_face, 23.0, smoothstep(-2.0, 24.0, h.z) * smoothstep(13.0, 27.0, h.x) * smoothstep(14.0, -6.0, h.y));
+	on_face = mix(on_face, 19.0, smoothstep(18.0, 46.0, h.z));
 	on_face = mix(on_face, 9.0, smoothstep(-20.0, -30.0, h.y) * smoothstep(-16.0, 0.0, h.z));
 	on_face = mix(on_face, 1.6, smoothstep(18.0, 12.0, eye_edge));
 	on_face = mix(0.9, on_face, smoothstep(0.3, 6.0, nose_solid(h)));
 	len = mix(len, on_face, head_);
-	float leg_len = mix(mix(5.0, 9.0, smoothstep(20.0, 60.0, p.y)), 15.0, smoothstep(90.0, 170.0, p.y));
-	leg_len = mix(leg_len, 4.0, smoothstep(26.0, 14.0, p.y));
+	float leg_len = mix(mix(6.0, 10.0, smoothstep(20.0, 60.0, p.y)), 15.0, smoothstep(90.0, 170.0, p.y));
+	leg_len = mix(leg_len, 24.0, hind * smoothstep(0.15, 0.75, n.z) * smoothstep(84.0, 118.0, p.y));          // soft trousers behind the thighs
+	leg_len = mix(leg_len, 4.5, smoothstep(26.0, 14.0, p.y));
 	len = mix(len, leg_len, max(front, hind));
-	len = mix(len, 18.0, tail_);
+	len = mix(len, 20.0, tail_);
 	float near_ear = max(ear_, smoothstep(5.0, 1.5, leaf) * smoothstep(-9.0, -3.0, e.y) * head_);
 	len = mix(len, mix(8.5, 3.4, clamp(e.y / (0.8 * EAR_LONG), 0.0, 1.0)), near_ear);
 
