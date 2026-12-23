@@ -35,8 +35,11 @@ var _weight_wait := 3.0
 var _lead := HumanSpring.new()
 var _down := 0.0
 var _open := 0.10                ## how far the knees point outwards
-var _play_rest: Array[HumanSpring] = []
-var _play_was := PackedVector3Array()
+var _rest: Array[HumanSpring] = []               ## see _soften()
+var _shown := PackedVector3Array()
+var _moves := PackedVector3Array()
+var _wish := PackedVector3Array()
+var _late := false
 var _play_count := 0
 var _seat := Transform3D.IDENTITY                ## the seat or the mattress, world
 var _sat := Transform3D.IDENTITY                 ## the last seat, to sit up again from a bed
@@ -59,8 +62,9 @@ func _ready() -> void:
 	arms = HumanMotionArms.new(rig, plays)
 	face = HumanMotionFace.new(body, rig)
 	poses = HumanMotionPoses.new()
-	for i in 5: _play_rest.append(HumanSpring.new())
-	_play_was.resize(5)
+	for i in P.SIZE: _rest.append(HumanSpring.new())
+	_shown = P.stand()
+	_moves.resize(P.SIZE)
 
 
 # --- orders, called by Human ---
@@ -281,7 +285,8 @@ func _process(delta: float) -> void:
 	if plays.title != &"" and not plays.on(dt): stop_play()
 	if plays.spot is Vector3: plays.point_at = _inv * (plays.spot as Vector3)
 	_go_low(dt, p, stands)
-	_play_on_trunk(dt, p)
+	plays.before(p, dt, posture == &"sit")
+	_soften(dt, p)
 
 	var hips := (poses.base * Quaternion.from_euler(p[P.TURN])).normalized()
 	_keep_legs(dt, p, hips)
@@ -334,6 +339,9 @@ func _start_again(x: Transform3D) -> void:
 	_fresh = false
 	feet.put_down(x)
 	arms.forget()
+	_shown = poses.now.duplicate()
+	_moves.fill(Vector3.ZERO)
+	for r in _rest: r.put(Vector3.ZERO)
 
 
 func _timers(dt: float) -> void:
@@ -363,9 +371,9 @@ func _idle(dt: float, p: PackedVector3Array, on: bool) -> void:
 		while _weight_goal == old: _weight_goal = [-1.0, -0.7, 0.0, 0.75, 1.0][_rng.randi() % 5]
 	var w := _weight.tick(Vector3(_weight_goal, 0.0, 0.0), 3.4 if on else 8.0, dt).x
 	if w == 0.0: return
-	p[P.HIPS] += Vector3(0.036 * w, -0.004 * absf(w), 0.0)
-	p[P.TURN] += Vector3(0.0, -0.05 * w, 0.072 * w)
-	p[P.LOW] += Vector3(0.0, 0.03 * w, -0.066 * w)
+	p[P.HIPS] += Vector3(0.044 * w, -0.005 * absf(w), 0.0)
+	p[P.TURN] += Vector3(0.0, -0.07 * w, 0.090 * w)
+	p[P.LOW] += Vector3(0.0, 0.04 * w, -0.082 * w)
 	p[P.HIGH] += Vector3(0.0, 0.02 * w, -0.030 * w)
 	p[P.HEAD].z += 0.02 * w
 
@@ -382,17 +390,20 @@ func _go_low(dt: float, p: PackedVector3Array, stands: bool) -> void:
 	else: P.low(p, l.x, l.y, side.x, side.y)
 
 
-## What a play does to the trunk. Whatever is left of it when the play changes fades away.
-func _play_on_trunk(dt: float, p: PackedVector3Array) -> void:
-	var bare := p.slice(0, 5)
-	plays.before(p, dt, posture == &"sit")
-	for k in 5:
-		var add := p[k] - bare[k]
-		if plays.count != _play_count: _play_rest[k].put(_play_was[k] - add)
-		add += _play_rest[k].tick(Vector3.ZERO, 7.0, dt)
-		_play_was[k] = add
-		p[k] = bare[k] + add
-	_play_count = plays.count
+## When a play begins or ends, or a walk begins anew in the middle of a swing, the wanted pose jumps. What is shown goes on from its place and speed, and the difference fades away.
+func _soften(dt: float, p: PackedVector3Array) -> void:
+	if plays.count != _play_count or feet.restarted:
+		_play_count = plays.count
+		_late = true
+		for k in P.SIZE: _rest[k].put(_shown[k] - p[k], _moves[k])
+	elif _late:                                  # the new goal moves too, so the rest must not have that speed twice
+		_late = false
+		for k in P.SIZE: _rest[k].speed -= (p[k] - _wish[k]) / dt
+	_wish = p.duplicate()
+	for k in P.SIZE:
+		p[k] += _rest[k].tick(Vector3.ZERO, 7.5, dt)
+		_moves[k] = (p[k] - _shown[k]) / dt
+	_shown = p.duplicate()
 
 
 ## The hips come down when a standing leg would be too short, and rise again softly.

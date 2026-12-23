@@ -33,6 +33,7 @@ var solid: AnimatableBody3D      ## the cat cannot walk through it, layer L_HUMA
 var lap: StaticBody3D            ## a warm place for the cat, only while Robin sits
 
 var _jobs: Array = []            ## [[start, is it done], ...]
+var _after: Array = []           ## points of the next way, as soon as the present one has ended
 var _started := false
 var _legs: CollisionShape3D
 var _trunk: CollisionShape3D
@@ -102,9 +103,8 @@ func walk(points: Array, how: StringName = &"walk") -> void:
 
 
 func stop() -> void:
-	var was := order
 	_begin(&"stop", [[func() -> void:
-		if way: way.stop_after(gone, speed), func() -> bool: return way == null]], was == &"walk")
+		if way: way.stop_after(gone, speed), func() -> bool: return way == null]], true)
 
 
 func face(direction: Vector3) -> void:
@@ -175,6 +175,7 @@ func _begin(what: StringName, jobs: Array, keep := false) -> void:
 	if what != &"walk" and what != &"stop" and way and not jobs.is_empty(): way.stop_after(gone, speed)
 	_jobs = jobs
 	_started = false
+	_after.clear()
 
 
 func _turn_job(to: float) -> Array:
@@ -182,7 +183,16 @@ func _turn_job(to: float) -> Array:
 
 
 func _set_off(points: Array) -> void:
+	_after.clear()
 	var list := PackedVector3Array([global_position])
+	if way and speed > 0.15 and not points.is_empty():           # on the move: the new way begins in the old direction, and to go back Robin stops first
+		var ahead := way.at(gone + 0.05) - way.at(gone - 0.05)
+		var to := Vector3(points[0].x - global_position.x, 0.0, points[0].z - global_position.z)
+		if ahead.angle_to(to) > 1.75:
+			way.stop_after(gone, speed)
+			_after = points
+			return
+		if ahead.angle_to(to) > 0.10: list.append(global_position + ahead.normalized() * minf(0.12 + 0.32 * speed, to.length() * 0.45))
 	for p: Vector3 in points:
 		var q := Vector3(p.x, global_position.y, p.z)
 		if q.distance_to(list[-1]) > 0.02: list.append(q)
@@ -248,6 +258,7 @@ func dress(hour: float) -> void:
 ## Puts Robin somewhere at once, standing.
 func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 	_jobs.clear()
+	_after.clear()
 	way = null
 	speed = 0.0
 	turning = 0.0
@@ -300,7 +311,8 @@ func _travel(dt: float) -> void:
 		yaw_goal = way.yaw(way.length)
 		way = null
 		gone = 0.0
-		arrived.emit()
+		if _after.is_empty(): arrived.emit()
+		else: _set_off(_after.duplicate())
 
 
 func _turn(dt: float) -> void:

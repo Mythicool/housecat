@@ -5,8 +5,8 @@ extends Bench
 ## At 240 pictures per second a real jump of a joint stays a jump, while a fast but smooth motion gets small.
 ## films: walk tired hurry tiptoe start turn stand sit rise stool lie over bend reach plays       measures: walk styles square turn sit lie reach plays rest cost
 
-const SHEETS := ["walk", "tired", "hurry", "tiptoe", "start", "turn", "stand", "sit", "rise", "stool", "lie", "over", "bend", "reach", "plays", "close", "house"]
-const PARTS := ["walk", "styles", "square", "turn", "sit", "lie", "reach", "plays", "rest", "cost", "cat"]
+const SHEETS := ["walk", "tired", "hurry", "tiptoe", "start", "turn", "stand", "sit", "rise", "stool", "lie", "over", "bend", "reach", "plays", "close", "house", "feet", "detail"]
+const PARTS := ["walk", "styles", "square", "turn", "orders", "bed", "sit", "lie", "reach", "plays", "rest", "cost", "cat", "speed"]
 ## ten points for a hand: side, place before Robin (x right, y up, z back)
 const POINTS := [["r", Vector3(0.22, 1.10, -0.45)], ["l", Vector3(-0.25, 1.02, -0.50)], ["r", Vector3(0.30, 1.78, -0.32)], ["l", Vector3(-0.10, 1.45, -0.55)], ["r", Vector3(0.62, 1.20, -0.15)],
 	["l", Vector3(-0.30, 0.72, -0.52)], ["r", Vector3(0.12, 0.42, -0.50)], ["l", Vector3(-0.15, 0.05, -0.38)], ["r", Vector3(0.28, 0.04, -0.42)], ["r", Vector3(-0.18, 0.95, -0.46)]]
@@ -257,6 +257,53 @@ func _film_close() -> void:
 	paste("close", all, 5)
 
 
+## What a cat sees of a walk: the feet from near.
+func _film_feet() -> void:
+	await place(Vector3(0, 0, 3))
+	robin.walk([Vector3(0, 0, -5)])
+	await ticks(112)
+	var cycle := 2.0 * m.feet.step_long(robin.speed) / maxf(robin.speed, 0.1)
+	await film("feet", 8, roundi(cycle * 60.0 / 8.0), [[Vector3(1.5, 0.20, -0.25), Vector3(0.0, 0.17, 0.0), 40.0], [Vector3(-0.35, 0.22, -1.7), Vector3(0.0, 0.20, 0.0), 36.0]], Vector2i(300, 200))
+
+
+## The head far down, far up and to the side, a mug in the hand, arms up.
+func _film_detail() -> void:
+	var rows := []
+	for v: Array in [[Vector3(0.0, 0.15, -0.45), Vector3(1.3, 1.25, -1.1)], [Vector3(0.0, 0.15, -0.45), Vector3(-0.9, 1.75, 1.2)], [Vector3(0.1, 2.5, -0.8), Vector3(1.2, 1.35, -1.0)], [Vector3(-2.0, 1.2, 0.5), Vector3(-0.6, 1.5, -1.3)]]:
+		await place()
+		robin.look(v[0])
+		await ticks(90)
+		await moment(rows, [[v[1], Vector3(0.0, 1.45, -0.02), 30.0]], Vector2i(400, 400))
+	for from: Vector3 in [Vector3(0.75, 1.35, -0.85), Vector3(-0.55, 1.2, -0.95)]:
+		await place()
+		robin.reach("r", Vector3(0.16, 1.12, -0.36), &"side")
+		robin.grip("r", 0.6)
+		await ticks(100)
+		var mug := MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = 0.040
+		c.bottom_radius = 0.038
+		c.height = 0.095
+		mug.mesh = c
+		var x := m.palm(1)
+		mug.transform = Transform3D(Basis(x.basis.x, -x.basis.z, x.basis.y), x.origin)
+		World.stage.add_child(mug)
+		things.append(mug)
+		await moment(rows, [[from, Vector3(0.16, 1.12, -0.33), 22.0]], Vector2i(400, 400))
+	await place()
+	robin.play(&"stretch")
+	await ticks(120)
+	await moment(rows, [[Vector3(1.4, 1.2, -1.9), Vector3(0.0, 1.62, 0.0), 40.0]], Vector2i(400, 400))
+	await place()
+	robin.crouch(70.0, 0.0)
+	robin.look(Vector3(0, 0, -0.3))
+	await ticks(120)
+	await moment(rows, [[Vector3(1.5, 1.3, -0.9), Vector3(0.0, 1.05, -0.1), 38.0]], Vector2i(400, 400))
+	var all: Array[Image] = []
+	all.append_array(rows[0])
+	paste("detail", all, 4)
+
+
 ## In the real house: Robin in the kitchen, then on the way to the living room, seen by a cat. --mods=core,gen,house,props,human
 func _film_house() -> void:
 	robin.teleport(Vector3(-4.6, 0, -3.2), deg_to_rad(12.0))
@@ -324,6 +371,53 @@ func _part_turn(j: Judge) -> void:
 	var off := 0.0
 	for i in 2: off = maxf(off, (m._inv * m.feet.at[i]).distance_to(Vector3(HumanMotionRig.SIDE[i] * HumanMotionFeet.HOME, 0, 0.036)))
 	j.tell(off < 0.05, "the feet stand below the body, %.0f mm off" % (off * 1000.0))
+
+
+## Orders that come while another one still runs.
+func _part_orders(j: Judge) -> void:
+	things.append(_box(Vector3(0.52, 0.46, 0.46), Vector3(-1.5, 0.23, -0.5), &"fabric"))
+	var chair := Transform3D(Basis(Vector3.UP, 0.6), Vector3(-1.5, 0.46, -0.5))
+	j.begin("orders")
+	robin.walk([Vector3(0, 0, -4)])
+	await j.look(100)
+	robin.stop()
+	await j.look(25)
+	robin.walk([Vector3(0.4, 0, 1.5)], &"hurry")                 # back, while the last step is not done
+	await j.look(130)
+	robin.walk([Vector3(1.5, 0, -0.6), Vector3(0.4, 0, -1.6)])    # another way while walking
+	await j.look(80)
+	robin.reach("r", Vector3(1.0, 1.0, -1.6))
+	await j.look(60)
+	robin.let_go("r")
+	robin.sit(chair)                                               # a seat that is far away
+	await j.until(func() -> bool: return motion_is(&"sit"), 12.0)
+	await j.look(30)
+	robin.walk([Vector3(0, 0, 0.5)], &"tired")                    # gets up again before it really sits
+	await j.look(150)
+	robin.crouch(20.0, 0.9)
+	await j.look(130)
+	robin.play(&"stretch")
+	robin.face(Vector3(1, 0, 0))
+	await j.until(func() -> bool: return not robin.busy(), 8.0)
+	await j.look(30)
+	j.tell(absf(angle_difference(robin.yaw, -PI * 0.5)) < 0.02 and m.posture == &"stand", "stands and looks where the last order wanted it")
+
+
+func motion_is(what: StringName) -> bool: return m.posture == what
+
+
+## To bed from a place in the room with one order, and out of it with one.
+func _part_bed(j: Judge) -> void:
+	var b := bed()
+	robin.teleport(Vector3(1.9, 0, 0.6), 1.0)
+	await ticks(10)
+	j.begin("bed")
+	robin.lie(b, 0.0)
+	await j.until(func() -> bool: return not robin.busy(), 16.0)
+	var lies := m.posture == &"lie" and absf(m.roll) < 0.01 and m.head_at().distance_to(Vector3(0, 0.66, 0.30)) < 0.20
+	robin.walk([Vector3(1.9, 0, 0.6)])
+	await j.until(func() -> bool: return not robin.busy(), 16.0)
+	j.tell(lies and robin.global_position.distance_to(Vector3(1.9, 0, 0.6)) < 0.01, "walks to the bed, lies on the back, gets up and walks away")
 
 
 func _part_sit(j: Judge) -> void:
@@ -447,6 +541,24 @@ func _part_cost(_j: Judge) -> void:
 		worst = maxf(worst, sum / n)
 		print("  cost  %s: %.2f ms per picture, longest %.2f" % [what, sum / n, most])
 	expect(worst < 1.2, "the scripts cost at most %.2f ms per picture" % worst)
+
+
+## The whole game at 2560 x 1440, nothing else may run: Robin hidden, at rest, and walking in the kitchen.
+func _part_speed(_j: Judge) -> void:
+	if World.house == null: return
+	World.clock.speed = 0.0
+	for hour: float in [13.0, 19.0]:
+		World.clock.hour = hour
+		robin.teleport(Vector3(-4.3, 0, -3.1), 0.2)
+		await World.light.settle()
+		look(Vector3(-3.0, 0.4, -0.3), Vector3(-4.0, 0.95, -2.9), 62.0)
+		for what: String in ["hidden", "still", "walking"]:
+			robin.body.visible = what != "hidden"
+			m.set_process(what != "hidden")
+			if what == "walking": robin.walk([Vector3(-3.4, 0, -2.6), Vector3(-3.2, 0, -3.4), Vector3(-4.3, 0, -3.3), Vector3(-3.3, 0, -2.5)])
+			await wait(20)
+			var r := await perf("%d o'clock, Robin %s" % [hour, what], 2.6)
+			if what == "walking": expect(m.cost_usec < 1200 and r.fps > 58.0, "the motion takes %.2f ms, bones turned in the last picture: %d" % [m.cost_usec / 1000.0, m.rig.writes])
 
 
 ## With the cat (--mods=core,gen,cat): it cannot walk through Robin, is pushed aside softly, and jumps onto the lap.
