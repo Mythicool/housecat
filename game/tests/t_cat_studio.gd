@@ -58,6 +58,7 @@ func go() -> void:
 	await _play()
 	if World.arg("quick") != "": return
 	_measure(cat)
+	await _holes()
 	await _values(cat)
 	await _cost(cat)
 
@@ -173,6 +174,20 @@ func _changed(a: Image, b: Image) -> int:
 			var d := a.get_pixel(x, y) - b.get_pixel(x, y)
 			if absf(d.r) + absf(d.g) + absf(d.b) > 0.06: n += 1
 	return n
+
+
+## Nothing in the studio is quite black. Black pixels are holes: there the depth pass and the colour pass disagree about a hair or a position.
+func _holes() -> void:
+	var black := 0
+	for v: String in ["face", "face from the side", "three quarters", "back"]:
+		look(VIEWS[v][0], VIEWS[v][1], VIEWS[v][2])
+		await wait(14)
+		var p := await picture(0)
+		p.convert(Image.FORMAT_RGB8)
+		var d := p.get_data()
+		for i in range(0, d.size(), 3):
+			if d[i] + d[i + 1] + d[i + 2] < 3: black += 1
+	expect(black < 4, "no holes in coat and eyes (%d black pixels in four pictures)" % black)
 
 
 ## The cat fills about half of a 2560 x 1440 picture. The shadow of the key light is hard here: a soft one costs the same for every other thing.

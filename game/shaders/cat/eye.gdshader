@@ -1,9 +1,9 @@
 shader_type spatial;
-render_mode shadows_disabled;
 // A cat's eye. The surface is the cornea, the iris lies 5 mm behind it and is seen through the bent light.
 // Eye space: millimetres, -z is where the eye looks, y up.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "eye_shape.gdshaderinc"
+#include "room.gdshaderinc"
 uniform vec3 iris_inner : source_color = vec3(0.50, 0.31, 0.145);
 uniform vec3 iris_middle : source_color = vec3(0.355, 0.415, 0.205);
 uniform vec3 iris_outer : source_color = vec3(0.195, 0.345, 0.225);
@@ -84,6 +84,9 @@ void fragment() {
 	mat3 to_view = mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX);
 	NORMAL = normalize(to_view * normalize(wet));
 	iris_n = normalize(to_view * normalize(vec3(-hit / IRIS * 0.55, -1.0)));
+	LIGHT_VERTEX = VERTEX + normalize(to_view * vec3(0.0, 0.0, -1.0)) * 0.016;      // in front of the lids, or the coarse shadow of the coat would cover the eye
+	IRRADIANCE = room_here(VERTEX, NORMAL, INV_VIEW_MATRIX);
+	RADIANCE = room_mirror(VERTEX, NORMAL, ROUGHNESS, INV_VIEW_MATRIX);
 }
 
 void light() {
@@ -93,7 +96,7 @@ void light() {
 	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * min(a2 / (PI * q * q) * 0.012, 14.0) * nl;
 	vec3 i = normalize(iris_n);
 	float inner = clamp(dot(i, LIGHT) * 0.75 + 0.25, 0.0, 1.0);             // light spreads behind the cornea
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * mix(nl, inner * 1.25, on_iris) / PI;
+	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * (LIGHT_IS_DIRECTIONAL ? 1.0 : LAMP_GAIN) * mix(nl, inner * 1.25, on_iris) / PI;
 	float back = pow(clamp(dot(LIGHT, VIEW), 0.0, 1.0), 26.0) * clamp(dot(i, VIEW), 0.0, 1.0);
 	SPECULAR_LIGHT += shine_back * LIGHT_COLOR * ATTENUATION * back * in_pupil * on_iris * smoothstep(0.35, 0.95, pupil) * 0.55;
 }

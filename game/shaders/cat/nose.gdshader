@@ -3,6 +3,7 @@ shader_type spatial;
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "eye_shape.gdshaderinc"
 #include "marks.gdshaderinc"
+#include "room.gdshaderinc"
 uniform vec3 color : source_color = vec3(0.455, 0.375, 0.385);
 uniform vec3 rim : source_color = vec3(0.27, 0.22, 0.235);
 uniform float moist = 0.6;
@@ -39,4 +40,6 @@ void fragment() {
 	SPECULAR = 0.42;
 	AO = 1.0 - 0.8 * hole;
 	AO_LIGHT_AFFECT = 0.8;
+	IRRADIANCE = room_here(VERTEX, NORMAL, INV_VIEW_MATRIX);
+	RADIANCE = room_mirror(VERTEX, NORMAL, ROUGHNESS, INV_VIEW_MATRIX);
 }

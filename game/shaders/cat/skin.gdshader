@@ -5,6 +5,7 @@ render_mode cull_back;
 #include "life.gdshaderinc"
 #include "marks.gdshaderinc"
 #include "coat.gdshaderinc"
+#include "room.gdshaderinc"
 uniform vec3 skin_dark : source_color = vec3(0.17, 0.155, 0.165);
 uniform vec3 skin_ear : source_color = vec3(0.435, 0.375, 0.375);
 uniform float mouth_open = 0.0;          // behind closed lips it is dark
@@ -24,6 +25,7 @@ void vertex() {
 	v -= n * min(mask.r * 0.009, 0.0014) * smoothstep(0.03, 0.08, mask.r) * (1.0 - CUSTOM1.x);
 	VERTEX = v;
 	NORMAL = n;
+	room = room_light((MODEL_MATRIX * vec4(CUSTOM0.xyz, 1.0)).xyz, normalize(mat3(MODEL_MATRIX) * n));
 }
 
 void fragment() {
@@ -63,6 +65,8 @@ void fragment() {
 	ALBEDO = mix(c, bare, naked);
 	ROUGHNESS = mix(mix(0.95, 0.52, naked), 0.28, max(smoothstep(0.7, 0.3, mask.a), 0.6 * lip));
 	SPECULAR = 0.35;
+	IRRADIANCE = room;
+	RADIANCE = room;
 	if (lip > 0.0) {                                          // stretched skin faces another way than at rest: take the direction from the triangles
 		vec3 flat_ = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
 		NORMAL = normalize(mix(NORMAL, dot(flat_, VIEW) < 0.0 ? -flat_ : flat_, 0.85 * lip));

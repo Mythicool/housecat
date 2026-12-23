@@ -7,6 +7,7 @@ render_mode cull_back;
 #include "life.gdshaderinc"
 #include "marks.gdshaderinc"
 #include "coat.gdshaderinc"
+#include "room.gdshaderinc"
 #include "fur_light.gdshaderinc"
 const int STEPS = 2;                      // looks between two layers, on the head one less
 uniform sampler3D strands : filter_linear_mipmap, repeat_enable;
@@ -49,6 +50,7 @@ void vertex() {
 	root = vec4(CUSTOM0.xyz, h);
 	lump = mix(0.84, 1.08, textureLod(tufts, CUSTOM0.xyz / (tuft_tile * 3.1) + 0.37, 0.0).a);
 	if (h > 1.0 + 1.0 / many || long_ < 0.0002) VERTEX = vec3(0.0 / 0.0);
+	else room = room_light((MODEL_MATRIX * vec4(CUSTOM0.xyz, 1.0)).xyz, normalize(mat3(MODEL_MATRIX) * n));
 }
 
 // Looks up the hair at a root place. Returns its height (r) and number (g). The tips lean to the middle of their tuft.
@@ -95,6 +97,8 @@ void fragment() {
 	cover_ = mix((1.0 - h) * long_ * 1000.0, 3.2, melt * 0.85);
 	AO = exp(-cover_ * 0.11) * mix(0.35, 1.0, part.w);
 	AO_LIGHT_AFFECT = 0.0;
+	IRRADIANCE = room;
+	RADIANCE = room;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;
 	LIGHT_VERTEX = VERTEX + NORMAL * (0.004 + (1.0 - h) * long_);

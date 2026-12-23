@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode cull_disabled, depth_draw_never;
 // Whiskers: ribbons that turn to the camera, thick at the root and thin at the tip. All corners carry the data of the root.
 // NORMAL: direction at the root, TANGENT: where it bends to, COLOR: r length / 0.1 m, g bend, b 1 = on the lip (moves), a random.
+#include "room.gdshaderinc"
 uniform mat4 head_now = mat4(1.0);
 uniform int points = 1;
 uniform int rows = 14;
@@ -33,6 +34,7 @@ void vertex() {
 	fade = clamp(want / wide * 1.15, 0.0, 1.0);
 	at.xyz += normalize(cross(dir, -normalize(at.xyz))) * side * wide * 0.5;
 	VERTEX = (inverse(MODELVIEW_MATRIX) * at).xyz;
+	room = room_light((MODEL_MATRIX * vec4(CUSTOM0.xyz, 1.0)).xyz, normalize(mat3(MODEL_MATRIX) * up));
 	NORMAL = up;
 	s_ = s;
 }
@@ -41,6 +43,8 @@ void fragment() {
 	ALBEDO = color * mix(0.55, 1.0, smoothstep(0.0, 0.12, s_));
 	ALPHA = fade * mix(0.95, 0.60, s_);
 	ROUGHNESS = 0.5;
+	IRRADIANCE = room;
+	RADIANCE = room;
 }
 
 void light() {

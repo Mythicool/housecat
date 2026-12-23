@@ -1,6 +1,7 @@
 shader_type spatial;
 // Collar, claws, teeth, tongue and bell. What the vertices carry is written in src/cat/cat_body_extras.gd.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
+#include "room.gdshaderinc"
 uniform float claws = 0.0;               // 0 hidden .. 1 out
 uniform float tongue = 0.0;              // 0 in the mouth .. 1 far out
 uniform vec3 jaw_up = vec3(0.0, 1.0, 0.0);
@@ -62,4 +63,7 @@ void fragment() {
 	ROUGHNESS = clamp(rough, 0.05, 1.0);
 	METALLIC = m;
 	SPECULAR = 0.5;
+	vec4 light_ = room_here(VERTEX, n, INV_VIEW_MATRIX);
+	IRRADIANCE = vec4(light_.rgb * (kind > 0.5 ? 0.6 : 1.0), light_.a);      // teeth and claws are bright by themselves
+	RADIANCE = m > 0.3 ? room_mirror(VERTEX, normalize(NORMAL), ROUGHNESS, INV_VIEW_MATRIX) : light_;
 }

@@ -47,35 +47,37 @@ func free_all() -> void:
 ## part: which shape of the text. detail: list of {bounds, cell, triangles, error}, up to 4 boxes that get their own finer grid, and
 ## boxes in boxes. The pieces overlap a little at the borders.
 func mesh(spec: Dictionary) -> Array:
-	var parts: Array = spec.get("detail", [])
-	if parts.is_empty(): return _piece(spec)
-	var all: Array = []
-	var rough := spec.duplicate()
-	rough.holes = parts.map(func(d: Dictionary) -> AABB: return (d.bounds as AABB).grow(-1.6 * float(spec.cell)))
-	rough.erase("detail")
-	for s: Dictionary in [rough] + parts:
-		s.part = spec.get("part", 0)
-		var one := mesh(s)
+	var list: Array[Dictionary] = []
+	_pieces(spec, spec.get("part", 0), list)
+	var jobs: Array[int] = []
+	for s in list:
+		s.raw = _surface(s, 0.0, true)
+		if failed: break
+		var want: int = s.get("triangles", 0)
+		if want <= 0 or s.raw[1].size() <= want * 3: continue
+		jobs.append(WorkerThreadPool.add_task(func() -> void: s.raw = simplify(s.raw[0], s.raw[1], want, s.get("error", 0.0004)), true))      # beside the next surface
+	var t0 := Time.get_ticks_usec()
+	for j in jobs: WorkerThreadPool.wait_for_task_completion(j)
+	_note("wait for simplify", t0)
+	if failed: return []
+	var all := []
+	for s in list:
+		var a := paint(s.raw[0], s.part)
 		if failed: return []
-		all = one if all.is_empty() else joined(all, one)
+		a[Mesh.ARRAY_INDEX] = s.raw[1]
+		all = a if all.is_empty() else joined(all, a)
 	return all
 
 
-func _piece(spec: Dictionary) -> Array:
-	var raw := _surface(spec, 0.0, true)
-	if failed: return []
-	var pos: PackedVector3Array = raw[0]
-	var ids: PackedInt32Array = raw[1]
-	var want: int = spec.get("triangles", 0)
-	if want > 0 and ids.size() > want * 3:
-		var t0 := Time.get_ticks_usec()
-		var small := simplify(pos, ids, want, spec.get("error", 0.0004))
-		pos = small[0]
-		ids = small[1]
-		_note("simplify", t0)
-	var a := paint(pos, spec.get("part", 0))
-	if not a.is_empty(): a[Mesh.ARRAY_INDEX] = ids
-	return a
+## The boxes of a mesh in one list, the rough one first. Every box leaves out the finer boxes inside it.
+func _pieces(spec: Dictionary, part: int, list: Array[Dictionary]) -> void:
+	var s := spec.duplicate()
+	var inner: Array = spec.get("detail", [])
+	s.part = part
+	s.erase("detail")
+	s.holes = inner.map(func(d: Dictionary) -> AABB: return (d.bounds as AABB).grow(-1.6 * float(spec.cell)))
+	list.append(s)
+	for d: Dictionary in inner: _pieces(d, part, list)
 
 
 ## Points spread over the surface, one for each cell of the grid that the surface crosses.

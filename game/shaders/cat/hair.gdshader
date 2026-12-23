@@ -6,6 +6,7 @@ render_mode cull_disabled;
 #include "life.gdshaderinc"
 #include "marks.gdshaderinc"
 #include "coat.gdshaderinc"
+#include "room.gdshaderinc"
 #include "fur_light.gdshaderinc"
 uniform sampler3D tufts : filter_linear, repeat_enable;
 uniform int points = 1;                   // number of hairs
@@ -71,6 +72,7 @@ void vertex() {
 			tone = mix(tone, hair_tone(c, below, CUSTOM1, COLOR.g, 0.8, 0.5) * (0.74 + 0.30 * r2.z), 0.9 * distant);      // the mean tone of the coat, a little uneven
 		}
 		tone *= mix(1.0, 0.45, wet);
+		room = room_light((MODEL_MATRIX * vec4(CUSTOM0.xyz, 1.0)).xyz, normalize(mat3(MODEL_MATRIX) * n));
 	}
 }
 
@@ -78,6 +80,8 @@ void fragment() {
 	ALBEDO = tone;
 	AO = exp(-cover_ * 0.08);
 	AO_LIGHT_AFFECT = 0.0;
+	IRRADIANCE = room;
+	RADIANCE = room;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;
 	LIGHT_VERTEX = VERTEX + NORMAL * 0.006;
