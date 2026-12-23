@@ -1,5 +1,17 @@
 # Diary (newest first)
 
+## 2026-12-23, T12 set pieces, first part
+- Built (`src/props/set`): fir tree, robot vacuum, ten curtains, toilet paper, two taps, and small ones: piano, Robin's keyboard and letter, television, record player.
+- The jokes: the tree falls when the cat overdoes it. The robot can be ridden, draws milk through the house and chokes on a sock. Curtain rings go off one by one. A sponge on the drain floods the kitchen. The cat types into Robin's letter until it goes out. After five scratches the record hangs.
+- Decision: the fir has real needles (one triangle each), a second coarse set of leaves throws its shadow. The cat climbs the outside of the crown, twigs before the eye fold away.
+- Decision: cloth is made in the shader from eight pendulums, so a curtain costs 0.04 ms. The robot steers by chance along a way from Robin's map.
+- Proof: `t_set` tree 12, paper and taps 13, robot 8, curtains 9, small machines 9 ok, two whole rounds of the robot in 133 and 140 s. `t_props` calm and fall, `t_use` all parts, `t_cat_house` 20, `t_exit`, `t_boot`, `t_human_way --only=map` ok. `t_shadows` 28 ok, kitchen and living room at most 1746 draws.
+- Lesson: `pow(x, 2.0)` with a negative x is not a number. Half of a curtain disappeared. Write `x * x`.
+- Lesson: a waiting test starts with the files of that moment. Do not leave a half written `boot.gd` while a test waits.
+- Weak: the inside of the fir is thin from near. The robot needs about three hours of the game for its round. The laptop does not type. No review by Gemini.
+- Not done: blanket on the bed, speed at 2560 x 1440.
+- Changed outside my files: kinds `bauble` and `tree_star`, needles in `grains.gd`, one path in `prop_looks.gd`, one sound in `props.gd`.
+
 ## 2026-12-23, T15 second round: speed of the evening kitchen, and a test that finds every stutter
 - Built: `ShadowCells` cuts the shared shadows of a room into cells of 2.4 m with tight boxes, so a lamp only draws what stands in its direction. `LeafShadows`: doors, drawers and lids share one shadow while they stand still. A lamp skips rooms that its light cannot reach. Cat and Robin share shadow lamps, the moon draws the house once.
 - Proof: `t_shadows` at 19 o'clock with cat and Robin: at most 2035 draws (1746 at 13), kitchen 27 before and 13 million shadow triangles now. Drawing the evening kitchen takes 4.6 instead of 7.6 ms of the processor and 9.5 instead of 10.1 ms of the card (`t_cost --room=kitchen`, best of all pictures). Old and new pictures at 13 and 19 o'clock differ by 0.0062 and 0.0053, two old runs by 0.0044 and 0.0047; what is left is the fir tree, a monitor and a curtain that changed meanwhile.
