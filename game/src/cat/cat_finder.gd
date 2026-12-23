@@ -83,7 +83,7 @@ func tick() -> void:
 		var feet := cat.climb.foothold() if cat.mode == Cat.Mode.CLIMB else cat.global_position
 		if _idle > 0:
 			_idle -= 1
-			if feet.distance_squared_to(_feet) < 0.0001 and _same_wish(): return
+			if feet.distance_squared_to(_feet) < 0.0001 and _same_wish(0.9999): return
 		_begin(feet)
 	if _part < FAN.size():
 		_sweep(FAN[_part])
@@ -102,7 +102,7 @@ func forget() -> void:
 
 ## The place for a jump that starts now, from feet. Looks everywhere at once when there is no recent answer.
 func choose(feet: Vector3) -> Spot:
-	if spot and spot.at.distance_to(spot.now()) < 0.02 and feet.distance_to(_feet) < 0.12 and _same_wish():
+	if spot and spot.at.distance_to(spot.now()) < 0.02 and feet.distance_to(_feet) < 0.12 and _same_wish(0.997):
 		_feet = feet
 		if _way(spot): return spot
 	return look_now(feet)
@@ -160,11 +160,17 @@ func is_blocked(p: Vector3) -> bool:
 	return not cat.space.intersect_shape(_thin, 1).is_empty()
 
 
-func _same_wish() -> bool:
-	var was := _aim
+## Does the player still want what the last search began with? limit: cosine of the angle that may be between.
+func _same_wish(limit: float) -> bool:
+	var aim := _aim
 	var look := _look
+	var eye := _eye
 	_read_wish()
-	return was.dot(_aim) > 0.99 and look.dot(_look) > 0.99
+	var same := aim.dot(_aim) > limit and look.dot(_look) > limit
+	_aim = aim                       # the comparison must stay with the last search, else a slow turn is never noticed
+	_look = look
+	_eye = eye
+	return same
 
 
 func _read_wish() -> void:

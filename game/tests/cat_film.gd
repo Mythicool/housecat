@@ -19,7 +19,7 @@ func series(file: String, count := 8, every := 5, view := [], columns := 4, widt
 	for i in count:
 		if i > 0:
 			for k in every: await t.get_tree().physics_frame
-			await t.get_tree().process_frame
+		await t.wait(2)                             # the signal comes before the nodes move, so the eye needs a second picture
 		t.get_tree().paused = true
 		await t.wait(1)
 		list.append(await t.picture(width))

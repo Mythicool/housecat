@@ -355,6 +355,7 @@ func kick_off(n: Vector3, into: Vector3) -> bool:
 func touch_down(fall_speed: float, height: float, on: Object = null) -> void:
 	cat.mode = Cat.Mode.GROUND
 	cat.basis = Basis(Vector3.UP, cat.yaw)
+	cat.ground_move.arrive()
 	cat.jump = {}
 	cat.air_left = 0.0
 	cat.velocity = Vector3.ZERO

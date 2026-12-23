@@ -66,11 +66,15 @@ func halt() -> void:
 	cat.lift = 0.0
 
 
+## The cat has just come up or down to this place.
+func arrive() -> void:
+	_just_up = cat.wish.length() > 0.2
+
+
 ## The cat comes onto the floor with some speed.
 func start_with(v: Vector3) -> void:
 	halt()
 	vel = Vector3(v.x, 0.0, v.z)
-	_just_up = cat.wish.length() > 0.2
 	var fwd := cat.ahead()
 	cat.speed = vel.dot(fwd)
 	cat.side = vel.dot(Vector3(-fwd.z, 0.0, fwd.x))
@@ -250,7 +254,7 @@ func _drive(dt: float) -> void:
 		if cat.stalking: c = 1.0
 		var k := lerpf(-0.1, 0.5, smoothstep(0.2, 1.4, v))        # a standing cat turns first, a fast one brakes into the curve
 		goal = top_speed(_go) * clampf((c + k) / (k + 0.75), 0.0, 1.0)
-	var push := clampf((goal - u) * 18.0, -lerpf(12.0, 28.0, smoothstep(1.8, 3.6, v)), 12.0 if v < 2.2 else 13.5)
+	var push := clampf((goal - u) * 18.0, -lerpf(12.0, 36.0, smoothstep(1.8, 3.6, v)), 12.0 if v < 2.2 else 13.5)
 	var hold := -w * 24.0
 	var grip: float = GRIP.get(cat.floor_surf, 14.0)
 	if cat.zooming: grip *= 0.8
@@ -277,12 +281,15 @@ func _travel(dt: float) -> bool:
 		var c := cat.get_slide_collision(i)
 		for j in c.get_collision_count():
 			var n := c.get_normal(j)
-			if n.y > 0.61 or n.y < -0.5: continue
+			var b := c.get_collider(j)
+			var toy := b is RigidBody3D and (b as RigidBody3D).mass < 1.0       # a small ball is kicked, not stepped on
+			if n.y > (0.93 if toy else 0.61) or n.y < -0.5: continue
+			n = Vector3(n.x, 0.0, n.z).normalized()
 			var hard := -want.dot(n)
 			if hard <= 0.0: continue
-			var keep := _push(c.get_collider(j), c.get_position(j), n, hard, dt)
-			if keep > 0.0: got += Vector3(-n.x, 0.0, -n.z) * hard * keep
-			else: into = Vector3(n.x, 0.0, n.z).normalized()
+			var keep := _push(b, c.get_position(j), n, hard, dt)
+			if keep > 0.0: got -= n * hard * keep
+			else: into = n
 	_on_step = false
 	if into != Vector3.ZERO and want.length_squared() > 0.0004:
 		if _step(before, want * dt):

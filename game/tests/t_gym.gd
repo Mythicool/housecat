@@ -184,7 +184,7 @@ func _test_random() -> void:
 		var stand: Vector3 = s.stand + Vector3(r.randf_range(-0.4, 0.4), 0, 0)
 		if tries % 3 == 1 or cat.global_position.distance_to(stand) > 2.5: await bot.visit(stand, 0.15)
 		await bot.look_at((s.at as Vector3) + Vector3(r.randf_range(-0.3, 0.3), r.randf_range(-0.3, 0.1), 0))
-		await bot.ticks(r.randi_range(4, 16))
+		await bot.ticks(r.randi_range(12, 20))             # the mark needs 8 ticks after the view has come to rest
 		var spot := cat.finder.spot
 		if spot == null or spot.is_floor() or spot.kind == &"cling": continue
 		done_jumps += 1
@@ -715,6 +715,17 @@ func _test_view() -> void:
 	bot.let_go_all()
 	expect(swung > 0.5 and swung < 3.0, "the eye swings behind the trotting cat: %.2f radians in 2.5 s" % swung)
 	await bot.ticks(30)
+	# the mark follows a slow turn of the view at once
+	await bot.visit(Vector3(-0.2, 0, -4.7))
+	await bot.look_at(Vector3(-0.2, 0.92, -5.5))
+	await bot.ticks(20)
+	var first := cat.finder.spot
+	for i in 50:
+		mouse(Vector2(0.012 / CatCamera.MOUSE, 0.0))
+		await bot.ticks()
+	await bot.ticks(9)
+	var second := cat.finder.spot
+	expect(first != null and second != null and second.at.x - first.at.x > 0.3, "the mark follows a slow turn: %.2f m along the counter" % (second.at.x - first.at.x if first and second else 0.0))
 	# through the cat's own eyes
 	await press("view", 0.05)
 	await bot.ticks(20)

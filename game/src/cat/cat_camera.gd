@@ -183,8 +183,9 @@ func _follow(x: Transform3D, dt: float) -> void:
 	if p.distance_to(_last) > 1.5: _soft += p - _last             # it was put somewhere else
 	_soft.x = _ease(_soft.x, _last.x, p.x, 22.0, dt)
 	_soft.z = _ease(_soft.z, _last.z, p.z, 22.0, dt)
+	# calm on small steps, close behind in a fall
 	var calm := 7.0 if cat.mode == Cat.Mode.GROUND else 9.0
-	_soft.y = _ease(_soft.y, _last.y, p.y, maxf(calm, absf(p.y - _soft.y) * 16.0), dt)
+	_soft.y = clampf(_ease(_soft.y, _last.y, p.y, maxf(calm, absf(p.y - _soft.y) * 40.0), dt), p.y - 0.4, p.y + 0.4)
 	_last = p
 
 
@@ -220,7 +221,7 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	var way := Vector3(_soft.x, _soft.y + _high, _soft.z) - base
 	var pivot := base + way * _reach(base, way)
 	# how far and how steep
-	var want := FAR_BACK + 0.14 * _wide - 0.35 * smoothstep(0.1, -0.7, pitch)
+	var want := FAR_BACK - 0.04 * _wide - 0.35 * smoothstep(0.1, -0.7, pitch)       # the delay in _follow already adds distance in a run
 	if cat.acts.is_still(): want -= 0.16
 	want = lerpf(want, 0.62, under)
 	var steep := pitch if pitch > 0.03 else maxf(0.03 + (pitch - 0.03) * 0.3, -0.12)
@@ -247,7 +248,13 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 		help = clampf(asin(clampf(up.normalized().y, -1.0, 1.0)) + pitch + OVER - deg_to_rad(fov) * 0.36, 0.0, 0.26)
 	_tilt = lerpf(_tilt, help, 1.0 - exp(-3.0 * dt))
 	var down := pitch + OVER * smoothstep(0.15, 0.7, _boom) + (_climb - steep_of(pitch)) * 0.8 - _tilt + 0.42 * tight * smoothstep(0.7, 0.0, pitch)
-	_put(pivot + back * _boom, yaw, down, dt)
+	var eye := pivot + back * _boom
+	# whatever happens, the cat stays in the picture
+	var to_cat := x.origin + x.basis.y * 0.14 - eye
+	var low := -atan2(to_cat.y, maxf(Vector2(to_cat.x, to_cat.z).length(), 0.05))
+	var half := deg_to_rad(fov) * 0.5
+	if _boom > 0.3: down = clampf(down, low - half * 0.86, low + half * 0.8)
+	_put(eye, yaw, down, dt)
 	_show_cat(global_position.distance_to(x.origin + x.basis.y * 0.2) > 0.19)
 
 
