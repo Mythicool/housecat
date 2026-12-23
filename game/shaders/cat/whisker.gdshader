@@ -7,8 +7,8 @@ uniform int points = 1;
 uniform int rows = 14;
 uniform float forward = 0.0;              // -1 flat along the cheeks, 0 at ease, 1 pushed ahead
 uniform vec3 sway = vec3(0.0);            // how far the tips lag behind (metres, space of the cat)
-uniform vec3 color : source_color = vec3(0.93, 0.93, 0.92);
-uniform float thick = 0.00026;
+uniform vec3 color : source_color = vec3(0.86, 0.86, 0.85);
+uniform float thick = 0.00021;
 varying float fade;
 varying float s_;
 varying vec3 dir;
@@ -39,7 +39,7 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = color * mix(0.55, 1.0, smoothstep(0.0, 0.12, s_));
-	ALPHA = fade;
+	ALPHA = fade * mix(0.95, 0.60, s_);
 	ROUGHNESS = 0.5;
 }
 

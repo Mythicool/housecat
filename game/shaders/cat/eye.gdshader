@@ -4,9 +4,9 @@ render_mode shadows_disabled;
 // Eye space: millimetres, -z is where the eye looks, y up.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "eye_shape.gdshaderinc"
-uniform vec3 iris_inner : source_color = vec3(0.80, 0.56, 0.20);
-uniform vec3 iris_middle : source_color = vec3(0.74, 0.72, 0.27);
-uniform vec3 iris_outer : source_color = vec3(0.45, 0.60, 0.30);
+uniform vec3 iris_inner : source_color = vec3(0.73, 0.50, 0.21);
+uniform vec3 iris_middle : source_color = vec3(0.63, 0.60, 0.27);
+uniform vec3 iris_outer : source_color = vec3(0.38, 0.51, 0.29);
 uniform vec3 shine_back : source_color = vec3(0.55, 1.0, 0.60);
 uniform float pupil = 0.35;
 uniform float shut = 0.0;
@@ -69,7 +69,12 @@ void fragment() {
 	float line = mix(lid_down(u.x), lid_up(u.x), 0.22);
 	float above = mix(lid_up(u.x), line, shut) - u.y, below = u.y - mix(lid_down(u.x), line, shut);
 	float shade = smoothstep(-0.5, 4.2, above) * smoothstep(-0.8, 1.6, below);
-	ALBEDO = mix(white, c, clear_);
+	c = mix(white, c, clear_);
+	// the inner corner: a fold of pink skin, always wet
+	float nook = smoothstep(-6.6, -8.4, u.x + 0.35 * u.y * 0.3 + 0.4 * noise(at * 0.9));
+	c = mix(c, vec3(0.36, 0.20, 0.19), nook);
+	on_iris *= 1.0 - nook;
+	ALBEDO = c;
 	AO = mix(0.12, 1.0, shade);
 	AO_LIGHT_AFFECT = 0.75;
 	ROUGHNESS = 0.06;

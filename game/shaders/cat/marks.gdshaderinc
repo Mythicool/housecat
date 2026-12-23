@@ -24,16 +24,16 @@ float nose(vec3 h) { return smax(nose_solid(h), -nostril(vec3(abs(h.x), h.yz)), 
 // Height of the line where the lips meet. It hangs a little under the whisker pads and rises to the corner of the mouth.
 float mouth_line(vec3 q) {
 	float pads = (min(q.x, 16.0) - 5.2) / 3.8;
-	return -18.4 - 1.8 * exp(-pads * pads) + 2.4 * smoothstep(-17.0, -8.0, q.z);
+	return -18.4 - 1.8 * exp(-pads * pads) + 1.1 * smoothstep(-17.0, -8.0, q.z);
 }
-const vec2 MOUTH_CORNER = vec2(-17.0, -8.0);       // y, z
+const vec2 MOUTH_CORNER = vec2(-18.2, -8.0);       // y, z
 float mouth_back(vec3 q) { return dot(q.yz - MOUTH_CORNER, vec2(0.40, 0.917)); }
 
 // The ear is a curved leaf. In its own space y runs along the ear, z points out of the opening, x to the outer edge.
-const vec3 EAR_FOOT = vec3(24.5, 14.0, 18.0);
-const float EAR_LONG = 45.0;
+const vec3 EAR_FOOT = vec3(26.5, 14.0, 19.0);
+const float EAR_LONG = 41.0;
 mat3 ear_axes() {
-	vec3 y = normalize(vec3(0.42, 0.90, 0.03));
+	vec3 y = normalize(vec3(0.47, 0.88, 0.02));
 	vec3 z = vec3(0.50, 0.0, -0.86);
 	z = normalize(z - y * dot(z, y));
 	return mat3(cross(z, y), y, z);
@@ -42,7 +42,7 @@ vec3 to_ear(vec3 h) { return (h - EAR_FOOT) * ear_axes(); }
 // x: height over the middle of the leaf, positive in the opening. y: distance to its rim, negative inside.
 vec2 ear_leaf(vec3 e) {
 	float t = clamp(e.y / EAR_LONG, 0.0, 1.0);
-	float w = 18.0 * pow(max(1.0 - pow(t, 1.8), 0.0), 0.80) + 0.4 + 0.9 * min(e.y, 0.0);
+	float w = 18.0 * pow(max(1.0 - pow(t, 2.0), 0.0), 0.72) + 0.4 + 0.9 * min(e.y, 0.0);
 	float x = e.x - 1.8 * sin(3.14 * t), u = clamp(x / w, -1.1, 1.1);
 	float deep = 13.0 * (1.0 - 0.85 * t * t), away = 2.0 * deep * u / w;
 	return vec2((e.z + deep * (1.0 - u * u)) * inversesqrt(1.0 + away * away), max((abs(x) - w) * 0.85, e.y - EAR_LONG));

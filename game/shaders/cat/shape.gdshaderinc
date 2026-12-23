@@ -1,21 +1,22 @@
 // The shape of the cat as distance functions. Millimetres inside, metres outside. x to the right, y up, -z ahead, rest pose.
 // The skin is modelled without fur: the coat adds 3 mm on the face and paws and up to 9 mm on the body.
 // PART 0: the whole skin without the lower jaw. PART 1: the lower jaw.
+// map leaves the distances to trunk, front legs, hind legs and tail in more[0..3] for the bone weights.
 // The joints (J_HEAD, B_HEAD ...) come from cat_body_bones.gd.
 
 // --- the trunk: slices along z. x: z, y: top, z: bottom, w: half width.  TRUNK_WIDE: height of the widest place.
 const int TRUNK_N = 11;
 const vec4 TRUNK[TRUNK_N] = vec4[](
-	vec4(-128, 214, 146, 30), vec4(-105, 230, 128, 36), vec4(-80, 240, 121, 39), vec4(-50, 237, 118, 41), vec4(-15, 231, 119, 43.5),
-	vec4(20, 230, 122, 43), vec4(55, 233, 127, 40), vec4(90, 236, 134, 37), vec4(125, 235, 145, 36), vec4(150, 228, 156, 32), vec4(168, 215, 172, 22));
+	vec4(-124, 214, 150, 29), vec4(-105, 230, 131, 35.5), vec4(-80, 240, 122, 39), vec4(-50, 238, 118.5, 41), vec4(-15, 233, 118, 43.5),
+	vec4(20, 232, 119.5, 43.5), vec4(55, 234, 123, 41), vec4(90, 236, 130, 38), vec4(125, 235, 145, 36), vec4(150, 228, 156, 32), vec4(168, 215, 172, 22));
 const float TRUNK_WIDE[TRUNK_N] = float[](182, 178, 176, 172, 170, 171, 176, 184, 190, 192, 194);
 
 // --- the head: slices along z, measured from the middle between the eyes.
-const int HEAD_N = 11;
+const int HEAD_N = 12;
 const vec4 HEAD[HEAD_N] = vec4[](
-	vec4(-24.0, -8, -17, 8), vec4(-21.5, -4.6, -22, 10.5), vec4(-18, -1.2, -26, 12.5), vec4(-13, 3.4, -29, 15), vec4(-7, 9.5, -30.5, 18.5),
-	vec4(1, 19, -31, 25), vec4(12, 26, -31, 31), vec4(24, 27.5, -29, 33), vec4(36, 25, -26, 31.5), vec4(48, 18, -21, 27), vec4(57, 9, -14, 19));
-const float HEAD_WIDE[HEAD_N] = float[](-12.5, -14.5, -16, -16, -13, -9, -7, -6, -5, -4, -3);
+	vec4(-24.0, -7.6, -17, 8), vec4(-21.5, -4.4, -22, 10.5), vec4(-18, -1.6, -26, 12.5), vec4(-13, 1.8, -29, 15), vec4(-8, 6.2, -30.5, 18),
+	vec4(-3, 13.8, -31, 22.5), vec4(3, 21.8, -31, 27), vec4(12, 27.6, -31, 31.5), vec4(24, 29.4, -29, 33.5), vec4(36, 27.2, -26, 32), vec4(48, 20.5, -21, 27.5), vec4(57, 11, -14, 19.5));
+const float HEAD_WIDE[HEAD_N] = float[](-12.5, -14.5, -16, -16, -13.5, -11, -9, -7, -6, -5, -4, -3);
 
 const vec3 EYES = vec3(0.0, J_EYE.y, J_EYE.z);      // the middle between the eyes, origin of all head measures
 
@@ -74,9 +75,9 @@ float head_full(vec3 q) {
 	float d = head_base(q);
 	d = smin(d, ell(q - vec3(24.0, -9.0, 8.0), vec3(10.0, 11.0, 15.0)), 3.0);           // cheekbone
 	d = smin(d, ell(q - vec3(23.0, 4.0, 11.0), vec3(9.0, 11.0, 12.0)), 2.5);            // temple
-	d = smin(d, ell(q - vec3(19.5, -17.0, 17.0), vec3(13.0, 12.0, 15.0)), 3.0);         // cheek
+	d = smin(d, ell(q - vec3(20.0, -16.5, 16.0), vec3(13.5, 12.5, 16.0)), 3.5);         // cheek
 	d = smin(d, ell(q - vec3(14.0, 12.0, 3.0), vec3(9.0, 6.0, 8.0)), 2.5);              // brow
-	d = smin(d, cone(q, vec3(0.0, 7.0, 0.0), vec3(0.0, -6.0, -21.0), 7.0, 5.0), 3.2);   // bridge of the nose
+	d = smin(d, cone(q, vec3(0.0, 0.4, -6.0), vec3(0.0, -8.0, -21.5), 6.4, 4.8), 2.6);  // bridge of the nose
 	d = smin(d, ell(q - vec3(7.0, -14.2, -17.0), vec3(7.6, 6.4, 9.8)), 1.1);            // whisker pads
 	d = smin(d, ell(q - vec3(0.0, -23.6, -14.0), vec3(7.4, 5.2, 8.2)), 1.0);            // chin
 	d = smax(d, -cone(q, vec3(0.0, -12.0, -28.5), vec3(0.0, -19.0, -26.5), 1.0, 1.0), 0.8);  // cleft of the upper lip
@@ -104,9 +105,7 @@ float lower_jaw(vec3 q) {
 
 float head(vec3 h) {
 	vec3 q = vec3(abs(h.x), h.yz);
-#if PART == 1
-	return lower_jaw(q);
-#endif
+	if (PART == 1) return lower_jaw(q);
 	float d = upper_head(q);
 	vec3 e = q - vec3(18.0, 0.0, 0.0);
 	float bowl, leaf = ear(to_ear(q), bowl);
@@ -132,14 +131,26 @@ float front_leg(vec3 q) {
 	return d;
 }
 
-float paw(vec3 q, float side, float z_tip) {       // q from the middle of the paw on the floor
-	float d = ell(q - vec3(0.0, 12.5, 3.0), vec3(13.2, 10.0, 13.5));
+// The bare pads under a paw. q: from the middle of the paw on the floor.
+float pads(vec3 q) {
+	q.x = abs(q.x);
+	float d = ell(q - vec3(0.0, 3.2, 0.0), vec3(6.8, 2.9, 5.8));
+	d = smin(d, ell(q - vec3(5.0, 3.2, 3.6), vec3(4.6, 2.8, 4.8)), 0.6);
+	d = min(d, ell(q - vec3(3.7, 3.2, -17.6), vec3(3.7, 2.8, 5.0)));
+	return min(d, ell(q - vec3(10.4, 3.2, -11.8), vec3(3.5, 2.8, 4.8)));
+}
+
+// Four bent toes on a round palm. They touch each other, with a clear furrow between them.
+float paw(vec3 q, float back) {
+	float d = ell(q - vec3(0.0, 12.5, back), vec3(12.6, 9.6, 12.0));
 	for (int i = 0; i < 4; i++) {
 		float x = float(i) - 1.5, far = abs(x) < 1.0 ? 1.0 : 0.0;
-		vec3 a = vec3(x * 7.0, 13.0 + far, -3.0), b = vec3(x * 7.4, 6.6, z_tip + 4.5 - far * 5.5);
-		d = smin(d, cone(q, a, b, 6.0, 5.9), 0.55);
+		vec3 a = vec3(x * 5.6, 13.5 + 2.0 * far, back - 1.0), b = vec3(x * 6.9, 11.6 + 2.6 * far, -8.5 - 5.0 * far), c = vec3(x * 7.2, 7.4, -14.2 - 6.0 * far);
+		float toe = smin(cone(q, a, b, 6.4, 5.8), cone(q, b, c, 5.8, 5.9), 0.8);
+		d = smin(d, toe, 0.35);
 	}
-	return max(d, 0.6 - q.y);
+	d = smax(d, 1.7 - q.y, 0.8);
+	return smin(d, pads(q), 0.3);
 }
 
 float hind_leg(vec3 q) {
@@ -153,44 +164,48 @@ float hind_leg(vec3 q) {
 }
 
 float tail(vec3 p) {
-	vec3 a = J_TAIL1 + vec3(0.0, -2.0, -10.0), b = J_TAIL1 + TAIL_STEP * 8.0;
-	return cone(p, a, b, 11.5, 4.8);
+	vec3 a = J_TAIL1 + vec3(0.0, -2.0, -12.0), b = J_TAIL1 + TAIL_STEP * 2.0, c = J_TAIL1 + TAIL_STEP * 7.9;
+	return smin(cone(p, a, b, 14.0, 9.6), cone(p, b, c, 9.6, 4.2), 1.0);
 }
 
 float body(vec3 p) {
 	vec3 q = vec3(abs(p.x), p.yz);
 	float d = trunk(p);
-	d = smin(d, ell(p - vec3(0, 170, -128), vec3(27, 34, 22)), 5.0);                    // breast
+	d = smin(d, ell(p - vec3(0, 174, -118), vec3(27, 32, 22)), 6.0);                    // breast
 	d = smin(d, ell(p - vec3(0, 197, 142), vec3(33, 36, 33)), 5.0);                     // rump
 	d = smin(d, ell(p - vec3(0, 134, 80), vec3(20, 13, 34)), 5.0);                      // loose belly skin
 	g_trunk = d;
 	float neck = cone(p, vec3(0, 202, -104), EYES + vec3(0, -14, 44), 38.0, 27.0);
-	neck = smin(neck, cone(p, vec3(0, 168, -126), EYES + vec3(0, -24, 26), 24.0, 17.0), 6.0);
+	neck = smin(neck, cone(p, vec3(0, 174, -118), EYES + vec3(0, -24, 27), 25.0, 17.5), 6.0);
 	g_trunk = smin(g_trunk, neck, 7.0);
 	g_head = head(p - EYES);
 	g_front = front_leg(q);
-	g_front = smin(g_front, paw(q - vec3(J_TOES.x, 0.0, J_TOES.z), 1.0, -21.0), 1.5);
+	g_front = smin(g_front, paw(q - vec3(J_TOES.x, 0.0, J_TOES.z), 2.0), 2.6);
+	g_front = smin(g_front, ell(q - vec3(J_HAND.x - 9.0, 27.0, J_HAND.z - 4.0), vec3(3.4, 4.6, 4.0)), 0.6);          // dew claw
+	g_front = smin(g_front, ell(q - vec3(J_HAND.x, 33.0, J_HAND.z + 8.4), vec3(3.6, 4.0, 3.0)), 0.6);               // pad of the wrist
 	g_hind = hind_leg(q);
-	g_hind = smin(g_hind, paw(q - vec3(J_FOOT.x, 0.0, J_FOOT.z), 1.0, -26.0), 1.5);
+	g_hind = smin(g_hind, paw(q - vec3(J_FOOT.x, 0.0, J_FOOT.z), -2.0), 2.6);
 	g_tail = tail(p);
-	d = smin(g_trunk, g_front, 5.0);
-	d = smin(d, g_hind, 6.0);
-	d = smin(d, g_tail, 4.0);
+	d = smin(g_trunk, g_front, 7.0);
+	d = smin(d, g_hind, 9.0);
+	d = smin(d, g_tail, 6.0);
 	return smin(d, g_head, 4.0);
 }
 
 float map(vec3 p) {
-#if PART == 1
-	return head(p * 1000.0 - EYES) * 0.001;
-#else
-	return body(p * 1000.0) * 0.001;
-#endif
+	float d = body(p * 1000.0);
+	if (PART == 1) d = g_head;
+	more[0] = g_trunk;
+	more[1] = g_front;
+	more[2] = g_hind;
+	more[3] = g_tail;
+	return d * 0.001;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // What every point of the skin knows: bone weights, lie and length of the fur, masks.
 // o.color: r fur length / 30 mm, g paler coat, b bare skin (pads, mouth), a 0 inside the mouth
-// o.custom0: rest place in metres, w how flat the fur lies.  o.custom1: how much head, leg, tail
+// o.custom0: rest place in metres, w how flat the fur lies.  o.custom1: how much head, leg, tail, w 0 deep in a furrow .. 1 open
 
 float gate(float half_width, float x) { return smoothstep(-half_width, half_width, x); }
 
@@ -235,7 +250,11 @@ void weigh_tail(vec3 p, float amount) {
 void paint(inout Point o) {
 	vec3 p = o.p * 1000.0, n = o.n, q = vec3(abs(p.x), p.yz), h = q - EYES;
 	vec3 nq = vec3(p.x < 0.0 ? -n.x : n.x, n.yz);
-	body(p);
+	g_trunk = more[0];
+	g_front = more[1];
+	g_hind = more[2];
+	g_tail = more[3];
+	float shade = smoothstep(0.30, 0.92, sky);
 	int right = p.x > 0.0 ? 1 : 0;
 	float apart = smoothstep(0.0, 11.0, q.x);
 
@@ -302,18 +321,19 @@ void paint(inout Point o) {
 	len = mix(len, mix(5.0, 2.6, clamp(e.y / EAR_LONG, 0.0, 1.0)), near_ear);
 
 	// how flat it lies: 0 plush, 1 close to the skin
-	float flat_ = mix(0.25, 0.10, under);
-	flat_ = mix(flat_, mix(0.95, 0.40, smoothstep(5.0, 32.0, h.z)), head_);
-	flat_ = mix(flat_, mix(0.85, 0.45, smoothstep(60.0, 170.0, p.y)), max(front, hind));
-	flat_ = mix(mix(flat_, 0.12, tail_), 0.95, near_ear);
+	float flat_ = mix(0.42, 0.25, under);
+	flat_ = mix(flat_, mix(0.95, 0.45, smoothstep(5.0, 32.0, h.z)), head_);
+	flat_ = mix(flat_, mix(0.85, 0.50, smoothstep(60.0, 170.0, p.y)), max(front, hind));
+	flat_ = mix(flat_, mix(0.35, 0.85, smoothstep(180.0, 265.0, p.z - J_TAIL1.z)), tail_);
+	flat_ = mix(flat_, 0.95, near_ear);
 
 	// bare skin. The exact borders are drawn by the shaders (bare_at), here only what they cannot see
 	float mouth = smoothstep(0.7, 0.2, mouth_room(h)) * head_;
-	float sole = smoothstep(2.5, 1.0, p.y) * max(front, hind);
+	vec3 sole_at = p.z < 0.0 ? vec3(J_TOES.x, 0.0, J_TOES.z) : vec3(J_FOOT.x, 0.0, J_FOOT.z);
+	float sole = smoothstep(0.7, 0.2, pads(q - sole_at)) * smoothstep(0.35, -0.1, n.y) * step(p.y, 8.0);
+	len *= mix(0.45, 1.0, mix(shade, 1.0, smoothstep(4.0, 12.0, len)));
 	len *= 1.0 - max(mouth, sole);
-#if PART == 1
-	len *= smoothstep(6.5, 1.0, mouth_back(h)) * smoothstep(0.5, -0.8, h.y - mouth_line(h));
-#endif
+	if (PART == 1) len *= smoothstep(6.5, 1.0, mouth_back(h)) * smoothstep(0.5, -0.8, h.y - mouth_line(h));
 
 	// paler places
 	float pale = under * 0.9 + smoothstep(-0.1, -0.8, n.z) * smoothstep(-95.0, -125.0, p.z) * smoothstep(235.0, 200.0, p.y) * 0.7;
@@ -321,9 +341,9 @@ void paint(inout Point o) {
 	pale = mix(pale, clamp(-nq.x * 0.9, 0.0, 1.0), max(front, hind));
 	o.color = vec4(len / 30.0, clamp(pale, 0.0, 1.0), max(mouth, sole), 1.0 - mouth);
 	o.custom0 = vec4(o.p, flat_);
-	o.custom1 = vec4(head_, max(front, hind), tail_, 0.0);
-#if PART == 1
-	for (int b = 0; b < BONES; b++) weight_of[b] = 0.0;
-	weight_of[B_JAW] = 1.0;
-#endif
+	o.custom1 = vec4(head_, max(front, hind), tail_, shade);
+	if (PART == 1) {
+		for (int b = 0; b < BONES; b++) weight_of[b] = 0.0;
+		weight_of[B_JAW] = 1.0;
+	}
 }

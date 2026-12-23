@@ -1,7 +1,7 @@
 shader_type spatial;
 // Nose leather: tiny bumps and a wet shine.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
-uniform vec3 color : source_color = vec3(0.60, 0.455, 0.45);
+uniform vec3 color : source_color = vec3(0.515, 0.405, 0.41);
 uniform vec3 rim : source_color = vec3(0.27, 0.22, 0.235);
 uniform float moist = 0.6;
 varying vec3 rest;

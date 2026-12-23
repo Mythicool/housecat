@@ -1,13 +1,15 @@
 // The passes of SdfMesher (surface nets). sdf_mesher.gd puts "#version", "#define PASS n", the library and the shape in front of this text.
 // 1 ask: distance at every grid corner, or around every vertex.  2 cells: one vertex in every cell that the surface crosses.
 // 3 quads: joins the cells.  4 settle: moves the vertices exactly onto the surface.  5 paint: normals, colours, fur direction, bone weights.
-// A big shape takes the driver's compiler most of a second for every place that calls it, so only passes 1 and 5 call it, once each.
+// A big shape takes the driver's compiler about a second for every place that calls it, so only pass 1 calls it, and only once.
+// What the painter needs to know from the shape is handed over in more[] (filled by map) and sky (how open the place is).
 #define NONE 0xffffffffu
 #define ASKS 5u      // four corners of a small tetrahedron and the middle
 
 layout(push_constant, std430) uniform Push {
 	ivec4 grid;      // corners per axis, w: number of vertices
-	vec4 misc;       // x: scatter (2), y: size of the small tetrahedron, z: 1 = ask around vertices (1), w: room for vertices or indices
+	vec4 misc;       // x: scatter (2), y: size of the small tetrahedron, w: room for vertices or indices
+	ivec4 mode;      // x: PART of the shape, y: what pass 1 asks: 0 grid, 1 around vertices, 2 above vertices
 };
 
 #if PASS <= 3
@@ -43,31 +45,44 @@ layout(set = 0, binding = 4, std430) restrict writeonly buffer Faces { uint face
 #if PASS == 5
 layout(set = 0, binding = 6, std430) restrict writeonly buffer Paint { float result[]; };
 #endif
+#if PASS == 1 || PASS == 5
+layout(set = 0, binding = 7, std430) restrict buffer Known { float known[]; };      // for every vertex: sky, then more[]
+#endif
 
 vec3 tetra(uint i) { return i == 4u ? vec3(0.0) : vec3((((i + 3u) >> 1) & 1u), ((i >> 1) & 1u), (i & 1u)) * 2.0 - 1.0; }
 
-#if PASS == 1
-void main() {
-	ivec3 c = ivec3(gl_GlobalInvocationID);
-	if (any(greaterThanEqual(c, grid.xyz))) return;
-	uint slot = at(c);
-	vec3 p;
-	if (misc.z > 0.5) {
-		if (slot >= uint(grid.w) * ASKS) return;
-		p = vertex[slot / ASKS].xyz + tetra(slot % ASKS) * misc.y;
-	} else {
-		p = corner(c);
-	}
-	field[slot] = map(p);
-}
-#endif
-
-#if PASS >= 4
+#if PASS != 2 && PASS != 3
 // The answers around vertex i: slope (xyz) and distance (w).
 vec4 slope(uint i) {
 	vec4 g = vec4(0.0);
 	for (uint k = 0u; k < 4u; k++) g.xyz += tetra(k) * field[i * ASKS + k];
 	return vec4(g.xyz / (4.0 * misc.y), field[i * ASKS + 4u]);
+}
+#endif
+
+#if PASS == 1
+void main() {
+	part_ = mode.x;
+	ivec3 c = ivec3(gl_GlobalInvocationID);
+	if (any(greaterThanEqual(c, grid.xyz))) return;
+	uint slot = at(c), n = uint(grid.w);
+	vec3 p;
+	if (mode.y == 0) {
+		p = corner(c);
+	} else if (mode.y == 1) {
+		if (slot >= n * ASKS) return;
+		p = vertex[slot / ASKS].xyz + tetra(slot % ASKS) * misc.y;
+	} else {
+		if (slot >= n) return;
+		p = vertex[slot].xyz + normalize(slope(slot).xyz) * misc.x;
+	}
+	float d = map(p);
+	if (mode.y == 2) {
+		known[slot * (MORE + 1u)] = clamp(d / misc.x, 0.0, 1.0);
+		return;
+	}
+	field[slot] = d;
+	if (mode.y == 1 && slot % ASKS == 4u) for (uint k = 0u; k < MORE; k++) known[slot / ASKS * (MORE + 1u) + 1u + k] = more[k];
 }
 #endif
 
@@ -147,6 +162,9 @@ void main() {
 	o.custom1 = vec4(0.0);
 	o.uv = vec4(0.0);
 	for (int b = 0; b < BONES; b++) weight_of[b] = 0.0;
+	part_ = mode.x;
+	sky = known[i * (MORE + 1u)];
+	for (uint k = 0u; k < MORE; k++) more[k] = known[i * (MORE + 1u) + 1u + k];
 	paint(o);
 	vec3 t = o.along - o.n * dot(o.along, o.n);
 	t = length(t) > 1e-4 ? normalize(t) : normalize(cross(o.n, abs(o.n.x) < 0.7 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0)));

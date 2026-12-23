@@ -4,7 +4,7 @@ uniform vec3 fur_color : source_color = vec3(0.365, 0.380, 0.415);
 uniform vec3 fur_dark : source_color = vec3(0.215, 0.226, 0.255);
 uniform vec3 fur_pale : source_color = vec3(0.535, 0.535, 0.540);
 uniform vec3 fur_under : source_color = vec3(0.455, 0.452, 0.455);
-uniform float stripes : hint_range(0.0, 1.0) = 0.55;
+uniform float stripes : hint_range(0.0, 1.0) = 0.50;
 group_uniforms;
 
 float band(float x, float a, float b) { return smoothstep(a, b, sin(x * 6.28318)); }

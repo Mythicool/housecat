@@ -6,7 +6,7 @@ render_mode cull_back;
 #include "marks.gdshaderinc"
 #include "coat.gdshaderinc"
 uniform vec3 skin_dark : source_color = vec3(0.17, 0.155, 0.165);
-uniform vec3 skin_ear : source_color = vec3(0.50, 0.385, 0.375);
+uniform vec3 skin_ear : source_color = vec3(0.47, 0.385, 0.38);
 uniform vec3 skin_mouth : source_color = vec3(0.58, 0.32, 0.31);
 varying vec3 rest;
 varying vec4 mask;

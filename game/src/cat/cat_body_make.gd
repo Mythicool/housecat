@@ -35,13 +35,19 @@ static func _source() -> String:
 	return CatBodyBones.glsl() + CatBodyFace.EYE_SHAPE.code + CatBodyFace.MARKS.code + SHAPE.code
 
 
-static func _mesher(defines := "#define PART 0") -> SdfMesher:
-	return SdfMesher.new(_source(), CatBodyBones.ORDER.size(), defines)
+static var _tool: SdfMesher      ## made when something has to be built, shared by all parts so that the shape is compiled once
+
+static func _mesher() -> SdfMesher:
+	if _tool == null: _tool = SdfMesher.new(_source(), CatBodyBones.ORDER.size(), 4)
+	return _tool
 
 
-static func _done(title: String, m: SdfMesher) -> void:
-	log_text += "%s: %s\n" % [title, m.log_text]
-	m.free_all()
+## Call it when all parts are made.
+static func finish() -> void:
+	if _tool == null: return
+	log_text = _tool.log_text
+	_tool.free_all()
+	_tool = null
 
 
 static func _skin() -> Array:
@@ -51,7 +57,6 @@ static func _skin() -> Array:
 			{"bounds": EYE_BOX, "cell": 0.00045, "triangles": 16000, "error": 0.00003}]},
 		{"bounds": FRONT_PAWS, "cell": 0.0011, "triangles": 9000, "error": 0.0001},
 		{"bounds": HIND_PAWS, "cell": 0.0011, "triangles": 9000, "error": 0.0001}]})
-	_done("skin", m)
 	return _with_jaw(a, 0.0008, 5000, 0.00008)
 
 
@@ -62,7 +67,6 @@ static func _coat() -> Array:
 			{"bounds": EYE_BOX, "cell": 0.0008, "triangles": 3600, "error": 0.0001}]},
 		{"bounds": FRONT_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004},
 		{"bounds": HIND_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004}]})
-	_done("coat", m)
 	a = _with_jaw(a, 0.0012, 1000, 0.0003)
 	return [a, CatBodyFur.layer_ids(a[Mesh.ARRAY_INDEX], a[Mesh.ARRAY_VERTEX].size(), LAYERS)]
 
@@ -71,32 +75,23 @@ static func _hair() -> Array:
 	var m := _mesher()
 	var a := CatBodyHair.roots(m, SKIN_BOX, HAIR_CELL)
 	a = SdfMesher.joined(a, CatBodyHair.ear_tufts(m, 420))
-	_done("hair", m)
 	return a
 
 
 static func _whiskers() -> Array:
 	var m := _mesher()
 	var a := CatBodyHair.whiskers(m)
-	m.free_all()
 	return a
 
 
 static func _face_hair() -> Array:
 	var m := _mesher()
-	var a := CatBodyHair.roots(m, HEAD_BOX, FACE_CELL)
-	_done("face hair", m)
-	m = _mesher("#define PART 1")
-	a = SdfMesher.joined(a, CatBodyHair.roots(m, _jaw_box(), FACE_CELL))
-	_done("jaw hair", m)
-	return a
+	return SdfMesher.joined(CatBodyHair.roots(m, HEAD_BOX, FACE_CELL), CatBodyHair.roots(m, _jaw_box(), FACE_CELL, 1))
 
 
 ## The lower jaw is a shape of its own, so that it can open. It ends inside the cheeks.
 static func _with_jaw(a: Array, cell: float, triangles: int, error: float) -> Array:
-	var m := _mesher("#define PART 1")
-	var b := m.mesh({"bounds": _jaw_box(), "cell": cell, "triangles": triangles, "error": error})
-	_done("jaw", m)
+	var b := _mesher().mesh({"part": 1, "bounds": _jaw_box(), "cell": cell, "triangles": triangles, "error": error})
 	return SdfMesher.joined(a, b)
 
 

@@ -4,8 +4,8 @@ extends RefCounted
 
 
 ## Roots of the longer hairs, spread evenly over the skin.
-static func roots(m: SdfMesher, bounds: AABB, cell: float) -> Array:
-	return m.dots({"bounds": bounds, "cell": cell, "scatter": 0.95})
+static func roots(m: SdfMesher, bounds: AABB, cell: float, part := 0) -> Array:
+	return m.dots({"part": part, "bounds": bounds, "cell": cell, "scatter": 0.95})
 
 
 ## Ribbons from roots: every corner of a ribbon is a copy of its root, the shader does the rest. order: how many rows of two corners.
@@ -33,8 +33,8 @@ static func ribbons(base: Array, rows: int) -> Array:
 static func ear_tufts(m: SdfMesher, count: int) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	var foot := CatBodyBones.joint("eye_r") * Vector3(0, 1, 1) + Vector3(24.5, 14.0, 18.0) * 0.001     # EAR_FOOT in marks.gdshaderinc
-	var y := Vector3(0.42, 0.90, 0.03).normalized()
+	var foot := CatBodyBones.joint("eye_r") * Vector3(0, 1, 1) + Vector3(26.5, 14.0, 19.0) * 0.001     # EAR_FOOT in marks.gdshaderinc
+	var y := Vector3(0.47, 0.88, 0.02).normalized()
 	var z := Vector3(0.50, 0.0, -0.86)
 	z = (z - y * z.dot(y)).normalized()
 	var x := z.cross(y)
@@ -45,10 +45,10 @@ static func ear_tufts(m: SdfMesher, count: int) -> Array:
 		var side := 1.0 if i % 2 == 0 else -1.0
 		var inner := rng.randf() < 0.72
 		var t := pow(rng.randf(), 1.3)
-		var w := 18.0 * pow(1.0 - pow(t * 0.75, 1.8), 0.8)
+		var w := 18.0 * pow(1.0 - pow(t * 0.75, 2.0), 0.72)
 		var e := Vector3(-w * rng.randf_range(0.70, 0.98), lerpf(-3.0, 30.0, t), 0.0) if inner else Vector3(w * rng.randf_range(0.75, 0.97), lerpf(-1.0, 16.0, t), 0.0)
 		var u := clampf(e.x / w, -1.0, 1.0)
-		e.z = -13.0 * (1.0 - 0.85 * pow(clampf(e.y / 45.0, 0.0, 1.0), 2.0)) * (1.0 - u * u) + 1.2
+		e.z = -13.0 * (1.0 - 0.85 * pow(clampf(e.y / 41.0, 0.0, 1.0), 2.0)) * (1.0 - u * u) + 1.2
 		var d := Vector3(0.75 if inner else -0.55, 0.62 + rng.randfn(0.0, 0.16), rng.randf_range(0.0, 0.35)).normalized()
 		var p := foot + (x * e.x + y * e.y + z * e.z) * 0.001
 		var q := x * d.x + y * d.y + z * d.z
@@ -63,7 +63,7 @@ static func ear_tufts(m: SdfMesher, count: int) -> Array:
 		a[Mesh.ARRAY_NORMAL][i] = n
 		for k in 3: a[Mesh.ARRAY_TANGENT][i * 4 + k] = dir[i][k]
 		a[Mesh.ARRAY_COLOR][i] = Color(long[i] / 30.0, 1.0, 0.0, 1.0)
-		a[Mesh.ARRAY_CUSTOM1][i * 4 + 3] = 1.0
+		a[Mesh.ARRAY_CUSTOM1][i * 4 + 3] = 2.0      # tells the shader that this is a tuft
 	return a
 
 

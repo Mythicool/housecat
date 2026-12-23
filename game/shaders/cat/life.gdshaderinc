@@ -50,6 +50,6 @@ void live(vec3 rest, float on_head, inout vec3 v, inout vec3 n, inout vec3 t) {
 
 // Angle between hair and skin at the root and at the tip, radians. flat_: 0 plush .. 1 lies close to the skin.
 vec2 rise_of(float flat_, float on_head) {
-	vec2 a = mix(vec2(1.12, 0.62), vec2(0.42, 0.16), flat_);
+	vec2 a = mix(vec2(1.10, 0.60), vec2(0.40, 0.15), flat_);
 	return mix(mix(a, a * 0.55, wet), vec2(1.50, 1.35), puff * (1.0 - on_head * 0.6));
 }

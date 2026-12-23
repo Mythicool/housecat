@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode cull_back, shadows_disabled;
 // The coat: many thin layers in one mesh. The layer comes from VERTEX_ID, the outermost layer is drawn first.
-// COLOR: r length / 30 mm, g paler, b bare, a shade.  CUSTOM0: rest place, lie.  CUSTOM1: share of head, leg, tail, inside of the ear.
+// COLOR: r length / 30 mm, g paler, b bare, a shade.  CUSTOM0: rest place, lie.  CUSTOM1: share of head, leg, tail, w open sky.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "life.gdshaderinc"
 #include "marks.gdshaderinc"
@@ -79,11 +79,11 @@ void fragment() {
 	float tip = h / s.x;
 	float seam = smoothstep(0.0, 0.20, s.x - h);              // a hair is round: its sides turn away and are darker
 	float calm = 0.72 * part.x;                               // on the face the single hairs do the drawing
-	ALBEDO = hair_color(at * 1000.0, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.50, 1.06, seam), 0.90, calm) * mix(1.0, 0.45, wet);
+	ALBEDO = hair_color(at * 1000.0, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.50, 1.06, seam), 0.90, calm) * mix(1.0, 0.45, wet) * mix(0.55, 1.0, part.w);
 	// From far away single hairs melt together. Then what counts is how the coat looks on average: mostly tips.
 	float melt = smoothstep(0.22, 0.75, length(dFdx(root.xyz)) * 1000.0);
 	cover_ = mix((1.0 - h) * long_ * 1000.0, 3.2, melt * 0.85);
-	AO = exp(-cover_ * 0.11);
+	AO = exp(-cover_ * 0.11) * mix(0.35, 1.0, part.w);
 	AO_LIGHT_AFFECT = 0.0;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;

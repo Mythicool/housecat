@@ -10,11 +10,13 @@ extends RefCounted
 ## The shape text is plain GLSL with two functions. Lengths are metres, the inside is negative. The helpers of sdf_mesher_lib are there.
 ##   float map(vec3 p)
 ##   void paint(inout Point o)   reads o.p o.n, may set o.along (lie of the fur) o.color o.custom0 o.custom1 o.uv, adds to weight_of[bone]
-## Extra lines can be put in front of the text ("#define PART 2"), so that one file can hold several shapes.
+## paint must not call map (that doubles the compile time). It gets "sky" (0 in a furrow .. 1 open) and the numbers that map left in more[].
+## One text can hold several shapes: PART is the number given as "part" (0, 1, ...), one compiled program serves them all.
 
 const PASSES := preload("res://src/gen/sdf_mesher.gdshaderinc")
 const LIB := preload("res://src/gen/sdf_mesher_lib.gdshaderinc")
 const ROOM := 1 << 21            ## most vertices of one raw mesh
+const SKY := 0.005               ## how far above the skin "sky" looks, metres
 
 static var _rd: RenderingDevice  ## one device of our own for all meshers, so nothing waits for the picture
 
@@ -25,9 +27,12 @@ var log_text := ""               ## how long every step took
 var failed := false
 
 
-func _init(shape: String, bones := 1, defines := "") -> void:
-	_head = "#define BONES %d\n%s\n%s\n" % [maxi(bones, 1), defines, LIB.code] \
-		+ "struct Point { vec3 p; vec3 n; vec3 along; vec4 color; vec4 custom0; vec4 custom1; vec4 uv; };\nfloat weight_of[BONES];\n" + shape + "\n"
+## bones: how many bones paint may give weight to. extras: how many numbers map leaves in more[].
+func _init(shape: String, bones := 1, extras := 1) -> void:
+	_extras = maxi(extras, 1)
+	_head = "#define BONES %d\n#define MORE %du\n%s\n" % [maxi(bones, 1), _extras, LIB.code] \
+		+ "struct Point { vec3 p; vec3 n; vec3 along; vec4 color; vec4 custom0; vec4 custom1; vec4 uv; };\n" \
+		+ "float weight_of[BONES];\nfloat more[MORE];\nfloat sky = 1.0;\nint part_ = 0;\n#define PART part_\n" + shape + "\n"
 	if _rd == null: _rd = RenderingServer.create_local_rendering_device()
 
 
@@ -37,7 +42,7 @@ func free_all() -> void:
 
 
 ## Gives the arrays of a mesh (see Mesh.ARRAY_*). spec: bounds, cell, fine (list of [axis, from, to, cell]), triangles (0 = keep all), error (metres).
-## detail: list of {bounds, cell, triangles, error}, up to 4 boxes that get their own finer grid, and
+## part: which shape of the text. detail: list of {bounds, cell, triangles, error}, up to 4 boxes that get their own finer grid, and
 ## boxes in boxes. The pieces overlap a little at the borders.
 func mesh(spec: Dictionary) -> Array:
 	var parts: Array = spec.get("detail", [])
@@ -47,6 +52,7 @@ func mesh(spec: Dictionary) -> Array:
 	rough.holes = parts.map(func(d: Dictionary) -> AABB: return (d.bounds as AABB).grow(-1.6 * float(spec.cell)))
 	rough.erase("detail")
 	for s: Dictionary in [rough] + parts:
+		s.part = spec.get("part", 0)
 		var one := mesh(s)
 		if failed: return []
 		all = one if all.is_empty() else joined(all, one)
@@ -65,7 +71,7 @@ func _piece(spec: Dictionary) -> Array:
 		pos = small[0]
 		ids = small[1]
 		_note("simplify", t0)
-	var a := paint(pos)
+	var a := paint(pos, spec.get("part", 0))
 	if not a.is_empty(): a[Mesh.ARRAY_INDEX] = ids
 	return a
 
@@ -73,12 +79,13 @@ func _piece(spec: Dictionary) -> Array:
 ## Points spread over the surface, one for each cell of the grid that the surface crosses.
 func dots(spec: Dictionary) -> Array:
 	var raw := _surface(spec, spec.get("scatter", 1.0), false)
-	return [] if failed else paint(raw[0])
+	return [] if failed else paint(raw[0], spec.get("part", 0))
 
 
 ## Moves points onto the surface, each along the slope of the shape.
-func settle(pos: PackedVector3Array, step := 0.0002) -> PackedVector3Array:
+func settle(pos: PackedVector3Array, part := 0, step := 0.0002) -> PackedVector3Array:
 	_step = step
+	_part = part
 	var v4 := PackedVector4Array()
 	for p in pos: v4.append(Vector4(p.x, p.y, p.z, 0.004))
 	var vb := _buffer(v4.size() * 16, v4.to_byte_array())
@@ -116,8 +123,9 @@ static func simplify(pos: PackedVector3Array, ids: PackedInt32Array, triangles: 
 
 
 ## Colours, directions and bone weights at any points of the surface.
-func paint(pos: PackedVector3Array) -> Array:
+func paint(pos: PackedVector3Array, part := 0) -> Array:
 	var t0 := Time.get_ticks_usec()
+	_part = part
 	var n := pos.size()
 	var v4 := PackedVector4Array()
 	v4.resize(n)
@@ -125,8 +133,10 @@ func paint(pos: PackedVector3Array) -> Array:
 	var vb := _buffer(n * 16, v4.to_byte_array())
 	var rb := _buffer(n * 34 * 4)
 	var sb := _buffer(n * 20)
-	_ask(vb, sb, n)
-	_run(5, {1: sb, 3: vb, 6: rb}, Vector4i(0, 0, 0, n), Vector4(0, _step, 0, 0), Vector3i(ceili(n / 64.0), 1, 1))
+	var kb := _buffer(n * (_extras + 1) * 4)
+	_ask(vb, sb, n, kb)
+	_run(1, {0: vb, 1: sb, 3: vb, 7: kb}, Vector4i(256, 256, ceili(n / 65536.0), n), Vector4(SKY, _step, 0, 0), Vector3i(64, 64, ceili(n / 262144.0)), 2)
+	_run(5, {1: sb, 3: vb, 6: rb, 7: kb}, Vector4i(0, 0, 0, n), Vector4(0, _step, 0, 0), Vector3i(ceili(n / 64.0), 1, 1))
 	if failed: return _clear([])
 	var b := _rd.buffer_get_data(rb)
 	var a := []
@@ -184,6 +194,8 @@ static func kept(title: String, key: String, make: Callable) -> Variant:
 
 # --- the work ---
 var _step := 0.0002
+var _part := 0
+var _extras := 1
 
 func _surface(spec: Dictionary, scatter: float, faces: bool) -> Array:
 	var t0 := Time.get_ticks_usec()
@@ -194,6 +206,7 @@ func _surface(spec: Dictionary, scatter: float, faces: bool) -> Array:
 	var g := Vector4i(xs.size(), ys.size(), zs.size(), 0)
 	var total := g.x * g.y * g.z
 	_step = spec.get("step", 0.0002)
+	_part = spec.get("part", 0)
 	var line := PackedFloat32Array()
 	line.append_array(xs)
 	line.append_array(ys)
@@ -209,8 +222,9 @@ func _surface(spec: Dictionary, scatter: float, faces: bool) -> Array:
 	var zero := PackedByteArray()
 	zero.resize(16)
 	var nb := _buffer(16, zero)
+	var kb := _buffer(16)
 	var groups := Vector3i(ceili(g.x / 4.0), ceili(g.y / 4.0), ceili(g.z / 4.0))
-	_run(1, {0: ab, 1: fb, 3: vb}, g, Vector4.ZERO, groups)
+	_run(1, {0: ab, 1: fb, 3: vb, 7: kb}, g, Vector4.ZERO, groups)
 	_run(2, {0: ab, 1: fb, 2: cb, 3: vb, 5: nb}, g, Vector4(scatter, 0, 0, ROOM), groups)
 	var ib := RID()
 	if faces:
@@ -235,15 +249,16 @@ func _surface(spec: Dictionary, scatter: float, faces: bool) -> Array:
 
 func _settle(vertices: RID, n: int, turns: int) -> void:
 	var sb := _buffer(n * 20)
+	var kb := _buffer(n * (_extras + 1) * 4)
 	for turn in turns:
-		_ask(vertices, sb, n)
+		_ask(vertices, sb, n, kb)
 		_run(4, {1: sb, 3: vertices}, Vector4i(0, 0, 0, n), Vector4(0, _step, 0, 0), Vector3i(ceili(n / 64.0), 1, 1))
 
 
 ## Distances around every vertex: five for each, into the buffer "to".
-func _ask(vertices: RID, to: RID, n: int) -> void:
+func _ask(vertices: RID, to: RID, n: int, known: RID) -> void:
 	var g := Vector4i(256, 256, ceili(n * 5 / 65536.0), n)
-	_run(1, {0: vertices, 1: to, 3: vertices}, g, Vector4(0, _step, 1, 0), Vector3i(64, 64, ceili(g.z / 4.0)))
+	_run(1, {0: vertices, 1: to, 3: vertices, 7: known}, g, Vector4(0, _step, 0, 0), Vector3i(64, 64, ceili(g.z / 4.0)), 1)
 
 
 ## The grid lines of one axis. They stand closer together where "fine" says so.
@@ -261,7 +276,7 @@ func _axis(axis: String, from: float, to: float, spec: Dictionary) -> PackedFloa
 	return out
 
 
-func _run(pass_no: int, buffers: Dictionary, grid: Vector4i, misc: Vector4, groups: Vector3i) -> void:
+func _run(pass_no: int, buffers: Dictionary, grid: Vector4i, misc: Vector4, groups: Vector3i, ask := 0) -> void:
 	if failed or not _pipe(pass_no): return
 	var list: Array[RDUniform] = []
 	for binding: int in buffers:
@@ -273,6 +288,7 @@ func _run(pass_no: int, buffers: Dictionary, grid: Vector4i, misc: Vector4, grou
 	var uset := _rd.uniform_set_create(list, _pipes[pass_no][0], 0)
 	var push := PackedInt32Array([grid.x, grid.y, grid.z, grid.w]).to_byte_array()
 	push.append_array(PackedFloat32Array([misc.x, misc.y, misc.z, misc.w]).to_byte_array())
+	push.append_array(PackedInt32Array([_part, ask, 0, 0]).to_byte_array())
 	var c := _rd.compute_list_begin()
 	_rd.compute_list_bind_compute_pipeline(c, _pipes[pass_no][1])
 	_rd.compute_list_bind_uniform_set(c, uset, 0)

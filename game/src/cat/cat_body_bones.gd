@@ -16,7 +16,7 @@ const JOINTS := {
 	"neck2": ["neck1", 0, 244, -144],
 	"head": ["neck2", 0, 272, -182],
 	"jaw": ["head", 0, 276, -208],
-	"ear": ["head", 23, 303, -216],
+	"ear": ["head", 25, 303, -215],
 	"eye": ["head", 18, 288, -234],
 	"scapula": ["chest", 22, 234, -84],
 	"upperarm": ["scapula", 38, 186, -130],

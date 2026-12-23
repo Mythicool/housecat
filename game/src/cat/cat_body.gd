@@ -56,6 +56,7 @@ func build() -> void:
 	_give(whisker_mesh, {"points": whisk[Mesh.ARRAY_VERTEX].size(), "rows": CatBodyHair.WHISKER_ROWS})
 	whisker_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	nose = _instance("Nose", CatBodyMake.nose(), "res://shaders/cat/nose.gdshader")
+	CatBodyMake.finish()
 	_eyes.clear()
 	_eye_mats.clear()
 	var ball := CatBodyFace.eyeball()
