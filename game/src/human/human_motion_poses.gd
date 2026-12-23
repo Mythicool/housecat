@@ -113,9 +113,9 @@ static func lying(bed: Transform3D, roll: float) -> PackedVector3Array:
 		p[LEG + i] = Vector3(lerpf(12.0, 44.0 + 14.0 * top, side), lerpf(9.0, 2.0 - 12.0 * top, side), lerpf(-14.0, 6.0 * top, side)) * D
 		p[KNEE + i].x = lerpf(16.0, 62.0 + 12.0 * top, side) * D
 		p[KNEE + i].y = -26.0 * D
-		p[ARM + i] = Vector3(lerpf(14.0, lerpf(88.0, 58.0, top), side), lerpf(24.0, lerpf(-9.0, -4.0, top), side), lerpf(38.0, lerpf(30.0, 22.0, top), side)) * D
-		p[FORE + i] = Vector3(lerpf(58.0, lerpf(118.0, 72.0, top), side) * D, lerpf(62.0, 40.0, side) * D, 0.0)
-		p[HAND + i] = Vector3(6.0 * D, 0.0, 0.3)
+		p[ARM + i] = Vector3(lerpf(-7.0, lerpf(63.0, 58.0, top), side), lerpf(26.0, lerpf(-9.0, -16.5, top), side), lerpf(44.0, lerpf(30.0, 40.0, top), side)) * D
+		p[FORE + i] = Vector3(lerpf(66.0, lerpf(136.0, 72.0, top), side) * D, lerpf(58.0, 40.0, side) * D, 0.0)
+		p[HAND + i] = Vector3(lerpf(12.0, 6.0, side) * D, 0.0, 0.3)               # on the back the hands lie on the belly, on the side one lies under the cheek and one on the mattress
 	return p
 
 

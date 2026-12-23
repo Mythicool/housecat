@@ -5,7 +5,7 @@ extends Bench
 ## At 240 pictures per second a real jump of a joint stays a jump, while a fast but smooth motion gets small.
 ## films: walk tired hurry tiptoe start turn stand sit rise stool lie over bend reach plays       measures: walk styles square turn sit lie reach plays rest cost
 
-const SHEETS := ["walk", "tired", "hurry", "tiptoe", "start", "turn", "stand", "sit", "rise", "stool", "lie", "over", "bend", "reach", "plays", "close", "house", "feet", "detail"]
+const SHEETS := ["walk", "tired", "hurry", "tiptoe", "start", "turn", "stand", "sit", "rise", "stool", "lie", "over", "bend", "reach", "plays", "close", "house", "feet", "detail", "seats"]
 const PARTS := ["walk", "styles", "square", "turn", "orders", "bed", "sit", "lie", "reach", "plays", "rest", "cost", "cat", "speed"]
 ## ten points for a hand: side, place before Robin (x right, y up, z back)
 const POINTS := [["r", Vector3(0.22, 1.10, -0.45)], ["l", Vector3(-0.25, 1.02, -0.50)], ["r", Vector3(0.30, 1.78, -0.32)], ["l", Vector3(-0.10, 1.45, -0.55)], ["r", Vector3(0.62, 1.20, -0.15)],
@@ -187,6 +187,16 @@ func _film_lie() -> void:
 	robin.lie(b)
 	await film("lie", 8, 32, BED, Vector2i(330, 260), Vector3.ZERO)
 	robin.sleep()
+	await ticks(60)
+	var rows := []
+	await moment(rows, [[Vector3(1.35, 1.05, -0.1), Vector3(0.12, 0.68, 0.38), 36.0]], Vector2i(560, 420), Vector3.ZERO)
+	await moment(rows, [[Vector3(1.5, 1.25, 1.2), Vector3(0.05, 0.62, 0.85), 58.0]], Vector2i(560, 420), Vector3.ZERO)
+	robin.turn_over(0.0)
+	await ticks(130)
+	await moment(rows, [[Vector3(1.3, 1.45, 0.9), Vector3(0.0, 0.62, 0.75), 60.0]], Vector2i(560, 420), Vector3.ZERO)
+	var all: Array[Image] = []
+	all.append_array(rows[0])
+	paste("asleep", all, 3)
 
 
 func _film_over() -> void:
@@ -302,6 +312,39 @@ func _film_detail() -> void:
 	var all: Array[Image] = []
 	all.append_array(rows[0])
 	paste("detail", all, 4)
+
+
+## On every real seat and bed of the house. --mods=core,gen,house,props,human
+func _film_seats() -> void:
+	World.clock.hour = float(World.arg("hour", "12"))
+	await World.light.settle()
+	var rows := []
+	var list := World.arg("seats", "sofa,armchair,table,bar,desk,window,piano,toilet,bed_edge").split(",")
+	for n in list:
+		var s: Dictionary = Plan.stations[StringName(n)]
+		var at: Transform3D = s.at
+		var ahead := -at.basis.orthonormalized().z
+		var high := at.origin.y
+		var before := at.origin + ahead * Human.seat_way(high)
+		robin.teleport(Vector3(before.x, 0.0, before.z), atan2(-ahead.x, -ahead.z))
+		m._weight_wait = 99.0
+		await ticks(6)
+		robin.sit(at)
+		await ticks(165)
+		var side := 1.0 if n in ["sofa", "table", "desk"] else -1.0
+		await moment(rows, [[Vector3((0.85 if n in ["desk", "toilet", "piano"] else 1.05) * side, 0.85 if n == "toilet" else 0.55, -0.25 if n in ["desk", "piano"] else -1.15), Vector3(0.0, 0.62, 0.22), 66.0]], Vector2i(400, 400))
+		if n == "bed_edge":
+			robin.lie(Plan.stations[&"bed"].at)
+			await ticks(230)
+			await moment(rows, [[Vector3(6.2, 1.5, 0.9), Vector3(4.75, 0.6, -0.1), 58.0]], Vector2i(400, 400), Vector3.ZERO)
+		elif n == "sofa":
+			var nap: Transform3D = Plan.stations[&"sofa_nap"].at
+			robin.lie(nap)
+			await ticks(230)
+			await moment(rows, [[Vector3(0.9, 1.1, -1.6), Vector3(0.0, 0.5, 0.4), 62.0]], Vector2i(400, 400))
+	var all: Array[Image] = []
+	all.append_array(rows[0])
+	paste("seats", all, 4)
 
 
 ## In the real house: Robin in the kitchen, then on the way to the living room, seen by a cat. --mods=core,gen,house,props,human
@@ -455,13 +498,19 @@ func _part_lie(j: Judge) -> void:
 	var hips := m._x * m.rig.hips_at
 	var head := m.head_at()
 	var lies := absf(hips.y - 0.56) < 0.2 and head.y < 0.85 and head.z < hips.z - 0.4
+	var hands := ""
+	for i in 2:
+		for q: Vector3 in [m.rig.wrist[i], m.rig.grip(i, Vector3(0, -0.10, 0))]:
+			var over := (m._x * q).y - 0.56
+			hands += " %.0f" % (over * 1000.0)
+			if over < 0.012 or over > 0.24: lies = false
 	robin.turn_over(-1.0)
 	await j.until(func() -> bool: return not robin.busy(), 6.0)
 	robin.sleep(false)
 	robin.stand()
 	await j.until(func() -> bool: return not robin.busy(), 9.0)
 	await j.look(40)
-	j.tell(lies and (m._x * m.rig.hips_at).y > 0.88, "lies with the head at the pillow, turns over, gets up")
+	j.tell(lies and (m._x * m.rig.hips_at).y > 0.88, "lies with the head at the pillow, turns over, gets up. Wrists and hands above the mattress in mm:%s" % hands)
 
 
 func _part_reach(j: Judge) -> void:

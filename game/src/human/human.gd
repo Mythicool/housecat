@@ -133,9 +133,10 @@ static func seat_way(high: float) -> float: return lerpf(0.43, 0.33, smoothstep(
 func stand() -> void: _begin(&"stand", [])
 
 
-func lie(at: Transform3D, roll := 1.0) -> void:
+## roll: 1 on the left side, 0 on the back, -1 on the right side. Without it Robin lies on the side and looks to where they came from.
+func lie(at: Transform3D, roll := INF) -> void:
 	if motion.posture == &"lie":
-		turn_over(roll)
+		if roll != INF: turn_over(roll)
 		return
 	var jobs := []
 	if motion.posture == &"stand":               # no edge was chosen: the nearer side of the bed

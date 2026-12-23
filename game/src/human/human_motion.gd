@@ -129,7 +129,7 @@ func rise() -> void:
 var _free_arms := -1.0
 
 
-## bed: the place of the hips on the mattress, -z of it leads to the head. Robin sits on the edge. to_roll: how Robin lies in the end, see roll.
+## bed: the place of the hips on the mattress, -z of it leads to the head. Robin sits on the edge. to_roll: how Robin lies in the end, see roll. INF: looking to the edge.
 func lie(bed: Transform3D, to_roll: float) -> void:
 	posture = &"lie"
 	arms.sits = false
@@ -159,7 +159,7 @@ func lie(bed: Transform3D, to_roll: float) -> void:
 		down[P.KNEE + i].x += 0.30
 	roll = side
 	poses.move([[1.05, half, Quaternion.IDENTITY.slerp(full, 0.45)], [2.15, down, full], [3.5, P.lying(b, side), full]])
-	if absf(to_roll - side) > 0.01: _then_roll = to_roll
+	if to_roll != INF and absf(to_roll - side) > 0.01: _then_roll = to_roll
 
 
 var _then_roll := INF
