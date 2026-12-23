@@ -28,7 +28,7 @@ vec3 close_lids(vec3 rest, out vec3 axis, out float turn) {
 	turn = (to - a) * smoothstep(21.0, 14.5, r);
 	float s = sin(turn), c = cos(turn), over = 1.0 + (a > line ? 0.085 : 0.045) * clamp(shut, 0.0, 1.0) * smoothstep(14.5, 12.0, r) * smoothstep(9.5, 5.0, abs(u)) * smoothstep(0.75, 0.2, abs(to));
 	k = vec3(k.x, c * k.y + s * k.z, c * k.z - s * k.y) * over;
-	axis = normalize(eye_space_back(vec3(-1.0, 0.0, 0.0)) * vec3(side, 1.0, 1.0)) * side;
+	axis = normalize(eye_space_back(vec3(1.0, 0.0, 0.0)) * vec3(side, 1.0, 1.0)) * side;      // + lifts what points ahead
 	return (eye_space_back(k) + EYE_AT) * vec3(side, 1.0, 1.0) * 0.001;
 }
 
