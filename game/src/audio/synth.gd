@@ -164,9 +164,8 @@ func _pipe(name: String) -> bool:
 	var t0 := Time.get_ticks_usec()
 	var src: String = (load(DIR + "head.gdshaderinc") as ShaderInclude).code + (load(DIR + name + ".gdshaderinc") as ShaderInclude).code
 	var file := CACHE + "%s_%s.spv" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
-	var spv := RDShaderSPIRV.new()
-	if FileAccess.file_exists(file): spv.bytecode_compute = FileAccess.get_file_as_bytes(file)
-	else:
+	var spv := TexBaker.kept(file)
+	if spv == null:
 		var s := RDShaderSource.new()
 		s.source_compute = src
 		spv = rd.shader_compile_spirv_from_source(s)
@@ -176,8 +175,7 @@ func _pipe(name: String) -> bool:
 			return false
 		for old in DirAccess.get_files_at(CACHE):
 			if old.begins_with(name + "_"): DirAccess.remove_absolute(CACHE + old)
-		var f := FileAccess.open(file, FileAccess.WRITE)
-		if f: f.store_buffer(spv.bytecode_compute)
+		TexBaker.keep(file, spv.bytecode_compute)
 	note("translate " + name, t0)
 	t0 = Time.get_ticks_usec()
 	var shader := rd.shader_create_from_spirv(spv)

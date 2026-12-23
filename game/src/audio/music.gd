@@ -9,7 +9,7 @@ static var wild := -1.0
 static var on := true
 static var playing := Band.REST                ## what the band does now, see Band
 
-const AHEAD := 0.16                            ## seconds of music that are ready in advance
+const AHEAD := 0.27                            ## seconds of music that are ready in advance. A spoken line may keep the sound thread for a while
 const PLAY := [45.0, 80.0]
 const PAUSE := [50.0, 120.0]
 
@@ -60,7 +60,7 @@ func _process(dt: float) -> void:
 		_out.push_buffer(band.next(y, want))
 		playing = band.mode
 		cost_ms = (Time.get_ticks_usec() - t0) / 1000.0
-		_busy = false)
+		_busy = false, true)
 
 
 ## What the band should do now.

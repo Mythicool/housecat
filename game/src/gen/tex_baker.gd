@@ -13,11 +13,13 @@ const PARTS: Array[String] = ["lib", "surface", "finish"]
 const HEAD := "#version 450\nlayout(push_constant, std430) uniform P { ivec2 size; vec2 mm; int step_no; float gain; float shade; int zero; } pc;\n#define ZERO pc.zero\n"
 
 static var _sets := {}           ## name -> finished set
-static var _pipes := {}          ## name -> [shader, pipeline], filled by the worker threads
+static var _pipes := {}          ## name -> [shader, pipeline], empty until the main thread has taken it over in _ready
 static var _tasks := {}          ## name -> number of the running job
 static var _queue: Array[StringName] = []    ## textures that wait for their shader
 static var _dummies: Array[RID] = []
 static var _pumping := false
+static var _done := {}           ## name -> [shader, pipeline] fresh from a worker thread. Only this list and times are shared, _lock guards them
+static var _lock := Mutex.new()
 static var times := {}           ## name -> [milliseconds to translate, milliseconds in the driver]
 
 
@@ -61,7 +63,9 @@ static func forget(name: StringName) -> void:
 ## Gives the memory of the card back when the game ends.
 static func close() -> void:
 	var rd := RenderingServer.get_rendering_device()
-	for n: StringName in _tasks: WorkerThreadPool.wait_for_task_completion(_tasks[n])
+	for n: StringName in _tasks.keys():
+		WorkerThreadPool.wait_for_task_completion(_tasks[n])
+		_take(n)
 	_queue.clear()
 	for n: StringName in _sets:
 		for t: Texture2DRD in [_sets[n].albedo, _sets[n].relief]:
@@ -97,7 +101,15 @@ static func _ready(n: StringName) -> bool:
 	if not WorkerThreadPool.is_task_completed(_tasks[n]): return false
 	WorkerThreadPool.wait_for_task_completion(_tasks[n])
 	_tasks.erase(n)
+	_take(n)
 	return true
+
+
+static func _take(n: StringName) -> void:
+	_lock.lock()
+	if _done.has(n): _pipes[n] = _done[n]
+	_done.erase(n)
+	_lock.unlock()
 
 
 # --- translating ---
@@ -119,7 +131,10 @@ static func _vec(src: String, key: String, fallback: Vector2) -> Vector2:
 
 ## Runs in a worker thread.
 static func _translate(name: StringName, src: String) -> void:
-	_pipes[name] = translate_text(name, src)
+	var made := translate_text(name, src)
+	_lock.lock()
+	_done[name] = made
+	_lock.unlock()
 
 ## Turns GLSL text into [shader, pipeline]. The result of the first half is kept in user://cache, so it is quick at the next start. Works in any thread. Empty after a mistake.
 static func translate_text(name: String, src: String) -> Array:
@@ -127,9 +142,8 @@ static func translate_text(name: String, src: String) -> Array:
 	var rd := RenderingServer.get_rendering_device()
 	var t0 := Time.get_ticks_msec()
 	var file := CACHE + "%s_%s.spv" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
-	var spv := RDShaderSPIRV.new()
-	if FileAccess.file_exists(file): spv.bytecode_compute = FileAccess.get_file_as_bytes(file)
-	else:
+	var spv := kept(file)
+	if spv == null:
 		var s := RDShaderSource.new()
 		s.source_compute = src
 		spv = rd.shader_compile_spirv_from_source(s)
@@ -138,13 +152,39 @@ static func translate_text(name: String, src: String) -> Array:
 			return []
 		for old in DirAccess.get_files_at(CACHE):
 			if old.begins_with(name + "_") and old.length() == file.get_file().length(): DirAccess.remove_absolute(CACHE + old)
-		var f := FileAccess.open(file, FileAccess.WRITE)
-		if f: f.store_buffer(spv.bytecode_compute)
+		keep(file, spv.bytecode_compute)
 	var t1 := Time.get_ticks_msec()
 	var sh := rd.shader_create_from_spirv(spv)
 	var pipe := rd.compute_pipeline_create(sh)
+	_lock.lock()
 	times[name] = [t1 - t0, Time.get_ticks_msec() - t1]
+	_lock.unlock()
 	return [sh, pipe]
+
+
+## A translated program from the cache, or null. The file ends with a mark of its content, so half a file (a crash, a full disk) or an old one is not used. Any thread.
+static func kept(file: String) -> RDShaderSPIRV:
+	var all := FileAccess.get_file_as_bytes(file) if FileAccess.file_exists(file) else PackedByteArray()
+	if all.size() <= 32: return null
+	var code := all.slice(0, all.size() - 32)
+	if all.slice(all.size() - 32).get_string_from_ascii() != _mark(code): return null
+	var spv := RDShaderSPIRV.new()
+	spv.bytecode_compute = code
+	return spv
+
+
+static func keep(file: String, code: PackedByteArray) -> void:
+	var f := FileAccess.open(file, FileAccess.WRITE)
+	if f == null: return
+	f.store_buffer(code)
+	f.store_buffer(_mark(code).to_ascii_buffer())
+
+
+static func _mark(code: PackedByteArray) -> String:
+	var h := HashingContext.new()
+	h.start(HashingContext.HASH_MD5)
+	h.update(code)
+	return h.finish().hex_encode()
 
 ## Adds the text of the wrong lines to a message of the translator.
 static func _explain(msg: String, src: String) -> String:

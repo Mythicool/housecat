@@ -9,6 +9,8 @@ static var cost_ms := 0.0                      ## processor time of the last lin
 static var made := 0
 static var _open := PackedFloat32Array()       ## [time, how far the mouth is open] of the line that is spoken now
 static var _start := 0.0
+static var _said := 0                          ## number of the last line that was asked for
+static var _hushed := {}                       ## speaker -> no line up to this number is heard any more
 static var _lines := {}                        ## speaker -> handle of the line. Nobody says two things at once
 
 
@@ -18,6 +20,8 @@ static func say(words: String, mood: StringName = &"calm", on: Variant = null, d
 	if at == null and is_instance_valid(World.human): at = World.human
 	if not Sfx.ready_: return _guess(words, mood)
 	var chance := randi()
+	_said += 1
+	var number := _said
 	Sfx.work(func(y: Synth) -> void:
 		var t0 := Time.get_ticks_usec()
 		var s := Score.new()
@@ -32,7 +36,7 @@ static func say(words: String, mood: StringName = &"calm", on: Variant = null, d
 		if made_.is_empty(): return
 		var w := Bank.wav(made_[0].pcm)
 		cost_ms = (t2 - t0 + mini(Time.get_ticks_usec() - t3, 5000)) / 1000.0        # waiting for the card costs no processor time
-		_heard.call_deferred(w, made_[0].loud, at, db + float(MakeVoice.MOODS.get(String(mood), MakeVoice.MOODS.calm)[7]), mouth))
+		_heard.call_deferred(w, made_[0].loud, at, db + float(MakeVoice.MOODS.get(String(mood), MakeVoice.MOODS.calm)[7]), mouth, number))
 	return _guess(words, mood)
 
 
@@ -52,20 +56,27 @@ static func warm(y: Synth) -> void:
 	y.render(s)
 
 
+## Quiet, also with the lines that are still being made. on: as in say, nothing = the human.
 static func hush(on: Variant = null) -> void:
+	_hushed[_who(on)] = _said
+	_stop(on)
+
+
+static func _stop(on: Variant) -> void:
 	Sfx.stop(_lines.get(_who(on), 0), 0.12)
 
 
 static func _who(on: Variant) -> int:
+	if on == null: on = World.human
 	return (on as Object).get_instance_id() if on is Object and is_instance_valid(on) else 0
 
 
-static func _heard(w: AudioStreamWAV, own: float, at: Variant, db: float, open: PackedFloat32Array) -> void:
+static func _heard(w: AudioStreamWAV, own: float, at: Variant, db: float, open: PackedFloat32Array, number := 0) -> void:
 	made += 1
+	if typeof(at) == TYPE_OBJECT and not is_instance_valid(at) or number <= _hushed.get(_who(at), -1): return
 	_open = open
 	_start = Time.get_ticks_msec() / 1000.0
-	if typeof(at) == TYPE_OBJECT and not is_instance_valid(at): return
-	hush(at)
+	_stop(at)
 	_lines[_who(at)] = Sfx.speak(w, own, -20.0 + db, at)
 
 

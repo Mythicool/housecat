@@ -105,10 +105,12 @@ func _work() -> void:
 
 
 ## Gives work to the sound thread. job(y: Synth) runs there, it must not touch nodes.
-func work(job: Callable) -> void:
+## first: before everything that waits, for the music, which must not run dry.
+func work(job: Callable, first := false) -> void:
 	if _thread == null: return
 	_lock.lock()
-	_jobs.append(job)
+	if first: _jobs.push_front(job)
+	else: _jobs.append(job)
 	_lock.unlock()
 	_wake.post()
 

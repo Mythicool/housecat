@@ -2,6 +2,7 @@ extends Bench
 ## Sounds. Needs a window, because the graphics card makes the samples:
 ##   TAG=sound bash tools/gd.sh 300 --audio-driver Dummy --resolution 320x200 -- --auto=t_sound --mods=core,audio
 ##   --tape[=purr,glass]                       also records scenes as the player hears them (with echo and distance) as wav files into shots/sound, for tools/ask_gemini.sh
+##   --faults  (--mods=core,gen,audio)         only: broken cache files, a voice that is told to be quiet, music while somebody speaks
 ##   --life  (without --mods)                  the whole game: the cat walks and runs through the house, recorded as life.wav, with the cost per picture
 ##   --bank=purr,alarm                         writes the first takes of these names from the bank into --dir
 ##   --make=cat.step:wood:3,meow.call_:ask     only renders these takes into --dir (maker : word : how many), to work on recipes
@@ -23,6 +24,9 @@ func go() -> void:
 		return
 	Ambience.on = false
 	Music.on = false
+	if World.args.has("faults"):
+		await _faults()
+		return
 	look(Vector3(-3.0, 0.4, 2.4), Vector3(-3.0, 0.2, 0.0))
 	_bank()
 	_names()
@@ -306,3 +310,84 @@ func _make(what: String) -> void:
 		Bank.wav(r[i].pcm).save_to_wav(dir.path_join(names[i] + ".wav"))
 		print("  %s  n %d  loud %.1f  average %.1f" % [names[i], r[i].n, r[i].loud, r[i].average])
 	y.close()
+
+
+# =====================================================================  what goes wrong (T17)
+
+func _half(file: String) -> int:
+	var all := FileAccess.get_file_as_bytes(file)
+	var f := FileAccess.open(file, FileAccess.WRITE)
+	f.store_buffer(all.slice(0, all.size() / 8 * 4))
+	f.close()
+	return all.size()
+
+
+func _faults() -> void:
+	# somebody is told to be quiet
+	var robin := Node3D.new()
+	World.stage.add_child(robin)
+	World.human = robin
+	var made := Voice.made
+	Voice.say("Hey SMOKEY, blah blah blah blah blah blah, blah blah blah blah")
+	while Voice.made == made: await wait(1)
+	var line: int = Voice._lines.get(robin.get_instance_id(), 0)
+	Voice.hush()
+	await secs(0.5)
+	expect(line != 0 and not Sfx._loops.has(line), "hush() stops the human who speaks")
+	made = Voice.made
+	Voice.say("Hey SMOKEY, blah blah blah blah blah blah, blah blah blah blah")
+	Voice.hush()
+	await secs(0.8)
+	line = Voice._lines.get(robin.get_instance_id(), 0)
+	expect(not Sfx._loops.has(line), "also a line that is still being made")
+	# music goes on while many lines are made
+	var m: Music = World.main.get_node("Music")
+	Music.on = true
+	Music.tension = 0.5
+	m.visit(60.0)
+	await secs(2.5)
+	var gaps := m._out.get_skips()
+	made = Voice.made
+	var t0 := Time.get_ticks_msec()
+	for i in 14: Voice.say("Hey SMOKEY, blah blah blah blah blah blah? Blah blah blah, blah FOOD! blah blah blah blah blah blah blah blah", &"calm", Vector3(i, 1, 0))
+	while Voice.made < made + 14 and Time.get_ticks_msec() - t0 < 8000: await wait(1)
+	print("  one line keeps the sound thread for %d ms" % ((Time.get_ticks_msec() - t0) / 14))
+	expect(m._out.get_skips() == gaps, "14 lines at once, the music has %d gaps" % (m._out.get_skips() - gaps))
+	Music.on = false
+	Music.tension = -1.0
+	# half a file, as after a crash or on a full disk
+	var y := Synth.new()
+	y.open()
+	for f in DirAccess.get_files_at(Synth.CACHE):
+		if not f.begins_with("band_") or not f.ends_with(".spv"): continue
+		var size := _half(Synth.CACHE + f)
+		y._pipe("band")
+		expect(y._pipes.has("band") and (y._pipes.band[1] as RID).is_valid() and FileAccess.get_file_as_bytes(Synth.CACHE + f).size() == size, "half a sound program is made again")
+	y.close()
+	var src := TexBaker._source(&"finish")
+	TexBaker.translate_text("t17", src)
+	for f in DirAccess.get_files_at(TexBaker.CACHE):
+		if not f.begins_with("t17_"): continue
+		var size := _half(TexBaker.CACHE + f)
+		var got: Array = TexBaker.translate_text("t17", src)
+		expect(got.size() == 2 and (got[1] as RID).is_valid() and FileAccess.get_file_as_bytes(TexBaker.CACHE + f).size() == size, "half a texture program is made again")
+		DirAccess.remove_absolute(TexBaker.CACHE + f)
+	for f in DirAccess.get_files_at(Bank.CACHE):
+		if not f.begins_with("bank_") or not f.ends_with(".bin"): continue
+		var all := FileAccess.get_file_as_bytes(Bank.CACHE + f)
+		var cut := FileAccess.open(Bank.CACHE + "cut_test.bin", FileAccess.WRITE)
+		cut.store_buffer(all.slice(0, all.size() - 200000))
+		cut.close()
+		var b := Bank.new()
+		expect(not b._load(Bank.CACHE + "cut_test.bin") and b.takes.is_empty() and b.bytes == 0, "a bank that is too short is not used")
+		DirAccess.remove_absolute(Bank.CACHE + "cut_test.bin")
+	# the names of the caches change with everything that made them
+	expect("synth.gd" in str(Bank.new().call("sources") if Bank.new().has_method("sources") else ""), "the key of the bank knows synth.gd and bank.gd")
+	expect(not SdfMesher._place("x", "k").contains("k".md5_text().left(12)), "the key of every mesh knows the programs of the mesher")
+	# workers hand their result over, they do not write into shared lists
+	while not TexBaker._ready(&"brick"): await wait(1)          # the start has asked for it, too
+	TexBaker._pipes.erase(&"brick")
+	TexBaker.warm([&"brick"])
+	while not WorkerThreadPool.is_task_completed(TexBaker._tasks[&"brick"]): await wait(1)
+	expect((TexBaker._pipes[&"brick"] as Array).is_empty(), "a worker does not write into the list of the main thread")
+	expect(TexBaker._ready(&"brick") and TexBaker._pipes[&"brick"].size() == 2, "the program is there when the main thread asks")

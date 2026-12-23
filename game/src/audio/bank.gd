@@ -98,12 +98,20 @@ static func wav(pcm: PackedByteArray, looped := false) -> AudioStreamWAV:
 
 # =====================================================================  on disk
 
-## Changes whenever a recipe or a sound program changes.
-func _key() -> String:
-	var all := Engine.get_version_info().string as String
+## Everything that decides how a sound in the bank is: recipes, sound programs, and what packs and keeps them.
+static func sources() -> PackedStringArray:
+	var list := PackedStringArray()
 	for d: String in ["res://src/audio", "res://shaders/audio"]:
 		for f in DirAccess.get_files_at(d):
-			if f.begins_with("make_") or f.begins_with("score") or f.begins_with("names") or d.ends_with("shaders/audio") and not f.ends_with(".uid"): all += FileAccess.get_md5(d.path_join(f))
+			if f.ends_with(".uid"): continue
+			if d.ends_with("shaders/audio") or f.begins_with("make_") or f.get_basename() in ["score", "names", "synth", "bank"]: list.append(d.path_join(f))
+	return list
+
+
+## Changes whenever one of them changes.
+func _key() -> String:
+	var all := Engine.get_version_info().string as String
+	for f in sources(): all += FileAccess.get_md5(f)
 	return all.md5_text().left(12)
 
 
@@ -112,13 +120,18 @@ func _load(file: String) -> bool:
 	var f := FileAccess.open(file, FileAccess.READ)
 	var list: Variant = f.get_var()
 	if not list is Dictionary: return false
+	var need := f.get_position()
+	for n: StringName in rows:                 # nothing is taken from a file that is not whole
+		if not list.has(n) or (list[n] as Array).size() != int(rows[n][3]): return false
+		for one: Array in list[n]: need += one[0]
+	if f.get_length() != need: return false
 	for n: StringName in list:
 		var out := []
 		for one: Array in list[n]:
 			out.append([wav(f.get_buffer(one[0]), one[1]), one[2]])
 			bytes += one[0]
 		takes[n] = out
-	return takes.size() == rows.size()
+	return true
 
 
 ## Keeps a new bank for the next start (80 MB, half a second). Sfx calls it when the game can already play.
@@ -134,6 +147,8 @@ func save() -> void:
 	f.store_var(list)
 	for n: StringName in takes:
 		for t: Array in takes[n]: f.store_buffer(t[0].data)
+	var whole := f.get_error() == OK           # else the disk is full
 	f.close()
-	DirAccess.rename_absolute(_unsaved + ".new", _unsaved)
+	if whole: DirAccess.rename_absolute(_unsaved + ".new", _unsaved)
+	else: DirAccess.remove_absolute(_unsaved + ".new")
 	_unsaved = ""

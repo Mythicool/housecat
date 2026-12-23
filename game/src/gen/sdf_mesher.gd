@@ -207,7 +207,8 @@ static func hold(title: String, key: String, v: Variant) -> void:
 	if f: f.store_var(v)
 
 
-static func _place(title: String, key: String) -> String: return "user://cache/%s_%s.bin" % [title, key.md5_text().left(12)]
+## The programs of the mesher are part of every name: whoever changes them gets new shapes.
+static func _place(title: String, key: String) -> String: return "user://cache/%s_%s.bin" % [title, (key + PASSES.code + LIB.code).md5_text().left(12)]
 
 
 # --- the work ---
