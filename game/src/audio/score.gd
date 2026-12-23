@@ -81,7 +81,7 @@ func close() -> void:
 	var place := used
 	used += (total + 63) / 64
 	blend_tiles += (total + 63) / 64
-	takes.append_array([blend_tiles, total, place, _first_ref, refs.size() - _first_ref, _o.get("drive", 0.0)])
+	takes.append_array([blend_tiles, total, place, _first_ref, (refs.size() - _first_ref) / 6, _o.get("drive", 0.0)])
 	take_sums.append_array([take_blocks, (total + 1023) / 1024, total])
 	take_blocks += (total + 1023) / 1024
 	whole_takes.append_array([take_blocks, place, total])

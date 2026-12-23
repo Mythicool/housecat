@@ -1,0 +1,91 @@
+class_name Voice
+extends RefCounted
+## The human speaks: Voice.say("blah blah SMOKEY blah blah OFF!", "scold"). Words in capitals (the ones the cat knows) are clear, the rest is babble, see make_voice.gd.
+## Moods: calm happy sigh angry (a hissed whisper) scold sleepy baby_talk surprised sad whisper worried laugh busy phone. Signs count: "?" goes up, "!" is stronger, "," and "..." wait.
+## Noises without words are normal sounds: Sfx.play("sigh" | "gasp" | "laugh" | "giggle" | "yawn" | "snore" | "hum" | "cough" | "sneeze_human" | "pspsps" | "kiss" | "tut", pos).
+## The line is worked out in the sound thread and starts about 0.05 s later.
+
+static var cost_ms := 0.0                      ## processor time of the last line, for the tests
+static var made := 0
+static var _open := PackedFloat32Array()       ## [time, how far the mouth is open] of the line that is spoken now
+static var _start := 0.0
+static var _lines := {}                        ## speaker -> handle of the line. Nobody says two things at once
+
+
+## on: a Node3D that speaks (the voice follows it), a Vector3, or nothing = the human. options: size and base (Hz) for other people, see MakeVoice.speak. Returns about how many seconds it lasts.
+static func say(words: String, mood: StringName = &"calm", on: Variant = null, db := 0.0, options := {}) -> float:
+	var at: Variant = on
+	if at == null and is_instance_valid(World.human): at = World.human
+	if not Sfx.ready_: return _guess(words, mood)
+	var chance := randi()
+	Sfx.work(func(y: Synth) -> void:
+		var t0 := Time.get_ticks_usec()
+		var s := Score.new()
+		s.rng.seed = chance
+		MakeVoice.speak(s, words, String(mood), options)
+		var mouth := _mouth(s)
+		var t1 := Time.get_ticks_usec()
+		y.begin(s)
+		var t2 := Time.get_ticks_usec()
+		var made_: Array[Dictionary] = y.finish()
+		var t3 := Time.get_ticks_usec()
+		if made_.is_empty(): return
+		var w := Bank.wav(made_[0].pcm)
+		cost_ms = (t2 - t0 + mini(Time.get_ticks_usec() - t3, 5000)) / 1000.0        # waiting for the card costs no processor time
+		_heard.call_deferred(w, made_[0].loud, at, db + float(MakeVoice.MOODS.get(String(mood), MakeVoice.MOODS.calm)[7]), mouth))
+	return _guess(words, mood)
+
+
+## How far the mouth of the speaker is open right now, 0..1. For the face of the human.
+static func mouth() -> float:
+	var t := Time.get_ticks_msec() / 1000.0 - _start
+	for i in range(2, _open.size(), 2):
+		if t < _open[i]: return lerpf(_open[i - 1], _open[i + 1], clampf((t - _open[i - 2]) / maxf(_open[i] - _open[i - 2], 0.001), 0.0, 1.0)) if t >= 0.0 else 0.0
+	return 0.0
+
+
+## Runs once in the sound thread when the game starts, so that the first line is not late.
+static func warm(y: Synth) -> void:
+	var s := Score.new()
+	MakeVoice.speak(s, "Hey, blah KITTY?")
+	_mouth(s)
+	y.render(s)
+
+
+static func hush(on: Variant = null) -> void:
+	Sfx.stop(_lines.get(_who(on), 0), 0.12)
+
+
+static func _who(on: Variant) -> int:
+	return (on as Object).get_instance_id() if on is Object and is_instance_valid(on) else 0
+
+
+static func _heard(w: AudioStreamWAV, own: float, at: Variant, db: float, open: PackedFloat32Array) -> void:
+	made += 1
+	_open = open
+	_start = Time.get_ticks_msec() / 1000.0
+	if typeof(at) == TYPE_OBJECT and not is_instance_valid(at): return
+	hush(at)
+	_lines[_who(at)] = Sfx.speak(w, own, -20.0 + db, at)
+
+
+static func _mouth(s: Score) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	if s.throats.is_empty(): return out
+	var h := int(s.throats[0])
+	var at := int(s.d[h + 4])
+	for i in int(s.d[h + 3]):
+		var k := at + i * 17
+		out.append(s.d[k])
+		out.append(clampf(s.d[k + 2] + 0.3 * minf(s.d[k + 3], 1.0), 0.0, 1.0) * clampf((s.d[k + 5] - 240.0) / 480.0, 0.05, 1.0) * (1.0 - 0.85 * s.d[k + 13]))
+	return out
+
+
+static func _guess(words: String, mood: StringName) -> float:
+	var n := 0
+	var was := false
+	for c in words.to_lower():
+		var v := c in "aeiouy"
+		if v and not was: n += 1
+		was = v
+	return 0.4 + n * 1.35 / float(MakeVoice.MOODS.get(String(mood), MakeVoice.MOODS.calm)[2])

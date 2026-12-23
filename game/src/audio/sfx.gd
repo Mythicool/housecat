@@ -46,7 +46,9 @@ var _turn := 0
 class _Loop:
 	var player: AudioStreamPlayer3D
 	var on: Node3D
+	var follows := false
 	var at := Vector3.ZERO
+	var high := 0.0
 	var base := 0.0                            ## natural loudness, turned into a gain for this stream
 	var db := 0.0
 	var pitch := 1.0
@@ -55,6 +57,7 @@ class _Loop:
 	var fade := 0.0                            ## 0..1
 	var up := 4.0                              ## fade per second, negative = goes away
 	var fresh := true
+	var once := false                          ## a spoken line: ends by itself
 
 
 func _ready() -> void:
@@ -86,6 +89,7 @@ func _work() -> void:
 	var y := Synth.new()
 	if y.open():
 		bank.fill(y, func(part: float) -> void: share = part)
+		Voice.warm(y)
 		_done.call_deferred()
 		bank.save()
 		while not _end:
@@ -284,6 +288,7 @@ func _loop(sound: StringName, on: Node3D, pos: Vector3, db: float, pitch: float)
 	_next += 1
 	var l := _Loop.new()
 	l.on = on
+	l.follows = on != null
 	l.at = pos
 	l.db = db
 	l.pitch = pitch
@@ -306,6 +311,25 @@ func _begin(h: int, sound: StringName) -> void:
 	l.player.stream = take[0]
 	l.base = row[4] - take[1]
 	l.group = _group(row)
+
+
+## A finished stream that moves with a node (or stays at a Vector3) and ends by itself: a spoken line. own: loudness of the stream, loud: dB at one metre
+func speak(stream: AudioStream, own: float, loud: float, on: Variant, group := &"Voice") -> int:
+	if not ready_: return 0
+	var l := _Loop.new()
+	l.on = on if on is Node3D else null
+	l.follows = l.on != null
+	l.at = on if on is Vector3 else Vector3.ZERO
+	l.high = 1.5 if on is CharacterBody3D else 0.0          # people speak with their head, not with their feet
+	l.player = _player()
+	l.player.stream = stream
+	l.base = loud - own
+	l.group = group
+	l.up = 100.0
+	l.once = true
+	_loops[_next] = l
+	_next += 1
+	return _next - 1
 
 
 ## db and pitch of a running loop.
@@ -357,14 +381,14 @@ func _run_loops(dt: float) -> void:
 		var l: _Loop = _loops[h]
 		if l.player == null: continue
 		k += 1
-		if l.on != null and not is_instance_valid(l.on): l.up = minf(l.up, -4.0)
+		if l.follows and not is_instance_valid(l.on): l.up = -4.0
 		l.fade = clampf(l.fade + l.up * dt, 0.0, 1.0)
-		if l.up < 0.0 and l.fade <= 0.0:
+		if l.up < 0.0 and l.fade <= 0.0 or l.once and not l.fresh and not l.player.playing:
 			l.player.queue_free()
 			_loops.erase(h)
 			continue
 		if l.fresh or (k + Engine.get_process_frames()) % 5 == 0:               # the way through the house is looked up twelve times a second
-			if is_instance_valid(l.on) and l.on.is_inside_tree(): l.at = l.on.global_position
+			if l.follows and is_instance_valid(l.on) and l.on.is_inside_tree(): l.at = l.on.global_position + Vector3.UP * l.high
 			if l.at == Vector3.ZERO:
 				space.from = space.ears + _ahead() * 0.3
 				space.db = 0.0
@@ -379,8 +403,12 @@ func _run_loops(dt: float) -> void:
 		var want := l.base + l.db + l.level + linear_to_db(maxf(l.fade * l.fade, 0.0001))
 		l.player.volume_db = minf(want if l.fresh else lerpf(l.player.volume_db, want, minf(dt * 14.0, 1.0)), 6.0)
 		l.player.pitch_scale = clampf(l.pitch, 0.05, 4.0)
+		var first := l.fresh
 		l.fresh = false
-		var silent := want < l.base - 78.0 or want < -84.0
+		if l.once:
+			if first: l.player.play()
+			continue
+		var silent := want < -84.0
 		if silent and l.player.playing: l.player.stop()
 		elif not silent and not l.player.playing: l.player.play(randf() * l.player.stream.get_length())
 

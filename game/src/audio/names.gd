@@ -18,6 +18,10 @@ const HITS := ["glass_s", "glass_m", "glass_l", "ceramic_s", "ceramic_m", "ceram
 	"paper_s", "paper_m", "paper_l", "fabric_s", "fabric_m", "fabric_l", "plant_s", "plant_m", "plant_l", "skin_s", "skin_m", "skin_l"]
 const HITS_SOFT := ["glass_s_soft", "glass_m_soft", "ceramic_s_soft", "ceramic_m_soft", "wood_s_soft", "wood_m_soft", "wood_l_soft", "metal_s_soft", "metal_m_soft", "plastic_s_soft", "plastic_m_soft", "stone_m_soft"]
 
+const PIANO := [29, 33, 37, 41, 45, 49, 53, 57, 61, 65, 69, 73, 77, 81, 85, 89]      # notes in between are bent a little
+const BASS := [28, 31, 34, 37, 40, 43, 46, 49, 52]
+const VIBES := [62, 66, 70, 74, 78, 82, 86]
+
 const TABLE := [
 	# --- paws and claws. The cat module plays land, claw, jump and kick_wall, CatSounds plays steps, ticks, skids and the bell
 	["step_%s", "cat.step", 6, -38.0, {"each": FLOORS, "vary": 0.05}],
@@ -205,6 +209,12 @@ const TABLE := [
 	["ui_pick", "house.screen", 2, -32.0, {"of": "pick", "flat": true}],
 	["ui_wish", "house.screen", 1, -26.0, {"of": "wish", "flat": true, "vary": 0.0}],
 	["ui_title", "house.screen", 1, -26.0, {"of": "title", "flat": true, "vary": 0.0}],
+	# --- the trio, note by note (60 is the middle C). Sfx.note("piano", 60, pos) also works for a cat on the keys
+	["piano_%s", "music.piano", 2, -20.0, {"each": PIANO, "kind": "music", "vary": 0.0}],
+	["bass_%s", "music.bass", 2, -20.0, {"each": BASS, "kind": "music", "vary": 0.0}],
+	["vibes_%s", "music.vibes", 1, -20.0, {"each": VIBES, "kind": "music", "vary": 0.0}],
+	["drum_%s", "music.drum", 5, -24.0, {"each": ["ride", "hat", "stir", "tap", "snare", "kick", "stick"], "kind": "music", "vary": 0.0}],
+	["drum_crash", "music.drum", 2, -20.0, {"of": "crash", "kind": "music", "vary": 0.0}],
 ]
 
 ## Other words for the same thing.
@@ -235,6 +245,6 @@ static func all() -> Dictionary:
 		var o: Dictionary = row[4]
 		var f: PackedStringArray = (row[1] as String).split(".")
 		if o.has("each"):
-			for w: String in o.each: out[StringName(row[0] % w)] = [f[0], f[1], w, row[2], row[3], o]
+			for w: Variant in o.each: out[StringName(row[0] % str(w))] = [f[0], f[1], str(w), row[2], row[3], o]
 		else: out[StringName(row[0])] = [f[0], f[1], o.get("of", ""), row[2], row[3], o]
 	return out

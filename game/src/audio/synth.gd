@@ -5,7 +5,7 @@ extends RefCounted
 
 const DIR := "res://shaders/audio/"
 const CACHE := "user://cache/sound/"
-const USES := {"ring": [0, 1], "air": [0, 1], "throat": [0, 1], "weigh": [0, 1, 2], "tally": [0, 1, 2], "blend": [0, 1, 2], "press": [0, 1, 2, 3]}      ## buffers of each program
+const USES := {"ring": [0, 1], "air": [0, 1], "throat": [0, 1], "weigh": [0, 1, 2], "tally": [0, 1, 2], "blend": [0, 1, 2], "press": [0, 1, 2, 3], "band": [0, 1, 2]}      ## buffers of each program
 
 var rd: RenderingDevice
 var log_text := ""
@@ -106,6 +106,25 @@ func finish() -> Array[Dictionary]:
 			var gain := 0.9 / maxf(info[at + i * 3 + 2] * (1.0 + 0.4 * s.pressed[i * 10 + 8]), 1e-9)
 			out.append({"pcm": pcm.slice(s.starts[i] * 4, s.starts[i] * 4 + s.samples[i] * 2), "n": s.samples[i], "loop": s.loops[i],
 				"loud": linear_to_db(maxf(info[at + i * 3] * gain, 1e-6)), "average": linear_to_db(maxf(info[at + i * 3 + 1] * gain, 1e-6))})
+	for r in _bufs: rd.free_rid(r)
+	_bufs.clear()
+	return out
+
+
+## Mixes notes of the trio, see band.gdshaderinc. notes: 8 numbers each. samples: the memory with the instruments
+func mix(notes: PackedFloat32Array, frames: int, samples_: RID) -> PackedVector2Array:
+	if failed or notes.is_empty():
+		var empty := PackedVector2Array()
+		empty.resize(frames)
+		return empty
+	var data := _buffer(notes.size() * 4, notes.to_byte_array())
+	var work := _buffer(frames * 8)
+	var l := rd.compute_list_begin()
+	_run(l, "band", [data, work, samples_], [0, notes.size() / 8, frames, 0], ceili(frames / 64.0))
+	rd.compute_list_end()
+	rd.submit()
+	rd.sync()
+	var out := rd.buffer_get_data(work).to_vector2_array()
 	for r in _bufs: rd.free_rid(r)
 	_bufs.clear()
 	return out
