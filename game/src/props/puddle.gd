@@ -31,6 +31,12 @@ func begin(at: Vector3, on: StringName) -> void:
 	add_to_group(&"mess")
 
 
+## Fresh liquid runs into it: only its share of the old puddle stays dry, and at once it is a wet place again.
+func wet(more: float) -> void:
+	_dry = minf(_dry * liters / maxf(liters + more, 0.0001), 0.5)
+	liters += more
+
+
 func add(at: Vector3, radius: float, wait: float) -> void:
 	if _blobs.size() >= 16:
 		var i := randi() % 16

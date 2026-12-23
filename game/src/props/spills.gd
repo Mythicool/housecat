@@ -39,7 +39,7 @@ static func _wet(kind: StringName, from: Vector3, ground: Dictionary, liters: fl
 	Sfx.play(&"spill" if liters > 0.08 else &"drop", at)
 	Grains.burst(&"drops", at + Vector3.UP * 0.012, clampi(int(liters * 160.0), 6, 40), 1.1, (LIQUIDS[kind][0] as Color).lerp(Color.WHITE, 0.0 if LIQUIDS[kind][1] > 0.5 else 0.7))
 	var p := _puddle(kind, at, surf)
-	p.liters += liters
+	p.wet(liters)
 	p.add(at, wide * 0.62, 0.0)
 	if kind == &"egg": p.yolk(at)
 	var way := Vector3(v.x, 0, v.z).limit_length(1.0)

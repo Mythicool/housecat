@@ -109,7 +109,9 @@ func throw_shadow(yes: bool) -> void:
 
 
 func _exit_tree() -> void:
-	if is_queued_for_deletion(): Props.all.erase(self)
+	if not is_queued_for_deletion(): return
+	Props.all.erase(self)
+	Props.leave_room(self)
 
 
 ## Somebody moves it. by: cat or human. The impulse is in newton seconds at a point in the world.
@@ -145,9 +147,11 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 	var n := s.get_contact_count()
 	var best := 0.0
 	var which := -1
+	var stands := false              # something carries it. A wall that it scrapes along does not end a fall
 	for i in n:
 		var at := s.get_contact_local_position(i)
 		var normal := s.get_contact_local_normal(i)
+		stands = stands or normal.y > 0.4
 		var hit := -(_v + _w.cross(at - s.transform.origin) - s.get_contact_collider_velocity_at_position(i)).dot(normal)
 		if hit > best:
 			best = hit
@@ -159,15 +163,16 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 			who_time = other.who_time
 			slow_push = other.slow_push
 	_quiet -= s.step
-	if n == 0:
+	if not stands:
 		_air += s.step
 		_top = maxf(_top, s.transform.origin.y)
-		if _sails: _sail(s)
-	if best > 0.28 and (_quiet <= 0.0 or best > 1.2):
+		if _sails and n == 0: _sail(s)
+	var fell := _top - s.transform.origin.y if stands and _air > 0.1 else 0.0
+	if best > 0.28 and (_quiet <= 0.0 or best > 1.2 or fell > 0.14):
 		_quiet = 0.07
 		worst_hit = maxf(worst_hit, best)
-		Props.hits.append([self, s.get_contact_collider_object(which), best, s.get_contact_local_position(which), s.get_contact_local_normal(which), _top - s.transform.origin.y if _air > 0.1 else 0.0])
-	if n > 0:
+		Props.hits.append([self, s.get_contact_collider_object(which), best, s.get_contact_local_position(which), s.get_contact_local_normal(which), fell])
+	if stands:
 		_air = 0.0
 		_top = s.transform.origin.y
 	if _opens and s.transform.basis.y.y < 0.35 and Props.now() > 1.0:

@@ -43,11 +43,21 @@ static func room_of(at: Vector3) -> StringName:
 
 
 static func _rested(p: Prop) -> void:
-	if not p.sleeping: return
+	if p.sleeping: follow_room(p)
+
+
+## The room where it is now shows and hides it. Whoever carries a thing calls this while it is on its way.
+static func follow_room(p: Prop) -> void:
+	if p.is_broken: return
 	var r := room_of(p.global_position)
 	if r == p.room: return
 	if World.house and World.house.view: World.house.view.move(p, p.room, r)
 	p.room = r
+
+
+## No room shows or hides it any more.
+static func leave_room(p: Prop) -> void:
+	if is_instance_valid(World.house) and is_instance_valid(World.house.view) and World.house.view.has_method(&"detach"): World.house.view.call(&"detach", p, p.room)
 
 
 ## The things around a place, nearest first.
@@ -138,11 +148,11 @@ func smash(p: Prop, at: Vector3, _normal := Vector3.UP, speed := 4.0) -> void:
 	p.is_broken = true
 	all.erase(p)
 	var by_cat := p.by_cat()
-	Sfx.play({&"glass": &"break_drink", &"wine_glass": &"break_drink", &"plant_pot": &"break_pot", &"egg": &"break_egg", &"snow_globe": &"break_ball"}.get(p.kind, &"break_glass" if p.surf == &"glass" or p.kind == &"picture_frame" else &"break_ceramic"), at)
+	Sfx.play({&"glass": &"break_drink", &"wine_glass": &"break_drink", &"plant_pot": &"break_pot", &"egg": &"break_egg", &"snow_globe": &"break_ball", &"bauble": &"break_ball"}.get(p.kind, &"break_glass" if p.surf == &"glass" or p.kind == &"picture_frame" else &"break_ceramic"), at)
 	World.noise(at, 0.25 if p.kind == &"egg" else 0.75, &"break", p)
 	PropShards.burst(p, at, speed)
 	if p.holds != "": later(pour.bind(p))
-	p.visible = false
+	leave_room(p)          # or it comes back with its room
 	p.collision_layer = 0
 	p.collision_mask = 0
 	p.set_deferred(&"freeze", true)

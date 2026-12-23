@@ -273,6 +273,8 @@ class Open extends Interact:
 
 ## The box with the litter: dig, sit, cover it up.
 class Litter extends Interact:
+	const MOST := 14                 ## little heaps around the box, the oldest one goes first
+	static var _dug: Array = []
 	var _next := 0.0
 
 	func _init() -> void:
@@ -293,7 +295,11 @@ class Litter extends Interact:
 		_next -= dt
 		if pose == &"dig" and _next <= 0.0:
 			_next = 0.52
-			Grains.burst(&"litter", cat.global_transform * Vector3(0, 0.03, -0.12), 7, 0.55)
+			var g := Grains.burst(&"litter", cat.global_transform * Vector3(0, 0.03, -0.12), 7, 0.55)
+			g.add_to_group(&"mess")
+			_dug = _dug.filter(func(o: Variant) -> bool: return is_instance_valid(o))
+			_dug.append(g)
+			if _dug.size() > MOST: (_dug.pop_front() as Node).queue_free()
 		if time > 8.0: Interact.give(&"litter", 1.0)
 		return time < 8.0
 

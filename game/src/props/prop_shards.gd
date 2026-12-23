@@ -22,6 +22,7 @@ static var is_ready := false     ## all kinds are cut, a break costs little from
 static var _bodies: Array[RigidBody3D] = []
 static var _still: Array[Node3D] = []
 static var _skin: PhysicsMaterial
+static var _bare := StandardMaterial3D.new()             ## stands in while a worker cuts, burst() puts the real ones on. Mats.of() is only for the main thread
 
 
 ## Cuts the pieces of these things, one after the other in the background. Things that were cut before cost nothing.
@@ -105,9 +106,16 @@ static func _fit(p: Prop, w: Dictionary) -> Vector3:
 
 # =====================================================================  the moment
 
+## When its pieces are not cut yet (right after the start), they are cut next in the background, and the whole thing stays until they come, some pictures later.
 static func burst(p: Prop, at: Vector3, speed: float) -> void:
 	var key := _key(p)
-	if not _made.has(key): _made[key] = _cut(PropWalls.of(p.kind, p.options), _fit(p, PropWalls.of(p.kind, p.options)), p.kind)
+	var flies := p.linear_velocity
+	if not _made.has(key):
+		_todo.push_front(p)
+		if not _running: prepare([])
+		while _running and not _made.has(key): await World.get_tree().process_frame
+		if not is_instance_valid(p) or not p.is_inside_tree() or not _made.has(key): return
+	p.visible = false
 	var mats := _mats(p)
 	var f := p.global_transform
 	var hit := f.affine_inverse() * at
@@ -142,7 +150,7 @@ static func burst(p: Prop, at: Vector3, speed: float) -> void:
 		var out := (x.origin - middle)
 		out.y = absf(out.y) * 0.4
 		var near := clampf(1.0 - x.origin.distance_to(at) / 0.14, 0.0, 1.0)
-		b.linear_velocity = p.linear_velocity * 0.45 + out.normalized() * randf_range(0.25, 0.9) * strong * (0.6 + near) + Vector3.UP * randf_range(0.2, 1.0) * strong * (0.35 + near)
+		b.linear_velocity = flies * 0.45 + out.normalized() * randf_range(0.25, 0.9) * strong * (0.6 + near) + Vector3.UP * randf_range(0.2, 1.0) * strong * (0.35 + near)
 		b.angular_velocity = Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * 9.0 * strong
 		b.add_to_group(&"shard")
 		World.props.add_child(b)                                # last, so that the body enters the world once and finished
@@ -226,11 +234,11 @@ static func _cut(w: Dictionary, fit: Vector3, kind: StringName) -> Array[Piece]:
 				return Vector3(cos(a) * s.x, s.y, sin(a) * s.x), 0.014))
 	if w.has("keep"):
 		var k := Kit.new()
-		k.lathe((w.keep as Array).map(func(q: Array) -> Array: return [q[0] * fit.x, q[1] * fit.y]), Kit.HERE, "plaster", 0.001, 24)
+		k.lathe((w.keep as Array).map(func(q: Array) -> Array: return [q[0] * fit.x, q[1] * fit.y]), Kit.HERE, _bare, 0.001, 24)
 		list.append(_whole(k.mesh()))
 	if w.has("handle"):
 		var k := Kit.new()
-		k.tube(w.handle, 0.0052, Kit.HERE, "plaster", true, 1)
+		k.tube(w.handle, 0.0052, Kit.HERE, _bare, true, 1)
 		list.append(_whole(k.mesh()))
 	return list
 

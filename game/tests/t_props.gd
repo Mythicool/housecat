@@ -1,5 +1,5 @@
 extends CatBench
-## Loose things: calm at the start, falling, breaking, paw and mouth.   TAG=props bash tools/gd.sh 100 --audio-driver Dummy --resolution 640x360 -- --auto=t_props --mods=core,gen,house,props,cat   --only=calm,fall,push,play,land,looks   The parts do not need each other: run them side by side.   --only=cost alone, nothing else may run.
+## Loose things: calm at the start, falling, breaking, paw and mouth.   TAG=props bash tools/gd.sh 100 --audio-driver Dummy --resolution 640x360 -- --auto=t_props --mods=core,gen,house,props,cat   --only=calm,fall,push,play,land,looks,hands,breaks,wet   The parts do not need each other: run them side by side.   --only=cost alone, nothing else may run.
 
 var _table_edge := Vector3.INF
 
@@ -12,6 +12,9 @@ func go() -> void:
 	if only.has("push"): await _push()
 	if only.has("play"): await _play()
 	if only.has("land"): await _land()
+	if only.has("hands"): await _hands()
+	if only.has("breaks"): await _breaks()
+	if only.has("wet"): await _wet()
 	if only.has("cost"): await _cost()
 
 
@@ -273,3 +276,179 @@ func _land() -> void:
 		if cat.mode != Cat.Mode.GROUND: bad.append("%s in %s at %s" % [name_, p.room, cat.global_position])
 	fast(false)
 	expect(bad.is_empty() and seen.size() > 20, "the cat lands on %d kinds of things %s" % [seen.size(), bad])
+
+
+# --- what goes wrong when somebody plays wildly (T17) ---
+
+func _bites() -> int:
+	return World.stage.get_children().filter(func(n: Node) -> bool: return n is CatMouth.Bite and not n.is_queued_for_deletion()).size()
+
+
+func _place_cat(at: Vector3) -> void:
+	(World.cat as Cat).teleport(at, 0.0)
+	World.cam.yaw = 0.0
+	World.cam.pitch = -0.3
+	await ticks(12)
+
+
+## Paw and mouth at the wrong moment, through a board, and in another room.
+func _hands() -> void:
+	World.set_state(&"playing")
+	var cat: Cat = World.cat
+	var paw: CatPaw = cat.get_node("Paw")
+	var mouth: CatMouth = cat.get_node("Mouth")
+	var stand := Vector3(-3.3, 0.005, 0.2)
+	for q in Props.near(stand, 0.9): q.queue_free()
+	await ticks(3)
+	fast(true)
+	# the paw stops when the cat begins something else
+	var mug := Props.make(&"mug", Kit.put(-3.3, 0.001, -0.10), {}, false)
+	await _place_cat(stand)
+	hold("paw")
+	await ticks(30)
+	var pushed := paw.mode
+	cat.do_verb(&"eat", null)
+	await ticks(3)
+	var idle := paw.mode == CatPaw.NONE and paw._ball.collision_layer == 0
+	var back := false
+	for i in 60:
+		await ticks(1)
+		back = back or paw.mode != CatPaw.NONE
+	release("paw")
+	expect(pushed == CatPaw.PUSH and idle and not back, "a push ends when the cat begins to eat (pushed %s, ended %s, came back %s)" % [pushed == CatPaw.PUSH, idle, back])
+	cat.acts.stop()
+	mug.queue_free()
+	await ticks(20)
+	# a tap works from every way to rest
+	var hits := [0]
+	paw.swatted.connect(func(_w: Node, _at: Vector3) -> void: hits[0] += 1)
+	var dead := []
+	for rest: StringName in [&"sit", &"loaf", &"lie", &"sleep", &"groom"]:
+		var ball := Props.make(&"ball", Kit.put(-3.3, 0.001, -0.08), {}, false)
+		await _place_cat(stand)
+		cat.acts.rest = rest
+		await ticks(40)
+		hits[0] = 0
+		var from := ball.global_position
+		press("paw", 0.05)
+		await ticks(45)
+		if hits[0] == 0 or ball.global_position.distance_to(from) < 0.05: dead.append(rest)
+		ball.queue_free()
+		await ticks(3)
+	expect(dead.is_empty(), "a tap of the paw strikes from every way to rest, not from %s" % [dead])
+	# a bite that is called off leaves nothing behind
+	var toy := Props.make(&"toy_mouse", Kit.put(-3.3, 0.001, -0.08), {}, false)
+	await _place_cat(stand)
+	var before := _bites()
+	for i in 6:
+		mouth.take(toy)
+		await ticks(1 + i * 2)
+		cat.acts.stop()
+	cat.mode = Cat.Mode.FALL
+	mouth.take(toy)
+	cat.mode = Cat.Mode.GROUND
+	await ticks(3)
+	expect(_bites() == before, "%d called off bites are left over" % (_bites() - before))
+	# not through a board
+	var board := Kit.solid(World.stage, Vector3(0.7, 0.5, 0.016), Kit.put(-3.3, 0.25, -0.065), &"wood")
+	toy.global_transform = Kit.put(-3.3, 0.004, -0.13)
+	toy.reset_physics_interpolation()
+	await _place_cat(stand)
+	press("mouth", 0.05)
+	await ticks(50)
+	var by_key := cat.holding
+	cat.holding = null if by_key else cat.holding
+	mouth.take(toy)                                   # it was free when the cat chose it, then a door came between
+	await ticks(50)
+	expect(by_key == null and cat.holding == null, "the mouth takes nothing through a closed board (key %s, later %s)" % [by_key != null, cat.holding != null])
+	if cat.holding: mouth.drop()
+	board.queue_free()
+	toy.queue_free()
+	toy = Props.make(&"toy_mouse", Kit.put(-3.3, 0.001, -0.10), {}, false)
+	await _place_cat(stand)
+	press("mouth", 0.05)
+	await ticks(50)
+	expect(cat.holding == toy, "without the board it takes the toy")
+	# carried into a room far away
+	await _place_cat(Vector3(3.9, 0.01, -1.9))
+	await ticks(150)
+	expect(toy.room == &"office" and toy.is_visible_in_tree(), "carried from the living room into the office the toy is seen: %s, room %s" % [toy.is_visible_in_tree(), toy.room])
+	mouth.drop()
+	await ticks(20)
+	fast(false)
+	var t0 := Time.get_ticks_usec()
+	for i in 240: mouth._physics_process(1.0 / 60.0)
+	var cost := (Time.get_ticks_usec() - t0) / 240.0
+	expect(cost < 60.0, "the mouth costs %.0f microseconds in a tick" % cost)
+
+
+## Falls along a wall, breaks before the pieces are cut, and a broken thing in a room that is hidden and shown again.
+func _breaks() -> void:
+	World.set_state(&"playing")
+	var fell := []
+	Bus.prop_fell.connect(func(p: Node, _s: float, by: bool) -> void: fell.append([p, by]))
+	var x := -3.3
+	var wall := Kit.solid(World.stage, Vector3(0.1, 1.6, 0.6), Kit.put(x - 0.05, 0.8, 0.2), &"wood")
+	var glass := Props.make(&"glass", Kit.put(x + 0.0385, 1.1, 0.2), {}, false)
+	glass.touch(&"cat")
+	glass.constant_force = Vector3(-0.6, 0, 0)
+	for i in 150:
+		await ticks(1)
+		if not is_instance_valid(glass) or glass.is_broken: break
+	await ticks(3)
+	expect(fell.any(func(f: Array) -> bool: return is_same(f[0], glass) and f[1]), "a glass that scrapes down a wall counts as fallen (broken %s)" % glass.is_broken)
+	wall.queue_free()
+	var key := "plaster|ffffffff|1.000"
+	Mats._made.erase(key)
+	PropShards._cut(PropWalls.of(&"mug", {}), Vector3.ONE, &"mug")
+	expect(not Mats._made.has(key), "cutting asks for no material, it may run in a worker")
+	while PropShards._running: await wait(1)
+	# a break before the pieces are ready
+	var mug := Props.make(&"mug", Kit.put(x, 0.5, 0.2), {}, false)
+	await ticks(2)
+	while PropShards._running: await wait(1)
+	PropShards._made.clear()
+	var had := get_tree().get_nodes_in_group(&"shard").size()
+	var t0 := Time.get_ticks_usec()
+	World.props.smash(mug, mug.global_position)
+	var ms := (Time.get_ticks_usec() - t0) / 1000.0
+	t0 = Time.get_ticks_msec()
+	while get_tree().get_nodes_in_group(&"shard").size() == had and Time.get_ticks_msec() - t0 < 2000: await wait(1)
+	var pieces := get_tree().get_nodes_in_group(&"shard").size() - had
+	expect(ms < 6.0 and pieces > 4 and not mug.visible, "a break before the pieces are cut costs %.1f ms, %d pieces come after %d ms" % [ms, pieces, Time.get_ticks_msec() - t0])
+	# the room goes and comes back
+	var view: VisibleRooms = World.house.view
+	var vase := Props.make(&"vase", Kit.put(x, 0.001, 0.6), {}, false)
+	await ticks(3)
+	while PropShards._running: await wait(1)
+	World.props.smash(vase, vase.global_position)
+	view._show(vase.room, false)
+	view._show(vase.room, true)
+	expect(not vase.is_visible_in_tree(), "a broken vase stays gone when its room is shown again")
+	await secs(6.6)
+	var left := 0
+	for r: StringName in view._extra:
+		for n: Variant in view._extra[r]:
+			if not is_instance_valid(n): left += 1
+	expect(left == 0, "%d things that are gone are still on the lists of the rooms" % left)
+
+
+## Fresh water on an old puddle, and litter that is dug out again and again.
+func _wet() -> void:
+	var at := Vector3(-3.3, 0.3, 0.2)
+	Spills.pour(&"water", at, 0.2, Vector3.ZERO, false)
+	await wait(4)
+	var list := get_tree().get_nodes_in_group(&"mess").filter(func(n: Node) -> bool: return n is Puddle and (n as Puddle).kind == &"water")
+	var p: Puddle = list[0]
+	p._dry = 0.98
+	Spills.pour(&"water", at, 0.2, Vector3.ZERO, false)
+	await wait(2)
+	expect(is_instance_valid(p) and p._dry < 0.6, "fresh water on an old puddle: %.2f dry" % (p._dry if is_instance_valid(p) else 1.0))
+	var box := Uses.Litter.new()
+	for visit in 5:
+		box.time = 0.0
+		while box.tick(World.cat, 0.05): pass
+	await wait(3)
+	var grains := World.props.get_children().filter(func(n: Node) -> bool: return n is Grains and (n as Grains).kind == &"litter")
+	expect(grains.size() > 3 and grains.size() <= 14 and grains.all(func(g: Node) -> bool: return g.is_in_group(&"mess")), "%d little heaps of litter after five visits, and they can be swept" % grains.size())
+	box.free()
