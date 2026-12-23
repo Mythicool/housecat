@@ -6,7 +6,8 @@
 - Proof: `t_shadows`, cat and Robin in all 14 views: at most 1560 draws in the evening (the kitchen had 3208 with the furniture merged only) and 1436 by day (3136 before). Old and new pictures of the 14 views at 13 and 19 o'clock differ about as much as two old runs. `t_boot`, `t_house`, `t_exit`, `t_use`, `t_props` calm and fall ok.
 - Lesson: a shared shadow must keep which side of a surface is closed. Drawn from both sides, the hall lamp was shut in by its own housing and the office got darker.
 - Lesson: count with the cat inside of the room. From another room the kitchen looked fine.
-- Not done: frame rate at 2560 x 1440 (another session was working, and the allowance was nearly used up), `t_cat_house`.
+- Speed at 2560 x 1440 with cat and Robin, old and new in turn: kitchen at 19 o'clock 43 and 46 before, 53 and 52 pictures per second now. Living room 77 and 74 before, 76 and 68 now. By day kitchen 62, bedroom 98, office 89. `t_cat_house` 21 ok.
+- Weak: the kitchen in the evening misses 60. A merged shadow is drawn whole in all six directions of a lamp, 32 instead of 15 million triangles. Next: split `RoomShadow` and `RestingShadows` of a room into four quarters with a tight box each.
 - Changed outside `src/house`: `Kit.keep`, `PropLooks` keeps the points of its shadows, `Prop.rests()` and `throw_shadow()`.
 
 ## 2026-12-23, T08b Robin moves and is in the game
