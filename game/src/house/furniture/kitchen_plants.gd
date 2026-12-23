@@ -33,8 +33,8 @@ static func pothos(k: Kit, at: Transform3D, vines: int) -> void:
 	for i in vines:
 		var side := lerpf(-1.0, 1.0, i / maxf(vines - 1.0, 1.0))
 		var long := r.randf_range(0.32, 0.72) * (1.0 if i % 2 else 0.75)
-		var pts := [Vector3(side * 0.03, 0.125, 0.03), Vector3(side * 0.075, 0.150, 0.075), Vector3(side * 0.13 + 0.03, 0.085, 0.150)]
-		var p: Vector3 = pts[2]
+		var pts := [Vector3(side * 0.03, 0.125, 0.03), Vector3(side * 0.070, 0.150, 0.080), Vector3(side * 0.12 + 0.02, 0.070, 0.165), Vector3(side * 0.15 + 0.03, 0.055, 0.232)]
+		var p: Vector3 = pts[3]
 		var steps := int(long / 0.075)
 		for j in steps:
 			p += Vector3(r.randf_range(-0.012, 0.016) + side * 0.004, -0.075, r.randf_range(-0.004, 0.006))

@@ -46,7 +46,7 @@ static func bar(root: Node3D) -> void:
 		o.append(Vector2(0.0, -0.215))
 		k.extrude(o, 0.030, Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(x, 1.022, 0.126)), P.white(k), 0.003)
 	_bar_books(k)
-	k.build(root, "Bar")
+	P.build(k, root, "Bar")
 	var gi := Mats.color("painted_wood", P.WHITE)
 	P.solid(root, f, Vector3(-0.594, BAR_TOP - 0.042, -0.1575), Vector3(0.511, BAR_TOP, 0.3575), &"wood", Mats.color("oak"))
 	P.solid(root, f, Vector3(a, 0.0, -0.12), Vector3(b, 1.022, -0.086), &"wood", Mats.color("painted_wood", P.SAGE))
@@ -102,7 +102,7 @@ static func seats(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = Transform3D(Basis(Vector3.UP, 0.3), TABLE)
 	S.table(k, Color(0.86, 0.90, 0.98))
-	k.build(root, "Table")
+	P.build(k, root, "Table")
 	var at := Transform3D(Basis.IDENTITY, TABLE)
 	P.round_solid(root, 0.46, 0.032, at * Kit.put(0, 0.729, 0), &"wood", Mats.color("oak"))
 	P.round_solid(root, 0.075, 0.60, at * Kit.put(0, 0.42, 0), &"wood", Mats.color("painted_wood"))
@@ -113,7 +113,7 @@ static func seats(root: Node3D) -> void:
 		k.frame = Kit.put(c[0], 0, c[1], c[2])
 		S.chair(k, &"oak", Color(0.74, 0.76, 0.80))
 		if i == 0: KitchenCloth.cushion(k, Kit.put(0, 0.450, -0.01), 0.385, Color(0.86, 0.78, 0.66))
-		k.build(root, "Chair%d" % i)
+		P.build(k, root, "Chair%d" % i)
 		var t := Kit.put(c[0], 0, c[1], c[2])
 		var top := 0.450 if i == 1 else 0.480
 		P.solid(root, t, Vector3(-0.205, 0.414, -0.215), Vector3(0.205, top, 0.200), &"wood" if i == 1 else &"fabric", Mats.color("oak"))
@@ -125,7 +125,7 @@ static func seats(root: Node3D) -> void:
 		k = Kit.new()
 		k.frame = Kit.put(c[0], 0, c[1], c[2])
 		S.stool(k, Color(0.80, 0.83, 0.90))
-		k.build(root, "Stool%d" % i)
+		P.build(k, root, "Stool%d" % i)
 		P.round_solid(root, 0.170, 0.035, Kit.put(c[0], 0.7025, c[1]), &"wood", Mats.color("oak"))
 		for x: float in [-1.0, 1.0]: for z: float in [-1.0, 1.0]: Kit.solid(root, Vector3(0.022, 0.66, 0.022), Kit.put(c[0], 0, c[1], c[2]) * Kit.put(x * 0.150, 0.34, z * 0.150), &"metal")
 		i += 1
@@ -159,13 +159,13 @@ static func shelf(root: Node3D) -> void:
 	k.sphere(Vector3(0.019, 0.014, 0.019), Vector3(0.20, BOARDS[0] + 0.198, 0.17), P.brass(k), 14)
 	for s: float in [-1.0, 1.0]: k.tube([Vector3(0.20 + s * 0.118, BOARDS[0] + 0.118, 0.135), Vector3(0.20 + s * 0.154, BOARDS[0] + 0.120, 0.17), Vector3(0.20 + s * 0.118, BOARDS[0] + 0.118, 0.205)], 0.008, P.HERE, P.m(k, &"gloss", Color(0.62, 0.20, 0.13)), true, 0, 8)
 	books(k, Kit.put(-0.385, BOARDS[2], 0.27), [9, 1, 4, 7, 0, 3, 5, 2, 8, 6], 3)
-	k.frame = f * Kit.put(0.17, BOARDS[3], 0.15, 172)
+	k.frame = f * Kit.put(0.24, BOARDS[3], 0.15, 174)
 	S.radio(k)
 	k.frame = f
-	k.lathe([[0.0, 0.0], [0.050, 0.0], [0.074, 0.050], [0.076, 0.090], [0.052, 0.150], [0.046, 0.185], [0.055, 0.215], [0.052, 0.216], [0.042, 0.185], [0.047, 0.150], [0.070, 0.090], [0.0, 0.010]], Vector3(-0.27, BOARDS[3], 0.15), P.m(k, &"glazed_ceramic", Color(0.93, 0.90, 0.82)), 0.002, 36)
-	k.tube([Vector3(-0.224, BOARDS[3] + 0.185, 0.15), Vector3(-0.180, BOARDS[3] + 0.195, 0.15), Vector3(-0.160, BOARDS[3] + 0.150, 0.15), Vector3(-0.185, BOARDS[3] + 0.090, 0.15), Vector3(-0.200, BOARDS[3] + 0.080, 0.15)], [0.008, 0.009, 0.0085, 0.008, 0.007], P.HERE, P.m(k, &"glazed_ceramic", Color(0.93, 0.90, 0.82)), true, 0, 10)
-	k.build(root, "OpenShelf")
-	P.solid(root, f, Vector3(0.05, BOARDS[3], 0.08), Vector3(0.31, BOARDS[3] + 0.17, 0.22), &"wood")
+	k.lathe([[0.0, 0.0], [0.050, 0.0], [0.074, 0.050], [0.076, 0.090], [0.052, 0.150], [0.046, 0.185], [0.055, 0.215], [0.052, 0.216], [0.042, 0.185], [0.047, 0.150], [0.070, 0.090], [0.0, 0.010]], Vector3(-0.30, BOARDS[3], 0.15), P.m(k, &"glazed_ceramic", Color(0.93, 0.90, 0.82)), 0.002, 36)
+	k.tube([Vector3(-0.254, BOARDS[3] + 0.185, 0.15), Vector3(-0.210, BOARDS[3] + 0.195, 0.15), Vector3(-0.190, BOARDS[3] + 0.150, 0.15), Vector3(-0.215, BOARDS[3] + 0.090, 0.15), Vector3(-0.230, BOARDS[3] + 0.080, 0.15)], [0.008, 0.009, 0.0085, 0.008, 0.007], P.HERE, P.m(k, &"glazed_ceramic", Color(0.93, 0.90, 0.82)), true, 0, 10)
+	P.build(k, root, "OpenShelf")
+	P.solid(root, f, Vector3(0.115, BOARDS[3], 0.08), Vector3(0.375, BOARDS[3] + 0.17, 0.22), &"wood")
 	P.solid(root, f, Vector3(-0.38, BOARDS[2], 0.10), Vector3(-0.04, BOARDS[2] + 0.23, 0.27), &"paper")
 	P.solid(root, f, Vector3(-0.36, BOARDS[0], 0.05), Vector3(-0.02, BOARDS[0] + 0.15, 0.29), &"plant")
 	P.solid(root, f, Vector3(0.09, BOARDS[0], 0.06), Vector3(0.31, BOARDS[0] + 0.18, 0.28), &"metal")
@@ -217,12 +217,12 @@ static func trash(root: Node3D) -> void:
 	k.frame = f
 	S.trash_body(k, enamel)
 	k.lathe([[0.139, 0.50], [0.1395, 0.602], [0.150, 0.565], [0.1475, 0.520]], P.HERE, P.m(k, &"plastic", Color(0.80, 0.82, 0.82)), 0.002, 28)      # the bag hangs over the rim
-	k.build(root, "TrashCan")
+	P.build(k, root, "TrashCan")
 	P.round_solid(root, 0.142, 0.60, f * Kit.put(0, 0.30, 0), &"metal", Mats.color("gloss", enamel))
 	var l := Leaf.hinge(root, "TrashLid", f * Kit.put(0, 0.602, 0.145), Vector3.RIGHT, 95.0, 0.5)
 	k = Kit.new()
 	S.trash_lid(k, enamel)
-	k.build(l, "Looks")
+	P._looks(l, k)
 	l.solid(Vector3(0.27, 0.022, 0.27), Vector3(0, 0.011, -0.145), &"metal")
 	l.handle = Vector3(0, 0.012, -0.285)
 	l.sound = &"trash"
@@ -275,7 +275,7 @@ static func counters(root: Node3D) -> void:
 		k.box(Vector3(0.030, 0.034, 0.024), Vector3(x, 1.085, 0.027), P.dark(k), 0.006)
 	k.tube([Vector3(-2.70, 1.070, 0.030), Vector3(-2.705, 0.99, 0.050), Vector3(-2.73, 0.932, 0.045), Vector3(-2.78, 0.925, 0.070), Vector3(-2.82, 0.930, 0.10)], 0.0032, P.HERE, P.dark(k), true, 0, 6)
 	k.tube([Vector3(-2.42, 1.070, 0.030), Vector3(-2.415, 0.98, 0.046), Vector3(-2.40, 0.927, 0.040), Vector3(-2.36, 0.924, 0.075), Vector3(-2.32, 0.928, 0.13)], 0.0032, P.HERE, P.dark(k), true, 0, 6)
-	k.build(root, "OnTheCounter")
+	P.build(k, root, "OnTheCounter")
 	_bread_box(root)
 	_high_things(root)
 
@@ -297,7 +297,7 @@ static func _bread_box(root: Node3D) -> void:
 	for s: float in [-1.0, 1.0]: k.extrude(side, 0.007, Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(s * (w * 0.5 - 0.0035), 0, 0)), P.m(k, &"gloss", paint), 0.002)
 	for x: float in [-1.0, 1.0]: for z: float in [0.03, d - 0.03]: k.cylinder(0.010, 0.009, Vector3(x * (w * 0.5 - 0.03), 0, z), P.dark(k), 0.001)
 	k.sphere(Vector3(0.060, 0.044, 0.105), Vector3(-0.03, 0.062, 0.12), P.m(k, &"cork", Color(0.78, 0.55, 0.36)), 20)      # half a loaf
-	k.build(root, "BreadBox")
+	P.build(k, root, "BreadBox")
 	P.solid(root, f, Vector3(-w * 0.5, 0.0, 0.0), Vector3(w * 0.5, 0.020, d), &"wood")
 	P.solid(root, f, Vector3(-w * 0.5, 0.0, 0.0), Vector3(w * 0.5, h, 0.012), &"metal")
 	for s: float in [-1.0, 1.0]: P.solid(root, f, Vector3(minf(s * w * 0.5, s * (w * 0.5 - 0.01)), 0.0, 0.0), Vector3(maxf(s * w * 0.5, s * (w * 0.5 - 0.01)), h - 0.02, d - 0.02), &"metal")
@@ -310,7 +310,7 @@ static func _bread_box(root: Node3D) -> void:
 		var drop := maxf(v - 0.80, 0.0) / 0.20 * 0.058
 		return Vector3((u - 0.5) * iw, sin(a) * (h - 0.085) - drop, cos(a) * (d - 0.093)), P.HERE, P.m(k, &"gloss", paint), Vector2(iw, 0.3), 0.003)
 	P.knob(k, Vector3(0, -0.030, d - 0.0935))
-	k.build(l, "Looks")
+	P._looks(l, k)
 	l.solid(Vector3(iw, 0.012, 0.10), Vector3(0, h - 0.090, 0.03), &"metal")
 	l.solid(Vector3(iw, 0.12, 0.012), Vector3(0, 0.0, d - 0.097), &"metal")
 	l.handle = Vector3(0, -0.03, d - 0.07)
@@ -325,25 +325,25 @@ static func _high_things(root: Node3D) -> void:
 	basket(k, Kit.put(-2.02, y, 0.165, 4), Vector3(0.36, 0.19, 0.25))
 	k.lathe([[0.0, 0.0], [0.105, 0.0], [0.112, 0.008], [0.112, 0.20], [0.119, 0.203], [0.116, 0.210], [0.108, 0.206], [0.108, 0.010], [0.0, 0.010]], Vector3(-6.36, y, 0.24), P.m(k, &"gloss", Color(0.86, 0.87, 0.84)), 0.003, 32)
 	k.lathe([[0.108, 0.198], [0.1205, 0.2025], [0.1175, 0.212], [0.108, 0.208]], Vector3(-6.36, y, 0.24), P.m(k, &"gloss", Color(0.13, 0.22, 0.42)), 0.002, 32)
-	KitchenPlants.pothos(k, Kit.put(-5.52, y, 0.185), 5)
-	k.build(root, "OnTheCupboards")
+	KitchenPlants.pothos(k, Kit.put(-5.90, y, 0.120), 5)
+	P.build(k, root, "OnTheCupboards")
 	P.solid(root, P.NORTH, Vector3(-2.20, y, 0.04), Vector3(-1.84, y + 0.19, 0.29), &"wood")
 	P.solid(root, P.NORTH, Vector3(-6.47, y, 0.13), Vector3(-6.25, y + 0.20, 0.35), &"metal")
-	P.solid(root, P.NORTH, Vector3(-5.60, y, 0.105), Vector3(-5.44, y + 0.15, 0.265), &"ceramic")
+	P.solid(root, P.NORTH, Vector3(-5.98, y, 0.04), Vector3(-5.82, y + 0.15, 0.20), &"ceramic")
 
 
 # =====================================================================  on the walls and in the windows
 static func walls(root: Node3D) -> void:
 	var k := Kit.new()
 	KitchenCloth.blind(k, P.NORTH * Kit.put(-4.20, 2.180, -0.062), 1.955, 0.13, 3)
-	KitchenCloth.blind(k, P.WEST * Kit.put(-0.745, 2.130, -0.062), 1.155, 0.13, 3)
+	KitchenCloth.blind(k, P.WEST * Kit.put(-0.745, 2.130, -0.062), 1.155, 0.02, 2)          # pulled up, so the moon reaches the tiles and the stone in the corner
 	# a black board above the trash can
 	k.frame = KitchenMachines.FRIDGE * Kit.put(0.585, 1.515, -0.030, 0, 0, 0.8)
 	P.card(k, &"chalk", Vector3(0, 0, 0.012))
 	k.trim([[0.0, 0.0], [0.0, 0.014], [0.004, 0.019], [0.022, 0.019], [0.026, 0.013], [0.026, 0.0]], _ring(0.170, 0.240), Vector3.BACK, P.oak(k), true, 0.002)
 	k.box(Vector3(0.20, 0.010, 0.030), Vector3(0.02, -0.262, 0.022), P.oak(k), 0.002)
 	k.rod(Vector3(-0.03, -0.252, 0.024), Vector3(0.02, -0.252, 0.027), 0.0045, P.m(k, &"plastic", Color(0.95, 0.95, 0.92)), 1)
-	k.build(root, "OnTheWalls")
+	P.build(k, root, "OnTheWalls")
 	KitchenCloth.runner(root, Kit.put(-4.18, 0, -4.03, -1.4))
 
 

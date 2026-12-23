@@ -137,25 +137,36 @@ void main() {
 	imageStore(out_b, c, mix(calm(gi_b, c, lo, hi, k), sb, k));
 }
 #else
-// direction of a pixel, the border takes the pixel from the other side
-vec3 pixel_dir(ivec2 p, int s) {
+// direction of a pixel (off: place inside of it), the border takes the pixel from the other side
+vec3 pixel_dir(ivec2 p, int s, vec2 off) {
 	if (p.x == 0 || p.x == s - 1) p = ivec2(p.x == 0 ? 1 : s - 2, s - 1 - p.y);
 	if (p.y == 0 || p.y == s - 1) p = ivec2(s - 1 - p.x, p.y == 0 ? 1 : s - 2);
-	return gi_unoct((vec2(p) - 0.5) / float(s - 2));
+	return gi_unoct((vec2(p) - 0.5 + off) / float(s - 2));
 }
 
 void main() {
 	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
 	int s = pc.to.x, room = pc.from.x;
 	if (any(greaterThanEqual(p, ivec2(s)))) return;
-	vec3 d = pixel_dir(p, s);
+	vec3 d = pixel_dir(p, s, vec2(0.0));
 #if MODE == 2
 	vec4 r = GI_RECT[room];
 	vec3 eye = vec3((r.x + r.z) * 0.5, GI_VIEW_H, (r.y + r.w) * 0.5);
 	for (int i = pc.zero; i < 6; i++) { float f = gi_dist(eye); if (f > 0.10) break; eye += gi_normal(eye) * (0.12 - f); }
 	float hit = march(eye, d, 40.0);
-	vec3 l = hit < 0.0 ? gi_sky(d) * 0.8 : shade(eye + d * hit);
-	imageStore(out_view, p, vec4(mix(imageLoad(out_view, p).rgb, min(l, vec3(20.0)), pc.blend), 1.0));
+	vec3 l = min(hit < 0.0 ? gi_sky(d) * 0.8 : shade(eye + d * hit), vec3(20.0));
+	// Where the picture has an edge, four rays instead of one: polished stone shows the steps of single pixels like the teeth of a saw.
+	vec3 old = imageLoad(out_view, p).rgb, side = max(max(abs(imageLoad(out_view, p + ivec2(1, 0)).rgb - l), abs(imageLoad(out_view, p - ivec2(1, 0)).rgb - l)),
+		max(abs(imageLoad(out_view, p + ivec2(0, 1)).rgb - l), abs(imageLoad(out_view, p - ivec2(0, 1)).rgb - l)));
+	if (side.g > 0.12 * l.g + 0.004 || side.r > 0.12 * l.r + 0.004) {
+		l = vec3(0.0);
+		for (int i = pc.zero; i < 4; i++) {
+			d = pixel_dir(p, s, vec2(float(i & 1), float(i >> 1)) * 0.5 - 0.25);
+			hit = march(eye, d, 40.0);
+			l += 0.25 * min(hit < 0.0 ? gi_sky(d) * 0.8 : shade(eye + d * hit), vec3(20.0));
+		}
+	}
+	imageStore(out_view, p, vec4(mix(old, l, pc.blend), 1.0));
 #else
 	// a soft disc around the direction, read from the sharper level
 	vec3 a = normalize(cross(d, abs(d.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))), b = cross(d, a);

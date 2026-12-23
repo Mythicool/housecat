@@ -20,6 +20,7 @@ static func apply(vp: Viewport, env: Environment) -> void:
 	vp.scaling_3d_scale = scale
 	vp.msaa_3d = (l.msaa if not small else 0) as Viewport.MSAA
 	vp.positional_shadow_atlas_size = l.lamp
+	for q in 4: vp.set_positional_shadow_atlas_quadrant_subdiv(q, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_16)      # places of one size for 32 lamps. With the usual mix every lamp that finds no big place is drawn again in every frame (1400 draws, 0.5 ms at 19:00)
 	vp.use_debanding = true
 	RenderingServer.directional_shadow_atlas_set_size(l.shadow, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(l.soft)

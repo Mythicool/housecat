@@ -94,6 +94,53 @@ static func shade(root: Node3D, f: Transform3D, a: Vector3, b: Vector3, color: C
 	root.add_child(n)
 
 
+# =====================================================================  meshes and their shadows
+## Builds the visible mesh without a shadow, and a second one that only throws it: all materials in one surface, so sun, moon and lamps draw one thing instead of ten.
+static func build(k: Kit, root: Node3D, title: String) -> MeshInstance3D:
+	var seen := k.build(root, title, HERE, false)
+	var v := PackedVector3Array()
+	var tri := PackedVector3Array()
+	var glass := Mats.of(&"glass")
+	for mat: Material in k._bufs:
+		if mat == glass or mat == _print: continue
+		var b: Kit.Buf = k._bufs[mat]
+		var base := float(v.size())
+		v.append_array(b.v)
+		tri.append_array(Transform3D(Basis.IDENTITY, Vector3(base, base, base)) * b.tri)
+	_shadow(root, title + "Shadow", v, PackedInt32Array(Array(tri.to_byte_array().to_float32_array())))
+	return seen
+
+
+## The same for things that are boxes anyway (cabinets, machines): the solid boxes of the piece throw the shadow. Call it when all of them exist.
+static func build_boxy(k: Kit, root: Node3D, title: String) -> MeshInstance3D:
+	var v := PackedVector3Array()
+	var idx := PackedInt32Array()
+	for b in root.get_children():
+		if not b is StaticBody3D or b is Leaf: continue
+		var s := (b.get_child(0) as CollisionShape3D).shape as BoxShape3D
+		if s == null: continue
+		var n := v.size()
+		for i in 8: v.append((b as Node3D).transform * (s.size * (Vector3(i & 1, (i >> 1) & 1, i >> 2) - Vector3.ONE * 0.5)))
+		for i: int in [0, 1, 3, 0, 3, 2, 5, 4, 6, 5, 6, 7, 4, 0, 2, 4, 2, 6, 1, 5, 7, 1, 7, 3, 2, 3, 7, 2, 7, 6, 4, 5, 1, 4, 1, 0]: idx.append(n + i)
+	_shadow(root, title + "Shadow", v, idx)
+	return k.build(root, title, HERE, false)
+
+
+static func _shadow(root: Node3D, title: String, v: PackedVector3Array, idx: PackedInt32Array) -> void:
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = v
+	a[Mesh.ARRAY_INDEX] = idx
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	var i := MeshInstance3D.new()
+	i.name = title
+	i.mesh = m
+	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	root.add_child(i)
+
+
 # =====================================================================  fronts and handles
 ## The front of a door: a frame with a sunk panel, made of one piece. (x, y) is its lower left corner, its back lies at z. flat: a plain board for drawers.
 static func front(k: Kit, x: float, y: float, w: float, h: float, z: float, mat: Variant, flat := false) -> void:
@@ -187,6 +234,25 @@ static func drawer(root: Node3D, title: String, f: Transform3D, r: Rect2, z: flo
 	return l
 
 
+## Boards behind shut doors are asleep, else the cat sees places for a jump in there. They wake up when one of the doors opens, and stay awake while the cat is inside.
+static func inside(doors: Array[Leaf], bodies: Array[StaticBody3D]) -> void:
+	for b in bodies: b.collision_layer = 0
+	for d in doors:
+		d.opened.connect(func() -> void:
+			for b in bodies: b.collision_layer = World.L_FURNITURE)
+		d.shut.connect(func() -> void:
+			for o in doors: if o.value > 0.0: return
+			if World.cat:
+				for b in bodies: if b.global_position.distance_to(World.cat.global_position) < 0.45: return
+			for b in bodies: b.collision_layer = 0)
+
+
+## Opens a door a little for the start. Leaf.place alone tells nobody.
+static func ajar(l: Leaf, amount: float) -> void:
+	l.place(amount)
+	l.opened.emit()
+
+
 # =====================================================================  shapes with round corners
 ## Like Kit.lathe, but around a rectangle with round corners: sinks, trays, boxes, basins. profile: [distance outwards from the outline, height], from the bottom to the top, hollow things go up
 ## outside and down inside. size: width and depth of the outline, radius of its corners in the plan. inner: (distance outwards of the inner wall, radius of its corners). lid: closes the last ring.
@@ -272,12 +338,19 @@ static func make_prints(host: Node) -> void:
 	_print.set_shader_parameter("tex_relief", ImageTexture.create_from_image(flat))
 	_print.set_shader_parameter("gain", 1000.0)
 	_print.set_shader_parameter("shiny", 0.4)
-	# drawing takes 0.8 s, reading it back from the disk 0.1 s
-	var key := "%s%d.webp" % [PRINTS, (load("res://src/house/furniture/kitchen_prints.gd") as GDScript).source_code.hash()]
-	var i := Image.load_from_file(key) if FileAccess.file_exists(key) else await _draw_prints(host, key)
+	# Drawing takes 0.8 s, reading it back from the disk 0.1 s. An exported game has no source text, therefore the cells and the version are in the name too.
+	var key := "%s%d.bin" % [PRINTS, hash([(load("res://src/house/furniture/kitchen_prints.gd") as GDScript).source_code, str(KitchenPrints.CELLS), ProjectSettings.get_setting("application/config/version", "")])]
+	var i := _read_prints(key)
+	if i == null: i = await _draw_prints(host, key)
 	if i == null: return
 	i.generate_mipmaps()
 	_print.set_shader_parameter("tex_col", ImageTexture.create_from_image(i))
+
+
+static func _read_prints(key: String) -> Image:
+	var f := FileAccess.open_compressed(key, FileAccess.READ, FileAccess.COMPRESSION_ZSTD) if FileAccess.file_exists(key) else null
+	var d := f.get_buffer(KitchenPrints.SIZE * KitchenPrints.SIZE * 3) if f else PackedByteArray()
+	return Image.create_from_data(KitchenPrints.SIZE, KitchenPrints.SIZE, false, Image.FORMAT_RGB8, d) if d.size() == KitchenPrints.SIZE * KitchenPrints.SIZE * 3 else null
 
 
 static func _draw_prints(host: Node, key: String) -> Image:
@@ -296,7 +369,8 @@ static func _draw_prints(host: Node, key: String) -> Image:
 	DirAccess.make_dir_recursive_absolute(PRINTS)
 	for old in DirAccess.get_files_at(PRINTS): DirAccess.remove_absolute(PRINTS + old)
 	i.convert(Image.FORMAT_RGB8)
-	i.save_webp(key)
+	var f := FileAccess.open_compressed(key, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	if f: f.store_buffer(i.get_data())
 	return i
 
 

@@ -26,11 +26,11 @@ static func stations() -> void:
 static func list() -> void:
 	var put := func(kind: StringName, x: float, y: float, z: float, yaw := 0.0, options := {}) -> void: Plan.loose_thing(kind, Kit.put(x, y, z, yaw), options)
 	# --- the stone, close to its edge at z = -4.395
-	put.call(&"glass", -4.96, TOP, -4.444, 0, {"holds": "water", "worth": 12})
-	put.call(&"mug", -5.86, TOP, -4.560, 250, {"color": Color(0.80, 0.42, 0.30), "holds": "coffee"})
-	put.call(&"bowl", -5.47, TOP, -4.690, 0, {"color": Color(0.86, 0.82, 0.70), "size": 0.13, "title": "fruit bowl"})
-	for f: Array in [[&"apple", -5.515, 0.030, -4.725], [&"apple", -5.425, 0.032, -4.720], [&"orange", -5.470, 0.030, -4.640], [&"orange", -5.475, 0.085, -4.697]]: put.call(f[0], f[1], TOP + f[2], f[3], 40.0 * f[2])
-	put.call(&"jar", -5.23, TOP, -4.845, 10, {"holds": "honey"})
+	put.call(&"glass", -5.60, TOP, -4.450, 0, {"holds": "water", "worth": 12})
+	put.call(&"mug", -5.02, TOP, -4.840, 250, {"color": Color(0.80, 0.42, 0.30), "holds": "coffee"})
+	put.call(&"bowl", -5.42, TOP, -4.720, 0, {"color": Color(0.86, 0.82, 0.70), "size": 0.13, "title": "fruit bowl"})
+	for f: Array in [[&"apple", -5.465, 0.030, -4.755], [&"apple", -5.375, 0.032, -4.750], [&"orange", -5.420, 0.030, -4.670], [&"orange", -5.425, 0.085, -4.727]]: put.call(f[0], f[1], TOP + f[2], f[3], 40.0 * f[2])
+	put.call(&"jar", -5.93, TOP, -4.800, 10, {"holds": "honey"})
 	put.call(&"plate", -3.045, TOP, -4.520, 0, {"size": 0.19})
 	put.call(&"bread", -3.050, TOP + 0.014, -4.522, 25, {"title": "toast"})
 	put.call(&"knife", -2.955, TOP + 0.016, -4.500, 70, {"title": "butter knife"})

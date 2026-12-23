@@ -12,7 +12,7 @@ uniform float edge = 0.55;      // the same at the rim
 
 void fragment() {
 	vec4 r = texture(tex_relief, UV / tile);
-	float e = pow(1.0 - abs(dot(NORMAL, VIEW)), 3.0);
+	float e = pow(clamp(1.0 - abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);      // the clamp matters: rounding makes it -1e-7, pow() of that is no number, and the mirrors spread one such pixel over the room
 	ALBEDO = tint.rgb * 0.03 * e;
 	ROUGHNESS = 0.02 + 0.07 * r.z * r.z;
 	SPECULAR = 0.5;

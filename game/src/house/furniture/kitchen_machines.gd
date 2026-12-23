@@ -61,7 +61,6 @@ static func stove(root: Node3D) -> void:
 			for q: float in [-1.0, 1.0]: iron.call(Vector3(s * 0.143, GRATE - 0.012, z + q * 0.026), Vector3(s * 0.153, GRATE, z + q * 0.124))
 		for x: float in [x0 + s * 0.005, x1 - s * 0.005]:
 			for z: float in [0.046, 0.546]: iron.call(Vector3(x - 0.005, y, z - 0.005), Vector3(x + 0.005, GRATE - 0.010, z + 0.005))
-	k.build(root, "Stove")
 	var cream := Mats.color("gloss", P.CREAM)
 	P.solid(root, f, Vector3(-hw, 0.0, 0.0), Vector3(hw, 0.235, front + 0.02), &"metal", cream)
 	P.solid(root, f, Vector3(-hw, 0.735, 0.0), Vector3(hw, 0.920, front + 0.02), &"metal", cream)
@@ -69,6 +68,7 @@ static func stove(root: Node3D) -> void:
 	P.solid(root, f, Vector3(-hw, 0.235, 0.0), Vector3(hw, 0.735, 0.10), &"metal", Color(0.05, 0.05, 0.05))
 	for s: float in [-1.0, 1.0]: P.solid(root, f, Vector3(minf(s * 0.235, s * hw), 0.235, 0.0), Vector3(maxf(s * 0.235, s * hw), 0.735, front), &"metal", cream)
 	_oven(root, f, front)
+	P.build_boxy(k, root, "Stove")
 
 
 static func _knob(k: Kit, at: Vector3, turn: float) -> void:
@@ -91,8 +91,7 @@ static func _oven(root: Node3D, f: Transform3D, front: float) -> void:
 	k.box(Vector3(w - 0.05, h - 0.06, 0.006), Vector3(0, h * 0.5, -deep + 0.001), P.m(k, &"gloss", Color(0.05, 0.05, 0.055)), 0.002)
 	P.bar(k, Vector3(-0.235, 0.505, 0.0), Vector3(0.235, 0.505, 0.0), 0.046, 0.0085, P.m(k, &"chrome"))
 	KitchenCloth.towel(k, Kit.put(-0.075, 0.5135, 0.046), 0.27, 0.36, 0.24, [Color(0.93, 0.91, 0.85), Color(0.62, 0.30, 0.24)], 0.0100)
-	var m := k.build(l, "Looks")
-	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	P._looks(l, k)
 	l.solid(Vector3(w, h, deep), Vector3(0, h * 0.5, -deep * 0.5), &"metal", Mats.color("gloss", P.CREAM))
 	l.handle = Vector3(0, 0.505, 0.05)
 	l.sound = &"oven"
@@ -113,7 +112,7 @@ static func _oven(root: Node3D, f: Transform3D, front: float) -> void:
 		for z: float in [0.125, 0.33, 0.535]: i.box(Vector3(0.445, 0.004, 0.004), Vector3(0, y - 0.003, z), P.m(i, &"chrome"), 0.0)
 	P.loft(i, Vector2(0.41, 0.36), 0.03, [[0.0, 0.0], [0.012, 0.028], [0.018, 0.028], [0.010, 0.026], [-0.004, 0.003], [-0.1, 0.002]], Vector3(0, 0.364, 0.33), P.m(i, &"black_metal"), 0.002, 4, true)
 	_behind(root, l, i)
-	P.solid(root, f, Vector3(-0.22, 0.350, 0.10), Vector3(0.22, 0.368, 0.54), &"metal")
+	P.inside([l], [P.solid(root, f, Vector3(-0.22, 0.350, 0.10), Vector3(0.22, 0.368, 0.54), &"metal")])
 
 
 ## Five inner faces of a box that is open to the front.
@@ -163,9 +162,9 @@ static func dishwasher(root: Node3D) -> void:
 	for i in 5: s.lathe([[0.0, 0.0], [0.028, 0.0], [0.034, 0.10], [0.032, 0.10], [0.026, 0.006], [0.0, 0.006]], Kit.put(-0.20 + i * 0.085, 0.636, 0.17 + 0.02 * (i % 2), 0, 180), P.m(s, &"glass"), 0.0008, 20)
 	for i in 3: s.lathe([[0.0, 0.0], [0.033, 0.0], [0.039, 0.006], [0.040, 0.084], [0.037, 0.086], [0.034, 0.010], [0.0, 0.008]], Kit.put(-0.16 + i * 0.11, 0.620, 0.40, 0, 180), P.m(s, &"glazed_ceramic", [Color(0.93, 0.90, 0.82), Color(0.80, 0.42, 0.30), Color(0.36, 0.48, 0.52)][i]), 0.0015, 24)
 	_behind(root, l, s)
-	P.solid(root, f, Vector3(-0.29, 0.0, 0.0), Vector3(0.29, 0.200, P.FACE), &"metal", Color(0.7, 0.7, 0.7))
+	P.solid(root, f, Vector3(-0.29, 0.0, 0.0), Vector3(0.29, 0.120, P.FACE), &"metal", Color(0.7, 0.7, 0.7))
 	P.solid(root, f, Vector3(-0.29, 0.200, 0.0), Vector3(0.29, P.TOP - P.STONE, 0.03), &"metal")
-	P.solid(root, f, Vector3(-0.26, 0.520, 0.05), Vector3(0.26, 0.534, 0.52), &"metal")
+	P.inside([l], [P.solid(root, f, Vector3(-0.29, 0.120, 0.0), Vector3(0.29, 0.200, P.FACE), &"metal"), P.solid(root, f, Vector3(-0.26, 0.520, 0.05), Vector3(0.26, 0.534, 0.52), &"metal")])
 	P.shade(root, f, Vector3(-0.29, 0.20, 0.0), Vector3(0.29, 0.88, 0.10), Color(0.7, 0.7, 0.7))
 
 
@@ -199,7 +198,6 @@ static func fridge(root: Node3D) -> void:
 	P.card(k, &"pizza", side * Kit.put(-0.13, 1.08, 0.001, 0, 0, 4.0), Vector2.ZERO, 0.012)
 	P.card(k, &"postcard", side * Kit.put(-0.46, 1.06, 0.001, 0, 0, -3.0))
 	for p: Array in [[-0.41, 0.922, 0], [-0.23, 0.930, 1], [-0.13, 1.142, 2], [-0.46, 1.098, 3]]: _magnet(k, side * Kit.put(p[0], p[1], 0.0015), p[2])
-	k.build(root, "Fridge")
 	var gi := Mats.color("gloss", P.CREAM)
 	for s: float in [-1.0, 1.0]: P.solid(root, f, Vector3(minf(s * hw, s * iw), 0.02, 0.0), Vector3(maxf(s * hw, s * iw), FH, FD), &"metal", gi)
 	P.solid(root, f, Vector3(-iw, 0.02, 0.0), Vector3(iw, FH, WALL), &"metal", gi)
@@ -208,6 +206,7 @@ static func fridge(root: Node3D) -> void:
 	P.solid(root, f, Vector3(-iw, SPLIT - 0.03, 0.0), Vector3(iw, SPLIT + 0.03, FD), &"metal", gi)
 	_cold(root, f, iw)
 	_ice(root, f, iw)
+	P.build_boxy(k, root, "Fridge")
 
 
 static func _magnet(k: Kit, at: Transform3D, kind: int) -> void:
@@ -258,23 +257,25 @@ static func _cold(root: Node3D, f: Transform3D, iw: float) -> void:
 		l.solid(Vector3(FW - 0.17, 0.010, 0.105), Vector3(FW * 0.5, y + 0.004, back - 0.053), &"plastic")
 		l.solid(Vector3(FW - 0.17, 0.055, 0.008), Vector3(FW * 0.5, y + 0.028, back - 0.107), &"plastic")
 	_door_food(k, back - 0.052)
-	k.build(l, "Looks")
+	P._looks(l, k)
 	# inside: white lining, glass shelves, two drawers
 	var i := Kit.new()
 	i.frame = f
 	var plastic := Color(0.93, 0.945, 0.95)
 	_hollow(i, Vector3(-iw + 0.001, 0.1005, WALL + 0.001), Vector3(iw - 0.001, SPLIT - 0.0305, FD), P.m(i, &"plastic", plastic))
+	var boards: Array[StaticBody3D] = []
 	for y: float in SHELVES:
 		i.box(Vector3(iw * 2.0 - 0.012, 0.005, 0.44), Vector3(0, y, 0.29), P.m(i, &"glass"), 0.0)
 		P.board(i, Vector3(-iw + 0.004, y - 0.009, 0.500), Vector3(iw - 0.004, y + 0.007, 0.514), P.m(i, &"plastic", plastic), 0.003)
 		for s: float in [-1.0, 1.0]: P.board(i, Vector3(minf(s * iw, s * (iw - 0.010)), y - 0.012, 0.07), Vector3(maxf(s * iw, s * (iw - 0.010)), y - 0.003, 0.51), P.m(i, &"plastic", plastic), 0.0)
-		P.solid(root, f, Vector3(-iw, y - 0.008, 0.06), Vector3(iw, y + 0.0025, 0.512), &"glass")
+		boards.append(P.solid(root, f, Vector3(-iw, y - 0.008, 0.06), Vector3(iw, y + 0.0025, 0.512), &"glass"))
 	for s: float in [-1.0, 1.0]:                         # drawers for vegetables
 		var cx := s * iw * 0.5
 		P.loft(i, Vector2(iw - 0.016, 0.40), 0.02, [[-0.01, 0.0], [0.0, 0.004], [0.0, 0.215], [-0.004, 0.215], [-0.004, 0.006], [-0.03, 0.005]], Vector3(cx, 0.106, 0.29), P.m(i, &"glass"), 0.003, 3, true)
 		P.board(i, Vector3(cx - iw * 0.5 + 0.006, 0.106, 0.492), Vector3(cx + iw * 0.5 - 0.006, 0.330, 0.506), P.m(i, &"plastic", plastic), 0.004)
 		P.board(i, Vector3(cx - 0.07, 0.292, 0.505), Vector3(cx + 0.07, 0.306, 0.522), P.m(i, &"plastic", plastic), 0.004)
-		P.solid(root, f, Vector3(cx - iw * 0.5, 0.10, 0.08), Vector3(cx + iw * 0.5, 0.335, 0.508), &"plastic")
+		boards.append(P.solid(root, f, Vector3(cx - iw * 0.5, 0.10, 0.08), Vector3(cx + iw * 0.5, 0.335, 0.508), &"plastic"))
+	P.inside([l], boards)
 	_food(i)
 	_behind(root, l, i)
 	var lamp := Node3D.new()                              # KitchenLife switches it with the door
@@ -350,7 +351,7 @@ static func _ice(root: Node3D, f: Transform3D, iw: float) -> void:
 	var k: Kit = parts[1]
 	k.box(Vector3(FW - 0.09, FH - SPLIT - 0.10, 0.016), Vector3(FW * 0.5, (FH - SPLIT) * 0.5, -0.060), P.m(k, &"plastic", Color(0.95, 0.96, 0.96)), 0.004)
 	k.slab(Vector3(0.075, 0.004, 0.020), 0.008, Kit.put(0.13, 0.405, 0.001, 0, 90), P.m(k, &"chrome"), 0.001)          # maker's plate
-	k.build(l, "Looks")
+	P._looks(l, k)
 	var i := Kit.new()
 	i.frame = f
 	_hollow(i, Vector3(-iw + 0.001, SPLIT + 0.0305, WALL + 0.001), Vector3(iw - 0.001, FH - 0.0565, FD), P.m(i, &"plastic", Color(0.95, 0.97, 1.0)))

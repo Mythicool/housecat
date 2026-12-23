@@ -6,7 +6,7 @@ extends Node3D
 ## The same format as HouseLight.HOURS: [on, off, brightness]
 const HOURS := {
 	&"bar_left": [[16.1, 22.2, 1.0]], &"bar_right": [[16.1, 22.2, 1.0]],
-	&"hood": [[6.7, 8.1, 0.7], [16.1, 22.4, 0.7], [22.4, 6.7, 0.10]],
+	&"hood": [[6.7, 8.1, 0.25], [16.1, 22.4, 0.25], [22.4, 6.7, 0.045]],
 }
 const SPOUT := Vector3(KitchenCabinets.SINK, KitchenParts.TOP + 0.212, -4.75)
 const SINK_FLOOR := 0.677
