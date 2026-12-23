@@ -40,8 +40,8 @@ func gather(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32A
 	if kind == &"hop": k = 0.32
 	var open := smoothstep(0.55, 1.2, r)
 	var sink := smoothstep(0.0, 0.6, r) * (1.0 - open * 0.8)
-	goal[P.HIPS] += Vector3(0.0, -0.092 * k * sink, 0.016 * sink)
-	goal[P.TURN].x = -0.05 * sink + open * k * (0.75 if kind != &"pounce" else 0.2)
+	goal[P.HIPS] += Vector3(0.0, -0.102 * k * sink, 0.018 * sink)                # the rump goes down first, the chest stays higher
+	goal[P.TURN].x = 0.09 * sink * k + open * k * (0.75 if kind != &"pounce" else 0.2)
 	goal[P.LOW].x = -0.16 * sink * k
 	goal[P.HIGH].x = -0.10 * sink * k
 	goal[P.NECK] = Vector3(0.05, 0.12, 0.0)
@@ -93,11 +93,11 @@ func fly(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32Arra
 	# the body points where it flies, and lands with the front paws first
 	var near := smoothstep(0.17, 0.02, left)
 	var nose := clampf(atan2(v.y, maxf(flat, 1.0)), -0.8, 1.15)
-	nose *= 0.92 if v.y > 0.0 else 0.75
+	nose *= 0.92 if v.y > 0.0 else 0.62
 	if kind == &"hop": nose *= 0.55
 	if kind == &"pounce": nose = nose * 0.6 + 0.1
-	if kind == &"down": nose = minf(nose, lerpf(-0.60, 0.0, smoothstep(0.0, 0.35, u)))       # it tips over the edge, the head stays below the hips
-	nose = lerpf(nose, -clampf(0.06 + hit * 0.055, 0.08, 0.38), near) if not wall else nose * (1.0 - near)
+	if kind == &"down": nose = minf(nose, lerpf(-0.62, -0.22, smoothstep(0.0, 0.5, u)))       # it tips over the edge, the head stays below the hips
+	nose = lerpf(nose, -clampf(0.05 + hit * 0.04, 0.08, 0.26), near) if not wall else nose * (1.0 - near)
 	var long := smoothstep(0.1, 0.9, flat * (_time + left)) * smoothstep(3.4, 1.0, absf(v.y))
 	var arch := lerpf(-0.10, 0.34, smoothstep(0.12, 0.5, u)) - 0.42 * long * sin(PI * clampf(u * 1.25, 0.0, 1.0))
 	arch = lerpf(arch, 0.12, near)
@@ -126,7 +126,7 @@ func fly(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32Arra
 		else:
 			var top := MID + turn * Vector3(0.022 * side, 0.026, -HALF - 0.055)
 			var a := top + turn * Vector3(0.012 * side, -0.135, -0.085)
-			var ahead := top + turn * Vector3(side * (0.008 + 0.045 * fall), -0.085 - 0.05 * fall, -0.205 + 0.07 * fall)
+			var ahead := top + turn * Vector3(side * (0.008 + 0.045 * fall), -0.066 - 0.07 * fall, -0.224 + 0.09 * fall)
 			p = a.lerp(ahead, smoothstep(0.02, 0.26, u))
 			var reach := top + (home - top).limit_length(0.262)
 			p = p.lerp(reach, smoothstep(0.52, 0.90, u))

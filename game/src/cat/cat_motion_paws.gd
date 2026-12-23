@@ -135,6 +135,7 @@ func tick(dt: float, x: Transform3D, goal: PackedVector3Array, now: PackedVector
 func _let_go(i: int) -> void:
 	foot[i] = rig.sole[i]
 	_blend[i] = 1
+	_nudge[i] = Vector3.ZERO
 	var sole := rig.paw[i] - foot[i] * Vector3(0.0, CatMotionRig.SOLE, 0.0)
 	var p := _x_was * sole
 	_find_floor(i, p)
@@ -143,7 +144,11 @@ func _let_go(i: int) -> void:
 		_put(i)
 		return
 	p = _x * sole                                         # it goes along with the body, also in the moment of a landing
-	_lift(i, p + _x.basis.y * maxf((_goal[i] - p).dot(_x.basis.y), 0.0), true)
+	_find_floor(i, p)
+	if hurry > 0.0 and (_goal[i] - p).dot(_x.basis.y) > -0.012:          # the body has pushed it onto the floor: there it stays
+		_way_to[i] = _x.basis * (foot[i] * Vector3.FORWARD)
+		_put(i)
+	else: _lift(i, p, true)
 
 
 ## The leg could not hold this paw in the last picture, even with the heel up.

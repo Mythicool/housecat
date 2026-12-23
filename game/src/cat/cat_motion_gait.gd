@@ -76,10 +76,13 @@ func sway(p: PackedVector3Array) -> void:
 		var c := bounce * cos(2.0 * front)
 		p[P.HIPS].y += h
 		p[P.TURN].x += (c - h) / CatMotionRig.BACK
+		# the tail follows the hips like a rope, each part a little later
+		p[P.TAIL_SIDE] += Vector3(0.05 * cos(w - 0.4), 0.13 * cos(w - 1.2), 0.26 * cos(w - 2.1)) * (a * lerpf(1.0, 0.7, trot))
+		p[P.TAIL_UP] += Vector3(0.02, 0.05 * cos(2.0 * hind - 0.8), 0.12 * cos(2.0 * hind - 1.7)) * (a * trot)
 	if gallop > 0.0:
 		var big := gallop * clampf(remap(absf(_speed), 2.4, 6.5, 0.72, 1.18), 0.6, 1.2)
 		var gather := cos(w - 0.93 * TAU)                # 1 all paws below the body .. -1 stretched
-		var arch := big * (0.21 + 0.37 * gather)         # at the other end the back is almost straight, not hollow
+		var arch := big * (0.24 + 0.42 * gather)         # at the other end the back is almost straight, not hollow
 		p[P.TURN].x += arch * 0.95
 		p[P.LOW].x -= arch * 1.05
 		p[P.HIGH].x -= arch * 0.80
@@ -90,6 +93,7 @@ func sway(p: PackedVector3Array) -> void:
 		p[P.TURN].x += (chest - back) / CatMotionRig.BACK
 		p[P.TURN].z += big * 0.05 * cos(w) * lead
 		p[P.NECK] += Vector3(-0.10, -0.10, 0.0) * big * gather
+		p[P.TAIL_UP] += Vector3(0.10 * cos(w - 0.2), 0.20 * cos(w - 1.1), 0.34 * cos(w - 2.0)) * big
 
 
 ## On a curtain or a post: one front paw pulls together with the hind paw across, while the other two reach.

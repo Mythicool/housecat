@@ -29,7 +29,6 @@ var head := Quaternion.IDENTITY
 var tail_at := Vector3.ZERO
 var root := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])     ## where each leg hangs: hip joint or shoulder blade
 var paw := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])      ## where the joint above the toes really came to
-var miss := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])                                         ## how far that is from the wish
 var miss_by := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])                                      ## how much longer the leg would have to be
 var tip := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])      ## the front of the pads
 var reach := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])                                        ## longest way from hip or shoulder joint to the joint above the toes
@@ -278,7 +277,6 @@ func leg(i: int, at: Vector3, foot: Quaternion, lay: float, flat: float, flex: f
 	paw[i] = from + d * far + low * l3
 	sole[i] = foot
 	tip[i] = paw[i] + f * TIP
-	miss[i] = paw[i].distance_to(at)
 
 
 ## Hands everything to the bones.

@@ -244,7 +244,7 @@ func _watch(dt: float) -> void:
 
 
 func _landed(fall_speed: float, _height: float) -> void:
-	_hit = clampf(fall_speed * 0.30, 0.12, 1.7)
+	_hit = clampf(fall_speed * 0.26, 0.12, 1.4)
 	_sink_v.x += _hit
 	_hit_in = 0.045
 
@@ -262,6 +262,7 @@ func _upright(goal: PackedVector3Array) -> void:
 		var joy := mood_happy + 0.17 * sin(_t * 0.13 + 0.6) + 0.14 * sin(_t * 0.31) - mood_scared - mood_annoyed
 		var flag := smoothstep(0.22, 0.72, joy) * (1.0 - cat.draw_crouch) * smoothstep(0.3, 0.6, cat.roof)
 		if title == &"push" or title == &"swat": flag *= 0.4
+		flag *= 1.0 - 0.62 * smoothstep(0.8, 1.7, absf(num[SPEED]))              # the faster it goes the lower it carries the tail
 		goal[P.TAIL_UP] = goal[P.TAIL_UP].lerp(Vector3(1.12, 1.42, 0.55), flag)
 		goal[P.TAIL_SIDE] = goal[P.TAIL_SIDE].lerp(Vector3(0.0, 0.06, 0.5), flag)
 		tail.shiver = smoothstep(0.8, 1.0, mood_happy) * flag
