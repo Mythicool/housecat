@@ -393,6 +393,9 @@ func _feel_edge(p: Vector3, mask: int) -> void:
 	if not cat.ray(e + Vector3.UP * 0.12, e + Vector3.DOWN * 0.2, mask).is_empty():
 		_edge = false
 		return
+	if _over_gap(e, dir, mask):
+		_edge = false
+		return
 	var deep := cat.ray(e, e + Vector3.DOWN * 3.0, mask)
 	_edge = true
 	_edge_drop = 3.0 if deep.is_empty() else p.y - float(deep.position.y)
@@ -401,6 +404,17 @@ func _feel_edge(p: Vector3, mask: int) -> void:
 		var d := Vector3(cos(i * PI / 4.0), 0.0, sin(i * PI / 4.0))
 		if not cat.ray(p + d * 0.12 + Vector3.UP * 0.05, p + d * 0.12 + Vector3.DOWN * 0.12, mask).is_empty(): held += d
 	_edge_out = -held.normalized() if held.length() > 0.5 else dir
+
+
+## The floor goes on behind a gap: a narrow one is walked over, a wider one is hopped over. e: the first place without a floor.
+func _over_gap(e: Vector3, dir: Vector3, mask: int) -> bool:
+	for d: float in [0.12, 0.24]:
+		var p := e + dir * d
+		var h := cat.ray(p + Vector3.UP * 0.09, p + Vector3.DOWN * 0.09, mask)
+		if h.is_empty() or h.normal.y < 0.82: continue
+		if d < 0.2: return true
+		return _go > 0.3 and cat.mode == Cat.Mode.GROUND and not cat.sneaking and not cat.stalking and dir.dot(_face.normalized()) > 0.8 and cat.leap.onto(h.position, h.collider, dir)
+	return false
 
 
 ## The free height over the nose, the back and the tail. The cat makes itself flat in time and cannot stand up below a sofa.

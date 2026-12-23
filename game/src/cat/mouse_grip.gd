@@ -69,7 +69,8 @@ func _input(e: InputEvent) -> void:
 	if not e is InputEventMouseMotion: return
 	var m := e as InputEventMouseMotion
 	if state == FREE:
-		if World.is_test: moved.emit(m.relative)      # tests send their own movements and must not hold the pointer of the person at the desk
+		# Tests must not hold the pointer of the person at the desk, and that person must not turn the view of a test: only movements without a place count, a real mouse always has one
+		if World.is_test and m.global_position == Vector2.ZERO: moved.emit(m.relative)
 		return
 	if state == SETTLE: return
 	if state == REAL:

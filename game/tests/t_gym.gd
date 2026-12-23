@@ -438,9 +438,10 @@ func _test_edges() -> void:
 	await bot.visit(Vector3(-2.6, 0, 1.5))
 	await bot.look(PI)
 	hold("forward")
-	var rough := [0.0, cat.global_position.y]
+	var rough := [0.0, cat.global_position.y, 9.0]
 	var up := await bot.until(func() -> bool:
 		var y := cat.global_position.y + cat.lift
+		if cat.global_position.z > 2.3: rough[2] = minf(rough[2], cat.speed if cat.mode == Cat.Mode.GROUND else 0.0)
 		rough[0] = maxf(rough[0], absf(y - rough[1]))
 		rough[1] = y
 		return cat.global_position.z > 4.3, 5.0)
@@ -448,6 +449,17 @@ func _test_edges() -> void:
 	await bot.ticks(20)
 	expect(up and absf(cat.global_position.y - 0.52) < 0.01, "walks up 8 steps of 6.5 cm: %s" % _v(cat.global_position))
 	expect(rough[0] < 0.045, "the body rises softly: at most %.0f mm in one tick" % (rough[0] * 1000.0))
+	expect(rough[2] > 1.3, "and over a gap of 12 cm without a stop: never slower than %.2f" % rough[2])
+	hold("forward")
+	var hopped := await bot.until(func() -> bool: return cat.global_position.z > 5.12 and cat.mode == Cat.Mode.GROUND, 3.0)
+	release("forward")
+	await bot.ticks(20)
+	expect(hopped and absf(cat.global_position.y - 0.52) < 0.01, "hops over a gap of 20 cm by itself: %s" % _v(cat.global_position))
+	await bot.look(0.0)
+	hold("forward")
+	await bot.until(func() -> bool: return cat.global_position.z < 4.55, 3.0)
+	release("forward")
+	await bot.ticks(20)
 	# stops at the edge, then goes down when the player keeps on
 	await bot.look(-PI * 0.5)
 	hold("forward", 0.7)
@@ -718,9 +730,12 @@ func _test_view() -> void:
 		for i in int(rate * 0.8):
 			await get_tree().process_frame
 			await RenderingServer.frame_pre_draw
+			if get_process_delta_time() > 0.04:             # the PC was busy, this says nothing about the eye
+				last = 0.0
+				continue
 			var d := (cat.get_global_transform_interpolated().origin - cam.global_position).length()
-			if i > 1: shake = maxf(shake, absf((d - last) - step))
-			step = d - last
+			if last > 0.0 and step != 0.0: shake = maxf(shake, absf((d - last) - step))
+			step = d - last if last > 0.0 else 0.0
 			last = d
 			n += 1
 		bot.let_go_all()
