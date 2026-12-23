@@ -1,0 +1,94 @@
+shader_type spatial;
+render_mode specular_schlick_ggx;
+// The skin of face and hands. Light goes a little way through it: red the farthest, so the edge of every shadow is warm. That is done in light(), without a pass of its own.
+#include "res://shaders/house/gi.gdshaderinc"
+#include "res://src/gen/sdf_mesher_lib.gdshaderinc"
+#include "moves.gdshaderinc"
+uniform vec3 skin_tone : source_color = vec3(0.80, 0.605, 0.50);
+uniform vec3 blush : source_color = vec3(0.80, 0.42, 0.34);
+uniform vec3 lip_tone : source_color = vec3(0.70, 0.40, 0.36);
+uniform vec3 freckle : source_color = vec3(0.55, 0.36, 0.25);
+uniform float freckles = 0.55;
+uniform float soft_gain = 1.25;          // faces count a little more in soft light than walls do, because everybody looks at them
+varying vec3 rest;
+varying vec4 mask;
+varying flat float piece;
+
+void vertex() {
+	rest = CUSTOM0.xyz;
+	piece = CUSTOM0.w;
+	mask = COLOR;
+	if (piece < 0.5) live_face(rest, CUSTOM1.xyz * 2.0 - 1.0, VERTEX, NORMAL);
+}
+
+void fragment() {
+	vec3 mm = rest * 1000.0, h = mm - vec3(0.0, 1606.0, -78.0), q = vec3(abs(h.x), h.yz);
+	float n1 = noise(mm * 0.05), n2 = noise(mm * 0.16), n3 = noise(mm * 0.7);
+	vec3 c = skin_tone * (1.0 + 0.05 * n1 + 0.04 * n2 + 0.03 * n3);
+	float rough = 0.50, shine = 0.42, shade = mix(0.45, 1.0, mask.r);
+	if (piece < 0.5) {
+		float red = 0.50 * exp(-dot(q - vec3(40.0, -30.0, -5.0), q - vec3(40.0, -30.0, -5.0)) / 420.0);              // cheeks
+		red += 0.42 * exp(-dot(q - vec3(5.0, -36.0, -38.0), q - vec3(5.0, -36.0, -38.0)) / 150.0);                    // tip of the nose
+		red += 0.35 * smoothstep(58.0, 72.0, q.x) * step(60.0, h.z);                                                    // ears
+		red += 0.12 * exp(-dot(q.xy - vec2(0.0, -98.0), q.xy - vec2(0.0, -98.0)) / 250.0);
+		c = mix(c, blush, clamp(red * (0.85 + 0.4 * n2), 0.0, 0.7));
+		vec2 under = (q.xy - vec2(30.0, -9.0)) / vec2(15.0, 7.0);
+		c *= 1.0 - vec3(0.10, 0.14, 0.12) * exp(-dot(under, under)) * step(h.z, 5.0);                                  // tired eyes
+		c *= 1.0 - vec3(0.10, 0.12, 0.12) * smoothstep(6.0, 1.0, abs(q.x - 31.0) * 0.25 + abs(h.y - 9.0)) * step(h.z, 2.0);
+		// freckles: small spots of many sizes over nose and cheeks
+		vec3 g = floor(mm * 0.36), f = fract(mm * 0.36) - 0.5, r = hash3(g);
+		float spot = smoothstep(0.36, 0.12, length(f - (r - 0.5) * 0.5) / (0.45 + 0.9 * r.y)) * step(0.56, r.x);
+		float zone = exp(-pow((h.y + 24.0) / 21.0, 2.0)) * smoothstep(66.0, 30.0, q.x) + 0.18 * smoothstep(10.0, 40.0, h.y);
+		c = mix(c, freckle, freckles * spot * zone * step(h.z, 20.0) * (0.4 + 0.6 * r.z));
+		float lip = lip_red(q);
+		c = mix(c, lip_tone * (1.0 + 0.10 * n2 + 0.10 * noise(vec3(h.x * 1.6, h.y * 0.25, 3.0))), lip * 0.80);
+		rough = mix(rough, 0.36, lip);
+		rough = mix(rough, 0.40, exp(-q.x * q.x / 160.0) * smoothstep(-50.0, -20.0, h.y));                              // forehead and nose shine
+		// inside of the mouth: dark, and darker towards the throat
+		c = mix(c, vec3(0.30, 0.085, 0.075) * mix(1.0, 0.12, smoothstep(-16.0, 12.0, h.z)), mask.b);
+		shade *= mix(1.0, 0.4, mask.b);
+		float line = exp(-pow(q.y - mouth_y(q.x), 2.0) / 0.9) * step(q.x, MOUTH) * step(h.z, 0.0);
+		c *= 1.0 - 0.55 * line * (1.0 - mask.b);
+		vec2 u = on_ball(q - vec3(EYE_X, 0.0, 0.0));                                                                    // the wet rim of the lids
+		float wet = step(length(q - vec3(EYE_X, 0.0, 0.0)), BALL + LID + 1.2) * smoothstep(1.1, 0.2, min(abs(u.y - lid_up(u.x)), abs(u.y - lid_down(u.x)))) * step(h.z, 0.0);
+		c = mix(c, vec3(0.62, 0.36, 0.32), wet * 0.6);
+		rough = mix(rough, 0.22, wet);
+		c *= mix(vec3(1.0), vec3(0.93, 0.90, 0.89), smoothstep(-118.0, -150.0, h.y));
+	} else {
+		c = mix(c, blush, 0.20 + 0.18 * n2);
+		c = mix(c, vec3(0.86, 0.66, 0.58), mask.g * 0.85);                                                              // nails
+		rough = mix(0.56, 0.28, mask.g);
+	}
+	// pores, only near the eye
+	float close = smoothstep(1.2, 0.3, -VERTEX.z);
+	vec3 bump = vec3(noise(mm * 1.9), noise(mm * 1.9 + 17.0), noise(mm * 1.9 + 41.0)) * close * 0.045 * (1.0 - mask.g);
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(bump, 0.0)).xyz);
+	ALBEDO = c;
+	ROUGHNESS = rough;
+	SPECULAR = shine;
+	AO = shade;
+	AO_LIGHT_AFFECT = 0.4;
+	LIGHT_VERTEX = VERTEX + NORMAL * 0.004;
+	if (gi_on > 0.5) {
+		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz), look = normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz);
+		float dim = gi_shade(wp, wn);
+		vec3 l = gi_light(wp, wn);
+		l = mix(l, l * vec3(1.12, 0.97, 0.90), 0.5) * dim * soft_gain;
+		IRRADIANCE = vec4(l, 1.0);
+		RADIANCE = vec4(gi_mirror(wp, reflect(look, wn), rough) * dim, 1.0);
+	}
+}
+
+void light() {
+	vec3 n = NORMAL, h = normalize(LIGHT + VIEW);
+	float nl = dot(n, LIGHT);
+	vec3 wrap = vec3(0.30, 0.13, 0.08);                                                    // how far around the edge the light creeps
+	vec3 d = clamp((vec3(nl) + wrap) / ((1.0 + wrap) * (1.0 + wrap)), 0.0, 1.0);
+	float open_ = smoothstep(0.0, 1.0, ATTENUATION);
+	vec3 sss = vec3(ATTENUATION) + vec3(0.10, 0.02, 0.0) * ATTENUATION * (1.0 - open_);
+	DIFFUSE_LIGHT += LIGHT_COLOR * sss * d / PI;
+	float nh = clamp(dot(n, h), 0.0, 1.0), a = ROUGHNESS * ROUGHNESS, a2 = a * a, k = nh * nh * (a2 - 1.0) + 1.0;
+	float f = 0.028 + 0.972 * pow(1.0 - clamp(dot(LIGHT, h), 0.0, 1.0), 5.0);
+	float v = 0.25 / max(mix(clamp(nl, 0.0, 1.0), 1.0, a) * mix(clamp(dot(n, VIEW), 0.0, 1.0), 1.0, a), 0.05);
+	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * SPECULAR_AMOUNT * min(a2 / (PI * k * k) * v * f, 8.0) * clamp(nl, 0.0, 1.0);
+}
