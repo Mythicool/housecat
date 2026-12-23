@@ -1,6 +1,6 @@
 // The shape of the cat as distance functions. Millimetres inside, metres outside. x to the right, y up, -z ahead, rest pose.
 // The skin is modelled without fur: the coat adds 3 mm on the face and paws and up to 9 mm on the body.
-// PART 0: the whole skin without the lower jaw. PART 1: the lower jaw.
+// PART 0: the whole skin without the lower jaw. PART 1: the lower jaw. PART 2: like 0, but without the bed of the nose, for the coat.
 // map leaves the distances to trunk, front legs, hind legs and tail in more[0..3] for the bone weights.
 // The joints (J_HEAD, B_HEAD ...) come from cat_body_bones.gd.
 
@@ -77,8 +77,8 @@ float head_full(vec3 q) {
 	d = smin(d, ell(q - vec3(23.0, 4.0, 11.0), vec3(9.0, 11.0, 12.0)), 2.5);            // temple
 	d = smin(d, ell(q - vec3(20.0, -16.5, 16.0), vec3(13.5, 12.5, 16.0)), 3.5);         // cheek
 	d = smin(d, ell(q - vec3(14.0, 12.0, 3.0), vec3(9.0, 6.0, 8.0)), 2.5);              // brow
-	d = smin(d, cone(q, vec3(0.0, 0.4, -6.0), vec3(0.0, -8.0, -21.5), 6.4, 4.8), 2.6);  // bridge of the nose
-	d = smin(d, ell(q - vec3(7.0, -14.2, -17.0), vec3(7.6, 6.4, 9.8)), 1.1);            // whisker pads
+	d = smin(d, flat_cone(q, vec3(0.0, 0.6, -5.0), vec3(0.0, -7.4, -20.6), 8.2, 5.4, vec3(0, 1, 0), 0.72), 2.4);  // bridge of the nose
+	d = smin(d, ell(q - vec3(7.0, -14.2, -17.0), vec3(7.8, 6.8, 9.7)), 1.2);            // whisker pads
 	d = smin(d, ell(q - vec3(0.0, -23.6, -14.0), vec3(7.4, 5.2, 8.2)), 1.0);            // chin
 	d = smax(d, -cone(q, vec3(0.0, -12.0, -28.5), vec3(0.0, -19.0, -26.5), 1.0, 1.0), 0.8);  // cleft of the upper lip
 	return smin(d, ball(q - vec3(18.0, 0.0, 0.0), 12.3), 1.2);                           // lids over the eyeball
@@ -90,7 +90,7 @@ float mouth_room(vec3 q) { return ell(q - vec3(0.0, -17.5, -9.0), vec3(7.5, 5.5,
 
 float upper_head(vec3 q) {
 	float d = smax(head_full(q), -jaw_part(q), mix(0.28, 0.12, smoothstep(-8.0, -1.0, mouth_back(q))));
-	d = smax(d, -(nose_solid(q) - 0.05), 0.35);                                    // a bed for the leather of the nose
+	if (PART != 2) d = smax(d, -max(nose_outline(q.xy) - 0.05, q.z + 18.0), 0.35);                 // a bed for the leather of the nose
 	return max(d, -mouth_room(q));
 }
 
@@ -118,7 +118,7 @@ float eye_opening(vec3 e) {
 	vec3 k = eye_space(e);
 	vec2 u = k.xy / max(k.z, 2.0) * 10.5;
 	float d = max(u.y - lid_up(u.x), lid_down(u.x) - u.y) * 0.75;
-	return max(max(d, abs(u.x + 0.2) - EYE_WIDE), max(-k.z, length(e) - 15.0));
+	return max(smax(d, abs(u.x + 0.2) - EYE_WIDE + 0.45, 0.8), max(-k.z, length(e) - 15.0));
 }
 
 float front_leg(vec3 q) {
@@ -276,6 +276,10 @@ void paint(inout Point o) {
 	weigh_tail(p, tail_);
 
 	float head_ = gate(14.0, dot(p - J_HEAD - vec3(0.0, 0.0, 6.0), normalize(vec3(0.0, 0.45, -0.89)))) * rest;
+	// a coat fills the creases between the muscles: away from face and paws it follows a softer shape than the skin
+	n = normalize(mix(n, soft, 0.9 * (1.0 - 0.8 * head_) * smoothstep(18.0, 60.0, p.y) * (1.0 - 0.6 * tail_)));
+	nq = vec3(p.x < 0.0 ? -n.x : n.x, n.yz);
+	o.n = n;
 	float under = smoothstep(-0.25, -0.85, n.y);
 
 	// the lie of the fur: back along the body, more and more down towards the legs, so that no border shows between body and leg
@@ -290,11 +294,12 @@ void paint(inout Point o) {
 	vec3 down_front = mix(vec3(0.0, -0.32, 0.95), vec3(0.0, -1.0, 0.25), smoothstep(228.0, 128.0, p.y));
 	down_front = mix(down_front, vec3(0.0, -0.75, -0.65), smoothstep(34.0, 16.0, p.y));
 	down_front = mix(down_front, vec3(0.0, -0.25, -1.0), clamp(smoothstep(20.0, 8.0, p.y) + smoothstep(-90.0, -100.0, p.z) * step(p.y, 30.0), 0.0, 1.0));
-	lie = mix(lie, normalize(down_front), front);
+	// the hair turns over a wider strip than the skin moves, or the light would draw a border
+	lie = mix(lie, normalize(down_front), max(front, gate(34.0, g_trunk - g_front) * step(p.z, 0.0) * apart) * (1.0 - head_));
 	vec3 down_hind = mix(vec3(0.0, -0.28, 0.96), vec3(0.0, -0.80, 0.60), smoothstep(222.0, 128.0, p.y));
 	down_hind = mix(down_hind, vec3(0.0, -1.0, -0.2), smoothstep(80.0, 60.0, p.y));
 	down_hind = mix(down_hind, vec3(0.0, -0.25, -1.0), clamp(smoothstep(20.0, 8.0, p.y) + smoothstep(126.0, 116.0, p.z) * step(p.y, 30.0), 0.0, 1.0));
-	lie = mix(lie, normalize(down_hind), hind);
+	lie = mix(lie, normalize(down_hind), max(hind, gate(40.0, g_trunk - g_hind) * step(0.0, p.z) * apart * (1.0 - tail_)));
 	lie = mix(lie, normalize(TAIL_STEP), tail_);
 	if (p.x < 0.0) lie.x = -lie.x;
 

@@ -4,9 +4,9 @@ render_mode shadows_disabled;
 // Eye space: millimetres, -z is where the eye looks, y up.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "eye_shape.gdshaderinc"
-uniform vec3 iris_inner : source_color = vec3(0.73, 0.50, 0.21);
-uniform vec3 iris_middle : source_color = vec3(0.63, 0.60, 0.27);
-uniform vec3 iris_outer : source_color = vec3(0.38, 0.51, 0.29);
+uniform vec3 iris_inner : source_color = vec3(0.60, 0.37, 0.16);
+uniform vec3 iris_middle : source_color = vec3(0.50, 0.49, 0.24);
+uniform vec3 iris_outer : source_color = vec3(0.29, 0.42, 0.26);
 uniform vec3 shine_back : source_color = vec3(0.55, 1.0, 0.60);
 uniform float pupil = 0.35;
 uniform float shut = 0.0;

@@ -6,7 +6,7 @@ render_mode cull_back;
 #include "marks.gdshaderinc"
 #include "coat.gdshaderinc"
 uniform vec3 skin_dark : source_color = vec3(0.17, 0.155, 0.165);
-uniform vec3 skin_ear : source_color = vec3(0.47, 0.385, 0.38);
+uniform vec3 skin_ear : source_color = vec3(0.435, 0.375, 0.375);
 uniform vec3 skin_mouth : source_color = vec3(0.58, 0.32, 0.31);
 varying vec3 rest;
 varying vec4 mask;
@@ -38,11 +38,14 @@ void fragment() {
 		vec3 e = to_ear(vec3(abs(h.x), h.yz));
 		float deep = smoothstep(26.0, -6.0, e.y);
 		vec3 ear = mix(skin_ear, skin_ear * vec3(0.42, 0.33, 0.34), deep) * (1.0 + 0.10 * noise(mm * 0.9) + 0.08 * noise(mm * 3.1));
-		ear = mix(ear, fur_pale * 0.8, smoothstep(-3.5, -0.5, ear_leaf(e).y) * 0.6);      // fine hair near the rim
+		// folds of the gristle: two ridges run up from the opening, dark between them
+		float fold_ = sin((e.x + 0.12 * e.y) * 0.55 + 1.2 * noise(vec3(e.xy * 0.10, 2.0))) * smoothstep(22.0, 4.0, e.y);
+		ear *= 1.0 + 0.24 * fold_;
+		ear = mix(ear, fur_pale * 0.8, smoothstep(-5.0, -0.5, ear_leaf(e).y) * 0.75);     // fine hair near the rim
 		bare = mix(bare, ear, open_.y);
 		AO = mix(1.0, mix(1.0, 0.25, deep), open_.y);
 		AO_LIGHT_AFFECT = 0.6;
-		BACKLIGHT = vec3(0.16, 0.035, 0.022) * smoothstep(4.0, 16.0, e.y) * step(ear_leaf(e).y, 2.0);
+		BACKLIGHT = vec3(0.13, 0.035, 0.025) * smoothstep(4.0, 16.0, e.y) * step(ear_leaf(e).y, 2.0);
 	}
 	float naked = max(bald, open_.y);
 	ALBEDO = mix(c, bare, naked);

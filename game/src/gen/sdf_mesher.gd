@@ -10,13 +10,15 @@ extends RefCounted
 ## The shape text is plain GLSL with two functions. Lengths are metres, the inside is negative. The helpers of sdf_mesher_lib are there.
 ##   float map(vec3 p)
 ##   void paint(inout Point o)   reads o.p o.n, may set o.along (lie of the fur) o.color o.custom0 o.custom1 o.uv, adds to weight_of[bone]
-## paint must not call map (that doubles the compile time). It gets "sky" (0 in a furrow .. 1 open) and the numbers that map left in more[].
+## paint must not call map (that doubles the compile time). It gets "sky" (0 in a furrow .. 1 open), "soft" (a normal without small folds) and
+## the numbers that map left in more[].
 ## One text can hold several shapes: PART is the number given as "part" (0, 1, ...), one compiled program serves them all.
 
 const PASSES := preload("res://src/gen/sdf_mesher.gdshaderinc")
 const LIB := preload("res://src/gen/sdf_mesher_lib.gdshaderinc")
 const ROOM := 1 << 21            ## most vertices of one raw mesh
 const SKY := 0.005               ## how far above the skin "sky" looks, metres
+const SOFT := 0.007              ## "soft" is the normal of the shape seen over this distance, small folds vanish in it
 
 static var _rd: RenderingDevice  ## one device of our own for all meshers, so nothing waits for the picture
 
@@ -32,7 +34,7 @@ func _init(shape: String, bones := 1, extras := 1) -> void:
 	_extras = maxi(extras, 1)
 	_head = "#define BONES %d\n#define MORE %du\n%s\n" % [maxi(bones, 1), _extras, LIB.code] \
 		+ "struct Point { vec3 p; vec3 n; vec3 along; vec4 color; vec4 custom0; vec4 custom1; vec4 uv; };\n" \
-		+ "float weight_of[BONES];\nfloat more[MORE];\nfloat sky = 1.0;\nint part_ = 0;\n#define PART part_\n" + shape + "\n"
+		+ "float weight_of[BONES];\nfloat more[MORE];\nfloat sky = 1.0;\nvec3 soft;\nint part_ = 0;\n#define PART part_\n" + shape + "\n"
 	if _rd == null: _rd = RenderingServer.create_local_rendering_device()
 
 
@@ -134,9 +136,13 @@ func paint(pos: PackedVector3Array, part := 0) -> Array:
 	var rb := _buffer(n * 34 * 4)
 	var sb := _buffer(n * 20)
 	var kb := _buffer(n * (_extras + 1) * 4)
-	_ask(vb, sb, n, kb)
+	var wide_a := _buffer(n * 20)
+	var wide_b := _buffer(n * 20)
+	_ask(vb, wide_a, n, kb, SOFT)
+	_ask(vb, wide_b, n, kb, -SOFT)
+	_ask(vb, sb, n, kb, _step)
 	_run(1, {0: vb, 1: sb, 3: vb, 7: kb}, Vector4i(256, 256, ceili(n / 65536.0), n), Vector4(SKY, _step, 0, 0), Vector3i(64, 64, ceili(n / 262144.0)), 2)
-	_run(5, {1: sb, 3: vb, 6: rb, 7: kb}, Vector4i(0, 0, 0, n), Vector4(0, _step, 0, 0), Vector3i(ceili(n / 64.0), 1, 1))
+	_run(5, {1: sb, 3: vb, 6: rb, 7: kb, 8: wide_a, 9: wide_b}, Vector4i(0, 0, 0, n), Vector4(0, _step, 0, 0), Vector3i(ceili(n / 64.0), 1, 1))
 	if failed: return _clear([])
 	var b := _rd.buffer_get_data(rb)
 	var a := []
@@ -251,14 +257,14 @@ func _settle(vertices: RID, n: int, turns: int) -> void:
 	var sb := _buffer(n * 20)
 	var kb := _buffer(n * (_extras + 1) * 4)
 	for turn in turns:
-		_ask(vertices, sb, n, kb)
+		_ask(vertices, sb, n, kb, _step)
 		_run(4, {1: sb, 3: vertices}, Vector4i(0, 0, 0, n), Vector4(0, _step, 0, 0), Vector3i(ceili(n / 64.0), 1, 1))
 
 
 ## Distances around every vertex: five for each, into the buffer "to".
-func _ask(vertices: RID, to: RID, n: int, known: RID) -> void:
+func _ask(vertices: RID, to: RID, n: int, known: RID, step: float) -> void:
 	var g := Vector4i(256, 256, ceili(n * 5 / 65536.0), n)
-	_run(1, {0: vertices, 1: to, 3: vertices, 7: known}, g, Vector4(0, _step, 0, 0), Vector3i(64, 64, ceili(g.z / 4.0)), 1)
+	_run(1, {0: vertices, 1: to, 3: vertices, 7: known}, g, Vector4(0, step, 0, 0), Vector3i(64, 64, ceili(g.z / 4.0)), 1)
 
 
 ## The grid lines of one axis. They stand closer together where "fine" says so.

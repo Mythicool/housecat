@@ -62,7 +62,7 @@ static func _skin() -> Array:
 
 static func _coat() -> Array:
 	var m := _mesher()
-	var a := m.mesh({"bounds": SKIN_BOX, "cell": 0.0040, "triangles": 7000, "error": 0.0010, "detail": [
+	var a := m.mesh({"part": 2, "bounds": SKIN_BOX, "cell": 0.0040, "triangles": 7000, "error": 0.0010, "detail": [
 		{"bounds": HEAD_BOX, "cell": 0.0012, "triangles": 6500, "error": 0.00035, "detail": [
 			{"bounds": EYE_BOX, "cell": 0.0008, "triangles": 3600, "error": 0.0001}]},
 		{"bounds": FRONT_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004},
@@ -86,7 +86,7 @@ static func _whiskers() -> Array:
 
 static func _face_hair() -> Array:
 	var m := _mesher()
-	return SdfMesher.joined(CatBodyHair.roots(m, HEAD_BOX, FACE_CELL), CatBodyHair.roots(m, _jaw_box(), FACE_CELL, 1))
+	return SdfMesher.joined(CatBodyHair.roots(m, HEAD_BOX, FACE_CELL, 2), CatBodyHair.roots(m, _jaw_box(), FACE_CELL, 1))
 
 
 ## The lower jaw is a shape of its own, so that it can open. It ends inside the cheeks.

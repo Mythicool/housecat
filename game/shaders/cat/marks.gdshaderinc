@@ -3,16 +3,19 @@
 
 // The leather of the nose: a flat shield with round edges, wide above, narrow at the lip. The nostrils are commas at its lower sides.
 float nostril(vec3 q) {
-	float d = cone(q, vec3(3.1, -9.5, -31.0), vec3(3.0, -8.4, -24.5), 0.95, 0.7);
-	d = smin(d, cone(q, vec3(3.6, -8.9, -30.4), vec3(5.0, -7.9, -28.6), 0.55, 0.30), 0.15);
-	return min(d, cone(q, vec3(3.4, -9.6, -30.0), vec3(6.6, -10.2, -26.0), 0.48, 0.28));
+	float d = cone(q, vec3(3.3, -9.4, -31.0), vec3(3.1, -8.4, -24.5), 0.78, 0.6);
+	return smin(d, min(cone(q, vec3(3.7, -9.2, -30.2), vec3(5.2, -8.7, -28.0), 0.66, 0.55), cone(q, vec3(5.2, -8.7, -28.0), vec3(6.6, -7.2, -25.4), 0.55, 0.36)), 0.12);
 }
-float nose_solid(vec3 h) {
-	vec2 p = vec2(abs(h.x), h.y);
+float nose_outline(vec2 p) {
+	p.x = abs(p.x);
 	float d = p.y + 3.7 + 0.030 * p.x * p.x;
 	d = smax(d, dot(p - vec2(4.9, -4.4), vec2(0.90, 0.436)), 0.45);
 	d = smax(d, dot(p - vec2(6.3, -7.6), vec2(0.96, -0.28)), 0.45);
-	d = smax(d, dot(p - vec2(5.4, -10.0), vec2(0.60, -0.80)), 0.35);
+	return smax(d, dot(p - vec2(5.4, -10.0), vec2(0.60, -0.80)), 0.35);
+}
+float nose_solid(vec3 h) {
+	vec2 p = vec2(abs(h.x), h.y);
+	float d = nose_outline(p);
 	float front = -28.7 + p.x * p.x * 0.032 + (p.y + 7.8) * (p.y + 7.8) * 0.030 - 0.5 * exp(-(p.x - 4.6) * (p.x - 4.6) * 0.5) * smoothstep(-6.0, -8.5, p.y);
 	d = smax(d, (front - h.z) * 0.94, 0.55);
 	d = max(d, h.z + 18.0);
@@ -56,7 +59,7 @@ vec2 bare_at(vec3 h) {
 	if (r < 15.0 && h.z < -3.0) {
 		vec3 k = eye_space(e);
 		vec2 u = k.xy / max(k.z, 2.0) * 10.5;
-		float d = max(max(u.y - lid_up(u.x), lid_down(u.x) - u.y) * 0.75, abs(u.x + 0.2) - EYE_WIDE);
+		float d = smax(max(u.y - lid_up(u.x), lid_down(u.x) - u.y) * 0.75, abs(u.x + 0.2) - EYE_WIDE + 0.45, 0.8);
 		bald = max(smoothstep(0.85, 0.45, d), step(r, 11.4));
 	}
 	if (h.z < -14.0) {
@@ -71,4 +74,11 @@ vec2 bare_at(vec3 h) {
 		ear = smoothstep(-0.35, 0.35, leaf.x) * step(leaf.x, 14.0) * step(leaf.y, 1.5) * step(-7.0, a.y) * step(a.z, 3.2);
 	}
 	return vec2(bald, ear);
+}
+
+// How deep a place lies in the furrows between the toes, 0..1. p: rest place, millimetres. The paws stand at J_TOES and J_FOOT.
+float toe_gap(vec3 p) {
+	vec3 q = vec3(abs(p.x), p.yz) - (p.z < 0.0 ? vec3(33.0, 0.0, -93.0) : vec3(35.0, 0.0, 128.0));
+	float w = mix(5.6, 7.2, smoothstep(0.0, -14.0, q.z)), k = clamp(round(q.x / w), -1.0, 1.0);
+	return smoothstep(1.7, 0.3, abs(q.x - w * k)) * smoothstep(-1.0, -9.0, q.z) * smoothstep(25.0, 17.0, p.y);
 }

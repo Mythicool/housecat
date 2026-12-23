@@ -39,7 +39,7 @@ void vertex() {
 	hair = normalize(m * (n * sin(now) + t * cos(now)));
 	lean = vec4(m * (t * (cos(bend) * h - cos(bend0) * low) * long_), h - low);
 	root = vec4(CUSTOM0.xyz, h);
-	if (h > 1.0 + 1.0 / many || long_ < 0.0004) VERTEX = vec3(0.0 / 0.0);
+	if (h > 1.0 + 1.0 / many || long_ < 0.0002) VERTEX = vec3(0.0 / 0.0);
 }
 
 // Looks up the hair at a root place. Returns its height (r) and number (g). The tips lean to the middle of their tuft.
@@ -54,7 +54,9 @@ void fragment() {
 	vec3 at = root.xyz;
 	vec4 tuft = texture(tufts, at / tuft_tile);
 	float lump = texture(tufts, at / (tuft_tile * 3.1) + 0.37).a;
-	tuft.a = mix(0.66, 1.04, tuft.a) * mix(0.80, 1.10, lump);       // tufts and larger lumps of uneven height
+	tuft.a = mix(0.70, 1.02, tuft.a) * mix(0.84, 1.08, lump);       // tufts and larger lumps of uneven height
+	float gap_ = part.y > 0.5 && at.y < 0.026 ? toe_gap(at * 1000.0) : 0.0;
+	tuft.a *= 1.0 - 0.55 * gap_;
 	vec2 s = strand(at, h, tuft);
 	if (h > s.x && STEPS > 0) {
 		// Between this layer and the next one down: follow the line of sight, so a hair is a line and not a row of dots.
@@ -71,7 +73,7 @@ void fragment() {
 			if (h <= s.x) { at += shift * f; break; }
 		}
 	}
-	if (h > s.x || long_ < 0.0005) discard;
+	if (h > s.x || long_ < 0.00025) discard;
 	if (part.x > 0.5) {
 		vec2 bare = bare_at(root.xyz * 1000.0 - vec3(0.0, EYE_AT.yz));
 		if (max(bare.x, bare.y) > 0.5) discard;
@@ -79,7 +81,7 @@ void fragment() {
 	float tip = h / s.x;
 	float seam = smoothstep(0.0, 0.20, s.x - h);              // a hair is round: its sides turn away and are darker
 	float calm = 0.72 * part.x;                               // on the face the single hairs do the drawing
-	ALBEDO = hair_color(at * 1000.0, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.50, 1.06, seam), 0.90, calm) * mix(1.0, 0.45, wet) * mix(0.55, 1.0, part.w);
+	ALBEDO = hair_color(at * 1000.0, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.62, 1.05, seam), 0.90, calm) * mix(1.0, 0.45, wet) * mix(0.55, 1.0, part.w) * (1.0 - 0.6 * gap_);
 	// From far away single hairs melt together. Then what counts is how the coat looks on average: mostly tips.
 	float melt = smoothstep(0.22, 0.75, length(dFdx(root.xyz)) * 1000.0);
 	cover_ = mix((1.0 - h) * long_ * 1000.0, 3.2, melt * 0.85);

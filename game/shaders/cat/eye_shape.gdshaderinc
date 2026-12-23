@@ -18,5 +18,5 @@ vec3 eye_space_back(vec3 k) {
 	c = cos(EYE_OUT);
 	return vec3(c * e.x - s * e.z, e.y, c * e.z + s * e.x);
 }
-float lid_up(float u) { float s = clamp((u + 0.2) / EYE_WIDE, -1.0, 1.0); return 7.0 * pow(1.0 - s * s, 0.62) * (1.0 + 0.16 * s); }
-float lid_down(float u) { float s = clamp((u + 0.2) / EYE_WIDE, -1.0, 1.0); return -6.6 * pow(1.0 - s * s, 0.72) * (1.0 - 0.10 * s) - 1.1 * smoothstep(-5.0, -10.0, u); }
+float lid_up(float u) { float s = clamp((u + 0.2) / EYE_WIDE, -1.0, 1.0); return 6.3 * pow(1.0 - s * s, 0.60) * (1.0 + 0.20 * s); }
+float lid_down(float u) { float s = clamp((u + 0.2) / EYE_WIDE, -1.0, 1.0); return -6.6 * pow(1.0 - s * s, 0.72) * (1.0 - 0.10 * s) - 1.5 * smoothstep(-5.0, -10.0, u); }

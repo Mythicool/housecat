@@ -44,6 +44,8 @@ layout(set = 0, binding = 4, std430) restrict writeonly buffer Faces { uint face
 #endif
 #if PASS == 5
 layout(set = 0, binding = 6, std430) restrict writeonly buffer Paint { float result[]; };
+layout(set = 0, binding = 8, std430) restrict readonly buffer WideA { float wide_a[]; };
+layout(set = 0, binding = 9, std430) restrict readonly buffer WideB { float wide_b[]; };
 #endif
 #if PASS == 1 || PASS == 5
 layout(set = 0, binding = 7, std430) restrict buffer Known { float known[]; };      // for every vertex: sky, then more[]
@@ -163,6 +165,9 @@ void main() {
 	o.uv = vec4(0.0);
 	for (int b = 0; b < BONES; b++) weight_of[b] = 0.0;
 	part_ = mode.x;
+	soft = vec3(0.0);
+	for (uint k = 0u; k < 4u; k++) soft += tetra(k) * (wide_a[i * ASKS + k] - wide_b[i * ASKS + k]);
+	soft = normalize(soft);
 	sky = known[i * (MORE + 1u)];
 	for (uint k = 0u; k < MORE; k++) more[k] = known[i * (MORE + 1u) + 1u + k];
 	paint(o);

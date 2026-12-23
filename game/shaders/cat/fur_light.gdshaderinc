@@ -9,7 +9,7 @@ void light() {
 	float self = exp(-cover_ * 0.055 / max(nl + 0.25, 0.22));                 // the fur above takes light away
 	float tl = dot(t, l), across = sqrt(max(1.0 - tl * tl, 0.0));
 	float wrap = clamp((nl + 0.30) / 1.30, 0.0, 1.0);
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * self * wrap * mix(1.0, across, 0.45) / PI;
+	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * self * wrap * mix(1.0, across, 0.28) / PI;
 	vec3 h = normalize(l + v);
 	float a = dot(normalize(t + n * 0.10), h), b = dot(normalize(t - n * 0.18), h);      // two bands, one towards the tip, one towards the root
 	float gloss = pow(max(1.0 - a * a, 0.0), 55.0) * 0.016 + pow(max(1.0 - b * b, 0.0), 14.0) * 0.006;
