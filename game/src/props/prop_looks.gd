@@ -7,6 +7,9 @@ class Look:
 	var fill: ArrayMesh              ## what is inside: tea, soil with a plant. null when there is nothing
 	var shade: ArrayMesh             ## all parts in one, only for the shadow. null when the mesh has one part anyway
 	var fill_shade: ArrayMesh
+	var dark_v := PackedVector3Array()         ## the points of everything that throws a shadow, and three numbers for each triangle: RestingShadows puts many things into one mesh
+	var dark_tri := PackedVector3Array()
+	var dark_body := 0               ## so many of these points belong to the thing itself, the rest to what is inside
 	var fit := Vector3.ONE           ## the mesh is drawn with this scale, so that it fills the size that the room asked for
 	var box := AABB()                ## after fitting
 	var shapes: Array = []           ## [Shape3D, Transform3D] ...
@@ -40,8 +43,9 @@ static func _make(kind: StringName, o: Dictionary) -> Look:
 	l.mesh = k.mesh()
 	l.fill = f.mesh()
 	if l.fill.get_surface_count() == 0: l.fill = null
-	l.shade = _shade(k)
-	l.fill_shade = _shade(f)
+	l.shade = _shade(k, l)
+	l.dark_body = l.dark_v.size()
+	l.fill_shade = _shade(f, l)
 	var b := l.mesh.get_aabb()
 	if o.get("size") is Vector3 and not o.get("upright", false):
 		var want: Vector3 = o.size
@@ -56,7 +60,7 @@ static func _make(kind: StringName, o: Dictionary) -> Look:
 
 
 ## A lamp draws every material of a thing again for its shadow. One plain mesh for all of them is enough. Glass throws none.
-static func _shade(k: Kit) -> ArrayMesh:
+static func _shade(k: Kit, l: Look) -> ArrayMesh:
 	var v := PackedVector3Array()
 	var tri := PackedVector3Array()
 	var parts := 0
@@ -67,6 +71,8 @@ static func _shade(k: Kit) -> ArrayMesh:
 		v.append_array(b.v)
 		tri.append_array(Transform3D(Basis.IDENTITY, Vector3(base, base, base)) * b.tri)
 		parts += 1
+	l.dark_tri.append_array(Transform3D(Basis.IDENTITY, Vector3.ONE * l.dark_v.size()) * tri)
+	l.dark_v.append_array(v)
 	if parts < 2: return null
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)

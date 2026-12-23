@@ -4,6 +4,7 @@ extends Node
 ##  1. gather(): all furniture of a room that never moves throws its shadow with one plain mesh. Parts of a Leaf, nodes with a script and lamp shades keep their own.
 ##  2. Every room has a picture layer (BIT). A room into which the sun or the moon does not shine throws no shadow for them. Rays from the windows through arches and doors find that out.
 ##     A loose thing is on the layer of its room while it sleeps. Whatever moves or is new is on layer 1 and always throws its shadow.
+##  3. The loose things of a room that lie still throw one shadow together, see RestingShadows.
 
 const BIT := {&"kitchen": 1 << 2, &"utility": 1 << 3, &"bath": 1 << 4, &"office": 1 << 5, &"hall": 1 << 6, &"entry": 1 << 6, &"living": 1 << 7, &"bedroom": 1 << 8}
 const ROOMS := 0x1FC             ## all of these layers
@@ -30,6 +31,9 @@ var _before := [0, 0]
 func _ready() -> void:
 	name = "RoomShadows"
 	process_priority = 91
+	World.booted.connect(func() -> void:
+		for i in 2: await get_tree().physics_frame                 # Props.calm lays everything to rest at the same signal
+		gather_loose(), CONNECT_ONE_SHOT)
 	for n: StringName in Plan.OPENINGS:
 		var o: Dictionary = Plan.OPENINGS[n]
 		if Shell.is_outer(o): _windows.append({"frame": Shell.frame(o), "wide": Shell.width(o) + 0.06, "sill": o.sill, "head": o.head})
@@ -78,10 +82,7 @@ func _gather(root: Node3D, bit: int) -> void:
 	a[Mesh.ARRAY_INDEX] = PackedInt32Array(Array(tri.to_byte_array().to_float32_array()))
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-	var plain := StandardMaterial3D.new()
-	plain.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	plain.cull_mode = BaseMaterial3D.CULL_DISABLED                 # cloth and leaves have one side only
-	mesh.surface_set_material(0, plain)
+	mesh.surface_set_material(0, plain())
 	var i := MeshInstance3D.new()
 	i.name = "RoomShadow"
 	i.mesh = mesh
@@ -89,6 +90,27 @@ func _gather(root: Node3D, bit: int) -> void:
 	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	root.add_child(i)
+
+
+static var _plain: StandardMaterial3D
+static func plain() -> StandardMaterial3D:
+	if _plain == null:
+		_plain = StandardMaterial3D.new()
+		_plain.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_plain.cull_mode = BaseMaterial3D.CULL_DISABLED            # cloth and leaves have one side only
+	return _plain
+
+
+## When the loose things have come to rest (Props.calm), every room gets one shadow for all of them.
+func gather_loose() -> void:
+	if World.props == null: return
+	var by_room := {}
+	for p in Props.all:
+		if is_instance_valid(p) and p.rests() and VisibleRooms.NODES.has(p.room): by_room.get_or_add(p.room, [] as Array[Prop]).append(p)
+	for r: StringName in by_room:
+		var n := RestingShadows.of(r, by_room[r], BIT[r])
+		World.house.add_child(n)
+		World.house.view.attach(r, n)
 
 
 static func _shift(tri: PackedVector3Array, by: int) -> PackedVector3Array:

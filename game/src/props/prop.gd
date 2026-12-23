@@ -31,6 +31,8 @@ var _sails := false
 var _opens := false
 var _area := 0.0
 var _fill: MeshInstance3D
+var _throws: Array[MeshInstance3D] = []       ## the meshes that throw its shadow
+var _throws_now := true
 
 
 func setup(of_kind: StringName, o: Dictionary) -> void:
@@ -77,15 +79,33 @@ func _mesh(m: Mesh, shade: Mesh = null) -> MeshInstance3D:
 	i.scale = look.fit
 	i.visibility_range_end = look.sight
 	add_child(i)
-	if look.box.get_longest_axis_size() < 0.05: i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	elif shade:
+	if look.box.get_longest_axis_size() < 0.05:
+		i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		return i
+	if shade:
 		i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var s := MeshInstance3D.new()
 		s.mesh = shade
 		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		s.visibility_range_end = minf(look.sight, 8.0)
 		i.add_child(s)                           # it hangs on the looks, so it has their size and disappears with them
+		_throws.append(s)
+	else: _throws.append(i)
 	return i
+
+
+## It lies still, and does not hang on a paw, in a mouth or in a hand.
+func rests() -> bool:
+	return (sleeping or freeze) and not carried and not is_broken
+
+
+## Its own shadow on or off: while it rests, RestingShadows throws it together with those of its neighbours.
+func throw_shadow(yes: bool) -> void:
+	if yes == _throws_now: return
+	_throws_now = yes
+	for m in _throws:
+		if m.mesh == look.mesh or m.mesh == look.fill: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if yes else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		else: m.visible = yes
 
 
 func _exit_tree() -> void:
