@@ -698,21 +698,24 @@ func _test_floor() -> void:
 		expect(kicks[0] == 1 and cat.global_position.x < 7.3 and cat.global_position.y < 0.02, "kicks off from the wall (%s) and lands at %s" % ["zoomies" if wild else "hop", _v(cat.global_position)])
 	Bus.cat_did.disconnect(count)
 	# toys roll away and do not stop the cat
-	await bot.visit(Vector3(-1.6, 0, 0.9))
-	await bot.look(-PI * 0.5)
-	for i in gym.toys.size():
-		gym.toys[i].linear_velocity = Vector3.ZERO
-		gym.toys[i].global_position = Vector3(-0.7 + 0.4 * i, 0.05, cat.global_position.z)       # on the line that the cat walks now
-	await bot.ticks(5)
-	var toy := gym.toys[0].global_position
-	hold("forward")
 	var slow := [9.0]
-	await bot.ticks(25)
-	await bot.until(func() -> bool:
-		slow[0] = minf(slow[0], cat.speed)
-		return cat.global_position.x > 1.0, 3.0)
-	release("forward")
-	expect(gym.toys[0].global_position.distance_to(toy) > 0.2 and slow[0] > 1.0, "pushes toys away, never slower than %.2f" % slow[0])
+	var least := 9.0
+	for k in 5:
+		cat.teleport(Vector3(-1.6, 0, 0.9), -PI * 0.5)        # it looks along the line already. A turn at the start would move the line by 10 cm
+		for i in gym.toys.size():
+			gym.toys[i].linear_velocity = Vector3.ZERO
+			gym.toys[i].angular_velocity = Vector3.ZERO
+			gym.toys[i].global_position = Vector3(-0.7 + 0.4 * i, 0.05, 0.86 + 0.02 * k)
+		await bot.ticks(20)
+		var toy := gym.toys[0].global_position
+		hold("forward")
+		await bot.ticks(25)
+		await bot.until(func() -> bool:
+			slow[0] = minf(slow[0], cat.speed)
+			return cat.global_position.x > 1.0, 3.0)
+		release("forward")
+		least = minf(least, gym.toys[0].global_position.distance_to(toy))
+	expect(least > 0.3 and slow[0] > 1.0, "pushes toys away 5 times, at least %.2f m, never slower than %.2f" % [least, slow[0]])
 
 
 # --- poses ---
