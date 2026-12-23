@@ -3,3 +3,30 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -W)"
 GDEXE=$(ls "$LOCALAPPDATA"/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_*/Godot_v*_console.exe 2>/dev/null | sort | tail -1)
 GAME="$ROOT/game"
 clean_log() { grep -avP "^Godot Engine v|^Vulkan [0-9]|^\s*$|OpenGL API|GDScript backtrace|^\s+\[[0-9]+\]|Unreferenced static|RID allocations|PagedAllocator|leaked|Leaked|at: (_free_rids|finalize|cleanup|~|unref)|\x1b\[" "$1" | awk '!seen[$0]++' | cut -c1-${WIDE:-240} | head -${LINES_MAX:-60}; }
+
+# --- Taking turns. Several sessions share this computer (4 cores, one full game needs 2.6 GB). Three places, at most two of them for live benches, the others wait.
+# The time limit of a test begins when it has its place. QUIET=1 (speed tests): waits until no other test runs and keeps all others out until it ends, live benches rest meanwhile.
+TURNS="$ROOT/shots/.turns"; TURN=
+[ -f "$GAME/override.cfg" ] || printf '; Written by tools/env.sh, not in git. Windows of tests never take the keyboard from the user, and main.gd puts them outside the screens. For a person main.gd undoes it.\n[display]\nwindow/size/no_focus=true\nwindow/size/initial_position_type=0\nwindow/size/initial_position=Vector2i(12000, 300)\n' > "$GAME/override.cfg"
+_dead() { local p; p=$(cat "$1/pid" 2>/dev/null); if [ -n "$p" ]; then ! kill -0 "$p" 2>/dev/null; else [ -n "$(find "$1" -maxdepth 0 -mmin +1 2>/dev/null)" ]; fi; }
+_sweep() { local d; for d in "$TURNS"/*; do if [ -d "$d" ] && _dead "$d"; then rm -rf "$d"; fi; done; }
+_tests_run() { local d; for d in "$TURNS"/[0-9]; do if [ -d "$d" ] && [ ! -f "$d/bench" ]; then return 0; fi; done; return 1; }
+wait_quiet() { while [ -d "$TURNS/quiet" ] && ! _dead "$TURNS/quiet"; do sleep 1; done; }
+take_turn() {  # take_turn [bench]. The place is given back when the script ends.
+  local i t0=$SECONDS places="3 2 1"; [ "$1" = bench ] && places="1 2"; mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT
+  while [ -z "$TURN" ]; do
+    _sweep
+    if [ -n "$QUIET" ]; then
+      if mkdir "$TURNS/quiet" 2>/dev/null; then TURN=quiet; echo $$ > "$TURNS/quiet/pid"; while _tests_run; do sleep 1; _sweep; done; sleep 2; fi
+    elif [ ! -d "$TURNS/quiet" ]; then
+      for i in $places; do
+        mkdir "$TURNS/$i" 2>/dev/null || continue
+        echo $$ > "$TURNS/$i/pid"; [ "$1" = bench ] && : > "$TURNS/$i/bench"
+        if [ -d "$TURNS/quiet" ]; then rm -rf "$TURNS/$i"; else TURN=$i; fi      # a speed test came at the same moment
+        break
+      done
+    fi
+    [ -z "$TURN" ] && sleep 1
+  done
+  [ $((SECONDS-t0)) -gt 3 ] && echo "(waited $((SECONDS-t0)) s for a place)"; return 0
+}

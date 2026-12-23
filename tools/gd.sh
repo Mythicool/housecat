@@ -2,8 +2,9 @@
 # Runs the game with a hard time limit and short output. Stops early on a script or shader error.
 # usage: tools/gd.sh <seconds> [godot arguments] -- [game arguments]     example: tools/gd.sh 60 --resolution 1280x720 -- --auto=t_boot
 # TAG=name keeps separate logs (needed when two sessions work at once). KEEP=1 goes on after errors. LINES_MAX=60 lines of output.
+# QUIET=1 for speed tests: nobody else runs meanwhile. A test may have to wait for a place, so give the call a long time limit.
 source "$(dirname "$0")/env.sh"; S=$1; shift
-export SHOT_DIR="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$SHOT_DIR"; LOG="$SHOT_DIR/gd_${TAG:-main}.log"; : > "$LOG"
+export SHOT_DIR="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$SHOT_DIR"; LOG="$SHOT_DIR/gd_${TAG:-main}.log"; take_turn; : > "$LOG"
 timeout -k 2 "$S" "$GDEXE" --path "$GAME" "$@" > "$LOG" 2>&1 & PID=$!
 R=0
 while kill -0 $PID 2>/dev/null; do

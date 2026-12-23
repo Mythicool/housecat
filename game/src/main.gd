@@ -16,6 +16,11 @@ func _ready() -> void:
 	if World.is_test:            # a locked or dark screen must not slow a test down
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		Engine.max_fps = int(World.arg("fps", "60"))
+		if not World.args.has("show"): get_window().position = Vector2i(12000, 300)      # outside the screens, a person works on this computer
+	elif DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS):          # override.cfg hides the windows of tests, a person wants to see the game
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, false)
+		get_window().move_to_center()
+		get_window().grab_focus()
 	_make_loading()
 	await get_tree().process_frame
 	await _boot()
