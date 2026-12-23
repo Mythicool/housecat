@@ -4,7 +4,7 @@ extends RefCounted
 
 ## A soft pad on a floor. tones: what the floor answers [Hz, fade, strength], pad: the skin on it [Hz, damping, seconds, dB], grain: crackle of the floor itself [Hz, per second, dB] or nothing
 const PAD := {
-	"wood": {"tones": [[104, 46, 0.8], [168, 56, 1.0], [262, 72, 0.95], [405, 95, 0.8], [640, 130, 0.55], [980, 185, 0.35], [1450, 270, 0.2]], "pad": [1050, 1.3, 0.034, -6.0]},
+	"wood": {"tones": [[78, 30, 1.0], [125, 38, 1.0], [205, 52, 0.7], [330, 80, 0.4], [540, 130, 0.2]], "pad": [1400, 1.2, 0.009, -6.0]},
 	"tile": {"tones": [[135, 105, 1.0], [290, 150, 0.5], [820, 260, 0.25]], "pad": [2300, 1.1, 0.022, -5.0]},
 	"stone": {"tones": [[125, 100, 1.0], [260, 150, 0.5], [700, 260, 0.2]], "pad": [2100, 1.1, 0.024, -5.0]},
 	"glass": {"tones": [[210, 70, 1.0], [540, 90, 0.5], [1250, 90, 0.2]], "pad": [2600, 1.1, 0.020, -6.0]},
@@ -23,17 +23,18 @@ const PAD := {
 
 static func _pad(s: Score, on: String, at: float, long: float, heavy: float) -> void:
 	var p: Dictionary = PAD[on]
-	var set_ := MakeMatter.thick(s, p.tones, 1.0 - 0.12 * heavy, 3 if on != "metal" else 1, 0.14)
-	var dull := lerpf(650.0, 1300.0, heavy)
-	s.hit(at + 0.003, set_, 1.0, 1.0, dull, s.r(0.005, 0.009) * (1.0 - 0.5 * heavy))
-	s.hit(at + s.r(0.016, 0.030), set_, s.r(0.25, 0.5), s.near(1.06, 0.05), dull, 0.006)                # heel, then toes
+	var toes := s.near(0.030, 0.2)               # the heel comes first, then the toes
+	var g := s.r(0.4, 0.65)
+	for k in 2:
+		s.hit(at + 0.003 + k * toes, MakeMatter.thick(s, p.tones, 1.0 - 0.12 * heavy, 4 if on != "metal" else 1, 0.15), 1.0 if k == 0 else g, 1.0, lerpf(1400.0, 2200.0, heavy), 0.003 * (1.0 - 0.4 * heavy))
 	s.ring(0.0)
+	for k in 2: s.air(at + k * toes, 0.05, -4.0 - 6.0 * k, {"a": [Score.LOW, 1.2]}, {"fa": s.r(500.0, 900.0), "gain": [0, 0, 0.003, 1, 0.012, 0.4, 0.045, 0]})        # skin is soft
 	var a: Array = p.pad
 	var t: float = a[2] * s.near(1.0, 0.25)
-	s.air(at, t * 2.4, a[3], {"a": [Score.BAND, a[1]], "gust": 60.0}, {"fa": s.near(a[0], 0.2), "gust": 0.35, "gain": [0, 0, 0.004, 1, t, 0.35, t * 2.3, 0]})
+	s.air(at, t * 3.2, a[3], {"a": [Score.BAND, a[1]], "gust": 60.0}, {"fa": s.near(a[0], 0.2), "gust": 0.3, "gain": [0, 0, 0.002, 1, t, 0.3, t * 3.1, 0]})
 	if p.has("grain"):
-		var g: Array = p.grain
-		s.air(at, long, g[2], {"kind": Score.GRAINS, "burst": 0.0022, "click": 0.3, "power": 2.2, "a": [Score.BAND, 1.0]}, {"fa": s.near(g[0], 0.15), "rate": g[1], "gain": [0, 0, 0.008, 1, long * 0.5, 0.5, long, 0]})
+		var c: Array = p.grain
+		s.air(at, long, c[2], {"kind": Score.GRAINS, "burst": 0.0022, "click": 0.3, "power": 2.2, "a": [Score.BAND, 1.0]}, {"fa": s.near(c[0], 0.15), "rate": c[1], "gain": [0, 0, 0.008, 1, long * 0.5, 0.5, long, 0]})
 
 
 static func step(s: Score, on: String) -> void:
@@ -99,12 +100,12 @@ static func claw(s: Score, on: String) -> void:
 		"glass": [300, 5200, 0.0006, [[2300, 120, 0.7], [4100, 160, 0.8]], -10.0], "ceramic": [330, 4600, 0.0007, [[1900, 200, 0.7], [3600, 260, 0.8]], -9.0],
 		"plastic": [360, 2500, 0.0012, [[310, 90, 0.8], [690, 130, 0.8], [1500, 210, 0.6]], -8.0], "skin": [200, 900, 0.0030, [[90, 90, 0.8]], -3.0]}[on]
 	if on in ["fabric", "carpet"]:               # threads jump over the claws row by row, it nearly zips
-		s.air(0.0, long, 1.0, {"kind": Score.PULSES, "jitter": 0.24, "power": 0.8, "burst": 0.0010, "click": 1.0, "a": [Score.HIGH, 1.2], "b": [Score.LOW, 1.2], "gust": 17.0}, {"rate": [0, k[0] * 0.35, long * 0.7, k[0] * 1.25, long, k[0] * 0.9], "fa": 700, "fb": [0, k[1] * 1.6, long, k[1] * 3.4], "gust": 0.5,
+		s.air(0.0, long, 1.0, {"kind": Score.PULSES, "jitter": 0.16, "power": 0.7, "burst": 0.0008, "click": 1.0, "a": [Score.HIGH, 1.2], "b": [Score.LOW, 1.2], "gust": 13.0}, {"rate": [0, k[0] * 0.30, long * 0.75, k[0] * 0.85, long, k[0] * 0.7], "fa": 600, "fb": [0, k[1] * 1.8, long, k[1] * 3.6], "gust": 0.35,
 			"gain": [0, 0, 0.02, 0.6, long * 0.7, 1, long * 0.95, 0.8, long, 0]})
-	s.air(0.0, long, 0.0 if not on in ["fabric", "carpet"] else -5.0, {"kind": Score.GRAINS, "burst": k[2], "click": 0.6, "power": 1.5, "a": [Score.BAND, 1.0], "body": k[3], "gust": 19.0},
+	s.air(0.0, long, 0.0 if not on in ["fabric", "carpet"] else -12.0, {"kind": Score.GRAINS, "burst": k[2], "click": 0.6, "power": 1.5, "a": [Score.BAND, 1.0], "body": k[3], "gust": 19.0},
 		{"fa": [0, k[1] * s.r(0.7, 0.85), long, k[1] * s.r(1.15, 1.4)], "rate": [0, k[0] * 0.6, long * 0.7, k[0] * 1.5, long, k[0]], "gust": 0.45, "dry": 1.0, "body": 0.7,
 		"gain": [0, 0, 0.025, 0.7, long * 0.75, 1, long, 0]})
-	s.air(0.0, long, k[4], {"a": [Score.BAND, 1.3], "gust": 24.0}, {"fa": k[1] * 0.8, "gust": 0.4, "gain": [0, 0, 0.03, 1, long * 0.8, 0.8, long, 0]})
+	s.air(0.0, long, k[4] - (6.0 if on in ["fabric", "carpet"] else 0.0), {"a": [Score.BAND, 1.3], "gust": 24.0}, {"fa": k[1] * 0.8, "gust": 0.4, "gain": [0, 0, 0.03, 1, long * 0.8, 0.8, long, 0]})
 
 
 static func jump(s: Score, of: String) -> void:
@@ -125,9 +126,9 @@ static func bell(s: Score, _of: String) -> void:
 	var f := s.near(3350.0, 0.008)
 	var b := s.tones([[f, 15, 1.0], [f * 1.007, 16, 0.75], [f * 1.63, 21, 0.75], [f * 1.641, 22, 0.55], [f * 2.41, 30, 0.6], [f * 2.93, 38, 0.4], [f * 3.62, 52, 0.25], [f * 0.47, 34, 0.14]])
 	var t := 0.001
-	for i in s.rng.randi_range(4, 9):            # the ball knocks to and fro
-		s.hit(t, b, s.r(0.25, 1.0) * pow(0.87, i), 1.0, s.r(5000.0, 14000.0), 0.0001, s.r(0.8, 1.6))
-		t += s.r(0.009, 0.048)
+	for i in s.rng.randi_range(2, 6):            # the ball knocks to and fro
+		s.hit(t, b, s.r(0.2, 1.0) * pow(0.85, i), 1.0, s.r(5000.0, 14000.0), 0.0001, s.r(0.8, 1.8))
+		t += s.r(0.010, 0.085)
 	s.ring(0.0)
 	s.air(0.0, t, -17.0, {"kind": Score.GRAINS, "burst": 0.0008, "power": 1.4, "a": [Score.HIGH, 1.2]}, {"fa": 5000, "rate": 90, "gain": [0, 1, t, 0]})
 
@@ -137,37 +138,39 @@ static func bell(s: Score, _of: String) -> void:
 static func mouth(s: Score, of: String) -> void:
 	match of:
 		"lick":                                  # a rough tongue over fur
-			var long := s.r(0.16, 0.23)
-			s.take(long + 0.06, {"room": 0.08})
-			var g := [0, 0, 0.04, 0.6, long * 0.7, 1, long - 0.02, 0.8, long, 0]
-			s.air(0.0, long, 0.0, {"a": [Score.BAND, 1.1], "beat": s.r(58.0, 76.0), "gust": 34.0, "glide": 0.002}, {"fa": [0, 1000, long * 0.75, 2500, long, 2100], "beat": 0.6, "gust": 0.35, "gain": g})        # hooks go through the fur, row by row
-			s.air(0.0, long, -5.0, {"a": [Score.BAND, 0.6], "gust": 20.0}, {"fa": [0, 520, long, 1200], "gust": 0.3, "gain": g})                                                          # the open mouth
-			_smack(s, 0.0, -9.0)
-			_smack(s, long - 0.012, -1.0)
+			var long := s.r(0.17, 0.24)
+			s.take(long + 0.07, {"room": 0.08})
+			var g := [0, 0, 0.05, 0.5, long * 0.72, 1, long - 0.02, 0.7, long, 0]
+			s.air(0.0, long, 0.0, {"a": [Score.BAND, 0.28], "gust": 14.0, "wobble": 0.3, "glide": 0.003}, {"fa": [0, 560, long * 0.8, 1750, long, 1500], "gust": 0.3, "gain": g})       # a wet slurp that rises
+			s.air(0.0, long, -8.0, {"a": [Score.BAND, 0.9], "gust": 55.0, "glide": 0.002}, {"fa": [0, 1500, long * 0.75, 3300, long, 2600], "gust": 0.25, "gain": g})        # rough hooks go through the fur
+			_smack(s, 0.0, -10.0)
+			_smack(s, long - 0.014, 2.0)
+			s.hit(long - 0.008, s.tones([[s.near(900, 0.2), 90, 1.0], [s.near(1700, 0.2), 130, 0.6]]), 1.0, 1.0, 0.0, 0.0012, 1.0, 4.0)
+			s.ring(-6.0)
 		"crunch":                                # dry food between small sharp teeth: it cracks, nothing rings
-			s.take(0.34, {"room": 0.06})
+			s.take(0.42, {"room": 0.06})
 			var t := 0.002
-			for i in s.rng.randi_range(2, 4):
-				var g := s.r(0.55, 1.0) * pow(0.86, i)
-				s.air(t, 0.08, linear_to_db(g), {"kind": Score.GRAINS, "burst": 0.0004, "click": 1.0, "power": 3.2, "a": [Score.HIGH, 1.3], "b": [Score.LOW, 1.2]}, {"fa": s.r(650.0, 1200.0), "fb": s.r(3800.0, 7000.0), "rate": [0, 1500, 0.012, 650, 0.075, 70], "gain": [0, 1, 0.015, 0.65, 0.075, 0]})
-				s.hit(t, MakeMatter.thick(s, [[260, 120, 1.0], [450, 160, 0.9], [780, 230, 0.6]]), g, 1.0, 0.0, 0.0008)
-				t += s.r(0.04, 0.095)
-			s.ring(-8.0)
-			if s.r(0.0, 1.0) < 0.6:              # a piece jumps in the bowl
-				s.hit(s.r(0.12, 0.2), MakeMatter.tones(s, "ceramic", 0.85), 1.0, 1.0, 5000.0, 0.0003, 1.5)
-				s.ring(-15.0)
+			for i in s.rng.randi_range(1, 2):    # one bite is a whole row of small cracks: krrunch
+				var g := 0.0 if i == 0 else s.r(-7.0, -3.0)
+				var l := s.r(0.11, 0.16) * (1.0 - 0.3 * i)
+				s.air(t, l, g, {"kind": Score.GRAINS, "burst": 0.0022, "click": 0.3, "power": 1.5, "a": [Score.BAND, 1.5], "b": [Score.LOW, 1.1], "gust": 48.0}, {"fa": s.r(1200.0, 1700.0), "fb": 3400, "rate": [0, 420, l * 0.4, 800, l, 240], "gust": 0.9, "gain": [0, 0.5, l * 0.2, 1, l * 0.6, 0.7, l, 0]})
+				s.air(t, l, g - 5.0, {"a": [Score.LOW, 1.2], "gust": 50.0}, {"fa": 750, "gust": 0.8, "gain": [0, 0, l * 0.2, 1, l, 0]})          # through the bones of the head
+				t += l + s.r(0.01, 0.04)
+			_smack(s, t + 0.02, -9.0)
+			s.air(t + 0.02, 0.07, -11.0, {"a": [Score.BAND, 0.5], "wobble": 0.8}, {"fa": [0, 700, 0.06, 1500], "gain": [0, 0, 0.02, 1, 0.065, 0]})
 		"chew":                                  # wet food
 			s.take(0.24, {"room": 0.05})
 			_smack(s, 0.0, 0.0)
 			_smack(s, s.r(0.05, 0.09), -4.0)
 			s.air(0.0, 0.2, -5.0, {"a": [Score.BAND, 0.9], "gust": 45.0, "wobble": 1.2}, {"fa": [0, 600, 0.1, 1500, 0.2, 700], "gust": 0.8, "gain": [0, 0, 0.04, 1, 0.19, 0]})
 		"lap":                                   # the tongue pulls up a thread of water
-			s.take(0.17, {"room": 0.08})
-			_smack(s, 0.0, -5.0)
-			s.air(0.014, 0.055, 0.0, {"a": [Score.BAND, 1.2], "gust": 95.0, "glide": 0.001}, {"fa": [0, 1500, 0.05, 3100], "gust": 0.75, "gain": [0, 0, 0.006, 1, 0.022, 0.4, 0.052, 0]})        # the thread of water tears
-			s.air(0.03, 0.09, -8.0, {"kind": Score.GRAINS, "burst": 0.0016, "power": 2.0, "a": [Score.BAND, 1.1]}, {"fa": 2600, "rate": 240, "gain": [0, 1, 0.085, 0]})
-			s.hit(s.r(0.018, 0.026), s.tones([[s.near(480, 0.2), 85, 1.0], [s.near(830, 0.2), 105, 0.7], [s.near(1350, 0.2), 140, 0.4]]), 1.0, 1.0, 0.0, 0.0018, 1.0, s.r(0.8, 2.0))
-			s.ring(-7.0)
+			s.take(0.24, {"room": 0.10})
+			_smack(s, 0.0, -9.0)
+			s.air(0.012, 0.06, -3.0, {"a": [Score.BAND, 1.2], "gust": 95.0, "glide": 0.001}, {"fa": [0, 1300, 0.05, 2700], "gust": 0.75, "gain": [0, 0, 0.008, 1, 0.025, 0.4, 0.055, 0]})        # the thread of water tears
+			var f := s.near(560.0, 0.18)
+			s.hit(s.r(0.020, 0.028), s.tones([[f, 48, 1.0], [f * 2.1, 90, 0.25]]), 1.0, 1.0, 0.0, 0.003, 1.0, s.r(3.5, 7.0))
+			for i in s.rng.randi_range(1, 3): s.hit(s.r(0.07, 0.15), s.tones([[s.r(1100.0, 2400.0), 75, 1.0]]), s.r(0.12, 0.4), 1.0, 0.0, 0.0012, 1.0, s.r(5.0, 10.0))      # small drops fall back
+			s.ring(0.0)
 		"gulp":
 			s.take(0.22, {"room": 0.05})
 			s.hit(0.02, s.tones([[s.near(330), 34, 1.0], [s.near(690), 60, 0.4]]), 1.0, 1.0, 0.0, 0.008, 1.0, 5.0)
@@ -185,20 +188,20 @@ static func mouth(s: Score, of: String) -> void:
 			s.air(0.12, 0.2, 0.0, {"a": [Score.BAND, 1.3], "b": [Score.HIGH, 1.0]}, {"fa": [0, 4200, 0.18, 2400], "fb": 900, "gain": [0, 0, 0.006, 1, 0.05, 0.6, 0.18, 0]})
 			s.voice(0.12, 0.1, -4.0, MakeMeow.CAT, {"pitch": [0, 1150, 0.09, 700], "voice": [0, 0, 0.01, 1, 0.08, 0], "breath": 1.0, "tense": 0.8, "f1": 900, "f2": 3300, "f3": 5200, "f4": 7600})
 		"hairball":                              # everybody in the house knows this one and runs for the rug
-			s.take(4.0, {"room": 0.15})
+			s.take(4.1, {"room": 0.15})
 			var t := 0.0
-			for i in 6:                          # the belly pumps, air is pressed through a narrow wet throat
+			for i in 6:                          # hhh-ck: the belly pumps, air is pressed through a narrow wet throat and stopped
 				var g := lerpf(-8.0, 0.0, i / 5.0)
-				s.voice(t, 0.40, g, MakeMeow.CAT, {"pitch": [0, 92, 0.12, 124, 0.38, 78], "voice": [0, 0, 0.05, 0.30, 0.2, 0.42, 0.36, 0], "breath": [0, 0, 0.05, 2.0, 0.2, 3.0, 0.38, 0], "tense": 0.25, "rough": 1.0,
-					"f1": [0, 460, 0.17, 780, 0.38, 480], "f2": [0, 1100, 0.17, 1450, 0.38, 1000], "f3": 3100, "f4": 5400, "wide": 2.0})
-				s.air(t + 0.03, 0.34, g - 4.0, {"a": [Score.LOW, 0.9], "gust": 36.0, "wobble": 1.1}, {"fa": 850, "gust": 0.9, "gain": [0, 0, 0.1, 1, 0.32, 0]})
-				s.hit(t + 0.17, MakeMatter.under(s, "skin", 0.9), db_to_linear(g), 1.0, 0.0, 0.02)
-				_smack(s, t + 0.31, g - 9.0)
-				t += lerpf(0.60, 0.44, i / 5.0)
-			s.ring(-8.0)
-			s.voice(t, 0.75, 3.0, MakeMeow.CAT, {"pitch": [0, 110, 0.2, 210, 0.45, 160, 0.7, 85], "voice": [0, 0, 0.05, 0.4, 0.3, 0.6, 0.7, 0], "breath": [0, 1.0, 0.2, 3.0, 0.5, 2.0, 0.72, 0], "tense": 0.35, "rough": 1.0, "f1": [0, 560, 0.25, 980, 0.7, 620], "f2": [0, 1250, 0.25, 1700, 0.7, 1200], "f3": 3300, "f4": 5600, "wide": 2.0})
-			s.air(t + 0.55, 0.45, 0.0, {"a": [Score.LOW, 0.9], "gust": 30.0, "wobble": 1.2}, {"fa": [0, 1900, 0.12, 650], "gust": 0.8, "gain": [0, 0, 0.02, 1, 0.10, 0.4, 0.43, 0]})
-			_smack(s, t + 0.56, 0.0)
+				s.voice(t, 0.36, g, MakeMeow.CAT, {"pitch": [0, 300, 0.2, 350, 0.33, 240], "voice": [0, 0, 0.16, 0.0, 0.20, 0.55, 0.27, 0.35, 0.33, 0], "breath": [0, 0, 0.03, 1.0, 0.18, 2.4, 0.24, 0.8, 0.34, 0], "tense": 0.45, "rough": 0.5,
+					"f1": [0, 700, 0.2, 1150, 0.34, 720], "f2": [0, 1700, 0.2, 2300, 0.34, 1600], "f3": 4200, "f4": 6600, "wide": 1.5})
+				s.air(t + 0.02, 0.24, g - 9.0, {"a": [Score.LOW, 0.9], "gust": 33.0, "wobble": 1.1}, {"fa": 1200, "gust": 1.0, "gain": [0, 0, 0.12, 1, 0.23, 0]})
+				_smack(s, t + 0.31, g - 14.0)
+				s.hit(t + 0.19, MakeMatter.under(s, "skin", 1.2), db_to_linear(g), 1.0, 0.0, 0.006)
+				t += lerpf(0.62, 0.42, i / 5.0)
+			s.ring(-7.0)
+			s.voice(t, 0.85, 3.0, MakeMeow.CAT, {"pitch": [0, 280, 0.2, 420, 0.45, 340, 0.8, 200], "voice": [0, 0, 0.08, 0.2, 0.3, 0.6, 0.6, 0.3, 0.8, 0], "breath": [0, 0.5, 0.2, 2.6, 0.5, 2.2, 0.82, 0], "tense": 0.4, "rough": 0.8, "f1": [0, 620, 0.28, 1250, 0.8, 640], "f2": [0, 1400, 0.28, 2100, 0.8, 1250], "f3": 3800, "f4": 6000, "wide": 1.8})
+			s.air(t + 0.62, 0.45, 0.0, {"a": [Score.LOW, 0.9], "gust": 30.0, "wobble": 1.2}, {"fa": [0, 1900, 0.12, 650], "gust": 0.8, "gain": [0, 0, 0.02, 1, 0.10, 0.4, 0.43, 0]})
+			_smack(s, t + 0.63, 0.0)
 
 
 ## A small wet sound of lips and tongue.
@@ -216,10 +219,10 @@ static func body(s: Score, of: String) -> void:
 			var g := [0, 0, 0.05, 0.7, long * 0.6, 1, long, 0]
 			s.air(0.0, long, 0.0, {"kind": Score.GRAINS, "burst": 0.0014, "click": 1.0, "power": 3.0, "a": [Score.BAND, 1.5], "gust": 15.0}, {"fa": [0, 1500, long * 0.6, 2500, long, 1900], "rate": [0, 220, long * 0.5, 560, long, 160], "gust": 0.5, "gain": g})       # stone on stone
 			s.air(0.0, long, -8.0, {"a": [Score.BAND, 1.6], "gust": 21.0}, {"fa": 1500, "gust": 0.6, "gain": g})
-			s.air(0.0, long + 0.1, -5.0, {"kind": Score.GRAINS, "power": 2.6, "body": [[170, 70, 0.8], [290, 85, 1.0], [480, 110, 0.9], [790, 150, 0.6], [1300, 220, 0.35]]}, {"rate": 120, "dry": 0.0, "gain": [0, 0, 0.05, 1, long, 0.8, long + 0.08, 0]})       # the plastic box
-			for i in 22:                         # and it rains back
-				s.hit(long * 0.65 + pow(s.r(0.0, 1.0), 1.5) * 0.45, s.tones([[s.r(1200.0, 3000.0), 520, 1.0], [s.r(3000.0, 5200.0), 760, 0.6], [s.r(300.0, 700.0), 260, 0.5]]), pow(s.r(0.2, 1.0), 1.6), 1.0, 0.0, 0.0002)
-			s.ring(-7.0)
+			s.air(0.0, long + 0.05, -6.0, {"a": [Score.LOW, 1.3], "gust": 28.0, "body": [[210, 160, 0.7], [390, 200, 0.8]]}, {"fa": 520, "gust": 0.7, "body": 0.3, "gain": [0, 0, 0.05, 1, long, 0.7, long + 0.04, 0]})       # the plastic box below
+			for i in 26:                         # and it rains back
+				s.hit(long * 0.65 + pow(s.r(0.0, 1.0), 1.5) * 0.45, s.tones([[s.r(1900.0, 3600.0), 900, 1.0], [s.r(3600.0, 6500.0), 1200, 0.8]]), pow(s.r(0.2, 1.0), 1.6), 1.0, 0.0, 0.0001)
+			s.ring(-5.0)
 		"shake":                                 # wet or itchy: the whole coat flaps
 			s.take(0.85, {"room": 0.12})
 			s.air(0.0, 0.8, 0.0, {"kind": Score.PULSES, "jitter": 0.12, "power": 0.4, "burst": 0.016, "a": [Score.BAND, 1.4]}, {"rate": [0, 13, 0.3, 19, 0.75, 12], "fa": [0, 700, 0.35, 1500, 0.78, 800], "gain": [0, 0, 0.1, 0.9, 0.4, 1, 0.78, 0]})
@@ -255,26 +258,27 @@ static func purr(s: Score, of: String) -> void:
 	var tone := []
 	var t := 0.0
 	while t < 11.6:
-		var into := s.r(0.95, 1.2)
-		var out := s.r(1.25, 1.6)
-		var full := s.r(0.85, 1.1)
-		var a := s.r(24.2, 25.4)
-		g.append_array([t, 0.05, t + 0.14, 0.45 * full, t + into * 0.55, 0.62 * full, t + into - 0.12, 0.38, t + into, 0.03])
-		rate.append_array([t, a, t + into * 0.5, a + 0.8, t + into, a - 0.4])
-		breath.append_array([t, 0.05, t + 0.25, 0.8, t + into - 0.2, 1.0, t + into, 0.02])
-		hz.append_array([t, 1500, t + into, 2100])
-		tone.append_array([t, 1900, t + into, 2300])
-		t += into + s.r(0.03, 0.07)
-		var b := s.r(26.3, 27.8)
-		g.append_array([t, 0.05, t + 0.10, 1.0 * full, t + out * 0.45, 0.9 * full, t + out - 0.25, 0.5, t + out, 0.03])
-		rate.append_array([t, b, t + out, b - 2.6])
-		breath.append_array([t, 0.03, t + 0.16, 0.7, t + out * 0.6, 0.4, t + out, 0.02])
-		hz.append_array([t, 950, t + out, 700])
-		tone.append_array([t, 1500, t + out, 1000])
-		t += out + s.r(0.04, 0.09)
+		var deep_breath := s.r(0.0, 1.0)         # no two breaths are the same
+		var into: float = 0.70 * lerpf(0.75, 1.25, deep_breath) * s.near(1.0, 0.06)
+		var out: float = 0.85 * lerpf(0.75, 1.30, deep_breath) * s.near(1.0, 0.08)
+		var full := lerpf(0.62, 1.1, deep_breath)
+		var a := s.r(25.0, 25.5)
+		g.append_array([t, 0.03, t + 0.10, 0.48 * full, t + into * 0.6, 0.6 * full, t + into - 0.10, 0.42, t + into, 0.02])
+		rate.append_array([t, a, t + into, a + 0.2])
+		breath.append_array([t, 0.03, t + into * 0.4, 0.8, t + into * 0.8, 1.0, t + into, 0.0])
+		hz.append_array([t, 1900, t + into * 0.7, 2500, t + into, 2300])
+		tone.append_array([t, 1250.0, t + into, 1375.0])
+		t += into + 0.06 * s.r(0.7, 1.4)
+		var b := s.r(26.0, 26.6)
+		g.append_array([t, 0.03, t + 0.08, 1.0 * full, t + out * 0.45, 0.92 * full, t + out - 0.2, 0.5, t + out, 0.02])
+		rate.append_array([t, b, t + out, b - 0.4])
+		breath.append_array([t, 0.0, t + 0.10, 0.65, t + out * 0.5, 0.45, t + out, 0.0])
+		hz.append_array([t, 1000, t + out, 750])
+		tone.append_array([t, 1000.0, t + out, 800.0])
+		t += out + 0.06 * s.r(0.7, 1.4)
 	var low := 0.86 if deep else 1.0
-	s.air(0.0, 11.6, 0.0, {"kind": Score.PULSES, "jitter": 0.09, "power": 0.45, "burst": 0.008, "click": 1.1, "a": [Score.LOW, 1.2], "gust": 5.0,
-		"body": [[64 * low, 48, 0.8], [121 * low, 62, 1.0], [208 * low, 88, 0.85], [345 * low, 130, 0.55], [570 * low, 190, 0.38], [920 * low, 290, 0.24], [1480 * low, 460, 0.15], [2350 * low, 700, 0.08]]},
-		{"gain": g, "rate": rate, "fa": tone, "gust": 0.25, "dry": 0.06})
-	s.air(0.0, 11.6, -12.0, {"kind": Score.PULSES, "jitter": 0.10, "power": 0.5, "burst": 0.012, "a": [Score.BAND, 1.2]}, {"gain": breath, "rate": rate, "fa": hz})
-	s.air(0.0, 11.6, -17.0, {"a": [Score.BAND, 1.3], "gust": 6.0}, {"gain": breath, "fa": hz, "gust": 0.3})
+	s.air(0.0, 11.6, 0.0, {"kind": Score.PULSES, "jitter": 0.06, "power": 0.35, "burst": 0.004, "click": 1.2, "a": [Score.LOW, 1.2], "b": [Score.LOW, 1.2], "gust": 5.0,
+		"body": [[62 * low, 60, 0.9], [118 * low, 78, 1.0], [205 * low, 110, 0.8], [340 * low, 160, 0.72], [560 * low, 240, 0.40], [900 * low, 340, 0.19]]},
+		{"gain": g, "rate": rate, "fa": tone, "fb": tone, "gust": 0.25, "dry": 0.10})
+	s.air(0.0, 11.6, -12.0, {"kind": Score.PULSES, "jitter": 0.06, "power": 0.5, "burst": 0.016, "a": [Score.BAND, 1.2]}, {"gain": breath, "rate": rate, "fa": hz})        # the breath flutters
+	s.air(0.0, 11.6, -16.0, {"a": [Score.BAND, 1.0], "gust": 7.0}, {"gain": breath, "fa": hz, "gust": 0.25})                                                                     # and flows

@@ -112,42 +112,38 @@ static func throat(s: Score, at: float, length: float, db: float, pitch: float, 
 ## Birds behind glass: the jaw trembles, short bleats and teeth.
 static func chatter(s: Score) -> void:
 	var n := s.rng.randi_range(9, 14)
-	s.take(n * 0.118 + 0.25, {"room": 0.12})
-	var p := s.near(840.0, 0.06)
+	s.take(n * 0.105 + 0.75, {"room": 0.12})
+	var p := s.near(930.0, 0.06)
 	var t := 0.01
-	var teeth := s.tones([[s.near(2300), 420, 1.0], [s.near(3900), 560, 0.8], [s.near(1100), 300, 0.5]])
 	for i in n:                                  # ek-ek-ek-ek, small bleats that never get finished
-		var g := s.r(-4.0, 0.0) - (4.0 if i < 2 else 0.0)
-		var l := s.r(0.055, 0.078)
-		var q := p * s.near(1.0, 0.07) * (1.0 + 0.10 * sin(i * 0.7))
-		s.voice(t, l + 0.02, g, CAT, {"pitch": [0, q * 0.80, l * 0.35, q * 1.16, l, q * 0.88], "voice": [0, 0, 0.010, 1, l * 0.7, 0.75, l, 0], "breath": [0, 0.4, 0.012, 0.35, l, 0.2], "tense": 0.75, "rough": 0.35,
-			"f1": [0, 760, l * 0.4, 1300, l, 820], "f2": [0, 2900, l * 0.4, 2700, l, 2500], "f3": 4900, "f4": 7200, "nose": [0, 0.3, 0.02, 0, l, 0.2]})
-		s.hit(t + l, teeth, db_to_linear(g) * s.r(0.3, 1.0), s.near(1.0, 0.06), 0.0, 0.0002)
-		t += s.r(0.095, 0.135)
-	s.ring(-19.0)
+		var l := s.r(0.040, 0.055)
+		var q := p * s.near(1.0, 0.05)
+		s.voice(t, l + 0.03, s.r(-4.0, 0.0) - (4.0 if i < 2 else 0.0), CAT, {"pitch": [0, q * 0.9, l * 0.4, q * 1.1, l, q * 0.85], "voice": [0, 0, 0.008, 1, l * 0.6, 0.6, l, 0], "breath": [0, 1.2, 0.01, 0.6, l, 0.8, l + 0.02, 0], "tense": 0.5, "rough": 0.2,
+			"f1": 1150, "f2": 3700, "f3": 5200, "f4": 7600, "wide": 1.3})
+		t += s.r(0.085, 0.11)
+	if s.turn != 1: throat(s, t + 0.08, 0.45, 0.0, 640.0, KINDS.ask[1][2])        # and a short complaint after it
 
 
 static func hiss(s: Score) -> void:
 	var long := s.r(0.7, 1.15)
 	s.take(long + 0.05, {"room": 0.12})
-	var g := [0, 0, 0.012, 1, 0.1, 0.75, long * 0.6, 0.6, long, 0]
-	s.air(0.0, long, 0.0, {"a": [Score.BAND, 0.75], "gust": 24.0, "glide": 0.003}, {"fa": [0, 2700, 0.08, 3300, long, 2700], "gust": 0.2, "gain": g})
-	s.air(0.0, long, -2.0, {"a": [Score.BAND, 0.6], "gust": 31.0, "glide": 0.003}, {"fa": [0, 5200, 0.08, 5900, long, 5000], "gust": 0.2, "gain": g})
-	s.air(0.0, long, -6.0, {"a": [Score.HIGH, 1.2], "gust": 27.0, "glide": 0.003}, {"fa": 7800, "gust": 0.2, "gain": g})
-	s.air(0.0, 0.05, -3.0, {"a": [Score.BAND, 1.0], "glide": 0.0005}, {"fa": 1700, "gain": [0, 1, 0.008, 0.6, 0.045, 0]})                      # it starts with a spit
-	s.voice(0.0, long, -17.0, CAT, {"pitch": [0, 260, 0.1, 210, long, 150], "voice": [0, 0, 0.05, 1, long * 0.7, 0.6, long, 0], "tense": 0.3, "rough": 1.0, "breath": 0.5, "f1": 1250, "f2": 2700, "f3": 5000, "f4": 7300, "wide": 1.6})
+	var o := CAT.duplicate()
+	o.breath_hz = 900.0
+	s.air(0.0, long, 0.0, {"a": [Score.BAND, 1.1], "gust": 21.0, "wobble": 0.15}, {"fa": [0, 2500, 0.15, 3900, long, 3000], "gust": 0.45, "gain": [0, 0, 0.03, 1, long * 0.6, 0.7, long, 0]})
+	s.voice(0.0, long, -5.0, o, {"pitch": [0, 210, long, 150], "voice": [0, 0, 0.1, 0.5, long * 0.8, 0.4, long, 0], "breath": 1.0, "rough": 1.0, "tense": 0.35, "f1": 1200, "f2": 2700, "f3": 5000, "f4": 7300, "wide": 1.8})        # the throat trembles below it
+	if s.turn == 0: s.air(0.0, 0.05, -4.0, {"a": [Score.BAND, 1.0], "glide": 0.0005}, {"fa": 1700, "gain": [0, 1, 0.008, 0.6, 0.045, 0]})        # one of them starts with a spit
 
 
 static func growl(s: Score) -> void:
 	var long := s.r(2.2, 3.0)
 	s.take(long + 0.05, {"room": 0.12})
-	var p := s.near(205.0, 0.08)
+	var p := s.near(250.0, 0.07)
 	var o := CAT.duplicate()
-	o.merge({"trill_hz": s.near(24.0, 0.1), "jitter": 0.035, "shimmer": 0.25, "drift": 0.04, "dark": 1000.0, "bright": 7000.0}, true)
-	# mrrrr-ooow-rrr: it starts behind closed teeth, opens a little and closes again
-	s.voice(0.0, long, 0.0, o, {"pitch": [0, p * 0.72, long * 0.25, p * 0.9, long * 0.5, p * 1.45, long * 0.66, p * 1.30, long * 0.85, p * 0.95, long, p * 0.7], "voice": [0, 0, 0.15, 0.5, long * 0.5, 1, long * 0.85, 0.6, long, 0],
-		"tense": [0, 0.35, long * 0.5, 0.8, long, 0.4], "rough": [0, 0.8, long * 0.5, 0.45, long, 0.9], "breath": [0, 0.5, long * 0.5, 0.35, long, 0.6], "trill": [0, 0.35, long * 0.4, 0.12, long * 0.65, 0.12, long, 0.4], "nose": [0, 0.7, long * 0.45, 0.1, long * 0.7, 0.1, long, 0.6],
-		"f1": [0, 420, long * 0.5, 900, long * 0.7, 780, long, 430], "f2": [0, 1500, long * 0.5, 2050, long * 0.7, 1600, long, 1300], "f3": 4100, "f4": 6500, "wide": 1.4})
+	o.merge({"trill_hz": s.near(24.0, 0.1), "jitter": 0.02, "shimmer": 0.16, "drift": 0.03, "dark": 1100.0, "bright": 9000.0}, true)
+	# mrrrr-ooow-owww: it starts behind closed teeth, opens a little, moans up and down and closes again
+	s.voice(0.0, long, 0.0, o, {"pitch": [0, p * 0.62, long * 0.16, p * 0.72, long * 0.34, p * 1.05, long * 0.5, p * 1.42, long * 0.62, p * 1.22, long * 0.76, p * 1.36, long * 0.9, p * 0.95, long, p * 0.66], "voice": [0, 0, 0.12, 0.45, long * 0.35, 0.8, long * 0.5, 1, long * 0.85, 0.7, long, 0],
+		"tense": [0, 0.35, long * 0.5, 0.85, long * 0.8, 0.8, long, 0.4], "rough": [0, 0.7, long * 0.3, 0.3, long * 0.5, 0.18, long * 0.8, 0.3, long, 0.8], "breath": [0, 0.5, long * 0.5, 0.3, long, 0.6], "trill": [0, 0.45, long * 0.28, 0.1, long * 0.4, 0, long * 0.85, 0, long, 0.4], "nose": [0, 0.8, long * 0.3, 0.2, long * 0.45, 0, long * 0.8, 0, long, 0.6],
+		"f1": [0, 420, long * 0.34, 760, long * 0.5, 1250, long * 0.62, 900, long * 0.76, 1200, long, 430], "f2": [0, 1500, long * 0.34, 1700, long * 0.5, 2300, long * 0.62, 1750, long * 0.76, 2200, long, 1300], "f3": 4500, "f4": 6900, "wide": 1.2})
 	s.air(0.0, long, -14.0, {"a": [Score.BAND, 1.1], "gust": 26.0}, {"fa": [0, 1200, long * 0.5, 2100, long, 1200], "gust": 0.7, "gain": [0, 0, 0.2, 1, long * 0.8, 0.8, long, 0]})
 
 

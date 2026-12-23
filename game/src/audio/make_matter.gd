@@ -7,7 +7,7 @@ extends RefCounted
 ## twin: tones are pairs that lie this close together and beat, first: strength of the lowest tones, the body of the sound
 const STUFF := {
 	"glass": {"low": 1650.0, "high": 15500.0, "count": 13, "shell": 0.8, "fade": 9.0, "khz": 5.5, "dull": 9000.0, "touch": [6500, 1.1, 0.004, -7.0], "twin": 0.005, "first": 1.0},
-	"ceramic": {"low": 980.0, "high": 10500.0, "count": 15, "shell": 0.6, "fade": 38.0, "khz": 17.0, "dull": 5200.0, "touch": [4200, 1.2, 0.005, -4.0], "twin": 0.012, "first": 1.0},
+	"ceramic": {"low": 980.0, "high": 10500.0, "count": 15, "shell": 0.6, "fade": 20.0, "khz": 9.0, "dull": 5200.0, "touch": [4200, 1.2, 0.005, -6.0], "twin": 0.012, "first": 1.0},
 	"wood": {"low": 205.0, "high": 5600.0, "count": 26, "shell": 0.25, "fade": 52.0, "khz": 58.0, "dull": 1900.0, "touch": [2100, 1.3, 0.006, -5.0], "first": 1.2},
 	"metal": {"low": 540.0, "high": 14500.0, "count": 30, "shell": 0.25, "fade": 6.0, "khz": 2.6, "dull": 7500.0, "touch": [5600, 1.1, 0.004, -5.0], "twin": 0.003, "first": 0.8},
 	"plastic": {"low": 330.0, "high": 7200.0, "count": 20, "shell": 0.3, "fade": 95.0, "khz": 48.0, "dull": 2600.0, "touch": [3100, 1.3, 0.005, -3.0], "first": 1.1},
@@ -115,13 +115,14 @@ static func soft_hit(s: Score, stuff: String, size: String) -> void:
 	var big: float = SIZE[size]
 	match stuff:
 		"paper":                                 # a book or a letter: a slap, a thud and pages that settle
-			s.take(0.4 if size != "l" else 0.55, {"room": 0.25})
-			var pages := thick(s, [[150, 60, 1.0], [265, 85, 0.8], [430, 120, 0.5], [760, 170, 0.3]], big)
-			s.hit(0.001, pages, 1.0, 1.0, 900.0, 0.0018)
-			s.hit(s.r(0.025, 0.05), pages, 0.35, 1.05, 700.0, 0.002)
+			s.take(0.5 if size != "l" else 0.65, {"room": 0.3})
+			var pages := [[88, 34, 1.0], [140, 44, 1.0], [230, 62, 0.8], [370, 90, 0.5], [600, 130, 0.3]]
+			var high := {"s": 2.3, "m": 1.15, "l": 0.9}[size] as float
+			s.hit(0.004, thick(s, pages, high), 1.0, 1.0, 0.0, 0.003)
+			s.hit(s.r(0.035, 0.055), thick(s, pages, high), 0.4, 1.0, 0.0, 0.004)
 			s.ring(0.0 if size != "s" else -8.0)
-			s.air(0.0, 0.09, -2.0, {"a": [Score.BAND, 1.0]}, {"fa": 1700 * sqrt(big), "gain": [0, 0.8, 0.002, 1, 0.012, 0.3, 0.08, 0]})
-			s.air(0.03, 0.3, -12.0, {"kind": Score.GRAINS, "burst": 0.003, "power": 2.0, "a": [Score.BAND, 0.9]}, {"fa": s.near(3300), "rate": 160, "gain": [0, 0.7, 0.1, 0.5, 0.28, 0]})
+			s.air(0.0, 0.09, -6.0 if size != "s" else 0.0, {"a": [Score.LOW, 1.2]}, {"fa": 1000 if size != "s" else 2600, "gain": [0, 0, 0.005, 1, 0.022, 0.4, 0.085, 0]})
+			s.air(0.03, 0.35, -19.0, {"kind": Score.GRAINS, "burst": 0.003, "power": 1.6, "a": [Score.BAND, 1.2]}, {"fa": s.near(2600), "rate": 120, "gain": [0, 1, 0.1, 0.5, 0.33, 0]})
 		"fabric":                                # a cushion or clothes
 			s.take(0.35, {"room": 0.15})
 			s.hit(0.004, under(s, "fabric", big), 1.0, 1.0, 300.0, 0.009)
@@ -279,9 +280,10 @@ static func slide(s: Score, of: String) -> void:
 	var body: Array = {"ceramic": [[1250, 160, 0.3], [2900, 260, 0.3], [160, 90, 0.7], [330, 120, 0.7], [610, 150, 0.6]], "glass": [[1900, 90, 0.3], [4400, 160, 0.3], [170, 90, 0.6], [350, 120, 0.5]],
 		"wood": [[150, 90, 1.0], [310, 110, 0.9], [560, 140, 0.7], [940, 180, 0.5], [1500, 230, 0.3]], "metal": [[640, 40, 0.3], [1430, 60, 0.3], [3900, 120, 0.3], [180, 90, 0.6]]}[of]
 	var hz: float = {"ceramic": 2700.0, "glass": 3600.0, "wood": 1500.0, "metal": 3300.0}[of]
-	s.air(0.0, 4.5, 0.0, {"a": [Score.BAND, 1.9], "gust": 9.0, "wobble": 0.35}, {"fa": hz, "gust": 0.45})                       # the smooth hush of two surfaces
-	s.air(0.0, 4.5, -5.0, {"a": [Score.LOW, 1.3], "gust": 13.0, "body": body}, {"fa": 1200, "gust": 0.6, "dry": 0.2, "body": 0.8})   # the board below hums along, unevenly
-	s.air(0.0, 4.5, -9.0, {"kind": Score.GRAINS, "power": 3.0, "burst": 0.0010, "click": 0.8, "a": [Score.BAND, 1.5], "gust": 5.0}, {"fa": hz * 1.3, "rate": 45, "gust": 0.6})        # grit
+	# two surfaces rub: small ridges catch and slip sixty times in a second, and the board below hums along
+	s.air(0.0, 4.5, 0.0, {"a": [Score.BAND, 1.7], "gust": 57.0, "wobble": 0.3}, {"fa": hz * 0.45, "gust": 0.55})
+	s.air(0.0, 4.5, -2.0, {"a": [Score.LOW, 1.3], "gust": 44.0, "body": body}, {"fa": 900, "gust": 0.9, "dry": 0.4, "body": 0.5})
+	s.air(0.0, 4.5, -15.0, {"kind": Score.GRAINS, "power": 2.6, "burst": 0.0010, "click": 0.8, "a": [Score.BAND, 1.5], "gust": 7.0}, {"fa": hz, "rate": 60, "gust": 0.8})        # grit
 
 
 # =====================================================================  paper, cloth, small things
@@ -292,7 +294,7 @@ static func tear(s: Score, of: String) -> void:
 	s.take(long + 0.08, {"room": 0.25, "drive": 0.1})
 	var f := 1500.0 if cloth else 2900.0
 	s.air(0.0, long, 0.0, {"kind": Score.GRAINS, "burst": 0.0016 if cloth else 0.0005, "click": 1.0, "power": 2.4, "a": [Score.HIGH, 1.3], "b": [Score.LOW, 1.2], "gust": 41.0},
-		{"fa": [0, f * 0.25, long, f * 0.45], "fb": [0, f * 1.8, long * 0.8, f * 3.6], "rate": [0, 500, long * 0.3, 1500 if not cloth else 520, long, 2800 if not cloth else 800], "gust": 0.75,
+		{"fa": [0, f * 0.25, long, f * 0.45], "fb": [0, f * 1.8, long * 0.8, f * 3.6], "rate": [0, 500, long * 0.3, 1500 if not cloth else 520, long, 2800 if not cloth else 800], "gust": 0.6,
 		"gain": [0, 0, 0.008, 0.9, long * 0.2, 0.55, long * 0.75, 1, long - 0.015, 0.8, long, 0]})
 	s.air(0.0, long, -5.0, {"kind": Score.GRAINS, "burst": 0.003, "click": 1.0, "power": 2.0, "a": [Score.BAND, 1.2], "gust": 23.0}, {"fa": f * 0.45, "rate": 150, "gust": 0.5, "gain": [0, 0, 0.01, 1, long * 0.8, 1, long, 0]})
 	s.air(long - 0.02, 0.09, -9.0, {"a": [Score.BAND, 1.2]}, {"fa": f * 0.6, "gain": [0, 1, 0.02, 0.5, 0.085, 0]})

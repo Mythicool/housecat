@@ -106,29 +106,15 @@ static func wind(s: Score, of: String) -> void:
 static func fire(s: Score, of: String) -> void:
 	if of == "burn":
 		s.take(13.0, {"loop": 1.0, "room": 0.15})
-		s.air(0.0, 14.0, -3.0, {"a": [Score.LOW, 1.1], "gust": 5.0, "wobble": 0.6}, {"fa": 230, "gust": 0.7})
-		s.air(0.0, 14.0, -13.0, {"a": [Score.BAND, 1.3], "gust": 8.0, "wobble": 0.5}, {"fa": 1500, "gust": 0.6})
-		s.air(0.0, 14.0, -6.0, {"kind": Score.GRAINS, "burst": 0.0008, "click": 1.0, "power": 4.0, "a": [Score.HIGH, 1.2], "gust": 2.2}, {"fa": 1300, "rate": 42, "gust": 0.9})
-		var t := 0.2
-		while t < 13.8:                          # the wood snaps, often twice or three times in a row
-			var g := pow(s.r(0.15, 1.0), 2.0)
-			for k in s.rng.randi_range(1, 4):
-				_snap(s, t, g * s.r(0.4, 1.0))
-				t += s.r(0.012, 0.09)
-			t += -log(1.0 - s.r(0.0, 0.97)) * 0.36
-		s.ring(2.0)
+		s.air(0.0, 14.0, -2.0, {"a": [Score.LOW, 1.1], "gust": 5.0, "wobble": 0.6}, {"fa": 260, "gust": 0.6})          # the flames flap
+		s.air(0.0, 14.0, -9.0, {"a": [Score.BAND, 1.6], "gust": 7.0, "wobble": 0.4}, {"fa": 900, "gust": 0.5})
+		s.air(0.0, 14.0, -4.0, {"kind": Score.GRAINS, "burst": 0.0005, "click": 1.0, "power": 4.0, "a": [Score.HIGH, 1.3], "gust": 1.6}, {"fa": 1500, "rate": 34, "gust": 0.9})
+		s.air(0.0, 14.0, 0.0, {"kind": Score.GRAINS, "burst": 0.0016, "click": 1.0, "power": 4.5, "a": [Score.BAND, 1.7], "gust": 0.9}, {"fa": 2200, "rate": 9, "gust": 0.9})          # the wood snaps
 	else:                                        # one loud pop that makes ears turn
 		s.take(0.5, {"room": 0.3})
-		_snap(s, 0.001, 1.0)
-		_snap(s, s.r(0.03, 0.09), 0.4)
-		_snap(s, s.r(0.12, 0.2), 0.2)
-		s.ring(0.0)
-		s.air(0.0, 0.1, -3.0, {"a": [Score.BAND, 1.3], "glide": 0.0004}, {"fa": 2300, "gain": [0, 1, 0.004, 0.5, 0.03, 0.15, 0.09, 0]})
-
-
-static func _snap(s: Score, at: float, gain: float) -> void:
-	var f := s.r(700.0, 1700.0)
-	s.hit(at, s.tones([[f, 260, 1.0], [f * s.r(1.5, 1.8), 340, 0.9], [f * s.r(2.4, 3.0), 460, 0.8], [f * s.r(3.8, 4.8), 640, 0.6], [f * 0.42, 130, 0.5]]), gain, 1.0, 0.0, 0.0001)
+		for k in 4: s.air([0.0, 0.045, 0.11, 0.2][k] * s.near(1.0, 0.2), 0.05, [0.0, -8.0, -5.0, -14.0][k], {"a": [Score.HIGH, 1.2], "b": [Score.LOW, 1.2], "glide": 0.0003}, {"fa": s.r(500.0, 900.0), "fb": 7500, "gain": [0, 1, 0.002, 0.45, 0.012, 0.12, 0.045, 0]})
+		s.hit(0.0, MakeMatter.thick(s, [[420, 160, 1.0], [760, 220, 0.8], [1300, 300, 0.6]]), 1.0, 1.0, 0.0, 0.0002)
+		s.ring(-6.0)
 
 
 # =====================================================================  outside

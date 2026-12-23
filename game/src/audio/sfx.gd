@@ -211,7 +211,7 @@ func impact(a: StringName, b: StringName, speed: float, pos: Vector3, size := 0.
 		var pitch := clampf(pow(middle / maxf(size, 0.02), 0.22), 0.78, 1.28)
 		var bright := lerpf(2200.0, 20000.0, clampf(speed / 2.5, 0.0, 1.0))       # a slow touch is dull
 		_start(n, pos, loud, pitch, bright)
-		_start(StringName("thud_" + on), pos, loud - 3.0 + 7.0 * log(maxf(size, 0.03) / 0.3) / 2.302585, 1.0, bright)
+		_start(StringName("thud_" + on), pos, loud - 5.0 + 7.0 * log(maxf(size, 0.03) / 0.3) / 2.302585, 1.0, bright)
 	cost_usec += Time.get_ticks_usec() - t0
 
 

@@ -91,28 +91,19 @@ static func work(s: Score, of: String) -> void:
 			s.ring(0.0)
 			MakeHouse.click(s, 0.30, -4.0, 2800.0, 0.006)
 			s.air(0.31, 0.1, -7.0, {"a": [Score.HIGH, 1.1]}, {"fa": 3000, "gain": [0, 1, 0.03, 0.5, 0.09, 0]})
-			s.air(0.42, 0.76, -3.0, {"kind": Score.PULSES, "jitter": 0.18, "power": 0.6, "burst": 0.0018, "click": 1.0, "a": [Score.HIGH, 1.2], "body": [[870, 60, 0.7], [1500, 80, 1.0], [2600, 120, 0.8], [4300, 190, 0.6]]}, {"rate": [0, 70, 0.4, 150, 0.74, 240], "fa": 1200, "dry": 0.5, "body": 0.7, "gain": [0, 0, 0.05, 0.7, 0.6, 1, 0.74, 0]})
+			s.air(0.42, 0.76, -8.0, {"kind": Score.PULSES, "jitter": 0.30, "power": 1.0, "burst": 0.0018, "click": 1.0, "a": [Score.HIGH, 1.2], "body": [[870, 160, 0.7], [1500, 200, 1.0], [2600, 260, 0.8], [4300, 340, 0.6]]}, {"rate": [0, 60, 0.4, 130, 0.74, 200], "fa": 1200, "dry": 0.8, "body": 0.35, "gain": [0, 0, 0.05, 0.7, 0.6, 1, 0.74, 0]})
 		"treats":                                # a bag of treats is shaken
-			s.take(1.15, {"room": 0.2})
-			for i in 4:
-				var t := 0.01 + i * s.near(0.25, 0.06)
-				s.air(t, 0.2, -5.0 - i, {"kind": Score.GRAINS, "burst": 0.0004, "click": 1.0, "power": 3.0, "a": [Score.HIGH, 1.3]}, {"fa": 3300, "rate": [0, 500, 0.1, 260, 0.19, 60], "gain": [0, 0, 0.03, 1, 0.12, 0.5, 0.19, 0]})        # the bag
-				for k in s.rng.randi_range(18, 26):      # hard little pillows knock against each other, to and fro
-					var u := s.r(0.0, 0.085) + (0.11 if k % 2 == 0 else 0.0)
-					s.hit(t + u, s.tones([[s.r(900.0, 1900.0), 420, 1.0], [s.r(2100.0, 3800.0), 560, 0.8], [s.r(4000.0, 6000.0), 800, 0.4]]), pow(s.r(0.25, 1.0), 1.8), 1.0, 0.0, 0.0002)
-			s.ring(0.0)
+			s.take(1.2, {"room": 0.2})
+			for i in 6:                          # to and fro
+				var t := 0.02 + i * 0.15 * s.near(1.0, 0.05) + (0.12 if i > 2 else 0.0)
+				var l := 0.12
+				s.air(t, l, -2.0 * (i % 2), {"kind": Score.GRAINS, "burst": 0.0011, "click": 1.0, "power": 1.5, "a": [Score.BAND, 1.6]}, {"fa": s.near(1900.0), "rate": [0, 200, l * 0.4, 900, l, 100], "gain": [0, 0, l * 0.4, 1, l * 0.7, 0.4, l, 0]})
+				s.air(t, l, -9.0, {"kind": Score.GRAINS, "burst": 0.0004, "click": 1.0, "power": 3.0, "a": [Score.HIGH, 1.2]}, {"fa": 4000, "rate": 300, "gain": [0, 0, l * 0.4, 1, l, 0]})         # the bag
 		"kibble":                                # dry food falls into the bowl
-			s.take(1.7, {"room": 0.25})
-			var bowl := MakeMatter.tones(s, "ceramic", 0.8)
-			var bits := MakeMatter.bits(s, 10, 900.0, 3400.0, 220.0, 40.0)
-			for i in 80:
-				var u := s.r(0.0, 1.0)
-				var t := 0.02 + u * 1.15 + s.r(0.0, 0.1)
-				var deep := 1.0 - 0.75 * u       # the first ones hit the bowl, the last ones hit food
-				s.hit(t, bits[i % 10], pow(s.r(0.3, 1.0), 2.0), s.near(1.0, 0.15), 0.0, 0.0002)
-				if s.r(0.0, 1.0) < deep: s.hit(t, bowl, s.r(0.2, 0.8) * deep, s.near(1.0, 0.02), 0.0, 0.0002, 1.5)
-			s.ring(0.0)
-			s.air(0.0, 1.35, -14.0, {"kind": Score.GRAINS, "burst": 0.0008, "power": 1.8, "a": [Score.BAND, 1.3]}, {"fa": 3300, "rate": [0, 500, 0.3, 900, 1.3, 200], "gain": [0, 0, 0.1, 1, 1.0, 0.8, 1.33, 0]})
+			s.take(1.8, {"room": 0.25})
+			s.air(0.0, 1.65, 0.0, {"kind": Score.GRAINS, "burst": 0.0016, "click": 1.0, "power": 1.8, "a": [Score.BAND, 1.7]}, {"fa": 2200, "rate": [0, 60, 0.3, 170, 1.1, 150, 1.6, 25], "gain": [0, 0, 0.1, 1, 1.1, 0.9, 1.4, 0.3, 1.6, 0]})
+			for i in 24: s.hit(0.03 + pow(s.r(0.0, 1.0), 1.7) * 1.1, MakeMatter.tones(s, "ceramic", s.r(0.9, 1.1)), s.r(0.1, 0.7), 1.0, 5000.0, 0.0003, 5.0)        # the first ones hit the bowl, the last ones hit food
+			s.ring(-11.0)
 		"sweep":
 			var long := s.r(0.45, 0.6)
 			s.take(long + 0.05, {"room": 0.2})

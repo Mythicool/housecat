@@ -111,7 +111,7 @@ const TABLE := [
 	["%s", "house.leaf", 4, -20.0, {"each": ["cupboard_shut", "drawer_shut", "oven_shut", "trash_shut", "piano_lid_shut", "plastic_lid_shut", "wardrobe_shut", "washer_door_shut", "toilet_lid_shut", "laptop_shut"]}],
 	["%s", "house.leaf", 2, -24.0, {"each": ["cupboard_stop", "drawer_stop", "oven_stop", "fridge_stop", "trash_stop", "piano_lid_stop"]}],
 	# --- machines and small things of the house
-	["clock", "house.clock", 1, -41.0, {"of": "both", "loop": true}],           # tick, tock, one each second
+	["clock", "house.clock", 1, -31.0, {"of": "both", "loop": true}],           # tick, tock, one each second. The clock in the living room asks for -14 dB, so this is meant for that
 	["clock_tick", "house.clock", 4, -41.0, {"of": "tick", "vary": 0.0}],
 	["clock_tock", "house.clock", 4, -41.0, {"of": "tock", "vary": 0.0}],
 	["radiator_tick", "house.radiator", 6, -36.0, {"of": "tick", "vary": 0.08}],
@@ -148,7 +148,7 @@ const TABLE := [
 	["tv", "voice.tv", 1, -34.0, {"loop": true}],                               # two people talk far away in a box
 	# --- water
 	["drop", "nature.water", 8, -34.0, {"of": "drop", "vary": 0.12}],           # into water
-	["drip", "nature.water", 6, -33.0, {"of": "drip", "vary": 0.12}],           # on metal or tile
+	["drip", "nature.water", 6, -27.0, {"of": "drip", "vary": 0.12}],           # on metal or tile. The kitchen asks for -14 dB
 	["tap", "nature.water", 1, -28.0, {"of": "tap", "loop": true}],
 	["shower", "nature.water", 1, -26.0, {"of": "shower", "loop": true}],
 	["pour", "nature.water", 2, -28.0, {"of": "pour"}],

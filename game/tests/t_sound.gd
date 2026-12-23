@@ -137,22 +137,24 @@ func _scenes(which: String) -> void:
 	_tape.format = AudioStreamWAV.FORMAT_16_BITS
 	AudioServer.add_bus_effect(0, _tape)
 	var all := {
-		"steps": [2.6, _trot], "meow": [2.4, func() -> void: Sfx.play(&"meow_ask", HERE)], "meow_demand": [2.2, func() -> void: Sfx.play(&"meow_demand", HERE)], "meow_yowl": [3.4, func() -> void: Sfx.play(&"meow_yowl", Vector3(-1, 0.2, -1.6))],
-		"meow_greet": [1.4, func() -> void: Sfx.play(&"meow_greet", HERE)], "meow_chatter": [2.4, func() -> void: Sfx.play(&"meow_chatter", HERE)], "meow_hiss": [1.8, func() -> void: Sfx.play(&"meow_hiss", HERE)], "meow_growl": [3.8, func() -> void: Sfx.play(&"meow_growl", HERE)],
+		"steps": [3.8, _trot], "meow": [2.4, func() -> void: Sfx.play(&"meow_ask", HERE)], "meow_demand": [2.2, func() -> void: Sfx.play(&"meow_demand", HERE)], "meow_yowl": [3.4, func() -> void: Sfx.play(&"meow_yowl", Vector3(-1, 0.2, -1.6))],
+		"meow_greet": [1.4, func() -> void: Sfx.play(&"meow_greet", HERE)], "meow_chatter": [2.9, func() -> void: Sfx.play(&"meow_chatter", HERE)], "meow_hiss": [1.8, func() -> void: Sfx.play(&"meow_hiss", HERE)], "meow_growl": [3.8, func() -> void: Sfx.play(&"meow_growl", HERE)],
 		"meow_protest": [1.8, func() -> void: Sfx.play(&"meow_protest", HERE)],
-		"purr": [6.0, _loop.bind(&"purr", 5.4)], "bell": [1.6, _row.bind(&"bell", 6, 0.21)], "crunch": [3.0, _row.bind(&"crunch", 7, 0.36)], "lap": [3.0, _row.bind(&"lap", 10, 0.27)], "dig": [2.8, _row.bind(&"dig", 5, 0.5)], "scratch": [2.4, _row.bind(&"claw_fabric", 5, 0.4)],
+		"purr": [6.0, _loop.bind(&"purr", 5.4)], "bell": [1.6, _row.bind(&"bell", 6, 0.21)], "crunch": [3.4, _row.bind(&"crunch", 7, 0.42)], "lap": [3.0, _row.bind(&"lap", 10, 0.27)], "dig": [2.8, _row.bind(&"dig", 5, 0.5)], "scratch": [2.4, _row.bind(&"claw_fabric", 5, 0.4)],
 		"lick": [3.4, _row.bind(&"lick", 7, 0.42)], "hairball": [4.8, func() -> void: Sfx.play(&"hairball", HERE)],
 		"glass": [2.4, _fall.bind(&"break_glass")], "drink": [2.0, _fall.bind(&"break_drink")], "mug": [2.0, _fall.bind(&"break_ceramic")], "spoon": [1.8, _bounce.bind(&"metal", &"tile", 0.07)], "book": [1.4, _bounce.bind(&"paper", &"wood", 0.4)], "cup": [1.6, _bounce.bind(&"ceramic", &"wood", 0.25)],
 		"paper": [1.6, _row.bind(&"tear_paper", 2, 0.75)], "crinkle": [2.0, _row.bind(&"crinkle_paper", 2, 0.8)], "keys": [1.6, _row.bind(&"keys", 2, 0.5)], "slide": [3.0, _loop.bind(&"slide_ceramic", 2.4)], "spring": [2.2, func() -> void: Sfx.play(&"spring", HERE)],
-		"clock": [5.2, _loop.bind(&"clock", 5.0)], "door": [2.6, _door], "knock": [1.8, func() -> void: Sfx.play(&"knock", HERE + Vector3(1.5, 1, 0))], "drawer": [2.2, _drawer], "typing": [2.6, _typing], "switch": [1.0, func() -> void: Sfx.play(&"switch", HERE)],
+		"clock": [5.2, _loop.bind(&"clock", 5.0)], "door": [2.6, _door], "knock": [1.8, func() -> void: Sfx.play(&"knock", HERE + Vector3(1.5, 1, 0))], "drawer": [2.8, _drawer], "typing": [2.6, _typing], "switch": [1.0, func() -> void: Sfx.play(&"switch", HERE)],
 		"fridge": [5.0, _loop.bind(&"fridge", 4.6)], "washer": [6.0, _loop.bind(&"washer", 5.6)], "robot": [4.0, _loop.bind(&"robot", 3.6)], "kettle": [11.4, func() -> void: Sfx.play(&"kettle", HERE)], "phone": [2.8, func() -> void: Sfx.play(&"phone", HERE)],
 		"doorbell": [3.0, func() -> void: Sfx.play(&"doorbell", HERE + Vector3(2, 1.5, 0))], "alarm": [2.4, _loop.bind(&"alarm", 2.0)], "tv": [6.0, _loop.bind(&"tv", 5.6)],
 		"tap": [3.4, _loop.bind(&"tap", 3.0)], "drops": [3.6, _row.bind(&"drop", 5, 0.62)], "shower": [4.0, _loop.bind(&"shower", 3.6)], "flush": [7.6, func() -> void: Sfx.play(&"flush", HERE)], "splash": [1.8, func() -> void: Sfx.play(&"splash", HERE)],
 		"fire": [6.0, _loop.bind(&"fire", 5.6)], "wind": [7.0, _loop.bind(&"wind", 6.6)], "bird": [2.8, func() -> void: Sfx.play(&"bird_robin", HERE)], "crow": [2.4, func() -> void: Sfx.play(&"bird_crow", HERE)], "church": [5.0, func() -> void: Sfx.play(&"church_bell", HERE)],
 		"shoes": [3.4, _walk.bind(&"foot_shoe_wood", 6, 0.52)], "treats": [1.8, func() -> void: Sfx.play(&"treats", HERE)], "kibble": [2.0, func() -> void: Sfx.play(&"kibble", HERE)], "can": [1.8, func() -> void: Sfx.play(&"can_open", HERE)], "chop": [2.0, func() -> void: Sfx.play(&"chop", HERE)],
 		"talk": [5.0, _talk.bind("Hey SMOKEY, blah blah blah blah blah. Blah blah FOOD?", &"happy")], "scold": [4.0, _talk.bind("SMOKEY! No! Blah blah blah, OFF!", &"scold")], "baby": [5.0, _talk.bind("Aww, blah blah KITTY, blah blah blah?", &"baby_talk")],
-		"laugh": [2.0, func() -> void: Sfx.play(&"laugh", HERE + Vector3.UP)], "snore": [5.2, func() -> void: Sfx.play(&"snore", HERE)], "yawn": [3.8, func() -> void: Sfx.play(&"yawn", HERE)], "sigh": [1.8, func() -> void: Sfx.play(&"sigh", HERE)], "sneeze": [1.6, func() -> void: Sfx.play(&"sneeze_human", HERE)], "pspsps": [1.7, func() -> void: Sfx.play(&"pspsps", HERE)],
+		"laugh": [2.0, func() -> void: Sfx.play(&"laugh", HERE + Vector3.UP)], "snore": [5.2, func() -> void: Sfx.play(&"snore", HERE)], "yawn": [4.2, func() -> void: Sfx.play(&"yawn", HERE)], "sigh": [1.8, func() -> void: Sfx.play(&"sigh", HERE)], "sneeze": [1.6, func() -> void: Sfx.play(&"sneeze_human", HERE)], "pspsps": [2.0, func() -> void: Sfx.play(&"pspsps", HERE)],
 		"music_walk": [16.0, _band.bind(0.5, 0.0, 15.0)], "music_wild": [11.0, _band.bind(0.5, 1.0, 10.0)], "music_night": [16.0, _band.bind(0.1, 0.0, 15.0)], "music_sneak": [14.0, _band.bind(0.2, 0.0, 13.0)]}
+	Sfx.loop(&"hush")                            # a quiet room is never quite silent
+	await secs(0.5)
 	var names := all.keys() if which == "1" else Array(which.split(","))
 	var table := PackedStringArray()
 	for n: String in names:
@@ -184,14 +186,15 @@ func _walk(n: StringName, count: int, gap: float) -> void:
 		Sfx.play(n, HERE + Vector3(-1.5 + i * 0.5, 0, 0))
 		await secs(gap * randf_range(0.96, 1.04))
 
-## Three metres of trot: two paws at a time, about seven beats a second, as CatSounds plays it.
+## The cat trots over the boards, then it breaks into a gallop. The bench plays what CatSounds plays.
 func _trot() -> void:
-	for i in 14:
-		for k in 2:
-			Sfx.play(&"step_wood", HERE + Vector3(-1.4 + i * 0.2 + k * 0.2, 0, 0), 9.0 * randf_range(0.8, 1.1) - k * 2.0)
-			if randf() < 0.4: Sfx.play(&"tick_wood", HERE + Vector3(-1.4 + i * 0.2, 0, 0), -7.0)
-			await secs(0.045 if k == 0 else 0.0)
-		await secs(0.115 * randf_range(0.92, 1.1))
+	var x := -1.6
+	for i in 20:
+		var run := i >= 12
+		Sfx.play(&"step_wood", HERE + Vector3(x, 0, 0), (9.0 if not run else 12.0) + randf_range(-2.0, 1.0))
+		if randf() < 0.5: Sfx.play(&"tick_wood", HERE + Vector3(x, 0, 0), -9.0 if not run else -5.0)
+		x += 0.14
+		await secs((0.165 if not run else [0.07, 0.09, 0.07, 0.22][i % 4]) * randf_range(0.93, 1.07))
 
 func _fall(n: StringName) -> void:
 	Sfx.play(n, HERE)
@@ -215,7 +218,7 @@ func _door() -> void:
 
 func _drawer() -> void:
 	Sfx.play(&"drawer_open", HERE + Vector3(0, 0.6, 0))
-	await secs(0.9)
+	await secs(1.2)
 	Sfx.play(&"drawer_shut", HERE + Vector3(0, 0.6, 0))
 
 func _typing() -> void:
