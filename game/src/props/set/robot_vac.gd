@@ -417,7 +417,8 @@ func _roll(way: float, dt: float) -> void:
 	var p := global_position + ahead * way
 	# one of three feelers in every tick: middle, front, back
 	_feeler = (_feeler + 1) % 3
-	var q := p + ahead * [0.0, 0.13, -0.13][_feeler]
+	var off: float = [0.0, 0.13, -0.13][_feeler]
+	var q: Vector3 = p + ahead * off
 	var h := World.ray(q + Vector3.UP * 0.036, q + Vector3.DOWN * 0.06, World.SOLID, [get_rid()])
 	_floor[_feeler] = 0.0 if h.is_empty() else (h.position as Vector3).y
 	_y = move_toward(_y, maxf(_floor[0], maxf(_floor[1], _floor[2])), dt * 0.09)
