@@ -112,4 +112,276 @@ func _tree() -> void:
 	if not _shots.is_empty(): paste("set_tree_film", _shots, 4)
 
 
+# =====================================================================  robot vacuum
+
+func _look_robot() -> void:
+	var r := RobotVac.now
+	cat.teleport(Vector3(-0.9, 0.0, -3.3), 1.2)
+	await ticks(30)
+	var p := r.global_position
+	await sheet("set_robot", [[p + Vector3(-0.55, 0.30, 0.28), p + Vector3(0, 0.06, 0), 45.0], [p + Vector3(-0.30, 0.22, 0.05), p + Vector3(0, 0.08, 0), 45.0]], 2, 960)
+
+
+func _robot() -> void:
+	var r := RobotVac.now
+	if not expect(r != null and r.state == RobotVac.DOCK, "the robot sleeps in its dock"): return
+	# the cat steps onto it by itself
+	var p := r.global_position
+	await stand(p + Vector3(-0.75, 0, 0.0), p)
+	hold("forward")
+	for i in 120:
+		await ticks(1)
+		if cat.floor_body == r: break
+	release("forward")
+	expect(cat.floor_body == r, "the cat steps up")
+	await ticks(60)
+	expect(r.state != RobotVac.DOCK, "its step starts it")
+	var from := r.global_position
+	var rode := 0
+	for i in 420:
+		await ticks(1)
+		if cat.floor_body == r: rode += 1
+		if World.args.has("film") and i % 30 == 0: _shots.append(await picture(480))
+	expect(rode > 240 and r.ridden > 2.0, "the cat rides: %d of 420 ticks, the robot came %.2f m far" % [rode, r.global_position.distance_to(from)])
+	# a heap, a sock and a puddle in the hall, right before it
+	cat.teleport(Vector3(2.2, 0, 3.0), 0.0)
+	r.global_position = Vector3(-0.9, 0.0, -1.7)
+	r._yaw = -PI * 0.5
+	r.state = RobotVac.DRIVE
+	r._goals = [Vector3(1.6, 0, -1.7)] as Array[Vector3]
+	r._fresh_goal()
+	r._going_home = false
+	Spills.pour(&"milk", Vector3(-0.45, 0.1, -1.7), 0.15, Vector3.ZERO, false)
+	Spills.pour(&"cereal", Vector3(0.35, 0.1, -1.7), 0.2, Vector3.ZERO, false)
+	var sock := Props.make(&"sock", Kit.put(1.05, 0.002, -1.7), {}, false)
+	sock.touch(&"cat")
+	for i in 60 * 20:
+		await ticks(1)
+		if World.args.has("film") and i % 90 == 0:
+			look(r.global_position + Vector3(-0.8, 0.55, 0.55), r.global_position, 50.0)
+			await wait(2)
+			_shots.append(await picture(480))
+		if r.is_stuck(): break
+	expect(r.eaten > 0.1, "it eats cereal: %.2f" % r.eaten)
+	expect(get_tree().get_nodes_in_group(&"mess").any(func(n: Node) -> bool: return n is RobotVac.Smear), "it draws the milk along")
+	expect(r.is_stuck() and points.get(&"robot_sock", 0) == 25, "the sock stops it: %s, %s" % [r.is_stuck(), points])
+	r.shove(r.global_position, Vector3.RIGHT)
+	expect(not r.is_stuck() and sock.visible and sock.global_position.distance_to(r.global_position) < 0.5, "a paw frees it, the sock is back")
+	print("  cost %.3f ms per tick while it drives" % cost(r))
+	if not _shots.is_empty(): paste("set_robot_film", _shots, 5)
+
+
+## The whole round, at eight times the speed: does it come home?
+func _round() -> void:
+	var r := RobotVac.now
+	cat.teleport(Vector3(4.5, 0.0, 4.0), 0.0)
+	Engine.physics_ticks_per_second = 240
+	Engine.max_physics_steps_per_frame = 32
+	Engine.time_scale = 4.0
+	Bus.hour_passed.emit(11, 1)
+	var rooms := {}
+	var n := 0
+	while r.state != RobotVac.DOCK and n < 60 * 400:
+		await get_tree().physics_frame
+		n += 1
+		rooms[Plan.room_at(r.global_position)] = rooms.get(Plan.room_at(r.global_position), 0) + 1
+		if r.is_stuck(): r.help()
+	Engine.time_scale = 1.0
+	Engine.physics_ticks_per_second = 60
+	for k: StringName in rooms: rooms[k] = roundi(rooms[k] / 60.0)
+	expect(r.state == RobotVac.DOCK, "home after %.0f s, seconds in the rooms: %s, at %s, goals %s" % [n / 60.0, rooms, r.global_position, r._goals])
+	expect(rooms.size() >= 4, "it was in %d rooms" % rooms.size())
+
+
+# =====================================================================  curtains
+
+func _look_curtain() -> void:
+	cat.teleport(Vector3(-2.4, 0.0, 3.4), 0.0)
+	await sheet("set_curtain", [
+		[Vector3(-3.3, 0.45, 1.6), Vector3(-4.3, 1.15, 5.0), 72.0], [Vector3(-2.2, 0.35, 3.2), Vector3(-3.0, 1.0, 5.0), 62.0],
+		[Vector3(-3.2, 0.40, 4.1), Vector3(-3.05, 0.55, 4.95), 50.0], [Vector3(3.6, 0.45, 2.0), Vector3(5.3, 1.1, 4.6), 72.0],
+	], 2, 960)
+
+
+func _nearest_curtain(p: Vector3) -> Curtain:
+	var best: Curtain = null
+	for c in Curtain.all:
+		if best == null or c.global_position.distance_to(p) < best.global_position.distance_to(p): best = c
+	return best
+
+
+func _curtain() -> void:
+	if not expect(Curtain.all.size() >= 6, "%d curtains hang" % Curtain.all.size()): return
+	var c := _nearest_curtain(Vector3(-3.1, 2.3, 4.9))
+	var foot := c.global_position + Vector3.DOWN * c.high
+	expect(absf(foot.y) < 0.05, "it reaches the floor: %.3f m" % foot.y)
+	cat.teleport(Vector3(-1.0, 0, 0.6), 0.0)
+	await ticks(90)
+	expect(not c._awake, "nobody near: it sleeps")
+	# running past
+	var side := foot + Vector3(1.0, 0, -0.35)
+	await stand(side, side + Vector3.LEFT)
+	hold("run")
+	hold("forward")
+	var most := 0.0
+	for i in 70:
+		await ticks(1)
+		for x in c._x: most = maxf(most, x.length())
+	release("forward")
+	release("run")
+	expect(most > 0.02, "a cat runs past, the hem moves %.3f m" % most)
+	# up
+	points.clear()
+	var before := foot + Vector3(0.05, 0, -0.75)
+	await stand(before, foot)
+	await bot.look_at(foot + Vector3.UP * 0.9)
+	hold("forward")
+	await ticks(6)
+	hold("jump")
+	await ticks(20)
+	release("jump")
+	var up := 0.0
+	var held := 0
+	var t := 0
+	for i in 60 * 24:
+		await ticks(1)
+		t = i
+		if c.climber():
+			held += 1
+			up = maxf(up, cat.global_position.y)
+			if cat.global_position.y > 1.75: release("forward")
+			elif cat.global_position.y < 1.5: hold("forward")
+		if World.args.has("film") and i % 60 == 0: _shots.append(await picture(480))
+		if c.is_down(): break
+	release("forward")
+	expect(held > 60 and up > 1.2, "it climbs: %d ticks, %.2f m high" % [held, up])
+	expect(c.scratches > 3, "%d marks of claws" % c.scratches)
+	expect(c.is_down(), "it comes down after %.1f s, %d rings off, %s" % [t / 60.0, c.rings_off, points])
+	for i in 9:
+		await ticks(14)
+		if World.args.has("film"): _shots.append(await picture(480))
+	expect(cat.mode == Cat.Mode.GROUND and cat.global_position.y < 0.3, "the cat is on the floor, %s" % cat.global_position)
+	print("  cost %.3f ms per tick while it moves" % cost(c))
+	c.hang_up()
+	await ticks(30)
+	expect(not c.is_down() and c._area.is_in_group(&"climbable"), "it hangs again")
+	if not _shots.is_empty(): paste("set_curtain_film", _shots, 5)
+
+
+# =====================================================================  toilet paper and taps
+
+func _look_paper() -> void:
+	var r := PaperRoll.now
+	var x := r.global_transform
+	cat.teleport(x * Vector3(0.0, r._floor, 1.6), 1.6)
+	var list: Array[Image] = []
+	for how: float in [0.05, 3.0, 17.9]:
+		r.left = PaperRoll.LONG - how
+		r._awake = true
+		await wait(20)
+		look(x * Vector3(0.55, -0.32, 1.0), x * Vector3(0, -0.38, 0.12), 50.0)
+		await wait(20)
+		list.append(await picture(960))
+	look(x * Vector3(0.25, -0.40, 0.75), x * Vector3(0, -0.60, 0.2), 45.0)
+	await wait(20)
+	list.append(await picture(960))
+	paste("set_paper", list, 2)
+
+
+func _paper() -> void:
+	var r := PaperRoll.now
+	if not expect(r != null, "a roll hangs in the bath"): return
+	var x := r.global_transform
+	await ticks(60)
+	expect(not r._awake, "it rests")
+	await stand(x * Vector3(0, r._floor, 0.42), x * Vector3(0, r._floor, 0))
+	await press("paw", 0.06)
+	await ticks(100)
+	var one := PaperRoll.LONG - r.left
+	expect(one > 0.15 and one < 2.0, "one stroke unrolls %.2f m" % one)
+	points.clear()
+	for i in 24:
+		await press("paw", 0.05)
+		await ticks(22)
+		if World.args.has("film") and i % 3 == 0: _shots.append(await picture(480))
+		if r.left <= 0.0: break
+	await ticks(200)
+	expect(r.left <= 0.0, "wild strokes unroll all of it, %.1f m left, %s" % [r.left, points])
+	expect(r.heap.is_in_group(&"mess"), "the heap is a mess for Robin")
+	r.replace()
+	await ticks(20)
+	var use: CatUse = cat.get_node("Use")
+	await stand(x * Vector3(0.05, r._floor, 0.45), x * Vector3(0, r._floor, 0))
+	print("        offered: ", use.words())
+	press("use", 0.06)
+	for i in 10:
+		await ticks(30)
+		if World.args.has("film"): _shots.append(await picture(480))
+	expect(PaperRoll.LONG - r.left > 1.0, "the key use unrolls %.2f m" % (PaperRoll.LONG - r.left))
+	r._awake = true
+	var t := Time.get_ticks_usec()
+	for i in 60: r._process(0.00001)
+	print("  cost %.3f ms per picture while it turns" % ((Time.get_ticks_usec() - t) / 60000.0))
+	if not _shots.is_empty(): paste("set_paper_film", _shots, 5)
+
+
+func _look_tap() -> void:
+	var list: Array[Image] = []
+	for t in RunningTap.all: t.open(&"test")
+	cat.teleport(Vector3(-3.0, 0, -3.0), 0.0)
+	var k := RunningTap.all[0].global_transform
+	var b := RunningTap.all[1].global_transform
+	await sheet("set_tap", [[k * Vector3(0.42, 0.16, 0.62), k * Vector3(0, -0.12, 0.03), 50.0], [k * Vector3(0.20, 0.02, 0.28), k * Vector3(0, -0.17, 0), 50.0],
+		[b * Vector3(0.40, 0.25, 0.55), b * Vector3(0, -0.10, 0), 50.0], [b * Vector3(0.17, 0.05, 0.24), b * Vector3(0, -0.12, 0), 50.0]], 2, 960, 40)
+
+
+func _tap() -> void:
+	expect(RunningTap.all.size() == 2, "%d taps" % RunningTap.all.size())
+	var use: CatUse = cat.get_node("Use")
+	for t in RunningTap.all:
+		var p := t.global_position - Vector3.UP * t.bottom
+		var from := t.global_transform * (Vector3(0.26, -t.bottom + 0.01, 0.10) if t.half.x > 0.3 else Vector3(0.0, 0.0, 0.0))
+		if t.half.x < 0.3: from = Vector3(t.global_position.x, 0.86, t.global_position.z) + t.global_basis.x * 0.29 + t.global_basis.z * 0.03
+		await stand(from, Vector3(p.x, from.y, p.z))
+		await ticks(20)
+		var words := use.words()
+		await press("use", 0.06)
+		await ticks(110)
+		if not expect(t.is_on, "%s: the key opens it (offered \"%s\", cat at %s)" % [t.title, words, cat.global_position]): t.open()
+		await ticks(20)
+		words = use.words()
+		await press("use", 0.06)
+		var drank := false
+		for i in 200:
+			await ticks(1)
+			if cat.pose == &"drink": drank = true
+			if World.args.has("film") and i % 50 == 49:
+				look(t.global_transform * Vector3(0.45, 0.16, 0.65), p + Vector3.UP * 0.15, 50.0)
+				await wait(2)
+				_shots.append(await picture(480))
+		game_view()
+		expect(drank, "%s: the cat drinks (offered \"%s\")" % [t.title, words])
+		cat.acts.stop()
+		await ticks(20)
+	# a sponge on the drain
+	var t := RunningTap.all[0]
+	cat.teleport(Vector3(-3.2, 0, -2.6), 0.0)
+	points.clear()
+	Props.make(&"sponge", Transform3D(Basis.IDENTITY, t.global_transform * Vector3(t.drain.x, -t.bottom + 0.012, t.drain.y)), {}, false)
+	await ticks(60)
+	t.level = 0.9
+	await ticks(60 * 5)
+	expect(points.get(&"flood", 0) == 40, "a sponge on the drain: it runs over at level %.2f, %s" % [t.level, points])
+	if World.args.has("film"):
+		for v: Array in [[Vector3(-3.4, 0.45, -3.2), Vector3(-4.2, 0.45, -4.5), 60.0], [Vector3(-3.75, 1.25, -4.1), Vector3(-4.2, 0.85, -4.6), 50.0]]:
+			look(v[0], v[1], v[2])
+			await wait(20)
+			_shots.append(await picture(480))
+	print("  cost %.3f ms per tick while it runs" % cost(t))
+	for q in RunningTap.all: q.shut()
+	await ticks(40)
+	expect(not t.is_on and not t._stream.visible, "shut() ends it")
+	if not _shots.is_empty(): paste("set_tap_film", _shots, 5)
+
+
 var _shots: Array[Image] = []

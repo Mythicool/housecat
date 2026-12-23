@@ -17,7 +17,7 @@ void fragment() {
 	ALBEDO = tone * scales;
 	ROUGHNESS = 0.9;
 	SPECULAR = 0.25;
-	float shade = mix(0.35, 1.0, smoothstep(0.05, 0.45, inside));
+	float shade = mix(0.6, 1.0, smoothstep(0.05, 0.45, inside));
 	AO = shade;
 	if (gi_on > 0.5) {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;

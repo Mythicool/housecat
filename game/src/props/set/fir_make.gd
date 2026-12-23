@@ -99,12 +99,12 @@ static func twig(variant: int) -> ArrayMesh:
 			uv.append(c[1])
 			no.append(normal)
 			ta.append_array([across.x, across.y, across.z, 1.0])
-	for i in 92:
-		var z := 0.004 + 0.096 * (i + n.randf()) / 92.0
+	for i in 100:
+		var z := 0.004 + 0.096 * (i + n.randf()) / 100.0
 		var round_ := n.randf_range(-0.55, PI + 0.55) if i % 5 else n.randf_range(PI, TAU)
 		var end := smoothstep(0.7, 1.0, z / 0.1)
 		var d := Vector3(cos(round_), sin(round_) * 0.62, lerpf(0.55, 1.5, end)).normalized()
-		needle.call(Vector3(0, 0, z), d, n.randf_range(0.015, 0.023) * (1.0 - 0.35 * end), 0.00115)
+		needle.call(Vector3(0, 0, z), d, n.randf_range(0.015, 0.023) * (1.0 - 0.35 * end), 0.00135)
 	for k in 2: needle.call(Vector3.ZERO, Vector3(0, 0, 1), 0.10, 0.0011)          # the stem
 	return _mesh(v, no, ta, uv)
 

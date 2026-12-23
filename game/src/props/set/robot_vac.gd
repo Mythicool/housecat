@@ -1,0 +1,599 @@
+class_name RobotVac
+extends AnimatableBody3D
+## The robot vacuum. It drives out at eleven o'clock, or when the cat steps on its big button, visits the rooms and goes home.
+## It has no map. It steers to where it wants to go, bumps, backs up, turns by chance and tries again, like the cheap ones.
+## The cat can ride on it: it is a moving floor. What it can do wrong:
+##   it eats heaps, shards, buttons and coins, that is its job      it drives through puddles and draws the milk through the house (Smear)
+##   it swallows a sock, a glove or a feather and gets stuck, and complains until somebody helps: a paw on it, a step on the button, or Robin with help()
+## RobotVac.now   start(by)   go_home()   help()   is_stuck()   state: DOCK LEAVE DRIVE BACK TURN STUCK
+## Bus: cat_did(ride), cute(ride), mischief: robot_on 4, robot_sock 25, robot_smear 15. Bus.event_started(&"robot") and event_ended.
+
+enum { DOCK, LEAVE, DRIVE, BACK, TURN, STUCK }
+const RADIUS := 0.165
+const HIGH := 0.088              ## of the lid. The turret stands above it
+const SPEED := 0.27
+const SPIN := 2.1                ## radians per second
+const SEE := 1 << 12             ## a picture layer of its own, see MoverLamps
+const STAY := 24.0               ## seconds of cleaning in one room
+const JAMS: Array[StringName] = [&"sock", &"glove", &"feather", &"hair_tie", &"toy_mouse", &"scarf", &"hand_towel", &"hat"]
+const SNACKS: Array[StringName] = [&"button", &"coin", &"dice", &"lip_balm", &"twig"]
+## Its round: rooms, and the openings between them.
+const ROUND: Array[Dictionary] = [
+	{"room": &"hall", "by": [&"utility_hall"]}, {"room": &"living", "by": [&"living_entry"]}, {"room": &"kitchen", "by": [&"kitchen_living"]}, {"room": &"utility", "by": [&"kitchen_utility"]},
+]
+
+static var now: RobotVac
+
+var state := DOCK
+var eaten := 0.0                 ## how much dirt is in it
+var jam: Prop                    ## what it choked on
+var ridden := 0.0                ## seconds that the cat has been on it
+var trip := 0                    ## how many times it has driven out today
+
+var _home := Transform3D.IDENTITY
+var _yaw := 0.0
+var _leg := 0
+var _goals: Array[Vector3] = []
+var _clean := 0.0                ## seconds left in this room
+var _back := 0.0
+var _turn := 0.0
+var _free_way := 0.0             ## seconds that it drives straight on before it steers again
+var _tries := 0
+var _since := 0.0                ## seconds without coming nearer to the goal
+var _best := INF
+var _hum := -1
+var _sad := 0.0
+var _brush: Node3D
+var _eyes: Array[Node3D] = []
+var _look := Node3D.new()
+var _led: ShaderMaterial
+var _wobble := 0.0
+var _shape := CylinderShape3D.new()
+var _q := PhysicsShapeQueryParameters3D.new()
+var _slow := 0
+var _was_on := false
+var _smear: Smear
+var _wet: StringName = &""
+var _wet_left := 0.0
+var _pupil := Vector2.ZERO
+var _pupil_speed := Vector2.ZERO
+var _y := 0.0
+var _said := {}
+var _going_home := false
+var _dock_y := 0.0
+
+
+static func place(dock: Node3D) -> RobotVac:
+	var r := RobotVac.new()
+	r.name = "RobotVac"
+	World.stage.add_child(r)
+	# the front of the dock looks west
+	r._home = dock.global_transform * Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-0.115, 0.016, 0))
+	r.global_transform = r._home
+	r._yaw = r._home.basis.get_euler().y
+	r._y = r._home.origin.y
+	return r
+
+
+func _ready() -> void:
+	now = self
+	sync_to_physics = false
+	collision_layer = World.L_FURNITURE
+	collision_mask = 0
+	set_meta("surf", &"plastic")
+	var c := CollisionShape3D.new()
+	var s := CylinderShape3D.new()
+	s.radius = RADIUS
+	s.height = HIGH - 0.012
+	c.shape = s
+	c.position.y = 0.012 + s.height * 0.5
+	add_child(c)
+	_shape.radius = RADIUS + 0.004
+	_shape.height = 0.045
+	_q.shape = _shape
+	_q.exclude = [get_rid()]
+	add_child(_look)
+	_draw_it()
+	MoverLamps.add(_look, SEE, 0.06)
+	Bus.hour_passed.connect(func(hour: int, _day: int) -> void:
+		if hour == 11 and state == DOCK: start(&"clock"))
+
+
+func _exit_tree() -> void:
+	if now == self: now = null
+
+
+func _draw_it() -> void:
+	var white := Mats.of("gloss", Color(0.90, 0.89, 0.86))
+	var gray := Mats.of("plastic", Color(0.16, 0.165, 0.175))
+	var k := Kit.new()
+	k.lathe([[0.0, 0.014], [0.150, 0.014], [0.160, 0.020], [0.1645, 0.030], [0.1645, 0.066], [0.160, 0.074]], Kit.HERE, gray, 0.003, 64)
+	k.lathe([[0.160, 0.0735], [0.1555, 0.0835], [0.148, 0.0865], [0.0, 0.0880]], Kit.HERE, white, 0.002, 64)
+	k.lathe([[0.1008, 0.0878], [0.1016, 0.0884], [0.1024, 0.0878]], Kit.HERE, gray, 0.0, 64)          # the gap of the lid
+	k.lathe([[0.0, 0.086], [0.040, 0.086], [0.041, 0.089], [0.041, 0.104], [0.039, 0.1065], [0.0, 0.107]], Kit.put(0, 0, 0.055), gray, 0.0012, 40)     # the turret that looks around
+	k.lathe([[0.0412, 0.093], [0.0412, 0.100]], Kit.put(0, 0, 0.055), "glass", 0.0, 40)
+	# the bumper: a half ring in front with a gap around it
+	var arc := []
+	for i in 25: arc.append(Vector3(sin(lerpf(-1.62, 1.62, i / 24.0)) * 0.1655, 0.046, -cos(lerpf(-1.62, 1.62, i / 24.0)) * 0.1655))
+	k.trim([[0.0, -0.022], [0.0045, -0.020], [0.0060, -0.012], [0.0060, 0.014], [0.0040, 0.020], [0.0, 0.021]], arc, Vector3.UP, Mats.of("rubber", Color(0.10, 0.10, 0.105)))
+	for s: float in [-1.0, 1.0]: k.cylinder(0.033, 0.018, Kit.put(s * 0.125, 0.033, 0.0) * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5), Vector3.ZERO), Mats.of("rubber", Color(0.12, 0.12, 0.12)))
+	k.build(_look, "Robot")
+	# the big button and its light
+	var b := Kit.new()
+	b.cylinder(0.0165, 0.0032, Vector3(0, 0.0872, -0.060), Mats.of("brushed_metal"), 0.0012)
+	_led = Fixtures.glow_mat(Color(0.25, 1.0, 0.45)) as ShaderMaterial
+	b.lathe([[0.0182, 0.0872], [0.0186, 0.0894], [0.0206, 0.0894], [0.0210, 0.0872]], Kit.put(0, 0, -0.060), _led, 0.0, 32)
+	b.build(_look, "Button")
+	_glow(0.6, Color(0.25, 1.0, 0.45))
+	# Robin has given it eyes
+	for s: float in [-1.0, 1.0]:
+		var a := s * 0.27
+		var eye := Node3D.new()
+		eye.transform = Transform3D(Basis(Vector3.UP, -a) * Basis(Vector3.RIGHT, 0.5), Vector3(sin(a) * 0.158, 0.0815, -cos(a) * 0.158))
+		_look.add_child(eye)
+		var e := Kit.new()
+		e.sphere(Vector3(0.0165, 0.0165, 0.007), Vector3.ZERO, Mats.of("gloss", Color(0.97, 0.97, 0.97)), 20)
+		e.build(eye, "Eye", Kit.HERE, false)
+		var pupil := Node3D.new()
+		eye.add_child(pupil)
+		var p := Kit.new()
+		p.sphere(Vector3(0.0085, 0.0085, 0.003), Vector3(0, 0, -0.0052), Mats.of("gloss", Color(0.015, 0.015, 0.018)), 16)
+		p.build(pupil, "Pupil", Kit.HERE, false)
+		_eyes.append(pupil)
+	_brush = Node3D.new()
+	_brush.position = Vector3(0.108, 0.010, -0.100)
+	_look.add_child(_brush)
+	var h := Kit.new()
+	h.cylinder(0.010, 0.006, Vector3(0, 0.003, 0), gray)
+	for i in 3:
+		for j in 7:
+			var a := TAU * i / 3.0 + (j - 3) * 0.045
+			h.rod(Vector3(cos(a) * 0.008, 0.002, sin(a) * 0.008), Vector3(cos(a) * 0.078, -0.007, sin(a) * 0.078), 0.0007, Mats.of("plastic", Color(0.75, 0.72, 0.62)), 0)
+	h.build(_brush, "Brush", Kit.HERE, false)
+
+
+func _glow(on: float, color: Color) -> void:
+	_led.set_shader_parameter("light", color)
+	for g: Node in _look.get_node("Button").find_children("*", "GeometryInstance3D", true, false): (g as GeometryInstance3D).set_instance_shader_parameter(&"on", on)
+	(_look.get_node("Button") as GeometryInstance3D).set_instance_shader_parameter(&"on", on)
+
+
+# =====================================================================  orders
+
+func is_stuck() -> bool:
+	return state == STUCK
+
+
+func start(by: StringName = &"cat") -> void:
+	if state != DOCK: return
+	trip += 1
+	state = LEAVE
+	_back = 0.75
+	_leg = 0
+	_going_home = false
+	_said.clear()
+	Sfx.play(&"robot_chime", global_position)
+	_hum = Sfx.loop(&"robot", self)
+	_glow(1.0, Color(0.25, 1.0, 0.45))
+	World.noise(global_position, 0.4, &"robot", self)
+	Bus.event_started.emit(&"robot")
+	if by == &"cat": _once(&"robot_on", 4)
+
+
+func go_home() -> void:
+	if state == DOCK: return
+	_going_home = true
+	_goals = [_through(&"utility_hall", Vector3(0, 0, 1)), _through(&"utility_hall", Vector3(0, 0, -1)), _home.origin + Vector3(-0.42, 0, 0)]
+	if Plan.room_at(global_position) == &"utility": _goals = [_goals[2]]
+	_clean = 0.0
+	_fresh_goal()
+
+
+## Pulls out what it choked on. The thing lies beside it afterwards.
+func help() -> void:
+	if state != STUCK: return
+	if is_instance_valid(jam):
+		jam.visible = true
+		jam.collision_layer = World.L_PROPS
+		jam.global_position = global_transform * Vector3(0.0, 0.06, 0.26)
+		jam.carried = false
+		jam.freeze = false
+		jam.linear_velocity = global_basis.z * 0.8 + Vector3.UP
+	jam = null
+	state = BACK
+	_back = 0.10
+	_turn = 1.6
+	_glow(1.0, Color(0.25, 1.0, 0.45))
+	_hum = Sfx.loop(&"robot", self)
+	Sfx.play(&"robot_chime", global_position)
+
+
+## A paw hits it.
+func shove(_at: Vector3, impulse: Vector3) -> void:
+	_wobble = 1.0
+	Sfx.impact(&"skin", &"plastic", 1.6, global_position, 0.3)
+	if state == STUCK: help()
+	elif state == DRIVE:
+		_turn = signf(global_basis.x.dot(impulse) + 0.001) * randf_range(0.6, 1.5)
+		state = TURN
+
+
+func _once(kind: StringName, points: int) -> void:
+	if _said.has(kind): return
+	_said[kind] = true
+	Bus.mischief.emit(kind, self, points, global_position)
+
+
+# =====================================================================  driving
+
+func _physics_process(dt: float) -> void:
+	var cat := World.cat as Cat
+	var on := cat != null and cat.floor_body == self and cat.mode == Cat.Mode.GROUND
+	if on and not _was_on: _stepped_on()
+	_was_on = on
+	if state == DOCK:
+		if _pupil_speed.length() > 0.01 or _wobble > 0.0: _jiggle(dt, Vector2.ZERO)
+		return
+	if on: _ride(dt)
+	else: ridden = maxf(ridden - dt, 0.0)
+	_brush.rotate_y(-14.0 * dt if state != STUCK else 0.0)
+	var before := global_position
+	match state:
+		LEAVE:
+			_back -= dt
+			_roll(-SPEED * 0.8 * dt if _back > 0.0 else 0.0, dt)
+			if _back <= 0.0:
+				_turn = PI * randf_range(0.42, 0.55)
+				state = TURN
+				_next_room()
+		DRIVE: _drive(dt, on)
+		BACK:
+			_back -= SPEED * 0.8 * dt
+			if _hits(-1.0, 0.03, on).is_empty(): _roll(-SPEED * 0.8 * dt, dt)
+			if _back <= 0.0: state = TURN
+		TURN:
+			var step := clampf(_turn, -SPIN * dt, SPIN * dt)
+			_yaw += step
+			_turn -= step
+			if absf(_turn) < 0.002: state = DRIVE
+			_roll(0.0, dt)
+		STUCK: _complain(dt)
+	_jiggle(dt, Vector2((global_position - before).dot(global_basis.x), (global_position - before).dot(global_basis.z)) / dt)
+	if state != STUCK:
+		_slow += 1
+		if _slow % 6 == 0: _eat()
+		if _wet_left > 0.0: _draw_smear(dt)
+
+
+func _stepped_on() -> void:
+	_wobble = 1.0
+	Sfx.play(&"switch", global_position)
+	match state:
+		DOCK: get_tree().create_timer(0.35).timeout.connect(func() -> void: start(&"cat"))
+		STUCK: help()
+	Bus.cat_did.emit(&"robot", self)
+
+
+func _ride(dt: float) -> void:
+	var was := ridden
+	ridden += dt
+	if was < 3.0 and ridden >= 3.0:
+		Bus.cat_did.emit(&"ride", self)
+		Bus.cute.emit(&"ride", global_position, 0.6)
+	elif int(ridden / 10.0) != int(was / 10.0): Bus.cute.emit(&"ride", global_position, 0.3)
+
+
+func _fresh_goal() -> void:
+	_best = INF
+	_since = 0.0
+	_tries = 0
+
+
+## The middle of an opening, or a step to one side of it.
+func _through(opening: StringName, side := Vector3.ZERO) -> Vector3:
+	var o: Dictionary = Plan.OPENINGS[opening]
+	var mid: float = (o.from + o.to) * 0.5
+	return (Vector3(mid, 0, o.at) if o.run == "x" else Vector3(o.at, 0, mid)) + side * 0.55
+
+
+func _next_room() -> void:
+	if _leg >= ROUND.size():
+		go_home()
+		return
+	var way: Dictionary = ROUND[_leg]
+	_leg += 1
+	_goals.clear()
+	for o: StringName in way.by:
+		var row: Dictionary = Plan.OPENINGS[o]
+		var across := Vector3(0, 0, 1) if row.run == "x" else Vector3(1, 0, 0)
+		var r: Rect2 = Plan.ROOMS[way.room]
+		var there := Vector3(r.get_center().x, 0, r.get_center().y)
+		var s := signf((there - _through(o)).dot(across))
+		_goals.append(_through(o, across * -s))
+		_goals.append(_through(o, across * s))
+	_clean = STAY
+	_fresh_goal()
+
+
+func _goal() -> Variant:
+	return _goals[0] if not _goals.is_empty() else null
+
+
+func _drive(dt: float, ridden_now: bool) -> void:
+	var goal: Variant = _goal()
+	if goal == null:
+		if _going_home:
+			_park(dt)
+			return
+		_clean -= dt
+		if _clean <= 0.0:
+			_next_room()
+			return
+		goal = _dirt()                             # it drives by chance, but dirt that is near draws it
+	_free_way -= dt
+	if goal != null and _free_way <= 0.0:
+		var to := (goal as Vector3) - global_position
+		to.y = 0.0
+		var far := to.length()
+		if far < 0.16 and not _goals.is_empty():
+			_goals.pop_front()
+			_fresh_goal()
+			return
+		var off := wrapf(atan2(-to.x, -to.z) - _yaw, -PI, PI)
+		_yaw += clampf(off, -SPIN * dt, SPIN * dt)
+		if absf(off) > 0.5:
+			_roll(0.0, dt)
+			return
+		if not _goals.is_empty():
+			if far < _best - 0.05:
+				_best = far
+				_since = 0.0
+			_since += dt
+			if _since > 22.0:                      # it does not find the way: then it cleans here, or it is put back by hand
+				_goals.clear()
+				_since = 0.0
+				if _going_home: _give_up()
+				return
+	var hit := _hits(1.0, SPEED * dt + 0.006, ridden_now)
+	if hit.is_empty(): _roll(SPEED * dt, dt)
+	else: _bump(hit)
+
+
+## What stands in the way: {} or {body, at}. Light things are pushed along, they are no reason to stop.
+func _hits(way: float, far: float, ridden_now: bool) -> Dictionary:
+	var ahead := -global_basis.z * way
+	var tall := 0.34 if ridden_now else 0.045
+	_shape.height = tall
+	_q.collision_mask = World.SOLID | World.L_PROPS | World.L_HUMAN | (0 if ridden_now else World.L_CAT)
+	_q.transform = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * (0.038 + tall * 0.5) + ahead * far)
+	for h: Dictionary in get_world_3d().direct_space_state.intersect_shape(_q, 6):
+		var b := h.collider as Node3D
+		if b is Prop and (b as Prop).mass < 0.45:
+			if ahead.dot((b as Prop).center() - global_position) > 0.0: _push(b as Prop, ahead)
+			continue
+		var to := b.global_position - global_position
+		return {"body": b, "to": to}
+	return {}
+
+
+func _push(p: Prop, ahead: Vector3) -> void:
+	if p.linear_velocity.dot(ahead) < SPEED * 0.9: p.shove(p.global_position, ahead * p.mass * 0.12, p.who if p.by_cat() else &"")
+
+
+func _bump(hit: Dictionary) -> void:
+	_tries += 1
+	Sfx.play(&"robot_bump", global_position - global_basis.z * RADIUS)
+	World.noise(global_position, 0.12, &"robot", self)
+	var b: Node = hit.body
+	if b.has_method(&"shove") and not b is Prop: b.call(&"shove", global_position - global_basis.z * RADIUS, -global_basis.z * 2.4)      # it opens doors with its nose
+	_pupil_speed += Vector2(randf_range(-0.3, 0.3), 1.2)
+	_wobble = maxf(_wobble, 0.4)
+	state = BACK
+	_back = randf_range(0.03, 0.08) + minf(_tries * 0.006, 0.12)
+	var side := 1.0 if randf() < 0.5 else -1.0
+	_turn = side * randf_range(0.5, 1.5) * (1.0 + minf(_tries * 0.06, 0.8))
+	_free_way = randf_range(0.5, 1.4) + minf(_tries * 0.12, 1.6)
+
+
+## Moves it and lets it follow the floor over rugs and sills.
+func _roll(way: float, dt: float) -> void:
+	var ahead := Vector3(-sin(_yaw), 0, -cos(_yaw))
+	var p := global_position + ahead * way
+	var high := 0.0
+	for q: Vector3 in [p, p + ahead * 0.13, p - ahead * 0.13]:
+		var h := World.ray(q + Vector3.UP * 0.036, q + Vector3.DOWN * 0.06, World.SOLID, [get_rid()])
+		if not h.is_empty(): high = maxf(high, h.position.y)
+	_y = move_toward(_y, high, dt * 0.09)
+	_wobble = maxf(_wobble - dt * 1.6, 0.0)
+	global_transform = Transform3D(Basis(Vector3.UP, _yaw), Vector3(p.x, _y, p.z))
+	_look.rotation = Vector3(sin(_wobble * 22.0) * _wobble * 0.05, 0, cos(_wobble * 19.0) * _wobble * 0.03)
+
+
+func _jiggle(dt: float, v: Vector2) -> void:
+	_pupil_speed += (-_pupil * 160.0 - _pupil_speed * 3.0 - v * 2.0 + Vector2(0, -0.0)) * dt
+	_pupil = (_pupil + _pupil_speed * dt).limit_length(0.0072)
+	for e in _eyes: e.position = Vector3(_pupil.x, -0.0045 + _pupil.y, 0).limit_length(0.0078)
+	if state == DOCK:
+		_wobble = maxf(_wobble - dt * 1.6, 0.0)
+		_look.rotation = Vector3(sin(_wobble * 22.0) * _wobble * 0.05, 0, cos(_wobble * 19.0) * _wobble * 0.03)
+
+
+func _park(dt: float) -> void:
+	var to := _home.origin - global_position
+	to.y = 0.0
+	if to.length() < 0.012 or (_since > 14.0):
+		_yaw = _home.basis.get_euler().y
+		_y = _home.origin.y
+		global_transform = _home
+		_close()
+		return
+	_since += dt
+	var off := wrapf(_home.basis.get_euler().y - _yaw, -PI, PI) if to.length() < 0.10 else wrapf(atan2(to.x, to.z) - _yaw, -PI, PI)        # backwards into the dock? No: nose first, as it looks
+	if to.length() >= 0.10: off = wrapf(atan2(-to.x, -to.z) - _yaw, -PI, PI)
+	_yaw += clampf(off, -SPIN * dt, SPIN * dt)
+	var p := global_position + to.normalized() * minf(SPEED * 0.5 * dt, to.length())
+	if absf(off) < 0.3 or to.length() < 0.10:
+		_y = move_toward(_y, _home.origin.y, dt * 0.09)
+		global_transform = Transform3D(Basis(Vector3.UP, _yaw), Vector3(p.x, _y, p.z))
+	else: _roll(0.0, dt)
+
+
+## Nobody saw how it came home.
+func _give_up() -> void:
+	_goals = [_home.origin + Vector3(-0.42, 0, 0)]
+	_fresh_goal()
+	var eye := get_viewport().get_camera_3d()
+	if eye and World.house and World.house.view and not World.house.view.seen.has(Plan.room_at(global_position)) and not World.house.view.seen.has(&"utility"):
+		global_position = _home.origin + Vector3(-0.42, 0, 0)
+		reset_physics_interpolation()
+
+
+func _close() -> void:
+	state = DOCK
+	_going_home = false
+	Sfx.stop(_hum, 0.6)
+	_hum = -1
+	Sfx.play(&"robot_chime", global_position)
+	_glow(0.6, Color(0.25, 1.0, 0.45))
+	Bus.event_ended.emit(&"robot")
+
+
+# =====================================================================  eating
+
+## The nearest heap or shard in this room, not too far away.
+func _dirt() -> Variant:
+	if _slow % 30 != 0 and _dirt_at != Vector3.INF: return _dirt_at
+	_dirt_at = Vector3.INF
+	var room := Plan.room_at(global_position)
+	var least := 1.7
+	for n: Node in get_tree().get_nodes_in_group(&"mess") + get_tree().get_nodes_in_group(&"shard"):
+		if not n is Node3D or n is Smear or n is Puddle: continue
+		var p := (n as Node3D).global_position
+		var far := p.distance_to(global_position)
+		if p.y < 0.06 and far < least and Plan.room_at(p) == room:
+			least = far
+			_dirt_at = p
+	return _dirt_at if _dirt_at != Vector3.INF else null
+
+var _dirt_at := Vector3.INF
+
+
+func _eat() -> void:
+	var mouth := global_position
+	for n: Node in get_tree().get_nodes_in_group(&"mess"):
+		if not n is Node3D: continue
+		if n is Puddle:
+			if (n as Puddle).covers(mouth): _get_wet(n as Puddle)
+			continue
+		if n is Smear: continue
+		if (n as Node3D).global_position.distance_to(mouth) < 0.20:
+			eaten += 0.12
+			if randf() < 0.4: Sfx.play(&"kibble", mouth)
+			n.call(&"clean", 0.12)
+	for s in PropShards.near(mouth, RADIUS):
+		if s.global_position.y > 0.08: continue
+		eaten += 0.02
+		Sfx.play(&"tick_plastic", mouth)
+		s.queue_free()
+	for p in Props.near(mouth, RADIUS - 0.02):
+		if p.carried or p.global_position.y > 0.06: continue
+		if p.kind in SNACKS:
+			Props.all.erase(p)
+			p.queue_free()
+			Sfx.play(&"coin", mouth)
+		elif p.kind in JAMS and state == DRIVE:
+			_choke(p)
+			return
+
+
+func _choke(p: Prop) -> void:
+	jam = p
+	if p.by_cat() or Props.now() - p.who_time < 120.0 and p.who == &"cat": _once(&"robot_sock", 25)
+	p.carried = true
+	p.freeze = true
+	p.collision_layer = 0
+	p.global_transform = Transform3D(Basis(Vector3.UP, _yaw + 0.5), global_transform * Vector3(0.03, 0.004, -RADIUS * 0.85))      # half of it still looks out
+	state = STUCK
+	_sad = 1.2
+	Sfx.stop(_hum, 0.5)
+	Sfx.play(&"robot_bump", global_position)
+	_glow(1.0, Color(1.0, 0.18, 0.08))
+	_wobble = 1.0
+
+
+func _complain(dt: float) -> void:
+	_sad -= dt
+	_wobble = maxf(_wobble - dt * 1.6, 0.0)
+	_look.rotation = Vector3(sin(_wobble * 22.0) * _wobble * 0.05, 0, cos(_wobble * 19.0) * _wobble * 0.03)
+	if _sad > 0.0: return
+	_sad = randf_range(6.0, 9.0)
+	_wobble = 0.5
+	Sfx.play(&"robot_sad", global_position)
+	World.noise(global_position, 0.35, &"robot_sad", self)
+
+
+func _get_wet(p: Puddle) -> void:
+	if _wet_left <= 0.0 or _wet != p.kind:
+		_smear = Smear.new(p.kind)
+		World.props.add_child(_smear)
+		_once(&"robot_smear", 15)
+		Sfx.play(&"drop", global_position)
+	_wet = p.kind
+	_wet_left = 2.4                                # metres that it draws the stuff along
+	p.clean(0.004)
+
+
+func _draw_smear(dt: float) -> void:
+	if state == DRIVE: _wet_left -= SPEED * dt
+	if is_instance_valid(_smear): _smear.add(global_position + global_basis.z * 0.10, global_basis.x, _wet_left / 2.4)
+
+
+## What a robot makes of a puddle: a long wet stripe. In the group "mess", clean(share) wipes it away.
+class Smear extends MeshInstance3D:
+	const WIDE := 0.115
+	var kind: StringName
+	var _v := PackedVector3Array()
+	var _uv := PackedVector2Array()
+	var _c := PackedColorArray()
+	var _last := Vector3.INF
+	var _way := 0.0
+	var _mat := ShaderMaterial.new()
+	var _left := 1.0
+
+	func _init(of: StringName) -> void:
+		kind = of
+		name = "Smear"
+		add_to_group(&"mess")
+		cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		visibility_range_end = 11.0
+		var k: Array = Spills.LIQUIDS[of]
+		_mat.shader = load("res://shaders/props/set_smear.gdshader")
+		_mat.set_shader_parameter("liquid", k[0])
+		_mat.set_shader_parameter("murk", k[1])
+		material_override = _mat
+		mesh = ArrayMesh.new()
+
+	func add(at: Vector3, across: Vector3, wet: float) -> void:
+		if _last != Vector3.INF:
+			var far := at.distance_to(_last)
+			if far < 0.022: return
+			_way += far
+		_last = at
+		for s: float in [-1.0, 1.0]:
+			_v.append(at + across * s * WIDE + Vector3.UP * 0.0022)
+			_uv.append(Vector2(s, _way))
+			_c.append(Color(1, 1, 1, clampf(wet, 0.0, 1.0) * minf(_way * 12.0, 1.0)))
+		if _v.size() < 4: return
+		var a := []
+		a.resize(Mesh.ARRAY_MAX)
+		a[Mesh.ARRAY_VERTEX] = _v
+		a[Mesh.ARRAY_TEX_UV] = _uv
+		a[Mesh.ARRAY_COLOR] = _c
+		(mesh as ArrayMesh).clear_surfaces()
+		(mesh as ArrayMesh).add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLE_STRIP, a)
+
+	func clean(share := 0.34) -> bool:
+		_left -= share
+		_mat.set_shader_parameter("left", maxf(_left, 0.0))
+		if _left <= 0.0: queue_free()
+		return _left <= 0.0

@@ -41,7 +41,7 @@ void fragment() {
 	ROUGHNESS = 0.55;
 	SPECULAR = 0.18;
 	BACKLIGHT = a * 0.25;
-	float shade = mix(0.12, 1.0, depth * depth);
+	float shade = mix(0.30, 1.0, depth);
 	AO = shade;
 	AO_LIGHT_AFFECT = 0.75;
 	if (gi_on > 0.5) {
