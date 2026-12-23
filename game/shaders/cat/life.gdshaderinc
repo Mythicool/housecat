@@ -22,10 +22,11 @@ vec3 close_lids(vec3 rest, out vec3 axis, out float turn) {
 	float u = k.x / max(k.z, 2.0) * 10.5, a = atan(k.y, k.z);
 	float up = atan(lid_up(u), 10.5), down = atan(lid_down(u), 10.5), line = mix(down, up, 0.22);
 	float to;
-	if (a > line) to = a > 1.25 ? a : mix(mix(up, line + 0.02, shut), 1.25, (a - up) / (1.25 - up));
-	else to = a < -1.15 ? a : mix(mix(down, line - 0.02, shut), -1.15, (a - down) / (-1.15 - down));
+	// the round rims of the lids stand a little behind the ideal line, so the lids aim past each other
+	if (a > line) to = a > 1.25 ? a : mix(mix(up, line - 0.11, shut), 1.25, (a - up) / (1.25 - up));
+	else to = a < -1.15 ? a : mix(mix(down, line + 0.07, shut), -1.15, (a - down) / (-1.15 - down));
 	turn = (to - a) * smoothstep(21.0, 14.5, r);
-	float s = sin(turn), c = cos(turn), over = 1.0 + 0.085 * clamp(shut, 0.0, 1.0) * smoothstep(14.5, 12.0, r) * smoothstep(9.5, 5.0, abs(u)) * smoothstep(0.75, 0.2, abs(to));
+	float s = sin(turn), c = cos(turn), over = 1.0 + (a > line ? 0.085 : 0.045) * clamp(shut, 0.0, 1.0) * smoothstep(14.5, 12.0, r) * smoothstep(9.5, 5.0, abs(u)) * smoothstep(0.75, 0.2, abs(to));
 	k = vec3(k.x, c * k.y + s * k.z, c * k.z - s * k.y) * over;
 	axis = normalize(eye_space_back(vec3(-1.0, 0.0, 0.0)) * vec3(side, 1.0, 1.0)) * side;
 	return (eye_space_back(k) + EYE_AT) * vec3(side, 1.0, 1.0) * 0.001;
@@ -33,11 +34,11 @@ vec3 close_lids(vec3 rest, out vec3 axis, out float turn) {
 
 vec3 spin(vec3 v, vec3 axis, float a) { float c = cos(a); return v * c + cross(axis, v) * sin(a) + axis * dot(axis, v) * (1.0 - c); }
 
-// v, n, t: the skinned place, normal and lie of the fur.
-void live(vec3 rest, float on_head, inout vec3 v, inout vec3 n, inout vec3 t) {
+// v, n, t: the skinned place, normal and lie of the fur. Returns how far a lid is turned here (radians).
+float live(vec3 rest, float on_head, inout vec3 v, inout vec3 n, inout vec3 t) {
+	float turn = 0.0;
 	if (on_head > 0.5) {
 		vec3 axis;
-		float turn;
 		vec3 to = close_lids(rest, axis, turn);
 		if (turn != 0.0) {
 			v += mat3(head_now) * (to - rest);
@@ -48,6 +49,7 @@ void live(vec3 rest, float on_head, inout vec3 v, inout vec3 n, inout vec3 t) {
 	}
 	vec3 c = (rest - vec3(0.0, 0.165, -0.005)) / vec3(0.07, 0.06, 0.09);
 	v += n * breath * 0.0028 * exp(-dot(c, c));
+	return abs(turn);
 }
 
 float press(float s) { return mix(0.12, 1.0, s > 0.0 ? smoothstep(3.0, 24.0, s) : smoothstep(-3.0, -13.0, s)); }      // longer on the side of the head

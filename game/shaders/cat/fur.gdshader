@@ -20,6 +20,7 @@ varying vec4 root;                        // rest place, height 0..1
 varying vec4 mask;
 varying vec4 part;
 varying float long_;                      // length of the hair, metres
+varying float bent;                       // how far a lid is turned here
 varying vec4 lean;                        // way of the hair along the skin for the next step down (view space), w: height of that step
 
 void vertex() {
@@ -27,7 +28,7 @@ void vertex() {
 	mask = COLOR;
 	part = CUSTOM1;
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
-	live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);
+	bent = live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);
 	float k = layers - 1.0 - float(VERTEX_ID / points);       // 0 is the lowest layer
 	vec2 a = rise_of(CUSTOM0.w, CUSTOM1.x);
 	float many = clamp(long_ * sin(mix(a.x, a.y, 0.5)) / gap, 6.0, layers);
@@ -45,7 +46,7 @@ void vertex() {
 // Looks up the hair at a root place. Returns its height (r) and number (g). The tips lean to the middle of their tuft.
 vec2 strand(vec3 p, float h, vec4 tuft) {
 	vec3 way = (tuft.xyz * 2.0 - 1.0) * 1.6 * tuft_tile / 16.0;
-	vec2 s = texture(strands, (p + way * clump * h * h) / (strand_tile * mix(1.0, 0.72, part.x))).rg;
+	vec2 s = texture(strands, (p + way * clump * (1.0 + 1.5 * wet) * h * h) / (strand_tile * mix(1.0, 0.72, part.x))).rg;
 	return vec2(s.r * tuft.a * 1.12, s.g);
 }
 
@@ -57,6 +58,7 @@ void fragment() {
 	tuft.a = mix(0.70, 1.02, tuft.a) * mix(0.84, 1.08, lump);       // tufts and larger lumps of uneven height
 	float gap_ = part.y > 0.5 && at.y < 0.026 ? toe_gap(at * 1000.0) : 0.0;
 	tuft.a *= 1.0 - 0.55 * gap_;
+	tuft.a = mix(tuft.a, tuft.a * mix(1.15, 0.30, clamp(length(tuft.xyz * 2.0 - 1.0) * 1.5, 0.0, 1.0)), wet);      // wet hair sticks together in points
 	vec2 s = strand(at, h, tuft);
 	if (h > s.x && STEPS > 0) {
 		// Between this layer and the next one down: follow the line of sight, so a hair is a line and not a row of dots.
@@ -83,7 +85,7 @@ void fragment() {
 	float calm = 0.72 * part.x;                               // on the face the single hairs do the drawing
 	ALBEDO = hair_color(at * 1000.0, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.62, 1.05, seam), 0.90, calm) * mix(1.0, 0.45, wet) * mix(0.55, 1.0, part.w) * (1.0 - 0.6 * gap_);
 	// From far away single hairs melt together. Then what counts is how the coat looks on average: mostly tips.
-	float melt = smoothstep(0.22, 0.75, length(dFdx(root.xyz)) * 1000.0);
+	float melt = max(smoothstep(0.22, 0.75, length(dFdx(root.xyz)) * 1000.0), smoothstep(0.05, 0.25, bent));      // a lid pulls the hairs apart
 	cover_ = mix((1.0 - h) * long_ * 1000.0, 3.2, melt * 0.85);
 	AO = exp(-cover_ * 0.11) * mix(0.35, 1.0, part.w);
 	AO_LIGHT_AFFECT = 0.0;

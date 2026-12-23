@@ -12,7 +12,7 @@ void light() {
 	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * self * wrap * mix(1.0, across, 0.28) / PI;
 	vec3 h = normalize(l + v);
 	float a = dot(normalize(t + n * 0.10), h), b = dot(normalize(t - n * 0.18), h);      // two bands, one towards the tip, one towards the root
-	float gloss = pow(max(1.0 - a * a, 0.0), 55.0) * 0.016 + pow(max(1.0 - b * b, 0.0), 14.0) * 0.006;
+	float gloss = pow(max(1.0 - a * a, 0.0), 22.0) * 0.009 + pow(max(1.0 - b * b, 0.0), 7.0) * 0.005;
 	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * self * wrap * gloss * shine;
 	float edge = 1.0 - abs(dot(n, v));
 	float through = pow(max(dot(-l, v), 0.0), 3.0) * edge * edge * exp(-cover_ * 0.12);  // the bright seam against the light

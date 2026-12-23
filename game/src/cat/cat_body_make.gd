@@ -8,7 +8,7 @@ const LAYERS := 32               ## of the coat
 const HAIR_CELL := 0.0023        ## one longer hair for every cell of this size (metres)
 const FACE_CELL := 0.00092       ## on the head the hairs are short and stand closer
 const SKIN_BOX := AABB(Vector3(-0.09, -0.004, -0.30), Vector3(0.18, 0.372, 0.75))
-const HEAD_BOX := AABB(Vector3(-0.066, 0.246, -0.272), Vector3(0.132, 0.106, 0.096))     ## places with small forms get a finer grid
+const HEAD_BOX := AABB(Vector3(-0.066, 0.220, -0.272), Vector3(0.132, 0.132, 0.096))     ## places with small forms get a finer grid
 const EYE_BOX := AABB(Vector3(-0.0315, 0.2765, -0.2500), Vector3(0.063, 0.0230, 0.0170))
 const MOUTH_BOX := AABB(Vector3(-0.0180, 0.2655, -0.2652), Vector3(0.036, 0.0076, 0.0274))
 const FRONT_PAWS := AABB(Vector3(-0.056, -0.003, -0.130), Vector3(0.112, 0.045, 0.072))
@@ -68,7 +68,7 @@ static func _coat() -> Array:
 	var m := _mesher()
 	var a := m.mesh({"part": 1, "bounds": SKIN_BOX, "cell": 0.0040, "triangles": 7000, "error": 0.0010, "detail": [
 		{"bounds": HEAD_BOX, "cell": 0.0012, "triangles": 6500, "error": 0.00035, "detail": [
-			{"bounds": EYE_BOX, "cell": 0.0008, "triangles": 3600, "error": 0.0001},
+			{"bounds": EYE_BOX, "cell": 0.0008, "triangles": 7000, "error": 0.000025},      # small triangles, because the lids bend them
 			{"bounds": MOUTH_BOX, "cell": 0.0006, "triangles": 1800, "error": 0.0002}]},
 		{"bounds": FRONT_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004},
 		{"bounds": HIND_PAWS, "cell": 0.0017, "triangles": 1500, "error": 0.0004}]})

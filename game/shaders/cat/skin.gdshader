@@ -17,8 +17,8 @@ void vertex() {
 	mask = COLOR;
 	part = CUSTOM1;
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
-	live(rest, CUSTOM1.x, v, n, t);
-	v -= n * 0.0004 * smoothstep(0.03, 0.06, mask.r) * CUSTOM1.x;       // short fur must cover the skin when the lids bend it
+	float turn = live(rest, CUSTOM1.x, v, n, t);
+	v -= n * (0.0004 + 0.0012 * min(turn, 0.8)) * smoothstep(0.015, 0.04, mask.r) * CUSTOM1.x;       // short fur must cover the skin when the lids bend it
 	VERTEX = v;
 	NORMAL = n;
 }

@@ -45,7 +45,7 @@ vec3 hair_color(vec3 p, vec4 part, float pale, float tip, float id) {
 	}
 	vec3 h = p - vec3(0.0, 288.0, -234.0);
 	float round_eye = length(vec2(abs(h.x) - 18.0, h.y));
-	c = mix(c, fur_pale, part.x * 0.45 * smoothstep(18.0, 12.0, round_eye) * step(h.z, 8.0) * (1.0 - white));
+	c = mix(c, fur_pale, part.x * 0.32 * smoothstep(18.0, 12.0, round_eye) * step(h.z, 8.0) * (1.0 - white));
 	c = mix(mix(below, c, 0.35), c, smoothstep(0.10, 0.55, tip));
 	c *= mix(1.0, 0.74, smoothstep(0.55, 1.0, tip) * (1.0 - 0.8 * pale));
 	float lips = part.x > 0.5 && h.z < -10.0 ? smoothstep(1.5, 0.3, abs(h.y - mouth_line(vec3(abs(h.x), h.yz)))) * smoothstep(13.0, 6.0, abs(h.x)) : 0.0;
