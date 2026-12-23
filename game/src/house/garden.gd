@@ -268,6 +268,10 @@ func _evening() -> void:
 
 # =====================================================================  falling snow
 func _snow_in_the_air() -> void:
+	var out := GPUParticlesCollisionBox3D.new()       # no flakes inside of the house
+	out.size = Vector3(Plan.BOUNDS.size.x + Plan.OUTER * 2.0, 4.0, Plan.BOUNDS.size.y + Plan.OUTER * 2.0)
+	out.position.y = 1.4
+	add_child(out)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/house/flake.gdshader")
 	var q := QuadMesh.new()
@@ -294,6 +298,7 @@ func _snow_in_the_air() -> void:
 		p.gravity = Vector3.ZERO
 		p.scale_min = 0.5
 		p.scale_max = 1.3
+		p.collision_mode = ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT
 		p.turbulence_enabled = true
 		p.turbulence_noise_strength = 0.35
 		p.turbulence_noise_scale = 3.0

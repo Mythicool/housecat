@@ -21,8 +21,16 @@ var sky_up := Vector3.ZERO       ## light of the sky: from above, from the horiz
 var sky_side := Vector3.ZERO
 var sky_down := Vector3.ZERO
 var _hour := -99.0
+var automatic := true            ## lamps follow their hours. The human sets it to false when they take over the switches
 var _ray_to := Vector3.UP        ## sun by day, moon by night
 var _ray_light := Vector3.ZERO
+
+## When the lamps of the house burn: [on, off, brightness]. Lamps that are not listed wait for switch().
+const HOURS := {
+	&"ceiling_kitchen": [[6.6, 8.2, 1.0], [16.1, 22.0, 1.0]], &"ceiling_living": [[16.1, 22.6, 1.0]], &"ceiling_hall": [[16.1, 22.6, 1.0], [22.6, 7.4, 0.30]],
+	&"ceiling_entry": [[17.0, 21.0, 0.8]], &"ceiling_bedroom": [[6.5, 7.6, 0.8], [21.6, 22.6, 0.8]], &"ceiling_office": [[8.6, 9.6, 0.8], [15.8, 17.2, 1.0]],
+	&"ceiling_bath": [[7.7, 8.4, 1.0], [22.0, 22.4, 1.0]], &"street": [[16.0, 8.0, 1.0]],
+}
 
 ## Colours of the sky for the height of the sun in degrees: [height, above, horizon], linear light.
 const SKY := [
@@ -53,13 +61,14 @@ func _ready() -> void:
 	sun.directional_shadow_blend_splits = true
 	sun.shadow_bias = 0.02
 	sun.shadow_normal_bias = 0.6
-	sun.light_volumetric_fog_energy = 1.0
+	sun.directional_shadow_pancake_size = 80.0        # must reach past every tree on the sunny side. Things in front of it get endless soft edges, and sun leaks through walls
 	add_child(sun)
 	moon = DirectionalLight3D.new()
 	moon.name = "Moon"
 	moon.shadow_enabled = true
 	moon.light_angular_distance = 0.8
 	moon.directional_shadow_max_distance = 22.0
+	moon.directional_shadow_pancake_size = 80.0
 	moon.shadow_bias = 0.02
 	moon.shadow_normal_bias = 0.6
 	add_child(moon)
@@ -97,8 +106,14 @@ func _ready() -> void:
 	env.volumetric_fog_length = 14.0
 	env.volumetric_fog_ambient_inject = 0.0
 	env.volumetric_fog_gi_inject = 0.0
+	env.tonemap_agx_contrast = 1.32
+	# The eye gets used to dark rooms, but only up to a point: night stays night
 	attr = CameraAttributesPractical.new()
-	attr.auto_exposure_enabled = false
+	attr.auto_exposure_enabled = true
+	attr.auto_exposure_scale = 0.17                    # brightness of the finished picture on average
+	attr.auto_exposure_min_sensitivity = 44.0          # these two are limits for the measured brightness, times 800
+	attr.auto_exposure_max_sensitivity = 400.0
+	attr.auto_exposure_speed = 1.2 if not World.is_test else 12.0
 	var w := WorldEnvironment.new()
 	w.environment = env
 	w.camera_attributes = attr
@@ -181,6 +196,7 @@ func _follow_clock(force: bool) -> void:
 	RenderingServer.global_shader_parameter_set(&"sky_up", sky_up)
 	RenderingServer.global_shader_parameter_set(&"sky_side", sky_side)
 	RenderingServer.global_shader_parameter_set(&"sky_down", sky_down)
+	_lamp_hours()
 
 
 func _sky_colors(d: Vector3, c: Color) -> void:
@@ -195,7 +211,7 @@ func _sky_colors(d: Vector3, c: Color) -> void:
 
 # =====================================================================  lamps
 ## Registers a lamp. node: the thing that is a lamp (its glowing parts use the glow shader). energy 1 is a 60 watt bulb. reach in metres. at: place of the bulb inside the node.
-func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.8, 0.58), energy := 1.0, reach := 6.0, at := Vector3.ZERO) -> void:
+func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.86, 0.68), energy := 1.0, reach := 6.0, at := Vector3.ZERO) -> void:
 	var l := OmniLight3D.new()
 	l.light_color = color
 	l.light_energy = energy * 2.0
@@ -207,7 +223,8 @@ func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.8, 0.58), ener
 	l.position = at
 	l.visible = false
 	node.add_child(l)
-	lamps[id] = {"node": node, "light": l, "on": false, "energy": energy, "reach": reach}
+	lamps[id] = {"node": node, "light": l, "on": false, "full": l.light_energy, "bright": 1.0, "reach": reach}
+	_lamp_hours()
 
 
 ## The lamp in the street. It shines through the big windows at night.
@@ -225,16 +242,29 @@ func add_street(id: StringName, node: Node3D, at: Vector3) -> void:
 	node.add_child(l)
 	l.look_at_from_position(at, Vector3(-2.6, 0.0, 3.0), Vector3.UP)
 	l.visible = false
-	lamps[id] = {"node": node, "light": l, "on": false, "energy": 1.0, "reach": 26.0, "street": true}
+	lamps[id] = {"node": node, "light": l, "on": false, "full": l.light_energy, "bright": 1.0, "reach": 26.0, "street": true}
+	_lamp_hours()
 
 
-func switch(id: StringName, on: bool) -> void:
+func switch(id: StringName, on: bool, brightness := 1.0) -> void:
 	if not lamps.has(id): return
 	var l: Dictionary = lamps[id]
+	if l.on == on and l.bright == brightness: return
 	l.on = on
+	l.bright = brightness
 	l.light.visible = on
+	l.light.light_energy = l.full * brightness
 	bounce.hurry()
-	for g: Node in (l.node as Node).find_children("*", "GeometryInstance3D", true, false): (g as GeometryInstance3D).set_instance_shader_parameter(&"on", 1.0 if on else 0.0)
+	for g: Node in (l.node as Node).find_children("*", "GeometryInstance3D", true, false): (g as GeometryInstance3D).set_instance_shader_parameter(&"on", brightness if on else 0.0)
+
+
+func _lamp_hours() -> void:
+	for id: StringName in HOURS:
+		if not lamps.has(id) or not (automatic or lamps[id].has("street")): continue
+		var on := 0.0
+		for h: Array in HOURS[id]:
+			if (_hour >= h[0] and _hour < h[1]) or (h[0] > h[1] and (_hour >= h[0] or _hour < h[1])): on = h[2]
+		switch(id, on > 0.0, on if on > 0.0 else 1.0)
 
 
 func is_on(id: StringName) -> bool:

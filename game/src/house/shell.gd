@@ -291,12 +291,12 @@ func _reveal(k: Kit, o: Dictionary, f: Transform3D) -> void:
 		var p: Vector2 = pts[j][0]
 		var q: Vector2 = pts[j][1]
 		if j > 0: run += p.distance_to(pts[j - 1][0])
+		var td := f.basis * Vector3(q.y, -q.x, 0.0)          # along the way: up, over the top, down
 		for i in prof.size():
 			var c: Array = prof[i]
 			v.append(Vector3(p.x - q.x * c[0], p.y - q.y * c[0], c[1]))
 			n.append(Vector3(q.x * c[2], q.y * c[2], c[3]))
-			uv.append(Vector2(c[1], -run))
-			var td := f.basis.z
+			uv.append(Vector2(run, c[1]))
 			t4.append(Vector4(td.x, td.y, td.z, 1.0))
 	var c := prof.size()
 	for j in pts.size() - 1: for i in c - 1:

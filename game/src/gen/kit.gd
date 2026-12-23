@@ -147,8 +147,8 @@ func sphere(radius: Variant, at: Variant, mat: Variant, sides := 0) -> void:
 	var big := maxf(r.x, maxf(r.y, r.z))
 	var m := sides if sides > 0 else clampi(int(sqrt(big) * 110.0), 8, 64)
 	var p := []
-	for i in m / 2 + 1: p.append(Vector2(sin(PI * i / (m / 2)), -cos(PI * i / (m / 2))))
-	lathe(p, _xf(at, false) * Transform3D(Basis.from_scale(r), Vector3.ZERO), mat, 0.0, m)
+	for i in m / 2 + 1: p.append(Vector2(sin(PI * i / (m / 2)), -cos(PI * i / (m / 2))) * big)
+	lathe(p, _xf(at, false) * Transform3D(Basis.from_scale(r / big), Vector3.ZERO), mat, 0.0, m)
 
 
 ## A round bar along points. radius: one number or one per point. Three or more points are joined by a smooth curve (smooth = false keeps the corners). cap: 0 open, 1 flat, 2 round.
@@ -190,7 +190,7 @@ func tube(points: Array, radius: Variant, at: Variant, mat: Variant, smooth := t
 		if dl > 1e-6: lean = (r[maxi(i - 1, 0)] - r[mini(i + 1, count - 1)]) / dl
 		rings.append([p[i], d, r[i], lean])
 	if cap > 0:
-		var ends := [[0, -1.0], [rings.size() - 1, 1.0]]
+		var ends := [[rings.size() - 1, 1.0], [0, -1.0]]
 		for e: Array in ends:
 			var o: Array = rings[e[0]]
 			var extra := []
@@ -218,12 +218,13 @@ func tube(points: Array, radius: Variant, at: Variant, mat: Variant, smooth := t
 		if j > 0: along += c.distance_to(rings[j - 1][0])
 		side = (side - d * side.dot(d)).normalized()
 		var up := d.cross(side)
-		var td := (xf.basis * d).normalized()
+		var lean: float = rings[j][3]
 		for i in m + 1:
 			var a := TAU * i / m
 			var o := side * cos(a) + up * sin(a)
+			var td := (xf.basis * (d - o * lean)).normalized()          # along the bar, and over its ends
 			v.append(c + o * float(rings[j][2]))
-			n.append((o + d * float(rings[j][3])).normalized())
+			n.append((o + d * lean).normalized())
 			uv.append(Vector2(along, a * big) + off)
 			t.append(Vector4(td.x, td.y, td.z, 1.0))
 	for j in rings.size() - 1:
@@ -286,7 +287,8 @@ func extrude(outline: Array, depth: float, at: Variant, mat: Variant, bevel := 0
 			if turn_grain:
 				uv.append(Vector2(-z, -run) + off)
 				uv.append(Vector2(-z, -run - len) + off)
-				for _q in 2: t.append(Vector4(tz.x, tz.y, tz.z, 1.0))
+				var tt := tz if nz == 0.0 else (xf.basis * Vector3(en[i].x, en[i].y, 0.0) * nz).normalized()      # over the bevel the way goes outside, then down
+				for _q in 2: t.append(Vector4(tt.x, tt.y, tt.z, 1.0))
 			else:
 				uv.append(Vector2(run, -z) + off)
 				uv.append(Vector2(run + len, -z) + off)
