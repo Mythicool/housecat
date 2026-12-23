@@ -210,6 +210,24 @@ func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.8, 0.58), ener
 	lamps[id] = {"node": node, "light": l, "on": false, "energy": energy, "reach": reach}
 
 
+## The lamp in the street. It shines through the big windows at night.
+func add_street(id: StringName, node: Node3D, at: Vector3) -> void:
+	var l := SpotLight3D.new()
+	l.light_color = Color(1.0, 0.66, 0.36)
+	l.light_energy = 26.0
+	l.spot_range = 26.0
+	l.spot_angle = 62.0
+	l.spot_attenuation = 2.0
+	l.light_size = 0.08
+	l.shadow_enabled = true
+	l.shadow_bias = 0.04
+	l.light_volumetric_fog_energy = 0.6
+	node.add_child(l)
+	l.look_at_from_position(at, Vector3(-2.6, 0.0, 3.0), Vector3.UP)
+	l.visible = false
+	lamps[id] = {"node": node, "light": l, "on": false, "energy": 1.0, "reach": 26.0, "street": true}
+
+
 func switch(id: StringName, on: bool) -> void:
 	if not lamps.has(id): return
 	var l: Dictionary = lamps[id]

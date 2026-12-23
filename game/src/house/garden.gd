@@ -1,0 +1,312 @@
+class_name Garden
+extends Node3D
+## What stands outside of the windows: snow, fence, bare trees, firs, bushes, a bird feeder, neighbour houses, a street lamp, falling snow. World.house.garden.
+## It is only seen through glass, so it is simple. snowfall 0..1 changes how much snow is in the air.
+
+const GROUND := -0.38            ## the garden lies lower than the floor of the house
+const FEEDER := Vector3(-1.9, GROUND, 8.6)      ## the bird feeder, in front of the big window
+
+var snowfall := 0.35: set = set_snowfall
+var _flakes: Array[GPUParticles3D] = []
+var _window_mat: ShaderMaterial
+var _rng := RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	name = "Garden"
+	_rng.seed = 2112
+	_snow_cover()
+	_fence()
+	_trees()
+	_bushes()
+	_feeder()
+	_neighbours()
+	_street_lamp()
+	_snow_in_the_air()
+	set_snowfall(snowfall)
+	Bus.hour_passed.connect(func(_h: int, _d: int) -> void: _evening())
+	_evening()
+
+
+static func mat(tex: StringName, tint := Color.WHITE, snow := 1.0, scale := 1.0, two_sided := false) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/house/outdoor.gdshader")
+	if two_sided:
+		var s := Shader.new()
+		s.code = m.shader.code.replace("render_mode diffuse_lambert", "render_mode cull_disabled, diffuse_lambert")
+		m.shader = s
+	m.set_shader_parameter("tint", tint)
+	m.set_shader_parameter("snow", snow)
+	if tex != &"":
+		var t := TexBaker.get_set(tex)
+		m.set_shader_parameter("tex_col", t.albedo)
+		m.set_shader_parameter("tex_relief", t.relief)
+		m.set_shader_parameter("tile", t.tile * scale)
+		m.set_shader_parameter("gain", t.gain)
+	return m
+
+
+## Height of the snow at a place.
+static func height(x: float, z: float) -> float:
+	var b := Plan.BOUNDS.grow(Plan.OUTER)
+	var d := maxf(maxf(b.position.x - x, x - b.end.x), maxf(b.position.y - z, z - b.end.y))
+	var roll := 0.16 * sin(x * 0.31 + 1.3) * cos(z * 0.27) + 0.07 * sin(x * 0.9 + z * 0.7) + 0.03 * sin(x * 2.3 - z * 1.9)
+	return GROUND + roll * smoothstep(0.5, 5.0, d) + 0.10 * exp(-maxf(d, 0.0) * 1.6) + 0.02 * maxf(d - 14.0, 0.0)
+
+
+func _snow_cover() -> void:
+	var k := Kit.new()
+	k.shift = false
+	var m := mat(&"snow", Color.WHITE, 1.0)
+	m.set_shader_parameter("ground", 1.0)
+	# fine near the house, coarse far away: the grid is stretched with the distance
+	var f := func(u: float, v: float) -> Vector3:
+		var a := (u - 0.5) * 2.0
+		var b := (v - 0.5) * 2.0
+		var x := signf(a) * (absf(a) * 14.0 + pow(absf(a), 5.0) * 76.0)
+		var z := signf(b) * (absf(b) * 14.0 + pow(absf(b), 5.0) * 76.0)
+		return Vector3(x, height(x, z), z)
+	k.sheet(90, 90, f, Kit.HERE, m, Vector2(180, 180))
+	var n := k.build(self, "Snow")
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _fence() -> void:
+	var k := Kit.new()
+	k.extrude([[-0.045, 0.0], [0.045, 0.0], [0.045, 1.02], [0.0, 1.10], [-0.045, 1.02]], 0.022, Kit.HERE, mat(&"oak", Color(0.62, 0.60, 0.58), 1.0), 0.003, true)
+	k.sheet(4, 3, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.10, 1.045 + 0.075 * (1.0 - absf(u - 0.5) * 2.0) + 0.02 * sin(PI * v), (v - 0.5) * 0.06), Kit.HERE, mat(&"", Color.WHITE, 1.0))
+	var picket := k.mesh()
+	var places := []
+	var rails := Kit.new()
+	var wood := mat(&"oak", Color(0.58, 0.56, 0.54), 1.0)
+	for side: Array in [[Vector3(-13, 0, 15.5), Vector3(13.5, 0, 15.5)], [Vector3(-13, 0, -13), Vector3(-13, 0, 15.5)], [Vector3(13.5, 0, 15.5), Vector3(13.5, 0, -13)], [Vector3(13.5, 0, -13), Vector3(-13, 0, -13)]]:
+		var a: Vector3 = side[0]
+		var b: Vector3 = side[1]
+		var d := (b - a).normalized()
+		var yaw := atan2(-d.z, d.x)
+		var n := int(a.distance_to(b) / 0.16)
+		for i in n:
+			var p := a + d * (i + 0.5) * 0.16
+			places.append(Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3(0, 0, 1), _rng.randf_range(-0.03, 0.03)), Vector3(p.x, height(p.x, p.z) - 0.06, p.z)))
+		var m := int(a.distance_to(b) / 2.4)
+		for i in m:
+			var p := a.lerp(b, i / float(m))
+			var q := a.lerp(b, (i + 1.0) / m)
+			p.y = height(p.x, p.z)
+			q.y = height(q.x, q.z)
+			for h: float in [0.28, 0.80]: rails.tube([p + Vector3(0, h, 0), q + Vector3(0, h, 0)], 0.028, Kit.HERE, wood, false, 0, 5)
+			rails.box(Vector3(0.09, 1.25, 0.09), Transform3D(Basis(Vector3.UP, yaw), p + Vector3(0, 0.5, 0)), wood, 0.004)
+	Kit.spread(self, "Fence", picket, places)
+	rails.build(self, "Rails")
+
+
+# =====================================================================  trees
+func _trees() -> void:
+	var bark := mat(&"bark", Color(0.80, 0.76, 0.74), 0.9, 1.0)
+	var kinds: Array[Mesh] = []
+	for i in 2:
+		var k := Kit.new()
+		_branch(k, bark, Vector3.ZERO, Vector3(_rng.randf_range(-0.08, 0.08), 1, _rng.randf_range(-0.08, 0.08)).normalized(), 2.1, 0.125 + 0.02 * i, 0)
+		kinds.append(k.mesh())
+	var spots := [[], []]
+	for s: Array in [[Vector3(-8.6, 0, 10.6), 0, 1.05], [Vector3(2.9, 0, 11.8), 1, 1.15], [Vector3(9.8, 0, 3.2), 0, 0.95], [Vector3(-10.4, 0, -1.6), 1, 1.0], [Vector3(-3.0, 0, -10.2), 0, 1.1], [Vector3(7.4, 0, 12.9), 0, 0.85],
+			[Vector3(-16.5, 0, 18.5), 1, 1.4], [Vector3(-3.5, 0, 24.0), 0, 1.5], [Vector3(11.5, 0, 22.0), 1, 1.35], [Vector3(19.0, 0, -4.0), 0, 1.4], [Vector3(-20.0, 0, 3.0), 1, 1.3]]:
+		var p: Vector3 = s[0]
+		p.y = height(p.x, p.z) - 0.05
+		spots[s[1]].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * float(s[2])), p))
+	for i in 2: Kit.spread(self, "BareTree%d" % i, kinds[i], spots[i])
+	# firs, with snow on their arms
+	var fir := Kit.new()
+	_fir(fir)
+	var firs := []
+	for s: Array in [[Vector3(-11.4, 0, 13.4), 1.0], [Vector3(11.6, 0, 8.6), 1.15], [Vector3(-7.6, 0, 19.5), 1.5], [Vector3(6.0, 0, 20.5), 1.7], [Vector3(-12.6, 0, -8.6), 1.2], [Vector3(10.8, 0, -8.0), 1.3], [Vector3(-1.0, 0, -17.0), 1.5],
+			[Vector3(-22.0, 0, 25.0), 2.0], [Vector3(-13.0, 0, 30.0), 2.3], [Vector3(1.5, 0, 31.0), 2.1], [Vector3(15.0, 0, 29.0), 2.4], [Vector3(25.0, 0, 17.0), 2.2], [Vector3(-27.0, 0, 8.0), 2.3], [Vector3(24.0, 0, -9.0), 2.0], [Vector3(-24.0, 0, -12.0), 2.2], [Vector3(8.0, 0, -22.0), 2.1], [Vector3(-12.0, 0, -22.0), 1.9]]:
+		var p: Vector3 = s[0]
+		p.y = height(p.x, p.z) - 0.1
+		firs.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(1, _rng.randf_range(0.95, 1.2), 1) * float(s[1])), p))
+	Kit.spread(self, "Firs", fir.mesh(), firs)
+
+
+func _branch(k: Kit, m: Material, from: Vector3, dir: Vector3, length: float, r: float, depth: int) -> void:
+	var pts := [from]
+	var rad := [r]
+	var d := dir
+	var p := from
+	var steps := 4 if depth == 0 else 3
+	for i in steps:
+		var up := 0.05 if depth > 0 else 0.0
+		d = (d + Vector3(_rng.randf_range(-0.16, 0.16), _rng.randf_range(-0.05, 0.10) + up, _rng.randf_range(-0.16, 0.16)) * (1.0 if depth > 0 else 0.5)).normalized()
+		p += d * length / steps
+		pts.append(p)
+		rad.append(r * lerpf(1.0, 0.62 if depth < 4 else 0.3, (i + 1.0) / steps))
+	k.tube(pts, rad, Kit.HERE, m, false, 0, maxi(7 - depth, 3))
+	if depth >= 5 or r < 0.004: return
+	var n := 3 if depth < 2 else 2 + _rng.randi() % 2
+	var turn := _rng.randf() * TAU
+	for i in n:
+		var at := p if i < 2 else (pts[pts.size() - 2] as Vector3).lerp(p, _rng.randf())
+		var side := d.cross(Vector3.UP if absf(d.y) < 0.9 else Vector3.RIGHT).normalized().rotated(d, turn + TAU * i / n)
+		var open := _rng.randf_range(0.42, 0.85) if i > 0 else _rng.randf_range(0.15, 0.4)
+		_branch(k, m, at, (d * cos(open) + side * sin(open)).normalized(), length * _rng.randf_range(0.58, 0.82), rad[-1] * (0.95 if i == 0 else _rng.randf_range(0.55, 0.8)), depth + 1)
+
+
+## A fir of 3.4 m: rings of drooping arms, each arm a bent, jagged leaf of needles with snow on top.
+func _fir(k: Kit) -> void:
+	var needles := mat(&"", Color(0.105, 0.165, 0.115), 0.85, 1.0, true)
+	k.tube([Vector3(0, 0, 0), Vector3(0, 3.3, 0)], [0.07, 0.01], Kit.HERE, mat(&"bark", Color(0.6, 0.55, 0.5), 0.3), false, 0, 6)
+	var rings := 15
+	for r in rings:
+		var f := r / float(rings - 1)
+		var y := lerpf(0.45, 3.15, f)
+		var reach := lerpf(1.18, 0.12, pow(f, 0.85))
+		var n := int(lerpf(13.0, 5.0, f))
+		for i in n:
+			var yaw := TAU * (i + 0.5 * (r % 2) + _rng.randf_range(-0.2, 0.2)) / n
+			var len := reach * _rng.randf_range(0.82, 1.12)
+			var wide := len * 0.42 + 0.05
+			var droop := _rng.randf_range(0.22, 0.42)
+			var id := _rng.randf() * 9.0
+			var arm := func(u: float, v: float) -> Vector3:
+				var s := (u - 0.5) * 2.0
+				var w := wide * sin(PI * minf(v * 0.85 + 0.12, 1.0)) * (0.72 + 0.28 * absf(sin(v * 19.0 + id)))
+				return Vector3(s * w, -droop * len * v * v + 0.10 * len * v - 0.16 * absf(s) * w, -len * v)
+			k.sheet(4, 6, arm, Transform3D(Basis(Vector3.UP, yaw), Vector3(0, y, 0)), needles)
+
+
+func _bushes() -> void:
+	var k := Kit.new()
+	var m := mat(&"leaf", Color(0.55, 0.52, 0.42), 1.0, 2.0)
+	var noise := FastNoiseLite.new()
+	noise.frequency = 1.9
+	var lump := func(u: float, v: float) -> Vector3:
+		var t := TAU * u
+		var q := PI * 0.62 * v
+		var d := Vector3(sin(q) * cos(t), cos(q), -sin(q) * sin(t))
+		return d * Vector3(0.62, 0.55, 0.62) * (1.0 + 0.28 * noise.get_noise_3dv(d * 1.4) + 0.14 * noise.get_noise_3dv(d * 5.0))
+	k.sheet(22, 12, lump, Kit.HERE, m, Vector2(3.0, 1.2))
+	var places := []
+	for s: Vector3 in [Vector3(-7.6, 0, 6.6), Vector3(0.2, 0, 6.4), Vector3(2.7, 0, 6.3), Vector3(3.6, 0, 6.6), Vector3(6.0, 0, 6.8), Vector3(8.0, 0, 4.4), Vector3(8.1, 0, 0.6), Vector3(8.2, 0, -1.6), Vector3(-8.1, 0, 2.8), Vector3(-8.0, 0, -4.0), Vector3(-5.8, 0, -6.6), Vector3(-2.6, 0, -6.5), Vector3(4.6, 0, -6.8), Vector3(9.4, 0, 14.2), Vector3(-4.8, 0, 14.4)]:
+		places.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(1, _rng.randf_range(0.8, 1.15), 1) * _rng.randf_range(0.75, 1.15)), Vector3(s.x, height(s.x, s.z) + 0.18, s.z)))
+	Kit.spread(self, "Bushes", k.mesh(), places)
+
+
+## A little house on a post. The birds of a later task land on it.
+func _feeder() -> void:
+	var k := Kit.new()
+	var wood := mat(&"oak", Color(0.62, 0.50, 0.40), 1.0)
+	k.frame = Transform3D(Basis(Vector3.UP, 0.4), Vector3(FEEDER.x, height(FEEDER.x, FEEDER.z), FEEDER.z))
+	k.box(Vector3(0.07, 1.45, 0.07), Vector3(0, 0.70, 0), wood)
+	k.box(Vector3(0.40, 0.02, 0.32), Vector3(0, 1.42, 0), wood)
+	for x: float in [-0.19, 0.19]: k.box(Vector3(0.016, 0.03, 0.32), Vector3(x, 1.44, 0), wood)
+	for x: float in [-0.13, 0.13]: for z: float in [-0.11, 0.11]: k.box(Vector3(0.018, 0.22, 0.018), Vector3(x, 1.53, z), wood)
+	for s: float in [-1.0, 1.0]: k.box(Vector3(0.27, 0.016, 0.40), Transform3D(Basis(Vector3(0, 0, 1), -0.62 * s), Vector3(0.105 * s, 1.70, 0)), wood)
+	k.sheet(10, 6, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.46, 1.80 - 0.30 * absf(u - 0.5) + 0.035 * sin(PI * v), (v - 0.5) * 0.43), Kit.HERE, mat(&"", Color.WHITE, 1.0))
+	k.build(self, "Feeder")
+
+
+# =====================================================================  beyond the fence
+func _neighbours() -> void:
+	_window_mat = ShaderMaterial.new()
+	_window_mat.shader = load("res://shaders/house/far_window.gdshader")
+	var i := 0
+	for h: Array in [[Vector3(-15.0, 0, 34.0), 0.15, Vector3(11, 5.4, 8), Color(0.72, 0.66, 0.58)], [Vector3(9.0, 0, 38.0), -0.2, Vector3(9.5, 5.6, 8), Color(0.50, 0.26, 0.21)], [Vector3(27.0, 0, 26.0), -0.8, Vector3(10, 5.0, 8), Color(0.62, 0.68, 0.72)],
+			[Vector3(-30.0, 0, 10.0), 1.4, Vector3(10, 5.2, 8), Color(0.78, 0.74, 0.64)], [Vector3(30.0, 0, -4.0), -1.5, Vector3(9, 5.0, 8), Color(0.70, 0.50, 0.36)], [Vector3(-4.0, 0, -31.0), 3.1, Vector3(11, 5.4, 8), Color(0.60, 0.64, 0.60)]]:
+		i += 1
+		var k := Kit.new()
+		var p: Vector3 = h[0]
+		p.y = height(p.x, p.z)
+		k.frame = Transform3D(Basis(Vector3.UP, h[1]), p)
+		var s: Vector3 = h[2]
+		var wall := mat(&"", h[3], 1.0)
+		k.box(s, Vector3(0, s.y * 0.5, 0), wall, 0.02)
+		var peak := s.z * 0.36
+		k.extrude([[-s.z * 0.5, 0.0], [s.z * 0.5, 0.0], [0.0, peak]], s.x - 0.1, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, s.y, 0)), wall, 0.0)
+		var roof := mat(&"", Color(0.25, 0.23, 0.23), 1.0)
+		var slope := atan2(peak, s.z * 0.5)
+		var len := s.z * 0.5 / cos(slope) + 0.55
+		for e: float in [-1.0, 1.0]: k.box(Vector3(s.x + 0.9, 0.22, len), Transform3D(Basis(Vector3.RIGHT, slope * e), Vector3(0, s.y + peak * 0.5 - 0.02, e * s.z * 0.25)), roof, 0.05)
+		k.box(Vector3(0.7, 1.6, 0.7), Vector3(s.x * 0.28, s.y + peak * 0.9, 0.6), mat(&"brick", Color.WHITE, 1.0), 0.02)
+		for f: float in [-1.0, 1.0]:
+			for y: float in [1.55, 4.15]:
+				for w in 4:
+					k.tint = Color(_rng.randf(), _rng.randf(), _rng.randf())
+					var x := (w - 1.5) * s.x / 4.4
+					var z := f * (s.z * 0.5 + 0.03)
+					var a := Vector3(x - 0.55 * f, y + 0.7, z)
+					var b := Vector3(x + 0.55 * f, y + 0.7, z)
+					k.quad(a, b, b - Vector3(0, 1.4, 0), a - Vector3(0, 1.4, 0), _window_mat)
+		k.tint = Color.WHITE
+		k.build(self, "Neighbour%d" % i, Kit.HERE, false)
+
+
+func _street_lamp() -> void:
+	var k := Kit.new()
+	var iron := mat(&"", Color(0.10, 0.11, 0.11), 1.0)
+	var p := Vector3(-3.1, 0, 17.4)
+	p.y = height(p.x, p.z)
+	k.frame = Transform3D(Basis.IDENTITY, p)
+	k.tube([Vector3(0, 0, 0), Vector3(0, 0.5, 0), Vector3(0, 4.7, 0)], [0.09, 0.055, 0.04], Kit.HERE, iron, false, 1, 8)
+	k.lathe([[0.02, 4.62], [0.16, 4.75], [0.20, 5.05], [0.0, 5.05]], Kit.HERE, Fixtures.glow_mat(Color(1.0, 0.70, 0.38)), 0.0, 12)
+	k.lathe([[0.30, 5.05], [0.20, 5.16], [0.0, 5.24]], Kit.HERE, iron, 0.0, 12)
+	var n := Node3D.new()
+	n.name = "StreetLamp"
+	add_child(n)
+	k.build(n, "Body")
+	if World.light: World.light.add_street(&"street", n, p + Vector3(0, 4.9, 0))
+
+
+## How many neighbours have light: many in the evening, one at night.
+func _evening() -> void:
+	var h := World.clock.hour if World.clock else 12.0
+	var share := 0.0
+	if h > 16.2: share = 0.62
+	if h > 22.0: share = 0.25
+	if h > 23.5 or h < 5.5: share = 0.05
+	elif h < 8.0: share = 0.4
+	_window_mat.set_shader_parameter("lights", share)
+
+
+# =====================================================================  falling snow
+func _snow_in_the_air() -> void:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/house/flake.gdshader")
+	var q := QuadMesh.new()
+	q.size = Vector2(0.022, 0.022)
+	q.material = m
+	for b: Array in [[Vector3(-1.0, 2.6, 10.4), Vector3(13, 3.2, 4.8), 2600], [Vector3(-10.4, 2.6, 0), Vector3(3.3, 3.2, 6), 1100], [Vector3(10.4, 2.6, 0), Vector3(3.3, 3.2, 6), 1100], [Vector3(0, 2.6, -8.8), Vector3(9, 3.2, 3.2), 1100]]:
+		var g := GPUParticles3D.new()
+		g.name = "Flakes"
+		g.position = b[0]
+		g.amount = b[2]
+		g.lifetime = 7.0
+		g.preprocess = 7.0
+		g.fixed_fps = 0
+		g.interpolate = false
+		g.visibility_aabb = AABB(-b[1] - Vector3.ONE * 2.0, (b[1] + Vector3.ONE * 2.0) * 2.0)
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var p := ParticleProcessMaterial.new()
+		p.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		p.emission_box_extents = b[1]
+		p.direction = Vector3(0.3, -1, 0.1)
+		p.spread = 12.0
+		p.initial_velocity_min = 0.45
+		p.initial_velocity_max = 0.85
+		p.gravity = Vector3.ZERO
+		p.scale_min = 0.5
+		p.scale_max = 1.3
+		p.turbulence_enabled = true
+		p.turbulence_noise_strength = 0.35
+		p.turbulence_noise_scale = 3.0
+		p.turbulence_influence_min = 0.03
+		p.turbulence_influence_max = 0.08
+		g.process_material = p
+		g.draw_pass_1 = q
+		add_child(g)
+		_flakes.append(g)
+
+
+func set_snowfall(v: float) -> void:
+	snowfall = clampf(v, 0.0, 1.0)
+	for g in _flakes:
+		g.amount_ratio = snowfall
+		g.emitting = snowfall > 0.01

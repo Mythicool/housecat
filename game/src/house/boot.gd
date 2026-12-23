@@ -10,5 +10,6 @@ static func steps() -> Array:
 			World.light = load("res://src/house/light.gd").new()
 			World.stage.add_child(World.light)},
 		{"at": 220, "name": "Screwing in bulbs", "run": func() -> void: World.house.build_fixtures()},
+		{"at": 230, "name": "Letting it snow", "run": func() -> void: World.house.build_garden()},
 		{"at": 390, "name": "Letting the light in", "run": func() -> void: World.light.refresh()},
 	]

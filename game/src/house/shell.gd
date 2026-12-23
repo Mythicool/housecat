@@ -295,14 +295,14 @@ func _reveal(k: Kit, o: Dictionary, f: Transform3D) -> void:
 			var c: Array = prof[i]
 			v.append(Vector3(p.x - q.x * c[0], p.y - q.y * c[0], c[1]))
 			n.append(Vector3(q.x * c[2], q.y * c[2], c[3]))
-			uv.append(Vector2(-c[1], -run))
-			var td := f.basis * Vector3(0, 0, -1)
+			uv.append(Vector2(c[1], -run))
+			var td := f.basis.z
 			t4.append(Vector4(td.x, td.y, td.z, 1.0))
 	var c := prof.size()
 	for j in pts.size() - 1: for i in c - 1:
-		var a := j * c + i                    # seen from inside the passage on the right wall: front edge left, back edge right, next row above
-		tri.append(Vector3(a + c, a + c + 1, a + 1))
-		tri.append(Vector3(a + c, a + 1, a))
+		var a := j * c + i                    # seen from inside the passage, on its right side: front edge right, back edge left, next row above
+		tri.append(Vector3(a + c + 1, a + c, a))
+		tri.append(Vector3(a + c + 1, a, a + 1))
 	var room := Plan.room_at(f * Vector3(0, 0, 0.3))
 	k.raw(Mats.of("plaster", Plan.PAINT[room]), f, v, n, t4, uv, tri)
 

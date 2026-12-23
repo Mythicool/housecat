@@ -3,6 +3,7 @@ extends Node3D
 ## The empty house. World.house. Rooms get their furniture from other files, which add their nodes here.
 
 var doors := {}                  ## name of the opening -> Door
+var garden: Garden
 
 
 func build_shell() -> void:
@@ -24,3 +25,8 @@ func build_fixtures() -> void:
 	Fixtures.radiators(self)
 	Fixtures.plates(self)
 	Fixtures.ceiling_lamps(self)
+
+
+func build_garden() -> void:
+	garden = Garden.new()
+	add_child(garden)
