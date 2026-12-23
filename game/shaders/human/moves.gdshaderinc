@@ -33,7 +33,7 @@ vec3 move_face(vec3 h) {
 	float front = smoothstep(30.0, 5.0, h.z);
 	float raise = (h.x < 0.0 ? brow_up.x : brow_up.y) * smoothstep(-3.0, 3.0, h.x * s);
 	float at_brow = smoothstep(8.0, 19.0, h.y) * smoothstep(62.0, 26.0, h.y) * front;
-	d.y += at_brow * (raise * 5.0 - brow_in * 3.2 * fall(x - 10.0, 17.0));
+	d.y += at_brow * (raise * 5.0 - brow_in * 5.0 * fall(x - 10.0, 17.0));
 	d.x -= at_brow * brow_in * 2.6 * fall(x - 17.0, 12.0);
 	vec3 corner = vec3(MOUTH, -66.5, -10.0);
 	float at = exp(-dot(vec3(x, h.yz) - corner, vec3(x, h.yz) - corner) / (15.0 * 15.0));
