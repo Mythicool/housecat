@@ -102,8 +102,10 @@ func visit(to: Vector3, near := 0.06, run := true) -> bool:
 ## Presses jump and waits until the cat stands again. Returns the place that the mark showed, or null.
 func jump(seconds := 2.5) -> CatFinder.Spot:
 	var s := cat.finder.spot
+	var was := cat.mode
 	t.hold("jump")
 	await ticks(4)
+	await until(func() -> bool: return cat.mode != was, 0.5)     # after a slow picture the key arrives late. Without this the cat seems to have landed before it jumps
 	t.release("jump")
 	await until(func() -> bool: return is_calm(), seconds)
 	return s
