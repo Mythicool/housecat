@@ -227,8 +227,7 @@ func _arrive(goal: Vector3) -> void:
 			cat.global_position = goal
 			var flat := Vector3(v.x, 0.0, v.z)
 			var keep := cat.wish.length() > 0.3 and cat.wish.normalized().dot(flat.normalized()) > 0.5
-			cat.ground_move.halt()
-			cat.ground_move.vel = flat.limit_length(1.0) * 0.6 if keep else Vector3.ZERO
+			cat.ground_move.start_with(flat.limit_length(1.0) * 0.6 if keep else Vector3.ZERO)
 			if kind == &"pounce": Bus.cat_did.emit(&"pounce_hit", _prey)
 			touch_down(-v.y, _top - goal.y, spot.body)
 	_prey = null
@@ -288,8 +287,7 @@ func _fall(dt: float) -> void:
 		if not under.is_empty(): cat.jump.to = under.position
 	if cat.is_on_floor() and _vy <= 0.0:
 		var hit := -_vy
-		cat.ground_move.halt()
-		cat.ground_move.vel = _v * (0.85 if cat.wish.length() > 0.2 else 0.35)
+		cat.ground_move.start_with(_v * (0.85 if cat.wish.length() > 0.2 else 0.35))
 		touch_down(hit, _top - p.y, under.collider if not under.is_empty() else null)
 	elif _vy < 1.5 and _t > 0.04: _try_edge()
 	if _t > 4.0: cat.teleport(cat.global_position + Vector3.UP * 0.1, cat.yaw)

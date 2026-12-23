@@ -60,6 +60,13 @@ func halt() -> void:
 	cat.lift = 0.0
 
 
+## The cat comes onto the floor with some speed.
+func start_with(v: Vector3) -> void:
+	halt()
+	vel = Vector3(v.x, 0.0, v.z)
+	cat.speed = vel.dot(cat.ahead())
+
+
 func tick(dt: float) -> void:
 	_intend(dt)
 	if cat.mode != Cat.Mode.GROUND: return      # it went over an edge or hopped up
@@ -254,7 +261,7 @@ func _travel(dt: float) -> bool:
 			got = want
 			_on_step = true
 		else: _touch(into, -want.dot(into))
-	vel = got
+	vel = got.limit_length(want.length())
 	if cat.is_on_floor() or _on_step:
 		_sink = 0.0
 	else:

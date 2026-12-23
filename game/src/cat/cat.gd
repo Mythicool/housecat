@@ -89,7 +89,7 @@ func _init() -> void:
 	name = "Cat"
 	collision_layer = World.L_CAT
 	collision_mask = World.SOLID | World.L_PROPS | World.L_HUMAN
-	floor_max_angle = deg_to_rad(52.0)
+	floor_max_angle = deg_to_rad(60.0)       # steep, because a round shape on an edge has a slanted contact too. So it walks over gaps of 12 cm
 	floor_snap_length = 0.08
 	process_priority = -10       # its smooth values must be ready before the body and the camera use them
 	var shape := CollisionShape3D.new()

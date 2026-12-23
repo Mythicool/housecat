@@ -122,7 +122,7 @@ func _furniture(oak: Color) -> void:
 	station(&"too_high", Vector3(7.4, 0, -4.4), Vector3(7.4, 1.9, -5.4))
 	# stairs of boxes and a landing
 	for i in 8: box(Vector3(0.8, 0.065 * (i + 1), 0.24), Vector3(-2.6, 0.0325 * (i + 1), 2.1 + 0.24 * i), white * (0.80 + 0.03 * (i % 2)))
-	box(Vector3(0.8, 0.52, 0.8), Vector3(-2.6, 0.26, 4.42), white * 0.8)
+	box(Vector3(0.8, 0.52, 0.8), Vector3(-2.6, 0.26, 4.42), white * 0.8)       # after a gap of 12 cm
 	station(&"stairs", Vector3(-2.6, 0, 1.5), Vector3(-2.6, 0.52, 4.42))
 	# a narrow gap between two cupboards, and a bench to duck under
 	box(Vector3(0.6, 1.1, 1.4), Vector3(1.9, 0.55, 4.6), white * 0.9)
