@@ -13,7 +13,7 @@ const HIGH := 1.75
 const LEAST := 0.19              ## less room than this is too narrow for Robin
 const EASY := 0.36               ## more room is no better
 const KEEP := 0.27               ## so far a straight line or a round corner stays away from things, when the way itself did
-const EAGER := 0.6              ## less than 1: the search runs to the goal and looks at fewer cells beside. The string is pulled afterwards anyway
+const EAGER := 0.45              ## less than 1: the search runs to the goal and looks at fewer cells beside. The string is pulled afterwards anyway
 const OPEN := 1.536              ## radians, 88 degrees
 const ROUNDS: Array[float] = [0.50, 0.40, 0.30, 0.22, 0.14, 0.07]
 

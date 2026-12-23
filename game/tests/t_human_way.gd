@@ -141,6 +141,7 @@ func _part_trip() -> void:
 		var bent := rad_to_deg(absf(angle_difference(p[1], robin.yaw)))
 		print("  %-10s %5.1f s %5.1f m, stood %4.1f s, off %.2f m %2.0f deg, slide %.1f mm, room %.2f at %s, leaf %.2f %s" % [s, r.seconds, r.metres, r.stood, off, bent, r.slide * 1000.0, r.room, r.at.snappedf(0.01), r.leaf[0], r.leaf[1]])
 		if not r.ok: expect(false, "comes to %s (stands at %s, state %s, speed %.2f)" % [s, robin.global_position, robin.trip.state if robin.trip else -1, robin.speed])
+		if not p[2]: off = Vector2(p[0].x - robin.global_position.x, p[0].z - robin.global_position.z).length() - robin.map.near(p[0]).distance_to(Vector3(p[0].x, 0.0, p[0].z))          # beside the bath tub, not in it
 		if off > 0.05 or bent > 3.0: expect(false, "stands right at %s" % s)
 		worst.slide = maxf(worst.slide, r.slide)
 		worst.room = minf(worst.room, r.room)
@@ -228,7 +229,8 @@ func _part_cat() -> void:
 		if robin.gone < 1.4 or r2[0] > 40: return
 		if r2[0] == 0: cat.teleport(robin.global_position + ahead * 1.05 + robin.global_basis.x * 0.45, robin.yaw + PI * 0.5)
 		r2[0] += 1
-		if r2[0] > 2: cat.ground_move.start_with((-robin.global_basis.x - ahead * 0.55) * 1.1))
+		if World.args.has("slides") and robin.trip: print("    cat %.2f on %s gone %.2f v %.2f careless %s stumbled %.1f waits %.1f" % [cat.speed, robin.trip._on_way(robin.trip._cat_on_floor()) if robin.way else 0, robin.gone, robin.speed, robin.trip._careless, robin.trip._stumbled, robin.trip._waits])
+		if r2[0] > 2: cat.ground_move.start_with((robin.global_position + ahead * 0.30 - cat.global_position).normalized() * 1.0))          # always at the toes
 	print("  between the feet: ", r)
 	expect(r.end == "arrived" and r.tripped == 1, "stumbles over a cat that runs between the feet")
 	robin.clumsy = 0.4
