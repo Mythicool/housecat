@@ -13,10 +13,13 @@ uniform int points = 1;                   // number of hairs
 uniform int rows = 5;                     // cross lines of one ribbon
 uniform float tuft_tile = 0.045;
 uniform float clump = 0.55;
+uniform float lock_round = 0.95;
 uniform float thick = 0.000075;           // metres
 uniform float amount = 1.0;
 const float THIN = 0.33;                  // no ribbon is thinner than this many pixels
 varying vec3 tone;
+varying vec3 round_n;                     // normal of the lock, view space. NORMAL is turned round on the back of a ribbon
+varying vec3 flat_n;                      // normal of the body, view space
 
 void vertex() {
 	int corner = VERTEX_ID / points;
@@ -49,10 +52,18 @@ void vertex() {
 		float h = free_ ? s : mix(mix(0.30, 0.08, CUSTOM1.x), 1.0, s);
 		float bend = mix(a.x, a.y, h * 0.5), now = mix(a.x, a.y, h);
 		vec3 p = v + (n * sin(bend) + t * cos(bend)) * h * long_;
+		vec4 lock_ = vec4(0.0, 0.0, 0.0, 0.5);
+		float open_ = 0.0;
 		if (!free_) {
+			lock_ = lock_at(tufts, CUSTOM0.xyz, normalize(TANGENT), 0.0);
+			open_ = parting(lock_, CUSTOM1);
+			long_ *= 1.0 - 0.30 * open_;
+			p = v + (n * sin(bend) + t * cos(bend)) * h * long_;
 			vec3 way = (textureLod(tufts, CUSTOM0.xyz / tuft_tile, 0.0).xyz * 2.0 - 1.0) * 1.6 * tuft_tile / 16.0;
 			way -= n * dot(way, n);
 			p -= way * clump * h * h * 0.6;
+			vec3 to_mid = lock_.xyz - n * dot(lock_.xyz, n);
+			p += to_mid * lock_tile / 16.0 * 0.35 * h * h * (1.0 - CUSTOM1.x);       // the tips of a lock come together
 		}
 		vec4 at = MODELVIEW_MATRIX * vec4(p, 1.0);
 		hair = normalize(m * (n * sin(now) + t * cos(now)));
@@ -60,7 +71,9 @@ void vertex() {
 		float want = thick * mix(1.0, 0.85, CUSTOM1.x) * (1.0 - 0.75 * s * s), wide = max(want, pixel * THIN);
 		at.xyz += normalize(cross(hair, normalize(-at.xyz))) * side * wide * 0.5;
 		VERTEX = (inverse(MODELVIEW_MATRIX) * at).xyz;
-		NORMAL = n;
+		NORMAL = normalize(n - lock_.xyz * lock_round * (1.0 - 0.8 * CUSTOM1.x));
+		flat_n = m * n;
+		round_n = m * NORMAL;
 		cover_ = mix((1.0 - h) * long_ * 1000.0 * 0.7, 3.6, 0.9 * distant * smoothstep(0.15, 0.65, facing));      // as much shade as the coat has there, see "melt" in fur.gdshader
 		if (free_) {
 			tone = fur_pale * (0.7 + 0.5 * r2.x);
@@ -69,7 +82,8 @@ void vertex() {
 			tone = hair_tone(c, below, CUSTOM1, COLOR.g, 0.35 + 0.65 * h, r2.x);
 			tone *= mix(1.0, (0.70 + 0.55 * r2.z) * mix(0.72, 1.12, h), CUSTOM1.x);          // on the face every hair counts
 			tone *= mix(0.55, 1.0, CUSTOM1.w) * (1.0 - 0.6 * gap_);
-			tone = mix(tone, hair_tone(c, below, CUSTOM1, COLOR.g, 0.8, 0.5) * (0.74 + 0.30 * r2.z), 0.9 * distant);      // the mean tone of the coat, a little uneven
+			tone = mix(tone, hair_tone(c, below, CUSTOM1, COLOR.g, 0.8, 0.5) * (0.74 + 0.30 * r2.z), 0.9 * distant);
+			tone = lock_tone(tone, below, lock_, open_, CUSTOM1);      // the mean tone of the coat, a little uneven
 		}
 		tone *= mix(1.0, 0.45, wet);
 		room = room_light((MODEL_MATRIX * vec4(CUSTOM0.xyz, 1.0)).xyz, normalize(mat3(MODEL_MATRIX) * n));
@@ -80,10 +94,10 @@ void fragment() {
 	ALBEDO = tone;
 	AO = exp(-cover_ * 0.08);
 	AO_LIGHT_AFFECT = 0.0;
-	IRRADIANCE = room;
+	IRRADIANCE = soft_light(room, normalize(round_n), normalize(flat_n), VIEW, mat3(VIEW_MATRIX) * vec3(0.0, 1.0, 0.0));
 	RADIANCE = room;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;
-	LIGHT_VERTEX = VERTEX + NORMAL * 0.006;
+	LIGHT_VERTEX = VERTEX + normalize(flat_n) * 0.006;
 	if (!FRONT_FACING) NORMAL = -NORMAL;
 }

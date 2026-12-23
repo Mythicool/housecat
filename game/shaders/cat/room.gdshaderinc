@@ -1,16 +1,20 @@
 // The light of the rooms on the cat, see shaders/house/gi.gdshaderinc. When a test runs without the house, the light of the environment stays.
 #include "res://shaders/house/gi.gdshaderinc"
-// The sun is many times stronger than the light in the shade of a room. A coat that is gray in the sun would be black everywhere else, and the player
-// wants a gray cat. So soft light and lamps count more on the cat than on the furniture, sun and moon do not.
-const float SOFT_GAIN = 2.3;
-const float LAMP_GAIN = 2.0;
+// The sun is many times stronger than the light in the shade of a room, and the fur keeps part of every light for itself. These three numbers bring the
+// coat as a whole to the brightness of a matte card with the colour fur_color, in the sun and in the shade (measured by tests/t_cat_looks.gd).
+uniform float SOFT_GAIN = 2.35;
+uniform float LAMP_GAIN = 1.0;
+uniform float SUN_GAIN = 1.15;
+// The eye of a person knows that the cat is gray, also in yellow light. A picture does not know it and shows a brown cat. So part of the colour of the light is left out.
+uniform float GRAY_EYE = 0.3;
+vec3 seen_light(vec3 c) { return mix(c, vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), GRAY_EYE); }
 // Soft light from all sides for coat and skin, for IRRADIANCE. Worked out per vertex, because it changes slowly.
 // Use the place in the rest pose (CUSTOM0) for it and never VERTEX: the depth pass leaves this value out, and when it shares work with the position,
 // the driver rounds the position differently in the two passes. Then the picture gets black holes.
 varying vec4 room;
 
 // p, n: place and normal in the world
-vec4 room_light(vec3 p, vec3 n) { return gi_on < 0.5 ? vec4(0.0) : vec4(gi_light(p, n) * gi_shade(p, n) * SOFT_GAIN, 1.0); }
+vec4 room_light(vec3 p, vec3 n) { return gi_on < 0.5 ? vec4(0.0) : vec4(seen_light(gi_light(p, n)) * gi_shade(p, n) * SOFT_GAIN, 1.0); }
 
 // The same in fragment() for small things. p, n: in the space of the camera, as VERTEX and NORMAL are there.
 vec4 room_here(vec3 p, vec3 n, mat4 to_world) { return room_light((to_world * vec4(p, 1.0)).xyz, normalize(mat3(to_world) * n)); }

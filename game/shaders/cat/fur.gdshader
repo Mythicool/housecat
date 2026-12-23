@@ -18,12 +18,14 @@ uniform float gap = 0.00062;              // distance between two layers, metres
 uniform float strand_tile = 0.0132;       // size of one tile of the volumes, metres
 uniform float tuft_tile = 0.045;
 uniform float clump = 0.55;
+uniform float lock_round = 0.95;
 varying vec4 root;                        // rest place, height 0..1
 varying vec4 mask;
 varying vec4 part;
 varying float long_;                      // length of the hair, metres
 varying float lump;                       // larger lumps of uneven height
 varying float bent;                       // how far a lid is turned here
+varying vec3 lie_;                        // of the fur in the rest pose
 varying vec4 step_;                       // xyz: way in the rest pose to where the line of sight meets the next layer down, w: height of that step
 
 void vertex() {
@@ -46,6 +48,7 @@ void vertex() {
 	vec3 tv = m * t, nv = m * n, bv = cross(nv, tv), eye = -normalize((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	vec2 seen = vec2(dot(eye, tv), dot(eye, bv)) / max(dot(eye, nv), 0.25) * (h - low) * long_ * 0.75;
 	vec3 n0 = normalize(CUSTOM2.xyz), t0 = normalize(CUSTOM3.xyz);
+	lie_ = CUSTOM3.xyz;                      // on its own and not t0: only the colour pass needs it, see room.gdshaderinc
 	step_ = vec4(t0 * ((cos(bend) * h - cos(bend0) * low) * long_ - seen.x) - cross(n0, t0) * seen.y, h - low);
 	root = vec4(CUSTOM0.xyz, h);
 	lump = mix(0.84, 1.08, textureLod(tufts, CUSTOM0.xyz / (tuft_tile * 3.1) + 0.37, 0.0).a);
@@ -87,19 +90,24 @@ void fragment() {
 		vec2 bare = bare_at(root.xyz * 1000.0 - vec3(0.0, EYE_AT.yz));
 		if (max(bare.x, bare.y) > 0.5) discard;
 	}
+	vec4 lock_ = lock_at(tufts, at, normalize(lie_), wide);
+	float open_ = parting(lock_, part);
 	float tip = clamp(h / max(s.x, 0.02), 0.0, 1.0);
 	float seam = smoothstep(0.0, 0.20, s.x - h);              // a hair is round: its sides turn away and are darker
 	float calm = 0.50 * part.x;                               // on the face the single hairs do the drawing
 	vec3 below, c = coat_color(at * 1000.0, part, mask.g, below);
 	ALBEDO = hair_tone(c, below, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.62, 1.05, seam), 0.90, calm) * mix(1.0, 0.45, wet) * mix(0.55, 1.0, part.w) * (1.0 - 0.6 * gap_);
+	ALBEDO = lock_tone(ALBEDO, below, lock_, open_, part);
+	vec3 round_ = normalize(NORMAL - mat3(VIEW_MATRIX) * (mat3(MODEL_MATRIX) * lock_.xyz) * lock_round * (1.0 - 0.8 * part.x));      // every lock is round, so one side of it catches the light
 	// From far away single hairs melt together. Then what counts is how the coat looks on average: mostly tips.
 	float melt = max(smoothstep(0.22, 0.75, length(rest_x) * 1000.0), smoothstep(0.05, 0.25, bent));      // a lid pulls the hairs apart
 	cover_ = mix((1.0 - h) * long_ * 1000.0, 3.2, melt * 0.85);
 	AO = exp(-cover_ * 0.11) * mix(0.35, 1.0, part.w);
 	AO_LIGHT_AFFECT = 0.0;
-	IRRADIANCE = room;
+	IRRADIANCE = soft_light(room, round_, NORMAL, VIEW, mat3(VIEW_MATRIX) * vec3(0.0, 1.0, 0.0));
 	RADIANCE = room;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;
 	LIGHT_VERTEX = VERTEX + NORMAL * (0.004 + (1.0 - h) * long_);
+	NORMAL = round_;
 }

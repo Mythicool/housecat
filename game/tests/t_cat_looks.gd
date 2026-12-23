@@ -1,0 +1,160 @@
+class_name CatLooks
+extends CatBench
+## How the cat looks while one plays: the real house, the camera of the game, four lights, standing, running, sitting. One sheet: <name>.jpg.
+## And "gray" as a number: the same cat in the same place is painted like a matte card with the colour fur_color. In every light the coat as a whole
+## must be as bright as the card (within 25 percent) and not warmer.
+## run:   TAG=looks bash tools/gd.sh 200 --resolution 1280x720 -- --auto=t_cat_looks --name=after      only some lights: --lights=0,2   no pictures: --only=card
+## From the live bench: await CatLooks.scene(t, 1) puts the cat into the kitchen, await CatLooks.card(t) measures it there.
+
+## name, hour, place, yaw of the cat, pitch of the camera, fridge open
+const LIGHTS := [
+	["morning sun, living room", 9.2, Vector3(-3.35, 0.0, 2.55), 0.5, 0.42, false],
+	["shade at noon, kitchen", 12.5, Vector3(-3.5, 0.0, -2.0), 0.6, 0.42, false],
+	["lamps in the evening, living room", 20.0, Vector3(-3.0, 0.0, 1.5), 0.5, 0.42, false],
+	["night at the refrigerator", 3.0, Vector3(-3.15, 0.0, -2.55), -1.35, 0.35, true],
+]
+const NEAR := 0.25               ## how far the coat may be away from the card
+const CARD := "shader_type spatial;
+#include \"res://shaders/house/gi.gdshaderinc\"
+uniform vec3 paint : source_color;
+uniform float flat_ = 0.0;
+void fragment() {
+	vec3 p = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, n = normalize(mat3(INV_VIEW_MATRIX) * NORMAL);
+	ALBEDO = flat_ > 0.5 ? vec3(0.0) : paint;
+	EMISSION = flat_ > 0.5 ? paint * 40.0 : vec3(0.0);
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+	vec4 light_ = gi_irradiance(p, n);
+	light_.rgb *= gi_shade(p, n);
+	IRRADIANCE = light_;
+	RADIANCE = vec4(0.0, 0.0, 0.0, light_.a);
+}"
+
+
+func go() -> void:
+	var film: Array[Image] = []
+	for i in LIGHTS.size():
+		if World.arg("lights") != "" and not str(i) in World.arg("lights").split(","): continue
+		await scene(self, i)
+		var c := await card(self)
+		expect(absf(c.bright - 1.0) <= NEAR, "%s: the coat has %.2f of the brightness of the card" % [LIGHTS[i][0], c.bright])
+		expect(c.warm <= 1.03, "%s: red to blue is %.2f of the card" % [LIGHTS[i][0], c.warm])
+		if World.arg("only") == "card": continue
+		for pose in ["stand", "run", "sit"]:
+			await take(self, i, pose)
+			film.append(await crop(self))
+			get_tree().paused = false
+			if pose == "sit": World.cat.acts.rest = &""
+	if not film.is_empty(): paste(World.arg("name", "looks"), film, 3)
+
+
+## Clock, lamps and the standing cat for one of the lights.
+static func scene(t: Bench, i: int) -> void:
+	var l: Array = LIGHTS[i]
+	t.get_tree().paused = false
+	World.clock.set_time(l[1])
+	var door: Leaf = World.house.find_child("FridgeDoor", true, false)
+	if door and l[5]: door.open()
+	elif door and door.amount > 0.0: door.close()
+	await place(t, i)
+	await World.light.settle()
+
+
+static func place(t: Bench, i: int) -> void:
+	var l: Array = LIGHTS[i]
+	World.cat.acts.stir()                # or it sits down by itself, because nobody touches the keys
+	World.cat.acts.rest = &""
+	World.cat.teleport(l[2] + Vector3.UP * 0.01, l[3])
+	World.cam.yaw = l[3] + 0.55          # a little from the side, as in play after a turn
+	World.cam.pitch = l[4]
+	World.cam.snap()
+	t.game_view()
+	await t.secs(0.7)
+
+
+## Brings the cat into a pose and stops the game.
+static func take(t: Bench, i: int, pose: String) -> void:
+	t.get_tree().paused = false
+	await place(t, i)
+	if pose == "sit":
+		World.cat.acts.rest = &"sit"
+		await t.secs(1.5)
+	elif pose == "run":
+		World.cam.yaw = LIGHTS[i][3]
+		t.hold("forward")
+		t.hold("run")
+		await t.secs(0.42)
+	t.get_tree().paused = true
+	t.release("forward")
+	t.release("run")
+	await t.wait(3)
+
+
+## The part of the picture around the cat.
+static func crop(t: Bench, wide := 0.5, out := 520) -> Image:
+	var img := await t.picture(0)
+	var body: CatBody = World.cat.get_meta("body")
+	var m := t.get_viewport().get_camera_3d().unproject_position(body.skel.global_transform * body.skel.get_bone_global_pose(body.skel.find_bone("spine3")).origin)
+	var w := int(img.get_width() * wide)
+	var s := Vector2i(w, w * 3 / 4)
+	var at := Vector2i(m) - s / 2
+	at = at.clamp(Vector2i.ZERO, img.get_size() - s)
+	img = img.get_region(Rect2i(at, s))
+	img.resize(out, out * 3 / 4, Image.INTERPOLATE_LANCZOS)
+	return img
+
+
+## Compares the coat with the card. bright: mean brightness of the coat / of the card. warm: red to blue of the coat / of the card.
+static func card(t: Bench) -> Dictionary:
+	var was := t.get_tree().paused
+	t.get_tree().paused = true
+	var b: CatBody = World.cat.get_meta("body")
+	var hide: Array[Node3D] = [b.nose, b.extras, b.bell, b.whisker_mesh]
+	var fur: Array[Node3D] = [b.coat, b.hairs, b.down]
+	var on := hide.map(func(n: Node3D) -> bool: return n.visible)
+	for n in hide: n.hide()
+	await t.wait(4)
+	var coat := await t.picture(0)
+	for n in fur: n.hide()
+	for e in b._eyes: e.hide()
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = CARD
+	var skin := b.skin.material_override
+	b.skin.material_override = m
+	m.set_shader_parameter("paint", (b.coat.material_override as ShaderMaterial).get_shader_parameter("fur_color"))
+	await t.wait(4)
+	var matte := await t.picture(0)
+	m.set_shader_parameter("flat_", 1.0)                      # where is the cat? Once white, once black, without a halo
+	var env: Environment = World.light.env
+	var glow := env.glow_enabled
+	env.glow_enabled = false
+	m.set_shader_parameter("paint", Color.WHITE)
+	await t.wait(3)
+	var white := await t.picture(0)
+	m.set_shader_parameter("paint", Color.BLACK)
+	await t.wait(3)
+	var black := await t.picture(0)
+	env.glow_enabled = glow
+	b.skin.material_override = skin
+	for i in hide.size(): hide[i].visible = on[i]
+	for n in fur: n.show()
+	for e in b._eyes: e.show()
+	t.get_tree().paused = was
+	var sum := [Vector3.ZERO, Vector3.ZERO]
+	var n := 0
+	for y in range(0, coat.get_height(), 2):
+		for x in range(0, coat.get_width(), 2):
+			if white.get_pixel(x, y).g - black.get_pixel(x, y).g < 0.8: continue
+			n += 1
+			var a := coat.get_pixel(x, y).srgb_to_linear()
+			var c := matte.get_pixel(x, y).srgb_to_linear()
+			sum[0] += Vector3(a.r, a.g, a.b)
+			sum[1] += Vector3(c.r, c.g, c.b)
+	var lum := Vector3(0.2126, 0.7152, 0.0722)
+	var k: Vector3 = sum[0] / maxf(n, 1)
+	var c: Vector3 = sum[1] / maxf(n, 1)
+	var out := {"bright": k.dot(lum) / maxf(c.dot(lum), 1e-5), "warm": (k.x / maxf(k.z, 1e-5)) / maxf(c.x / maxf(c.z, 1e-5), 1e-5), "points": n,
+		"coat": Color(k.x, k.y, k.z).linear_to_srgb(), "card": Color(c.x, c.y, c.z).linear_to_srgb()}
+	print("  card  coat #%s  card #%s  bright %.2f  warm %.2f  %d points" % [out.coat.to_html(false), out.card.to_html(false), out.bright, out.warm, n])
+	return out

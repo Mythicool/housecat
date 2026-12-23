@@ -8,7 +8,7 @@ signal jingled(strength: float)  ## the bell was shaken, 0..1
 
 ## Colours of other cats. Every key is a value of shaders/cat/coat.gdshaderinc, "skin" and "nose" are the bare places.
 const COATS := {
-	&"gray": {fur_color = Color(0.365, 0.380, 0.415), fur_dark = Color(0.215, 0.226, 0.255), fur_pale = Color(0.60, 0.598, 0.60), fur_under = Color(0.455, 0.452, 0.455),
+	&"gray": {fur_color = Color(0.488, 0.515, 0.565), fur_dark = Color(0.300, 0.321, 0.364), fur_pale = Color(0.675, 0.713, 0.778), fur_under = Color(0.592, 0.632, 0.698),
 		stripes = 0.50, white = 0.0, skin = Color(0.17, 0.155, 0.165), nose = Color(0.455, 0.375, 0.385)},
 	&"solid": {fur_color = Color(0.345, 0.362, 0.400), fur_dark = Color(0.30, 0.315, 0.35), fur_pale = Color(0.42, 0.43, 0.455), fur_under = Color(0.42, 0.425, 0.44),
 		stripes = 0.12, white = 0.0, skin = Color(0.15, 0.14, 0.15), nose = Color(0.27, 0.25, 0.27)},

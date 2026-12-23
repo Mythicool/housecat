@@ -1,9 +1,9 @@
 // The colours of the coat, worked out from the rest place of a hair. Another cat only needs other numbers.
 group_uniforms coat;
-uniform vec3 fur_color : source_color = vec3(0.365, 0.380, 0.415);
-uniform vec3 fur_dark : source_color = vec3(0.215, 0.226, 0.255);
-uniform vec3 fur_pale : source_color = vec3(0.535, 0.535, 0.540);
-uniform vec3 fur_under : source_color = vec3(0.455, 0.452, 0.455);
+uniform vec3 fur_color : source_color = vec3(0.488, 0.515, 0.565);
+uniform vec3 fur_dark : source_color = vec3(0.300, 0.321, 0.364);
+uniform vec3 fur_pale : source_color = vec3(0.675, 0.713, 0.778);
+uniform vec3 fur_under : source_color = vec3(0.592, 0.632, 0.698);
 uniform float stripes : hint_range(0.0, 1.0) = 0.50;
 uniform float white : hint_range(0.0, 1.0) = 0.0;       // 1: white bib, belly, muzzle and paws
 group_uniforms;
@@ -57,9 +57,31 @@ vec3 coat_color(vec3 p, vec4 part, float pale, out vec3 below) {
 	return c;
 }
 
+// Dense fur falls apart into locks, narrow across the lie of the hair and long along it. They are what one sees of a coat from the distance of the
+// camera, where single hairs melt together. p: rest place, lie: of the fur there, metres. wide: metres of one pixel.
+// Returns the way to the middle of the lock (xyz, 1 = as far as the next one) and how pale it is (w, 0.5 = middle).
+uniform float lock_tile = 0.060;          // 16 locks
+uniform float lock_long = 0.0052;         // metres between two looks along the hair
+vec4 lock_at(sampler3D tufts_, vec3 p, vec3 lie, float wide) {
+	float level = max(log2(wide / lock_tile * 64.0 + 1e-6), 0.8);
+	vec4 s = textureLod(tufts_, p / lock_tile, level) * 1.2 + textureLod(tufts_, (p + lie * lock_long) / lock_tile, level) + textureLod(tufts_, (p - lie * lock_long * 0.9) / lock_tile, level);
+	s /= 3.2;
+	s.xyz = (s.xyz * 2.0 - 1.0) * 1.6;
+	return vec4(s.xyz - lie * dot(s.xyz, lie), 0.5 + (s.w - 0.5) * 1.7);
+}
+// How open the coat is here: 0 in the middle of a lock .. 1 in the parting between two.
+float parting(vec4 lock_, vec4 part) { return smoothstep(0.22, 0.60, length(lock_.xyz)) * (1.0 - 0.75 * part.x) * (1.0 - 0.55 * part.y); }
+
 // The tone of one hair. tip: 0 root .. 1 tip, id: random number of the hair.
 vec3 hair_tone(vec3 c, vec3 below, vec4 part, float pale, float tip, float id) {
 	c = mix(mix(below, c, 0.35), c, smoothstep(0.10, 0.55, tip));
 	c *= mix(1.0, 0.74, smoothstep(0.55, 1.0, tip) * (1.0 - 0.8 * pale));
 	return c * (0.79 + 0.35 * id + 0.35 * smoothstep(0.955, 0.985, id) * (1.0 - part.x));      // every hair its own tone, a few are silver
+}
+
+uniform float lock_tones = 0.75;
+// What the locks do to the colour: each has its own tone, and where the coat opens the pale wool shows.
+vec3 lock_tone(vec3 c, vec3 below, vec4 lock_, float open_, vec4 part) {
+	c *= 1.0 + (lock_.w - 0.5) * lock_tones * (1.0 - 0.7 * part.x);
+	return mix(c, below * 1.05, 0.40 * open_);
 }
