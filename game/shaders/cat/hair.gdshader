@@ -11,9 +11,8 @@ uniform sampler3D tufts : filter_linear, repeat_enable;
 uniform int points = 1;                   // number of hairs
 uniform int rows = 5;                     // cross lines of one ribbon
 uniform float tuft_tile = 0.045;
-uniform vec2 rise = vec2(1.05, 0.50);
 uniform float clump = 0.55;
-uniform float thick = 0.00011;            // metres
+uniform float thick = 0.000085;           // metres
 uniform float amount = 1.0;
 varying vec3 tone;
 
@@ -24,12 +23,12 @@ void vertex() {
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
 	live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);
 	bool free_ = CUSTOM1.w > 0.5;         // tufts in the ears: they follow their own direction
-	float long_ = COLOR.r * 0.030 * (free_ ? 0.7 + 0.5 * r.x : 0.92 + 0.30 * r.x);
-	vec2 a = mix(mix(rise, vec2(0.75, 0.22), wet), vec2(1.50, 1.35), puff * (1.0 - CUSTOM1.x * 0.6)) + (r.y - 0.5) * 0.30;
+	float long_ = COLOR.r * 0.030 * (free_ ? 0.7 + 0.5 * r.x : 0.90 + 0.26 * r.x);
+	vec2 a = rise_of(CUSTOM0.w, CUSTOM1.x) + 0.03 + (r.y - 0.5) * 0.26;
 	vec3 b = normalize(cross(n, t));
 	t = normalize(t + b * (r.z - 0.5) * 0.45);
 	if (free_) a = vec2(0.0, 0.35);
-	float h = free_ ? s : mix(0.30, 1.0, s);
+	float h = free_ ? s : mix(mix(0.30, 0.08, CUSTOM1.x), 1.0, s);
 	float bend = mix(a.x, a.y, h * 0.5), now = mix(a.x, a.y, h);
 	vec3 p = v + (n * sin(bend) + t * cos(bend)) * h * long_;
 	if (!free_) {
@@ -41,8 +40,8 @@ void vertex() {
 	mat3 m = mat3(MODELVIEW_MATRIX);
 	hair = normalize(m * (n * sin(now) + t * cos(now)));
 	vec3 nv = normalize(m * n), eye = normalize(-at.xyz);
-	float pixel = 2.0 * -at.z / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
-	float want = thick * (1.0 - 0.75 * s * s), wide = max(want, pixel * 0.8);
+	float pixel = 2.0 * -at.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
+	float want = thick * mix(1.0, 0.72, CUSTOM1.x) * (1.0 - 0.75 * s * s), wide = max(want, pixel * 0.8);
 	vec3 across = normalize(cross(hair, eye));
 	at.xyz += across * side * wide * 0.5;
 	VERTEX = (inverse(MODELVIEW_MATRIX) * at).xyz;
@@ -52,10 +51,11 @@ void vertex() {
 	tone = free_ ? fur_pale * (0.7 + 0.5 * r2.x) : hair_color(mm, CUSTOM1, COLOR.g, 0.35 + 0.65 * h, r2.x);
 	tone *= mix(1.0, 0.45, wet);
 	// thin hairs that would be smaller than a pixel become fewer, not dimmer, so nothing flickers
-	bool gone = r2.y > amount * clamp(thick / wide * 1.6, 0.0, 1.0) || dot(nv, eye) < -0.45 || long_ < 0.0012;
+	float root_pixel = 2.0 * -(MODELVIEW_MATRIX * vec4(v, 1.0)).z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
+	bool gone = r2.y > amount * clamp(thick / (root_pixel * 0.8) * 1.6, 0.0, 1.0) || dot(nv, eye) < -0.45 || long_ < 0.0012;
 	if (!free_ && CUSTOM1.x > 0.5) {
 		vec2 bare = bare_at(mm - vec3(0.0, EYE_AT.yz));
-		if (max(bare.x, bare.y) > 0.2) gone = true;
+		if (max(bare.x, bare.y) > 0.2 || nose_solid(mm - vec3(0.0, EYE_AT.yz)) < 0.9) gone = true;
 	}
 	if (gone) VERTEX = vec3(0.0 / 0.0);
 }

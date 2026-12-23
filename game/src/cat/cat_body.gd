@@ -5,7 +5,7 @@ extends Node3D
 
 
 var skel: Skeleton3D
-var pupil := 0.35                ## 0 thin slit .. 1 wide open circle
+var pupil := 0.45                ## 0 thin slit .. 1 wide open circle
 var lids := 0.0                  ## -0.3 wide open, 0 normal, 1 closed
 var wink := Vector2.ZERO         ## added to lids: left, right
 var puff := 0.0                  ## 0 calm .. 1 every hair stands up
@@ -13,12 +13,15 @@ var wet := 0.0
 var breath := 0.0                ## 0 empty .. 1 full
 
 var gaze := Vector2.ZERO         ## where the eyes look from the middle: x to the right, y up, radians
+var whiskers := 0.0              ## -1 flat along the cheeks, 0 at ease, 1 pushed ahead
 var jaw := 0.0                   ## 0 shut .. 1 a full yawn
 
 var skin: MeshInstance3D
 var coat: MeshInstance3D
 var nose: MeshInstance3D
-var hairs: MeshInstance3D
+var hairs: MeshInstance3D        ## longer hairs that make the edge of the coat soft
+var down: MeshInstance3D         ## short hairs of the head
+var whisker_mesh: MeshInstance3D
 var _eyes: Array[MeshInstance3D] = []
 var _eye_mats: Array[ShaderMaterial] = []
 var _mats: Array[ShaderMaterial] = []
@@ -45,11 +48,13 @@ func build() -> void:
 	layered[Mesh.ARRAY_INDEX] = one[1]
 	coat = _instance("Coat", layered, "res://shaders/cat/fur.gdshader")
 	_give(coat, {"points": one[0][Mesh.ARRAY_VERTEX].size(), "layers": float(CatBodyMake.LAYERS), "strands": strands, "tufts": tufts})
-	var roots := CatBodyMake.hair()
-	hairs = _instance("Hairs", CatBodyHair.ribbons(roots, CatBodyHair.ROWS), "res://shaders/cat/hair.gdshader")
-	_give(hairs, {"points": roots[Mesh.ARRAY_VERTEX].size(), "rows": CatBodyHair.ROWS, "tufts": tufts})
+	hairs = _hairs("Hairs", CatBodyMake.hair(), 5, tufts)
+	down = _hairs("Down", CatBodyMake.face_hair(), 4, tufts)
 	coat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	hairs.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var whisk := CatBodyMake.whiskers()
+	whisker_mesh = _instance("Whiskers", CatBodyHair.ribbons(whisk, CatBodyHair.WHISKER_ROWS), "res://shaders/cat/whisker.gdshader")
+	_give(whisker_mesh, {"points": whisk[Mesh.ARRAY_VERTEX].size(), "rows": CatBodyHair.WHISKER_ROWS})
+	whisker_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	nose = _instance("Nose", CatBodyMake.nose(), "res://shaders/cat/nose.gdshader")
 	_eyes.clear()
 	_eye_mats.clear()
@@ -77,6 +82,7 @@ func _process(_delta: float) -> void:
 		_eye_mats[i].set_shader_parameter("pupil", clampf(pupil, 0.0, 1.0))
 		_eye_mats[i].set_shader_parameter("look", turn)
 		_eye_mats[i].set_shader_parameter("shut", lids + wink[i])
+	_give(whisker_mesh, {"forward": clampf(whiskers, -1.0, 1.0)})
 	var j := skel.find_bone("jaw")
 	skel.set_bone_pose_rotation(j, Quaternion(Vector3.RIGHT, -jaw * 0.85))
 	var now := skel.get_bone_global_pose(_head) * _head_rest
@@ -86,6 +92,14 @@ func _process(_delta: float) -> void:
 		m.set_shader_parameter("breath", breath)
 		m.set_shader_parameter("puff", puff)
 		m.set_shader_parameter("wet", wet)
+
+
+## Ribbons for single hairs. rows: cross lines of one ribbon.
+func _hairs(title: String, roots: Array, rows: int, tufts: Texture3D) -> MeshInstance3D:
+	var mi := _instance(title, CatBodyHair.ribbons(roots, rows), "res://shaders/cat/hair.gdshader")
+	_give(mi, {"points": roots[Mesh.ARRAY_VERTEX].size(), "rows": rows, "tufts": tufts})
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
 
 
 func _give(m: MeshInstance3D, values: Dictionary) -> void:

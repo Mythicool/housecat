@@ -1,21 +1,25 @@
 // Marks of the face that the shape and the shaders must agree about: nose, mouth, ears. Millimetres from the middle between the eyes,
 // right side (x >= 0). The slit of the eye is in eye_shape.gdshaderinc.
 
-// The leather of the nose: a flat shield with round edges, wide above, narrow at the lip.
-float nose(vec3 h) {
+// The leather of the nose: a flat shield with round edges, wide above, narrow at the lip. The nostrils are commas at its lower sides.
+float nostril(vec3 q) {
+	float d = cone(q, vec3(3.1, -9.5, -31.0), vec3(3.0, -8.4, -24.5), 0.95, 0.7);
+	d = smin(d, cone(q, vec3(3.6, -8.9, -30.4), vec3(5.0, -7.9, -28.6), 0.55, 0.30), 0.15);
+	return min(d, cone(q, vec3(3.4, -9.6, -30.0), vec3(6.6, -10.2, -26.0), 0.48, 0.28));
+}
+float nose_solid(vec3 h) {
 	vec2 p = vec2(abs(h.x), h.y);
-	float d = p.y + 3.9 + 0.035 * p.x * p.x;
-	d = smax(d, dot(p - vec2(4.6, -4.4), vec2(0.88, 0.475)), 0.5);
-	d = smax(d, dot(p - vec2(6.1, -7.4), vec2(0.96, -0.28)), 0.5);
-	d = smax(d, dot(p - vec2(5.3, -9.8), vec2(0.60, -0.80)), 0.4);
-	float front = -29.4 + p.x * p.x * 0.050 + (p.y + 7.6) * (p.y + 7.6) * 0.055;
-	d = smax(d, (front - h.z) * 0.92, 0.75);
+	float d = p.y + 3.7 + 0.030 * p.x * p.x;
+	d = smax(d, dot(p - vec2(4.9, -4.4), vec2(0.90, 0.436)), 0.45);
+	d = smax(d, dot(p - vec2(6.3, -7.6), vec2(0.96, -0.28)), 0.45);
+	d = smax(d, dot(p - vec2(5.4, -10.0), vec2(0.60, -0.80)), 0.35);
+	float front = -28.7 + p.x * p.x * 0.032 + (p.y + 7.8) * (p.y + 7.8) * 0.030 - 0.5 * exp(-(p.x - 4.6) * (p.x - 4.6) * 0.5) * smoothstep(-6.0, -8.5, p.y);
+	d = smax(d, (front - h.z) * 0.94, 0.55);
 	d = max(d, h.z + 18.0);
 	vec3 q = vec3(p.x, h.yz);
-	d = smax(d, -cone(q, vec3(0.0, -8.2, -31.0), vec3(0.0, -13.5, -28.6), 0.35, 0.5), 0.35);   // groove in the middle
-	d = smax(d, -cone(q, vec3(2.5, -9.2, -31.0), vec3(3.0, -8.6, -25.0), 1.05, 0.8), 0.3);      // nostril
-	return smax(d, -cone(q, vec3(3.0, -9.0, -30.0), vec3(6.4, -9.4, -26.6), 0.62, 0.30), 0.3);   // its slit, runs out and back
+	return smax(d, -cone(q, vec3(0.0, -8.6, -30.0), vec3(0.0, -13.5, -28.2), 0.25, 0.5), 0.3);     // groove in the middle
 }
+float nose(vec3 h) { return smax(nose_solid(h), -nostril(vec3(abs(h.x), h.yz)), 0.28); }
 
 // Height of the line where the lips meet. It hangs a little under the whisker pads and rises to the corner of the mouth.
 float mouth_line(vec3 q) {
@@ -56,7 +60,7 @@ vec2 bare_at(vec3 h) {
 		bald = max(smoothstep(0.85, 0.45, d), step(r, 11.4));
 	}
 	if (h.z < -14.0) {
-		bald = max(bald, smoothstep(0.55, 0.25, nose(h)));
+		bald = max(bald, smoothstep(0.42, 0.12, nose_solid(h)));
 		bald = max(bald, smoothstep(0.55, 0.25, abs(h.y - mouth_line(h))) * smoothstep(8.5, 7.0, h.x));
 		bald = max(bald, smoothstep(0.42, 0.22, h.x) * step(h.y, -11.0) * step(mouth_line(h), h.y));
 	}

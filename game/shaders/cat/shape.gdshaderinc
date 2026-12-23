@@ -76,8 +76,8 @@ float head_full(vec3 q) {
 	d = smin(d, ell(q - vec3(23.0, 4.0, 11.0), vec3(9.0, 11.0, 12.0)), 2.5);            // temple
 	d = smin(d, ell(q - vec3(19.5, -17.0, 17.0), vec3(13.0, 12.0, 15.0)), 3.0);         // cheek
 	d = smin(d, ell(q - vec3(14.0, 12.0, 3.0), vec3(9.0, 6.0, 8.0)), 2.5);              // brow
-	d = smin(d, cone(q, vec3(0.0, 5.0, -7.0), vec3(0.0, -6.4, -21.5), 5.8, 4.6), 1.6);  // bridge of the nose
-	d = smin(d, ell(q - vec3(7.0, -14.2, -17.0), vec3(7.6, 6.4, 9.8)), 0.6);            // whisker pads
+	d = smin(d, cone(q, vec3(0.0, 7.0, 0.0), vec3(0.0, -6.0, -21.0), 7.0, 5.0), 3.2);   // bridge of the nose
+	d = smin(d, ell(q - vec3(7.0, -14.2, -17.0), vec3(7.6, 6.4, 9.8)), 1.1);            // whisker pads
 	d = smin(d, ell(q - vec3(0.0, -23.6, -14.0), vec3(7.4, 5.2, 8.2)), 1.0);            // chin
 	d = smax(d, -cone(q, vec3(0.0, -12.0, -28.5), vec3(0.0, -19.0, -26.5), 1.0, 1.0), 0.8);  // cleft of the upper lip
 	return smin(d, ball(q - vec3(18.0, 0.0, 0.0), 12.3), 1.2);                           // lids over the eyeball
@@ -88,14 +88,16 @@ float jaw_part(vec3 q) { return max(q.y - mouth_line(q), mouth_back(q)); }
 float mouth_room(vec3 q) { return ell(q - vec3(0.0, -17.5, -9.0), vec3(7.5, 5.5, 11.5)); }
 
 float upper_head(vec3 q) {
-	float d = smax(head_full(q), -jaw_part(q), 0.25);
+	float d = smax(head_full(q), -jaw_part(q), mix(0.28, 0.12, smoothstep(-8.0, -1.0, mouth_back(q))));
+	d = smax(d, -(nose_solid(q) - 0.05), 0.35);                                    // a bed for the leather of the nose
 	return max(d, -mouth_room(q));
 }
 
 float lower_jaw(vec3 q) {
 	float back = mouth_back(q);
-	float d = head_full(q) + 0.5 + 1.2 * smoothstep(-2.0, 3.0, back);        // a little narrower than the upper lip
-	d = smax(d, q.y - mouth_line(q), 0.25);
+	// a little narrower than the upper lip, and at the corner of the mouth its edge hides under the cheek
+	float d = head_full(q) + 0.12 + 0.28 * smoothstep(-3.0, -9.0, back) + 0.9 * smoothstep(0.5, 5.0, back);
+	d = smax(d, q.y - mouth_line(q) - 1.8 * smoothstep(-6.5, -3.0, back), 0.25);
 	d = smax(d, back - 11.0, 2.0);
 	return max(d, -mouth_room(q));
 }
@@ -188,7 +190,7 @@ float map(vec3 p) {
 // ---------------------------------------------------------------------------------------------------------------------------------
 // What every point of the skin knows: bone weights, lie and length of the fur, masks.
 // o.color: r fur length / 30 mm, g paler coat, b bare skin (pads, mouth), a 0 inside the mouth
-// o.custom0: rest place in metres.  o.custom1: how much head, leg, tail
+// o.custom0: rest place in metres, w how flat the fur lies.  o.custom1: how much head, leg, tail
 
 float gate(float half_width, float x) { return smoothstep(-half_width, half_width, x); }
 
@@ -274,31 +276,43 @@ void paint(inout Point o) {
 	lie = mix(lie, normalize(down_hind), hind);
 	lie = mix(lie, normalize(TAIL_STEP), tail_);
 	if (p.x < 0.0) lie.x = -lie.x;
-	o.along = lie;
+
+	// round the eyes the hair turns away from the slit
+	vec3 from_eye = h - vec3(18.0, 0.0, 0.0);
+	float eye_edge = length(from_eye);
+	vec3 away = from_eye - nq * dot(from_eye, nq);
+	if (p.x < 0.0) away.x = -away.x;
+	o.along = normalize(lie + away / max(length(away), 0.01) * 1.7 * smoothstep(19.0, 12.0, eye_edge) * head_);
 
 	// the length of the fur, millimetres
 	float len = mix(16.0, 24.0, under * smoothstep(-120.0, -60.0, p.z));
 	len = mix(len, 20.0, smoothstep(-90.0, -130.0, p.z));
-	float on_face = mix(2.6, 6.0, smoothstep(-20.0, 12.0, h.z));
-	on_face = mix(on_face, 15.0, smoothstep(2.0, 26.0, h.z) * smoothstep(14.0, 28.0, h.x) * smoothstep(14.0, -6.0, h.y));
+	float on_face = mix(3.6, 8.0, smoothstep(-20.0, 14.0, h.z));
+	on_face = mix(on_face, 16.0, smoothstep(2.0, 26.0, h.z) * smoothstep(14.0, 28.0, h.x) * smoothstep(14.0, -6.0, h.y));
 	on_face = mix(on_face, 15.0, smoothstep(22.0, 50.0, h.z));
 	on_face = mix(on_face, 9.0, smoothstep(-20.0, -30.0, h.y) * smoothstep(-16.0, 0.0, h.z));
-	float eye_edge = length(h - vec3(18.0, 0.0, 0.0));
-	on_face = mix(on_face, 1.8, smoothstep(17.0, 12.0, eye_edge));
+	on_face = mix(on_face, 1.6, smoothstep(18.0, 12.0, eye_edge));
+	on_face = mix(0.9, on_face, smoothstep(0.3, 6.0, nose_solid(h)));
 	len = mix(len, on_face, head_);
-	float leg_len = mix(mix(4.0, 8.0, smoothstep(20.0, 60.0, p.y)), 14.0, smoothstep(90.0, 170.0, p.y));
-	leg_len = mix(leg_len, 3.2, smoothstep(26.0, 14.0, p.y));
+	float leg_len = mix(mix(5.0, 9.0, smoothstep(20.0, 60.0, p.y)), 15.0, smoothstep(90.0, 170.0, p.y));
+	leg_len = mix(leg_len, 4.0, smoothstep(26.0, 14.0, p.y));
 	len = mix(len, leg_len, max(front, hind));
 	len = mix(len, 18.0, tail_);
 	float near_ear = max(ear_, smoothstep(5.0, 1.5, leaf) * smoothstep(-9.0, -3.0, e.y) * head_);
-	len = mix(len, mix(4.0, 2.2, clamp(e.y / EAR_LONG, 0.0, 1.0)), near_ear);
+	len = mix(len, mix(5.0, 2.6, clamp(e.y / EAR_LONG, 0.0, 1.0)), near_ear);
+
+	// how flat it lies: 0 plush, 1 close to the skin
+	float flat_ = mix(0.25, 0.10, under);
+	flat_ = mix(flat_, mix(0.95, 0.40, smoothstep(5.0, 32.0, h.z)), head_);
+	flat_ = mix(flat_, mix(0.85, 0.45, smoothstep(60.0, 170.0, p.y)), max(front, hind));
+	flat_ = mix(mix(flat_, 0.12, tail_), 0.95, near_ear);
 
 	// bare skin. The exact borders are drawn by the shaders (bare_at), here only what they cannot see
 	float mouth = smoothstep(0.7, 0.2, mouth_room(h)) * head_;
 	float sole = smoothstep(2.5, 1.0, p.y) * max(front, hind);
 	len *= 1.0 - max(mouth, sole);
 #if PART == 1
-	len *= smoothstep(4.0, -2.0, mouth_back(h));
+	len *= smoothstep(6.5, 1.0, mouth_back(h)) * smoothstep(0.5, -0.8, h.y - mouth_line(h));
 #endif
 
 	// paler places
@@ -306,7 +320,7 @@ void paint(inout Point o) {
 	pale = mix(pale, smoothstep(-6.0, -20.0, h.y) * smoothstep(14.0, -14.0, h.z) + smoothstep(-22.0, -30.0, h.y), head_);
 	pale = mix(pale, clamp(-nq.x * 0.9, 0.0, 1.0), max(front, hind));
 	o.color = vec4(len / 30.0, clamp(pale, 0.0, 1.0), max(mouth, sole), 1.0 - mouth);
-	o.custom0 = vec4(o.p, 0.0);
+	o.custom0 = vec4(o.p, flat_);
 	o.custom1 = vec4(head_, max(front, hind), tail_, 0.0);
 #if PART == 1
 	for (int b = 0; b < BONES; b++) weight_of[b] = 0.0;

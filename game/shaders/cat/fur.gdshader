@@ -7,6 +7,7 @@ render_mode cull_back, shadows_disabled;
 #include "marks.gdshaderinc"
 #include "coat.gdshaderinc"
 #include "fur_light.gdshaderinc"
+const int STEPS = 2;                      // looks between two layers
 uniform sampler3D strands : filter_linear_mipmap, repeat_enable;
 uniform sampler3D tufts : filter_linear_mipmap, repeat_enable;
 uniform int points = 1;                   // vertices of one layer
@@ -14,12 +15,12 @@ uniform float layers = 32.0;
 uniform float gap = 0.00048;              // distance between two layers, metres
 uniform float strand_tile = 0.0132;       // size of one tile of the volumes, metres
 uniform float tuft_tile = 0.045;
-uniform vec2 rise = vec2(1.05, 0.50);     // angle between hair and skin at the root and at the tip, radians
 uniform float clump = 0.55;
 varying vec4 root;                        // rest place, height 0..1
 varying vec4 mask;
 varying vec4 part;
 varying float long_;                      // length of the hair, metres
+varying vec4 lean;                        // way of the hair along the skin for the next step down (view space), w: height of that step
 
 void vertex() {
 	long_ = COLOR.r * 0.030;
@@ -28,32 +29,55 @@ void vertex() {
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
 	live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);
 	float k = layers - 1.0 - float(VERTEX_ID / points);       // 0 is the lowest layer
-	vec2 a = mix(mix(rise, vec2(0.75, 0.22), wet), vec2(1.50, 1.35), puff * (1.0 - CUSTOM1.x * 0.6));
+	vec2 a = rise_of(CUSTOM0.w, CUSTOM1.x);
 	float many = clamp(long_ * sin(mix(a.x, a.y, 0.5)) / gap, 6.0, layers);
-	float h = (k + 1.0) / many;
-	float bend = mix(a.x, a.y, h * 0.5), now = mix(a.x, a.y, h);
-	VERTEX = v + (n * sin(bend) + t * cos(bend)) * h * long_;
+	float h = (k + 1.0) / many, low = max(h - 1.0 / many, 0.0);
+	float bend = mix(a.x, a.y, h * 0.5), now = mix(a.x, a.y, h), bend0 = mix(a.x, a.y, low * 0.5);
+	VERTEX = v + (n * (sin(bend) * h * long_ + 0.0002) + t * cos(bend) * h * long_);
 	NORMAL = n;
-	hair = normalize(mat3(MODELVIEW_MATRIX) * (n * sin(now) + t * cos(now)));
+	mat3 m = mat3(MODELVIEW_MATRIX);
+	hair = normalize(m * (n * sin(now) + t * cos(now)));
+	lean = vec4(m * (t * (cos(bend) * h - cos(bend0) * low) * long_), h - low);
 	root = vec4(CUSTOM0.xyz, h);
 	if (h > 1.0 + 1.0 / many || long_ < 0.0004) VERTEX = vec3(0.0 / 0.0);
 }
 
+// Looks up the hair at a root place. Returns its height (r) and number (g). The tips lean to the middle of their tuft.
+vec2 strand(vec3 p, float h, vec4 tuft) {
+	vec3 way = (tuft.xyz * 2.0 - 1.0) * 1.6 * tuft_tile / 16.0;
+	vec2 s = texture(strands, (p + way * clump * h * h) / (strand_tile * mix(1.0, 0.72, part.x))).rg;
+	return vec2(s.r * mix(0.80, 1.06, tuft.a) * 1.12, s.g);
+}
+
 void fragment() {
 	float h = root.w;
-	vec4 tuft = texture(tufts, root.xyz / tuft_tile);
-	vec3 way = (tuft.xyz * 2.0 - 1.0) * 1.6 * tuft_tile / 16.0;
-	vec3 at = root.xyz + way * clump * h * h;
-	vec2 s = texture(strands, at / strand_tile).rg;
-	float tall = s.r * mix(0.80, 1.06, tuft.a) * 1.12;
-	if (h > tall || long_ < 0.0005) discard;
+	vec3 at = root.xyz;
+	vec4 tuft = texture(tufts, at / tuft_tile);
+	vec2 s = strand(at, h, tuft);
+	if (h > s.x && STEPS > 0) {
+		// Between this layer and the next one down: follow the line of sight, so a hair is a line and not a row of dots.
+		vec3 n = normalize(NORMAL), px = dFdx(VERTEX), py = dFdy(VERTEX);
+		float drop = length(lean.xyz) > 0.0 ? lean.w * long_ : 0.0;
+		vec3 way = lean.xyz - (VIEW - n * dot(VIEW, n)) / max(dot(VIEW, n), 0.25) * drop * 0.75;
+		vec3 rx = cross(py, n), ry = cross(n, px);
+		float det = dot(px, rx);
+		vec3 shift = abs(det) > 1e-14 ? (dFdx(root.xyz) * dot(way, rx) + dFdy(root.xyz) * dot(way, ry)) / det : vec3(0.0);
+		for (int i = 1; i <= STEPS; i++) {
+			float f = float(i) / float(STEPS + 1);
+			s = strand(at + shift * f, root.w - lean.w * f, tuft);
+			h = root.w - lean.w * f;
+			if (h <= s.x) { at += shift * f; break; }
+		}
+	}
+	if (h > s.x || long_ < 0.0005) discard;
 	if (part.x > 0.5) {
 		vec2 bare = bare_at(root.xyz * 1000.0 - vec3(0.0, EYE_AT.yz));
 		if (max(bare.x, bare.y) > 0.5) discard;
 	}
-	float tip = h / tall;
-	vec3 mm = at * 1000.0;
-	ALBEDO = hair_color(mm, part, mask.g, tip, s.g) * mix(1.0, 0.45, wet);
+	float tip = h / s.x;
+	float seam = smoothstep(0.0, 0.20, s.x - h);              // a hair is round: its sides turn away and are darker
+	float calm = 0.72 * part.x;                               // on the face the single hairs do the drawing
+	ALBEDO = hair_color(at * 1000.0, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.50, 1.06, seam), 0.90, calm) * mix(1.0, 0.45, wet);
 	cover_ = (1.0 - h) * long_ * 1000.0;
 	AO = exp(-cover_ * 0.11);
 	AO_LIGHT_AFFECT = 0.0;

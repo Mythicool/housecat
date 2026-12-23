@@ -37,15 +37,17 @@ func free_all() -> void:
 
 
 ## Gives the arrays of a mesh (see Mesh.ARRAY_*). spec: bounds, cell, fine (list of [axis, from, to, cell]), triangles (0 = keep all), error (metres).
-## detail: list of {bounds, cell, triangles, error}, up to 4 boxes that get their own finer grid. The pieces overlap a little at the borders.
+## detail: list of {bounds, cell, triangles, error}, up to 4 boxes that get their own finer grid, and
+## boxes in boxes. The pieces overlap a little at the borders.
 func mesh(spec: Dictionary) -> Array:
 	var parts: Array = spec.get("detail", [])
 	if parts.is_empty(): return _piece(spec)
 	var all: Array = []
 	var rough := spec.duplicate()
 	rough.holes = parts.map(func(d: Dictionary) -> AABB: return (d.bounds as AABB).grow(-1.6 * float(spec.cell)))
+	rough.erase("detail")
 	for s: Dictionary in [rough] + parts:
-		var one := _piece(s)
+		var one := mesh(s)
 		if failed: return []
 		all = one if all.is_empty() else joined(all, one)
 	return all
@@ -72,6 +74,20 @@ func _piece(spec: Dictionary) -> Array:
 func dots(spec: Dictionary) -> Array:
 	var raw := _surface(spec, spec.get("scatter", 1.0), false)
 	return [] if failed else paint(raw[0])
+
+
+## Moves points onto the surface, each along the slope of the shape.
+func settle(pos: PackedVector3Array, step := 0.0002) -> PackedVector3Array:
+	_step = step
+	var v4 := PackedVector4Array()
+	for p in pos: v4.append(Vector4(p.x, p.y, p.z, 0.004))
+	var vb := _buffer(v4.size() * 16, v4.to_byte_array())
+	_settle(vb, v4.size(), 12)
+	if failed: return _clear([]) as PackedVector3Array
+	var out := PackedVector3Array()
+	for p in _rd.buffer_get_data(vb).to_vector4_array(): out.append(Vector3(p.x, p.y, p.z))
+	_clear([])
+	return out
 
 
 ## Fewer triangles, the shape stays within the error (metres).
@@ -206,10 +222,7 @@ func _surface(spec: Dictionary, scatter: float, faces: bool) -> Array:
 		push_error("SdfMesher: %d vertices, %d indices in a grid of %s" % [count[0], count[1], g])
 		failed = true
 		return _clear([])
-	var sb := _buffer(count[0] * 20)
-	for turn in 5:
-		_ask(vb, sb, count[0])
-		_run(4, {1: sb, 3: vb}, Vector4i(0, 0, 0, count[0]), Vector4(0, _step, 0, 0), Vector3i(ceili(count[0] / 64.0), 1, 1))
+	_settle(vb, count[0], 5)
 	if failed: return _clear([])
 	var p4 := _rd.buffer_get_data(vb, 0, count[0] * 16).to_vector4_array()
 	var pos := PackedVector3Array()
@@ -218,6 +231,13 @@ func _surface(spec: Dictionary, scatter: float, faces: bool) -> Array:
 	var ids := _rd.buffer_get_data(ib, 0, count[1] * 4).to_int32_array() if faces else PackedInt32Array()
 	_note("surface %d x %d x %d, %d vertices, %d triangles" % [g.x, g.y, g.z, count[0], count[1] / 3], t0)
 	return _clear([pos, ids])
+
+
+func _settle(vertices: RID, n: int, turns: int) -> void:
+	var sb := _buffer(n * 20)
+	for turn in turns:
+		_ask(vertices, sb, n)
+		_run(4, {1: sb, 3: vertices}, Vector4i(0, 0, 0, n), Vector4(0, _step, 0, 0), Vector3i(ceili(n / 64.0), 1, 1))
 
 
 ## Distances around every vertex: five for each, into the buffer "to".

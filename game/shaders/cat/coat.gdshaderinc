@@ -37,5 +37,5 @@ vec3 hair_color(vec3 p, vec4 part, float pale, float tip, float id) {
 	c = mix(c, fur_pale, part.x * 0.45 * smoothstep(18.0, 12.0, round_eye) * step(h.z, 8.0));
 	c = mix(mix(fur_under, c, 0.35), c, smoothstep(0.10, 0.55, tip));
 	c *= mix(1.0, 0.74, smoothstep(0.55, 1.0, tip) * (1.0 - 0.8 * pale));
-	return c * (0.84 + 0.32 * id);
+	return c * (0.72 + 0.46 * id + 0.55 * smoothstep(0.955, 0.985, id));          // every hair its own tone, a few are silver
 }
