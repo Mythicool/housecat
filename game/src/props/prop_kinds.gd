@@ -53,6 +53,7 @@ const LIST := {
 	&"hair_tie": [0.002, "fabric", "flat", 0.0, 2, 0.60, 0.05, "ct"], &"pen": [0.012, "plastic", "roll", 0.0, 3, 0.35, 0.15, "ct"],
 	&"bread": [0.035, "fabric", "box", 0.0, 6, 0.60, 0.05, "c"], &"apple": [0.17, "plant", "ball", 0.0, 4, 0.50, 0.12, ""],
 	&"orange": [0.19, "plant", "ball", 0.0, 4, 0.50, 0.15, ""], &"sponge": [0.015, "fabric", "box", 0.0, 2, 0.70, 0.10, "ct"],
+	&"bauble": [0.028, "glass", "ball", 3.4, 5, 0.35, 0.35, "c"], &"tree_star": [0.09, "metal", "hull", 0.0, 20, 0.40, 0.15, "c"],
 	&"twigs": [0.05, "plant", "hull", 0.0, 2, 0.60, 0.02, ""], &"twig": [0.012, "plant", "hull", 0.0, 1, 0.60, 0.02, "ct"], &"plant": [0.25, "plant", "hull", 0.0, 5, 0.80, 0.0, ""],
 }
 const OTHER := [-300.0, "plastic", "box", 0.0, 2, 0.45, 0.10, ""]

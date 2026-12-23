@@ -40,6 +40,15 @@ static func of(kind: StringName, o: Dictionary) -> Dictionary:
 				out.append([0.036 * cos(a), 0.054 + 0.036 * sin(a)])
 				inside.append([0.0342 * cos(a), 0.054 + 0.0342 * sin(a)])
 			return {"out": out, "in": inside, "mat": "glass", "raw": "glass", "keep": [[0, 0], [0.036, 0], [0.038, 0.004], [0.030, 0.024], [0, 0.024]], "keep_mat": "walnut"}
+		&"bauble":
+			var r: float = v if v is float else 0.032
+			var out := []
+			var inside := []
+			for i in 11:
+				var a := lerpf(-PI * 0.5, PI * 0.42, i / 10.0)
+				out.append([r * cos(a), r + r * sin(a)])
+				inside.append([(r - 0.0012) * cos(a), r + (r - 0.0012) * sin(a)])
+			return {"out": out, "in": inside, "mat": "glass" if o.get("clear", false) else "gloss", "raw": "glass" if o.get("clear", false) else "chrome"}
 		&"egg":
 			var out := []
 			var inside := []
