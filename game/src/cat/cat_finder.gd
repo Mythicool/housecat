@@ -1,0 +1,379 @@
+class_name CatFinder
+extends RefCounted
+## Chooses the place where the next jump ends: flat, with room for the cat, and with a free way through the air.
+## It does a small part of the work in every physics tick, so the paw mark is always up to date. The jump key uses exactly the place that the mark shows.
+##
+## How it looks: rays go down along seven directions beside the wish. Every ray goes on below a surface that it has hit, so a chair under a table is seen too.
+## Where a new surface begins there is an edge, and just behind the edge the cat could stand. The place under the middle of the view is always tried as well.
+
+const CLEAN := 1.72              ## highest place that the cat reaches with all four paws, above its feet
+const CATCH := 2.02              ## up to here the front paws take the edge and the cat pulls itself up
+const DOWN := 2.4                ## deepest jump down
+const FAR := 2.2
+const FAN: Array[float] = [0.0, 0.14, -0.14, 0.31, -0.31, 0.54, -0.54]                   ## radians beside the wish
+const STEPS: Array[float] = [0.2, 0.32, 0.45, 0.6, 0.76, 0.94, 1.14, 1.36, 1.6, 1.85, 2.1]   ## metres from the cat
+const INSET := 0.13              ## the cat stands this far behind an edge
+const CLIMB_REACH := 1.3
+
+
+## A place where a jump can end.
+class Spot:
+	var kind: StringName = &"land"       ## land: four paws on it. catch: the front paws take the edge. cling: claws in a climbable surface
+	var at := Vector3.ZERO               ## where the paws stand in the end
+	var normal := Vector3.UP             ## of the surface. For catch: away from the wall below the edge
+	var yaw := 0.0                       ## where the nose points in the end
+	var body: Node3D
+	var surf: StringName = &"wood"
+	var rise := 0.0                      ## height above the feet of the cat, when it was chosen
+	var score := 0.0                     ## smaller is better
+	var arc: CatArc
+	var _local := Vector3.ZERO
+
+	func hold(b: Object, p: Vector3) -> void:
+		body = b as Node3D
+		at = p
+		if body: _local = body.global_transform.affine_inverse() * p
+		surf = World.surface(body)
+
+	## The place now, also when the thing has moved in the meantime.
+	func now() -> Vector3:
+		return body.global_transform * _local if is_instance_valid(body) else at
+
+	func is_floor() -> bool:
+		return kind == &"land" and at.y < 0.03
+
+
+var cat: Cat
+var spot: Spot                   ## the chosen place, or null
+var _list: Array[Spot] = []
+var _part := 0
+var _feet := Vector3.ZERO
+var _aim := Vector3.FORWARD      ## flat direction of the wish
+var _eye := Vector3.ZERO
+var _look := Vector3.FORWARD
+var _view_far := 0.0             ## flat distance of the point under the middle of the view
+var _q := PhysicsRayQueryParameters3D.new()
+var _ball := PhysicsShapeQueryParameters3D.new()
+var _thin := PhysicsShapeQueryParameters3D.new()
+
+
+func _init(of: Cat) -> void:
+	cat = of
+	var s := SphereShape3D.new()
+	s.radius = CatArc.BALL
+	_ball.shape = s
+	_ball.collision_mask = World.SOLID
+	var t := SphereShape3D.new()
+	t.radius = 0.045
+	_thin.shape = t
+	_thin.collision_mask = World.SOLID
+	_q.collision_mask = World.SOLID | World.L_PROPS
+
+
+## A small part of the work. Call it once per physics tick while the cat could jump.
+func tick() -> void:
+	if _part == 0: _begin(cat.climb.foothold() if cat.mode == Cat.Mode.CLIMB else cat.global_position)
+	if _part < FAN.size():
+		_sweep(FAN[_part])
+		_part += 1
+		return
+	spot = _best()
+	_part = 0
+
+
+func forget() -> void:
+	spot = null
+	_part = 0
+
+
+## The place for a jump that starts now, from feet. Looks everywhere at once when there is no recent answer.
+func choose(feet: Vector3) -> Spot:
+	if spot and spot.at.distance_to(spot.now()) < 0.02 and feet.distance_to(_feet) < 0.12 and _same_wish():
+		_feet = feet
+		if _way(spot): return spot
+	return look_now(feet)
+
+
+func look_now(feet: Vector3) -> Spot:
+	_begin(feet)
+	for a in FAN: _sweep(a)
+	spot = _best()
+	_part = 0
+	return spot
+
+
+## The best place to jump down to over an edge in this direction, or null.
+func below(feet: Vector3, dir: Vector3) -> Spot:
+	_begin(feet)
+	_aim = dir
+	_view_far = 0.0
+	_list.clear()
+	for a in [0.0, 0.31, -0.31]: _sweep(a)
+	var low: Array[Spot] = []
+	for s in _list:
+		if s.rise < -0.1: low.append(s)
+	_list = low
+	return _best()
+
+
+## A place that somebody else chose, such as the top of a low box. Null when the cat cannot stand there or cannot get there.
+func on_top(feet: Vector3, p: Vector3, body: Object, dir: Vector3, need_way := true) -> Spot:
+	_feet = feet
+	var s := Spot.new()
+	s.hold(body, p)
+	s.rise = p.y - feet.y
+	s.yaw = atan2(-dir.x, -dir.z)
+	s.normal = -dir
+	return s if _fits(s) and (not need_way or _way(s)) else null
+
+
+## The place for a pounce onto a point. The thing that lies there does not matter, only the floor below it.
+func on_floor(feet: Vector3, p: Vector3) -> Spot:
+	var h := cat.ray(p + Vector3.UP * 0.12, p + Vector3.DOWN * 0.7)
+	if h.is_empty() or h.normal.y < 0.82: return null
+	var dir := Vector3(p.x - feet.x, 0.0, p.z - feet.z)
+	return on_top(feet, h.position, h.collider, dir.normalized() if dir.length() > 0.05 else cat.ahead(), false)
+
+
+## Looks for the way to a chosen place again, from where the cat stands now. flat: a pounce instead of a jump.
+func way_from(s: Spot, feet: Vector3, flat := false) -> bool:
+	_feet = feet
+	return _way(s, flat)
+
+
+func is_blocked(p: Vector3) -> bool:
+	_thin.transform.origin = p + Vector3.UP * CatArc.BALL_UP
+	return not cat.space.intersect_shape(_thin, 1).is_empty()
+
+
+func _same_wish() -> bool:
+	var was := _aim
+	var look := _look
+	_read_wish()
+	return was.dot(_aim) > 0.99 and look.dot(_look) > 0.99
+
+
+func _read_wish() -> void:
+	_look = cat.view_dir()
+	_eye = cat.view_from()
+	var flat := Vector3(_look.x, 0.0, _look.z)
+	if cat.wish.length() > 0.3: flat = cat.wish
+	if flat.length() < 0.01: flat = -cat.global_basis.z
+	_aim = flat.normalized()
+
+
+func _begin(feet: Vector3) -> void:
+	_feet = feet
+	_read_wish()
+	_list.clear()
+	_under_view()
+	_climbable()
+
+
+# --- where could it be ---
+
+## Follows one direction and notes every place where a new surface begins.
+func _sweep(beside: float) -> void:
+	var dir := _aim.rotated(Vector3.UP, beside)
+	var before: Array[float] = [_feet.y]
+	var was := 0.0
+	for d in STEPS:
+		var now: Array[float] = []
+		var top := _feet.y + CATCH + 0.04
+		var end := maxf(_feet.y - DOWN, -0.05)
+		_q.to = Vector3(_feet.x + dir.x * d, end, _feet.z + dir.z * d)
+		for layer in 4:
+			_q.from = Vector3(_q.to.x, top, _q.to.z)
+			var h := cat.space.intersect_ray(_q)
+			if h.is_empty(): break
+			var y: float = h.position.y
+			if h.normal.y > 0.82:
+				now.append(y)
+				if not _known(before, y): _edge(h, dir, was, d)
+			top = y - 0.03
+			if y < 0.02 or top <= end: break
+		before = now
+		was = d
+
+
+func _known(heights: Array[float], y: float) -> bool:
+	for h in heights:
+		if absf(h - y) < 0.045: return true
+	return false
+
+
+## A surface at this height begins between lo and hi. Finds the edge and notes the place behind it.
+func _edge(h: Dictionary, dir: Vector3, lo: float, hi: float) -> void:
+	var y: float = h.position.y
+	var rise := y - _feet.y
+	if hi - lo > 0.02 and lo > 0.0:
+		for i in 4:
+			var mid := (lo + hi) * 0.5
+			var p := _feet + dir * mid
+			_q.from = Vector3(p.x, y + 0.05, p.z)
+			_q.to = Vector3(p.x, y - 0.04, p.z)
+			if cat.space.intersect_ray(_q).is_empty(): lo = mid
+			else: hi = mid
+		_q.to = Vector3(_feet.x + dir.x * hi, maxf(_feet.y - DOWN, -0.05), _feet.z + dir.z * hi)
+	var inset := INSET
+	if rise < -0.1:                     # down: not right under the edge, and where the eye looks if it can be
+		inset = 0.18 + 0.2 * minf(-rise, 1.6)
+		if _view_far > hi + inset and _view_far < FAR: inset = _view_far - hi
+	var at := _feet + dir * (hi + inset)
+	_note(h.collider, Vector3(at.x, y, at.z), dir, &"land" if rise <= CLEAN else &"catch")
+
+
+## The point under the middle of the view: on a surface, or on top of the thing that the cat looks at.
+func _under_view() -> void:
+	_view_far = 0.0
+	if Vector3(_look.x, 0.0, _look.z).normalized().dot(_aim) < 0.75: return
+	var start := _eye + _look * maxf((_feet - _eye).dot(_aim) / maxf(_look.dot(_aim), 0.2), 0.0)
+	_q.from = start
+	_q.to = start + _look * 3.2
+	var h := cat.space.intersect_ray(_q)
+	if h.is_empty(): return
+	var flat := Vector3(h.position.x - _feet.x, 0.0, h.position.z - _feet.z)
+	if flat.length() > FAR + 0.15: return
+	var dir := flat.normalized() if flat.length() > 0.1 else _aim
+	if h.normal.y > 0.82:
+		_view_far = flat.length()
+		if absf(h.position.y - _feet.y) > 0.1: _note(h.collider, h.position, dir, &"land")
+	elif absf(h.normal.y) < 0.4:
+		var inward := -Vector3(h.normal.x, 0.0, h.normal.z).normalized()
+		var p: Vector3 = h.position + inward * INSET
+		var seen: float = h.position.y
+		_q.from = Vector3(p.x, _feet.y + CATCH + 0.04, p.z)
+		_q.to = Vector3(p.x, seen - 0.02, p.z)
+		var best := {}
+		for layer in 4:                      # the lowest top above the point that is seen
+			var t := cat.space.intersect_ray(_q)
+			if t.is_empty(): break
+			if t.normal.y > 0.82: best = t
+			_q.from.y = t.position.y - 0.03
+			if _q.from.y <= _q.to.y: break
+		if best.is_empty(): return
+		var up: float = best.position.y - _feet.y
+		if up > 0.1: _note(best.collider, best.position, inward, &"land" if up <= CLEAN else &"catch")
+
+
+## Curtains, posts, trees: things in the group "climbable".
+func _climbable() -> void:
+	if cat.mode == Cat.Mode.CLIMB: return
+	var chest := _feet + Vector3.UP * 0.2
+	var ways: Array[Vector3] = [_aim]
+	for n: Node3D in cat.climb.known():
+		var d := n.global_position - chest
+		d.y = 0.0
+		if d.length() > 0.05 and d.length() < CLIMB_REACH + 0.4 and d.normalized().dot(_aim) > 0.86: ways.append(d.normalized())
+	for w in ways:
+		var h: Dictionary = cat.climb.feel(chest, chest + w * CLIMB_REACH)
+		if h.is_empty(): continue
+		var far := Vector2(h.position.x - _feet.x, h.position.z - _feet.z).length()
+		var eye_far := Vector2(h.position.x - _eye.x, h.position.z - _eye.z).length()
+		var want := _eye.y + _look.y / maxf(Vector2(_look.x, _look.z).length(), 0.1) * eye_far        # as high as the eye looks
+		var y := clampf(want, _feet.y + 0.4, _feet.y + 1.1)
+		while y > _feet.y + 0.3:
+			var up := Vector3(chest.x, y, chest.z)
+			var t: Dictionary = cat.climb.feel(up, up + w * (far + 0.4))
+			if not t.is_empty():
+				var s := _note(t.collider, t.position, w, &"cling")
+				if s: s.normal = t.normal
+				break
+			y -= 0.2
+
+
+func _note(b: Object, p: Vector3, dir: Vector3, kind: StringName) -> Spot:
+	var rise := p.y - _feet.y
+	var d := Vector3(p.x - _feet.x, 0.0, p.z - _feet.z)
+	var far := d.length()
+	if far > FAR + 0.02 or rise > CATCH or rise < -DOWN: return null
+	var s := Spot.new()
+	s.kind = kind
+	s.hold(b, p)
+	s.rise = rise
+	s.yaw = atan2(-dir.x, -dir.z)
+	if kind == &"catch": s.normal = -dir
+	var yaw := absf(_aim.signed_angle_to(d, Vector3.UP)) if far > 0.12 else 0.0
+	var e := p - _eye
+	var pitch := absf(asin(clampf(e.y / maxf(e.length(), 0.01), -1.0, 1.0)) - asin(clampf(_look.y, -1.0, 1.0)))
+	if yaw > 0.75 or pitch > 1.1: return null
+	s.score = yaw * 1.5 + pitch + maxf(far - 0.9, 0.0) * 0.12 + maxf(rise, 0.0) * 0.1
+	if rise < -0.1: s.score += 0.14
+	if kind == &"catch": s.score += 0.12
+	if kind == &"cling": s.score += 0.05
+	if spot and spot.body == b and spot.now().distance_to(p) < 0.12: s.score -= 0.07       # stay with the last choice
+	_list.append(s)
+	return s
+
+
+# --- is it good ---
+
+func _best() -> Spot:
+	_list.sort_custom(func(a: Spot, b: Spot) -> bool: return a.score < b.score)
+	var tried := 0
+	for s in _list:
+		if tried >= 5: break
+		tried += 1
+		if _fits(s) and _way(s): return s
+	return null
+
+
+func _solid_under(p: Vector3) -> bool:
+	_q.from = p + Vector3.UP * 0.05
+	_q.to = p - Vector3.UP * 0.045
+	return not cat.space.intersect_ray(_q).is_empty()
+
+
+func _room_at(p: Vector3) -> bool:
+	_ball.transform.origin = p + Vector3.UP * CatArc.BALL_UP
+	return cat.space.intersect_shape(_ball, 1).is_empty()
+
+
+## Is there a floor for the paws and room for the body? Turns the cat sideways on a narrow board.
+func _fits(s: Spot) -> bool:
+	if s.kind == &"cling": return true
+	var dir := Vector3(-sin(s.yaw), 0.0, -cos(s.yaw))
+	if not _solid_under(s.at) or not _room_at(s.at):
+		s.hold(s.body, s.at - dir * 0.05)       # a narrow board: closer to the edge
+		if not _solid_under(s.at) or not _room_at(s.at): return false
+	var across := Vector3(-dir.z, 0.0, dir.x)
+	var along := int(_solid_under(s.at + dir * 0.055)) + int(_solid_under(s.at - dir * 0.055))
+	var beside := int(_solid_under(s.at + across * 0.055)) + int(_solid_under(s.at - across * 0.055))
+	if along + beside < 3 and along < 2 and beside < 2: return false
+	var h := s.at + Vector3.UP * 0.16
+	if cat.ray(h, h + dir * (Cat.NOSE + 0.02)).is_empty(): return true
+	var l := cat.ray(h, h - across * 0.6)
+	var r := cat.ray(h, h + across * 0.6)
+	var left := 0.6 if l.is_empty() else h.distance_to(l.position)
+	var right := 0.6 if r.is_empty() else h.distance_to(r.position)
+	if maxf(left, right) < 0.2: return beside == 2 or along == 2
+	var turn_left := left > right + 0.05 or (absf(left - right) <= 0.05 and across.dot(_look) < 0.0)
+	s.yaw += PI * 0.5 if turn_left else -PI * 0.5
+	return true
+
+
+## Finds a free way through the air. Close to a wall the cat rises first and crosses later.
+func _way(s: Spot, flat := false) -> bool:
+	var end := s.now()
+	if s.kind == &"catch": end = cat.leap.hang_point(s)
+	elif s.kind == &"cling": end += s.normal * 0.01
+	var far := Vector2(end.x - _feet.x, end.z - _feet.z).length()
+	var up := end.y - _feet.y
+	var skip: Array[RID] = []
+	if s.kind == &"cling" and s.body is CollisionObject3D: skip.append((s.body as CollisionObject3D).get_rid())
+	skip.append_array(cat.climb.held())
+	_ball.exclude = skip
+	var clear := 0.07 + 0.05 * far
+	if absf(up) <= 0.1: clear = 0.09 + 0.09 * far
+	elif up < 0.0: clear = 0.04 + 0.04 * far
+	var tries := [[clear, 1.0], [clear, 1.7], [clear, 2.7], [clear + 0.12, 1.6], [clear + 0.05, 4.2]] if up > 0.1 else [[clear, 1.0], [clear + 0.15, 1.0], [clear + 0.35, 1.0]]
+	if s.kind == &"cling": tries = [[0.05, 1.0], [0.05, 1.7]]
+	if flat: tries = [[0.05 + 0.045 * far, 1.0], [0.2, 1.0], [0.35, 1.0]]
+	s.arc = null
+	for t: Array in tries:
+		var a := CatArc.make(_feet, end, t[0], t[1])
+		if a.is_free(cat.space, _ball):
+			s.arc = a
+			break
+	_ball.exclude = []
+	return s.arc != null

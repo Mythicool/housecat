@@ -1,0 +1,323 @@
+class_name CatCamera
+extends Camera3D
+## The eye of the player: low and close behind the cat, so the house looks huge. The key "view" switches to the eyes of the cat.
+##
+## It moves in _process and follows the smooth place of the cat between two physics ticks. So nothing trembles at 60, 120 or 144 pictures per second.
+## A ball is moved from the cat to the eye. Walls and furniture stop the ball, so the eye never ends up inside of them.
+
+const NEAR := 0.03
+const BALL := 0.06               ## free space around the eye. The corners of the near plane are 0.047 away
+const FAR_BACK := 1.1            ## metres behind the cat
+const MOUSE := 0.0024            ## radians per pixel
+const STICK := 2.9               ## radians per second
+const HIGHEST := -0.9            ## looks up at the ceiling
+const LOWEST := 1.15             ## looks down on the back of the cat
+const RESTING := 0.2             ## usual pitch
+const OVER := -0.13              ## the middle of the picture is this much above the cat, so you see where you go
+const PATIENCE := 0.4            ## seconds that a thin thing (a table leg) may stand in front of the cat
+const EYE := Vector3(0.0, 0.245, -0.19)      ## the eyes of the standing cat
+
+var cat: Cat
+var yaw := 0.0
+var pitch := RESTING             ## positive = looks down
+var eyes := false                ## through the eyes of the cat
+var cost_usec := 0
+var _mouse := Vector2.ZERO
+var _quiet := 9.0                ## seconds since the player moved the view
+var _soft := Vector3.ZERO        ## the place of the cat, followed softly
+var _last := Vector3.ZERO
+var _high := 0.21                ## of the pivot above the paws
+var _boom := FAR_BACK
+var _climb := RESTING            ## how steep the line from the cat to the eye is now
+var _other := 0.0                ## a steeper or flatter line that is free, when the wanted one is not
+var _other_time := 0.0
+var _hidden := 0.0
+var _tilt := 0.0
+var _shake := 0.0
+var _wide := 0.0
+var _seen := true
+var _shadow_only := false
+var _grip: MouseGrip
+var _space: PhysicsDirectSpaceState3D
+var _ball := PhysicsShapeQueryParameters3D.new()
+var _line := PhysicsRayQueryParameters3D.new()
+
+
+func _init(of: Cat) -> void:
+	name = "CatCamera"
+	cat = of
+	near = NEAR
+	far = 300.0
+	process_priority = 10        # after the cat and its body
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var s := SphereShape3D.new()
+	s.radius = BALL
+	_ball.shape = s
+	_ball.collision_mask = World.SOLID | World.L_CAMERA
+	_line.collision_mask = World.SOLID | World.L_CAMERA
+
+
+func _ready() -> void:
+	_space = get_world_3d().direct_space_state
+	_grip = MouseGrip.new()
+	add_child(_grip)
+	_grip.moved.connect(func(by: Vector2) -> void: _mouse += by)
+	Bus.state_changed.connect(_on_state)
+	fov = Cfg.v("video/fov")
+	snap()
+
+
+func _on_state(s: StringName) -> void:
+	if s == &"playing" and not World.is_test: _grip.take()
+	else: _grip.let_go()
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e.is_action_pressed(&"view") and cat.listening(): look_through(not eyes)
+
+
+# --- for other modules ---
+
+## A short shake, for example after a hard landing. strength 0..1
+func kick(strength: float) -> void:
+	_shake = minf(_shake + strength, 1.0)
+
+
+## The eye jumps to its place behind the cat, without a swing.
+func snap() -> void:
+	yaw = cat.yaw
+	pitch = RESTING
+	_soft = cat.global_position
+	_last = _soft
+	_climb = RESTING
+	_other = 0.0
+	_boom = FAR_BACK
+	_tilt = 0.0
+
+
+func look_through(on: bool) -> void:
+	eyes = on
+	if on: yaw = cat.yaw
+	near = 0.01 if on else NEAR
+
+
+## Where the player looks: the middle of the picture, without the help that the camera adds by itself.
+func aim_dir() -> Vector3:
+	return _dir(yaw, pitch if eyes else pitch + OVER)
+
+
+func aim_from() -> Vector3:
+	return global_position
+
+
+# --- every picture ---
+
+func _process(dt: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	dt = clampf(dt, 0.0005, 0.1)
+	var x := cat.get_global_transform_interpolated()
+	_turn_view(dt)
+	_follow(x, dt)
+	if eyes: _from_the_eyes(x, dt)
+	else: _from_behind(x, dt)
+	cost_usec = Time.get_ticks_usec() - t0
+
+
+static func _dir(y: float, p: float) -> Vector3:
+	return Vector3(-sin(y) * cos(p), -sin(p), -cos(y) * cos(p))
+
+
+func _turn_view(dt: float) -> void:
+	var by := _mouse * MOUSE * float(Cfg.v("control/mouse"))
+	_mouse = Vector2.ZERO
+	var s := Vector2.ZERO
+	if cat.listening(): s = Input.get_vector(&"look_left", &"look_right", &"look_up", &"look_down")
+	else: by = Vector2.ZERO
+	by += s * s.length() * STICK * float(Cfg.v("control/stick")) * dt
+	if Cfg.v("control/invert_y"): by.y = -by.y
+	yaw = wrapf(yaw - by.x, -PI, PI)
+	pitch = clampf(pitch + by.y, HIGHEST, LOWEST)
+	_quiet = _quiet + dt if by.length() < 0.0004 else 0.0
+	if not eyes: _swing_behind(dt)
+
+
+## Without a hand on the mouse the eye swings gently behind the running cat.
+func _swing_behind(dt: float) -> void:
+	var want := yaw
+	var most := 0.0
+	if cat.mode == Cat.Mode.CLIMB:
+		want = atan2(cat.global_basis.y.x, cat.global_basis.y.z)
+		most = 1.6 * smoothstep(0.4, 1.0, _quiet)
+	elif cat.mode == Cat.Mode.GROUND and not cat.stalking:
+		var v := cat.ground_move.vel
+		var fast := v.length()
+		if fast < 0.6: return
+		want = atan2(-v.x, -v.z)
+		most = 1.5 * smoothstep(0.8, 2.0, _quiet) * smoothstep(0.6, 3.5, fast)
+		if absf(wrapf(want - yaw, -PI, PI)) > 2.3: return          # the cat runs towards the eye, and the player wants to see that
+		pitch = lerpf(pitch, RESTING, (1.0 - exp(-0.5 * dt)) * most)
+	if most <= 0.0: return
+	var off := wrapf(want - yaw, -PI, PI)
+	yaw = wrapf(yaw + clampf(off * 1.6, -1.0, 1.0) * most * dt, -PI, PI)
+
+
+## Follows a moving point with a small delay that does not depend on the length of a picture (the exact solution for even motion).
+static func _ease(now: float, from: float, to: float, k: float, dt: float) -> float:
+	var v := (to - from) / dt
+	return to - v / k + (now - from + v / k) * exp(-k * dt)
+
+
+func _follow(x: Transform3D, dt: float) -> void:
+	var p := x.origin
+	if cat.mode == Cat.Mode.CLIMB or cat.mode == Cat.Mode.GLIDE: p += x.basis.y * 0.12
+	p.y += cat.draw_lift
+	if p.distance_to(_last) > 1.5: _soft += p - _last             # it was put somewhere else
+	_soft.x = _ease(_soft.x, _last.x, p.x, 22.0, dt)
+	_soft.z = _ease(_soft.z, _last.z, p.z, 22.0, dt)
+	var calm := 7.0 if cat.mode == Cat.Mode.GROUND else 9.0
+	_soft.y = _ease(_soft.y, _last.y, p.y, maxf(calm, absf(p.y - _soft.y) * 16.0), dt)
+	_last = p
+
+
+func _reach(from: Vector3, way: Vector3) -> float:
+	_ball.transform.origin = from
+	_ball.motion = way
+	return _space.cast_motion(_ball)[0]
+
+
+func _is_free(p: Vector3) -> bool:
+	_ball.transform.origin = p
+	_ball.motion = Vector3.ZERO
+	return _space.intersect_shape(_ball, 1).is_empty()
+
+
+func _sees(a: Vector3, b: Vector3) -> bool:
+	_line.from = a
+	_line.to = b
+	return _space.intersect_ray(_line).is_empty()
+
+
+func _from_behind(x: Transform3D, dt: float) -> void:
+	var fast := Vector2(cat.speed, cat.side).length()
+	var under := maxf(smoothstep(0.36, 0.2, cat.roof), _roof_over_eye()) if cat.mode == Cat.Mode.GROUND else 0.0
+	_wide = lerpf(_wide, smoothstep(2.8, 6.5, fast), 1.0 - exp(-2.5 * dt))
+	fov = float(Cfg.v("video/fov")) + 8.0 * _wide
+	# the point that the eye turns around
+	var tall := lerpf(0.21, 0.095, under)
+	if cat.mode == Cat.Mode.CLIMB: tall = 0.05
+	_high = lerpf(_high, tall + 0.13 * smoothstep(0.6, 0.25, _boom) * (1.0 - under), 1.0 - exp(-8.0 * dt))
+	var base := x.origin + x.basis.y * 0.08
+	var way := Vector3(_soft.x, _soft.y + _high, _soft.z) - base
+	var pivot := base + way * _reach(base, way)
+	# how far and how steep
+	var want := FAR_BACK + 0.14 * _wide - 0.35 * smoothstep(0.1, -0.7, pitch)
+	if cat.acts.is_still(): want -= 0.16
+	want = lerpf(want, 0.62, under)
+	var steep := pitch if pitch > 0.03 else maxf(0.03 + (pitch - 0.03) * 0.3, -0.12)
+	steep = lerpf(steep, 0.02, under)
+	steep = _other_way(pivot, steep, want, dt)
+	_climb = lerpf(_climb, steep, 1.0 - exp(-7.0 * dt))
+	var back := -_dir(yaw, _climb)
+	var free := _boom_length(pivot, back, want, dt)
+	# in at once, out slowly
+	_boom = minf(free, lerpf(_boom, want, 1.0 - exp(-2.6 * dt)))
+	# the camera helps to see a high place that the cat looks at
+	var help := 0.0
+	var s := cat.finder.spot
+	if s and s.rise > 0.5 and fast < 0.5:
+		var up := s.at - (pivot + back * _boom)
+		help = clampf(asin(clampf(up.normalized().y, -1.0, 1.0)) + pitch + OVER - deg_to_rad(fov) * 0.36, 0.0, 0.26)
+	_tilt = lerpf(_tilt, help, 1.0 - exp(-3.0 * dt))
+	var down := pitch + OVER * smoothstep(0.15, 0.7, _boom) + (_climb - steep_of(pitch)) * 0.8 - _tilt
+	_put(pivot + back * _boom, yaw, down, dt)
+	_show_cat(_boom > 0.24)
+
+
+static func steep_of(p: float) -> float:
+	return p if p > 0.03 else maxf(0.03 + (p - 0.03) * 0.3, -0.12)
+
+
+## The eye stays low until it has come out from under the furniture too.
+func _roof_over_eye() -> float:
+	_line.from = global_position
+	_line.to = global_position + Vector3.UP * 0.4
+	var h := _space.intersect_ray(_line)
+	return 0.0 if h.is_empty() else smoothstep(0.36, 0.16, global_position.distance_to(h.position))
+
+
+## When the wanted line is blocked, a steeper or a flatter one may show the cat from far enough.
+func _other_way(pivot: Vector3, steep: float, want: float, dt: float) -> float:
+	var free := _reach(pivot, -_dir(yaw, steep) * want) * want
+	if free > want * 0.75:
+		_other_time -= dt
+		if _other_time <= 0.0: _other = 0.0
+		return steep + _other
+	if _other != 0.0 and _reach(pivot, -_dir(yaw, steep + _other) * want) * want > free + 0.12:
+		_other_time = 0.35
+		return steep + _other
+	var best := free + 0.2
+	_other = 0.0
+	for a: float in [0.4, 0.8, 0.02 - steep]:
+		if steep + a > 1.35: continue
+		var l := _reach(pivot, -_dir(yaw, steep + a) * want) * want
+		if l < best + 0.05: continue
+		best = l
+		_other = a
+	_other_time = 0.35
+	return steep + _other
+
+
+func _boom_length(pivot: Vector3, back: Vector3, want: float, dt: float) -> float:
+	var free := _reach(pivot, back * want) * want
+	if free > want - 0.01:
+		_hidden = maxf(_hidden - dt * 2.0, 0.0)
+		return want
+	# a thin thing such as a table leg may pass between the eye and the cat, as long as the eye itself is free
+	var long := minf(want, _boom + 0.02)
+	var eye := pivot + back * long
+	if long > free and _hidden < PATIENCE and _is_free(eye):
+		var side := Vector3(back.z, 0.0, -back.x).normalized() * 0.13
+		if _sees(pivot + side, eye + side) or _sees(pivot - side, eye - side):
+			_hidden += dt
+			return long
+	return free
+
+
+func _put(p: Vector3, y: float, down: float, dt: float) -> void:
+	var b := Basis.from_euler(Vector3(-down, y, 0.0))
+	if _shake > 0.001:
+		var t := Time.get_ticks_msec() * 0.001
+		var a := _shake * _shake * 0.035
+		b = b * Basis.from_euler(Vector3(sin(t * 47.0), sin(t * 39.0 + 1.0) * 0.6, sin(t * 53.0 + 2.0)) * a)
+		_shake = maxf(_shake - dt * 2.4, 0.0)
+	global_transform = Transform3D(b, p)
+
+
+# --- through the eyes of the cat ---
+
+func _from_the_eyes(x: Transform3D, dt: float) -> void:
+	_show_cat(true, true)
+	fov = lerpf(fov, 74.0, 1.0 - exp(-10.0 * dt))
+	var low := lerpf(EYE.y, 0.1, cat.draw_crouch)
+	if cat.acts.pose() == &"sleep" or cat.acts.pose() == &"lie": low = 0.09
+	elif cat.acts.pose() == &"loaf": low = 0.17
+	_high = lerpf(_high, low, 1.0 - exp(-12.0 * dt))
+	var base := x.origin + x.basis.y * 0.08
+	var head := x.origin + x.basis.y * (_high + cat.draw_lift) - x.basis.z * -EYE.z
+	var f := _reach(base, head - base)
+	_put(base + (head - base) * f, yaw, pitch, dt)
+
+
+## Hides the cat when the eye is almost inside of it. In the view through its eyes the shadow stays.
+func _show_cat(on: bool, only_shadow := false) -> void:
+	if on == _seen and only_shadow == _shadow_only: return
+	_seen = on
+	_shadow_only = only_shadow
+	var body: Node3D = cat.get_meta("body") if cat.has_meta("body") else null
+	if body == null: return
+	body.visible = on
+	for g: GeometryInstance3D in body.find_children("*", "GeometryInstance3D", true, false):
+		if only_shadow:
+			if not g.has_meta("cast"): g.set_meta("cast", g.cast_shadow)
+			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		elif g.has_meta("cast"): g.cast_shadow = g.get_meta("cast")

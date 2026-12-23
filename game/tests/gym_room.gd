@@ -1,0 +1,245 @@
+class_name GymRoom
+extends Node3D
+## A room with simple boxes in the true sizes of furniture, to test how the cat moves. Floor lines every 10 cm (thin) and 50 cm (strong).
+## The strip around z = 0 is free, so a cat can always walk along it and turn into each station.
+
+const GRID := "shader_type spatial;
+uniform vec3 tint : source_color = vec3(0.6);
+uniform float rough = 0.7;
+varying vec3 w;
+varying vec3 n;
+void vertex() { w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; n = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz); }
+float line(vec2 p, float every, float wide) {
+	vec2 g = abs(fract(p / every - 0.5) - 0.5) * every;
+	vec2 f = fwidth(p);
+	vec2 l = smoothstep(vec2(wide) + f, vec2(wide), g);
+	return max(l.x, l.y) * clamp(1.0 - max(f.x, f.y) * 6.0 / every, 0.0, 1.0);
+}
+void fragment() {
+	vec3 a = abs(n);
+	vec2 p = a.y > 0.6 ? w.xz : (a.x > 0.6 ? w.zy : w.xy);
+	float l = max(line(p, 0.1, 0.0006) * 0.16, line(p, 0.5, 0.0016) * 0.4);
+	ALBEDO = tint * (1.0 - l);
+	ROUGHNESS = rough;
+}"
+
+## name -> {stand: where the cat stands before the jump, top: height, at: the middle of the top}
+var stations := {}
+var door: RigidBody3D
+var toys: Array[RigidBody3D] = []
+var _shader := Shader.new()
+
+
+func _ready() -> void:
+	name = "Gym"
+	_shader.code = GRID
+	_light()
+	var oak := Color(0.62, 0.45, 0.28)
+	var wall := Color(0.80, 0.78, 0.74)
+	box(Vector3(20, 0.2, 13), Vector3(0, -0.1, 0), oak, &"wood", World.L_WORLD)
+	box(Vector3(20, 0.2, 13), Vector3(0, 2.7, 0), wall, &"stone", World.L_WORLD).visible = false
+	box(Vector3(20, 2.6, 0.3), Vector3(0, 1.3, -6.15), wall, &"stone", World.L_WORLD)
+	box(Vector3(20, 2.6, 0.3), Vector3(0, 1.3, 6.15), wall, &"stone", World.L_WORLD)
+	box(Vector3(0.3, 2.6, 13), Vector3(-10.15, 1.3, 0), wall, &"stone", World.L_WORLD)
+	box(Vector3(0.3, 2.6, 13), Vector3(8.15, 1.3, 0), wall, &"stone", World.L_WORLD)
+	# a wall with an open doorway and a door that stands ajar
+	box(Vector3(0.12, 2.6, 5.55), Vector3(-7.5, 1.3, -3.2), wall, &"stone", World.L_WORLD)
+	box(Vector3(0.12, 2.6, 2.55), Vector3(-7.5, 1.3, 1.7), wall, &"stone", World.L_WORLD)
+	box(Vector3(0.12, 2.6, 2.2), Vector3(-7.5, 1.3, 4.9), wall, &"stone", World.L_WORLD)
+	box(Vector3(0.12, 0.55, 0.83), Vector3(-7.5, 2.325, 3.39), wall, &"stone", World.L_WORLD)
+	_door(Vector3(-7.5, 0.0, 2.99))
+	_furniture(oak)
+	_soft_things()
+
+
+func box(size: Vector3, at: Vector3, color: Color, surf := &"wood", layer := World.L_FURNITURE, rough := 0.7) -> StaticBody3D:
+	var b := StaticBody3D.new()
+	b.collision_layer = layer
+	b.collision_mask = 0
+	b.set_meta("surf", surf)
+	b.set_meta("gi", color)
+	_fill(b, size, color, rough)
+	b.position = at
+	add_child(b)
+	return b
+
+
+func _fill(b: Node3D, size: Vector3, color: Color, rough: float, at := Vector3.ZERO) -> void:
+	var c := CollisionShape3D.new()
+	var s := BoxShape3D.new()
+	s.size = size
+	c.shape = s
+	c.position = at
+	b.add_child(c)
+	var m := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	m.mesh = mesh
+	m.material_override = _paint(color, rough)
+	m.position = at
+	b.add_child(m)
+
+
+func _paint(color: Color, rough := 0.7) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = _shader
+	mat.set_shader_parameter(&"tint", color)
+	mat.set_shader_parameter(&"rough", rough)
+	return mat
+
+
+func station(key: StringName, stand: Vector3, at: Vector3) -> void:
+	stations[key] = {"stand": stand, "at": at, "top": at.y}
+
+
+func _furniture(oak: Color) -> void:
+	var white := Color(0.86, 0.85, 0.82)
+	var dark := Color(0.32, 0.30, 0.30)
+	# chair, back to the north
+	box(Vector3(0.42, 0.04, 0.42), Vector3(-6.4, 0.43, -3.4), oak * 1.15)
+	for x: float in [-6.58, -6.22]:
+		for z: float in [-3.58, -3.22]: box(Vector3(0.04, 0.41, 0.04), Vector3(x, 0.205, z), oak)
+	box(Vector3(0.42, 0.45, 0.03), Vector3(-6.4, 0.675, -3.6), oak)
+	station(&"chair", Vector3(-6.4, 0, -2.55), Vector3(-6.4, 0.45, -3.4))
+	# table
+	box(Vector3(1.4, 0.04, 0.8), Vector3(-4.2, 0.73, -3.6), oak * 1.1)
+	for x: float in [-4.84, -3.56]:
+		for z: float in [-3.94, -3.26]: box(Vector3(0.06, 0.71, 0.06), Vector3(x, 0.355, z), oak)
+	station(&"table", Vector3(-4.2, 0, -2.6), Vector3(-4.2, 0.75, -3.6))
+	# counter, wall cupboard and refrigerator
+	box(Vector3(2.5, 0.88, 0.6), Vector3(-0.25, 0.44, -5.7), white)
+	box(Vector3(2.5, 0.04, 0.63), Vector3(-0.25, 0.90, -5.685), dark, &"stone", World.L_FURNITURE, 0.25)
+	box(Vector3(1.2, 0.7, 0.35), Vector3(-0.9, 1.80, -5.825), white)
+	box(Vector3(0.7, 1.8, 0.68), Vector3(1.36, 0.9, -5.66), white * 0.95, &"metal", World.L_FURNITURE, 0.35)
+	station(&"counter", Vector3(0.45, 0, -4.7), Vector3(0.45, 0.92, -5.65))
+	station(&"fridge", Vector3(0.45, 0.92, -5.62), Vector3(1.36, 1.8, -5.66))
+	# a shelf on the wall, a window sill, and a block that is too high
+	box(Vector3(0.9, 0.03, 0.26), Vector3(3.2, 1.385, -5.87), oak * 1.1)
+	station(&"shelf", Vector3(3.2, 0, -5.1), Vector3(3.2, 1.4, -5.86))
+	box(Vector3(1.3, 0.45, 0.26), Vector3(5.3, 0.225, -5.87), white)
+	station(&"sill", Vector3(5.3, 0, -5.1), Vector3(5.3, 0.45, -5.86))
+	box(Vector3(0.9, 1.9, 0.9), Vector3(7.5, 0.95, -5.5), Color(0.55, 0.42, 0.42))
+	station(&"too_high", Vector3(7.4, 0, -4.4), Vector3(7.4, 1.9, -5.4))
+	# stairs of boxes and a landing
+	for i in 8: box(Vector3(0.8, 0.065 * (i + 1), 0.24), Vector3(-2.6, 0.0325 * (i + 1), 2.1 + 0.24 * i), white * (0.80 + 0.03 * (i % 2)))
+	box(Vector3(0.8, 0.52, 0.8), Vector3(-2.6, 0.26, 4.42), white * 0.8)
+	station(&"stairs", Vector3(-2.6, 0, 1.5), Vector3(-2.6, 0.52, 4.42))
+	# a narrow gap between two cupboards, and a bench to duck under
+	box(Vector3(0.6, 1.1, 1.4), Vector3(1.9, 0.55, 4.6), white * 0.9)
+	box(Vector3(0.6, 1.1, 1.4), Vector3(2.8, 0.55, 4.6), white * 0.9)
+	box(Vector3(1.2, 0.06, 0.4), Vector3(6.6, 0.27, 2.0), oak)
+	for x: float in [6.05, 7.15]: box(Vector3(0.06, 0.24, 0.4), Vector3(x, 0.12, 2.0), oak)
+	# low boxes to step and hop onto
+	box(Vector3(0.5, 0.06, 0.5), Vector3(4.6, 0.03, -2.2), Color(0.5, 0.55, 0.6))
+	box(Vector3(0.36, 0.095, 0.36), Vector3(5.8, 0.0475, -2.2), Color(0.35, 0.36, 0.38), &"plastic")
+	box(Vector3(0.5, 0.18, 0.5), Vector3(7.0, 0.09, -2.2), Color(0.6, 0.5, 0.35), &"paper")
+
+
+func _soft_things() -> void:
+	var moss := Color(0.30, 0.36, 0.20)
+	# sofa with a gap of 17 cm
+	box(Vector3(2.0, 0.26, 0.92), Vector3(-5.4, 0.30, 5.4), moss, &"fabric")
+	box(Vector3(2.0, 0.42, 0.24), Vector3(-5.4, 0.64, 5.74), moss * 0.9, &"fabric")
+	for s: float in [-1.0, 1.0]:
+		box(Vector3(0.22, 0.45, 0.92), Vector3(-5.4 + 1.11 * s, 0.395, 5.4), moss * 0.95, &"fabric")
+		for z: float in [5.0, 5.8]: box(Vector3(0.05, 0.17, 0.05), Vector3(-5.4 + 1.15 * s, 0.085, z), Color(0.2, 0.13, 0.08))
+	station(&"sofa", Vector3(-5.4, 0, 4.0), Vector3(-5.4, 0.43, 5.25))
+	# rug
+	box(Vector3(3.4, 0.012, 2.0), Vector3(3.0, 0.006, 2.4), Color(0.86, 0.80, 0.70), &"carpet")
+	# cat tree: a post with a platform that sticks out, and a curtain
+	var post := StaticBody3D.new()
+	post.collision_layer = World.L_FURNITURE
+	post.collision_mask = 0
+	post.set_meta("surf", &"fabric")
+	var c := CollisionShape3D.new()
+	var s := CylinderShape3D.new()
+	s.radius = 0.055
+	s.height = 1.5
+	c.shape = s
+	post.add_child(c)
+	var m := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.055
+	mesh.bottom_radius = 0.055
+	mesh.height = 1.5
+	m.mesh = mesh
+	m.material_override = _paint(Color(0.72, 0.62, 0.45))
+	post.add_child(m)
+	post.position = Vector3(4.9, 0.75, 4.6)
+	post.add_to_group(&"climbable")
+	add_child(post)
+	box(Vector3(0.42, 0.04, 0.42), Vector3(4.9, 1.52, 4.6), Color(0.72, 0.68, 0.62), &"carpet")
+	station(&"post", Vector3(4.9, 0, 3.75), Vector3(4.9, 1.54, 4.6))
+	var curtain := box(Vector3(1.2, 2.2, 0.04), Vector3(7.2, 1.15, 5.9), Color(0.75, 0.72, 0.66), &"fabric")
+	curtain.add_to_group(&"climbable")
+	station(&"curtain", Vector3(7.2, 0, 5.0), Vector3(7.2, 1.0, 5.88))
+	for i in 5: _toy(Vector3(-0.6 + 0.35 * i, 0.05, 0.9), [0.03, 0.045][i % 2], [0.03, 0.35][i % 2])
+
+
+func _toy(at: Vector3, r: float, mass: float) -> void:
+	var b := RigidBody3D.new()
+	b.mass = mass
+	b.collision_layer = World.L_PROPS
+	b.collision_mask = World.SOLID | World.L_PROPS | World.L_CAT
+	b.set_meta("surf", &"plastic")
+	var c := CollisionShape3D.new()
+	var s := SphereShape3D.new()
+	s.radius = r
+	c.shape = s
+	b.add_child(c)
+	var m := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = r
+	mesh.height = r * 2.0
+	m.mesh = mesh
+	m.material_override = _paint(Color(0.75, 0.25, 0.2))
+	b.add_child(m)
+	b.position = at
+	add_child(b)
+	toys.append(b)
+
+
+## A door leaf of 14 kg on a hinge, a little open.
+func _door(hinge: Vector3) -> void:
+	door = RigidBody3D.new()
+	door.mass = 14.0
+	door.collision_layer = World.L_WORLD
+	door.collision_mask = World.L_CAT
+	door.angular_damp = 1.6
+	door.gravity_scale = 0.0
+	door.set_meta("surf", &"wood")
+	_fill(door, Vector3(0.04, 2.0, 0.79), Color(0.9, 0.9, 0.88), 0.6, Vector3(0.0, 1.01, 0.4))
+	door.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+	door.center_of_mass = Vector3(0.0, 1.0, 0.4)
+	door.position = hinge
+	door.rotation.y = -0.35
+	add_child(door)
+	var j := HingeJoint3D.new()
+	j.position = hinge
+	j.rotation.x = PI * 0.5
+	add_child(j)
+	j.node_a = j.get_path_to(door)
+
+
+func _light() -> void:
+	if World.light: return
+	var e := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.62, 0.70, 0.80)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.80, 0.84, 0.92)
+	env.ambient_light_energy = 0.55
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.ssao_enabled = true
+	env.ssao_radius = 0.25
+	e.environment = env
+	add_child(e)
+	var sun := DirectionalLight3D.new()
+	sun.rotation = Vector3(-0.95, 0.55, 0.0)
+	sun.light_energy = 1.5
+	sun.light_color = Color(1.0, 0.94, 0.85)
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 14.0
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	add_child(sun)
