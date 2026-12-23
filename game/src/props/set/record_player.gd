@@ -55,6 +55,8 @@ func _ready() -> void:
 	c.position.y = 0.12
 	d.add_child(c)
 	add_child(d)
+	PawUse.add(self, Vector3(0, 0.02, 0), 0.16, func() -> String: return "Play the record" if not is_on else "Scratch the record", paw).far = 0.55
+	PawPlaces.add(self, AABB(Vector3(-0.14, 0.0, -0.14), Vector3(0.28, 0.05, 0.28)), func(_i: int, at: Vector3) -> void: paw(at))
 	set_physics_process(false)
 
 

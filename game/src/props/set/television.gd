@@ -34,6 +34,8 @@ func _ready() -> void:
 		if p.kind != &"remote": continue
 		_remotes.append(p)
 		PawPlaces.add(p, p.look.box.grow(0.022), func(_i: int, _at: Vector3) -> void: _button(p))
+	for x: float in [-0.42, 0.0, 0.42]:
+		PawUse.add(_screen, Vector3(x, -0.20, 0.0), 0.14, func() -> String: return "Catch the birds" if is_on else "", scare)
 	set_physics_process(false)
 
 

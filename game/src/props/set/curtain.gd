@@ -187,6 +187,7 @@ func _physics_process(dt: float) -> void:
 			cat.clawed.connect(_on_clawed)
 	var inv := global_transform.affine_inverse()
 	var hangs := climber()
+	if hangs: _wake()
 	_feel(cat, inv, dt, hangs != null)
 	if not _awake: return
 	if hangs: _carry(hangs, inv, dt)
@@ -201,7 +202,7 @@ func _physics_process(dt: float) -> void:
 ## Bodies that press against the cloth, and the wind of a cat that runs past.
 func _feel(cat: Cat, inv: Transform3D, dt: float, hangs: bool) -> void:
 	var here := cat.global_transform
-	var v := (here.origin - _was) / dt if _was != Vector3.INF and _awake else Vector3.ZERO
+	var v := (here.origin - _was) / (dt if _awake else dt * 8.0) if _was != Vector3.INF else Vector3.ZERO
 	_was = here.origin
 	if v.length() > 9.0: v = Vector3.ZERO
 	var touches := false

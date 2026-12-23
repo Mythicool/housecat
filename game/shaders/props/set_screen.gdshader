@@ -50,7 +50,7 @@ void fragment() {
 		}
 	}
 	ALBEDO = vec3(0.02);
-	EMISSION = pow(c, vec3(2.2)) * 0.75 * on;
+	EMISSION = pow(c, vec3(2.2)) * 0.40 * on;
 	ROUGHNESS = 0.35;
 	SPECULAR = 0.3;
 	if (gi_on > 0.5) {

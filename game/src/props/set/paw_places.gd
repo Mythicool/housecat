@@ -8,6 +8,7 @@ static var _list: Array[Dictionary] = []
 var cat: Cat
 var _motion: CatMotion
 var _on: Array = [null, null, null, null]
+var _at: Array[Vector3] = [Vector3.INF, Vector3.INF, Vector3.INF, Vector3.INF]
 
 
 static func add(node: Node3D, box: AABB, down: Callable, up := Callable()) -> void:
@@ -31,7 +32,10 @@ func _physics_process(_dt: float) -> void:
 	if _motion == null or _motion.paws == null: return
 	for i in 4:
 		var down: bool = _motion.paws.state[i] == CatMotionPaws.DOWN and cat.is_on_floor()
-		if down and _on[i] == null: _on[i] = _find(i, _motion.paws.at[i])
+		if down and _on[i] != null and _at[i].distance_squared_to(_motion.paws.at[i]) > 0.0009: down = false      # it slid or was carried off: that is a new step
+		if down and _on[i] == null:
+			_at[i] = _motion.paws.at[i]
+			_on[i] = _find(i, _at[i])
 		elif not down and _on[i] != null:
 			if _on[i] is Dictionary and (_on[i].up as Callable).is_valid(): (_on[i].up as Callable).call(i)
 			_on[i] = null

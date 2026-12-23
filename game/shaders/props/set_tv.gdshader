@@ -5,7 +5,7 @@ render_mode specular_schlick_ggx;
 global uniform float game_time;
 uniform float on = 0.0;
 uniform float scared = -100.0;      // game_time of the last paw
-uniform float bright = 1.6;
+uniform float bright = 0.42;
 
 float hash(float p) { return fract(sin(p * 127.1 + 0.7) * 43758.5453); }
 float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
