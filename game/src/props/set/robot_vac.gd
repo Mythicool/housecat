@@ -17,10 +17,10 @@ const SEE := 1 << 12             ## a picture layer of its own, see MoverLamps
 const STAY := 24.0               ## seconds of cleaning in one room
 const JAMS: Array[StringName] = [&"sock", &"glove", &"feather", &"hair_tie", &"toy_mouse", &"scarf", &"hand_towel", &"hat"]
 const SNACKS: Array[StringName] = [&"button", &"coin", &"dice", &"lip_balm", &"twig"]
-## Its round: rooms, and the openings between them.
-const ROUND: Array[Dictionary] = [
-	{"room": &"hall", "by": [&"utility_hall"]}, {"room": &"living", "by": [&"living_entry"]}, {"room": &"kitchen", "by": [&"kitchen_living"]}, {"room": &"utility", "by": [&"kitchen_utility"]},
-]
+## Its round. The door from the utility room to the hall opens towards the robot, so it can only be pushed open on the way back.
+const ROUND: Array[Dictionary] = [{"room": &"kitchen", "to": Vector3(-3.9, 0, -2.6)}, {"room": &"living", "to": Vector3(-3.3, 0, 1.6)}, {"room": &"hall", "to": Vector3(0.7, 0, -1.7)}]
+
+static var _own_map: HumanMap    ## only when there is no Robin
 
 static var now: RobotVac
 
@@ -39,6 +39,7 @@ var _back := 0.0
 var _turn := 0.0
 var _free_way := 0.0             ## seconds that it drives straight on before it steers again
 var _tries := 0
+var _lost := 0                   ## times that it looked for a new way
 var _since := 0.0                ## seconds without coming nearer to the goal
 var _best := INF
 var _hum := -1
@@ -188,8 +189,7 @@ func start(by: StringName = &"cat") -> void:
 func go_home() -> void:
 	if state == DOCK: return
 	_going_home = true
-	_goals = [_through(&"utility_hall", Vector3(0, 0, 1)), _through(&"utility_hall", Vector3(0, 0, -1)), _home.origin + Vector3(-0.42, 0, 0)]
-	if Plan.room_at(global_position) == &"utility": _goals = [_goals[2]]
+	_goals = _way_to(_home.origin + Vector3(-0.42, 0, 0))
 	_clean = 0.0
 	_fresh_goal()
 
@@ -293,28 +293,28 @@ func _fresh_goal() -> void:
 	_tries = 0
 
 
-## The middle of an opening, or a step to one side of it.
-func _through(opening: StringName, side := Vector3.ZERO) -> Vector3:
-	var o: Dictionary = Plan.OPENINGS[opening]
-	var mid: float = (o.from + o.to) * 0.5
-	return (Vector3(mid, 0, o.at) if o.run == "x" else Vector3(o.at, 0, mid)) + side * 0.55
+## The corners of a way over the free floor. Robin's map knows it.
+func _way_to(to: Vector3) -> Array[Vector3]:
+	var list: Array[Vector3] = []
+	var map: HumanMap = World.human.get("map") if World.human else null
+	if map == null:
+		if _own_map == null: _own_map = HumanMap.new(World.stage, Vector3(0.6, 0, -1.7))
+		map = _own_map
+	var goal := map.near(to)
+	if goal == Vector3.INF: goal = to
+	var from := map.near(global_position)
+	var route := map.way(from if from != Vector3.INF else global_position, goal)
+	if route: list.assign(route.points)
+	if list.is_empty(): list.append(goal)
+	return list
 
 
 func _next_room() -> void:
 	if _leg >= ROUND.size():
 		go_home()
 		return
-	var way: Dictionary = ROUND[_leg]
+	_goals = _way_to(ROUND[_leg].to)
 	_leg += 1
-	_goals.clear()
-	for o: StringName in way.by:
-		var row: Dictionary = Plan.OPENINGS[o]
-		var across := Vector3(0, 0, 1) if row.run == "x" else Vector3(1, 0, 0)
-		var r: Rect2 = Plan.ROOMS[way.room]
-		var there := Vector3(r.get_center().x, 0, r.get_center().y)
-		var s := signf((there - _through(o)).dot(across))
-		_goals.append(_through(o, across * -s))
-		_goals.append(_through(o, across * s))
 	_clean = stay
 	_fresh_goal()
 
@@ -341,6 +341,7 @@ func _drive(dt: float, ridden_now: bool) -> void:
 		var far := to.length()
 		if far < 0.16 and not _goals.is_empty():
 			_goals.pop_front()
+			_lost = 0
 			_fresh_goal()
 			return
 		var off := wrapf(atan2(-to.x, -to.z) - _yaw, -PI, PI)
@@ -353,10 +354,15 @@ func _drive(dt: float, ridden_now: bool) -> void:
 				_best = far
 				_since = 0.0
 			_since += dt
-			if _since > 22.0:                      # it does not find the way: then it cleans here, or it is put back by hand
-				_goals.clear()
-				_since = 0.0
-				if _going_home: _give_up()
+			if _since > 14.0:                      # it does not get past: it looks for a way from here, and after some time it cleans where it is
+				var last: Vector3 = _goals[-1]
+				_lost += 1
+				_fresh_goal()
+				if _lost < 5: _goals = _way_to(last)
+				elif _going_home: _give_up()
+				else:
+					_goals.clear()
+					_lost = 0
 				return
 	var hit := _hits(1.0, SPEED * dt + 0.006, ridden_now)
 	if hit.is_empty(): _roll(SPEED * dt, dt)
