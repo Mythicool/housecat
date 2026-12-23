@@ -3,6 +3,7 @@ extends CatBench
 ## The time runs in fixed steps of 1/60 s, so a slow computer changes nothing. Pictures land in shots/motion.
 ##   all sheets and all measures:  TAG=motion bash tools/gd.sh 400 --fixed-fps 60 --resolution 960x540 -- --mods=core,cat --auto=t_motion
 ##   some sheets only:             ... --film=walk,run      only the measures:  --film=none      no measures: --quick
+## Measure with --fixed-fps 240: a real jump of a joint stays a jump at any picture rate, while a fast but smooth motion gets small.
 
 const LOW_AT := Vector3(0.0, 0.09, 0.0)
 const OFF_FLOOR := 0.005         ## a paw that stands may move this much, and go into the floor this much, metres
@@ -12,6 +13,7 @@ var body: CatBody
 var m: CatMotion
 const SIDE := [Vector3(-2.6, 0.30, -0.25), 12.5]
 var side_view := SIDE      ## place of the eye beside the cat, and its angle
+var per := 1               ## pictures in 1/60 s
 var _follow := true
 
 
@@ -24,6 +26,7 @@ func go() -> void:
 	_stage()
 	World.cam.set_process(false)
 	await ticks(5)
+	per = clampi(roundi(1.0 / 60.0 / get_process_delta_time()), 1, 8)
 	var only := World.arg("film").split(",", false)
 	for name_of: String in ["stand", "walk", "trot", "run", "sneak", "stop", "turn", "sit", "loaf", "lie", "curl", "jump", "leap", "down", "fall", "land",
 			"swat", "push", "groom", "eat", "drink", "scratch", "stalk", "stretch", "dig", "climb", "edge", "face", "close"]:
@@ -37,7 +40,7 @@ func go() -> void:
 
 
 func ticks(n := 1) -> void:
-	for i in n:
+	for i in n * per:
 		await get_tree().process_frame
 		if _follow: _eye()
 
@@ -241,7 +244,7 @@ func _film_close() -> void:
 		m.paws.foot[i] = Quaternion(Vector3.UP, goal[CatMotionPoses.LAY + i].y)
 		m.paws.place[i] = goal[CatMotionPoses.PAW + i] + Vector3(0.0, CatMotionRig.SOLE, 0.0)
 	m.shape = goal.duplicate()
-	m.rig.trunk(m.shape, m.paws.place, PackedFloat32Array([0, 0, 0, 0]))
+	m.rig.trunk(m.shape, m.paws.place, PackedFloat32Array([0, 0, 0, 0]), 1.0)
 	m._legs()
 	m.rig.write(m.tail.ids)
 	for v: Array in [[Vector3(-1.6, 0.25, -0.5), 14.0], [Vector3(-1.2, 0.35, -1.4), 14.0], [Vector3(1.3, 0.3, -1.2), 14.0], [Vector3(-1.2, 0.5, 1.3), 14.0]]:
@@ -517,7 +520,7 @@ func _floors() -> void:
 
 ## Looks at the paws and the joints in every picture.
 class Judge extends RefCounted:
-	var t: Bench
+	var t: Variant                                          # the test
 	var cat: Cat
 	var m: CatMotion
 	var part := ""
@@ -535,10 +538,10 @@ class Judge extends RefCounted:
 	var wrong := 0
 	var cost := PackedFloat32Array()
 	var all := PackedFloat32Array()
-	var air := 0
+	var past: Array[PackedStringArray] = [[], [], [], []]
 	var n := 0
 
-	func _init(bench: Bench) -> void:
+	func _init(bench: CatBench) -> void:
 		t = bench
 		cat = World.cat
 		m = cat.get_node("Motion")
@@ -559,10 +562,14 @@ class Judge extends RefCounted:
 		for i in 4: first[i] = Vector3.INF
 
 	func look() -> void:
-		await t.get_tree().process_frame
-		await RenderingServer.frame_post_draw
+		for i in t.per:
+			await t.get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			_picture()
+
+	func _picture() -> void:
 		n += 1
-		if World.arg("trace") == part: _trace()
+		if World.arg("trace") == part and n % t.per == 0: _trace()
 		cost.append(m.cost_usec / 1000.0)
 		all.append(m.cost_usec / 1000.0)
 		for i in 4:
@@ -582,12 +589,15 @@ class Judge extends RefCounted:
 
 	## One line for each picture: --trace=walk
 	func _trace() -> void:
-		var line := "%3d %s v%.2f ph%.2f hips%.3f " % [n, m.title, cat.speed, m.gait.phase, m.rig.hips_at.y]
+		var line := "%3d %s v%.2f turn%+.1f ph%.2f at %s " % [n, m.title, cat.speed, cat.turn, m.gait.phase, str((m._x.origin * 1000.0).round())]
 		for i in 4: line += "| %s u%.2f z%+.3f y%.3f miss%.0f k%.0f " % ["DSH"[m.paws.state[i]], m.paws.u[i], m.paws.place[i].z, m.paws.place[i].y, m.rig.miss[i] * 1000.0, rad_to_deg(m.rig.joint_angle(i, 0))]
 		print(line)
 
 	func _joints(i: int) -> void:
 		var ids: PackedInt32Array = m.rig._leg[i]
+		if World.args.has("pops"):
+			past[i].append("            %d %s %s u%.2f place %s root %s by %.0f grip %.1f toe %.2f flex %.2f" % [n, m.title, "DSH"[m.paws.state[i]], m.paws.u[i], str((m.paws.place[i] * 1000.0).round()), str((m.rig.root[i] * 1000.0).round()), m.rig.miss_by[i] * 1000.0, m.paws.grip[i], m.paws.toe[i], m.paws.flex[i]])
+			if past[i].size() > 4: past[i].remove_at(0)
 		var skel := m.body.skel
 		var a := skel.get_bone_global_pose(ids[0]).origin
 		var b := skel.get_bone_global_pose(ids[1]).origin
@@ -598,24 +608,27 @@ class Judge extends RefCounted:
 		for k in [1, 2]:
 			var key := i * 10 + int(k)
 			var q := m.rig.turns[ids[k]]
-			if was.has(key):
-				var d := rad_to_deg((was[key] as Quaternion).angle_to(q))
-				if k == 1 and d > worst:
-					worst = d
+			var old: Array = was.get_or_add(key, [])
+			if not old.is_empty():
+				var d := rad_to_deg((old[-1] as Quaternion).angle_to(q))
+				var fast := rad_to_deg((old[0] as Quaternion).angle_to(q)) if old.size() == t.per else 0.0
+				if k == 1 and fast > worst:
+					worst = fast
 					worst_name = ["hind left", "front left", "hind right", "front right"][i]
 					worst_at = "%s picture %d" % [m.title, n]
 				var l: Array = change.get_or_add(key, [0.0, 0.0])
-				if l[1] > 14.0 and l[1] > 3.0 * maxf(l[0], d) + 4.0:
+				if l[1] > (14.0 if t.per == 1 else 7.0) and l[1] > 3.0 * maxf(l[0], d) + 4.0:
 					pops += 1
-					if World.args.has("pops"): print("        pop %.0f degrees after %.0f before %.0f, leg %d joint %d, %s picture %d" % [l[1], l[0], d, i, k, m.title, n])
+					if World.args.has("pops"): print("        pop %.0f degrees after %.0f before %.0f, leg %d joint %d, %s picture %d\n%s" % [l[1], l[0], d, i, k, m.title, n, "\n".join(past[i])])
 				l[0] = l[1]
 				l[1] = d
-			was[key] = q
+			old.append(q)
+			if old.size() > t.per: old.pop_front()
 
 	func tell(limit: float) -> void:
 		var mm := 1000.0
 		t.expect(slide < OFF_FLOOR and deep < OFF_FLOOR and high < 0.006, "%s: standing paws move %.1f mm at most, %.1f mm into the floor, %.1f mm above it (%d steps)" % [part, slide * mm, deep * mm, high * mm, steps])
-		t.expect(worst < limit and pops == 0 and wrong == 0, "%s: a knee turns %.0f degrees in one picture at most (%s, %s, limit %.0f), %d pops, %d wrong bends" % [part, worst, worst_name, worst_at, limit, pops, wrong])
+		t.expect(worst < limit and pops == 0 and wrong == 0, "%s: a knee turns %.0f degrees in 1/60 s at most (%s, %s, limit %.0f), %d jumps, %d wrong bends" % [part, worst, worst_name, worst_at, limit, pops, wrong])
 
 	func finish() -> void:
 		all.sort()

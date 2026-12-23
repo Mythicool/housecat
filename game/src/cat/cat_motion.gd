@@ -9,6 +9,8 @@ extends Node
 ## A paw at work: set cat.gesture to "push" (the paw follows paw_target) or "swat" (it strikes through paw_target 0.17 s after the start, then "struck" is sent).
 ## Extra poses for things to do (what.pose): rub, knead, stretch, besides the poses of the contract.
 
+enum { SPEED, SIDE, TURN, SKID, READY, LEFT, VX, VY, VZ, REACH, NUMBERS }
+
 signal struck(side: int, at: Vector3)            ## the paw of a swat is at its target. side: 1 right, -1 left
 
 const P := preload("res://src/cat/cat_motion_poses.gd")
@@ -45,6 +47,13 @@ var face: CatMotionFace
 var claws_out := 0.0
 var shape := PackedVector3Array()                ## the pose of this picture with everything on it
 
+## The numbers of the controller, by the names above. It works 60 times a second, but pictures may come faster. These are smooth in between, like the place of the cat.
+var num := PackedFloat32Array()
+
+var _num_old := PackedFloat32Array()
+var _num_new := PackedFloat32Array()
+var _num_tick := -1
+var _num_mode := -1
 var _x := Transform3D.IDENTITY
 var _t := 0.0
 var _free := PackedByteArray([0, 0, 0, 0])
@@ -63,6 +72,7 @@ var _fresh := true
 
 func _ready() -> void:
 	process_priority = -5                        # after the cat (-10), before its body (0) and the camera
+	for l: PackedFloat32Array in [num, _num_old, _num_new]: l.resize(NUMBERS)
 	rig = CatMotionRig.new(body.skel)
 	gait = CatMotionGait.new()
 	paws = CatMotionPaws.new(cat, rig, gait)
@@ -105,7 +115,8 @@ func _process(delta: float) -> void:
 	var inv := x.affine_inverse()
 	if _fresh or x.origin.distance_to(_x.origin) > 0.35 + 16.0 * dt: _start_again(x)
 	_x = x
-	gait.tick(cat, dt)
+	_read_numbers()
+	gait.tick(cat, num, dt)
 	_watch(dt)
 
 	var next := _choose(dt)
@@ -121,34 +132,60 @@ func _process(delta: float) -> void:
 	paws.calm = 0.0
 	paws.slant.fill(0.0)
 	match title:
-		&"gather": air.gather(goal, _free)
-		&"air": air.fly(goal, _free, dt, inv)
+		&"gather": air.gather(goal, _free, num)
+		&"air": air.fly(goal, _free, num, dt, inv)
 		&"climb":
 			if cat.mode == Cat.Mode.CLIMB: air.climb(goal, gait)
-			else: air.pull_up(goal, _free, inv)
+			else: air.pull_up(goal, _free, num[REACH])
 		&"land": paws.hurry = 0.085
 		&"skid": _free.fill(1)                   # braced legs that slide with the body
 		_: acts.shape(title, goal, _free, dt, inv)
 	_upright(goal)
 	if changed: poses.change(goal, _time(title, old))
 	for i in 4:
-		if _free[i] != _was_free[i] and not changed: poses.change_one(P.PAW + i, goal[P.PAW + i])
+		if _free[i] != _was_free[i] and not changed:
+			poses.change_one(P.PAW + i, goal[P.PAW + i])
+			poses.change_one(P.LAY + i, goal[P.LAY + i])
 	_was_free = _free.duplicate()
 	poses.tick(goal, dt)
 
 	_follow_hips(goal)
-	paws.tick(dt, x, goal, poses.now, _free, _gain)
+	paws.tick(dt, x, goal, poses.now, _free, num, _gain)
 	shape = poses.now.duplicate()
 	gait.sway(shape)
 	_swing(shape, goal, dt)
 	face.look(dt, x, inv, shape)
-	rig.trunk(shape, paws.place, paws.held)
+	rig.trunk(shape, paws.place, paws.held, dt)
 	acts.after_trunk(poses.now)
 	_legs()
 	tail.tick(dt, cat, rig, x, inv, shape)
 	rig.write(tail.ids)
 	face.tick(dt, x, shape)
 	cost_usec = Time.get_ticks_usec() - t0
+
+
+func _read_numbers() -> void:
+	var tick := Engine.get_physics_frames()
+	if tick != _num_tick:
+		_num_old = _num_new.duplicate()
+		var v := cat.velocity
+		var jumps := not cat.jump.is_empty()
+		_num_new[SPEED] = cat.speed
+		_num_new[SIDE] = cat.side
+		_num_new[TURN] = cat.turn
+		_num_new[SKID] = cat.skid
+		_num_new[READY] = clampf(float(cat.jump.ready), 0.0, 1.0) if jumps else 0.0
+		_num_new[LEFT] = maxf(cat.air_left, 0.0)
+		_num_new[VX] = v.x
+		_num_new[VY] = v.y
+		_num_new[VZ] = v.z
+		_num_new[REACH] = float(cat.climbing.get("reach", 0.0))
+		var mode := int(cat.mode) * 2 + int(jumps and float(cat.jump.t) > 0.0)
+		if mode != _num_mode or tick - _num_tick > 3 or _num_new[REACH] < _num_old[REACH]: _num_old = _num_new.duplicate()
+		_num_mode = mode
+		_num_tick = tick
+	var f := Engine.get_physics_interpolation_fraction()
+	for i in NUMBERS: num[i] = lerpf(_num_old[i], _num_new[i], f)
 
 
 ## The cat was put somewhere else: nothing of the old place counts.
@@ -175,12 +212,15 @@ func _time(now: StringName, old: StringName) -> float:
 
 ## Speeds, moods and springs that need every picture.
 func _watch(dt: float) -> void:
-	_speed += (cat.speed - _speed) * (1.0 - exp(-dt / 0.055))
-	_gain = clampf((cat.speed - _speed) / 0.055, -30.0, 22.0) if cat.mode == Cat.Mode.GROUND else 0.0
+	var speed := num[SPEED]
+	var turn := num[TURN]
+	_speed += (speed - _speed) * (1.0 - exp(-dt / 0.055))
+	var gain := clampf((speed - _speed) / 0.055, -30.0, 22.0) if cat.mode == Cat.Mode.GROUND else 0.0
+	_gain = lerpf(_gain, gain, 1.0 - exp(-24.0 * dt))
 	var ground := cat.mode == Cat.Mode.GROUND
-	var follow := 9.0 + 4.0 * absf(cat.speed)
-	_trail = clampf((_trail - (cat.turn * dt if ground else 0.0)) * exp(-follow * dt), -0.62, 0.62)
-	var lean := clampf(cat.turn * cat.speed * 0.021, -0.36, 0.36) * lerpf(0.8, 1.0, gait.gallop) if ground else 0.0
+	var follow := 9.0 + 4.0 * absf(speed)
+	_trail = clampf((_trail - (turn * dt if ground else 0.0)) * exp(-follow * dt), -0.62, 0.62)
+	var lean := clampf(turn * speed * 0.021, -0.36, 0.36) * lerpf(0.8, 1.0, gait.gallop) if ground else 0.0
 	_lean = lerpf(_lean, lean, 1.0 - exp(-11.0 * dt))
 	if _hit_in > 0.0:
 		_hit_in -= dt

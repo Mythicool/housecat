@@ -33,6 +33,7 @@ var miss := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])                            
 var miss_by := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])                                      ## how much longer the leg would have to be
 var tip := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])      ## the front of the pads
 var reach := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])                                        ## longest way from hip or shoulder joint to the joint above the toes
+var sole: Array[Quaternion] = [Quaternion.IDENTITY, Quaternion.IDENTITY, Quaternion.IDENTITY, Quaternion.IDENTITY]      ## how each paw is turned
 var turns: Array[Quaternion] = []                ## what the bones get, by the number of the bone
 
 var _seg := PackedVector3Array()                 ## from joint to joint along the trunk
@@ -50,6 +51,8 @@ var _blade_at := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, V
 var _long: Array[PackedFloat32Array] = []        ## lengths of the three pieces of each leg
 var _fix: Array[Array] = []                      ## turns the direction of each piece in the rest pose to -z
 var _low := PackedVector3Array()                 ## direction of the third piece in the rest pose
+var _down := 0.0                                 ## how far the hips come down for a paw, and how far the chest does
+var _sink := 0.0
 var _bend := 0.0                                 ## angle between thigh and third piece in the rest pose
 var _far0 := 0.0
 var _angle0 := 0.0
@@ -98,8 +101,9 @@ func _init(s: Skeleton3D) -> void:
 # --- the trunk ---
 
 ## Places hips, back, neck and head from a pose. paws: where the paws are, held: 1 for each paw that stands and may not be pulled off the floor.
-## The trunk comes down where a standing paw would be out of reach.
-func trunk(p: PackedVector3Array, paws: PackedVector3Array, held: PackedFloat32Array) -> void:
+## The trunk comes down where a standing paw would be out of reach, and rises again softly.
+func trunk(p: PackedVector3Array, paws: PackedVector3Array, held: PackedFloat32Array, dt: float) -> void:
+	var soft := exp(-14.0 * dt)
 	var turn := p[P.TURN]
 	hips_at = p[P.HIPS]
 	hips = Quaternion.from_euler(turn)
@@ -108,14 +112,16 @@ func trunk(p: PackedVector3Array, paws: PackedVector3Array, held: PackedFloat32A
 		if held[i] <= 0.0: continue
 		var j := hips_at + hips * _hang[i]
 		down = maxf(down, held[i] * _too_far(j, paws[i], reach[i]))
-	hips_at.y -= minf(down, 0.030)                       # a paw that is still too far away has to step
+	_down = maxf(minf(down, 0.030), _down * soft)        # a paw that is still too far away has to step
+	hips_at.y -= _down
 	_back(turn, p[P.LOW], p[P.HIGH])
 	var sink := 0.0
 	for i in [1, 3]:
 		if held[i] <= 0.0: continue
 		sink = maxf(sink, held[i] * _too_far(_shoulder_at(i, paws[i], 0.0), paws[i], reach[i]))
-	if sink > 0.0004:
-		turn.x -= minf(sink, 0.030) / (BACK + 0.06)
+	_sink = maxf(minf(sink, 0.030), _sink * soft)
+	if _sink > 0.0004:
+		turn.x -= _sink / (BACK + 0.06)
 		hips = Quaternion.from_euler(turn)
 		_back(turn, p[P.LOW], p[P.HIGH])
 	var c := turn + p[P.LOW] + p[P.HIGH]
@@ -180,7 +186,7 @@ var _over := Quaternion.IDENTITY                 ## turn of the shoulder blade, 
 func _shoulder_at(i: int, at: Vector3, lift: float) -> Vector3:
 	var w := chest.inverse() * (at - chest_at) - _hang[i]
 	var s := clampf((atan2(-w.z, -w.y) - _angle0) * SCAPULA, -0.62, 0.85) if w.y < 0.05 else 0.85
-	var move := Vector3(0.0, clampf((_far0 - w.length()) * 0.22 + lift, -0.004, 0.019), clampf(-s * 0.030, -0.012, 0.012))
+	var move := Vector3(0.0, clampf((_far0 - w.length()) * 0.30 + lift, -0.009, 0.021), clampf(-s * 0.030, -0.012, 0.012))
 	_over = chest * Quaternion(Vector3.RIGHT, s)
 	turns[_blade[i]] = Quaternion(Vector3.RIGHT, s)
 	root[i] = chest_at + chest * (_hang[i] + move)
@@ -259,6 +265,7 @@ func leg(i: int, at: Vector3, foot: Quaternion, lay: float, flat: float, flex: f
 	turns[ids[2]] = b.inverse() * e
 	turns[ids[3]] = e.inverse() * f
 	paw[i] = from + d * far + low * l3
+	sole[i] = foot
 	tip[i] = paw[i] + f * TIP
 	miss[i] = paw[i].distance_to(at)
 

@@ -90,7 +90,7 @@ static func _make() -> void:
 	_pose(&"walk", &"stand", {"hips": [0, 194, 128], "low": [0, 0, 0], "high": [0, 0, 0], "neck": [2, 5, 0], "head": [-4, 0, 0], "hind": [24, 0, 126], "front": [22, 0, -112],
 		"tail_up": [-24, -16, 16], "tail_side": [0, 0, 0]})
 	_pose(&"trot", &"walk", {"hips": [0, 192, 126], "neck": [6, 8, 0], "hind": [20, 0, 124], "front": [18, 0, -114], "tail_up": [-4, 4, 12]})
-	_pose(&"run", &"walk", {"hips": [0, 184, 120], "turn": [0, 0, 0], "neck": [-14, -10, 0], "head": [-2, 0, 0], "hind": [22, 0, 104], "front": [18, 0, -118],
+	_pose(&"run", &"walk", {"hips": [0, 198, 120], "turn": [0, 0, 0], "neck": [-14, -10, 0], "head": [-2, 0, 0], "hind": [22, 0, 106], "front": [18, 0, -112],
 		"tail_up": [2, 0, 6], "ears": [-0.15, -0.05, 0.1]})
 	_pose(&"sneak", &"walk", {"hips": [0, 156, 126], "turn": [-3, 0, 0], "low": [-1, 0, 0], "high": [1, 0, 0], "neck": [-26, -18, 0], "head": [0, 0, 0],
 		"hind": [30, 0, 112], "front": [26, 0, -160], "tail_up": [-26, -20, 4], "ears": [0.5, 0.1, 0.5], "bend": [0.25, 0.10, 0]})
@@ -157,6 +157,7 @@ var now := PackedVector3Array()
 var _rest := PackedVector3Array()
 var _fade := PackedVector3Array()
 var _was := PackedVector3Array()
+var _wish := PackedVector3Array()        ## the goal of the picture before
 var _rate := 14.0
 var _left := 0.0
 var _dt := 0.0167
@@ -173,6 +174,7 @@ func _init() -> void:
 func change(goal: PackedVector3Array, time: float) -> void:
 	_rate = 4.74 / maxf(time, 0.02)
 	_left = time * 2.0
+	_wish = goal.duplicate()
 	for i in SIZE:
 		_rest[i] = now[i] - goal[i]
 		var v := (now[i] - _was[i]) / _dt
@@ -191,6 +193,7 @@ func change_one(i: int, goal: Vector3) -> void:
 func tick(goal: PackedVector3Array, dt: float) -> void:
 	_dt = maxf(dt, 0.001)
 	_was = now.duplicate()
+	_soften(goal)
 	if _left <= 0.0:
 		for i in SIZE: now[i] = goal[i]
 		return
@@ -204,3 +207,14 @@ func tick(goal: PackedVector3Array, dt: float) -> void:
 	if _left <= 0.0:
 		_rest.fill(Vector3.ZERO)
 		_fade.fill(Vector3.ZERO)
+
+
+## A wish that jumps within the same pose (a paw is taken off, a cat turns around in the air) becomes a blend too.
+func _soften(goal: PackedVector3Array) -> void:
+	if _wish.size() == SIZE:
+		for i in SIZE:
+			var leap := goal[i] - _wish[i]
+			var most := (7.0 if i < TURN or i >= PAW and i < LAY else 26.0) * _dt       # metres or radians in one picture
+			if leap.length_squared() < most * most or i >= FACE: continue
+			change_one(i, goal[i])
+	_wish = goal.duplicate()

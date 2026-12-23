@@ -10,7 +10,7 @@ extends RefCounted
 
 const P := preload("res://src/cat/cat_motion_poses.gd")
 ## [speed, share of the cycle that a paw stands]. Measured cats: 0.7 in a slow walk, 0.4 in a trot, 0.25 in a gallop. More would need longer legs.
-const DUTY := [[0.0, 0.74], [0.35, 0.71], [0.7, 0.63], [1.1, 0.53], [1.8, 0.40], [3.0, 0.31], [5.0, 0.24], [7.0, 0.19]]
+const DUTY := [[0.0, 0.74], [0.35, 0.71], [0.7, 0.63], [1.1, 0.53], [1.8, 0.40], [3.0, 0.28], [5.0, 0.21], [7.0, 0.165]]
 
 var phase := 0.0
 var duty := 0.66
@@ -26,8 +26,11 @@ var sneak := 0.0
 var _speed := 0.0
 
 
-func tick(cat: Cat, dt: float) -> void:
-	var v := Vector2(cat.speed, cat.side).length()
+## num: the numbers of the controller, see CatMotion.
+func tick(cat: Cat, num: PackedFloat32Array, dt: float) -> void:
+	var speed := num[CatMotion.SPEED]
+	var turn := num[CatMotion.TURN]
+	var v := Vector2(speed, num[CatMotion.SIDE]).length()
 	_speed = v
 	if cat.mode == Cat.Mode.CLIMB:
 		_climb(cat, v, dt)
@@ -38,10 +41,10 @@ func tick(cat: Cat, dt: float) -> void:
 	trot = smoothstep(0.92, 1.5, v)
 	gallop = move_toward(gallop, 1.0 if cat.pose == &"run" else 0.0, dt / 0.17)
 	sneak = move_toward(sneak, 1.0 if cat.pose == &"sneak" or cat.pose == &"stalk" else 0.0, dt / 0.2)
-	if absf(cat.turn) > 1.2 and gallop > 0.0: lead = move_toward(lead, signf(cat.turn), dt * 5.0)
+	if absf(turn) > 1.2 and gallop > 0.0: lead = move_toward(lead, signf(turn), dt * 5.0)
 	duty = lerpf(CatGround._table(DUTY, v), 0.76, sneak * (1.0 - trot))
-	var way := absf(cat.speed) + absf(cat.turn) * 0.045            # the same sum as in CatGround._report
-	stride = CatGround.stride_length(absf(cat.speed))
+	var way := absf(speed) + absf(turn) * 0.045            # the same sum as in CatGround._report
+	stride = CatGround.stride_length(absf(speed))
 	cycle = clampf(stride / maxf(way, 0.05), 0.12, 1.4)
 	var late := lerpf(0.25, 0.5, trot)
 	land[0] = lerpf(0.0, 0.045 - 0.045 * lead, gallop)
@@ -76,13 +79,13 @@ func sway(p: PackedVector3Array) -> void:
 	if gallop > 0.0:
 		var big := gallop * clampf(remap(absf(_speed), 2.4, 6.5, 0.72, 1.18), 0.6, 1.2)
 		var gather := cos(w - 0.93 * TAU)                # 1 all paws below the body .. -1 stretched
-		var arch := big * (0.10 + 0.47 * gather)
+		var arch := big * (0.21 + 0.37 * gather)         # at the other end the back is almost straight, not hollow
 		p[P.TURN].x += arch * 0.95
 		p[P.LOW].x -= arch * 1.05
 		p[P.HIGH].x -= arch * 0.80
-		p[P.HIPS].z -= big * 0.026 * gather
-		var back := -big * 0.016 * cos(w - 0.17 * TAU)
-		var chest := -big * 0.019 * cos(w - 0.65 * TAU)
+		p[P.HIPS].z -= big * 0.009 * gather
+		var back := -big * 0.011 * cos(w - 0.15 * TAU)
+		var chest := -big * 0.011 * cos(w - 0.62 * TAU)
 		p[P.HIPS].y += back
 		p[P.TURN].x += (chest - back) / CatMotionRig.BACK
 		p[P.TURN].z += big * 0.05 * cos(w) * lead

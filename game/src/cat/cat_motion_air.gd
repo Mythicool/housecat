@@ -27,10 +27,10 @@ func is_flying() -> bool:
 
 
 ## Before the paws leave the floor: weight goes back, the body sinks, then the hind legs open and the front paws come off.
-func gather(goal: PackedVector3Array, free: PackedByteArray) -> void:
+func gather(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32Array) -> void:
 	_time = 0.0
 	for i in 4: _spot[i] = paws.at[i]
-	var r := clampf(float(cat.jump.ready), 0.0, 1.0)
+	var r := num[CatMotion.READY]
 	var kind: StringName = cat.jump.kind
 	if kind == &"down":
 		_slide_down(goal, free, r)
@@ -78,12 +78,12 @@ func _slide_down(goal: PackedVector3Array, free: PackedByteArray, r: float) -> v
 
 
 ## In the air. x: the cat as it is drawn.
-func fly(goal: PackedVector3Array, free: PackedByteArray, dt: float, inv: Transform3D) -> void:
+func fly(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32Array, dt: float, inv: Transform3D) -> void:
 	_time += dt
 	free.fill(1)
-	var v := cat.velocity
+	var v := Vector3(num[CatMotion.VX], num[CatMotion.VY], num[CatMotion.VZ])
 	var flat := Vector2(v.x, v.z).length()
-	var left := maxf(cat.air_left, 0.0)
+	var left := num[CatMotion.LEFT]
 	var planned := not cat.jump.is_empty() and float(cat.jump.time) > 0.0
 	var kind: StringName = cat.jump.kind if planned else &"fall"
 	var u := _time / maxf(_time + left, 0.05)
@@ -180,10 +180,9 @@ func climb(goal: PackedVector3Array, p_gait: CatMotionGait) -> void:
 
 
 ## The front paws hold an edge, the hind paws kick against the wall, then the cat pulls itself up and over.
-func pull_up(goal: PackedVector3Array, free: PackedByteArray, inv: Transform3D) -> void:
+func pull_up(goal: PackedVector3Array, free: PackedByteArray, u: float) -> void:
 	_time = 0.0
 	var s: CatFinder.Spot = cat.leap.spot
-	var u := float(cat.climbing.get("reach", 0.0))
 	if cat.leap.kind != &"catch" or s == null: return
 	var level := smoothstep(0.35, 0.95, u)
 	var stand := P.still(&"stand")
