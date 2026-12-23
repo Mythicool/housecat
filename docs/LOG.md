@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-23, T08c Robin goes anywhere and uses the hands
+- Built: `HumanTrip` (`go_to`: legs from door to door, pushes, pulls and shuts doors by hand), the cat in the way (round it, over it, wait, stumble), `HumanHands` (mug, book, broom, every `Leaf`, the cat on the arm), `sees`, `say` from the mouth, a sleeping Robin is solid and warm.
+- Decision: the floor map answers in pieces of 1.5 ms, the longest single piece was 3.9 ms. A whole way still costs up to 8 ms, spread over some ticks.
+- Decision: Robin rather steps over a cat than walks more than 1.8 m farther. One that lies along a narrow way ends the trip after 9 s with the signal `lost`, the mind decides then.
+- Proof: `t_human_way` in clean starts: 78 m round trip through 7 rooms, all 5 doors from both sides at 3 openings, feet slide 3.4 mm at most, mug and book taken and put back, 11 pieces of furniture opened and shut, cat carried to the bedroom and onto the bed. `t_human_motion`, `t_boot`, `t_use`, `t_cat_house` ok. Motion 0.44 ms on average, 0.72 ms in 95 of 100 pictures.
+- Lesson: a foot left behind in a curve slid by 6 cm. Now the step cycle hurries when a foot is farther behind than it thinks.
+- Lesson: a cat that is lifted has to follow the chest of Robin, not the place where they stand, else it goes over the head.
+- Weak: from outside a door is only shut again when the hand reaches it. The hand on the cat floats a little over the fur. Robin does not climb into the bath tub. The trip and the hands themselves are not timed, only the motion. Gemini was not asked.
+- Changed outside my files: one line in `cat.gd` (no rescue from walls while carried), one sentence in `docs/ARCHITECTURE.md`.
+
 ## 2026-12-23, T12 set pieces, first part
 - Built (`src/props/set`): fir tree, robot vacuum, ten curtains, toilet paper, two taps, and small ones: piano, Robin's keyboard and letter, television, record player.
 - The jokes: the tree falls when the cat overdoes it. The robot can be ridden, draws milk through the house and chokes on a sock. Curtain rings go off one by one. A sponge on the drain floods the kitchen. The cat types into Robin's letter until it goes out. After five scratches the record hangs.
