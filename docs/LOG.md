@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-23, T16 Smokey looks like a plush gray cat in the game
+- Built: `t_cat_looks` (game camera, four lights, standing, running, sitting) with a card test: the same cat is painted like a matte card with `fur_color`, then coat and card are compared. `--only=cost` measures the cat in the house. Sheets: `looks_before`, `looks_after`.
+- Coat: brighter blue-gray, all four fur colours equally blue (the pale wool made it brown), locks along the lie of the hair that show from 1.5 m, pale wool in the partings, a bright edge.
+- Decision: 30 percent of the colour of room light and lamps is left out on the cat (`GRAY_EYE`), or warm light shows a brown cat. `SOFT_GAIN`, `LAMP_GAIN`, `SUN_GAIN` in `room.gdshaderinc` were tuned with the card.
+- Body: thicker neck, fuller cheeks, broader trunk and thighs, trousers, thick root of the tail, round paws with shallow furrows. No joint moved.
+- Proof: coat / card 0.88 morning, 1.13 noon, 0.88 evening, 1.14 night, red to blue at most 1.00 of the card. `t_cat_studio` 26 ok, `t_boot` and `t_exit` ok. Cost in the house at 2560 x 1440: 0.92 to 1.06 ms.
+- `t_motion` 26 ok, 1 failed: a knee in the walk turns 27 degrees (limit 26). It comes and goes, and the version from before T16 failed the same way (28), so it belongs to the motion.
+- Lesson: on the back of a ribbon Godot has already turned NORMAL round. Light worked out from it was black there, which looked like holes.
+- Weak: in full sun the cat is nearly white, like the card. `loaf` has a waist between belly and thigh, that is the pose. Creases at the hip in `curl`. The coats solid, tabby and tuxedo were not looked at in the house. No review by Gemini: `ask_gemini.sh` was refused a permission.
+
 ## 2026-12-23, T15 speed of the house: shadows
 - Found: shadows cost far more than the things one sees (1100 to 2500 draws against 150 to 940). The sun draws everything four times, a lamp near the cat six times and in every picture.
 - Built: `RoomShadows` (one shadow mesh for all still furniture of a room, one for the walls with windows and lamps, and rooms that sun or moon do not reach throw no shadow for them), `RestingShadows` (loose things that lie still share one mesh, each has a slot and leaves it in the same picture in which it begins to move), and a rule in `MoverLamps`: a lamp that is weak beside the daylight or cannot see the cat or Robin does not throw their shadow.

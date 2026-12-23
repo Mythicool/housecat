@@ -20,7 +20,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T15 | Speed of the house, second round: 60 pictures per second in every room (kitchen in the evening has 52), then no stutter in play. See `docs/briefs/T15.md` | `src/house/*.gd` (shadows, lamps, view) | T07 T11 | running |
 | T13 | Whole game: bot playthrough, speed, loading, Windows build | all | T09 T10 | open |
 | T14 | Outside reviews by Gemini (pictures, sounds) and Codex (code) | docs/reviews | T13 | open |
-| T16 | Smokey looks like a plush gray cat from the camera of the game: colour, fur, outline, paws, rest poses. See `docs/briefs/T16.md` | `src/cat/cat_body*`, `shaders/cat` | T02 | running |
+| T16 | Smokey looks like a plush gray cat from the camera of the game: colour, fur, outline, paws, rest poses. See `docs/briefs/T16.md` | `src/cat/cat_body*`, `shaders/cat` | T02 | done |
 | T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | running |
 
 ## Who works now (2026-12-23, 15:00)
