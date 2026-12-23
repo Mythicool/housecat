@@ -212,11 +212,11 @@ static func break_(s: Score, of: String) -> void:
 			shatter(s, bits(s, 30, 2600.0, 10500.0, 18.0, 6.0), 50, 0.06, 12, 1.1, 10000.0)
 		"ceramic":                               # a mug or a plate
 			s.take(1.25, {"room": 0.3, "drive": 0.25})
-			s.air(0.0, 0.12, 0.0, {"a": [Score.BAND, 1.3], "glide": 0.0004}, {"fa": 2300, "gain": [0, 1, 0.003, 0.8, 0.015, 0.2, 0.1, 0]})
-			s.air(0.004, 0.4, -9.0, {"kind": Score.GRAINS, "burst": 0.002, "power": 2.5, "a": [Score.BAND, 1.2]}, {"fa": 3000, "rate": [0, 900, 0.1, 350, 0.4, 40], "gain": [0, 1, 0.1, 0.5, 0.38, 0]})
+			s.air(0.0, 0.10, -4.0, {"a": [Score.BAND, 1.3], "glide": 0.0004}, {"fa": 2300, "gain": [0, 1, 0.003, 0.8, 0.012, 0.15, 0.09, 0]})
+			s.air(0.004, 0.4, -15.0, {"kind": Score.GRAINS, "burst": 0.002, "power": 2.5, "a": [Score.BAND, 1.2]}, {"fa": 3000, "rate": [0, 900, 0.1, 350, 0.4, 40], "gain": [0, 1, 0.1, 0.5, 0.38, 0]})
 			s.hit(0.0, tones(s, "ceramic", 0.75), 1.0, 1.0, 0.0, 0.0002, 1.8)
 			s.ring(-1.0)
-			shatter(s, bits(s, 26, 900.0, 4600.0, 55.0, 20.0), 34, 0.055, 13, 1.0, 6500.0)
+			shatter(s, bits(s, 26, 1100.0, 5200.0, 34.0, 13.0), 34, 0.055, 15, 1.1, 8000.0)
 			s.hit(0.0, under(s, "wood"), 1.0, 1.0, 600.0, 0.0015)
 			s.ring(-7.0)
 		"pot":                                   # a clay pot full of soil
@@ -280,10 +280,9 @@ static func slide(s: Score, of: String) -> void:
 	var body: Array = {"ceramic": [[1250, 160, 0.3], [2900, 260, 0.3], [160, 90, 0.7], [330, 120, 0.7], [610, 150, 0.6]], "glass": [[1900, 90, 0.3], [4400, 160, 0.3], [170, 90, 0.6], [350, 120, 0.5]],
 		"wood": [[150, 90, 1.0], [310, 110, 0.9], [560, 140, 0.7], [940, 180, 0.5], [1500, 230, 0.3]], "metal": [[640, 40, 0.3], [1430, 60, 0.3], [3900, 120, 0.3], [180, 90, 0.6]]}[of]
 	var hz: float = {"ceramic": 2700.0, "glass": 3600.0, "wood": 1500.0, "metal": 3300.0}[of]
-	# two surfaces rub: small ridges catch and slip sixty times in a second, and the board below hums along
-	s.air(0.0, 4.5, 0.0, {"a": [Score.BAND, 1.7], "gust": 57.0, "wobble": 0.3}, {"fa": hz * 0.45, "gust": 0.55})
-	s.air(0.0, 4.5, -2.0, {"a": [Score.LOW, 1.3], "gust": 44.0, "body": body}, {"fa": 900, "gust": 0.9, "dry": 0.4, "body": 0.5})
-	s.air(0.0, 4.5, -15.0, {"kind": Score.GRAINS, "power": 2.6, "burst": 0.0010, "click": 0.8, "a": [Score.BAND, 1.5], "gust": 7.0}, {"fa": hz, "rate": 60, "gust": 0.8})        # grit
+	# two surfaces rub, and the board below hums along
+	s.air(0.0, 4.5, 0.0, {"a": [Score.BAND, 1.8], "gust": 38.0, "wobble": 0.35}, {"fa": hz * 0.42, "gust": 0.5})
+	s.air(0.0, 4.5, -2.0, {"a": [Score.LOW, 1.3], "gust": 19.0, "body": body}, {"fa": 700, "gust": 0.5, "dry": 0.4, "body": 0.6})
 
 
 # =====================================================================  paper, cloth, small things

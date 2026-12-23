@@ -29,7 +29,8 @@ const MOODS := {
 	"laugh": [1.28, 8.0, 5.2, 0.95, 0.42, 0.52, 0.0, 1.0], "busy": [0.96, 3.5, 5.6, 0.9, 0.18, 0.42, 0.05, -2.0], "phone": [1.04, 5.0, 5.3, 1.0, 0.16, 0.50, 0.0, 0.0]}
 
 ## Robin: a warm voice between low and high. size makes other people (a guest, somebody on television).
-const ROBIN := {"glide": 0.026, "mouth_glide": 0.015, "jitter": 0.012, "shimmer": 0.10, "drift": 0.018, "vib_hz": 5.1, "vib": 0.004, "w1": 98.0, "w2": 135.0, "w3": 215.0, "w4": 330.0, "f5": 4450.0, "w5": 420.0, "f6": 5700.0, "w6": 600.0,
+## A slow mouth and little trembling sound more like a person. With a mouth_glide of 0.05 it is even softer, but then OFF and NO are no longer understood.
+const ROBIN := {"glide": 0.040, "mouth_glide": 0.030, "jitter": 0.006, "shimmer": 0.05, "drift": 0.007, "vib_hz": 5.1, "vib": 0.004, "w1": 98.0, "w2": 135.0, "w3": 215.0, "w4": 330.0, "f5": 4450.0, "w5": 420.0, "f6": 5700.0, "w6": 600.0,
 	"dark": 210.0, "bright": 2900.0, "breath_hz": 1900.0, "oq_tense": 0.50, "oq_soft": 0.84, "leak": 0.10}
 const BASE := 172.0
 
@@ -125,7 +126,7 @@ static func speak(s: Score, words: String, mood := "calm", options := {}) -> flo
 	line.mood = mood
 	line.write(words)
 	var at: float = options.get("at", 0.0)
-	if not options.get("keep", false): s.take(line.t + 0.12, {"room": 0.18})
+	if not options.get("keep", false): s.take(line.t + 0.12, {"room": options.get("room", 0.05)})
 	var o := ROBIN.duplicate()
 	for k: String in ["f5", "f6"]: o[k] *= line.size
 	if options.has("dull"):
@@ -313,7 +314,7 @@ class _Line:
 # =====================================================================  sounds without words
 
 ## The same throat as in speech, but calmer, because long tones show every tremble
-const YOU := {"glide": 0.03, "mouth_glide": 0.03, "jitter": 0.006, "shimmer": 0.05, "drift": 0.018, "vib_hz": 5.1, "vib": 0.004, "w1": 98.0, "w2": 135.0, "w3": 215.0, "w4": 330.0, "f5": 4450.0, "w5": 420.0, "f6": 5700.0, "w6": 600.0,
+const YOU := {"glide": 0.03, "mouth_glide": 0.03, "jitter": 0.006, "shimmer": 0.05, "drift": 0.012, "vib_hz": 5.1, "vib": 0.004, "w1": 98.0, "w2": 135.0, "w3": 215.0, "w4": 330.0, "f5": 4450.0, "w5": 420.0, "f6": 5700.0, "w6": 600.0,
 	"dark": 210.0, "bright": 2900.0, "breath_hz": 1900.0, "oq_tense": 0.50, "oq_soft": 0.84, "leak": 0.10}
 
 
@@ -425,4 +426,4 @@ static func line(s: Score, of: String) -> void:
 	var p := of.split("|")
 	var o := {}
 	for one in (p[2].split(";", false) if p.size() > 2 else PackedStringArray()): o[one.get_slice("=", 0)] = one.get_slice("=", 1).to_float()
-	speak(s, p[1].replace("_", " ").replace("+", ","), p[0], {"throat": o})
+	speak(s, p[1].replace("_", " ").replace("+", ","), p[0], {"throat": o, "room": o.get("room", 0.05)})

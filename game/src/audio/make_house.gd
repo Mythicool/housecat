@@ -108,12 +108,16 @@ static func leaf(s: Score, of: String) -> void:
 	if k.has("slides"):                          # runners, then the end
 		at = 0.42 if way == "open" else 0.24
 		var move := [0, 0, at * 0.3, 0.8, at * 0.8, 1, at, 0.7, at + 0.018, 0]
-		s.air(0.0, at + 0.02, -5.0 if way != "stop" else -16.0, {"a": [Score.LOW, 1.4], "gust": 47.0, "body": [[130, 90, 0.8], [240, 110, 1.0], [430, 150, 0.8], [780, 220, 0.5], [1350, 320, 0.3]]}, {"fa": 1300, "gust": 0.8, "dry": 0.6, "body": 0.6, "gain": move})       # wood rubs on wood
-		s.air(0.0, at + 0.02, -17.0 if way != "stop" else -22.0, {"a": [Score.BAND, 1.6], "gust": 25.0}, {"fa": 3200, "gust": 0.5, "gain": move})
+		s.air(0.0, at + 0.02, -10.0 if way != "stop" else -18.0, {"a": [Score.LOW, 1.4], "gust": 12.0, "body": [[130, 90, 0.8], [240, 110, 1.0], [430, 150, 0.8], [780, 220, 0.5], [1350, 320, 0.3]]}, {"fa": 750, "gust": 0.4, "dry": 0.6, "body": 0.6, "gain": move})       # wood rubs on wood
+		s.air(0.0, at + 0.02, -24.0 if way != "stop" else -28.0, {"a": [Score.BAND, 1.6], "gust": 25.0}, {"fa": 3200, "gust": 0.5, "gain": move})
+	var plank := MakeMatter.tones(s, "wood", k.board * 0.42) if k.board > 0.0 else -1        # the middle and the high part of the board
 	var board := MakeMatter.thick(s, PANEL, k.board) if k.board > 0.0 else MakeMatter.tones(s, "plastic", k.plastic)
 	var dull := (2200.0 if way == "shut" else 1500.0) * (0.42 if k.has("slides") else 1.0)
-	s.hit(at, board, 1.0, 1.0, dull, 0.0008)
-	if way != "open":
+	s.hit(at, board, 1.0 if plank < 0 else 0.55, 1.0, dull, 0.0008)
+	if plank >= 0:
+		s.hit(at, plank, 1.0, 1.0, dull * 2.0, 0.0004)
+		if way != "open": s.hit(at + s.r(0.02, 0.04), plank, 0.4, 0.98, dull * 1.6, 0.0005)
+	if way != "open" and plank < 0:
 		s.hit(at + s.r(0.026, 0.05), board, 0.35, 1.04, dull * 0.8, 0.0009)
 		s.hit(at + s.r(0.06, 0.09), board, 0.13, 1.06, dull * 0.7, 0.001)
 	if k.has("metal"): s.hit(at, MakeMatter.tones(s, "metal", k.metal), 0.5, 1.0, 2500.0, 0.0006, 4.0)
@@ -185,8 +189,6 @@ static func fridge(s: Score, of: String) -> void:
 			s.ring(0.0)
 			s.air(0.0, 10.2, -19.0, {"a": [Score.LOW, 1.2], "gust": 1.0}, {"fa": 700, "gust": 0.12})
 			s.air(0.0, 10.2, -24.0, {"a": [Score.BAND, 1.3], "gust": 1.0}, {"fa": 1500, "gust": 0.1})
-			for i in 7: s.hit(s.r(0.0, 9.0), s.tones([[s.r(420.0, 900.0), 24, 1.0]]), s.r(0.3, 1.0), 1.0, 0.0, 0.002, 1.0, 2.5)        # the coolant bubbles
-			s.ring(-20.0)
 		"on":
 			s.take(1.3, {"room": 0.25, "fade_out": 0.4})
 			s.hit(0.002, some(s, [[47, 14, 1.0], [76, 20, 0.9], [122, 30, 0.6], [240, 60, 0.3]]), 1.0, 1.0, 0.0, 0.004)
@@ -249,8 +251,8 @@ static func robot(s: Score, of: String) -> void:
 	match of:
 		"run":
 			s.take(6.0, {"loop": 0.8, "room": 0.2, "rumble": 60.0})
-			s.air(0.0, 6.8, 0.0, {"kind": Score.PULSES, "jitter": 0.008, "power": 0.2, "colour": 2500, "wobble": 0.01, "gust": 0.7, "body": [[480, 60, 0.6], [1450, 90, 0.8], [2900, 130, 0.5]]}, {"rate": 121, "dry": 0.6, "body": 0.6, "gust": 0.1})      # the motor of the fan
-			s.air(0.0, 6.8, -2.0, {"a": [Score.BAND, 1.9], "b": [Score.LOW, 1.2], "gust": 1.5}, {"fa": 1500, "fb": 6000, "gust": 0.06})                    # air through a narrow mouth
+			s.air(0.0, 6.8, -4.0, {"kind": Score.PULSES, "jitter": 0.008, "power": 0.2, "colour": 2500, "wobble": 0.01, "gust": 0.7, "body": [[480, 60, 0.6], [1450, 90, 0.8], [2900, 130, 0.5]]}, {"rate": 121, "dry": 0.6, "body": 0.6, "gust": 0.1})      # the motor of the fan
+			s.air(0.0, 6.8, 0.0, {"a": [Score.BAND, 1.9], "b": [Score.LOW, 1.2], "gust": 1.5}, {"fa": 1200, "fb": 4500, "gust": 0.06})                    # air through a narrow mouth
 			s.air(0.0, 6.8, -16.0, {"kind": Score.PULSES, "jitter": 0.14, "power": 0.6, "burst": 0.010, "a": [Score.BAND, 1.3]}, {"rate": 8.5, "fa": 2600})      # the side brush
 		"bump":
 			s.take(0.35, {"room": 0.3})

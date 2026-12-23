@@ -62,14 +62,15 @@ static func work(s: Score, of: String) -> void:
 	match of:
 		"chop":
 			s.take(1.5, {"room": 0.25})
-			var board := MakeMatter.thick(s, [[172, 48, 0.9], [318, 62, 1.0], [560, 85, 0.8], [930, 125, 0.6], [1600, 190, 0.4], [2700, 300, 0.25]])
+			var board := MakeMatter.thick(s, [[128, 40, 1.0], [205, 50, 1.0], [340, 66, 0.9], [560, 90, 0.7], [930, 130, 0.45], [1600, 200, 0.25]])
 			var knife := MakeMatter.tones(s, "metal", 2.4)
-			var t := 0.004
-			for i in 7:
+			var t := 0.05
+			for i in 5:
 				s.hit(t, board, s.r(0.6, 1.0), s.near(1.0, 0.03), 0.0, 0.0005)
-				s.hit(t, knife, 0.28, 1.0, 0.0, 0.0001, 6.0)
-				MakeHouse.click(s, t, s.r(-14.0, -10.0), 2600.0, 0.004)
-				t += s.near(0.19, 0.08)
+				s.hit(t, knife, 0.16, 1.0, 0.0, 0.0001, 5.0)
+				MakeHouse.click(s, t, s.r(-20.0, -16.0), 2600.0, 0.004)
+				s.air(maxf(t - 0.045, 0.0), 0.055, -4.0, {"a": [Score.BAND, 1.2], "gust": 90.0}, {"fa": 2300, "gust": 0.7, "gain": [0, 0, 0.012, 1, 0.044, 0.7, 0.053, 0]})        # the blade goes through a carrot first
+				t += s.near(0.27, 0.08)
 			s.ring(0.0)
 		"stir":
 			s.take(1.9, {"room": 0.2})
@@ -85,20 +86,22 @@ static func work(s: Score, of: String) -> void:
 		"can":                                   # the sound that calls every cat: a lid is torn from a tin
 			s.take(1.35, {"room": 0.25})
 			var tin := s.tones([[870, 38, 0.8], [1420, 46, 1.0], [2260, 60, 0.9], [3480, 85, 0.7], [5300, 120, 0.4], [430, 60, 0.4]])
-			s.hit(0.004, tin, 0.45, 1.1, 0.0, 0.0002, 2.0)
-			s.hit(0.30, tin, 1.0, 1.0, 0.0, 0.0002, 1.4)
-			s.hit(1.16, tin, 0.7, 0.93, 0.0, 0.0002)
+			s.hit(0.004, tin, 0.45, 1.1, 0.0, 0.0002, 4.0)
+			s.hit(0.30, tin, 1.0, 1.0, 0.0, 0.0002, 3.5)
+			s.hit(1.16, tin, 0.7, 0.93, 0.0, 0.0002, 2.5)
 			s.ring(0.0)
 			MakeHouse.click(s, 0.30, -4.0, 2800.0, 0.006)
 			s.air(0.31, 0.1, -7.0, {"a": [Score.HIGH, 1.1]}, {"fa": 3000, "gain": [0, 1, 0.03, 0.5, 0.09, 0]})
-			s.air(0.42, 0.76, -8.0, {"kind": Score.PULSES, "jitter": 0.30, "power": 1.0, "burst": 0.0018, "click": 1.0, "a": [Score.HIGH, 1.2], "body": [[870, 160, 0.7], [1500, 200, 1.0], [2600, 260, 0.8], [4300, 340, 0.6]]}, {"rate": [0, 60, 0.4, 130, 0.74, 200], "fa": 1200, "dry": 0.8, "body": 0.35, "gain": [0, 0, 0.05, 0.7, 0.6, 1, 0.74, 0]})
+			s.air(0.42, 0.76, -7.0, {"kind": Score.GRAINS, "power": 1.8, "burst": 0.0014, "click": 1.0, "a": [Score.HIGH, 1.2], "body": [[1420, 260, 0.7], [2600, 330, 0.8], [4300, 420, 0.6]]}, {"rate": [0, 160, 0.4, 420, 0.74, 700], "fa": 1500, "dry": 0.9, "body": 0.3, "gain": [0, 0, 0.05, 0.7, 0.6, 1, 0.74, 0]})
 		"treats":                                # a bag of treats is shaken
-			s.take(1.2, {"room": 0.2})
-			for i in 6:                          # to and fro
-				var t := 0.02 + i * 0.15 * s.near(1.0, 0.05) + (0.12 if i > 2 else 0.0)
-				var l := 0.12
-				s.air(t, l, -2.0 * (i % 2), {"kind": Score.GRAINS, "burst": 0.0011, "click": 1.0, "power": 1.5, "a": [Score.BAND, 1.6]}, {"fa": s.near(1900.0), "rate": [0, 200, l * 0.4, 900, l, 100], "gain": [0, 0, l * 0.4, 1, l * 0.7, 0.4, l, 0]})
-				s.air(t, l, -9.0, {"kind": Score.GRAINS, "burst": 0.0004, "click": 1.0, "power": 3.0, "a": [Score.HIGH, 1.2]}, {"fa": 4000, "rate": 300, "gain": [0, 0, l * 0.4, 1, l, 0]})         # the bag
+			s.take(1.4, {"room": 0.2})
+			var g := []
+			for i in 8:                          # to and fro
+				var t := 0.02 + i * 0.165 * s.near(1.0, 0.02)
+				g.append_array([t, 0.05, t + 0.05, 1.0 if i % 2 == 0 else 0.7, t + 0.10, 0.25, t + 0.155, 0.04])
+			g.append_array([1.38, 0.0])
+			s.air(0.0, 1.38, 0.0, {"kind": Score.GRAINS, "burst": 0.0010, "click": 1.0, "power": 1.4, "a": [Score.BAND, 1.4]}, {"fa": 4200, "rate": 900, "gain": g})
+			s.air(0.0, 1.38, -7.0, {"kind": Score.GRAINS, "burst": 0.003, "power": 1.5, "a": [Score.BAND, 1.2]}, {"fa": 1100, "rate": 200, "gain": g})
 		"kibble":                                # dry food falls into the bowl
 			s.take(1.8, {"room": 0.25})
 			s.air(0.0, 1.65, 0.0, {"kind": Score.GRAINS, "burst": 0.0016, "click": 1.0, "power": 1.8, "a": [Score.BAND, 1.7]}, {"fa": 2200, "rate": [0, 60, 0.3, 170, 1.1, 150, 1.6, 25], "gain": [0, 0, 0.1, 1, 1.1, 0.9, 1.4, 0.3, 1.6, 0]})
