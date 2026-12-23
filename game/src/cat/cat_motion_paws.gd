@@ -52,6 +52,11 @@ var _on: Array[Node3D] = [null, null, null, null]
 var _mark := PackedVector3Array()
 var _time := PackedFloat32Array([0.15, 0.15, 0.15, 0.15])
 var _high := PackedFloat32Array([0.03, 0.03, 0.03, 0.03])
+var _edge := PackedFloat32Array([0.8, 0.8, 0.8, 0.8])           ## up to this part of the time a paw is up on a higher floor (or: it comes down in this last part)
+var _rise := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
+var _scanned := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])        ## height of the goal at the last look along the way
+var _hop := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])            ## what is left of the height that it had before this look
+var _was_up := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _look := PackedInt32Array([0, 0, 0, 0])
 var _f := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])              ## place of each paw in its own cycle, 0 = it comes down
 var _span := PackedFloat32Array([0.34, 0.34, 0.34, 0.34])       ## part of the cycle that the step takes
@@ -102,7 +107,7 @@ func tick(dt: float, x: Transform3D, goal: PackedVector3Array, now: PackedVector
 	_inv = x.affine_inverse()
 	_dt = dt
 	_v = Vector3(num[CatMotion.SIDE], 0.0, -num[CatMotion.SPEED])
-	_keep = Vector2.ONE.lerp(Vector2(0.45, 0.28), smoothstep(0.6, 3.2, _v.length()))
+	_keep = Vector2.ONE.lerp(Vector2(0.45, 0.28), smoothstep(0.5, 2.6, _v.length()))
 	_gain = gain
 	_turn = num[CatMotion.TURN]
 	_turn_left = 1.0
@@ -137,7 +142,7 @@ func _let_go(i: int) -> void:
 
 ## The leg could not hold this paw in the last picture, even with the heel up.
 func _too_far(i: int) -> bool:
-	return rig.miss_by[i] > 0.012
+	return rig.miss_by[i] > 0.003
 
 
 func ups() -> int:
@@ -182,8 +187,11 @@ func _travel(dt: float) -> void:
 			var s := _inv * at[i]
 			var off := Vector3(s.x - _homes[i].x, 0.0, s.z - _homes[i].z)
 			var behind := off.dot(back)
-			var due := f >= gait.duty and not _early[i]
-			if not due and behind < most_behind and (off - back * behind).length() < 0.055 and not (behind > 0.0 and _too_far(i)): continue
+			var due := f >= gait.duty and not _early[i] and (behind > most_behind * 0.25 or f > 0.5 + 0.5 * gait.duty)      # one that came down late stands longer
+			var beside := (off - back * behind).length()
+			var h := _inv.basis * way[i]
+			var twist := absf(angle_difference(atan2(-h.x, -h.z), _yaws[i]))
+			if not due and behind < most_behind and beside < 0.055 and twist < 0.9 and not ((behind > 0.0 or beside > 0.03) and _too_far(i)): continue
 			_lift(i, at[i], false)
 			_span[i] = clampf(1.0 - f, swing * 0.72, swing * 1.3)
 			_out_s[i] = (_drift(_from_s[i]) * (_span[i] * gait.cycle)).limit_length(1.1)
@@ -256,6 +264,8 @@ func _lift(i: int, from: Vector3, from_air: bool) -> void:
 	_by_time[i] = _from_air[i]
 	_foot_from[i] = foot[i]
 	_on[i] = null
+	_edge[i] = 0.8
+	_hop[i] = 0.0
 	_look[i] = 0
 	_fine[i] = 0
 	_nudge[i] = Vector3.ZERO
@@ -270,6 +280,7 @@ func _lift(i: int, from: Vector3, from_air: bool) -> void:
 		var front := i & 1 == 1
 		_high[i] = lerpf(lerpf(0.026 if front else 0.020, 0.040 if front else 0.034, gait.trot), 0.066 if front else 0.052, gait.gallop)
 		if gait.sneak > 0.5: _high[i] = 0.034 if front else 0.024
+		if not front: _high[i] = minf(_high[i], maxf((rig.root[i].y - 0.115) * 0.7, 0.012))       # a low body leaves no room for the knee
 
 
 ## How fast the floor goes by at a place, in the space of the cat.
@@ -287,7 +298,8 @@ func _aim(i: int, t: float, half: float) -> void:
 	var home := Vector3(_homes[i].x, 0.0, _homes[i].z)
 	if int(idle_shift.y) == i and not gait.moving: home += Vector3(idle_shift.x, 0.0, idle_shift.z)
 	home = home.rotated(Vector3.UP, b) + (v * half).limit_length(0.17).rotated(Vector3.UP, b * 0.5)
-	var soft := 1.0 - exp(-26.0 * _dt) if _look[i] > 0 else 1.0
+	if gait.moving and cat.mode == Cat.Mode.GROUND: home = _in_reach(i, home)
+	var soft := 1.0 - exp(-lerpf(30.0, 9.0, u[i]) * _dt) if _look[i] > 0 else 1.0          # near the end it goes where it goes
 	_look[i] += 1
 	_goal_s[i] = _goal_s[i].lerp(home, soft)
 	var secs := _time[i] if _by_time[i] or not gait.moving else _span[i] * gait.cycle
@@ -295,10 +307,63 @@ func _aim(i: int, t: float, half: float) -> void:
 	_way_to[i] = _x.basis * _heading(_yaws[i] + a + b)
 	var p := _x * (_goal_s[i].rotated(Vector3.UP, a) + ((_v + v) * (0.5 * t)).limit_length(0.55).rotated(Vector3.UP, a * 0.5))
 	var n := _x.basis.y
-	if _look[i] % 2 == 1: _find_floor(i, p)
+	if _look[i] % 2 == 1:
+		_find_floor(i, p)
+		if cat.mode == Cat.Mode.GROUND and u[i] < 0.6 and (_look[i] == 1 or absf(_goal[i].y - _scanned[i]) > 0.012): _scan(i)
 	else: _goal[i] = p + _x.basis * _aside[i].rotated(Vector3.UP, a) + n * (_goal[i] - p).dot(n)
 	var c := (_inv.basis * (_goal[i] - p)).rotated(Vector3.UP, -a)
 	_aside[i] = _aside[i].lerp(Vector3(c.x, 0.0, c.z), 1.0 - exp(-24.0 * _dt))
+
+
+## A paw never lands so far away that the leg could not hold it.
+func _in_reach(i: int, p: Vector3) -> Vector3:
+	var foot_at := p + Vector3(0.0, CatMotionRig.SOLE, 0.0)
+	var w := foot_at - rig.joint_for(i, foot_at)
+	var most := rig.reach[i] - 0.007
+	var flat := Vector3(w.x, 0.0, w.z)
+	var wide := sqrt(maxf(most * most - w.y * w.y, 0.0025))
+	return p if flat.length() <= wide else p - flat * (1.0 - wide / flat.length())
+
+
+## Feels the floor along the way of a step. A paw goes up just in time for an edge, and comes down as soon as it is past it. Over a small thing it lifts higher.
+func _scan(i: int) -> void:
+	_scanned[i] = _goal[i].y
+	if _look[i] > 1: _hop[i] = INF
+	var way_to := _goal[i] - _from[i]
+	var rise := way_to.y
+	way_to.y = 0.0
+	_edge[i] = 0.8
+	if way_to.length_squared() < 0.0016: return
+	var needs: Array[Vector2] = []                        # x part of the way, y height that the sole needs there
+	var margin := 0.02 / way_to.length()
+	for k in 7:
+		var part := (k + 1) / 8.0
+		var q := _from[i] + way_to * part
+		var h := _feel(q + Vector3.UP * (maxf(rise, 0.0) + 0.09), q + Vector3.UP * (minf(rise, 0.0) - 0.02))
+		if h.is_empty(): continue
+		var high: float = (h.position as Vector3).y - _from[i].y
+		if high < minf(rise, 0.0) + 0.008: continue
+		needs.append(Vector2(clampf(part - margin * 1.4 - 0.06, 0.02, 0.98), high + 0.006))         # the toes are ahead of the place that is meant
+		needs.append(Vector2(clampf(part + margin * 0.6 + 0.06, 0.02, 0.98), high + 0.006))
+	if needs.is_empty(): return
+	var lacks := 0.0
+	for late: float in [0.8, 0.65, 0.5, 0.38, 0.28]:
+		_edge[i] = late
+		lacks = 0.0
+		for need in needs:
+			var t := 0.5 - sin(asin(1.0 - 2.0 * need.x) / 3.0)             # when the paw is there
+			lacks = maxf(lacks, (need.y - _height(i, t, rise)) / maxf(_arc(t), 0.25))
+		if lacks <= 0.0: return
+	_high[i] = minf(_high[i] + lacks, 0.09)
+
+
+## Height of the sole over the place where the step began.
+func _height(i: int, t: float, rise: float) -> float:
+	return rise * (smoothstep(0.0, _edge[i], t) if rise > 0.0 else smoothstep(1.0 - _edge[i], 1.0, t)) + _arc(t) * _high[i]
+
+
+static func _arc(t: float) -> float:
+	return smoothstep(0.0, 0.44, t) * (1.0 - smoothstep(0.46, 1.0, t))
 
 
 ## The step is over: the paw stands where it is now.
@@ -375,10 +440,12 @@ func _result(i: int, now: PackedVector3Array, dt: float) -> void:
 		at[i] = _x * now[P.PAW + i]
 		if cat.skid > 0.0: slides = true
 		held[i] = 0.0
-		grip[i] = 0.0
+		grip[i] = move_toward(grip[i], 0.0, dt * 9.0)
 		load_[i] = move_toward(load_[i], 0.0, dt * 8.0)
 		flex[i] = move_toward(flex[i], 0.0, dt * 9.0)
-		toe[i] = move_toward(toe[i], -0.3 * now[P.BEND].z, dt * 9.0)
+		var room := -0.3 * now[P.BEND].z
+		if cat.mode == Cat.Mode.GROUND: room = maxf(room, _hang(now[P.PAW + i].y))
+		toe[i] = move_toward(toe[i], room, dt * 9.0)
 		return
 	var s: Vector3
 	var n: Vector3
@@ -398,17 +465,21 @@ func _result(i: int, now: PackedVector3Array, dt: float) -> void:
 		var b := _goal_s[i] + _aside[i]
 		var from_y := (_inv * _from[i]).y
 		var rise := (_inv * _goal[i]).y - from_y
-		# up to a higher floor it goes up first and then ahead, down to a lower one ahead first and then down
-		var step := clampf(absf(rise) / 0.05, 0.0, 1.0)
-		var w := clampf((t - 0.12 * step) / (1.0 - 0.12 * step), 0.0, 1.0) if rise > 0.0 else minf(t / (1.0 - 0.10 * step), 1.0)
-		var e := w * w * (3.0 - 2.0 * w)
-		s = a + (b - a) * e + _out_s[i] * (_keep.x * w * (1.0 - w) * (1.0 - w)) - _in_s[i] * (_keep.y * w * w * (1.0 - w))
-		s.y = from_y + rise * (smoothstep(0.0, lerpf(0.6, 0.34, step), t) if rise > 0.0 else smoothstep(lerpf(0.3, 0.55, step), 1.0, t))
-		var arc := smoothstep(0.0, 0.44, t) * (1.0 - smoothstep(0.46, 1.0, t))
-		over = arc * (_high[i] + absf(rise) * 0.30)
-		s.y += over
+		_rise[i] = rise if t < 0.08 else lerpf(_rise[i], rise, 1.0 - exp(-24.0 * dt))        # the place where it lands may change to another stair
+		rise = _rise[i]
+		var e := t * t * (3.0 - 2.0 * t)
+		s = a + (b - a) * e + _out_s[i] * (_keep.x * t * (1.0 - t) * (1.0 - t)) - _in_s[i] * (_keep.y * t * t * (1.0 - t))
+		over = _arc(t) * _high[i]
+		var up_now := _height(i, t, rise)
+		if _hop[i] == INF: _hop[i] = _was_up[i] - up_now                                  # after a new look the paw goes on from where it is
+		_hop[i] *= exp(-18.0 * dt)
+		s.y = from_y + up_now + _hop[i] * (1.0 - smoothstep(0.7, 1.0, t))
+		_was_up[i] = s.y - from_y
+		if _from_air[i] and from_y > 0.05: s.z -= sin(PI * t) * 0.4 * from_y          # from the face to the floor: around, not through the chest
 		n = _inv.basis * up[i].lerp(_goal_up[i], smoothstep(0.3, 0.8, t))
-		d = _inv.basis * (_way_from[i].lerp(_way_to[i], e))
+		var yaw_a := _inv.basis * _way_from[i]
+		var yaw_b := _inv.basis * _way_to[i]
+		d = _heading(lerp_angle(atan2(-yaw_a.x, -yaw_a.z), atan2(-yaw_b.x, -yaw_b.z), e))
 		fold = smoothstep(0.0, 0.40, t) * (1.0 - smoothstep(0.42, 0.86, t)) * clampf(_high[i] / 0.03, 0.4, 1.35)
 		off = smoothstep(0.0, 0.14, t) * (1.0 - smoothstep(0.84, 1.0, t))
 		held[i] = 0.0
@@ -426,7 +497,7 @@ func _result(i: int, now: PackedVector3Array, dt: float) -> void:
 	var old := Vector3(flex[i], toe[i], 0.0)
 	flex[i] = roll - fold * (1.25 if front else 0.42)
 	toe[i] = off * ((flex[i] * 0.72 if front else -0.75 * fold + roll * 0.8) + 0.30 * smoothstep(0.6, 0.9, u[i]))
-	if state[i] == STEP: toe[i] = maxf(toe[i], 0.38 - asin(clampf((over + CatMotionRig.SOLE) / 0.0217, 0.0, 1.0)))       # the toes hang, but not into the floor
+	if state[i] == STEP: toe[i] = maxf(toe[i], _hang(over))
 	if _blend[i]:
 		_flex_rest[i] = old - Vector3(flex[i], toe[i], 0.0)
 		_blend[i] = 0
@@ -439,3 +510,8 @@ func _result(i: int, now: PackedVector3Array, dt: float) -> void:
 	foot[i] = q
 	place[i] = s + q * Vector3(0.0, CatMotionRig.SOLE, 0.0)
 	now[P.PAW + i] = s
+
+
+## How far the toes may hang down (-) when the sole is this high, without going into the floor.
+static func _hang(high: float) -> float:
+	return 0.38 - asin(clampf((high + CatMotionRig.SOLE) / 0.0217, 0.0, 1.0))

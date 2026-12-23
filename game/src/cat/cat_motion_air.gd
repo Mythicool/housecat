@@ -38,7 +38,7 @@ func gather(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32A
 	var rise := ((cat.jump.to as Vector3) - cat.global_position).y
 	var k := 0.42 + 0.58 * clampf(rise / 1.1, 0.0, 1.0)
 	if kind == &"hop": k = 0.32
-	var open := smoothstep(0.66, 1.0, r)
+	var open := smoothstep(0.55, 1.2, r)
 	var sink := smoothstep(0.0, 0.6, r) * (1.0 - open * 0.8)
 	goal[P.HIPS] += Vector3(0.0, -0.092 * k * sink, 0.016 * sink)
 	goal[P.TURN].x = -0.05 * sink + open * k * (0.75 if kind != &"pounce" else 0.2)
@@ -48,7 +48,7 @@ func gather(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32A
 	goal[P.BEND] = Vector3(0.35, 0.18, 0.0)
 	goal[P.TAIL_UP] = Vector3(-0.35, -0.1, 0.3)
 	goal[P.EARS] = Vector3(0.5, 0.2, 0.5)
-	if open > 0.35 and k > 0.6 and kind != &"pounce":
+	if open > 0.10 and k > 0.6 and kind != &"pounce":
 		for i in [1, 3]:
 			free[i] = 1
 			goal[P.PAW + i] = Vector3(-0.034 if i == 1 else 0.034, 0.095, -0.165)
@@ -87,7 +87,7 @@ func fly(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32Arra
 	var planned := not cat.jump.is_empty() and float(cat.jump.time) > 0.0
 	var kind: StringName = cat.jump.kind if planned else &"fall"
 	var u := _time / maxf(_time + left, 0.05)
-	var to: Vector3 = cat.jump.to if planned else cat.global_position + Vector3(v.x, v.y - 0.5 * CatArc.G * left, v.z) * left
+	var to: Vector3 = cat.jump.to if planned else inv.affine_inverse().origin + Vector3(v.x, v.y - 0.5 * CatArc.G * left, v.z) * left
 	var hit := maxf(-(v.y - CatArc.G * left), 0.0)                     # speed downwards when it lands
 	var wall := kind == &"cling" or kind == &"catch"
 	# the body points where it flies, and lands with the front paws first

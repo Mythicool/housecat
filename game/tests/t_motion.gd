@@ -526,7 +526,9 @@ class Judge extends RefCounted:
 	var part := ""
 	var first := [Vector3.INF, Vector3.INF, Vector3.INF, Vector3.INF]
 	var slide := 0.0
+	var slide_at := ""
 	var deep := 0.0
+	var deep_at := ""
 	var high := 0.0
 	var steps := 0
 	var was := {}
@@ -569,7 +571,8 @@ class Judge extends RefCounted:
 
 	func _picture() -> void:
 		n += 1
-		if World.arg("trace") == part and n % t.per == 0: _trace()
+		if World.arg("trace") == part and n % t.per == 0 and not World.args.has("leg"): _trace()
+		if World.arg("trace") == part and World.args.has("leg"): _trace_leg(int(World.arg("leg")))
 		cost.append(m.cost_usec / 1000.0)
 		all.append(m.cost_usec / 1000.0)
 		for i in 4:
@@ -578,20 +581,30 @@ class Judge extends RefCounted:
 				if first[i] != Vector3.INF: steps += 1
 				first[i] = Vector3.INF
 			elif first[i] == Vector3.INF: first[i] = p
-			else: slide = maxf(slide, (p as Vector3).distance_to(first[i]))
+			elif (p as Vector3).distance_to(first[i]) > slide:
+				slide = (p as Vector3).distance_to(first[i])
+				slide_at = "leg %d, %s %d" % [i, m.title, n]
 			if cat.mode == Cat.Mode.GROUND:
 				var sole: Vector3 = p - Vector3(0.0, CatMotionRig.SOLE + CatMotionRig.TIP.y, 0.0)
 				var h := cat.ray(sole + Vector3.UP * 0.12, sole + Vector3.DOWN * 0.1)
 				if not h.is_empty() and h.position.y < sole.y + 0.05:
-					deep = maxf(deep, h.position.y - sole.y)
+					if h.position.y - sole.y > deep:
+						deep = h.position.y - sole.y
+						deep_at = "leg %d, %s %d" % [i, m.title, n]
 					if m.paws.state[i] == CatMotionPaws.DOWN: high = maxf(high, sole.y - h.position.y)
 			_joints(i)
 
 	## One line for each picture: --trace=walk
 	func _trace() -> void:
 		var line := "%3d %s v%.2f turn%+.1f ph%.2f at %s " % [n, m.title, cat.speed, cat.turn, m.gait.phase, str((m._x.origin * 1000.0).round())]
-		for i in 4: line += "| %s u%.2f z%+.3f y%.3f miss%.0f k%.0f " % ["DSH"[m.paws.state[i]], m.paws.u[i], m.paws.place[i].z, m.paws.place[i].y, m.rig.miss[i] * 1000.0, rad_to_deg(m.rig.joint_angle(i, 0))]
+		for i in 4: line += "| %s u%.2f z%+.3f y%.3f by%.0f o%.0f " % ["DSH"[m.paws.state[i]], m.paws.u[i], m.paws.place[i].z, m.paws.place[i].y, m.rig.miss_by[i] * 1000.0, m.rig.opening(i)]
 		print(line)
+
+	## Everything about one leg: --trace=stairs --leg=0
+	func _trace_leg(i: int) -> void:
+		var r := m.rig
+		print("%3d %s %s u%.2f place %s root %s tip %s by %.0f open %.0f grip %.2f toe %.2f flex %.2f foot %s" % [n, m.title, "DSH"[m.paws.state[i]], m.paws.u[i], str((m.paws.place[i] * 1000.0).round()),
+			str((r.root[i] * 1000.0).round()), str((m._x * r.tip[i] * 1000.0).round()), r.miss_by[i] * 1000.0, r.opening(i), m.paws.grip[i], m.paws.toe[i], m.paws.flex[i], str((r.sole[i].get_euler() * 57.3).round())])
 
 	func _joints(i: int) -> void:
 		var ids: PackedInt32Array = m.rig._leg[i]
@@ -627,7 +640,7 @@ class Judge extends RefCounted:
 
 	func tell(limit: float) -> void:
 		var mm := 1000.0
-		t.expect(slide < OFF_FLOOR and deep < OFF_FLOOR and high < 0.006, "%s: standing paws move %.1f mm at most, %.1f mm into the floor, %.1f mm above it (%d steps)" % [part, slide * mm, deep * mm, high * mm, steps])
+		t.expect(slide < OFF_FLOOR and deep < OFF_FLOOR and high < 0.006, "%s: standing paws move %.1f mm at most (%s), %.1f mm into the floor (%s), %.1f mm above it (%d steps)" % [part, slide * mm, slide_at, deep * mm, deep_at, high * mm, steps])
 		t.expect(worst < limit and pops == 0 and wrong == 0, "%s: a knee turns %.0f degrees in 1/60 s at most (%s, %s, limit %.0f), %d jumps, %d wrong bends" % [part, worst, worst_name, worst_at, limit, pops, wrong])
 
 	func finish() -> void:

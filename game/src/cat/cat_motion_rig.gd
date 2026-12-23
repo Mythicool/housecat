@@ -51,6 +51,7 @@ var _blade_at := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, V
 var _long: Array[PackedFloat32Array] = []        ## lengths of the three pieces of each leg
 var _fix: Array[Array] = []                      ## turns the direction of each piece in the rest pose to -z
 var _low := PackedVector3Array()                 ## direction of the third piece in the rest pose
+var _open := PackedFloat32Array([0.1, 0.1, 0.1, 0.1])       ## from the first to the third joint of each leg
 var _down := 0.0                                 ## how far the hips come down for a paw, and how far the chest does
 var _sink := 0.0
 var _bend := 0.0                                 ## angle between thigh and third piece in the rest pose
@@ -179,19 +180,21 @@ func stretch_neck(to: Vector3, amount: float) -> void:
 
 # --- the legs ---
 
-var _over := Quaternion.IDENTITY                 ## turn of the shoulder blade, from the last call of _shoulder_at
+var _swung := 0.0                                ## turn and place of the shoulder blade on the ribs, from the last call of _shoulder_at
+var _moved := Vector3.ZERO
 
 
 ## The shoulder blade swings with the paw, glides along the ribs, and is pushed up when the leg is folded or loaded. Returns the place of the shoulder joint.
 func _shoulder_at(i: int, at: Vector3, lift: float) -> Vector3:
 	var w := chest.inverse() * (at - chest_at) - _hang[i]
-	var s := clampf((atan2(-w.z, -w.y) - _angle0) * SCAPULA, -0.62, 0.85) if w.y < 0.05 else 0.85
-	var move := Vector3(0.0, clampf((_far0 - w.length()) * 0.30 + lift, -0.009, 0.021), clampf(-s * 0.030, -0.012, 0.012))
-	_over = chest * Quaternion(Vector3.RIGHT, s)
-	turns[_blade[i]] = Quaternion(Vector3.RIGHT, s)
-	root[i] = chest_at + chest * (_hang[i] + move)
-	_blade_at[i] = _blade_rest[i] + move
-	return root[i] + _over * _shoulder[i]
+	_swung = clampf((atan2(-w.z, -w.y) - _angle0) * SCAPULA, -0.62, 0.85) if w.y < 0.05 else 0.85
+	_moved = Vector3(0.0, clampf((_far0 - w.length()) * 0.30 + lift, -0.009, 0.021), clampf(-_swung * 0.030, -0.012, 0.012))
+	return chest_at + chest * (_hang[i] + _moved + Quaternion(Vector3.RIGHT, _swung) * _shoulder[i])
+
+
+## Where the hip joint or the shoulder joint would be if the paw stood at a place.
+func joint_for(i: int, at: Vector3) -> Vector3:
+	return hips_at + hips * _hang[i] if i & 1 == 0 else _shoulder_at(i, at, 0.0)
 
 
 ## Bends leg i so that the joint above its toes comes to "at".
@@ -205,20 +208,27 @@ func leg(i: int, at: Vector3, foot: Quaternion, lay: float, flat: float, flex: f
 	var side := -1.0 if i < 2 else 1.0
 	var ids := _leg[i]
 	var from: Vector3
-	if front: from = _shoulder_at(i, at, lift)
+	var over := hips
+	if front:
+		from = _shoulder_at(i, at, lift)
+		over = chest * Quaternion(Vector3.RIGHT, _swung)
+		turns[_blade[i]] = Quaternion(Vector3.RIGHT, _swung)
+		root[i] = chest_at + chest * (_hang[i] + _moved)
+		_blade_at[i] = _blade_rest[i] + _moved
 	else:
-		_over = hips
 		from = hips_at + hips * _hang[i]
 		root[i] = from
 	var l1 := _long[i][0]
 	var l2 := _long[i][1]
 	var l3 := _long[i][2]
-	var x := _over * Vector3.RIGHT
+	var x := over * Vector3.RIGHT
 	var way := at - from
 	var far := maxf(way.length(), 0.02)
 	var full := reach[i]
-	if far > full - 0.002 and grip > 0.0:
-		var roll := clampf((far - full + 0.002) / 0.0205, 0.0, 1.15) * grip
+	var stretch := far - full + 0.014
+	if stretch > 0.0 and grip > 0.0:
+		stretch -= 0.012 * (1.0 - exp(-stretch / 0.012))
+		var roll := minf(stretch / 0.0205, 1.15) * grip
 		at += foot * TIP - foot * (Quaternion(Vector3.RIGHT, -roll) * TIP)
 		toe -= roll
 		way = at - from
@@ -247,6 +257,7 @@ func leg(i: int, at: Vector3, foot: Quaternion, lay: float, flat: float, flex: f
 		low = d * c3 + across * sqrt(1.0 - c3 * c3)
 		way = at - low * l3 - from
 	far = clampf(way.length(), absf(l1 - l2) + 0.004, l1 + l2 - 0.0008)
+	_open[i] = far
 	d = way.normalized()
 	var bend := x.cross(d) if not front else d.cross(x)
 	bend += x * (side * out)
@@ -260,7 +271,7 @@ func leg(i: int, at: Vector3, foot: Quaternion, lay: float, flat: float, flex: f
 	var b := (Basis.looking_at(d * far - knee, hinge + foot_x * 0.6) * (fix[1] as Basis)).get_rotation_quaternion()
 	var e := (Basis.looking_at(low, foot_x + hinge * 0.25) * (fix[2] as Basis)).get_rotation_quaternion()
 	var f := foot * Quaternion(Vector3.RIGHT, toe)
-	turns[ids[0]] = _over.inverse() * a
+	turns[ids[0]] = over.inverse() * a
 	turns[ids[1]] = a.inverse() * b
 	turns[ids[2]] = b.inverse() * e
 	turns[ids[3]] = e.inverse() * f
@@ -289,6 +300,8 @@ func write(tail: PackedInt32Array) -> void:
 	for b in tail: skel.set_bone_pose_rotation(b, turns[b])
 
 
-## Angle of a knee, an elbow, a heel or a wrist, for the tests. joint 0: knee or elbow, 1: heel or wrist.
-func joint_angle(i: int, joint: int) -> float:
-	return turns[_leg[i][joint + 1]].get_angle()
+## How far a knee or an elbow is open, in degrees. 180 = straight. For the tests.
+func opening(i: int) -> float:
+	var a := _long[i][0]
+	var b := _long[i][1]
+	return rad_to_deg(acos(clampf((a * a + b * b - _open[i] * _open[i]) / (2.0 * a * b), -1.0, 1.0)))
