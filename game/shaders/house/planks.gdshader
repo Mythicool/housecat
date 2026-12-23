@@ -2,6 +2,7 @@ shader_type spatial;
 // A floor of single oak planks. The texture holds eight different boards side by side. Every plank of the floor cuts its own piece out of one of them,
 // with its own shade, shine and a tiny tilt, so the pattern never repeats and the light breaks from plank to plank as on a real floor. UV is in metres, planks run along u.
 render_mode diffuse_burley, specular_schlick_ggx;
+#include "res://shaders/house/gi.gdshaderinc"
 
 uniform sampler2D tex_col : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D tex_relief : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -80,5 +81,13 @@ void fragment() {
 	SPECULAR = mix(0.5, 0.05, open);
 	AO = r.w * (1.0 - 0.8 * open);
 	AO_LIGHT_AFFECT = 0.6;
+	vec3 flat_n = NORMAL;
 	NORMAL = normalize(NORMAL + TANGENT * slope.x + BINORMAL * slope.y);
+	if (gi_on > 0.5) {
+		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		vec4 irr, rad;
+		gi_all(wp, normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz), normalize((INV_VIEW_MATRIX * vec4(flat_n, 0.0)).xyz), normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), ROUGHNESS, irr, rad);
+		IRRADIANCE = irr;
+		RADIANCE = rad;
+	}
 }

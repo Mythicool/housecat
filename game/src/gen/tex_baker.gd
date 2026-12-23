@@ -23,7 +23,6 @@ static var times := {}           ## name -> [milliseconds to translate, millisec
 
 ## Starts to translate many textures at once, without waiting.
 static func warm(list: Array) -> void:
-	DirAccess.make_dir_recursive_absolute(CACHE)
 	for n: StringName in [&"finish"] + list:
 		if _pipes.has(n) or _tasks.has(n) or _source(n) == "": continue
 		_pipes[n] = []
@@ -99,6 +98,11 @@ static func _vec(src: String, key: String, fallback: Vector2) -> Vector2:
 
 ## Runs in a worker thread.
 static func _translate(name: StringName, src: String) -> void:
+	_pipes[name] = translate_text(name, src)
+
+## Turns GLSL text into [shader, pipeline]. The result of the first half is kept in user://cache, so it is quick at the next start. Works in any thread. Empty after a mistake.
+static func translate_text(name: String, src: String) -> Array:
+	DirAccess.make_dir_recursive_absolute(CACHE)
 	var rd := RenderingServer.get_rendering_device()
 	var t0 := Time.get_ticks_msec()
 	var file := CACHE + "%s_%s.spv" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
@@ -109,8 +113,8 @@ static func _translate(name: StringName, src: String) -> void:
 		s.source_compute = src
 		spv = rd.shader_compile_spirv_from_source(s)
 		if spv.compile_error_compute != "":
-			push_error("SHADER ERROR in shaders/tex/%s: %s" % [name, _explain(spv.compile_error_compute, src)])
-			return
+			push_error("SHADER ERROR in %s: %s" % [name, _explain(spv.compile_error_compute, src)])
+			return []
 		for old in DirAccess.get_files_at(CACHE):
 			if old.begins_with(name + "_") and old.length() == file.get_file().length(): DirAccess.remove_absolute(CACHE + old)
 		var f := FileAccess.open(file, FileAccess.WRITE)
@@ -119,7 +123,7 @@ static func _translate(name: StringName, src: String) -> void:
 	var sh := rd.shader_create_from_spirv(spv)
 	var pipe := rd.compute_pipeline_create(sh)
 	times[name] = [t1 - t0, Time.get_ticks_msec() - t1]
-	_pipes[name] = [sh, pipe]
+	return [sh, pipe]
 
 ## Adds the text of the wrong lines to a message of the translator.
 static func _explain(msg: String, src: String) -> String:

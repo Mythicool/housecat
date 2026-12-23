@@ -88,3 +88,43 @@ zoomies={
 "type": "float",
 "value": 0.0
 }
+gi_r={
+"type": "sampler3D",
+"value": ""
+}
+gi_g={
+"type": "sampler3D",
+"value": ""
+}
+gi_b={
+"type": "sampler3D",
+"value": ""
+}
+gi_far={
+"type": "sampler3D",
+"value": ""
+}
+gi_paint={
+"type": "sampler3D",
+"value": ""
+}
+gi_view={
+"type": "sampler2DArray",
+"value": ""
+}
+gi_on={
+"type": "float",
+"value": 0.0
+}
+sky_up={
+"type": "vec3",
+"value": Vector3(0.4, 0.4, 0.4)
+}
+sky_side={
+"type": "vec3",
+"value": Vector3(0.4, 0.4, 0.4)
+}
+sky_down={
+"type": "vec3",
+"value": Vector3(0.4, 0.4, 0.4)
+}

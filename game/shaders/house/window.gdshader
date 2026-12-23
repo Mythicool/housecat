@@ -1,6 +1,7 @@
 shader_type spatial;
 // Window glass. It reflects the room, darkens the bright garden a little (as a camera filter would), and grows ice ferns in its corners. UV: metres from the lower left corner, UV2: size of the pane.
 render_mode blend_premul_alpha, depth_draw_never, cull_disabled, specular_schlick_ggx, shadows_disabled;
+#include "res://shaders/house/gi.gdshaderinc"
 
 global uniform vec3 sun_dir;
 global uniform vec3 sun_color;
@@ -61,4 +62,10 @@ void fragment() {
 	float take = mix(filter_day * (1.0 - night), 1.0, 0.75 * f);
 	ALPHA = clamp(1.0 - (1.0 - take) * (1.0 - cover), 0.0, 1.0);
 	PREMUL_ALPHA_FACTOR = 1.0;
+	if (gi_on > 0.5) {
+		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+		IRRADIANCE = vec4(gi_light(wp + wn * 0.18, n), 1.0);
+		RADIANCE = vec4(gi_mirror(wp + wn * 0.18, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), n), ROUGHNESS), 1.0);
+	}
 }
