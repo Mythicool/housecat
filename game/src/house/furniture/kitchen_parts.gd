@@ -138,6 +138,7 @@ static func _shadow(root: Node3D, title: String, v: PackedVector3Array, idx: Pac
 	i.mesh = m
 	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if Kit.keep: i.set_meta(&"dark", [v, idx])
 	root.add_child(i)
 
 

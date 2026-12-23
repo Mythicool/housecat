@@ -42,6 +42,7 @@ var frame := Transform3D.IDENTITY
 var tint := Color.WHITE
 var grain := -1                   ## axis of the grain for box and slab: 0 x, 1 y, 2 z, -1 the longest side
 var shift := true                 ## false: textures start at the origin (tiles, bricks)
+static var keep := false          ## while the rooms are built: a node remembers its kit, so that RoomShadows can put all shadows of a room into one mesh
 var _bufs := {}                   ## Material -> Buf
 var _parts := 0
 
@@ -570,6 +571,7 @@ func build(parent: Node, name := "Kit", at := HERE, shadow := true) -> MeshInsta
 	i.transform = at
 	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED        # bounce light comes from the solid boxes, not from the detailed mesh
 	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if keep and shadow: i.set_meta(&"kit", self)
 	if parent: parent.add_child(i)
 	return i
 

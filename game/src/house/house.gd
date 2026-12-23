@@ -4,6 +4,7 @@ extends Node3D
 
 var doors := {}                  ## name of the opening -> Door
 var garden: Garden
+var shadows: RoomShadows          ## one shadow mesh for each room, and which rooms sun and moon reach
 var view: VisibleRooms            ## which rooms are drawn. Loose things join their room with view.attach(room, node)
 
 

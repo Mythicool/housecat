@@ -44,6 +44,7 @@ func _link(run: String, at: float, from: float, to: float, door: StringName) -> 
 ## The node is hidden together with this room.
 func attach(room: StringName, node: Node3D) -> void:
 	_extra.get_or_add(room, []).append(node)
+	if node is RigidBody3D and World.house.shadows: World.house.shadows.follow(node, room)
 	node.visible = _left.get(room, 1.0) > 0.0
 
 

@@ -138,7 +138,9 @@ func place(parent: Node, title := "") -> MeshInstance3D:
 		_shade.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_shade.cull_mode = BaseMaterial3D.CULL_DISABLED              # cloth and leaves have one side only
 	s.surface_set_material(0, _shade)
-	node.add_child(_instance(s, "Shadow", GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY))
+	var shadow := _instance(s, "Shadow", GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	if Kit.keep: shadow.set_meta(&"dark", d.dark)
+	node.add_child(shadow)
 	return node
 
 
