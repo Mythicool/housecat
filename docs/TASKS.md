@@ -9,7 +9,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T03 | Cat controller, jumps, climbing, camera | `src/cat` (all but cat_body*, cat_motion*) | - | running |
 | T04 | Cat motion: gaits, poses, tail, ears, breathing | `src/cat/cat_motion*` | T02 T03 | open |
 | T05 | Kitchen and living room furniture | `src/house/rooms`, `src/house/furniture` | T01 | open |
-| T06 | Sound: synth, steps, impacts, purr, meows, house, music | `src/audio` | - | open |
+| T06 | Sound: synth, steps, impacts, purr, meows, house, music | `src/audio`, `shaders/audio` | - | running |
 | T07 | Loose things, breaking, spills, paw, mouth | `src/props`, `src/cat/cat_paw.gd` | T01 T03 | open |
 | T08 | Human body and walking | `src/human` | T02 | open |
 | T09 | Needs, mischief, wishes, notes, prompts, menus, save | `src/sim`, `src/ui` | T03 | open |
