@@ -13,8 +13,8 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T06 | Sound: synth, steps, impacts, purr, meows, house, music | `src/audio`, `shaders/audio` | - | done |
 | T07 | Loose things, breaking, spills, paw, mouth, things to use | `src/props`, `src/cat/cat_paw.gd`, `cat_mouth.gd`, `cat_use.gd` | T01 T03 | done |
 | T08 | Human body and walking. T08a the body and T08b the motion: done, Robin is in the game. T08c way, doors, holding things and the cat: done, orders in `docs/briefs/T08_plan.md` | `src/human` | T02 | done |
-| T09 | Needs, mischief, wishes, notes, prompts, menus, save | `src/sim`, `src/ui` | T03 | open |
-| T10 | Human mind: day plan, senses, reactions, speech | `src/human` | T08 T07 | open |
+| T09 | Needs, mischief, wishes, notes, prompts, menus, save | `src/sim`, `src/ui` | T03 | running |
+| T10 | Human mind: day plan, senses, reactions, speech | `src/human` | T08 T07 | running, see `docs/briefs/T10.md` |
 | T11 | Bedroom, bath, office, hall, utility: drafts by Codex (`docs/briefs/codex`), checked and finished | `src/house/rooms`, `src/house/furniture` | T05 | done |
 | T12 | Set pieces: fir tree, robot vacuum, curtains, toilet paper, running tap, then keyboard, piano, television, record player, blanket. See `docs/briefs/T12.md` | `src/props/set` | T07 T11 | pieces 1 to 9 done and tested. Open: blanket on the bed, laptop, speed at 2560 x 1440 |
 | T15 | Speed of the house: 60 pictures per second or more in every room by day and in the evening (lowest: kitchen, 67 at 13 and 69 at 19 o'clock), and a test that lists every stutter (`t_stutter`). Left for the owner of the props: the first spill costs 75 to 110 ms | `src/house/*.gd` (shadows, lamps, view) | T07 T11 | done |
@@ -22,7 +22,8 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T14 | Outside reviews by Gemini (pictures, sounds) and Codex (code) | docs/reviews | T13 | open |
 | T16 | Smokey looks like a plush gray cat from the camera of the game: colour, fur, outline, paws, rest poses. See `docs/briefs/T16.md` | `src/cat/cat_body*`, `shaders/cat` | T02 | done |
 | T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | done: 24 real faults, 23 repaired, first start still freezes 3 s (sound 3) |
+| T18 | Loose ends of the second round: stutter at the first break, loaf pose, cat in full sun, blanket, speed of set pieces. See `docs/briefs/T18.md` | see brief | T12 T16 T17 | open |
 
-## Who works now (2026-12-23, 15:00)
-The user changed the Claude account at 14:35. One new main session leads, and five sessions work side by side in this folder: T08c, T12, T15, T16, T17. When one of them ends, the main session starts T09.
-The older sessions of this project ("House-cat life simulator", "Project resume", "Handoff continuation", "Housecat T08c" on the other account) must not go on: their work is in the list above. A session that wakes up and is not named here stops and tells the user.
+## Who works now (2026-12-23, 17:20)
+T09 and T10, side by side. T08c, T12, T15, T16 and T17 have ended. T18 comes next.
+The sessions of this project on the other account must not go on: their work was finished here. A session that wakes up and is not named here stops and tells the user.

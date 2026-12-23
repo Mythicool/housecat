@@ -5,22 +5,20 @@
 On 2026-12-23 the user also said: "start a new session before starting T08".
 It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The parts: `docs/ARCHITECTURE.md`. The board: `docs/TASKS.md`. The diary: `docs/LOG.md`.
 
-## Where it stands (2026-12-23)
-- Done and committed: house with seven furnished rooms, light, snow, cat body, cat motion, cat controls, all sound, 359 loose things that fall, break and spill, paw, mouth, and the key `use` (eat, drink, scratch, open, sleep, litter, knead).
-- Begun: the human (T08). Body (T08a) and motion (T08b) are finished: Robin stands in the kitchen, and code can let them walk, sit, lie, bend, reach, look and do small plays. Nobody gives these orders yet: Robin only stands, shifts the weight and blinks.
-- Missing: needs, score, wishes, menus, saving (T09), the mind of the human (T10), set pieces (T12), Windows build (T13).
+## Where it stands (2026-12-23, 17:20)
+- Done and committed: house with seven furnished rooms, light, snow, the cat (plush gray coat since T16), its motion and controls, all sound, 359 loose things, paw, mouth, things to use, Robin with body, motion, way finding, doors and hands, nine set pieces (fir tree, robot vacuum, curtains, toilet paper, taps, piano, keyboard, television, record player), 23 repaired faults, every room at 67 pictures per second or more.
+- Missing: needs, score, wishes, menus, saving (T09), the mind of Robin (T10), loose ends (T18), whole game (T13), outside reviews (T14).
 
-## Who works now (2026-12-23, 15:00)
-The user changed the Claude account at 14:35. One main session leads. Five sessions work side by side in this folder, each has a brief in `docs/briefs/`: T08c (Robin finds the way), T12 (set pieces), T15 (speed and stutter), T16 (the looks of the cat), T17 (28 faults from the Codex review).
-The older sessions of this project, also those on the other account, must not go on. Their work was moved to these five.
+## Who works now
+T09 and T10, side by side, briefs in `docs/briefs/`. Both wait for the new five-hour limit at 18:40 when it is needed. The sessions of this project on the other account must not go on, their work was finished here.
 
-## First Windows build (2026-12-23, 14:51, commit d7bc5ce)
-`build/Housecat/Housecat.exe`, 106 MB, not in git. `bash tools/export.sh` builds it from the last commit in 50 s. `bash tools/play_build.sh` plays it with `t_demo`: 4 ok, the cat runs and pushes a mug off the table. The start takes 11 s. Not tried by hand: mouse and window of a person. It has no title, no menu and no key to leave it yet (T09), so one closes it with Alt+F4.
+## Windows build (2026-12-23, 17:05, commit ebe0df6)
+`build/Housecat/Housecat.exe`, 107 MB, not in git. `bash tools/export.sh` builds it from the last commit, `bash tools/play_build.sh` plays it: 4 ok. Not tried by hand: mouse and window of a person. No title, no menu, no key to leave it until T09 brings them (Alt+F4).
 
 ## Next 3 steps
-1. When one of the five ends: check its result against its brief, then start T09 (needs, score, wishes, menus, saving), brief `docs/briefs/T09.md`, in a new session. `World.sim.take(need, amount)` is already called by the things to use.
-2. When T08c is done: write the brief for T10 (the mind of Robin) and start it. A session that ends early leaves its state in its brief under "STATE", start a fresh one with the same brief.
-3. Build a new Windows version after every finished task (`bash tools/export.sh`) and play it with `t_demo`. Then T13 and T14 as on the board.
+1. When T09 or T10 ends: check its result against its brief (tests side by side with `tools/side.sh`, look at its sheets), then build and play a new Windows version. A session that ended early has its state in its brief under "STATE": start a fresh one with the same brief.
+2. Start T18 (`docs/briefs/T18.md`), small loose ends, as soon as one of them has ended.
+3. Then T13 (a bot plays the whole game) and T14 (reviews by Codex and Gemini). Stop at 80 percent of the weekly limit, the user needs the rest.
 
 ## How to work here
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
@@ -30,10 +28,9 @@ The older sessions of this project, also those on the other account, must not go
 - The disk D: has 18 GB left. Keep `shots/` small.
 
 ## Speed
-With all things and the cat: 56 to 101 pictures per second at 2560 x 1440 while other programs kept two cores busy. That was before T15. Now every view needs at most 1560 draws with cat and Robin (`t_shadows`), the limit is 2500. The kitchen at 19 o'clock went from 45 to 52 pictures per second, all other rooms are above 60.
+At 2560 x 1440 with cat and Robin: kitchen 67 by day and 69 in the evening, all other rooms 72 to 102 (T15). Compare only with `QUIET=1`, old and new directly one after the other.
 
 ## Known errors
-- `Failed to compress SPIR-V into smolv`, then `Parameter "shader" is null`: one program read a file in `user://cache` while another one wrote it. Start again. T17 repairs it.
 - A release build keeps its messages in a buffer. When it is killed, the log is empty. `tools/play_build.sh` switches that off with an `override.cfg` beside the program.
 - Live bench: after a change of `shaders/human/shape.gdshaderinc` the old shape stays until `src/human/human_make.gd` is refreshed too.
 - `Workspace requires trust approval before starting a session.` It stopped new sessions on 2026-12-22. On 2026-12-23 a new session started without it. If it comes back, only the user can approve the folder. Never edit the trust settings.
