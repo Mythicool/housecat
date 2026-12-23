@@ -91,6 +91,7 @@ static func again() -> void:
 	var old := World.house.get_node_or_null(^"Living")
 	if old: old.free()
 	Plan.loose.clear()
+	LivingKit.forget()
 	for s: Dictionary in steps(): await s.run.call()
 	World.light.refresh()
 

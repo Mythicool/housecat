@@ -23,6 +23,7 @@ var _quiet := []                           ## [material, first triangle, last tr
 var _ghost_v := PackedVector3Array()
 var _ghost_tri := PackedVector3Array()
 static var _hash := ""
+static var _fresh := World.arg("fresh") != ""      ## --fresh=1 measures the first start: nothing is read from the cache and nothing is written
 static var _shade: StandardMaterial3D
 
 
@@ -30,8 +31,13 @@ static func start(title: String, at := Transform3D.IDENTITY) -> LivingKit:
 	var k := LivingKit.new()
 	k._title = title
 	k.frame = at
-	k.known = FileAccess.file_exists(k._file())
+	k.known = not _fresh and FileAccess.file_exists(k._file())
 	return k
+
+
+## Scripts have changed while the game runs (live bench): look at them again.
+static func forget() -> void:
+	_hash = ""
 
 
 func _file() -> String:
@@ -164,7 +170,7 @@ func _finish() -> Dictionary:
 		tri.append_array(Transform3D(Basis.IDENTITY, Vector3.ONE * v.size()) * keep)
 		v.append_array(b.v)
 	var d := {"seen": seen, "dark": [v, _index(tri)], "materials": _mats.size()}
-	if _title == "": return d
+	if _title == "" or _fresh: return d
 	DirAccess.make_dir_recursive_absolute(DIR)
 	for old in DirAccess.get_files_at(DIR):
 		if old.begins_with(_title + "_"): DirAccess.remove_absolute(DIR + old)

@@ -119,6 +119,18 @@ static func _drawer(l: Leaf, size: Vector3, white: Material, blanket: bool) -> v
 	if blanket:                                 # a folded wool blanket: the best bed in the house
 		for i in 3: LivingSoft.block(k, Vector3(0.52 - 0.02 * i, 0.034, 0.30), Kit.put(-0.12 + 0.01 * i, -0.012 - h * 0.5 + 0.032 + i * 0.033, size.z * 0.5 - 0.005 * i, 1.5 * i), Mats.of("knit", Color(0.55, 0.64, 0.68), 0.9),
 			{"radius": 0.016, "bulge": Vector3(0.004, 0.004, 0.004), "fold": 0.0040, "seed": 71 + i, "step": 0.05})
+		# its upper layer hangs out over the front, so everybody sees that somebody sleeps here
+		var fold := FastNoiseLite.new()
+		fold.frequency = 1.0
+		var edge := size.y * 0.5 + 0.010
+		var way := [Vector2(-0.012 - h * 0.5 + 0.120, 0.19), Vector2(-0.012 - h * 0.5 + 0.125, 0.07), Vector2(edge - 0.012, 0.030), Vector2(edge, 0.006), Vector2(edge - 0.012, -0.020), Vector2(edge - 0.07, -0.024), Vector2(edge - 0.145, -0.026)]
+		k.sheet(44, 24, func(u: float, v: float) -> Vector3:
+			var f := v * (way.size() - 1)
+			var i := mini(int(f), way.size() - 2)
+			var p: Vector2 = (way[i] as Vector2).cubic_interpolate(way[i + 1], way[maxi(i - 1, 0)], way[mini(i + 2, way.size() - 1)], f - i)
+			var hang := smoothstep(0.60, 1.0, v)
+			var x := (0.5 - u) * (0.42 - 0.03 * hang) - 0.04 + 0.03 * hang
+			return Vector3(x, p.x + hang * 0.022 * fold.get_noise_1d(u * 5.0) + 0.004 * fold.get_noise_2d(u * 14.0, v * 9.0), p.y - hang * (0.008 + 0.006 * sin(u * 19.0 + 1.5 * fold.get_noise_1d(u * 3.0)))), Kit.HERE, Mats.of("knit", Color(0.55, 0.64, 0.68), 0.9), Vector2(0.46, 0.40), 0.009)
 	k.build(l, "Looks")
 	l.solid(Vector3(size.x, size.y, 0.020), Vector3(0, 0, 0.004), &"wood", Color(0.90, 0.88, 0.85))
 	for s: float in [-1.0, 1.0]: l.solid(Vector3(0.012, h, size.z - 0.02), Vector3(s * (w - 0.012) * 0.5, -0.012, size.z * 0.5), &"wood")

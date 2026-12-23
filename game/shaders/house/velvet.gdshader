@@ -13,6 +13,7 @@ uniform float gain = 1.5;
 uniform float sheen = 1.0;                // strength of the bright edge
 uniform float brushed = 1.0;              // how much hands have ruffled it
 uniform vec4 claw[4];
+uniform float claw_way[4];                // 1 or -1: z + way * x runs around the corner without turning back
 uniform vec4 torn : source_color = vec4(0.63, 0.64, 0.50, 1.0);      // the backing that shows where the pile is gone
 varying vec3 place;
 varying vec3 pile;                        // direction of the fibres, view space
@@ -34,16 +35,25 @@ void fragment() {
 	float stroke = smoothstep(0.25, 0.75, p1) - 0.5 + 0.7 * (smoothstep(0.35, 0.65, p2) - 0.5);
 	vec2 lie = vec2(0.10, -0.24) + brushed * vec2(0.30, 0.42) * stroke + grain * 0.35;
 	hurt = 0.0;
+	float tear = 0.0;                         // a cut down to the dark cloth below
 	for (int i = 0; i < 4; i++) {
 		if (claw[i].w <= 0.0) continue;
 		vec3 d = (place - claw[i].xyz) / vec3(0.085, 0.17, 0.085);
 		float near = 1.0 - smoothstep(0.25, 1.0, length(d));
 		if (near <= 0.0) continue;
 		// claws pull downwards: long upright scratches that start and end at different heights
-		float side = (place.x + place.z) * 1.9;
+		float side = (place.x * claw_way[i] + place.z) * 1.9;
 		float s = texture(tex_relief, vec2(side * 1.3, place.y * 0.16 + 0.3 * claw[i].x)).x;
 		float f = texture(tex_relief, vec2(side * 4.1, place.y * 0.5)).y;
-		hurt = max(hurt, smoothstep(0.62 - 0.30 * claw[i].w * near, 0.72, s * 0.75 + f * 0.40 * near) * smoothstep(0.0, 0.35, near));
+		float worn = smoothstep(0.62 - 0.30 * claw[i].w * near, 0.72, s * 0.75 + f * 0.40 * near) * smoothstep(0.0, 0.35, near);
+		// single claws: four side by side, a finger apart, pulled down again and again at slightly different places
+		float lane = side * 50.0 + 0.30 * sin(place.y * 9.0 + 3.0 * claw[i].x) + 0.10 * sin(place.y * 47.0);
+		float id = floor(lane);
+		float from = fract(sin(id * 91.7 + claw[i].x * 13.0) * 437.5) - 0.5;
+		float line = 1.0 - smoothstep(0.05, 0.15 + 0.05 * from, abs(fract(lane) - 0.5 - 0.25 * from));
+		line *= step(0.42, fract(sin(id * 17.3) * 751.3)) * smoothstep(0.85, 0.60, abs(d.y * 0.85 + from * 1.1)) * smoothstep(0.02, 0.25, near);
+		tear = max(tear, line * claw[i].w);
+		hurt = max(hurt, worn);
 	}
 	lie += vec2(0.0, -0.5) * hurt;
 	vec3 n = normalize(NORMAL + (TANGENT * grain.x + BINORMAL * grain.y) * 0.5);
@@ -54,7 +64,9 @@ void fragment() {
 	vec3 a = c.rgb * tint.rgb * COLOR.rgb;
 	vec3 pale = mix(a, vec3(dot(a, vec3(0.2126, 0.7152, 0.0722))), 0.22) * 2.1 + 0.015;
 	a = mix(a * bright, pale, 0.62 * sheen * pow(flank, 6.0));
-	a = mix(a, torn.rgb * (0.55 + 0.6 * r.x), hurt * 0.8);
+	a = mix(a, torn.rgb * (0.40 + 0.75 * r.x), hurt * 0.62);
+	a = mix(a, a * 0.30 + vec3(0.014, 0.012, 0.008), tear);
+	hurt = max(hurt, tear * 0.6);
 	ALBEDO = a;
 	NORMAL = n;
 	ROUGHNESS = 1.0;

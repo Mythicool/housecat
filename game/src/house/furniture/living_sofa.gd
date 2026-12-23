@@ -5,6 +5,7 @@ extends RefCounted
 
 const GREEN := Color(0.50, 0.585, 0.355)
 const CORD := Color(1.45, 1.45, 1.45)            ## the cords along the seams: their pile is spread by the bend, so they look paler
+const SEAM := Color(0.62, 0.56, 0.52)             ## the cords of the leather chair are darker than its faces
 const HIDE := Color(0.53, 0.305, 0.175)
 const WIDE := 2.16
 const DEEP := 0.94
@@ -78,6 +79,7 @@ static func sofa(root: Node3D, at: Transform3D) -> void:
 		_threads(k, spots[i], int(spots[i].w * 34.0), i)
 		spots[i] = Vector4(p.x, p.y, p.z, spots[i].w)
 	velvet.set_shader_parameter("claw", spots)
+	velvet.set_shader_parameter("claw_way", PackedFloat32Array([-1.0, 1.0, 1.0, -1.0]))
 	_blanket(k, x)
 	k.place(root)
 	# solid boxes. The top of the seat lies a little below the cloth, so paws sink in
@@ -153,7 +155,7 @@ static func _blanket(k: LivingKit, x: float) -> void:
 static func armchair(root: Node3D, at: Transform3D) -> void:
 	var k := LivingKit.start("Armchair")
 	k.frame = at
-	var hide_ := Mats.of("leather", HIDE, 0.7)
+	var hide_ := Mats.of("leather", HIDE, 0.62)
 	var w := 0.84
 	var d := 0.86
 	var arm := 0.165
@@ -163,14 +165,20 @@ static func armchair(root: Node3D, at: Transform3D) -> void:
 		# rolled arms that lean outwards and slope down to the front
 		var a := LivingSoft.block(k, Vector3(arm, 0.43, d - 0.04), Kit.put(s * (w - arm) * 0.5, 0.385, 0.0, 0, 0, -s * 3.0), hide_, {"radius": 0.078, "bulge": Vector3(0.010, 0.010, 0.004), "fold": 0.0030, "seed": 7 + int(s),
 			"bend": func(p: Vector3, n: Vector3, u: Vector3) -> Vector3: return Vector3(s * 0.014 * smoothstep(0.2, 1.0, u.y), 0.030 * smoothstep(-0.4, 1.0, u.z) * smoothstep(-0.2, 1.0, u.y) - 0.012 * maxf(n.y, 0.0) * exp(-pow((p.z + 0.18) / 0.13, 2.0)), 0)})
-		a.piping(2, -1.0, 0.0038)
+		k.tint = SEAM
+		a.piping(2, -1.0, 0.0038).piping(2, 1.0, 0.0038)
+		k.tint = Color.WHITE
 	# curved back
 	var back := LivingSoft.block(k, Vector3(w - 0.09, 0.60, 0.17), Kit.put(0, 0.60, 0.335, 0, 12), hide_, {"radius": 0.075, "bulge": Vector3(0.008, 0.014, 0.022), "fold": 0.0045, "seed": 12,
 		"bend": func(p: Vector3, _n: Vector3, u: Vector3) -> Vector3: return Vector3(0, -0.030 * u.x * u.x * maxf(u.y, 0.0), -0.055 * u.x * u.x)})
-	back.piping(2, -1.0, 0.0038)
+	k.tint = SEAM
+	back.piping(2, -1.0, 0.0038).piping(2, 1.0, 0.0038)
+	k.tint = Color.WHITE
 	var seat := LivingSoft.block(k, Vector3(inner - 0.004, 0.16, 0.63), Kit.put(0, 0.40, -0.085, 0.8), hide_, {"radius": 0.040, "bulge": Vector3(0.004, 0.026, 0.014), "fold": 0.0060, "seed": 14, "step": 0.032,
 		"bend": func(p: Vector3, _n: Vector3, _u: Vector3) -> Vector3: return Vector3(0, -0.030 * exp(-(pow(p.x / 0.16, 2.0) + pow((p.z - 0.02) / 0.18, 2.0))) if p.y > 0.0 else 0.0, 0)})
+	k.tint = SEAM
 	seat.piping(1, 1.0, 0.0038).piping(1, -1.0, 0.0038)
+	k.tint = Color.WHITE
 	for c: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
 		k.lathe([[0.0, 0.0], [0.014, 0.0], [0.017, 0.004], [0.029, 0.120], [0.029, 0.176], [0.0, 0.176]], Vector3(c.x * (w * 0.5 - 0.09), 0, c.y * (d * 0.5 - 0.10)), Mats.of("walnut"), 0.002)
 	# brass nails along the front of the arms and below the seat

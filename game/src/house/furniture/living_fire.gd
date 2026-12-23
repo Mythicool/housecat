@@ -16,6 +16,8 @@ const SHELF_DEEP := 0.25                   ## how far the beam stands out of the
 ## hour -> strength, straight lines between
 const FIRE := [[0.0, 0.10], [4.5, 0.05], [6.8, 0.05], [7.3, 0.75], [9.5, 0.55], [12.0, 0.35], [15.5, 0.40], [16.6, 1.0], [22.6, 0.85], [23.4, 0.22], [24.0, 0.10]]
 
+static var _soot: ShaderMaterial
+
 var strength := 0.0
 var automatic := true
 var _flames: ShaderMaterial
@@ -138,7 +140,15 @@ func _clay_color(rng: RandomNumberGenerator, x: float, y: float) -> Color:
 
 ## Black with soot, narrower at the back, and its back wall leans forward.
 func _firebox(k: Kit) -> void:
-	var soot := Mats.of("brick", Color(0.20, 0.175, 0.16))
+	if _soot == null:
+		_soot = ShaderMaterial.new()
+		_soot.shader = load("res://shaders/house/living_soot.gdshader")
+		var t := TexBaker.get_set(&"brick")
+		_soot.set_shader_parameter("tex_col", t.albedo)
+		_soot.set_shader_parameter("tex_relief", t.relief)
+		_soot.set_shader_parameter("tile", t.tile)
+		_soot.set_shader_parameter("gain", t.gain)
+	var soot := _soot
 	var o := OPEN * Vector2(0.5, 1.0)
 	var f := -DEEP + 0.004
 	var b := -0.05
@@ -151,7 +161,7 @@ func _firebox(k: Kit) -> void:
 	k.quad(c1 + up + lean, c0 + up + lean, c0, c1, soot)
 	k.quad(a1 + up, c1 + up + lean, c1, a1, soot)
 	k.quad(c0 + up + lean, a0 + up, a0, c0, soot)
-	k.quad(c1, c0, a0, a1, Mats.of("brick", Color(0.30, 0.27, 0.25)))
+	k.quad(c1, c0, a0, a1, soot)
 	for s: float in [-1.0, 1.0]: k.quad(Vector3(s * o.x, o.y + 0.15, f if s > 0 else f + 0.10), Vector3(s * o.x, o.y + 0.15, f + 0.10 if s > 0 else f), Vector3(s * o.x, 0, f + 0.10 if s > 0 else f), Vector3(s * o.x, 0, f if s > 0 else f + 0.10), soot)
 
 
@@ -349,7 +359,7 @@ func _wood() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 13
 	for l: Array in [[-0.055, -0.050, 0.042, 5.0, -3.0], [0.030, -0.062, 0.038, -4.0, -5.0], [0.062, 0.020, 0.044, -8.0, 3.0], [-0.020, 0.040, 0.046, 3.0, 6.0], [-0.075, 0.025, 0.032, 9.0, 4.0], [0.015, -0.010, 0.030, -2.0, -4.0]]:
-		log_(k, rng, Kit.put(l[0], 0.030, l[1], rng.randf() * 360.0, l[4], l[3]), l[2], rng.randf_range(0.30, 0.37), rng.randf() < 0.6)
+		log_(k, rng, Kit.put(l[0], 0.030, l[1], rng.randf() * 360.0, l[4], l[3]), l[2], rng.randf_range(0.30, 0.37), rng.randf() < 0.25)
 	k.place(self)
 	Kit.solid(self, Vector3(0.29, 0.23, 0.29), k.frame * Kit.put(0, 0.115, 0), &"wood", Color(0.40, 0.29, 0.18))
 

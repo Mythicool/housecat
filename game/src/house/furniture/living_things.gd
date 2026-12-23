@@ -96,8 +96,8 @@ static func list(place: Callable) -> void:
 	for i in 3: put.call(&"plant_pot", Kit.put(-2.32 + i * 0.56, SILL_S, 5.055, i * 60.0), {"plant": ["cactus", "succulent", "ivy"][i], "size": [0.050, 0.044, 0.052][i]})
 	put.call(&"plant_pot", Kit.put(-6.655, SILL_W, 0.32, 20), {"plant": "ivy", "size": 0.052})
 	put.call(&"figure", Kit.put(-6.640, SILL_W, 1.30, -70), {"title": "glass bird", "worth": 18})
-	put.call(&"cushion", Kit.put(-2.36, SEAT + 0.19, 4.78, -78, 72), {"color": Color(0.44, 0.52, 0.42), "size": 0.42})
-	put.call(&"cushion", Kit.put(-2.16, SEAT + 0.17, 4.74, -66, 66), {"color": Color(0.90, 0.85, 0.74), "size": 0.38})
+	put.call(&"cushion", Kit.put(-2.04, SEAT + 0.185, 4.885, 7, 62, 2), {"color": Color(0.44, 0.52, 0.42), "size": 0.42})        # both lean on the window
+	put.call(&"cushion", Kit.put(-1.53, SEAT + 0.165, 4.880, -9, 58, -3), {"color": Color(0.90, 0.85, 0.74), "size": 0.38})
 	put.call(&"book", Kit.put(-1.25, SEAT, 4.74, 35), {"color": Color(0.70, 0.30, 0.18), "size": Vector3(0.135, 0.024, 0.20)})
 	# --- sofa and floor
 	t = place.call(&"sofa")
