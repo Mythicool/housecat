@@ -70,14 +70,14 @@ func _gather(roots: Array[Node], home: Node3D, bit: int) -> void:
 		var x := back * m.global_transform
 		if m.has_meta(&"dark"):
 			var d: Array = m.get_meta(&"dark")
-			tri.append_array(_shift(_triples(d[1]), v.size()))
+			tri.append_array(_shift(_triples(d[1]) if m.mesh.surface_get_material(0) == null else both_sides(_triples(d[1])), v.size()))
 			v.append_array(x * (d[0] as PackedVector3Array))
 		elif m.has_meta(&"kit"):
 			var k: Kit = m.get_meta(&"kit")
 			for mat: Material in k._bufs:
 				if _is_clear(mat): continue
 				var b: Kit.Buf = k._bufs[mat]
-				tri.append_array(_shift(b.tri, v.size()))
+				tri.append_array(_shift(both_sides(b.tri) if is_two_sided(mat) else b.tri, v.size()))
 				v.append_array(x * b.v)
 		else: continue
 		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY: m.queue_free()
@@ -90,7 +90,6 @@ func _gather(roots: Array[Node], home: Node3D, bit: int) -> void:
 	a[Mesh.ARRAY_INDEX] = PackedInt32Array(Array(tri.to_byte_array().to_float32_array()))
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-	mesh.surface_set_material(0, plain())
 	var i := MeshInstance3D.new()
 	i.name = "RoomShadow"
 	i.mesh = mesh
@@ -100,13 +99,15 @@ func _gather(roots: Array[Node], home: Node3D, bit: int) -> void:
 	home.add_child(i)
 
 
-static var _plain: StandardMaterial3D
-static func plain() -> StandardMaterial3D:
-	if _plain == null:
-		_plain = StandardMaterial3D.new()
-		_plain.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_plain.cull_mode = BaseMaterial3D.CULL_DISABLED            # cloth and leaves have one side only
-	return _plain
+## Cloth and leaves throw a shadow from both sides, all other things only from the side that one sees: a lamp shines out through its own housing.
+static func is_two_sided(mat: Material) -> bool:
+	if mat is ShaderMaterial and (mat as ShaderMaterial).shader: return (mat as ShaderMaterial).shader.code.contains("cull_disabled")
+	return mat is BaseMaterial3D and (mat as BaseMaterial3D).cull_mode == BaseMaterial3D.CULL_DISABLED
+
+
+## The same triangles once more, turned around.
+static func both_sides(tri: PackedVector3Array) -> PackedVector3Array:
+	return tri + Transform3D(Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(1, 0, 0)), Vector3.ZERO) * tri
 
 
 ## When the loose things have come to rest (Props.calm), every room gets one shadow for all of them.

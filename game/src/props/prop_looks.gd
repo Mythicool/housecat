@@ -64,14 +64,17 @@ static func _shade(k: Kit, l: Look) -> ArrayMesh:
 	var v := PackedVector3Array()
 	var tri := PackedVector3Array()
 	var parts := 0
+	var dark := PackedVector3Array()
 	for mat: Material in k._bufs:
 		if mat.resource_name in [&"glass", &"frosted"]: continue
 		var b: Kit.Buf = k._bufs[mat]
 		var base := float(v.size())
 		v.append_array(b.v)
-		tri.append_array(Transform3D(Basis.IDENTITY, Vector3(base, base, base)) * b.tri)
+		var here := Transform3D(Basis.IDENTITY, Vector3(base, base, base)) * b.tri
+		tri.append_array(here)
+		dark.append_array(RoomShadows.both_sides(here) if RoomShadows.is_two_sided(mat) else here)
 		parts += 1
-	l.dark_tri.append_array(Transform3D(Basis.IDENTITY, Vector3.ONE * l.dark_v.size()) * tri)
+	l.dark_tri.append_array(Transform3D(Basis.IDENTITY, Vector3.ONE * l.dark_v.size()) * dark)
 	l.dark_v.append_array(v)
 	if parts < 2: return null
 	var a := []

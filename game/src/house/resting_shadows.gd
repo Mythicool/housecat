@@ -49,7 +49,6 @@ func _build(things: Array[Prop]) -> void:
 	a[Mesh.ARRAY_INDEX] = PackedInt32Array(Array(tri.to_byte_array().to_float32_array()))
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE)
-	m.surface_set_material(0, RoomShadows.plain())
 	mesh = m
 
 
