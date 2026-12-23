@@ -209,6 +209,9 @@ func _let_go_arms(seconds: float) -> void:
 
 ## An arm without another job: on the thigh while Robin sits, else it hangs.
 func rest_arm(i: int, seconds: float) -> void:
+	if human.hands and human.hands.holds(i):
+		human.hands.take_up(i, seconds)
+		return
 	arms.give(i, HumanMotionArms.LAP if posture == &"sit" and _lap_in < 0.0 else HumanMotionArms.HANG, seconds)
 
 
@@ -332,7 +335,9 @@ func restart() -> void:
 	_then_roll = INF
 	arms.sits = false
 	stop_play()
-	for i in 2: arms.give(i, HumanMotionArms.HANG, 0.3)
+	for i in 2:
+		arms.give(i, HumanMotionArms.HANG, 0.3)
+		if human.hands and human.hands.holds(i): human.hands.take_up(i, 0.3)
 	_fresh = true
 
 

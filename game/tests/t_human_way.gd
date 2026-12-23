@@ -3,7 +3,7 @@ extends CatBench
 ##   TAG=hw bash tools/gd.sh 120 --audio-driver Dummy --resolution 320x180 -- --mods=core,gen,house,props,cat,human --auto=t_human_way --only=map
 ## Parts: see PARTS.     --film=door,mug,cat,fridge makes sheets at 640x480
 
-const PARTS := ["map", "trip", "doors", "leaves", "mug", "cat", "sees", "stations", "cost"]
+const PARTS := ["map", "trip", "doors", "leaves", "mug", "cat", "arm", "sees", "sleep", "cost"]
 
 const TOUR: Array[StringName] = [&"sink", &"washer", &"shower", &"basin", &"bookshelf", &"desk", &"wardrobe", &"bed", &"front_door", &"bookcase", &"window", &"fireplace", &"table", &"fridge"]
 
@@ -309,3 +309,275 @@ func _film_door() -> void:
 		robin.teleport(robin.map.near(a), atan2(a.x - b.x, a.z - b.z))
 		var view := [Vector3(1.0, 0.5, 2.2), Vector3(2.2, 0.95, 0.6), 50.0] if one[2] else [Vector3(3.9, 0.5, 2.3), Vector3(2.75, 0.95, 0.75), 55.0]
 		await shoot("door_" + one[0], b, [view], 12, 14, func() -> bool: return robin.trip.state != HumanTrip.WALK or robin.trip._hand != "")
+
+
+# --- hands ---
+
+## Waits for the end of the present order. Gives "" when it was done, "lost" or "late".
+func over(most := 25.0) -> String:
+	var end := [""]
+	var on := func(_o: StringName) -> void: end[0] = "lost"
+	robin.lost.connect(on)
+	judge.begin("order")
+	var t := 0.0
+	while robin.busy() and end[0] == "" and t < most:
+		await get_tree().process_frame
+		judge._picture()
+		pictures.append(robin.motion.cost_usec)
+		t += get_process_delta_time()
+	robin.lost.disconnect(on)
+	if t >= most: end[0] = "late, job %d of order %s" % [robin._jobs.size(), robin.order]
+	return end[0]
+
+
+func _find(kind: StringName, room := &"") -> Prop:
+	for p in Props.all:
+		if is_instance_valid(p) and p.kind == kind and not p.is_broken and (room == &"" or Plan.room_at(p.global_position) == room): return p
+	return null
+
+
+func _leaf(title: String) -> Leaf: return World.house.find_child(title, true, false) as Leaf
+
+
+## A mug from the kitchen to the table in the living room and back to its place.
+func _part_mug() -> void:
+	_cat_away()
+	get_viewport().disable_3d = true
+	robin.teleport(Vector3(-4.6, 0, -3.2), 0.2)
+	await wait(10)
+	var mug := _find(&"mug", &"kitchen")
+	if mug == null: mug = _find(&"mug")
+	var home := mug.global_transform
+	print("  the mug is at ", home.origin.snappedf(0.01))
+	robin.pick_up(mug)
+	var bad := await over()
+	var side := "l" if robin.held("l") == mug else "r"
+	expect(bad == "" and robin.held(side) == mug, "takes a mug %s" % bad)
+	var tilt := 0.0
+	robin.go_to(&"bookcase")
+	var t := 0.0
+	while robin.busy() and t < 30.0:
+		await get_tree().process_frame
+		tilt = maxf(tilt, mug.global_basis.y.angle_to(Vector3.UP))
+		t += get_process_delta_time()
+	expect(tilt < 0.05 and mug.holds != "" or tilt < 0.05, "the mug stays level on the way through the house: %.1f degrees" % rad_to_deg(tilt))
+	expect(mug.global_position.distance_to(robin.motion.hand_at(robin._side(side))) < 0.14, "it is in the hand")
+	robin.play(&"drink")
+	for i in 380: await get_tree().process_frame
+	robin.put_down(side, home)
+	bad = await over(40.0)
+	for i in 60: await get_tree().physics_frame
+	expect(bad == "" and robin.held(side) == null and mug.global_position.distance_to(home.origin) < 0.02 and mug.global_basis.y.y > 0.99 and not mug.is_broken, "puts it back on its place %s, %.3f m off" % [bad, mug.global_position.distance_to(home.origin)])
+	var book := _find(&"book")
+	robin.pick_up(book)
+	bad = await over(40.0)
+	expect(bad == "" and (robin.held("l") == book or robin.held("r") == book), "takes a book at %s %s" % [book.home.origin.snappedf(0.01), bad])
+	robin.put_back("l" if robin.held("l") else "r")
+	bad = await over(40.0)
+	expect(bad == "" and book.global_position.distance_to(book.home.origin) < 0.05, "puts the book back %s" % bad)
+	get_viewport().disable_3d = false
+
+
+## Doors of furniture, drawers, the refrigerator.
+func _part_leaves() -> void:
+	_cat_away()
+	get_viewport().disable_3d = true
+	var good := 0
+	var bad_ones := []
+	var titles := ["FridgeDoor", "BedroomDrawer0", "BedroomDrawer1", "WardrobeLeft", "BasinDoorLeft", "DeskDrawer0", "ConsoleDrawer", "OvenDoor", "WasherDoor", "ChestLid", "RecordDrawer"]
+	for title: String in titles:
+		var l := _leaf(title)
+		if l == null:
+			print("  there is no ", title)
+			continue
+		robin.open(l)
+		var a := await over(40.0)
+		var got := l.amount
+		robin.close(l)
+		var b := await over(40.0)
+		print("  %-16s opens to %.2f %s, shuts to %.2f %s, Robin at %s" % [title, got, a, l.amount, b, robin.global_position.snappedf(0.01)])
+		if a == "" and b == "" and got > 0.6 and l.amount < 0.02: good += 1
+		else: bad_ones.append(title)
+	expect(bad_ones.is_empty(), "opens and shuts %d doors and drawers of furniture, not %s" % [good, str(bad_ones)])
+	get_viewport().disable_3d = false
+
+
+# --- the cat on the arm ---
+
+func _empty_hands() -> void:
+	for side: String in ["l", "r"]:
+		if robin.held(side): robin.drop(side)
+	robin.hands.free_cat()
+
+
+func _part_arm() -> void:
+	_empty_hands()
+	get_viewport().disable_3d = true
+	var cat := World.cat as Cat
+	robin.teleport(Vector3(-3.6, 0, 0.1), -1.5)
+	cat.teleport(Vector3(-1.9, 0, 1.2), 0.6)
+	for i in 20: await get_tree().physics_frame
+	var top := [0.0]
+	robin.take_cat()
+	var bad := await over()
+	expect(bad == "" and robin.hands.cat_on_arm and cat.mode == Cat.Mode.CARRIED, "takes the cat on the arm %s" % bad)
+	expect(cat.global_position.y > 0.8, "the cat is up at %.2f m" % cat.global_position.y)
+	var far := 0.0
+	robin.go_to(&"wardrobe")
+	var t := 0.0
+	while robin.busy() and t < 40.0:
+		await get_tree().process_frame
+		if robin.trip and robin.trip.state == HumanTrip.WALK: far = maxf(far, robin.motion.hand_at(0).distance_to(cat.global_transform * HumanHands.CAT_HOLD[0]))
+		t += get_process_delta_time()
+	expect(Plan.room_at(cat.global_position) == &"bedroom" and robin.hands.cat_on_arm, "carries it through the house into the bedroom, %.1f s" % t)
+	expect(far < 0.05, "the arm stays below the cat: %.3f m" % far)
+	robin.stroke_cat(4.0)
+	await over()
+	robin.put_cat()
+	bad = await over()
+	for i in 50: await get_tree().physics_frame
+	expect(bad == "" and cat.mode == Cat.Mode.GROUND and absf(cat.global_position.y) < 0.03 and not robin.hands.cat_on_arm, "sets it down on the floor %s at %s" % [bad, cat.global_position.snappedf(0.01)])
+	robin.take_cat()
+	bad = await over()
+	robin.put_cat(Vector3(4.6, 0.62, 1.0))
+	bad += await over()
+	for i in 50: await get_tree().physics_frame
+	expect(bad == "" and cat.global_position.y > 0.45, "and on the bed %s, at %s" % [bad, cat.global_position.snappedf(0.01)])
+	robin.take_cat()
+	await over()
+	robin.go_to(&"front_door")
+	for i in 90: await get_tree().physics_frame
+	cat.release(Vector3(0, 1.0, 0) + robin.global_basis * Vector3(0, 0, -1.2))
+	for i in 60: await get_tree().physics_frame
+	expect(not robin.hands.cat_on_arm and cat.mode != Cat.Mode.CARRIED, "a cat that jumps off is let go")
+	await over()
+	get_viewport().disable_3d = false
+	print("  ", top)
+
+
+# --- eyes, voice, sleep ---
+
+func _part_sees() -> void:
+	var cat := World.cat as Cat
+	robin.teleport(Vector3(-3.6, 0, 0.1), PI)
+	cat.teleport(Vector3(-3.0, 0, 2.0), 0.6)
+	for i in 40: await get_tree().physics_frame
+	expect(robin.sees(cat), "sees the cat on the floor ahead")
+	robin.teleport(Vector3(-3.6, 0, 0.1), 0.0)
+	for i in 40: await get_tree().physics_frame
+	expect(not robin.sees(cat), "does not see it behind the back")
+	robin.teleport(Vector3(-2.6, 0, -3.6), PI)
+	cat.teleport(Vector3(-1.0, 0, 1.0), 0.6)
+	for i in 40: await get_tree().physics_frame
+	expect(not robin.sees(cat), "does not see it through a wall")
+	var open := 0.0
+	var long := robin.say("Blah blah KITTY, blah blah OFF!", &"scold")
+	for i in 200:
+		await get_tree().process_frame
+		open = maxf(open, robin.motion.face.talk)
+	expect(long > 0.5 and absf(robin.mouth.global_position.y - 1.58) < 0.12, "speaks for %.1f s from a height of %.2f m, mouth open %.2f" % [long, robin.mouth.global_position.y, open])
+
+
+func _part_sleep() -> void:
+	get_viewport().disable_3d = true
+	var cat := World.cat as Cat
+	cat.teleport(Vector3(-3.0, 0, 2.0), 0.6)
+	robin.teleport(Vector3(5.6, 0, 1.6), 0.0)
+	robin.use(&"bed")
+	var bad := await over(40.0)
+	robin.sleep(true)
+	expect(bad == "" and robin.motion.posture == &"lie", "goes to bed alone %s" % bad)
+	var hips := robin.global_transform * robin.motion.rig.hips_at
+	cat.teleport(hips + Vector3.UP * 0.32, 0.0)
+	for i in 90: await get_tree().physics_frame
+	expect(cat.floor_body == robin.sleeper, "the cat stands on the sleeper (%s), %.2f m above the hips" % [cat.floor_body, cat.global_position.y - hips.y])
+	expect(cat.is_warm(), "and it is warm there")
+	robin.sleep(false)
+	robin.go_to(&"wardrobe")
+	bad = await over(40.0)
+	for i in 30: await get_tree().physics_frame
+	expect(bad == "" and cat.global_position.y > 0.4 and cat.mode == Cat.Mode.GROUND, "Robin gets up, the cat stays on the bed %s at %s" % [bad, cat.global_position.snappedf(0.01)])
+	get_viewport().disable_3d = false
+
+
+func _part_cost() -> void:
+	pictures.sort()
+	if pictures.is_empty(): return
+	var all := 0
+	for p in pictures: all += p
+	print("  motion: %.2f ms on average, %.2f ms in 95 of 100 pictures" % [all / 1000.0 / pictures.size(), pictures[pictures.size() * 95 / 100] / 1000.0])
+
+
+# --- films of the hands ---
+
+## count pictures, one every few ticks, seen from places in the space of Robin.
+func film(file: String, count: int, every: int, view: Array, size := 480) -> void:
+	var shots: Array[Image] = []
+	for i in count:
+		for k in every: await get_tree().process_frame
+		var x := robin.motion._x
+		look(x * (view[0] as Vector3), x * (view[1] as Vector3), view[2])
+		Engine.time_scale = 0.0
+		await wait(2)
+		shots.append(await picture(size))
+		Engine.time_scale = 1.0
+	paste(file, shots, 4)
+
+
+func _film_mug() -> void:
+	_cat_away()
+	robin.body.wear("day")
+	robin.teleport(Vector3(-4.6, 0, -3.2), 0.2)
+	await wait(10)
+	robin.pick_up(_find(&"mug", &"kitchen"))
+	while robin.trip or robin._jobs.size() > 3: await get_tree().process_frame
+	await film("mug_take", 8, 14, [Vector3(1.3, 1.5, 0.5), Vector3(0.0, 1.05, -0.35), 48.0])
+	await over()
+	robin.go_to(Vector3(-3.4, 0, -2.2))
+	await film("mug_walk", 4, 16, [Vector3(0.9, 0.7, 1.7), Vector3(0.0, 1.0, 0.0), 48.0])
+	await over()
+	robin.play(&"drink")
+	await film("mug_drink", 8, 34, [Vector3(0.9, 1.4, -1.1), Vector3(0.05, 1.32, -0.1), 40.0])
+
+
+func _film_fridge() -> void:
+	_cat_away()
+	robin.body.wear("day")
+	robin.teleport(Vector3(-4.6, 0, -3.2), 0.2)
+	await wait(10)
+	robin.open(_leaf("FridgeDoor"))
+	while robin.trip or robin._jobs.size() > 3: await get_tree().process_frame
+	await film("fridge", 8, 20, [Vector3(1.7, 0.9, 1.2), Vector3(0.0, 1.0, -0.4), 52.0])
+	await over()
+	robin.close(_leaf("FridgeDoor"))
+
+
+func _film_arm() -> void:
+	_empty_hands()
+	robin.body.wear("day")
+	var cat := World.cat as Cat
+	robin.teleport(Vector3(-3.6, 0, 0.1), -1.5)
+	cat.teleport(Vector3(-2.2, 0, 0.7), 0.6)
+	for i in 20: await get_tree().physics_frame
+	robin.take_cat()
+	while robin.trip or robin._jobs.size() > 3: await get_tree().process_frame
+	await film("arm_take", 12, 14, [Vector3(1.9, 0.75, -1.1), Vector3(0.0, 0.80, -0.2), 50.0])
+	await over()
+	await film("arm_hold", 4, 30, [Vector3(-0.35, 1.30, -1.25), Vector3(0.0, 1.20, -0.1), 45.0], 640)
+	robin.stroke_cat(5.0)
+	await film("arm_stroke", 4, 24, [Vector3(0.95, 1.40, -0.95), Vector3(0.0, 1.20, -0.1), 45.0], 640)
+	await over()
+	robin.put_cat()
+	await film("arm_put", 8, 14, [Vector3(1.9, 0.75, -1.1), Vector3(0.0, 0.80, -0.2), 50.0])
+	await over()
+
+
+func _film_sweep() -> void:
+	robin.body.wear("day")
+	robin.teleport(Vector3(-4.0, 0, -2.6), 0.2)
+	robin.hands.take_broom(true)
+	robin.play(&"sweep")
+	for i in 60: await get_tree().process_frame
+	await film("sweep", 4, 18, [Vector3(-1.4, 0.7, -2.0), Vector3(0.0, 0.85, 0.0), 48.0], 640)
+	robin.stop_play()
+	robin.hands.take_broom(false)

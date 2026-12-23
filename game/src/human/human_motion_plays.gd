@@ -30,6 +30,7 @@ var finger: Array[PackedFloat32Array] = [PackedFloat32Array([0, 0, 0, 0, 0]), Pa
 # what the face reads
 var face: StringName = &""
 var jaw := 0.0                   ## degrees
+var sip := 0.0                   ## 0 .. 1: how far the cup is tipped
 var stare := 1.0                 ## 0 = the head does not follow the look
 
 
@@ -72,7 +73,7 @@ func before(p: PackedVector3Array, dt: float, sits: bool) -> void:
 			p[P.HEAD].x -= 9.0 * D * e
 		&"drink":
 			var up := _s(t / 1.1) * (1.0 - _s((t - 3.1) / 1.2))
-			var sip := _s((t - 1.0) / 0.4) * (1.0 - _s((t - 2.7) / 0.5))
+			sip = _s((t - 1.0) / 0.4) * (1.0 - _s((t - 2.7) / 0.5))
 			p[P.HEAD].x += (-5.0 * up + 17.0 * sip) * D
 			p[P.HIGH].x += 3.0 * D * sip
 			face = &"sip" if sip > 0.3 else &""
@@ -169,7 +170,6 @@ func after(rig: HumanMotionRig) -> void:
 				for f in 5: finger[i][f] = (0.05 if f == 0 else 0.16) * pow(maxf(sin(t * (7.0 + f * 1.7) + f * 2.1 + s * 1.4), 0.0), 3.0)
 		&"drink":
 			var up := _s(t / 1.1) * (1.0 - _s((t - 3.1) / 1.2))
-			var sip := _s((t - 1.0) / 0.4) * (1.0 - _s((t - 2.7) / 0.5))
 			var low := h + Vector3(0.15, 0.27, -0.29)
 			var high := rig.head_at + rig.head * Vector3(0.012, -0.050, -0.158)
 			_hand(1, low.lerp(high, up) + Vector3(0.03, 0.0, -0.05) * sin(up * PI), Vector3(0.75, -0.65, 0.0), Vector3(8.0, 4.0, lerpf(4.0, 24.0, sip)), 0.60)

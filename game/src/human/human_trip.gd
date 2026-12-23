@@ -153,7 +153,7 @@ func _plan() -> Vector3:
 				return pull_place(d, d.angle)
 			if d.angle < AJAR:
 				_stop = [d, false]
-				return _out_of(d, d.wide * 0.5 + 0.03, -0.52)
+				return _out_of(d, d.wide * 0.58, -0.47)
 			_push.append(d)
 		elif _door == d and d.angle < WIDE_OPEN and not inside: _push.append(d)
 		_leg_doors.append(d)
@@ -287,7 +287,7 @@ func _cat_blocks() -> Array:
 func _cat_on_floor() -> PackedVector3Array:
 	var cat := World.cat as Cat
 	var on := PackedVector3Array()
-	if cat == null or cat.mode == Cat.Mode.CARRIED or cat.global_position.y - _h.global_position.y > 0.30 or cat.global_position.distance_squared_to(_h.global_position) > 64.0: return on
+	if cat == null or cat.mode == Cat.Mode.CARRIED or cat.global_position.y - _h.global_position.y > 0.30 or cat.global_position.distance_squared_to(_h.global_position) > 64.0 or cat.global_position.distance_to(goal) < 0.75: return on          # whoever goes to the cat does not go round it
 	for part: float in [0.17, 0.0, -0.15]: on.append(cat.global_position - cat.global_basis.z * part)
 	return on
 
@@ -333,9 +333,9 @@ func _watch_cat(dt: float) -> void:
 	if absf(cat.speed) > 0.25:
 		_seen_at = Vector3.INF
 		if left > 0.95: return
-		if _stumbled > 25.0:                     # does Robin see it in time?
+		if _stumbled > 25.0 and _h.speed > 0.5 and absf(cat.speed) > 0.5:         # does Robin see it in time?
 			_stumbled = 0.0
-			_careless = _h.speed > 0.5 and absf(cat.speed) > 0.5 and World.rng.randf() < _h.clumsy
+			_careless = World.rng.randf() < _h.clumsy
 		if _careless:
 			if left > 0.48: return
 			_careless = false

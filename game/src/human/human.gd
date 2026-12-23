@@ -10,7 +10,10 @@ extends Node3D
 ##   lie(at, roll)         at: the place of the hips on the mattress, -z to the head. Robin has to sit on its edge, see sit().   turn_over(roll)
 ##   crouch(bend, squat)   bends (degrees) and squats (0 .. 1) until crouch(0, 0) or the next order
 ## Signal finished(order) when an order is done, busy() while one runs. Arms and looks work beside all of this:
+##   sees(node)   say(line, mood) -> seconds
 ##   reach(side, point, palm)  let_go(side)  grip(side, 0 .. 1)  look(point)  play(name, spot)  stop_play()        side: "l" or "r"
+## Hands. All of these are orders: Robin goes near first, and says "lost" when they cannot get there:
+##   pick_up(thing, side)  put_down(side, place)  put_back(side)  open(leaf, amount)  close(leaf)  take_cat()  put_cat(place)  stroke_cat()  sweep(place)     at once: drop(side)  held(side)
 ## Points may be a Vector3 or a Node3D that moves. Everything is in metres and world space.
 
 signal arrived
@@ -43,6 +46,14 @@ var motion: HumanMotion
 var solid: AnimatableBody3D      ## the cat cannot walk through it, layer L_HUMAN
 var lap: StaticBody3D            ## a warm place for the cat, only while Robin sits
 
+var hands: HumanHands
+
+var sleeper: StaticBody3D        ## the body of a lying Robin: warm, and a cat can walk on it
+var mouth: Node3D                ## the voice comes from here
+
+var _sleep_shapes: Array[CollisionShape3D] = []
+var _talk_left := 0.0
+var _job_time := 0.0             ## seconds since the present job began
 var _jobs: Array = []            ## [[start, is it done], ...]
 var _rounds := PackedFloat32Array()              ## how round the corners of these points are
 var _hold_up := 0.0              ## seconds that Robin waits on the way
@@ -79,6 +90,25 @@ func _init() -> void:
 	_lap_shape.disabled = true
 	lap.add_child(_lap_shape)
 	add_child(lap)
+	sleeper = StaticBody3D.new()
+	sleeper.name = "Sleeper"
+	sleeper.collision_layer = World.L_FURNITURE
+	sleeper.collision_mask = 0
+	sleeper.set_meta("surf", &"fabric")
+	sleeper.set_meta("warm", true)
+	sleeper.set_meta("human", true)
+	for r: float in [0.135, 0.090, 0.090, 0.065, 0.065]:         # trunk, thighs, shins
+		var c := CollisionShape3D.new()
+		c.shape = CapsuleShape3D.new()
+		(c.shape as CapsuleShape3D).radius = r
+		c.disabled = true
+		sleeper.add_child(c)
+		_sleep_shapes.append(c)
+	add_child(sleeper)
+	mouth = Node3D.new()
+	mouth.name = "Mouth"
+	mouth.position.y = 1.55
+	add_child(mouth)
 
 
 func _capsule(radius: float, high: float, at: float) -> CollisionShape3D:
@@ -105,6 +135,8 @@ func _ready() -> void:
 	motion.body = body
 	add_child(motion)
 	motion.feet.landed.connect(_step)
+	hands = HumanHands.new(self)
+	add_child(hands)
 
 
 # --- orders ---
@@ -192,7 +224,10 @@ func stumble(cat: Node3D) -> void:
 
 
 ## The hand that is free, the wanted one if it can be. "" = both are full.
-func free_hand(wanted: String) -> String: return wanted
+func free_hand(wanted: String) -> String:
+	if not hands.holds(_side(wanted)): return wanted
+	var other := "l" if wanted == "r" else "r"
+	return "" if hands.holds(_side(other)) else other
 
 
 func door(o: Dictionary) -> Door:
@@ -272,6 +307,8 @@ func still() -> bool: return _jobs.is_empty() and way == null and absf(turning) 
 ## keep: Robin stays in the present posture, else the first job is to stand up.
 func _begin(what: StringName, jobs: Array, keep := false) -> void:
 	order = what
+	for i in 2: hands.unfollow(i)
+	hands.strokes = false
 	if trip:
 		trip.end()
 		trip = null
@@ -392,10 +429,254 @@ func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 	motion.restart()
 
 
+# --- to see and to speak ---
+
+## Is it in the view of Robin, with nothing in between? node: the cat, a thing, anything. most: metres.
+func sees(node: Node3D, most := 9.0) -> bool:
+	if not is_instance_valid(node) or motion.face.asleep: return false
+	var from := motion.head_at() + Vector3.UP * 0.04
+	var points := PackedVector3Array()
+	if node is Cat:
+		var ahead := -node.global_basis.z
+		points = PackedVector3Array([node.global_position + Vector3.UP * 0.10, node.global_position + ahead * 0.20 + Vector3.UP * (0.20 if (node as Cat).crouch < 0.5 else 0.10), node.global_position - ahead * 0.16 + Vector3.UP * 0.10])
+	elif node is Prop: points.append((node as Prop).center())
+	else: points.append(node.global_position)
+	var view := motion._x.basis * (Basis(motion.rig.head) * Vector3.FORWARD)
+	for p in points:
+		var v := p - from
+		var far := v.length()
+		if far > most or view.angle_to(v) > (1.05 if far > 1.6 else 1.35): continue               # what is near is also seen out of the corner of the eye
+		var hit := World.ray(from, p, World.SOLID, [lap.get_rid(), sleeper.get_rid()])
+		if hit.is_empty() or hit.collider == node or hit.position.distance_to(p) < 0.03: return true
+	return false
+
+
+## Speaks from the mouth, with moving lips. Words in capitals are clear, see Voice. Returns how many seconds it takes.
+func say(line: String, how: StringName = &"calm") -> float:
+	var long := Voice.say(line, how, mouth)
+	_talk_left = long + 0.6
+	Bus.human_said.emit(line, how, mouth.global_position)
+	return long
+
+
+func _process(dt: float) -> void:
+	mouth.global_position = motion.head_at() + motion._x.basis * (Basis(motion.rig.head) * Vector3(0.0, -0.045, -0.10))
+	if _talk_left > 0.0:
+		_talk_left -= dt
+		motion.face.talk = Voice.mouth() if _talk_left > 0.0 else 0.0
+
+
+# --- the hands ---
+
+func _give_up() -> void:
+	var what := order
+	_begin(&"", [])
+	lost.emit(what)
+
+
+## The hands are full, or there is nothing to do it with.
+func _refuse(what: StringName) -> void: lost.emit.call_deferred(what)
+
+
+## Goes so near that a hand gets to a point. where: a Callable that gives the point, because it may move. The hand is chosen here and stays in _with.
+func _near_job(where: Callable, side := "", leaf: Leaf = null, to := 1.0, both := false) -> Array:
+	return [func() -> void:
+		var p: Vector3 = where.call()
+		_with = side
+		var here := global_transform.affine_inverse() * p
+		var s := side if side != "" else free_hand("r" if here.x > -0.05 else "l")
+		if both: s = "r"
+		var beside := absf(atan2(-here.x, -here.z))
+		if s != "" and beside < 0.7 and Vector2(here.x, here.z).length() < (0.45 if both else 0.62) and motion.arms.can(_side(s), here) and (leaf == null or not hands._in_leaf(leaf, global_position, to)):
+			_with = s
+			return
+		var spot := hands.spot(p, side if not both else "r", leaf, to, both)
+		if spot.is_empty():
+			_give_up.call_deferred()
+			return
+		_with = spot[2]
+		trip = HumanTrip.new(self, spot[0], spot[1], true), func() -> bool: return trip == null and way == null]
+
+
+var _with := "r"
+
+
+func _hand_is_there(i: int, p: Vector3, most: float) -> bool:
+	return _job_time > most or _job_time > 0.45 and motion.hand_at(i).distance_to(p) < 0.022
+
+
+## Takes a loose thing into a hand. side: "l", "r" or "" (the better one).
+func pick_up(thing: Prop, side := "") -> void:
+	if side == "" and free_hand("r") == "" or side != "" and hands.holds(_side(side)):
+		_refuse(&"pick_up")
+		return
+	var at := func() -> Vector3: return thing.center()
+	_begin(&"pick_up", [_near_job(at, side),
+		[func() -> void:
+			var i := _side(_with)
+			var g := hands.grab_point(i, thing, thing.global_transform)
+			look(thing)
+			motion.arms.grip[i] = 0.05
+			reach(_with, g[0], g[1]), func() -> bool: return _hand_is_there(_side(_with), hands.grab_point(_side(_with), thing, thing.global_transform)[0], 1.7)],
+		[func() -> void:
+			var i := _side(_with)
+			if not is_instance_valid(thing) or thing.carried or thing.is_broken or motion.hand_at(i).distance_to(thing.center()) > 0.35:
+				let_go(_with)
+				grip(_with, -1.0)
+				_give_up.call_deferred()
+				return
+			motion.arms.grip[i] = hands.grip_of(thing), func() -> bool: return _job_time > 0.22],
+		[func() -> void:
+			var i := _side(_with)
+			hands.grab(i, thing)
+			hands.take_up(i)
+			look(null), func() -> bool: return _job_time > 0.6]])
+
+
+func held(side: String) -> Prop: return hands.held[_side(side)] as Prop
+
+
+## Puts the thing of a hand down. place: the middle of its underside, a Vector3 or a Transform3D.
+func put_down(side: String, place: Variant) -> void:
+	var i := _side(side)
+	var thing := held(side)
+	if thing == null: return
+	var to: Transform3D = place if place is Transform3D else Transform3D(Basis(Vector3.UP, thing.global_basis.get_euler().y), place)
+	var goal := func() -> Array: return hands.grab_point(i, thing, to)
+	_begin(&"put_down", [_near_job(func() -> Vector3: return to * thing.look.box.get_center(), side),
+		[func() -> void:
+			var g: Array = goal.call()
+			look(to.origin)
+			reach(side, (g[0] as Vector3) + Vector3.UP * 0.012, g[1])
+			motion.arms.grip[i] = hands.grip_of(thing), func() -> bool: return _hand_is_there(i, goal.call()[0] + Vector3.UP * 0.012, 1.7)],
+		[hands.set_down.bind(i, to), func() -> bool: return hands.held[i] == null],
+		[func() -> void:
+			motion.arms.grip[i] = 0.05, func() -> bool: return _job_time > 0.18],
+		[func() -> void:
+			let_go(side)
+			grip(side, -1.0)
+			look(null), func() -> bool: return _job_time > 0.45]])
+
+
+## Back to where the thing belongs.
+func put_back(side: String) -> void:
+	if held(side): put_down(side, held(side).home)
+
+
+func drop(side: String) -> void:
+	hands.let_fall(_side(side), global_basis * Vector3(0.0, 0.0, -speed))
+	let_go(side)
+
+
+## Opens a cupboard, a drawer, the refrigerator. to: 0 shut .. 1 as far as it goes.
+func open(leaf: Leaf, to := 1.0) -> void:
+	_begin(&"open" if to > leaf.amount else &"close", [_near_job(func() -> Vector3: return leaf.global_transform * leaf.handle, "", leaf, to),
+		[func() -> void:
+			look(leaf.global_transform * leaf.handle)
+			hands.follow(_side(_with), leaf, leaf.handle, &"" if leaf.slides else &"side", 0.62), func() -> bool: return _hand_is_there(_side(_with), leaf.global_transform * leaf.handle, 1.5)],
+		[func() -> void: leaf.open(to, 0.0 if leaf.slides else 1.15), func() -> bool:
+			var i := _side(_with)
+			if hands._follow[i] and _far_from_hand(leaf.global_transform * leaf.handle): hands.unfollow(i)
+			return _job_time > 0.2 and not leaf.is_moving() or _job_time > 6.0],
+		[func() -> void:
+			hands.unfollow(_side(_with))
+			look(null), func() -> bool: return _job_time > 0.4]])
+
+
+func close(leaf: Leaf) -> void: open(leaf, 0.0)
+
+
+func _far_from_hand(p: Vector3) -> bool:
+	var v := global_transform.affine_inverse() * p
+	return Vector2(v.x, v.z).length() > 0.74 or v.z > 0.12
+
+
+## Goes to the cat, bends down and takes it on the arm. "lost" when the cat does not wait.
+func take_cat() -> void:
+	var cat := World.cat as Cat
+	if cat == null or cat.mode == Cat.Mode.CARRIED or hands.holds(0) or hands.holds(1):
+		_refuse(&"take_cat")
+		return
+	var at := func() -> Vector3: return cat.global_position + Vector3.UP * 0.10
+	_begin(&"take_cat", [_near_job(at, "", null, 1.0, true),
+		[func() -> void:
+			look(cat)
+			var g := hands.cat_points(cat)
+			for i in 2: hands.follow(i, cat, g[i], &"side", 0.16), func() -> bool: return _job_time > 1.5 or _job_time > 0.7 and motion.hand_at(0).distance_to(at.call()) < 0.17 and motion.hand_at(1).distance_to(at.call()) < 0.17],
+		[func() -> void:
+			if cat.mode != Cat.Mode.GROUND or motion.hand_at(0).distance_to(at.call()) > 0.32 or motion.hand_at(1).distance_to(at.call()) > 0.32:
+				look(null)
+				_give_up.call_deferred()
+				return
+			hands.lift_cat(), func() -> bool: return not hands.cat_moves() and motion.low.at.length() < 0.12 or _job_time > 5.0],
+		[look.bind(null), func() -> bool: return true]])
+
+
+## Sets the cat down. place: a point on the floor or on furniture, or nothing: right here.
+func put_cat(place: Variant = null) -> void:
+	if not hands.cat_on_arm: return
+	var spot := [Vector3.ZERO]
+	var jobs := []
+	if place is Vector3: jobs.append(_near_job(func() -> Vector3: return place + Vector3.UP * 0.10, "", null, 1.0, true))
+	jobs.append([func() -> void:
+		spot[0] = place if place is Vector3 else global_transform * Vector3(0.0, 0.0, -0.40)
+		look(spot[0])
+		hands.lower_cat(Transform3D(Basis(Vector3.UP, yaw + 0.9), (spot[0] as Vector3) + Vector3.UP * 0.02)), func() -> bool: return not hands.cat_moves()])
+	jobs.append([hands.free_cat, func() -> bool: return _job_time > 0.5])
+	jobs.append([look.bind(null), func() -> bool: return true])
+	_begin(&"put_cat", jobs)
+
+
+## The cat on the arm is stroked until stop_stroke() or the next order. A cat that lies or sits within reach is stroked where it is.
+func stroke_cat(seconds := 6.0) -> void:
+	var cat := World.cat as Cat
+	if cat == null: return
+	if hands.cat_on_arm:
+		_begin(&"stroke", [[func() -> void: hands.strokes = true, func() -> bool: return _job_time > seconds], [func() -> void: hands.strokes = false, func() -> bool: return true]], true)
+		return
+	var from := cat.global_position
+	_begin(&"stroke", [_near_job(func() -> Vector3: return cat.global_position + Vector3.UP * 0.18),
+		[func() -> void:
+			look(cat)
+			hands.follow(_side(_with), cat, Vector3(0.0, 0.26, -0.12), &"down", 0.10), func() -> bool: return _job_time > 0.8],
+		[func() -> void: from = cat.global_position, func() -> bool:
+			var f: Variant = hands._follow[_side(_with)]
+			if f == null or cat.global_position.distance_to(from) > 0.35: return true
+			var k := fposmod(_job_time / 1.6, 1.0)
+			var on := smoothstep(0.0, 0.7, k) - smoothstep(0.7, 1.0, k)
+			var high: float = {&"lie": 0.150, &"loaf": 0.185, &"sleep": 0.145, &"curl": 0.145, &"sit": 0.300}.get(cat.pose, 0.245)
+			f[1] = Vector3(0.0, high - (0.10 * on if cat.pose == &"sit" else 0.0) + 0.05 * sin(PI * clampf((k - 0.7) / 0.3, 0.0, 1.0)), lerpf(-0.13, 0.13, on))
+			return _job_time > seconds],
+		[func() -> void:
+			hands.unfollow(_side(_with))
+			look(null), func() -> bool: return _job_time > 0.5]], motion.posture == &"sit")
+
+
+## Fetches the broom, goes to a place and sweeps there for some seconds.
+func sweep(place: Vector3, seconds := 8.0) -> void:
+	if hands.held[0] or hands.held[1] or hands.cat_on_arm:
+		_refuse(&"sweep")
+		return
+	var jobs := []
+	if hands.broom == null:
+		if map and Plan.stations.has(&"broom"): jobs.append(_trip_job(&"broom"))
+		jobs.append([hands.take_broom.bind(true), func() -> bool: return _job_time > 0.8])
+	if map: jobs.append(_trip_job(place))
+	jobs.append([func() -> void: play(&"sweep"), func() -> bool: return _job_time > seconds])
+	jobs.append([stop_play, func() -> bool: return _job_time > 0.6])
+	_begin(&"sweep", jobs)
+
+
+func put_broom() -> void:
+	if hands.broom == null: return
+	_begin(&"put_broom", [_trip_job(&"broom"), [hands.take_broom.bind(false), func() -> bool: return _job_time > 0.6]])
+
+
 # --- 60 times a second ---
 
 func _physics_process(dt: float) -> void:
 	_work()
+	hands.tick(dt)
 	if trip:
 		trip.tick(dt)
 		if trip.done:
@@ -413,8 +694,10 @@ func _physics_process(dt: float) -> void:
 
 func _work() -> void:
 	if _jobs.is_empty(): return
+	_job_time += get_physics_process_delta_time()
 	if not _started:
 		_started = true
+		_job_time = 0.0
 		(_jobs[0][0] as Callable).call()
 		return
 	if not (_jobs[0][1] as Callable).call(): return
@@ -481,6 +764,30 @@ func _follow() -> void:
 	if _lap_shape.disabled == sits:
 		_lap_shape.disabled = not sits
 		if not sits: _cat_off_lap()
+	var lies := motion.posture == &"lie" and not motion.poses.moving
+	if _sleep_shapes[0].disabled == lies: _lie_solid(lies)
+
+
+## The lying body as five capsules. When Robin turns over or gets up, a cat on it makes a small hop and lands on the bed.
+func _lie_solid(on: bool) -> void:
+	var r := motion.rig
+	var ends := [[r.hips_at, r.neck_at], [r.hip[0], r.knee[0]], [r.hip[1], r.knee[1]], [r.knee[0], r.ankle[0]], [r.knee[1], r.ankle[1]]]
+	for k in 5:
+		var c := _sleep_shapes[k]
+		c.disabled = not on
+		if not on: continue
+		var a: Vector3 = ends[k][0]
+		var b: Vector3 = ends[k][1]
+		var y := (b - a).normalized()
+		var x := y.cross(Vector3.UP if absf(y.y) < 0.9 else Vector3.BACK).normalized()
+		c.transform = Transform3D(Basis(x, y, x.cross(y)), a.lerp(b, 0.5))
+		var s := c.shape as CapsuleShape3D
+		s.height = maxf(a.distance_to(b) + s.radius * 1.2, s.radius * 2.0 + 0.01)
+	_legs.disabled = on or _quiet > 0            # the upright shape stands beside the bed and means nothing now
+	var cat := World.cat as Cat
+	if on or cat == null or cat.mode != Cat.Mode.GROUND or cat.floor_body != sleeper: return
+	cat.acts.stop()
+	cat.leap.fall(-cat.global_basis.z * 0.3, 1.3)
 
 
 ## A cat on the lap jumps down when Robin gets up, ahead and to the side, so that it does not fall between legs and seat.
