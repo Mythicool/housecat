@@ -77,8 +77,9 @@ float head_full(vec3 q) {
 	d = smin(d, ell(q - vec3(19.5, -17.0, 17.0), vec3(13.0, 12.0, 15.0)), 3.0);         // cheek
 	d = smin(d, ell(q - vec3(14.0, 12.0, 3.0), vec3(9.0, 6.0, 8.0)), 2.5);              // brow
 	d = smin(d, cone(q, vec3(0.0, 5.0, -7.0), vec3(0.0, -6.4, -21.5), 5.8, 4.6), 1.6);  // bridge of the nose
-	d = smin(d, ell(q - vec3(6.4, -14.4, -17.2), vec3(7.4, 6.2, 9.0)), 0.7);            // whisker pads
+	d = smin(d, ell(q - vec3(7.0, -14.2, -17.0), vec3(7.6, 6.4, 9.8)), 0.6);            // whisker pads
 	d = smin(d, ell(q - vec3(0.0, -23.6, -14.0), vec3(7.4, 5.2, 8.2)), 1.0);            // chin
+	d = smax(d, -cone(q, vec3(0.0, -12.0, -28.5), vec3(0.0, -19.0, -26.5), 1.0, 1.0), 0.8);  // cleft of the upper lip
 	return smin(d, ball(q - vec3(18.0, 0.0, 0.0), 12.3), 1.2);                           // lids over the eyeball
 }
 
@@ -289,7 +290,8 @@ void paint(inout Point o) {
 	leg_len = mix(leg_len, 3.2, smoothstep(26.0, 14.0, p.y));
 	len = mix(len, leg_len, max(front, hind));
 	len = mix(len, 18.0, tail_);
-	len = mix(len, mix(4.0, 2.2, clamp(e.y / EAR_LONG, 0.0, 1.0)), ear_);
+	float near_ear = max(ear_, smoothstep(5.0, 1.5, leaf) * smoothstep(-9.0, -3.0, e.y) * head_);
+	len = mix(len, mix(4.0, 2.2, clamp(e.y / EAR_LONG, 0.0, 1.0)), near_ear);
 
 	// bare skin. The exact borders are drawn by the shaders (bare_at), here only what they cannot see
 	float mouth = smoothstep(0.7, 0.2, mouth_room(h)) * head_;

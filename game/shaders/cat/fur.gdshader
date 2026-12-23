@@ -72,9 +72,9 @@ void light() {
 	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * self * wrap * mix(1.0, across, 0.45) / PI;
 	vec3 hv = normalize(l + v);
 	float a = dot(normalize(t + n * 0.10), hv), b = dot(normalize(t - n * 0.18), hv);
-	float gloss = pow(max(1.0 - a * a, 0.0), 55.0) * 0.045 + pow(max(1.0 - b * b, 0.0), 14.0) * 0.022;
+	float gloss = pow(max(1.0 - a * a, 0.0), 55.0) * 0.022 + pow(max(1.0 - b * b, 0.0), 14.0) * 0.012;
 	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * self * wrap * gloss * shine;
 	float edge = 1.0 - abs(dot(n, v));
 	float through = pow(max(dot(-l, v), 0.0), 3.0) * edge * edge * (0.4 + 0.6 * root.w);
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * through * 0.9;
+	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * through * 0.6;
 }
