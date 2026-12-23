@@ -17,6 +17,6 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T10 | Human mind: day plan, senses, reactions, speech | `src/human` | T08 T07 | open |
 | T11 | Bedroom, bath, office, hall, utility: drafts by Codex (`docs/briefs/codex`), checked and finished | `src/house/rooms`, `src/house/furniture` | T05 | done |
 | T12 | Set pieces: fir tree, running tap (cat drinks from it), toilet paper, keyboard, television, piano, record player, robot vacuum, curtains, blanket | `src/props/set` | T07 T11 | open |
-| T15 | Speed of the house: all furniture of a room that never moves throws its shadow with one mesh, below 2500 draws in every room with all things and the cat | `src/house` | T07 T11 | open |
+| T15 | Speed of the house: all furniture of a room that never moves throws its shadow with one mesh, below 2500 draws in every room with all things and the cat | `src/house` | T07 T11 | done, frame rate still to be measured |
 | T13 | Whole game: bot playthrough, speed, loading, Windows build | all | T09 T10 | open |
 | T14 | Outside reviews by Gemini (pictures, sounds) and Codex (code) | docs/reviews | T13 | open |

@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-23, T15 speed of the house: shadows
+- Found: shadows cost far more than the things one sees (1100 to 2500 draws against 150 to 940). The sun draws everything four times, a lamp near the cat six times and in every picture.
+- Built: `RoomShadows` (one shadow mesh for all still furniture of a room, one for the walls with windows and lamps, and rooms that sun or moon do not reach throw no shadow for them), `RestingShadows` (loose things that lie still share one mesh, each has a slot and leaves it in the same picture in which it begins to move), and a rule in `MoverLamps`: a lamp that is weak beside the daylight or cannot see the cat or Robin does not throw their shadow.
+- Proof: `t_shadows`, cat and Robin in all 14 views: at most 1560 draws in the evening (the kitchen had 3208 with the furniture merged only) and 1436 by day (3136 before). Old and new pictures of the 14 views at 13 and 19 o'clock differ about as much as two old runs. `t_boot`, `t_house`, `t_exit`, `t_use`, `t_props` calm and fall ok.
+- Lesson: a shared shadow must keep which side of a surface is closed. Drawn from both sides, the hall lamp was shut in by its own housing and the office got darker.
+- Lesson: count with the cat inside of the room. From another room the kitchen looked fine.
+- Not done: frame rate at 2560 x 1440 (another session was working, and the allowance was nearly used up), `t_cat_house`.
+- Changed outside `src/house`: `Kit.keep`, `PropLooks` keeps the points of its shadows, `Prop.rests()` and `throw_shadow()`.
+
 ## 2026-12-23, T08b Robin moves and is in the game
 - Built: `Human` with orders (walk, stop, face, sit, lie, turn over, crouch, stand) that may interrupt each other, and `HumanMotion` with seven helpers: feet fixed in the world, four ways to walk, seats of any height, bed and sofa, reach with either hand, eyes and head, twelve small plays, blinks and breath. `boot.gd` puts Robin into the kitchen in clothes that fit the hour.
 - Decision: every limb is one turn plus one angle, so a joint cannot bend the wrong way. The place of a step is worked out on the way itself, so steps fit into curves and the last one ends beside the other foot.

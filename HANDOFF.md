@@ -13,7 +13,7 @@ It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The
 ## Next 3 steps
 The main session starts one session per task in this folder, one after the other, checks the result and starts the next one.
 1. T08c: finding the way, doors, holding things and the cat, public functions, round trip test. Brief `docs/briefs/T08.md` point 4 and 5, all functions and values in `docs/briefs/T08_plan.md`.
-2. T15, speed of the house (only `src/house`). By day `MoverLamps` keeps two far lamps for Robin that give almost no light, they cost 250 draws when Robin moves. Then T09, brief `docs/briefs/T09.md`. `World.sim.take(need, amount)` is already called by the things to use.
+2. T15, speed of the house, is finished except for the frame rate: run `t_rooms --only=speed` at 2560x1440 with nothing else running, and `t_cat_house` once. Then T09, brief `docs/briefs/T09.md`. `World.sim.take(need, amount)` is already called by the things to use.
 3. T10: write the brief first. Then T12, T13 and T14 as on the board. Export a Windows build in T13.
 
 ## How to work here
@@ -24,7 +24,7 @@ The main session starts one session per task in this folder, one after the other
 - The disk D: has 18 GB left. Keep `shots/` small.
 
 ## Speed
-With all things and the cat: 56 to 101 pictures per second at 2560 x 1440 while other programs kept two cores busy. The kitchen needs 3120 draws, the limit is 2500. When the cat moves near a lamp, 870 of them are furniture shadows that are drawn again. T15 is the answer to that.
+With all things and the cat: 56 to 101 pictures per second at 2560 x 1440 while other programs kept two cores busy. That was before T15. Now every view needs at most 1560 draws with cat and Robin (`t_shadows`), the limit is 2500. The frame rate was not measured again yet.
 
 ## Known errors
 - Live bench: after a change of `shaders/human/shape.gdshaderinc` the old shape stays until `src/human/human_make.gd` is refreshed too.

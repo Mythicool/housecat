@@ -90,7 +90,7 @@ Rooms name places to sleep with `Plan.nest(at, "Curl up in the box")`. A body (o
 **Human** (`src/human/human.gd`, `World.human`): `patience love activity sees(node) hear(...) go_to(station) say(line)`. Furniture registers standing and sitting places with `Plan.station(...)`. Ready now: `walk sit lie stand face crouch reach let_go look play`, see the header of `human.gd`. The rest comes with T08c and T10.
 
 **Light** (`src/house/light.gd`, `World.light`): follows `World.clock.hour`. `add_lamp(id, node, color, energy, reach)` and `switch(id, on)`.
-**VisibleRooms** (`World.house.view`): hides the furniture of rooms that the eye cannot see. Things that belong to a room join it with `view.attach(room, node)`. **MoverLamps**: every body that always moves needs `MoverLamps.add(root of its looks, World.SEE_CAT or World.SEE_HUMAN, height of its middle)`, else each lamp near it draws all its shadows again in every picture.
+**VisibleRooms** (`World.house.view`): hides the furniture of rooms that the eye cannot see. Things that belong to a room join it with `view.attach(room, node)`. **RoomShadows** (`World.house.shadows`): furniture built with `Kit.build` before boot step 389 throws its shadow together with its room. A part that moves needs an `AnimatableBody3D` or a script above it, else its shadow stays behind. Test: `t_shadows`. **MoverLamps**: every body that always moves needs `MoverLamps.add(root of its looks, World.SEE_CAT or World.SEE_HUMAN, height of its middle)`, else each lamp near it draws all its shadows again in every picture.
 
 ## Speed limits
 Target: 60 frames per second at 2560 x 1440, quality 2, on the RX 6800 XT with a weak processor (i7-2600K, 4 cores of 2011).
