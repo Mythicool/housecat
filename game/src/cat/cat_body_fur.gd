@@ -1,6 +1,6 @@
 class_name CatBodyFur
 extends RefCounted
-## Makes what the fur shader needs: two tiling volumes with hairs and tufts, and the mesh with all layers of the coat.
+## Makes what the fur shader needs: two tiling volumes with hairs and tufts, and the triangles for all layers of the coat.
 
 const LIB := preload("res://src/gen/sdf_mesher_lib.gdshaderinc")
 const CODE := preload("res://shaders/cat/strands.gdshaderinc")
@@ -67,18 +67,19 @@ static func _bake(mode: int, size: int, cells: int) -> PackedByteArray:
 	return out
 
 
-## One mesh with all layers. The shader finds the layer from VERTEX_ID, so the copies are plain copies. The outer layer comes first:
-## what it covers is hidden for the layers below, which saves most of the drawing.
-static func layered(base: Array, layers: int) -> Array:
-	var n: int = base[Mesh.ARRAY_VERTEX].size()
+## The same points many times, one copy after the other.
+static func copies(base: Array, times: int) -> Array:
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
 	for k in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_TANGENT, Mesh.ARRAY_COLOR, Mesh.ARRAY_CUSTOM0, Mesh.ARRAY_CUSTOM1, Mesh.ARRAY_BONES, Mesh.ARRAY_WEIGHTS]:
-		var one: Variant = base[k]
-		var all: Variant = one.duplicate()
-		for i in layers - 1: all.append_array(one)
+		var all: Variant = base[k].duplicate()
+		for i in times - 1: all.append_array(base[k])
 		a[k] = all
-	var ids: PackedInt32Array = base[Mesh.ARRAY_INDEX]
+	return a
+
+
+## The triangles of all layers. The outer layer comes first: what it covers is hidden for the layers below, which saves most of the drawing.
+static func layer_ids(ids: PackedInt32Array, n: int, layers: int) -> PackedInt32Array:
 	var many := PackedInt32Array()
 	many.resize(ids.size() * layers)
 	var at := 0
@@ -87,5 +88,4 @@ static func layered(base: Array, layers: int) -> Array:
 		for i in ids:
 			many[at] = i + add
 			at += 1
-	a[Mesh.ARRAY_INDEX] = many
-	return a
+	return many

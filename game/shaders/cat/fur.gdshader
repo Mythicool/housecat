@@ -6,6 +6,7 @@ render_mode cull_back, shadows_disabled;
 #include "life.gdshaderinc"
 #include "marks.gdshaderinc"
 #include "coat.gdshaderinc"
+#include "fur_light.gdshaderinc"
 uniform sampler3D strands : filter_linear_mipmap, repeat_enable;
 uniform sampler3D tufts : filter_linear_mipmap, repeat_enable;
 uniform int points = 1;                   // vertices of one layer
@@ -15,11 +16,9 @@ uniform float strand_tile = 0.0132;       // size of one tile of the volumes, me
 uniform float tuft_tile = 0.045;
 uniform vec2 rise = vec2(1.05, 0.50);     // angle between hair and skin at the root and at the tip, radians
 uniform float clump = 0.55;
-uniform float shine = 1.0;
 varying vec4 root;                        // rest place, height 0..1
 varying vec4 mask;
 varying vec4 part;
-varying vec3 hair;                        // direction of the hair here, view space
 varying float long_;                      // length of the hair, metres
 
 void vertex() {
@@ -55,26 +54,10 @@ void fragment() {
 	float tip = h / tall;
 	vec3 mm = at * 1000.0;
 	ALBEDO = hair_color(mm, part, mask.g, tip, s.g) * mix(1.0, 0.45, wet);
-	float deep = (1.0 - h) * long_ * 1000.0;
-	AO = exp(-deep * 0.11);
+	cover_ = (1.0 - h) * long_ * 1000.0;
+	AO = exp(-cover_ * 0.11);
 	AO_LIGHT_AFFECT = 0.0;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;
 	LIGHT_VERTEX = VERTEX + NORMAL * (0.004 + (1.0 - h) * long_);
-}
-
-void light() {
-	vec3 t = normalize(hair), l = LIGHT, v = VIEW, n = normalize(NORMAL);
-	float nl = dot(n, l), deep = (1.0 - root.w) * long_ * 1000.0;
-	float self = exp(-deep * 0.055 / max(nl + 0.25, 0.22));
-	float tl = dot(t, l), across = sqrt(max(1.0 - tl * tl, 0.0));
-	float wrap = clamp((nl + 0.30) / 1.30, 0.0, 1.0);
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * self * wrap * mix(1.0, across, 0.45) / PI;
-	vec3 hv = normalize(l + v);
-	float a = dot(normalize(t + n * 0.10), hv), b = dot(normalize(t - n * 0.18), hv);
-	float gloss = pow(max(1.0 - a * a, 0.0), 55.0) * 0.022 + pow(max(1.0 - b * b, 0.0), 14.0) * 0.012;
-	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * self * wrap * gloss * shine;
-	float edge = 1.0 - abs(dot(n, v));
-	float through = pow(max(dot(-l, v), 0.0), 3.0) * edge * edge * (0.4 + 0.6 * root.w);
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * through * 0.6;
 }
