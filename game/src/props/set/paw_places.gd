@@ -13,6 +13,8 @@ var _at: Array[Vector3] = [Vector3.INF, Vector3.INF, Vector3.INF, Vector3.INF]
 
 static func add(node: Node3D, box: AABB, down: Callable, up := Callable()) -> void:
 	_list.append({"node": node, "box": box, "down": down, "up": up})
+	# a callback that is still in a static list when the engine closes crashes it, also in a game without a cat
+	node.tree_exiting.connect(func() -> void: _list = _list.filter(func(l: Dictionary) -> bool: return l.node != node), CONNECT_ONE_SHOT)
 
 
 func _init(of: Cat) -> void:

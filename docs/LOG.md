@@ -28,6 +28,7 @@
 - Proof: `t_set` tree 12, paper and taps 13, robot 8, curtains 9, small machines 9 ok, two whole rounds of the robot in 133 and 140 s. `t_props` calm and fall, `t_use` all parts, `t_cat_house` 20, `t_exit`, `t_boot`, `t_human_way --only=map` ok. `t_shadows` 28 ok, kitchen and living room at most 1746 draws.
 - Lesson: `pow(x, 2.0)` with a negative x is not a number. Half of a curtain disappeared. Write `x * x`.
 - Lesson: a waiting test starts with the files of that moment. Do not leave a half written `boot.gd` while a test waits.
+- Lesson: a callback in a static list crashes the engine when it closes (exit 139). `PawPlaces` only emptied its list when there was a cat. Test `t_exit` also without the cat.
 - Weak: the inside of the fir is thin from near. The robot needs about three hours of the game for its round. The laptop does not type. No review by Gemini.
 - Not done: blanket on the bed, speed at 2560 x 1440.
 - Changed outside my files: kinds `bauble` and `tree_star`, needles in `grains.gd`, one path in `prop_looks.gd`, one sound in `props.gd`.
