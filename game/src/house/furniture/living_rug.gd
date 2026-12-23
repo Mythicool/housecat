@@ -31,7 +31,7 @@ func _build() -> void:
 	var hidden := ShaderMaterial.new()
 	hidden.shader = load("res://shaders/house/living_hidden.gdshader")
 	var k := Kit.new()
-	k.slab(Vector3(SIZE.x, BASE, SIZE.y), 0.012, Vector3(0, BASE * 0.5, 0), hidden, 0.003)
+	k.slab(Vector3(SIZE.x - 0.012, BASE, SIZE.y - 0.012), 0.012, Vector3(0, BASE * 0.5, 0), hidden, 0.003)
 	# whipped edge, thicker than the ground
 	var ring := []
 	for p: Vector2 in Kit.round_rect(SIZE.x, SIZE.y, 0.02, 3): ring.append(Vector3(p.x, 0.0062, p.y))

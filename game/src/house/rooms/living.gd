@@ -2,7 +2,7 @@ extends RefCounted
 ## The living room. Every piece stands at a place of the table AT, the pieces themselves are in src/house/furniture/living_*.gd.
 ## A round place of 1.3 m for the fir tree is free around TREE.
 
-const TREE := Vector3(-0.38, 0.0, 3.95)
+const TREE := Vector3(-0.36, 0.0, 3.90)
 const SHELF_Y := 1.52
 
 ## x, z, degrees. The front of a piece looks north at 0, west at 90, south at 180, east at -90. The pieces at a wall stand at the point where their back touches it
@@ -58,7 +58,7 @@ static func steps() -> Array:
 
 
 static func _walls(r: Node3D) -> void:
-	LivingWalls.window_seat(r, place(&"window_seat"))[0].place(0.72)
+	LivingWalls.window_seat(r, place(&"window_seat"))[0].place(0.94)      # somebody has left it open, and there is a blanket in it
 	LivingWalls.shelf(r, place(&"wall_shelf") * Kit.put(0, SHELF_Y, 0), Vector3(0.92, 0.028, 0.205))
 	for o: StringName in [&"porch", &"living_south", &"living_west"]: LivingWalls.rod(r, o)
 	LivingClock.make(r, Fixtures.at_wall(Vector3(-5.84, 0, -0.94), 180.0, 1.86))

@@ -78,5 +78,5 @@ void light() {
 	float hf = dot(h, pile), s = sqrt(max(1.0 - hf * hf, 0.0));
 	float d = 4.9 * pow(s, 2.9) / TAU;
 	float nv = clamp(vf, 0.05, 1.0), l2 = clamp(lf, 0.05, 1.0);
-	SPECULAR_LIGHT += (ALBEDO * 0.9 + 0.02) * sheen * (1.0 - hurt) * d / (4.0 * (l2 + nv - l2 * nv)) * nl * ATTENUATION * LIGHT_COLOR / PI * 1.4;
+	SPECULAR_LIGHT += (ALBEDO * 0.9 + 0.02) * sheen * (1.0 - hurt) * d / (4.0 * (l2 + nv - l2 * nv)) * nl * ATTENUATION * LIGHT_COLOR / PI * 1.05;
 }

@@ -51,7 +51,7 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 	var quad := QuadMesh.new()
 	quad.size = Vector2(1.226, 0.690)
 	screen.mesh = quad
-	screen.material_override = Mats.plain(Color(0.010, 0.010, 0.012), 0.09)
+	screen.material_override = Mats.plain(Color(0.010, 0.010, 0.012), 0.20)
 	screen.transform = at * Kit.put(0, 0.928, -0.0555, 180)
 	screen.add_to_group("tv_screen")
 	root.add_child(screen)
@@ -282,7 +282,7 @@ static func _amplifier(k: Kit, root: Node3D, at: Transform3D, black: Material, r
 		k.rod(Vector3(-0.272 + i * 0.026, 0.577, -0.177), Vector3(-0.272 + i * 0.026, 0.580, -0.187), 0.0017, metal)
 	k.box(Vector3(0.137, 0.039, 0.002), Vector3(-0.333, 0.623, -0.175), rubber, 0.001)
 	_glow(root, at * Kit.put(-0.333, 0.623, -0.1765), Vector3(0.126, 0.029, 0.001),
-		Color(1.0, 0.72, 0.38), 0.35, "AmplifierDial")
+		Color(1.0, 0.72, 0.38), 0.0, "AmplifierDial")      # dark until somebody plays a record (instance value `on`)
 	for i in 11:
 		k.box(Vector3(0.001, 0.004 + (i % 5) * 0.001, 0.001), Vector3(-0.385 + i * 0.010, 0.627, -0.1775), black, 0.0)
 	k.rod(Vector3(-0.35, 0.611, -0.178), Vector3(-0.343, 0.629, -0.178), 0.0007, black)

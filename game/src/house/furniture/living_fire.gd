@@ -175,21 +175,21 @@ func _fire() -> void:
 		iron.sphere(0.019, Vector3(s * 0.215, HEARTH + 0.185, z - 0.125), black, 14)
 	iron.build(self, "Grate")
 	var k := Kit.new()
-	# coals: a heap of lumps, hot in the middle
-	k.tint = Color(0.8, 0.75, 0)
-	k.sheet(26, 12, func(u: float, v: float) -> Vector3:
-		var p := Vector2((u - 0.5) * 0.56, (v - 0.5) * 0.30)
-		var h := 0.030 * exp(-pow(p.x / 0.2, 2.0) - pow(p.y / 0.12, 2.0)) + 0.012 * sin(p.x * 61.0 + p.y * 40.0) * sin(p.y * 73.0)
-		return Vector3(p.x, HEARTH + 0.004 + maxf(h, 0.0), z + p.y), Kit.HERE, _coal, Vector2(0.56, 0.30))
-	for i in 70:
-		var p := Vector2(rng.randfn(0.0, 0.10), rng.randfn(0.0, 0.055))
-		var near := exp(-p.length_squared() / 0.012)
-		k.tint = Color(clampf(0.35 + 0.9 * near, 0, 1), rng.randf_range(0.0, 0.8), 0)
-		var s := rng.randf_range(0.009, 0.021)
-		k.sphere(Vector3(s, s * rng.randf_range(0.6, 0.9), s * rng.randf_range(0.7, 1.1)), Kit.put(p.x, HEARTH + 0.018 + 0.052 * near + (0.02 if i % 3 == 0 else 0.0), z + p.y, rng.randf() * 360.0, rng.randf() * 60.0), _coal, 8)
-	# logs, one on top of the two others
+	# a heap of ash that runs out flat, and broken coals on it, hot in the middle
 	var bend := FastNoiseLite.new()
 	bend.frequency = 2.0
+	k.tint = Color(0.55, 1.0, 0)
+	k.sheet(40, 24, func(u: float, v: float) -> Vector3:
+		var p := Vector2((u - 0.5) * 0.62, (v - 0.5) * 0.36)
+		var far := Vector2(p.x / 0.29, p.y / 0.165).length() + 0.22 * bend.get_noise_2d(p.x * 9.0, p.y * 9.0)
+		return Vector3(p.x, HEARTH - 0.004 + 0.040 * smoothstep(1.0, 0.1, far) * (0.8 + 0.5 * bend.get_noise_2d(p.x * 24.0, p.y * 24.0 + 7.0)), z + p.y), Kit.HERE, _coal, Vector2(0.62, 0.36))
+	for i in 95:
+		var p := Vector2(rng.randfn(0.0, 0.095), rng.randfn(0.0, 0.052))
+		var near := exp(-p.length_squared() / 0.012)
+		k.tint = Color(clampf(0.25 + 1.0 * near, 0, 1), rng.randf_range(0.2, 0.9), 0)
+		var s := rng.randf_range(0.007, 0.019) * (0.7 + 0.5 * near)
+		k.box(Vector3(s * 2.2, s * rng.randf_range(1.1, 1.6), s * rng.randf_range(1.3, 1.9)), Kit.put(p.x, HEARTH + 0.006 + 0.034 * near + rng.randf_range(0.0, 0.014) * near, z + p.y, rng.randf() * 360.0, rng.randf_range(-35, 35), rng.randf_range(-30, 30)), _coal, s * 0.42)
+	# logs, one on top of the two others
 	for l: Array in [[Vector3(-0.20, 0.118, 0.055), Vector3(0.205, 0.126, 0.040), 0.040, 0.85], [Vector3(-0.195, 0.124, -0.045), Vector3(0.21, 0.116, -0.060), 0.036, 0.95], [Vector3(-0.155, 0.190, 0.045), Vector3(0.17, 0.200, -0.040), 0.038, 0.62], [Vector3(0.02, 0.235, 0.055), Vector3(0.145, 0.262, -0.075), 0.023, 0.45]]:
 		var pts := []
 		var rad := []
@@ -198,8 +198,8 @@ func _fire() -> void:
 			var p: Vector3 = (l[0] as Vector3).lerp(l[1], f)
 			pts.append(p + Vector3(0, HEARTH - 0.05 + 0.008 * bend.get_noise_2d(f * 1.5, l[2] * 90.0), z + 0.010 * bend.get_noise_2d(f * 1.5, l[2] * 50.0)))
 			rad.append(l[2] * (1.0 + 0.16 * bend.get_noise_2d(f * 5.0, l[2] * 300.0)) * (0.94 if i in [0, 11] else 1.0))
-		k.tint = Color(l[3], 0.55, 0)
-		k.tube(pts, rad, Kit.HERE, _coal, false, 1, 16)
+		k.tint = Color(l[3], 0.80, 0)
+		k.tube(pts, rad, Kit.HERE, _coal, false, 1, 20)
 	k.build(self, "Logs")
 	_tongues = _cards(rng, z)
 	add_child(_tongues)
@@ -260,9 +260,14 @@ func _process(dt: float) -> void:
 	var flutter := 0.80 + 0.11 * sin(_t * 9.7 + 2.0 * sin(_t * 3.1)) + 0.07 * sin(_t * 17.3 + 1.7 * sin(_t * 5.3)) + 0.10 * sin(_t * 2.3) * sin(_t * 0.71)
 	_flames.set_shader_parameter("strength", clampf(strength * 1.05 - 0.05, 0.0, 1.0))
 	_tongues.visible = strength > 0.16
-	_coal.set_shader_parameter("glow", 0.45 + 0.75 * strength)
+	_coal.set_shader_parameter("glow", 0.24 + 1.1 * strength)
 	var lamp: Dictionary = World.light.lamps.get(&"fire", {})
-	if not lamp.is_empty(): (lamp.light as Light3D).light_energy = lamp.full * maxf(strength * flutter, 0.055 + 0.012 * sin(_t * 1.3))
+	if not lamp.is_empty():
+		var l: Light3D = lamp.light
+		l.light_energy = lamp.full * maxf(strength * flutter, 0.055 + 0.012 * sin(_t * 1.3))
+		var low := strength < 0.2                      # only embers: their light comes from below and in front of the logs
+		var to := Vector3(0, 0.15, -0.415) if low else Vector3(0, 0.33, -0.31)
+		if l.position != to: l.position = to           # not a little in every frame: every step draws its shadows again
 	if strength > 0.2: _hearth.set_meta("warm", strength)
 	elif _hearth.has_meta("warm"): _hearth.remove_meta("warm")
 	Sfx.tune(_sound, lerpf(-30.0, -6.0, strength))

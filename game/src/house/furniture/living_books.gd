@@ -23,6 +23,7 @@ const INKS: Array[Color] = [Color(0.40, 0.12, 0.10), Color(0.13, 0.20, 0.30), Co
 
 static var _mat: ShaderMaterial
 static var _count := 0
+static var piles := {}                    ## height of a shelf -> top of the lying books on it
 
 
 static func shelf_y(level: int) -> float:
@@ -55,6 +56,7 @@ static func bookcase(root: Node3D, at: Transform3D) -> void:
 	var top := [Vector3(-WIDE * 0.5, h - 0.004, 0), Vector3(-WIDE * 0.5, h - 0.004, -DEEP), Vector3(WIDE * 0.5, h - 0.004, -DEEP), Vector3(WIDE * 0.5, h - 0.004, 0)]
 	k.trim([[0.0, 0.0], [0.006, 0.002], [0.010, 0.012], [0.024, 0.026], [0.030, 0.030], [0.030, 0.038], [0.0, 0.038]], top, Vector3.UP, wood)
 	k.box(Vector3(WIDE + 0.05, 0.010, DEEP + 0.025), Vector3(0, h + 0.030, -DEEP * 0.5 - 0.012), wood, 0.001)
+	Kit.solid(root, Vector3(WIDE + 0.05, 0.035, DEEP + 0.025), at * Kit.put(0, h + 0.0175, -DEEP * 0.5 - 0.012), &"wood")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42
 	for i in PLAN.size():
@@ -77,6 +79,7 @@ static func _fill(root: Node3D, k: Kit, rng: RandomNumberGenerator, at: Transfor
 			if yy + s.x > y + free - 0.05: break
 			book(k, Kit.put(x0 + w * 0.5 + rng.randf_range(-0.008, 0.008), yy + s.x * 0.5, front + rng.randf_range(0.0, 0.02), rng.randf_range(-7, 7)) * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5), Vector3(s.y * 0.5, 0, 0)), s, INKS[rng.randi() % INKS.size()], rng.randf() < 0.75)
 			yy += s.x + 0.0005
+		piles[y] = yy
 		Kit.solid(root, Vector3(0.22, yy - y, 0.16), at * Kit.put(x0 + w * 0.5, (yy + y) * 0.5, front + 0.09), &"paper", Color(0.35, 0.27, 0.22))
 		return
 	var x := x0

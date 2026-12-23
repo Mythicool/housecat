@@ -96,7 +96,7 @@ static func window_seat(root: Node3D, at: Transform3D) -> Array[Leaf]:
 	var out: Array[Leaf] = []
 	for i in 2:
 		var high := s.y - 0.024 - 0.084 - 0.006
-		var l := Leaf.slide(root, "SeatDrawer%d" % (i + 1), at * Kit.put((i * 2 - 1) * (inner + 0.022) * 0.5, 0.084 + high * 0.5, -s.z), Vector3(0, 0, -1), 0.31, 6.0)
+		var l := Leaf.slide(root, "SeatDrawer%d" % (i + 1), at * Kit.put((i * 2 - 1) * (inner + 0.022) * 0.5, 0.084 + high * 0.5, -s.z), Vector3(0, 0, -1), 0.36, 6.0)
 		_drawer(l, Vector3(inner - 0.006, high, s.z - 0.05), white, i == 0)
 		out.append(l)
 	return out

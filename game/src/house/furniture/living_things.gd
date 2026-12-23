@@ -70,7 +70,7 @@ static func list(place: Callable) -> void:
 	put.call(&"vase", t * Kit.put(-0.42, LivingBooks.shelf_y(5), z), {"color": Color(0.80, 0.50, 0.36), "size": 0.8})
 	put.call(&"figure", t * Kit.put(-0.34, LivingBooks.shelf_y(5), z - 0.02, 15), {"title": "wooden duck"})
 	put.call(&"snow_globe", t * Kit.put(0.41, LivingBooks.shelf_y(6), z))
-	put.call(&"plant_pot", t * Kit.put(0.05, LivingBooks.shelf_y(3) + 0.155, z, 0), {"plant": "cactus", "size": 0.036})
+	put.call(&"plant_pot", t * Kit.put(0.03, LivingBooks.piles.get(LivingBooks.shelf_y(3), LivingBooks.shelf_y(3)), z, 0), {"plant": "cactus", "size": 0.036})
 	# --- piano
 	t = place.call(&"piano")
 	put.call(&"picture_frame", t * Kit.put(-0.56, PIANO, -0.20, 12), {"size": 0.21, "picture": "two people laughing"})

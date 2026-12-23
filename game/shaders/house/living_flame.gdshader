@@ -42,5 +42,5 @@ void fragment() {
 	c += vec3(0.02, 0.06, 0.30) * smoothstep(0.10, 0.0, p.y) * body;
 	float v = body * (0.42 + 1.1 * core * core) + flake;
 	v *= smoothstep(0.0, 0.12, UV.x) * smoothstep(1.0, 0.88, UV.x) * smoothstep(0.0, 0.10, UV.y);
-	ALBEDO = c * v * power * smoothstep(0.0, 0.25, strength);
+	ALBEDO = c * v * power * 0.72 * smoothstep(0.0, 0.25, strength);
 }
