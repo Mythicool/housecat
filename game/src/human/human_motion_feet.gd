@@ -63,6 +63,7 @@ var _aside_yaw: Array[HumanSpring] = [HumanSpring.new(), HumanSpring.new()]
 var _p := Vector3.ZERO           ## a place for a foot, from _aim() or _home()
 var _y := 0.0
 var _s_goal := 0.0
+var _late := 0.0                 ## metres that a standing foot is farther behind than the cycle thinks
 var _s_next := PackedFloat32Array([0.0, 0.0])
 var _timed := PackedByteArray([0, 0])                            ## 1 = a step on the spot: it takes _time seconds
 var _time := PackedFloat32Array([0.45, 0.45])
@@ -148,6 +149,7 @@ func tick(dt: float, x: Transform3D, v: float, way: Human.Way, gone: float, to_y
 
 func _set_off(way: Human.Way, gone: float) -> void:
 	_next = -1
+	_late = 0.0
 	restarted = go > 0.001
 	var first := 0 if angle_difference(_yaw, way.yaw(gone + 0.4)) > 0.0 else 1        # a turn to the left begins with the left foot
 	var ahead := (way.at(gone + 0.4) - _x.origin).normalized()
@@ -181,7 +183,8 @@ func _travel(dt: float, v: float, way: Human.Way, gone: float) -> void:
 	var late := 0.0                              # a foot that is left farther behind than the cycle thinks: the cycle hurries, before the leg gets too short
 	for i in 2:
 		if state[i] == DOWN and _ready[i] == 1: late = maxf(late, _x.basis.z.dot(at[i] - _x.origin) + 0.02 - (fposmod(phase + 0.5 * i, 1.0) - 0.26) * stride)
-	step += minf(late, 0.25) / stride * minf(dt * 7.0, 1.0) * smoothstep(0.1, 0.4, v)
+	_late += (minf(late, 0.25) - _late) * (1.0 - exp(-14.0 * dt))
+	step += _late / stride * minf(dt * 9.0, 1.0) * smoothstep(0.1, 0.4, v) * smoothstep(0.25, 0.60, way.length - gone)      # not at the end, where the steps get short on purpose
 	phase = fposmod(phase + step, 1.0)
 	for i in 2:
 		var f := fposmod(phase + 0.5 * i, 1.0)
@@ -191,12 +194,15 @@ func _travel(dt: float, v: float, way: Human.Way, gone: float) -> void:
 			elif _ready[i] == 1:
 				_aim(i, way, gone, (1.0 - f) * stride, stride)
 				if _p.distance_to(at[i]) > 0.03: _lift(i, false)
-				else: _ready[i] = 0
+				else: _change(i, func() -> void: _ready[i] = 0)
 		else:
 			u[i] = minf(u[i] + maxf(step / (1.0 - duty), dt / (0.85 if style == &"tiptoe" else 0.62)), 1.0)
 			if u[i] < 0.86:
 				_aim(i, way, gone, (1.0 - u[i]) * (1.0 - duty) * stride, stride)
-				_follow(i, dt)
+			else:                                # the goal stays now, but what is left of a correction still fades
+				_p = _plan[i]
+				_y = _plan_yaw[i]
+			_follow(i, dt)
 			if u[i] >= 1.0: _land(i)
 
 
@@ -231,7 +237,7 @@ func _follow(i: int, dt: float) -> void:
 	if absf(bent) > 4.0 * dt: _aside_yaw[i].put(_aside_yaw[i].at + Vector3(bent, 0.0, 0.0), _aside_yaw[i].speed)
 	_plan[i] = _p
 	_plan_yaw[i] = _y
-	_s_next[i] = _s_goal
+	if u[i] < 0.86 or state[i] == DOWN: _s_next[i] = _s_goal
 	_goal[i] = _p + _aside[i].tick(Vector3.ZERO, 14.0, dt)
 	_yaw_goal[i] = _y + _aside_yaw[i].tick(Vector3.ZERO, 14.0, dt).x
 
@@ -364,7 +370,8 @@ func _result(i: int, dt: float) -> void:
 	_high[i] = high
 	var p := at[i]
 	var y := yaw[i]
-	var round_heel := 1.0 if pitch > 0.0 else 0.0
+	var on_heel := 1.0 - clampf(s[RISE] * go * 0.1 + heel_up * 8.0, 0.0, 1.0)            # who squats or goes on tiptoe comes down on the ball of the foot
+	var round_heel := on_heel if pitch > 0.0 else 0.0
 	var flat := 1.0
 	if state[i] == STEP:
 		var k := u[i]
@@ -372,7 +379,7 @@ func _result(i: int, dt: float) -> void:
 		p = _from[i].lerp(_goal[i], e)
 		p.y = lerpf(_from[i].y, _goal[i].y, _ease(k / 0.6))
 		y = lerp_angle(_yaw_from[i], _yaw_goal[i], _ease(k * 1.15))
-		round_heel = e * (1.0 - clampf(s[RISE] * go * 0.1, 0.0, 1.0))
+		round_heel = e * on_heel
 		flat = 1.0 - _ease(k / 0.35)
 	var ball := Vector3(BALL.x * side, BALL.y, BALL.z)
 	var pivot := ball.lerp(HEEL, round_heel)

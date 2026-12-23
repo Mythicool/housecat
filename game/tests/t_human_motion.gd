@@ -729,6 +729,8 @@ class Judge extends RefCounted:
 	func _picture() -> void:
 		n += 1
 		if World.args.has("trace") and absi(n - int(World.arg("trace"))) < 6:
+			var f := m.feet
+			print("  %d feet %s ready %s walks %s phase %.3f u %.2f %.2f pitch %.3f %.3f high %.3f %.3f rest %.3f %.3f at %s place %s low %s heel %.2f way %s" % [n, f.state, f._ready, f.walks, f.phase, f.u[0], f.u[1], f._pitch[0], f._pitch[1], f._high[0], f._high[1], f._rest[0].at.x, f._rest[1].at.x, (f.at[0] * 1000.0).round(), (f.place[0] * 1000.0).round(), m.low.at.snappedf(0.01), f.heel_up, h.way != null])
 			print("  %d job %d elbow %.3f q %.2f n %s wrist %s shoulder %s chest %s" % [n, m.arms.job[0], m.arms._n[0].x, m.arms._q_speed[0].length(), m.arms._n_speed[0].snappedf(0.01), (m.rig.wrist[0] * 1000.0).snappedf(0.1), (m.rig.shoulder[0] * 1000.0).snappedf(0.1), (m.rig.chest_at * 1000.0).snappedf(0.1)])
 		for i in 2: _foot(i)
 		for i in 2:
