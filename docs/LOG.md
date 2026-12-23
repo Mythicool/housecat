@@ -1,5 +1,16 @@
 # Diary (newest first)
 
+## 2026-12-23, T15 second round: speed of the evening kitchen, and a test that finds every stutter
+- Built: `ShadowCells` cuts the shared shadows of a room into cells of 2.4 m with tight boxes, so a lamp only draws what stands in its direction. `LeafShadows`: doors, drawers and lids share one shadow while they stand still. A lamp skips rooms that its light cannot reach. Cat and Robin share shadow lamps, the moon draws the house once.
+- Proof: `t_shadows` at 19 o'clock with cat and Robin: at most 2116 draws, kitchen 27 before and 15 million shadow triangles now. Drawing the evening kitchen takes 4.6 instead of 7.6 ms of the processor and 9.5 instead of 10.1 ms of the card (`t_cost --room=kitchen`, best of all pictures). Old and new pictures at 13 and 19 o'clock differ by 0.0062 and 0.0053, two old runs by 0.0044 and 0.0047; what is left is the fir tree, a monitor and a curtain that changed meanwhile.
+- Speed at 2560 x 1440 with cat and Robin, alone on the computer: evening kitchen 61, 64 and 69 pictures per second in three measurements (52 before), living room 71 to 74, all other rooms 75 to 85 in the evening and 68 (kitchen) to 102 by day. The first room after the start comes out about 15 lower (53), because threads still cut shards and make sounds.
+- Built: `t_stutter` plays 42 seconds through three rooms with keys and lists every picture over 33 ms with its cause. Repaired: rays of the sun took 5 to 8 ms in every picture while the clock ran (`RoomShadows._shine`, now one test for each room instead of 75 samples), a moving door sent all boxes of the house to the card (20 ms, `Bounce._watch`), `MoverLamps` takes turns.
+- Left, in files of others: the first spill costs 75 to 110 ms (`Spills._puddle` and `Grains` load their shaders at that moment). Proposal: load both shaders at boot and draw one hidden puddle and one heap once.
+- Lesson: the engine chooses coarser versions (LOD) of a shadow by the distance to the eye, not to the lamp. The housing of a lamp got coarse and light shone through it.
+- Lesson: `shadow_caster_mask` has more than one owner. Change only your own bits, or lampshades throw hard rings on the ceiling.
+- Lesson: "quiet" was not quiet. A live bench with `--fixed-fps` ignored its limit and took a whole core, waiting scripts woke the virus scanner every second (both repaired in `t_live.gd` and `tools/env.sh`), and a forgotten `python.exe -` (process 11832, since 2026-12-22) still takes one of four cores.
+- Weak: a test that ends right after the start with `--mods=core,gen,house,props` (without the cat) crashes at the end (139), also with the old shadows. Not with the house alone, not with the whole game (`t_exit` ok).
+
 ## 2026-12-23, T16 Smokey looks like a plush gray cat in the game
 - Built: `t_cat_looks` (game camera, four lights, standing, running, sitting) with a card test: the same cat is painted like a matte card with `fur_color`, then coat and card are compared. `--only=cost` measures the cat in the house. Sheets: `looks_before`, `looks_after`.
 - Coat: brighter blue-gray, all four fur colours equally blue (the pale wool made it brown), locks along the lie of the hair that show from 1.5 m, pale wool in the partings, a bright edge.

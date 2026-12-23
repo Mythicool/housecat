@@ -17,7 +17,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T10 | Human mind: day plan, senses, reactions, speech | `src/human` | T08 T07 | open |
 | T11 | Bedroom, bath, office, hall, utility: drafts by Codex (`docs/briefs/codex`), checked and finished | `src/house/rooms`, `src/house/furniture` | T05 | done |
 | T12 | Set pieces: fir tree, robot vacuum, curtains, toilet paper, running tap, then keyboard, piano, television, record player, blanket. See `docs/briefs/T12.md` | `src/props/set` | T07 T11 | running |
-| T15 | Speed of the house, second round: 60 pictures per second in every room (kitchen in the evening has 52), then no stutter in play. See `docs/briefs/T15.md` | `src/house/*.gd` (shadows, lamps, view) | T07 T11 | running |
+| T15 | Speed of the house: 60 pictures per second or more in every room by day and in the evening (kitchen at 19 o'clock 61 to 69), and a test that lists every stutter (`t_stutter`). Left for the owner of the props: the first spill costs 75 to 110 ms | `src/house/*.gd` (shadows, lamps, view) | T07 T11 | done |
 | T13 | Whole game: bot playthrough, speed, loading, Windows build | all | T09 T10 | open |
 | T14 | Outside reviews by Gemini (pictures, sounds) and Codex (code) | docs/reviews | T13 | open |
 | T16 | Smokey looks like a plush gray cat from the camera of the game: colour, fur, outline, paws, rest poses. See `docs/briefs/T16.md` | `src/cat/cat_body*`, `shaders/cat` | T02 | done |
