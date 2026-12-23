@@ -8,7 +8,7 @@ Read `docs/DESIGN.md` (what the game is) and `docs/ARCHITECTURE.md` (how the par
 
 ## Rules
 1. **Everything is code, no visual assets.** The user said it twice. No image, sound, model or font files anywhere in the project, not even as references or mock-ups, and no generated or downloaded pictures. Everything is made by code when the game starts. Results of our own code may be kept in `user://cache`. Screenshots of our game in `shots/` are only for checking and are not committed. This overrides the global rules about generated images, mock-ups and downloaded assets.
-2. **Work alone.** The user is asleep. Do not ask questions, show cards, start timers or make new mock-ups. Choose the best answer, write it down in the log, and continue. Stop only when your task is done and proven.
+2. **Work alone.** The user wants the work to go on until told to stop. Do not ask questions, show cards, start timers or make new mock-ups. Choose the best answer, write it down in the log, and continue. Stop only when your task is done and proven.
 3. **Stay in your folders.** Your brief names them. Another session may work at the same time in the same checkout. Do not edit its files, do not switch branches, do not stash, and do not undo changes you did not make. If you need a change in another module, use its public parts, or add the smallest possible change and say so in your report.
 4. **Look at your work.** After every visible change take a picture and look at it, from the height of the cat (0.3 m) and close up. A test that passes does not prove that it looks right. Compare with the section "Look" in `docs/DESIGN.md` and with what you know of real houses and real cats.
 5. **Prove it.** Before you finish: `bash tools/check.sh` is clean, the game boots with all modules (`t_boot`), your own test ends with `RESULT ok`, and the frame rate is measured (`t.perf`).
@@ -35,4 +35,6 @@ bash tools/ask_gemini.sh "Look at a.jpg. What looks fake?" shots/x/a.jpg
 - Godot's own list of classes, properties and methods of exactly this version is in `.api/` (grep the XML files). It has names and types, not descriptions. Check names there instead of guessing.
 - `tests/bench.gd` is the base of all tests: `look`, `snap`, `sheet`, `press`, `mouse`, `expect`, `perf`.
 - A changed constant, a new file or a new `class_name` needs a new start (run `check.sh` first, it registers new files).
+- Tests take turns: three places for all sessions, the rest waits. Speed tests run alone with `QUIET=1`. Test windows lie outside the screens. Details: `docs/briefs/COMMON.md`.
+- `bash tools/export.sh` builds `build/Housecat/Housecat.exe` from the last commit.
 - Stop only programs that you started. Another Godot game (Castor) may be running on this PC.

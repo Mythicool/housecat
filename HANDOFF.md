@@ -10,17 +10,20 @@ It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The
 - Begun: the human (T08). Body (T08a) and motion (T08b) are finished: Robin stands in the kitchen, and code can let them walk, sit, lie, bend, reach, look and do small plays. Nobody gives these orders yet: Robin only stands, shifts the weight and blinks.
 - Missing: needs, score, wishes, menus, saving (T09), the mind of the human (T10), set pieces (T12), Windows build (T13).
 
+## Who works now (2026-12-23, 15:00)
+The user changed the Claude account at 14:35. One main session leads. Five sessions work side by side in this folder, each has a brief in `docs/briefs/`: T08c (Robin finds the way), T12 (set pieces), T15 (speed and stutter), T16 (the looks of the cat), T17 (28 faults from the Codex review).
+The older sessions of this project, also those on the other account, must not go on. Their work was moved to these five.
+
 ## Next 3 steps
-The main session starts one session per task in this folder, one after the other, checks the result and starts the next one.
-1. T08c: finding the way, doors, holding things and the cat, public functions, round trip test. Brief `docs/briefs/T08.md` point 4 and 5, all functions and values in `docs/briefs/T08_plan.md`.
-2. T15, speed of the house, second round: split the merged shadows of a room (`room_shadows.gd`, `resting_shadows.gd`) into four quarters with a tight box each, so that a lamp skips what lies behind it. Measure `t_rooms --only=speed --look=kitchen,living --hours=19` at 2560x1440, with and without `--shadows=old`, in turn. Then T09, brief `docs/briefs/T09.md`. `World.sim.take(need, amount)` is already called by the things to use.
-3. T10: write the brief first. Then T12, T13 and T14 as on the board. Export a Windows build in T13.
+1. When one of the five ends: check its result against its brief, then start T09 (needs, score, wishes, menus, saving), brief `docs/briefs/T09.md`, in a new session. `World.sim.take(need, amount)` is already called by the things to use.
+2. When T08c is done: write the brief for T10 (the mind of Robin) and start it. A session that ends early leaves its state in its brief under "STATE", start a fresh one with the same brief.
+3. Build a new Windows version after every finished task (`bash tools/export.sh`) and play it with `t_demo`. Then T13 and T14 as on the board.
 
 ## How to work here
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
 - After a change to Robin: `t_human_motion` in parts side by side, `FPS=240 bash tools/side.sh` with lines like `w1 70 --auto=t_human_motion --mods=core,gen --only=walk,sit`. Parts: walk styles square turn orders bed sit lie reach plays rest cost, and cat with `--mods=core,gen,cat`. Pictures: `--fixed-fps 60 --film=walk,sit,reach,plays,lie`, all real seats with `--film=seats --mods=core,gen,house,props,human`. They land in `shots/robin`.
 - After a change to furniture, cat or things: `t_cat_house`, `t_props` (parts calm, fall, push, play, land), `t_use`, and `t_gym` in parts (`--only=`). `t_exit` tests a clean end of the program.
-- Two sessions at once slow each other down on this computer and spoil the speed tests.
+- Several sessions at once: tests take turns by themselves, speed tests run alone with `QUIET=1`, see `docs/briefs/COMMON.md`.
 - The disk D: has 18 GB left. Keep `shots/` small.
 
 ## Speed
