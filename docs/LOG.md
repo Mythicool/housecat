@@ -1,5 +1,17 @@
 # Diary (newest first)
 
+## 2026-12-23, T05a living room
+- Built: `rooms/living.gd` (table `AT`: place of every piece) and `furniture/living_*.gd`: velvet sofa with clawed corners, deep wool rug, fireplace that follows the clock, bookcase, piano with 88 keys, television and records with their cables, window seat with an open drawer as a bed, cat tree, plants, pictures, clock. 72 loose things, 13 stations.
+- Free place for the fir tree: `TREE` = (-0.36, 0, 3.90), 1.3 m wide, 2.2 m high. A test keeps it free.
+- For others: `Leaf` (doors, drawers, lids), `LivingRug.stamp`, `LivingSofa.scratch`, `LivingPiano.press` and `key_at`, `LivingFire.strength`. Groups `tv_screen`, `curtain_rod`, `climbable`, metadata `scratch`, `warm`. Lamps `fire`, `floor_lamp`, `table_lamp`.
+- Decision: `LivingKit` is a `Kit` that keeps finished meshes in `user://cache/living`. The room takes 2.1 to 2.3 s at the first start (`--fresh=1` measures it), about 1.0 s later.
+- Decision: the rug is one mesh. Its shader follows the line of sight down into the wool. 20 drawn layers looked the same, but the whole room cost 4.5 ms with them and 1.7 ms now.
+- Decision: a lampshade throws no shadow for lamps. The lamp shines through a soft picture made in code (`LivingShade.soften`, then `trim`). The hard circles on the ceiling are gone.
+- Proof: `t_living` 45 ok, 31 of them are places that the bot reached with the cat. At 2560 x 1440 the room costs 1.6 to 2.5 ms and 134 to 236 draws (13, 19 and 3 o'clock). One Gemini review, five of seven points fixed.
+- Changed outside my files: `mats.gd` (velvet has its own shader), `shaders/tex/leather.gdshaderinc` (fainter creases).
+- Lesson: `discard` with texture derivatives gives other holes in the depth pass than in the colour pass (black dots). Compute the mip level in `vertex()` and use `textureLod`.
+- Not done: at night the window panes do not mirror the lit room. Television and record player only stand there (T12). Loose things still have the simple looks of `tests/living_stand_ins.gd` (T07).
+
 ## 2026-12-23, T02 cat body, fur, face, eyes
 - Built: `CatBody` (skeleton, one skin, coat of up to 32 layers, single hairs, whiskers, eyes, teeth, claws, collar with a bell), `SdfMesher` (turns a distance function into a mesh with bone weights, example: `cat_body_make.gd`), `CatBodyPoses` (test poses and a leg solver).
 - Decision: kitten look, as the main session asked: head 7 % larger, eyes 12 % larger and rounder, wide oval pupil, copper-green iris, pale muzzle, longer hair on the face.
