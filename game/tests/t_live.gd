@@ -25,6 +25,7 @@ func go() -> void:
 		if not FileAccess.file_exists(cmd): continue
 		var s := GDScript.new()
 		s.source_code = FileAccess.get_file_as_string(cmd)
+		if not s.source_code.contains("func run"): continue      # the file is still being written
 		DirAccess.remove_absolute(cmd)
 		out.clear()
 		var e := s.reload()

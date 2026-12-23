@@ -1,0 +1,49 @@
+// What lives in the skin between the bones: lids, breath, raised fur. Used by the vertex step of skin, coat and guard hairs.
+#include "eye_shape.gdshaderinc"
+uniform mat4 head_now = mat4(1.0);       // from the rest place of the head to where it is now
+uniform vec2 lids = vec2(0.0);           // left, right: -0.3 wide open, 0 normal, 1 closed
+uniform float breath = 0.0;              // 0 empty .. 1 full
+uniform float puff = 0.0;                // 0 calm .. 1 every hair stands up
+uniform float wet = 0.0;
+const vec3 EYE_AT = vec3(18.0, 283.0, -252.0);
+
+// Moves the lids in the rest pose. rest: metres. Returns the new place, "turn" is the turn about the axis of the lids.
+vec3 close_lids(vec3 rest, out vec3 axis, out float turn) {
+	turn = 0.0;
+	axis = vec3(1.0, 0.0, 0.0);
+	float side = rest.x < 0.0 ? -1.0 : 1.0, shut = rest.x < 0.0 ? lids.x : lids.y;
+	vec3 e = rest * 1000.0 * vec3(side, 1.0, 1.0) - EYE_AT;
+	float r = length(e);
+	if (r > 22.0 || abs(shut) < 0.002) return rest;
+	vec3 k = eye_space(e);
+	if (k.z < 0.0) return rest;
+	float u = k.x / max(k.z, 2.0) * 10.5, a = atan(k.y, k.z);
+	float up = atan(lid_up(u), 10.5), down = atan(lid_down(u), 10.5), line = mix(down, up, 0.22);
+	float to;
+	if (a > line) to = a > 1.25 ? a : mix(mix(up, line + 0.02, shut), 1.25, (a - up) / (1.25 - up));
+	else to = a < -1.15 ? a : mix(mix(down, line - 0.02, shut), -1.15, (a - down) / (-1.15 - down));
+	turn = (to - a) * smoothstep(21.0, 14.5, r);
+	float s = sin(turn), c = cos(turn), over = 1.0 + 0.085 * clamp(shut, 0.0, 1.0) * smoothstep(14.5, 12.0, r) * smoothstep(9.5, 5.0, abs(u)) * smoothstep(0.75, 0.2, abs(to));
+	k = vec3(k.x, c * k.y + s * k.z, c * k.z - s * k.y) * over;
+	axis = normalize(eye_space_back(vec3(-1.0, 0.0, 0.0)) * vec3(side, 1.0, 1.0)) * side;
+	return (eye_space_back(k) + EYE_AT) * vec3(side, 1.0, 1.0) * 0.001;
+}
+
+vec3 spin(vec3 v, vec3 axis, float a) { float c = cos(a); return v * c + cross(axis, v) * sin(a) + axis * dot(axis, v) * (1.0 - c); }
+
+// v, n, t: the skinned place, normal and lie of the fur.
+void live(vec3 rest, float on_head, inout vec3 v, inout vec3 n, inout vec3 t) {
+	if (on_head > 0.5) {
+		vec3 axis;
+		float turn;
+		vec3 to = close_lids(rest, axis, turn);
+		if (turn != 0.0) {
+			v += mat3(head_now) * (to - rest);
+			axis = mat3(head_now) * axis;
+			n = spin(n, axis, turn);
+			t = spin(t, axis, turn);
+		}
+	}
+	vec3 c = (rest - vec3(0.0, 0.165, -0.005)) / vec3(0.07, 0.06, 0.09);
+	v += n * breath * 0.0028 * exp(-dot(c, c));
+}

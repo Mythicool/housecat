@@ -1,0 +1,41 @@
+// The colours of the coat, worked out from the rest place of a hair. Another cat only needs other numbers.
+group_uniforms coat;
+uniform vec3 fur_color : source_color = vec3(0.475, 0.495, 0.535);
+uniform vec3 fur_dark : source_color = vec3(0.275, 0.290, 0.325);
+uniform vec3 fur_pale : source_color = vec3(0.700, 0.695, 0.690);
+uniform vec3 fur_under : source_color = vec3(0.600, 0.595, 0.590);
+uniform float stripes : hint_range(0.0, 1.0) = 0.55;
+group_uniforms;
+
+float band(float x, float a, float b) { return smoothstep(a, b, sin(x * 6.28318)); }
+
+// How dark the tabby pattern is here. p: rest place in millimetres, part: share of head, leg, tail.
+float tabby(vec3 p, vec4 part) {
+	vec3 q = vec3(abs(p.x), p.yz);
+	float wob = noise(p * 0.030) + 0.5 * noise(p * 0.085 + 7.0);
+	float broken = 0.70 + 0.45 * noise(p * vec3(0.03, 0.055, 0.03) + 31.0);
+	float d = band((p.z + 0.22 * (p.y - 200.0)) / 25.0 + wob * 0.32, 0.05, 0.75) * smoothstep(128.0, 168.0, p.y) * broken * smoothstep(7.0, 22.0, q.x);
+	d = max(d, smoothstep(13.0, 5.0, q.x + wob * 3.0) * smoothstep(205.0, 222.0, p.y));
+	float leg = band(p.y / 18.0 + wob * 0.25 + 0.012 * p.z, 0.10, 0.80) * smoothstep(20.0, 45.0, p.y) * broken;
+	float t = (p.z - 166.0) / 0.973;
+	float ring = max(band(t / 31.0 + wob * 0.12, -0.10, 0.65) * 0.9, smoothstep(228.0, 246.0, t));
+	vec3 h = p - vec3(0.0, 283.0, -252.0);
+	float back = max(h.z + 8.0, 0.0), v = abs(h.x) / (1.0 + 0.022 * back);
+	float brow = band((v - 1.6) / 7.2, 0.10, 0.85) * smoothstep(16.5, 13.0, v) * smoothstep(6.0, 15.0, h.y);
+	float cheek = band((h.y + 0.30 * h.z + 1.0) / 15.0, 0.25, 0.9) * smoothstep(22.0, 28.0, abs(h.x)) * smoothstep(-28.0, -20.0, h.y) * smoothstep(10.0, 2.0, h.y);
+	float face = max(brow, cheek * 0.8);
+	return clamp(mix(mix(mix(d, leg, part.y), ring, part.z), face, part.x), 0.0, 1.0);
+}
+
+// Colour of a hair. tip: 0 root .. 1 tip, id: random number of the hair.
+vec3 hair_color(vec3 p, vec4 part, float pale, float tip, float id) {
+	float dark = tabby(p, part) * stripes * (1.0 - 0.75 * pale);
+	vec3 c = mix(fur_color, fur_dark, dark);
+	c = mix(c, fur_pale, pale * 0.80);
+	vec3 h = p - vec3(0.0, 283.0, -252.0);
+	float round_eye = length(vec2(abs(h.x) - 18.0, h.y));
+	c = mix(c, fur_pale, part.x * 0.45 * smoothstep(18.0, 12.0, round_eye) * step(h.z, 8.0));
+	c = mix(mix(fur_under, c, 0.35), c, smoothstep(0.10, 0.55, tip));
+	c *= mix(1.0, 0.74, smoothstep(0.55, 1.0, tip) * (1.0 - 0.8 * pale));
+	return c * (0.84 + 0.32 * id);
+}
