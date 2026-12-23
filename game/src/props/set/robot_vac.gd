@@ -63,6 +63,8 @@ var _said := {}
 var _going_home := false
 var _rider := false              ## the cat sits on it with the key "use"
 var stay := STAY
+var _feeler := 0
+var _floor := PackedFloat32Array([0.0, 0.0, 0.0])
 var _dirt_at := Vector3.INF
 
 
@@ -413,11 +415,12 @@ func _bump(hit: Dictionary) -> void:
 func _roll(way: float, dt: float) -> void:
 	var ahead := Vector3(-sin(_yaw), 0, -cos(_yaw))
 	var p := global_position + ahead * way
-	var high := 0.0
-	for q: Vector3 in [p, p + ahead * 0.13, p - ahead * 0.13]:
-		var h := World.ray(q + Vector3.UP * 0.036, q + Vector3.DOWN * 0.06, World.SOLID, [get_rid()])
-		if not h.is_empty(): high = maxf(high, h.position.y)
-	_y = move_toward(_y, high, dt * 0.09)
+	# one of three feelers in every tick: middle, front, back
+	_feeler = (_feeler + 1) % 3
+	var q := p + ahead * [0.0, 0.13, -0.13][_feeler]
+	var h := World.ray(q + Vector3.UP * 0.036, q + Vector3.DOWN * 0.06, World.SOLID, [get_rid()])
+	_floor[_feeler] = 0.0 if h.is_empty() else (h.position as Vector3).y
+	_y = move_toward(_y, maxf(_floor[0], maxf(_floor[1], _floor[2])), dt * 0.09)
 	_wobble = maxf(_wobble - dt * 1.6, 0.0)
 	global_transform = Transform3D(Basis(Vector3.UP, _yaw), Vector3(p.x, _y, p.z))
 	_look.rotation = Vector3(sin(_wobble * 22.0) * _wobble * 0.05, 0, cos(_wobble * 19.0) * _wobble * 0.03)
