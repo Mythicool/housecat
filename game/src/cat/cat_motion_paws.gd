@@ -135,12 +135,15 @@ func tick(dt: float, x: Transform3D, goal: PackedVector3Array, now: PackedVector
 func _let_go(i: int) -> void:
 	foot[i] = rig.sole[i]
 	_blend[i] = 1
-	var p := _x_was * (rig.paw[i] - foot[i] * Vector3(0.0, CatMotionRig.SOLE, 0.0))
+	var sole := rig.paw[i] - foot[i] * Vector3(0.0, CatMotionRig.SOLE, 0.0)
+	var p := _x_was * sole
 	_find_floor(i, p)
 	if _goal[i].distance_to(p) < 0.014 and (foot[i] * Vector3.UP).y > 0.9:
 		_way_to[i] = _x.basis * (foot[i] * Vector3.FORWARD)
 		_put(i)
-	else: _lift(i, p, true)
+		return
+	p = _x * sole                                         # it goes along with the body, also in the moment of a landing
+	_lift(i, p + _x.basis.y * maxf((_goal[i] - p).dot(_x.basis.y), 0.0), true)
 
 
 ## The leg could not hold this paw in the last picture, even with the heel up.
@@ -281,7 +284,7 @@ func _lift(i: int, from: Vector3, from_air: bool) -> void:
 	_span[i] = 1.0 - gait.duty
 	if from_air:
 		var h := _from_s[i].y
-		_time[i] = clampf(0.05 + absf(h) * 0.7, 0.05, 0.16) if cat.recover > 0.0 or hurry > 0.0 else 0.18
+		_time[i] = clampf(0.035 + absf(h) * 0.5, 0.04, 0.13) if cat.recover > 0.0 or hurry > 0.0 else 0.18
 		_high[i] = 0.004
 	else:
 		var front := i & 1 == 1
@@ -483,7 +486,7 @@ func _result(i: int, now: PackedVector3Array, dt: float) -> void:
 		_hop[i] *= exp(-18.0 * dt)
 		s.y = from_y + up_now + _hop[i] * (1.0 - smoothstep(0.7, 1.0, t))
 		_was_up[i] = s.y - from_y
-		if _from_air[i] and from_y > 0.05: s.z -= sin(PI * t) * 0.4 * from_y          # from the face to the floor: around, not through the chest
+		if _from_air[i] and from_y > 0.10 and front: s.z -= sin(PI * t) * 0.4 * from_y          # from the face to the floor: around, not through the chest
 		n = _inv.basis * up[i].lerp(_goal_up[i], smoothstep(0.3, 0.8, t))
 		d = _heading(lerpf(_yaw_from[i], _yaw_goal[i], e))
 		fold = smoothstep(0.0, 0.40, t) * (1.0 - smoothstep(0.42, 0.86, t)) * clampf(_high[i] / 0.03, 0.4, 1.35)

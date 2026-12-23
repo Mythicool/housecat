@@ -146,8 +146,8 @@ static func _make() -> void:
 
 	# --- without a floor ---
 	_pose(&"air", &"stand", {"hips": [0, 200, 128], "bend": [0.15, 0.10, 0.6], "lay_front": [0, 0, 1], "tail_up": [6, 10, 10], "ears": [0.2, 0.05, 0.3], "look": [1, 1, 1]})
-	_pose(&"climb", &"stand", {"hips": [0, 88, 118], "turn": [-1, 0, 0], "low": [2, 0, 0], "high": [2, 0, 0], "neck": [-20, -14, 0], "head": [-4, 0, 0],
-		"hind": [62, 0, 96], "front": [56, 0, -168], "lay_hind": [8, 24, 0.4], "lay_front": [30, 8, 1], "bend": [0.8, 0.55, 0], "tail_up": [-12, -4, 6], "ears": [0.2, -0.1, 0.4], "look": [0.45, 0.15, 0]})
+	_pose(&"climb", &"stand", {"hips": [0, 88, 118], "turn": [-1, 0, 0], "low": [2, 0, 0], "high": [2, 0, 0], "neck": [-32, -28, 0], "head": [-24, 0, 0],
+		"hind": [62, 0, 96], "front": [56, 0, -168], "lay_hind": [8, 24, 0.4], "lay_front": [30, 8, 1], "bend": [0.8, 0.55, 0], "tail_up": [-12, -4, 6], "ears": [0.2, -0.1, 0.4], "look": [0.4, 0.10, 0]})
 
 
 # --- from one pose to the next ---

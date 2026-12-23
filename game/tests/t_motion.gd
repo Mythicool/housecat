@@ -70,8 +70,10 @@ func place(at := Vector3(0, 0, 0), yaw := 0.0, wait_ticks := 40) -> void:
 ## count pictures, one every few ticks, in one sheet.
 func sheet_of(file: String, count := 12, every := 2, columns := 4, width := 480) -> void:
 	var list: Array[Image] = []
+	var judge := Judge.new(self)
 	for i in count:
 		await ticks(every if i > 0 else 1)
+		if World.args.has("leg"): judge._trace_leg(int(World.arg("leg")))
 		list.append(await picture(width))
 	paste(file, list, columns)
 
