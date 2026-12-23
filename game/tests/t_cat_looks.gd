@@ -4,6 +4,7 @@ extends CatBench
 ## And "gray" as a number: the same cat in the same place is painted like a matte card with the colour fur_color. In every light the coat as a whole
 ## must be as bright as the card (within 25 percent) and not warmer.
 ## run:   TAG=looks bash tools/gd.sh 200 --resolution 1280x720 -- --auto=t_cat_looks --name=after      only some lights: --lights=0,2   no pictures: --only=card
+##        QUIET=1 TAG=looks bash tools/gd.sh 90 --resolution 2560x1440 -- --auto=t_cat_looks --only=cost      what the cat costs on the graphics card in the house
 ## From the live bench: await CatLooks.scene(t, 1) puts the cat into the kitchen, await CatLooks.card(t) measures it there.
 
 ## name, hour, place, yaw of the cat, pitch of the camera, fridge open
@@ -36,6 +37,9 @@ func go() -> void:
 	for i in LIGHTS.size():
 		if World.arg("lights") != "" and not str(i) in World.arg("lights").split(","): continue
 		await scene(self, i)
+		if World.arg("only") == "cost":
+			await cost(LIGHTS[i][0])
+			continue
 		var c := await card(self)
 		expect(absf(c.bright - 1.0) <= NEAR, "%s: the coat has %.2f of the brightness of the card" % [LIGHTS[i][0], c.bright])
 		expect(c.warm <= 1.03, "%s: red to blue is %.2f of the card" % [LIGHTS[i][0], c.warm])
@@ -46,6 +50,26 @@ func go() -> void:
 			get_tree().paused = false
 			if pose == "sit": World.cat.acts.rest = &""
 	if not film.is_empty(): paste(World.arg("name", "looks"), film, 3)
+
+
+## The same picture with and without the cat. The shortest of many frames counts, because other programs only make frames longer.
+func cost(what: String) -> void:
+	get_tree().paused = true
+	var body: CatBody = World.cat.get_meta("body")
+	var vp := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	Engine.max_fps = 0
+	var best := [1e9, 1e9]
+	for r in 5:
+		for k in 2:
+			body.visible = k == 0
+			await wait(8)
+			for f in 40:
+				await wait(1)
+				best[k] = minf(best[k], RenderingServer.viewport_get_measured_render_time_gpu(vp))
+	body.show()
+	get_tree().paused = false
+	expect(best[0] - best[1] <= 2.0, "%s: the cat costs %.2f ms of %.2f ms at %s" % [what, best[0] - best[1], best[0], get_viewport().get_visible_rect().size])
 
 
 ## Clock, lamps and the standing cat for one of the lights.

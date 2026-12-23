@@ -124,9 +124,9 @@ float front_leg(vec3 q) {
 	float d = flat_cone(q, vec3(21, 233, -86), vec3(34, 190, -124), 12.0, 17.0, normalize(vec3(1, 0.25, 0)), 0.72);     // shoulder blade
 	d = smin(d, flat_cone(q, vec3(36, 186, -124), vec3(36, 130, -72), 19.0, 14.5, vec3(1, 0, 0), 0.85), 5.0);           // upper arm
 	d = smin(d, flat_cone(q, vec3(26, 212, -62), vec3(35, 138, -60), 16.0, 12.5, vec3(1, 0, 0), 0.75), 5.0);            // triceps
-	d = smin(d, cone(q, J_FOREARM + vec3(0, 2, 2), J_HAND + vec3(0, 4, 0), 15.0, 8.4), 4.0);
+	d = smin(d, cone(q, J_FOREARM + vec3(0, 2, 2), J_HAND + vec3(0, 4, 0), 15.0, 7.8), 4.0);
 	d = smin(d, ell(q - vec3(37.0, 106.0, -73.0), vec3(13.8, 29.0, 15.2)), 5.0);                                         // muscle below the elbow
-	d = smin(d, cone(q, J_HAND, J_TOES + vec3(0, 4, 2), 9.6, 11.0), 2.5);
+	d = smin(d, cone(q, J_HAND, J_TOES + vec3(0, 4, 2), 8.6, 11.0), 2.5);
 	return d;
 }
 
@@ -181,7 +181,7 @@ float body(vec3 p) {
 	g_front = front_leg(q);
 	g_front = smin(g_front, paw(q - vec3(J_TOES.x, 0.0, J_TOES.z), 2.0), 2.6);
 	g_front = smin(g_front, ell(q - vec3(J_HAND.x - 9.0, 27.0, J_HAND.z - 4.0), vec3(3.4, 4.6, 4.0)), 0.6);          // dew claw
-	g_front = smin(g_front, ell(q - vec3(J_HAND.x, 33.0, J_HAND.z + 7.4), vec3(3.6, 4.0, 3.0)), 0.6);               // pad of the wrist
+	g_front = smin(g_front, ell(q - vec3(J_HAND.x, 33.0, J_HAND.z + 7.0), vec3(3.6, 4.0, 3.0)), 0.6);               // pad of the wrist
 	g_hind = hind_leg(q);
 	g_hind = smin(g_hind, paw(q - vec3(J_FOOT.x, 0.0, J_FOOT.z), -2.0), 2.6);
 	g_tail = tail(p);
