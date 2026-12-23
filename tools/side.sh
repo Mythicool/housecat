@@ -5,9 +5,9 @@
 #   p1 60 --auto=t_props --mods=core,gen,house,props,cat --only=calm,fall
 #   p2 75 --auto=t_props --mods=core,gen,house,props,cat --only=push
 #   X
-# RES=640x360 changes the size of the windows. The whole text of a part lies in shots/o_<tag>.txt
+# RES=640x360 changes the size of the windows. FPS=240 lets the time run in fixed steps (t_human_motion, t_motion). The whole text of a part lies in shots/o_<tag>.txt
 source "$(dirname "$0")/env.sh"; mkdir -p "$ROOT/shots"; N=0
-one() { local t0=$SECONDS; TAG=$1 bash "$ROOT/tools/gd.sh" "$2" --audio-driver Dummy --resolution "${RES:-320x180}" -- "${@:3}" --side > "$ROOT/shots/o_$1.txt" 2>&1
+one() { local t0=$SECONDS; TAG=$1 bash "$ROOT/tools/gd.sh" "$2" --audio-driver Dummy --resolution "${RES:-320x180}" ${FPS:+--fixed-fps $FPS} -- "${@:3}" --side > "$ROOT/shots/o_$1.txt" 2>&1
   echo "$1  $((SECONDS-t0)) s  $(grep -a RESULT "$ROOT/shots/o_$1.txt" | tail -1)  $(tail -1 "$ROOT/shots/o_$1.txt")"; grep -aE "FAIL|ERROR" "$ROOT/shots/o_$1.txt" | cut -c1-260 | head -12; }
 while read -r TAGN SECS ARGS; do
   [ -z "$TAGN" ] && continue

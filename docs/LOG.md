@@ -1,5 +1,17 @@
 # Diary (newest first)
 
+## 2026-12-23, T08b Robin moves and is in the game
+- Built: `Human` with orders (walk, stop, face, sit, lie, turn over, crouch, stand) that may interrupt each other, and `HumanMotion` with seven helpers: feet fixed in the world, four ways to walk, seats of any height, bed and sofa, reach with either hand, eyes and head, twelve small plays, blinks and breath. `boot.gd` puts Robin into the kitchen in clothes that fit the hour.
+- Decision: every limb is one turn plus one angle, so a joint cannot bend the wrong way. The place of a step is worked out on the way itself, so steps fit into curves and the last one ends beside the other foot.
+- Decision: Robin starts in the middle of the kitchen. At the sink they blocked the cupboard door (`t_use`).
+- Proof: `t_human_motion` 69 ok at 240 pictures per second: standing feet slide 2.1 mm at most, no jump, no wrong bend, a square, three seats, bed, ten points off by 8 mm at most, orders in the middle of others. The cat stays outside of the legs and jumps onto the warm lap. `t_human`, `t_boot`, `t_use`, `t_cat_house` ok.
+- Cost: 0.24 to 0.64 ms per picture. In 70 of 100 pictures of standing no bone is touched. Kitchen at 2560 x 1440: 83 pictures per second by day, 69 in the evening while Robin walks (640 draws more, shadows of lamps).
+- Lesson: a pose that fades into a goal that moves gets the speed of the goal twice. Take it off one picture later.
+- Lesson: forearm and hand with a given wrist are one stiff piece, so the arm has an exact answer. Guessing again and again was 4 cm wrong for a finger tip.
+- Weak: plays have no things in the hands, a mug would tilt, a sleeping Robin is not solid, `Voice.say` still speaks from the feet (give it a node at the head).
+- Not done: no review by Gemini (its allowance was used up earlier today, not asked again).
+- Changed outside my files: `tools/side.sh` takes `FPS=240` for fixed steps, one sentence about `Human` in `docs/ARCHITECTURE.md`.
+
 ## 2026-12-23, T08a the body of Robin is finished
 - Built: a soft face (bumps that fade like bells instead of lumps), messy dark brown hair (900 locks, 3000 loose hairs), brows, lashes, freckles, round glasses, a watch, teeth, tongue, nails. Outfits day, pyjama and robe with `HumanBody.wear(name)`. One plain mesh throws the shadow.
 - Decision: the strands of a lock and the nails are drawn by the shader, not by the mesh. The scalp is dark skin below the locks, there is no cap. The left sleeve of the sweater is pushed back, so the watch can be seen.

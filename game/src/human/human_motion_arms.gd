@@ -198,9 +198,10 @@ func tick(dt: float, p: PackedVector3Array, inv: Transform3D) -> void:
 	rig.bends.y = _n[1].x
 
 
-## Where a hand rests on the thigh: nearer to the body when the thighs lead down from a high seat.
+## Where a hand rests on the thigh: nearer to the body when the thighs lead down from a high seat, on the knee when Robin squats.
 func on_thigh(i: int) -> Vector3:
-	return rig.hip[i].lerp(rig.knee[i], lerpf(0.60, 0.40, smoothstep(0.04, 0.20, rig.hip[i].y - rig.knee[i].y))) + Vector3(-0.012 * HumanMotionRig.SIDE[i], 0.078 + thick, 0.0)
+	var down := rig.hip[i].y - rig.knee[i].y
+	return rig.hip[i].lerp(rig.knee[i], lerpf(0.60, 0.40, smoothstep(0.04, 0.20, down)) + 0.26 * smoothstep(0.02, 0.14, -down)) + Vector3(-0.012 * HumanMotionRig.SIDE[i], 0.078 + thick, 0.0)
 
 
 ## Low things are taken with the palm down, things beside with an upright hand, high ones with the palm turned ahead a little.

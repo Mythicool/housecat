@@ -1,5 +1,5 @@
-# T08 handover (after T08a, 2026-12-23). The body is finished and stands in its rest pose, nothing moves yet.
-The brief is `docs/briefs/T08.md`. This file is the plan for T08b (motion) and T08c (way, doors, hands). Everything marked PLAN is thought through but not written.
+# T08 handover (after T08b, 2026-12-23). The body is finished and moves, Robin is in the game (`src/human/boot.gd`).
+The brief is `docs/briefs/T08.md`. This file is for T08c (way, doors, hands, the cat on the arm). Everything marked PLAN is thought through but not written.
 
 ## What exists
 | File | What it does |
@@ -10,7 +10,16 @@ The brief is `docs/briefs/T08.md`. This file is the plan for T08b (motion) and T
 | src/human/human_extras.gd, human_face.gd | glasses, watch, teeth, tongue; the eyeballs |
 | src/human/human_body.gd | `HumanBody`, the only thing that motion needs, see below |
 | shaders/human/ | shape (PART 0 to 7, plus 10: plain for the shadow), face lines, moves of the face, cloth, skin, eye, hair, extras, glass |
-| tests/t_human.gd | the test. For the live bench: `faces(t, robin, "file")`, `sit(robin)` (a sitting pose with all helper bones), `clay(t, ["head"])`, `square(t, size)` |
+| src/human/human.gd | `Human` (World.human): place, way, orders, solid shape, lap. See below |
+| src/human/human_motion.gd | `HumanMotion`: puts everything together once per picture |
+| src/human/human_motion_rig.gd | the skeleton as numbers: trunk, exact arms and legs, fingers, writes only bones that have changed |
+| src/human/human_motion_feet.gd | feet in the world, step cycle, table `STYLES` (all numbers of the four ways to walk) |
+| src/human/human_motion_arms.gd | the job of each arm (hang, reach, play, lap), how far the trunk helps |
+| src/human/human_motion_poses.gd | still poses, bending, lying, moves through keys |
+| src/human/human_motion_plays.gd, human_motion_face.gd | small plays; eyes, head, blinks, breath, moods |
+| src/human/human_spring.gd | a soft value, also for what is left of an old pose |
+| tests/t_human_motion.gd | films and measures, see its header |
+| tests/t_human.gd | the test of the body. For the live bench: `faces(t, robin, "file")`, `sit(robin)` (a sitting pose with all helper bones), `clay(t, ["head"])`, `square(t, size)` |
 
 ## What motion uses (all on HumanBody)
 - `skel`: turn the bones with `set_bone_pose_rotation(HumanBones.id("thigh_l"), ...)`. `sit()` in `t_human.gd` shows the right signs: thigh +86 degrees around x bends the hip, shin -84 bends the knee, forearm +78 bends the elbow.
@@ -37,16 +46,35 @@ Helper bones groin, knee, shoulder, elbow want HALF of the turn of their joint, 
 - Robe: the skirt goes with both thighs, half of each in the middle. When Robin sits it opens over the lap. Its hem is at 0.505 m.
 - Not tried yet: a head that looks far down or up (hair and collar), arms above the shoulder, fingers around a mug.
 
-## Motion (PLAN)
-- `Human` (Node3D, World.human) moves in physics ticks with process_physics_priority -5, before the cat, or a carried cat lags behind. Draw with get_global_transform_interpolated(), numbers blended between ticks as in CatMotion.
-- Pose = list of vectors (hips place and turn, two back bends, head, feet, arms), blended like CatMotionPoses. Legs by solver, arms by angles for swinging and by solver for reaching, mixed per joint. Clamp the wrist: 50 degrees bend, 25 sideways.
-- Walk: step length 0.6 * sqrt(v), steps per second 1.67 * sqrt(v), indoors 0.9 to 1.0 m/s, stance 62 percent of a cycle. The ankle lands 0.26 of the stride ahead of the hips. Hips: 3 cm up and down (lowest just after a heel lands), 2 to 3 cm sideways over the standing foot, 4 degrees turn and tilt. Chest turns against the hips, the head stays level and turns first.
-- Foot: lands with 18 degrees toes up and turns around the heel, flat from 10 to 38 percent, then turns around the toe joint up to 55 degrees while the toes stay flat. In the air the ankle is at 0.17, 0.145, 0.115, 0.098, 0.10 m (at 0, 35, 50, 70, 90 percent of the swing). A standing foot is fixed in the world, so it cannot slide.
-- Normal knee to compare with: 5 degrees at landing, 18 at 15 percent, 4 at 40, 40 at 62, 60 at 72, 3 at 97.
-- Sit, squat, bend: the lean of the trunk follows from balance (weight above the feet), about 40 degrees halfway down. Hip joint 8 to 9 cm above the seat. Deep squat lifts the heels.
-- Reach: smallest bend of the body for which the shoulder is within 0.6 m of the point.
-- Lap: a body on L_FURNITURE over the thighs only while sitting, surf fabric, meta warm, so the cat finds it as a place to jump to.
-- Also: tired, hurry, tiptoe, idle weight shifts every 4 to 9 s, blinks, the plays named in the brief.
+## Orders (all on `World.human`)
+| Function | What it does |
+|---|---|
+| `walk(points, style)` | along points on free floor, `walk tired hurry tiptoe`. Corners are cut up to 0.5 m before the point, so points need that much room. Signal `arrived` |
+| `stop()`, `face(direction)`, `stand()` | |
+| `sit(at, lean)` | `at` as in `Plan.stations`. Robin walks STRAIGHT to the place before the seat (`Human.seat_way(height)`, 0.43 to 0.33 m), turns and sits. So lead them near first |
+| `lie(at, roll)`, `turn_over(roll)`, `sleep(on)` | from the edge on which Robin sits: `sit(bed_edge)` then `lie(bed)`, `sit(sofa)` then `lie(sofa_nap)`. Alone it takes the nearer side of the bed |
+| `crouch(degrees, squat)` | bend and squat until `crouch(0, 0)` or the next order |
+| `reach(side, point, palm, by_tip)`, `let_go(side)`, `grip(side, how)` | point: Vector3 or a Node3D that moves. The trunk bends, squats and turns as far as needed. `false` = too far away, walk nearer first. palm: `side down up ahead` |
+| `look(point)`, `mood(name)`, `play(name, spot)`, `stop_play()`, `dress(hour)`, `teleport(pos, yaw)` | plays: type drink stir wipe sweep phone point hips facepalm stretch yawn laugh |
+| `busy()`, `still()`, signal `finished(order)` | a new order replaces the old one at any moment, Robin gets up first when needed |
+
+To read on `motion`: `posture` (stand sit lie), `settled()`, `hand_at(i)`, `palm(i)` (Transform3D of the closed hand), `chest_at()`, `head_at()`, `lap()`. i: 0 left, 1 right.
+`face.talk` 0 .. 1 opens the mouth for speech, `face.effort` makes the breath fast.
+
+## For things in the hand and the cat on the arm (T08c)
+- `motion.palm(i)`: -y along the fingers, -z to the thumb, x out of the back of the right hand (into the palm of the left one). It is the axis of a broom of 1 to 2 cm. A thing of radius r lies r minus 1.2 cm further from the palm. Grip 0.6 is too tight for a mug of 8 cm, try 0.4.
+- `palm()` belongs to the last picture. A thing that hangs on it should be set in `_process` after priority -4, not in a physics tick.
+- A held mug is not kept upright yet: turn the wrist (`arms.palm[i]`: roll, flex, dev in degrees) or let the thing hang level.
+- For the cat take `carry(World.human, at)` with a fixed place in the space of Robin, and let both arms reach for the cat. Human moves before the cat (physics priority -5).
+- Plays have no things yet: sweep has the hands on one line for a broom, drink brings the hand to the mouth, phone holds the hand like a phone.
+- While Robin walks, `reach` does not bend the trunk.
+- Solid: `solid` (legs and trunk, layer L_HUMAN), `lap` (layer L_FURNITURE, warm, only while Robin sits still). A cat on the lap jumps off when Robin gets up. A sleeping Robin is not solid yet: only the legs shape stands beside the bed.
+- Robin starts in the kitchen at (-4.60, -3.20). At the station `sink` Robin would block the cupboard door below it.
+
+## Traps of the motion
+- When the goal of an arm or a pose jumps, the difference fades away (`HumanSpring`). The new goal may move too: its speed is taken off one picture later, else the hand gets a push.
+- Measure at `--fixed-fps 240`. The test finds jumps of 4.5 mm per picture and turns that stand alone.
+- Nothing may set bones beside `HumanMotionRig`, it remembers what it has written.
 
 ## Finding the way (PLAN)
 - AStarGrid2D, cells of 5 to 6 cm, from the solid boxes between 0.06 and 1.75 m height. Weight by free space (0.30 m is comfortable, 0.19 m the least), then string pulling. Doors count as open at 88 degrees, their leaf is an obstacle there.
@@ -55,5 +83,4 @@ Helper bones groin, knee, shoulder, elbow want HALF of the turn of their joint, 
 - Beds: the headboard is at -z, so lying at `bed` the head points to -z. `bed_edge` faces +x. The duvet is a thick solid cloth.
 
 ## Suggested split
-T08a the body: done. T08b motion with stand, walk, sit, lie, reach. T08c way, doors, holding, the cat on the arm, public functions, round trip test.
-`src/human/boot.gd` (number 600) comes with T08b, as soon as Robin can stand. Let it call `HumanMake.parts()` behind the loading screen.
+T08a the body and T08b the motion: done. T08c: way, doors, holding, the cat on the arm, public functions of the contract, round trip test.

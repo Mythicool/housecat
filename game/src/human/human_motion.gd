@@ -384,6 +384,11 @@ func _go_low(dt: float, p: PackedVector3Array, stands: bool) -> void:
 	var sits := posture == &"sit"
 	var goal := Vector3(maxf(want.x, crouch.x), maxf(want.y, crouch.y), 0.0) if stands and not feet.walks or sits else Vector3.ZERO
 	var l := low.tick(goal, 4.6, dt)
+	if posture == &"stand" and _free_arms < 0.0:                    # who squats deep rests a free hand on the knee
+		var rests := goal.y > 0.5 and l.y > 0.35 and goal.x < 0.75        # but not when the trunk hangs far down to the floor
+		for i in 2:
+			if rests and arms.job[i] == HumanMotionArms.HANG: arms.give(i, HumanMotionArms.LAP, 0.8)
+			elif not rests and arms.job[i] == HumanMotionArms.LAP: arms.give(i, HumanMotionArms.HANG, 0.8)
 	var side := _twist.tick(Vector3(want.z, want.w, 0.0) if stands or sits else Vector3.ZERO, 5.0, dt)
 	if l == Vector3.ZERO and side == Vector3.ZERO: return
 	if sits: P.lean(p, l.x, side.x, side.y)
