@@ -1,9 +1,13 @@
 class_name Mats
 extends RefCounted
-## All materials by name (they are ShaderMaterials that know the bounce light of the rooms): Mats.of("oak"), Mats.of("velvet", Color("4f5b2e")), Mats.of("knit", Color.WHITE, 2.5) for a pattern 2.5 times as big.
+## All materials by name: Mats.of("oak"), Mats.of("velvet", Color("4f5b2e")), Mats.of("knit", Color.WHITE, 2.5) for a pattern 2.5 times as big. The names are the keys of LIST below.
 ## The tint is the colour for things that can have any colour (paint, cloth, plastic, paper). For wood, stone and metal white means natural.
 ## The same request gives the same Material object, so Kit can put all parts of one material into one surface.
-## Mats.color(name, tint) is the average colour, for the bounce light (Kit.solid). Mats.surf(name) is what it sounds like.
+## Mats.color(name, tint) is the average colour, for the bounce light (Kit.solid). Mats.surf(name) is what it sounds like. Mats.plain(colour, rough, metal) has no texture.
+## Things that shine (bulbs, lamp shades) use Fixtures.glow_mat and Fixtures.shade_mat.
+## All of them are ShaderMaterials that know the bounce light of the rooms. A StandardMaterial3D would only get a flat gray light. An own shader (cat, human) gets the light of the room like this:
+##   #include "res://shaders/house/gi.gdshaderinc"
+##   in fragment(): IRRADIANCE = gi_irradiance((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz));      // when gi_on > 0.5
 
 const PLAIN := {"tex": &"", "surf": &"wood", "color": Color(0.5, 0.5, 0.5), "rough": 0.6, "mean": Color(0.5, 0.5, 0.5)}
 

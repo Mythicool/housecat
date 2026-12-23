@@ -1,14 +1,34 @@
 class_name Kit
 extends RefCounted
 ## Builds furniture out of simple parts. Metres, +y up, things face -z. Every edge gets a small bevel, because real things have no perfect edges.
+## A complete piece of furniture with a lamp (tests/t_still.gd builds exactly this one, and a sofa, a blanket, a rug, books, a mug and a plant):
 ##
-##   var k := Kit.new()
-##   k.slab(Vector3(1.2, 0.03, 0.6), 0.04, Vector3(0, 0.45, 0), "oak")                      # table top with round corners
-##   for c in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:             # four legs, thinner at the foot
-##       k.tube([Vector3(c.x * 0.5, 0.44, c.y * 0.2), Vector3(c.x * 0.55, 0, c.y * 0.25)], [0.022, 0.013], Kit.HERE, "oak")
-##   k.lathe([[0, 0], [0.05, 0], [0.055, 0.02], [0.04, 0.09], [0, 0.09]], Vector3(0.2, 0.465, 0), "glazed_ceramic")   # a bowl foot, from the bottom to the top
-##   var node := k.build(parent, "Table")                                                   # one mesh, one surface per material
-##   Kit.solid(parent, Vector3(1.2, 0.03, 0.6), Vector3(0, 0.45, 0), &"wood", Mats.color("oak"))   # what the cat stands on, and what throws light back
+##   static func night_stand(root: Node3D, at: Transform3D) -> void:
+##       var k := Kit.new()
+##       k.frame = at                                                                       # everything is built around this place
+##       k.slab(Vector3(0.46, 0.024, 0.38), 0.02, Vector3(0, 0.50, 0), "oak")               # top with round corners
+##       k.box(Vector3(0.40, 0.16, 0.32), Vector3(0, 0.41, 0), "oak")                       # body
+##       k.box(Vector3(0.36, 0.12, 0.016), Vector3(0, 0.41, -0.163), "oak")                 # front of the drawer
+##       k.sphere(0.012, Vector3(0, 0.41, -0.182), "brass")
+##       for c: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:  # legs, thinner at the foot
+##           k.tube([Vector3(c.x * 0.17, 0.34, c.y * 0.13), Vector3(c.x * 0.20, 0, c.y * 0.15)], [0.016, 0.010], Kit.HERE, "oak")
+##       k.build(root, "NightStand")                                                        # one mesh, one surface per material
+##       # What the cat stands on, how it sounds (surf), and which colour it throws back into the room (gi). Use some boxes instead of one big one where there is
+##       # room below: then the cat fits under it and it gets dark there. Kit.put keeps the turn of `at`, a plain Vector3 would lose it.
+##       Kit.solid(root, Vector3(0.46, 0.18, 0.38), at * Kit.put(0, 0.42, 0), &"wood", Mats.color("oak"))
+##       # A lamp is a node of its own. Its shade and bulb use the glow materials of Fixtures, the light module lets them shine.
+##       var lamp := Node3D.new()
+##       lamp.transform = at * Kit.put(0.08, 0.512, 0.06)
+##       root.add_child(lamp)
+##       var l := Kit.new()
+##       l.lathe([[0, 0], [0.05, 0], [0.052, 0.008], [0.012, 0.02], [0.009, 0.17], [0, 0.17]], Kit.HERE, "brass")   # profile [radius, height], from the bottom to the top
+##       for shade: Array in [[[0.10, 0.15], [0.065, 0.29]], [[0.064, 0.29], [0.099, 0.15]]]: l.lathe(shade, Kit.HERE, Fixtures.shade_mat(Color(0.95, 0.89, 0.77)))   # outside, inside
+##       l.build(lamp, "Lamp")
+##       World.light.add_lamp(&"night_stand", lamp, Color(1.0, 0.88, 0.72), 0.45, 4.0, Vector3(0, 0.21, 0))         # colour, 1 = a 60 watt bulb, reach, place of the bulb
+##       World.light.switch(&"night_stand", true)
+##
+## Furniture that is built in the boot steps 300 to 389 is found by the bounce light by itself. After building or adding `gi` boxes later: World.light.refresh().
+## Boxes that move (doors, a pushed chair) or disappear are noticed without a call.
 ##
 ## at: Transform3D or just a Vector3. Kit.put(x, y, z, yaw) makes one with a turn in degrees. mat: a name for Mats.of or any Material.
 ## frame: all parts are placed inside this transform. Change it to build the same thing at another place.

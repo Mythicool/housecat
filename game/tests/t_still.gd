@@ -12,7 +12,7 @@ static func shoot(t: Bench, hour: float, width := 960) -> void:
 	World.clock.set_time(hour)
 	await World.light.settle()
 	await t.sheet("still_%s" % str(hour).replace(".", "_"), [[Vector3(-3.3, 0.55, 0.9), Vector3(-5.0, 0.38, 3.2), 55.0], [Vector3(-3.7, 0.30, 2.6), Vector3(-4.4, 0.32, 3.6), 45.0],
-		[Vector3(-5.4, 0.75, 1.9), Vector3(-5.9, 0.45, 3.3), 42.0], [Vector3(-3.4, 0.35, 3.1), Vector3(-4.0, 0.50, 4.1), 42.0]], 2, width, 45)
+		[Vector3(-5.0, 0.42, 2.15), Vector3(-6.3, 0.42, 2.65), 45.0], [Vector3(-3.4, 0.35, 3.1), Vector3(-4.0, 0.50, 4.1), 42.0]], 2, width, 45)
 
 
 static func furnish(root: Node3D) -> void:
@@ -20,6 +20,30 @@ static func furnish(root: Node3D) -> void:
 	rug(root, Kit.put(-4.5, 0, 2.0, 4))
 	table(root, Kit.put(-3.45, 0, 4.0))
 	basket(root, Kit.put(-3.35, 0, 2.95))
+	night_stand(root, Kit.put(-6.3, 0, 2.6, -90))
+
+
+## The example at the top of kit.gd, word for word.
+static func night_stand(root: Node3D, at: Transform3D) -> void:
+	var k := Kit.new()
+	k.frame = at                                                                       # everything is built around this place
+	k.slab(Vector3(0.46, 0.024, 0.38), 0.02, Vector3(0, 0.50, 0), "oak")               # top with round corners
+	k.box(Vector3(0.40, 0.16, 0.32), Vector3(0, 0.41, 0), "oak")                       # body
+	k.box(Vector3(0.36, 0.12, 0.016), Vector3(0, 0.41, -0.163), "oak")                 # front of the drawer
+	k.sphere(0.012, Vector3(0, 0.41, -0.182), "brass")
+	for c: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:  # legs, thinner at the foot
+		k.tube([Vector3(c.x * 0.17, 0.34, c.y * 0.13), Vector3(c.x * 0.20, 0, c.y * 0.15)], [0.016, 0.010], Kit.HERE, "oak")
+	k.build(root, "NightStand")                                                        # one mesh, one surface per material
+	Kit.solid(root, Vector3(0.46, 0.18, 0.38), at * Kit.put(0, 0.42, 0), &"wood", Mats.color("oak"))
+	var lamp := Node3D.new()
+	lamp.transform = at * Kit.put(0.08, 0.512, 0.06)
+	root.add_child(lamp)
+	var l := Kit.new()
+	l.lathe([[0, 0], [0.05, 0], [0.052, 0.008], [0.012, 0.02], [0.009, 0.17], [0, 0.17]], Kit.HERE, "brass")   # profile [radius, height], from the bottom to the top
+	for shade: Array in [[[0.10, 0.15], [0.065, 0.29]], [[0.064, 0.29], [0.099, 0.15]]]: l.lathe(shade, Kit.HERE, Fixtures.shade_mat(Color(0.95, 0.89, 0.77)))   # outside, inside
+	l.build(lamp, "Lamp")
+	World.light.add_lamp(&"night_stand", lamp, Color(1.0, 0.88, 0.72), 0.45, 4.0, Vector3(0, 0.21, 0))         # colour, 1 = a 60 watt bulb, reach, place of the bulb
+	World.light.switch(&"night_stand", true)
 
 
 ## Moss green velvet, 1.9 m wide. It looks towards -z.
