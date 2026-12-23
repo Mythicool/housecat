@@ -5,6 +5,7 @@ extends RefCounted
 const G := 16.0                  ## stronger than on Earth, because a true 9.8 looks slow at this size. A jump of 1 m takes 0.46 s
 const BALL := 0.07               ## radius of the ball that is moved along the way to see if it is free
 const BALL_UP := 0.10            ## its centre above the paws
+const STEP := 0.1                ## metres from ball to ball. Less than the ball is wide, so a thin board cannot slip between two of them
 
 var from := Vector3.ZERO
 var to := Vector3.ZERO
@@ -42,9 +43,11 @@ func velocity(t: float) -> Vector3:
 
 ## Is the way free? ball: a query with a ball of radius BALL. Its exclude list names the things that may be touched.
 func is_free(space: PhysicsDirectSpaceState3D, ball: PhysicsShapeQueryParameters3D) -> bool:
-	var flat := Vector2(to.x - from.x, to.z - from.z).length()
-	var n := maxi(4, ceili((flat + height * 2.0 - (to.y - from.y)) / 0.1))
-	for i in range(1, n):
-		ball.transform.origin = at(time * i / n) + Vector3.UP * BALL_UP
+	var t := 0.0
+	while true:                      # even steps along the way, not in time: at the start of a high jump the cat is fast
+		var v := velocity(t).length()
+		t += (sqrt(v * v + 2.0 * G * STEP) - v) / G
+		if t >= time: return true
+		ball.transform.origin = at(t) + Vector3.UP * BALL_UP
 		if not space.intersect_shape(ball, 1).is_empty(): return false
 	return true

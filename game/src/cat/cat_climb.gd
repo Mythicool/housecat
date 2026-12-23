@@ -186,6 +186,8 @@ func _reach_floor(p: Vector3, n: Vector3) -> bool:
 	var h := cat.ray(a, a + Vector3.DOWN * 0.16, World.SOLID | World.L_PROPS)
 	if h.is_empty() or h.normal.y < 0.8: return false
 	var flat := Vector3(n.x, 0.0, n.z).normalized()
+	var mid := Vector3(p.x, h.position.y + CatArc.BALL_UP, p.z) + flat * 0.1
+	if not cat.ray(mid, mid + flat * 0.17).is_empty(): return false       # something stands close in front of it. The jump key still works
 	let_go()
 	cat.leap.step_off(Transform3D(Basis(Vector3.UP, atan2(flat.x, flat.z)), Vector3(p.x, h.position.y, p.z) + flat * 0.2), 0.22)
 	return true
@@ -211,6 +213,7 @@ func _over_the_top(p: Vector3, n: Vector3, up: Vector3) -> bool:
 	if s == null: return false
 	s.kind = &"catch"
 	s.normal = flat
+	if not cat.finder.over_edge(s, p + n * CatArc.BALL_UP, edge > 0.05): return false
 	let_go()
 	cat.leap.hang(s, 0.1 if edge > 0.05 else 0.0, 0.34)
 	return true
@@ -230,7 +233,8 @@ func jump_off() -> void:
 		_pull(1.0)
 		var q := p + (-cat.global_basis.z) * 0.32
 		var h := feel(q + n * 0.12, q - n * 0.15)
-		if not h.is_empty() and _head_room(h.position, h.normal, -cat.global_basis.z) >= 0.0:
+		var free := cat.ray(p + n * CatArc.BALL_UP, q + n * CatArc.BALL_UP).is_empty()          # no board between here and there
+		if free and not h.is_empty() and _head_room(h.position, h.normal, -cat.global_basis.z) >= 0.0:
 			var to := Transform3D(CatLeap.on_wall(h.normal), h.position)
 			cat.leap.scramble(to, h.collider, h.normal)
 			return

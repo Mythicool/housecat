@@ -241,7 +241,16 @@ func _edge(body: Object, y: float, dir: Vector3, lo: float, hi: float) -> void:
 		inset = 0.18 + 0.2 * minf(-rise, 1.6)
 		if _view_far > hi + inset and _view_far < FAR: inset = _view_far - hi
 	var at := _feet + dir * (hi + inset)
-	_note(body, Vector3(at.x, y, at.z), dir, &"land" if rise <= CLEAN else &"catch")
+	var s := _note(body, Vector3(at.x, y, at.z), dir, &"land" if rise <= CLEAN else &"catch")
+	if s == null or s.kind != &"catch": return
+	# the cat hangs straight on the wall, also when it comes from the side
+	var low := _feet + dir * hi
+	low.y = y - 0.012
+	var wall := cat.ray(low - dir * 0.15, low + dir * 0.06)
+	if wall.is_empty() or absf(wall.normal.y) > 0.4: return
+	s.normal = Vector3(wall.normal.x, 0.0, wall.normal.z).normalized()
+	s.yaw = atan2(s.normal.x, s.normal.z)
+	s.hold(body, Vector3(wall.position.x, y, wall.position.z) - s.normal * INSET)
 
 
 ## The point under the middle of the view: on a surface, or on top of the thing that the cat looks at.
@@ -380,10 +389,28 @@ func _fits(s: Spot) -> bool:
 	return true
 
 
+## Is the way from the cat over an edge to the place behind it free? Without this it would pull itself through the thin side of a cupboard onto the floor inside of it.
+## centre: the middle of the cat now. hangs: it goes below the edge first.
+func over_edge(s: Spot, centre: Vector3, hangs: bool) -> bool:
+	var e := CatLeap.edge_of(s)
+	var up := Vector3.UP * CatArc.BALL_UP
+	var over := e + s.normal * 0.06
+	var way: Array[Vector3] = [centre]
+	if hangs: way.append(e + s.normal * 0.115 + Vector3.DOWN * CatLeap.HANG)
+	way.append(over + up)
+	way.append(s.now() + up)
+	for i in range(1, way.size()):
+		if not cat.ray(way[i - 1], way[i]).is_empty(): return false
+	return cat.ray(over + up * 0.5, s.now() + up * 0.5).is_empty()
+
+
 ## Finds a free way through the air. Close to a wall the cat rises first and crosses later.
 func _way(s: Spot, flat := false) -> bool:
 	var end := s.now()
-	if s.kind == &"catch": end = cat.leap.hang_point(s)
+	if s.kind == &"catch":
+		end = cat.leap.hang_point(s)
+		s.arc = null
+		if not _room_at(end) or not over_edge(s, end + Vector3.UP * CatArc.BALL_UP, true): return false
 	elif s.kind == &"cling": end += s.normal * 0.01
 	var far := Vector2(end.x - _feet.x, end.z - _feet.z).length()
 	var up := end.y - _feet.y

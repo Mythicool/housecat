@@ -327,6 +327,7 @@ func _try_edge() -> void:
 	s.normal = n
 	s.kind = &"catch"
 	var near := y - p.y < 0.14
+	if not cat.finder.over_edge(s, p + Vector3.UP * CatArc.BALL_UP, not near): return
 	hang(s, 0.0 if near else 0.08, 0.2 if near else 0.32)
 
 

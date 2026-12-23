@@ -45,4 +45,5 @@ func go() -> void:
 	await bot.ticks(60)
 	expect(cat.mode == Cat.Mode.GROUND, "the cat stands at %s" % CatWatch.v(cat.global_position))
 	watch.on = false
+	await watch.check_ways(self, int(World.arg("places", "600")), int(World.arg("seed", "5")))
 	watch.report(self)

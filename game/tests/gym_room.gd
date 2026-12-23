@@ -29,6 +29,8 @@ var door: RigidBody3D
 var robot: AnimatableBody3D      ## a flat round thing that drives in a circle
 var leg: AnimatableBody3D        ## the leg of a person who walks to and fro
 var moving := false
+var low_table := Vector3(-0.3, 0.0, 2.5)
+var closed := Vector3(-0.4, 0.0, 4.2)      ## the middle of a closed cupboard with thin walls and a floor inside, like a refrigerator
 var _time := 0.0
 var toys: Array[RigidBody3D] = []
 var _shader := Shader.new()
@@ -53,6 +55,7 @@ func _ready() -> void:
 	box(Vector3(0.12, 0.55, 0.83), Vector3(-7.5, 2.325, 3.39), wall, &"stone", World.L_WORLD)
 	_door(Vector3(-7.5, 0.0, 2.99))
 	_furniture(oak)
+	_closed_cupboard()
 	_soft_things()
 	_strange_things()
 
@@ -216,6 +219,24 @@ func _furniture(oak: Color) -> void:
 	box(Vector3(0.5, 0.06, 0.5), Vector3(4.6, 0.03, -2.2), Color(0.5, 0.55, 0.6))
 	box(Vector3(0.36, 0.095, 0.36), Vector3(5.8, 0.0475, -2.2), Color(0.35, 0.36, 0.38), &"plastic")
 	box(Vector3(0.5, 0.18, 0.5), Vector3(7.0, 0.09, -2.2), Color(0.6, 0.5, 0.35), &"paper")
+
+
+## Thin walls all around and a floor 10 cm up. The cat must never get in.
+func _closed_cupboard() -> void:
+	var paint := Color(0.70, 0.74, 0.76)
+	box(Vector3(0.6, 0.08, 0.6), closed + Vector3(0, 0.06, 0), paint)
+	for s: float in [-0.28, 0.28]:
+		box(Vector3(0.04, 2.3, 0.6), closed + Vector3(s, 1.15, 0), paint)
+		box(Vector3(0.6, 2.3, 0.04), closed + Vector3(0, 1.15, s), paint)
+	box(Vector3(0.6, 0.04, 0.6), closed + Vector3(0, 2.32, 0), paint)
+	# a low table with a board 13 cm above the floor: too low for a cat to go under, too high to step on
+	box(Vector3(0.96, 0.014, 0.55), low_table + Vector3(0, 0.141, 0), paint * 0.9)
+	box(Vector3(1.1, 0.03, 0.6), low_table + Vector3(0, 0.415, 0), paint * 0.9)
+	for x: float in [-0.5, 0.5]:
+		for z: float in [-0.25, 0.25]: box(Vector3(0.04, 0.4, 0.04), low_table + Vector3(x, 0.2, z), paint * 0.8)
+	# open shelves with thin boards
+	for i in 5: box(Vector3(0.9, 0.018, 0.3), closed + Vector3(-1.0, 0.09 + 0.4 * i, 0.9), paint * 0.9)
+	for s: float in [-0.459, 0.459]: box(Vector3(0.018, 1.8, 0.3), closed + Vector3(-1.0 + s, 0.9, 0.9), paint * 0.9)
 
 
 func _soft_things() -> void:

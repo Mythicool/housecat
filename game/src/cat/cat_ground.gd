@@ -11,6 +11,7 @@ const ZOOM := 7.0
 const CRAWL := 1.2               ## under a low roof, 2.4 with the run key
 const STEP := 0.072              ## edges up to this height are stepped over
 const HOP := 0.21                ## things up to this height are hopped onto when the cat keeps pushing against them
+const HEAD := 0.14               ## at this height the head meets a low board
 const EDGE_PAUSE := 0.17         ## seconds at an edge before the cat goes down
 const EDGE_ARRIVED := 0.6        ## the same, while the stick is still held from the way up. Else the cat would run straight over a small shelf
 const LEAN := 26.0               ## newtons of a cat that leans against a door
@@ -28,6 +29,7 @@ var wall := Vector3.ZERO         ## normal of the thing that stopped the cat a m
 var blocked := 0.0               ## seconds of pushing straight against something
 var touch_age := 9.0             ## seconds since the cat last ran into something, also when it gave way
 var _wall_age := 9.0
+var _wall_high := 0.09           ## where it was touched, above the paws. A low board is only there at the height of the head
 var _face := Vector3.ZERO        ## where the body wants to point
 var _go := 0.0                   ## 0..1, how much of the speed is wanted
 var _edge := false
@@ -130,7 +132,7 @@ func _intend(dt: float) -> void:
 func _beside_wall(w: Vector3, dt: float) -> Vector3:
 	if wall == Vector3.ZERO: return w
 	if _wall_age > 0.1:
-		var side := cat.global_position + Vector3.UP * 0.09
+		var side := cat.global_position + Vector3.UP * _wall_high
 		if w.dot(wall) >= 0.0 or cat.ray(side, side - wall * (Cat.RADIUS + 0.07)).is_empty() and _wall_age > 0.25:
 			wall = Vector3.ZERO
 			return w
@@ -157,7 +159,7 @@ func _beside_wall(w: Vector3, dt: float) -> Vector3:
 func _way_round(w: Vector3) -> Vector3:
 	var dir := w.normalized()
 	var across := Vector3(-dir.z, 0.0, dir.x)
-	var p := cat.global_position + Vector3.UP * 0.09
+	var p := cat.global_position + Vector3.UP * _wall_high
 	var best := Vector3.ZERO
 	for s: float in ([1.0, -1.0] if cat.ahead().dot(across) >= 0.0 else [-1.0, 1.0]):
 		var a := p + across * (s * 0.135)
@@ -174,6 +176,9 @@ func _run_onto() -> bool:
 	var dir := vel / v
 	var from := cat.global_position + Vector3.UP * (STEP + 0.02)
 	var h := cat.ray(from, from + dir * (0.2 + v * 0.15), World.SOLID | World.L_PROPS)
+	if h.is_empty():                 # the board of a low table is higher than that
+		from.y = cat.global_position.y + HEAD
+		h = cat.ray(from, from + dir * (0.2 + v * 0.15), World.SOLID | World.L_PROPS)
 	if h.is_empty() or absf(h.normal.y) > 0.3 or dir.dot(h.normal) > -0.6 or h.collider is RigidBody3D or h.collider.has_method(&"shove"): return false
 	var far := from.distance_to(h.position)
 	var before := cat.global_position + dir * (far - 0.05)       # stairs begin with a small step. The paws walk up there
@@ -283,13 +288,16 @@ func _travel(dt: float) -> bool:
 			var n := c.get_normal(j)
 			var b := c.get_collider(j)
 			var toy := b is RigidBody3D and (b as RigidBody3D).mass < 1.0       # a small ball is kicked, not stepped on
-			if n.y > (0.93 if toy else 0.61) or n.y < -0.5: continue
+			if n.y > (0.93 if toy else 0.61) or n.y < -0.97: continue        # a floor or a ceiling
+			var high := clampf(c.get_position(j).y - cat.global_position.y + 0.007, 0.09, 0.16) if n.y < -0.1 else 0.09
 			n = Vector3(n.x, 0.0, n.z).normalized()
 			var hard := -want.dot(n)
 			if hard <= 0.0: continue
 			var keep := _push(b, c.get_position(j), n, hard, dt)
 			if keep > 0.0: got -= n * hard * keep
-			else: into = n
+			else:
+				into = n
+				_wall_high = high
 	_on_step = false
 	if into != Vector3.ZERO and want.length_squared() > 0.0004:
 		if _step(before, want * dt):
@@ -319,12 +327,13 @@ func _travel(dt: float) -> bool:
 ## Up onto a low edge.
 func _step(before: Transform3D, motion: Vector3) -> bool:
 	var dir := motion.normalized()
+	var far := 0.045 + maxf((cat.global_position - before.origin).dot(dir), 0.0)        # counted from where the paws met the edge, which can be late in a tick
 	var up := STEP
 	if cat.test_move(before, Vector3.UP * STEP, _hit): up = _hit.get_travel().y - 0.002
 	if up < 0.012: return false
 	var high := before.translated(Vector3.UP * up)
-	if cat.test_move(high, dir * 0.045): return false              # still blocked: this is a wall
-	if not cat.test_move(high.translated(dir * 0.045), Vector3.DOWN * (up + 0.02), _hit) or _hit.get_normal().y < 0.6: return false
+	if cat.test_move(high, dir * far): return false              # still blocked: this is a wall
+	if not cat.test_move(high.translated(dir * far), Vector3.DOWN * (up + 0.02), _hit) or _hit.get_normal().y < 0.6: return false
 	var over := high.translated(motion)
 	cat.test_move(over, Vector3.DOWN * (up + 0.02), _hit)
 	var y := over.origin.y + _hit.get_travel().y

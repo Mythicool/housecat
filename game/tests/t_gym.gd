@@ -1,7 +1,7 @@
 extends CatBench
 ## The gym of the cat. A bot plays with key and mouse events only and checks speeds, jumps, climbing, tight places and the camera.
 ## run (about 4 minutes):   TAG=gym bash tools/gd.sh 500 --resolution 960x540 -- --auto=t_gym --mods=core,cat --standin
-## part:  --only=speeds,jumps,random,tight,climb,strange,edges,floor,acts,view        other random jumps: --seed=7
+## part:  --only=speeds,jumps,random,ways,tight,climb,strange,edges,floor,acts,view        other random jumps: --seed=7
 
 var gym: GymRoom
 var bot: CatBot
@@ -24,7 +24,7 @@ func go() -> void:
 	await bot.ticks(20)
 	watch.on = true
 	var only := World.arg("only").split(",", false)
-	for part: String in ["speeds", "jumps", "tight", "climb", "strange", "edges", "floor", "acts", "random", "view"]:
+	for part: String in ["speeds", "jumps", "tight", "climb", "strange", "edges", "floor", "acts", "random", "ways", "view"]:
 		if not only.is_empty() and not only.has(part): continue
 		print("-- ", part)
 		fast(not part in ["speeds", "edges", "floor", "view"] and World.arg("slow") == "")       # these measure time
@@ -439,8 +439,10 @@ func _test_edges() -> void:
 	await bot.look(PI)
 	hold("forward")
 	var rough := [0.0, cat.global_position.y, 9.0]
+	var path: Array[String] = []
 	var up := await bot.until(func() -> bool:
 		var y := cat.global_position.y + cat.lift
+		if Engine.get_physics_frames() % 12 == 0: path.append("%s cat %.2f view %.2f %s" % [_v(cat.global_position), cat.yaw, cam.yaw, cat.pose])
 		if cat.global_position.z > 2.3: rough[2] = minf(rough[2], cat.speed if cat.mode == Cat.Mode.GROUND else 0.0)
 		rough[0] = maxf(rough[0], absf(y - rough[1]))
 		rough[1] = y
@@ -450,6 +452,7 @@ func _test_edges() -> void:
 	expect(up and absf(cat.global_position.y - 0.52) < 0.01, "walks up 8 steps of 6.5 cm: %s" % _v(cat.global_position))
 	expect(rough[0] < 0.045, "the body rises softly: at most %.0f mm in one tick" % (rough[0] * 1000.0))
 	expect(rough[2] > 1.3, "and over a gap of 12 cm without a stop: never slower than %.2f" % rough[2])
+	if absf(cat.global_position.x + 2.6) > 0.2: print("        the bot went another way: ", ", ".join(path))
 	hold("forward")
 	var hopped := await bot.until(func() -> bool: return cat.global_position.z > 5.12 and cat.mode == Cat.Mode.GROUND, 3.0)
 	release("forward")
@@ -504,6 +507,31 @@ func _test_edges() -> void:
 	bot.let_go_all()
 	expect(past and slowest[0] > 1.8, "runs over a box of 18 cm, never slower than %.1f" % slowest[0])
 	await bot.ticks(40)
+	# the stairs again from many slightly different starts, so that the paws meet the steps at every moment of a tick
+	var aside := 0.0
+	var slow := [9.0, 9.0]
+	var bad := 0
+	fast(true)
+	for k in 24:
+		var run := k % 2 == 1
+		cat.teleport(Vector3(-2.6, 0, 1.2 + 0.007 * k), PI)
+		await bot.ticks(12)
+		if run: hold("run")
+		hold("forward")
+		var least := [9.0]
+		var top := await bot.until(func() -> bool:
+			if cat.global_position.z > 1.95 and cat.global_position.z < 3.6: least[0] = minf(least[0], cat.speed)
+			return cat.global_position.z > 3.7, 3.0)
+		bot.let_go_all()
+		slow[int(run)] = minf(slow[int(run)], least[0])
+		aside = maxf(aside, absf(cat.global_position.x + 2.6))
+		if not top or cat.global_position.y < 0.4: bad += 1
+		await bot.ticks(10)
+	fast(false)
+	expect(bad == 0 and aside < 0.03, "up the stairs 24 times, %d times not, at most %.0f mm to the side" % [bad, aside * 1000.0])
+	expect(slow[0] > 1.6 and slow[1] > 2.5, "and never slower than %.2f in a trot, %.2f in a run" % slow)
+	cat.teleport(Vector3.ZERO, 0.0)
+	await bot.ticks(10)
 	# jumps just after an edge, and a little too early
 	# up to three tries each, because a slow picture can bring the key too late
 	var jumped := [0]
@@ -542,6 +570,47 @@ func _test_edges() -> void:
 		if jumped[0] != 2: print("        try %d: %d jumps, key %.3f s before the landing, mode %d, at %s, yaw %.2f, kind %s" % [tries, jumped[0], early, cat.mode, _v(cat.global_position), cat.yaw, cat.leap.kind])
 	expect(jumped[0] == 2, "a jump key just before the landing still counts (try %d)" % tries)
 	Bus.cat_did.disconnect(count)
+	# a low table with a board at the height of the head: a trotting and a running cat hop onto it, a slow one feels it like a wall
+	for way: String in ["trot", "run", "walk"]:
+		cat.teleport(gym.low_table + Vector3(0.1, 0, -1.35), PI)
+		await bot.ticks(20)
+		if way == "run": hold("run")
+		if way == "walk": hold("sneak")
+		hold("forward")
+		var least := [9.0]
+		await bot.until(func() -> bool:
+			if cat.global_position.z > gym.low_table.z - 0.7 and cat.mode == Cat.Mode.GROUND: least[0] = minf(least[0], cat.speed)
+			return cat.global_position.y > 0.12 and cat.mode == Cat.Mode.GROUND, 1.6 if way != "walk" else 4.5)
+		var on := cat.global_position.y > 0.12
+		var wall := cat.ground_move.wall
+		bot.let_go_all()
+		await bot.ticks(15)
+		if way == "walk": expect(not on and wall.z < -0.9, "a sneaking cat feels a low board like a wall: %s" % _v(cat.global_position))
+		else: expect(on, "%s: hops onto a board 15 cm up below a table: %s, never slower than %.1f before it" % [way, _v(cat.global_position), least[0]])
+	# hops against a closed cupboard: the paws must not take the edge of the floor behind the thin wall
+	for side: Vector3 in [Vector3(0, 0, -1), Vector3(1, 0, 0)]:
+		cat.teleport(gym.closed + side * 0.6, atan2(side.x, side.z))
+		await bot.ticks(20)
+		hold("forward")
+		await bot.ticks(20)
+		for i in 3:
+			await press("jump", 0.05)
+			await bot.ticks(10)
+			await bot.until(func() -> bool: return bot.is_calm(), 2.0)
+		release("forward")
+		await bot.ticks(10)
+		var off := cat.global_position - gym.closed
+		expect(maxf(absf(off.x), absf(off.z)) > 0.3, "stays outside of a closed cupboard: %s" % _v(cat.global_position))
+	cat.teleport(Vector3.ZERO, 0.0)
+	await bot.ticks(10)
+
+
+# --- every way through the air ---
+
+func _test_ways() -> void:
+	await watch.check_ways(self, 400, int(World.arg("seed", "5")))
+	cat.teleport(Vector3.ZERO, 0.0)
+	await bot.ticks(10)
 
 
 # --- floors ---
