@@ -27,7 +27,7 @@ void fragment() {
 	vec2 open_ = part.x > 0.5 ? bare_at(h) : vec2(0.0);
 	float bald = max(open_.x, mask.b);
 	// under short hair the skin is hardly darker than the coat, under long hair it is in the shade
-	vec3 c = hair_color(mm, part, mask.g, 0.45, 0.5) * mix(0.72, 0.30, smoothstep(0.12, 0.40, mask.r));
+	vec3 c = hair_color(mm, part, mask.g, 0.45, 0.5) * mix(0.72, 0.42, smoothstep(0.12, 0.40, mask.r));
 	vec3 bare = skin_dark;
 	if (part.x > 0.5) {
 		if (h.z < -14.0) {

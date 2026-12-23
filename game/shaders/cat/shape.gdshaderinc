@@ -259,11 +259,12 @@ void paint(inout Point o) {
 	float apart = smoothstep(0.0, 11.0, q.x);
 
 	// who moves this point
-	float front = gate(8.0, g_trunk - g_front) * step(p.z, 0.0);
+	float front = gate(15.0, g_trunk - g_front) * step(p.z, 0.0);
 	front = mix(front, 1.0, smoothstep(124.0, 110.0, p.y) * step(p.z, 0.0)) * apart;
-	float hind = gate(12.0, g_trunk - g_hind) * step(0.0, p.z);
+	float hind = gate(20.0, g_trunk - g_hind) * step(0.0, p.z);
 	hind = mix(hind, 1.0, smoothstep(128.0, 112.0, p.y) * step(0.0, p.z)) * apart;
-	float tail_ = gate(4.0, min(g_trunk, g_hind) - g_tail) * step(140.0, p.z);
+	float tail_ = gate(5.0, min(g_trunk, g_hind) - g_tail) * smoothstep(158.0, 176.0, p.z);
+	hind *= 1.0 - tail_;
 	vec3 e = to_ear(h);
 	float bowl, leaf = ear(e, bowl);
 	float ear_ = smoothstep(3.0, 0.5, leaf) * smoothstep(1.0, 9.0, e.y);
@@ -277,19 +278,20 @@ void paint(inout Point o) {
 	float head_ = gate(14.0, dot(p - J_HEAD - vec3(0.0, 0.0, 6.0), normalize(vec3(0.0, 0.45, -0.89)))) * rest;
 	float under = smoothstep(-0.25, -0.85, n.y);
 
-	// the lie of the fur
-	vec3 lie = normalize(vec3(0.0, -0.30 * abs(n.x), 1.0));
+	// the lie of the fur: back along the body, more and more down towards the legs, so that no border shows between body and leg
+	float fall = smoothstep(236.0, 128.0, p.y);
+	vec3 lie = normalize(vec3(0.0, mix(-0.22, -0.62, fall) * abs(n.x), 1.0));
 	lie = mix(lie, vec3(0.0, -1.0, 0.45), smoothstep(-0.2, -0.8, n.z) * step(p.z, -90.0));
 	vec3 ahead = h - vec3(0.0, -8.0, -44.0);
 	vec3 on_head = normalize(ahead) + vec3(0.0, -0.35, 0.15) * smoothstep(16.0, 30.0, h.x) * smoothstep(8.0, -10.0, h.y);
 	lie = mix(lie, normalize(on_head), head_);
 	vec3 ear_y = ear_axes()[1];
 	lie = mix(lie, ear_y, ear_);
-	vec3 down_front = q.y > J_UPPERARM.y - 10.0 ? vec3(0.0, -0.8, 0.6) : vec3(0.0, -1.0, 0.28);
+	vec3 down_front = mix(vec3(0.0, -0.32, 0.95), vec3(0.0, -1.0, 0.25), smoothstep(228.0, 128.0, p.y));
 	down_front = mix(down_front, vec3(0.0, -0.75, -0.65), smoothstep(34.0, 16.0, p.y));
-	down_front = mix(down_front, vec3(0.0, -0.25, -1.0), smoothstep(20.0, 8.0, p.y) + smoothstep(-90.0, -100.0, p.z) * step(p.y, 30.0));
+	down_front = mix(down_front, vec3(0.0, -0.25, -1.0), clamp(smoothstep(20.0, 8.0, p.y) + smoothstep(-90.0, -100.0, p.z) * step(p.y, 30.0), 0.0, 1.0));
 	lie = mix(lie, normalize(down_front), front);
-	vec3 down_hind = mix(vec3(0.0, -0.8, 0.6), vec3(0.0, -0.75, 0.66), smoothstep(150.0, 120.0, p.y));
+	vec3 down_hind = mix(vec3(0.0, -0.28, 0.96), vec3(0.0, -0.80, 0.60), smoothstep(222.0, 128.0, p.y));
 	down_hind = mix(down_hind, vec3(0.0, -1.0, -0.2), smoothstep(80.0, 60.0, p.y));
 	down_hind = mix(down_hind, vec3(0.0, -0.25, -1.0), clamp(smoothstep(20.0, 8.0, p.y) + smoothstep(126.0, 116.0, p.z) * step(p.y, 30.0), 0.0, 1.0));
 	lie = mix(lie, normalize(down_hind), hind);
