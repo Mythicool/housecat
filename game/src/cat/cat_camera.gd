@@ -15,6 +15,7 @@ const LOWEST := 1.15             ## looks down on the back of the cat
 const RESTING := 0.2             ## usual pitch
 const OVER := -0.13              ## the middle of the picture is this much above the cat, so you see where you go
 const PATIENCE := 0.4            ## seconds that a thin thing (a table leg) may stand in front of the cat
+const SOON := 0.22               ## seconds that the eye looks ahead for walls
 const EYE := Vector3(0.0, 0.245, -0.19)      ## the eyes of the standing cat
 
 var cat: Cat
@@ -24,6 +25,7 @@ var eyes := false                ## through the eyes of the cat
 var cost_usec := 0
 var _mouse := Vector2.ZERO
 var _quiet := 9.0                ## seconds since the player moved the view
+var _steady := 0.0               ## seconds since the last sharp turn of the cat
 var _soft := Vector3.ZERO        ## the place of the cat, followed softly
 var _last := Vector3.ZERO
 var _high := 0.21                ## of the pivot above the paws
@@ -31,8 +33,11 @@ var _boom := FAR_BACK
 var _climb := RESTING            ## how steep the line from the cat to the eye is now
 var _other := 0.0                ## a steeper or flatter line that is free, when the wanted one is not
 var _other_time := 0.0
+var _hard := FAR_BACK            ## free way from the cat to the eye
 var _hidden := 0.0
 var _tilt := 0.0
+var _yaw_was := 0.0
+var _turning := 0.0              ## radians per second of the view, smooth
 var _shake := 0.0
 var _wide := 0.0
 var _seen := true
@@ -153,12 +158,13 @@ func _swing_behind(dt: float) -> void:
 		var fast := v.length()
 		if fast < 0.6: return
 		want = atan2(-v.x, -v.z)
-		most = 1.5 * smoothstep(0.8, 2.0, _quiet) * smoothstep(0.6, 3.5, fast)
+		_steady = 0.0 if absf(cat.turn) > 1.2 else _steady + dt     # first the turn, then the swing. Else a run to the side becomes a spiral
+		most = 1.1 * smoothstep(0.8, 2.0, _quiet) * smoothstep(0.25, 1.2, _steady) * smoothstep(0.6, 3.5, fast)
 		if absf(wrapf(want - yaw, -PI, PI)) > 2.3: return          # the cat runs towards the eye, and the player wants to see that
 		pitch = lerpf(pitch, RESTING, (1.0 - exp(-0.5 * dt)) * most)
 	if most <= 0.0: return
 	var off := wrapf(want - yaw, -PI, PI)
-	yaw = wrapf(yaw + clampf(off * 1.6, -1.0, 1.0) * most * dt, -PI, PI)
+	yaw = wrapf(yaw + clampf(off * 1.2, -1.0, 1.0) * most * dt, -PI, PI)
 
 
 ## Follows a moving point with a small delay that does not depend on the length of a picture (the exact solution for even motion).
@@ -205,7 +211,8 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	# the point that the eye turns around
 	var tall := lerpf(0.21, 0.095, under)
 	if cat.mode == Cat.Mode.CLIMB: tall = 0.05
-	_high = lerpf(_high, tall + 0.13 * smoothstep(0.6, 0.25, _boom) * (1.0 - under), 1.0 - exp(-8.0 * dt))
+	var tight := smoothstep(0.6, 0.2, _boom) * (1.0 - under)      # a wall right behind the cat: look over its head from above
+	_high = lerpf(_high, tall + 0.27 * tight, 1.0 - exp(-8.0 * dt))
 	var base := x.origin + x.basis.y * 0.08
 	var way := Vector3(_soft.x, _soft.y + _high, _soft.z) - base
 	var pivot := base + way * _reach(base, way)
@@ -219,8 +226,16 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	_climb = lerpf(_climb, steep, 1.0 - exp(-7.0 * dt))
 	var back := -_dir(yaw, _climb)
 	var free := _boom_length(pivot, back, want, dt)
-	# in at once, out slowly
+	# in at once, out slowly. And a look into the next moment, so that the eye is already on its way in when a wall comes
+	var turning := clampf(wrapf(yaw - _yaw_was, -PI, PI) / dt, -4.0, 4.0)
+	_yaw_was = yaw
+	_turning = lerpf(_turning, turning, 1.0 - exp(-10.0 * dt))
+	var soon := pivot + cat.velocity.limit_length(3.5) * SOON
+	if cat.mode == Cat.Mode.GROUND and (fast > 0.4 or absf(_turning) > 0.3) and _sees(pivot, soon):
+		var then := _reach(soon, -_dir(yaw + _turning * SOON, _climb) * want) * want
+		if then < _boom: _boom = lerpf(_boom, maxf(then, 0.3), 1.0 - exp(-7.0 * dt))
 	_boom = minf(free, lerpf(_boom, want, 1.0 - exp(-2.6 * dt)))
+	if _boom > _hard + 0.001 and not _is_free(pivot + back * _boom): _boom = _hard
 	# the camera helps to see a high place that the cat looks at
 	var help := 0.0
 	var s := cat.finder.spot
@@ -228,9 +243,9 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 		var up := s.at - (pivot + back * _boom)
 		help = clampf(asin(clampf(up.normalized().y, -1.0, 1.0)) + pitch + OVER - deg_to_rad(fov) * 0.36, 0.0, 0.26)
 	_tilt = lerpf(_tilt, help, 1.0 - exp(-3.0 * dt))
-	var down := pitch + OVER * smoothstep(0.15, 0.7, _boom) + (_climb - steep_of(pitch)) * 0.8 - _tilt
+	var down := pitch + OVER * smoothstep(0.15, 0.7, _boom) + (_climb - steep_of(pitch)) * 0.8 - _tilt + 0.42 * tight * smoothstep(0.7, 0.0, pitch)
 	_put(pivot + back * _boom, yaw, down, dt)
-	_show_cat(_boom > 0.24)
+	_show_cat(global_position.distance_to(x.origin + x.basis.y * 0.2) > 0.19)
 
 
 static func steep_of(p: float) -> float:
@@ -269,6 +284,7 @@ func _other_way(pivot: Vector3, steep: float, want: float, dt: float) -> float:
 
 func _boom_length(pivot: Vector3, back: Vector3, want: float, dt: float) -> float:
 	var free := _reach(pivot, back * want) * want
+	_hard = free
 	if free > want - 0.01:
 		_hidden = maxf(_hidden - dt * 2.0, 0.0)
 		return want
@@ -277,10 +293,26 @@ func _boom_length(pivot: Vector3, back: Vector3, want: float, dt: float) -> floa
 	var eye := pivot + back * long
 	if long > free and _hidden < PATIENCE and _is_free(eye):
 		var side := Vector3(back.z, 0.0, -back.x).normalized() * 0.13
-		if _sees(pivot + side, eye + side) or _sees(pivot - side, eye - side):
+		var one := _sees(pivot + side, eye + side)
+		var two := _sees(pivot - side, eye - side)
+		if one or two:
 			_hidden += dt
+			_go_round(1.0 if one and (not two or _is_left(pivot + back * (free + 0.02), side)) else -1.0, dt)
 			return long
 	return free
+
+
+## Drifts a little to the free side of the thing that hides the cat, when no hand is on the mouse.
+func _go_round(way: float, dt: float) -> void:
+	if _quiet > 0.3: yaw = wrapf(yaw + way * 0.9 * dt, -PI, PI)
+
+
+## Is the thing at this place on the other side of the line, so that this side is the shorter way round?
+func _is_left(p: Vector3, side: Vector3) -> bool:
+	_ball.transform.origin = p
+	_ball.motion = Vector3.ZERO
+	var r := _space.get_rest_info(_ball)
+	return r.is_empty() or (r.normal as Vector3).dot(side) >= 0.0
 
 
 func _put(p: Vector3, y: float, down: float, dt: float) -> void:

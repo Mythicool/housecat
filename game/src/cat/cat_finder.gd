@@ -11,7 +11,7 @@ const CATCH := 2.02              ## up to here the front paws take the edge and 
 const DOWN := 2.4                ## deepest jump down
 const FAR := 2.2
 const FAN: Array[float] = [0.0, 0.14, -0.14, 0.31, -0.31, 0.54, -0.54]                   ## radians beside the wish
-const STEPS: Array[float] = [0.2, 0.32, 0.45, 0.6, 0.76, 0.94, 1.14, 1.36, 1.6, 1.85, 2.1]   ## metres from the cat
+const STEPS: Array[float] = [0.2, 0.34, 0.5, 0.68, 0.88, 1.1, 1.33, 1.57, 1.81, 2.05]        ## metres from the cat. The gaps are smaller than a shelf is deep
 const INSET := 0.13              ## the cat stands this far behind an edge
 const CLIMB_REACH := 1.3
 
@@ -52,7 +52,9 @@ var _aim := Vector3.FORWARD      ## flat direction of the wish
 var _eye := Vector3.ZERO
 var _look := Vector3.FORWARD
 var _view_far := 0.0             ## flat distance of the point under the middle of the view
+var _idle := 0                   ## ticks to wait, because nothing has changed since the last answer
 var _q := PhysicsRayQueryParameters3D.new()
+var _down := RayCast3D.new()     ## looks down from above. As a node it costs less than half of a query
 var _ball := PhysicsShapeQueryParameters3D.new()
 var _thin := PhysicsShapeQueryParameters3D.new()
 
@@ -68,22 +70,34 @@ func _init(of: Cat) -> void:
 	_thin.shape = t
 	_thin.collision_mask = World.SOLID
 	_q.collision_mask = World.SOLID | World.L_PROPS
+	_down.enabled = false
+	_down.top_level = true
+	_down.collision_mask = World.SOLID | World.L_PROPS
+	_down.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	cat.add_child(_down)
 
 
 ## A small part of the work. Call it once per physics tick while the cat could jump.
 func tick() -> void:
-	if _part == 0: _begin(cat.climb.foothold() if cat.mode == Cat.Mode.CLIMB else cat.global_position)
+	if _part == 0:
+		var feet := cat.climb.foothold() if cat.mode == Cat.Mode.CLIMB else cat.global_position
+		if _idle > 0:
+			_idle -= 1
+			if feet.distance_squared_to(_feet) < 0.0001 and _same_wish(): return
+		_begin(feet)
 	if _part < FAN.size():
 		_sweep(FAN[_part])
 		_part += 1
 		return
 	spot = _best()
 	_part = 0
+	_idle = 20
 
 
 func forget() -> void:
 	spot = null
 	_part = 0
+	_idle = 0
 
 
 ## The place for a jump that starts now, from feet. Looks everywhere at once when there is no recent answer.
@@ -181,16 +195,15 @@ func _sweep(beside: float) -> void:
 		var now: Array[float] = []
 		var top := _feet.y + CATCH + 0.04
 		var end := maxf(_feet.y - DOWN, -0.05)
-		_q.to = Vector3(_feet.x + dir.x * d, end, _feet.z + dir.z * d)
+		var x := _feet.x + dir.x * d
+		var z := _feet.z + dir.z * d
 		for layer in 4:
-			_q.from = Vector3(_q.to.x, top, _q.to.z)
-			var h := cat.space.intersect_ray(_q)
-			if h.is_empty(): break
-			var y: float = h.position.y
-			if h.normal.y > 0.82:
+			if not _look_down(x, z, top, end): break
+			var y := _down.get_collision_point().y
+			if _down.get_collision_normal().y > 0.82:
 				now.append(y)
-				if not _known(before, y): _edge(h, dir, was, d)
-			top = y - 0.03
+				if not _known(before, y): _edge(_down.get_collider(), y, dir, was, d)
+			top = y - Cat.FLAT                      # nearer below this surface there is no room for a cat
 			if y < 0.02 or top <= end: break
 		before = now
 		was = d
@@ -202,25 +215,27 @@ func _known(heights: Array[float], y: float) -> bool:
 	return false
 
 
+func _look_down(x: float, z: float, top: float, end: float) -> bool:
+	_down.global_position = Vector3(x, top, z)
+	_down.target_position = Vector3(0.0, end - top, 0.0)
+	_down.force_raycast_update()
+	return _down.is_colliding()
+
+
 ## A surface at this height begins between lo and hi. Finds the edge and notes the place behind it.
-func _edge(h: Dictionary, dir: Vector3, lo: float, hi: float) -> void:
-	var y: float = h.position.y
+func _edge(body: Object, y: float, dir: Vector3, lo: float, hi: float) -> void:
 	var rise := y - _feet.y
 	if hi - lo > 0.02 and lo > 0.0:
 		for i in 4:
 			var mid := (lo + hi) * 0.5
-			var p := _feet + dir * mid
-			_q.from = Vector3(p.x, y + 0.05, p.z)
-			_q.to = Vector3(p.x, y - 0.04, p.z)
-			if cat.space.intersect_ray(_q).is_empty(): lo = mid
-			else: hi = mid
-		_q.to = Vector3(_feet.x + dir.x * hi, maxf(_feet.y - DOWN, -0.05), _feet.z + dir.z * hi)
+			if _look_down(_feet.x + dir.x * mid, _feet.z + dir.z * mid, y + 0.05, y - 0.04): hi = mid
+			else: lo = mid
 	var inset := INSET
 	if rise < -0.1:                     # down: not right under the edge, and where the eye looks if it can be
 		inset = 0.18 + 0.2 * minf(-rise, 1.6)
 		if _view_far > hi + inset and _view_far < FAR: inset = _view_far - hi
 	var at := _feet + dir * (hi + inset)
-	_note(h.collider, Vector3(at.x, y, at.z), dir, &"land" if rise <= CLEAN else &"catch")
+	_note(body, Vector3(at.x, y, at.z), dir, &"land" if rise <= CLEAN else &"catch")
 
 
 ## The point under the middle of the view: on a surface, or on top of the thing that the cat looks at.
@@ -319,9 +334,7 @@ func _best() -> Spot:
 
 
 func _solid_under(p: Vector3) -> bool:
-	_q.from = p + Vector3.UP * 0.05
-	_q.to = p - Vector3.UP * 0.045
-	return not cat.space.intersect_ray(_q).is_empty()
+	return _look_down(p.x, p.z, p.y + 0.05, p.y - 0.045)
 
 
 func _room_at(p: Vector3) -> bool:

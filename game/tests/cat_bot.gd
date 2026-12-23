@@ -5,6 +5,7 @@ extends RefCounted
 var t: Bench
 var cat: Cat
 var cam: CatCamera
+var _nudged := -1
 
 
 func _init(bench: Bench) -> void:
@@ -30,7 +31,11 @@ static func yaw_to(from: Vector3, to: Vector3) -> float:
 
 
 ## One movement of the hand towards a view. share: how much of the way in this moment.
+## Only once per picture, like a person who sees the result first. Else the view swings to and fro when pictures come slowly.
 func nudge_view(yaw: float, pitch: float, share := 0.25) -> void:
+	var now := Engine.get_process_frames()
+	if now == _nudged: return
+	_nudged = now
 	var by := Vector2(-wrapf(yaw - cam.yaw, -PI, PI), pitch - cam.pitch) * share / CatCamera.MOUSE
 	if by.length() > 0.3: t.mouse(by.limit_length(220.0))
 
@@ -75,11 +80,14 @@ func go(to: Vector3, near := 0.06, run := false, seconds := 9.0) -> bool:
 			if want > 0.0: t.hold("forward", want)
 			else: t.release("forward")
 		await ticks()
+	var why := "yaw of the view %.2f, wanted %.2f, held %.2f, stick %s, wish %s, pose %s, mode %d, blocked %.1f, wall %s, still %s, frames per second %d" % [cam.yaw, yaw_to(cat.global_position, to), held, cat.stick, cat.wish, cat.pose, cat.mode, cat.ground_move.blocked, cat.ground_move.wall, cat.acts.is_still(), Engine.get_frames_per_second()]
 	t.release("forward")
 	t.release("run")
 	await ticks(8)
 	var e := to - cat.global_position
-	return Vector2(e.x, e.z).length() < near + 0.12
+	if Vector2(e.x, e.z).length() < near + 0.12: return true
+	print("        the bot did not get from %s to %s: %s" % [CatWatch.v(cat.global_position), CatWatch.v(to), why])
+	return false
 
 
 ## Through the free strip in the middle of the gym, then to the place.

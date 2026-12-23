@@ -12,18 +12,20 @@ const CRAWL := 1.2               ## under a low roof, 2.4 with the run key
 const STEP := 0.072              ## edges up to this height are stepped over
 const HOP := 0.21                ## things up to this height are hopped onto when the cat keeps pushing against them
 const EDGE_PAUSE := 0.17         ## seconds at an edge before the cat goes down
+const LEAN := 26.0               ## newtons of a cat that leans against a door
 
 ## How much the paws hold on each floor while the cat runs, metres per second².
 const GRIP := {&"wood": 13.0, &"tile": 11.0, &"stone": 11.5, &"metal": 9.5, &"glass": 9.0, &"ceramic": 10.0, &"plastic": 11.5, &"paper": 8.5,
 	&"carpet": 34.0, &"fabric": 32.0, &"plant": 24.0, &"skin": 28.0}
 
 ## [speed, radians per second]
-const TURNS := [[0.0, 11.0], [0.7, 10.5], [1.8, 8.5], [5.0, 4.8], [7.0, 4.3]]
+const TURNS := [[0.0, 11.5], [0.7, 11.0], [1.8, 9.0], [5.0, 6.2], [7.0, 5.4]]
 
 var cat: Cat
 var vel := Vector3.ZERO          ## flat speed over the floor. A moving floor comes on top
 var wall := Vector3.ZERO         ## normal of the thing that stopped the cat a moment ago
 var blocked := 0.0               ## seconds of pushing straight against something
+var touch_age := 9.0             ## seconds since the cat last ran into something, also when it gave way
 var _wall_age := 9.0
 var _face := Vector3.ZERO        ## where the body wants to point
 var _go := 0.0                   ## 0..1, how much of the speed is wanted
@@ -36,6 +38,8 @@ var _on_step := false
 var _beat := 0
 var _hit := KinematicCollision3D.new()
 var _nose := PhysicsShapeQueryParameters3D.new()
+var _probed: Object              ## what the last probe has touched, and where
+var _probed_at := Vector3.ZERO
 
 
 func _init(of: Cat) -> void:
@@ -64,7 +68,9 @@ func halt() -> void:
 func start_with(v: Vector3) -> void:
 	halt()
 	vel = Vector3(v.x, 0.0, v.z)
-	cat.speed = vel.dot(cat.ahead())
+	var fwd := cat.ahead()
+	cat.speed = vel.dot(fwd)
+	cat.side = vel.dot(Vector3(-fwd.z, 0.0, fwd.x))
 
 
 func tick(dt: float) -> void:
@@ -74,7 +80,7 @@ func tick(dt: float) -> void:
 	_drive(dt)
 	if not _travel(dt): return                  # no floor any more
 	_sense(dt)
-	if not cat.acts.is_placed(): _keep_out()
+	if not cat.acts.is_placed(): _keep_out(dt)
 	_report(dt)
 
 
@@ -86,7 +92,7 @@ func glide(dt: float, face: Vector3, hold: float) -> void:
 	vel *= exp(-hold * dt)
 	if not _travel(dt): return
 	_sense(dt)
-	_keep_out()
+	_keep_out(dt)
 	cat.speed = vel.dot(cat.ahead())
 
 
@@ -95,6 +101,7 @@ func glide(dt: float, face: Vector3, hold: float) -> void:
 func _intend(dt: float) -> void:
 	var w := cat.acts.led_wish() if cat.acts.is_leading() else cat.wish
 	_wall_age += dt
+	touch_age += dt
 	if cat.acts.is_still(): w = Vector3.ZERO
 	_go = minf(w.length(), 1.0)
 	_face = w
@@ -252,9 +259,11 @@ func _travel(dt: float) -> bool:
 		for j in c.get_collision_count():
 			var n := c.get_normal(j)
 			if n.y > 0.61 or n.y < -0.5: continue
-			var b := c.get_collider(j)
-			if b is RigidBody3D and not (b as RigidBody3D).freeze: got += _shove(b, n, c.get_position(j), want)
-			elif want.dot(n) < 0.0: into = Vector3(n.x, 0.0, n.z).normalized()
+			var hard := -want.dot(n)
+			if hard <= 0.0: continue
+			var keep := _push(c.get_collider(j), c.get_position(j), n, hard, dt)
+			if keep > 0.0: got += Vector3(-n.x, 0.0, -n.z) * hard * keep
+			else: into = Vector3(n.x, 0.0, n.z).normalized()
 	_on_step = false
 	if into != Vector3.ZERO and want.length_squared() > 0.0004:
 		if _step(before, want * dt):
@@ -296,14 +305,20 @@ func _step(before: Transform3D, motion: Vector3) -> bool:
 	return true
 
 
-## Pushes a loose thing or a door. Returns the speed that the cat keeps.
-func _shove(b: RigidBody3D, n: Vector3, at: Vector3, want: Vector3) -> Vector3:
-	var into := -want.dot(n)
-	if into <= 0.0: return Vector3.ZERO
-	var share := Cat.MASS / (Cat.MASS + b.mass)
-	b.apply_impulse(-n * into * share * b.mass * 1.2, at - b.global_position)
-	cat.bumped.emit(b, at, into)
-	return Vector3(-n.x, 0.0, -n.z) * into * share
+## Pushes a loose thing (RigidBody3D) or anything with a function shove(at, impulse), such as a door. hard: speed of the cat into it.
+## Returns the share of this speed that the cat keeps. 0 = it does not give way.
+func _push(b: Object, at: Vector3, n: Vector3, hard: float, dt: float) -> float:
+	touch_age = 0.0
+	if b is RigidBody3D and not (b as RigidBody3D).freeze:
+		var r := b as RigidBody3D
+		var share := Cat.MASS / (Cat.MASS + r.mass)
+		r.apply_impulse(-n * hard * share * r.mass * 1.2, at - r.global_position)
+		cat.bumped.emit(b, at, hard)
+		return share
+	if b and b.has_method(&"shove") and not b.get("locked"):
+		b.call(&"shove", at, -n * (hard * 0.7 + LEAN * _go * dt))
+		return 0.4
+	return 0.0
 
 
 func _touch(n: Vector3, hit_speed: float) -> void:
@@ -372,9 +387,11 @@ func _feel_roof(p: Vector3, fwd: Vector3, dt: float) -> void:
 
 
 ## Nose and rump stay out of walls: they push the body away.
-func _keep_out() -> void:
+func _keep_out(dt: float) -> void:
 	var h := lerpf(0.21, 0.085, cat.crouch)
 	var a := _probe(Cat.NOSE, 0.05, h, true)
+	var thing: Object = _probed
+	var at := _probed_at
 	if a != Vector3.ZERO and cat.crouch < 0.9 and _probe(Cat.NOSE, 0.05, 0.085, false) == Vector3.ZERO:
 		cat.crouch = minf(cat.crouch + 0.25, 1.0)                    # it fits lower: duck instead
 		a = Vector3.ZERO
@@ -387,9 +404,11 @@ func _keep_out() -> void:
 	cat.move_and_collide(push)
 	var n := push.normalized()
 	var into := -vel.dot(n)
-	if into > 0.0:
-		vel += n * into
-		if a != Vector3.ZERO: _touch(n, into)
+	if into <= 0.0: return
+	touch_age = 0.0
+	var keep := _push(thing, at, n, into, dt) if a != Vector3.ZERO else 0.0       # the nose opens a door that stands ajar
+	vel += n * into * (1.0 - keep)
+	if a != Vector3.ZERO and keep <= 0.0: _touch(n, into)
 
 
 ## reach: to the nose (positive) or to the rump (negative). Returns how far the body has to move.
@@ -403,19 +422,16 @@ func _probe(reach: float, radius: float, h: float, is_nose: bool) -> Vector3:
 		var over := far - from.distance_to(hit.position)
 		if over > 0.0:
 			var n := Vector3(hit.normal.x, 0.0, hit.normal.z).normalized()
-			if hit.collider is RigidBody3D: _nudge(hit.collider, hit.position, n)
+			_probed = hit.collider
+			_probed_at = hit.position
 			return n * over * maxf(-dir.dot(n), 0.0)
 	_nose.transform.origin = from + dir * (far - radius)
 	var r := cat.space.get_rest_info(_nose)
 	if r.is_empty() or absf(r.normal.y) > 0.6: return Vector3.ZERO
+	_probed = instance_from_id(r.collider_id)
+	_probed_at = r.point
 	var away: Vector3 = _nose.transform.origin - r.point
 	return Vector3(r.normal.x, 0.0, r.normal.z).normalized() * maxf(radius - away.length(), 0.0)
-
-
-## The nose opens a door that stands ajar.
-func _nudge(b: RigidBody3D, at: Vector3, n: Vector3) -> void:
-	if b.freeze: return
-	b.apply_impulse(-n * minf(b.mass, 20.0) * (0.05 + 0.12 * _go), at - b.global_position)
 
 
 # --- telling ---

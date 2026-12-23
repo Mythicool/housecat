@@ -166,7 +166,7 @@ func _head(chest: Vector3, dt: float, pose: StringName) -> void:
 
 func _tail(hips: Vector3, dt: float) -> void:
 	var a := hips + Vector3(0.0, 0.03, 0.045)
-	var angle := deg_to_rad(_now[6]) * 0.5
+	var angle := deg_to_rad(_now[6]) * 0.5 * smoothstep(0.18, 0.5, cat.roof)
 	var swing := 0.12 * sin(_time * 2.1) + 0.25 * cat.wiggle * sin(_time * 11.0) - clampf(cat.turn * 0.05, -0.3, 0.3)
 	for i in 7:
 		var side := swing * (i + 1) * 0.32
@@ -174,7 +174,7 @@ func _tail(hips: Vector3, dt: float) -> void:
 		b.y = maxf(b.y, 0.014) if cat.mode == Cat.Mode.GROUND else b.y
 		_between("tail%d" % i, a, b)
 		a = b
-		angle += deg_to_rad(_now[6]) * 0.17
+		angle += deg_to_rad(_now[6]) * 0.17 * smoothstep(0.18, 0.5, cat.roof)
 
 
 func _legs(hips: Vector3, chest: Vector3, pose: StringName) -> void:

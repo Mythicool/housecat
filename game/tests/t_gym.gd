@@ -7,16 +7,7 @@ var gym: GymRoom
 var bot: CatBot
 var cat: Cat
 var cam: CatCamera
-var _tick_cost := PackedFloat32Array()
-var _view_cost := PackedFloat32Array()
-var _frames := 0
-var _inside: Array[String] = []
-var _lost := 0
-var _speed_jumps: Array[String] = []
-var _was_speed := 0.0
-var _was_mode := 0
-var _watch := false
-var _probe := PhysicsShapeQueryParameters3D.new()
+var watch: CatWatch
 
 
 func go() -> void:
@@ -25,14 +16,13 @@ func go() -> void:
 	cat = World.cat
 	cam = World.cam
 	bot = CatBot.new(self)
-	var s := SphereShape3D.new()
-	s.radius = 0.045                                    # as far as the corners of the near plane
-	_probe.shape = s
-	_probe.collision_mask = World.SOLID
+	watch = CatWatch.new()
+	watch.home = AABB(Vector3(-10.05, -0.05, -6.05), Vector3(18.1, 2.75, 12.1))
+	add_child(watch)
 	await bot.ticks(5)
 	cat.teleport(Vector3.ZERO, 0.0)
 	await bot.ticks(20)
-	_watch = true
+	watch.on = true
 	var only := World.arg("only").split(",", false)
 	for part: String in ["speeds", "jumps", "tight", "climb", "edges", "floor", "acts", "random", "view"]:
 		if not only.is_empty() and not only.has(part): continue
@@ -40,64 +30,12 @@ func go() -> void:
 		await call("_test_" + part)
 		bot.let_go_all()
 		if cat.global_position.y > 0.05: await bot.go(Vector3(cat.global_position.x, 0, 0), 0.3)
-	_watch = false
-	_sum_up()
-
-
-# --- watching all the time ---
-
-func _process(_dt: float) -> void:
-	if not _watch: return
-	_frames += 1
-	_view_cost.append(cam.cost_usec)
-	_probe.transform.origin = cam.global_position
-	var hit := cat.space.intersect_shape(_probe, 1)
-	if not hit.is_empty() and _inside.size() < 12:
-		_inside.append("eye %s, cat %s %s, in %s" % [_v(cam.global_position), _v(cat.global_position), cat.pose, _v((hit[0].collider as Node3D).global_position)])
-
-
-func _physics_process(_dt: float) -> void:
-	if not _watch: return
-	_tick_cost.append(cat.cost_usec)
-	var p := cat.global_position
-	if p.y < -0.05 or p.y > 2.7 or absf(p.x) > 10.05 or absf(p.z) > 6.05: _lost += 1
-	# the speed on the floor changes smoothly: less than 0.9 metres per second in one tick, except at a wall
-	var v := Vector2(cat.speed, cat.side).length()
-	if cat.mode == Cat.Mode.GROUND and _was_mode == Cat.Mode.GROUND and absf(v - _was_speed) > 0.9 and cat.ground_move.wall == Vector3.ZERO and _speed_jumps.size() < 8:
-		_speed_jumps.append("%.2f to %.2f at %s, %s" % [_was_speed, v, _v(p), cat.pose])
-	_was_speed = v
-	_was_mode = cat.mode
+	watch.on = false
+	watch.report(self)
 
 
 static func _v(p: Vector3) -> String:
-	return "(%.2f %.2f %.2f)" % [p.x, p.y, p.z]
-
-
-static func _share(list: PackedFloat32Array, share: float) -> float:
-	if list.is_empty(): return 0.0
-	var l := list.duplicate()
-	l.sort()
-	return l[mini(int(l.size() * share), l.size() - 1)]
-
-
-static func _mean(list: PackedFloat32Array) -> float:
-	var s := 0.0
-	for x in list: s += x
-	return s / maxf(list.size(), 1.0)
-
-
-func _sum_up() -> void:
-	print("-- all the time, %d pictures, %d ticks" % [_frames, _tick_cost.size()])
-	expect(_lost == 0, "the cat never left the world (%d ticks outside)" % _lost)
-	expect(_inside.is_empty(), "the eye was never inside of a box (%d pictures)" % _inside.size())
-	for s in _inside: print("        ", s)
-	expect(_speed_jumps.is_empty(), "the speed on the floor has no jumps")
-	for s in _speed_jumps: print("        ", s)
-	var a := _mean(_tick_cost) / 1000.0
-	var b := _mean(_view_cost) / 1000.0
-	print("        cat   mean %.3f ms, 95 of 100 below %.3f, longest %.2f" % [a, _share(_tick_cost, 0.95) / 1000.0, _share(_tick_cost, 1.0) / 1000.0])
-	print("        eye   mean %.3f ms, 95 of 100 below %.3f, longest %.2f" % [b, _share(_view_cost, 0.95) / 1000.0, _share(_view_cost, 1.0) / 1000.0])
-	expect(a + b < 1.0, "cat and eye together cost %.2f ms per picture (less than 1)" % (a + b))
+	return CatWatch.v(p)
 
 
 # --- speeds ---
