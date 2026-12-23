@@ -29,7 +29,7 @@ func go() -> void:
 	per = clampi(roundi(1.0 / 60.0 / get_process_delta_time()), 1, 8)
 	var only := World.arg("film").split(",", false)
 	for name_of: String in ["stand", "walk", "trot", "run", "sneak", "stop", "turn", "sit", "loaf", "lie", "curl", "jump", "leap", "down", "fall", "land",
-			"swat", "push", "groom", "eat", "drink", "scratch", "stalk", "stretch", "dig", "climb", "edge", "face", "close"]:
+			"swat", "push", "groom", "eat", "drink", "scratch", "stalk", "stretch", "dig", "climb", "edge", "face", "more", "close"]:
 		if not only.is_empty() and not only.has(name_of): continue
 		release_all()
 		await ticks(3)
@@ -378,6 +378,43 @@ func _film_dig() -> void:
 	await sheet_of("dig", 8, 5)
 	cat.acts.stop()
 	th.queue_free()
+
+
+## Kneading, rubbing along a post, carried by a human, a thing in the mouth, below a low roof.
+func _film_more() -> void:
+	var list: Array[Image] = []
+	for row: Array in [[&"knead", Vector3(0, 0, -0.15), 4], [&"rub", Vector3(0.12, 0, -0.16), 4]]:
+		await place()
+		side_view = [Vector3(-1.9, 0.30, -1.6), 11.0]
+		var th := await _do(&"groom", row[1], 0.7, row[0])
+		for i in row[2]:
+			await ticks(11)
+			list.append(await picture(480))
+		cat.acts.stop()
+		th.queue_free()
+	var hands := Node3D.new()
+	World.stage.add_child(hands)
+	hands.position = Vector3(0, 0.9, 0)
+	await place()
+	cat.carry(hands)
+	side_view = [Vector3(-2.0, 0.25, -1.4), 14.0, Vector3(0, 0.1, 0)]
+	for i in 4:
+		hands.rotation.y = 0.3 * i
+		await ticks(20)
+		list.append(await picture(480))
+	cat.release()
+	hands.queue_free()
+	await place(Vector3(0, 0, 1.2))
+	var roof := _box(Vector3(1.0, 0.04, 3.0), Vector3(0, 0.215, -0.6), &"wood", false)
+	side_view = SIDE
+	await _go([["forward", 0.6]], 1.6)
+	for i in 4:
+		await ticks(6)
+		list.append(await picture(480))
+	release_all()
+	roof.queue_free()
+	side_view = SIDE
+	paste("more", list, 4)
 
 
 func _film_climb() -> void:

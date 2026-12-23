@@ -1,5 +1,33 @@
 # Diary (newest first)
 
+## 2026-12-23, T04 motion of the cat
+- Built: `CatMotion` with nine helpers: still poses, gaits, paws that stand in the world, legs that follow the paws, back, flight, climbing, tail, face, breath. It only reads `Cat` and turns the bones of `CatBody`.
+- For others: moods (`mood_happy mood_scared mood_annoyed mood_playful`), `paw_target` and `paw_side` for push and swat, `paw_at()`, `mouth()`, signal `struck`. Extra poses for things to do: `rub knead stretch`.
+- Decision: a step is a path in the space of the cat, tied to the step cycle. A paw lands only where the leg can hold it. The numbers of the controller are blended between its ticks.
+- Proof: `t_motion` 25 ok. Standing paws move 3.7 mm at most (0.0 in walk and run), no jump of a knee, no wrong bend, 0.53 ms per picture. `t_gym` 100 ok with the real body. All poses were filmed and looked at.
+- Lesson: measure motion at 240 pictures per second (`--fixed-fps 240`). There a real jump of a joint stays a jump, while a fast but smooth motion gets small. At 60 the two cannot be told apart.
+- Not done: creases at thigh and shoulder in strong bends. A carried cat hangs still, its legs do not kick. A thing in the mouth was not filmed, because things come with T07.
+
+## 2026-12-23, T06 sound and music
+- Built: 345 names with 1235 versions, all worked out by the graphics card from recipes (`make_*.gd`, table in `names.gd`). `Sfx`, `Voice`, `Music`, `Ambience`, `CatSounds`, and `Space` (sound comes through doors, every room has its own echo).
+- Decision: words that the cat knows are spoken clearly, all others are babble. A slower mouth sounds more human, but then OFF and NO are not understood any more, so it stays in the middle.
+- Proof: `t_sound` 11 ok. All sounds are made in 1.6 s, later 0.3 s from the cache (95 MB). 0.40 ms per frame with 60 sounds, 0.22 ms in the whole game. A spoken line costs 2 to 6 ms.
+- Blind test with Gemini: 52 of 70 sounds were recognised in the last full round. The weak ones were made again afterwards. The repeat stopped after 17 answers, because Gemini's allowance was used up. The goal of 80 percent is therefore not proven.
+- Lesson: ask about one sound file per question. With several files in one question Gemini mixes up its answers.
+- Weak: the voice of the human still sounds like a machine (2 to 4 of 10). Lick, drawer, washer, refrigerator, robot and the short greeting of the cat are hard to recognise.
+
+## 2026-12-23, T03 cat controls, jumps, climbing, camera
+- Built: `Cat` with five helpers, `CatCamera`, `PawMark`, `MouseGrip` (also understands remote-control programs), a stand-in body, the gym (`t_gym`) and a bot that plays with keys and mouse only (`cat_bot.gd`).
+- Decision: gravity in jumps is 16, not 9.8. A jump of 1 m takes 0.46 s. Close to a wall the cat rises first and crosses later, so it can jump up right in front of a counter.
+- Decision: keyboard = trot, Shift = run, Ctrl = sneak, the stick gives every speed. A slow cat stops at an edge for 0.17 s, then climbs down. With the run key it leaps off. A sneaking cat never goes over.
+- Added for fun: goes over things up to 20 cm and gaps up to 24 cm without a key, kicks off from walls in the zoomies or in a hop, sits down when left alone for 11 s.
+- The paw mark stands up at the edge when it is seen from below, because a print on top of a counter is invisible from the floor.
+- Found in the furnished house and fixed: the cat pulled itself through the thin side of the closed refrigerator and was trapped. It missed steps on stairs (10 of 24 climbs). It stopped dead at the low board of the coffee table.
+- After new furniture run `t_cat_house`. It walks through all rooms and follows every jump that the cat could take from 600 places, to see if one goes through something.
+- Proof: `t_gym` 100 ok, twice (seeds 111 and 112). `t_cat_house` 21 ok: 60 s of wild keys in three rooms, 1433 jumps from 600 places, none goes through something. Cat and eye together cost 0.70 ms per picture.
+- Lesson: Windows releases all keys when another window comes to the front. Tests must press held keys again (`cat_bench.gd`).
+- Not done: keys and mouse of a real person were not tried, only events inside the game. No reviews by Gemini or Codex. In narrow places the eye still comes closer in one step.
+
 ## 2026-12-23, T05b kitchen
 - Built: cabinets with 21 doors and drawers (`Leaf`), two lids, sink, stove, refrigerator, dishwasher, bar, table, shelf, cat corner, printed things, 4 lamps, 11 stations, 66 loose things. Tools for the other rooms: `kitchen_parts.gd`.
 - Night: the hood lamp burns at 0.045 and the hall lamp at 0.08, so the moon and the polished stone carry the picture.

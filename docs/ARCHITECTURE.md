@@ -36,18 +36,31 @@ Modules send news with `Bus` signals (read `src/core/bus.gd`, every signal is ex
 
 **SdfMesher** (`src/gen/sdf_mesher.gd`): turns a distance function written in GLSL into a smooth mesh with bone weights on the graphics card. Used for the cat, the human and other soft shapes.
 
-**Cat** (`src/cat/cat.gd`, `World.cat`): a CharacterBody3D, origin on the floor between the paws.
+**Cat** (`src/cat/cat.gd`, `World.cat`): a CharacterBody3D, origin on the floor between the paws, -Z to the nose. On a climbed surface that surface is the floor (+Y away from it, -Z up). Helpers: `CatGround CatLeap CatClimb CatActs CatFinder`.
 ```
 pose: StringName        # stand walk trot run sneak skid jump fall land climb sit loaf lie sleep groom eat drink scratch dig stalk pounce carried push swat
-speed, turn             # metres per second along the body, radians per second
-ground: Vector3         # normal under the cat;  floor_surf: StringName
-jump                    # {} or {from, to, t (0..1), height, time}
-look_target             # Vector3 or null: what the head should follow
+pose_time               # seconds since this pose began
+speed, side, turn       # metres per second along the body and to its right (only while it slides), radians per second (+ = left)
+skid, crouch, recover, wiggle      # 0..1: paws slide, flat under a roof, just landed (1 -> 0), hips before a pounce
+draw_stride             # 0..1 place in the step cycle, driven by the way travelled. One cycle = every paw once, CatGround.stride_length(speed) metres
+draw_lift draw_crouch draw_tilt    # the same values smooth at every frame rate. Draw the body draw_lift above the origin
+ground: Vector3, floor_surf, floor_body, roof (free height), nose_free (metres to the thing ahead), at_edge
+jump                    # {} or {kind, ready, t, from, to, height, time}. ready 0..1 = crouch before the jump, then t 0..1 = in the air
+                        # kind: up down level hop pounce catch cling kick. down: the front paws slide down the edge while ready grows
+air_left                # seconds until the paws touch down, in every jump and fall
+climbing                # {} or {normal, up, side, reach, surf, body}. reach 0..1 = one cycle of the paws, or the pull over an edge
+look_target             # Vector3 or null: what the head should follow. Others set attention (Vector3 or Node3D) to win over it
 holding: Node3D         # thing in the mouth
-is_busy() is_hidden() is_warm()
-do_verb(verb, what)     # starts an action such as eat at an Interact
-teleport(pos, yaw)
+gesture                 # "swat" or "push", set by the paw module, becomes the pose while the cat stands
+pace, energy_burst, locked         # set by others: factor for all speeds, 1 = zoomies ready, true = keys do nothing
+is_busy() is_hidden() is_warm()    # is_warm: metadata "warm" on the floor or on the thing of the action
+do_verb(verb, what)     # walks to what.spot (Transform3D in the world), turns, what.begin(cat), what.tick(cat, delta) until false, what.end(cat)
+                        # the pose is what.pose, or it follows from the verb (CatActs.POSES). what = null: on the spot, 3.5 s
+carry(by, at) release(push) start_zoomies() meow(kind) teleport(pos, yaw)
+signals: stepped(beat, strength) landed(fall_speed, height) clawed(body, at, strength) bumped(body, at, speed)
 ```
+Climbable: put a body (or an Area3D on the layer interact, which can be walked through) into the group `climbable` and give it `surf`. It may move. Gives way: a RigidBody3D, or anything with `shove(at, impulse)`. After new furniture run `t_cat_house`: it walks through all rooms and checks every jump that the cat could take. The animation module gets `cat` and `body` as properties before it enters the tree.
+**CatCamera** (`World.cam`): `kick(strength)`, `look_through(on)` for the cat's own eyes (key `view`), `aim_dir()` and `aim_from()` = where the player looks, `snap()`. Bodies on the layer `camera_only` stop only the eye.
 **CatBody** (`src/cat/cat_body.gd`): only the looks. Motion turns the bones of `skel` with `set_bone_pose_rotation` and sets these values every frame:
 ```
 pupil                   # 0 slit in the sun, 0.45 wide oval in a room (default), 1 circle in the dark or when hunting
@@ -63,7 +76,9 @@ signal jingled(strength)        # the bell was shaken, 0 .. 1. Bell and whiskers
 Bones: `root hips spine1 spine2 spine3 chest neck1 neck2 head jaw ear_l ear_r eye_l eye_r`, front legs `scapula_* upperarm_* forearm_* hand_* toes_*`, hind legs `thigh_* shin_* hock_* foot_*` with `_l` and `_r`, `tail1` to `tail8`. Rest pose: standing square, looking along -z.
 Axes: at rest every bone has the axes of the cat, x right, y up, z to the tail, and `_r` lies at +x. A turn about +x lifts the nose end, swings a leg forward and lowers the tail, +y turns to the left, +z leans to the left. The values above move `jaw`, `ear_*` and `eye_*`, so leave these bones alone, and keep the scale of `head` (1.07). Places of the joints in millimetres: `CatBodyBones.JOINTS`. Test poses and a leg solver: `CatBodyPoses`.
 
-**CatMotion** (`src/cat/cat_motion.gd`): reads the controller, moves the bones. No game rules in here.
+**CatMotion** (`src/cat/cat_motion.gd`, node `Motion` of the cat): reads the controller, moves the bones. No game rules in here. Others may set `mood_happy mood_scared mood_annoyed mood_playful` (0..1). A paw at work: set `cat.gesture` to "push" (the paw follows `paw_target`) or "swat" (it strikes through `paw_target` 0.17 s after the start, then the signal `struck(side, at)` is sent). `paw_side`: 1 right, -1 left, 0 the nearer one. `paw_at(side)` tip of a paw, `mouth()` where a carried thing hangs. Extra poses for `what.pose`: `rub knead stretch`.
+
+**Sound** (`src/audio`): `Sfx.play(name, pos, db)`, `Sfx.loop(name, node) -> handle` with `Sfx.tune` and `Sfx.stop`, `Sfx.impact(a, b, speed, pos, size)`, `Sfx.ui(name)`. All names are in `names.gd`. `Voice.say(words, mood)` returns the seconds it lasts, `Voice.mouth()` is 0..1 for the face of the human. `Music.tension`, `Music.wild` and `CatSounds.content` follow the game by themselves while they are below 0. Tests are silent, `--sound` turns the sound on.
 
 **Interact** (`src/props/interact.gd`): an Area3D (layer `L_INTERACT`) on a thing that the cat can use. `verb`, `prompt` (short words), `priority`, `spot: Transform3D` (where the cat stands or lies), `can(cat) -> bool`, `begin(cat)`, `tick(cat, delta) -> bool` (false = finished), `end(cat)`.
 
