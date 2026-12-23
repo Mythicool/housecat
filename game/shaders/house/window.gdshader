@@ -9,6 +9,7 @@ global uniform float night;
 uniform float milk = 0.0;           // 1: bath window, nothing can be seen through it
 uniform float frost = 1.0;          // how far the ice has grown
 uniform float filter_day = 0.58;    // part of the outside light that is taken away by day
+uniform float filter_night = 0.66;  // and at night, so that the moonlight on the floor is brighter than the garden
 varying vec3 wpos;
 varying vec3 wn;
 
@@ -54,13 +55,13 @@ void fragment() {
 	cover = max(cover + haze, milk * (0.90 + 0.06 * uneven));
 	// ice and milk glass throw the light of the garden into the room
 	float behind = max(dot(sun_dir, -wn), 0.0);
-	vec3 glow = sky_side * 0.42 + sky_down * 0.16 + sun_color * 0.10 * behind;
+	vec3 glow = (sky_side * 0.42 + sky_down * 0.16 + sun_color * 0.10 * behind) * (1.0 - 0.5 * night);
 	ALBEDO = vec3(0.62, 0.68, 0.74) * cover * 0.55;
 	EMISSION = glow * cover * vec3(0.90, 0.95, 1.0);
 	ROUGHNESS = mix(0.035 + 0.05 * uneven, 0.55, clamp(cover * 1.6, 0.0, 1.0));
 	SPECULAR = 0.5;
 	float f = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 4.0);
-	float take = mix(filter_day * (1.0 - night), 1.0, 0.75 * f);
+	float take = mix(mix(filter_day, filter_night, night), 1.0, 0.75 * f);
 	ALPHA = clamp(1.0 - (1.0 - take) * (1.0 - cover), 0.0, 1.0);
 	PREMUL_ALPHA_FACTOR = 1.0;
 	if (gi_on > 0.5) {

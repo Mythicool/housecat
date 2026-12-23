@@ -97,8 +97,8 @@ func _ready() -> void:
 	env.tonemap_exposure = 1.0
 	env.ssao_enabled = true
 	env.ssao_radius = 0.35
-	env.ssao_intensity = 1.6
-	env.ssao_power = 1.4
+	env.ssao_intensity = 2.0
+	env.ssao_power = 1.8
 	env.ssao_light_affect = 0.06
 	env.ssr_max_steps = 64
 	env.ssr_fade_in = 0.12
@@ -106,14 +106,14 @@ func _ready() -> void:
 	env.ssr_depth_tolerance = 0.15
 	env.glow_enabled = true
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
-	env.glow_intensity = 0.5
-	env.volumetric_fog_density = 0.013
+	env.glow_intensity = 0.35
+	env.volumetric_fog_density = 0.0045            # more than that lays a milky veil over dark furniture near a sunny window
 	env.volumetric_fog_albedo = Color(1, 1, 1)
-	env.volumetric_fog_anisotropy = 0.45
+	env.volumetric_fog_anisotropy = 0.62
 	env.volumetric_fog_length = 14.0
 	env.volumetric_fog_ambient_inject = 0.0
 	env.volumetric_fog_gi_inject = 0.0
-	env.tonemap_agx_contrast = 1.32
+	env.tonemap_agx_contrast = 1.58
 	var w := WorldEnvironment.new()
 	w.environment = env
 	add_child(w)

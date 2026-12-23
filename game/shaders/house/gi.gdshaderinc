@@ -37,7 +37,7 @@ float gi_block(vec3 p, vec3 n, float d) {
 	return o < 1.0 ? 0.15 * o * o : min(0.15 + (o - 1.0) * 1.5, 1.0);
 }
 float gi_shade(vec3 p, vec3 n) {
-	return clamp(1.0 - 0.30 * gi_block(p, n, 0.09) - 0.42 * gi_block(p, n, 0.21) - 0.40 * gi_block(p, n, 0.45), 0.10, 1.0);
+	return clamp(1.0 - 0.36 * gi_block(p, n, 0.09) - 0.46 * gi_block(p, n, 0.21) - 0.42 * gi_block(p, n, 0.45), 0.035, 1.0);
 }
 
 // What a surface mirrors. Every room has a round picture of itself, taken at its middle by the bounce light, sharp and in five steps of blur.
