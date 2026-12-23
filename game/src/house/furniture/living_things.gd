@@ -114,7 +114,7 @@ static func list(place: Callable) -> void:
 	put.call(&"slipper", t * Kit.put(-0.13, 0, -0.62, 12), {"color": Color(0.50, 0.40, 0.33), "side": "left"})
 	put.call(&"slipper", t * Kit.put(0.05, 0, -0.68, -16), {"color": Color(0.50, 0.40, 0.33), "side": "right"})
 	put.call(&"cushion", t * Kit.put(0.03, 0.455 + 0.165, 0.10, 4, 66), {"color": Color(0.88, 0.83, 0.74), "size": 0.36})
-	for i in 3: put.call(&"book", Kit.put(-5.32 + 0.012 * i, i * 0.034, 2.42, 30.0 + [0, 14, -7][i]), {"color": LivingBooks.INKS[[4, 7, 1][i]], "size": Vector3(0.17, 0.034, 0.235)})
+	for i in 3: put.call(&"book", Kit.put(-5.40 + 0.012 * i, i * 0.034, 2.02, 30.0 + [0, 14, -7][i]), {"color": LivingBooks.INKS[[4, 7, 1][i]], "size": Vector3(0.17, 0.034, 0.235)})
 	t = place.call(&"toys")
 	for a: Array in [[&"ball", 0.05, 0.015, 0.03, 0], [&"toy_mouse", -0.05, 0.020, 0.05, 80], [&"spring", -0.06, 0.018, -0.04, 10], [&"yarn_ball", 0.045, 0.062, -0.045, 0], [&"feather", 0.0, 0.10, 0.02, 60]]:
 		put.call(a[0], t * Kit.put(a[1], a[2], a[3], a[4]), {"color": Color(0.24, 0.42, 0.52)} if a[0] == &"yarn_ball" else {})

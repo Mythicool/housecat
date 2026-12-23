@@ -13,7 +13,7 @@ static var fell_count := 0
 
 
 static func now() -> float:
-	return Engine.get_physics_frames() / float(Engine.physics_ticks_per_second)
+	return Engine.get_physics_frames() / 60.0          # one tick is 1/60 s for the game, also when a test runs at double speed
 
 
 ## at: middle of the underside. quiet: it sleeps at once, for things that stand well.
@@ -63,13 +63,18 @@ func _init() -> void:
 	tipped.clear()
 
 
+func _exit_tree() -> void:
+	PropShards.stop()
+
+
 ## The house is ready: where a thing lies now is where it belongs.
 func calm() -> void:
 	hits.clear()
 	tipped.clear()
 	for p in all:
 		if not is_instance_valid(p): continue
-		if p.global_position.distance_to(p.home.origin) > 0.02 or p.global_basis.y.dot(p.home.basis.y) < 0.99:
+		var soft := p.kind == &"cushion"
+		if p.global_position.distance_to(p.home.origin) > (0.006 if soft else 0.03) or p.global_basis.y.dot(p.home.basis.y) < (0.998 if soft else 0.96):
 			# a leaning cushion slides down as soon as it can. It stays as the room wants it until somebody touches it
 			p.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 			p.freeze = true
@@ -80,6 +85,7 @@ func calm() -> void:
 		p.linear_velocity = Vector3.ZERO
 		p.angular_velocity = Vector3.ZERO
 		p.sleeping = true
+	PropShards.prepare(all)
 
 
 func _physics_process(_delta: float) -> void:
@@ -137,9 +143,13 @@ func pour(p: Prop) -> void:
 	var what: Array = PropKinds.HOLDS.get(p.holds, [])
 	var inside := p.holds
 	p.empty()
-	if what.is_empty(): return
 	var b := p.look.box
 	var mouth := p.global_transform * Vector3(b.get_center().x, b.end.y * 0.9, b.get_center().z)
-	Spills.pour(what[0], mouth, what[1], p.linear_velocity, p.by_cat(), p)
+	if not what.is_empty(): Spills.pour(what[0], mouth, what[1], p.linear_velocity, p.by_cat(), p)
 	if p.kind == &"plant_pot": make(&"plant", p.global_transform.translated_local(Vector3.UP * 0.01), {"plant": p.options.get("plant", "leaves"), "size": p.options.get("size", 0.05), "spread": p.options.get("spread", 0.15), "height": p.options.get("height", 0.25)}, false).touch(p.who)
-	elif p.kind == &"vase": make(&"twigs", p.global_transform.translated_local(Vector3.UP * 0.02), {"holds": inside}, false).touch(p.who)
+	elif p.kind == &"vase":
+		for i in 5:
+			var stand := Transform3D(Basis(Vector3.UP, i * TAU / 5.0) * Basis(Vector3.RIGHT, PI * 0.5 - 0.22), Vector3.UP * 0.26 + Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 5.0) * 0.065)
+			var t := make(&"twig", p.global_transform * stand, {"nr": i, "holds": inside}, false)
+			t.linear_velocity = p.linear_velocity * 0.3 + Vector3(randf_range(-0.3, 0.3), 0.0, randf_range(-0.3, 0.3))
+			t.touch(p.who)

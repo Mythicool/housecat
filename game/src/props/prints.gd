@@ -1,0 +1,66 @@
+class_name Prints
+extends MultiMeshInstance3D
+## Paw prints of a cat with wet or dirty paws. At most MOST prints, the oldest one is used again.
+
+const MOST := 140
+const STEPS := 13                ## prints until a paw is clean again
+const TONE := {&"water": Color(0.10, 0.10, 0.10), &"milk": Color(0.93, 0.92, 0.88), &"soil": Color(0.13, 0.085, 0.055), &"flour": Color(0.96, 0.95, 0.92), &"honey": Color(0.55, 0.28, 0.05), &"egg": Color(0.90, 0.60, 0.12)}
+
+var cat: Cat
+var count := 0                   ## all prints so far, for wishes and tests
+var _motion: CatMotion
+var _last := [Vector3.INF, Vector3.INF, Vector3.INF, Vector3.INF]
+var _was := [0, 0, 0, 0]
+var _dirt := [0, 0, 0, 0]
+var _kind: Array[StringName] = [&"", &"", &"", &""]
+
+
+func _init(of: Cat) -> void:
+	cat = of
+	name = "Prints"
+
+
+func _ready() -> void:
+	_motion = cat.get_node_or_null("Motion") as CatMotion
+	var q := PlaneMesh.new()
+	q.size = Vector2(0.030, 0.034)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.use_custom_data = true
+	mm.mesh = q
+	mm.instance_count = MOST
+	mm.custom_aabb = AABB(Vector3(-7, -0.2, -5.3), Vector3(14, 2.6, 10.6))
+	for i in MOST: mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3.DOWN))
+	multimesh = mm
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/props/print.gdshader")
+	material_override = m
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _physics_process(_dt: float) -> void:
+	if _motion == null or _motion.paws == null: return
+	for i in 4:
+		var down: bool = _motion.paws.state[i] == CatMotionPaws.DOWN
+		if down and _was[i] != 1 and cat.is_on_floor(): _step(i, _motion.paws.at[i])
+		_was[i] = 1 if down else 0
+
+
+func _step(i: int, at: Vector3) -> void:
+	var dirt := Spills.at_paw(at)
+	if dirt != &"":
+		_kind[i] = dirt
+		_dirt[i] = STEPS
+		return
+	if _dirt[i] <= 0: return
+	_dirt[i] -= 1
+	var n := count % MOST
+	count += 1
+	var up: Vector3 = _motion.paws.up[i]
+	var ahead: Vector3 = _motion.paws.way[i]
+	var x := ahead.cross(up).normalized()
+	multimesh.set_instance_transform(n, Transform3D(Basis(x, up, x.cross(up).normalized()), at + up * 0.0022))
+	var c: Color = TONE.get(_kind[i], (Spills.LIQUIDS.get(_kind[i], [Color(0.1, 0.1, 0.1)])[0] as Color))
+	multimesh.set_instance_custom_data(n, Color(c.r, c.g, c.b, World._time))
+	multimesh.set_instance_color(n, Color(1, 1, 1, (0.30 if _kind[i] == &"water" else 0.85) * _dirt[i] / float(STEPS)))

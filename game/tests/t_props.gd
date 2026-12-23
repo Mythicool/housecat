@@ -1,11 +1,13 @@
-extends Bench
-## Loose things: calm at the start, falling, breaking, paw and mouth.   TAG=props bash tools/gd.sh 100 --audio-driver Dummy --resolution 640x360 -- --auto=t_props --mods=core,gen,house,props,cat   --only=calm,fall,edge
+extends CatBench
+## Loose things: calm at the start, falling, breaking, paw and mouth.   TAG=props bash tools/gd.sh 100 --audio-driver Dummy --resolution 640x360 -- --auto=t_props --mods=core,gen,house,props,cat   --only=calm,fall,push,play,looks   The parts do not need each other: run them side by side.
 
 func go() -> void:
 	var only := World.arg("only", "calm,fall").split(",")
 	if only.has("calm"): await _calm()
 	if only.has("fall"): await _fall()
 	if only.has("looks"): await _looks()
+	if only.has("push"): await _push()
+	if only.has("play"): await _play()
 
 
 func ticks(n: int) -> void:
@@ -99,3 +101,90 @@ func _looks() -> void:
 			p.queue_free()
 	for i in ceili(pictures.size() / 2.0): paste("looks_%d" % i, pictures.slice(i * 2, i * 2 + 2), 1)
 	expect(true, "%d kinds in %d pictures: %s" % [kinds.size(), pictures.size(), ", ".join(kinds)])
+
+
+## The edge of the coffee table, cleared.
+func _edge() -> Vector3:
+	World.set_state(&"playing")
+	var edge: Vector3 = load("res://tests/prop_film.gd")._table()
+	for q in Props.near(edge, 0.6): q.queue_free()
+	await ticks(3)
+	Props.all = Props.all.filter(func(q: Variant) -> bool: return is_instance_valid(q))
+	return edge
+
+
+## The real key: twenty things are pushed over the edge of the coffee table.
+func _push() -> void:
+	var cat: Cat = World.cat
+	var paw: CatPaw = cat.get_node("Paw")
+	var edge := await _edge()
+	fast(true)
+	var fell := 0
+	var failed := []
+	var list := ["glass", "mug", "remote", "book", "phone", "vase", "candle", "alarm_clock", "bowl", "glasses", "jar", "keys", "snow_globe", "figure", "apple", "tape", "camera", "paper_roll", "plant_pot", "dice"]
+	if World.arg("kinds") != "": list = Array(World.arg("kinds").split(","))
+	for kind: String in list:
+		var p := Props.make(StringName(kind), Kit.put(edge.x + 0.05, edge.y + 0.001, edge.z), {}, false)
+		cat.teleport(Vector3(edge.x + 0.05 + 0.27, edge.y + 0.002, edge.z), PI * 0.5)
+		World.cam.yaw = PI * 0.5
+		World.cam.pitch = -0.1
+		await ticks(20)
+		hold("paw")
+		var down := false
+		for i in 420:
+			await ticks(1)
+			if not is_instance_valid(p) or p.is_broken or p.global_position.y < edge.y - 0.05:
+				down = true
+				break
+		release("paw")
+		if down and (not is_instance_valid(p) or p.by_cat()): fell += 1
+		else: failed.append("%s %s" % [kind, ("nobody, who %s %.1f s ago, broken %s, worst hit %.1f at %s" % [p.who, Props.now() - p.who_time, p.is_broken, p.worst_hit, p.global_position - edge]) if down else str(p.global_position - edge) + " tilt %.2f mode %d" % [p.global_basis.y.y, paw.mode]])
+		if is_instance_valid(p) and not down: p.queue_free()          # or it stands in the way of the next one
+		await ticks(25)
+	fast(false)
+	expect(fell >= list.size() - 1, "%d of %d things pushed over the edge with the real key %s" % [fell, list.size(), failed])
+
+
+## A ball is swatted, a toy is carried, wet paws leave prints.
+func _play() -> void:
+	var cat: Cat = World.cat
+	var edge := await _edge()
+	fast(true)
+	var ball := Props.make(&"ball", Kit.put(edge.x + 0.10, edge.y + 0.001, edge.z), {}, false)
+	cat.teleport(Vector3(edge.x + 0.36, edge.y + 0.002, edge.z), PI * 0.5)
+	World.cam.yaw = PI * 0.5                    # the paw takes what the player looks at
+	World.cam.pitch = -0.1
+	await ticks(20)
+	var from := ball.global_position
+	press("paw", 0.05)
+	await ticks(50)
+	expect(ball.global_position.distance_to(from) > 0.25, "a swatted ball flies %.2f m" % ball.global_position.distance_to(from))
+	cat.teleport(Vector3(-3.3, 0.03, 0.2), 0.0)
+	await ticks(10)
+	var toy := Props.make(&"toy_mouse", Kit.put(-3.3, 0.001, -0.08), {}, false)
+	await ticks(20)
+	press("mouth", 0.05)
+	await ticks(60)
+	expect(cat.holding == toy, "the cat carries the toy mouse")
+	hold("forward", 0.5)
+	await ticks(40)
+	release("forward")
+	await ticks(15)
+	press("mouth", 0.05)
+	await ticks(50)
+	expect(cat.holding == null and is_instance_valid(toy) and toy.global_position.y < 0.08 and toy.global_position.distance_to(cat.global_position) < 0.6, "and puts it down again at %s" % toy.global_position)
+	cat.teleport(Vector3(-3.3, 0.03, 1.6), 0.0)
+	Spills.pour(&"milk", Vector3(-3.3, 0.3, 1.1), 0.3, Vector3.ZERO, false)
+	await ticks(110)
+	var prints: Prints = World.props.get_node("Prints")
+	hold("forward", 0.4)
+	await ticks(150)
+	var early := prints.count
+	await ticks(110)
+	release("forward")
+	await ticks(20)
+	expect(prints.count > 14, "%d prints of milk paws, %d after 2.5 s, the cat walked to %s" % [prints.count, early, cat.global_position])
+	look(Vector3(-3.0, 0.42, 0.95), Vector3(-3.3, 0.0, 0.45), 48.0)
+	await wait(12)
+	await snap("prints", 960)
+	fast(false)

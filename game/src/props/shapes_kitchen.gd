@@ -188,6 +188,21 @@ static func _liquid(what: String) -> Material:
 
 
 ## Twigs with red berries, fir twigs or dry flowers for a vase of the size s. They also lie on the floor when the vase is gone.
+## One of the twigs, lying: the thick end at +z, the tip at -z, bent to the side.
+static func twig(k: Kit, i: int, what: String) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = 31 + i * 7
+	var bark := P.m(k, &"bark", Color(1.5, 1.2, 1.0))
+	var side := 1.0 if i % 2 == 0 else -1.0
+	var pts := [Vector3(0, 0.004, 0.21), Vector3(side * 0.012, 0.004, 0.06), Vector3(side * r.randf_range(0.03, 0.05), 0.005, -0.06), Vector3(side * r.randf_range(0.07, 0.12), 0.006, -r.randf_range(0.15, 0.24))]
+	k.tube(pts, [0.0026, 0.0024, 0.0018, 0.0010], Kit.HERE, bark, true, 0, 5)
+	for j in (18 if what.contains("fir") else 6):
+		var q: Vector3 = (pts[2] as Vector3).lerp(pts[3], j / (17.0 if what.contains("fir") else 5.0))
+		if what.contains("fir"):
+			for turn: float in [-1.0, 1.0]: k.rod(q, q + Vector3(turn * 0.013, 0.002, -0.011), [0.0010, 0.0004], P.m(k, &"leaf", Color(0.35, 0.55, 0.38)), 0)
+		else: k.sphere(0.0062 if not what.contains("dry") else 0.0085, q + Vector3(r.randf_range(-0.008, 0.008), 0.003, r.randf_range(-0.008, 0.008)), P.m(k, &"gloss" if not what.contains("dry") else &"cork", Color(0.72, 0.08, 0.05) if not what.contains("dry") else Color(0.95, 0.80, 0.62)), 8)
+
+
 static func twigs(k: Kit, s: float, what: String) -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = 9

@@ -55,6 +55,9 @@ static func _build(k: Kit, f: Kit, kind: StringName, o: Dictionary) -> bool:
 	if kind == &"twigs":
 		PropShapesKitchen.twigs(k, 1.0, o.get("holds", "twigs"))
 		return true
+	if kind == &"twig":
+		PropShapesKitchen.twig(k, int(o.get("nr", 0)), o.get("holds", "twigs"))
+		return true
 	if kind == &"plant":
 		PropPlants.grow(k, o.get("plant", "leaves"), o.get("size", 0.05) if not o.get("size") is Vector3 else 0.05, o)
 		return true
@@ -90,7 +93,7 @@ static func _shapes(form: String, l: Look, kind: StringName) -> Array:
 			if along == 0: turn = Basis(Vector3(0, 0, 1), PI * 0.5)
 			elif along == 2: turn = Basis(Vector3(1, 0, 0), PI * 0.5)
 			return [[c, Transform3D(turn, mid)]]
-		"hollow": return _hollow(b)
+		"hollow": return _hollow(b, 0.86 if kind in [&"toothbrush_cup", &"pen_cup"] else 0.55)
 		"hull":
 			var h := _hull(l)
 			if h: return [[h, Transform3D.IDENTITY]]
@@ -133,10 +136,10 @@ static func _hull(l: Look) -> ConvexPolygonShape3D:
 	return h
 
 
-## A bowl: a floor and ten boards around it, so that things can lie in it.
-static func _hollow(b: AABB) -> Array:
+## A bowl or a cup: a floor and ten boards around it, so that things can lie or lean in it. share: the foot, compared with the rim.
+static func _hollow(b: AABB, share := 0.55) -> Array:
 	var r := minf(b.size.x, b.size.z) * 0.5
-	var low := r * 0.55
+	var low := r * share
 	var list := []
 	var c := CylinderShape3D.new()
 	c.radius = low

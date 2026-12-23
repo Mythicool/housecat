@@ -95,6 +95,12 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"umbrella": _umbrella(k, s, m)
 		_:
 			return false
+	if kind == &"toothbrush" and o.get("upright", false):          # the head is up, it leans in its cup
+		var was := target.frame
+		target.frame = was * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, s.z * 0.5, -s.y * 0.5))
+		fitted.append_to(target, s)
+		target.frame = was
+		return true
 	fitted.append_to(target, s)
 	return true
 

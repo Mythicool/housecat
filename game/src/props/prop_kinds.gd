@@ -15,7 +15,7 @@ const LIST := {
 	&"plate": [0.42, "ceramic", "round", 1.9, 12, 0.40, 0.08, ""], &"vase": [0.75, "ceramic", "round", 1.9, 25, 0.45, 0.06, "o"],
 	&"jar": [0.60, "glass", "round", 2.8, 14, 0.40, 0.08, ""], &"cotton_jar": [0.25, "glass", "round", 2.6, 8, 0.40, 0.08, ""],
 	&"bottle": [0.90, "glass", "round", 3.2, 15, 0.35, 0.10, ""], &"perfume": [0.16, "glass", "box", 3.0, 16, 0.35, 0.10, ""],
-	&"nail_polish": [0.04, "glass", "round", 0.0, 6, 0.40, 0.20, "c"], &"toothbrush_cup": [0.22, "ceramic", "round", 2.6, 9, 0.40, 0.08, ""],
+	&"nail_polish": [0.04, "glass", "round", 0.0, 6, 0.40, 0.20, "c"], &"toothbrush_cup": [0.22, "ceramic", "hollow", 2.6, 9, 0.40, 0.08, ""],
 	&"snow_globe": [0.45, "glass", "round", 2.2, 25, 0.45, 0.08, ""], &"figure": [0.18, "ceramic", "hull", 2.2, 18, 0.45, 0.10, ""],
 	&"plant_pot": [-900.0, "ceramic", "round", 2.6, 20, 0.55, 0.05, "o"], &"picture_frame": [0.35, "wood", "box", 2.8, 15, 0.45, 0.08, ""],
 	&"egg": [0.06, "ceramic", "ball", 1.1, 6, 0.35, 0.05, ""], &"candle": [0.14, "plastic", "round", 0.0, 6, 0.50, 0.08, ""],
@@ -53,7 +53,7 @@ const LIST := {
 	&"hair_tie": [0.002, "fabric", "flat", 0.0, 2, 0.60, 0.05, "ct"], &"pen": [0.012, "plastic", "roll", 0.0, 3, 0.35, 0.15, "ct"],
 	&"bread": [0.035, "fabric", "box", 0.0, 6, 0.60, 0.05, "c"], &"apple": [0.17, "plant", "ball", 0.0, 4, 0.50, 0.12, ""],
 	&"orange": [0.19, "plant", "ball", 0.0, 4, 0.50, 0.15, ""], &"sponge": [0.015, "fabric", "box", 0.0, 2, 0.70, 0.10, "ct"],
-	&"twigs": [0.05, "plant", "hull", 0.0, 2, 0.60, 0.02, ""], &"plant": [0.25, "plant", "hull", 0.0, 5, 0.80, 0.0, ""],
+	&"twigs": [0.05, "plant", "hull", 0.0, 2, 0.60, 0.02, ""], &"twig": [0.012, "plant", "hull", 0.0, 1, 0.60, 0.02, "ct"], &"plant": [0.25, "plant", "hull", 0.0, 5, 0.80, 0.0, ""],
 }
 const OTHER := [-300.0, "plastic", "box", 0.0, 2, 0.45, 0.10, ""]
 
@@ -62,7 +62,7 @@ const HOLDS := {
 	"water": [&"water", 0.20], "tea": [&"tea", 0.18], "coffee": [&"coffee", 0.18], "milk": [&"milk", 0.40], "cereal": [&"milk", 0.12], "corn flakes": [&"cereal", 0.25],
 	"flour": [&"flour", 0.40], "sugar": [&"sugar", 0.40], "rice": [&"rice", 0.40], "oats": [&"oats", 0.40], "pasta": [&"pasta", 0.40], "beans": [&"beans", 0.40], "lentils": [&"lentils", 0.40],
 	"honey": [&"honey", 0.25], "nuts": [&"nuts", 0.15], "corn": [&"corn", 0.30], "soil": [&"soil", 0.50], "shells": [&"shells", 0.10], "buttons": [&"buttons", 0.10], "soda crystals": [&"sugar", 0.25],
-	"wine": [&"wine", 0.40], "perfume": [&"water", 0.03], "glitter": [&"water", 0.08], "egg": [&"egg", 0.05],
+	"wine": [&"wine", 0.16], "perfume": [&"water", 0.03], "glitter": [&"water", 0.08], "egg": [&"egg", 0.05],
 }
 
 

@@ -29,8 +29,13 @@ func _grids() -> void:
 func _floors() -> void:
 	for r: StringName in Plan.ROOMS:
 		var c := Plan.center(r)
-		var hit := World.ray(c + Vector3(0, 1.0, 0), c + Vector3(0, -0.5, 0))
 		var want := Mats.surf(Plan.FLOORS.get(r, &"oak_floor"))
+		var hit := {}
+		var size: Vector2 = (Plan.ROOMS[r] as Rect2).size
+		for i in 49:                                  # somewhere between the mats and the furniture the floor is bare
+			var q := c + Vector3((i % 7 - 3) * size.x * 0.13, 0, (i / 7 - 3) * size.y * 0.13)
+			hit = World.ray(q + Vector3(0, 0.5, 0), q + Vector3(0, -0.5, 0))
+			if not hit.is_empty() and (hit.collider as Node).name == "Floor_" + r: break
 		expect(not hit.is_empty() and absf(hit.position.y) < 0.002 and World.surface(hit.collider, &"none") == want, "floor of the %s is %s" % [r, want])
 		expect(not World.ray(c + Vector3(0, 1.0, 0), c + Vector3(0, 3.5, 0)).is_empty(), "ceiling of the %s" % r)
 

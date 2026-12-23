@@ -7,6 +7,7 @@ static func push_off(t: Bench, kind: String, file := "push", options := {}, tap 
 	var h := World.ray(Vector3(-2.2, 1.2, 1.6), Vector3(-2.2, 0.0, 1.6))
 	var cat: Cat = World.cat
 	var edge := Vector3.ZERO
+	for q in Props.near(Vector3(-2.2, 0.0, 1.6), 0.5): q.queue_free()
 	# the coffee table: find its western edge at the height of its top
 	var table := _table()
 	edge = table
@@ -47,3 +48,48 @@ static func _table() -> Vector3:
 		var h := World.ray(Vector3(x, from.y + 0.2, from.z), Vector3(x, from.y - 0.1, from.z))
 		if h.is_empty(): break
 	return Vector3(x + 0.01, from.y, from.z)
+
+
+## Several things fall from 90 cm, one row of pictures for each. list: [[kind, options], ...]
+static func drops(t: Bench, list: Array, at := Vector3(-3.3, 0.0, -0.35), file := "drops", high := 0.9) -> void:
+	World.set_state(&"playing")
+	World.cat.teleport(Vector3(-5.6, 0.05, 2.6), 0.0)
+	var all: Array[Image] = []
+	for row: Array in list:
+		t.look(at + Vector3(0.55, 0.42, 0.75), at + Vector3(0, 0.05, 0), 42.0)
+		var p := Props.make(StringName(row[0]), Kit.put(at.x, high, at.z, 20, 14, 8), row[1], false)
+		p.touch(&"cat")
+		for i in 240:
+			await t.get_tree().physics_frame
+			if i in [22, 27, 30, 36, 60, 230]: all.append(await t.picture(400))
+		t.say("%s broken %s, hit %.2f, shards %d, mess %d" % [row[0], p.is_broken if is_instance_valid(p) else "gone", p.worst_hit if is_instance_valid(p) else 0.0, t.get_tree().get_nodes_in_group(&"shard").size(), t.get_tree().get_nodes_in_group(&"mess").size()])
+		at.z -= 0.0
+		at.x -= 0.75
+	t.paste(file, all, 6)
+
+
+## Several things fall at the same time, side by side, and each one gets a close picture when all is quiet. list: [[kind, options], ...], at most five in a row.
+static func after(t: Bench, list: Array, file := "after", at := Vector3(-2.75, 0.0, -0.35), high := 0.9, close := 0.40) -> void:
+	World.set_state(&"playing")
+	World.cat.teleport(Vector3(-5.6, 0.05, 2.6), 0.0)
+	for n in t.get_tree().get_nodes_in_group(&"mess") + t.get_tree().get_nodes_in_group(&"shard"): n.queue_free()
+	for q in Props.near(at + Vector3(-1.3, 0, 0), 2.0):
+		if q.global_position.y < 0.2 and absf(q.global_position.z - at.z) < 0.5: q.queue_free()
+	await t.wait(3)
+	Props.all = Props.all.filter(func(q: Variant) -> bool: return is_instance_valid(q))
+	for i in list.size():
+		var p := Props.make(StringName(list[i][0]), Kit.put(at.x - i * 0.72, high, at.z, 20, 14, 8), list[i][1], false)
+		p.touch(&"cat")
+	Engine.physics_ticks_per_second = 180          # three times as fast, each tick still counts 1/60 s
+	Engine.time_scale = 3.0
+	for i in 240: await t.get_tree().physics_frame
+	Engine.physics_ticks_per_second = 60
+	Engine.time_scale = 1.0
+	var all: Array[Image] = []
+	for i in list.size():
+		var spot := at + Vector3(-i * 0.72, 0, 0)
+		t.look(spot + Vector3(0.10, 0.62, 1.0) * close, spot + Vector3(0, 0.0, 0.0), 46.0)
+		await t.wait(14)
+		all.append(await t.picture(640))
+	t.paste(file, all, 3)
+	t.say("shards %d, mess %d" % [t.get_tree().get_nodes_in_group(&"shard").size(), t.get_tree().get_nodes_in_group(&"mess").size()])

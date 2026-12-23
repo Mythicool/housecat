@@ -26,6 +26,7 @@ var _at := Vector3.ZERO          ## where the paw is while it pushes
 var _dir := Vector3.FORWARD
 var _way := 0.0
 var _held := 0.0                 ## seconds of this slow push
+var _fresh := 0                  ## ticks until the ball may touch things: it jumps to its start, and a jump would hit like a hammer
 var _marked: Prop
 var _glow := 0.0
 var _shape := SphereShape3D.new()
@@ -101,7 +102,8 @@ func _keys(dt: float, free: bool) -> void:
 		else: _key += dt
 		if _key > HOLD and mode == NONE and free and is_instance_valid(target) and target is Prop: _start_push()
 	else:
-		if _key >= 0.0 and _key <= HOLD and mode == NONE and free: swat()
+		var tap := Input.is_action_just_pressed(&"paw") and World.state == &"playing"          # pressed and let go inside of one slow picture
+		if ((_key >= 0.0 and _key <= HOLD) or (_key < 0.0 and tap)) and mode == NONE and free: swat()
 		_key = -1.0
 		if mode == PUSH: _end()
 
@@ -217,9 +219,10 @@ func _start_push() -> void:
 	if motion:
 		motion.paw_target = _at
 		motion.paw_side = _side(_at)
+	_ball.collision_layer = 0
 	_ball.global_position = _at
 	_ball.reset_physics_interpolation()
-	_ball.collision_layer = World.L_PAW
+	_fresh = 3
 
 
 func _push(dt: float) -> void:
@@ -232,6 +235,8 @@ func _push(dt: float) -> void:
 	_held += dt
 	_at += _dir * fast * dt
 	_ball.global_position = _at
+	_fresh -= 1
+	if _fresh == 0: _ball.collision_layer = World.L_PAW
 	if motion: motion.paw_target = _at
 	if _way > 0.016: p.touch(&"cat", true)
 	pushing.emit(p, _held)

@@ -15,6 +15,7 @@ static func _cat_tools() -> void:
 		if body is Prop: (body as Prop).touch(&"cat"))
 	cat.add_child(CatPaw.new(cat))
 	cat.add_child(CatMouth.new(cat))
+	World.props.add_child(Prints.new(cat))
 
 
 static func place() -> void:
