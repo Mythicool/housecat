@@ -48,8 +48,20 @@ is_busy() is_hidden() is_warm()
 do_verb(verb, what)     # starts an action such as eat at an Interact
 teleport(pos, yaw)
 ```
-**CatBody** (`src/cat/cat_body.gd`): only the looks. `skel: Skeleton3D` with the bones below, and values that motion sets every frame: `pupil lids jaw ear_l ear_r whiskers puff wet claws gaze breath`.
+**CatBody** (`src/cat/cat_body.gd`): only the looks. Motion turns the bones of `skel` with `set_bone_pose_rotation` and sets these values every frame:
+```
+pupil                   # 0 slit in the sun, 0.45 wide oval in a room (default), 1 circle in the dark or when hunting
+lids, wink              # lids: -0.3 wide open, 0 normal, 1 closed. wink: Vector2(left, right), is added to lids
+gaze                    # Vector2 in radians from the middle, x to the right, y up. Tried up to 0.3
+jaw, tongue             # 0 shut .. 1 yawn, 0 in the mouth .. 1 far out. The jaw does not open by itself for the tongue
+ear_l, ear_r            # Vector2: x -1 turned back .. 1 turned ahead, y -1 flat on the head .. 1 pricked up
+whiskers                # -1 flat along the cheeks, 0 at ease, 1 pushed ahead
+claws puff wet breath   # 0 .. 1: claws out, every hair stands up, soaked, lungs full
+coat_name, collar       # &"gray" &"solid" &"tabby" &"tuxedo", collar and bell on or off
+signal jingled(strength)        # the bell was shaken, 0 .. 1. Bell and whiskers swing by themselves
+```
 Bones: `root hips spine1 spine2 spine3 chest neck1 neck2 head jaw ear_l ear_r eye_l eye_r`, front legs `scapula_* upperarm_* forearm_* hand_* toes_*`, hind legs `thigh_* shin_* hock_* foot_*` with `_l` and `_r`, `tail1` to `tail8`. Rest pose: standing square, looking along -z.
+Axes: at rest every bone has the axes of the cat, x right, y up, z to the tail, and `_r` lies at +x. A turn about +x lifts the nose end, swings a leg forward and lowers the tail, +y turns to the left, +z leans to the left. The values above move `jaw`, `ear_*` and `eye_*`, so leave these bones alone, and keep the scale of `head` (1.07). Places of the joints in millimetres: `CatBodyBones.JOINTS`. Test poses and a leg solver: `CatBodyPoses`.
 
 **CatMotion** (`src/cat/cat_motion.gd`): reads the controller, moves the bones. No game rules in here.
 
