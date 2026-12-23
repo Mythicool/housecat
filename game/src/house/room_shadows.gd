@@ -2,6 +2,7 @@ class_name RoomShadows
 extends Node
 ## Makes the shadows of the house cheap. The picture stays the same. A light draws every thing on its own in every pass, and the sun has four passes, a lamp six.
 ##  1. gather(): all furniture of a room that never moves throws its shadow with one plain mesh. Parts of a Leaf, nodes with a script and lamp shades keep their own.
+##     The walls with their windows, casings, radiators and lamps have one, too.
 ##  2. Every room has a picture layer (BIT). A room into which the sun or the moon does not shine throws no shadow for them. Rays from the windows through arches and doors find that out.
 ##     A loose thing is on the layer of its room while it sleeps. Whatever moves or is new is on layer 1 and always throws its shadow.
 ##  3. The loose things of a room that lie still throw one shadow together, see RestingShadows.
@@ -47,19 +48,26 @@ func gather() -> void:
 		var root := World.house.get_node_or_null(NodePath(VisibleRooms.NODES[room])) as Node3D
 		if root == null or root.has_meta(&"gathered"): continue
 		root.set_meta(&"gathered", true)
-		_gather(root, BIT[room])
+		_gather([root], root, BIT[room])
+	var rest: Array[Node] = []
+	for n in World.house.get_children():
+		if n is Node3D and n != World.house.garden and not n is Door and not n.has_meta(&"gathered"): rest.append(n)
+	_gather(rest, World.house, 1)
 	for g: Node in World.house.find_children("*", "MeshInstance3D", true, false):
 		if g.has_meta(&"kit"): g.remove_meta(&"kit")
 		if g.has_meta(&"dark"): g.remove_meta(&"dark")
 
 
-func _gather(root: Node3D, bit: int) -> void:
+## roots: where to look. home: the node that gets the new mesh.
+func _gather(roots: Array[Node], home: Node3D, bit: int) -> void:
 	var v := PackedVector3Array()
 	var tri := PackedVector3Array()
-	var home := root.global_transform.affine_inverse()
-	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
-		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or m.layers != 1 or not m.is_visible_in_tree() or _moves(m, root): continue
-		var x := home * m.global_transform
+	var back := home.global_transform.affine_inverse()
+	var list: Array[Node] = []
+	for r in roots: list.append_array(([r] if r is MeshInstance3D else []) + r.find_children("*", "MeshInstance3D", true, false))
+	for m: MeshInstance3D in list:
+		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or m.layers != 1 or not m.is_visible_in_tree() or _moves(m, home): continue
+		var x := back * m.global_transform
 		if m.has_meta(&"dark"):
 			var d: Array = m.get_meta(&"dark")
 			tri.append_array(_shift(_triples(d[1]), v.size()))
@@ -74,7 +82,7 @@ func _gather(root: Node3D, bit: int) -> void:
 		else: continue
 		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY: m.queue_free()
 		else: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	paint(root, bit)
+	if home != World.house: paint(home, bit)
 	if v.is_empty(): return
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
@@ -89,7 +97,7 @@ func _gather(root: Node3D, bit: int) -> void:
 	i.layers = bit
 	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	root.add_child(i)
+	home.add_child(i)
 
 
 static var _plain: StandardMaterial3D

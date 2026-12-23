@@ -8,6 +8,7 @@ const ROOMS: Array[String] = ["living", "kitchen", "hall", "bedroom", "office", 
 static func steps() -> Array:
 	var list := [
 		{"at": 200, "name": "Raising walls", "run": func() -> void:
+			Kit.keep = World.arg("shadows") != "old"
 			World.house = House.new()
 			World.stage.add_child(World.house)
 			World.house.build_shell()
@@ -18,9 +19,7 @@ static func steps() -> Array:
 			World.stage.add_child(World.light)
 			World.light.add_child(MoverLamps.new())},
 		{"at": 220, "name": "Screwing in bulbs", "run": func() -> void: World.house.build_fixtures()},
-		{"at": 230, "name": "Letting it snow", "run": func() -> void:
-			World.house.build_garden()
-			Kit.keep = World.arg("shadows") != "old"},
+		{"at": 230, "name": "Letting it snow", "run": func() -> void: World.house.build_garden()},
 		{"at": 389, "name": "Gathering shadows", "run": func() -> void:
 			if not Kit.keep: return
 			World.house.shadows = RoomShadows.new()
