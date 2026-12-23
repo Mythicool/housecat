@@ -3,7 +3,8 @@ extends RefCounted
 ## Everything without a floor: the crouch before a jump, the way through the air, falls, landings, and pulling up at an edge.
 ##
 ## cat.jump tells the animation what goes on:
-##   kind    up, down, level (to a chosen place), hop (free), pounce, catch (front paws take an edge), cling (claws in a curtain or a post)
+##   kind    up, down, level (to a chosen place), hop (free), pounce, catch (front paws take an edge), cling (claws in a curtain or a post),
+##           kick (the paws push off from a wall: only in the zoomies, or when a hop meets a wall)
 ##   ready   0..1 the crouch before the jump. For "down" the front paws slide down the edge in this time
 ##   t       0..1 the way through the air (0 while it still crouches)
 ##   from, to, height (highest point above from), time (seconds in the air)
@@ -12,6 +13,7 @@ extends RefCounted
 const HOP := 0.32                ## height of a free hop, metres
 const HANG := 0.2                ## the origin hangs this far below an edge that the front paws hold
 const TERMINAL := 11.0
+const KICK_FROM := 2.4           ## speed into a wall that is enough to kick off from it, metres per second
 
 var cat: Cat
 var arc: CatArc
@@ -28,6 +30,7 @@ var _shift := Vector3.ZERO       ## from the start of the arc to the paws. Not z
 var _v := Vector3.ZERO           ## flat speed of a free fall
 var _vy := 0.0
 var _top := 0.0                  ## highest point since the paws left the floor
+var _floor_y := 0.0              ## where they left it
 var _prey: Node
 var _hold := 0.0                 ## GLIDE: seconds of hanging before the pull
 var _pull := 0.3
@@ -72,6 +75,10 @@ func start() -> void:
 	if s: go(s)
 	else: hop()
 	if from_air: _launch()
+
+
+func is_hopping() -> bool:
+	return cat.mode == Cat.Mode.LEAP and kind == &"hop"
 
 
 ## Jumps to a chosen place.
@@ -227,7 +234,8 @@ func _arrive(goal: Vector3) -> void:
 			cat.global_position = goal
 			var flat := Vector3(v.x, 0.0, v.z)
 			var keep := cat.wish.length() > 0.3 and cat.wish.normalized().dot(flat.normalized()) > 0.5
-			cat.ground_move.start_with(flat.limit_length(1.0) * 0.6 if keep else Vector3.ZERO)
+			var most := 3.6 if absf(spot.rise) < 0.25 and (cat.running or cat.zooming) else 0.6      # a running cat runs on over low things
+			cat.ground_move.start_with((flat * 0.9).limit_length(most) if keep else Vector3.ZERO)
 			if kind == &"pounce": Bus.cat_did.emit(&"pounce_hit", _prey)
 			touch_down(-v.y, _top - goal.y, spot.body)
 	_prey = null
@@ -252,6 +260,7 @@ func fall(flat: Vector3, up: float) -> void:
 	_vy = up
 	_t = 0.0
 	_top = cat.global_position.y
+	_floor_y = _top
 	cat.lift = 0.0
 	cat.skid = 0.0
 	cat.at_edge = false
@@ -271,10 +280,15 @@ func _fall(dt: float) -> void:
 	var now := cat.global_basis.orthonormalized()
 	cat.global_basis = now.slerp(Basis(Vector3.UP, cat.yaw), 1.0 - exp(-13.0 * dt)).orthonormalized()
 	cat.velocity = _v + Vector3.UP * _vy
+	var into := _v
 	cat.move_and_slide()
 	var p := cat.global_position
 	_top = maxf(_top, p.y)
 	_v = Vector3(cat.velocity.x, 0.0, cat.velocity.z)
+	if cat.is_on_wall() and kind == &"hop" and _vy > -2.0 and p.y > _floor_y + 0.05:
+		var n := cat.get_wall_normal()
+		n = Vector3(n.x, 0.0, n.z).normalized()
+		if -into.dot(n) > KICK_FROM and kick_off(n, into): return
 	if cat.is_on_ceiling(): _vy = minf(_vy, 0.0)
 	cat.speed = _v.dot(cat.ahead())
 	cat.turn = 0.0
@@ -312,6 +326,29 @@ func _try_edge() -> void:
 	s.kind = &"catch"
 	var near := y - p.y < 0.14
 	hang(s, 0.0 if near else 0.08, 0.2 if near else 0.32)
+
+
+## The paws push off from a wall. into: flat speed of the cat towards the wall. False when there is no wall for the paws.
+func kick_off(n: Vector3, into: Vector3) -> bool:
+	var p := cat.global_position
+	for y: float in [0.12, 0.45]:
+		if cat.ray(p + Vector3.UP * y, p + Vector3.UP * y - n * (Cat.NOSE + 0.12)).is_empty(): return false
+	if not cat.ray(p + Vector3.UP * 0.1, p + Vector3.UP * 0.8).is_empty(): return false
+	var out := into.bounce(n)
+	if cat.wish.dot(n) > 0.3: out = cat.wish * into.length()
+	var speed := clampf(into.length() * 0.7, 2.2, 4.4)
+	fall(out.normalized() * speed, 3.3)
+	kind = &"kick"
+	_basis = Basis(Vector3.UP, cat.yaw)
+	var time := 2.0 * _vy / CatArc.G
+	cat.jump = {"kind": kind, "from": p, "to": p + _v * time, "t": 0.0, "height": 0.35, "time": time, "ready": 1.0}
+	cat.global_basis = cat.global_basis.slerp(on_wall(n), 0.6).orthonormalized()
+	cat.yaw = atan2(-out.x, -out.z)
+	World.noise(p, 0.2, &"kick", cat)
+	Sfx.play(&"kick_wall", p)
+	if cat.camera: cat.camera.kick(0.15)
+	Bus.cat_did.emit(&"wall_kick", null)
+	return true
 
 
 ## Paws on a floor again. fall_speed: metres per second downwards. height: how far the cat came down.

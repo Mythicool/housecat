@@ -86,6 +86,8 @@ func _unhandled_input(e: InputEvent) -> void:
 ## A short shake, for example after a hard landing. strength 0..1
 func kick(strength: float) -> void:
 	_shake = minf(_shake + strength, 1.0)
+	if not Cfg.v("control/vibration"): return
+	for pad in Input.get_connected_joypads(): Input.start_joy_vibration(pad, strength * 0.4, strength * 0.7, 0.13)
 
 
 ## The eye jumps to its place behind the cat, without a swing.
@@ -143,6 +145,7 @@ func _turn_view(dt: float) -> void:
 	yaw = wrapf(yaw - by.x, -PI, PI)
 	pitch = clampf(pitch + by.y, HIGHEST, LOWEST)
 	_quiet = _quiet + dt if by.length() < 0.0004 else 0.0
+	if _quiet == 0.0: cat.acts.stir()
 	if not eyes: _swing_behind(dt)
 
 
@@ -159,7 +162,7 @@ func _swing_behind(dt: float) -> void:
 		if fast < 0.6: return
 		want = atan2(-v.x, -v.z)
 		_steady = 0.0 if absf(cat.turn) > 1.2 else _steady + dt     # first the turn, then the swing. Else a run to the side becomes a spiral
-		most = 1.1 * smoothstep(0.8, 2.0, _quiet) * smoothstep(0.25, 1.2, _steady) * smoothstep(0.6, 3.5, fast)
+		most = 1.25 * smoothstep(0.8, 2.0, _quiet) * smoothstep(0.25, 1.2, _steady) * smoothstep(0.4, 3.0, fast)
 		if absf(wrapf(want - yaw, -PI, PI)) > 2.3: return          # the cat runs towards the eye, and the player wants to see that
 		pitch = lerpf(pitch, RESTING, (1.0 - exp(-0.5 * dt)) * most)
 	if most <= 0.0: return

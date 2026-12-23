@@ -28,6 +28,7 @@ var _key := -1.0                 ## seconds that the rest key is down, -1 = up
 var _slept := false
 var _stalk := 0.0
 var _spot0 := Transform3D.IDENTITY
+var _idle := 0.0                 ## seconds without any key or view movement
 
 
 func _init(of: Cat) -> void:
@@ -36,6 +37,7 @@ func _init(of: Cat) -> void:
 
 func tick(dt: float) -> void:
 	_rise = maxf(_rise - dt, 0.0)
+	_rest_alone(dt)
 	_rest_tick(dt)
 	_stalk_tick(dt)
 	if verb != &"": _verb_tick(dt)
@@ -82,7 +84,21 @@ func stop() -> void:
 	if was_doing and is_instance_valid(w) and w.has_method(&"end"): w.call(&"end", cat)
 
 
+## Somebody has pressed a key or moved the view.
+func stir() -> void:
+	_idle = 0.0
+
+
 # --- rest and groom ---
+
+## Nobody touches the keys: after a while the cat sits down by itself, later it makes itself comfortable.
+func _rest_alone(dt: float) -> void:
+	_idle += dt
+	if cat.mode != Cat.Mode.GROUND or verb != &"" or cat.stalking or cat.wish != Vector3.ZERO or cat.gesture != &"" or cat.at_edge or not cat.is_on_floor():
+		_idle = 0.0
+		return
+	if rest == &"" and _idle > 11.0: rest = &"sit"
+	elif rest == &"sit" and _idle > 45.0: rest = &"loaf"
 
 func rest_key(down: bool) -> void:
 	if down:

@@ -209,6 +209,7 @@ func listening() -> bool:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not listening(): return
+	if e.is_pressed() and not e.is_echo(): acts.stir()
 	if e.is_action_pressed(&"jump"): _jump_wait = BUFFER
 	if e.is_action_pressed(&"rest"): acts.rest_key(true)
 	if e.is_action_released(&"rest"): acts.rest_key(false)

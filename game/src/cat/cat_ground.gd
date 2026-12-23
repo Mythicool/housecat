@@ -12,6 +12,7 @@ const CRAWL := 1.2               ## under a low roof, 2.4 with the run key
 const STEP := 0.072              ## edges up to this height are stepped over
 const HOP := 0.21                ## things up to this height are hopped onto when the cat keeps pushing against them
 const EDGE_PAUSE := 0.17         ## seconds at an edge before the cat goes down
+const EDGE_ARRIVED := 0.6        ## the same, while the stick is still held from the way up. Else the cat would run straight over a small shelf
 const LEAN := 26.0               ## newtons of a cat that leans against a door
 
 ## How much the paws hold on each floor while the cat runs, metres per second².
@@ -33,6 +34,7 @@ var _edge := false
 var _edge_drop := 0.0
 var _edge_out := Vector3.ZERO
 var _edge_wait := 0.0
+var _just_up := false            ## the cat has come up here, and the stick has been held since then
 var _sink := 0.0                 ## falling speed onto a floor that is only a little lower
 var _on_step := false
 var _beat := 0
@@ -68,6 +70,7 @@ func halt() -> void:
 func start_with(v: Vector3) -> void:
 	halt()
 	vel = Vector3(v.x, 0.0, v.z)
+	_just_up = cat.wish.length() > 0.2
 	var fwd := cat.ahead()
 	cat.speed = vel.dot(fwd)
 	cat.side = vel.dot(Vector3(-fwd.z, 0.0, fwd.x))
@@ -81,7 +84,7 @@ func tick(dt: float) -> void:
 	if not _travel(dt): return                  # no floor any more
 	_sense(dt)
 	if not cat.acts.is_placed(): _keep_out(dt)
-	_report(dt)
+	if cat.mode == Cat.Mode.GROUND: _report(dt)
 
 
 ## Turns the body and lets it roll out, without a wish. For the short crouch before a jump.
@@ -107,10 +110,12 @@ func _intend(dt: float) -> void:
 	_face = w
 	if _go < 0.05:
 		_go = 0.0
+		_just_up = false
 		blocked = 0.0
 		_edge_wait = 0.0
 		if cat.stalking: _face = cat.acts.stalk_face()
 		return
+	if vel.length() > 1.4 and _run_onto(): return
 	w = _beside_wall(w, dt)
 	if cat.mode != Cat.Mode.GROUND: return
 	w = _beside_edge(w, dt)
@@ -158,9 +163,23 @@ func _way_round(w: Vector3) -> Vector3:
 	return best
 
 
+## A fast cat does not stop at a low thing. It hops onto it in time and runs on.
+func _run_onto() -> bool:
+	if cat.crouch > 0.3 or cat.recover > 0.2 or cat.sneaking or cat.stalking: return false
+	var v := vel.length()
+	var dir := vel / v
+	var from := cat.global_position + Vector3.UP * (STEP + 0.02)
+	var h := cat.ray(from, from + dir * (0.2 + v * 0.15), World.SOLID | World.L_PROPS)
+	if h.is_empty() or absf(h.normal.y) > 0.3 or dir.dot(h.normal) > -0.6 or h.collider is RigidBody3D or h.collider.has_method(&"shove"): return false
+	var far := from.distance_to(h.position)
+	var before := cat.global_position + dir * (far - 0.05)       # stairs begin with a small step. The paws walk up there
+	if not cat.ray(before + Vector3.UP * 0.12, before + Vector3.UP * 0.02, World.SOLID | World.L_PROPS).is_empty(): return false
+	return _hop_up(dir, far + 0.05)
+
+
 ## A thick book, the robot vacuum, a low box: up without a key.
-func _hop_up(dir: Vector3) -> bool:
-	var p := cat.global_position + dir * (Cat.NOSE + 0.05)
+func _hop_up(dir: Vector3, far := Cat.NOSE + 0.05) -> bool:
+	var p := cat.global_position + dir * far
 	var h := cat.ray(p + Vector3.UP * (HOP + 0.05), p + Vector3.UP * 0.04, World.SOLID | World.L_PROPS)
 	if h.is_empty() or h.normal.y < 0.82 or h.position.y - cat.global_position.y > HOP: return false
 	return cat.leap.onto(h.position, h.collider, dir)
@@ -184,7 +203,7 @@ func _beside_edge(w: Vector3, dt: float) -> Vector3:
 	_go = 0.0
 	if cat.sneaking or cat.stalking or cat.acts.is_leading(): return w      # a careful cat never goes over by itself
 	if vel.length() < 0.5: _edge_wait += dt
-	if _edge_wait > EDGE_PAUSE:
+	if _edge_wait > (EDGE_ARRIVED if _just_up else EDGE_PAUSE):
 		_edge_wait = 0.0
 		cat.leap.climb_down(w.normalized())
 	return w
@@ -269,7 +288,9 @@ func _travel(dt: float) -> bool:
 		if _step(before, want * dt):
 			got = want
 			_on_step = true
-		else: _touch(into, -want.dot(into))
+		else:
+			_touch(into, want)
+			if cat.mode == Cat.Mode.FALL: return false      # it kicked off from the wall
 	vel = got.limit_length(want.length())
 	if cat.is_on_floor() or _on_step:
 		_sink = 0.0
@@ -321,9 +342,12 @@ func _push(b: Object, at: Vector3, n: Vector3, hard: float, dt: float) -> float:
 	return 0.0
 
 
-func _touch(n: Vector3, hit_speed: float) -> void:
+## n: away from the wall. coming: speed of the cat before it ran into it.
+func _touch(n: Vector3, coming: Vector3) -> void:
+	var hit_speed := -coming.dot(n)
 	wall = n
 	_wall_age = 0.0
+	if hit_speed > CatLeap.KICK_FROM and (cat.zooming or cat.leap.is_hopping()) and cat.leap.kick_off(n, coming): return
 	if hit_speed < 2.6: return
 	cat.bumped.emit(null, cat.global_position - n * Cat.RADIUS, hit_speed)
 	World.noise(cat.global_position, clampf(hit_speed * 0.05, 0.1, 0.35), &"bump", cat)
@@ -407,8 +431,9 @@ func _keep_out(dt: float) -> void:
 	if into <= 0.0: return
 	touch_age = 0.0
 	var keep := _push(thing, at, n, into, dt) if a != Vector3.ZERO else 0.0       # the nose opens a door that stands ajar
+	var coming := vel
 	vel += n * into * (1.0 - keep)
-	if a != Vector3.ZERO and keep <= 0.0: _touch(n, into)
+	if a != Vector3.ZERO and keep <= 0.0: _touch(n, coming)
 
 
 ## reach: to the nose (positive) or to the rump (negative). Returns how far the body has to move.

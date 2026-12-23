@@ -208,6 +208,9 @@ func _furniture(oak: Color) -> void:
 	box(Vector3(0.6, 1.1, 1.4), Vector3(2.8, 0.55, 4.6), white * 0.9)
 	box(Vector3(1.2, 0.06, 0.4), Vector3(6.6, 0.27, 2.0), oak)
 	for x: float in [6.05, 7.15]: box(Vector3(0.06, 0.24, 0.4), Vector3(x, 0.12, 2.0), oak)
+	# two blocks with 1.1 m between them
+	for x: float in [2.0, 3.5]: box(Vector3(0.4, 0.5, 0.4), Vector3(x, 0.25, -2.3), Color(0.45, 0.5, 0.42))
+	station(&"block", Vector3(2.0, 0, -1.5), Vector3(2.0, 0.5, -2.3))
 	# low boxes to step and hop onto
 	box(Vector3(0.5, 0.06, 0.5), Vector3(4.6, 0.03, -2.2), Color(0.5, 0.55, 0.6))
 	box(Vector3(0.36, 0.095, 0.36), Vector3(5.8, 0.0475, -2.2), Color(0.35, 0.36, 0.38), &"plastic")

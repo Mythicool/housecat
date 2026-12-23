@@ -27,7 +27,7 @@ func go() -> void:
 	for part: String in ["speeds", "jumps", "tight", "climb", "strange", "edges", "floor", "acts", "random", "view"]:
 		if not only.is_empty() and not only.has(part): continue
 		print("-- ", part)
-		fast(not part in ["speeds", "floor", "view"] and World.arg("slow") == "")       # these three measure time
+		fast(not part in ["speeds", "edges", "floor", "view"] and World.arg("slow") == "")       # these measure time
 		await call("_test_" + part)
 		bot.let_go_all()
 		if cat.global_position.y > 0.05: await bot.go(Vector3(cat.global_position.x, 0, 0), 0.3)
@@ -111,6 +111,29 @@ func _test_jumps() -> void:
 			await bot.visit(s.stand)
 		else: await bot.go(s.stand, 0.05)
 		await _jump_to(key, s)
+	# over a gap, from block to block
+	await bot.visit(gym.stations[&"block"].stand)
+	await _jump_to(&"block", gym.stations[&"block"])
+	await bot.look_at(Vector3(3.5, 0.5, -2.3))
+	await bot.ticks(20)
+	var over := await bot.jump()
+	expect(over != null and absf(cat.global_position.y - 0.5) < 0.01 and cat.global_position.x > 3.25, "leaps over a gap of 1.1 m: %s" % _v(cat.global_position))
+	# in full run onto the table and onto the counter
+	for row: Array in [[Vector3(-4.2, 0, 1.2), Vector3(-4.2, 0.75, -3.35), 0.75], [Vector3(0.2, 0, -1.2), Vector3(0.2, 0.92, -5.5), 0.92]]:
+		await bot.visit(row[0], 0.2)
+		await bot.look_at(row[1])
+		hold("run")
+		hold("forward")
+		var goal: Vector3 = row[1]
+		await bot.until(func() -> bool:
+			bot.nudge_view(CatBot.yaw_to(cat.global_position, goal), 0.0, 0.3)
+			return cat.global_position.z < goal.z + 1.5, 3.0)
+		var v := cat.speed
+		press("jump", 0.05)
+		await bot.ticks(5)
+		bot.let_go_all()
+		await bot.until(func() -> bool: return bot.is_calm(), 2.5)
+		expect(absf(cat.global_position.y - float(row[2])) < 0.015, "jumps up %.2f m in full run (%.1f metres per second): %s" % [row[2], v, _v(cat.global_position)])
 	# a high edge: the front paws catch it
 	var high: Dictionary = gym.stations[&"too_high"]
 	await bot.visit(high.stand)
@@ -293,6 +316,7 @@ func _test_climb() -> void:
 	await bot.until(func() -> bool: return cat.mode == Cat.Mode.CLIMB, 1.5)
 	hold("forward")
 	var top := await bot.until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 6.0)
+	await bot.ticks(25)                                 # the key is still down: the cat waits on the small platform
 	release("forward")
 	await bot.ticks(20)
 	expect(top and absf(cat.global_position.y - 1.54) < 0.02, "climbs up around the platform and stands on it: %s, mode %d" % [_v(cat.global_position), cat.mode])
@@ -447,6 +471,19 @@ func _test_edges() -> void:
 		release("forward")
 		await bot.ticks(25)
 		expect(absf(cat.global_position.y - float(row[1])) < 0.012, "gets onto a thing of %.1f cm without a jump: %s" % [float(row[1]) * 100.0, _v(cat.global_position)])
+	# in full run over a box of 18 cm, without a stop
+	await bot.visit(Vector3(6.9, 0, 1.0), 0.15)
+	await bot.look(0.0)
+	hold("run")
+	hold("forward")
+	var slowest := [9.0]
+	await bot.until(func() -> bool: return cat.global_position.z < -1.4, 2.0)
+	var past := await bot.until(func() -> bool:
+		slowest[0] = minf(slowest[0], Vector2(cat.speed, cat.side).length())
+		return cat.global_position.z < -2.9, 2.0)
+	bot.let_go_all()
+	expect(past and slowest[0] > 1.8, "runs over a box of 18 cm, never slower than %.1f" % slowest[0])
+	await bot.ticks(40)
 	# jumps just after an edge, and a little too early
 	await bot.visit(Vector3(-2.6, 0, 1.5))
 	await bot.look(PI)
@@ -513,6 +550,27 @@ func _test_floor() -> void:
 	bot.let_go_all()
 	expect(side[0] > 0.8 and side[1] > 0.3, "drifts in a sharp turn on wood: %.1f metres per second sideways, skid %.2f" % [side[0], side[1]])
 	await bot.ticks(60)
+	# off the wall: in the zoomies by itself, else with a hop in full run
+	var kicks := [0]
+	var count := func(verb: StringName, _what: Node) -> void: kicks[0] += 1 if verb == &"wall_kick" else 0
+	Bus.cat_did.connect(count)
+	for wild: bool in [true, false]:
+		await bot.visit(Vector3(4.6, 0, 0), 0.15)
+		await bot.look(-PI * 0.5)
+		kicks[0] = 0
+		if wild:
+			cat.energy_burst = 1.0
+			press("zoomies", 0.05)
+		hold("run")
+		hold("forward")
+		await bot.until(func() -> bool: return cat.global_position.x > 7.15, 2.0)
+		if not wild: press("jump", 0.1)
+		await bot.until(func() -> bool: return kicks[0] > 0, 1.0)
+		bot.let_go_all()
+		cat.zoom_left = minf(cat.zoom_left, 0.01)
+		await bot.until(func() -> bool: return bot.is_calm(), 3.0)
+		expect(kicks[0] == 1 and cat.global_position.x < 7.3 and cat.global_position.y < 0.02, "kicks off from the wall (%s) and lands at %s" % ["zoomies" if wild else "hop", _v(cat.global_position)])
+	Bus.cat_did.disconnect(count)
 	# toys roll away and do not stop the cat
 	await bot.visit(Vector3(-1.6, 0, 0.9))
 	await bot.look(-PI * 0.5)
@@ -559,6 +617,10 @@ func _test_acts() -> void:
 	hold("forward")
 	await bot.ticks(20)
 	release("forward")
+	# left alone, the cat sits down by itself
+	await bot.ticks(60)
+	await bot.ticks(12 * 60)
+	expect(cat.pose == &"sit", "left alone for 13 seconds: %s" % cat.pose)
 	# stalk and pounce onto a point
 	await bot.visit(Vector3(-1.0, 0, -1.0))
 	await bot.look(0.0)

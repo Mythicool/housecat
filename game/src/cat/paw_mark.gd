@@ -3,9 +3,9 @@ extends MeshInstance3D
 ## The soft paw print on the place where the next jump ends. Seen from above it lies on the surface.
 ## Seen from below it stands up at the edge, because a print on top of a high counter could not be seen from the floor.
 
-const SIZE := 0.08
+const SIZE := 0.095
 const LOOK := "shader_type spatial;
-render_mode unshaded, cull_disabled, shadows_disabled, depth_draw_never, skip_vertex_transform, blend_mix;
+render_mode unshaded, cull_disabled, shadows_disabled, depth_draw_never, skip_vertex_transform, blend_mix$MORE;
 uniform float shown = 0.0;
 float pad(vec2 p, vec2 at, vec2 r) { p = (p - at) / r; return (length(p) - 1.0) * min(r.x, r.y); }
 void vertex() {
@@ -32,6 +32,7 @@ void fragment() {
 var cat: Cat
 var _shown := 0.0
 var _mat := ShaderMaterial.new()
+var _through := ShaderMaterial.new()     ## the same, very faint and in front of everything, because the cat itself often stands before the mark
 
 
 func _init(of: Cat) -> void:
@@ -41,8 +42,12 @@ func _init(of: Cat) -> void:
 	m.size = Vector2.ONE * SIZE
 	mesh = m
 	var s := Shader.new()
-	s.code = LOOK
+	s.code = LOOK.replace("$MORE", "")
 	_mat.shader = s
+	var f := Shader.new()
+	f.code = LOOK.replace("$MORE", ", depth_test_disabled")
+	_through.shader = f
+	_mat.next_pass = _through
 	material_override = _mat
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -56,6 +61,7 @@ func _process(dt: float) -> void:
 	_shown = move_toward(_shown, 1.0 if on else 0.0, dt * (5.0 if on else 8.0))
 	visible = _shown > 0.01
 	_mat.set_shader_parameter(&"shown", _shown)
+	_through.set_shader_parameter(&"shown", _shown * 0.3)
 	if not on: return
 	var to := _place(s)
 	if _shown < 0.3 or global_position.distance_to(to.origin) > 0.5: global_transform = to
@@ -66,7 +72,7 @@ func _place(s: CatFinder.Spot) -> Transform3D:
 	var at := s.now()
 	var eye := World.cam.global_position
 	var far := eye.distance_to(at)
-	var size := clampf(far * 0.55, 0.9, 1.6)
+	var size := clampf(far * 0.55, 0.9, 1.7)
 	if s.kind == &"cling": return Transform3D(CatLeap.on_wall(s.normal).scaled(Vector3.ONE * size), at + s.normal * 0.008)
 	var toes := Vector3(-sin(s.yaw), 0.0, -cos(s.yaw))
 	var flat := Basis(toes.cross(Vector3.UP), Vector3.UP, -toes)
