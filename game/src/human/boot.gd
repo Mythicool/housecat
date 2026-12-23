@@ -5,6 +5,7 @@ static func steps() -> Array:
 	return [
 		{"at": 600, "name": "Robin puts on wool socks", "run": func() -> void: HumanMake.parts()},
 		{"at": 601, "name": "Robin comes to the kitchen", "run": make},
+		{"at": 602, "name": "Robin remembers where everything is", "run": func() -> void: if World.house: (World.human as Human).learn_house()},
 	]
 
 

@@ -3,6 +3,8 @@ extends Node3D
 ## Robin, the person of the house (World.human). This file has the place, the way, the orders and the solid shape. The looks are in HumanBody, all movement of the body in HumanMotion.
 ##
 ## Orders. A new order takes the place of the old one, and Robin gets up first when it is needed:
+##   go_to(where, style)   where: the name of a station (Plan.stations) or a point. Robin finds the way, opens doors by hand, goes round the cat, and looks where the station looks. Signal "arrived", or "lost"
+##   use(station)          goes there and does what the station is for: stands before it, sits down, or lies down
 ##   walk(points, style)   along points on free floor. style: walk, tired, hurry, tiptoe. Signal "arrived".     stop()   face(direction)
 ##   sit(at, lean)         at: the middle of the seat, -z ahead (as in Plan.stations). Robin walks before it, turns and sits down.   stand()
 ##   lie(at, roll)         at: the place of the hips on the mattress, -z to the head. Robin has to sit on its edge, see sit().   turn_over(roll)
@@ -12,7 +14,10 @@ extends Node3D
 ## Points may be a Vector3 or a Node3D that moves. Everything is in metres and world space.
 
 signal arrived
+signal lost(order: StringName)                   ## there is no way to that place
 signal finished(order: StringName)
+signal tripped(cat: Node3D)                      ## Robin has stumbled over the cat
+signal wait_for_cat                              ## the cat is in the way and Robin waits
 
 const TURN := 2.7                ## fastest turn, radians per second
 const GAIN := 1.25               ## m/s in a second
@@ -26,6 +31,12 @@ var turning := 0.0               ## radians per second
 var speed := 0.0
 var way: Way                     ## null while Robin does not walk
 var gone := 0.0                  ## metres done on it
+var trip: HumanTrip              ## null while Robin does not go anywhere by go_to()
+var map: HumanMap                ## the free floor of the house, made at the start
+var pace := 1.0                  ## all speeds are multiplied by this
+var over := Vector3.ZERO         ## a thing on the way that Robin steps over: from, to (metres of the way), height. z = 0: nothing
+var clumsy := 0.4                ## how likely it is that a cat between the feet makes Robin stumble
+var doors := {}                  ## name of the opening -> Door
 var order: StringName = &""      ## the last order
 var body: HumanBody
 var motion: HumanMotion
@@ -33,6 +44,8 @@ var solid: AnimatableBody3D      ## the cat cannot walk through it, layer L_HUMA
 var lap: StaticBody3D            ## a warm place for the cat, only while Robin sits
 
 var _jobs: Array = []            ## [[start, is it done], ...]
+var _rounds := PackedFloat32Array()              ## how round the corners of these points are
+var _hold_up := 0.0              ## seconds that Robin waits on the way
 var _after: Array = []           ## points of the next way, as soon as the present one has ended
 var _started := false
 var _legs: CollisionShape3D
@@ -97,9 +110,101 @@ func _ready() -> void:
 # --- orders ---
 
 func walk(points: Array, how: StringName = &"walk") -> void:
+	_style(how)
+	_begin(&"walk", [[set_off.bind(points), func() -> bool: return way == null]])
+
+
+## where: a name in Plan.stations, a Vector3 on the floor, or a Transform3D that looks along -z.
+func go_to(where: Variant, how: StringName = &"walk") -> void:
+	_style(how)
+	_begin(&"go_to", [_trip_job(where)])
+
+
+## Goes to a station and does there what it is for.
+func use(station: StringName, how: StringName = &"walk") -> void:
+	var s: Dictionary = Plan.stations[station]
+	_style(how)
+	match s.pose:
+		&"sit": sit(s.at)
+		&"lie":
+			var edge: StringName = {&"bed": &"bed_edge", &"sofa_nap": &"sofa"}.get(station, &"")
+			if edge == &"": lie(s.at)
+			else:
+				sit(Plan.stations[edge].at, 0.0)
+				_jobs.append([motion.lie.bind((s.at as Transform3D).orthonormalized(), INF), motion.settled])
+				order = &"lie"
+		_: go_to(station, how)
+
+
+## Where Robin stands for a station: [place on the floor, direction as an angle, has it to be this very place]
+func stand_place(where: Variant) -> Array:
+	if where is Vector3: return [where, INF, false]
+	if where is Transform3D: return [where.origin, _yaw_of(where), true]
+	var s: Dictionary = Plan.stations[{&"bed": &"bed_edge", &"sofa_nap": &"sofa"}.get(where, where)]
+	var at: Transform3D = s.at
+	if s.pose != &"sit": return [at.origin, _yaw_of(at), at.origin.y < 0.1]              # Robin does not climb into the bath tub
+	return [_before_seat(at), _yaw_of(at), true]
+
+
+static func _yaw_of(at: Transform3D) -> float: return atan2(at.basis.z.x, at.basis.z.z)
+
+
+func _before_seat(at: Transform3D) -> Vector3:
+	var ahead := -at.basis.orthonormalized().z
+	ahead.y = 0.0
+	var p := at.origin + ahead.normalized() * seat_way(at.origin.y - global_position.y)
+	return Vector3(p.x, global_position.y, p.z)
+
+
+func _trip_job(where: Variant) -> Array:
+	var p := stand_place(where)
+	return [func() -> void: trip = HumanTrip.new(self, p[0], p[1], p[2]), func() -> bool: return trip == null]
+
+
+func _style(how: StringName) -> void:
 	style = how if SPEEDS.has(how) else &"walk"
 	motion.feet.style = style
-	_begin(&"walk", [[_set_off.bind(points), func() -> bool: return way == null]])
+
+
+## Robin stops on the way for some seconds and then goes on.
+func hold_up(seconds: float) -> void: _hold_up = maxf(_hold_up, maxf(seconds, 0.02))
+
+
+## From here to there on the way (x, y) no foot comes down, and the feet go higher than z. The legs are no wall for the cat meanwhile. Vector3.ZERO ends it.
+func step_over(what: Vector3) -> void:
+	if over == what: return
+	if over.z == 0.0 or what.z == 0.0:
+		var high := 0.95 if what.z == 0.0 else 0.45
+		(_legs.shape as CapsuleShape3D).height = high
+		_legs.position.y = 0.95 - high * 0.5
+	over = what
+
+
+## The foot hangs on the cat: a lurch, a gasp, and on.
+func stumble(cat: Node3D) -> void:
+	speed *= 0.35
+	hold_up(0.75)
+	motion.play(&"stumble", null)
+	look(cat)
+	Sfx.play(&"gasp", motion.head_at(), -2.0)
+	World.noise(global_position, 0.5, &"steps", self)
+	tripped.emit(cat)
+
+
+## The hand that is free, the wanted one if it can be. "" = both are full.
+func free_hand(wanted: String) -> String: return wanted
+
+
+func door(o: Dictionary) -> Door:
+	if doors.is_empty() and World.house:
+		for d: Door in World.house.find_children("*", "Door", true, false): doors[d.title] = d
+	return doors.get(Plan.OPENINGS.find_key(o))
+
+
+## The map of the free floor. It takes 0.2 s, so the game makes it at the start.
+func learn_house() -> void:
+	map = HumanMap.new(World.stage, global_position)
+	door(Plan.OPENINGS.front)
 
 
 func stop() -> void:
@@ -116,11 +221,12 @@ func sit(at: Transform3D, lean := 6.0) -> void:
 	ahead.y = 0.0
 	ahead = ahead.normalized()
 	var seat := Transform3D(Basis.looking_at(ahead), at.origin)
-	var before := at.origin + ahead * seat_way(at.origin.y - global_position.y)
-	before.y = global_position.y
+	var before := _before_seat(at)
 	var jobs := []
 	if motion.posture == &"stand":
-		if before.distance_to(global_position) > 0.03: jobs.append([func() -> void: _set_off([before]), func() -> bool: return way == null])
+		if map and before.distance_to(global_position) > 0.6:
+			jobs.append([func() -> void: trip = HumanTrip.new(self, before, _yaw_of(seat), true), func() -> bool: return trip == null])
+		elif before.distance_to(global_position) > 0.03: jobs.append([func() -> void: set_off([before]), func() -> bool: return way == null])
 		jobs.append(_turn_job(atan2(-ahead.x, -ahead.z)))
 	jobs.append([motion.sit.bind(seat, lean), motion.settled])
 	_begin(&"sit", jobs, motion.posture != &"stand")
@@ -166,6 +272,9 @@ func still() -> bool: return _jobs.is_empty() and way == null and absf(turning) 
 ## keep: Robin stays in the present posture, else the first job is to stand up.
 func _begin(what: StringName, jobs: Array, keep := false) -> void:
 	order = what
+	if trip:
+		trip.end()
+		trip = null
 	if not keep:
 		motion.crouch = Vector2.ZERO
 		if motion.posture == &"lie": jobs.push_front([func() -> void: motion.sit(motion._sat, 0.0), motion.settled])
@@ -173,7 +282,7 @@ func _begin(what: StringName, jobs: Array, keep := false) -> void:
 			jobs.insert(1 if motion.posture == &"lie" else 0, [func() -> void:
 				if motion.posture != &"stand": motion.rise(), motion.settled])
 		elif motion.low.at.x > 0.05 or motion.low.at.y > 0.05: jobs.push_front([func() -> void: pass, func() -> bool: return motion.low.at.x < 0.12 and motion.low.at.y < 0.08])
-	if what != &"walk" and what != &"stop" and way and not jobs.is_empty(): way.stop_after(gone, speed)
+	if what != &"walk" and what != &"go_to" and what != &"stop" and way and not jobs.is_empty(): way.stop_after(gone, speed)
 	_jobs = jobs
 	_started = false
 	_after.clear()
@@ -183,8 +292,10 @@ func _turn_job(to: float) -> Array:
 	return [func() -> void: yaw_goal = to, func() -> bool: return absf(angle_difference(yaw, yaw_goal)) < 0.01 and absf(turning) < 0.05 and not motion.feet.busy]
 
 
-func _set_off(points: Array) -> void:
+## Walks along points now. rounds: how early each corner is cut, one number for every point.
+func set_off(points: Array, rounds := PackedFloat32Array()) -> void:
 	_after.clear()
+	var cuts := PackedFloat32Array([0.0])
 	var list := PackedVector3Array([global_position])
 	if way and speed > 0.15 and not points.is_empty():           # on the move: the new way begins in the old direction, and to go back Robin stops first
 		var ahead := way.at(gone + 0.05) - way.at(gone - 0.05)
@@ -192,14 +303,19 @@ func _set_off(points: Array) -> void:
 		if ahead.angle_to(to) > 1.75:
 			way.stop_after(gone, speed)
 			_after = points
+			_rounds = rounds
 			return
-		if ahead.angle_to(to) > 0.10: list.append(global_position + ahead.normalized() * minf(0.12 + 0.32 * speed, to.length() * 0.45))
-	for p: Vector3 in points:
-		var q := Vector3(p.x, global_position.y, p.z)
-		if q.distance_to(list[-1]) > 0.02: list.append(q)
+		if ahead.angle_to(to) > 0.10:
+			list.append(global_position + ahead.normalized() * minf(0.12 + 0.32 * speed, to.length() * 0.45))
+			cuts.append(Way.ROUND)
+	for i in points.size():
+		var q := Vector3(points[i].x, global_position.y, points[i].z)
+		if q.distance_to(list[-1]) <= 0.02: continue
+		list.append(q)
+		cuts.append(rounds[i] if i < rounds.size() else Way.ROUND)
 	gone = 0.0
-	way = Way.new(list, SPEEDS[style]) if list.size() > 1 else null
-	if way == null: arrived.emit()
+	way = Way.new(list, SPEEDS[style], cuts) if list.size() > 1 else null
+	if way == null and trip == null: arrived.emit()
 
 
 # --- arms, eyes, small plays, clothes ---
@@ -260,6 +376,10 @@ func dress(hour: float) -> void:
 func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 	_jobs.clear()
 	_after.clear()
+	if trip: trip.end()
+	trip = null
+	step_over(Vector3.ZERO)
+	_hold_up = 0.0
 	way = null
 	speed = 0.0
 	turning = 0.0
@@ -276,6 +396,15 @@ func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 
 func _physics_process(dt: float) -> void:
 	_work()
+	if trip:
+		trip.tick(dt)
+		if trip.done:
+			var gave_up := trip.lost
+			trip = null
+			if gave_up:
+				_jobs.clear()
+				lost.emit(order)
+			else: arrived.emit()
 	_travel(dt)
 	_turn(dt)
 	global_transform = Transform3D(Basis(Vector3.UP, yaw), global_position)
@@ -301,8 +430,11 @@ func _travel(dt: float) -> void:
 	var left := way.length - gone
 	yaw_goal = way.yaw(gone + 0.10 + 0.22 * speed)
 	var off := absf(angle_difference(yaw, yaw_goal))
-	var top := way.speed(gone) * (1.0 - smoothstep(0.55, 1.15, off))                 # a wrong direction is turned away on the spot
-	speed = move_toward(speed, maxf(top, 0.03 if off < 0.8 else 0.0), (GAIN if top > speed else 2.4) * dt)
+	var top := way.speed(gone) * pace * (1.0 - smoothstep(0.55, 1.15, off))                 # a wrong direction is turned away on the spot
+	if _hold_up > 0.0:
+		_hold_up -= dt
+		speed = move_toward(speed, 0.0, 3.0 * dt)
+	else: speed = move_toward(speed, maxf(top, 0.03 if off < 0.8 else 0.0), (GAIN if top > speed else 2.4) * dt)
 	var step := minf(speed * dt, left)
 	gone += step
 	var p := way.at(gone)
@@ -312,8 +444,9 @@ func _travel(dt: float) -> void:
 		yaw_goal = way.yaw(way.length)
 		way = null
 		gone = 0.0
-		if _after.is_empty(): arrived.emit()
-		else: _set_off(_after.duplicate())
+		step_over(Vector3.ZERO)
+		if not _after.is_empty(): set_off(_after.duplicate(), _rounds)
+		elif trip == null: arrived.emit()
 
 
 func _turn(dt: float) -> void:
@@ -382,13 +515,13 @@ class Way extends RefCounted:
 	var _gap := STEP
 
 
-	func _init(points: PackedVector3Array, top: float) -> void:
+	func _init(points: PackedVector3Array, top: float, rounds := PackedFloat32Array()) -> void:
 		var fine := PackedVector3Array([points[0]])
 		for i in range(1, points.size() - 1):
 			var p := points[i]
 			var a := points[i - 1] - p
 			var b := points[i + 1] - p
-			var r := minf(ROUND, minf(a.length(), b.length()) * 0.48)
+			var r := minf(rounds[i] if i < rounds.size() else ROUND, minf(a.length(), b.length()) * 0.48)
 			var from := p + a.normalized() * r
 			var to := p + b.normalized() * r
 			for k in 11:

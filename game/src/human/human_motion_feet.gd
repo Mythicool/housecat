@@ -21,6 +21,8 @@ const STYLES := {
 }
 const HOME := 0.098              ## half the distance of standing feet
 const OUTWARD := 0.12            ## the toes point outwards a little, radians
+const BEFORE := 0.21             ## from the ankle to a thing before the toes ..
+const BEHIND := 0.13             ## .. and to one behind the heel
 const BALL := Vector3(0.008, 0.024, -0.120)      ## what a foot turns around, from the floor below the ankle: the joint of the toes ..
 const HEEL := Vector3(0.0, 0.036, 0.018)         ## .. and the middle of the round heel
 const ANKLE := Vector3(0.0, 0.080, 0.0)
@@ -60,6 +62,8 @@ var _aside: Array[HumanSpring] = [HumanSpring.new(), HumanSpring.new()]
 var _aside_yaw: Array[HumanSpring] = [HumanSpring.new(), HumanSpring.new()]
 var _p := Vector3.ZERO           ## a place for a foot, from _aim() or _home()
 var _y := 0.0
+var _s_goal := 0.0
+var _s_next := PackedFloat32Array([0.0, 0.0])
 var _timed := PackedByteArray([0, 0])                            ## 1 = a step on the spot: it takes _time seconds
 var _time := PackedFloat32Array([0.45, 0.45])
 var _ready := PackedByteArray([1, 1])                            ## 0 = it has come down and waits until the cycle has begun again
@@ -68,10 +72,14 @@ var _big := PackedFloat32Array([1.0, 1.0])
 var _pitch := PackedFloat32Array([0.0, 0.0])
 var _high := PackedFloat32Array([0.0, 0.0])
 var _rest: Array[HumanSpring] = [HumanSpring.new(), HumanSpring.new()]        ## what is left of the old turn (x) and height (y) of a foot after a sudden change
+var over := Vector3.ZERO         ## see Human.over
+var _cross := PackedFloat32Array([0.0, 0.0])     ## how high this step has to go to get over a thing, 0 = a normal step
+var _s_at := PackedFloat32Array([0.0, 0.0])      ## the place of a foot on the way, metres
 var _next := -1                  ## this foot steps as soon as the hips are above the other one
 var _wait := 0.0
 var _pause := 0.0
 var _yaw := 0.0
+var _way: Human.Way
 var _x := Transform3D.IDENTITY
 var _floor := 0.0
 
@@ -110,6 +118,9 @@ func tick(dt: float, x: Transform3D, v: float, way: Human.Way, gone: float, to_y
 	_x = x
 	_yaw = x.basis.get_euler().y
 	_floor = x.origin.y
+	if way != _way:                              # places on the old way mean nothing on the new one
+		_way = way
+		for i in 2: _s_at[i] = gone + (at[i] - x.origin).dot(-x.basis.z)
 	var goal: Array = STYLES[style]
 	var e := 1.0 - exp(-10.0 * dt)
 	for k in NUMBERS:
@@ -139,8 +150,8 @@ func _set_off(way: Human.Way, gone: float) -> void:
 	_next = -1
 	restarted = go > 0.001
 	var first := 0 if angle_difference(_yaw, way.yaw(gone + 0.4)) > 0.0 else 1        # a turn to the left begins with the left foot
-	var ahead := way.at(gone + 0.4) - _x.origin
-	if absf((at[0] - at[1]).dot(ahead)) > 0.06: first = 0 if (at[0] - at[1]).dot(ahead) < 0.0 else 1        # or the foot that is behind
+	var ahead := (way.at(gone + 0.4) - _x.origin).normalized()
+	if absf((at[0] - at[1]).dot(ahead)) > 0.04: first = 0 if (at[0] - at[1]).dot(ahead) < 0.0 else 1        # or the foot that is behind
 	for i in 2:
 		if state[i] == STEP: first = i
 	phase = fposmod(s[DUTY] - (0.055 if state[first] == DOWN else -u[first] * (1.0 - s[DUTY])) - 0.5 * first, 1.0)
@@ -167,6 +178,10 @@ func _travel(dt: float, v: float, way: Human.Way, gone: float) -> void:
 	var stride := 2.0 * step_long(v)
 	var step := v * dt / stride
 	var duty := s[DUTY]
+	var late := 0.0                              # a foot that is left farther behind than the cycle thinks: the cycle hurries, before the leg gets too short
+	for i in 2:
+		if state[i] == DOWN and _ready[i] == 1: late = maxf(late, _x.basis.z.dot(at[i] - _x.origin) + 0.02 - (fposmod(phase + 0.5 * i, 1.0) - 0.26) * stride)
+	step += minf(late, 0.25) / stride * minf(dt * 7.0, 1.0) * smoothstep(0.1, 0.4, v)
 	phase = fposmod(phase + step, 1.0)
 	for i in 2:
 		var f := fposmod(phase + 0.5 * i, 1.0)
@@ -190,6 +205,13 @@ func _aim(i: int, way: Human.Way, gone: float, left: float, stride: float) -> vo
 	var body := minf(gone + left, way.length)
 	var ahead := 0.26 * stride + 0.056
 	var there := minf(body + ahead, way.length)
+	if over.z > 0.0 and state[i] == DOWN: _cross[i] = 0.0
+	if over.z > 0.0 and there > over.x - BEFORE and _s_at[i] < over.x:            # no foot comes down on what lies there: one step ends before it, the next one behind it
+		var other := 1 - i
+		if _cross[i] > 0.0 or state[i] == DOWN and _s_at[other] > over.x - BEFORE - 0.10 and state[other] == DOWN:
+			there = maxf(there, over.y + BEHIND)
+			_cross[i] = over.z
+		else: there = maxf(over.x - BEFORE, _s_at[i])
 	var last := smoothstep(way.length - 0.10, way.length, there)
 	var y := way.yaw(there)
 	var side: float = HumanMotionRig.SIDE[i]
@@ -197,6 +219,7 @@ func _aim(i: int, way: Human.Way, gone: float, left: float, stride: float) -> vo
 	var p := way.at(there) + b * Vector3(side * lerpf(s[WIDE], HOME, last), 0.0, HumanMotionPoses.ANKLE_BACK)
 	_p = _on_floor(i, p)
 	_y = y - OUTWARD * side * lerpf(0.7, 1.0, last)
+	_s_goal = there
 	_big[i] = lerpf(_big[i], clampf((there - body) / 0.26, 0.15, 1.0), 0.15) if state[i] == STEP else clampf((there - body) / 0.26, 0.15, 1.0)
 
 
@@ -208,6 +231,7 @@ func _follow(i: int, dt: float) -> void:
 	if absf(bent) > 4.0 * dt: _aside_yaw[i].put(_aside_yaw[i].at + Vector3(bent, 0.0, 0.0), _aside_yaw[i].speed)
 	_plan[i] = _p
 	_plan_yaw[i] = _y
+	_s_next[i] = _s_goal
 	_goal[i] = _p + _aside[i].tick(Vector3.ZERO, 14.0, dt)
 	_yaw_goal[i] = _y + _aside_yaw[i].tick(Vector3.ZERO, 14.0, dt).x
 
@@ -231,6 +255,8 @@ func _lift(i: int, timed: bool) -> void:
 func _land(i: int) -> void:
 	at[i] = _goal[i]
 	yaw[i] = _yaw_goal[i]
+	_s_at[i] = _s_next[i]
+	_cross[i] = 0.0
 	_change(i, func() -> void:
 		state[i] = DOWN
 		_ready[i] = 0
@@ -323,6 +349,7 @@ func _want(i: int) -> float:
 func _rise(i: int) -> float:
 	if state[i] == DOWN: return 0.0
 	var k := u[i]
+	if _cross[i] > 0.0: return (_cross[i] + 0.05) * _ease(k / 0.34) * (1.0 - _ease((k - 0.74) / 0.26))
 	var top := 0.038 * s[LIFT] * clampf(0.45 + _from[i].distance_to(_goal[i]), 0.6, 1.0) if _timed[i] == 0 else 0.030 + 0.030 * _big[i]
 	return top * _ease(k / 0.3) * (1.0 - 0.70 * _ease((k - 0.35) / 0.4)) * (1.0 - _ease((k - 0.8) / 0.2))
 
@@ -341,7 +368,7 @@ func _result(i: int, dt: float) -> void:
 	var flat := 1.0
 	if state[i] == STEP:
 		var k := u[i]
-		var e := _ease(k)
+		var e := _ease(k) if _cross[i] == 0.0 else _ease((k - 0.12) / 0.74)
 		p = _from[i].lerp(_goal[i], e)
 		p.y = lerpf(_from[i].y, _goal[i].y, _ease(k / 0.6))
 		y = lerp_angle(_yaw_from[i], _yaw_goal[i], _ease(k * 1.15))

@@ -2,6 +2,8 @@ class_name HumanMap
 extends RefCounted
 ## The free floor as a grid, made once at the start from all solid shapes of the house. It finds a way between two places and pulls it straight like a string.
 ##   way(from, to, blocks) -> Route or null       blocks: [[place, radius], ...] for what is no part of the house, such as the cat
+##   search(from, to, blocks) -> Search           the same in small pieces: call work(1500) once in every tick until it is true, then read route
+##   gates(from, to) -> [[opening, place], ...]   the arches and doors between two places
 ##   room(p)   metres from a place to the nearest thing         near(p, most)   the nearest place on which Robin can stand, or Vector3.INF
 ## In the way is everything solid between 6 cm and 1.75 m. Inner doors count as open: their leaf stands at 88 degrees.
 
@@ -11,6 +13,7 @@ const HIGH := 1.75
 const LEAST := 0.19              ## less room than this is too narrow for Robin
 const EASY := 0.36               ## more room is no better
 const KEEP := 0.27               ## so far a straight line or a round corner stays away from things, when the way itself did
+const EAGER := 0.6              ## less than 1: the search runs to the goal and looks at fewer cells beside. The string is pulled afterwards anyway
 const OPEN := 1.536              ## radians, 88 degrees
 const ROUNDS: Array[float] = [0.50, 0.40, 0.30, 0.22, 0.14, 0.07]
 
@@ -148,9 +151,8 @@ func _fill_grid(start: Vector3) -> void:
 		if r >= LEAST:
 			var id := Vector2i(i % _w, i / _w)
 			_grid.set_point_solid(id, false)
-			if r < EASY:
-				var narrow := (EASY - r) / (EASY - LEAST)
-				_grid.set_point_weight_scale(id, 1.0 + 3.0 * narrow * narrow)
+			var narrow := maxf(EASY - r, 0.0) / (EASY - LEAST)
+			_grid.set_point_weight_scale(id, EAGER * (1.0 + 3.0 * narrow * narrow))
 		elif k > 1: continue
 		for n: int in [i - 1, i + 1, i - _w, i + _w]:
 			if seen[n] == 0:
@@ -163,6 +165,9 @@ func _fill_grid(start: Vector3) -> void:
 
 func _cell(p: Vector3) -> Vector2i:
 	return Vector2i(clampi(int((p.x - _from.x) / CELL), 1, _w - 2), clampi(int((p.z - _from.y) / CELL), 1, _h - 2))
+
+
+func _cell2(p: Vector2) -> Vector2i: return _cell(Vector3(p.x, 0.0, p.y))
 
 
 func room(p: Vector3) -> float: return _free(Vector2(p.x, p.z))
@@ -200,14 +205,96 @@ func near(p: Vector3, most := 1.2) -> Vector3:
 
 
 func way(from: Vector3, to: Vector3, blocks := []) -> Route:
-	var a := near(from)
-	var b := near(to)
-	if a == Vector3.INF or b == Vector3.INF: return null
+	var s := search(from, to, blocks)
+	s.work()
+	return s.route
+
+
+func search(from: Vector3, to: Vector3, blocks := []) -> Search:
+	var s := Search.new()
+	s.map = self
+	s.from = from
+	s.to = to
+	s.a = near(from)
+	s.b = near(to)
+	s.blocks = blocks
+	return s
+
+
+## One question to the map. It may be worked out in pieces, a whole way through the house would hold up a picture for too long.
+class Search extends RefCounted:
+	var map: HumanMap
+	var route: Route                         ## the answer. null when there is none
+	var from := Vector3.ZERO
+	var to := Vector3.ZERO
+	var a := Vector3.INF
+	var b := Vector3.INF
+	var blocks: Array = []
+	var worst := 0                           ## the longest piece of work, microseconds
+	var _step := 0
+	var _stops := PackedVector2Array()
+	var _leg := 1
+	var _line := PackedVector2Array()
+	var _own := PackedFloat32Array()
+	var _out := PackedVector2Array()
+	var _i := 0
+
+	## Goes on for about this many microseconds. True when it is done.
+	func work(usec := 1 << 30) -> bool:
+		var t0 := Time.get_ticks_usec()
+		if a == Vector3.INF or b == Vector3.INF: return true
+		var shut := map._shut(blocks, a, b)
+		var done := false
+		while not done and Time.get_ticks_usec() - t0 < usec: done = _piece()
+		map._open_again(shut)
+		worst = maxi(worst, Time.get_ticks_usec() - t0)
+		return done
+
+	func _piece() -> bool:
+		match _step:
+			0:
+				_stops.append(Vector2(a.x, a.z))
+				for g: Array in map.gates(a, b): _stops.append(g[1])
+				_stops.append(Vector2(b.x, b.z))
+				_step = 1
+			1:                                   # from opening to opening, that is much quicker than one search through the whole house
+				var part := map._grid.get_point_path(map._cell2(_stops[_leg - 1]), map._cell2(_stops[_leg]))
+				if part.is_empty() and _stops.size() > 2:               # something stands in an opening: search everywhere
+					_stops = PackedVector2Array([_stops[0], _stops[-1]])
+					_line.clear()
+					_leg = 1
+					return false
+				if part.is_empty(): return true
+				if not _line.is_empty(): part.remove_at(0)
+				_line.append_array(part)
+				_leg += 1
+				if _leg < _stops.size(): return false
+				_line[0] = _stops[0]
+				if _line.size() > 1: _line[-1] = _stops[-1]
+				_out.append(_line[0])
+				_step = 2
+			2:
+				var n := mini(_own.size() + 60, _line.size())
+				for k in range(_own.size(), n): _own.append(map._free(_line[k]))
+				if n == _line.size(): _step = 3
+			3:                                   # pulls the string from corner to corner
+				if _i < _line.size() - 1:
+					_i = map._pull(_line, _own, _i)
+					_out.append(_line[_i])
+				else: _step = 4
+			4:
+				route = map._route(_out, from, to)
+				return true
+		return false
+
+
+## The blocks count as solid for as long as a search works. What touches the start or the goal gets smaller.
+func _shut(blocks: Array, a: Vector3, b: Vector3) -> Array[Vector2i]:
 	_blocks.clear()
 	var shut: Array[Vector2i] = []
 	for one: Array in blocks:
 		var at := Vector2(one[0].x, one[0].z)
-		var wide := minf(one[1], at.distance_to(Vector2(a.x, a.z)) - CELL)
+		var wide := minf(one[1], minf(at.distance_to(Vector2(a.x, a.z)), at.distance_to(Vector2(b.x, b.z))) - CELL)
 		if wide <= CELL: continue
 		_blocks.append([at, wide])
 		var c := _cell(one[0])
@@ -218,18 +305,15 @@ func way(from: Vector3, to: Vector3, blocks := []) -> Route:
 				if not _grid.is_point_solid(id) and _grid.get_point_position(id).distance_to(at) < wide:
 					_grid.set_point_solid(id)
 					shut.append(id)
-	var line := _line(Vector2(a.x, a.z), Vector2(b.x, b.z)) if not _grid.is_point_solid(_cell(b)) else PackedVector2Array()
+	return shut
+
+
+func _open_again(shut: Array[Vector2i]) -> void:
 	for id in shut: _grid.set_point_solid(id, false)
-	var r: Route = null
-	if not line.is_empty():
-		line[0] = Vector2(a.x, a.z)
-		if line.size() > 1: line[-1] = Vector2(b.x, b.z)
-		r = _route(_pull(line), from, to)
 	_blocks.clear()
-	return r
 
 
-# From room to room. The search gets from opening to opening, that is much quicker than one search through the whole house.
+# --- from room to room ---
 
 ## Hall and entry are one space.
 static func _space(p: Vector2) -> StringName:
@@ -243,21 +327,13 @@ static func _in_opening(o: Dictionary, along: float, off := 0.0) -> Vector2:
 	return Vector2(u, o.at + off) if o.run == "x" else Vector2(o.at + off, u)
 
 
-func _line(a: Vector2, b: Vector2) -> PackedVector2Array:
+## The openings between two places: [[a row of Plan.OPENINGS, the place in it], ...]
+func gates(a: Vector3, b: Vector3) -> Array:
 	var best := [INF, []]
-	_links_to(_space(a), _space(b), a, b, 0.0, [], [_space(a)], best)
-	var all := PackedVector2Array()
-	var stops: Array = best[1].duplicate()
-	stops.append(b)
-	var from := a
-	for to: Vector2 in stops:
-		var part := _grid.get_point_path(_cell(Vector3(from.x, 0.0, from.y)), _cell(Vector3(to.x, 0.0, to.y)))
-		if part.is_empty() or _grid.is_point_solid(_cell(Vector3(to.x, 0.0, to.y))):               # something stands in an opening: search everywhere
-			return _grid.get_point_path(_cell(Vector3(a.x, 0.0, a.y)), _cell(Vector3(b.x, 0.0, b.y)))
-		if not all.is_empty(): part.remove_at(0)
-		all.append_array(part)
-		from = to
-	return all
+	var from := Vector2(a.x, a.z)
+	var to := Vector2(b.x, b.z)
+	_links_to(_space(from), _space(to), from, to, 0.0, [], [_space(from)], best)
+	return best[1]
 
 
 ## All ways from space to space, there are only a few. The shortest one stays in best.
@@ -275,7 +351,7 @@ func _links_to(space: StringName, goal: StringName, at: Vector2, end: Vector2, g
 		var b := end if o.run == "x" else Vector2(end.y, end.x)
 		var u := clampf((o.at - a.y) / (b.y - a.y), 0.0, 1.0) if absf(b.y - a.y) > 0.1 else 0.5
 		var p := _in_opening(o, lerpf(a.x, b.x, u))
-		_links_to(next, goal, p, end, gone + at.distance_to(p), stops + [p], seen + [next], best)
+		_links_to(next, goal, p, end, gone + at.distance_to(p), stops + [[o, p]], seen + [next], best)
 
 
 func _route(corners: PackedVector2Array, from: Vector3, to: Vector3) -> Route:
@@ -290,40 +366,34 @@ func _route(corners: PackedVector2Array, from: Vector3, to: Vector3) -> Route:
 	return r
 
 
-## From every corner straight to the farthest place of the way that can be reached without coming nearer to things than the way itself does.
-func _pull(line: PackedVector2Array) -> PackedVector2Array:
+## From corner i straight to the farthest place of the way that can be reached without coming nearer to things than the way itself does.
+func _pull(line: PackedVector2Array, own: PackedFloat32Array, i: int) -> int:
 	var n := line.size()
-	var out := PackedVector2Array([line[0]])
-	var own := PackedFloat32Array()
-	for p in line: own.append(_free(p))
 	var soft := ceili(0.35 / CELL)           # near the start and the end it may be as narrow as it has to be
-	var i := 0
-	while i < n - 1:
-		var good := i + 1
-		var least := KEEP
-		var k := i + 1
-		var misses := 0
-		while k < n and misses < 3:
-			var next := mini(k + 7, n - 1)
-			for m in range(k, next + 1):
-				if m > soft and m < n - soft: least = minf(least, own[m])
-			if _straight(line[i], line[next], least, line[0], line[-1]):
-				good = next
-				misses = 0
-			else: misses += 1
-			if next == n - 1: break
-			k = next
-		out.append(line[good])
-		i = good
-	return out
+	var good := i + 1
+	var least := KEEP
+	var leap := 8
+	while good < n - 1 and leap >= 3:        # farther and farther, and in smaller leaps where something is in the way
+		var next := mini(good + leap, n - 1)
+		var there := least
+		for m in range(maxi(good, soft + 1), mini(next, n - soft - 1) + 1): there = minf(there, own[m])
+		if _straight(line[i], line[next], there, line[0], line[-1]):
+			good = next
+			least = there
+			leap *= 2
+		else: leap = leap / 2
+	return good
 
 
 func _straight(a: Vector2, b: Vector2, need: float, start: Vector2, end: Vector2) -> bool:
-	var n := ceili(a.distance_to(b) / CELL)
-	for k in range(1, n):
-		var p := a.lerp(b, k / float(n))
+	var long := a.distance_to(b)
+	var ahead := (b - a) / maxf(long, 0.001)
+	var s := CELL
+	while s < long:
+		var p := a + ahead * s
 		var r := _free(p)
 		if r < need - 0.012 and (r < LEAST - 0.02 or p.distance_squared_to(start) > 0.12 and p.distance_squared_to(end) > 0.12): return false
+		s += maxf(CELL, (r - need) * 0.9)        # so far there can be nothing in the way
 	return true
 
 

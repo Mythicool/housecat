@@ -278,6 +278,7 @@ func _process(delta: float) -> void:
 	var p := poses.now.duplicate()
 	shape = p
 	feet.heel_up = 0.62 * smoothstep(0.55, 1.0, low.at.y)
+	feet.over = human.over
 	feet.tick(dt, x, v, human.way, gone, human.yaw_goal, stands)
 	feet.sway(p)
 	p[P.HIPS] += feet.shift.at

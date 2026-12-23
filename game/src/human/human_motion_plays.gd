@@ -1,12 +1,12 @@
 class_name HumanMotionPlays
 extends RefCounted
-## Small plays: type, drink, stir, wipe, sweep, phone, point, hips (fists on the hips), facepalm, stretch, yawn, laugh.
+## Small plays: type, drink, stir, wipe, sweep, phone, point, hips (fists on the hips), facepalm, stretch, yawn, laugh, stumble.
 ## before() bends the trunk and says what the face does, after() says where the hands go, once the trunk is in its place. A hand always gets a point, a side for the elbow and three angles of the wrist.
 ## spot: a place in the world that the play is about: the keyboard, the pot, the table, the thing to point at. Without it the play is done in the air before the body.
 
 ## Seconds that a play lasts, 0 = until it is stopped. Which hands it uses: 1 left, 2 right, 3 both.
-const LONG := {&"type": 0.0, &"drink": 5.4, &"stir": 0.0, &"wipe": 0.0, &"sweep": 0.0, &"phone": 0.0, &"point": 0.0, &"hips": 0.0, &"facepalm": 3.0, &"stretch": 4.0, &"yawn": 3.4, &"laugh": 3.0}
-const HANDS := {&"type": 3, &"drink": 2, &"stir": 3, &"wipe": 3, &"sweep": 3, &"phone": 2, &"point": 2, &"hips": 3, &"facepalm": 2, &"stretch": 3, &"yawn": 1, &"laugh": 2}
+const LONG := {&"type": 0.0, &"drink": 5.4, &"stir": 0.0, &"wipe": 0.0, &"sweep": 0.0, &"phone": 0.0, &"point": 0.0, &"hips": 0.0, &"facepalm": 3.0, &"stretch": 4.0, &"yawn": 3.4, &"laugh": 3.0, &"stumble": 1.25}
+const HANDS := {&"type": 3, &"drink": 2, &"stir": 3, &"wipe": 3, &"sweep": 3, &"phone": 2, &"point": 2, &"hips": 3, &"facepalm": 2, &"stretch": 3, &"yawn": 1, &"laugh": 2, &"stumble": 3}
 const P := preload("res://src/human/human_motion_poses.gd")
 const KNUCKLES := Vector3(-0.012, -0.100, 0.0)
 const REST := Vector3(-0.020, -0.075, 0.0)
@@ -134,6 +134,12 @@ func before(p: PackedVector3Array, dt: float, sits: bool) -> void:
 			jaw = (8.0 + 2.5 * shake) * up
 			face = &"laugh"
 			stare = 1.0 - 0.5 * up
+		&"stumble":
+			var up := _arc(0.20, 0.75)
+			P.low(p, 0.62 * up, 0.10 * up, 0.16 * sin(t * 9.0) * up, 0.14 * sin(t * 7.0) * up)
+			p[P.HEAD].x += 14.0 * D * up
+			face = &"strain"
+			jaw = 7.0 * up
 
 
 func _angle() -> float:
@@ -182,6 +188,12 @@ func after(rig: HumanMotionRig) -> void:
 		&"phone":
 			_hand(1, h + turn * Vector3(0.055, 0.335, -0.30), Vector3(0.45, -0.88, 0.1), Vector3(-52.0, 12.0, 6.0), 0.42)
 			finger[1][0] = 0.25 * pow(maxf(sin(t * 2.6), 0.0), 4.0) - 0.15
+		&"stumble":
+			var up := _arc(0.20, 0.75)
+			for i in 2:
+				var side: float = HumanMotionRig.SIDE[i]
+				var flail := 0.07 * sin(t * 11.0 + side * 1.3) * up
+				_hand(i, h + Vector3((0.26 + 0.20 * up) * side, 0.02 + 0.30 * up + flail, -0.10 - 0.36 * up + flail * side), Vector3(0.8 * side, -0.5, 0.3), Vector3(60.0, -24.0 * up, 0.0), 0.10)
 		&"point":
 			var from := rig.shoulder[1]
 			var d := (point_at - from).normalized() if spot != null else Vector3(0.05, -0.05, -1.0).normalized()
