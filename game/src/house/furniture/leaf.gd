@@ -140,6 +140,12 @@ func is_moving() -> bool:
 	return speed != 0.0 or _goal >= 0.0
 
 
+## Where it is in the world when it is open by this much, radians or metres.
+func pose_at(v: float) -> Transform3D:
+	var parent := get_parent_node_3d()
+	return (parent.global_transform if parent else Transform3D.IDENTITY) * _pose(v)
+
+
 ## A push at a place, impulse in kg m/s. A paw is about 0.3, a running cat 6, a person 20.
 func shove(at: Vector3, impulse: Vector3) -> void:
 	if locked: return

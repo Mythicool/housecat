@@ -122,6 +122,11 @@ func _apply() -> void:
 	transform = _rest * Transform3D(Basis(Vector3.UP, angle * _side), Vector3.ZERO)
 
 
+## Where the leaf stands in the world when the door is open by this angle, radians.
+func pose_at(a: float) -> Transform3D:
+	return get_parent_node_3d().global_transform * _rest * Transform3D(Basis(Vector3.UP, a * _side), Vector3.ZERO)
+
+
 ## 0 closed .. 1 fully open
 func openness() -> float:
 	return angle / limit
