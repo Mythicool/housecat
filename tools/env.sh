@@ -8,7 +8,7 @@ clean_log() { grep -avP "^Godot Engine v|^Vulkan [0-9]|^\s*$|OpenGL API|GDScript
 # The time limit of a test begins when it has its place. QUIET=1 (speed tests): waits until no other test runs and keeps all others out until it ends, live benches rest meanwhile.
 TURNS="$ROOT/shots/.turns"; TURN=
 [ -f "$GAME/override.cfg" ] || printf '; Written by tools/env.sh, not in git. Windows of tests never take the keyboard from the user, and main.gd puts them outside the screens. For a person main.gd undoes it.\n[display]\nwindow/size/no_focus=true\nwindow/size/initial_position_type=0\nwindow/size/initial_position=Vector2i(12000, 300)\n' > "$GAME/override.cfg"
-_dead() { local p; p=$(cat "$1/pid" 2>/dev/null); if [ -n "$p" ]; then ! kill -0 "$p" 2>/dev/null; else [ -n "$(find "$1" -maxdepth 0 -mmin +1 2>/dev/null)" ]; fi; }
+_dead() { local p=; { read -r p < "$1/pid"; } 2>/dev/null; if [ -n "$p" ]; then ! kill -0 "$p" 2>/dev/null; else [ -n "$(find "$1" -maxdepth 0 -mmin +1 2>/dev/null)" ]; fi; }
 _sweep() { local d; for d in "$TURNS"/*; do if [ -d "$d" ] && _dead "$d"; then rm -rf "$d"; fi; done; }
 _tests_run() { local d; for d in "$TURNS"/[0-9]; do if [ -d "$d" ] && [ ! -f "$d/bench" ]; then return 0; fi; done; return 1; }
 wait_quiet() { while [ -d "$TURNS/quiet" ] && ! _dead "$TURNS/quiet"; do sleep 1; done; }
@@ -26,7 +26,7 @@ take_turn() {  # take_turn [bench]. The place is given back when the script ends
         break
       done
     fi
-    [ -z "$TURN" ] && sleep 1
+    if [ -z "$TURN" ]; then if [ -d "$TURNS/quiet" ]; then sleep 4; else sleep 2; fi; fi      # every sleep starts a program, and the virus scanner looks at it: many waiting sessions made speed tests false
   done
   [ $((SECONDS-t0)) -gt 3 ] && echo "(waited $((SECONDS-t0)) s for a place)"; return 0
 }

@@ -1,12 +1,18 @@
 extends Bench
 ## What the parts of the picture cost on the graphics card. Every part is switched off for a moment, all of them in turn, several rounds, and the smallest time counts,
-## because other programs use the card too.   tools/gd.sh 120 --resolution 2560x1440 -- --auto=t_cost --hour=16.2   --view=2 (number of a t_shots view)
+## because other programs use the card too.   tools/gd.sh 120 --resolution 2560x1440 -- --auto=t_cost --hour=16.2   --view=2 (number of a t_shots view)   or --room=kitchen, with the cat and Robin in it
 ## From the live bench: t.say(await load("res://tests/t_cost.gd").compare(t, [["no dust", func(): dust.hide(), func(): dust.show()]]))
 func go() -> void:
 	var v: Array = load("res://tests/t_shots.gd").VIEWS[int(World.arg("view", "3")) - 1]
+	if World.args.has("hour"): World.clock.set_time(float(World.arg("hour")))
 	look(v[1], v[2], v[3])
+	if World.args.has("room"):
+		var rooms := load("res://tests/t_rooms.gd")
+		v = rooms.VIEWS[World.arg("room")][1]
+		look(v[0], v[1], v[2])
+		rooms.bring(v[0], v[1])
 	await World.light.settle()
-	print(await compare(self, parts(self)))
+	print(await compare(self, parts(self), int(World.arg("rounds", "6"))))
 	print("bounce light, not counted above: %.2f ms" % await bounce(self))
 	expect(true, "measured")
 
@@ -16,7 +22,11 @@ static func parts(t: Bench) -> Array:
 	var e := l.env
 	var dust: Node3D = l.get_node("Dust")
 	var lamps := func(on: bool) -> void: for i in l.lamps: l.lamps[i].light.shadow_enabled = on
-	return [
+	var cat: Node3D = World.cat
+	var robin: Node3D = World.human
+	var with_cat := [["without cat", func() -> void: cat.hide(), func() -> void: cat.show()]] if cat else []
+	var with_robin := [["without Robin", func() -> void: robin.hide(), func() -> void: robin.show()]] if robin else []
+	return with_cat + with_robin + [
 		["without dust", func() -> void: dust.hide(), func() -> void: dust.show()],
 		["without mirror images", func() -> void: e.ssr_enabled = false, func() -> void: e.ssr_enabled = true],
 		["without beams", func() -> void: e.volumetric_fog_enabled = false, func() -> void: e.volumetric_fog_enabled = true],
@@ -59,7 +69,10 @@ static func compare(t: Bench, cases: Array, rounds := 6, frames := 24) -> String
 	Engine.max_fps = 0
 	var all := [["everything", func() -> void: pass, func() -> void: pass]] + cases
 	var best := []
-	for c in all: best.append(1e9)
+	var busy := []                   # time of the processor for drawing
+	for c in all:
+		best.append(1e9)
+		busy.append(1e9)
 	for r in rounds:
 		for i in all.size():
 			all[i][1].call()
@@ -67,8 +80,9 @@ static func compare(t: Bench, cases: Array, rounds := 6, frames := 24) -> String
 			for f in frames:
 				await t.wait(1)
 				best[i] = minf(best[i], RenderingServer.viewport_get_measured_render_time_gpu(vp))
+				busy[i] = minf(busy[i], RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu())
 			all[i][2].call()
 	Engine.max_fps = cap
 	var out := ""
-	for i in all.size(): out += "%-24s %5.2f ms%s\n" % [all[i][0], best[i], "" if i == 0 else "   part %+.2f" % (best[0] - best[i])]
+	for i in all.size(): out += "%-24s card %5.2f ms%s   processor %5.2f ms%s\n" % [all[i][0], best[i], "" if i == 0 else "   part %+.2f" % (best[0] - best[i]), busy[i], "" if i == 0 else "   part %+.2f" % (busy[0] - busy[i])]
 	return out

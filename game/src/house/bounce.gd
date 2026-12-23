@@ -135,8 +135,10 @@ func _watch() -> void:
 		a = a.merge(b).grow(0.35)
 		moved = a if moved.size == Vector3.ZERO else moved.merge(a)
 		e[1] = now
+		var d := PackedFloat32Array()            # only this box goes to the card. All of them take 20 ms, in every picture in which a door moves
+		_box(d, e[0])
+		_rd.buffer_update(_box_buf, _look * d.size() * 4, d.size() * 4, d.to_byte_array())
 	if moved.size == Vector3.ZERO: return
-	_upload()
 	_age = mini(_age, 70)
 	var o := Vector3(-7.2, -0.2, -5.6)
 	var from := Vector3i(((moved.position - o) / VOXEL).floor()).clamp(Vector3i.ZERO, SIZE)

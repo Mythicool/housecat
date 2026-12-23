@@ -1,12 +1,12 @@
 class_name RestingShadows
-extends MeshInstance3D
-## One shadow for all loose things of a room that lie still. Every thing has a slot in one mesh: its points in the space of the room. A thing that begins to move leaves its slot in the same
+extends Node3D
+## Shared shadows for the loose things of a room that lie still, one mesh for each cell of the floor (ShadowCells.SIZE). Every thing has a slot in one of them: its points in the space of the room. A thing that begins to move leaves its slot in the same
 ## picture (all its points go to one place, nothing is left to draw) and throws its own shadow, until it rests in this room again. RoomShadows makes one for every room.
 
 const NOWHERE := Vector3(0.0, -50.0, 0.0)
 
 var room: StringName
-var _slots: Array[Dictionary] = []         ## {prop, from, count, at: where it lay when it was written, full}
+var _slots: Array[Dictionary] = []         ## {prop, caster: the mesh, from, count, at: where it lay when it was written, full}
 var _next := 0
 
 
@@ -14,42 +14,41 @@ static func of(name_of_room: StringName, things: Array[Prop], bit: int) -> Resti
 	var n := RestingShadows.new()
 	n.name = "RestingShadows"
 	n.room = name_of_room
-	n.layers = bit
-	n.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	n.custom_aabb = AABB(Vector3(-8, -0.5, -8), Vector3(16, 4, 16))        # things may lie anywhere later, and the box of the mesh is only made once
-	n._build(things)
+	n._build(things, bit)
 	return n
 
 
-func _build(things: Array[Prop]) -> void:
-	var v := PackedVector3Array()
-	var tri := PackedVector3Array()
-	var low := Vector3(INF, INF, INF)
-	var high := -low
+func _build(things: Array[Prop], bit: int) -> void:
+	var by_cell := {}
 	for p in things:
-		var l := p.look
-		if l.dark_v.is_empty() or p._throws.is_empty(): continue
-		_slots.append({"prop": p, "from": v.size(), "count": l.dark_v.size(), "at": p.global_transform, "full": true})
-		tri.append_array(Transform3D(Basis.IDENTITY, Vector3.ONE * v.size()) * l.dark_tri)
-		v.append_array(_place(p) * l.dark_v)
-		var b := p.global_transform * l.box
-		low = low.min(b.position)
-		high = high.max(b.end)
-		p.throw_shadow(false)
-		p.tree_exiting.connect(_gone.bind(p))
-	if v.is_empty(): return
-	var r: Rect2 = Plan.ROOMS[room]
-	low = low.min(Vector3(r.position.x, 0.0, r.position.y))
-	high = high.max(Vector3(r.end.x, Plan.CEIL, r.end.y))
-	custom_aabb = AABB(low, high - low)
-	var a := []
-	a.resize(Mesh.ARRAY_MAX)
-	a[Mesh.ARRAY_VERTEX] = v
-	a[Mesh.ARRAY_INDEX] = PackedInt32Array(Array(tri.to_byte_array().to_float32_array()))
-	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE)
-	mesh = m
+		if p.look.dark_v.is_empty() or p._throws.is_empty(): continue
+		var at := p.global_position / ShadowCells.SIZE
+		by_cell.get_or_add(Vector2i(floori(at.x), floori(at.z)), []).append(p)
+	for cell: Vector2i in by_cell:
+		var v := PackedVector3Array()
+		var tri := PackedVector3Array()
+		var mine: Array[Dictionary] = []
+		for p: Prop in by_cell[cell]:
+			mine.append({"prop": p, "from": v.size(), "count": p.look.dark_v.size(), "at": p.global_transform, "full": true})
+			tri.append_array(Transform3D(Basis.IDENTITY, Vector3.ONE * v.size()) * p.look.dark_tri)
+			v.append_array(_place(p) * p.look.dark_v)
+			p.throw_shadow(false)
+			p.tree_exiting.connect(_gone.bind(p))
+		var c := ShadowCells.caster(v, PackedInt32Array(Array(tri.to_byte_array().to_float32_array())), bit, Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE)
+		add_child(c)
+		for s in mine: s.caster = c
+		_slots.append_array(mine)
+		_fit(c)
+
+
+## The box of a mesh is only made once, but things come and go. NOWHERE does not count, there is nothing to draw.
+func _fit(c: MeshInstance3D) -> void:
+	var box := AABB()
+	for s in _slots:
+		if s.caster != c or not s.full: continue
+		var b: AABB = (s.at as Transform3D) * (s.prop as Prop).look.box
+		box = box.merge(b) if box.has_surface() else b
+	c.custom_aabb = box.grow(0.02)
 
 
 static func _place(p: Prop) -> Transform3D:
@@ -73,7 +72,7 @@ func _leave(s: Dictionary) -> void:
 	var none := PackedVector3Array()
 	none.resize(s.count)
 	none.fill(NOWHERE)
-	(mesh as ArrayMesh).surface_update_vertex_region(0, s.from * 12, none.to_byte_array())
+	((s.caster as MeshInstance3D).mesh as ArrayMesh).surface_update_vertex_region(0, s.from * 12, none.to_byte_array())
 	(s.prop as Prop).throw_shadow(true)
 
 
@@ -88,8 +87,9 @@ func _enter(s: Dictionary) -> void:
 		none.resize(s.count - v.size())
 		none.fill(NOWHERE)
 		v.append_array(none)
-	(mesh as ArrayMesh).surface_update_vertex_region(0, s.from * 12, v.to_byte_array())
+	((s.caster as MeshInstance3D).mesh as ArrayMesh).surface_update_vertex_region(0, s.from * 12, v.to_byte_array())
 	p.throw_shadow(false)
+	_fit(s.caster)
 
 
 ## The thing is taken out of the game.

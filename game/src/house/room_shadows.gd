@@ -1,9 +1,10 @@
 class_name RoomShadows
 extends Node
 ## Makes the shadows of the house cheap. The picture stays the same. A light draws every thing on its own in every pass, and the sun has four passes, a lamp six.
-##  1. gather(): all furniture of a room that never moves throws its shadow with one plain mesh. Parts of a Leaf, nodes with a script and lamp shades keep their own.
+##  1. gather(): all furniture of a room that never moves throws its shadow with a few plain meshes, one for each cell of the floor (ShadowCells). Nodes with a script and lamp shades keep their own. Doors, drawers and lids share one while they stand still (LeafShadows).
 ##     The walls with their windows, casings, radiators and lamps have one, too.
 ##  2. Every room has a picture layer (BIT). A room into which the sun or the moon does not shine throws no shadow for them. Rays from the windows through arches and doors find that out.
+##     In the same way a lamp throws no shadow for rooms that its light cannot reach through arches and open doors.
 ##     A loose thing is on the layer of its room while it sleeps. Whatever moves or is new is on layer 1 and always throws its shadow.
 ##  3. The loose things of a room that lie still throw one shadow together, see RestingShadows.
 
@@ -15,6 +16,7 @@ const LEAP := 0.10               ## more than that is a jump of the clock: all w
 const ROWS := 5                  ## rays per window: rows, columns, and directions side by side, so that no narrow beam is missed
 const COLUMNS := 8
 const FAN := [0.0, -0.045, 0.045]
+const STEPS := 15                ## ROWS times FAN: 8 rays in one picture
 
 var on := true: set = _set_on    ## false: every room throws all shadows, for comparison
 var lit := [EVERYTHING, EVERYTHING]        ## layers of the rooms that sun and moon reach
@@ -23,10 +25,12 @@ var _loose: Array[RigidBody3D] = []        ## things that belong to a room while
 var _bits := {}                  ## thing -> [layer of its room, layer now]
 var _next := 0
 var _windows: Array[Dictionary] = []
+var _boxes := {}                 ## layer of a room -> its boxes
 var _asked := [Vector3.ZERO, Vector3.ZERO]
 var _row := [-1, -1]             ## which row of rays is next, -1 = done
 var _found := [0, 0]
 var _before := [0, 0]
+var _lamp := 0
 
 
 func _ready() -> void:
@@ -35,6 +39,9 @@ func _ready() -> void:
 	World.booted.connect(func() -> void:
 		for i in 2: await get_tree().physics_frame                 # Props.calm lays everything to rest at the same signal
 		gather_loose(), CONNECT_ONE_SHOT)
+	for r: StringName in BIT:
+		var on_floor: Rect2 = Plan.ROOMS[r]
+		_boxes.get_or_add(BIT[r], []).append(AABB(Vector3(on_floor.position.x, -9.0, on_floor.position.y), Vector3(on_floor.size.x, 30.0, on_floor.size.y)))
 	for n: StringName in Plan.OPENINGS:
 		var o: Dictionary = Plan.OPENINGS[n]
 		if Shell.is_outer(o): _windows.append({"frame": Shell.frame(o), "wide": Shell.width(o) + 0.06, "sill": o.sill, "head": o.head})
@@ -44,22 +51,32 @@ func _ready() -> void:
 ## Kit.keep must be on while the rooms are built, so that the points are still at hand. Reading them back from the graphics card would take seconds.
 func gather() -> void:
 	Kit.keep = false
+	var jobs: Array[Dictionary] = []
 	for room: StringName in VisibleRooms.NODES:
 		var root := World.house.get_node_or_null(NodePath(VisibleRooms.NODES[room])) as Node3D
 		if root == null or root.has_meta(&"gathered"): continue
 		root.set_meta(&"gathered", true)
-		_gather([root], root, BIT[room])
+		jobs.append(_gather([root], root, BIT[room]))
+		_gather_leaves(root.find_children("*", "Leaf", true, false), root, BIT[room])
 	var rest: Array[Node] = []
 	for n in World.house.get_children():
 		if n is Node3D and n != World.house.garden and not n is Door and not n.has_meta(&"gathered"): rest.append(n)
-	_gather(rest, World.house, 1)
+	jobs.append(_gather(rest, World.house, 1))
+	_gather_leaves(World.house.get_children().filter(func(n: Node) -> bool: return n is Door), World.house, 1)
+	var all := WorkerThreadPool.add_group_task(func(i: int) -> void: jobs[i].parts = ShadowCells.cut(jobs[i].v, jobs[i].tri), jobs.size(), -1, true)
+	WorkerThreadPool.wait_for_group_task_completion(all)
+	for j in jobs:
+		for p: Array in j.parts:
+			var i := ShadowCells.caster(p[0], p[1], j.bit)
+			i.name = "RoomShadow"
+			(j.home as Node3D).add_child(i, true)
 	for g: Node in World.house.find_children("*", "MeshInstance3D", true, false):
 		if g.has_meta(&"kit"): g.remove_meta(&"kit")
 		if g.has_meta(&"dark"): g.remove_meta(&"dark")
 
 
-## roots: where to look. home: the node that gets the new mesh.
-func _gather(roots: Array[Node], home: Node3D, bit: int) -> void:
+## roots: where to look. home: the node that gets the new meshes. Returns what is to be cut into cells.
+func _gather(roots: Array[Node], home: Node3D, bit: int) -> Dictionary:
 	var v := PackedVector3Array()
 	var tri := PackedVector3Array()
 	var back := home.global_transform.affine_inverse()
@@ -67,36 +84,50 @@ func _gather(roots: Array[Node], home: Node3D, bit: int) -> void:
 	for r in roots: list.append_array(([r] if r is MeshInstance3D else []) + r.find_children("*", "MeshInstance3D", true, false))
 	for m: MeshInstance3D in list:
 		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or m.layers != 1 or not m.is_visible_in_tree() or _moves(m, home): continue
-		var x := back * m.global_transform
-		if m.has_meta(&"dark"):
-			var d: Array = m.get_meta(&"dark")
-			tri.append_array(_shift(_triples(d[1]) if m.mesh.surface_get_material(0) == null else both_sides(_triples(d[1])), v.size()))
-			v.append_array(x * (d[0] as PackedVector3Array))
-		elif m.has_meta(&"kit"):
-			var k: Kit = m.get_meta(&"kit")
-			for mat: Material in k._bufs:
-				if _is_clear(mat): continue
-				var b: Kit.Buf = k._bufs[mat]
-				tri.append_array(_shift(both_sides(b.tri) if is_two_sided(mat) else b.tri, v.size()))
-				v.append_array(x * b.v)
-		else: continue
+		var p := _points(m)
+		if p.is_empty(): continue
+		tri.append_array(_shift(p[1], v.size()))
+		v.append_array(back * m.global_transform * (p[0] as PackedVector3Array))
 		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY: m.queue_free()
 		else: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if home != World.house: paint(home, bit)
-	if v.is_empty(): return
-	var a := []
-	a.resize(Mesh.ARRAY_MAX)
-	a[Mesh.ARRAY_VERTEX] = v
-	a[Mesh.ARRAY_INDEX] = PackedInt32Array(Array(tri.to_byte_array().to_float32_array()))
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-	var i := MeshInstance3D.new()
-	i.name = "RoomShadow"
-	i.mesh = mesh
-	i.layers = bit
-	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	home.add_child(i)
+	return {"home": home, "bit": bit, "v": v, "tri": tri, "parts": []}
+
+
+## Points and triangles of the shadow of a mesh in its own space. Empty when it was not built with a Kit.
+static func _points(m: MeshInstance3D) -> Array:
+	if m.has_meta(&"dark"):
+		var d: Array = m.get_meta(&"dark")
+		return [d[0], _triples(d[1]) if m.mesh.surface_get_material(0) == null else both_sides(_triples(d[1]))]
+	if not m.has_meta(&"kit"): return []
+	var k: Kit = m.get_meta(&"kit")
+	var v := PackedVector3Array()
+	var tri := PackedVector3Array()
+	for mat: Material in k._bufs:
+		if _is_clear(mat): continue
+		var b: Kit.Buf = k._bufs[mat]
+		tri.append_array(_shift(both_sides(b.tri) if is_two_sided(mat) else b.tri, v.size()))
+		v.append_array(b.v)
+	return [v, tri]
+
+
+## Doors, drawers and lids of a room share a shadow while they stand still, see LeafShadows.
+func _gather_leaves(leaves: Array[Node], home: Node3D, bit: int) -> void:
+	var things: Array[Array] = []
+	for leaf: Node3D in leaves:
+		var own: Array[MeshInstance3D] = []
+		var v := PackedVector3Array()
+		var tri := PackedVector3Array()
+		for m: MeshInstance3D in leaf.find_children("*", "MeshInstance3D", true, false):
+			if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or (m.layers & ~(ROOMS | 1)) != 0 or not m.is_visible_in_tree() or _moves(m, leaf): continue
+			var p := _points(m)
+			if p.is_empty(): continue
+			tri.append_array(_shift(p[1], v.size()))
+			v.append_array(leaf.global_transform.affine_inverse() * m.global_transform * (p[0] as PackedVector3Array))
+			if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY: m.set_meta(&"only_shadow", true)
+			own.append(m)
+		if not v.is_empty(): things.append([leaf, own, v, tri])
+	if things: LeafShadows.of(things, home, bit)
 
 
 ## Cloth and leaves throw a shadow from both sides, all other things only from the side that one sees: a lamp shines out through its own housing.
@@ -179,14 +210,30 @@ func _set_on(yes: bool) -> void:
 	_row = [-1, -1]
 	if not yes and World.light:
 		for l: DirectionalLight3D in [World.light.sun, World.light.moon]: l.shadow_caster_mask = EVERYTHING
+		for id: StringName in World.light.lamps: World.light.lamps[id].light.shadow_caster_mask |= ROOMS
 
 
 # =====================================================================  where sun and moon shine
 func _process(_delta: float) -> void:
 	_look_after(12)
 	if not on or World.light == null: return
+	_ask_lamp()
 	_ask(0, World.light.sun)
 	_ask(1, World.light.moon)
+
+
+## A lamp draws no shadow for things in a room that its light cannot reach. One lamp in every picture: a door that has just begun to open lets nearly nothing through.
+func _ask_lamp() -> void:
+	var ids: Array = World.light.lamps.keys()
+	if ids.is_empty() or World.house.view == null: return
+	_lamp = (_lamp + 1) % ids.size()
+	var light: Light3D = World.light.lamps[ids[_lamp]].light
+	if not light.visible or not light is OmniLight3D: return
+	var rooms := 0
+	for r: StringName in World.house.view.reached(light.global_position): rooms |= BIT[r]
+	var mask := light.shadow_caster_mask | ROOMS                  # the other layers are not ours: LivingShade takes the shades out
+	if rooms: mask &= ~(ROOMS & ~rooms)
+	if light.shadow_caster_mask != mask: light.shadow_caster_mask = mask
 
 
 func _ask(i: int, light: DirectionalLight3D) -> void:
@@ -200,13 +247,13 @@ func _ask(i: int, light: DirectionalLight3D) -> void:
 		_row[i] = 0
 		_found[i] = 0
 		if all: _before[i] = 0
-	var n := _windows.size() * ROWS
+	var n := _windows.size() * STEPS
 	while _row[i] < n:
-		var w := _windows[_row[i] / ROWS]
+		var w := _windows[_row[i] / STEPS]
 		if (w.frame as Transform3D).basis.z.dot(to) > -0.01:       # the sun stands behind this wall
-			_row[i] = (_row[i] / ROWS + 1) * ROWS
+			_row[i] = (_row[i] / STEPS + 1) * STEPS
 			continue
-		_found[i] |= _shine(w, _row[i] % ROWS, _asked[i])
+		_found[i] |= _shine(w, _row[i] % STEPS, _asked[i])
 		_row[i] += 1
 		if not all: break
 	if _row[i] >= n:
@@ -218,18 +265,21 @@ func _ask(i: int, light: DirectionalLight3D) -> void:
 	if light.shadow_caster_mask != mask: light.shadow_caster_mask = mask
 
 
-## The rooms that one row of rays goes through. Doors count as open.
-func _shine(w: Dictionary, row: int, to: Vector3) -> int:
+## The rooms that a few rays go through: one row of the window, one of the directions side by side. Doors count as open.
+func _shine(w: Dictionary, step: int, to: Vector3) -> int:
 	var rooms := 0
 	var f: Transform3D = w.frame
+	var high := lerpf(w.sill + 0.02, w.head, (step / FAN.size()) / (ROWS - 1.0))
+	var way := -to.rotated(Vector3.UP, FAN[step % FAN.size()])
 	for c in COLUMNS:
-		var p := f * Vector3((c / (COLUMNS - 1.0) - 0.5) * w.wide, lerpf(w.sill + 0.02, w.head, row / (ROWS - 1.0)), 0.02)
-		for side: float in FAN:
-			var way := -to.rotated(Vector3.UP, side)
-			var hit := World.ray(p, p + way * 15.0, World.L_WORLD)
-			var long := 15.0 if hit.is_empty() else p.distance_to(hit.position)
-			var s := 0.0
-			while s < long + 0.2:
-				rooms |= BIT.get(Plan.room_at(p + way * minf(s, long)), 0)
-				s += 0.2
+		var p := f * Vector3((c / (COLUMNS - 1.0) - 0.5) * w.wide, high, 0.02)
+		var hit := World.ray(p, p + way * 15.0, World.L_WORLD)
+		var end: Vector3 = p + way * 15.0 if hit.is_empty() else hit.position
+		for bit: int in _boxes:
+			if rooms & bit == 0 and _touches(_boxes[bit], p, end): rooms |= bit
 	return rooms
+
+
+static func _touches(boxes: Array, from: Vector3, to: Vector3) -> bool:
+	for b: AABB in boxes: if b.intersects_segment(from, to): return true
+	return false

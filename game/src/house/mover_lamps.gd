@@ -19,7 +19,7 @@ var _age := 0.0
 static func add(root: Node3D, bit: int, mid: float) -> void:
 	var me := World.light.get_node_or_null("MoverLamps") as MoverLamps if World.light else null
 	if me == null: return
-	me.movers.append({"root": root, "bit": bit, "mid": mid, "own": {}, "twins": {}, "next": 0, "sight": {}, "bright": 0.0, "wait": 0.0})
+	me.movers.append({"root": root, "bit": bit, "mid": mid, "own": {}, "twins": {}, "next": 0, "sight": {}, "bright": 0.0, "wait": 0.0, "since": 0.0})
 	me._layers()
 
 
@@ -42,8 +42,14 @@ func _process(delta: float) -> void:
 		_age = 0.0
 		_layers()
 	for i in range(movers.size() - 1, -1, -1):
-		if is_instance_valid(movers[i].root): _choose(movers[i], delta)
-		else: _forget(i)
+		if not is_instance_valid(movers[i].root):
+			_forget(i)
+			continue
+		var m := movers[i]
+		m.since += delta
+		if (Engine.get_process_frames() + i) % 2: continue       # cat and human take turns, that saves 0.6 ms in every picture
+		_choose(m, m.since)
+		m.since = 0.0
 
 
 func _choose(m: Dictionary, delta: float) -> void:
@@ -57,12 +63,16 @@ func _choose(m: Dictionary, delta: float) -> void:
 	for id: StringName in World.light.lamps:
 		var l: Dictionary = World.light.lamps[id]
 		var light: Light3D = l.light
+		if not light.visible:
+			m.sight.erase(id)
+			if m.twins.has(id): m.twins[id].light.visible = false
+			continue
 		var power := 0.0
-		if light.visible and light is OmniLight3D:
+		if light is OmniLight3D:
 			var d := light.global_position.distance_to(at)
 			var edge := maxf(1.0 - pow(d / l.reach, 4.0), 0.0)
 			power = light.light_energy * edge * edge / maxf(d * d, 0.04)
-		if power > 0.0 and (list.size() == m.next or not m.sight.has(id)): _peer(m, id, at, light.global_position)
+		if power > 0.0 and (list.size() == m.next or list.size() == m.next + 1 or not m.sight.has(id)): _peer(m, id, at, light.global_position)
 		else: m.sight[id] = m.sight.get(id, 0.0) - delta
 		best = maxf(best, power)
 		var worth: bool = power > FAINT * m.bright * (0.7 if m.own.has(id) else 1.0) and m.sight[id] > 0.0 or not on
@@ -80,10 +90,10 @@ func _choose(m: Dictionary, delta: float) -> void:
 		var mask: int = light.light_cull_mask | bit if own else light.light_cull_mask & ~bit
 		if mask != light.light_cull_mask: light.light_cull_mask = mask
 		_twin(m, id, light as OmniLight3D, not own and power > best * WEAK, delta)
-	m.next = (m.next + 1) % maxi(list.size(), 1)
+	m.next = (m.next + 2) % maxi(list.size(), 1)
 
 
-## Can the lamp see any part of the mover? Five rays, one lamp per picture.
+## Can the lamp see any part of the mover? Five rays, two lamps every second picture: all of them have their turn before HOLD is over.
 func _peer(m: Dictionary, id: StringName, at: Vector3, lamp: Vector3) -> void:
 	var space := get_viewport().world_3d.direct_space_state
 	var aside := (lamp - at).cross(Vector3.UP).normalized() * 0.2

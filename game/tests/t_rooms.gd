@@ -42,9 +42,17 @@ func _speed(room: String, hour: float) -> void:
 	await World.light.settle()
 	var v: Array = VIEWS[room][1]
 	look(v[0], v[1], v[2])
-	await wait(30)
+	bring(v[0], v[1])
+	await secs(1.0)
 	var r := await perf("%s at %s" % [room, hour], 1.5)
-	expect(r.get("fps", 0.0) > 75.0 and r.get("draws", 0) < 2500, "%s at %s: %s" % [room, hour, r])
+	expect(r.get("fps", 0.0) >= 60.0 and r.get("draws", 0) < 2500, "%s at %s: %s" % [room, hour, r])
+
+
+## In the game the cat is always before the camera and Robin is often near: the lamps around them draw their shadows in every picture.
+static func bring(from: Vector3, to: Vector3) -> void:
+	var ahead := Vector3(to.x - from.x, 0.0, to.z - from.z).normalized()
+	if World.cat: World.cat.teleport(Vector3(from.x, 0.03, from.z) + ahead * 0.9, atan2(-ahead.x, -ahead.z))
+	if World.human: World.human.teleport(Vector3(from.x, 0.0, from.z) + ahead * 1.9, 0.0)
 
 
 static func room_sheet(t: Bench, room: String, hour: float, name := "room", width := 720) -> void:

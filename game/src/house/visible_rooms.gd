@@ -79,20 +79,28 @@ func look(eye: Vector3) -> void:
 	var r := Plan.room_at(eye)
 	if r == &"outside":
 		for q: StringName in Plan.ROOMS: seen[q] = true
-	else: _walk(r, Vector2(eye.x, eye.z), 0.0, PI, [r])
+	else: _walk(seen, r, Vector2(eye.x, eye.z), 0.0, PI, [r])
 	_lamps()
 
 
+## The rooms that light from this place can reach, or nothing when it is outside. Light goes the same ways as a look.
+func reached(from: Vector3) -> Dictionary:
+	var found := {}
+	var r := Plan.room_at(from)
+	if r != &"outside": _walk(found, r, Vector2(from.x, from.z), 0.0, PI, [r])
+	return found
+
+
 ## mid and half: the cone of view in this room, radians.
-func _walk(room: StringName, eye: Vector2, mid: float, half: float, way: Array) -> void:
-	seen[room] = true
+func _walk(found: Dictionary, room: StringName, eye: Vector2, mid: float, half: float, way: Array) -> void:
+	found[room] = true
 	if way.size() > 6: return
 	for l: Array in _links.get(room, []):
 		if way.has(l[0]) or not is_open(l[3]): continue
 		var a: Vector2 = l[1] - eye
 		var b: Vector2 = l[2] - eye
 		if Geometry2D.get_closest_point_to_segment(eye, l[1], l[2]).distance_to(eye) < 0.25:
-			_walk(l[0], eye, 0.0, PI, way + [l[0]])       # the eye is in the opening
+			_walk(found, l[0], eye, 0.0, PI, way + [l[0]])       # the eye is in the opening
 			continue
 		var center := (a.normalized() + b.normalized()).angle()
 		var width := absf(angle_difference(a.angle(), b.angle())) * 0.5
@@ -100,7 +108,7 @@ func _walk(room: StringName, eye: Vector2, mid: float, half: float, way: Array) 
 		var low := maxf(-half, off - width)
 		var high := minf(half, off + width)
 		if low >= high: continue
-		_walk(l[0], eye, mid + (low + high) * 0.5, (high - low) * 0.5, way + [l[0]])
+		_walk(found, l[0], eye, mid + (low + high) * 0.5, (high - low) * 0.5, way + [l[0]])
 
 
 func _show(room: StringName, yes: bool) -> void:
