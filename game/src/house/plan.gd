@@ -104,6 +104,15 @@ static func station(name: StringName, at: Transform3D, pose: StringName = &"stan
 	stations[name] = {"at": at, "pose": pose}
 
 
+## Loose things that lie, stand or hang in the rooms. Room code lists them with Plan.loose_thing("mug", at, {"color": ...}), the props module makes real bodies of them.
+## at: middle of the underside, turned as it should stand. options: color, title, size, holds, worth, text ... (see Props)
+static var loose: Array[Dictionary] = []
+
+
+static func loose_thing(kind: StringName, at: Transform3D, options := {}) -> void:
+	loose.append({"kind": kind, "at": at, "options": options})
+
+
 static func room_at(p: Vector3) -> StringName:
 	for r: StringName in ROOMS:
 		if (ROOMS[r] as Rect2).has_point(Vector2(p.x, p.z)): return r
