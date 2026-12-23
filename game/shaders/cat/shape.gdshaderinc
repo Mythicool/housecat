@@ -8,8 +8,8 @@
 // --- the trunk: slices along z. x: z, y: top, z: bottom, w: half width.  TRUNK_WIDE: height of the widest place.
 const int TRUNK_N = 11;
 const vec4 TRUNK[TRUNK_N] = vec4[](
-	vec4(-124, 217, 146, 35), vec4(-105, 233, 127, 43), vec4(-80, 242, 118, 47.5), vec4(-50, 241, 114, 49.5), vec4(-15, 237, 112.5, 51.5),
-	vec4(20, 236, 113, 51.5), vec4(55, 237, 117, 49.5), vec4(90, 239, 125, 47.5), vec4(125, 238, 141, 45), vec4(150, 231, 153, 40), vec4(168, 218, 170, 28));
+	vec4(-124, 217, 157, 35), vec4(-105, 233, 138.5, 43), vec4(-80, 242, 126.5, 47.5), vec4(-50, 241, 118, 49.5), vec4(-15, 237, 116.5, 51.5),
+	vec4(20, 236, 117, 51.5), vec4(55, 237, 123, 49.5), vec4(90, 239, 129.5, 47.5), vec4(125, 238, 145, 45), vec4(150, 231, 153, 40), vec4(168, 218, 170, 28));
 const float TRUNK_WIDE[TRUNK_N] = float[](182, 178, 176, 172, 170, 171, 176, 184, 190, 192, 194);
 
 // --- the head: slices along z, measured from the middle between the eyes.
@@ -124,8 +124,8 @@ float front_leg(vec3 q) {
 	float d = flat_cone(q, vec3(21, 233, -86), vec3(34, 190, -124), 12.0, 17.0, normalize(vec3(1, 0.25, 0)), 0.72);     // shoulder blade
 	d = smin(d, flat_cone(q, vec3(36, 186, -124), vec3(36, 130, -72), 19.0, 14.5, vec3(1, 0, 0), 0.85), 5.0);           // upper arm
 	d = smin(d, flat_cone(q, vec3(26, 212, -62), vec3(35, 138, -60), 16.0, 12.5, vec3(1, 0, 0), 0.75), 5.0);            // triceps
-	d = smin(d, cone(q, J_FOREARM + vec3(0, 2, 2), J_HAND + vec3(0, 4, 0), 16.0, 9.2), 4.0);
-	d = smin(d, ell(q - vec3(37.0, 106.0, -73.0), vec3(14.6, 30.0, 16.5)), 5.0);                                         // muscle below the elbow
+	d = smin(d, cone(q, J_FOREARM + vec3(0, 2, 2), J_HAND + vec3(0, 4, 0), 15.0, 8.4), 4.0);
+	d = smin(d, ell(q - vec3(37.0, 106.0, -73.0), vec3(13.8, 29.0, 15.2)), 5.0);                                         // muscle below the elbow
 	d = smin(d, cone(q, J_HAND, J_TOES + vec3(0, 4, 2), 9.6, 11.0), 2.5);
 	return d;
 }
@@ -153,9 +153,9 @@ float paw(vec3 q, float back) {
 }
 
 float hind_leg(vec3 q) {
-	float d = flat_cone(q, vec3(23, 194, 130), vec3(39, 134, 78), 36.0, 22.0, vec3(1, 0, 0), 0.74);                     // thigh
-	d = smin(d, flat_cone(q, vec3(20, 188, 152), vec3(36, 110, 122), 25.0, 15.0, vec3(1, 0, 0), 0.84), 8.0);             // hamstrings
-	d = smin(d, cone(q, J_SHIN + vec3(-1, -1, 3), J_HOCK + vec3(0, 3, -1), 18.0, 9.2), 5.0);
+	float d = flat_cone(q, vec3(23, 194, 130), vec3(38.5, 134, 78), 36.0, 20.5, vec3(1, 0, 0), 0.665);                     // thigh
+	d = smin(d, flat_cone(q, vec3(20, 188, 152), vec3(36, 110, 122), 25.0, 14.0, vec3(1, 0, 0), 0.78), 8.0);             // hamstrings
+	d = smin(d, cone(q, J_SHIN + vec3(-1.5, -1, 3), J_HOCK + vec3(0, 3, -1), 17.3, 9.2), 5.0);
 	d = smin(d, flat_cone(q, vec3(38, 120, 106), vec3(35, 80, 150), 13.5, 5.5, vec3(1, 0, 0), 0.8), 4.0);               // calf
 	d = smin(d, cone(q, J_HOCK, vec3(35, 74, 158), 8.2, 5.6), 1.5);                                                     // heel
 	d = smin(d, cone(q, J_HOCK + vec3(0, -2, 0), J_FOOT + vec3(0, 4, 2), 9.0, 10.5), 2.5);
@@ -170,18 +170,18 @@ float tail(vec3 p) {
 float body(vec3 p) {
 	vec3 q = vec3(abs(p.x), p.yz);
 	float d = trunk(p);
-	d = smin(d, ell(p - vec3(0, 174, -118), vec3(34, 35, 26)), 7.0);                    // breast
+	d = smin(d, ell(p - vec3(0, 174, -118), vec3(34, 28, 24)), 5.0);                    // breast
 	d = smin(d, ell(p - vec3(0, 197, 142), vec3(42, 38, 35)), 6.0);                     // rump
-	d = smin(d, ell(p - vec3(0, 134, 80), vec3(26, 15, 36)), 6.0);                      // loose belly skin
+	d = smin(d, ell(p - vec3(0, 136, 78), vec3(26, 13, 36)), 6.0);                      // loose belly skin
 	g_trunk = d;
 	float neck = cone(p, vec3(0, 202, -104), EYES + vec3(0, -14, 44), 45.0, 33.5);
-	neck = smin(neck, cone(p, vec3(0, 174, -118), EYES + vec3(0, -24, 27), 34.0, 26.0), 8.0);
-	g_trunk = smin(g_trunk, neck, 10.0);
+	neck = smin(neck, cone(p, vec3(0, 174, -118), EYES + vec3(0, -24, 27), 28.0, 25.5), 5.0);
+	g_trunk = smin(g_trunk, neck, 7.0);
 	g_head = head(p - EYES);
 	g_front = front_leg(q);
 	g_front = smin(g_front, paw(q - vec3(J_TOES.x, 0.0, J_TOES.z), 2.0), 2.6);
 	g_front = smin(g_front, ell(q - vec3(J_HAND.x - 9.0, 27.0, J_HAND.z - 4.0), vec3(3.4, 4.6, 4.0)), 0.6);          // dew claw
-	g_front = smin(g_front, ell(q - vec3(J_HAND.x, 33.0, J_HAND.z + 8.4), vec3(3.6, 4.0, 3.0)), 0.6);               // pad of the wrist
+	g_front = smin(g_front, ell(q - vec3(J_HAND.x, 33.0, J_HAND.z + 7.4), vec3(3.6, 4.0, 3.0)), 0.6);               // pad of the wrist
 	g_hind = hind_leg(q);
 	g_hind = smin(g_hind, paw(q - vec3(J_FOOT.x, 0.0, J_FOOT.z), -2.0), 2.6);
 	g_tail = tail(p);

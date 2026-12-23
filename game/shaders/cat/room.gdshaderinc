@@ -4,7 +4,7 @@
 // coat as a whole to the brightness of a matte card with the colour fur_color, in the sun and in the shade (measured by tests/t_cat_looks.gd).
 uniform float SOFT_GAIN = 2.35;
 uniform float LAMP_GAIN = 1.0;
-uniform float SUN_GAIN = 1.15;
+uniform float SUN_GAIN = 0.95;
 // The eye of a person knows that the cat is gray, also in yellow light. A picture does not know it and shows a brown cat. So part of the colour of the light is left out.
 uniform float GRAY_EYE = 0.3;
 vec3 seen_light(vec3 c) { return mix(c, vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), GRAY_EYE); }
