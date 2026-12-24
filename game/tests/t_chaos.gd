@@ -605,6 +605,7 @@ func _part_pairs() -> void:
 func _calm_pair() -> float:
 	Catnip.now.stop(true)
 	if Council.now.is_on(): Council.now._break_off()
+	World.clock.set_time(11.0)                            # the gifts still lie there, and at night the council would come again
 	TalkingCan.now.quiet()
 	if RoastChicken.now and RoastChicken.now.held: RoastChicken.now._let_go(cat)
 	var t := await _calm()
