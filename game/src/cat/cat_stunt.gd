@@ -77,7 +77,7 @@ func lands(fall_speed: float, _height: float, what: Object) -> bool:
 	var first := soft > CatBounce.FUN and fall_speed > 1.0 and cat.has_meta(&"first_bounce")          # so that everybody finds out what a sofa can do (Hud)
 	if first: cat.remove_meta(&"first_bounce")
 	if soft > 0.0 and clean and (first or fall_speed > 1.2 and cat.wants_jump()):
-		_bounce(what, soft, fall_speed)
+		_bounce(what, soft, fall_speed, 0.12 if first else 0.95)          # the first one goes straight up, so that the cat comes down on the sofa again
 		return true
 	if clean:
 		_new_flight()
@@ -264,10 +264,10 @@ func _count_bowled(list: Dictionary, over: bool) -> void:
 # --- trampolines ---
 
 ## The jump key is held, and what the paws touch is soft.
-func _bounce(what: Object, soft: float, fall_speed: float) -> void:
+func _bounce(what: Object, soft: float, fall_speed: float, keep := 0.95) -> void:
 	var v := CatBounce.up(fall_speed, soft, row)
-	var flat := cat.leap.flat_speed() * 0.95
-	if cat.wish.length() > 0.2 and not spin.on: flat = flat.lerp(cat.wish * maxf(flat.length(), 1.7), 0.7)
+	var flat := cat.leap.flat_speed() * keep
+	if keep > 0.5 and cat.wish.length() > 0.2 and not spin.on: flat = flat.lerp(cat.wish * maxf(flat.length(), 1.7), 0.7)
 	cat.jump_is_used()
 	_new_flight(row + 1)
 	cat.leap.fall(flat, v)

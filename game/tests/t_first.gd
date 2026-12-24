@@ -3,7 +3,7 @@ extends CatBench
 ##   TAG=p1 bash tools/gd.sh 330 --resolution 1280x720 -- --auto=t_first --ui --mind --only=start
 ## Parts: start (three minutes after the eyes open)   bell (the first charm)   pages (keys, notes with the red tab, second leaf)   pad (a button for every key)
 
-const EVERY := 10.0
+var EVERY := float(World.arg("every", "10"))
 var cat: Cat
 var robin: Human
 var sim: Sim
@@ -109,7 +109,9 @@ func _follow(id: String) -> void:
 			release("forward")
 		"run":
 			hold("run")
-			await secs(1.6)
+			hold("forward")
+			await secs(1.8)
+			release("forward")
 			release("run")
 		"slide":
 			hold("sneak")
@@ -269,3 +271,31 @@ func _part_pad() -> void:
 			if used.has(b): expect(false, "%s and %s share a button" % [a, used[b]])
 			used[b] = a
 	expect(Controls.MAP.charm[1][0] < JOY_BUTTON_MISC1, "every pad has the button of the charm")
+
+
+## From the cat bed to the first bell with keys only: hold "sense", walk where the mark is, jump, and use what hangs on the collar now.
+func _part_bell() -> void:
+	first.clear()
+	await _begin()
+	await secs(3.0)
+	await press("sense", 1.2)
+	film.append(await picture(480))
+	_aim(60.0)
+	var bell: LostBells.Bell = Charms.me.bells.by_id("shelf")
+	print("    way: ", await bot.walk_to(Vector3(-6.05, 0.02, -2.1), 0.15), " at %.1f" % seconds)
+	for i in 5:
+		if first.has("charm"): break
+		await until_(func() -> bool: return not _busy)
+		await bot.look_at(bell.global_position)
+		await secs(0.3)
+		await bot.leap()
+		if cat.global_position.y > 1.0: await bot.walk(bell.global_position, 0.05, false, 2.0)
+		await secs(0.8)
+		if not first.has("charm") and cat.global_position.y < 0.1: await bot.walk(Vector3(-6.05, 0, -2.1), 0.1, false, 3.0)
+	expect(first.get("charm", 999.0) < 600.0, "the first charm on the collar after %.1f s" % first.get("charm", 999.0))
+	expect(sim.wishes.done.has("bell"), "and the wish for it came true")
+	await until_(func() -> bool: return hud._learned("charm") > 0 or seconds > first.get("charm", seconds) + 25.0)
+	expect(hud._learned("charm") > 0, "the screen says how to use it, and it is used")
+	await secs(1.0)
+	film.append(await picture(480))
+	paste("bell", film, 4)
