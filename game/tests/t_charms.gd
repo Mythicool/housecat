@@ -158,9 +158,10 @@ func _way_lamp() -> void:
 	for i in 4:
 		await stand(Vector3(-3.55, 0.02, 2.2), PI * 0.5)
 		await up_to(Vector3(-4.60, 0.46, 2.2), 0.5)
-		await bot.look(CatBot.yaw_to(cat.global_position, l.global_position))
 		hold("jump")
-		await bot.until(func() -> bool: return cat.stunt.row >= 3 and cat.velocity.y > 2.0, 5.0)
+		await bot.until(func() -> bool: return cat.stunt.row >= 2 and cat.velocity.y > 2.0, 5.0)
+		await bot.look(CatBot.yaw_to(cat.global_position, l.global_position))
+		await bot.until(func() -> bool: return cat.stunt.row >= 3 and cat.velocity.y > 2.0, 3.0)
 		hold("forward")
 		await bot.until(func() -> bool: return has("lamp") or cat.mode == Cat.Mode.GROUND, 2.5)
 		print("        %d bounces, at %s, %s on the lamp" % [cat.stunt.row, cat.global_position.snappedf(0.01), "is" if l.rider else "is not"])
@@ -353,6 +354,7 @@ func _part_meow() -> void:
 	for i in 120:
 		best = maxf(best, cat.global_position.x)
 		await bot.ticks()
+	print("        mode %d %s, Robin at %s" % [cat.mode, cat.global_position.snappedf(0.01), World.human.global_position.snappedf(0.1) if World.human else Vector3.ZERO])
 	expect(best > 2.6, "limp it flies backwards through a door, to x = %.2f, door at %.0f degrees" % [best, rad_to_deg(door.angle)])
 	await tap("jump")
 
@@ -526,6 +528,7 @@ func _part_dot() -> void:
 		if vase.is_broken or vase.global_position.distance_to(Vector3(-2.6, 0.03, 1.55)) > 0.05: break
 		await bot.look_at(Vector3(-2.6, 0.03, 1.5))
 		await bot.ticks(40)
+		print("        dot %s, Robin %s in %s, caught %d, mug %s, cat %s" % [(d.spot as Vector3).snappedf(0.01), h.global_position.snappedf(0.01), h.mind.activity, d.caught, vase.global_position.snappedf(0.01), cat.global_position.snappedf(0.01)])
 	var gone := vase.is_broken or vase.global_position.distance_to(Vector3(-2.6, 0.03, 1.55)) > 0.05 or vase.who == &"cat"
 	expect(gone and d.caught > 0, "what stands there goes, and it was the cat: caught %d, mug %s" % [d.caught, vase.global_position.snappedf(0.01)])
 	d.left = maxf(d.left, 8.0)
@@ -584,7 +587,8 @@ func _part_heavy() -> void:
 	if not Sled.all.is_empty():
 		var sled: Sled = Sled.all[0]
 		sled._put(sled.home)
-		await stand(sled.global_position + Vector3(0, 0.02, -0.7))
+		sled._put(Transform3D(sled.home.basis, HOME - Vector3.UP * 0.02))
+		await stand(HOME + Vector3.UP * 0.05)
 		sled.mount(cat)
 		charms.all[&"heavy"].rest = 0.0
 		await tap()

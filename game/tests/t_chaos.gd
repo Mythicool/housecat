@@ -399,7 +399,7 @@ func _begin(id: String) -> bool:
 			cat.acts.rest = &"sleep"
 			return cat.mode == Cat.Mode.GROUND
 		"diary":
-			(World.ui as Ui).show_diary({"day": 1, "points": 10, "best": "", "lines": ["x"]})
+			(World.ui as Ui).show_diary(Diary.write(sim))
 			return World.state == &"paused"
 		"title":
 			World.set_state(&"title")
