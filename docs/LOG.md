@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-23, T13 third session: the first five minutes, speed, and the review by Codex
+- Repaired: a life that was opened in the title made Robin hurry through the whole day, so a new person met nobody. The title shows the real hour, and the clock then went back to 7:12.
+- Built: the key V works (it was on the page of the keys and did nothing). Colours of a cat, sounds through walls, and marks for the wish on the note, the human and urgent needs (`Whereabouts`, `Scents`). A fifth hint teaches it.
+- Decision: day 1 has a fixed order: mug, slow push, glass, box, zoomies. Points no longer push the wish from the note.
+- Repaired: Robin's floor map is made by another thread (182 ms before, now at most 1.5 ms per tick). All 11 points of Codex were real: vet, second parcel, mugs, diary lost in a pause, and what a saved life forgot (words, feelings, last points, a running event).
+- Proof: `t_whole` first, where, speed, five real-time pieces, 7:00 to 22:30 and 20:00 to 8:00. Gate, export and `play_build` ok. 64 to 87 pictures per second at 2560 x 1440 with everything on.
+- Not ok: `t_mind --only=day` misses two short rows, as before this session. Not done: several days in a row.
+- Lesson: `weakref()` gives a Variant, `var x := weakref(y)` does not compile here. I committed that once without reading the check, the next commit repairs it.
+
 ## 2026-12-23, T13 second session: every wish on the note can come true (goes on, see STATE in `docs/briefs/T13.md`)
 - Built: `WishList.PROVEN`. Only wishes that came true in a test reach the note: 93 of 93 small ones, 14 of 15 plans. "Flood" is left out.
 - Repaired in the game: when a gift or box came while Robin sat, the floor map was made from the seat and stayed empty, and Robin could not walk any more. "Scratch" hid "Curl up in the box". The warm towels were not warm. A crime with eye contact did not count as one with a witness. The floor counted as a soft place.
