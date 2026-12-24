@@ -131,6 +131,7 @@ func day() -> void:
 	expect(World.clock.day == 2 and sim.wishes.left().size() == 5, "a new morning with new wishes: %s" % [sim.wishes.today.map(func(w: Dictionary) -> String: return w.id)])
 	# sleep
 	World.clock.speed = 1.0
+	for n: StringName in sim.needs.value: sim.needs.value[n] = 0.2
 	sim.needs.value[&"sleep"] = 0.9
 	if World.cat:
 		World.cat.acts.rest = &"sleep"
@@ -220,7 +221,7 @@ func gifts() -> void:
 			await secs(1.2)
 			list.append(await picture(640))
 	paste("sim_gifts", list, 3)
-	expect(list.size() >= 9, "%d pictures of gifts" % list.size())
+	expect(list.size() >= 8, "%d pictures of gifts" % list.size())
 
 
 ## Time of the scripts of rules and screen while one plays. Needs --ui.

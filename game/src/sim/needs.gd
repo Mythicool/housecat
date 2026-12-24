@@ -121,6 +121,7 @@ func _tell() -> void:
 
 ## What happens when nobody listens to the body.
 func _ignored(dt: float) -> void:
+	if cat.pose == &"sleep": return
 	for n: StringName in value:
 		if value[n] < 0.995:
 			_odd[n] = 12.0
@@ -178,8 +179,9 @@ func _nap(dt: float) -> void:
 		napping = false
 		_woke()
 	var want := FAST if napping else 1.0
+	var mine := napping or _speed > 1.0                 # else somebody else may have set the clock
 	_speed = move_toward(_speed, want, dt * (9.0 if napping else 60.0))
-	if World.clock and (napping or World.clock.speed != 1.0) and World.clock.running: World.clock.speed = _speed
+	if mine and World.clock and World.clock.running: World.clock.speed = _speed
 	if napping: nap_hours += dt / 60.0 * _speed
 	var eyes: Variant = World.ui.get("eyes") if World.ui else null
 	if eyes and World.state == &"playing" and (napping or _lids > 0.0):

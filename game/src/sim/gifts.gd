@@ -93,8 +93,10 @@ static func _nest(at: Transform3D, words: String, wide: float) -> void:
 
 static func _box(room: StringName, turn: int) -> void:
 	var at: Variant = _place(room, Vector3(0.60, 0.40, 0.56), turn)
-	if at == null: return
-	DETAILS._box(_root("GiftBox", room), Transform3D(Basis(), at), Vector3(0.58, 0.36, 0.55), true)
+	if at == null or World.get_tree().get_nodes_in_group(&"gift_box").size() >= 4: return
+	var root := _root("GiftBox", room)
+	root.add_to_group(&"gift_box")
+	DETAILS._box(root, Transform3D(Basis(), at), Vector3(0.58, 0.36, 0.55), true)
 	_nest(Transform3D(Basis(Vector3.UP, 0.7), (at as Vector3) + Vector3.UP * 0.02), "Curl up in the box", 0.42)
 
 
@@ -180,10 +182,10 @@ static func dress(collar: StringName, head: StringName) -> void:
 	_worn.bone_name = "head"
 	var k := Kit.new()
 	if head == &"hat":
-		var red := KitchenParts.m(k, &"velvet", Color(0.62, 0.06, 0.07))
+		var red := KitchenParts.m(k, &"cotton", Color(0.62, 0.05, 0.06))
 		var wool := KitchenParts.m(k, &"terry", Color(0.96, 0.95, 0.92))
 		var spine := []
-		for i in 9: spine.append(Vector3(0.012 * pow(i / 8.0, 2.0) * 2.2, 0.066 * sin(i / 8.0 * 1.9), 0.044 * pow(i / 8.0, 2.0)))
+		for i in 9: spine.append(Vector3(0.040 * pow(i / 8.0, 2.0), 0.056 * sin(i / 8.0 * 2.35), 0.030 * pow(i / 8.0, 2.0)))
 		var thick := []
 		for i in 9: thick.append(lerpf(0.030, 0.005, pow(i / 8.0, 0.8)))
 		k.tube(spine, thick, HAT, red)
@@ -197,4 +199,4 @@ static func dress(collar: StringName, head: StringName) -> void:
 			var tip := 0.018 + 0.016 * absf(fposmod(u * 7.0, 1.0) * 2.0 - 1.0)
 			return Vector3(cos(u * TAU) * 0.033, v * tip, sin(u * TAU) * 0.033), HAT, gold, Vector2(0.2, 0.04), 0.0006)
 	k.build(_worn, "Hat")
-const HAT := Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 0.985, 0.174), Vector3(0, -0.174, 0.985)), Vector3(0.0, 0.052, -0.030))
+const HAT := Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 0.985, 0.174), Vector3(0, -0.174, 0.985)), Vector3(0.0, 0.046, -0.028))
