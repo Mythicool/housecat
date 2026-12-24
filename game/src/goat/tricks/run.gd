@@ -89,7 +89,9 @@ func trick(id: StringName, words: String, worth: int, pos: Vector3) -> void:
 		var o := items[k]
 		if o.id != id: continue
 		if _clock - float(o.at) > GROWS or worth <= int(o.raw): break
-		o.words = words
+		o.grown = int(o.get("grown", 1)) + 1 if words == o.get("base", o.words) else 1      # "Bed", "Bed", "Bed" is "Bed × 3"
+		o.base = words
+		o.words = words if o.grown == 1 else "%s × %d" % [words, o.grown]
 		o.raw = worth
 		o.at = _clock
 		o.points += worth * float(o.share)

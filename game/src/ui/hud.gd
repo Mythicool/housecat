@@ -106,7 +106,7 @@ func sticker_place() -> Vector2: return Vector2(ui.wide - 260.0, 300.0)
 
 ## Every trick has a tone, a half step above the one before. The paper comes with the second word, or when the first is great.
 func _trick(item: Dictionary, grew: bool) -> void:
-	if not visible: return
+	if not visible or cat == null: return
 	var run := Tricks.me.run
 	if run.items.size() == 1 and not grew: _notes_up = 0
 	var up := 60 + mini(_notes_up, 26)

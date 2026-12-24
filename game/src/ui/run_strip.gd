@@ -135,7 +135,7 @@ func goal(room: StringName, points: int) -> void:
 	if _goal: _goal.queue_free()
 	_goal = null
 	if points <= 0: return
-	_goal_ink = Ink.new("%s record {%d}" % [Tricks.room_name(room), points], 27.0, Ink.LEAD, Ink.PENCIL, {"pale": Color(1, 1, 1, 1)})
+	_goal_ink = Ink.new("%s record {%d}" % [Tricks.room_name(room), points], 31.0, Ink.LEAD, Ink.PENCIL, {"pale": Color(1, 1, 1, 1)})
 	_goal = Paper.new(_goal_ink.size + Vector2(34.0, 12.0), Paper.NOTE, Paper.BOTTOM)
 	_goal.tint = Color(0.90, 0.88, 0.80)
 	_goal.set_meta(&"points", points)

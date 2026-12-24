@@ -1,6 +1,6 @@
 extends Bench
-## The judge: runs of tricks, their paper, innocence, slow motion, records, dares, wishes. The signals are sent by the test, so no house is needed:
-##   TAG=g3 bash tools/gd.sh 60 --resolution 320x180 -- --auto=t_run --mods=core,sim,goat,ui --ui --only=points,repeat,grace,crime
+## The judge: runs of tricks, their paper, innocence, slow motion, records, dares, wishes. The signals are sent by the test, so no house is needed. calm and real need it (add gen,house,props):
+##   TAG=g3 bash tools/gd.sh 60 --resolution 320x180 -- --auto=t_run --mods=core,cat,sim,goat,ui --ui --slow
 
 const PARTS := ["points", "repeat", "grace", "crime", "washing", "strip", "records", "dares", "wishes", "slow", "save", "calm", "real", "cost"]
 const MORE := ["leaf"]
@@ -107,6 +107,9 @@ func repeat() -> void:
 	run.step(0.4)
 	trick(&"flip", "Double backflip", 60)
 	expect(run.items.size() == 2 and roundi(run.sum) == 110, "growing keeps the share of the first: 40 + 28 + 42 = 110 (%.1f)" % run.sum)
+	bank()
+	for p: int in [15, 25, 35]: trick(&"bounce", "Bed", p)
+	expect(run.items.size() == 1 and run.items[0].words == "Bed × 3", "the same words that grow are counted: %s" % run.items[0].words)
 	bank()
 	# the example of the header
 	trick(&"flip", "Backflip", 40)
@@ -522,6 +525,17 @@ func real() -> void:
 	cat.teleport(Vector3(-2.2, 0.05, 1.6))
 	await secs(0.4)
 	Bus.cat_meowed.emit(&"short", cat.global_position)
+	if World.args.has("slow"):                          # a great moment before the real camera
+		t.slow._last = -1e9
+		cat.launch(Vector3(0.0, 5.5, 0.0), &"test")
+		await secs(0.3)
+		Bus.moment.emit(0.8, cat.global_position)
+		var low := 1.0
+		for i in 60:
+			await wait(1)
+			low = minf(low, Engine.time_scale)
+		expect(low < 0.4, "slow motion in the picture of the game (%.2f)" % low)
+		await secs(2.0)
 	expect(not t.dares.done.has("meow_air"), "a meow on the floor is only a meow")
 	cat.launch(Vector3(0.0, 6.0, 0.0), &"test")
 	await secs(0.25)
