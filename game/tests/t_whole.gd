@@ -2,7 +2,7 @@ extends CatBench
 ## The whole game, played by a bot (WholeBot) with real keys, a real Robin and the screen. It writes a timeline of everything new and looks for what breaks.
 ##   TAG=whole bash tools/gd.sh 80 --resolution 1280x720 -- --auto=t_whole --mind --ui --from=9 --minutes=1          real time
 ##   FPS=60 bash tools/side.sh <<< "wh1 300 --auto=t_whole --mind --ui --fast --fps=0 --from=7 --minutes=180"        fast: 180 minutes on the clock of the house (3 real minutes without naps)
-## Parts instead of play (--only=): list (all things to use), wishes (every wish by its own events), nodes (three days, does anything grow)
+## Parts instead of play (--only=): list (all things to use), wishes (every wish, played), events (bath day, vet, baking), doors, holes, push
 ## --seed=3 another person, --load what the processor does, --log every aim, --line the timeline, --day=2, --snap one picture every 15 seconds
 
 const NEWS := 1                  ## only these count as "something new happened"
