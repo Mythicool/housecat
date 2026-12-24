@@ -63,8 +63,8 @@ func _init(of: Human) -> void:
 	_hits.monitorable = false
 	var c := CollisionShape3D.new()
 	var s := CapsuleShape3D.new()
-	s.radius = 0.235
-	s.height = 1.60
+	s.radius = 0.32
+	s.height = 1.72
 	c.shape = s
 	c.position.y = 0.95
 	_hits.add_child(c)
@@ -373,10 +373,12 @@ func watch() -> void:
 
 func _on_hit(body: Node) -> void:
 	var p := body as Prop
-	if p == null or p.carried or _on or time - _flinch < 3.0 or p.who == &"human" or time < 2.0: return
+	if p == null or p.carried or _on or time - _flinch < 3.0 or p.who == &"human" or time < 1.0: return
 	var v := p._v if p._v.length() > p.linear_velocity.length() else p.linear_velocity
-	if v.length() < HARD or human.motion.face.asleep: return
+	var away := v.dot(p.global_position - human.global_position) > 0.0               # the news comes when it has already bounced off, and slower
+	var hard := v.length() * (1.65 if away else 1.0)
+	if hard < HARD or human.motion.face.asleep: return
 	_flinch = time
 	Sfx.play(&"gasp", human.motion.head_at(), -2.0)
-	if human.motion.posture == &"stand" and v.length() > 8.0 and p.mass > 0.15 and slip(&"thing", v): return
+	if human.motion.posture == &"stand" and hard > 9.0 and p.mass > 0.15 and slip(&"thing", v): return
 	if human.mind: human.mind.want(&"flinch", HumanMind.REACT, {"what": p, "pos": p.global_position}, 1.5)

@@ -501,8 +501,12 @@ func _part_careful() -> void:
 	await rest(1.4)
 	for n: Node in get_tree().get_nodes_in_group(&"mess"): if n is Puddle: robin.fall._careful[n.get_instance_id()] = true
 	robin.go_to(OPEN + Vector3(-1.9, 0.0, 0.0))
-	var off := 0.0
+	var off := [0.0]
+	print("  danger ", robin.fall.danger())
+	await rest(0.2)
+	print("  way ", Array(robin.way._at).filter(func(p: Vector3) -> bool: return int(p.x * 25.0) % 8 == 0).map(func(p: Vector3) -> Vector3: return p.snappedf(0.01)) if robin.way else null)
 	await until(func() -> bool:
-		off = maxf(off, absf(robin.global_position.z - OPEN.z))
+		off[0] = maxf(off[0], absf(robin.global_position.z - OPEN.z))
 		return not robin.busy(), 12.0)
-	expect(slips.is_empty() and off > 0.15, "a puddle that Robin has seen: %.2f m round it, no slip" % off)
+	print("  now ", robin.global_position, robin.order, robin.busy())
+	expect(slips.is_empty() and off[0] > 0.15, "a puddle that Robin has seen: %.2f m round it, no slip" % off[0])
