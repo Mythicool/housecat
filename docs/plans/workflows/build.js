@@ -43,7 +43,7 @@ const goon = id => args && args.goon ? `\nYou are not the first: the agent befor
 
 const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat: ${p.what}. The user wants "features that are fun to play, somewhat like Goat Simulator but for cats".
 
-Read first docs/briefs/${p.id}.md completely, then its section in docs/plans/G_check3_codex.md when it has one (what exists already with line numbers, what is wrong in the brief, the trap), then docs/plans/H_PLAN.md (round four), docs/plans/G_PLAN.md, docs/briefs/COMMON.md and STATE of docs/briefs/G0b.md (the hooks that all share). Then only the code that you need. The numbers in the brief are good first guesses: change them when the game feels better with others, and say so.
+Read first docs/briefs/${p.id}.md completely, then its section in docs/plans/G_check3_codex.md or docs/plans/H_check_codex.md when it has one (what exists already with line numbers, what is wrong in the brief, the trap), then docs/plans/H_PLAN.md (round four), docs/plans/G_PLAN.md, docs/briefs/COMMON.md and STATE of docs/briefs/G0b.md (the hooks that all share). Then only the code that you need. The numbers in the brief are good first guesses: change them when the game feels better with others, and say so.
 
 You own: ${p.owns}. In other files only the smallest line, committed at once, and say so.
 At work in the same checkout at this moment: ${others}${mine.length > 1 ? '; and ' + mine.filter(o => o.id !== p.id).map(o => `${o.id} (${o.what}, owns ${o.owns})`).join('; ') : ''}. Do not touch their files, and undo nothing that is not yours.${goon(p.id)}${extra}
