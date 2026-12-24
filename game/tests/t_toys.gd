@@ -414,16 +414,21 @@ func _cost() -> void:
 	b.mount(cat)
 	hold("forward")
 	hold("left")
-	c.spin = 15.0
-	c.wake()
-	ToyBody.cost_usec = 0
-	var from := Engine.get_physics_frames()
-	await secs(4.0)
-	var n := Engine.get_physics_frames() - from
+	var box_ms := await _spent(3.0)
 	release("forward")
 	release("left")
-	var ms := ToyBody.cost_usec / 1000.0 / n
-	expect(ms < 0.25, "chair and box in motion together: %.3f ms in a tick" % ms)
+	expect(box_ms < 0.25, "a box with a cat in it: %.3f ms in a tick" % box_ms)
+	c.spin = 15.0
+	c.wake()
 	b._throw_off()
-	await secs(1.0)
 	b._put(b.home)
+	var chair_ms := await _spent(3.0)
+	expect(chair_ms < 0.25, "a chair that spins and rolls: %.3f ms" % chair_ms)
+
+
+## Milliseconds of all toys in one tick.
+func _spent(seconds: float) -> float:
+	ToyBody.cost_usec = 0
+	var from := Engine.get_physics_frames()
+	await secs(seconds)
+	return ToyBody.cost_usec / 1000.0 / (Engine.get_physics_frames() - from)

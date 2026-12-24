@@ -77,8 +77,8 @@ func _init() -> void:
 	seat.name = "ChairUpper"
 	seat.chair = self
 	add_child(seat)
-	for i in 5:
-		var a := TAU * i / 5.0 + 0.18
+	for i in 3:                                          # it cannot tip, so three of the five are enough
+		var a := TAU * i / 3.0 + 0.18
 		feet.append(Vector3(cos(a) * 0.24, 0.0, sin(a) * 0.24))
 	var star := CylinderShape3D.new()
 	star.radius = 0.285
@@ -312,7 +312,7 @@ func _move(dt: float) -> void:
 	spin = move_toward(spin, 0.0, (0.35 + absf(spin) * 0.17) * dt)
 	angle += spin * dt
 	seat.rotation.y = angle
-	if absf(spin) > 0.3 or linear_velocity.length() > 0.1: _feel_back()
+	if Engine.get_physics_frames() % 2 == 0 and (absf(spin) > 0.3 or linear_velocity.length() > 0.1): _feel_back()
 	_creak -= dt * absf(spin)
 	if _creak <= 0.0 and absf(spin) > 0.8:
 		_creak = TAU

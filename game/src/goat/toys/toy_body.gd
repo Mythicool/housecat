@@ -191,14 +191,15 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 
 func _forces(s: PhysicsDirectBodyState3D, dt: float) -> void:
 	_hush -= dt
-	for i in s.get_contact_count():
+	for i in (s.get_contact_count() if _hush <= 0.0 else 0):
 		var n := s.get_contact_local_normal(i)
 		var b := s.get_contact_collider_object(i)
 		if b == null or n.y > 0.6: continue
 		var hit := -(_was - s.get_contact_collider_velocity_at_position(i)).dot(n)
-		if hit > 0.35 and _hush <= 0.0:
+		if hit > 0.35:
 			_hush = 0.12
 			_hit(b, s.get_contact_collider_position(i), hit, n)
+			break
 	_stand(s, dt)
 	_roll(s, dt)
 	if s.linear_velocity.length() > 9.0: s.linear_velocity = s.linear_velocity.limit_length(9.0)
