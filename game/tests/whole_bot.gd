@@ -137,8 +137,9 @@ func for_event(event: String, when := {}) -> Array:
 				"opened": return [&"use", _use("open " + (p[2] if p.size() > 2 else ""))]
 				"drank": return [&"use", _use("drink from")]
 				"tree_shake": return [&"tree", null]
-				"curtain_claws", "curtain_ring", "curtain_down": return [&"curtain", null]
-				"piano", "typing": return [&"walk_on", k]
+				"curtain_claws", "curtain_ring": return [&"curtain", null]
+				"curtain_down": return [&"curtain", true]
+				"piano", "typing", "letter_sent": return [&"walk_on", "piano" if k == "piano" else "typing"]
 				"paper", "paper_all": return [&"paper", null]
 			return [&"use", _use(k)]
 		"fell": return [&"push", _prop(StringName(k))]
@@ -146,7 +147,12 @@ func for_event(event: String, when := {}) -> Array:
 			wish_room = StringName(p[2]) if p.size() > 2 else &""
 			var what := _prop(StringName(k), &"", false, false, 0.25, 1.1) if k != "" else null
 			return [] if k != "" and what == null else [&"steal", what]
-		"nap": return [&"nap", k]
+		"nap":
+			if when.get("each", false):                                       # every soft place once
+				for i in uses(): if i is Uses.Nest and _tired(i.get_instance_id(), 600.0) < 0.1:
+					_last[i.get_instance_id()] = now
+					return [&"nap", i]
+			return [&"nap", k]
 		"zoom": return [&"zoom", null]
 		"chain", "points": return [&"push", null]
 		"meow": return [&"meow", when.get("room", k)]
@@ -156,7 +162,7 @@ func for_event(event: String, when := {}) -> Array:
 				"ride": return [&"robot", null]
 				"scratch_post": return [&"claw", true]
 				"knead": return [&"knead", null]
-				"purr", "": return [&"rest", null]
+				"purr", "": return [&"rest_on", "your bed"]
 				"gift": return [&"gift", null]
 		"d":
 			match k:
@@ -616,11 +622,13 @@ func _do_tree(_a: Variant) -> bool:
 	return await _climb(tree.global_position + Vector3.UP * 0.9, 1.0)
 
 
-func _do_curtain(_a: Variant) -> bool:
+func _do_curtain(same: Variant) -> bool:
 	var l: Array[Node3D] = []
 	for n in cat.get_tree().get_nodes_in_group(&"climbable"):
 		var c := n as Node3D
 		if c and str(c.get_path()).to_lower().contains("curtain"): l.append(c)
+	if same: l.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.global_position.distance_to(cat.global_position) > b.global_position.distance_to(cat.global_position))
+	if same and l: return await _climb(l[-1].global_position, 0.7)
 	return false if l.is_empty() else await _climb(l[r.randi() % l.size()].global_position, 0.7)
 
 
@@ -670,9 +678,10 @@ func _do_tease(_a: Variant) -> bool:
 
 
 func _do_nap(place: Variant) -> bool:
-	if str(place) == "bed.": place = "your bed"
+	if place is Interact: pass
+	elif str(place) == "bed.": place = "your bed"
 	elif str(place) == "bed": place = "on the bed"
-	var i := _use("curl " + (str(place).trim_suffix(".") if place else ""))
+	var i: Interact = place if place is Interact else _use("curl " + (str(place).trim_suffix(".") if place else ""))
 	if i == null: i = _use("sleep " + (str(place) if place else ""))
 	if i: aim = "nap: " + i.prompt
 	if i and await reach(i.global_position, 0.12):
@@ -942,8 +951,13 @@ func _do_paper(_a: Variant) -> bool:
 	var n := World.stage.find_child("PaperRoll*", true, false) as Node3D
 	if n == null: return false
 	if not await walk_to(n.global_position + (Vector3(1.6, 0, -3.4) - n.global_position).normalized() * 0.4, 0.3): return false
+	var use := cat.get_node("Use") as CatUse
 	for i in 8:
 		await look_at(n.global_position)
+		if use.best and use.best.verb == &"scratch" and n.is_ancestor_of(use.best):          # "Unroll it. All of it"
+			await tap("use")
+			await until(func() -> bool: return not cat.acts.is_busy() or over(), 20.0)
+			return true
 		await tap("paw", 0.08)
 		await pause_for(0.4)
 	return true

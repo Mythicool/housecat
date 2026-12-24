@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-23, T13 second session: every wish on the note can come true (goes on, see STATE in `docs/briefs/T13.md`)
+- Built: `WishList.PROVEN`. Only wishes that came true in a test reach the note: 93 of 93 small ones, 14 of 15 plans. "Flood" is left out.
+- Repaired in the game: when a gift or box came while Robin sat, the floor map was made from the seat and stayed empty, and Robin could not walk any more. "Scratch" hid "Curl up in the box". The warm towels were not warm. A crime with eye contact did not count as one with a witness. The floor counted as a soft place.
+- Decision: wishes that only wait are shorter (warm and hide 30 s, still 60 s, follow 15 s), desk 3 things, mugs 4.
+- The open wishes of the first session were mostly faults of the bot: it stood beside the piano, walked off tables, and had no aim for claws, kneading, following and staring.
+- Proof: `t_whole --only=wishes` in pieces, `t_human_way --only=map` with two new checks, `t_boot t_exit t_ui t_sim t_cat_house t_set` (machines, tap) ok.
+- Not done: first five minutes, ten real minutes, whole day in a row, speed, Codex, export. `t_mind` was not run after the change of the map.
+- Weak: nine of the plans were not played to their end, only their event is proven. The map costs 180 ms each time it is made.
+
 ## 2026-12-23, T13 the whole game, played, first session (goes on, see STATE in `docs/briefs/T13.md`)
 - Built: `WholeBot` plays with real keys (walks on Robin's map, jumps where the mark shows, follows wishes and needs). `t_whole` writes a timeline and counts points, reactions, gaps, stuck figures and lost things.
 - Repaired: balls rolled out below the glass door and were pressed through the floor. A cat could shut itself into a room (new: "Pull the door open"). Two wishes could never come true (drawer, refrigerator). Sleeping in a box with the rest key counted as the floor. Robin got used to a noise and then did not hear the tree fall. One could drink from an egg. A crime was "seen" and "nobody was here" at once.

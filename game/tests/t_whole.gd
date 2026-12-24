@@ -365,5 +365,9 @@ func _part_list() -> void:
 	keys.sort()
 	for k: String in keys: print("    %d x %s" % [l[k], k])
 	var c := {}
-	for p in Props.all: c[p.kind] = int(c.get(p.kind, 0)) + 1
+	var glass := 0
+	for p in Props.all:
+		c[p.kind] = int(c.get(p.kind, 0)) + 1
+		glass += int(p.breaks_at > 0.0)
 	print("    ", c)
+	print("    supply for the big plans: %d mugs, %d things that can break, %d doors and drawers to open, %d taps, sheets of paper %d" % [c.get(&"mug", 0), glass, bot.uses().filter(func(i: Interact) -> bool: return i is Uses.Open).size(), RunningTap.all.size(), World.stage.find_children("PaperRoll*", "", true, false).size()])

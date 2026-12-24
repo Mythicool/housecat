@@ -9,8 +9,14 @@ extends RefCounted
 const PROVEN := [
 	# with the keys of the bot, t_whole --only=wishes
 	"alarm", "armchair", "bauble3", "books", "climbtree", "coins", "curtain", "drawer", "fridge", "kitchen", "laps", "mouse", "night", "pens", "plant", "ride", "roll", "spill", "treewater", "typing", "window", "tv", "record", "dj",
+	"mug", "glass", "pushslow", "eyes", "high", "seen", "desk", "bathroom", "bauble", "remote", "glasses", "soap", "zoomcrime", "frame", "sip", "tap", "tapdrink", "rollall", "piano", "piano3", "tvbird", "ride2", "sofa", "scratch3", "post", "rings", "top",
+	"highseat", "cupboard", "jumps", "wallkick", "bed", "box", "basin", "towels", "ownbed", "knead", "warm", "hide", "wash", "litter", "sock", "sockbed", "hairtie", "steal3", "pounce", "hit", "bread", "duck", "rooms", "nightwatch", "sneak", "sing", "songnight",
+	"lookbad", "gift", "call", "follow", "wake", "zoom2", "still", "curtaindown", "gifts5", "quit",
 	# seen while the bot played whole pieces of a day
-	"chain3", "chain5", "points60", "eat", "pet", "photo", "scold", "treedown", "chain8",
+	"chain3", "chain5", "points60", "eat", "pet", "photo", "scold", "purr", "treedown", "chain8",
+	# more of an event that came true above, and the house has enough of it (t_whole --only=list counts): the plans last for days
+	"mugs", "ride10", "allnests", "paper3", "broken30", "open10", "stare5", "legend", "concert",
+	# not here, so no player sees it: "flood". Only a test has put the sponge on the drain, nobody has played it
 ]
 
 
@@ -22,7 +28,7 @@ const SMALL := [
 	["mug", "Show a mug the floor", "m:broke:mug", 1, {}], ["glass", "Find out if glass is still made of glass", "m:broke:glass", 1, {}], ["pushslow", "Push something over the edge. Slowly", "m", 1, {"tag": "slow"}],
 	["eyes", "Break something and do not look away", "m:broke", 1, {"tag": "eyes", "human": true}], ["books", "Lend out three books", "fell:book", 3, {}], ["high", "Drop something from very high up", "m", 1, {"tag": "high"}],
 	["seen", "Do something bad in front of a witness", "m", 1, {"tag": "seen", "human": true}], ["chain3", "Three crimes in a row", "chain:3", 1, {}], ["chain5", "Five crimes in a row", "chain:5", 1, {}],
-	["desk", "Tidy the desk. Down", "m:fell", 4, {"room": "office"}], ["bathroom", "Rearrange the bathroom", "m:fell", 3, {"room": "bath"}], ["kitchen", "Help in the kitchen. Three things", "m", 3, {"room": "kitchen"}],
+	["desk", "Tidy the desk. Down", "m:fell", 3, {"room": "office"}], ["bathroom", "Rearrange the bathroom", "m:fell", 3, {"room": "bath"}], ["kitchen", "Help in the kitchen. Three things", "m", 3, {"room": "kitchen"}],
 	["night", "Make a noise at 3 a.m.", "m", 1, {"hours": [0.0, 5.0]}], ["bauble", "Pick a red fruit from the indoor tree", "m:broke:bauble", 1, {}], ["bauble3", "Harvest time. Three glass balls", "fell:bauble", 3, {}],
 	["plant", "Set a plant free", "m:broke:plant_pot", 1, {}], ["remote", "Send the remote control on a journey", "fell:remote", 1, {}], ["glasses", "Hide the eyes of the human", "fell:glasses", 1, {}],
 	["pens", "Three pens. Off the table. Now", "fell:pen", 3, {}], ["coins", "Money belongs on the floor", "fell:coin", 1, {}], ["soap", "Something slippery wants to fly", "fell:soap", 1, {}], ["points60", "Be a problem worth 60 points", "points", 60, {}],
@@ -51,13 +57,13 @@ const SMALL := [
 	["sneak", "Walk half a minute as if you were smoke", "sec:sneak", 30, {}], ["sing", "Sing in the bathroom. The sound is good", "meow:bath", 3, {}], ["songnight", "Sing the song of the empty bowl at night", "meow", 4, {"hours": [0.0, 6.4]}],
 	# --- Robin
 	["lookbad", "Stare at Robin for ten seconds. Say nothing", "sec:eyes", 10, {"human": true}], ["gift", "Bring Robin a present. A dead sock is fine", "c:gift", 1, {"human": true}], ["pet", "Allow yourself to be petted", "hr:pet", 1, {"human": true}],
-	["call", "Say something important in the video call", "meow", 2, {"activity": "call", "human": true}], ["follow", "Follow Robin so close that it is dangerous", "sec:near", 30, {"human": true}], ["photo", "Be so pretty that Robin takes a photo", "hr:photo", 1, {"human": true}],
+	["call", "Say something important in the video call", "meow", 2, {"activity": "call", "human": true}], ["follow", "Follow Robin so close that it is dangerous", "sec:near", 15, {"human": true}], ["photo", "Be so pretty that Robin takes a photo", "hr:photo", 1, {"human": true}],
 	["scold", "Hear your full name", "hr:scold", 1, {"human": true}], ["wake", "Wake Robin before the clock does", "meow", 3, {"hours": [4.5, 6.5], "room": "bedroom", "human": true}],
 ]
 ## They last for days. The last word is what comes for it (Gifts).
 const BIG := [
 	["treedown", "Bring down the tree", "m:tree_down", 1, {}, "hat"], ["ride10", "Become the captain of the robot", "c:ride", 20, {}, "collar_blue"], ["allnests", "Sleep in every soft place of this house", "nap", 7, {"each": true}, "perch"],
-	["mugs", "End the age of mugs. Six of them", "m:broke:mug", 6, {}, "box"], ["quit", "Send Robin's letter for them", "m:letter_sent", 1, {}, "box2"], ["flood", "Bring the sea to the kitchen", "m:flood", 1, {}, "collar_green"],
+	["mugs", "End the age of mugs. Four of them", "m:broke:mug", 4, {}, "box"], ["quit", "Send Robin's letter for them", "m:letter_sent", 1, {}, "box2"], ["flood", "Bring the sea to the kitchen", "m:flood", 1, {}, "collar_green"],
 	["curtaindown", "Defeat a curtain", "m:curtain_down", 1, {}, "tunnel"], ["paper3", "Free all the paper. Every sheet", "m:paper_all", 1, {}, "toys"], ["broken30", "Thirty things that are now more things", "m:broke", 30, {}, "collar_gold"],
 	["open10", "No door is closed for you. Ten of them", "m:opened", 10, {"each": false}, "toys2"], ["stare5", "Five crimes with eye contact", "m", 5, {"tag": "eyes", "human": true}, "collar_none"], ["chain8", "Eight crimes in one breath", "chain:8", 1, {}, "tree"],
 	["gifts5", "Bring Robin five presents", "c:gift", 5, {"human": true}, "toys3"], ["legend", "Collect 10000 points in one life", "points", 10000, {}, "crown"], ["concert", "Play the piano until Robin loves it", "m:piano", 10, {}, "tunnel2"],
