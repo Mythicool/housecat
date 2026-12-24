@@ -457,7 +457,7 @@ func _tell_news(dt: float) -> void:
 	var n: Array = _news.pop_front()
 	var a := Ink.new(n[0], 54.0, Ink.BLUE, Ink.PEN, {"weight": 1.3})
 	var b := Ink.new(n[1] if n.size() < 3 else n[2], 34.0, Ink.RED if n.size() < 3 else Ink.LEAD, Ink.PEN, {"wide": 640.0, "align": 0.5})
-	var p := Paper.new(Vector2(maxf(a.size.x, b.size.x) + 110.0, a.size.y + b.size.y + 58.0), Paper.NOTE, Paper.LEFT | Paper.RIGHT)
+	var p := Paper.new(Vector2(maxf(a.size.x, b.size.x if n.size() < 3 else 0.0) + 110.0, a.size.y + b.size.y + 58.0), Paper.NOTE, Paper.LEFT | Paper.RIGHT)
 	a.position = Vector2((p.size.x - a.size.x) * 0.5, 22.0)
 	b.position = Vector2((p.size.x - b.size.x) * 0.5, 28.0 + a.size.y)
 	p.add_child(a)
@@ -466,13 +466,14 @@ func _tell_news(dt: float) -> void:
 	p.position = Vector2((ui.wide - p.size.x) * 0.5, -p.size.y - 60.0)
 	add_child(p)
 	a.write_in(0.5, 0.3)
-	b.write_in(0.7, 0.7)
+	if n.size() < 3: b.write_in(0.7, 0.7)
 	if n.size() > 2:                 # the old number, crossed out
 		var x := Ink.drawing(&"under", 13.0, Ink.RED, Ink.CRAYON, 1.7)
-		x.scale.x = (b.size.x + 26.0) / x.size.x
-		x.position = b.position + Vector2(-13.0, 14.0)
+		var wide: float = b.written.ends[0] + 26.0
+		x.scale.x = wide / x.size.x
+		x.position = Vector2((p.size.x - wide) * 0.5, b.position.y + 14.0)
 		p.add_child(x)
-		x.write_in(0.25, 1.5)
+		x.write_in(0.25, 0.9)
 	Sfx.ui(&"ui_note")
 	var t := p.create_tween()
 	t.tween_property(p, ^"position:y", 92.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

@@ -63,7 +63,7 @@ const SMALL := [
 	["scold", "Hear your full name", "hr:scold", 1, {"human": true}], ["wake", "Wake Robin before the clock does", "meow", 3, {"hours": [4.5, 6.5], "room": "bedroom", "human": true}],
 	# --- nonsense
 	["flip", "Turn over in the air. Tell nobody why", "t:flip", 1, {"goat": true}], ["barrel", "Be a barrel, but in the air", "t:roll", 1, {"goat": true}], ["boing", "Find out which furniture throws best", "t:bounce", 3, {"goat": true}],
-	["toast", "Stand on the hot box until it goes ding", "launch:toaster", 1, {"goat": true}], ["chair", "Take the chair with the wheels for a walk", "t:chair", 1, {"goat": true}], ["sled", "Travel in a box without getting out", "t:sled", 1, {"goat": true}],
+	["toast", "Stand on the hot box until it goes ding", "launch:toaster", 1, {"goat": true}], ["chair", "Let the chair with the wheels throw you", "t:chair", 1, {"goat": true}], ["sled", "Travel in a box without getting out", "t:sled", 1, {"goat": true}],
 	["slip", "Watch Robin sit down very suddenly", "slip", 1, {"goat": true, "human": true}], ["belly", "Arrive on your belly", "t:slide", 1, {"goat": true}], ["bowl", "Go bowling. You are the ball", "t:bowling", 1, {"goat": true}],
 	["splat", "Forget how to land", "t:splat", 1, {"goat": true}], ["cucumber", "Meet a cucumber. Stay calm. You will not", "launch:cucumber", 1, {"goat": true}], ["shoulder", "Ride the tall one", "t:shoulder", 1, {"goat": true, "human": true}],
 	["run150", "A run of tricks worth 150", "run:150", 1, {"goat": true}], ["nothing", "Wash a paw. Nothing happened. Twice", "wash", 2, {"goat": true}],

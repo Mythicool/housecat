@@ -6,8 +6,8 @@ extends Control
 const X := 44.0
 const Y := 806.0                 ## as low as it goes
 const HIGH := 96.0
-const NUMBER := 236.0            ## room for number and factor at the right end
-const LETTERS := 37.0
+const NUMBER := 222.0            ## room for number and factor at the right end
+const LETTERS := 35.0
 const STAMP := [70.0, 88.0, 112.0, 138.0]
 
 var hud: Control
@@ -24,6 +24,7 @@ var _goal: Paper
 var _goal_ink: Ink
 var _room: StringName = &""
 var _beaten := false
+var _stamped := false
 var _long := 0.0                 ## of all words
 var _wide := 0.0                 ## of the paper
 var _shown := 0
@@ -43,9 +44,10 @@ func _init(of: Control, r: TrickRun) -> void:
 	_paper.add_child(_window)
 	_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_window.add_child(_line)
-	_number = Ink.new("0", 66.0, Ink.BLUE, Ink.PEN, {"weight": 1.35, "seed": 3})
+	_number = Ink.new(str(r.points()), 66.0, Ink.BLUE, Ink.PEN, {"weight": 1.35, "seed": 3})
+	_shown = r.points()
 	_factor = Ink.new(" ", 31.0, Ink.LEAD, Ink.PENCIL, {"seed": 5})
-	_fuse = Ink.drawing(&"under", 9.0, Ink.LEAD, Ink.PENCIL, 1.5)
+	_fuse = Ink.drawing(&"under", 9.0, Ink.LEAD, Ink.PENCIL, 2.6)
 	for i: Ink in [_number, _factor, _fuse]: _paper.add_child(i)
 	for i in run.items: _word(i.words, i.crime)
 	_fit(true)
@@ -114,7 +116,10 @@ func _fit(at_once := false) -> void:
 	_put_numbers()
 
 
-func _slide() -> float: return minf(0.0, _window.size.x - _long + 6.0)
+## Old words leave at the left, always whole ones.
+func _slide() -> float:
+	for i in _words: if _long - i.position.x <= _window.size.x: return 6.0 - i.position.x
+	return minf(0.0, _window.size.x - _long + 6.0)
 
 
 func _put_numbers() -> void:
@@ -144,7 +149,7 @@ func goal(room: StringName, points: int) -> void:
 
 
 func _put_goal() -> void:
-	if _goal: _goal.position = Vector2(_wide - _goal.size.x - 30.0, HIGH - 9.0)
+	if _goal: _goal.position = Vector2(_wide - _goal.size.x - 30.0, HIGH - 2.0)
 
 
 func _cross_out() -> void:
@@ -154,7 +159,6 @@ func _cross_out() -> void:
 	l.position = _goal_ink.position + Vector2(-5.0, 12.0)
 	_goal.add_child(l)
 	l.write_in(0.18)
-	_number.color = Ink.RED
 	nod(0.10)
 
 
@@ -162,6 +166,7 @@ func _process(dt: float) -> void:
 	var low: float = hud.words_top(X + _wide)
 	position.y = lerpf(position.y, minf(Y, low - HIGH - 16.0 - (34.0 if _goal else 0.0)) if not over else position.y, 1.0 - exp(-dt * 12.0))
 	_line.position.x = lerpf(_line.position.x, _slide(), 1.0 - exp(-dt * 14.0))
+	for i in _words: i.modulate.a = clampf(1.0 + (i.position.x + _line.position.x) / 50.0, 0.0, 0.62 if _stamped else 1.0)
 	if over: return
 	_fuse.drawn = clampf(run.left / TrickRun.GRACE, 0.0, 0.999)
 	_fuse.color = Ink.RED if run.left < 0.9 else Ink.LEAD
@@ -194,13 +199,18 @@ func finish(bill: Dictionary, comment: String, on_top: String) -> void:
 func _stamp(points: int, level: int) -> void:
 	_number.hide()
 	_factor.hide()
-	for i in _words: i.modulate.a = 0.62
+	_stamped = true
 	var s := Ink.new(str(points), STAMP[level], Ink.RED, Ink.CRAYON, {"weight": 1.55, "seed": 7})
 	s.pivot_offset = s.size * 0.5
 	s.position = Vector2(_wide - 26.0 - s.size.x, (HIGH - s.size.y) * 0.5 - 8.0)
 	s.rotation = -0.07
 	_paper.add_child(s)
-	_window.size.x = s.position.x - 34.0
+	var ring := Ink.drawing(&"circle", s.size.y * 0.98, Ink.RED, Ink.CRAYON, 0.55)
+	ring.scale.x = (s.size.x + 44.0) / ring.size.x
+	ring.position = Vector2(-22.0, s.size.y * 0.0)
+	s.add_child(ring)
+	s.position.x -= 14.0
+	_window.size.x = s.position.x - 46.0
 	s.scale = Vector2.ONE * 2.2
 	s.modulate.a = 0.2
 	var t := s.create_tween()
