@@ -104,7 +104,7 @@ func _day() -> int: return World.clock.day if World.clock else 1
 
 func cook(where: StringName) -> void:
 	_drag = -1.0
-	if is_instance_valid(bird): bird.queue_free()
+	Secrets.away(bird)
 	bird = Props.make(&"roast_chicken", _place(where), {"title": "roast chicken", "hanging": true})
 	bird.home = _place(&"counter")
 	stage = where
@@ -233,7 +233,7 @@ func _run(cat: Cat, dt: float) -> void:
 	# under the sofa, or in a box
 	var safe := cat.is_hidden() or _in_box(cat)
 	_hidden = _hidden + dt if safe and absf(cat.speed) < 0.5 else maxf(_hidden - dt, 0.0)
-	if _hidden > HIDE and not cat.is_busy(): _win(cat)
+	if _hidden > HIDE and (not cat.is_busy() or cat.mode == Cat.Mode.RIDE): _win(cat)
 
 
 func _in_box(cat: Cat) -> bool:
@@ -474,14 +474,14 @@ func unpack(d: Dictionary) -> void:
 		_let_go(World.cat)
 	for s: Array in _spots: if is_instance_valid(s[0]): (s[0] as Node).queue_free()
 	_spots.clear()
-	if is_instance_valid(_bones): _bones.queue_free()
+	Secrets.away(_bones)
 	_bones = null
 	_eaten_day = int(d.get("eaten", 0))
 	_bones_day = int(d.get("bones_day", 0))
 	var b: Array = d.get("bones", [])
 	if b.size() == 3: _bones = Props.make(&"chicken_bones", Transform3D(Basis.IDENTITY, Vector3(b[0], float(b[1]) + 0.01, b[2])), {"title": "chicken bones"}, false)
 	if _eaten_day == _day():
-		if is_instance_valid(bird): bird.queue_free()
+		Secrets.away(bird)
 		bird = null
 		stage = &"eaten"
 		_dish.visible = false

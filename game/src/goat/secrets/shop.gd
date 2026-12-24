@@ -207,7 +207,7 @@ func order(what: StringName, at: Vector3, by_paw := true) -> void:
 	Toys.sound(&"ding", &"robot_chime", at, 0.0, 1.5)
 	Bus.mischief.emit(&"order", TypingCat.now, 12, at)
 	var r := World.human as Human
-	if r == null: return
+	if r == null or r.motion.face.asleep: return
 	Sfx.play(&"phone_buzz", r.global_position + Vector3.UP * 0.9, 4.0)
 	if r.mind: r.mind.want(&"order_password" if today == 3 else &"order_mail", HumanMind.REACT, null, 6.0)
 
@@ -355,7 +355,7 @@ func pack() -> Dictionary:
 
 
 func unpack(d: Dictionary) -> void:
-	for p in parcels: if is_instance_valid(p): p.queue_free()
+	for p in parcels: Secrets.away(p)
 	parcels.clear()
 	for p in pages: p.shut()
 	visits = int(d.get("visits", 0))

@@ -64,7 +64,7 @@ static func _cannon(k: Kit, nr: int) -> void:
 
 ## Nearly as big as the cat. It lies on its back, the legs show to -z.
 static func _chicken(k: Kit) -> void:
-	var skin := Mats.of("leather", Color(0.80, 0.42, 0.13))
+	var skin := Mats.of("leather", Color(0.76, 0.40, 0.12))
 	var dark := Mats.of("leather", Color(0.56, 0.24, 0.06))
 	var bone := Mats.of("plastic", Color(0.93, 0.88, 0.76))
 	# the trunk: rounder at the breast, narrow at the tail

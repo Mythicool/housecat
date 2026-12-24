@@ -23,6 +23,7 @@ func go() -> void:
 	Bus.mischief.connect(func(k: StringName, _n: Node, p: int, _at: Vector3) -> void: points[k] = int(points.get(k, 0)) + p)
 	if World.sim: (World.sim as Sim).begin_life()
 	await secs(0.5)
+	if Cucumber.now and not World.args.has("scared"): Cucumber.now._timer.stop()          # the one in the refrigerator throws the cat to the ceiling, which is right, but not now
 	for part: String in World.arg("only", "shop,ducks,balls,goods,balloons").split(","):
 		tricks.clear()
 		thrown.clear()
@@ -688,3 +689,36 @@ func _stop() -> void:
 		expect(not c.is_on() and c._ends.is_empty(), "it is quiet again, after %d stops" % c.stopped)
 		await ticks(120)
 	print("    ", said)
+
+
+## A place to try things: prints, no verdict.
+func _try() -> void:
+	var door := World.house.find_child("FridgeDoor", true, false) as Leaf
+	door.open(1.0, 3.0)
+	await ticks(60)
+	var c := RoastChicken.now
+	c.cook(&"fridge")
+	var out := KitchenMachines.FRIDGE.basis.z
+	var at := KitchenMachines.FRIDGE * Vector3(0.03, 0.0, 0.92)
+	await stand(at, at - out)
+	await ticks(20)
+	var u := cat.get_node(^"Use") as CatUse
+	print([c.stage, door.amount, cat.global_position, cat.yaw, cat.mode, cat.speed, u.words(), cat.ahead(), out, cat.holding, cat.stalking, cat.acts.is_busy()])
+	for n: Node in World.stage.find_children("*", "Area3D", true, false):
+		if n is Interact and (n as Node3D).global_position.distance_to(cat.global_position) < 1.1: print([(n as Node3D).global_position - cat.global_position, (n as Interact).can(cat), (n as Interact).prompt, (n as Node3D).global_position.distance_to(cat.global_transform * Vector3(0, 0.10, -0.18)), (n as Interact).get_child_count()])
+	look(at + out * 0.75 + Vector3(0, 0.45, 0.35), at - out * 0.4 + Vector3(0, 0.42, 0), 60.0)
+	await wait(10)
+	await snap("try_a")
+	game_view()
+	var cc := Council.now
+	World.clock.set_time(23.2)
+	var rug := cc._rug.global_position
+	await stand(rug + Vector3(0.2, 0.02, 0.80), rug)
+	for p in Props.near(rug, 1.9): if cc._on_wool(p) and p.kind != &"cushion": p.queue_free()
+	await ticks(4)
+	_lay([&"coin", &"toy_mouse", &"letter", &"ball"])
+	await ticks(90)
+	_lay([&"bread"])
+	for i in 30:
+		await ticks(30)
+		print("  %.1f  mode %d, y %.2f, words %d, crowned %s, kind %s" % [cc._t, cat.mode, cat.global_position.y, cc._words, cc.crowned, cat.floating.how.get("who", "-")])

@@ -33,9 +33,6 @@ var _eyes: Array[Node3D] = []
 var _glow: MeshInstance3D
 var _purr := -1
 var _words := 0
-var _was_automatic := true
-var _dark := false
-var _burned := {}
 
 
 static func steps() -> Array:
@@ -183,7 +180,7 @@ func convene() -> void:
 	var g := gifts()
 	if is_on() or g.size() < IDEAS.size(): return
 	var cat := World.cat as Cat
-	if not cat.float_on({"who": WHO, "kind": &"hang", "height": 0.95, "speed": 0.35, "rise": 0.32, "pose": &"sit", "on_key": func(_k: StringName) -> bool: return true, "on_end": _cat_gone}): return
+	if not cat.float_on({"who": WHO, "kind": &"hang", "height": 0.95, "speed": 0.15, "rise": 0.32, "pose": &"sit", "on_key": func(_k: StringName) -> bool: return true, "on_end": _cat_gone}): return
 	_t = 0.0
 	_words = 0
 	_day_of = _night()
@@ -256,6 +253,9 @@ func _hold(dt: float) -> void:
 		Bus.human_said.emit("You are allowed everything.", &"calm", _rug.global_position)
 		Secrets.find("council", cat.global_position)
 		Toys.trick(&"council", "The council of cats", 200, cat.global_position)
+	if not cat.floating.how.is_empty() and _t < LONG - 4.0:          # into the middle, also from under the sofa
+		var way := (_rug.global_position - cat.global_position) * Vector3(1, 0, 1)
+		cat.floating.v += way.limit_length(0.6) * 1.6 * dt
 	if _t > LONG - 4.0 and not cat.floating.how.is_empty(): cat.floating.how.height = 0.0
 	if _t > LONG + 0.6: _over()
 
@@ -294,24 +294,8 @@ func _over() -> void:
 
 ## The lamps go down, and the moon has the room for itself. on: as the hour wants it.
 func _lamps(on: bool) -> void:
-	var l := World.light as HouseLight
-	if l == null or on == not _dark: return
-	_dark = not on
-	if not on:
-		_was_automatic = l.automatic
-		l.automatic = false
-		_burned = {}
-		for id: StringName in l.lamps:
-			if not l.lamps[id].on or l.lamps[id].has("street"): continue
-			if not HouseLight.HOURS.has(id): _burned[id] = l.lamps[id].bright
-			l.switch(id, false)
-		l.mood(WHO, Color(0.50, 0.60, 0.95), 0.75, 0.0)
-		return
-	l.mood(WHO, Color.WHITE, 0.0, 0.0)
-	if World.sim and (World.sim as Sim).director.is_on(&"power_cut"): return
-	l.automatic = _was_automatic
-	l._lamp_hours()
-	for id: StringName in _burned: if not l.is_on(id): l.switch(id, true, _burned[id])
+	Secrets.dark(WHO, not on)
+	if World.light: World.light.mood(WHO, Color.WHITE if on else Color(0.50, 0.60, 0.95), 0.0 if on else 0.75, 0.0)
 
 
 # =====================================================================  until sunrise

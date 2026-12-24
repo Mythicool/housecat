@@ -162,7 +162,13 @@ func begin() -> void:
 	_wait.clear()
 	for p in Props.near(cat.global_position, 6.5):
 		if _wait.size() >= MOST: break
-		if Plan.room_at(p.global_position) == room and p.mass < 5.0 and not p.carried and not p.is_broken and p.claimed_by == &"" and not p.kind in [&"twig", &"bauble"]: _wait.append(p)
+		if Plan.room_at(p.global_position) == room and p.mass < 5.0 and not p.carried and not p.is_broken and p.claimed_by == &"" and not p.kind in [&"twig", &"bauble"] and _is_open(cat, p): _wait.append(p)
+
+
+## What lies in a cupboard or in the refrigerator stays there.
+static func _is_open(cat: Cat, p: Prop) -> bool:
+	var h := cat.ray(cat.global_position + Vector3.UP * 0.9, p.center() + Vector3.UP * 0.05)
+	return h.is_empty() or (h.position as Vector3).distance_to(p.center()) < 0.22 or cat.ray(cat.global_position + Vector3.UP * 0.12, p.center()).is_empty()
 
 
 func _lift(p: Variant) -> void:

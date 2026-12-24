@@ -240,22 +240,14 @@ func _do(id: StringName, from: Variant) -> void:
 			_hold(id, 15.0, func() -> void: for t: Variant in taps: if is_instance_valid(t): t.shut())
 
 
-## Every lamp goes out. Afterwards the lamps that follow the clock follow it again, the others burn as before.
+## Every lamp goes out.
 func _night(l: HouseLight, at: Vector3) -> void:
-	var burned := {}
-	for id: StringName in l.lamps: if l.lamps[id].on and not HouseLight.HOURS.has(id) and id != &"fridge": burned[id] = l.lamps[id].bright
-	var was := l.automatic
-	l.automatic = false
-	for id: StringName in l.lamps: if not l.lamps[id].has("street") and id != &"fridge": l.switch(id, false)
+	Secrets.dark(&"can", true)
 	Sfx.play(&"switch", at, 6.0)
 	l.mood(&"can_night", Color(0.16, 0.18, 0.32), 0.85, 0.0)
 	_hold(&"night", 14.0, func() -> void:
-		if not is_instance_valid(l): return
-		l.mood(&"can_night", Color.WHITE, 0.0, 0.0)
-		if World.sim and (World.sim as Sim).director.is_on(&"power_cut"): return          # somebody else has them now
-		l.automatic = was
-		l._lamp_hours()
-		for id: StringName in burned: if not l.is_on(id): l.switch(id, true, burned[id]))
+		if World.light: World.light.mood(&"can_night", Color.WHITE, 0.0, 0.0)
+		Secrets.dark(&"can", false))
 
 
 func _mum(can: Prop) -> void:

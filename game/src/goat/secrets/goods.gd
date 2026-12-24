@@ -495,9 +495,7 @@ func pack() -> Dictionary:
 func unpack(d: Dictionary) -> void:
 	_queue.clear()
 	_late.clear()
-	for p in things: if is_instance_valid(p):
-		if World.cat and (World.cat as Cat).holding == p: (World.cat.get_node(^"Mouth") as CatMouth).drop()
-		p.queue_free()
+	for p in things: Secrets.away(p)
 	things.clear()
 	for b in bunches: if is_instance_valid(b): b.end()
 	bunches.clear()
