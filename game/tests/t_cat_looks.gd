@@ -2,7 +2,8 @@ class_name CatLooks
 extends CatBench
 ## How the cat looks while one plays: the real house, the camera of the game, four lights, standing, running, sitting. One sheet: <name>.jpg.
 ## And "gray" as a number: the same cat in the same place is painted like a matte card with the colour fur_color. In every light the coat as a whole
-## must be as bright as the card (within 25 percent) and not warmer.
+## must be as bright as the card (within 25 percent) and not warmer. In full sun the card itself is nearly white, there the coat has to stay below
+## IN_SUN of the card and darker than SUN_MOST (0 black .. 1 white in the picture), or the gray cat turns into a white one.
 ## run:   TAG=looks bash tools/gd.sh 200 --resolution 1280x720 -- --auto=t_cat_looks --name=after      only some lights: --lights=0,2   no pictures: --only=card
 ##        QUIET=1 TAG=looks bash tools/gd.sh 90 --resolution 2560x1440 -- --auto=t_cat_looks --only=cost      what the cat costs on the graphics card in the house
 ## From the live bench: await CatLooks.scene(t, 1) puts the cat into the kitchen, await CatLooks.card(t) measures it there.
@@ -14,6 +15,8 @@ const LIGHTS := [
 	["lamps in the evening, living room", 20.0, Vector3(-3.0, 0.0, 1.5), 0.5, 0.42, false],
 	["night at the refrigerator", 3.0, Vector3(-3.15, 0.0, -2.55), -1.35, 0.35, true],
 ]
+const IN_SUN := [0.45, 0.75]
+const SUN_MOST := 0.74
 const NEAR := 0.25               ## how far the coat may be away from the card
 const CARD := "shader_type spatial;
 #include \"res://shaders/house/gi.gdshaderinc\"
@@ -41,7 +44,8 @@ func go() -> void:
 			await cost(LIGHTS[i][0])
 			continue
 		var c := await card(self)
-		expect(absf(c.bright - 1.0) <= NEAR, "%s: the coat has %.2f of the brightness of the card" % [LIGHTS[i][0], c.bright])
+		if i == 0: expect(c.bright >= IN_SUN[0] and c.bright <= IN_SUN[1] and c.coat.g < SUN_MOST, "%s: the coat has %.2f of the brightness of the card and stays gray (%.2f)" % [LIGHTS[i][0], c.bright, c.coat.g])
+		else: expect(absf(c.bright - 1.0) <= NEAR, "%s: the coat has %.2f of the brightness of the card" % [LIGHTS[i][0], c.bright])
 		expect(c.warm <= 1.03, "%s: red to blue is %.2f of the card" % [LIGHTS[i][0], c.warm])
 		if World.arg("only") == "card": continue
 		for pose in ["stand", "run", "sit"]:
