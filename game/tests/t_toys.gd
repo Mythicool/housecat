@@ -324,12 +324,107 @@ func _sled() -> void:
 
 
 func _bowl() -> void:
-	pass
+	expect(SaladBowl.all.size() == 2, "two bowls stand in the house: %s" % [SaladBowl.all.map(func(b: SaladBowl) -> Vector3: return b.global_position.snappedf(0.01))])
+	var way := {"kitchen": PI, "living": PI}
+	for b in SaladBowl.all:
+		var in_kitchen := b.title.ends_with("kitchen")
+		if in_kitchen: await stand(b.global_position + Vector3(-0.38, 0.02, 0.10), -PI * 0.5)
+		else: await stand(b.global_position + Vector3(0.05, 0.02 - b.global_position.y, 0.75), 0.0)
+		expect(words() == "Pour yourself in", "%s: %s" % [b.title, words()])
+		await press("use")
+		await secs(2.6)
+		expect(b.rider == cat and tricks.has(&"bowl") and not b.awake, "the cat fills it, and it stands still")
+		var high := b.global_position.y
+		World.cam.yaw = way["kitchen" if in_kitchen else "living"]
+		hold("forward")
+		var t := 0.0
+		while t < 9.0 and b.rider and b.global_position.y > high - 0.35:
+			await secs(0.1)
+			t += 0.1
+		await secs(1.2)
+		release("forward")
+		expect(b.global_position.y < high - 0.3 and b.rider == cat, "after %.1f s over the edge, with the cat in it: %s" % [t, b.global_position.snappedf(0.01)])
+		await press("jump")
+		await secs(1.2)
+		expect(cat.mode != Cat.Mode.RIDE and cat.rescues == 0 and _inside(cat.global_position) and _inside(b.global_position), "out with the jump key: %s" % cat.global_position.snappedf(0.01))
+		cat.teleport(Vector3(-3.4, 0.02, 2.6), 0.0)
+		for j in 900:
+			await get_tree().physics_frame
+			if not b.awake: break
+		expect(not b.awake and b.global_basis.y.y > 0.9, "it lies still, the right way up (%.2f)" % b.global_basis.y.y)
+		_judge_place(b)
+		var skel: Skeleton3D = (cat.get_meta("body") as CatBody).skel
+		expect(skel.get_bone_pose_scale(skel.find_bone("hips")).is_equal_approx(Vector3.ONE), "and the cat has its shape again")
 
 
 func _robin() -> void:
-	pass
+	var h := World.human
+	if not expect(h != null, "Robin is there"): return
+	var c := SwivelChair.now
+	h.global_position = Vector3(4.6, 0, -2.2)
+	cat.teleport(Vector3(3.3, 0.02, -4.2), 0.0)
+	c._put(c.home)
+	c.swat(c.global_position + Vector3(0.2, 0, 0), Vector3(0, 0, 3.0))
+	c.linear_velocity = Vector3(1.2, 0, 1.2)
+	await secs(1.0)
+	h.call(&"use", &"desk")
+	for i in 100:
+		await secs(0.1)
+		if h.motion.posture == &"sit": break
+	expect(h.motion.posture == &"sit" and c.global_position.distance_to(c.home.origin) < 0.03, "Robin sits, and the chair is below them: %s" % c.global_position.snappedf(0.01))
+	h.call(&"stand")
+	await secs(3.0)
+	var got := []
+	Bus.human_slipped.connect(func(cause: StringName, _d: Array, _p: Vector3) -> void: got.append(cause))
+	var b := Sled.all[0]
+	h.global_position = Vector3(-3.4, 0, 2.0)
+	await secs(0.4)
+	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, -0.2)))
+	await stand(Vector3(-3.4, 0.02, -0.2), PI, 0.2)
+	b.mount(cat)
+	hold("forward")
+	await secs(1.6)
+	release("forward")
+	await secs(0.5)
+	expect(got.has(&"sled"), "a box with a cat against the shins: %s" % [got])
+	b._throw_off()
+	await secs(4.0)
+	var made: Object = h.map
+	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, 0.3)))
+	for i in 60:
+		await secs(0.1)
+		if h.map != made: break
+	expect(h.map != made and not h.map.can_stand(Vector3(-3.4, 0, 0.3)), "Robin's map knows where the box stands now")
+	b._put(b.home)
+	c._put(c.home)
 
 
 func _cost() -> void:
-	pass
+	await secs(1.0)
+	var asleep: Array[Node] = [Toaster.now, SwivelChair.now, Cucumber.now]
+	asleep.append_array(Sled.all)
+	asleep.append_array(SaladBowl.all)
+	cat.teleport(Vector3(4.4, 0.02, 3.2), 0.0)
+	await secs(1.0)
+	expect(asleep.all(func(n: Node) -> bool: return not n.is_processing() and not n.is_physics_processing()), "at rest no toy has a script that runs")
+	var c := SwivelChair.now
+	var b := Sled.all[0]
+	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, 0.2)))
+	cat.teleport(b.global_position + Vector3.UP * 0.02, 0.0)
+	await secs(0.2)
+	b.mount(cat)
+	hold("forward")
+	hold("left")
+	c.spin = 15.0
+	c.wake()
+	ToyBody.cost_usec = 0
+	var from := Engine.get_physics_frames()
+	await secs(4.0)
+	var n := Engine.get_physics_frames() - from
+	release("forward")
+	release("left")
+	var ms := ToyBody.cost_usec / 1000.0 / n
+	expect(ms < 0.25, "chair and box in motion together: %.3f ms in a tick" % ms)
+	b._throw_off()
+	await secs(1.0)
+	b._put(b.home)

@@ -33,7 +33,7 @@ static func steps() -> Array:
 	return [
 		{"at": 402, "name": "Buying vegetables", "run": func() -> void:
 			if World.house == null or World.house.get_node_or_null("Kitchen") == null: return
-			Props.make(&"cucumber", Kit.put(-4.93, KitchenParts.TOP, -4.50, 74), {}, false)
+			Props.make(&"cucumber", Kit.put(-3.30, KitchenParts.TOP, -4.47, 82), {}, false)
 			Props.make(&"cucumber", KitchenMachines.FRIDGE * Kit.put(-0.05, 0.337, 0.44, 84), {"hanging": true})},          # it hangs, because the shelves of a shut refrigerator are asleep
 		{"at": 722, "name": "Misunderstanding vegetables", "run": func() -> void:
 			if World.cat == null or World.props == null: return

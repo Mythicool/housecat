@@ -297,7 +297,7 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 	s.angular_velocity.y = move_toward(s.angular_velocity.y, 0.0, 4.0 * dt)
 
 
-func _physics_process(dt: float) -> void:
+func _move(dt: float) -> void:
 	if _glide >= 0.0:
 		_be_pushed(dt)
 		return

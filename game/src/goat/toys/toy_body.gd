@@ -16,6 +16,8 @@ class Solids extends StaticBody3D:
 	var toy: ToyBody
 	func shove(at: Vector3, impulse: Vector3) -> void: toy.shove(at, impulse)
 
+static var cost_usec := 0       ## time spent for all toys that move, for the tests
+
 var title := "toy"               ## the name in the saved life
 var room: StringName = &""
 var home := Transform3D.IDENTITY
@@ -163,8 +165,8 @@ func _sleep() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	solids.collision_layer = World.L_FURNITURE
-	set_physics_process(false)
 	_rests()
+	set_physics_process(_is_watched())
 
 
 func _woke() -> void: pass
@@ -174,9 +176,19 @@ func _hit(_what: Object, _at: Vector3, _speed: float, _normal: Vector3) -> void:
 func _may_rest() -> bool: return true
 
 
+## A cat is in it. A hand may take it out, and nobody tells the toy.
+func _is_watched() -> bool: return false
+func _look_after() -> void: pass
+
+
 func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 	if not awake: return
-	var dt := s.step
+	var t0 := Time.get_ticks_usec()
+	_forces(s, s.step)
+	cost_usec += Time.get_ticks_usec() - t0
+
+
+func _forces(s: PhysicsDirectBodyState3D, dt: float) -> void:
 	_hush -= dt
 	for i in s.get_contact_count():
 		var n := s.get_contact_local_normal(i)
@@ -217,6 +229,16 @@ func _stand(s: PhysicsDirectBodyState3D, dt: float) -> void:
 
 
 func _physics_process(dt: float) -> void:
+	if not awake:                                        # it lies still with a cat in it
+		_look_after()
+		set_physics_process(_is_watched())
+		return
+	var t0 := Time.get_ticks_usec()
+	_move(dt)
+	cost_usec += Time.get_ticks_usec() - t0
+
+
+func _move(dt: float) -> void:
 	_room_wait -= dt
 	if _room_wait <= 0.0:
 		_room_wait = 0.25

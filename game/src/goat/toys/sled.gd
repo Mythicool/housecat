@@ -260,11 +260,14 @@ func _throw_off() -> void:
 
 # =====================================================================  the box
 
+func _is_watched() -> bool: return rider != null
+
+
+func _look_after() -> void:
+	if rider and rider.mode != Cat.Mode.RIDE: _part(rider)
+
+
 func _may_rest() -> bool: return not _rowing and (rider == null or _calm > 0.6)
-
-
-func _rests() -> void:
-	pass
 
 
 func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
