@@ -461,9 +461,9 @@ func _show() -> void:
 	var mark := func(what: String) -> void: print("    %5.1f s  %s" % [(Time.get_ticks_msec() - t0) / 1000.0, what])
 	# the bed
 	mark.call("bouncing on the bed, turning over")
-	await stand(Vector3(5.2, 0.75, 3.2), 0.6)
+	await stand(Vector3(4.6, 0.75, 3.7), 0.6)
 	hold("jump")
-	await secs(1.2)
+	await secs(1.6)
 	for i in 3:
 		hold("back")
 		hold("stalk")
@@ -483,7 +483,7 @@ func _show() -> void:
 		if i == 0:
 			mark.call("over the heap")
 			var r := hall()
-			await run_from(Vector3(1.42, 0.02, r._place(r._heap.x - 1.4, 0).z), 0.0, 1.6)
+			await run_from(Vector3(1.42, 0.02, minf(r._place(r._heap.x - 1.4, 0).z, 4.75)), 0.0, 1.6)
 			bot.let_go_all()
 	mark.call("three strokes, the robot")
 	var v := RobotVac.now
@@ -521,6 +521,37 @@ func _show() -> void:
 	await press("jump")
 	release("forward")
 	await secs(1.6)
+	mark.call("the toaster")
+	await stand(Vector3(-2.02, 0.93, -4.57), PI * 0.5, 0.3)
+	await press("use")
+	await secs(0.5)
+	cat.teleport(Toaster.now.global_position + Vector3.UP * 0.22, 0.0)
+	await until(func() -> bool: return cat.mode == Cat.Mode.FALL and cat.velocity.y > 3.0, 4.0)
+	hold("back")
+	hold("stalk")
+	await secs(0.65)
+	release("stalk")
+	release("back")
+	await secs(1.0)
+	hold("forward")
+	await press("flop")
+	await secs(2.0)
+	release("forward")
+	await press("jump")
+	await secs(1.0)
+	mark.call("the lamp of the bedroom, too long")
+	l = LampSwing.all[&"bedroom"]
+	cat.teleport(l.middle() + Vector3(0, -0.5, 1.2))
+	World.cam.yaw = 0.0
+	cat.launch(Vector3(0, 4.4, -2.6))
+	await until(func() -> bool: return l.rider == cat, 1.0)
+	l._held = LampSwing.TIRED - 3.5
+	hold("forward")
+	await secs(5.0)
+	await press("flop")
+	release("forward")
+	await secs(1.5)
+	await press("jump")
 	mark.call("soap, and Robin")
 	var p := Props.make(&"soap", Kit.put(1.42, 0.02, 1.4), {}, true)
 	hall().lie_flat()
@@ -530,6 +561,9 @@ func _show() -> void:
 		robin.stop()
 	await stand(Vector3(1.9, 0.02, 2.6), 0.0, 0.2)
 	World.cam.yaw = 0.35
+	if robin:
+		robin.stop()
+		robin.global_position = Vector3(1.42, 0.0, -1.6)
 	hold("run")
 	hold("forward")
 	await until(func() -> bool: return SoapSlide.now.shots > 0, 1.6)
@@ -570,22 +604,9 @@ func _robin() -> void:
 	Bus.human_slipped.connect(func(cause: StringName, _d: Array, _p: Vector3) -> void: slips.append(cause))
 	var said := []
 	Bus.human_said.connect(func(w: String, _m: StringName, _p: Vector3) -> void: said.append(w))
-	# on the carpet
-	hall().lie_flat()
-	var h := await _calm_robin(Vector3(1.42, 0, 0.6))
-	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.3)
-	await until(func() -> bool: return hall().riding, 1.0)
-	h.stop()                                     # the plan of the day may have sent them on
-	h.global_position = Vector3(1.42, 0, 0.6)
-	h.reset_physics_interpolation()
-	await until(func() -> bool: return slips.has(&"rug"), 3.0)
-	if not slips.has(&"rug"): print("    rides %d, heap %s, gone %.1f, Robin on wool %.2f at %s, choice %s, cat %s" % [hall().rides, hall()._heap, hall().gone, hall()._on_wool(h.global_position, 0.12), h.global_position, h.fall._choose(&"rug", 1.0), cat.global_position])
-	bot.let_go_all()
-	expect(slips.has(&"rug"), "the carpet goes away under Robin: %s" % [slips])
-	await secs(2.0)
 	# the robot
 	slips.clear()
-	h = await _calm_robin(Vector3(-3.2, 0, 2.6))
+	var h := await _calm_robin(Vector3(-3.2, 0, 2.6))
 	await stand(Vector3(-5.6, 0.02, 4.0), 0.0, 0.1)
 	var r := RobotVac.now
 	r.global_position = Vector3(-3.2, 0, 1.2)
@@ -605,6 +626,33 @@ func _robin() -> void:
 	await until(func() -> bool: return slips.has(&"soap"), 1.5)
 	expect(slips.has(&"soap"), "soap takes Robin's feet: %s" % [slips])
 	await secs(2.5)
+	# on the carpet
+	hall().lie_flat()
+	slips.clear()
+	h = await _calm_robin(Vector3(1.42, 0, 0.6))
+	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.3)
+	await until(func() -> bool: return hall().riding, 1.0)
+	h.stop()                                     # the plan of the day may have sent them on
+	h.global_position = Vector3(1.42, 0, 0.6)
+	h.reset_physics_interpolation()
+	await until(func() -> bool: return slips.has(&"rug"), 3.0)
+	if not slips.has(&"rug"): print("    rides %d, heap %s, gone %.1f, Robin on wool %.2f at %s, choice %s, cat %s" % [hall().rides, hall()._heap, hall().gone, hall()._on_wool(h.global_position, 0.12), h.global_position, h.fall._choose(&"rug", 1.0), cat.global_position])
+	bot.let_go_all()
+	expect(slips.has(&"rug"), "the carpet goes away under Robin: %s" % [slips])
+	await secs(4.0)
+	# before the angry robot the feet leave the floor
+	h = await _calm_robin(Vector3(-1.4, 0, 0.4))
+	h.mind.set_physics_process(true)
+	said.clear()
+	r.global_position = Vector3(-4.6, 0, 1.4)
+	r.state = RobotVac.DRIVE
+	r.rage()
+	h.fall._last_at = h.fall.time              # not this time
+	var sat := await until(func() -> bool: return h.motion.posture != &"stand" and not h.fall._on, 14.0)
+	expect(sat, "Robin gets the feet off the floor: %s at %s, %s" % [h.motion.posture, h.global_position.snappedf(0.1), said])
+	r.calm()
+	await until(func() -> bool: return h.motion.posture == &"stand", 12.0)
+	expect(h.motion.posture == &"stand", "and comes down when it is over")
 	# the heap in the hall is put straight, the lamp too
 	said.clear()
 	var g := hall()
