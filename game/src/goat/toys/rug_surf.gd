@@ -467,8 +467,10 @@ func _slip_robin(cat: Cat) -> void:
 	var x := _on_wool(r.global_position, 0.12)
 	if x < 0.0 and cat.global_position.distance_to(r.global_position) > 0.45: return
 	if x > _heap.y + 0.25 and _heap.y < half.y * 2.0 - 0.1: return                    # there it lies still
-	_slips = _clock + 1.5
-	if r.call(&"slip", &"rug", _ahead() * speed): Bus.moment.emit(0.8, r.global_position + Vector3.UP * 0.6)
+	_slips = _clock + 0.15
+	if r.call(&"slip", &"rug", _ahead() * speed):
+		_slips = _clock + 1.5
+		Bus.moment.emit(0.8, r.global_position + Vector3.UP * 0.6)
 
 
 func _sound() -> void: Sfx.tune(_hum, clampf(linear_to_db(maxf(speed, 0.2) / 4.0) + 2.0, -20.0, 5.0), clampf(0.72 + speed * 0.07, 0.6, 1.3))

@@ -261,7 +261,7 @@ const TABLE := [
 
 ## Other words for the same thing.
 const ALSO := {
-	&"meow": &"meow_ask", &"growl": &"meow_growl", &"hiss": &"meow_hiss", &"cat_sneeze": &"sneeze", &"human_sneeze": &"sneeze_human", &"door_open": &"door_latch", &"door_close": &"door_shut", &"front_door": &"door_front", &"handle": &"door_latch", &"water_drop": &"drop", &"dripping": &"drip",
+	&"meow": &"meow_ask", &"toy_mouse": &"squeak", &"growl": &"meow_growl", &"hiss": &"meow_hiss", &"cat_sneeze": &"sneeze", &"human_sneeze": &"sneeze_human", &"door_open": &"door_latch", &"door_close": &"door_shut", &"front_door": &"door_front", &"handle": &"door_latch", &"water_drop": &"drop", &"dripping": &"drip",
 	&"water": &"tap", &"tap_run": &"tap", &"water_tap": &"tap", &"toilet": &"flush", &"toilet_flush": &"flush", &"paper_roll": &"unroll", &"toilet_paper": &"unroll", &"glass_shard": &"shard_glass", &"vase_break": &"break_glass", &"mug_break": &"break_ceramic",
 	&"plate_break": &"break_ceramic", &"pot_break": &"break_pot", &"plant_break": &"break_pot", &"bulb_break": &"break_ball", &"bauble_break": &"break_ball", &"window_break": &"break_glass", &"rip": &"tear_cloth", &"tear": &"tear_paper", &"rip_paper": &"tear_paper",
 	&"eat": &"crunch", &"eat_dry": &"crunch", &"eat_wet": &"chew", &"drink": &"lap", &"groom": &"lick", &"litter": &"dig", &"fridge_hum": &"fridge", &"fridge_close": &"fridge_shut", &"vacuum": &"robot", &"robot_vacuum": &"robot",

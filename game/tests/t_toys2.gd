@@ -558,7 +558,8 @@ func _calm_robin(at: Vector3, yaw := 0.0) -> Human:
 	h.global_position = at
 	h.yaw = yaw
 	h.reset_physics_interpolation()
-	await secs(0.3)
+	await until(func() -> bool: return h.fall.can(), 5.0)
+	print("    Robin at %s, can slip: %s, %s" % [h.global_position.snappedf(0.1), h.fall.can(), h.motion.posture])
 	return h
 
 
@@ -623,3 +624,54 @@ func _robin() -> void:
 	t0 = Time.get_ticks_msec()
 	await until(func() -> bool: return not l.is_crooked(), 70.0)
 	expect(not l.is_crooked(), "and the lamp after %.0f s: %s" % [(Time.get_ticks_msec() - t0) / 1000.0, said.slice(-3)])
+
+
+## Close pictures: RES 960x540, --only=film. film_rug, film_lamp, film_robot.
+func _film() -> void:
+	var r := hall()
+	var im: Array[Image] = []
+	r.lie_flat()
+	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.25)
+	for i in 6:
+		im.append(await picture(400))
+		await secs(0.15)
+	bot.let_go_all()
+	await until(func() -> bool: return not r.riding, 2.0)
+	var m := r._place((r._heap.x + r._heap.y) * 0.5, 0.0)
+	for from: Vector3 in [Vector3(-0.75, 0.3, 1.0), Vector3(0, 0.25, 1.6), Vector3(-0.8, 0.08, 0.0)]:
+		look(m + from, m + Vector3.UP * 0.05, 45.0)
+		await wait(3)
+		im.append(await picture(400))
+	game_view()
+	paste("film_rug", im, 3)
+	im = []
+	var l: LampSwing = LampSwing.all[&"living"]
+	cat.teleport(l.middle() + Vector3(0, -0.5, 1.2))
+	World.cam.yaw = 0.0
+	cat.launch(Vector3(0, 4.4, -2.6))
+	await until(func() -> bool: return l.rider == cat, 1.0)
+	hold("forward")
+	for i in 8:
+		await secs(0.4)
+		if i == 4: World.cam.yaw = 0.9
+		im.append(await picture(400))
+	await until(func() -> bool: return l._creak > 0.05, 4.0)
+	await press("jump")
+	release("forward")
+	im.append(await picture(400))
+	paste("film_lamp", im, 3)
+	im = []
+	var v := RobotVac.now
+	v.global_position = Vector3(-3.4, 0, 0.6)
+	v.state = RobotVac.DRIVE
+	v.rage()
+	look(Vector3(-4.6, 0.35, 2.2), Vector3(-3.4, 0.05, 0.6), 50.0)
+	await wait(3)
+	im.append(await picture(400))
+	game_view()
+	cat.teleport(v.global_position + Vector3(0, 0.12, 0), v._yaw)
+	for i in 8:
+		await secs(0.35)
+		im.append(await picture(400))
+	paste("film_robot", im, 3)
+	v.calm()
