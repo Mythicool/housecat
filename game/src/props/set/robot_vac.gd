@@ -403,6 +403,7 @@ func _rage(dt: float) -> void:
 		calm()
 		return
 	if on and c.mode != Cat.Mode.RIDE and (_rider or c.speed < 1.5) and raging < FURY_LONG - 0.15: c.ride(self, seat(c), &"loaf")
+	elif not on and c: _catch(c)
 	on = on and c.mode == Cat.Mode.RIDE
 	if on:
 		c.stunt.how = &"skid" if clock - bumped < 0.3 else &"loaf"
@@ -442,6 +443,20 @@ func _rage(dt: float) -> void:
 	Sfx.tune(_hum, 0.0, 0.94 + 0.1 * sin(clock * 3.1) + 0.1 * speed_now / FURY)
 
 
+## The cat wants to get on: it has pressed the key while the robot came, or it comes down on it.
+func _hops_on(c: Cat) -> bool:
+	if c.mode == Cat.Mode.GROUND and c.acts.what is Ride or c.mode == Cat.Mode.GROUND and Input.is_action_pressed(&"use") and c.listening():
+		c.acts.stop()
+		return c.ride(self, seat(c), &"loaf")
+	return false
+
+
+func _catch(c: Cat) -> void:
+	if c.mode != Cat.Mode.FALL and c.mode != Cat.Mode.LEAP or c.velocity.y > 0.5 or c.stunt.by == &"robot": return
+	var d := c.global_position - global_position
+	if Vector2(d.x, d.z).length() < 0.36 and d.y > HIGH - 0.06 and d.y < 0.34: c.ride(self, seat(c), &"loaf")
+
+
 ## It runs into something at full speed. Nothing small stops it, and what is big gets a dent.
 func _ram(hit: Dictionary, v: float) -> void:
 	var b := hit.body as Node3D
@@ -451,6 +466,7 @@ func _ram(hit: Dictionary, v: float) -> void:
 		_roll(v * 0.016, 0.016)                   # over it, or along with it
 		return
 	_hits_at[b] = clock
+	if b is Cat and _hops_on(b as Cat): return
 	if b is Cat:
 		(b as Cat).launch(ahead * 2.6 + Vector3.UP * 3.4, &"robot", Vector2(-6.0, 0.0))
 		Sfx.play(&"bonk", nose, -4.0, 1.2)

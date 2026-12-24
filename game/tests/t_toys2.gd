@@ -817,6 +817,19 @@ func _try_rodeo(rnd: RandomNumberGenerator) -> String:
 	return "" if ok else "key at %.2f s, %s" % [late, words_]
 
 
+## The angry robot comes, and the key use goes down when it is near.
+func _try_hopon(rnd: RandomNumberGenerator) -> String:
+	var r := _robot_here(rnd.randf() * TAU)
+	await stand(Vector3(-3.2, 0.02, 0.6) + Vector3(sin(r._yaw), 0, cos(r._yaw)) * -1.6, r._yaw + PI, 0.1)
+	r.rage()
+	var near := rnd.randf_range(0.45, 1.0)
+	await until(func() -> bool: return cat.global_position.distance_to(r.global_position) < near, 4.0)
+	await press("use", rnd.randf_range(0.08, 0.2))
+	var ok := await until(func() -> bool: return cat.mode == Cat.Mode.RIDE and cat.stunt.on == r, 1.2)
+	r.calm()
+	return "" if ok else "key at %.2f m, cat %s, thrown %s" % [near, cat.global_position.snappedf(0.01), thrown]
+
+
 func _try_carpet(rnd: RandomNumberGenerator) -> String:
 	var r: RugSurf = hall() if rnd.randf() < 0.5 else kitchen()
 	r.lie_flat()
