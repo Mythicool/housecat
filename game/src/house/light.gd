@@ -3,6 +3,7 @@ extends Node3D
 ## Sun, moon, sky, lamps, bounce light, exposure. World.light. Everything follows World.clock.hour for the 21st of December at 45 degrees north.
 ##   World.light.add_lamp(&"desk", lamp_node, Color(1, 0.8, 0.6), 1.0, 5.0, Vector3(0, 0.4, 0))      energy 1 = a 60 watt bulb
 ##   World.light.switch(&"desk", true)
+##   World.light.mood(&"party", Color(1.0, 0.3, 0.8), 0.6, 4.0)      a tint over the whole picture for 4 seconds, the hour and the lamps stay as they are
 
 const LAT := deg_to_rad(45.0)
 const TILT := deg_to_rad(-23.44)
@@ -10,6 +11,7 @@ const STRETCH := 0.953           ## a little slower than the real sun: up at 7:3
 const EYE := 0.62                ## exposure where the light is 1
 const ADAPT := 0.85              ## 1 would make every room equally bright
 const DARKEST := 0.055           ## below this the eye gives up
+const FADE := 0.6                ## seconds that a mood needs to come and to go
 
 var env: Environment
 var sun: DirectionalLight3D
@@ -28,6 +30,9 @@ var automatic := true            ## lamps follow their hours. The human sets it 
 var _ray_to := Vector3.UP        ## sun by day, moon by night
 var _ray_light := Vector3.ZERO
 var exposure := 0.0              ## what the eye makes of the brightness of the room
+
+var _moods := {}                 ## id -> {tint, strength, left (INF = until it is ended), now (0 .. strength), shown (its colour on the way to tint)}
+var _grade := Gradient.new()     ## black .. the colour that white has under all moods together
 
 ## When the lamps of the house burn: [on, off, brightness]. Lamps that are not listed wait for switch().
 const HOURS := {
@@ -117,6 +122,16 @@ func _ready() -> void:
 	env.volumetric_fog_ambient_inject = 0.0
 	env.volumetric_fog_gi_inject = 0.0
 	env.tonemap_agx_contrast = 1.58
+	_grade.set_color(0, Color.BLACK)
+	_grade.set_color(1, Color.WHITE)
+	var paint := GradientTexture1D.new()
+	paint.gradient = _grade
+	env.adjustment_color_correction = paint
+	env.adjustment_enabled = true                  # until the game is ready, so that the first mood finds its shader
+	World.booted.connect(func() -> void: env.adjustment_enabled = not _moods.is_empty())
+	Bus.spells_end.connect(func(_why: StringName) -> void:
+		_moods.clear()
+		_show_moods())
 	var w := WorldEnvironment.new()
 	w.environment = env
 	add_child(w)
@@ -156,6 +171,7 @@ static func sun_at(hour: float) -> Vector3:
 
 func _process(delta: float) -> void:
 	_follow_clock(false)
+	if not _moods.is_empty(): _fade_moods(delta)
 	var list := []
 	for id: StringName in lamps:
 		var l: Dictionary = lamps[id]
@@ -248,6 +264,39 @@ func _sky_colors(d: Vector3, c: Color) -> void:
 	sky_side = s[1].lerp(Vector3(0.95, 1.0, 1.06) * gray * 0.85, overcast)
 	var l := c.srgb_to_linear() * sun.light_energy * maxf(d.y, 0.0)
 	sky_down = (Vector3(l.r, l.g, l.b) + sky_up * 0.55 + sky_side * 0.45) * 0.82
+
+
+# =====================================================================  moods
+## Lays a colour over everything that the light shows: white becomes tint, dark tints make it dark (the eye does not get used to it). It fades in, stays for so many seconds (0 = until somebody ends it) and fades out.
+## Several at once multiply. The same id again changes the colour softly. strength 0 ends it with a fade, Bus.spells_end ends all of them at once.
+func mood(id: StringName, tint: Color, strength: float, seconds: float) -> void:
+	if strength <= 0.0:
+		if _moods.has(id): _moods[id].strength = 0.0
+		return
+	if not _moods.has(id): _moods[id] = {"now": 0.0, "shown": tint}
+	_moods[id].merge({"tint": tint, "strength": minf(strength, 1.0), "left": seconds if seconds > 0.0 else INF}, true)
+
+
+func has_mood(id: StringName) -> bool: return _moods.has(id)
+
+
+func _fade_moods(dt: float) -> void:
+	for id: StringName in _moods.keys():
+		var m: Dictionary = _moods[id]
+		m.left -= dt
+		if m.left <= 0.0: m.strength = 0.0
+		m.now = move_toward(m.now, m.strength, dt / FADE)
+		m.shown = (m.shown as Color).lerp(m.tint, 1.0 - exp(-dt * 12.0))
+		if m.now <= 0.0 and m.strength <= 0.0: _moods.erase(id)
+	_show_moods()
+
+
+func _show_moods() -> void:
+	var c := Color.WHITE
+	for m: Dictionary in _moods.values(): c *= Color.WHITE.lerp(m.shown, m.now)
+	c.a = 1.0
+	if not c.is_equal_approx(_grade.get_color(1)): _grade.set_color(1, c)
+	env.adjustment_enabled = not _moods.is_empty()
 
 
 # =====================================================================  lamps
