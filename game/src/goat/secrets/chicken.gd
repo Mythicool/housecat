@@ -77,7 +77,7 @@ func _ready() -> void:
 	k.build(_dish, "Dish")
 	_dish.visible = false
 	var door := World.house.find_child("FridgeDoor", true, false) as Leaf
-	var use := PawUse.add(World.house, World.house.global_transform.affine_inverse() * (KitchenMachines.FRIDGE * Vector3(SHELF.x, SHELF.y + 0.03, 0.54)), 0.24, func() -> String:
+	var use := PawUse.add(World.house, World.house.global_transform.affine_inverse() * (KitchenMachines.FRIDGE * Vector3(SHELF.x, SHELF.y - 0.08, 0.56)), 0.36, func() -> String:
 		return "Pull out the chicken" if stage == &"fridge" and is_instance_valid(bird) and (door == null or door.amount > 0.35) else "", func(_at: Vector3) -> void: pull())
 	use.far = 0.62
 	use.low = 0.05

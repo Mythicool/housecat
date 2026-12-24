@@ -17,6 +17,7 @@ var count := 0                   ## things today
 var chain := 0
 var longest := 0
 var ever := {}                   ## "broke:mug" -> how often in this life
+var twice := false               ## the council of cats has decided: until sunrise every point of the day counts double. Only here, where points enter the day
 var _wait: Array[Dictionary] = []
 var _left := 0.0
 var _chain_left := 0.0
@@ -126,7 +127,7 @@ func _judge() -> void:
 	if list.size() >= 4: tags.push_front("many")
 	if World.human and not tags.has("first") and not tags.has("seen") and not tags.has("eyes") and points > 15 and who_sees(World.cat) == 0: tags.append("alone")
 	var words := Comments.pick(main.kind, main.thing, tags, main.words)
-	today += points
+	today += points * (2 if twice else 1)
 	if best.is_empty() or points > int(best.points): best = {"words": words, "points": points, "kind": String(main.kind), "what": main.words}
 	judged.emit({"kind": main.kind, "thing": main.thing, "words": main.words, "points": points, "pos": main.pos, "many": list.size()})
 	scored.emit(words, points, main.kind, tags)
@@ -135,5 +136,5 @@ func _judge() -> void:
 ## Points of the day for something that is not a crime.
 func reward(points: int) -> void:
 	if points <= 0: return
-	today += points
+	today += points * (2 if twice else 1)
 	rewarded.emit(points)

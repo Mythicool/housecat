@@ -396,3 +396,295 @@ func _low_place() -> Vector3:
 			var h := World.ray(p + Vector3.UP * 0.02, p + Vector3.UP * 0.6)
 			if not h.is_empty() and h.position.y > 0.12 and h.position.y < 0.42: return p + Vector3.UP * 0.005
 	return seat.origin * Vector3(1, 0, 1)
+
+
+# =====================================================================  the talking cans
+
+func _state() -> Array:
+	var l := World.light as HouseLight
+	return [l.automatic, l.lamps.keys().filter(func(id: StringName) -> bool: return l.lamps[id].on), l._moods.keys(), Television.now.is_on, RobotVac.now.state == RobotVac.RAGE, RunningTap.all.any(func(t: RunningTap) -> bool: return t.is_on), Music.wild]
+
+
+func _can() -> void:
+	var c := TalkingCan.now
+	if not expect(c != null and c.cans.size() == 2, "two loudspeakers at %s" % [c.cans.map(func(x: TalkingCan.Can) -> Vector3: return x.prop.global_position.snappedf(0.01)) if c else []]): return
+	var home := c.cans.map(func(x: TalkingCan.Can) -> bool: return x.prop.global_basis.y.y > 0.99)
+	expect(not home.has(false), "they stand")
+	var said := []
+	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void: said.append(w))
+	var living := c.cans[0].prop.global_position
+	# too far away
+	await stand(Vector3(living.x, 0, living.z + 2.6), living)
+	await press("meow")
+	await ticks(20)
+	expect(not c.is_on(), "from 2.6 metres it hears nothing")
+	await stand(Vector3(living.x, 0, living.z + 0.9), living)
+	await ticks(80)
+	var before := _state()
+	c.forced = [&"metal", &"night", &"curtains"]
+	c._until = 3
+	await press("meow")
+	await ticks(10)
+	c._until = 3
+	expect(c.is_on() and tricks.get(&"can", 0) == 1 and secrets.get(&"can", 0) == 1, "a meow, and it listens")
+	if World.args.has("film"):
+		look(living + Vector3(0.55, 0.30, 0.95), living + Vector3(0, 0.05, 0.1), 50.0)
+		await F.film(self, "can", 9.0, 12, 4, 480)
+	await until(func() -> bool: return said.size() >= 3, 16.0)
+	expect(said.slice(0, 3) == ["Playing: METAL.", "Good night.", "Curtains."], "they answer each other: %s" % [said])
+	await until(func() -> bool: return not c.is_on() and c._ends.is_empty(), 45.0)
+	await ticks(60)
+	expect(str(_state()) == str(before), "afterwards the house is itself: %s, before %s" % [_state(), before])
+	# every order twice: begun and ended by stop in the middle
+	for round_ in 2:
+		for id: StringName in TalkingCan.ORDERS:
+			if id == &"toast": continue
+			var words := said.size()
+			before = _state()
+			c.say(c.cans[round_], id)
+			await ticks(75 if round_ == 0 else 150)
+			var during := _state()
+			if id in [&"metal", &"party", &"heat", &"vacuum", &"night", &"birds", &"bath"] and round_ == 0: expect(str(during) != str(before), "%s does something" % id)
+			if round_ == 0: Bus.spells_end.emit(&"paused")
+			else: c.quiet()
+			await ticks(50)
+			if str(_state()) != str(before) or said.size() <= words: expect(false, "%s leaves something behind: %s, before %s" % [id, _state(), before])
+	expect(OrderShop.now.coming.size() == 2, "cucumbers are really ordered: %d" % OrderShop.now.coming.size())
+	OrderShop.now.unpack({})
+	c._rest = 0.0
+	c.cans[0].prop.shove(c.cans[0].prop.center(), Vector3(0, 0.3, 1.0))
+	await ticks(120)
+	expect(c.cans[0].prop.global_position.y < 0.2 and said[-1] in ["Ouch. Calling: a lawyer.", "I have fallen, and I am playing: jazz.", "You have arrived."], "pushed down it says: %s" % said[-1])
+	game_view()
+
+
+# =====================================================================  catnip
+
+func _catnip() -> void:
+	var c := Catnip.now
+	var drawer := World.house.find_child("DrawerMid", true, false) as Leaf
+	drawer.open(1.0)
+	await until(func() -> bool: return Props.all.any(func(q: Prop) -> bool: return is_instance_valid(q) and q.kind == &"catnip_bag"), 3.0)
+	await ticks(90)
+	var bags := Props.all.filter(func(q: Prop) -> bool: return is_instance_valid(q) and q.kind == &"catnip_bag")
+	if not expect(bags.size() == 1 and (bags[0] as Prop).global_position.y < 0.1, "a bag falls out of the drawer: %s" % [bags.map(func(q: Prop) -> Vector3: return q.global_position.snappedf(0.01))]): return
+	drawer.close()
+	var bag := bags[0] as Prop
+	for round_ in 3:
+		if round_ > 0: bag.remove_meta("used")
+		var p := bag.global_position
+		await stand(Vector3(p.x, 0, p.z + 0.32), p)
+		await ticks(20)
+		if round_ == 0: expect((cat.get_node(^"Use") as CatUse).words() == "Roll in the catnip", "the screen says: %s" % (cat.get_node(^"Use") as CatUse).words())
+		var whole := Props.all.size()
+		worst = 0.0
+		await press("use")
+		if not expect(await until(func() -> bool: return c.is_on(), 5.0), "round %d: off it goes" % round_):
+			c.begin()
+		if World.args.has("film") and round_ == 0:
+			await ticks(100)
+			await F.film(self, "catnip", 12.0, 12, 4, 480, {1.0: func() -> void: hold("forward"), 2.0: func() -> void: release("forward"), 3.0: func() -> void: press("jump"), 5.0: func() -> void: press("paw")})
+			look(Vector3(-2.3, 1.0, -1.5), Vector3(-4.6, 0.9, -3.4), 72.0)
+			await wait(4)
+			await snap("catnip_room")
+			game_view()
+		else: await ticks(200)
+		var up := c.things.filter(func(q: Variant) -> bool: return is_instance_valid(q) and (q as Prop).global_position.y > 0.5).size()
+		expect(c.things.size() >= 15 and c.things.size() <= Catnip.MOST and cat.mode == Cat.Mode.FLOAT and cat.wanted_look("pupil") == 1.0, "%d things float, %d above half a metre, cat at %.2f m, longest picture %.0f ms" % [c.things.size(), up, cat.global_position.y, worst])
+		var held: Array = c.things.duplicate()
+		if round_ == 0:
+			await press("jump")
+			await ticks(10)
+			expect(cat.floating.v.length() > 0.6, "a stroke moves it, %.1f m/s" % cat.floating.v.length())
+			var t0 := Time.get_ticks_usec()
+			for i in 30: c._physics_process(0.0001)
+			print("    %.2f ms in a tick with %d things" % [(Time.get_ticks_usec() - t0) / 30000.0, c.things.size()])
+			c.left = minf(c.left, 2.4)
+			await until(func() -> bool: return not c.is_on(), 4.0)
+			await ticks(4)
+			expect(c.crashed >= 15 and cat.mode != Cat.Mode.FLOAT and cat.wanted_look("pupil") < 0.0, "%d things come down at once" % c.crashed)
+			await until(func() -> bool: return cat.acts.pose() == &"groom", 6.0)
+			expect(cat.acts.pose() == &"groom", "and the cat washes a paw, %d things less in the house" % (whole - Props.all.size()))
+			cat.acts.stop()
+		elif round_ == 1: cat.launch(Vector3(0, 3, 1), &"toaster")             # thrown out of the dream
+		else:
+			cat.carry(World.stage, cat.global_transform)                       # and picked up in the middle of it
+			await ticks(3)
+			cat.release()
+		await ticks(6)
+		var bad := held.filter(func(q: Variant) -> bool: return is_instance_valid(q) and not (q as Prop).is_broken and ((q as Prop).claimed_by != &"" or (q as Prop).carried or (q as Prop).gravity_scale != 1.0 or (q as Prop).freeze and (q as Prop).freeze_mode != RigidBody3D.FREEZE_MODE_STATIC))
+		expect(bad.is_empty() and not c.is_on() and not (World.light as HouseLight)._moods.has(Catnip.WHO) or (World.light as HouseLight)._moods.get(Catnip.WHO, {}).get("strength", 0.0) == 0.0, "every thing has its weight back, %d have not" % bad.size())
+		await ticks(150)
+		if not is_instance_valid(bag) or bag.is_broken: return
+
+
+# =====================================================================  the council
+
+func _lay(list: Array) -> Array:
+	var rug := Council.now._rug
+	var out := []
+	for i in list.size():
+		var a := i * TAU / 5.0 + 0.3
+		out.append(Props.make(list[i], rug.global_transform * Transform3D(Basis.IDENTITY, Vector3(cos(a) * 1.05, 0.03, sin(a) * 0.80)), {}, false))
+	return out
+
+
+func _council() -> void:
+	var c := Council.now
+	World.clock.set_time(23.2)
+	var rug := c._rug.global_position
+	for round_ in 2:
+		await stand(rug + Vector3(0.2, 0.02, 0.80), rug)
+		for p in Props.near(rug, 1.9): if c._on_wool(p) and p.kind != &"cushion": p.queue_free()
+		await ticks(4)
+		var g := _lay([&"coin", &"toy_mouse", &"letter", &"ball"])
+		await ticks(90)
+		expect(c._given.size() == 4 and not c.is_on(), "four gifts are answered: %s" % [c._given.keys()])
+		g.append_array(_lay([&"bread"]))
+		if World.args.has("film") and round_ == 0:
+			look(rug + Vector3(1.7, 1.15, 1.9), rug + Vector3(0, 0.65, 0), 66.0)
+			await F.film(self, "council", 21.0, 12, 4, 480)
+			game_view()
+		else: await until(func() -> bool: return c.is_on(), 3.0)
+		if round_ == 0:
+			await until(func() -> bool: return c._words == 3, 16.0)
+			expect(c.crowned and tricks.get(&"council", 0) == 1 and secrets.get(&"council", 0) == 1 and cat.global_position.y > 0.6, "the council has decided, the cat floats at %.2f" % cat.global_position.y)
+			await until(func() -> bool: return not c.is_on(), 10.0)
+			await ticks(60)
+			expect(cat.mode == Cat.Mode.GROUND and g.all(func(p: Prop) -> bool: return p.claimed_by == &"" and p.global_position.y < 0.2), "down again, the gifts lie there")
+			if World.sim:
+				var m := (World.sim as Sim).mischief
+				var was := m.today
+				m.reward(50)
+				expect(m.today - was == 100, "50 points are %d" % (m.today - was))
+				var keep := c.pack()
+				c.unpack({})
+				expect(not c.crowned and not m.twice, "a new life has no crown")
+				c.unpack(keep)
+				expect(c.crowned and m.twice, "the saved night has it")
+			await ticks(100)
+			expect(not c.is_on(), "one council in a night")
+			c._dethrone()
+			c._day_of = -1
+			Bus.morning.emit(2)
+			for p: Prop in g: p.queue_free()
+			await ticks(200)
+		else:
+			await ticks(200)
+			expect(c.is_on(), "once more")
+			cat.carry(World.stage, cat.global_transform)
+			await ticks(3)
+			cat.release()
+			await ticks(80)
+			var l := World.light as HouseLight
+			expect(not c.is_on() and not c.crowned and not l.has_mood(Council.WHO) and l.automatic and g.all(func(p: Prop) -> bool: return p.claimed_by == &""), "picked up in the middle: no council, no crown, the lamps are as before")
+
+
+# =====================================================================  with Robin
+
+func _deliver() -> void:
+	var r := World.human as Human
+	var shop := OrderShop.now
+	var said := []
+	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void: said.append(w))
+	for round_ in 2:
+		cat.teleport(Vector3(1.4, 0, 0.6), PI)
+		view(PI)
+		shop.unpack({})
+		shop.order(&"ducks", TypingCat.now.global_position)
+		await until(func() -> bool: return r.mind.played.has(&"order_mail"), 8.0)
+		shop.coming[0].left = 0.5
+		var ok := await until(func() -> bool: return shop.parcels.size() == 1, 60.0)
+		expect(ok, "Robin fetches a parcel, %s" % [r.mind.played])
+		if not ok: continue
+		var p := shop.parcels[0]
+		if World.args.has("film") and round_ == 0:
+			look(Vector3(1.9, 0.75, 0.9), Vector3(1.35, 0.85, 3.2), 62.0)
+			await F.film(self, "deliver", 7.0, 12, 4, 480)
+			game_view()
+		if round_ == 1:                              # Robin loses it on the way
+			await ticks(20)
+			r.fall._last_at = -1000.0
+			r.fall.lucky = true
+			var fell := r.slip(&"sled")
+			await ticks(120)
+			print("    slip %s, parcel %s" % [fell, "open" if not is_instance_valid(p) or p.is_queued_for_deletion() else str(p.global_position.snappedf(0.01))])
+		await until(func() -> bool: return not is_instance_valid(p) or not p.carried and p.global_position.y < 0.3, 30.0)
+		expect(not is_instance_valid(p) or p.global_position.y < 0.3, "it is on the floor%s" % ["" if is_instance_valid(p) else " and has burst"])
+		if is_instance_valid(p) and not p.is_queued_for_deletion(): (p.get_node(^"Wrap") as OrderGoods.Wrap).open()
+		await ticks(60 * 8)
+		var g := OrderGoods.now
+		r.mind._last.clear()
+		g._calm = 200.0
+		var many := g.things.size()
+		await until(func() -> bool: return r.mind.scene != null and r.mind.scene.id == &"order_tidy", 30.0)
+		await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"order_tidy", 80.0)
+		expect(g.things.size() < many - 10, "Robin has cleaned up %d of %d, slips %d" % [many - g.things.size(), many, r.fall.count])
+		g.unpack({})
+	print("    Robin says: ", said)
+
+
+func _theft() -> void:
+	var r := World.human as Human
+	var c := RoastChicken.now
+	c._move(&"counter")
+	c.cook(&"counter")
+	r.teleport(Vector3(-4.6, 0, -3.4), -1.2)
+	cat.teleport(Vector3(-3.55, KitchenParts.TOP + 0.01, -4.42), 0.0)
+	await ticks(20)
+	(cat.get_node(^"Mouth") as CatMouth)._grab(c.bird)
+	await ticks(30)
+	expect(c.held, "from the counter into the mouth")
+	cat.teleport(Vector3(-2.75, 0, -2.0), PI)
+	view(PI)
+	hold("run")
+	# round and round through kitchen, hall and living room
+	var way := [Vector3(-2.7, 0, 0.6), Vector3(-0.2, 0, 1.0), Vector3(1.3, 0, 1.9), Vector3(1.4, 0, -1.6), Vector3(-1.0, 0, -1.7), Vector3(-2.6, 0, -1.7)]
+	var bot := CatBot.new(self)
+	hold("forward")
+	var k := 0
+	var film: Array[Image] = []
+	for i in 60 * 24:
+		var to: Vector3 = way[k % way.size()] - cat.global_position
+		to.y = 0.0
+		if to.length() < 0.5: k += 1
+		World.cam.yaw = atan2(-to.x, -to.z)
+		await get_tree().physics_frame
+		if World.args.has("film") and i % 90 == 60 and film.size() < 16: film.append(await picture(480))
+		if not c.held: break
+	release("forward")
+	release("run")
+	if not film.is_empty(): paste("theft", film, 4)
+	expect(r.mind.played.has(&"chase"), "Robin runs after it: %s, slips on fat %d, held %s, %d corners" % [r.mind.played, c.slips, c.held, k])
+	print(bot)
+	(cat.get_node(^"Mouth") as CatMouth).drop()
+	await ticks(10)
+	expect(Music.wild < 0.0 and is_equal_approx(cat.full_pace(), cat.pace), "dropped: music and pace are normal")
+	cat.teleport(Vector3(4.6, 0, -2.0), 0.0)
+	var ok := await until(func() -> bool: return c.stage == &"counter" and c.bird.freeze, 90.0)
+	expect(ok, "Robin puts it back into the dish: %s at %s" % [c.stage, c.bird.global_position.snappedf(0.01)])
+
+
+func _stop() -> void:
+	var r := World.human as Human
+	var c := TalkingCan.now
+	var said := []
+	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void: said.append(w))
+	r.teleport(Vector3(-2.8, 0, 0.4), 0.0)
+	var living := c.cans[0].prop.global_position
+	for round_ in 2:
+		c._rest = 0.0
+		await stand(Vector3(living.x, 0, living.z + 0.9), living)
+		await press("meow")
+		await until(func() -> bool: return r.mind.scene != null and r.mind.scene.id == &"can_stop", 15.0)
+		if World.args.has("film") and round_ == 0:
+			look(Vector3(-3.6, 1.1, 1.6), Vector3(-2.0, 0.8, -0.9), 75.0)
+			await F.film(self, "stop", 14.0, 12, 4, 480)
+			game_view()
+		if round_ == 1:
+			await ticks(120)
+			r.mind.want(&"pratfall", HumanMind.PRATFALL, null, 3.0)          # something stronger comes in between
+		await until(func() -> bool: return not c.is_on() and c._ends.is_empty(), 60.0)
+		expect(not c.is_on() and c._ends.is_empty(), "it is quiet again, after %d stops" % c.stopped)
+		await ticks(120)
+	print("    ", said)

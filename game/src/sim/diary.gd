@@ -45,6 +45,8 @@ static func write(s: Sim) -> Dictionary:
 	for k: StringName in s.needs.value: if s.needs.value[k] > s.needs.value[worst]: worst = k
 	if s.needs.value[worst] > 0.6: lines.append({&"hunger": "The bowl was empty for a whole eternity. Twenty minutes.", &"thirst": "I had to drink from my own bowl. Like an animal.", &"sleep": "I only slept fourteen hours. I am a wreck.", &"litter": "I do not want to talk about the litter box.",
 		&"coat": "My fur is a scandal.", &"claws": "My claws are too long. The sofa will hear of it.", &"play": "It was boring. The ball does not even try.", &"warmth": "Winter has got in somewhere. I suspect the human."}[worst])
+	var secret := Council.hint()
+	if secret != "": lines.append(secret)
 	lines.append(_one(CLOSE))
 	return {"day": World.clock.day, "title": m.title(), "rank": Comments.rank(m.today), "lines": lines, "points": m.today, "count": m.count, "wishes": n}
 
