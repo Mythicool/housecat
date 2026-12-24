@@ -1,0 +1,233 @@
+extends CatBench
+## The whole game, played by a bot (WholeBot) with real keys, a real Robin and the screen. It writes a timeline of everything new and looks for what breaks.
+##   TAG=whole bash tools/gd.sh 80 --resolution 1280x720 -- --auto=t_whole --mind --ui --from=9 --minutes=1          real time
+##   FPS=60 bash tools/side.sh <<< "wh1 300 --auto=t_whole --mind --ui --fast --fps=0 --from=7 --minutes=180"        fast: 180 minutes on the clock of the house (3 real minutes without naps)
+## Parts instead of play (--only=): list (all things to use), wishes (every wish by its own events), nodes (three days, does anything grow)
+## --seed=3 another person, --log every aim, --line the timeline, --day=2, --snap one picture every 15 seconds
+
+const NEWS := 1                  ## only these count as "something new happened"
+var bot: WholeBot
+var cat: Cat
+var robin: Human
+var sim: Sim
+var line: Array = []             ## [seconds, kind, words]
+var kinds := {}
+var seconds := 0.0
+var film: Array[Image] = []
+var _robin_at := Vector3.ZERO
+var _robin_still := 0.0
+var _robin_stuck: Array[String] = []
+var _outside := {}
+var _slow: Array[String] = []
+var _pictures := 0
+var _last_usec := 0
+var _near := 0.0                 ## seconds that Robin stands close to the cat
+var _scenes := {}
+var _was_scene := ""
+var _look := 0.0
+var _snap := 0.0
+var _nap := 0.0
+var _was_at := {}
+
+
+func go() -> void:
+	dir = dir.path_join("whole")
+	DirAccess.make_dir_recursive_absolute(dir)
+	cat = World.cat as Cat
+	robin = World.human as Human
+	sim = World.sim as Sim
+	seed(int(World.arg("seed", "5")))
+	game_view()
+	World.set_state(&"playing")
+	sim.begin_life()
+	sim.wake_up()
+	World.clock.running = true
+	var day := int(World.arg("day", "1"))
+	World.clock.set_time(float(World.arg("from", "7.2")), day)
+	if day > 1: sim._morning()
+	_listen()
+	bot = WholeBot.new(self, int(World.arg("seed", "5")))
+	bot.log_it = World.args.has("log")
+	if World.args.has("fast"):
+		get_viewport().disable_3d = true
+		Engine.physics_ticks_per_second = 180
+		Engine.time_scale = 3.0
+	var part := World.arg("only")
+	if part != "":
+		await call("_part_" + part)
+		return
+	print("  wishes: %s, special: %s at %.1f" % [", ".join(sim.wishes.today.map(func(w: Dictionary) -> String: return w.id)), sim.director.special, sim.director.special_at])
+	var end := World.clock.day * 24.0 + World.clock.hour + float(World.arg("minutes", "60")) / 60.0
+	var most := float(World.arg("most", "9999"))
+	while World.clock.day * 24.0 + World.clock.hour < end and seconds < most:
+		await bot.play(minf(seconds + 20.0, most))
+	_report()
+
+
+func _physics_process(dt: float) -> void:
+	super(dt)
+	if bot == null or World.state != &"playing": return
+	seconds += dt
+	bot.now = seconds
+	if sim.needs.napping: _nap += dt
+	_look += dt
+	if _look < 0.25: return
+	_watch(_look)
+	_look = 0.0
+
+
+func _process(_dt: float) -> void:
+	var now := Time.get_ticks_usec()
+	_pictures += 1
+	if bot and _last_usec > 0 and now - _last_usec > 33000 and not World.args.has("fast") and _slow.size() < 40 and not _made_picture:
+		_slow.append("%.0f ms at %.1f s, %s, last: %s" % [(now - _last_usec) / 1000.0, seconds, bot.aim, line.back()[2] if line else "-"])
+	_made_picture = false
+	_last_usec = now
+	if World.args.has("snap") and bot and seconds > _snap:
+		_snap = seconds + 15.0
+		_shoot()
+var _made_picture := false
+
+
+func _shoot() -> void:
+	film.append(await picture(640))
+	_made_picture = true
+
+
+func note(kind: StringName, words: String) -> void:
+	kinds[kind] = int(kinds.get(kind, 0)) + 1
+	line.append([seconds, kind, words, World.clock.text()])
+	if World.args.has("line"): print("    %6.1f  %s  %-8s %s" % [seconds, World.clock.text(), kind, words])
+
+
+func _listen() -> void:
+	sim.mischief.scored.connect(func(w: String, p: int, k: StringName, tags: Array) -> void: note(&"sticker", "%s (%s) %d %s" % [w, k, p, tags]))
+	Bus.human_reacted.connect(func(k: StringName, _w: Node) -> void: note(&"robin", String(k)))
+	Bus.human_said.connect(func(w: String, m: StringName, _p: Vector3) -> void: note(&"says", "(%s) %s" % [m, w]))
+	Bus.wish_done.connect(func(id: StringName, _t: String) -> void: note(&"wish", String(id)))
+	Bus.unlocked.connect(func(id: StringName, _t: String) -> void: note(&"gift", String(id)))
+	Bus.event_started.connect(func(id: StringName) -> void: note(&"event", String(id)))
+	Bus.thought.connect(func(w: String, _s: float) -> void: note(&"thought", w))
+	Bus.cute.connect(func(k: StringName, _p: Vector3, _a: float) -> void: note(&"cute", String(k)))
+
+
+## Four times a second.
+func _watch(dt: float) -> void:
+	for p in Props.all:
+		if not is_instance_valid(p) or p.is_queued_for_deletion() or p.get("carried"): continue
+		var a := p.global_position
+		if a.y < -0.2 or a.x < -6.75 or a.x > 6.75 or a.z < -5.15 or a.z > 5.15 or a.y > 2.9:
+			if not _outside.has(p.get_instance_id()): _outside[p.get_instance_id()] = "%s at %s, %.1f s, before at %s, aim %s" % [p.kind, CatWatch.v(a), seconds, _was_at.get(p.get_instance_id(), "-"), bot.aim]
+		else: _was_at[p.get_instance_id()] = CatWatch.v(a)
+	var c := cat.global_position
+	if c.y < -0.2 or absf(c.x) > 6.7 or absf(c.z) > 5.1: _outside[0] = "THE CAT at %s, %s" % [CatWatch.v(c), cat.pose]
+	if robin == null or robin.mind == null: return
+	if robin.global_position.distance_to(c) < 1.6: _near += dt
+	var s := robin.mind.scene
+	var id := String(s.id) if s else "-"
+	_scenes[id] = float(_scenes.get(id, 0.0)) + dt
+	if id != _was_scene:
+		_was_scene = id
+		if World.args.has("scenes"): print("    %6.1f  %s  Robin: %s, patience %.2f, love %.2f" % [seconds, World.clock.text(), id, robin.mind.patience, robin.mind.love])
+	# a trip that does not move for 15 seconds
+	if robin.global_position.distance_to(_robin_at) > 0.08 or robin.trip == null:
+		_robin_at = robin.global_position
+		_robin_still = 0.0
+	else:
+		_robin_still += dt
+		if _robin_still > 15.0:
+			_robin_still = -1000.0
+			_robin_stuck.append("%s, scene %s, %.1f s, cat at %s" % [CatWatch.v(robin.global_position), id, seconds, CatWatch.v(c)])
+
+
+func _report() -> void:
+	var minutes := maxf((seconds - _nap) / 60.0, 0.01)
+	var gap := 0.0
+	var gap_at := 0.0
+	var was := 0.0
+	var idle := 0.0
+	for l: Array in line + [[seconds, &"end", ""]]:
+		if l[1] in [&"thought", &"cute"]: continue
+		var g: float = float(l[0]) - was
+		if g > gap:
+			gap = g
+			gap_at = was
+		if g > 20.0: idle += g - 20.0
+		was = l[0]
+	var react := {}
+	var tags := {}
+	var points := 0
+	for l: Array in line:
+		if l[1] == &"robin": react[l[2]] = int(react.get(l[2], 0)) + 1
+		if l[1] == &"sticker":
+			for t: String in (l[2] as String).get_slice("[", 1).trim_suffix("]").replace("\"", "").split(", ", false): tags[t] = int(tags.get(t, 0)) + 1
+			points += int((l[2] as String).get_slice(") ", (l[2] as String).count(") ")))
+	print("  played %.1f minutes (%.0f s of them asleep), %s to %s" % [seconds / 60.0, _nap, World.arg("from", "7.2"), World.clock.text()])
+	print("  RHYTHM per minute awake: %.1f points, %.2f stickers, %.2f reactions, %.2f lines, wishes %d, longest gap %.0f s at %.0f, over 20 s: %.0f s" % [points / minutes, kinds.get(&"sticker", 0) / minutes, kinds.get(&"robin", 0) / minutes, kinds.get(&"says", 0) / minutes, kinds.get(&"wish", 0), gap, gap_at, idle])
+	print("  Robin reacted: %s" % [react])
+	print("  stickers were: %s" % [tags])
+	print("  Robin beside the cat %.0f %% of the time, patience %.2f, love %.2f" % [_near / maxf(seconds, 1.0) * 100.0, robin.mind.patience if robin and robin.mind else -1.0, robin.mind.love if robin and robin.mind else -1.0])
+	var l := _scenes.keys()
+	l.sort_custom(func(a: String, b: String) -> bool: return _scenes[a] > _scenes[b])
+	print("  Robin was busy with: %s" % ", ".join(l.slice(0, 14).map(func(k: String) -> String: return "%s %.0f s" % [k, _scenes[k]])))
+	print("  aims [tried, reached]: %s" % [bot.did])
+	expect(_outside.is_empty(), "nothing outside of the house %s" % ["; ".join(_outside.values())])
+	expect(_robin_stuck.is_empty(), "Robin never stuck %s" % ["; ".join(_robin_stuck)])
+	expect(cat.rescues == 0, "the cat was never stuck inside of something (%d)" % cat.rescues)
+	print("  places where the cat did not get on: %d" % bot.stuck.size())
+	for s in bot.stuck.slice(0, 14): print("        ", s)
+	print("  places it did not reach: %d" % bot.lost_ways.size())
+	for s in bot.lost_ways.slice(0, 14): print("        ", s)
+	if not World.args.has("fast"):
+		print("  %d of %d pictures over 33 ms" % [_slow.size(), _pictures])
+		for s in _slow.slice(0, 20): print("        ", s)
+	if film: paste("play_%s" % World.arg("seed", "5"), film, 4)
+
+
+# =====================================================================  parts
+
+## A cat that shut itself in comes out again, through every door.
+func _part_doors() -> void:
+	for d: Door in robin.doors.values():
+		if d.title == &"front": continue
+		d.close()
+		var shut := d.pose_at(0.0)
+		var into := d.pose_at(PI * 0.5).basis.x
+		cat.teleport(shut * Vector3(d.wide * 0.5, 0.01, 0) + into * 0.5, atan2(into.x, into.z))
+		await secs(1.0)
+		bot.ends = seconds + 20.0
+		var ok := await bot._out_of_here()
+		expect(ok and d.angle > 0.6 and cat.rescues == 0, "%s: pulled open to %.0f degrees, cat at %s, rescues %d" % [d.title, rad_to_deg(d.angle), CatWatch.v(cat.global_position), cat.rescues])
+		if World.args.has("snap"): await snap("door_%s" % d.title, 640)
+		var out := shut * Vector3(d.wide * 0.5, 0, 0) - into * 0.7
+		bot.ends = seconds + 20.0
+		expect(await bot.walk_to(out, 0.3), "%s: and the cat walks out to %s" % [d.title, CatWatch.v(cat.global_position)])
+
+
+## Can the bot push things down? --kinds=mug,book
+func _part_push() -> void:
+	bot.trace = true
+	for k in World.arg("kinds", "mug,glass,book,alarm_clock,vase,button").split(","):
+		for i in 2:
+			var p := bot._prop(StringName(k))
+			if p == null: continue
+			bot.ends = seconds + 45.0
+			var t0 := seconds
+			var ok: bool = await bot._do_push(p)
+			print("  %s %s, %.0f s" % [k, "ok" if ok else "NOT", seconds - t0])
+			bot.let_go_all()
+	for s in bot.lost_ways: print("        ", s)
+
+
+func _part_list() -> void:
+	var l := {}
+	for i in bot.uses():
+		if i is PawUse: i.prompt = i.ask.call()
+		var k := "%s | %s | %s" % [i.prompt, i.verb, Plan.room_at(i.global_position)]
+		l[k] = int(l.get(k, 0)) + 1
+	var keys := l.keys()
+	keys.sort()
+	for k: String in keys: print("    %d x %s" % [l[k], k])
+	var c := {}
+	for p in Props.all: c[p.kind] = int(c.get(p.kind, 0)) + 1
+	print("    ", c)
