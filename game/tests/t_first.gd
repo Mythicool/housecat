@@ -203,10 +203,12 @@ func _part_start() -> void:
 			await secs(0.5)
 			if use.words() == "Get in the box": break
 		expect(use.words() == "Get in the box", "the box says: %s (cat %s, box %s)" % [use.words(), cat.global_position.snappedf(0.01), box.global_position.snappedf(0.01)])
+		_busy = true                                      # nobody runs away at this moment because a hint says "Run"
 		await press("use")
 		var to := seconds + 5.0
 		await until_(func() -> bool: return cat.mode == Cat.Mode.RIDE or seconds > to)
 		expect(cat.mode == Cat.Mode.RIDE and box.rider == cat, "the cat sits in it, ready to paddle")
+		_busy = false
 		await secs(4.0)
 		if cat.mode == Cat.Mode.RIDE: await press("jump")
 	while seconds < end: await bot.play(minf(seconds + 20.0, end))
