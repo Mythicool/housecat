@@ -46,7 +46,7 @@ TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_boot   # the game st
 TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_goat   # shared base of the nonsense
 bash tools/export.sh && bash tools/play_build.sh                 # Windows build from the last commit
 ```
-`build/Housecat/Housecat.exe` is from commit `e28577c` (10:12): all of round one with the repairs of J1, nothing of round two. The bot has played it. Tests have no mind and no screen without `--mind` and `--ui`.
+`build/Housecat/Housecat.exe` is from commit `e28577c` (10:12): all of round one with the repairs of J1, nothing of round two. `tools/play_build.sh`: 3 ok, 1 fails: the mug on the coffee table is not pushed over the edge, because the cat turns to the magazine and glasses that J1 has laid beside it (`living_things.gd`). The agent "J1 end" has this on its list. Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next steps
 1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When commits of G5 to G8 still come in or files change, agents are still at work: wait, two writers in the same files destroy work.
