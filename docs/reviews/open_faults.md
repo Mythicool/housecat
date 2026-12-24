@@ -3,3 +3,4 @@
 One line for each fault in a file of another package: owner, path:line, what happens. Struck out when it is done.
 
 - all, `tools/env.sh` `clean_log`: a test with more than 60 lines loses its RESULT line in the output and in `shots/o_<tag>.txt` ("ended with no result line, exit 0"). The whole text lies in `shots/gd_<tag>.log`, or set `LINES_MAX=300`. (P2)
+- P2 (`cat_camera.gd`), seen by the main session in `shots/first/start.jpg` of 13:50: picture 8 (row 2, third) is full of fur, the camera sits inside of the cat; pictures 16 and 17 (row 4, first two) show the inside of a cupboard with cans and no cat, the player sees nothing of themselves. Find both moments with `t_first`, and let the camera keep 0.35 m from the fur or fade the cat, and stay outside of a cupboard or show the cat in it.
