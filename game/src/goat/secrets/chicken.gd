@@ -268,7 +268,7 @@ func _robin_slips() -> void:
 	for s: Array in _spots:
 		if not s[1] or not is_instance_valid(s[0]): continue
 		var off: Vector3 = (s[0] as Node3D).global_position - r.global_position
-		if absf(off.y) > 0.2 or Vector2(off.x, off.z).length() > 0.34: continue
+		if absf(off.y) > 0.2 or Vector2(off.x, off.z).length() > 0.48: continue
 		r.fall._last_at = minf(r.fall._last_at, r.fall.time - HumanFall.PAUSE - 1.0)          # a real floor does not wait twelve seconds
 		_slip_wait = 1.0
 		if r.slip(&"puddle"):

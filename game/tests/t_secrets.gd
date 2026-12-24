@@ -588,6 +588,7 @@ func _deliver() -> void:
 	var shop := OrderShop.now
 	var said := []
 	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void: said.append(w))
+	World.clock.set_time(13.0)
 	for round_ in 2:
 		cat.teleport(Vector3(1.4, 0, 0.6), PI)
 		view(PI)
@@ -684,7 +685,8 @@ func _stop() -> void:
 			game_view()
 		if round_ == 1:
 			await ticks(120)
-			r.mind.want(&"pratfall", HumanMind.PRATFALL, null, 3.0)          # something stronger comes in between
+			r.fall._last_at = -1000.0          # something stronger comes in between
+			r.slip(&"sled")
 		await until(func() -> bool: return not c.is_on() and c._ends.is_empty(), 60.0)
 		expect(not c.is_on() and c._ends.is_empty(), "it is quiet again, after %d stops" % c.stopped)
 		await ticks(120)
