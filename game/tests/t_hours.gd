@@ -162,7 +162,7 @@ func _carry() -> void:
 	await until(func() -> bool: return cat.holding == toy, 2.0)
 	expect(cat.holding == toy, "something is in the mouth: %s" % toy.kind)
 	var fur: Variant = Charms.me.all[&"static"]
-	fur.take(3.0, 5, 0.5)
+	fur.use({"reach": 3.0, "most": 5})
 	var stuck: Array = fur.stuck.map(func(s: Variant) -> Prop: return s.p)
 	await ticks(50)
 	Bus.trick.emit(&"flip", "Backflip", 40, cat.global_position)
@@ -176,8 +176,8 @@ func _carry() -> void:
 	for p: Prop in stuck: if not p in here: print("    ", p.kind, " ", p.global_position.snappedf(0.01), " ", p.room, " ", Props.room_of(p.global_position), " ", p.claimed_by)
 	expect(not stuck.is_empty() and here.size() == stuck.size(), "so does the fur: %d of %d" % [here.size(), stuck.size()])
 	if run: expect(run.has(&"flip") and run.has(&"quantum"), "one run in two rooms")
-	fur._shoot(1.0)
-	fur.stuck.clear()
+	expect(fur.on, "and it does not go off at once")
+	fur.zap(&"key")
 	(cat.get_node(^"Mouth") as CatMouth).drop()
 	Bus.spells_end.emit(&"paused")
 	for how: String in ["chair", "limp", "float", "flight"]:
