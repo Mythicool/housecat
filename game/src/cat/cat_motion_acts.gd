@@ -38,6 +38,7 @@ var _wall := 0.20                ## metres to the thing that is scratched
 var _shift_in := 4.0
 var _twitch_in := 5.0
 var _twitch_for := 0.0
+const SHIFT := 0.045             ## how far a standing cat puts a paw elsewhere at most, metres
 var _rng := RandomNumberGenerator.new()
 
 
@@ -161,7 +162,7 @@ func _stand(goal: PackedVector3Array, dt: float) -> void:
 	_shift_in -= dt
 	if _shift_in > 0.0: return
 	_shift_in = _rng.randf_range(3.5, 8.0)
-	paws.idle_shift = Vector3(_rng.randf_range(-0.010, 0.010), float(_rng.randi_range(0, 3)), _rng.randf_range(-0.045, 0.045))
+	paws.idle_shift = Vector3(_rng.randf_range(-0.010, 0.010), float(_rng.randi_range(0, 3)), _rng.randf_range(-SHIFT, SHIFT))
 
 
 ## The longer it rests, the smaller the eyes and the lower the head.

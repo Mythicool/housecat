@@ -491,12 +491,31 @@ func _measure() -> void:
 			["stairs", Vector3(3, 0, 0.2), [["forward", 0.6]], 2.4, 55.0]]:
 		if World.args.has("trace") and World.arg("trace") != row[0]: continue
 		await place(row[1], 0.0, 30)
+		m.acts._shift_in = 99.0                  # no step by chance, that is the part "shifted"
 		judge.begin(row[0])
 		for k in row[2]: hold(k[0], k[1])
 		for i in int(row[3] * 60.0): await judge.look()
 		release_all()
 		for i in 40: await judge.look()
 		judge.tell(row[4])
+	# a standing cat has just put a paw elsewhere, and now it walks off. By chance this happened in one of ten runs, so here is every paw in both directions.
+	# --shift=0.045 tries another distance
+	var far := float(World.arg("shift", str(CatMotionActs.SHIFT)))
+	judge.begin("shifted")
+	for i in 4:
+		for way: float in [-1.0, 1.0]:
+			await place(Vector3(0, 0, 4), 0.0, 30)
+			judge.first.fill(Vector3.INF)
+			judge.was.clear()
+			judge.change.clear()
+			m.acts._shift_in = 99.0
+			m.paws.idle_shift = Vector3(0.010 * way, float(i), far * way)
+			for k in 40: await judge.look()
+			hold("forward", 0.55)
+			for k in 55: await judge.look()
+			release_all()
+			for k in 20: await judge.look()
+	judge.tell(26.0)
 	# all directions, on the spot and in curves
 	await place(Vector3(0, 0, 4))
 	judge.begin("turns")

@@ -185,13 +185,17 @@ func _stand(i: int, dt: float) -> void:
 ## A paw lifts when its time in the cycle has come, or when it is as far behind as it gets in a full stride. It lands when its next time to stand begins.
 func _travel(dt: float) -> void:
 	var swing := 1.0 - gait.duty
-	var most_behind := minf(gait.duty * gait.stride * 0.5 * 1.08 + 0.012, 0.05 + 0.25 * _v.length())       # less when the cat almost turns on the spot
+	var far := minf(gait.duty * gait.stride * 0.5 * 1.08 + 0.012, 0.05 + 0.25 * _v.length())       # less when the cat almost turns on the spot
+	# in a walk a hind paw lifts a little earlier: a knee that is quite stretched must fold too fast
+	var far_hind := minf(gait.duty * gait.stride * 0.5 * lerpf(0.98, 1.08, gait.trot) + lerpf(0.002, 0.012, gait.trot), far)
 	var back := -_v.normalized()
+	var rush := lerpf(1.3, 1.7, gait.trot)            # a late paw hurries. In a walk only a little, or its knee whips (30 degrees in 1/60 s)
 	for i in 4:
 		var f := fposmod(gait.phase - gait.land[i], 1.0)
 		var was := _f[i]
 		_f[i] = f
 		if state[i] == HELD: continue
+		var most_behind := far if i & 1 == 1 else far_hind
 		if f < 0.5 and was >= 0.5: _early[i] = 0
 		if state[i] == DOWN:
 			if _starts: _early[i] = 1 if f > 1.0 - swing * 0.4 else 0
@@ -205,14 +209,14 @@ func _travel(dt: float) -> void:
 			var crossed := s.x * (1.0 if i < 2 else -1.0)             # how far it is on the wrong side of the body
 			if not due and behind < most_behind and beside < 0.055 and twist < 0.9 and crossed < 0.03 and not ((behind > 0.0 or beside > 0.03) and _too_far(i)): continue
 			_lift(i, at[i], false)
-			_span[i] = clampf(1.0 - f, swing * 0.72, swing * 1.3)
+			_span[i] = clampf(1.0 - f, swing * lerpf(0.88, 0.72, gait.trot), swing * 1.3)
 			_out_s[i] = (_drift(_from_s[i]) * (_span[i] * gait.cycle)).limit_length(1.1)
 		var time := _time[i] if _by_time[i] else _span[i] * gait.cycle
 		var part := dt / time
 		if _by_time[i]: u[i] += part
 		else:
 			var want := 1.0 if f < 0.5 and u[i] > 0.4 else 1.0 - (1.0 - f) / _span[i]
-			u[i] = clampf(want, u[i] + part * 0.5, u[i] + part * lerpf(1.0, 1.7, minf(u[i] * 2.0, 1.0)))
+			u[i] = clampf(want, u[i] + part * 0.5, u[i] + part * lerpf(1.0, rush, minf(u[i] * 2.0, 1.0)))
 			_time[i] = clampf(time, 0.09, 0.20)              # when the cat stops now, the step ends by time
 		if u[i] >= 0.999:
 			_come_down(i)
