@@ -2,12 +2,15 @@ class_name FirTree
 extends Node3D
 ## The fir tree in the living room. It sways with the weight of the cat, and falls when the cat overdoes it.
 ## One can climb around the outside of it (an Area3D in the group "climbable"), walk below the branches, and drink the water in the stand.
-## It leans like a mass on a spring, until the lean is more than TIP: then the feet leave the floor and it falls into the room, slides along what it hits, and lies there.
+## It leans like a mass on a spring. A firm stand holds it up to FIRM. Every near miss works the stand looser, down to TIP, so it takes some climbs. When the lean is more than that, the feet leave the floor and it falls into the room, slides along what it hits, and lies there.
 ##   FirTree.now.is_down()    raise(seconds)    puts it up again      loose_balls()  whole balls that lie around      hang(ball)  puts one back on its hook
 ## Bus.mischief: tree_down (100), tree_shake (6, a near miss).
 
 enum { STAND, FALL, DOWN, RAISE }
-const TIP := 0.165               ## radians of lean that it survives
+const TIP := 0.165               ## radians of lean that it survives in a loose stand
+const FIRM := 0.30               ## and in a firm one
+const STIFF := 1.5               ## a firm stand holds so many times stronger than a loose one
+const WORKS_LOOSE := 0.4         ## of the way from firm to loose, for every near miss
 const SPRING := 13.0             ## how the stand holds it (1/s²): sways 0.57 times per second
 const DAMP := 0.75
 const PULL := 0.24               ## how far the weight of the cat bends it: radians/s² per metre and metre of height
@@ -44,6 +47,9 @@ var _open := 0.0
 var _swing := Vector2.ZERO       ## of the balls, against the tree
 var _swing_speed := Vector2.ZERO
 var _shook := -100.0
+var loose := 0.0                 ## the stand: 0 firm .. 1 loose. raise() makes it firm again
+var _gives_in := 0.0             ## seconds until the last near miss has made it looser
+var _tip := TIP                  ## the part of the lean that bends in the stand, the rest tips over its edge. Glides to TIP in a fall, so the fall begins without a jump
 var _needles := 0
 var _next_needles := 0.0
 var _jingle := 0.0
@@ -346,7 +352,7 @@ func _physics_process(dt: float) -> void:
 	_pose()
 	_open = move_toward(_open, 1.0 if cat else 0.0, dt * 3.0)
 	_mats[0].set_shader_parameter("open_up", _open)
-	var moves := cat != null or state == FALL or state == RAISE or _speed.length() > 0.004 or _swing.length() + _swing_speed.length() > 0.01 or _open > 0.0 or not _to_drop.is_empty()
+	var moves := cat != null or state == FALL or state == RAISE or _speed.length() > 0.004 or _swing.length() + _swing_speed.length() > 0.01 or _open > 0.0 or _gives_in > 0.0 or not _to_drop.is_empty()
 	_calm = 0.0 if moves else _calm + dt
 	if _calm > 0.4:
 		_awake = false
@@ -361,15 +367,19 @@ func _sway(dt: float, cat: Cat) -> void:
 		push *= 1.0 + 0.35 * absf(cat.speed)
 		if cat.zooming or cat.running: push *= 1.25
 		elif cat.sneaking: push *= 0.82               # a careful cat can reach the star
-	_speed += (push - lean * SPRING - _speed * DAMP) * dt
+	if _gives_in > 0.0:
+		_gives_in -= dt
+		if _gives_in <= 0.0: loose = minf(loose + WORKS_LOOSE, 1.0)
+	_speed += (push - lean * SPRING * lerpf(STIFF, 1.0, loose) - _speed * DAMP) * dt
 	lean += _speed * dt
 	var far := lean.length()
 	if far > 0.085 and _time - _shook > 20.0:
 		_shook = _time
+		_gives_in = 4.0                            # not in the same swing, or the first near miss would already be the fall
 		Bus.mischief.emit(&"tree_shake", self, 6, global_position + Vector3.UP * 1.2)
 		World.noise(global_position + Vector3.UP, 0.35, &"tree", self)
 	_shake_off(dt, _speed.length() + (0.15 if cat and absf(cat.speed) > 0.1 else 0.0))
-	if far > TIP: _begin_fall()
+	if far > lerpf(FIRM, TIP, loose): _begin_fall()
 
 
 ## Needles trickle, balls ring, and now and then one comes off.
@@ -404,8 +414,8 @@ func _pose(all := false) -> void:
 	var l := lean
 	if state != STAND:
 		var d := Vector2(cos(_way), sin(_way))
-		l = d * minf(_far, TIP)
-		tip = maxf(_far - TIP, 0.0)
+		l = d * minf(_far, _tip)
+		tip = maxf(_far - _tip, 0.0)
 		var edge := Vector3(d.x, 0, d.y) * FOOT
 		var turn := Basis(Vector3(d.y, 0, -d.x), tip)
 		_all.transform = Transform3D(turn, edge - turn * edge)
@@ -441,6 +451,7 @@ func _begin_fall() -> void:
 	state = FALL
 	_way = atan2(lean.y, lean.x)
 	_far = lean.length()
+	_tip = _far
 	_far_speed = maxf(_speed.dot(lean.normalized()), 0.22)
 	_way_speed = 0.0
 	_by_cat = true
@@ -460,6 +471,7 @@ func _reach(way: float) -> float:
 
 
 func _fall(dt: float) -> void:
+	_tip = move_toward(_tip, TIP, dt * 0.25)
 	_far_speed += (5.6 * sin(minf(_far, PI * 0.5)) * smoothstep(0.0, 0.5, _far) + 0.35) * dt
 	_far += _far_speed * dt
 	_way += _way_speed * dt
@@ -544,6 +556,8 @@ func _go_up(dt: float) -> void:
 	_far_speed = (_far - before) / dt
 	if s < 1.0: return
 	state = STAND
+	_gives_in = 0.0
+	loose = 0.0                                   # somebody has tightened the screws
 	lean = Vector2.ZERO
 	_far_speed = 0.0
 	_speed = Vector2(cos(_way), sin(_way)) * -0.12

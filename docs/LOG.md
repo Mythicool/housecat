@@ -7,6 +7,7 @@
 - Built: `BlanketCat` (key "use" on the bed: a bump with a head walks under the duvet, things roll off, it leaves when Robin comes), `TypingCat.laptop` (a message to mum, warm). `t_set --only=blanket` 9 ok.
 - Speed, alone on the computer: fir 0.155 ms, robot 0.107 ms, blanket 0.07 to 0.15 ms (limit 0.3).
 - Walls: things thicker than 3 cm have no continuous collision and fly through at 15 m/s. `t_set --only=walls` fails, with `--ccd` it is ok. The one line belongs into `prop.gd`, T13 has the message.
+- Fir (wish of T13): the stand is firm and gives way 4 s after every near miss, so the third climb brings the tree down, not the first. `raise()` tightens it. `t_set --only=tree` 16 ok in three runs.
 - Not done: the freeze of 3 s at the first start, there is no simple way (one mesher device for one thread).
 - Lesson: `E` is a constant in Godot shaders. `load()` keeps nothing alive, `const X := preload()` does.
 - Weak: `t_cat_house` (two runs with others beside it) showed the climbing cat going through walls at the windows of the living room, 3 and 1 times. `t_props` and `t_shadows` were not run again. No review by Gemini.

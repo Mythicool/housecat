@@ -67,32 +67,16 @@ func _tree() -> void:
 		await press("paw", 0.06)
 		await ticks(70)
 		expect(not low.freeze, "one swat takes it off")
-	# climbing until it falls
+	# the first climb only shakes it, the stand gets loose, and after some climbs it falls
 	points.clear()
-	await stand(at + Vector3(-0.95, 0.0, -0.1), at)
-	await bot.look_at(at + Vector3(0, 0.75, 0))
-	hold("forward")
-	await ticks(8)
-	hold("jump")
-	await ticks(20)
-	release("jump")
-	var up := 0.0
-	var most := 0.0
-	var seconds := 0.0
-	var held := false
-	for i in 900:
-		await ticks(1)
-		if tree.climber():
-			held = true
-			up = maxf(up, cat.global_position.y)
-		if World.args.has("film") and i % 60 == 0: _shots.append(await picture(480))
-		most = maxf(most, tree.lean.length())
-		if tree.state == FirTree.FALL:
-			seconds = i / 60.0
+	expect(tree.loose == 0.0, "the stand is firm")
+	var falls := 0
+	for climb in range(1, 6):
+		if await _climb_tree(tree, 8.0):
+			falls = climb
 			break
-	release("forward")
-	expect(held, "the cat climbs it")
-	expect(tree.state == FirTree.FALL, "it falls after %.1f s, the cat was %.2f m high, lean %.3f" % [seconds, up, most])
+	expect(falls >= 2 and falls <= 5, "it falls in climb %d, loose %.1f, near misses %d" % [falls, tree.loose, int(points.get(&"tree_shake", 0)) / 6])
+	if falls == 0: return
 	var t0 := Engine.get_physics_frames()
 	for i in 600:
 		await ticks(1)
@@ -106,10 +90,49 @@ func _tree() -> void:
 	print("  cost %.3f ms per tick while it works" % cost(tree))
 	tree.raise(1.5)
 	await ticks(120)
-	expect(tree.state == FirTree.STAND, "it stands again")
+	expect(tree.state == FirTree.STAND and tree.loose == 0.0, "it stands again, and firmly")
 	var b: Prop = tree.loose_balls()[0]
 	expect(tree.hang(b) and b.freeze, "a ball hangs again")
 	if not _shots.is_empty(): paste("set_tree_film", _shots, 4)
+
+
+## One climb with real keys. True when the tree falls.
+func _climb_tree(tree: FirTree, seconds: float) -> bool:
+	var at := tree.global_position
+	tree._shook = -100.0                     # as if more time had gone by
+	await stand(at + Vector3(-0.95, 0.0, -0.1), at)
+	await bot.look_at(at + Vector3(0, 0.75, 0))
+	hold("forward")
+	await ticks(8)
+	hold("jump")
+	await ticks(20)
+	release("jump")
+	var up := 0.0
+	var most := 0.0
+	var was := tree._top.global_transform * Vector3(0, 1.9, 0)
+	var usual := 0.0
+	var fell := false
+	var t := 0.0
+	for i in int(seconds * 60.0):
+		await ticks(1)
+		t = i / 60.0
+		if tree.climber(): up = maxf(up, cat.global_position.y)
+		if World.args.has("film") and i % 60 == 0: _shots.append(await picture(480))
+		most = maxf(most, tree.lean.length())
+		var tip := tree._top.global_transform * Vector3(0, 1.9, 0)
+		if tree.state == FirTree.FALL:
+			expect(tip.distance_to(was) < maxf(usual * 2.0, 0.02), "the fall begins without a jump: the top moves %.1f mm, %.1f before" % [tip.distance_to(was) * 1000.0, usual * 1000.0])
+			fell = true
+			break
+		usual = tip.distance_to(was)
+		was = tip
+	release("forward")
+	expect(up > 0.3, "the cat climbs it, %.2f m high" % up)
+	print("        %.1f s, lean %.3f, loose %.1f, %s" % [t, most, tree.loose, "it falls" if fell else "it holds"])
+	if not fell:
+		cat.teleport(at + Vector3(-1.2, 0.02, -0.4), 0.0)
+		await ticks(150)
+	return fell
 
 
 # =====================================================================  robot vacuum
