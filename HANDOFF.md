@@ -1,4 +1,4 @@
-# Handoff: Housecat (final, written 2026-12-24, 11:43, at 91 percent of the five-hour limit of the second account)
+# Handoff: Housecat (third account, kept current since 2026-12-24, 12:50)
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -32,12 +32,11 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 
 ## Current state
 - The game before the nonsense is whole and can be played: seven rooms, the cat, all sound, 359 loose things, ten set pieces, Robin with a mind, wishes, plans, diary, saving, menus, three special events.
-- **Round one of the nonsense layer (G0 to G4) and its join (J1) are built and committed**, last commit of J1: `89f1bf8`. The cat turns over in the air, goes limp, bounces, kicks off walls, slides. Robin slips, is climbed and steered, applauds, chases. Runs of tricks on a strip of paper, slow motion, records, dares. Toaster, cucumber, office chair, box and basket sled, salad bowl. The ten bugs of Codex are repaired.
-- **G0b, the hooks for round two, is done** (one line of code for each: STATE in `docs/briefs/G0b.md`).
-- **Round two (G5 to G8) has been built since 09:46** by four agents of the session `735a7d56-ff0b-48e8-993b-716421d2acca` (second account), run `wf_170156ad-663`. All parts exist as first versions and are committed: bite, paw in the air, tablecloth, elastic line (G5), nine bells, six charms, fifteen pairs (G6), online orders, roast chicken, talking cans, catnip, council of cats (G7), 38 sounds, surfing carpets, robot in a rage, swinging lamps, soap (G8). **What is missing is proof, repair and polish.** Part by part, with file and line: `docs/reviews/round_two_state.md` (stock by Codex at 11:05). Since then G5, G7 and G8 have written STATE in their briefs, which is newer than the stock. G6 has not. Commits after the stock: `git log --oneline b20ca1d..HEAD`.
-- **Round one is joined** (`89f1bf8`, by the agent "J1 end", run `wf_8e4fe497-bf5`): the nine findings of Codex in J1 and G0b (`docs/reviews/join_codex.md`) were all real and are repaired, each with a check that was red before. `careful`, stare and spared, the toy in the office and the red check of `t_stunt` were faults of the tests or are solved. Not run after the join: `t_set`, `t_sound`, `t_shadows`, `t_exit`, `t_human_way`, some parts of `t_gym`, speed. `t_sim` failed once in three runs ("awake: time is slow again", with `--mind`, cause not found).
-- The old tests on `e28577c` are otherwise green (boot, goat, run, stunt, cat_house, props, use, sim, ui).
-- Not good yet, from before: Robin runs about 30 minutes late and skips `dishes` and `tree`, so the day part of `t_mind` fails (task T19). Before 9 in the morning little happens. Several days in a row were never played. The first start freezes for about 3 s. Guest and plumber are missing.
+- **Round one of the nonsense layer (G0 to G4, J1) and the hooks for round two (G0b) are done.**
+- **Round two (G5 to G8) is built in all parts and committed** (last commit of its agents `e9bd2b1`, they were cut off at 12:12 in their last tests). What was open: `docs/reviews/round_two_reports.md`. Bugs found by Codex: `docs/reviews/round_two_codex.md`. All tests on a clean copy: `docs/reviews/round_two_tests.md`.
+- **Since 12:48 four agents finish round two and play the whole** (session `228c7ddb-3a15-49b5-a1a2-0908a09d5287`, run `wf_fb8ec098-298`, script `docs/plans/workflows/play_all.js`): P1 first ten minutes, P2 teeth and toys (finishes G5 and G8), P3 Robin, secrets, days (finishes G7, task T19), P5 bells, charms, chaos (finishes G6). Each keeps its STATE at the end of `docs/briefs/G9.md`. `docs/reviews/open_faults.md` is their letter box.
+- This account had 90 percent of its **weekly** limit used at the start (renews on Monday, 28 December, 06:00). So the weekly limit ends the work here, before the five-hour limit.
+- `build/Housecat/Housecat.exe` is from `1adef22` (12:32): **all of round two, rough edges included**. It starts and plays. Its test is red in one point: the mug is not pushed over the edge (P2 looks at it first). `build/Housecat_round_one/Housecat.exe` is the older, calmer build (`e28577c`).
 
 Run and test (Git Bash, from the project folder):
 ```
@@ -46,19 +45,18 @@ TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_boot   # the game st
 TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_goat   # shared base of the nonsense
 bash tools/export.sh && bash tools/play_build.sh                 # Windows build from the last commit
 ```
-`build/Housecat/Housecat.exe` is from commit `e28577c` (10:09): all of round one with the repairs of J1, nothing of round two. It starts and plays. Its test had one red check only because the camera looked at the glasses beside the mug (repaired in `56dec66`). Tests have no mind and no screen without `--mind` and `--ui`.
+Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next steps
-1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When commits of G5 to G8 still come in or files change, agents are still at work: wait, two writers in the same files destroy work.
-2. When nobody works any more: `bash tools/check.sh`. Files without a commit are half finished work of G5 to G8. Repair them, do not throw them away.
-3. **Finish round two.** The script can go on where agents were cut off: Workflow tool, `scriptPath` `docs/plans/workflows/round_two.js`, `args` `{"skipBase": true, "goon": true, "only": ["G5", "G6", "G7", "G8"], "done": []}`. Packages that have ended with a report go from `only` to `done`. Each new agent reads the stock, STATE, commits and the open changes of the one before. When the stock is old, take it again first (free, 8 minutes): `node ~/.claude/skills/codex-delegate/delegate.mjs run --engine read --tier workhorse --project "D:/CLAUDE PROJECTS/housecat" --task "stock" --brief "D:/CLAUDE PROJECTS/housecat/docs/reviews/brief_codex_state.md" --by <model>`.
-4. Write what the agents call weak into `docs/reviews/round_two_reports.md`. Let Codex hunt for bugs in round two (`docs/reviews/brief_codex_bugs.md`, change the commit to `e28577c..HEAD`), answer into `docs/reviews/round_two_codex.md`.
-5. **Repair the seams and play the whole**: `scriptPath` `docs/plans/workflows/play_all.js` (P1 first ten minutes, P2 wild half, P3 quiet half with task T19, then P4 speed and build alone). `args` `{"only": ["P2"]}` starts single ones, `{"extra": "..."}` hands over what is open. It takes the place of J2 and G9.
-6. Round three: `docs/briefs/G10.md` to `G14.md` (under the doors, three in the morning, the rival cat, nine lives, the deed to the house). Ideas in full: `docs/plans/G_round3_gemini.md`. Let Codex check these briefs against the code first, as it did for round two (`docs/reviews/brief_codex_check.md`).
-7. Then T14 (Gemini looks at pictures and sounds), guest and plumber.
+1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When commits of P1 to P5 still come in or files change, agents are still at work: wait, two writers in the same files destroy work. Tests of agents that were cut off go on by themselves for up to 15 minutes, they end alone.
+2. When nobody works any more: `bash tools/check.sh`. Files without a commit are half finished work. Repair them, do not throw them away.
+3. **Go on where the four were cut off**: Workflow tool, `scriptPath` `docs/plans/workflows/play_all.js`, `args` `{"only": ["P1", "P2", "P3", "P5"], "goon": true}`, only the ones that have not ended with a report. They read STATE and the open changes of the one before.
+4. **Then P4 alone** (speed and build): `args` `{"only": ["P4"]}`.
+5. Round three: `docs/briefs/G10.md` to `G14.md` (under the doors, three in the morning, the rival cat, nine lives, the deed to the house). Ideas in full: `docs/plans/G_round3_gemini.md`. Let Codex check these briefs against the code first, as it did for round two (`docs/reviews/brief_codex_check.md`).
+6. Then T14 (Gemini looks at pictures and sounds), guest and plumber.
 The board `docs/TASKS.md` says what is done. Each brief ends with STATE.
 
-Test only in a clean copy while agents work, or their half written files make tests fail: `git archive <commit> game tools | tar -x -C <folder>`, then a junction `<folder>/shots/.turns` to `shots/.turns` of the project, so that all tests share the three places.
+Test only in a clean copy while agents work, or their half written files make tests fail: `git archive <commit> game tools | tar -x -C <folder>`, import it once (`Godot --headless --path <folder>/game --import`), then a junction `<folder>/shots` to `shots` of the project, so that all tests share the three places.
 
 ## Files
 `docs/DESIGN.md` what the game is. `docs/ARCHITECTURE.md` how the parts fit. `docs/TASKS.md` the board. `docs/LOG.md` the diary with all lessons. `docs/briefs/` one brief for each task, `COMMON.md` the rules for every agent. `docs/plans/` the plans and the scripts that start the agents. `game/src/goat/` the nonsense layer. `game/tests/` one test for each part, `bench.gd` is their base.
@@ -86,9 +84,9 @@ At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictu
 - Gemini answered `Individual quota reached` on 2026-12-23, twice. On 2026-12-24 it works again (65 percent of its week left in the morning).
 - Codex: `gpt-6.2-astra` is refused with a ChatGPT account, `gpt-6-astra` works.
 - C: had only 0.6 GB free at 11:05 while five agents tested, and 7 GB at 11:40. Look at it (`df -h /c`) before many tests run at once.
+- The HP mini cannot help with tests: 0.4 GB free on its disk (2026-12-24). Tests without a window (`--headless`) run, but not faster than real time.
 - Tests wait up to 20 minutes for one of the three places when five agents and a whole test set run at once. Do not start the whole set while agents build.
 - Four agents reading themselves in cost 20 percent of a five-hour limit at once, after that about 0.8 percent a minute.
-- `t_mind --only=scenes`: the scenes stare and spared failed since round one. J1 has moved the salad bowl away from the favourite mug (`2734e89`), the test after that is still to come.
 - `t_motion`: trot, run and stairs were not ok before the nonsense layer either (knee 50 and 62 degrees, paw 17 mm).
 - `board: sync failed (non-generated conflict or network). Rebase aborted; nothing lost.` The agent board keeps new posts on this PC only.
 - The dots at the edge of the sunlight on the floor come from the soft shadow of the sun. Better quality costs 2.8 ms in a window of 1280 x 720, so it stays.

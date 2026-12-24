@@ -31,16 +31,16 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | G4 | Toaster, cucumber, office chair, box sled, salad bowl | `src/goat/toys`, their furniture | G0 | done, see STATE in `docs/briefs/G4.md` |
 | G0b | Shared base for round two: scenes from outside, weight, pace, floating, claimed things, end of all spells, moods of the light, a second voice | core, one hook in each module | G1 to G4 | done |
 | J1 | Join round one: ten and nine bugs of Codex (repaired), weak points of the four packages, the whole test set, film, speed | `src/goat`, `src/sim`, `src/ui`, tests | G1 to G4 | done, see the log. A part of the old test set was not run |
-| G5 | Bite and do not let go, swat in the air and at full speed, tablecloth | `cat_paw.gd`, `cat_mouth.gd` | G1 | running |
-| G6 | Nine lost bells and six charms | `src/goat/charms` | G1 G3 | running |
-| G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | running |
-| G8 | Surfing carpets, angry robot, swinging lamps, soap, all new sounds | `src/goat/toys`, `src/audio` | G4 | running |
-| G9 | Everything played together, brief with three packages: G9a first ten minutes, G9b nothing breaks (with T19), G9c speed and build | all | G1 to G8 | open |
+| G5 | Bite and do not let go, swat in the air and at full speed, tablecloth | `cat_paw.gd`, `cat_mouth.gd` | G1 | built, being finished by the P agents |
+| G6 | Nine lost bells and six charms | `src/goat/charms` | G1 G3 | built, being finished by the P agents |
+| G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | built, being finished by the P agents |
+| G8 | Surfing carpets, angry robot, swinging lamps, soap, all new sounds | `src/goat/toys`, `src/audio` | G4 | built, being finished by the P agents |
+| G9 | Everything played together (`docs/briefs/G9.md`): P1 first ten minutes, P2 teeth and toys (finishes G5, G8), P3 Robin, secrets, days (finishes G7, T19), P5 charms and chaos (finishes G6), then P4 speed and build | all | G1 to G8 | P1 P2 P3 P5 running since 12:48, P4 open |
 | G10 | Doors: under them like a liquid, one paw, door service | `door.gd`, `src/goat/doors` | G9 | open |
 | G11 | Three in the morning at any hour, and there when a can opens | `src/goat/hours` | G9 | open |
 | G12 | The rival behind the glass, the choir of the neighbourhood | `src/goat/rival`, `garden.gd` | G9 | open |
 | G13 | Nine lives, things in the walls, the cat in the mirror | `src/goat/ghosts` | G9 G12 | open |
 | G14 | The deed to the house: Robin becomes staff | `src/goat/deed`, `mind_day.gd` | G9 | open |
 
-## Who works now (2026-12-24)
-The main session ("Goat Simulator for cats") directs four agents at a time: G1 to G4, then G5 to G8, then G9. The older sessions of this project must not go on.
+## Who works now (2026-12-24, 12:50)
+The main session is `228c7ddb` ("Project orchestrator continuation", third change of account). It directs the four agents P1, P2, P3, P5 in one checkout. The older sessions of this project must not go on.
