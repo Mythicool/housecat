@@ -120,6 +120,7 @@ func _end(by: StringName) -> void:
 	if not on: return
 	on = false
 	_free_at = _now
+	human.pace = 1.0
 	if human.playing() == &"blind": human.stop_play()
 	human.motion.face.mood = &"rest"
 	if human.style == &"blind": human._style(&"walk")

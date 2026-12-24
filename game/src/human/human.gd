@@ -426,8 +426,12 @@ func set_off(points: Array, rounds := PackedFloat32Array()) -> void:
 		list.append(q)
 		cuts.append(rounds[i] if i < rounds.size() else Way.ROUND)
 	gone = 0.0
-	way = Way.new(list, SPEEDS[style], cuts) if list.size() > 1 else null
+	way = Way.new(list, SPEEDS[style], cuts, haste()) if list.size() > 1 else null
 	if way == null and trip == null: arrived.emit()
+
+
+## Who runs after a cat starts, stops and turns harder than one who walks.
+func haste() -> float: return 2.4 if style == &"chase" else 1.0
 
 
 # --- arms, eyes, small plays, clothes ---
@@ -841,7 +845,7 @@ func _travel(dt: float) -> void:
 	if _hold_up > 0.0:
 		_hold_up -= dt
 		speed = move_toward(speed, 0.0, 3.0 * dt)
-	else: speed = move_toward(speed, maxf(top, 0.03 if off < 0.8 else 0.0), (GAIN if top > speed else 2.4) * dt)
+	else: speed = move_toward(speed, maxf(top, 0.03 if off < 0.8 else 0.0), (GAIN * haste() if top > speed else 2.4 * haste()) * dt)
 	var step := minf(speed * dt, left)
 	gone += step
 	var p := way.at(gone)
@@ -946,9 +950,11 @@ class Way extends RefCounted:
 	var _yaw := PackedFloat32Array()
 	var _fast := PackedFloat32Array()
 	var _gap := STEP
+	var _hard := 1.0                 ## see haste()
 
 
-	func _init(points: PackedVector3Array, top: float, rounds := PackedFloat32Array()) -> void:
+	func _init(points: PackedVector3Array, top: float, rounds := PackedFloat32Array(), hard := 1.0) -> void:
+		_hard = hard
 		var fine := PackedVector3Array([points[0]])
 		for i in range(1, points.size() - 1):
 			var p := points[i]
@@ -976,13 +982,13 @@ class Way extends RefCounted:
 			_yaw.append(atan2(-d.x, -d.z))
 		for i in n + 1:
 			var bend := absf(angle_difference(_yaw[maxi(i - 1, 0)], _yaw[mini(i + 1, n)])) / (2.0 * _gap)
-			_fast.append(minf(top, sqrt(0.95 / maxf(bend, 0.001))))
+			_fast.append(minf(top, sqrt(0.95 * hard / maxf(bend, 0.001))))
 		_brake()
 
 
 	func _brake() -> void:
 		_fast[-1] = 0.0
-		for i in range(_fast.size() - 2, -1, -1): _fast[i] = minf(_fast[i], sqrt(_fast[i + 1] * _fast[i + 1] + 2.0 * Human.BRAKE * _gap))
+		for i in range(_fast.size() - 2, -1, -1): _fast[i] = minf(_fast[i], sqrt(_fast[i + 1] * _fast[i + 1] + 2.0 * Human.BRAKE * _hard * _gap))
 
 
 	func at(s: float) -> Vector3:
@@ -1008,7 +1014,7 @@ class Way extends RefCounted:
 
 	## Cuts the way so short that Robin stops as soon as it goes well.
 	func stop_after(gone: float, v: float) -> void:
-		var end := minf(gone + maxf(v * v / (2.0 * Human.BRAKE), 0.05) + 0.12, length)
+		var end := minf(gone + maxf(v * v / (2.0 * Human.BRAKE * _hard), 0.05) + 0.12, length)
 		var n := clampi(ceili(end / _gap), 1, _at.size() - 1)
 		_at.resize(n + 1)
 		_yaw.resize(n + 1)
