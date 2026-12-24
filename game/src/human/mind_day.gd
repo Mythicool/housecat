@@ -56,6 +56,28 @@ static func due(hour: float) -> int:
 	return k if hour >= ROWS[0][0] else ROWS.size() - 1
 
 
+## Hours that the way from the place of a row to the next one takes. Robin sets off so much earlier, else they are a quarter of an hour late all day long. The bell of the postman rings when it rings, and nobody gets up before the alarm.
+static func lead(row: int) -> float:
+	var next: Array = ROWS[(row + 1) % ROWS.size()]
+	if next[2] in [&"wake", &"parcel"]: return 0.0
+	var from: Dictionary = Plan.stations.get(&"bed_edge" if ROWS[row][1] == &"bed" else ROWS[row][1], {})
+	var to: Dictionary = Plan.stations.get(&"bed_edge" if next[1] == &"bed" else next[1], {})
+	if from.is_empty() or to.is_empty() or next[1] == ROWS[row][1]: return 0.0
+	var far := ((from.at as Transform3D).origin * Vector3(1, 0, 1)).distance_to((to.at as Transform3D).origin * Vector3(1, 0, 1)) * 1.35
+	var hour: float = next[0]
+	var pace: float = Human.SPEEDS[&"tired" if next[4] == &"tired" or hour < 7.3 or hour > 22.0 else &"walk"]
+	var seconds := far / pace + (4.5 if from.pose != &"stand" else 1.5)
+	var fast: float = World.clock.speed if World.clock else 1.0
+	return minf(seconds / 60.0 * minf(fast, 2.0), ahead(ROWS[row][0], hour) * 0.55)
+
+
+## The row that Robin should be busy with, the way there counted in.
+static func wanted(hour: float) -> int:
+	var k := due(hour)
+	var next := (k + 1) % ROWS.size()
+	return next if ahead(hour, ROWS[next][0]) <= lead(k) else k
+
+
 ## Hours from one hour to a later one, over midnight.
 static func ahead(from: float, to: float) -> float: return fposmod(to - from, 24.0)
 

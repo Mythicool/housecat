@@ -15,6 +15,7 @@ var about: Variant = null        ## what it is about: a thing, a finding, or not
 var over := false
 var lost := false                ## the last order of the body did not work
 var again := false               ## a part of the day that was broken off and begins again
+var lasts := false               ## it goes on until the next part of the day
 var born := 0.0
 var most := 75.0                 ## seconds. No scene lasts longer
 
@@ -39,8 +40,9 @@ func thing() -> Node3D:
 
 # --- to wait ---
 
+## A part of the day that lasts until the next one begins (it has asked HumanMind.stays) does not finish its break first.
 func wait(seconds: float) -> bool:
-	await until(func() -> bool: return false, seconds)
+	await until(func() -> bool: return lasts and not mind.stays_now(), seconds)
 	return not over
 
 

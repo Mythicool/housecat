@@ -251,7 +251,7 @@ func _cat_falls() -> void: if left > 0.0: stop(true)
 
 ## The weight is back. early: broken off, nobody claps for that.
 func stop(early: bool) -> void:
-	if left <= 0.0 and things.is_empty(): return
+	if _cat == null and things.is_empty() and _wait.is_empty(): return
 	left = 0.0
 	_wait.clear()
 	Sfx.stop(_hum, 0.15)

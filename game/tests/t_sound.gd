@@ -121,7 +121,15 @@ func _runs() -> void:
 	RunSounds.row = 40
 	expect(RunSounds.lift() < 2.3, "and it stops after fourteen")
 	RunSounds.row = 0
+	Sfx.play(&"drum_crash", Vector3.ZERO)
+	expect(Sfx.me._voices.any(func(p: AudioStreamPlayer3D) -> bool: return p.playing and p.bus == &"Music"), "the drums of a run are music")
 	await secs(4.5)
+	if Tricks.me == null: return
+	var here := get_tree().root.find_children("*", "RunSounds", true, false)
+	Tricks.me.records.rooms["test"] = {"points": 50, "day": 1}
+	Tricks.me.run.ended.emit({"paper": true, "points": 90, "room": "test", "words": [], "items": []})
+	await wait(1)
+	expect(not here.is_empty() and here[0]._late.any(func(l: Array) -> bool: return l[1] == &"record"), "a broken record of a room is heard: %s" % [here[0]._late if not here.is_empty() else []])
 
 
 func _voices() -> void:

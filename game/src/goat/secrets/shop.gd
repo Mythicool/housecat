@@ -222,8 +222,8 @@ func _process(dt: float) -> void:
 	if h < OPEN[0] or h > OPEN[1]: return
 	_again = 12.0
 	var r := World.human as Human
+	if r and r.mind and r.mind.scene and r.mind.scene.id == &"order_parcel": return          # Robin is at the door, so nobody else brings it
 	if r and r.mind and not r.motion.face.asleep and _tries < 4:
-		if r.mind.scene and r.mind.scene.id == &"order_parcel": return
 		_tries += 1
 		r.mind.want(&"order_parcel", HumanMind.REACT, null, 10.0)
 		return
@@ -318,6 +318,7 @@ static func deliver_scene(s: MindScene) -> void:
 	var box: Prop = null
 	if not s.over and is_instance_valid(shop) and not s.human.hands.holds(1):
 		box = shop.arrive(DOOR)
+	if box:
 		box.global_position = s.mind.day._ahead(0.45, 0.85)
 		box.carried = true
 		box.freeze = true

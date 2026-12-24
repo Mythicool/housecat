@@ -77,6 +77,13 @@ static func dark(who: StringName, on: bool) -> void:
 		for id: StringName in me._burned: if not l.is_on(id): l.switch(id, true, me._burned[id])
 
 
+## The power is back, but somebody still wants it dark: these lamps burn again when they are done. False: nobody minds.
+static func keep_dark(lamps: Dictionary) -> bool:
+	if me == null or me._dark.is_empty(): return false
+	for id: StringName in lamps: if not HouseLight.HOURS.has(id): me._burned[id] = lamps[id]
+	return true
+
+
 ## [found, all], for the second leaf.
 func count() -> Array: return [found.size(), ALL.size()]
 

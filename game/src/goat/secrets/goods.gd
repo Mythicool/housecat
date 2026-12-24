@@ -20,6 +20,7 @@ var fired := 0
 var _queue: Array = []           ## [seconds to wait after the one before, Callable]
 var _wait := 0.0
 var _late: Array[Prop] = []      ## goes as soon as nobody looks
+var _heaps: Array = []            ## places of packing foam
 var _look := 0.0
 var _calm := 0.0                 ## seconds since the last parcel was opened
 var _said := 0
@@ -227,6 +228,7 @@ func _foam(at: Transform3D) -> void:
 	c.shape = s
 	area.add_child(c)
 	add_child(area)
+	_heaps.append(area)
 	area.global_position = place + Vector3.UP * 0.1
 	area.body_entered.connect(func(on: Node) -> void: if on is Cat: _stick(on, place))
 	get_tree().create_timer(150.0, false).timeout.connect(area.queue_free)
@@ -372,16 +374,22 @@ func _physics_process(dt: float) -> void:
 	_look -= dt
 	if _look > 0.0: return
 	_look = 0.4
-	things = things.filter(func(p: Variant) -> bool: return is_instance_valid(p) and not (p as Node).is_queued_for_deletion())
+	_whole()
 	if not _late.is_empty(): _put_away()
 	elif _calm > 100.0 and things.size() >= LEAST and World.human:
 		var r := World.human as Human
 		if r.mind and r.mind.scene and r.mind.scene.level == HumanMind.DAY and not r.motion.face.asleep and r.mind.cool(&"order_tidy", 70.0): r.mind.want(&"order_tidy", HumanMind.CHORE, null, 4.0)
 
 
+func _no_heaps() -> void:
+	for a: Variant in _heaps: if is_instance_valid(a): (a as Node).queue_free()
+	_heaps.clear()
+
+
 ## The new day: whoever looks away from the ducks finds one duck.
 func tidy() -> void:
 	_queue.clear()
+	_no_heaps()
 	var duck := false
 	for p in things:
 		if not is_instance_valid(p): continue
@@ -408,7 +416,11 @@ func _put_away() -> void:
 	_late = rest
 
 
+func _whole() -> void: things = things.filter(func(p: Variant) -> bool: return is_instance_valid(p) and not (p as Node).is_queued_for_deletion())
+
+
 func on_floor(near: Vector3, reach: float) -> Array[Prop]:
+	_whole()                                     # the morning may have taken some of them a moment ago
 	var list: Array[Prop] = []
 	var ducks := things.filter(func(p: Prop) -> bool: return p.kind == &"rubber_duck").size()
 	for p in things:
@@ -495,6 +507,7 @@ func pack() -> Dictionary:
 func unpack(d: Dictionary) -> void:
 	_queue.clear()
 	_late.clear()
+	_no_heaps()
 	for p in things: Secrets.away(p)
 	things.clear()
 	for b in bunches: if is_instance_valid(b): b.end()

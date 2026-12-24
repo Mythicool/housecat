@@ -170,7 +170,9 @@ static func _tree() -> void:
 # --- clothes ---
 
 ## collar: red blue green gold none. head: none hat crown.
+static var worn: StringName = &"none"         ## what is on the head now
 static func dress(collar: StringName, head: StringName) -> void:
+	worn = head
 	if World.cat == null or not World.cat.has_meta("body"): return
 	var b := World.cat.get_meta("body") as CatBody
 	if b == null: return

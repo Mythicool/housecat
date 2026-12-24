@@ -278,7 +278,7 @@ func let_all_go() -> void:
 
 
 ## The cat sits on their head: they see nothing.
-func is_blind() -> bool: return rodeo.on
+func is_blind() -> bool: return rodeo.on or is_covered()
 
 
 ## The hand that is free, the wanted one if it can be. "" = both are full.
@@ -510,6 +510,10 @@ func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 
 # --- to see and to speak ---
 
+## The cloth of the table hangs over their head.
+func is_covered() -> bool: return is_instance_valid(TableCloth.now) and TableCloth.now.state == TableCloth.HEAD
+
+
 ## Is it in the view of Robin, with nothing in between? node: the cat, a thing, anything. most: metres.
 func sees(node: Node3D, most := 9.0) -> bool:
 	if not is_instance_valid(node) or motion.face.asleep: return false
@@ -528,6 +532,7 @@ func sees_point(point: Vector3, most := 9.0) -> bool:
 
 
 func _sees_one(points: PackedVector3Array, node: Node3D, most: float) -> bool:
+	if is_covered(): return false
 	var from := motion.head_at() + Vector3.UP * 0.04
 	var view := motion._x.basis * (Basis(motion.rig.head) * Vector3.FORWARD)
 	for p in points:

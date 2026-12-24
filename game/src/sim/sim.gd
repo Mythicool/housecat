@@ -153,7 +153,7 @@ func _unpack(d: Dictionary) -> void:
 func dress() -> void:
 	var b := World.cat.get_meta("body") as CatBody if World.cat and World.cat.has_meta("body") else null
 	if b and CatBody.COATS.has(StringName(wear.coat)): b.coat_name = StringName(wear.coat)
-	Gifts.dress(StringName(wear.collar), StringName(wear.head))
+	Gifts.dress(StringName(wear.collar), &"crown" if Council.now and Council.now.crowned else StringName(wear.head))          # nobody takes off the crown of the council before sunrise
 
 
 # --- the days ---
@@ -243,5 +243,6 @@ func _power(on: bool) -> void:
 			l.switch(id, false)
 		Sfx.play(&"switch", World.cat.global_position + Vector3.UP * 2.0)
 	else:
+		if Secrets.keep_dark(_lamps): return         # a loudspeaker has said good night, or the council sits
 		for id: StringName in _lamps: l.switch(id, true, _lamps[id])
 		l.automatic = _was_automatic

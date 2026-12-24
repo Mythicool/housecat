@@ -13,6 +13,7 @@ signal beat                      ## scenes that wait look here if they can go on
 enum { DAY, CHORE, SMALL, REACT, STERN, STARE, PRATFALL }              ## levels of scenes. A higher one breaks off a lower one
 const EACH := 0.2
 const FIRM: Array[StringName] = [&"feed", &"parcel", &"tv_on", &"tv_off"]                    ## parts of the day that nothing small breaks off
+const MUST: Array[StringName] = [&"feed", &"parcel", &"clothes", &"tv_on", &"tv_off", &"wash"]          ## parts of the day that are done late rather than not at all
 const RECOVER := 1.0 / 600.0     ## patience that comes back in a second
 
 var human: Human
@@ -274,15 +275,17 @@ func _clock_back() -> void:
 
 ## Goes on with the day: the same row again when it was broken off, else the next one when its hour has come.
 func _go_on() -> void:
-	var due := MindDay.due(hour())
+	var due := MindDay.wanted(hour())
 	var fresh := row < 0
-	if fresh: row = due
-	elif row != due and (_seat_done or reached.get(row, false) or _tries > 1 or World.clock.speed > 2.5):          # one that was broken off on the way there is not lost
+	if fresh: row = MindDay.due(hour())
+	elif row == (due + 1) % MindDay.ROWS.size(): due = row          # they have set off already, and then the clock became slower
+	if not fresh and row != due and (_seat_done or reached.get(row, false) or _tries > 1 or World.clock.speed > 2.5):          # one that was broken off on the way there is not lost
 		var late := MindDay.ahead(MindDay.ROWS[(row + 1) % MindDay.ROWS.size()][0], hour())
 		var next := (row + 1) % MindDay.ROWS.size()
 		_again = false
-		if late > 0.75 and late < 12.0 and next != due:                  # time flew: Robin does not do everything that they missed
-			while next != due:
+		var flew := late > 0.75 and late < 12.0                          # a nap of the cat: Robin does not do everything that they missed
+		if next != due:
+			while next != due and (flew or not MindDay.ROWS[next][2] in MUST):          # and nobody walks to the sink to leave it again at once
 				day.skip(next)
 				if MindDay.ROWS[next][3] != "": _wear = MindDay.ROWS[next][3]
 				skipped += 1
@@ -305,12 +308,15 @@ func _go_on() -> void:
 
 ## True as long as a row of the day goes on.
 func stays(s: MindScene) -> bool:
+	s.lasts = true
 	return not s.over and stays_now()
 
 
 func stays_now() -> bool:
+	var from: float = MindDay.ROWS[row][0]
 	var next: float = MindDay.ROWS[(row + 1) % MindDay.ROWS.size()][0]
-	return MindDay.ahead(MindDay.ROWS[row][0], hour()) < MindDay.ahead(MindDay.ROWS[row][0], next)
+	var early := MindDay.ahead(hour(), from)     # they have set off in time, so the hour of this row may still come
+	return early < 0.6 or MindDay.ahead(from, hour()) < MindDay.ahead(from, next) - MindDay.lead(row)
 
 
 ## When Robin is late and nobody looks, they are simply there already.

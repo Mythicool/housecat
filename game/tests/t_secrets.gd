@@ -110,11 +110,18 @@ func _shop() -> void:
 	expect(shop.next_of(0) == &"balls" and shop.next_of(2) == &"trampoline", "next in the zones: %s %s" % [shop.next_of(0), shop.next_of(2)])
 	# no Robin: the postman leaves it behind the door
 	cat.teleport(Vector3(1.4, 0, 1.0), PI)
+	World.clock.set_time(13.0)                   # postmen sleep until half past seven
 	for c in shop.coming: c.left = 0.1
 	expect(await until(func() -> bool: return shop.parcels.size() == 1, 3.0), "the bell rings, a parcel is there")
 	shop.unpack({})
 	await ticks(4)
 	expect(shop.parcels.is_empty() and shop.coming.is_empty() and shop.visits == 0, "a new life has not ordered anything")
+
+
+## By its number: a function that holds the thing itself complains as soon as it is gone.
+static func gone(id: int) -> bool:
+	var n := instance_from_id(id) as Node
+	return n == null or n.is_queued_for_deletion()
 
 
 ## Opens a parcel with the real keys: a jump onto it.
@@ -124,7 +131,7 @@ func jump_on(p: Prop) -> void:
 	World.cam.pitch = -0.35
 	hold("forward")
 	await press("jump", 0.12)
-	await until(func() -> bool: return not is_instance_valid(p) or p.is_queued_for_deletion(), 1.0)
+	await until(gone.bind(p.get_instance_id()), 1.0)
 	release("forward")
 
 
@@ -783,6 +790,108 @@ func _save() -> void:
 	var n := me.count()
 	expect(n[1] == 5, "second leaf: %s" % [n])
 	for k: String in sim.keepers: sim.keepers[k].unpack({})
+
+
+## What Codex has found in round two: each of these was red once. Needs sim. The one with the postman needs a Robin (--mind), see _post.
+func _codex() -> void:
+	var c := Catnip.now
+	var l := World.light as HouseLight
+	var sim := World.sim as Sim
+	# B1: catnip where nothing can be lifted
+	await stand(Vector3(4.6, 0, -2.0), Vector3(4.6, 0, 0))
+	c.begin()
+	c._wait.clear()
+	c.left = 0.4
+	await ticks(60)
+	expect(cat.mode != Cat.Mode.FLOAT and c._hum < 0 and cat.wanted_look("pupil") < 0.0, "a dream without things ends too: mode %d, hum %d" % [cat.mode, c._hum])
+	if cat.mode == Cat.Mode.FLOAT: cat.float_off()
+	# B3: ducks that are gone since a moment
+	var g := OrderGoods.now
+	for i in 5: g._mine(Props.make(&"rubber_duck", Transform3D(Basis.IDENTITY, Vector3(1.0 + i * 0.2, 0.02, 1.0)), OrderGoods.DUCK, false))
+	g._look = 100.0
+	for i in 3: g.things[i].queue_free()
+	var now_ := g.on_floor(Vector3(1.4, 0, 1.0), 3.0)
+	expect(now_.size() == 1, "of five ducks two are left, and Robin takes one: %d" % now_.size())
+	await wait(2)
+	var then: Variant = g.on_floor(Vector3(1.4, 0, 1.0), 3.0)
+	expect(then is Array and then.size() == 1, "also when they are really gone")
+	g._look = 0.0
+	# B7: the foam is gone, and so is its place
+	for round_ in 2:
+		g._foam(Transform3D(Basis.IDENTITY, Vector3(-3.0, 0, 1.5)))
+		await ticks(3)
+		if round_ == 0: g.tidy()
+		else: g.unpack({})
+		await ticks(4)
+		expect(g.get_children().filter(func(n: Node) -> bool: return n is Area3D).is_empty(), "%s takes the foam away" % ["the morning", "a new life"][round_])
+		g.unpack({})
+	# B6: the power comes back while somebody wants it dark. Both orders
+	World.clock.set_time(19.0)
+	await ticks(5)
+	var was := l.lamps.keys().filter(func(id: StringName) -> bool: return l.lamps[id].on)
+	for round_ in 2:
+		if round_ == 0:
+			sim._power(false)
+			Secrets.dark(&"test", true)
+		else:
+			Secrets.dark(&"test", true)
+			sim._power(false)
+		await ticks(5)
+		sim._power(true)
+		await ticks(5)
+		var burn := l.lamps.keys().filter(func(id: StringName) -> bool: return l.lamps[id].on and not l.lamps[id].has("street") and id != &"fridge")
+		expect(burn.is_empty() and not l.automatic, "the power is back, and it stays dark: %s" % [burn])
+		Secrets.dark(&"test", false)
+		await ticks(5)
+		var back := l.lamps.keys().filter(func(id: StringName) -> bool: return l.lamps[id].on)
+		expect(l.automatic and str(back) == str(was), "and then every lamp is as before: %s, before %s" % [back, was])
+		l.automatic = true
+	# B8: a crowned night is opened again
+	World.clock.set_time(23.5, 2)
+	var co := Council.now
+	co._day_of = co._night()
+	co._crown(true)
+	var d := co.pack()
+	co._crown(false)
+	co.unpack(d)
+	sim.dress()
+	expect(co.crowned and Gifts.worn == &"crown", "the crown is still there after loading: %s" % Gifts.worn)
+	co.unpack({})
+	expect(not co.crowned and Gifts.worn != &"crown", "and is gone in a new life: %s" % Gifts.worn)
+
+
+## B2: nobody else brings the parcel while Robin is on the way to the door. --mind
+func _post() -> void:
+	var r := World.human as Human
+	var shop := OrderShop.now
+	World.clock.set_time(13.0)
+	cat.teleport(Vector3(4.6, 0, -2.0), 0.0)
+	shop.unpack({})
+	shop.order(&"chips", TypingCat.now.global_position)
+	shop.coming[0].left = 0.0
+	shop._again = 0.0
+	expect(await until(func() -> bool: return r.mind.scene and r.mind.scene.id == &"order_parcel", 20.0), "Robin goes to the door")
+	shop._tries = 4                              # three times they did not come that far
+	shop._again = 0.0
+	await ticks(20)
+	expect(shop.parcels.is_empty() and shop.coming.size() == 1, "the postman waits for them: %d parcels" % shop.parcels.size())
+	expect(await until(func() -> bool: return shop.parcels.size() == 1, 40.0), "and Robin gets it")
+	await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"order_parcel", 40.0)
+	expect(not (r.doors[&"front"] as Door).angle > 2.0, "the front door is shut again")
+	shop.unpack({})
+	if TableCloth.now == null: return
+	r.mind.has_day = false
+	r.mind._cancel()
+	r.teleport(Vector3(-3.0, 0, 0.6), 0.0)
+	cat.teleport(Vector3(-3.0, 0, -1.0), 0.0)
+	await ticks(30)
+	expect(r.sees(cat), "Robin sees a cat before their feet")
+	TableCloth.now.to_head()
+	await ticks(5)
+	expect(not r.sees(cat) and r.is_blind(), "but not through a cloth over the head")
+	TableCloth.now.off_head()
+	TableCloth.now.lay()
+	r.mind.has_day = true
 
 
 func _cost() -> void:

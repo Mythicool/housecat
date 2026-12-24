@@ -31,7 +31,7 @@ func _ready() -> void:
 		return
 	_run.connect(&"added", _word)
 	_run.connect(&"ended", _bank)
-	Tricks.me.records.broken.connect(func(_r: StringName, _p: int, _b: int) -> void: _later(0.62, &"record"))
+	Tricks.me.records.broken.connect(func(_r: StringName, _p: int, _b: int) -> void: _later(0.62, &"record"), CONNECT_DEFERRED)          # after _bank, which forgets what waits
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": forget())
 
 
