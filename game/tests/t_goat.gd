@@ -147,9 +147,45 @@ func _part_scenes() -> void:
 		await until(func() -> bool: return s.over, 2.0)
 		await secs(0.6)
 		expect(s.id == &"t_goat" and s.over and log[-1][0] == step and all[0] == 1, "broken off after \"%s\" it does nothing more" % step)
+	# two with one name, and one with the name of Robin's own scenes
+	var second := [0]
+	print("    (two red lines are right here)")
+	HumanMind.add_scene(&"t_goat", func(s: MindScene) -> void: second[0] += 1)
+	HumanMind.add_scene(&"stare", func(s: MindScene) -> void: second[0] += 1)
+	expect(not World.scenes.has(&"stare"), "nobody takes a scene of Robin away")
+	await until(func() -> bool: return mind.scene == null or mind.scene.level < HumanMind.STERN, 4.0)
+	log.clear()
+	mind.want(&"t_goat", HumanMind.STERN, cat, 6.0)
+	await until(func() -> bool: return not log.is_empty(), 4.0)
+	expect(second[0] == 0 and not log.is_empty(), "and the first one with a name keeps it")
+	mind.want(&"t_louder", HumanMind.PRATFALL)
+	await secs(0.6)
+	# the module goes away while Robin plays its scene
+	for lambda: bool in [false, true]:
+		await until(func() -> bool: return mind.scene == null or mind.scene.level < HumanMind.STERN, 4.0)
+		var owner_ := Module.new()
+		add_child(owner_)
+		HumanMind.add_scene(&"t_gone_%s" % lambda, owner_.other() if lambda else owner_.play)
+		mind.want(&"t_gone_%s" % lambda, HumanMind.STERN, null, 6.0)
+		await until(func() -> bool: return mind.scene != null and mind.scene.id == &"t_gone_%s" % lambda, 4.0)
+		var s := mind.scene
+		await secs(0.4)
+		owner_.free()
+		expect(s.id == &"t_gone_%s" % lambda and await until(func() -> bool: return s.over and mind.scene != s, 2.5), "its module is gone: Robin does not stand there for ever (%.1f s)" % s.age())
 	mind._wants.clear()
 	var goes := await until(func() -> bool: return mind.scene != null and mind.scene.level == HumanMind.DAY or mind.scene == null and mind.row >= 0 and mind._seat_done, 12.0)
 	expect(goes, "and Robin goes on with the day: %s" % mind.activity)
+
+
+class Module extends Node:
+	func play(s: MindScene) -> void:
+		await s.wait(1.0)
+		await s.wait(1.0)
+		name = "Done"
+	func other() -> Callable: return func(s: MindScene) -> void:
+		await s.wait(1.0)
+		await s.wait(1.0)
+		name = "Done"
 
 
 func _part_weight() -> void:
@@ -317,6 +353,13 @@ func _part_float() -> void:
 	await ticks(2)
 	expect(cat.floating.how.is_empty() and cat.mode == Cat.Mode.FALL, "a throw takes it off the string")
 	await secs(1.0)
+	await stand(HOME)
+	cat.float_on({"who": &"test", "kind": &"hover", "height": 0.5, "roll": 3.0})
+	await secs(0.6)
+	cat.launch(Vector3(0, 4.5, 0), &"test", Vector2(12.0, 0.0))
+	await ticks(3)
+	expect(cat.floating.how.is_empty() and cat.stunt.spin.pace > 9.0, "a throw with a spin out of the floating turns it over: %.1f" % cat.stunt.spin.pace)
+	await secs(1.2)
 
 
 func _part_walls() -> void:
@@ -340,7 +383,22 @@ func _part_walls() -> void:
 	cat.launch(Vector3(0, 4.0, 0), &"test")
 	await secs(1.2)
 	expect(hits.is_empty(), "the floor is no wall")
+	# a door comes into the way of a jump that has an aim
+	var shelf := block(Vector3(0.8, 0.5, 0.6), HOME + Vector3(0, 0.25, -1.25))
+	await stand(HOME)
+	World.cam.yaw = 0.0
+	await secs(0.3)
+	hits.clear()
+	await press("jump")
+	var aims := await until(func() -> bool: return cat.mode == Cat.Mode.LEAP and cat.velocity.length() > 1.0, 1.0)
+	wall.position = HOME + Vector3(0, 1.2, -0.75)
+	wall.rotation.y = PI * 0.5
+	var stopped := await until(func() -> bool: return cat.mode == Cat.Mode.FALL, 1.0)
+	await ticks(2)
+	expect(aims and stopped and hits.size() == 1 and (hits[0][0] as Vector3).z > 0.9 and hits[0][1] > 0.8, "an aimed jump against something new: %s %s told once %s" % [aims, stopped, hits])
+	await secs(0.8)
 	wall.queue_free()
+	shelf.queue_free()
 
 
 func _part_claim() -> void:
@@ -385,6 +443,28 @@ func _part_claim() -> void:
 	mouth.drop()
 	expect(p.claimed_by == &"" and not p.freeze and p.collision_layer == layers[0], "and not after that")
 	p.queue_free()
+	var robin := World.human as Human
+	if robin == null: return
+	# Robin's fingers close around a thing that somebody else takes at this moment
+	if robin.mind: robin.mind.set_physics_process(false)
+	robin.stop()
+	robin.teleport(HOME + Vector3(0, 0, -1.2), 0.0)
+	await stand(HOME + Vector3(1.6, 0, 0.6))
+	var mug := Props.make(&"mug", Transform3D(Basis.IDENTITY, HOME + Vector3(0.1, 0.04, -1.75)), {})
+	await secs(0.5)
+	robin.pick_up(mug, "r")
+	var closing := await until(func() -> bool: return robin.order == &"pick_up" and robin._jobs.size() == 2 and robin._started and robin._job_time > 0.05, 9.0)
+	var mine := mug.claim(&"static")
+	await secs(1.0)
+	var free := await until(func() -> bool: return not robin.busy(), 3.0)
+	expect(closing and mine and free and robin.held("r") == null and mug.claimed_by == &"static", "what is taken before the nose of Robin stays with the one who was faster (%s %s %s %s)" % [closing, mine, free, robin.held("r")])
+	mug.unclaim(&"static")
+	robin.pick_up(mug, "r")
+	expect(await until(func() -> bool: return robin.held("r") == mug, 9.0), "and now Robin gets it")
+	robin.drop("r")
+	if robin.mind: robin.mind.set_physics_process(true)
+	await secs(0.3)
+	mug.queue_free()
 
 
 func _part_end() -> void:

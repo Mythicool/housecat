@@ -209,6 +209,8 @@ func _fly(dt: float) -> void:
 	_top = maxf(_top, p.y)
 	if _something_at(p):
 		var v := arc.velocity(_t)
+		var hit := cat.finder.blocker()
+		if not hit.is_empty() and absf(hit.normal.y) < 0.5 and CatStunt.is_wall(instance_from_id(hit.collider_id)): cat.stunt.meet_wall(hit.normal, -v.dot(hit.normal))
 		fall(Vector3(v.x, 0.0, v.z) * -0.15, minf(v.y, 0.0))
 		return
 	if _t >= arc.time:

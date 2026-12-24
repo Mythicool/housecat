@@ -113,6 +113,8 @@ static func _long_of(row: Array, scale_ := 1.0) -> float:
 ## Finds the place of every word, and the size of the paper.
 func _fit() -> void:
 	var room := most_wide() - _room_right - 52.0
+	_rows = [[]]                               # from the beginning: a word in a row above may have grown
+	_low.assign(_words)
 	while _low.size() > 1 and _long_of(_low) > room: _go_up(_low.pop_front())
 	while _rows.size() > ROWS:
 		for i: Ink in _rows.pop_front():

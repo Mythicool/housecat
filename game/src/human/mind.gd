@@ -139,8 +139,18 @@ func walk_style() -> StringName:
 ## A scene of another module, for want(name, level, about). run gets the MindScene and may wait: func lift(s: MindScene) -> void. It can be called before there is a Robin, best in a boot step.
 ## Every step of the MindScene ends at once when the scene is broken off. Before anything else that changes the world: if s.over: return. Own words: await s.wait(s.human.say("What did you EAT?", &"surprised")).
 static func add_scene(called: StringName, run: Callable) -> void:
-	if called in MindSlapstick.ALL or called in MindEvents.ALL: push_error("Robin has a scene %s already" % called)
+	var old: Callable = World.scenes.get(called, Callable())
+	if old.is_valid() and old != run or _is_own(called):
+		push_error("Robin has a scene %s already" % called)
+		return
 	World.scenes[called] = run
+
+
+## Scenes that Robin has from birth are functions of these.
+static func _is_own(called: StringName) -> bool:
+	for s: Script in [MindSlapstick, MindEvents, MindActs, MindChores, MindDay]:
+		for m: Dictionary in s.get_script_method_list(): if m.name == called: return true
+	return false
 
 
 ## Asks for a scene. It plays as soon as nothing of the same or a higher level plays, and is forgotten after some seconds.
@@ -222,7 +232,7 @@ func _cancel() -> void:
 ## Robin never gets stuck: a scene that lasts too long ends, and a trip that does not move is given up.
 func _watch(dt: float) -> void:
 	if scene == null: return
-	if scene.level > DAY and scene.age() > scene.most:
+	if scene.level > DAY and scene.age() > scene.most or World.scenes.has(scene.id) and not (World.scenes[scene.id] as Callable).is_valid():       # its module went away in the middle: nobody would end it
 		_cancel()
 		human.stop()
 		return

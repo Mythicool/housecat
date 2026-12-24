@@ -505,9 +505,15 @@ func ends() -> void:
 	sim.mischief.new_day()
 	trick(&"flip", "Triple backflip", 200, Plan.center(&"bath"))
 	World.set_state(&"paused")
+	for w: Dictionary in sim.wishes.plans.values():
+		if w.event == "run:150" or w.event == "points": w.merge({"have": 0, "done": false}, true)
+	sim.wishes.today.clear()
+	sim.wishes.today.append(Wishes._new(Wishes.find("run150")))
 	if sim.has_method(&"leave"): sim.call(&"leave")
 	else: sim.keep()
 	expect(not run.is_on() and sim.mischief.today >= 200 and int(sim._pack().more.tricks.today.best) == 200, "who leaves the game in a run keeps its points: %d of the day, best %d" % [sim.mischief.today, t.today.best])
+	var sums := sim.wishes.plans.values().filter(func(w: Dictionary) -> bool: return w.event == "points")
+	expect(sim.wishes.today[0].done and not sums.is_empty() and int(sums[0].have) == 200, "and its wishes: a run of 150 %s, points %s" % [sim.wishes.today[0].done, sums.map(func(w: Dictionary) -> int: return w.have)])
 	World.set_state(&"playing")
 	t.new_day()
 	sim.mischief.new_day()
@@ -535,6 +541,17 @@ func long() -> void:
 	trick(&"wall_kick", "Wall kick", 25)
 	trick(&"wall_kick", "Two walls", 40)
 	expect(s._words.back().text.ends_with("Two walls"), "the last word still grows: %s" % s._words.back().text)
+	run.up = false
+	bank()
+	await secs(3.0)
+	run.up = true                          # words in a row above grow
+	for i in 14: trick(StringName("grow%d" % i), "Backflip", 20)
+	s = hud._strip
+	var above := s._rows.size()
+	for i in 14: trick(StringName("grow%d" % i), "Double backflip and more", 40)
+	var widest := 0.0
+	for r: Array in s._rows: widest = maxf(widest, RunStrip._long_of(r, RunStrip.SMALL))
+	expect(not (s._rows[0] as Array).is_empty() and widest <= s.most_wide() - 52.0, "words that grow stay on the paper: %d rows, %.0f of %.0f wide" % [above, widest, s.most_wide() - 52.0])
 	run.up = false
 	bank()
 	await secs(3.0)

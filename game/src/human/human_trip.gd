@@ -73,6 +73,10 @@ func _init(h: Human, to: Vector3, look_yaw := INF, very_place := false) -> void:
 func shut_first(d: Door) -> void: _closing = d
 
 
+## Robin's hand is on this door, or about to be: nobody else moves it.
+func holds_door(d: Door) -> bool: return _door == d
+
+
 ## Lets go of everything. The trip must not be used afterwards.
 func end() -> void:
 	_let_go()

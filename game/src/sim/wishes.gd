@@ -84,7 +84,7 @@ func crime(kind: StringName, thing: String, tags: Array) -> void:
 
 
 func hear(event: String, amount := 1, tags: Array = []) -> void:
-	if World.state != &"playing": return
+	if World.state == &"title": return           # as in Mischief: a run also ends when the player leaves the resting game
 	for w in today: _count(w, event, amount, tags)
 	for w: Dictionary in plans.values(): _count(w, event, amount, tags)
 
