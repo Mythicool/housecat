@@ -250,6 +250,12 @@ const TABLE := [
 	["ball_boing", "nonsense.rubber", 4, -16.0, {"of": "boing", "vary": 0.05}], ["ball_hiss", "nonsense.rubber", 3, -21.0, {"of": "hiss", "vary": 0.05}], ["ball_jet", "nonsense.rubber", 1, -13.0, {"of": "jet", "loop": true}],          # the exercise ball (src/goat/roll)
 	["ball_pump", "nonsense.rubber", 3, -22.0, {"of": "pump", "vary": 0.04}], ["ball_skin", "nonsense.rubber", 2, -20.0, {"of": "skin"}],
 	["pipe_rumble", "nonsense.pipes", 1, -13.0, {"of": "rumble", "vary": 0.0}], ["geyser", "nonsense.pipes", 1, -11.0, {"of": "geyser", "vary": 0.0}], ["plunger", "nonsense.pipes", 3, -17.0, {"of": "plunger", "vary": 0.06}],          # the toilet
+	# --- the office (src/goat/office)
+	["copy_scan", "office.copier", 2, -21.0, {"of": "scan", "vary": 0.02}], ["copy_sheet", "office.copier", 4, -21.0, {"of": "sheet", "vary": 0.06}], ["copy_jam", "office.copier", 1, -17.0, {"of": "jam", "vary": 0.0}],
+	["call_ring", "office.tone", 1, -27.0, {"of": "ring", "vary": 0.0}], ["call_join", "office.tone", 1, -24.0, {"of": "join", "vary": 0.0}], ["call_leave", "office.tone", 1, -24.0, {"of": "leave", "vary": 0.0}],
+	["call_mute", "office.tone", 1, -26.0, {"of": "mute", "vary": 0.0}], ["call_hand", "office.tone", 1, -25.0, {"of": "hand", "vary": 0.0}], ["call_fanfare", "office.tone", 1, -20.0, {"of": "fanfare", "vary": 0.0}],
+	["call_applause", "office.people", 2, -21.0, {"of": "applause", "vary": 0.0}], ["call_aww", "office.people", 3, -20.0, {"of": "aww", "vary": 0.03}], ["call_ooh", "office.people", 3, -21.0, {"of": "ooh", "vary": 0.03}],
+	["call_munch", "office.people", 3, -29.0, {"of": "munch", "vary": 0.05}], ["dog_woof", "office.dog", 3, -20.0, {"of": "woof", "vary": 0.05}], ["dog_whine", "office.dog", 2, -24.0, {"of": "whine", "vary": 0.05}],
 	# --- the screen: paper notes, pencil, stickers
 	["ui_note", "house.screen", 3, -30.0, {"of": "note", "flat": true}],
 	["ui_pencil", "house.screen", 4, -34.0, {"of": "pencil", "flat": true}],
