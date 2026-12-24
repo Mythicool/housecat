@@ -523,23 +523,27 @@ func _part_dot() -> void:
 		return
 	await bot.ticks(20)
 	d.rest = 0.0
-	h.teleport(Vector3(-3.4, 0.0, 0.2), -PI * 0.5)
+	h.teleport(Vector3(-4.0, 0.0, -0.4), -PI * 0.5)
 	h.mind.love = 0.6
 	await stand(Vector3(-1.9, 0.02, 0.55), PI * 0.5)          # the end of the sofa is not before the eye
-	var vase := thing(&"mug", Vector3(-2.6, 0.03, 1.55))
+	var place := Vector3(-3.75, 0.03, 0.75)
+	var vase := thing(&"mug", place)
 	await bot.ticks(20)
 	await tap()
-	for i in 12:                                  # it lies on the mug until both hands have been there
-		if d.caught > 0: break
-		await bot.look_at(Vector3(-2.6, 0.03, 1.5))
+	var hand := place
+	for i in 14:                                  # it lies on the mug until both hands have been there
+		if d.caught > 0 and (d.spot as Vector3).distance_to(place) < 0.3: break
+		var off: Vector3 = d.spot - place                  # the player sees where the dot lies, and brings it to the mug from there
+		if i > 0 and off.length() > 0.2: hand -= (off * 0.5).limit_length(0.5)
+		await bot.look_at(hand)
 		await bot.ticks(40)
 		print("        dot %s on %s, Robin %s in %s, caught %d, mug %s, cat %s" % [(d.spot as Vector3).snappedf(0.01), (d.body_there as Node).get_path() if is_instance_valid(d.body_there) else NodePath(), h.global_position.snappedf(0.01), h.mind.activity, d.caught, vase.global_position.snappedf(0.01), cat.global_position.snappedf(0.01)])
-	var gone := vase.is_broken or vase.global_position.distance_to(Vector3(-2.6, 0.03, 1.55)) > 0.05 or vase.who == &"cat"
+	var gone := vase.is_broken or vase.global_position.distance_to(place) > 0.05 or vase.who == &"cat"
 	expect(gone and d.caught > 0, "what stands there goes, and it was the cat: caught %d, mug %s" % [d.caught, vase.global_position.snappedf(0.01)])
 	d.left = maxf(d.left, 8.0)
 	for i in 14:                                  # then the hand of the player plays with it
 		if not d.on: break
-		var to: Vector3 = [Vector3(-2.6, 0.03, 1.5), Vector3(-2.6, 0.0, 0.7), Vector3(-3.6, 0.0, 1.0), Vector3(-2.7, 0.0, 1.3)][(i / 3) % 4]
+		var to: Vector3 = [Vector3(-3.4, 0.03, 1.2), Vector3(-2.6, 0.0, 0.7), Vector3(-3.6, 0.0, 1.0), Vector3(-2.7, 0.0, 1.3)][(i / 3) % 4]
 		await bot.look_at(to)
 		await bot.ticks(40)
 	expect(d.caught > 0 or said("Robin fetches"), "Robin has both hands on it: %s" % [words()])

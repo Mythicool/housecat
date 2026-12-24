@@ -6,6 +6,7 @@ extends Charm
 const LONG := 15.0
 const PAUSE := 7.0
 const FAR := 9.0
+const EARS := 0.21               ## metres from the middle of the cat to the tips of its ears, and a little more
 
 var spot := Vector3.ZERO         ## where it is
 var normal := Vector3.UP
@@ -73,9 +74,18 @@ func tired() -> void:
 	get_tree().create_timer(0.09).timeout.connect(func() -> void: if not on: _dot.visible = false)
 
 
+## The middle of the picture lies behind the head of the cat, and there nobody would see the dot. So it glides along over the ears.
 func _aim() -> Dictionary:
 	var from := cat.view_from()
-	return cat.ray(from, from + cat.view_dir() * FAR, World.SOLID | World.L_PROPS)
+	var way := cat.view_dir()
+	var ears := middle() + Vector3.UP * EARS - from
+	var far := Vector2(ears.x, ears.z).length()
+	if far > 0.3 and far < 4.0 and absf(angle_difference(atan2(way.x, way.z), atan2(ears.x, ears.z))) * far < 0.17:
+		var over := atan2(ears.y, far) + 0.085
+		if asin(clampf(way.y, -1.0, 1.0)) < over:
+			var flat := Vector3(way.x, 0.0, way.z).normalized()
+			way = flat * cos(over) + Vector3.UP * sin(over)
+	return cat.ray(from, from + way * FAR, World.SOLID | World.L_PROPS)
 
 
 func tick(dt: float) -> void:
@@ -107,12 +117,16 @@ func tick(dt: float) -> void:
 	if left <= 0.0: _out()
 
 
-## A little off the surface, or it flickers in it.
+## A little off the surface, or it flickers in it. A beam that comes in flat makes a long spot, and to the eye behind it that is round again.
 func _show() -> void:
 	var n := normal if normal.length_squared() > 0.5 else Vector3.UP
-	var up := Vector3.UP if absf(n.y) < 0.95 else Vector3.BACK
-	var far := World.cam.global_position.distance_to(spot) if World.cam else 1.0       # far away it is a little larger, or nobody finds it
-	_dot.global_transform = Transform3D(Basis.looking_at(-n, up).scaled_local(Vector3.ONE * clampf(0.6 + far * 0.22, 0.7, 2.2)), spot + n * 0.006)
+	var ray := spot - (World.cam.global_position if World.cam else middle())
+	var far := ray.length()                                 # far away it is a little larger, or nobody finds it
+	ray = ray.normalized()
+	var along := ray - n * ray.dot(n)
+	along = along.normalized() if along.length() > 0.05 else n.cross(Vector3.RIGHT if absf(n.x) < 0.9 else Vector3.UP).normalized()
+	var s := clampf(0.85 + far * 0.32, 1.0, 3.0)
+	_dot.global_transform = Transform3D(Basis(along.cross(n) * s, along * s * clampf(1.0 / maxf(absf(ray.dot(n)), 0.01), 1.0, 3.2), n * s), spot + n * 0.006)
 
 
 func _call_robin() -> void:

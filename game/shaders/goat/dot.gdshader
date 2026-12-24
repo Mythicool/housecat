@@ -11,6 +11,6 @@ void fragment() {
 	float core = smoothstep(0.24, 0.17, r);
 	float hot = smoothstep(0.11, 0.02, r);
 	float glow = pow(max(1.0 - r, 0.0), 2.6);
-	ALBEDO = mix(vec3(1.9, 0.006, 0.012) * speck, vec3(3.2, 0.55, 0.42), hot) * gain;
+	ALBEDO = mix(vec3(1.6, 0.0, 0.006) * speck, vec3(2.4, 0.10, 0.07), hot) * gain;
 	ALPHA = clamp(max(core, glow * 0.62), 0.0, 1.0);
 }
