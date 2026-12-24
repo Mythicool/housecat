@@ -198,6 +198,10 @@ func _hush() -> void:
 	bot.let_go_all()
 	await secs(0.8)
 	var after: float = Sfx._loops[h].player.volume_db if Sfx._loops.has(h) and Sfx._loops[h].player and Sfx._loops[h].player.playing else -99.0
+	if Sfx._loops.has(h):                          # the same without the rule: then it would be heard
+		Sfx._loops[h].moves = false
+		await secs(0.6)
+		print("    without the rule %.0f dB in a pause" % Sfx._loops[h].player.volume_db)
 	World.set_state(&"playing")
 	expect(loud > -50.0 and after < -70.0, "the carpet is heard (%.0f dB), and not in a pause (%.0f dB)" % [loud, after])
 	await secs(1.0)
