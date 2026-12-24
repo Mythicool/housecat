@@ -5,16 +5,23 @@ extends AnimatableBody3D
 ## The cat can ride on it: it is a moving floor. What it can do wrong:
 ##   it eats heaps, shards, buttons and coins, that is its job      it drives through puddles and draws the milk through the house (Smear)
 ##   it swallows a sock, a glove or a feather and gets stuck, and complains until somebody helps: a paw on it, a step on the button, or Robin with help()
-## RobotVac.now   start(by)   go_home()   help()   is_stuck()   state: DOCK LEAVE DRIVE BACK TURN STUCK
+##   three strokes on it within two seconds make it angry (rage): it drives at 2.4 m/s for 18 s with red eyes, hunts what moves, and nobody can stop it. A meow calls it: it comes in a straight line.
+##     The cat that sits on it holds on and steers a little. The jump key in the moment of a bump shoots it away. A sock it spits out. Afterwards it is ashamed and goes home.
+## RobotVac.now   start(by)   go_home()   help()   is_stuck()   rage()   calm()   lure(point)   state: DOCK LEAVE DRIVE BACK TURN STUCK RAGE
 ## Bus: cat_did(ride), cute(ride), mischief: robot_on 4, robot_sock 25, robot_smear 15. Bus.event_started(&"robot") and event_ended.
 
-enum { DOCK, LEAVE, DRIVE, BACK, TURN, STUCK }
+enum { DOCK, LEAVE, DRIVE, BACK, TURN, STUCK, RAGE }
 const RADIUS := 0.165
 const HIGH := 0.088              ## of the lid. The turret stands above it
 const SPEED := 0.27
 const SPIN := 2.1                ## radians per second
 const SEE := 1 << 12             ## a picture layer of its own, see MoverLamps
 const STAY := 24.0               ## seconds of cleaning in one room
+const FURY := 2.4                ## metres per second when it is angry
+const CHARGE := 3.1              ## towards a meow
+const FURY_LONG := 18.0
+const RODEO := 0.35              ## seconds after a bump in which the jump key shoots the rider away
+const RED := Color(1.0, 0.05, 0.02)
 const JAMS: Array[StringName] = [&"sock", &"glove", &"feather", &"hair_tie", &"toy_mouse", &"scarf", &"hand_towel", &"hat"]
 const SNACKS: Array[StringName] = [&"button", &"coin", &"dice", &"lip_balm", &"twig"]
 ## Its round. The door from the utility room to the hall opens towards the robot, so it can only be pushed open on the way back.
@@ -66,6 +73,24 @@ var stay := STAY
 var _feeler := 0
 var _floor := PackedFloat32Array([0.0, 0.0, 0.0])
 var _dirt_at := Vector3.INF
+var raging := 0.0                ## seconds left
+var strokes := 0                 ## on its button, in the last two seconds
+var bumped := -9.0               ## when it ran into something, seconds of its own clock
+var clock := 0.0
+var _stroke_at := -9.0
+var _blink := 0.0
+var _call := Vector3.INF         ## from there somebody has meowed
+var _call_left := 0.0
+var _hunt := 0.0                 ## seconds until it looks for something else
+var _prey := Vector3.INF
+var _swing := 0.0                ## radians that it still turns after a bump
+var _spit := -1.0                ## seconds until the sock flies
+var _held_on := 0.0
+var _ashamed := 0.0
+var _hits_at := {}               ## body -> time
+var _dot := Vector3.INF          ## something that it follows for a moment, see lure()
+var _dot_left := 0.0
+var _iris: Array[MeshInstance3D] = []
 
 
 static func place(dock: Node3D) -> RobotVac:
@@ -105,6 +130,13 @@ func _ready() -> void:
 	seat.put_on(self, Vector3(0, HIGH, 0), 0.14)
 	Bus.hour_passed.connect(func(hour: int, _day: int) -> void:
 		if hour == 11 and state == DOCK: start(&"clock"))
+	Bus.cat_meowed.connect(func(_kind: StringName, pos: Vector3) -> void:
+		if state != RAGE or pos.distance_to(global_position) > 7.0 or cat_on(): return
+		_call = Vector3(pos.x, 0.0, pos.z)
+		_call_left = 2.6
+		_swing = 0.0
+		Sfx.play(&"robot_beep", global_position, 0.0, 1.9))
+	Bus.spells_end.connect(func(why: StringName) -> void: if why in [&"title", &"quit", &"vet", &"bath_day"]: calm())
 
 
 func _exit_tree() -> void:
@@ -147,6 +179,12 @@ func _draw_it() -> void:
 		var p := Kit.new()
 		p.sphere(Vector3(0.0105, 0.0105, 0.0025), Vector3(0, 0, -0.0048), Mats.of("gloss", Color(0.015, 0.015, 0.018)), 16)
 		p.build(pupil, "Pupil", Kit.HERE, false)
+		var hot := Kit.new()                       # when it is angry
+		hot.sphere(Vector3(0.0125, 0.0125, 0.0027), Vector3(0, 0, -0.0049), Fixtures.glow_mat(RED), 16)
+		var iris := hot.build(pupil, "Iris", Kit.HERE, false)
+		iris.set_instance_shader_parameter(&"on", 1.0)
+		iris.visible = false
+		_iris.append(iris)
 		_eyes.append(pupil)
 	_brush = Node3D.new()
 	_brush.position = Vector3(0.108, 0.010, -0.100)
@@ -226,11 +264,237 @@ func help() -> void:
 ## A paw hits it.
 func shove(_at: Vector3, impulse: Vector3) -> void:
 	_wobble = 1.0
+	var c := World.cat as Cat
+	if c and c.gesture == &"swat" and c.global_position.distance_to(global_position) < 0.8 and _stroke(): return
 	Sfx.impact(&"skin", &"plastic", 1.6, global_position, 0.3)
 	if state == STUCK: help()
 	elif state == DRIVE:
 		_turn = signf(global_basis.x.dot(impulse) + 0.001) * randf_range(0.6, 1.5)
 		state = TURN
+
+
+# =====================================================================  the rage
+
+## One stroke on the button. After the first one it blinks amber, after the second one faster and beeps higher, and the third one it does not forgive. True: that was the third.
+func _stroke() -> bool:
+	if state == RAGE or clock - _stroke_at < 0.12: return state == RAGE
+	strokes = strokes + 1 if clock - _stroke_at < 2.0 else 1
+	_stroke_at = clock
+	Sfx.play(&"robot_beep", global_position, 0.0, [1.0, 1.26, 1.5][mini(strokes, 3) - 1])
+	if strokes < 3: return false
+	rage()
+	return true
+
+
+## Is the cat on it, however it got there?
+func cat_on() -> bool:
+	var c := World.cat as Cat
+	return c != null and (_rider or c.mode == Cat.Mode.RIDE and c.stunt.on == self or c.floor_body == self and c.mode == Cat.Mode.GROUND)
+
+
+## Angry, for 18 seconds. Also for others: static, a loudspeaker that has misunderstood.
+func rage(_by: StringName = &"cat") -> void:
+	if state == DOCK:
+		trip += 1
+		_going_home = false
+		_said.clear()
+		Bus.event_started.emit(&"robot")
+		_once(&"robot_on", 4)
+	if state == RAGE:
+		raging = FURY_LONG
+		return
+	state = RAGE
+	raging = FURY_LONG
+	strokes = 0
+	_ashamed = 0.0
+	_held_on = 0.0
+	_call_left = 0.0
+	_hunt = 0.0
+	_swing = 0.0
+	_goals.clear()
+	if is_instance_valid(jam): _spit = 0.5
+	Sfx.stop(_hum, 0.1)
+	_hum = Sfx.loop(&"robot_rage", self)
+	for i in 3: get_tree().create_timer(i * 0.11, false).timeout.connect(func() -> void: Sfx.play(&"robot_beep", global_position, 3.0, [1.5, 1.9, 2.4][i]))
+	_glow(1.0, RED)
+	for i in _iris: i.visible = true
+	_wobble = 1.0
+	World.noise(global_position, 0.7, &"robot", self)
+
+
+## The end of it, at once.
+func calm() -> void:
+	if state != RAGE: return
+	_let_out()
+	raging = 0.0
+	for i in _iris: i.visible = false
+	_glow(1.0, Color(1.0, 0.55, 0.1))
+	Sfx.stop(_hum, 0.4)
+	_hum = Sfx.loop(&"robot", self)
+	Sfx.play(&"robot_sad", global_position, -4.0)
+	_ashamed = 14.0
+	state = DRIVE
+	go_home()
+
+
+## It follows a point for a moment, quicker than it cleans: a red dot on the floor. Call it again and again.
+func lure(at: Vector3) -> void:
+	if state == DOCK: start(&"cat")
+	if state in [STUCK, LEAVE]: return
+	_dot = at
+	_dot_left = 0.4
+
+
+## What it wants to run over: whoever meows, or what moves.
+func _find_prey() -> void:
+	_hunt = randf_range(0.5, 1.1)
+	_prey = Vector3.INF
+	var c := World.cat as Cat
+	var best := 0.0
+	var list := []
+	if c and not cat_on() and c.global_position.y < 0.5: list.append([c.global_position, 1.0 + c.velocity.length() * 1.5])
+	if World.human: list.append([World.human.global_position, 1.3 + absf(float(World.human.get("speed"))) * 2.0])
+	for t: Array in list:
+		var to := (t[0] as Vector3) - global_position
+		if to.length() > 4.5 or not World.ray(global_position + Vector3.UP * 0.06, (t[0] as Vector3) + Vector3.UP * 0.06, World.L_WORLD).is_empty(): continue
+		var worth: float = t[1] / maxf(to.length(), 0.6)
+		if worth > best:
+			best = worth
+			_prey = t[0]
+
+
+func _rage(dt: float) -> void:
+	raging -= dt
+	var c := World.cat as Cat
+	var on := cat_on()
+	if raging <= 0.0:
+		calm()
+		return
+	if on and c.mode != Cat.Mode.RIDE and (_rider or c.speed < 1.5) and raging < FURY_LONG - 0.15: c.ride(self, seat(c), &"loaf")
+	on = on and c.mode == Cat.Mode.RIDE
+	if on:
+		c.stunt.how = &"skid" if clock - bumped < 0.3 else &"loaf"
+		var before := _held_on
+		_held_on += dt
+		if before < 8.0 and _held_on >= 8.0: Bus.trick.emit(&"robot", "Held on", 30, global_position)
+	else: _held_on = 0.0
+	_blink += dt
+	_glow(0.4 + 0.6 * absf(sin(_blink * 14.0)), RED)
+	var speed_now := FURY if not on or c.weight < 20.0 else 0.0          # forty kilograms are too much for any motor
+	if _spit >= 0.0: _spit_out(dt)
+	_hunt -= dt
+	_call_left -= dt
+	if absf(_swing) > 0.02:                       # after a bump
+		var step := clampf(_swing, -9.0 * dt, 9.0 * dt)
+		_yaw += step
+		_swing -= step
+		speed_now *= 0.35
+	elif on: _yaw -= c.stick.x * 3.4 * dt + sin(clock * 5.0) * 0.6 * dt          # it leans, and that is all it can do
+	else:
+		if _hunt <= 0.0: _find_prey()
+		var to: Vector3 = _call if _call_left > 0.0 else _prey
+		if to != Vector3.INF:
+			to -= global_position
+			var off := wrapf(atan2(-to.x, -to.z) - _yaw, -PI, PI)
+			if _call_left > 0.0:
+				speed_now = CHARGE
+				if Vector2(to.x, to.z).length() < 0.25: _call_left = 0.0           # past it, and on
+			if absf(off) < 1.6 or _call_left > 0.0: _yaw += clampf(off, -6.5 * dt, 6.5 * dt)
+			else: _yaw += signf(off) * 2.2 * dt
+		else: _yaw += sin(clock * 1.7) * 1.4 * dt
+	_roll(0.0, dt)                                # looks where it is going now
+	var hit := _hits(1.0, speed_now * dt + 0.012, on)
+	if hit.is_empty(): _roll(speed_now * dt, dt)
+	else: _ram(hit, speed_now)
+	if Engine.get_physics_frames() % 40 == 0: World.noise(global_position, 0.45, &"robot", self)
+	Sfx.tune(_hum, 0.0, 0.94 + 0.1 * sin(clock * 3.1) + 0.1 * speed_now / FURY)
+
+
+## It runs into something at full speed. Nothing small stops it, and what is big gets a dent.
+func _ram(hit: Dictionary, v: float) -> void:
+	var b := hit.body as Node3D
+	var ahead := Vector3(-sin(_yaw), 0, -cos(_yaw))
+	var nose := global_position + ahead * RADIUS + Vector3.UP * 0.05
+	if float(_hits_at.get(b, -9.0)) > clock - 0.25 and b is RigidBody3D:
+		_roll(v * 0.016, 0.016)                   # over it, or along with it
+		return
+	_hits_at[b] = clock
+	if b is Cat:
+		(b as Cat).launch(ahead * 2.6 + Vector3.UP * 3.4, &"robot", Vector2(-6.0, 0.0))
+		Sfx.play(&"bonk", nose, -4.0, 1.2)
+		return
+	if b is Prop:
+		var p := b as Prop
+		p.touch(&"cat")
+		p.linear_velocity = ahead * v * 1.5 + global_basis.x * randf_range(-0.8, 0.8) + Vector3.UP * randf_range(1.2, 2.4) * minf(1.0, 1.5 / p.mass)
+		p.angular_velocity = Vector3(randf_range(-8, 8), randf_range(-8, 8), randf_range(-8, 8))
+		Sfx.impact(&"plastic", p.surf, v, nose, 0.4)
+		return
+	bumped = clock
+	_call_left = 0.0
+	_wobble = 1.0
+	_pupil_speed += Vector2(randf_range(-0.8, 0.8), 2.2)
+	Sfx.play(&"robot_bump", nose, 7.0)
+	Sfx.play(&"bonk", nose, -5.0, randf_range(0.8, 0.95))
+	World.noise(nose, 0.6, &"robot", self)
+	var c := World.cat as Cat
+	if c and c.camera and c.global_position.distance_to(nose) < 2.5: c.camera.kick(0.14 if cat_on() else 0.05)
+	if b.has_method(&"shove"): b.call(&"shove", nose, ahead * v * (4.0 if not b is Door else 9.0))
+	if b is CollisionObject3D and (b as CollisionObject3D).collision_layer & World.L_HUMAN and World.human and World.human.has_method(&"slip"): World.human.call(&"slip", &"robot", ahead * v)
+	_roll(-0.03, 0.016)
+	# away from it like a ball on a table, but never quite as one thinks
+	var h := World.ray(global_position + Vector3.UP * 0.06, global_position + Vector3.UP * 0.06 + ahead * 0.5, World.SOLID, [get_rid()])
+	var side := signf(randf() - 0.5)
+	if not h.is_empty(): side = signf(ahead.cross(h.normal).y + 0.0001)
+	_swing = side * randf_range(1.0, 2.3)
+	_hunt = minf(_hunt, 0.4)
+
+
+## Seat of the rider, in the space of the robot. It looks ahead.
+func seat(_cat: Cat = null) -> Transform3D: return Transform3D(Basis.IDENTITY, Vector3(0, HIGH, 0.02))
+
+
+func ride_words() -> String: return "Jump, when it bumps" if state == RAGE else "Get off"
+
+
+## The jump key while it rages, asked by CatStunt. In the moment of a bump the cat takes all of it along.
+func get_off(cat: Cat) -> Vector3:
+	var ahead := Vector3(-sin(_yaw), 0, -cos(_yaw))
+	if state != RAGE or clock - bumped > RODEO: return ahead * (FURY if state == RAGE else 0.0) * 0.8
+	var way := cat.wish.normalized() if cat.wish.length() > 0.3 else ahead
+	Bus.trick.emit(&"robot", "Rodeo", 50, cat.global_position)
+	Sfx.play(&"boing_soft", cat.global_position, 2.0, 1.2)
+	bumped = -9.0
+	_shoot.call_deferred(cat, way * 4.6 + Vector3.UP * 5.3)          # 7 m/s
+	return Vector3.ZERO
+
+
+func _shoot(cat: Cat, v: Vector3) -> void: cat.launch(v, &"robot", Vector2.ZERO)
+
+
+## A sock in its brushes: it chews on it, then the sock flies.
+func _spit_out(dt: float) -> void:
+	_spit -= dt
+	if is_instance_valid(jam): jam.global_transform = Transform3D(Basis(Vector3.UP, _yaw + 0.5 + sin(clock * 40.0) * 0.3), global_transform * Vector3(0.03, 0.02, -RADIUS * 0.85))
+	if _spit >= 0.0: return
+	_let_out(9.0)
+
+
+func _let_out(v := 0.0) -> void:
+	_spit = -1.0
+	if is_instance_valid(jam):
+		var ahead := Vector3(-sin(_yaw), 0, -cos(_yaw))
+		jam.global_position = global_position + ahead * (RADIUS + 0.12) + Vector3.UP * 0.10
+		jam.visible = true
+		jam.collision_layer = World.L_PROPS
+		jam.carried = false
+		jam.freeze = false
+		jam.reset_physics_interpolation()
+		jam.touch(&"cat")
+		jam.linear_velocity = ahead * v + Vector3.UP * minf(v * 0.25, 2.2)
+		_hits_at[jam] = clock + 1.0
+		if v > 0.0: Sfx.play(&"plop", jam.global_position, 6.0, 0.8)
+	jam = null
 
 
 func _once(kind: StringName, points: int) -> void:
@@ -243,9 +507,11 @@ func _once(kind: StringName, points: int) -> void:
 
 func _physics_process(dt: float) -> void:
 	var cat := World.cat as Cat
-	var on := cat != null and (_rider or cat.floor_body == self and cat.mode == Cat.Mode.GROUND)
+	clock += dt
+	var on := cat_on()
 	if on and not _was_on: _stepped_on()
 	_was_on = on
+	if strokes > 0 and state != RAGE: _warn(dt)
 	if state == DOCK:
 		if _pupil_speed.length() > 0.01 or _wobble > 0.0: _jiggle(dt, Vector2.ZERO)
 		return
@@ -272,6 +538,8 @@ func _physics_process(dt: float) -> void:
 			if absf(_turn) < 0.002: state = DRIVE
 			_roll(0.0, dt)
 		STUCK: _complain(dt)
+		RAGE: _rage(dt)
+	if _ashamed > 0.0: _be_ashamed(dt)
 	_jiggle(dt, Vector2((global_position - before).dot(global_basis.x), (global_position - before).dot(global_basis.z)) / dt)
 	if state != STUCK:
 		_slow += 1
@@ -279,11 +547,32 @@ func _physics_process(dt: float) -> void:
 		if _wet_left > 0.0: _draw_smear(dt)
 
 
+## Amber, and faster after the second stroke: everybody tries the third.
+func _warn(dt: float) -> void:
+	_blink += dt * (5.0 if strokes == 1 else 11.0)
+	_glow(1.0 if fmod(_blink, 1.0) < 0.5 else 0.08, Color(1.0, 0.5, 0.05))
+	if clock - _stroke_at < 2.0: return
+	strokes = 0
+	_glow(0.6 if state == DOCK else 1.0, Color(1.0, 0.18, 0.08) if state == STUCK else Color(0.25, 1.0, 0.45))
+
+
+## It drives home and does not want to talk about it.
+func _be_ashamed(dt: float) -> void:
+	var before := _ashamed
+	_ashamed -= dt
+	if int(before / 2.7) != int(_ashamed / 2.7): Sfx.play(&"robot_beep", global_position, -11.0, randf_range(0.62, 0.72))
+	_pupil_speed.y -= 6.0 * dt                      # it looks at the floor
+	if _ashamed <= 0.0 or state == DOCK:
+		_ashamed = 0.0
+		_glow(1.0 if state != DOCK else 0.6, Color(0.25, 1.0, 0.45))
+
+
 func _stepped_on() -> void:
 	_wobble = 1.0
 	Sfx.play(&"switch", global_position)
+	if state == RAGE or _stroke(): return
 	match state:
-		DOCK: get_tree().create_timer(0.35).timeout.connect(func() -> void: start(&"cat"))
+		DOCK: get_tree().create_timer(0.35).timeout.connect(func() -> void: if state == DOCK: start(&"cat"))
 		STUCK: help()
 	Bus.cat_did.emit(&"robot", self)
 
@@ -338,6 +627,10 @@ var _is_free := false
 
 func _drive(dt: float, ridden_now: bool) -> void:
 	var goal: Variant = _goal()
+	_dot_left -= dt
+	if _dot_left > 0.0:
+		_follow_dot(dt, ridden_now)
+		return
 	if goal == null:
 		if _going_home:
 			_park(dt)
@@ -389,6 +682,17 @@ func _drive(dt: float, ridden_now: bool) -> void:
 	else: _bump(hit)
 
 
+func _follow_dot(dt: float, ridden_now: bool) -> void:
+	var to := _dot - global_position
+	to.y = 0.0
+	var off := wrapf(atan2(-to.x, -to.z) - _yaw, -PI, PI)
+	_yaw += clampf(off, -4.0 * dt, 4.0 * dt)
+	var step := minf(0.75 * dt, to.length()) if absf(off) < 0.6 else 0.0
+	_roll(0.0, dt)
+	if step > 0.0 and _hits(1.0, step + 0.006, ridden_now).is_empty(): _roll(step, dt)
+	_is_free = false
+
+
 ## What stands in the way: {} or {body, at}. Light things are pushed along, they are no reason to stop.
 func _hits(way: float, far: float, ridden_now: bool) -> Dictionary:
 	var ahead := -global_basis.z * way
@@ -399,6 +703,7 @@ func _hits(way: float, far: float, ridden_now: bool) -> Dictionary:
 	for h: Dictionary in get_world_3d().direct_space_state.intersect_shape(_q, 6):
 		var b := h.collider as Node3D
 		if b is Prop and ((b as Prop).kind in JAMS or (b as Prop).kind in SNACKS): continue
+		if state == RAGE and b is Prop: return {"body": b, "to": b.global_position - global_position}
 		if b is Prop and (b as Prop).mass < 0.45:
 			if ahead.dot((b as Prop).center() - global_position) > 0.0: _push(b as Prop, ahead)
 			continue
@@ -436,7 +741,7 @@ func _roll(way: float, dt: float) -> void:
 	var q: Vector3 = p + ahead * off
 	var h := World.ray(q + Vector3.UP * 0.036, q + Vector3.DOWN * 0.06, World.SOLID, [get_rid()])
 	_floor[_feeler] = 0.0 if h.is_empty() else (h.position as Vector3).y
-	_y = move_toward(_y, maxf(_floor[0], maxf(_floor[1], _floor[2])), dt * 0.09)
+	_y = move_toward(_y, maxf(_floor[0], maxf(_floor[1], _floor[2])), dt * (0.09 if state != RAGE else 0.5))
 	_wobble = maxf(_wobble - dt * 1.6, 0.0)
 	global_transform = Transform3D(Basis(Vector3.UP, _yaw), Vector3(p.x, _y, p.z))
 	_look.rotation = Vector3(sin(_wobble * 22.0) * _wobble * 0.05, 0, cos(_wobble * 19.0) * _wobble * 0.03)
@@ -534,6 +839,14 @@ func _eat() -> void:
 			Props.all.erase(p)
 			p.queue_free()
 			Sfx.play(&"coin", mouth)
+		elif p.kind in JAMS and state == RAGE and _spit < 0.0 and float(_hits_at.get(p, -9.0)) < clock - 0.8:
+			jam = p
+			p.carried = true
+			p.freeze = true
+			p.collision_layer = 0
+			_spit = 0.6
+			Sfx.play(&"sweep", mouth, 4.0, 1.4)
+			return
 		elif p.kind in JAMS and state == DRIVE:
 			_choke(p)
 			return
@@ -577,7 +890,7 @@ func _get_wet(p: Puddle) -> void:
 
 
 func _draw_smear(dt: float) -> void:
-	if state == DRIVE: _wet_left -= SPEED * dt
+	if state == DRIVE or state == RAGE: _wet_left -= (SPEED if state == DRIVE else FURY) * dt
 	if is_instance_valid(_smear): _smear.add(global_position + global_basis.z * 0.10, global_basis.x, _wet_left / 2.4)
 
 
@@ -608,7 +921,7 @@ class Ride extends Interact:
 	func tick(_cat: Cat, dt: float) -> bool:
 		time += dt
 		_follow()
-		pose = &"sit" if time < 14.0 else &"loaf"
+		pose = &"loaf" if time >= 14.0 or robot.state == RobotVac.RAGE else &"sit"
 		return true
 
 	func end(_cat: Cat) -> void:

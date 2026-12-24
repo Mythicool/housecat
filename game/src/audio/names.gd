@@ -201,7 +201,7 @@ const TABLE := [
 	["pspsps", "voice.noise", 3, -26.0, {"of": "pss", "kind": "voice"}],
 	["kiss", "voice.noise", 2, -30.0, {"of": "kiss", "kind": "voice"}],
 	["tut", "voice.noise", 2, -27.0, {"of": "tut", "kind": "voice"}],
-	# --- the nonsense (src/goat). climbs: goes one half tone up with every trick of a run, see RunSounds
+	# --- the nonsense (src/goat). climbs: goes one half tone up with every trick of a run, see RunSounds. Not when somebody asks for a pitch of its own
 	["flop", "nonsense.knock", 4, -20.0, {"of": "flop", "vary": 0.05}],         # the cat lets go of all its bones
 	["boing_soft", "nonsense.spring", 3, -17.0, {"of": "soft", "climbs": true}],         # a sofa, a cushion
 	["boing_big", "nonsense.spring", 3, -14.0, {"of": "big", "climbs": true}],           # a bed
@@ -223,6 +223,9 @@ const TABLE := [
 	["bowl_pour", "nonsense.knock", 2, -23.0, {"of": "pour"}],
 	["zap", "nonsense.spark", 3, -12.0, {"of": "zap"}],
 	["crackle", "nonsense.spark", 5, -28.0, {"of": "crackle", "vary": 0.0}],             # one thing sticks to the fur. Give it a pitch
+	["balloon_pop", "nonsense.spark", 3, -19.0, {"of": "balloon", "vary": 0.06}],       # the balloons ask for +8 dB, and a lower pitch
+	["party_bang", "nonsense.spark", 2, -16.0, {"of": "party"}],
+	["fly", "nonsense.tone", 1, -36.0, {"of": "fly", "loop": true}],                    # one fly in December
 	["sonic_meow", "nonsense.sonic", 2, -6.0, {}],
 	["toast_hover", "nonsense.tone", 1, -24.0, {"of": "toast", "loop": true}],
 	["dot_blip", "nonsense.tone", 1, -27.0, {"of": "dot", "vary": 0.0}],
@@ -258,7 +261,7 @@ const TABLE := [
 
 ## Other words for the same thing.
 const ALSO := {
-	&"meow": &"meow_ask", &"cat_sneeze": &"sneeze", &"human_sneeze": &"sneeze_human", &"door_open": &"door_latch", &"door_close": &"door_shut", &"front_door": &"door_front", &"handle": &"door_latch", &"water_drop": &"drop", &"dripping": &"drip",
+	&"meow": &"meow_ask", &"growl": &"meow_growl", &"hiss": &"meow_hiss", &"cat_sneeze": &"sneeze", &"human_sneeze": &"sneeze_human", &"door_open": &"door_latch", &"door_close": &"door_shut", &"front_door": &"door_front", &"handle": &"door_latch", &"water_drop": &"drop", &"dripping": &"drip",
 	&"water": &"tap", &"tap_run": &"tap", &"water_tap": &"tap", &"toilet": &"flush", &"toilet_flush": &"flush", &"paper_roll": &"unroll", &"toilet_paper": &"unroll", &"glass_shard": &"shard_glass", &"vase_break": &"break_glass", &"mug_break": &"break_ceramic",
 	&"plate_break": &"break_ceramic", &"pot_break": &"break_pot", &"plant_break": &"break_pot", &"bulb_break": &"break_ball", &"bauble_break": &"break_ball", &"window_break": &"break_glass", &"rip": &"tear_cloth", &"tear": &"tear_paper", &"rip_paper": &"tear_paper",
 	&"eat": &"crunch", &"eat_dry": &"crunch", &"eat_wet": &"chew", &"drink": &"lap", &"groom": &"lick", &"litter": &"dig", &"fridge_hum": &"fridge", &"fridge_close": &"fridge_shut", &"vacuum": &"robot", &"robot_vacuum": &"robot",

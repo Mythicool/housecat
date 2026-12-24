@@ -434,3 +434,113 @@ func _cost() -> void:
 	for k: String in rows:
 		print("  cost %s %.3f ms in a picture" % [k, rows[k]])
 		expect(rows[k] < 1.0, "%s costs less than 1 ms" % k)
+
+
+# =====================================================================  a minute of nonsense, with sound
+
+## In the whole game, in real time: TAG=show bash tools/gd.sh 200 --audio-driver Dummy --resolution 960x540 -- --auto=t_toys2 --ui --mind --only=show
+## Writes show.wav (what the player hears) and show.jpg.
+func _show() -> void:
+	if not expect(AudioServer.get_driver_name() == "Dummy", "nobody is woken up (use --audio-driver Dummy)"): return
+	var tape := AudioEffectRecord.new()
+	tape.format = AudioStreamWAV.FORMAT_16_BITS
+	AudioServer.set_bus_mute(0, false)
+	AudioServer.add_bus_effect(0, tape)
+	World.clock.set_time(12.0)
+	var pics: Array[Image] = []
+	var going := [true]
+	var shoot := func() -> void:
+		while going[0]:
+			pics.append(await picture(400))
+			await secs(0.45)
+	tape.set_recording_active(true)
+	shoot.call()
+	var t0 := Time.get_ticks_msec()
+	var mark := func(what: String) -> void: print("    %5.1f s  %s" % [(Time.get_ticks_msec() - t0) / 1000.0, what])
+	# the bed
+	mark.call("bouncing on the bed, turning over")
+	await stand(Vector3(5.2, 0.75, 3.2), 0.6)
+	hold("jump")
+	await secs(1.2)
+	for i in 3:
+		hold("back")
+		hold("stalk")
+		await secs(0.55)
+		release("stalk")
+		release("back")
+		await secs(0.5)
+	release("jump")
+	await secs(0.8)
+	# the carpet, twice
+	for i in 2:
+		mark.call("carpet")
+		await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.3)
+		await until(func() -> bool: return not hall().riding and hall().rides > 0, 3.0)
+		await secs(1.2)
+		bot.let_go_all()
+		if i == 0:
+			mark.call("over the heap")
+			var r := hall()
+			await run_from(Vector3(1.42, 0.02, r._place(r._heap.x - 1.4, 0).z), 0.0, 1.6)
+			bot.let_go_all()
+	mark.call("three strokes, the robot")
+	var v := RobotVac.now
+	v.global_position = Vector3(-3.2, 0, 1.0)
+	v.state = RobotVac.DRIVE
+	v._clean = 30.0
+	await stand(Vector3(-3.2, 0.02, 1.45), 0.0, 0.2)
+	for i in 3:
+		await press("paw", 0.06)
+		v.global_position = cat.global_position + Vector3(0, 0, -0.42)
+		cat.gesture = &"swat"
+		v.shove(v.global_position, Vector3.FORWARD)
+		await secs(0.45)
+	await secs(2.0)
+	cat.teleport(v.global_position + Vector3(0, 0.12, 0), v._yaw)
+	await until(func() -> bool: return cat.mode == Cat.Mode.RIDE, 1.0)
+	mark.call("riding it")
+	await secs(3.0)
+	await until(func() -> bool: return v.clock - v.bumped < 0.1, 5.0)
+	await press("jump")
+	mark.call("rodeo")
+	await secs(1.5)
+	v.raging = 0.1
+	mark.call("it is ashamed")
+	await secs(1.0)
+	mark.call("the lamp")
+	var l: LampSwing = LampSwing.all[&"living"]
+	cat.teleport(l.middle() + Vector3(0, -0.5, 1.2))
+	World.cam.yaw = 0.0
+	cat.launch(Vector3(0, 4.4, -2.6), &"toaster")
+	await until(func() -> bool: return l.rider == cat, 1.0)
+	hold("forward")
+	await secs(4.0)
+	await until(func() -> bool: return l._creak > 0.05, 4.0)
+	await press("jump")
+	release("forward")
+	await secs(1.6)
+	mark.call("soap, and Robin")
+	var p := Props.make(&"soap", Kit.put(1.42, 0.02, 1.4), {}, true)
+	hall().lie_flat()
+	var robin := World.human as Human
+	if robin:
+		robin.global_position = Vector3(1.42, 0.0, -1.6)
+		robin.stop()
+	await stand(Vector3(1.9, 0.02, 2.6), 0.0, 0.2)
+	World.cam.yaw = 0.35
+	hold("run")
+	hold("forward")
+	await until(func() -> bool: return SoapSlide.now.shots > 0, 1.6)
+	if SoapSlide.now.shots == 0: SoapSlide.now._step(cat, p)
+	await secs(1.2)
+	bot.let_go_all()
+	await secs(3.0)
+	mark.call("end")
+	going[0] = false
+	tape.set_recording_active(false)
+	var w := tape.get_recording()
+	if w: w.save_to_wav(dir.path_join("show.wav"))
+	var some: Array[Image] = []
+	for i in mini(pics.size(), 40): some.append(pics[i * (pics.size() - 1) / maxi(mini(pics.size(), 40) - 1, 1)])
+	paste("show", some, 5)
+	expect(w != null and tricks.size() > 6, "a minute of nonsense: %s" % [words_])

@@ -207,6 +207,18 @@ static func spark(s: Score, of: String) -> void:
 			s.air(0.0, 0.17, -9.0, {"kind": Score.GRAINS, "power": 2.6, "burst": 0.0006, "a": [Score.HIGH, 1.2]}, {"fa": 3200, "rate": 170, "gain": [0, 1, 0.16, 0]})
 			s.hit(0.0, s.tones([[1244, 40, 1.0], [2489, 60, 0.4]]), 1.0, 1.0, 0.0, 0.0006)          # a small tone, so that one hears it climb
 			s.ring(-9.0)
+		"balloon":                               # pop. What is left flutters down
+			s.take(0.4, {"room": 0.45, "drive": 0.9})
+			s.air(0.0, 0.05, 0.0, {"a": [Score.LOW, 1.1], "glide": 0.0002}, {"fa": 6500, "gain": [0, 1, 0.002, 0.8, 0.012, 0.2, 0.045, 0]})
+			s.hit(0.0, s.tones([[290, 48, 1.0], [720, 80, 0.7], [1650, 130, 0.4]]), 1.0, 1.0, 0.0, 0.0002)
+			s.ring(-3.0)
+			s.air(0.03, 0.3, -20.0, {"a": [Score.BAND, 1.0], "gust": 45.0}, {"fa": 1800, "gust": 0.9, "gain": [0, 1, 0.28, 0]})
+		"party":                                 # a confetti cannon: a cork, and paper that rains
+			s.take(1.4, {"room": 0.4, "drive": 0.7})
+			s.air(0.0, 0.16, 0.0, {"a": [Score.LOW, 1.1], "glide": 0.0003}, {"fa": [0, 5200, 0.05, 1500, 0.15, 500], "gain": [0, 1, 0.006, 0.8, 0.04, 0.3, 0.15, 0]})
+			s.hit(0.0, s.tones([[72, 18, 1.0], [118, 26, 0.9], [205, 42, 0.6], [520, 80, 0.3]]), 1.0, 1.0, 0.0, 0.0006)
+			s.ring(-1.0)
+			s.air(0.08, 1.25, -15.0, {"kind": Score.GRAINS, "burst": 0.003, "power": 1.6, "a": [Score.HIGH, 1.2]}, {"fa": 2400, "rate": [0, 900, 0.5, 380, 1.2, 40], "gain": [0, 0, 0.05, 1, 0.6, 0.5, 1.22, 0]})
 
 
 ## The cat breathes in and the whole house hears it: a meow three octaves too deep, and the rooms answer one after the other.
@@ -268,6 +280,14 @@ static func tone(s: Score, of: String) -> void:
 			s.take(1.0, {"room": 0.12, "fade_out": 0.2})
 			for i in notes.size(): s.hit(0.002 + i * 0.13, s.tones([[notes[i], 5.5, 1.0, 0.0], [notes[i] * 2.0, 9.0, 0.22, 0.0], [notes[i] * 3.0, 14.0, 0.06, 0.0]]), 0.8, 1.0, 0.0, 0.012)
 			s.ring(0.0)
+		"fly":                                   # its wings beat two hundred times a second, and it never flies straight. Loop
+			s.take(5.0, {"loop": 0.5, "room": 0.1, "rumble": 90.0})
+			var rate := []
+			var loud := []
+			for i in 23:
+				rate.append_array([i * 0.25, s.near(196.0, 0.09)])
+				loud.append_array([i * 0.25, s.r(0.4, 1.0)])
+			s.air(0.0, 5.5, 0.0, {"kind": Score.PULSES, "jitter": 0.015, "power": 0.2, "colour": 3800, "body": [[590, 130, 0.8], [1180, 200, 1.0], [2400, 320, 0.5]]}, {"rate": rate, "dry": 0.6, "body": 0.6, "gain": loud})
 		"beep":                                  # the robot. Played higher each time
 			s.take(0.17, {"room": 0.2})
 			s.air(0.0, 0.15, 0.0, {"kind": Score.PULSES, "jitter": 0.0, "power": 0.0, "colour": 4500, "body": [[1660, 90, 1.0], [2490, 120, 0.5]]}, {"rate": 830, "body": 0.8, "dry": 0.5, "gain": [0, 0, 0.004, 1, 0.12, 0.9, 0.148, 0]})

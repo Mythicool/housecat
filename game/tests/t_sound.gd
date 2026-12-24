@@ -30,8 +30,11 @@ func go() -> void:
 	look(Vector3(-3.0, 0.4, 2.4), Vector3(-3.0, 0.2, 0.0))
 	_bank()
 	_names()
+	_asked()
+	if World.arg("only") == "names": return
 	await _voices()
 	await _music()
+	await _runs()
 	await _busy_house()
 	if World.args.has("tape"): await _scenes(World.arg("tape"))
 
@@ -70,6 +73,55 @@ func _names() -> void:
 	for n: StringName in [&"glass_break", &"meow_ask", &"claw_leather", &"land_rug", &"step_marble", &"door_creak", &"cupboard_open", &"drawer_stop", &"oven_shut", &"fridge_stop", &"trash_open", &"piano_lid_shut", &"plastic_lid_open", &"drip", &"water_drop", &"box_shut", &"toilet_flush"]:
 		if Sfx.find(n) == &"" or not Sfx.bank.rows.has(Sfx.find(n)): bad.append(n)
 	expect(bad.is_empty(), "other words are understood %s" % [bad])
+
+
+## Every name that is written in the code: Sfx.play(&"..."), Toys.sound(&"...") and so on. A name that is missing is silent, and nobody notices.
+func _asked() -> void:
+	var ask := RegEx.create_from_string("(?:Sfx\\.(?:play|ui|loop|loop_at)|Toys\\.(?:sound|hum))\\(\\s*&?\"([a-z_0-9]+)\"")
+	var bad := {}
+	var n := 0
+	var dirs := ["res://src"]
+	while not dirs.is_empty():
+		var d: String = dirs.pop_back()
+		for sub in DirAccess.get_directories_at(d): dirs.append(d.path_join(sub))
+		for f in DirAccess.get_files_at(d):
+			if not f.ends_with(".gd"): continue
+			for m in ask.search_all(FileAccess.get_file_as_string(d.path_join(f))):
+				var name_ := m.get_string(1)
+				n += 1
+				if name_.ends_with("_"): continue               # the first half of a name
+				var got := Sfx.find(StringName(name_))
+				if got == &"" or not Sfx.bank.takes.has(got): bad[name_] = f
+	expect(n > 150 and bad.is_empty(), "%d places in the code ask for sounds, all of them exist %s" % [n, bad])
+	for k: String in "boing_soft boing_big toaster_tick toaster_pop ding whoosh_flip slip_whistle bonk chair_whirr sled_scrape cucumber_boing zap crackle sonic_meow toast_hover heavy_step dot_blip bell_found run_tick run_bank record gong can_chime can_voice robot_rage lamp_creak rug_slide soap_zing crowd_purr".split(" "):
+		if not Sfx.bank.takes.has(StringName(k)): expect(false, "the plan has a sound %s" % k)
+
+
+## A run of tricks: the trio gets faster, holds its breath at a great moment, and what counts climbs in half tones.
+func _runs() -> void:
+	var m: Music = World.main.get_node("Music")
+	Music.on = true
+	Music.run = 1.0
+	await secs(1.5)
+	expect(Music.playing != Band.REST, "a run wakes the band")
+	Music.run = 2.5
+	await secs(4.0)
+	expect(Music.playing == Band.SWING and m.band.tempo > 160.0, "with a factor of 2.5 it plays with %.0f beats instead of 150" % m.band.tempo)
+	var t0 := Time.get_ticks_msec()
+	Bus.moment.emit(0.8, Vector3.ZERO)
+	expect(m._player.volume_db < -60.0, "at a great moment it is silent at once")
+	while m._player.volume_db < -1.0 and Time.get_ticks_msec() - t0 < 2000: await wait(1)
+	expect(absi(Time.get_ticks_msec() - t0 - 350) < 60, "and is back after %d ms" % (Time.get_ticks_msec() - t0))
+	Bus.moment.emit(0.8, Vector3.ZERO)
+	expect(m._player.volume_db > -1.0, "but not twice in a row")
+	Music.run = 0.0
+	Music.on = false
+	RunSounds.row = 12
+	expect(absf(RunSounds.lift() - 2.0) < 0.001, "twelve tricks are one octave")
+	RunSounds.row = 40
+	expect(RunSounds.lift() < 2.3, "and it stops after fourteen")
+	RunSounds.row = 0
+	await secs(4.5)
 
 
 func _voices() -> void:

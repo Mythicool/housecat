@@ -190,7 +190,7 @@ func ui(sound: StringName, db := 0.0, pitch := 1.0) -> void:
 	_turn = (_turn + 1) % _flat.size()
 	_flat[_turn].stream = take[0]
 	_flat[_turn].volume_db = bank.rows[n][4] - take[1] + db
-	_flat[_turn].pitch_scale = pitch * (RunSounds.lift() if bank.rows[n][5].has("climbs") else 1.0)
+	_flat[_turn].pitch_scale = pitch * (RunSounds.lift() if pitch == 1.0 and bank.rows[n][5].has("climbs") else 1.0)
 	_flat[_turn].play()
 
 
@@ -235,7 +235,7 @@ func _start(n: StringName, pos: Vector3, db: float, pitch: float, bright := 2000
 	var row: Array = bank.rows[n]
 	var take := _take(n)
 	var vary: float = row[5].get("vary", 0.03)
-	if row[5].has("climbs"): pitch *= RunSounds.lift()
+	if pitch == 1.0 and row[5].has("climbs"): pitch *= RunSounds.lift()
 	var p := play_stream(take[0], take[1], row[4] + db + randf_range(-0.8, 0.8) * (1.0 if vary > 0.0 else 0.0), pos, pitch * randf_range(1.0 - vary, 1.0 + vary), _group(row))
 	if p and bright < space.dull: _shape(p, p.volume_db, bright)
 

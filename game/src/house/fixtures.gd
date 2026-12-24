@@ -73,7 +73,8 @@ static func plates(root: Node3D) -> void:
 
 
 # =====================================================================  ceiling lamps
-## Builds the lamps and gives them to the light module. Returns id -> node.
+const HOOK := -0.02              ## here the cords begin, below the ceiling
+## Builds the lamps and gives them to the light module. All that hang on a cord can swing, see LampSwing: then the cup under the ceiling and the light stay, the cord and the shade are a node of their own.
 static func ceiling_lamps(root: Node3D) -> void:
 	for room: StringName in Plan.CEILING_LAMPS:
 		var l: Dictionary = Plan.CEILING_LAMPS[room]
@@ -86,6 +87,12 @@ static func ceiling_lamps(root: Node3D) -> void:
 		var brass := Mats.of("brass")
 		var y := -0.3                            # height of the light under the ceiling
 		k.lathe([[0.0, -0.030], [0.030, -0.030], [0.052, -0.016], [0.058, 0.0], [0.0, 0.0]], Kit.HERE, brass if l.look != "paper" else Mats.of("painted_wood"), 0.003)
+		var swing: LampSwing = null
+		if l.look != "school":
+			k.build(n, "Cup")
+			k = Kit.new()
+			k.frame = Kit.put(0, -HOOK, 0)
+			swing = LampSwing.hang(n, room, HOOK, {"globe": -0.53, "drum": -0.425, "paper": -0.46, "dome": -0.59}[l.look], {"globe": 0.115, "drum": 0.23, "paper": 0.225, "dome": 0.18}[l.look])
 		match l.look:
 			"school":                              # white glass on a brass collar, close to the ceiling
 				y = -0.17
@@ -122,7 +129,8 @@ static func ceiling_lamps(root: Node3D) -> void:
 				for q: Array in [[0.0, -0.523], [0.040, -0.525], [0.093, -0.543], [0.146, -0.582], [0.175, -0.628], [0.184, -0.665]]: ins.append(q)
 				k.lathe(ins, Kit.HERE, Mats.of("gloss"), 0.0, 48)
 				k.sphere(0.036, Vector3(0, -0.588, 0), glow, 12)
-		k.build(n, "Body")
+		var body := k.build(n if swing == null else swing.shade, "Body")
+		if swing: body.layers = LivingShade.LAYER          # it moves, so it throws no shadow for lamps: each of them would draw all of its shadows again
 		if World.light: World.light.add_lamp(StringName("ceiling_" + room), n, Color(1.0, 0.905, 0.775), 1.0, 7.0, Vector3(0, y, 0))
 
 
