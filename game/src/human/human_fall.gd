@@ -203,7 +203,7 @@ func tick(dt: float) -> void:
 		var to := human.global_position + step
 		if human.map == null or human.map.can_stand(to): human.global_position = to
 		else: _long = 0.0
-	if not _thrown and _t > 0.13: _throw()
+	if not _thrown and _t > 0.10: _throw()
 	if _kind == &"skate" and _then_sit and _t > 0.66:
 		_kind = &"sit"
 		_then_sit = false

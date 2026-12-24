@@ -101,18 +101,19 @@ func sit_down(already := false) -> void:
 	motion.arms.sits = false
 	_free_hands(0.10)
 	var o := 1 - lead
-	var a := 0.02 if already else 0.13
-	var oh := body(0.872, 0.0, 0.10, 0.06, 0.02, 0.10)
-	arms(oh, 0.75, 0.75, 0.95)
-	var fly := body(0.735, 0.10, 0.50, -0.05, -0.18, -0.35)
-	leg_up(fly, lead, 1.30, 0.28)
-	leg_up(fly, o, 0.75, 0.42)
-	arms(fly, 2.05, 0.75, 0.55, 2.45)
+	var a := 0.02 if already else 0.09
+	var oh := body(0.880, 0.0, 0.20, 0.04, -0.02, -0.05)          # the foot goes first, the rest of the body hears of it later
+	leg_up(oh, lead, 0.55, 0.22)
+	arms(oh, 0.55, 0.70, 0.95, 0.95)
+	var fly := body(0.750, 0.10, 0.78, -0.02, -0.20, -0.45)
+	leg_up(fly, lead, 1.75, 0.18)
+	leg_up(fly, o, 1.15, 0.45)
+	arms(fly, 2.35, 0.80, 0.45, 1.55)
 	hit_at = a + 0.40
-	var hit := body(SEAT + 0.004, BACK, 0.52, -0.10, -0.26, -0.45)
-	leg_up(hit, lead, 2.05, 0.26, 0.10)
-	leg_up(hit, o, 1.80, 0.40, 0.14)
-	arms(hit, 2.5, 0.55, 0.35, 2.2)
+	var hit := body(SEAT + 0.004, BACK, 0.66, -0.06, -0.28, -0.50)
+	leg_up(hit, lead, 2.25, 0.20, 0.10)
+	leg_up(hit, o, 1.95, 0.42, 0.16)
+	arms(hit, 2.0, 0.85, 0.35, 2.6)
 	var bounce := body(SEAT + 0.040, BACK - 0.03, 0.16, -0.24, -0.20, 0.22)
 	leg_up(bounce, lead, 1.72, 0.22, 0.12)
 	leg_up(bounce, o, 1.66, 0.20, 0.17)

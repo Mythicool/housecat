@@ -67,11 +67,17 @@ func _on_the_floor(s: MindScene, a: Dictionary, c: Cat, here: bool) -> void:
 	human.motion.face.pace = 2.3
 	s.mood(&"rest")
 	s.look(human.global_transform * Vector3(0.0, 0.75, -4.0))                         # straight ahead, into nothing
-	await s.wait(1.15)
+	var bang := func(p: Node, _at: Vector3, _by: bool) -> void:                       # there is the mug
+		if not s.over and p in a.dropped:
+			human.motion.falls.jolt = 0.55
+			human.motion.face._blink = 0.17
+	Bus.prop_broke.connect(bang)
+	await s.wait(1.05)
+	Bus.prop_broke.disconnect(bang)
 	if s.over: return
 	if here:
 		s.look(c)
-		await s.wait(1.35)
+		await s.wait(1.15)
 	var watched := here and mind.senses.seen and c.pose in [&"sit", &"loaf", &"lie"]
 	if s.over: return
 	s.tell(&"slip")
@@ -89,6 +95,7 @@ func _on_the_floor(s: MindScene, a: Dictionary, c: Cat, here: bool) -> void:
 	human.motion.face.pace = 6.6
 	s.look(null)
 	await s.order(human.stand, 6.0)
+	if not s.over and human.motion.posture == &"stand" and randf() < 0.7: await s.play(&"ouch", 1.5)
 
 
 ## The puddle that did it comes next.
