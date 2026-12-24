@@ -153,6 +153,7 @@ func slip(cause: StringName, push := Vector3.ZERO) -> bool:
 	var v := maxf(human.speed, minf(push.length() * 0.35, 1.2))
 	var e := _choose(cause, v)
 	if e.is_empty(): return false
+	if World.args.has("trace"): print("    slips on %s, %s at %s" % [cause, e[0], human.global_position.snappedf(0.01)])
 	_kind = e[0]
 	_then_sit = e[2]
 	_last_kind = _kind
@@ -327,7 +328,6 @@ func is_careful(n: Puddle) -> bool:
 ## A foot comes down at this place while Robin walks.
 func on_foot(at: Vector3) -> void:
 	if _on or human.way == null and not human.is_blind(): return
-	if World.args.has("trace"): print("    foot %s speed %.2f can %s messes %d" % [at.snappedf(0.01), human.speed, can(), human.get_tree().get_nodes_in_group(&"mess").size()])
 	if human.speed < 0.30 or human.style == &"tiptoe" or not can(): return
 	var ahead := -human.global_basis.z
 	for n: Node in human.get_tree().get_nodes_in_group(&"mess"):
@@ -345,9 +345,10 @@ func on_foot(at: Vector3) -> void:
 			return
 	for p in Props.near(Vector3(at.x, 0.05, at.z) + ahead * 0.07, 0.22):
 		if p.global_position.y > 0.12 or p.carried or not (p.kind == &"soap" or p.kind in ROLLS): continue
+		if p.who != &"cat" and not lucky: continue              # what lies there since ever, Robin knows
 		var off := p.global_position - at
 		if absf(off.dot(ahead) - 0.07) > 0.15 + p.look.box.size.x * 0.5 or absf(off.dot(human.global_basis.x)) > 0.055 + p.look.box.size.x * 0.5: continue
-		blamed = p.who == &"cat" or p.is_toy
+		blamed = p.who == &"cat"
 		if not slip(&"soap" if p.kind == &"soap" else &"ball", Vector3.ZERO): continue
 		p.shove(p.global_position, (-human.global_basis.z * 3.2 + Vector3.UP * 0.7) * p.mass, p.who)
 		return
