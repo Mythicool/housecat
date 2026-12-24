@@ -77,6 +77,7 @@ func warm_up() -> void:
 		dot.global_transform = show.global_transform
 		dot.visible = true
 	if all.has(&"toast"): all[&"toast"]._tie()
+	if all.has(&"thunder"): all[&"thunder"]._look_for()                 # all doors and drawers of the house: 15 ms that the first meow does not have
 	for i in ORDER.size():
 		show.mesh = CharmShapes.charm(ORDER[i])
 		await get_tree().process_frame

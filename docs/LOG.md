@@ -1,5 +1,16 @@
 # Diary (newest first)
 
+## 2026-12-24, P5 bells, charms and chaos (G6 finished, G9b points 1 and 2)
+- Built: `tests/t_chaos.gd`. `seeds`: a hand without a plan presses everything for minutes at every toy, charm and secret, with Robin and the screen. `pairs`: 27 states, each begun in the middle of each other one (702 pairs). `gaps`: 250 falls between furniture. `shots`: 160 flights at 11 m/s against walls.
+- Found by it and repaired: Robin looked at things that were gone (an error in every picture), a hint asked a floor that was gone, a ball of wool rolled through the floor (its body lay 15 cm beside the wool), box and bowl kept the weight of the heavy cat, ball lightning never ended, the vet box had a gray door.
+- Table of the pairs: all green now. Wrong were `bowl + heavy` (5.4 kg stayed) and, from Codex, `sled + heavy` (B4). All others left nothing behind: no weight, light, sound, pose or claimed thing.
+- Codex B4 and B5 were both real. Each has a check in `t_charms` (heavy, toast).
+- Bells: all nine are reached with the keys. The bell of Edison hangs on the ceiling lamp that swings now: jump at the lamp, and you have it. It hung on the floor lamp, where nobody looked for it. Touch counts from 0.24 m.
+- Played like somebody new: the red dot lay behind the head of the cat, so nobody saw it. It glides over the ears now. Robin leaves scolding for the dot, thunder or a shock. The slip of paper goes when the charm is used. A tired charm answers (a rubber duck, a stomach). The heavy cat is round. The ring of the thunder is seen.
+- Honest: one of nine seeds had the cat outside of the house for a second and a half (seed 7, 65 s, rescued by `_stay_safe`). Neither the same seed nor 160 shots at walls showed it again. Not found.
+- Proof: `t_charms` all parts, `t_chaos` pairs, gaps, shots and eight seeds.
+- Lesson: `x is Node3D` on a freed thing is an error, `is_instance_valid(x)` has to stand first.
+
 ## 2026-12-24, G9a the first ten minutes (P1)
 - Hints are no chain any more. Each has its own condition, stands at most 16 s (walk 20), and comes back once. New: run, meow, "Hold it: bounce", belly slide, paddle, bell, charm, "Act innocent", "Hold: bite".
 - Robin comes in after 4 s with a mug, puts it on the coffee table and says NO (`src/ui/first_day.gd`). An open box stands in the hall. The first landing on a sofa bounces by itself.
