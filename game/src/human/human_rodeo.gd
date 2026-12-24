@@ -42,7 +42,8 @@ var _turns := false              ## stands before something and turns to where t
 var _down := false               ## the cat is being lifted off
 var _told := 0
 var _tree := 0.0
-var _shut := {}
+var _shut := {}                  ## doors that count as a wall now
+var _pushed := {}                ## door -> when they ran into it
 
 
 func _init(of: Human) -> void:
@@ -103,6 +104,7 @@ func _mount(c: Cat) -> void:
 	_next = 0.0
 	_turns = false
 	_shut.clear()
+	_pushed.clear()
 	human._style(&"blind")
 	for i in 2: if human.hands.held[i]: human.hands.let_fall(i, human.global_basis * Vector3(0.0, 1.0, -0.6))
 	if human.hands.broom: human.hands.throw_broom(-human.global_basis.z * 0.6)
@@ -136,7 +138,7 @@ func throw_cat(ahead: Vector3) -> void:
 func place() -> Transform3D:
 	var r := human.motion.rig
 	var tilt := Quaternion.IDENTITY.slerp(r.head, 0.55)
-	return Transform3D(Basis(tilt), r.head_at + r.head * Vector3(0.0, 0.125, 0.045))
+	return Transform3D(Basis(tilt), r.head_at + r.head * Vector3(0.0, 0.108, 0.005))
 
 
 func _ride(dt: float, c: Cat) -> void:
@@ -169,6 +171,10 @@ func _ride(dt: float, c: Cat) -> void:
 	if time < 0.45: return
 	_steer(dt)
 	_touch(dt)
+	var cam := c.camera
+	if cam and cam._quiet > 0.6:                 # the view comes round behind the driver, unless a hand is on the mouse
+		var off := angle_difference(cam.yaw, human.yaw)
+		cam.yaw = wrapf(cam.yaw + clampf(off * 2.4, -1.9, 1.9) * smoothstep(0.6, 1.4, cam._quiet) * dt, -PI, PI)
 
 
 # =====================================================================  the way
@@ -270,7 +276,8 @@ func _touch(dt: float) -> void:
 			_shut[d] = true
 			continue
 		var at := HumanTrip._place_at(d, ahead)
-		if at.x < -0.05 or at.x > d.wide + 0.05 or absf(here.y) > 0.62: continue
+		if at.x < -0.05 or at.x > d.wide + 0.05 or absf(here.y) > 0.62 or time - float(_pushed.get(d, -9.0)) < 3.0: continue
+		_pushed[d] = time
 		doors += 1
 		d.open_to(92.0, 6.0)
 		Sfx.play(&"door_bump", d.global_position + Vector3.UP)

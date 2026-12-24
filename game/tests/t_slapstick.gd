@@ -334,3 +334,152 @@ func _part_scene() -> void:
 		robin.go_to(OPEN + Vector3(-0.8, 0.0, 0.8))
 		if not await until(func() -> bool: return not robin.busy() and not robin.fall.holds() and robin.motion.posture == &"stand", 15.0): bad.append(k)
 	expect(bad.is_empty(), "can be broken off at every step %s" % str(bad))
+
+
+func _cat_at(place: Vector3, yaw: float) -> void:
+	robin.rodeo._end(&"lost")
+	robin.rodeo._free_at = -1000.0
+	cat.teleport(place, yaw)
+	await rest(0.3)
+
+
+## With the keys: jump at the leg, up, and there it sits.
+func _part_climb() -> void:
+	await fresh(OPEN, PI * 0.5, true)
+	await _cat_at(OPEN + Vector3(0.0, 0.02, 0.65), 0.0)
+	hold("forward")
+	await rest(0.1)
+	await press("jump")
+	expect(await until(func() -> bool: return cat.mode == Cat.Mode.CLIMB, 1.0), "the claws hold on to Robin")
+	expect(await until(func() -> bool: return robin.rodeo.on, 4.0), "and it climbs onto their head")
+	release("forward")
+	await rest(1.2)
+	expect(cat.global_position.y > 1.5 and cat.pose == &"loaf", "sits at %.2f m as a %s" % [cat.global_position.y, cat.pose])
+	expect(await until(func() -> bool: return said.any(func(w: String) -> bool: return w.contains("CLAWS")) or mind.played.get(&"claws", 0) > 0, 0.5), "Robin says %s" % str(said))
+	expect(tricks.any(func(e: Array) -> bool: return e[1] == "Shoulder ride"), "a trick %s" % str(tricks))
+	await press("jump")
+	await rest(0.2)
+	expect(not robin.rodeo.on and cat.mode != Cat.Mode.RIDE, "the jump key jumps off")
+	await rest(1.5)
+	expect(cat.mode == Cat.Mode.GROUND, "and it lands")
+	expect(not robin.solid.is_in_group(&"climbable"), "not again for a minute")
+
+
+## 12 rides from many places with a random driver.
+func _part_rodeo() -> void:
+	var bad := []
+	var far := 0.0
+	var ends := {}
+	var bumps := 0
+	var opened := 0
+	var by := func(how: StringName) -> void: ends[how] = ends.get(how, 0) + 1
+	robin.rodeo.ended.connect(by)
+	var starts := [OPEN, Vector3(1.4, 0, -1.2), Vector3(4.6, 0, 3.0), Vector3(4.6, 0, -2.6), Vector3(-3.6, 0, -3.0), Vector3(1.2, 0, 1.2)]
+	for k in 12:
+		await fresh(starts[k % 6], randf() * TAU, k % 2 == 0)
+		if k % 3 == 0: for d: Door in robin.doors.values(): if not d.locked: d.open_to(0.0, 9.0)
+		await _cat_at(robin.global_position + Vector3(0.0, 0.02, 0.5), 0.0)
+		robin.rodeo._mount(cat)
+		var from := robin.global_position
+		var side := 0.0
+		var next := 0.0
+		var going := true
+		while robin.rodeo.on:
+			if robin.rodeo.time > next:
+				next += 0.6
+				for a: String in ["left", "right", "forward"]: Input.action_release(a)
+				side = randf()
+				if side < 0.35: hold("left")
+				elif side < 0.7: hold("right")
+				else: hold("forward")
+			var was := robin.global_position
+			await get_tree().physics_frame
+			far += was.distance_to(robin.global_position)
+			if not robin.map.can_stand(robin.global_position): bad.append([k, "outside", robin.global_position.snappedf(0.01)])
+			if robin.fall.holds() and going: going = false
+		for a: String in ["left", "right", "forward"]: release(a)
+		bumps += robin.rodeo.bumps
+		opened += robin.rodeo.doors
+		if not await until(func() -> bool: return not robin.busy() and cat.mode == Cat.Mode.GROUND and not robin.hands.cat_on_arm and robin.motion.posture == &"stand", 14.0): bad.append([k, "does not end", cat.mode, robin.order, robin.motion.posture, from])
+	robin.rodeo.ended.disconnect(by)
+	expect(bad.is_empty(), "never into furniture, always an end %s" % str(bad.slice(0, 5)))
+	expect(far > 40.0, "%.0f m in 12 rides, %d bumps, %d doors, ends %s" % [far, bumps, opened, str(ends)])
+	# into a puddle
+	await fresh(OPEN + Vector3(0.6, 0.0, 0.0), PI * 0.5)
+	robin.fall.lucky = true
+	for k in 3: Spills.pour(&"milk", OPEN + Vector3(-0.6 - k * 0.35, 0.3, 0.0), 0.5, Vector3.ZERO, true)
+	await rest(1.4)
+	var flew := []
+	var on_launch := func(who: StringName, v: Vector3) -> void: flew.append([who, v])
+	Bus.cat_launched.connect(on_launch)
+	await _cat_at(robin.global_position + Vector3(0.0, 0.02, 0.5), 0.0)
+	robin.rodeo._mount(cat)
+	await until(func() -> bool: return not slips.is_empty(), 5.0)
+	expect(not slips.is_empty() and flew.size() == 1 and flew[0][0] == &"robin", "steered into the milk: Robin slips and the cat flies %s" % str(flew))
+	Bus.cat_launched.disconnect(on_launch)
+	await until(func() -> bool: return not robin.fall.holds() and cat.mode == Cat.Mode.GROUND, 5.0)
+
+
+func _part_audience() -> void:
+	World.clock.set_time(11.0)
+	for e: Array in [[80, &""], [200, &"notice"], [500, &"applause"], [1500, &"applause"]]:
+		await fresh(OPEN, PI * 0.5, true)
+		mind.love = 0.4
+		cat.teleport(OPEN + Vector3(-1.8, 0.02, 0.3), 0.0)
+		await rest(0.8)
+		mind.told.clear()
+		mind.played.erase(&"stunt")
+		var plays := {}
+		Bus.run_banked.emit(e[0], ["Backflip"], &"living")
+		await until(func() -> bool:
+			if robin.playing() != &"": plays[robin.playing()] = true
+			return false, 5.0)
+		expect(mind.told.has(e[1]) if e[1] != &"" else not mind.played.has(&"stunt"), "%d points: %s, plays %s, says %s" % [e[0], str(mind.told), str(plays.keys()), str(said)])
+	mind.played.erase(&"stunt")
+	Bus.run_banked.emit(500, ["Backflip"], &"living")
+	await rest(1.0)
+	expect(not mind.played.has(&"stunt"), "not again for 25 seconds")
+
+
+func _part_chase() -> void:
+	World.clock.set_time(11.0)
+	# the cat lets go of it
+	await fresh(OPEN, PI * 0.5, true)
+	cat.teleport(OPEN + Vector3(-1.6, 0.02, 0.0), PI * 0.5)
+	await rest(0.4)
+	var toy := Props.make(&"ball", Transform3D(Basis.IDENTITY, cat.global_position + Vector3(-0.25, 0.02, 0.0)), {})
+	var mouth := cat.get_node(^"Mouth") as CatMouth
+	mouth._grab(toy)
+	await rest(0.3)
+	expect(cat.holding == toy, "the cat has it")
+	mind.want(&"chase", HumanMind.STERN, toy, 6.0)
+	var ways := [Vector3(1.2, 0.0, -1.2), Vector3(1.4, 0.0, 1.6), Vector3(-3.4, 0.0, 0.8)]
+	var fastest := 0.0
+	var i := 0
+	var t0 := mind.time
+	while mind.time - t0 < 9.0:                # the cat runs from place to place
+		await get_tree().physics_frame
+		fastest = maxf(fastest, robin.speed)
+		var to: Vector3 = ways[i] - cat.global_position
+		to.y = 0.0
+		if to.length() < 0.2: i = (i + 1) % 3
+		else: cat.teleport(cat.global_position + to.normalized() * 2.4 / 60.0, atan2(-to.x, -to.z))
+		if cat.holding != toy: mouth._grab(toy)
+	expect(mind.scene != null and mind.scene.id == &"chase" and fastest > 1.7, "Robin runs after it, %.1f m/s, says %s" % [fastest, str(said)])
+	mouth.drop()
+	expect(await until(func() -> bool: return robin.held("r") == toy or mind.told.has(&"pick_up"), 14.0), "and takes it back when the cat lets go")
+	await until(func() -> bool: return mind.scene == null, 30.0)
+	if robin.held("r"): robin.drop("r")
+	toy.vanish()
+	# they give up
+	await fresh(OPEN, PI * 0.5, true)
+	cat.teleport(Vector3(4.6, 0.02, 3.2), 0.0)
+	await rest(0.2)
+	var other := Props.make(&"ball", Transform3D(Basis.IDENTITY, cat.global_position + Vector3(0.0, 0.02, -0.25)), {})
+	mouth._grab(other)
+	mind.want(&"chase", HumanMind.STERN, other, 6.0)
+	await rest(3.0)
+	mind.slapstick.chase_ends = mind.time + 1.0
+	expect(await until(func() -> bool: return robin.playing() == &"pant", 6.0), "out of breath at last")
+	expect(await until(func() -> bool: return mind.scene == null and robin.motion.posture == &"stand", 12.0), "and it ends")
+	other.vanish()
