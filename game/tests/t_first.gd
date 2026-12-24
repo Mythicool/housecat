@@ -131,6 +131,8 @@ func _follow(id: String) -> void:
 			film.append(await picture(480))
 			await press("notes")
 		"flip":
+			await press("jump")
+			await secs(0.12)
 			for k: String in keys: hold(k)
 			await secs(0.5)
 			for k: String in keys: release(k)

@@ -357,7 +357,7 @@ func _sled() -> void:
 	await secs(1.6)
 	expect(cat.mode == Cat.Mode.RIDE and b.rider == cat, "it sits in it, ready to paddle")
 	hold("rest")
-	await secs(1.6)
+	await secs(2.0)
 	release("rest")
 	await secs(1.0)
 	expect(cat.pose == &"sleep" and b.rider == null, "the rest key sleeps in it")

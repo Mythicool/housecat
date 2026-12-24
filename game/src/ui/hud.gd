@@ -8,7 +8,7 @@ const MATTERS := 0.62
 const HINTS := {
 	"walk": [["forward", "left", "back", "right"], "Walk. The mouse looks around", 20.0], "jump": [["jump"], "Jump to the place you look at", 16.0], "paw": [["paw"], "Tap: swat. Hold: push. Slowly", 16.0],
 	"run": [["run"], "Run", 12.0], "meow": [["meow"], "Tell Robin", 9.0], "sense": [["sense"], "Hold. The nose finds what you want", 14.0], "notes": [["notes"], "What you want today", 14.0],
-	"flop": [["flop"], "Let go of all bones", 14.0], "flip": [["stalk", "forward"], "In the air, hold both: turn over", 12.0], "higher": [["jump"], "Hold it: bounce. Higher and higher", 12.0], "slide": [["sneak"], "Belly slide", 6.0],
+	"flop": [["flop"], "Let go of all bones", 14.0], "flip": [["stalk", "forward"], "In the air, hold both: turn over", 9.0], "higher": [["jump"], "Hold it: bounce. Higher and higher", 12.0], "slide": [["sneak"], "Belly slide", 6.0],
 	"bell": [["sense"], "Something rings up there. Whose?", 12.0],
 	"charm": [["charm"], "What the bell can do", 14.0], "paddle": [["forward"], "Paddle", 10.0],
 }
@@ -78,11 +78,11 @@ func _ready() -> void:
 	Bus.human_said.connect(say)
 	Bus.wish_done.connect(_wish_done)
 	Bus.mischief.connect(func(_k: StringName, _w: Node, _n: int, _p: Vector3) -> void: _crimes += 1)
-	Bus.cat_meowed.connect(func(_k: StringName, _p: Vector3) -> void: if visible and _learned("meow") == 0: _learn("meow"))
+	Bus.cat_meowed.connect(func(_k: StringName, _p: Vector3) -> void: if visible and _learned("meow") == 0: _hint_done("meow"))
 	Bus.trick.connect(func(id: StringName, _w: String, _n: int, _p: Vector3) -> void:
 		if id == &"bounce" and visible:
 			_bounced += 1
-			if _bounced == 3: _learn("higher"))
+			if _bounced == 3: _hint_done("higher"))
 	Bus.unlocked.connect(func(_id: StringName, title: String) -> void: _news.append(["Robin has brought", title]))
 	var paw := cat.get_node_or_null("Paw") as CatPaw if cat else null
 	_paw = paw
@@ -335,7 +335,7 @@ func _find_prompts() -> void:
 	var paw := cat.get_node_or_null("Paw") as CatPaw
 	if _hint != "": want["hint"] = HINTS[_hint][1]
 	if cat.acts.is_busy(): want["use"] = "Stop"
-	elif use and use.words() != "": want["use"] = use.words()
+	elif use and use.words() != "" and (_learned("walk") > 0 or _awake > 8.0): want["use"] = use.words()
 	if cat.bite.on: want["mouth"] = "Hold on. Or let go" if _learned("bite") < 3 else ""
 	elif is_instance_valid(cat.holding): want["mouth"] = "Hold: tie the thread" if not Bungee.can_tie(cat).is_empty() else "Drop the " + _name(cat.holding)
 	elif mouth and is_instance_valid(mouth.near): want["mouth"] = "Take the " + _name(mouth.near)

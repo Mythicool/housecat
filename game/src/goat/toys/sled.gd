@@ -225,7 +225,7 @@ func steer(cat: Cat, _stick: Vector2, dt: float) -> void:
 		m.mood_playful = 0.8
 		m.mood_scared = move_toward(m.mood_scared, 0.5 if grounded == 0 else 0.0, dt * 4.0)
 	if global_basis.y.y < 0.45: _throw(cat, linear_velocity * 0.5 + Vector3.UP * 1.5, &"")                 # it has tipped over
-	elif _calm > 0.8 and Input.is_action_pressed(&"rest"): _nap(cat)
+	elif _calm > 0.8 and (not awake or _calm > 2.5) and Input.is_action_pressed(&"rest"): _nap(cat)
 
 
 ## A leaf that stands half open is in the way of the box: the bow pushes it wide open.
