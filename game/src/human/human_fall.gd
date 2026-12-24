@@ -250,6 +250,7 @@ func _throw() -> void:
 		if _blame: p.touch(&"cat")
 		things.append(p)
 		if p.holds != "" and World.props: _pour_soon(p)
+	human.rodeo.throw_cat(_v)
 	if human.hands.broom: things.append(human.hands.throw_broom(Vector3.UP * 2.6 + _v * 0.6))
 	var at := human.global_position
 	last = {"cause": _cause, "kind": _kind, "dropped": things, "pos": at, "blame": _blame, "count": count}

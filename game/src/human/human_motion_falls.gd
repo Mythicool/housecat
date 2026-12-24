@@ -19,11 +19,15 @@ var lead := 0                    ## the foot that goes first
 var long := 0.0                  ## seconds of the present move
 var turns := 0.0                 ## how often the arms go round
 var hit_at := 0.0                ## seconds until the seat meets the floor
+var jolt := 0.0                  ## 1 = has just run into something with the whole front, fades away
 var _slides := 0.0
 
 
 func _init(of: HumanMotion) -> void:
 	motion = of
+
+
+var _shock := 0.0
 
 
 func stop() -> void: kind = &""
@@ -246,6 +250,15 @@ func _lean(i: int, out: float, ahead: float) -> void:
 # --- every picture ---
 
 func on(dt: float, p: PackedVector3Array, x: Transform3D) -> void:
+	if jolt > 0.0:
+		_shock += dt
+		var j := jolt * exp(-5.0 * _shock) * sin(minf(_shock * 13.0, PI * 3.0))
+		p[P.TURN].x += 0.16 * j
+		p[P.HIGH].x += 0.14 * j
+		p[P.HEAD].x -= 0.30 * j
+		p[P.HIPS].z += 0.05 * j
+		if _shock > 0.9: jolt = 0.0
+	else: _shock = 0.0
 	if kind == &"": return
 	var was := t
 	t += dt

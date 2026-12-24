@@ -3,7 +3,7 @@ extends RefCounted
 ## The scenes of the nonsense, written like those of MindActs: what Robin does after they have lost their balance, when the cat hangs on their trousers or sits on their head, when it has done something impossible,
 ## and when it runs away with the chicken. HumanMind starts them by name: mind.want(&"chase", HumanMind.STERN, thing, 6.0)
 
-const ALL: Array[StringName] = [&"pratfall", &"flinch"]
+const ALL: Array[StringName] = [&"pratfall", &"flinch", &"claws", &"rodeo"]
 
 var mind: HumanMind
 var human: Human
@@ -102,3 +102,59 @@ func flinch(s: MindScene) -> void:
 	if mind.senses.near_cat(8.0): s.look(cat())
 	await s.say(&"hey")
 	await s.wait(0.4)
+
+
+# =====================================================================  the cat goes up
+
+## It hangs on the trousers. Robin does not dare to move.
+func claws(s: MindScene) -> void:
+	s.most = 9.0
+	var c := cat()
+	human.stop()
+	s.look(c)
+	s.mood(&"oh")
+	s.sound(&"gasp", null, -3.0)
+	s.play(&"claws")
+	if mind.cool(&"claws_said", 6.0): s.say(&"claws", false)
+	await s.until(func() -> bool: return not human.rodeo.climbs, 6.5)
+	if s.over: return
+	human.stop_play()
+	s.mood(&"rest")
+	await s.wait(0.5)
+	if mind.cool(&"claws_after", 40.0): await s.say(&"sigh")
+
+
+## The cat sits on their head and drives. HumanRodeo walks, here Robin only talks.
+func rodeo(s: MindScene) -> void:
+	s.most = 25.0
+	var r := human.rodeo
+	var by := [&""]
+	var hear := func(how: StringName) -> void: by[0] = how
+	r.ended.connect(hear)
+	s.tell(&"rodeo")
+	mind.gain(0.02)
+	s.play(&"blind")
+	s.say(&"on_head", false)
+	var next := mind.time + 3.4
+	var bumps := 0
+	while not s.over and r.on:
+		await mind.beat
+		if r.bumps > bumps and mind.cool(&"bonk", 2.5):
+			bumps = r.bumps
+			mind.speak(&"bonk")
+			next = mind.time + 2.8
+		elif mind.time > next:
+			next = mind.time + randf_range(2.6, 3.6)
+			mind.speak(&"blind")
+	r.ended.disconnect(hear)
+	if s.over: return
+	if by[0] == &"down":
+		s.say(&"head_off", false)
+		await s.until(func() -> bool: return not human.busy(), 8.0)
+	else:
+		s.look(cat())
+		await s.wait(0.6)
+	s.look(cat())
+	await s.wait(0.5)
+	if by[0] != &"down": await s.say(&"head_off" if randf() < 0.5 else &"resign")
+	if mind.love > 0.6: await s.play(&"laugh", 1.8)

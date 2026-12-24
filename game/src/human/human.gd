@@ -27,7 +27,7 @@ signal wait_for_cat                              ## the cat is in the way and Ro
 const TURN := 2.7                ## fastest turn, radians per second
 const GAIN := 1.25               ## m/s in a second
 const BRAKE := 0.95
-const SPEEDS := {&"walk": 0.95, &"tired": 0.52, &"hurry": 1.65, &"tiptoe": 0.42}
+const SPEEDS := {&"walk": 0.95, &"tired": 0.52, &"hurry": 1.65, &"tiptoe": 0.42, &"blind": 0.80, &"chase": 2.15}
 
 var style: StringName = &"walk"
 var yaw := 0.0
@@ -53,6 +53,7 @@ var lap: StaticBody3D            ## a warm place for the cat, only while Robin s
 
 var hands: HumanHands
 var fall: HumanFall              ## Robin loses their balance, see slip()
+var rodeo: HumanRodeo            ## the cat on their head
 var mind: HumanMind              ## null in most tests: then nobody gives orders but the test
 var bed_lamp := false            ## Robin is up at night and has switched it on
 var trip_lost_by_cat := false    ## the last trip ended because the cat did not move
@@ -153,6 +154,7 @@ func _ready() -> void:
 	motion.feet.landed.connect(_step)
 	hands = HumanHands.new(self)
 	fall = HumanFall.new(self)
+	rodeo = HumanRodeo.new(self)
 	add_child(hands)
 
 
@@ -276,7 +278,7 @@ func let_all_go() -> void:
 
 
 ## The cat sits on their head: they see nothing.
-func is_blind() -> bool: return false
+func is_blind() -> bool: return rodeo.on
 
 
 ## The hand that is free, the wanted one if it can be. "" = both are full.
@@ -716,6 +718,20 @@ func put_cat(place: Variant = null) -> void:
 	_begin(&"put_cat", jobs)
 
 
+## The cat sits on their head: both hands take it, and it is set down on the floor.
+func cat_off_head() -> void:
+	_begin(&"cat_off_head", [
+		[func() -> void: if way: way.stop_after(gone, speed), func() -> bool: return way == null and _job_time > 0.35],
+		[func() -> void: if World.cat and (World.cat as Cat).mode == Cat.Mode.RIDE: hands.lift_cat(), func() -> bool: return not hands.cat_moves()],
+		[func() -> void:
+			if not hands.cat_on_arm: return
+			var spot: Vector3 = global_transform * Vector3(0.0, 0.0, -0.40)
+			look(spot)
+			hands.lower_cat(Transform3D(Basis(Vector3.UP, yaw + 0.9), spot + Vector3.UP * 0.02)), func() -> bool: return not hands.cat_moves()],
+		[hands.free_cat, func() -> bool: return _job_time > 0.5],
+		[look.bind(null), func() -> bool: return true]], true)
+
+
 ## The cat on the arm is stroked until stop_stroke() or the next order. A cat that lies or sits within reach is stroked where it is.
 func stroke_cat(seconds := 6.0) -> void:
 	var cat := World.cat as Cat
@@ -775,6 +791,7 @@ func _exit_tree() -> void:
 func _physics_process(dt: float) -> void:
 	_learn()
 	fall.tick(dt)
+	rodeo.tick(dt)
 	if fall.holds():
 		hands.tick(dt)
 		global_transform = Transform3D(Basis(Vector3.UP, yaw), global_position)
