@@ -196,6 +196,7 @@ func _play() -> void:
 	look(Vector3(-3.0, 0.42, 0.95), Vector3(-3.3, 0.0, 0.45), 48.0)
 	await wait(12)
 	await snap("prints", 960)
+	game_view()                                # or the next part looks from here, and other rooms are not drawn
 	fast(false)
 
 
