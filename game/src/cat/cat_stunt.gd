@@ -116,6 +116,7 @@ func flop() -> void:
 	var flat := Vector3(v.x, 0.0, v.z)
 	var fast := flat.length()
 	if fast > 0.3: w += Vector3.UP.cross(flat / fast) * minf(fast * 1.5, 8.0)      # head over heels
+	if fast > 1.5: w += Vector3.UP * _rng.randf_range(4.0, 8.0) * (1.0 if _rng.randf() < 0.5 else -1.0)      # and round like a curling stone
 	if cat.mode == Cat.Mode.GROUND:
 		if fast > 1.5: v.y = minf(0.35 * fast, 1.7)
 		else: w += cat.global_basis.z * _rng.randf_range(6.0, 9.0) * (1.0 if _rng.randf() < 0.5 else -1.0)       # it keels over

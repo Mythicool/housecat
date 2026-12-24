@@ -21,6 +21,8 @@ var _p := PackedVector3Array()   ## world
 var _old := PackedVector3Array() ## one step before, for the speed
 var _was := PackedVector3Array() ## what was shown one tick ago
 var _tick := -1
+var _stare := 0.0
+var _beat := 0.0                 ## seconds until the tail beats again
 var _cheek := 0.0                ## 0..1: the head lies on something
 var _roll := 0.0
 var _flat := 0.0                 ## 0..1: it lies on something
@@ -86,12 +88,23 @@ func shape(goal: PackedVector3Array, free: PackedByteArray, x: Transform3D, dt: 
 	goal[P.LOW] = Vector3(-0.10 + _down.y * (f * 0.35 + b * 0.9), -_down.x * (f * 0.35 + b * 0.9), 0.0)
 	goal[P.HIGH] = Vector3(-0.16 + _down.y * f, -_down.x * f, 0.0)
 	goal[P.BEND] = Vector3(0.10, 0.02, 0.0)
-	goal[P.EARS] = Vector3(-0.35, -0.25, -0.6)
-	goal[P.FACE] = Vector3(0.58, 0.10, 0.62)
+	# as soon as it lies still it is not hurt but offended: the eyes open and look at the player, the end of the tail beats
+	var sulk := smoothstep(0.25, 0.7, cat.stunt.limp.lies)
+	goal[P.EARS] = Vector3(-0.35, -0.25, -0.6).lerp(Vector3(-0.15, -0.35, -0.2), sulk)
+	goal[P.FACE] = Vector3(0.58, 0.10, 0.62).lerp(Vector3(0.16, 0.03, 0.40), sulk)
+	_stare = sulk
 	goal[P.LOOK] = Vector3(0.0, 0.0, 1.0)
 
 
 func _point(i: int) -> Vector3: return _was[i].lerp(_p[i], Engine.get_physics_interpolation_fraction())
+
+
+## The eyes follow whoever looks at the cat, the head does not move for that. Call it when the face is done.
+func stare(body: CatBody, x: Transform3D) -> void:
+	if _stare <= 0.0 or cat.camera == null: return
+	var d := (rig.head.inverse() * (x.affine_inverse() * cat.get_viewport().get_camera_3d().global_position - rig.head_at)).normalized()
+	var to := Vector2(clampf(atan2(d.x, -d.z), -0.40, 0.40), clampf(asin(clampf(d.y, -1.0, 1.0)), -0.28, 0.28))
+	body.gaze = body.gaze.lerp(to, _stare)
 
 
 ## After the paws had their say: they are where the strings are.
@@ -152,6 +165,8 @@ func _step(x: Transform3D, dt: float) -> void:
 	var fall := Vector3.DOWN * CatArc.G * cat.stunt.limp.gravity_scale / CatFlop.PULL * dt * dt
 	var core := x * CatFlop.CORE
 	var carried := cat.stunt.limp.linear_velocity * dt
+	_beat -= dt
+	if _beat < 0.0: _beat = randf_range(1.1, 2.6)
 	var tired := lerpf(1.0, 0.80, clampf(cat.stunt.limp.lies * 1.5, 0.0, 1.0))
 	for i in COUNT:
 		var v := (_p[i] - _old[i]).limit_length(0.3)
@@ -184,6 +199,9 @@ func _step(x: Transform3D, dt: float) -> void:
 	for i in CatMotionTail.COUNT:                            # it points away from the rump, and never lies inside of the belly
 		_p[TAIL + i] += x.basis * (rig.tail_at + CatMotionTail.REST * CatMotionTail.LONG * (i + 1) - inv * _p[TAIL + i]) * (34.0 * dt * dt)
 		_out_of_trunk(TAIL + i, x, inv, 0.060)
+		if tired < 1.0:
+			_p[TAIL + i] = _was[TAIL + i].lerp(_p[TAIL + i], 0.35)
+			if _beat < 0.26 and i > 2: _p[TAIL + i] += (Vector3.UP * 0.8 + x.basis.x * 0.5) * (0.0034 * (i - 2) * sin(_beat / 0.26 * TAU))
 	for k in 2:
 		var from := root
 		var before := x * (rig.tail_at + Vector3(0.0, 0.0, -CatMotionTail.LONG))
@@ -194,7 +212,7 @@ func _step(x: Transform3D, dt: float) -> void:
 			if k == 1: _meet(TAIL + i, from if i > 0 else core, 0.009)
 			from = _p[TAIL + i]
 	if tired < 1.0:                                          # what lies still becomes quite still, also when two strings pull against each other
-		for i in COUNT: _p[i] = _was[i].lerp(_p[i], lerpf(0.12, 1.0, (tired - 0.8) * 5.0))
+		for i in TAIL: _p[i] = _was[i].lerp(_p[i], lerpf(0.12, 1.0, (tired - 0.8) * 5.0))
 	_feel(x, dt)
 
 

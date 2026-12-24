@@ -188,6 +188,7 @@ func _process(delta: float) -> void:
 	if is_limp: limp.hang(inv, tail.ids)
 	rig.write(tail.ids, root_x, dt)
 	face.tick(dt, x, shape)
+	if is_limp: limp.stare(body, x)
 	cost_usec = Time.get_ticks_usec() - t0
 
 
