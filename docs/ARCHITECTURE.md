@@ -96,6 +96,8 @@ Rooms name places to sleep with `Plan.nest(at, "Curl up in the box")`. A body (o
 
 **Sim** (`src/sim/sim.gd`, `World.sim`): `take(need, amount)`, `needs.value` (0 fine .. 1 unbearable), `mischief.scored(words, points, kind, tags)`, `wishes.hear(event)`, `director.is_on(id)`. Only listens to `Bus`. New mischief needs a kind in `comments.gd`, else it is called "it was in your way". New wishes are one row in `wish_list.gd`. A module that can act a special event sets `World.sim.director.can[&"vet"] = true` and listens to `Bus.event_started` and `event_ended`. While the cat sleeps `World.clock.speed` is 24.
 
+**Tricks** (`src/goat/tricks/`, `Tricks.me`, null when it is not loaded): send `Bus.trick(id, words, points, pos)` once per trick, 10 small .. 100 great, the same id with more points within 1.5 s takes the place of the old words. `run` (points, header of `run.gd`), `innocent`, `slow` (the only place that touches `Engine.time_scale`, ask with `Bus.moment`), `records`, `dares`, `today` (for the diary). A new kind of mischief needs a word in `TrickRun.CRIMES` and lines in `Comments`. A keeper of the saved life with `count() -> [have, all]` shows on the second leaf of the notes when its name is `charms` or `secrets`. `--hear` opens all wishes of the nonsense in any test, `--slow` allows slow motion in a test.
+
 **Ui** (`src/ui/ui.gd`, `World.ui`): `Bus.thought.emit("words", seconds)` shows a line of the cat, `Bus.human_said` a subtitle (words in CAPITALS are readable, the rest is blah). Words: `Ink.new("text", size)`, paper: `Paper.new(size, kind, torn sides)`, pages: `Page`. All sizes count on a screen that is 1080 high. Tests see no screen: `--ui` shows it, `--title` begins with the title.
 
 ## Speed limits

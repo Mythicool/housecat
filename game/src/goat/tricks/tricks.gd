@@ -52,6 +52,15 @@ func _ready() -> void:
 		found[String(id)] = title
 		_hear("secret:%s" % id))
 	if World.sim: (World.sim as Sim).keepers["tricks"] = self
+	if World.sim and World.args.has("hear"): _all_wishes()
+
+
+## "--hear" with the test of another part (t_stunt, t_toys, t_slapstick): all wishes of the nonsense are open and say when they come true. So WishList.PROVEN knows that the real thing sends the signal.
+func _all_wishes() -> void:
+	var w := (World.sim as Sim).wishes
+	w.today.clear()
+	for row: Array in WishList.SMALL + WishList.BIG: if row[4].has("goat"): w.today.append(Wishes._new(row))
+	w.moved.connect(func(x: Dictionary) -> void: print("  WISH %s %d of %d" % [x.id, x.have, x.n]))
 
 
 func _exit_tree() -> void:

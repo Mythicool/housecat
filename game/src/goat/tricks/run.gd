@@ -138,7 +138,7 @@ func is_up() -> bool:
 	match c.mode:
 		Cat.Mode.LEAP, Cat.Mode.FALL, Cat.Mode.GLIDE: return true
 		Cat.Mode.FLOP, Cat.Mode.RIDE: return _fast > 0.35
-	return c.pose == &"slide"
+	return c.ground_move.slides
 
 
 func _process(dt: float) -> void: step(dt)

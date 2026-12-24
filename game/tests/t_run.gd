@@ -540,6 +540,35 @@ func real() -> void:
 	await secs(2.5)
 	expect(t.dares.done.has("splat") or cat.stunt.get_script().source_code.contains("func flop() -> void: pass"), "from the fridge without bones: splat, at %s" % cat.global_position)
 
+	# bowling with the real body, and the real key to wash
+	Tricks.me._all_wishes()
+	cat.stunt.stop()
+	cat.teleport(Vector3(-2.9, 0.05, 1.9), 0.0)
+	await secs(0.6)
+	for i in 15: Props.make(&"rubber_duck", Kit.put(-2.9 + (i % 3 - 1) * 0.09, 0.03, 1.1 - i * 0.26), {}, false)
+	await secs(0.5)
+	hold("sneak")
+	for i in 4:                                     # as after a long run
+		cat.ground_move.vel = Vector3(0, 0, -5.0)
+		await get_tree().physics_frame
+	await secs(1.2)
+	for k: String in ["run", "forward", "sneak"]: release(k)
+	await secs(0.6)
+	print("    slid to %s at once, tricks %s" % [cat.global_position, run.items.map(func(i: Dictionary) -> String: return i.words)])
+	if cat.mode == Cat.Mode.FLOP: await press("flop", 0.1)
+	await secs(0.6)
+	for i in 2:
+		trick(&"flip", "Triple backflip", 100, cat.global_position)
+		await secs(0.1)
+		await press("groom", 0.1)
+		await secs(1.0)
+		await press("back", 0.4)
+		await secs(0.4)
+	var open := sim.wishes.today.filter(func(w: Dictionary) -> bool: return w.done).map(func(w: Dictionary) -> String: return w.id)
+	print("    came true: ", open)
+	expect(open.has("nothing"), "the key to wash, twice: nothing happened")
+	expect(open.has("bowl"), "on its belly through fifteen ducks")
+
 
 func cost() -> void:
 	run.set_process(true)

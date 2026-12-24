@@ -17,7 +17,10 @@ const PROVEN := [
 	"chain3", "chain5", "points60", "eat", "pet", "photo", "scold", "purr", "treedown", "chain8",
 	# more of an event that came true above, and the house has enough of it (t_whole --only=list counts): the plans last for days
 	"mugs", "ride10", "allnests", "paper3", "broken30", "open10", "stare5", "legend", "concert",
-	# nonsense, t_run --only=wishes with the signals of the real tricks
+	# nonsense, with the real tricks: t_run --only=real, and t_stunt, t_toys, t_slapstick with --hear
+	"flip", "barrel", "boing", "toast", "chair", "sled", "slip", "belly", "bowl", "splat", "cucumber", "shoulder", "run150", "nothing", "run300",
+	# the same events more often. Nobody has played these to their end
+	"slips10", "thrown4", "dares10",
 	# not here, so no player sees it: "flood". Only a test has put the sponge on the drain, nobody has played it
 ]
 
