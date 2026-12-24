@@ -34,6 +34,22 @@ signal event_ended(id: StringName)
 signal wish_done(id: StringName, title: String)
 signal unlocked(id: StringName, title: String)
 
+# --- the nonsense (src/goat) ---
+## The cat has done a trick, or something absurd has happened because of it. Send it once, when it is complete. id: flip roll wall_kick bounce toaster slip ...
+## words: for the strip of paper ("Double backflip"). points: before anything is multiplied, 10 small .. 100 great.
+signal trick(id: StringName, words: String, points: int, pos: Vector3)
+## A run of tricks has ended on calm paws and counts. list: its words in order. room: where most of it happened.
+signal run_banked(points: int, list: Array, room: StringName)
+## Something has thrown the cat. by: sofa bed toaster chair cucumber charm ... or nothing
+signal cat_launched(by: StringName, v: Vector3)
+## Robin has lost their balance and is fine. cause: puddle soap ball cat robot sled ... dropped: the things that flew out of their hands
+signal human_slipped(cause: StringName, dropped: Array, pos: Vector3)
+signal secret_found(id: StringName, title: String, pos: Vector3)
+## A charm on the collar works now, or does not any more.
+signal charm_changed(id: StringName, on: bool)
+## Somebody would like slow motion for a moment. weight 0 .. 1: how great the moment is. The part "tricks" decides if it happens.
+signal moment(weight: float, pos: Vector3)
+
 # --- the game itself ---
 ## title, playing, paused, sleeping
 signal state_changed(state: StringName)

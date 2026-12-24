@@ -23,7 +23,7 @@ Nobody. The sessions of this project on the other account must not go on, their 
 1. Ask what the user thinks after playing. Their words come first.
 2. T19, write the brief and start one session: Robin on time (`t_mind`, day part), three days in a row with the number of nodes (4779 to 5015 in one night), one event before 9 in the morning, and the first five minutes played once more in one piece (not done since the order of day 1 was fixed).
 3. Then T14 (Gemini looks at pictures and listens to sounds, when it has allowance again), guest and plumber.
-Stop at 80 percent of the weekly limit (75 on 2026-12-23 in the evening, it renews on 2026-12-28), the user needs the rest.
+The user said on 2026-12-24: do not stop at 80 percent, go on until 100, and write a handover for the change of the Claude account at 92 percent of the weekly limit.
 
 ## Files
 `docs/DESIGN.md` what the game is, `docs/ARCHITECTURE.md` how the parts fit, `docs/TASKS.md` the board, `docs/LOG.md` the diary with all lessons, `docs/briefs/` one brief for each task. Skill of this day: `resume-after-account-switch`, not yet on the toolkit page.

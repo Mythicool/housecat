@@ -1,0 +1,52 @@
+# The nonsense: the plan (2026-12-24)
+
+The user: "continue to add features that are fun to play. somewhat like Goat Simulator but for cats. only claude agents for work, do you planning with the elite models for gemini and codex." and "you are a master orchestrator and pllaner as well" and "dont stop burn till 100, but write a handoff for me to switch claude accounts ay 92%".
+
+Four plans lie beside this file: `G_codex.md` (GPT-6-Astra), `G_gemini_carbon.md`, `G_gemini_neon.md`, `G_claude.md`. This is what became of them.
+
+## The idea in three sentences
+The house stays real, and the cat stops being reasonable. We need no jetpack: everything that people say about cats is simply true here (they are liquid, they always land on their feet, they are full of static, buttered toast never lands). Who presses none of the new keys still lives the quiet life of a cat.
+
+## Decisions where the plans disagreed
+| Question | Decision | Why |
+|---|---|---|
+| Rag doll out of many bodies? | No. **One** real body (RigidBody3D) for the trunk, legs, head and tail hang on it as simulated points | Codex and both Geminis warn: joints explode, and 32 layers of fur follow the bones. One body is stable and still hits things with its real weight |
+| Turning over in the air | Only drawn, around the middle of the body (bone `root`). The way through the air stays as it is | Exact jumps stay exact, no risk in physics |
+| Does a bad landing cost points? | No. It is a trick of its own ("Splat"), and who gets up in time goes on | Goat Simulator never punishes. Our game has no fail screen |
+| Slow motion | Yes, rarely: great moments only, at most every 25 s, soft, can be switched off | Codex says never, both Geminis say yes. Without the word "rarely" Codex would be right |
+| The camera | Never rolls. It follows the middle of the cat, not its spin. Shake can be switched off | All agree |
+| Dryer and washing machine as a cannon | No | That happens to real cats, and it is not funny |
+| Powers as glowing magic | No. Charms on the collar, real things that obey a wrong law of nature | Neon and Carbon |
+| Robin gets hurt? | Never. "I am FINE." | the user's design |
+| Saves | `Save.VERSION` stays 1. New parts register in `World.sim.keepers` | An old life must open |
+
+## The loop
+See something odd → try it → a trick, then a run of tricks → points into the day, a record for this room → a lost bell somewhere up there → a charm → every room plays differently → the next odd thing. The diary tells it in the evening.
+
+## What is there (G0, done by the main session)
+- `Bus`: `trick(id, words, points, pos)` `run_banked` `cat_launched` `human_slipped` `secret_found` `charm_changed` `moment(weight, pos)`.
+- `Controls`: `flop` (X, D-pad right), `charm` (G). In the air `stalk` (right mouse) is free: held, the stick turns the cat over.
+- `Cat`: modes `FLOP` and `RIDE`, `launch(v, by, spin)` `flop()` `ride(on, at, how)` `get_off(v, by)`, values `slick` `light_bones` `rubber`, helper `CatStunt`.
+- `src/goat/<part>/boot.gd` is found by itself for tricks, toys, charms, secrets. `World.sim.keepers[name]` keeps things in the saved life. Test: `t_goat`.
+
+## Packages
+Round one, four agents side by side. Round two, four more. Then one that plays everything. A brief for each in `docs/briefs/`.
+
+| Id | What | Owns |
+|---|---|---|
+| G1 | **Body.** Limp, thrown, turning over, chains of wall kicks, bouncing on beds, belly slide, camera | `src/cat` without paw, mouth, use |
+| G2 | **Robin.** Slips, windmills, throws the coffee up, is climbed and steered, chases, applauds | `src/human` |
+| G3 | **The judge.** Strip of paper with the run, points, records, dares, slow motion, "nothing happened", wishes, diary, hints | `src/goat/tricks`, `src/sim`, `src/ui` |
+| G4 | **Toys one.** Toaster, office chair, box and basket sled, the cucumber, the salad bowl | `src/goat/toys` (its own files), the furniture they hang on |
+| G5 | **Teeth and claws.** Bite and do not let go (the tongue of the goat), swat in the air and at full speed, tablecloth trick | `cat_paw.gd` `cat_mouth.gd`, `src/goat/toys/tether*` |
+| G6 | **Charms.** Nine lost bells, six charms: thunder meow, static fur, buttered toast, rubber bones, moon paws, the red dot | `src/goat/charms`, the clothes page |
+| G7 | **Secrets.** Roast chicken, the council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` |
+| G8 | **Toys two and sound.** Surfing carpets, the robot in a rage, swinging lamps, soap; all new sounds | `src/goat/toys` (its own files), `robot_vac.gd`, `src/audio` |
+| G9 | **All of it, played.** First ten minutes, speed, every wish and dare proven, faults, build | everything, after the others |
+
+## Words that all use
+Ids of `cat_launched` and `trick`: `sofa bed cushion toaster chair sled bowl cucumber rug robot lamp soap robin charm`, tricks also `flip roll corkscrew wall_kick bounce splat slide ride bowling midair_bat slip shoulder steal`.
+Names of new sounds (G8 makes them, until then `Sfx.play` of a missing name is silent, so play an old one beside it only when it is needed): `boing_soft boing_big toaster_tick toaster_pop ding whoosh_flip slip_whistle bonk chair_whirr sled_scrape cucumber_boing zap crackle sonic_meow toast_hover moon_hop dot_blip bell_found run_tick run_bank record gong can_chime can_voice robot_rage lamp_creak rug_slide soap_zing crowd_purr`.
+
+## Limits
+Script of the whole layer below 1.0 ms per picture on average, 0 when nothing of it happens. No picture above 50 ms, new shaders are drawn once behind the loading screen. No new lamp with a shadow. Cat at most 11 m/s, things 12. Everything ends in a state that can be saved, and `Engine.time_scale` is 1 whenever the state is not `playing`.

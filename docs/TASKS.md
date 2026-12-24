@@ -24,6 +24,16 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | done: 24 real faults, 23 repaired, first start still freezes 3 s (sound 3) |
 | T18 | Loose ends of the second round: stutter at the first break, loaf pose, cat in full sun, blanket, speed of set pieces. See `docs/briefs/T18.md` | see brief | T12 T16 T17 | done. Open: one line in `prop.gd` against things that fly through walls (T13 knows), freeze at the first start |
 | T19 | Robin on time (day part of `t_mind`), three days in a row, an event before 9 in the morning, the first five minutes once more in one piece | `src/human/mind*`, `src/sim` | T13 | open |
+| G0 | Goat Simulator for cats: plans of Codex, Gemini and Claude merged (`docs/plans/G_PLAN.md`), shared base (signals, keys, `launch flop ride`, `src/goat`) | core, `src/goat/boot.gd` | T13 | done |
+| G1 | The body without dignity: limp, turning over, trampolines, wall kicks, belly slide, camera | `src/cat` without paw, mouth, use | G0 | running |
+| G2 | Robin slips, is climbed and steered, applauds, chases | `src/human` | G0 | running |
+| G3 | The judge: runs, strip of paper, slow motion, records, dares, wishes, diary, hints | `src/goat/tricks`, `src/sim`, `src/ui` | G0 | running |
+| G4 | Toaster, cucumber, office chair, box sled, salad bowl | `src/goat/toys`, their furniture | G0 | running |
+| G5 | Bite and do not let go, swat in the air and at full speed, tablecloth | `cat_paw.gd`, `cat_mouth.gd` | G1 | open |
+| G6 | Nine lost bells and six charms | `src/goat/charms` | G1 G3 | open |
+| G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | open |
+| G8 | Surfing carpets, angry robot, swinging lamps, soap, all new sounds | `src/goat/toys`, `src/audio` | G4 | open |
+| G9 | Everything played together: first ten minutes, speed, faults, build | all | G1 to G8 | open |
 
-## Who works now (2026-12-23, 22:55)
-Nobody. The sessions of this project on the other account must not go on: their work was finished here. A session that wakes up and is not named here stops and tells the user.
+## Who works now (2026-12-24)
+The main session ("Goat Simulator for cats") directs four agents at a time: G1 to G4, then G5 to G8, then G9. The older sessions of this project must not go on.

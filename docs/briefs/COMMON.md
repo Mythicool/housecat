@@ -19,8 +19,17 @@
 - Windows of tests lie outside the screens and do not take the keyboard. `--show` puts one on the screen, do not use it.
 - A broken file of another session can make `t_boot` fail for a few minutes. Look whose file it is, load only your modules (`--mods=`), and try again later.
 
+## The nonsense (G1 to G9, from 2026-12-24)
+- The plan is `docs/plans/G_PLAN.md`, your brief is `docs/briefs/G<number>.md`. The user wants "features that are fun to play, somewhat like Goat Simulator but for cats". Judge everything you build by one question: would you press the key again?
+- Only Claude agents build. Codex and Gemini may be asked for a review: once in each package show your best film sheet to Gemini (`tools/ask_gemini.sh`, "What looks wrong, what is not funny?").
+- The files that you own are named in your brief, and nobody else touches them while you work. In the files of others you may add one small thing when nothing else helps (a metadata, a signal call), commit it at once and say so.
+- Others build the other parts at this moment. Call their public functions only after `has_method`, and send your own signals even when nobody listens yet.
+- `at` numbers of boot steps: after 700, and what stands on the floor before 600.
+- Leave time for the hand: play your part with the keys of the bench in many combinations, film it, and change what feels slow. A trick that needs an explanation is not finished.
+
 ## Allowance
-All sessions share one five-hour limit and one weekly limit. Look with `mcp__ccd_session_mgmt__get_usage` before every larger step.
-- Five-hour limit at 85 percent: commit what works, write the state into your brief under "STATE", start `sleep` in the background until the limit renews, and go on then.
-- Weekly limit at 80 percent: commit, write the state into your brief under "STATE", and end with your report. The user needs the rest.
-- Your memory half full: the same, commit, state, report. The main session starts a fresh session with your brief.
+All sessions and agents share one five-hour limit and one weekly limit. The user said on 2026-12-24: "dont stop burn till 100, but write a handoff for me to switch claude accounts ay 92%". This replaces the older rule that stopped at 80 percent.
+- Nobody stops because of the weekly limit. It can end your work in the middle of a sentence, so commit every working step at once: what is not committed is lost for the next account.
+- At 92 percent of the weekly limit the main session writes `HANDOFF.md` for the change of the account. Agents do not do this, they go on.
+- Write the state of your work under "STATE" in your brief after every larger step, short, so that a stranger can go on from there.
+- Five-hour limit reached: the work simply waits until it renews.

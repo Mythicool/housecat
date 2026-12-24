@@ -19,6 +19,8 @@ const MAP := {
 	"rest": [["C"], [JOY_BUTTON_DPAD_DOWN], []],                    # tap: sit, loaf, lie. hold: sleep
 	"groom": [["R"], [JOY_BUTTON_DPAD_LEFT], []],
 	"zoomies": [["Z"], [JOY_BUTTON_RIGHT_SHOULDER], []],
+	"flop": [["X"], [JOY_BUTTON_DPAD_RIGHT], []],                   # lets go of all bones, and takes them back. In the air "stalk" with the stick turns the cat over
+	"charm": [["G"], [JOY_BUTTON_MISC1], []],                       # what the charm on the collar can do
 	"sense": [["V", "mouse3"], [JOY_BUTTON_X], []],                 # hold: cat senses
 	"view": [["T"], [JOY_BUTTON_RIGHT_STICK], []],                  # through the cat's eyes
 	"notes": [["Tab"], [JOY_BUTTON_BACK], []],

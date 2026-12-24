@@ -7,10 +7,10 @@ const FILE := "user://settings.cfg"
 const DEFAULTS := {
 	"video/fullscreen": true, "video/vsync": true, "video/quality": 2,     # quality: 0 low, 1 medium, 2 high, 3 ultra
 	"video/render_scale": 0.0,                                             # 0 = choose from the quality
-	"video/fov": 62.0, "video/motion_blur": true, "video/film_grain": true,
+	"video/fov": 62.0, "video/motion_blur": true, "video/film_grain": true, "video/shake": 1.0,
 	"audio/master": 0.9, "audio/effects": 1.0, "audio/voice": 1.0, "audio/music": 0.7, "audio/ambience": 0.9,
 	"control/mouse": 1.0, "control/invert_y": false, "control/stick": 1.0, "control/vibration": true,
-	"game/cat_name": "Smokey", "game/subtitles": true, "game/hints": true, "game/christmas": true,
+	"game/cat_name": "Smokey", "game/subtitles": true, "game/hints": true, "game/christmas": true, "game/slow_motion": true,
 }
 var _v := {}
 

@@ -17,6 +17,7 @@ var stats := {"days": 0, "points": 0, "best_day": 0, "wishes": 0, "nights": 0}
 var alive := false               ## a life has begun, so there is something to save
 var hints := {}                  ## hints of the first minutes that were understood
 var life_seconds := 0.0
+var keepers := {}                ## name -> an object with pack() -> Dictionary and unpack(Dictionary): what other modules keep in the life of the cat. {} means a new life. Register it in a boot step
 var _awake_day := 0              ## the last day that has got its wishes
 var _told_day := 0               ## the last day that is in the diary
 var _keep := 0.0
@@ -70,6 +71,7 @@ func begin_life() -> void:
 	var b := World.cat.get_meta("body") as CatBody if World.cat and World.cat.has_meta("body") else null
 	if b: wear = {"coat": String(b.coat_name), "collar": "red" if b.collar else "none", "head": "none"}
 	mischief.ever.clear()
+	for k: String in keepers: keepers[k].unpack({})
 	if World.clock: World.clock.set_time(7.2, 1)
 
 
@@ -97,7 +99,13 @@ func _pack() -> Dictionary:
 	return {"name": Cfg.v("game/cat_name"), "day": World.clock.day, "hour": World.clock.hour, "needs": needs.value, "wishes": wishes.pack(), "unlocked": unlocked, "wear": wear, "stats": stats,
 		"today": mischief.today, "best": mischief.best, "count": mischief.count, "longest": mischief.longest, "ever": mischief.ever, "hints": hints, "awake_day": _awake_day, "told_day": _told_day, "special": director.special, "special_at": director.special_at,
 		"words": MindWords.known.keys(), "feelings": [World.human.mind.patience, World.human.mind.love] if World.human and World.human.get("mind") else [],
-		"seconds": life_seconds}
+		"seconds": life_seconds, "more": _more()}
+
+
+func _more() -> Dictionary:
+	var d := {}
+	for k: String in keepers: d[k] = keepers[k].pack()
+	return d
 
 
 func _unpack(d: Dictionary) -> void:
@@ -125,6 +133,8 @@ func _unpack(d: Dictionary) -> void:
 		World.human.mind.patience = clampf(float(f[0]), 0.0, 1.0)
 		World.human.mind.love = clampf(float(f[1]), 0.15, 1.0)
 	director.go_on()
+	var more: Dictionary = d.get("more", {})
+	for k: String in keepers: keepers[k].unpack(more.get(k, {}))
 
 
 func dress() -> void:

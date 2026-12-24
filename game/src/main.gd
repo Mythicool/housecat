@@ -2,7 +2,7 @@ extends Node
 ## Starts the game. It collects the boot steps of all modules, runs them in order, shows real progress, then starts play or a test.
 ## Command line after "--":  --auto=t_shots runs tests/t_shots.gd   --mods=core,gen,cat loads only these modules   --hour=8   --fresh ignores saved settings
 
-const MODULES: Array[String] = ["core", "gen", "house", "props", "cat", "human", "sim", "audio", "ui"]
+const MODULES: Array[String] = ["core", "gen", "house", "props", "cat", "human", "sim", "audio", "ui", "goat"]
 const TIMES := "user://boot_times.json"
 
 var loading: Node                ## has tell(share: float, words: String) and finish()

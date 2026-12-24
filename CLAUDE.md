@@ -1,7 +1,7 @@
 # Housecat: rules for every session
 
 A realistic house-cat life simulator in Godot 4.7.2. The player is a small gray cat that roams a house and causes problems.
-Read `docs/DESIGN.md` (what the game is) and `docs/ARCHITECTURE.md` (how the parts fit together) before you write code. `docs/TASKS.md` is the task board. `docs/LOG.md` is the diary.
+Read `docs/DESIGN.md` (what the game is) and `docs/ARCHITECTURE.md` (how the parts fit together) before you write code. `docs/TASKS.md` is the task board. `docs/LOG.md` is the diary. The newest layer, Goat Simulator for cats, is planned in `docs/plans/G_PLAN.md`.
 
 ## The user's words
 "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -14,7 +14,7 @@ Read `docs/DESIGN.md` (what the game is) and `docs/ARCHITECTURE.md` (how the par
 5. **Prove it.** Before you finish: `bash tools/check.sh` is clean, the game boots with all modules (`t_boot`), your own test ends with `RESULT ok`, and the frame rate is measured (`t.perf`).
 6. **Commit small and often**, only your own paths: `git add <paths> && git commit -m "..." -- <paths>`. Never push.
 7. **Finish with** an entry of at most 12 lines at the top of `docs/LOG.md`, your row in `docs/TASKS.md`, a lesson on the agent board for anything non-obvious, and a short report: what works, the proof, what is weak, what should come next.
-8. **Save allowance.** Look at small pictures (960 wide or a sheet), read parts of files, use the live bench instead of new starts. Give mechanical work to Codex (`codex-delegate` skill). For a second pair of eyes on pictures or sounds use `tools/ask_gemini.sh`. Do not start subagents or other sessions.
+8. **Save allowance.** Look at small pictures (960 wide or a sheet), read parts of files, use the live bench instead of new starts. The user said on 2026-12-24: "only claude agents for work, do you planning with the elite models for gemini and codex". So Codex and Gemini plan and review, they do not build: no `codex-delegate` jobs that write. For a second pair of eyes on pictures or sounds use `tools/ask_gemini.sh`. Do not start subagents or other sessions.
 9. **D: is nearly full.** Keep `shots/` small and delete old pictures of your own.
 
 ## Tools (Git Bash, from the project folder)

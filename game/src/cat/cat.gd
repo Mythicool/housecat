@@ -1,7 +1,7 @@
 class_name Cat
 extends CharacterBody3D
 ## The cat of the player. It holds the state that everybody may read, reads the keys, and lets one helper at a time move the body:
-## CatGround (walk, run, skid, steps, edges), CatLeap (jump, fall, land, pull up), CatClimb (curtains, posts), CatActs (rest, groom, stalk, things to do).
+## CatGround (walk, run, skid, steps, edges), CatLeap (jump, fall, land, pull up), CatClimb (curtains, posts), CatActs (rest, groom, stalk, things to do), CatStunt (thrown, limp, riding).
 ## The origin is on the floor between the paws and -Z points to the nose. On a climbed surface that surface is the floor: +Y points away from it.
 
 signal stepped(beat: int, strength: float)                 ## a paw comes down. beat 0..3 inside one stride
@@ -9,7 +9,7 @@ signal landed(fall_speed: float, height: float)            ## the paws are back 
 signal clawed(body: Object, at: Vector3, strength: float)  ## the claws pull on a climbed surface
 signal bumped(body: Object, at: Vector3, bump_speed: float) ## the cat ran into something
 
-enum Mode { GROUND, LEAP, FALL, GLIDE, CLIMB, CARRIED }     ## GLIDE: pulls itself up at an edge, or steps off a climbed surface
+enum Mode { GROUND, LEAP, FALL, GLIDE, CLIMB, CARRIED, FLOP, RIDE }     ## GLIDE: pulls itself up at an edge, or steps off a climbed surface. FLOP: without bones, RIDE: on something that moves, see CatStunt
 
 const MASS := 4.2
 const RADIUS := 0.075            ## of the round collision shape. Twice the radius is the flattest cat
@@ -57,6 +57,9 @@ var pace := 1.0                  ## all speeds are multiplied by this (needs, a 
 var energy_burst := 0.0          ## at 1 the zoomies are ready. Without the sim module it fills by itself in a minute
 var locked := false              ## true = the keys do nothing (scenes, menus)
 var attention: Variant = null    ## Vector3 or Node3D that wins over the look_target of the cat itself
+var slick := 0.0                 ## 0 .. 1: nothing holds the paws (soap)
+var light_bones := 0.0           ## 0 .. 1: falls slowly, as on the moon (a charm)
+var rubber := 0.0                ## 0 .. 1: bounces off everything (a charm)
 
 var stick := Vector2.ZERO        ## the raw wish, x right, y forward
 var wish := Vector3.ZERO         ## the wish in the world, flat, length 0..1
@@ -74,6 +77,7 @@ var leap: CatLeap
 var climb: CatClimb
 var acts: CatActs
 var finder: CatFinder
+var stunt: CatStunt
 var cost_usec := 0               ## time spent in the last tick, for the tests
 var rescues := 0                 ## how often the cat had to be put back, because it was lost or stuck inside of something
 var _jump_wait := 0.0
@@ -108,6 +112,7 @@ func _init() -> void:
 	ground_move = CatGround.new(self)
 	acts = CatActs.new(self)
 	finder = CatFinder.new(self)
+	stunt = CatStunt.new(self)
 
 
 func _ready() -> void:
@@ -137,6 +142,7 @@ func do_verb(verb: StringName, what: Node = null) -> bool:
 
 
 func teleport(pos: Vector3, to_yaw := 0.0) -> void:
+	stunt.stop()
 	acts.stop()
 	climb.let_go()
 	mode = Mode.GROUND
@@ -152,6 +158,7 @@ func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 
 ## A human picks the cat up. at: place of the cat in the space of by.
 func carry(by: Node3D, at := Transform3D.IDENTITY) -> void:
+	stunt.stop()
 	acts.stop()
 	climb.let_go()
 	jump = {}
@@ -162,6 +169,23 @@ func carry(by: Node3D, at := Transform3D.IDENTITY) -> void:
 
 func release(push := Vector3.ZERO) -> void:
 	if mode == Mode.CARRIED: leap.fall(push, push.y)
+
+
+## Something throws the cat: a spring, a toaster, a swinging lamp. It ends whatever the cat does. v: metres per second. by: what it was, for the names of the tricks.
+## spin: turns that it gets for nothing, radians per second. x: over the nose (+ = backwards), y: around its long axis.
+func launch(v: Vector3, by: StringName = &"", spin := Vector2.ZERO) -> void: stunt.launch(v, by, spin)
+
+
+## Lets go of all bones and keeps its speed.
+func flop() -> void: stunt.flop()
+
+
+## Sits down in or on a thing that moves, until the player jumps off or the thing calls get_off. at: the place of the paws in the space of the thing, -Z is the nose. how: the pose.
+func ride(on: Node3D, at := Transform3D.IDENTITY, how: StringName = &"loaf") -> bool: return stunt.ride(on, at, how)
+
+
+## v: the speed with which the cat leaves the ride. by: a name when the ride has thrown it.
+func get_off(v := Vector3.ZERO, by: StringName = &"") -> void: stunt.get_off(v, by)
 
 
 func start_zoomies() -> void:
@@ -215,6 +239,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_released(&"rest"): acts.rest_key(false)
 	if e.is_action_pressed(&"groom"): acts.groom()
 	if e.is_action_pressed(&"zoomies"): start_zoomies()
+	if e.is_action_pressed(&"flop"): stunt.flop_key()
 	if e.is_action_pressed(&"meow"): meow()
 
 
@@ -238,7 +263,8 @@ func _physics_process(dt: float) -> void:
 	acts.tick(dt)
 	if _jump_wait > 0.0:
 		_jump_wait -= dt
-		if may_jump():
+		if stunt.takes_jump(): _jump_wait = 0.0
+		elif may_jump():
 			_jump_wait = 0.0
 			acts.stop()
 			leap.start()
@@ -247,6 +273,8 @@ func _physics_process(dt: float) -> void:
 		Mode.LEAP, Mode.FALL, Mode.GLIDE: leap.tick(dt)
 		Mode.CLIMB: climb.tick(dt)
 		Mode.CARRIED: _ride()
+		Mode.FLOP: stunt.tick(dt)
+		Mode.RIDE: stunt.tick_ride(dt)
 	if may_jump() and absf(speed) < 2.4 and not acts.is_still(): finder.tick()
 	else: finder.forget()
 	_burst(dt)
@@ -309,6 +337,8 @@ func _choose_pose(dt: float) -> void:
 		Mode.FALL: p = &"jump" if not jump.is_empty() and float(jump.t) < 1.0 else &"fall"
 		Mode.GLIDE, Mode.CLIMB: p = &"climb"
 		Mode.CARRIED: p = &"carried"
+		Mode.FLOP: p = &"flop"
+		Mode.RIDE: p = stunt.how
 	pose_time += dt
 	if p != pose:
 		pose = p
@@ -346,7 +376,7 @@ func _look_around() -> void:
 
 func _stay_safe(dt: float) -> void:
 	_safe_wait -= dt
-	if _safe_wait > 0.0 or mode == Mode.CARRIED: return          # on the arm of a person it may touch a door frame
+	if _safe_wait > 0.0 or mode == Mode.CARRIED or mode == Mode.RIDE: return          # on the arm of a person or in a box it may touch a door frame
 	_safe_wait = 0.25
 	_core.transform.origin = global_position + global_basis.y * RADIUS
 	var inside := not space.intersect_shape(_core, 1).is_empty()
