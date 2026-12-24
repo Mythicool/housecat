@@ -33,7 +33,12 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | G6 | Nine lost bells and six charms | `src/goat/charms` | G1 G3 | open |
 | G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | open |
 | G8 | Surfing carpets, angry robot, swinging lamps, soap, all new sounds | `src/goat/toys`, `src/audio` | G4 | open |
-| G9 | Everything played together: first ten minutes, speed, faults, build | all | G1 to G8 | open |
+| G9 | Everything played together, brief with three packages: G9a first ten minutes, G9b nothing breaks (with T19), G9c speed and build | all | G1 to G8 | open |
+| G10 | Doors: under them like a liquid, one paw, door service | `door.gd`, `src/goat/doors` | G9 | open |
+| G11 | Three in the morning at any hour, and there when a can opens | `src/goat/hours` | G9 | open |
+| G12 | The rival behind the glass, the choir of the neighbourhood | `src/goat/rival`, `garden.gd` | G9 | open |
+| G13 | Nine lives, things in the walls, the cat in the mirror | `src/goat/ghosts` | G9 G12 | open |
+| G14 | The deed to the house: Robin becomes staff | `src/goat/deed`, `mind_day.gd` | G9 | open |
 
 ## Who works now (2026-12-24)
 The main session ("Goat Simulator for cats") directs four agents at a time: G1 to G4, then G5 to G8, then G9. The older sessions of this project must not go on.

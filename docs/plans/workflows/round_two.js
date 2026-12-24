@@ -21,8 +21,8 @@ const REPORT = {
 }
 
 const PACKAGES = [
-  { id: 'G5', what: 'teeth and claws: bite and do not let go, the paw in the air and at full speed, the tablecloth trick, a thread as a trap', owns: 'src/cat/cat_mouth.gd, cat_paw.gd, cat_bite.gd, src/goat/toys/cloth_trick.gd and thread.gd' },
-  { id: 'G6', what: 'nine lost bells and six charms: thunder meow, static fur, buttered toast, the red dot, moon paws, rubber bones', owns: 'src/goat/charms, the clothes page in src/ui/pages.gd, marks in src/ui/scents.gd' },
+  { id: 'G5', what: 'teeth and claws: bite and do not let go, the paw in the air and at full speed, the tablecloth trick, an elastic line', owns: 'src/cat/cat_mouth.gd, cat_paw.gd, cat_bite.gd, src/goat/toys/cloth_trick.gd and bungee.gd' },
+  { id: 'G6', what: 'nine lost bells and six charms: thunder meow, static fur, buttered toast, the red dot, the heavy cat, rubber bones', owns: 'src/goat/charms, the clothes page in src/ui/pages.gd, marks in src/ui/scents.gd' },
   { id: 'G7', what: 'what the house hides: the cat orders things on the laptop, the roast chicken, the talking can, catnip, the council of cats', owns: 'src/goat/secrets, src/props/shapes_secrets.gd' },
   { id: 'G8', what: 'all new sounds and music cues, then surfing carpets, the robot in a rage, swinging lamps, soap', owns: 'src/audio, shaders/audio, src/props/set/robot_vac.gd, src/goat/toys/rug_surf.gd lamp_swing.gd soap.gd, src/house/fixtures.gd' },
 ]

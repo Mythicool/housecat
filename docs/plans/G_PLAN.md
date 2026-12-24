@@ -38,15 +38,26 @@ Round one, four agents side by side. Round two, four more. Then one that plays e
 | G2 | **Robin.** Slips, windmills, throws the coffee up, is climbed and steered, chases, applauds | `src/human` |
 | G3 | **The judge.** Strip of paper with the run, points, records, dares, slow motion, "nothing happened", wishes, diary, hints | `src/goat/tricks`, `src/sim`, `src/ui` |
 | G4 | **Toys one.** Toaster, office chair, box and basket sled, the cucumber, the salad bowl | `src/goat/toys` (its own files), the furniture they hang on |
-| G5 | **Teeth and claws.** Bite and do not let go (the tongue of the goat), swat in the air and at full speed, tablecloth trick | `cat_paw.gd` `cat_mouth.gd`, `src/goat/toys/tether*` |
-| G6 | **Charms.** Nine lost bells, six charms: thunder meow, static fur, buttered toast, rubber bones, moon paws, the red dot | `src/goat/charms`, the clothes page |
+| G5 | **Teeth and claws.** Bite and do not let go (the tongue of the goat), swat in the air and at full speed, tablecloth trick | `cat_paw.gd` `cat_mouth.gd`, `src/goat/toys/bungee.gd` |
+| G6 | **Charms.** Nine lost bells, six charms: thunder meow, static fur, buttered toast, the red dot, the heavy cat, rubber bones | `src/goat/charms`, the clothes page |
 | G7 | **Secrets.** Roast chicken, the council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` |
 | G8 | **Toys two and sound.** Surfing carpets, the robot in a rage, swinging lamps, soap; all new sounds | `src/goat/toys` (its own files), `robot_vac.gd`, `src/audio` |
 | G9 | **All of it, played.** First ten minutes, speed, every wish and dare proven, faults, build | everything, after the others |
 
 ## Words that all use
 Ids of `cat_launched` and `trick`: `sofa bed cushion toaster chair sled bowl cucumber rug robot lamp soap robin charm`, tricks also `flip roll corkscrew wall_kick bounce splat slide ride bowling midair_bat slip shoulder steal`.
-Names of new sounds (G8 makes them, until then `Sfx.play` of a missing name is silent, so play an old one beside it only when it is needed): `boing_soft boing_big toaster_tick toaster_pop ding whoosh_flip slip_whistle bonk chair_whirr sled_scrape cucumber_boing zap crackle sonic_meow toast_hover moon_hop dot_blip bell_found run_tick run_bank record gong can_chime can_voice robot_rage lamp_creak rug_slide soap_zing crowd_purr`.
+Names of new sounds (G8 makes them, until then `Sfx.play` of a missing name is silent, so play an old one beside it only when it is needed): `boing_soft boing_big toaster_tick toaster_pop ding whoosh_flip slip_whistle bonk chair_whirr sled_scrape cucumber_boing zap crackle sonic_meow toast_hover heavy_step dot_blip bell_found run_tick run_bank record gong can_chime can_voice robot_rage lamp_creak rug_slide soap_zing crowd_purr`.
 
 ## Limits
 Script of the whole layer below 1.0 ms per picture on average, 0 when nothing of it happens. No picture above 50 ms, new shaders are drawn once behind the loading screen. No new lamp with a shadow. Cat at most 11 m/s, things 12. Everything ends in a state that can be saved, and `Engine.time_scale` is 1 whenever the state is not `playing`.
+
+## After a review by Gemini (2026-12-24, `G_round3_gemini.md`)
+Taken into G5 to G8, marked "Sharper" there. Two parts were changed for better ones: the thread became the bungee, the moon paws became the heavy cat. Part 3 (the first ten minutes) and part 4 (thirty dares) belong to G9. Part 2 is round three:
+
+| Id | What | Owns |
+|---|---|---|
+| G10 | **Doors.** Under a shut door like a liquid, and the door that must be open and is never used | `src/house/door.gd`, `src/goat/doors`, `src/cat/cat_squeeze.gd` |
+| G11 | **Its own time and space.** Three in the morning at any hour, and the cat that is there when a can opens | `src/goat/hours` |
+| G12 | **The other cat.** The rival behind the glass, and the choir of the neighbourhood | `src/goat/rival`, `src/house/garden.gd` |
+| G13 | **Nobody will believe it.** Nine lives, things in the walls, the cat in the mirror | `src/goat/ghosts` |
+| G14 | **The deed to the house.** What the cat has rubbed belongs to it | `src/goat/deed` |
