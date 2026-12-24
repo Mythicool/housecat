@@ -226,6 +226,8 @@ const TABLE := [
 	["zap", "nonsense.spark", 3, -12.0, {"of": "zap"}],
 	["crackle", "nonsense.spark", 5, -28.0, {"of": "crackle", "vary": 0.0}],             # one thing sticks to the fur. Give it a pitch
 	["balloon_pop", "nonsense.spark", 3, -19.0, {"of": "balloon", "vary": 0.06}],       # the balloons ask for +8 dB, and a lower pitch
+	["bubble_wrap", "nonsense.stick", 6, -20.0, {"of": "bubble", "vary": 0.10}],        # one bubble under a paw
+	["label_peel", "nonsense.stick", 3, -22.0, {"of": "peel", "vary": 0.06}], ["label_stick", "nonsense.stick", 3, -23.0, {"of": "press", "vary": 0.06}],
 	["party_bang", "nonsense.spark", 2, -16.0, {"of": "party"}],
 	["fly", "nonsense.tone", 1, -36.0, {"of": "fly", "loop": true}],                    # one fly in December
 	["sonic_meow", "nonsense.sonic", 2, -6.0, {}],
