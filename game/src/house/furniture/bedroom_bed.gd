@@ -38,13 +38,13 @@ static func _bedding(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = Transform3D(Basis.IDENTITY, P.BED)
 	k.pillow(Vector3(1.60, 0.21, 2.05), Vector3(0, 0.405, 0), P.m(k, &"cotton", P.CREAM), 0.002, 0.15)
-	Kit.solid(root, Vector3(1.60, 0.21, 2.05), k.frame * Kit.put(0, 0.405, 0), &"fabric", Mats.color(&"cotton", P.CREAM))
+	Kit.solid(root, Vector3(1.60, 0.21, 2.05), k.frame * Kit.put(0, 0.405, 0), &"fabric", Mats.color(&"cotton", P.CREAM)).set_meta("bounce", 1.0)
 	# A fitted sheet wraps the mattress, leaving a visible piped mattress band below.
 	k.pillow(Vector3(1.607, 0.056, 2.055), Vector3(0, 0.487, 0), P.m(k, &"linen", Color(0.88, 0.87, 0.81)), 0.0015, 0.025, 0.6)
 	for i: int in 2:
 		var at := Kit.put(-0.39 + i * 0.78, 0.575, -0.69 + 0.025 * i, -5.0 + i * 8.0)
 		k.pillow(Vector3(0.67, 0.13, 0.43), at, P.m(k, &"cotton", P.CREAM), 0.0017, 0, 0.9)
-		Kit.solid(root, Vector3(0.60, 0.10, 0.36), k.frame * at, &"fabric", Mats.color(&"cotton", P.CREAM))
+		Kit.solid(root, Vector3(0.60, 0.10, 0.36), k.frame * at, &"fabric", Mats.color(&"cotton", P.CREAM)).set_meta("bounce", 1.0)
 	k.build(root, "MattressSheetPillows")
 	var blanket := Node3D.new()
 	blanket.name = "Duvet"
@@ -71,7 +71,7 @@ static func _bedding(root: Node3D) -> void:
 		k.tube(seam, 0.0009, Kit.HERE, P.m(k, &"linen", P.BLUE * Color(0.92, 0.92, 0.92)), false, 0, 4)
 	k.build(blanket, "ThickFoldedCloth")
 	# Thin patches follow the steep side falls; tall boxes would create invisible shelves above the cloth.
-	Kit.solid(blanket, Vector3(1.54, 0.065, 1.38), Kit.put(0, 0.55, 0.26), &"fabric", Mats.color(&"linen", P.BLUE))
+	Kit.solid(blanket, Vector3(1.54, 0.065, 1.38), Kit.put(0, 0.55, 0.26), &"fabric", Mats.color(&"linen", P.BLUE)).set_meta("bounce", 1.0)
 	for side: float in [-1.0, 1.0]:
 		for strip: int in 4:
 			for row: int in 8:

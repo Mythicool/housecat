@@ -140,7 +140,9 @@ static func bed(root: Node3D, at: Transform3D) -> void:
 		return Vector3(cos(a) * q, 0.038 + 0.014 * pow(v, 3.0) - 0.010 * exp(-v * v * 5.0) + 0.006 * n.get_noise_2d(cos(a) * q * 22.0, sin(a) * q * 22.0), sin(a) * q * 0.93)
 	k.sheet(40, 9, pad, Kit.HERE, Mats.of("knit", Color(0.96, 0.93, 0.87), 1.2), Vector2(1.1, 0.2))
 	k.place(root)
-	Kit.solid(root, Vector3(0.40, 0.034, 0.37), at * Kit.put(0, 0.017, 0), &"fabric", Color(0.62, 0.60, 0.57)).set_meta("bed", true)
+	var pad_body := Kit.solid(root, Vector3(0.40, 0.034, 0.37), at * Kit.put(0, 0.017, 0), &"fabric", Color(0.62, 0.60, 0.57))
+	pad_body.set_meta("bed", true)
+	pad_body.set_meta("bounce", 0.6)
 	for i in 8:
 		if i == 6: continue
 		var a := TAU * i / 8.0

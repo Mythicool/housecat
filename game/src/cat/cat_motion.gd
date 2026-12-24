@@ -17,7 +17,7 @@ const P := preload("res://src/cat/cat_motion_poses.gd")
 ## Seconds until the old pose is gone.
 const TIMES := {&"stand": 0.32, &"walk": 0.26, &"trot": 0.22, &"run": 0.17, &"sneak": 0.30, &"stalk": 0.34, &"skid": 0.15, &"land": 0.17, &"gather": 0.10, &"air": 0.10,
 	&"climb": 0.16, &"sit": 0.44, &"loaf": 0.55, &"lie": 0.62, &"side": 0.80, &"curl": 0.95, &"stretch": 0.60, &"lunge": 0.50, &"groom": 0.42, &"eat": 0.38, &"drink": 0.38,
-	&"scratch": 0.32, &"dig": 0.30, &"knead": 0.45, &"rub": 0.40, &"push": 0.24, &"flop": 0.10, &"swat": 0.10, &"carried": 0.30}
+	&"scratch": 0.32, &"dig": 0.30, &"knead": 0.45, &"rub": 0.40, &"push": 0.24, &"flop": 0.10, &"slide": 0.12, &"swat": 0.10, &"carried": 0.30}
 const RESTS: Array[StringName] = [&"loaf", &"lie", &"side", &"curl"]
 
 # --- set by others ---
@@ -59,6 +59,8 @@ var _num_tick := -1
 var _num_mode := -1
 var _x := Transform3D.IDENTITY                   ## the body as it is drawn
 var _place := Vector3.ZERO                       ## the cat in the last picture
+var _ride_v := Vector3.ZERO
+var _push := Vector3.ZERO                        ## how the thing below it speeds up, in the space of the cat
 var _tuck := 0.0                                 ## 1 = rolled up for a turn in the air
 var _t := 0.0
 var _free := PackedByteArray([0, 0, 0, 0])
@@ -162,6 +164,7 @@ func _process(delta: float) -> void:
 		&"land": paws.hurry = 0.085
 		&"skid": _free.fill(1)                   # braced legs that slide with the body
 		_: acts.shape(title, goal, _free, dt, inv)
+	_ride(goal, dt)
 	_upright(goal)
 	if changed: poses.change(goal, _time(title, old))
 	for i in 4:
@@ -277,6 +280,29 @@ func _watch(dt: float) -> void:
 	tail.tip = maxf(maxf(0.9 * maxf(cat.wiggle, 0.3) if cat.stalking else 0.0, mood_annoyed * 0.9), maxf(0.10 if title == &"sit" or title == &"loaf" or title == &"lie" else 0.0, 0.5 * acts.twitch)) * (0.5 if asleep else 1.0)
 	tail.lash = smoothstep(0.45, 1.0, mood_annoyed) * (0.0 if asleep else 1.0)
 	if face.purr == null and fposmod(_t, 2.0) < dt and World.main: face.purr = World.main.get_node_or_null("CatSounds")
+
+
+## On something that moves: the paws go along with it, the body leans against the curve, and in fast motion the ears lie back.
+func _ride(goal: PackedVector3Array, dt: float) -> void:
+	var v := cat.velocity if cat.mode == Cat.Mode.RIDE else Vector3.ZERO
+	var push := Vector3.ZERO
+	if cat.mode == Cat.Mode.RIDE:
+		_free.fill(1)
+		push = (_x.basis.inverse() * ((v - _ride_v) / dt)).limit_length(22.0)
+	_ride_v = v
+	_push = _push.lerp(push, 1.0 - exp(-7.0 * dt))
+	if _push.length() < 0.05: return
+	var fast := smoothstep(1.2, 3.8, v.length())
+	goal[P.TURN].z -= clampf(_push.x * 0.026, -0.38, 0.38)
+	goal[P.HIPS].x += clampf(_push.x * 0.0012, -0.02, 0.02)
+	goal[P.TURN].x += clampf(_push.z * 0.010, -0.16, 0.16)
+	goal[P.HEAD].z += clampf(_push.x * 0.014, -0.2, 0.2)
+	goal[P.EARS] = goal[P.EARS].lerp(Vector3(-0.85, -0.6, -0.5), fast)
+	goal[P.FACE].x = maxf(goal[P.FACE].x, 0.30 * fast)
+
+
+## A mattress pushes the body together for a moment.
+func squash(speed: float) -> void: _landed(speed, 0.0)
 
 
 func _landed(fall_speed: float, _height: float) -> void:

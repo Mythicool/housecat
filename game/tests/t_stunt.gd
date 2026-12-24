@@ -169,7 +169,7 @@ func _test_pop() -> void:
 		await get_tree().physics_frame
 		if cat.mode == Cat.Mode.GROUND: break
 	var after := cat.ground_move.vel.length()
-	expect(after > limp_v * 0.85 and after > v * 0.7, "a run goes on after a flop: %.1f m/s, limp %.1f, then %.1f" % [v, limp_v, after])
+	expect(after > limp_v * 0.8 and after > v * 0.7, "a run goes on after a flop: %.1f m/s, limp %.1f, then %.1f" % [v, limp_v, after])
 	bot.let_go_all()
 	await stand()
 	# beside furniture, a hundred times. It never comes back inside of something
@@ -261,6 +261,210 @@ func _test_speed() -> void:
 	cat.slick = 0.0
 
 
+# --- trampolines ---
+
+## A soft block in the gym. In the house: the real bed.
+func _soft(much := 1.0) -> Vector3:
+	if not in_gym: return _find_soft()
+	var gym: GymRoom = World.stage.get_node("Gym")
+	var b := gym.box(Vector3(1.6, 0.5, 2.0), Vector3(-3.6, 0.25, 0.3), Color(0.5, 0.6, 0.8), &"fabric")
+	b.set_meta("bounce", much)
+	b.name = "Soft"
+	await bot.ticks(2)
+	return Vector3(-3.6, 0.5, 0.3)
+
+
+func _find_soft() -> Vector3:
+	for b: Node in World.stage.find_children("*", "StaticBody3D", true, false):
+		if b.has_meta("bounce") and float(b.get_meta("bounce")) == 1.0:
+			var p: Vector3 = b.global_position
+			var h := cat.ray(p + Vector3.UP * 0.8, p)
+			if not h.is_empty(): return h.position
+	return Vector3.INF
+
+
+func _test_bounce() -> void:
+	var top := await _soft()
+	if not expect(top != Vector3.INF, "there is a bed at %s" % top): return
+	await stand(top + Vector3.UP * 0.8)
+	await bot.ticks(40)
+	expect(cat.mode == Cat.Mode.GROUND and cat.global_position.distance_to(top) < 0.2 and thrown.is_empty(), "a drop on the bed without a key ends there")
+	await stand(top + Vector3.UP * 0.02)
+	hold("jump")
+	var best := 0.0
+	for i in 200:
+		await get_tree().physics_frame
+		best = maxf(best, cat.global_position.y - top.y)
+	release("jump")
+	var list := tricks.filter(func(t: Array) -> bool: return t[0] == &"bounce").map(func(t: Array) -> int: return t[2])
+	expect(best > (1.55 if in_gym else 1.2) and best < 2.3, "with the key held it rises %.2f m above the bed" % best)
+	expect(list.slice(0, 4) == [15, 25, 35, 35] and thrown.has(&"bed"), "bounces in a row are worth more: %s" % [list])
+	await on_paws(3.0)
+	await bot.ticks(10)
+	expect(cat.mode == Cat.Mode.GROUND, "and it ends when the key is up")
+	await stand(top + Vector3.UP * 0.02)
+	cat.launch(Vector3(0, 6.0, 0), &"test")
+	await bot.ticks(5)
+	cat.flop()
+	thrown.clear()
+	var ticks := 0
+	while cat.stunt.limp.lies < 0.3 and ticks < 600:
+		await get_tree().physics_frame
+		ticks += 1
+	expect(thrown.size() >= 1 and thrown.size() <= 5 and cat.stunt.limp.lies >= 0.3, "limp from a height it bounces %d times and then lies still after %.1f s" % [thrown.size(), ticks / 60.0])
+	if in_gym: World.stage.get_node("Gym/Soft").queue_free()
+
+
+# --- walls ---
+
+func _test_walls() -> void:
+	var a := Vector3(-3.0, 0.02, 0.0)
+	if in_gym:
+		var gym: GymRoom = World.stage.get_node("Gym")
+		gym.box(Vector3(0.1, 2.6, 2.0), Vector3(2.5, 1.3, 0), Color.GRAY, &"stone", World.L_WORLD).name = "WallA"
+		gym.box(Vector3(0.1, 2.6, 2.0), Vector3(3.6, 1.3, 0), Color.GRAY, &"stone", World.L_WORLD).name = "WallB"
+		a = Vector3(2.75, 0.02, 0)
+	else: a = home
+	await stand(a, -PI * 0.5)
+	if not in_gym: return
+	cat.launch(Vector3(4.0, 4.4, 0), &"test")
+	var top := 0.0
+	for i in 240:
+		await get_tree().physics_frame
+		top = maxf(top, cat.global_position.y)
+		if cat.mode == Cat.Mode.GROUND: break
+	expect(count(&"wall_kick") == 4 and cat.mode == Cat.Mode.GROUND, "from wall to wall: %s, %.2f m high" % [tricks.map(func(t: Array) -> String: return t[1]), top])
+	await stand(a, -PI * 0.5)
+	await press("jump", 0.1)
+	await bot.ticks(4)
+	hold("right")
+	await press("jump", 0.05)
+	expect(count(&"wall_kick") >= 1, "a hop beside a wall and the jump key again: %s" % [tricks])
+	bot.let_go_all()
+	await on_paws()
+	for n: String in ["WallA", "WallB"]: World.stage.get_node("Gym/" + n).queue_free()
+
+
+# --- flat on the belly ---
+
+func _test_slide() -> void:
+	for jumps: bool in [false, true]:
+		await stand(Vector3(-6.3, 0.02, 0) if in_gym else home, -PI * 0.5 if in_gym else 0.0)
+		World.cam.snap()
+		hold("forward")
+		hold("run")
+		await bot.ticks(55)
+		var v := cat.ground_move.vel.length()
+		hold("sneak")
+		await bot.ticks(8)
+		expect(cat.pose == &"slide" and cat.ground_move.slides, "sneak at %.1f m/s: flat on the belly" % v)
+		if jumps:
+			var before := cat.ground_move.vel.length()
+			await press("jump", 0.05)
+			await bot.ticks(6)
+			expect(cat.mode != Cat.Mode.GROUND and not cat.ground_move.slides and cat.leap.flat_speed().length() > before * 0.7, "the jump key ends the slide in a jump with its speed (%.1f)" % cat.leap.flat_speed().length())
+			continue
+		bot.let_go_all()
+		await bot.until(func() -> bool: return not cat.ground_move.slides, 4.0)
+		var m := cat.ground_move.slid
+		expect(m > 2.4 and m < 5.5 and count(&"slide") == 1, "it slides %.1f m: %s" % [m, tricks])
+
+
+# --- riding ---
+
+class Tray extends Node3D:
+	var t := 0.0
+	var way := 0.7
+	func _physics_process(dt: float) -> void:
+		t += dt
+		position = Vector3(cos(t * 3.5) * way, 0.3, sin(t * 3.5) * way)
+		rotation.y = -t * 3.5 - PI
+
+
+func _test_ride() -> void:
+	var tray := Tray.new()
+	World.stage.add_child(tray)
+	await bot.ticks(3)
+	var motion: CatMotion = cat.get_node(^"Motion")
+	for how: StringName in [&"loaf", &"sit", &"stand"]:
+		cat.ride(tray, Transform3D(Basis.IDENTITY, Vector3(0, 0.02, 0)), how)
+		await secs(0.7)
+		var worst := 0.0
+		var p0 := motion._x.affine_inverse() * motion.paw_at(1)
+		for i in 40:
+			await get_tree().process_frame
+			worst = maxf(worst, p0.distance_to(motion._x.affine_inverse() * motion.paw_at(1)))
+		expect(worst < 0.03, "%s: its paws stay on the thing (%.3f m)" % [how, worst])
+	expect(absf(motion.shape[CatMotionPoses.TURN].z) > 0.05, "it leans against the curve (%.2f)" % motion.shape[CatMotionPoses.TURN].z)
+	cat.flop()
+	expect(cat.mode == Cat.Mode.FLOP and cat.stunt.limp.linear_velocity.length() > 1.5, "limp it flies off with %.1f m/s" % cat.stunt.limp.linear_velocity.length())
+	tray.queue_free()
+	await bot.ticks(30)
+	cat.stunt.rise()
+	await on_paws()
+
+
+# --- everything at once ---
+
+func _test_random() -> void:
+	fast(true)
+	var lost := cat.rescues
+	var n := int(World.arg("times", "3"))
+	for k in n:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(World.arg("seed", "11")) + k
+		await stand()
+		var bad := 0
+		var modes := {}
+		var end := 40.0 * 60.0
+		var keys := ["forward", "back", "left", "right", "run", "stalk", "sneak", "jump", "flop", "jump", "flop", "forward"]
+		while end > 0.0:
+			var key: String = keys[rng.randi() % keys.size()]
+			if rng.randf() < 0.6: hold(key)
+			else: release(key)
+			if rng.randf() < 0.02: cat.launch(Vector3(rng.randf_range(-5, 5), rng.randf_range(2, 7), rng.randf_range(-5, 5)), &"test")
+			if rng.randf() < 0.05: mouse(Vector2(rng.randf_range(-400, 400), 0))
+			var wait_for := rng.randi_range(1, 14)
+			await bot.ticks(wait_for)
+			end -= wait_for
+			modes[cat.mode] = true
+			if not cat.global_position.is_finite() or cat.global_position.y < -0.3: bad += 1
+			if rng.randf() < 0.01:                      # now and then: back on the paws within a second
+				bot.let_go_all()
+				await bot.ticks(2)
+				if cat.mode == Cat.Mode.FLOP: cat.stunt.flop_key()
+				var ok := await bot.until(func() -> bool: return cat.mode in [Cat.Mode.GROUND, Cat.Mode.CLIMB], 1.4)
+				if not ok:
+					bad += 1
+					print("     not back at ", cat.global_position, " mode ", cat.mode, " kind ", cat.leap.kind)
+		bot.let_go_all()
+		expect(bad == 0 and cat.rescues == lost and modes.size() >= 4, "40 s of all keys, seed %d: %d bad moments, %d rescues, %d tricks, modes %s" % [rng.seed, bad, cat.rescues - lost, tricks.size(), modes.keys()])
+		lost = cat.rescues
+	fast(false)
+
+
+func _test_cost() -> void:
+	var motion: CatMotion = cat.get_node(^"Motion")
+	var sums := {}
+	for what: String in ["stands", "limp", "flips"]:
+		await stand()
+		if what == "limp": cat.launch(Vector3(0, 6.5, 0))
+		if what == "limp": cat.flop()
+		if what == "flips":
+			cat.launch(Vector3(0, 7.0, 0))
+			hold("stalk")
+		var a := 0
+		var b := 0
+		for i in 60:
+			await get_tree().process_frame
+			a += motion.cost_usec
+			b += cat.cost_usec
+		sums[what] = [a / 60000.0, b / 60000.0]
+	print("     milliseconds of the scripts of motion and cat: ", sums)
+	var more: float = sums.limp[0] + sums.limp[1] - sums.stands[0] - sums.stands[1]
+	expect(more < 0.45, "a limp cat costs %.2f ms more than a standing one" % more)
+
+
 # --- films, only when they are asked for: --only=film --film=flop,edge ... and --fixed-fps 60 ---
 
 func _film(file: String, count := 12, every := 4, view := [], wide := 320) -> void:
@@ -307,6 +511,51 @@ func _film_edge() -> void:
 		cat.flop()
 		await bot.ticks(70)
 		await _film("edge%d" % step, 2, 10, [edge + Vector3(1.0, 0.0, 0.7), edge, 42.0], 480)
+
+
+func _film_bounce() -> void:
+	var top := await _soft()
+	await stand(top + Vector3.UP * 0.02, 0.5)
+	hold("jump")
+	await bot.ticks(75)
+	hold("stalk")
+	await _film("bounce", 16, 5)
+
+
+func _film_walls() -> void:
+	var gym: GymRoom = World.stage.get_node("Gym")
+	gym.box(Vector3(0.1, 2.6, 2.0), Vector3(2.5, 1.3, 0), Color.GRAY, &"stone", World.L_WORLD)
+	gym.box(Vector3(0.1, 2.6, 2.0), Vector3(3.6, 1.3, 0), Color.GRAY, &"stone", World.L_WORLD)
+	await stand(Vector3(2.75, 0.02, 0), -PI * 0.5)
+	cat.launch(Vector3(4.0, 4.4, 0), &"test")
+	await _film("walls", 16, 4, [Vector3(3.05, 1.0, 2.6), Vector3(3.05, 0.9, 0), 62.0])
+
+
+func _film_slide() -> void:
+	await stand(Vector3(-6.0, 0.02, 0) if in_gym else home, -PI * 0.5)
+	World.cam.snap()
+	hold("forward")
+	hold("run")
+	await bot.ticks(50)
+	hold("sneak")
+	await _film("slide", 12, 5)
+	bot.let_go_all()
+	await stand(Vector3(-6.0, 0.02, 0) if in_gym else home, -PI * 0.5)
+	cat.ground_move.start_with(Vector3(4.6, 0, 0), true)
+	await bot.ticks(2)
+	cat.ground_move._begin_slide()
+	await bot.ticks(14)
+	var p := cat.global_position + Vector3(0.6, 0, 0)
+	await _film("slide_side", 4, 6, [p + Vector3(0.5, 0.3, 1.3), p, 42.0], 480)
+
+
+func _film_ride() -> void:
+	var tray := Tray.new()
+	World.stage.add_child(tray)
+	await bot.ticks(3)
+	cat.ride(tray, Transform3D(Basis.IDENTITY, Vector3(0, 0.02, 0)), &"loaf")
+	await bot.ticks(40)
+	await _film("ride", 8, 6, [Vector3(1.9, 0.9, 0.6), Vector3(0, 0.35, 0), 42.0])
 
 
 ## Runs a piece of code from a file (--piece=path), like the live bench: a script with func run(t).

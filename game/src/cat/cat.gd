@@ -235,6 +235,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not listening(): return
 	if e.is_pressed() and not e.is_echo(): acts.stir()
 	if e.is_action_pressed(&"jump"): _jump_wait = BUFFER
+	if e.is_action_pressed(&"sneak"): ground_move.slide_key()
 	if e.is_action_pressed(&"rest"): acts.rest_key(true)
 	if e.is_action_released(&"rest"): acts.rest_key(false)
 	if e.is_action_pressed(&"groom"): acts.groom()
@@ -283,6 +284,14 @@ func _physics_process(dt: float) -> void:
 	_look_around()
 	_stay_safe(dt)
 	cost_usec = Time.get_ticks_usec() - t0
+
+
+## The jump key is down, or was a moment ago.
+func wants_jump() -> bool:
+	return listening() and (_jump_wait > 0.0 or Input.is_action_pressed(&"jump"))
+
+
+func jump_is_used() -> void: _jump_wait = 0.0
 
 
 ## A jump key that came shortly before the landing waits until the legs can jump again.
@@ -347,6 +356,7 @@ func _choose_pose(dt: float) -> void:
 
 
 func _ground_pose() -> StringName:
+	if ground_move.slides: return &"slide"
 	var a := acts.pose()
 	if a != &"": return a
 	var v := absf(speed)

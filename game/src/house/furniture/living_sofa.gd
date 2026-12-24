@@ -84,7 +84,7 @@ static func sofa(root: Node3D, at: Transform3D) -> void:
 	k.place(root)
 	# solid boxes. The top of the seat lies a little below the cloth, so paws sink in
 	var gi := Mats.color("velvet", GREEN)
-	Kit.solid(root, Vector3(inner, 0.297, DEEP - 0.12), at * Kit.put(0, FREE + 0.1485, -0.02), &"fabric", gi)
+	Kit.solid(root, Vector3(inner, 0.297, DEEP - 0.12), at * Kit.put(0, FREE + 0.1485, -0.02), &"fabric", gi).set_meta("bounce", 0.95)
 	Kit.solid(root, Vector3(inner, 0.50, 0.24), at * Kit.put(0, 0.565, 0.325, 0, 9), &"fabric", gi)
 	for s: float in [-1.0, 1.0]:
 		var b := Kit.solid(root, Vector3(ARM, ARM_H - FREE, DEEP - 0.03), at * Kit.put(s * x, (ARM_H + FREE) * 0.5, 0), &"fabric", gi)
@@ -187,6 +187,6 @@ static func armchair(root: Node3D, at: Transform3D) -> void:
 	for i in 27: k.sphere(Vector3(0.0048, 0.0048, 0.0026), Vector3((i - 13) * inner / 27.0, 0.187, 0.02 - (d - 0.12) * 0.5 - 0.003), brass, 8)
 	k.place(root)
 	var gi := Mats.color("leather", HIDE)
-	Kit.solid(root, Vector3(inner, 0.285, d - 0.14), at * Kit.put(0, 0.3175, 0), &"fabric", gi)
+	Kit.solid(root, Vector3(inner, 0.285, d - 0.14), at * Kit.put(0, 0.3175, 0), &"fabric", gi).set_meta("bounce", 0.9)
 	Kit.solid(root, Vector3(w - 0.12, 0.60, 0.17), at * Kit.put(0, 0.60, 0.325, 0, 12), &"fabric", gi)
 	for s: float in [-1.0, 1.0]: Kit.solid(root, Vector3(arm, 0.42, d - 0.06), at * Kit.put(s * (w - arm) * 0.5, 0.385, 0), &"fabric", gi).set_meta("scratch", true)

@@ -14,6 +14,8 @@ const HOP := 0.21                ## things up to this height are hopped onto whe
 const HEAD := 0.14               ## at this height the head meets a low board
 const EDGE_PAUSE := 0.17         ## seconds at an edge before the cat goes down
 const EDGE_ARRIVED := 0.6        ## the same, while the stick is still held from the way up. Else the cat would run straight over a small shelf
+const SLIDE_FROM := 3.0          ## a belly slide needs this speed
+const SLIDE_FAR := 4.0           ## and goes this many metres
 const LEAN := 26.0               ## newtons of a cat that leans against a door
 
 ## How much the paws hold on each floor while the cat runs, metres per second².
@@ -29,6 +31,11 @@ const TURNS := [[0.0, 11.5], [0.7, 11.0], [1.8, 9.0], [5.0, 6.2], [7.0, 5.4]]
 
 var cat: Cat
 var free := false                ## the speed came from outside. It runs out by friction, the legs do not brake it
+var slides := false              ## flat on the belly
+var slid := 0.0                  ## metres of this slide
+var struck := {}                 ## things that were hit in it
+var _brake := 3.0
+var _key := 0.0
 var vel := Vector3.ZERO          ## flat speed over the floor. A moving floor comes on top
 var wall := Vector3.ZERO         ## normal of the thing that stopped the cat a moment ago
 var blocked := 0.0               ## seconds of pushing straight against something
@@ -90,6 +97,11 @@ func start_with(v: Vector3, outside := false) -> void:
 
 
 func tick(dt: float) -> void:
+	_key -= dt
+	if not slides and cat.sneaking and (_key > 0.0 or cat.recover > 0.8) and vel.length() > SLIDE_FROM: _begin_slide()
+	if slides:
+		_slide(dt)
+		return
 	_intend(dt)
 	if cat.mode != Cat.Mode.GROUND: return      # it went over an edge or hopped up
 	_turn(dt)
@@ -98,6 +110,64 @@ func tick(dt: float) -> void:
 	_sense(dt)
 	if not cat.acts.is_placed(): _keep_out(dt)
 	if cat.mode == Cat.Mode.GROUND: _report(dt)
+
+
+# --- flat on the belly ---
+
+func slide_key() -> void: _key = 0.12
+
+
+func _begin_slide() -> void:
+	if cat.is_busy() or not float(GRIP.get(cat.floor_surf, 14.0)) < 14.0: return
+	slides = true
+	slid = 0.0
+	free = false
+	struck.clear()
+	cat.recover = 0.0
+	var v := vel.length()
+	_brake = v * v / (2.0 * SLIDE_FAR)
+	vel *= 1.06
+	Sfx.play(&"flop", cat.global_position, -6.0)
+	Bus.cat_did.emit(&"slide", null)
+
+
+## Legs apart, chin ahead. The stick steers a little, a wall, a carpet or the end of the speed stops it.
+func _slide(dt: float) -> void:
+	var v := vel.length()
+	var smooth: float = GRIP.get(cat.floor_surf, 14.0)
+	if v < 0.7 or slid > SLIDE_FAR * 1.6 or cat.acts.is_busy():
+		end_slide()
+		return
+	var hold := (_brake if smooth < 14.0 else 14.0) * (1.0 - 0.8 * clampf(cat.slick, 0.0, 1.0))
+	var dir := vel / v
+	if cat.wish.length() > 0.2: dir = dir.rotated(Vector3.UP, clampf(dir.signed_angle_to(cat.wish.normalized(), Vector3.UP), -1.0, 1.0) * 1.5 * dt)
+	vel = dir * maxf(v - hold * dt, 0.0)
+	var yaw := rotate_toward(cat.yaw, atan2(-dir.x, -dir.z), 9.0 * dt)
+	cat.turn = wrapf(yaw - cat.yaw, -PI, PI) / dt
+	cat.yaw = yaw
+	cat.basis = Basis(Vector3.UP, cat.yaw)
+	cat.crouch = 1.0
+	cat.skid = 1.0
+	_go = 0.0
+	var from := cat.global_position
+	if not _travel(dt):
+		end_slide()
+		return
+	slid += from.distance_to(cat.global_position)
+	_sense(dt)
+	cat.crouch = 1.0
+	_keep_out(dt)
+	cat.speed = vel.dot(cat.ahead())
+	cat.side = 0.0
+
+
+func end_slide() -> void:
+	if not slides: return
+	slides = false
+	if cat.mode == Cat.Mode.GROUND: free = vel.length() > SNEAK
+	var m := int(slid + 0.05)
+	if m >= 1: Bus.trick.emit(&"slide", "Belly slide", 10 * m, cat.global_position)
+	cat.stunt.bowl(struck)
 
 
 ## Turns the body and lets it roll out, without a wish. For the short crouch before a jump.
@@ -376,6 +446,7 @@ func _push(b: Object, at: Vector3, n: Vector3, hard: float, dt: float) -> float:
 		var share := Cat.MASS / (Cat.MASS + r.mass)
 		r.apply_impulse(-n * hard * share * r.mass * 1.2, at - r.global_position)
 		cat.bumped.emit(b, at, hard)
+		if slides: struck[r.get_instance_id()] = r
 		return share
 	if b and b.has_method(&"shove") and not b.get("locked"):
 		b.call(&"shove", at, -n * (hard * 0.7 + LEAN * _go * dt))

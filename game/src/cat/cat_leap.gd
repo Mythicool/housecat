@@ -300,11 +300,13 @@ func _fall(dt: float) -> void:
 	_still = _still + dt if _t > 0.1 and p.distance_squared_to(before) < 0.000002 else 0.0
 	_top = maxf(_top, p.y)
 	_v = Vector3(cat.velocity.x, 0.0, cat.velocity.z)
-	if cat.is_on_wall() and kind == &"hop" and _vy > -2.0 and p.y > _floor_y + 0.05:
+	if cat.is_on_wall() and (_vy > -2.0 and p.y > _floor_y + 0.05 if kind == &"hop" else _vy > -5.0 and _t > 0.03) and cat.stunt.spin.off() < 2.0:
 		var n := cat.get_wall_normal()
 		n = Vector3(n.x, 0.0, n.z).normalized()
 		if -into.dot(n) > KICK_FROM and kick_off(n, into): return
-	if cat.is_on_ceiling(): _vy = minf(_vy, 0.0)
+	if cat.is_on_ceiling():
+		if _vy > 1.5: Sfx.impact(&"fur", &"wood", _vy * 0.6, p + Vector3.UP * 0.15, 0.4)
+		_vy = minf(_vy, -0.2)
 	cat.speed = _v.dot(cat.ahead())
 	cat.turn = 0.0
 	cat.crouch = move_toward(cat.crouch, 0.0, dt * 4.0)
@@ -333,6 +335,10 @@ func pop(flat: Vector3) -> void:
 	fall(flat, 1.25)
 	kind = &"pop"
 	coyote = 0.2
+
+
+## Seconds since the paws had something to push against.
+func flight() -> float: return _t
 
 
 ## The speed over the floor that the cat has in the air now.
@@ -365,14 +371,16 @@ func _try_edge() -> void:
 
 ## The paws push off from a wall. into: flat speed of the cat towards the wall. False when there is no wall for the paws.
 func kick_off(n: Vector3, into: Vector3) -> bool:
+	if not cat.stunt.may_kick(n): return false
 	var p := cat.global_position
 	for y: float in [0.12, 0.45]:
 		if cat.ray(p + Vector3.UP * y, p + Vector3.UP * y - n * (Cat.NOSE + 0.12)).is_empty(): return false
 	if not cat.ray(p + Vector3.UP * 0.1, p + Vector3.UP * 0.8).is_empty(): return false
 	var out := into.bounce(n)
 	if cat.wish.dot(n) > 0.3: out = cat.wish * into.length()
-	var speed := clampf(into.length() * 0.7, 2.2, 4.4)
-	fall(out.normalized() * speed, 3.3)
+	var speed := clampf(into.length() * 0.8, 2.9, 4.6)
+	fall(out.normalized() * speed, 3.3 + 0.35 * cat.stunt.kicks)          # from wall to wall it gets higher
+	cat.stunt.kicked(n)
 	kind = &"kick"
 	_basis = Basis(Vector3.UP, cat.yaw)
 	var time := 2.0 * _vy / CatArc.G

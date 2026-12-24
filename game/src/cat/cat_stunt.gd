@@ -22,6 +22,9 @@ var spin: CatSpin                ## turning over in the air
 var limp: CatFlop                ## the real body of a cat without bones
 var _was := Vector3.INF
 var _bowled := 0
+var kicks := 0                   ## walls in this flight
+var row := 0                     ## bounces without a floor in between
+var _wall := Vector3.ZERO        ## the last of them
 var _rng := RandomNumberGenerator.new()
 
 
@@ -50,16 +53,26 @@ func _get_real() -> void:
 ## In every tick, before the body moves.
 func before(dt: float) -> void:
 	spin.tick(dt)
-	if cat.mode == Cat.Mode.GROUND: by = &""
+	if cat.mode == Cat.Mode.GROUND:
+		by = &""
+		if kicks > 0 or row > 0: _new_flight()
+	elif cat.ground_move.slides: cat.ground_move.end_slide()
 
 
 ## The paws are about to touch a floor. True: something else happens instead of a landing.
-func lands(fall_speed: float, _height: float, _what: Object) -> bool:
-	if spin.off() <= deg_to_rad(CatSpin.CLEAN): return false
+func lands(fall_speed: float, _height: float, what: Object) -> bool:
+	var soft := CatBounce.of(what)
+	var clean := spin.off() <= deg_to_rad(CatSpin.CLEAN)
+	if soft > 0.0 and clean and fall_speed > 1.2 and cat.wants_jump():
+		_bounce(what, soft, fall_speed)
+		return true
+	if clean:
+		_new_flight()
+		return false
 	var v := cat.leap.flat_speed() * 0.8
 	Bus.trick.emit(&"splat", "Splat", 15, cat.global_position)
 	World.noise(cat.global_position, clampf(0.1 + fall_speed * 0.05, 0.1, 0.5), &"land", cat)
-	_go_limp(v + Vector3.UP * minf(fall_speed * 0.22, 1.3), spin.whirl() * 0.4)
+	_go_limp(v + (Vector3.DOWN * fall_speed if soft > 0.0 else Vector3.UP * minf(fall_speed * 0.22, 1.3)), spin.whirl() * 0.4)
 	return true
 
 
@@ -124,6 +137,7 @@ func _go_limp(v: Vector3, w: Vector3) -> void:
 	cat.mode = Cat.Mode.FLOP
 	cat.collision_layer = 0
 	_bowled = 0
+	kicks = 0
 	limp.start(at, v, w)
 	_follow()
 	cat.reset_physics_interpolation()
@@ -200,6 +214,12 @@ func _room_at(c: Vector3, y: float) -> Vector3:
 	return c + Vector3.DOWN * CatFlop.THICK
 
 
+## After a belly slide.
+func bowl(list: Dictionary) -> void:
+	_bowled = 0
+	_count_bowled(list, true)
+
+
 ## Three things or more in one go.
 func _count_bowled(list: Dictionary, over: bool) -> void:
 	if not over or list.size() <= _bowled: return
@@ -207,8 +227,68 @@ func _count_bowled(list: Dictionary, over: bool) -> void:
 	_bowled = list.size()
 
 
-## The spring of a bed has thrown the cat up again.
-func bounced(_what: Object, _up: float, _at: Vector3, _is_limp: bool) -> void: pass
+# --- trampolines ---
+
+## The jump key is held, and what the paws touch is soft.
+func _bounce(what: Object, soft: float, fall_speed: float) -> void:
+	var v := CatBounce.up(fall_speed, soft, row)
+	var flat := cat.leap.flat_speed() * 0.95
+	if cat.wish.length() > 0.2 and not spin.on: flat = flat.lerp(cat.wish * maxf(flat.length(), 1.7), 0.7)
+	cat.jump_is_used()
+	_new_flight(row + 1)
+	cat.leap.fall(flat, v)
+	cat.leap.kind = &"bounce"
+	var m := cat.get_node_or_null(^"Motion") as CatMotion
+	if m: m.squash(fall_speed)
+	bounced(what, v, cat.global_position)
+
+
+## The spring of a bed has thrown the cat up again, on its paws or limp.
+func bounced(what: Object, v: float, at: Vector3) -> void:
+	var soft := CatBounce.of(what)
+	by = CatBounce.name_of(soft)
+	if cat.mode == Cat.Mode.FLOP: row += 1
+	CatBounce.shake(at, v)
+	World.noise(at, clampf(v * 0.08, 0.2, 0.55), &"bounce", cat)
+	Sfx.play(&"boing_big" if v > 5.4 else &"boing_soft", at)
+	Sfx.play(&"land_fabric", at)
+	if cat.camera: cat.camera.kick(0.1)
+	Bus.cat_launched.emit(by, Vector3(cat.velocity.x, v, cat.velocity.z))
+	Bus.trick.emit(&"bounce", {&"bed": "Bed", &"sofa": "Sofa", &"cushion": "Cushion"}[by], CatBounce.POINTS[clampi(row - 1, 0, 2)], at)
+
+
+# --- walls ---
+
+## The paws may push off from another wall, or from the same one after a moment, four times in one flight.
+func may_kick(n: Vector3) -> bool:
+	return kicks < 4 and (kicks == 0 or n.dot(_wall) < 0.7 or cat.leap.flight() > 0.18)
+
+
+func kicked(n: Vector3) -> void:
+	_wall = n
+	kicks += 1
+	Bus.trick.emit(&"wall_kick", ["Wall kick", "Two walls", "Three walls", "Four walls"][kicks - 1], [25, 40, 60, 90][kicks - 1], cat.global_position)
+
+
+## The jump key in the air: with a wall beside it the cat pushes off, however slow it is.
+func _kick_key() -> bool:
+	if cat.mode != Cat.Mode.FALL or cat.leap.coyote > 0.0 or cat.air_left < 0.12: return false
+	var p := cat.global_position + Vector3.UP * 0.12
+	var flat := cat.leap.flat_speed()
+	for d: Vector3 in [cat.wish, flat, cat.ahead(), -cat.ahead(), cat.global_basis.x, -cat.global_basis.x]:
+		if d.length() < 0.2: continue
+		var h := cat.ray(p, p + d.normalized() * 0.26)
+		if h.is_empty() or absf(h.normal.y) > 0.3: continue
+		var n := Vector3(h.normal.x, 0.0, h.normal.z).normalized()
+		if may_kick(n) and cat.leap.kick_off(n, (flat - n * flat.dot(n)) - n * maxf(-flat.dot(n), 3.4)): return true
+	return false
+
+
+## The paws were on something: walls and turns count from the beginning.
+func _new_flight(of_row := 0) -> void:
+	kicks = 0
+	row = of_row
+	spin.done = 0
 
 
 # --- on something that moves ---
@@ -218,6 +298,7 @@ func takes_jump() -> bool:
 	if cat.mode == Cat.Mode.FLOP:
 		rise()
 		return true
+	if _kick_key(): return true
 	if cat.mode != Cat.Mode.RIDE: return false
 	var v := Vector3.ZERO
 	if is_instance_valid(on) and on.has_method(&"get_off"): v = on.call(&"get_off", cat)

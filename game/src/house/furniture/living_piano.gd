@@ -229,4 +229,4 @@ static func stool(root: Node3D, at: Transform3D) -> void:
 			_taper(k, Vector3(side * 0.251, 0.018, z), 0.3895, 0.027, 0.042, wood)
 			k.box(Vector3(0.033, 0.018, 0.033), Vector3(side * 0.251, 0.009, z), wood, 0.003)
 	k.place(root)
-	Kit.solid(root, Vector3(0.60, 0.10, 0.35), at * Kit.put(0, 0.44, 0), &"fabric", Mats.color("leather", Color(0.30, 0.16, 0.11)))
+	Kit.solid(root, Vector3(0.60, 0.10, 0.35), at * Kit.put(0, 0.44, 0), &"fabric", Mats.color("leather", Color(0.30, 0.16, 0.11))).set_meta("bounce", 0.7)

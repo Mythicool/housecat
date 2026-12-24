@@ -2,7 +2,7 @@ class_name CatFlop
 extends RigidBody3D
 ## The cat without bones, for the physics: one real body for the trunk with the whole weight of the cat. Legs, head and tail are only drawn (CatMotionFlop).
 ## It is made once and sleeps outside of everything until CatStunt calls start(). The CharacterBody of the cat follows it without a collision of its own.
-## What it hits gets the true push. It bounces up again from soft furniture (metadata "bounce").
+## What it hits gets the true push. It bounces up again from soft furniture, see CatBounce.
 
 const THICK := 0.06              ## radius. A lying cat is as high as this above the floor, measured at its middle
 const LONG := 0.34
@@ -131,9 +131,9 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 		elif hit > worst:
 			worst = hit
 			which = i
-		if n.y > 0.65 and o and o.has_meta("bounce"):
+		if n.y > 0.65 and up == 0.0 and CatBounce.of(o) > 0.0:
 			var from := -_v.y
-			if from > (DEEP if bounces == 0 else 3.0) and bounces < 5: up = maxf(up, _spring_up(from, float(o.get_meta("bounce")), o, s))
+			if from > (DEEP if bounces == 0 else 3.0) and bounces < 5: up = _spring_up(from, CatBounce.of(o), o, s)
 	if up > 0.0:
 		s.linear_velocity = Vector3(_v.x * 0.9, up, _v.z * 0.9)
 		s.angular_velocity += Vector3(_rng.randf_range(-5, 5), _rng.randf_range(-2, 2), _rng.randf_range(-5, 5))
@@ -160,8 +160,8 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 func _spring_up(from: float, much: float, what: Object, s: PhysicsDirectBodyState3D) -> float:
 	bounces += 1
 	_quiet = 0.15
-	var up := clampf(from * 1.05 + 0.8, 3.8, 7.2) * much * pow(0.86, bounces - 1)
-	cat.stunt.bounced.call_deferred(what, up, s.get_contact_local_position(0), true)
+	var up := CatBounce.up(from, much, 0) * pow(0.84, bounces - 1)          # nobody jumps, so it gets less and ends
+	cat.stunt.bounced.call_deferred(what, up, s.get_contact_local_position(0))
 	return up
 
 
