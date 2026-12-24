@@ -11,7 +11,7 @@ static var hits: Array = []                ## [prop, other body, speed, place, n
 static var tipped: Array[Prop] = []
 static var fell_count := 0
 static var found := 0                      ## lost things that came back, for the tests
-const INSIDE := AABB(Vector3(-6.85, -0.4, -5.25), Vector3(13.7, 9.0, 10.5))       ## the house up to the outside of its walls
+const INSIDE := AABB(Vector3(-6.85, -0.06, -5.25), Vector3(13.7, 8.66, 10.5))       ## the house up to the outside of its walls. Lower than that something heavy has pressed a thing into the floor
 
 static var _turn := 0
 static var _later: Array[Callable] = []    ## one of these is done in every tick, so that one tick does not carry a whole accident
