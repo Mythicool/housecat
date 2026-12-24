@@ -82,23 +82,126 @@ func new_life() -> void:
 # --- pause ---
 
 func pause() -> void:
-	var p := Page.new(Vector2(700, 600), "A pause")
+	var p := Page.new(Vector2(700, 640), "A pause")
 	p.back = ui.go_on
 	p.sheet.tape(Vector2(350, 4), 3.0, 130.0)
 	p.text(clock_words(), Vector2(68, 112), 32.0)
 	p.button("Go on", Vector2(66, 176), ui.go_on)
-	p.button("Settings", Vector2(66, 238), settings)
-	p.button("Keys", Vector2(66, 300), keys)
-	p.button("Leave the game", Vector2(66, 362), ui.leave_game, "Everything important is written down.")
+	p.button("Dress up", Vector2(66, 238), dress)
+	p.button("Settings", Vector2(66, 300), settings)
+	p.button("Keys", Vector2(66, 362), keys)
+	p.button("Leave the game", Vector2(66, 424), ui.leave_game, "Everything important is written down.")
 	var joke: String = PAUSED[randi() % PAUSED.size()]
 	for r in p.rows: if r.hint == "": r.hint = joke
-	p.foot = p.text(joke, Vector2(70, 478), 33.0, Ink.RED, 560.0, Ink.PEN)
+	p.foot = p.text(joke, Vector2(70, 530), 33.0, Ink.RED, 560.0, Ink.PEN)
 	var c := Ink.drawing(&"cat", 120.0, Ink.LEAD, Ink.PENCIL, 0.9)
 	c.position = Vector2(490, 190)
 	p.sheet.add_child(c)
 	c.write_in(0.8, 0.15)
-	menu.open(p, Vector2(ui.wide * 0.5 - 350.0, 220), -0.8)
+	menu.open(p, Vector2(ui.wide * 0.5 - 350.0, 200), -0.8)
 	p.choose(0, false)
+
+
+# --- clothes ---
+
+func dress() -> void:
+	var p := Page.new(Vector2(820, 560), "Dress up")
+	p.back = menu.close
+	var s := World.sim as Sim
+	if s:
+		var have := func(prefix: String, always: Array) -> Array: return always + s.unlocked.filter(func(u: String) -> bool: return u.begins_with(prefix)).map(func(u: String) -> String: return u.trim_prefix("collar_"))
+		var heads: Array = ["none"] + s.unlocked.filter(func(u: String) -> bool: return u in ["hat", "crown"])
+		_clothes(p, "Collar", 150.0, "collar", have.call("collar_", ["red"]), "Big plans bring other colours.")
+		_clothes(p, "Head", 214.0, "head", heads, "Nobody asked the cat." if heads.size() > 1 else "Nothing yet. A certain tree still stands.")
+		_clothes(p, "Coat", 278.0, "coat", ["gray", "solid", "tabby", "tuxedo"], "A cat can change its mind. And its coat.")
+	p.button("Back", Vector2(66, 380), menu.close)
+	p.foot = p.text(" ", Vector2(70, 464), 32.0, Ink.RED, 680.0, Ink.PEN)
+	menu.open(p, Vector2(ui.wide * 0.5 - 410.0, 240), 0.7)
+	p.choose(0, false)
+
+
+func _clothes(p: Page, words: String, y: float, key: String, values: Array, hint: String) -> void:
+	var s := World.sim as Sim
+	var r := p.choice(words, Vector2(66, y), 690.0, "", values, values.map(func(v: String) -> String: return {"solid": "plain gray", "hat": "a red hat", "crown": "a paper crown"}.get(v, v)))
+	r.read = func() -> Variant: return s.wear[key]
+	r.store = func(v: Variant) -> void:
+		s.wear[key] = v
+		s.dress()
+	r.hint = hint
+	r.refresh()
+
+
+# --- notes ---
+
+func notes() -> void:
+	var p := Page.new(Vector2(1560, 930), "Today")
+	p.back = ui.go_on
+	p.by_tab = true
+	p.sheet.tape(Vector2(390, 4), -3.0, 130.0)
+	p.sheet.tape(Vector2(1170, 4), 3.0, 130.0)
+	p.text(clock_words(), Vector2(270, 58), 32.0)
+	var s := World.sim as Sim
+	if s == null:
+		menu.open(p, Vector2(ui.wide * 0.5 - 780.0, 70), -0.4)
+		return
+	var y := 134.0
+	for w in s.wishes.today: y += _wish(p, w, Vector2(70, y), 640.0, 40.0) + 22.0
+	var m := s.mischief
+	p.text("So far", Vector2(70, 640), 36.0, Ink.RED, 0.0, Ink.CRAYON)
+	p.text(m.title(), Vector2(70, 682), 54.0, Ink.BLUE, 0.0, Ink.PEN)
+	p.text("%d points" % m.today + (". Best: %s" % m.best.words if not m.best.is_empty() else ""), Vector2(72, 748), 31.0, Ink.LEAD, 640.0)
+	p.text("Big plans", Vector2(790, 60), 44.0, Ink.RED, 0.0, Ink.CRAYON)
+	y = 130.0
+	for w: Dictionary in s.wishes.plans.values(): y += _wish(p, w, Vector2(790, y), 700.0, 28.0) + 9.0
+	p.button("Back to work", Vector2(70, 840), ui.go_on)
+	menu.open(p, Vector2(ui.wide * 0.5 - 780.0, 70), -0.4)
+
+
+## One line with a box. Returns its height.
+func _wish(p: Page, w: Dictionary, at: Vector2, wide: float, letters: float) -> float:
+	var box := Ink.drawing(&"tick_box", letters * 0.68, Ink.LEAD, Ink.PENCIL, 1.0)
+	box.position = at + Vector2(0, letters * 0.14)
+	p.sheet.add_child(box)
+	var words: String = w.words
+	if int(w.n) > 1 and not w.done: words += "  {%d of %d}" % [w.have, w.n]
+	var i := p.text(words, at + Vector2(letters * 1.15, 0), letters, Ink.LEAD if w.done else Ink.BLUE, wide - letters * 1.15, Ink.PEN)
+	i.modulate.a = 0.6 if w.done else 1.0
+	if w.done:
+		var ok := Ink.new("✓", letters * 1.5, Ink.RED, Ink.CRAYON, {"weight": 1.4})
+		ok.position = at + Vector2(-2, -letters * 0.42)
+		p.sheet.add_child(ok)
+	return i.size.y
+
+
+# --- diary ---
+
+func diary(page: Dictionary) -> void:
+	var p := Page.new(Vector2(900, 900), "Day %d" % page.day, Paper.LEFT)
+	p.back = ui.go_on
+	p.sheet.ruled(50.0, 118.0)
+	var y := 124.0
+	var wait := 0.5
+	for l: String in page.lines:
+		var i := Ink.new(l, 38.0, Ink.BLUE, Ink.PEN, {"wide": 750.0, "gap": 50.0 / 38.0})
+		i.position = Vector2(78, y)
+		p.sheet.add_child(i)
+		wait = i.write_in(clampf(i.written.length / 1500.0, 0.4, 1.3), wait)
+		y += i.written.lines * 50.0
+	var s := Sticker.new(page.title, page.points, "you are", [0, 1, 1, 2, 2, 3, 3, 4, 4, 4][page.rank])
+	s.position = Vector2(860.0 - s.size.x, 740.0)
+	p.sheet.add_child(s)
+	s.modulate.a = 0.0
+	var t := s.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	t.tween_interval(wait)
+	t.tween_callback(func() -> void:
+		s.rotation = -0.07
+		s.scale = Vector2.ONE * 1.8
+		Sfx.ui(&"ui_sticker"))
+	t.tween_property(s, ^"modulate:a", 1.0, 0.05)
+	t.parallel().tween_property(s, ^"scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	p.button("Good night", Vector2(78, 810), ui.go_on)
+	menu.open(p, Vector2(ui.wide * 0.5 - 450.0, 84), 0.8)
+	Sfx.ui(&"ui_title")
 
 
 # --- settings ---

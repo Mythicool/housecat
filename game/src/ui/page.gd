@@ -85,6 +85,7 @@ var sheet: Paper
 var rows: Array[Row] = []
 var chosen := -1
 var back: Callable               ## what Escape does here
+var by_tab := false              ## the key for the notes closes it too
 var foot: Ink
 var typing: Row
 var _dragged: Row

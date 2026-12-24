@@ -28,7 +28,7 @@ class Shape extends RefCounted:
 static var _shapes := {}
 
 
-## o: wide (wrap at this width, 0 = never), align (0 left, 0.5 middle, 1 right), weight (thickness of the pen, 1 = usual), gap (between lines), seed, loose (how unsteady the hand is)
+## o: wide (wrap at this width, 0 = never), align (0 left, 0.5 middle, 1 right), weight (thickness of the pen, 1 = usual), gap (between lines), seed, pale (what {these words} are multiplied with), loose (how unsteady the hand is)
 static func write(text: String, size: float, o := {}) -> Written:
 	var out := Written.new()
 	var k: float = size / EM
@@ -43,6 +43,7 @@ static func write(text: String, size: float, o := {}) -> Written:
 	var c: PackedColorArray = []
 	var way := 0.0
 	var pale := false
+	var faint: Color = o.get("pale", Color(1, 1, 1, 0.55))
 	for row: String in rows:
 		var w := measure(row, size)
 		out.ends.append(w)
@@ -64,7 +65,7 @@ static func write(text: String, size: float, o := {}) -> Written:
 				uv.append_array(Transform2D(0.0, Vector2(way, 0.0)) * s.uv)
 				var tone: PackedColorArray = []
 				tone.resize(s.points.size())
-				tone.fill(Color(1, 1, 1, 0.55) if pale else Color.WHITE)
+				tone.fill(faint if pale else Color.WHITE)
 				c.append_array(tone)
 				way += s.way
 			else: way += LIFT

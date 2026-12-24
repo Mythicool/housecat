@@ -5,4 +5,5 @@ static func steps() -> Array:
 		var ui := Ui.new()
 		World.ui = ui
 		World.main.add_child(ui)
+		await ui.warm_up()
 		World.booted.connect(ui.begin, CONNECT_ONE_SHOT)}]

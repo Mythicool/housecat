@@ -4,9 +4,9 @@ extends Camera3D
 
 ## [from, to, looks at, angle, seconds]
 const SHOTS := [
-	[Vector3(-0.35, 0.72, 3.15), Vector3(-1.05, 0.66, 3.05), Vector3(-1.75, 0.66, 4.80), 46.0, 26.0],
-	[Vector3(-2.05, 0.95, 3.75), Vector3(-1.80, 0.72, 3.80), Vector3(-1.45, 0.58, 4.80), 40.0, 22.0],
-	[Vector3(-5.6, 0.40, 3.9), Vector3(-4.6, 0.55, 3.9), Vector3(-2.6, 0.85, 0.6), 58.0, 24.0],
+	[Vector3(-2.38, 0.86, 3.62), Vector3(-2.08, 0.76, 3.48), Vector3(-0.75, 0.74, 4.70), 44.0, 26.0],
+	[Vector3(-3.05, 0.58, 2.88), Vector3(-2.72, 0.74, 3.08), Vector3(-0.90, 0.78, 4.30), 46.0, 24.0],
+	[Vector3(-2.00, 0.64, 4.22), Vector3(-2.12, 0.72, 4.00), Vector3(-0.62, 0.74, 4.85), 40.0, 24.0],
 ]
 var _shot := -1
 var _time := 0.0
@@ -35,9 +35,7 @@ func _ready() -> void:
 static func settle_cat() -> void:
 	var cat := World.cat as Cat
 	if cat == null: return
-	for n in Plan.nests:
-		if (n.words as String).contains("window"):
-			cat.teleport((n.at as Transform3D).origin + Vector3.UP * 0.05, PI - 0.5)
+	cat.teleport(Vector3(-0.95, 0.47, 4.70), PI - 0.6)
 	cat.attention = Vector3(-1.9, 1.0, 9.0)
 	await cat.get_tree().create_timer(0.4).timeout
 	if World.state == &"title": cat.acts.rest = &"sit"
@@ -52,6 +50,7 @@ func _next() -> void:
 
 func _process(dt: float) -> void:
 	_time += dt
+	if World.cat: World.cat.acts.stir()          # or it would lie down after a while
 	if _time > _long:
 		_next()
 		return
@@ -61,19 +60,7 @@ func _process(dt: float) -> void:
 	look_at_from_position((s[0] as Vector3).lerp(s[1], u), s[2])
 
 
-## Flies to the camera of the game and goes away.
 func leave() -> void:
-	set_process(false)
 	if World.cat: World.cat.attention = null
-	if World.cam == null:
-		queue_free()
-		return
-	var from := global_transform
-	var wide := fov
-	var t := create_tween()
-	t.tween_method(func(u: float) -> void:
-		global_transform = from.interpolate_with(World.cam.global_transform, u)
-		fov = lerpf(wide, World.cam.fov, u), 0.0, 1.0, 1.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	t.tween_callback(func() -> void:
-		World.cam.make_current()
-		queue_free())
+	if World.cam: World.cam.make_current()
+	queue_free()

@@ -184,7 +184,9 @@ static func dress(collar: StringName, head: StringName) -> void:
 		var wool := KitchenParts.m(k, &"terry", Color(0.96, 0.95, 0.92))
 		var spine := []
 		for i in 9: spine.append(Vector3(0.012 * pow(i / 8.0, 2.0) * 2.2, 0.066 * sin(i / 8.0 * 1.9), 0.044 * pow(i / 8.0, 2.0)))
-		k.tube(spine, func(u: float) -> float: return lerpf(0.030, 0.005, pow(u, 0.8)), HAT, red)
+		var thick := []
+		for i in 9: thick.append(lerpf(0.030, 0.005, pow(i / 8.0, 0.8)))
+		k.tube(spine, thick, HAT, red)
 		var ring := []
 		for i in 25: ring.append(Vector3(cos(i * TAU / 24.0) * 0.029, 0.002, sin(i * TAU / 24.0) * 0.029))
 		k.tube(ring, 0.0075, HAT, wool)

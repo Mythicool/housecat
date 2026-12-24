@@ -1,0 +1,404 @@
+extends Control
+## What you see while you play, as little as possible: one wish on a scrap of paper, keys for what is near, stickers for mischief, a thought of the cat, words of Robin, small signs when a need matters, a ring for the zoomies.
+
+const SIGNS := {&"hunger": &"fish", &"thirst": &"drop", &"sleep": &"moon", &"litter": &"tray", &"coat": &"comb", &"claws": &"claws", &"play": &"ball", &"warmth": &"sun"}
+const MATTERS := 0.62
+const HINTS := [["walk", ["forward", "left", "back", "right"], "Walk. The mouse looks around"], ["jump", ["jump"], "Jump to the place you look at"], ["paw", ["paw"], "Tap to swat. Hold to push. Slowly"], ["notes", ["notes"], "Read what you want today"]]
+
+var ui: Ui
+var cat: Cat
+var cost_usec := 0
+var _note: Paper
+var _note_wish := {}
+var _note_time := 0.0
+var _busy_note := false
+var _prompts := {}               ## action -> [words, node]
+var _low := Control.new()
+var _stickers: Array[Sticker] = []
+var _thought: Ink
+var _said: Ink
+var _signs := {}
+var _ring: Paper
+var _ring_seen := 0.0
+var _hint := 0
+var _hint_way := 0.0
+var _hint_wait := 3.0
+var _wait := 0.0
+var _news: Array = []            ## [words, small words] of notices that wait: a wish came true, something came into the house
+var _news_left := 0.0
+
+
+func _init() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	cat = World.cat as Cat
+	visible = false
+	add_child(_low)
+	_ring = Paper.new(Vector2(46, 46), Paper.RING)
+	_ring.tint = Color(1.0, 0.80, 0.32)
+	_ring.modulate.a = 0.0
+	add_child(_ring)
+	Bus.state_changed.connect(func(s: StringName) -> void: visible = s == &"playing" and (not World.is_test or World.args.has("ui")))
+	Bus.thought.connect(think)
+	Bus.human_said.connect(say)
+	Bus.wish_done.connect(_wish_done)
+	Bus.unlocked.connect(func(_id: StringName, title: String) -> void: _news.append(["Robin has brought", title]))
+	if World.sim:
+		var s := World.sim as Sim
+		s.mischief.scored.connect(func(words: String, points: int, _k: StringName, tags: Array) -> void: stick(words, points, _top(tags, s.mischief.chain)))
+		s.wishes.moved.connect(func(w: Dictionary) -> void: if not w.done: _show_wish(w))
+		s.day_told.connect(_evening)
+
+
+func place() -> void:
+	size = Vector2(ui.wide, 1080.0)
+	_low.position = Vector2(ui.wide * 0.5, 0)
+
+
+static func _top(tags: Array, chain: int) -> String:
+	if chain >= 3: return "%d in a row" % chain
+	return {"eyes": "eye contact", "zoom": "at full speed", "slow": "on purpose", "first": "first time", "seen": "with a witness", "high": "from high up", "many": "all at once"}.get(tags[0] if not tags.is_empty() else "", "")
+
+
+# --- stickers ---
+
+func stick(words: String, points: int, top := "") -> void:
+	if not visible: return
+	_stickers = _stickers.filter(func(s: Variant) -> bool: return is_instance_valid(s) and not s.falling)
+	while _stickers.size() >= 4: (_stickers.pop_front() as Sticker).fall()
+	var s := Sticker.new(words, points, top)
+	var y := 210.0
+	for o in _stickers: y = maxf(y, o.position.y + o.size.y + 16.0)
+	if y + s.size.y > 900.0: y = 210.0
+	s.position = Vector2(ui.wide - 70.0 - s.size.x - randf() * 40.0, y)
+	add_child(s)
+	_stickers.append(s)
+	s.slap()
+
+
+# --- words ---
+
+func think(words: String, seconds: float) -> void:
+	if not visible: return
+	if is_instance_valid(_thought): _thought.queue_free()
+	_thought = Ink.new(words, 38.0, Ink.CHALK, Ink.PEN, {"wide": 900.0, "align": 0.5, "weight": 1.2}).outlined()
+	_thought.position = Vector2(-_thought.size.x * 0.5, 1052.0 - _thought.size.y)
+	_low.add_child(_thought)
+	var t := _thought.create_tween()
+	t.tween_interval(maxf(seconds, 2.0 + words.length() * 0.055))
+	t.tween_property(_thought, ^"modulate:a", 0.0, 0.5)
+	t.tween_callback(_thought.queue_free)
+	_thought.write_in(minf(words.length() * 0.018, 0.9))
+
+
+## Robin speaks. Words that the cat knows come in capitals, the rest is blah.
+func say(words: String, mood: StringName, _at: Vector3) -> void:
+	if not visible or not Cfg.v("game/subtitles"): return
+	if is_instance_valid(_said): _said.queue_free()
+	var tint: Color = {&"angry": Color(1.0, 0.80, 0.62), &"happy": Color(1.0, 0.92, 0.62), &"baby_talk": Color(1.0, 0.86, 0.90)}.get(mood, Color(1.0, 0.94, 0.74))
+	_said = Ink.new(heard(words), 40.0, tint, Ink.PEN, {"wide": 1000.0, "align": 0.5, "weight": 1.35, "pale": Color(0.78, 0.76, 0.74)}).outlined()
+	_said.position = Vector2(-_said.size.x * 0.5, 996.0 - _said.size.y)
+	_low.add_child(_said)
+	var t := _said.create_tween()
+	t.tween_interval(1.8 + words.length() * 0.06)
+	t.tween_property(_said, ^"modulate:a", 0.0, 0.4)
+	t.tween_callback(_said.queue_free)
+
+
+static func heard(words: String) -> String:
+	var out: PackedStringArray = []
+	var row := 0
+	for w in words.split(" ", false):
+		if w == w.to_upper() and w != w.to_lower():
+			out.append(w)
+			row = 0
+		else:
+			row += 1
+			var end := w.right(1) if w.right(1) in [".", "!", "?", ","] else ""
+			if row <= 3: out.append("{blah%s}" % end)
+	return " ".join(out)
+
+
+# --- the note with one wish ---
+
+## A new morning: the note begins with something fresh.
+func new_note() -> void:
+	_note_wish = {}
+	_news.append(["A new day", "five new wishes, see your notes"])
+
+
+func _show_wish(w: Dictionary) -> void:
+	if _busy_note: return
+	_note_wish = w
+	_note_time = 0.0
+	var words: String = w.words
+	var i := Ink.new(words, 31.0, Ink.BLUE, Ink.PEN, {"wide": 300.0, "gap": 0.94})
+	var many: bool = int(w.n) > 1
+	var fresh := _note == null
+	if _note: _note.queue_free()
+	_note = Paper.new(Vector2(maxf(i.size.x + 62.0, 240.0), i.size.y + (62.0 if many else 38.0)), Paper.NOTE, Paper.BOTTOM, 6.0)
+	i.position = Vector2(30, 20)
+	_note.add_child(i)
+	if many:
+		var n := Ink.new("%d of %d" % [w.have, w.n], 25.0, Ink.RED, Ink.PENCIL, {"seed": 4})
+		n.position = Vector2(30, 22.0 + i.size.y)
+		_note.add_child(n)
+	_note.tape(Vector2(_note.size.x * 0.5, 3.0), 3.0, 84.0)
+	_note.rotation_degrees = -1.6
+	_note.position = Vector2(38, 34)
+	add_child(_note)
+	if fresh: i.write_in()
+
+
+func _wish_done(id: StringName, words: String) -> void:
+	if not visible: return
+	var big := false
+	for r: Array in WishList.BIG: if r[0] == String(id): big = true
+	if big: _news.push_front(["A big plan is done", words])
+	_busy_note = false
+	_show_wish({"id": String(id), "words": words, "n": 1, "have": 1, "done": true})
+	_busy_note = true
+	Sfx.ui(&"ui_wish")
+	var i := _note.get_child(0) as Ink
+	for l in i.written.lines:
+		var s := Ink.drawing(&"under", 13.0, Ink.RED, Ink.CRAYON, 1.6)
+		s.scale.x = (i.written.ends[l] + 16.0) / s.size.x
+		s.position = i.position + Vector2(-8.0, 16.0 + l * 31.0 * 0.94)
+		_note.add_child(s)
+		s.write_in(0.25, 0.25 + l * 0.22)
+	var ok := Ink.new("✓", 80.0, Ink.RED, Ink.CRAYON, {"weight": 1.5})
+	ok.position = Vector2(_note.size.x - 58.0, _note.size.y - 74.0)
+	_note.add_child(ok)
+	ok.write_in(0.25, 0.7)
+	var note := _note
+	var t := note.create_tween()
+	t.tween_interval(3.2)
+	t.tween_property(note, ^"position:y", -note.size.y - 60.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	t.tween_callback(func() -> void:
+		_busy_note = false
+		_note_wish = {}
+		_note = null
+		note.queue_free())
+
+
+func _next_wish(dt: float) -> void:
+	_note_time += dt
+	if _busy_note or World.sim == null: return
+	if not _note_wish.is_empty() and _note_time < 45.0: return
+	var list := (World.sim as Sim).wishes.left()
+	if list.is_empty():
+		if _note: _note.queue_free()
+		_note = null
+		return
+	var i := 0
+	for k in list.size(): if list[k].id == _note_wish.get("id", ""): i = (k + 1) % list.size()
+	_show_wish(list[i])
+
+
+# --- keys for what is near ---
+
+func new_keys() -> void:
+	for a: String in _prompts: (_prompts[a][1] as Node).queue_free()
+	_prompts.clear()
+
+
+func _find_prompts() -> void:
+	var want := {}
+	var use := cat.get_node_or_null("Use") as CatUse
+	var mouth := cat.get_node_or_null("Mouth") as CatMouth
+	var paw := cat.get_node_or_null("Paw") as CatPaw
+	if _hint < HINTS.size() and _hint_wait <= 0.0: want["hint"] = HINTS[_hint][2]
+	if cat.acts.is_busy(): want["use"] = "Stop"
+	elif use and use.words() != "": want["use"] = use.words()
+	if is_instance_valid(cat.holding): want["mouth"] = "Drop the " + _name(cat.holding)
+	elif mouth and is_instance_valid(mouth.near): want["mouth"] = "Take the " + _name(mouth.near)
+	if Cfg.v("game/hints") and paw and _hint > 2 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
+	if cat.energy_burst >= 1.0 and not cat.zooming and cat.mode == Cat.Mode.GROUND and _ring_seen < 9.0: want["zoomies"] = "Zoomies!"
+	var changed := false
+	for a: String in _prompts.keys():
+		if want.get(a, "") == _prompts[a][0]: continue
+		(_prompts[a][1] as Node).queue_free()
+		_prompts.erase(a)
+		changed = true
+	for a: String in want:
+		if _prompts.has(a): continue
+		_prompts[a] = [want[a], _prompt(a, want[a])]
+		changed = true
+	if changed: _line_up()
+
+
+static func _name(n: Node) -> String: return String((n as Prop).kind).replace("_", " ") if n is Prop else "thing"
+
+
+func _prompt(action: String, words: String) -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var x := 0.0
+	var done := {}
+	for a: String in (HINTS[_hint][1] if action == "hint" else [action]):
+		var word := KeyCap.word(a)
+		if done.has(word): continue
+		done[word] = true
+		var k := KeyCap.with(word, 42.0)
+		k.position.x = x
+		c.add_child(k)
+		x += k.size.x + 6.0
+	var i := Ink.new(words, 35.0, Ink.CHALK, Ink.PEN, {"weight": 1.15}).outlined()
+	i.position = Vector2(x + 8.0, 4.0)
+	c.add_child(i)
+	c.size = Vector2(x + 8.0 + i.size.x, 44.0)
+	_low.add_child(c)
+	c.modulate.a = 0.0
+	c.create_tween().tween_property(c, ^"modulate:a", 1.0, 0.12)
+	return c
+
+
+## One below the other at the right side of the cat, so the cat itself stays free.
+func _line_up() -> void:
+	var y := 930.0
+	for a: String in ["zoomies", "paw", "mouth", "use", "hint"]:
+		if not _prompts.has(a): continue
+		(_prompts[a][1] as Control).position = Vector2(300.0, y)
+		y -= 56.0
+
+
+# --- the first minutes ---
+
+func _learned(what: String) -> int: return int((World.sim as Sim).hints.get(what, 0)) if World.sim else 99
+
+
+func _learn(what: String) -> void:
+	if World.sim: (World.sim as Sim).hints[what] = _learned(what) + 1
+
+
+func _teach(dt: float) -> void:
+	_hint_wait -= dt
+	while _hint < HINTS.size() and (_learned(HINTS[_hint][0]) > 0 or not Cfg.v("game/hints")): _hint += 1
+	if _hint >= HINTS.size() or _hint_wait > 0.0: return
+	var ok := false
+	match HINTS[_hint][0]:
+		"walk":
+			_hint_way += absf(cat.speed) * dt
+			ok = _hint_way > 2.5
+		"jump": ok = cat.mode == Cat.Mode.LEAP
+		"paw": ok = (cat.get_node("Paw") as CatPaw).is_working()
+	if ok: _hint_done()
+
+
+func _hint_done() -> void:
+	Sfx.ui(&"ui_tick")
+	_learn(HINTS[_hint][0])
+	_hint += 1
+	_hint_wait = 4.0
+
+
+# --- signs, ring, notices ---
+
+func _find_signs() -> void:
+	var n := (World.sim as Sim).needs if World.sim else null
+	if n == null: return
+	var list: Array = n.value.keys().filter(func(k: StringName) -> bool: return n.value[k] > (MATTERS - 0.1 if _signs.has(k) else MATTERS))
+	list.sort_custom(func(a: StringName, b: StringName) -> bool: return n.value[a] > n.value[b])
+	list = list.slice(0, 3)
+	for k: StringName in _signs.keys():
+		if list.has(k): continue
+		var s: Paper = _signs[k]
+		var t := s.create_tween()
+		t.tween_property(s, ^"modulate:a", 0.0, 0.4)
+		t.tween_callback(s.queue_free)
+		_signs.erase(k)
+	for i in list.size():
+		var k: StringName = list[i]
+		if not _signs.has(k):
+			var s := Paper.new(Vector2(74, 74), Paper.SCRAP)
+			var high: float = 40.0 if Doodles.shape_of(SIGNS[k]).x < 21.0 else 30.0
+			var d := Ink.drawing(SIGNS[k], high, Ink.LEAD, Ink.PEN, 1.5)
+			d.position = (s.size - d.size) * 0.5
+			s.add_child(d)
+			s.modulate.a = 0.0
+			s.create_tween().tween_property(s, ^"modulate:a", 1.0, 0.4)
+			add_child(s)
+			_signs[k] = s
+		var p: Paper = _signs[k]
+		p.position = Vector2(44.0 + i * 88.0, 966.0)
+		(p.get_child(0) as Ink).color = Ink.LEAD.lerp(Ink.RED, smoothstep(0.7, 0.9, n.value[k]))
+
+
+func _show_ring(dt: float) -> void:
+	var full := cat.energy_burst if not cat.zooming else cat.zoom_left / 15.0
+	_ring_seen = _ring_seen + dt if full >= 1.0 else 0.0
+	var on := cat.zooming or full > 0.72 and _ring_seen < 9.0 and cat.mode != Cat.Mode.CARRIED
+	_ring.modulate.a = move_toward(_ring.modulate.a, 0.9 if on else 0.0, dt * 2.0)
+	_ring.visible = _ring.modulate.a > 0.01
+	if not _ring.visible: return
+	var cam := get_viewport().get_camera_3d()
+	var p := cat.global_position + Vector3.UP * 0.36
+	if cam == null or cam.is_position_behind(p): return
+	_ring.position = _ring.position.lerp(cam.unproject_position(p) / ui.root.scale.x + Vector2(70, -62), 1.0 - exp(-dt * 14.0))
+	_ring.fill(full)
+	_ring.scale = Vector2.ONE * (1.0 + (0.10 * sin(_ring_seen * 9.0) if full >= 1.0 else 0.0))
+
+
+func _tell_news(dt: float) -> void:
+	_news_left -= dt
+	if _news_left > 0.0 or _news.is_empty(): return
+	_news_left = 5.0
+	var n: Array = _news.pop_front()
+	var a := Ink.new(n[0], 54.0, Ink.BLUE, Ink.PEN, {"weight": 1.3})
+	var b := Ink.new(n[1], 34.0, Ink.RED, Ink.PEN, {"wide": 640.0, "align": 0.5})
+	var p := Paper.new(Vector2(maxf(a.size.x, b.size.x) + 110.0, a.size.y + b.size.y + 58.0), Paper.NOTE, Paper.LEFT | Paper.RIGHT)
+	a.position = Vector2((p.size.x - a.size.x) * 0.5, 22.0)
+	b.position = Vector2((p.size.x - b.size.x) * 0.5, 28.0 + a.size.y)
+	p.add_child(a)
+	p.add_child(b)
+	p.rotation_degrees = randf_range(-1.4, 1.4)
+	p.position = Vector2((ui.wide - p.size.x) * 0.5, -p.size.y - 60.0)
+	add_child(p)
+	a.write_in(0.5, 0.3)
+	b.write_in(0.7, 0.7)
+	Sfx.ui(&"ui_note")
+	var t := p.create_tween()
+	t.tween_property(p, ^"position:y", 92.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_interval(3.6)
+	t.tween_property(p, ^"position:y", -p.size.y - 80.0, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_callback(p.queue_free)
+
+
+# --- the evening ---
+
+## The diary waits until the cat has finished its present crime.
+func _evening(page: Dictionary) -> void:
+	for i in 40:
+		if World.state == &"playing" and cat.mode == Cat.Mode.GROUND and not cat.zooming and (World.sim as Sim).mischief.chain == 0: break
+		await get_tree().create_timer(0.5).timeout
+	if World.state == &"playing" and visible: ui.show_diary(page)
+
+
+# --- every picture ---
+
+func _process(dt: float) -> void:
+	if not visible or cat == null: return
+	var t0 := Time.get_ticks_usec()
+	_show_ring(dt)
+	_tell_news(dt)
+	_next_wish(dt)
+	_teach(dt)
+	_wait -= dt
+	if _wait <= 0.0:
+		_wait = 0.12
+		_find_prompts()
+		_find_signs()
+	cost_usec = Time.get_ticks_usec() - t0
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not visible or e.is_echo(): return
+	if e.is_action_pressed(&"notes"):
+		if _hint < HINTS.size() and HINTS[_hint][0] == "notes": _hint_done()
+		else: _learn("notes")
+		get_viewport().set_input_as_handled()
+		ui.show_notes()
+	elif e.is_action_released(&"paw") and cat.get_node("Paw").get("target"): _learn("pushes")

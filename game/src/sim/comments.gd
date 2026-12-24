@@ -74,7 +74,7 @@ const LINES := {
 	"hairball": ["a gift. from inside", "you made this yourself", "not on the tiles. never on the tiles"],
 	"accident": ["the litter box was far away. emotionally", "the shoe had it coming", "nobody discuss this"],
 	# --- situations
-	"+eyes": ["you looked Robin in the eye", "eye contact was made", "without blinking", "a statement", "you both knew it would happen", "she who blinks, sweeps", "power move"],
+	"+eyes": ["you looked Robin in the eye", "eye contact was made", "without blinking", "a statement", "you both knew it would happen", "who blinks, sweeps", "power move"],
 	"+slow": ["slowly. on purpose", "one centimetre at a time", "nobody can prove intent", "patience is a skill", "the long goodbye"],
 	"+seen": ["there was a witness", "Robin saw that", "in front of everyone", "act surprised", "look at the plant. blame the plant"],
 	"+zoom": ["you cannot steer at this speed", "collateral", "it was in the racing line", "too fast to feel sorry", "brakes: theoretical"],

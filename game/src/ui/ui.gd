@@ -12,6 +12,7 @@ var menu: Menu
 var pages: Pages
 var hud: Node                    ## notes, prompts and stickers while you play
 var title: TitleView
+var eyes: Eyelids
 var cost_usec := 0
 
 
@@ -31,12 +32,29 @@ func _ready() -> void:
 	menu = Menu.new(self)
 	root.add_child(menu)
 	menu.make_veil(self)
+	eyes = Eyelids.new()
+	add_child(eyes)
 	pages = Pages.new(self)
 	get_viewport().size_changed.connect(_fit)
 	_fit()
 	Cfg.changed.connect(func(k: String) -> void:
 		if k in ["video/fullscreen", "video/vsync"]: use_screen())
 	for p: Node in Sfx._flat: p.process_mode = Node.PROCESS_MODE_ALWAYS      # paper and pencil can be heard while the game rests
+
+
+## Shaders are made at their first use, and that takes up to a tenth of a second. So everything is drawn once behind the loading screen.
+func warm_up() -> void:
+	eyes.half(0.3)
+	menu.veil(true)
+	var all := Control.new()
+	root.add_child(all)
+	for kind in 7: all.add_child(Paper.new(Vector2(60, 40), kind))
+	var i := Ink.new("a", 30.0, Ink.CHALK).outlined()
+	all.add_child(i)
+	for n in 3: await get_tree().process_frame
+	all.queue_free()
+	eyes.half(0.0)
+	menu.veil(false)
 
 
 func _fit() -> void:
@@ -81,24 +99,44 @@ func show_title() -> void:
 	pages.title()
 
 
-## From the title into the game.
+## From the title into the game: the eyes close, and open again in the cat bed.
 func play() -> void:
 	menu.close_all()
+	await eyes.shut(0.7)
 	menu.veil(false)
+	if World.sim and World.sim.has_method(&"wake_up"): World.sim.call(&"wake_up")          # sets the hour and the day
+	elif World.clock: World.clock.set_time(7.2, 1)
 	if title: title.leave()
 	title = null
-	World.set_state(&"playing")
+	if World.cat:
+		for n in Plan.nests:
+			if (n.words as String).contains("your bed"): World.cat.teleport((n.at as Transform3D).origin + Vector3.UP * 0.03, (n.at as Transform3D).basis.get_euler().y)
+		World.cat.acts.rest = &"loaf"
 	if World.clock:
 		World.clock.speed = 1.0
 		World.clock.running = true
+	await get_tree().create_timer(0.5).timeout          # the house needs a moment to get used to the new light
+	World.set_state(&"playing")
+	eyes.open(1.6)
 
 
 func pause() -> void:
+	_rest(pages.pause)
+
+
+## A page over the resting game: the notes of the day (key Tab).
+func show_notes() -> void: _rest(pages.notes)
+
+
+func show_diary(page: Dictionary) -> void: _rest(pages.diary.bind(page))
+
+
+func _rest(open: Callable) -> void:
 	if World.state != &"playing": return
 	World.set_state(&"paused")
 	get_tree().paused = true
 	menu.veil(true)
-	pages.pause()
+	open.call()
 
 
 func go_on() -> void:

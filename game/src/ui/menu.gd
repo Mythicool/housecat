@@ -11,6 +11,7 @@ var _hold_way := Vector2i.ZERO
 var _veil: ColorRect
 var _mat := ShaderMaterial.new()
 var _before: Array[Page] = []
+var _fade: Tween
 
 
 func _init(of: Node) -> void:
@@ -35,7 +36,9 @@ func veil(on: bool, side := 0.0) -> void:
 	if on: _mat.set_shader_parameter(&"side", side)
 	if on and not _veil.visible: _mat.set_shader_parameter(&"amount", 0.0)
 	_veil.visible = true
+	if _fade: _fade.kill()
 	var t := create_tween()
+	_fade = t
 	t.tween_property(_mat, ^"shader_parameter/amount", 1.0 if on else 0.0, 0.25)
 	if not on: t.tween_callback(_veil.hide)
 
@@ -92,7 +95,7 @@ func _input(e: InputEvent) -> void:
 	var used := true
 	var name_row := page.chosen >= 0 and page.rows[page.chosen].kind == &"name" and e is InputEventKey
 	if e.is_action_pressed(&"ui_accept") or e.is_action_pressed(&"use") and not e is InputEventJoypadButton and not name_row: page.press()
-	elif e.is_action_pressed(&"ui_cancel") or e.is_action_pressed(&"pause"):
+	elif e.is_action_pressed(&"ui_cancel") or e.is_action_pressed(&"pause") or page.by_tab and e.is_action_pressed(&"notes"):
 		if page.back.is_valid(): page.back.call()
 	else: used = false
 	if used: get_viewport().set_input_as_handled()

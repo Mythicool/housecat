@@ -7,6 +7,7 @@ func go() -> void:
 	if only.has("letters"): await letters()
 	if only.has("pages"): await pages()
 	if only.has("game"): await game()
+	if only.has("play"): await play()
 
 
 func _back(tone := Color(0.30, 0.27, 0.24)) -> ColorRect:
@@ -128,3 +129,47 @@ func tap(action: String) -> void:
 	await wait(2)
 	release(action)
 	await wait(2)
+
+
+## The screen while one plays: stickers, thought, subtitles, note, prompts, signs, then notes, clothes and diary. Needs the whole game and --ui.
+func play() -> void:
+	var ui := World.ui as Ui
+	var s := World.sim as Sim
+	s.alive = true
+	World.set_state(&"playing")
+	s._morning()
+	s.needs.frozen = true
+	World.clock.set_time(13.0)
+	var list: Array[Image] = []
+	await secs(2.5)
+	list.append(await picture(1280))
+	s.needs.value[&"hunger"] = 0.95
+	s.needs.value[&"play"] = 0.7
+	World.cat.energy_burst = 1.0
+	for n in 3:
+		ui.hud.stick(Comments.pick(["broke", "spilled", "fell"][n], ["mug", "milk", "book"][n], [["eyes"], [], ["chain"]][n], ["favourite mug", "milk", "book"][n]), [96, 14, 41][n], ["eye contact", "", "3 in a row"][n])
+		await secs(0.3)
+	Bus.thought.emit("There is a bird. There is glass. Rude.", 4.0)
+	Bus.human_said.emit("oh no SMOKEY not the good mug OFF the TABLE!", &"angry", Vector3.ZERO)
+	await secs(1.2)
+	list.append(await picture(1280))
+	await secs(2.75)
+	list.append(await picture(1280))
+	Bus.wish_done.emit(&"mug", s.wishes.today[0].words)
+	await secs(1.8)
+	list.append(await picture(1280))
+	s.wishes.today[1].done = true
+	s.wishes.plans["mugs"].have = 4
+	s.wishes.plans["quit"].done = true
+	s.mischief.today = 320
+	s.mischief.best = {"words": "CRASH. favourite mug", "points": 96, "what": "favourite mug"}
+	s.mischief.count = 9
+	s.mischief.longest = 4
+	for what: Callable in [ui.show_notes, ui.show_diary.bind(Diary.write(s)), ui._rest.bind(ui.pages.dress)]:
+		what.call()
+		await secs(1.0 if list.size() != 5 else 9.0)
+		list.append(await picture(1280))
+		ui.go_on()
+		await wait(4)
+	paste("ui_play", list, 2)
+	expect(list.size() == 7, "all pages were drawn")
