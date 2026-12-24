@@ -2,6 +2,8 @@ class_name Puddle
 extends MeshInstance3D
 ## A liquid on the ground (group "mess"). It grows, shines, dries in some minutes, and can be wiped away with clean(share).
 
+const SHADER := preload("res://shaders/props/puddle.gdshader")       ## held for ever, or the first spill builds it again
+
 var kind: StringName
 var surf: StringName = &"wood"
 var liters := 0.0
@@ -18,7 +20,7 @@ func begin(at: Vector3, on: StringName) -> void:
 	var p := PlaneMesh.new()
 	p.size = Vector2(1.5, 1.5)
 	mesh = p
-	_mat.shader = load("res://shaders/props/puddle.gdshader")
+	_mat.shader = SHADER
 	_mat.set_shader_parameter("liquid", k[0])
 	_mat.set_shader_parameter("murk", k[1])
 	_mat.set_shader_parameter("soak", 1.0 if surf in [&"carpet", &"fabric"] else 0.0)

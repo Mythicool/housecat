@@ -21,6 +21,10 @@ const KINDS := {
 	&"kibble": [Color(0.45, 0.26, 0.13), Color(0.55, 0.33, 0.17), Vector3(0.0095, 0.0060, 0.0095), 0.8, 0.2, 0.0], &"feathers": [Color(0.95, 0.94, 0.92), Color(0.85, 0.83, 0.80), Vector3(0.0180, 0.0010, 0.0060), 0.9, 0.1, 0.0],
 }
 
+## Held for ever: with load() the last grain took its shader along, and the next break built it again (50 ms).
+const GRAIN := preload("res://shaders/props/grain.gdshader")
+const MOUND := preload("res://shaders/props/mound.gdshader")
+
 static var _meshes := {}
 static var _heaps := {}           ## kind -> [MultiMesh, Mound or null], see template()
 var kind: StringName
@@ -113,7 +117,7 @@ static func _new(of: StringName, count: int, at: Vector3) -> Grains:
 	var k: Array = KINDS.get(of, KINDS[&"clay_dust"])
 	if count > 0: g.multimesh = _multi(of, count)
 	var m := g._mat
-	m.shader = load("res://shaders/props/grain.gdshader")
+	m.shader = GRAIN
 	m.set_shader_parameter("born", World._time)
 	m.set_shader_parameter("life", k[5])
 	m.set_shader_parameter("rough", k[3])
@@ -221,7 +225,7 @@ class Mound extends MeshInstance3D:
 			var t := TAU * i / SIDES
 			_wave.append(1.0 + 0.13 * sin(t * 2.0 + a) + 0.08 * sin(t * 3.0 + a * 2.7) + 0.05 * sin(t * 7.0 + a * 5.1))
 		var k: Array = KINDS[of]
-		_mat.shader = load("res://shaders/props/mound.gdshader")
+		_mat.shader = MOUND
 		_mat.set_shader_parameter("dark", k[0])
 		_mat.set_shader_parameter("light", k[1])
 		_mat.set_shader_parameter("grain", maxf((k[2] as Vector3).x, 0.0022))
