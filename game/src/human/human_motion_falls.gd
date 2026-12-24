@@ -191,24 +191,37 @@ func get_up() -> void:
 	a[P.TURN].z = -0.20 * sf
 	a[P.LOW].z = 0.16 * sf
 	a[P.HIPS].x = 0.05 * sf
-	leg_to(a, near, Vector3(home.x * sn, 0.120, home.z - 0.10), Vector3(0.25 * sn, 1.0, -0.4), 0.15)
-	leg_to(a, far, Vector3(-0.02 * sf, 0.075, -0.06), Vector3(1.0 * sf, 0.35, -0.3), 0.7)
 	a[P.FREE] = Vector3.ONE
 	var b := body(0.300, BACK - 0.06, -0.42, -0.30, -0.16, 0.45)
 	b[P.TURN].z = -0.18 * sf
 	b[P.LOW].z = 0.12 * sf
 	b[P.HIPS].x = 0.05 * sf
-	leg_to(b, far, Vector3(0.00, 0.085, 0.26), Vector3(0.75 * sf, 0.0, -0.7), -0.6)
 	b[P.FREE][far] = 1.0
 	var c := body(0.475, 0.12, -0.30, -0.20, -0.10, 0.30)
-	leg_to(c, far, Vector3(0.085 * sf, 0.105, 0.50), Vector3(0.10 * sf, -0.55, -1.0), -1.15)
 	c[P.FREE][far] = 1.0
 	var d := body(0.690, 0.10, -0.58, -0.22, -0.10, 0.50)
-	leg_to(d, far, Vector3(0.10 * sf, 0.170, 0.24), Vector3(0.10 * sf, 0.0, -1.0), -0.60)
 	d[P.FREE][far] = 1.0
 	var e := body(0.842, 0.055, -0.24, -0.12, -0.05, 0.22)
 	motion.poses.move([[0.46, a, Quaternion.IDENTITY], [0.86, b, Quaternion.IDENTITY], [1.18, c, Quaternion.IDENTITY], [1.62, d, Quaternion.IDENTITY], [1.95, e, Quaternion.IDENTITY], [2.35, P.stand(), Quaternion.IDENTITY]])
 	long = 2.35
+	var now := motion.rig.ankle
+	_walk_in = [
+		[near, 0.0, now[near], Vector3(0.25 * sn, 1.0, 0.0), 1.2], [near, 0.30, Vector3(home.x * 1.3 * sn, 0.150, home.z - 0.22), Vector3(0.25 * sn, 1.0, -0.3), 0.35], [near, 0.52, Vector3(home.x * sn, 0.085, home.z), Vector3(0.2 * sn, 0.6, -0.8), 0.05],
+			[near, 0.90, Vector3(home.x * sn, 0.080, home.z), Vector3(0.1 * sn, 0.3, -1.0), 0.0],
+		[far, 0.0, now[far], Vector3(0.25 * sf, 1.0, 0.0), 1.2], [far, 0.46, Vector3(0.02 * sf, 0.080, -0.10), Vector3(1.0 * sf, 0.45, -0.3), 0.5], [far, 0.80, Vector3(0.03 * sf, 0.085, 0.20), Vector3(0.95 * sf, 0.05, -0.6), -0.5],
+			[far, 1.18, Vector3(0.085 * sf, 0.105, 0.48), Vector3(0.20 * sf, -0.45, -1.0), -1.10], [far, 1.36, Vector3(0.090 * sf, 0.110, 0.46), Vector3(0.10 * sf, -0.30, -1.0), -1.05], [far, 1.62, Vector3(0.100 * sf, 0.160, 0.26), Vector3(0.10 * sf, 0.0, -1.0), -0.60],
+			[far, 1.84, Vector3(home.x * sf, 0.105, home.z + 0.02), Vector3(0.10 * sf, 0.0, -1.0), -0.10], [far, 3.0, Vector3(home.x * sf, 0.080, home.z), Vector3(0.10 * sf, 0.0, -1.0), 0.0]]
+
+
+var _walk_in: Array = []         ## while Robin gets up: [leg, seconds, ankle, where the knee points, pitch of the foot]. Angles alone would take a knee through the floor
+
+func _legs_in(p: PackedVector3Array) -> void:
+	for k in _walk_in.size() - 1:
+		var a: Array = _walk_in[k]
+		var b: Array = _walk_in[k + 1]
+		if a[0] != b[0] or t < a[1] or t >= b[1]: continue
+		var e := smoothstep(0.0, 1.0, (t - a[1]) / (b[1] - a[1])) if b[1] < 2.9 else 1.0
+		leg_to(p, a[0], (a[2] as Vector3).lerp(b[2], e), (a[3] as Vector3).lerp(b[3], e), lerpf(a[4], b[4], e))
 
 
 ## Both arms follow the pose, quickly.
@@ -225,7 +238,7 @@ func _free_hands(seconds: float) -> void:
 ## A hand leans on the floor beside the seat. ahead: metres ahead of the hips.
 func _lean(i: int, out: float, ahead: float) -> void:
 	var s: float = HumanMotionRig.SIDE[i]
-	motion.arms.reach(i, motion._x * Vector3(out * s, 0.050, BACK - ahead), &"down", false)
+	motion.arms.reach(i, motion._x * Vector3(out * s, 0.062, BACK - ahead), &"down", false)
 	motion.arms.palm[i] = FLOOR_PALM
 	motion.arms.grip[i] = 0.06
 
@@ -257,10 +270,10 @@ func on(dt: float, p: PackedVector3Array, x: Transform3D) -> void:
 				motion.feet.glide(x, f if lead == 0 else b, b if lead == 0 else f)
 		&"rise":
 			if t < 0.40: motion.feet.put_down(x)
+			_legs_in(p)
 			if was < 0.05 and t >= 0.05:
 				_lean(lead, 0.33, 0.03)
-				motion.arms.give(1 - lead, HumanMotionArms.HANG, 0.4)
-			if was < 0.62 and t >= 0.62: motion.arms.give(1 - lead, HumanMotionArms.LAP, 0.40)
+			if was < 0.24 and t >= 0.24: motion.arms.give(1 - lead, HumanMotionArms.LAP, 0.40)
 			if was < 1.02 and t >= 1.02: motion.rest_arm(lead, 0.55)
 			if was < 1.72 and t >= 1.72: motion.rest_arm(1 - lead, 0.60)
 	if t < long: return

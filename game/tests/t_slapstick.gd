@@ -247,7 +247,7 @@ func _part_drop() -> void:
 func _part_reasons() -> void:
 	await fresh(OPEN + Vector3(0.4, 0.0, 0.0), PI * 0.5)
 	robin.fall.lucky = true
-	Spills.pour(&"water", OPEN + Vector3(-0.9, 0.3, 0.0), 0.35, Vector3.ZERO, true)
+	Spills.pour(&"water", OPEN + Vector3(-0.75, 0.3, 0.0), 0.45, Vector3.ZERO, true)
 	await rest(1.6)
 	robin.walk([OPEN + Vector3(-2.0, 0.0, 0.0)])
 	await until(func() -> bool: return not slips.is_empty(), 6.0)
@@ -260,7 +260,7 @@ func _part_reasons() -> void:
 		var things := []
 		for k in 5: things.append(Props.make(kind, Transform3D(Basis.IDENTITY, OPEN + Vector3(0.098 if k % 2 == 0 else -0.098, 0.0, 1.35 + k * 0.17)), {}))
 		robin.walk([OPEN + Vector3(0.0, 0.0, 2.4)])
-		await until(func() -> bool: return not slips.is_empty() or robin.way == null, 6.0)
+		await until(func() -> bool: return not slips.is_empty() or not robin.busy(), 6.0)
 		expect(not slips.is_empty() and slips[0][0] == kind, "%s under the foot: %s" % [kind, str(slips)])
 		await until(func() -> bool: return not robin.fall.holds(), 5.0)
 		for p: Prop in things: if is_instance_valid(p): p.vanish()
@@ -272,3 +272,19 @@ func _part_reasons() -> void:
 	await until(func() -> bool: return not slips.is_empty(), 1.5)
 	expect(not slips.is_empty() and slips[0][0] == &"cat", "a cat as a cannon ball: %s" % str(slips))
 	await until(func() -> bool: return not robin.fall.holds(), 5.0)
+
+
+## Numbers of the body over time.
+func _part_trace() -> void:
+	for kind: StringName in [&"sit", &"windmill"]:
+		await fresh(OPEN, 1.5)
+		robin.fall.forced = kind
+		robin.slip(&"puddle")
+		var r := robin.motion.rig
+		var was := ""
+		for i in 330:
+			await get_tree().process_frame
+			if i == 130 and robin.fall.is_down(): robin.stand()
+			var now := "hips %.2f  knees %.2f %.2f  ankles %.2f %.2f  hands %.2f %.2f" % [r.hips_at.y, r.knee[0].y, r.knee[1].y, r.ankle[0].y, r.ankle[1].y, robin.motion.hand_at(0).y, robin.motion.hand_at(1).y]
+			if i % 4 == 0 and now != was: print("  %s %.2f  %s" % [robin.motion.falls.kind, robin.motion.falls.t, now])
+			was = now

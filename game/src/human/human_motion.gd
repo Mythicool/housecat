@@ -462,6 +462,13 @@ func _legs(p: PackedVector3Array) -> void:
 			knee = (free * Vector3.FORWARD).slerp(knee, planted)
 			sole = (low_free * Quaternion(Vector3.RIGHT, k.y)).slerp(sole, planted)
 			toe *= planted
+		if planted < 0.999 and (falls.kind != &"" or posture == &"floor"):       # nothing goes through the floor on its way
+			to.y = maxf(to.y, 0.050)
+			for again in 4:
+				rig.solve(rig.hip[i], to, knee, l.x, l.y, true)
+				var deep := 0.052 - rig.hip[i].y - (rig.q * Vector3(0.0, -l.x, 0.0)).y
+				if deep < 0.0: break
+				knee = (knee + Vector3.UP * (0.15 + deep * 6.0)).normalized()
 		rig.solve(rig.hip[i], to, knee, l.x, l.y, true)
 		rig.leg(i, rig.q, maxf(rig.bend, 0.02), sole, toe)
 		if i == 0: rig.bends.z = rig.bend

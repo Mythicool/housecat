@@ -326,10 +326,14 @@ func is_careful(n: Puddle) -> bool:
 ## A foot comes down at this place while Robin walks.
 func on_foot(at: Vector3) -> void:
 	if _on or human.way == null and not human.is_blind(): return
+	if World.args.has("trace"): print("    foot %s speed %.2f can %s messes %d" % [at.snappedf(0.01), human.speed, can(), human.get_tree().get_nodes_in_group(&"mess").size()])
 	if human.speed < 0.30 or human.style == &"tiptoe" or not can(): return
+	var ahead := -human.global_basis.z
 	for n: Node in human.get_tree().get_nodes_in_group(&"mess"):
-		if not n is Puddle or n.is_queued_for_deletion() or not (n as Puddle).covers(Vector3(at.x, n.global_position.y, at.z)): continue
-		if is_careful(n): continue
+		if not n is Puddle or n.is_queued_for_deletion() or n.global_position.distance_squared_to(at) > 2.0: continue
+		var wet := false
+		for part: float in [0.0, 0.10, 0.18]: wet = wet or (n as Puddle).covers(Vector3(at.x + ahead.x * part, n.global_position.y, at.z + ahead.z * part))         # heel, middle, ball of the foot
+		if not wet or is_careful(n): continue
 		var known: Array = _puddles.get(n.get_instance_id(), [-1000.0, false])
 		var fresh: bool = known[1] and time - float(known[0]) < FRESH
 		if not lucky and randf() > RISKS[0 if fresh else 1] * (1.35 if human.style in [&"hurry", &"chase"] or human.is_blind() else 1.0): continue
@@ -338,10 +342,10 @@ func on_foot(at: Vector3) -> void:
 			_careful[n.get_instance_id()] = true
 			last_puddle = weakref(n)
 			return
-	for p in Props.near(Vector3(at.x, 0.05, at.z), 0.22):
+	for p in Props.near(Vector3(at.x, 0.05, at.z) + ahead * 0.07, 0.22):
 		if p.global_position.y > 0.12 or p.carried or not (p.kind == &"soap" or p.kind in ROLLS): continue
 		var off := p.global_position - at
-		if Vector2(off.x, off.z).length() > 0.085 + p.look.box.size.x * 0.5: continue
+		if absf(off.dot(ahead) - 0.07) > 0.15 + p.look.box.size.x * 0.5 or absf(off.dot(human.global_basis.x)) > 0.055 + p.look.box.size.x * 0.5: continue
 		blamed = p.who == &"cat" or p.is_toy
 		if not slip(&"soap" if p.kind == &"soap" else &"ball", Vector3.ZERO): continue
 		p.shove(p.global_position, (-human.global_basis.z * 3.2 + Vector3.UP * 0.7) * p.mass, p.who)
