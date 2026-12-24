@@ -1,6 +1,7 @@
 extends CatBench
 ## The first minutes, played by somebody who knows nothing: the bot does what the hint on the screen says, tries what the prompts offer, and walks to what lies in sight. One picture every ten seconds.
 ##   TAG=p1 bash tools/gd.sh 330 --resolution 1280x720 -- --auto=t_first --ui --mind --only=start
+## With --title it begins as a person does, from the title on.
 ## Parts: start (three minutes after the eyes open)   bell (the first charm)   pages (keys, notes with the red tab, second leaf)   pad (a button for every key)
 
 var EVERY := float(World.arg("every", "10"))
@@ -153,11 +154,20 @@ func _follow(id: String) -> void:
 
 func _begin() -> void:
 	game_view()
-	World.set_state(&"title")
-	sim.begin_life()
-	sim.hints.clear()
-	_listen()
-	await (World.ui as Ui).play()
+	if World.args.has("title"):                           # as a person begins: title, "A new life", "Wake up"
+		expect(World.state == &"title", "the game begins with the title")
+		await secs(3.0)
+		(World.ui as Ui).menu.page.press()
+		await secs(1.0)
+		_listen()
+		(World.ui as Ui).menu.page.press()
+		await until_(func() -> bool: return World.state == &"playing")
+	else:
+		World.set_state(&"title")
+		sim.begin_life()
+		sim.hints.clear()
+		_listen()
+		await (World.ui as Ui).play()
 	bot = WholeBot.new(self, int(World.arg("seed", "4")))
 	bot.log_it = World.args.has("log")
 	print("  wishes: %s" % ", ".join(sim.wishes.today.map(func(w: Dictionary) -> String: return w.id)))

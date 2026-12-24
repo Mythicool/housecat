@@ -251,7 +251,10 @@ func nonsense() -> void:
 	p.text("Done: %d of %d" % [t.dares.done.size(), Dares.LIST.size()], Vector2(790, y), 34.0, Ink.RED, 0.0, Ink.CRAYON)
 	y += 50.0
 	var old := t.dares.done.keys()
-	for k in old.size(): p.text("%s {day %d}" % [Dares.row(old[k])[1], int(t.dares.done[old[k]])], Vector2(792, y + k * (26.0 if old.size() > 12 else 34.0)), 22.0 if old.size() > 12 else 27.0, Ink.LEAD, 0.0, Ink.PEN)
+	old.reverse()                                        # the newest first, and no more than the page has room for
+	var small := old.size() > 12
+	for k in mini(old.size(), 17): p.text("%s {day %d}" % [Dares.row(old[k])[1], int(t.dares.done[old[k]])], Vector2(792, y + k * (26.0 if small else 34.0)), 22.0 if small else 27.0, Ink.LEAD, 0.0, Ink.PEN)
+	if old.size() > 17: p.text("and %d more" % (old.size() - 17), Vector2(792, y + 17 * 26.0), 22.0, Ink.LEAD, 0.0, Ink.PEN)
 	p.button("Back", Vector2(70, 840), menu.close)
 	menu.open(p, Vector2(ui.wide * 0.5 - 780.0, 70), 0.5)
 
