@@ -12,9 +12,20 @@ _dead() { local p=; { read -r p < "$1/pid"; } 2>/dev/null; if [ -n "$p" ]; then 
 _sweep() { local d; for d in "$TURNS"/*; do if [ -d "$d" ] && _dead "$d"; then rm -rf "$d"; fi; done; }
 _tests_run() { local d; for d in "$TURNS"/[0-9]; do if [ -d "$d" ] && [ ! -f "$d/bench" ]; then return 0; fi; done; return 1; }
 wait_quiet() { while [ -d "$TURNS/quiet" ] && ! _dead "$TURNS/quiet"; do sleep 1; done; }
+# A person plays the finished game: no new test begins for up to 25 minutes, or their game stutters. After that one at a time, in case the game was left open.
+_person_plays() { tasklist //FI "IMAGENAME eq Housecat.exe" //NH 2>/dev/null | grep -qi "housecat.exe"; }
+wait_person() {
+  local t0=$SECONDS said=
+  while _person_plays; do
+    [ -z "$said" ] && { said=1; echo "(somebody plays the finished game, this test waits)"; }
+    if [ $((SECONDS-t0)) -gt 1500 ] && ! _tests_run; then break; fi
+    sleep 12
+  done
+}
 take_turn() {  # take_turn [bench]. The place is given back when the script ends.
   local i t0=$SECONDS places="3 2 1"; [ "$1" = bench ] && places="1 2"; mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT
   while [ -z "$TURN" ]; do
+    [ -z "$OWN_BUILD" ] && wait_person
     _sweep
     if [ -n "$QUIET" ]; then
       if mkdir "$TURNS/quiet" 2>/dev/null; then TURN=quiet; echo $$ > "$TURNS/quiet/pid"; while _tests_run; do sleep 1; _sweep; done; sleep 2; fi
