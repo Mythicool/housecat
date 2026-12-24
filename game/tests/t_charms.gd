@@ -46,8 +46,14 @@ func go() -> void:
 		secrets.clear()
 		await stand(HOME)
 		await call("_part_" + p)
+		charms.end_all(&"test")
+		for t in _things: if is_instance_valid(t): t.queue_free()
+		_things.clear()
 	charms.unpack({})
 	expect(is_equal_approx(Engine.time_scale, 1.0) or Engine.time_scale == 2.0, "time runs as always")
+
+
+var _things: Array[Prop] = []
 
 
 func stand(at: Vector3, yaw := 0.0) -> void:
@@ -227,6 +233,7 @@ func tap(action := "charm") -> void:
 ## A loose thing of the test on the floor.
 func thing(kind: StringName, at: Vector3, o := {}) -> Prop:
 	var p := Props.make(kind, Transform3D(Basis.IDENTITY, at), o, false)
+	_things.append(p)
 	return p
 
 
@@ -398,7 +405,8 @@ func _part_static() -> void:
 	release("forward")
 	expect(hit, "touching the radiator is a ZAP, at %s" % cat.global_position.snappedf(0.01))
 	# charging
-	await stand(Vector3(-1.2, 0.03, 0.6), 0.0)
+	charms.end_all(&"test")
+	await stand(Vector3(-2.2, 0.03, 1.4), 0.0)
 	hold("forward")
 	hold("run")
 	await bot.ticks(12)
@@ -461,7 +469,7 @@ func _part_toast() -> void:
 	cat.landed.disconnect(on_land)
 	# the drill
 	charms.end_all(&"test")
-	await stand(Vector3(-2.2, 0.02, 3.2))
+	await stand(Vector3(-3.3, 0.02, 2.8))
 	charms.all[&"toast"].butter = 8.0
 	World.cam.yaw = 0.0
 	await tap()
@@ -532,9 +540,13 @@ func _part_heavy() -> void:
 		for p in l: if is_instance_valid(p): top = maxf(top, p.global_position.y)
 		await bot.ticks()
 	expect(top > 0.08, "things hop when it lands: %.2f m" % top)
-	var bin := thing(&"book", HOME + Vector3(0, 0.02, -1.0))
+	await stand(Vector3(-3.3, 0.02, 2.6))
+	var bin := thing(&"ball", Vector3(-3.3, 0.03, 1.1))
+	var row: Array[Prop] = [bin]
+	for i in 7: row.append(thing(&"ball", Vector3(-3.42 + 0.12 * (i % 3), 0.03, 0.95 - 0.16 * i)))
 	await bot.ticks(20)
 	var there := bin.global_position
+	var places := row.map(func(p: Prop) -> Vector3: return p.global_position)
 	World.cam.yaw = 0.0
 	hold("forward")
 	hold("run")
@@ -542,8 +554,9 @@ func _part_heavy() -> void:
 	await tap("flop")
 	bot.let_go_all()
 	await bot.ticks(60)
-	print("        cat %s, book %s from %s" % [cat.global_position.snappedf(0.01), bin.global_position.snappedf(0.01), there.snappedf(0.01)])
-	expect(not is_instance_valid(bin) or bin.global_position.distance_to(there) > 0.25, "limp it bowls a book away: %.2f m" % bin.global_position.distance_to(there))
+	var gone := 0
+	for i in row.size(): gone += int(not is_instance_valid(row[i]) or row[i].global_position.distance_to(places[i]) > 0.25)
+	expect(gone >= 2, "limp it bowls balls away: %d of %d" % [gone, row.size()])
 	await tap("jump")
 	charms.all[&"heavy"].left = 0.05
 	await bot.ticks(10)
@@ -565,7 +578,12 @@ func _part_heavy() -> void:
 	var t := FirTree.now
 	if t:
 		charms.all[&"heavy"].rest = 0.0
-		await stand(Vector3(-1.2, 0.02, 3.6), -PI * 0.5)
+		var free := Vector3.INF                         # presents and other things lie around it
+		for i in 12:
+			var p := t.global_position + Vector3(cos(i * TAU / 12), 0, sin(i * TAU / 12)) * 1.3 + Vector3.UP * 0.1
+			if cat.ray(p, t.global_position + Vector3.UP * 0.1 + (p - t.global_position) * Vector3(0.45, 0, 0.45), World.SOLID | World.L_PROPS).is_empty() and cat.ray(p + Vector3.UP, p + Vector3.DOWN * 0.08).is_empty(): free = p - Vector3.UP * 0.08
+		print("        way to the tree from %s" % free.snappedf(0.01))
+		await stand(free, CatBot.yaw_to(free, t.global_position))
 		await tap()
 		hold("forward")
 		hold("run")

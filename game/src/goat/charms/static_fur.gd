@@ -50,7 +50,7 @@ func setup(of: Cat) -> void:
 	ZapFlash.make(World.stage)
 	var s := CapsuleShape3D.new()            # from the tail to a little before the nose
 	s.radius = 0.125
-	s.height = 0.60
+	s.height = 0.68
 	_q.shape = s
 	_q.collision_mask = World.SOLID | World.L_HUMAN
 
@@ -162,7 +162,7 @@ func _rub(dt: float) -> void:
 
 ## Metal of the house, a radiator, or Robin.
 func _touches() -> Node3D:
-	_q.transform = Transform3D(cat.global_basis.orthonormalized() * Basis(Vector3.RIGHT, PI * 0.5), middle() + cat.ahead() * 0.03)
+	_q.transform = Transform3D(cat.global_basis.orthonormalized() * Basis(Vector3.RIGHT, PI * 0.5), middle() + cat.ahead() * 0.06)
 	for h: Dictionary in cat.space.intersect_shape(_q, 12):
 		var b := h.collider as Node3D
 		if b == null or b is Prop or b == cat.stunt.limp: continue

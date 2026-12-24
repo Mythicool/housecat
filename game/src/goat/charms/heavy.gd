@@ -100,7 +100,7 @@ func tick(dt: float) -> void:
 			_sled_mass = r.mass
 			r.mass += cat.weight * 0.7                      # nothing stops it any more
 	var t := FirTree.now
-	if t and not t.is_down() and t.state == FirTree.STAND and cat.velocity.length() > 0.3 and Vector2(cat.global_position.x - t.global_position.x, cat.global_position.z - t.global_position.z).length() < 0.42 and cat.global_position.y < 1.9:
+	if t and not t.is_down() and t.state == FirTree.STAND and cat.velocity.length() > 0.3 and Vector2(cat.global_position.x - t.global_position.x, cat.global_position.z - t.global_position.z).length() < 0.60 and cat.global_position.y < 1.9:
 		t.shove(t.global_position + Vector3.UP * 1.6, (t.global_position - cat.global_position).normalized() * 2.6)
 		_first()
 	_beep -= dt
