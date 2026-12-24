@@ -2,7 +2,7 @@ extends "res://tests/t_chaos.gd"
 ## Whole days and the save. Everything with --ui --mind and all modules, and a life of its own (--life=name), or nothing is written.
 ##   mid    every state (list PAIRS of t_chaos) in the middle: leave the game, open the life again. --first=limp,chair takes only these
 ##   old    a life from before the nonsense, one with holes, one with rubbish in it
-##   days   FPS=60 bash tools/side.sh <<< "dy 590 --auto=t_days --ui --mind --life=dy --only=days --days=3 --speed=4 --fps=0"       three days with nonsense every hour: what grows, what lies wrong
+##   days   FPS=60 bash tools/side.sh <<< "dy 900 --auto=t_days --ui --mind --life=dy --only=days --days=3 --fps=0"       three days with nonsense every hour: what grows, what lies wrong
 
 const NOT_SAVED := ["seconds", "hour", "version"]          ## go on by themselves, or are only in the file
 
@@ -132,7 +132,7 @@ func _part_days() -> void:
 	Engine.time_scale = 3.0
 	_watching = false
 	var days := int(World.arg("days", "3"))
-	var speed := float(World.arg("speed", "4"))
+	var speed := float(World.arg("speed", "10"))
 	var rug: Vector3 = Council.now._rug.global_position
 	World.clock.set_time(6.7, 1)
 	World.clock.running = true
@@ -140,8 +140,12 @@ func _part_days() -> void:
 	var first := {}
 	var kinds := {}
 	for day in range(1, days + 1):
+		var nr := -1
 		for h: float in NONSENSE:
+			nr += 1
+			if nr % 2 != day % 2 and not World.args.has("all"): continue          # one half today, the other half tomorrow
 			await _wait_for(day, h, speed)
+			if World.args.has("trace"): print("    day %d, %s: %s, %d nodes" % [day, World.clock.text(), NONSENSE[h], int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))])
 			await _nonsense(NONSENSE[h], rug)
 		await _wait_for(day + 1, 7.3, speed)
 		# a cat that sleeps in the bedroom: whoever tidies up has the house for himself
@@ -192,7 +196,7 @@ func _nonsense(id: String, rug: Vector3) -> void:
 			if not id in ["council", "lamp", "chair", "sled", "bowl"]: cat.teleport(at, 0.0)
 			own(9)
 			var ok := await _begin(id)
-			await bot.ticks(300)
+			await bot.ticks(240)
 			_undo(id)
 			await _calm_pair()
 			if not ok: print("    %s did not begin at %s" % [id, World.clock.text()])

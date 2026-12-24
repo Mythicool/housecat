@@ -916,7 +916,8 @@ func _shoot(called: String, seconds: float, many: int, eye: Callable) -> void:
 	var im: Array[Image] = []
 	for i in many:
 		var e: Array = eye.call()
-		look(e[0], e[1], e[2])
+		if e.is_empty(): game_view()
+		else: look(e[0], e[1], e[2])
 		await ticks(2)
 		im.append(await picture(480))
 		await secs(seconds / many)
@@ -972,7 +973,7 @@ func _joke_council(r: Human) -> void:
 	await stand(rug + Vector3(0.2, 0.02, 0.4), rug)
 	_lay([&"coin", &"toy_mouse", &"letter", &"ball", &"bread"])
 	await until(func() -> bool: return Council.now.is_on(), 8.0)
-	await _shoot("council", 21.0, 12, func() -> Array: return [rug + Vector3(-1.5, 0.55, 1.0), rug + Vector3(0.1, 0.8, 0), 75.0])
+	await _shoot("council", 21.0, 12, func() -> Array: return [])
 	await until(func() -> bool: return r.mind.scene != null and r.mind.scene.id == &"council_visit", 8.0)
 	await until(func() -> bool: return r.global_position.distance_to(cat.global_position) < 3.2, 40.0)
 	await _shoot("council_visit", 12.0, 12, func() -> Array: return [cat.global_position + (r.global_position - cat.global_position).normalized() * -0.8 + Vector3(0.2, 0.55, 0), r.motion.head_at() - Vector3(0, 0.6, 0), 66.0])

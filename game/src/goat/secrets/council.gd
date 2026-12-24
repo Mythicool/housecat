@@ -16,6 +16,7 @@ const WHO := &"council"
 const LONG := 21.0
 const NEAR := 0.16               ## gifts must lie this far from each other
 const RING := 0.80
+const EYE := 1.9                 ## bigger than life, else nobody sees them from the middle of the room
 const HINT := ["The old cats say: five gifts on the wool, at night. One that shines, one that is soft, one that is stolen, one that rolls, one that can be eaten. Then they come."]
 
 static var now: Council
@@ -121,7 +122,9 @@ func _physics_process(dt: float) -> void:
 		return
 	if _moonlight > 0.0:
 		_moonlight -= dt
-		if _moonlight <= 0.0 and World.light: World.light.switch(WHO, false)
+		if _moonlight <= 0.0 and World.light and _t < 0.0:
+			World.light.switch(WHO, false)
+			World.light.mood(WHO, Color.WHITE, 0.0, 0.0)
 	_look -= dt
 	if _look > 0.0: return
 	_look = 0.4
@@ -222,7 +225,7 @@ func convene() -> void:
 		_eyes[i].global_position = at
 		_eyes[i].look_at(_rug.global_position + Vector3.UP * 0.7)
 		_eyes[i].reset_physics_interpolation()
-		_eyes[i].scale = Vector3(1, 0.02, 1)
+		_eyes[i].scale = Vector3(EYE, 0.02, EYE)
 		_eyes[i].visible = true
 		n += 1
 
@@ -246,10 +249,10 @@ func _hold(dt: float) -> void:
 		var open := smoothstep(born, born + 0.35, _t) * smoothstep(LONG - 1.4 + i * 0.12, LONG - 1.7 + i * 0.12, _t)
 		var blink := absf(sin(_t * 0.55 + i * 1.7))
 		open *= smoothstep(0.02, 0.07, blink)
-		_eyes[i].scale.y = maxf(open, 0.02)
+		_eyes[i].scale.y = maxf(open * EYE, 0.02)
 		var m := _eyes[i].get_child(0) as MeshInstance3D
 		m.visible = open > 0.03
-		m.set_instance_shader_parameter(&"on", open * 0.9)
+		m.set_instance_shader_parameter(&"on", open * 2.4)          # they shine through the dark tint of the room
 	var cat := World.cat as Cat
 	if _words == 0 and _t > 8.0:
 		_words = 1
@@ -302,9 +305,10 @@ func _over() -> void:
 	if not cat.floating.how.is_empty() and cat.floating.how.get("who") == WHO: cat.float_off()
 	var r := World.human as Human
 	if crowned and r and r.mind:
-		r.mind.want(&"council_visit", HumanMind.REACT, null, 12.0)
+		r.mind.want(&"council_visit", HumanMind.STARE, null, 12.0)          # before everything that lies about
 		_moonlight = 50.0                        # so that one sees who comes, and what they do
-		World.light.switch(WHO, true, 0.55)
+		World.light.switch(WHO, true, 0.35)
+		World.light.mood(WHO, Color(0.42, 0.50, 0.80), 0.75, 0.0)
 
 
 ## The lamps go down, and the moon has the room for itself. on: as the hour wants it.
@@ -356,7 +360,11 @@ static func visit_scene(s: MindScene) -> void:
 	s.human.sleep(false)
 	await s.wait(1.5)
 	var c := World.cat
-	if s.over or c == null or not await s.near(c.global_position, 1.5, &"tired") or s.over: return
+	if s.over or c == null: return
+	var hall := Vector3(0.6, 0.0, 0.9)           # the way from the bed is long, and nobody sees it
+	if s.human.global_position.distance_to(c.global_position) > 5.0 and s.mind.unseen(s.human.global_position) and s.mind.unseen(hall): s.human.teleport(hall, PI * 0.5)
+	if not await s.near(c.global_position, 1.5) and not await s.near(now._rug.global_position if now else c.global_position, 1.6): return
+	if s.over: return
 	s.look(c)
 	s.mood(&"oh")
 	await s.wait(1.4)
