@@ -409,3 +409,75 @@ static func stick(s: Score, of: String) -> void:
 			s.hit(0.001, MakeMatter.under(s, "paper", 1.1), 1.0, 1.0, 1400.0, 0.002)
 			s.ring(0.0)
 			s.air(0.004, 0.05, -8.0, {"a": [Score.HIGH, 1.1]}, {"fa": 2600, "gain": [0, 1, 0.045, 0]})
+
+
+## Sixty-two centimetres of thick rubber with nothing in it but good intentions.
+static func rubber(s: Score, of: String) -> void:
+	match of:
+		"boing":                                 # hollow: the air inside rings longer than the skin
+			s.take(0.95, {"room": 0.3, "fade_out": 0.2})
+			var p := s.near(1.0, 0.05)
+			s.hit(0.0, s.tones([[66 * p, 17, 1.0], [97 * p, 11, 0.8], [181 * p, 7.5, 0.75], [268 * p, 7, 0.6], [351 * p, 8, 0.42], [437 * p, 9, 0.3], [604 * p, 12, 0.18]]), 1.0, 1.0, 1500.0, 0.004, 1.0, 0.10)
+			s.ring(0.0)
+			s.voice(0.006, 0.7, -5.0, TWANG, {"pitch": swing([96.0 * p, 150.0 * p], 0.2, 7.5, 0.65, 0.7, 2.6), "voice": [0, 0, 0.01, 1, 0.2, 0.5, 0.6, 0.05, 0.68, 0], "tense": 0.3, "f1": swing([260.0, 460.0], 0.5, 7.5, 0.65, 0.7, 2.2), "f2": swing([700.0, 1100.0], 0.4, 7.5, 0.65, 0.7, 2.2), "f3": 1900, "f4": 2900})
+			s.air(0.0, 0.05, -9.0, {"a": [Score.BAND, 1.0]}, {"fa": 1700, "gain": [0, 1, 0.01, 0.4, 0.045, 0]})
+		"hiss":                                  # one claw, and it shuts again
+			var long := s.r(0.36, 0.5)
+			s.take(long + 0.06, {"room": 0.15})
+			s.hit(0.0, s.tones([[420, 60, 1.0], [880, 80, 0.7]]), 1.0, 1.0, 0.0, 0.0006)
+			s.ring(-7.0)
+			s.air(0.004, long, 0.0, {"a": [Score.HIGH, 1.6], "gust": 40.0}, {"fa": [0, 2600, long, 5200], "gust": 0.35, "gain": [0, 0, 0.006, 1, long * 0.5, 0.55, long, 0]})
+			s.air(0.02, long, -9.0, {"a": [Score.BAND, 7.0]}, {"fa": [0, 3900, long, 6100], "gain": [0, 0, 0.03, 1, long, 0]})
+		"jet":                                   # the lips of the hole flap. Everybody knows this sound. Loop, higher the smaller the ball
+			s.take(2.6, {"loop": 0.4, "room": 0.2, "rumble": 40.0, "drive": 0.5})
+			var rate := []
+			for i in 31: rate.append_array([i * 0.1, s.near(88.0 + 15.0 * sin(i * 1.3), 0.12)])
+			s.air(0.0, 3.0, 0.0, {"kind": Score.PULSES, "jitter": 0.09, "power": 0.4, "colour": 3000, "body": [[240, 90, 0.9], [560, 120, 1.0], [1250, 190, 0.8], [2600, 330, 0.4]]}, {"rate": rate, "dry": 0.35, "body": 0.9})
+			s.air(0.0, 3.0, -3.0, {"a": [Score.HIGH, 1.1], "gust": 22.0}, {"fa": 2100, "gust": 0.5})
+			s.air(0.0, 3.0, -8.0, {"a": [Score.BAND, 1.0], "gust": 6.0}, {"fa": 480, "gust": 0.5})
+		"pump":                                  # down: the air goes in. Up: the small valve wheezes
+			s.take(0.75, {"room": 0.2})
+			s.air(0.0, 0.3, 0.0, {"a": [Score.BAND, 1.5]}, {"fa": [0, 620, 0.26, 2300], "gain": [0, 0, 0.03, 0.8, 0.22, 1, 0.29, 0]})
+			s.hit(0.28, MakeMatter.under(s, "plastic", 0.8), 1.0, 1.0, 1300.0, 0.002)
+			s.ring(-5.0)
+			s.air(0.40, 0.28, -6.0, {"kind": Score.PULSES, "jitter": 0.05, "power": 0.4, "colour": 5000, "body": [[900, 60, 1.0], [1900, 90, 0.7]]}, {"rate": [0, 360, 0.26, 540], "dry": 0.1, "gain": [0, 0, 0.05, 1, 0.27, 0]})
+			s.air(0.40, 0.3, -5.0, {"a": [Score.BAND, 1.2]}, {"fa": [0, 1900, 0.28, 900], "gain": [0, 0, 0.05, 1, 0.29, 0]})
+		"skin":                                  # what is left of it comes down on something
+			s.take(0.6, {"room": 0.25})
+			s.hit(0.0, MakeMatter.under(s, "fabric", 0.8), 1.0, 1.0, 700.0, 0.006)
+			s.hit(0.10, MakeMatter.under(s, "plastic", 1.2), 0.5, 1.0, 900.0, 0.004)
+			s.ring(0.0)
+			s.air(0.0, 0.16, -2.0, {"kind": Score.PULSES, "jitter": 0.3, "power": 0.8, "body": [[330, 90, 1.0], [780, 140, 0.8], [1700, 240, 0.4]]}, {"rate": [0, 160, 0.15, 40], "dry": 0.3, "gain": [0, 0, 0.005, 1, 0.15, 0]})
+			s.air(0.18, 0.38, -13.0, {"a": [Score.BAND, 4.0]}, {"fa": [0, 1500, 0.36, 620], "gain": [0, 0, 0.05, 1, 0.37, 0]})          # its last breath
+
+
+## The toilet has had enough.
+static func pipes(s: Score, of: String) -> void:
+	match of:
+		"rumble":                                # 2.8 seconds, and it only gets worse
+			s.take(2.9, {"room": 0.35, "rumble": 22.0})
+			var up := [0, 0.05, 0.6, 0.25, 1.6, 0.55, 2.7, 1.0, 2.88, 0.7]
+			s.air(0.0, 2.88, 0.0, {"a": [Score.LOW, 2.2], "gust": 11.0}, {"fa": [0, 60, 2.8, 170], "gust": 0.7, "gain": up})
+			s.air(0.0, 2.88, -4.0, {"kind": Score.PULSES, "jitter": 0.35, "power": 1.2, "burst": 0.02, "body": [[83, 30, 1.0], [141, 40, 0.9], [236, 60, 0.7], [410, 90, 0.4]]}, {"rate": [0, 5, 2.8, 24], "dry": 0.1, "gain": up})          # bubbles that are too big
+			var pipe := s.tones([[196, 9, 1.0], [311, 12, 0.7], [523, 15, 0.6], [871, 22, 0.35], [1410, 30, 0.2]])
+			var t := 0.35
+			while t < 2.8:
+				s.hit(t, pipe, 0.3 + 0.7 * t / 2.8, s.near(1.0, 0.05), 1800.0, 0.0008)
+				t += lerpf(0.5, 0.09, t / 2.8) * s.near(1.0, 0.25)
+			s.ring(-7.0)
+			s.voice(1.0, 1.85, -9.0, TONE, {"pitch": [0, 95, 1.8, 240], "voice": [0, 0, 0.6, 0.4, 1.7, 1, 1.84, 0], "tense": 0.7, "rough": 0.4, "f1": 330, "f2": 760})
+		"geyser":                                # up, the roof gets wet, and it all comes down again
+			s.take(3.0, {"room": 0.4, "fade_out": 0.5, "drive": 0.3})
+			s.hit(0.0, s.tones([[46, 9, 1.0], [71, 11, 0.9], [118, 16, 0.6]]), 1.0, 1.0, 0.0, 0.006, 1.0, 0.4)
+			s.ring(1.0)
+			s.air(0.0, 1.75, 0.0, {"a": [Score.BAND, 0.7], "gust": 18.0}, {"fa": [0, 500, 0.12, 1900, 1.2, 1500, 1.7, 700], "gust": 0.35, "gain": [0, 0, 0.02, 1, 1.1, 0.75, 1.72, 0]})
+			s.air(0.0, 1.6, -5.0, {"a": [Score.HIGH, 1.0], "gust": 30.0}, {"fa": 3600, "gust": 0.4, "gain": [0, 0, 0.04, 1, 1.0, 0.7, 1.58, 0]})
+			s.air(0.28, 2.6, -5.0, {"kind": Score.PULSES, "jitter": 0.6, "power": 1.6, "burst": 0.01, "body": [[620, 70, 0.8], [1180, 110, 1.0], [2100, 190, 0.6]]}, {"rate": [0, 60, 1.2, 130, 2.5, 9], "dry": 0.25, "gain": [0, 0, 0.2, 0.6, 1.1, 1, 2.55, 0]})
+			s.air(1.0, 0.9, -6.0, {"a": [Score.LOW, 1.2], "gust": 14.0}, {"fa": 900, "gust": 0.6, "gain": [0, 0, 0.12, 1, 0.88, 0]})
+		"plunger":                               # it lets go
+			s.take(0.42, {"room": 0.3})
+			var p := s.near(150.0, 0.06)
+			s.voice(0.0, 0.2, 0.0, TONE, {"pitch": [0, p, 0.07, p * 1.8, 0.18, p * 4.2], "voice": [0, 0, 0.02, 1, 0.1, 0.6, 0.19, 0], "tense": 0.3, "f1": [0, 300, 0.18, 1100], "f2": [0, 800, 0.18, 2200]})
+			s.hit(0.045, s.tones([[210, 26, 1.0], [370, 34, 0.7], [610, 48, 0.4]]), 1.0, 1.0, 0.0, 0.001, 1.0, 0.9)
+			s.ring(-2.0)
+			s.air(0.0, 0.12, -5.0, {"kind": Score.PULSES, "jitter": 0.25, "power": 0.8, "body": [[480, 110, 1.0], [1050, 160, 0.8]]}, {"rate": [0, 60, 0.11, 300], "dry": 0.2, "gain": [0, 0, 0.01, 1, 0.115, 0]})

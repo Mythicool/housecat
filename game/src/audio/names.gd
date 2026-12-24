@@ -247,6 +247,9 @@ const TABLE := [
 	["run_bank", "nonsense.count", 2, -25.0, {"of": "bank", "flat": true, "vary": 0.0}],
 	["record", "nonsense.count", 1, -23.0, {"of": "record", "flat": true, "vary": 0.0}],
 	["crowd_purr", "nonsense.crowd", 1, -24.0, {"loop": true}],
+	["ball_boing", "nonsense.rubber", 4, -16.0, {"of": "boing", "vary": 0.05}], ["ball_hiss", "nonsense.rubber", 3, -21.0, {"of": "hiss", "vary": 0.05}], ["ball_jet", "nonsense.rubber", 1, -13.0, {"of": "jet", "loop": true}],          # the exercise ball (src/goat/roll)
+	["ball_pump", "nonsense.rubber", 3, -22.0, {"of": "pump", "vary": 0.04}], ["ball_skin", "nonsense.rubber", 2, -20.0, {"of": "skin"}],
+	["pipe_rumble", "nonsense.pipes", 1, -13.0, {"of": "rumble", "vary": 0.0}], ["geyser", "nonsense.pipes", 1, -11.0, {"of": "geyser", "vary": 0.0}], ["plunger", "nonsense.pipes", 3, -17.0, {"of": "plunger", "vary": 0.06}],          # the toilet
 	# --- the screen: paper notes, pencil, stickers
 	["ui_note", "house.screen", 3, -30.0, {"of": "note", "flat": true}],
 	["ui_pencil", "house.screen", 4, -34.0, {"of": "pencil", "flat": true}],
