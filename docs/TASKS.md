@@ -35,7 +35,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | G6 | Nine lost bells and six charms | `src/goat/charms` | G1 G3 | done (P5), STATE in `docs/briefs/G6.md` |
 | G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | done (P3), STATE in `docs/briefs/G7.md` and P3 in `G9.md` |
 | G8 | Surfing carpets, angry robot, swinging lamps, soap, all new sounds | `src/goat/toys`, `src/audio` | G4 | done 2026-12-24 (finished by P2, Robin on the carpet by P3) |
-| G9 | Everything played together (`docs/briefs/G9.md`): P1 first ten minutes, P2 teeth and toys (finishes G5, G8), P3 Robin, secrets, days (finishes G7, T19), P5 charms and chaos (finishes G6), then P4 speed and build | all | G1 to G8 | P1 P2 P3 P5 running since 12:48, P4 open |
+| G9 | Everything played together (`docs/briefs/G9.md`): P1 first ten minutes (done 2026-12-24), P2 teeth and toys (finishes G5, G8), P3 Robin, secrets, days (finishes G7, T19), P5 charms and chaos (finishes G6), then P4 speed and build | all | G1 to G8 | P1 P2 P3 P5 running since 12:48, P4 open |
 | G10 | Doors: under them like a liquid, one paw, door service | `door.gd`, `src/goat/doors` | G9 | open |
 | G11 | Three in the morning at any hour, and there when a can opens | `src/goat/hours` | G9 | running since 14:10 (script `docs/plans/workflows/round_three.js`) |
 | G12 | The rival behind the glass, the choir of the neighbourhood | `src/goat/rival`, `garden.gd` | G9 | open |

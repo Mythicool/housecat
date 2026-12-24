@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-24, G9a the first ten minutes (P1)
+- Hints are no chain any more. Each has its own condition, stands at most 16 s (walk 20), and comes back once. New: run, meow, "Hold it: bounce", belly slide, paddle, bell, charm, "Act innocent", "Hold: bite".
+- Robin comes in after 4 s with a mug, puts it on the coffee table and says NO (`src/ui/first_day.gd`). An open box stands in the hall. The first landing on a sofa bounces by itself.
+- Wishes of the first day: mug, boing, pushslow, toast, bell. Decision: two nonsense wishes on day 1, because nobody guesses that a sofa throws.
+- `use` in a box sits ready to paddle, held `rest` sleeps. Pad: charm RB, zoomies R3, own eyes Share.
+- Notes: a red tab "Dares and records". Thirty dares, from easy to mad. The nose marks the toaster, the sofa and the bed.
+- Proof: `t_first` from the title: Robin seen 4.3 s, funny 13 s, limp 27 s, strip 13 s, first bell within 70 s. First run was red (Robin seen after 30 s). `t_run` 91 ok, `t_sim` 28 ok, `t_boot --ui --mind` ok, `t_toys --only=sled` 15 ok.
+- Lesson: a bench sets `playing` while the game starts, so what happens once at the first `playing` is used up before the test begins.
+
 ## 2026-12-24, G7 what the house hides, and P3 Robin, saving, whole days
 - Built (G7): the cat orders things, roast chicken, talking can, catnip, council of cats, one file each in `src/goat/secrets`. New in P3: Mum calls every morning at 8:30, while Robin showers (`mum.gd`). It is the event before nine that T19 asked for.
 - Built (P3): Robin comes in after the catnip, and finds a cat that washes a paw. The council sits in the dark, its eyes are nearly twice as big, and the moon stays until Robin has bowed. Before, the room was as bright as day.
