@@ -195,15 +195,19 @@ func _part_start() -> void:
 	expect(box != null, "an open box stands in the hall")
 	if box:
 		_aim(40.0)
-		await bot.reach(box.global_position + Vector3(-0.55, 0, 0), 0.15)
-		await bot.look_at(box.global_position)
-		await secs(0.5)
 		var use := cat.get_node("Use") as CatUse
-		expect(use.words() == "Get in the box", "the box says: %s" % use.words())
+		for side: Vector3 in [Vector3(-0.55, 0, 0), Vector3(0, 0, 0.55), Vector3(0, 0, -0.55)]:
+			await bot.reach(box.global_position + side, 0.15)
+			await until_(func() -> bool: return not _busy)
+			await bot.look_at(box.global_position)
+			await secs(0.5)
+			if use.words() == "Get in the box": break
+		expect(use.words() == "Get in the box", "the box says: %s (cat %s, box %s)" % [use.words(), cat.global_position.snappedf(0.01), box.global_position.snappedf(0.01)])
 		await press("use")
-		await secs(3.0)
-		expect(cat.mode == Cat.Mode.RIDE or cat.stunt.by != &"" or first.has("trick"), "the cat sits in it")
-		await secs(3.0)
+		var to := seconds + 5.0
+		await until_(func() -> bool: return cat.mode == Cat.Mode.RIDE or seconds > to)
+		expect(cat.mode == Cat.Mode.RIDE and box.rider == cat, "the cat sits in it, ready to paddle")
+		await secs(4.0)
 		if cat.mode == Cat.Mode.RIDE: await press("jump")
 	while seconds < end: await bot.play(minf(seconds + 20.0, end))
 	paste("start", film, 5)

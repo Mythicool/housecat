@@ -443,13 +443,16 @@ func _teach(dt: float) -> void:
 		_hint = ""
 		return
 	if _hint == "":
-		if _hint_wait <= 0.0: _hint = _best_hint(0.0)
+		if _hint_wait <= 0.0:
+			_hint = _best_hint(0.0)
+			_hint_wait = 0.2                         # it looks five times a second
 		_hint_up = 0.0
 		_hint_off = 0.0
 		return
 	_hint_up += dt
 	_hint_off = 0.0 if _fits(_hint) > 0.0 else _hint_off + dt
-	var better := _best_hint(_fits(_hint) + 3.0) if _hint_up > 3.0 else ""          # what the cat does just now is more important than what stands there
+	var better := _best_hint(_fits(_hint) + 3.0) if _hint_up > 3.0 and _hint_wait <= 0.0 else ""          # what the cat does just now is more important than what stands there
+	if _hint_wait <= 0.0: _hint_wait = 0.2
 	if better != "":
 		_hint_away(_hint_up > 8.0)
 		_hint = better
