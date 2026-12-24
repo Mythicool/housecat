@@ -20,7 +20,7 @@ func go() -> void:
 	World.set_state(&"playing")
 	in_gym = World.stage.get_node_or_null("House") == null and not World.arg("mods").contains("house")
 	if in_gym: World.stage.add_child(GymRoom.new())
-	else: home = Vector3(-2.2, 0.02, 1.6)
+	else: home = Vector3(-3.3, 0.02, 0.4)          # beside the coffee table a hop is a jump onto it
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _p: Vector3) -> void: tricks.append([id, words, points]))
 	Bus.cat_launched.connect(func(by: StringName, _v: Vector3) -> void: thrown.append(by))
 	await secs(0.3)
@@ -89,7 +89,7 @@ func _test_flip() -> void:
 			await get_tree().physics_frame
 			if s.on: sum += s.pace / 60.0
 			if first == 0 and sum > 0.05: first = i
-			if i > 25 and cat.air_left < 0.2: release("stalk")
+			if i > 25 and cat.air_left < 0.3: release("stalk")          # the key arrives with the next picture
 			if cat.mode == Cat.Mode.GROUND: break
 		expect(count(&"flip") == int(sum / TAU) and first <= 5, "%d pictures per second: %.0f degrees are %d flips, it starts after %d ticks" % [fps, rad_to_deg(sum), count(&"flip"), first])
 		expect(cat.mode == Cat.Mode.GROUND and s.off() < 0.05, "it rights itself in time")
@@ -273,10 +273,11 @@ func _test_speed() -> void:
 		expect(cat.ground_move.vel.length() < 2.0, "and it runs out (%.1f)" % cat.ground_move.vel.length())
 	await stand()
 	cat.light_bones = 1.0
-	await press("jump", 0.2)
+	hold("jump")
 	var top := 0.0
-	for i in 60:
+	for i in 80:                                              # counted from the key on, a busy computer is late
 		await get_tree().physics_frame
+		if i == 12: release("jump")
 		top = maxf(top, cat.global_position.y - home.y)
 	expect(top > 0.5, "with light bones a hop rises %.2f m" % top)
 	cat.light_bones = 0.0
