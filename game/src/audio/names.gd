@@ -219,6 +219,8 @@ const TABLE := [
 	["rug_slide", "nonsense.slip", 1, -22.0, {"of": "rug", "loop": true}],
 	["bonk", "nonsense.knock", 4, -15.0, {"of": "bonk", "vary": 0.05}],
 	["heavy_step", "nonsense.knock", 4, -15.0, {"of": "heavy", "vary": 0.05}],
+	["hoof", "nonsense.knock", 6, -21.0, {"of": "hoof", "vary": 0.05}],                  # a small cat at three in the morning
+	["warp", "nonsense.air", 2, -19.0, {"of": "warp", "vary": 0.04}],                    # a cat is gone, because a can was opened elsewhere
 	["chair_kick", "nonsense.knock", 3, -20.0, {"of": "kick"}],
 	["bowl_pour", "nonsense.knock", 2, -23.0, {"of": "pour"}],
 	["zap", "nonsense.spark", 3, -12.0, {"of": "zap"}],

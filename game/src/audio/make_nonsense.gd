@@ -110,6 +110,12 @@ static func air(s: Score, of: String) -> void:
 			s.take(long + 0.04, {"room": 0.1})
 			s.air(0.0, long, 0.0, {"a": [Score.BAND, 0.85], "gust": 34.0}, {"fa": [0, 420, long * 0.45, 1750, long, 620], "gust": 0.25, "gain": [0, 0, long * 0.35, 1, long * 0.6, 0.6, long, 0]})
 			s.air(0.0, long, -9.0, {"a": [Score.HIGH, 1.3], "gust": 40.0}, {"fa": 2600, "gust": 0.6, "gain": [0, 0, long * 0.42, 1, long * 0.9, 0]})
+		"warp":                                  # the cat is not here any more: air falls into the hole
+			s.take(0.42, {"room": 0.18})
+			s.air(0.0, 0.17, -2.0, {"a": [Score.BAND, 0.7], "gust": 30.0}, {"fa": [0, 480, 0.1, 1900, 0.16, 5200], "gust": 0.2, "gain": [0, 0, 0.09, 0.6, 0.15, 1, 0.165, 0]})
+			s.hit(0.163, s.tones([[s.near(178.0), 34, 1.0], [s.near(296.0), 60, 0.6], [s.near(1240.0), 210, 0.3]]), 1.0, 1.0, 0.0, 0.0015)
+			s.ring(-1.0)
+			s.air(0.17, 0.2, -13.0, {"a": [Score.HIGH, 1.2], "gust": 44.0}, {"fa": 3000, "gust": 0.6, "gain": [0, 0, 0.02, 1, 0.19, 0]})
 		"cloth":                                 # a table cloth goes off like a whip
 			s.take(0.5, {"room": 0.25})
 			s.air(0.0, 0.24, -3.0, {"a": [Score.BAND, 1.0], "gust": 24.0}, {"fa": [0, 700, 0.2, 2800], "gust": 0.5, "gain": [0, 0, 0.17, 1, 0.23, 0]})
@@ -181,6 +187,15 @@ static func knock(s: Score, of: String) -> void:
 			for i in 5: s.hit(0.05 + i * s.near(0.045, 0.2), cups, 0.5 * pow(0.7, i), s.near(1.0, 0.03), 0.0, 0.0002, 2.0)          # everything on the shelves answers
 			s.ring(-13.0)
 			s.air(0.12, 0.6, -15.0, {"kind": Score.PULSES, "jitter": 0.16, "power": 0.6, "colour": 5000, "body": [[610, 90, 0.7], [1130, 110, 1.0], [1870, 140, 0.8], [2900, 190, 0.5]]}, {"rate": [0, 62, 0.2, 118, 0.5, 74], "dry": 0.04, "gain": [0, 0, 0.08, 1, 0.45, 0]})
+		"hoof":                                  # three in the morning: one paw of a small cat
+			s.take(0.42, {"room": 0.3, "drive": 0.1})
+			var p := s.near(1.0, 0.05)
+			s.hit(0.002, s.tones([[74 * p, 20, 1.0], [118 * p, 28, 0.9], [236 * p, 42, 0.7], [430 * p, 62, 0.8], [715 * p, 90, 0.55], [1180 * p, 150, 0.25]]), 1.0, 1.0, 0.0, 0.0008)
+			s.ring(0.0)
+			s.hit(0.002, MakeMatter.under(s, "wood", 0.9), 1.0, 1.0, 1200.0, 0.0015)
+			s.ring(-2.0)
+			s.hit(0.034, MakeMatter.under(s, "wood", 1.3), 0.35, 1.1, 0.0, 0.001)          # the board answers
+			s.ring(-8.0)
 		"kick":                                  # paws push off from the edge of a table
 			s.take(0.3, {"room": 0.25})
 			s.hit(0.002, MakeMatter.under(s, "wood", 1.3), 1.0, 1.0, 1400.0, 0.001)

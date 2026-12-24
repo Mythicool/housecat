@@ -2,7 +2,10 @@ class_name LivingClock
 extends Node3D
 ## A round wall clock that shows the time of World.clock. The origin is the middle of its back on the wall, it looks towards -z.
 
+## The other clocks ask LivingClock.shown() too. pretend: the hour that all clocks of the house show instead of the real one (three in the morning), -1 = none.
+
 const R := 0.155
+static var pretend := -1.0
 var _hour: Node3D
 var _minute: Node3D
 
@@ -48,9 +51,21 @@ func _ready() -> void:
 	Sfx.loop(&"clock_tick", self, -14.0)
 
 
+static func shown() -> float: return pretend if pretend >= 0.0 else World.clock.hour if World.clock else 10.15
+
+
+## Something was thrown against it: it hangs askew for a while, and then somebody has put it right.
+func jolt() -> void:
+	if not has_meta("hung"): set_meta("hung", rotation.z)
+	var to: float = get_meta("hung")
+	var t := create_tween()
+	t.tween_property(self, ^"rotation:z", to + 0.5, 0.12)
+	t.tween_property(self, ^"rotation:z", to + 0.22, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(self, ^"rotation:z", to, 0.4).set_delay(60.0)
+
+
 func _process(_dt: float) -> void:
-	if World.clock == null: return
-	var h := World.clock.hour
+	var h := shown()
 	# seen from the front (from -z) the clock turns to the right, which is a positive turn around +z
 	_hour.rotation.z = TAU * fmod(h, 12.0) / 12.0
 	_minute.rotation.z = TAU * fmod(h, 1.0)

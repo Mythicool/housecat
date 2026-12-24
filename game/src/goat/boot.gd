@@ -3,8 +3,9 @@ extends RefCounted
 ## (see src/core/boot.gd). A part that is missing is simply not there. The plan: docs/plans/G_PLAN.md
 ##   tricks   names, runs, slow motion, records and dares        toys      things that throw the cat or carry it
 ##   charms   lost bells and what they do                        secrets   what the house hides
+##   hours    the cat that is there when a can opens, three in the morning at any hour
 
-const PARTS := ["tricks", "toys", "charms", "secrets"]
+const PARTS := ["tricks", "toys", "charms", "secrets", "hours"]
 
 
 static func steps() -> Array:
