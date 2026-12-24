@@ -470,6 +470,10 @@ func _part_chase() -> void:
 	cat.teleport(OPEN + Vector3(-0.6, 0.02, 0.0), PI * 0.5)
 	await rest(0.1)
 	mouth.drop()
+	for k in 10:
+		await rest(0.7)
+		if World.args.has("trace"): print("    scene %s order %s lost %s busy %s toy %s robin %s hold %s" % [mind.scene.id if mind.scene else &"-", robin.order, mind.scene.lost if mind.scene else false, robin.busy(), toy.global_position.snappedf(0.01), robin.global_position.snappedf(0.01), cat.holding])
+		if robin.held("r") == toy: break
 	expect(await until(func() -> bool: return robin.held("r") == toy or mind.told.has(&"pick_up"), 14.0), "and takes it back when the cat lets go")
 	await until(func() -> bool: return mind.scene == null, 30.0)
 	if robin.held("r"): robin.drop("r")

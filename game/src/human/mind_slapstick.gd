@@ -250,16 +250,22 @@ func chase(s: MindScene) -> void:
 	var talk := mind.time + 3.5
 	var near := 0.0
 	var was := c.global_position
+	var then := mind.time
 	var goal := Vector3.INF
 	while not s.over and mind.time < chase_ends:
 		if p and (not is_instance_valid(p) or p.is_broken or c.holding != p): break
 		if p == null and c.holding == null and mind.time > chase_ends - CHASE + 1.0: break
 		var far := Vector2(c.global_position.x - human.global_position.x, c.global_position.z - human.global_position.z).length()
-		near = near + get_dt() if far < 0.85 and c.global_position.y < 1.3 and c.global_position.distance_to(was) < 0.12 else 0.0
+		var dt := mind.time - then               # beats do not come evenly
+		then = mind.time
+		if far < 0.85 and c.global_position.y < 1.3 and c.global_position.distance_to(was) < 0.6 * dt + 0.005: near += dt
+		elif dt > 0.0: near = 0.0
 		was = c.global_position
 		if near > 0.9:                           # it does not even run away
 			await _snatch(s, c)
-			break
+			near = 0.0
+			goal = Vector3.INF
+			continue                             # when it still has the thing, on we go
 		if mind.time > next and far > 0.60:
 			next = mind.time + 0.45
 			var to := _behind_cat(c)
@@ -289,9 +295,6 @@ func chase(s: MindScene) -> void:
 	human.stop_play()
 	s.sound(&"sigh")
 	await s.wait(0.7)
-
-
-func get_dt() -> float: return mind.EACH
 
 
 ## Where Robin can stand next to the cat, wherever it is.
