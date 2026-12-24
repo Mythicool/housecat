@@ -125,6 +125,27 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		&"apple":
 			k.lathe([[0.0, 0.006], [0.012, 0.0], [0.030, 0.012], [0.037, 0.036], [0.031, 0.060], [0.016, 0.068], [0.004, 0.061], [0.0, 0.058]], H, P.m(k, &"gloss", Color(0.66, 0.12, 0.07)), 0.004, 24)
 			k.rod(Vector3(0, 0.058, 0), Vector3(0.004, 0.078, 0), 0.0013, P.m(k, &"walnut"))
+		&"cucumber":
+			var green := P.m(k, &"leather", Color(0.12, 0.29, 0.07))
+			var spine := []                                    # 27 cm along z, bent a little, with a pale end and the rest of the flower at the other one
+			var thick := []
+			for i in 15:
+				var u := i / 14.0
+				spine.append(Vector3(0.010 * sin(u * PI), 0.0225 + 0.002 * sin(u * PI), lerpf(-0.133, 0.133, u)))
+				thick.append(0.0225 * pow(maxf(sin(PI * clampf(u * 0.93 + 0.035, 0.0, 1.0)), 0.0), 0.32))
+			k.tube(spine, thick, H, green, true, 2, 20)
+			var r := RandomNumberGenerator.new()
+			r.seed = 7
+			for i in 9:                                        # pale lines along the skin
+				var a := TAU * i / 9.0
+				var line := []
+				for j in range(2, 12): line.append((spine[j] as Vector3) + Vector3(cos(a), sin(a), 0) * (float(thick[j]) + 0.0001))
+				k.tube(line, 0.0011, H, P.m(k, &"leather", Color(0.30, 0.42, 0.13)), true, 1, 5)
+			for i in 46:                                       # warts
+				var j := r.randi_range(1, 13)
+				var a := r.randf() * TAU
+				k.sphere(Vector3(0.0021, 0.0021, 0.0021), (spine[j] as Vector3) + Vector3(cos(a) * float(thick[j]), sin(a) * float(thick[j]), r.randf_range(-0.009, 0.009)), P.m(k, &"leather", Color(0.16, 0.30, 0.09)), 6)
+			k.cylinder(0.006, 0.010, Kit.put(0.0, 0.0225, 0.128, 0, 90), P.m(k, &"cork", Color(0.62, 0.66, 0.36)), 0.001)
 		&"orange": k.sphere(Vector3(0.037, 0.035, 0.037), Vector3(0, 0.035, 0), P.m(k, &"leather", Color(1.0, 0.56, 0.08)), 22)
 		&"spoon", &"knife":
 			k.rod(Vector3(0, 0.004, 0.09), Vector3(0, 0.0035, -0.03), [0.0045, 0.0025], P.m(k, &"chrome"), 2)
