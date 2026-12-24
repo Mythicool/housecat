@@ -136,6 +136,8 @@ func _notification(what: int) -> void:
 
 
 func begin() -> void:
+	solids.set_meta("warm", has_meta("warm"))
+	if not has_meta("warm"): solids.remove_meta("warm")
 	if nest: return
 	if World.sim: Bus.day_started.connect(func(_day: int) -> void: go_home())
 	if _places.has(title): unpack(_places[title])
@@ -167,7 +169,7 @@ func holds(cat: Cat) -> bool:
 ## In at a run: the box slides on with it.
 func _landed(on: Node, v: Vector3) -> void:
 	var cat := World.cat as Cat
-	if rider or on != solids and on != self or not holds(cat) or v.length() < 1.2 or cat.acts.is_busy(): return
+	if rider or on != solids and on != self or not holds(cat) or v.length() < 1.2 and linear_velocity.length() < 0.8 or cat.acts.is_busy(): return
 	mount(cat)
 	linear_velocity += Vector3(v.x, 0, v.z) * 0.8
 
@@ -222,8 +224,9 @@ func _nap(cat: Cat) -> void:
 ## The jump key.
 func get_off(cat: Cat) -> Vector3:
 	var v := linear_velocity
-	_throw(cat, Vector3(v.x, 0, v.z) * 0.9 + Vector3.UP * 4.1, &"")
-	linear_velocity = v * 0.9
+	var ahead := cat.wish.normalized() if cat.wish.length() > 0.3 else cat.ahead()
+	_throw(cat, Vector3(v.x, 0, v.z) + ahead * 1.3 + Vector3.UP * 4.1, &"")           # faster than the box, or it lands in it again
+	linear_velocity = v * 0.8
 	return Vector3.ZERO
 
 
@@ -248,7 +251,7 @@ func _part(cat: Cat) -> void:
 		cat.remove_collision_exception_with(solids))
 
 
-func _trick_words() -> String: return "Box sled %d m" % int(gone)
+func _trick_words() -> String: return "%s sled %d m" % ["Basket" if has_meta("warm") else "Box", int(gone)]
 
 
 func _throw_off() -> void:

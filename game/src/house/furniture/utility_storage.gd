@@ -30,13 +30,17 @@ static func shelf(root: Node3D) -> void:
 
 
 static func basket(root: Node3D) -> void:
-	root.add_to_group("warm_basket")
-	root.set_meta("scratch", true)
-	root.set_meta("warm", true)
-	root.position = Vector3(-0.56, P.TOP, -4.695)
+	var b := Sled.of(root, Kit.put(-0.56, P.TOP, -4.695), "laundry basket")          # it slides off the counter, too
+	b.add_to_group("warm_basket")
+	b.set_meta("scratch", true)
+	b.set_meta("warm", true)
+	b.half = Vector2(0.245, 0.19)
+	b.deck = 0.053
+	b.rim = 0.225
+	b.ways = [PI * 0.5, -PI * 0.5] as Array[float]
+	b.words = "Curl up on the warm towels"
+	b.hollow(Vector2(0.255, 0.20), 0.225)
 	var k := Kit.new()
-	var f := Kit.HERE
-	k.frame = f
 	# Low, sloping weave leaves a 46 x 35 cm opening for a curled-up cat.
 	KitchenParts.loft(k, Vector2(0.49, 0.38), 0.060, [[-0.025, 0], [0, 0.012], [0.020, 0.225], [0.013, 0.232], [0.004, 0.226], [-0.012, 0.025], [-0.035, 0.018]], Kit.HERE, P.mat(k, &"wicker"), 0.002, 6, true)
 	for i in 13:
@@ -56,11 +60,11 @@ static func basket(root: Node3D) -> void:
 	k.pillow(Vector3(0.43, 0.035, 0.31), Vector3(0, 0.0355, 0), P.mat(k, &"terry", Color(0.85, 0.79, 0.66)), 0.002)
 	UtilityCloth.towel(k, Kit.put(-0.10, 0.058, -0.035, -12), Vector2(0.19, 0.24), Color(0.72, 0.78, 0.73))
 	UtilityCloth.towel(k, Kit.put(0.07, 0.057, 0.02, 8), Vector2(0.18, 0.23), Color(0.91, 0.87, 0.77))
-	k.build(root, "WovenLaundryBasket")
-	Kit.solid(root, Vector3(0.46, 0.053, 0.35), f * Kit.put(0, 0.0265, 0), &"fabric", Mats.color(&"terry"))
+	k.build(b, "WovenLaundryBasket")
+	b.solid(Vector3(0.46, 0.053, 0.35), Kit.put(0, 0.0265, 0), &"fabric", Mats.color(&"terry"))
 	for sign_: float in [-1.0, 1.0]:
-		Kit.solid(root, Vector3(0.018, 0.195, 0.40), f * Kit.put(sign_ * 0.250, 0.1275, 0), &"wood", Mats.color(&"wicker"))
-		Kit.solid(root, Vector3(0.49, 0.195, 0.018), f * Kit.put(0, 0.1275, sign_ * 0.195), &"wood", Mats.color(&"wicker"))
+		b.solid(Vector3(0.018, 0.195, 0.40), Kit.put(sign_ * 0.250, 0.1275, 0), &"wood", Mats.color(&"wicker"))
+		b.solid(Vector3(0.49, 0.195, 0.018), Kit.put(0, 0.1275, sign_ * 0.195), &"wood", Mats.color(&"wicker"))
 
 
 static func ironing_board(root: Node3D) -> void:

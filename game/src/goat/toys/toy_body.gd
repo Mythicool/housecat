@@ -29,6 +29,9 @@ var trips := 0                   ## how often it went to rest, for the tests
 var _still := 0.0
 var _seen_at := Vector3.INF
 var _good := Transform3D.IDENTITY          ## the last place where it could stay
+var _sunk := 0.0
+var _long := 0.0
+var _long_at := Vector3.INF
 var _hush := 0.0
 var _was := Vector3.ZERO
 var _learned := Vector3.INF
@@ -192,6 +195,7 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 ## Every foot is held at its height above the floor. A foot over an edge finds nothing, and the thing tips.
 func _stand(s: PhysicsDirectBodyState3D, dt: float) -> void:
 	grounded = 0
+	_sunk = 0.0
 	var x := s.transform
 	var space := s.get_space_state()
 	var share := mass / maxf(feet.size(), 1.0)
@@ -204,6 +208,7 @@ func _stand(s: PhysicsDirectBodyState3D, dt: float) -> void:
 		grounded += 1
 		if grounded == 1 and h.collider: floor_surf = World.surface(h.collider)
 		var off := ((h.position as Vector3) - p).y
+		_sunk += off
 		var v := (s.linear_velocity + s.angular_velocity.cross(p - x.origin)).y
 		var want := clampf(off * 18.0, -0.6, 2.4)
 		var j := (want - v + 9.8 * gravity_scale * dt) * share
@@ -223,6 +228,11 @@ func _physics_process(dt: float) -> void:
 	var moved := global_position.distance_to(_seen_at)                   # the speed itself holds one tick of gravity
 	_seen_at = global_position
 	_still = _still + dt if moved < 0.0008 and angular_velocity.length() < 0.15 and _may_rest() else 0.0
+	_long += dt
+	if _long > 2.0:                                      # it trembles between two things and gets nowhere
+		_long = 0.0
+		if global_position.distance_to(_long_at) < 0.03 and _may_rest(): _still = 4.0
+		_long_at = global_position
 	if _still < STILL: return
 	if grounded == 0 and global_basis.y.y > 0.7 and _still < 3.0: return
 	var out := way_out(global_position, wide)
@@ -232,8 +242,9 @@ func _physics_process(dt: float) -> void:
 		return
 	_push = Vector3.ZERO
 	_pushed = 0.0
-	if is_stuck(): _put(_good)
+	if is_stuck() or out != Vector3.ZERO and way_out(_good.origin, wide) == Vector3.ZERO and not Toys.is_seen(global_position): _put(_good)
 	else:
+		if grounded > 0 and global_basis.y.y > 0.97: global_position.y += clampf(_sunk / grounded, -0.05, 0.05)          # a cat in it presses it down
 		_good = Transform3D(Basis(Vector3.UP, global_basis.get_euler().y), global_position) if global_basis.y.y > 0.97 else global_transform
 		_sleep()
 		_rested()
@@ -241,11 +252,11 @@ func _physics_process(dt: float) -> void:
 
 func _drift(dt: float) -> void:
 	_pushed += dt
-	if way_out(global_position, wide) == Vector3.ZERO or _pushed > 4.0:
+	if way_out(global_position, wide + 0.06) == Vector3.ZERO or _pushed > 4.0:
 		_push = Vector3.ZERO
 		return
 	var v := linear_velocity
-	if v.dot(_push) < 0.55: linear_velocity = Vector3(move_toward(v.x, _push.x * 0.55, dt * 3.0), v.y, move_toward(v.z, _push.z * 0.55, dt * 3.0))
+	if v.dot(_push) < 0.55: linear_velocity = Vector3(move_toward(v.x, _push.x * 0.55, dt * 9.0), v.y, move_toward(v.z, _push.z * 0.55, dt * 9.0))
 
 
 func _rested() -> void:

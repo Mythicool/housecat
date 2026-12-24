@@ -6,7 +6,7 @@ extends StaticBody3D
 const TIME := 3.0                ## seconds until it pops: enough to get on top
 const REST := 4.0                ## and so long nothing happens after it
 const UP := 6.6                  ## metres per second. That is 1.35 m higher, onto the wall cupboards
-const OUT := 0.75                ## away from the wall, or the cat hits the cupboard from below
+const OUT := 1.0                 ## away from the wall, or the cat hits the cupboard from below
 const TOP := 0.166
 const LEVER := Vector3(-0.1455, 0.115, 0.032)
 const MOST := 8                  ## pieces of toast that may lie around
@@ -114,6 +114,8 @@ func push() -> void:
 func _physics_process(dt: float) -> void:
 	if left <= 0.0:
 		_rest -= dt
+		var cat := World.cat as Cat              # above the cupboards the stick is worth more, or nobody would be quick enough to land on them
+		if cat and cat.mode == Cat.Mode.FALL and cat.stunt.by == &"toaster" and cat.global_position.y > 1.95 and cat.wish.length() > 0.2: cat.leap._v += cat.wish * 14.0 * dt
 		if _rest <= 0.0: set_physics_process(false)
 		return
 	left -= dt
@@ -158,7 +160,7 @@ func pop() -> void:
 	if cat == null: return
 	var here := to_local(cat.global_position)
 	if absf(here.x) < 0.20 and absf(here.z) < 0.135 and here.y > TOP - 0.05 and here.y < TOP + 0.22 and cat.mode != Cat.Mode.CARRIED:
-		cat.launch(Vector3.UP * UP + out * OUT, &"toaster", Vector2(randf_range(3.0, 6.0), 0.0))
+		cat.launch(Vector3.UP * UP + out * OUT, &"toaster")
 		Toys.trick(&"toaster", "Toaster", 45, top)
 		Bus.moment.emit(0.4, top)
 
