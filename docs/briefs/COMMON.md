@@ -28,8 +28,8 @@
 - Leave time for the hand: play your part with the keys of the bench in many combinations, film it, and change what feels slow. A trick that needs an explanation is not finished.
 
 ## Allowance
-All sessions and agents share one five-hour limit and one weekly limit. The user said on 2026-12-24: "dont stop burn till 100, but write a handoff for me to switch claude accounts ay 92%". This replaces the older rule that stopped at 80 percent.
-- Nobody stops because of the weekly limit. It can end your work in the middle of a sentence, so commit every working step at once: what is not committed is lost for the next account.
-- At 92 percent of the weekly limit the main session writes `HANDOFF.md` for the change of the account. Agents do not do this, they go on.
+All sessions and agents share one five-hour limit and one weekly limit. The user said on 2026-12-24: "dont stop burn till 100, but write a handoff for me to switch claude accounts ay 92%". This replaces the older rule that stopped at 80 percent. The 92 percent are those of the **five-hour limit**: "handoff for second account should be at 92% of the 5hr limit not the weekly".
+- Nobody stops because of a limit. It can end your work in the middle of a sentence, so commit every working step at once, and keep STATE in your brief current: the next account goes on from there.
+- At 92 percent of the five-hour limit the main session writes `HANDOFF.md` for the change to the second account. Agents do not do this, they go on.
 - Write the state of your work under "STATE" in your brief after every larger step, short, so that a stranger can go on from there.
 - Five-hour limit reached: the work simply waits until it renews.

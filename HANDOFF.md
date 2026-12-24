@@ -7,7 +7,7 @@ What that means: a Godot 4.7.2 game for Windows. The house stays real, and the c
 
 ## What the user said (keep to it)
 - "you are a master orchestrator and pllaner as well". The main session plans, starts agents, checks and joins their work.
-- "dont stop burn till 100, but write a handoff for me to switch claude accounts ay 92%". So nobody stops at 80 percent. At 92 percent of the weekly limit this file is made final, then the work goes on.
+- "dont stop burn till 100, but write a handoff for me to switch claude accounts ay 92%". So nobody stops at 80 percent, the work goes on until the limit ends it. And: "handoff for second account should be at 92% of the 5hr limit not the weekly". So at 92 percent of the five-hour limit this file is made final, and the user goes on with the second account.
 - "start a new session before starting T08" (2026-12-23) and "resume from where the project was interrupted and its various agents. you should add 2 more claude agents with specific tasks to go off and work on their own improvement projects". So several agents may work side by side, each with a brief of its own.
 - "Everything should be in code, no assets", said twice: no image, sound, model or font file in the project.
 - No questions were put to the user. These answers were chosen for them, and all can be changed:

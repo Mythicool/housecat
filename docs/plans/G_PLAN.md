@@ -1,6 +1,6 @@
 # The nonsense: the plan (2026-12-24)
 
-The user: "continue to add features that are fun to play. somewhat like Goat Simulator but for cats. only claude agents for work, do you planning with the elite models for gemini and codex." and "you are a master orchestrator and pllaner as well" and "dont stop burn till 100, but write a handoff for me to switch claude accounts ay 92%".
+The user: "continue to add features that are fun to play. somewhat like Goat Simulator but for cats. only claude agents for work, do you planning with the elite models for gemini and codex." and "you are a master orchestrator and pllaner as well" and "dont stop burn till 100, but write a handoff for me to switch claude accounts ay 92%" (of the five-hour limit, said later the same day).
 
 Four plans lie beside this file: `G_codex.md` (GPT-6-Astra), `G_gemini_carbon.md`, `G_gemini_neon.md`, `G_claude.md`. This is what became of them.
 
