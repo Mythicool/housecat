@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-23, T09 needs, mischief, wishes, the day, saving and everything on the screen
+- Built (`src/ui`): a stroke font (every letter as strokes, three shapes each, can write itself), paper with torn edges, tape, stickers and keys from one shader. Loading screen with percent, time left and a drawing that grows. Title in the living house, new life, pause with "Leave the game", settings, keys, notes (Tab), clothes, diary. While playing: one wish, prompts, stickers, thoughts, subtitles, signs of needs, ring for the zoomies.
+- Built (`src/sim`): eight needs, points with chain, witness, eye contact and slow push, over 200 comments, 90 wishes, 15 big plans that bring gifts (boxes, tunnel, cat tree, warm shelf, hat, crown, collars), day plan with special events (snow, fly, power cut, box), diary, one safe file.
+- Decision: a nap runs the clock 24 times faster, the state stays `playing`. The diary comes at 22:30, what happens later counts for the next day. Tests begin to play at once and show nothing on the screen without `--ui`.
+- Proof: `t_sim` rules, day, save ok, a life goes over a restart (`first`, `second`), `t_ui` title to pause by keys ok, all pages looked at at 1080 and 1440, `t_boot`, `t_exit` ok. Screen 0.05 to 0.09 ms of script per picture, a new sticker 2.5 ms.
+- Lesson: `wrap` is a function of Godot itself. A static function of that name in your class is not found from inside, the message only speaks of a Variant.
+- Lesson: two sessions with the same TAG write into the same log. Use the name of the task in every tag of `side.sh`.
+- Weak: guest, plumber, bath day, vet and baking have words but no actor. The fly has no sound of its own. The nights have no mouse. Gemini was not asked. `t_sim --only=day` prints an engine error about lights when it closes.
+
 ## 2026-12-23, T17 the 28 faults of the Codex review
 - Checked: every point against the code. 26 entries are real (24 different faults), two were left out by order. The verdicts are in `docs/briefs/T17.md`.
 - Repaired: 23 of them. Among them: the mouth took things through closed doors, a tap of the paw did nothing while the cat lay, a cat hung in the air when its post vanished, a thing that scraped down a wall did not count as fallen, a break could cost 78 ms, music had gaps while somebody spoke.

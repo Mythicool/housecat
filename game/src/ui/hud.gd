@@ -258,7 +258,7 @@ func _prompt(action: String, words: String) -> Control:
 
 ## One below the other at the right side of the cat, so the cat itself stays free.
 func _line_up() -> void:
-	var y := 930.0
+	var y := 872.0
 	for a: String in ["zoomies", "paw", "mouth", "use", "hint"]:
 		if not _prompts.has(a): continue
 		(_prompts[a][1] as Control).position = Vector2(300.0, y)

@@ -51,7 +51,9 @@ func warm_up() -> void:
 	for kind in 7: all.add_child(Paper.new(Vector2(60, 40), kind))
 	var i := Ink.new("a", 30.0, Ink.CHALK).outlined()
 	all.add_child(i)
-	for n in 3: await get_tree().process_frame
+	for w: float in [1.0, 1.15, 1.2, 1.3, 1.35, 1.5, 1.2 * 2.6, 1.35 * 2.6, 1.15 * 2.6]:      # every letter in the pens that are used while playing. Making them later cost up to 12 ms
+		for c: String in PenLetters.LETTERS: for take in Pen.TAKES: Pen.shape(c, take, w)
+		await get_tree().process_frame
 	all.queue_free()
 	eyes.half(0.0)
 	menu.veil(false)

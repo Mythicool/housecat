@@ -30,7 +30,7 @@ func _ready() -> void:
 	_sheet.rotation_degrees = -1.2
 	_root.add_child(_sheet)
 	_sheet.tape(Vector2(450, 4), 2.0, 130.0)
-	_picture = Ink.drawing(&"window", 480.0, Ink.LEAD, Ink.PENCIL, 0.8)
+	_picture = Ink.drawing(&"window", 480.0, Ink.LEAD, Ink.PENCIL, 1.7)
 	_picture.position = Vector2(88, 60)
 	_picture.drawn = 0.0
 	_sheet.add_child(_picture)

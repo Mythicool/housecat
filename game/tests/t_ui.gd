@@ -8,6 +8,8 @@ func go() -> void:
 	if only.has("pages"): await pages()
 	if only.has("game"): await game()
 	if only.has("play"): await play()
+	if only.has("loading"): await loading()
+	if only.has("leave"): await leave()
 
 
 func _back(tone := Color(0.30, 0.27, 0.24)) -> ColorRect:
@@ -86,7 +88,7 @@ func pages() -> void:
 		list.append(await picture(1280))
 		ui.menu.close_all()
 		await wait(3)
-	paste("ui_pages", list, 2)
+	paste("ui_pages_%d" % get_window().size.y, list, 2)
 	if r: r.queue_free()
 
 
@@ -171,5 +173,32 @@ func play() -> void:
 		list.append(await picture(1280))
 		ui.go_on()
 		await wait(4)
-	paste("ui_play", list, 2)
+	paste("ui_play_%d" % get_window().size.y, list, 2)
 	expect(list.size() == 7, "all pages were drawn")
+
+
+## The loading screen at three moments.
+func loading() -> void:
+	var list: Array[Image] = []
+	for share: float in [0.15, 0.62, 1.0]:
+		var l: Node = load("res://src/ui/loading.gd").new()
+		add_child(l)
+		l.call(&"tell", share, "A cat wakes up")
+		await secs(3.2)
+		list.append(await picture(960))
+		l.queue_free()
+		await wait(2)
+	paste("ui_loading", list, 3)
+
+
+## Somebody presses "Leave the game" in the pause. The program must end by itself with exit 0, without a RESULT line of this test.
+func leave() -> void:
+	var ui := World.ui as Ui
+	World.set_state(&"playing")
+	await tap("pause")
+	await secs(0.8)
+	ui.menu.page.choose(4)
+	print("  leaving with: ", ui.menu.page.rows[4].label.text)
+	await tap("ui_accept")
+	await secs(5.0)
+	expect(false, "the game should have ended")
