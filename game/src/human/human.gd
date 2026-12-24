@@ -50,6 +50,7 @@ var lap: StaticBody3D            ## a warm place for the cat, only while Robin s
 
 var hands: HumanHands
 var mind: HumanMind              ## null in most tests: then nobody gives orders but the test
+var bed_lamp := false            ## Robin is up at night and has switched it on
 var trip_lost_by_cat := false    ## the last trip ended because the cat did not move
 var shuts_doors := true          ## Robin shuts doors again that were shut before
 var patience: float:             ## 0 .. 1, see HumanMind

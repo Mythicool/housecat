@@ -35,7 +35,8 @@ var activity: StringName = &"idle"
 var asleep_since := 0.0
 var cost_usec := 0               ## the last thought, for the tests
 var worst_usec := 0
-var cat_name := "Smokey"
+var cat_name: String:
+	get: return str(Cfg.v("game/cat_name")).strip_edges() if Cfg.v("game/cat_name") else "Smokey"
 var has_day := true              ## false: Robin only reacts, for tests
 
 var _wake := false               ## think in the next tick
@@ -43,6 +44,7 @@ var _next := 0.0
 var _wants: Array[Dictionary] = []
 var _wear := ""
 var _again := false
+var _tries := 0                  ## how often this part of the day has begun
 var _last := {}                  ## kind of reaction -> time
 var _recent: Array[StringName] = []
 var _stood := 0.0                ## seconds that a trip did not move Robin
@@ -97,6 +99,7 @@ func _physics_process(dt: float) -> void:
 	_choose()
 	beat.emit()
 	cost_usec = Time.get_ticks_usec() - t0
+	if cost_usec > 4000 and World.args.has("trace"): print("    %6.1f  a thought of %.1f ms, now %s" % [time, cost_usec / 1000.0, scene.id if scene else &"-"])
 	worst_usec = maxi(worst_usec, cost_usec)
 
 
@@ -226,7 +229,7 @@ func _go_on() -> void:
 	var due := MindDay.due(hour())
 	var fresh := row < 0
 	if fresh: row = due
-	elif row != due and (_seat_done or not stays_now()):
+	elif row != due and (_seat_done or reached.get(row, false) or _tries > 1 or World.clock.speed > 2.5):          # one that was broken off on the way there is not lost
 		var late := MindDay.ahead(MindDay.ROWS[(row + 1) % MindDay.ROWS.size()][0], hour())
 		var next := (row + 1) % MindDay.ROWS.size()
 		_again = false
@@ -237,10 +240,12 @@ func _go_on() -> void:
 				skipped += 1
 				next = (next + 1) % MindDay.ROWS.size()
 		row = next
+		_tries = 0
 	elif _seat_done and row == due:
 		if World.clock and World.clock.running: human.look(null)
 		if not _again: return                    # done with this one, and the next one has not begun
 	_seat_done = false
+	_tries += 1
 	var r: Array = MindDay.ROWS[row]
 	if r[3] != "": _wear = r[3]
 	activity = MindDay.NAMES.get(r[2], r[1])

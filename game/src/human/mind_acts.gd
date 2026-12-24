@@ -10,6 +10,8 @@ const SAYS := {&"broke": &"broke", &"spilled": &"spilled", &"fell": &"fell", &"t
 const BODY_NOISE := {&"land": true, &"bump": true, &"claws": true, &"kick": true, &"scratch": true, &"paper": true, &"rattle": true}
 const QUIET: Array[StringName] = [&"watch", &"read", &"dream", &"eat", &"tree"]              ## parts of the day in which there is time for a cat
 
+const BED_LAMP := &"bed_right"
+
 var mind: HumanMind
 var human: Human
 var door: Door                   ## the one behind which the cat is shut out
@@ -23,6 +25,7 @@ var _at_lap := 0.0
 var _close := 0.0
 var _meows := PackedFloat32Array()
 var _glance := 0.0
+var _heard := {}                 ## kind of a noise -> when Robin heard it last
 
 
 func _init(of: HumanMind) -> void:
@@ -79,7 +82,7 @@ func on_cat_seen(after: float) -> void:
 	if after > 45.0 and mind.activity != &"call" and mind.cool(&"greet", 50.0): mind.want(&"greet", mind.SMALL, cat())
 
 
-func on_noise(pos: Vector3, loud: float, kind: StringName, _source: Node) -> void:
+func on_noise(pos: Vector3, loud: float, kind: StringName, source: Node) -> void:
 	mind.senses.noises += 1
 	if asleep():
 		if loud > 0.42 or mind.senses.noises >= 5:
@@ -90,10 +93,14 @@ func on_noise(pos: Vector3, loud: float, kind: StringName, _source: Node) -> voi
 	var known := false
 	for f in mind.senses.findings:
 		if f.seen and f.pos.distance_to(pos) < 1.2: known = true
-	if known or human.sees_point(pos + Vector3.UP * 0.1, 8.0) or kind in [&"robot", &"tv"]: return
+	if known or human.sees_point(pos + Vector3.UP * 0.1, 8.0) or kind == &"robot": return
 	var most := 0.42 if BODY_NOISE.has(kind) else 0.20
-	if loud > most and mind.activity != &"call" and mind.cool(&"check", 10.0): mind.want(&"check", mind.REACT, {"what": null, "pos": pos, "kind": kind})
-	elif loud > 0.10 and mind.cool(&"look_up", 9.0): mind.want(&"look_up", mind.SMALL, {"what": null, "pos": pos, "kind": kind})
+	if mind.time - float(_heard.get(kind, -100.0)) < 60.0: most *= 2.0           # one gets used to a noise that comes again and again
+	if mind.scene and mind.scene.level == mind.CHORE: most = maxf(most, 0.38)
+	if loud > 0.10: _heard[kind] = mind.time
+	if World.args.has("trace"): print("    %6.1f  hears %s, %.2f, %s from %s" % [mind.time, kind, loud, pos.snappedf(0.1), source.name if is_instance_valid(source) else &"-"])
+	if loud > most and mind.activity != &"call" and mind.cool(&"check", 20.0): mind.want(&"check", mind.REACT, {"what": null, "pos": pos, "kind": kind})
+	elif loud > 0.10 and (mind.scene == null or mind.scene.level < mind.CHORE) and mind.cool(&"look_up", 15.0): mind.want(&"look_up", mind.SMALL, {"what": null, "pos": pos, "kind": kind})
 
 
 ## A sleeping Robin turns and talks, and goes on sleeping.
@@ -673,6 +680,7 @@ func night(s: MindScene) -> void:
 	await s.wait(1.0)
 	s.sound(&"sigh")
 	await s.use(&"bed_edge")
+	bed_lamp(s, true)
 	await s.say(&"night_up")
 	s.mood(&"sleepy")
 	await s.near(Vector3(p.x, 0.0, p.z), 1.3, &"tired")
@@ -683,12 +691,20 @@ func night(s: MindScene) -> void:
 	mind.senses.noises = 0
 
 
+func bed_lamp(s: MindScene, on: bool) -> void:
+	if s.over or World.light == null or not World.light.lamps.has(BED_LAMP): return
+	if human.bed_lamp != on: s.sound(&"switch", World.light.lamps[BED_LAMP].node.global_position)
+	human.bed_lamp = on
+	World.light.switch(BED_LAMP, on)
+
+
 ## Too early, but the bowl is empty, and somebody sits on the pillow.
 func early(s: MindScene) -> void:
 	s.most = 100.0
 	s.mood(&"sleepy")
 	await s.wait(0.8)
 	await s.use(&"bed_edge")
+	bed_lamp(s, true)
 	await s.say(&"early")
 	await s.play(&"yawn", 3.4)
 	await s.use(&"bowl", &"tired")

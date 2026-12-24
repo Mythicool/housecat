@@ -24,4 +24,4 @@ func _hours() -> void:
 		return
 	var hour: float = World.clock.hour
 	World.light.switch(&"bed_left", (hour >= 6.5 and hour < 7.4) or (hour >= 19.0 and hour < 22.8))
-	World.light.switch(&"bed_right", (hour >= 6.7 and hour < 7.5) or (hour >= 20.4 and hour < 23.1))
+	World.light.switch(&"bed_right", (hour >= 6.7 and hour < 7.5) or (hour >= 20.4 and hour < 23.1) or World.human != null and World.human.get(&"bed_lamp") == true)

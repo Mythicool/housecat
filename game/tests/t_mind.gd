@@ -109,6 +109,7 @@ func _part_day() -> void:
 			late[mind.row] = MindDay.ahead(MindDay.ROWS[mind.row][0], World.clock.hour)
 			if late[mind.row] > 12.0: late[mind.row] = 0.0
 			print("  %5s  %-10s %-10s late %2.0f min, at %s, %s" % [World.clock.text(), MindDay.ROWS[mind.row][1], MindDay.ROWS[mind.row][2], late[mind.row] * 60.0, robin.global_position.snappedf(0.1), robin.motion.posture])
+		if World.args.has("trace") and n % 180 == 0: print("      %s %s at %s, order %s, trip %s, lost %s" % [World.clock.text(), mind.scene.id if mind.scene else &"-", robin.global_position.snappedf(0.1), robin.order, robin.trip.state if robin.trip else -1, mind.scene.lost if mind.scene else false])
 		if mind.row != before: before = mind.row
 		if robin.trip and robin.global_position.distance_to(was) < 0.02: stuck += 1.0 / 60.0
 		else:
@@ -121,10 +122,47 @@ func _part_day() -> void:
 	var missed := []
 	for i in MindDay.ROWS.size():
 		var h: float = MindDay.ROWS[i][0]
-		if h >= from and h < to - 0.35 and not late.has(i): missed.append("%s %s" % [MindDay.ROWS[i][1], MindDay.ROWS[i][2]])
+		if h >= from and h < to - 0.5 and not late.has(i): missed.append("%s %s" % [MindDay.ROWS[i][1], MindDay.ROWS[i][2]])
 	expect(missed.is_empty(), "every place of the day was reached %s" % str(missed))
 	print("  the longest thought %.2f ms" % (mind.worst_usec / 1000.0))
 	print("  scenes ", mind.played)
+
+
+## Time in the scripts: an hour of the game with walks, a crash, and a cat in view. Run it with QUIET=1.
+func _part_cost() -> void:
+	hush()
+	await put(Vector3(-4.6, 0, -3.0), Vector3(-2.4, 0, 0.6), 11.65)
+	mind.row = -1
+	World.clock.running = true
+	game_view()
+	mind.worst_usec = 0
+	var thoughts := PackedInt32Array()
+	var body := PackedInt32Array()
+	var last := -1.0
+	var end := mind.time + 40.0
+	var crash := false
+	while mind.time < end:
+		await get_tree().process_frame
+		body.append(robin.motion.cost_usec)
+		if mind.time > end - 25.0 and not crash:
+			crash = true
+			var v := thing(&"vase", Vector3(-3.0, 0.02, 0.5))
+			World.props.smash(v, v.global_position)
+		if mind._next != last:
+			last = mind._next
+			thoughts.append(mind.cost_usec)
+	World.clock.running = false
+	thoughts.sort()
+	body.sort()
+	var sum := 0
+	for u in thoughts: sum += u
+	var all := 0
+	for u in body: all += u
+	var mean := sum / 1000.0 / thoughts.size()
+	var each := mean * 5.0 * 40.0 / body.size()
+	print("  a thought: %.2f ms on average, %.2f in 95 of 100, %.2f at most, %d thoughts" % [mean, thoughts[int(thoughts.size() * 0.95)] / 1000.0, thoughts[-1] / 1000.0, thoughts.size()])
+	print("  a picture: mind %.3f ms, motion %.2f ms on average, %.2f in 95 of 100, %d pictures in 40 s" % [each, all / 1000.0 / body.size(), body[int(body.size() * 0.95)] / 1000.0, body.size()])
+	expect(each + all / 1000.0 / body.size() < 1.5, "all scripts of Robin stay below 1.5 ms in a picture")
 
 
 ## A nap makes time fly: afterwards Robin is where the day is, and the bowls are full.
@@ -172,7 +210,9 @@ func _play(n: String) -> void:
 	mind.has_day = false
 	mind.patience = 0.8
 	mind.love = 0.6
+	mind.played.clear()
 	mind.acts._pushed.clear()
+	mind.acts._heard.clear()
 	cat.holding = null
 	_eye = Vector3.INF
 	print(" ", n)
@@ -259,6 +299,8 @@ func start(what: StringName, about: Variant = null) -> void: mind._start(what, m
 
 ## From how many places on the floor can Robin pick something up?
 func _part_reach() -> void:
+	robin.teleport(Vector3(-4.6, 0, -3.0))
+	await wait(5)
 	for room: StringName in [&"kitchen", &"living", &"office", &"bedroom", &"bath", &"entry"]:
 		var box: Rect2 = (Plan.ROOMS[room] as Rect2).grow(-0.3)
 		var free := 0

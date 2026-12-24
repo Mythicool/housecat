@@ -440,6 +440,7 @@ func sleep(s: MindScene) -> void:
 	await s.use(&"bed")
 	if s.over: return
 	s.mind.wear_now()
+	if s.mind.hour() > 23.1 or s.mind.hour() < 6.5: s.mind.acts.bed_lamp(s, false)
 	s.human.sleep(true)
 	while mind.stays(s):
 		await s.wait(randf_range(5.0, 8.0))
