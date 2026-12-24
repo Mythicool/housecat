@@ -46,7 +46,7 @@ TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_boot   # the game st
 TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_goat   # shared base of the nonsense
 bash tools/export.sh && bash tools/play_build.sh                 # Windows build from the last commit
 ```
-`build/Housecat/Housecat.exe` is from commit `9a90ab6` (09:00): all of round one is in it, the repairs of J1 are not. Tests have no mind and no screen without `--mind` and `--ui`.
+`build/Housecat/Housecat.exe` is from commit `e28577c` (10:12): all of round one with the repairs of J1, nothing of round two. The bot has played it. Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next steps
 1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When commits of G5 to G8 still come in or files change, agents are still at work: wait, two writers in the same files destroy work.
