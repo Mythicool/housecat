@@ -47,6 +47,7 @@ static func write(s: Sim) -> Dictionary:
 		&"coat": "My fur is a scandal.", &"claws": "My claws are too long. The sofa will hear of it.", &"play": "It was boring. The ball does not even try.", &"warmth": "Winter has got in somewhere. I suspect the human."}[worst])
 	var secret := Council.hint()
 	if secret != "": lines.append(secret)
+	if VisitorNight.hint() != "": lines.append(VisitorNight.hint())
 	lines.append(_one(CLOSE))
 	return {"day": World.clock.day, "title": m.title(), "rank": Comments.rank(m.today), "lines": lines, "points": m.today, "count": m.count, "wishes": n}
 

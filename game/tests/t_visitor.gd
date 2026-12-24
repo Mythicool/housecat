@@ -1,0 +1,316 @@
+extends CatBench
+## The man in the chimney (src/goat/visitor). Parts, --only=chimney,shh,...:
+##   body     his looks in the studio (sheets visitor_body, visitor_near): --mods=core,gen --only=body
+##   chimney  bells, hooves, soot, two boots, he hangs there      pull    three pulls, or one with a run, and he shoots out       alone    nobody pulls: he falls out by himself
+##   shh      bangs count, the finger on the lips, treats, he catches what falls      hide   too loud: a light, he hides, Robin comes and goes (--mind)
+##   work     three presents below the tree      away   into the chimney, stuck, one push, plop, a boot falls       night   all of it with keys only, once
+##   morning  Robin before the presents (--mind)      broken   ended in every stage by everything      save   a life remembers      cost   nothing while he is not there
+## TAG=h1 bash tools/gd.sh 200 --resolution 320x180 -- --auto=t_visitor --only=chimney,pull --mods=core,gen,house,props,cat,human,sim,goat       --film makes sheets at 1280x720
+
+const F := preload("res://tests/toy_film.gd")
+
+var cat: Cat
+var n: VisitorNight
+var tricks := {}
+var secrets := {}
+var said := PackedStringArray()
+
+
+func go() -> void:
+	var only := World.arg("only", "chimney,pull").split(",", false)
+	if "body" in only:
+		await _body()
+		return
+	cat = World.cat as Cat
+	n = VisitorNight.now
+	World.set_state(&"playing")
+	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: tricks[id] = int(tricks.get(id, 0)) + 1)
+	Bus.secret_found.connect(func(id: StringName, _t: String, _at: Vector3) -> void: secrets[id] = int(secrets.get(id, 0)) + 1)
+	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void:
+		said.append(w)
+		if World.args.has("trace"): print("      says: ", w))
+	if World.sim: (World.sim as Sim).begin_life()
+	World.clock.set_time(23.0)
+	await secs(0.5)
+	for part in only:
+		tricks.clear()
+		secrets.clear()
+		said.clear()
+		print(" ", part)
+		await call(StringName("_" + part))
+		n.go_away(&"test")
+		await ticks(3)
+
+
+func ticks(count: int) -> void: for i in count: await get_tree().physics_frame
+
+
+func until(test: Callable, seconds: float) -> bool:
+	for i in int(seconds * 60.0):
+		if test.call(): return true
+		await get_tree().physics_frame
+	return test.call()
+
+
+func stand(at: Vector3, to: Vector3) -> void:
+	var yaw := atan2(at.x - to.x, at.z - to.z)
+	cat.teleport(at, yaw)
+	World.cam.yaw = yaw
+	await ticks(12)
+
+
+## Before the fireplace, the nose to the boots.
+func at_fire(far := 0.62, side := -0.05) -> void: await stand(n._hearth(side, far, LivingFire.HEARTH + 0.01), n._flue(0.0))
+
+
+func to_stage(s: StringName, seconds := 30.0) -> bool:
+	if not n.is_on(): n.begin()
+	return await until(func() -> bool: return n.stage == s, seconds)
+
+
+# =====================================================================  parts
+
+func _chimney() -> void:
+	await stand(n._hearth(0.5, 2.4), n._flue(0.4))
+	if World.args.has("film"):
+		n.begin()
+		await F.film(self, "visitor_sky", 16.0, 12, 4, 480)
+	expect(await to_stage(&"stuck", 20.0), "bells and hooves, then he comes down")
+	expect(n.fire.strength < 0.15 and not n.fire.automatic, "the fire is out")
+	await ticks(200)
+	var toes := n._boots[0].global_position
+	expect(toes.y > 0.08 and toes.y < 0.62, "his boots hang in the opening, %.2f m high" % toes.y)
+	expect(not n.he.look_of().skin.visible, "of the rest nothing is seen")
+	if World.args.has("film"):
+		await at_fire(1.3, 0.25)
+		await F.film(self, "visitor_kick", 7.0, 12, 4, 480)
+
+
+func _pull() -> void:
+	for round_ in 2:
+		await to_stage(&"stuck")
+		await ticks(120)
+		if round_ == 0:
+			await at_fire()
+			hold("mouth")
+			await ticks(30)
+			expect(cat.bite.on and cat.bite.grip is VisitorNight.BootGrip, "the teeth hold a boot")
+			World.cam.yaw = cat.yaw
+			hold("move_back")
+			if World.args.has("film"): await F.film(self, "visitor_pull", 4.0, 16, 4, 480)
+			expect(await until(func() -> bool: return n.stage != &"stuck", 6.0), "with teeth and paws he comes out after %d pulls" % n.pulls)
+			release("move_back")
+			release("mouth")
+			expect(tricks.get(&"boots", 0) == 1, "Chimney service")
+			expect(n.soot.cat > 0.9, "the cat is black")
+			await ticks(20)
+			expect(not cat.bite.on, "nothing is in the teeth any more")
+			if World.args.has("film"): await F.film(self, "visitor_out", 6.0, 16, 4, 480)
+			await until(func() -> bool: return n.stage == &"shh", 6.0)
+			expect(secrets.get(&"visitor", 0) == 1 or Secrets.me.found.has("visitor"), "a secret is found")
+			expect(cat.mode == Cat.Mode.GROUND, "the cat stands on its paws")
+		else:
+			await at_fire(1.5)
+			World.cam.yaw = cat.yaw
+			hold("run")
+			hold("move_forward")
+			await ticks(14)
+			hold("mouth")
+			expect(await until(func() -> bool: return n.stage != &"stuck", 3.0), "one pull with a run is enough")
+			for a: String in ["run", "move_forward", "mouth"]: release(a)
+			n.go_away(&"test")
+			await ticks(5)
+
+
+func _alone() -> void:
+	await to_stage(&"stuck")
+	n.t = VisitorNight.PATIENCE - 2.0
+	expect(await until(func() -> bool: return n.stage == &"out", 9.0), "nobody pulls: he falls out by himself")
+
+
+func _shh() -> void:
+	await stand(n._hearth(0.3, 2.2), n._flue(0.4))
+	await to_stage(&"stuck")
+	n.pulls = 3
+	expect(await until(func() -> bool: return n.stage == &"work", 25.0), "he gets up and begins to work")
+	expect(n.he.motion.posture == &"stand" and absf(n.he.global_position.y) < 0.02, "he stands on the floor")
+	n.bang(0.3, cat.global_position)
+	await ticks(10)
+	expect(n.he.my().fear > 0.5, "he pulls his head in")
+	await ticks(90)
+	expect(tricks.get(&"shh", 0) >= 1 and "|".join(said).to_lower().contains("sh"), "Shh!")
+	cat.teleport(n.he.global_position + n.he.global_basis * Vector3(0.3, 0.02, -1.0), n.he.yaw + PI)
+	await ticks(20)
+	var before := Props.all.size()
+	cat.meow(&"ask")
+	await ticks(80)
+	expect(n.treats == 1 and Props.all.size() > before, "a treat for a quiet cat")
+	await ticks(150)
+	n._bangs.clear()
+	var p := Props.make(&"mug", Transform3D(Basis(), n.he.global_position + n.he.global_basis * Vector3(0.3, 1.1, -0.45)), {}, false)
+	p.home = Transform3D(Basis(), Vector3(50, 0, 0))
+	p.touch(&"cat")
+	expect(await until(func() -> bool: return p.claimed_by == VisitorNight.WHO, 1.0), "he catches a mug in the air")
+	await until(func() -> bool: return p.claimed_by == &"", 5.0)
+	await ticks(60)
+	expect(not p.is_broken and p.claimed_by == &"" and p.global_position.y < 0.2, "and puts it down gently (%s, broken %s, claimed %s)" % [p.global_position.snappedf(0.01), p.is_broken, p.claimed_by])
+	p.queue_free()
+
+
+func _hide() -> void:
+	await stand(n._hearth(0.3, 2.2), n._flue(0.4))
+	await to_stage(&"stuck")
+	n.pulls = 3
+	await until(func() -> bool: return n.stage == &"work", 25.0)
+	if World.args.has("mind"): await until(func() -> bool: return World.human.motion.face.asleep and n._robin_plays(), 40.0)
+	n.bang(0.9, cat.global_position)
+	expect(await until(func() -> bool: return n.hidden != &"", 5.0), "too loud: he hides (%s)" % n.hidden)
+	if World.args.has("film"): await F.film(self, "visitor_hide", 24.0, 20, 5, 384)
+	var r := World.human as Human
+	if r and r.mind:
+		expect(await until(func() -> bool: return n.searching, 40.0), "Robin comes to look")
+		await ticks(200)
+		var was := n.hidden
+		cat.meow(&"ask")
+		expect(await until(func() -> bool: return n.hidden != was and n.hidden != &"", 6.0), "a meow: Robin turns round, he is somewhere else")
+		expect(await until(func() -> bool: return not n.searching, 40.0), "Robin goes back to bed")
+	expect(await until(func() -> bool: return n.stage == &"work", 60.0), "he goes on with his work")
+	expect(n.he.my().stunt != &"rack" and n._dress == null, "without a lampshade")
+
+
+func _work() -> void:
+	await stand(Vector3(-2.2, 0.02, 3.4), VisitorNight.TREE)
+	await to_stage(&"stuck")
+	n.pulls = 3
+	await until(func() -> bool: return n.stage == &"work", 25.0)
+	if World.args.has("film"): await F.film(self, "visitor_work", 55.0, 20, 5, 384)
+	expect(await until(func() -> bool: return n.gave.size() == 3 and n.todo.size() < 3, 100.0), "three presents")
+	for p in n.gave: expect(is_instance_valid(p) and p.global_position.distance_to(VisitorNight.TREE) < 1.5 and p.global_position.y < 0.1 and not p.carried, "a present at %s" % p.global_position.snappedf(0.01))
+
+
+func _away() -> void:
+	await stand(n._hearth(0.5, 2.2), n._flue(0.4))
+	await to_stage(&"stuck")
+	n.pulls = 3
+	await until(func() -> bool: return n.stage == &"work", 25.0)
+	n.todo.clear()
+	n.age = VisitorNight.MOST
+	if World.args.has("film"): await F.film(self, "visitor_away", 16.0, 16, 4, 480)
+	expect(await until(func() -> bool: return n.stage == &"cork", 40.0), "he crawls into the chimney")
+	await ticks(150)
+	await at_fire(0.55, 0.0)
+	World.cam.yaw = cat.yaw
+	hold("jump")
+	await ticks(4)
+	release("jump")
+	if World.args.has("film"): await F.film(self, "visitor_plop", 6.0, 16, 4, 480)
+	else: await ticks(90)
+	expect(n._pushed, "one jump from below helps")
+	expect(await until(func() -> bool: return not n.is_on(), 12.0), "he is gone")
+	expect(n.boot_at is Transform3D and get_tree().get_nodes_in_group(&"one_boot").size() == 1, "one boot stays")
+	expect(n.fire.automatic and n.he == null and n._boots.is_empty(), "the fireplace belongs to the house again")
+
+
+func _morning() -> void:
+	for nr in 3: n.gave.append(VisitorThings.present(Transform3D(Basis(), VisitorNight.SPOTS[nr]), nr))
+	n.lay_boot(Transform3D(Basis(Vector3.UP, n.fire.global_rotation.y + 0.5), n._hearth(-0.30, 1.16)))
+	await stand(Vector3(-2.4, 0.02, 2.9), VisitorNight.TREE)
+	World.clock.set_time(6.6, 2)
+	n.morning_due = true
+	Bus.morning.emit(2)
+	if World.args.has("film"): await F.film(self, "visitor_morning", 40.0, 20, 5, 384)
+	var r := World.human as Human
+	expect(await until(func() -> bool: return r.mind.scene != null and r.mind.scene.id == &"visitor_morning", 20.0), "Robin gets up")
+	expect(await until(func() -> bool: return r.global_position.distance_to(VisitorNight.TREE) < 1.9, 60.0), "Robin stands before the presents")
+	expect(await until(func() -> bool: return r.motion.crouch.x > 0.3 and r.global_position.distance_to(n.boot_at.origin) < 1.6, 40.0), "and bends down to the boot")
+	expect(await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"visitor_morning", 40.0), "...Smokey?")
+
+
+## Everything that can end the night, in every stage.
+func _broken() -> void:
+	for s: StringName in [&"sky", &"stuck", &"out", &"shh", &"work", &"hide", &"away", &"cork"]:
+		for how: StringName in [&"title", &"sleep", &"unpack", &"pause"]:
+			await stand(n._hearth(0.5, 1.9), n._flue(0.4))
+			n.begin()
+			if s != &"sky":
+				await until(func() -> bool: return n.stage == &"stuck", 20.0)
+				await ticks(20)
+				if s != &"stuck":
+					n.pulls = 3
+					await until(func() -> bool: return n.stage == (&"out" if s == &"out" else &"shh"), 9.0)
+					if s in [&"work", &"hide", &"away", &"cork"]:
+						await until(func() -> bool: return n.stage == &"work", 20.0)
+						if s == &"hide": n.bang(0.9, cat.global_position)
+						elif s != &"work":
+							n.todo.clear()
+							n.age = VisitorNight.MOST
+						await until(func() -> bool: return n.stage == s, 50.0)
+			await ticks(25)
+			var stage := n.stage
+			match how:
+				&"pause":
+					Bus.spells_end.emit(&"paused")
+					await ticks(5)
+					expect(n.is_on() == (stage != &"") and stage == s, "%s: a pause is only a pause" % s)
+					continue
+				&"unpack": n.unpack(n.pack())
+				&"sleep":
+					Bus.spells_end.emit(&"sleep")
+					if s in [&"sky", &"stuck"]:
+						expect(n.is_on(), "%s: the bells wake the cat" % s)
+						n.go_away(&"title")
+				_: Bus.spells_end.emit(how)
+			await ticks(4)
+			var ok := not n.is_on() and n.he == null and n.sack == null and n._dress == null and n._curtain == null and n.fire.automatic and World.stage.get_node_or_null(^"Visitor") == null
+			var there := n.gave.filter(func(p: Variant) -> bool: return is_instance_valid(p) and not (p as Prop).carried).size()
+			expect(ok and stage == s and (there == 3 or s in [&"sky", &"stuck", &"out"]), "%s ended by %s: he is gone, %d presents" % [stage, how, there])
+			n.unpack({})
+			await ticks(2)
+		n.go_away(&"test")
+		n.unpack({})
+
+
+func _save() -> void:
+	await to_stage(&"stuck")
+	var early := n.pack()
+	expect(int(early.night) == -1, "saved while he hangs there: he comes again")
+	n.pulls = 3
+	await until(func() -> bool: return n.stage == &"work", 25.0)
+	var d: Dictionary = JSON.parse_string(JSON.stringify(n.pack()))
+	n.unpack({})
+	expect(n.night == -1 and n.gave.is_empty() and n.soot.laid.is_empty(), "a new life knows nothing")
+	n.unpack(d)
+	expect(n.night >= 0 and n.gave.size() == 3 and not n.is_on() and n.morning_due, "the saved one knows that he was here, with %d presents and %d prints" % [n.gave.size(), n.soot.laid.size()])
+	var real := VisitorNight._today()
+	var was := World.clock.day
+	n.date = real
+	n.night = -1
+	World.clock.set_time(22.0, 3)
+	expect(n.due() == (real == ""), "in the third night on any other day (today: %s)" % real)
+	n.date = "old"
+	expect(n.due() == true, "on this evening or in the third night: due")
+	World.clock.set_time(23.0, was)
+
+
+func _cost() -> void:
+	var t0 := 0
+	var all := 0
+	for i in 200:
+		t0 = Time.get_ticks_usec()
+		n._physics_process(1.0 / 60.0)
+		all += Time.get_ticks_usec() - t0
+	expect(all / 200.0 < 20.0, "%.1f us in a tick while nobody is there" % (all / 200.0))
+
+
+func _body() -> void:
+	(load("res://tests/t_cat_studio.gd") as GDScript).call("studio", World.stage)
+	get_viewport().msaa_3d = Viewport.MSAA_4X
+	var t0 := Time.get_ticks_usec()
+	var he := VisitorBody.new()
+	World.stage.add_child(he)
+	print("  built in %.2f s %s" % [(Time.get_ticks_usec() - t0) / 1e6, VisitorMake.log_text])
+	for m: MeshInstance3D in he.skel.get_children(): print("  %s %d triangles" % [m.name, m.mesh.surface_get_array_index_len(0) / 3])
+	expect(VisitorBody.meshes().size() == 11, "%d meshes" % VisitorBody.meshes().size())
+	await sheet("visitor_body", [[Vector3(-2.2, 1.2, -4.4), Vector3(0, 0.95, 0), 24.0], [Vector3(4.6, 0.9, -1.2), Vector3(0, 0.95, 0), 24.0], [Vector3(1.0, 1.4, 5), Vector3(0, 0.95, 0), 24.0]], 3, 480)
+	await sheet("visitor_near", [[Vector3(-0.35, 1.52, -1.35), Vector3(0, 1.56, -0.05), 18.0], [Vector3(1.0, 1.7, -0.8), Vector3(0, 1.56, 0.0), 22.0],
+		[Vector3(-0.5, 0.3, -1.6), Vector3(0, 0.75, 0.0), 40.0], [Vector3(-0.9, 1.1, -0.9), Vector3(-0.35, 1.05, 0.0), 40.0]], 2, 480)

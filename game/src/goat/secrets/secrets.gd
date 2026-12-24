@@ -4,7 +4,7 @@ extends Node
 ##   Secrets.find(&"chicken", "The roast chicken", pos)      the first time it sends Bus.secret_found
 ##   Secrets.keep("order", node)                             a secret that has something to remember: pack() -> Dictionary, unpack(Dictionary), {} = a new life
 
-const ALL := {"order": "The cat has an account", "chicken": "Dinner for one", "can": "It understood you", "catnip": "The world as it is", "council": "The council of cats"}
+const ALL := {"order": "The cat has an account", "chicken": "Dinner for one", "can": "It understood you", "catnip": "The world as it is", "council": "The council of cats", "visitor": "Nobody will believe you"}
 
 static var me: Secrets
 

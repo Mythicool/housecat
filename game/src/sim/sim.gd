@@ -170,7 +170,7 @@ func _process(dt: float) -> void:
 func _begins(id: StringName) -> void:
 	match id:
 		&"morning": if alive and _awake_day != World.clock.day: _morning()
-		&"bedtime": if alive and _told_day != World.clock.day: _evening()
+		&"bedtime": if alive and _told_day != World.clock.day and not VisitorNight.keeps_diary(): _evening()
 		&"snow_storm": _snow(0.95)
 		&"fly":
 			_fly = Fly.new()
