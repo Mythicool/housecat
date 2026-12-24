@@ -312,7 +312,7 @@ func _part_where() -> void:
 		if l.is_empty(): none.append(w[0])
 		else: print("    %s: %s" % [w[0], ", ".join(l.map(func(a: Array) -> String: return "%s %s" % [a[1], CatWatch.v(a[0])]))])
 	expect(none.all(func(id: String) -> bool: return id in NOWHERE), "places for the nose, none for: %s" % ", ".join(none))
-const NOWHERE := ["bell", "top", "highseat", "jumps", "wallkick", "hide", "still", "wash", "pounce", "hit", "rooms", "laps", "zoom2", "nightwatch", "sneak", "songnight", "flood"]
+const NOWHERE := ["bell", "top", "highseat", "jumps", "wallkick", "hide", "still", "wash", "pounce", "hit", "rooms", "laps", "zoom2", "nightwatch", "sneak", "songnight", "flood", "flip", "barrel", "belly", "bowl", "splat", "run150", "nothing", "run300", "thrown4", "dares10"]          # the nonsense has no place: it happens where the cat is
 
 
 ## Speed with everything on: the bot plays in the morning and in the evening kitchen, the tree falls, gifts come. QUIET=1, 2560 x 1440, --fps=0.
