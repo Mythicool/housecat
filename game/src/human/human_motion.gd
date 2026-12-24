@@ -26,6 +26,7 @@ var crouch := Vector2.ZERO       ## an order to bend (radians) and squat (0 .. 1
 var shape := PackedVector3Array()                ## the pose of this picture with everything on it
 var low := HumanSpring.new()     ## how far Robin is bent and squats now
 var cost_usec := 0
+var extra := Callable()          ## func(pose, dt): somebody changes the pose of every picture a little, on top of the play (one leg up, see src/goat/gadgets)
 
 var _x := Transform3D.IDENTITY
 var _inv := Transform3D.IDENTITY
@@ -296,6 +297,7 @@ func _process(delta: float) -> void:
 	if plays.spot is Vector3: plays.point_at = _inv * (plays.spot as Vector3)
 	_go_low(dt, p, stands)
 	plays.before(p, dt, posture == &"sit")
+	if extra.is_valid(): extra.call(p, dt)
 	_soften(dt, p)
 
 	var hips := (poses.base * Quaternion.from_euler(p[P.TURN])).normalized()

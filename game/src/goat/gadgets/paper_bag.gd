@@ -1,12 +1,12 @@
 class_name PaperBag
 extends Node
 ## The brown paper bag from the shop. In the morning at about 7:35, and again before dinner, Robin takes it from the counter and lets it fall beside the arch: "Stay out of the bag." Whoever walks in or presses `use` has it on the
-## head and shoulders, and is a blind brown torpedo for 5.5 seconds: a zigzag that the stick bends, everything flies aside, Robin's ankles too. The first wall only dents it, the second one tears it, and a ruff of paper stays on the neck.
+## head and shoulders, and is a blind brown torpedo for 5.5 seconds: a zigzag that the stick bends, everything flies aside, Robin's ankles too. Two walls only dent it, the third one tears it, and a ruff of paper stays on the neck.
 ## flop or use: out of it at once. The bag is a Prop, and while it is worn it belongs to "bag" (Prop.claim).
 ##   PaperBag.now.bag  on  time  dents  hits  ruff     wear()  strip(v)  tear()  bring()
 
 const LONG := 5.5                ## seconds
-const FAST := 6.4                ## metres per second
+const FAST := 6.8                ## metres per second
 const PULL := 0.2                ## seconds until it sits
 const STUN := 0.16               ## and so long the world stands still after a wall
 const HARD := 3.5                ## a wall that is hit faster than this counts
@@ -14,7 +14,7 @@ const RUFF := 20.0
 const REACH := 0.36              ## what the bag knocks aside
 const HOURS := [7.55, 17.30]     ## Robin has been to the shop
 const UNTIL := [8.35, 18.6]
-const COUNTER := Vector3(-3.30, 0.0, -4.700)
+const COUNTER := Vector3(-3.335, 0.0, -4.690)
 const FALLS := Vector3(-2.62, 0.0, -0.62)          ## beside the arch, on the side of the living room
 const STAND := Vector3(-2.62, 0.0, -1.42)          ## where Robin lets it go
 const WHO := &"bag"
@@ -133,8 +133,10 @@ func _shopping() -> void:
 	if is_instance_valid(bag):
 		if Toys.is_seen(bag.global_position): return
 		Secrets.away(bag)
-	for p in Props.near(COUNTER + Vector3.UP * (KitchenParts.TOP + 0.1), 0.30): if absf(p.center().x - COUNTER.x) < 0.15 and p.center().z < -4.6: return          # something else stands there
-	_make(Kit.put(COUNTER.x, KitchenParts.TOP + 0.001, COUNTER.z, 180.0))
+	for p in Props.near(COUNTER + Vector3.UP * (KitchenParts.TOP + 0.1), 0.30): if absf(p.center().x - COUNTER.x) < 0.10: return          # something else stands there
+	_make(Kit.put(COUNTER.x, KitchenParts.TOP + 0.001, COUNTER.z, 90.0))
+	bag.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
+	bag.freeze = true
 	stage = &"counter"
 	if Baguette.now: Baguette.now.pack_in(bag)
 
@@ -307,7 +309,7 @@ func _wall(at: Vector3, speed: float) -> void:
 	Sfx.play(&"crinkle_bag", at, 6.0)
 	World.noise(at, 0.6, &"bump", cat)
 	if cat.camera: cat.camera.kick(0.35)
-	if dents >= 2: tear(n * speed * 0.35)
+	if dents >= 3: tear(n * speed * 0.35)
 	else: cat.ground_move.start_with(n * 1.9, true)
 
 

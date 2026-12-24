@@ -388,3 +388,24 @@ static func crowd(s: Score, _of: String) -> void:
 			t += long + 0.03
 			is_in = not is_in
 		s.air(0.0, 8.8, s.r(-8.0, 0.0) if i > 1 else 1.0, {"kind": Score.PULSES, "jitter": 0.08, "power": 0.35, "colour": 1500, "burst": 0.007, "body": body}, {"rate": rate, "dry": 0.4, "body": 0.8, "gain": gain}, true)
+
+
+## Plastic film: a bubble gives up, a label comes off, a label is pressed on.
+static func stick(s: Score, of: String) -> void:
+	match of:
+		"bubble":                                # a tiny drum skin that breaks, and the air behind it
+			s.take(0.16, {"room": 0.18, "drive": 0.15})
+			var f := s.near(610.0, 0.16)
+			s.hit(0.0006, s.tones([[f, 95, 1.0], [f * 1.9, 130, 0.6], [f * 3.4, 190, 0.35], [f * 0.42, 70, 0.7]]), 1.0, 1.0, 0.0, 0.0003, 1.0, -0.22)
+			s.ring(0.0)
+			s.air(0.0, 0.022, -2.0, {"a": [Score.HIGH, 1.2]}, {"fa": 3400, "gain": [0, 1, 0.004, 0.5, 0.021, 0]})
+			s.air(0.012, 0.09, -15.0, {"kind": Score.GRAINS, "burst": 0.0004, "click": 1.0, "power": 3.0, "a": [Score.HIGH, 1.2]}, {"fa": 3000, "rate": 260, "gain": [0, 1, 0.085, 0]})
+		"peel":                                  # it comes off in small jerks that get faster
+			s.take(0.34, {"room": 0.15})
+			s.air(0.0, 0.28, 0.0, {"kind": Score.GRAINS, "burst": 0.0011, "click": 1.0, "power": 1.2, "a": [Score.BAND, 1.3]}, {"fa": [0, 1500, 0.27, 3600], "rate": [0, 90, 0.27, 520], "gain": [0, 0.3, 0.02, 0.8, 0.24, 1, 0.275, 0]})
+			s.air(0.0, 0.28, -9.0, {"a": [Score.HIGH, 1.1], "gust": 50.0}, {"fa": 4200, "gust": 0.7, "gain": [0, 0, 0.05, 0.7, 0.27, 0]})
+		"press":
+			s.take(0.14, {"room": 0.12})
+			s.hit(0.001, MakeMatter.under(s, "paper", 1.1), 1.0, 1.0, 1400.0, 0.002)
+			s.ring(0.0)
+			s.air(0.004, 0.05, -8.0, {"a": [Score.HIGH, 1.1]}, {"fa": 2600, "gain": [0, 1, 0.045, 0]})
