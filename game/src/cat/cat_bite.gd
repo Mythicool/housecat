@@ -15,7 +15,8 @@ signal freed(what: Node3D, why: StringName)
 
 const HOLD := 0.2                ## seconds until the key bites
 const REACH := 0.35              ## from the nose to the thing
-const TUG := 28.0                ## newtons of a cat on its paws. The rest is grip of the floor
+const TUG := 28.0                ## newtons: what the legs of a cat can pull (CatGround._tug). At this strain is 1
+const JAW := 65.0                ## what the teeth hold then. It has to be more than the legs, or a running start would tear the cat off
 const HANG := 190.0              ## what the teeth hold when the cat hangs on them: more than its weight and a jerk
 const WHIRL := 85.0              ## and while it turns round like a hammer thrower
 const TEAR := 0.9                ## metres between mouth and thing
@@ -60,7 +61,7 @@ func mouth_at() -> Vector3:
 	match cat.mode:
 		Cat.Mode.GROUND:
 			var y := cat.global_position.y
-			var h := 0.135 if grip and grip.is_carried() and not braces() else (clampf(_anchor.y - y, 0.03, 0.31) if on else 0.12)
+			var h := 0.135 if on and is_instance_valid(what) and grip.is_carried() and not braces() else (clampf(_anchor.y - y, 0.03, 0.31) if on else 0.12)
 			return cat.global_transform * Vector3(0.0, h, -0.245)
 		Cat.Mode.FLOP: return cat.stunt.limp.global_transform * Vector3(0.0, 0.01, -0.27)
 	return cat.global_transform * Vector3(0.0, 0.165, -0.26)
@@ -68,7 +69,7 @@ func mouth_at() -> Vector3:
 
 ## The bitten place in the world, smooth between two ticks. For the head.
 func anchor_now() -> Vector3:
-	return grip.at_now() if on else mouth_at()
+	return grip.at_now() if on and is_instance_valid(what) else (_anchor if on else mouth_at())
 
 
 ## The same as the last tick knew it.
@@ -77,7 +78,7 @@ func anchor() -> Vector3: return _anchor
 
 ## The cat faces the thing and pulls with all four paws. CatGround asks this.
 func braces() -> bool:
-	if not on or cat.mode != Cat.Mode.GROUND or grip == null: return false
+	if not on or cat.mode != Cat.Mode.GROUND or grip == null or not is_instance_valid(what): return false
 	return spinning > 0.0 or grip.is_heavy() and not (grip.can_trail() and cat.running and cat.wish.length() > 0.3)
 
 
@@ -206,7 +207,7 @@ func _hold(dt: float) -> void:
 
 ## Not through a shut door.
 func _is_free(m: Vector3, dt: float) -> bool:
-	if grip.is_soft(): return true
+	if not grip.minds_walls(): return true
 	var from := cat.stunt.limp.global_position if cat.mode == Cat.Mode.FLOP else cat.global_position + Vector3.UP * 0.12
 	var h := cat.ray(from, m.lerp(_anchor, 0.85), World.SOLID)
 	if h.is_empty() or grip.owns(h.collider): _blocked = maxf(_blocked - dt, 0.0)
@@ -227,12 +228,12 @@ func _pull(m: Vector3, off: Vector3, dt: float) -> void:
 	var wt := grip.give(n)
 	if wc + wt < 0.0001: return
 	var most := HANG
-	if ground: most = maxf(WHIRL * spinning, TUG)
+	if ground: most = maxf(WHIRL * spinning, JAW * minf(cat.heaviness(), 5.0))
 	elif grip.is_carried(): most = 60.0
 	var j := want.length() / (wc + wt)
 	strain = lerpf(strain, clampf(j / dt / (HANG * 0.6 if not ground else TUG), 0.0, 1.0), 1.0 - exp(-10.0 * dt))
 	j = minf(j, most * dt)
-	if wt > 0.0: grip.pull(n * j, dt)
+	grip.pull(n * j, dt)
 	if not on: return
 	var dv := -n * j * wc
 	match cat.mode:
@@ -291,7 +292,7 @@ func whirl_speed() -> float:
 ## Letting go of something that moves fast. The player gets a little help: it flies where the eye looks when it goes there anyway.
 func _throw(g: CatGrips.Grip, why: StringName, whirl: float) -> void:
 	if why != &"key" or not g.can_fly(): return
-	var v := g.v()
+	var v := g.speed()
 	var flat := Vector3(v.x, 0.0, v.z)
 	if flat.length() < 2.4 or whirl < 0.25 and flat.length() < 3.4: return
 	flat = flat.limit_length(FASTEST) * lerpf(1.15, 1.6, whirl)

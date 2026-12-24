@@ -16,7 +16,22 @@ var _tick := 0
 var _slow := false
 
 
+## From the live bench: var b = load("res://tests/t_bite.gd").new(); b.by_hand = true; t.add_child(b); b.ready_up(); await b.part("drag")
+var by_hand := false
+
+func _run() -> void:
+	if not by_hand: await super()
+
+
 func go() -> void:
+	ready_up()
+	var only := World.arg("only", ",".join(PARTS)).split(",")
+	for p: String in PARTS: if only.has(p): await part(p)
+	fast(false)
+	expect(cat.rescues == 0, "the cat was never lost: %d rescues" % cat.rescues)
+
+
+func ready_up() -> void:
 	cat = World.cat as Cat
 	bite = cat.bite
 	seed(int(World.arg("seed", "3")))
@@ -35,27 +50,40 @@ func go() -> void:
 	bite.freed.connect(func(_w: Node3D, why: StringName) -> void: if World.args.has("trace"): print("      free: ", why))
 	if World.human and World.human is Human and (World.human as Human).mind: (World.human as Human).mind.has_day = false
 	_slow = World.args.has("film") or World.args.has("slow")
-	fast(not _slow)
-	var only := World.arg("only", ",".join(PARTS)).split(",")
-	for part: String in PARTS:
-		if not only.has(part): continue
-		if NEED_HUMAN.has(part) and not World.human is Human:
-			print("--- ", part, " needs Robin, left out")
-			continue
-		if not has_method("_" + part): continue
-		print("--- ", part)
-		tricks.clear()
-		points.clear()
-		crimes.clear()
-		film.clear()
-		every = int(World.arg("every", "12")) if World.arg("film").split(",").has(part) else 0
-		await call("_" + part)
-		every = 0
-		_let_go()
-		if not film.is_empty(): paste("bite_" + part, _some(int(World.arg("most", "20"))), 4)
-		await ticks(20)
-	fast(false)
-	expect(cat.rescues == 0, "the cat was never lost: %d rescues" % cat.rescues)
+	fast(not _slow and not by_hand)
+
+
+func part(name_of: String) -> void:
+	if NEED_HUMAN.has(name_of) and not World.human is Human:
+		print("--- ", name_of, " needs Robin, left out")
+		return
+	if not has_method("_" + name_of): return
+	print("--- ", name_of)
+	tricks.clear()
+	points.clear()
+	crimes.clear()
+	film.clear()
+	every = int(World.arg("every", "12")) if World.arg("film").split(",").has(name_of) else 0
+	await call("_" + name_of)
+	every = 0
+	_let_go()
+	if not film.is_empty(): paste("bite_" + name_of, _some(int(World.arg("most", "20"))), 4)
+	await ticks(20)
+
+
+## Films what a piece does. beside: from beside the cat, radians round it. "": the eye of the game
+func roll(every_ticks: int, beside := "") -> void:
+	film.clear()
+	every = every_ticks
+	_beside = beside
+
+
+func cut(name_of: String, most := 12, columns := 4) -> void:
+	every = 0
+	await get_tree().process_frame
+	paste(name_of, _some(most), columns)
+	game_view()
+var _beside := ""
 
 
 func _some(most: int) -> Array[Image]:
@@ -72,10 +100,10 @@ func _physics_process(dt: float) -> void:
 
 
 func _shoot() -> void:
-	if World.args.has("beside"):
+	if _beside != "" or World.args.has("beside"):
 		var side := cat.global_basis.x if cat.mode != Cat.Mode.FLOP else Vector3.RIGHT
 		var to := cat.global_position + Vector3.UP * 0.12 + cat.ahead() * 0.2
-		var from := to + side.rotated(Vector3.UP, float(World.arg("beside", "0"))) * 1.15 + Vector3.UP * 0.22
+		var from := to + side.rotated(Vector3.UP, float(_beside if _beside != "" else World.arg("beside", "0"))) * 1.15 + Vector3.UP * 0.22
 		var h := World.ray(to, from)
 		if not h.is_empty(): from = (h.position as Vector3).lerp(to, 0.08)
 		look(from, to, 50.0)
@@ -149,7 +177,7 @@ func _drag() -> void:
 		var face := cat.ahead().dot(Vector3.FORWARD)
 		expect(got and way > one[1] and bite.on, "%s (%.2f kg) dragged %.2f m backwards, face to it %.2f, gap at most %.2f m, bitten %s" % [one[0], p.mass, way, face, worst, got])
 		release("mouth")
-		await ticks(4)
+		await ticks(8)
 		expect(not bite.on, "the key up, and it is over")
 		if is_instance_valid(p): p.queue_free()
 		await ticks(3)
@@ -184,14 +212,14 @@ func _tow() -> void:
 	await tap("flop")
 	expect(cat.mode == Cat.Mode.FLOP and bite.on, "limp, and the teeth hold")
 	var rooms := {}
-	var worst := 0.0
-	var lost := ""
-	bite.freed.connect(func(_w: Node3D, why: StringName) -> void: lost = String(why) if lost == "" else lost)
+	var worst := [0.0]
+	var lost := []
+	bite.freed.connect(func(_w: Node3D, why: StringName) -> void: lost.append(why))
 	await until(func() -> bool:
 		rooms[Props.room_of(cat.global_position)] = true
-		if bite.on: worst = maxf(worst, bite.anchor().distance_to(bite.mouth_at()))
+		if bite.on: worst[0] = maxf(worst[0], bite.anchor().distance_to(bite.mouth_at()))
 		return not bite.on or bite.towed > far, float(World.arg("long", "60")))
-	expect(bite.on and bite.towed > minf(far, 5.0), "towed %.1f m through %s, gap at most %.2f m, free by '%s'" % [bite.towed, rooms.keys(), worst, lost])
+	expect(bite.on and bite.towed > minf(far, 5.0), "towed %.1f m through %s, gap at most %.2f m, free by %s" % [bite.towed, rooms.keys(), worst[0], lost])
 	expect(tricks.has(&"tow"), "the paper says it: %s" % [points])
 	release("mouth")
 	await tap("jump")
@@ -303,7 +331,7 @@ func _hang() -> void:
 	if t:
 		t.loose = 0.0
 		var ok := false
-		var took := 0.0
+		var took := [0.0]
 		for a in 8:
 			var d := Vector3(cos(a * PI / 4.0), 0, sin(a * PI / 4.0))
 			var p := t.global_position + d * 0.95
@@ -322,10 +350,160 @@ func _hang() -> void:
 			cat.camera.yaw = atan2(d.x, d.z)
 			hold("back")
 			ok = await until(func() -> bool:
-				took += 1.0 / 60.0
+				took[0] += 1.0 / 60.0
 				return t.state != FirTree.STAND, 8.0)
 			_let_go()
 			break
-		expect(ok, "the tree comes after %.1f s" % took)
+		expect(ok, "the tree comes after %.1f s" % took[0])
 		await until(func() -> bool: return t.is_down(), 6.0)
 		await ticks(10)
+
+
+## The paw in the air, in a run and in the zoomies, at things that fly and at things that stand.
+func _air() -> void:
+	await clear(FREE, 2.5)
+	var paw := cat.get_node("Paw") as CatPaw
+	# twenty mugs fly past a cat that jumps, always a little different. The key comes when a person would press it
+	var hit := 0
+	var speeds := []
+	for k in 20:
+		var p := Props.make(&"ball" if k % 2 else &"mug", Transform3D(Basis.IDENTITY, FREE + Vector3(randf_range(-0.25, 0.25), 0.75 + randf() * 0.35, -0.75 - randf() * 0.35)), {}, false)
+		await start(FREE)
+		p.global_position = FREE + Vector3(randf_range(-0.25, 0.25), 0.75 + randf() * 0.35, -0.75 - randf() * 0.35)
+		p.start_again()
+		p.freeze = false
+		p.linear_velocity = Vector3(randf_range(-0.4, 0.4), 1.4, randf_range(0.3, 1.0))
+		hold("jump")
+		await ticks(9)
+		release("jump")
+		var n := points.get(&"midair_bat", 0) as int
+		await until(func() -> bool: return is_instance_valid(p) and p.center().distance_to(cat.global_position + Vector3.UP * 0.17) < 0.62, 0.5)
+		hold("paw")
+		var fast := [0.0]
+		await until(func() -> bool:
+			if is_instance_valid(p): fast[0] = maxf(fast[0], p.linear_velocity.length())
+			return int(points.get(&"midair_bat", 0)) > n, 0.3)
+		await ticks(2)
+		if is_instance_valid(p): fast[0] = p.linear_velocity.length()
+		release("paw")
+		if int(points.get(&"midair_bat", 0)) > n:
+			hit += 1
+			speeds.append(snappedf(fast[0], 0.1))
+		await ticks(20)
+		if is_instance_valid(p): p.queue_free()
+	expect(hit >= 14, "%d of 20 flying things are hit in the jump, away with %s m/s" % [hit, speeds])
+	expect(speeds.all(func(v: float) -> bool: return v < 12.5), "none is faster than 12 m/s")
+	# past a mug at a run, and in the zoomies
+	var got := []
+	for how: String in ["walk", "run", "zoom"]:
+		var p := Props.make(&"tin_can", Transform3D(Basis.IDENTITY, FREE + Vector3(0.14, 0, -1.3)), {}, false)
+		await start(FREE + Vector3(0, 0, 0.9 if how != "walk" else -0.98))
+		if how == "zoom":
+			cat.energy_burst = 1.0
+			cat.start_zoomies()
+		if how != "walk":
+			hold("forward")
+			hold("run")
+			await until(func() -> bool: return cat.global_position.distance_to(p.global_position) < 0.62, 2.0)
+		await tap("paw", 3)
+		var top := [0.0]
+		await until(func() -> bool:
+			top[0] = maxf(top[0], p.linear_velocity.length())
+			return false, 0.35)
+		_let_go()
+		got.append(top[0])
+		cat.zooming = false
+		cat.zoom_left = 0.0
+		p.queue_free()
+		await ticks(5)
+	expect(got[1] > got[0] * 1.5 and got[2] > got[1], "a can: standing %.1f m/s, in a run %.1f, in the zoomies %.1f" % got)
+	# the rally: a ball that comes back
+	var ball := Props.make(&"ball", Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0.5, -0.4)), {}, false)
+	await start(FREE)
+	var v := []
+	for k in 4:
+		ball.global_position = cat.global_position + Vector3(0, 0.42, -0.42)
+		ball.linear_velocity = Vector3(0, 0.9, 0.6)
+		await ticks(8)
+		await tap("paw", 2)
+		v.append(ball.linear_velocity.length())
+		await ticks(16)
+	expect(paw.hits >= 3 and v[2] > v[0] + 1.5 and v[-1] <= 12.5, "a rally of %d, each one faster: %s" % [paw.hits, v])
+	await until(func() -> bool: return paw.rally == null, 8.0)
+	expect(paw.rally == null and paw.hits == 0, "it is over when the ball lies still")
+	ball.queue_free()
+
+
+## The quiet life stays as it was: a tap and a slow push at a glass, and nobody bites who only taps.
+func _calm() -> void:
+	await clear(FREE, 2.0)
+	var paw := cat.get_node("Paw") as CatPaw
+	var n := [0, 0]
+	paw.swatted.connect(func(_w: Node, _a: Vector3) -> void: n[0] += 1)
+	paw.batted.connect(func(_w: Prop, _c: int) -> void: n[1] += 1)
+	var p := Props.make(&"tin_can", Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0, -0.32)), {}, false)
+	await start(FREE)
+	await tap("paw", 4)
+	await ticks(30)
+	expect(n[0] == 1 and n[1] == 0, "a tap swats once, in the old way: %s" % [n])
+	p.global_transform = Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0, -0.32))
+	p.linear_velocity = Vector3.ZERO
+	await ticks(20)
+	hold("paw")
+	await ticks(30)
+	expect(paw.mode == CatPaw.PUSH and n[0] == 1, "held it pushes")
+	release("paw")
+	await ticks(20)
+	hold("mouth")
+	await ticks(40)
+	expect(bite.on and bite.what == p, "the can is held by the teeth: %s" % [bite.what])
+	# every end of the world, in the middle of a bite
+	Bus.spells_end.emit(&"paused")
+	expect(not bite.on and cat._paces.is_empty(), "a pause ends the bite")
+	release("mouth")
+	p.queue_free()
+	await ticks(5)
+
+
+## Whatever happens to the cat or to the thing in the middle of it: no trembling, no thing without layers, no slow cat, no lost cat.
+func _seams() -> void:
+	await clear(FREE, 2.5)
+	var ends := {
+		"limp": func(_p: Prop) -> void: cat.flop(),
+		"thrown": func(_p: Prop) -> void: cat.launch(Vector3(0, 6, 2), &"sofa"),
+		"carried": func(_p: Prop) -> void: cat.carry(World.stage, cat.global_transform),
+		"teleport": func(_p: Prop) -> void: cat.teleport(FREE + Vector3(0.6, 0, 0.6)),
+		"freed": func(p: Prop) -> void: p.queue_free(),
+		"claimed": func(p: Prop) -> void: p.claim(&"static"),
+		"sleep": func(_p: Prop) -> void: cat.acts.rest = &"sleep",
+		"ride": func(_p: Prop) -> void: cat.ride(World.stage, cat.global_transform),
+		"float": func(_p: Prop) -> void: cat.float_on({"who": &"test", "kind": &"hover", "height": 0.4}),
+		"pause": func(_p: Prop) -> void: World.set_state(&"paused"),
+		"spinning": func(_p: Prop) -> void: hold("left"),
+	}
+	for name: String in ends:
+		var p := Props.make(&"shoe", Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0, -0.36)), {}, false)
+		await start(FREE)
+		hold("mouth")
+		await until(func() -> bool: return bite.on, 0.8)
+		var was := bite.on
+		(ends[name] as Callable).call(p)
+		await ticks(40)
+		var holds := bite.on
+		if name == "limp": expect(was and holds, "limp: the teeth hold on")
+		elif name == "thrown": expect(was and cat.mode != Cat.Mode.CARRIED, "thrown with the shoe in the teeth: still held %s" % holds)
+		elif name == "spinning": expect(was and holds and cat.cost_usec < 3000, "spinning: held")
+		else: expect(was and not holds, "%s ends it" % name)
+		if World.state != &"playing": World.set_state(&"playing")
+		_let_go()
+		await ticks(8)
+		if cat.mode == Cat.Mode.CARRIED: cat.release()
+		if cat.mode == Cat.Mode.RIDE: cat.get_off()
+		if cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
+		cat.float_off()
+		cat.acts.stop()
+		await ticks(45)
+		var layers := not is_instance_valid(p) or p.claimed_by != &"" or p.collision_layer == World.L_PROPS and not p.carried and not p.freeze
+		expect(not bite.on and is_equal_approx(cat.full_pace(), cat.pace) and layers and cat.mode == Cat.Mode.GROUND, "after it all is as before (mode %d, pace %.2f, layers %s)" % [cat.mode, cat.full_pace(), layers])
+		if is_instance_valid(p): p.queue_free()
+		await ticks(3)

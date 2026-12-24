@@ -21,6 +21,7 @@ class Grip extends RefCounted:
 	func at() -> Vector3: return body.global_transform * local
 	func at_now() -> Vector3: return body.get_global_transform_interpolated() * local
 	func v() -> Vector3: return _v                   ## its speed, metres per second
+	func speed() -> Vector3: return v()              ## of the whole thing
 	func give(_n: Vector3) -> float: return 0.0      ## metres per second that one newton second gives it in this direction. 0 = it does not move
 	func pull(_j: Vector3, _dt: float) -> void: pass ## newton seconds
 	func fly(_v: Vector3) -> void: pass              ## thrown away with this speed
@@ -34,6 +35,7 @@ class Grip extends RefCounted:
 	func is_carried() -> bool: return false          ## the mouth lifts it, it does not lift the cat
 	func goes_alone() -> bool: return false          ## it moves by itself and takes the cat along
 	func is_soft() -> bool: return false             ## no rays, no hanging: paper, a sheet
+	func minds_walls() -> bool: return not is_soft() ## a wall in between tears it off
 	func slows() -> float: return 1.0
 
 
@@ -136,6 +138,8 @@ class Loose extends Grip:
 		if prop: prop.touch(&"cat")
 		rigid.apply_impulse(j, at() - rigid.global_position)
 
+	func speed() -> Vector3: return Vector3.ZERO if _in_hand() else rigid.linear_velocity
+
 	func fly(to: Vector3) -> void:
 		if _in_hand(): return
 		rigid.linear_velocity = to
@@ -145,7 +149,7 @@ class Loose extends Grip:
 	func owns(o: Object) -> bool: return o == rigid or rigid is ToyBody and o == (rigid as ToyBody).solids
 	func surf() -> StringName: return prop.surf if prop else World.surface((rigid as ToyBody).solids if rigid is ToyBody else rigid)
 	func words() -> String: return String(prop.kind).replace("_", " ").capitalize() if prop else (rigid as ToyBody).title.capitalize() if rigid is ToyBody else "Thing"
-	func is_heavy() -> bool: return _in_hand() or rigid.mass > CatBite.HEAVY
+	func is_heavy() -> bool: return _in_hand() or rigid.mass > CatBite.HEAVY or prop != null and prop.look.box.get_longest_axis_size() > 0.30
 	func can_trail() -> bool: return not _in_hand() and rigid.mass < 4.0
 	func can_fly() -> bool: return not _in_hand() and rigid.mass < 4.5 and not rigid is ToyBody
 	func is_carried() -> bool: return not _in_hand() and rigid.mass < 3.0
@@ -239,8 +243,11 @@ class Drape extends Grip:                            ## a curtain. It comes alon
 	func at() -> Vector3: return (body as Curtain).cloth_at(local)
 	func at_now() -> Vector3: return at()
 	func v() -> Vector3: return (body as Curtain).cloth_v(local)
-	func give(_n: Vector3) -> float: return 1.6
+	func give(n: Vector3) -> float:                  # it comes along for half a metre, then the rings hold it
+		var off := at() - body.global_transform * local
+		return 1.6 * clampf(1.0 - off.length() / 0.42, 0.0, 1.0) if off.dot(n) > 0.0 else 1.6
 	func pull(j: Vector3, dt: float) -> void: (body as Curtain).pull(at(), j / dt, dt, local)
+	func minds_walls() -> bool: return false
 	func surf() -> StringName: return &"fabric"
 	func far() -> float: return 0.7
 
@@ -262,8 +269,10 @@ class Branch extends Grip:                           ## the garland of the fir t
 		if cat.mode == Cat.Mode.FLOP:
 			to = cat.global_position - (body as FirTree).global_position
 			hard = 1.0
+		hard *= lerpf(0.25, 1.0, smoothstep(0.0, 2.2, bite.held))              # first it only sways
 		(body as FirTree).pull(at(), Vector3(to.x, 0.0, to.z).normalized() * hard * CatBite.TUG, dt)
 	func surf() -> StringName: return &"plant"
+	func minds_walls() -> bool: return false
 
 
 # =====================================================================  the search

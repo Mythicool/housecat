@@ -165,6 +165,7 @@ func _process(delta: float) -> void:
 		&"skid": _free.fill(1)                   # braced legs that slide with the body
 		_: acts.shape(title, goal, _free, dt, inv)
 	_ride(goal, dt)
+	if _bat_t < BAT_LONG: _bat(goal, inv, dt)
 	_upright(goal)
 	if changed: poses.change(goal, _time(title, old))
 	for i in 4:
@@ -311,6 +312,38 @@ func _ride(goal: PackedVector3Array, dt: float) -> void:
 	goal[P.HEAD].z += clampf(_push.x * 0.014, -0.2, 0.2)
 	goal[P.EARS] = goal[P.EARS].lerp(Vector3(-0.85, -0.6, -0.5), fast)
 	goal[P.FACE].x = maxf(goal[P.FACE].x, 0.30 * fast)
+
+
+# --- a paw in the air or in a run (CatPaw) ---
+
+var _bat_t := 1.0                                ## seconds since it went out
+var _bat_side := 1
+var _bat_to: Variant = null                      ## world, null = ahead
+
+func bat(to: Variant, side: int) -> void:
+	if to == null or _bat_t > 0.10: _bat_t = 0.0
+	_bat_to = to
+	_bat_side = side
+const BAT_LONG := 0.30
+
+
+## Out in two pictures, through the thing, and back.
+func _bat(goal: PackedVector3Array, inv: Transform3D, dt: float) -> void:
+	_bat_t += dt
+	if _bat_t > BAT_LONG or is_limp: return
+	var i := 3 if _bat_side > 0 else 1
+	var s := float(_bat_side)
+	var out := smoothstep(0.0, 0.05, _bat_t) * (1.0 - smoothstep(0.14, BAT_LONG, _bat_t))
+	var at: Vector3 = inv * (_bat_to as Vector3) if _bat_to is Vector3 else Vector3(0.05 * s, 0.20, -0.30)
+	var d := (at - rig.root[i]).limit_length(0.24)
+	var across := smoothstep(0.05, 0.16, _bat_t)
+	_free[i] = 1
+	goal[P.PAW + i] = goal[P.PAW + i].lerp(rig.root[i] + d + Vector3((0.06 - 0.13 * across) * s, 0.02 - 0.03 * across, 0.02), out)
+	goal[P.LAY + i] = goal[P.LAY + i].lerp(Vector3(0.55, 0.0, 1.0), out)
+	goal[P.HIGH].y += 0.16 * s * out
+	goal[P.HIGH].z += 0.10 * s * out
+	goal[P.HEAD].y += 0.10 * s * out
+	paws.slant[i] = 0.5 * out
 
 
 # --- the teeth hold something (CatBite) ---

@@ -131,7 +131,7 @@ func _tug(dt: float) -> void:
 	_turn(dt, 8.0)
 	var goal := cat.wish * (3.2 if cat.running or cat.zooming else 1.5) * cat.full_pace()
 	if cat.sneaking: goal *= 0.3
-	var hold := 16.0 if goal != Vector3.ZERO else 4.2
+	var hold := 6.2 if goal != Vector3.ZERO else 4.2                 # newtons for each kilogram: less than the teeth hold, or the cat would tear itself off
 	hold = lerpf(hold, 1.3, clampf(cat.slick, 0.0, 1.0))
 	vel = vel.move_toward(goal, hold * dt)
 	cat.skid = move_toward(cat.skid, 0.6 * cat.bite.strain, dt * 6.0)

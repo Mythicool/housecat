@@ -9,6 +9,7 @@ const COLUMNS := 8
 const SWING := 17.0              ## 1/s²: a hem of 2.2 m goes back and forth in 1.5 s
 const DAMP := 1.9
 const LINK := 26.0               ## how the columns pull each other along
+const PULLED := 0.42            ## metres that teeth can pull it out
 const NEAR := 2.6                ## it sleeps when the cat is farther away
 
 static var all: Array[Curtain] = []
@@ -183,7 +184,13 @@ func pull(at: Vector3, force: Vector3, dt: float, p: Vector3) -> void:
 	var d := global_basis.inverse() * force
 	var c := (p.x / wide + 0.5) * (COLUMNS - 1)
 	var low := maxf(clampf(-p.y / high, 0.0, 1.0), 0.3)
-	for i in COLUMNS: _v[i] = (_v[i] + Vector2(d.x, d.z) * exp(-pow((i - c) * 0.45, 2.0)) * 1.6 / low * dt).limit_length(5.0)
+	for i in COLUMNS:
+		_v[i] = (_v[i] + Vector2(d.x, d.z) * exp(-pow((i - c) * 0.45, 2.0)) * 1.6 / low * dt).limit_length(5.0)
+		var out := _x[i].length()                    # cloth does not get longer: here the rings hold it
+		if out > PULLED / low:
+			var way := _x[i] / out
+			_x[i] = way * PULLED / low
+			_v[i] -= way * maxf(_v[i].dot(way), 0.0)
 	_claw = Vector4(clampf(p.x / wide + 0.5, 0.0, 1.0), clampf(-p.y / high, 0.0, 1.0), move_toward(_claw.z, 1.0, dt * 7.0), 0)
 	_stress += dt * clampf(force.length() / 28.0, 0.0, 2.0) * 2.3
 	if _stress > 1.0:
