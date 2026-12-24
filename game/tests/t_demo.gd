@@ -50,13 +50,24 @@ func go() -> void:
 			if broken + fallen > 0: break
 		release("paw")
 		await secs(0.1)
-		if broken + fallen == 0 and is_instance_valid(mug): await bot.go(mug.global_position - out * 0.27, 0.03, false, 1.2)
+		if broken + fallen == 0 and is_instance_valid(mug): await _after(bot, mug, out)
 	await secs(0.35)
 	await shoot()
 	await secs(1.2)
 	expect(broken + fallen > 0, "the mug went over the edge (%d fell, %d broke)" % [fallen, broken])
 	paste("demo", film, 4)
 	if World.arg("speed") != "": await perf("play", 4.0)
+
+
+## A step after the mug, with the face to it. (To walk to an exact point is wrong: the cat goes a little too far, turns round for the last centimetres, and strokes the air behind itself.)
+func _after(bot: CatBot, mug: Prop, out: Vector3) -> void:
+	var cat: Cat = World.cat
+	if cat.ahead().dot(out) < 0.8: await bot.go(mug.global_position - out * 0.42, 0.08, false, 1.5)
+	await bot.look(atan2(-out.x, -out.z), 0.0)
+	hold("forward", 0.45)
+	await bot.until(func() -> bool: return not is_instance_valid(mug) or (mug.global_position - cat.global_position).dot(out) < 0.30, 1.0)
+	release("forward")
+	await secs(0.25)
 
 
 func shoot() -> void:
