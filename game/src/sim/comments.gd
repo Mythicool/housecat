@@ -54,8 +54,8 @@ const LINES := {
 	"spilled:wine": ["red goes with everything", "a full-bodied floor"],
 	# --- special things
 	"drank": ["that was not your glass", "cat backwash. delicious", "you tested it. it is wet", "Robin will never know. the hair will tell", "yours tastes the same. but still"],
-	"chicken": ["dinner for one", "it was cooked for you. nobody said it", "a whole bird. you left the bones, out of politeness", "chased, eaten, innocent"],
-	"order": ["free delivery", "Robin pays. Robin always pays", "customers who bought this also bought: more", "one paw, one click"],
+	"chicken": ["dinner for one", "it was cooked for you. nobody said it", "a whole bird. you left the bones, out of politeness", "chased, eaten, innocent", "you have dinner now. Robin has soup", "it was almost your size", "a bird, finally", "this will be told for generations", "it was going to be eaten anyway"],
+	"order": ["free delivery", "Robin pays. Robin always pays", "customers who bought this also bought: more", "one paw, one click", "it arrives on Tuesday", "forty kilos of tuna. a reasonable number", "one click. one paw", "Robin will wonder about the invoice", "thank you for your purchase"],
 	"opened": ["doors are a suggestion", "burglar with whiskers", "you only wanted to look", "it was not locked. only heavy", "handles are for people"],
 	"scratched": ["art", "it had no texture before", "the sofa called you names", "you improved it", "it was too smooth", "signed: the cat", "there is a post for that. boring"],
 	"paper": ["it goes on and on", "wheee", "one sheet at a time. or not"],
@@ -81,10 +81,8 @@ const LINES := {
 	"toaster": ["breakfast is airborne", "you are done on both sides", "ding", "the setting was: cat", "crumbs in high places"],
 	"chair": ["one more round", "a meeting got out of hand", "it has five wheels and no brakes", "the room is spinning. or you", "office hours"],
 	"sled": ["cardboard has no brakes", "the captain goes down with the box", "winter sports", "nobody checked the box", "express delivery"],
-	"chicken": ["you have dinner now. Robin has soup", "it was almost your size", "a bird, finally", "this will be told for generations", "it was going to be eaten anyway"],
 	"tablecloth": ["ta-daa", "the plates did not know this trick", "a magician never repeats it. you will", "table: clean", "it works on television"],
 	"static": ["zap", "your fur is now an appliance", "do not touch the cat", "carpet power", "shocking. sorry"],
-	"order": ["it arrives on Tuesday", "forty kilos of tuna. a reasonable number", "one click. one paw", "Robin will wonder about the invoice", "thank you for your purchase"],
 	"council": ["the motion was carried", "seven cats, one opinion", "all in favour of tuna", "the minutes are secret", "you did not see them. they saw you"],
 	# --- a run of tricks, by its size
 	"run:0": ["the floor was not impressed", "a warm-up", "that counts. barely", "nobody planned that", "small, but on purpose", "you have seen birds do more"],
