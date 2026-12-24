@@ -42,6 +42,14 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | G13 | Nine lives, things in the walls, the cat in the mirror | `src/goat/ghosts` | G9 G12 | open |
 | G14 | The deed to the house: Robin becomes staff | `src/goat/deed`, `mind_day.gd` | G9 | open |
 | H1 | The man in the chimney: a visitor in the night of 24 December (`docs/briefs/H1.md`) | `src/goat/visitor` | G9 | running since 15:10 |
+| H2 | The picture shows the joke: camera, papers, effects | `cat_camera.gd`, `hud.gd`, `run_strip.gd` | P2 | open |
+| H3 | Small things, big trouble: paper bag, sticky label, bubble wrap | `src/goat/gadgets` | - | running since 15:15 |
+| H4 | Robin has only two hands, the house remembers | `src/goat/social` | P3 | running since 15:15 |
+| H5 | Visitors: the plumber, the guest who is no cat person | `src/goat/visitors` | H1 | open |
+| H6 | The porch: deep snow, the snowball cat | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | open |
+| H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | open |
+| H8 | The office: printer and video call | `src/goat/office` | - | open |
+| H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | open |
 
 ## Who works now (2026-12-24, 12:50)
 The main session is `228c7ddb` ("Project orchestrator continuation", third change of account). It directs the four agents P1, P2, P3, P5 in one checkout. The older sessions of this project must not go on.
