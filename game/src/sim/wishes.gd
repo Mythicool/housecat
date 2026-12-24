@@ -6,6 +6,7 @@ extends Node
 signal moved(wish: Dictionary)                 ## it was counted
 
 const EACH_DAY := 5
+const NONSENSE := 2             ## at most so many of them are nonsense (goat), and none on the first day
 
 var today: Array[Dictionary] = []
 var plans := {}
@@ -50,7 +51,7 @@ func morning(day: int) -> void:
 	r.seed = hash("%d/%d" % [day, randi()])
 	var list := []
 	for row: Array in WishList.SMALL:
-		if row[4].has("human") and World.human == null or not WishList.proven(row[0]): continue
+		if row[4].has("human") and World.human == null or not WishList.proven(row[0]) or row[4].has("goat") and day < 2: continue
 		var score := r.randf() - 0.9 * float(done.get(row[0], 0))
 		var first := FIRST_DAY.find(row[0])
 		if day == 1 and first >= 0: score = 9.0 - first
@@ -60,10 +61,13 @@ func morning(day: int) -> void:
 	list.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
 	today.clear()
 	var kinds := {}
+	var odd := 0
 	for l: Array in list:
+		if l[1][4].has("goat") and odd >= NONSENSE: continue
 		var kind := String(l[1][2]).get_slice(":", 0) + String(l[1][2]).get_slice(":", 1).left(3)
 		if kinds.has(kind): continue
 		kinds[kind] = true
+		if l[1][4].has("goat"): odd += 1
 		today.append(_new(l[1]))
 		if today.size() == EACH_DAY: break
 

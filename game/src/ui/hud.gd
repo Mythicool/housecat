@@ -3,7 +3,9 @@ extends Control
 
 const SIGNS := {&"hunger": &"fish", &"thirst": &"drop", &"sleep": &"moon", &"litter": &"tray", &"coat": &"comb", &"claws": &"claws", &"play": &"ball", &"warmth": &"sun"}
 const MATTERS := 0.62
-const HINTS := [["walk", ["forward", "left", "back", "right"], "Walk. The mouse looks around"], ["jump", ["jump"], "Jump to the place you look at"], ["sense", ["sense"], "Hold. The nose knows where to find what you want"], ["paw", ["paw"], "Tap to swat. Hold to push. Slowly"], ["notes", ["notes"], "Read what you want today"]]
+const HINTS := [["walk", ["forward", "left", "back", "right"], "Walk. The mouse looks around"], ["jump", ["jump"], "Jump to the place you look at"], ["sense", ["sense"], "Hold. The nose knows where to find what you want"], ["paw", ["paw"], "Tap to swat. Hold to push. Slowly"], ["notes", ["notes"], "Read what you want today"],
+	["flop", ["flop"], "Let go of all bones"], ["flip", ["stalk"], "Hold it, press a direction: turn over"]]
+const LATE := 90.0               ## the two of the nonsense come after so many seconds awake
 
 var ui: Ui
 var cat: Cat
@@ -23,6 +25,9 @@ var _ring_seen := 0.0
 var _hint := 0
 var _hint_way := 0.0
 var _hint_wait := 3.0
+var _hint_up := 0.0              ## how long a late hint stands there
+var _awake := 0.0
+const FIRST := 5                 ## the hints of the first minutes, the others are nonsense
 var _wait := 0.0
 var _news: Array = []            ## [words, small words] of notices that wait: a wish came true, something came into the house
 const KEYS_X := 300.0            ## from the middle of the screen to the keys
@@ -62,6 +67,8 @@ func _ready() -> void:
 		Tricks.me.run.added.connect(_trick)
 		Tricks.me.run.ended.connect(_run_over)
 		Tricks.me.innocent.done.connect(_innocent)
+		Tricks.me.records.broken.connect(_record)
+		Tricks.me.dares.won.connect(func(_id: String, words: String) -> void: _later(["Somebody dared you", words]))
 
 
 func place() -> void:
@@ -119,6 +126,18 @@ func _run_over(bill: Dictionary) -> void:
 	if not visible or not bill.paper or not is_instance_valid(_strip) or _strip.over: return
 	var n: int = bill.words.size()
 	_strip.finish(bill, Comments.pick("run:%d" % Comments.size_of_run(bill.points)), "%d in one go" % n if n > 1 else "just like that")
+
+
+## The news of a record waits until the paper is stamped.
+func _record(room: StringName, points: int, before: int) -> void: _later(["%s record. %d." % [Tricks.room_name(room), points], "", str(before)])
+
+
+func _later(n: Array) -> void:
+	var t := create_tween()
+	t.tween_interval(1.5)
+	t.tween_callback(func() -> void:
+		_news.push_front(n)
+		for i in 4: Sfx.note(&"vibes", [74, 78, 81, 86][i], cat.global_position + Vector3.UP * 0.3 * i, 4.0) )
 
 
 func _innocent(points: int, seen: bool) -> void:
@@ -351,7 +370,13 @@ func _learn(what: String) -> void:
 
 func _teach(dt: float) -> void:
 	_hint_wait -= dt
+	_awake += dt
 	while _hint < HINTS.size() and (_learned(HINTS[_hint][0]) > 0 or not Cfg.v("game/hints")): _hint += 1
+	if _hint >= HINTS.size(): return
+	if _hint >= FIRST:                                   # once each, then never again
+		if _awake < LATE or cat.is_busy() and HINTS[_hint][0] == "flop" or HINTS[_hint][0] == "flip" and not _flies_far(): _hint_wait = maxf(_hint_wait, 0.4 if _hint_up <= 0.0 else 0.0)
+		if _hint_wait <= 0.0: _hint_up += dt
+		if _hint_up > 9.0: _hint_done()
 	if _hint >= HINTS.size() or _hint_wait > 0.0: return
 	var ok := false
 	match HINTS[_hint][0]:
@@ -361,6 +386,8 @@ func _teach(dt: float) -> void:
 		"jump": ok = cat.mode == Cat.Mode.LEAP
 		"paw": ok = (cat.get_node("Paw") as CatPaw).is_working()
 		"sense": ok = scents.held > 0.9
+		"flop": ok = cat.mode == Cat.Mode.FLOP
+		"flip": ok = Input.is_action_pressed(&"stalk") and cat.stick.length() > 0.5 and cat.mode != Cat.Mode.GROUND
 	if ok: _hint_done()
 
 
@@ -369,6 +396,11 @@ func _hint_done() -> void:
 	_learn(HINTS[_hint][0])
 	_hint += 1
 	_hint_wait = 4.0
+	_hint_up = 0.0
+
+
+## High enough above the floor for one turn.
+func _flies_far() -> bool: return cat.mode == Cat.Mode.FALL or cat.mode == Cat.Mode.LEAP and cat.air_left > 0.3
 
 
 # --- signs, ring, notices ---
@@ -424,7 +456,7 @@ func _tell_news(dt: float) -> void:
 	_news_left = 5.0
 	var n: Array = _news.pop_front()
 	var a := Ink.new(n[0], 54.0, Ink.BLUE, Ink.PEN, {"weight": 1.3})
-	var b := Ink.new(n[1], 34.0, Ink.RED, Ink.PEN, {"wide": 640.0, "align": 0.5})
+	var b := Ink.new(n[1] if n.size() < 3 else n[2], 34.0, Ink.RED if n.size() < 3 else Ink.LEAD, Ink.PEN, {"wide": 640.0, "align": 0.5})
 	var p := Paper.new(Vector2(maxf(a.size.x, b.size.x) + 110.0, a.size.y + b.size.y + 58.0), Paper.NOTE, Paper.LEFT | Paper.RIGHT)
 	a.position = Vector2((p.size.x - a.size.x) * 0.5, 22.0)
 	b.position = Vector2((p.size.x - b.size.x) * 0.5, 28.0 + a.size.y)
@@ -435,6 +467,12 @@ func _tell_news(dt: float) -> void:
 	add_child(p)
 	a.write_in(0.5, 0.3)
 	b.write_in(0.7, 0.7)
+	if n.size() > 2:                 # the old number, crossed out
+		var x := Ink.drawing(&"under", 13.0, Ink.RED, Ink.CRAYON, 1.7)
+		x.scale.x = (b.size.x + 26.0) / x.size.x
+		x.position = b.position + Vector2(-13.0, 14.0)
+		p.add_child(x)
+		x.write_in(0.25, 1.5)
 	Sfx.ui(&"ui_note")
 	var t := p.create_tween()
 	t.tween_property(p, ^"position:y", 92.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

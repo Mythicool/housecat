@@ -23,6 +23,12 @@ static func _all(event: String, when: Dictionary) -> Array:
 	var room := StringName(when.get("room", ""))
 	if event in GOODS or p[0] in ["chain", "points"]: return _things(&"", room, event == "m:broke", event == "m:spilled", 1.1 if when.get("tag", "") == "high" else 0.25)
 	if p[0] in ["fell", "carry", "drop"] or p[0] == "m" and p[1] == "broke": return _things(StringName(p[-1] if p[0] == "m" else (p[1] if p.size() > 1 else "")), &"", false, false, 0.25 if p[0] in ["m", "fell"] else -1.0)
+	if p[0] == "slip" or event == "t:shoulder": return _node(World.human, "")
+	if event == "launch:cucumber": return _things(&"cucumber", &"", false, false, -1.0)
+	if event == "launch:toaster": return _room(&"kitchen")
+	if event == "t:chair": return _room(&"office")
+	if event == "t:sled": return _uses("curl up in the box", "a box")
+	if p[0] in ["t", "launch", "run", "wash", "dare", "secret"]: return []
 	if p[0] in ["m", "c"]:
 		match p[1]:
 			"ride": return _node(RobotVac.now, "the round animal")

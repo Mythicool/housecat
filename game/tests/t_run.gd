@@ -2,7 +2,8 @@ extends Bench
 ## The judge: runs of tricks, their paper, innocence, slow motion, records, dares, wishes. The signals are sent by the test, so no house is needed:
 ##   TAG=g3 bash tools/gd.sh 60 --resolution 320x180 -- --auto=t_run --mods=core,sim,goat,ui --ui --only=points,repeat,grace,crime
 
-const PARTS := ["points", "repeat", "grace", "crime", "washing", "strip"]
+const PARTS := ["points", "repeat", "grace", "crime", "washing", "strip", "records", "dares", "wishes", "slow", "save", "calm", "real", "cost"]
+const MORE := ["leaf"]
 var run: TrickRun
 var sim: Sim
 var bills: Array = []
@@ -25,7 +26,7 @@ func go() -> void:
 		World.cat.teleport(Vector3(-2.2, 0.03, 1.6))
 		await secs(0.4)
 	var only := World.arg("only", ",".join(PARTS)).split(",")
-	for part: String in PARTS:
+	for part: String in PARTS + MORE:
 		if not only.has(part): continue
 		print("--- ", part)
 		run.clear()
@@ -266,3 +267,327 @@ func strip() -> void:
 	paste("strip_%d" % get_window().size.y, film, 2)
 	expect(not is_instance_valid(hud._strip), "the paper is gone")
 	if back: back.queue_free()
+
+
+func records() -> void:
+	var t := Tricks.me
+	t.records.unpack({})
+	var said := []
+	var hear := func(r: StringName, p: int, b: int) -> void: said.append([r, p, b])
+	t.records.broken.connect(hear)
+	var kitchen := Plan.center(&"kitchen")
+	trick(&"flip", "Backflip", 100, kitchen)
+	trick(&"wall_kick", "Wall kick", 10, Plan.center(&"living"))
+	bank()
+	expect(t.best_in(&"kitchen") == 165 and t.best_in(&"living") == 0 and said.is_empty(), "the room where most of it happened, the first one is not said: %s" % [t.records.rooms])
+	trick(&"flip", "Backflip", 100, kitchen)
+	bank()
+	expect(said.is_empty() and t.best_in(&"kitchen") == 165, "less is no record")
+	trick(&"wall_kick", "Wall kick", 25, kitchen)
+	bank()
+	trick(&"flip", "Triple backflip", 200, kitchen)
+	bank()
+	expect(said == [[&"kitchen", 200, 165]], "a broken one is said: %s" % [said])
+	t.records.broken.disconnect(hear)
+
+
+func dares() -> void:
+	var t := Tricks.me
+	t.dares.unpack({})
+	expect(Dares.LIST.size() == 20, "%d dares" % Dares.LIST.size())
+	expect(t.dares.open.size() == 3, "three are open: %s" % [t.dares.open])
+	for r: Array in Dares.LIST: for c: String in r[1]: if not PenLetters.has(c): expect(false, "letter %s" % c)
+	var day := sim.mischief.today
+	# each one is won by its own signals and not by the others. In the order of the list, so nothing is won by chance before
+	var n := func(what: StringName, id := &"", more := {}) -> void: t.dares.note(what, id, more)
+	var bill := {"points": 0, "crimes": 0, "kinds": 1, "rooms": 1, "ids": [], "bonus": [], "place": "floor"}
+	var run_of := func(more: Dictionary) -> void: t.dares.note(&"run", &"living", more.merged(bill))
+	var acts := {
+		"sofa2": func() -> void:
+			Bus.cat_launched.emit(&"sofa", Vector3.UP * 5.0)
+			trick(&"flip", "Backflip", 40)
+			trick(&"flip", "Double backflip", 60),
+		"robin2": func() -> void: for i in 2: Bus.human_slipped.emit(&"puddle", [], Vector3.ZERO),
+		"bowl5": func() -> void: trick(&"bowling", "Bowled over 5", 24),
+		"clean300": func() -> void: run_of.call({"points": 300}),
+		"wall4": func() -> void: trick(&"wall_kick", "Four walls", 90),
+		"box": func() -> void: run_of.call({"points": 100, "place": "box"}),
+		"kinds5": func() -> void: run_of.call({"points": 100, "kinds": 6, "crimes": 1}),
+		"splat": func() -> void: n.call(&"splat", &"", {"fell": 1.5, "pos": Vector3.ZERO}),
+		"eyes": func() -> void: run_of.call({"points": 200, "bonus": [["Eye contact", 2.0]]}),
+		"triple": func() -> void: trick(&"flip", "Triple backflip", 90),
+		"wash300": func() -> void: n.call(&"wash", &"", {"worth": 300}),
+		"rooms3": func() -> void: run_of.call({"points": 50, "rooms": 3}),
+		"thrown3": func() -> void: for by: StringName in [&"bed", &"sofa", &"toaster"]: Bus.cat_launched.emit(by, Vector3.UP),
+		"night": func() -> void:
+			World.clock.hour = 3.0
+			run_of.call({"points": 200})
+			World.clock.hour = 12.0,
+		"turns3": func() -> void: run_of.call({"points": 100, "ids": [&"flip", &"roll", &"corkscrew"]}),
+		"bounce5": func() -> void: for i in 5: trick(&"bounce", "Boing", 30),
+		"run1000": func() -> void: run_of.call({"points": 1000}),
+	}
+	var bad := []
+	for r: Array in Dares.LIST:
+		var id: String = r[0]
+		if not acts.has(id): continue                     # these need the house, part "real"
+		t.dares.done.clear()
+		t.dares.open = [id]
+		t.dares._thrown.clear()
+		t.dares._flips = 0
+		t.dares._bounces = 0
+		t.dares._log.clear()
+		for other: String in ["land", "meow", "launch"]: n.call(StringName(other), &"none", {"pos": Vector3.ZERO, "fell": 0.1})
+		run_of.call({"points": 99})
+		if t.dares.done.has(id): bad.append(id + " too early")
+		(acts[id] as Callable).call()
+		if not t.dares.done.has(id): bad.append(id)
+	expect(bad.is_empty(), "%d dares are won by what they say and by nothing smaller %s" % [acts.size(), bad])
+	expect(sim.mischief.today >= day + acts.size() * Dares.PAYS, "each pays %d" % Dares.PAYS)
+	run.clear()
+	t.dares.unpack({"open": ["sofa2", "nonsense"], "done": {"meow_air": 2.0}})
+	expect(t.dares.open == ["sofa2", "robin2", "break_air"] or t.dares.open == ["sofa2", "break_air", "bowl5"], "an unknown one of a saved life is left out: %s" % [t.dares.open])
+
+
+func wishes() -> void:
+	var w := sim.wishes
+	var most := 0
+	var first := 0
+	var often := 0
+	for d in range(1, 60):
+		w.done.clear()
+		w.morning(d)
+		var odd := w.today.filter(func(x: Dictionary) -> bool: return x.when.has("goat")).size()
+		most = maxi(most, odd)
+		if d == 1: first = odd
+		if odd > 0: often += 1
+	expect(first == 0 and most <= Wishes.NONSENSE, "no nonsense on the first day, later at most %d of five (on %d of 59 days)" % [most, often])
+	# every one of them comes true through the signal that the tricks send
+	var send := {"slip": func() -> void: Bus.human_slipped.emit(&"soap", [], Vector3.ZERO), "wash": func() -> void: Tricks.me.innocent.done.emit(20, false),
+		"run:150": func() -> void: _big_run(150), "run:300": func() -> void: _big_run(300)}
+	var bad := []
+	for row: Array in WishList.SMALL + WishList.BIG:
+		if not row[4].has("goat"): continue
+		var x := Wishes._new(row)
+		w.today.clear()
+		w.today.append(x)
+		var p: PackedStringArray = String(row[2]).split(":")
+		for i in int(row[3]):
+			if send.has(row[2]): (send[row[2]] as Callable).call()
+			elif p[0] == "t": trick(StringName(p[1]), "Something", 30)
+			elif p[0] == "launch": Bus.cat_launched.emit(StringName(p[1] if p.size() > 1 else "thing%d" % i), Vector3.UP)
+			elif p[0] == "dare": Tricks.me.dares.won.emit("d%d" % i, "Something")
+			if i < int(row[3]) - 1 and x.done: bad.append(row[0] + " too early")
+		if not x.done: bad.append(row[0])
+	run.clear()
+	expect(bad.is_empty(), "every wish of the nonsense hears its signal %s" % [bad])
+	var s := {}
+	for pool: Array in Diary.RUNS + Diary.SLIPS + [Diary.FOUND, Diary.RECORDS, Diary.DARED, Diary.THROWN, Diary.WASHED]: for l: String in pool: s[l] = true
+	expect(s.size() >= 20, "%d sentences for the diary" % s.size())
+	Tricks.me.new_day()
+	expect(Diary._nonsense().is_empty(), "a quiet day tells no nonsense")
+	Tricks.me.today.merge({"best": 640, "words": ["Boing", "Double backflip", "Belly slide"], "room": "living", "slips": 3, "dares": ["Meow in the air"], "broken": ["kitchen"], "innocent": 2, "thrown": 5}, true)
+	for l in Diary._nonsense(): print("        ", l)
+	expect(Diary._nonsense().size() == 3, "a wild day tells three things")
+	w.morning(2)
+
+
+func _big_run(points: int) -> void:
+	trick(&"flip", "Backflip", points)
+	bank()
+
+
+func slow() -> void:
+	if not World.args.has("slow"):
+		Bus.moment.emit(1.0, Vector3.ZERO)
+		await wait(2)
+		expect(Engine.time_scale == 1.0, "never in a test without --slow")
+		return
+	var s := Tricks.me.slow
+	s.stop()
+	var cam := World.cam
+	World.cam = null                                    # everything is in the picture
+	s.free = false
+	s._last = -1e9
+	Bus.moment.emit(0.2, Vector3.ZERO)
+	expect(not s.on, "a small moment is none")
+	var t0 := Time.get_ticks_msec()
+	Bus.moment.emit(1.0, Vector3.ZERO)
+	await secs(0.3)
+	expect(absf(Engine.time_scale - 0.30) < 0.02 and AudioServer.playback_speed_scale < 0.8, "0.30 of the speed (%.2f), sounds are deeper (%.2f)" % [Engine.time_scale, AudioServer.playback_speed_scale])
+	while s.on: await wait(1)
+	var took := (Time.get_ticks_msec() - t0) / 1000.0
+	expect(Engine.time_scale == 1.0 and AudioServer.playback_speed_scale == 1.0 and took > 0.85 and took < 1.2, "after %.2f s of real time all is as before" % took)
+	Bus.moment.emit(1.0, Vector3.ZERO)
+	expect(not s.on, "not again within 25 s")
+	s.free = true
+	Bus.moment.emit(1.0, Vector3.ZERO)
+	await secs(0.2)
+	expect(Engine.time_scale < 0.5, "slow again")
+	if World.ui: (World.ui as Ui).pause()
+	else: World.set_state(&"paused")
+	expect(Engine.time_scale == 1.0 and not s.on, "a pause in the middle: 1 at once")
+	await secs(0.3)
+	expect(Engine.time_scale == 1.0, "and it stays")
+	if World.ui: (World.ui as Ui).go_on()
+	else: World.set_state(&"playing")
+	await secs(0.2)
+	expect(Engine.time_scale == 1.0, "also after the pause")
+	Cfg.put("game/slow_motion", false)
+	Bus.moment.emit(1.0, Vector3.ZERO)
+	expect(not s.on, "it can be switched off")
+	Cfg.put("game/slow_motion", true)
+	World.cam = cam
+	if cam:
+		Bus.moment.emit(1.0, cam.global_position + cam.global_basis.z * 2.0)
+		expect(not s.on, "behind the camera nothing is great")
+		Bus.moment.emit(1.0, cam.global_position - cam.global_basis.z * 9.0)
+		expect(not s.on, "9 m away neither")
+	s.free = false
+
+
+func save() -> void:
+	var t := Tricks.me
+	sim.alive = true
+	var life: Dictionary = JSON.parse_string(JSON.stringify(sim._pack()))
+	life.erase("more")                                  # a life of an older version
+	for p: Dictionary in (life.wishes.plans as Array).duplicate(): if p.id in ["run300", "slips10", "thrown4", "dares10"]: life.wishes.plans.erase(p)
+	sim._unpack(life)
+	expect(t.records.rooms.is_empty() and t.dares.open.size() == 3 and int(t.today.best) == 0, "an old life without all this opens, with empty records and three dares")
+	expect(sim.wishes.plans.size() >= 14, "%d plans" % sim.wishes.plans.size())
+	trick(&"flip", "Triple backflip", 320, Plan.center(&"bath"))
+	bank()
+	t.dares.win(t.dares.open[0])
+	Bus.secret_found.emit(&"chicken", "a chicken", Vector3.ZERO)
+	var won: Array = t.dares.done.keys()
+	expect(Save.write(sim._pack()), "written")
+	t.unpack({})
+	expect(t.best_in(&"bath") == 0, "empty")
+	sim._unpack(Save.read())
+	expect(t.best_in(&"bath") == 320 and t.dares.done.keys() == won and t.dares.open.size() == 3, "records and dares are back: %s" % [t.records.rooms])
+	expect(int(t.today.best) >= 320 and t.found.has("chicken"), "and what the diary has to tell")
+	expect(not Diary.write(sim).lines.is_empty(), "the diary can be written after it")
+	trick(&"flip", "Backflip", 50, Plan.center(&"bath"))
+	bank()
+	expect(t.best_in(&"bath") == 320, "numbers from a file still compare")
+	Save.erase()
+
+
+## A day of a quiet cat: walk, jump, nap, push a mug. Needs the house, the cat and --ui.
+func calm() -> void:
+	var cat := World.cat as Cat
+	if World.house == null or World.ui == null:
+		print("  (needs the house)")
+		return
+	run.set_process(true)
+	run.up = null
+	run.seen = null
+	var hud: Control = (World.ui as Ui).hud
+	var strips := [0]
+	run.added.connect(func(i: Dictionary, _g: bool) -> void: print("    trick: ", i.words))
+	Tricks.me.run.ended.connect(func(b: Dictionary) -> void: if b.paper: strips[0] += 1)
+	cat.teleport(Vector3(-2.2, 0.05, 1.6))
+	await secs(0.4)
+	for k: String in ["forward", "left", "back", "right"]:
+		await press(k, 0.7)
+		if is_instance_valid(hud._strip): strips[0] += 1
+		await press("jump", 0.05)
+		await secs(0.9)
+	var mug := Props.make(&"mug", Kit.put(-3.0, 0.75, 2.0), {}, false)
+	mug.touch(&"cat")
+	Bus.mischief.emit(&"broke", mug, 12, mug.global_position)
+	await secs(0.8)
+	cat.acts.rest = &"sleep"
+	await secs(2.0)
+	expect(strips[0] == 0 and not is_instance_valid(hud._strip), "walk, jump, a mug, a nap: no paper")
+	expect(hud.visible, "and the screen was on")
+	cat.acts.rest = &""
+
+
+## The dares that need a flying cat, and wishes through the real tricks. With the house.
+func real() -> void:
+	var cat := World.cat as Cat
+	var t := Tricks.me
+	if World.house == null:
+		print("  (needs the house)")
+		return
+	run.set_process(true)
+	run.up = null
+	run.seen = null
+	t.dares.unpack({"open": ["meow_air", "break_air", "splat"]})
+	cat.teleport(Vector3(-2.2, 0.05, 1.6))
+	await secs(0.4)
+	Bus.cat_meowed.emit(&"short", cat.global_position)
+	expect(not t.dares.done.has("meow_air"), "a meow on the floor is only a meow")
+	cat.launch(Vector3(0.0, 6.0, 0.0), &"test")
+	await secs(0.25)
+	Bus.cat_meowed.emit(&"short", cat.global_position)
+	expect(t.dares.done.has("meow_air"), "a meow in the air is a dare")
+	var mug := Props.make(&"mug", Kit.put(-3.0, 0.75, 2.0), {}, false)
+	Bus.prop_broke.emit(mug, mug.global_position, true)
+	expect(t.dares.done.has("break_air"), "something breaks meanwhile")
+	await secs(1.5)
+	t.dares.open.assign(["fridge"])
+	var door := World.house.find_child("FridgeDoor", true, false) as Node3D
+	var top := World.ray(door.global_position * Vector3(1, 0, 1) + Vector3(0, 2.5, -0.35), door.global_position * Vector3(1, 0, 1) + Vector3(0, 0.5, -0.35))
+	print("    fridge: door %s, top %s" % [door.global_position, top.get("position", null)])
+	if not top.is_empty():
+		cat.teleport((top.position as Vector3) + Vector3.UP * 0.05)
+		await secs(0.3)
+		cat.launch(Vector3(0.0, 1.8, 0.0), &"toaster")
+		await secs(1.0)
+		expect(t.dares.done.has("fridge"), "thrown by the toaster, landed on the fridge at %s" % cat.global_position)
+
+
+func cost() -> void:
+	run.set_process(true)
+	run.up = null
+	var t0 := Time.get_ticks_usec()
+	for i in 1000:
+		run.step(0.0001)
+		Tricks.me.innocent.step(0.0001)
+		Tricks.me.dares._process(0.0001)
+	print("  asleep: %.4f ms" % ((Time.get_ticks_usec() - t0) / 1e6))
+	trick(&"flip", "Backflip", 40)
+	run.left = 1e6
+	t0 = Time.get_ticks_usec()
+	for i in 1000: run.step(0.0001)
+	var one := (Time.get_ticks_usec() - t0) / 1e6
+	expect(one < 0.1, "a run costs %.4f ms in a picture" % one)
+	if World.ui == null or not World.args.has("ui"): return
+	var hud: Control = (World.ui as Ui).hud
+	await secs(0.5)
+	var strip_: RunStrip = hud._strip
+	t0 = Time.get_ticks_usec()
+	for i in 1000: strip_._process(0.01)
+	one = (Time.get_ticks_usec() - t0) / 1e6
+	expect(one < 0.15, "the paper costs %.4f ms in a picture" % one)
+	t0 = Time.get_ticks_usec()
+	for f: Array in FUN: trick(f[0], f[1], f[2])
+	print("  one more word: %.2f ms" % ((Time.get_ticks_usec() - t0) / 1000.0 / FUN.size()))
+	run.finish()
+
+
+## Pictures of the notes: the wishes, the second leaf, the diary, the news of a record. Needs --ui. Not in the usual list: --only=leaf
+func leaf() -> void:
+	var ui := World.ui as Ui
+	var t := Tricks.me
+	sim.begin_life()
+	World.clock.set_time(13.0, 4)
+	sim._morning()
+	for p: Dictionary in [{"kitchen": 820, "living": 1240, "hall": 160, "bath": 90}]: for r: String in p: t.records.rooms[r] = {"points": p[r], "day": 1 + r.length() % 3}
+	t.records.best = {"points": 1240, "words": ["Boing", "Double backflip", "Four walls", "Coffee in orbit", "Belly slide"], "room": "living", "day": 3}
+	t.dares.unpack({"open": ["bowl5", "fridge", "wall4"], "done": {"meow_air": 1, "sofa2": 2, "robin2": 3, "clean300": 3}})
+	t.today.merge({"best": 640, "words": ["Boing", "Double backflip", "Belly slide"], "room": "living", "slips": 3, "thrown": 5}, true)
+	for x in WishList.BIG: if not sim.wishes.plans.has(x[0]) and x[0] != "flood": sim.wishes.plans[x[0]] = Wishes._new(x)
+	var film: Array[Image] = []
+	for what: Callable in [ui.show_notes, ui._rest.bind(ui.pages.nonsense), ui.show_diary.bind(Diary.write(sim)), ui._rest.bind(ui.pages.settings), ui._rest.bind(ui.pages.keys)]:
+		what.call()
+		await secs(0.8 if film.size() != 2 else 8.0)
+		film.append(await picture(960))
+		ui.go_on()
+		await wait(4)
+	t.records.broken.emit(&"kitchen", 1010, 820)
+	await secs(8.0)
+	film.append(await picture(960))
+	paste("leaf", film, 2)

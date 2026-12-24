@@ -152,9 +152,52 @@ func notes() -> void:
 	p.text("%d points" % m.today + (". Best: %s" % m.best.words if not m.best.is_empty() else ""), Vector2(72, 748), 31.0, Ink.LEAD, 640.0)
 	p.text("Big plans", Vector2(790, 60), 44.0, Ink.RED, 0.0, Ink.CRAYON)
 	y = 130.0
-	for w: Dictionary in s.wishes.plans.values(): y += _wish(p, w, Vector2(790, y), 700.0, 28.0) + 9.0
+	var all := s.wishes.plans.values().filter(func(w: Dictionary) -> bool: return World.clock.day > 1 or w.done or not w.when.has("goat"))
+	var small := 28.0 if all.size() < 16 else 25.0
+	for w: Dictionary in all: y += _wish(p, w, Vector2(790, y), 700.0, small) + (9.0 if all.size() < 16 else 6.0)
 	p.button("Back to work", Vector2(70, 840), ui.go_on)
+	if Tricks.me and (World.clock.day > 1 or not Tricks.me.records.rooms.is_empty() or not Tricks.me.dares.done.is_empty()): p.button("Turn the page", Vector2(440, 840), nonsense)
 	menu.open(p, Vector2(ui.wide * 0.5 - 780.0, 70), -0.4)
+
+
+## The second leaf: records, dares, what was found. A quiet cat never needs it.
+func nonsense() -> void:
+	var p := Page.new(Vector2(1560, 930), "Nonsense")
+	p.back = menu.close
+	p.by_tab = true
+	p.sheet.tape(Vector2(390, 4), 3.0, 130.0)
+	p.sheet.tape(Vector2(1170, 4), -3.0, 130.0)
+	var t := Tricks.me
+	p.text("Records", Vector2(70, 126), 40.0, Ink.RED, 0.0, Ink.CRAYON)
+	var y := 186.0
+	for r: String in ["kitchen", "living", "hall", "bedroom", "bath", "office", "utility"]:
+		var n := t.records.in_room(r)
+		p.text(Tricks.room_name(StringName(r)), Vector2(72, y), 38.0, Ink.BLUE, 0.0, Ink.PEN).modulate.a = 1.0 if n > 0 else 0.55
+		if n > 0:
+			var i := p.text(str(n), Vector2(0, y - 3.0), 42.0, Ink.RED if n == int(t.records.best.get("points", 0)) else Ink.LEAD, 0.0, Ink.PEN)
+			i.position.x = 470.0 - i.size.x
+			p.text("day %d" % int(t.records.rooms[r].day), Vector2(500, y + 6.0), 27.0)
+		else: p.text("still in one piece", Vector2(338, y + 5.0), 28.0).modulate.a = 0.6
+		y += 54.0
+	if not t.records.best.is_empty():
+		p.text("The best of all: %d" % int(t.records.best.points), Vector2(70, 596), 34.0, Ink.RED, 0.0, Ink.CRAYON)
+		p.text(" + ".join(t.records.best.words), Vector2(72, 638), 31.0, Ink.LEAD, 620.0)
+	var have: PackedStringArray = []
+	for part: Array in [["charms", "bells"], ["secrets", "secrets"]]:
+		var c := Tricks.count_of(part[0])
+		if not c.is_empty(): have.append("%d of %d %s" % [c[0], c[1], part[1]])
+	if have.is_empty() and not t.found.is_empty(): have.append("%d %s" % [t.found.size(), "secret" if t.found.size() == 1 else "secrets"])
+	if not have.is_empty(): p.text("Found: " + ", ".join(have), Vector2(72, 764), 33.0, Ink.BLUE, 620.0, Ink.PEN)
+	p.text("I dare you", Vector2(790, 60), 44.0, Ink.RED, 0.0, Ink.CRAYON)
+	y = 134.0
+	for d: String in t.dares.open: y += _wish(p, {"words": Dares.row(d)[1], "n": 1, "have": 0, "done": false}, Vector2(790, y), 700.0, 37.0) + 14.0
+	y += 16.0
+	p.text("Done: %d of %d" % [t.dares.done.size(), Dares.LIST.size()], Vector2(790, y), 34.0, Ink.RED, 0.0, Ink.CRAYON)
+	y += 50.0
+	var old := t.dares.done.keys()
+	for k in old.size(): p.text("%s {day %d}" % [Dares.row(old[k])[1], int(t.dares.done[old[k]])], Vector2(792, y + k * (26.0 if old.size() > 12 else 34.0)), 22.0 if old.size() > 12 else 27.0, Ink.LEAD, 0.0, Ink.PEN)
+	p.button("Back", Vector2(70, 840), menu.close)
+	menu.open(p, Vector2(ui.wide * 0.5 - 780.0, 70), 0.5)
 
 
 ## One line with a box. Returns its height.
@@ -221,6 +264,8 @@ func settings() -> void:
 	p.text("Words", Vector2(x, y + 292), 34.0, Ink.RED, 0.0, Ink.CRAYON)
 	p.tick("Subtitles", Vector2(x, y + 336), w, "game/subtitles")
 	p.tick("Hints", Vector2(x, y + 390), w, "game/hints")
+	p.tick("Slow motion", Vector2(x, y + 444), w, "game/slow_motion")
+	p.slider("The picture shakes", Vector2(x, y + 498), w, "video/shake", 0.0, 1.0, 0.1, percent)
 	x = 800.0
 	p.text("Sound", Vector2(x, 126), 34.0, Ink.RED, 0.0, Ink.CRAYON)
 	var i := 0
@@ -241,7 +286,7 @@ func settings() -> void:
 const KEYS := [
 	[["forward", "left", "back", "right"], "Walk"], [["run"], "Run"], [["sneak"], "Sneak"], [["jump"], "Jump to where you look, climb"], [["paw"], "Tap: swat. Hold: push slowly"],
 	[["stalk"], "Hold: stalk. Let go: pounce"], [["use"], "Eat, drink, scratch, open, curl up"], [["mouth"], "Take or drop with the mouth"], [["meow"], "Meow"],
-	[["rest"], "Sit, loaf, lie. Hold: sleep"], [["groom"], "Wash"], [["zoomies"], "Zoomies, when you are full of energy"], [["sense"], "Hold: senses of a cat"], [["view"], "Look through your own eyes"],
+	[["rest"], "Sit, loaf, lie. Hold: sleep"], [["groom"], "Wash. Nothing happened"], [["flop"], "Let go of all bones"], [["stalk"], "In the air: turn over"], [["zoomies"], "Zoomies, when you are full of energy"], [["sense"], "Hold: senses of a cat"], [["view"], "Look through your own eyes"],
 	[["notes"], "Your notes"], [["pause"], "Pause"],
 ]
 
@@ -249,7 +294,7 @@ func keys() -> void:
 	var p := Page.new(Vector2(1520, 900), "Keys")
 	p.back = menu.close
 	for i in KEYS.size():
-		var at := Vector2(66.0 + 720.0 * (i / 8), 150.0 + (i % 8) * 76.0)
+		var at := Vector2(66.0 + 720.0 * (i / 9), 146.0 + (i % 9) * 70.0)
 		var x := 0.0
 		var done := {}
 		for a: String in KEYS[i][0]:

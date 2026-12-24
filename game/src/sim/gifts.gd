@@ -5,9 +5,11 @@ extends RefCounted
 const LIST := {
 	"box": "a big box. Empty. Perfect", "box2": "another box, for the other end of the day", "toys": "new toys. Robin hopes you will play with them", "toys2": "more toys. Robin still hopes", "toys3": "a present for your presents",
 	"tunnel": "a tunnel. It leads from here to there", "tunnel2": "a second tunnel. Now there is traffic", "perch": "a warm shelf above the office radiator", "tree": "a new cat tree in the bedroom, with a view",
-	"hat": "a red hat. You did not ask for it", "crown": "a paper crown. About time", "collar_blue": "a blue collar, for a captain", "collar_green": "a green collar, like seaweed", "collar_gold": "a golden collar, bought with nerves", "collar_none": "no collar. Robin has given up",
+	"hat": "a red hat. You did not ask for it", "crown": "a paper crown. About time", "collar_blue": "a blue collar, for a captain", "collar_green": "a green collar, like seaweed", "collar_gold": "a golden collar, bought with nerves", "collar_orange": "an orange collar. It can be seen from space", "collar_violet": "a violet collar, for a cat of influence", "collar_silver": "a silver collar, aerodynamic", "collar_black": "a black collar. No more questions",
+	"collar_none": "no collar. Robin has given up",
 }
-const COLLARS := {&"red": Color(0.42, 0.105, 0.115), &"blue": Color(0.09, 0.17, 0.42), &"green": Color(0.08, 0.30, 0.17), &"gold": Color(0.62, 0.42, 0.10)}
+const COLLARS := {&"red": Color(0.42, 0.105, 0.115), &"blue": Color(0.09, 0.17, 0.42), &"green": Color(0.08, 0.30, 0.17), &"gold": Color(0.62, 0.42, 0.10),
+	&"orange": Color(0.72, 0.22, 0.03), &"violet": Color(0.24, 0.10, 0.40), &"silver": Color(0.52, 0.54, 0.57), &"black": Color(0.035, 0.035, 0.04)}
 const DETAILS := preload("res://src/house/furniture/office_details.gd")
 
 static var _worn: BoneAttachment3D

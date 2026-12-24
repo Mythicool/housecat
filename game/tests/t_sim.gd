@@ -35,7 +35,7 @@ func rules() -> void:
 		if said.has(c) and c != "that too": again += 1
 		said[c] = true
 	expect(again == 0, "60 broken mugs, no comment came back on one day (%d different ones)" % said.size())
-	expect(WishList.SMALL.size() >= 70 and WishList.BIG.size() == 15, "%d wishes and %d plans" % [WishList.SMALL.size(), WishList.BIG.size()])
+	expect(WishList.SMALL.size() >= 70 and WishList.BIG.size() == 19, "%d wishes and %d plans" % [WishList.SMALL.size(), WishList.BIG.size()])
 	var ids := {}
 	for r: Array in WishList.SMALL + WishList.BIG: ids[r[0]] = true
 	expect(ids.size() == WishList.SMALL.size() + WishList.BIG.size(), "every wish has its own name")

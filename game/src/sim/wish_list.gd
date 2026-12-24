@@ -2,8 +2,9 @@ class_name WishList
 extends RefCounted
 ## The wishes of the cat as data. Row: [id, words on the note, event, how often, conditions]. Wishes hears the events and counts.
 ## Events: "m:kind" and "m:kind:thing" (Bus.mischief), "c:kind" (Bus.cute), "d:verb" and "d:verb:last word of the prompt" (Bus.cat_did), "hr:kind" (Bus.human_reacted), "fell:thing", "carry:thing",
-##   "drop:thing" and "drop:thing:room", "room:name", "meow", "nap" and "nap:place" (an hour of sleep), "zoom", "chain:3 5 8", "points" (counts points), "sec:what" (seconds: high top hidden warm near still sneak eyes)
-## Conditions: hours [from, to], tag (eyes slow seen zoom high night), room, activity (what Robin does), human (needs Robin), each (every different one counts once), row (all in one go, a pause begins again)
+##   "drop:thing" and "drop:thing:room", "room:name", "meow", "nap" and "nap:place" (an hour of sleep), "zoom", "chain:3 5 8", "points" (counts points), "sec:what" (seconds: high top hidden warm near still sneak eyes),
+##   the nonsense (sent by Tricks): "t:id" (a trick), "launch:by" (thrown), "slip:cause" (Robin sits down), "run:150 300 1000", "wash" (nothing happened), "dare:id", "secret:id"
+## Conditions: hours [from, to], tag (eyes slow seen zoom high night), room, activity (what Robin does), human (needs Robin), each (every different one counts once), row (all in one go, a pause begins again), goat (nonsense: from day 2 on, two of five at most)
 
 ## Only these stand on the note of a player: each of them came true in a test through the real events of the game (docs/briefs/T13.md says how). `t_whole --only=wishes --wish=id` proves another one.
 const PROVEN := [
@@ -16,6 +17,7 @@ const PROVEN := [
 	"chain3", "chain5", "points60", "eat", "pet", "photo", "scold", "purr", "treedown", "chain8",
 	# more of an event that came true above, and the house has enough of it (t_whole --only=list counts): the plans last for days
 	"mugs", "ride10", "allnests", "paper3", "broken30", "open10", "stare5", "legend", "concert",
+	# nonsense, t_run --only=wishes with the signals of the real tricks
 	# not here, so no player sees it: "flood". Only a test has put the sponge on the drain, nobody has played it
 ]
 
@@ -59,6 +61,12 @@ const SMALL := [
 	["lookbad", "Stare at Robin for ten seconds. Say nothing", "sec:eyes", 10, {"human": true}], ["gift", "Bring Robin a present. A dead sock is fine", "c:gift", 1, {"human": true}], ["pet", "Allow yourself to be petted", "hr:pet", 1, {"human": true}],
 	["call", "Say something important in the video call", "meow", 2, {"activity": "call", "human": true}], ["follow", "Follow Robin so close that it is dangerous", "sec:near", 15, {"human": true}], ["photo", "Be so pretty that Robin takes a photo", "hr:photo", 1, {"human": true}],
 	["scold", "Hear your full name", "hr:scold", 1, {"human": true}], ["wake", "Wake Robin before the clock does", "meow", 3, {"hours": [4.5, 6.5], "room": "bedroom", "human": true}],
+	# --- nonsense
+	["flip", "Turn over in the air. Tell nobody why", "t:flip", 1, {"goat": true}], ["barrel", "Be a barrel, but in the air", "t:roll", 1, {"goat": true}], ["boing", "Find out which furniture throws best", "t:bounce", 3, {"goat": true}],
+	["toast", "Stand on the hot box until it goes ding", "launch:toaster", 1, {"goat": true}], ["chair", "Take the chair with the wheels for a walk", "t:chair", 1, {"goat": true}], ["sled", "Travel in a box without getting out", "t:sled", 1, {"goat": true}],
+	["slip", "Watch Robin sit down very suddenly", "slip", 1, {"goat": true, "human": true}], ["belly", "Arrive on your belly", "t:slide", 1, {"goat": true}], ["bowl", "Go bowling. You are the ball", "t:bowling", 1, {"goat": true}],
+	["splat", "Forget how to land", "t:splat", 1, {"goat": true}], ["cucumber", "Meet a cucumber. Stay calm. You will not", "launch:cucumber", 1, {"goat": true}], ["shoulder", "Ride the tall one", "t:shoulder", 1, {"goat": true, "human": true}],
+	["run150", "A run of tricks worth 150", "run:150", 1, {"goat": true}], ["nothing", "Wash a paw. Nothing happened. Twice", "wash", 2, {"goat": true}],
 ]
 ## They last for days. The last word is what comes for it (Gifts).
 const BIG := [
@@ -67,4 +75,6 @@ const BIG := [
 	["curtaindown", "Defeat a curtain", "m:curtain_down", 1, {}, "tunnel"], ["paper3", "Free all the paper. Every sheet", "m:paper_all", 1, {}, "toys"], ["broken30", "Thirty things that are now more things", "m:broke", 30, {}, "collar_gold"],
 	["open10", "No door is closed for you. Ten of them", "m:opened", 10, {"each": false}, "toys2"], ["stare5", "Five crimes with eye contact", "m", 5, {"tag": "eyes", "human": true}, "collar_none"], ["chain8", "Eight crimes in one breath", "chain:8", 1, {}, "tree"],
 	["gifts5", "Bring Robin five presents", "c:gift", 5, {"human": true}, "toys3"], ["legend", "Collect 10000 points in one life", "points", 10000, {}, "crown"], ["concert", "Play the piano until Robin loves it", "m:piano", 10, {}, "tunnel2"],
+	["run300", "A run of 300 without touching reason", "run:300", 1, {"goat": true}, "collar_orange"], ["slips10", "Make Robin sit down ten times", "slip", 10, {"goat": true, "human": true}, "collar_violet"],
+	["thrown4", "Be thrown by four different things", "launch", 4, {"goat": true, "each": true}, "collar_silver"], ["dares10", "Win ten dares", "dare", 10, {"goat": true}, "collar_black"],
 ]

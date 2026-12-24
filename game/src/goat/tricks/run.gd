@@ -12,7 +12,7 @@ extends Node
 ## A run that is one single trick below 40 points counts too, but nobody makes a fuss about it: bill.paper is false.
 
 signal added(item: Dictionary, grew: bool)      ## one more word, or the last one of its kind has grown
-signal ended(bill: Dictionary)                  ## {points, sum, factor, bonus: [[words, times]], words: Array, room, kinds, tricks, crimes, seconds, paper}
+signal ended(bill: Dictionary)                  ## {points, sum, factor, bonus: [[words, times]], words: Array, room, rooms (how many), ids, kinds, tricks, crimes, seconds, paper}
 
 const GRACE := 2.6
 const GROWS := 1.5
@@ -173,7 +173,7 @@ func finish() -> void:
 	elif who == 2: bonus.append(["Eye contact", 2.0])
 	f = minf(f * (1.0 if who == 0 else (1.5 if who == 1 else 2.0)), MOST)
 	var words := items.map(func(i: Dictionary) -> String: return i.words)
-	var bill := {"points": roundi(sum * f), "sum": sum, "factor": f, "bonus": bonus, "words": words, "room": room(), "kinds": _kinds.size(), "tricks": items.size() - crimes(), "crimes": crimes(), "seconds": seconds, "paper": has_paper()}
+	var bill := {"points": roundi(sum * f), "sum": sum, "factor": f, "bonus": bonus, "words": words, "room": room(), "rooms": _rooms.size(), "ids": _kinds.keys(), "kinds": _kinds.size(), "tricks": items.size() - crimes(), "crimes": crimes(), "seconds": seconds, "paper": has_paper()}
 	ended.emit(bill)                   # who asks here still finds the items
 	clear()
 	if World.sim: (World.sim as Sim).mischief.reward(bill.points)

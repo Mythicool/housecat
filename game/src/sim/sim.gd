@@ -190,6 +190,7 @@ func _evening() -> void:
 	stats.best_day = maxi(stats.best_day, mischief.today)
 	var page := Diary.write(self)
 	mischief.new_day()
+	if Tricks.me: Tricks.me.new_day()
 	keep()
 	day_told.emit(page)
 
