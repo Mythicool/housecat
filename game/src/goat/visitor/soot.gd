@@ -119,13 +119,17 @@ func step(at: Vector3, yaw: float) -> void:
 	_put([at.x, at.y, at.z, yaw, d])
 
 
+## A black mark of something small and round, for example a lump of coal.
+func smudge(at: Vector3, how: float) -> void: _put([at.x, at.y, at.z, randf() * TAU, -clampf(how, 0.1, 1.0)])
+
+
 func _put(row: Array) -> void:
 	var n := _next % MOST
 	_next += 1
 	if laid.size() >= MOST: laid.pop_front()
 	laid.append(row)
-	_prints.multimesh.set_instance_transform(n, Transform3D(Basis(Vector3.UP, row[3]), Vector3(row[0], float(row[1]) + 0.0035, row[2])))
-	_prints.multimesh.set_instance_color(n, Color(1, 1, 1, row[4]))
+	_prints.multimesh.set_instance_transform(n, Transform3D(Basis(Vector3.UP, row[3]).scaled_local(Vector3(0.45, 1.0, 0.17) if float(row[4]) < 0.0 else Vector3.ONE), Vector3(row[0], float(row[1]) + 0.0035, row[2])))
+	_prints.multimesh.set_instance_color(n, Color(0.0 if float(row[4]) < 0.0 else 1.0, 1, 1, absf(row[4])))
 
 
 func clean_floor() -> void:

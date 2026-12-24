@@ -1,0 +1,609 @@
+class_name VisitorJokes
+extends RefCounted
+## What the cat can do with him while he works: steal the cap, ride in the sack, eat his biscuit, run away with his list. And what he leaves for it.
+##   VisitorNight.now.jokes      thief: the cap is away and he wants it back      cap: the Prop      was_good()   the end of the list
+
+const CHASE := 26.0              ## seconds, then he gives up
+const TOYS := [&"ball", &"spring", &"toy_mouse", &"yarn_ball", &"coin"]
+
+var n: VisitorNight
+var thief := false
+var cap: Prop
+var cap_back := false            ## given back by the cat
+var brought := false             ## the cat has laid something at his feet
+var ate := 0                     ## biscuits that were missing
+var list: VisitorList
+var torn := false                ## the cat ran away with the list
+var gift: Prop                   ## a parcel for the cat, or a lump of coal
+var gift_kind := ""              ## "hat", "coal", "" when nothing is there or it was opened
+var _seat: SackSeat
+var _said_heavy := false
+var _spill := 0.0
+var _lost := 0
+var _rest := 0.0                 ## seconds in which the cap is safe
+var _dot := 0.0
+var _shocks := 0.0
+var _mark := Vector3.INF
+
+
+func _init(of: VisitorNight) -> void:
+	n = of
+	var mouth := World.cat.get_node_or_null(^"Mouth") as CatMouth
+	if mouth: mouth.dropped.connect(_on_drop)
+
+
+## A new night.
+func begin() -> void:
+	thief = false
+	cap_back = false
+	brought = false
+	torn = false
+	ate = 0
+	_said_heavy = false
+	_lost = 0
+	_rest = 0.0
+	_dot = 0.0
+	if VisitorSnack.plate == null or not is_instance_valid(VisitorSnack.plate): VisitorSnack.serve()
+
+
+## He is gone. The cap stays where it is, like everything that was forgotten.
+func finish() -> void:
+	thief = false
+	_get_out(Vector3.ZERO)
+	drop_list()
+
+
+func was_good() -> bool: return cap_back or brought or n.shushed <= 3 and ate == 0 and not torn and not thief
+
+
+func tick(dt: float) -> void:
+	_rest = maxf(_rest - dt, 0.0)
+	_dot = maxf(_dot - dt, 0.0)
+	_shocks = maxf(_shocks - dt, 0.0)
+	_tick_sack(dt)
+	if is_instance_valid(n.he):
+		_tick_list()
+		if n.stage == &"work": _tick_shocks()
+
+
+## Also while he is not there: a parcel that is touched is a parcel that is open, and coal leaves marks.
+func idle() -> void:
+	if gift_kind == "" or not is_instance_valid(gift): return
+	if gift_kind == "hat":
+		if gift.by_cat() or gift.is_broken: _open()
+	elif gift.linear_velocity.length() > 0.25 and gift.global_position.y < 0.12 and gift.global_position.distance_to(_mark) > 0.13:
+		_mark = gift.global_position
+		n.soot.smudge(Vector3(_mark.x, 0.0, _mark.z), 0.5 + 0.5 * randf())
+
+
+func _cat() -> Cat: return World.cat as Cat
+
+
+# =====================================================================  the cap
+
+func cap_at() -> Vector3:
+	var b := n.he.look_of()
+	return b.cap_node.global_transform * Vector3(0.0, 0.10, 0.03)
+
+
+func find(bite: CatBite, nose: Vector3, reach: float) -> Array:
+	if not is_instance_valid(n.he): return []
+	var out := []
+	if n.stage in [&"work", &"shh"] and n.he.look_of().capped and _rest <= 0.0:
+		var d := cap_at().distance_to(nose)
+		if d < reach + (0.30 if bite.cat.mode != Cat.Mode.GROUND else 0.16):
+			var g := CapGrip.new()
+			g.body = n.he.look_of().cap_node
+			out.append([g, clampf(d - 0.25, 0.0, reach - 0.02) * 0.3])
+	if is_instance_valid(list):
+		var f := Vector3(nose.x, 0.02, nose.z)
+		var d2 := list.foot.distance_to(f)
+		if d2 < 0.75 and nose.y < 0.35:
+			var l := ListGrip.new()
+			l.body = list
+			out.append([l, clampf(d2 - 0.5, 0.0, reach - 0.02) * 0.5])
+	return out
+
+
+class CapGrip extends CatGrips.Grip:
+	func begin(b: CatBite) -> void:
+		super(b)
+		if VisitorNight.now: VisitorNight.now.jokes.steal.call_deferred()
+	func at() -> Vector3: return VisitorNight.now.jokes.cap_at() if VisitorNight.now and is_instance_valid(VisitorNight.now.he) else bite.mouth_at()
+	func words() -> String: return "Cap"
+	func give(_n: Vector3) -> float: return 20.0
+	func is_heavy() -> bool: return false
+	func is_soft() -> bool: return true
+	func surf() -> StringName: return &"fabric"
+
+
+func steal() -> void:
+	var c := _cat()
+	if not is_instance_valid(n.he) or not n.he.look_of().capped: return
+	var at := cap_at()
+	if c.bite.on: c.bite.let_go(&"gone")
+	n.he.look_of().capped = false
+	cap = VisitorThings.cap(Transform3D(Basis(Vector3.UP, n.he.yaw), at))
+	cap.touch(&"cat")
+	(c.get_node(^"Mouth") as CatMouth)._grab(cap)
+	Sfx.play(&"whoosh_flip", at, -4.0, 1.3)
+	Bus.moment.emit(0.8, at)
+	Toys.trick(&"cap", "Cap thief", 50, at)
+	thief = true
+
+
+## Cold up there. Then after it, on tiptoe, with big slow steps, and without a sound.
+func chase(r: int) -> void:
+	var he := n.he
+	n._go(&"chase")
+	n._put_sack_down()
+	he.stop_play()
+	he.my().stunt = &"holds_head"
+	he.look(cap)
+	he.mood(&"oh")
+	n._quiet_music(1.2)
+	if not await n.step(1.0, r): return
+	he.say(["My cap!", "No. No no. My cap."].pick_random())
+	if not await n.step(0.7, r): return
+	he.my().stunt = &"reach_out"
+	he.pace = 1.75
+	var end := n._time + CHASE
+	while n._may(r) and thief and n._time < end and not n.alarm:
+		if not is_instance_valid(cap): break
+		var c := _cat()
+		var has := c.holding == cap
+		var to: Vector3 = c.global_position if has else cap.global_position
+		var flat := Vector2(to.x - he.global_position.x, to.z - he.global_position.z).length()
+		if flat < 0.78 and to.y < 1.9 and not cap.carried or has and flat < 0.72 and to.y < 1.3 and c.speed < 1.2:
+			if await _grab_cap(r): break
+		else:
+			var goal := n._beside(to, 0.5)
+			he.go_to(goal, &"tiptoe")
+			he.look(cap)
+			if not await n.step(0.45, r): break
+	if r != n._run or not is_instance_valid(n.he): return
+	he.pace = 1.0
+	he.stop()
+	if n.alarm: return                           # somebody is getting up. The cap has to wait
+	if thief:
+		thief = false
+		he.my().stunt = &"holds_head"
+		he.look(_cat())
+		he.say("Keep it. My ears are cold, but keep it.", &"sigh")
+		await n.step(2.2, r)
+	if r != n._run or not is_instance_valid(n.he): return
+	he.my().stunt = &""
+	he.look(null)
+	he.mood(&"rest")
+
+
+## He bends down, very slowly. A cat that walks away now keeps it.
+func _grab_cap(r: int) -> bool:
+	var he := n.he
+	he.stop()
+	he.my().stunt = &""
+	he.look(cap)
+	he.crouch(38.0, 0.35)
+	he.reach("l", cap, &"down")
+	var ok := await n.step(0.55, r)
+	if ok and is_instance_valid(cap):
+		var c := _cat()
+		var held := c.holding == cap
+		var near := Vector2(cap.global_position.x - he.global_position.x, cap.global_position.z - he.global_position.z).length() < 0.95
+		if near and not (held and c.speed > 1.0) and not (cap.carried and not held):
+			if held: (c.get_node(^"Mouth") as CatMouth).drop()
+			Secrets.away(cap)
+			cap = null
+			thief = false
+			_rest = 9.0
+			he.let_go("l")
+			he.crouch(0.0, 0.0)
+			var up := Node3D.new()
+			he.add_child(up)
+			up.position = Vector3(-0.08, 1.80, -0.04)
+			he.reach("l", up, &"side")
+			if await n.step(0.45, r): pass
+			if is_instance_valid(he) and r == n._run:
+				he.look_of().capped = true
+				he.look_of().cap_tilt = 0.35
+				he.create_tween().tween_property(he.look_of(), ^"cap_tilt", 0.0, 0.8).set_trans(Tween.TRANS_BACK)
+				he.look(c)
+				he.say("Thank you. Good KITTY." if cap_back else "Mine. Shh.")
+				await n.step(1.0, r)
+				if is_instance_valid(he) and r == n._run: he.let_go("l")
+			up.queue_free()
+			return true
+	if is_instance_valid(he) and r == n._run:
+		he.let_go("l")
+		he.crouch(0.0, 0.0)
+		he.my().stunt = &"reach_out"
+	return false
+
+
+## The cat has opened its mouth. Beside him that is a gift.
+func _on_drop(p: Prop, at: Vector3) -> void:
+	if not n.is_on() or not is_instance_valid(n.he) or not is_instance_valid(p): return
+	if n.stage not in [&"work", &"chase", &"shh"] or at.distance_to(n.he.global_position) > 1.5: return
+	if p == cap:
+		cap_back = true
+		return
+	if brought or p.kind == &"button": return
+	brought = true
+	n.he.look(p)
+	n.he.hold_up(1.6)
+	n.he.say("For me? Ho. Oh. Thank you.")
+	Toys.trick(&"shh", "A present for him", 20, at)
+	Bus.cute.emit(&"gift", at, 0.7)
+
+
+# =====================================================================  the sack
+
+class SackSeat extends Node3D:
+	var jokes: VisitorJokes
+	func steer(_cat: Cat, _stick: Vector2, _dt: float) -> void: pass
+	func ride_words() -> String: return "Jump out"
+	func get_off(cat: Cat) -> Vector3:
+		cat.launch(cat.ahead() * 1.5 + Vector3.UP * 3.2, &"")
+		if jokes: jokes._rest = maxf(jokes._rest, 0.8)
+		return Vector3.ZERO
+
+
+func in_sack() -> bool:
+	var c := _cat()
+	return is_instance_valid(_seat) and c.mode == Cat.Mode.RIDE and c.stunt.on == _seat
+
+
+func _tick_sack(dt: float) -> void:
+	if not is_instance_valid(n.sack): return
+	if not is_instance_valid(_seat):
+		_seat = SackSeat.new()
+		_seat.name = "Seat"
+		_seat.jokes = self
+		n.sack.add_child(_seat)
+		_seat.position = Vector3(0.0, 0.50, 0.0)
+	var c := _cat()
+	if in_sack():
+		if not n._on_back: return
+		if not _said_heavy:
+			_said_heavy = true
+			_spill = 2.0
+			n.he.say("Hnng. Heavy this year.")
+			Toys.trick(&"sack", "Passenger", 40, _seat.global_position)
+			Bus.moment.emit(0.6, _seat.global_position)
+		_spill -= dt
+		if _spill < 0.0 and _lost < 6 and n.he.speed > 0.1:
+			_spill = randf_range(1.4, 2.4)
+			_lost += 1
+			var p := Props.make(TOYS.pick_random(), Transform3D(Basis(), n.sack.global_transform * Vector3(0.24, 0.60, 0.1)), {}, false)
+			if p:
+				p.touch(&"")
+				p.linear_velocity = Vector3(randf_range(-0.6, 0.6), 0.9, randf_range(-0.6, 0.6))
+		return
+	if _rest > 0.0 or c.mode not in [Cat.Mode.GROUND, Cat.Mode.LEAP, Cat.Mode.FALL] or c.velocity.y > 0.6: return
+	var at := c.global_position - n.sack.global_transform * Vector3(0.0, 0.56, 0.0)
+	if Vector2(at.x, at.z).length() < 0.30 and absf(at.y) < 0.24:
+		_rest = 0.5
+		_said_heavy = false
+		Sfx.play(&"sack_drop", _seat.global_position, -4.0, 1.4)
+		c.ride(_seat, Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO), &"loaf")
+
+
+func _get_out(v: Vector3) -> void: if in_sack(): _cat().stunt.get_off(v if v != Vector3.ZERO else Vector3.UP * 2.6, &"")
+
+
+## His hand goes into the sack and comes out with something that is warm.
+func instead_of_present(r: int) -> bool:
+	if not in_sack(): return true
+	n.he.look(_cat())
+	n.he.mood(&"oh")
+	if not await n.step(1.1, r): return false
+	n.he.say("That is no train.")
+	if not await n.step(1.3, r): return false
+	_get_out(n.he.global_basis.x * -1.6 + Vector3.UP * 2.8)
+	_rest = 3.0
+	Toys.trick(&"sack", "Not a train", 20, n.sack.global_position)
+	return await n.step(0.8, r)
+
+
+# =====================================================================  biscuit and milk
+
+func snack(r: int) -> bool:
+	var he := n.he
+	he.my().stunt = &"back"
+	var to := VisitorSnack.TABLE + Vector3(-0.30, 0.0, 0.10)
+	if not await n.order(he.go_to.bind(n._beside(to, 0.62), &"tiptoe"), r, 25.0) and not n._may(r): return false
+	he.my().stunt = &""
+	he.look(VisitorSnack.biscuit_at())
+	if VisitorSnack.biscuit():
+		he.say("Oh! For me.")
+		if not await n.step(0.8, r): return false
+		for i in 2:
+			if not VisitorSnack.biscuit(): break
+			he.reach("l", VisitorSnack.biscuit_at(), &"down")
+			if not await n.step(0.7, r): return false
+			var b := VisitorSnack._first()
+			if b == null: break                      # a cat was faster
+			he.hands.grab(0, b)
+			he.reach("l", he.mouth, &"up")
+			if not await n.step(0.75, r): return false
+			if he.held("l") == b: he.hands.let_fall(0)
+			Grains.burst(&"crumbs", he.mouth.global_position, 10, 0.4)
+			Secrets.away(b)
+			Sfx.play(&"crunch", he.mouth.global_position, 0.0, 0.85)
+			he.let_go("l")
+			if not await n.step(0.6, r): return false
+		he.say("Mmmm.", &"happy")
+		if not await n.step(0.9, r): return false
+	else: await _nothing(r)
+	if not n._may(r): return false
+	return await _milk(r)
+
+
+func _milk(r: int) -> bool:
+	var he := n.he
+	var g := VisitorSnack.glass
+	if not is_instance_valid(g) or g.is_broken or g.carried or absf(g.global_position.y - VisitorSnack.high()) > 0.05 or g.global_basis.y.y < 0.9: return true
+	he.look(g)
+	he.reach("l", g.center(), &"side")
+	if not await n.step(0.7, r): return false
+	if not is_instance_valid(g) or g.carried: return true
+	var home := g.global_transform
+	he.hands.grab(0, g)
+	he.reach("l", he.mouth, &"side")
+	if not await n.step(0.8, r): return false
+	Sfx.play(&"lap", he.mouth.global_position, 2.0, 0.6)
+	g.empty()
+	if not await n.step(0.9, r): return false
+	var ok: bool = await n.order(he.put_down.bind("l", home), r, 6.0)
+	if not ok and is_instance_valid(he) and he.held("l") == g: he.hands.let_fall(0)
+	return n._may(r)
+
+
+## An empty plate. He looks at it for two seconds, and then he looks at the cat for two seconds.
+func _nothing(r: int) -> void:
+	ate += 1
+	var he := n.he
+	n._quiet_music(5.0)
+	he.look(VisitorSnack.TABLE + Vector3(-0.24, VisitorSnack.high(), 0.16))
+	if not await n.step(2.0, r): return
+	he.look(_cat())
+	he.mood(&"angry")
+	if not await n.step(2.0, r): return
+	he.say("Hm.")
+	Toys.trick(&"shh", "Crumbs on your chin", 20, he.global_position + Vector3.UP * 1.5)
+	if not await n.step(1.0, r): return
+	he.look(null)
+	he.mood(&"rest")
+
+
+# =====================================================================  the list
+
+func read_list(r: int) -> bool:
+	var he := n.he
+	he.my().stunt = &""
+	var to := Vector3(-2.75, 0.0, 3.05)
+	if n.he.map and not n.he.map.can_stand(to): to = n._beside(to, 0.3).origin
+	if not await n.order(he.go_to.bind(Transform3D(Basis(Vector3.UP, -PI * 0.5), to), &"tiptoe"), r, 20.0) and not n._may(r): return false
+	he.reach("l", he.global_transform * Vector3(-0.22, 0.95, -0.15), &"side")
+	if not await n.step(0.5, r): return false
+	var hold := Node3D.new()
+	hold.name = "ListHand"
+	he.add_child(hold)
+	hold.position = Vector3(-0.10, 1.26, -0.40)
+	he.reach("l", hold, &"side")
+	he.grip("l", 0.7)
+	list = VisitorList.new()
+	World.stage.add_child(list)
+	var way := he.global_basis * Vector3(0.15, 0.0, -1.0)
+	Sfx.play(&"paper", he.global_position + Vector3.UP, 2.0, 0.7)
+	var long := 0.9
+	var from := n._time
+	while n._time - from < long:
+		if is_instance_valid(list): list.unroll(he.motion.hand_at(0), way, smoothstep(0.0, 1.0, (n._time - from) / long))
+		if not await n.step(0.03, r): return false
+	he.look(hold)
+	if not await n.step(1.4, r): return false
+	he.say("Ada. Ben. Smokey... Smokey.")
+	if not await n.step(2.0, r): return false
+	he.look(_cat())
+	he.mood(&"angry" if not was_good() else &"rest")
+	if not await n.step(1.4, r): return false
+	he.look(null)
+	return true
+
+
+func _tick_list() -> void:
+	if not is_instance_valid(list) or torn: return
+	if n.stage != &"work": drop_list()
+
+
+func drop_list() -> void:
+	if is_instance_valid(list): list.queue_free()
+	list = null
+	if is_instance_valid(n.he):
+		var hold := n.he.get_node_or_null(^"ListHand")
+		if hold:
+			hold.queue_free()
+			n.he.let_go("l")
+			n.he.grip("l", -1.0)
+
+
+## The end of the list. It runs well.
+class ListGrip extends CatGrips.Grip:
+	var trail: PaperTrail
+	func begin(b: CatBite) -> void:
+		super(b)
+		trail = PaperTrail.begin(body.global_transform * (body as VisitorList).foot, at())
+		Sfx.play(&"paper", at())
+		if VisitorNight.now: VisitorNight.now.jokes.tear.call_deferred()
+	func at() -> Vector3: return bite.mouth_at() if bite else (body as VisitorList).foot
+	func at_now() -> Vector3:
+		var m := bite.cat.get_node_or_null(^"Motion") as CatMotion
+		return m.mouth().origin if m else at()
+	func tick(_dt: float) -> void:
+		if not is_instance_valid(trail) or trail.long > 9.0:
+			bite.let_go(&"gone")
+			return
+		trail.follow(at_now())
+	func end(_why: StringName) -> void: if is_instance_valid(trail): trail.drop()
+	func give(_n: Vector3) -> float: return 20.0
+	func is_heavy() -> bool: return false
+	func is_soft() -> bool: return true
+	func words() -> String: return "The list"
+	func surf() -> StringName: return &"paper"
+
+
+func tear() -> void:
+	if torn or not is_instance_valid(n.he): return
+	torn = true
+	Toys.trick(&"list", "All the names", 40, n.he.global_position + Vector3.UP)
+	n.he.look(_cat())
+	n.he.mood(&"oh")
+	n.he.hold_up(2.0)
+	n.he.say("That is... I need that. Until six.")
+
+
+# =====================================================================  what he leaves for the cat
+
+## He looks at the list, at the cat, at the room.
+func give(r: int) -> bool:
+	var he := n.he
+	var good := was_good()
+	var c := _cat()
+	he.look(c)
+	if is_instance_valid(list) and not torn:
+		he.look(he.get_node_or_null(^"ListHand") as Node3D)
+		if not await n.step(1.0, r): return false
+		if good:
+			he.reach("r", he.motion.hand_at(0) + he.global_basis * Vector3(0.06, -0.10, 0.02), &"side")
+			if not await n.step(0.5, r): return false
+			Sfx.play(&"pen", he.motion.hand_at(1), 0.0)
+			list.strike_out()
+			if not await n.step(0.7, r): return false
+			he.let_go("r")
+	drop_list()
+	he.say("Hm. You know what? Good." if good else "Hm. You know what you did.")
+	he.look(c)
+	if not await n.step(1.4, r): return false
+	var at := he.global_transform * Vector3(0.12, 0.0, -0.62)
+	at.y = 0.0
+	he.reach("r", at + Vector3.UP * 0.14, &"down")
+	he.crouch(55.0, 0.6)
+	if not await n.step(0.9, r):
+		lay_gift("hat" if good else "coal", at)
+		return false
+	lay_gift("hat" if good else "coal", at)
+	Bus.moment.emit(0.7, at)
+	Sfx.play(&"sack_drop", at, -12.0, 1.8)
+	he.let_go("r")
+	await n.order(he.crouch.bind(0.0, 0.0), r, 3.0)
+	return n._may(r)
+
+
+func lay_gift(what: String, at: Vector3) -> void:
+	if is_instance_valid(gift): Secrets.away(gift)
+	gift_kind = what
+	gift = VisitorThings.present(Transform3D(Basis(Vector3.UP, 0.4), at), 3) if what == "hat" else VisitorThings.coal(Transform3D(Basis(), at + Vector3.UP * 0.035))
+	gift.who = &""
+	gift.who_time = -100.0
+
+
+## Paper flies, and the cat has a red cap with a bobble. It can wear it from now on.
+func _open() -> void:
+	var at := gift.global_position
+	gift_kind = ""
+	if _cat().holding == gift: (_cat().get_node(^"Mouth") as CatMouth).drop()
+	Secrets.away(gift)
+	gift = null
+	Sfx.play(&"paper", at, 6.0)
+	Grains.toss(&"confetti", at + Vector3.UP * 0.05, Vector3.UP * 1.3, 40, 0.10, Color(0.18, 0.24, 0.42))
+	var s := World.sim as Sim
+	if s:
+		if not s.unlocked.has("hat"): s.unlocked.append("hat")
+		s.wear.head = "hat"
+		s.dress()
+		Bus.unlocked.emit(&"hat", Gifts.LIST["hat"])
+	else: Gifts.dress(&"none", &"hat")
+	_cat().acts.stop()
+	Toys.trick(&"cap", "One of your own", 50, at)
+	Bus.moment.emit(0.8, at)
+
+
+# =====================================================================  static, the red dot and a cucumber
+
+func _tick_shocks() -> void:
+	if _shocks > 0.0: return
+	var he := n.he
+	var here := he.global_position
+	if Charms.me:
+		var z: Charm = Charms.me.all.get(&"static")
+		if z and z.on and _cat().global_position.distance_to(here) < 1.9:
+			_shocks = 12.0
+			he.look_of().frizz(6.0)
+			he.my().fear = 1.0
+			he.hold_up(1.2)
+			he.say("Oooh. That tickles.")
+			Toys.trick(&"shh", "A beard like a dandelion", 30, here + Vector3.UP * 1.7)
+			return
+	for p in Props.near(here + Vector3.UP * 0.1, 1.5):
+		if p.kind != &"cucumber" or p.is_broken: continue
+		_shocks = 25.0
+		he.look(p)
+		he.my().fear = 1.0
+		he.hold_up(2.2)
+		he.mood(&"oh")
+		he.say("AAH!", &"surprised")
+		he.get_tree().create_timer(0.7, false).timeout.connect(func() -> void:
+			if is_instance_valid(he) and he == n.he: n._shh("Shh. Me too. Shh.", n._run, 1.0))
+		Toys.trick(&"shh", "He shushed himself", 30, here + Vector3.UP * 1.7)
+		return
+
+
+## The dot. He knows that he should not.
+func wants_dot() -> bool: return _dot <= 0.0 and _spot() != Vector3.INF
+
+
+func _spot() -> Vector3:
+	if Charms.me == null: return Vector3.INF
+	var d: Charm = Charms.me.all.get(&"dot")
+	return d.get(&"spot") if d and d.on and (d.get(&"spot") as Vector3).distance_to(n.he.global_position) < 5.0 else Vector3.INF
+
+
+func dot(r: int) -> bool:
+	var he := n.he
+	_dot = 40.0
+	he.hold_up(0.1)
+	he.say("Ooh.")
+	he.my().stunt = &"reach_out"
+	he.pace = 1.5
+	Toys.trick(&"shh", "Him too", 30, he.global_position + Vector3.UP * 1.6)
+	for i in 16:
+		var s := _spot()
+		if s == Vector3.INF: break
+		he.look(s)
+		he.go_to(n._beside(s, 0.45), &"tiptoe")
+		if not await n.step(0.5, r): break
+	if r != n._run or not is_instance_valid(n.he): return false
+	he.pace = 1.0
+	he.stop()
+	he.my().stunt = &""
+	he.look(null)
+	he.say("I am at work.")
+	return await n.step(0.8, r)
+
+
+# =====================================================================  in the life of the cat
+
+func pack() -> Variant:
+	if gift_kind == "" or not is_instance_valid(gift): return null
+	var p := gift.global_position
+	return [gift_kind, p.x, p.y, p.z]
+
+
+func unpack(v: Variant) -> void:
+	if is_instance_valid(gift): Secrets.away(gift)
+	gift = null
+	gift_kind = ""
+	if is_instance_valid(cap): Secrets.away(cap)
+	cap = null
+	if v is Array and v.size() == 4: lay_gift(String(v[0]), Vector3(v[1], v[2], v[3]))

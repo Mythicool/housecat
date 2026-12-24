@@ -2,7 +2,7 @@ class_name VisitorNight
 extends Node
 ## The night of the man in the chimney, from the first bell to the last. He is stuck, the cat pulls him out, he works on tiptoe, and he must not wake Robin.
 ## When: on 24, 25 and 26 December (the real date) in the first night of play, once for each evening. Else in the third night of a life and in every tenth one after it. --visitor: at once.
-##   VisitorNight.now.stage   &"" nobody is here, sky, stuck, out, shh, work, hide, away, cork
+##   VisitorNight.now.stage   &"" nobody is here, sky, stuck, out, shh, work, chase, hide, away, cork
 ##   begin()   go_away(why)   is_on()   bang(how, at)   pull_out(at_once)   he: Visitor, null when nobody is here
 ##   noise: how loud it was lately, 1.0 wakes Robin
 ## Everything he does is a function that waits for its own steps (step, till, order). A step returns false as soon as the night was broken off or something more important has come, and then the function ends.
@@ -47,6 +47,7 @@ var tells := false               ## the diary of this evening knows about him
 
 var fire: LivingFire
 var soot: Soot
+var jokes: VisitorJokes
 var sack: Node3D
 var _on_back := false
 var _run := 0
@@ -91,6 +92,7 @@ func _ready() -> void:
 	process_physics_priority = 26
 	soot = Soot.new()
 	World.stage.add_child(soot)
+	jokes = VisitorJokes.new(self)
 	if World.sim: (World.sim as Sim).keepers["visitor"] = self
 	Bus.noise.connect(_on_noise)
 	Bus.cat_meowed.connect(_on_meow)
@@ -217,6 +219,7 @@ func _go(to: StringName) -> void:
 
 func _physics_process(dt: float) -> void:
 	_time += dt
+	if jokes: jokes.idle()
 	if stage == &"":
 		_look -= dt
 		if _look > 0.0: return
@@ -244,6 +247,7 @@ func _physics_process(dt: float) -> void:
 		if stage in [&"work", &"shh"]: _catch_things(dt)
 		_make_way()
 	_sing(dt)
+	jokes.tick(dt)
 	beat.emit()
 
 
@@ -266,7 +270,8 @@ func begin() -> void:
 	gave.clear()
 	var robin := World.human as Human
 	if robin and robin.mind and not _robin_plays(): robin.mind.want(&"visitor_night", HumanMind.PRATFALL, null, 30.0)
-	todo = [&"sack", &"present_0", &"present_1", &"present_2", &"snack", &"list"]
+	todo = [&"sack", &"present_0", &"present_1", &"snack", &"present_2", &"list", &"gift"]
+	jokes.begin()
 	_go(&"sky")
 	_night(_run)
 
@@ -290,7 +295,10 @@ func _night(r: int) -> void:
 			continue
 		_go(&"work")
 		if _cap_gone():
-			await _chase(r)
+			await jokes.chase(r)
+			continue
+		if jokes.wants_dot():
+			await jokes.dot(r)
 			continue
 		if todo.is_empty(): break
 		var job: StringName = todo[0]
@@ -485,6 +493,7 @@ func _follow_boots() -> void:
 
 static func find(bite: CatBite, nose: Vector3, reach: float) -> Array:
 	var n := now
+	if n and n.stage in [&"work", &"shh"]: return n.jokes.find(bite, nose, reach)
 	if n == null or not n.stage in [&"stuck", &"cork"] or n._boots.is_empty() or not is_instance_valid(n.he): return []
 	var out := []
 	for i in 2:
@@ -695,7 +704,7 @@ func bang(how: float, at: Vector3) -> void:
 	_quiet_music(1.6)
 	var all := 0.0
 	for b in _bangs: all += b.y
-	if all >= 1.0 and stage in [&"work", &"shh"]:
+	if all >= 1.0 and stage in [&"work", &"shh", &"chase"]:
 		alarm = true
 		_bangs.clear()
 		return
@@ -727,9 +736,15 @@ func _calm(r: int) -> void:
 
 func _on_meow(kind: StringName, at: Vector3) -> void:
 	if stage == &"" or not is_instance_valid(he): return
+	if stage == &"stuck" and kind == &"thunder" and at.distance_to(_flue(0.3)) < 6.0:
+		tug(true)
+		return
+	if kind == &"thunder":
+		bang(1.0, at)
+		return
 	if stage == &"stuck" and at.distance_to(_flue(0.3)) < 2.5: _mumble(["Hm? KITTY?", "Hm! Hm hm!"].pick_random())
 	if stage == &"cork" and at.distance_to(_flue(0.3)) < 2.5: return
-	if not stage in [&"work", &"shh", &"hide"]: return
+	if not stage in [&"work", &"shh", &"hide", &"chase"]: return
 	if searching:
 		_give_away(at)
 		return
@@ -1050,6 +1065,7 @@ func _present(r: int, nr: int) -> bool:
 	he.my().stunt = &""
 	if not await order(he.go_to.bind(_beside(SACK_SPOT, 0.55), &"tiptoe"), r, 20.0) and not _may(r): return false
 	he.look(sack)
+	if not await jokes.instead_of_present(r): return false
 	he.reach("r", SACK_SPOT + Vector3.UP * 0.62, &"down")
 	if not await step(0.8, r): return false
 	Sfx.play(&"sack_drag", SACK_SPOT, 0.0, 1.3)
@@ -1078,10 +1094,10 @@ func _drop_present(p: Prop, nr: int) -> void:
 	p.reset_physics_interpolation()
 
 
-func _do_snack(_r: int) -> bool: return true
-func _do_list(_r: int) -> bool: return true
-func _cap_gone() -> bool: return false
-func _chase(_r: int) -> void: pass
+func _do_snack(r: int) -> bool: return await jokes.snack(r)
+func _do_list(r: int) -> bool: return await jokes.read_list(r)
+func _do_gift(r: int) -> bool: return await jokes.give(r)
+func _cap_gone() -> bool: return jokes.thief
 
 
 # =====================================================================  away
@@ -1224,6 +1240,7 @@ func _finish() -> void:
 	tells = stage not in [&"sky", &"stuck"]
 	_go(&"")
 	_let_catch_go()
+	jokes.finish()
 	_undress()
 	alarm = false
 	searching = false
@@ -1256,9 +1273,9 @@ func go_away(why: StringName) -> void:
 	var at := he.global_position + Vector3.UP * 0.7 if is_instance_valid(he) else _flue(0.4)
 	var seen := why != &"unpack"
 	_finish()
-	if was in [&"shh", &"work", &"hide", &"away", &"cork"] or why == &"morning":
+	if was in [&"shh", &"work", &"hide", &"away", &"cork", &"chase"] or why == &"morning":
 		for nr in range(gave.size(), 3): gave.append(VisitorThings.present(Transform3D(Basis(Vector3.UP, 0.5 + nr * 1.1), SPOTS[nr]), nr))
-	if was in [&"shh", &"work", &"hide", &"away"] and seen:
+	if was in [&"shh", &"work", &"hide", &"away", &"chase"] and seen:
 		Soot.puff(at, 0.9)
 		Sfx.play(&"soot_puff", at, 4.0)
 		Sfx.play(&"cork_plop", _flue(0.8), 2.0)
@@ -1308,7 +1325,7 @@ func _write_diary() -> void:
 func _make_way() -> void:
 	var robin := World.human as Human
 	if robin == null or stage in [&"sky", &"stuck", &"out", &"cork"] or hidden != &"": return
-	if robin.mind and robin.motion.posture == &"stand" and robin.global_position.distance_to(he.global_position) < 3.0 and stage == &"work" and not searching and not robin.motion.face.asleep: alarm = true
+	if robin.mind and robin.motion.posture == &"stand" and robin.global_position.distance_to(he.global_position) < 3.0 and stage in [&"work", &"chase"] and not searching and not robin.motion.face.asleep: alarm = true
 
 
 # =====================================================================  music: a plucked bass on tiptoe and small bells
@@ -1322,7 +1339,7 @@ func _quiet_music(seconds: float) -> void: _hush = maxf(_hush, seconds)
 
 func _sing(dt: float) -> void:
 	_hits_wait(dt)
-	if not stage in [&"work", &"shh", &"away"] or not is_instance_valid(he): return
+	if not stage in [&"work", &"shh", &"away", &"chase"] or not is_instance_valid(he): return
 	Music.tension = 0.0
 	_hush -= dt
 	_music -= dt
@@ -1344,7 +1361,7 @@ func _hits_wait(dt: float) -> void:
 # =====================================================================  in the life of the cat
 
 func pack() -> Dictionary:
-	var d := {"night": night, "date": date, "visits": visits, "boot": null, "prints": soot.laid, "presents": [], "due": morning_due or is_on()}
+	var d := {"night": night, "date": date, "visits": visits, "boot": null, "prints": soot.laid, "presents": [], "due": morning_due or is_on(), "gift": jokes.pack()}
 	if boot_at is Transform3D: d.boot = [boot_at.origin.x, boot_at.origin.y, boot_at.origin.z, boot_at.basis.get_euler().y]
 	for p in gave: if is_instance_valid(p) and not p.is_broken: d.presents.append([p.global_position.x, p.global_position.y, p.global_position.z, p.global_basis.get_euler().y])
 	if is_on() and stage not in [&"sky", &"stuck", &"out"]:
@@ -1370,6 +1387,7 @@ func unpack(d: Dictionary) -> void:
 	tells = false
 	boot_at = null
 	soot.lay_again(d.get("prints", []))
+	jokes.unpack(d.get("gift"))
 	var b: Variant = d.get("boot")
 	if b is Array and b.size() == 4: lay_boot(Transform3D(Basis(Vector3.UP, b[3]), Vector3(b[0], b[1], b[2])))
 	var list: Array = d.get("presents", [])

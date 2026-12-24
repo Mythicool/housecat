@@ -17,6 +17,7 @@ var cap_tilt := 0.0              ## 1: it has slipped over his eyes
 var _bob := Vector3.ZERO
 var _bob_speed := Vector3.ZERO
 var _bob_was := Vector3.INF
+var _frizz := 0.0                ## seconds that the beard stands on end
 
 static var _parts := {}          ## name -> ArrayMesh
 
@@ -99,12 +100,21 @@ func _process(delta: float) -> void:
 	var h := skel.get_bone_global_pose(_head)
 	_give(clothes, {"soot": soot})
 	_give(fuzz, {"sway": _sway * 0.4})
+	if _frizz > 0.0:
+		_frizz -= delta
+		var e := smoothstep(0.0, 1.5, _frizz)
+		var z := Time.get_ticks_msec() * 0.001
+		_give(hair, {"sway": Vector3(0.012 * sin(z * 31.0), 0.11 + 0.01 * sin(z * 23.0), -0.10) * e})
 	if not capped: return
 	var at := Transform3D(h.basis * Basis(Vector3.RIGHT, -0.34 * cap_tilt), h.origin + h.basis * (Vector3(0.0, 0.006, 0.002) + Vector3(0.0, -0.036, -0.012) * cap_tilt))
 	if cap_node.transform != at: cap_node.transform = at
 	_swing(h, delta)
 	_give(cap_mesh, {"soot": soot * 0.9, "swing": _bob})
 	_give(cap_fuzz, {"sway": _bob})
+
+
+## Static: every hair of the beard wants to be somewhere else.
+func frizz(seconds: float) -> void: _frizz = seconds
 
 
 ## The bobble is a weight on a soft spring.

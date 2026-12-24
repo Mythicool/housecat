@@ -122,6 +122,38 @@ static func lampshade() -> Node3D:
 	return root
 
 
+## The cap that a cat has stolen: the same felt and wool as on his head.
+static func cap(at: Transform3D) -> Prop:
+	var p := Props.make(&"hat", at, {"color": Color(0.62, 0.05, 0.05), "title": "his cap"}, false)
+	for c in p.get_children(): if c is MeshInstance3D: (c as MeshInstance3D).visible = false
+	var m := VisitorBody.meshes()
+	var mid := (m.cap as ArrayMesh).get_aabb().get_center()
+	for k: String in ["cap", "cap_fuzz"]:
+		var mi := MeshInstance3D.new()
+		mi.name = k
+		mi.mesh = m[k]
+		mi.position = -mid + p.look.box.get_center()
+		if k == "cap": mi.material_override = VisitorBody.cloth_mat()
+		else:
+			var f := ShaderMaterial.new()
+			f.shader = load("res://shaders/human/hair.gdshader")
+			VisitorBody._white(f)
+			mi.material_override = f
+		p.add_child(mi)
+	return p
+
+
+## A lump of coal: the best ball in the house, and it writes on everything.
+static func coal(at: Transform3D) -> Prop:
+	var p := Props.make(&"ball", at, {"size": Vector3(0.062, 0.062, 0.062), "color": Color(0.03, 0.03, 0.03), "title": "a lump of coal"}, false)
+	_dress(p, "coal", func(k: Kit) -> void:
+		k.sheet(14, 9, func(u: float, v: float) -> Vector3:
+			var d := Vector3(cos(u * TAU) * sin(v * PI), cos(v * PI), -sin(u * TAU) * sin(v * PI))
+			var r := 0.031 * (0.90 + 0.14 * absf(sin(d.x * 5.0 + 1.0) * cos(d.y * 4.0 - d.z * 3.0)) - 0.10 * absf(sin(d.z * 7.0 + d.y * 3.0)))
+			return d * r, Kit.HERE, KitchenParts.m(k, &"stone", Color(0.035, 0.034, 0.036)), Vector2(0.2, 0.1)))
+	return p
+
+
 ## Star, fish, heart: what he has in his pocket for loud cats.
 static func treat(at: Vector3, v: Vector3) -> Prop:
 	var p := Props.make(&"button", Transform3D(Basis(), at), {"size": Vector3(0.022, 0.009, 0.022), "color": Color(0.62, 0.40, 0.18), "title": "treat"}, false)
