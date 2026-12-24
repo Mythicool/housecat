@@ -55,6 +55,10 @@ const LIST := {
 	&"cucumber": [0.30, "plant", "roll", 0.0, 3, 0.55, 0.10, "c"], &"orange": [0.19, "plant", "ball", 0.0, 4, 0.50, 0.15, ""], &"sponge": [0.015, "fabric", "box", 0.0, 2, 0.70, 0.10, "ct"],
 	&"bauble": [0.028, "glass", "ball", 3.4, 5, 0.35, 0.35, "c"], &"tree_star": [0.09, "metal", "hull", 0.0, 20, 0.40, 0.15, "c"],
 	&"twigs": [0.05, "plant", "hull", 0.0, 2, 0.60, 0.02, ""], &"twig": [0.012, "plant", "hull", 0.0, 1, 0.60, 0.02, "ct"], &"plant": [0.25, "plant", "hull", 0.0, 5, 0.80, 0.0, ""],
+	# --- what the secrets bring (shapes_secrets.gd)
+	&"open_parcel": [0.55, "paper", "crate", 0.0, 2, 0.60, 0.03, ""], &"bouncy_ball": [0.012, "plastic", "ball", 0.0, 1, 0.45, 0.93, "ct"], &"party_cannon": [0.30, "paper", "round", 0.0, 2, 0.60, 0.05, "t"],
+	&"roast_chicken": [1.10, "skin", "soft", 0.0, 10, 0.60, 0.04, "c"], &"chicken_bones": [0.05, "wood", "hull", 0.0, 2, 0.50, 0.10, "ct"],
+	&"catnip_tin": [0.09, "metal", "round", 0.0, 4, 0.40, 0.15, "c"], &"catnip_bag": [0.02, "paper", "box", 0.0, 2, 0.60, 0.02, "c"],
 }
 const OTHER := [-300.0, "plastic", "box", 0.0, 2, 0.45, 0.10, ""]
 

@@ -97,6 +97,7 @@ static func _build(k: Kit, f: Kit, kind: StringName, o: Dictionary) -> bool:
 		PropPlants.grow(k, o.get("plant", "leaves"), o.get("size", 0.05) if not o.get("size") is Vector3 else 0.05, o)
 		return true
 	if PropShapesLiving.build(k, kind, o): return true
+	if PropShapesSecrets.build(k, kind, o): return true
 	for path: String in ["res://src/props/shapes_wear.gd", "res://src/props/shapes_desk.gd", "res://src/props/set/shapes_set.gd"]:
 		if ResourceLoader.exists(path) and load(path).build(k, kind, o): return true
 	return PropShapesKitchen.build(k, kind, o, f)
@@ -129,6 +130,7 @@ static func _shapes(form: String, l: Look, kind: StringName) -> Array:
 			elif along == 2: turn = Basis(Vector3(1, 0, 0), PI * 0.5)
 			return [[c, Transform3D(turn, mid)]]
 		"hollow": return _hollow(b, 0.86 if kind in [&"toothbrush_cup", &"pen_cup"] else 0.55)
+		"crate": return _crate(b)
 		"hull":
 			var h := _hull(l)
 			if h: return [[h, Transform3D.IDENTITY]]
@@ -169,6 +171,24 @@ static func _hull(l: Look) -> ConvexPolygonShape3D:
 	var h := ConvexPolygonShape3D.new()
 	h.points = points
 	return h
+
+
+## An open box: a floor and four walls, thicker than they look. The flaps are only drawn.
+static func _crate(b: AABB) -> Array:
+	var half := Vector2(PropShapesSecrets.CRATE.x, PropShapesSecrets.CRATE.z) * 0.5
+	var high := PropShapesSecrets.CRATE.y
+	var list := []
+	var bottom := BoxShape3D.new()
+	bottom.size = Vector3(half.x * 2.0, 0.012, half.y * 2.0)
+	list.append([bottom, Transform3D(Basis.IDENTITY, Vector3(0, b.position.y + 0.006, 0))])
+	for side: float in [-1.0, 1.0]:
+		var wall := BoxShape3D.new()
+		wall.size = Vector3(0.012, high, half.y * 2.0)
+		list.append([wall, Transform3D(Basis.IDENTITY, Vector3(side * (half.x - 0.004), high * 0.5, 0))])
+		wall = BoxShape3D.new()
+		wall.size = Vector3(half.x * 2.0, high, 0.012)
+		list.append([wall, Transform3D(Basis.IDENTITY, Vector3(0, high * 0.5, side * (half.y - 0.004)))])
+	return list
 
 
 ## A bowl or a cup: a floor and ten boards around it, so that things can lie or lean in it. share: the foot, compared with the rim.

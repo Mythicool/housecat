@@ -1,10 +1,10 @@
 class_name TypingCat
 extends Node3D
 ## Robin's keyboard. Every paw on it types, and a paw that stays lets the letter run on, as keyboards do. The words appear on the desk screen in the middle of Robin's letter.
-## A cat that types long enough finds the key that sends it. The laptop beside it has a smaller page: a message to a mother. It only types while it is open.
+## A cat that types long enough finds the key that sends it. From its second visit on it finds a shop first (page, see src/goat/secrets/shop.gd), and after the order the letter goes on. The laptop beside it has a smaller page: a message to a mother. It only types while it is open.
 ##   TypingCat.now   typed (letters of the cat)   sent (letters that went out)   clear() Robin tidies it up    Bus.mischief: typing 5 for every 25 letters, letter_sent 30
 
-const LETTERS := " abcdefghijklmnopqrstuvwxyz.,-?!';]="
+const LETTERS := " abcdefghijklmnopqrstuvwxyz.,-?!';]=0123456789[:*"
 const ROWS := ["qwertyuiop]", "asdfghjkl;'", "zxcvbnm,.-?"]
 const MESSAGE := ["hi mum,", "", "yes, i eat well. the cat", "is fine. the cat is", "always fine.", "", "see you on "]
 const DRAFT := ["dear all,", "", "thank you for the good year. here is the plan", "for january. please read it before monday and", "tell me what you think.", "", "the most important point is this, "]
@@ -12,6 +12,7 @@ const DRAFT := ["dear all,", "", "thank you for the good year. here is the plan"
 static var now: TypingCat        ## the one on the desk
 static var laptop: TypingCat
 
+var page: OrderShop.Leaflet         ## the shop on this screen, null when nobody has opened one
 var typed := 0
 var sent := 0
 var _wide := 44                  ## letters in a line, and lines on the page
@@ -79,7 +80,7 @@ func _ready() -> void:
 	_mat.set_shader_parameter("page", _tex)
 	_mat.set_shader_parameter("cells", Vector2(_wide, _high))
 	clear()
-	PawPlaces.add(_keys, AABB(Vector3(-_half.x, 0.0, -_half.y), Vector3(_half.x * 2.0, 0.06, _half.y * 2.0)), _press, func(i: int) -> void: _down[i] = "")
+	PawPlaces.add(_keys, AABB(Vector3(-_half.x, 0.0, -_half.y), Vector3(_half.x * 2.0, 0.06, _half.y * 2.0)), _press, _lift)
 
 
 func _exit_tree() -> void:
@@ -88,6 +89,7 @@ func _exit_tree() -> void:
 
 
 func clear() -> void:
+	if page: page.shut()
 	_page.fill(Color(0, 0, 0))
 	_x = 0
 	_y = 0
@@ -125,8 +127,16 @@ func _letter(at: Vector3) -> String:
 	return row[clampi(int((p.x + 0.16) / 0.32 * row.length()), 0, row.length() - 1)]
 
 
+func _lift(i: int) -> void:
+	_down[i] = ""
+	if page: page.lift(i)
+
+
 func _press(i: int, at: Vector3) -> void:
 	if _lid and _lid.amount < 0.4: return
+	if page and _show <= 0.0 and page.paw(i, (_keys.global_transform.affine_inverse() * at).x / _half.x):
+		for k in 2: _count(at)
+		return
 	for k in randi_range(1, 3): _type(_letter(at + _keys.global_basis.x * randf_range(-0.022, 0.022)), at)
 	_down[i] = _letter(at)
 	_wait[i] = 0.5
@@ -135,10 +145,8 @@ func _press(i: int, at: Vector3) -> void:
 
 func _type(c: String, at: Vector3) -> void:
 	_put(c)
-	typed += 1
 	_fresh += 1
-	Sfx.play(&"key", at)
-	if typed % 25 == 0: Bus.mischief.emit(&"typing", self, 5, at)
+	_count(at)
 	if _fresh < 90 or randf() > 0.12: return
 	sent += 1
 	_fresh = 0
@@ -148,7 +156,14 @@ func _type(c: String, at: Vector3) -> void:
 	Bus.cat_did.emit(&"letter_sent", self)
 
 
+func _count(at: Vector3) -> void:
+	typed += 1
+	Sfx.play(&"key", at)
+	if typed % 25 == 0: Bus.mischief.emit(&"typing", self, 5, at)
+
+
 func _physics_process(dt: float) -> void:
+	if page and page.tick(dt): return
 	if _show > 0.0:
 		_show -= dt
 		_mat.set_shader_parameter("sent", smoothstep(0.0, 0.5, _show) * smoothstep(3.2, 2.7, _show))
