@@ -444,8 +444,12 @@ func _can() -> void:
 			if id == &"toast": continue
 			var words := said.size()
 			before = _state()
+			worst = 0.0
+			var t0 := Time.get_ticks_usec()
 			c.say(c.cans[round_], id)
+			var own := (Time.get_ticks_usec() - t0) / 1000.0
 			await ticks(75 if round_ == 0 else 150)
+			print("    %s: %.1f ms to say, longest picture %.0f ms" % [id, own, worst])
 			var during := _state()
 			if id in [&"metal", &"party", &"heat", &"vacuum", &"night", &"birds", &"bath"] and round_ == 0: expect(str(during) != str(before), "%s does something" % id)
 			if round_ == 0: Bus.spells_end.emit(&"paused")
