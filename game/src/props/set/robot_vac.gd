@@ -137,6 +137,7 @@ func _ready() -> void:
 		_swing = 0.0
 		Sfx.play(&"robot_beep", global_position, 0.0, 1.9))
 	Bus.spells_end.connect(func(why: StringName) -> void: if why in [&"title", &"quit", &"vet", &"bath_day"]: calm())
+	HumanMind.add_scene(&"robot_rage", _scene)
 
 
 func _exit_tree() -> void:
@@ -320,6 +321,35 @@ func rage(_by: StringName = &"cat") -> void:
 	for i in _iris: i.visible = true
 	_wobble = 1.0
 	World.noise(global_position, 0.7, &"robot", self)
+	var mind: Variant = World.human.get("mind") if World.human else null
+	if mind and World.human.global_position.distance_to(global_position) < 6.0: mind.want(&"robot_rage", HumanMind.REACT, self, 3.0)
+
+
+const FEARS := [["Not the eyes. NOT the EYES.", &"surprised"], ["It is looking at me.", &"worried"], ["Who made it ANGRY?", &"surprised"], ["Good robot. GOOD robot.", &"worried"]]
+const ABOVE := [["I live up here now.", &"worried"], ["Is it gone? Tell me when it is gone.", &"worried"], ["It has a five-star rating.", &"sigh"], ["I should have bought a broom.", &"sigh"]]
+
+## Robin gets the feet off the floor: the nearest seat, until it is over.
+static func _scene(s: MindScene) -> void:
+	var r := s.thing() as RobotVac
+	if r == null or r.state != RAGE: return
+	s.most = 32.0
+	s.look(r.global_position)
+	var line: Array = FEARS[randi() % FEARS.size()]
+	s.human.say(line[0], line[1])
+	await s.play(&"flinch", 0.9)
+	var best: StringName = &""
+	var least := 6.0
+	for n: StringName in [&"sofa", &"armchair", &"table", &"desk", &"bed"]:
+		if not Plan.stations.has(n): continue
+		var far := ((Plan.stations[n].at as Transform3D).origin).distance_to(s.human.global_position)
+		if far < least:
+			least = far
+			best = n
+	if best == &"" or s.over or not is_instance_valid(r) or r.state != RAGE: return
+	if not await s.use(best, &"hurry") or s.over: return
+	line = ABOVE[randi() % ABOVE.size()]
+	s.human.say(line[0], line[1])
+	await s.until(func() -> bool: return not is_instance_valid(r) or r.state != RAGE, 20.0)
 
 
 ## The end of it, at once.

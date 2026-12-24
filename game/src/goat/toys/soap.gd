@@ -30,6 +30,7 @@ var _hum := -1
 var _look := 0
 var _hit := {}
 var _soaps: Array = []
+var _suds := false               ## some has run out in this life
 
 
 static func steps() -> Array:
@@ -45,7 +46,7 @@ func _init() -> void:
 func _ready() -> void:
 	_fill()
 	Bus.spells_end.connect(func(_why: StringName) -> void: dry())
-	Bus.spilled.connect(func(kind: StringName, _p: Vector3, _l: float, _c: bool) -> void: if kind == SUDS: _fill())
+	Bus.spilled.connect(func(kind: StringName, _p: Vector3, _l: float, _c: bool) -> void: if kind == SUDS: _suds = true)
 
 
 func _exit_tree() -> void:
@@ -56,7 +57,7 @@ func _exit_tree() -> void:
 ## Bottles with something in them that pours.
 func _fill() -> void:
 	for p in Props.all:
-		if is_instance_valid(p) and p.kind in BOTTLES and p.holds == "" and not p.has_meta("suds"):
+		if is_instance_valid(p) and p.kind in BOTTLES and p.holds in ["", String(SUDS)] and not p.has_meta("suds"):
 			p.set_meta("suds", true)
 			p.holds = String(SUDS)
 			p._opens = true
@@ -69,6 +70,7 @@ func slick(seconds := LONG) -> void:
 		_turns = 0
 		_yaw = (World.cat as Cat).yaw
 	left = maxf(left, seconds)
+	(World.cat as Cat).slick = 1.0
 
 
 func dry() -> void:
@@ -85,7 +87,7 @@ func _physics_process(dt: float) -> void:
 	if _flying: _fly(cat, dt)
 	if cat.mode != Cat.Mode.GROUND and not (cat.mode == Cat.Mode.FLOP and cat.stunt.limp.on_floor): return
 	_look += 1
-	if _look % 3 != 0 or cat.velocity.length_squared() < 0.3: return
+	if cat.velocity.length_squared() < 0.3: return
 	if _rest <= 0.0:
 		if _look % 60 == 0 or _soaps.is_empty(): _soaps = Props.all.filter(func(p: Prop) -> bool: return is_instance_valid(p) and p.kind in SOAPS)
 		for q: Variant in _soaps:
@@ -94,7 +96,7 @@ func _physics_process(dt: float) -> void:
 			if p != _flying and not p.carried and not p.is_broken and _steps_on(cat, p):
 				_step(cat, p)
 				break
-	if _look % 9 == 0 and left < LONG - 1.0 and Spills.at_paw(cat.global_position) == SUDS:
+	if _suds and left < LONG - 1.0 and Spills.at_paw(cat.global_position) == SUDS:
 		slick()
 		if cat.velocity.length() > 2.0: Sfx.play(&"skid_tile", cat.global_position, -2.0, 1.3)
 

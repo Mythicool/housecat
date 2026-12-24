@@ -123,6 +123,7 @@ func _rug() -> void:
 	for limp: bool in [false, true]:
 		await stand(Vector3(1.42, 0.35, 4.3), 0.0, 0.05)
 		cat.launch(Vector3(0, 1.0, -5.0))
+		await secs(0.05)
 		if limp: cat.flop()
 		on = await until(func() -> bool: return r.riding, 1.5)
 		expect(on, "it slides off with a cat that %s" % ("has no bones" if limp else "lands on it"))
@@ -348,9 +349,8 @@ func _lamp() -> void:
 
 func _soap() -> void:
 	var s := SoapSlide.now
-	var p := Props.make(&"soap", Kit.put(1.42, 0.02, -1.2), {}, true)
-	await run_from(Vector3(1.42, 0.02, 0.3), 0.0, 0.2)
-	hall().lie_flat()
+	var p := Props.make(&"soap", Kit.put(-3.4, 0.02, -3.1), {}, true)
+	await run_from(Vector3(-5.4, 0.02, -3.1), -PI * 0.5, 0.1)
 	var on := await until(func() -> bool: return s.shots > 0, 1.5)
 	var fast := p.linear_velocity.length()
 	bot.let_go_all()
@@ -383,6 +383,7 @@ func _soap() -> void:
 	expect(far[1] > far[0] * 1.3, "a belly slide with soap goes %.1f m, without %.1f m" % [far[1], far[0]])
 	# shampoo
 	var bottle := Props.make(&"shampoo", Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(-0.6, 0.1, -1.7)), {"holds": "suds"}, false)
+	s._fill()
 	bottle.touch(&"cat")
 	await secs(2.5)
 	var suds := get_tree().get_nodes_in_group(&"mess").filter(func(n: Node) -> bool: return n is Puddle and (n as Puddle).kind == SoapSlide.SUDS)
@@ -544,3 +545,81 @@ func _show() -> void:
 	for i in mini(pics.size(), 40): some.append(pics[i * (pics.size() - 1) / maxi(mini(pics.size(), 40) - 1, 1)])
 	paste("show", some, 5)
 	expect(w != null and tricks.size() > 6, "a minute of nonsense: %s" % [words_])
+
+
+# =====================================================================  Robin
+
+func _calm_robin(at: Vector3, yaw := 0.0) -> Human:
+	var h := World.human as Human
+	h.fall._last_at = -1000.0
+	h.fall._on = false
+	h.stop()
+	h.mind.set_physics_process(false)
+	h.global_position = at
+	h.yaw = yaw
+	h.reset_physics_interpolation()
+	await secs(0.3)
+	return h
+
+
+## Needs human and --mind.
+func _robin() -> void:
+	var slips := []
+	Bus.human_slipped.connect(func(cause: StringName, _d: Array, _p: Vector3) -> void: slips.append(cause))
+	var said := []
+	Bus.human_said.connect(func(w: String, _m: StringName, _p: Vector3) -> void: said.append(w))
+	# on the carpet
+	hall().lie_flat()
+	var h := await _calm_robin(Vector3(1.42, 0, 0.6))
+	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.3)
+	await until(func() -> bool: return slips.has(&"rug"), 3.0)
+	bot.let_go_all()
+	expect(slips.has(&"rug"), "the carpet goes away under Robin: %s" % [slips])
+	await secs(2.0)
+	# the robot
+	slips.clear()
+	h = await _calm_robin(Vector3(-3.2, 0, 2.6))
+	await stand(Vector3(-5.6, 0.02, 4.0), 0.0, 0.1)
+	var r := RobotVac.now
+	r.global_position = Vector3(-3.2, 0, 1.2)
+	r._yaw = PI
+	r.state = RobotVac.DRIVE
+	r.rage()
+	await until(func() -> bool: return slips.has(&"robot"), 6.0)
+	expect(slips.has(&"robot"), "the robot takes Robin's ankles: %s" % [slips])
+	r.calm()
+	await secs(2.0)
+	# soap
+	slips.clear()
+	h = await _calm_robin(Vector3(-3.4, 0, -2.6))
+	var p := Props.make(&"soap", Kit.put(-3.4, 0.02, -1.4), {}, true)
+	p.touch(&"cat")
+	SoapSlide.now.shoot(p, Vector3(0, 0, -8.0))
+	await until(func() -> bool: return slips.has(&"soap"), 1.5)
+	expect(slips.has(&"soap"), "soap takes Robin's feet: %s" % [slips])
+	await secs(2.5)
+	# the heap in the hall is put straight, the lamp too
+	said.clear()
+	var g := hall()
+	g.lie_flat()
+	h = await _calm_robin(Vector3(1.0, 0, 3.6))
+	h.mind.set_physics_process(true)
+	cat.teleport(Vector3(-5.6, 0.02, 4.0))
+	g._dir = -1.0
+	g._cat_s = 0.6
+	g._from_s = 0.9
+	g._d = 1.6
+	g._trail = PackedFloat32Array([0.0])
+	g._fold(1.6, 0.0)
+	g._solidify()
+	g._since = RugSurf.RAMP
+	g._slips = g._clock + 30.0
+	var t0 := Time.get_ticks_msec()
+	await until(func() -> bool: return not g.is_folded(), 45.0)
+	expect(not g.is_folded(), "Robin puts the carpet straight after %.0f s: %s" % [(Time.get_ticks_msec() - t0) / 1000.0, said.slice(-3)])
+	var l: LampSwing = LampSwing.all[&"living"]
+	l._give_way()
+	l._wants = 1.0
+	t0 = Time.get_ticks_msec()
+	await until(func() -> bool: return not l.is_crooked(), 70.0)
+	expect(not l.is_crooked(), "and the lamp after %.0f s: %s" % [(Time.get_ticks_msec() - t0) / 1000.0, said.slice(-3)])

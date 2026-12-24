@@ -19,7 +19,7 @@ const LEAST := 0.22              ## a heap shorter than this throws nobody
 const FOLD := 0.23               ## metres of wool in one fold
 const STEEP := 1.80              ## how far the wool turns in a fold, radians. A wall presses it to TIGHT
 const TIGHT := 2.12
-const ROW := 0.024               ## metres between two rows of bones, about
+const ROW := 0.028               ## metres between two rows of bones, about
 const BOARD := 0.30              ## the wool under the cat stays flat for this much ahead of it
 const LEAN := 1.7                ## metres per second sideways
 const RAMP := 15.0               ## seconds that the heap stays at least
@@ -67,6 +67,7 @@ var _hump := CollisionShape3D.new()
 var _board := Board.new()
 var _hum := -1
 var _hit := {}                   ## body -> time of the last bump
+var _again := 0.0                ## who has just left it, however, is not taken along at once
 var _entered := -9.0             ## when the cat was last seen off the runner
 var _on := false
 var _clock := 0.0
@@ -74,7 +75,8 @@ var _slips := 0.0
 var _asked := false
 var _box := BoxShape3D.new()
 var _sweep := PhysicsShapeQueryParameters3D.new()
-var _drawn := false
+var _front := 0.0                ## the last place in the wool that the folds have reached
+var _touched := 0                ## rows beyond this one lie as they always have
 var _roll := 0.0
 
 
@@ -196,76 +198,73 @@ func _make_bones() -> void:
 	RenderingServer.instance_attach_skeleton(_mesh.get_instance(), _bones)
 
 
-## Puts all rows where the wool lies now. d, u: how far and how far aside the cat has pushed it. Also finds out where the heap is.
+## Puts all rows where the wool lies now. d, u: how far and how far aside the cat has pushed it. Also finds out where the heap is. In every picture of a ride, so it only touches the rows that have moved.
 func _fold(d: float, u: float) -> void:
 	var n := _rows - 1
-	var from := int(_from_s / _row)
-	var s0 := _from_s
-	var x := s0 + d                              # so far everything is only pushed
+	var from := mini(int(_from_s / _row), n)
+	var long := half.y * 2.0
+	# behind the paws it follows the way of the cat, flat
+	var shift := Transform3D(Basis.IDENTITY, Vector3(u, 0.0, d * _dir))
+	var bends := _trail.size() > 1 and (absf(_trail[0] - u) > 0.004 or absf(_u_speed) > 0.05)
+	for k in from + 1:
+		if bends:
+			var here := k * _row + d
+			var side := _trail_at(here, u)
+			var b := Basis(Vector3.UP, atan((_trail_at(here + 0.08, u) - side) / 0.08) * _dir)
+			var z0 := (k * _row - half.y) * _dir
+			shift = Transform3D(b, Vector3(side, 0.0, z0 + d * _dir) - b * Vector3(0.0, 0.0, z0))
+		var r := (k if _dir > 0.0 else n - k) * 2
+		RenderingServer.skeleton_bone_set_transform(_bones, r, shift)
+		RenderingServer.skeleton_bone_set_transform(_bones, r + 1, shift)
+	# before them the folds, until they have taken the whole way. From there on it lies as before
+	var x := _from_s + d
 	var h := 0.0
 	var most := 0.0
-	var begin_x := x
 	var end_x := x
-	var i := from
-	var done := false                            # the folds have taken the whole way, from here on the wool lies as before
-	var long := half.y * 2.0
-	# behind the paws it follows the way of the cat
-	for k in from + 1:
-		var s := k * _row
-		var here := s + d
-		var side := _trail_at(here, u)
-		_set_row(k, here, 0.0, side, (_trail_at(here + 0.08, u) - side) / 0.08, 0.0, 0.0)
-	i = from + 1
-	var total := maxf(long - s0, 0.01)
+	var wide := maxf(_front - _from_s, 0.1)
+	var loose := smoothstep(long - 0.7, long - 0.05, _front)          # then the far end slides, too, and comes along aside
+	var i := from + 1
+	var done := d < 0.001
 	while i <= n:
 		var s := i * _row
-		var turn := 0.0
 		if not done:
-			var part := smoothstep(0.0, 0.12, s - s0)
-			turn = _steep * _tall[i] * part * sin(_phase[i])
-			var left := x + cos(turn) * _row - s                    # how much further than before this row still lies
-			if left <= 0.0: done = true
+			var turn := _steep * _tall[i] * smoothstep(0.0, 0.12, s - _from_s) * sin(_phase[i])
+			var c := cos(turn)
+			var sn := sin(turn)
+			if x + c * _row <= s: done = true
+			else:
+				x += c * _row
+				h = maxf(h + sn * _row, 0.0)
+				end_x = x
+				most = maxf(most, h)
+				_front = s
+				var side := u * (1.0 - smoothstep(0.0, 1.0, (s - _from_s) / wide) * (1.0 - loose))
+				var skew := sin(i * 1.7) * 0.018 * smoothstep(0.0, 0.03, h)
+				var z0 := (s - half.y) * _dir
+				sn *= _dir
+				var b := Basis(Vector3(1, 0, 0), Vector3(0, c, -sn), Vector3(0, sn, c))
+				var z := (x - half.y) * _dir - c * z0
+				var r := (i if _dir > 0.0 else n - i) * 2
+				RenderingServer.skeleton_bone_set_transform(_bones, r, Transform3D(b, Vector3(side, h - sn * z0, z + skew * _dir)))
+				RenderingServer.skeleton_bone_set_transform(_bones, r + 1, Transform3D(b, Vector3(side, h - sn * z0, z - skew * _dir)))
 		if done:
-			x = s
-			turn = 0.0
-			h = move_toward(h, 0.0, _row * 0.8)
-		else:
-			x += cos(turn) * _row
-			h = maxf(h + sin(turn) * _row, 0.0)
-			end_x = x
-			most = maxf(most, h)
-		# aside: as far as the cat at the paws, back to the old place at the far end, unless the far end slides too
-		var loose := 1.0 if not done and s > long - 0.1 else 0.0
-		var share := clampf((s - s0) / total, 0.0, 1.0)
-		var side := u * (1.0 - smoothstep(0.0, 1.0, share) * (1.0 - loose)) if done or end_x > 0.0 else u
-		_set_row(i, x, h, side, 0.0, turn, sin(i * 1.7) * 0.018 * smoothstep(0.0, 0.03, h))
+			if i > _touched: break
+			var r := (i if _dir > 0.0 else n - i) * 2
+			RenderingServer.skeleton_bone_set_transform(_bones, r, Transform3D.IDENTITY)
+			RenderingServer.skeleton_bone_set_transform(_bones, r + 1, Transform3D.IDENTITY)
 		i += 1
-	_heap = Vector2(begin_x, end_x)
+	_touched = maxi(from, int(_front / _row) + 1)
+	_heap = Vector2(_from_s + d, end_x)
 	_high = most
-	_drawn = true
 
 
 func _trail_at(x: float, u: float) -> float:
 	if _trail.is_empty(): return u
-	var k := (x - (_cat_s)) / 0.05
+	var k := (x - _cat_s) / 0.05
 	if k <= 0.0: return _trail[0]
 	var i := int(k)
 	if i + 1 >= _trail.size(): return u
 	return lerpf(_trail[i], _trail[i + 1], k - i)
-
-
-## slope: how the runner bends aside. skew: the folds are not quite straight.
-func _set_row(i: int, x: float, h: float, side: float, slope: float, turn: float, skew: float) -> void:
-	var z0 := i * _row - half.y                    # the row at rest, in the mesh
-	var row := i
-	if _dir < 0.0:
-		row = _rows - 1 - i
-		z0 = row * _row - half.y
-	var b := Basis(Vector3.RIGHT, -turn * _dir)
-	if slope != 0.0: b = Basis(Vector3.UP, atan(slope) * _dir) * b
-	for k in 2:
-		var z := (x + (skew if k == 0 else -skew) - half.y) * _dir
-		RenderingServer.skeleton_bone_set_transform(_bones, row * 2 + k, Transform3D(b, Vector3(side, h, z) - b * Vector3(0, 0, z0)))
 
 
 ## From metres along the ride to the world.
@@ -290,7 +289,7 @@ func _on_wool(p: Vector3, more := 0.0) -> float:
 
 ## The paws are too fast for it. v: metres per second. False: not this way, or not now.
 func surf(cat: Cat, v: Vector3, least := FROM) -> bool:
-	if riding or _flat >= 0.0 or World.state != &"playing": return false
+	if riding or _flat >= 0.0 or _clock < _again or World.state != &"playing": return false
 	var q := global_transform.affine_inverse() * cat.global_position
 	var along := global_basis.z.normalized().dot(v)
 	if absf(along) < least or absf(along) < Vector2(v.x, v.z).length() * 0.75 or absf(q.x) > half.x or absf(q.z) > half.y or absf(q.y) > 0.12: return false
@@ -306,6 +305,8 @@ func surf(cat: Cat, v: Vector3, least := FROM) -> bool:
 		_u = 0.0
 		_steep = STEEP
 		_heap = Vector2.ZERO
+		_front = _from_s
+		_touched = 0
 	_d_was = _d
 	_u_was = _u
 	_wall = INF
@@ -499,6 +500,7 @@ func _part(cat: Cat) -> void:
 	_since = 0.0
 	_on = true
 	_entered = _clock
+	_again = _clock + 0.9
 	Sfx.stop(_hum, 0.15)
 	_hum = -1
 	speed = 0.0
@@ -557,6 +559,8 @@ func lie_flat() -> void:
 	_u = 0.0
 	_heap = Vector2.ZERO
 	_high = 0.0
+	_front = 0.0
+	_touched = 0
 	if _bones.is_valid(): for i in _rows * 2: RenderingServer.skeleton_bone_set_transform(_bones, i, Transform3D.IDENTITY)
 	_solidify()
 	set_process(false)

@@ -210,6 +210,9 @@ func _place_of_cat() -> Transform3D:
 func _carry(cat: Cat, dt: float) -> void:
 	var wish := Vector2(cat.wish.x, cat.wish.z)
 	if wish.length() > 0.2: speed += wish * (6.5 if speed.dot(wish) >= 0.0 else 1.2) * dt          # it throws its weight along, never against it
+	if cat.camera:                               # the cord twists until the cat hangs on the side of the player: behind the shade nobody would see it
+		var off := angle_difference(_turn + _side, cat.camera.yaw)
+		_spin += (off * 16.0 - _spin * 5.0) * dt
 	_ride += dt
 	_held += dt
 	_creak -= dt

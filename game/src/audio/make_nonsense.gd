@@ -180,7 +180,7 @@ static func knock(s: Score, of: String) -> void:
 			var cups := MakeMatter.tones(s, "glass", 1.3)
 			for i in 5: s.hit(0.05 + i * s.near(0.045, 0.2), cups, 0.5 * pow(0.7, i), s.near(1.0, 0.03), 0.0, 0.0002, 2.0)          # everything on the shelves answers
 			s.ring(-13.0)
-			s.air(0.1, 0.6, -6.0, {"kind": Score.PULSES, "jitter": 0.3, "power": 0.8, "colour": 3000, "body": [[182, 45, 0.6], [334, 55, 1.0], [560, 70, 0.9], [905, 95, 0.6]]}, {"rate": [0, 30, 0.2, 58, 0.5, 34], "dry": 0.04, "gain": [0, 0, 0.08, 1, 0.45, 0]})
+			s.air(0.12, 0.6, -15.0, {"kind": Score.PULSES, "jitter": 0.16, "power": 0.6, "colour": 5000, "body": [[610, 90, 0.7], [1130, 110, 1.0], [1870, 140, 0.8], [2900, 190, 0.5]]}, {"rate": [0, 62, 0.2, 118, 0.5, 74], "dry": 0.04, "gain": [0, 0, 0.08, 1, 0.45, 0]})
 		"kick":                                  # paws push off from the edge of a table
 			s.take(0.3, {"room": 0.25})
 			s.hit(0.002, MakeMatter.under(s, "wood", 1.3), 1.0, 1.0, 1400.0, 0.001)
@@ -304,10 +304,10 @@ static func robot(s: Score, _of: String) -> void:          # its motor at three 
 static func furniture(s: Score, of: String) -> void:
 	match of:
 		"lamp":                                  # a cord and a hook carry more than they were bought for
-			var long := s.r(0.42, 0.56)
+			var long := s.r(0.5, 0.66)
 			s.take(long + 0.1, {"room": 0.3})
-			var a := s.r(150.0, 180.0)
-			s.air(0.0, long, 0.0, {"kind": Score.PULSES, "jitter": 0.09, "power": 0.5, "colour": 6500, "wobble": 0.08, "body": [[1310, 45, 0.8], [2050, 52, 1.0], [3160, 70, 0.8], [4860, 95, 0.55], [7000, 150, 0.3]]},
+			var a := s.r(330.0, 390.0)
+			s.air(0.0, long, 0.0, {"kind": Score.PULSES, "jitter": 0.035, "power": 0.35, "colour": 7500, "wobble": 0.05, "body": [[1310, 45, 0.8], [2050, 52, 1.0], [3160, 70, 0.8], [4860, 95, 0.55], [7000, 150, 0.3]]},
 				{"rate": [0, a, long * 0.45, a * 2.2, long, a * 1.3], "dry": 0.05, "gain": [0, 0, 0.03, 0.7, long * 0.45, 1, long, 0]})
 			s.hit(0.0, MakeMatter.tones(s, "metal", 1.4), 0.4, 1.0, 0.0, 0.001, 3.0)
 			s.ring(-16.0)
@@ -357,8 +357,8 @@ static func count(s: Score, of: String) -> void:
 ## Eight cats in the dark, all round, each with its own breath: in is a little higher and shorter than out. Loop
 static func crowd(s: Score, _of: String) -> void:
 	s.take(8.0, {"loop": 0.8, "room": 0.5, "rumble": 24.0})
-	for i in 6:
-		var hz := s.r(22.0, 28.0)
+	for i in 4:
+		var hz := s.r(21.0, 30.0)
 		var body := [[s.r(58, 80), 40, 0.7], [s.r(130, 190), 55, 1.0], [s.r(260, 360), 80, 0.7], [s.r(520, 760), 120, 0.4]]
 		var breath := s.r(0.72, 0.95)
 		var gain := [0, 0.0]
@@ -367,8 +367,8 @@ static func crowd(s: Score, _of: String) -> void:
 		var is_in := i % 2 == 0
 		while t < 8.7:
 			var long := breath * (0.85 if is_in else 1.1)
-			var strong := 0.75 if is_in else 1.0
-			gain.append_array([t, 0.02, t + long * 0.25, strong, t + long * 0.7, strong * 0.8, t + long * 0.95, 0.02])
+			var strong := 0.4 if is_in else 1.0          # breathing in is quieter: only so one hears that they breathe
+			gain.append_array([t, 0.02, t + long * 0.25, strong, t + long * 0.55, strong * 0.7, t + long * 0.85, 0.0])
 			rate.append_array([t, hz * (1.12 if is_in else 0.95), t + long * 0.94, hz * (1.16 if is_in else 0.92)])
 			t += long + 0.03
 			is_in = not is_in
