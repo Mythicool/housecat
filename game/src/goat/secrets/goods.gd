@@ -8,7 +8,7 @@ const GRABS := 4                 ## so many things Robin takes at once
 const LEAST := 7                 ## fewer things than this are no work for Robin
 const LINES := [["sigh", "Thirty-nine. Who needs thirty-nine?"], ["busy", "One for the bath. The others for the bin."], ["laugh", "Okay. That was funny. Once."], ["sigh", "I have a degree. In history."]]
 
-const DUCK := {"title": "rubber duck", "size": Vector3(0.088, 0.092, 0.104), "color": Color(1.0, 0.80, 0.13)}
+const DUCK := {"title": "rubber duck", "size": Vector3(0.088, 0.092, 0.104), "color": Color(1.0, 0.90, 0.24)}
 
 static var now: OrderGoods
 

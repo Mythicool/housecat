@@ -32,6 +32,7 @@ var _from: Array[Transform3D] = []
 var _eyes: Array[Node3D] = []
 var _glow: MeshInstance3D
 var _purr := -1
+var _moon: Node3D
 var _words := 0
 
 
@@ -163,6 +164,12 @@ func _make() -> void:
 		k.tube([Vector3(cos(a) * RING, 0.034, sin(a) * RING), Vector3(cos(b) * RING, 0.034, sin(b) * RING)], 0.0022, Kit.HERE, Fixtures.glow_mat(Color(1.0, 0.78, 0.36)), false, 0, 5)
 	_glow = k.build(_rug, "Circle", Kit.HERE, false)
 	_glow.visible = false
+	_moon = Node3D.new()                             # what falls onto the wool from nowhere. It throws no shadow
+	_rug.add_child(_moon)
+	if World.light:
+		World.light.add_lamp(WHO, _moon, Color(0.86, 0.86, 1.0), 0.42, 4.5, Vector3(0, 1.75, 0))
+		(World.light.lamps[WHO].light as Light3D).shadow_enabled = false
+		(World.light.lamps[WHO].light as Light3D).light_specular = 0.2
 	for i in 8:
 		var e := Node3D.new()
 		World.stage.add_child(e)
@@ -229,6 +236,7 @@ func _hold(dt: float) -> void:
 		var at := _rug.global_position + Vector3(cos(a) * r, lerpf(off.y, 0.95 + 0.10 * sin(_t * 1.3 + i * 1.3), up), sin(a) * r)
 		p.global_transform = Transform3D(Basis(Vector3.UP, _t * 1.1 * up) * f.basis, at)
 	_glow.set_instance_shader_parameter(&"on", smoothstep(0.5, 3.0, _t) * smoothstep(LONG + 1.0, LONG - 2.0, _t) * (0.40 + 0.08 * sin(_t * 1.7)))
+	if World.light: World.light.switch(WHO, true, maxf(snappedf(smoothstep(0.3, 4.0, _t) * smoothstep(LONG + 0.4, LONG - 2.5, _t), 0.02), 0.02))
 	for i in _eyes.size():
 		var born := 3.2 + i * 0.42
 		var open := smoothstep(born, born + 0.35, _t) * smoothstep(LONG - 1.4 + i * 0.12, LONG - 1.7 + i * 0.12, _t)
@@ -294,8 +302,9 @@ func _over() -> void:
 
 ## The lamps go down, and the moon has the room for itself. on: as the hour wants it.
 func _lamps(on: bool) -> void:
+	if World.light: World.light.switch(WHO, false)
 	Secrets.dark(WHO, not on)
-	if World.light: World.light.mood(WHO, Color.WHITE if on else Color(0.50, 0.60, 0.95), 0.0 if on else 0.75, 0.0)
+	if World.light: World.light.mood(WHO, Color.WHITE if on else Color(0.78, 0.84, 1.0), 0.0 if on else 0.6, 0.0)
 
 
 # =====================================================================  until sunrise

@@ -5,7 +5,7 @@ extends Node
 ##   RoastChicken.now.bird   stage: fridge counter taken eaten   pull() out of the refrigerator   won, slips
 
 const SHELF := Vector3(0.03, 0.4760, 0.315)               ## in the refrigerator, see KitchenMachines
-const DISH := Vector3(-3.58, 0.0, -4.63)                  ## on the counter
+const DISH := Vector3(-3.625, 0.0, -4.545)                  ## on the counter
 const SLOW := 0.6
 const FAT := 1.2                 ## metres from one spot to the next
 const SPOTS := 14
@@ -63,13 +63,13 @@ func _ready() -> void:
 	_dish.global_position = Vector3(DISH.x, KitchenParts.TOP, DISH.z)
 	var k := Kit.new()
 	var enamel := Mats.of("gloss", Color(0.13, 0.22, 0.34))
-	for r: Array in [[0.0, 0.0]]: k.slab(Vector3(0.40, 0.006, 0.27), 0.05, Vector3(0, 0.004, 0), enamel)
-	var rim := Kit.round_rect(0.41, 0.28, 0.055, 6)
+	for r: Array in [[0.0, 0.0]]: k.slab(Vector3(0.35, 0.006, 0.24), 0.05, Vector3(0, 0.004, 0), enamel)
+	var rim := Kit.round_rect(0.36, 0.25, 0.055, 6)
 	var ring := []
 	for p: Vector2 in rim: ring.append(Vector3(p.x, 0.045, p.y))
 	ring.append(ring[0])
 	k.tube(ring, 0.0045, Kit.HERE, Mats.of("gloss", Color(0.93, 0.92, 0.88)), false, 0, 8)
-	var low := Kit.round_rect(0.385, 0.255, 0.05, 6)
+	var low := Kit.round_rect(0.335, 0.225, 0.05, 6)
 	k.sheet(low.size(), 1, func(u: float, v: float) -> Vector3:
 		var i := int(roundf(u * low.size())) % low.size()
 		var a: Vector2 = (low[i] as Vector2).lerp(rim[i], 1.0 - v)

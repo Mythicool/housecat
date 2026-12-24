@@ -190,8 +190,9 @@ func _mark(p: Variant, m: Material) -> void:
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(_marked):
+		var eye: float = World.light.exposure if World.light else 1.0          # in a dark room the eye opens, and the rim of a big box would be a white box
 		for c in _marked.get_children():
-			if c is MeshInstance3D: (c as MeshInstance3D).set_instance_shader_parameter(&"hint", _glow)
+			if c is MeshInstance3D: (c as MeshInstance3D).set_instance_shader_parameter(&"hint", _glow * minf(1.0, 1.5 / maxf(eye, 0.1)))
 
 
 # --- swat ---

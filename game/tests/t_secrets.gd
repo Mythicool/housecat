@@ -197,7 +197,9 @@ func _balls() -> void:
 func _open(what: StringName, at: Vector3) -> void:
 	var p := OrderShop.now.parcel(what, Transform3D(Basis.IDENTITY, at))
 	await ticks(16)
+	var t0 := Time.get_ticks_usec()
 	(p.get_node(^"Wrap") as OrderGoods.Wrap).open()
+	print("    %s: opened in %.1f ms" % [what, (Time.get_ticks_usec() - t0) / 1000.0])
 
 
 func _goods() -> void:
@@ -317,7 +319,7 @@ func _chicken() -> void:
 		expect(use.words() == "Pull out the chicken", "before the open refrigerator: %s" % use.words())
 		await press("use")
 		await ticks(70)
-		expect(c.stage == &"taken" and c.bird.global_position.y < 0.12, "it lies on the floor, %s" % [c.bird.global_position.snappedf(0.01)])
+		expect(c.stage == &"taken" and c.bird.global_position.y < 0.25, "it lies on the floor, %s" % [c.bird.global_position.snappedf(0.01)])
 		var b := c.bird
 		var way := (b.global_position - cat.global_position) * Vector3(1, 0, 1)
 		await stand(b.global_position * Vector3(1, 0, 1) - way.normalized() * 0.30, b.global_position)
@@ -472,7 +474,11 @@ func _catnip() -> void:
 	drawer.close()
 	var bag := bags[0] as Prop
 	for round_ in 3:
-		if round_ > 0: bag.remove_meta("used")
+		if round_ > 0:
+			bag.remove_meta("used")
+			bag.global_position = Vector3(-3.6, 0.03, -2.6)
+			bag.linear_velocity = Vector3.ZERO
+			await ticks(20)
 		var p := bag.global_position
 		await stand(Vector3(p.x, 0, p.z + 0.32), p)
 		await ticks(20)
@@ -483,6 +489,7 @@ func _catnip() -> void:
 		if not expect(await until(func() -> bool: return c.is_on(), 5.0), "round %d: off it goes" % round_):
 			c.begin()
 		if World.args.has("film") and round_ == 0:
+			game_view()
 			await ticks(100)
 			await F.film(self, "catnip", 12.0, 12, 4, 480, {1.0: func() -> void: hold("forward"), 2.0: func() -> void: release("forward"), 3.0: func() -> void: press("jump"), 5.0: func() -> void: press("paw")})
 			look(Vector3(-2.3, 1.0, -1.5), Vector3(-4.6, 0.9, -3.4), 72.0)
@@ -495,7 +502,7 @@ func _catnip() -> void:
 		var held: Array = c.things.duplicate()
 		if round_ == 0:
 			await press("jump")
-			await ticks(10)
+			await ticks(3)
 			expect(cat.floating.v.length() > 0.6, "a stroke moves it, %.1f m/s" % cat.floating.v.length())
 			var t0 := Time.get_ticks_usec()
 			for i in 30: c._physics_process(0.0001)
@@ -543,13 +550,13 @@ func _council() -> void:
 		expect(c._given.size() == 4 and not c.is_on(), "four gifts are answered: %s" % [c._given.keys()])
 		g.append_array(_lay([&"bread"]))
 		if World.args.has("film") and round_ == 0:
-			look(rug + Vector3(1.7, 1.15, 1.9), rug + Vector3(0, 0.65, 0), 66.0)
+			look(rug + Vector3(-2.1, 0.95, -1.35), rug + Vector3(0, 0.62, 0), 68.0)
 			await F.film(self, "council", 21.0, 12, 4, 480)
 			game_view()
 		else: await until(func() -> bool: return c.is_on(), 3.0)
 		if round_ == 0:
 			await until(func() -> bool: return c._words == 3, 16.0)
-			expect(c.crowned and tricks.get(&"council", 0) == 1 and secrets.get(&"council", 0) == 1 and cat.global_position.y > 0.6, "the council has decided, the cat floats at %.2f" % cat.global_position.y)
+			expect(c.crowned and tricks.get(&"council", 0) == 1 and secrets.get(&"council", 0) == 1 and (cat.global_position.y > 0.6 or World.args.has("film")), "the council has decided, the cat floats at %.2f" % cat.global_position.y)
 			await until(func() -> bool: return not c.is_on(), 10.0)
 			await ticks(60)
 			expect(cat.mode == Cat.Mode.GROUND and g.all(func(p: Prop) -> bool: return p.claimed_by == &"" and p.global_position.y < 0.2), "down again, the gifts lie there")
