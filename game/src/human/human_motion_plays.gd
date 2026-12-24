@@ -5,8 +5,8 @@ extends RefCounted
 ## spot: a place in the world that the play is about: the keyboard, the pot, the table, the thing to point at. Without it the play is done in the air before the body.
 
 ## Seconds that a play lasts, 0 = until it is stopped. Which hands it uses: 1 left, 2 right, 3 both.
-const LONG := {&"type": 0.0, &"drink": 5.4, &"stir": 0.0, &"wipe": 0.0, &"sweep": 0.0, &"phone": 0.0, &"point": 0.0, &"hips": 0.0, &"facepalm": 3.0, &"stretch": 4.0, &"yawn": 3.4, &"laugh": 3.0, &"stumble": 1.25}
-const HANDS := {&"type": 3, &"drink": 2, &"stir": 3, &"wipe": 3, &"sweep": 3, &"phone": 2, &"point": 2, &"hips": 3, &"facepalm": 2, &"stretch": 3, &"yawn": 1, &"laugh": 2, &"stumble": 3}
+const LONG := {&"type": 0.0, &"drink": 5.4, &"stir": 0.0, &"wipe": 0.0, &"sweep": 0.0, &"phone": 0.0, &"point": 0.0, &"hips": 0.0, &"facepalm": 3.0, &"stretch": 4.0, &"yawn": 3.4, &"laugh": 3.0, &"stumble": 1.25, &"flinch": 1.1}
+const HANDS := {&"type": 3, &"drink": 2, &"stir": 3, &"wipe": 3, &"sweep": 3, &"phone": 2, &"point": 2, &"hips": 3, &"facepalm": 2, &"stretch": 3, &"yawn": 1, &"laugh": 2, &"stumble": 3, &"flinch": 3}
 const P := preload("res://src/human/human_motion_poses.gd")
 const KNUCKLES := Vector3(-0.012, -0.100, 0.0)
 const REST := Vector3(-0.020, -0.075, 0.0)
@@ -135,6 +135,12 @@ func before(p: PackedVector3Array, dt: float, sits: bool) -> void:
 			jaw = (8.0 + 2.5 * shake) * up
 			face = &"laugh"
 			stare = 1.0 - 0.5 * up
+		&"flinch":
+			var up := _arc(0.10, 0.60)
+			P.low(p, 0.20 * up, 0.16 * up, 0.35 * up, 0.12 * up)
+			p[P.HEAD] += Vector3(-14.0 * D, 0.45, 0.0) * up
+			face = &"strain" if up > 0.3 else &"oh"
+			stare = 1.0 - up
 		&"stumble":
 			var up := _arc(0.20, 0.75)
 			P.low(p, 0.62 * up, 0.10 * up, 0.16 * sin(t * 9.0) * up, 0.14 * sin(t * 7.0) * up)
@@ -188,6 +194,12 @@ func after(rig: HumanMotionRig) -> void:
 		&"phone":
 			_hand(1, h + turn * Vector3(0.055, 0.335, -0.30), Vector3(0.45, -0.88, 0.1), Vector3(-52.0, 12.0, 6.0), 0.42)
 			finger[1][0] = 0.25 * pow(maxf(sin(t * 2.6), 0.0), 4.0) - 0.15
+		&"flinch":
+			var up := _arc(0.10, 0.60)
+			for i in 2:
+				var s: float = HumanMotionRig.SIDE[i]
+				var low := h + Vector3(0.24 * s, 0.05, -0.12)
+				_hand(i, low.lerp(rig.head_at + rig.chest * Vector3(0.10 * s, 0.03, -0.19), up), Vector3(0.9 * s, -0.5, 0.1), Vector3(-60.0 * up, -10.0, 0.0), 0.10, REST)
 		&"stumble":
 			var up := _arc(0.20, 0.75)
 			for i in 2:

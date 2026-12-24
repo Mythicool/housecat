@@ -188,6 +188,52 @@ func let_fall(i: int, push := Vector3.ZERO) -> void:
 		if is_instance_valid(p) and is_instance_valid(human): p.remove_collision_exception_with(human.solid))
 
 
+## A thing that was just being put down stays in the hand.
+func cancel_down() -> void:
+	for i in 2: _place[i] = null
+
+
+## The broom flies out of both hands, falls over somewhere, and lies there until a broom is taken again.
+func throw_broom(push: Vector3) -> RigidBody3D:
+	if broom == null: return null
+	var from := broom.global_transform
+	take_broom(false)
+	_end_loose()
+	var b := RigidBody3D.new()
+	b.name = "BroomThatFell"
+	b.mass = 0.7
+	b.collision_layer = World.L_PROPS
+	b.collision_mask = World.SOLID | World.L_PROPS
+	b.set_meta("surf", &"wood")
+	var looks := make_broom()
+	b.add_child(looks)
+	for one: Array in [[Vector3(0.026, 1.18, 0.026), Vector3(0.0, 0.70, 0.0)], [Vector3(0.24, 0.10, 0.06), Vector3(0.0, 0.05, 0.0)]]:
+		var c := CollisionShape3D.new()
+		c.shape = BoxShape3D.new()
+		(c.shape as BoxShape3D).size = one[0]
+		c.position = one[1]
+		b.add_child(c)
+	World.stage.add_child(b)
+	b.global_transform = from
+	b.reset_physics_interpolation()
+	b.add_collision_exception_with(human.solid)
+	b.linear_velocity = push
+	b.angular_velocity = human.global_basis * Vector3(-2.6, 0.5, 1.2)
+	b.contact_monitor = true
+	b.max_contacts_reported = 2
+	b.body_entered.connect(func(_o: Node) -> void:
+		if b.linear_velocity.length() > 0.5 or b.angular_velocity.length() > 1.5: Sfx.play(&"thud_wood", b.global_position, -4.0, 1.5))
+	_loose = b
+	return b
+
+
+var _loose: RigidBody3D          ## a broom that lies somewhere
+
+func _end_loose() -> void:
+	if is_instance_valid(_loose): _loose.queue_free()
+	_loose = null
+
+
 ## The hand follows a place on something that moves.
 func follow(i: int, body: Node3D, at: Vector3, palm: StringName, how: float) -> void:
 	_follow[i] = [body, at]
@@ -311,6 +357,7 @@ static func make_broom() -> Node3D:
 func take_broom(on: bool) -> void:
 	if on == (broom != null): return
 	if on:
+		_end_loose()
 		broom = make_broom()
 		broom.top_level = true
 		World.stage.add_child(broom)

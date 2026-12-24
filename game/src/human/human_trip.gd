@@ -110,7 +110,7 @@ func _think() -> void:
 	if _search == null:
 		var to := _plan()
 		_leg_goal = to
-		_search = _h.map.search(_h.global_position, to, _leaves() + (_cat_blocks() if _tries == 0 else []))
+		_search = _h.map.search(_h.global_position, to, _leaves() + (_cat_blocks() + _h.fall.danger() if _tries == 0 else []))
 	if not _search.work(WORK_USEC): return
 	var r := _search.route
 	_search = null

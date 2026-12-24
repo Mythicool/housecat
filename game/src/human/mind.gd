@@ -10,7 +10,7 @@ extends Node
 
 signal beat                      ## scenes that wait look here if they can go on
 
-enum { DAY, CHORE, SMALL, REACT, STERN, STARE }              ## levels of scenes. A higher one breaks off a lower one
+enum { DAY, CHORE, SMALL, REACT, STERN, STARE, PRATFALL }              ## levels of scenes. A higher one breaks off a lower one
 const EACH := 0.2
 const FIRM: Array[StringName] = [&"feed", &"parcel", &"tv_on", &"tv_off"]                    ## parts of the day that nothing small breaks off
 const RECOVER := 1.0 / 600.0     ## patience that comes back in a second
@@ -22,6 +22,7 @@ var day: MindDay
 var acts: MindActs
 var chores: MindChores
 var events: MindEvents
+var slapstick: MindSlapstick
 
 var patience := 0.85
 var love := 0.55
@@ -71,6 +72,7 @@ func _ready() -> void:
 	acts = MindActs.new(self)
 	chores = MindChores.new(self)
 	events = MindEvents.new(self)
+	slapstick = MindSlapstick.new(self)
 	human.shuts_doors = false                    # Robin leaves the doors open for the cat
 	human.finished.connect(func(_o: StringName) -> void: _wake = true)
 	human.lost.connect(func(_o: StringName) -> void:
@@ -182,7 +184,7 @@ func _start(what: StringName, level: int, about: Variant) -> void:
 
 
 func _run(s: MindScene) -> void:
-	var from: Object = events if s.id in MindEvents.ALL else day if s.level == DAY else chores if s.level == CHORE else acts
+	var from: Object = slapstick if s.id in MindSlapstick.ALL else events if s.id in MindEvents.ALL else day if s.level == DAY else chores if s.level == CHORE else acts
 	await from.call(s.id, s)
 	if scene != s: return
 	if World.args.has("trace"): print("    %6.1f  %s ends%s" % [time, s.id, ", the last order was lost" if s.lost else ""])

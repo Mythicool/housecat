@@ -52,6 +52,7 @@ var solid: AnimatableBody3D      ## the cat cannot walk through it, layer L_HUMA
 var lap: StaticBody3D            ## a warm place for the cat, only while Robin sits
 
 var hands: HumanHands
+var fall: HumanFall              ## Robin loses their balance, see slip()
 var mind: HumanMind              ## null in most tests: then nobody gives orders but the test
 var bed_lamp := false            ## Robin is up at night and has switched it on
 var trip_lost_by_cat := false    ## the last trip ended because the cat did not move
@@ -151,6 +152,7 @@ func _ready() -> void:
 	add_child(motion)
 	motion.feet.landed.connect(_step)
 	hands = HumanHands.new(self)
+	fall = HumanFall.new(self)
 	add_child(hands)
 
 
@@ -244,6 +246,39 @@ func stumble(cat: Node3D) -> void:
 	tripped.emit(cat)
 
 
+## Robin loses their balance. cause: puddle soap ball cat robot sled ... push: what hit them, metres per second. False when it cannot be now. See HumanFall.
+func slip(cause: StringName, push := Vector3.ZERO) -> bool: return fall.slip(cause, push)
+
+
+## Every order ends at once, whatever it was.
+func let_all_go() -> void:
+	var what := order
+	var had := busy() or trip != null
+	if trip:
+		trip.end()
+		trip = null
+	for i in 2: hands.unfollow(i)
+	hands.strokes = false
+	hands.cancel_down()
+	step_over(Vector3.ZERO)
+	_jobs.clear()
+	_after.clear()
+	_started = false
+	_hold_up = 0.0
+	way = null
+	gone = 0.0
+	speed = 0.0
+	turning = 0.0
+	yaw_goal = yaw
+	motion.crouch = Vector2.ZERO
+	order = &""
+	if had: lost.emit(what)
+
+
+## The cat sits on their head: they see nothing.
+func is_blind() -> bool: return false
+
+
 ## The hand that is free, the wanted one if it can be. "" = both are full.
 func free_hand(wanted: String) -> String:
 	if not hands.holds(_side(wanted)): return wanted
@@ -296,13 +331,13 @@ func sit(at: Transform3D, lean := 6.0) -> void:
 	var seat := Transform3D(Basis.looking_at(ahead), at.origin)
 	var before := _before_seat(at)
 	var jobs := []
-	if motion.posture == &"stand":
+	if motion.posture in [&"stand", &"floor"]:
 		if map and before.distance_to(global_position) > 0.6:
 			jobs.append([func() -> void: trip = HumanTrip.new(self, before, _yaw_of(seat), true), func() -> bool: return trip == null])
 		elif before.distance_to(global_position) > 0.03: jobs.append([func() -> void: set_off([before]), func() -> bool: return way == null])
 		jobs.append(_turn_job(atan2(-ahead.x, -ahead.z)))
 	jobs.append([motion.sit.bind(seat, lean), motion.settled])
-	_begin(&"sit", jobs, motion.posture != &"stand")
+	_begin(&"sit", jobs, not motion.posture in [&"stand", &"floor"])
 
 
 ## How far before the middle of a seat Robin stands to sit down on it.
@@ -318,7 +353,7 @@ func lie(at: Transform3D, roll := INF) -> void:
 		if roll != INF: turn_over(roll)
 		return
 	var jobs := []
-	if motion.posture == &"stand":               # no edge was chosen: the nearer side of the bed
+	if motion.posture in [&"stand", &"floor"]:               # no edge was chosen: the nearer side of the bed
 		var p := at.affine_inverse() * global_position
 		var side := signf(p.x) if p.x != 0.0 else 1.0
 		var edge := Transform3D(at.basis.orthonormalized() * Basis(Vector3.UP, -PI * 0.5 * side), at * Vector3(0.62 * side, 0.0, 0.30))
@@ -739,6 +774,13 @@ func _exit_tree() -> void:
 
 func _physics_process(dt: float) -> void:
 	_learn()
+	fall.tick(dt)
+	if fall.holds():
+		hands.tick(dt)
+		global_transform = Transform3D(Basis(Vector3.UP, yaw), global_position)
+		_follow()
+		return
+	fall.watch()
 	_work()
 	hands.tick(dt)
 	if trip:
@@ -829,7 +871,8 @@ func _follow() -> void:
 	if _lap_shape.disabled == sits:
 		_lap_shape.disabled = not sits
 		if not sits: _cat_off_lap()
-	var lies := motion.posture == &"lie" and not motion.poses.moving
+	var floor_sit := motion.posture == &"floor"
+	var lies := motion.posture == &"lie" and not motion.poses.moving or floor_sit and motion.falls.t > motion.falls.hit_at
 	if _sleep_shapes[0].disabled == lies: _lie_solid(lies)
 
 
@@ -848,7 +891,7 @@ func _lie_solid(on: bool) -> void:
 		c.transform = Transform3D(Basis(x, y, x.cross(y)), a.lerp(b, 0.5))
 		var s := c.shape as CapsuleShape3D
 		s.height = maxf(a.distance_to(b) + s.radius * 1.2, s.radius * 2.0 + 0.01)
-	_legs.disabled = on or _quiet > 0            # the upright shape stands beside the bed and means nothing now
+	_legs.disabled = on or _quiet > 0 or fall.holds()            # the upright shape stands beside the bed and means nothing now
 	var cat := World.cat as Cat
 	if on or cat == null or cat.mode != Cat.Mode.GROUND or cat.floor_body != sleeper: return
 	cat.acts.stop()
@@ -870,6 +913,7 @@ func _shapes(on: bool) -> void:
 
 
 func _step(_i: int, at: Vector3, surf: StringName) -> void:
+	fall.on_foot(at)
 	var floor_is := &"foot_sock_wood"
 	if surf == &"tile" or surf == &"stone" or surf == &"ceramic": floor_is = &"foot_sock_tile"
 	elif surf == &"carpet" or surf == &"fabric": floor_is = &"foot_sock_carpet"

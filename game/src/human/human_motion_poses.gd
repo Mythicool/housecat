@@ -16,7 +16,8 @@ enum {
 	ARM = 9,         ## two: raise, out, twist of the upper arm
 	FORE = 11,       ## two: bend of the elbow, roll of the wrist, hang (1 = the arm hangs down, whatever the trunk does)
 	HAND = 13,       ## two: flex and dev of the wrist, grip (0 flat .. 1 fist)
-	SIZE = 15 }
+	FREE = 15,       ## left (x) and right (y) leg: 1 = this leg follows its angles although the feet are planted
+	SIZE = 16 }
 
 const D := PI / 180.0
 const HEIGHT := 0.902            ## of the hips on straight legs
@@ -29,6 +30,7 @@ var t := 0.0
 var _keys: Array = []            ## [time, pose, base]
 var _slope: Array[PackedVector3Array] = []
 var _turn_slope: Array[Vector4] = []
+var _hits := {}                  ## number of a key -> the speeds with which some parts come to it
 
 
 func _init() -> void: now = stand()
@@ -132,13 +134,14 @@ func put(pose: PackedVector3Array, turn := Quaternion.IDENTITY) -> void:
 	moving = false
 
 
-## keys: [[seconds, pose, base], ...], it starts from what is shown now.
+## keys: [[seconds, pose, base], ...], it starts from what is shown now. A key may have a fourth value, a list of parts that hit something hard there: they come at full speed and stop dead.
 func move(keys: Array) -> void:
 	_keys = [[0.0, now.duplicate(), base]]
 	_keys.append_array(keys)
 	t = 0.0
 	moving = true
 	_slope.clear()
+	_hits.clear()
 	_turn_slope.clear()
 	for k in _keys.size():
 		if k > 0 and (_keys[k][2] as Quaternion).dot(_keys[k - 1][2]) < 0.0: _keys[k][2] = -(_keys[k][2] as Quaternion)
@@ -153,6 +156,13 @@ func move(keys: Array) -> void:
 				for c in 3: s[i][c] = _between((_keys[k][1][i][c] - _keys[k - 1][1][i][c]) / a, (_keys[k + 1][1][i][c] - _keys[k][1][i][c]) / b)
 			for c in 4: w[c] = _between((_keys[k][2][c] - _keys[k - 1][2][c]) / a, (_keys[k + 1][2][c] - _keys[k][2][c]) / b)
 		_slope.append(s)
+		if k > 0 and _keys[k].size() > 3:            # as something that falls: twice the mean speed at the end, less what it had at the beginning
+			var full := s.duplicate()
+			for i: int in _keys[k][3]:
+				full[i] = 2.0 * ((_keys[k][1] as PackedVector3Array)[i] - (_keys[k - 1][1] as PackedVector3Array)[i]) / (_keys[k][0] - _keys[k - 1][0]) - _slope[k - 1][i]
+				s[i] = Vector3.ZERO
+			_slope[k] = s
+			_hits[k] = full
 		_turn_slope.append(w)
 
 
@@ -181,7 +191,7 @@ func tick(dt: float) -> void:
 	var p0: PackedVector3Array = _keys[k][1]
 	var p1: PackedVector3Array = _keys[k + 1][1]
 	var s0 := _slope[k]
-	var s1 := _slope[k + 1]
+	var s1: PackedVector3Array = _hits.get(k + 1, _slope[k + 1])
 	for i in SIZE: now[i] = p0[i] * a + s0[i] * b + p1[i] * c + s1[i] * d
 	var q0: Quaternion = _keys[k][2]
 	var q1: Quaternion = _keys[k + 1][2]

@@ -16,6 +16,7 @@ var mood: StringName = &"rest"
 var target: Variant = null       ## Vector3, Node3D or null
 var asleep := false
 var talk := 0.0                  ## 0 .. 1: how far the mouth is open for a word, set in every picture by whoever speaks
+var pace := 6.6                  ## how fast the head turns to a thing. 2.2 is a long, slow look
 var effort := 0.0                ## 0 .. 1: out of breath
 
 var _head := HumanSpring.new()
@@ -55,7 +56,7 @@ func look(dt: float, inv: Transform3D, base: Quaternion, extra: Vector3, lead: f
 		_look = Vector2(y, x)
 		if absf(y - _head.at.y) < 0.10 and absf(x - _head.at.x) < 0.08 and _head.speed.length_squared() < 0.01: goal = _head.at       # a short way is done by the eyes alone
 		else: goal = Vector3(x * 0.80, y * 0.90, 0.0)
-	var h := _head.tick(goal * follow, 6.6, dt)
+	var h := _head.tick(goal * follow, pace, dt)
 	var turn := base * Quaternion.from_euler(h + extra * (1.0 - 0.8 * follow * smoothstep(0.0, 1.0, _has)))
 	rig.set_head(turn.normalized())
 	var g := Vector2.ZERO

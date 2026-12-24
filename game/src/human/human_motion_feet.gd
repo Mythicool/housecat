@@ -110,6 +110,16 @@ func put_down(x: Transform3D) -> void:
 		_high[i] = 0.0
 
 
+## The feet slide over the floor with the body: places in the space of the human. For who stands on something wet.
+func glide(x: Transform3D, left: Vector3, right: Vector3) -> void:
+	for i in 2:
+		if state[i] == STEP: _change(i, func() -> void: state[i] = DOWN)
+		_ready[i] = 1
+		at[i] = _on_floor(i, x * (left if i == 0 else right))
+		yaw[i] = _yaw - OUTWARD * HumanMotionRig.SIDE[i]
+	_next = -1
+
+
 ## Half the length of a cycle at a speed.
 func step_long(v: float) -> float: return maxf(s[STRIDE] * sqrt(maxf(v, 0.0)), 0.20)
 

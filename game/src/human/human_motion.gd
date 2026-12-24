@@ -18,8 +18,9 @@ var arms: HumanMotionArms
 var plays: HumanMotionPlays
 var face: HumanMotionFace
 var poses: HumanMotionPoses
+var falls: HumanMotionFalls
 
-var posture: StringName = &"stand"               ## stand, sit, lie. It changes at the beginning of a move
+var posture: StringName = &"stand"               ## stand, sit, lie, floor (sits on it, see HumanMotionFalls). It changes at the beginning of a move
 var roll := 0.0                  ## lying: 1 on the left side, 0 on the back, -1 on the right side
 var crouch := Vector2.ZERO       ## an order to bend (radians) and squat (0 .. 1), for as long as it is set
 var shape := PackedVector3Array()                ## the pose of this picture with everything on it
@@ -62,6 +63,7 @@ func _ready() -> void:
 	arms = HumanMotionArms.new(rig, plays)
 	face = HumanMotionFace.new(body, rig)
 	poses = HumanMotionPoses.new()
+	falls = HumanMotionFalls.new(self)
 	for i in P.SIZE: _rest.append(HumanSpring.new())
 	_shown = P.stand()
 	_moves.resize(P.SIZE)
@@ -111,6 +113,9 @@ func _hands_to_lap(seconds: float) -> void: _lap_in = seconds
 
 ## Up from a seat. From a bed Robin sits up first, see Human.
 func rise() -> void:
+	if posture == &"floor":
+		falls.get_up()
+		return
 	posture = &"stand"
 	arms.sits = false
 	_lap_in = -1.0
@@ -279,6 +284,7 @@ func _process(delta: float) -> void:
 
 	poses.tick(dt)
 	var p := poses.now.duplicate()
+	falls.on(dt, p, x)
 	shape = p
 	feet.heel_up = 0.62 * smoothstep(0.55, 1.0, low.at.y)
 	feet.over = human.over
@@ -327,6 +333,7 @@ func _read_numbers() -> void:
 ## Robin was put somewhere else and stands there.
 func restart() -> void:
 	posture = &"stand"
+	falls.stop()
 	poses.put(P.stand())
 	crouch = Vector2.ZERO
 	low.put(Vector3.ZERO)
@@ -425,6 +432,7 @@ func _keep_legs(dt: float, p: PackedVector3Array, hips: Quaternion) -> void:
 		return
 	var down := 0.0
 	for i in 2:
+		if p[P.FREE][i] > 0.5: continue
 		var j: Vector3 = p[P.HIPS] + hips * Vector3(0.088 * HumanMotionRig.SIDE[i], 0.0, 0.0)
 		var w := feet.place[i] - j
 		var long := (rig.leg_long[i].x + rig.leg_long[i].y) * 0.9985
@@ -436,8 +444,8 @@ func _keep_legs(dt: float, p: PackedVector3Array, hips: Quaternion) -> void:
 
 ## Legs in the air follow the angles of the pose, standing legs their feet. In between, ankle and knee go from one to the other, so a leg is always whole.
 func _legs(p: PackedVector3Array) -> void:
-	var planted := clampf(p[P.KNEE].z, 0.0, 1.0)
 	for i in 2:
+		var planted := clampf(p[P.KNEE].z * (1.0 - p[P.FREE][i]), 0.0, 1.0)
 		var s: float = HumanMotionRig.SIDE[i]
 		var l := rig.leg_long[i]
 		var to := feet.place[i]
