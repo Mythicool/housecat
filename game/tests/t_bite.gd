@@ -414,6 +414,24 @@ func _air() -> void:
 		if is_instance_valid(p): p.queue_free()
 	expect(hit >= 14, "%d of 20 flying things are hit in the jump, away with %s m/s" % [hit, speeds])
 	expect(speeds.all(func(v: float) -> bool: return v < 12.5), "none is faster than 12 m/s")
+	# the key, and in the next moment no bones: a cat without bones hits nothing
+	var limp_ball := Props.make(&"ball", Transform3D(Basis.IDENTITY, FREE + Vector3(0, 1.0, -1.6)), {}, false)
+	await start(FREE)
+	cat.leap.fall(Vector3.ZERO, 3.6)
+	await ticks(4)
+	var had := int(points.get(&"midair_bat", 0))
+	hold("paw")
+	await until(func() -> bool: return paw._look_air > 0.0, 0.3)
+	cat.flop()
+	limp_ball.global_position = cat.global_position + cat.ahead() * 0.35 + Vector3.UP * 0.2
+	limp_ball.linear_velocity = -cat.ahead() + Vector3.UP
+	limp_ball._air = 1.0
+	await ticks(12)
+	release("paw")
+	expect(int(points.get(&"midair_bat", 0)) == had, "a swat ends when the bones go")
+	cat.stunt.rise()
+	limp_ball.queue_free()
+	await ticks(40)
 	# past a mug at a run, and in the zoomies
 	var got := []
 	for how: String in ["walk", "run", "zoom"]:
@@ -693,7 +711,12 @@ func _cloth() -> void:
 	expect(still_there(l) <= 3 and crimes.has(&"tablecloth"), "at a walk %d of 6 are left, crime %s" % [still_there(l), crimes.has(&"tablecloth")])
 	_let_go()
 	await until(func() -> bool: return c.is_in_group(&"mess"), 8.0)
-	expect(c.is_in_group(&"mess") and not c.is_processing(), "the cloth lies still and costs nothing")
+	await until(func() -> bool: return c._t > 6.2, 8.0)
+	var busy := 0
+	for i in 90:
+		await ticks()
+		busy += int(c.cost_usec > 0)
+	expect(c.is_in_group(&"mess") and not c.is_processing() and busy < 8, "the cloth lies still and costs nothing: at work in %d of 90 ticks" % busy)
 	c._t = TableCloth.AGAIN + 1.0
 	await start(Vector3(3.9, 0.01, -1.9))
 	await ticks(30)

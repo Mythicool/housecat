@@ -15,6 +15,9 @@ const HOP_OFF := 2.9             ## speed upwards of a cat that jumps off a ride
 const SAME_WALL := 0.15          ## seconds without a touch after which a wall is a new one
 const SOFTEST := 0.8             ## metres per second into a wall that count as a hit
 
+## Things that hang in the air and can be jumped at. Each is asked with the jump key: func(cat) -> Vector3, the speed that brings the cat there, or ZERO.
+static var catchers: Array[Callable] = []
+
 var cat: Cat
 var by: StringName = &""         ## what threw the cat last, until its paws are down again
 var on: Node3D                   ## what it rides on
@@ -365,11 +368,28 @@ func takes_jump() -> bool:
 		if not cat.floating.takes(&"jump"): cat.floating.hop_off()
 		return true
 	if _kick_key(): return true
+	if cat.mode == Cat.Mode.GROUND and cat.may_jump() and _jump_at(): return true
 	if cat.mode != Cat.Mode.RIDE: return false
 	var v := Vector3.ZERO
 	if is_instance_valid(on) and on.has_method(&"get_off"): v = on.call(&"get_off", cat)
 	get_off(v + Vector3.UP * HOP_OFF, &"")
 	return true
+
+
+## The player looks at something that hangs there, near enough: the cat jumps at it.
+func _jump_at() -> bool:
+	for c in catchers:
+		if not c.is_valid(): continue
+		var v: Vector3 = c.call(cat)
+		if v == Vector3.ZERO: continue
+		cat.acts.stop()
+		cat.yaw = atan2(-v.x, -v.z)
+		cat.basis = Basis(Vector3.UP, cat.yaw)
+		cat.leap.fall(v, v.y)
+		Bus.cat_did.emit(&"jump", null)
+		Sfx.play(&"jump", cat.global_position)
+		return true
+	return false
 
 
 func ride(what: Node3D, place: Transform3D, pose: StringName) -> bool:

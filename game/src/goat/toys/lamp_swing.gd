@@ -1,6 +1,6 @@
 class_name LampSwing
 extends Node3D
-## A lamp on a cord. Jump at it, and the claws hold: it swings, the stick pumps, the jump key leaves it. Past 40 degrees the cord creaks, and a jump in that moment goes far.
+## A lamp on a cord. Look at it and jump, from a sofa, a bed or a table (aimed()): jump at it, and the claws hold: it swings, the stick pumps, the jump key leaves it. Past 40 degrees the cord creaks, and a jump in that moment goes far.
 ## Only the shade swings. The light itself stays where it is, or it would draw all its shadows anew in every picture. It gets a little weaker and stronger, and that is what one sees on the walls.
 ## After 25 seconds with a cat on it, or a hard hit by a limp cat, the cord gives way a little, and the lamp hangs crooked until Robin has put it right.
 ##   LampSwing.all: room -> LampSwing.   shade: hang something on it (a lost bell), it swings with it.   push(v): a blow, metres per second.   is_crooked()   put_right()
@@ -54,7 +54,29 @@ class Seat extends Node3D:
 static func steps() -> Array:
 	return [{"at": 728, "name": "Testing the cords", "run": func() -> void:
 		HumanMind.add_scene(&"lamp_right", _scene)
+		CatStunt.catchers.append(aimed)
 		for l: LampSwing in all.values(): if is_instance_valid(l): l.begin()}]
+
+
+## The jump that brings the cat to the lamp that the player looks at, from a sofa, a bed, a table or a cupboard. ZERO: none is near enough, or the eye looks elsewhere.
+static func aimed(cat: Cat) -> Vector3:
+	if World.cam == null or not World.cam.has_method(&"aim_dir"): return Vector3.ZERO
+	var eye: Vector3 = World.cam.call(&"aim_from")
+	var look: Vector3 = World.cam.call(&"aim_dir")
+	var feet := cat.global_position
+	for l: LampSwing in all.values():
+		if not is_instance_valid(l) or l.rider != null: continue
+		var to := l.middle() + Vector3.DOWN * 0.14 - feet
+		var far := Vector2(to.x, to.z).length()
+		if far > 2.3 or to.y > 1.75 or to.y < -0.3: continue
+		var from_eye := l.middle() - eye
+		if from_eye.angle_to(look) > 0.20 + atan(l.wide / maxf(from_eye.length(), 0.5)): continue
+		if not cat.ray(feet + Vector3.UP * 0.2, l.middle() + Vector3.DOWN * 0.1, World.SOLID).is_empty(): continue
+		var up := sqrt(2.0 * CatArc.G * (maxf(to.y, 0.0) + 0.06))
+		var time := (up + sqrt(maxf(up * up - 2.0 * CatArc.G * to.y, 0.0))) / CatArc.G
+		var flat := Vector3(to.x, 0.0, to.z) / time
+		return flat.limit_length(5.5) + Vector3.UP * up
+	return Vector3.ZERO
 
 
 ## parent: the node of the lamp. Its meshes that move go into shade.

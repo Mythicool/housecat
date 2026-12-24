@@ -184,6 +184,25 @@ func _ends() -> void:
 	r.lie_flat()
 
 
+## A paused game is quiet: nothing slides on in the ears. Needs the module audio.
+func _hush() -> void:
+	var r := hall()
+	r.lie_flat()
+	await until(func() -> bool: return Sfx.ready_, 60.0)
+	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.25)
+	await until(func() -> bool: return r.riding, 1.0)
+	await secs(0.25)
+	var h := r._hum
+	var loud: float = Sfx._loops[h].player.volume_db if Sfx._loops.has(h) and Sfx._loops[h].player else -99.0
+	World.set_state(&"paused")
+	bot.let_go_all()
+	await secs(0.8)
+	var after: float = Sfx._loops[h].player.volume_db if Sfx._loops.has(h) and Sfx._loops[h].player and Sfx._loops[h].player.playing else -99.0
+	World.set_state(&"playing")
+	expect(loud > -50.0 and after < -70.0, "the carpet is heard (%.0f dB), and not in a pause (%.0f dB)" % [loud, after])
+	await secs(1.0)
+
+
 # =====================================================================  the robot
 
 func _robot() -> void:
@@ -405,6 +424,7 @@ func _soap() -> void:
 	p.claim(&"test")
 	await secs(0.2)
 	expect(s._flying == null, "somebody takes it out of the air")
+	expect(absf(p.physics_material_override.friction - 0.12) < 0.01, "and in the hand it is ordinary soap again: friction %.2f" % p.physics_material_override.friction)
 	p.unclaim(&"test")
 	s.shoot(p, Vector3(4, 0, 0))
 	await secs(0.05)
@@ -832,6 +852,24 @@ func _try_swing(rnd: RandomNumberGenerator) -> String:
 	return "" if ok else "%s: %s" % [l.room, words_]
 
 
+## From the furniture, with nothing but the view and the jump key.
+func _try_lampjump(rnd: RandomNumberGenerator) -> String:
+	var one: Array = [[&"living", Vector3(-4.3, 0.92, 2.0)], [&"living", Vector3(-1.75, 0.84, 2.8)], [&"kitchen", Vector3(-4.1, 1.08, -1.32)], [&"bedroom", Vector3(4.6, 0.75, 3.5)], [&"office", Vector3(4.75, 0.78, -4.2)]][_lamp_turn % 5]
+	_lamp_turn += 1
+	var l: LampSwing = LampSwing.all[one[0]]
+	l._calm()
+	var at: Vector3 = one[1]
+	var h := World.ray(at + Vector3.UP * 0.25, at + Vector3.DOWN * 0.6)
+	if h: at = h.position + Vector3.UP * 0.01
+	var m := l.middle()
+	await stand(at, atan2(at.x - m.x, at.z - m.z))
+	await bot.look_at(m + Vector3(rnd.randf_range(-0.2, 0.2), rnd.randf_range(-0.2, 0.1), rnd.randf_range(-0.2, 0.2)))
+	await press("jump", rnd.randf_range(0.06, 0.2))
+	var on := await until(func() -> bool: return l.rider == cat, 1.2)
+	return "" if on else "%s from %s: feet %s, view %.2f" % [one[0], at.snappedf(0.01), cat.global_position.snappedf(0.01), World.cam.pitch]
+var _lamp_turn := 0
+
+
 func _try_soap(rnd: RandomNumberGenerator) -> String:
 	var s := SoapSlide.now
 	s.dry()
@@ -893,6 +931,217 @@ func _try_sled(rnd: RandomNumberGenerator) -> String:
 		fast[0] = maxf(fast[0], b.linear_velocity.length())
 		return fast[0] > 2.0, 2.5)
 	return "" if fast[0] > 1.6 else "only %.1f m/s" % fast[0]
+
+
+# =====================================================================  one great run
+
+## Somebody who knows the house: teeth, cloth, soap, carpet, robot in a rage, lamp, toaster, chair, box, line, one after the other. In real time with everything:
+##   TAG=p2g bash tools/gd.sh 200 --audio-driver Dummy --resolution 960x540 -- --auto=t_toys2 --ui --mind --only=great
+## --acts=cloth,robot,...   --step=0.4 seconds between two pictures. Sheets: great_<act>.jpg
+func _great() -> void:
+	World.clock.set_time(float(World.arg("hour", "11.5")))
+	var step := float(World.arg("step", "0.4"))
+	var total := [0]
+	Bus.trick.connect(func(id: StringName, w: String, p: int, _at: Vector3) -> void:
+		total[0] += p
+		print("      %5.1f  %s: %s %d" % [_now(), id, w, p]))
+	Bus.run_banked.connect(func(a: Variant = null, b: Variant = null, c: Variant = null) -> void: print("      %5.1f  BANKED %s %s %s" % [_now(), a, b, c]))
+	Bus.human_slipped.connect(func(c: StringName, _d: Array, _p: Vector3) -> void: print("      %5.1f  Robin slips: %s" % [_now(), c]))
+	_t0 = Time.get_ticks_msec()
+	for act: String in World.arg("acts", "cloth,soap,toaster,robot,towed,lamp,carpet,chair,box,line").split(","):
+		print("    %5.1f  --- %s" % [_now(), act])
+		var film: Array[Image] = []
+		var going := [true]
+		var camera := func() -> void:
+			while going[0]:
+				film.append(await picture(320))
+				await secs(step)
+		if World.args.has("film"): camera.call()
+		tricks.clear()
+		words_.clear()
+		thrown.clear()
+		var r: String = await call(StringName("_act_" + act))
+		bot.let_go_all()
+		if World.args.has("film"): await secs(0.6)
+		going[0] = false
+		await secs(step + 0.1)
+		if not film.is_empty(): paste("great_" + act, film.slice(0, 24), 6)
+		expect(r == "" and cat.rescues == 0, "%s: %s %s" % [act, "fine" if r == "" else r, words_])
+	print("    %.1f s, %d points" % [_now(), total[0]])
+var _t0 := 0
+func _now() -> float: return (Time.get_ticks_msec() - _t0) / 1000.0
+
+
+func _act_cloth() -> String:
+	await stand(Vector3(-6.3, 0.01, -3.25), -PI * 0.5, 0.2)
+	hold("forward")
+	hold("run")
+	await until(func() -> bool: return cat.global_position.x > -6.05, 2.0)
+	hold("mouth")
+	await until(func() -> bool: return words_.has("Magician"), 1.5)
+	await secs(0.9)
+	return "" if words_.has("Magician") else "no Magician"
+
+
+func _act_soap() -> String:
+	Props.make(&"soap", Transform3D(Basis.IDENTITY, Vector3(-3.6, 0.02, -3.1)), {}, true)
+	SoapSlide.now._soaps.clear()
+	await run_from(Vector3(-5.2, 0.02, -3.1), -PI * 0.5, 0.1)
+	var ok := await until(func() -> bool: return cat.slick > 0.5, 2.0)
+	World.cam.yaw = -PI * 0.5
+	hold("left")
+	await secs(1.6)
+	return "" if ok else "no soap"
+
+
+func _act_toaster() -> String:
+	await stand(Vector3(-2.02, 0.93, -4.57), PI * 0.5, 0.2)
+	await press("use")
+	await secs(0.3)
+	await bot.look_at(Toaster.now.global_position + Vector3.UP * 0.2)
+	await press("jump", 0.15)
+	var ok := await until(func() -> bool: return thrown.has(&"toaster"), 4.5)
+	hold("back")
+	hold("stalk")
+	await secs(0.6)
+	release("stalk")
+	release("back")
+	await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 2.0)
+	return "" if ok else "it does not throw"
+
+
+## From the arch to the robot, tap tap tap, up on it, and off at a bump.
+func _act_robot() -> String:
+	var r := _robot_here(0.4)
+	await stand(Vector3(-3.6, 0.02, -0.9), PI, 0.1)
+	await bot.go(r.global_position + Vector3(0, 0, -0.42), 0.12, true, 3.0)
+	for i in 6:
+		await bot.look(CatBot.yaw_to(cat.global_position, r.global_position), 0.2)
+		if cat.global_position.distance_to(r.global_position) > 0.5 or cat.ahead().dot((r.global_position - cat.global_position).normalized()) < 0.8: await bot.go(r.global_position, 0.42, false, 1.0)
+		await press("paw", 0.08)
+		await secs(0.35)
+		if r.state == RobotVac.RAGE: break
+	if r.state != RobotVac.RAGE: return "not angry after six taps"
+	await secs(1.2)
+	for i in 6:                                      # it comes at the cat, or the cat jumps at it
+		if cat.mode == Cat.Mode.RIDE: break
+		if cat.mode != Cat.Mode.GROUND:
+			await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 1.0)
+		if cat.global_position.distance_to(r.global_position) < 1.6: await press("use", 0.1)
+		await secs(0.5)
+	var by_key := cat.mode == Cat.Mode.RIDE
+	if not by_key: cat.teleport(r.global_position + Vector3(0, 0.12, 0), r._yaw)
+	await secs(1.0)
+	await until(func() -> bool: return r.clock - r.bumped < 0.1 and cat.mode == Cat.Mode.RIDE, 6.0)
+	await press("jump")
+	await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 2.0)
+	print("      on it by key: %s" % by_key)
+	return "" if words_.has("Rodeo") else "no rodeo"
+
+
+## Teeth into the angry robot, bones away.
+func _act_towed() -> String:
+	var r := _robot_here(PI)
+	await stand(r.global_position + Vector3(0, 0.02, -0.42), PI, 0.1)
+	hold("mouth")
+	if not await until(func() -> bool: return cat.bite.on and cat.bite.what == r, 1.0): return "no bite, but %s" % [cat.bite.what]
+	r.rage()
+	await secs(0.5)
+	await press("flop")
+	var most := 0.0
+	for i in 420:
+		await get_tree().physics_frame
+		if not cat.bite.on: break
+		most = maxf(most, cat.bite.towed)
+	release("mouth")
+	await secs(0.5)
+	await press("jump")
+	r.calm()
+	return "" if most > 4.0 else "towed only %.1f m" % most
+
+
+func _act_lamp() -> String:
+	var l: LampSwing = LampSwing.all[&"living"]
+	l._calm()
+	var m := l.middle()
+	await stand(Vector3(-4.3, 0.92, 2.0), atan2(-4.3 - m.x, 2.0 - m.z), 0.2)
+	await bot.look_at(m)
+	await press("jump")
+	if not await until(func() -> bool: return l.rider == cat, 1.2): return "the claws miss"
+	hold("forward")
+	await until(func() -> bool: return l._creak > 0.0, 6.0)
+	await secs(0.15)
+	await press("jump")
+	hold("stalk")
+	await secs(0.4)
+	release("stalk")
+	await secs(0.6)
+	return "" if words_.has("Off the chandelier") else "%s" % [words_]
+
+
+func _act_carpet() -> String:
+	var r := hall()
+	r.lie_flat()
+	var n := r.rides
+	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.2)
+	var ok := await until(func() -> bool: return r.rides > n, 1.5)
+	await until(func() -> bool: return not r.riding, 3.0)
+	await secs(0.8)
+	return "" if ok else "no ride"
+
+
+func _act_chair() -> String:
+	var c := SwivelChair.now
+	c._throw_off()
+	c._put(c.home)
+	await stand(Vector3(4.45, 0.02, -3.75), -1.4, 0.2)
+	await press("use")
+	if not await until(func() -> bool: return c.rider == cat, 1.6): return "not on it"
+	hold("left")
+	await secs(2.6)
+	release("left")
+	await press("jump")
+	await secs(1.0)
+	return "" if thrown.has(&"chair") else "not thrown"
+
+
+func _act_box() -> String:
+	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
+	b._throw_off()
+	b._put(Transform3D(Basis.IDENTITY, Vector3(1.42, 0, 3.4)))
+	await run_from(Vector3(1.42, 0.02, 4.7), 0.0, 0.05)
+	await until(func() -> bool: return cat.global_position.distance_to(b.global_position) < 0.75, 1.0)
+	release("forward")
+	release("run")
+	await press("use")
+	if not await until(func() -> bool: return b.rider == cat, 2.0): return "not in it"
+	hold("forward")
+	await secs(2.6)
+	await press("jump")
+	await secs(0.8)
+	return "" if tricks.has(&"sled") else "no ride"
+
+
+## Yarn tied to the box, a run, a jump: the cat goes back, or the box comes.
+func _act_line() -> String:
+	var at := Vector3(-3.3, 0.005, 0.4)
+	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
+	b._throw_off()
+	b._put(Transform3D(Basis.IDENTITY, at + Vector3(0, 0, -0.62)))
+	var yarn := Props.make(&"yarn_ball", Transform3D(Basis.IDENTITY, at + Vector3(0, 0, -0.26)), {}, false)
+	await stand(at, 0.0)
+	await press("mouth", 0.08)
+	if not await until(func() -> bool: return cat.holding == yarn, 1.5): return "no yarn"
+	await secs(0.2)
+	await press("mouth", 0.45)
+	if Bungee.now == null: return "no knot"
+	await bot.look(PI, 0.1)
+	hold("forward")
+	hold("run")
+	await until(func() -> bool: return Bungee.now == null or Bungee.now.stretch > 1.5, 2.5)
+	await press("jump")
+	await secs(1.4)
+	return "" if tricks.has(&"bungee") else "no elastic"
 
 
 ## Close pictures: RES 960x540, --only=film. film_rug, film_lamp, film_robot.
