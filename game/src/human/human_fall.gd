@@ -127,7 +127,7 @@ func _choose(cause: StringName, v: float) -> Array:
 	var list := []
 	if sits: list.append([&"sit", 0.60 if wet else 0.65, false])
 	if wet or cause in [&"rug", &"sled"]:
-		if _free(0.0, 1.35, 0.20): list.append([&"skate", 0.18, true])
+		if _free(0.0, 1.80, 0.20): list.append([&"skate", 0.18, true])
 		if _free(0.0, 0.95, 0.20): list.append([&"skate", 0.22, false])
 	if _free(0.0, 0.30, 0.19): list.append([&"windmill", 0.15 if wet else 0.42, false])
 	if forced != &"": list = list.filter(func(e: Array) -> bool: return e[0] == forced)
@@ -382,4 +382,4 @@ func _on_hit(body: Node) -> void:
 	_flinch = time
 	Sfx.play(&"gasp", human.motion.head_at(), -2.0)
 	if human.motion.posture == &"stand" and hard > 9.0 and p.mass > 0.15 and slip(&"thing", v): return
-	if human.mind: human.mind.want(&"flinch", HumanMind.REACT, {"what": p, "pos": p.global_position}, 1.5)
+	if human.mind: human.mind.want(&"flinch", HumanMind.STERN, {"what": p, "pos": p.global_position}, 1.5)

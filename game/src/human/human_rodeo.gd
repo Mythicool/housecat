@@ -159,6 +159,7 @@ func _ride(dt: float, c: Cat) -> void:
 		_told = 2
 		Bus.trick.emit(&"shoulder", "Human, turn left", 60, c.global_position)
 		Bus.moment.emit(0.4, c.global_position)
+	if human.fall.holds(): return                # in a moment the cat flies, see throw_cat()
 	if human.busy() or human.trip or human.motion.posture != &"stand":          # somebody else has an order for Robin
 		_end(&"lost")
 		c.get_off(human.global_basis * Vector3(1.2, 1.8, 0.0), &"")
@@ -196,11 +197,11 @@ func _arc(from: Vector3, yaw: float, bend: float, points: PackedVector3Array) ->
 	points.append(from)
 	var p := from
 	var y := yaw
-	for i in 15:
-		y += bend / SPEED * 0.10
-		p += Basis(Vector3.UP, y) * Vector3(0.0, 0.0, -0.10)
-		if not _is_free(p): return i * 0.10
-		points.append(p)
+	for i in 30:
+		y += bend / SPEED * 0.05
+		p += Basis(Vector3.UP, y) * Vector3(0.0, 0.0, -0.05)
+		if not _is_free(p): return i * 0.05
+		if i % 2 == 1: points.append(p)
 	return 1.5
 
 

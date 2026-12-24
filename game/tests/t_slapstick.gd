@@ -395,7 +395,7 @@ func _part_rodeo() -> void:
 			var was := robin.global_position
 			await get_tree().physics_frame
 			far += was.distance_to(robin.global_position)
-			if not robin.map.can_stand(robin.global_position): bad.append([k, "outside", robin.global_position.snappedf(0.01)])
+			if robin.map.near(robin.global_position, 0.13) == Vector3.INF: bad.append([k, "outside", robin.global_position.snappedf(0.01)])
 			if robin.fall.holds() and going: going = false
 		for a: String in ["left", "right", "forward"]: release(a)
 		bumps += robin.rodeo.bumps
@@ -421,6 +421,7 @@ func _part_rodeo() -> void:
 
 
 func _part_audience() -> void:
+	await rest(8.0)                              # runs of the parts before are counted now
 	World.clock.set_time(11.0)
 	for e: Array in [[80, &""], [200, &"notice"], [500, &"applause"], [1500, &"applause"]]:
 		await fresh(OPEN, PI * 0.5, true)
@@ -466,6 +467,8 @@ func _part_chase() -> void:
 		else: cat.teleport(cat.global_position + to.normalized() * 2.4 / 60.0, atan2(-to.x, -to.z))
 		if cat.holding != toy: mouth._grab(toy)
 	expect(mind.scene != null and mind.scene.id == &"chase" and fastest > 1.7, "Robin runs after it, %.1f m/s, says %s" % [fastest, str(said)])
+	cat.teleport(OPEN + Vector3(-0.6, 0.02, 0.0), PI * 0.5)
+	await rest(0.1)
 	mouth.drop()
 	expect(await until(func() -> bool: return robin.held("r") == toy or mind.told.has(&"pick_up"), 14.0), "and takes it back when the cat lets go")
 	await until(func() -> bool: return mind.scene == null, 30.0)

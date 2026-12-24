@@ -249,12 +249,14 @@ func chase(s: MindScene) -> void:
 	var next := 0.0
 	var talk := mind.time + 3.5
 	var near := 0.0
+	var was := c.global_position
 	var goal := Vector3.INF
 	while not s.over and mind.time < chase_ends:
 		if p and (not is_instance_valid(p) or p.is_broken or c.holding != p): break
 		if p == null and c.holding == null and mind.time > chase_ends - CHASE + 1.0: break
 		var far := Vector2(c.global_position.x - human.global_position.x, c.global_position.z - human.global_position.z).length()
-		near = near + get_dt() if far < 0.85 and c.global_position.y < 1.3 and c.speed < 0.6 else 0.0
+		near = near + get_dt() if far < 0.85 and c.global_position.y < 1.3 and c.global_position.distance_to(was) < 0.12 else 0.0
+		was = c.global_position
 		if near > 0.9:                           # it does not even run away
 			await _snatch(s, c)
 			break
