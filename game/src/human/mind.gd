@@ -15,6 +15,8 @@ const EACH := 0.2
 const FIRM: Array[StringName] = [&"feed", &"parcel", &"tv_on", &"tv_off"]                    ## parts of the day that nothing small breaks off
 const RECOVER := 1.0 / 600.0     ## patience that comes back in a second
 
+static var _added := {}          ## name -> Callable, scenes of other modules
+
 var human: Human
 var senses: MindSenses
 var things: MindThings
@@ -136,6 +138,13 @@ func walk_style() -> StringName:
 
 # =====================================================================  choosing
 
+## A scene of another module, for want(name, level, about). run gets the MindScene and may wait: func lift(s: MindScene) -> void. It can be called before there is a Robin, best in a boot step.
+## Every step of the MindScene ends at once when the scene is broken off. Before anything else that changes the world: if s.over: return. Own words: await s.wait(s.human.say("What did you EAT?", &"surprised")).
+static func add_scene(called: StringName, run: Callable) -> void:
+	if called in MindSlapstick.ALL or called in MindEvents.ALL: push_error("Robin has a scene %s already" % called)
+	_added[called] = run
+
+
 ## Asks for a scene. It plays as soon as nothing of the same or a higher level plays, and is forgotten after some seconds.
 func want(what: StringName, level: int, about: Variant = null, seconds := 5.0) -> void:
 	if scene and (scene.id == what and level <= scene.level or level <= SMALL and scene.id in FIRM): return
@@ -185,7 +194,10 @@ func _start(what: StringName, level: int, about: Variant) -> void:
 
 func _run(s: MindScene) -> void:
 	var from: Object = slapstick if s.id in MindSlapstick.ALL else events if s.id in MindEvents.ALL else day if s.level == DAY else chores if s.level == CHORE else acts
-	await from.call(s.id, s)
+	if _added.has(s.id):
+		var run: Callable = _added[s.id]
+		if run.is_valid(): await run.call(s)     # not valid: its module is gone
+	else: await from.call(s.id, s)
 	if scene != s: return
 	if World.args.has("trace"): print("    %6.1f  %s ends%s" % [time, s.id, ", the last order was lost" if s.lost else ""])
 	scene = null
