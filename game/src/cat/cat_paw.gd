@@ -237,6 +237,9 @@ func _air(dt: float, calm: bool) -> void:
 		Sfx.play(&"swat", cat.global_position + Vector3.UP * 0.2, -8.0, 1.2)
 	if _look_air <= 0.0: return
 	_look_air -= dt
+	if not cat.listening() or not _may_bat():                      # limp or on an arm since the key went down
+		_look_air = 0.0
+		return
 	var p := _best_in_air()
 	if p == null: return
 	_look_air = 0.0

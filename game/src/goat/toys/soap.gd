@@ -148,7 +148,7 @@ func _land() -> void:
 
 func _fly(cat: Cat, dt: float) -> void:
 	if not is_instance_valid(_flying) or _flying.carried or _flying.is_broken or _flying.is_queued_for_deletion():
-		_flying = null
+		_land()                                    # a hand has it: it is ordinary soap again when it is let go
 		return
 	_t += dt
 	var p := _flying

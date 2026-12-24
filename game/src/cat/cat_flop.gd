@@ -20,6 +20,7 @@ var fell_at := 0.0               ## hardest hit in this flop, metres per second
 var _skin := PhysicsMaterial.new()
 var _v := Vector3.ZERO
 var _quiet := 0.0
+var _over := Vector3.INF         ## the last place that was surely above the floor
 var _rng := RandomNumberGenerator.new()
 
 
@@ -65,6 +66,7 @@ func start(at: Transform3D, v: Vector3, w: Vector3) -> void:
 	collision_mask = World.SOLID | World.L_PROPS | World.L_HUMAN
 	global_transform = at
 	reset_physics_interpolation()
+	_over = Vector3.INF
 	_v = v.limit_length(CatStunt.FASTEST)
 	linear_velocity = _v
 	angular_velocity = w.limit_length(14.0)
@@ -103,6 +105,7 @@ func _room_for(at: Transform3D) -> Transform3D:
 ## In every tick while the cat is limp.
 func tick(dt: float) -> void:
 	_quiet -= dt
+	_stay_above()
 	gravity_scale = PULL * lerpf(1.0, 0.45, clampf(cat.light_bones, 0.0, 1.0))
 	_skin.friction = lerpf(SLIP, 0.02, clampf(cat.slick, 0.0, 1.0))
 	_skin.bounce = lerpf(0.12, 0.85, clampf(cat.rubber, 0.0, 1.0))
@@ -112,6 +115,18 @@ func tick(dt: float) -> void:
 	if v.length() < 0.8 or Engine.get_physics_frames() & 1 == 1: return             # it asks all things of the house, so every second tick
 	for p in Props.near(global_position + v * 0.07, 0.36):           # what stands frozen in its way must be awake when it comes
 		if p.freeze and not p.carried and (p.center() - global_position).dot(v) > 0.0: p.touch(&"cat")
+
+
+## Pulled or squeezed hard a body can be pressed through a floor. Between two ticks it never goes through one that carries it.
+func _stay_above() -> void:
+	var p := global_position
+	if _over != Vector3.INF and _over.distance_to(p) < 0.5:
+		var h := cat.ray(_over, p + Vector3.DOWN * 0.012, World.SOLID)
+		if not h.is_empty() and h.normal.y > 0.8 and h.position.y < _over.y:
+			p.y = h.position.y + THICK
+			global_position = p
+			linear_velocity.y = maxf(linear_velocity.y, 0.0)
+	_over = p
 
 
 func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:

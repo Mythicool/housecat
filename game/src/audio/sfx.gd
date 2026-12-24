@@ -58,6 +58,7 @@ class _Loop:
 	var up := 4.0                              ## fade per second, negative = goes away
 	var fresh := true
 	var once := false                          ## a spoken line: ends by itself
+	var moves := false                         ## the sound of something on its way: silent while the game is paused
 
 
 func _ready() -> void:
@@ -237,6 +238,7 @@ func _start(n: StringName, pos: Vector3, db: float, pitch: float, bright := 2000
 	var vary: float = row[5].get("vary", 0.03)
 	if pitch == 1.0 and row[5].has("climbs"): pitch *= RunSounds.lift()
 	var p := play_stream(take[0], take[1], row[4] + db + randf_range(-0.8, 0.8) * (1.0 if vary > 0.0 else 0.0), pos, pitch * randf_range(1.0 - vary, 1.0 + vary), _group(row))
+	if p and pos == Vector3.ZERO and String(n).begins_with("drum_"): p.bus = &"Music"          # the drums of a run belong to the band
 	if p and bright < space.dull: _shape(p, p.volume_db, bright)
 
 
@@ -315,6 +317,7 @@ func _begin(h: int, sound: StringName) -> void:
 	l.player.stream = take[0]
 	l.base = row[4] - take[1]
 	l.group = _group(row)
+	l.moves = sound in [&"rug_slide", &"slide_soft", &"robot", &"robot_rage", &"chair_whirr", &"unroll", &"toast_hover"]
 
 
 ## A finished stream that moves with a node (or stays at a Vector3) and ends by itself: a spoken line. own: loudness of the stream, loud: dB at one metre
@@ -405,6 +408,7 @@ func _run_loops(dt: float) -> void:
 			if l.player.bus != bus: l.player.bus = bus
 			_shape(l.player, l.player.volume_db, space.dull)
 		var want := l.base + l.db + l.level + linear_to_db(maxf(l.fade * l.fade, 0.0001))
+		if l.moves and World.state == &"paused": want = -90.0
 		l.player.volume_db = minf(want if l.fresh else lerpf(l.player.volume_db, want, minf(dt * 14.0, 1.0)), 6.0)
 		l.player.pitch_scale = clampf(l.pitch, 0.05, 4.0)
 		var first := l.fresh

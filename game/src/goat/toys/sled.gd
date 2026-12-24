@@ -1,6 +1,6 @@
 class_name Sled
 extends ToyBody
-## An open box or a basket with a cat in it. Curl up in it as before, then the stick ahead: the front paws paddle over the rim, and it goes. The stick turns it, Robin's shins stop it.
+## An open box or a basket with a cat in it. Get in with the key "use", then the stick ahead: the front paws paddle over the rim, and it goes. The stick turns it, Robin's shins stop it.
 ## A cat that jumps in at a run slides on with it. At more than 3 m/s into something hard the cat goes on alone. The jump key leaves it, and it slides on empty.
 ##   Sled.box(parent, at, size)          a cardboard box with open flaps
 ##   Sled.of(parent, at, title)          an empty one: call solid() and core() and give it its looks, then set `half`, `deck`, `ways`
@@ -21,7 +21,7 @@ var half := Vector2(0.28, 0.26)  ## of the floor
 var deck := 0.012                ## height of its floor
 var rim := 0.36
 var ways: Array[float] = [0.0, PI * 0.5, PI, -PI * 0.5]          ## how a cat may sit in it
-var words := "Curl up in the box"
+var words := "Get in the box"
 var light := 1.0                 ## kilograms without the cat
 var rider: Cat
 var gone := 0.0                  ## metres of this ride
@@ -39,9 +39,10 @@ var _jam := 0.0                 ## seconds of paddling without getting anywhere
 var nest: Nest
 
 
-## Asleep in it, until the stick says otherwise.
+## The key "use" sits down in it, ready to paddle. Held "rest" sleeps in it (_nap).
 class Nest extends Uses.Nest:
 	var sled: Sled
+	var naps := false
 	func can(cat: Cat) -> bool:
 		if sled.rider or sled.awake or sled.global_basis.y.y < 0.95: return false
 		spot = sled.seat(cat)
@@ -51,7 +52,12 @@ class Nest extends Uses.Nest:
 		if not Sled._told and sled.deck < 0.05:
 			Sled._told = true
 			Bus.thought.emit("Fits. And it slides.", 3.0)
+	func tick(cat: Cat, dt: float) -> bool:
+		if naps or time < 0.35: return super(cat, dt)
+		sled.mount.call_deferred(cat)
+		return false
 	func end(cat: Cat) -> void:
+		naps = false
 		if cat.mode == Cat.Mode.GROUND and cat.wish.length() > 0.4 and not Input.is_action_pressed(&"jump"): sled.mount.call_deferred(cat)
 
 
@@ -255,7 +261,9 @@ func _nap(cat: Cat) -> void:
 	_part(cat)
 	cat.get_off()
 	await get_tree().create_timer(0.25, true, true).timeout
-	if is_instance_valid(nest) and cat.mode == Cat.Mode.GROUND and not awake and nest.can(cat): cat.do_verb(nest.verb, nest)
+	if is_instance_valid(nest) and cat.mode == Cat.Mode.GROUND and not awake and nest.can(cat):
+		nest.naps = true
+		cat.do_verb(nest.verb, nest)
 
 
 ## The jump key.

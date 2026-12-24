@@ -212,6 +212,9 @@ func _physics_process(dt: float) -> void:
 		HELD: _slide(dt)
 		HEAD: _on_head(dt)
 		FLOOR:
+			if _t > 6.0 and is_in_group(&"mess") and Engine.get_physics_frames() % 30 != 0:          # it lies still: twice a second is enough to see if it can go back
+				cost_usec = 0
+				return
 			_calm = _calm + dt if _most_move() < 0.0016 else 0.0
 			if _calm > 0.5 or _t > 6.0:
 				if not is_in_group(&"mess"): add_to_group(&"mess")

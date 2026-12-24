@@ -18,6 +18,7 @@ const REACH := 0.35              ## from the nose to the thing
 const TUG := 28.0                ## newtons: what the legs of a cat can pull (CatGround._tug). At this strain is 1
 const JAW := 65.0                ## what the teeth hold then. It has to be more than the legs, or a running start would tear the cat off
 const HANG := 190.0              ## what the teeth hold when the cat hangs on them: more than its weight and a jerk
+const TOW := 70.0                 ## and when something tows it over the floor
 const WHIRL := 85.0              ## and while it turns round like a hammer thrower
 const TEAR := 0.9                ## metres between mouth and thing
 const RATE := 13.0               ## how fast mouth and thing come together, 1/s
@@ -237,6 +238,7 @@ func _pull(m: Vector3, off: Vector3, dt: float) -> void:
 	var most := HANG
 	if ground: most = maxf(WHIRL * spinning, JAW * minf(cat.heaviness(), 5.0))
 	elif grip.is_carried(): most = 60.0
+	elif cat.mode == Cat.Mode.FLOP and cat.stunt.limp.on_floor and grip.goes_alone(): most = TOW          # it lies on the floor: hard enough to come along, too weak to be pressed into a door frame
 	var j := want.length() / (wc + wt)
 	strain = lerpf(strain, clampf(j / dt / (HANG * 0.6 if not ground else TUG), 0.0, 1.0), 1.0 - exp(-10.0 * dt))
 	j = minf(j, most * dt)
