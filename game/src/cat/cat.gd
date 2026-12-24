@@ -456,7 +456,7 @@ func _stay_safe(dt: float) -> void:
 	var inside := not space.intersect_shape(_core, 1).is_empty()
 	_buried = _buried + 1 if inside else 0
 	var p := global_position
-	if p.y < -1.0 or absf(p.x) > 60.0 or absf(p.z) > 60.0 or p.y > 30.0 or _buried > (9 if mode == Mode.FLOP else 3):        # a real body finds its own way out of a tight place
+	if p.y < -1.0 or absf(p.x) > 60.0 or absf(p.z) > 60.0 or p.y > 30.0 or _buried > (9 if mode == Mode.FLOP else 3):        # a real body finds its own way out
 		var back := _safe[0]
 		push_warning("The cat was lost at %s and is back at %s" % [p, back.origin])
 		_buried = 0

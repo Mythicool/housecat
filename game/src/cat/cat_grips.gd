@@ -230,11 +230,25 @@ class Robot extends Grip:
 		if cat.mode == Cat.Mode.FLOP: cat.stunt.limp.collision_layer = World.L_CAT
 		else: cat.collision_layer = World.L_CAT
 
-	func end(_why: StringName) -> void: _hide(false)
+	func begin(b: CatBite) -> void:
+		super(b)
+		b.cat.stunt.limp.add_collision_exception_with(body)          # it would press a limp cat through the floor when it turns round
+
+	func end(_why: StringName) -> void:
+		_hide(false)
+		if is_instance_valid(body): bite.cat.stunt.limp.remove_collision_exception_with(body)
 
 	func tick(dt: float) -> void:
 		super(dt)
 		_hide(true)
+		if bite.cat.mode == Cat.Mode.FLOP:               # instead it pushes the cat aside
+			var l := bite.cat.stunt.limp
+			var way := l.global_position - body.global_position
+			way.y = 0.0
+			var deep := RobotVac.RADIUS + 0.075 - way.length()
+			if deep > 0.0 and way.length() > 0.001:
+				var n := way.normalized()
+				l.linear_velocity += n * maxf(minf(deep * 14.0, 1.5) - l.linear_velocity.dot(n), 0.0)
 		var r := body as RobotVac
 		if r.state != RobotVac.DOCK or bite.strain < 0.2 and bite.cat.mode != Cat.Mode.FLOP: return
 		_t += dt

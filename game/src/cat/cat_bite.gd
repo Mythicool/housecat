@@ -307,7 +307,7 @@ func _throw(g: CatGrips.Grip, why: StringName, whirl: float) -> void:
 	aim = Vector3(aim.x, 0.0, aim.z).normalized()
 	var a := flat.normalized().signed_angle_to(aim, Vector3.UP)
 	if absf(a) < deg_to_rad(75.0): flat = flat.rotated(Vector3.UP, clampf(a, -0.7, 0.7))
-	flat = flat.limit_length(FASTEST)
+	flat = flat.normalized() * clampf(flat.length(), 4.6 if whirl > 0.6 else 0.0, FASTEST)          # a whirl is worth something with a heavy carton too
 	g.fly(flat + Vector3.UP * (1.0 + flat.length() * 0.28))
 	Sfx.play(&"whoosh_flip", _anchor)
 	if cat.camera: cat.camera.kick(0.08)

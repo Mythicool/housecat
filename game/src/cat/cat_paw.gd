@@ -117,7 +117,7 @@ func _keys(dt: float, free: bool) -> void:
 		if _key < 0.0:
 			_key = 0.0
 			_held = 0.0
-			_used = false
+			_used = _taken                           # _air has just used this press: no swat when the key comes up
 		else: _key += dt
 		if _key > HOLD and not _used and mode == NONE and free and is_instance_valid(target) and target is Prop: _start_push()
 	else:
@@ -218,15 +218,20 @@ func _struck(side: int, at: Vector3) -> void:
 
 # --- in the air, in a run, and at things that fly ---
 
+var _taken := false
+
 func _air(dt: float, calm: bool) -> void:
 	_rest_air -= dt
+	_taken = false
 	_watch_rally(dt)
 	var press := Input.is_action_just_pressed(&"paw") and cat.listening()
+	if press and mode in [SWAT, BACK] and _rest_air <= 0.0 and _flying_near(): _end()          # the ball comes back faster than the paw
 	if press and _rest_air <= 0.0 and mode == NONE:
 		if not _may_bat(): return
 		if calm and _flying_near() == null: return                 # the quiet paw of before
 		_look_air = GRACE
 		_used = true
+		_taken = true
 		_rest_air = 0.20
 		if motion: motion.bat(null, _side(cat.global_transform * Vector3(0.02 * (1 if randf() < 0.5 else -1), 0.1, -0.3)))
 		Sfx.play(&"swat", cat.global_position + Vector3.UP * 0.2, -8.0, 1.2)

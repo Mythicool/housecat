@@ -387,9 +387,8 @@ func _air() -> void:
 		p.start_again()
 		p.freeze = false
 		p.linear_velocity = Vector3(randf_range(-0.4, 0.4), 1.4, randf_range(0.3, 1.0))
-		hold("jump")
-		await ticks(9)
-		release("jump")
+		cat.leap.fall(Vector3(0, 0, -0.5), 3.6)          # not the key: it would aim at the counter
+		await ticks(6)
 		var n := points.get(&"midair_bat", 0) as int
 		var near := [9.0, Vector3.ZERO]
 		await until(func() -> bool:
@@ -566,7 +565,7 @@ func _sock() -> void:
 	expect(got and tricks.has(&"sock") and p != null and p.kind == &"sock" and not (CatGrips.Sock.has_sock(r, 0) and CatGrips.Sock.has_sock(r, 1)), "the sock is in the mouth: %s, %s" % [bite.what, tricks])
 	await ticks(60)
 	_let_go()
-	await ticks(150)
+	await ticks(200)
 	CatGrips.new_socks()
 	expect(CatGrips.Sock.has_sock(r, 0) and CatGrips.Sock.has_sock(r, 1), "new socks in the morning")
 	tricks.clear()
@@ -574,8 +573,9 @@ func _sock() -> void:
 	await start(FREE)
 	hold("mouth")
 	await until(func() -> bool: return bite.on, 0.8)
-	r.walk([FREE + Vector3(0, 0, -0.42), FREE + Vector3(0.4, 0, -0.45), FREE + Vector3(2.6, 0, -0.6)])
+	r.walk([FREE + Vector3(0, 0, -0.42), FREE + Vector3(0.45, 0, -0.3), FREE + Vector3(0.5, 0, 0.9), FREE + Vector3(0.3, 0, 2.4)])
 	var down := await until(func() -> bool: return tricks.has(&"slip"), 5.0)
+	if not down: print("      can %s, on %s, last %.1f, posture %s, speed %.2f, low %s, bite %s, door %s" % [r.fall.can(), r.fall._on, r.fall.time - r.fall._last_at, r.motion.posture, r.speed, r.motion.low.at, bite.on, r.fall._in_door(r.global_position)])
 	expect(down, "a Robin who walks with a cat on the leg falls: %s, towed %.1f m" % [tricks, bite.towed])
 	_let_go()
 	await ticks(60)
@@ -789,3 +789,59 @@ func _bungee() -> void:
 	expect(Bungee.now == null, "no line is left")
 	if is_instance_valid(yarn): yarn.queue_free()
 var _post: Node3D
+
+
+## Milliseconds a tick, and the longest picture, while the teeth, the cloth and the line are at work.
+func _cost() -> void:
+	var c := TableCloth.now
+	var spent := func(seconds: float) -> Array:
+		var sum := 0.0
+		var most := 0.0
+		var n := 0
+		var long := 0.0
+		var last := Time.get_ticks_usec()
+		var end := Engine.get_physics_frames() + int(seconds * 60.0)
+		var tick := Engine.get_physics_frames()
+		while Engine.get_physics_frames() < end:
+			await get_tree().process_frame
+			var now := Time.get_ticks_usec()
+			long = maxf(long, (now - last) / 1000.0)
+			last = now
+			if Engine.get_physics_frames() == tick: continue
+			tick = Engine.get_physics_frames()
+			var one := (bite.cost_usec + (c.cost_usec if c and c.is_physics_processing() else 0)) / 1000.0
+			sum += one
+			most = maxf(most, one)
+			n += 1
+		return [sum / maxi(n, 1), most, long]
+	await clear(FREE, 2.0)
+	await start(FREE)
+	await ticks(60)
+	var rest: Array = await spent.call(3.0)
+	print("      nothing in the teeth: %.3f ms, at most %.2f, longest picture %.1f ms" % rest)
+	var p := Props.make(&"cushion", Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0, -0.36)), {}, false)
+	await ticks(15)
+	hold("mouth")
+	await until(func() -> bool: return bite.on, 0.8)
+	hold("left")
+	var whirl: Array = await spent.call(2.0)
+	print("      a cushion goes round: %.3f ms, at most %.2f, longest picture %.1f ms" % whirl)
+	_let_go()
+	await ticks(60)
+	if is_instance_valid(p): p.queue_free()
+	expect(rest[0] < 0.1 and whirl[0] < 1.0, "the teeth cost %.3f ms at rest and %.3f at work" % [rest[0], whirl[0]])
+	if c == null: return
+	c.state = TableCloth.LIES
+	c.lay()
+	await breakfast()
+	await start(Vector3(-5.5, 0.01, -3.25), -PI * 0.5)
+	hold("mouth")
+	await until(func() -> bool: return bite.on, 0.8)
+	hold("forward")
+	var cloth: Array = await spent.call(3.0)
+	_let_go()
+	print("      the cloth with the breakfast: %.3f ms, at most %.2f, longest picture %.1f ms" % cloth)
+	expect(cloth[0] < 1.6, "the cloth costs %.2f ms while it is pulled" % cloth[0])
+	expect(maxf(whirl[2], cloth[2]) < 50.0 or not World.args.has("quiet"), "no picture is longer than 50 ms: %.0f, %.0f" % [whirl[2], cloth[2]])
+	c.state = TableCloth.LIES
+	c.lay()
