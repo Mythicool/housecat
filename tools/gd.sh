@@ -13,3 +13,4 @@ while kill -0 $PID 2>/dev/null; do
 done
 [ "$R" = 0 ] && { wait $PID; R=$?; }
 clean_log "$LOG"; echo "[exit $R]"
+[ -z "$DESK" ] && echo "(New since 15:55, wish of the user: old tests, long lists, films to judge and new test files go to the test desk, Codex and Gemini do them:  bash tools/desk.sh  See the part Test desk in docs/briefs/COMMON.md)"; exit 0

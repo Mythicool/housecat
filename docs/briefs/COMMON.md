@@ -19,6 +19,24 @@
 - Windows of tests lie outside the screens and do not take the keyboard. `--show` puts one on the screen, do not use it.
 - A broken file of another session can make `t_boot` fail for a few minutes. Look whose file it is, load only your modules (`--mods=`), and try again later.
 
+## Test desk (from 2026-12-24, 15:55)
+The user: "push the tests to gemini and codex". **You build, the desk tests.** Codex writes tests and explains what is red, Gemini judges films, a script plays the game. It costs no Claude allowance.
+- You run yourself only what you need to go on: one short look at your own part after a step (about a minute), the live bench, `tools/check.sh`.
+- Everything else goes to the desk: the old tests that a brief names, the whole list of your own test, runs with many seeds, films that need a judgement, and new test files or parts.
+```
+bash tools/desk.sh H3 "The bag is new. What is red, and why?" --film shots/h3/bag.jpg <<'X'
+h3_goat 200 --auto=t_goat --mind
+h3_stunt 240 --auto=t_stunt --only=camera,slide
+X
+bash tools/desk.sh H3 --write game/tests/t_gadgets.gd "Part label: the label goes from paw to tail to Robin's sock to the robot, washing takes it off .." <<'X'
+h3_label 120 --auto=t_gadgets --mind --only=label
+X
+```
+- It returns at once and prints the path of the answer. Do not wait: begin the next part, and read the answer when it is there (`until [ -f <answer> ]; do sleep 5; done; cat <answer>` in the background tells you). Tags are your own, they must not be used twice at the same time.
+- A test file belongs to one writer at a time: while Codex writes it, leave it alone.
+- Codex is often right and sometimes wrong. Look at the line that it names before you repair, and repair the game, not the test, when the game is wrong.
+- All old tests run every hour or so on a clean copy of the last commit, the main session does that. What is red there lands in `docs/reviews/open_faults.md` with an owner. So you need not prove the old tests of your brief yourself: name in your report which ones the desk has shown green.
+
 ## The nonsense (G1 to G9, from 2026-12-24)
 - The plan is `docs/plans/G_PLAN.md`, your brief is `docs/briefs/G<number>.md`. The user wants "features that are fun to play, somewhat like Goat Simulator but for cats". Judge everything you build by one question: would you press the key again?
 - Only Claude agents build. Codex and Gemini may be asked for a review: once in each package show your best film sheet to Gemini (`tools/ask_gemini.sh`, "What looks wrong, what is not funny?").
