@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-24, G2 Robin loses their balance
+- Built: `HumanFall` (when, why, which kind), `HumanMotionFalls` (sit down, windmill, skate, get up), `HumanRodeo` (the cat climbs up and drives), `MindSlapstick` (scenes pratfall, flinch, claws, rodeo, stunt, chase). `Human.slip(cause, push)` is the door for others.
+- Decision: the cat sits on Robin's head, not on the shoulders. It reads as a fur hat from every side, and the player looks ahead while steering. The view swings behind Robin. Ahead on the stick is faster, back is slower.
+- Decision: puddles roll the dice as in the brief, with the whole foot. Rolling things and soap only count when the cat has moved them. Robin walks round 45 percent of the big puddles they see, never with full hands, in a chase or blind.
+- Decision: in narrow places only the windmill has room, so there the same kind can come twice in a row (3 of 22).
+- Gemini: "a polite sit-down". Since then the foot goes first, legs above the hips, a jerk when the mug breaks, a hand on the back.
+- Proof: `t_slapstick` all 12 parts, 55 checks ok. `t_human_motion` (without cost, cat, speed), `t_human_way` (trip doors mug cat arm sees), `t_mind` words ears reach cost, `t_boot --mind` ok. Mind 0.019 ms, motion 0.37 ms a picture.
+- Not ok: `t_mind --only=scenes --list=stare` fails, also with Robin's code from before G2. It was ok on 6539531. So it comes from another package, perhaps the new bowl on the coffee table.
+- Weak: the coffee in the air is hardly seen, `slip_whistle` and `bonk` are silent, applause is a high thud. A thrown broom lies there until somebody takes a broom.
+
 ## 2026-12-24, G4 things that throw the cat, and things that carry it
 - Built (`src/goat/toys`): `Toaster`, `Cucumber`, `SwivelChair`, `Sled` (every open box and the laundry basket), `SaladBowl` (kitchen counter, coffee table). `ToyBody` is the base of all that moves: fixed furniture at rest, a real body in motion, it hovers on rays, leaves doorways, tells Robin's map, is saved, and is back in the next morning.
 - Decision: toaster in front of the cupboards, 6.6 m/s, and the stick is worth more above 1.95 m, or nobody would land on them. Cucumber: 1.4 s without a look instead of 2, 1.25 m instead of 0.8. The bowl is of wood, so it never breaks. No free spin from the toaster: half a turn ended as a splat.

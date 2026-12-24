@@ -26,7 +26,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T19 | Robin on time (day part of `t_mind`), three days in a row, an event before 9 in the morning, the first five minutes once more in one piece | `src/human/mind*`, `src/sim` | T13 | open |
 | G0 | Goat Simulator for cats: plans of Codex, Gemini and Claude merged (`docs/plans/G_PLAN.md`), shared base (signals, keys, `launch flop ride`, `src/goat`) | core, `src/goat/boot.gd` | T13 | done |
 | G1 | The body without dignity: limp, turning over, trampolines, wall kicks, belly slide, camera | `src/cat` without paw, mouth, use | G0 | done, see STATE in `docs/briefs/G1.md` |
-| G2 | Robin slips, is climbed and steered, applauds, chases | `src/human` | G0 | running |
+| G2 | Robin slips, is climbed and steered, applauds, chases | `src/human` | G0 | done, see STATE in `docs/briefs/G2.md` |
 | G3 | The judge: runs, strip of paper, slow motion, records, dares, wishes, diary, hints | `src/goat/tricks`, `src/sim`, `src/ui` | G0 | done |
 | G4 | Toaster, cucumber, office chair, box sled, salad bowl | `src/goat/toys`, their furniture | G0 | done, see STATE in `docs/briefs/G4.md` |
 | G0b | Shared base for round two: scenes from outside, weight, pace, floating, claimed things, end of all spells, moods of the light, a second voice | core, one hook in each module | G1 to G4 | open |
