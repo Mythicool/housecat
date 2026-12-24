@@ -568,6 +568,7 @@ func _part_pairs() -> void:
 	for a: String in firsts:
 		var bad := []
 		var dead := []
+		var not_now := []                                 # refused in the middle of the first, and that is the answer to it
 		for b: String in thens:
 			if a == b: continue
 			await _fresh(rug)
@@ -579,6 +580,7 @@ func _part_pairs() -> void:
 				break
 			await bot.ticks(24)
 			var second := await _begin(b)
+			if not second: not_now.append(b)
 			await bot.ticks(30)
 			_undo(b)
 			_undo(a)
@@ -595,7 +597,7 @@ func _part_pairs() -> void:
 			if t > 4.0: left.append("%.0f s until it stood" % t)
 			if not left.is_empty(): bad.append("%s%s: %s" % [b, "" if second else " (did not begin)", left])
 		expect(dead.is_empty(), "%s begins" % a)
-		expect(bad.is_empty(), "%s, and in the middle of it the %d others" % [a, thens.size() - 1])
+		expect(bad.is_empty(), "%s, and in the middle of it the %d others. %d began, refused were %s" % [a, thens.size() - 1, thens.size() - 1 - not_now.size(), not_now])
 		for w: String in bad: print("        %s + %s" % [a, w])
 
 

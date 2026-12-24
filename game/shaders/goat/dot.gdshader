@@ -8,9 +8,9 @@ float grain(vec2 p) { return fract(sin(dot(floor(p), vec2(12.99, 78.23))) * 4375
 void fragment() {
 	float r = length(UV * 2.0 - 1.0);
 	float speck = 0.80 + 0.4 * grain(UV * 70.0 + floor(TIME * 14.0) * 3.0);
-	float core = smoothstep(0.24, 0.17, r);
+	float core = smoothstep(0.30, 0.22, r);
 	float hot = smoothstep(0.11, 0.02, r);
 	float glow = pow(max(1.0 - r, 0.0), 2.6);
-	ALBEDO = mix(vec3(1.6, 0.0, 0.006) * speck, vec3(2.4, 0.10, 0.07), hot) * gain;
+	ALBEDO = mix(vec3(0.55, 0.0, 0.004) * speck, vec3(0.95, 0.03, 0.03), hot) * gain;          // brighter than this the picture makes it pink
 	ALPHA = clamp(max(core, glow * 0.62), 0.0, 1.0);
 }
