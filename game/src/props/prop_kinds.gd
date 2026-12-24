@@ -67,7 +67,7 @@ const HOLDS := {
 	"water": [&"water", 0.20], "tea": [&"tea", 0.18], "coffee": [&"coffee", 0.18], "milk": [&"milk", 0.40], "cereal": [&"milk", 0.12], "corn flakes": [&"cereal", 0.25],
 	"flour": [&"flour", 0.40], "sugar": [&"sugar", 0.40], "rice": [&"rice", 0.40], "oats": [&"oats", 0.40], "pasta": [&"pasta", 0.40], "beans": [&"beans", 0.40], "lentils": [&"lentils", 0.40],
 	"honey": [&"honey", 0.25], "nuts": [&"nuts", 0.15], "corn": [&"corn", 0.30], "soil": [&"soil", 0.50], "shells": [&"shells", 0.10], "buttons": [&"buttons", 0.10], "soda crystals": [&"sugar", 0.25],
-	"wine": [&"wine", 0.16], "perfume": [&"water", 0.03], "glitter": [&"water", 0.08], "egg": [&"egg", 0.05],
+	"wine": [&"wine", 0.16], "perfume": [&"water", 0.03], "glitter": [&"water", 0.08], "egg": [&"egg", 0.05], "suds": [&"suds", 0.12],
 }
 
 

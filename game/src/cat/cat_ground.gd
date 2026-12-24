@@ -160,7 +160,7 @@ func _begin_slide() -> void:
 func _slide(dt: float) -> void:
 	var v := vel.length()
 	var smooth: float = GRIP.get(cat.floor_surf, 14.0)
-	if v < 0.7 or slid > SLIDE_FAR * 1.6 or cat.acts.is_busy():
+	if v < 0.7 or slid > SLIDE_FAR * (1.6 + 0.7 * clampf(cat.slick, 0.0, 1.0)) or cat.acts.is_busy():
 		end_slide()
 		return
 	var hold := (_brake if smooth < 14.0 else 14.0) * (1.0 - 0.8 * clampf(cat.slick, 0.0, 1.0))

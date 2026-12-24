@@ -6,6 +6,7 @@ extends RefCounted
 ## colour, how thick (0 clear .. 1 milk), seconds until it is dry
 const LIQUIDS := {
 	&"water": [Color(0.5, 0.5, 0.5), 0.0, 170.0], &"tea": [Color(0.26, 0.10, 0.025), 0.62, 320.0], &"coffee": [Color(0.075, 0.032, 0.014), 0.86, 420.0], &"milk": [Color(0.94, 0.93, 0.89), 0.97, 420.0],
+	&"suds": [Color(0.78, 0.86, 0.90), 0.30, 260.0],          # shampoo, washing-up liquid. Slick, see SoapSlide
 	&"honey": [Color(0.66, 0.31, 0.03), 0.80, 900.0], &"wine": [Color(0.17, 0.010, 0.030), 0.85, 420.0], &"egg": [Color(0.93, 0.88, 0.66), 0.42, 600.0], &"soup": [Color(0.72, 0.30, 0.08), 0.92, 600.0],
 }
 const COUNT := {&"soil": 900, &"sugar": 900, &"flour": 700, &"rice": 1300, &"oats": 1000, &"cereal": 230, &"pasta": 170, &"beans": 260, &"lentils": 1300, &"corn": 420, &"nuts": 34, &"shells": 18, &"buttons": 44}
