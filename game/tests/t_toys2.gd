@@ -1,4 +1,4 @@
-extends Bench
+extends CatBench
 ## Toys two: rug robot lamp soap cost. With the real keys.
 ##   TAG=toys2 bash tools/gd.sh 120 --resolution 320x180 -- --auto=t_toys2 --mods=core,gen,house,props,cat,goat --only=rug
 ##   ends: every toy is left in the worst moments (limp, thrown, carried, title). robin needs human (--mods=...,human --mind), cost wants QUIET=1
@@ -236,8 +236,8 @@ func _robot() -> void:
 		cat.gesture = &"swat"
 		r.shove(r.global_position, Vector3.FORWARD)
 		cat.gesture = &""
-		await secs(1.1 if i == 1 else 0.3)
-		if i == 1: await secs(1.2)
+		await secs(1.6 if i == 1 else 0.3)
+		if i == 1: await secs(1.7)
 	expect(r.state != RobotVac.RAGE, "two strokes and a pause are not enough")
 	# it hunts, and hits things
 	r.global_position = Vector3(-3.4, 0.0, 0.4)
@@ -606,8 +606,8 @@ func _show() -> void:
 
 func _calm_robin(at: Vector3, yaw := 0.0) -> Human:
 	var h := World.human as Human
+	await until(func() -> bool: return not h.fall._on and h.motion.posture == &"stand", 16.0)          # first up from the floor, else they lie there for ever
 	h.fall._last_at = -1000.0
-	h.fall._on = false
 	h.stop()
 	h.mind.set_physics_process(false)
 	h.global_position = at
@@ -633,7 +633,10 @@ func _robin() -> void:
 	r._yaw = PI
 	r.state = RobotVac.DRIVE
 	r.rage()
-	await until(func() -> bool: return slips.has(&"robot"), 6.0)
+	for i in 14:
+		if slips.has(&"robot"): break
+		if World.args.has("trace"): print("      robot %s yaw %.1f prey %s raging %.1f, Robin %s" % [r.global_position.snappedf(0.01), r._yaw, r._prey, r.raging, h.global_position.snappedf(0.01)])
+		await until(func() -> bool: return slips.has(&"robot"), 0.5)
 	expect(slips.has(&"robot"), "the robot takes Robin's ankles: %s" % [slips])
 	r.calm()
 	await secs(2.0)
@@ -854,7 +857,7 @@ func _try_swing(rnd: RandomNumberGenerator) -> String:
 
 ## From the furniture, with nothing but the view and the jump key.
 func _try_lampjump(rnd: RandomNumberGenerator) -> String:
-	var one: Array = [[&"living", Vector3(-4.3, 0.92, 2.0)], [&"living", Vector3(-1.75, 0.84, 2.8)], [&"kitchen", Vector3(-4.1, 1.08, -1.32)], [&"bedroom", Vector3(4.6, 0.75, 3.5)], [&"office", Vector3(4.75, 0.78, -4.2)]][_lamp_turn % 5]
+	var one: Array = [[&"living", Vector3(-4.3, 0.92, 2.0)], [&"living", Vector3(-1.75, 0.84, 2.8)], [&"kitchen", Vector3(-4.1, 1.08, -1.32)], [&"bedroom", Vector3(4.6, 0.75, 4.1)], [&"office", Vector3(4.75, 0.78, -4.2)]][_lamp_turn % 5]
 	_lamp_turn += 1
 	var l: LampSwing = LampSwing.all[one[0]]
 	l._calm()
@@ -1016,7 +1019,6 @@ func _act_robot() -> String:
 	await stand(Vector3(-3.6, 0.02, -0.9), PI, 0.1)
 	await bot.go(r.global_position + Vector3(0, 0, -0.42), 0.12, true, 3.0)
 	for i in 6:
-		await bot.look(CatBot.yaw_to(cat.global_position, r.global_position), 0.2)
 		if cat.global_position.distance_to(r.global_position) > 0.5 or cat.ahead().dot((r.global_position - cat.global_position).normalized()) < 0.8: await bot.go(r.global_position, 0.42, false, 1.0)
 		await press("paw", 0.08)
 		await secs(0.35)

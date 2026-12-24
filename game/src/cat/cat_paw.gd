@@ -16,7 +16,7 @@ const STROKE := 0.125            ## one push of the paw, then it is taken back a
 enum { NONE, SWAT, PUSH, BACK }
 const AIR_REACH := 0.62          ## the paw in the air helps the player: the best thing within this and CONE
 const CONE := 0.12               ## cosine of the angle to the view or to the nose
-const GRACE := 0.12              ## seconds that a paw that has hit nothing goes on looking
+const GRACE := 0.22              ## seconds that a paw that has hit nothing goes on looking
 const BAT := Vector2(5.0, 8.0)   ## metres per second of a thing that is hit in flight: heavy, light
 const MORE := 1.5                ## and so much more for every hit before it lies still
 const FASTEST := 12.0
@@ -212,9 +212,22 @@ func _struck(side: int, at: Vector3) -> void:
 		swatted.emit(p, at)
 		return
 	var hit := cat.ray(cat.global_transform * Vector3(0, 0.15, -0.05), cat.global_transform * Vector3(0, 0.14, -0.42), World.SOLID | World.L_HUMAN | World.L_INTERACT)
-	if hit.is_empty(): hit = cat.ray(cat.global_transform * Vector3(0, 0.16, -0.05), cat.global_transform * Vector3(0, 0.045, -0.44), World.SOLID | World.L_HUMAN | World.L_INTERACT)          # something low: the robot
+	if hit.is_empty(): hit = _low_thing()
 	if not hit.is_empty() and hit.collider.has_method(&"shove"): hit.collider.call(&"shove", hit.position, way * 0.35)
 	swatted.emit(hit.get("collider"), at)
+
+
+## Something low that feels a paw, a little beside the middle too: the robot.
+func _low_thing() -> Dictionary:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var s := SphereShape3D.new()
+	s.radius = 0.15
+	q.shape = s
+	q.transform.origin = cat.global_transform * Vector3(0, 0.10, -0.34)
+	q.collision_mask = World.SOLID | World.L_INTERACT
+	for h: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 8):
+		if h.collider is RobotVac: return {"collider": h.collider, "position": q.transform.origin}
+	return cat.ray(cat.global_transform * Vector3(0, 0.16, -0.05), cat.global_transform * Vector3(0, 0.045, -0.44), World.SOLID | World.L_HUMAN | World.L_INTERACT)
 
 
 # --- in the air, in a run, and at things that fly ---
@@ -229,7 +242,7 @@ func _air(dt: float, calm: bool) -> void:
 	if press and mode in [SWAT, BACK] and _rest_air <= 0.0 and _flying_near(): _end()          # the ball comes back faster than the paw
 	if press and _rest_air <= 0.0 and mode == NONE:
 		if not _may_bat(): return
-		if calm and _flying_near() == null: return                 # the quiet paw of before
+		if calm and _flying_near() == null and not _comes(): return                 # the quiet paw of before
 		_look_air = GRACE
 		_used = true
 		_taken = true
@@ -288,6 +301,15 @@ func _best_in_air(only_flying := false) -> Prop:
 		top = score
 		best = p
 	return best
+
+
+## Something flies at the cat and will be here within GRACE: the hand was only early.
+func _comes() -> bool:
+	var from := cat.global_transform * Vector3(0.0, 0.17, -0.10)
+	for p in Props.near(from, 1.8):
+		if p.carried or p.is_broken or not flies(p): continue
+		if (p.center() + (p.linear_velocity - cat.velocity) * GRACE * 0.9).distance_to(from) < AIR_REACH: return true
+	return false
 
 
 func _flying_near() -> Prop: return _best_in_air(true)

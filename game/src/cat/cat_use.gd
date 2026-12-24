@@ -5,9 +5,12 @@ extends Node
 
 signal changed(best: Interact)
 
+const EARLY := 0.5
+
 var cat: Cat
 var best: Interact
 var _wait := 0
+var _early := 0.0                          ## the key came a little before the thing was in reach, or in a run: it still counts for so long
 var _own: Array[Interact] = []             ## not hanging on a thing: scratching what is in front, kneading what is below
 var _q := PhysicsShapeQueryParameters3D.new()
 
@@ -29,7 +32,7 @@ func words() -> String:
 	return best.prompt if is_instance_valid(best) else ""
 
 
-func _physics_process(_dt: float) -> void:
+func _physics_process(dt: float) -> void:
 	_wait -= 1
 	var busy := cat.acts.is_busy()
 	if _wait <= 0:
@@ -37,15 +40,27 @@ func _physics_process(_dt: float) -> void:
 		var was: Variant = best
 		best = null if busy or cat.mode != Cat.Mode.GROUND or cat.locked or cat.stalking or cat.holding or absf(cat.speed) > 1.6 else _find()
 		if not is_same(was, best): changed.emit(best)
-	if not Input.is_action_just_pressed(&"use") or World.state != &"playing": return
-	if busy: cat.acts.stop()
-	elif is_instance_valid(best) and best.can(cat): cat.do_verb(best.verb, best)
+	_early -= dt
+	if World.state != &"playing":
+		_early = 0.0
+		return
+	if Input.is_action_just_pressed(&"use"):
+		if busy:
+			cat.acts.stop()
+			return
+		_early = EARLY
+	if _early > 0.0 and not busy and not is_instance_valid(best) and Engine.get_physics_frames() % 3 == 0 and cat.mode == Cat.Mode.GROUND and not cat.locked and not cat.stalking and not cat.holding and absf(cat.speed) < 2.2:
+		best = _find(0.75)                     # whoever ran at it has pushed it away a little: the cat walks up to it
+	if _early <= 0.0 or busy or not is_instance_valid(best) or best.can(cat) != true: return
+	_early = 0.0
+	cat.do_verb(best.verb, best)
 
 
-func _find() -> Interact:
-	var nose := cat.global_transform * Vector3(0, 0.10, -0.18)
+func _find(far := 0.36) -> Interact:
+	var nose := cat.global_transform * Vector3(0, 0.10, -0.18 if far < 0.5 else -0.45)
+	(_q.shape as SphereShape3D).radius = far
 	_q.transform.origin = nose
-	var list := _own.duplicate()
+	var list := _own.duplicate() if far < 0.5 else []
 	for h: Dictionary in cat.space.intersect_shape(_q, 16):
 		if h.collider is Interact: list.append(h.collider)
 	var aim := cat.view_dir()

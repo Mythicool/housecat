@@ -252,7 +252,8 @@ func _throw() -> void:
 		var spin := absf(cat.turn)
 		var still := bite.on
 		release("mouth")
-		await ticks(3)
+		await until(func() -> bool: return not bite.on, 0.5)          # the key arrives with the next picture, not with the next tick
+		await ticks(1)
 		var v := p.linear_velocity.length() if is_instance_valid(p) else 0.0
 		release("left")
 		await ticks(70)
