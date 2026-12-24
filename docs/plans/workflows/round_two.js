@@ -56,6 +56,14 @@ You work alone and to the end. Nobody answers questions, so ask none, show no ca
 
 Your last answer is the report in the given form. It is read by the main session: facts, names, numbers. Say plainly what does not work.`
 
+// args: { skipBase: true } starts all four from the beginning.
+// { skipBase: true, goon: true, only: ["G5", "G7"], done: ["G6"], extra: { G5: "..." } } goes on with packages whose agents were cut off by the limit.
+const only = args && args.only
+const done = (args && args.done) || []
+const more = p => !(args && args.goon) ? '' : `
+
+You are not the first: the agent before you was cut off by the limit in the middle of the work. So do not begin again. Read STATE at the end of docs/briefs/${p.id}.md, "git log --oneline --grep=^${p.id}", and "git status --short" with "git diff" of your files: changes there without a commit are the last work of that agent, and now they are yours. Finish or repair them, do not throw them away. Then go on with the first part of the brief that is not done. These packages are finished and nobody works on them now: ${done.length ? done.join(', ') : 'none'}.${args.extra && args.extra[p.id] ? `\nFrom the main session: ${args.extra[p.id]}` : ''}`
+
 let hooks = null
 if (!(args && args.skipBase)) {
   phase('Base')
@@ -65,8 +73,8 @@ if (!(args && args.skipBase)) {
 }
 
 phase('Build')
-const reports = await parallel(PACKAGES.map(p => () =>
-  agent(prompt(p), { label: `${p.id} ${p.owns.split(' ')[0]}`, phase: 'Build', schema: REPORT, effort: 'high' })
+const reports = await parallel(PACKAGES.filter(p => !only || only.includes(p.id)).map(p => () =>
+  agent(prompt(p) + more(p), { label: `${p.id} ${p.owns.split(' ')[0]}`, phase: 'Build', schema: REPORT, effort: 'high' })
     .then(r => { log(r ? `${p.id} is back: ${r.finished.length} parts done, ${r.not_finished.length} open` : `${p.id} ended without a report`); return { id: p.id, report: r } })
 ))
 return { base: hooks, reports: reports.filter(Boolean) }
