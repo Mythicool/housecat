@@ -76,7 +76,7 @@ func opened(can: Node3D, who: StringName) -> void:
 		var far := cat().global_position.distance_to(can.global_position)
 		Sfx.play(&"can_open", can.global_position, 6.0 if who == &"human" else 0.0)
 		if far > 3.0: Sfx.play(&"can_open", cat().global_position.move_toward(can.global_position, 0.9) + Vector3.UP * 0.4, -5.0, 0.94)          # these ears hear it through every wall
-	if rest > 0.0: return
+	if rest > 0.0 or cat().mode == Cat.Mode.CARRIED or cat().acts.pose() == &"sleep": return
 	what = can
 	by = who
 	left = WINDOW

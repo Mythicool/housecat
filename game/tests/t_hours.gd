@@ -173,6 +173,7 @@ func _carry() -> void:
 	expect(good and cat.holding == toy and toy.global_position.distance_to(cat.global_position) < 0.6, "it comes along in the mouth")
 	expect(toy.room == Props.room_of(toy.global_position), "and is in its new room: %s" % toy.room)
 	var here := stuck.filter(func(p: Prop) -> bool: return is_instance_valid(p) and p.global_position.distance_to(cat.global_position) < 0.9 and p.room == Props.room_of(p.global_position))
+	for p: Prop in stuck: if not p in here: print("    ", p.kind, " ", p.global_position.snappedf(0.01), " ", p.room, " ", Props.room_of(p.global_position), " ", p.claimed_by)
 	expect(not stuck.is_empty() and here.size() == stuck.size(), "so does the fur: %d of %d" % [here.size(), stuck.size()])
 	if run: expect(run.has(&"flip") and run.has(&"quantum"), "one run in two rooms")
 	fur._shoot(1.0)
