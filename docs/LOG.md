@@ -17,6 +17,7 @@
 - Repaired: a folded carpet was forgotten for two minutes when something came between Robin and it. Robin did not flee from the angry robot when they had to get up first.
 - `t_toys2` robin: three red checks were faults of the test. It set the place of Robin by hand, and they walked on to where they were going.
 - Saving: `t_days --only=mid` leaves and opens the life in the middle of 27 states, `--only=old` opens lives from before the nonsense, with holes, and half a file.
+- Three days in a row with nonsense every two hours (`t_days --only=days`, clock ten times as fast): 37 nodes less and 2 things more than after the first night, nothing under the floor, outside or in the air, no sound left on.
 - Decision: the chore "look for the quiet cat" comes at most every 170 s, and never shortly before the next part of the day.
 - Lesson: `Human.global_position = x` does not move Robin for long. Use `teleport`.
 
