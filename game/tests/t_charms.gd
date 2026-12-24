@@ -635,7 +635,7 @@ func _part_pairs() -> void:
 		await tap()
 		await bot.ticks(100)
 		var t := words().duplicate()
-		charms.end_all(&"test")
+		own(9)                                    # rubber works as long as it is worn
 		await bot.ticks(2)
 		var left := clean()
 		expect(began and not t.is_empty() and left.is_empty(), "%s (%s): %s %s" % [charms.pairs.title(Array(k.split("+"))), k, t.slice(0, 5), left])
@@ -669,6 +669,7 @@ func _part_seams() -> void:
 			(ways[w] as Callable).call()
 			await bot.ticks(20)
 			if w in ["limp", "thrown", "riding", "teleport"]: charms.end_all(&"test")
+			if row.has("rubber"): own(9)
 			await bot.ticks(3)
 			var left := clean()
 			if not left.is_empty(): bad.append("%s: %s" % [w, left])

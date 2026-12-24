@@ -81,7 +81,11 @@ func use(ids: Array) -> bool:
 		"thunder+toast": _wait = 0.45
 		"dot+thunder": _wait = 0.9
 		"heavy+toast": _wait = 1.9
-		"dot+heavy": _wait = 0.4
+		"dot+heavy":
+			_wait = 0.4
+			_ball = Vector3.INF
+		"dot+toast": _wait = 3.0
+		"dot+rubber": _wait = 1.2
 	return true
 
 
@@ -91,7 +95,7 @@ func _with(k: String, id: StringName, o: Dictionary) -> Dictionary:
 	if id == &"dot" and k in ["dot+toast", "dot+rubber"]:
 		var v := charms.cat.view_dir()
 		_ball = charms.cat.global_position + Vector3.UP * 0.05
-		_speed = Vector3(v.x, 0.0, v.z).normalized() * 2.3
+		_speed = Vector3(v.x, 0.0, v.z).normalized() * 2.8
 		_angle = 0.0
 		more["ride"] = _circle if k == "dot+toast" else _roll
 	if id == &"static" and k == "dot+static": more["about"] = func() -> Vector3: return _c(&"dot").get("spot") + Vector3.UP * 0.12
@@ -125,15 +129,21 @@ func tick(dt: float) -> void:
 	if _wait > 0.0:
 		_wait -= dt
 		if _wait <= 0.0: _by_itself()
-	if not _works() and _wait <= 0.0: end(&"")
+	if on != "" and not _works(): end(&"")
 
 
 func _by_itself() -> void:
+	if not _works(): return
 	match on:
 		"thunder+toast": _boost()
 		"dot+thunder": _call()
 		"heavy+toast": _drop()
 		"dot+heavy": _press()
+		"dot+rubber": _c(&"dot").trick("The dot that got away", 10)
+		"dot+toast":
+			_wait = 3.0
+			_count += 1
+			_c(&"dot").trick("Merry-go-round", 15 + 5 * _count)
 
 
 # --- what is new about them ---
@@ -203,7 +213,8 @@ func _press() -> void:
 	_ball = at
 	_count += 1
 	_c(&"heavy").call(&"quake", 0.7, at)
-	if _count % 3 == 0: d.trick("The heavy dot", 10 + 2 * _count)
+	if World.human and World.human.has_method(&"slip") and Vector2(at.x - World.human.global_position.x, at.z - World.human.global_position.z).length() < 0.45: World.human.call(&"slip", &"shake", (World.human.global_position - at) * 1.5)
+	if _count % 3 == 1: d.trick("The heavy dot", 10 + 2 * _count)
 
 
 func _fling() -> void:
@@ -231,10 +242,11 @@ func _roll(dt: float) -> Variant:
 	if not hit.is_empty():
 		var n: Vector3 = hit.normal
 		n = Vector3(n.x, 0.0, n.z).normalized() if absf(n.y) < 0.9 else -_speed.normalized()
-		_speed = _speed.bounce(n).rotated(Vector3.UP, randf_range(-0.25, 0.25)).normalized() * minf(_speed.length() * 1.05, 3.4)
+		_speed = _speed.bounce(n).rotated(Vector3.UP, randf_range(-0.25, 0.25)).normalized() * minf(_speed.length() * 1.05, 4.2)
 		_speed.y = 0.0
 		_count += 1
 		Toys.sound(&"dot_blip", &"tick", _ball, 0.0, 1.0 + 0.1 * (_count % 6))
+		if _count % 3 == 1: _c(&"dot").trick("The dot that got away", 10 + 3 * _count)
 		return _ball + Vector3.DOWN * 0.045
 	_ball += step
 	var low := charms.cat.ray(_ball, _ball + Vector3.DOWN * 0.3)
