@@ -60,7 +60,7 @@ func setup(of_kind: StringName, o: Dictionary) -> void:
 	collision_mask = World.L_WORLD | World.L_FURNITURE | World.L_PROPS | World.L_CAT | World.L_HUMAN | World.L_PAW | World.L_DEBRIS
 	contact_monitor = true
 	max_contacts_reported = 4
-	continuous_cd = size[size.min_axis_index()] < 0.03
+	continuous_cd = true                         # at 15 m/s a mug moves 25 cm in one tick, that is through a wall
 	angular_damp = 0.4 if row[2] in ["ball", "roll"] else 0.1
 	linear_damp = 0.05
 	set_meta("surf", surf)
