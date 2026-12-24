@@ -2,7 +2,7 @@ extends CatBench
 ## The whole game, played by a bot (WholeBot) with real keys, a real Robin and the screen. It writes a timeline of everything new and looks for what breaks.
 ##   TAG=whole bash tools/gd.sh 80 --resolution 1280x720 -- --auto=t_whole --mind --ui --from=9 --minutes=1          real time
 ##   FPS=60 bash tools/side.sh <<< "wh1 300 --auto=t_whole --mind --ui --fast --fps=0 --from=7 --minutes=180"        fast: 180 minutes on the clock of the house (3 real minutes without naps)
-## Parts instead of play (--only=): list (all things to use), wishes (every wish, played), events (bath day, vet, baking), doors, holes, push, where (the marks of the key "sense")
+## Parts instead of play (--only=): list (all things to use), wishes (every wish, played), events (bath day, vet, baking), doors, holes, push, where (the marks of the key "sense"), speed (QUIET=1, --resolution 2560x1440 --fps=0)
 ## The first minutes of a new person from the title on, in real time, one picture every 15 seconds: --only=first --title --ui --mind --minutes=5 (minutes of a real clock)
 ## --seed=3 another person, --load what the processor does, --log every aim, --line the timeline, --day=2, --snap one picture every 15 seconds
 
@@ -313,6 +313,47 @@ func _part_where() -> void:
 		else: print("    %s: %s" % [w[0], ", ".join(l.map(func(a: Array) -> String: return "%s %s" % [a[1], CatWatch.v(a[0])]))])
 	expect(none.all(func(id: String) -> bool: return id in NOWHERE), "places for the nose, none for: %s" % ", ".join(none))
 const NOWHERE := ["top", "highseat", "jumps", "wallkick", "hide", "still", "wash", "pounce", "hit", "rooms", "laps", "zoom2", "nightwatch", "sneak", "songnight", "flood"]
+
+
+## Speed with everything on: the bot plays in the morning and in the evening kitchen, the tree falls, gifts come. QUIET=1, 2560 x 1440, --fps=0.
+func _part_speed() -> void:
+	await secs(3.0)
+	await _speed("morning, the bot plays", 9.3, func() -> void: bot.play(seconds + 9.0), 9.0)
+	World.clock.set_time(18.3)
+	cat.teleport(Vector3(-3.0, 0.02, -2.6), 0.9)
+	await secs(3.0)
+	await _speed("evening kitchen, looking round", 0.0, func() -> void:
+		for i in 300:
+			mouse(Vector2(9.0, 0.0))
+			await wait(1), 5.0)
+	cat.teleport(Vector3(-2.4, 0.02, 2.4), 3.8)
+	await secs(1.5)
+	await _speed("the tree falls", 0.0, func() -> void: FirTree.now._begin_fall(), 6.0)
+	await _speed("two gifts come", 0.0, func() -> void:
+		Gifts.give("box2")
+		Gifts.give("tunnel"), 4.0)
+
+
+func _speed(what: String, hour: float, begin: Callable, long: float) -> void:
+	if hour > 0.0: World.clock.set_time(hour)
+	await secs(0.5)
+	var vp := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	var list: Array[float] = []
+	var gpu := 0.0
+	var t0 := Time.get_ticks_usec()
+	var last := t0
+	begin.call()
+	while last - t0 < long * 1e6:
+		await get_tree().process_frame
+		var t := Time.get_ticks_usec()
+		list.append((t - last) / 1000.0)
+		last = t
+		gpu += RenderingServer.viewport_get_measured_render_time_gpu(vp)
+	var mean := (last - t0) / 1000.0 / list.size()
+	list.sort()
+	print("  SPEED %s: %.0f pictures per second, graphics card %.1f ms, 99 of 100 under %.0f ms, longest %.0f %.0f %.0f ms, %d draws, %s" % [what, 1000.0 / mean, gpu / list.size(), list[int(list.size() * 0.99)], list[-1], list[-2], list[-3], Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), get_viewport().get_visible_rect().size])
+	expect(1000.0 / mean >= 60.0, "60 pictures per second: %s" % what)
 
 
 func _key(action: String) -> void:

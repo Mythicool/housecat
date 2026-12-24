@@ -24,7 +24,11 @@ class Route extends RefCounted:
 	var missing := 0.0                       ## metres between its end and the place that was asked for
 
 var cost_ms := 0.0               ## how long it took to make the map
+var look_ms := 0.0               ## the longest piece of it that needs the main thread
+var _todo: Array = []
 var shapes := 0
+var _found: Array = []           ## [corners, place] of everything solid, until work() is done
+var _start := Vector3.ZERO
 var free_cells := 0
 var _w := 0
 var _h := 0
@@ -37,27 +41,48 @@ var _links: Array = []           ## [space, space, the opening between them (a r
 
 
 ## start: a place on the floor that Robin can reach. Free floor without a way to it does not count.
-func _init(root: Node, start: Vector3) -> void:
+## later: call look(1500) once in every tick until it is true, then work(). That touches no node, so another thread can do it while the game goes on.
+func _init(root: Node, start: Vector3, later := false) -> void:
 	var t0 := Time.get_ticks_usec()
 	_from = Plan.BOUNDS.position
 	_w = ceili(Plan.BOUNDS.size.x / CELL)
 	_h = ceili(Plan.BOUNDS.size.y / CELL)
 	_solid.resize(_w * _h)
-	for c: CollisionShape3D in root.find_children("*", "CollisionShape3D", true, false):
-		var body := c.get_parent() as CollisionObject3D
-		if c.disabled or c.shape == null or body == null or body is RigidBody3D or body is Area3D or not (body.collision_layer & World.SOLID) or body.has_meta("human"): continue
-		var door := body as Door
-		_add(c.shape, (door.pose_at(OPEN) if door and not door.locked else body.global_transform) * c.transform)
-	_measure()
-	_fill_grid(start)
+	_start = start
+	_todo = root.find_children("*", "CollisionShape3D", true, false)
 	for o: Dictionary in Plan.OPENINGS.values():
 		if o.kind == "arch" or o.kind == "door": _links.append([_space(_in_opening(o, INF, -0.4)), _space(_in_opening(o, INF, 0.4)), o])
+	look_ms = (Time.get_ticks_usec() - t0) / 1000.0
+	if later: return
+	look(INF)
+	work()
 	cost_ms = (Time.get_ticks_usec() - t0) / 1000.0
+
+
+## Looks at the shapes for this many microseconds. True when all are seen.
+func look(most: float) -> bool:
+	var t0 := Time.get_ticks_usec()
+	while not _todo.is_empty() and Time.get_ticks_usec() - t0 < most:
+		var n: Variant = _todo.pop_back()
+		var c := n as CollisionShape3D if is_instance_valid(n) else null
+		var body := c.get_parent() as CollisionObject3D if c and c.is_inside_tree() else null
+		if body == null or c.disabled or c.shape == null or body is RigidBody3D or body is Area3D or not (body.collision_layer & World.SOLID) or body.has_meta("human"): continue
+		var door := body as Door
+		_found.append([_corners(c.shape), (door.pose_at(OPEN) if door and not door.locked else body.global_transform) * c.transform])
+	look_ms = maxf(look_ms, (Time.get_ticks_usec() - t0) / 1000.0)
+	return _todo.is_empty()
+
+
+func work() -> void:
+	for f: Array in _found: _add(f[0], f[1])
+	_found.clear()
+	_measure()
+	_fill_grid(_start)
 
 
 # --- making it ---
 
-func _add(shape: Shape3D, at: Transform3D) -> void:
+static func _corners(shape: Shape3D) -> PackedVector3Array:
 	var points := PackedVector3Array()
 	if shape is ConvexPolygonShape3D: points = (shape as ConvexPolygonShape3D).points
 	elif shape is ConcavePolygonShape3D: points = (shape as ConcavePolygonShape3D).get_faces()
@@ -67,8 +92,13 @@ func _add(shape: Shape3D, at: Transform3D) -> void:
 		elif shape is SphereShape3D: s = Vector3.ONE * (shape as SphereShape3D).radius * 2.0
 		elif shape is CylinderShape3D: s = Vector3((shape as CylinderShape3D).radius * 2.0, (shape as CylinderShape3D).height, (shape as CylinderShape3D).radius * 2.0)
 		elif shape is CapsuleShape3D: s = Vector3((shape as CapsuleShape3D).radius * 2.0, (shape as CapsuleShape3D).height, (shape as CapsuleShape3D).radius * 2.0)
-		else: return
+		else: return points
 		for i in 8: points.append(s * (Vector3(i & 1, (i >> 1) & 1, i >> 2) - Vector3.ONE * 0.5))
+	return points
+
+
+func _add(points: PackedVector3Array, at: Transform3D) -> void:
+	if points.is_empty(): return
 	var flat := PackedVector2Array()
 	var low := INF
 	var high := -INF

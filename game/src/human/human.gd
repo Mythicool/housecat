@@ -38,6 +38,9 @@ var way: Way                     ## null while Robin does not walk
 var gone := 0.0                  ## metres done on it
 var trip: HumanTrip              ## null while Robin does not go anywhere by go_to()
 var map: HumanMap                ## the free floor of the house, made at the start
+var _next_map: HumanMap          ## a newer one that another thread works on
+var _learning := -1
+var _learn_again := false
 var pace := 1.0                  ## all speeds are multiplied by this
 var over := Vector3.ZERO         ## a thing on the way that Robin steps over: from, to (metres of the way), height. z = 0: nothing
 var clumsy := 0.4                ## how likely it is that a cat between the feet makes Robin stumble
@@ -254,10 +257,27 @@ func door(o: Dictionary) -> Door:
 	return doors.get(Plan.OPENINGS.find_key(o))
 
 
-## The map of the free floor. It takes 0.2 s, so the game makes it at the start.
+## The map of the free floor. It takes 0.2 s, so the game makes it at the start. When something new came into the house, another thread makes the next map, and Robin uses the old one until it is ready.
 func learn_house() -> void:
+	if map:
+		_learn_again = true
+		return
 	map = HumanMap.new(World.stage, global_position)
 	door(Plan.OPENINGS.front)
+
+
+func _learn() -> void:
+	if _next_map == null:
+		if not _learn_again: return
+		_learn_again = false
+		_next_map = HumanMap.new(World.stage, global_position, true)
+	elif _learning < 0:
+		if _next_map.look(1500.0): _learning = WorkerThreadPool.add_task(_next_map.work)
+	elif WorkerThreadPool.is_task_completed(_learning):
+		WorkerThreadPool.wait_for_task_completion(_learning)
+		_learning = -1
+		map = _next_map
+		_next_map = null
 
 
 func stop() -> void:
@@ -711,7 +731,14 @@ func put_broom() -> void:
 
 # --- 60 times a second ---
 
+func _exit_tree() -> void:
+	if _learning >= 0: WorkerThreadPool.wait_for_task_completion(_learning)
+	_learning = -1
+	_next_map = null
+
+
 func _physics_process(dt: float) -> void:
+	_learn()
 	_work()
 	hands.tick(dt)
 	if trip:

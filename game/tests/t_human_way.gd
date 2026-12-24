@@ -31,6 +31,13 @@ func _part_map() -> void:
 	for seat: Vector3 in [Vector3(4.95, 0.6, 0.75), Vector3(4.5, 0.5, -4.7)]:
 		var other := HumanMap.new(World.stage, seat)
 		expect(other.free_cells > map.free_cells * 0.95, "a Robin who lies or sits at %s knows the whole floor as well (%d cells)" % [seat, other.free_cells])
+	var old := robin.map
+	robin.learn_house()
+	var t := 0
+	while robin.map == old and t < 300:
+		await get_tree().physics_frame
+		t += 1
+	expect(robin.map != old and robin.map.free_cells > map.free_cells * 0.95, "another thread makes the next map in %d ticks (%d cells), the game only waits %.0f ms for it" % [t, robin.map.free_cells, robin.map.look_ms])
 	map.picture().save_png(dir.path_join("map.png"))
 	var names: Array = Plan.stations.keys()
 	var most := 0.0
