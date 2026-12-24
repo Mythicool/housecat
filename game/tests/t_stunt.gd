@@ -430,16 +430,19 @@ func _test_slow() -> void:
 		await bot.ticks(4)
 		Engine.time_scale = slow
 		await bot.ticks(3)
-		var at := cat.stunt.limp.global_position
-		for i in range(CatMotionFlop.TAIL, CatMotionFlop.COUNT):            # the tail is held aside and let go
-			m.limp._p[i] += cat.global_basis.x * 0.02 * (i - CatMotionFlop.TAIL)
-			m.limp._old[i] = m.limp._p[i] - cat.stunt.limp.linear_velocity * slow / 60.0
-		var before := m.limp._p[CatMotionFlop.COUNT - 1] - at
+		var x := CatMotionFlop.space_of(cat.stunt.limp.global_transform)
+		cat.stunt.limp.linear_velocity = Vector3.ZERO
+		for i in CatMotionTail.COUNT: m.limp._p[CatMotionFlop.TAIL + i] = x * (m.rig.tail_at + CatMotionTail.REST * CatMotionTail.LONG * (i + 1))
+		var goal := PackedVector3Array()
+		var free := PackedByteArray()
+		goal.resize(64)
+		free.resize(64)
 		var gone := 0.0
-		for i in 5:
-			await get_tree().physics_frame
-			await get_tree().process_frame
-			gone += (m.limp._p[CatMotionFlop.COUNT - 1] - m.limp._was[CatMotionFlop.COUNT - 1] - cat.stunt.limp.linear_velocity * slow / 60.0).length()
+		for i in 12:                             # without a pause, or a busy computer puts several ticks into one picture and the sum is chance
+			if i == 7: for k in CatMotionTail.COUNT: m.limp._old[CatMotionFlop.TAIL + k] = m.limp._p[CatMotionFlop.TAIL + k] - x.basis.x * 0.25 * (k + 1) * m.limp._long          # after seven ticks of rest the tail gets a push to the side
+			m.limp._tick = Engine.get_physics_frames() - 1
+			m.limp.shape(goal, free, x, 1.0 / 60.0)
+			if i >= 7: gone += (m.limp._p[CatMotionFlop.COUNT - 1] - m.limp._was[CatMotionFlop.COUNT - 1]).length()
 		way.append(gone)
 		Engine.time_scale = 1.0
 		await bot.ticks(40)
