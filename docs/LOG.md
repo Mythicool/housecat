@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-24, G1 the body without dignity
+- Built: `CatSpin` (flips, rolls, corkscrew in the air), `CatFlop` and `CatMotionFlop` (one real body, paws, head and tail on strings), `CatBounce` (beds, sofas, cushions), up to four wall kicks, belly slide, speed from outside that runs out, a calm level camera, a cat that leans on rides. Key alone in the air = backflip.
+- Numbers changed: a rolled up cat falls with 0.7 of the gravity and turns with up to 22 rad/s, so one ordinary hop is enough for a turn. Limp bounces get 16 percent less each time and end after at most five.
+- Decision: a limp cat that lies still opens its eyes, looks at the player and beats its tail. Gemini had found that it looks dead. Out of a run it also spins now. "A frozen pose" was true before that. The dark bed is not my file.
+- Added: the jump key beside a wall in the air pushes off, however slow the cat is.
+- Proof: `t_stunt` all 12 parts ok (18 runs of all keys at once with other seeds too), in the house 100 times limp and 60 throws with 11 m/s: 0 inside, 0 lost. `t_gym` 103, `t_cat_house`, `t_use`, `t_props --only=hands`, `t_goat`, `t_boot` ok. 79 pictures per second at 2560 x 1440 while limp, 71 while it stands.
+- Not ok, also on the commit before G1 with the same numbers: `t_motion` trot, run and stairs (knees 50 and 62 degrees, a paw 17 mm).
+- Weak: on its back the skin between elbow and belly stretches a little. Paws can go through thin rims. The new sound names are still silent.
+- Lesson: a body that gets its speed written in every tick of `_integrate_forces` never sleeps. Write only when it is over the limit. `CatBot.let_go_all` did not know the key `flop`, and a held key is pressed again.
+
 ## 2026-12-24, G3 the judge
 - Built: a run of tricks with points on a torn strip of paper (tones, fuse, factor, stamp, the record of the room to beat), "Nothing happened", slow motion, records, 20 dares, second leaf of the notes, 14 wishes and 4 plans, 32 sentences for the diary, two titles above Legend, comments for G4 to G7, two late hints, rows for slow motion and shake.
 - Decision: only tricks and crimes give time back, a plain hop only stops the clock. The key to wash ends a run at once. All bonuses together stop at x 12. A quiet cat sees nothing: no paper below 40 points alone, no nonsense wishes on day 1.

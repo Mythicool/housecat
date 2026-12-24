@@ -109,8 +109,8 @@ func tick(dt: float) -> void:
 	var v := linear_velocity
 	if v.length() < 0.06 and on_floor: lies += dt
 	else: lies = 0.0
-	if v.length() < 0.8: return
-	for p in Props.near(global_position + v * 0.05, 0.34):           # what stands frozen in its way must be awake when it comes
+	if v.length() < 0.8 or Engine.get_physics_frames() & 1 == 1: return             # it asks all things of the house, so every second tick
+	for p in Props.near(global_position + v * 0.07, 0.36):           # what stands frozen in its way must be awake when it comes
 		if p.freeze and not p.carried and (p.center() - global_position).dot(v) > 0.0: p.touch(&"cat")
 
 

@@ -25,7 +25,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T18 | Loose ends of the second round: stutter at the first break, loaf pose, cat in full sun, blanket, speed of set pieces. See `docs/briefs/T18.md` | see brief | T12 T16 T17 | done. Open: one line in `prop.gd` against things that fly through walls (T13 knows), freeze at the first start |
 | T19 | Robin on time (day part of `t_mind`), three days in a row, an event before 9 in the morning, the first five minutes once more in one piece | `src/human/mind*`, `src/sim` | T13 | open |
 | G0 | Goat Simulator for cats: plans of Codex, Gemini and Claude merged (`docs/plans/G_PLAN.md`), shared base (signals, keys, `launch flop ride`, `src/goat`) | core, `src/goat/boot.gd` | T13 | done |
-| G1 | The body without dignity: limp, turning over, trampolines, wall kicks, belly slide, camera | `src/cat` without paw, mouth, use | G0 | running |
+| G1 | The body without dignity: limp, turning over, trampolines, wall kicks, belly slide, camera | `src/cat` without paw, mouth, use | G0 | done, see STATE in `docs/briefs/G1.md` |
 | G2 | Robin slips, is climbed and steered, applauds, chases | `src/human` | G0 | running |
 | G3 | The judge: runs, strip of paper, slow motion, records, dares, wishes, diary, hints | `src/goat/tricks`, `src/sim`, `src/ui` | G0 | done |
 | G4 | Toaster, cucumber, office chair, box sled, salad bowl | `src/goat/toys`, their furniture | G0 | running |

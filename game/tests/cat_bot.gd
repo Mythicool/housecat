@@ -129,4 +129,4 @@ func is_calm() -> bool:
 
 
 func let_go_all() -> void:
-	for a: String in ["forward", "back", "left", "right", "run", "sneak", "jump", "stalk", "paw", "rest", "look_left", "look_right"]: t.release(a)
+	for a: String in ["forward", "back", "left", "right", "run", "sneak", "jump", "stalk", "flop", "paw", "rest", "look_left", "look_right"]: t.release(a)

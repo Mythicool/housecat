@@ -145,12 +145,14 @@ func _test_flop() -> void:
 	var far := cat.global_position.distance_to(p)
 	expect(cat.mode == Cat.Mode.FLOP and far > 0.7 and far < 4.0, "limp at %.1f m/s it tumbles on for %.1f m" % [v, far])
 	await stand(Vector3(0, 0.02, 0))
-	cat.launch(Vector3(0, 6, 0))
-	await bot.ticks(8)
+	cat.launch(Vector3(0, 7.5, 0))
+	await bot.ticks(6)
 	await press("flop", 0.03)
-	await bot.ticks(4)
+	await bot.ticks(3)
 	expect(cat.mode == Cat.Mode.FLOP and cat.global_position.y > 0.4, "limp in the air")
-	await press("jump", 0.03)
+	hold("jump")
+	await bot.until(func() -> bool: return cat.mode != Cat.Mode.FLOP, 0.4)
+	release("jump")
 	expect(cat.mode == Cat.Mode.FALL, "the jump key gives the bones back in the air")
 	await on_paws()
 
@@ -548,15 +550,27 @@ func _test_random() -> void:
 				bot.let_go_all()
 				await wait(2)                       # keys that are still on their way
 				await bot.ticks(2)
+				var way := ["%d %s" % [cat.mode, cat.leap.kind]]
 				if cat.mode == Cat.Mode.FLOP: cat.stunt.flop_key()
-				var ok := await bot.until(func() -> bool: return cat.mode in [Cat.Mode.GROUND, Cat.Mode.CLIMB], 1.4)
+				var ok := false
+				for i in 84:
+					await get_tree().physics_frame
+					var now := "%d %s %.0f" % [cat.mode, cat.leap.kind, rad_to_deg(cat.stunt.spin.off())]
+					if way[-1] != now: way.append(now)
+					if cat.mode in [Cat.Mode.GROUND, Cat.Mode.CLIMB]:
+						ok = true
+						break
 				if not ok:
 					bad += 1
-					print("     not back at ", cat.global_position, " mode ", cat.mode, " kind ", cat.leap.kind)
+					print("     not back at ", cat.global_position, " mode ", cat.mode, " way ", way.slice(0, 12), " held ", _down_keys(), " last ", tricks.slice(-2), " spin ", cat.stunt.spin.on)
 		bot.let_go_all()
 		expect(bad == 0 and cat.rescues == lost and modes.size() >= 4, "40 s of all keys, seed %d: %d bad moments, %d rescues, %d tricks, modes %s" % [rng.seed, bad, cat.rescues - lost, tricks.size(), modes.keys()])
 		lost = cat.rescues
 	fast(false)
+
+
+func _down_keys() -> Array:
+	return ["jump", "stalk", "flop", "sneak"].filter(func(a: String) -> bool: return Input.is_action_pressed(a))
 
 
 func _test_cost() -> void:
