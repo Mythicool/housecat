@@ -601,7 +601,7 @@ func cost() -> void:
 	for f: Array in FUN: trick(f[0], f[1], f[2])
 	print("  one more word: %.2f ms" % ((Time.get_ticks_usec() - t0) / 1000.0 / FUN.size()))
 	await wait(3)
-	if World.args.has("fps"):
+	if World.args.has("fast"):
 		run.left = 1e6
 		await perf("with the paper", 3.0)
 		run.finish()
