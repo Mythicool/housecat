@@ -4,8 +4,8 @@ extends RefCounted
 
 const BAG := Vector3(0.28, 0.40, 0.17)
 const LONG := 0.92               ## of the baguette. The doors are 0.85 wide: that is the joke
-const KRAFT := Color(0.98, 0.90, 0.78)
-const LABEL := Vector2(0.074, 0.034)
+const KRAFT := Color(0.86, 0.90, 1.02)
+const LABEL := Vector2(0.115, 0.052)
 ## The letters of FRAGILE as strokes in a field of 2 x 4: [x1, y1, x2, y2], y down
 const LETTERS := {
 	"F": [[0, 0, 0, 4], [0, 0, 2, 0], [0, 2, 1.5, 2]], "R": [[0, 0, 0, 4], [0, 0, 2, 0], [2, 0, 2, 2], [0, 2, 2, 2], [0.8, 2, 2, 4]], "A": [[0, 4, 1, 0], [1, 0, 2, 4], [0.4, 2.6, 1.6, 2.6]],
@@ -76,8 +76,8 @@ static func ruff(k: Kit) -> void:
 
 
 static func _baguette(k: Kit) -> void:
-	var crust := Mats.of("terracotta", Color(1.0, 0.80, 0.46))
-	var flour := Mats.of("terracotta", Color(1.42, 1.22, 0.88))
+	var crust := Mats.of("terracotta", Color(0.93, 1.08, 0.92))
+	var flour := Mats.of("terracotta", Color(1.20, 1.75, 1.90))
 	var path := []
 	var thick := []
 	for i in 25:
