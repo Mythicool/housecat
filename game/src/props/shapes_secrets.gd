@@ -17,6 +17,12 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"party_cannon": _cannon(k, int(o.get("nr", 0)))
 		&"roast_chicken": _chicken(k)
 		&"chicken_bones": _bones(k)
+		&"talking_can":
+			var c: Color = o.get("color", Color(0.30, 0.31, 0.32))
+			k.lathe([[0.0, 0.0], [0.040, 0.0], [0.042, 0.003], [0.042, 0.010]], Kit.HERE, Mats.of("rubber", Color(0.10, 0.10, 0.11)))
+			k.lathe([[0.042, 0.010], [0.0455, 0.012], [0.0455, 0.104], [0.043, 0.107]], Kit.HERE, Mats.of("knit", c, 0.35), 0.001, 36)
+			k.lathe([[0.043, 0.107], [0.0440, 0.112], [0.0405, 0.1165], [0.0350, 0.1150], [0.0, 0.1150]], Kit.HERE, Mats.of("plastic", Color(0.13, 0.13, 0.14)), 0.001, 36)
+			for i in 4: k.sphere(Vector3(0.0032, 0.0012, 0.0032), Vector3(0.016, 0.1152, 0).rotated(Vector3.UP, i * PI * 0.5), Mats.of("plastic", Color(0.70, 0.70, 0.70)), 8)
 		&"catnip_tin":
 			k.lathe([[0.0, 0.0], [0.036, 0.0], [0.037, 0.002], [0.037, 0.058], [0.035, 0.060], [0.0, 0.060]], Kit.HERE, Mats.of("gloss", Color(0.20, 0.42, 0.25)))
 			k.lathe([[0.0, 0.056], [0.039, 0.056], [0.039, 0.072], [0.037, 0.074], [0.0, 0.074]], Kit.HERE, Mats.of("brushed_metal", Color(0.95, 0.93, 0.86)))
@@ -32,7 +38,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 
 
 static func _open_parcel(k: Kit) -> void:
-	var paper := Mats.of("cardboard", Color(0.98, 0.94, 0.88))
+	var paper := KitchenParts.m(k, &"cardboard")
 	var s := CRATE
 	k.box(Vector3(s.x, 0.005, s.z), Vector3(0, 0.0025, 0), paper, 0.001)
 	for side: float in [-1.0, 1.0]:

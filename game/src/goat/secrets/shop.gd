@@ -195,9 +195,13 @@ func next_of(zone: int) -> StringName:
 	return &""
 
 
-func order(what: StringName, at: Vector3) -> void:
+## by_paw: false when somebody else has ordered it: a loudspeaker.
+func order(what: StringName, at: Vector3, by_paw := true) -> void:
 	used[what] = true
 	if used.size() >= GOODS.size(): used.clear()
+	if not by_paw:
+		coming.append({"what": what, "left": randf_range(WAIT[0], WAIT[1])})
+		return
 	today += 1
 	coming.append({"what": what, "left": randf_range(WAIT[0], WAIT[1])})
 	Toys.sound(&"ding", &"robot_chime", at, 0.0, 1.5)

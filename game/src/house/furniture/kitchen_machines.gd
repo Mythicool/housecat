@@ -325,7 +325,7 @@ static func _food(k: Kit) -> void:
 	k.tube([Vector3(0.05, mid + 0.024, 0.20), Vector3(0.14, mid + 0.024, 0.18), Vector3(0.25, mid + 0.024, 0.21)], [0.020, 0.024, 0.021], P.HERE, P.m(k, &"leather", Color(0.55, 0.20, 0.13)), true, 2, 14)
 	P.loft(k, Vector2(0.17, 0.12), 0.02, [[-0.01, 0.0], [0.0, 0.006], [0.004, 0.060], [0.0, 0.060], [-0.004, 0.008], [-0.03, 0.006]], Vector3(0.17, mid, 0.38), P.m(k, &"glass"), 0.002, 4, true)
 	for j in 5: k.sphere(0.020, Vector3(0.12 + (j % 3) * 0.045, mid + 0.027, 0.36 + (j / 3) * 0.042), P.m(k, &"gloss", Color(0.75, 0.10, 0.06)), 14)
-	# below: salad, carrots, a cake that is missing a piece
+	# below: salad, and a plate
 	var low: float = s[0] + 0.003
 	var r := RandomNumberGenerator.new()
 	r.seed = 3
@@ -337,10 +337,7 @@ static func _food(k: Kit) -> void:
 			return Vector3(w * 0.050 * pow(sin(PI * clampf(v * 0.86 + 0.10, 0.0, 1.0)), 0.6), (1.0 - v) * 0.095, 0.026 * (1.0 - v) * (1.0 - v) - 0.010 * w * w + 0.007 * sin(w * 9.0 + j) * (1.0 - v))
 		k.sheet(6, 5, leaf, Transform3D(Basis(Vector3.UP, a), Vector3(-0.18, low + 0.022, 0.29)) * Kit.put(0, 0, 0, 0, 90.0 - tilt), P.m(k, &"leaf", Color(1.0, 1.0, 0.75).lerp(Color(0.75, 0.95, 0.6), r.randf())), Vector2(0.1, 0.1))
 	k.lathe([[0.0, 0.0], [0.11, 0.0], [0.125, 0.008], [0.125, 0.012], [0.0, 0.010]], Vector3(0.10, low, 0.28), P.m(k, &"porcelain"), 0.0015, 32)
-	var cake := [Vector2.ZERO]
-	for j in 21: cake.append(Vector2.from_angle(deg_to_rad(20.0 + j * 15.5)) * 0.095)
-	k.extrude(cake, 0.070, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(0.10, low + 0.047, 0.28)), P.m(k, &"cork", Color(0.62, 0.42, 0.30)), 0.004)
-	k.extrude(cake, 0.012, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(0.10, low + 0.087, 0.28)), P.m(k, &"gloss", Color(0.95, 0.93, 0.88)), 0.004)
+	# where a cake was, the roast chicken lies now: src/goat/secrets/chicken.gd
 	# in the drawers: colours behind the milky fronts
 	for j in 9: k.sphere(Vector3(0.034, 0.032, 0.034), Vector3(-0.25 + (j % 5) * 0.055, 0.145 + 0.055 * (j / 5), 0.36 + 0.04 * (j % 2)), P.m(k, &"gloss", [Color(0.72, 0.13, 0.08), Color(0.48, 0.60, 0.14), Color(0.86, 0.50, 0.08)][j % 3]), 12)
 

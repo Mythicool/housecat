@@ -8,6 +8,8 @@ const GRABS := 4                 ## so many things Robin takes at once
 const LEAST := 7                 ## fewer things than this are no work for Robin
 const LINES := [["sigh", "Thirty-nine. Who needs thirty-nine?"], ["busy", "One for the bath. The others for the bin."], ["laugh", "Okay. That was funny. Once."], ["sigh", "I have a degree. In history."]]
 
+const DUCK := {"title": "rubber duck", "size": Vector3(0.088, 0.092, 0.104), "color": Color(1.0, 0.80, 0.13)}
+
 static var now: OrderGoods
 
 var things: Array[Prop] = []     ## of all orders
@@ -23,6 +25,7 @@ var _calm := 0.0                 ## seconds since the last parcel was opened
 var _said := 0
 var _last_squeak := 0.0
 var _chips: BoneAttachment3D
+var _guns: Array = []
 
 
 static func steps() -> Array:
@@ -31,7 +34,7 @@ static func steps() -> Array:
 			for k: StringName in [&"open_parcel", &"roast_chicken", &"chicken_bones", &"catnip_tin", &"catnip_bag"]: PropLooks.of(k, {})
 			for i in 3: PropLooks.of(&"party_cannon", {"nr": i})
 			for i in 6: PropLooks.of(&"bouncy_ball", {"nr": i})
-			PropLooks.of(&"rubber_duck", {"title": "rubber duck"})
+			PropLooks.of(&"rubber_duck", DUCK)
 			PropLooks.of(&"parcel", {"size": Vector3(0.36, 0.26, 0.30)})},
 		{"at": 740, "name": "Counting the ducks", "run": func() -> void:
 			if World.props and World.cat and Secrets.me:
@@ -106,7 +109,7 @@ func unpack_here(what: StringName, at: Transform3D, by_robin := false) -> void:
 func pour(what: StringName, box: Prop, at: Transform3D) -> void:
 	_wait = 0.12
 	match what:
-		&"ducks": for i in 39: _then(0.085, _fly.bind(&"rubber_duck", box, at, {"title": "rubber duck"}, 3.1, 0.75, i))
+		&"ducks": for i in 39: _then(0.085, _fly.bind(&"rubber_duck", box, at, DUCK, 3.1, 0.75, i))
 		&"balls": for i in 60: _then(0.05, _fly.bind(&"bouncy_ball", box, at, {"title": "bouncy ball", "nr": i % 6}, 3.6, 1.9, i))
 		&"cucumbers": for i in 12: _then(0.13, _fly.bind(&"cucumber", box, at, {}, 2.9, 0.9, i))
 		&"confetti": for i in 3: _then(0.25, _cannon.bind(i, at))
@@ -166,8 +169,25 @@ func _cannon(i: int, at: Transform3D) -> void:
 	var a := i * TAU / 3.0 + 0.5
 	var p := Props.make(&"party_cannon", Transform3D(Basis.IDENTITY, at.origin + Vector3(cos(a), 0, sin(a)) * 0.34 + Vector3.UP * 0.02), {"nr": i, "title": "confetti cannon"}, false)
 	_mine(p)
-	p.body_entered.connect(func(on: Node) -> void: if on is Cat: _bang.call_deferred(p.get_instance_id()))
+	_guns.append(p)
 	Sfx.play(&"crinkle_box", at.origin, -4.0)
+
+
+## Is somebody on one of them, against it, or has it just been hit?
+func _watch_guns() -> void:
+	var cat := World.cat as Cat
+	var r := World.human as Human
+	for i in range(_guns.size() - 1, -1, -1):
+		var p: Variant = _guns[i]
+		if not is_instance_valid(p) or (p as Prop).has_meta("empty"):
+			_guns.remove_at(i)
+			continue
+		var g := p as Prop
+		if g.carried or _calm < 1.2: continue
+		var off := cat.global_position - g.global_position
+		var on := cat.mode == Cat.Mode.GROUND and cat.floor_body == g or Vector2(off.x, off.z).length() < 0.14 and off.y > -0.05 and off.y < 0.30
+		if not on and r: on = r.speed > 0.3 and Vector2(r.global_position.x - g.global_position.x, r.global_position.z - g.global_position.z).length() < 0.24
+		if on or g.linear_velocity.length() > 1.7: _bang(g.get_instance_id())
 
 
 func _bang(id: int) -> void:
@@ -188,7 +208,6 @@ func _bang(id: int) -> void:
 	if cat == null or cat.mode == Cat.Mode.CARRIED: return
 	var off := cat.global_position - p.global_position
 	if off.y > 0.10 and Vector2(off.x, off.z).length() < 0.16: cat.launch(Vector3.UP * 5.6 + Vector3(randf_range(-0.6, 0.6), 0, randf_range(-0.6, 0.6)), &"confetti")
-	elif off.length() < 0.6: cat.set("recover", 0.0)
 
 
 # =====================================================================  packing foam: a heap to dive into, and it sticks
@@ -343,6 +362,7 @@ func _balloons(at: Transform3D) -> void:
 
 func _physics_process(dt: float) -> void:
 	_calm += dt
+	if not _guns.is_empty(): _watch_guns()
 	if not _queue.is_empty():
 		_wait -= dt
 		if _wait <= 0.0:
@@ -486,4 +506,4 @@ func unpack(d: Dictionary) -> void:
 	if is_instance_valid(_chips): _chips.queue_free()
 	for t: Array in d.get("trampolines", []): put_trampoline(Vector3(float(t[0]), 0.0, float(t[1])))
 	var at: Variant = d.get("duck")
-	if at is Array and (at as Array).size() == 3: _mine(Props.make(&"rubber_duck", Transform3D(Basis.IDENTITY, Vector3(at[0], float(at[1]) + 0.01, at[2])), {"title": "rubber duck"}, false))
+	if at is Array and (at as Array).size() == 3: _mine(Props.make(&"rubber_duck", Transform3D(Basis.IDENTITY, Vector3(at[0], float(at[1]) + 0.01, at[2])), DUCK, false))
