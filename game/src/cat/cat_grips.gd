@@ -64,8 +64,8 @@ class Loose extends Grip:
 		cat.get_tree().create_timer(0.3).timeout.connect(func() -> void:
 			var r := instance_from_id(id) as RigidBody3D
 			if r and is_instance_valid(cat) and not (cat.bite.on and cat.bite.what == r):
-				r.remove_collision_exception_with(cat)
-				r.remove_collision_exception_with(cat.stunt.limp))
+				cat.remove_collision_exception_with(r)
+				cat.stunt.limp.remove_collision_exception_with(r))
 		if prop: Props.follow_room(prop)
 
 	func _wake() -> void:
@@ -109,13 +109,17 @@ class Loose extends Grip:
 		var away: Vector3 = cat.global_position - human.global_position
 		away = Vector3(away.x, 0.0, away.z).normalized()
 		var b := bite
-		b.hangs = true
+		b.hangs = false
 		b.let_go(&"thrown")
+		b.sack = true
 		human.hands.let_fall(i, Vector3(-away.x * 0.3, 3.9, -away.z * 0.3))
 		prop.angular_velocity = Vector3(randf_range(-7, 7), randf_range(-3, 3), randf_range(-7, 7))
 		prop.touch(&"cat")
-		if cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
-		cat.launch(away * 1.9 + Vector3.UP * 5.2, &"robin")
+		cat.launch(away * 2.3 + Vector3.UP * 5.4, &"robin")          # without bones, all paws in the air
+		cat.stunt.limp.angular_velocity += Vector3.UP.cross(away) * 7.0
+		human.fall.forced = &"windmill"
+		human.slip(&"cat", -away * 1.5)
+		human.fall.forced = &""
 		World.noise(cat.global_position, 0.5, &"gasp", human)
 		Bus.trick.emit(&"lift", "Room service", 40, cat.global_position)
 		Bus.moment.emit(0.8, cat.global_position)

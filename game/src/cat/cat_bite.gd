@@ -35,6 +35,7 @@ var strain := 0.0
 var spinning := 0.0              ## 0 .. 1: how far the hammer throw has got
 var towed := 0.0                 ## metres that something else has moved the cat
 var held := 0.0                  ## seconds of this bite
+var sack := false                ## thrown without bones by somebody else: it gets up by itself when it lies still
 var hangs := false               ## the cat has lost its bones because it hangs on its teeth. Letting go gives them back
 var cost_usec := 0
 var _key := -1.0
@@ -140,6 +141,9 @@ func _can() -> bool:
 func _physics_process(dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	var down := cat.listening() and Input.is_action_pressed(&"mouth")
+	if sack and (cat.mode != Cat.Mode.FLOP or cat.stunt.limp.lies > 0.4):
+		sack = false
+		if cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
 	if on:
 		if not down: let_go(&"key")
 		else: _hold(dt)

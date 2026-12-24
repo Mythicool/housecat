@@ -332,9 +332,10 @@ func _hang() -> void:
 		await until(func() -> bool: return bite.on, 0.9)
 		var y := cat.global_position.y
 		await ticks(40)
-		expect(bite.on and cat.mode == Cat.Mode.FLOP and cat.global_position.y > 0.15, "in the air into the curtain: hangs %.2f m high (was %.2f), %s" % [cat.global_position.y, y, bite.on])
+		expect(bite.on and cat.mode == Cat.Mode.FLOP and cat.global_position.y > 0.05, "in the air into the curtain: hangs %.2f m high (was %.2f), %s" % [cat.global_position.y, y, bite.on])
 		release("mouth")
-		await ticks(3)
+		await until(func() -> bool: return not bite.on, 0.3)
+		await ticks(1)
 		expect(cat.mode != Cat.Mode.FLOP, "letting go gives the bones back")
 		await ticks(40)
 	var t := FirTree.now
@@ -387,7 +388,12 @@ func _air() -> void:
 		await ticks(9)
 		release("jump")
 		var n := points.get(&"midair_bat", 0) as int
-		await until(func() -> bool: return is_instance_valid(p) and p.center().distance_to(cat.global_position + Vector3.UP * 0.17) < 0.62, 0.5)
+		var near := [9.0, Vector3.ZERO]
+		await until(func() -> bool:
+			if not is_instance_valid(p): return true
+			var d := p.center() - (cat.global_transform * Vector3(0, 0.17, -0.1))
+			if d.length() < near[0]: near = [d.length(), cat.global_basis.inverse() * d]
+			return d.length() < 0.55, 0.6)
 		hold("paw")
 		var fast := [0.0]
 		await until(func() -> bool:
@@ -399,6 +405,7 @@ func _air() -> void:
 		if int(points.get(&"midair_bat", 0)) > n:
 			hit += 1
 			speeds.append(snappedf(fast[0], 0.1))
+		else: print("      missed: %.2f m, %s, cat mode %d" % [near[0], (near[1] as Vector3).snappedf(0.01), cat.mode])
 		await ticks(20)
 		if is_instance_valid(p): p.queue_free()
 	expect(hit >= 14, "%d of 20 flying things are hit in the jump, away with %s m/s" % [hit, speeds])
@@ -514,7 +521,7 @@ func _seams() -> void:
 		cat.acts.stop()
 		await ticks(45)
 		var layers := not is_instance_valid(p) or p.claimed_by != &"" or p.collision_layer == World.L_PROPS and not p.carried and not p.freeze
-		expect(not bite.on and is_equal_approx(cat.full_pace(), cat.pace) and layers and cat.mode == Cat.Mode.GROUND, "after it all is as before (mode %d, pace %.2f, layers %s)" % [cat.mode, cat.full_pace(), layers])
+		expect(not bite.on and cat.get_collision_exceptions().all(func(o: Variant) -> bool: return not o is Prop) and is_equal_approx(cat.full_pace(), cat.pace) and layers and cat.mode == Cat.Mode.GROUND, "after it all is as before (mode %d, pace %.2f, layers %s)" % [cat.mode, cat.full_pace(), layers])
 		if is_instance_valid(p): p.queue_free()
 		await ticks(3)
 

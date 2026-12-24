@@ -57,6 +57,7 @@ static func steps() -> Array:
 			if now == null: return
 			CatBite.finders.append(find)
 			if World.human and World.human.get(&"mind") != null or World.scenes is Dictionary: HumanMind.add_scene(&"lights_out", lights_out)
+			Bus.spells_end.connect(func(_w: StringName) -> void: if is_instance_valid(now): now.off_head())
 			Bus.morning.connect(func(_d: int) -> void: if is_instance_valid(now): now.lay())},
 	]
 

@@ -14,8 +14,8 @@ const HOLD := 0.20               ## a key that is down longer than this pushes
 const SLOW := 0.052              ## metres per second of the slow push
 const STROKE := 0.125            ## one push of the paw, then it is taken back and set down again
 enum { NONE, SWAT, PUSH, BACK }
-const AIR_REACH := 0.55          ## the paw in the air helps the player: the best thing within this and CONE
-const CONE := 0.42               ## cosine of the angle to the view or to the nose
+const AIR_REACH := 0.62          ## the paw in the air helps the player: the best thing within this and CONE
+const CONE := 0.12               ## cosine of the angle to the view or to the nose
 const GRACE := 0.12              ## seconds that a paw that has hit nothing goes on looking
 const BAT := Vector2(5.0, 8.0)   ## metres per second of a thing that is hit in flight: heavy, light
 const MORE := 1.5                ## and so much more for every hit before it lies still
