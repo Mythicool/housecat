@@ -292,6 +292,7 @@ func _part_wear() -> void:
 	var m := charms.hangs._hung[0]
 	expect(m.global_position.distance_to((cat.get_meta("body") as CatBody).bell.global_position) < 0.04, "they hang beside the bell, %.3f m" % m.global_position.distance_to((cat.get_meta("body") as CatBody).bell.global_position))
 	expect(charms.pairs.LIST.size() == 15, "fifteen pairs")
+	if World.ui: expect(charms.paper.get_parent() == World.ui.root, "the slip of paper counts like the rest of the screen")
 
 
 # =====================================================================  thunder

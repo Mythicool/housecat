@@ -24,27 +24,27 @@ func _wide() -> float: return (World.ui as Ui).wide if World.ui else 1920.0
 func slip(who: String, line: String, count: int, fresh: Charm) -> void:
 	if _slip: _slip.queue_free()
 	if _move: _move.kill()
-	var p := Paper.new(Vector2(500.0, 306.0 if fresh else 214.0), Paper.NOTE, Paper.TOP | Paper.BOTTOM)
+	var p := Paper.new(Vector2(560.0, 316.0 if fresh else 214.0), Paper.NOTE, Paper.TOP | Paper.BOTTOM)
 	_slip = p
 	add_child(p)
 	var y := 24.0
-	for i: Ink in [Ink.new(who, 60.0, Ink.BLUE, Ink.PEN, {"weight": 1.2}), Ink.new(line, 32.0, Ink.LEAD, Ink.PEN, {"wide": 440.0})]:
+	for i: Ink in [Ink.new(who, 60.0, Ink.BLUE, Ink.PEN, {"weight": 1.2}), Ink.new(line, 32.0, Ink.LEAD, Ink.PEN, {"wide": 500.0})]:
 		i.position = Vector2(34, y)
 		p.add_child(i)
 		i.write_in(0.5, 0.1 + y * 0.004)
 		y += i.size.y + 4.0
 	var n := Ink.new("%d of 9 bells" % count, 27.0, Ink.RED, Ink.CRAYON)
-	n.position = Vector2(466.0 - n.size.x, 22)
+	n.position = Vector2(526.0 - n.size.x, 22)
 	p.add_child(n)
 	if fresh:
 		var k := KeyCap.with(KeyCap.word("charm"), 42.0)
 		k.position = Vector2(34, 224)
 		p.add_child(k)
-		var f := Ink.new("%s. %s" % [fresh.title, fresh.words], 28.0, Ink.RED, Ink.PEN, {"wide": 380.0 - k.size.x})
+		var f := Ink.new("%s. %s" % [fresh.title, fresh.words], 28.0, Ink.RED, Ink.PEN, {"wide": 450.0 - k.size.x})
 		f.position = Vector2(48 + k.size.x, 222)
 		p.add_child(f)
 		f.write_in(0.7, 0.9)
-	var x := _wide() * 0.5 - 250.0
+	var x := _wide() * 0.5 - 280.0
 	p.position = Vector2(x, -340)
 	p.rotation_degrees = -2.4
 	Sfx.ui(&"ui_note")
@@ -63,12 +63,12 @@ func label(words: String, _ids: Array) -> void:
 	if _fade: _fade.kill()
 	if words == "": return
 	var i := Ink.new(words, 40.0, Ink.BLUE, Ink.PEN, {"weight": 1.15})
-	var p := Paper.new(Vector2(i.size.x + 56.0, 74.0), Paper.SCRAP, Paper.LEFT | Paper.RIGHT)
+	var p := Paper.new(Vector2(i.size.x + 56.0, 74.0), Paper.NOTE, Paper.LEFT | Paper.RIGHT)
 	_label = p
 	i.position = Vector2(28, 14)
 	p.add_child(i)
 	add_child(p)
-	p.position = Vector2(_wide() * 0.5 - p.size.x * 0.5, 690.0)
+	p.position = Vector2(_wide() * 0.5 - p.size.x * 0.5, 880.0)
 	p.scale = Vector2.ONE * 1.25
 	_fade = create_tween()
 	_fade.tween_property(p, ^"scale", Vector2.ONE, 0.12).set_ease(Tween.EASE_OUT)

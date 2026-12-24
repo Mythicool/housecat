@@ -51,12 +51,15 @@ func _ready() -> void:
 	hangs = CharmPendants.new()
 	add_child(hangs)
 	paper = CharmPaper.new()
-	if World.ui: (World.ui as Ui).root.add_child(paper)
-	else: add_child(paper)
+	add_child(paper)
 	bells = World.stage.get_node_or_null(^"LostBells") as LostBells
 	if bells: bells.taken.connect(take_bell)
 	Bus.spells_end.connect(end_all)
 	if World.sim: (World.sim as Sim).keepers["charms"] = self
+
+
+## The user interface begins after the charms. Below its root everything is counted in a screen that is 1080 high.
+func write_on_screen() -> void: if paper and World.ui: paper.reparent((World.ui as Ui).root, false)
 
 
 ## Everything that is new to the graphics card is drawn once behind the loading screen, and all shapes are made.

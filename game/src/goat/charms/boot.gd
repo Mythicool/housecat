@@ -6,4 +6,5 @@ static func steps() -> Array:
 		{"at": 790, "name": "Losing nine bells", "run": func() -> void: World.stage.add_child(LostBells.new())},
 		{"at": 791, "name": "Hanging up charms", "run": func() -> void: World.main.add_child(Charms.new())},
 		{"at": 792, "name": "Charging the fur", "run": func() -> void: await Charms.me.warm_up()},
+		{"at": 905, "name": "Writing the names of nine cats", "run": func() -> void: Charms.me.write_on_screen()},
 	]
