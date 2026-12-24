@@ -93,7 +93,9 @@ func on_noise(pos: Vector3, loud: float, kind: StringName, source: Node) -> void
 	var known := false
 	for f in mind.senses.findings:
 		if f.seen and f.pos.distance_to(pos) < 1.2: known = true
-	if known or human.sees_point(pos + Vector3.UP * 0.1, 8.0) or kind == &"robot": return
+	var sees := human.sees_point(pos + Vector3.UP * 0.1, 8.0)
+	if sees: mind.senses.notice(pos, 1.0)
+	if known or sees or kind == &"robot": return
 	var most := 0.42 if BODY_NOISE.has(kind) else 0.20
 	if mind.time - float(_heard.get(kind, -100.0)) < 60.0: most *= 2.0           # one gets used to a noise that comes again and again
 	if mind.scene and mind.scene.level == mind.CHORE: most = maxf(most, 0.38)
@@ -362,6 +364,7 @@ func check(s: MindScene) -> void:
 	await s.say(&"name", false)
 	await s.near(Vector3(p.x, 0.0, p.z), 1.2)
 	await _look_round(s, p)
+	if not s.over: mind.senses.notice(p, 2.0)
 	if not s.over: await s.say(&"guilty" if mind.senses.seen and mind.cross() > 0.4 else &"innocent")
 
 

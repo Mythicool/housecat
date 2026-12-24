@@ -71,6 +71,15 @@ func _look_at_findings() -> void:
 		return
 
 
+## Robin looks right at this place: whatever is wrong there is known now.
+func notice(at: Vector3, reach: float) -> void:
+	for f in findings:
+		if not f.seen and f.pos.distance_to(at) < reach and Plan.room_at(f.pos) == Plan.room_at(human.global_position):
+			f.seen = true
+			mind.on_found(f)
+			return
+
+
 ## Where it is now.
 func place(f: Dictionary) -> Vector3:
 	if is_instance_valid(f.what) and f.what is Prop and f.kind == &"fell": return (f.what as Prop).center()

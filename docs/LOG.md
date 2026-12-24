@@ -1,5 +1,17 @@
 # Diary (newest first)
 
+## 2026-12-23, T10 Robin has a mind
+- Built (`src/human/mind*.gd`): a day of 34 places as data, senses (noises through walls and doors, things found later), patience and love, 257 lines of speech, 29 reactions, 12 chores. Every scene has a time limit and can be broken off at every step.
+- The slow push: Robin freezes, lifts a finger, says the name slowly and comes one step nearer. Letting it be is rewarded, a fall is answered with silence, then a tone that is never one of the last two.
+- Decision: Robin says whole English lines. Only words that the cat knows are in capitals, the screen shows "blah" for the others, and the cat learns one word every day. Old lines slowly make sense.
+- Decision: a cross Robin shuts the cat out of the office, bath or bedroom, or gives it a time-out in the bedroom. The door opens again after 70 s at the latest, or earlier when the cat begs. Robin leaves all other doors open.
+- Decision: in tests (`--auto`) Robin has a mind only with `--mind`.
+- Proof: `t_mind`: the whole day in eight pieces reached every place, all scenes ok, 38 of them filmed or played. Looked at: 19 sheets. `t_human_way`, `t_human_motion`, `t_cat_house`, `t_boot`, `t_exit` ok. A thought costs 0.24 ms (2.3 at most), Robin 0.36 ms in a picture.
+- Repaired in T08: Robin could pick up things from only half of the open floor (now 91 to 100 percent), stood still for 40 s with the broom, and got up from the sofa to stroke the cat on the lap.
+- Lesson: a scene that waits for its own steps needs one rule: every step does nothing once the scene is over. Then no scene needs a way out of its own.
+- Weak: Robin is 10 to 30 minutes of the game late in the morning. Nobody opens the refrigerator or carries plates. The sweeping takes 35 s, most of it is the way to the broom. No review by Gemini. The guest, bath day and vet are not acted.
+- Changed outside my files: one condition in `bedroom_life.gd` (lamp at night).
+
 ## 2026-12-23, T09 needs, mischief, wishes, the day, saving and everything on the screen
 - Built (`src/ui`): a stroke font (every letter as strokes, three shapes each, can write itself), paper with torn edges, tape, stickers and keys from one shader. Loading screen with percent, time left and a drawing that grows. Title in the living house, new life, pause with "Leave the game", settings, keys, notes (Tab), clothes, diary. While playing: one wish, prompts, stickers, thoughts, subtitles, signs of needs, ring for the zoomies.
 - Built (`src/sim`): eight needs, points with chain, witness, eye contact and slow push, over 200 comments, 90 wishes, 15 big plans that bring gifts (boxes, tunnel, cat tree, warm shelf, hat, crown, collars), day plan with special events (snow, fly, power cut, box), diary, one safe file.

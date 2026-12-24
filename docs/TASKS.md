@@ -14,7 +14,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T07 | Loose things, breaking, spills, paw, mouth, things to use | `src/props`, `src/cat/cat_paw.gd`, `cat_mouth.gd`, `cat_use.gd` | T01 T03 | done |
 | T08 | Human body and walking. T08a the body and T08b the motion: done, Robin is in the game. T08c way, doors, holding things and the cat: done, orders in `docs/briefs/T08_plan.md` | `src/human` | T02 | done |
 | T09 | Needs, mischief, wishes, notes, prompts, menus, save | `src/sim`, `src/ui` | T03 | done. Open: actors for guest, plumber, bath day, vet, baking, a mouse at night, a sound for the fly |
-| T10 | Human mind: day plan, senses, reactions, speech | `src/human` | T08 T07 | running, see `docs/briefs/T10.md` |
+| T10 | Human mind: day plan, senses, reactions, speech. See STATE in `docs/briefs/T10.md` | `src/human` | T08 T07 | done. Open: guest, bath day, vet, cooking with real things |
 | T11 | Bedroom, bath, office, hall, utility: drafts by Codex (`docs/briefs/codex`), checked and finished | `src/house/rooms`, `src/house/furniture` | T05 | done |
 | T12 | Set pieces: fir tree, robot vacuum, curtains, toilet paper, running tap, then keyboard, piano, television, record player, blanket. See `docs/briefs/T12.md` | `src/props/set` | T07 T11 | pieces 1 to 9 done and tested. Open: blanket on the bed, laptop, speed at 2560 x 1440 |
 | T15 | Speed of the house: 60 pictures per second or more in every room by day and in the evening (lowest: kitchen, 67 at 13 and 69 at 19 o'clock), and a test that lists every stutter (`t_stutter`). Left for the owner of the props: the first spill costs 75 to 110 ms | `src/house/*.gd` (shadows, lamps, view) | T07 T11 | done |
