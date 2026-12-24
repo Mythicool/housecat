@@ -134,7 +134,7 @@ func _part_days() -> void:
 	var days := int(World.arg("days", "3"))
 	var speed := float(World.arg("speed", "10"))
 	var rug: Vector3 = Council.now._rug.global_position
-	World.clock.set_time(6.7, 1)
+	World.clock.set_time(float(World.arg("from", "6.7")), 1)
 	World.clock.running = true
 	sim.needs.frozen = true
 	var first := {}
@@ -143,6 +143,7 @@ func _part_days() -> void:
 		var nr := -1
 		for h: float in NONSENSE:
 			nr += 1
+			if day == 1 and h < float(World.arg("from", "0")): continue
 			if nr % 2 != day % 2 and not World.args.has("all"): continue          # one half today, the other half tomorrow
 			await _wait_for(day, h, speed)
 			if World.args.has("trace"): print("    day %d, %s: %s, %d nodes" % [day, World.clock.text(), NONSENSE[h], int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))])
@@ -152,7 +153,7 @@ func _part_days() -> void:
 		cat.teleport(Vector3(4.6, 0, 4.4), 0.0)
 		await bot.ticks(240)
 		var s := _state_of_house()
-		var left := _left()
+		var left := _left().filter(func(w: String) -> bool: return not w.begins_with("time ") and w != "light [&\"hours\"]")          # the test itself makes time fly, and three o'clock was seconds ago
 		var wrong := _wrong()
 		print("  morning %d: %s, Robin %s at %s" % [day + 1, s, robin.mind.scene.id if robin.mind.scene else &"-", robin.global_position.snappedf(0.1)])
 		expect(left.is_empty(), "morning %d: nothing goes on %s" % [day + 1, left])
@@ -168,11 +169,16 @@ func _part_days() -> void:
 	Engine.time_scale = 1.0
 
 
+var _told := 0
+
 ## At night the clock runs, like under a cat that sleeps.
 func _wait_for(day: int, h: float, speed: float) -> void:
 	while World.clock.day * 24.0 + World.clock.hour < day * 24.0 + h:
 		World.clock.speed = 20.0 if World.clock.hour > 23.5 or World.clock.hour < 6.2 else speed
 		if World.state != &"playing": (World.ui as Ui).go_on()          # the page of the diary in the evening
+		if World.args.has("trace") and Time.get_ticks_msec() - _told > 8000:
+			_told = Time.get_ticks_msec()
+			print("      %s, speed %.0f, running %s, %s, %.0f pictures a second, script %.0f ms, physics %.0f ms, awake %d" % [World.clock.text(), World.clock.speed, World.clock.running, World.state, Performance.get_monitor(Performance.TIME_FPS), Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS)])
 		await get_tree().physics_frame
 	World.clock.speed = 1.0
 

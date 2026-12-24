@@ -283,7 +283,7 @@ func _go_on() -> void:
 		var late := MindDay.ahead(MindDay.ROWS[(row + 1) % MindDay.ROWS.size()][0], hour())
 		var next := (row + 1) % MindDay.ROWS.size()
 		_again = false
-		var flew := late > 0.75 and late < 12.0                          # a nap of the cat: Robin does not do everything that they missed
+		var flew := late > 0.75 and late < 23.4                          # a nap of the cat: Robin does not do everything that they missed
 		if next != due:
 			while next != due and (flew or not MindDay.ROWS[next][2] in MUST):          # and nobody walks to the sink to leave it again at once
 				day.skip(next)
