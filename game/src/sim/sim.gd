@@ -1,0 +1,214 @@
+class_name Sim
+extends Node
+## The rules of the game (World.sim): needs, mischief, wishes, the day, the save. They only listen to Bus and send news themselves, nothing here moves a thing in the house except the gifts.
+##   World.sim.take(&"food", 0.2)         a thing to use gives the cat something, see Interact.give
+##   World.sim.mischief.scored            one sticker, with words and points
+##   World.sim.director.can[&"vet"] = true         a module says that it can act this special event
+
+signal day_told(page: Dictionary)          ## the evening: the page of the diary is written
+
+var needs := Needs.new()
+var mischief := Mischief.new()
+var wishes := Wishes.new()
+var director := Director.new()
+var unlocked: Array = []
+var wear := {"coat": "gray", "collar": "red", "head": "none"}
+var stats := {"days": 0, "points": 0, "best_day": 0, "wishes": 0, "nights": 0}
+var alive := false               ## a life has begun, so there is something to save
+var hints := {}                  ## hints of the first minutes that were understood
+var life_seconds := 0.0
+var _awake_day := 0              ## the last day that has got its wishes
+var _told_day := 0               ## the last day that is in the diary
+var _keep := 0.0
+var _fly: Fly
+var _lamps := {}
+var _was_automatic := true
+
+
+func _init() -> void:
+	name = "Sim"
+
+
+func _ready() -> void:
+	needs.name = "Needs"
+	mischief.name = "Mischief"
+	wishes.name = "Wishes"
+	director.name = "Director"
+	for n: Node in [needs, mischief, wishes, director]: add_child(n)
+	mischief.scored.connect(func(_w: String, points: int, _k: StringName, _t: Array) -> void:
+		wishes.hear("points", points)
+		if mischief.chain in [3, 5, 8]: wishes.hear("chain:%d" % mischief.chain))
+	Bus.mischief.connect(_crime)
+	Bus.wish_done.connect(_wish_done)
+	Bus.event_started.connect(_begins)
+	Bus.event_ended.connect(_ends)
+	if World.is_test: Save.file = "user://life_test_%s.json" % World.arg("life", str(OS.get_process_id()))
+
+
+func take(need: StringName, amount: float) -> void: needs.take(need, amount)
+
+
+## Wishes hear of a crime with the same tags as the sticker.
+func _crime(kind: StringName, what: Node, _points: int, _pos: Vector3) -> void:
+	if mischief._wait.is_empty(): return
+	var e: Dictionary = mischief._wait.back()
+	wishes.crime(kind, e.thing, e.tags)
+	if kind == &"fell" and what is Prop and not (what as Prop).is_toy: return
+
+
+# --- a life ---
+
+## What the title shows: {} or {name, day}.
+func life() -> Dictionary:
+	var d := Save.read()
+	return {} if d.is_empty() else {"name": d.get("name", "Smokey"), "day": int(d.get("day", 1))}
+
+
+## A new life. The old one is over.
+func begin_life() -> void:
+	alive = true
+	var b := World.cat.get_meta("body") as CatBody if World.cat and World.cat.has_meta("body") else null
+	if b: wear = {"coat": String(b.coat_name), "collar": "red" if b.collar else "none", "head": "none"}
+	mischief.ever.clear()
+	if World.clock: World.clock.set_time(7.2, 1)
+
+
+## Called when the eyes open: takes up the saved life, or begins the new one.
+func wake_up() -> void:
+	if not alive:
+		var d := Save.read()
+		if d.is_empty(): begin_life()
+		else: _unpack(d)
+	alive = true
+	dress()
+	for id: String in unlocked: Gifts.give(id)
+	if _awake_day != World.clock.day and World.clock.hour >= 6.5: _morning()
+	keep()
+
+
+## Writes everything down.
+func keep() -> bool:
+	if not alive or World.is_test and not World.args.has("life"): return false
+	return Save.write(_pack())
+
+
+func _pack() -> Dictionary:
+	return {"name": Cfg.v("game/cat_name"), "day": World.clock.day, "hour": World.clock.hour, "needs": needs.value, "wishes": wishes.pack(), "unlocked": unlocked, "wear": wear, "stats": stats,
+		"today": mischief.today, "best": mischief.best, "count": mischief.count, "longest": mischief.longest, "ever": mischief.ever, "hints": hints, "awake_day": _awake_day, "told_day": _told_day, "special": director.special, "special_at": director.special_at,
+		"seconds": life_seconds}
+
+
+func _unpack(d: Dictionary) -> void:
+	Cfg.put("game/cat_name", d.get("name", "Smokey"))
+	for n: String in d.get("needs", {}): if needs.value.has(StringName(n)): needs.value[StringName(n)] = clampf(float(d.needs[n]), 0.0, 1.0)
+	wishes.unpack(d.get("wishes", {}))
+	unlocked = d.get("unlocked", [])
+	wear.merge(d.get("wear", {}), true)
+	stats.merge(d.get("stats", {}), true)
+	mischief.today = int(d.get("today", 0))
+	mischief.best = d.get("best", {})
+	mischief.count = int(d.get("count", 0))
+	mischief.longest = int(d.get("longest", 0))
+	mischief.ever = d.get("ever", {})
+	hints = d.get("hints", {})
+	life_seconds = float(d.get("seconds", 0.0))
+	_awake_day = int(d.get("awake_day", 0))
+	_told_day = int(d.get("told_day", 0))
+	director.special = StringName(str(d.get("special", "")))
+	director.special_at = float(d.get("special_at", 0.0))
+	World.clock.set_time(float(d.get("hour", 7.2)), int(d.get("day", 1)))
+
+
+func dress() -> void:
+	var b := World.cat.get_meta("body") as CatBody if World.cat and World.cat.has_meta("body") else null
+	if b and CatBody.COATS.has(StringName(wear.coat)): b.coat_name = StringName(wear.coat)
+	Gifts.dress(StringName(wear.collar), StringName(wear.head))
+
+
+# --- the days ---
+
+func _process(dt: float) -> void:
+	if not alive or World.state != &"playing": return
+	life_seconds += dt
+	_keep += dt
+	if _keep > 90.0:
+		_keep = 0.0
+		keep()
+
+
+func _begins(id: StringName) -> void:
+	match id:
+		&"morning": if alive and _awake_day != World.clock.day: _morning()
+		&"bedtime": if alive and _told_day != World.clock.day: _evening()
+		&"snow_storm": _snow(0.95)
+		&"fly":
+			_fly = Fly.new()
+			World.stage.add_child(_fly)
+		&"power_cut": _power(false)
+		&"big_parcel": Gifts._box(&"hall", World.clock.day * 13)
+
+
+func _ends(id: StringName) -> void:
+	match id:
+		&"snow_storm": _snow(0.12)
+		&"fly": if is_instance_valid(_fly): _fly.queue_free()
+		&"power_cut": _power(true)
+
+
+func _morning() -> void:
+	_awake_day = World.clock.day
+	wishes.morning(World.clock.day)
+	director.plan_day(World.clock.day)
+	if World.ui and World.ui.get("hud"): World.ui.hud.call(&"new_note")
+	keep()
+
+
+## The day is over: the cat writes its diary, and what happens from now on belongs to the next day.
+func _evening() -> void:
+	_told_day = World.clock.day
+	stats.days += 1
+	stats.points += mischief.today
+	stats.best_day = maxi(stats.best_day, mischief.today)
+	var page := Diary.write(self)
+	mischief.new_day()
+	keep()
+	day_told.emit(page)
+
+
+func _wish_done(id: StringName, _words: String) -> void:
+	stats.wishes += 1
+	needs.add(&"play", -0.1)
+	for row: Array in WishList.BIG:
+		if row[0] != String(id) or unlocked.has(row[5]): continue
+		unlocked.append(row[5])
+		var s: String = row[5]
+		if s.begins_with("collar_"): wear.collar = s.trim_prefix("collar_")
+		elif s == "hat" or s == "crown": wear.head = s
+		dress()
+		Gifts.give(s)
+		Bus.unlocked.emit(StringName(s), Gifts.LIST[s])
+	keep()
+
+
+# --- special events that only need the house ---
+
+func _snow(to: float) -> void:
+	var g: Node = World.house.get("garden") if World.house else null
+	if g: create_tween().tween_property(g, ^"snowfall", to, 12.0)
+
+
+func _power(on: bool) -> void:
+	var l := World.light as HouseLight
+	if l == null: return
+	if not on:
+		_was_automatic = l.automatic
+		l.automatic = false
+		_lamps.clear()
+		for id: StringName in l.lamps:
+			if not l.lamps[id].on: continue
+			_lamps[id] = l.lamps[id].bright
+			l.switch(id, false)
+		Sfx.play(&"switch", World.cat.global_position + Vector3.UP * 2.0)
+	else:
+		for id: StringName in _lamps: l.switch(id, true, _lamps[id])
+		l.automatic = _was_automatic

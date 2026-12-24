@@ -1,0 +1,116 @@
+class_name Mischief
+extends Node
+## Counts what the cat ruins (Bus.mischief), adds what made it special, and sends one sticker for everything that happened within a moment: signal scored.
+## points of the day: `today`, best thing of the day: `best`. A chain lives as long as the next thing comes within 8 seconds.
+
+signal scored(words: String, points: int, kind: StringName, tags: Array)
+
+const CHAIN := 8.0
+const GATHER := 0.35             ## seconds in which things belong together. A mug falls and breaks: one sticker, not two
+const WORTH := {"eyes": 2.0, "zoom": 2.0, "first": 2.0, "slow": 1.5, "seen": 1.4, "high": 1.3}
+
+var today := 0
+var best := {}                   ## {words, points, what}
+var count := 0                   ## things today
+var chain := 0
+var longest := 0
+var ever := {}                   ## "broke:mug" -> how often in this life
+var _wait: Array[Dictionary] = []
+var _left := 0.0
+var _chain_left := 0.0
+
+
+func _ready() -> void:
+	Bus.mischief.connect(_happened)
+
+
+func new_day() -> void:
+	today = 0
+	best = {}
+	count = 0
+	longest = 0
+	Comments.new_day()
+
+
+func title() -> String: return Comments.title(today)
+
+
+func _happened(kind: StringName, what: Node, points: int, pos: Vector3) -> void:
+	if World.state == &"title": return
+	var thing := ""
+	var words := ""
+	var tags: Array[String] = []
+	var p := what as Prop
+	if p:
+		thing = String(p.kind)
+		words = p.title.to_lower()
+		if kind == &"spilled": thing = String(p.options.get("holds", {"milk_carton": "milk", "cereal_box": "corn flakes", "plant_pot": "soil"}.get(thing, thing)))
+		if p.slow_push: tags.append("slow")
+		if p.worst_hit > 4.3: tags.append("high")
+	var cat := World.cat as Cat
+	if cat and cat.zooming: tags.append("zoom")
+	var seen := who_sees(what if what is Node3D else cat)
+	if seen > 0: tags.push_front("eyes" if seen == 2 else "seen")
+	var h: float = World.clock.hour if World.clock else 12.0
+	if h < 5.0: tags.append("night")
+	var key := "%s:%s" % [kind, thing] if thing != "" else String(kind)
+	if not ever.has(key): tags.append("first")
+	ever[key] = int(ever.get(key, 0)) + 1
+	_wait.append({"kind": kind, "thing": thing, "words": words, "points": points, "tags": tags, "id": what.get_instance_id() if what else 0, "pos": pos})
+	if _left <= 0.0: _left = GATHER
+
+
+## 0 nobody, 1 Robin sees it, 2 Robin and the cat look at each other.
+static func who_sees(what: Node3D) -> int:
+	var h := World.human
+	var cat := World.cat as Cat
+	if h == null or cat == null or what == null or not h.has_method(&"sees"): return 0
+	if h.get("activity") == &"sleep" or not (h.call(&"sees", cat) or h.call(&"sees", what)): return 0
+	var to: Vector3 = (h.global_position + Vector3.UP * 1.3 - cat.global_position).normalized()
+	return 2 if h.call(&"sees", cat) and cat.view_dir().dot(to) > 0.80 and cat.global_position.distance_to(h.global_position) < 5.0 else 1
+
+
+func _process(dt: float) -> void:
+	_chain_left -= dt
+	if _chain_left <= 0.0: chain = 0
+	if _left <= 0.0: return
+	_left -= dt
+	if _left <= 0.0: _judge()
+
+
+## Everything of the last moment becomes one sticker.
+func _judge() -> void:
+	var list := {}                       # one entry for each thing, the worst that happened to it
+	for e in _wait:
+		var k: Variant = e.id if e.id != 0 else e.kind
+		if not list.has(k): list[k] = e
+		else:
+			var old: Dictionary = list[k]
+			var tags: Array = old.tags
+			for t: String in e.tags: if not tags.has(t): tags.append(t)
+			var top: Dictionary = e if e.points > old.points or e.kind == &"broke" else old
+			top.tags = tags
+			if e.kind != old.kind: top.points = maxi(e.points, old.points) + mini(e.points, old.points) / 2
+			list[k] = top
+	_wait.clear()
+	var main := {}
+	var sum := 0
+	var tags: Array = []
+	for e: Dictionary in list.values():
+		sum += e.points
+		if main.is_empty() or e.points > main.points: main = e
+		for t: String in e.tags: if not tags.has(t): tags.append(t)
+	chain += 1
+	_chain_left = CHAIN
+	count += list.size()
+	longest = maxi(longest, chain)
+	var by := 1.0 + 0.25 * minf(chain - 1, 8.0)
+	for t: String in tags: by *= float(WORTH.get(t, 1.0))
+	var points := roundi(sum * minf(by, 8.0))
+	if chain >= 3: tags.push_front("chain")
+	if list.size() >= 4: tags.push_front("many")
+	if World.human and tags.has("first") == false and points > 15 and who_sees(World.cat) == 0: tags.append("alone")
+	var words := Comments.pick(main.kind, main.thing, tags, main.words)
+	today += points
+	if best.is_empty() or points > int(best.points): best = {"words": words, "points": points, "kind": String(main.kind), "what": main.words}
+	scored.emit(words, points, main.kind, tags)
