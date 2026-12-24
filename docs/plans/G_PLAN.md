@@ -29,6 +29,8 @@ See something odd → try it → a trick, then a run of tricks → points into t
 - `Cat`: modes `FLOP` and `RIDE`, `launch(v, by, spin)` `flop()` `ride(on, at, how)` `get_off(v, by)`, values `slick` `light_bones` `rubber`, helper `CatStunt`.
 - `src/goat/<part>/boot.gd` is found by itself for tricks, toys, charms, secrets. `World.sim.keepers[name]` keeps things in the saved life. Test: `t_goat`.
 
+- G0b, the shared hooks (one line of code for each in STATE of `docs/briefs/G0b.md`): `HumanMind.add_scene`, `cat.weight`, `cat.pace_by` (planned as `cat.pace`), `cat.look`, `cat.hit_wall`, `cat.float_on float_off`, `prop.claim unclaim`, `Bus.spells_end`, `Bus.morning`, `World.light.mood`, `Voice.say` with a speaker.
+
 ## Packages
 Round one, four agents side by side. Round two, four more. Then one that plays everything. A brief for each in `docs/briefs/`.
 
