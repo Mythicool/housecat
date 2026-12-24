@@ -12,8 +12,8 @@ const POINTS := [15, 25, 35]
 const FUN := 0.65                ## from here on it is a trampoline: the jump key bounces, unless the player looks straight at another place
 
 
-static func of(what: Object) -> float:
-	if what == null: return 0.0
+static func of(what: Variant) -> float:                 # also for a floor that is gone meanwhile
+	if not is_instance_valid(what): return 0.0
 	if what is Prop: return 0.8 if (what as Prop).kind == &"cushion" else 0.0
 	return float(what.get_meta("bounce")) if what.has_meta("bounce") else 0.0
 

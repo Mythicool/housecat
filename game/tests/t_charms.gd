@@ -158,10 +158,9 @@ func _way_lamp() -> void:
 	for i in 4:
 		await stand(Vector3(-3.55, 0.02, 2.2), PI * 0.5)
 		await up_to(Vector3(-4.60, 0.46, 2.2), 0.5)
-		await bot.look(0.0)                           # to a side where there is nothing to jump at: then the key bounces
+		await bot.look_at(l.middle())                 # up to the lamp, there is no floor to jump at: then the key bounces
 		hold("jump")
 		await bot.until(func() -> bool: return cat.stunt.row >= 2 and cat.velocity.y > 2.0, 6.0)
-		await bot.look(CatBot.yaw_to(cat.global_position, l.global_position))
 		await bot.until(func() -> bool: return cat.stunt.row >= 3 and cat.velocity.y > 2.0, 3.0)
 		hold("forward")
 		await bot.until(func() -> bool: return has("lamp") or cat.mode == Cat.Mode.GROUND, 2.5)
@@ -521,7 +520,7 @@ func _part_dot() -> void:
 	d.rest = 0.0
 	h.teleport(Vector3(-3.4, 0.0, 0.2), -PI * 0.5)
 	h.mind.love = 0.6
-	await stand(Vector3(-1.6, 0.02, 0.9), PI * 0.5)
+	await stand(Vector3(-1.9, 0.02, 0.55), PI * 0.5)          # the end of the sofa is not before the eye
 	var vase := thing(&"mug", Vector3(-2.6, 0.03, 1.55))
 	await bot.ticks(20)
 	await tap()
