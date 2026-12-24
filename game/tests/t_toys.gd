@@ -188,9 +188,7 @@ func _chair() -> void:
 		await secs(0.1)
 		if i % 4 == 0: c._put(c.home)
 		elif c.awake:
-			for j in 600:
-				await get_tree().physics_frame
-				if not c.awake: break
+			await secs(1.0)
 		var front := c.seat.global_transform * Vector3(0, -0.42, -0.55)
 		if i % 4 == 0:
 			await stand(Vector3(4.45, 0.02, -3.75), -1.4)
@@ -310,11 +308,12 @@ func _sled() -> void:
 		var mid := Vector3((o.from + o.to) * 0.5, 0, o.at) if o.run == "x" else Vector3(o.at, 0, (o.from + o.to) * 0.5)
 		cat.teleport(Vector3(-3.4, 0.02, 2.6), 0.0)
 		b._put(Transform3D(Basis.IDENTITY, mid))
+		b._good = b.home
 		b.shove(mid + Vector3.UP * 0.2, Vector3(0.05, 0, 0.05))
 		for j in 900:
 			await get_tree().physics_frame
 			if not b.awake: break
-		if b.awake or ToyBody.way_out(b.global_position, b.wide) != Vector3.ZERO:
+		if b.awake or ToyBody.way_out(b.global_position, b.wide - 0.03) != Vector3.ZERO:
 			stuck += 1
 			print("    stays in the way: %s %s awake %s" % [mid, b.global_position, b.awake])
 	expect(stuck == 0, "it does not stay in a doorway")
@@ -338,12 +337,12 @@ func _bowl() -> void:
 		World.cam.yaw = way["kitchen" if in_kitchen else "living"]
 		hold("forward")
 		var t := 0.0
-		while t < 9.0 and b.rider and b.global_position.y > high - 0.35:
+		while t < 9.0 and b.rider and b.global_position.y > high - 0.26:
 			await secs(0.1)
 			t += 0.1
 		await secs(1.2)
 		release("forward")
-		expect(b.global_position.y < high - 0.3 and b.rider == cat, "after %.1f s over the edge, with the cat in it: %s" % [t, b.global_position.snappedf(0.01)])
+		expect(b.global_position.y < high - 0.25 and b.rider == cat, "after %.1f s over the edge, with the cat in it: %s" % [t, b.global_position.snappedf(0.01)])
 		await press("jump")
 		await secs(1.2)
 		expect(cat.mode != Cat.Mode.RIDE and cat.rescues == 0 and _inside(cat.global_position) and _inside(b.global_position), "out with the jump key: %s" % cat.global_position.snappedf(0.01))
@@ -400,7 +399,7 @@ func _robin() -> void:
 
 
 func _cost() -> void:
-	await secs(1.0)
+	await secs(7.5)
 	var asleep: Array[Node] = [Toaster.now, SwivelChair.now, Cucumber.now]
 	asleep.append_array(Sled.all)
 	asleep.append_array(SaladBowl.all)

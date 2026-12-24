@@ -20,6 +20,7 @@ var _full := 0.0                 ## 0 .. 1: how far the cat has flowed in
 var _way := 0.0
 var _clatter := 0.0
 var _beat := 0.0
+var _over := 0.0
 
 
 class Pour extends Interact:
@@ -135,7 +136,7 @@ func steer(cat: Cat, stick: Vector2, dt: float) -> void:
 		_settled = true
 		Toys.trick(&"bowl", "Liquid", 30, global_position)
 		Bus.cute.emit(&"bowl", global_position, 0.6)
-	if not _fell and global_position.y < _from - 0.35:
+	if not _fell and global_position.y < _from - 0.25:
 		_fell = true
 		Toys.trick(&"bowl", "Rolled out", 60, global_position)
 		Bus.moment.emit(0.5, global_position)
@@ -181,7 +182,7 @@ func _look_after() -> void:
 	if rider and rider.mode != Cat.Mode.RIDE: _part(rider)
 
 
-func _may_rest() -> bool: return rider == null or _calm > 0.6
+func _may_rest() -> bool: return global_basis.y.y > 0.0 and (rider == null or _calm > 0.6)
 
 
 func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
@@ -193,6 +194,11 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 		w += Vector3.UP.cross(rider.wish) * ROCK * (0.75 + 0.5 * sin(_beat)) * dt * (1.0 if w.length() < 7.0 else 0.0)
 		if s.get_contact_count() > 0 and s.linear_velocity.dot(rider.wish) < (0.5 if not _fell else 1.8): s.linear_velocity += rider.wish * 11.0 * dt
 	elif up.y < 0.97 and s.linear_velocity.length() < 1.0: w += up.cross(Vector3.UP) * 60.0 * dt           # round below, so it comes back
+	_over = _over + dt if up.y < -0.6 and s.linear_velocity.length() < 0.5 and (rider == null or rider.wish.length() < 0.2) else 0.0
+	if _over > 0.6:                                         # upside down. A shake, a hop, and it is a bowl again
+		_over = 0.0
+		s.linear_velocity.y = 2.3
+		w = s.transform.basis.x * 9.0
 	w *= exp(-1.4 * dt)
 	s.angular_velocity = w.limit_length(12.0)
 	_clatter -= dt

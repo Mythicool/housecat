@@ -31,6 +31,7 @@ var _slide := Vector3.ZERO       ## the cat in the box goes on when it stops
 var _calm := 0.0
 var _paddle := 0.0
 var _lean := 0.0
+var _out := -9.0                ## when a cat has jumped out: it does not get in again by landing in it at once
 var _rowing := false
 var nest: Nest
 
@@ -169,7 +170,7 @@ func holds(cat: Cat) -> bool:
 ## In at a run: the box slides on with it.
 func _landed(on: Node, v: Vector3) -> void:
 	var cat := World.cat as Cat
-	if rider or on != solids and on != self or not holds(cat) or v.length() < 1.2 and linear_velocity.length() < 0.8 or cat.acts.is_busy(): return
+	if rider or Props.now() < _out + 0.9 or on != solids and on != self or not holds(cat) or v.length() < 1.2 and linear_velocity.length() < 0.8 or cat.acts.is_busy(): return
 	mount(cat)
 	linear_velocity += Vector3(v.x, 0, v.z) * 0.8
 
@@ -224,6 +225,7 @@ func _nap(cat: Cat) -> void:
 ## The jump key.
 func get_off(cat: Cat) -> Vector3:
 	var v := linear_velocity
+	_out = Props.now()
 	var ahead := cat.wish.normalized() if cat.wish.length() > 0.3 else cat.ahead()
 	_throw(cat, Vector3(v.x, 0, v.z) + ahead * 1.3 + Vector3.UP * 4.1, &"")           # faster than the box, or it lands in it again
 	linear_velocity = v * 0.8

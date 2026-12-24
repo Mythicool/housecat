@@ -10,6 +10,7 @@ extends RigidBody3D
 const LIFT := 0.03               ## the moving shapes should begin this much above the floor
 const PROBE := 0.14              ## a ray begins this much above its foot
 const DOWN := 0.05               ## and ends this much below it
+const PUSHES := 6.0              ## seconds that it may take to get out of a doorway
 const STILL := 0.45              ## seconds without motion until it rests
 
 class Solids extends StaticBody3D:
@@ -258,7 +259,7 @@ func _move(dt: float) -> void:
 	if _still < STILL: return
 	if grounded == 0 and global_basis.y.y > 0.7 and _still < 3.0: return
 	var out := way_out(global_position, wide)
-	if out != Vector3.ZERO and _pushed < 4.0:             # it stands in a doorway: it goes on a little, or the door and Robin cannot pass
+	if out != Vector3.ZERO and _pushed < PUSHES:             # it stands in a doorway: it goes on a little, or the door and Robin cannot pass
 		_push = out
 		_still = 0.0
 		return
@@ -273,8 +274,9 @@ func _move(dt: float) -> void:
 
 
 func _drift(dt: float) -> void:
+	if _pushed < 2.5 and _pushed + dt >= 2.5: _push = -_push           # a door leaf is in the way here: then through to the other side
 	_pushed += dt
-	if way_out(global_position, wide + 0.06) == Vector3.ZERO or _pushed > 4.0:
+	if way_out(global_position, wide + 0.06) == Vector3.ZERO or _pushed > PUSHES:
 		_push = Vector3.ZERO
 		return
 	var v := linear_velocity
