@@ -10,7 +10,6 @@ const UNTIL := 7.6                                   ## hour. Later Robin has ot
 
 static var me: FirstDay
 
-var done := false
 var stood := false                                   ## the mug stands there, for the test
 
 
@@ -38,8 +37,7 @@ func _exit_tree() -> void: if me == self: me = null
 func _begin() -> void:
 	var sim := World.sim as Sim
 	var robin := World.human as Human
-	if done or sim == null or robin == null or robin.mind == null or not robin.mind.has_day: return
-	done = true
+	if sim == null or robin == null or robin.mind == null or not robin.mind.has_day: return
 	if World.clock.day != 1 or World.clock.hour > UNTIL or int(sim.hints.get("robin_mug", 0)) > 0: return
 	sim.hints["robin_mug"] = 1
 	robin.mind.want(&"first_mug", HumanMind.REACT, World.cat, 20.0)

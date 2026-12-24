@@ -70,6 +70,7 @@ func _physics_process(dt: float) -> void:
 
 func _process(_dt: float) -> void:
 	if bot == null or World.args.has("nofilm") or seconds < _shot: return
+	if World.state != &"playing" or seconds < 1.5: return
 	_shot = seconds + EVERY
 	film.append(await picture(480))
 
@@ -86,6 +87,9 @@ func _watch_hint() -> void:
 		_tries = 0
 		_next_try = seconds + 1.2
 		if _hint != "": hints.append([_hint, seconds, 0.0, false])
+	if not _busy and hud._prompts.has("groom") and not first.has("innocent") and cat.mode == Cat.Mode.GROUND:          # "Act innocent"
+		at("innocent")
+		_follow("groom")
 	if _hint == "" or _busy or seconds < _next_try or _tries >= 4: return
 	_tries += 1
 	_follow(_hint)
@@ -93,8 +97,12 @@ func _watch_hint() -> void:
 
 func _follow(id: String) -> void:
 	_busy = true
-	var keys: Array = (hud.HINTS[id] as Array)[0]
+	var keys: Array = (hud.HINTS[id] as Array)[0] if hud.HINTS.has(id) else [id]
 	match id:
+		"groom":
+			bot.let_go_all()
+			await press("groom")
+			await secs(1.0)
 		"walk":
 			hold("forward")
 			await secs(1.6)
@@ -143,6 +151,7 @@ func _begin() -> void:
 	game_view()
 	World.set_state(&"title")
 	sim.begin_life()
+	sim.hints.clear()
 	_listen()
 	await (World.ui as Ui).play()
 	bot = WholeBot.new(self, int(World.arg("seed", "4")))
@@ -187,7 +196,7 @@ func _part_start() -> void:
 	_judge()
 
 
-static func LivingRoom_sofa() -> Vector3: return Vector3(-1.2, 0.45, 2.75)
+static func LivingRoom_sofa() -> Vector3: return Vector3(-1.2, 0.45, 2.38)
 
 
 func until_(test: Callable) -> void:

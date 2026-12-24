@@ -42,6 +42,7 @@ var _awake := 0.0
 var _crimes := 0
 var _bounced := 0
 var _pushed := false
+var _paw: CatPaw                 ## null when the things of the house are not loaded
 var _spring := false
 var _few := {}                   ## prompt -> [seconds that it stands there, when it may come again]
 var _wait := 0.0
@@ -83,6 +84,7 @@ func _ready() -> void:
 			if _bounced == 3: _learn("higher"))
 	Bus.unlocked.connect(func(_id: StringName, title: String) -> void: _news.append(["Robin has brought", title]))
 	var paw := cat.get_node_or_null("Paw") as CatPaw if cat else null
+	_paw = paw
 	if paw: paw.pushing.connect(_pushes)
 	if World.sim:
 		var s := World.sim as Sim
@@ -489,16 +491,16 @@ func _fits(id: String) -> float:
 		"walk": return 10.0 if ground else 0.0
 		"jump": return 6.0 if ground and (_way > 1.5 or _awake > 20.0) else 0.0
 		"paw":
-			if not ground or _awake < 6.0: return 0.0
-			return 9.0 if is_instance_valid((cat.get_node("Paw") as CatPaw).target) else (4.0 if _awake > 45.0 else 0.0)
+			if not ground or _awake < 6.0 or _paw == null: return 0.0
+			return 9.0 if _paw and is_instance_valid(_paw.target) else (4.0 if _awake > 45.0 else 0.0)
 		"run": return 5.0 if ground and _way > 7.0 else 0.0
 		"meow": return 7.0 if ground and World.human and World.human.global_position.distance_to(cat.global_position) < 3.5 and _awake > 10.0 else 0.0
 		"sense": return 3.5 if ground and _awake > 40.0 else 0.0
 		"notes": return 3.0 if ground and _awake > 60.0 else 0.0
 		"flop": return 8.0 if ground and (_awake > LATE or _crimes > 0 and _awake > 20.0) else 0.0
-		"flip": return 9.0 if _flies_far() else 0.0
+		"flip": return 9.0 if _flies_far() else (5.0 if _hint == "flip" else 0.0)          # once it stands there it waits for the next jump
 		"higher": return 9.5 if cat.mode == Cat.Mode.GROUND and CatBounce.of(cat.floor_body) > CatBounce.FUN or cat.stunt.row > 0 else 0.0
-		"slide": return 9.0 if ground and _ran > 0.7 and absf(cat.speed) > CatGround.SLIDE_FROM and float(CatGround.GRIP.get(cat.floor_surf, 14.0)) < 14.0 else 0.0
+		"slide": return 9.0 if (ground or cat.mode == Cat.Mode.LEAP) and _ran > 0.7 and absf(cat.speed) > CatGround.SLIDE_FROM and float(CatGround.GRIP.get(cat.floor_surf, 14.0)) < 14.0 else 0.0
 		"charm": return 11.0 if ground and Charms.me and not Charms.me.worn.is_empty() else 0.0
 		"paddle": return 12.0 if cat.mode == Cat.Mode.RIDE and cat.stunt.on is Sled else 0.0
 	return 0.0
@@ -508,7 +510,7 @@ func _understood(id: String) -> bool:
 	match id:
 		"walk": return _way > 2.5
 		"jump": return cat.mode == Cat.Mode.LEAP
-		"paw": return (cat.get_node("Paw") as CatPaw).is_working()
+		"paw": return _paw != null and _paw.is_working()
 		"run": return _ran > 0.8
 		"sense": return scents.held > 0.35
 		"flop": return cat.mode == Cat.Mode.FLOP and Input.is_action_pressed(&"flop")
