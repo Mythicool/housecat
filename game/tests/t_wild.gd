@@ -137,18 +137,27 @@ func _kitchen() -> void:
 	expect(on_paws(), "and it stands again")
 
 
-func _bed_top() -> Vector3:
+## The top of the widest soft thing with this number.
+func _soft(much: float) -> Vector3:
+	var best := Vector3.INF
+	var wide := 0.0
 	for b: Node in World.stage.find_children("*", "StaticBody3D", true, false):
-		if b.has_meta("bounce") and float(b.get_meta("bounce")) == 1.0:
-			var h := cat.ray((b as Node3D).global_position + Vector3.UP * 0.8, (b as Node3D).global_position)
-			if not h.is_empty(): return h.position
-	return Vector3(4.5, 0.6, 1.5)
+		if not b.has_meta("bounce") or absf(float(b.get_meta("bounce")) - much) > 0.01: continue
+		for s: Node in b.get_children():
+			if not s is CollisionShape3D or not (s as CollisionShape3D).shape is BoxShape3D: continue
+			var size := ((s as CollisionShape3D).shape as BoxShape3D).size
+			if size.x * size.z <= wide: continue
+			var p := (s as Node3D).global_position
+			var h := cat.ray(p + Vector3.UP * 0.8, p + Vector3.DOWN * 0.4)
+			if h.is_empty(): continue
+			wide = size.x * size.z
+			best = h.position
+	return best
 
 
 ## From the edge of the bed: the jump key held, higher and higher, all turns that there are.
 func _bed() -> void:
-	var top := _bed_top()
-	await start(top + Vector3(0.0, 0.03, 0.2), 0.0)
+	await start(_soft(1.0) + Vector3(0.0, 0.03, 0.0), 0.0)
 	hold("jump")
 	await until(func() -> bool: return tricks.count(&"bounce") >= 5, 7.0)
 	expect(tricks.count(&"bounce") >= 5, "the jump key, held: %d bounces" % tricks.count(&"bounce"))
@@ -161,17 +170,9 @@ func _bed() -> void:
 	expect(tricks.has(&"flip") and tricks.has(&"roll") and tricks.has(&"corkscrew"), "flip, roll and corkscrew on the bed: %s" % [tricks])
 
 
-func _sofa_at() -> Vector3: return (Plan.stations[&"sofa"].at as Transform3D).origin
-
-
 ## Run, up on the sofa, two flips off it, belly slide.
 func _sofa() -> void:
-	var top := Vector3.INF
-	for b: Node in World.stage.find_children("*", "StaticBody3D", true, false):
-		if b.has_meta("bounce") and absf(float(b.get_meta("bounce")) - 0.95) < 0.01:
-			for s: Node in b.get_children(): if s is CollisionShape3D: top = (s as Node3D).global_position
-	var h := cat.ray(top + Vector3.UP * 0.6, top + Vector3.DOWN * 0.4)
-	top = h.position
+	var top := _soft(0.95)
 	await start(top + Vector3.UP * 0.03, 0.0)
 	hold("jump")
 	await until(func() -> bool: return tricks.count(&"bounce") >= 3, 6.0)
@@ -305,7 +306,7 @@ func _great() -> void:
 	await until(func() -> bool: return t.pops > n and cat.mode == Cat.Mode.FALL, 4.0)
 	await turn(["back"])
 	await until(on_paws, 2.0)
-	var sofa := _sofa_at()
+	var sofa := _soft(0.95)
 	hold("run")
 	if cat.global_position.y > 0.1:
 		World.cam.yaw = PI
@@ -317,7 +318,7 @@ func _great() -> void:
 		release("forward")
 	await bot.walk_to(Vector3(sofa.x, 0, sofa.z) + Vector3(0.9, 0, 0.0), 0.3, true)
 	print("      at the sofa: %s, %.1f s left" % [cat.global_position.snappedf(0.01), Tricks.me.run.left])
-	await bot.look_at(sofa + Vector3.UP * 0.45)
+	await bot.look_at(sofa)
 	hold("jump")
 	await until(func() -> bool: return tricks.count(&"bounce") >= 3, 6.0)
 	for keys: Array in [["left"], ["back", "right"]]:
@@ -338,6 +339,68 @@ func _great() -> void:
 	expect(not bills.is_empty() and bills.map(func(b: Dictionary) -> int: return b.points).max() >= 400, "a good run: %s" % [bills.map(func(b: Dictionary) -> int: return b.points)])
 
 
-## Alone on the computer: QUIET=1, no --film. The scripts of the layer when nothing happens, and in a wild run.
+## Alone on the computer: QUIET=1, in real time (no --fixed-fps), no --film. What the scripts of the layer cost when nothing happens and in a wild run, and the longest pictures with the reason.
+##   QUIET=1 TAG=wild bash tools/gd.sh 110 --audio-driver Dummy --resolution 2560x1440 -- --auto=t_wild --ui --mind --slow --only=cost
 func _cost() -> void:
-	pass
+	await start(Vector3(-3.4, 0.02, 2.4), 0.0)
+	await secs(5.0)
+	_measure = true
+	await secs(4.0)
+	var calm := _layer / maxf(_pictures, 1.0)
+	expect(calm < 0.05, "nothing happens: %.3f ms in a picture (%d pictures, toys %.3f ms), longest %.0f ms" % [calm, _pictures, _toys / maxf(_pictures, 1.0), _worst])
+	_forget()
+	for part: String in ["_kitchen", "_sofa", "_chair", "_sled", "_bowl"]: await call(part)
+	expect(_layer / _pictures < 1.0, "a wild run: %.3f ms in a picture on average, %.2f at most, toys %.3f ms, the cat %.3f ms (%d pictures, %.0f in a second)" % [_layer / _pictures, _most, _toys / _pictures, _cat_ms / _pictures, _pictures, _pictures / (_all / 1000.0)])
+	expect(_worst < 50.0, "the longest picture took %.0f ms" % _worst)
+	_measure = false
+
+
+var _measure := false
+var _pictures := 0
+var _layer := 0.0                ## milliseconds
+var _toys := 0.0
+var _cat_ms := 0.0
+var _most := 0.0
+var _worst := 0.0
+var _all := 0.0
+var _before := 0
+
+
+func _forget() -> void:
+	_pictures = 0
+	_layer = 0.0
+	_toys = 0.0
+	_cat_ms = 0.0
+	_most = 0.0
+	_worst = 0.0
+	_all = 0.0
+
+
+## The rules are asked once more with no time at all, that costs the same as the real call.
+func _process(_dt: float) -> void:
+	if not _measure: return
+	var now := Time.get_ticks_usec()
+	var ms := (now - _before) / 1000.0
+	if _before > 0 and ms < 2000.0:
+		_all += ms
+		if ms > 34.0: print("      %5.1f  a picture of %.0f ms, tricks %s, cat %s" % [bot.now, ms, tricks.slice(-1), cat.pose])
+		_worst = maxf(_worst, ms)
+	_before = now
+	var toys := ToyBody.cost_usec / 1000.0
+	ToyBody.cost_usec = 0
+	var t := Tricks.me
+	var h := World.human as Human
+	var t0 := Time.get_ticks_usec()
+	t.run.step(0.0)
+	t.innocent.step(0.0)
+	t.dares._process(0.0)
+	h.rodeo._open()
+	h.fall.watch()
+	var strip: Variant = ((World.ui as Ui).hud as Control).get("_strip")
+	if is_instance_valid(strip): strip._process(0.0001)
+	var one := (Time.get_ticks_usec() - t0) / 1000.0 + toys
+	_pictures += 1
+	_layer += one
+	_toys += toys
+	_cat_ms += cat.cost_usec / 1000.0
+	_most = maxf(_most, one)

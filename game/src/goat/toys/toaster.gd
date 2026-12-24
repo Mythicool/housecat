@@ -6,7 +6,7 @@ extends StaticBody3D
 const TIME := 3.0                ## seconds until it pops: enough to get on top
 const REST := 4.0                ## and so long nothing happens after it
 const UP := 6.6                  ## metres per second. That is 1.35 m higher, onto the wall cupboards
-const OUT := 1.0                 ## away from the wall, or the cat hits the cupboard from below
+const OUT := 0.6                 ## away from the wall, or the cat hits the cupboard from below
 const TOP := 0.166
 const LEVER := Vector3(-0.1455, 0.115, 0.032)
 const HIGH := 1.75               ## what is higher than this counts as "up there": the refrigerator and the cupboards
@@ -115,7 +115,7 @@ func push() -> void:
 func _physics_process(dt: float) -> void:
 	if left <= 0.0:
 		_rest -= dt
-		_help(World.cat as Cat)
+		_help(World.cat as Cat, dt)
 		if _rest <= 0.0: set_physics_process(false)
 		return
 	left -= dt
@@ -136,7 +136,7 @@ func _physics_process(dt: float) -> void:
 
 
 ## Above the cupboards the stick is worth more: the cat gets just the speed that brings it onto what lies there in that direction. Else nobody would be quick enough.
-func _help(cat: Cat) -> void:
+func _help(cat: Cat, dt: float) -> void:
 	if cat == null or cat.mode != Cat.Mode.FALL or cat.stunt.by != &"toaster" or cat.wish.length() < 0.2 or cat.stunt.spin.steers(): return
 	var p := cat.global_position
 	var way := cat.wish.normalized()
@@ -149,6 +149,7 @@ func _help(cat: Cat) -> void:
 		var time := (vy + sqrt(vy * vy + 2.0 * CatArc.G * maxf(high, 0.0))) / CatArc.G
 		var want := 0.9 if d == 0.0 else (minf((d + 0.12) / maxf(time, 0.05), 4.5) if high > 0.02 else 2.2)          # over it: slowly. Below its edge: to the wall, and the front paws catch it
 		cat.leap.push((way * want - flat).limit_length(1.1))
+		if vy < 1.0 and high > -0.34: cat.leap.push(Vector3.UP * CatArc.G * (0.5 if high > 0.12 else 1.3) * dt)          # and a moment more in the air
 		return
 
 
