@@ -59,6 +59,19 @@ func use(o := {}) -> bool:
 	return true
 
 
+## The battery. It glows once, and that was it.
+func tired() -> void:
+	if _dot.visible: return
+	var h := _aim()
+	if h.is_empty(): return
+	spot = h.position
+	normal = h.normal
+	_show()
+	_dot.visible = true
+	Toys.sound(&"dot_blip", &"tick", spot, -4.0, 0.45)
+	get_tree().create_timer(0.09).timeout.connect(func() -> void: if not on: _dot.visible = false)
+
+
 func _aim() -> Dictionary:
 	var from := cat.view_from()
 	return cat.ray(from, from + cat.view_dir() * FAR, World.SOLID | World.L_PROPS)

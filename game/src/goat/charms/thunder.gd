@@ -42,6 +42,14 @@ func use(o := {}) -> bool:
 	return true
 
 
+## The voice is gone. What comes out is a rubber duck.
+func tired() -> void:
+	if on: return
+	cat.look(&"hoarse", {"jaw": 0.7})
+	Sfx.play(&"squeak", middle(), 4.0, randf_range(1.25, 1.5))
+	get_tree().create_timer(0.2).timeout.connect(func() -> void: cat.look(&"hoarse", {}))
+
+
 func end(_why: StringName) -> void:
 	if not on and _open <= 0.0: return
 	_in = -1.0

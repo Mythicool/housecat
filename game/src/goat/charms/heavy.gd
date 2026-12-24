@@ -52,6 +52,10 @@ func use(o := {}) -> bool:
 	return true
 
 
+## The stomach.
+func tired() -> void: Sfx.play(&"radiator_gurgle", middle(), 18.0, 1.5)
+
+
 func _again() -> void:
 	if _stamp > 0.0: return
 	_stamp = 0.6
@@ -115,7 +119,7 @@ func tick(dt: float) -> void:
 
 
 func _give_sled_back() -> void:
-	if is_instance_valid(_sled): _sled.mass = _sled_mass
+	if is_instance_valid(_sled): _sled.mass = (_sled as Sled).light if _sled is Sled and _sled.rider == null else _sled_mass          # who has jumped out, weighs nothing in there
 	_sled = null
 
 

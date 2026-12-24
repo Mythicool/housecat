@@ -94,9 +94,17 @@ func _key(key: StringName) -> bool:
 	return true
 
 
+## New butter.
+func spread(dt: float) -> void: butter = minf(butter + dt * BUTTER / PAUSE, BUTTER)
+
+
+## Not done yet.
+func tired() -> void: Sfx.play(&"toaster_tick", middle(), 6.0, 1.3)
+
+
 func tick(dt: float) -> void:
 	if not on:
-		butter = minf(butter + dt * BUTTER / PAUSE, BUTTER)
+		spread(dt)
 		return
 	if cat.mode == Cat.Mode.FLOAT and cat.floating.how.get("who") == &"toast": _hover(dt)
 	elif cat.mode == Cat.Mode.GROUND: _lift()
@@ -131,7 +139,7 @@ func _hover(dt: float) -> void:
 		if not h.is_empty(): ShockRing.flat(h.position, 0.55, 0.35)
 	if int(time) > _told:
 		_told = int(time)
-		trick("Perpetual motion", 11 + _told)
+		trick("Perpetual motion", 12)
 
 
 func untie_and_throw(v: Vector3) -> void:

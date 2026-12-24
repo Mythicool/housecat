@@ -10,6 +10,7 @@ extends Node
 const ORDER: Array[StringName] = [&"thunder", &"static", &"toast", &"dot", &"heavy", &"rubber"]
 const NEEDS := [1, 2, 3, 5, 7, 9]              ## bells
 const HOLD := 0.4                              ## seconds of the key for the next charm
+const TASTE := 0.15                            ## seconds of the sound of a charm when it is chosen
 const FILES := {&"thunder": "thunder", &"static": "static_fur", &"toast": "toast", &"dot": "red_dot", &"heavy": "heavy", &"rubber": "rubber_bones"}
 
 static var me: Charms
@@ -156,7 +157,20 @@ func tell() -> void:
 	paper.label(title(), worn)
 	for i in worn.size():
 		var n: Array = all[worn[i]].note
-		get_tree().create_timer(0.16 * i + 0.01, false).timeout.connect(func() -> void: Sfx.play(n[0], cat.global_position + Vector3.UP * 0.2, n[2], n[1]))
+		get_tree().create_timer(0.17 * i + 0.01, false).timeout.connect(func() -> void: _taste(n))
+
+
+## The first moment of a sound. The hand changes on quickly, and whole meows would lie on top of each other.
+func _taste(n: Array) -> void:
+	var s := Sfx.find(n[0])
+	if s == &"" or not Sfx.ready_: return
+	var take := Sfx._take(s)
+	var p := Sfx.play_stream(take[0], take[1], Sfx.bank.rows[s][4] + n[2], cat.global_position + Vector3.UP * 0.2, n[1], &"Effects", TASTE + 0.10)
+	if p == null: return
+	var t := create_tween()
+	t.tween_interval(TASTE)
+	t.tween_property(p, ^"volume_db", -50.0, 0.06)
+	t.tween_callback(p.stop)
 
 
 func title() -> String:
@@ -172,8 +186,14 @@ func may_use() -> bool: return cat.listening() and not worn.is_empty()
 func use() -> bool:
 	if not may_use(): return false
 	cat.acts.stir()
-	if worn.size() == 2: return pairs.use(worn)
-	return all[worn[0]].use()
+	if worn.size() == 2:
+		if pairs.use(worn): return true
+		if pairs.rest > 0.0: (all[worn[0]] as Charm).tired()
+		return false
+	var c: Charm = all[worn[0]]
+	if c.use(): return true
+	if c.rest > 0.0: c.tired()
+	return false
 
 
 func end_all(why: StringName) -> void:
@@ -185,6 +205,12 @@ func end_all(why: StringName) -> void:
 func is_on() -> bool:
 	for id: StringName in all: if (all[id] as Charm).on: return true
 	return false
+
+
+## Something still gets its strength back, also when nothing is worn.
+func _rests() -> bool:
+	for id: StringName in all: if (all[id] as Charm).rest > 0.0: return true
+	return pairs.rest > 0.0 or all.has(&"toast") and all[&"toast"].butter < all[&"toast"].BUTTER
 
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -203,7 +229,7 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 func _physics_process(dt: float) -> void:
-	if worn.is_empty() and _held < 0.0 and not is_on():
+	if worn.is_empty() and _held < 0.0 and not is_on() and not _rests():
 		cost_usec = 0
 		return
 	var t0 := Time.get_ticks_usec()
@@ -216,7 +242,9 @@ func _physics_process(dt: float) -> void:
 		var c: Charm = all[id]
 		c.rest = maxf(c.rest - dt, 0.0)
 		if c.on or worn.has(id): c.tick(dt)
+		elif id == &"toast": c.call(&"spread", dt)             # new butter comes also while another one hangs there
 	if worn.size() == 2: pairs.tick(dt)
+	else: pairs.rest = maxf(pairs.rest - dt, 0.0)
 	cost_usec = Time.get_ticks_usec() - t0
 
 
@@ -227,6 +255,9 @@ func pack() -> Dictionary: return {"bells": found.duplicate(), "worn": worn.map(
 
 func unpack(d: Dictionary) -> void:
 	end_all(&"new_life")
+	for id: StringName in all: (all[id] as Charm).rest = 0.0
+	if all.has(&"toast"): all[&"toast"].butter = all[&"toast"].BUTTER
+	pairs.rest = 0.0
 	found.clear()
 	for b: Variant in d.get("bells", []): if LostBells.LIST.any(func(l: Array) -> bool: return l[0] == str(b)) and not found.has(str(b)): found.append(str(b))
 	if bells: bells.show_lost(found)

@@ -89,7 +89,9 @@ static func _spot(id: String) -> Dictionary:
 			return {"room": &"kitchen", "at": KitchenPlaces.SHELF * Kit.put(-0.03, KitchenPlaces.BOARDS[3], 0.255, 170)}
 		"fridge": return {"room": &"kitchen", "at": Kit.put(-1.775, 1.80, -3.235, 100)} if house.find_child("FridgeDoor", true, false) else {}
 		"wardrobe": return {"room": &"bedroom", "at": Kit.put(2.72, 2.19, 2.66, 70)} if house.find_child("WardrobeCarcassClothes", true, false) else {}
-		"lamp":
+		"lamp":                                  # on the rim of the shade that swings: who hangs on it, has it
+			var swing := LampSwing.all.get(&"living") as LampSwing
+			if swing: return {"on": swing.shade, "at": Transform3D(Basis(Vector3.BACK, PI) * Basis(Vector3.UP, 0.6), Vector3(0.0, -0.522, 0.232))}
 			var l := house.find_child("FloorLamp", true, false) as Node3D
 			if l == null: return {}
 			var body := l.find_child("Body", true, false) as Node3D           # what swings when somebody lets it swing
@@ -197,7 +199,10 @@ func _touch() -> void:
 	for l in bells:
 		if not is_instance_valid(l) or not l.lost: continue
 		var p := l.place()
-		if p.distance_squared_to(x.origin) > 0.5: continue
+		if p.distance_squared_to(x.origin) > 0.8: continue
+		if c.mode == Cat.Mode.RIDE and is_instance_valid(c.stunt.on) and l.on and c.stunt.on.get_parent() == l.on.get_parent():          # the cat hugs the lamp on which it hangs
+			taken.emit(l.id)
+			continue
 		var near := Geometry3D.get_closest_point_to_segment(p, a, b).distance_to(p)
 		var m := c.get_node_or_null(^"Motion") as CatMotion
 		if m: near = minf(near, minf(m.mouth().origin.distance_to(p), minf(m.paw_at(0).distance_to(p), m.paw_at(1).distance_to(p))) + 0.05)

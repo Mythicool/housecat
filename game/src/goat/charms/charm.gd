@@ -3,6 +3,7 @@ extends Node
 ## One charm: one saying about cats that is true as long as it works. Charms makes all six and calls:
 ##   use(o)       the key. o: numbers that a pair of charms changes. False: not now (it still rests)
 ##   end(why)     over at once, whatever goes on. It may come twice, and it gives back everything
+##   tired()      the key while it still rests
 ##   tick(dt)     in every physics tick while it is worn or works
 ## Nothing is done in _process or _physics_process of a charm that nobody wears.
 
@@ -21,6 +22,8 @@ func setup(of: Cat) -> void:
 
 func use(_o := {}) -> bool: return false
 func end(_why: StringName) -> void: pass
+## The key came too early. Something small and silly says so, or the player thinks that the key is broken.
+func tired() -> void: pass
 func tick(_dt: float) -> void: pass
 
 

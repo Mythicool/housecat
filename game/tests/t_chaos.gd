@@ -1,0 +1,506 @@
+extends CatBench
+## Nothing breaks: a bot that presses everything at once, and every state begun in the middle of every other one.
+##   seeds  FPS=60 bash tools/side.sh <<< "ch1 500 --auto=t_chaos --ui --mind --only=seeds --seed=1 --minutes=3"
+##   pairs  FPS=60 bash tools/side.sh <<< "cp1 500 --auto=t_chaos --ui --mind --only=pairs --first=limp,thrown,chair"          (without --first all of them, --then=... only these in the middle)
+## A fault is printed when it happens, with what was pressed before it. --log tells every aim.
+## After every storm of keys the hand is still, like a player who wants his cat back: jump gets it off a thing or gives the bones back, the charm key ends a charm.
+
+const MASH := ["forward", "forward", "forward", "back", "left", "right", "run", "jump", "jump", "jump", "stalk", "sneak", "use", "paw", "paw", "mouth", "meow", "flop", "flop", "charm", "charm", "charm", "groom", "rest", "zoomies", "sense", "view"]
+const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save"]
+const CHARMS := ["thunder", "static", "toast", "dot", "heavy", "rubber"]
+
+var cat: Cat
+var robin: Human
+var sim: Sim
+var bot: WholeBot
+var charms: Charms
+var faults: Array[String] = []
+var now := 0.0
+var last: Array[String] = []     ## the last keys and aims
+var _rescues := 0
+var _outside := 0.0
+var _deep := 0.0
+var _watching := false
+var _scene := ""
+var _scene_t := 0.0
+var _scenes := {}
+var _core := PhysicsShapeQueryParameters3D.new()
+var _made: Array[Prop] = []
+
+
+func go() -> void:
+	cat = World.cat as Cat
+	robin = World.human as Human
+	sim = World.sim as Sim
+	charms = Charms.me
+	bot = WholeBot.new(self, int(World.arg("seed", "1")))
+	bot.ends = 1e9
+	var s := SphereShape3D.new()
+	s.radius = 0.035
+	_core.shape = s
+	_core.collision_mask = World.SOLID
+	seed(int(World.arg("seed", "1")))
+	World.set_state(&"playing")
+	sim.begin_life()
+	sim.wake_up()
+	World.clock.set_time(float(World.arg("hour", "11")))
+	sim.hints.merge({"walk": 1, "jump": 1, "sense": 1, "paw": 1, "notes": 1, "flop": 1, "flip": 1}, true)
+	if World.args.has("dark"): get_viewport().disable_3d = true
+	await secs(1.0)
+	_rescues = cat.rescues
+	for part in World.arg("only", "seeds,pairs").split(","):
+		print("--- ", part)
+		faults.clear()
+		await call("_part_" + part)
+
+
+func _physics_process(dt: float) -> void:
+	super(dt)
+	if bot == null: return
+	now += dt
+	bot.now = now
+	if not _watching: return
+	var p := cat.global_position
+	if not p.is_finite() or not cat.global_basis.x.is_finite(): fault("the cat is nowhere: %s" % p)
+	_outside = _outside + dt if not Props.INSIDE.has_point(p + Vector3.UP * 0.1) else 0.0
+	if _outside > 0.5:
+		_outside = -20.0
+		fault("the cat is outside: %s" % p.snappedf(0.01))
+	if cat.rescues != _rescues:
+		_rescues = cat.rescues
+		fault("the cat was lost and has come back to %s" % p.snappedf(0.01))
+	if cat.mode == Cat.Mode.GROUND or cat.mode == Cat.Mode.FLOP:
+		_core.transform.origin = cat.global_position + Vector3.UP * (0.12 if cat.mode == Cat.Mode.GROUND else 0.05)
+		_deep = _deep + dt if not cat.space.intersect_shape(_core, 1).is_empty() else 0.0
+		if _deep > 2.0:
+			_deep = -20.0
+			fault("the cat is inside of something at %s" % p.snappedf(0.01))
+	else: _deep = 0.0
+	if robin and robin.mind:
+		var id := String(robin.mind.scene.id) if robin.mind.scene else ""
+		if id != _scene:
+			_scene = id
+			_scene_t = now
+			if id != "": _scenes[id] = int(_scenes.get(id, 0)) + 1
+		elif id != "" and now - _scene_t > 120.0:
+			fault("Robin is in the scene %s for %.0f s at %s, %s" % [id, now - _scene_t, robin.global_position.snappedf(0.1), robin.mind.activity])
+			_scene_t = now + 1e6
+
+
+func fault(words: String) -> void:
+	faults.append(words)
+	print("  FAULT %5.1f  %s   [%s]" % [now, words, " ".join(last)])
+
+
+func did(what: String) -> void:
+	last.append(what)
+	if last.size() > 14: last.pop_front()
+
+
+func _let_go() -> void: for a: String in _down.keys(): release(a)
+
+
+func own(n: int, wear: Array = []) -> void:
+	charms.unpack({"bells": LostBells.LIST.slice(0, n).map(func(l: Array) -> String: return l[0]), "worn": wear})
+
+
+## A place on the floor beside something where a cat has room.
+func beside(p: Vector3, far := 0.55) -> Vector3:
+	for i in 14:
+		var a := bot.r.randf() * TAU
+		var q := p + Vector3(cos(a), 0, sin(a)) * (far + 0.05 * i)
+		var h := cat.ray(Vector3(q.x, maxf(p.y, 0.3) + 0.3, q.z), Vector3(q.x, -0.1, q.z))
+		if h.is_empty() or (h.normal as Vector3).y < 0.9 or not Props.INSIDE.has_point(h.position + Vector3.UP * 0.1): continue
+		_core.transform.origin = (h.position as Vector3) + Vector3.UP * 0.2
+		var s := _core.shape as SphereShape3D
+		s.radius = 0.15
+		var free := cat.space.intersect_shape(_core, 1).is_empty()
+		s.radius = 0.035
+		if free: return h.position + Vector3.UP * 0.02
+	return Vector3(-2.2, 0.02, 1.6)
+
+
+# =====================================================================  seeds
+
+func _targets() -> Array:
+	var l := [["toaster", Toaster.now], ["chair", SwivelChair.now], ["robot", RobotVac.now], ["tree", FirTree.now], ["Robin", robin], ["Robin", robin], ["television", Television.now], ["roll", PaperRoll.now], ["cloth", TableCloth.now]]
+	for s in Sled.all: l.append(["sled", s])
+	for s in SaladBowl.all: l.append(["bowl", s])
+	for s in RugSurf.all: l.append(["rug", s])
+	for s: Node in LampSwing.all.values(): l.append(["lamp", s])
+	for c in Curtain.all: l.append(["curtain", c])
+	for p in Props.all: if is_instance_valid(p) and p.kind in [&"cucumber", &"soap", &"catnip_tin", &"cushion", &"ball", &"vase"] and not p.carried: l.append([String(p.kind), p])
+	for b: Node in World.stage.find_children("*", "StaticBody3D", true, false): if b.has_meta("bounce"): l.append(["soft", b])
+	return l.filter(func(a: Array) -> bool: return is_instance_valid(a[1]))
+
+
+func _part_seeds() -> void:
+	var first := int(World.arg("seed", "1"))
+	for n in range(first, first + int(World.arg("seeds", "1"))):
+		faults.clear()
+		_scenes.clear()
+		bot.r.seed = n
+		seed(n)
+		own(9)
+		await secs(1.0)
+		var nodes := _nodes()
+		var loops := _loops()
+		var end := now + float(World.arg("minutes", "3")) * 60.0
+		var storms := 0
+		var slow := 0.0
+		_watching = true
+		while now < end:
+			await _storm()
+			storms += 1
+			var t := await _calm()
+			slow = maxf(slow, t)
+			if t > 12.0: fault("%.0f s until it stood again: mode %d %s" % [t, cat.mode, cat.pose])
+		_watching = false
+		charms.wear([])
+		await secs(4.0)
+		await _calm()
+		await secs(26.0)                                  # whatever ends by itself has ended
+		var more := _grown(nodes)
+		expect(faults.is_empty(), "seed %d: %d storms, longest way back to the paws %.1f s, %d faults" % [n, storms, slow, faults.size()])
+		expect(is_equal_approx(Engine.time_scale, 1.0), "time runs as always")
+		var left := _left()
+		expect(left.is_empty(), "nothing is left over: %s" % [left])
+		expect(_loops() <= loops + 1, "nothing goes on humming at the cat: %d, before %d" % [_loops(), loops])
+		var total: int = more.values().reduce(func(a: int, b: int) -> int: return a + b, 0)
+		expect(total < 500, "%d nodes more: %s" % [total, more])
+		expect(_scenes.size() >= 3, "Robin has a life: %s" % [_scenes])
+		var lost := []
+		for p in Props.all: if is_instance_valid(p) and not p.is_queued_for_deletion() and not p.carried and not Props.INSIDE.has_point(p.global_position): lost.append("%s %s" % [p.kind, p.global_position.snappedf(0.1)])
+		expect(lost.size() <= _lost_before, "all things are in the house: %s" % [lost])
+
+
+var _lost_before := 0
+
+
+## To a thing, there everything is pressed for some seconds, by a hand that has no plan.
+func _storm() -> void:
+	var l := _targets()
+	var t: Array = l[bot.r.randi() % l.size()]
+	var p := (t[1] as Node3D).global_position
+	if t[0] == "lamp": p = (t[1] as LampSwing).middle()
+	did("<%s>" % t[0])
+	if World.args.has("log"): print("    %5.1f  %s %s" % [now, t[0], p.snappedf(0.1)])
+	if cat.mode == Cat.Mode.CARRIED: await secs(1.0)
+	elif bot.r.randf() < 0.75 or not is_instance_valid(t[1]): cat.teleport(beside(p), bot.r.randf() * TAU)
+	else:
+		bot.ends = now + 9.0
+		await bot.walk_to(p, 0.4, bot.r.randf() < 0.5)
+		bot.ends = 1e9
+	await bot.ticks(6)
+	if t[0] == "lamp" and cat.mode == Cat.Mode.GROUND: cat.launch(Vector3(p.x - cat.global_position.x, 5.6, p.z - cat.global_position.z), &"")
+	elif t[0] == "soft" and cat.mode == Cat.Mode.GROUND: cat.teleport(p + Vector3.UP * 0.8)
+	# what a player holds in the hand now
+	var x := bot.r.randf()
+	if x < 0.62:
+		var ids := CHARMS.duplicate()
+		var a: String = ids.pop_at(bot.r.randi() % ids.size())
+		charms.wear([a, ids[bot.r.randi() % ids.size()]] if x < 0.32 else [a])
+		did("+".join(charms.worn))
+	if bot.r.randf() < 0.06 and Catnip.now:
+		Catnip.now.begin()
+		did("catnip")
+	if bot.r.randf() < 0.06 and TalkingCan.now and not TalkingCan.now._good().is_empty():
+		var c: TalkingCan.Can = TalkingCan.now._good()[0]
+		var id: StringName = TalkingCan.ORDERS.keys()[bot.r.randi() % TalkingCan.ORDERS.size()]
+		TalkingCan.now.say(c, id)
+		did("can:" + id)
+	await _mash(bot.r.randf_range(2.5, 8.0))
+
+
+func _mash(seconds: float) -> void:
+	var end := now + seconds
+	while now < end:
+		var a: String = MASH[bot.r.randi() % MASH.size()]
+		match bot.r.randi() % 5:
+			0, 1:
+				did(a)
+				press(a, bot.r.randf_range(0.04, 0.2))
+			2, 3:
+				if _down.has(a): release(a)
+				else:
+					did("[" + a)
+					hold(a)
+			4: mouse(Vector2(bot.r.randf_range(-260, 260), bot.r.randf_range(-70, 70)))
+		if _down.size() > 5: release(_down.keys()[bot.r.randi() % _down.size()])
+		if bot.r.randf() < 0.012:
+			did("notes")
+			press("notes")
+			await secs(0.4)
+			if World.state == &"paused": (World.ui as Ui).go_on()
+		await bot.ticks(bot.r.randi_range(1, 16))
+	_let_go()
+
+
+## Hands off. How many seconds until the cat stands on its paws?
+func _calm() -> float:
+	_let_go()
+	var from := now
+	var next := now + 1.0
+	while now - from < 60.0:
+		if World.state != &"playing": (World.ui as Ui).go_on()
+		if cat.mode == Cat.Mode.GROUND and not charms.is_on(): break
+		if now > next and cat.mode != Cat.Mode.CARRIED:
+			next = now + 1.0
+			if cat.mode in [Cat.Mode.FLOP, Cat.Mode.RIDE, Cat.Mode.CLIMB]: press("jump", 0.06)
+			elif charms.is_on(): press("charm", 0.06)
+		if cat.mode == Cat.Mode.CARRIED or Catnip.now.is_on() or Council.now.is_on(): from += get_physics_process_delta_time()
+		await bot.ticks()
+	return now - from
+
+
+# =====================================================================  what is left over
+
+func _nodes() -> Dictionary:
+	var d := {}
+	for root: Node in [World.stage, World.main]:
+		for c in root.get_children(): d[String(c.name)] = _count(c)
+	return d
+
+
+func _count(n: Node) -> int:
+	var k := 1
+	for c in n.get_children(): k += _count(c)
+	return k
+
+
+func _grown(before: Dictionary) -> Dictionary:
+	var after := _nodes()
+	var d := {}
+	for k: String in after:
+		var by := int(after[k]) - int(before.get(k, 0))
+		if by > 15: d[k] = by
+	return d
+
+
+## Loops of sound that hang on the cat or on a thing of the test.
+func _loops() -> int:
+	var n := 0
+	for l: Variant in Sfx._loops.values(): n += int(l.on == cat and l.up >= 0.0)
+	return n
+
+
+## Everything that has to be as it was.
+func _left() -> Array:
+	var l := []
+	if charms.is_on() or charms.pairs.on != "": l.append("a charm works")
+	if not is_equal_approx(cat.weight, Cat.MASS): l.append("weight %.1f" % cat.weight)
+	if cat.rubber != 0.0: l.append("rubber")
+	if cat.slick > 0.0 and not (SoapSlide.now and SoapSlide.now.is_physics_processing()): l.append("slick %.1f" % cat.slick)
+	if not cat._looks.is_empty(): l.append("face %s" % [cat._looks])
+	var paces := cat._paces.keys().filter(func(k: Variant) -> bool: return not is_equal_approx(cat._paces[k], 1.0))
+	if not paces.is_empty(): l.append("pace %s" % [paces])
+	if cat.mode != Cat.Mode.GROUND: l.append("mode %d %s" % [cat.mode, cat.pose])
+	if not cat.floating.how.is_empty(): l.append("floats")
+	if absf(cat.global_basis.y.y - 1.0) > 0.01 and cat.mode == Cat.Mode.GROUND: l.append("not upright")
+	if not cat.visible: l.append("not to be seen")
+	if cat.bite.on: l.append("bites")
+	for p in Props.all: if is_instance_valid(p) and not p.is_queued_for_deletion() and p.claimed_by != &"": l.append("%s holds %s" % [p.claimed_by, p.kind])
+	if charms.all[&"dot"]._dot.visible: l.append("dot")
+	if charms.all[&"toast"]._slice and charms.all[&"toast"]._slice.visible: l.append("toast on the back")
+	if SwivelChair.now.rider: l.append("rides the chair")
+	for s in Sled.all: if s.rider or absf(s.mass - s.light) > 0.01: l.append("sled %s %.1f kg of %.1f" % [s.rider, s.mass, s.light])
+	for s in SaladBowl.all: if s.rider or absf(s.mass - 1.1) > 0.01: l.append("bowl %s %.1f kg" % [s.rider, s.mass])
+	for s: LampSwing in LampSwing.all.values(): if s.rider: l.append("hangs on the lamp")
+	if robin and robin.rodeo.on: l.append("rides Robin")
+	if robin and robin.hands.cat_on_arm: l.append("on the arm")
+	if Catnip.now.is_on() or not Catnip.now.things.is_empty(): l.append("catnip")
+	if Council.now.is_on(): l.append("council")
+	if RoastChicken.now and RoastChicken.now.held: l.append("chicken")
+	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
+	if not moods.is_empty(): l.append("light %s" % [moods])
+	if World.state != &"playing": l.append("state %s" % World.state)
+	if get_tree().paused: l.append("the tree is paused")
+	if not is_equal_approx(Engine.time_scale, 1.0): l.append("time %.2f" % Engine.time_scale)
+	var mates := cat.get_collision_exceptions().filter(func(b: Node) -> bool: return is_instance_valid(b) and b.has_method(&"mount"))
+	if not mates.is_empty(): l.append("walks through %s" % [mates.map(func(b: Node) -> String: return b.name)])
+	return l
+
+
+# =====================================================================  pairs
+
+func _thing(kind: StringName, at: Vector3) -> Prop:
+	var p := Props.make(kind, Transform3D(Basis.IDENTITY, at), {}, false)
+	_made.append(p)
+	return p
+
+
+## Begins one state, as the game itself does it. True when it goes on now.
+func _begin(id: String) -> bool:
+	match id:
+		"limp":
+			cat.flop()
+			return cat.mode == Cat.Mode.FLOP
+		"thrown":
+			cat.launch(Vector3(1.2, 4.2, -1.2), &"bed", Vector2(5, 0))
+			return cat.mode == Cat.Mode.FALL or cat.mode == Cat.Mode.FLOP
+		"chair":
+			SwivelChair.now.mount(cat)
+			return SwivelChair.now.rider == cat
+		"sled":
+			Sled.all[0].mount(cat)
+			return Sled.all[0].rider == cat
+		"bowl":
+			SaladBowl.all[0].mount(cat)
+			return SaladBowl.all[0].rider == cat
+		"lamp":
+			var l: LampSwing = LampSwing.all[&"living"]
+			l._grab(cat)
+			return l.rider == cat
+		"rodeo":
+			robin.rodeo._mount(cat)
+			return robin.rodeo.on
+		"bite":
+			_thing(&"sock", cat.bite.mouth_at() + cat.ahead() * 0.02)
+			await bot.ticks(2)
+			var g := cat.bite.find(0.4)
+			return g != null and cat.bite.seize(g)
+		"thunder", "static", "toast", "dot", "heavy", "rubber":
+			charms.wear([id])
+			return charms.use()
+		"catnip":
+			Catnip.now.begin()
+			return Catnip.now.is_on()
+		"council":
+			World.clock.set_time(23.2)
+			Council.now._day_of = -1
+			Council.now.convene()
+			return Council.now.is_on()
+		"can":
+			var c := TalkingCan.now._good()
+			if c.is_empty(): return false
+			TalkingCan.now._do([&"metal", &"party", &"heat", &"night"][randi() % 4], c[0].prop)
+			return TalkingCan.now._ends.size() > 0
+		"chicken":
+			if RoastChicken.now == null: return false
+			RoastChicken.now._run_off(cat)
+			return true
+		"rage":
+			RobotVac.now.rage()
+			return true
+		"bath_day", "vet":
+			sim.director.start(StringName(id), 1.0)
+			await bot.ticks(20)
+			return true
+		"carried":
+			if robin.hands.cat_on_arm: return true
+			robin.hands.lift_cat()
+			return cat.mode == Cat.Mode.CARRIED
+		"asleep":
+			cat.acts.rest = &"sleep"
+			return cat.mode == Cat.Mode.GROUND
+		"diary":
+			(World.ui as Ui).show_diary({"day": 1, "points": 10, "best": "", "lines": ["x"]})
+			return World.state == &"paused"
+		"title":
+			World.set_state(&"title")
+			return true
+		"pause":
+			(World.ui as Ui).pause()
+			return World.state == &"paused"
+		"save":
+			var text := JSON.stringify(sim._pack())
+			sim._unpack(JSON.parse_string(text))
+			return true
+	return false
+
+
+## What gets the player out of it. The rest has to end by itself.
+func _undo(id: String) -> void:
+	match id:
+		"title": World.set_state(&"playing")
+		"diary", "pause": (World.ui as Ui).go_on()
+		"bath_day", "vet":
+			sim.director.running.erase(StringName(id))
+			Bus.event_ended.emit(StringName(id))
+			robin.mind._cancel()
+			robin.stop()
+			robin.hands.free_cat()
+		"carried": robin.hands.free_cat()
+		"rage": RobotVac.now.calm()
+		"asleep": cat.acts.stir()
+
+
+func _part_pairs() -> void:
+	var firsts := World.arg("first", ",".join(PAIRS)).split(",")
+	var thens := World.arg("then", ",".join(PAIRS)).split(",")
+	robin.mind.has_day = false
+	World.clock.running = false
+	var rug: Vector3 = Council.now._rug.global_position
+	if TalkingCan.now and TalkingCan.now._good().is_empty(): Props.make(&"talking_can", Transform3D(Basis.IDENTITY, Vector3(-4.6, 0.03, 1.0)), {}, false)
+	for a: String in firsts:
+		var bad := []
+		var dead := []
+		for b: String in thens:
+			if a == b: continue
+			await _fresh(rug)
+			last = [a, b]
+			var loops := _loops()
+			var ok := await _begin(a)
+			if not ok:
+				dead.append(a)
+				break
+			await bot.ticks(24)
+			var second := await _begin(b)
+			await bot.ticks(30)
+			_undo(b)
+			_undo(a)
+			await bot.ticks(3)
+			var t := await _calm_pair()
+			var left := _left()
+			if not left.is_empty():
+				await bot.ticks(90)
+				left = _left()
+			if cat.rescues != _rescues:
+				_rescues = cat.rescues
+				left.append("was lost")
+			if _loops() > loops: left.append("hums on (%d)" % (_loops() - loops))
+			if t > 4.0: left.append("%.0f s until it stood" % t)
+			if not left.is_empty(): bad.append("%s%s: %s" % [b, "" if second else " (did not begin)", left])
+		expect(dead.is_empty(), "%s begins" % a)
+		expect(bad.is_empty(), "%s, and in the middle of it the %d others" % [a, thens.size() - 1])
+		for w: String in bad: print("        %s + %s" % [a, w])
+
+
+## Like _calm, but catnip, council and the hand of Robin are ended here: they take too long.
+func _calm_pair() -> float:
+	Catnip.now.stop(true)
+	if Council.now.is_on(): Council.now._break_off()
+	TalkingCan.now.quiet()
+	if RoastChicken.now and RoastChicken.now.held: RoastChicken.now._let_go(cat)
+	var t := await _calm()
+	charms.wear([])
+	if cat.bite.on: cat.bite.let_go(&"key")
+	await bot.ticks(20)
+	return t
+
+
+func _fresh(rug: Vector3) -> void:
+	for p in _made: if is_instance_valid(p): p.queue_free()
+	_made.clear()
+	if World.state != &"playing": (World.ui as Ui).go_on()
+	for s: StringName in sim.director.running.keys(): sim.director.running.erase(s)
+	Bus.spells_end.emit(&"test")
+	robin.mind._cancel()
+	robin.stop()
+	robin.hands.free_cat()
+	robin.stand()
+	robin.teleport(Vector3(-3.4, 0, -0.4), 0.0)
+	robin.rodeo._free_at = -1000.0
+	World.clock.set_time(11.0)
+	sim.needs.frozen = true
+	own(9)
+	Sled.all[0]._put(Sled.all[0].home)
+	SaladBowl.all[0]._put(SaladBowl.all[0].home)
+	SwivelChair.now._put(SwivelChair.now.home)
+	cat.teleport(rug + Vector3(0.2, 0.03, 0.75), 0.0)
+	var k := 0
+	for g: StringName in [&"coin", &"toy_mouse", &"letter", &"ball", &"bread"]:
+		_thing(g, rug + Vector3(-0.5 + 0.25 * k, 0.05, -0.3))
+		k += 1
+	await bot.ticks(20)
+	_rescues = cat.rescues
