@@ -120,6 +120,8 @@ func begin() -> void:
 	var cat := World.cat as Cat
 	if cat == null: return
 	cat.landed.connect(_landed)
+	var paw := cat.get_node_or_null("Paw") as CatPaw
+	if paw: paw.swatted.connect(_pawed)
 	var b := Board.new()
 	b.chair = self
 	b.verb = &"sit"
@@ -246,11 +248,27 @@ func swat(at: Vector3, impulse: Vector3) -> void:
 	var turn := r.cross(impulse).y
 	if absf(turn) < 0.015: turn = 0.03 * (1.0 if randf() < 0.5 else -1.0)
 	spin = clampf(spin + clampf(turn * 55.0, -4.5, 4.5), -FASTEST, FASTEST)
-	apply_central_impulse(Vector3(impulse.x, 0, impulse.z).limit_length(3.0) * 1.6)
+	var flat := Vector3(impulse.x, 0, impulse.z)
+	if flat.length() > 0.02:                            # a run into it takes it along, however often it is called
+		var way := flat.normalized()
+		var want := minf(flat.length() * 0.8, 3.0)
+		var has := linear_velocity.dot(way)
+		if has < want: linear_velocity += way * (want - has)
 	if impulse.length() > 0.3: Sfx.play(&"floor_creak", global_position, 2.0, 1.5)
 
 
 func shove(at: Vector3, impulse: Vector3) -> void: swat(at, impulse)
+
+
+## A paw that hits nothing else reaches up to the edge of the seat.
+func _pawed(what: Node, at: Vector3) -> void:
+	var cat := World.cat as Cat
+	if rider or what is Prop or what == seat or what == solids: return
+	var to := global_position - cat.global_position
+	var flat := Vector3(to.x, 0, to.z)
+	if flat.length() > 0.66 or to.y > 0.15 or to.y < -0.5 or flat.normalized().dot(cat.ahead()) < 0.5: return
+	var side := signf((cat.global_transform.affine_inverse() * at).x + 0.001)
+	swat(cat.global_position + cat.ahead() * 0.25, (cat.ahead() * 0.3 - cat.global_basis.x * side) * 0.4)
 
 
 func _woke() -> void:
