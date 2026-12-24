@@ -3,6 +3,7 @@ extends Node
 ## The mind of Robin (node "Mind" of Human). It thinks five times a second: looks and listens (MindSenses), then lets one scene play (MindScene) and breaks it off when something more important happens.
 ##   MindDay      the day as data and what Robin does at each place
 ##   MindActs     the reactions        MindChores  what puts things right again
+##   MindEvents   the special days: bath, vet, baking
 ##   MindWords    what Robin says      MindThings  small things in the hand
 ## Two feelings steer everything: patience (falls with mischief that Robin notices, comes back in some minutes) and love (grows with cute things, never goes to zero). Both only show in what Robin does.
 ## Others read World.human.patience, love, activity, sees(node), and listen to Bus.human_said and Bus.human_reacted. In a test (--auto) Robin has a mind only with --mind.
@@ -20,6 +21,7 @@ var things: MindThings
 var day: MindDay
 var acts: MindActs
 var chores: MindChores
+var events: MindEvents
 
 var patience := 0.85
 var love := 0.55
@@ -67,6 +69,7 @@ func _ready() -> void:
 	day = MindDay.new(self)
 	acts = MindActs.new(self)
 	chores = MindChores.new(self)
+	events = MindEvents.new(self)
 	human.shuts_doors = false                    # Robin leaves the doors open for the cat
 	human.finished.connect(func(_o: StringName) -> void: _wake = true)
 	human.lost.connect(func(_o: StringName) -> void:
@@ -96,6 +99,7 @@ func _physics_process(dt: float) -> void:
 		_feel(long)
 		senses.look(long)
 		_watch(long)
+		events.tick(long)
 	_choose()
 	beat.emit()
 	cost_usec = Time.get_ticks_usec() - t0
@@ -175,7 +179,7 @@ func _start(what: StringName, level: int, about: Variant) -> void:
 
 
 func _run(s: MindScene) -> void:
-	var from: Object = day if s.level == DAY else chores if s.level == CHORE else acts
+	var from: Object = events if s.id in MindEvents.ALL else day if s.level == DAY else chores if s.level == CHORE else acts
 	await from.call(s.id, s)
 	if scene != s: return
 	if World.args.has("trace"): print("    %6.1f  %s ends%s" % [time, s.id, ", the last order was lost" if s.lost else ""])

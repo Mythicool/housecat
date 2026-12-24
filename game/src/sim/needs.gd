@@ -178,7 +178,7 @@ func _nap(dt: float) -> void:
 	elif napping and not asleep:
 		napping = false
 		_woke()
-	var want := FAST if napping else 1.0
+	var want := FAST if napping and not (World.sim and World.sim.director.is_on(&"vet")) else 1.0        # with the box of the vet in the hall time does not fly
 	var mine := napping or _speed > 1.0                 # else somebody else may have set the clock
 	_speed = move_toward(_speed, want, dt * (9.0 if napping else 60.0))
 	if mine and World.clock and World.clock.running: World.clock.speed = _speed

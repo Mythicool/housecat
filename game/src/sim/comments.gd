@@ -21,6 +21,8 @@ const LINES := {
 	"broke:bauble": ["they come in packs of twelve", "it looked like a toy. it was a toy", "pop", "eleven left"],
 	"broke:perfume": ["the house smells of Paris", "you smell of Paris", "eau de floor"],
 	"broke:jar": ["contents may have settled", "shelf life: over"],
+	"vet_escape": ["the box goes home empty", "you were never here. all morning", "one cat: 1, one doctor: 0"],
+	"wet_escape": ["clean AND free", "you take the water with you", "the towel never had a chance"],
 	# --- things that fall
 	"fell": ["it was in your way", "the edge was right there", "now it is a floor %", "tested. it falls", "it wanted to see the carpet", "sorted by height", "the % is fine. sadly", "you moved it to a safer place", "plop", "again?",
 		"room for a cat", "Newton would be proud", "the % slipped. on a paw", "it needed exercise", "down is also a direction"],
