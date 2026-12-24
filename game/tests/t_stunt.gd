@@ -20,7 +20,7 @@ func go() -> void:
 	World.set_state(&"playing")
 	in_gym = World.stage.get_node_or_null("House") == null and not World.arg("mods").contains("house")
 	if in_gym: World.stage.add_child(GymRoom.new())
-	else: home = Vector3(-3.3, 0.02, 0.4)          # beside the coffee table a hop is a jump onto it
+	else: home = Vector3(-3.3, 0.02, 0.4)          # in the house the jump key goes to the place that the eye looks at, so a hop on the spot can only be judged in the gym
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _p: Vector3) -> void: tricks.append([id, words, points]))
 	Bus.cat_launched.connect(func(by: StringName, _v: Vector3) -> void: thrown.append(by))
 	await secs(0.3)
@@ -75,7 +75,7 @@ func _test_flip() -> void:
 	hold("stalk")
 	hold("back")
 	await on_paws()
-	expect(Vector2(cat.global_position.x - p.x, cat.global_position.z - p.z).length() < 0.05, "the stick does not steer the hop while it turns the cat (%.2f m)" % cat.global_position.distance_to(p))
+	if in_gym: expect(Vector2(cat.global_position.x - p.x, cat.global_position.z - p.z).length() < 0.05, "the stick does not steer the hop while it turns the cat (%.2f m)" % cat.global_position.distance_to(p))
 	expect(not cat.stalking, "the key that turned the cat does not make it stalk after the landing")
 	for fps: int in [30, 60, 144]:
 		Engine.max_fps = fps
