@@ -59,7 +59,7 @@ func watch(dt: float) -> void:
 	if _glance > 0.0:
 		_glance -= dt
 		if _glance <= 0.0 and not busy: human.look(null)
-	if mind.senses.unseen_for > QUIET_FOR and mind.time > 30.0 and World.clock.speed < 2.5 and not busy and not mind.activity in ALONE and not (mind.scene and mind.scene.id in mind.FIRM) and door == null and mind.cool(&"quiet", 95.0): mind.want(&"quiet", mind.SMALL, c)
+	if mind.senses.unseen_for > QUIET_FOR and mind.time > 30.0 and World.clock.speed < 2.5 and not busy and not mind.activity in ALONE and not (mind.scene and mind.scene.id in mind.FIRM) and door == null and mind.free_for() > 0.4 and mind.cool(&"quiet", 170.0): mind.want(&"quiet", mind.SMALL, c)
 	if not mind.senses.seen or c.mode == Cat.Mode.CARRIED: return
 	var far := c.global_position.distance_to(human.global_position)
 	var y := c.global_position.y

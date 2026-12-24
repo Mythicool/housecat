@@ -5,13 +5,13 @@ extends RefCounted
 
 const ROWS := [
 	[6.50, &"bed_edge", &"wake", "", &"tired"],
-	[6.75, &"basin", &"wash", "robe", &"tired"],
-	[7.00, &"coffee", &"coffee", "", &"tired"],
-	[7.35, &"table", &"breakfast", "", &"tired"],
+	[6.92, &"basin", &"wash", "robe", &"tired"],
+	[7.15, &"coffee", &"coffee", "", &""],
+	[7.45, &"table", &"breakfast", "", &""],
 	[8.00, &"bowl", &"feed", "", &""],
-	[8.20, &"shower", &"shower", "", &""],
-	[8.65, &"wardrobe", &"clothes", "day", &""],
-	[8.90, &"desk", &"work", "", &""],
+	[8.40, &"shower", &"shower", "", &""],
+	[8.75, &"wardrobe", &"clothes", "day", &""],
+	[9.00, &"desk", &"work", "", &""],
 	[10.00, &"desk", &"meeting", "", &""],
 	[10.75, &"printer", &"paper", "", &""],
 	[11.00, &"desk", &"work", "", &""],
@@ -23,8 +23,8 @@ const ROWS := [
 	[13.45, &"records", &"record", "", &""],
 	[13.65, &"armchair", &"read", "", &""],
 	[14.00, &"front_door", &"parcel", "", &"hurry"],
-	[14.45, &"window", &"dream", "", &""],
-	[14.90, &"desk", &"work", "", &""],
+	[14.55, &"window", &"dream", "", &""],
+	[15.00, &"desk", &"work", "", &""],
 	[16.50, &"tree", &"tree", "", &""],
 	[16.75, &"fireplace", &"fire", "", &""],
 	[17.10, &"piano", &"music", "", &""],
@@ -35,9 +35,9 @@ const ROWS := [
 	[19.15, &"sink", &"dishes", "", &""],
 	[19.50, &"tv", &"tv_on", "", &""],
 	[19.65, &"sofa", &"watch", "", &""],
-	[22.10, &"tv", &"tv_off", "", &"tired"],
-	[22.25, &"basin", &"wash", "pyjama", &"tired"],
-	[22.50, &"bed", &"sleep", "", &"tired"],
+	[22.00, &"tv", &"tv_off", "", &"tired"],
+	[22.35, &"basin", &"wash", "pyjama", &"tired"],
+	[22.85, &"bed", &"sleep", "", &"tired"],
 ]
 ## What others may read in Human.activity
 const NAMES := {&"wake": &"waking", &"work": &"desk", &"meeting": &"call", &"sleep": &"sleep", &"watch": &"tv", &"feed": &"feed", &"cook": &"cook", &"chop": &"cook", &"shower": &"shower"}
@@ -56,6 +56,19 @@ static func due(hour: float) -> int:
 	return k if hour >= ROWS[0][0] else ROWS.size() - 1
 
 
+static var _far := {}            ## row -> metres to the next one, through the doors
+
+
+static func _way(a: Vector3, b: Vector3) -> float:
+	var r := World.human as Human
+	var far := 0.0
+	if r and r.map: for g: Array in r.map.gates(a, b):
+		var p := Vector3(g[1].x, 0.0, g[1].y)
+		far += a.distance_to(p)
+		a = p
+	return (far + a.distance_to(b)) * 1.12
+
+
 ## Hours that the way from the place of a row to the next one takes. Robin sets off so much earlier, else they are a quarter of an hour late all day long. The bell of the postman rings when it rings, and nobody gets up before the alarm.
 static func lead(row: int) -> float:
 	var next: Array = ROWS[(row + 1) % ROWS.size()]
@@ -63,12 +76,13 @@ static func lead(row: int) -> float:
 	var from: Dictionary = Plan.stations.get(&"bed_edge" if ROWS[row][1] == &"bed" else ROWS[row][1], {})
 	var to: Dictionary = Plan.stations.get(&"bed_edge" if next[1] == &"bed" else next[1], {})
 	if from.is_empty() or to.is_empty() or next[1] == ROWS[row][1]: return 0.0
-	var far := ((from.at as Transform3D).origin * Vector3(1, 0, 1)).distance_to((to.at as Transform3D).origin * Vector3(1, 0, 1)) * 1.35
+	if not _far.has(row): _far[row] = _way((from.at as Transform3D).origin * Vector3(1, 0, 1), (to.at as Transform3D).origin * Vector3(1, 0, 1))
+	var far: float = _far[row]
 	var hour: float = next[0]
-	var pace: float = Human.SPEEDS[&"tired" if next[4] == &"tired" or hour < 7.3 or hour > 22.0 else &"walk"]
+	var pace: float = Human.SPEEDS[&"tired" if next[4] == &"tired" or hour < 7.0 or hour > 22.0 else &"walk"]
 	var seconds := far / pace + (4.5 if from.pose != &"stand" else 1.5)
 	var fast: float = World.clock.speed if World.clock else 1.0
-	return minf(seconds / 60.0 * minf(fast, 2.0), ahead(ROWS[row][0], hour) * 0.55)
+	return minf(seconds / 60.0 * minf(fast, 2.0), ahead(ROWS[row][0], hour) * 0.75)
 
 
 ## The row that Robin should be busy with, the way there counted in.

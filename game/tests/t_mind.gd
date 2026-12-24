@@ -90,6 +90,7 @@ func _part_day() -> void:
 	var from := float(World.arg("from", "6.4"))
 	var to := float(World.arg("to", "11.6"))
 	cat.teleport(Vector3(4.6, 0.0, 4.4), 0.0)
+	if not World.args.has("quiet"): mind._last[&"quiet"] = INF          # a cat that does nothing for hours is looked for, which is right, but here only the plan counts
 	World.clock.set_time(from)
 	mind.row = -1
 	mind._go_on()
@@ -124,6 +125,8 @@ func _part_day() -> void:
 		var h: float = MindDay.ROWS[i][0]
 		if h >= from and h < to - 0.5 and not late.has(i): missed.append("%s %s" % [MindDay.ROWS[i][1], MindDay.ROWS[i][2]])
 	expect(missed.is_empty(), "every place of the day was reached %s" % str(missed))
+	var slow := late.keys().filter(func(i: int) -> bool: return MindDay.ROWS[i][0] > from + 0.3 and MindDay.ROWS[i][0] < to and MindDay.ROWS[i][2] != &"parcel" and late[i] > 0.2).map(func(i: int) -> String: return "%s %.0f min" % [MindDay.ROWS[i][2], late[i] * 60.0])
+	expect(slow.size() <= 1, "not more than one place later than 12 minutes (the cat was petted on the way) %s" % str(slow))
 	print("  the longest thought %.2f ms" % (mind.worst_usec / 1000.0))
 	print("  scenes ", mind.played)
 

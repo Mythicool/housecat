@@ -131,7 +131,7 @@ func cross() -> float: return clampf(1.0 - patience - (love - 0.5) * 0.4, 0.0, 1
 func walk_style() -> StringName:
 	var h := hour()
 	if scene and scene.level >= REACT and patience < 0.35: return &"hurry"
-	if h < 7.3 or h > 22.0: return &"tired"
+	if h < 7.0 or h > 22.0: return &"tired"
 	return &"walk"
 
 
@@ -279,7 +279,7 @@ func _go_on() -> void:
 	var fresh := row < 0
 	if fresh: row = MindDay.due(hour())
 	elif row == (due + 1) % MindDay.ROWS.size(): due = row          # they have set off already, and then the clock became slower
-	if not fresh and row != due and (_seat_done or reached.get(row, false) or _tries > 1 or World.clock.speed > 2.5):          # one that was broken off on the way there is not lost
+	if not fresh and row != due and (_seat_done or reached.get(row, false) or _tries > 1 or not MindDay.ROWS[row][2] in MUST or World.clock.speed > 2.5):          # food, the parcel and the like are not lost when they were broken off on the way
 		var late := MindDay.ahead(MindDay.ROWS[(row + 1) % MindDay.ROWS.size()][0], hour())
 		var next := (row + 1) % MindDay.ROWS.size()
 		_again = false
@@ -310,6 +310,13 @@ func _go_on() -> void:
 func stays(s: MindScene) -> bool:
 	s.lasts = true
 	return not s.over and stays_now()
+
+
+## Hours until Robin has to set off for the next part of the day.
+func free_for() -> float:
+	if row < 0: return 0.0
+	var left := MindDay.ahead(hour(), MindDay.ROWS[(row + 1) % MindDay.ROWS.size()][0]) - MindDay.lead(row)
+	return left if left < 20.0 else 0.0
 
 
 func stays_now() -> bool:
