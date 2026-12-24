@@ -1,4 +1,4 @@
-# Handoff: Housecat (third account, kept current since 2026-12-24, 12:50)
+# Handoff: Housecat (third account, 2026-12-24, 14:35, at 97 percent of its weekly limit)
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -32,11 +32,17 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 
 ## Current state
 - The game before the nonsense is whole and can be played: seven rooms, the cat, all sound, 359 loose things, ten set pieces, Robin with a mind, wishes, plans, diary, saving, menus, three special events.
-- **Round one of the nonsense layer (G0 to G4, J1) and the hooks for round two (G0b) are done.**
-- **Round two (G5 to G8) is built in all parts and committed** (last commit of its agents `e9bd2b1`, they were cut off at 12:12 in their last tests). What was open: `docs/reviews/round_two_reports.md`. Bugs found by Codex: `docs/reviews/round_two_codex.md`. All tests on a clean copy: `docs/reviews/round_two_tests.md`.
-- **Since 12:48 four agents finish round two and play the whole** (session `228c7ddb-3a15-49b5-a1a2-0908a09d5287`, run `wf_fb8ec098-298`, script `docs/plans/workflows/play_all.js`): P1 first ten minutes, P2 teeth and toys (finishes G5 and G8), P3 Robin, secrets, days (finishes G7, task T19), P5 bells, charms, chaos (finishes G6). Each keeps its STATE at the end of `docs/briefs/G9.md`. `docs/reviews/open_faults.md` is their letter box.
-- This account had 90 percent of its **weekly** limit used at the start (renews on Monday, 28 December, 06:00). So the weekly limit ends the work here, before the five-hour limit.
-- `build/Housecat/Housecat.exe` is from `1adef22` (12:32): **all of round two, rough edges included**. It starts and plays. Its test is red in one point: the mug is not pushed over the edge (P2 looks at it first). `build/Housecat_round_one/Housecat.exe` is the older, calmer build (`e28577c`).
+- **Rounds one and two of the nonsense layer (G0 to G8) are built, repaired and tested.** All 15 findings of Codex in round two were real and are repaired, each with a check. Robin is on time (T19 done).
+- **The whole was played (G9)** by four agents since 12:37 (session `228c7ddb-3a15-49b5-a1a2-0908a09d5287`, run `wf_fb8ec098-298`, script `docs/plans/workflows/play_all.js`). Their STATE stands at the end of `docs/briefs/G9.md`:
+  - P1, first ten minutes: done, log and board written. Hints that fit the moment, Robin's first mug, open box in the hall, 30 dares, keys page, first bell as a wish.
+  - P2, teeth and toys: done apart from the last tests. Every toy forgives a key that comes a little early or late.
+  - P3, Robin, secrets, saving, days: done apart from the last run of `t_days`. New: Mum on the phone.
+  - P5, bells, charms, chaos: all 27 states begun in the middle of each other are green. Log for the chaos part was still to come.
+- **Round three has begun**: G11 "its own time and space" is being built since 14:10 (run `wf_6dadb9f5-bd3`, script `docs/plans/workflows/round_three.js`). First version committed: `08f4d08`. The briefs G10 to G14 are checked against the code by Codex: `docs/plans/G_check3_codex.md`.
+- Not done: **P4, speed and build** (nothing was measured with `QUIET=1` since round one), film of every secret looked at by a second pair of eyes, several real minutes of play by a person.
+- This account's **weekly** limit renews on Monday, 28 December, 06:00. The five-hour limit was only at 56 percent.
+- Builds: `build/Housecat/Housecat.exe` (see `version.txt` beside it for its commit), `build/Housecat_prev` (`fa92c88`, tested, all green), `build/Housecat_round_one` (`e28577c`, without round two).
+- While a person plays the finished game, all tests wait (`wait_person` in `tools/env.sh`, for up to 25 minutes).
 
 Run and test (Git Bash, from the project folder):
 ```
@@ -48,11 +54,11 @@ bash tools/export.sh && bash tools/play_build.sh                 # Windows build
 Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next steps
-1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When commits of P1 to P5 still come in or files change, agents are still at work: wait, two writers in the same files destroy work. Tests of agents that were cut off go on by themselves for up to 15 minutes, they end alone.
+1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When new commits come in or files change, agents are still at work: wait. Tests of agents that were cut off go on by themselves for up to 15 minutes, they end alone.
 2. When nobody works any more: `bash tools/check.sh`. Files without a commit are half finished work. Repair them, do not throw them away.
-3. **Go on where the four were cut off**: Workflow tool, `scriptPath` `docs/plans/workflows/play_all.js`, `args` `{"only": ["P1", "P2", "P3", "P5"], "goon": true}`, only the ones that have not ended with a report. They read STATE and the open changes of the one before.
-4. **Then P4 alone** (speed and build): `args` `{"only": ["P4"]}`.
-5. Round three: `docs/briefs/G10.md` to `G14.md` (under the doors, three in the morning, the rival cat, nine lives, the deed to the house). Ideas in full: `docs/plans/G_round3_gemini.md`. Let Codex check these briefs against the code first, as it did for round two (`docs/reviews/brief_codex_check.md`).
+3. **Finish what was cut off.** Look which packages have their entry in `docs/LOG.md` and their row in `docs/TASKS.md`. The others go on with the Workflow tool: P2, P3, P5 with `docs/plans/workflows/play_all.js`, `args` `{"only": ["P5"], "goon": true}`, G11 with `docs/plans/workflows/round_three.js`, `args` `{"only": ["G11"], "goon": true}`.
+4. **Then P4 alone** (speed and build): `play_all.js`, `args` `{"only": ["P4"]}`.
+5. The rest of round three, two at a time: `round_three.js`, `args` `{"only": ["G10", "G14"]}`, then G12 and G13. Codex says what to drop first when time is short (end of `G_check3_codex.md`).
 6. Then T14 (Gemini looks at pictures and sounds), guest and plumber.
 The board `docs/TASKS.md` says what is done. Each brief ends with STATE.
 
