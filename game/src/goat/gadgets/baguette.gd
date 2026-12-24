@@ -72,7 +72,7 @@ func pack_in(bag: Prop) -> void:
 
 
 func _stand() -> void:
-	bread.global_transform = (_in as Prop).global_transform * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5 - 0.17), Vector3(0.055, HALF + 0.012, 0.0))
+	bread.global_transform = (_in as Prop).global_transform * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5 + 0.20), Vector3(-0.045, HALF + 0.004, 0.0))
 
 
 func falls_out(bag: Prop) -> void:

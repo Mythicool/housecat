@@ -161,3 +161,236 @@ func _baguette() -> void:
 		release(["left", "back", "right"][i])
 	expect(b.swept > 0, "it sweeps the table (%d things)" % b.swept)
 	if cat.holding: await press("mouth")
+
+
+# =====================================================================  the label
+
+func _clear_labels() -> void: Labels.now.unpack({})
+
+
+func _label() -> void:
+	var l := Labels.now
+	_clear_labels()
+	var tape: Prop
+	for p in Props.all: if is_instance_valid(p) and p.kind == &"parcel": tape = p
+	expect(tape != null and tape.has_node(^"Fragile"), "a parcel says FRAGILE")
+	# with the paw, by the key
+	tape = Props.make(&"tape", Transform3D(Basis(), Vector3(0.9, 0.0, 0.6)), {"size": Vector3(0.055, 0.020, 0.055)})
+	await stand(Vector3(0.9, 0.02, 0.95), tape.global_position)
+	await secs(0.4)
+	await press("paw")
+	expect(await until(func() -> bool: return l.of(&"paw") != null, 1.5), "a paw on the tape and it sticks")
+	_clear_labels()
+	Secrets.away(tape)
+	# the walk
+	await stand(Vector3(1.4, 0.02, 4.0), Vector3(1.4, 0, 0))
+	var cups: Array[Prop] = []
+	for i in 7: cups.append(Props.make(&"tin_can", Transform3D(Basis(), Vector3(1.4 + 0.17 * (1 if i % 2 else -1), 0.0, 3.4 - i * 0.42)), {}))
+	l._loose = 0.0
+	l.stick(&"fragile", &"paw", null, 1)
+	hold("forward")
+	hold("sneak", 0.0)
+	var top := 0.0
+	if World.args.has("film"): await film("label_walk", 3.2)
+	else:
+		for i in 200:
+			for c in cups: if is_instance_valid(c): top = maxf(top, c.linear_velocity.length())
+			await get_tree().physics_frame
+	release("forward")
+	if not World.args.has("film"): expect(top > 3.5, "what stands near is kicked (%.1f m/s, %d things)" % [top, l.kicked])
+	expect(l.shakes >= 2 and l.kicked > 0, "every third step the paw shakes (%d)" % l.shakes)
+	for c in cups: Secrets.away(c)
+	# standing it goes to the tail, and round and round
+	expect(await until(func() -> bool: return l.of(&"tail") != null, 14.0), "after five shakes it is on the tail")
+	var yaw := cat.yaw
+	var turned := [0.0, yaw]
+	expect(await until(func() -> bool: return l._chase > 0.0, 3.0), "the cat goes after its tail")
+	if World.args.has("film"): await film("label_tail", 2.4)
+	await until(func() -> bool:
+		turned[0] += absf(angle_difference(turned[1], cat.yaw))
+		turned[1] = cat.yaw
+		return l._chase < 0.0, 4.0)
+	if not World.args.has("film"): expect(turned[0] > TAU, "at least once round (%.1f)" % (turned[0] / TAU))
+	await until(func() -> bool: return l._chase > 0.2, 5.0)
+	hold("forward")
+	await ticks(3)
+	expect(not cat.driver.is_valid(), "the stick ends it at once")
+	await secs(0.3)
+	release("forward")
+	# washing
+	for i in 6:
+		_clear_labels()
+		l.stick(&"note", &"paw", null, 1)
+		cat.acts.groom()
+		if not await until(func() -> bool: return l.of(&"paw") == null, 6.0): break
+		cat.acts.stop()
+	expect(l.of(&"paw") == null, "washing takes it off, or to the tongue")
+	await until(func() -> bool: return l.of(&"tongue") == null, 3.0)
+	# from the paw to a thing
+	_clear_labels()
+	var mug := Props.make(&"mug", Transform3D(Basis(), Vector3(1.4, 0.0, 1.6)), {"title": "mug"})
+	l.stick(&"fragile", &"paw", null, 1)
+	await stand(Vector3(1.4, 0.02, 1.95), mug.global_position)
+	await secs(0.4)
+	await press("paw")
+	expect(await until(func() -> bool: return l.of(&"thing") != null and l.of(&"thing").on == mug, 1.5) and words.has("Not mine"), "from the paw to the mug: Not mine")
+	Secrets.away(mug)
+	for i in 5: l.stick(&"tape", &"floor", null, 1, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(1.4, 0.003, 1.2 - i * 0.2)))
+	expect(l.list.size() <= 3, "never more than three (%d)" % l.list.size())
+	await secs(1.0)
+	await stand(Vector3(1.4, 0.02, 1.7), Vector3(1.4, 0, 0))
+	l._loose = 0.0
+	hold("forward")
+	expect(await until(func() -> bool: return l.of(&"paw") != null, 2.5), "one from the floor sticks to the next paw")
+	release("forward")
+	_clear_labels()
+
+
+## Close pictures of the label at all its places.
+func _places() -> void:
+	var l := Labels.now
+	var list: Array[Image] = []
+	var r := World.human as Human
+	for host: StringName in [&"paw", &"tail", &"tongue", &"sock", &"back", &"robot"]:
+		_clear_labels()
+		if host in [&"sock", &"back"] and r == null: continue
+		await stand(Vector3(1.4, 0.02, 2.0), Vector3(1.4, 0, 0))
+		var on: Node3D = r if host in [&"sock", &"back"] else (RobotVac.now if host == &"robot" else null)
+		l.stick(&"fragile", host, on, 1, Labels._on_side(on, cat) if host == &"robot" else Transform3D.IDENTITY)
+		l._tongue = 9.0
+		await secs(0.4)
+		if host == &"paw":
+			l._kick(l.of(&"paw"))
+			await secs(0.2)
+		var p := l.list[0].global_position if not l.list.is_empty() else cat.global_position
+		var off := Vector3(0.45, 0.2, -0.45) if on == null else Vector3(0.2, 0.55, -0.6)
+		if host == &"back": off = r.global_basis * Vector3(0.35, 0.1, 0.95)
+		if host == &"sock": off = r.global_basis * Vector3(0.45, 0.35, -0.75)
+		look(p + off, p, 42.0)
+		await wait(3)
+		list.append(await picture(400))
+	game_view()
+	paste("label_places", list, 3)
+
+
+
+
+# =====================================================================  bubble wrap
+
+func _wrap() -> void:
+	var w := BubbleWrap.now
+	w.lay(Transform3D(Basis(), Vector3(1.4, 0.004, 0.4)))
+	await secs(1.2)
+	expect(w.left() == 48, "48 bubbles")
+	await stand(Vector3(1.4, 0.02, 2.0), Vector3(1.4, 0, 0))
+	hold("forward")
+	await film("wrap", 2.6)
+	release("forward")
+	var n := 48 - w.left()
+	expect(n >= 6 and n < 40, "a walk over it bursts what is below the paws (%d)" % n)
+	expect(int(tricks.get(&"pop", 0)) == w.by_cat and w.by_cat == n, "one trick for each")
+	w.lay(Transform3D(Basis(), Vector3(1.4, 0.004, 0.4)), false)
+	cat.teleport(Vector3(1.4, 1.3, 0.4), 0.0)
+	cat.leap.fall(Vector3.ZERO, 0.0)
+	await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 2.0)
+	await secs(1.2)
+	expect(48 - w.left() >= 20, "a landing from 1.3 m is a storm (%d)" % (48 - w.left()))
+	w.lay(Transform3D(Basis(), Vector3(1.4, 0.004, 0.4)), false)
+	cat.teleport(Vector3(1.4, 0.05, 1.6), 0.0)
+	cat.launch(Vector3(0, 1.0, -4.5), &"bed")
+	cat.flop()
+	await secs(1.4)
+	expect(48 - w.left() >= 3, "a limp cat bursts them too (%d)" % (48 - w.left()))
+	await press("jump")
+	w.storm(w.global_position, 1.0)
+	await secs(2.0)
+	expect(w.left() == 0 and int(tricks.get(&"pop_all", 0)) == 1, "All of them, once")
+	var d := w.pack()
+	w.unpack(JSON.parse_string(JSON.stringify(d)))
+	expect(w.laid and w.left() == 0, "saved: all are still burst")
+	w.take_away()
+
+
+# =====================================================================  with Robin (--mind)
+
+func _calm_robin(at: Vector3, to: Vector3) -> Human:
+	var r := World.human as Human
+	r.mind.has_day = false
+	r.mind.love = 0.8
+	r.mind.patience = 1.0
+	r.stop()
+	await secs(0.3)
+	r.teleport(at, atan2(at.x - to.x, at.z - to.z))
+	await secs(0.5)
+	return r
+
+
+func _robin() -> void:
+	var l := Labels.now
+	_clear_labels()
+	var r := await _calm_robin(Vector3(-0.8, 0, 2.6), Vector3(-0.8, 0, 0))
+	await stand(Vector3(-0.9, 0.02, 1.6), Vector3(-0.9, 0, 4))
+	# on the sock: a dance
+	l.stick(&"tape", &"paw", null, 1)
+	l._on_robin(l.of(&"paw"), false)
+	expect(await until(func() -> bool: return l._dance > 0.2, 5.0), "Robin dances on one leg")
+	if World.args.has("film"):
+		World.cam.pitch = 0.05
+		await film("robin_sock", 3.0)
+	var high := 0.0
+	for i in 60:
+		if l._dance > 0.0: high = maxf(high, maxf(r.motion.rig.ankle[0].y, r.motion.rig.ankle[1].y))
+		await ticks(1)
+	expect(high > 0.25 or World.args.has("film"), "the foot is up (%.2f m)" % high)
+	expect(await until(func() -> bool: return l._dance < 0.0 and not r.motion.extra.is_valid(), 5.0), "and it ends")
+	expect(l.of(&"sock") == null, "the label is off the sock (%s)" % ", ".join(l.list.map(func(s: Node3D) -> String: return String(s.host))))
+	# on the back, in the evening it is found
+	_clear_labels()
+	l.stick(&"fragile", &"paw", null, 1)
+	l._on_robin(l.of(&"paw"), true)
+	expect(words.has("Handle with care") and l.of(&"back") != null, "Handle with care")
+	r.go_to(Vector3(-1.6, 0, 3.6))
+	await secs(3.0)
+	expect(l.of(&"back") != null and l.of(&"back").global_position.distance_to(r.global_position + Vector3.UP * 1.3) < 0.4, "it walks with Robin")
+	World.clock.set_time(20.2)
+	expect(await until(func() -> bool: return l.of(&"back") == null, 14.0), "in the evening Robin finds it")
+	await secs(4.0)
+	World.clock.set_time(15.0)
+	# bubbles, the two of them
+	var w := BubbleWrap.now
+	w.lay(Transform3D(Basis(Vector3.UP, 0.2), Vector3(-1.0, 0.004, 3.0)), false)
+	await _calm_robin(Vector3(-1.2, 0, 1.0), Vector3(-1.2, 0, 3))
+	await stand(Vector3(-0.8, 0.02, 3.95), Vector3(-0.8, 0, 0))
+	hold("forward")
+	await until(func() -> bool: return w.by_cat >= 5, 3.0)
+	release("forward")
+	expect(await until(func() -> bool: return w.by_robin >= 1, 22.0), "one finger. Pop")
+	if World.args.has("film"): await film("robin_pop", 9.0)
+	expect(await until(func() -> bool: return w.by_robin >= 6, 15.0), "and more (%d)" % w.by_robin)
+	await until(func() -> bool: return r.mind.scene == null, 50.0)
+	expect(r.mind.scene == null and not r.busy(), "Robin gets up again (%d by Robin, %d are left)" % [w.by_robin, w.left()])
+	# in the dark
+	World.clock.set_time(22.6)
+	w.lay(Transform3D(Basis(), Vector3(-1.0, 0.004, 2.4)), false)
+	await _calm_robin(Vector3(-1.0, 0, 1.0), Vector3(-1.0, 0, 3))
+	cat.teleport(Vector3(0.0, 0.02, 1.3), 1.0)
+	r.go_to(Vector3(-1.0, 0, 4.0))
+	expect(await until(func() -> bool: return w._froze > 0.3, 8.0), "in the dark Robin freezes on one leg")
+	if World.args.has("film"): await film("robin_dark", 3.0, {}, 8)
+	expect(await until(func() -> bool: return w._froze < 0.0 and not r.motion.extra.is_valid(), 6.0), "and goes on")
+	w.take_away()
+	# the bag against the ankles
+	World.clock.set_time(15.0)
+	await secs(9.0)
+	await _calm_robin(Vector3(-0.8, 0, 2.6), Vector3(4, 0, 2.6))
+	var b := PaperBag.now
+	b.bring(Vector3(-0.8, 0.2, 0.9))
+	await secs(1.0)
+	await stand(Vector3(-0.8, 0.02, 0.6), Vector3(-0.8, 0, 4))
+	var slips := [0]
+	Bus.human_slipped.connect(func(_c: StringName, _d: Variant, _p: Vector3) -> void: slips[0] += 1)
+	b.wear()
+	await film("robin_bag", 3.5)
+	expect(b._robin, "the bag meets the ankles of Robin (%d falls)" % slips[0])
+	if b.on: b.strip(Vector3.ZERO)
+	_clear_labels()

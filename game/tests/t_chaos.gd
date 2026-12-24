@@ -6,7 +6,7 @@ extends CatBench
 ## After every storm of keys the hand is still, like a player who wants his cat back: jump gets it off a thing or gives the bones back, the charm key ends a charm.
 
 const MASH := ["forward", "forward", "forward", "back", "left", "right", "run", "jump", "jump", "jump", "stalk", "sneak", "use", "paw", "paw", "mouth", "meow", "flop", "flop", "charm", "charm", "charm", "groom", "rest", "zoomies", "sense", "view"]
-const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three"]
+const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label"]
 const CHARMS := ["thunder", "static", "toast", "dot", "heavy", "rubber"]
 
 var cat: Cat
@@ -317,6 +317,8 @@ func _left() -> Array:
 	if robin and robin.hands.cat_on_arm: l.append("on the arm")
 	if Catnip.now.is_on() or not Catnip.now.things.is_empty(): l.append("catnip")
 	if Council.now.is_on(): l.append("council")
+	if PaperBag.now.on or PaperBag.now._worn.visible or cat.driver.is_valid(): l.append("the bag or something else drives the cat")
+	if robin and robin.motion.extra.is_valid() and Labels.now._dance < 0.0 and BubbleWrap.now._froze < 0.0: l.append("Robin stands on one leg")
 	if Hours.me.can.going >= 0.0 or not cat.is_physics_processing() or not (cat.get_meta("body") as Node3D).visible: l.append("still on the way to a can")
 	if Hours.me.three.on or robin.fall.lucky or LivingClock.pretend >= 0.0 and Hours.me.three._back < 0.0 or Hours.me.three._pillow.visible: l.append("three in the morning")
 	if RoastChicken.now and RoastChicken.now.held: l.append("chicken")
@@ -496,6 +498,18 @@ func _begin(id: String) -> bool:
 			Hours.me.three.start(&"test")
 			await bot.ticks(45)
 			return Hours.me.three.on
+		"bag":                                   # small things, big trouble (H3)
+			if not PaperBag.now.may_wear(): PaperBag.now.bring(cat.global_position + Vector3(0.0, 0.1, 0.4))
+			return PaperBag.now.wear()
+		"bread":
+			Baguette.now.bring(cat.global_position + Vector3(0.0, 0.15, -0.2))
+			(cat.get_node(^"Mouth") as CatMouth)._grab(Baguette.now.bread)
+			return cat.holding == Baguette.now.bread
+		"label":
+			Labels.now.unpack({})
+			Labels.now.stick(&"fragile", &"tail")
+			Labels.now._rest = 0.0
+			return Labels.now.of(&"tail") != null
 		"rage":
 			RobotVac.now.rage()
 			return true
@@ -539,6 +553,8 @@ func _undo(id: String) -> void:
 			robin.hands.free_cat()
 		"carried": robin.hands.free_cat()
 		"rage": RobotVac.now.calm()
+		"bread": if cat.holding: (cat.get_node(^"Mouth") as CatMouth).drop()
+		"label": Labels.now.unpack({})
 		"three": Hours.me.three.stop()
 		"asleep": cat.acts.stir()
 

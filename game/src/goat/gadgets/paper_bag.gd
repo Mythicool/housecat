@@ -326,7 +326,6 @@ func tear(v := Vector3.ZERO) -> void:
 	for i in 2: Grains.burst(&"confetti", at, 34, 1.5 + i, Color(0.73, 0.52, 0.33))
 	ruff = RUFF
 	if _collar: _collar.visible = true
-	cat.look(&"ruff", {"pupil": 1.0})
 	if cat.mode == Cat.Mode.GROUND: cat.ground_move.start_with(v, true)
 	cat.recover = 0.4
 	Bus.moment.emit(0.6 + minf(hits * 0.05, 0.4), at)
@@ -381,7 +380,6 @@ func _end_ruff(shows: bool) -> void:
 			Grains.burst(&"confetti", _collar.global_position, 12, 0.6, Color(0.73, 0.52, 0.33))
 			Sfx.play(&"tear_paper", _collar.global_position, 2.0, 1.2)
 		_collar.visible = false
-	(World.cat as Cat).look(&"ruff", {})
 
 
 func _tell_robin(what: StringName) -> void:
