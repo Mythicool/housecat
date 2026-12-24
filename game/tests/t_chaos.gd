@@ -154,7 +154,7 @@ func _part_seeds() -> void:
 			storms += 1
 			var t := await _calm()
 			slow = maxf(slow, t)
-			if t > 12.0: fault("%.0f s until it stood again: mode %d %s" % [t, cat.mode, cat.pose])
+			if t > 12.0: fault("%.0f s until it stood again: mode %d %s" % [t, cat.mode, _where()])
 		_watching = false
 		charms.wear([])
 		await secs(4.0)
@@ -244,6 +244,7 @@ func _calm() -> float:
 	while now - from < 60.0:
 		if World.state != &"playing": (World.ui as Ui).go_on()
 		if cat.mode == Cat.Mode.GROUND and not CHARMS.any(func(c: String) -> bool: return c != "heavy" and charms.all[StringName(c)].on): break          # the weight goes by itself after ten seconds
+		if World.args.has("log") and now - from > 6.0 and int(now * 60.0) % 20 == 0: print("        waits: mode %d %s, keys %s" % [cat.mode, _where(), _down.keys()])
 		if now > next and cat.mode != Cat.Mode.CARRIED:
 			next = now + 1.0
 			if cat.mode in [Cat.Mode.FLOP, Cat.Mode.RIDE, Cat.Mode.CLIMB]: press("jump", 0.06)
@@ -251,6 +252,9 @@ func _calm() -> float:
 		if cat.mode == Cat.Mode.CARRIED or Catnip.now.is_on() or Council.now.is_on(): from += get_physics_process_delta_time()
 		await bot.ticks()
 	return now - from
+
+
+func _where() -> String: return "%s at %s, %s m/s, by %s, row %d, floor %s" % [cat.pose, cat.global_position.snappedf(0.01), cat.velocity.snappedf(0.1), cat.stunt.by, cat.stunt.row, cat.floor_body.get_path() if is_instance_valid(cat.floor_body) else NodePath()]
 
 
 # =====================================================================  what is left over
