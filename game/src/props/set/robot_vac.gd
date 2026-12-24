@@ -20,7 +20,8 @@ const STAY := 24.0               ## seconds of cleaning in one room
 const FURY := 2.4                ## metres per second when it is angry
 const CHARGE := 3.1              ## towards a meow
 const FURY_LONG := 18.0
-const RODEO := 0.35              ## seconds after a bump in which the jump key shoots the rider away
+const RODEO := 0.45              ## seconds after a bump in which the jump key shoots the rider away
+const PATIENCE := 2.2            ## seconds in which the next stroke counts. So long it stands still and looks
 const RED := Color(1.0, 0.05, 0.02)
 const JAMS: Array[StringName] = [&"sock", &"glove", &"feather", &"hair_tie", &"toy_mouse", &"scarf", &"hand_towel", &"hat"]
 const SNACKS: Array[StringName] = [&"button", &"coin", &"dice", &"lip_balm", &"twig"]
@@ -269,6 +270,7 @@ func shove(_at: Vector3, impulse: Vector3) -> void:
 	if c and c.gesture == &"swat" and c.global_position.distance_to(global_position) < 0.8 and _stroke(): return
 	Sfx.impact(&"skin", &"plastic", 1.6, global_position, 0.3)
 	if state == STUCK: help()
+	elif strokes > 0: return                       # it stops and waits for what comes next, see _waits()
 	elif state == DRIVE:
 		_turn = signf(global_basis.x.dot(impulse) + 0.001) * randf_range(0.6, 1.5)
 		state = TURN
@@ -279,7 +281,7 @@ func shove(_at: Vector3, impulse: Vector3) -> void:
 ## One stroke on the button. After the first one it blinks amber, after the second one faster and beeps higher, and the third one it does not forgive. True: that was the third.
 func _stroke() -> bool:
 	if state == RAGE or clock - _stroke_at < 0.12: return state == RAGE
-	strokes = strokes + 1 if clock - _stroke_at < 2.0 else 1
+	strokes = strokes + 1 if clock - _stroke_at < PATIENCE else 1
 	_stroke_at = clock
 	Sfx.play(&"robot_beep", global_position, 0.0, [1.0, 1.26, 1.5][mini(strokes, 3) - 1])
 	if strokes < 3: return false
@@ -490,13 +492,22 @@ func ride_words() -> String: return "Jump, when it bumps" if state == RAGE else 
 ## The jump key while it rages, asked by CatStunt. In the moment of a bump the cat takes all of it along.
 func get_off(cat: Cat) -> Vector3:
 	var ahead := Vector3(-sin(_yaw), 0, -cos(_yaw))
-	if state != RAGE or clock - bumped > RODEO: return ahead * (FURY if state == RAGE else 0.0) * 0.8
+	if state != RAGE or clock - bumped > RODEO and not _bumps_soon(): return ahead * (FURY if state == RAGE else 0.0) * 0.8
 	var way := cat.wish.normalized() if cat.wish.length() > 0.3 else ahead
 	Bus.trick.emit(&"robot", "Rodeo", 50, cat.global_position)
 	Sfx.play(&"boing_soft", cat.global_position, 2.0, 1.2)
 	bumped = -9.0
 	_shoot.call_deferred(cat, way * 4.6 + Vector3.UP * 5.3)          # 7 m/s
 	return Vector3.ZERO
+
+
+## The hand is a little early: a wall is that near.
+func _bumps_soon() -> bool:
+	if absf(_swing) > 0.02: return false
+	var hit := _hits(1.0, FURY * 0.28, true)
+	if hit.is_empty() or hit.body is Prop: return false
+	_ram(hit, FURY)
+	return true
 
 
 func _shoot(cat: Cat, v: Vector3) -> void: cat.launch(v, &"robot", Vector2.ZERO)
@@ -549,7 +560,7 @@ func _physics_process(dt: float) -> void:
 	else: ridden = maxf(ridden - dt, 0.0)
 	_brush.rotate_y(-14.0 * dt if state != STUCK else 0.0)
 	var before := global_position
-	match state:
+	match state if not _waits() else -1:
 		LEAVE:
 			_back -= dt
 			_roll(SPEED * 0.8 * dt, dt)
@@ -577,11 +588,15 @@ func _physics_process(dt: float) -> void:
 		if _wet_left > 0.0: _draw_smear(dt)
 
 
+## Struck once or twice it stands still, so that the third stroke finds it. With a cat on top it drives on.
+func _waits() -> bool: return strokes > 0 and not _was_on and state in [DRIVE, TURN, BACK]
+
+
 ## Amber, and faster after the second stroke: everybody tries the third.
 func _warn(dt: float) -> void:
 	_blink += dt * (5.0 if strokes == 1 else 11.0)
 	_glow(1.0 if fmod(_blink, 1.0) < 0.5 else 0.08, Color(1.0, 0.5, 0.05))
-	if clock - _stroke_at < 2.0: return
+	if clock - _stroke_at < PATIENCE: return
 	strokes = 0
 	_glow(0.6 if state == DOCK else 1.0, Color(1.0, 0.18, 0.08) if state == STUCK else Color(0.25, 1.0, 0.45))
 

@@ -212,6 +212,7 @@ func _struck(side: int, at: Vector3) -> void:
 		swatted.emit(p, at)
 		return
 	var hit := cat.ray(cat.global_transform * Vector3(0, 0.15, -0.05), cat.global_transform * Vector3(0, 0.14, -0.42), World.SOLID | World.L_HUMAN | World.L_INTERACT)
+	if hit.is_empty(): hit = cat.ray(cat.global_transform * Vector3(0, 0.16, -0.05), cat.global_transform * Vector3(0, 0.045, -0.44), World.SOLID | World.L_HUMAN | World.L_INTERACT)          # something low: the robot
 	if not hit.is_empty() and hit.collider.has_method(&"shove"): hit.collider.call(&"shove", hit.position, way * 0.35)
 	swatted.emit(hit.get("collider"), at)
 

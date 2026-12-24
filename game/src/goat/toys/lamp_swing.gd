@@ -32,7 +32,7 @@ var _sag := 0.0
 var _held := 0.0                 ## seconds with a cat on it, all rides together
 var _ride := 0.0
 var _top := 0.0                  ## widest swing of this ride
-var _creak := 0.0
+var _creak := -9.0
 var _side := 0.0                 ## where the cat hangs, around the cord
 var _spin := 0.0
 var _turn := 0.0
@@ -193,7 +193,7 @@ func _grab(cat: Cat) -> void:
 	rider = cat
 	_ride = 0.0
 	_top = angle.length()
-	_creak = 0.0
+	_creak = -9.0
 	push(Vector3(v.x, 0, v.z) * 0.75)
 	_spin += (v.x * cos(_side) - v.z * sin(_side)) * 0.8
 	Sfx.play(&"claw_fabric", middle(), 3.0)
@@ -236,7 +236,7 @@ func _carry(cat: Cat, dt: float) -> void:
 func _let_go(cat: Cat) -> Vector3:
 	var v3 := Vector3(speed.x, 0, speed.y) * deep
 	var out := angle.normalized() if angle.length() > 0.15 else speed.normalized()
-	var good := _creak > 0.0
+	var good := _creak > -0.12 or angle.length() > CREAK - 0.14 and speed.dot(angle) > 0.0          # a hand that hears the creak is late, and one that waits for it is early
 	if cat.wish.length() > 0.3: out = Vector2(cat.wish.x, cat.wish.z).normalized()
 	var v := v3 * 1.1
 	if good: v = Vector3(out.x, 0, out.y) * (3.4 + FAR) + Vector3.UP * 1.3
