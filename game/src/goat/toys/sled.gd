@@ -57,6 +57,7 @@ class Nest extends Uses.Nest:
 			Sled._told = true
 			Bus.thought.emit("Fits. And it slides.", 3.0)
 	func tick(cat: Cat, dt: float) -> bool:
+		if naps: time = maxf(time, 2.2)                  # the key was held long enough already
 		if naps or time < 0.35: return super(cat, dt)
 		sled.mount.call_deferred(cat)
 		return false
