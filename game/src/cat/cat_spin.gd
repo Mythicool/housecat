@@ -68,9 +68,19 @@ func give(spin: Vector2) -> void:
 	on = false
 
 
+## A floating cat turns round its long axis like a chicken on a spit. by: radians in this tick.
+func turn_slowly(by: float) -> void:
+	q = (q * Quaternion(Vector3.BACK, by)).normalized()
+
+
+## Whatever turned the cat has let go: back onto the paws by the shortest way.
+func let_go() -> void: _calm()
+
+
 ## In every tick of the cat, before it moves.
 func tick(dt: float) -> void:
 	q_was = q
+	if cat.mode == Cat.Mode.FLOAT: return
 	var held := cat.listening() and Input.is_action_pressed(&"stalk")
 	var flies := cat.mode == Cat.Mode.FALL or cat.mode == Cat.Mode.LEAP and not cat.jump.is_empty() and float(cat.jump.ready) >= 1.0
 	if held and not _held: _armed = true

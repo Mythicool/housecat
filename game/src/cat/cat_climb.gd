@@ -132,7 +132,7 @@ func tick(dt: float) -> void:
 		_reach = fposmod(_reach + PULLS * 0.5 * clampf(w.length(), 0.4, 1.0) * (1.25 if cat.running else 1.0) * dt, 1.0)
 		if int(_reach * 2.0) != was: _pull(0.4 + 0.5 * maxf(w.y, 0.0))
 		var beat := 0.35 + 1.3 * pow(sin(fposmod(_reach * 2.0, 1.0) * PI), 2.0)          # the body moves in pulls, the mean is 1
-		var hurry := (0.5 if cat.sneaking else 1.35 if cat.zooming else 1.2 if cat.running else 1.0) * cat.pace
+		var hurry := (0.5 if cat.sneaking else 1.35 if cat.zooming else 1.2 if cat.running else 1.0) * cat.full_pace()
 		move = Vector2(w.x * SIDE, w.y * (UP if w.y > 0.0 else DOWN)) * beat * hurry
 	else:
 		_still += dt

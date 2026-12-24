@@ -125,6 +125,7 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 		var o := s.get_contact_collider_object(i)
 		var hit := -(_v - s.get_contact_collider_velocity_at_position(i)).dot(n)
 		if n.y > 0.5: on_floor = true
+		elif n.y > -0.5 and CatStunt.is_wall(o): cat.stunt.meet_wall(n, hit)
 		if o is Prop:
 			(o as Prop).touch(&"cat")
 			if hit > 0.6 or (o as Prop).linear_velocity.length() > 0.6: struck[o.get_instance_id()] = o

@@ -24,7 +24,7 @@ func _init(of: Cat, r: CatMotionRig, p: CatMotionPaws) -> void:
 
 
 func is_flying() -> bool:
-	return cat.mode == Cat.Mode.FALL or cat.mode == Cat.Mode.LEAP and not cat.jump.is_empty() and float(cat.jump.t) > 0.0
+	return cat.mode == Cat.Mode.FALL or cat.mode == Cat.Mode.FLOAT and cat.pose == &"fall" or cat.mode == Cat.Mode.LEAP and not cat.jump.is_empty() and float(cat.jump.t) > 0.0
 
 
 ## Before the paws leave the floor: weight goes back, the body sinks, then the hind legs open and the front paws come off.

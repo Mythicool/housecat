@@ -12,6 +12,8 @@ extends RefCounted
 
 const FASTEST := 11.0            ## metres per second. Faster than that a small ball goes through a thin wall
 const HOP_OFF := 2.9             ## speed upwards of a cat that jumps off a ride
+const SAME_WALL := 0.15          ## seconds without a touch after which a wall is a new one
+const SOFTEST := 0.8             ## metres per second into a wall that count as a hit
 
 var cat: Cat
 var by: StringName = &""         ## what threw the cat last, until its paws are down again
@@ -26,6 +28,8 @@ var kicks := 0                   ## walls in this flight
 var row := 0                     ## bounces without a floor in between
 var _wall := Vector3.ZERO        ## the last of them
 var _rng := RandomNumberGenerator.new()
+var _touched: Array = []         ## [normal, seconds since the last touch] of the walls that the flying or limp cat has just met
+var _hits: Array = []            ## [normal, speed] that nobody has heard of yet
 
 
 func _init(of: Cat) -> void:
@@ -52,6 +56,9 @@ func _get_real() -> void:
 
 ## In every tick, before the body moves.
 func before(dt: float) -> void:
+	for i in range(_touched.size() - 1, -1, -1):
+		_touched[i][1] += dt
+		if _touched[i][1] > SAME_WALL: _touched.remove_at(i)
 	spin.tick(dt)
 	if cat.mode == Cat.Mode.GROUND:
 		by = &""
@@ -101,6 +108,7 @@ func launch(v: Vector3, who: StringName, turns: Vector2) -> void:
 # --- without bones ---
 
 func flop_key() -> void:
+	if cat.mode == Cat.Mode.FLOAT and cat.floating.takes(&"flop"): return
 	if cat.mode == Cat.Mode.FLOP: rise()
 	else: flop()
 
@@ -260,6 +268,38 @@ func bounced(what: Object, v: float, at: Vector3) -> void:
 
 # --- walls ---
 
+## Walls, doors and furniture. Loose things and people are none.
+static func is_wall(o: Object) -> bool:
+	return o is CollisionObject3D and not o is Prop and (o as CollisionObject3D).collision_layer & World.L_HUMAN == 0
+
+
+## After a move through the air. coming: the speed before it.
+func feel_walls(coming: Vector3) -> void:
+	for i in cat.get_slide_collision_count():
+		var c := cat.get_slide_collision(i)
+		for j in c.get_collision_count():
+			if absf(c.get_normal(j).y) < 0.5 and is_wall(c.get_collider(j)): meet_wall(c.get_normal(j), -coming.dot(c.get_normal(j)))
+
+
+## The body touches a wall now. It counts once, for as long as the touch lasts.
+func meet_wall(n: Vector3, hard: float) -> void:
+	n = Vector3(n.x, 0.0, n.z).normalized()
+	for t: Array in _touched:
+		if n.dot(t[0]) < 0.7: continue
+		t[1] = 0.0
+		return
+	_touched.append([n, 0.0])
+	if hard > SOFTEST: _hits.append([n, hard])
+
+
+## At the end of a tick, when a listener may do with the cat what it wants.
+func tell_walls() -> void:
+	if _hits.is_empty(): return
+	var list := _hits
+	_hits = []
+	for h: Array in list: cat.hit_wall.emit(h[0], h[1])
+
+
 ## The paws may push off from another wall, or from the same one after a moment, four times in one flight.
 func may_kick(n: Vector3) -> bool:
 	return kicks < 4 and (kicks == 0 or n.dot(_wall) < 0.7 or cat.leap.flight() > 0.18)
@@ -298,6 +338,9 @@ func _new_flight(of_row := 0) -> void:
 func takes_jump() -> bool:
 	if cat.mode == Cat.Mode.FLOP:
 		rise()
+		return true
+	if cat.mode == Cat.Mode.FLOAT:
+		if not cat.floating.takes(&"jump"): cat.floating.hop_off()
 		return true
 	if _kick_key(): return true
 	if cat.mode != Cat.Mode.RIDE: return false

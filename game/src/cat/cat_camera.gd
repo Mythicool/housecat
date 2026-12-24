@@ -121,7 +121,7 @@ func _tumbles(dt: float) -> bool:
 ## 1 while the cat is limp, thrown, turning over or riding: then the eye stays a little farther away and calmer.
 func _is_wild() -> bool:
 	var s := cat.stunt
-	return cat.mode == Cat.Mode.FLOP or cat.mode == Cat.Mode.RIDE or s.by != &"" or s.kicks > 0 or s.row > 0 or s.spin.on
+	return cat.mode == Cat.Mode.FLOP or cat.mode == Cat.Mode.RIDE or cat.mode == Cat.Mode.FLOAT or s.by != &"" or s.kicks > 0 or s.row > 0 or s.spin.on
 
 
 ## Where the player looks: the middle of the picture, without the help that the camera adds by itself.

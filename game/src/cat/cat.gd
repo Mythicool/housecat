@@ -8,10 +8,11 @@ signal stepped(beat: int, strength: float)                 ## a paw comes down. 
 signal landed(fall_speed: float, height: float)            ## the paws are back on a floor
 signal clawed(body: Object, at: Vector3, strength: float)  ## the claws pull on a climbed surface
 signal bumped(body: Object, at: Vector3, bump_speed: float) ## the cat ran into something
+signal hit_wall(normal: Vector3, speed: float)             ## in the air or limp, once for every new wall. normal: flat, away from it. Sent after the cat has moved, so launch may be called
 
-enum Mode { GROUND, LEAP, FALL, GLIDE, CLIMB, CARRIED, FLOP, RIDE }     ## GLIDE: pulls itself up at an edge, or steps off a climbed surface. FLOP: without bones, RIDE: on something that moves, see CatStunt
+enum Mode { GROUND, LEAP, FALL, GLIDE, CLIMB, CARRIED, FLOP, RIDE, FLOAT }     ## GLIDE: pulls itself up at an edge, or steps off a climbed surface. FLOP: without bones, RIDE: on something that moves, see CatStunt. FLOAT: see CatFloat
 
-const MASS := 4.2
+const MASS := 4.2                ## of a real cat. What it weighs now is weight
 const RADIUS := 0.075            ## of the round collision shape. Twice the radius is the flattest cat
 const TALL := 0.30               ## free height that a standing cat needs
 const FLAT := 0.155              ## free height that a crawling cat needs
@@ -60,6 +61,7 @@ var attention: Variant = null    ## Vector3 or Node3D that wins over the look_ta
 var slick := 0.0                 ## 0 .. 1: nothing holds the paws (soap)
 var light_bones := 0.0           ## 0 .. 1: falls slowly, as on the moon (a charm)
 var rubber := 0.0                ## 0 .. 1: bounces off everything (a charm)
+var weight := MASS: set = _weigh ## kilograms, for all that it pushes, for the limp body and for the landing. Who changes it gives MASS back
 
 var stick := Vector2.ZERO        ## the raw wish, x right, y forward
 var wish := Vector3.ZERO         ## the wish in the world, flat, length 0..1
@@ -78,6 +80,7 @@ var climb: CatClimb
 var acts: CatActs
 var finder: CatFinder
 var stunt: CatStunt
+var floating: CatFloat
 var cost_usec := 0               ## time spent in the last tick, for the tests
 var rescues := 0                 ## how often the cat had to be put back, because it was lost or stuck inside of something
 var _jump_wait := 0.0
@@ -88,6 +91,9 @@ var _safe_wait := 0.0
 var _buried := 0
 var _core := PhysicsShapeQueryParameters3D.new()
 var _zoom_shown := 0.0
+var _paces := {}                 ## who -> factor, see pace_by
+var _slowed := 1.0
+var _looks := {}                 ## who -> {puff, pupil}, see look
 
 
 func _init() -> void:
@@ -113,6 +119,8 @@ func _init() -> void:
 	acts = CatActs.new(self)
 	finder = CatFinder.new(self)
 	stunt = CatStunt.new(self)
+	floating = CatFloat.new(self)
+	Bus.spells_end.connect(func(_why: StringName) -> void: float_off())
 
 
 func _ready() -> void:
@@ -165,6 +173,8 @@ func carry(by: Node3D, at := Transform3D.IDENTITY) -> void:
 	mode = Mode.CARRIED
 	set_meta("carrier", by)
 	set_meta("carry_at", at)
+	floating.check()
+	Bus.spells_end.emit(&"carried")
 
 
 func release(push := Vector3.ZERO) -> void:
@@ -186,6 +196,47 @@ func ride(on: Node3D, at := Transform3D.IDENTITY, how: StringName = &"loaf") -> 
 
 ## v: the speed with which the cat leaves the ride. by: a name when the ride has thrown it.
 func get_off(v := Vector3.ZERO, by: StringName = &"") -> void: stunt.get_off(v, by)
+
+
+## Takes the weight away. how: {kind, height, speed, roll, on_key, on_end ...}, all in the header of CatFloat. False while somebody carries the cat.
+func float_on(how := {}) -> bool: return floating.start(how)
+
+
+## The weight is back. v: the speed that the cat takes along.
+func float_off(v := Vector3.ZERO) -> void: floating.stop(v)
+
+
+## All speeds are multiplied by factor for as long as who wants it (0.6 with a chicken in the mouth). Several multiply. 1.0 takes it away. The variable pace belongs to the needs.
+func pace_by(who: StringName, factor: float) -> void:
+	if is_equal_approx(factor, 1.0): _paces.erase(who)
+	else: _paces[who] = factor
+	_slowed = 1.0
+	for f: float in _paces.values(): _slowed *= f
+
+
+func full_pace() -> float: return pace * _slowed
+
+
+## Holds values of the face that the motion writes anew in every picture: {"puff": 0 .. 1, "pupil": 0 .. 1}. The highest puff and the widest pupil of all win. {} takes it away.
+func look(who: StringName, values: Dictionary) -> void:
+	if values.is_empty(): _looks.erase(who)
+	else: _looks[who] = values
+
+
+## What somebody wants of the face, or -1 when nobody does.
+func wanted_look(what: String) -> float:
+	var most := -1.0
+	for v: Dictionary in _looks.values(): most = maxf(most, float(v.get(what, -1.0)))
+	return most
+
+
+## How much heavier than a cat it is: 1 for a real one.
+func heaviness() -> float: return weight / MASS
+
+
+func _weigh(kilograms: float) -> void:
+	weight = maxf(kilograms, 0.1)
+	stunt.limp.mass = weight
 
 
 func start_zoomies() -> void:
@@ -261,6 +312,7 @@ func _physics_process(dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	_was = [lift, stride, crouch, tilt]
 	_read_keys()
+	floating.check()
 	acts.tick(dt)
 	if _jump_wait > 0.0:
 		_jump_wait -= dt
@@ -277,12 +329,14 @@ func _physics_process(dt: float) -> void:
 		Mode.CARRIED: _ride()
 		Mode.FLOP: stunt.tick(dt)
 		Mode.RIDE: stunt.tick_ride(dt)
+		Mode.FLOAT: floating.tick(dt)
 	if may_jump() and absf(speed) < 2.4 and not acts.is_still(): finder.tick()
 	else: finder.forget()
 	_burst(dt)
 	_choose_pose(dt)
 	_look_around()
 	_stay_safe(dt)
+	stunt.tell_walls()
 	cost_usec = Time.get_ticks_usec() - t0
 
 
@@ -349,10 +403,12 @@ func _choose_pose(dt: float) -> void:
 		Mode.CARRIED: p = &"carried"
 		Mode.FLOP: p = &"flop"
 		Mode.RIDE: p = stunt.how
+		Mode.FLOAT: p = floating.pose
 	pose_time += dt
 	if p != pose:
 		pose = p
 		pose_time = 0.0
+		if p == &"sleep": Bus.spells_end.emit(p)
 
 
 func _ground_pose() -> StringName:

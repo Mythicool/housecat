@@ -201,7 +201,8 @@ func tick(dt: float, x: Transform3D, p: PackedVector3Array) -> void:
 	_mouth(dt, p)
 	_breathe(dt)
 	var fear := maxf(m.mood_scared, fright)
-	body.puff = move_toward(body.puff, clampf(maxf(fear * 1.1 - 0.25, m.mood_annoyed * 0.3 - 0.1), 0.0, 1.0), dt * (6.0 if fear > body.puff else 0.5))
+	var bristle := clampf(maxf(maxf(fear * 1.1 - 0.25, m.mood_annoyed * 0.3 - 0.1), cat.wanted_look("puff")), 0.0, 1.0)
+	body.puff = move_toward(body.puff, bristle, dt * (6.0 if bristle > body.puff and (fear > body.puff or cat.wanted_look("puff") >= 0.0) else 0.5))
 	body.claws = move_toward(body.claws, m.claws_out, dt * 9.0)
 	var curious := clampf(p[P.EARS].z + 0.35 * awake + 0.8 * cat.wiggle - 0.8 * fear - 0.5 * m.mood_annoyed, -1.0, 1.0)
 	body.whiskers = lerpf(body.whiskers, curious + 0.16 * _sniff * sin(_t * 54.0) + 0.3 * m.acts.twitch * sin(_t * 41.0), 1.0 - exp(-16.0 * dt))
@@ -238,6 +239,8 @@ func _eyes(dt: float, x: Transform3D) -> void:
 	var thrill := maxf(maxf(cat.wiggle, m.mood_playful * 0.8), maxf(maxf(m.mood_scared, fright), 0.75 if cat.zooming else 0.0))
 	var want := lerpf(_light, 0.96, thrill * 0.85)
 	if cat.stalking or m.title == &"swat": want = maxf(want, 0.7)
+	var asked := cat.wanted_look("pupil")
+	if asked >= 0.0: want = asked
 	_pupil = lerpf(_pupil, want, 1.0 - exp(-(5.0 if want > _pupil else 7.0) * dt))
 	body.pupil = clampf(_pupil + 0.02 * sin(_t * 1.7), 0.0, 1.0)
 

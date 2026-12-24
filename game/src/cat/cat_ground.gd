@@ -309,7 +309,7 @@ func top_speed(amount: float) -> float:
 	elif cat.running: s = lerpf(s, RUN, amount * amount * (3.0 - 2.0 * amount))
 	if cat.crouch > 0.4: s = minf(s, lerpf(TROT, CRAWL, cat.crouch) * (2.0 if cat.running or cat.zooming else 1.0))
 	if cat.sneaking or cat.stalking: s = SNEAK * lerpf(0.4, 1.0, amount)
-	return s * cat.pace * (1.0 - 0.7 * cat.recover)
+	return s * cat.full_pace() * (1.0 - 0.7 * cat.recover)
 
 
 func _turn(dt: float, most := 0.0) -> void:
@@ -387,7 +387,7 @@ func _travel(dt: float) -> bool:
 			n = Vector3(n.x, 0.0, n.z).normalized()
 			var hard := -want.dot(n)
 			if hard <= 0.0: continue
-			var keep := _push(b, c.get_position(j), n, hard, dt)
+			var keep := give_way(b, c.get_position(j), n, hard, dt)
 			if keep > 0.0: got -= n * hard * keep
 			else:
 				into = n
@@ -438,18 +438,18 @@ func _step(before: Transform3D, motion: Vector3) -> bool:
 
 ## Pushes a loose thing (RigidBody3D) or anything with a function shove(at, impulse), such as a door. hard: speed of the cat into it.
 ## Returns the share of this speed that the cat keeps. 0 = it does not give way.
-func _push(b: Object, at: Vector3, n: Vector3, hard: float, dt: float) -> float:
+func give_way(b: Object, at: Vector3, n: Vector3, hard: float, dt: float) -> float:
 	touch_age = 0.0
 	if b is Prop: (b as Prop).touch(&"cat")          # it may be frozen until now
 	if b is RigidBody3D and not (b as RigidBody3D).freeze:
 		var r := b as RigidBody3D
-		var share := Cat.MASS / (Cat.MASS + r.mass)
+		var share := cat.weight / (cat.weight + r.mass)
 		r.apply_impulse(-n * hard * share * r.mass * 1.2, at - r.global_position)
 		cat.bumped.emit(b, at, hard)
 		if slides: struck[r.get_instance_id()] = r
 		return share
 	if b and b.has_method(&"shove") and not b.get("locked"):
-		b.call(&"shove", at, -n * (hard * 0.7 + LEAN * _go * dt))
+		b.call(&"shove", at, -n * (hard * 0.7 + LEAN * _go * dt) * minf(cat.heaviness(), 5.0))
 		return 0.4
 	return 0.0
 
@@ -556,7 +556,7 @@ func _keep_out(dt: float) -> void:
 	var into := -vel.dot(n)
 	if into <= 0.0: return
 	touch_age = 0.0
-	var keep := _push(thing, at, n, into, dt) if a != Vector3.ZERO else 0.0       # the nose opens a door that stands ajar
+	var keep := give_way(thing, at, n, into, dt) if a != Vector3.ZERO else 0.0       # the nose opens a door that stands ajar
 	var coming := vel
 	vel += n * into * (1.0 - keep)
 	if a != Vector3.ZERO and keep <= 0.0: _touch(n, coming)

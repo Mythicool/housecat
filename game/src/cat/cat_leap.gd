@@ -296,6 +296,7 @@ func _fall(dt: float) -> void:
 	var into := _v
 	var before := cat.global_position
 	cat.move_and_slide()
+	cat.stunt.feel_walls(into)
 	var p := cat.global_position
 	_still = _still + dt if _t > 0.1 and p.distance_squared_to(before) < 0.000002 else 0.0
 	_top = maxf(_top, p.y)
@@ -409,10 +410,11 @@ func touch_down(fall_speed: float, height: float, on: Object = null) -> void:
 	var surf := World.surface(on, cat.floor_surf)
 	cat.floor_surf = surf
 	var soft := 0.4 if surf == &"carpet" or surf == &"fabric" else 1.0
-	var loud := clampf(0.02 + 0.17 * maxf(height, 0.0), 0.02, 0.5) * soft
+	var heavy := clampf(sqrt(cat.heaviness()), 0.5, 3.0)
+	var loud := clampf((0.02 + 0.17 * maxf(height, 0.0)) * heavy, 0.02, 0.5 * maxf(heavy, 1.0)) * soft
 	World.noise(cat.global_position, loud, &"land", cat)
 	Sfx.play(&"land_" + surf, cat.global_position, linear_to_db(clampf(loud * 2.0, 0.05, 1.0)))
-	if cat.camera and fall_speed > 3.8: cat.camera.kick(clampf((fall_speed - 3.8) * 0.09, 0.0, 0.5) * soft)
+	if cat.camera and fall_speed * heavy > 3.8: cat.camera.kick(clampf((fall_speed * heavy - 3.8) * 0.09, 0.0, 0.5) * soft)
 	cat.landed.emit(fall_speed, height)
 	Bus.cat_did.emit(&"land", on as Node)
 

@@ -287,6 +287,7 @@ func _watch(dt: float) -> void:
 func _ride(goal: PackedVector3Array, dt: float) -> void:
 	var v := cat.velocity if cat.mode == Cat.Mode.RIDE else Vector3.ZERO
 	var push := Vector3.ZERO
+	if cat.mode == Cat.Mode.FLOAT: _free.fill(1)
 	if cat.mode == Cat.Mode.RIDE:
 		_free.fill(1)
 		push = (_x.basis.inverse() * ((v - _ride_v) / dt)).limit_length(22.0)
