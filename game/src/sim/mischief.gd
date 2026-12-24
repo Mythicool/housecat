@@ -81,6 +81,13 @@ func _process(dt: float) -> void:
 	if _left <= 0.0: _judge()
 
 
+## Counts what still waits for its sticker, before a life is written down.
+func settle() -> void:
+	if _left <= 0.0: return
+	_left = 0.0
+	_judge()
+
+
 ## Everything of the last moment becomes one sticker.
 func _judge() -> void:
 	var list := {}                       # one entry for each thing, the worst that happened to it

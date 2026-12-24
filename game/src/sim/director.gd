@@ -47,6 +47,13 @@ func _process(_dt: float) -> void:
 	_was = now
 
 
+## A life was opened in the middle of a snow storm, a power cut or the visit of a fly: it goes on for the rest of its time. What Robin acts has to wait for another day.
+func go_on() -> void:
+	if not special in [&"snow_storm", &"fly", &"power_cut"]: return
+	var rest: float = special_at + SPECIAL[special][2] - World.clock.hour
+	if World.clock.hour >= special_at and rest > 0.05: start(special, rest)
+
+
 func _passed(hour: float, now: float) -> bool:
 	var day := floorf(now / 24.0) * 24.0
 	return _was < day + hour and now >= day + hour or _was < day - 24.0 + hour and now >= day - 24.0 + hour

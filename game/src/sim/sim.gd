@@ -89,12 +89,14 @@ func wake_up() -> void:
 ## Writes everything down.
 func keep() -> bool:
 	if not alive or World.is_test and not World.args.has("life"): return false
+	mischief.settle()
 	return Save.write(_pack())
 
 
 func _pack() -> Dictionary:
 	return {"name": Cfg.v("game/cat_name"), "day": World.clock.day, "hour": World.clock.hour, "needs": needs.value, "wishes": wishes.pack(), "unlocked": unlocked, "wear": wear, "stats": stats,
 		"today": mischief.today, "best": mischief.best, "count": mischief.count, "longest": mischief.longest, "ever": mischief.ever, "hints": hints, "awake_day": _awake_day, "told_day": _told_day, "special": director.special, "special_at": director.special_at,
+		"words": MindWords.known.keys(), "feelings": [World.human.mind.patience, World.human.mind.love] if World.human and World.human.get("mind") else [],
 		"seconds": life_seconds}
 
 
@@ -117,6 +119,12 @@ func _unpack(d: Dictionary) -> void:
 	director.special = StringName(str(d.get("special", "")))
 	director.special_at = float(d.get("special_at", 0.0))
 	World.clock.set_time(float(d.get("hour", 7.2)), int(d.get("day", 1)))
+	for w: Variant in d.get("words", []): MindWords.known[String(w)] = true
+	var f: Array = d.get("feelings", [])
+	if f.size() == 2 and World.human and World.human.get("mind"):
+		World.human.mind.patience = clampf(float(f[0]), 0.0, 1.0)
+		World.human.mind.love = clampf(float(f[1]), 0.15, 1.0)
+	director.go_on()
 
 
 func dress() -> void:
