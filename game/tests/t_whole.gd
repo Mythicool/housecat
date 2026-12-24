@@ -2,7 +2,8 @@ extends CatBench
 ## The whole game, played by a bot (WholeBot) with real keys, a real Robin and the screen. It writes a timeline of everything new and looks for what breaks.
 ##   TAG=whole bash tools/gd.sh 80 --resolution 1280x720 -- --auto=t_whole --mind --ui --from=9 --minutes=1          real time
 ##   FPS=60 bash tools/side.sh <<< "wh1 300 --auto=t_whole --mind --ui --fast --fps=0 --from=7 --minutes=180"        fast: 180 minutes on the clock of the house (3 real minutes without naps)
-## Parts instead of play (--only=): list (all things to use), wishes (every wish, played), events (bath day, vet, baking), doors, holes, push
+## Parts instead of play (--only=): list (all things to use), wishes (every wish, played), events (bath day, vet, baking), doors, holes, push, where (the marks of the key "sense")
+## The first minutes of a new person from the title on, in real time, one picture every 15 seconds: --only=first --title --ui --mind --minutes=5 (minutes of a real clock)
 ## --seed=3 another person, --load what the processor does, --log every aim, --line the timeline, --day=2, --snap one picture every 15 seconds
 
 const NEWS := 1                  ## only these count as "something new happened"
@@ -39,6 +40,9 @@ func go() -> void:
 	if World.args.has("talk"): Bus.human_said.connect(func(w: String, m: StringName, _p: Vector3) -> void: print("    %.1f (%s) %s, cat %s hidden %s" % [seconds, m, w, cat.global_position.snappedf(0.1), cat.is_hidden()]))
 	sim = World.sim as Sim
 	seed(int(World.arg("seed", "5")))
+	if World.arg("only") == "first":
+		await _part_first()
+		return
 	game_view()
 	World.set_state(&"playing")
 	sim.begin_life()
@@ -245,6 +249,77 @@ func _part_events() -> void:
 			expect(line.any(func(l: Array) -> bool: return (l[2] as String).contains("vet_escape")) and ev.carrier == null, "the box goes home empty")
 		if list: paste("event_" + id, list, 4)
 		game_view()
+
+
+## A new person: looks at the title, presses the keys that the title and the hints name, reads as slowly as people do, then goes after the wish on the note.
+func _part_first() -> void:
+	var ui := World.ui as Ui
+	expect(World.state == &"title", "the game begins with the title")
+	await secs(4.0)
+	await _shoot()
+	await _key("ui_accept")
+	await secs(2.5)
+	await _shoot()
+	await _key("ui_accept")
+	var t0 := Time.get_ticks_msec()
+	while World.state != &"playing" and Time.get_ticks_msec() - t0 < 9000: await wait(1)
+	expect(World.state == &"playing", "the game begins %.1f s after the last key" % ((Time.get_ticks_msec() - t0) / 1000.0))
+	print("  wishes: %s" % ", ".join(sim.wishes.today.map(func(w: Dictionary) -> String: return w.id)))
+	_listen()
+	bot = WholeBot.new(self, int(World.arg("seed", "5")))
+	bot.log_it = World.args.has("log")
+	await secs(1.5)
+	expect(robin.mind.row == MindDay.due(World.clock.hour), "Robin begins the day at its hour, not where the title was (row %d)" % robin.mind.row)
+	await _shoot()
+	_snap = 10.0
+	var end := float(World.arg("minutes", "5")) * 60.0
+	var hud: Node = ui.hud
+	while seconds < minf(end, 60.0) and hud.get("_hint") < 5:                    # the hints, one after the other
+		if not hud.get("_prompts").has("hint"):
+			await secs(0.3)
+			continue
+		var h: String = (hud.get("HINTS") as Array)[hud.get("_hint")][0]
+		note(&"hint", h)
+		await secs(1.8)
+		match h:
+			"walk":
+				hold("forward")
+				for i in 50:
+					mouse(Vector2(9.0, 0.0))
+					await wait(3)
+				release("forward")
+			"notes":
+				await press(h)
+				await secs(4.0)
+				await _shoot()
+				await _key("notes")
+			"sense":
+				hold(h)
+				await secs(1.6)
+				await _shoot()
+				release(h)
+			_: await press(h)
+		await secs(1.5)
+	while seconds < end: await bot.play(minf(seconds + 20.0, end))
+	_report()
+
+
+## The nose finds a place for every wish that has one.
+func _part_where() -> void:
+	var none: Array[String] = []
+	for w: Array in WishList.SMALL + WishList.BIG:
+		var l := Whereabouts.find(w[2], w[4])
+		if l.is_empty(): none.append(w[0])
+		else: print("    %s: %s" % [w[0], ", ".join(l.map(func(a: Array) -> String: return "%s %s" % [a[1], CatWatch.v(a[0])]))])
+	expect(none.all(func(id: String) -> bool: return id in NOWHERE), "places for the nose, none for: %s" % ", ".join(none))
+const NOWHERE := ["top", "highseat", "jumps", "wallkick", "hide", "still", "wash", "pounce", "hit", "rooms", "laps", "zoom2", "nightwatch", "sneak", "songnight", "flood"]
+
+
+func _key(action: String) -> void:
+	hold(action)
+	await wait(3)
+	release(action)
+	await wait(3)
 
 
 func ticks_(n: int) -> void:
