@@ -52,4 +52,4 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | open |
 
 ## Who works now (2026-12-24, 16:30)
-Nobody. The agents were stopped for the move to `F:\CLAUDE PROJECTS\housecat`. `HANDOFF.md` says how to start them again. The older sessions of this project must not go on.
+H1 only (started from the old session `228c7ddb`). All others were stopped for the move to `F:\CLAUDE PROJECTS\housecat`. `HANDOFF.md` says how to start them again. The session "Housecat: orchestrator on drive F:" takes over the direction as soon as the user has started it.

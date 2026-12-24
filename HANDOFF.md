@@ -36,7 +36,7 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 
 ## Current state
 - **The game, rounds one and two of the nonsense (G0 to G8) and the first ten minutes (P1) are done.** Every known bug of the reviews is repaired.
-- **Nobody works now.** All agents were stopped at 16:20 for the move, at 83 percent of the five-hour window (it renews at 19:30). Their work is committed step by step, and about 40 files with open changes are their last, unproven work: each belongs to the package in the table. Each brief has a STATE at its end.
+- **Only H1 works now** (the man in the chimney, since 16:28, started by the old session `228c7ddb` with `build.js`): do not start H1 a second time, it writes its report into `docs/LOG.md` and its STATE into `docs/briefs/H1.md`. When it has made no commit and changed no file for 20 minutes, it was cut off: then go on with it. All other agents were stopped at 16:20 for the move, at 83 percent of the five-hour window (it renews at 19:30). Their work is committed step by step, and about 40 files with open changes are their last, unproven work: each belongs to the package in the table. Each brief has a STATE at its end.
 
 | Package | What | Script | State |
 |---|---|---|---|
@@ -64,13 +64,13 @@ Tests have no mind and no screen without `--mind` and `--ui`.
 1. `cd "F:/CLAUDE PROJECTS/housecat"`, `bash tools/check.sh`, `git status --short`. Files without a commit are the last work of the stopped agents. Do not throw them away.
 2. **Open the test desk**, in the background: `bash tools/desk_run.sh > shots/.desk_log.txt 2>&1`. The user wants the tests to be done by Codex and Gemini.
 3. **Start the builders again, about ten at once.** Workflow tool:
-   - `scriptPath` `docs/plans/workflows/build.js`, `args` `{"only": ["H1", "H3", "H4", "H7", "H8", "H9", "G11"], "goon": true, "others": "P2, P3 and P5 in their last tests"}`. H1 first of all: it is for tonight.
+   - `scriptPath` `docs/plans/workflows/build.js`, `args` `{"only": ["H3", "H4", "H7", "H8", "H9", "G11"], "goon": true, "others": "H1 (src/goat/visitor), P2, P3 and P5 in their last tests"}`.
    - `docs/plans/workflows/play_all.js`, `args` `{"only": ["P2", "P3", "P5"], "goon": true}`.
    - When P2 has ended: `build.js` with `{"only": ["H2", "H6"]}` (H2 is very important: camera and papers hide half of the jokes). Then `H5` after H1, `G10`, `G14`, `G12`, `G13`.
 4. All old tests once an hour: `bash tools/desk_all.sh` in the background, the answer is `docs/reviews/desk_all.md`. It has not run yet.
 5. After every hour of building: `bash tools/export.sh && bash tools/play_build.sh`, so that the user always has something new to play.
 6. **P4 alone** (speed): `play_all.js`, `args` `{"only": ["P4"]}`.
-7. When the game has started from F: once (`t_boot` ok), delete `D:\CLAUDE PROJECTS\_housecat_old_copy`.
+7. The game has started from F: (`t_boot` and `t_demo` ok in the build of `f79e05c`). So the user can delete `D:\CLAUDE PROJECTS\_housecat_old_copy`.
 The board `docs/TASKS.md` says what is done. Each brief ends with STATE.
 
 Test only in a clean copy while agents work, or their half written files make tests fail: `git archive <commit> game tools | tar -x -C <folder>`, import it once (`Godot --headless --path <folder>/game --import`), then a junction `<folder>/shots` to `shots` of the project, so that all tests share the three places.
