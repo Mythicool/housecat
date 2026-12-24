@@ -25,6 +25,7 @@ var _rang := -10.0
 var _time := 0.0
 var _stare := 0.0
 var _ball := PhysicsShapeQueryParameters3D.new()
+var _scary: Array = []
 var _asked := {}                 ## hours of the day at which Robin has opened one already
 
 
@@ -180,6 +181,8 @@ func _arrive() -> void:
 	c.look(&"can", {})
 	if c.camera: c.camera.yaw = _view(c)
 	_make_room(c)
+	if Cucumber.now:                             # it has eyes only for the can. Whoever turns round later still finds a cucumber
+		for p: Variant in _scary: if is_instance_valid(p): Cucumber.now._seen[(p as Prop).get_instance_id()] = Props.now() + _stare
 	Grains.burst(&"fluff", c.global_position + Vector3.UP * 0.12, 12, 0.5, Color(0.52, 0.52, 0.54))
 	Toys.sound(&"flop", &"land_soft", c.global_position, -9.0, 1.5)
 	warps += 1
@@ -196,7 +199,9 @@ func _bring(from: Transform3D, to: Transform3D) -> void:
 	var list: Array[Prop] = []
 	if cat().holding is Prop: list.append(cat().holding)
 	if Charms.me and Charms.me.all.has(&"static"):
-		for s: Variant in Charms.me.all[&"static"].stuck:
+		var fur: Variant = Charms.me.all[&"static"]
+		fur._grace = maxf(fur._grace, 0.9)        # the counter is full of metal. First one sees what has come along, then it goes off
+		for s: Variant in fur.stuck:
 			if not is_instance_valid(s.p) or s.p.claimed_by != &"static": continue
 			s.from = by_way * (s.from as Transform3D)
 			list.append(s.p)
@@ -235,6 +240,7 @@ func place_by(thing: Node3D) -> Variant:
 	var c: Vector3 = (thing as Prop).center() if thing is Prop else thing.global_position
 	var best: Variant = null
 	var most := -100.0
+	_scary = Props.near(c, 1.3).filter(func(p: Prop) -> bool: return p.kind == &"cucumber")          # it would leave again at once
 	for on_board: bool in [true, false]:
 		for far: float in ([0.27, 0.33, 0.40, 0.50] if on_board else [0.35, 0.5, 0.7, 0.95, 1.25]):
 			for i in 16:
@@ -260,6 +266,8 @@ func _judge(p: Vector3, out: Vector3, can: Vector3) -> float:
 	var good := 0.0
 	if not _free(p + Vector3.UP * 0.12, 0.10, World.L_PROPS): good -= 0.5
 	if not _free(p + Vector3.UP * 0.6, 0.45, World.L_HUMAN): good -= 0.8
+	for l: Prop in _scary: if is_instance_valid(l) and l.center().distance_to(p) < 0.62: good -= 1.0
+	if Toaster.now and Vector2(Toaster.now.global_position.x - p.x, Toaster.now.global_position.z - p.z).length() < 0.34: good -= 0.6
 	for side: float in [-0.9, 0.9]: good += 0.4 * _way(p + Vector3.UP * 0.25, atan2(out.x, out.z) + side)
 	return good
 

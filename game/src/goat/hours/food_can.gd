@@ -3,7 +3,7 @@ extends Node3D
 ## The lid and the inside of a can of tuna. The can itself is a Prop (tin_can), this hangs on it. FoodCan.of(prop).open(0 .. 1)
 
 const SIZE := Vector3(0.088, 0.044, 0.088)
-const SPOT := Vector3(-3.10, 0.0, -4.42)      ## on the kitchen counter, right of where Robin chops
+const SPOT := Vector3(-3.66, 0.0, -4.40)      ## on the kitchen counter between the sink and the place where Robin chops
 
 static var all: Array[FoodCan] = []
 

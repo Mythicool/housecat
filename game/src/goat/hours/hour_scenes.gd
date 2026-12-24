@@ -2,12 +2,13 @@ class_name HourScenes
 extends RefCounted
 ## What Robin does about it: opens a can, finds the cat beside it, and is not sure about the time. Every scene can be broken off at each of its steps.
 
+## The words that the cat understands are in capitals, everything else is blah.
 const ROOMS := {&"living": "LIVING ROOM", &"kitchen": "KITCHEN", &"hall": "HALL", &"entry": "HALL", &"bath": "BATHROOM", &"bathroom": "BATHROOM", &"bedroom": "BEDROOM", &"office": "OFFICE", &"utility": "UTILITY ROOM"}
-const TUNA := ["Tuna for me. Only for me.", "Quietly now.", "Nobody has heard that."]
-const THERE := ["You were in the %s.", "You were JUST in the %s!", "No. The %s. I SAW you."]
-const SHUT := ["I will eat toast.", "I did not open anything.", "Fine. Later. Maybe."]
-const NIGHT := ["It is three in the... no. No, it is %s.", "Three in the... is it? It is %s!", "Go to sl... why is it %s."]
-const REAL := ["It is three in the morning. It is really three in the morning.", "Three. It is three. I have work."]
+const TUNA := ["TUNA for me. ONLY for me.", "Quietly now. QUIETLY.", "Nobody has HEARD that."]
+const THERE := ["You were in the %s.", "You were JUST in the %s!", "NO. The %s. I SAW you."]
+const SHUT := ["I will eat TOAST.", "There is no CAN. There was NEVER a can.", "Fine. LATER. Maybe."]
+const NIGHT := ["It is THREE in the... no. NO, it is %s.", "THREE in the... is it? It is %s!", "Go to SLEEP, it is THR... why is it %s."]
+const REAL := ["It is THREE in the morning. It is REALLY THREE in the morning.", "THREE. It is THREE. I have WORK."]
 
 
 static func add_all() -> void:
@@ -96,8 +97,8 @@ static func three(s: MindScene) -> void:
 
 
 static func word_for(hour: float) -> String:
-	if hour < 5.0: return "still night"
-	if hour < 11.5: return "morning"
-	if hour < 14.0: return "lunch"
-	if hour < 17.5: return "afternoon"
-	return "dinner time" if hour < 20.0 else "the evening"
+	if hour < 5.0: return "STILL NIGHT"
+	if hour < 11.5: return "MORNING"
+	if hour < 14.0: return "LUNCH"
+	if hour < 17.5: return "the AFTERNOON"
+	return "DINNER" if hour < 20.0 else "the EVENING"

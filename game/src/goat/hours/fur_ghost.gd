@@ -2,7 +2,7 @@ class_name FurGhost
 extends MultiMeshInstance3D
 ## A tuft of gray fur in the shape of the cat that stood here a moment ago. It hangs in the air, notices it, and sinks.
 
-const HAIRS := 340
+const HAIRS := 2200
 ## parts of a cat: middle, half size
 const PARTS := [[Vector3(0, 0.165, 0.02), Vector3(0.058, 0.062, 0.155), 0.55], [Vector3(0, 0.235, -0.165), Vector3(0.044, 0.042, 0.050), 0.20], [Vector3(0, 0.235, 0.225), Vector3(0.012, 0.075, 0.030), 0.09],
 	[Vector3(0, 0.06, -0.09), Vector3(0.048, 0.055, 0.018), 0.08], [Vector3(0, 0.06, 0.12), Vector3(0.048, 0.055, 0.022), 0.08]]
@@ -18,7 +18,7 @@ func _init() -> void:
 	cast_shadow = SHADOW_CASTING_SETTING_OFF
 	gi_mode = GI_MODE_DISABLED
 	var hair := PrismMesh.new()
-	hair.size = Vector3(0.0022, 0.034, 0.0011)
+	hair.size = Vector3(0.0026, 0.030, 0.0012)
 	_mat.vertex_color_use_as_albedo = true
 	_mat.roughness = 1.0
 	_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_HASH
@@ -38,8 +38,8 @@ func _init() -> void:
 			var way := (n + Vector3(r.randfn(), r.randfn() + 0.2, r.randfn() + 0.7) * 0.45).normalized()
 			var side := way.cross(Vector3.RIGHT if absf(way.x) < 0.8 else Vector3.UP).normalized()
 			var b := Basis(side, way, side.cross(way)) * Basis(Vector3.UP, r.randf() * TAU)
-			mm.set_instance_transform(i, Transform3D(b.scaled_local(Vector3.ONE * r.randf_range(0.6, 1.25)), (p[0] as Vector3) + n * (p[1] as Vector3) * r.randf_range(0.8, 1.15)))
-			var g := r.randf_range(0.30, 0.62)
+			mm.set_instance_transform(i, Transform3D(b.scaled_local(Vector3.ONE * r.randf_range(0.6, 1.25)), (p[0] as Vector3) + n * (p[1] as Vector3) * r.randf_range(0.55, 1.1)))
+			var g := r.randf_range(0.10, 0.30)
 			mm.set_instance_color(i, Color(g, g, g * 1.03))
 			i += 1
 	while i < HAIRS:
