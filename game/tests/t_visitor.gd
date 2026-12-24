@@ -4,6 +4,8 @@ extends CatBench
 ##   chimney  bells, hooves, soot, two boots, he hangs there      pull    three pulls, or one with a run, and he shoots out       alone    nobody pulls: he falls out by himself
 ##   shh      bangs count, the finger on the lips, treats, he catches what falls      hide   too loud: a light, he hides, Robin comes and goes (--mind)
 ##   work     three presents below the tree      away   into the chimney, stuck, one push, plop, a boot falls       night   all of it with keys only, once
+##   cap sack list present snack    what the cat can do with him while he works, and what he leaves      charms   every bell once beside him
+##   seams    limp, carried, a bang in the middle of the chase, power cut
 ##   morning  Robin before the presents (--mind)      broken   ended in every stage by everything      save   a life remembers      cost   nothing while he is not there
 ## TAG=h1 bash tools/gd.sh 200 --resolution 320x180 -- --auto=t_visitor --only=chimney,pull --mods=core,gen,house,props,cat,human,sim,goat       --film makes sheets at 1280x720
 
@@ -96,10 +98,10 @@ func _pull() -> void:
 			await ticks(30)
 			expect(cat.bite.on and cat.bite.grip is VisitorNight.BootGrip, "the teeth hold a boot")
 			World.cam.yaw = cat.yaw
-			hold("move_back")
+			hold("back")
 			if World.args.has("film"): await F.film(self, "visitor_pull", 4.0, 16, 4, 480)
 			expect(await until(func() -> bool: return n.stage != &"stuck", 6.0), "with teeth and paws he comes out after %d pulls" % n.pulls)
-			release("move_back")
+			release("back")
 			release("mouth")
 			expect(tricks.get(&"boots", 0) == 1, "Chimney service")
 			expect(n.soot.cat > 0.9, "the cat is black")
@@ -113,11 +115,11 @@ func _pull() -> void:
 			await at_fire(1.5)
 			World.cam.yaw = cat.yaw
 			hold("run")
-			hold("move_forward")
+			hold("forward")
 			await ticks(14)
 			hold("mouth")
 			expect(await until(func() -> bool: return n.stage != &"stuck", 3.0), "one pull with a run is enough")
-			for a: String in ["run", "move_forward", "mouth"]: release(a)
+			for a: String in ["run", "forward", "mouth"]: release(a)
 			n.go_away(&"test")
 			await ticks(5)
 
@@ -226,6 +228,195 @@ func _morning() -> void:
 	expect(await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"visitor_morning", 40.0), "...Smokey?")
 
 
+## To the middle of his work: only these jobs are left. The first one is the one that he does now.
+func to_work(jobs: Array[StringName]) -> void:
+	n.unpack({})
+	await stand(n._hearth(0.5, 2.4), n._flue(0.4))
+	await to_stage(&"stuck")
+	n.pulls = 3
+	await until(func() -> bool: return n.stage == &"work", 25.0)
+	n.todo.assign(jobs)
+
+
+func film(file: String, seconds: float, count := 16) -> void: if World.args.has("film"): await F.film(self, file, seconds, count, 4, 480)
+
+
+## From the back of the sofa, in the air, with the teeth.
+func _cap() -> void:
+	await to_work([&"sack", &"present_0", &"present_1", &"list", &"gift"])
+	await stand(Vector3(-1.3, 1.05, 2.95), Vector3(-1.45, 0, 3.9))
+	await ticks(30)
+	var perch := cat.global_position.y
+	expect(perch > 0.6, "the cat sits on the back of the sofa, %.2f m high" % perch)
+	await until(func() -> bool: return n.he.motion.crouch.x > 0.25 or n.he.held("r") != null, 40.0)
+	await ticks(50)
+	var to := n.jokes.cap_at()
+	World.cam.yaw = atan2(cat.global_position.x - to.x, cat.global_position.z - to.z)
+	print("      cap %s, cat %s" % [to.snappedf(0.01), cat.global_position.snappedf(0.01)])
+	hold("forward")
+	hold("jump")
+	await ticks(9)
+	release("jump")
+	hold("mouth")
+	var got := await until(func() -> bool: return n.jokes.thief, 1.2)
+	release("mouth")
+	release("forward")
+	if not got: print("      missed: cap %s, cat %s" % [n.jokes.cap_at().snappedf(0.01), cat.global_position.snappedf(0.01)])
+	expect(got, "a jump and a bite: the cap is gone")
+	if not got: n.jokes.steal()
+	expect(cat.holding == n.jokes.cap and tricks.get(&"cap", 0) == 1, "it hangs in the mouth, Cap thief")
+	expect(not n.he.look_of().capped, "he is bald")
+	expect(await until(func() -> bool: return n.stage == &"chase", 3.0), "he comes after it")
+	await film("visitor_cap", 3.0, 8)
+	var said_before := said.size()
+	var far := 0.0
+	for k in 5:                                  # round the sofa
+		var c: Vector3 = [Vector3(-3.1, 0, 3.5), Vector3(-3.0, 0, 1.6), Vector3(-1.2, 0, 1.75), Vector3(0.4, 0, 1.7), Vector3(0.1, 0, 3.4)][k]
+		World.cam.yaw = atan2(cat.global_position.x - c.x, cat.global_position.z - c.z)
+		hold("forward")
+		hold("run")
+		await until(func() -> bool:
+			World.cam.yaw = atan2(cat.global_position.x - c.x, cat.global_position.z - c.z)
+			return Vector2(cat.global_position.x - c.x, cat.global_position.z - c.z).length() < 0.4, 3.0)
+		far = maxf(far, n.he.speed)
+	release("run")
+	release("forward")
+	expect(far > 0.7, "on tiptoe with big steps, %.1f m/s" % far)
+	expect(not n.alarm and n.noise < 0.7, "without a sound (%.2f)" % n.noise)
+	await film("visitor_chase", 6.0)
+	await stand(n.he.global_position + n.he.global_basis * Vector3(0.0, 0.02, -1.6), n.he.global_position)
+	press("mouth")
+	await ticks(30)
+	print("      holding %s" % cat.holding)
+	expect(await until(func() -> bool: return n.he.look_of().capped and n.stage == &"work", 26.0), "given back: he puts it on again (given %s)" % n.jokes.cap_back)
+	expect(n.jokes.cap_back and n.jokes.was_good(), "and that counts")
+	expect(await until(func() -> bool: return n.gave.size() >= 1 and n.todo.size() < 4, 60.0), "he goes on with his work")
+
+
+## In the sack, on his back, and out of it instead of a present.
+func _sack() -> void:
+	await to_work([&"list", &"sack", &"present_0", &"list"])
+	var s := n.sack.global_position
+	var side := (n._hearth(0.3, 2.2) - s) * Vector3(1, 0, 1)
+	await stand(s + side.normalized() * 0.95 + Vector3.UP * 0.02, s)
+	hold("forward")
+	await ticks(4)
+	hold("jump")
+	await ticks(12)
+	release("jump")
+	var inside := await until(func() -> bool: return n.jokes.in_sack(), 1.5)
+	release("forward")
+	expect(inside, "one jump and the cat sits in the sack (%s, %s)" % [Cat.Mode.keys()[cat.mode], cat.global_position.snappedf(0.01)])
+	if not inside: return
+	await film("visitor_sack_in", 4.0, 8)
+	expect(await until(func() -> bool: return n._on_back, 40.0), "he lifts it")
+	await until(func() -> bool: return tricks.get(&"sack", 0) >= 1, 5.0)
+	expect("|".join(said).contains("Heavy") and tricks.get(&"sack", 0) == 1, "Heavy this year, Passenger")
+	await ticks(50)
+	expect(cat.global_position.y > 0.8, "the cat rides %.2f m above the floor" % cat.global_position.y)
+	await film("visitor_sack", 9.0, 12)
+	expect(await until(func() -> bool: return not n._on_back, 30.0), "he puts it down at the tree, the cat is still in it: %s" % n.jokes.in_sack())
+	expect(await until(func() -> bool: return "|".join(said).contains("no train"), 20.0), "That is no train")
+	await film("visitor_train", 4.0, 8)
+	expect(await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 6.0), "the cat stands on its paws")
+	expect(await until(func() -> bool: return n.gave.size() == 1, 30.0), "and then he finds a real present")
+
+
+## The long list. Its end lies on the floor, and paper is there to be pulled.
+func _list() -> void:
+	await to_work([&"sack", &"list", &"gift"])
+	expect(await until(func() -> bool: return is_instance_valid(n.jokes.list) and n.jokes.list._mi.mesh != null, 60.0), "he takes out the list")
+	await ticks(75)
+	var foot := n.jokes.list.foot
+	await stand(foot + n.he.global_basis * Vector3(0.25, 0.02, -0.35), foot)
+	await film("visitor_list", 1.5, 4)
+	hold("mouth")
+	await ticks(25)
+	expect(cat.bite.on and n.jokes.torn and tricks.get(&"list", 0) == 1, "the teeth have the end of the list")
+	World.cam.yaw = atan2(cat.global_position.x + 0.9, cat.global_position.z - 3.4)
+	hold("forward")
+	hold("run")
+	await film("visitor_tear", 3.0, 8)
+	var trail := cat.bite.grip.get(&"trail") as PaperTrail if cat.bite.on else null
+	await until(func() -> bool: return trail == null or trail.long > 1.2, 3.0)
+	expect(trail != null and trail.long > 1.2, "it runs behind the cat, %.1f m" % (trail.long if trail else 0.0))
+	for a: String in ["mouth", "forward", "run"]: release(a)
+	expect(not n.jokes.was_good(), "that is not good")
+	expect(await until(func() -> bool: return n.jokes.gift_kind == "coal", 30.0), "a lump of coal")
+
+
+## A parcel for a good cat: paper flies, and it has a cap of its own. And coal for the other one: a ball that writes.
+func _present() -> void:
+	await to_work([&"sack", &"list", &"gift"])
+	expect(await until(func() -> bool: return n.jokes.gift_kind == "hat", 60.0), "a quiet cat gets a small parcel")
+	await film("visitor_give", 5.0, 8)
+	await ticks(60)
+	var p := n.jokes.gift
+	await stand(p.global_position + n._out_way() * 0.36, p.global_position)
+	await until(func() -> bool:
+		press("swat")
+		return n.jokes.gift_kind == "", 3.0)
+	expect(n.jokes.gift_kind == "" and n.jokes.gift == null, "a paw opens it")
+	var sim := World.sim as Sim
+	expect(sim == null or sim.wear.head == "hat" and sim.unlocked.has("hat"), "the cat wears a red cap, and may choose it from now on")
+	expect(Gifts._worn != null and is_instance_valid(Gifts._worn), "it sits on its head")
+	await film("visitor_hat", 4.0, 8)
+	n.go_away(&"test")
+	n.unpack({})
+	n.jokes.lay_gift("coal", Vector3(-2.6, 0.0, 3.4))
+	await stand(Vector3(-2.25, 0.02, 3.4), n.jokes.gift.global_position)
+	await ticks(20)
+	var marks := n.soot.laid.size()
+	await film("visitor_coal", 0.2, 2)
+	press("swat")
+	await film("visitor_coal", 2.5, 8)
+	await ticks(90)
+	expect(n.soot.laid.size() > marks + 3, "coal writes on the floor: %d marks" % (n.soot.laid.size() - marks))
+	var d: Dictionary = JSON.parse_string(JSON.stringify(n.pack()))
+	n.unpack({})
+	n.unpack(d)
+	expect(n.jokes.gift_kind == "coal" and is_instance_valid(n.jokes.gift), "saved: the coal is still there")
+
+
+## Biscuit and milk. When a cat was faster he looks at the plate for two seconds.
+func _snack() -> void:
+	await to_work([&"list", &"snack", &"present_0"])
+	expect(VisitorSnack.biscuit(), "a biscuit on the plate")
+	await stand(Vector3(-2.3, 0.02, 0.5), VisitorSnack.TABLE)
+	expect(await until(func() -> bool: return not VisitorSnack.biscuit() and "|".join(said).contains("Mmmm"), 60.0), "he eats it")
+	await film("visitor_milk", 6.0, 8)
+	expect(await until(func() -> bool: return not n.todo.has(&"snack") or n.stage != &"work", 20.0) and not VisitorSnack.glass.is_broken, "he drinks the milk")
+	n.go_away(&"test")
+	await to_work([&"list", &"snack", &"present_0"])
+	for c in VisitorSnack.cookies: Secrets.away(c)
+	VisitorSnack.cookies.clear()
+	await stand(Vector3(-2.3, 0.02, 0.5), VisitorSnack.TABLE)
+	expect(await until(func() -> bool: return n.jokes.ate == 1, 60.0), "crumbs")
+	await film("visitor_crumbs", 6.0, 8)
+	expect(not n.jokes.was_good(), "that hurts more than any scolding")
+
+
+## Each charm once beside him: nothing breaks, he works on, and the funny ones have an answer.
+func _charms() -> void:
+	expect(Charms.me != null, "bells there are")
+	if Charms.me == null: return
+	Charms.me.unpack({"bells": LostBells.LIST.map(func(l: Array) -> String: return l[0]), "worn": []})
+	for id: StringName in Charms.me.all:
+		await to_work([&"list", &"present_0", &"snack", &"list", &"gift"])
+		await stand(n.he.global_position + n.he.global_basis * Vector3(0.4, 0.02, -1.1), n.he.global_position)
+		said.clear()
+		var charm: Charm = Charms.me.all[id]
+		Charms.me.wear([id])
+		charm.rest = 0.0
+		var on := charm.use()
+		await ticks(240)
+		charm.end(&"test")
+		var alive := n.is_on() and is_instance_valid(n.he) and n.he.global_position.is_finite() and absf(n.he.global_position.y) < 0.3
+		expect(alive, "%s (on %s): %s, %s, he says %s" % [id, on, n.stage, n.he.global_position.snappedf(0.1) if is_instance_valid(n.he) else null, "|".join(said)])
+		n.go_away(&"test")
+		await ticks(20)
+
+
 ## Everything that can end the night, in every stage.
 func _broken() -> void:
 	for s: StringName in [&"sky", &"stuck", &"out", &"shh", &"work", &"hide", &"away", &"cork"]:
@@ -268,6 +459,34 @@ func _broken() -> void:
 			await ticks(2)
 		n.go_away(&"test")
 		n.unpack({})
+
+
+## The cat goes limp, Robin takes it on the arm, the light goes out: he works on or is gone, and nothing hangs in the air.
+func _seams() -> void:
+	await to_work([&"list", &"present_0", &"list"])
+	await stand(n.he.global_position + n.he.global_basis * Vector3(0.5, 0.02, -1.0), n.he.global_position)
+	press("flop")
+	await ticks(90)
+	expect(n.stage in [&"work", &"hide"] and is_instance_valid(n.he), "a limp cat: he works on")
+	press("jump")
+	await ticks(60)
+	Bus.spells_end.emit(&"carried")
+	await ticks(10)
+	expect(n.is_on(), "a cat on the arm: he works on")
+	n.jokes.steal()
+	await ticks(100)
+	expect(n.stage == &"chase", "the chase is on")
+	n.bang(0.9, cat.global_position)
+	expect(await until(func() -> bool: return n.stage == &"hide" and n.hidden != &"", 6.0), "too loud in the middle of the chase: he hides without a cap (%s)" % n.hidden)
+	expect(await until(func() -> bool: return n.stage in [&"work", &"chase"], 40.0), "and comes out again")
+	(World.sim as Sim).director.start(&"power_cut", 0.4)
+	expect(await until(func() -> bool: return not n.is_on(), 3.0), "the power is cut: he is gone within a second")
+	expect(n.gave.size() == 3 and get_tree().get_nodes_in_group(&"one_boot").size() == 1, "the presents lie there, one boot too")
+	var d: Dictionary = JSON.parse_string(JSON.stringify(n.pack()))
+	n.unpack({})
+	n.unpack(d)
+	expect(is_instance_valid(n.jokes.cap), "he went home without his cap, and a saved life knows it")
+	expect(await until(func() -> bool: return not (World.sim as Sim).director.is_on(&"power_cut"), 90.0), "the light comes back")
 
 
 func _save() -> void:

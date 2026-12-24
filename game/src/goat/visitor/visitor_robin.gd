@@ -11,6 +11,10 @@ static var turn_to: Variant = null
 static func _night() -> VisitorNight: return VisitorNight.now
 
 
+## SMOKEY in a line is the name that the player has given to the cat.
+static func _say(s: MindScene, line: String, how: StringName) -> float: return s.human.say(line.replace("SMOKEY", str(Cfg.v("game/cat_name")).to_upper()), how)
+
+
 ## The whole night is one scene, or every small noise would get Robin out of bed.
 static func night(s: MindScene) -> void:
 	s.most = 1200.0
@@ -44,7 +48,7 @@ static func night(s: MindScene) -> void:
 
 static func _evening(s: MindScene) -> void:
 	s.human.stop()
-	await s.wait(s.human.say("Early to bed. It is that night, SMOKEY.", &"happy"))
+	await s.wait(_say(s, "Early to bed. It is that night, SMOKEY.", &"happy"))
 	if s.over: return
 	if Television.now and Television.now.is_on: Television.now.switch(false, &"human")
 	if RecordPlayer.now and RecordPlayer.now.is_on: RecordPlayer.now.stop()
@@ -53,7 +57,7 @@ static func _evening(s: MindScene) -> void:
 		s.human.play(&"point", VisitorSnack.TABLE + Vector3.UP * 0.45)
 		await s.wait(0.6)
 		if s.over: return
-		await s.wait(s.human.say("This is for HIM. Not for you. NO.", &"calm") + 0.3)
+		await s.wait(_say(s, "This is for HIM. Not for you. NO.", &"calm") + 0.3)
 		s.human.stop_play()
 	if s.over: return
 	if World.light:                              # whoever goes to bed puts out the lamps
@@ -102,7 +106,7 @@ static func _search(s: MindScene) -> void:
 		s.look(c)
 		await s.face(c.global_position)
 	if s.over: return
-	await s.wait(s.human.say("SMOKEY. It is three in the morning.", &"sleepy") + 0.2)
+	await s.wait(_say(s, "SMOKEY. It is three in the morning.", &"sleepy") + 0.2)
 	if s.over: return
 	if VisitorSnack.biscuit() and await s.near(VisitorSnack.TABLE, 0.62, &"tired"):
 		if s.over: return
@@ -132,7 +136,7 @@ static func _heard(s: MindScene) -> bool:
 	s.look(at)
 	await s.face(at)
 	if s.over: return true
-	await s.wait(s.human.say(["What is it, SMOKEY?", "What? There is nothing there.", "It is a lamp, SMOKEY."].pick_random(), &"sleepy") + 0.5)
+	await s.wait(_say(s, String(["What is it, SMOKEY?", "What? There is nothing there.", "It is a lamp, SMOKEY."].pick_random()), &"sleepy") + 0.5)
 	return true
 
 
@@ -151,7 +155,7 @@ static func morning(s: MindScene) -> void:
 	Sfx.play(&"gasp", s.human.motion.head_at(), 0.0)
 	await s.wait(1.6)
 	if s.over: return
-	await s.wait(s.human.say("I did not buy these.", &"surprised") + 0.4)
+	await s.wait(_say(s, "I did not buy these.", &"surprised") + 0.4)
 	if s.over: return
 	var boots := World.get_tree().get_nodes_in_group(&"one_boot")
 	if boots.is_empty(): return
@@ -166,5 +170,13 @@ static func morning(s: MindScene) -> void:
 	if World.cat:
 		s.look(World.cat)
 		await s.face(World.cat.global_position)
-	await s.wait(s.human.say("...SMOKEY?", &"worried") + 1.0)
+	await s.wait(_say(s, "...SMOKEY?", &"worried") + 1.0)
+	if s.over: return
+	var sim := World.sim as Sim
+	if sim and sim.wear.head == "hat" and _night() and _night().jokes.dressed:          # a red cap with a white bobble, and nobody has bought one
+		_night().jokes.dressed = false
+		s.mood(&"oh")
+		await s.wait(0.8)
+		if s.over: return
+		await s.wait(_say(s, "And WHO gave you that?", &"surprised") + 0.8)
 	s.look(null)

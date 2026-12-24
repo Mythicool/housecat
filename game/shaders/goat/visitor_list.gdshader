@@ -8,8 +8,10 @@ float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
 void fragment() {
 	vec2 p = UV;
 	vec3 plain = vec3(0.83, 0.75, 0.58);
-	float scrawl = smoothstep(0.62, 0.70, soft(vec2(p.x * 26.0, p.y * 130.0))) * step(0.35, fract(p.y * 34.0)) * step(0.06, abs(p.x - 0.5)) * step(abs(p.x - 0.5), 0.43);
-	vec3 c = p.y < 0.995 ? texture(names, p).rgb : mix(plain, vec3(0.10, 0.12, 0.25), 0.75 * scrawl);
+	float row = p.y * 34.0, line = floor(row);
+	float scrawl = smoothstep(0.11, 0.04, abs(fract(row) - 0.5 - 0.55 * (soft(vec2(p.x * 64.0, line * 7.3)) - 0.5)));                 // the hand of somebody who writes for a whole year
+	scrawl *= smoothstep(0.32, 0.38, soft(vec2(p.x * 11.0, line * 3.7))) * step(0.05, abs(p.x - 0.5)) * step(abs(p.x - 0.5), 0.42);
+	vec3 c = p.y < 0.995 ? texture(names, p).rgb : mix(plain, vec3(0.10, 0.12, 0.25), 0.8 * scrawl);
 	c *= 0.90 + 0.14 * soft(p * vec2(7.0, 30.0));
 	c *= 1.0 - 0.18 * smoothstep(0.46, 0.5, abs(p.x - 0.5));
 	ALBEDO = c;

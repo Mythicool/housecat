@@ -16,7 +16,9 @@ var list: VisitorList
 var torn := false                ## the cat ran away with the list
 var gift: Prop                   ## a parcel for the cat, or a lump of coal
 var gift_kind := ""              ## "hat", "coal", "" when nothing is there or it was opened
+var dressed := false             ## it has opened the parcel in this night. Robin has not seen the cap yet
 var _seat: SackSeat
+var _wall: StaticBody3D            ## the sack for paws and for the camera
 var _said_heavy := false
 var _spill := 0.0
 var _lost := 0
@@ -136,6 +138,7 @@ func steal() -> void:
 func chase(r: int) -> void:
 	var he := n.he
 	n._go(&"chase")
+	n._let_catch_go()
 	n._put_sack_down()
 	he.stop_play()
 	he.my().stunt = &"holds_head"
@@ -262,6 +265,9 @@ func _tick_sack(dt: float) -> void:
 		n.sack.add_child(_seat)
 		_seat.position = Vector3(0.0, 0.50, 0.0)
 	var c := _cat()
+	if not is_instance_valid(_wall):
+		_wall = Kit.solid(n.sack, Vector3(0.50, 0.46, 0.50), Vector3(0.0, 0.23, 0.0), &"fabric", null, 0)
+	_wall.collision_layer = 0 if n._on_back or in_sack() or Vector2(c.global_position.x - n.sack.global_position.x, c.global_position.z - n.sack.global_position.z).length() < 0.42 and c.global_position.y < 0.40 else World.L_FURNITURE | World.L_CAMERA          # never closes around a cat
 	if in_sack():
 		if not n._on_back: return
 		if not _said_heavy:
@@ -270,6 +276,10 @@ func _tick_sack(dt: float) -> void:
 			n.he.say("Hnng. Heavy this year.")
 			Toys.trick(&"sack", "Passenger", 40, _seat.global_position)
 			Bus.moment.emit(0.6, _seat.global_position)
+		var eye := c.camera
+		if eye and eye._quiet > 1.2:             # behind him: from there one sees both ends of the joke
+			eye.yaw = lerp_angle(eye.yaw, n.he.yaw - 0.45, 1.0 - exp(-2.2 * dt))
+			eye.pitch = lerpf(eye.pitch, 0.12, 1.0 - exp(-2.2 * dt))
 		_spill -= dt
 		if _spill < 0.0 and _lost < 6 and n.he.speed > 0.1:
 			_spill = randf_range(1.4, 2.4)
@@ -381,7 +391,7 @@ func _nothing(r: int) -> void:
 func read_list(r: int) -> bool:
 	var he := n.he
 	he.my().stunt = &""
-	var to := Vector3(-2.75, 0.0, 3.05)
+	var to := Vector3(-3.70, 0.0, 3.40)
 	if n.he.map and not n.he.map.can_stand(to): to = n._beside(to, 0.3).origin
 	if not await n.order(he.go_to.bind(Transform3D(Basis(Vector3.UP, -PI * 0.5), to), &"tiptoe"), r, 20.0) and not n._may(r): return false
 	he.reach("l", he.global_transform * Vector3(-0.22, 0.95, -0.15), &"side")
@@ -403,7 +413,7 @@ func read_list(r: int) -> bool:
 		if not await n.step(0.03, r): return false
 	he.look(hold)
 	if not await n.step(1.4, r): return false
-	he.say("Ada. Ben. Smokey... Smokey.")
+	he.say("Ada. Ben. SMOKEY... SMOKEY?")
 	if not await n.step(2.0, r): return false
 	he.look(_cat())
 	he.mood(&"angry" if not was_good() else &"rest")
@@ -433,7 +443,10 @@ class ListGrip extends CatGrips.Grip:
 	var trail: PaperTrail
 	func begin(b: CatBite) -> void:
 		super(b)
-		trail = PaperTrail.begin(body.global_transform * (body as VisitorList).foot, at())
+		trail = PaperTrail.begin((body as VisitorList).foot, at())
+		trail._mat = Mats.of("paper", Color(0.90, 0.83, 0.68))
+		trail._live.material_override = trail._mat
+		body = trail                             # his end of the list may go, this end belongs to the cat
 		Sfx.play(&"paper", at())
 		if VisitorNight.now: VisitorNight.now.jokes.tear.call_deferred()
 	func at() -> Vector3: return bite.mouth_at() if bite else (body as VisitorList).foot
@@ -441,7 +454,7 @@ class ListGrip extends CatGrips.Grip:
 		var m := bite.cat.get_node_or_null(^"Motion") as CatMotion
 		return m.mouth().origin if m else at()
 	func tick(_dt: float) -> void:
-		if not is_instance_valid(trail) or trail.long > 9.0:
+		if not is_instance_valid(trail) or trail.long > 12.0:
 			bite.let_go(&"gone")
 			return
 		trail.follow(at_now())
@@ -512,6 +525,7 @@ func lay_gift(what: String, at: Vector3) -> void:
 func _open() -> void:
 	var at := gift.global_position
 	gift_kind = ""
+	dressed = true
 	if _cat().holding == gift: (_cat().get_node(^"Mouth") as CatMouth).drop()
 	Secrets.away(gift)
 	gift = null
@@ -594,10 +608,11 @@ func dot(r: int) -> bool:
 
 # =====================================================================  in the life of the cat
 
-func pack() -> Variant:
-	if gift_kind == "" or not is_instance_valid(gift): return null
-	var p := gift.global_position
-	return [gift_kind, p.x, p.y, p.z]
+func pack() -> Dictionary:
+	var d := {}
+	if gift_kind != "" and is_instance_valid(gift): d.gift = [gift_kind, gift.global_position.x, gift.global_position.y, gift.global_position.z]
+	if is_instance_valid(cap) and not (n.is_on() and thief): d.cap = [cap.global_position.x, cap.global_position.y, cap.global_position.z]          # he went home without it
+	return d
 
 
 func unpack(v: Variant) -> void:
@@ -606,4 +621,9 @@ func unpack(v: Variant) -> void:
 	gift_kind = ""
 	if is_instance_valid(cap): Secrets.away(cap)
 	cap = null
-	if v is Array and v.size() == 4: lay_gift(String(v[0]), Vector3(v[1], v[2], v[3]))
+	thief = false
+	if not v is Dictionary: return
+	var g: Variant = v.get("gift")
+	if g is Array and g.size() == 4: lay_gift(String(g[0]), Vector3(g[1], g[2], g[3]))
+	var c: Variant = v.get("cap")
+	if c is Array and c.size() == 3: cap = VisitorThings.cap(Transform3D(Basis(), Vector3(c[0], c[1], c[2])))

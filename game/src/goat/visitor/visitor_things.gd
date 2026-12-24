@@ -150,7 +150,7 @@ static func coal(at: Transform3D) -> Prop:
 		k.sheet(14, 9, func(u: float, v: float) -> Vector3:
 			var d := Vector3(cos(u * TAU) * sin(v * PI), cos(v * PI), -sin(u * TAU) * sin(v * PI))
 			var r := 0.031 * (0.90 + 0.14 * absf(sin(d.x * 5.0 + 1.0) * cos(d.y * 4.0 - d.z * 3.0)) - 0.10 * absf(sin(d.z * 7.0 + d.y * 3.0)))
-			return d * r, Kit.HERE, KitchenParts.m(k, &"stone", Color(0.035, 0.034, 0.036)), Vector2(0.2, 0.1)))
+			return d * r, Kit.HERE, KitchenParts.m(k, &"terracotta", Color(0.035, 0.034, 0.036)), Vector2(0.2, 0.1)))
 	return p
 
 

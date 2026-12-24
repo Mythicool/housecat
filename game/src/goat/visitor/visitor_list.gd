@@ -6,6 +6,7 @@ extends Node3D
 const WIDE := 0.25
 const LONG := 2.7
 const PIX := Vector2i(400, 1600)          ## the first LONG * 0.6 metres. After that the names are too far away to be read
+const BIG := 1262.0                        ## pixels from the top: here the paper lies on the floor
 const NAMES := ["Ada", "Ben", "Carla", "Dino", "Emil", "Flora", "Gus", "Hanna", "Ida", "Jon", "Karl", "Lena", "Mia", "Nils", "Olga", "Paul", "Rosa", "Sam", "Tom", "Uma", "Vera", "Will", "Yara", "Zoe"]
 
 var _mi := MeshInstance3D.new()
@@ -31,16 +32,18 @@ func _ready() -> void:
 	paper.size = Vector2(PIX)
 	_view.add_child(paper)
 	var cat := String(Cfg.v("game/cat_name")).to_upper()
-	_word("GOOD", 74, Vector2(100, 20), Ink.LEAD, 1.4)
-	_word("NOT", 74, Vector2(300, 20), Ink.RED, 1.4)
-	for i in 48:
-		var col := 0 if i < 30 else 1
-		var row := i if col == 0 else i - 30
-		var y := 118.0 + row * 48.0 + (110.0 if row >= 3 else 0.0)
+	for top: float in [20.0, BIG]:                    # above, for him, and once more where the paper meets the floor, for a cat
+		_word("GOOD", 74, Vector2(100, top), Ink.LEAD, 1.4)
+		_word("NOT", 74, Vector2(300, top), Ink.RED, 1.4)
+	for i in 64:
+		var col := 0 if i < 40 else 1
+		var row := i if col == 0 else i - 40
+		var y := 118.0 + row * 48.0
+		if y > BIG - 60.0: y += 330.0
 		if y < PIX.y - 40: _word(NAMES[(i * 7 + 3) % NAMES.size()], 44, Vector2(100 + col * 200, y), Ink.BLUE, 0.9)
-	_good = _word(cat, 92, Vector2(104, 252), Ink.BLUE, 1.3)
+	_good = _word(cat, 150, Vector2(100, BIG + 110.0), Ink.BLUE, 1.5)
 	_line(_good, Ink.RED)
-	_bad = _word(cat, 92, Vector2(296, 252), Ink.RED, 1.9)
+	_bad = _word(cat, 150, Vector2(300, BIG + 110.0), Ink.RED, 2.2)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/goat/visitor_list.gdshader")
 	m.set_shader_parameter("names", _view.get_texture())
@@ -106,10 +109,10 @@ func unroll(hand: Vector3, way: Vector3, share := 1.0) -> void:
 		for e: float in [-0.5, 0.5]:
 			v.append(line[i] + side * e * WIDE)
 			n.append(up)
-			uv.append(Vector2(e + 0.5, s / (LONG * 0.6)))
+			uv.append(Vector2(0.5 - e, s / (LONG * 0.6)))
 		if i > 0:
 			var k := i * 2
-			id.append_array([k - 2, k - 1, k, k - 1, k + 1, k])
+			id.append_array([k - 2, k, k - 1, k - 1, k, k + 1])
 	var arr := []
 	arr.resize(Mesh.ARRAY_MAX)
 	arr[Mesh.ARRAY_VERTEX] = v

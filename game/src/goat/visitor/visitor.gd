@@ -62,6 +62,7 @@ func look_of() -> VisitorBody: return body as VisitorBody
 
 
 func say(line: String, how: StringName = &"whisper") -> float:
+	line = line.replace("SMOKEY", str(Cfg.v("game/cat_name")).to_upper())
 	var long := Voice.say(line, how, mouth, 5.0, VOICE)
 	talks = long + 0.3
 	Bus.human_said.emit(line, how, mouth.global_position)

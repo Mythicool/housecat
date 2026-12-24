@@ -1080,7 +1080,7 @@ func _present(r: int, nr: int) -> bool:
 	var ok: bool = await order(he.put_down.bind("r", Transform3D(Basis(Vector3.UP, 0.5 + nr * 1.1), SPOTS[nr])), r, 16.0)
 	if not ok: _drop_present(p, nr)
 	elif _may(r) and nr == 1: he.say("Ho. Ho. Very quiet.")
-	he.look(null)
+	if is_instance_valid(he): he.look(null)
 	return true
 
 
