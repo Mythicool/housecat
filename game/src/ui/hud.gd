@@ -396,8 +396,9 @@ func _tell_news(dt: float) -> void:
 func _evening(page: Dictionary) -> void:
 	for i in 40:
 		if World.state == &"playing" and cat.mode == Cat.Mode.GROUND and not cat.zooming and (World.sim as Sim).mischief.chain == 0: break
-		await get_tree().create_timer(0.5).timeout
-	if World.state == &"playing" and visible: ui.show_diary(page)
+		await get_tree().create_timer(0.5, false).timeout
+	while World.state != &"playing": await get_tree().create_timer(0.2, false).timeout          # a pause does not swallow the day
+	if visible: ui.show_diary(page)
 
 
 # --- every picture ---
