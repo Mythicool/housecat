@@ -1,0 +1,382 @@
+class_name HumanMind
+extends Node
+## The mind of Robin (node "Mind" of Human). It thinks five times a second: looks and listens (MindSenses), then lets one scene play (MindScene) and breaks it off when something more important happens.
+##   MindDay      the day as data and what Robin does at each place
+##   MindActs     the reactions        MindChores  what puts things right again
+##   MindWords    what Robin says      MindThings  small things in the hand
+## Two feelings steer everything: patience (falls with mischief that Robin notices, comes back in some minutes) and love (grows with cute things, never goes to zero). Both only show in what Robin does.
+## Others read World.human.patience, love, activity, sees(node), and listen to Bus.human_said and Bus.human_reacted. In a test (--auto) Robin has a mind only with --mind.
+
+signal beat                      ## scenes that wait look here if they can go on
+
+enum { DAY, CHORE, SMALL, REACT, STERN, STARE }              ## levels of scenes. A higher one breaks off a lower one
+const EACH := 0.2
+const RECOVER := 1.0 / 300.0     ## patience that comes back in a second
+
+var human: Human
+var senses: MindSenses
+var things: MindThings
+var day: MindDay
+var acts: MindActs
+var chores: MindChores
+
+var patience := 0.85
+var love := 0.55
+var scene: MindScene
+var row := -1                    ## of MindDay.ROWS
+var time := 0.0                  ## seconds that this mind has lived
+var told := {}                   ## kind of Bus.human_reacted -> how often
+var played := {}                 ## name of a scene -> how often it was played
+var reached := {}                ## row -> true: Robin has begun to do what it is for, for the test
+var skipped := 0                 ## parts of the day that were left out, because time flew
+var boxes: Array = []            ## parcels of the last days
+var activity: StringName = &"idle"
+var asleep_since := 0.0
+var cost_usec := 0               ## the last thought, for the tests
+var worst_usec := 0
+var cat_name := "Smokey"
+var has_day := true              ## false: Robin only reacts, for tests
+
+var _wake := false               ## think in the next tick
+var _next := 0.0
+var _wants: Array[Dictionary] = []
+var _wear := ""
+var _again := false
+var _last := {}                  ## kind of reaction -> time
+var _recent: Array[StringName] = []
+var _stood := 0.0                ## seconds that a trip did not move Robin
+var _stood_at := Vector3.ZERO
+var _seat_done := false
+var _hold := 0.0                 ## seconds until Robin goes back to the day after a scene
+
+
+func _init(of: Human) -> void:
+	human = of
+	name = "Mind"
+	process_physics_priority = -6                # before Human moves
+
+
+func _ready() -> void:
+	MindWords.start()
+	things = MindThings.new(human)
+	human.add_child(things)
+	senses = MindSenses.new(self)
+	day = MindDay.new(self)
+	acts = MindActs.new(self)
+	chores = MindChores.new(self)
+	human.shuts_doors = false                    # Robin leaves the doors open for the cat
+	human.finished.connect(func(_o: StringName) -> void: _wake = true)
+	human.lost.connect(func(_o: StringName) -> void:
+		if scene: scene.lost = true
+		if senses.near_cat(1.4) and human.sees(World.cat) and cool(&"moved", 12.0): want(&"in_way", REACT, World.cat)
+		_wake = true)
+	human.wait_for_cat.connect(func() -> void: if cool(&"in_way", 7.0): speak(&"in_way"))
+	human.tripped.connect(func(_c: Node3D) -> void: want(&"tripped", REACT, World.cat))
+	Bus.cat_did.connect(func(verb: StringName, what: Node) -> void: acts.on_cat_did(verb, what))
+	Bus.zoomies_changed.connect(func(on: bool) -> void: if on and senses.seen: want(&"zoom", SMALL, World.cat))
+	Bus.day_started.connect(func(_d: int) -> void:
+		MindWords.learn_next()
+		patience = maxf(patience, 0.75))
+
+
+func _exit_tree() -> void: _cancel()             # nobody waits for a signal of a mind that is gone
+
+
+func _physics_process(dt: float) -> void:
+	time += dt
+	if not _wake and time < _next: return
+	var t0 := Time.get_ticks_usec()
+	_wake = false
+	var long := EACH + time - _next if _next > 0.0 else EACH
+	if time >= _next:
+		_next = time + EACH
+		_feel(long)
+		senses.look(long)
+		_watch(long)
+	_choose()
+	beat.emit()
+	cost_usec = Time.get_ticks_usec() - t0
+	worst_usec = maxi(worst_usec, cost_usec)
+
+
+# =====================================================================  feelings
+
+func _feel(dt: float) -> void:
+	patience = minf(patience + RECOVER * dt * (0.6 + love), 1.0)
+	love = move_toward(love, 0.5, dt * 0.0004)
+	if patience < 0.35 and scene and scene.level == DAY and cool(&"sigh_alone", 38.0): Sfx.play(&"sigh", human.motion.head_at())
+
+
+func gain(amount: float) -> void: love = clampf(love + amount, 0.15, 1.0)
+func lose(amount: float) -> void: patience = clampf(patience - amount, 0.0, 1.0)
+
+
+## 0 patient .. 1 cross. A lot of love makes it milder.
+func cross() -> float: return clampf(1.0 - patience - (love - 0.5) * 0.4, 0.0, 1.0)
+
+
+func walk_style() -> StringName:
+	var h := hour()
+	if scene and scene.level >= REACT and patience < 0.35: return &"hurry"
+	if h < 7.3 or h > 22.0: return &"tired"
+	return &"walk"
+
+
+# =====================================================================  choosing
+
+## Asks for a scene. It plays as soon as nothing of the same or a higher level plays, and is forgotten after some seconds.
+func want(what: StringName, level: int, about: Variant = null, seconds := 5.0) -> void:
+	if scene and scene.id == what and level <= scene.level: return
+	for w in _wants:
+		if w.id == what: return
+	_wants.append({"id": what, "level": level, "about": about, "until": time + seconds})
+	if scene == null or level > scene.level: _wake = true
+
+
+func _choose() -> void:
+	var best := {}
+	for k in range(_wants.size() - 1, -1, -1):
+		var w := _wants[k]
+		if time > w.until: _wants.remove_at(k)
+		elif best.is_empty() or w.level > best.level: best = w
+	if not best.is_empty() and (scene == null or best.level > scene.level):
+		_wants.erase(best)
+		_start(best.id, best.level, best.about)
+		return
+	if scene and scene.level > DAY: return
+	if not human.motion.face.asleep and time > _hold:
+		var f := senses.next_finding()
+		if not f.is_empty():
+			_start(chores.name_of(f), CHORE, f)
+			return
+	if scene == null and has_day and time > _hold: _go_on()
+
+
+func _start(what: StringName, level: int, about: Variant) -> void:
+	_cancel()
+	var s := MindScene.new(self, what, level, about)
+	scene = s
+	played[what] = int(played.get(what, 0)) + 1
+	human.look(null)
+	human.mood(&"rest")
+	human.sleep(false)
+	human.stop_play()
+	things.clear()
+	if not human.hands.cat_on_arm and human.hands.broom == null:
+		for side: String in ["l", "r"]:
+			if human.held(side) == null: human.let_go(side)
+	if level > DAY: activity = what
+	_run(s)
+
+
+func _run(s: MindScene) -> void:
+	var from: Object = day if s.level == DAY else chores if s.level == CHORE else acts
+	await from.call(s.id, s)
+	if scene != s: return
+	scene = null
+	s.over = true
+	if s.level > DAY:
+		_hold = time + 0.4
+		_again = true                            # back to where Robin was
+	if s.level == CHORE and s.about is Dictionary:
+		s.about.tries += 1
+		s.about.later = time + 4.0
+	if s.level == DAY: _seat_done = true
+	_wake = true
+
+
+func _cancel() -> void:
+	if scene == null: return
+	var s := scene
+	scene = null
+	s.over = true
+	if s.level == DAY: _again = true
+	beat.emit()                                  # everything that waits comes to its end now
+
+
+## Robin never gets stuck: a scene that lasts too long ends, and a trip that does not move is given up.
+func _watch(dt: float) -> void:
+	if scene == null: return
+	if scene.level > DAY and scene.age() > scene.most:
+		_cancel()
+		human.stop()
+		return
+	if human.global_position.distance_to(_stood_at) > 0.05 or human.trip == null:
+		_stood_at = human.global_position
+		_stood = 0.0
+		return
+	_stood += dt
+	if _stood < 16.0: return
+	_stood = 0.0
+	print("mind: Robin was stuck at %s in %s" % [human.global_position.snappedf(0.01), scene.id])
+	scene.lost = true
+	human.stop()
+
+
+# =====================================================================  the day
+
+func hour() -> float: return World.clock.hour if World.clock else 12.0
+
+
+## Goes on with the day: the same row again when it was broken off, else the next one when its hour has come.
+func _go_on() -> void:
+	var due := MindDay.due(hour())
+	var fresh := row < 0
+	if fresh: row = due
+	elif row != due and (_seat_done or not stays_now()):
+		var late := MindDay.ahead(MindDay.ROWS[(row + 1) % MindDay.ROWS.size()][0], hour())
+		var next := (row + 1) % MindDay.ROWS.size()
+		_again = false
+		if late > 0.75 and late < 12.0 and next != due:                  # time flew: Robin does not do everything that they missed
+			while next != due:
+				day.skip(next)
+				if MindDay.ROWS[next][3] != "": _wear = MindDay.ROWS[next][3]
+				skipped += 1
+				next = (next + 1) % MindDay.ROWS.size()
+		row = next
+	elif _seat_done and row == due:
+		if World.clock and World.clock.running: human.look(null)
+		if not _again: return                    # done with this one, and the next one has not begun
+	_seat_done = false
+	var r: Array = MindDay.ROWS[row]
+	if r[3] != "": _wear = r[3]
+	activity = MindDay.NAMES.get(r[2], r[1])
+	_jump(r[1], fresh)
+	reached[row] = false
+	_start(r[2], DAY, null)
+	if scene: scene.again = _again
+	_again = false
+
+
+## True as long as a row of the day goes on.
+func stays(s: MindScene) -> bool:
+	return not s.over and stays_now()
+
+
+func stays_now() -> bool:
+	var next: float = MindDay.ROWS[(row + 1) % MindDay.ROWS.size()][0]
+	return MindDay.ahead(MindDay.ROWS[row][0], hour()) < MindDay.ahead(MindDay.ROWS[row][0], next)
+
+
+## When Robin is late and nobody looks, they are simply there already.
+func _jump(station: StringName, at_start: bool) -> void:
+	if not Plan.stations.has(station) or human.map == null: return
+	var p := human.stand_place(station)
+	var to := human.map.near(p[0])
+	if to == Vector3.INF or human.global_position.distance_to(to) < 1.0: return
+	var fast := World.clock != null and World.clock.speed > 2.5
+	var late := MindDay.ahead(MindDay.ROWS[row][0], hour())
+	if not at_start and not fast and (late < 0.35 or late > 12.0): return
+	if human.hands.cat_on_arm or not unseen(human.global_position) or not unseen(to): return
+	human.teleport(Vector3(p[0].x, 0.0, p[0].z) if human.map.can_stand(p[0]) or p[2] else to, p[1] if p[1] != INF else human.yaw)
+	wear_now()
+
+
+func wear_now() -> void:
+	if _wear == "" or human.body.outfit == _wear: return
+	human.body.wear(_wear)
+	human.body.glasses = _wear != "pyjama"
+
+
+## Nobody can see this place on the floor or a person who stands there.
+func unseen(p: Vector3) -> bool:
+	var cam := World.cam
+	if cam == null or not cam.is_inside_tree(): return true
+	var eye := cam.global_position
+	for y: float in [0.2, 0.9, 1.6]:
+		var q := Vector3(p.x, y, p.z)
+		if eye.distance_to(q) < 1.5: return false
+		if not cam.is_position_in_frustum(q): continue
+		if World.ray(eye, q, World.L_WORLD | World.L_FURNITURE, [human.solid.get_rid()]).is_empty(): return false
+	return true
+
+
+# =====================================================================  what the senses tell
+
+func on_cat_seen(after: float) -> void: acts.on_cat_seen(after)
+func on_noise(pos: Vector3, loud: float, kind: StringName, source: Node) -> void: acts.on_noise(pos, loud, kind, source)
+func on_meow(kind: StringName, pos: Vector3, loud: float) -> void: acts.on_meow(kind, pos, loud)
+func on_mischief(kind: StringName, what: Node, points: int, pos: Vector3, known: bool, saw_it: bool) -> void: acts.on_mischief(kind, what, points, pos, known, saw_it)
+func on_found(f: Dictionary) -> void: acts.on_found(f)
+
+
+func on_cute(kind: StringName, _pos: Vector3, amount: float, noticed: bool) -> void:
+	if not noticed: return
+	gain(amount * 0.06)
+	acts.on_cute(kind, amount)
+
+
+# =====================================================================  helpers for the scenes
+
+## True at most once in so many seconds.
+func cool(what: StringName, seconds: float) -> bool:
+	if time - float(_last.get(what, -1000.0)) < seconds: return false
+	_last[what] = time
+	return true
+
+
+## Chooses one of [name, weight], but none of the last two.
+func one_of(list: Array) -> StringName:
+	var all := 0.0
+	var free := list.filter(func(e: Array) -> bool: return e[1] > 0.0 and not _recent.has(e[0]))
+	if free.is_empty(): free = list
+	for e: Array in free: all += e[1]
+	var r := randf() * all
+	var got: StringName = free[-1][0]
+	for e: Array in free:
+		r -= e[1]
+		if r <= 0.0:
+			got = e[0]
+			break
+	_recent.append(got)
+	if _recent.size() > 2: _recent.pop_front()
+	return got
+
+
+## Says a line that fits the situation and the feelings. Returns the seconds that it takes.
+func speak(situation: StringName) -> float:
+	var l := MindWords.pick(situation, cross(), love, cat_name)
+	return human.say(l[1], l[0])
+
+
+## The bowl of the cat: &"eat" or &"drink".
+func bowl(what: StringName) -> Uses.Bowl:
+	var n := get_tree().get_first_node_in_group(&"food_bowl" if what == &"eat" else &"water_bowl")
+	return n.get_node_or_null(^"Use") as Uses.Bowl if n else null
+
+
+## A free place on the floor at this distance from a point, looking at it, with a free line to it. Transform3D or null.
+func place_before(point: Vector3, gap: float) -> Variant:
+	if human.map == null: return null
+	var best: Variant = null
+	var least := INF
+	var room := Plan.room_at(point)
+	for ring in 4:
+		for k in 16:
+			var far := gap + 0.12 * ring
+			var q := Vector3(point.x, 0.0, point.z) + Vector3(far, 0.0, 0.0).rotated(Vector3.UP, TAU * k / 16.0)
+			if not human.map.can_stand(q): continue
+			if Plan.room_at(q) != room and room != &"outside": continue
+			var score := q.distance_to(human.global_position) * 0.3 + ring * 0.25 + maxf(0.28 - human.map.room(q), 0.0) * 2.0
+			if score >= least: continue
+			var hit := World.ray(q + Vector3.UP * 1.4, point + Vector3.UP * 0.12, World.L_WORLD)
+			if not hit.is_empty() and hit.position.distance_to(point) > 0.4: continue
+			least = score
+			best = Transform3D(Basis(Vector3.UP, atan2(q.x - point.x, q.z - point.z)), q)
+	return best
+
+
+## A free place on a table or a counter near Robin where a thing can stand, near its edge. Vector3 or null.
+func surface_near(p: Prop) -> Variant:
+	var half := p.look.box.size * 0.5
+	for far: float in [0.42, 0.52, 0.62]:
+		for turn: float in [0.0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.4, -2.4]:
+			var way := (-human.global_basis.z).rotated(Vector3.UP, turn)
+			var from := human.global_position + way * far + Vector3.UP * 1.25
+			var hit := World.ray(from, from + Vector3.DOWN * 0.95, World.L_FURNITURE | World.L_PROPS | World.L_CAT)
+			if hit.is_empty() or hit.collider is Prop or hit.collider is Cat or (hit.normal as Vector3).y < 0.95: continue
+			var free := true
+			for other in Props.near(hit.position, maxf(half.x, half.z) + 0.07):
+				if other != p: free = false
+			if free: return hit.position
+	return null

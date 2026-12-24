@@ -68,6 +68,10 @@ func _init(h: Human, to: Vector3, look_yaw := INF, very_place := false) -> void:
 	h.add_child(_mark)
 
 
+## The way begins with shutting this door.
+func shut_first(d: Door) -> void: _closing = d
+
+
 ## Lets go of everything. The trip must not be used afterwards.
 func end() -> void:
 	_let_go()
@@ -146,7 +150,7 @@ func _plan() -> Vector3:
 		var d := _h.door(g[0])
 		if d == null: continue
 		var inside := _place_at(d, here).y > 0.0
-		if d.angle < AJAR and not _behind.has(d) and _door != d: _behind.append(d)
+		if _h.shuts_doors and d.angle < AJAR and not _behind.has(d) and _door != d: _behind.append(d)
 		if d.angle < WIDE_OPEN and _door != d:
 			if inside:
 				_stop = [d, true]

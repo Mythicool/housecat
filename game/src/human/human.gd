@@ -14,6 +14,8 @@ extends Node3D
 ##   reach(side, point, palm)  let_go(side)  grip(side, 0 .. 1)  look(point)  play(name, spot)  stop_play()        side: "l" or "r"
 ## Hands. All of these are orders: Robin goes near first, and says "lost" when they cannot get there:
 ##   pick_up(thing, side)  put_down(side, place)  put_back(side)  open(leaf, amount)  close(leaf)  take_cat()  put_cat(place)  stroke_cat()  sweep(place)     at once: drop(side)  held(side)
+##   shut(door)            of a room
+## With wake_mind() Robin lives a life of their own (HumanMind): patience, love, activity. Then nobody else gives orders.
 ## Points may be a Vector3 or a Node3D that moves. Everything is in metres and world space.
 
 signal arrived
@@ -47,6 +49,14 @@ var solid: AnimatableBody3D      ## the cat cannot walk through it, layer L_HUMA
 var lap: StaticBody3D            ## a warm place for the cat, only while Robin sits
 
 var hands: HumanHands
+var mind: HumanMind              ## null in most tests: then nobody gives orders but the test
+var shuts_doors := true          ## Robin shuts doors again that were shut before
+var patience: float:             ## 0 .. 1, see HumanMind
+	get: return mind.patience if mind else 0.85
+var love: float:                 ## 0 .. 1
+	get: return mind.love if mind else 0.55
+var activity: StringName:        ## what Robin does: sleep desk call cook tv feed ... or the name of a reaction
+	get: return mind.activity if mind else &"idle"
 
 var sleeper: StaticBody3D        ## the body of a lying Robin: warm, and a cat can walk on it
 var mouth: Node3D                ## the voice comes from here
@@ -137,6 +147,12 @@ func _ready() -> void:
 	motion.feet.landed.connect(_step)
 	hands = HumanHands.new(self)
 	add_child(hands)
+
+
+## Robin begins to live a life of their own.
+func wake_mind() -> void:
+	mind = HumanMind.new(self)
+	add_child(mind)
 
 
 # --- orders ---
@@ -319,7 +335,7 @@ func _begin(what: StringName, jobs: Array, keep := false) -> void:
 			jobs.insert(1 if motion.posture == &"lie" else 0, [func() -> void:
 				if motion.posture != &"stand": motion.rise(), motion.settled])
 		elif motion.low.at.x > 0.05 or motion.low.at.y > 0.05: jobs.push_front([func() -> void: pass, func() -> bool: return motion.low.at.x < 0.12 and motion.low.at.y < 0.08])
-	if what != &"walk" and what != &"go_to" and what != &"stop" and way and not jobs.is_empty(): way.stop_after(gone, speed)
+	if what != &"walk" and what != &"go_to" and what != &"stop" and what != &"shut" and way and not jobs.is_empty(): way.stop_after(gone, speed)
 	_jobs = jobs
 	_started = false
 	_after.clear()
@@ -434,28 +450,37 @@ func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 ## Is it in the view of Robin, with nothing in between? node: the cat, a thing, anything. most: metres.
 func sees(node: Node3D, most := 9.0) -> bool:
 	if not is_instance_valid(node) or motion.face.asleep: return false
-	var from := motion.head_at() + Vector3.UP * 0.04
 	var points := PackedVector3Array()
 	if node is Cat:
 		var ahead := -node.global_basis.z
 		points = PackedVector3Array([node.global_position + Vector3.UP * 0.10, node.global_position + ahead * 0.20 + Vector3.UP * (0.20 if (node as Cat).crouch < 0.5 else 0.10), node.global_position - ahead * 0.16 + Vector3.UP * 0.10])
 	elif node is Prop: points.append((node as Prop).center())
 	else: points.append(node.global_position)
+	return _sees_one(points, node, most)
+
+
+## The same for a place in the world.
+func sees_point(point: Vector3, most := 9.0) -> bool:
+	return not motion.face.asleep and _sees_one(PackedVector3Array([point]), null, most)
+
+
+func _sees_one(points: PackedVector3Array, node: Node3D, most: float) -> bool:
+	var from := motion.head_at() + Vector3.UP * 0.04
 	var view := motion._x.basis * (Basis(motion.rig.head) * Vector3.FORWARD)
 	for p in points:
 		var v := p - from
 		var far := v.length()
 		if far > most or view.angle_to(v) > (1.05 if far > 1.6 else 1.35): continue               # what is near is also seen out of the corner of the eye
 		var hit := World.ray(from, p, World.SOLID, [lap.get_rid(), sleeper.get_rid()])
-		if hit.is_empty() or hit.collider == node or hit.position.distance_to(p) < 0.03: return true
+		if hit.is_empty() or node != null and hit.collider == node or hit.position.distance_to(p) < 0.03: return true
 	return false
 
 
-## Speaks from the mouth, with moving lips. Words in capitals are clear, see Voice. Returns how many seconds it takes.
+## Speaks from the mouth, with moving lips. Words in capitals are clear, see Voice, and on the screen the others are "blah". Returns how many seconds it takes.
 func say(line: String, how: StringName = &"calm") -> float:
 	var long := Voice.say(line, how, mouth)
 	_talk_left = long + 0.6
-	Bus.human_said.emit(line, how, mouth.global_position)
+	Bus.human_said.emit(MindWords.heard(line), how, mouth.global_position)
 	return long
 
 
@@ -586,6 +611,13 @@ func open(leaf: Leaf, to := 1.0) -> void:
 func close(leaf: Leaf) -> void: open(leaf, 0.0)
 
 
+## Shuts the door of a room by hand, from the side where Robin is.
+func shut(d: Door) -> void:
+	_begin(&"shut", [[func() -> void:
+		trip = HumanTrip.new(self, global_position)
+		trip.shut_first(d), func() -> bool: return trip == null]])
+
+
 func _far_from_hand(p: Vector3) -> bool:
 	var v := global_transform.affine_inverse() * p
 	return Vector2(v.x, v.z).length() > 0.74 or v.z > 0.12
@@ -653,7 +685,7 @@ func stroke_cat(seconds := 6.0) -> void:
 
 
 ## Fetches the broom, goes to a place and sweeps there for some seconds.
-func sweep(place: Vector3, seconds := 8.0) -> void:
+func sweep(place: Variant, seconds := 8.0) -> void:
 	if hands.held[0] or hands.held[1] or hands.cat_on_arm:
 		_refuse(&"sweep")
 		return

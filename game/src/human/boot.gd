@@ -6,6 +6,7 @@ static func steps() -> Array:
 		{"at": 600, "name": "Robin puts on wool socks", "run": func() -> void: HumanMake.parts()},
 		{"at": 601, "name": "Robin comes to the kitchen", "run": make},
 		{"at": 602, "name": "Robin remembers where everything is", "run": func() -> void: if World.house: (World.human as Human).learn_house()},
+		{"at": 790, "name": "Robin thinks about the day", "run": func() -> void: if World.house and (not World.is_test or World.args.has("mind")): (World.human as Human).wake_mind()},
 	]
 
 
