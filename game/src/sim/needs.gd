@@ -144,6 +144,7 @@ func _go_odd(n: StringName) -> void:
 		&"sleep":
 			Bus.thought.emit("You only close your eyes for a mo", 4.0)
 			cat.acts.rest = &"sleep"
+			Bus.cat_did.emit(&"sleep", cat.floor_body)              # the wishes want to know where
 		&"play":
 			Bus.thought.emit("Something is behind you. RUN.", 3.0)
 			cat.energy_burst = 1.0
