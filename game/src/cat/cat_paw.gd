@@ -272,7 +272,7 @@ func _best_in_air(only_flying := false) -> Prop:
 		var far := near.distance_to(from)
 		if far > (AIR_REACH if up else 0.42): continue
 		var way := maxf(soon.normalized().dot(ahead), soon.normalized().dot(view))
-		if way < (CONE if up else 0.6) and far > 0.16: continue
+		if way < (CONE if up else 0.25) and far > 0.16: continue
 		var score := way - far * 1.4 + (1.6 if up else 0.0) + (0.8 if p == rally else 0.0)
 		if score <= top or not cat.ray(from, p.center()).is_empty(): continue
 		top = score

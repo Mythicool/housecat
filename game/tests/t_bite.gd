@@ -213,6 +213,7 @@ func _tow() -> void:
 	hold("mouth")
 	await until(func() -> bool: return bite.on, 1.0)
 	expect(bite.on and bite.what == r, "teeth in the robot: %s" % [bite.what])
+	r.stay = float(World.arg("stay", "24"))
 	hold("back")
 	await until(func() -> bool: return r.state != RobotVac.DOCK, 2.0)
 	release("back")
@@ -225,6 +226,7 @@ func _tow() -> void:
 	var lost := []
 	bite.freed.connect(func(_w: Node3D, why: StringName) -> void: lost.append(why))
 	await until(func() -> bool:
+		if not rooms.has(Props.room_of(cat.global_position)): print("      in the ", Props.room_of(cat.global_position), " after %.1f m" % bite.towed)
 		rooms[Props.room_of(cat.global_position)] = true
 		if bite.on: worst[0] = maxf(worst[0], bite.anchor().distance_to(bite.mouth_at()))
 		return not bite.on or bite.towed > far, float(World.arg("long", "60")))
@@ -373,6 +375,7 @@ func _hang() -> void:
 ## The paw in the air, in a run and in the zoomies, at things that fly and at things that stand.
 func _air() -> void:
 	await clear(FREE, 2.5)
+	if World.human is Human: quiet_robin(Vector3(-5.0, 0, 2.6))
 	var paw := cat.get_node("Paw") as CatPaw
 	# twenty mugs fly past a cat that jumps, always a little different. The key comes when a person would press it
 	var hit := 0
@@ -392,7 +395,9 @@ func _air() -> void:
 		await until(func() -> bool:
 			if not is_instance_valid(p): return true
 			var d := p.center() - (cat.global_transform * Vector3(0, 0.17, -0.1))
-			if d.length() < near[0]: near = [d.length(), cat.global_basis.inverse() * d]
+			if d.length() < near[0]:
+				near[0] = d.length()
+				near[1] = cat.global_basis.inverse() * d
 			return d.length() < 0.55, 0.6)
 		hold("paw")
 		var fast := [0.0]

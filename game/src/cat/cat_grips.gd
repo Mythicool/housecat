@@ -220,8 +220,21 @@ class Robot extends Grip:
 		if to.length() < 0.02: to = Vector3.BACK
 		local = to.normalized() * (RobotVac.RADIUS - 0.004) + Vector3.UP * 0.066
 
+	## It would take the cat on its tail for a wall, and never leave the room.
+	func _hide(yes: bool) -> void:
+		var cat := bite.cat
+		if yes:
+			cat.collision_layer = 0
+			cat.stunt.limp.collision_layer = 0
+			return
+		if cat.mode == Cat.Mode.FLOP: cat.stunt.limp.collision_layer = World.L_CAT
+		else: cat.collision_layer = World.L_CAT
+
+	func end(_why: StringName) -> void: _hide(false)
+
 	func tick(dt: float) -> void:
 		super(dt)
+		_hide(true)
 		var r := body as RobotVac
 		if r.state != RobotVac.DOCK or bite.strain < 0.2 and bite.cat.mode != Cat.Mode.FLOP: return
 		_t += dt
@@ -345,9 +358,9 @@ class Sock extends Grip:
 		super(dt)
 		var h: Variant = body
 		if h.speed > 0.25: _t += dt * (1.0 if bite.strain > 0.25 else 0.3)
-		elif bite.strain > 0.5: _t += dt
+		elif bite.strain > 0.5 and bite.cat.wish != Vector3.ZERO: _t += dt
 		if h.speed > 0.25 and _t > 1.4:
-			_t = 0.0
+			_t = 1.1                                 # not possible here? Then a moment later
 			var way: Vector3 = (bite.cat.global_position - h.global_position).normalized() * 2.0
 			if h.slip(&"cat", way): bite.let_go(&"thrown")
 		elif h.speed <= 0.25 and _t > 1.1:

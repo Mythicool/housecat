@@ -126,7 +126,7 @@ func let_go(why: StringName = &"key") -> void:
 	if held > 0.6 and World.sim and World.sim.get(&"hints") is Dictionary: World.sim.hints["bite"] = int(World.sim.hints.get("bite", 0)) + 1          # the screen needs not say it for ever
 	if g and g.is_there(): _throw(g, why, whirl)
 	if g: g.end(why)
-	if hangs and cat.mode == Cat.Mode.FLOP and not cat.stunt.limp.on_floor: cat.stunt.rise()
+	if hangs and cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
 	hangs = false
 	if why == &"torn": Sfx.play(&"spring", mouth_at(), -8.0, 1.5)
 	freed.emit(w if is_instance_valid(w) else null, why)
@@ -214,7 +214,7 @@ func _hold(dt: float) -> void:
 
 ## Not through a shut door.
 func _is_free(m: Vector3, dt: float) -> bool:
-	if not grip.minds_walls(): return true
+	if not grip.minds_walls() or m.distance_to(_anchor) < 0.45: return true       # round a corner it scrapes along, that is no wall in between
 	var from := cat.stunt.limp.global_position if cat.mode == Cat.Mode.FLOP else cat.global_position + Vector3.UP * 0.12
 	var h := cat.ray(from, m.lerp(_anchor, 0.85), World.SOLID)
 	if h.is_empty() or grip.owns(h.collider): _blocked = maxf(_blocked - dt, 0.0)
