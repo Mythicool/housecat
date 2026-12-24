@@ -452,10 +452,11 @@ func _stay_safe(dt: float) -> void:
 	if _safe_wait > 0.0 or mode == Mode.CARRIED or mode == Mode.RIDE: return          # on the arm of a person or in a box it may touch a door frame
 	_safe_wait = 0.25
 	_core.transform.origin = global_position + global_basis.y * RADIUS
+	_core.exclude = [(bite.what as CollisionObject3D).get_rid()] if bite.on and bite.what is CollisionObject3D and is_instance_valid(bite.what) else []
 	var inside := not space.intersect_shape(_core, 1).is_empty()
 	_buried = _buried + 1 if inside else 0
 	var p := global_position
-	if p.y < -1.0 or absf(p.x) > 60.0 or absf(p.z) > 60.0 or p.y > 30.0 or _buried > 3:
+	if p.y < -1.0 or absf(p.x) > 60.0 or absf(p.z) > 60.0 or p.y > 30.0 or _buried > (9 if mode == Mode.FLOP else 3):        # a real body finds its own way out of a tight place
 		var back := _safe[0]
 		push_warning("The cat was lost at %s and is back at %s" % [p, back.origin])
 		_buried = 0
