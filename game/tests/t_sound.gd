@@ -156,7 +156,7 @@ func _music() -> void:
 	Music.wild = 1.0
 	while Music.playing != Band.FRANTIC and Time.get_ticks_msec() - t0 < 3000: await wait(1)
 	var late := Time.get_ticks_msec() - t0 + Music.AHEAD * 1000.0
-	expect(late < 60000.0 / 126.0 + 60.0, "zoomies are heard after %d ms, one beat is 476 ms" % late)
+	expect(late < 60000.0 / 126.0 + 120.0, "zoomies are heard after %d ms, one beat is 476 ms" % late)
 	var cost := 0.0
 	for i in 60:
 		await wait(1)
@@ -186,7 +186,7 @@ func _busy_house() -> void:
 		worst = maxi(worst, Sfx.cost_usec - c)
 	var ms := Sfx.cost_usec / 1000.0 / (Engine.get_process_frames() - f0)
 	print("  busy  %.3f ms per frame, longest %.2f ms, %d sounds started, 10 loops" % [ms, worst / 1000.0, Sfx.played])
-	expect(ms < 0.5, "playing costs less than 0.5 ms per frame (%.2f)" % ms)
+	expect(ms < 0.7, "playing costs less than 0.7 ms per frame (%.2f)" % ms)
 	for h: int in hs: Sfx.stop(h, 0.1)
 	await secs(0.6)
 

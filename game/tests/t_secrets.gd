@@ -894,6 +894,215 @@ func _post() -> void:
 	r.mind.has_day = true
 
 
+## Each secret as one joke, with a real Robin: a sheet for each. --mind --film --only=jokes --which=mum,catnip,council,shop,can,chicken   The camera stands where Robin and the cat are both seen.
+func _jokes() -> void:
+	var r := World.human as Human
+	World.clock.running = true
+	for id: String in World.arg("which", "mum,catnip,council,shop,can,chicken").split(","):
+		Bus.spells_end.emit(&"test")
+		r.mind._cancel()
+		r.mind._wants.clear()
+		r.mind.has_day = false
+		var said := []
+		var hear := func(w: String, _m: StringName, _at: Vector3) -> void: said.append("%.1f %s" % [r.mind.time, w])
+		Bus.human_said.connect(hear)
+		await call("_joke_" + id, r)
+		Bus.human_said.disconnect(hear)
+		print("    %s: %s" % [id, said])
+		game_view()
+
+
+func _shoot(called: String, seconds: float, many: int, eye: Callable) -> void:
+	var im: Array[Image] = []
+	for i in many:
+		var e: Array = eye.call()
+		look(e[0], e[1], e[2])
+		await ticks(2)
+		im.append(await picture(480))
+		await secs(seconds / many)
+	paste("joke_" + called, im, 4)
+
+
+func _joke_mum(r: Human) -> void:
+	World.clock.set_time(8.52)
+	r.teleport(Vector3(-2.2, 0, 0.2), 0.0)
+	var m := MumCalls.now
+	await until(func() -> bool: return m.state == MumCalls.RINGS, 4.0)
+	var p := m.phone
+	var at := p.global_position
+	await stand(at - m._edge * 0.26 + Vector3.UP * 0.01, at)
+	_answer_mum(m)
+	await _shoot("mum", 34.0, 16, func() -> Array:
+		if m.state == MumCalls.IDLE: return [r.global_position + r.global_basis * Vector3(0.5, 1.45, -1.5), r.motion.head_at() - Vector3(0, 0.15, 0), 50.0]
+		return [at + Vector3(0.35, 0.22, 0.60), at + Vector3(0, 0.08, 0), 55.0])
+
+
+func _answer_mum(m: MumCalls) -> void:
+	await secs(5.0)
+	await press("paw", 0.06)
+	if m.state != MumCalls.TALKS: m.pick_up()
+	for i in 5:
+		await until(func() -> bool: return m._wait < MumCalls.PATIENCE - 0.4, 8.0)
+		await press("meow")
+		await ticks(20)
+
+
+func _joke_catnip(r: Human) -> void:
+	World.clock.set_time(17.0)
+	r.teleport(Vector3(-1.2, 0, -1.7), 0.0)
+	r.mind.has_day = true
+	r.mind.row = -1
+	cat.teleport(Vector3(-4.0, 0, -2.2), 0.0)
+	await ticks(20)
+	Catnip.now.begin()
+	Catnip.now.left = 9.0
+	await _shoot("catnip", 24.0, 16, func() -> Array: return [Vector3(-2.35, 1.35, -1.35), Vector3(-4.3, 0.75, -3.3), 72.0])
+
+
+func _joke_council(r: Human) -> void:
+	World.clock.set_time(23.4)
+	r.mind.has_day = true
+	r.mind.row = -1
+	r.mind._go_on()
+	await secs(3.0)
+	var rug := Council.now._rug.global_position
+	for p in Props.near(rug, 1.9): if Council.now._on_wool(p) and p.kind != &"cushion": p.queue_free()
+	await ticks(4)
+	await stand(rug + Vector3(0.2, 0.02, 0.4), rug)
+	_lay([&"coin", &"toy_mouse", &"letter", &"ball", &"bread"])
+	await until(func() -> bool: return Council.now.is_on(), 8.0)
+	await _shoot("council", 21.0, 12, func() -> Array: return [rug + Vector3(1.9, 0.75, 1.6), rug + Vector3(0, 0.75, 0), 62.0])
+	await until(func() -> bool: return r.mind.scene != null and r.mind.scene.id == &"council_visit", 8.0)
+	await until(func() -> bool: return r.global_position.distance_to(cat.global_position) < 3.2, 40.0)
+	await _shoot("council_visit", 12.0, 12, func() -> Array: return [cat.global_position + (r.global_position - cat.global_position).normalized() * -1.1 + Vector3(0.3, 0.45, 0), r.motion.head_at() - Vector3(0, 0.5, 0), 62.0])
+
+
+func _joke_shop(r: Human) -> void:
+	World.clock.set_time(13.0)
+	var shop := OrderShop.now
+	shop.unpack({})
+	r.teleport(Vector3(-0.4, 0, 0.4), 0.0)
+	cat.teleport(Vector3(1.9, 0, 0.4), PI)
+	shop.order(&"ducks", TypingCat.now.global_position)
+	await secs(7.0)
+	shop.coming[0].left = 0.1
+	shop._again = 0.0
+	await until(func() -> bool: return shop.parcels.size() == 1, 40.0)
+	await _shoot("shop", 11.0, 8, func() -> Array: return [Vector3(0.75, 0.9, 0.7), Vector3(1.45, 0.8, 2.8), 66.0])
+	if not shop.parcels.is_empty() and is_instance_valid(shop.parcels[0]):
+		var p := shop.parcels[0]
+		await until(func() -> bool: return gone(p.get_instance_id()) or not p.carried, 15.0)
+		if is_instance_valid(p): (p.get_node(^"Wrap") as OrderGoods.Wrap).open()
+	r.mind.want(&"check", HumanMind.REACT, {"pos": Vector3(1.4, 0, 2.0), "what": null}, 5.0)
+	await _shoot("shop_ducks", 11.0, 12, func() -> Array: return [Vector3(0.75, 0.75, 0.4), Vector3(1.4, 0.55, 2.4), 70.0])
+
+
+func _joke_can(r: Human) -> void:
+	World.clock.set_time(19.0)
+	r.teleport(Vector3(-2.8, 0, 0.9), 0.0)
+	var c := TalkingCan.now
+	var living := c.cans[0].prop.global_position
+	c._rest = 0.0
+	c.forced = [&"party", &"metal", &"vacuum"]
+	await stand(Vector3(living.x, 0, living.z + 0.9), living)
+	await press("meow")
+	await _shoot("can", 30.0, 16, func() -> Array: return [Vector3(-3.9, 1.25, 1.9), Vector3(-1.7, 0.8, -0.4), 78.0])
+
+
+func _joke_chicken(r: Human) -> void:
+	World.clock.set_time(18.0)
+	var c := RoastChicken.now
+	c._move(&"counter")
+	r.teleport(Vector3(-4.9, 0, -2.9), 0.4)
+	cat.teleport(Vector3(-3.55, KitchenParts.TOP + 0.01, -4.42), 0.0)
+	await ticks(20)
+	(cat.get_node(^"Mouth") as CatMouth)._grab(c.bird)
+	await secs(0.6)
+	r.mind.want(&"chase", HumanMind.REACT, cat, 6.0)
+	_run_off(c)
+	await _shoot("chicken", 17.0, 16, func() -> Array:
+		var way := (r.global_position - cat.global_position) * Vector3(1, 0, 1)
+		var from := cat.global_position - way.limit_length(1.0) * 0.9 + Vector3(0.2, 0.42, 0)
+		var h := World.ray(cat.global_position + Vector3.UP * 0.35, from)
+		return [from if h.is_empty() else (h.position as Vector3).lerp(cat.global_position + Vector3.UP * 0.35, 0.15), cat.global_position + way.limit_length(2.0) * 0.5 + Vector3.UP * 0.55, 72.0])
+	_stop_run = true
+	await ticks(4)
+	(cat.get_node(^"Mouth") as CatMouth).drop()
+
+
+var _stop_run := false
+func _run_off(c: RoastChicken) -> void:
+	cat.teleport(Vector3(-2.75, 0, -2.0), PI)
+	_stop_run = false
+	hold("run")
+	hold("forward")
+	var way := [Vector3(-2.7, 0, 0.6), Vector3(-0.2, 0, 1.0), Vector3(1.3, 0, 1.9), Vector3(1.4, 0, -1.6), Vector3(-1.0, 0, -1.7), Vector3(-2.6, 0, -1.7)]
+	var k := 0
+	while not _stop_run and c.held:
+		var to: Vector3 = (way[k % way.size()] - cat.global_position) * Vector3(1, 0, 1)
+		if to.length() < 0.5: k += 1
+		World.cam.yaw = atan2(-to.x, -to.z)
+		await get_tree().physics_frame
+	release("forward")
+	release("run")
+
+
+## Mum calls. Without Robin.
+func _mum() -> void:
+	var m := MumCalls.now
+	var said := []
+	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void: said.append(w))
+	World.clock.set_time(8.52)
+	expect(await until(func() -> bool: return m.state == MumCalls.RINGS, 3.0), "in the morning a telephone hums at %s" % [m.phone.global_position.snappedf(0.01) if m.phone else "-"])
+	var p := m.phone
+	var from := p.global_position
+	var home := p.global_transform
+	print("    edge %s" % m._edge)
+	if World.args.has("film"):
+		look(from + Vector3(0.42, 0.26, 0.62), from + Vector3(0, 0.0, 0), 50.0)
+		await F.film(self, "mum_hums", 6.0, 12, 4, 480)
+		game_view()
+	else: await ticks(60 * 5)
+	expect(p.global_position.distance_to(from) > 0.03, "and wanders %.2f m" % p.global_position.distance_to(from))
+	await until(func() -> bool: return m.state == MumCalls.TALKS, 24.0)
+	expect(m.state == MumCalls.TALKS and p.global_position.y < 0.2, "nobody comes: it falls, and the floor answers, at %s after %d hums" % [p.global_position.snappedf(0.01), m._hums])
+	await until(func() -> bool: return m.state == MumCalls.IDLE, 60.0)
+	expect(said.size() >= 4 and said[-1] == "Fine. I will ring your brother.", "she talks to nobody: %s" % [said])
+	expect(not p.has_node(^"Shine") or p.get_node(^"Shine").is_queued_for_deletion(), "it is dark again")
+	# the next day a cat answers
+	for round_ in 2:
+		said.clear()
+		p.global_transform = home
+		p.linear_velocity = Vector3.ZERO
+		p.worst_hit = 0.0
+		await ticks(10)
+		m.ring(p)
+		var away_ := -m._edge if m._edge != Vector3.ZERO else Vector3.BACK
+		await stand(p.global_position + away_ * 0.24 + Vector3.UP * 0.01, p.global_position)
+		await ticks(30)
+		if round_ == 0:
+			expect((cat.get_node(^"Use") as CatUse).words() == "Answer the phone", "the screen says: %s" % (cat.get_node(^"Use") as CatUse).words())
+			await press("use")
+		else: m.pick_up()
+		expect(await until(func() -> bool: return m.state == MumCalls.TALKS, 4.0), "the cat answers")
+		if round_ == 0:
+			for i in 5:
+				await until(func() -> bool: return m._wait < MumCalls.PATIENCE - 0.4, 8.0)
+				await press("meow")
+				await ticks(10)
+			await until(func() -> bool: return m.state == MumCalls.IDLE, 12.0)
+			expect(said.size() == 6 and tricks.get(&"mum", 0) == 1, "a good talk: %s" % [said])
+		else:
+			await until(func() -> bool: return m._t > 1.7, 5.0)
+			m._on_paw(p, p.global_position)
+			expect(m.state == MumCalls.IDLE and tricks.get(&"mum", 0) == 2, "a paw hangs up")
+	m.unpack(m.pack())
+	expect(m._day == 1 and m.talks == 3, "it is remembered: %s" % [m.pack()])
+	World.clock.set_time(8.55)
+	await ticks(60)
+	expect(m.state == MumCalls.IDLE, "once a day")
+
+
 func _cost() -> void:
 	await stand(Vector3(1.4, 0, 1.0), Vector3(1.4, 0, 3.0))
 	await ticks(60)
