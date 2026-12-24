@@ -165,6 +165,7 @@ func _choose() -> void:
 func _start(what: StringName, level: int, about: Variant) -> void:
 	_cancel()
 	var s := MindScene.new(self, what, level, about)
+	s.again = level == DAY and _again            # before it runs: a parcel that was delivered does not come twice
 	scene = s
 	if World.args.has("trace"): print("    %6.1f  %s, level %d, patience %.2f, love %.2f" % [time, what, level, patience, love])
 	played[what] = int(played.get(what, 0)) + 1
@@ -277,7 +278,6 @@ func _go_on() -> void:
 	_jump(r[1], fresh)
 	reached[row] = false
 	_start(r[2], DAY, null)
-	if scene: scene.again = _again
 	_again = false
 
 
