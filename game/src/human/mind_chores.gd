@@ -81,9 +81,11 @@ func wipe(s: MindScene) -> void:
 	if not await s.near(p, 0.52) or s.over: return
 	s.tell(&"clean")
 	if mind.cool(&"clean", 40.0): s.say(&"clean", false)
+	var it := weakref(m)                         # it may dry up under the cloth
 	await s.rub(p, 7.0, &"cloth", func() -> bool:
 		Sfx.play(&"cloth", p, -4.0)
-		return not is_instance_valid(m) or m.is_queued_for_deletion() or m.call(&"clean", 0.17))
+		var left: Node = it.get_ref()
+		return left == null or left.is_queued_for_deletion() or left.call(&"clean", 0.17))
 	if s.over: return
 	if is_instance_valid(m) and not m.is_queued_for_deletion(): m.call(&"clean", 1.0)
 

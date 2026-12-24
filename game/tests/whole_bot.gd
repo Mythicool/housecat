@@ -34,7 +34,9 @@ func held() -> bool: return cat.mode == Cat.Mode.CARRIED
 
 func pause_for(s: float) -> void:
 	var to := now + s
-	while now < to: await ticks()
+	while now < to:
+		if World.state == &"paused": await _press_real("pause")          # the diary of the evening opens in the middle of everything
+		else: await ticks()
 
 
 func tap(action: String, s := 0.1) -> void:
