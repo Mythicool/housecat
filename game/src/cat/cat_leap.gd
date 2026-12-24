@@ -316,7 +316,8 @@ func _fall(dt: float) -> void:
 		if not under.is_empty(): cat.jump.to = under.position
 	if cat.is_on_floor() and _vy <= 0.0:
 		var hit := -_vy
-		cat.ground_move.start_with(_v * (0.85 if cat.wish.length() > 0.2 else 0.35))
+		var free := kind == &"pop" or cat.stunt.by != &""               # speed from outside runs out slowly
+		cat.ground_move.start_with(_v * (0.97 if free else (0.85 if cat.wish.length() > 0.2 else 0.35)), free)
 		touch_down(hit, _top - p.y, under.collider if not under.is_empty() else null)
 	elif _still > 0.2:
 		# wedged, as behind a leaning cushion: what does not fall any more has landed. Over a gap it goes back to the last good place
@@ -325,6 +326,19 @@ func _fall(dt: float) -> void:
 		else: cat.teleport(cat._safe[-1].origin, cat.yaw)
 	elif _vy < 1.5 and _t > 0.04 and cat.stunt.spin.off() < 0.6: _try_edge()
 	if _t > 4.0: cat.teleport(cat.global_position + Vector3.UP * 0.1, cat.yaw)
+
+
+## A limp cat has its bones again: a tiny hop onto its paws, with all its speed.
+func pop(flat: Vector3) -> void:
+	fall(flat, 1.25)
+	kind = &"pop"
+	coyote = 0.2
+
+
+## The speed over the floor that the cat has in the air now.
+func flat_speed() -> Vector3:
+	if cat.mode == Cat.Mode.FALL: return _v
+	return Vector3(cat.velocity.x, 0.0, cat.velocity.z)
 
 
 ## Almost made it: the front paws catch the edge in front of the cat.
@@ -382,7 +396,7 @@ func touch_down(fall_speed: float, height: float, on: Object = null) -> void:
 	cat.air_left = 0.0
 	cat.velocity = Vector3.ZERO
 	cat.recover = 1.0
-	recover_time = clampf(0.09 + 0.032 * fall_speed, 0.12, 0.36)
+	recover_time = clampf(0.09 + 0.032 * fall_speed, 0.12, 0.36) if kind != &"pop" else 0.08
 	cat.keep_jump_key(recover_time)
 	var surf := World.surface(on, cat.floor_surf)
 	cat.floor_surf = surf

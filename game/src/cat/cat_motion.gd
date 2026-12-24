@@ -17,7 +17,7 @@ const P := preload("res://src/cat/cat_motion_poses.gd")
 ## Seconds until the old pose is gone.
 const TIMES := {&"stand": 0.32, &"walk": 0.26, &"trot": 0.22, &"run": 0.17, &"sneak": 0.30, &"stalk": 0.34, &"skid": 0.15, &"land": 0.17, &"gather": 0.10, &"air": 0.10,
 	&"climb": 0.16, &"sit": 0.44, &"loaf": 0.55, &"lie": 0.62, &"side": 0.80, &"curl": 0.95, &"stretch": 0.60, &"lunge": 0.50, &"groom": 0.42, &"eat": 0.38, &"drink": 0.38,
-	&"scratch": 0.32, &"dig": 0.30, &"knead": 0.45, &"rub": 0.40, &"push": 0.24, &"swat": 0.10, &"carried": 0.30}
+	&"scratch": 0.32, &"dig": 0.30, &"knead": 0.45, &"rub": 0.40, &"push": 0.24, &"flop": 0.10, &"swat": 0.10, &"carried": 0.30}
 const RESTS: Array[StringName] = [&"loaf", &"lie", &"side", &"curl"]
 
 # --- set by others ---
@@ -44,6 +44,8 @@ var air: CatMotionAir
 var acts: CatMotionActs
 var tail: CatMotionTail
 var face: CatMotionFace
+var limp: CatMotionFlop
+var is_limp := false
 var claws_out := 0.0
 var shape := PackedVector3Array()                ## the pose of this picture with everything on it
 var root_x := Transform3D.IDENTITY               ## the bone "root" in the space of the cat: how the whole body is turned over (CatSpin) or lies (CatMotionFlop)
@@ -83,6 +85,7 @@ func _ready() -> void:
 	air = CatMotionAir.new(cat, rig, paws)
 	face = CatMotionFace.new(self)
 	acts = CatMotionActs.new(self)
+	limp = CatMotionFlop.new(cat, rig, paws)
 	tail = CatMotionTail.new(body.skel)
 	cat.landed.connect(_landed)
 
@@ -119,6 +122,13 @@ func _process(delta: float) -> void:
 	if _fresh or x.origin.distance_to(_place) > 0.35 + 16.0 * dt: _start_again(x)
 	_place = x.origin
 	_turn_over()
+	var goes_limp := cat.mode == Cat.Mode.FLOP
+	if goes_limp: root_x = inv * CatMotionFlop.space_of(cat.stunt.limp.get_global_transform_interpolated())
+	if goes_limp != is_limp:
+		is_limp = goes_limp
+		rig.keep(_x, x, 0.09 if is_limp else 0.17)
+		if is_limp: limp.begin(_x, tail, cat.stunt.limp.linear_velocity)
+		else: limp.end(tail)
 	var upright := inv
 	if root_x != Transform3D.IDENTITY:
 		x = x * root_x                           # from here on everything lives in the space of the turned body
@@ -134,7 +144,7 @@ func _process(delta: float) -> void:
 		acts.begin(next, title)
 	var old := title
 	title = next
-	var goal := P.still(&"stand" if title == &"gather" else title, acts.is_mirrored(title)).duplicate()
+	var goal := P.still(&"stand" if title == &"gather" or title == &"flop" else title, acts.is_mirrored(title)).duplicate()
 	_free.fill(0)
 	paws.exact = false
 	paws.hurry = 0.0
@@ -148,6 +158,7 @@ func _process(delta: float) -> void:
 		&"climb":
 			if cat.mode == Cat.Mode.CLIMB: air.climb(goal, gait)
 			else: air.pull_up(goal, _free, num[REACH])
+		&"flop": limp.shape(goal, _free, x, dt)
 		&"land": paws.hurry = 0.085
 		&"skid": _free.fill(1)                   # braced legs that slide with the body
 		_: acts.shape(title, goal, _free, dt, inv)
@@ -167,10 +178,12 @@ func _process(delta: float) -> void:
 	_swing(shape, goal, dt)
 	face.look(dt, x, inv, shape)
 	rig.trunk(shape, paws.place, paws.held, dt)
+	if is_limp: limp.place_paws(inv)
 	acts.after_trunk(poses.now, dt)
 	_legs()
-	tail.tick(dt, cat, rig, x, inv, shape)
-	rig.write(tail.ids, root_x)
+	if not is_limp: tail.tick(dt, cat, rig, x, inv, shape)
+	if is_limp: limp.hang(inv, tail.ids)
+	rig.write(tail.ids, root_x, dt)
 	face.tick(dt, x, shape)
 	cost_usec = Time.get_ticks_usec() - t0
 
@@ -220,6 +233,7 @@ func _start_again(x: Transform3D) -> void:
 
 
 func _choose(dt: float) -> StringName:
+	if cat.mode == Cat.Mode.FLOP: return &"flop"
 	if cat.mode == Cat.Mode.LEAP and not cat.jump.is_empty() and float(cat.jump.t) <= 0.0: return &"gather"
 	if air.is_flying(): return &"air"
 	if cat.mode == Cat.Mode.CLIMB or cat.mode == Cat.Mode.GLIDE: return &"climb"

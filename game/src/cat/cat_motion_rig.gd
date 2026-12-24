@@ -57,11 +57,21 @@ var _bend := 0.0                                 ## angle between thigh and thir
 var _far0 := 0.0
 var _angle0 := 0.0
 var _whole := Transform3D.IDENTITY               ## the bone root, as it was written
+var _shown: Array[Quaternion] = []               ## what the bones have got, by the number of the bone
+var _shown_hips := Vector3.ZERO
+var _kept: Array[Quaternion] = []                ## the same at the moment of keep()
+var _kept_hips := Vector3.ZERO
+var _kept_whole := Transform3D.IDENTITY
+var _keep_time := 1.0
+var _keep_left := 0.0
+var _old := 0.0                                  ## 1 .. 0: how much of that is left
 
 
 func _init(s: Skeleton3D) -> void:
 	skel = s
-	for i in skel.get_bone_count(): turns.append(Quaternion.IDENTITY)
+	for i in skel.get_bone_count():
+		turns.append(Quaternion.IDENTITY)
+		_shown.append(Quaternion.IDENTITY)
 	for b: String in TRUNK: _ids.append(skel.find_bone(b))
 	for i in range(1, TRUNK.size()): _seg.append(CatBodyBones.joint(TRUNK[i]) - CatBodyBones.joint(TRUNK[i - 1]))
 	for i in 4:
@@ -280,27 +290,47 @@ func leg(i: int, at: Vector3, foot: Quaternion, lay: float, flat: float, flex: f
 	tip[i] = paw[i] + f * TIP
 
 
-## Hands everything to the bones.
-func write(tail: PackedInt32Array, whole := Transform3D.IDENTITY) -> void:
+## What the bones show now stays for a moment and fades bone by bone. For a cat that loses or gets back its bones.
+## before, after: the space of the drawn body in the world in the last picture, and the space of the cat in this one.
+func keep(before: Transform3D, after: Transform3D, seconds: float) -> void:
+	_kept = _shown.duplicate()
+	_kept_hips = _shown_hips
+	_kept_whole = after.affine_inverse() * before
+	_keep_time = seconds
+	_keep_left = seconds
+
+
+## Hands everything to the bones. whole: the bone root, it turns the whole cat.
+func write(tail: PackedInt32Array, whole := Transform3D.IDENTITY, dt := 0.0) -> void:
+	_keep_left = maxf(_keep_left - dt, 0.0)
+	_old = smoothstep(0.0, 1.0, _keep_left / _keep_time)
+	if _old > 0.0: whole = Transform3D(Basis(whole.basis.get_rotation_quaternion().slerp(_kept_whole.basis.get_rotation_quaternion(), _old)), whole.origin.lerp(_kept_whole.origin, _old))
 	if whole != _whole:
 		_whole = whole
 		skel.set_bone_pose_position(0, whole.origin)
 		skel.set_bone_pose_rotation(0, whole.basis.get_rotation_quaternion())
-	skel.set_bone_pose_position(_ids[0], hips_at)
-	skel.set_bone_pose_rotation(_ids[0], hips)
-	skel.set_bone_pose_rotation(_ids[1], hips.inverse() * _spine[0])
-	skel.set_bone_pose_rotation(_ids[2], _spine[0].inverse() * _spine[1])
-	skel.set_bone_pose_rotation(_ids[3], _spine[1].inverse() * _spine[2])
-	skel.set_bone_pose_rotation(_ids[4], _spine[2].inverse() * chest)
-	skel.set_bone_pose_rotation(_ids[5], chest.inverse() * _neck1)
-	skel.set_bone_pose_rotation(_ids[6], _neck1.inverse() * _neck2)
-	skel.set_bone_pose_rotation(_ids[7], _neck2.inverse() * head)
+	_shown_hips = hips_at.lerp(_kept_hips, _old)
+	skel.set_bone_pose_position(_ids[0], _shown_hips)
+	_show(_ids[0], hips)
+	_show(_ids[1], hips.inverse() * _spine[0])
+	_show(_ids[2], _spine[0].inverse() * _spine[1])
+	_show(_ids[3], _spine[1].inverse() * _spine[2])
+	_show(_ids[4], _spine[2].inverse() * chest)
+	_show(_ids[5], chest.inverse() * _neck1)
+	_show(_ids[6], _neck1.inverse() * _neck2)
+	_show(_ids[7], _neck2.inverse() * head)
 	for ids in _leg:
-		for b in ids: skel.set_bone_pose_rotation(b, turns[b])
+		for b in ids: _show(b, turns[b])
 	for i in [1, 3]:
 		skel.set_bone_pose_position(_blade[i], _blade_at[i])
-		skel.set_bone_pose_rotation(_blade[i], turns[_blade[i]])
-	for b in tail: skel.set_bone_pose_rotation(b, turns[b])
+		_show(_blade[i], turns[_blade[i]])
+	for b in tail: _show(b, turns[b])
+
+
+func _show(b: int, q: Quaternion) -> void:
+	if _old > 0.0: q = q.normalized().slerp(_kept[b].normalized(), _old)
+	_shown[b] = q
+	skel.set_bone_pose_rotation(b, q)
 
 
 ## How far a knee or an elbow is open, in degrees. 180 = straight. For the tests.

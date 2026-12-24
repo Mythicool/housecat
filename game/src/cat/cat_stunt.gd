@@ -19,12 +19,17 @@ var on: Node3D                   ## what it rides on
 var at := Transform3D.IDENTITY   ## the place of the paws, in the space of on
 var how: StringName = &"loaf"    ## the pose while it rides
 var spin: CatSpin                ## turning over in the air
+var limp: CatFlop                ## the real body of a cat without bones
 var _was := Vector3.INF
+var _bowled := 0
+var _rng := RandomNumberGenerator.new()
 
 
 func _init(of: Cat) -> void:
 	cat = of
 	spin = CatSpin.new(of)
+	limp = CatFlop.new(of)
+	cat.add_child(limp)
 
 
 ## Somebody else moves the cat now: a hand, a teleport.
@@ -32,25 +37,44 @@ func stop() -> void:
 	on = null
 	by = &""
 	spin.reset()
+	_get_real()
+
+
+## Out of the limp body, whatever comes now.
+func _get_real() -> void:
+	if limp.freeze: return
+	limp.halt()
+	cat.collision_layer = World.L_CAT
 
 
 ## In every tick, before the body moves.
 func before(dt: float) -> void:
 	spin.tick(dt)
+	if cat.mode == Cat.Mode.GROUND: by = &""
 
 
 ## The paws are about to touch a floor. True: something else happens instead of a landing.
-func lands(_fall_speed: float, _height: float, _what: Object) -> bool:
-	if rad_to_deg(spin.off()) > CatSpin.CLEAN:
-		Bus.trick.emit(&"splat", "Splat", 15, cat.global_position)
-	by = &""
-	return false
+func lands(fall_speed: float, _height: float, _what: Object) -> bool:
+	if spin.off() <= deg_to_rad(CatSpin.CLEAN): return false
+	var v := cat.leap.flat_speed() * 0.8
+	Bus.trick.emit(&"splat", "Splat", 15, cat.global_position)
+	World.noise(cat.global_position, clampf(0.1 + fall_speed * 0.05, 0.1, 0.5), &"land", cat)
+	_go_limp(v + Vector3.UP * minf(fall_speed * 0.22, 1.3), spin.whirl() * 0.4)
+	return true
 
 
 # --- thrown ---
 
 func launch(v: Vector3, who: StringName, turns: Vector2) -> void:
 	v = v.limit_length(FASTEST)
+	if cat.mode == Cat.Mode.FLOP:            # a sack flies like a sack
+		by = who
+		limp.linear_velocity = v
+		limp.angular_velocity += cat.global_basis * Vector3(turns.x, 0.0, turns.y) + cat.global_basis.x * 4.0
+		limp.sleeping = false
+		if cat.camera: cat.camera.kick(clampf(v.length() * 0.03, 0.05, 0.3))
+		Bus.cat_launched.emit(who, v)
+		return
 	cat.acts.stop()
 	cat.climb.let_go()
 	on = null
@@ -63,14 +87,137 @@ func launch(v: Vector3, who: StringName, turns: Vector2) -> void:
 
 # --- without bones ---
 
-func flop() -> void: pass
+func flop_key() -> void:
+	if cat.mode == Cat.Mode.FLOP: rise()
+	else: flop()
 
 
-func flop_key() -> void: flop()
+func flop() -> void:
+	if cat.mode == Cat.Mode.FLOP or cat.mode == Cat.Mode.CARRIED: return
+	var v := cat.velocity
+	match cat.mode:
+		Cat.Mode.GROUND: v = cat.ground_move.vel
+		Cat.Mode.CLIMB, Cat.Mode.GLIDE: v = cat.global_basis.y * 0.9
+		Cat.Mode.LEAP: if cat.jump.is_empty() or float(cat.jump.ready) < 1.0: v = cat.ground_move.vel
+	var w := spin.whirl() * 0.7
+	var flat := Vector3(v.x, 0.0, v.z)
+	var fast := flat.length()
+	if fast > 0.3: w += Vector3.UP.cross(flat / fast) * minf(fast * 1.5, 8.0)      # head over heels
+	if cat.mode == Cat.Mode.GROUND:
+		if fast > 1.5: v.y = minf(0.35 * fast, 1.7)
+		else: w += cat.global_basis.z * _rng.randf_range(6.0, 9.0) * (1.0 if _rng.randf() < 0.5 else -1.0)       # it keels over
+	else: w += cat.global_basis.z * _rng.randf_range(-2.0, 2.0)
+	_go_limp(v, w)
 
+
+func _go_limp(v: Vector3, w: Vector3) -> void:
+	var at := _trunk()
+	cat.acts.stop()
+	cat.climb.let_go()
+	on = null
+	cat.jump = {}
+	cat.climbing = {}
+	cat.leap.coyote = 0.0
+	cat.ground_move.halt()
+	cat.finder.forget()
+	spin.reset()
+	cat.mode = Cat.Mode.FLOP
+	cat.collision_layer = 0
+	_bowled = 0
+	limp.start(at, v, w)
+	_follow()
+	cat.reset_physics_interpolation()
+	Sfx.play(&"flop", cat.global_position)
+	Bus.cat_did.emit(&"flop", null)
+
+
+## Middle and turn of the trunk, as it is drawn now.
+func _trunk() -> Transform3D:
+	var x := cat.global_transform.orthonormalized() * Transform3D(Basis(spin.q), CatMotionAir.MID - spin.q * CatMotionAir.MID)
+	var m := cat.get_node_or_null(^"Motion") as CatMotion
+	if m == null: return x * Transform3D(Basis.IDENTITY, CatFlop.CORE)
+	var q := m.rig.hips.slerp(m.rig.chest, 0.5)
+	return x * Transform3D(Basis(q), (m.rig.hips_at + m.rig.chest_at) * 0.5 + q * (CatFlop.CORE - CatMotionAir.MID))
+
+
+func tick(dt: float) -> void:
+	limp.tick(dt)
+	_follow()
+	cat.velocity = limp.linear_velocity
+	cat.speed = cat.velocity.dot(cat.ahead())
+	cat.side = 0.0
+	cat.turn = 0.0
+	cat.skid = 0.0
+	cat.crouch = move_toward(cat.crouch, 0.0, dt * 5.0)
+	_count_bowled(limp.struck, limp.lies > 0.4)
+
+
+## The cat is where its limp body is: the floor is one radius below.
+func _follow() -> void:
+	var nose := -limp.global_basis.z
+	if Vector2(nose.x, nose.z).length() > 0.4: cat.yaw = atan2(-nose.x, -nose.z)
+	cat.global_transform = Transform3D(Basis(Vector3.UP, cat.yaw), limp.global_position + Vector3.DOWN * CatFlop.THICK)
+
+
+## Bones back. On a floor a small hop puts it on its paws and it goes on as fast as it was, in the air it falls like any cat.
+func rise() -> void:
+	if cat.mode != Cat.Mode.FLOP: return
+	var c := limp.global_position
+	var v := limp.linear_velocity
+	var flat := Vector3(v.x, 0.0, v.z)
+	_count_bowled(limp.struck, true)
+	limp.halt()
+	cat.collision_layer = World.L_CAT
+	if flat.length() > 1.2: cat.yaw = atan2(-flat.x, -flat.z)
+	var floor_here := cat.ray(c, c + Vector3.DOWN * 0.26, World.SOLID | World.L_PROPS)
+	var at := _room_at(c, c.y - Cat.RADIUS if floor_here.is_empty() else float(floor_here.position.y))
+	cat.global_transform = Transform3D(Basis(Vector3.UP, cat.yaw), at)
+	cat.reset_physics_interpolation()
+	if floor_here.is_empty():
+		cat.leap.fall(flat, v.y)
+		return
+	var roof := cat.ray(at + Vector3.UP * 0.05, at + Vector3.UP * (Cat.TALL + 0.1))
+	if roof.is_empty(): cat.leap.pop(flat)
+	else:
+		cat.mode = Cat.Mode.GROUND
+		cat.crouch = 1.0
+		cat.ground_move.start_with(flat, true)
+	Bus.cat_did.emit(&"pop", null)
+
+
+## Where the ball of a standing cat fits, as near as possible. c: the middle of the limp body, which is never inside of something. y: height of the floor.
+func _room_at(c: Vector3, y: float) -> Vector3:
+	var ball := PhysicsShapeQueryParameters3D.new()
+	var s := SphereShape3D.new()
+	s.radius = Cat.RADIUS - 0.006
+	ball.shape = s
+	ball.collision_mask = World.SOLID
+	for far: float in [0.0, 0.05, 0.1, 0.16]:
+		for k in (1 if far == 0.0 else 8):
+			var p := Vector3(c.x + cos(k * PI / 4.0) * far, y, c.z + sin(k * PI / 4.0) * far)
+			ball.transform.origin = p + Vector3.UP * (Cat.RADIUS + 0.002)
+			if cat.space.intersect_shape(ball, 1).is_empty() and cat.ray(c, ball.transform.origin).is_empty(): return p
+	return c + Vector3.DOWN * CatFlop.THICK
+
+
+## Three things or more in one go.
+func _count_bowled(list: Dictionary, over: bool) -> void:
+	if not over or list.size() <= _bowled: return
+	if list.size() >= 3: Bus.trick.emit(&"bowling", "Bowled over %d" % list.size(), 12 * (list.size() - _bowled), cat.global_position)
+	_bowled = list.size()
+
+
+## The spring of a bed has thrown the cat up again.
+func bounced(_what: Object, _up: float, _at: Vector3, _is_limp: bool) -> void: pass
+
+
+# --- on something that moves ---
 
 ## The jump key, before the jump itself asks for it. True: it was used up here.
 func takes_jump() -> bool:
+	if cat.mode == Cat.Mode.FLOP:
+		rise()
+		return true
 	if cat.mode != Cat.Mode.RIDE: return false
 	var v := Vector3.ZERO
 	if is_instance_valid(on) and on.has_method(&"get_off"): v = on.call(&"get_off", cat)
@@ -78,18 +225,14 @@ func takes_jump() -> bool:
 	return true
 
 
-func tick(_dt: float) -> void:
-	cat.leap.fall(Vector3.ZERO, 0.0)
-
-
-# --- on something that moves ---
-
 func ride(what: Node3D, place: Transform3D, pose: StringName) -> bool:
 	if cat.mode == Cat.Mode.CARRIED or not is_instance_valid(what): return false
 	cat.acts.stop()
 	cat.climb.let_go()
 	cat.jump = {}
 	cat.ground_move.halt()
+	spin.reset()
+	_get_real()
 	on = what
 	at = place
 	how = pose

@@ -20,10 +20,15 @@ const LEAN := 26.0               ## newtons of a cat that leans against a door
 const GRIP := {&"wood": 13.0, &"tile": 11.0, &"stone": 11.5, &"metal": 9.5, &"glass": 9.0, &"ceramic": 10.0, &"plastic": 11.5, &"paper": 8.5,
 	&"carpet": 34.0, &"fabric": 32.0, &"plant": 24.0, &"skin": 28.0}
 
+## A cat that is faster than its legs (thrown, back on its paws after a flop, at the end of a slide) loses this much speed, metres per second².
+const ROLL_OUT := {&"wood": 4.2, &"tile": 3.6, &"stone": 4.0, &"metal": 3.4, &"glass": 3.2, &"ceramic": 3.6, &"plastic": 4.0, &"paper": 3.4,
+	&"carpet": 8.0, &"fabric": 8.0, &"plant": 7.0, &"skin": 7.0}
+
 ## [speed, radians per second]
 const TURNS := [[0.0, 11.5], [0.7, 11.0], [1.8, 9.0], [5.0, 6.2], [7.0, 5.4]]
 
 var cat: Cat
+var free := false                ## the speed came from outside. It runs out by friction, the legs do not brake it
 var vel := Vector3.ZERO          ## flat speed over the floor. A moving floor comes on top
 var wall := Vector3.ZERO         ## normal of the thing that stopped the cat a moment ago
 var blocked := 0.0               ## seconds of pushing straight against something
@@ -56,6 +61,7 @@ func _init(of: Cat) -> void:
 
 func halt() -> void:
 	vel = Vector3.ZERO
+	free = false
 	wall = Vector3.ZERO
 	_sink = 0.0
 	_edge = false
@@ -73,9 +79,10 @@ func arrive() -> void:
 	_just_up = cat.wish.length() > 0.2
 
 
-## The cat comes onto the floor with some speed.
-func start_with(v: Vector3) -> void:
+## The cat comes onto the floor with some speed. outside: not from its own legs.
+func start_with(v: Vector3, outside := false) -> void:
 	halt()
+	free = outside
 	vel = Vector3(v.x, 0.0, v.z)
 	var fwd := cat.ahead()
 	cat.speed = vel.dot(fwd)
@@ -259,11 +266,12 @@ func _drive(dt: float) -> void:
 		if cat.stalking: c = 1.0
 		var k := lerpf(-0.1, 0.5, smoothstep(0.2, 1.4, v))        # a standing cat turns first, a fast one brakes into the curve
 		goal = top_speed(_go) * clampf((c + k) / (k + 0.75), 0.0, 1.0)
+	if free and _run_out(v, goal, dt): return
 	var push := clampf((goal - u) * 18.0, -lerpf(12.0, 36.0, smoothstep(1.8, 3.6, v)), 12.0 if v < 2.2 else 13.5)
 	var hold := -w * 24.0
 	var grip: float = GRIP.get(cat.floor_surf, 14.0)
 	if cat.zooming: grip *= 0.8
-	var most := lerpf(48.0, grip, smoothstep(1.9, 3.2, v))
+	var most := lerpf(lerpf(48.0, grip, smoothstep(1.9, 3.2, v)), 1.3, clampf(cat.slick, 0.0, 1.0))
 	var wanted := Vector2(push, hold)
 	var slip := clampf((wanted.length() - most) / 22.0, 0.0, 1.0) * smoothstep(1.2, 2.4, v)
 	if goal > u and absf(w) < 0.5: slip *= 0.3                     # speeding up looks like running, not like sliding
@@ -271,6 +279,22 @@ func _drive(dt: float) -> void:
 	vel = fwd * (u + wanted.x * dt) + right * (w + wanted.y * dt)
 	if vel.length_squared() < 0.0004 and _go == 0.0: vel = Vector3.ZERO
 	cat.skid = move_toward(cat.skid, slip, dt * (12.0 if slip > cat.skid else 6.0))
+
+
+## Speed from outside: it gets less by friction, and the paws only steer. False when the legs can do it alone again.
+func _run_out(v: float, goal: float, dt: float) -> bool:
+	if v < maxf(goal, SNEAK) + 0.1 or _go > 0.0 and vel.dot(_face) < -0.3 * v * _face.length():
+		free = false
+		return false
+	var hold: float = ROLL_OUT.get(cat.floor_surf, 4.5)
+	hold *= 1.0 - 0.85 * clampf(cat.slick, 0.0, 1.0)
+	var dir := vel / v
+	if _go > 0.0:
+		var off := dir.signed_angle_to(_face.normalized(), Vector3.UP)
+		dir = dir.rotated(Vector3.UP, clampf(off, -1.0, 1.0) * minf(hold * 2.6 / maxf(v, 1.0), 5.0) * dt)
+	vel = dir * maxf(v - hold * dt, 0.0)
+	cat.skid = move_toward(cat.skid, 0.0 if _go > 0.0 and dir.dot(cat.ahead()) > 0.8 else 0.8, dt * 8.0)
+	return true
 
 
 ## Moves the body. False when the cat has left the floor.
