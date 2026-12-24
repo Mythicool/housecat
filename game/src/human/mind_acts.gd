@@ -428,6 +428,7 @@ func no(s: MindScene) -> void:
 	s.tell(&"scold")
 	s.look(c)
 	if c: await s.face(c.global_position)
+	await s.play(&"hips", 1.0)                   # from the front a pointing arm alone looks like a laugh
 	await s.play(&"point", 0.0, c.global_position + Vector3.UP * 0.15 if c else null)
 	await s.wait(0.4)
 	await s.say(&"no")

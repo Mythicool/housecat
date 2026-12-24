@@ -6,10 +6,10 @@
 - Decision: Robin says whole English lines. Only words that the cat knows are in capitals, the screen shows "blah" for the others, and the cat learns one word every day. Old lines slowly make sense.
 - Decision: a cross Robin shuts the cat out of the office, bath or bedroom, or gives it a time-out in the bedroom. The door opens again after 70 s at the latest, or earlier when the cat begs. Robin leaves all other doors open.
 - Decision: in tests (`--auto`) Robin has a mind only with `--mind`.
-- Proof: `t_mind`: the whole day in eight pieces reached every place, all scenes ok, 38 of them filmed or played. Looked at: 19 sheets. `t_human_way`, `t_human_motion`, `t_cat_house`, `t_boot`, `t_exit` ok. A thought costs 0.24 ms (2.3 at most), Robin 0.36 ms in a picture.
+- Proof: `t_mind`: the whole day in eight pieces reached every place, all scenes ok, 38 played, all but one of them filmed and looked at (the time-out only inside of the film of the tree). `t_human_way`, `t_human_motion`, `t_cat_house`, `t_boot`, `t_exit` ok. A thought costs 0.24 ms (2.3 at most), Robin 0.36 ms in a picture.
 - Repaired in T08: Robin could pick up things from only half of the open floor (now 91 to 100 percent), stood still for 40 s with the broom, and got up from the sofa to stroke the cat on the lap.
 - Lesson: a scene that waits for its own steps needs one rule: every step does nothing once the scene is over. Then no scene needs a way out of its own.
-- Weak: Robin is 10 to 30 minutes of the game late in the morning. Nobody opens the refrigerator or carries plates. The sweeping takes 35 s, most of it is the way to the broom. No review by Gemini. The guest, bath day and vet are not acted.
+- Weak: from the front a laugh and a pointing arm look alike. Robin is 10 to 30 minutes of the game late in the morning. Nobody opens the refrigerator or carries plates. The sweeping takes 35 s, most of it is the way to the broom. No review by Gemini. The guest, bath day and vet are not acted.
 - Changed outside my files: one condition in `bedroom_life.gd` (lamp at night).
 
 ## 2026-12-23, T09 needs, mischief, wishes, the day, saving and everything on the screen
