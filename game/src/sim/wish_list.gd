@@ -5,6 +5,18 @@ extends RefCounted
 ##   "drop:thing" and "drop:thing:room", "room:name", "meow", "nap" and "nap:place" (an hour of sleep), "zoom", "chain:3 5 8", "points" (counts points), "sec:what" (seconds: high top hidden warm near still sneak eyes)
 ## Conditions: hours [from, to], tag (eyes slow seen zoom high night), room, activity (what Robin does), human (needs Robin), each (every different one counts once), row (all in one go, a pause begins again)
 
+## Only these stand on the note of a player: each of them came true in a test through the real events of the game (docs/briefs/T13.md says how). `t_whole --only=wishes --wish=id` proves another one.
+const PROVEN := [
+	# with the keys of the bot, t_whole --only=wishes
+	"alarm", "armchair", "bauble3", "books", "climbtree", "coins", "curtain", "drawer", "fridge", "kitchen", "laps", "mouse", "night", "pens", "plant", "ride", "roll", "spill", "treewater", "typing", "window", "tv", "record", "dj",
+	# seen while the bot played whole pieces of a day
+	"chain3", "chain5", "points60", "eat", "pet", "photo", "scold", "treedown", "chain8",
+]
+
+
+static func proven(id: String) -> bool: return id in PROVEN
+
+
 const SMALL := [
 	# --- things and gravity
 	["mug", "Show a mug the floor", "m:broke:mug", 1, {}], ["glass", "Find out if glass is still made of glass", "m:broke:glass", 1, {}], ["pushslow", "Push something over the edge. Slowly", "m", 1, {"tag": "slow"}],

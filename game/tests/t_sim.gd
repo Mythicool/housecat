@@ -40,8 +40,13 @@ func rules() -> void:
 	for r: Array in WishList.SMALL + WishList.BIG: ids[r[0]] = true
 	expect(ids.size() == WishList.SMALL.size() + WishList.BIG.size(), "every wish has its own name")
 	for r: Array in WishList.BIG: if not Gifts.LIST.has(r[5]): expect(false, "gift %s is known" % r[5])
+	var strange := WishList.PROVEN.filter(func(id: String) -> bool: return not ids.has(id))
+	expect(strange.is_empty(), "every proven wish is a wish %s" % [strange])
 	for d in range(1, 30):
 		sim.wishes.morning(d)
+		if not sim.wishes.today.all(func(w: Dictionary) -> bool: return WishList.proven(w.id)):
+			expect(false, "only proven wishes on day %d: %s" % [d, sim.wishes.today])
+			break
 		if sim.wishes.today.size() != 5:
 			expect(false, "five wishes on day %d" % d)
 			break
@@ -109,6 +114,7 @@ func day() -> void:
 			sim.wishes.hear(w.event if not w.when.get("each", false) else "%s:%d" % [parts[0], k], 1, tags)
 	var open := sim.wishes.left()
 	expect(open.all(func(w: Dictionary) -> bool: return w.when.has("hours")), "all wishes of the day can come true (%d of 5, the others wait for the night)" % (5 - open.size()))
+	if not sim.wishes.plans.has("ride10"): sim.wishes.plans["ride10"] = Wishes._new(WishList.BIG[1])
 	for i in 20: Bus.cute.emit(&"ride", Vector3.ZERO, 0.6)
 	Bus.mischief.emit(&"tree_down", World.cat, 100, Vector3.ZERO)
 	await judged()

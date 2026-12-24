@@ -1,6 +1,6 @@
 class_name Wishes
 extends Node
-## Five wishes for each day and fifteen big plans. Listens to Bus and counts. `today`: rows {id, words, n, have, done, seen (list of different ones), row}. `plans`: id -> the same.
+## Five wishes for each day and up to fifteen big plans, only those that WishList.PROVEN knows. Listens to Bus and counts. `today`: rows {id, words, n, have, done, seen (list of different ones), row}. `plans`: id -> the same.
 ## A day gets wishes that fit: things that the player has not done yet come first, never two of the same kind, nothing that needs Robin when nobody is there.
 
 signal moved(wish: Dictionary)                 ## it was counted
@@ -20,7 +20,7 @@ var _still := 0.0
 
 func _ready() -> void:
 	_cat = World.cat as Cat
-	for row: Array in WishList.BIG: plans[row[0]] = _new(row)
+	for row: Array in WishList.BIG: if WishList.proven(row[0]): plans[row[0]] = _new(row)
 	Bus.cute.connect(func(k: StringName, _p: Vector3, _a: float) -> void: hear("c:%s" % k))
 	Bus.cat_did.connect(_did)
 	Bus.prop_fell.connect(func(p: Node, _s: float, by_cat: bool) -> void:
@@ -47,7 +47,7 @@ func morning(day: int) -> void:
 	r.seed = hash("%d/%d" % [day, randi()])
 	var list := []
 	for row: Array in WishList.SMALL:
-		if row[4].has("human") and World.human == null: continue
+		if row[4].has("human") and World.human == null or not WishList.proven(row[0]): continue
 		var score := r.randf() - 0.9 * float(done.get(row[0], 0))
 		if day == 1 and row[0] in ["mug", "pushslow", "box", "laps", "sip"]: score += 3.0        # a first day that shows what a cat can do
 		if row[4].has("hours") and float(row[4].hours[1]) < 7.0 and day < 2: score -= 2.0
@@ -168,7 +168,7 @@ func unpack(d: Dictionary) -> void:
 	today.clear()
 	for w: Dictionary in d.get("today", []):
 		var row := find(w.id)
-		if not row.is_empty(): today.append(_filled(row, w))
+		if not row.is_empty() and (w.done or WishList.proven(w.id)): today.append(_filled(row, w))
 	for w: Dictionary in d.get("plans", []):
 		if plans.has(w.id): plans[w.id] = _filled(find(w.id), w)
 

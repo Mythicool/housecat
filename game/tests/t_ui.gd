@@ -162,8 +162,8 @@ func play() -> void:
 	await secs(1.8)
 	list.append(await picture(1280))
 	s.wishes.today[1].done = true
-	s.wishes.plans["mugs"].have = 4
-	s.wishes.plans["quit"].done = true
+	s.wishes.plans.values()[0].have = 0
+	s.wishes.plans.values()[-1].done = true
 	s.mischief.today = 320
 	s.mischief.best = {"words": "CRASH. favourite mug", "points": 96, "what": "favourite mug"}
 	s.mischief.count = 9
