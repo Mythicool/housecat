@@ -14,7 +14,7 @@ const COATS := {
 		stripes = 0.12, white = 0.0, skin = Color(0.15, 0.14, 0.15), nose = Color(0.27, 0.25, 0.27)},
 	&"tabby": {fur_color = Color(0.50, 0.415, 0.315), fur_dark = Color(0.115, 0.092, 0.072), fur_pale = Color(0.72, 0.65, 0.55), fur_under = Color(0.52, 0.45, 0.37),
 		stripes = 0.95, white = 0.0, skin = Color(0.12, 0.10, 0.10), nose = Color(0.60, 0.37, 0.33)},
-	&"tuxedo": {fur_color = Color(0.085, 0.082, 0.086), fur_dark = Color(0.05, 0.048, 0.052), fur_pale = Color(0.16, 0.155, 0.155), fur_under = Color(0.17, 0.165, 0.165),
+	&"tuxedo": {fur_color = Color(0.115, 0.111, 0.117), fur_dark = Color(0.07, 0.067, 0.073), fur_pale = Color(0.20, 0.195, 0.197), fur_under = Color(0.21, 0.205, 0.208),
 		stripes = 0.3, white = 1.0, skin = Color(0.30, 0.22, 0.22), nose = Color(0.60, 0.42, 0.42)},
 }
 

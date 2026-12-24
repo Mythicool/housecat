@@ -6,6 +6,7 @@ extends CatBench
 ## IN_SUN of the card and darker than SUN_MOST (0 black .. 1 white in the picture), or the gray cat turns into a white one.
 ## run:   TAG=looks bash tools/gd.sh 200 --resolution 1280x720 -- --auto=t_cat_looks --name=after      only some lights: --lights=0,2   no pictures: --only=card
 ##        QUIET=1 TAG=looks bash tools/gd.sh 90 --resolution 2560x1440 -- --auto=t_cat_looks --only=cost      what the cat costs on the graphics card in the house
+##        ... --auto=t_cat_looks --coats      the other coats in three lights, from the side and from ahead at the height of a cat: coats.jpg
 ## From the live bench: await CatLooks.scene(t, 1) puts the cat into the kitchen, await CatLooks.card(t) measures it there.
 
 ## name, hour, place, yaw of the cat, pitch of the camera, fridge open
@@ -37,6 +38,9 @@ void fragment() {
 
 func go() -> void:
 	var film: Array[Image] = []
+	if World.args.has("coats"):
+		await coats()
+		return
 	for i in LIGHTS.size():
 		if World.arg("lights") != "" and not str(i) in World.arg("lights").split(","): continue
 		await scene(self, i)
@@ -54,6 +58,25 @@ func go() -> void:
 			get_tree().paused = false
 			if pose == "sit": World.cat.acts.rest = &""
 	if not film.is_empty(): paste(World.arg("name", "looks"), film, 3)
+
+
+## Every coat in the house. None may be a black hole in the shade or white in the sun.
+func coats() -> void:
+	var film: Array[Image] = []
+	var body: CatBody = World.cat.get_meta("body")
+	for i in 3:
+		await scene(self, i)
+		for c: StringName in [&"solid", &"tabby", &"tuxedo"]:
+			body.coat_name = c
+			await place(self, i)
+			var r := await card(self)
+			expect(r.coat.g > 0.10 and r.coat.g < SUN_MOST, "%s, %s: brightness %.2f in the picture" % [c, LIGHTS[i][0], r.coat.g])          # the card cannot judge them, a tuxedo has two colours
+			var o := World.cat.global_transform
+			look(o * Vector3(-0.75, 0.28, -0.75), o * Vector3(0, 0.17, -0.03), 34.0)
+			await wait(20)
+			film.append(await picture(520))
+	body.coat_name = &"gray"
+	paste("coats", film, 3)
 
 
 ## The same picture with and without the cat. The shortest of many frames counts, because other programs only make frames longer.
