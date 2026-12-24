@@ -23,7 +23,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T16 | Smokey looks like a plush gray cat from the camera of the game: colour, fur, outline, paws, rest poses. See `docs/briefs/T16.md` | `src/cat/cat_body*`, `shaders/cat` | T02 | done |
 | T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | done: 24 real faults, 23 repaired, first start still freezes 3 s (sound 3) |
 | T18 | Loose ends of the second round: stutter at the first break, loaf pose, cat in full sun, blanket, speed of set pieces. See `docs/briefs/T18.md` | see brief | T12 T16 T17 | done. Open: one line in `prop.gd` against things that fly through walls (T13 knows), freeze at the first start |
+| T19 | Robin on time (day part of `t_mind`), three days in a row, an event before 9 in the morning, the first five minutes once more in one piece | `src/human/mind*`, `src/sim` | T13 | open |
 
-## Who works now (2026-12-23, evening)
-Nobody works at the moment. T13 has ended.
-The sessions of this project on the other account must not go on: their work was finished here. A session that wakes up and is not named here stops and tells the user.
+## Who works now (2026-12-23, 22:55)
+Nobody. The sessions of this project on the other account must not go on: their work was finished here. A session that wakes up and is not named here stops and tells the user.
