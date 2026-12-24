@@ -1,4 +1,4 @@
-# Handoff: Housecat (written 2026-12-24, 09:05)
+# Handoff: Housecat (written 2026-12-24, 09:17, at 90 percent of the five-hour limit, for the second account)
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -33,7 +33,9 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 ## Current state
 - The game before the nonsense is whole and can be played: seven rooms, the cat, all sound, 359 loose things, ten set pieces, Robin with a mind, wishes, plans, diary, saving, menus, three special events.
 - **Round one of the nonsense layer is built and committed** (G0 to G4, 2026-12-24, 05:57 to 08:58): the cat turns over in the air, goes limp, bounces, kicks off walls, slides. Robin slips, is climbed and steered, applauds, chases. Runs of tricks on a strip of paper, slow motion, records, dares. Toaster, cucumber, office chair, box and basket sled, salad bowl. Each package passed its own test. What the agents call weak or open: `docs/reviews/round_one_reports.md`.
-- **Not joined yet.** Two agents work since 08:41 and 09:03 in the session `0ec81fba-aee3-4fb4-b537-b0f55a1583d7`, script `docs/plans/workflows/join_one.js`: G0b builds the hooks for round two (`docs/briefs/G0b.md`, eight commits at 08:55), J1 repairs the ten bugs that Codex found (`docs/reviews/round_one_codex.md`) and the weak points, and runs the whole test set.
+- **G0b, the hooks for round two, is built and tested** (`fd56b0f`, STATE in `docs/briefs/G0b.md` shows one line of code for each hook). Its agent was running its last tests at 09:12, the row on the board still says open.
+- **J1 joins round one and is not finished.** Committed at 09:11 (`78f6322`): the ten bugs that Codex found (`docs/reviews/round_one_codex.md`), new sums for the points, a paper strip that grows, getting up and wriggling while limp. In work at 09:15, not committed: `sled.gd`, `office_details.gd`, `office_things.gd` (chair and box that wedge), `human_fall.gd`, `grains.gd` (the coffee in the air), `t_slapstick.gd`, `t_toys.gd`. Still to come: the rest of the weak points in `docs/reviews/round_one_reports.md`, the whole test set, a film of a long run, speed. All 319 scripts were clean at 09:15.
+- Both agents belong to the session `0ec81fba-aee3-4fb4-b537-b0f55a1583d7` of the first account. They go on until its limit ends them.
 - Round two is planned to the end: Gemini's better ideas are in the briefs ("Sharper"), and Codex has checked them against the code (`docs/plans/G_check_codex.md`).
 - Not good yet, from before: Robin runs about 30 minutes late and skips `dishes` and `tree`, so the day part of `t_mind` fails. Before 9 in the morning little happens. Several days in a row were never played. The first start freezes for about 3 s. Guest and plumber are missing.
 
@@ -44,13 +46,13 @@ TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_boot   # the game st
 TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_goat   # shared base of the nonsense
 bash tools/export.sh && bash tools/play_build.sh                 # Windows build from the last commit
 ```
-`build/Housecat/Housecat.exe` is from commit d1cefbd, before the nonsense layer. Tests have no mind and no screen without `--mind` and `--ui`.
+`build/Housecat/Housecat.exe` is from commit `9a90ab6` (09:00): all of round one is in it, the repairs of J1 are not. It was started and played by the bot: 4 ok. Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next steps
-1. **Is the session above still open and working?** Then leave its two agents alone. Closing that session, or changing the account, stops them.
-2. When they were stopped: `git log --oneline | head -30` and `git status --short` show how far they came. Run `bash tools/check.sh`. Repair files that were cut off in the middle, do not throw them away. Commit.
-3. Finish the join: Workflow tool, `scriptPath` `docs/plans/workflows/join_one.js`, `args` `{"only": "join"}` for J1, `{"only": "base"}` for G0b. Both begin with what is there. J1 is done when `check.sh`, `t_boot` (also with `--ui --mind`), `t_goat`, `t_stunt`, `t_slapstick`, `t_run`, `t_toys` and the old tests are ok, and somebody has looked at pictures of a long run.
-4. Start round two with one call: `scriptPath` `docs/plans/workflows/round_two.js`, `args` `{"skipBase": true}` when G0b is done. G5 to G8 build side by side.
+1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When commits of J1 still come in or files change, the first account is still at work: wait, two writers in the same files destroy work.
+2. When nobody works any more: `bash tools/check.sh`. Files without a commit are half finished work of J1. Repair them, do not throw them away, test them (`t_toys`, `t_slapstick`), commit.
+3. **Finish J1**: Workflow tool, `scriptPath` `docs/plans/workflows/join_one.js`, `args` `{"only": "join", "weak": "<what is open, from the lines above and from round_one_reports.md>"}`. Done when `check.sh`, `t_boot` (also with `--ui --mind`), `t_goat`, `t_stunt`, `t_slapstick`, `t_run`, `t_toys` and the old tests are ok, and somebody has looked at pictures of a long run.
+4. **Round two with one call**: `scriptPath` `docs/plans/workflows/round_two.js`, `args` `{"skipBase": true}`. G5 to G8 build side by side, about three hours, about 50 percent of a five-hour limit. Afterwards let Codex hunt for bugs again (`docs/reviews/brief_codex_bugs.md` is the brief that worked well, change the commit in it), then join again.
 5. G9 (`docs/briefs/G9.md`): the first ten minutes, nothing breaks, speed and a new Windows build. Three packages.
 6. Round three: `docs/briefs/G10.md` to `G14.md` (under the doors, three in the morning, the rival cat, nine lives, the deed to the house). Ideas in full: `docs/plans/G_round3_gemini.md`. Let Codex check these briefs against the code first, as it did for round two.
 7. Then T14 (Gemini looks at pictures and sounds), guest and plumber.
@@ -81,6 +83,8 @@ At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictu
 - `Workspace requires trust approval before starting a session.` It stopped new sessions on 2026-12-22. On 2026-12-23 a new session started without it. If it comes back, only the user can approve the folder. Never edit the trust settings.
 - Gemini answered `Individual quota reached` on 2026-12-23, twice. On 2026-12-24 it works again (65 percent of its week left in the morning).
 - Codex: `gpt-6.2-astra` is refused with a ChatGPT account, `gpt-6-astra` works.
+- `t_mind --only=scenes`: 3 of 53 fail since round one, the scenes in which Robin watches a slow push (stare). Likely the salad bowl beside the favourite mug on the coffee table. J1 has it on its list.
+- `t_motion`: trot, run and stairs were not ok before the nonsense layer either (knee 50 and 62 degrees, paw 17 mm).
 - `board: sync failed (non-generated conflict or network). Rebase aborted; nothing lost.` The agent board keeps new posts on this PC only.
 - The dots at the edge of the sunlight on the floor come from the soft shadow of the sun. Better quality costs 2.8 ms in a window of 1280 x 720, so it stays.
 
