@@ -4,13 +4,17 @@ extends RefCounted
 ## Moods: calm happy sigh angry (a hissed whisper) scold sleepy baby_talk surprised sad whisper worried laugh busy phone. Signs count: "?" goes up, "!" is stronger, "," and "..." wait.
 ## Noises without words are normal sounds: Sfx.play("sigh" | "gasp" | "laugh" | "giggle" | "yawn" | "snore" | "hum" | "cough" | "sneeze_human" | "pspsps" | "kiss" | "tut", pos).
 ## The line is worked out in the sound thread and starts about 0.05 s later.
+## Somebody else speaks (a loudspeaker, a telephone): Voice.say("Playing: METAL.", &"calm", can, 0.0, Voice.CAN) with the Node3D that speaks as third argument. Everybody has a line of their own, so two can speak at
+## the same time, and only the lines of the human move the lips of the human. Voice.mouth(can) is 0..1 for a ring of light, Voice.hush(can) makes only the can quiet, Voice.speaks(can).
 
 static var cost_ms := 0.0                      ## processor time of the last line, for the tests
 static var made := 0
-static var _open := PackedFloat32Array()       ## [time, how far the mouth is open] of the line that is spoken now
-static var _start := 0.0
+static var _open := {}                         ## speaker -> [start, PackedFloat32Array of time and how far the mouth is open]. All that belongs to the human is under ROBIN
 static var _said := 0                          ## number of the last line that was asked for
 static var _hushed := {}                       ## speaker -> no line up to this number is heard any more
+const ROBIN := 0
+const CAN := {"size": 1.22, "base": 208.0, "room": 0.0, "throat": {"vib": 0.0}}         ## options of a small, polite and even voice out of a loudspeaker
+
 static var _lines := {}                        ## speaker -> handle of the line. Nobody says two things at once
 
 
@@ -40,12 +44,31 @@ static func say(words: String, mood: StringName = &"calm", on: Variant = null, d
 	return _guess(words, mood)
 
 
-## How far the mouth of the speaker is open right now, 0..1. For the face of the human.
-static func mouth() -> float:
-	var t := Time.get_ticks_msec() / 1000.0 - _start
-	for i in range(2, _open.size(), 2):
-		if t < _open[i]: return lerpf(_open[i - 1], _open[i + 1], clampf((t - _open[i - 2]) / maxf(_open[i] - _open[i - 2], 0.001), 0.0, 1.0)) if t >= 0.0 else 0.0
+## How far the mouth of a speaker is open right now, 0..1. Nothing = the human.
+static func mouth(on: Variant = null) -> float:
+	var line: Array = _open.get(_face(on), [])
+	if line.is_empty(): return 0.0
+	var t: float = Time.get_ticks_msec() / 1000.0 - line[0]
+	var o: PackedFloat32Array = line[1]
+	for i in range(2, o.size(), 2):
+		if t < o[i]: return lerpf(o[i - 1], o[i + 1], clampf((t - o[i - 2]) / maxf(o[i] - o[i - 2], 0.001), 0.0, 1.0)) if t >= 0.0 else 0.0
 	return 0.0
+
+
+## Is a line of this speaker heard now?
+static func speaks(on: Variant = null) -> bool:
+	var line: Array = _open.get(_face(on), [])
+	if line.is_empty(): return false
+	var o: PackedFloat32Array = line[1]
+	return o.size() > 1 and Time.get_ticks_msec() / 1000.0 - line[0] < o[o.size() - 2]
+
+
+## Whose lips: the human speaks from a node of its own (its mouth), so everything below World.human is the human.
+static func _face(on: Variant) -> int:
+	if on == null: return ROBIN
+	if typeof(on) != TYPE_OBJECT or not is_instance_valid(on): return -1
+	var h: Node = World.human
+	return ROBIN if is_instance_valid(h) and on is Node and (on == h or h.is_ancestor_of(on)) else (on as Object).get_instance_id()
 
 
 ## Runs once in the sound thread when the game starts, so that the first line is not late.
@@ -58,26 +81,21 @@ static func warm(y: Synth) -> void:
 
 ## Quiet, also with the lines that are still being made. on: as in say, nothing = the human.
 static func hush(on: Variant = null) -> void:
-	_hushed[_who(on)] = _said
+	_hushed[_face(on)] = _said
 	_stop(on)
 
 
 static func _stop(on: Variant) -> void:
-	Sfx.stop(_lines.get(_who(on), 0), 0.12)
-
-
-static func _who(on: Variant) -> int:
-	if on == null: on = World.human
-	return (on as Object).get_instance_id() if on is Object and is_instance_valid(on) else 0
+	_open.erase(_face(on))
+	Sfx.stop(_lines.get(_face(on), 0), 0.12)
 
 
 static func _heard(w: AudioStreamWAV, own: float, at: Variant, db: float, open: PackedFloat32Array, number := 0) -> void:
 	made += 1
-	if typeof(at) == TYPE_OBJECT and not is_instance_valid(at) or number <= _hushed.get(_who(at), -1): return
-	_open = open
-	_start = Time.get_ticks_msec() / 1000.0
+	if typeof(at) == TYPE_OBJECT and not is_instance_valid(at) or number <= _hushed.get(_face(at), -1): return
 	_stop(at)
-	_lines[_who(at)] = Sfx.speak(w, own, -20.0 + db, at)
+	_open[_face(at)] = [Time.get_ticks_msec() / 1000.0, open]
+	_lines[_face(at)] = Sfx.speak(w, own, -20.0 + db, at)
 
 
 static func _mouth(s: Score) -> PackedFloat32Array:

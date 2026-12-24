@@ -330,7 +330,7 @@ func _faults() -> void:
 	var made := Voice.made
 	Voice.say("Hey SMOKEY, blah blah blah blah blah blah, blah blah blah blah")
 	while Voice.made == made: await wait(1)
-	var line: int = Voice._lines.get(robin.get_instance_id(), 0)
+	var line: int = Voice._lines.get(Voice.ROBIN, 0)
 	Voice.hush()
 	await secs(0.5)
 	expect(line != 0 and not Sfx._loops.has(line), "hush() stops the human who speaks")
@@ -338,7 +338,7 @@ func _faults() -> void:
 	Voice.say("Hey SMOKEY, blah blah blah blah blah blah, blah blah blah blah")
 	Voice.hush()
 	await secs(0.8)
-	line = Voice._lines.get(robin.get_instance_id(), 0)
+	line = Voice._lines.get(Voice.ROBIN, 0)
 	expect(not Sfx._loops.has(line), "also a line that is still being made")
 	# music goes on while many lines are made
 	var m: Music = World.main.get_node("Music")
