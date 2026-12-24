@@ -25,6 +25,8 @@ var _hint_way := 0.0
 var _hint_wait := 3.0
 var _wait := 0.0
 var _news: Array = []            ## [words, small words] of notices that wait: a wish came true, something came into the house
+const KEYS_X := 300.0            ## from the middle of the screen to the keys
+const KEYS_LOW := 872.0          ## the lowest one
 var _news_left := 0.0
 
 
@@ -85,12 +87,12 @@ func think(words: String, seconds: float) -> void:
 	if not visible: return
 	if is_instance_valid(_thought): _thought.queue_free()
 	_thought = Ink.new(words, 38.0, Ink.CHALK, Ink.PEN, {"wide": 900.0, "align": 0.5, "weight": 1.2}).outlined()
-	_thought.position = Vector2(-_thought.size.x * 0.5, 1052.0 - _thought.size.y)
 	_low.add_child(_thought)
+	_keep_apart()
 	var t := _thought.create_tween()
 	t.tween_interval(maxf(seconds, 2.0 + words.length() * 0.055))
 	t.tween_property(_thought, ^"modulate:a", 0.0, 0.5)
-	t.tween_callback(_thought.queue_free)
+	t.tween_callback(_go.bind(_thought))
 	_thought.write_in(minf(words.length() * 0.018, 0.9))
 
 
@@ -100,12 +102,30 @@ func say(words: String, mood: StringName, _at: Vector3) -> void:
 	if is_instance_valid(_said): _said.queue_free()
 	var tint: Color = {&"angry": Color(1.0, 0.80, 0.62), &"happy": Color(1.0, 0.92, 0.62), &"baby_talk": Color(1.0, 0.86, 0.90)}.get(mood, Color(1.0, 0.94, 0.74))
 	_said = Ink.new(heard(words), 40.0, tint, Ink.PEN, {"wide": 1000.0, "align": 0.5, "weight": 1.35, "pale": Color(0.78, 0.76, 0.74)}).outlined()
-	_said.position = Vector2(-_said.size.x * 0.5, 996.0 - _said.size.y)
 	_low.add_child(_said)
+	_keep_apart()
 	var t := _said.create_tween()
 	t.tween_interval(1.8 + words.length() * 0.06)
 	t.tween_property(_said, ^"modulate:a", 0.0, 0.4)
-	t.tween_callback(_said.queue_free)
+	t.tween_callback(_go.bind(_said))
+
+
+func _go(words: Ink) -> void:
+	words.queue_free()
+	_keep_apart()
+
+
+## From below: the thought, what Robin says, the keys. A long line pushes up what stands above it, a short one moves nothing.
+func _keep_apart() -> void:
+	var top := 1002.0
+	var keys := KEYS_LOW
+	for w: Variant in [_thought, _said]:
+		if not is_instance_valid(w) or (w as Ink).is_queued_for_deletion(): continue
+		var i := w as Ink
+		i.position = Vector2(-i.size.x * 0.5, (1052.0 if w == _thought else top - 6.0) - i.size.y)
+		top = minf(top, i.position.y)
+		if i.size.x * 0.5 > KEYS_X - 20.0: keys = minf(keys, i.position.y - 54.0)
+	_line_up(keys)
 
 
 static func heard(words: String) -> String:
@@ -227,7 +247,7 @@ func _find_prompts() -> void:
 		if _prompts.has(a): continue
 		_prompts[a] = [want[a], _prompt(a, want[a])]
 		changed = true
-	if changed: _line_up()
+	if changed: _keep_apart()
 
 
 static func _name(n: Node) -> String: return String((n as Prop).kind).replace("_", " ") if n is Prop else "thing"
@@ -257,11 +277,10 @@ func _prompt(action: String, words: String) -> Control:
 
 
 ## One below the other at the right side of the cat, so the cat itself stays free.
-func _line_up() -> void:
-	var y := 872.0
+func _line_up(y: float) -> void:
 	for a: String in ["zoomies", "paw", "mouth", "use", "hint"]:
 		if not _prompts.has(a): continue
-		(_prompts[a][1] as Control).position = Vector2(300.0, y)
+		(_prompts[a][1] as Control).position = Vector2(KEYS_X, y)
 		y -= 56.0
 
 

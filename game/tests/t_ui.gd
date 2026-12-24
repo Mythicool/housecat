@@ -8,6 +8,7 @@ func go() -> void:
 	if only.has("pages"): await pages()
 	if only.has("game"): await game()
 	if only.has("play"): await play()
+	if only.has("apart"): await apart()
 	if only.has("loading"): await loading()
 	if only.has("leave"): await leave()
 
@@ -175,6 +176,49 @@ func play() -> void:
 		await wait(4)
 	paste("ui_play_%d" % get_window().size.y, list, 2)
 	expect(list.size() == 7, "all pages were drawn")
+
+
+## The words of Robin, the thought and the keys never lie over each other: every line of Robin, as heard on the first day and when all words are known, with three keys and a long thought. Needs --ui.
+func apart() -> void:
+	var hud: Control = (World.ui as Ui).hud
+	World.sim.alive = true
+	World.set_state(&"playing")
+	World.sim.needs.frozen = true
+	await secs(2.0)
+	hud.set_process(false)                                            # it would look for the real keys
+	hud.new_keys()
+	for a: Array in [["zoomies", "Zoomies!"], ["mouth", "Take the detergent bottle"], ["use", "Curl up on the warm towels"]]: hud._prompts[a[0]] = [a[1], hud._prompt(a[0], a[1])]
+	var bad: Array[String] = []
+	var most := 0.0
+	var longest := ""
+	var n := 0
+	for thought: String in ["", "The water in the bowl is from today. You want the water in the glass. Robin forgets the important things."]:
+		if thought != "": hud.think(thought, 60.0)
+		for list: Array in MindWords.LINES.values():
+			for l: Array in list:
+				for words: String in [MindWords.line(l[2]), String(l[2]).to_upper()]:
+					hud.say(words, &"calm", Vector3.ZERO)
+					n += 1
+					var boxes: Array[Rect2] = [Rect2(hud._said.position, hud._said.size)]
+					if is_instance_valid(hud._thought): boxes.append(Rect2(hud._thought.position, hud._thought.size))
+					for a: String in hud._prompts: boxes.append(Rect2(hud._prompts[a][1].position, hud._prompts[a][1].size))
+					for i in boxes.size(): for k in i: if boxes[i].intersects(boxes[k]) and bad.size() < 8: bad.append("%s: %s and %s" % [words.left(50), boxes[k], boxes[i]])
+					if boxes[0].size.y * 5000.0 + boxes[0].size.x > most:
+						most = boxes[0].size.y * 5000.0 + boxes[0].size.x
+						longest = words
+			if n % 40 < 4: await wait(1)
+	expect(bad.is_empty(), "%d lines of Robin, nothing overlaps %s" % [n, "; ".join(bad)])
+	hud.say(longest, &"calm", Vector3.ZERO)
+	await secs(1.2)
+	var film: Array[Image] = [await picture(1280)]
+	hud._go(hud._thought)
+	hud.say("oh no SMOKEY not the good mug OFF the TABLE!", &"angry", Vector3.ZERO)
+	await secs(0.6)
+	film.append(await picture(1280))
+	hud._go(hud._said)
+	await wait(2)
+	expect((hud._prompts["zoomies"][1] as Control).position.y == hud.KEYS_LOW, "the keys go back to their place")
+	paste("ui_apart_%d" % get_window().size.y, film, 1)
 
 
 ## The loading screen at three moments.
