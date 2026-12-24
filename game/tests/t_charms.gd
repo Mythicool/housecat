@@ -205,22 +205,27 @@ func _way_tub() -> void:
 
 ## Over the coats is a shelf for hats, and from there it is one hop to the door.
 func _way_door() -> void:
-	await stand(Vector3(1.35, 0.02, 1.9), -PI * 0.5)
-	for i in 4:
-		await up_to(Vector3(2.17, 1.94, 1.95), 0.5, 1)
-		if cat.global_position.y > 1.9: break
+	for again in 3:                                  # who falls off, climbs up again
 		await stand(Vector3(1.35, 0.02, 1.9), -PI * 0.5)
-	await bot.go(Vector3(2.22, 0, 1.63), 0.05, false, 2.0)
-	print("        on the shelf: %s" % cat.global_position.snappedf(0.01))
-	await bot.look_at(Vector3(2.25, 2.2, -0.5))          # over the edge into nothing: a free hop
-	hold("forward")
-	hold("jump")
-	var near := 9.0
-	for i in 80:
-		near = minf(near, (cat.global_position + Vector3.UP * 0.16).distance_to(charms.bells.by_id("door").place()))
-		if has("door") or cat.global_position.y < 0.3: break
-		await bot.ticks()
-	print("        came as near as %.2f m, %s" % [near, cat.leap.kind])
+		for i in 4:
+			await up_to(Vector3(2.17, 1.94, 1.95), 0.5, 1)
+			if cat.global_position.y > 1.9: break
+			await stand(Vector3(1.35, 0.02, 1.9), -PI * 0.5)
+		await bot.go(Vector3(2.22, 0, 1.70), 0.05, false, 2.0)
+		print("        on the shelf: %s" % cat.global_position.snappedf(0.01))
+		if cat.global_position.y < 1.9: continue
+		await bot.look_at(Vector3(2.25, 2.2, -0.5))          # over the edge into nothing: a free hop
+		hold("forward")
+		hold("jump")
+		var near := 9.0
+		for i in 80:
+			near = minf(near, (cat.global_position + Vector3.UP * 0.16).distance_to(charms.bells.by_id("door").place()))
+			if has("door") or cat.global_position.y < 0.3: break
+			await bot.ticks()
+		print("        came as near as %.2f m, %s" % [near, cat.leap.kind])
+		bot.let_go_all()
+		if has("door"): return
+		await bot.ticks(40)
 
 
 # =====================================================================  helpers
