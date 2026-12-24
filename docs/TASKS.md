@@ -24,6 +24,6 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | done: 24 real faults, 23 repaired, first start still freezes 3 s (sound 3) |
 | T18 | Loose ends of the second round: stutter at the first break, loaf pose, cat in full sun, blanket, speed of set pieces. See `docs/briefs/T18.md` | see brief | T12 T16 T17 | done. Open: one line in `prop.gd` against things that fly through walls (T13 knows), freeze at the first start |
 
-## Who works now (2026-12-23, 21:35)
-Nobody. T13 needs a third session, the order is at the end of its brief.
+## Who works now (2026-12-23, evening)
+T13, third session: first five minutes, real play, speed, Codex, export. All others have ended.
 The sessions of this project on the other account must not go on: their work was finished here. A session that wakes up and is not named here stops and tells the user.

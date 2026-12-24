@@ -7,19 +7,20 @@ It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The
 
 On 2026-12-23 the user changed the Claude account in the middle of the work and said: "resume from where the project was interrupted and its various agents. you should add 2 more claude agents with specific tasks to go off and work on their own improvement projects". So agents may work side by side, each with a brief of its own.
 
-## Where it stands (2026-12-23, 21:35)
-- The game is whole: house with seven rooms, the cat, all sound, 359 loose things, ten set pieces, Robin with a mind, needs, score, wishes, plans, diary, saving, title, menus, settings, and three special events (bath day, vet, baking). T18, the loose ends, is done.
-- Not proven: more than half of the wishes, the first five minutes, long play in real time, the speed since T09 and T10. That is T13, second session.
+## Where it stands (2026-12-23, evening)
+- The game is whole: house with seven rooms, the cat, all sound, 359 loose things, ten set pieces, Robin with a mind, needs, score, wishes, plans, diary, saving, title, menus, settings, and three special events (bath day, vet, baking).
+- Only proven wishes reach the note of the player (`WishList.PROVEN`): all 93 small ones and 14 of 15 big plans.
+- Not proven: the first five minutes, long play in real time, the speed since T09 and T10. That is T13, third session.
 - Missing: guest and plumber, outside reviews (T14). The first start freezes for about 3 s.
 
 ## Who works now
-T13, second session ("Housecat T13b"), brief `docs/briefs/T13.md`: STATE and the order at its end. The sessions of this project on the other account must not go on.
+T13, third session ("Housecat T13c"), brief `docs/briefs/T13.md`: STATE and the order at its end. The sessions of this project on the other account must not go on.
 
-## Windows build (2026-12-23, 21:29, commit 57968b0)
+## Windows build (2026-12-23, evening, commit 55d003c)
 `build/Housecat/Housecat.exe`, 107 MB, not in git. `bash tools/export.sh` builds it from the last commit, `bash tools/play_build.sh` plays it: 4 ok. Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next 3 steps
-1. When T13b ends: check its result against its brief, then build and play a new Windows version. If it ended early, start a fresh session with the same brief.
+1. When T13c ends: check its result against its brief, then build and play a new Windows version. If it ended early, start a fresh session with the same brief.
 2. Ask what the user thinks after playing it. That decides what comes next.
 3. T14: reviews by Codex (code) and Gemini (pictures, sounds). Gemini had no allowance left on 2026-12-23, and `ask_gemini.sh` was refused a permission once.
 Stop at 80 percent of the weekly limit (75 on 2026-12-23 in the evening, it renews on 2026-12-28), the user needs the rest.
