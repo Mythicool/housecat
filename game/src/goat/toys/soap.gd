@@ -93,7 +93,7 @@ func _physics_process(dt: float) -> void:
 	_look += 1
 	if cat.velocity.length_squared() < 0.3: return
 	if _rest <= 0.0:
-		if _look % 60 == 0 or _soaps.is_empty(): _soaps = Props.all.filter(func(p: Prop) -> bool: return is_instance_valid(p) and p.kind in SOAPS)
+		if _look % 15 == 0 or _soaps.is_empty(): _soaps = Props.all.filter(func(p: Prop) -> bool: return is_instance_valid(p) and p.kind in SOAPS)
 		for q: Variant in _soaps:
 			if not is_instance_valid(q): continue
 			var p := q as Prop
