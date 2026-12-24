@@ -16,7 +16,9 @@ var _last := {}                  ## aim or thing -> time of the last try
 var r := RandomNumberGenerator.new()
 var log_it := false
 var doors_opened := 0
+var wish_room: StringName = &""  ## where a thing has to go
 var wish := {}                   ## the wish that it works on, for things that have to be done in a special way
+var short := false               ## long ways over the floor begin close to their end: for the proof of single wishes, where the walk is not the question
 var trace := false               ## tells every stroke of the paw
 
 
@@ -127,12 +129,12 @@ func for_event(event: String, when := {}) -> Array:
 					if tag in ["eyes", "seen"] and robin: room = Plan.room_at(robin.global_position)
 					var p_ := _prop(&"", room, k == "broke", k == "spilled", 1.1 if tag == "high" else 0.25)
 					return [&"push", p_]
+				"scratched": return [&"claw", false]
 				"tv_on": return [&"step_on", _prop(&"remote")]
-				"tv_paw": return [&"step_on", _prop(&"remote")] if Television.now == null or not Television.now.is_on else [&"use", _use_at(Television.now)]
+				"tv_paw": return [&"step_on", _prop(&"remote")] if Television.now == null or not Television.now.is_on else [&"tv", null]
 				"record_on", "scratch": return [&"use", _use_at(RecordPlayer.now)]
-				"tap_on": return [&"use", _use_at(RunningTap.all.pick_random())]
+				"tap_on": return [&"tap", false]
 				"opened": return [&"use", _use("open " + (p[2] if p.size() > 2 else ""))]
-				"scratched": return [&"use", _use("scratch")]
 				"drank": return [&"use", _use("drink from")]
 				"tree_shake": return [&"tree", null]
 				"curtain_claws", "curtain_ring", "curtain_down": return [&"curtain", null]
@@ -140,32 +142,37 @@ func for_event(event: String, when := {}) -> Array:
 				"paper", "paper_all": return [&"paper", null]
 			return [&"use", _use(k)]
 		"fell": return [&"push", _prop(StringName(k))]
-		"carry", "drop": return [&"steal", _prop(StringName(k)) if k != "" else null]
+		"carry", "drop":
+			wish_room = StringName(p[2]) if p.size() > 2 else &""
+			var what := _prop(StringName(k), &"", false, false, 0.25, 1.1) if k != "" else null
+			return [] if k != "" and what == null else [&"steal", what]
 		"nap": return [&"nap", k]
 		"zoom": return [&"zoom", null]
 		"chain", "points": return [&"push", null]
 		"meow": return [&"meow", when.get("room", k)]
-		"room": return [&"tour", null]
+		"room": return [&"tour", wish.get("seen", [])]
 		"c":
 			match k:
 				"ride": return [&"robot", null]
-				"scratch_post": return [&"use", _use("post")]
-				"knead": return [&"use", _use("knead")]
+				"scratch_post": return [&"claw", true]
+				"knead": return [&"knead", null]
 				"purr", "": return [&"rest", null]
 				"gift": return [&"gift", null]
 		"d":
 			match k:
 				"groom": return [&"wash", null]
-				"jump", "wall_kick": return [&"high", null]
+				"jump": return [&"jumps", null]
+				"wall_kick": return [&"kick", null]
 				"pounce", "pounce_hit": return [&"hunt", null]
-				"tap_drink": return [&"use", _use("drink from the tap")]
+				"tap_drink": return [&"tap", true]
 			return [&"use", _use(k)]
 		"hr": return [&"tease", null]
 		"sec":
 			match k:
-				"high", "top": return [&"high", null]
-				"warm": return [&"nap", ""]
-				"near", "eyes": return [&"tease", null]
+				"high", "top": return [&"high", 1.25 if k == "high" else 1.9]
+				"warm": return [&"rest_on", "warm"]
+				"near": return [&"follow", null]
+				"eyes": return [&"stare", null]
 				"sneak": return [&"sneak", null]
 				"hidden": return [&"hide", null]
 			return [&"rest", null]
@@ -189,6 +196,8 @@ func _use(words := "") -> Interact:
 		var text := (i.prompt + " " + String(i.verb)).to_lower()
 		if words != "" and not _all_in(words, text): continue
 		var s := r.randf() * 3.0 - i.global_position.distance_to(cat.global_position) * 0.25 - _tired(i.get_instance_id(), 400.0) * 3.0
+		if i is Uses.Open and ((i as Uses.Open).leaf.amount > 0.05 or (i as Uses.Open).leaf.locked): continue
+		if i is Uses.Open and i.global_position.y > 0.4: s -= 4.0             # from the floor it is easier
 		if s > top:
 			top = s
 			best = i
@@ -211,20 +220,22 @@ func _use_at(n: Node3D) -> Interact:
 	return best
 
 
-func _prop(kind: StringName = &"", room: StringName = &"", breaks := false, holds := false, least := 0.25) -> Prop:
-	var best: Prop = null
-	var top := -INF
+func _prop(kind: StringName = &"", room: StringName = &"", breaks := false, holds := false, least := 0.25, most := 1.7) -> Prop:
+	var list := []
 	for p in Props.all:
 		if not is_instance_valid(p) or p.is_broken or p.carried or kind != &"" and p.kind != kind: continue
 		var y := p.global_position.y
-		if kind == &"" and (y < least or y > 1.7): continue
+		if kind == &"" and y < least or y > most: continue
 		if room != &"" and Plan.room_at(p.global_position) != room: continue
 		if breaks and p.breaks_at <= 0.0 or holds and p.holds == &"": continue
-		var s := r.randf() * 3.0 - p.global_position.distance_to(cat.global_position) * 0.35 - _tired(p.get_instance_id(), 300.0) * 3.0
-		if s > top:
-			top = s
-			best = p
-	return best
+		list.append([r.randf() * 3.0 - clampf(p.mass - 0.35, 0.0, 1.0) * 3.0 - p.global_position.distance_to(cat.global_position) * 0.35 - _tired(p.get_instance_id(), 300.0) * 3.0, p])
+	list.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	for l: Array in list.slice(0, 10):                             # a person takes the thing that stands near the edge
+		_way_out(l[1])
+		if (l[1] as Prop).global_position.y > 0.2: l[0] -= clampf(_edge - 0.12, 0.0, 0.7) * 4.0
+	list = list.slice(0, 10)
+	list.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	return list[0][1] if list else null
 
 
 # =====================================================================  ways
@@ -237,7 +248,9 @@ func walk_to(p: Vector3, near := 0.15, run := false) -> bool:
 		var goal := robin.map.near(p, 1.5) if robin and robin.map else p
 		if goal == Vector3.INF: goal = p
 		var route := robin.map.way(cat.global_position, goal) if robin and robin.map else null
+		if route == null and robin and robin.map: return false
 		var ok := true
+		if route and short: _begin_near(route.points)
 		if route:
 			for i in range(1, route.points.size()):
 				ok = await walk(route.points[i], 0.18, run)
@@ -251,6 +264,21 @@ func walk_to(p: Vector3, near := 0.15, run := false) -> bool:
 		if held() or over(): return false
 		if not await _out_of_here(): await tap("jump")
 	return false
+
+
+## The way starts two metres before its end.
+func _begin_near(points: PackedVector3Array) -> void:
+	var left := 2.0
+	for i in range(points.size() - 1, 0, -1):
+		var d := points[i].distance_to(points[i - 1])
+		if d < left:
+			left -= d
+			continue
+		var p := points[i].lerp(points[i - 1], left / d)
+		if i > 1 or p.distance_to(cat.global_position) > 1.0:
+			cat.teleport(Vector3(p.x, 0.01, p.z), yaw_to(p, points[i]))
+			for k in range(1, i): points[k] = p
+		return
 
 
 ## Shut in behind a door: a person sees the words on the screen and presses the key.
@@ -391,6 +419,7 @@ func _do_use(i: Variant) -> bool:
 	var p := u.global_position
 	if u.spot != Transform3D.IDENTITY and u.spot.origin.distance_to(p) < 1.0: p = u.spot.origin
 	if not await reach(p, 0.12): return false
+	if p.y > 0.2: await _step(p)
 	var use := cat.get_node("Use") as CatUse
 	for k in 6:
 		if over() or not is_instance_valid(i): return false
@@ -402,7 +431,8 @@ func _do_use(i: Variant) -> bool:
 			lost_ways.append("%s %s at %s: not offered at %s (rests: %s), but %s" % [u.verb, u.prompt, CatWatch.v(u.global_position), CatWatch.v(cat.global_position), cat.acts.rest, _name(use.best) if use.best else "nothing"])
 			return false
 		var q := u.global_position
-		await walk(Vector3(q.x, 0, q.z) + Vector3.FORWARD.rotated(Vector3.UP, r.randf() * TAU) * (0.05 + 0.06 * k), 0.08, false, 1.0)
+		if p.y > 0.2: await _step(p if k == 0 else q + Vector3.FORWARD.rotated(Vector3.UP, r.randf() * TAU) * 0.22)
+		else: await walk(Vector3(q.x, 0, q.z) + Vector3.FORWARD.rotated(Vector3.UP, r.randf() * TAU) * (0.05 + 0.06 * k), 0.08, false, 1.0)
 	if not is_instance_valid(i): return false
 	aim = "use " + u.prompt
 	await tap("use")
@@ -428,7 +458,8 @@ func _do_push(what: Variant) -> bool:
 		cat.energy_burst = 1.0                                     # the test does not wait for it
 		await tap("zoomies")
 	var tries := 0
-	var to := now + 16.0
+	var eyes: bool = wish.get("when", {}).get("tag", "") == "eyes"
+	var to := now + 24.0
 	while now < to and not over() and not held() and is_instance_valid(p) and not p.is_broken and p.global_position.y > y - 0.15 and cat.global_position.y > y - 0.45:
 		var out := _way_out(p)
 		if trace: print("      %6.1f  %s, cat %s looks %s, way out %s, paw at %s, edge %s" % [now, CatWatch.v(p.global_position), CatWatch.v(cat.global_position), CatWatch.v(cat.ahead()), CatWatch.v(out), _name(paw.target), cat.at_edge])
@@ -444,7 +475,10 @@ func _do_push(what: Variant) -> bool:
 			await _face(p.global_position)
 		if slow:
 			t.hold("paw")
-			await until(func() -> bool: return not is_instance_valid(p) or p.global_position.y < y - 0.15, 2.4)
+			await until(func() -> bool:
+				if eyes and robin: nudge_view(yaw_to(cat.global_position, robin.global_position), -0.1, 0.3)          # the paw works, the eyes are somewhere else
+				return not is_instance_valid(p) or p.global_position.y < y - 0.15 or p.is_broken, 6.0 if eyes else 2.4)
+			if eyes: await pause_for(0.4)
 			t.release("paw")
 			await pause_for(0.15)
 		else: await tap("paw", 0.08)
@@ -479,10 +513,14 @@ func _face(p: Vector3) -> void:
 	await ticks(8)
 
 
+var _edge := 9.0                 ## how far the edge is, from the last _way_out()
+
+
 ## Flat direction from a thing to the nearest edge of what it stands on.
 func _way_out(p: Prop) -> Vector3:
 	var best := cat.ahead()
 	var least := 9.0
+	_edge = 9.0
 	for i in 12:
 		var d := Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 12.0)
 		for far: float in [0.12, 0.2, 0.3, 0.42, 0.6, 0.8]:
@@ -492,6 +530,7 @@ func _way_out(p: Prop) -> Vector3:
 			if cat.ray(at, at + Vector3.DOWN * 0.3, World.L_WORLD | World.L_FURNITURE).is_empty():
 				if far < least:
 					least = far
+					_edge = far
 					best = d
 				break
 	return best
@@ -510,7 +549,11 @@ func _do_steal(what: Variant) -> bool:
 	if p == null: return false
 	_last[p.get_instance_id()] = now
 	aim = "steal " + String(p.kind)
-	if not await reach(p.global_position, 0.24): return false
+	if p.global_position.y > 0.2 and Plan.room_at(p.global_position) == &"bath" and p.global_position.y < 0.3:      # over the rim of the tub
+		if not await get_up(Vector3(p.global_position.x + 0.35, 0.55, p.global_position.z), 0.6): return false
+		await look_at(p.global_position)
+		await leap()
+	elif not await reach(p.global_position, 0.24): return false
 	var m := cat.get_node("Mouth") as CatMouth
 	for k in 5:
 		if not is_instance_valid(p) or over() or held(): return false
@@ -520,14 +563,34 @@ func _do_steal(what: Variant) -> bool:
 		await pause_for(0.7)
 		if cat.holding: break
 	if cat.holding == null: return false
-	var room := robin.global_position if robin and r.randf() < 0.4 else Vector3(-3.0 + r.randf_range(-2, 2), 0, 1.5)
+	if wish_room != &"" and Plan.ROOMS.has(wish_room):
+		await walk_to(_middle(wish_room), 0.8, true)
+		await tap("mouth")
+		await pause_for(0.5)
+		return cat.holding == null
+	var room := robin.global_position if robin and (aim_gift or r.randf() < 0.4) else Vector3(-3.0 + r.randf_range(-2, 2), 0, 1.5)
 	await walk_to(room, 0.6, true)
 	await tap("mouth")
 	await pause_for(0.5)
 	return cat.holding == null
 
 
+var aim_gift := false
+
+
+func _middle(room: StringName) -> Vector3:
+	var c: Vector2 = (Plan.ROOMS[room] as Rect2).get_center()
+	return Vector3(c.x, 0, c.y)
+
+
 func _do_gift(_a: Variant) -> bool:
+	aim_gift = true
+	var ok := await _bring()
+	aim_gift = false
+	return ok
+
+
+func _bring() -> bool:
 	for p in Props.all: if is_instance_valid(p) and p.is_toy and p.can_carry and p.global_position.y < 0.3: return await _do_steal(p)
 	return await _do_steal(null)
 
@@ -608,10 +671,12 @@ func _do_tease(_a: Variant) -> bool:
 
 func _do_nap(place: Variant) -> bool:
 	if str(place) == "bed.": place = "your bed"
+	elif str(place) == "bed": place = "on the bed"
 	var i := _use("curl " + (str(place).trim_suffix(".") if place else ""))
 	if i == null: i = _use("sleep " + (str(place) if place else ""))
 	if i: aim = "nap: " + i.prompt
 	if i and await reach(i.global_position, 0.12):
+		if i.global_position.y > 0.2: await _step(i.global_position)
 		await look_at(i.global_position)
 		await pause_for(0.3)
 		await tap("use")
@@ -657,6 +722,35 @@ func _do_hide(_a: Variant) -> bool:
 	return cat.is_hidden()
 
 
+## Sits on a soft place, awake.
+func _do_rest_on(words: Variant) -> bool:
+	var i := _use("curl " + str(words))
+	if i == null or not await reach(i.global_position, 0.12): return false
+	await _step(i.global_position)
+	await tap("rest")
+	await pause_for(minf(36.0, ends - now))
+	return cat.acts.is_still()
+
+
+## The birds behind the glass: onto the furniture in front of it.
+func _do_tv(_a: Variant) -> bool:
+	var tv := Television.now
+	var in_front := tv.global_transform * Vector3(-0.2, -0.1, 0.13)
+	var h := cat.ray(in_front, in_front + Vector3.DOWN * 0.7)
+	if h.is_empty() or not await get_up(h.position, 0.7): return false
+	var use := cat.get_node("Use") as CatUse
+	for i in 6:
+		await _step(h.position)
+		await look_at(tv.global_transform * Vector3(0, -0.15, 0))
+		await pause_for(0.3)
+		if use.best is PawUse:
+			await tap("use")
+			await pause_for(1.0)
+			return true
+	lost_ways.append("birds: not offered, cat at %s, wanted %s" % [CatWatch.v(cat.global_position), CatWatch.v(h.position)])
+	return false
+
+
 func _do_wash(_a: Variant) -> bool:
 	await tap("groom")
 	await pause_for(6.0)
@@ -680,17 +774,145 @@ func _do_sneak(_a: Variant) -> bool:
 	return ok
 
 
-func _do_tour(_a: Variant) -> bool:
+func _do_tour(seen: Variant) -> bool:
+	if seen is Array and not wish.is_empty():
+		for room: StringName in Plan.ROOMS: if room != &"entry" and not (seen as Array).has("room:%s" % room) and _tired(room, 40.0) < 0.1:
+			_last[room] = now
+			return await walk_to(_middle(room), 0.6, true)
 	var rooms: Array[Vector3] = [Vector3(-3.4, 0, -2.6), Vector3(-0.4, 0, -3.2), Vector3(1.6, 0, -3.2), Vector3(4.6, 0, -2.6), Vector3(1.4, 0, 2.0), Vector3(-3.0, 0, 1.6), Vector3(3.4, 0, 0.6)]
 	return await walk_to(rooms[r.randi() % rooms.size()], 0.5, r.randf() < 0.5)
 
 
-func _do_high(_a: Variant) -> bool:
-	var p := _prop()
-	if p == null: return false
-	var ok := await get_up(p.global_position)
-	if ok: await pause_for(3.0)
-	return ok
+## The highest places of the house: first onto something lower beside them, then the big jump.
+func _do_high(high: Variant) -> bool:
+	var most: float = high if high else 1.0
+	var ways: Array = [[Vector3(-2.0, 1.80, -3.0)], [Vector3(-6.25, 0.93, 1.95), Vector3(-6.25, 1.47, 1.95)], [Vector3(-3.0, 0.92, -4.6), Vector3(-2.0, 1.80, -3.0)]]
+	if most > 1.8: ways = [[Vector3(2.8, 0.85, 4.6), Vector3(2.95, 2.19, 3.1)], [Vector3(4.2, 0.62, 2.0), Vector3(2.95, 2.19, 2.5)]]
+	var way: Array = ways[r.randi() % ways.size()]
+	if not await get_up(way[0], 0.7): return false
+	for p: Vector3 in way.slice(1):
+		for i in 5:
+			if cat.global_position.y > p.y - 0.2: break
+			await look_at(p)
+			await pause_for(0.3)
+			var s := cat.finder.spot
+			if s and s.now().y > cat.global_position.y + 0.3: await leap()
+			else: await _step(cat.global_position.lerp(Vector3(p.x, cat.global_position.y, p.z), 0.3))
+	if cat.global_position.y > most:
+		await tap("rest")
+		await pause_for(minf(ends - now - 1.0, 32.0))
+		return true
+	lost_ways.append("high: only %s, wanted %s" % [CatWatch.v(cat.global_position), CatWatch.v(way[-1])])
+	return false
+
+
+func _do_jumps(_a: Variant) -> bool:
+	for i in 12: await leap()
+	return true
+
+
+## At full speed against a wall, with a hop.
+func _do_kick(_a: Variant) -> bool:
+	cat.energy_burst = 1.0
+	await walk_to(Vector3(-1.2, 0, -1.7), 0.4)
+	await tap("zoomies")
+	await walk(Vector3(3.6, 0, -1.7), 0.2, true, 0.7)
+	return true
+
+
+## Claws: a post, or something that is not a post. Stands in front of it until the words are on the screen.
+func _do_claw(post: Variant) -> bool:
+	var list := []
+	for n: Node in World.stage.find_children("*", "CollisionObject3D", true, false):
+		var b := n as CollisionObject3D
+		if b is Prop or b.is_in_group(&"climbable") != bool(post) or Interact.marked(b, &"scratch") == null or b.shape_owner_get_owner(0) == null: continue
+		list.append([_tired(b.get_instance_id(), 300.0) * 4.0 + b.global_position.distance_to(cat.global_position) * 0.3 + r.randf(), b])
+	list.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var use := cat.get_node("Use") as CatUse
+	for l: Array in list.slice(0, 5):
+		var b := l[1] as CollisionObject3D
+		_last[b.get_instance_id()] = now
+		var mid: Vector3 = (b.shape_owner_get_owner(b.get_shape_owners()[0]) as Node3D).global_position if b.get_shape_owners() else b.global_position
+		for i in 12:
+			var out := Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 12.0)
+			var q := Vector3(mid.x, 0, mid.z) + out * 0.75
+			var hit := cat.ray(q + Vector3.UP * 0.2, Vector3(mid.x, 0.2, mid.z))
+			if hit.is_empty() or hit.collider != b or robin.map.near(q, 0.3) == Vector3.INF: continue
+			if not await walk_to(q, 0.15): continue
+			var stand: Vector3 = hit.position
+			await walk(Vector3(stand.x, 0, stand.z), 0.2, false, 0.8)
+			await _face(stand)
+			await pause_for(0.3)
+			if use.best and use.best.verb == &"scratch":
+				aim = "claws on %s" % CatWatch._name(b)
+				await tap("use")
+				await pause_for(4.0)
+				return true
+	lost_ways.append("claws: nothing offered, %d things with marks" % list.size())
+	return false
+
+
+## Opens a tap that is shut, and drinks from it.
+func _do_tap(drink: Variant) -> bool:
+	var tap_: RunningTap = null
+	for x in RunningTap.all: if is_instance_valid(x) and not x.is_bed and not (tap_ and _tired(tap_.get_instance_id(), 200.0) <= _tired(x.get_instance_id(), 200.0)): tap_ = x
+	if tap_ == null: return false
+	_last[tap_.get_instance_id()] = now
+	aim = "tap in %s" % Plan.room_at(tap_.global_position)
+	var foot := tap_.global_transform * Vector3(0, -tap_.bottom, 0)
+	if not await get_up(foot, 0.7): return false
+	var use := cat.get_node("Use") as CatUse
+	for i in 10:
+		if over() or held(): break
+		await look_at(tap_.global_position)
+		await pause_for(0.3)
+		if use.best is RunningTap.Drink:
+			if tap_.is_on and not drink: return true
+			var was := tap_.is_on
+			await tap("use")
+			await pause_for(6.0 if was else 1.5)
+			if was or tap_.is_on and not drink: return true
+		else: await _step(foot + Vector3.FORWARD.rotated(Vector3.UP, r.randf() * TAU) * 0.27)
+	lost_ways.append("%s: not offered, cat at %s, tap at %s" % [aim, CatWatch.v(cat.global_position), CatWatch.v(foot)])
+	return false
+
+
+func _do_knead(_a: Variant) -> bool:
+	var use := cat.get_node("Use") as CatUse
+	for bed in [Vector3(4.95, 0.62, 0.75), Vector3(4.6, 0.62, 0.4)]:
+		if not await get_up(bed): continue
+		for i in 8:
+			await pause_for(0.3)
+			if use.best and use.best.verb == &"knead":
+				await tap("use")
+				await pause_for(8.0)
+				return true
+			await _step(cat.global_position + Vector3.FORWARD.rotated(Vector3.UP, r.randf() * TAU) * 0.3)
+	return false
+
+
+## Right behind the feet of Robin, and round them when they stand.
+func _do_follow(_a: Variant) -> bool:
+	if robin == null: return false
+	if not await walk_to(robin.global_position, 1.0): return false
+	while not over() and not held() and ends - now > 5.0:
+		var from := cat.global_position - robin.global_position
+		from.y = 0.0
+		await walk(robin.global_position + from.normalized().rotated(Vector3.UP, 0.7) * 0.75, 0.15, false, 0.6)
+	return true
+
+
+## Sits before Robin and looks into the eyes.
+func _do_stare(_a: Variant) -> bool:
+	if robin == null: return false
+	var front := robin.global_position - robin.global_basis.z * 2.2
+	var q := robin.map.near(Vector3(front.x, 0, front.z), 1.5)
+	if q == Vector3.INF or not await walk_to(q, 0.3): return false
+	var to := now + 14.0
+	while now < to and not held():
+		await look_at(robin.global_position + Vector3.UP * 1.3)
+		await ticks(6)
+	return true
 
 
 func _do_meow(room: Variant) -> bool:
@@ -704,7 +926,11 @@ func _do_meow(room: Variant) -> bool:
 
 
 func _do_hunt(_a: Variant) -> bool:
+	var toy: Prop = null
+	for p in Props.all: if is_instance_valid(p) and p.is_toy and p.global_position.y < 0.15 and (toy == null or p.global_position.distance_to(cat.global_position) < toy.global_position.distance_to(cat.global_position)): toy = p
+	if toy: await walk_to(toy.global_position + (cat.global_position - toy.global_position).normalized() * 0.9, 0.3)
 	for i in 3:
+		if is_instance_valid(toy): await look_at(toy.global_position)
 		t.hold("stalk")
 		await pause_for(1.0)
 		t.release("stalk")
@@ -728,7 +954,7 @@ func _do_walk_on(what: Variant) -> bool:
 	var at := Vector3.INF
 	for l in PawPlaces._list:
 		var n := l.node as Node3D
-		if n and (Plan.room_at(n.global_position) == &"living") == (what == "piano"): at = n.global_position
+		if n and (n is LivingPiano) == (what == "piano") and (what == "piano" or Plan.room_at(n.global_position) == &"office"): at = n.global_transform * (l.box as AABB).get_center()
 	if at == Vector3.INF or not await get_up(at): return false
 	for i in 16: await _step(at + Vector3(r.randf_range(-0.3, 0.3), 0, r.randf_range(-0.1, 0.1)))
 	return true

@@ -19,6 +19,7 @@ static func place() -> void:
 		if not h.is_empty(): at.origin.y = (h.position as Vector3).y
 		n.spot = at
 		n.prompt = d.words
+		if String(d.words).ends_with("the box"): n.rank = 1.4         # its walls can be scratched, but a box is for sleeping
 		n.put_on(World.stage, at.origin + Vector3.UP * 0.05, d.wide)
 	for n in _leaves(World.stage): Open.new(n)
 	for d: Door in World.house.find_children("*", "Door", true, false) if World.house else []: if d.title != &"front": Hook.new(d)

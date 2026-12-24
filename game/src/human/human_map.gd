@@ -138,6 +138,22 @@ func _fill_grid(start: Vector3) -> void:
 	_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	_grid.update()
 	_grid.fill_solid_region(_grid.region)
+	var list := _reach(start)
+	if list.size() * CELL * CELL < 4.0:                      # Robin sits on a chair, and the floor cannot be reached from the middle of it
+		var other := _reach(Vector3(0.6, 0.0, -1.7))         # the hall, every room opens to it
+		if other.size() > list.size(): list = other
+	for i in list:
+		var r := _room[i]
+		if r < LEAST: continue
+		var id := Vector2i(i % _w, i / _w)
+		_grid.set_point_solid(id, false)
+		var narrow := maxf(EASY - r, 0.0) / (EASY - LEAST)
+		_grid.set_point_weight_scale(id, EAGER * (1.0 + 3.0 * narrow * narrow))
+	free_cells = list.size()
+
+
+## All cells that one can walk to from here.
+func _reach(start: Vector3) -> PackedInt32Array:
 	var seen := PackedByteArray()
 	seen.resize(_w * _h)
 	var c := _cell(start)
@@ -147,18 +163,12 @@ func _fill_grid(start: Vector3) -> void:
 	while k < list.size():
 		var i := list[k]
 		k += 1
-		var r := _room[i]
-		if r >= LEAST:
-			var id := Vector2i(i % _w, i / _w)
-			_grid.set_point_solid(id, false)
-			var narrow := maxf(EASY - r, 0.0) / (EASY - LEAST)
-			_grid.set_point_weight_scale(id, EAGER * (1.0 + 3.0 * narrow * narrow))
-		elif k > 1: continue
+		if _room[i] < LEAST and k > 1: continue
 		for n: int in [i - 1, i + 1, i - _w, i + _w]:
 			if seen[n] == 0:
 				seen[n] = 1
 				if _room[n] >= LEAST: list.append(n)
-	free_cells = list.size()
+	return list
 
 
 # --- asking it ---

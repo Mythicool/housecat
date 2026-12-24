@@ -128,7 +128,7 @@ func is_hidden() -> bool:
 
 
 func is_warm() -> bool:
-	return is_instance_valid(floor_body) and floor_body.has_meta("warm") or is_instance_valid(acts.what) and acts.what.has_meta("warm")
+	return is_instance_valid(floor_body) and Interact.marked(floor_body, &"warm") != null or is_instance_valid(acts.what) and acts.what.has_meta("warm")
 
 
 ## Starts an action such as eat or drink. what: an Interact, or null for something done on the spot. The cat walks to what.spot first.

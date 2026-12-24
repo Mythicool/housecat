@@ -54,6 +54,7 @@ func go() -> void:
 		get_viewport().disable_3d = true
 		Engine.physics_ticks_per_second = 180
 		Engine.time_scale = 3.0
+	bot.short = World.args.has("short")
 	var part := World.arg("only")
 	if part != "":
 		await call("_part_" + part)
@@ -250,7 +251,7 @@ func ticks_(n: int) -> void:
 	for i in n: await get_tree().physics_frame
 
 
-## Every wish, played with keys by the bot until it comes true. --share=2/6 plays the second sixth, --wish=mug,box only these, --big the big plans that nothing else proves.
+## Every wish, played with keys by the bot until it comes true. --share=2/6 plays the second sixth, --wish=mug,box only these, --big the big plans that nothing else proves. --short: ways begin two metres before their end.
 func _part_wishes() -> void:
 	var rows: Array = WishList.BIG if World.args.has("big") else WishList.SMALL
 	var share := World.arg("share", "1/1").split("/")
@@ -281,11 +282,16 @@ func _part_wishes() -> void:
 		while not w.done and seconds - from < most:
 			tries += 1
 			World.clock.set_time(maxf(World.clock.hour, hour)) if World.clock.hour > hour + 1.4 else World.clock.set_time(World.clock.hour)
+			bot.wish = w
 			var a := bot.for_event(row[2], c)
 			if a.is_empty(): break
 			bot.ends = seconds + 45.0
 			bot.wish = w
-			await bot.call("_do_" + String(a[0]), a[1])
+			var began := seconds
+			if String(row[2]) == "zoom": cat.energy_burst = 1.0          # nobody waits here until the cat has slept
+			var words := WholeBot._name(a[1])
+			var ok: bool = await bot.call("_do_" + String(a[0]), a[1])
+			if bot.log_it: print("        %s %s %s, %.0f s, cat at %s %s, has %d" % [a[0], words, "ok" if ok else "NOT", seconds - began, CatWatch.v(cat.global_position), cat.pose, w.have])
 			bot.let_go_all()
 			if World.state == &"paused": await bot._press_real("pause")
 			await bot.pause_for(0.6)

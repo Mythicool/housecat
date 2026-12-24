@@ -82,9 +82,10 @@ func hear(event: String, amount := 1, tags: Array = []) -> void:
 
 
 func _count(w: Dictionary, event: String, amount: int, tags: Array) -> void:
+	if event == "nap:floor" and w.event == "nap": return                    # a floor is not a soft place
 	if w.done or event != w.event and not event.begins_with(w.event + ":"): return
 	var c: Dictionary = w.when
-	if c.has("tag") and not tags.has(c.tag): return
+	if c.has("tag") and not tags.has(c.tag) and not (c.tag == "seen" and tags.has("eyes")): return         # who looks back is seen as well
 	if c.has("room") and last_room != StringName(c.room): return
 	if c.has("activity") and (World.human == null or str(World.human.get("activity")) != c.activity): return
 	if c.has("hours"):

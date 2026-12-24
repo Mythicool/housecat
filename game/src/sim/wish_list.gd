@@ -40,8 +40,8 @@ const SMALL := [
 	# --- soft and warm
 	["bed", "Sleep in the big bed. In the middle", "nap:bed", 1, {}], ["box", "Sleep in a box. It is a rule", "nap:box", 1, {}], ["basin", "Be liquid in the white bowl", "nap:basin", 1, {}], ["towels", "Sleep on fresh towels. Leave hair", "nap:towels", 1, {}],
 	["window", "Sleep beside the winter", "nap:window", 1, {}], ["armchair", "Steal the best chair while it is empty", "nap:armchair", 1, {}], ["ownbed", "Use your own bed. Surprise everyone", "nap:bed.", 1, {}],
-	["knead", "Bake some bread on something soft", "c:knead", 4, {}], ["purr", "Run the small engine", "c:purr", 3, {}], ["warm", "Sit on something warm for a minute", "sec:warm", 60, {}], ["hide", "Do not exist for a minute", "sec:hidden", 60, {}],
-	["still", "Do nothing for two minutes. Do it well", "sec:still", 120, {}], ["wash", "Wash yourself, for no reason", "d:groom", 1, {}], ["litter", "Dig a hole and fill it. Important work", "d:litter", 1, {}], ["eat", "Eat, and complain about it", "d:eat", 1, {}],
+	["knead", "Bake some bread on something soft", "c:knead", 4, {}], ["purr", "Run the small engine", "c:purr", 3, {}], ["warm", "Sit on something warm for half a minute", "sec:warm", 30, {}], ["hide", "Do not exist for half a minute", "sec:hidden", 30, {}],
+	["still", "Do nothing for a whole minute. Do it well", "sec:still", 60, {}], ["wash", "Wash yourself, for no reason", "d:groom", 1, {}], ["litter", "Dig a hole and fill it. Important work", "d:litter", 1, {}], ["eat", "Eat, and complain about it", "d:eat", 1, {}],
 	# --- hunting and mouth
 	["mouse", "Carry the toy mouse around and be loud about it", "carry:toy_mouse", 1, {}], ["sock", "Steal a sock", "carry:sock", 1, {}], ["sockbed", "Bring a sock to the bedroom. Or home, depends", "drop:sock:bedroom", 1, {}],
 	["hairtie", "The hair tie is yours. By law", "carry:hair_tie", 1, {}], ["steal3", "Move three small things that are not yours", "carry", 3, {"each": true}], ["pounce", "Attack five times without a reason", "d:pounce", 5, {}],

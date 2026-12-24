@@ -28,6 +28,9 @@ func _part_map() -> void:
 	var map := HumanMap.new(World.stage, robin.global_position)
 	print("  map %.0f ms, %d shapes, %d free cells of %d" % [map.cost_ms, map.shapes, map.free_cells, map._w * map._h])
 	expect(map.cost_ms < 500.0, "the map takes less than 0.5 s")
+	for seat: Vector3 in [Vector3(4.95, 0.6, 0.75), Vector3(4.5, 0.5, -4.7)]:
+		var other := HumanMap.new(World.stage, seat)
+		expect(other.free_cells > map.free_cells * 0.95, "a Robin who lies or sits at %s knows the whole floor as well (%d cells)" % [seat, other.free_cells])
 	map.picture().save_png(dir.path_join("map.png"))
 	var names: Array = Plan.stations.keys()
 	var most := 0.0
