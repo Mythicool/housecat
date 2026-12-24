@@ -4,7 +4,7 @@ extends CatBench
 ## In the house:  the same with --mods=core,gen,house,props,cat
 ## part:  --only=flip,flop,pop,speed,bounce,walls,slide,camera,ride,random,cost       other random keys: --seed=7
 
-const GYM_PARTS := ["flip", "flop", "pop", "throws", "speed", "bounce", "walls", "slide", "camera", "ride", "random", "cost", "film", "try"]
+const GYM_PARTS := ["flip", "flop", "pop", "throws", "speed", "bounce", "walls", "slide", "camera", "ride", "chain", "random", "cost", "film", "try"]
 
 var cat: Cat
 var bot: CatBot
@@ -130,6 +130,7 @@ func _test_flop() -> void:
 	for i in 6: await press("flop", 0.05)
 	await bot.ticks(3)
 	expect(cat.mode != Cat.Mode.FLOP and await on_paws(1.0), "six quick keys end on the paws")
+	if not in_gym: return
 	# out of a run
 	await stand(home, 0.0)
 	hold("forward")
@@ -143,16 +144,15 @@ func _test_flop() -> void:
 	await bot.ticks(100)
 	var far := cat.global_position.distance_to(p)
 	expect(cat.mode == Cat.Mode.FLOP and far > 0.7 and far < 4.0, "limp at %.1f m/s it tumbles on for %.1f m" % [v, far])
-	if in_gym:
-		await stand(Vector3(0, 0.02, 0))
-		cat.launch(Vector3(0, 6, 0))
-		await bot.ticks(8)
-		await press("flop", 0.03)
-		await bot.ticks(4)
-		expect(cat.mode == Cat.Mode.FLOP and cat.global_position.y > 0.4, "limp in the air")
-		await press("jump", 0.03)
-		expect(cat.mode == Cat.Mode.FALL, "the jump key gives the bones back in the air")
-		await on_paws()
+	await stand(Vector3(0, 0.02, 0))
+	cat.launch(Vector3(0, 6, 0))
+	await bot.ticks(8)
+	await press("flop", 0.03)
+	await bot.ticks(4)
+	expect(cat.mode == Cat.Mode.FLOP and cat.global_position.y > 0.4, "limp in the air")
+	await press("jump", 0.03)
+	expect(cat.mode == Cat.Mode.FALL, "the jump key gives the bones back in the air")
+	await on_paws()
 
 
 func _test_pop() -> void:
@@ -398,6 +398,40 @@ func _test_slide() -> void:
 		expect(m > 2.4 and m < 5.5 and count(&"slide") == 1, "it slides %.1f m: %s" % [m, tricks])
 
 
+# --- one after the other, without a pause ---
+
+func _test_chain() -> void:
+	if not in_gym: return
+	var gym: GymRoom = World.stage.get_node("Gym")
+	var top := await _soft()
+	var wall := gym.box(Vector3(0.1, 2.6, 2.0), Vector3(-2.55, 1.3, 0.3), Color.GRAY, &"stone", World.L_WORLD)
+	var more := gym.box(Vector3(2.6, 0.5, 2.0), Vector3(-5.7, 0.25, 0.3), Color(0.5, 0.6, 0.8), &"fabric")
+	more.set_meta("bounce", 1.0)
+	await stand(top + Vector3(0.5, 0.02, 0), -PI * 0.5)
+	cat.launch(Vector3(1.5, 5.5, 0), &"test")
+	await bot.ticks(4)
+	cat.stunt.flop_key()                         # limp. The keys themselves are tested elsewhere, here every tick counts
+	await bot.ticks(3)
+	var was_limp := cat.mode == Cat.Mode.FLOP
+	cat._jump_wait = Cat.BUFFER                  # bones back
+	await bot.ticks(3)
+	cat._jump_wait = Cat.BUFFER                  # off the wall
+	await bot.ticks(3)
+	var kicked := count(&"wall_kick")
+	hold("stalk")                                # over
+	await bot.until(func() -> bool: return count(&"flip") > 0, 1.5)
+	release("stalk")
+	hold("jump")                                 # and up from the bed
+	await bot.until(func() -> bool: return count(&"bounce") > 0, 2.0)
+	release("jump")
+	await bot.ticks(3)
+	cat.stunt.flop_key()
+	expect(was_limp and kicked == 1 and count(&"flip") >= 1 and count(&"bounce") >= 1 and cat.mode == Cat.Mode.FLOP, "limp, wall, flip, bed, limp in one flight: %s" % [tricks.map(func(t: Array) -> String: return t[1])])
+	wall.queue_free()
+	more.queue_free()
+	World.stage.get_node("Gym/Soft").queue_free()
+
+
 # --- riding ---
 
 class Tray extends Node3D:
@@ -512,6 +546,7 @@ func _test_random() -> void:
 			if not cat.global_position.is_finite() or cat.global_position.y < -0.3: bad += 1
 			if rng.randf() < 0.01:                      # now and then: back on the paws within a second
 				bot.let_go_all()
+				await wait(2)                       # keys that are still on their way
 				await bot.ticks(2)
 				if cat.mode == Cat.Mode.FLOP: cat.stunt.flop_key()
 				var ok := await bot.until(func() -> bool: return cat.mode in [Cat.Mode.GROUND, Cat.Mode.CLIMB], 1.4)
