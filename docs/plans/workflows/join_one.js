@@ -37,9 +37,12 @@ const base = `You build the shared base G0b of the game Housecat (Godot 4.7.2, G
 You are not quite alone: the agent J1 repairs round one at the same moment in src/goat, src/sim, src/ui, src/human (not mind.gd), cat_motion_flop.gd and in the tests of G1 to G4. Do not touch these.
 ${rules}`
 
+// args: { only: 'base' } or { only: 'join' } starts one of the two, { weak: '...' } hands over what round one itself called weak
+const only = args && args.only
+const state = only === 'base' ? '\nRight now G2 (src/human) and G4 (src/goat/toys and their furniture) of round one are still finishing their last tests and writing their STATE. Begin with the hooks in src/cat, src/props, src/house, src/audio and src/core. Touch src/human/mind.gd last, and look at git status before: when it is changed by somebody else, wait for the commit.' : ''
 phase('Join')
 const [j, b] = await parallel([
-  () => agent(join, { label: 'J1 join round one', phase: 'Join', schema: REPORT, effort: 'high' }),
-  () => agent(base, { label: 'G0b shared hooks', phase: 'Join', schema: REPORT, effort: 'high' }),
+  () => only === 'base' ? null : agent(join, { label: 'J1 join round one', phase: 'Join', schema: REPORT, effort: 'high' }),
+  () => only === 'join' ? null : agent(base + state, { label: 'G0b shared hooks', phase: 'Join', schema: REPORT, effort: 'high' }),
 ])
 return { J1: j, G0b: b }
