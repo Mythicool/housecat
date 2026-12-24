@@ -1,5 +1,17 @@
 # Diary (newest first)
 
+## 2026-12-24, J1 join of round one
+- Built: a run shows new sums and its paper grows into rows. A limp cat gets up with one key or wriggles away. The jump key held on a bed bounces. The toaster lands the cat on the cupboards. The coffee leaves the mug as a tongue. A cat on its head keeps out of the ceiling.
+- Built: the box has a free way out of the office, opens a half open door before it, gets help to the middle of a doorway, and a jerk when it is wedged.
+- Repaired: the ten faults of the first review by Codex, and all nine of the second one (`docs/reviews/join_codex.md`). Every one of the nine was real. Each has a check in `t_goat`, `t_run` or `t_toys` that is red on e28577c and green now.
+- The nine: Robin took a claimed thing, a run that ends in the menu counted for no wish, a scene whose module is gone held Robin for up to 75 s, a second scene with the same name replaced the first, the box tore a door out of Robin's hand, a wedged box got no jerk, floating ate the spin of a launch, an aimed jump against a door sent no `hit_wall`, words that grow left the paper.
+- `t_slapstick --only=careful` was a fault of the test. In the first second nothing hits Robin, and they slipped on a ball that `vanish()` had only hidden. The care of Robin is as it was.
+- `t_mind --only=scenes --list=stare,spared` is green since the salad bowl stands away from the mug (2734e89).
+- Two more tests were red by themselves: `t_props` left its camera in the living room, and the slow tail in `t_stunt` was measured by the clock of a busy computer.
+- Proof: `t_boot --ui --mind`, `t_goat --mind`, `t_run`, `t_toys` (sled, robin), `t_slapstick` (scene careful chase rodeo), `t_mind` (put_back wipe stare spared carry), `t_sim`, `t_props` (play hands), `t_stunt` (slow) ok.
+- Not run after the join: `t_ui`, `t_set`, `t_sound`, `t_shadows`, `t_gym`, exit and sway, the last part of `t_use`. The set was stopped at 10:39 to free the places. Speed was not measured again.
+- Lesson: `Prop.vanish()` hides a thing, it stays solid. Use `queue_free()` when it must be gone.
+
 ## 2026-12-24, G0b shared base for round two
 - Built: `HumanMind.add_scene`, `cat.weight pace_by look hit_wall`, `CatFloat` (hover, free, hang), `prop.claim unclaim`, `Bus.spells_end` (node `Spells`), `Bus.morning` (in `Clock`, saved), `World.light.mood`, a second speaker in `Voice`. One line of code for each: STATE in `docs/briefs/G0b.md`.
 - Decision: `cat.pace_by`, not `cat.pace(...)`: the needs already write a variable of that name.

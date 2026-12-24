@@ -35,4 +35,4 @@ All eight hooks are in and tested: `TAG=x bash tools/gd.sh 200 --resolution 320x
 | Voice | `Voice.say("Playing: METAL.", &"calm", can, 0.0, Voice.CAN)` (`can`: a Node3D), `Voice.mouth(can)` 0..1 for the ring of light, `Voice.speaks(can)`, `Voice.hush(can)`. The words on the screen are not sent: `Bus.human_said` |
 - The end of all spells: floating and moods end by themselves. Weight, pace, look, `slick light_bones rubber` and claims are given back by who has set them, because a chicken in the mouth stays there through a pause.
 - Floating counts as busy (`cat.is_busy()`), `cat.mode` is `Cat.Mode.FLOAT`.
-- J1 has taught the run, slow motion and the office chair `Mode.FLOAT` and `cat.weight`. Still open: `ToyBody` tidies up at midnight, not at `Bus.morning`. Robin's hands do not call `claim`, they only respect it. `t_mind --only=scenes`: stare and spared fail, before G0b too.
+- J1 has taught the run, slow motion and the office chair `Mode.FLOAT` and `cat.weight`. Still open: `ToyBody` tidies up at midnight, not at `Bus.morning`. Robin's hands do not call `claim`, they only respect it. (`t_mind --only=scenes`, stare and spared, is green since J1.)

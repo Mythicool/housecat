@@ -30,7 +30,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | G3 | The judge: runs, strip of paper, slow motion, records, dares, wishes, diary, hints | `src/goat/tricks`, `src/sim`, `src/ui` | G0 | done |
 | G4 | Toaster, cucumber, office chair, box sled, salad bowl | `src/goat/toys`, their furniture | G0 | done, see STATE in `docs/briefs/G4.md` |
 | G0b | Shared base for round two: scenes from outside, weight, pace, floating, claimed things, end of all spells, moods of the light, a second voice | core, one hook in each module | G1 to G4 | done |
-| J1 | Join round one: ten bugs of Codex (repaired), weak points of the four packages, the whole test set, film, speed | `src/goat`, `src/sim`, `src/ui`, tests | G1 to G4 | running |
+| J1 | Join round one: ten and nine bugs of Codex (repaired), weak points of the four packages, the whole test set, film, speed | `src/goat`, `src/sim`, `src/ui`, tests | G1 to G4 | done, see the log. A part of the old test set was not run |
 | G5 | Bite and do not let go, swat in the air and at full speed, tablecloth | `cat_paw.gd`, `cat_mouth.gd` | G1 | running |
 | G6 | Nine lost bells and six charms | `src/goat/charms` | G1 G3 | running |
 | G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | running |

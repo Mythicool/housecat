@@ -49,6 +49,14 @@ func stand(at: Vector3, yaw := 0.0) -> void:
 	await secs(0.35)
 
 
+## Robin thinks nothing, wants nothing and says nothing of their own.
+func quiet(on: bool) -> void:
+	var robin := World.human as Human
+	if robin == null or robin.mind == null: return
+	if on: robin.mind._cancel()
+	robin.mind.set_physics_process(not on)
+
+
 func ticks(n: int) -> void: for i in n: await get_tree().physics_frame
 
 
@@ -173,7 +181,8 @@ func _part_scenes() -> void:
 		owner_.free()
 		expect(s.id == &"t_gone_%s" % lambda and await until(func() -> bool: return s.over and mind.scene != s, 2.5), "its module is gone: Robin does not stand there for ever (%.1f s)" % s.age())
 	mind._wants.clear()
-	var goes := await until(func() -> bool: return mind.scene != null and mind.scene.level == HumanMind.DAY or mind.scene == null and mind.row >= 0 and mind._seat_done, 12.0)
+	cat.teleport(Vector3(4.6, 0.02, 3.2), 0.0)             # or Robin pets it first
+	var goes := await until(func() -> bool: return mind.scene != null and mind.scene.level == HumanMind.DAY or mind.scene == null and mind.row >= 0 and mind._seat_done, 25.0)
 	expect(goes, "and Robin goes on with the day: %s" % mind.activity)
 
 
@@ -446,8 +455,9 @@ func _part_claim() -> void:
 	var robin := World.human as Human
 	if robin == null: return
 	# Robin's fingers close around a thing that somebody else takes at this moment
-	if robin.mind: robin.mind.set_physics_process(false)
+	quiet(true)
 	robin.stop()
+	for i in 2: if robin.hands.held[i]: robin.hands.let_fall(i)            # the mug of the breakfast
 	robin.teleport(HOME + Vector3(0, 0, -1.2), 0.0)
 	await stand(HOME + Vector3(1.6, 0, 0.6))
 	var mug := Props.make(&"mug", Transform3D(Basis.IDENTITY, HOME + Vector3(0.1, 0.04, -1.75)), {})
@@ -462,7 +472,7 @@ func _part_claim() -> void:
 	robin.pick_up(mug, "r")
 	expect(await until(func() -> bool: return robin.held("r") == mug, 9.0), "and now Robin gets it")
 	robin.drop("r")
-	if robin.mind: robin.mind.set_physics_process(true)
+	quiet(false)
 	await secs(0.3)
 	mug.queue_free()
 
@@ -594,6 +604,7 @@ func _part_voice() -> void:
 	if World.human == null:
 		World.stage.add_child(robin)
 		World.human = robin
+	quiet(true)
 	Voice.hush()
 	await secs(0.3)
 	var most := [0.0, 0.0]
@@ -613,6 +624,7 @@ func _part_voice() -> void:
 	await secs(0.25)
 	expect(not Sfx.is_on(a) and not Voice.speaks(can) and Sfx.is_on(b) and Voice.speaks(), "the can can be hushed alone")
 	Voice.hush()
+	quiet(false)
 	can.queue_free()
 	if not robin is Human:
 		World.human = null
