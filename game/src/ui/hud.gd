@@ -37,6 +37,8 @@ var _hint_wait := 2.0
 var _hint_up := 0.0              ## how long it stands there
 var _hint_off := 0.0             ## how long it does not fit any more
 var _hint_next := {}             ## id -> when it may come back
+var _open: Array = []            ## ids that are not understood yet
+var _open_left := 0.0
 var _way := 0.0                  ## metres on foot
 var _ran := 0.0
 var _awake := 0.0
@@ -438,7 +440,11 @@ func _teach(dt: float) -> void:
 	if cat.mode == Cat.Mode.GROUND:
 		_way += absf(cat.speed) * dt
 		_ran = _ran + dt if cat.running and absf(cat.speed) > 1.6 else 0.0
-	for id: String in HINTS: if _learned(id) == 0 and _understood(id): _hint_done(id)
+	_open_left -= dt
+	if _open_left <= 0.0:                                # what is still to be learned, looked up once a second
+		_open_left = 1.0
+		_open = HINTS.keys().filter(func(id: String) -> bool: return _learned(id) == 0)
+	for id: String in _open: if _understood(id) and _learned(id) == 0: _hint_done(id)
 	if not Cfg.v("game/hints"):
 		_hint = ""
 		return
@@ -464,7 +470,7 @@ func _teach(dt: float) -> void:
 
 func _best_hint(more_than: float) -> String:
 	var best := ""
-	for id: String in HINTS:
+	for id: String in _open:
 		if id == _hint or _learned(id) > 0 or _learned("seen_" + id) >= (3 if id in GOAT else 2) or _awake < float(_hint_next.get(id, 0.0)): continue
 		var f := _fits(id)
 		if f > more_than:

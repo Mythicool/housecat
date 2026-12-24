@@ -20,6 +20,8 @@ var _busy := false
 var _tries := 0
 var _next_try := 0.0
 var _seen := 0.0
+var _cost := 0
+var _ticks := 0
 
 
 func go() -> void:
@@ -65,6 +67,8 @@ func _physics_process(dt: float) -> void:
 		var cam := get_viewport().get_camera_3d()
 		var p: Vector3 = robin.motion.head_at()
 		if cam.is_position_in_frustum(p) and World.ray(cam.global_position, p, World.L_WORLD | World.L_FURNITURE).is_empty(): at("Robin seen", "%.1f m away" % cam.global_position.distance_to(p))
+	_cost += hud.cost_usec
+	_ticks += 1
 	if FirstDay.me and FirstDay.me.stood: at("Robin's mug stands there")
 	_watch_hint()
 
@@ -224,6 +228,7 @@ func until_(test: Callable) -> void:
 
 
 func _judge() -> void:
+	print("    the screen costs %.3f ms on average" % (_cost / 1000.0 / maxi(_ticks, 1)))
 	var t := func(what: String) -> float: return first.get(what, 999.0)
 	expect(t.call("Robin seen") < 20.0, "Robin is seen after %.1f s" % t.call("Robin seen"))
 	expect(minf(t.call("crime"), minf(t.call("trick"), t.call("slip"))) < 60.0, "something funny after %.1f s" % minf(t.call("crime"), t.call("trick")))
