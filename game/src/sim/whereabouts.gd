@@ -7,7 +7,7 @@ const MOST := 3                  ## more marks than that help nobody
 const GOODS := ["m", "m:broke", "m:fell", "m:spilled"]
 ## The beginning of an event -> how the prompt of the thing to use begins (small letters), and the word on the mark
 const USES := {"m:drank": ["drink from the glass", "a glass"], "m:paper": ["unroll", "paper"], "m:paper_all": ["unroll", "paper"], "d:drink:water": ["drink the tree", "water"], "d:litter": ["use the litter", "sand"], "d:eat": ["eat", "food"], "m:opened": ["open", ""], "c:knead": ["curl up on the bed", "something soft"],
-	"nap:bed.": ["curl up in your bed", "your bed"], "nap:bed": ["curl up on the bed", "the bed"], "nap:box": ["curl up in the box", "a box"], "nap:basin": ["curl up in the basin", "the basin"], "nap:towels": ["curl up on the warm", "warm towels"],
+	"nap:bed.": ["curl up in your bed", "your bed"], "nap:bed": ["curl up on the bed", "the bed"], "nap:box": ["get in the box", "a box"], "nap:basin": ["curl up in the basin", "the basin"], "nap:towels": ["curl up on the warm", "warm towels"],
 	"nap:window": ["curl up by the window", "winter"], "nap:armchair": ["curl up in the armchair", "the chair"], "nap": ["curl up", "a soft place"], "d:drink": ["drink", "water"], "sec:warm": ["curl up on the warm", "warm"]}
 
 
@@ -27,7 +27,7 @@ static func _all(event: String, when: Dictionary) -> Array:
 	if event == "launch:cucumber": return _things(&"cucumber", &"", false, false, -1.0)
 	if event == "launch:toaster": return _room(&"kitchen")
 	if event == "t:chair": return _room(&"office")
-	if event == "t:sled": return _uses("curl up in the box", "a box")
+	if event == "t:sled": return _uses("get in the box", "a box")
 	if p[0] in ["t", "launch", "run", "wash", "dare", "secret"]: return []
 	if p[0] in ["m", "c"]:
 		match p[1]:

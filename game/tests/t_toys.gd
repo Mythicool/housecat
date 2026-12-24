@@ -352,10 +352,15 @@ func _sled() -> void:
 	b._put(b.home)                                        # the chair may have met it
 	expect(not b.awake and b.is_home(), "the box stands in the office")
 	await stand(b.global_position + Vector3(-0.03, 0.02, -0.60), PI)
-	expect(words() == "Curl up in the box", "in front of it: %s" % words())
+	expect(words() == "Get in the box", "in front of it: %s" % words())
 	await press("use")
-	await secs(4.0)
-	expect(cat.pose == &"sleep" and not b.awake, "it sleeps in it as before")
+	await secs(1.6)
+	expect(cat.mode == Cat.Mode.RIDE and b.rider == cat, "it sits in it, ready to paddle")
+	hold("rest")
+	await secs(1.6)
+	release("rest")
+	await secs(1.0)
+	expect(cat.pose == &"sleep" and b.rider == null, "the rest key sleeps in it")
 	hold("forward")
 	World.cam.yaw = 0.12                                  # past the chair, or the cat hits it and falls back into the box
 	var fast := 0.0

@@ -684,6 +684,7 @@ func _do_nap(place: Variant) -> bool:
 	elif str(place) == "bed.": place = "your bed"
 	elif str(place) == "bed": place = "on the bed"
 	var i: Interact = place if place is Interact else _use("curl " + (str(place).trim_suffix(".") if place else ""))
+	if i == null: i = _use("get in the " + (str(place) if place else ""))
 	if i == null: i = _use("sleep " + (str(place) if place else ""))
 	if i: aim = "nap: " + i.prompt
 	if i and await reach(i.global_position, 0.12):
@@ -694,7 +695,7 @@ func _do_nap(place: Variant) -> bool:
 		await until(func() -> bool: return cat.pose == &"sleep" or not cat.acts.is_busy(), 6.0)
 	if cat.pose != &"sleep":
 		t.hold("rest")
-		await pause_for(0.8)
+		await pause_for(0.8 if cat.mode != Cat.Mode.RIDE else 1.8)          # in a box it sits ready to paddle first
 		t.release("rest")
 	var h: float = World.clock.hour
 	await pause_for(r.randf_range(4.0, 7.0) if wish.is_empty() else 9.0)

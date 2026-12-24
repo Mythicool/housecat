@@ -193,12 +193,31 @@ func notes() -> void:
 	var small := 28.0 if all.size() < 16 else 25.0
 	for w: Dictionary in all: y += _wish(p, w, Vector2(790, y), 700.0, small) + (9.0 if all.size() < 16 else 6.0)
 	p.button("Back to work", Vector2(70, 840), ui.go_on)
-	if Tricks.me and (World.clock.day > 1 or not Tricks.me.records.rooms.is_empty() or not Tricks.me.dares.done.is_empty()): p.button("Turn the page", Vector2(440, 840), nonsense)
+	if Tricks.me: _tab(p, "Dares and records", 1130.0, nonsense, not Tricks.me.records.rooms.is_empty() and int(s.hints.get("leaf", 0)) == 0)
 	menu.open(p, Vector2(ui.wide * 0.5 - 780.0, 70), -0.4)
+
+
+## A red tab of paper that looks out from behind the sheet at its upper edge. nods: there is something new behind it.
+func _tab(p: Page, words: String, x: float, act: Callable, nods := false) -> void:
+	var r := p.button(words, Vector2(x + 34.0, -50.0), act)
+	r.label.color = Ink.CHALK
+	var t := Paper.new(Vector2(r.size.x + 56.0, 110.0), Paper.NOTE, Paper.TOP, 3.0)
+	t.tint = Color(0.70, 0.13, 0.11)
+	t.position = Vector2(x, -62.0)
+	t.rotation_degrees = 0.8
+	p.add_child(t)
+	p.move_child(t, 0)
+	if not nods: return
+	var w := p.create_tween().set_loops(3).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_SINE)
+	w.tween_interval(0.25)
+	for up: float in [-16.0, 16.0]:
+		w.tween_property(t, ^"position:y", up, 0.13).as_relative()
+		w.parallel().tween_property(r, ^"position:y", up, 0.13).as_relative()
 
 
 ## The second leaf: records, dares, what was found. A quiet cat never needs it.
 func nonsense() -> void:
+	if World.sim: (World.sim as Sim).hints["leaf"] = 1
 	var p := Page.new(Vector2(1560, 930), "Nonsense")
 	p.back = menu.close
 	p.by_tab = true
@@ -321,9 +340,9 @@ func settings() -> void:
 # --- keys ---
 
 const KEYS := [
-	[["forward", "left", "back", "right"], "Walk"], [["run"], "Run"], [["sneak"], "Sneak"], [["jump"], "Jump to where you look, climb"], [["paw"], "Tap: swat. Hold: push slowly"],
-	[["stalk"], "Hold: stalk. Let go: pounce"], [["use"], "Eat, drink, scratch, open, curl up"], [["mouth"], "Take or drop with the mouth"], [["meow"], "Meow"],
-	[["rest"], "Sit, loaf, lie. Hold: sleep"], [["groom"], "Wash. Nothing happened"], [["flop"], "Let go of all bones"], [["charm"], "Tap: the charm. Hold: the next one"], [["stalk"], "In the air: turn over"], [["zoomies"], "Zoomies, when you are full of energy"], [["sense"], "Hold: senses of a cat"], [["view"], "Look through your own eyes"],
+	[["forward", "left", "back", "right"], "Walk"], [["run"], "Run"], [["sneak"], "Sneak. While running: belly slide"], [["jump"], "Jump to where you look. Hold: bounce"], [["paw"], "Tap: swat. Hold: push slowly"],
+	[["stalk"], "Hold: stalk. Let go: pounce"], [["use"], "Eat, drink, scratch, open, curl up"], [["mouth"], "Take or drop. Hold: bite, do not let go"], [["meow"], "Meow"],
+	[["rest"], "Sit, loaf, lie. Hold: sleep"], [["groom"], "Wash. Nothing happened"], [["flop"], "Let go of all bones"], [["charm"], "Tap: the charm. Hold: the next one"], [["stalk", "forward"], "In the air, both: turn over"], [["zoomies"], "Zoomies, when you are full of energy"], [["sense"], "Hold: senses of a cat"], [["view"], "Look through your own eyes"],
 	[["notes"], "Your notes"], [["pause"], "Pause"],
 ]
 
