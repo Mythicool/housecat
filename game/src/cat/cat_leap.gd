@@ -275,12 +275,17 @@ func fall(flat: Vector3, up: float) -> void:
 	cat.yaw = cat.global_basis.get_euler().y if absf(cat.global_basis.z.y) < 0.9 else cat.yaw
 
 
+## Gravity in a free fall. A charm makes it weaker, and so does turning over.
+func pull() -> float:
+	return CatArc.G * lerpf(1.0, 0.45, clampf(cat.light_bones, 0.0, 1.0)) * (CatSpin.FLOAT if cat.stunt.spin.on else 1.0)
+
+
 func _fall(dt: float) -> void:
 	_t += dt
 	coyote -= dt
 	if kind == &"hop" and _vy > 1.0 and _t > 0.05 and _t < 0.14 and not Input.is_action_pressed(&"jump"): _vy *= 0.82      # a short press makes a small hop
-	_vy = maxf(_vy - CatArc.G * dt, -TERMINAL)
-	if cat.wish.length() > 0.2:
+	_vy = maxf(_vy - pull() * dt, -TERMINAL)
+	if cat.wish.length() > 0.2 and not cat.stunt.spin.steers():
 		var most := maxf(_v.length(), 1.3)
 		_v = (_v + cat.wish * 5.0 * dt).limit_length(most)
 		cat.yaw = rotate_toward(cat.yaw, atan2(-cat.wish.x, -cat.wish.z), 3.0 * dt)
@@ -305,7 +310,7 @@ func _fall(dt: float) -> void:
 	cat.crouch = move_toward(cat.crouch, 0.0, dt * 4.0)
 	var under := cat.ray(p + Vector3.UP * 0.05, p + Vector3.DOWN * 4.0, World.SOLID | World.L_PROPS)
 	var deep := 4.0 if under.is_empty() else p.y - float(under.position.y)
-	cat.air_left = (_vy + sqrt(_vy * _vy + 2.0 * CatArc.G * maxf(deep, 0.0))) / CatArc.G
+	cat.air_left = (_vy + sqrt(_vy * _vy + 2.0 * pull() * maxf(deep, 0.0))) / pull()
 	if not cat.jump.is_empty():
 		cat.jump.t = minf(_t / float(cat.jump.time), 1.0)
 		if not under.is_empty(): cat.jump.to = under.position
@@ -318,7 +323,7 @@ func _fall(dt: float) -> void:
 		_still = 0.0
 		if deep < 0.15: touch_down(0.5, 0.0, under.collider)
 		else: cat.teleport(cat._safe[-1].origin, cat.yaw)
-	elif _vy < 1.5 and _t > 0.04: _try_edge()
+	elif _vy < 1.5 and _t > 0.04 and cat.stunt.spin.off() < 0.6: _try_edge()
 	if _t > 4.0: cat.teleport(cat.global_position + Vector3.UP * 0.1, cat.yaw)
 
 
@@ -369,6 +374,7 @@ func kick_off(n: Vector3, into: Vector3) -> bool:
 
 ## Paws on a floor again. fall_speed: metres per second downwards. height: how far the cat came down.
 func touch_down(fall_speed: float, height: float, on: Object = null) -> void:
+	if cat.stunt.lands(fall_speed, height, on): return
 	cat.mode = Cat.Mode.GROUND
 	cat.basis = Basis(Vector3.UP, cat.yaw)
 	cat.ground_move.arrive()

@@ -18,28 +18,45 @@ var by: StringName = &""         ## what threw the cat last, until its paws are 
 var on: Node3D                   ## what it rides on
 var at := Transform3D.IDENTITY   ## the place of the paws, in the space of on
 var how: StringName = &"loaf"    ## the pose while it rides
+var spin: CatSpin                ## turning over in the air
 var _was := Vector3.INF
 
 
 func _init(of: Cat) -> void:
 	cat = of
+	spin = CatSpin.new(of)
 
 
 ## Somebody else moves the cat now: a hand, a teleport.
 func stop() -> void:
 	on = null
 	by = &""
+	spin.reset()
+
+
+## In every tick, before the body moves.
+func before(dt: float) -> void:
+	spin.tick(dt)
+
+
+## The paws are about to touch a floor. True: something else happens instead of a landing.
+func lands(_fall_speed: float, _height: float, _what: Object) -> bool:
+	if rad_to_deg(spin.off()) > CatSpin.CLEAN:
+		Bus.trick.emit(&"splat", "Splat", 15, cat.global_position)
+	by = &""
+	return false
 
 
 # --- thrown ---
 
-func launch(v: Vector3, who: StringName, _spin: Vector2) -> void:
+func launch(v: Vector3, who: StringName, turns: Vector2) -> void:
 	v = v.limit_length(FASTEST)
 	cat.acts.stop()
 	cat.climb.let_go()
 	on = null
 	cat.leap.fall(Vector3(v.x, 0.0, v.z), v.y)
 	by = who
+	spin.give(turns)
 	if cat.camera: cat.camera.kick(clampf(v.length() * 0.03, 0.05, 0.3))
 	Bus.cat_launched.emit(who, v)
 

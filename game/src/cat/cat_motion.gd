@@ -46,6 +46,7 @@ var tail: CatMotionTail
 var face: CatMotionFace
 var claws_out := 0.0
 var shape := PackedVector3Array()                ## the pose of this picture with everything on it
+var root_x := Transform3D.IDENTITY               ## the bone "root" in the space of the cat: how the whole body is turned over (CatSpin) or lies (CatMotionFlop)
 
 ## The numbers of the controller, by the names above. It works 60 times a second, but pictures may come faster. These are smooth in between, like the place of the cat.
 var num := PackedFloat32Array()
@@ -54,7 +55,9 @@ var _num_old := PackedFloat32Array()
 var _num_new := PackedFloat32Array()
 var _num_tick := -1
 var _num_mode := -1
-var _x := Transform3D.IDENTITY
+var _x := Transform3D.IDENTITY                   ## the body as it is drawn
+var _place := Vector3.ZERO                       ## the cat in the last picture
+var _tuck := 0.0                                 ## 1 = rolled up for a turn in the air
 var _t := 0.0
 var _free := PackedByteArray([0, 0, 0, 0])
 var _was_free := PackedByteArray([0, 0, 0, 0])
@@ -113,7 +116,13 @@ func _process(delta: float) -> void:
 	_t += dt
 	var x := cat.get_global_transform_interpolated().orthonormalized()
 	var inv := x.affine_inverse()
-	if _fresh or x.origin.distance_to(_x.origin) > 0.35 + 16.0 * dt: _start_again(x)
+	if _fresh or x.origin.distance_to(_place) > 0.35 + 16.0 * dt: _start_again(x)
+	_place = x.origin
+	_turn_over()
+	var upright := inv
+	if root_x != Transform3D.IDENTITY:
+		x = x * root_x                           # from here on everything lives in the space of the turned body
+		inv = x.affine_inverse()
 	_x = x
 	_read_numbers()
 	gait.tick(cat, num, dt)
@@ -133,7 +142,9 @@ func _process(delta: float) -> void:
 	paws.slant.fill(0.0)
 	match title:
 		&"gather": air.gather(goal, _free, num)
-		&"air": air.fly(goal, _free, num, dt, inv)
+		&"air":
+			air.fly(goal, _free, num, dt, upright)
+			air.tuck(goal, _tuck, dt)
 		&"climb":
 			if cat.mode == Cat.Mode.CLIMB: air.climb(goal, gait)
 			else: air.pull_up(goal, _free, num[REACH])
@@ -159,9 +170,20 @@ func _process(delta: float) -> void:
 	acts.after_trunk(poses.now, dt)
 	_legs()
 	tail.tick(dt, cat, rig, x, inv, shape)
-	rig.write(tail.ids)
+	rig.write(tail.ids, root_x)
 	face.tick(dt, x, shape)
 	cost_usec = Time.get_ticks_usec() - t0
+
+
+## Turns the whole body around its middle, between two ticks as smooth as the way of the cat.
+func _turn_over() -> void:
+	var spin := cat.stunt.spin
+	_tuck = move_toward(_tuck, 1.0 if spin.on or spin.off() > 1.0 else 0.0, get_process_delta_time() / 0.09)
+	if spin.q_was.w > 0.99999 and spin.q.w > 0.99999:
+		root_x = Transform3D.IDENTITY
+		return
+	var q := spin.q_was.slerp(spin.q, Engine.get_physics_interpolation_fraction())
+	root_x = Transform3D(Basis(q), CatMotionAir.MID - q * CatMotionAir.MID)
 
 
 func _read_numbers() -> void:

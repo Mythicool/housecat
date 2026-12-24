@@ -154,6 +154,11 @@ func _rest_tick(dt: float) -> void:
 
 # --- stalk and pounce ---
 
+## The key was used in the air. It has to come up before the cat stalks.
+func key_is_used() -> void:
+	if not cat.stalking: _stalk = maxf(_stalk, 0.001)
+
+
 func _stalk_tick(dt: float) -> void:
 	var held := cat.listening() and Input.is_action_pressed(&"stalk")
 	if not cat.stalking:

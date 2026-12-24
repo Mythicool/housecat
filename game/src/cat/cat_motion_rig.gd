@@ -56,6 +56,7 @@ var _sink := 0.0
 var _bend := 0.0                                 ## angle between thigh and third piece in the rest pose
 var _far0 := 0.0
 var _angle0 := 0.0
+var _whole := Transform3D.IDENTITY               ## the bone root, as it was written
 
 
 func _init(s: Skeleton3D) -> void:
@@ -280,7 +281,11 @@ func leg(i: int, at: Vector3, foot: Quaternion, lay: float, flat: float, flex: f
 
 
 ## Hands everything to the bones.
-func write(tail: PackedInt32Array) -> void:
+func write(tail: PackedInt32Array, whole := Transform3D.IDENTITY) -> void:
+	if whole != _whole:
+		_whole = whole
+		skel.set_bone_pose_position(0, whole.origin)
+		skel.set_bone_pose_rotation(0, whole.basis.get_rotation_quaternion())
 	skel.set_bone_pose_position(_ids[0], hips_at)
 	skel.set_bone_pose_rotation(_ids[0], hips)
 	skel.set_bone_pose_rotation(_ids[1], hips.inverse() * _spine[0])

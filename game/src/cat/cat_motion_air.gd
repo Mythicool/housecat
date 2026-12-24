@@ -13,6 +13,7 @@ var rig: CatMotionRig
 var paws: CatMotionPaws
 var _spot := PackedVector3Array([Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO])     ## where the paws left the floor, world
 var _time := 0.0                 ## seconds in the air
+var _whirl := 0.0
 var _spin := 0.0                 ## the tail turns against the body in a long fall
 
 
@@ -137,6 +138,28 @@ func fly(goal: PackedVector3Array, free: PackedByteArray, num: PackedFloat32Arra
 	goal[P.TAIL_UP] = Vector3(0.25 - nose * 0.7, 0.2 - nose * 0.5, 0.35)
 	goal[P.EARS] = Vector3(-0.2 * fall + 0.2, -0.25 * fall, 0.4)
 	_right_itself(goal, inv, dt, fall)
+
+
+## Rolled up for a turn: back round, chin down, legs folded, and the tail goes round like a propeller. much: 0..1.
+func tuck(goal: PackedVector3Array, much: float, dt: float) -> void:
+	if much <= 0.0: return
+	var k := smoothstep(0.0, 1.0, much)
+	_whirl += dt * 34.0
+	var from := goal.duplicate()
+	_trunk(goal, 0.0, 0.62)
+	goal[P.NECK] = Vector3(-0.42, -0.30, 0.0)
+	goal[P.HEAD] = Vector3(-0.55, 0.0, 0.0)
+	for i in 4:
+		var side := -1.0 if i < 2 else 1.0
+		goal[P.PAW + i] = MID + (Vector3(0.030 * side, -0.132, 0.045) if i & 1 == 0 else Vector3(0.026 * side, -0.112, -0.085))
+		goal[P.LAY + i] = Vector3.ZERO if i & 1 == 0 else Vector3(-1.5, 0.0, 1.0)
+		paws.slant[i] = lerpf(paws.slant[i], -0.5, k)
+	goal[P.BEND] = Vector3(0.35, 0.2, 0.0)
+	goal[P.TAIL_UP] = Vector3(0.9, 1.0, 1.0) * sin(_whirl)
+	goal[P.TAIL_SIDE] = Vector3(0.9, 1.0, 1.0) * cos(_whirl)
+	goal[P.EARS] = Vector3(-0.5, -0.35, 0.6)
+	goal[P.LOOK] = Vector3(0.0, 0.0, 1.0)
+	for i in P.SIZE: goal[i] = from[i].lerp(goal[i], k)
 
 
 ## A trunk that is turned by "nose" around its middle. arch: + = back up, - = stretched.

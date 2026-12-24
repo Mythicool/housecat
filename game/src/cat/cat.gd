@@ -268,6 +268,7 @@ func _physics_process(dt: float) -> void:
 			_jump_wait = 0.0
 			acts.stop()
 			leap.start()
+	stunt.before(dt)
 	match mode:
 		Mode.GROUND: ground_move.tick(dt)
 		Mode.LEAP, Mode.FALL, Mode.GLIDE: leap.tick(dt)
