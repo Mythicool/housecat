@@ -28,6 +28,8 @@ var _news: Array = []            ## [words, small words] of notices that wait: a
 const KEYS_X := 300.0            ## from the middle of the screen to the keys
 const KEYS_LOW := 872.0          ## the lowest one
 var _news_left := 0.0
+var _strip: RunStrip             ## the run of tricks that goes on now
+var _notes_up := 0               ## tones of this run, each a half step higher
 var scents := Scents.new()       ## what the nose knows, key "sense"
 
 
@@ -56,6 +58,10 @@ func _ready() -> void:
 		s.mischief.scored.connect(func(words: String, points: int, _k: StringName, tags: Array) -> void: stick(words, points, _top(tags, s.mischief.chain)))
 		s.wishes.moved.connect(func(w: Dictionary) -> void: if not w.done and w.event != "points": _show_wish(w))      # points move all the time, the sticker tells them
 		s.day_told.connect(_evening)
+	if Tricks.me:
+		Tricks.me.run.added.connect(_trick)
+		Tricks.me.run.ended.connect(_run_over)
+		Tricks.me.innocent.done.connect(_innocent)
 
 
 func place() -> void:
@@ -70,11 +76,12 @@ static func _top(tags: Array, chain: int) -> String:
 
 # --- stickers ---
 
-func stick(words: String, points: int, top := "") -> void:
+func stick(words: String, points: int, top := "", loud := -1, tint := Color(0, 0, 0, 0)) -> void:
 	if not visible: return
 	_stickers = _stickers.filter(func(s: Variant) -> bool: return is_instance_valid(s) and not s.falling)
 	while _stickers.size() >= 4: (_stickers.pop_front() as Sticker).fall()
-	var s := Sticker.new(words, points, top)
+	var s := Sticker.new(words, points, top, loud)
+	if tint.a > 0.0: s.tint = tint
 	var y := 210.0
 	for o in _stickers: y = maxf(y, o.position.y + o.size.y + 16.0)
 	if y + s.size.y > 900.0: y = 210.0
@@ -82,6 +89,51 @@ func stick(words: String, points: int, top := "") -> void:
 	add_child(s)
 	_stickers.append(s)
 	s.slap()
+
+
+## Where the next sticker lands, about.
+func sticker_place() -> Vector2: return Vector2(ui.wide - 260.0, 300.0)
+
+
+# --- runs of tricks ---
+
+## Every trick has a tone, a half step above the one before. The paper comes with the second word, or when the first is great.
+func _trick(item: Dictionary, grew: bool) -> void:
+	if not visible: return
+	var run := Tricks.me.run
+	if run.items.size() == 1 and not grew: _notes_up = 0
+	var up := 60 + mini(_notes_up, 26)
+	_notes_up += 1
+	Sfx.note(&"vibes", up, cat.global_position + Vector3.UP * 0.3, 5.0 if run.has_paper() else -3.0)
+	if not run.has_paper(): return
+	if is_instance_valid(_strip) and not _strip.over: _strip.grow(item, grew)
+	else:
+		if is_instance_valid(_strip): _strip.hurry()
+		_strip = RunStrip.new(self, run)
+		add_child(_strip)
+		_strip.nod(0.06)
+	_strip.goal(run.room(), Tricks.me.best_in(run.room()))
+
+
+func _run_over(bill: Dictionary) -> void:
+	if not visible or not bill.paper or not is_instance_valid(_strip) or _strip.over: return
+	var n: int = bill.words.size()
+	_strip.finish(bill, Comments.pick("run:%d" % Comments.size_of_run(bill.points)), "%d in one go" % n if n > 1 else "just like that")
+
+
+func _innocent(points: int, seen: bool) -> void:
+	_learn("innocent")
+	stick("Nothing happened.", points, "Robin looked. You washed" if seen else "", 0, Color(0.52, 0.52, 0.53))
+
+
+## The upper edge of the words at the lower edge of the screen, as far as they reach over x.
+func words_top(x: float) -> float:
+	var top := 1080.0
+	for w: Variant in [_thought, _said]:
+		if not is_instance_valid(w) or (w as Ink).is_queued_for_deletion(): continue
+		var i := w as Ink
+		if ui.wide * 0.5 + i.position.x < x + 20.0: top = minf(top, i.position.y)
+	return top
 
 
 # --- words ---
@@ -240,6 +292,7 @@ func _find_prompts() -> void:
 	elif mouth and is_instance_valid(mouth.near): want["mouth"] = "Take the " + _name(mouth.near)
 	if Cfg.v("game/hints") and paw and _hint > 3 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
 	if cat.energy_burst >= 1.0 and not cat.zooming and cat.mode == Cat.Mode.GROUND and _ring_seen < 9.0: want["zoomies"] = "Zoomies!"
+	if Tricks.me and Tricks.me.innocent.is_time() and cat.mode == Cat.Mode.GROUND and _learned("innocent") < 6: want["groom"] = "Look innocent"
 	var changed := false
 	for a: String in _prompts.keys():
 		if want.get(a, "") == _prompts[a][0]: continue
@@ -281,7 +334,7 @@ func _prompt(action: String, words: String) -> Control:
 
 ## One below the other at the right side of the cat, so the cat itself stays free.
 func _line_up(y: float) -> void:
-	for a: String in ["zoomies", "paw", "mouth", "use", "hint"]:
+	for a: String in ["zoomies", "paw", "mouth", "use", "groom", "hint"]:
 		if not _prompts.has(a): continue
 		(_prompts[a][1] as Control).position = Vector2(KEYS_X, y)
 		y -= 56.0

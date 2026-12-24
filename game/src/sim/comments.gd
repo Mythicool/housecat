@@ -75,6 +75,21 @@ const LINES := {
 	"record_hangs": ["and again. and again. and again. and", "this is the best part. this is the best part"],
 	"hairball": ["a gift. from inside", "you made this yourself", "not on the tiles. never on the tiles"],
 	"accident": ["the litter box was far away. emotionally", "the shoe had it coming", "nobody discuss this"],
+	# --- the nonsense
+	"toaster": ["breakfast is airborne", "you are done on both sides", "ding", "the setting was: cat", "crumbs in high places"],
+	"chair": ["one more round", "a meeting got out of hand", "it has five wheels and no brakes", "the room is spinning. or you", "office hours"],
+	"sled": ["cardboard has no brakes", "the captain goes down with the box", "winter sports", "nobody checked the box", "express delivery"],
+	"chicken": ["you have dinner now. Robin has soup", "it was almost your size", "a bird, finally", "this will be told for generations", "it was going to be eaten anyway"],
+	"tablecloth": ["ta-daa", "the plates did not know this trick", "a magician never repeats it. you will", "table: clean", "it works on television"],
+	"static": ["zap", "your fur is now an appliance", "do not touch the cat", "carpet power", "shocking. sorry"],
+	"order": ["it arrives on Tuesday", "forty kilos of tuna. a reasonable number", "one click. one paw", "Robin will wonder about the invoice", "thank you for your purchase"],
+	"council": ["the motion was carried", "seven cats, one opinion", "all in favour of tuna", "the minutes are secret", "you did not see them. they saw you"],
+	# --- a run of tricks, by its size
+	"run:0": ["the floor was not impressed", "a warm-up", "that counts. barely", "nobody planned that", "small, but on purpose", "you have seen birds do more"],
+	"run:1": ["cats do not do that", "physics looked away", "that was not a plan. it was a style", "the sofa wants to talk about it", "you meant to do that", "again. nobody filmed it"],
+	"run:2": ["a vet would like a word", "the carpet stands up and claps", "bones are optional", "gravity has filed a complaint", "the neighbours heard a cartoon", "you have eight and a half lives left"],
+	"run:3": ["there is no name for this animal", "the laws of nature have left the house", "somewhere a goat is crying", "the house needs a moment", "science will deny this", "you landed. the legend did not"],
+	"innocent": ["Nothing happened."],
 	# --- situations
 	"+eyes": ["you looked Robin in the eye", "eye contact was made", "without blinking", "a statement", "you both knew it would happen", "who blinks, sweeps", "power move"],
 	"+slow": ["slowly. on purpose", "one centimetre at a time", "nobody can prove intent", "patience is a skill", "the long goodbye"],
@@ -88,7 +103,7 @@ const LINES := {
 }
 const TITLES := [
 	[0, "Angel"], [20, "Suspiciously quiet"], [80, "Small gray cloud"], [200, "Bit of a rascal"], [400, "Known to the police"], [700, "Problem with paws"], [1100, "Insurance case"],
-	[1600, "Force of nature"], [2300, "The reason for the meeting"], [3200, "Legend"],
+	[1600, "Force of nature"], [2300, "The reason for the meeting"], [3200, "Legend"], [4800, "Not in any animal book"], [8000, "The end of physics"],
 ]
 
 static var _used := {}
@@ -110,12 +125,16 @@ static func title(points: int) -> String:
 	return t
 
 
-## 0..9: which title that is.
+## 0..11: which title that is.
 static func rank(points: int) -> int:
 	var n := 0
 	for i in TITLES.size():
 		if points >= int(TITLES[i][0]): n = i
 	return n
+
+
+## 0 a small run of tricks .. 3 a great one.
+static func size_of_run(points: int) -> int: return 0 if points < 150 else (1 if points < 400 else (2 if points < 1000 else 3))
 
 
 ## kind: of Bus.mischief. thing: what it happened to ("mug"). tags: what was special ("eyes", "slow", "zoom" ...), the first one is the most special.

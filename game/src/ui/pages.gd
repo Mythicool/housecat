@@ -187,7 +187,7 @@ func diary(page: Dictionary) -> void:
 		p.sheet.add_child(i)
 		wait = i.write_in(clampf(i.written.length / 1500.0, 0.4, 1.3), wait)
 		y += i.written.lines * 50.0
-	var s := Sticker.new(page.title, page.points, "you are", [0, 1, 1, 2, 2, 3, 3, 4, 4, 4][page.rank])
+	var s := Sticker.new(page.title, page.points, "you are", [0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4][page.rank])
 	s.position = Vector2(860.0 - s.size.x, 740.0)
 	p.sheet.add_child(s)
 	s.modulate.a = 0.0
