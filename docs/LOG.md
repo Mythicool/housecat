@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-24, G0b shared base for round two
+- Built: `HumanMind.add_scene`, `cat.weight pace_by look hit_wall`, `CatFloat` (hover, free, hang), `prop.claim unclaim`, `Bus.spells_end` (node `Spells`), `Bus.morning` (in `Clock`, saved), `World.light.mood`, a second speaker in `Voice`. One line of code for each: STATE in `docs/briefs/G0b.md`.
+- Decision: `cat.pace_by`, not `cat.pace(...)`: the needs already write a variable of that name.
+- Decision: a claimed thing has `carried = true`. So Robin, robot, paw and mouth leave it alone without a change in their files.
+- Decision: a mood is a tint over the finished picture (colour table of the environment), not other lamps. The eye does not get used to it, and nothing is drawn again.
+- Decision: every pause ends the spells. Only floating and moods end by themselves, the rest is given back by who has set it.
+- Proof: `t_goat --mind` 75 checks ok, and red in every part when the hooks were broken on purpose in a copy. `t_boot --ui --mind`, `t_stunt` 60, `t_slapstick` all 11 parts, `t_props --only=hands,push`, `t_mind --only=words,cost`, `t_sound` (also `--faults`), `t_cat_house`, `t_use`, `t_sim` ok. Floating 0.24 ms, a mood 0.01 ms.
+- Not ok: `t_mind --only=scenes`, the scenes stare and spared. They fail on the commit before G0b too (f2732fe). `pet` failed once in four runs, on the old commit as well.
+- Lesson: scenes from outside lie in `World.scenes`. With a static dictionary of functions the program crashed once at its end (exit 139).
+
 ## 2026-12-24, G2 Robin loses their balance
 - Built: `HumanFall` (when, why, which kind), `HumanMotionFalls` (sit down, windmill, skate, get up), `HumanRodeo` (the cat climbs up and drives), `MindSlapstick` (scenes pratfall, flinch, claws, rodeo, stunt, chase). `Human.slip(cause, push)` is the door for others.
 - Decision: the cat sits on Robin's head, not on the shoulders. It reads as a fur hat from every side, and the player looks ahead while steering. The view swings behind Robin. Ahead on the stick is faster, back is slower.
