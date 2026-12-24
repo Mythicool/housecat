@@ -4,6 +4,8 @@ extends Node
 ## points of the day: `today`, best thing of the day: `best`. A chain lives as long as the next thing comes within 8 seconds.
 
 signal scored(words: String, points: int, kind: StringName, tags: Array)
+signal judged(e: Dictionary)     ## the same moment as facts, just before scored: {kind, thing, words (name of the thing), points, pos, many (how many things)}
+signal rewarded(points: int)     ## points that are no crime: a run of tricks, or innocence
 
 const CHAIN := 8.0
 const GATHER := 0.35             ## seconds in which things belong together. A mug falls and breaks: one sticker, not two
@@ -126,4 +128,12 @@ func _judge() -> void:
 	var words := Comments.pick(main.kind, main.thing, tags, main.words)
 	today += points
 	if best.is_empty() or points > int(best.points): best = {"words": words, "points": points, "kind": String(main.kind), "what": main.words}
+	judged.emit({"kind": main.kind, "thing": main.thing, "words": main.words, "points": points, "pos": main.pos, "many": list.size()})
 	scored.emit(words, points, main.kind, tags)
+
+
+## Points of the day for something that is not a crime.
+func reward(points: int) -> void:
+	if points <= 0: return
+	today += points
+	rewarded.emit(points)

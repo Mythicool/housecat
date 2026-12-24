@@ -39,6 +39,7 @@ func _ready() -> void:
 	mischief.scored.connect(func(_w: String, points: int, _k: StringName, _t: Array) -> void:
 		wishes.hear("points", points)
 		if mischief.chain in [3, 5, 8]: wishes.hear("chain:%d" % mischief.chain))
+	mischief.rewarded.connect(func(points: int) -> void: wishes.hear("points", points))
 	Bus.mischief.connect(_crime)
 	Bus.wish_done.connect(_wish_done)
 	Bus.event_started.connect(_begins)
