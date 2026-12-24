@@ -195,13 +195,16 @@ func _hush() -> void:
 	var h := r._hum
 	var loud: float = Sfx._loops[h].player.volume_db if Sfx._loops.has(h) and Sfx._loops[h].player else -99.0
 	World.set_state(&"paused")
+	get_tree().paused = true                       # as the screen does it
 	bot.let_go_all()
 	await secs(0.8)
+	expect(Sfx._loops.has(h), "the ride waits for the end of the pause")
 	var after: float = Sfx._loops[h].player.volume_db if Sfx._loops.has(h) and Sfx._loops[h].player and Sfx._loops[h].player.playing else -99.0
 	if Sfx._loops.has(h):                          # the same without the rule: then it would be heard
 		Sfx._loops[h].moves = false
 		await secs(0.6)
 		print("    without the rule %.0f dB in a pause" % Sfx._loops[h].player.volume_db)
+	get_tree().paused = false
 	World.set_state(&"playing")
 	expect(loud > -50.0 and after < -70.0, "the carpet is heard (%.0f dB), and not in a pause (%.0f dB)" % [loud, after])
 	await secs(1.0)
@@ -695,6 +698,7 @@ func _robin() -> void:
 	g._fold(1.6, 0.0)
 	g._solidify()
 	g._since = RugSurf.RAMP
+	g._ask_at = RugSurf.RAMP
 	g._slips = g._clock + 30.0
 	var t0 := Time.get_ticks_msec()
 	await until(func() -> bool: return not g.is_folded(), 45.0)

@@ -629,7 +629,8 @@ func _deliver() -> void:
 			var fell := r.slip(&"sled")
 			await ticks(120)
 			print("    slip %s, parcel %s" % [fell, "open" if not is_instance_valid(p) or p.is_queued_for_deletion() else str(p.global_position.snappedf(0.01))])
-		await until(func() -> bool: return not is_instance_valid(p) or not p.carried and p.global_position.y < 0.3, 30.0)
+		var id := p.get_instance_id()
+		await until(func() -> bool: return gone(id) or not (instance_from_id(id) as Prop).carried and (instance_from_id(id) as Prop).global_position.y < 0.3, 30.0)
 		expect(not is_instance_valid(p) or p.global_position.y < 0.3, "it is on the floor%s" % ["" if is_instance_valid(p) else " and has burst"])
 		if is_instance_valid(p) and not p.is_queued_for_deletion(): (p.get_node(^"Wrap") as OrderGoods.Wrap).open()
 		await ticks(60 * 8)
@@ -1054,7 +1055,8 @@ func _mum() -> void:
 	var m := MumCalls.now
 	var said := []
 	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void: said.append(w))
-	World.clock.set_time(8.52)
+	World.clock.set_time(8.52, 1)
+	m.unpack({})
 	expect(await until(func() -> bool: return m.state == MumCalls.RINGS, 3.0), "in the morning a telephone hums at %s" % [m.phone.global_position.snappedf(0.01) if m.phone else "-"])
 	var p := m.phone
 	var from := p.global_position
@@ -1099,7 +1101,7 @@ func _mum() -> void:
 			m._on_paw(p, p.global_position)
 			expect(m.state == MumCalls.IDLE and tricks.get(&"mum", 0) == 2, "a paw hangs up")
 	m.unpack(m.pack())
-	expect(m._day == 1 and m.talks == 3, "it is remembered: %s" % [m.pack()])
+	expect(m._day == World.clock.day and m.talks == 3, "it is remembered: %s" % [m.pack()])
 	World.clock.set_time(8.55)
 	await ticks(60)
 	expect(m.state == MumCalls.IDLE, "once a day")
