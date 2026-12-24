@@ -5,27 +5,34 @@
 On 2026-12-23 the user also said: "start a new session before starting T08".
 It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The parts: `docs/ARCHITECTURE.md`. The board: `docs/TASKS.md`. The diary: `docs/LOG.md`.
 
-## Where it stands (2026-12-23, 20:15)
-- Done and committed: house with seven rooms, the cat, all sound, 359 loose things, nine set pieces, Robin with a mind (34 stops a day, 29 reactions, T10), needs, score, wishes, plans, diary, saving, title, menus and settings (T09). Every room had 67 pictures per second or more before T09 and T10.
-- Missing: a long play of the whole game (T13), loose ends (T18), outside reviews (T14), guest and plumber.
+On 2026-12-23 the user changed the Claude account in the middle of the work and said: "resume from where the project was interrupted and its various agents. you should add 2 more claude agents with specific tasks to go off and work on their own improvement projects". So agents may work side by side, each with a brief of its own.
+
+## Where it stands (2026-12-23, 21:35)
+- The game is whole: house with seven rooms, the cat, all sound, 359 loose things, ten set pieces, Robin with a mind, needs, score, wishes, plans, diary, saving, title, menus, settings, and three special events (bath day, vet, baking). T18, the loose ends, is done.
+- Not proven: more than half of the wishes, the first five minutes, long play in real time, the speed since T09 and T10. That is T13, second session.
+- Missing: guest and plumber, outside reviews (T14). The first start freezes for about 3 s.
 
 ## Who works now
-T13 and T18, side by side, briefs in `docs/briefs/`. The sessions of this project on the other account must not go on, their work was finished here.
+T13, second session ("Housecat T13b"), brief `docs/briefs/T13.md`: STATE and the order at its end. The sessions of this project on the other account must not go on.
 
-## Windows build (2026-12-23, 20:07, commit 123d2e6)
-`build/Housecat/Housecat.exe`, 107 MB, not in git. It has the title, the pause menu with "Leave the game" (Escape) and Robin's mind. `bash tools/export.sh` builds it from the last commit, `bash tools/play_build.sh` plays it. Tests have no mind and no screen without `--mind` and `--ui`.
+## Windows build (2026-12-23, 21:29, commit 57968b0)
+`build/Housecat/Housecat.exe`, 107 MB, not in git. `bash tools/export.sh` builds it from the last commit, `bash tools/play_build.sh` plays it: 4 ok. Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next 3 steps
-1. When T13 or T18 ends: check its result against its brief, then build and play a new Windows version. A session that ended early has its state in its brief under "STATE": start a fresh one with the same brief.
-2. T14: reviews by Codex (code) and Gemini (pictures, sounds). Gemini had no allowance left on 2026-12-23, and `ask_gemini.sh` was refused a permission once.
-3. Ask what the user thinks after playing it, that decides what comes next. Stop at 80 percent of the weekly limit, the user needs the rest.
+1. When T13b ends: check its result against its brief, then build and play a new Windows version. If it ended early, start a fresh session with the same brief.
+2. Ask what the user thinks after playing it. That decides what comes next.
+3. T14: reviews by Codex (code) and Gemini (pictures, sounds). Gemini had no allowance left on 2026-12-23, and `ask_gemini.sh` was refused a permission once.
+Stop at 80 percent of the weekly limit (75 on 2026-12-23 in the evening, it renews on 2026-12-28), the user needs the rest.
+
+## Files
+`docs/DESIGN.md` what the game is, `docs/ARCHITECTURE.md` how the parts fit, `docs/TASKS.md` the board, `docs/LOG.md` the diary with all lessons, `docs/briefs/` one brief for each task. Skill of this day: `resume-after-account-switch`, not yet on the toolkit page.
 
 ## How to work here
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
 - After a change to Robin: `t_human_motion` in parts side by side, `FPS=240 bash tools/side.sh` with lines like `w1 70 --auto=t_human_motion --mods=core,gen --only=walk,sit`. Parts: walk styles square turn orders bed sit lie reach plays rest cost, and cat with `--mods=core,gen,cat`. Pictures: `--fixed-fps 60 --film=walk,sit,reach,plays,lie`, all real seats with `--film=seats --mods=core,gen,house,props,human`. They land in `shots/robin`.
 - After a change to furniture, cat or things: `t_cat_house`, `t_props` (parts calm, fall, push, play, land), `t_use`, and `t_gym` in parts (`--only=`). `t_exit` tests a clean end of the program.
 - Several sessions at once: tests take turns by themselves, speed tests run alone with `QUIET=1`, see `docs/briefs/COMMON.md`.
-- The disk D: has 18 GB left. Keep `shots/` small.
+- D: has about 17 GB left, C: about 4 GB (the big file there is the history of Codex, leave it alone). Keep `shots/` small.
 
 ## Speed
 At 2560 x 1440 with cat and Robin: kitchen 67 by day and 69 in the evening, all other rooms 72 to 102 (T15). Compare only with `QUIET=1`, old and new directly one after the other.
