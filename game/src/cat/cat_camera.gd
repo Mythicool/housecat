@@ -293,7 +293,8 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	var half := deg_to_rad(fov) * 0.5
 	if _boom > 0.3: down = clampf(down, low - half * lerpf(0.86, 0.5, _wild), low + half * lerpf(0.8, 0.5, _wild))
 	_put(eye, yaw, down, dt)
-	_show_cat(global_position.distance_to(x.origin + _up * 0.2) > 0.19)
+	var here := x.affine_inverse() * global_position          # the nearest place of the trunk or the head: inside of the fur one sees nothing but fur
+	_show_cat(here.distance_to(Vector3(0.0, 0.15 if cat.mode != Cat.Mode.FLOP else 0.06, clampf(here.z, -0.27, 0.20))) > 0.15 and global_position.distance_to(x.origin + _up * 0.2) > 0.19)
 
 
 ## In a cupboard or under a bed the eye has no room behind the cat, sees nothing but boards, and the player nothing of themselves. When the cat stands or lies there and nobody moves the view, the eye goes round to the side with the most room.
@@ -310,8 +311,10 @@ func _out_of_the_corner(pivot: Vector3, want: float, dt: float) -> void:
 		var best := _boom + 0.12
 		for i in 16:
 			var y := yaw + i * TAU / 16.0
-			for steep: float in [0.08, 0.35]:
-				var l := _reach(pivot, -_dir(y, steep) * want) * want - 0.03 * absf(angle_difference(yaw, y))
+			for steep: float in [0.08, 0.35, 0.8]:
+				var free := _reach(pivot, -_dir(y, steep) * want) * want
+				var l := free - 0.03 * absf(angle_difference(yaw, y))
+				if l > best and not cat.ray(pivot - _dir(y, steep) * free, cat.global_position + Vector3.UP * 0.07, World.L_PROPS).is_empty(): l *= 0.6          # a pot in front of it
 				if l > best:
 					best = l
 					_room_yaw = y
