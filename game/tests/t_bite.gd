@@ -650,6 +650,10 @@ func still_there(l: Array) -> int:
 	return l.filter(func(p: Variant) -> bool: return is_instance_valid(p) and not (p as Prop).is_broken and (p as Prop).global_position.y > 0.70).size()
 
 
+func breakfast_lost(l: Array) -> Array:
+	return l.filter(func(p: Variant) -> bool: return not is_instance_valid(p) or (p as Prop).is_broken or (p as Prop).global_position.y <= 0.70).map(func(p: Variant) -> String: return String(p.kind) if is_instance_valid(p) else "gone")
+
+
 ## At a run the cloth goes alone, at a walk everything comes along.
 func _cloth() -> void:
 	var c := TableCloth.now
@@ -663,7 +667,7 @@ func _cloth() -> void:
 		c.lay()
 		var l: Array = await breakfast()
 		var n := tricks.count(&"tablecloth")
-		await start(Vector3(-6.3, 0.01, -3.25 + randf_range(-0.05, 0.05)), -PI * 0.5 + randf_range(-0.05, 0.05))
+		await start(Vector3(-6.3, 0.01, -3.25 + randf_range(-0.12, 0.12)), -PI * 0.5 + randf_range(-0.12, 0.12))
 		hold("forward")
 		hold("run")
 		await until(func() -> bool: return cat.global_position.x > -6.0, 2.0)
@@ -673,6 +677,7 @@ func _cloth() -> void:
 		_let_go()
 		await ticks(40)
 		stands.append(still_there(l))
+		if stands[-1] != 6: print("      try %d, %.1f m/s, magic %s, fallen: %s" % [k, c._fastest, c._magic, breakfast_lost(l)])
 	expect(fine >= tries - 1, "Magician %d of %d at a run" % [fine, tries])
 	expect(stands.count(6) >= tries - 1, "and everything stands: %s of 6" % [stands])
 	# from a standstill

@@ -680,6 +680,221 @@ func _robin() -> void:
 	expect(not l.is_crooked(), "and the lamp after %.0f s: %s" % [(Time.get_ticks_msec() - t0) / 1000.0, said.slice(-3)])
 
 
+# =====================================================================  a hand that is not exact
+
+## Somebody plays who has never read a plan: they stand a little beside the place, look a little past it and press the key a little early or late. Every toy has to work at the first try all the same.
+## --rough=stroke,rodeo,...  --tries=6  --seed=1
+func _rough() -> void:
+	var rnd := RandomNumberGenerator.new()
+	rnd.seed = int(World.arg("seed", "1"))
+	var n := int(World.arg("tries", "6"))
+	for toy: String in World.arg("rough", "lamps,swat,stroke,rodeo,carpet,swing,soap,toaster,chair,sled").split(","):
+		var good := 0
+		var why := []
+		for i in n:
+			tricks.clear()
+			words_.clear()
+			thrown.clear()
+			cat.slick = 0.0
+			var r: String = await call(StringName("_try_" + toy), rnd)
+			bot.let_go_all()
+			if r == "": good += 1
+			else: why.append(r)
+			await secs(0.3)
+			if cat.mode == Cat.Mode.RIDE: cat.get_off()
+			if cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
+		expect(good >= n - n / 6, "%s: %d of %d at the first try %s" % [toy, good, n, why])
+
+
+## Where can one jump from to reach a lamp? Only says it.
+func _try_lamps(_rnd: RandomNumberGenerator) -> String:
+	if _said_lamps: return ""
+	_said_lamps = true
+	for room: StringName in LampSwing.all:
+		var m: Vector3 = (LampSwing.all[room] as LampSwing).middle()
+		var best := []
+		for a in 24:
+			for r: float in [0.4, 0.8, 1.2, 1.6, 2.0]:
+				var p := m + Vector3(cos(a * TAU / 24.0) * r, 0.1, sin(a * TAU / 24.0) * r)
+				var h := World.ray(p, p + Vector3.DOWN * 2.6)
+				if h and h.normal.y > 0.9 and h.position.y > 0.3: best.append([h.position.y - r * 0.5, r, h.position.snappedf(0.01), "%s/%s" % [h.collider.name, h.collider.get_parent().name]])
+		best.sort_custom(func(x: Array, y: Array) -> bool: return x[0] > y[0])
+		print("    %s %s: %s" % [room, m.snappedf(0.01), best.slice(0, 3)])
+	return ""
+var _said_lamps := false
+
+
+## The quiet paw at a can on the floor.
+func _try_swat(rnd: RandomNumberGenerator) -> String:
+	var at := Vector3(-3.3, 0.0, 0.6)
+	for q in Props.near(at, 1.2): q.queue_free()
+	await secs(0.05)
+	var off := rnd.randf_range(-0.12, 0.12)
+	var p := Props.make(&"tin_can", Transform3D(Basis.IDENTITY, at + Vector3(off, 0, -rnd.randf_range(0.28, 0.40))), {}, false)
+	await stand(at, rnd.randf_range(-0.2, 0.2))
+	await press("paw", rnd.randf_range(0.03, 0.15))
+	var fast := 0.0
+	for i in 40:
+		await get_tree().physics_frame
+		fast = maxf(fast, p.linear_velocity.length())
+	var where := (cat.global_transform.affine_inverse() * p.global_position).snappedf(0.01)
+	p.queue_free()
+	return "" if fast > 0.3 else "%.1f m/s, it stood at %s" % [fast, where]
+
+
+func _robot_here(yaw: float) -> RobotVac:
+	var r := RobotVac.now
+	if r.state == RobotVac.RAGE: r.calm()
+	r.state = RobotVac.DRIVE
+	r._going_home = false
+	r._ashamed = 0.0
+	r._goals.clear()
+	r._clean = 60.0
+	r.strokes = 0
+	r._stroke_at = -9.0
+	r.global_position = Vector3(-3.2, 0.0, 0.6)
+	r._yaw = yaw
+	return r
+
+
+## Behind the robot that drives. Tap, tap, tap.
+func _try_stroke(rnd: RandomNumberGenerator) -> String:
+	var r := _robot_here(rnd.randf() * TAU)
+	var a := rnd.randf() * TAU
+	var from := r.global_position + Vector3(sin(a), 0.02, cos(a)) * rnd.randf_range(0.36, 0.46)
+	await stand(from, a + rnd.randf_range(-0.2, 0.2), 0.05)
+	for i in 5:
+		await press("paw", rnd.randf_range(0.04, 0.16))
+		await secs(rnd.randf_range(0.25, 0.65))
+		if r.state == RobotVac.RAGE: break
+	var ok := r.state == RobotVac.RAGE
+	var s := "state %d, %d strokes, cat %.2f m away" % [r.state, r.strokes, cat.global_position.distance_to(r.global_position)]
+	r.calm()
+	return "" if ok else s
+
+
+## On its back, and the jump key around the bump: from 0.2 s before it to 0.35 s after it.
+func _try_rodeo(rnd: RandomNumberGenerator) -> String:
+	var r := _robot_here(rnd.randf() * TAU)
+	r.rage()
+	cat.teleport(r.global_position + Vector3(0, 0.12, 0), r._yaw)
+	if not await until(func() -> bool: return cat.mode == Cat.Mode.RIDE, 1.0): return "not on it"
+	await secs(0.6)
+	var late := rnd.randf_range(-0.2, 0.35)
+	if late < 0.0: await until(func() -> bool:
+		var h := r._hits(1.0, RobotVac.FURY * -late, true)
+		return not h.is_empty() and not h.body is Prop and absf(r._swing) < 0.02, 12.0)
+	else:
+		await until(func() -> bool: return r.clock - r.bumped < 0.05, 12.0)
+		await secs(late)
+	await press("jump")
+	await secs(0.15)
+	var ok := words_.has("Rodeo")
+	r.calm()
+	return "" if ok else "key at %.2f s, %s" % [late, words_]
+
+
+func _try_carpet(rnd: RandomNumberGenerator) -> String:
+	var r: RugSurf = hall() if rnd.randf() < 0.5 else kitchen()
+	r.lie_flat()
+	var z := r.global_basis.z.normalized()
+	var x := r.global_basis.x.normalized()
+	var way := 1.0
+	if not World.ray(r.global_position + Vector3.UP * 0.15, r.global_position + Vector3.UP * 0.15 + z * (r.half.y + 1.0)).is_empty(): way = 1.0
+	else: way = -1.0
+	var from := r.global_position - z * way * (r.half.y + 0.9)
+	if not World.ray(r.global_position + Vector3.UP * 0.15, from + Vector3.UP * 0.15).is_empty(): from = r.global_position - z * way * (r.half.y - 0.3)
+	from += x * rnd.randf_range(-0.12, 0.12) + Vector3.UP * 0.02
+	var n := r.rides
+	await run_from(from, atan2(-z.x * way, -z.z * way) + rnd.randf_range(-0.12, 0.12), 0.1)
+	var ok := await until(func() -> bool: return r.rides > n, 1.6)
+	await until(func() -> bool: return not r.riding, 3.0)
+	return "" if ok and r.gone > 1.0 else "%s: rode %s, %.1f m" % [r.title, ok, r.gone]
+
+
+## In the air near a lamp: the claws hold. Then the stick, and the jump key when the cord creaks.
+func _try_swing(rnd: RandomNumberGenerator) -> String:
+	var l: LampSwing = LampSwing.all[[&"living", &"bedroom", &"kitchen"][rnd.randi() % 3]]
+	l._calm()
+	var a := rnd.randf() * TAU
+	var from := Vector3(sin(a), 0.0, cos(a))
+	cat.teleport(l.middle() + from * 1.2 + Vector3(0, -0.5, 0), a)
+	World.cam.yaw = a + rnd.randf_range(-0.3, 0.3)
+	cat.launch(-from.rotated(Vector3.UP, rnd.randf_range(-0.12, 0.12)) * 2.6 + Vector3.UP * 4.4, &"toaster", Vector2.ZERO)
+	if not await until(func() -> bool: return l.rider == cat, 1.0): return "%s: the claws miss" % l.room
+	hold("forward")
+	if not await until(func() -> bool: return l._creak > 0.0, 6.0): return "%s: no creak, %.0f degrees" % [l.room, rad_to_deg(l._top)]
+	await secs(rnd.randf_range(0.05, 0.38))                              # nobody hears faster
+	await press("jump")
+	await secs(0.1)
+	var ok := words_.has("Off the chandelier")
+	await secs(0.8)
+	return "" if ok else "%s: %s" % [l.room, words_]
+
+
+func _try_soap(rnd: RandomNumberGenerator) -> String:
+	var s := SoapSlide.now
+	s.dry()
+	var at := Vector3(-3.4, 0.02, -3.1)
+	for q in Props.near(at, 0.6): q.queue_free()
+	var p := Props.make(&"soap", Transform3D(Basis.IDENTITY, at), {}, true)
+	s._soaps.clear()                                                    # it looks for new pieces once a second
+	var n := s.shots
+	await run_from(at + Vector3(-1.6, 0, rnd.randf_range(-0.14, 0.14)), -PI * 0.5 + rnd.randf_range(-0.06, 0.06), 0.1)
+	var ok := await until(func() -> bool: return s.shots > n, 1.3)
+	var where := cat.global_position.snappedf(0.01)
+	p.queue_free()
+	return "" if ok else "the cat ran past, at %s" % where
+
+
+## The lever, then on top of it, all with the keys.
+func _try_toaster(rnd: RandomNumberGenerator) -> String:
+	var t := Toaster.now
+	t.left = 0.0
+	t._rest = 0.0
+	var n := t.pops
+	await stand(Vector3(-2.02 + rnd.randf_range(-0.08, 0.08), 0.93, -4.57 + rnd.randf_range(-0.05, 0.05)), PI * 0.5 + rnd.randf_range(-0.3, 0.3))
+	await press("use")
+	await secs(rnd.randf_range(0.3, 0.7))
+	await bot.look_at(t.global_position + Vector3.UP * 0.2)
+	await press("jump", 0.15)
+	var ok := await until(func() -> bool: return thrown.has(&"toaster"), 4.5)
+	await secs(0.9)
+	return "" if ok else "pops %d, left %.1f, cat %s on %s" % [t.pops - n, t.left, cat.global_position.snappedf(0.01), cat.floor_body]
+
+
+func _try_chair(rnd: RandomNumberGenerator) -> String:
+	var c := SwivelChair.now
+	c._throw_off()
+	c._put(c.home)
+	await stand(Vector3(4.45 + rnd.randf_range(-0.12, 0.12), 0.02, -3.75 + rnd.randf_range(-0.12, 0.12)), -1.4 + rnd.randf_range(-0.3, 0.3))
+	await press("use")
+	if not await until(func() -> bool: return c.rider == cat, 1.6): return "not on it"
+	hold("left")
+	await secs(rnd.randf_range(1.8, 3.0))
+	release("left")
+	await press("jump")
+	await secs(0.4)
+	return "" if thrown.has(&"chair") else "%s, spin %.1f" % [words_, c.spin]
+
+
+func _try_sled(rnd: RandomNumberGenerator) -> String:
+	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
+	b._throw_off()
+	var yaw := rnd.randf() * TAU
+	b._put(Transform3D(Basis(Vector3.UP, yaw), Vector3(-3.4, 0, 0.4)))
+	var a := rnd.randf() * TAU
+	await stand(b.global_position + Vector3(sin(a), 0.02, cos(a)) * 0.66, a + rnd.randf_range(-0.3, 0.3))
+	await press("use")
+	if not await until(func() -> bool: return b.rider == cat, 2.0): return "not in it"
+	hold("forward")
+	var fast := [0.0]
+	await until(func() -> bool:
+		fast[0] = maxf(fast[0], b.linear_velocity.length())
+		return fast[0] > 2.0, 2.5)
+	return "" if fast[0] > 1.6 else "only %.1f m/s" % fast[0]
+
+
 ## Close pictures: RES 960x540, --only=film. film_rug, film_lamp, film_robot.
 func _film() -> void:
 	var r := hall()

@@ -13,7 +13,7 @@ const N := 15
 const HALF := 0.62               ## metres from the middle to the hem
 const TABLE_R := 0.462
 const TOP := 0.7462              ## a little above the wood: things stand on the wood, and hide the difference
-const MAGIC := 4.2               ## metres per second
+const MAGIC := 3.3               ## metres per second: a run, also one that has only just begun
 const FINE := 57                 ## points on a side while it lies: else the round edge of the wood looks through
 const SLACK := 0.36              ## the corner comes along this far before the cloth begins to slide on the table
 const BLIND := 3.4               ## seconds under the cloth
@@ -41,6 +41,7 @@ var _t := 0.0
 var _calm := 0.0
 var _hold_age := 0.0
 var _speed := 0.0
+var _fastest := 0.0              ## of the last moments
 var _said := false
 var _human_hit := Vector3.ZERO
 
@@ -174,6 +175,7 @@ func _take(point: int) -> void:
 	_said = false
 	if lay_there:
 		pulled = 0.0
+		_fastest = 0.0
 		_decided = false
 		_magic = false
 		came.clear()
@@ -235,6 +237,7 @@ func _slide(dt: float) -> void:
 	_hold_age += dt
 	var cat := World.cat as Cat
 	_speed = Vector2(cat.velocity.x, cat.velocity.z).length()
+	_fastest = maxf(_fastest - 6.0 * dt, _speed)
 	if pulled > 1.4: return
 	var rest := Vector3(table.x, 0.0, table.z) + Vector3(_uv[_corner].x, 0.0, _uv[_corner].y).normalized() * (TABLE_R + 0.05)
 	var off := Vector3(_pin.x - rest.x, 0.0, _pin.z - rest.z)
@@ -242,7 +245,7 @@ func _slide(dt: float) -> void:
 	if far <= 0.0: return
 	if not _decided:
 		_decided = true
-		_magic = _speed > MAGIC
+		_magic = maxf(_speed, _fastest) > MAGIC          # the jerk itself slows the cat down
 		_things()
 		if _magic:
 			_trick()
@@ -285,7 +288,7 @@ func _trick() -> void:
 		n += 1
 		if p.mass > 0.05:
 			p.touch(&"cat", true)
-			p.apply_torque_impulse(Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * p.mass * 0.010)
+			p.apply_torque_impulse(Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * p.mass * minf(0.010, 0.05 * p.look.box.size.x))
 	Sfx.play(&"whoosh_flip", table + Vector3.UP * TOP)
 	Sfx.play(&"curtain", table + Vector3.UP * TOP)
 	Sfx.impact(&"ceramic", &"wood", 0.8, table + Vector3.UP * TOP, 0.1)
