@@ -46,6 +46,7 @@ var _next := 0.0
 var _wants: Array[Dictionary] = []
 var _wear := ""
 var _again := false
+var _hour := 0.0
 var _tries := 0                  ## how often this part of the day has begun
 var _last := {}                  ## kind of reaction -> time
 var _recent: Array[StringName] = []
@@ -90,6 +91,7 @@ func _exit_tree() -> void: _cancel()             # nobody waits for a signal of 
 
 func _physics_process(dt: float) -> void:
 	time += dt
+	_clock_back()
 	if not _wake and time < _next: return
 	var t0 := Time.get_ticks_usec()
 	_wake = false
@@ -226,6 +228,25 @@ func _watch(dt: float) -> void:
 # =====================================================================  the day
 
 func hour() -> float: return World.clock.hour if World.clock else 12.0
+
+
+## A new life or an old one was opened in the title, and the clock went back: the day of Robin begins again at its hour. Else they would hurry through all rows until it fits.
+func _clock_back() -> void:
+	var h := hour()
+	var by := MindDay.ahead(_hour, h)
+	_hour = h
+	if by < 12.0 or by > 23.99 or row < 0: return
+	_cancel()
+	_wants.clear()
+	human.stop()
+	row = -1
+	_again = false
+	_seat_done = false
+	_tries = 0
+	_hold = 0.0
+	_wear = "pyjama"                             # what they wear at this hour: the last change before it
+	for r: Array in MindDay.ROWS: if r[3] != "" and r[0] <= h: _wear = r[3]
+	wear_now()
 
 
 ## Goes on with the day: the same row again when it was broken off, else the next one when its hour has come.
