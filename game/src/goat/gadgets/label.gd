@@ -7,7 +7,7 @@ extends Node
 ## The scenes: label_sock (the dance) and label_found (the evening).
 
 const MOST := 3
-const EACH := 3                  ## steps from one kick to the next
+const EACH := 2                  ## steps of this paw from one kick to the next
 const SHAKE := 0.52
 const SHAKES := 5
 const NEAR := 0.42
@@ -187,10 +187,10 @@ static func _folded(z: Vector3, y: Vector3) -> Basis: return Basis.looking_at(z,
 func _place(s: Stuck) -> Transform3D:
 	var r := World.human as Human
 	match s.host:
-		&"paw": return Gadgets.bone("toes_r" if s.side > 0 else "toes_l") * Transform3D(Basis(Vector3.UP, 0.5) * Basis(Vector3.RIGHT, PI * 0.5 - 0.22), Vector3(0, -0.004, -0.012))
-		&"tail": return Gadgets.bone("tail6") * Transform3D(Basis(Vector3.UP, PI * 0.5) * Basis(Vector3.BACK, 0.35), Vector3(0.004, 0.030, 0.0))
+		&"paw": return Gadgets.bone("toes_r" if s.side > 0 else "toes_l") * Transform3D(Basis(Vector3.UP, 2.3 * s.side) * Basis(Vector3.BACK, 0.12), Vector3(0.012 * s.side, 0.014, -0.004))
+		&"tail": return Gadgets.bone("tail6") * Transform3D(Basis.looking_at(Vector3.DOWN, Vector3.BACK) * Basis(Vector3.BACK, 0.2), Vector3(0.0, -0.022, 0.0))
 		&"tongue": return Toys.motion().mouth() * Transform3D(Basis(Vector3.RIGHT, 0.5), Vector3(0, -0.018, -0.006))
-		&"sock": if r: return _bone_of(r, "foot_r" if s.side > 0 else "foot_l") * Transform3D(Basis(Vector3.RIGHT, 1.05), Vector3(0, 0.030, -0.075))
+		&"sock": if r: return _bone_of(r, "foot_r" if s.side > 0 else "foot_l") * Transform3D(Basis(Vector3.RIGHT, 1.15) * Basis(Vector3.BACK, 0.2), Vector3(0, 0.014, -0.105))
 		&"back": if r: return _bone_of(r, "chest") * Transform3D(Basis.looking_at(Vector3(0, 0.10, 1.0), Vector3.UP) * Basis(Vector3.BACK, 0.12), Vector3(0.02, 0.055, 0.142))
 		&"floor": return s.local
 	if is_instance_valid(s.on): return s.on.global_transform * s.local
@@ -205,7 +205,7 @@ static func _bone_of(r: Human, called: String) -> Transform3D:
 ## On the side of a thing that looks to the cat.
 static func _on_side(what: Node3D, cat: Cat) -> Transform3D:
 	var x := what.global_transform
-	if what is RobotVac: return Transform3D(Basis(Vector3.UP, 0.4) * Basis(Vector3.RIGHT, PI * 0.5), Vector3(0.0, RobotVac.HIGH + 0.002, 0.075))
+	if what is RobotVac: return Transform3D(Basis(Vector3.UP, 0.4) * Basis(Vector3.RIGHT, PI * 0.5), Vector3(0.03, RobotVac.HIGH + 0.003, -0.085))
 	var box: AABB = (what as Prop).look.box if what is Prop else AABB(Vector3(-0.15, 0.3, -0.15), Vector3(0.3, 0.6, 0.3))
 	var to := x.affine_inverse() * (cat.global_position + Vector3.UP * 0.2) - box.get_center()
 	var h := box.size * 0.5

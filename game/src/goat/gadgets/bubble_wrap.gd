@@ -351,9 +351,10 @@ static func together_scene(s: MindScene) -> void:
 		me._finger.global_position = p
 		r.look(p)
 		r.reach("r", me._finger, &"down", true)
-		if not await s.wait(1.0 if first else randf_range(0.30, 0.60)): break
+		var haste := lerpf(1.0, 0.42, clampf(n / 14.0, 0.0, 1.0))             # it is like nuts: nobody eats them slower and slower
+		if not await s.wait(1.0 if first else randf_range(0.30, 0.52) * haste): break
 		me._finger.global_position = p - Vector3.UP * 0.045
-		if not await s.wait(0.14): break
+		if not await s.wait(0.14 * haste): break
 		me.pop(i, &"human")
 		n += 1
 		me._finger.global_position = p
@@ -368,8 +369,8 @@ static func together_scene(s: MindScene) -> void:
 			s.look(World.cat)
 			s.mood(&"happy")
 			await s.wait(0.5)
-		else: await s.wait(randf_range(0.05, 0.55))
-		if n % 7 == 0:
+		elif n < 10: await s.wait(randf_range(0.05, 0.45) * haste)
+		if n % 9 == 0:
 			s.look(World.cat)
 			await s.wait(0.5)
 		alone = alone + 1.0 if World.cat.global_position.distance_to(me.global_position) > 2.5 else 0.0
@@ -379,6 +380,14 @@ static func together_scene(s: MindScene) -> void:
 	r.look(World.cat)
 	await s.order(r.crouch.bind(0.0, 0.0), 3.0)
 	if s.over or n < 3: return
+	if me.left() > 0 and me.left() < 40 and alone < 5.0:             # the others are too far away for a finger. But not for a foot
+		s.look(me)
+		await s.wait(0.5)
+		await s.go(me.global_position, &"tiptoe")
+		if s.over: return
+		me.storm(me.global_position, 0.7, &"human")
+		await s.wait(1.6)
+		if s.over: return
 	s.mind.gain(0.04)
 	s.mind.patience = minf(s.mind.patience + 0.15, 1.0)
 	if me.by_cat > 0: Bus.cute.emit(&"bubbles", me.global_position, 0.6)
