@@ -104,10 +104,10 @@ static func _make() -> void:
 
 	# --- at rest ---
 	_pose(&"sit", &"stand", {"hips": [0, 60, 72], "turn": [63, 0, 0], "low": [-13, 0, 0], "high": [-4, 0, 0], "neck": [36, 25, 0], "head": [-3, 0, 0],
-		"hind": [47, 0, -18], "front": [25, 0, -92], "lay_hind": [72, 14, 1], "lay_front": [0, 6, 1], "bend": [0.55, 0.05, 0],
+		"hind": [47, 2, -18], "front": [25, 0, -92], "lay_hind": [72, 14, 1], "lay_front": [0, 6, 1], "bend": [0.55, 0.05, 0],
 		"tail_up": [-34, -2, 0], "tail_side": [34, 105, 172], "ears": [0.15, 0.05, 0.0]})
-	_pose(&"loaf", &"stand", {"hips": [0, 79, 92], "turn": [27, 0, 0], "low": [-28, 0, 0], "high": [-20, 0, 0], "neck": [50, 2, 0], "head": [-5, 0, 0],
-		"hind": [40, 0, 52], "fl": [12, 12, -90], "fr": [15, 5, -82], "lay_hind": [69, 6, 1], "lay_front": [160, -34, 1], "bend": [0.22, 0.30, 0],
+	_pose(&"loaf", &"stand", {"hips": [0, 81, 84], "turn": [34, 0, 0], "low": [-34, 0, 0], "high": [-28, 0, 0], "neck": [50, 2, 0], "head": [-5, 0, 0],
+		"hind": [44, 2, 34], "fl": [12, 12, -90], "fr": [15, 5, -82], "lay_hind": [69, 6, 1], "lay_front": [160, -34, 1], "bend": [0.34, 0.30, 0],
 		"tail_up": [-40, -14, -8], "tail_side": [58, 128, 178], "face": [0.22, 0, 0], "look": [0.9, 0.8, 1]})
 	# the hips lie on the right side, the chest is upright, the front legs lie ahead like those of a sphinx
 	_pose(&"lie", &"stand", {"hips": [16, 56, 100], "turn": [13, -16, -62], "low": [-3, 9, 26], "high": [-8, 9, 30], "neck": [40, 20, 0], "head": [-4, 0, 0],
