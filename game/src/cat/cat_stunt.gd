@@ -93,6 +93,7 @@ func launch(v: Vector3, who: StringName, turns: Vector2) -> void:
 		limp.linear_velocity = v
 		limp.angular_velocity += cat.global_basis * Vector3(turns.x, 0.0, turns.y) + cat.global_basis.x * 4.0
 		limp.sleeping = false
+		limp.lies = 0.0                          # or the next tick takes the speed away again, because it lay still
 		if cat.camera: cat.camera.kick(clampf(v.length() * 0.03, 0.05, 0.3))
 		Bus.cat_launched.emit(who, v)
 		return
