@@ -290,7 +290,8 @@ func _judge_place(b: ToyBody) -> void:
 
 
 func _sled() -> void:
-	var b := Sled.all[0]
+	var b: Sled = Sled.all.filter(func(s: Sled) -> bool: return s.title == "moving box")[0]
+	b._put(b.home)                                        # the chair may have met it
 	expect(not b.awake and b.is_home(), "the box stands in the office")
 	await stand(b.global_position + Vector3(-0.03, 0.02, -0.60), PI)
 	expect(words() == "Curl up in the box", "in front of it: %s" % words())

@@ -316,9 +316,13 @@ func _great() -> void:
 		await turn(["left"], 0.6)
 		await until(on_paws, 1.5)
 		release("forward")
-	await bot.walk_to(Vector3(sofa.x, 0, sofa.z) + Vector3(0.9, 0, 0.0), 0.3, true)
+	await bot.walk(Vector3(-2.35, 0, -0.6), 0.5, true)
+	await bot.walk(Vector3(-2.35, 0, 1.2), 0.4, true)
 	print("      at the sofa: %s, %.1f s left" % [cat.global_position.snappedf(0.01), Tricks.me.run.left])
+	sofa.x -= 0.35
 	await bot.look_at(sofa)
+	await tap("jump")
+	await until(on_paws, 1.5)
 	hold("jump")
 	await until(func() -> bool: return tricks.count(&"bounce") >= 3, 6.0)
 	for keys: Array in [["left"], ["back", "right"]]:

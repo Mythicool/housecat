@@ -331,6 +331,21 @@ func _test_bounce() -> void:
 	await on_paws(3.0)
 	await bot.ticks(10)
 	expect(cat.mode == Cat.Mode.GROUND, "and it ends when the key is up")
+	# the key held bounces also when the player looks straight at a place beside the bed, a tap jumps there
+	if in_gym:
+		var gym: GymRoom = World.stage.get_node("Gym")
+		gym.box(Vector3(0.5, 0.75, 0.5), top + Vector3(0, -0.125, -1.5), Color.GRAY, &"wood").name = "Stand"
+		await bot.ticks(3)
+		for taps: bool in [false, true]:
+			await stand(top + Vector3.UP * 0.02)
+			await bot.look_at(top + Vector3(0, 0.25, -1.5))
+			await bot.ticks(25)
+			var mark := cat.finder.spot
+			await press("jump", 0.08 if taps else 1.2)
+			await on_paws(2.0)
+			var there := cat.global_position.z < top.z - 1.1
+			expect(mark != null and there == taps and (count(&"bounce") > 0) == not taps, "%s: %s, %d bounces" % ["a tap" if taps else "the key held", "on the stand" if there else "on the bed", count(&"bounce")])
+		gym.get_node("Stand").queue_free()
 	await stand(top + Vector3.UP * 0.02)
 	cat.launch(Vector3(0, 6.0, 0), &"test")
 	await bot.ticks(5)

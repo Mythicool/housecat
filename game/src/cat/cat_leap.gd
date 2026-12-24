@@ -13,6 +13,7 @@ extends RefCounted
 const HOP := 0.32                ## height of a free hop, metres
 const HANG := 0.2                ## the origin hangs this far below an edge that the front paws hold
 const TERMINAL := 11.0
+const TAP := 0.15                ## seconds: who holds the jump key longer than this on a bed wants to bounce
 const KICK_FROM := 2.4           ## speed into a wall that is enough to kick off from it, metres per second
 
 var cat: Cat
@@ -132,6 +133,7 @@ func pounce(p: Vector3, prey: Node) -> bool:
 
 
 func _prepare(w: float) -> void:
+	if spot and kind != &"pounce" and _on_spring(): w = maxf(w, TAP)
 	_wait = w
 	_wait_all = w
 	_in_air = false
@@ -151,7 +153,14 @@ func _gather(dt: float) -> void:
 	if cat.mode != Cat.Mode.LEAP: return
 	cat.jump.ready = clampf(1.0 - _wait / _wait_all, 0.0, 1.0)
 	cat.crouch = move_toward(cat.crouch, maxf(cat.crouch, 0.55), dt * 9.0)
-	if _wait <= 0.0: _launch()
+	if _wait > 0.0: return
+	if spot and _on_spring() and cat.listening() and Input.is_action_pressed(&"jump"):          # on a bed the key is held to bounce, and tapped to jump to the mark
+		spot = null
+		kind = &"hop"
+	_launch()
+
+
+func _on_spring() -> bool: return CatBounce.of(cat.floor_body) >= CatBounce.FUN
 
 
 func _launch() -> void:

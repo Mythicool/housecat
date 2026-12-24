@@ -33,6 +33,7 @@ var _paddle := 0.0
 var _lean := 0.0
 var _out := -9.0                ## when a cat has jumped out: it does not get in again by landing in it at once
 var _rowing := false
+var _look_for_door := 0.0
 var _jam := 0.0                 ## seconds of paddling without getting anywhere
 var nest: Nest
 
@@ -198,6 +199,8 @@ func steer(cat: Cat, _stick: Vector2, dt: float) -> void:
 	var rows := cat.wish.length() > 0.25
 	_rowing = rows
 	if rows and not awake: wake()
+	_look_for_door -= dt
+	if rows and _look_for_door <= 0.0: _through_door()
 	_calm = 0.0 if rows or linear_velocity.length() > 0.25 else _calm + dt
 	_paddle = 0.45 if rows else _paddle - dt
 	var up := _paddle > 0.0                                                    # on its hind legs, both front paws over the rim
@@ -213,6 +216,18 @@ func steer(cat: Cat, _stick: Vector2, dt: float) -> void:
 		m.mood_scared = move_toward(m.mood_scared, 0.5 if grounded == 0 else 0.0, dt * 4.0)
 	if global_basis.y.y < 0.45: _throw(cat, linear_velocity * 0.5 + Vector3.UP * 1.5, &"")                 # it has tipped over
 	elif _calm > 0.8 and Input.is_action_pressed(&"rest"): _nap(cat)
+
+
+## A leaf that stands half open is in the way of the box: the bow pushes it wide open.
+func _through_door() -> void:
+	_look_for_door = 0.2
+	if World.house == null: return
+	for d: Door in (World.house.get("doors") as Dictionary).values():
+		if d.locked or d.speed > 0.5 or d.angle < 0.2 or d.angle > 1.5: continue
+		var at := d.pose_at(0.0) * Vector3(d.wide * 0.5, 0.0, 0.0)
+		if Vector2(at.x - global_position.x, at.z - global_position.z).length() > 1.25: continue
+		d.open_to(100.0, 4.0)
+		Sfx.play(&"door_bump", d.global_position + Vector3.UP, -6.0)
 
 
 ## The key "rest": asleep in it, as before.
