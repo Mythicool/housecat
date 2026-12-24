@@ -109,6 +109,7 @@ func mount(cat: Cat) -> void:
 	var yaw := (global_basis.inverse() * Basis(Vector3.UP, cat.yaw)).get_euler().y
 	if not cat.ride(self, Transform3D(Basis(Vector3.UP, yaw), Vector3(0, 0.030, 0)), &"loaf"): return
 	rider = cat
+	set_physics_process(true)                # it lies still, but it has to notice when the cat is gone
 	_way = yaw
 	_calm = 0.0
 	_full = 0.0

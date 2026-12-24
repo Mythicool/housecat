@@ -14,6 +14,7 @@ const FAN: Array[float] = [0.0, 0.14, -0.14, 0.31, -0.31, 0.54, -0.54]          
 const STEPS: Array[float] = [0.2, 0.34, 0.5, 0.68, 0.88, 1.1, 1.33, 1.57, 1.81, 2.05]        ## metres from the cat. The gaps are smaller than a shelf is deep
 const INSET := 0.13              ## the cat stands this far behind an edge
 const CLIMB_REACH := 1.3
+const STRAIGHT := 0.22           ## radians beside the middle of the view, on a trampoline
 
 
 ## A place where a jump can end.
@@ -52,6 +53,7 @@ var _feet := Vector3.ZERO
 var _aim := Vector3.FORWARD      ## flat direction of the wish
 var _eye := Vector3.ZERO
 var _look := Vector3.FORWARD
+var _strict := false             ## the cat stands on a trampoline
 var _view_far := 0.0             ## flat distance of the point under the middle of the view
 var _idle := 0                   ## ticks to wait, because nothing has changed since the last answer
 var _q := PhysicsRayQueryParameters3D.new()
@@ -201,6 +203,7 @@ func _begin(feet: Vector3) -> void:
 	_feet = feet
 	_read_wish()
 	_list.clear()
+	_strict = cat.mode == Cat.Mode.GROUND and CatBounce.of(cat.floor_body) >= CatBounce.FUN
 	_under_view()
 	_climbable()
 
@@ -339,7 +342,7 @@ func _note(b: Object, p: Vector3, dir: Vector3, kind: StringName) -> Spot:
 	var yaw := absf(_aim.signed_angle_to(d, Vector3.UP)) if far > 0.12 else 0.0
 	var e := p - _eye
 	var pitch := absf(asin(clampf(e.y / maxf(e.length(), 0.01), -1.0, 1.0)) - asin(clampf(_look.y, -1.0, 1.0)))
-	if yaw > 0.75 or pitch > 1.1: return null
+	if yaw > 0.75 or pitch > 1.1 or _strict and (yaw > STRAIGHT or pitch > STRAIGHT): return null
 	s.score = yaw * 1.5 + pitch + maxf(far - 0.9, 0.0) * 0.12 + maxf(rise, 0.0) * 0.1
 	if rise < -0.1: s.score += 0.14
 	if kind == &"catch": s.score += 0.12

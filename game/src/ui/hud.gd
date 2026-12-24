@@ -29,6 +29,8 @@ var _hint_up := 0.0              ## how long a late hint stands there
 var _awake := 0.0
 const FIRST := 5                 ## the hints of the first minutes, the others are nonsense
 var _wait := 0.0
+var _off_floor: StringName = &"" ## limp or ride
+var _off_time := 0.0
 var _news: Array = []            ## [words, small words] of notices that wait: a wish came true, something came into the house
 const KEYS_X := 300.0            ## from the middle of the screen to the keys
 const KEYS_LOW := 872.0          ## the lowest one
@@ -312,6 +314,8 @@ func _find_prompts() -> void:
 	if Cfg.v("game/hints") and paw and _hint > 3 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
 	if cat.energy_burst >= 1.0 and not cat.zooming and cat.mode == Cat.Mode.GROUND and _ring_seen < 9.0: want["zoomies"] = "Zoomies!"
 	if Tricks.me and Tricks.me.innocent.is_time() and cat.mode == Cat.Mode.GROUND and _learned("innocent") < 6: want["groom"] = "Look innocent"
+	var jump := _jump_words()
+	if jump != "" and not (want.has("hint") and HINTS[_hint][0] == "jump"): want["jump"] = jump
 	var changed := false
 	for a: String in _prompts.keys():
 		if want.get(a, "") == _prompts[a][0]: continue
@@ -323,6 +327,22 @@ func _find_prompts() -> void:
 		_prompts[a] = [want[a], _prompt(a, want[a])]
 		changed = true
 	if changed: _keep_apart()
+
+
+## The key that gives a limp cat its bones back, and the one that leaves a ride. Often at the beginning, later only for who lies there and waits.
+func _jump_words() -> String:
+	var s := cat.stunt
+	var now: StringName = &"limp" if cat.mode == Cat.Mode.FLOP else (&"ride" if cat.mode == Cat.Mode.RIDE else &"")
+	if now != _off_floor:
+		if _off_floor != &"" and _off_time > 0.5: _learn(String(_off_floor))
+		_off_floor = now
+		_off_time = 0.0
+	_off_time += 0.12
+	if now == &"limp" and (_learned("limp") < 6 and _off_time > 0.4 or s.limp.lies > 1.5): return "Get up"
+	if now == &"ride" and (_learned("ride") < 12 or _off_time < 3.0) and is_instance_valid(s.on) and s.on.has_method(&"ride_words"):
+		var w: String = s.on.call(&"ride_words")
+		return w.left(1).to_upper() + w.substr(1)
+	return ""
 
 
 static func _name(n: Node) -> String: return String((n as Prop).kind).replace("_", " ") if n is Prop else "thing"
@@ -353,7 +373,7 @@ func _prompt(action: String, words: String) -> Control:
 
 ## One below the other at the right side of the cat, so the cat itself stays free.
 func _line_up(y: float) -> void:
-	for a: String in ["zoomies", "paw", "mouth", "use", "groom", "hint"]:
+	for a: String in ["jump", "zoomies", "paw", "mouth", "use", "groom", "hint"]:
 		if not _prompts.has(a): continue
 		(_prompts[a][1] as Control).position = Vector2(KEYS_X, y)
 		y -= 56.0

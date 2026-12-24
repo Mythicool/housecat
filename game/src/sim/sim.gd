@@ -89,6 +89,18 @@ func wake_up() -> void:
 	keep()
 
 
+## What goes on right now counts for this day: crimes that wait for their sticker, and the run of tricks.
+func close_day() -> void:
+	mischief.settle()
+	if Tricks.me: Tricks.me.run.finish()
+
+
+## The player leaves the game, also in the middle of a run.
+func leave() -> void:
+	if alive: close_day()
+	keep()
+
+
 ## Writes everything down.
 func keep() -> bool:
 	if not alive or World.is_test and not World.args.has("life"): return false
@@ -184,6 +196,7 @@ func _morning() -> void:
 
 ## The day is over: the cat writes its diary, and what happens from now on belongs to the next day.
 func _evening() -> void:
+	close_day()
 	_told_day = World.clock.day
 	stats.days += 1
 	stats.points += mischief.today

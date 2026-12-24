@@ -37,7 +37,7 @@ var _long := 0.0
 var _long_at := Vector3.INF
 var _hush := 0.0
 var _was := Vector3.ZERO
-var _learned := Vector3.INF
+var _learned := Transform3D(Basis.IDENTITY, Vector3.INF)          ## as Robin's map knows it
 var _ray := PhysicsRayQueryParameters3D.new()
 var _room_wait := 0.0
 var _push := Vector3.ZERO        ## it stands in a doorway: out of there
@@ -98,7 +98,7 @@ func move_in() -> void:
 	if get_parent() != World.stage: reparent(World.stage)
 	home = at
 	_good = at
-	_learned = at.origin
+	_learned = _outline()
 	room = Props.room_of(at.origin)
 	if World.house and World.house.get("view"): World.house.view.attach(room, self)
 
@@ -236,7 +236,7 @@ func _physics_process(dt: float) -> void:
 		if not _is_watched():
 			solids.collision_layer = World.L_FURNITURE
 			set_physics_process(false)
-			_learned = Vector3.INF
+			_learned.origin = Vector3.INF
 			_rested()
 		return
 	var t0 := Time.get_ticks_usec()
@@ -291,9 +291,14 @@ func _drift(dt: float) -> void:
 func _rested() -> void:
 	trips += 1
 	_follow_room()
-	if global_position.distance_to(_learned) > 0.08:
-		_learned = global_position
+	var now := _outline()
+	if now.origin.distance_to(_learned.origin) > 0.08 or now.basis.x.dot(_learned.basis.x) < 0.99:
+		_learned = now
 		if World.human and World.human.has_method(&"learn_house") and World.is_booted: World.human.call(&"learn_house")
+
+
+## Where its shapes are, for the map. The chair turns only its upper part.
+func _outline() -> Transform3D: return global_transform
 
 
 func _follow_room() -> void:

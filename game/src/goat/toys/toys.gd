@@ -32,9 +32,7 @@ static func is_seen(p: Vector3, wide := 0.4) -> bool:
 static func on_landing(what: Callable) -> void:
 	Bus.cat_did.connect(func(verb: StringName, on: Node) -> void:
 		if verb != &"land" or on == null: return
-		var l := (World.cat as Cat).leap
-		var v := l.arc.velocity(l.arc.time) if l.spot and l.arc else l._v
-		what.call(on, Vector3(v.x, 0.0, v.z)))
+		what.call(on, (World.cat as Cat).leap.landing_speed()))
 
 
 static func motion() -> CatMotion:

@@ -128,6 +128,7 @@ func _did(verb: StringName, what: Node) -> void:
 
 ## A cat may also lie down without the words on the screen. In the box is in the box.
 func _place_here() -> String:
+	for s in Sled.all: if is_instance_valid(s) and s.holds(_cat): return "towels" if s.has_meta("warm") else "box"
 	for d: Dictionary in Plan.nests:
 		var to: Vector3 = (d.at as Transform3D).origin - _cat.global_position
 		var words := String(d.words).to_lower().trim_suffix(".")
@@ -143,7 +144,7 @@ func _process(dt: float) -> void:
 	_wait += 1.0
 	var room := Plan.room_at(_cat.global_position)
 	if room == &"entry": room = &"hall"
-	if room != last_room and _cat.mode == Cat.Mode.GROUND:
+	if room != last_room and not _cat.mode in [Cat.Mode.LEAP, Cat.Mode.FALL]:                # also on a ride, limp, or in the arms of Robin
 		last_room = room
 		hear("room:%s" % room)
 	if _cat.pose == &"sleep":

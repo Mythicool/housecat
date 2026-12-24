@@ -103,7 +103,7 @@ const LINES := {
 }
 const TITLES := [
 	[0, "Angel"], [20, "Suspiciously quiet"], [80, "Small gray cloud"], [200, "Bit of a rascal"], [400, "Known to the police"], [700, "Problem with paws"], [1100, "Insurance case"],
-	[1600, "Force of nature"], [2300, "The reason for the meeting"], [3200, "Legend"], [4800, "Not in any animal book"], [8000, "The end of physics"],
+	[1600, "Force of nature"], [2300, "The reason for the meeting"], [4000, "Legend"], [6500, "Not in any animal book"], [11000, "The end of physics"],
 ]
 
 static var _used := {}

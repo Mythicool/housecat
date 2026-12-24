@@ -2,7 +2,7 @@ extends Bench
 ## The judge: runs of tricks, their paper, innocence, slow motion, records, dares, wishes. The signals are sent by the test, so no house is needed. calm and real need it (add gen,house,props):
 ##   TAG=g3 bash tools/gd.sh 60 --resolution 320x180 -- --auto=t_run --mods=core,cat,sim,goat,ui --ui --slow
 
-const PARTS := ["points", "repeat", "grace", "crime", "washing", "strip", "records", "dares", "wishes", "slow", "save", "calm", "real", "cost"]
+const PARTS := ["points", "amounts", "repeat", "grace", "crime", "washing", "strip", "records", "dares", "wishes", "slow", "save", "long", "calm", "real", "places", "cost", "ends"]
 const MORE := ["leaf"]
 var run: TrickRun
 var sim: Sim
@@ -64,32 +64,45 @@ func points() -> void:
 	trick(&"wall_kick", "Wall kick", 25)
 	run.step(1.0)
 	trick(&"bounce", "Boing", 30)
-	expect(bank() == 190, "three kinds: 95 x 2 = 190 (%d)" % bills.back().points)
+	expect(bank() == 143, "three kinds: 95 x 1.5 = 143 (%d)" % bills.back().points)
 	trick(&"flip", "Backflip", 40)
 	run.seen = 1
-	expect(bank() == 60, "Robin sees it: 60 (%d)" % bills.back().points)
+	expect(bank() == 50, "Robin sees it: 50 (%d)" % bills.back().points)
 	trick(&"flip", "Backflip", 40)
 	run.seen = 2
-	expect(bank() == 80, "eye contact: 80 (%d)" % bills.back().points)
+	expect(bank() == 60, "eye contact: 60 (%d)" % bills.back().points)
 	trick(&"flip", "Backflip", 40)
 	run.zoomed = true
 	run.seen = 1
-	expect(bank() == 90, "zoomies and Robin: 40 x 1.5 x 1.5 = 90 (%d)" % bills.back().points)
+	expect(bank() == 63, "zoomies and Robin: 40 x 1.25 x 1.25 = 63 (%d)" % bills.back().points)
 	run.seen = 0
 	for i in 40: trick(StringName("t%d" % i), "Thing", 10)
-	expect(bank() == 4800, "forty kinds: 400 x 12, not more (%d)" % bills.back().points)
+	expect(bank() == 3200, "forty kinds: 400 x 8, not more (%d)" % bills.back().points)
 	World.set_state(&"paused")
 	trick(&"flip", "Backflip", 40)
 	expect(not run.is_on(), "nothing begins in a pause")
 	World.set_state(&"playing")
 
 
+func amounts() -> void:
+	# what a beginner, a good and a great run are worth
+	for r: Array in [[2, 0, 30, 150], [6, 0, 400, 800], [8, 1, 700, 1500], [12, 2, 1500, 3000]]:
+		run.seen = r[1]
+		for i in int(r[0]):
+			var f: Array = FUN[[1, 0, 3, 5, 6, 7, 8, 9, 10, 11, 2, 4][i]]
+			trick(f[0], f[1], f[2])
+			run.step(1.6)
+		var p := bank()
+		expect(p >= int(r[2]) and p <= int(r[3]), "%d tricks%s: %d points" % [r[0], ["", ", Robin looks", ", eye contact"][r[1]], p])
+	run.seen = 0
+
+
 func repeat() -> void:
 	for i in 6:
 		trick(&"bounce", "Boing", 100)
 		run.step(0.5)
-	# 100 + 70 + 50 + 35 + 20 + 20 = 295, five repeated ones: x 1.5
-	expect(run.sum == 295.0 and bank() == 443, "six times the same: 295 x 1.5 = 443 (%d)" % bills.back().points)
+	# 100 + 70 + 50 + 35 + 20 + 20 = 295, five repeated ones: x 1.25
+	expect(run.sum == 295.0 and bank() == 369, "six times the same: 295 x 1.25 = 369 (%d)" % bills.back().points)
 	trick(&"flip", "Backflip", 40)
 	run.step(0.5)
 	trick(&"flip", "Double backflip", 60)
@@ -100,7 +113,7 @@ func repeat() -> void:
 	trick(&"flip", "Backflip", 40)
 	run.step(1.6)
 	trick(&"flip", "Double backflip", 60)
-	expect(run.items.size() == 2 and bank() == 90, "too late, it is a second one: (40 + 42) x 1.1 = 90 (%d)" % bills.back().points)
+	expect(run.items.size() == 2 and bank() == 86, "too late, it is a second one: (40 + 42) x 1.05 = 86 (%d)" % bills.back().points)
 	trick(&"flip", "Backflip", 40)
 	run.step(0.4)
 	trick(&"flip", "Backflip", 40)
@@ -118,7 +131,7 @@ func repeat() -> void:
 	run.step(1.6)
 	trick(&"flip", "Backflip", 40)
 	run.crime({"kind": &"broke", "thing": "vase", "words": "vase", "points": 12, "pos": Vector3.ZERO, "many": 1})
-	expect(bank() == 195, "the example: 195 (%d)" % bills.back().points)
+	expect(bank() == 144, "the example: 144 (%d)" % bills.back().points)
 	expect(bills.back().words == ["Backflip", "Wall kick", "Backflip", "Vase"], "in this order: %s" % [bills.back().words])
 
 
@@ -172,8 +185,8 @@ func crime() -> void:
 	var paid := sim.mischief.today - day
 	expect(paid >= 40 and run.items.size() == 2 and run.items[1].words == "Curtain down", "Mischief pays it as always (%d), here it is a word: %s" % [paid, run.items.back().words])
 	expect(run.left == TrickRun.GRACE, "and it keeps the run alive")
-	expect(bank() == 60, "one more kind: 40 x 1.5 = 60 (%d)" % bills.back().points)
-	expect(sim.mischief.today == day + paid + 60, "nothing is paid twice")
+	expect(bank() == 50, "one more kind: 40 x 1.25 = 50 (%d)" % bills.back().points)
+	expect(sim.mischief.today == day + paid + 50, "nothing is paid twice")
 
 
 func washing() -> void:
@@ -282,15 +295,15 @@ func records() -> void:
 	trick(&"flip", "Backflip", 100, kitchen)
 	trick(&"wall_kick", "Wall kick", 10, Plan.center(&"living"))
 	bank()
-	expect(t.best_in(&"kitchen") == 165 and t.best_in(&"living") == 0 and said.is_empty(), "the room where most of it happened, the first one is not said: %s" % [t.records.rooms])
+	expect(t.best_in(&"kitchen") == 138 and t.best_in(&"living") == 0 and said.is_empty(), "the room where most of it happened, the first one is not said: %s" % [t.records.rooms])
 	trick(&"flip", "Backflip", 100, kitchen)
 	bank()
-	expect(said.is_empty() and t.best_in(&"kitchen") == 165, "less is no record")
+	expect(said.is_empty() and t.best_in(&"kitchen") == 138, "less is no record")
 	trick(&"wall_kick", "Wall kick", 25, kitchen)
 	bank()
 	trick(&"flip", "Triple backflip", 200, kitchen)
 	bank()
-	expect(said == [[&"kitchen", 200, 165]], "a broken one is said: %s" % [said])
+	expect(said == [[&"kitchen", 200, 138]], "a broken one is said: %s" % [said])
 	t.records.broken.disconnect(hear)
 
 
@@ -315,7 +328,7 @@ func dares() -> void:
 		"clean300": func() -> void: run_of.call({"points": 300}),
 		"wall4": func() -> void: trick(&"wall_kick", "Four walls", 90),
 		"box": func() -> void: run_of.call({"points": 100, "place": "box"}),
-		"kinds5": func() -> void: run_of.call({"points": 100, "kinds": 6, "crimes": 1}),
+		"kinds5": func() -> void: run_of.call({"points": 100, "kinds": 6, "crimes": 1, "ids": [&"flip", &"roll", &"bounce", &"slide", &"ride", &"crime:mug"]}),
 		"splat": func() -> void: n.call(&"splat", &"", {"fell": 1.5, "pos": Vector3.ZERO}),
 		"eyes": func() -> void: run_of.call({"points": 200, "bonus": [["Eye contact", 2.0]]}),
 		"triple": func() -> void: trick(&"flip", "Triple backflip", 90),
@@ -347,6 +360,10 @@ func dares() -> void:
 		if not t.dares.done.has(id): bad.append(id)
 	expect(bad.is_empty(), "%d dares are won by what they say and by nothing smaller %s" % [acts.size(), bad])
 	expect(sim.mischief.today >= day + acts.size() * Dares.PAYS, "each pays %d" % Dares.PAYS)
+	t.dares.done.clear()
+	t.dares.open = ["kinds5"]
+	run_of.call({"points": 100, "kinds": 6, "crimes": 4, "ids": [&"flip", &"roll", &"crime:mug", &"crime:vase", &"crime:glass", &"crime:book"]})
+	expect(not t.dares.done.has("kinds5"), "two tricks and four crimes are not five different tricks")
 	run.clear()
 	t.dares.unpack({"open": ["sofa2", "nonsense"], "done": {"meow_air": 2.0}})
 	expect(t.dares.open == ["sofa2", "robin2", "break_air"] or t.dares.open == ["sofa2", "break_air", "bowl5"], "an unknown one of a saved life is left out: %s" % [t.dares.open])
@@ -478,6 +495,84 @@ func save() -> void:
 	bank()
 	expect(t.best_in(&"bath") == 320, "numbers from a file still compare")
 	Save.erase()
+
+
+## A life that is left, and a day that is over, in the middle of a run.
+func ends() -> void:
+	var t := Tricks.me
+	sim.alive = true
+	t.new_day()
+	sim.mischief.new_day()
+	trick(&"flip", "Triple backflip", 200, Plan.center(&"bath"))
+	World.set_state(&"paused")
+	if sim.has_method(&"leave"): sim.call(&"leave")
+	else: sim.keep()
+	expect(not run.is_on() and sim.mischief.today >= 200 and int(sim._pack().more.tricks.today.best) == 200, "who leaves the game in a run keeps its points: %d of the day, best %d" % [sim.mischief.today, t.today.best])
+	World.set_state(&"playing")
+	t.new_day()
+	sim.mischief.new_day()
+	var before: int = sim.stats.points
+	trick(&"flip", "Triple backflip", 300, Plan.center(&"bath"))
+	var pages := []
+	sim.day_told.connect(func(p: Dictionary) -> void: pages.append(p), CONNECT_ONE_SHOT)
+	sim._evening()
+	expect(int(sim.stats.points) - before >= 300 and not run.is_on(), "a run that goes on at bedtime counts for this day: %d" % (int(sim.stats.points) - before))
+	bank()
+	expect(sim.mischief.today == 0 and int(t.today.best) == 0, "and not for the next one: %d" % sim.mischief.today)
+
+
+## A run that never ends: the paper keeps only the words that one can read.
+func long() -> void:
+	if World.ui == null or not World.args.has("ui"): return
+	var hud: Control = (World.ui as Ui).hud
+	run.up = true
+	for i in 80:
+		trick(&"bounce" if i % 3 else &"flip", "Bed" if i % 3 else "Backflip", 20)
+		run.step(1.6)
+	await secs(0.5)
+	var s: RunStrip = hud._strip
+	expect(s._words.size() < 30 and s._line.get_child_count() < 40, "80 words later the paper holds %d of them, %d nodes" % [s._words.size(), s._line.get_child_count()])
+	trick(&"wall_kick", "Wall kick", 25)
+	trick(&"wall_kick", "Two walls", 40)
+	expect(s._words.back().text.ends_with("Two walls"), "the last word still grows: %s" % s._words.back().text)
+	run.up = false
+	bank()
+	await secs(3.0)
+
+
+## The end of a run in a box, and the room of a cat that is carried through a door. Needs the house and the toys.
+func places() -> void:
+	var cat := World.cat as Cat
+	if World.house == null:
+		print("  (needs the house)")
+		return
+	run.set_process(true)
+	run.up = null
+	run.seen = null
+	var t := Tricks.me
+	var b: Sled = Sled.all.filter(func(s: Sled) -> bool: return not s.has_meta("warm"))[0]
+	cat.teleport(b.global_position + Vector3.UP * 0.03, b.global_rotation.y)
+	await secs(0.4)
+	b.mount(cat)
+	t.dares.unpack({"open": ["box"]})
+	await secs(0.3)
+	trick(&"flip", "Triple backflip", 120, cat.global_position)
+	run.finish()
+	expect(b.rider == cat and t.dares.done.has("box"), "a run of 120 ends in a box: %s" % sim.wishes._place_here())
+	b._throw_off()
+	await secs(1.2)
+	cat.teleport(Plan.center(&"living") + Vector3.UP * 0.05)
+	await secs(1.3)
+	var seat := Node3D.new()
+	World.stage.add_child(seat)
+	seat.global_position = cat.global_position + Vector3.UP * 0.2
+	cat.ride(seat, Transform3D.IDENTITY, &"loaf")
+	var was := sim.wishes.last_room
+	seat.global_position = Plan.center(&"bath") + Vector3.UP * 0.6
+	await secs(1.4)
+	expect(cat.mode == Cat.Mode.RIDE and sim.wishes.last_room == &"bath", "who rides into the bathroom is in the bathroom: %s, before %s" % [sim.wishes.last_room, was])
+	cat.teleport(Plan.center(&"living") + Vector3.UP * 0.05)
+	seat.queue_free()
 
 
 ## A day of a quiet cat: walk, jump, nap, push a mug. Needs the house, the cat and --ui.

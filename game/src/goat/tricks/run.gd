@@ -6,9 +6,10 @@ extends Node
 ## The points of a run = the sum of its tricks x factor, rounded.
 ##   sum      every trick with its own points. The same id again counts 70, 50, 35 and from then on 20 percent. The same id within 1.5 s and with more points than before ("Double backflip" after
 ##            "Backflip") takes the place of the old words and adds its points, with the percentage of the first one. It is not a repeated one.
-##   factor   1 + 0.5 for every different id after the first + 0.1 for every repeated one. x 1.5 when a trick was done with the zoomies. x 1.5 when Robin sees the end, x 2 with eye contact. Never more than 12.
+##   factor   1 + 0.25 for every different id after the first + 0.05 for every repeated one. x 1.25 when a trick was done with the zoomies. x 1.25 when Robin sees the end, x 1.5 with eye contact. Never more than 8.
 ##   crimes   what the cat ruins during a run is paid by Mischief as always. Here it is a word on the paper, it keeps the run alive, adds no points and counts as one more kind (or as a repeated one).
-## Example: Backflip 40, Wall kick 25, Backflip 40 again (28), a vase: sum 93, three kinds and one repeated one: 1 + 0.5 + 0.5 + 0.1 = 2.1. 195 points.
+## Example: Backflip 40, Wall kick 25, Backflip 40 again (28), a vase: sum 93, three kinds and one repeated one: 1 + 0.25 + 0.25 + 0.05 = 1.55. 144 points.
+## Two or three tricks make 30 to 150, six different ones about 500, ten different ones before the eyes of Robin 2000.
 ## A run that is one single trick below 40 points counts too, but nobody makes a fuss about it: bill.paper is false.
 
 signal added(item: Dictionary, grew: bool)      ## one more word, or the last one of its kind has grown
@@ -18,7 +19,11 @@ const GRACE := 2.6
 const GROWS := 1.5
 const SHARES := [1.0, 0.7, 0.5, 0.35, 0.2]
 const PAPER := 40.0              ## a single trick from here on gets paper
-const MOST := 12.0
+const MOST := 8.0
+const KIND := 0.25
+const AGAIN := 0.05
+const ZOOMED := 1.25
+const SEEN := [1.0, 1.25, 1.5]    ## nobody, Robin sees it, eye contact
 ## The word for a crime that is not a loose thing
 const CRIMES := {"opened": "Burglary", "scratched": "Fresh scratches", "paper": "Endless paper", "paper_all": "All of the paper", "tap_on": "Running water", "flood": "Flood", "tree_shake": "Tree shaken",
 	"tree_down": "TIMBER", "curtain_claws": "Up the curtain", "curtain_ring": "Ping", "curtain_down": "Curtain down", "piano": "A bit of piano", "typing": "Typing", "letter_sent": "Letter sent",
@@ -58,7 +63,7 @@ func is_on() -> bool: return not items.is_empty()
 func has_paper() -> bool: return items.size() > 1 or sum >= PAPER
 
 
-func factor() -> float: return minf((1.0 + 0.5 * maxi(_kinds.size() - 1, 0) + 0.1 * _again) * (1.5 if zoomed else 1.0), MOST)
+func factor() -> float: return minf((1.0 + KIND * maxi(_kinds.size() - 1, 0) + AGAIN * _again) * (ZOOMED if zoomed else 1.0), MOST)
 
 
 func points() -> int: return roundi(sum * factor())
@@ -138,8 +143,9 @@ func is_up() -> bool:
 	var c := World.cat as Cat
 	if c == null: return false
 	match c.mode:
-		Cat.Mode.LEAP, Cat.Mode.FALL, Cat.Mode.GLIDE: return true
-		Cat.Mode.FLOP, Cat.Mode.RIDE: return _fast > 0.35
+		Cat.Mode.LEAP, Cat.Mode.FALL, Cat.Mode.GLIDE, Cat.Mode.FLOAT: return true
+		Cat.Mode.RIDE: return _fast > 0.35
+		Cat.Mode.FLOP: return _fast > 0.7            # to wriggle over the floor is no flight
 	return c.ground_move.slides
 
 
@@ -170,10 +176,10 @@ func finish() -> void:
 	var who: int = seen if seen != null else (Mischief.who_sees(World.cat) if World.cat else 0)
 	var f := factor()
 	var bonus := []
-	if zoomed: bonus.append(["Zoomies", 1.5])
-	if who == 1: bonus.append(["Robin saw it", 1.5])
-	elif who == 2: bonus.append(["Eye contact", 2.0])
-	f = minf(f * (1.0 if who == 0 else (1.5 if who == 1 else 2.0)), MOST)
+	if zoomed: bonus.append(["Zoomies", ZOOMED])
+	if who == 1: bonus.append(["Robin saw it", SEEN[1]])
+	elif who == 2: bonus.append(["Eye contact", SEEN[2]])
+	f = minf(f * float(SEEN[who]), MOST)
 	var words := items.map(func(i: Dictionary) -> String: return i.words)
 	var bill := {"points": roundi(sum * f), "sum": sum, "factor": f, "bonus": bonus, "words": words, "room": room(), "rooms": _rooms.size(), "ids": _kinds.keys(), "kinds": _kinds.size(), "tricks": items.size() - crimes(), "crimes": crimes(), "seconds": seconds, "paper": has_paper()}
 	ended.emit(bill)                   # who asks here still finds the items

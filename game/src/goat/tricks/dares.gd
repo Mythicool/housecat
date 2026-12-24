@@ -74,7 +74,7 @@ func fill() -> void:
 
 ## Something has happened. what: launch trick slip meow broke land run wash
 func note(what: StringName, id: StringName, more := {}) -> void:
-	if World.state != &"playing": return
+	if World.state == &"title": return           # a run also ends when the player leaves the resting game
 	_log.append([_clock, what, id])
 	while not _log.is_empty() and _clock - float(_log[0][0]) > 60.0: _log.pop_front()
 	for d: String in open.duplicate(): if _is(d, what, id, more): win(d)
@@ -106,7 +106,7 @@ func _is(d: String, what: StringName, id: StringName, more: Dictionary) -> bool:
 		"fridge": return what == &"land" and _launched == &"toaster" and _on_fridge(more.pos)
 		"wall4": return what == &"trick" and id == &"wall_kick" and more.points >= 90
 		"box": return what == &"run" and more.points >= 100 and more.get("place", "") == "box"
-		"kinds5": return what == &"run" and more.kinds - (1 if more.crimes > 0 else 0) >= 5
+		"kinds5": return what == &"run" and more.ids.filter(func(k: Variant) -> bool: return not String(k).begins_with("crime:")).size() >= 5
 		"splat": return what == &"splat" and more.fell > 1.2
 		"eyes": return what == &"run" and more.points >= 200 and more.bonus.any(func(b: Array) -> bool: return b[0] == "Eye contact")
 		"triple": return what == &"trick" and id in [&"flip", &"roll", &"corkscrew"] and more.points >= 85

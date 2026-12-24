@@ -23,6 +23,7 @@ var how: StringName = &"loaf"    ## the pose while it rides
 var spin: CatSpin                ## turning over in the air
 var limp: CatFlop                ## the real body of a cat without bones
 var _was := Vector3.INF
+var _squirm := 0.0               ## seconds until a limp cat may wriggle again
 var _bowled := 0
 var kicks := 0                   ## walls in this flight
 var row := 0                     ## bounces without a floor in between
@@ -164,6 +165,7 @@ func _trunk() -> Transform3D:
 
 
 func tick(dt: float) -> void:
+	_wriggle(dt)
 	limp.tick(dt)
 	_follow()
 	cat.velocity = limp.linear_velocity
@@ -173,6 +175,18 @@ func tick(dt: float) -> void:
 	cat.skid = 0.0
 	cat.crouch = move_toward(cat.crouch, 0.0, dt * 5.0)
 	_count_bowled(limp.struck, limp.lies > 0.4)
+
+
+## The stick moves a limp cat a little, like a caterpillar that does not want to: small hops, and it rolls about.
+func _wriggle(dt: float) -> void:
+	_squirm -= dt
+	if _squirm > 0.0 or cat.wish.length() < 0.3 or not limp.on_floor or limp.linear_velocity.length() > 1.0: return
+	_squirm = _rng.randf_range(0.30, 0.42)
+	limp.sleeping = false
+	limp.lies = 0.0
+	limp.linear_velocity += cat.wish * 0.95 + Vector3.UP * 0.95
+	limp.angular_velocity += Vector3.UP.cross(cat.wish) * 2.4 + limp.global_basis.z * _rng.randf_range(-3.0, 3.0) + Vector3.UP * _rng.randf_range(-1.2, 1.2)
+	Sfx.play(&"land_fabric", cat.global_position, -14.0, 1.4)
 
 
 ## The cat is where its limp body is: the floor is one radius below.

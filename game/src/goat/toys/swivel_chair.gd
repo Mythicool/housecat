@@ -209,7 +209,7 @@ func _scratch_off(cat: Cat) -> void:
 func let_go(cat: Cat) -> Vector3:
 	var fast := absf(spin)
 	var v := cat.ahead() * clampf(fast * ARM, 0.0, 7.0) + linear_velocity
-	linear_velocity -= Vector3(v.x, 0, v.z) * (Cat.MASS / HEAVY) * 0.7
+	linear_velocity -= Vector3(v.x, 0, v.z) * (cat.weight / HEAVY) * 0.7
 	var thrown := fast * ARM > 2.6
 	_drop(cat, v + Vector3.UP * (CatStunt.HOP_OFF + fast * 0.07), &"chair" if thrown else &"")
 	if thrown:
@@ -353,6 +353,9 @@ func _hit(what: Object, at: Vector3, speed: float, _normal: Vector3) -> void:
 		if speed > 1.3 and World.human.has_method(&"slip"): World.human.call(&"slip", &"chair", _was)
 	elif what.has_method(&"shove"): what.call(&"shove", at, _was * HEAVY * 0.35)
 	if rider and rider.camera: rider.camera.kick(clampf(speed * 0.08, 0.0, 0.3))
+
+
+func _outline() -> Transform3D: return Transform3D(seat.global_basis, global_position)
 
 
 func _rested() -> void:

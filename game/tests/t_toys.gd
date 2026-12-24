@@ -72,6 +72,50 @@ func _toaster() -> void:
 		t._rest = 0.0
 		await secs(0.1)
 	expect(t._toast.size() <= Toaster.MOST, "the kitchen does not fill with toast: %d" % t._toast.size())
+	# the stick comes at any moment of the flight, and never quite straight
+	var up := 0
+	var shots := 0
+	for wait_for: float in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]:
+		for off: float in [-0.45, 0.0, 0.45]:
+			for side: float in [-0.08, 0.08]:
+				t.left = 0.0
+				t._rest = 0.0
+				cat.teleport(t.to_global(Vector3(side, Toaster.TOP + 0.005, side * 0.4)), off)
+				World.cam.yaw = off
+				await secs(0.12)
+				t.push()
+				t.left = 0.02
+				await secs(0.05 + wait_for)
+				hold("forward")
+				await secs(1.3 - wait_for)
+				release("forward")
+				shots += 1
+				if cat.global_position.y > Toaster.HIGH: up += 1
+				else: print("    missed: %.1f s, %.2f rad, side %.2f: %s" % [wait_for, off, side, cat.global_position.snappedf(0.01)])
+	expect(up >= shots * 0.95, "with the stick it lands up there: %d of %d" % [up, shots])
+	# who turns over in the air does not steer
+	await secs(0.3)
+	var far: Array[float] = []
+	for turns: bool in [false, true]:
+		cat.teleport(t.global_position + Vector3(0, 0.18, 0), 0.0)
+		World.cam.yaw = PI                                # away from the cupboards, nothing is in the way there
+		await secs(0.3)
+		cat.leap.reset()
+		cat.launch(Vector3.UP * 6.0 + -t.global_basis.z * 0.8, &"toaster")
+		t.left = 0.0
+		t._rest = Toaster.REST
+		t.set_physics_process(true)
+		hold("forward")
+		if turns: hold("stalk")
+		var fast := 0.0
+		for i in 70:
+			await get_tree().physics_frame
+			if cat.mode == Cat.Mode.FALL: fast = maxf(fast, cat.leap.flat_speed().length())
+		far.append(fast)
+		release("forward")
+		release("stalk")
+		await secs(0.8)
+	expect(far[1] < 1.0, "the stick turns the cat or steers it, not both: %.1f m/s with a flip, %.1f without" % [far[1], far[0]])
 	# a landing on it is a push, too
 	await secs(0.3)
 	cat.teleport(t.global_position + Vector3(0, 0.26, 0), 0.0)
@@ -323,6 +367,20 @@ func _sled() -> void:
 
 
 func _bowl() -> void:
+	var still := SaladBowl.all[-1]
+	cat.teleport(still.global_position + Vector3.UP * 0.05, 0.0)
+	await secs(0.2)
+	still.mount(cat)
+	await secs(1.5)
+	var in_it := still.rider == cat and not still.awake
+	await press("flop")
+	await secs(0.5)
+	var bones: Skeleton3D = (cat.get_meta("body") as CatBody).skel
+	expect(in_it and still.rider == null and bones.get_bone_pose_scale(bones.find_bone("hips")).is_equal_approx(Vector3.ONE), "limp out of a bowl that stands still: it is free again, and the cat has its shape")
+	await press("jump")
+	await secs(1.0)
+	still._put(still.home)
+	tricks.clear()
 	expect(SaladBowl.all.size() == 2, "two bowls stand in the house: %s" % [SaladBowl.all.map(func(b: SaladBowl) -> Vector3: return b.global_position.snappedf(0.01))])
 	var way := {"kitchen": PI, "living": PI}
 	for b in SaladBowl.all:
@@ -395,6 +453,16 @@ func _robin() -> void:
 		if h.map != made: break
 	expect(h.map != made and not h.map.can_stand(Vector3(-3.4, 0, 0.3)), "Robin's map knows where the box stands now")
 	b._put(b.home)
+	c._put(c.home)
+	await secs(4.0)
+	made = h.map
+	var was := c.global_position
+	c.spin = 2.5                                         # it only turns
+	c.wake()
+	for i in 150:
+		await secs(0.1)
+		if h.map != made: break
+	expect(not c.awake and c.global_position.distance_to(was) < 0.08 and h.map != made, "a chair that has only turned (%.0f degrees, %.2f m) is new on the map, too" % [rad_to_deg(c.angle) + 9.0, c.global_position.distance_to(was)])
 	c._put(c.home)
 
 

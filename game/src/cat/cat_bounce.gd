@@ -9,6 +9,7 @@ const GAIN := 1.05
 const EXTRA := 0.8
 const ROW := 0.3                 ## and this much more for every bounce in a row
 const POINTS := [15, 25, 35]
+const FUN := 0.65                ## from here on it is a trampoline: the jump key bounces, unless the player looks straight at another place
 
 
 static func of(what: Object) -> float:

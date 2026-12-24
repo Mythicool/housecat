@@ -4,7 +4,7 @@ extends CatBench
 ## In the house:  the same with --mods=core,gen,house,props,cat
 ## part:  --only=flip,flop,pop,speed,bounce,walls,slide,camera,ride,random,cost       other random keys: --seed=7
 
-const GYM_PARTS := ["flip", "flop", "pop", "throws", "speed", "bounce", "walls", "slide", "camera", "ride", "chain", "random", "cost", "film", "try"]
+const GYM_PARTS := ["flip", "flop", "pop", "throws", "speed", "bounce", "walls", "slide", "camera", "ride", "chain", "slow", "random", "cost", "film", "try"]
 
 var cat: Cat
 var bot: CatBot
@@ -398,6 +398,38 @@ func _test_slide() -> void:
 		await bot.until(func() -> bool: return not cat.ground_move.slides, 4.0)
 		var m := cat.ground_move.slid
 		expect(m > 2.4 and m < 5.5 and count(&"slide") == 1, "it slides %.1f m: %s" % [m, tricks])
+
+
+# --- slow motion ---
+
+## The strings of a limp cat run by the same clock as its body. A paw that hangs free falls in slow motion as slowly as everything else.
+func _test_slow() -> void:
+	var m := cat.get_node("Motion") as CatMotion
+	var way: Array[float] = []
+	for slow: float in [1.0, 0.25]:
+		await stand()
+		cat.launch(Vector3(0, 3.0, 0), &"test")
+		await bot.ticks(3)
+		cat.flop()
+		cat.stunt.limp.angular_velocity = Vector3.ZERO
+		await bot.ticks(4)
+		Engine.time_scale = slow
+		await bot.ticks(3)
+		var at := cat.stunt.limp.global_position
+		for i in range(CatMotionFlop.TAIL, CatMotionFlop.COUNT):            # the tail is kicked aside
+			m.limp._old[i] = m.limp._p[i] - cat.global_basis.x * 3.0 * slow / 60.0
+		var before := m.limp._p[CatMotionFlop.COUNT - 1] - at
+		var gone := 0.0
+		for i in 5:
+			await get_tree().physics_frame
+			await get_tree().process_frame
+			gone += (m.limp._p[CatMotionFlop.COUNT - 1] - m.limp._was[CatMotionFlop.COUNT - 1] - cat.stunt.limp.linear_velocity * slow / 60.0).length()
+		way.append(gone)
+		Engine.time_scale = 1.0
+		await bot.ticks(40)
+		cat.stunt.rise()
+		await on_paws()
+	expect(way[1] < way[0] * 0.45, "in slow motion the tail swings slowly too: %.3f m in 5 ticks, %.3f with a quarter of the speed" % way)
 
 
 # --- one after the other, without a pause ---

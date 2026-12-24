@@ -348,6 +348,19 @@ func flat_speed() -> Vector3:
 	return Vector3(cat.velocity.x, 0.0, cat.velocity.z)
 
 
+## The speed over the floor at the end of the way, also when a jump has just arrived: for what the cat lands on.
+func landing_speed() -> Vector3:
+	var v := arc.velocity(arc.time) if spot and arc else _v
+	return Vector3(v.x, 0.0, v.z)
+
+
+## Something helps or hinders the cat in a free fall: metres per second more.
+func push(v: Vector3) -> void:
+	if cat.mode != Cat.Mode.FALL: return
+	_v += Vector3(v.x, 0.0, v.z)
+	_vy += v.y
+
+
 ## Almost made it: the front paws catch the edge in front of the cat.
 func _try_edge() -> void:
 	var fwd := cat.ahead()

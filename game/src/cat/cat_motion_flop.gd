@@ -27,6 +27,7 @@ var _cheek := 0.0                ## 0..1: the head lies on something
 var _roll := 0.0
 var _flat := 0.0                 ## 0..1: it lies on something
 var _t := 0.0
+var _long := 1.0 / 60.0          ## seconds of the step before. In slow motion a step is shorter
 var _down := Vector3.DOWN        ## gravity in the space of the trunk, soft
 
 
@@ -52,7 +53,8 @@ func begin(x: Transform3D, tail: CatMotionTail, v: Vector3) -> void:
 		_p[TAIL + i] = at
 	for i in COUNT:
 		_was[i] = _p[i]
-		_old[i] = _p[i] - v / 60.0
+		_old[i] = _p[i] - v * cat.get_physics_process_delta_time()
+	_long = cat.get_physics_process_delta_time()
 	_tick = Engine.get_physics_frames()
 	sag_front = 0.0
 	sag_back = 0.0
@@ -78,7 +80,7 @@ func shape(goal: PackedVector3Array, free: PackedByteArray, x: Transform3D, dt: 
 	var now := Engine.get_physics_frames()
 	var steps := mini(now - _tick, 3)
 	_tick = now
-	for i in steps: _step(space_of(cat.stunt.limp.global_transform), 1.0 / 60.0)
+	for i in steps: _step(space_of(cat.stunt.limp.global_transform), cat.get_physics_process_delta_time())
 	free.fill(1)
 	_down = _down.lerp(x.basis.inverse() * Vector3.DOWN, 1.0 - exp(-12.0 * dt))
 	var f := sag_front * 0.62
@@ -168,9 +170,12 @@ func _step(x: Transform3D, dt: float) -> void:
 	_beat -= dt
 	if _beat < 0.0: _beat = randf_range(1.1, 2.6)
 	var tired := lerpf(1.0, 0.80, clampf(cat.stunt.limp.lies * 1.5, 0.0, 1.0))
+	var part := dt * 60.0                                                                # all shares below are for a step of 1/60 s
+	var longer := dt / _long
+	_long = dt
 	for i in COUNT:
-		var v := (_p[i] - _old[i]).limit_length(0.3)
-		v = carried + (v - carried) * (0.955 if i < TAIL else 0.94) * tired              # it swings, but not for long
+		var v := (_p[i] - _old[i]).limit_length(0.3) * longer
+		v = carried + (v - carried) * pow((0.955 if i < TAIL else 0.94) * tired, part)              # it swings, but not for long
 		_old[i] = _p[i]
 		_p[i] += v + fall
 	var inv := x.affine_inverse()
@@ -200,8 +205,8 @@ func _step(x: Transform3D, dt: float) -> void:
 		_p[TAIL + i] += x.basis * (rig.tail_at + CatMotionTail.REST * CatMotionTail.LONG * (i + 1) - inv * _p[TAIL + i]) * (34.0 * dt * dt)
 		_out_of_trunk(TAIL + i, x, inv, 0.060)
 		if tired < 1.0:
-			_p[TAIL + i] = _was[TAIL + i].lerp(_p[TAIL + i], 0.35)
-			if _beat < 0.26 and i > 2: _p[TAIL + i] += (Vector3.UP * 0.8 + x.basis.x * 0.5) * (0.0034 * (i - 2) * sin(_beat / 0.26 * TAU))
+			_p[TAIL + i] = _was[TAIL + i].lerp(_p[TAIL + i], 1.0 - pow(0.65, part))
+			if _beat < 0.26 and i > 2: _p[TAIL + i] += (Vector3.UP * 0.8 + x.basis.x * 0.5) * (0.0034 * part * (i - 2) * sin(_beat / 0.26 * TAU))
 	for k in 2:
 		var from := root
 		var before := x * (rig.tail_at + Vector3(0.0, 0.0, -CatMotionTail.LONG))
@@ -212,7 +217,7 @@ func _step(x: Transform3D, dt: float) -> void:
 			if k == 1: _meet(TAIL + i, from if i > 0 else core, 0.009)
 			from = _p[TAIL + i]
 	if tired < 1.0:                                          # what lies still becomes quite still, also when two strings pull against each other
-		for i in TAIL: _p[i] = _was[i].lerp(_p[i], lerpf(0.12, 1.0, (tired - 0.8) * 5.0))
+		for i in TAIL: _p[i] = _was[i].lerp(_p[i], 1.0 - pow(1.0 - lerpf(0.12, 1.0, (tired - 0.8) * 5.0), part))
 	_feel(x, dt)
 
 

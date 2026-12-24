@@ -173,10 +173,7 @@ func _ride(dt: float, c: Cat) -> void:
 	if time < 0.45: return
 	_steer(dt)
 	_touch(dt)
-	var cam := c.camera
-	if cam and cam._quiet > 0.6:                 # the view comes round behind the driver, unless a hand is on the mouse
-		var off := angle_difference(cam.yaw, human.yaw)
-		cam.yaw = wrapf(cam.yaw + clampf(off * 2.4, -1.9, 1.9) * smoothstep(0.6, 1.4, cam._quiet) * dt, -PI, PI)
+	if c.camera: c.camera.come_round(human.yaw, dt)                 # behind the driver
 
 
 # =====================================================================  the way

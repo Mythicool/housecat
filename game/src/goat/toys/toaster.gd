@@ -9,6 +9,7 @@ const UP := 6.6                  ## metres per second. That is 1.35 m higher, on
 const OUT := 1.0                 ## away from the wall, or the cat hits the cupboard from below
 const TOP := 0.166
 const LEVER := Vector3(-0.1455, 0.115, 0.032)
+const HIGH := 1.75               ## what is higher than this counts as "up there": the refrigerator and the cupboards
 const MOST := 8                  ## pieces of toast that may lie around
 
 static var now: Toaster
@@ -114,8 +115,7 @@ func push() -> void:
 func _physics_process(dt: float) -> void:
 	if left <= 0.0:
 		_rest -= dt
-		var cat := World.cat as Cat              # above the cupboards the stick is worth more, or nobody would be quick enough to land on them
-		if cat and cat.mode == Cat.Mode.FALL and cat.stunt.by == &"toaster" and cat.global_position.y > 1.95 and cat.wish.length() > 0.2: cat.leap._v += cat.wish * 14.0 * dt
+		_help(World.cat as Cat)
 		if _rest <= 0.0: set_physics_process(false)
 		return
 	left -= dt
@@ -133,6 +133,21 @@ func _physics_process(dt: float) -> void:
 		_tick = lerpf(0.30, 0.055, gone)
 		Toys.sound(&"toaster_tick", &"clock_tick", global_position, 10.0, 1.3 + gone * 0.8)
 	if left <= 0.0: pop()
+
+
+## Above the cupboards the stick is worth more: the cat gets just the speed that brings it onto what lies there in that direction. Else nobody would be quick enough.
+func _help(cat: Cat) -> void:
+	if cat == null or cat.mode != Cat.Mode.FALL or cat.stunt.by != &"toaster" or cat.wish.length() < 0.2 or cat.stunt.spin.steers(): return
+	var p := cat.global_position
+	var way := cat.wish.normalized()
+	for d: float in [0.16, 0.30, 0.45, 0.60, 0.80, 1.0]:
+		var h := cat.ray(p + way * d + Vector3.UP * 0.02, p + way * d + Vector3.DOWN * 0.9)
+		if h.is_empty() or h.normal.y < 0.8 or h.position.y < HIGH: continue
+		var vy := cat.velocity.y
+		var time := (vy + sqrt(vy * vy + 2.0 * CatArc.G * maxf(p.y - h.position.y, 0.0))) / CatArc.G
+		var miss := way * minf((d + 0.12) / maxf(time, 0.05), 4.5) - cat.leap.flat_speed()
+		cat.leap.push(miss.limit_length(1.1))
+		return
 
 
 func pop() -> void:

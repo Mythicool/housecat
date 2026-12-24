@@ -152,13 +152,13 @@ func go_on() -> void:
 
 
 func leave_game() -> void:
-	if World.sim and World.sim.has_method(&"keep"): World.sim.call(&"keep")
+	if World.sim and World.sim.has_method(&"leave"): World.sim.call(&"leave")
 	get_tree().paused = false
 	get_tree().quit()
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and World.sim and World.sim.has_method(&"keep"): World.sim.call(&"keep")
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and World.sim and World.sim.has_method(&"leave"): World.sim.call(&"leave")
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and World.is_booted and not World.is_test: pause()
 
 

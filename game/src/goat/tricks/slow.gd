@@ -37,7 +37,7 @@ func _exit_tree() -> void: stop()
 
 static func _flies() -> bool:
 	var c := World.cat as Cat
-	return c != null and c.mode in [Cat.Mode.LEAP, Cat.Mode.FALL, Cat.Mode.FLOP]
+	return c != null and c.mode in [Cat.Mode.LEAP, Cat.Mode.FALL, Cat.Mode.FLOP, Cat.Mode.FLOAT]
 
 
 func moment(weight: float, pos: Vector3) -> void:

@@ -106,6 +106,11 @@ func snap() -> void:
 	_tilt = 0.0
 
 
+## The view comes round to this side by itself, but never against a hand on the mouse.
+func come_round(to: float, dt: float) -> void:
+	if _quiet > 0.6: yaw = wrapf(yaw + clampf(angle_difference(yaw, to) * 2.4, -1.9, 1.9) * smoothstep(0.6, 1.4, _quiet) * dt, -PI, PI)
+
+
 func look_through(on: bool) -> void:
 	eyes = on
 	if on: yaw = cat.yaw
