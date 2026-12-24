@@ -109,7 +109,7 @@ func _judge() -> void:
 	var points := roundi(sum * minf(by, 8.0))
 	if chain >= 3: tags.push_front("chain")
 	if list.size() >= 4: tags.push_front("many")
-	if World.human and tags.has("first") == false and points > 15 and who_sees(World.cat) == 0: tags.append("alone")
+	if World.human and not tags.has("first") and not tags.has("seen") and not tags.has("eyes") and points > 15 and who_sees(World.cat) == 0: tags.append("alone")
 	var words := Comments.pick(main.kind, main.thing, tags, main.words)
 	today += points
 	if best.is_empty() or points > int(best.points): best = {"words": words, "points": points, "kind": String(main.kind), "what": main.words}

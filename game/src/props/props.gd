@@ -36,7 +36,8 @@ static func make(kind: StringName, at: Transform3D, o := {}, quiet := true) -> P
 	if World.house and World.house.view: World.house.view.attach(p.room, p)
 	p.sleeping_state_changed.connect(func() -> void: _rested(p))
 	all.append(p)
-	if Uses.DRINKS.has(StringName(p.holds)): Uses.Sip.new(p)
+	if Uses.DRINKS.has(StringName(p.holds)) and p.kind != &"egg":          # nobody drinks from a whole egg
+		Uses.Sip.new(p)
 	if World.is_booted and p.breaks_at > 0.0: PropShards.prepare([p])
 	return p
 

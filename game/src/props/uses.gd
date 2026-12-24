@@ -21,6 +21,7 @@ static func place() -> void:
 		n.prompt = d.words
 		n.put_on(World.stage, at.origin + Vector3.UP * 0.05, d.wide)
 	for n in _leaves(World.stage): Open.new(n)
+	for d: Door in World.house.find_children("*", "Door", true, false) if World.house else []: if d.title != &"front": Hook.new(d)
 
 
 static func _leaves(n: Node) -> Array[Leaf]:
@@ -302,6 +303,60 @@ class Litter extends Interact:
 			if _dug.size() > MOST: (_dug.pop_front() as Node).queue_free()
 		if time > 8.0: Interact.give(&"litter", 1.0)
 		return time < 8.0
+
+
+## A room door opens towards the room. A cat inside only pushes it shut, so it hooks a paw around the free edge and pulls. It stands beside the way of the leaf.
+class Hook extends Interact:
+	const PULLS := 3
+
+	var door: Door
+	var _pulls := 0
+
+	func _init(of: Door) -> void:
+		super()
+		door = of
+		verb = &"open"
+		prompt = "Pull the door open"
+		rank = 0.95
+		put_on(World.stage, of.pose_at(0.0) * Vector3(of.wide, 0.12, 0.0), 0.16)
+
+	func can(cat: Cat) -> bool:
+		if door.locked or door.angle > 0.6 or absf(door.speed) > 0.1: return false
+		var shut := door.pose_at(0.0)
+		var into := door.pose_at(PI * 0.5).basis.x
+		if (cat.global_position - shut.origin).dot(into) < 0.03: return false             # from outside the head opens it
+		for beside: float in [0.17, 0.10]:
+			var at := shut.origin + shut.basis.x * (door.wide + beside) + into * 0.24
+			at.y = 0.0
+			if not cat.finder._room_at(at + Vector3.UP * 0.005): continue
+			var way := global_position - at
+			spot = Transform3D(Basis(Vector3.UP, atan2(-way.x, -way.z)), at)
+			return true
+		return false
+
+	func begin(cat: Cat) -> void:
+		super(cat)
+		_pulls = 0
+		pose = &"stand"
+
+	func tick(cat: Cat, dt: float) -> bool:
+		time += dt
+		var w := fposmod(time, Open.PULL)
+		var motion := cat.get_node_or_null("Motion") as CatMotion
+		if motion: motion.paw_target = global_position
+		pose = &"swat" if w > 0.10 and w < 0.52 else &"stand"
+		if w > 0.28 and _pulls < int(time / Open.PULL) + 1:
+			_pulls += 1
+			if _pulls < PULLS: door.open_to(rad_to_deg(door.angle) + 4.0)          # it rattles, then it comes
+			else: door.open_to(72.0, 2.2)
+			Sfx.impact(&"skin", &"wood", 0.9, global_position, 0.1)
+			World.noise(global_position, 0.14, &"rattle", door)
+		return time < Open.PULL * PULLS
+
+	func end(cat: Cat) -> void:
+		pose = &""
+		var motion := cat.get_node_or_null("Motion") as CatMotion
+		if motion: motion.paw_target = null
 
 
 # =====================================================================  comfort
