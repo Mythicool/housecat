@@ -333,6 +333,9 @@ func _goal() -> Variant:
 	return _goals[0] if not _goals.is_empty() else null
 
 
+var _is_free := false
+
+
 func _drive(dt: float, ridden_now: bool) -> void:
 	var goal: Variant = _goal()
 	if goal == null:
@@ -375,8 +378,14 @@ func _drive(dt: float, ridden_now: bool) -> void:
 					_goals.clear()
 					_lost = 0
 				return
-	var hit := _hits(1.0, SPEED * dt + 0.006, ridden_now)
-	if hit.is_empty(): _roll(SPEED * dt, dt)
+	if _is_free:                               # the tick before has looked two steps ahead
+		_is_free = false
+		_roll(SPEED * dt, dt)
+		return
+	var hit := _hits(1.0, SPEED * dt * 2.0 + 0.006, ridden_now)
+	if hit.is_empty():
+		_is_free = true
+		_roll(SPEED * dt, dt)
 	else: _bump(hit)
 
 

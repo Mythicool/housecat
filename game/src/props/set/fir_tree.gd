@@ -49,6 +49,7 @@ var _next_needles := 0.0
 var _jingle := 0.0
 var _time := 0.0
 var _slow := 0
+var _half := 0                   ## which half of the balls moves in this tick
 var _raise := [0.0, 1.0, 0.0]    ## time, seconds, lean at the start
 var _to_drop: Array[Dictionary] = []
 var _by_cat := false
@@ -244,11 +245,11 @@ func _hang_all(f: FirMake) -> void:
 
 
 ## The place of a ball: it hangs straight down, and swings.
-func _hanging(h: Dictionary) -> Transform3D:
-	var at := _top.global_transform * (h.at as Vector3)
+func _hanging(h: Dictionary, top := _top.global_transform) -> Transform3D:
+	var at := top * (h.at as Vector3)
 	var s: Vector2 = _swing * h.phase
 	var b := Basis(Vector3(s.y, 0, -s.x).normalized(), s.length()) if s.length() > 0.0005 else Basis.IDENTITY
-	return Transform3D(b * Basis(Vector3.UP, h.yaw), at) * Transform3D(Basis.IDENTITY, Vector3(0, -h.drop, 0))
+	return Transform3D(b * Basis(Vector3.UP, h.yaw), at - b.y * float(h.drop))
 
 
 ## A ball becomes a loose thing that hangs still, until something touches it.
@@ -347,7 +348,9 @@ func _physics_process(dt: float) -> void:
 	_mats[0].set_shader_parameter("open_up", _open)
 	var moves := cat != null or state == FALL or state == RAISE or _speed.length() > 0.004 or _swing.length() + _swing_speed.length() > 0.01 or _open > 0.0 or not _to_drop.is_empty()
 	_calm = 0.0 if moves else _calm + dt
-	if _calm > 0.4: _awake = false
+	if _calm > 0.4:
+		_awake = false
+		_pose(true)
 
 
 func _sway(dt: float, cat: Cat) -> void:
@@ -396,7 +399,7 @@ func _swing_balls(dt: float) -> void:
 
 
 ## Puts everything where the lean says.
-func _pose() -> void:
+func _pose(all := false) -> void:
 	var tip := 0.0
 	var l := lean
 	if state != STAND:
@@ -414,14 +417,20 @@ func _pose() -> void:
 	var x := _top.global_transform
 	var slow := -_speed * 0.10 if state == STAND else -Vector2(cos(_way), sin(_way)) * _far_speed * 0.10
 	var cat := climber()
+	var lag := Vector3(slow.x, -slow.length() * 0.2, slow.y)
+	var weight := Vector4(cat.global_position.x, cat.global_position.y, cat.global_position.z, 1.0) if cat else Vector4.ZERO
 	for m in _mats:
-		m.set_shader_parameter("axis_at", x.origin)
-		m.set_shader_parameter("axis_up", x.basis.y)
-		m.set_shader_parameter("lag", Vector3(slow.x, -slow.length() * 0.2, slow.y))
-		m.set_shader_parameter("weight", Vector4(cat.global_position.x, cat.global_position.y, cat.global_position.z, 1.0) if cat else Vector4.ZERO)
-	for h in hooks:
-		if h.set: (h.set as MultiMeshInstance3D).multimesh.set_instance_transform(h.nr, _hanging(h))
-		elif _hangs(h): (h.ball as Prop).global_transform = _hanging(h)
+		m.set_shader_parameter(&"axis_at", x.origin)
+		m.set_shader_parameter(&"axis_up", x.basis.y)
+		m.set_shader_parameter(&"lag", lag)
+		m.set_shader_parameter(&"weight", weight)
+	# while it only sways, every tick moves half of the balls: nobody sees that, and it costs half
+	_half = 1 - _half
+	var step := 1 if all or state != STAND else 2
+	for i in range(0 if step == 1 else _half, hooks.size(), step):
+		var h := hooks[i]
+		if h.set: (h.set as MultiMeshInstance3D).multimesh.set_instance_transform(h.nr, _hanging(h, x))
+		elif _hangs(h): (h.ball as Prop).global_transform = _hanging(h, x)
 	if star and is_instance_valid(star) and star.freeze and not star.carried and not star.is_broken: star.global_transform = _star_at()
 
 
