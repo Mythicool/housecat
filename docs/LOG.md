@@ -4,10 +4,10 @@
 - Built: `WholeBot` plays with real keys (walks on Robin's map, jumps where the mark shows, follows wishes and needs). `t_whole` writes a timeline and counts points, reactions, gaps, stuck figures and lost things.
 - Repaired: balls rolled out below the glass door and were pressed through the floor. A cat could shut itself into a room (new: "Pull the door open"). Two wishes could never come true (drawer, refrigerator). Sleeping in a box with the rest key counted as the floor. Robin got used to a noise and then did not hear the tree fall. One could drink from an egg. A crime was "seen" and "nobody was here" at once.
 - Rhythm: Robin now comes to look when it was quiet for 55 s, hears a bang during a call, and forgives half as fast. Eye contact pays 3 times, a slow push 2 times, a heap of small things less. Titles fit a day of 24 minutes (Legend 3200, was 1400).
-- Numbers per minute awake, pieces of 2 minutes with different seeds, so only a rough comparison: signs of Robin before 0.8, 1.9, 1.2, after 2.4, 2.4, 2.3, 2.8, 2.2. Longest time without news 20 to 32 s before and after.
+- Numbers, signs of Robin per minute awake: before 0.8 1.9 1.2, after with the same seeds 1.6 1.1 1.4, after with other seeds and hours 2.4 2.4 2.3 2.8 2.2, and 0 in one minute with the vet. With equal seeds there is hardly a difference, so the gain is not proven. Longest time without news 20 to 25 s before, 17 to 32 s after.
 - Built: bath day (a wet cat drips), the vet (hide for an hour and the box goes home empty) and baking.
 - Proof: `t_boot t_exit t_ui t_cat_house` ok, `t_sim` rules and day, `t_mind` words ears fly cost and 7 scenes, `t_whole --only=holes,events` ok. Bath and vet looked at on sheets.
-- Not done: whole day in a row, ten real minutes, about 40 wishes, first five minutes, speed, Codex, export.
+- Not done: whole day in a row, ten real minutes, more than half of the wishes, first five minutes, speed, Codex, export.
 - Changed outside my files: `shell.gd` (floors 1 m thick, a foundation), `t_mind.gd` (needs rest in the part fly).
 
 ## 2026-12-23, T18 loose ends of the second round
