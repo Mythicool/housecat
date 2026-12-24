@@ -33,11 +33,11 @@ const ROWS := [
 	[18.20, &"stove", &"cook", "", &""],
 	[18.70, &"table", &"eat", "", &""],
 	[19.15, &"sink", &"dishes", "", &""],
-	[19.50, &"tv", &"tv_on", "", &""],
-	[19.65, &"sofa", &"watch", "", &""],
+	[19.45, &"tv", &"tv_on", "", &""],
+	[19.75, &"sofa", &"watch", "", &""],
 	[22.00, &"tv", &"tv_off", "", &"tired"],
 	[22.35, &"basin", &"wash", "pyjama", &"tired"],
-	[22.85, &"bed", &"sleep", "", &"tired"],
+	[22.95, &"bed", &"sleep", "", &"tired"],
 ]
 ## What others may read in Human.activity
 const NAMES := {&"wake": &"waking", &"work": &"desk", &"meeting": &"call", &"sleep": &"sleep", &"watch": &"tv", &"feed": &"feed", &"cook": &"cook", &"chop": &"cook", &"shower": &"shower"}
@@ -79,7 +79,7 @@ static func lead(row: int) -> float:
 	if not _far.has(row): _far[row] = _way((from.at as Transform3D).origin * Vector3(1, 0, 1), (to.at as Transform3D).origin * Vector3(1, 0, 1))
 	var far: float = _far[row]
 	var hour: float = next[0]
-	var pace: float = Human.SPEEDS[&"tired" if next[4] == &"tired" or hour < 7.0 or hour > 22.0 else &"walk"]
+	var pace: float = Human.SPEEDS[&"tired" if hour < 6.6 or hour > 22.5 else &"walk"]
 	var seconds := far / pace + (4.5 if from.pose != &"stand" else 1.5)
 	var fast: float = World.clock.speed if World.clock else 1.0
 	return minf(seconds / 60.0 * minf(fast, 2.0), ahead(ROWS[row][0], hour) * 0.75)

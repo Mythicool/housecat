@@ -89,7 +89,7 @@ func _part_day() -> void:
 	hush()
 	var from := float(World.arg("from", "6.4"))
 	var to := float(World.arg("to", "11.6"))
-	cat.teleport(Vector3(4.6, 0.0, 4.4), 0.0)
+	cat.teleport(Vector3(-1.05, 0.0, -4.5), 0.0)          # out of their way, else they stop to pet it
 	if not World.args.has("quiet"): mind._last[&"quiet"] = INF          # a cat that does nothing for hours is looked for, which is right, but here only the plan counts
 	World.clock.set_time(from)
 	mind.row = -1

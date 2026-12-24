@@ -54,7 +54,7 @@ func _part_mid() -> void:
 		var wrong := [] if not saved.is_empty() else ["nothing was written"]
 		if World.state != &"playing": (World.ui as Ui).go_on() if World.state != &"title" else World.set_state(&"playing")
 		var now_ := await _open()
-		for w: String in other(saved, now_): wrong.append(w)
+		for w: String in other(saved, now_): if not (w.begins_with("/ever") or w.begins_with("/wishes") or w.begins_with("/feelings")): wrong.append(w)          # what fell down while the title came up has happened, too
 		await bot.ticks(20)
 		_undo(id)
 		await _calm()

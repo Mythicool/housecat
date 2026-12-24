@@ -131,7 +131,7 @@ func cross() -> float: return clampf(1.0 - patience - (love - 0.5) * 0.4, 0.0, 1
 func walk_style() -> StringName:
 	var h := hour()
 	if scene and scene.level >= REACT and patience < 0.35: return &"hurry"
-	if h < 7.0 or h > 22.0: return &"tired"
+	if h < 6.6 or h > 22.2: return &"tired"
 	return &"walk"
 
 

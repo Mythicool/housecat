@@ -10,7 +10,7 @@ extends Node3D
 ## How it is drawn: rows of bones across the runner, two for each row. Between two rows the wool keeps its length and only turns, up and down in waves (that is what cloth does when it is pushed together), so the heap
 ## has just the size that the way needs. Everything is worked out along `x`, metres from the end where the ride began: s is a place in the wool, x(s) where it lies now.
 
-const FROM := 3.9                ## metres per second along the runner that are too fast
+const FROM := 3.7                ## metres per second along the runner that are too fast
 const FAR := 6.0                 ## metres of a ride, WET metres with water, milk or soap under it
 const WET := 10.0
 const HARD := 2.2                ## faster than this into a wall throws the cat
@@ -72,7 +72,7 @@ var _entered := -9.0             ## when the cat was last seen off the runner
 var _on := false
 var _clock := 0.0
 var _slips := 0.0
-var _asked := false
+var _ask_at := RAMP              ## Robin is asked then, and again 35 s later: something else may have come in between
 var _box := BoxShape3D.new()
 var _sweep := PhysicsShapeQueryParameters3D.new()
 var _front := 0.0                ## the last place in the wool that the folds have reached
@@ -319,7 +319,7 @@ func surf(cat: Cat, v: Vector3, least := FROM) -> bool:
 	riding = true
 	rides += 1
 	gone = 0.0
-	_asked = false
+	_ask_at = RAMP
 	_u_speed = 0.0
 	_trail = PackedFloat32Array([_u])
 	_hit.clear()
@@ -627,7 +627,7 @@ func _physics_process(dt: float) -> void:
 		if cat.stunt.limp.on_floor: surf(cat, v, 2.2)
 	elif cat.ground_move.slides: surf(cat, v, 3.0)
 	elif cat.zooming or cat.skid > 0.45: surf(cat, v)               # paws that brake or gallop madly do not hold on it
-	elif not was or _clock - _entered < 0.12: surf(cat, v)           # over the edge at a run
+	elif not was or _clock - _entered < 0.30: surf(cat, v)           # over the edge at a run, or a run that has only just begun
 
 
 func _sleds() -> void:
@@ -645,11 +645,10 @@ func _look_after(cat: Cat) -> void:
 		if World.human.call(&"slip", &"rug", Vector3.ZERO): smooth()
 		return
 	if _since < RAMP: return
-	if not _asked and World.human and World.human.get("mind"):
-		_asked = true
+	if _since > _ask_at and World.human and World.human.get("mind"):
+		_ask_at = _since + 35.0
 		World.human.mind.want(&"rug_straight", HumanMind.CHORE, self, 25.0)
 	elif _since > RAMP + 45.0 and cat.global_position.distance_to(_place((_heap.x + _heap.y) * 0.5, _u)) > 2.5 and not Toys.is_seen(_place((_heap.x + _heap.y) * 0.5, _u, 0.1), 0.5): lie_flat()
-	elif _since > RAMP + 120.0 and _asked: _asked = false; _since = RAMP
 
 
 const SAYS := [["This was flat this morning.", &"sigh"], ["Who has been SURFING in here?", &"surprised"], ["I live in a skate park.", &"sigh"], ["There is a hill in my hall.", &"worried"], ["Flat. Stay. Flat.", &"calm"]]

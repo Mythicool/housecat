@@ -925,7 +925,14 @@ func _try_sled(rnd: RandomNumberGenerator) -> String:
 	var yaw := rnd.randf() * TAU
 	b._put(Transform3D(Basis(Vector3.UP, yaw), Vector3(-3.4, 0, 0.4)))
 	var a := rnd.randf() * TAU
-	await stand(b.global_position + Vector3(sin(a), 0.02, cos(a)) * 0.66, a + rnd.randf_range(-0.3, 0.3))
+	if rnd.randf() < 0.5: await stand(b.global_position + Vector3(sin(a), 0.02, cos(a)) * 0.66, a + rnd.randf_range(-0.3, 0.3))
+	else:                                                              # at a run, and the key on arrival
+		b._put(Transform3D(Basis(Vector3.UP, yaw), Vector3(-3.4, 0, 0.2)))
+		await run_from(Vector3(-3.4, 0.02, 2.0), rnd.randf_range(-0.08, 0.08), 0.1)
+		await until(func() -> bool: return cat.global_position.distance_to(b.global_position) < 0.8, 1.2)
+		await secs(rnd.randf_range(0.0, 0.15))
+		release("forward")
+		release("run")
 	await press("use")
 	if not await until(func() -> bool: return b.rider == cat, 2.0): return "not in it"
 	hold("forward")
@@ -1111,8 +1118,8 @@ func _act_chair() -> String:
 func _act_box() -> String:
 	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
 	b._throw_off()
-	b._put(Transform3D(Basis.IDENTITY, Vector3(1.42, 0, 3.4)))
-	await run_from(Vector3(1.42, 0.02, 4.7), 0.0, 0.05)
+	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, 0.2)))
+	await run_from(Vector3(-3.4, 0.02, 2.0), 0.0, 0.05)
 	await until(func() -> bool: return cat.global_position.distance_to(b.global_position) < 0.75, 1.0)
 	release("forward")
 	release("run")

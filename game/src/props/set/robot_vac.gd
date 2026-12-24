@@ -324,7 +324,7 @@ func rage(_by: StringName = &"cat") -> void:
 	_wobble = 1.0
 	World.noise(global_position, 0.7, &"robot", self)
 	var mind: Variant = World.human.get("mind") if World.human else null
-	if mind and World.human.global_position.distance_to(global_position) < 6.0: mind.want(&"robot_rage", HumanMind.REACT, self, 3.0)
+	if mind and World.human.global_position.distance_to(global_position) < 6.0: mind.want(&"robot_rage", HumanMind.REACT, self, 14.0)          # also when they have to get up from the floor first
 
 
 const FEARS := [["Not the eyes. NOT the EYES.", &"surprised"], ["It is looking at me.", &"worried"], ["Who made it ANGRY?", &"surprised"], ["Good robot. GOOD robot.", &"worried"]]
