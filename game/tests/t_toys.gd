@@ -1,5 +1,5 @@
 extends Bench
-## The toys: toaster cucumber chair sled bowl robin cost. With the real keys.
+## The toys: toaster cucumber chair sled bowl robin gift cost. With the real keys.
 ##   TAG=toys bash tools/gd.sh 120 --resolution 320x180 -- --auto=t_toys --mods=core,gen,house,props,cat,goat --only=toaster,cucumber
 ##   robin needs human as well (--mods=core,gen,house,props,cat,human,goat), cost wants QUIET=1
 
@@ -396,6 +396,32 @@ func _robin() -> void:
 	expect(h.map != made and not h.map.can_stand(Vector3(-3.4, 0, 0.3)), "Robin's map knows where the box stands now")
 	b._put(b.home)
 	c._put(c.home)
+
+
+## Needs sim: --mods=core,gen,house,props,cat,sim,goat
+func _gift() -> void:
+	var n := Sled.all.size()
+	Gifts.give("box")
+	await secs(1.0)
+	if not expect(Sled.all.size() == n + 1, "a box for a big plan is a sled, too"): return
+	var b := Sled.all[-1]
+	expect(b.room == &"living" and b.is_home() and not b.awake, "it stands in the living room: %s" % b.global_position.snappedf(0.01))
+	await stand(b.global_position + Vector3.UP * 0.02, 0.0, 0.3)
+	b.mount(cat)
+	hold("forward")
+	await secs(1.2)
+	release("forward")
+	await press("jump")
+	for j in 600:
+		await get_tree().physics_frame
+		if not b.awake: break
+	var was := b.global_position
+	var life: Dictionary = JSON.parse_string(JSON.stringify((World.sim as Sim)._pack()))
+	b._put(b.home)
+	(World.sim as Sim)._unpack(life)
+	expect(was.distance_to(b.home.origin) > 0.3 and b.global_position.distance_to(was) < 0.03, "the saved life knows where it was left: %s" % was.snappedf(0.01))
+	(World.sim as Sim).begin_life()
+	expect(b.is_home(), "and a new life begins without that")
 
 
 func _cost() -> void:

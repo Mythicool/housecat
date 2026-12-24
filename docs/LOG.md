@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-24, G4 things that throw the cat, and things that carry it
+- Built (`src/goat/toys`): `Toaster`, `Cucumber`, `SwivelChair`, `Sled` (every open box and the laundry basket), `SaladBowl` (kitchen counter, coffee table). `ToyBody` is the base of all that moves: fixed furniture at rest, a real body in motion, it hovers on rays, leaves doorways, tells Robin's map, is saved, and is back in the next morning.
+- Decision: toaster in front of the cupboards, 6.6 m/s, and the stick is worth more above 1.95 m, or nobody would land on them. Cucumber: 1.4 s without a look instead of 2, 1.25 m instead of 0.8. The bowl is of wood, so it never breaks. No free spin from the toaster: half a turn ended as a splat.
+- Decision: the box is entered as before ("Curl up in the box"), the stick then paddles instead of leaving it. In at a run, and it slides on with the cat.
+- Gemini: cat too stiff on the chair, dark cucumber, box glides like a robot. Repaired: pressed outwards and flat, brighter, every stroke lifts the bow.
+- Proof: `t_toys` all parts ok, some of them red before: cucumber 20 of 20 and 0 of 20, 15 rides each with chair and box (several seeds), 0 rescues. `t_goat t_use t_props t_set --only=robot t_cat_house t_shadows`, `t_human_way --only=map` and `t_boot` ok. Box 0.14 ms, chair 0.16 ms, at rest 0.
+- Weak: new sounds are silent or old ones stand in. Robin does not turn with a turning chair, only says "Whoa." The cat goes a little through the rim of the basket. A chair that hits the desk bounces between desk and wall.
+- Lesson: the speed of a RigidBody3D in `_physics_process` holds one tick of gravity, so "speed below 0.05" is never true. Compare places. `cat.floor_body` is still the old floor when `landed` is sent: use `Toys.on_landing`.
+- Changed outside my files: `gifts.gd` (box), `office_details.gd`, `office_things.gd`, `prop_kinds.gd`, `shapes_kitchen.gd`.
+
 ## 2026-12-24, G1 the body without dignity
 - Built: `CatSpin` (flips, rolls, corkscrew in the air), `CatFlop` and `CatMotionFlop` (one real body, paws, head and tail on strings), `CatBounce` (beds, sofas, cushions), up to four wall kicks, belly slide, speed from outside that runs out, a calm level camera, a cat that leans on rides. Key alone in the air = backflip.
 - Numbers changed: a rolled up cat falls with 0.7 of the gravity and turns with up to 22 rad/s, so one ordinary hop is enough for a turn. Limp bounces get 16 percent less each time and end after at most five.
