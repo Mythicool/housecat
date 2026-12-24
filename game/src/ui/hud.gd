@@ -3,9 +3,18 @@ extends Control
 
 const SIGNS := {&"hunger": &"fish", &"thirst": &"drop", &"sleep": &"moon", &"litter": &"tray", &"coat": &"comb", &"claws": &"claws", &"play": &"ball", &"warmth": &"sun"}
 const MATTERS := 0.62
-const HINTS := [["walk", ["forward", "left", "back", "right"], "Walk. The mouse looks around"], ["jump", ["jump"], "Jump to the place you look at"], ["sense", ["sense"], "Hold. The nose knows where to find what you want"], ["paw", ["paw"], "Tap to swat. Hold to push. Slowly"], ["notes", ["notes"], "Read what you want today"],
-	["flop", ["flop"], "Let go of all bones"], ["flip", ["stalk"], "Hold it, press a direction: turn over"]]
-const LATE := 90.0               ## the two of the nonsense come after so many seconds awake
+## What the player is told, one at a time: id -> [keys, words, longest time on the screen]. When each fits, and when it is understood, stands in _fits and _understood. They do not wait for each other.
+## One that nobody followed goes away and comes back once, later (MOST).
+const HINTS := {
+	"walk": [["forward", "left", "back", "right"], "Walk. The mouse looks around", 20.0], "jump": [["jump"], "Jump to the place you look at", 16.0], "paw": [["paw"], "Tap: swat. Hold: push. Slowly", 16.0],
+	"run": [["run"], "Run", 12.0], "meow": [["meow"], "Tell Robin", 9.0], "sense": [["sense"], "Hold. The nose finds what you want", 14.0], "notes": [["notes"], "What you want today", 14.0],
+	"flop": [["flop"], "Let go of all bones", 14.0], "flip": [["stalk", "forward"], "In the air, hold both: turn over", 12.0], "higher": [["jump"], "Hold it: bounce. Higher and higher", 12.0], "slide": [["sneak"], "Belly slide", 6.0],
+	"charm": [["charm"], "What the bell can do", 14.0], "paddle": [["forward"], "Paddle", 10.0],
+}
+const GOAT := ["flop", "flip", "higher", "slide", "charm", "paddle"]       ## the nonsense: each at most three times, the others twice
+const LATE := 90.0               ## without a crime the first of the nonsense comes after so many seconds awake
+const AGAIN := 45.0              ## seconds until a hint that was not followed may come back
+const GAP := 2.5                 ## and between any two
 
 var ui: Ui
 var cat: Cat
@@ -22,12 +31,19 @@ var _said: Ink
 var _signs := {}
 var _ring: Paper
 var _ring_seen := 0.0
-var _hint := 0
-var _hint_way := 0.0
-var _hint_wait := 3.0
-var _hint_up := 0.0              ## how long a late hint stands there
+var _hint := ""                  ## the one that stands there, "" = none
+var _hint_wait := 2.0
+var _hint_up := 0.0              ## how long it stands there
+var _hint_off := 0.0             ## how long it does not fit any more
+var _hint_next := {}             ## id -> when it may come back
+var _way := 0.0                  ## metres on foot
+var _ran := 0.0
 var _awake := 0.0
-const FIRST := 5                 ## the hints of the first minutes, the others are nonsense
+var _crimes := 0
+var _bounced := 0
+var _pushed := false
+var _spring := false
+var _few := {}                   ## prompt -> [seconds that it stands there, when it may come again]
 var _wait := 0.0
 var _off_floor: StringName = &"" ## limp or ride
 var _off_time := 0.0
@@ -59,7 +75,15 @@ func _ready() -> void:
 	Bus.thought.connect(think)
 	Bus.human_said.connect(say)
 	Bus.wish_done.connect(_wish_done)
+	Bus.mischief.connect(func(_k: StringName, _w: Node, _n: int, _p: Vector3) -> void: _crimes += 1)
+	Bus.cat_meowed.connect(func(_k: StringName, _p: Vector3) -> void: if visible and _learned("meow") == 0: _learn("meow"))
+	Bus.trick.connect(func(id: StringName, _w: String, _n: int, _p: Vector3) -> void:
+		if id == &"bounce" and visible:
+			_bounced += 1
+			if _bounced == 3: _learn("higher"))
 	Bus.unlocked.connect(func(_id: StringName, title: String) -> void: _news.append(["Robin has brought", title]))
+	var paw := cat.get_node_or_null("Paw") as CatPaw if cat else null
+	if paw: paw.pushing.connect(_pushes)
 	if World.sim:
 		var s := World.sim as Sim
 		s.mischief.scored.connect(func(words: String, points: int, _k: StringName, tags: Array) -> void: stick(words, points, _top(tags, s.mischief.chain)))
@@ -306,19 +330,20 @@ func _find_prompts() -> void:
 	var use := cat.get_node_or_null("Use") as CatUse
 	var mouth := cat.get_node_or_null("Mouth") as CatMouth
 	var paw := cat.get_node_or_null("Paw") as CatPaw
-	if _hint < HINTS.size() and _hint_wait <= 0.0: want["hint"] = HINTS[_hint][2]
+	if _hint != "": want["hint"] = HINTS[_hint][1]
 	if cat.acts.is_busy(): want["use"] = "Stop"
 	elif use and use.words() != "": want["use"] = use.words()
 	if cat.bite.on: want["mouth"] = "Hold on. Or let go" if _learned("bite") < 3 else ""
 	elif is_instance_valid(cat.holding): want["mouth"] = "Hold: tie the thread" if not Bungee.can_tie(cat).is_empty() else "Drop the " + _name(cat.holding)
 	elif mouth and is_instance_valid(mouth.near): want["mouth"] = "Take the " + _name(mouth.near)
-	if Cfg.v("game/hints") and paw and _hint > 3 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
+	if Cfg.v("game/hints") and paw and _learned("paw") > 0 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
 	if cat.energy_burst >= 1.0 and not cat.zooming and cat.mode == Cat.Mode.GROUND and _ring_seen < 9.0: want["zoomies"] = "Zoomies!"
-	if Tricks.me and Tricks.me.innocent.is_time() and cat.mode == Cat.Mode.GROUND and _learned("innocent") < 6: want["groom"] = "Look innocent"
-	if not want.has("mouth") and _learned("bite") < 5 and cat.mode == Cat.Mode.GROUND and absf(cat.speed) < 1.2 and cat.bite.find(): want["mouth"] = "Hold: bite"
+	if _rarely("innocent", Tricks.me != null and Tricks.me.innocent.is_time() and cat.mode == Cat.Mode.GROUND): want["groom"] = "Act innocent"
+	if _rarely("bite", not want.has("mouth") and cat.mode == Cat.Mode.GROUND and absf(cat.speed) < 1.2 and cat.bite.find()): want["mouth"] = "Hold: bite"
+	if cat.mode == Cat.Mode.RIDE and cat.stunt.on is Sled and absf(cat.stunt.on.linear_velocity.length()) < 0.3 and _off_time < 8.0: want["rest"] = "Hold: sleep"
 	if want.get("mouth", " ") == "": want.erase("mouth")
 	var jump := _jump_words()
-	if jump != "" and not (want.has("hint") and HINTS[_hint][0] == "jump"): want["jump"] = jump
+	if jump != "" and not (_hint != "" and HINTS[_hint][0].has("jump")): want["jump"] = jump
 	var changed := false
 	for a: String in _prompts.keys():
 		if want.get(a, "") == _prompts[a][0]: continue
@@ -356,7 +381,7 @@ func _prompt(action: String, words: String) -> Control:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var x := 0.0
 	var done := {}
-	for a: String in (HINTS[_hint][1] if action == "hint" else [action]):
+	for a: String in (HINTS[_hint][0] if action == "hint" else [action]):
 		var word := KeyCap.word(a)
 		if done.has(word): continue
 		done[word] = true
@@ -376,7 +401,7 @@ func _prompt(action: String, words: String) -> Control:
 
 ## One below the other at the right side of the cat, so the cat itself stays free.
 func _line_up(y: float) -> void:
-	for a: String in ["jump", "zoomies", "paw", "mouth", "use", "groom", "hint"]:
+	for a: String in ["jump", "rest", "zoomies", "paw", "mouth", "use", "groom", "hint"]:
 		if not _prompts.has(a): continue
 		(_prompts[a][1] as Control).position = Vector2(KEYS_X, y)
 		y -= 56.0
@@ -391,39 +416,124 @@ func _learn(what: String) -> void:
 	if World.sim: (World.sim as Sim).hints[what] = _learned(what) + 1
 
 
+## A tap teaches nothing about pushing, only a real push does.
+func _pushes(_what: Node, seconds: float) -> void:
+	if not visible or seconds < 0.4: _pushed = false
+	elif not _pushed:
+		_pushed = true
+		_learn("pushes")
+
+
 func _teach(dt: float) -> void:
-	_hint_wait -= dt
 	_awake += dt
-	while _hint < HINTS.size() and (_learned(HINTS[_hint][0]) > 0 or not Cfg.v("game/hints")): _hint += 1
-	if _hint >= HINTS.size(): return
-	if _hint >= FIRST:                                   # once each, then never again
-		if _awake < LATE or cat.is_busy() and HINTS[_hint][0] == "flop" or HINTS[_hint][0] == "flip" and not _flies_far(): _hint_wait = maxf(_hint_wait, 0.4 if _hint_up <= 0.0 else 0.0)
-		if _hint_wait <= 0.0: _hint_up += dt
-		if _hint_up > 9.0: _hint_done()
-	if _hint >= HINTS.size() or _hint_wait > 0.0: return
-	var ok := false
-	match HINTS[_hint][0]:
-		"walk":
-			_hint_way += absf(cat.speed) * dt
-			ok = _hint_way > 2.5
-		"jump": ok = cat.mode == Cat.Mode.LEAP
-		"paw": ok = (cat.get_node("Paw") as CatPaw).is_working()
-		"sense": ok = scents.held > 0.9
-		"flop": ok = cat.mode == Cat.Mode.FLOP
-		"flip": ok = Input.is_action_pressed(&"stalk") and cat.stick.length() > 0.5 and cat.mode != Cat.Mode.GROUND
-	if ok: _hint_done()
+	_hint_wait -= dt
+	if _learned("sprung") == 0:                          # the first landing on something soft bounces by itself, see CatStunt.lands
+		if not _spring:
+			_spring = true
+			cat.set_meta(&"first_bounce", true)
+		elif not cat.has_meta(&"first_bounce"): _learn("sprung")
+	if cat.mode == Cat.Mode.GROUND:
+		_way += absf(cat.speed) * dt
+		_ran = _ran + dt if cat.running and absf(cat.speed) > 1.6 else 0.0
+	for id: String in HINTS: if _learned(id) == 0 and _understood(id): _hint_done(id)
+	if not Cfg.v("game/hints"):
+		_hint = ""
+		return
+	if _hint == "":
+		if _hint_wait <= 0.0: _hint = _best_hint(0.0)
+		_hint_up = 0.0
+		_hint_off = 0.0
+		return
+	_hint_up += dt
+	_hint_off = 0.0 if _fits(_hint) > 0.0 else _hint_off + dt
+	var better := _best_hint(_fits(_hint) + 3.0) if _hint_up > 3.0 else ""          # what the cat does just now is more important than what stands there
+	if better != "":
+		_hint_away(_hint_up > 8.0)
+		_hint = better
+		_hint_up = 0.0
+	elif _hint_up > float(HINTS[_hint][2]) or _hint_off > 5.0:
+		_hint_away(_hint_up > 4.0)
+		_hint_wait = GAP
 
 
-func _hint_done() -> void:
+func _best_hint(more_than: float) -> String:
+	var best := ""
+	for id: String in HINTS:
+		if id == _hint or _learned(id) > 0 or _learned("seen_" + id) >= (3 if id in GOAT else 2) or _awake < float(_hint_next.get(id, 0.0)): continue
+		var f := _fits(id)
+		if f > more_than:
+			more_than = f
+			best = id
+	return best
+
+
+## Nobody followed it. counts: it stood there long enough to be read.
+func _hint_away(counts: bool) -> void:
+	if counts: _learn("seen_" + _hint)
+	_hint_next[_hint] = _awake + (AGAIN if counts else 6.0)
+	_hint = ""
+
+
+func _hint_done(id: String) -> void:
+	_learn(id)
+	if id != _hint: return
 	Sfx.ui(&"ui_tick")
-	_learn(HINTS[_hint][0])
-	_hint += 1
-	_hint_wait = 4.0
-	_hint_up = 0.0
+	_hint = ""
+	_hint_wait = GAP
+
+
+## How much this hint is worth now, 0 = it cannot be followed or makes no sense.
+func _fits(id: String) -> float:
+	var ground := cat.mode == Cat.Mode.GROUND and not cat.is_busy()
+	match id:
+		"walk": return 10.0 if ground else 0.0
+		"jump": return 6.0 if ground and (_way > 1.5 or _awake > 20.0) else 0.0
+		"paw":
+			if not ground or _awake < 6.0: return 0.0
+			return 9.0 if is_instance_valid((cat.get_node("Paw") as CatPaw).target) else (4.0 if _awake > 45.0 else 0.0)
+		"run": return 5.0 if ground and _way > 7.0 else 0.0
+		"meow": return 7.0 if ground and World.human and World.human.global_position.distance_to(cat.global_position) < 3.5 and _awake > 10.0 else 0.0
+		"sense": return 3.5 if ground and _awake > 40.0 else 0.0
+		"notes": return 3.0 if ground and _awake > 60.0 else 0.0
+		"flop": return 8.0 if ground and (_awake > LATE or _crimes > 0 and _awake > 20.0) else 0.0
+		"flip": return 9.0 if _flies_far() else 0.0
+		"higher": return 9.5 if cat.mode == Cat.Mode.GROUND and CatBounce.of(cat.floor_body) > CatBounce.FUN or cat.stunt.row > 0 else 0.0
+		"slide": return 9.0 if ground and _ran > 0.7 and absf(cat.speed) > CatGround.SLIDE_FROM and float(CatGround.GRIP.get(cat.floor_surf, 14.0)) < 14.0 else 0.0
+		"charm": return 11.0 if ground and Charms.me and not Charms.me.worn.is_empty() else 0.0
+		"paddle": return 12.0 if cat.mode == Cat.Mode.RIDE and cat.stunt.on is Sled else 0.0
+	return 0.0
+
+
+func _understood(id: String) -> bool:
+	match id:
+		"walk": return _way > 2.5
+		"jump": return cat.mode == Cat.Mode.LEAP
+		"paw": return (cat.get_node("Paw") as CatPaw).is_working()
+		"run": return _ran > 0.8
+		"sense": return scents.held > 0.35
+		"flop": return cat.mode == Cat.Mode.FLOP and Input.is_action_pressed(&"flop")
+		"flip": return cat.mode in [Cat.Mode.LEAP, Cat.Mode.FALL] and Input.is_action_pressed(&"stalk") and cat.stick.length() > 0.5
+		"slide": return cat.ground_move.slides
+		"charm": return Charms.me != null and not Charms.me.worn.is_empty() and Input.is_action_just_pressed(&"charm")
+		"paddle": return cat.mode == Cat.Mode.RIDE and cat.stunt.on is Sled and cat.wish.length() > 0.4 and _off_time > 1.0
+	return false
 
 
 ## High enough above the floor for one turn.
-func _flies_far() -> bool: return cat.mode == Cat.Mode.FALL or cat.mode == Cat.Mode.LEAP and cat.air_left > 0.3
+func _flies_far() -> bool: return cat.mode in [Cat.Mode.LEAP, Cat.Mode.FALL] and cat.air_left > 0.48
+
+
+## Words beside a key that need not stand there every time: three times in a life, not twice within 15 seconds, and never again when the key was understood three times.
+func _rarely(what: String, now: bool) -> bool:
+	var f: Array = _few.get_or_add(what, [0.0, 0.0])
+	var on := now and _awake >= float(f[1]) and _learned(what) < 3 and _learned("seen_" + what) < 3
+	if on: f[0] += 0.12
+	elif float(f[0]) > 0.0:
+		if float(f[0]) > 1.0:
+			_learn("seen_" + what)
+			f[1] = _awake + 15.0
+		f[0] = 0.0
+	return on
 
 
 # --- signs, ring, notices ---
@@ -537,11 +647,9 @@ func _process(dt: float) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if not visible or e.is_echo(): return
 	if e.is_action_pressed(&"notes"):
-		if _hint < HINTS.size() and HINTS[_hint][0] == "notes": _hint_done()
-		else: _learn("notes")
+		_hint_done("notes")
 		get_viewport().set_input_as_handled()
 		ui.show_notes()
-	elif e.is_action_released(&"paw") and cat.get_node("Paw").get("target"): _learn("pushes")
 
 
 ## The wish on the note, {} when there is none.

@@ -71,7 +71,9 @@ func before(dt: float) -> void:
 func lands(fall_speed: float, _height: float, what: Object) -> bool:
 	var soft := CatBounce.of(what)
 	var clean := spin.off() <= deg_to_rad(CatSpin.CLEAN)
-	if soft > 0.0 and clean and fall_speed > 1.2 and cat.wants_jump():
+	var first := soft > CatBounce.FUN and fall_speed > 1.0 and cat.has_meta(&"first_bounce")          # so that everybody finds out what a sofa can do (Hud)
+	if first: cat.remove_meta(&"first_bounce")
+	if soft > 0.0 and clean and (first or fall_speed > 1.2 and cat.wants_jump()):
 		_bounce(what, soft, fall_speed)
 		return true
 	if clean:

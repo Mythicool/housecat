@@ -18,11 +18,11 @@ const MAP := {
 	"meow": [["Q"], [JOY_BUTTON_DPAD_UP], []],
 	"rest": [["C"], [JOY_BUTTON_DPAD_DOWN], []],                    # tap: sit, loaf, lie. hold: sleep
 	"groom": [["R"], [JOY_BUTTON_DPAD_LEFT], []],
-	"zoomies": [["Z"], [JOY_BUTTON_RIGHT_SHOULDER], []],
+	"zoomies": [["Z"], [JOY_BUTTON_RIGHT_STICK], []],
 	"flop": [["X"], [JOY_BUTTON_DPAD_RIGHT], []],                   # lets go of all bones, and takes them back. In the air "stalk" with the stick turns the cat over
-	"charm": [["G"], [JOY_BUTTON_MISC1], []],                       # what the charm on the collar can do
+	"charm": [["G"], [JOY_BUTTON_RIGHT_SHOULDER], []],              # what the charm on the collar can do
 	"sense": [["V", "mouse3"], [JOY_BUTTON_X], []],                 # hold: cat senses
-	"view": [["T"], [JOY_BUTTON_RIGHT_STICK], []],                  # through the cat's eyes
+	"view": [["T"], [JOY_BUTTON_MISC1, JOY_BUTTON_TOUCHPAD], []],   # nobody needs it, so it lies on the button that some pads do not have. through the cat's eyes
 	"notes": [["Tab"], [JOY_BUTTON_BACK], []],
 	"pause": [["Escape"], [JOY_BUTTON_START], []],
 }
