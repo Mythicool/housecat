@@ -260,7 +260,8 @@ func _part_reasons() -> void:
 		var things := []
 		for k in 5: things.append(Props.make(kind, Transform3D(Basis.IDENTITY, OPEN + Vector3(0.098 if k % 2 == 0 else -0.098, 0.0, 1.35 + k * 0.17)), {}))
 		robin.walk([OPEN + Vector3(0.0, 0.0, 2.4)])
-		await until(func() -> bool: return not slips.is_empty() or not robin.busy(), 6.0)
+		await until(func() -> bool: return not slips.is_empty(), 5.0)
+		if slips.is_empty(): print("  %s: Robin %s, things %s, can %s" % [kind, robin.global_position, str(things.map(func(p: Prop) -> Vector3: return p.global_position.snappedf(0.01))), robin.fall.can()])
 		expect(not slips.is_empty() and slips[0][0] == kind, "%s under the foot: %s" % [kind, str(slips)])
 		await until(func() -> bool: return not robin.fall.holds(), 5.0)
 		for p: Prop in things: if is_instance_valid(p): p.vanish()
@@ -288,3 +289,48 @@ func _part_trace() -> void:
 			var now := "hips %.2f  knees %.2f %.2f  ankles %.2f %.2f  hands %.2f %.2f" % [r.hips_at.y, r.knee[0].y, r.knee[1].y, r.ankle[0].y, r.ankle[1].y, robin.motion.hand_at(0).y, robin.motion.hand_at(1).y]
 			if i % 4 == 0 and now != was: print("  %s %.2f  %s" % [robin.motion.falls.kind, robin.motion.falls.t, now])
 			was = now
+
+
+## With a mind: the mug, the silence, the look at the cat, a line, up again, the puddle is wiped, and the day goes on.
+func _part_scene() -> void:
+	World.clock.set_time(11.0)
+	await fresh(OPEN + Vector3(0.5, 0.0, 0.0), PI * 0.5, true)
+	cat.teleport(OPEN + Vector3(-0.2, 0.02, 1.5), 0.0)
+	cat.acts.rest = &"sit"
+	mind.has_day = true
+	robin.fall.lucky = true
+	robin.fall.forced = &"sit"
+	var row := mind.row
+	Spills.pour(&"water", OPEN + Vector3(-0.25, 0.3, 0.0), 0.45, Vector3.ZERO, true)
+	mind.senses.findings.clear()
+	await rest(1.2)
+	mind._cancel()
+	robin.walk([OPEN + Vector3(-2.0, 0.0, 0.0)])
+	mind._hold = mind.time + 4.0
+	expect(await until(func() -> bool: return not slips.is_empty(), 6.0), "slips in the middle of the day")
+	var t0 := mind.time
+	expect(await until(func() -> bool: return mind.scene != null and mind.scene.id == &"pratfall", 1.0), "the scene begins")
+	var turned := [0.0]
+	var sat := [0.0]
+	await until(func() -> bool:
+		if robin.motion.face.target is Cat and turned[0] == 0.0: turned[0] = mind.time - t0
+		if robin.fall.is_down(): sat[0] = mind.time - t0
+		return mind.scene == null or mind.scene.id != &"pratfall", 14.0)
+	expect(turned[0] > 1.2 and turned[0] < 3.0, "the head turns to the cat after %.1f s" % turned[0])
+	expect(sat[0] < 6.0 and robin.motion.posture == &"stand" or robin.busy(), "on the floor for %.1f s, the scene lasts %.1f s" % [sat[0], mind.time - t0])
+	expect(not said.is_empty(), "says %s" % str(said))
+	var wiped := await until(func() -> bool: return mind.played.get(&"wipe", 0) > 0, 12.0)
+	expect(wiped, "then Robin wipes the puddle, %s" % str(mind.played))
+	expect(await until(func() -> bool: return mind.reached.get(mind.row, false), 60.0), "and reaches the next place of the day (row %d, %s)" % [mind.row, MindDay.ROWS[mind.row][1]])
+	mind.has_day = false
+	# broken off at every step
+	var bad := []
+	for k in 16:
+		await fresh(OPEN + Vector3(0.5, 0.0, 0.0), PI * 0.5, true)
+		robin.fall.forced = [&"sit", &"windmill"][k % 2]
+		robin.slip(&"ball")
+		await rest(0.2 + k * 0.42)
+		mind._cancel()
+		robin.go_to(OPEN + Vector3(-0.8, 0.0, 0.8))
+		if not await until(func() -> bool: return not robin.busy() and not robin.fall.holds() and robin.motion.posture == &"stand", 15.0): bad.append(k)
+	expect(bad.is_empty(), "can be broken off at every step %s" % str(bad))

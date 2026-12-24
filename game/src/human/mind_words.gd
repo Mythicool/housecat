@@ -4,7 +4,7 @@ extends RefCounted
 ## heard("...") turns the rest into "blah" for the screen. learn("counter") teaches the cat one more word, and suddenly old lines make more sense.
 ## A line: [mood of the voice, when, words]. when: a always, s only while Robin is soft (much patience or much love), c only while Robin is cross. "Smokey" becomes the name of the cat.
 
-const FIRST: Array[String] = ["no", "off", "down", "food", "dinner", "good", "cat", "kitty", "bad", "treat", "bath", "vet", "hey", "stop", "out"]
+const FIRST: Array[String] = ["no", "off", "down", "food", "dinner", "good", "cat", "kitty", "bad", "treat", "bath", "vet", "hey", "stop", "out", "fine", "claws", "wow"]
 ## A cat learns these by itself, one every day, in this order.
 const LATER: Array[String] = ["sofa", "mug", "box", "tree", "come", "bed", "why", "vase", "counter", "door", "love", "mine", "mouse", "chicken", "sorry", "please", "again", "work", "curtain", "photo", "outside", "tuna", "christmas", "naughty"]
 
