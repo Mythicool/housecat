@@ -527,6 +527,57 @@ func _blanket() -> void:
 	if not _shots.is_empty(): paste("set_blanket_film", _shots, 3)
 
 
+## Can a loose thing get through a wall? Thrown at it faster and faster, squeezed by a running cat, and struck by things that move.  --ccd: with continuous_cd for all of them
+func _walls() -> void:
+	const KINDS: Array[StringName] = [&"yarn_ball", &"twig", &"bauble", &"pen", &"mug", &"book"]
+	var out := {}
+	for wall: Array in [["outside, z", Vector3(-3.0, 0.30, 4.2), Vector3(0, 0, 1)], ["outside, x", Vector3(5.6, 0.30, 0.6), Vector3(1, 0, 0)], ["inside", Vector3(2.8, 0.30, 0.6), Vector3(1, 0, 0)]]:
+		var hit := World.ray(wall[1], (wall[1] as Vector3) + (wall[2] as Vector3) * 3.0, World.L_WORLD)
+		if hit.is_empty():
+			print("        no wall: ", wall[0])
+			continue
+		for v: float in [3.0, 8.0, 15.0, 30.0]:
+			var list: Array[Prop] = []
+			for i in KINDS.size():
+				var side := (wall[2] as Vector3).cross(Vector3.UP) * (i - 2.5) * 0.02
+				var p := Props.make(KINDS[i], Transform3D(Basis.IDENTITY, hit.position - (wall[2] as Vector3) * (0.20 + 0.09 * i) + side + Vector3.UP * 0.12 * (i % 3)), {}, false)
+				p.breaks_at = 0.0
+				if World.args.has("ccd"): p.continuous_cd = true
+				p.touch(&"cat")
+				p.linear_velocity = (wall[2] as Vector3) * v
+				list.append(p)
+			await ticks(25)
+			for p in list:
+				var past: float = (p.global_position - hit.position).dot(wall[2])
+				if past > 0.03: out["%s at %.0f m/s through %s" % [p.kind, v, wall[0]]] = "%.2f m" % past
+				p.queue_free()
+			await ticks(1)
+	expect(out.is_empty(), "nothing flies through a wall: %s" % out)
+	out.clear()
+	# a cat runs against a thing that lies at the wall
+	for kind in KINDS:
+		for r in 2:
+			var from := Vector3(-3.0, 0.02, 2.6)
+			var hit := World.ray(from + Vector3.UP * 0.05, from + Vector3(0.0, 0.05, 4.0), World.L_WORLD)
+			if hit.is_empty(): break
+			cat.teleport(from, PI)
+			World.cam.yaw = PI
+			var p := Props.make(kind, Transform3D(Basis(Vector3.UP, r * PI * 0.5), Vector3(from.x + 0.02 * r, 0.05, (hit.position as Vector3).z - 0.06)), {}, false)
+			p.breaks_at = 0.0
+			hold("run")
+			hold("forward")
+			var least := 9.0
+			for i in 80:
+				await ticks(1)
+				least = minf(least, (hit.position as Vector3).z - p.global_position.z)
+			release("run")
+			release("forward")
+			if least < 0.0: out["%s %d" % [kind, r]] = "%.2f m" % -least
+			p.queue_free()
+			await ticks(2)
+	expect(out.is_empty(), "a running cat presses nothing through a wall: %s" % out)
+
+
 func _walk(seconds: float) -> void:
 	hold("forward", 0.6)
 	await ticks(int(seconds * 60.0))
