@@ -90,24 +90,22 @@ static func boxes(root: Node3D) -> void:
 	_box(root, Kit.put(5.16, 0, -1.44), Vector3(0.48, 0.34, 0.48), false)
 
 
-static func _box(root: Node3D, f: Transform3D, s: Vector3, opened: bool) -> void:
+## An open box is a thing of its own, a cat can ride in it: Sled.
+static func _box(root: Node3D, f: Transform3D, s: Vector3, opened: bool, named := "moving box") -> void:
+	if opened:
+		Sled.box(root, f, s, named)
+		return
 	var k := Kit.new()
 	k.frame = f
 	P.block(root, k, Vector3(s.x, 0.008, s.z), Kit.put(0, 0.004, 0), &"cardboard")
 	for side: float in [-1.0, 1.0]:
 		P.block(root, k, Vector3(0.008, s.y, s.z), Kit.put(side * (s.x * 0.5 - 0.004), s.y * 0.5, 0), &"cardboard")
 		P.block(root, k, Vector3(s.x - 0.016, s.y, 0.008), Kit.put(0, s.y * 0.5, side * (s.z * 0.5 - 0.004)), &"cardboard")
-	if opened:
-		# Flaps fold out and down; the 56 x 53 cm interior remains entirely empty for a cat.
-		for side: float in [-1.0, 1.0]:
-			P.block(root, k, Vector3(0.15, 0.006, s.z - 0.012), Kit.put(side * (s.x * 0.5 + 0.053), s.y - 0.052, 0, 0, 0, -side * 35.0), &"cardboard")
-			P.block(root, k, Vector3(s.x - 0.012, 0.006, 0.15), Kit.put(0, s.y - 0.052, side * (s.z * 0.5 + 0.053), 0, side * 35.0), &"cardboard")
-	else:
-		P.block(root, k, Vector3(s.x, 0.008, s.z), Kit.put(0, s.y + 0.004, 0), &"cardboard")
-		k.box(Vector3(0.054, 0.0005, s.z), Vector3(0, s.y + 0.0083, 0), P.m(k, &"plastic", Color("b69b72")), 0.0)
+	P.block(root, k, Vector3(s.x, 0.008, s.z), Kit.put(0, s.y + 0.004, 0), &"cardboard")
+	k.box(Vector3(0.054, 0.0005, s.z), Vector3(0, s.y + 0.0083, 0), P.m(k, &"plastic", Color("b69b72")), 0.0)
 	for i in 4:
 		k.box(Vector3(0.065 + (i % 2) * 0.022, 0.003, 0.0005), Vector3(-0.04, 0.16 + i * 0.018, s.z * 0.5 + 0.0004), P.m(k, &"cardboard", Color("5d503f")), 0.0)
-	k.build(root, "OpenMovingBox" if opened else "SealedMovingBox")
+	k.build(root, "SealedMovingBox")
 	root.set_meta("scratch", true)
 
 

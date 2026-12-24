@@ -1,0 +1,328 @@
+class_name Sled
+extends ToyBody
+## An open box or a basket with a cat in it. Curl up in it as before, then the stick ahead: the front paws paddle over the rim, and it goes. The stick turns it, Robin's shins stop it.
+## A cat that jumps in at a run slides on with it. At more than 3 m/s into something hard the cat goes on alone. The jump key leaves it, and it slides on empty.
+##   Sled.box(parent, at, size)          a cardboard box with open flaps
+##   Sled.of(parent, at, title)          an empty one: call solid() and core() and give it its looks, then set `half`, `deck`, `ways`
+
+const PULL := 15.0               ## metres per second², at the best moment of a stroke
+const STROKE := 2.7              ## strokes per second
+const FAST := 4.0                ## metres per second on a smooth floor, SLOW on a carpet
+const SLOW := 1.6
+const TURN := 3.2                ## radians per second
+const THROWS := 3.0              ## a hit harder than this throws the cat over the rim
+const WITH_CAT := 5.6            ## kilograms
+
+static var all: Array[Sled] = []
+static var _places := {}         ## title -> place in the saved life, also for boxes that come later
+static var _told := false
+
+var half := Vector2(0.28, 0.26)  ## of the floor
+var deck := 0.012                ## height of its floor
+var rim := 0.36
+var ways: Array[float] = [0.0, PI * 0.5, PI, -PI * 0.5]          ## how a cat may sit in it
+var words := "Curl up in the box"
+var light := 1.0                 ## kilograms without the cat
+var rider: Cat
+var gone := 0.0                  ## metres of this ride
+var way := 0.0                   ## the way ahead, in the space of the box
+var _phase := 0.0
+var _slide := Vector3.ZERO       ## the cat in the box goes on when it stops
+var _calm := 0.0
+var _paddle := 0.0
+var _lean := 0.0
+var _rowing := false
+var nest: Nest
+
+
+## Asleep in it, until the stick says otherwise.
+class Nest extends Uses.Nest:
+	var sled: Sled
+	func can(cat: Cat) -> bool:
+		if sled.rider or sled.awake or sled.global_basis.y.y < 0.95: return false
+		spot = sled.seat(cat)
+		return super(cat)
+	func begin(cat: Cat) -> void:
+		super(cat)
+		if not Sled._told and sled.deck < 0.05:
+			Sled._told = true
+			Bus.thought.emit("Fits. And it slides.", 3.0)
+	func end(cat: Cat) -> void:
+		if cat.mode == Cat.Mode.GROUND and cat.wish.length() > 0.4 and not Input.is_action_pressed(&"jump"): sled.mount.call_deferred(cat)
+
+
+class Places extends RefCounted:
+	func pack() -> Dictionary:
+		var d := {}
+		for s in Sled.all: if is_instance_valid(s): d[s.title] = s.pack()
+		return d
+	func unpack(d: Dictionary) -> void:
+		Sled._places = d
+		for s in Sled.all: if is_instance_valid(s): s.unpack(d.get(s.title, {}))
+
+
+static func steps() -> Array:
+	return [
+		{"at": 582, "name": "Waxing the boxes", "run": func() -> void:
+			for s in all: if is_instance_valid(s): s.move_in()},
+		{"at": 726, "name": "Fitting into boxes", "run": func() -> void:
+			if World.sim: (World.sim as Sim).keepers["sleds"] = Places.new()
+			for s in all: if is_instance_valid(s): s.begin()},
+	]
+
+
+static func of(parent: Node3D, at: Transform3D, named: String) -> Sled:
+	var s := Sled.new()
+	s.name = named.capitalize().replace(" ", "")
+	s.title = named
+	s.transform = at
+	parent.add_child(s)
+	return s
+
+
+## The moving box of cardboard, s: width, height, depth. named: its name in the saved life.
+static func box(parent: Node3D, at: Transform3D, s: Vector3, named: String) -> Sled:
+	var b := of(parent, at, named)
+	var k := Kit.new()
+	var paper := KitchenParts.m(k, &"cardboard")
+	var tone := Mats.color(&"cardboard")
+	var wall := func(size: Vector3, place: Transform3D) -> void:
+		k.box(size, place, paper, 0.003)
+		b.solid(size, place, &"paper", tone)
+	wall.call(Vector3(s.x, 0.008, s.z), Kit.put(0, 0.004, 0))
+	for side: float in [-1.0, 1.0]:
+		wall.call(Vector3(0.008, s.y, s.z), Kit.put(side * (s.x * 0.5 - 0.004), s.y * 0.5, 0))
+		wall.call(Vector3(s.x - 0.016, s.y, 0.008), Kit.put(0, s.y * 0.5, side * (s.z * 0.5 - 0.004)))
+		# the flaps hang out and down
+		wall.call(Vector3(0.15, 0.006, s.z - 0.012), Kit.put(side * (s.x * 0.5 + 0.053), s.y - 0.052, 0, 0, 0, -side * 35.0))
+		wall.call(Vector3(s.x - 0.012, 0.006, 0.15), Kit.put(0, s.y - 0.052, side * (s.z * 0.5 + 0.053), 0, side * 35.0))
+	for i in 4: k.box(Vector3(0.065 + (i % 2) * 0.022, 0.003, 0.0005), Vector3(-0.04, 0.16 + i * 0.018, s.z * 0.5 + 0.0004), KitchenParts.m(k, &"cardboard", Color("5d503f")), 0.0)
+	k.build(b, "OpenMovingBox")
+	b.hollow(Vector2(s.x, s.z) * 0.5, s.y)
+	b.half = Vector2(s.x, s.z) * 0.5
+	b.rim = s.y
+	b.solids.set_meta("scratch", true)
+	return b
+
+
+## Floor and four walls of the moving body, thicker than they look.
+func hollow(h: Vector2, high: float, thick := 0.02) -> void:
+	var plate := BoxShape3D.new()
+	plate.size = Vector3(h.x * 2.0 - 0.02, 0.016, h.y * 2.0 - 0.02)
+	core(plate, Kit.put(0, LIFT + 0.008, 0))
+	for side: float in [-1.0, 1.0]:
+		var a := BoxShape3D.new()
+		a.size = Vector3(thick, high - LIFT, h.y * 2.0)
+		core(a, Kit.put(side * (h.x - thick * 0.5), (high + LIFT) * 0.5, 0))
+		var b := BoxShape3D.new()
+		b.size = Vector3(h.x * 2.0, high - LIFT, thick)
+		core(b, Kit.put(0, (high + LIFT) * 0.5, side * (h.y - thick * 0.5)))
+	for x: float in [-0.8, 0.8]:
+		for z: float in [-0.8, 0.8]: feet.append(Vector3(h.x * x, 0.0, h.y * z))
+	wide = h.length() * 0.9
+
+
+func _init() -> void:
+	super()
+	mass = light
+	gravity_scale = 1.45
+	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+	center_of_mass = Vector3(0, 0.10, 0)
+	all.append(self)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE: all.erase(self)
+
+
+func begin() -> void:
+	if nest: return
+	if World.sim: Bus.day_started.connect(func(_day: int) -> void: go_home())
+	if _places.has(title): unpack(_places[title])
+	var cat := World.cat as Cat
+	if cat == null: return
+	cat.landed.connect(_landed)
+	nest = Nest.new()
+	nest.sled = self
+	nest.prompt = words
+	nest.rank = 1.4
+	nest.put_on(self, Vector3(0, deck + 0.05, 0), 0.42 if rim > 0.3 else 0.30)
+
+
+## Where a cat sits that comes from here, in the world.
+func seat(cat: Cat) -> Transform3D:
+	var best := ways[0]
+	var mine := global_basis.get_euler().y
+	for w in ways: if absf(angle_difference(mine + w, cat.yaw)) < absf(angle_difference(mine + best, cat.yaw)): best = w
+	return global_transform * Transform3D(Basis(Vector3.UP, best), Vector3(0, deck + 0.004, 0))
+
+
+func holds(cat: Cat) -> bool:
+	var p := global_transform.affine_inverse() * cat.global_position
+	return absf(p.x) < half.x + 0.04 and absf(p.z) < half.y + 0.04 and p.y > -0.05 and p.y < rim
+
+
+# =====================================================================  the cat
+
+## In at a run: the box slides on with it.
+func _landed(_fall: float, _height: float) -> void:
+	var cat := World.cat as Cat
+	if rider or cat.floor_body != solids and cat.floor_body != self or not holds(cat): return
+	var v := cat.ground_move.vel
+	if v.length() < 1.2: return
+	mount(cat)
+	linear_velocity += Vector3(v.x, 0, v.z) * 0.8
+
+
+func mount(cat: Cat) -> void:
+	if rider or cat.mode == Cat.Mode.CARRIED or not holds(cat): return
+	var at := global_transform.affine_inverse() * seat(cat)
+	wake()
+	if not cat.ride(self, at, &"loaf"): return
+	rider = cat
+	way = at.basis.get_euler().y
+	gone = 0.0
+	_slide = Vector3.ZERO
+	_calm = 0.0
+	mass = WITH_CAT
+	add_collision_exception_with(cat)
+	cat.add_collision_exception_with(solids)
+
+
+func ride_words() -> String: return "Jump out"
+
+
+func steer(cat: Cat, _stick: Vector2, dt: float) -> void:
+	var rows := cat.wish.length() > 0.25
+	_rowing = rows
+	if rows and not awake: wake()
+	_calm = 0.0 if rows or linear_velocity.length() > 0.25 else _calm + dt
+	_paddle = 0.45 if rows else _paddle - dt
+	var up := _paddle > 0.0                                                    # on its hind legs, both front paws over the rim
+	cat.stunt.how = (&"scratch" if rim > 0.3 else &"dig") if up else &"loaf"
+	_lean = move_toward(_lean, 1.0 if up else 0.0, dt * 5.0)
+	# the cat in the box slides ahead when the box stops
+	_slide = _slide.lerp(Vector3.ZERO, 1.0 - exp(-4.0 * dt))
+	cat.stunt.at.origin = Vector3(0, deck + 0.004, 0) + _slide + Basis(Vector3.UP, way) * Vector3.FORWARD * _lean * maxf(minf(half.x, half.y) - 0.185, 0.0)
+	gone += linear_velocity.length() * dt
+	var m := Toys.motion()
+	if m:
+		m.mood_playful = 0.8
+		m.mood_scared = move_toward(m.mood_scared, 0.5 if grounded == 0 else 0.0, dt * 4.0)
+	if global_basis.y.y < 0.45: _throw(cat, linear_velocity * 0.5 + Vector3.UP * 1.5, &"")                 # it has tipped over
+	elif _calm > 0.8 and Input.is_action_pressed(&"rest"): _nap(cat)
+
+
+## The key "rest": asleep in it, as before.
+func _nap(cat: Cat) -> void:
+	_part(cat)
+	cat.get_off()
+	await get_tree().create_timer(0.25, true, true).timeout
+	if is_instance_valid(nest) and cat.mode == Cat.Mode.GROUND and not awake and nest.can(cat): cat.do_verb(nest.verb, nest)
+
+
+## The jump key.
+func get_off(cat: Cat) -> Vector3:
+	var v := linear_velocity
+	_throw(cat, Vector3(v.x, 0, v.z) * 0.9 + Vector3.UP * 4.1, &"")
+	linear_velocity = v * 0.9
+	return Vector3.ZERO
+
+
+func _throw(cat: Cat, v: Vector3, by: StringName) -> void:
+	_part(cat)
+	cat.launch(v, by)
+
+
+func _part(cat: Cat) -> void:
+	rider = null
+	_rowing = false
+	mass = light
+	var m := Toys.motion()
+	if m:
+		m.mood_playful = 0.0
+		m.mood_scared = 0.0
+	if gone > 1.0: Toys.trick(&"sled", _trick_words(), mini(int(gone) * 10, 80), global_position)
+	gone = 0.0
+	get_tree().create_timer(0.4, true, true).timeout.connect(func() -> void:
+		if not is_instance_valid(cat) or rider: return
+		remove_collision_exception_with(cat)
+		cat.remove_collision_exception_with(solids))
+
+
+func _trick_words() -> String: return "Box sled %d m" % int(gone)
+
+
+func _throw_off() -> void:
+	if rider: _throw(rider, Vector3.UP * 2.5, &"")
+
+
+# =====================================================================  the box
+
+func _may_rest() -> bool: return not _rowing and (rider == null or _calm > 0.6)
+
+
+func _rests() -> void:
+	pass
+
+
+func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
+	if rider and rider.mode != Cat.Mode.RIDE: _part(rider)                     # a hand has taken it
+	var up := s.transform.basis.y
+	var w := s.angular_velocity
+	# it wants to stand upright: the cat holds it in balance. Over an edge that is not enough
+	var hold := 60.0 * grounded / maxf(feet.size(), 1.0) if up.y > 0.5 else (22.0 if s.linear_velocity.length() < 0.6 else 6.0)
+	var lean := Vector3.UP
+	if grounded > 0 and rider: lean = (Vector3.UP - s.transform.basis.x * w.y * 0.03).normalized()
+	w += up.cross(lean) * hold * dt
+	var flat_w := Vector3(w.x, 0, w.z) * exp(-(7.0 if grounded > 0 else 0.6) * dt)
+	w = Vector3(flat_w.x, w.y, flat_w.z)
+	if grounded > 0:
+		var v := s.linear_velocity
+		var flat := Vector3(v.x, 0, v.z)
+		var soft := floor_surf == &"carpet" or floor_surf == &"fabric"
+		var most := SLOW if soft else FAST
+		var ahead := s.transform.basis * (Basis(Vector3.UP, way) * Vector3.FORWARD)
+		ahead.y = 0.0
+		ahead = ahead.normalized()
+		if rider and _rowing:
+			var wish := rider.wish
+			var off := ahead.signed_angle_to(wish, Vector3.UP)
+			w.y = move_toward(w.y, clampf(off * 5.0, -TURN, TURN), 16.0 * dt)
+			_phase += STROKE * dt
+			if _phase >= 1.0:
+				_phase -= 1.0
+				_stroke()
+			var pull := maxf(sin(_phase * TAU), 0.0) * PULL * maxf(cos(off), 0.0) * minf(wish.length(), 1.0)
+			if flat.dot(ahead) < most: flat += ahead * pull * dt
+		else: w.y = move_toward(w.y, 0.0, 3.0 * dt)
+		var along := ahead * flat.dot(ahead)
+		var side := (flat - along).move_toward(Vector3.ZERO, (5.0 if rider else 1.5) * dt)
+		var drag := (3.4 if soft else 0.75) if rider else (4.5 if soft else 1.9)
+		if flat.length() > most: drag += (flat.length() - most) * 3.0
+		flat = (along + side).move_toward(Vector3.ZERO, drag * dt)
+		s.linear_velocity = Vector3(flat.x, v.y, flat.z)
+	s.angular_velocity = w.limit_length(9.0)
+
+
+## One stroke of the paws over the rim.
+func _stroke() -> void:
+	Toys.sound(&"sled_scrape", &"skid_soft" if floor_surf == &"carpet" else (&"skid_tile" if floor_surf == &"tile" else &"skid_wood"), global_position, -5.0, 0.8 + linear_velocity.length() * 0.08)
+	World.noise(global_position, 0.22, &"sled", self)
+
+
+func _hit(what: Object, at: Vector3, speed: float, _normal: Vector3) -> void:
+	Sfx.impact(solids.get_meta("surf", &"paper"), World.surface(what), speed, at, 0.5)
+	World.noise(at, clampf(speed * 0.13, 0.1, 0.6), &"bump", self)
+	var little := what is Prop and (what as Prop).mass < 2.5
+	if what is Prop: (what as Prop).touch(&"cat")
+	elif what is CollisionObject3D and (what as CollisionObject3D).collision_layer & World.L_HUMAN:
+		if speed > 1.8 and World.human.has_method(&"slip"): World.human.call(&"slip", &"sled", _was)
+	elif what.has_method(&"shove"): what.call(&"shove", at, _was * mass * 0.5)
+	if rider == null or little: return
+	if rider.camera: rider.camera.kick(clampf(speed * 0.09, 0.05, 0.4))
+	if speed > THROWS:
+		var v := Vector3(_was.x, 0, _was.z) * 0.8 + Vector3.UP * 3.9
+		_throw.call_deferred(rider, v, &"sled")
+		Bus.moment.emit(0.4, at)
+	else: _slide += (global_basis.inverse() * _was).limit_length(1.0) * minf(speed * 0.045, 0.10) * Vector3(1, 0, 1)

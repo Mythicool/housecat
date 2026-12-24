@@ -10,7 +10,6 @@ const LIST := {
 }
 const COLLARS := {&"red": Color(0.42, 0.105, 0.115), &"blue": Color(0.09, 0.17, 0.42), &"green": Color(0.08, 0.30, 0.17), &"gold": Color(0.62, 0.42, 0.10),
 	&"orange": Color(0.72, 0.22, 0.03), &"violet": Color(0.24, 0.10, 0.40), &"silver": Color(0.52, 0.54, 0.57), &"black": Color(0.035, 0.035, 0.04)}
-const DETAILS := preload("res://src/house/furniture/office_details.gd")
 
 static var _worn: BoneAttachment3D
 static var _told := false
@@ -98,8 +97,9 @@ static func _box(room: StringName, turn: int) -> void:
 	if at == null or World.get_tree().get_nodes_in_group(&"gift_box").size() >= 4: return
 	var root := _root("GiftBox", room)
 	root.add_to_group(&"gift_box")
-	DETAILS._box(root, Transform3D(Basis(), at), Vector3(0.58, 0.36, 0.55), true)
-	_nest(Transform3D(Basis(Vector3.UP, 0.7), (at as Vector3) + Vector3.UP * 0.02), "Curl up in the box", 0.42)
+	var box := Sled.box(root, Transform3D(Basis(), at), Vector3(0.58, 0.36, 0.55), "gift box %d" % turn)          # a cat can sleep and ride in it
+	box.move_in()
+	box.begin()
 
 
 static func _toys(kinds: Array) -> void:
