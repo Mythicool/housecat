@@ -23,7 +23,7 @@ func go() -> void:
 	Bus.mischief.connect(func(k: StringName, _n: Node, p: int, _at: Vector3) -> void: points[k] = int(points.get(k, 0)) + p)
 	if World.sim: (World.sim as Sim).begin_life()
 	await secs(0.5)
-	if Cucumber.now and not World.args.has("scared"): Cucumber.now._timer.stop()          # the one in the refrigerator throws the cat to the ceiling, which is right, but not now
+	if Cucumber.now and not World.args.has("scared"): Cucumber.now.process_mode = Node.PROCESS_MODE_DISABLED          # the one in the refrigerator throws the cat to the ceiling, which is right, but not now
 	for part: String in World.arg("only", "shop,ducks,balls,goods,balloons").split(","):
 		tricks.clear()
 		thrown.clear()
@@ -722,3 +722,78 @@ func _try() -> void:
 	for i in 30:
 		await ticks(30)
 		print("  %.1f  mode %d, y %.2f, words %d, crowned %s, kind %s" % [cc._t, cat.mode, cat.global_position.y, cc._words, cc.crowned, cat.floating.how.get("who", "-")])
+
+
+# =====================================================================  the save, and what it costs
+
+## Everything at once, broken off by the title, written down and read again.
+func _save() -> void:
+	var sim := World.sim as Sim
+	if not expect(sim != null and sim.keepers.has("secrets"), "a keeper"): return
+	var me := Secrets.me
+	World.clock.set_time(23.0, 2)
+	var shop := OrderShop.now
+	shop.visits = 2
+	shop.order(&"balls", TypingCat.now.global_position)
+	shop.parcel(&"ducks", Transform3D(Basis.IDENTITY, Vector3(1.4, 0.02, 1.9)))
+	OrderGoods.now.put_trampoline(Vector3(-3.4, 0, 2.9))
+	await _open(&"cucumbers", Vector3(1.0, 0.02, 0.5))
+	var c := RoastChicken.now
+	cat.teleport(Vector3(-2.7, 0, 0.4), 0.0)
+	c.cook(&"fridge")
+	c.bird.global_position = cat.global_position + cat.ahead() * 0.25 + Vector3.UP * 0.02
+	c.stage = &"taken"
+	(cat.get_node(^"Mouth") as CatMouth)._grab(c.bird)
+	await ticks(10)
+	expect(c.held, "the chicken is in the mouth")
+	TalkingCan.now.hear(TalkingCan.now.cans[0])
+	TalkingCan.now.forced = [&"night"]
+	await ticks(130)
+	Catnip.now.begin()
+	await ticks(60)
+	expect(Catnip.now.is_on() and me._dark.has(&"can"), "all of it goes on at once")
+	World.set_state(&"title")
+	await ticks(2)
+	var l := World.light as HouseLight
+	expect(not Catnip.now.is_on() and not TalkingCan.now.is_on() and me._dark.is_empty() and l.automatic and cat.mode != Cat.Mode.FLOAT, "the title ends all of it")
+	var life := sim._pack()
+	var text := JSON.stringify(life)
+	var back: Dictionary = JSON.parse_string(text)
+	for k: String in sim.keepers: sim.keepers[k].unpack({})
+	await ticks(5)
+	expect(shop.coming.is_empty() and shop.parcels.is_empty() and OrderGoods.now.keeps.is_empty() and OrderGoods.now.things.is_empty() and me.found.is_empty() and not c.held and is_equal_approx(cat.full_pace(), cat.pace), "a new life is empty")
+	World.set_state(&"playing")
+	sim._unpack(back)
+	await ticks(30)
+	expect(shop.visits == 2 and shop.coming.size() == 1 and shop.coming[0].what == &"balls" and shop.parcels.size() == 1 and OrderGoods.now.keeps.size() == 1, "the saved one: %s" % [back.more.secrets])
+	expect(me.found.has("catnip") and me.found.has("can") and c.stage == &"fridge" and is_instance_valid(c.bird), "found: %s, a chicken in the %s" % [me.found.keys(), c.stage])
+	var n := me.count()
+	expect(n[1] == 5, "second leaf: %s" % [n])
+	for k: String in sim.keepers: sim.keepers[k].unpack({})
+
+
+func _cost() -> void:
+	await stand(Vector3(1.4, 0, 1.0), Vector3(1.4, 0, 3.0))
+	await ticks(60)
+	var t0 := Time.get_ticks_usec()
+	for i in 200:
+		for n: Node in Secrets.me.get_children():
+			if n.has_method(&"_process"): n.call(&"_process", 0.0001)
+			if n.has_method(&"_physics_process"): n.call(&"_physics_process", 0.0001)
+	print("    all secrets at rest: %.3f ms in a picture" % ((Time.get_ticks_usec() - t0) / 200000.0))
+	await perf("before", 3.0)
+	for what: StringName in [&"ducks", &"balls"]:
+		await _open(what, Vector3(1.4, 0.02, 1.9))
+		var r: Dictionary = await perf(String(what), 6.0)
+		expect(r.worst_ms < 50.0, "%s: longest picture %.0f ms" % [what, r.worst_ms])
+	await perf("100 things later", 3.0)
+	World.clock.set_time(20.0)
+	cat.teleport(Vector3(-4.4, 0, -2.2), 0.0)
+	await ticks(60)
+	await perf("kitchen", 3.0)
+	Catnip.now.begin()
+	var r: Dictionary = await perf("catnip", 6.0)
+	expect(r.worst_ms < 60.0, "catnip: longest picture %.0f ms, gpu %.1f ms" % [r.worst_ms, r.gpu_ms])
+	Catnip.now.stop(false)
+	r = await perf("the crash", 3.0)
+	print("    the crash: %.0f ms" % r.worst_ms)

@@ -11,7 +11,7 @@ signal down                      ## Robin sits on the floor
 signal done                      ## the balance is back: they stand, or they sit and may get up
 
 const PAUSE := 12.0              ## seconds between two slips
-const ROLLS: Array[StringName] = [&"ball", &"bauble", &"pen", &"lip_balm", &"toy_mouse", &"coin", &"button"]
+const ROLLS: Array[StringName] = [&"ball", &"bauble", &"pen", &"lip_balm", &"toy_mouse", &"coin", &"button", &"rubber_duck", &"bouncy_ball"]
 const FRESH := 120.0             ## seconds: so long a puddle of the cat is really dangerous
 const RISKS := [0.70, 0.25]      ## for a foot that comes down in a fresh and in an old one
 const HARD := 5.0                ## metres per second: a thing that hits Robin this fast is noticed

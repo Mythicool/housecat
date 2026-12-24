@@ -54,6 +54,8 @@ const LINES := {
 	"spilled:wine": ["red goes with everything", "a full-bodied floor"],
 	# --- special things
 	"drank": ["that was not your glass", "cat backwash. delicious", "you tested it. it is wet", "Robin will never know. the hair will tell", "yours tastes the same. but still"],
+	"chicken": ["dinner for one", "it was cooked for you. nobody said it", "a whole bird. you left the bones, out of politeness", "chased, eaten, innocent"],
+	"order": ["free delivery", "Robin pays. Robin always pays", "customers who bought this also bought: more", "one paw, one click"],
 	"opened": ["doors are a suggestion", "burglar with whiskers", "you only wanted to look", "it was not locked. only heavy", "handles are for people"],
 	"scratched": ["art", "it had no texture before", "the sofa called you names", "you improved it", "it was too smooth", "signed: the cat", "there is a post for that. boring"],
 	"paper": ["it goes on and on", "wheee", "one sheet at a time. or not"],
