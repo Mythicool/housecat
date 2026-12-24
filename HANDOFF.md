@@ -1,6 +1,6 @@
 # Handoff: Housecat (final, written 2026-12-24, 16:30, after the move to drive F:)
 
-**The project lives in `F:\CLAUDE PROJECTS\housecat` now** (wish of the user, 2026-12-24). Start new sessions there. `D:\CLAUDE PROJECTS\housecat` is only a link to it, so old paths still work. Never delete the D: folder with a recursive command, it would reach through the link. A copy of the old state lies in `D:\CLAUDE PROJECTS\_housecat_old_copy` until the game has been proven from F:.
+**The project lives in `F:\CLAUDE PROJECTS\housecat` now** (wish of the user, 2026-12-24). Start new sessions there and say: *Read HANDOFF.md and continue.* A session "Housecat: orchestrator on drive F:" was prepared, but its setup did not finish: only the user can start it, or open a new one in the folder. `D:\CLAUDE PROJECTS\housecat` is only a link to it, so old paths still work. Never delete the D: folder with a recursive command, it would reach through the link. A copy of the old state lies in `D:\CLAUDE PROJECTS\_housecat_old_copy` until the game has been proven from F:.
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -82,19 +82,22 @@ Test only in a clean copy while agents work, or their half written files make te
 None, and none are wanted. Everything is made by code, so there is no `CREDITS.md`.
 
 ## Skills
-Used: `session-handoff`, `codex-delegate` (rules for Codex), `workflow-authoring`. Made: `resume-after-account-switch` (2026-12-23), `elite-plan-parallel-build` (2026-12-24: plans from the top models, one shared base, then agents side by side). Both are not yet on the toolkit page (`publish-toolkit`).
+Used: `resume-after-account-switch`, `codex-delegate`, `workflow-authoring`, `session-handoff`. Made or extended: `elite-plan-parallel-build` (now with the test desk), `move-project-drive` (new, with a script), `resume-after-account-switch`. None of the three is on the toolkit page yet (`publish-toolkit`).
 
 ## How to work here
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
 - After a change to Robin: `t_human_motion` in parts side by side, `FPS=240 bash tools/side.sh` with lines like `w1 70 --auto=t_human_motion --mods=core,gen --only=walk,sit`. Parts: walk styles square turn orders bed sit lie reach plays rest cost, and cat with `--mods=core,gen,cat`. Pictures: `--fixed-fps 60 --film=walk,sit,reach,plays,lie`, all real seats with `--film=seats --mods=core,gen,house,props,human`. They land in `shots/robin`.
 - After a change to furniture, cat or things: `t_cat_house`, `t_props` (parts calm, fall, push, play, land), `t_use`, and `t_gym` in parts (`--only=`). `t_exit` tests a clean end of the program.
 - Several sessions at once: tests take turns by themselves, speed tests run alone with `QUIET=1`, see `docs/briefs/COMMON.md`.
-- F: has about 53 GB left, D: 17 GB. **C: had only 1.9 GB free at 16:18.** Look at it (`df -h /c`) before more tests run. The big things there belong to the user (history of Codex 6.3 GB), leave them alone and tell them. Keep `shots/` small.
+- F: has about 53 GB left, D: 17 GB. **C: had only 1.9 GB free at 16:18, while ten agents worked, and 6.4 GB again at 16:27, after all tests had ended.** So many tests at once take about 4 GB there. Look at it (`df -h /c`) before more tests run. The big things there belong to the user (history of Codex 6.3 GB), leave them alone and tell them. Keep `shots/` small.
 
 ## Speed
 At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictures per second, evening kitchen 87, falling tree 69, two gifts at once 64 with one picture of 64 ms. Compare only with `QUIET=1`, old and new directly one after the other.
 
 ## Known errors
+- New session in `F:\CLAUDE PROJECTS\housecat`: `This session never started: its setup did not finish.` Seen on 2026-12-24, 16:26. Probably the app wants the approval of the user for the new folder (guess).
+- Workflow tool in a session that was started in the D: folder: `scriptPath must be a script path this tool returned, or a file you can already read`. It does not follow the link. In a session of the F: folder it works, else pass the script inline.
+- `t_visitor` was not run in the finished build, and the whole night of the visitor was not played by a person.
 - A release build keeps its messages in a buffer. When it is killed, the log is empty. `tools/play_build.sh` switches that off with an `override.cfg` beside the program.
 - Live bench: after a change of `shaders/human/shape.gdshaderinc` the old shape stays until `src/human/human_make.gd` is refreshed too.
 - `Workspace requires trust approval before starting a session.` It stopped new sessions on 2026-12-22. On 2026-12-23 a new session started without it. If it comes back, only the user can approve the folder. Never edit the trust settings.
