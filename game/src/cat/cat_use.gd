@@ -5,7 +5,7 @@ extends Node
 
 signal changed(best: Interact)
 
-const EARLY := 0.5
+const EARLY := 0.7
 
 var cat: Cat
 var best: Interact

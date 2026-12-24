@@ -1,5 +1,11 @@
 # Diary (newest first)
 
+## 2026-12-24, G5 teeth and claws, G8 sounds and toys two (written by P2 from their STATE)
+- G5 built: `CatBite` and `CatGrips` (bite and do not let go: things, doors, curtain, tree, paper, robot, sock, what Robin holds), the paw in the air with rally, `TableCloth` (Magician, cape, lights out), `Bungee` (yarn as an elastic line).
+- G5 decision: no spring but one impulse a tick between mouth and thing. A spring of 65 N/m left 0.4 m of air. The legs pull with 26 N, the teeth hold more, or a running start tears the cat off.
+- G8 built: 41 sounds in `make_nonsense.gd`, `RugSurf` (runners in hall and kitchen), the robot in a rage, `LampSwing` (five lamps), `SoapSlide`, suds in shampoo and washing-up liquid.
+- G8 decision: only the shade of a lamp swings, the light stays. A moved lamp would draw all its shadows again in every picture.
+
 ## 2026-12-24, J1 join of round one
 - Built: a run shows new sums and its paper grows into rows. A limp cat gets up with one key or wriggles away. The jump key held on a bed bounces. The toaster lands the cat on the cupboards. The coffee leaves the mug as a tongue. A cat on its head keeps out of the ceiling.
 - Built: the box has a free way out of the office, opens a half open door before it, gets help to the middle of a doorway, and a jerk when it is wedged.

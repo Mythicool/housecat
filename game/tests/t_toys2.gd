@@ -610,9 +610,9 @@ func _calm_robin(at: Vector3, yaw := 0.0) -> Human:
 	h.fall._last_at = -1000.0
 	h.stop()
 	h.mind.set_physics_process(false)
-	h.global_position = at
-	h.yaw = yaw
-	h.reset_physics_interpolation()
+	h.mind._cancel()
+	h.mind._wants.clear()
+	h.teleport(at, yaw)                          # a place alone is not enough: they go on to where they were going
 	await until(func() -> bool: return h.fall.can(), 5.0)
 	print("    Robin at %s, can slip: %s, %s" % [h.global_position.snappedf(0.1), h.fall.can(), h.motion.posture])
 	return h
@@ -964,6 +964,7 @@ func _great() -> void:
 		words_.clear()
 		thrown.clear()
 		var r: String = await call(StringName("_act_" + act))
+		if r != "": r += " (state %s mode %d locked %s busy %s stalks %s holds %s fps %d, robot %.2f m, keys %s)" % [World.state, cat.mode, cat.locked, cat.is_busy(), cat.stalking, cat.holding, Engine.get_frames_per_second(), cat.global_position.distance_to(RobotVac.now.global_position), ["mouth", "paw", "stalk", "use"].filter(func(k: String) -> bool: return Input.is_action_pressed(k))]
 		bot.let_go_all()
 		if World.args.has("film"): await secs(0.6)
 		going[0] = false
@@ -994,7 +995,7 @@ func _act_soap() -> String:
 	World.cam.yaw = -PI * 0.5
 	hold("left")
 	await secs(1.6)
-	return "" if ok else "no soap"
+	return "" if ok and words_.has("Pirouette") else "soap %s, no pirouette" % ok
 
 
 func _act_toaster() -> String:

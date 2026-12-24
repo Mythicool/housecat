@@ -44,7 +44,11 @@ class Nest extends Uses.Nest:
 	var sled: Sled
 	var naps := false
 	func can(cat: Cat) -> bool:
-		if sled.rider or sled.awake or sled.global_basis.y.y < 0.95: return false
+		if sled.rider or sled.global_basis.y.y < 0.95: return false
+		if sled.awake:                             # whoever runs at it gives it a push: it has not to wait until the box lies still
+			var p := sled.global_position
+			if sled.linear_velocity.length() > 0.35 or cat.ray(p + Vector3.UP * 0.02, p + Vector3.DOWN * 0.04, World.SOLID).is_empty(): return false
+			sled._sleep()
 		spot = sled.seat(cat)
 		return super(cat)
 	func begin(cat: Cat) -> void:

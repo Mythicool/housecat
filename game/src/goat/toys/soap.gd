@@ -10,7 +10,8 @@ const SUDS: StringName = &"suds"
 const SHOT := 8.0                ## metres per second
 const LONG := 5.0                ## seconds until the paws are dry again
 const WALLS := 3
-const NEAR := 0.17
+const NEAR := 0.19
+const WHIRL := 11.0              ## radians per second of a pirouette
 
 static var now: SoapSlide
 
@@ -25,6 +26,8 @@ var _was_skin: PhysicsMaterial
 var _turned := 0.0               ## radians that the cat has turned on slick paws
 var _turns := 0
 var _yaw := 0.0
+var _whirl := 0.0                ## radians of the pirouette that are left
+var _way := 1.0
 var _rest := 0.0
 var _hum := -1
 var _look := 0
@@ -75,6 +78,7 @@ func slick(seconds := LONG) -> void:
 
 func dry() -> void:
 	left = 0.0
+	_whirl = 0.0
 	if World.cat: (World.cat as Cat).slick = 0.0
 	_land()
 
@@ -115,6 +119,7 @@ func _step(cat: Cat, p: Prop) -> void:
 	slick()
 	p.touch(&"cat")
 	shoot(p, way * SHOT)
+	if cat.velocity.length() > 2.2 and cat.mode == Cat.Mode.GROUND: _spin(1.0 if randf() < 0.5 else -1.0)
 	World.noise(p.global_position, 0.25, &"soap", p)
 	Toys.trick(&"soap", "Soap", 20, cat.global_position)
 
@@ -180,6 +185,12 @@ func _fly(cat: Cat, dt: float) -> void:
 	if _t > 4.0 or _v.length() < 1.2 or p.global_position.y > 1.2 and _t > 1.0 or cat.global_position.distance_to(p.global_position) > 12.0: _land()
 
 
+## Once round, whatever the legs want. way: 1 to the left, -1 to the right.
+func _spin(way: float) -> void:
+	_whirl = TAU * 1.04
+	_way = way
+
+
 ## Pirouettes.
 func _be_slick(cat: Cat, dt: float) -> void:
 	left -= dt
@@ -191,11 +202,17 @@ func _be_slick(cat: Cat, dt: float) -> void:
 	var on_paws := cat.mode == Cat.Mode.GROUND and not cat.ground_move.slides
 	_turned = _turned + angle_difference(_yaw, cat.yaw) if on_paws else 0.0
 	_yaw = cat.yaw
-	if on_paws and cat.ground_move.vel.length() > 1.2 and cat.wish.length() > 0.2:          # the hind paws overtake the front ones
-		var off := angle_difference(atan2(-cat.ground_move.vel.x, -cat.ground_move.vel.z), cat.yaw)
-		if absf(off) > 0.25:
-			cat.yaw += signf(off) * 5.5 * cat.slick * dt
+	if on_paws and cat.ground_move.vel.length() > 1.6 and _whirl <= 0.0 and cat.wish.length() > 0.2:          # the hind paws overtake the front ones
+		var off := angle_difference(atan2(-cat.ground_move.vel.x, -cat.ground_move.vel.z), atan2(-cat.wish.x, -cat.wish.z))
+		if absf(off) > 0.6: _spin(signf(off))
+	if _whirl > 0.0:
+		if not on_paws or cat.ground_move.vel.length() < 0.5: _whirl = 0.0
+		else:
+			var step := minf(WHIRL * dt, _whirl)
+			_whirl -= step
+			cat.yaw = wrapf(cat.yaw + _way * step - cat.turn * dt, -PI, PI)          # its legs want to go straight on, and cannot
 			cat.basis = Basis(Vector3.UP, cat.yaw)
+			cat.skid = 1.0
 	if absf(_turned) > TAU * (_turns + 1):
 		_turns += 1
 		Toys.trick(&"soap", "Pirouette" if _turns == 1 else "%d pirouettes" % _turns, 20 + 15 * _turns, cat.global_position)
