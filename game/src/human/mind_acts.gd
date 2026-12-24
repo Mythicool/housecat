@@ -150,7 +150,7 @@ func on_meow(kind: StringName, pos: Vector3, loud: float) -> void:
 func on_mischief(kind: StringName, what: Node, points: int, pos: Vector3, known: bool, saw_it: bool) -> void:
 	if asleep() or not known: return
 	mind.lose(minf(points * 0.0065, 0.28) * (1.0 if saw_it else 0.5))
-	if mind.scene and mind.scene.id == &"stare": return              # that scene sees for itself how it ends
+	if mind.scene and mind.scene.id in [&"stare", &"two_hands"]: return              # that scene sees for itself how it ends
 	if not SAYS.has(kind): return
 	if points < 5 and not mind.cool(&"trifle", 12.0) or points < 20 and not mind.cool(&"scold", 6.0): return
 	mind.want(&"scold", mind.STERN if points >= 20 else mind.REACT, {"what": what, "kind": kind, "pos": pos, "points": points, "saw": saw_it})
@@ -179,6 +179,7 @@ func _on_push(what: Node, seconds: float) -> void:
 	if asleep() or seconds < 0.30 or not mind.senses.seen or not what is Prop: return
 	var p := what as Prop
 	if p.global_position.y < 0.30 or p.is_toy or p.global_position.distance_to(human.global_position) > 6.0 or mind.scene and mind.scene.id == &"stare": return
+	if mind.takes_push.is_valid() and mind.takes_push.call(p): return
 	mind.want(&"stare", mind.STARE, p, 1.0)
 
 

@@ -41,6 +41,7 @@ var cost_usec := 0               ## the last thought, for the tests
 var worst_usec := 0
 var cat_name: String:
 	get: return str(Cfg.v("game/cat_name")).strip_edges() if Cfg.v("game/cat_name") else "Smokey"
+var takes_push := Callable()     ## func(p: Prop) -> bool: somebody else answers a slow push (Robin catches it, see TwoHands), so nobody stares
 var has_day := true              ## false: Robin only reacts, for tests
 
 var _wake := false               ## think in the next tick
