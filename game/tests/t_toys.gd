@@ -289,6 +289,64 @@ func _judge_place(b: ToyBody) -> void:
 	expect(_inside(b.global_position) and not b.is_stuck() and ToyBody.way_out(b.global_position, b.wide) == Vector3.ZERO, "%s rests in the open, not in a door: %s in %s" % [b.title, b.global_position.snappedf(0.01), b.room])
 
 
+## Straight against a wall, and the stick ahead: after half a second a jerk of the whole cat.
+func _wedged(b: Sled) -> void:
+	var wall := StaticBody3D.new()
+	var c := CollisionShape3D.new()
+	c.shape = BoxShape3D.new()
+	(c.shape as BoxShape3D).size = Vector3(2.0, 1.0, 0.1)
+	wall.add_child(c)
+	wall.collision_layer = World.L_WORLD
+	wall.position = Vector3(-3.4, 0.5, -0.45)
+	World.stage.add_child(wall)
+	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, 0.2)))
+	cat.teleport(b.global_position + Vector3.UP * 0.02, 0.0)
+	World.cam.yaw = 0.0
+	await secs(0.2)
+	b.mount(cat)
+	hold("forward")
+	await secs(1.2)
+	var jerks := 0
+	var up := false
+	for i in 150:
+		await get_tree().physics_frame
+		if b.linear_velocity.y > 1.0 and not up: jerks += 1
+		up = b.linear_velocity.y > 1.0
+	release("forward")
+	expect(b.rider == cat and jerks > 0, "a box that is wedged gets a jerk: %d in 2.5 s" % jerks)
+	b._throw_off()
+	wall.queue_free()
+	await secs(0.8)
+
+
+## A leaf that somebody moves already is not torn open by the box.
+func _doors(b: Sled) -> void:
+	var d: Door = (World.house.get("doors") as Dictionary).values().filter(func(e: Door) -> bool: return not e.locked)[0]
+	var was := d.angle
+	d.angle = 1.2
+	d.speed = 0.0
+	d._goal = -1.0
+	b.global_position = d.pose_at(0.0) * Vector3(d.wide * 0.5, 0.0, 1.0)
+	b._through_door()
+	expect(d._goal > 1.7, "a door that stands half open is pushed wide open")
+	d.open_to(20.0)
+	b._through_door()
+	expect(d._goal < 0.5, "not one that is shut at this moment")
+	d._goal = -1.0
+	var h := World.human as Human
+	if h:
+		var old := h.trip
+		h.trip = HumanTrip.new(h, h.global_position)
+		h.trip._door = d
+		b._through_door()
+		expect(d._goal < 0.0, "nor one in the hand of Robin")
+		h.trip.end()
+		h.trip = old
+	else: print("    (no Robin here)")
+	d.angle = was
+	d._apply()
+
+
 func _sled() -> void:
 	var b: Sled = Sled.all.filter(func(s: Sled) -> bool: return s.title == "moving box")[0]
 	b._put(b.home)                                        # the chair may have met it
@@ -365,6 +423,8 @@ func _sled() -> void:
 	expect(stuck == 0, "it does not stay in a doorway")
 	_judge_place(b)
 	expect(not b.is_physics_processing(), "and sleeps")
+	await _wedged(b)
+	await _doors(b)
 	b._put(b.home)
 
 

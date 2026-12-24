@@ -227,7 +227,9 @@ func _through_door() -> void:
 	_look_for_door = 0.2
 	if World.house == null: return
 	for d: Door in (World.house.get("doors") as Dictionary).values():
-		if d.locked or d.speed > 0.5 or d.angle < 0.2 or d.angle > 1.5: continue
+		if d.locked or d.speed > 0.5 or d.angle < 0.2 or d.angle > 1.5 or d._goal >= 0.0: continue              # a hand moves it already
+		var robin := World.human as Human
+		if robin and robin.trip and robin.trip.holds_door(d): continue
 		var at := d.pose_at(0.0) * Vector3(d.wide * 0.5, 0.0, 0.0)
 		if Vector2(at.x - global_position.x, at.z - global_position.z).length() > 1.25: continue
 		d.open_to(100.0, 4.0)
@@ -332,6 +334,7 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 	if grounded > 0:
 		var v := s.linear_velocity
 		var flat := Vector3(v.x, 0, v.z)
+		var was := flat.length()                 # what is left of the last stroke. After the next one a wedged box would look fast
 		var soft := floor_surf == &"carpet" or floor_surf == &"fabric"
 		var most := SLOW if soft else FAST
 		var ahead := s.transform.basis * (Basis(Vector3.UP, way) * Vector3.FORWARD)
@@ -349,7 +352,7 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 			if flat.dot(ahead) < most: flat += ahead * pull * dt
 			flat += _guide * dt
 			# wedged between two things: a jerk of the whole cat, whichever way it wants to go
-			_jam = _jam + dt if flat.length() < 0.22 and absf(w.y) < 0.6 else 0.0
+			_jam = _jam + dt if was < 0.22 and absf(s.angular_velocity.y) < 0.6 else 0.0
 			if _jam > 0.5:
 				_jam = 0.0
 				flat = wish.normalized() * 1.9

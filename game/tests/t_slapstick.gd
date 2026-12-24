@@ -529,6 +529,8 @@ func _part_chase() -> void:
 
 ## A thing that hits Robin, and a puddle that they have seen in time.
 func _part_careful() -> void:
+	await until(func() -> bool: return robin.fall.time > 1.2, 3.0)             # in their first second nothing hits Robin: things still come to rest
+	cat.teleport(Vector3(4.6, 0.02, 3.2), 0.0)
 	await fresh(OPEN, PI * 0.5, true)
 	mind.played.erase(&"flinch")
 	var ball := Props.make(&"ball", Transform3D(Basis.IDENTITY, OPEN + Vector3(-1.6, 1.2, 0.0)), {}, false)
@@ -536,7 +538,8 @@ func _part_careful() -> void:
 	ball.linear_velocity = Vector3(7.5, 1.2, 0.0)
 	expect(await until(func() -> bool: return mind.played.get(&"flinch", 0) > 0, 1.5), "a ball at 7 m/s: Robin flinches")
 	expect(await until(func() -> bool: return said.any(func(w: String) -> bool: return w.contains("HEY")), 2.5), "HEY: %s" % str(said))
-	if is_instance_valid(ball): ball.vanish()
+	if is_instance_valid(ball): ball.queue_free()                               # vanish() only hides it, and Robin slips on what nobody sees
+	for p in Props.near(OPEN, 3.0): if p.global_position.y < 0.1 and p.kind in HumanFall.ROLLS: p.queue_free()          # nor on the toys of the house: this is about the puddle
 	await fresh(OPEN + Vector3(0.8, 0.0, 0.0), PI * 0.5)
 	robin.fall.lucky = true
 	Spills.pour(&"water", OPEN + Vector3(-0.6, 0.3, 0.0), 0.5, Vector3.ZERO, true)
