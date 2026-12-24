@@ -10,6 +10,7 @@ const LINGER := 0.5              ## seconds that a room stays after it was seen
 
 var on := true                   ## false draws everything, for comparison
 var seen := {}                   ## room -> true, for the rooms that the eye can see now
+var also: Array[StringName] = [] ## rooms that a second eye looks at (the pet cameras while they record), src/goat/replay
 
 var _links := {}                 ## room -> [[other room, one end, other end, name of the door or empty], ...]
 var _extra := {}                 ## room -> nodes that others attached
@@ -85,6 +86,7 @@ func look(eye: Vector3) -> void:
 	if r == &"outside":
 		for q: StringName in Plan.ROOMS: seen[q] = true
 	else: _walk(seen, r, Vector2(eye.x, eye.z), 0.0, PI, [r])
+	for q in also: seen[q] = true
 	_lamps()
 
 
