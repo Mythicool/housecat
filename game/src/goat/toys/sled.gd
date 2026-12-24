@@ -141,7 +141,7 @@ func begin() -> void:
 	if _places.has(title): unpack(_places[title])
 	var cat := World.cat as Cat
 	if cat == null: return
-	cat.landed.connect(_landed)
+	Toys.on_landing(_landed)
 	nest = Nest.new()
 	nest.sled = self
 	nest.prompt = words
@@ -165,11 +165,9 @@ func holds(cat: Cat) -> bool:
 # =====================================================================  the cat
 
 ## In at a run: the box slides on with it.
-func _landed(_fall: float, _height: float) -> void:
+func _landed(on: Node, v: Vector3) -> void:
 	var cat := World.cat as Cat
-	if rider or cat.floor_body != solids and cat.floor_body != self or not holds(cat): return
-	var v := cat.ground_move.vel
-	if v.length() < 1.2: return
+	if rider or on != solids and on != self or not holds(cat) or v.length() < 1.2 or cat.acts.is_busy(): return
 	mount(cat)
 	linear_velocity += Vector3(v.x, 0, v.z) * 0.8
 

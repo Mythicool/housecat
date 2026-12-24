@@ -119,7 +119,7 @@ func begin() -> void:
 	keep_in_life()
 	var cat := World.cat as Cat
 	if cat == null: return
-	cat.landed.connect(_landed)
+	Toys.on_landing(_landed)
 	var paw := cat.get_node_or_null("Paw") as CatPaw
 	if paw: paw.swatted.connect(_pawed)
 	var b := Board.new()
@@ -135,16 +135,15 @@ func begin() -> void:
 # =====================================================================  the cat
 
 ## A jump onto the edge of the seat turns it, a jump into the back rolls it.
-func _landed(_fall: float, _height: float) -> void:
+func _landed(on: Node, v: Vector3) -> void:
 	var cat := World.cat as Cat
-	if cat.floor_body != seat or rider or not _is_on(cat): return
-	var v := cat.ground_move.vel
+	if on != seat or rider or cat.acts.is_busy(): return
 	var r := cat.global_position - global_position
 	var turn := Vector3(r.x, 0, r.z).cross(v).y
 	wake()
 	linear_velocity += Vector3(v.x, 0, v.z) * 0.30
 	if absf(turn) > 0.05: spin = clampf(spin + turn * 16.0, -FASTEST, FASTEST)
-	elif v.length() > 0.8: spin += v.length() * 1.4 * (1.0 if randf() < 0.5 else -1.0)
+	elif v.length() > 1.2: spin += v.length() * 1.4 * (1.0 if randf() < 0.5 else -1.0)
 
 
 ## The cat remembers its last floor also when it is somewhere else.

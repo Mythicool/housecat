@@ -28,5 +28,14 @@ static func is_seen(p: Vector3, wide := 0.4) -> bool:
 	return false
 
 
+## Calls back with (body, speed over the floor) when the paws come down, before the cat has taken its first step on it.
+static func on_landing(what: Callable) -> void:
+	Bus.cat_did.connect(func(verb: StringName, on: Node) -> void:
+		if verb != &"land" or on == null: return
+		var l := (World.cat as Cat).leap
+		var v := l.arc.velocity(l.arc.time) if l.spot and l.arc else l._v
+		what.call(on, Vector3(v.x, 0.0, v.z)))
+
+
 static func motion() -> CatMotion:
 	return World.cat.get_node_or_null("Motion") as CatMotion if World.cat else null

@@ -74,7 +74,7 @@ static func steps() -> Array:
 	return [{"at": 720, "name": "Crumbling into the toaster", "run": func() -> void:
 		var cat := World.cat as Cat
 		if cat == null or not is_instance_valid(now): return
-		cat.landed.connect(now._landed)
+		Toys.on_landing(func(on: Node, _v: Vector3) -> void: if on == now: now.push())
 		var use := PawUse.add(now, Vector3(LEVER.x - 0.02, LEVER.y, LEVER.z), 0.12, now._words, func(_at: Vector3) -> void: now.push())
 		use.low = -0.35
 		use.rank = 1.7}]
@@ -91,10 +91,6 @@ func _exit_tree() -> void:
 
 func _words() -> String:
 	return "Push the lever" if left <= 0.0 and _rest <= 0.0 else ""
-
-
-func _landed(_speed: float, height: float) -> void:
-	if (World.cat as Cat).floor_body == self and height > 0.03: push()
 
 
 ## Every paw and every head that bumps into it finds the lever.

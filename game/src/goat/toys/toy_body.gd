@@ -27,6 +27,7 @@ var floor_surf: StringName = &"wood"
 var grounded := 0                ## feet that stand
 var trips := 0                   ## how often it went to rest, for the tests
 var _still := 0.0
+var _seen_at := Vector3.INF
 var _good := Transform3D.IDENTITY          ## the last place where it could stay
 var _hush := 0.0
 var _was := Vector3.ZERO
@@ -205,7 +206,7 @@ func _stand(s: PhysicsDirectBodyState3D, dt: float) -> void:
 		var off := ((h.position as Vector3) - p).y
 		var v := (s.linear_velocity + s.angular_velocity.cross(p - x.origin)).y
 		var want := clampf(off * 18.0, -0.6, 2.4)
-		var j := (want - v + 9.8 * dt) * share
+		var j := (want - v + 9.8 * gravity_scale * dt) * share
 		if off < -0.012: continue                        # in the air: only gravity
 		if j > 0.0: s.apply_impulse(Vector3.UP * minf(j, share * 3.0), p - x.origin)
 
@@ -219,7 +220,9 @@ func _physics_process(dt: float) -> void:
 			_lose()
 			return
 	if _push != Vector3.ZERO: _drift(dt)
-	_still = _still + dt if linear_velocity.length() < 0.05 and angular_velocity.length() < 0.12 and _may_rest() else 0.0
+	var moved := global_position.distance_to(_seen_at)                   # the speed itself holds one tick of gravity
+	_seen_at = global_position
+	_still = _still + dt if moved < 0.0008 and angular_velocity.length() < 0.15 and _may_rest() else 0.0
 	if _still < STILL: return
 	if grounded == 0 and global_basis.y.y > 0.7 and _still < 3.0: return
 	var out := way_out(global_position, wide)

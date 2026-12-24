@@ -1,0 +1,335 @@
+extends Bench
+## The toys: toaster cucumber chair sled bowl robin cost. With the real keys.
+##   TAG=toys bash tools/gd.sh 120 --resolution 320x180 -- --auto=t_toys --mods=core,gen,house,props,cat,goat --only=toaster,cucumber
+##   robin needs human as well (--mods=core,gen,house,props,cat,human,goat), cost wants QUIET=1
+
+var cat: Cat
+var tricks: Array = []
+var thrown: Array = []
+
+
+func go() -> void:
+	cat = World.cat as Cat
+	World.set_state(&"playing")
+	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: tricks.append(id))
+	Bus.cat_launched.connect(func(by: StringName, _v: Vector3) -> void: thrown.append(by))
+	await secs(0.5)
+	var only := World.arg("only", "toaster,cucumber,chair,sled,bowl,cost").split(",")
+	for part: String in only:
+		tricks.clear()
+		thrown.clear()
+		print(" ", part)
+		await call(StringName("_" + part))
+
+
+func words() -> String: return (cat.get_node("Use") as CatUse).words()
+
+
+func stand(at: Vector3, yaw: float, wait_for := 0.5) -> void:
+	cat.teleport(at, yaw)
+	World.cam.yaw = yaw
+	await secs(wait_for)
+
+
+# =====================================================================
+func _toaster() -> void:
+	var t := Toaster.now
+	await stand(Vector3(-2.02, 0.93, -4.57), PI * 0.5)
+	expect(words() == "Push the lever", "beside the toaster the screen says: %s" % words())
+	await press("use")
+	await secs(0.5)
+	expect(t.left > 0.0, "the lever is down, it ticks")
+	hold("left")
+	World.cam.yaw = 0.0
+	await secs(0.05)
+	await press("jump", 0.15)
+	release("left")
+	await secs(0.7)
+	expect(cat.floor_body == t and t.left > 0.0, "there is time to jump on top (%.1f s are left)" % t.left)
+	var mug := Props.make(&"egg", t.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.10, 0.172, 0.0)), {}, false)
+	var top := 0.0
+	var egg := 0.0
+	var steered := false
+	for i in 330:
+		await get_tree().physics_frame
+		top = maxf(top, cat.global_position.y)
+		if is_instance_valid(mug): egg = maxf(egg, mug.global_position.y)
+		if t.pops > 0 and not steered:
+			steered = true
+			hold("forward")
+	release("forward")
+	expect(t.pops == 1 and top > 2.0 and thrown.has(&"toaster") and tricks.count(&"toaster") == 1, "it throws the cat %.2f m high, once" % top)
+	expect(cat.global_position.y > 2.0, "and with the stick it lands on the wall cupboards: %s" % cat.global_position)
+	expect(egg > 1.6, "an egg goes with it, %.2f m" % egg)
+	expect(Props.all.filter(func(p: Prop) -> bool: return p.kind == &"bread" and p.title.ends_with("toast")).size() >= 2, "and two slices of toast")
+	await secs(1.0)
+	expect(not t.is_physics_processing() and cat.rescues == 0, "then it sleeps")
+	for i in 7:
+		t.push()
+		await secs(0.05)
+		t.left = 0.01
+		await secs(0.1)
+		t._rest = 0.0
+		await secs(0.1)
+	expect(t._toast.size() <= Toaster.MOST, "the kitchen does not fill with toast: %d" % t._toast.size())
+	# a landing on it is a push, too
+	await secs(0.3)
+	cat.teleport(t.global_position + Vector3(0, 0.26, 0), 0.0)
+	cat.leap.fall(Vector3.ZERO, 0.0)
+	await secs(0.6)
+	expect(t.left > 0.0, "a landing on top pushes the lever")
+	await secs(4.0)
+
+
+func _the_cucumber() -> Prop:
+	for p in Props.all: if p.kind == &"cucumber" and not p.options.has("hanging"): return p
+	return null
+
+
+func _cucumber() -> void:
+	expect(Props.all.filter(func(p: Prop) -> bool: return p.kind == &"cucumber").size() == 2, "two cucumbers are in the house")
+	var c := _the_cucumber()
+	expect(c.can_carry, "the cat can carry it")
+	var mid := Vector3(-3.6, 0.0, -2.3)
+	var rnd := RandomNumberGenerator.new()
+	rnd.seed = 4
+	var good := 0
+	var low := INF
+	for i in 20:
+		var yaw := rnd.randf() * TAU
+		var d := Vector3(sin(yaw), 0, cos(yaw))
+		_lay(c, mid + d * rnd.randf_range(0.30, 0.65))
+		cat.teleport(mid + Vector3.UP * 0.01, yaw)
+		World.cam.yaw = yaw
+		await secs(1.6)
+		var n := Cucumber.now.jumps
+		var away := ["back", "left", "right"][i % 3] as String
+		hold(away)
+		await secs(0.12)
+		if i % 3: World.cam.yaw = wrapf(yaw + PI * 0.75 * (1.0 if away == "left" else -1.0), -PI, PI)
+		await secs(0.25)
+		release(away)
+		var top := 0.0
+		for j in 55:
+			await get_tree().physics_frame
+			top = maxf(top, cat.global_position.y)
+		if Cucumber.now.jumps == n + 1 and top > 0.8:
+			good += 1
+			low = minf(low, top)
+		else: print("    no jump in turn %d: cat %s, cucumber %s, seen %.1f s ago" % [i, cat.global_position, c.global_position, Props.now() - float(Cucumber.now._seen.get(c.get_instance_id(), 0.0))])
+		await secs(2.4)
+	expect(good == 20, "it turns round and goes up: %d of 20, the lowest jump %.2f m" % [good, low])
+	expect(tricks.count(&"cucumber") >= 20 and thrown.has(&"cucumber"), "everybody hears of it")
+	var bad := 0
+	for i in 20:
+		var yaw := rnd.randf() * TAU
+		var d := Vector3(sin(yaw), 0, cos(yaw))
+		_lay(c, mid - d * 0.9)
+		cat.teleport(mid + Vector3.UP * 0.01, yaw)
+		World.cam.yaw = yaw
+		Cucumber.now._seen[c.get_instance_id()] = Props.now()
+		await secs(0.5)
+		var n := Cucumber.now.jumps
+		hold("forward")
+		await secs(0.35)
+		release("forward")
+		await secs(1.6)
+		if i % 2:                                        # a short look away does not make a stranger of it
+			await press("back", 0.2)
+			await secs(0.5)
+			World.cam.yaw = cat.yaw
+			await press("back", 0.2)
+			await secs(0.6)
+		bad += Cucumber.now.jumps - n
+	expect(bad == 0, "when it has looked at it all the time it stays calm: %d of 20 jumps" % bad)
+	# by mouth: put down, three steps, turn round
+	_lay(c, mid)
+	Cucumber.now._seen[c.get_instance_id()] = Props.now()
+	await stand(mid + Vector3(0, 0.01, 0.30), 0.0, 0.6)
+	await press("mouth")
+	await secs(0.8)
+	expect(cat.holding == c, "it takes it into its mouth")
+	await press("mouth")
+	await secs(0.6)
+	var n := Cucumber.now.jumps
+	await press("back", 0.45)
+	await secs(1.5)
+	World.cam.yaw = cat.yaw
+	await press("back", 0.3)
+	await secs(0.7)
+	expect(Cucumber.now.jumps == n + 1, "put down, three steps, turn round: boing")
+	await secs(2.0)
+	expect(cat.attention == null and Toys.motion().mood_scared < 0.1 and cat.rescues == 0, "afterwards the cat is itself again")
+
+
+func _lay(c: Prop, at: Vector3) -> void:
+	c.freeze = false
+	c.global_transform = Transform3D(Basis(Vector3.UP, 1.0), at + Vector3.UP * 0.003)
+	c.linear_velocity = Vector3.ZERO
+	c.angular_velocity = Vector3.ZERO
+	c.start_again()
+	Props.follow_room(c)
+
+
+# =====================================================================
+func _inside(p: Vector3) -> bool: return Props.INSIDE.has_point(p + Vector3.UP * 0.1)
+
+
+func _chair() -> void:
+	var c := SwivelChair.now
+	expect(not c.awake and not c.is_physics_processing() and c.is_home(), "the chair stands still and costs nothing")
+	var rnd := RandomNumberGenerator.new()
+	rnd.seed = int(World.arg("seed", "3"))
+	var fine := 0
+	var fast := 0.0
+	var far := 0.0
+	for i in int(World.arg("rides", "15")):
+		c._throw_off()
+		await secs(0.1)
+		if i % 4 == 0: c._put(c.home)
+		elif c.awake:
+			for j in 600:
+				await get_tree().physics_frame
+				if not c.awake: break
+		var front := c.seat.global_transform * Vector3(0, -0.42, -0.55)
+		if i % 4 == 0:
+			await stand(Vector3(4.45, 0.02, -3.75), -1.4)
+			await press("use")
+			await secs(0.9)
+		else:                                            # beside the seat, wherever it has rolled to
+			cat.teleport(c.seat.global_position + Vector3(0, 0.08, 0), rnd.randf() * TAU)
+			await secs(0.3)
+			c.mount(cat, 5.0)
+			await secs(0.2)
+		if c.rider != cat:
+			print("    ride %d: not on it, %s, words '%s', front %s" % [i, cat.global_position, words(), front])
+			continue
+		var side := "left" if rnd.randf() < 0.5 else "right"
+		var up := "forward" if rnd.randf() < 0.5 else "back"
+		hold(side)
+		if rnd.randf() < 0.6: hold(up)
+		await secs(rnd.randf_range(1.5, 5.5))
+		release(side)
+		release(up)
+		fast = maxf(fast, absf(c.spin))
+		var from := cat.global_position
+		var spin := absf(c.spin)
+		await press("jump")
+		await secs(0.05)
+		var off := cat.mode != Cat.Mode.RIDE
+		for j in 80:
+			await get_tree().physics_frame
+			far = maxf(far, Vector2(cat.global_position.x - from.x, cat.global_position.z - from.z).length())
+		var ok := off and _inside(cat.global_position) and _inside(c.global_position) and cat.rescues == 0
+		if ok: fine += 1
+		else: print("    ride %d: off %s, spin %.1f, cat %s, chair %s, rescues %d" % [i, off, spin, cat.global_position, c.global_position, cat.rescues])
+	expect(fine == int(World.arg("rides", "15")), "rides that end well: %d of %s" % [fine, World.arg("rides", "15")])
+	expect(fast > 12.0 and far > 1.8 and tricks.has(&"chair") and thrown.has(&"chair"), "up to %.1f radians per second, and the cat flies %.1f m" % [fast, far])
+	c._throw_off()
+	await stand(Vector3(3.3, 0.02, -3.6), 0.0, 0.1)
+	var t := 0.0
+	while c.awake and t < 20.0:
+		await secs(0.25)
+		t += 0.25
+	expect(not c.awake and not c.is_physics_processing(), "it comes to rest after %.1f s" % t)
+	_judge_place(c)
+	var d := c.pack()
+	var was := c.global_position
+	c._put(c.home)
+	c.unpack(JSON.parse_string(JSON.stringify(d)))
+	expect(c.global_position.distance_to(was) < 0.02, "a saved life knows where it stands")
+	c.unpack({})
+	expect(c.is_home(), "a new one begins at the desk")
+
+
+func _judge_place(b: ToyBody) -> void:
+	expect(_inside(b.global_position) and not b.is_stuck() and ToyBody.way_out(b.global_position, b.wide) == Vector3.ZERO, "%s rests in the open, not in a door: %s in %s" % [b.title, b.global_position.snappedf(0.01), b.room])
+
+
+func _sled() -> void:
+	var b := Sled.all[0]
+	expect(not b.awake and b.is_home(), "the box stands in the office")
+	await stand(Vector3(5.95, 0.02, -2.25), PI)
+	expect(words() == "Curl up in the box", "in front of it: %s" % words())
+	await press("use")
+	await secs(4.0)
+	expect(cat.pose == &"sleep" and not b.awake, "it sleeps in it as before")
+	hold("forward")
+	World.cam.yaw = 0.35
+	var fast := 0.0
+	var paddles := false
+	for i in 110:
+		await get_tree().physics_frame
+		fast = maxf(fast, b.linear_velocity.length())
+		paddles = paddles or cat.pose == &"scratch"
+	release("forward")
+	expect(cat.mode == Cat.Mode.RIDE and paddles and fast > 2.0, "the stick: it paddles, up to %.1f m/s" % fast)
+	await press("jump")
+	await secs(0.8)
+	expect(cat.mode == Cat.Mode.GROUND and not b.holds(cat) or cat.global_position.y > b.global_position.y + 0.3, "the jump key takes it out: %s" % cat.global_position)
+	expect(tricks.has(&"sled"), "the ride is a trick")
+	var rnd := RandomNumberGenerator.new()
+	rnd.seed = int(World.arg("seed", "3"))
+	var starts := [Vector3(-3.4, 0, 0.2), Vector3(-3.6, 0, -2.4), Vector3(1.4, 0, 1.0), Vector3(4.0, 0, -2.6), Vector3(-0.4, 0, -1.7), Vector3(4.6, 0, 3.0)]
+	var fine := 0
+	var top := 0.0
+	var tossed := 0
+	var n := int(World.arg("rides", "15"))
+	for i in n:
+		b._throw_off()
+		await secs(0.1)
+		var yaw := rnd.randf() * TAU
+		b._put(Transform3D(Basis(Vector3.UP, yaw), starts[i % starts.size()]))
+		cat.teleport(b.global_position + Vector3.UP * 0.02, yaw)
+		World.cam.yaw = yaw
+		await secs(0.15)
+		b.mount(cat)
+		if b.rider != cat:
+			print("    ride %d: not in it" % i)
+			continue
+		hold("forward")
+		var gone := 0.0
+		for j in 300:
+			await get_tree().physics_frame
+			if j % 40 == 0: World.cam.yaw = wrapf(World.cam.yaw + rnd.randf_range(-1.1, 1.1), -PI, PI)
+			top = maxf(top, b.linear_velocity.length())
+			gone += b.linear_velocity.length() / 60.0
+			if b.rider == null: break
+		release("forward")
+		if b.rider == null: tossed += 1
+		await press("jump")
+		await secs(1.0)
+		var ok := cat.mode != Cat.Mode.RIDE and _inside(cat.global_position) and _inside(b.global_position) and cat.rescues == 0
+		if ok: fine += 1
+		else: print("    ride %d: mode %d, cat %s, box %s, rescues %d" % [i, cat.mode, cat.global_position, b.global_position, cat.rescues])
+	expect(fine == n, "rides that end well: %d of %d (thrown out %d times), up to %.1f m/s" % [fine, n, tossed, top])
+	# every doorway: it does not stay there
+	var stuck := 0
+	for o: Dictionary in Plan.OPENINGS.values():
+		if o.kind != "door" and o.kind != "arch": continue
+		var mid := Vector3((o.from + o.to) * 0.5, 0, o.at) if o.run == "x" else Vector3(o.at, 0, (o.from + o.to) * 0.5)
+		cat.teleport(Vector3(-3.4, 0.02, 2.6), 0.0)
+		b._put(Transform3D(Basis.IDENTITY, mid))
+		b.shove(mid + Vector3.UP * 0.2, Vector3(0.05, 0, 0.05))
+		for j in 900:
+			await get_tree().physics_frame
+			if not b.awake: break
+		if b.awake or ToyBody.way_out(b.global_position, b.wide) != Vector3.ZERO:
+			stuck += 1
+			print("    stays in the way: %s %s awake %s" % [mid, b.global_position, b.awake])
+	expect(stuck == 0, "it does not stay in a doorway")
+	_judge_place(b)
+	expect(not b.is_physics_processing(), "and sleeps")
+	b._put(b.home)
+
+
+func _bowl() -> void:
+	pass
+
+
+func _robin() -> void:
+	pass
+
+
+func _cost() -> void:
+	pass
