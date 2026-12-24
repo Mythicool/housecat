@@ -169,6 +169,7 @@ func _part_cost() -> void:
 func _part_fly() -> void:
 	blind()
 	hush()
+	if World.sim: World.sim.needs.frozen = true          # a hungry cat calls, and Robin comes with a treat instead
 	cat.teleport(Vector3(4.6, 0.0, 4.4), 0.0)
 	World.clock.set_time(16.6)
 	mind.row = -1

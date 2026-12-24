@@ -85,8 +85,8 @@ const LINES := {
 	"+high": ["it had time to think on the way down", "long way down", "it flew. for a moment"],
 }
 const TITLES := [
-	[0, "Angel"], [12, "Suspiciously quiet"], [40, "Small gray cloud"], [90, "Bit of a rascal"], [170, "Known to the police"], [280, "Problem with paws"], [430, "Insurance case"],
-	[640, "Force of nature"], [950, "The reason for the meeting"], [1400, "Legend"],
+	[0, "Angel"], [20, "Suspiciously quiet"], [80, "Small gray cloud"], [200, "Bit of a rascal"], [400, "Known to the police"], [700, "Problem with paws"], [1100, "Insurance case"],
+	[1600, "Force of nature"], [2300, "The reason for the meeting"], [3200, "Legend"],
 ]
 
 static var _used := {}

@@ -7,7 +7,7 @@ signal scored(words: String, points: int, kind: StringName, tags: Array)
 
 const CHAIN := 8.0
 const GATHER := 0.35             ## seconds in which things belong together. A mug falls and breaks: one sticker, not two
-const WORTH := {"eyes": 2.0, "zoom": 2.0, "first": 2.0, "slow": 1.5, "seen": 1.4, "high": 1.3}
+const WORTH := {"eyes": 3.0, "zoom": 2.0, "first": 2.0, "slow": 2.0, "seen": 1.6, "high": 1.3}
 
 var today := 0
 var best := {}                   ## {words, points, what}
@@ -96,8 +96,11 @@ func _judge() -> void:
 	var main := {}
 	var sum := 0
 	var tags: Array = []
-	for e: Dictionary in list.values():
-		sum += e.points
+	var all := list.values()
+	all.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.points > b.points)
+	for i in all.size():                 # twelve balls of one tree are not worth more than a slow push under the eyes of Robin
+		var e: Dictionary = all[i]
+		sum += e.points if i < 2 else ceili(e.points * 0.3)
 		if main.is_empty() or e.points > main.points: main = e
 		for t: String in e.tags: if not tags.has(t): tags.append(t)
 	chain += 1

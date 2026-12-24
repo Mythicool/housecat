@@ -48,5 +48,5 @@ const BIG := [
 	["mugs", "End the age of mugs. Six of them", "m:broke:mug", 6, {}, "box"], ["quit", "Send Robin's letter for them", "m:letter_sent", 1, {}, "box2"], ["flood", "Bring the sea to the kitchen", "m:flood", 1, {}, "collar_green"],
 	["curtaindown", "Defeat a curtain", "m:curtain_down", 1, {}, "tunnel"], ["paper3", "Free all the paper. Every sheet", "m:paper_all", 1, {}, "toys"], ["broken30", "Thirty things that are now more things", "m:broke", 30, {}, "collar_gold"],
 	["open10", "No door is closed for you. Ten of them", "m:opened", 10, {"each": false}, "toys2"], ["stare5", "Five crimes with eye contact", "m", 5, {"tag": "eyes", "human": true}, "collar_none"], ["chain8", "Eight crimes in one breath", "chain:8", 1, {}, "tree"],
-	["gifts5", "Bring Robin five presents", "c:gift", 5, {"human": true}, "toys3"], ["legend", "Collect 5000 points in one life", "points", 5000, {}, "crown"], ["concert", "Play the piano until Robin loves it", "m:piano", 10, {}, "tunnel2"],
+	["gifts5", "Bring Robin five presents", "c:gift", 5, {"human": true}, "toys3"], ["legend", "Collect 10000 points in one life", "points", 10000, {}, "crown"], ["concert", "Play the piano until Robin loves it", "m:piano", 10, {}, "tunnel2"],
 ]
