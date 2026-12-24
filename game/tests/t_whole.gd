@@ -36,6 +36,7 @@ func go() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	cat = World.cat as Cat
 	robin = World.human as Human
+	if World.args.has("talk"): Bus.human_said.connect(func(w: String, m: StringName, _p: Vector3) -> void: print("    %.1f (%s) %s, cat %s hidden %s" % [seconds, m, w, cat.global_position.snappedf(0.1), cat.is_hidden()]))
 	sim = World.sim as Sim
 	seed(int(World.arg("seed", "5")))
 	game_view()
@@ -197,6 +198,102 @@ func _report() -> void:
 
 
 # =====================================================================  parts
+
+## The special days that Robin acts. --event=bath_day,vet,baking  --hide: the cat sits below the sofa and nobody finds it. --film: pictures instead of fast time
+func _part_events() -> void:
+	var ev := robin.mind.events
+	for id in World.arg("event", "bath_day,vet,baking").split(","):
+		World.clock.set_time(10.5)
+		sim.needs.frozen = true
+		robin.mind.row = -1
+		ev.wet = 0.0
+		cat.teleport(Vector3(-2.3, 0.01, 0.2), 0.0)
+		if World.args.has("hide"):
+			cat.teleport(bot.hiding_place(), 0.0)
+			await secs(0.5)
+			print("    hides at %s: %s, roof %.2f" % [CatWatch.v(cat.global_position), cat.is_hidden(), cat.roof])
+		await secs(1.0)
+		sim.director.start(StringName(id), 1.2)
+		var t0 := seconds
+		var list: Array[Image] = []
+		var next := 0.0
+		var most_wet := 0.0
+		var hour: float = World.clock.hour
+		await bot.until(func() -> bool: return robin.mind.scene != null and robin.mind.scene.id == StringName(id), 30.0)
+		var began := robin.mind.scene != null and robin.mind.scene.id == StringName(id)
+		while seconds - t0 < 125.0 and robin.mind.scene != null and robin.mind.scene.id == StringName(id):
+			most_wet = maxf(most_wet, ev.wet)
+			if World.args.has("film") and seconds > next and list.size() < 16:
+				next = seconds + float(World.arg("every", "4"))
+				var h := robin.global_position
+				var side := robin.global_basis * Vector3(1.3, 0, -1.5)
+				var to := h + Vector3(0, 0.6, 0) + robin.global_basis * Vector3(0, 0, -0.35)
+				var hit := World.ray(to, h + side + Vector3.UP * 0.7, World.L_WORLD | World.L_FURNITURE)
+				look(hit.position.lerp(to, 0.12) if hit else h + side + Vector3.UP * 0.7, to, 65.0)
+				await wait(6)
+				list.append(await picture(480))
+			await ticks_(6)
+		print("    %s: %.0f s, caught %s, wet %.2f, clock %.1f to %.1f, cat at %s %s" % [id, seconds - t0, ev.caught, most_wet, hour, World.clock.hour, CatWatch.v(cat.global_position), cat.pose])
+		expect(began and seconds - t0 < 124.0, "%s was played" % id)
+		if World.args.has("hide"): expect(not ev.caught.has(StringName(id)), "%s: a hidden cat is not caught" % id)
+		elif id != "baking": expect(ev.caught.has(StringName(id)), "%s: a cat that waits is caught" % id)
+		else: expect(ev._baked.size() == 5, "bread and dough on the counter: %d" % ev._baked.size())
+		if id == "vet" and World.args.has("hide"):
+			sim.director.running[&"vet"] = 0.0
+			await secs(1.5)
+			expect(line.any(func(l: Array) -> bool: return (l[2] as String).contains("vet_escape")) and ev.carrier == null, "the box goes home empty")
+		if list: paste("event_" + id, list, 4)
+		game_view()
+
+
+func ticks_(n: int) -> void:
+	for i in n: await get_tree().physics_frame
+
+
+## Every wish, played with keys by the bot until it comes true. --share=2/6 plays the second sixth, --wish=mug,box only these, --big the big plans that nothing else proves.
+func _part_wishes() -> void:
+	var rows: Array = WishList.BIG if World.args.has("big") else WishList.SMALL
+	var share := World.arg("share", "1/1").split("/")
+	var only := World.arg("wish").split(",", false)
+	var open: Array[String] = []
+	var n := -1
+	var t0 := Time.get_ticks_msec()
+	for row: Array in rows:
+		n += 1
+		if only.is_empty() and n % int(share[1]) != int(share[0]) - 1 or not only.is_empty() and not String(row[0]) in only: continue
+		if Time.get_ticks_msec() - t0 > int(World.arg("real", "75")) * 1000:
+			open.append("%s (no time)" % row[0])
+			continue
+		var w := Wishes._new(row)
+		sim.wishes.today = [w]
+		var c: Dictionary = row[4]
+		var hour := 11.2
+		if c.has("hours"): hour = c.hours[0] + 0.3
+		if c.get("activity", "") == "call": hour = 10.1
+		World.clock.set_time(hour)
+		if robin and robin.mind and (c.has("hours") or c.has("activity")): robin.mind.row = -1
+		for need: StringName in sim.needs.value: sim.needs.value[need] = 0.2
+		cat.energy_burst = 1.0
+		if row[2] in ["d:pounce_hit"]: sim.director.start(&"fly", 3.0)
+		var from := seconds
+		var most := float(World.arg("each", "60"))
+		var tries := 0
+		while not w.done and seconds - from < most:
+			tries += 1
+			World.clock.set_time(maxf(World.clock.hour, hour)) if World.clock.hour > hour + 1.4 else World.clock.set_time(World.clock.hour)
+			var a := bot.for_event(row[2], c)
+			if a.is_empty(): break
+			bot.ends = seconds + 45.0
+			bot.wish = w
+			await bot.call("_do_" + String(a[0]), a[1])
+			bot.let_go_all()
+			if World.state == &"paused": await bot._press_real("pause")
+			await bot.pause_for(0.6)
+		print("    %s %-12s %-26s %d of %d, %.0f s, %d tries" % ["yes " if w.done else "OPEN", row[0], row[2], w.have, w.n, seconds - from, tries])
+		if not w.done: open.append(String(row[0]))
+	expect(open.is_empty(), "wishes that did not come true: %s" % ", ".join(open))
+	for s in bot.lost_ways: print("        ", s)
+
 
 ## A cat that shut itself in comes out again, through every door.
 func _part_doors() -> void:
