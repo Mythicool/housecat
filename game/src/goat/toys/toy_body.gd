@@ -149,7 +149,7 @@ func wake() -> void:
 	if awake: return
 	awake = true
 	solids.collision_layer = 0
-	collision_layer = World.L_FURNITURE
+	collision_layer = World.L_PROPS                      # not furniture: the eye of the player must not get stuck at the wall of a box in which the cat sits
 	collision_mask = World.L_WORLD | World.L_FURNITURE | World.L_PROPS | World.L_CAT | World.L_HUMAN | World.L_DEBRIS
 	freeze = false
 	sleeping = false
@@ -165,8 +165,8 @@ func _sleep() -> void:
 	freeze = true
 	collision_layer = 0
 	collision_mask = 0
-	solids.collision_layer = World.L_FURNITURE
 	_rests()
+	solids.collision_layer = World.L_PROPS if _is_watched() else World.L_FURNITURE
 	set_physics_process(_is_watched())
 
 
@@ -232,7 +232,11 @@ func _stand(s: PhysicsDirectBodyState3D, dt: float) -> void:
 func _physics_process(dt: float) -> void:
 	if not awake:                                        # it lies still with a cat in it
 		_look_after()
-		set_physics_process(_is_watched())
+		if not _is_watched():
+			solids.collision_layer = World.L_FURNITURE
+			set_physics_process(false)
+			_learned = Vector3.INF
+			_rested()
 		return
 	var t0 := Time.get_ticks_usec()
 	_move(dt)

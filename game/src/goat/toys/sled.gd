@@ -279,7 +279,9 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 	# it wants to stand upright: the cat holds it in balance. Over an edge that is not enough
 	var hold := 60.0 * grounded / maxf(feet.size(), 1.0) if up.y > 0.5 else (22.0 if s.linear_velocity.length() < 0.6 else 6.0)
 	var lean := Vector3.UP
-	if grounded > 0 and rider: lean = (Vector3.UP - s.transform.basis.x * w.y * 0.03).normalized()
+	if grounded > 0 and rider:                       # it leans into the curve, and every stroke lifts the bow
+		var bow := s.transform.basis * (Basis(Vector3.UP, way) * Vector3.FORWARD)
+		lean = (Vector3.UP + bow.cross(Vector3.UP) * w.y * 0.03 - bow * (0.13 * maxf(sin(_phase * TAU), 0.0) if _rowing else 0.0)).normalized()
 	w += up.cross(lean) * hold * dt
 	var flat_w := Vector3(w.x, 0, w.z) * exp(-(7.0 if grounded > 0 else 0.6) * dt)
 	w = Vector3(flat_w.x, w.y, flat_w.z)

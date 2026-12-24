@@ -253,10 +253,10 @@ func _sled() -> void:
 	await secs(4.0)
 	expect(cat.pose == &"sleep" and not b.awake, "it sleeps in it as before")
 	hold("forward")
-	World.cam.yaw = 0.35
+	World.cam.yaw = 0.12                                  # past the chair, or the cat hits it and falls back into the box
 	var fast := 0.0
 	var paddles := false
-	for i in 110:
+	for i in 85:
 		await get_tree().physics_frame
 		fast = maxf(fast, b.linear_velocity.length())
 		paddles = paddles or cat.pose == &"scratch"

@@ -163,6 +163,7 @@ func mount(cat: Cat, push := 0.0) -> void:
 	var yaw := here.basis.get_euler().y
 	if not cat.ride(seat, Transform3D(Basis(Vector3.UP, yaw), Vector3(0, TOP - 0.42, 0)), &"loaf"): return
 	rider = cat
+	seat.collision_layer = World.L_PROPS                 # the eye looks through the back that turns
 	rode = 0.0
 	_told = false
 	_idle = 0.0
@@ -177,6 +178,11 @@ func steer(cat: Cat, stick: Vector2, dt: float) -> void:
 	if m:                                              # flat, ears back, and it enjoys it
 		m.mood_scared = move_toward(m.mood_scared, clampf((fast - 5.0) / 14.0, 0.0, 0.75), dt * 2.0)
 		m.mood_playful = 0.7
+	# it is pressed outwards, flatter and flatter, with its claws in the cushion
+	var pressed := smoothstep(6.0, FASTEST, fast)
+	cat.stunt.how = &"slide" if fast > (9.5 if cat.stunt.how == &"slide" else 11.0) else &"loaf"
+	var seat_at := cat.stunt.at.basis
+	cat.stunt.at.origin = Vector3(0, TOP - 0.42, 0) + seat_at.z * 0.10 * pressed + Vector3(0, 0, -0.03 * pressed)
 	if absf(stick.x) > 0.3:
 		spin = clampf(spin - stick.x * KICK * dt, -FASTEST, FASTEST)
 		if _kick <= 0.0: _scratch_off(cat)
@@ -223,6 +229,7 @@ func _drop(cat: Cat, v: Vector3, by: StringName) -> void:
 
 func _left(cat: Cat) -> void:
 	rider = null
+	seat.collision_layer = World.L_FURNITURE
 	var m := Toys.motion()
 	if m:
 		m.mood_scared = 0.0

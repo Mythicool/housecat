@@ -126,7 +126,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			k.lathe([[0.0, 0.006], [0.012, 0.0], [0.030, 0.012], [0.037, 0.036], [0.031, 0.060], [0.016, 0.068], [0.004, 0.061], [0.0, 0.058]], H, P.m(k, &"gloss", Color(0.66, 0.12, 0.07)), 0.004, 24)
 			k.rod(Vector3(0, 0.058, 0), Vector3(0.004, 0.078, 0), 0.0013, P.m(k, &"walnut"))
 		&"cucumber":
-			var green := P.m(k, &"leather", Color(0.12, 0.29, 0.07))
+			var green := P.m(k, &"leather", Color(0.20, 0.46, 0.11))
 			var spine := []                                    # 27 cm along z, bent a little, with a pale end and the rest of the flower at the other one
 			var thick := []
 			for i in 15:
@@ -140,11 +140,11 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 				var a := TAU * i / 9.0
 				var line := []
 				for j in range(2, 12): line.append((spine[j] as Vector3) + Vector3(cos(a), sin(a), 0) * (float(thick[j]) + 0.0001))
-				k.tube(line, 0.0011, H, P.m(k, &"leather", Color(0.30, 0.42, 0.13)), true, 1, 5)
+				k.tube(line, 0.0011, H, P.m(k, &"leather", Color(0.46, 0.62, 0.22)), true, 1, 5)
 			for i in 46:                                       # warts
 				var j := r.randi_range(1, 13)
 				var a := r.randf() * TAU
-				k.sphere(Vector3(0.0021, 0.0021, 0.0021), (spine[j] as Vector3) + Vector3(cos(a) * float(thick[j]), sin(a) * float(thick[j]), r.randf_range(-0.009, 0.009)), P.m(k, &"leather", Color(0.16, 0.30, 0.09)), 6)
+				k.sphere(Vector3(0.0021, 0.0021, 0.0021), (spine[j] as Vector3) + Vector3(cos(a) * float(thick[j]), sin(a) * float(thick[j]), r.randf_range(-0.009, 0.009)), P.m(k, &"leather", Color(0.27, 0.48, 0.15)), 6)
 			k.cylinder(0.006, 0.010, Kit.put(0.0, 0.0225, 0.128, 0, 90), P.m(k, &"cork", Color(0.62, 0.66, 0.36)), 0.001)
 		&"orange": k.sphere(Vector3(0.037, 0.035, 0.037), Vector3(0, 0.035, 0), P.m(k, &"leather", Color(1.0, 0.56, 0.08)), 22)
 		&"spoon", &"knife":
