@@ -81,7 +81,7 @@ func wipe(s: MindScene) -> void:
 	if not await s.near(p, 0.52) or s.over: return
 	s.tell(&"clean")
 	if mind.cool(&"clean", 40.0): s.say(&"clean", false)
-	var it := weakref(m)                         # it may dry up under the cloth
+	var it: WeakRef = weakref(m)                         # it may dry up under the cloth
 	await s.rub(p, 7.0, &"cloth", func() -> bool:
 		Sfx.play(&"cloth", p, -4.0)
 		var left: Node = it.get_ref()
