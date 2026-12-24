@@ -16,6 +16,7 @@ var _beep := 0.0
 var _anvil := false
 var _sled: RigidBody3D
 var _sled_mass := 0.0
+var _loaded := 0.0
 var _told := false
 var _step := 0
 
@@ -103,6 +104,7 @@ func tick(dt: float) -> void:
 			_sled = r
 			_sled_mass = r.mass
 			r.mass += cat.weight * 0.7                      # nothing stops it any more
+			_loaded = r.mass
 	var t := FirTree.now
 	if t and not t.is_down() and t.state == FirTree.STAND and cat.velocity.length() > 0.3 and Vector2(cat.global_position.x - t.global_position.x, cat.global_position.z - t.global_position.z).length() < 0.60 and cat.global_position.y < 1.9:
 		t.shove(t.global_position + Vector3.UP * 1.6, (t.global_position - cat.global_position).normalized() * 2.6)
@@ -119,7 +121,7 @@ func tick(dt: float) -> void:
 
 
 func _give_sled_back() -> void:
-	if is_instance_valid(_sled): _sled.mass = (_sled as Sled).light if _sled is Sled and _sled.rider == null else _sled_mass          # who has jumped out, weighs nothing in there
+	if is_instance_valid(_sled) and is_equal_approx(_sled.mass, _loaded): _sled.mass = _sled_mass          # else box or bowl have seen themselves that the cat is out
 	_sled = null
 
 

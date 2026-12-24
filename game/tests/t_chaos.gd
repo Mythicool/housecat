@@ -243,7 +243,7 @@ func _calm() -> float:
 	var next := now + 1.0
 	while now - from < 60.0:
 		if World.state != &"playing": (World.ui as Ui).go_on()
-		if cat.mode == Cat.Mode.GROUND and not charms.is_on(): break
+		if cat.mode == Cat.Mode.GROUND and not CHARMS.any(func(c: String) -> bool: return c != "heavy" and charms.all[StringName(c)].on): break          # the weight goes by itself after ten seconds
 		if now > next and cat.mode != Cat.Mode.CARRIED:
 			next = now + 1.0
 			if cat.mode in [Cat.Mode.FLOP, Cat.Mode.RIDE, Cat.Mode.CLIMB]: press("jump", 0.06)
@@ -360,9 +360,9 @@ func _begin(id: String) -> bool:
 			robin.rodeo._mount(cat)
 			return robin.rodeo.on
 		"bite":
-			_thing(&"sock", cat.bite.mouth_at() + cat.ahead() * 0.02)
-			await bot.ticks(2)
-			var g := cat.bite.find(0.4)
+			if cat.mode == Cat.Mode.GROUND: cat.teleport(Vector3(-3.4, 0.02, 0.05), 0.0)          # the ankle of Robin
+			await bot.ticks(3)
+			var g := cat.bite.find(0.6)
 			return g != null and cat.bite.seize(g)
 		"thunder", "static", "toast", "dot", "heavy", "rubber":
 			charms.wear([id])

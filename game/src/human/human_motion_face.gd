@@ -42,8 +42,8 @@ func _init(b: HumanBody, r: HumanMotionRig) -> void:
 func look(dt: float, inv: Transform3D, base: Quaternion, extra: Vector3, lead: float, follow: float) -> void:
 	var goal := Vector3(0.0, lead, 0.0)
 	var to: Variant = null
-	if target is Node3D and is_instance_valid(target): to = inv * (target as Node3D).get_global_transform_interpolated().origin
-	elif target is Vector3: to = inv * (target as Vector3)
+	if typeof(target) == TYPE_VECTOR3: to = inv * (target as Vector3)
+	elif is_instance_valid(target) and target is Node3D: to = inv * (target as Node3D).get_global_transform_interpolated().origin          # valid first: what they looked at may be gone
 	if asleep: to = null
 	_follow = move_toward(_follow, follow, dt * 2.6)
 	_has = move_toward(_has, 0.0 if to == null else 1.0, dt * 2.6)

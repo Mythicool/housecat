@@ -158,8 +158,9 @@ func _way_lamp() -> void:
 	for i in 4:
 		await stand(Vector3(-3.55, 0.02, 2.2), PI * 0.5)
 		await up_to(Vector3(-4.60, 0.46, 2.2), 0.5)
+		await bot.look(0.0)                           # to a side where there is nothing to jump at: then the key bounces
 		hold("jump")
-		await bot.until(func() -> bool: return cat.stunt.row >= 2 and cat.velocity.y > 2.0, 5.0)
+		await bot.until(func() -> bool: return cat.stunt.row >= 2 and cat.velocity.y > 2.0, 6.0)
 		await bot.look(CatBot.yaw_to(cat.global_position, l.global_position))
 		await bot.until(func() -> bool: return cat.stunt.row >= 3 and cat.velocity.y > 2.0, 3.0)
 		hold("forward")
@@ -528,7 +529,7 @@ func _part_dot() -> void:
 		if vase.is_broken or vase.global_position.distance_to(Vector3(-2.6, 0.03, 1.55)) > 0.05: break
 		await bot.look_at(Vector3(-2.6, 0.03, 1.5))
 		await bot.ticks(40)
-		print("        dot %s, Robin %s in %s, caught %d, mug %s, cat %s" % [(d.spot as Vector3).snappedf(0.01), h.global_position.snappedf(0.01), h.mind.activity, d.caught, vase.global_position.snappedf(0.01), cat.global_position.snappedf(0.01)])
+		print("        dot %s on %s, Robin %s in %s, caught %d, mug %s, cat %s" % [(d.spot as Vector3).snappedf(0.01), (d.body_there as Node).get_path() if is_instance_valid(d.body_there) else NodePath(), h.global_position.snappedf(0.01), h.mind.activity, d.caught, vase.global_position.snappedf(0.01), cat.global_position.snappedf(0.01)])
 	var gone := vase.is_broken or vase.global_position.distance_to(Vector3(-2.6, 0.03, 1.55)) > 0.05 or vase.who == &"cat"
 	expect(gone and d.caught > 0, "what stands there goes, and it was the cat: caught %d, mug %s" % [d.caught, vase.global_position.snappedf(0.01)])
 	d.left = maxf(d.left, 8.0)
