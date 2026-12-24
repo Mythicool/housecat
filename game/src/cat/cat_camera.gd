@@ -147,6 +147,7 @@ func _process(dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	dt = clampf(dt, 0.0005, 0.1)
 	var x := cat.get_global_transform_interpolated()
+	if cat.mode == Cat.Mode.RIDE and is_instance_valid(cat.stunt.on) and cat.stunt.on.has_method(&"look_here"): x.origin = cat.stunt.on.call(&"look_here")          # on a lamp the eye stays calm
 	_turn_view(dt)
 	_follow(x, dt)
 	var inside := eyes and not _tumbles(dt)

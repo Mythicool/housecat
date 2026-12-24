@@ -39,6 +39,7 @@ var _turn := 0.0
 var _left := -9.0
 var _clock := 0.0
 var _wants := 0.0
+var _drift := Vector3.ZERO
 var _seat := Seat.new()
 
 
@@ -47,6 +48,7 @@ class Seat extends Node3D:
 	func steer(cat: Cat, _stick: Vector2, dt: float) -> void: lamp._carry(cat, dt)
 	func get_off(cat: Cat) -> Vector3: return lamp._let_go(cat)
 	func ride_words() -> String: return "Jump off"
+	func look_here() -> Vector3: return lamp.global_position + Vector3.DOWN * (lamp.deep + 0.42) + lamp._drift          ## for the camera: below the lamp, or it would hang under the ceiling and see nothing but the shade
 
 
 static func steps() -> Array:
@@ -213,6 +215,7 @@ func _carry(cat: Cat, dt: float) -> void:
 	if cat.camera:                               # the cord twists until the cat hangs on the side of the player: behind the shade nobody would see it
 		var off := angle_difference(_turn + _side, cat.camera.yaw)
 		_spin += (off * 16.0 - _spin * 5.0) * dt
+	_drift = _drift.lerp(Vector3(angle.x, 0.0, angle.y) * deep * 0.3, 1.0 - exp(-5.0 * dt))
 	_ride += dt
 	_held += dt
 	_creak -= dt

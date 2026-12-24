@@ -351,6 +351,7 @@ func _soap() -> void:
 	var s := SoapSlide.now
 	var p := Props.make(&"soap", Kit.put(-3.4, 0.02, -3.1), {}, true)
 	await run_from(Vector3(-5.4, 0.02, -3.1), -PI * 0.5, 0.1)
+	s.shots = 0
 	var on := await until(func() -> bool: return s.shots > 0, 1.5)
 	var fast := p.linear_velocity.length()
 	bot.let_go_all()
@@ -573,7 +574,12 @@ func _robin() -> void:
 	hall().lie_flat()
 	var h := await _calm_robin(Vector3(1.42, 0, 0.6))
 	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.3)
+	await until(func() -> bool: return hall().riding, 1.0)
+	h.stop()                                     # the plan of the day may have sent them on
+	h.global_position = Vector3(1.42, 0, 0.6)
+	h.reset_physics_interpolation()
 	await until(func() -> bool: return slips.has(&"rug"), 3.0)
+	if not slips.has(&"rug"): print("    rides %d, heap %s, gone %.1f, Robin on wool %.2f at %s, choice %s, cat %s" % [hall().rides, hall()._heap, hall().gone, hall()._on_wool(h.global_position, 0.12), h.global_position, h.fall._choose(&"rug", 1.0), cat.global_position])
 	bot.let_go_all()
 	expect(slips.has(&"rug"), "the carpet goes away under Robin: %s" % [slips])
 	await secs(2.0)
