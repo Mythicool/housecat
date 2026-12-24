@@ -250,6 +250,8 @@ const TABLE := [
 	["ball_boing", "nonsense.rubber", 4, -16.0, {"of": "boing", "vary": 0.05}], ["ball_hiss", "nonsense.rubber", 3, -21.0, {"of": "hiss", "vary": 0.05}], ["ball_jet", "nonsense.rubber", 1, -13.0, {"of": "jet", "loop": true}],          # the exercise ball (src/goat/roll)
 	["ball_pump", "nonsense.rubber", 3, -22.0, {"of": "pump", "vary": 0.04}], ["ball_skin", "nonsense.rubber", 2, -20.0, {"of": "skin"}],
 	["pipe_rumble", "nonsense.pipes", 1, -13.0, {"of": "rumble", "vary": 0.0}], ["geyser", "nonsense.pipes", 1, -11.0, {"of": "geyser", "vary": 0.0}], ["plunger", "nonsense.pipes", 3, -17.0, {"of": "plunger", "vary": 0.06}],          # the toilet
+	# --- the pet cameras (src/goat/replay)
+	["tv_hiss", "replay.tv", 3, -27.0, {"of": "hiss", "vary": 0.03}], ["cam_zoom", "replay.tv", 1, -28.0, {"of": "zoom", "vary": 0.0}], ["cam_beep", "replay.tv", 1, -36.0, {"of": "beep", "vary": 0.0}],
 	# --- the man in the chimney (src/goat/visitor)
 	["sleigh_bells", "visitor.bells", 3, -25.0, {"vary": 0.02}], ["hoof_roof", "visitor.roof", 6, -22.0, {"of": "hoof", "vary": 0.05}], ["roof_bump", "visitor.roof", 2, -13.0, {"of": "bump"}],
 	["soot_trickle", "visitor.soot", 4, -31.0, {"of": "trickle"}], ["soot_puff", "visitor.soot", 3, -16.0, {"of": "puff"}], ["boot_kick", "visitor.boot", 5, -21.0, {"of": "kick", "vary": 0.05}],
