@@ -28,7 +28,9 @@ signal human_reacted(kind: StringName, about: Node)
 
 # --- the day ---
 signal hour_passed(hour: int, day: int)
-signal day_started(day: int)
+signal day_started(day: int)               ## midnight
+## Half past six, once a day, also when time flew over it or when a life is opened that has missed it. What belongs to a new day is done here, not at midnight.
+signal morning(day: int)
 signal event_started(id: StringName)
 signal event_ended(id: StringName)
 signal wish_done(id: StringName, title: String)
@@ -49,6 +51,9 @@ signal secret_found(id: StringName, title: String, pos: Vector3)
 signal charm_changed(id: StringName, on: bool)
 ## Somebody would like slow motion for a moment. weight 0 .. 1: how great the moment is. The part "tricks" decides if it happens.
 signal moment(weight: float, pos: Vector3)
+## Everything temporary (charms, floating, moods of the light, things that stick) is over within this picture. why: a state of the game (paused, title ...), sleep, carried, bath_day, vet or quit.
+## The game does not send it when it only saves. Listeners give back what they have changed and must stand it twice in a row.
+signal spells_end(why: StringName)
 
 # --- the game itself ---
 ## title, playing, paused, sleeping

@@ -8,5 +8,8 @@ static func steps() -> Array:
 			World.clock = Clock.new()
 			World.clock.name = "Clock"
 			World.clock.hour = float(World.arg("hour", "7.6"))
-			World.main.add_child(World.clock)},
+			World.main.add_child(World.clock)
+			World.main.add_child(Spells.new())},
+		{"at": 705, "name": "Setting the alarm", "run": func() -> void:
+			if World.sim: World.sim.get("keepers")["clock"] = World.clock},
 	]
