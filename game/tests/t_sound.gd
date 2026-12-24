@@ -122,7 +122,7 @@ func _runs() -> void:
 	expect(RunSounds.lift() < 2.3, "and it stops after fourteen")
 	RunSounds.row = 0
 	Sfx.play(&"drum_crash", Vector3.ZERO)
-	expect(Sfx.me._voices.any(func(p: AudioStreamPlayer3D) -> bool: return p.playing and p.bus == &"Music"), "the drums of a run are music")
+	expect(Sfx._voices.any(func(p: AudioStreamPlayer3D) -> bool: return p.playing and p.bus == &"Music"), "the drums of a run are music")
 	await secs(4.5)
 	if Tricks.me == null: return
 	var here := get_tree().root.find_children("*", "RunSounds", true, false)
