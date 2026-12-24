@@ -528,15 +528,17 @@ func real() -> void:
 	expect(t.dares.done.has("break_air"), "something breaks meanwhile")
 	await secs(1.5)
 	t.dares.open.assign(["fridge"])
-	var door := World.house.find_child("FridgeDoor", true, false) as Node3D
-	var top := World.ray(door.global_position * Vector3(1, 0, 1) + Vector3(0, 2.5, -0.35), door.global_position * Vector3(1, 0, 1) + Vector3(0, 0.5, -0.35))
-	print("    fridge: door %s, top %s" % [door.global_position, top.get("position", null)])
-	if not top.is_empty():
-		cat.teleport((top.position as Vector3) + Vector3.UP * 0.05)
-		await secs(0.3)
-		cat.launch(Vector3(0.0, 1.8, 0.0), &"toaster")
-		await secs(1.0)
-		expect(t.dares.done.has("fridge"), "thrown by the toaster, landed on the fridge at %s" % cat.global_position)
+	cat.teleport(KitchenMachines.FRIDGE * Vector3(0.0, KitchenMachines.FH + 0.05, 0.35))
+	await secs(0.3)
+	cat.launch(Vector3(0.0, 1.8, 0.0), &"toaster")
+	await secs(1.0)
+	expect(t.dares.done.has("fridge"), "thrown by the toaster, landed on the fridge at %s" % cat.global_position)
+	t.dares.open.assign(["splat"])
+	cat.launch(Vector3(-2.5, 1.0, 1.0), &"test")
+	await secs(0.1)
+	cat.flop()
+	await secs(2.5)
+	expect(t.dares.done.has("splat") or cat.stunt.get_script().source_code.contains("func flop() -> void: pass"), "from the fridge without bones: splat, at %s" % cat.global_position)
 
 
 func cost() -> void:

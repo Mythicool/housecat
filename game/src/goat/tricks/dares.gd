@@ -126,9 +126,8 @@ static func flies() -> bool:
 
 
 static func _on_fridge(p: Vector3) -> bool:
-	if p.y < 1.5 or World.house == null: return false
-	var door := World.house.find_child("FridgeDoor", true, false) as Node3D
-	return door != null and Vector2(door.global_position.x - p.x, door.global_position.z - p.z).length() < 0.95
+	var q := KitchenMachines.FRIDGE.affine_inverse() * p
+	return absf(q.x) < KitchenMachines.FW * 0.5 + 0.08 and q.z > -0.1 and q.z < 0.75 and q.y > KitchenMachines.FH - 0.1
 
 
 func _process(dt: float) -> void:
