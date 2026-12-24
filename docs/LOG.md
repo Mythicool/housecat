@@ -1,5 +1,17 @@
 # Diary (newest first)
 
+## 2026-12-23, T18 loose ends of the second round
+- Stutter: shaders loaded with `load()` died with the last grain and were built again at the next break. Now `const` holds them. First spill 43 to 50 ms (76 before), `t_stutter` ok.
+- Loaf: round, belly and thigh meet. Knee: hind paws lift a little earlier in a walk and late ones hurry less: walk 19 degrees (23 to 28 before), `t_motion` 29 ok at 240 pictures per second. The new part "shifted" shows the case that came only by chance.
+- Full sun: the coat takes a third of the sun and none of its yellow. Coat #a6a0a2 instead of #c4c0c0. `t_cat_looks` has a limit of its own for the sun, and `--coats` films solid, tabby and tuxedo in three lights: all fine, the tuxedo a little lighter.
+- Built: `BlanketCat` (key "use" on the bed: a bump with a head walks under the duvet, things roll off, it leaves when Robin comes), `TypingCat.laptop` (a message to mum, warm). `t_set --only=blanket` 9 ok.
+- Speed, alone on the computer: fir 0.155 ms, robot 0.107 ms, blanket 0.07 to 0.15 ms (limit 0.3).
+- Walls: things thicker than 3 cm have no continuous collision and fly through at 15 m/s. `t_set --only=walls` fails, with `--ccd` it is ok. The one line belongs into `prop.gd`, T13 has the message.
+- Not done: the freeze of 3 s at the first start, there is no simple way (one mesher device for one thread).
+- Lesson: `E` is a constant in Godot shaders. `load()` keeps nothing alive, `const X := preload()` does.
+- Weak: `t_cat_house` (two runs with others beside it) showed the climbing cat going through walls at the windows of the living room, 3 and 1 times. `t_props` and `t_shadows` were not run again. No review by Gemini.
+- Changed outside my files: 3 lines in `surface.gdshaderinc` (`MORE_VERTEX`), the shader in `puddle.gd`.
+
 ## 2026-12-23, T10 Robin has a mind
 - Built (`src/human/mind*.gd`): a day of 34 places as data, senses (noises through walls and doors, things found later), patience and love, 257 lines of speech, 29 reactions, 12 chores. Every scene has a time limit and can be broken off at every step.
 - The slow push: Robin freezes, lifts a finger, says the name slowly and comes one step nearer. Letting it be is rewarded, a fall is answered with silence, then a tone that is never one of the last two.

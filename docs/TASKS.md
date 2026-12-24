@@ -16,13 +16,13 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T09 | Needs, mischief, wishes, notes, prompts, menus, save | `src/sim`, `src/ui` | T03 | done. Open: actors for guest, plumber, bath day, vet, baking, a mouse at night, a sound for the fly |
 | T10 | Human mind: day plan, senses, reactions, speech. See STATE in `docs/briefs/T10.md` | `src/human` | T08 T07 | done. Open: guest, bath day, vet, cooking with real things |
 | T11 | Bedroom, bath, office, hall, utility: drafts by Codex (`docs/briefs/codex`), checked and finished | `src/house/rooms`, `src/house/furniture` | T05 | done |
-| T12 | Set pieces: fir tree, robot vacuum, curtains, toilet paper, running tap, then keyboard, piano, television, record player, blanket. See `docs/briefs/T12.md` | `src/props/set` | T07 T11 | pieces 1 to 9 done and tested. Open: blanket on the bed, laptop, speed at 2560 x 1440 |
+| T12 | Set pieces: fir tree, robot vacuum, curtains, toilet paper, running tap, then keyboard, piano, television, record player, blanket. See `docs/briefs/T12.md` | `src/props/set` | T07 T11 | pieces 1 to 9 done and tested. Blanket, laptop and script time: done in T18 |
 | T15 | Speed of the house: 60 pictures per second or more in every room by day and in the evening (lowest: kitchen, 67 at 13 and 69 at 19 o'clock), and a test that lists every stutter (`t_stutter`). Left for the owner of the props: the first spill costs 75 to 110 ms | `src/house/*.gd` (shadows, lamps, view) | T07 T11 | done |
 | T13 | The whole game, played: a bot for whole days, rhythm, all wishes, first minutes, special events, speed. See `docs/briefs/T13.md` | all, not the files of T18 | T09 T10 | running |
 | T14 | Outside reviews by Gemini (pictures, sounds) and Codex (code) | docs/reviews | T13 | open |
 | T16 | Smokey looks like a plush gray cat from the camera of the game: colour, fur, outline, paws, rest poses. See `docs/briefs/T16.md` | `src/cat/cat_body*`, `shaders/cat` | T02 | done |
 | T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | done: 24 real faults, 23 repaired, first start still freezes 3 s (sound 3) |
-| T18 | Loose ends of the second round: stutter at the first break, loaf pose, cat in full sun, blanket, speed of set pieces. See `docs/briefs/T18.md` | see brief | T12 T16 T17 | running |
+| T18 | Loose ends of the second round: stutter at the first break, loaf pose, cat in full sun, blanket, speed of set pieces. See `docs/briefs/T18.md` | see brief | T12 T16 T17 | done. Open: one line in `prop.gd` against things that fly through walls (T13 knows), freeze at the first start |
 
 ## Who works now (2026-12-23, 20:15)
 T13 and T18, side by side. T09 and T10 have ended.
