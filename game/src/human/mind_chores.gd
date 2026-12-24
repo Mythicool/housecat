@@ -75,8 +75,9 @@ func wipe(s: MindScene) -> void:
 	var f: Dictionary = s.about
 	var m := mind.senses.mess_at(f.pos, 1.0)
 	if m == null: return
-	await s.empty_hands()
 	var p := m.global_position
+	await s.empty_hands()
+	if s.over or not is_instance_valid(m) or m.is_queued_for_deletion(): return      # it has dried up meanwhile
 	if not await s.near(p, 0.52) or s.over: return
 	s.tell(&"clean")
 	if mind.cool(&"clean", 40.0): s.say(&"clean", false)

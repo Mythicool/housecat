@@ -52,7 +52,7 @@ func look(dt: float) -> void:
 	if not _best.is_empty():
 		var b := _best
 		_best = {}
-		mind.on_noise(b.pos, b.loud, b.kind, b.source)
+		mind.on_noise(b.pos, b.loud, b.kind, b.source if is_instance_valid(b.source) else null)
 
 
 # --- to see ---
