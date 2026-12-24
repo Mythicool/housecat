@@ -127,6 +127,7 @@ func _watch(dt: float) -> void:
 	var id := String(s.id) if s else "-"
 	_scenes[id] = float(_scenes.get(id, 0.0)) + dt
 	if id != _was_scene:
+		if s and s.level > HumanMind.CHORE: note(&"scene", id)
 		_was_scene = id
 		if World.args.has("scenes"): print("    %6.1f  %s  Robin: %s, patience %.2f, love %.2f" % [seconds, World.clock.text(), id, robin.mind.patience, robin.mind.love])
 	# a trip that does not move for 15 seconds
@@ -163,7 +164,7 @@ func _report() -> void:
 			for t: String in (l[2] as String).get_slice("[", 1).trim_suffix("]").replace("\"", "").split(", ", false): tags[t] = int(tags.get(t, 0)) + 1
 			points += int((l[2] as String).get_slice(") ", (l[2] as String).count(") ")))
 	print("  played %.1f minutes (%.0f s of them asleep), %s to %s" % [seconds / 60.0, _nap, World.arg("from", "7.2"), World.clock.text()])
-	print("  RHYTHM per minute awake: %.1f points, %.2f stickers, %.2f reactions, %.2f lines, wishes %d, longest gap %.0f s at %.0f, over 20 s: %.0f s" % [points / minutes, kinds.get(&"sticker", 0) / minutes, kinds.get(&"robin", 0) / minutes, kinds.get(&"says", 0) / minutes, kinds.get(&"wish", 0), gap, gap_at, idle])
+	print("  RHYTHM per minute awake: %.1f points, %.2f stickers, %.2f scenes of Robin about the cat, %.2f with a sign, %.2f lines, wishes %d, longest gap %.0f s at %.0f, over 20 s: %.0f s" % [points / minutes, kinds.get(&"sticker", 0) / minutes, kinds.get(&"scene", 0) / minutes, kinds.get(&"robin", 0) / minutes, kinds.get(&"says", 0) / minutes, kinds.get(&"wish", 0), gap, gap_at, idle])
 	print("  Robin reacted: %s" % [react])
 	print("  stickers were: %s" % [tags])
 	print("  Robin beside the cat %.0f %% of the time, patience %.2f, love %.2f" % [_near / maxf(seconds, 1.0) * 100.0, robin.mind.patience if robin and robin.mind else -1.0, robin.mind.love if robin and robin.mind else -1.0])
@@ -202,6 +203,27 @@ func _part_doors() -> void:
 		var out := shut * Vector3(d.wide * 0.5, 0, 0) - into * 0.7
 		bot.ends = seconds + 20.0
 		expect(await bot.walk_to(out, 0.3), "%s: and the cat walks out to %s" % [d.title, CatWatch.v(cat.global_position)])
+
+
+## Is there a hole in the floor or in the outer walls that a small ball finds?
+func _part_holes() -> void:
+	var bad := {}
+	for ix in range(-65, 66):
+		for iz in range(-51, 52):
+			var p := Vector3(ix * 0.1, 0.03, iz * 0.1)
+			if World.ray(p, p + Vector3.DOWN * 0.08 + Vector3(0.003, 0, 0.003), World.L_WORLD | World.L_FURNITURE).is_empty() and World.ray(p + Vector3.UP * 0.6, p, World.L_WORLD | World.L_FURNITURE).is_empty(): bad["floor (%.1f, %.1f)" % [p.x, p.z]] = true
+	for y: float in [0.012, 0.03, 0.08, 0.2, 0.5, 1.0, 1.6]:
+		for i in range(-129, 130):
+			for s: float in [-1.0, 1.0]:
+				var a := i * 0.05 + 0.003
+				if absf(a) < 6.5:
+					var from := Vector3(a, y, s * 4.6)
+					if World.ray(from, Vector3(a, y, s * 5.3), World.L_WORLD | World.L_FURNITURE).is_empty(): bad["wall z %.0f at x %.2f, y %.2f" % [s * 5.0, a, y]] = true
+				if absf(a) < 4.9:
+					var from2 := Vector3(s * 6.2, y, a)
+					if World.ray(from2, Vector3(s * 6.9, y, a), World.L_WORLD | World.L_FURNITURE).is_empty(): bad["wall x %.1f at z %.2f, y %.2f" % [s * 6.6, a, y]] = true
+	expect(bad.size() < 9, "%d holes" % bad.size())                 # one column of rays may hit the seam between two boxes
+	for k: String in bad.keys().slice(0, 60): print("        ", k)
 
 
 ## Can the bot push things down? --kinds=mug,book
