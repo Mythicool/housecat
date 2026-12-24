@@ -21,10 +21,11 @@ func _wide() -> float: return (World.ui as Ui).wide if World.ui else 1920.0
 
 
 ## who: the cat. line: what one knows about it. fresh: a charm that this bell has set free, or null
-func slip(who: String, line: String, count: int, fresh: Charm) -> void:
+## more: there are others already, so it says how to change
+func slip(who: String, line: String, count: int, fresh: Charm, more := false) -> void:
 	if _slip: _slip.queue_free()
 	if _move: _move.kill()
-	var p := Paper.new(Vector2(560.0, 316.0 if fresh else 214.0), Paper.NOTE, Paper.TOP | Paper.BOTTOM)
+	var p := Paper.new(Vector2(560.0, (366.0 if more else 316.0) if fresh else 214.0), Paper.NOTE, Paper.TOP | Paper.BOTTOM)
 	_slip = p
 	add_child(p)
 	var y := 24.0
@@ -44,14 +45,19 @@ func slip(who: String, line: String, count: int, fresh: Charm) -> void:
 		f.position = Vector2(48 + k.size.x, 222)
 		p.add_child(f)
 		f.write_in(0.7, 0.9)
+		if more:
+			var h := Ink.new("Hold it: another one.", 28.0, Ink.LEAD, Ink.PEN)
+			h.position = Vector2(48 + k.size.x, f.position.y + f.size.y + 4.0)
+			p.add_child(h)
+			h.write_in(0.4, 1.6)
 	var x := _wide() * 0.5 - 280.0
-	p.position = Vector2(x, -340)
+	p.position = Vector2(x, -390)
 	p.rotation_degrees = -2.4
 	Sfx.ui(&"ui_note")
 	_move = create_tween()
 	_move.tween_property(p, ^"position:y", 64.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_move.tween_interval(7.0 if fresh else 4.5)
-	_move.tween_property(p, ^"position:y", -340.0, 0.3).set_ease(Tween.EASE_IN)
+	_move.tween_property(p, ^"position:y", -390.0, 0.3).set_ease(Tween.EASE_IN)
 	_move.tween_callback(func() -> void:
 		p.queue_free()
 		if _slip == p: _slip = null)

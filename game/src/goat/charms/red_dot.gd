@@ -18,6 +18,7 @@ var _o := {}
 var _dot := MeshInstance3D.new()
 var _turn := 0
 var _seen := false
+var _told := false              ## that it needs somebody. Once in a game is enough
 
 
 func setup(of: Cat) -> void:
@@ -100,6 +101,9 @@ func tick(dt: float) -> void:
 	if _turn % 15 == 0:
 		_call_robin()
 		_call_robot()
+		if not _seen and not _told and LONG - left > 4.0:          # a dot in an empty room is not funny. Say what is missing
+			_told = true
+			Bus.thought.emit("It needs somebody who sees it.", 3.5)
 	if left <= 0.0: _out()
 
 
@@ -126,6 +130,7 @@ func _call_robot() -> void:
 	if v == null or v.global_position.distance_to(spot) > 4.0 or spot.y > 0.3: return
 	if v.has_method(&"lure"): v.call(&"lure", spot)
 	elif v.state in [RobotVac.DRIVE]:
+		_told = true
 		v._goals.clear()
 		v._goals.append(Vector3(spot.x, 0.0, spot.z))
 		v._clean = 4.0

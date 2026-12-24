@@ -104,7 +104,7 @@ func take_bell(id: String) -> void:
 	var who := LostBells.title(b.nr)
 	Bus.secret_found.emit(StringName("bell_" + id), "the bell of %s" % who, at)
 	var fresh := unlocked().filter(func(c: StringName) -> bool: return not before.has(c))
-	paper.slip(who, LostBells.LIST[b.nr][2], found.size(), all[fresh[0]] if not fresh.is_empty() else null)
+	paper.slip(who, LostBells.LIST[b.nr][2], found.size(), all[fresh[0]] if not fresh.is_empty() else null, unlocked().size() > 1)
 	if not fresh.is_empty() and (worn.is_empty() or not all[worn[0]].on):
 		wear([fresh[0]] if worn.size() < 2 else [worn[0], fresh[0]])
 

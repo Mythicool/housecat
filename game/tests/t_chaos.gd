@@ -258,7 +258,10 @@ func _calm() -> float:
 func _nodes() -> Dictionary:
 	var d := {}
 	for root: Node in [World.stage, World.main]:
-		for c in root.get_children(): d[String(c.name)] = _count(c)
+		for c in root.get_children(): if c != World.stage and c != World.props: d[String(c.name)] = _count(c)
+	for c in World.props.get_children():                      # things by their kind, heaps and puddles by their name
+		var k: String = String((c as Prop).kind) if c is Prop else (c.get_script() as Script).get_global_name() if c.get_script() else String(c.name).rstrip("0123456789@")
+		d["props " + k] = int(d.get("props " + k, 0)) + _count(c)
 	return d
 
 
@@ -273,7 +276,7 @@ func _grown(before: Dictionary) -> Dictionary:
 	var d := {}
 	for k: String in after:
 		var by := int(after[k]) - int(before.get(k, 0))
-		if by > 15: d[k] = by
+		if by > 12: d[k] = by
 	return d
 
 
@@ -342,6 +345,8 @@ func _begin(id: String) -> bool:
 			SwivelChair.now.mount(cat)
 			return SwivelChair.now.rider == cat
 		"sled":
+			var c := cat.global_position                 # the box comes to the cat, or it would have to be put into it
+			Sled.all[0]._put(Transform3D(Sled.all[0].home.basis, Vector3(c.x, maxf(c.y - 0.05, 0.0), c.z)))
 			Sled.all[0].mount(cat)
 			return Sled.all[0].rider == cat
 		"bowl":
@@ -431,7 +436,6 @@ func _part_pairs() -> void:
 	robin.mind.has_day = false
 	World.clock.running = false
 	var rug: Vector3 = Council.now._rug.global_position
-	if TalkingCan.now and TalkingCan.now._good().is_empty(): Props.make(&"talking_can", Transform3D(Basis.IDENTITY, Vector3(-4.6, 0.03, 1.0)), {}, false)
 	for a: String in firsts:
 		var bad := []
 		var dead := []
