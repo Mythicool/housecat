@@ -37,18 +37,18 @@ static func spring(s: Score, of: String) -> void:
 		"soft":                                  # a sofa: more cloth than spring
 			s.take(0.75, {"room": 0.15})
 			var p := s.near(118.0, 0.04)
-			s.voice(0.012, 0.66, 0.0, TWANG, {"pitch": swing([p * 0.92, p * 1.25], 0.16, 8.5, 0.6), "voice": [0, 0, 0.012, 1, 0.15, 0.6, 0.6, 0], "tense": 0.35, "f1": swing([300.0, 520.0], 0.45, 8.5, 0.6), "f2": swing([800.0, 1300.0], 0.35, 8.5, 0.6), "f3": 2000, "f4": 3000})
-			s.hit(0.0, MakeMatter.under(s, "fabric"), 1.0, 1.0, 400.0, 0.008)
-			s.ring(-1.0)
-			coils(s, 0.02, 0.45, 0.42, 0.030, -13.0)
-			s.air(0.0, 0.2, -9.0, {"a": [Score.LOW, 1.3], "gust": 26.0}, {"fa": 1000, "gust": 0.4, "gain": [0, 0, 0.01, 1, 0.06, 0.3, 0.19, 0]})
+			s.voice(0.012, 0.66, 0.0, TWANG, {"pitch": swing([p * 0.92, p * 1.25], 0.16, 8.5, 0.6), "voice": [0, 0, 0.012, 1, 0.15, 0.5, 0.45, 0.1, 0.6, 0], "tense": 0.35, "f1": swing([300.0, 520.0], 0.45, 8.5, 0.6), "f2": swing([800.0, 1300.0], 0.35, 8.5, 0.6), "f3": 2000, "f4": 3000})
+			s.hit(0.0, MakeMatter.under(s, "fabric", 0.85), 1.0, 1.0, 400.0, 0.008)
+			s.ring(2.0)
+			coils(s, 0.02, 0.45, 0.42, 0.030, -11.0)
+			s.air(0.0, 0.3, -2.0, {"a": [Score.LOW, 1.3], "gust": 26.0}, {"fa": [0, 1500, 0.28, 600], "gust": 0.4, "gain": [0, 0, 0.012, 1, 0.08, 0.35, 0.29, 0]})          # the cushion breathes out
 		"big":                                   # a bed: the whole mattress sings after the cat
 			s.take(1.25, {"room": 0.22})
 			var p := s.near(78.0, 0.04)
 			s.voice(0.015, 1.15, 0.0, TWANG, {"pitch": swing([p * 0.9, p * 1.5], 0.24, 6.2, 1.1, 0.9, 2.2), "voice": [0, 0, 0.015, 1, 0.3, 0.7, 0.8, 0.25, 1.1, 0], "tense": 0.55, "f1": swing([280.0, 620.0], 0.55, 6.2, 1.1, 0.9, 2.0), "f2": swing([760.0, 1700.0], 0.45, 6.2, 1.1, 0.9, 2.0), "f3": 2300, "f4": 3300})
 			s.hit(0.0, s.tones([[42, 20, 1.0], [67, 26, 0.9], [104, 40, 0.5]]), 1.0, 1.0, 0.0, 0.01)
 			s.ring(-1.0)
-			coils(s, 0.01, 0.85, 0.30, 0.040, -9.0)
+			coils(s, 0.01, 0.85, 0.30, 0.040, -6.0)
 			coils(s, 0.03, 0.70, 0.47, 0.033, -14.0)
 		"cucumber":                              # a cat goes straight up: quick, and it only goes up
 			s.take(0.62, {"room": 0.2})
@@ -84,12 +84,16 @@ static func toaster(s: Score, of: String) -> void:
 		"pop":                                   # the catch lets go, the spring throws, the crumbs rattle
 			s.take(0.85, {"room": 0.3, "drive": 0.15})
 			var tin := s.tones([[330, 24, 0.9], [545, 30, 1.0], [930, 38, 0.9], [1540, 52, 0.7], [2600, 75, 0.45], [4100, 110, 0.25]])
-			s.hit(0.0, tin, 1.0, 1.0, 0.0, 0.0002, 1.2)
-			s.hit(0.034, tin, 0.8, 0.86, 0.0, 0.0003, 1.0)
+			MakeHouse.click(s, 0.0, 0.0, 3100.0, 0.006)                              # clack
+			s.hit(0.0, tin, 0.7, 1.35, 0.0, 0.0002, 3.0)
+			s.hit(0.045, tin, 1.0, 1.0, 0.0, 0.0002, 1.3)                              # and up against its stop
+			s.hit(0.085, tin, 0.4, 0.9, 0.0, 0.0003, 1.3)
 			s.ring(0.0)
-			s.hit(0.0, MakeMatter.under(s, "metal", 0.7), 1.0, 1.0, 900.0, 0.001, 2.5)
-			s.ring(-3.0)
-			s.voice(0.03, 0.62, -6.0, TWANG, {"pitch": swing([210.0, 300.0], 0.18, 21.0, 0.55, 0.4, 4.0), "voice": [0, 0, 0.004, 1, 0.55, 0], "tense": 0.7, "f1": swing([700.0, 1000.0], 0.3, 21.0, 0.55, 0.4, 4.0), "f2": 2100, "f3": 3300, "f4": 4700})
+			MakeHouse.click(s, 0.045, 2.0, 1900.0, 0.009)
+			s.hit(0.045, MakeMatter.under(s, "metal", 0.7), 1.0, 1.0, 900.0, 0.001, 2.5)
+			s.ring(-2.0)
+			coils(s, 0.05, 0.40, 1.15, 0.021, -5.0)
+			s.voice(0.05, 0.60, -8.0, TWANG, {"pitch": swing([210.0, 300.0], 0.18, 21.0, 0.55, 0.4, 4.0), "voice": [0, 0, 0.004, 1, 0.55, 0], "tense": 0.7, "f1": swing([700.0, 1000.0], 0.3, 21.0, 0.55, 0.4, 4.0), "f2": 2100, "f3": 3300, "f4": 4700})
 			s.air(0.12, 0.5, -17.0, {"kind": Score.GRAINS, "burst": 0.001, "click": 1.0, "power": 2.0, "a": [Score.HIGH, 1.2]}, {"fa": 2500, "rate": [0, 260, 0.5, 20], "gain": [0, 1, 0.45, 0]})
 		"ding":
 			s.take(1.7, {"room": 0.25, "fade_out": 0.3})
@@ -126,13 +130,15 @@ static func slip(s: Score, of: String) -> void:
 			o.merge({"whistle": 0.86, "jitter": 0.012, "drift": 0.012, "vib": 0.012, "vib_hz": 11.0, "breath_hz": 900.0}, true)
 			s.voice(0.0, 0.92, 0.0, o, {"pitch": way, "voice": [0, 0, 0.03, 0.55, up, 1.0, up + 0.35, 0.8, 0.8, 0.35, 0.9, 0], "breath": 0.25, "tense": 0.5, "rough": 0.12, "f1": way, "f2": 2600, "f3": 3900, "f4": 5200, "wide": 2.0})
 			s.air(0.0, 0.9, -13.0, {"a": [Score.BAND, 0.5], "gust": 38.0, "wobble": 0.1}, {"fa": way, "gust": 0.8, "gain": [0, 0, 0.02, 1, up, 0.7, 0.8, 0.3, 0.88, 0]})
-			s.air(0.0, 0.3, -9.0, {"a": [Score.LOW, 1.2], "gust": 20.0}, {"fa": 1300, "gust": 0.5, "gain": [0, 0, 0.012, 1, 0.1, 0.4, 0.28, 0]})
+			s.air(0.0, 0.3, -4.0, {"a": [Score.LOW, 1.2], "gust": 20.0}, {"fa": 1300, "gust": 0.5, "gain": [0, 0, 0.012, 1, 0.1, 0.4, 0.28, 0]})
+			s.air(0.0, 0.2, -4.0, {"kind": Score.PULSES, "jitter": 0.12, "power": 0.6, "colour": 5000, "body": [[900, 120, 1.0], [1700, 170, 0.8], [2900, 260, 0.5]]}, {"rate": [0, 150, 0.08, 330, 0.19, 480], "dry": 0.2, "gain": [0, 0, 0.01, 1, 0.12, 0.7, 0.19, 0]})          # the wet wool takes hold and lets go
 		"zing":                                  # wet soap leaves from under a paw
 			s.take(0.55, {"room": 0.3})
 			var p := s.near(1150.0, 0.08)
 			var o := TONE.duplicate()
 			o.merge({"whistle": 0.9, "jitter": 0.01}, true)
 			s.voice(0.02, 0.4, 0.0, o, {"pitch": [0, p * 0.7, 0.05, p * 1.9, 0.14, p * 2.5, 0.38, p * 3.1], "voice": [0, 0, 0.012, 1, 0.1, 0.55, 0.37, 0], "tense": 0.4, "f1": 2400, "f2": 3300, "f3": 4600, "f4": 6000})
+			s.air(0.0, 0.11, 0.0, {"kind": Score.PULSES, "jitter": 0.2, "power": 0.8, "body": [[520, 110, 1.0], [1100, 160, 0.9], [2300, 260, 0.5]]}, {"rate": [0, 95, 0.1, 420], "dry": 0.2, "gain": [0, 0, 0.006, 1, 0.1, 0]})          # squelch
 			s.air(0.0, 0.07, -3.0, {"a": [Score.BAND, 0.8]}, {"fa": [0, 700, 0.06, 2600], "gain": [0, 0, 0.004, 1, 0.03, 0.4, 0.068, 0]})
 			s.hit(0.0, s.tones([[260, 60, 1.0], [430, 80, 0.6]]), 1.0, 1.0, 0.0, 0.002, 1.0, 2.5)
 			s.ring(-4.0)
@@ -154,14 +160,16 @@ static func knock(s: Score, of: String) -> void:
 			s.ring(0.0)
 			MakeMatter.touch(s, 0.0, [1900, 1.2, 0.004, -8.0])
 			s.hit(0.0, MakeMatter.under(s, "wood", 0.8), 1.0, 1.0, 500.0, 0.002)
-			s.ring(-8.0)
+			s.hit(0.0, MakeMatter.under(s, "skin", 0.9), 0.8, 1.0, 500.0, 0.002)
+			s.ring(-3.5)
 		"flop":                                  # four kilograms of cat let go of all their bones
 			s.take(0.55, {"room": 0.2})
-			s.hit(0.004, MakeMatter.under(s, "skin", 0.8), 1.0, 1.0, 400.0, 0.006)
-			s.hit(s.r(0.05, 0.07), MakeMatter.under(s, "skin", 1.1), 0.55, 1.0, 500.0, 0.006)
-			s.hit(s.r(0.11, 0.15), MakeMatter.under(s, "skin", 1.4), 0.3, 1.0, 500.0, 0.005)
+			s.hit(0.004, MakeMatter.under(s, "skin", 0.62), 1.0, 1.0, 260.0, 0.009, 0.7)          # the belly
+			s.hit(0.004, MakeMatter.under(s, "wood", 0.7), 0.5, 1.0, 300.0, 0.006)
+			s.hit(s.r(0.07, 0.09), MakeMatter.under(s, "skin", 0.9), 0.55, 1.0, 400.0, 0.008)
+			s.hit(s.r(0.16, 0.20), MakeMatter.under(s, "skin", 1.3), 0.3, 1.0, 500.0, 0.005)
 			s.ring(0.0)
-			s.air(0.0, 0.34, -5.0, {"a": [Score.BAND, 1.4], "gust": 22.0}, {"fa": 1100, "gust": 0.6, "gain": [0, 0, 0.015, 1, 0.08, 0.5, 0.16, 0.5, 0.33, 0]})
+			s.air(0.0, 0.34, -11.0, {"a": [Score.BAND, 1.4], "gust": 22.0}, {"fa": 1100, "gust": 0.6, "gain": [0, 0, 0.015, 1, 0.08, 0.5, 0.16, 0.5, 0.33, 0]})
 			s.voice(0.02, 0.16, -15.0, MakeMeow.CAT, {"pitch": [0, 420, 0.15, 300], "voice": [0, 0, 0.02, 0.4, 0.14, 0], "breath": [0, 0, 0.02, 1.5, 0.15, 0], "tense": 0.2, "f1": 700, "f2": 1700, "f3": 4400, "f4": 6900})          # and some air
 		"heavy":                                 # forty kilograms on four small paws
 			s.take(0.95, {"room": 0.4, "drive": 0.2})
@@ -171,8 +179,8 @@ static func knock(s: Score, of: String) -> void:
 			s.ring(-3.0)
 			var cups := MakeMatter.tones(s, "glass", 1.3)
 			for i in 5: s.hit(0.05 + i * s.near(0.045, 0.2), cups, 0.5 * pow(0.7, i), s.near(1.0, 0.03), 0.0, 0.0002, 2.0)          # everything on the shelves answers
-			s.ring(-19.0)
-			s.air(0.1, 0.5, -14.0, {"kind": Score.PULSES, "jitter": 0.3, "power": 0.8, "colour": 3000, "body": [[182, 45, 0.6], [334, 55, 1.0], [560, 70, 0.9], [905, 95, 0.6]]}, {"rate": [0, 30, 0.2, 58, 0.5, 34], "dry": 0.04, "gain": [0, 0, 0.08, 1, 0.45, 0]})
+			s.ring(-13.0)
+			s.air(0.1, 0.6, -6.0, {"kind": Score.PULSES, "jitter": 0.3, "power": 0.8, "colour": 3000, "body": [[182, 45, 0.6], [334, 55, 1.0], [560, 70, 0.9], [905, 95, 0.6]]}, {"rate": [0, 30, 0.2, 58, 0.5, 34], "dry": 0.04, "gain": [0, 0, 0.08, 1, 0.45, 0]})
 		"kick":                                  # paws push off from the edge of a table
 			s.take(0.3, {"room": 0.25})
 			s.hit(0.002, MakeMatter.under(s, "wood", 1.3), 1.0, 1.0, 1400.0, 0.001)
@@ -192,8 +200,7 @@ static func spark(s: Score, of: String) -> void:
 		"zap":                                   # the longest spark a jumper ever made
 			s.take(0.5, {"room": 0.2, "drive": 0.8})
 			s.air(0.0, 0.03, 0.0, {"a": [Score.HIGH, 1.2], "glide": 0.0002}, {"fa": 1700, "gain": [0, 1, 0.002, 0.7, 0.01, 0.15, 0.028, 0]})
-			s.air(0.004, 0.36, -5.0, {"kind": Score.PULSES, "jitter": 0.35, "power": 1.2, "burst": 0.0012, "click": 1.0, "a": [Score.BAND, 0.9], "body": [[1450, 260, 1.0], [2900, 330, 0.8], [5200, 460, 0.6]]}, {"rate": [0, 300, 0.1, 170, 0.34, 48], "fa": [0, 4600, 0.3, 2200], "body": 0.5, "gain": [0, 1, 0.08, 0.8, 0.22, 0.35, 0.35, 0]})
-			s.voice(0.0, 0.22, -9.0, TONE, {"pitch": [0, 2600, 0.05, 900, 0.2, 210], "voice": [0, 1, 0.05, 0.6, 0.2, 0], "tense": 0.5})
+			s.air(0.004, 0.36, -5.0, {"kind": Score.PULSES, "jitter": 0.35, "power": 1.2, "burst": 0.0012, "click": 1.0, "a": [Score.BAND, 0.9], "body": [[1450, 260, 1.0], [2900, 330, 0.8], [5200, 460, 0.6]]}, {"rate": [0, 300, 0.1, 170, 0.34, 48], "fa": [0, 4600, 0.3, 2200], "body": 0.5, "gain": [0, 1, 0.05, 0.6, 0.12, 0.2, 0.3, 0]})
 		"crackle":                               # one thing sticks to the fur
 			s.take(0.2, {"room": 0.1})
 			for i in s.rng.randi_range(3, 5): MakeHouse.click(s, s.r(0.0, 0.13), s.r(-8.0, 0.0), s.r(3500.0, 7500.0), 0.0012)
@@ -218,7 +225,7 @@ static func sonic(s: Score, _of: String) -> void:
 	s.air(0.0, 1.1, -7.0, {"a": [Score.LOW, 1.2], "gust": 13.0}, {"fa": [0, 300, 0.25, 1900, 1.0, 250], "gust": 0.4, "gain": [0, 0, 0.12, 1, 0.5, 0.5, 1.05, 0]})
 	var panes := MakeMatter.tones(s, "glass", 1.1)
 	for i in 14: s.hit(0.14 + i * s.near(0.062, 0.25), panes, 0.6 * pow(0.86, i), s.near(1.0, 0.04), 0.0, 0.0002, 1.6)
-	s.ring(-17.0)
+	s.ring(-10.0)
 
 
 ## Tones of the charms and of the small machines.
@@ -227,19 +234,21 @@ static func tone(s: Score, of: String) -> void:
 		"toast":                                 # physics does not know what to do. Loop, its pitch rises with the turning
 			s.take(3.0, {"loop": 0.5, "room": 0.12, "rumble": 40.0})
 			var l := []
-			for f: Array in [[110, 1.0], [220.7, 0.7], [331, 0.5], [442, 0.35], [662, 0.25], [884, 0.14], [1327, 0.07]]: l.append([f[0], 0.0, f[1]])
+			for f: Array in [[110, 0.8], [111.33, 0.6], [220, 1.0], [222.67, 0.8], [330, 0.45], [334, 0.4], [441.33, 0.25], [660, 0.12], [664, 0.12]]: l.append([f[0], 0.0, f[1]])          # pairs that beat: it wobbles
 			s.hit(0.0, s.tones(l), 1.0, 1.0, 0.0, 0.01)
 			s.ring(0.0)
-			s.air(0.0, 3.5, -5.0, {"a": [Score.BAND, 1.0], "beat": 4.0}, {"fa": 700, "beat": 0.85})          # the slice goes round
-			s.air(0.0, 3.5, -9.0, {"kind": Score.PULSES, "jitter": 0.02, "power": 0.2, "colour": 1500, "beat": 4.0}, {"rate": 110, "beat": 0.5})
+			s.air(0.0, 3.5, -13.0, {"a": [Score.BAND, 0.8], "beat": 4.0}, {"fa": 520, "beat": 0.9})          # the slice goes round
 		"dot":                                   # a small lamp that means it
 			s.take(0.12, {"room": 0.1})
 			s.voice(0.0, 0.1, 0.0, TONE, {"pitch": [0, 1500, 0.02, 2350, 0.09, 2300], "voice": [0, 0, 0.003, 1, 0.05, 0.5, 0.09, 0], "tense": 0.2})
 			MakeHouse.click(s, 0.0, -14.0, 3800.0, 0.002)
 		"bell":                                  # one of the nine lost bells. Clear, old, and a little sad. Its pitch is one tone of the chord
 			s.take(3.2, {"room": 0.45, "fade_out": 0.6})
-			s.hit(0.0008, s.tones([[783.99, 1.4, 1.0], [785.6, 1.5, 0.5], [1567.0, 2.2, 0.5], [1884.0, 2.8, 0.35], [2351.0, 3.6, 0.3], [3140.0, 5.0, 0.2], [4710.0, 8.0, 0.12], [392.0, 1.6, 0.25]]), 1.0, 1.0, 0.0, 0.0006)
+			s.hit(0.0008, s.tones([[1567.98, 1.8, 1.0], [1571.0, 1.9, 0.6], [3140.0, 3.0, 0.45], [4280.0, 4.0, 0.35], [6350.0, 7.0, 0.2], [784.0, 2.4, 0.3]]), 1.0, 1.0, 0.0, 0.0004)
 			s.ring(0.0)
+			var pea := s.tones([[2890, 14, 0.8], [4310, 17, 1.0], [5980, 21, 0.8], [7900, 28, 0.5]])          # the pea in it
+			for i in 7: s.hit(0.03 + i * 0.045 + s.r(0.0, 0.03), pea, pow(0.72, i) * s.r(0.6, 1.0), s.near(1.0, 0.02), 0.0, 0.0001)
+			s.ring(-9.0)
 			MakeHouse.click(s, 0.0, -18.0, 4500.0, 0.002)
 			s.air(0.0, 0.8, -26.0, {"kind": Score.GRAINS, "burst": 0.001, "power": 2.0, "a": [Score.HIGH, 1.2]}, {"fa": 5000, "rate": [0, 300, 0.7, 20], "gain": [0, 1, 0.75, 0]})          # dust
 		"gong":                                  # it begins low, then the high tones wake up
@@ -275,10 +284,10 @@ static func robot(s: Score, _of: String) -> void:          # its motor at three 
 static func furniture(s: Score, of: String) -> void:
 	match of:
 		"lamp":                                  # a cord and a hook carry more than they were bought for
-			var long := s.r(0.34, 0.46)
+			var long := s.r(0.42, 0.56)
 			s.take(long + 0.1, {"room": 0.3})
-			var a := s.r(88.0, 104.0)
-			s.air(0.0, long, 0.0, {"kind": Score.PULSES, "jitter": 0.09, "power": 0.5, "colour": 6500, "wobble": 0.08, "body": [[880, 45, 0.8], [1370, 52, 1.0], [2110, 70, 0.8], [3240, 95, 0.55], [5010, 150, 0.3], [460, 45, 0.4]]},
+			var a := s.r(150.0, 180.0)
+			s.air(0.0, long, 0.0, {"kind": Score.PULSES, "jitter": 0.09, "power": 0.5, "colour": 6500, "wobble": 0.08, "body": [[1310, 45, 0.8], [2050, 52, 1.0], [3160, 70, 0.8], [4860, 95, 0.55], [7000, 150, 0.3]]},
 				{"rate": [0, a, long * 0.45, a * 2.2, long, a * 1.3], "dry": 0.05, "gain": [0, 0, 0.03, 0.7, long * 0.45, 1, long, 0]})
 			s.hit(0.0, MakeMatter.tones(s, "metal", 1.4), 0.4, 1.0, 0.0, 0.001, 3.0)
 			s.ring(-16.0)
@@ -303,7 +312,7 @@ static func count(s: Score, of: String) -> void:
 	match of:
 		"tick":                                  # a pencil ticks something off, with a tone, because it climbs
 			s.take(0.28, {"room": 0.12})
-			s.hit(0.0006, s.tones([[523.25, 24, 1.0, 0.0], [2093, 60, 0.35, 0.0], [1570, 48, 0.25, 0.0], [5230, 120, 0.12, 0.0]]), 1.0, 1.0, 0.0, 0.0004)          # one bar of a toy xylophone
+			s.hit(0.0006, s.tones([[523.25, 38, 1.0, 0.0], [527, 44, 0.4], [1417, 75, 0.45], [2610, 120, 0.3], [262, 60, 0.35]]), 1.0, 1.0, 0.0, 0.0004)          # one small bar of wood
 			s.ring(0.0)
 			s.air(0.0, 0.06, -11.0, {"a": [Score.BAND, 1.1], "gust": 60.0}, {"fa": 3800, "gust": 0.5, "gain": [0, 0.4, 0.01, 1, 0.055, 0]})
 		"bank":                                  # the stamp comes down, and a bell of a till a moment later
@@ -325,11 +334,22 @@ static func count(s: Score, of: String) -> void:
 			s.air(0.40, 0.3, -14.0, {"kind": Score.GRAINS, "burst": 0.001, "click": 1.0, "power": 2.0, "a": [Score.BAND, 1.1]}, {"fa": 3600, "rate": 240, "gain": [0, 1, 0.28, 0]})
 
 
-## Eight cats in the dark, all round. Loop
+## Eight cats in the dark, all round, each with its own breath: in is a little higher and shorter than out. Loop
 static func crowd(s: Score, _of: String) -> void:
-	s.take(6.0, {"loop": 0.8, "room": 0.5, "rumble": 24.0})
-	for i in 7:
-		var hz := s.r(21.0, 29.0)
-		var tones := [[s.r(58, 74), 40, 1.0], [s.r(120, 160), 55, 0.8], [s.r(230, 320), 80, 0.45], [s.r(480, 640), 120, 0.2]]
-		s.air(0.0, 6.8, s.r(-7.0, 0.0), {"kind": Score.PULSES, "jitter": 0.10, "power": 0.4, "colour": 900, "burst": 0.012, "gust": 0.5, "beat": s.r(0.55, 0.8), "body": tones}, {"rate": hz, "dry": 0.35, "body": 0.8, "beat": 0.55, "gust": 0.25})
-	s.air(0.0, 6.8, -9.0, {"a": [Score.LOW, 1.2], "beat": 0.33}, {"fa": 420, "beat": 0.6})
+	s.take(8.0, {"loop": 0.8, "room": 0.5, "rumble": 24.0})
+	for i in 6:
+		var hz := s.r(22.0, 28.0)
+		var body := [[s.r(58, 80), 40, 0.7], [s.r(130, 190), 55, 1.0], [s.r(260, 360), 80, 0.7], [s.r(520, 760), 120, 0.4]]
+		var breath := s.r(0.72, 0.95)
+		var gain := [0, 0.0]
+		var rate := [0, hz]
+		var t := s.r(0.02, 0.9)
+		var is_in := i % 2 == 0
+		while t < 8.7:
+			var long := breath * (0.85 if is_in else 1.1)
+			var strong := 0.75 if is_in else 1.0
+			gain.append_array([t, 0.02, t + long * 0.25, strong, t + long * 0.7, strong * 0.8, t + long * 0.95, 0.02])
+			rate.append_array([t, hz * (1.12 if is_in else 0.95), t + long * 0.94, hz * (1.16 if is_in else 0.92)])
+			t += long + 0.03
+			is_in = not is_in
+		s.air(0.0, 8.8, s.r(-8.0, 0.0) if i > 1 else 1.0, {"kind": Score.PULSES, "jitter": 0.08, "power": 0.35, "colour": 1500, "burst": 0.007, "body": body}, {"rate": rate, "dry": 0.4, "body": 0.8, "gain": gain}, true)

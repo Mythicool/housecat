@@ -1,0 +1,436 @@
+extends Bench
+## Toys two: rug robot lamp soap cost. With the real keys.
+##   TAG=toys2 bash tools/gd.sh 120 --resolution 320x180 -- --auto=t_toys2 --mods=core,gen,house,props,cat,goat --only=rug
+##   ends: every toy is left in the worst moments (limp, thrown, carried, title). robin needs human (--mods=...,human --mind), cost wants QUIET=1
+##   --film: a sheet of pictures from the camera of the game for every ride
+
+var cat: Cat
+var bot: CatBot
+var tricks: Array = []
+var words_: Array = []
+var thrown: Array = []
+
+
+func go() -> void:
+	cat = World.cat as Cat
+	bot = CatBot.new(self)
+	World.set_state(&"playing")
+	Bus.trick.connect(func(id: StringName, w: String, _p: int, _at: Vector3) -> void:
+		tricks.append(id)
+		words_.append(w))
+	Bus.cat_launched.connect(func(by: StringName, _v: Vector3) -> void: thrown.append(by))
+	await secs(0.5)
+	for part: String in World.arg("only", "rug,robot,lamp,soap,ends,cost").split(","):
+		tricks.clear()
+		words_.clear()
+		thrown.clear()
+		print(" ", part)
+		await call(StringName("_" + part))
+
+
+func stand(at: Vector3, yaw: float, wait_for := 0.4) -> void:
+	bot.let_go_all()
+	cat.teleport(at, yaw)
+	World.cam.yaw = yaw
+	await secs(wait_for)
+
+
+## Waits for something in the ticks of the physics. Returns whether it came.
+func until(what: Callable, seconds := 3.0) -> bool:
+	for i in int(seconds * 60.0):
+		if what.call(): return true
+		await get_tree().physics_frame
+	return what.call()
+
+
+# =====================================================================  carpets
+
+func hall() -> RugSurf: return RugSurf.all.filter(func(r: RugSurf) -> bool: return r.title == "WornRunner")[0]
+func kitchen() -> RugSurf: return RugSurf.all.filter(func(r: RugSurf) -> bool: return r.title == "Runner")[0]
+
+
+## Runs from a point into a direction with the real keys.
+func run_from(at: Vector3, yaw: float, seconds: float) -> void:
+	await stand(at, yaw)
+	hold("run")
+	hold("forward")
+	await secs(seconds)
+
+
+func _rug() -> void:
+	expect(RugSurf.all.size() == 2, "there are two runners")
+	var r := hall()
+	r.lie_flat()
+	# a trot does nothing, and running across it neither
+	await stand(Vector3(1.42, 0.02, 4.6), 0.0)
+	hold("forward")
+	await secs(1.6)
+	release("forward")
+	expect(r.rides == 0 and not r.is_folded(), "a cat that trots over it only walks on a carpet")
+	r.lie_flat()
+	await run_from(Vector3(0.6, 0.02, 1.9), -PI * 0.5, 0.7)
+	bot.let_go_all()
+	expect(r.rides == 0, "running across it does nothing")
+	# from the front door towards the bathroom
+	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.3)
+	var on := await until(func() -> bool: return r.riding, 1.0)
+	expect(on and cat.mode == Cat.Mode.RIDE, "who runs onto its end rides it")
+	var from := cat.global_position
+	var top := 0.0
+	var high := 0.0
+	var fast := 0.0
+	while cat.mode == Cat.Mode.RIDE and top < 9.0:
+		top += 1.0 / 60.0
+		high = maxf(high, r._high)
+		fast = maxf(fast, r.speed)
+		await get_tree().physics_frame
+	bot.let_go_all()
+	print("    %.1f m in %.1f s, at most %.1f m/s, folds %.0f mm high, heap %.2f to %.2f" % [r.gone, top, fast, high * 1000.0, r._heap.x, r._heap.y])
+	expect(r.gone > 3.0 and r.gone < 7.0 and high > 0.06, "it goes %.1f m and folds up" % r.gone)
+	expect(tricks.has(&"rug"), "it is a trick: %s" % [words_])
+	await secs(1.2)
+	expect(r.is_folded() and not r.riding and cat.mode == Cat.Mode.GROUND, "the heap stays, the cat stands")
+	await _ramp(r)
+	# the kitchen, and with the stick aside
+	var k := kitchen()
+	tricks.clear()
+	await run_from(Vector3(-5.5, 0.02, -4.0), -PI * 0.5, 0.25)
+	on = await until(func() -> bool: return k.riding, 1.0)
+	hold("right")
+	var u := 0.0
+	while cat.mode == Cat.Mode.RIDE:
+		u = maxf(u, absf(k._u))
+		await get_tree().physics_frame
+	bot.let_go_all()
+	expect(on and k.gone > 1.5 and u > 0.12, "the short one in the kitchen goes %.1f m, and %.2f m aside with the stick" % [k.gone, u])
+	await secs(0.8)
+	k.lie_flat()
+	# water: further
+	var dry := r.gone
+	r.lie_flat()
+	Spills.pour(&"milk", Vector3(1.42, 0.1, 2.4), 0.15, Vector3.ZERO, true)
+	await secs(1.5)
+	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.3)
+	await until(func() -> bool: return r.riding, 1.0)
+	expect(r.riding and absf(r._slow - r.speed * r.speed / 20.0) < 0.3, "with milk under it it hardly brakes (%.1f m/s², %.1f m dry)" % [r._slow, dry])
+	bot.let_go_all()
+	await press("jump")
+	await secs(0.1)
+	expect(cat.mode != Cat.Mode.RIDE and cat.velocity.y > 1.0, "the jump key leaves it")
+	await secs(1.0)
+	r.lie_flat()
+	# a landing at speed, and a cat without bones
+	for limp: bool in [false, true]:
+		await stand(Vector3(1.42, 0.35, 4.3), 0.0, 0.05)
+		cat.launch(Vector3(0, 1.0, -5.0))
+		if limp: cat.flop()
+		on = await until(func() -> bool: return r.riding, 1.5)
+		expect(on, "it slides off with a cat that %s" % ("has no bones" if limp else "lands on it"))
+		await until(func() -> bool: return not r.riding, 5.0)
+		await secs(0.7)
+		r.lie_flat()
+	expect(cat.rescues == 0, "the cat was never stuck")
+
+
+func _ramp(r: RugSurf) -> void:
+	thrown.clear()
+	var mid := r._place(r._heap.x - 1.5, 0.0, 0.03)
+	var yaw := atan2(-r._ahead().x, -r._ahead().z)
+	await stand(mid, yaw)
+	var floor_y := cat.global_position.y
+	hold("run")
+	hold("forward")
+	var up := 0.0
+	await until(func() -> bool: return thrown.has(&"rug"), 2.0)
+	for i in 60:
+		up = maxf(up, cat.global_position.y - floor_y)
+		await get_tree().physics_frame
+	bot.let_go_all()
+	expect(thrown.has(&"rug") and up > 1.1 and up < 1.7, "the heap throws a running cat %.2f m high" % up)
+	await secs(0.6)
+	expect(not r.is_folded(), "and lies flat again")
+	await secs(0.6)
+
+
+# =====================================================================  badly ended
+
+func _ends() -> void:
+	var r := hall()
+	var ways := {
+		"limp": func() -> void: cat.flop(),
+		"thrown": func() -> void: cat.launch(Vector3(1, 5, 0), &"charm"),
+		"carried": func() -> void: cat.carry(World.stage, Transform3D(Basis.IDENTITY, Vector3(1.4, 1.0, 2.0))),
+		"title": func() -> void: World.set_state(&"title"),
+		"teleport": func() -> void: cat.teleport(Vector3(-3, 0.02, 2)),
+		"floating": func() -> void: cat.float_on({"who": &"test", "kind": &"hover"}),
+		"morning": func() -> void: Bus.morning.emit(2)}
+	for w: String in ways:
+		r.lie_flat()
+		await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.25)
+		var on := await until(func() -> bool: return r.riding, 1.0)
+		await secs(0.15)
+		(ways[w] as Callable).call()
+		bot.let_go_all()
+		await secs(0.3)
+		var good := on and not r.riding and (cat.mode != Cat.Mode.RIDE)
+		if cat.mode == Cat.Mode.CARRIED: cat.release()
+		cat.float_off()
+		World.set_state(&"playing")
+		await secs(0.6)
+		if cat.mode == Cat.Mode.FLOP: await press("jump")
+		await secs(0.4)
+		expect(good and cat.mode == Cat.Mode.GROUND and r._hum == -1, "a ride on the carpet ends well when it is: %s" % w)
+	r.lie_flat()
+
+
+# =====================================================================  the robot
+
+func _robot() -> void:
+	var r := RobotVac.now
+	# three strokes with the real paw
+	r.state = RobotVac.DRIVE
+	r._goals.clear()
+	r._clean = 60.0
+	r.global_position = Vector3(-3.0, 0.0, 0.0)
+	r._yaw = PI
+	await stand(Vector3(-3.0, 0.02, 0.42), 0.0, 0.2)
+	r.state = RobotVac.TURN                       # it waits politely
+	r._turn = 0.0
+	var beeps := []
+	for i in 3:
+		r.state = RobotVac.STUCK
+		r._sad = 99.0
+		cat.teleport(r.global_position + Vector3(0, 0.0, 0.40), 0.0)
+		await secs(0.05)
+		cat.gesture = &"swat"
+		r.shove(r.global_position, Vector3.FORWARD)
+		cat.gesture = &""
+		beeps.append(r.strokes)
+		await secs(0.3)
+	expect(r.state == RobotVac.RAGE, "three strokes and it is angry %s" % [beeps])
+	expect(r._iris[0].visible, "its eyes are red")
+	# once with a pause: nothing
+	r.calm()
+	expect(r.state != RobotVac.RAGE and r._ashamed > 0.0 and not r._iris[0].visible, "calm() ends it, it is ashamed")
+	for i in 3:
+		cat.gesture = &"swat"
+		r.shove(r.global_position, Vector3.FORWARD)
+		cat.gesture = &""
+		await secs(1.1 if i == 1 else 0.3)
+		if i == 1: await secs(1.2)
+	expect(r.state != RobotVac.RAGE, "two strokes and a pause are not enough")
+	# it hunts, and hits things
+	r.global_position = Vector3(-3.4, 0.0, 0.4)
+	var mug := Props.make(&"slipper", Kit.put(-3.4, 0.03, 1.2), {}, true)
+	await stand(Vector3(-3.4, 0.02, 2.6), 0.0, 0.1)
+	r.rage()
+	r._yaw = PI
+	var from := r.global_position
+	var far := 0.0
+	var fastest := 0.0
+	var was := from
+	var flew := 0.0
+	for i in 150:
+		await get_tree().physics_frame
+		far += r.global_position.distance_to(was)
+		fastest = maxf(fastest, r.global_position.distance_to(was) * 60.0)
+		was = r.global_position
+		if is_instance_valid(mug): flew = maxf(flew, mug.linear_velocity.length())
+	expect(far > 2.5 and fastest < 5.5, "it drives %.1f m in 2.5 s, at most %.1f m/s" % [far, fastest])
+	expect(flew > 1.5, "a slipper flies aside with %.1f m/s" % flew)
+	# riding: holds on, the jump key at a bump
+	cat.teleport(r.global_position + Vector3(0, 0.12, 0), r._yaw)
+	r.raging = RobotVac.FURY_LONG
+	var on := await until(func() -> bool: return cat.mode == Cat.Mode.RIDE, 1.0)
+	expect(on, "who sits on it holds on")
+	r.raging = 17.0
+	var hit := await until(func() -> bool: return cat.mode == Cat.Mode.RIDE and r.clock - r.bumped < 0.05, 12.0)
+	tricks.clear()
+	thrown.clear()
+	await press("jump")
+	await secs(0.1)
+	expect(hit and thrown.has(&"robot") and words_.has("Rodeo"), "the jump key at a bump shoots the cat away: %s, %.1f m/s" % [words_, cat.velocity.length()])
+	await secs(1.0)
+	# a sock
+	cat.teleport(Vector3(-5.8, 0.02, 4.4))
+	r.global_position = Vector3(-3.4, 0.0, 2.4)
+	r._yaw = 0.0
+	r.raging = 17.0
+	r._hunt = 5.0
+	r._prey = Vector3(-3.4, 0, -4.0)
+	r._swing = 0.0
+	var sock := Props.make(&"sock", Kit.put(-3.4, 0.01, 1.8), {}, true)
+	var fast := 0.0
+	var ate := false
+	for i in 150:
+		await get_tree().physics_frame
+		ate = ate or r.jam == sock
+		if not sock.carried: fast = maxf(fast, sock.linear_velocity.length())
+	expect(ate and fast > 7.0 and r.jam == null and not sock.carried and sock.visible, "a sock comes out again with %.1f m/s" % fast)
+	# a meow calls it
+	await stand(Vector3(-1.2, 0.02, 2.4), 0.0, 0.1)
+	r.global_position = Vector3(-3.6, 0.0, 2.6)
+	r.raging = 17.0
+	r._hunt = 9.0
+	r._prey = Vector3.INF
+	r._swing = 0.0
+	r._yaw = PI * 0.5
+	cat.meow()
+	var near := await until(func() -> bool: return r.global_position.distance_to(cat.global_position) < 0.5 or thrown.has(&"robot"), 2.6)
+	expect(near, "a meow calls it, straight on")
+	# the end, by itself
+	r.raging = 0.2
+	await secs(0.5)
+	expect(r.state != RobotVac.RAGE and r.jam == null, "after 18 s it is over")
+	var home := r.global_position
+	await secs(2.0)
+	expect(r.global_position.distance_to(home) > 0.1 and r._going_home, "and it goes home")
+	r.rage()
+	World.set_state(&"title")
+	World.set_state(&"playing")
+	expect(r.state != RobotVac.RAGE, "leaving the game calms it")
+
+
+# =====================================================================  lamps
+
+func _lamp() -> void:
+	expect(LampSwing.all.size() >= 5, "%d lamps hang on cords" % LampSwing.all.size())
+	for room: StringName in [&"living", &"bedroom", &"kitchen"]:
+		var l: LampSwing = LampSwing.all[room]
+		tricks.clear()
+		thrown.clear()
+		var light: Light3D = World.light.lamps[l.id].light
+		var place := light.global_position
+		var m := l.middle()
+		cat.teleport(m + Vector3(0, -0.5, 1.2))
+		World.cam.yaw = 0.0
+		cat.launch(Vector3(0, 4.4, -2.6))
+		var on := await until(func() -> bool: return l.rider == cat, 1.0)
+		if not expect(on and cat.mode == Cat.Mode.RIDE, "%s: the claws hold" % room): continue
+		hold("forward")
+		var widest := 0.0
+		var fits := 0.0
+		for i in 60 * 5:
+			await get_tree().physics_frame
+			widest = maxf(widest, l.angle.length())
+			fits = maxf(fits, cat.global_position.distance_to(l.middle()))
+		expect(widest > 0.70 and widest <= LampSwing.MOST + 0.001, "%s: the stick pumps it up to %.0f degrees" % [room, rad_to_deg(widest)])
+		expect(fits < 0.45 and light.global_position.is_equal_approx(place), "%s: the cat stays on it, the light does not move" % room)
+		await until(func() -> bool: return l._creak > 0.05, 4.0)
+		await press("jump")
+		release("forward")
+		var fast := 0.0
+		for i in 12:
+			await get_tree().physics_frame
+			fast = maxf(fast, Vector2(cat.velocity.x, cat.velocity.z).length())
+		expect(tricks.has(&"lamp") and fast > 4.0, "%s: off it with %.1f m/s, %s" % [room, fast, words_])
+		await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 3.0)
+	# too long
+	var l: LampSwing = LampSwing.all[&"living"]
+	cat.teleport(l.middle() + Vector3(0, -0.5, 1.2))
+	cat.launch(Vector3(0, 4.4, -2.6))
+	await until(func() -> bool: return l.rider == cat, 1.0)
+	l._held = LampSwing.TIRED - 0.2
+	await secs(0.6)
+	expect(l.is_crooked() and cat.mode == Cat.Mode.RIDE, "after a while the cord gives way a little")
+	cat.flop()
+	await secs(0.3)
+	expect(l.rider == null and cat.mode == Cat.Mode.FLOP, "a cat without bones falls off")
+	await secs(6.0)
+	expect(l.angle.length() < 0.2 and l.is_crooked(), "it hangs crooked")
+	l.put_right()
+	await secs(1.5)
+	expect(l._sag < 0.02 and cat.rescues == 0, "put right again")
+	if cat.mode == Cat.Mode.FLOP: await press("jump")
+
+
+# =====================================================================  soap
+
+func _soap() -> void:
+	var s := SoapSlide.now
+	var p := Props.make(&"soap", Kit.put(1.42, 0.02, -1.2), {}, true)
+	await run_from(Vector3(1.42, 0.02, 0.3), 0.0, 0.2)
+	hall().lie_flat()
+	var on := await until(func() -> bool: return s.shots > 0, 1.5)
+	var fast := p.linear_velocity.length()
+	bot.let_go_all()
+	expect(on and fast > 6.0 and tricks.has(&"soap"), "a paw on the soap: it goes with %.1f m/s" % fast)
+	expect(cat.slick > 0.8, "the paws are slick")
+	var out := false
+	for i in 240:
+		await get_tree().physics_frame
+		out = out or p.global_position.y < -0.02 or absf(p.global_position.x) > 6.6
+	expect(s.bounces >= 2 and s._flying == null and not out, "it comes off %d walls and stays in the house: %s" % [s.bounces, p.global_position.snappedf(0.1)])
+	expect(absf(p.physics_material_override.friction - 0.12) < 0.01, "then it is ordinary soap")
+	await until(func() -> bool: return cat.slick <= 0.0, 6.0)
+	expect(cat.slick == 0.0, "after five seconds the paws hold again")
+	# the belly slide
+	var far := [0.0, 0.0]
+	for wet in 2:
+		await stand(Vector3(-5.6, 0.02, 1.0), -PI * 0.5)
+		cat.teleport(Vector3(1.9, 0.02, 4.4), 0.0)
+		World.cam.yaw = 0.0
+		await secs(0.2)
+		if wet: s.slick()
+		cat.ground_move.start_with(Vector3(0, 0, -5.0), true)
+		cat.ground_move._begin_slide()
+		var last := cat.global_position
+		for i in 200:
+			await get_tree().physics_frame
+			if not cat.ground_move.slides: break
+			far[wet] += last.distance_to(cat.global_position)
+			last = cat.global_position
+	expect(far[1] > far[0] * 1.3, "a belly slide with soap goes %.1f m, without %.1f m" % [far[1], far[0]])
+	# shampoo
+	var bottle := Props.make(&"shampoo", Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(-0.6, 0.1, -1.7)), {"holds": "suds"}, false)
+	bottle.touch(&"cat")
+	await secs(2.5)
+	var suds := get_tree().get_nodes_in_group(&"mess").filter(func(n: Node) -> bool: return n is Puddle and (n as Puddle).kind == SoapSlide.SUDS)
+	if expect(not suds.is_empty(), "shampoo runs out"):
+		s.dry()
+		var at: Vector3 = (suds[0] as Node3D).global_position
+		await run_from(at + Vector3(-0.8, 0.01, 0), -PI * 0.5, 0.5)
+		on = await until(func() -> bool: return cat.slick > 0.3, 1.0)
+		bot.let_go_all()
+		expect(on, "and is slick, too")
+	expect(Props.all.filter(func(q: Prop) -> bool: return q.kind in SoapSlide.BOTTLES and q.holds == "suds").size() >= 4, "the bottles of the house hold it")
+	Bus.spells_end.emit(&"paused")
+	expect(cat.slick == 0.0, "a pause dries the paws")
+	# a piece that is taken while it flies
+	p.global_position = Vector3(-3, 0.05, 1)
+	s.shoot(p, Vector3(4, 0, 0))
+	await secs(0.1)
+	p.claim(&"test")
+	await secs(0.2)
+	expect(s._flying == null, "somebody takes it out of the air")
+	p.unclaim(&"test")
+	s.shoot(p, Vector3(4, 0, 0))
+	await secs(0.05)
+	p.queue_free()
+	await secs(0.3)
+	expect(s._flying == null, "or it is gone")
+
+
+# =====================================================================  what it costs
+
+func _cost() -> void:
+	var rows := {}
+	RugSurf.cost_usec = 0
+	await run_from(Vector3(1.42, 0.02, 4.75), 0.0, 0.25)
+	var n := 0
+	await until(func() -> bool: return hall().riding, 1.0)
+	RugSurf.cost_usec = 0
+	while hall().riding:
+		await get_tree().process_frame
+		n += 1
+	bot.let_go_all()
+	rows["carpet"] = RugSurf.cost_usec / 1000.0 / maxi(n, 1)
+	await secs(1.0)
+	var l: LampSwing = LampSwing.all[&"living"]
+	l.push(Vector3(3, 0, 0))
+	LampSwing.cost_usec = 0
+	for i in 60: await get_tree().physics_frame
+	rows["lamp"] = LampSwing.cost_usec / 60000.0
+	for k: String in rows:
+		print("  cost %s %.3f ms in a picture" % [k, rows[k]])
+		expect(rows[k] < 1.0, "%s costs less than 1 ms" % k)

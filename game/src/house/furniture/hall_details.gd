@@ -6,25 +6,31 @@ const P := preload("res://src/house/furniture/hall_parts.gd")
 
 
 static func rugs(root: Node3D) -> void:
+	# The runner. The cat can surf on it, see RugSurf: it needs points every few centimetres, so that it folds, and a back.
 	var k := Kit.new()
-	var f := Kit.put(1.42, 0, 1.69)
-	k.frame = f
 	var rust := Color("7a5143")
-	k.slab(Vector3(0.74, 0.009, 4.58), 0.012, Vector3(0, 0.0045, 0), P.m(k, &"carpet", rust), 0.001)
+	var dark := Color("333f3b")
+	var long := 4.58
+	var strip := func(x0: float, x1: float, z0: float, z1: float, y: float, color: Color, thick: float) -> void:
+		k.sheet(maxi(roundi((x1 - x0) / 0.14), 1), maxi(roundi((z1 - z0) / 0.024), 1), func(u: float, v: float) -> Vector3: return Vector3(lerpf(x0, x1, u), y - 0.004 * pow(absf(lerpf(z0, z1, v)) / long * 2.0, 60.0), lerpf(z0, z1, v)), Kit.HERE,
+			P.m(k, &"carpet", color), Vector2(x1 - x0, z1 - z0), thick)
 	for side: float in [-1.0, 1.0]:
-		k.box(Vector3(0.036, 0.001, 4.53), Vector3(side * 0.328, 0.0094, 0), P.m(k, &"carpet", P.CREAM), 0.0002)
-		k.box(Vector3(0.013, 0.001, 4.53), Vector3(side * 0.292, 0.0095, 0), P.m(k, &"carpet", Color("333f3b")), 0.0002)
-		k.box(Vector3(0.64, 0.001, 0.048), Vector3(0, 0.0095, side * 2.23), P.m(k, &"carpet", P.CREAM), 0.0002)
+		var cut: Array = [[0.2855, 0.2985, dark], [0.2985, 0.310, rust], [0.310, 0.346, P.CREAM], [0.346, 0.370, rust]]
+		for c: Array in cut: strip.call(minf(side * c[0], side * c[1]), maxf(side * c[0], side * c[1]), -long * 0.5, long * 0.5, 0.0095, c[2], 0.008)
+		strip.call(-0.310, 0.310, side * 2.23 - 0.024, side * 2.23 + 0.024, 0.0101, P.CREAM, 0.0)
 		for i in 44:
 			var x := -0.344 + i * 0.016
 			k.tube([Vector3(x, 0.006, side * 2.286), Vector3(x + 0.003, 0.004, side * 2.315), Vector3(x + sin(i * 1.8) * 0.006, 0.002, side * (2.333 + 0.004 * sin(i)))], 0.0014, Kit.HERE, P.m(k, &"cotton", P.CREAM), false, 0, 5)
+	strip.call(-0.2855, 0.2855, -long * 0.5, long * 0.5, 0.0095, rust, 0.008)
 	for motif in 13:
 		var z := -1.98 + motif * 0.33
-		var pts: Array = [Vector3(0, 0.010, z - 0.105), Vector3(0.115, 0.010, z), Vector3(0, 0.010, z + 0.105), Vector3(-0.115, 0.010, z), Vector3(0, 0.010, z - 0.105)]
+		var corner: Array = [Vector3(0, 0.010, z - 0.105), Vector3(0.115, 0.010, z), Vector3(0, 0.010, z + 0.105), Vector3(-0.115, 0.010, z)]
+		var pts := []
+		for i in 16: pts.append((corner[i / 4] as Vector3).lerp(corner[(i / 4 + 1) % 4], (i % 4) / 4.0))
+		pts.append(corner[0])
 		k.tube(pts, 0.004, Kit.HERE, P.m(k, &"carpet", P.CREAM.darkened(0.13)), false, 0, 5)
 		k.box(Vector3(0.035, 0.001, 0.035), Kit.put(0, 0.010, z, 45), P.m(k, &"carpet", Color("35463f")), 0.0002)
-	k.build(root, "WornRunner")
-	Kit.solid(root, Vector3(0.74, 0.014, 4.58), f * Kit.put(0, 0.007, 0), &"carpet", Mats.color("carpet", rust))
+	RugSurf.lay(root, Kit.put(1.42, 0, 1.69), k, Vector2(0.37, long * 0.5), "WornRunner", Mats.color("carpet", rust))
 	k = Kit.new()
 	k.frame = Kit.put(1.40, 0, 4.595)
 	k.slab(Vector3(0.92, 0.011, 0.53), 0.023, Vector3(0, 0.0055, 0), P.m(k, &"rubber", Color("302f2b")), 0.002)

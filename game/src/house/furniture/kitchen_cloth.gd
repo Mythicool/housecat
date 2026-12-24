@@ -55,10 +55,11 @@ static func blind(k: Kit, at: Transform3D, width: float, flat := 0.12, folds := 
 	k.box(Vector3(width, 0.022, 0.020), at * Kit.put(0, -0.008, -0.012), P.white(k), 0.002)
 
 
-## A flat woven rug with stripes and fringes. It lies along x.
+## A flat woven rug with stripes and fringes. It lies along x. The cat can surf on it, see RugSurf: that is why it has so many points and a back.
 static func runner(root: Node3D, at: Transform3D, long := 1.62, wide := 0.60) -> void:
 	var k := Kit.new()
-	k.frame = at
+	var turn := Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3.ZERO)          # x to z
+	k.frame = turn
 	var n := FastNoiseLite.new()
 	n.seed = 12
 	n.frequency = 1.1
@@ -71,20 +72,19 @@ static func runner(root: Node3D, at: Transform3D, long := 1.62, wide := 0.60) ->
 	for b: Array in bands:
 		var x0 := x
 		var x1: float = x + b[0] * long
-		var cells := clampi(int((x1 - x0) / 0.05), 1, 12)
+		var cells := clampi(ceili((x1 - x0) / 0.03), 1, 24)
 		k.sheet(cells, 10, func(u: float, v: float) -> Vector3:
 			var px := lerpf(x0, x1, u) - long * 0.5
 			var pz := (v - 0.5) * wide * (1.0 + 0.012 * n.get_noise_1d(px * 4.0))
-			return Vector3(px + 0.006 * n.get_noise_2d(pz * 5.0, 3.0), 0.0072 + 0.0035 * n.get_noise_2d(px * 3.0, pz * 3.0) - 0.004 * pow(absf(v * 2.0 - 1.0), 12.0), pz), P.HERE, P.m(k, &"linen", b[1], 2.5), Vector2(x1 - x0, wide))
+			return Vector3(px + 0.006 * n.get_noise_2d(pz * 5.0, 3.0), 0.0072 + 0.0035 * n.get_noise_2d(px * 3.0, pz * 3.0) - 0.004 * pow(absf(v * 2.0 - 1.0), 12.0), pz), P.HERE, P.m(k, &"linen", b[1], 2.5), Vector2(x1 - x0, wide), 0.0035)
 		x = x1
 	for s: float in [-1.0, 1.0]:
 		for i in 34:
 			var z := (i / 33.0 - 0.5) * wide * 0.985
 			var a := s * long * 0.5
 			k.tube([Vector3(a - s * 0.004, 0.007, z), Vector3(a + s * 0.028, 0.003, z + 0.008 * n.get_noise_1d(i * 5.0)), Vector3(a + s * 0.055, 0.0022, z + 0.018 * n.get_noise_1d(i * 9.0 + 40.0))], [0.0024, 0.0030, 0.0016], P.HERE, P.m(k, &"linen", base, 2.5), false, 0, 4)
-	k.build(root, "Runner", P.HERE, false)
-	var b := Kit.solid(root, Vector3(long, 0.009, wide), at * Kit.put(0, 0.0045, 0), &"carpet", Color(0.72, 0.62, 0.50))
-	b.set_meta("scratch", true)
+	var r := RugSurf.lay(root, at * turn.affine_inverse(), k, Vector2(wide, long) * 0.5, "Runner", Color(0.72, 0.62, 0.50), 0.009)
+	r.solid_.set_meta("scratch", true)
 
 
 static func _back(list: Array) -> Array:
