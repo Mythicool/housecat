@@ -8,8 +8,8 @@
 - `t_slapstick --only=careful` was a fault of the test. In the first second nothing hits Robin, and they slipped on a ball that `vanish()` had only hidden. The care of Robin is as it was.
 - `t_mind --only=scenes --list=stare,spared` is green since the salad bowl stands away from the mug (2734e89).
 - Two more tests were red by themselves: `t_props` left its camera in the living room, and the slow tail in `t_stunt` was measured by the clock of a busy computer.
-- Proof: `t_boot --ui --mind`, `t_goat --mind`, `t_run`, `t_toys` (sled, robin), `t_slapstick` (scene careful chase rodeo), `t_mind` (put_back wipe stare spared carry), `t_sim`, `t_props` (play hands), `t_stunt` (slow) ok.
-- Not run after the join: `t_ui`, `t_set`, `t_sound`, `t_shadows`, `t_gym`, exit and sway, the last part of `t_use`. The set was stopped at 10:39 to free the places. Speed was not measured again.
+- Proof: `t_boot --ui --mind`, `t_goat --mind`, `t_run`, `t_toys` (sled, robin), `t_slapstick` (scene careful chase rodeo), `t_mind` (put_back wipe stare spared carry), `t_sim`, `t_props` (play hands), `t_stunt` (slow), `t_ui --ui --mind` and `t_gym` (jumps random ways tight climb edges) ok.
+- Not run after the join: `t_set`, `t_sound`, `t_shadows`, the other parts of `t_gym`, exit and sway, the last part of `t_use`. The set was stopped at 10:39 to free the places. Speed was not measured again.
 - Lesson: `Prop.vanish()` hides a thing, it stays solid. Use `queue_free()` when it must be gone.
 
 ## 2026-12-24, G0b shared base for round two
