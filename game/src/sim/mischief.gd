@@ -47,6 +47,7 @@ func _happened(kind: StringName, what: Node, points: int, pos: Vector3) -> void:
 		if kind == &"spilled": thing = String(p.options.get("holds", {"milk_carton": "milk", "cereal_box": "corn flakes", "plant_pot": "soil"}.get(thing, thing)))
 		if p.slow_push: tags.append("slow")
 		if p.worst_hit > 4.3: tags.append("high")
+	elif what is Leaf: thing = {&"fridge": "refrigerator", &"washer_door": "washer"}.get(StringName((what as Leaf).sound), String((what as Leaf).sound))
 	var cat := World.cat as Cat
 	if cat and cat.zooming: tags.append("zoom")
 	var seen := who_sees(what if what is Node3D else cat)
@@ -66,6 +67,8 @@ static func who_sees(what: Node3D) -> int:
 	var cat := World.cat as Cat
 	if h == null or cat == null or what == null or not h.has_method(&"sees"): return 0
 	if h.get("activity") == &"sleep" or not (h.call(&"sees", cat) or h.call(&"sees", what)): return 0
+	var mind := h.get("mind") as HumanMind
+	if mind and mind.scene and mind.scene.id == &"stare" and h.call(&"sees", cat): return 2          # the whole world holds its breath, and the cat looks at the glass and at Robin
 	var to: Vector3 = (h.global_position + Vector3.UP * 1.3 - cat.global_position).normalized()
 	return 2 if h.call(&"sees", cat) and cat.view_dir().dot(to) > 0.80 and cat.global_position.distance_to(h.global_position) < 5.0 else 1
 

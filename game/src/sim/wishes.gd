@@ -114,7 +114,17 @@ func _did(verb: StringName, what: Node) -> void:
 			_place = "bed." if (what as Interact) and (what as Interact).prompt.contains("your bed") else name_
 			_slept = 0.0
 		_: hear("d:%s:%s" % [verb, name_] if name_ != "" else "d:%s" % verb)
-	if verb == &"sleep": _place = "floor"
+	if verb == &"sleep": _place = _place_here()
+
+
+## A cat may also lie down without the words on the screen. In the box is in the box.
+func _place_here() -> String:
+	for d: Dictionary in Plan.nests:
+		var to: Vector3 = (d.at as Transform3D).origin - _cat.global_position
+		var words := String(d.words).to_lower().trim_suffix(".")
+		var wide := 0.75 if words.ends_with("the bed") else 0.32
+		if absf(to.y) < 0.3 and Vector2(to.x, to.z).length() < wide: return "bed." if words.contains("your bed") else words.get_slice(" ", words.count(" "))
+	return "floor"
 
 
 func _process(dt: float) -> void:
