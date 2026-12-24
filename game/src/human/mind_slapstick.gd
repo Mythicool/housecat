@@ -72,12 +72,12 @@ func _on_the_floor(s: MindScene, a: Dictionary, c: Cat, here: bool) -> void:
 			human.motion.falls.jolt = 0.55
 			human.motion.face._blink = 0.17
 	Bus.prop_broke.connect(bang)
-	await s.wait(1.05)
+	await s.wait(0.90)
 	Bus.prop_broke.disconnect(bang)
 	if s.over: return
 	if here:
 		s.look(c)
-		await s.wait(1.15)
+		await s.wait(1.0)
 	var watched := here and mind.senses.seen and c.pose in [&"sit", &"loaf", &"lie"]
 	if s.over: return
 	s.tell(&"slip")
@@ -90,12 +90,13 @@ func _on_the_floor(s: MindScene, a: Dictionary, c: Cat, here: bool) -> void:
 		if not s.over: human.stop_play()
 	else:
 		if mind.cross() > 0.55: s.sound(&"sigh")
-		await s.say(&"slip_again" if a.count > 1 and randf() < 0.75 else &"slip_seen" if watched else &"slip")
+		s.say(&"slip_again" if a.count > 1 and randf() < 0.75 else &"slip_seen" if watched else &"slip", false)
+		await s.wait(0.85)                       # the last words come on the way up
 	if s.over: return
 	human.motion.face.pace = 6.6
 	s.look(null)
 	await s.order(human.stand, 6.0)
-	if not s.over and human.motion.posture == &"stand" and randf() < 0.7: await s.play(&"ouch", 1.5)
+	if not s.over and human.motion.posture == &"stand" and randf() < 0.5: await s.play(&"ouch", 1.3)
 
 
 ## The puddle that did it comes next.

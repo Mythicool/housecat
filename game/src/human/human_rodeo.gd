@@ -78,7 +78,7 @@ func tick(dt: float) -> void:
 	var hangs := c.mode == Cat.Mode.CLIMB and c.climb.on == human.solid
 	if hangs != climbs:
 		climbs = hangs
-		if hangs and human.mind: human.mind.want(&"claws", HumanMind.REACT, c, 2.0)
+		if hangs and human.mind: human.mind.want(&"claws", HumanMind.STERN, c, 2.0)
 	if hangs:
 		if not open and not on: c.climb.jump_off()
 		elif c.global_position.y - human.global_position.y > UP: _mount(c)

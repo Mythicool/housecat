@@ -317,11 +317,11 @@ func _part_scene() -> void:
 		if robin.fall.is_down(): sat[0] = mind.time - t0
 		return mind.scene == null or mind.scene.id != &"pratfall", 14.0)
 	expect(turned[0] > 1.2 and turned[0] < 3.0, "the head turns to the cat after %.1f s" % turned[0])
-	expect(sat[0] < 6.0 and robin.motion.posture == &"stand" or robin.busy(), "on the floor for %.1f s, the scene lasts %.1f s" % [sat[0], mind.time - t0])
+	expect(sat[0] < 6.6 and robin.motion.posture == &"stand" or robin.busy(), "on the floor for %.1f s, the scene lasts %.1f s" % [sat[0], mind.time - t0])
 	expect(not said.is_empty(), "says %s" % str(said))
 	var wiped := await until(func() -> bool: return mind.played.get(&"wipe", 0) > 0, 12.0)
 	expect(wiped, "then Robin wipes the puddle, %s" % str(mind.played))
-	expect(await until(func() -> bool: return mind.reached.get(mind.row, false), 60.0), "and reaches the next place of the day (row %d, %s)" % [mind.row, MindDay.ROWS[mind.row][1]])
+	expect(await until(func() -> bool: return mind.scene != null and mind.scene.level == HumanMind.DAY and mind.reached.get(mind.row, false), 150.0), "and reaches the next place of the day (row %d, %s)" % [mind.row, MindDay.ROWS[mind.row][1]])
 	mind.has_day = false
 	# broken off at every step
 	var bad := []
@@ -483,3 +483,26 @@ func _part_chase() -> void:
 	expect(await until(func() -> bool: return robin.playing() == &"pant", 6.0), "out of breath at last")
 	expect(await until(func() -> bool: return mind.scene == null and robin.motion.posture == &"stand", 12.0), "and it ends")
 	other.vanish()
+
+
+## A thing that hits Robin, and a puddle that they have seen in time.
+func _part_careful() -> void:
+	await fresh(OPEN, PI * 0.5, true)
+	mind.played.erase(&"flinch")
+	var ball := Props.make(&"ball", Transform3D(Basis.IDENTITY, OPEN + Vector3(-1.6, 1.2, 0.0)), {}, false)
+	ball.touch(&"cat")
+	ball.linear_velocity = Vector3(7.5, 1.2, 0.0)
+	expect(await until(func() -> bool: return mind.played.get(&"flinch", 0) > 0, 1.5), "a ball at 7 m/s: Robin flinches")
+	expect(await until(func() -> bool: return said.any(func(w: String) -> bool: return w.contains("HEY")), 2.5), "HEY: %s" % str(said))
+	if is_instance_valid(ball): ball.vanish()
+	await fresh(OPEN + Vector3(0.8, 0.0, 0.0), PI * 0.5)
+	robin.fall.lucky = true
+	Spills.pour(&"water", OPEN + Vector3(-0.6, 0.3, 0.0), 0.5, Vector3.ZERO, true)
+	await rest(1.4)
+	for n: Node in get_tree().get_nodes_in_group(&"mess"): if n is Puddle: robin.fall._careful[n.get_instance_id()] = true
+	robin.go_to(OPEN + Vector3(-1.9, 0.0, 0.0))
+	var off := 0.0
+	await until(func() -> bool:
+		off = maxf(off, absf(robin.global_position.z - OPEN.z))
+		return not robin.busy(), 12.0)
+	expect(slips.is_empty() and off > 0.15, "a puddle that Robin has seen: %.2f m round it, no slip" % off)

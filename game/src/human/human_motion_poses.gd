@@ -27,6 +27,7 @@ var now := PackedVector3Array()
 var base := Quaternion.IDENTITY
 var moving := false
 var t := 0.0
+var haste := 1.0                 ## how fast the clock of the present move runs. move() sets it back
 var _keys: Array = []            ## [time, pose, base]
 var _slope: Array[PackedVector3Array] = []
 var _turn_slope: Array[Vector4] = []
@@ -139,6 +140,7 @@ func move(keys: Array) -> void:
 	_keys = [[0.0, now.duplicate(), base]]
 	_keys.append_array(keys)
 	t = 0.0
+	haste = 1.0
 	moving = true
 	_slope.clear()
 	_hits.clear()
@@ -172,7 +174,7 @@ static func _between(a: float, b: float) -> float: return 2.0 * a * b / (a + b) 
 
 func tick(dt: float) -> void:
 	if not moving: return
-	t += dt
+	t += dt * haste
 	var k := _keys.size() - 1
 	if t >= _keys[k][0]:
 		now = (_keys[k][1] as PackedVector3Array).duplicate()

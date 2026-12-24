@@ -208,6 +208,7 @@ func get_up() -> void:
 	d[P.FREE][far] = 1.0
 	var e := body(0.842, 0.055, -0.24, -0.12, -0.05, 0.22)
 	motion.poses.move([[0.46, a, Quaternion.IDENTITY], [0.86, b, Quaternion.IDENTITY], [1.18, c, Quaternion.IDENTITY], [1.62, d, Quaternion.IDENTITY], [1.95, e, Quaternion.IDENTITY], [2.35, P.stand(), Quaternion.IDENTITY]])
+	motion.poses.haste = 1.12
 	long = 2.35
 	var now := motion.rig.ankle
 	_walk_in = [
@@ -262,7 +263,7 @@ func on(dt: float, p: PackedVector3Array, x: Transform3D) -> void:
 	else: _shock = 0.0
 	if kind == &"": return
 	var was := t
-	t += dt
+	t = motion.poses.t if kind == &"rise" and motion.poses.moving else t + dt
 	if turns > 0.0:                              # whole turns, so the arms are back where they were
 		var k := clampf((t - 0.16) / 1.36, 0.0, 1.0)
 		var go := TAU * turns * (k - 0.10 * sin(TAU * k) / TAU)
