@@ -265,10 +265,14 @@ func _throw() -> void:
 
 ## At the top the mug is upside down, and what is in it goes its own way.
 func _pour_soon(p: Prop) -> void:
+	var kind: Array = PropKinds.HOLDS.get(p.holds, [])
+	if not kind.is_empty() and Spills.LIQUIDS.has(kind[0]):          # a long tongue of it leaves the mug on the way up
+		var tone := (Spills.LIQUIDS[kind[0]][0] as Color).lerp(Color(0.62, 0.42, 0.24) if Spills.LIQUIDS[kind[0]][1] > 0.5 else Color.WHITE, 0.35)
+		for k in 5:
+			human.get_tree().create_timer(0.05 + 0.055 * k, false, true).timeout.connect(func() -> void:
+				if is_instance_valid(p) and not p.is_broken and not p.carried: Grains.toss(&"splash", p.center() + p.global_basis.y * 0.05, p.linear_velocity * (1.12 - 0.07 * k), 11, 0.9, tone))
 	human.get_tree().create_timer(0.24, false, true).timeout.connect(func() -> void:
 		if not is_instance_valid(p) or p.is_broken or p.carried or p.holds == "": return
-		var kind: Array = PropKinds.HOLDS.get(p.holds, [])
-		if not kind.is_empty() and Spills.LIQUIDS.has(kind[0]): Grains.burst(&"drops", p.center(), 26, 1.6, (Spills.LIQUIDS[kind[0]][0] as Color).lerp(Color.WHITE, 0.0 if Spills.LIQUIDS[kind[0]][1] > 0.5 else 0.5))
 		human.get_tree().create_timer(0.30, false, true).timeout.connect(func() -> void: if is_instance_valid(p) and not p.is_broken and p.holds != "": World.props.pour(p)))
 
 

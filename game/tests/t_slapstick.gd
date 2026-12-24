@@ -275,6 +275,29 @@ func _part_reasons() -> void:
 	await until(func() -> bool: return not robin.fall.holds(), 5.0)
 
 
+## The cat as a curling stone against the shins, flat on its belly and without bones. With the real keys, out of a run. Twice within a minute is a dare.
+func _part_shins() -> void:
+	if Tricks.me: Tricks.me.dares.unpack({"open": ["robin2"]})
+	for limp: bool in [false, true]:
+		await fresh(OPEN + Vector3(0.0, 0.0, -1.0), PI * 0.5)
+		cat.teleport(OPEN + Vector3(0.0, 0.02, 1.9), 0.0)
+		World.cam.yaw = 0.0
+		await rest(0.4)
+		hold("forward")
+		hold("run")
+		await until(func() -> bool: return cat.global_position.z < OPEN.z + (0.55 if limp else 0.75), 2.0)
+		var v := cat.ground_move.vel.length()
+		hold("flop" if limp else "sneak")
+		await until(func() -> bool: return not slips.is_empty(), 1.5)
+		for k: String in ["forward", "run", "sneak", "flop"]: release(k)
+		expect(not slips.is_empty() and slips[0][0] == &"cat", "%s at %.1f m/s against the shins: %s" % ["limp" if limp else "on its belly", v, str(slips)])
+		await until(func() -> bool: return not robin.fall.holds(), 5.0)
+		await rest(1.0)
+		if cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
+		cat.teleport(OPEN + Vector3(1.6, 0.02, 1.6), 0.0)
+	if Tricks.me: expect(Tricks.me.dares.done.has("robin2"), "twice in a minute, that was a dare")
+
+
 ## Numbers of the body over time.
 func _part_trace() -> void:
 	for kind: StringName in [&"sit", &"windmill"]:

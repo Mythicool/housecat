@@ -117,6 +117,7 @@ func _toaster() -> void:
 		await secs(0.8)
 	expect(far[1] < 1.0, "the stick turns the cat or steers it, not both: %.1f m/s with a flip, %.1f without" % [far[1], far[0]])
 	# a landing on it is a push, too
+	t._rest = 0.0
 	await secs(0.3)
 	cat.teleport(t.global_position + Vector3(0, 0.26, 0), 0.0)
 	cat.leap.fall(Vector3.ZERO, 0.0)
@@ -291,7 +292,7 @@ func _judge_place(b: ToyBody) -> void:
 func _sled() -> void:
 	var b := Sled.all[0]
 	expect(not b.awake and b.is_home(), "the box stands in the office")
-	await stand(Vector3(5.95, 0.02, -2.25), PI)
+	await stand(b.global_position + Vector3(-0.03, 0.02, -0.60), PI)
 	expect(words() == "Curl up in the box", "in front of it: %s" % words())
 	await press("use")
 	await secs(4.0)

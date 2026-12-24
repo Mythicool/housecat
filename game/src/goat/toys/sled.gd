@@ -33,6 +33,7 @@ var _paddle := 0.0
 var _lean := 0.0
 var _out := -9.0                ## when a cat has jumped out: it does not get in again by landing in it at once
 var _rowing := false
+var _jam := 0.0                 ## seconds of paddling without getting anywhere
 var nest: Nest
 
 
@@ -226,10 +227,20 @@ func _nap(cat: Cat) -> void:
 func get_off(cat: Cat) -> Vector3:
 	var v := linear_velocity
 	_out = Props.now()
-	var ahead := cat.wish.normalized() if cat.wish.length() > 0.3 else cat.ahead()
+	var ahead := _free_side(cat, cat.wish.normalized() if cat.wish.length() > 0.3 else cat.ahead())
 	_throw(cat, Vector3(v.x, 0, v.z) + ahead * 1.3 + Vector3.UP * 4.1, &"")           # faster than the box, or it lands in it again
 	linear_velocity = v * 0.8
 	return Vector3.ZERO
+
+
+## The side nearest to this one where no chair and no wall throws the cat back into the box.
+static func _free_side(cat: Cat, want: Vector3) -> Vector3:
+	for a: float in [0.0, 0.6, -0.6, 1.2, -1.2, 1.9, -1.9, 2.6, -2.6]:
+		var d := want.rotated(Vector3.UP, a)
+		var free := true
+		for y: float in [0.25, 0.48]: free = free and cat.ray(cat.global_position + Vector3.UP * y, cat.global_position + Vector3.UP * y + d * 0.95).is_empty()
+		if free: return d
+	return want
 
 
 func _throw(cat: Cat, v: Vector3, by: StringName) -> void:
@@ -303,6 +314,14 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 				_stroke()
 			var pull := maxf(sin(_phase * TAU), 0.0) * PULL * maxf(cos(off), 0.0) * minf(wish.length(), 1.0)
 			if flat.dot(ahead) < most: flat += ahead * pull * dt
+			# wedged between two things: a jerk of the whole cat, whichever way it wants to go
+			_jam = _jam + dt if flat.length() < 0.22 and absf(w.y) < 0.6 else 0.0
+			if _jam > 0.5:
+				_jam = 0.0
+				flat = wish.normalized() * 1.9
+				v.y = 1.7
+				w.y = signf(off if absf(off) > 0.1 else randf() - 0.5) * 3.5
+				_stroke()
 		else: w.y = move_toward(w.y, 0.0, 3.0 * dt)
 		var along := ahead * flat.dot(ahead)
 		var side := (flat - along).move_toward(Vector3.ZERO, (5.0 if rider else 1.5) * dt)

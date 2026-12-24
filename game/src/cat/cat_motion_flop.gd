@@ -12,6 +12,8 @@ const SOFT := [Vector3(-0.045, -0.125, 0.085), Vector3(-0.040, -0.130, -0.095), 
 
 const SPLAY := [Vector3(-0.075, -0.125, 0.105), Vector3(-0.062, -0.150, -0.070), Vector3(0.082, -0.120, 0.090), Vector3(0.056, -0.150, -0.095)]      ## the same when it lies
 
+const HIND := Vector2(-0.115, -0.040)      ## how far a paw goes ahead (-) and back (+) from its joint. More, and the skin between leg and belly becomes a sail
+const FRONT := Vector2(-0.100, 0.0)
 var cat: Cat
 var rig: CatMotionRig
 var paws: CatMotionPaws
@@ -233,8 +235,8 @@ func _in_joint(i: int, x: Transform3D, inv: Transform3D) -> void:
 	var side := -1.0 if i < 2 else 1.0
 	var a := inv * _p[i] - rig.root[i]
 	a.x = clampf(a.x * side, -0.035, 0.085) * side
-	a.y = minf(a.y, -0.105)                              # on its back the paws stay up in the air, like those of a sleeping cat
-	a.z = clampf(a.z, -0.115, 0.010) if i & 1 == 1 else clampf(a.z, 0.0, 0.150)
+	a.y = clampf(a.y, -0.16 if _down.y > 0.3 else -0.30, -0.105)                              # on its back the paws stay up in the air, like those of a sleeping cat
+	a.z = clampf(a.z, HIND.x, HIND.y) if i & 1 == 1 else clampf(a.z, FRONT.x, FRONT.y)
 	_p[i] = x * (rig.root[i] + a)
 
 

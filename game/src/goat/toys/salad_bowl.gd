@@ -46,7 +46,7 @@ static func steps() -> Array:
 		{"at": 728, "name": "Turning cats into soup", "run": func() -> void:
 			for b in all: if is_instance_valid(b): b.begin()},
 	]
-const LivingRoomTable := Vector3(-1.47, 0.0, 1.28)             ## between the mug, the books and the candle
+const LivingRoomTable := Vector3(-0.95, 0.0, 1.25)             ## away from the favourite mug: a cat must have room beside that
 
 
 static func place(at: Vector3, named: String) -> void:
@@ -147,7 +147,7 @@ func steer(cat: Cat, stick: Vector2, dt: float) -> void:
 func _squeeze(much: float) -> void:
 	var body: CatBody = World.cat.get_meta("body") if World.cat and World.cat.has_meta("body") else null
 	if body == null: return
-	var s := Vector3(1.0 + 0.10 * much, 1.0 - 0.04 * much, 1.0 - 0.32 * much)
+	var s := Vector3(1.0 + 0.24 * much, 1.0 - 0.10 * much, 1.0 - 0.32 * much)
 	var skel := body.skel
 	skel.set_bone_pose_scale(skel.find_bone("hips"), s)
 	skel.set_bone_pose_scale(skel.find_bone("neck1"), Vector3.ONE / s)

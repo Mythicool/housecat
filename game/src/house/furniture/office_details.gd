@@ -86,8 +86,8 @@ static func _bin(root: Node3D) -> void:
 
 
 static func boxes(root: Node3D) -> void:
-	_box(root, Kit.put(5.98, 0, -1.65), Vector3(0.58, 0.40, 0.55), true)
-	_box(root, Kit.put(5.16, 0, -1.44), Vector3(0.48, 0.34, 0.48), false)
+	_box(root, Kit.put(5.35, 0, -1.85), Vector3(0.58, 0.40, 0.55), true)                 # with a free way to the door
+	_box(root, Kit.put(6.26, 0, -1.36), Vector3(0.48, 0.34, 0.48), false)
 
 
 ## An open box is a thing of its own, a cat can ride in it: Sled.

@@ -21,7 +21,7 @@ static func list() -> void:
 	# Four crumples rest independently on the wastebasket's real nine-millimetre bottom.
 	for i in 4:
 		Plan.loose_thing(&"paper", Kit.put(3.88 + (-0.050 if i % 2 == 0 else 0.050), 0.009, -3.48 + (-0.050 if i < 2 else 0.050), i * 33.0), {"crumpled": true, "size": Vector3(0.064, 0.060, 0.064), "title": "discarded draft"})
-	Plan.loose_thing(&"book", Kit.put(5.16, 0.34855, -1.44, -11), {"size": Vector3(0.20, 0.025, 0.25), "title": "unpacking inventory"})
+	Plan.loose_thing(&"book", Kit.put(6.26, 0.34855, -1.36, -11), {"size": Vector3(0.20, 0.025, 0.25), "title": "unpacking inventory"})
 
 
 static func _desk() -> void:

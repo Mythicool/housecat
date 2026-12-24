@@ -2,6 +2,7 @@ class_name Grains
 extends MultiMeshInstance3D
 ## Many small bits that fly once and then lie there: soil, sugar, flakes, splinters, drops. The graphics card moves them, the processor only throws them once.
 ##   Grains.burst(&"glass_dust", at, 34, 1.5)                    splinters in all directions
+##   Grains.toss(&"splash", at, speed, 9, 0.5, tint)            thrown together in one direction, spread: metres per second that they differ
 ##   Grains.heap(&"soil", from, to_ground, 420, 0.13)            falls out of something and makes a heap
 ## Heaps are in the group "mess" and can be swept: clean(share).
 
@@ -15,6 +16,7 @@ const KINDS := {
 	&"lentils": [Color(0.78, 0.40, 0.18), Color(0.86, 0.50, 0.24), Vector3(0.0046, 0.0022, 0.0046), 0.6, 0.3, 0.0], &"corn": [Color(0.94, 0.70, 0.17), Color(0.97, 0.80, 0.30), Vector3(0.0074, 0.0052, 0.0066), 0.4, 0.4, 0.0],
 	&"nuts": [Color(0.55, 0.34, 0.18), Color(0.70, 0.47, 0.27), Vector3(0.0160, 0.0130, 0.0190), 0.6, 0.3, 0.0], &"shells": [Color(0.93, 0.85, 0.76), Color(0.84, 0.70, 0.62), Vector3(0.0170, 0.0060, 0.0150), 0.4, 0.4, 0.0],
 	&"buttons": [Color(0.66, 0.24, 0.20), Color(0.22, 0.35, 0.48), Vector3(0.0120, 0.0028, 0.0120), 0.35, 0.5, 0.0], &"drops": [Color(0.80, 0.86, 0.88), Color(0.92, 0.96, 0.97), Vector3(0.0040, 0.0040, 0.0040), 0.05, 0.5, 0.35],
+	&"splash": [Color(0.85, 0.85, 0.85), Color(1.0, 1.0, 1.0), Vector3(0.0170, 0.0170, 0.0170), 0.04, 0.6, 0.30],
 	&"crumbs": [Color(0.78, 0.55, 0.30), Color(0.88, 0.68, 0.42), Vector3(0.0034, 0.0026, 0.0030), 0.9, 0.1, 0.0], &"litter": [Color(0.80, 0.77, 0.72), Color(0.66, 0.63, 0.60), Vector3(0.0030, 0.0024, 0.0028), 0.95, 0.1, 0.0],
 	&"needles": [Color(0.12, 0.20, 0.09), Color(0.20, 0.27, 0.12), Vector3(0.0190, 0.0009, 0.0018), 0.7, 0.25, 0.0],
 	&"fluff": [Color(0.96, 0.95, 0.93), Color(0.78, 0.76, 0.73), Vector3(0.0070, 0.0018, 0.0034), 1.0, 0.0, 45.0],
@@ -40,17 +42,28 @@ static func burst(of: StringName, at: Vector3, count: int, speed: float, tint :=
 		var a := randf() * TAU
 		var up := randf_range(0.4, 2.0) * speed
 		var out := randf_range(0.15, 1.15) * speed
-		var v := Vector3(cos(a) * out, up, sin(a) * out)
-		var y := ground.under(at)
-		var flight := (v.y + sqrt(v.y * v.y + 19.6 * maxf(at.y - y, 0.0))) / 9.8
-		var end := at + Vector3(v.x, 0, v.z) * flight
-		var low := ground.under(end)
-		if low < y - 0.02:                       # over the edge: it falls on
-			flight = (v.y + sqrt(v.y * v.y + 19.6 * maxf(at.y - low, 0.0))) / 9.8
-			end = at + Vector3(v.x, 0, v.z) * flight
-		end.y = low + g._half_height()
-		g._put(i, end, at - end, flight, 0.0, tint)
+		g._throw(i, at, Vector3(cos(a) * out, up, sin(a) * out), ground, tint)
 	return g
+
+
+static func toss(of: StringName, at: Vector3, v: Vector3, count: int, spread: float, tint := Color.WHITE) -> Grains:
+	var g := _new(of, count, at)
+	var ground := _Ground.new(at + Vector3.UP * 0.05, 0.5)
+	for i in count: g._throw(i, at, v + Vector3(randfn(0.0, 0.5), randfn(0.0, 0.5), randfn(0.0, 0.5)) * spread, ground, tint)
+	return g
+
+
+## One of them flies from here with this speed until it meets the ground.
+func _throw(i: int, at: Vector3, v: Vector3, ground: _Ground, tint: Color) -> void:
+	var y := ground.under(at)
+	var flight := (v.y + sqrt(v.y * v.y + 19.6 * maxf(at.y - y, 0.0))) / 9.8
+	var end := at + Vector3(v.x, 0, v.z) * flight
+	var low := ground.under(end)
+	if low < y - 0.02:                       # over the edge: it falls on
+		flight = (v.y + sqrt(v.y * v.y + 19.6 * maxf(at.y - low, 0.0))) / 9.8
+		end = at + Vector3(v.x, 0, v.z) * flight
+	end.y = low + _half_height()
+	_put(i, end, at - end, flight, 0.0, tint)
 
 
 ## Falls from a place down to the ground and piles up. wide: radius of the heap, seconds: how long it pours, body: the height of a closed heap below the grains, compared with its radius (0 = only grains).

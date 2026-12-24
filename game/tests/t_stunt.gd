@@ -416,8 +416,9 @@ func _test_slow() -> void:
 		Engine.time_scale = slow
 		await bot.ticks(3)
 		var at := cat.stunt.limp.global_position
-		for i in range(CatMotionFlop.TAIL, CatMotionFlop.COUNT):            # the tail is kicked aside
-			m.limp._old[i] = m.limp._p[i] - cat.global_basis.x * 3.0 * slow / 60.0
+		for i in range(CatMotionFlop.TAIL, CatMotionFlop.COUNT):            # the tail is held aside and let go
+			m.limp._p[i] += cat.global_basis.x * 0.02 * (i - CatMotionFlop.TAIL)
+			m.limp._old[i] = m.limp._p[i] - cat.stunt.limp.linear_velocity * slow / 60.0
 		var before := m.limp._p[CatMotionFlop.COUNT - 1] - at
 		var gone := 0.0
 		for i in 5:
