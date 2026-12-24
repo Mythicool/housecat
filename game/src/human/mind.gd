@@ -12,7 +12,7 @@ signal beat                      ## scenes that wait look here if they can go on
 enum { DAY, CHORE, SMALL, REACT, STERN, STARE }              ## levels of scenes. A higher one breaks off a lower one
 const EACH := 0.2
 const FIRM: Array[StringName] = [&"feed", &"parcel", &"tv_on", &"tv_off"]                    ## parts of the day that nothing small breaks off
-const RECOVER := 1.0 / 300.0     ## patience that comes back in a second
+const RECOVER := 1.0 / 600.0     ## patience that comes back in a second
 
 var human: Human
 var senses: MindSenses

@@ -8,6 +8,8 @@ const SAYS := {&"broke": &"broke", &"spilled": &"spilled", &"fell": &"fell", &"t
 	&"record_hangs": &"record", &"scratch": &"record", &"piano": &"piano", &"typing": &"typing", &"letter_sent": &"letter", &"scratched": &"scratch", &"curtain_ring": &"curtain", &"curtain_claws": &"curtain", &"curtain_down": &"curtain",
 	&"paper": &"paper", &"paper_all": &"paper", &"opened": &"opened", &"drank": &"drank", &"robot_sock": &"robot"}
 const BODY_NOISE := {&"land": true, &"bump": true, &"claws": true, &"kick": true, &"scratch": true, &"paper": true, &"rattle": true}
+const QUIET_FOR := 55.0          ## seconds without seeing the cat, then Robin gets suspicious
+const ALONE: Array[StringName] = [&"call", &"shower", &"sleep", &"waking"]
 const QUIET: Array[StringName] = [&"watch", &"read", &"dream", &"eat", &"tree"]              ## parts of the day in which there is time for a cat
 
 const BED_LAMP := &"bed_right"
@@ -24,8 +26,9 @@ var _told_off := 0
 var _at_lap := 0.0
 var _close := 0.0
 var _meows := PackedFloat32Array()
+var _checked := 0.0              ## how loud the last noise was that Robin went to look for
 var _glance := 0.0
-var _heard := {}                 ## kind of a noise -> when Robin heard it last
+var _heard := {}                 ## kind of a noise -> [when Robin heard it last, how loud it was]
 
 
 func _init(of: HumanMind) -> void:
@@ -56,6 +59,7 @@ func watch(dt: float) -> void:
 	if _glance > 0.0:
 		_glance -= dt
 		if _glance <= 0.0 and not busy: human.look(null)
+	if mind.senses.unseen_for > QUIET_FOR and not busy and not mind.activity in ALONE and not (mind.scene and mind.scene.id in mind.FIRM) and door == null and mind.cool(&"quiet", 95.0): mind.want(&"quiet", mind.SMALL, c)
 	if not mind.senses.seen or c.mode == Cat.Mode.CARRIED: return
 	var far := c.global_position.distance_to(human.global_position)
 	var y := c.global_position.y
@@ -97,11 +101,19 @@ func on_noise(pos: Vector3, loud: float, kind: StringName, source: Node) -> void
 	if sees: mind.senses.notice(pos, 1.0)
 	if known or sees or kind == &"robot": return
 	var most := 0.42 if BODY_NOISE.has(kind) else 0.20
-	if mind.time - float(_heard.get(kind, -100.0)) < 60.0: most *= 2.0           # one gets used to a noise that comes again and again
+	var before: Array = _heard.get(kind, [-100.0, 0.0])
+	if mind.time - float(before[0]) < 60.0 and loud < float(before[1]) * 1.4: most *= 2.0           # one gets used to a noise that comes again and again, but not to a louder one
 	if mind.scene and mind.scene.level == mind.CHORE: most = maxf(most, 0.38)
-	if loud > 0.10: _heard[kind] = mind.time
+	if loud > 0.10: _heard[kind] = [mind.time, loud]
 	if World.args.has("trace"): print("    %6.1f  hears %s, %.2f, %s from %s" % [mind.time, kind, loud, pos.snappedf(0.1), source.name if is_instance_valid(source) else &"-"])
-	if loud > most and mind.activity != &"call" and mind.cool(&"check", 20.0): mind.want(&"check", mind.REACT, {"what": null, "pos": pos, "kind": kind})
+	var again := 20.0 if loud < _checked * 1.4 else 3.0                          # a bang after a small noise is something new
+	if mind.activity == &"call":
+		again = 45.0                                                             # "One moment, please. The cat."
+		most = maxf(most, 0.17)
+	if loud > most and mind.cool(&"check", again):
+		_checked = loud
+		if mind.activity == &"call": mind.speak(&"call_noise")
+		mind.want(&"check", mind.REACT, {"what": null, "pos": pos, "kind": kind})
 	elif loud > 0.10 and (mind.scene == null or mind.scene.level < mind.CHORE) and mind.cool(&"look_up", 15.0): mind.want(&"look_up", mind.SMALL, {"what": null, "pos": pos, "kind": kind})
 
 
@@ -185,6 +197,27 @@ func greet(s: MindScene) -> void:
 	s.mood(&"happy" if mind.cross() < 0.5 else &"rest")
 	await s.say(&"greet")
 	if mind.senses.near_cat(1.8) and mind.love > 0.45 and mind.cool(&"pet", 40.0): await pet(s)
+
+
+## Nothing was heard and nothing was seen for a while. That is never good: Robin goes to look what the cat is doing.
+func quiet(s: MindScene) -> void:
+	var c := cat()
+	await s.say(&"quiet", false)
+	await s.wait(0.8)
+	s.tell(&"notice")
+	if not await s.near(c.global_position, 1.7) or s.over: return
+	s.look(c)
+	if not mind.senses.seen:
+		await _look_round(s, c.global_position)
+		if not mind.senses.seen:
+			if not s.over: await s.say(&"name")
+			return
+	await s.wait(1.6)
+	if s.over: return
+	if c.pose in [&"sleep", &"loaf", &"lie", &"sit"] and randf() < 0.4 + 0.4 * mind.love: await mind.acts.call(mind.one_of([[&"cute", 1.0], [&"photo", 1.0], [&"pet", 1.0]]), s)
+	else:
+		await s.say(&"quiet_seen")
+		await s.wait(1.5)
 
 
 func answer(s: MindScene) -> void:
