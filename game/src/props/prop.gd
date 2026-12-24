@@ -18,7 +18,8 @@ var look: PropLooks.Look
 var who: StringName = &""        ## who moved it last: cat, human, or nothing
 var who_time := -100.0           ## seconds of the game clock
 var slow_push := false           ## the cat pushed it slowly and with intent
-var carried := false             ## in the mouth of the cat or in a hand
+var carried := false             ## in the mouth of the cat, in a hand, or claimed by somebody else: nobody takes it, pushes it on purpose or puts it away
+var claimed_by: StringName = &"" ## see claim
 var is_broken := false
 var worst_hit := 0.0             ## hardest hit so far, for the tests
 
@@ -33,6 +34,7 @@ var _area := 0.0
 var _fill: MeshInstance3D
 var _throws: Array[MeshInstance3D] = []       ## the meshes that throw its shadow
 var _throws_now := true
+var _before := {}                ## what claim has found, unclaim gives it back
 
 
 func setup(of_kind: StringName, o: Dictionary) -> void:
@@ -142,6 +144,35 @@ func touch(by: StringName, slowly := false) -> void:
 	slow_push = slowly
 	if freeze and not carried: freeze = false
 	sleeping = false
+
+
+## It belongs to somebody for a while: mouth, static, catnip, tablecloth ... From now on that one may change layers, freeze, gravity and damping as it likes, and nobody else can take it
+## (carried is true: mouth, paw, Robin and the robot leave it alone). False: it is broken, in a hand, or belongs to somebody else.
+func claim(by: StringName) -> bool:
+	if claimed_by == by: return true
+	if claimed_by != &"" or carried or is_broken or is_queued_for_deletion(): return false
+	claimed_by = by
+	_before = {"collision_layer": collision_layer, "collision_mask": collision_mask, "freeze_mode": freeze_mode, "freeze": freeze, "gravity_scale": gravity_scale, "linear_damp": linear_damp,
+		"angular_damp": angular_damp, "physics_interpolation_mode": physics_interpolation_mode, "at": global_transform}
+	carried = true
+	return true
+
+
+## Gives it back to the house as it was found, in the room where it is now. A thing that was moved is not frozen any more, so it falls. Call touch(&"cat") afterwards when the cat is the reason.
+func unclaim(by: StringName) -> void:
+	if claimed_by != by or by == &"": return
+	claimed_by = &""
+	carried = false
+	var was := _before
+	_before = {}
+	var at: Transform3D = was.at
+	was.erase("at")
+	if at.origin.distance_to(global_position) > 0.01 or at.basis.y.dot(global_basis.y) < 0.999: was.freeze = false
+	if is_broken: return
+	for k: String in was: set(k, was[k])
+	Props.follow_room(self)
+	reset_physics_interpolation()
+	if not freeze: sleeping = false
 
 
 func by_cat() -> bool:

@@ -11,8 +11,6 @@ var cat: Cat
 var motion: CatMotion
 var near: Prop                   ## what it would take now, for the prompts
 var _hold := Transform3D.IDENTITY
-var _layer := 0
-var _mask := 0
 var _wait := 0.0
 var _look := 0                   ## ticks until it looks for a thing again
 var _q := PhysicsShapeQueryParameters3D.new()
@@ -125,11 +123,9 @@ func take(p: Prop) -> void:
 func _grab(p: Prop) -> void:
 	if not is_instance_valid(p) or p.is_broken or p.carried or p.center().distance_to(cat.global_position) > 0.6 or not _is_open(p): return
 	p.touch(&"cat")
-	p.carried = true
+	if not p.claim(&"mouth"): return
 	p.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	p.freeze = true
-	_layer = p.collision_layer
-	_mask = p.collision_mask
 	p.collision_layer = 0
 	p.collision_mask = 0
 	# the longest side hangs across the mouth
@@ -149,13 +145,8 @@ func drop(push := Vector3.ZERO) -> void:
 	var p: Prop = cat.holding as Prop if is_instance_valid(cat.holding) else null
 	cat.holding = null
 	if p == null: return
-	Props.follow_room(p)
-	p.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
-	p.collision_layer = _layer
-	p.collision_mask = _mask
-	p.carried = false
+	p.unclaim(&"mouth")
 	p.freeze = false
-	p.reset_physics_interpolation()
 	p.linear_velocity = cat.velocity * 0.7 + push
 	p.touch(&"cat")
 	p.add_collision_exception_with(cat)
