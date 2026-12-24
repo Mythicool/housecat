@@ -170,6 +170,10 @@ func is_blocked(p: Vector3, but: Array[RID] = []) -> bool:
 	return not cat.space.intersect_shape(_thin, 1).is_empty()
 
 
+## What stands there, after is_blocked() was true: {collider_id, normal, point ..}, or {}.
+func blocker() -> Dictionary: return cat.space.get_rest_info(_thin)
+
+
 ## Is something solid in the middle of the body? For the pull over an edge, where the cat is close to everything.
 func is_run_through(middle: Vector3, but: Array[RID]) -> bool:
 	_core.transform.origin = middle

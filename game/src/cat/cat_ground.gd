@@ -102,14 +102,39 @@ func tick(dt: float) -> void:
 	if slides:
 		_slide(dt)
 		return
-	_intend(dt)
-	if cat.mode != Cat.Mode.GROUND: return      # it went over an edge or hopped up
-	_turn(dt)
-	_drive(dt)
+	if cat.bite.braces(): _tug(dt)
+	else:
+		_intend(dt)
+		if cat.mode != Cat.Mode.GROUND: return      # it went over an edge or hopped up
+		_turn(dt)
+		_drive(dt)
 	if not _travel(dt): return                  # no floor any more
 	_sense(dt)
 	if not cat.acts.is_placed(): _keep_out(dt)
 	if cat.mode == Cat.Mode.GROUND: _report(dt)
+
+
+## The teeth hold something heavy: the face stays with it, and the legs push into any direction, mostly backwards. Without a wish the paws only hold as much as they can, and the thing drags the cat along.
+func _tug(dt: float) -> void:
+	_go = 0.0
+	blocked = 0.0
+	var to := cat.bite.anchor() - cat.global_position
+	_face = Vector3(to.x, 0.0, to.z).normalized()
+	var whirl := cat.bite.whirl_speed()
+	if whirl != 0.0:
+		cat.turn = move_toward(cat.turn, whirl, 40.0 * dt)
+		cat.yaw = wrapf(cat.yaw + cat.turn * dt, -PI, PI)
+		cat.basis = Basis(Vector3.UP, cat.yaw)
+		vel = vel.move_toward(Vector3.ZERO, 14.0 * dt)
+		cat.skid = move_toward(cat.skid, 0.5, dt * 6.0)
+		return
+	_turn(dt, 8.0)
+	var goal := cat.wish * (3.2 if cat.running or cat.zooming else 1.5) * cat.full_pace()
+	if cat.sneaking: goal *= 0.3
+	var hold := 16.0 if goal != Vector3.ZERO else 4.2
+	hold = lerpf(hold, 1.3, clampf(cat.slick, 0.0, 1.0))
+	vel = vel.move_toward(goal, hold * dt)
+	cat.skid = move_toward(cat.skid, 0.6 * cat.bite.strain, dt * 6.0)
 
 
 # --- flat on the belly ---
@@ -539,7 +564,7 @@ func _feel_roof(p: Vector3, fwd: Vector3, dt: float) -> void:
 ## Nose and rump stay out of walls: they push the body away.
 func _keep_out(dt: float) -> void:
 	var h := lerpf(0.21, 0.085, cat.crouch)
-	var a := _probe(Cat.NOSE, 0.05, h, true)
+	var a := _probe(Cat.NOSE, 0.05, h, true) if not cat.bite.on else Vector3.ZERO          # the nose is where the teeth are
 	var thing: Object = _probed
 	var at := _probed_at
 	if a != Vector3.ZERO and cat.crouch < 0.9 and _probe(Cat.NOSE, 0.05, 0.085, false) == Vector3.ZERO:
@@ -593,6 +618,7 @@ func _report(dt: float) -> void:
 	cat.side = vel.dot(Vector3(-fwd.z, 0.0, fwd.x))
 	if cat.recover > 0.0: cat.recover = maxf(cat.recover - dt / cat.leap.recover_time, 0.0)
 	var way := absf(cat.speed) + absf(cat.turn) * 0.045               # paws also step when the cat turns on the spot
+	if cat.bite.braces() and cat.wish != Vector3.ZERO: way += 0.9 * cat.bite.strain                # and scrape when something does not come
 	if way < 0.05: return
 	var v := absf(cat.speed)
 	cat.stride = fposmod(cat.stride + way * dt / stride_length(v), 1.0)

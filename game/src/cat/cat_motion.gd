@@ -180,12 +180,15 @@ func _process(delta: float) -> void:
 	gait.sway(shape)
 	_swing(shape, goal, dt)
 	face.look(dt, x, inv, shape)
+	if _teeth > 0.0: _reach_for_it(inv)
 	rig.trunk(shape, paws.place, paws.held, dt)
+	if _teeth > 0.0 and not is_limp: _bite_it(inv)
 	if is_limp: limp.place_paws(inv)
 	acts.after_trunk(poses.now, dt)
 	_legs()
 	if not is_limp: tail.tick(dt, cat, rig, x, inv, shape)
 	if is_limp: limp.hang(inv, tail.ids)
+	if is_limp and _teeth > 0.0: _bite_it(inv)
 	rig.write(tail.ids, root_x, dt)
 	face.tick(dt, x, shape)
 	if is_limp: limp.stare(body, x)
@@ -293,6 +296,7 @@ func _watch(dt: float) -> void:
 func _ride(goal: PackedVector3Array, dt: float) -> void:
 	var v := cat.velocity if cat.mode == Cat.Mode.RIDE else Vector3.ZERO
 	var push := Vector3.ZERO
+	_watch_teeth(dt)
 	if cat.mode == Cat.Mode.FLOAT: _free.fill(1)
 	if cat.mode == Cat.Mode.RIDE:
 		_free.fill(1)
@@ -307,6 +311,45 @@ func _ride(goal: PackedVector3Array, dt: float) -> void:
 	goal[P.HEAD].z += clampf(_push.x * 0.014, -0.2, 0.2)
 	goal[P.EARS] = goal[P.EARS].lerp(Vector3(-0.85, -0.6, -0.5), fast)
 	goal[P.FACE].x = maxf(goal[P.FACE].x, 0.30 * fast)
+
+
+# --- the teeth hold something (CatBite) ---
+
+var _teeth := 0.0                                ## 0..1
+var _bite_at := Vector3.ZERO                     ## world
+
+func _watch_teeth(dt: float) -> void:
+	_teeth = move_toward(_teeth, 1.0 if cat.bite.on else 0.0, dt / 0.09)
+	if cat.bite.on: _bite_at = cat.bite.anchor_now()
+
+
+## The body comes to the thing as far as the neck is too short: chest down for something on the floor, back and rump low when it pulls.
+func _reach_for_it(inv: Transform3D) -> void:
+	if is_limp or title == &"air" or title == &"climb": return
+	var k := _teeth
+	var at := inv * _bite_at
+	var pull := cat.bite.strain * k
+	var low := smoothstep(0.17, 0.04, at.y) * k
+	shape[P.HIPS] += Vector3(0.0, -0.034 * pull - 0.012 * low, 0.030 * pull)
+	shape[P.TURN].x -= 0.24 * low
+	shape[P.NECK].x -= 0.35 * low
+	shape[P.NECK].y -= 0.30 * low
+	shape[P.EARS] = shape[P.EARS].lerp(Vector3(-0.7, -0.5, -0.2), pull)
+	shape[P.TAIL_UP] = shape[P.TAIL_UP].lerp(Vector3(-0.25, 0.1, 0.4), pull)
+	shape[P.LOOK].y *= 1.0 - k
+	var far := at - (rig.neck_at + Vector3(0.0, 0.0, -0.17))        # the neck of the picture before
+	shape[P.HIPS] += Vector3(clampf(far.x, -0.05, 0.05), 0.0, clampf(far.z, -0.07, 0.05)) * k * 0.7
+
+
+## Muzzle on the thing: the head looks at it and the neck stretches there.
+func _bite_it(inv: Transform3D) -> void:
+	var at := inv * _bite_at
+	var d := (at - rig.neck_at).normalized()
+	var up := (rig.chest * Vector3.UP).lerp(rig.head * Vector3.UP, 0.5)
+	up = (up - d * up.dot(d)).normalized()
+	if up == Vector3.ZERO: return
+	rig.head = rig.head.slerp(Basis.looking_at(d, up).get_rotation_quaternion(), _teeth)
+	rig.stretch_neck(at - rig.head * Vector3(0.0, -0.014, -0.080), _teeth)
 
 
 ## A mattress pushes the body together for a moment.

@@ -305,7 +305,7 @@ func _mouth(dt: float, p: PackedVector3Array) -> void:
 	var talk := _meow_curve()
 	var hiss := clampf(m.mood_scared * m.mood_annoyed * 2.0 - 0.6, 0.0, 1.0)
 	var grip := 0.16 if is_instance_valid(cat.holding) else 0.0
-	body.jaw = clampf(maxf(maxf(p[P.FACE].y, talk * 0.42), maxf(hiss * 0.6, grip)), 0.0, 1.0)
+	body.jaw = clampf(maxf(maxf(maxf(p[P.FACE].y, talk * 0.42), maxf(hiss * 0.6, grip)), cat.wanted_look("jaw")), 0.0, 1.0)
 	body.tongue = clampf(p[P.FACE].z, 0.0, 1.0)
 
 
@@ -320,4 +320,4 @@ func _breathe(dt: float) -> void:
 	var rate := lerpf(0.33 if cat.pose == &"sleep" else 0.42, 1.9, effort) + 0.6 * fright
 	_breath = fposmod(_breath + rate * dt, 1.0)
 	var b := smoothstep(0.0, 0.42, _breath) * (1.0 - smoothstep(0.46, 0.98, _breath))
-	body.breath = clampf(b * lerpf(0.72, 1.0, effort) + purring() * 0.10 * sin(_t * 157.0), 0.0, 1.0)
+	body.breath = clampf(maxf(b * lerpf(0.72, 1.0, effort) + purring() * 0.10 * sin(_t * 157.0), cat.wanted_look("breath")), 0.0, 1.0)

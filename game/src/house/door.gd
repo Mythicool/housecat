@@ -152,6 +152,13 @@ func shove(at: Vector3, impulse: Vector3) -> void:
 	_goal = -1.0
 
 
+## Teeth pull at it (CatBite). more: radians per second.
+func pull(more: float) -> void:
+	if locked: return
+	speed = clampf(speed + more, -5.0, 5.0)
+	_goal = -1.0
+
+
 func _physics_process(delta: float) -> void:
 	var before := angle
 	if _goal >= 0.0:
@@ -160,7 +167,7 @@ func _physics_process(delta: float) -> void:
 			angle = _goal
 			speed = 0.0
 			_goal = -1.0
-	elif not locked: _feel_cat(delta)
+	elif not locked and not (World.cat is Cat and (World.cat as Cat).bite.what == self): _feel_cat(delta)
 	if speed == 0.0 and angle == before: return
 	angle += speed * delta
 	if angle < 0.0:

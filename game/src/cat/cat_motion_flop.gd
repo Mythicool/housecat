@@ -195,6 +195,7 @@ func _step(x: Transform3D, dt: float) -> void:
 	var neck := x * rig.neck_at
 	_p[HEAD] += x.basis * (rig.neck_at + Vector3(0.0, 0.020, -0.085) - inv * _p[HEAD]) * (46.0 * dt * dt)
 	var free := _p[HEAD]
+	if cat.bite.on: _p[HEAD] = cat.bite.anchor() + (neck - cat.bite.anchor()).normalized() * 0.08          # it holds on with its teeth
 	_leash(HEAD, neck, 0.094, 0.070)
 	var ahead := inv * _p[HEAD]
 	if ahead.z > rig.neck_at.z - 0.020: _p[HEAD] = x * Vector3(ahead.x, ahead.y, rig.neck_at.z - 0.020)

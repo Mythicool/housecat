@@ -164,6 +164,34 @@ func shove(at: Vector3, impulse: Vector3) -> void:
 	_wake()
 
 
+## Where a place of the cloth is now. p: in the space of the curtain, at rest.
+func cloth_at(p: Vector3) -> Vector3:
+	var i := clampi(roundi((p.x / wide + 0.5) * (COLUMNS - 1)), 0, COLUMNS - 1)
+	var low := clampf(-p.y / high, 0.0, 1.0)
+	return global_transform * (p + Vector3(_x[i].x * low, -_slip[i], _x[i].y * low))
+
+
+func cloth_v(p: Vector3) -> Vector3:
+	var i := clampi(roundi((p.x / wide + 0.5) * (COLUMNS - 1)), 0, COLUMNS - 1)
+	return global_basis * (Vector3(_v[i].x, 0.0, _v[i].y) * clampf(-p.y / high, 0.0, 1.0))
+
+
+## Teeth hold it at p (space of the curtain) and pull with force (newtons, world). The rings go off one after the other.
+func pull(at: Vector3, force: Vector3, dt: float, p: Vector3) -> void:
+	if _falls: return
+	_wake()
+	var d := global_basis.inverse() * force
+	var c := (p.x / wide + 0.5) * (COLUMNS - 1)
+	var low := maxf(clampf(-p.y / high, 0.0, 1.0), 0.3)
+	for i in COLUMNS: _v[i] = (_v[i] + Vector2(d.x, d.z) * exp(-pow((i - c) * 0.45, 2.0)) * 1.6 / low * dt).limit_length(5.0)
+	_claw = Vector4(clampf(p.x / wide + 0.5, 0.0, 1.0), clampf(-p.y / high, 0.0, 1.0), move_toward(_claw.z, 1.0, dt * 7.0), 0)
+	_stress += dt * clampf(force.length() / 28.0, 0.0, 2.0) * 2.3
+	if _stress > 1.0:
+		_stress = 0.0
+		_pop(c)
+		Sfx.play(&"tear_cloth", at, -12.0, 1.4)
+
+
 func _wake() -> void:
 	_awake = true
 	_calm = 0.0

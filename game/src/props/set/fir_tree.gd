@@ -325,6 +325,14 @@ func shove(at: Vector3, impulse: Vector3) -> void:
 	_speed += Vector2(impulse.x, impulse.z) * high * 0.16
 
 
+## Teeth pull at the garland. force: newtons, flat, a cat has 28. After two or three seconds of it the tree comes, to the side where the cat stands.
+func pull(at: Vector3, force: Vector3, dt: float) -> void:
+	wake()
+	_by_cat = true
+	var beat := 1.0 + 0.35 * sin(_time * 3.6)                # a cat pulls in jerks, and that works the stand loose
+	_speed += Vector2(force.x, force.z) * (0.265 * beat * clampf(at.y - global_position.y + 0.55, 0.6, 1.3) * dt)
+
+
 func wake() -> void:
 	_awake = true
 	_calm = 0.0

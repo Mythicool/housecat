@@ -98,7 +98,7 @@ func _over() -> void:
 	var tell: Callable = how.get("on_end", Callable())
 	how = {}
 	cat.motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
-	cat.stunt.spin.let_go()
+	if cat.stunt.spin.pace <= 0.0: cat.stunt.spin.let_go()       # a launch has given it a new spin already
 	if tell.is_valid(): tell.call()
 
 

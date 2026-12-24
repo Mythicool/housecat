@@ -81,6 +81,7 @@ var acts: CatActs
 var finder: CatFinder
 var stunt: CatStunt
 var floating: CatFloat
+var bite: CatBite
 var cost_usec := 0               ## time spent in the last tick, for the tests
 var rescues := 0                 ## how often the cat had to be put back, because it was lost or stuck inside of something
 var _jump_wait := 0.0
@@ -120,6 +121,8 @@ func _init() -> void:
 	finder = CatFinder.new(self)
 	stunt = CatStunt.new(self)
 	floating = CatFloat.new(self)
+	bite = CatBite.new(self)
+	add_child(bite)
 	Bus.spells_end.connect(func(_why: StringName) -> void: float_off())
 
 
@@ -150,6 +153,7 @@ func do_verb(verb: StringName, what: Node = null) -> bool:
 
 
 func teleport(pos: Vector3, to_yaw := 0.0) -> void:
+	bite.let_go(&"gone")
 	stunt.stop()
 	acts.stop()
 	climb.let_go()
@@ -166,6 +170,7 @@ func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 
 ## A human picks the cat up. at: place of the cat in the space of by.
 func carry(by: Node3D, at := Transform3D.IDENTITY) -> void:
+	bite.let_go(&"spell")
 	stunt.stop()
 	acts.stop()
 	climb.let_go()
@@ -419,6 +424,7 @@ func _ground_pose() -> StringName:
 	if recover > 0.0 and v < 1.2: return &"land"
 	if skid > 0.35 and Vector2(speed, side).length() > 1.0: return &"skid"
 	if stalking: return &"stalk"
+	if bite.braces() and (bite.strain > 0.35 or bite.spinning > 0.2): return &"skid"
 	if v < 0.06 and absf(turn) < 0.5: return gesture if gesture != &"" else &"stand"
 	if sneaking or crouch > 0.6: return &"sneak"
 	# a small overlap, so the pose does not flicker between two gaits

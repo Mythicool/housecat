@@ -1,6 +1,6 @@
 class_name CatMouth
 extends Node3D
-## The mouth of the cat (node "Mouth"). Key "mouth": picks up a small thing in front of the nose, and puts it down again. A thing next to a human's feet is a gift.
+## The mouth of the cat (node "Mouth"). A tap on the key "mouth" (held: CatBite): picks up a small thing in front of the nose, and puts it down again. A thing next to a human's feet is a gift.
 
 signal took(what: Prop)
 signal dropped(what: Prop, at: Vector3)
@@ -13,6 +13,7 @@ var near: Prop                   ## what it would take now, for the prompts
 var _hold := Transform3D.IDENTITY
 var _wait := 0.0
 var _look := 0                   ## ticks until it looks for a thing again
+var _key := -1.0                 ## seconds that the key is down with nothing in the mouth, -1 = up. Longer than CatBite.HOLD is a bite
 var _q := PhysicsShapeQueryParameters3D.new()
 
 ## Bends down for a moment, like a short bite. CatActs walks to spot, then calls begin, tick and end.
@@ -63,10 +64,32 @@ func _physics_process(dt: float) -> void:
 		near = _find()
 	elif not is_instance_valid(near): near = null
 	if is_instance_valid(cat.holding) and cat.holding is Prop: Props.follow_room(cat.holding)
+	_keys(dt, press)
+
+
+## With something in the mouth the key drops it at once. Else a tap takes, and a long press bites, or takes when there is nothing to bite.
+func _keys(dt: float, press: bool) -> void:
 	if press:
-		_wait = 0.25
-		if cat.holding: drop()
-		elif near: take(near)
+		if cat.holding:
+			_wait = 0.25
+			drop(_swing())
+			return
+		_key = 0.0
+	if _key < 0.0 or cat.bite.on:
+		if cat.bite.on: _key = -1.0
+		return
+	_key += dt
+	if Input.is_action_pressed(&"mouth") and _key <= CatBite.HOLD + 0.03: return
+	_key = -1.0
+	_wait = 0.25
+	if is_instance_valid(near) and cat.listening(): take(near)
+
+
+## Dropped out of a fast turn or a run it flies a little.
+func _swing() -> Vector3:
+	var fast := absf(cat.turn)
+	if fast < 5.0: return Vector3.ZERO
+	return cat.global_basis.x * -signf(cat.turn) * fast * 0.45 + Vector3.UP * 1.2
 
 
 func _process(_delta: float) -> void:

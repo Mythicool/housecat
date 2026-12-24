@@ -159,6 +159,16 @@ func pry(strength := 1.0) -> void:
 	if not locked: _give(strength * (0.65 if slides else 1.6))
 
 
+## Teeth pull at it (CatBite), a little in every tick. more: radians or metres per second. No latch: the teeth have their own way to get it open.
+func pull(more: float) -> void:
+	if locked: return
+	if _goal >= 0.0: more *= 0.25
+	speed = clampf(speed + more, -1.6 if slides else -4.5, 1.6 if slides else 4.5)
+	_held = false
+	last_touch = &"cat"
+	set_physics_process(true)
+
+
 func _give(more: float) -> void:
 	if _goal >= 0.0: more *= 0.25                       # a hand holds it
 	elif value == 0.0 and (more <= 0.0 or more < latch): return

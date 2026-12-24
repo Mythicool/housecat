@@ -347,6 +347,12 @@ func pop(flat: Vector3) -> void:
 	coyote = 0.2
 
 
+## The teeth pull a falling cat.
+func tug(dv: Vector3) -> void:
+	_v += Vector3(dv.x, 0.0, dv.z)
+	_vy += dv.y
+
+
 ## Seconds since the paws had something to push against.
 func flight() -> float: return _t
 

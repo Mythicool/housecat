@@ -155,6 +155,11 @@ func _go_limp(v: Vector3, w: Vector3) -> void:
 	Bus.cat_did.emit(&"flop", null)
 
 
+## The cat hangs on its teeth (CatBite): the bones go, the speed stays.
+func hang_on(v: Vector3) -> void:
+	if cat.mode != Cat.Mode.FLOP and cat.mode != Cat.Mode.CARRIED: _go_limp(v, Vector3.ZERO)
+
+
 ## Middle and turn of the trunk, as it is drawn now.
 func _trunk() -> Transform3D:
 	var x := cat.global_transform.orthonormalized() * Transform3D(Basis(spin.q), CatMotionAir.MID - spin.q * CatMotionAir.MID)
