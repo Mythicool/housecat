@@ -201,6 +201,12 @@ func _turn_over() -> void:
 		return
 	var q := spin.q_was.slerp(spin.q, Engine.get_physics_interpolation_fraction())
 	root_x = Transform3D(Basis(q), CatMotionAir.MID - q * CatMotionAir.MID)
+	if cat.global_position.y < 1.8 or cat.mode == Cat.Mode.FLOP: return
+	# under the ceiling a cat on its head needs more room above its middle than one on its paws
+	var m := cat.global_transform * CatMotionAir.MID
+	var h := cat.ray(m, m + Vector3.UP * HEADROOM, World.L_WORLD)
+	if not h.is_empty(): root_x.origin.y -= (HEADROOM - m.distance_to(h.position)) * smoothstep(0.3, 1.2, spin.off())
+const HEADROOM := 0.34
 
 
 func _read_numbers() -> void:

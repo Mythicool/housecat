@@ -4,7 +4,7 @@ extends CatBench
 ## Parts: see PARTS. --seed=7. Without --film there are no pictures. Sheets: shots/wild_<part>.jpg. `great` is one long run without a break in between, dares are won by it (--dares lists them).
 
 const PARTS := ["kitchen", "bed", "sofa", "chair", "sled", "bowl", "cucumber", "rodeo", "great", "cost"]
-const ALL := ["sofa2", "robin2", "bowl5", "clean300", "wall4", "box", "kinds5", "eyes", "triple", "rooms3", "thrown3", "turns3", "bounce5", "run1000", "splat", "fridge", "meow_air", "break_air"]
+const ALL := ["sofa2", "robin2", "bowl5", "clean300", "wall4", "box", "kinds5", "eyes", "triple", "rooms3", "thrown3", "turns3", "bounce5", "run1000", "splat", "fridge", "meow_air", "break_air", "wash300"]
 
 var cat: Cat
 var bot: WholeBot

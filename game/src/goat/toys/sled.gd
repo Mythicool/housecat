@@ -34,6 +34,7 @@ var _lean := 0.0
 var _out := -9.0                ## when a cat has jumped out: it does not get in again by landing in it at once
 var _rowing := false
 var _look_for_door := 0.0
+var _guide := Vector3.ZERO
 var _jam := 0.0                 ## seconds of paddling without getting anywhere
 var nest: Nest
 
@@ -200,7 +201,10 @@ func steer(cat: Cat, _stick: Vector2, dt: float) -> void:
 	_rowing = rows
 	if rows and not awake: wake()
 	_look_for_door -= dt
-	if rows and _look_for_door <= 0.0: _through_door()
+	if not rows: _guide = Vector3.ZERO
+	elif _look_for_door <= 0.0:
+		_through_door()
+		_guide = _to_middle(cat.wish)
 	_calm = 0.0 if rows or linear_velocity.length() > 0.25 else _calm + dt
 	_paddle = 0.45 if rows else _paddle - dt
 	var up := _paddle > 0.0                                                    # on its hind legs, both front paws over the rim
@@ -228,6 +232,20 @@ func _through_door() -> void:
 		if Vector2(at.x - global_position.x, at.z - global_position.z).length() > 1.25: continue
 		d.open_to(100.0, 4.0)
 		Sfx.play(&"door_bump", d.global_position + Vector3.UP, -6.0)
+
+
+## A box is nearly as wide as a door. Whoever steers it through one gets a little help to the middle of the opening, metres per second².
+func _to_middle(wish: Vector3) -> Vector3:
+	for o: Dictionary in Plan.OPENINGS.values():
+		if o.kind == "window" or float(o.to - o.from) > 1.6: continue
+		var p := global_position
+		var off := (p.z if o.run == "x" else p.x) - float(o.at)
+		var aside := (p.x if o.run == "x" else p.z) - float(o.from + o.to) * 0.5
+		var on := wish.z if o.run == "x" else wish.x
+		if absf(off) > 0.75 or absf(aside) > 0.6 or absf(on) < 0.4 or absf(off) > 0.3 and off * on > 0.0: continue
+		var help := -clampf(aside * 5.0, -1.0, 1.0) * 11.0
+		return Vector3(help, 0, 0) if o.run == "x" else Vector3(0, 0, help)
+	return Vector3.ZERO
 
 
 ## The key "rest": asleep in it, as before.
@@ -329,6 +347,7 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 				_stroke()
 			var pull := maxf(sin(_phase * TAU), 0.0) * PULL * maxf(cos(off), 0.0) * minf(wish.length(), 1.0)
 			if flat.dot(ahead) < most: flat += ahead * pull * dt
+			flat += _guide * dt
 			# wedged between two things: a jerk of the whole cat, whichever way it wants to go
 			_jam = _jam + dt if flat.length() < 0.22 and absf(w.y) < 0.6 else 0.0
 			if _jam > 0.5:

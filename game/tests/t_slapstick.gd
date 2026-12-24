@@ -81,6 +81,18 @@ func film(file: String, seconds: float, shots: int, cams: Array, width := 320) -
 	paste(file, list, cams.size() * 2)
 
 
+## The best moment of the fall: the mug at the top, and the coffee that has left it. From the height of the cat, and near.
+func _film_coffee() -> void:
+	await fresh(OPEN, 1.5)
+	var mug := Props.make(&"mug", Transform3D(Basis.IDENTITY, OPEN + Vector3(0.0, 1.0, 0.0)), {"holds": "coffee", "title": "mug"})
+	robin.hands.grab(1, mug)
+	robin.hands.take_up(1)
+	await rest(0.8)
+	robin.fall.forced = &"sit"
+	robin.slip(&"puddle")
+	await film("coffee", 0.9, 12, [[Vector3(-1.3, 0.35, -1.9), Vector3(0.0, 1.25, -0.5), 60.0]], 400)
+
+
 const SIDE := [Vector3(2.6, 0.9, -0.3), Vector3(0.0, 0.75, -0.2), 45.0]
 const FRONT := [Vector3(-0.9, 0.3, -2.7), Vector3(0.0, 0.75, 0.0), 48.0]
 
