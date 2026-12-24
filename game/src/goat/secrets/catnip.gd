@@ -37,7 +37,34 @@ var _wait: Array[Prop] = []      ## these rise next, a few in every tick
 static func steps() -> Array:
 	return [{"at": 748, "name": "Hiding the catnip", "run": func() -> void:
 		if World.cat == null or World.props == null or Secrets.me == null: return
+		HumanMind.add_scene(&"catnip_after", _after)
 		Secrets.me.add_child(Catnip.new())}]
+
+
+const AFTER := [["surprised", "What HAPPENED in here?"], ["worried", "Was that an EARTHQUAKE?"], ["surprised", "I was gone for ONE minute."]]
+const INNOCENT := [["calm", "And you have slept through all of it. Good."], ["sigh", "You did not see ANYTHING. Of course not."], ["worried", "Smokey? Why are your eyes so BIG?"]]
+
+## Robin comes running, finds the kitchen on the floor, and a cat that washes a paw.
+static func _after(s: MindScene) -> void:
+	s.most = 32.0
+	s.mood(&"oh")
+	s.sound(&"gasp")
+	var c := World.cat as Cat
+	await s.near(c.global_position, 1.5, &"hurry")
+	if s.over: return
+	var line: Array = AFTER[now.trips % AFTER.size()] if now else AFTER[0]
+	s.look(s.human.global_position + (-s.human.global_basis.z).rotated(Vector3.UP, 0.7) * 1.5)
+	await s.wait(0.9)
+	s.look(s.human.global_position + (-s.human.global_basis.z).rotated(Vector3.UP, -0.7) * 1.5)
+	await s.wait(s.human.say(line[1], StringName(line[0])) + 0.3)
+	if s.over: return
+	s.look(c)
+	await s.face(c.global_position)
+	await s.wait(1.6)                            # they look at each other
+	if s.over: return
+	line = INNOCENT[now.trips % INNOCENT.size()] if now else INNOCENT[0]
+	await s.wait(s.human.say(String(line[1]).replace("Smokey", str(Cfg.v("game/cat_name"))), StringName(line[0])) + 0.4)
+	s.tell(&"notice")
 
 
 ## The place where it can be smelled.
@@ -280,6 +307,8 @@ func stop(early: bool) -> void:
 	Bus.moment.emit(1.0, middle if crashed > 0 else cat.global_position)
 	World.noise(cat.global_position, 0.9, &"crash", cat)
 	_wash = 0.0
+	var r := World.human as Human
+	if crashed > 4 and r and r.mind and not r.motion.face.asleep and r.global_position.distance_to(cat.global_position) < 13.0: r.mind.want(&"catnip_after", HumanMind.STERN, cat, 10.0)
 
 
 ## And what is this cat doing? It washes a paw. Unless the player wants something else.

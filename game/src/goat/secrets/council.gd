@@ -34,6 +34,7 @@ var _glow: MeshInstance3D
 var _purr := -1
 var _moon: Node3D
 var _words := 0
+var _moonlight := 0.0            ## seconds that the moon stays on the wool afterwards
 
 
 static func steps() -> Array:
@@ -118,6 +119,9 @@ func _physics_process(dt: float) -> void:
 	if _t >= 0.0:
 		_hold(dt)
 		return
+	if _moonlight > 0.0:
+		_moonlight -= dt
+		if _moonlight <= 0.0 and World.light: World.light.switch(WHO, false)
 	_look -= dt
 	if _look > 0.0: return
 	_look = 0.4
@@ -297,14 +301,17 @@ func _over() -> void:
 	var cat := World.cat as Cat
 	if not cat.floating.how.is_empty() and cat.floating.how.get("who") == WHO: cat.float_off()
 	var r := World.human as Human
-	if crowned and r and r.mind: r.mind.want(&"council_visit", HumanMind.REACT, null, 12.0)
+	if crowned and r and r.mind:
+		r.mind.want(&"council_visit", HumanMind.REACT, null, 12.0)
+		_moonlight = 50.0                        # so that one sees who comes, and what they do
+		World.light.switch(WHO, true, 0.55)
 
 
 ## The lamps go down, and the moon has the room for itself. on: as the hour wants it.
 func _lamps(on: bool) -> void:
 	if World.light: World.light.switch(WHO, false)
 	Secrets.dark(WHO, not on)
-	if World.light: World.light.mood(WHO, Color.WHITE if on else Color(0.78, 0.84, 1.0), 0.0 if on else 0.6, 0.0)
+	if World.light: World.light.mood(WHO, Color.WHITE if on else Color(0.36, 0.44, 0.74), 0.0 if on else 0.8, 0.0)          # dark, or nobody sees the eyes
 
 
 # =====================================================================  until sunrise
@@ -356,6 +363,7 @@ static func visit_scene(s: MindScene) -> void:
 	await _bow(s)
 	s.look(null)
 	await s.wait(0.3)
+	if now: now._moonlight = 6.0
 
 
 func pack() -> Dictionary: return {"night": _day_of, "crowned": crowned, "held": held}
@@ -363,6 +371,7 @@ func pack() -> Dictionary: return {"night": _day_of, "crowned": crowned, "held":
 
 func unpack(d: Dictionary) -> void:
 	_break_off()
+	if _moonlight > 0.0: _moonlight = 0.01
 	_given.clear()
 	_day_of = int(d.get("night", -1))
 	held = int(d.get("held", 0))

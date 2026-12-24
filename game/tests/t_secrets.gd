@@ -931,10 +931,11 @@ func _joke_mum(r: Human) -> void:
 	var p := m.phone
 	var at := p.global_position
 	await stand(at - m._edge * 0.26 + Vector3.UP * 0.01, at)
+	var m_way := m._edge
 	_answer_mum(m)
 	await _shoot("mum", 34.0, 16, func() -> Array:
 		if m.state == MumCalls.IDLE: return [r.global_position + r.global_basis * Vector3(0.5, 1.45, -1.5), r.motion.head_at() - Vector3(0, 0.15, 0), 50.0]
-		return [at + Vector3(0.35, 0.22, 0.60), at + Vector3(0, 0.08, 0), 55.0])
+		return [at + m_way * 0.75 + Vector3(0.10, 0.12, 0.05), at + Vector3(0, 0.10, 0), 60.0])
 
 
 func _answer_mum(m: MumCalls) -> void:
@@ -956,7 +957,7 @@ func _joke_catnip(r: Human) -> void:
 	await ticks(20)
 	Catnip.now.begin()
 	Catnip.now.left = 9.0
-	await _shoot("catnip", 24.0, 16, func() -> Array: return [Vector3(-2.35, 1.35, -1.35), Vector3(-4.3, 0.75, -3.3), 72.0])
+	await _shoot("catnip", 24.0, 16, func() -> Array: return [Vector3(-2.7, 1.1, -1.5), Vector3(-4.3, 0.75, -3.3), 72.0] if Catnip.now.is_on() else [cat.global_position + (cat.global_position - r.global_position).normalized() * 0.9 + Vector3.UP * 0.5, r.motion.head_at() - Vector3(0, 0.6, 0), 66.0])
 
 
 func _joke_council(r: Human) -> void:
@@ -971,10 +972,10 @@ func _joke_council(r: Human) -> void:
 	await stand(rug + Vector3(0.2, 0.02, 0.4), rug)
 	_lay([&"coin", &"toy_mouse", &"letter", &"ball", &"bread"])
 	await until(func() -> bool: return Council.now.is_on(), 8.0)
-	await _shoot("council", 21.0, 12, func() -> Array: return [rug + Vector3(1.9, 0.75, 1.6), rug + Vector3(0, 0.75, 0), 62.0])
+	await _shoot("council", 21.0, 12, func() -> Array: return [rug + Vector3(-1.5, 0.55, 1.0), rug + Vector3(0.1, 0.8, 0), 75.0])
 	await until(func() -> bool: return r.mind.scene != null and r.mind.scene.id == &"council_visit", 8.0)
 	await until(func() -> bool: return r.global_position.distance_to(cat.global_position) < 3.2, 40.0)
-	await _shoot("council_visit", 12.0, 12, func() -> Array: return [cat.global_position + (r.global_position - cat.global_position).normalized() * -1.1 + Vector3(0.3, 0.45, 0), r.motion.head_at() - Vector3(0, 0.5, 0), 62.0])
+	await _shoot("council_visit", 12.0, 12, func() -> Array: return [cat.global_position + (r.global_position - cat.global_position).normalized() * -0.8 + Vector3(0.2, 0.55, 0), r.motion.head_at() - Vector3(0, 0.6, 0), 66.0])
 
 
 func _joke_shop(r: Human) -> void:
