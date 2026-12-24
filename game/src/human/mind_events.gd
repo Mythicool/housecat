@@ -45,7 +45,10 @@ func _ends(id: StringName) -> void:
 	if id != &"vet" or carrier == null: return
 	if not caught.has(&"vet"):
 		Bus.mischief.emit(&"vet_escape", cat(), 45, cat().global_position)
-		if mind.scene and mind.scene.id == &"vet": mind._cancel()
+		if mind.scene and mind.scene.id == &"vet":
+			mind._cancel()
+			human.stop()
+			human.hands.free_cat()                       # the cat was already on the arm
 		mind.speak(&"vet_off")
 	carrier.queue_free()
 	carrier = null
@@ -186,8 +189,9 @@ func _away() -> void:
 	var eyes: Eyelids = World.ui.eyes if World.ui else null
 	c.locked = true
 	if eyes: await eyes.shut(0.9)
+	while World.state == &"paused": await human.get_tree().process_frame       # nobody goes away while the game rests
 	Sfx.play(&"front_door", BOX)
-	await human.get_tree().create_timer(1.6).timeout
+	await human.get_tree().create_timer(1.6, false).timeout
 	human.hands.free_cat()
 	c.teleport(BOX + Vector3(-0.62, 0.01, 0.0), PI * 0.5)
 	World.clock.set_time(World.clock.hour + 1.5)
