@@ -7,7 +7,7 @@ signal taken(id: String)
 
 const RINGS := 2.5
 const CALLS := 3.5
-const TOUCH := 0.17              ## metres between the body of the cat and the bell
+const TOUCH := 0.19              ## metres between the body of the cat and the bell
 const LIST := [                  # id, name, one sentence, colour of the collar
 	["shelf", "Minka", "Slept here from 1998 to 2009. Mostly.", Color(0.10, 0.22, 0.46)],
 	["fridge", "Professor", "Knew how the refrigerator opens. Told nobody.", Color(0.16, 0.30, 0.17)],

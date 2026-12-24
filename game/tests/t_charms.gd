@@ -3,7 +3,7 @@ extends CatBench
 ##   TAG=g6 bash tools/gd.sh 200 --resolution 320x180 -- --auto=t_charms --mods=core,gen,house,props,cat,goat --only=bells,reach
 ## Parts: see PARTS. dot, robin and save need human and sim (leave out --mods, give --mind).
 
-const PARTS := ["bells", "reach", "wear"]
+const PARTS := ["bells", "reach", "wear", "meow", "static", "toast", "dot", "heavy", "rubber", "pairs", "seams", "save", "cost"]
 const HOME := Vector3(-2.2, 0.02, 1.6)
 
 var cat: Cat
@@ -12,6 +12,18 @@ var charms: Charms
 var tricks: Array = []
 var secrets: Array = []
 var ends: Array = []
+
+
+## In the live bench: var c = load("res://tests/t_charms.gd").new(); t.add_child(c); await c.parts("dot,pairs")
+func _run() -> void: if World.arg("auto") != "t_live": await super()
+
+
+func parts(list: String) -> void:
+	World.args["only"] = list
+	passed = 0
+	failed = 0
+	await go()
+	print("RESULT %d passed, %d failed" % [passed, failed])
 
 
 func go() -> void:
@@ -91,7 +103,7 @@ func up_to(p: Vector3, near := 0.45, tries := 3) -> bool:
 		await bot.until(func() -> bool: return cat.finder.spot != null and cat.finder.spot.at.distance_to(p) < near, 0.8)
 		var s := await bot.jump()
 		if cat.global_position.distance_to(p) < near + 0.1: return true
-		print("        jump %d to %s: mark %s, now at %s" % [i, p.snappedf(0.01), s.at.snappedf(0.01) if s else "none", cat.global_position.snappedf(0.01)])
+		print("        jump %d to %s: may %s, pose %s, blocked, view %s, mark %s, now at %s" % [i, p.snappedf(0.01), cat.may_jump(), cat.pose, cat.view_dir().snappedf(0.01), s.at.snappedf(0.01) if s else "none", cat.global_position.snappedf(0.01)])
 	return false
 
 
@@ -136,8 +148,8 @@ func _way_wardrobe() -> void:
 
 ## From the armchair: bounce, and in the air to the lamp.
 func _way_lamp() -> void:
-	await stand(Vector3(-3.9, 0.02, 2.1), PI * 0.5)
-	await up_to(Vector3(-4.65, 0.46, 2.2), 0.5)
+	await stand(Vector3(-3.55, 0.02, 2.2), PI * 0.5)
+	await up_to(Vector3(-4.60, 0.46, 2.2), 0.5)
 	for i in 4:
 		if has("lamp"): return
 		await bot.look(CatBot.yaw_to(cat.global_position, Vector3(-4.52, 0, 1.45)))
@@ -179,18 +191,531 @@ func _way_tree() -> void:
 
 func _way_tub() -> void:
 	await stand(Vector3(1.3, 0.02, -3.0))
-	await bot.go(Vector3(0.72, 0, -3.22), 0.05, false, 3.0)
+	await bot.go(Vector3(0.70, 0, -3.12), 0.05, false, 3.0)
+	await bot.go(Vector3(0.70, 0, -3.32), 0.05, false, 1.5)
 
 
 ## Over the coats is a shelf for hats, and from there it is one hop to the door.
 func _way_door() -> void:
 	await stand(Vector3(1.35, 0.02, 1.9), -PI * 0.5)
-	await up_to(Vector3(2.15, 1.94, 1.75), 0.5)
-	await bot.go(Vector3(2.22, 0, 1.60), 0.05, false, 2.0)
-	await bot.look(0.0)
+	for i in 4:
+		await up_to(Vector3(2.17, 1.94, 1.95), 0.5, 1)
+		if cat.global_position.y > 1.9: break
+		await stand(Vector3(1.35, 0.02, 1.9), -PI * 0.5)
+	await bot.go(Vector3(2.22, 0, 1.63), 0.05, false, 2.0)
+	print("        on the shelf: %s" % cat.global_position.snappedf(0.01))
+	await bot.look_at(Vector3(2.25, 2.2, -0.5))          # over the edge into nothing: a free hop
 	hold("forward")
 	hold("jump")
-	await bot.until(func() -> bool: return has("door") or cat.global_position.y < 0.3, 2.0)
+	var near := 9.0
+	for i in 80:
+		near = minf(near, (cat.global_position + Vector3.UP * 0.16).distance_to(charms.bells.by_id("door").place()))
+		if has("door") or cat.global_position.y < 0.3: break
+		await bot.ticks()
+	print("        came as near as %.2f m, %s" % [near, cat.leap.kind])
 
 
-func _part_wear() -> void: pass
+# =====================================================================  helpers
+
+func tap(action := "charm") -> void:
+	hold(action)
+	await bot.ticks(4)
+	release(action)
+	await bot.ticks(3)
+
+
+## A loose thing of the test on the floor.
+func thing(kind: StringName, at: Vector3, o := {}) -> Prop:
+	var p := Props.make(kind, Transform3D(Basis.IDENTITY, at), o, false)
+	return p
+
+
+func words() -> Array: return tricks.map(func(t: Array) -> String: return t[1])
+
+
+func said(part: String) -> bool: return words().any(func(w: String) -> bool: return w.begins_with(part))
+
+
+## Everything is as it was before the charms.
+func clean() -> Array:
+	var l := []
+	if charms.is_on(): l.append("a charm works")
+	if charms.pairs.on != "": l.append("pair " + charms.pairs.on)
+	if not is_equal_approx(cat.weight, Cat.MASS): l.append("weight %s" % cat.weight)
+	if cat.rubber != 0.0: l.append("rubber")
+	if not cat._looks.is_empty(): l.append("face %s" % [cat._looks])
+	if cat._paces.has(&"heavy"): l.append("pace")
+	if cat.mode == Cat.Mode.FLOAT: l.append("floats")
+	for p in Props.all: if is_instance_valid(p) and p.claimed_by == &"static": l.append("holds %s" % p.kind)
+	if charms.all[&"dot"]._dot.visible: l.append("dot")
+	if charms.all[&"toast"]._slice and charms.all[&"toast"]._slice.visible: l.append("toast on the back")
+	return l
+
+
+# =====================================================================  the collar
+
+func _part_wear() -> void:
+	expect(charms.worn.is_empty() and charms.unlocked().is_empty(), "a new life wears nothing")
+	await tap()
+	expect(not charms.is_on(), "the key does nothing then")
+	var free := []
+	for n in range(1, 10):
+		own(n)
+		free.append(charms.unlocked().size())
+	expect(free == [1, 2, 3, 3, 4, 4, 5, 5, 6], "bells and charms: %s" % [free])
+	own(5, ["thunder"])
+	expect(charms.worn == [&"thunder"] and charms.hangs._hung.size() == 1, "one hangs on the collar")
+	charms.wear(["static", "toast"])
+	expect(charms.worn == [&"static"], "only one has room")
+	var seen := []
+	for i in 4:
+		hold("charm")
+		await bot.ticks(32)
+		release("charm")
+		await bot.ticks(4)
+		seen.append(String(charms.worn[0]))
+	expect(seen == ["toast", "dot", "thunder", "static"] and not charms.is_on(), "held, the key changes: %s" % [seen])
+	own(9, ["dot", "heavy"])
+	expect(charms.worn.size() == 2 and charms.title() == "The heavy dot", "two with nine bells: %s" % charms.title())
+	hold("charm")
+	await bot.ticks(32)
+	release("charm")
+	expect(charms.worn.size() == 2 and charms.title() != "The heavy dot", "and the next pair is %s" % charms.title())
+	await bot.ticks(20)
+	var m := charms.hangs._hung[0]
+	expect(m.global_position.distance_to((cat.get_meta("body") as CatBody).bell.global_position) < 0.04, "they hang beside the bell, %.3f m" % m.global_position.distance_to((cat.get_meta("body") as CatBody).bell.global_position))
+	expect(charms.pairs.LIST.size() == 15, "fifteen pairs")
+
+
+# =====================================================================  thunder
+
+func _part_meow() -> void:
+	own(1, ["thunder"])
+	await stand(Vector3(-2.2, 0.02, 1.9))
+	var l: Array[Prop] = []
+	for i in 6: l.append(thing([&"sock", &"ball", &"paper", &"mug", &"toy_mouse", &"book"][i], Vector3(-2.7 + i * 0.2, 0.03, 0.9 - 0.12 * (i % 2))))
+	var behind := thing(&"ball", Vector3(-2.2, 0.03, 2.9))
+	await bot.ticks(40)
+	var were := l.map(func(p: Prop) -> Vector3: return p.global_position)
+	var there := behind.global_position
+	var z := cat.global_position.z
+	await tap()
+	expect(charms.is_on() and absf(cat.global_position.z - z) < 0.05, "first it breathes in")
+	await bot.ticks(75)
+	var far := []
+	for i in 6: far.append(snappedf(l[i].global_position.distance_to(were[i]), 0.1) if is_instance_valid(l[i]) and not l[i].is_broken else 9.9)
+	expect(far.all(func(f: float) -> bool: return f > 0.35), "everything before it flies: %s m" % [far])
+	expect(behind.global_position.distance_to(there) < 0.1, "what is behind stays")
+	expect(cat.global_position.z - z > 0.25 and cat.global_position.z - z < 0.9, "the cat slides back %.2f m" % (cat.global_position.z - z))
+	expect(said("THUNDER"), "%s" % [words()])
+	await tap()
+	await bot.ticks(40)
+	expect(words().count("THUNDER MEOW") == 1, "it needs a rest")
+	# in the air
+	charms.all[&"thunder"].rest = 0.0
+	await stand(HOME)
+	await tap("jump")
+	charms._used = false
+	await tap()
+	await bot.ticks(4)
+	var top := 0.0
+	for i in 60:
+		top = maxf(top, cat.global_position.y)
+		await bot.ticks()
+	expect(top > 0.55, "in the air it is a kick upwards: %.2f m" % top)
+	# not through a wall
+	charms.all[&"thunder"].rest = 0.0
+	await stand(Vector3(-0.4, 0.02, 3.6), -PI * 0.5)
+	var other := thing(&"ball", Vector3(0.9, 0.03, 3.6))
+	await bot.ticks(40)
+	there = other.global_position
+	await tap()
+	await bot.ticks(60)
+	expect(other.global_position.distance_to(there) < 0.05, "not through a wall")
+	# limp, backwards, through a door
+	charms.all[&"thunder"].rest = 0.0
+	var door: Door = World.house.find_child("Door_entry_bedroom", true, false)
+	await stand(Vector3(1.0, 0.02, 0.62), PI * 0.5)
+	await tap("flop")
+	await bot.ticks(10)
+	await tap()
+	var best := cat.global_position.x
+	for i in 120:
+		best = maxf(best, cat.global_position.x)
+		await bot.ticks()
+	expect(best > 2.6, "limp it flies backwards through a door, to x = %.2f, door at %.0f degrees" % [best, rad_to_deg(door.angle)])
+	await tap("jump")
+
+
+# =====================================================================  static
+
+func _part_static() -> void:
+	own(2, ["static"])
+	await stand(HOME)
+	var l: Array[Prop] = []
+	for i in 7: l.append(thing([&"sock", &"paper", &"feather", &"button", &"hair_tie", &"sponge", &"letter"][i], HOME + Vector3(cos(i * 0.9), 0.02, sin(i * 0.9)) * (0.6 + 0.08 * i)))
+	var mug := thing(&"mug", HOME + Vector3(0.5, 0.02, -0.5))
+	var layers := l.map(func(p: Prop) -> int: return p.collision_layer)
+	await bot.ticks(30)
+	await tap()
+	await bot.ticks(75)
+	var s: Charm = charms.all[&"static"]
+	expect(l.all(func(p: Prop) -> bool: return p.claimed_by == &"static") and mug.claimed_by == &"", "seven light things stick, the mug does not (%d on the fur)" % s.stuck.size())
+	expect((cat.get_meta("body") as CatBody).puff > 0.9, "every hair stands: %.2f" % (cat.get_meta("body") as CatBody).puff)
+	hold("forward")
+	hold("run")
+	await bot.ticks(40)
+	await tap("jump")
+	hold("stalk")
+	await bot.ticks(20)
+	release("stalk")
+	release("forward")
+	release("run")
+	await get_tree().process_frame
+	var far := 0.0
+	for p in l: far = maxf(far, p.center().distance_to(charms.all[&"static"].middle()))
+	expect(far < 0.36, "they stay through a run, a jump and a flip: at most %.2f m from the middle" % far)
+	await bot.until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 2.0)
+	await bot.ticks(20)
+	await tap()
+	await bot.ticks(3)
+	var fast := l.map(func(p: Prop) -> float: return p.linear_velocity.length())
+	expect(l.all(func(p: Prop) -> bool: return p.claimed_by == &"" and not p.freeze) and fast.max() > 4.0, "ZAP: %s" % [fast.map(func(f: float) -> float: return snappedf(f, 0.1))])
+	await bot.ticks(40)
+	var ok := true
+	for i in l.size(): ok = ok and l[i].collision_layer == layers[i] and not l[i].carried and l[i].get_collision_exceptions().is_empty()
+	expect(ok, "all are things of the house again")
+	expect(said("Static × 7") and said("ZAP"), "%s" % [words()])
+	# the radiator
+	await stand(Vector3(-5.6, 0.02, 0.85), PI * 0.5)
+	thing(&"sock", Vector3(-5.5, 0.02, 1.4))
+	await bot.ticks(20)
+	await tap()
+	await bot.ticks(40)
+	expect(s.on, "it works beside the radiator")
+	hold("forward")
+	var hit := await bot.until(func() -> bool: return not s.on, 3.0)
+	release("forward")
+	expect(hit, "touching the radiator is a ZAP, at %s" % cat.global_position.snappedf(0.01))
+	# charging
+	await stand(Vector3(-1.2, 0.03, 0.6), 0.0)
+	hold("forward")
+	hold("run")
+	await bot.ticks(12)
+	await tap("flop")
+	await bot.ticks(40)
+	bot.let_go_all()
+	expect(s.charge > 0.1, "rolling over the carpet charges the fur: %.2f" % s.charge)
+	await tap("jump")
+
+
+# =====================================================================  toast
+
+func _part_toast() -> void:
+	own(3, ["toast"])
+	await stand(HOME)
+	await tap()
+	await bot.ticks(60)
+	var low := 9.0
+	var high := 0.0
+	for i in 60:
+		low = minf(low, cat.global_position.y)
+		high = maxf(high, cat.global_position.y)
+		await bot.ticks()
+	expect(cat.mode == Cat.Mode.FLOAT and low > 0.15 and high < 0.42, "it hovers between %.2f and %.2f m" % [low, high])
+	var a := absf(cat.stunt.spin.off())
+	expect(charms.all[&"toast"]._roll() > 5.0, "and turns faster: %.1f radians per second (%.1f off)" % [charms.all[&"toast"]._roll(), a])
+	World.cam.yaw = PI * 0.5
+	var x := cat.global_position.x
+	hold("forward")
+	await bot.ticks(45)
+	release("forward")
+	expect(x - cat.global_position.x > 0.8, "the stick steers: %.2f m" % (x - cat.global_position.x))
+	await tap()
+	expect(await bot.until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 1.0), "the key lets it sink")
+	await bot.ticks(15)
+	await tap()
+	await bot.ticks(30)
+	expect(cat.mode == Cat.Mode.FLOAT, "and lifts it again")
+	charms.all[&"toast"].butter = 0.1
+	await bot.ticks(20)
+	expect(not charms.is_on() and charms.all[&"toast"].rest > 8.0, "the butter melts")
+	await tap()
+	expect(not charms.is_on(), "and is not there for %.0f s" % charms.all[&"toast"].rest)
+	expect(said("Perpetual"), "%s" % [words()])
+	# from high up
+	charms.unpack(charms.pack())
+	charms.all[&"toast"].rest = 0.0
+	charms.all[&"toast"].butter = 8.0
+	await stand(Vector3(-4.0, 1.24, -1.2))
+	await tap()
+	await bot.ticks(20)
+	hold("forward")
+	World.cam.yaw = PI
+	var touched := [false]
+	var on_land := func(_f: float, _h: float) -> void: touched[0] = true
+	cat.landed.connect(on_land)
+	await bot.ticks(70)
+	release("forward")
+	expect(not touched[0] and cat.global_position.y < 0.6 and cat.mode == Cat.Mode.FLOAT, "from the bar down it does not touch the floor: y %.2f" % cat.global_position.y)
+	cat.landed.disconnect(on_land)
+	# the drill
+	charms.end_all(&"test")
+	await stand(Vector3(-2.2, 0.02, 3.2))
+	charms.all[&"toast"].butter = 8.0
+	World.cam.yaw = 0.0
+	await tap()
+	await bot.ticks(20)
+	var z := cat.global_position.z
+	await tap("flop")
+	await bot.ticks(28)
+	expect(z - cat.global_position.z > 2.0, "flop: a furry drill, %.1f m" % (z - cat.global_position.z))
+	await bot.until(func() -> bool: return cat.mode in [Cat.Mode.GROUND, Cat.Mode.FLOP], 3.0)
+	expect(not charms.is_on(), "then the toast is gone: %s" % [words()])
+
+
+# =====================================================================  the red dot
+
+func _part_dot() -> void:
+	own(5, ["dot"])
+	await stand(HOME)
+	var d: Charm = charms.all[&"dot"]
+	await tap()
+	await bot.ticks(20)
+	var a: Vector3 = d.spot
+	expect(d.on and d._dot.visible and a.distance_to(cat.global_position) > 0.3, "a dot lies where the cat looks: %s" % a.snappedf(0.01))
+	World.cam.yaw += 0.8
+	await bot.ticks(20)
+	expect(a.distance_to(d.spot) > 0.3, "it follows the eye: %s" % (d.spot as Vector3).snappedf(0.01))
+	await tap()
+	expect(not d.on and not d._dot.visible, "the key puts it out")
+	var h := World.human as Human
+	if h == null or h.mind == null:
+		print("  no Robin here")
+		return
+	await bot.ticks(20)
+	d.rest = 0.0
+	h.teleport(Vector3(-3.4, 0.0, 0.2), -PI * 0.5)
+	h.mind.love = 0.6
+	await stand(Vector3(-1.6, 0.02, 0.9), PI * 0.5)
+	var vase := thing(&"mug", Vector3(-2.6, 0.03, 1.55))
+	await bot.ticks(20)
+	await tap()
+	for i in 14:                                  # the hand of the player plays with it
+		if not d.on: break
+		var to: Vector3 = [Vector3(-2.6, 0.03, 1.5), Vector3(-2.6, 0.0, 0.7), Vector3(-3.6, 0.0, 1.0), Vector3(-2.7, 0.0, 1.3)][(i / 3) % 4]
+		await bot.look_at(to)
+		await bot.ticks(40)
+	expect(d.caught > 0 or said("Robin fetches"), "Robin has both hands on it: %s" % [words()])
+	expect(vase.is_broken or vase.global_position.distance_to(Vector3(-2.6, 0.03, 1.55)) > 0.05 or vase.who == &"cat", "what stands there goes")
+	await bot.until(func() -> bool: return not d.on, 16.0)
+	await bot.until(func() -> bool: return h.mind.played.has(&"dot_over"), 5.0)
+	expect(h.mind.played.has(&"red_dot") and h.mind.played.has(&"dot_over"), "and does not want to talk about it")
+	await bot.ticks(240)
+	expect(h.motion.posture in [&"stand", &"sit", &"lie"], "Robin goes on: %s" % h.mind.activity)
+
+
+# =====================================================================  forty kilograms
+
+func _part_heavy() -> void:
+	own(7, ["heavy"])
+	await stand(HOME)
+	var l: Array[Prop] = []
+	for i in 5: l.append(thing([&"mug", &"ball", &"apple", &"candle", &"pen"][i], HOME + Vector3(cos(i * 1.2), 0.02, sin(i * 1.2)) * 0.8))
+	await bot.ticks(40)
+	await tap()
+	expect(is_equal_approx(cat.weight, 40.0), "forty kilograms")
+	charms.all[&"heavy"]._stamp = 0.0
+	await tap("jump")
+	var top := 0.0
+	for i in 70:
+		for p in l: if is_instance_valid(p): top = maxf(top, p.global_position.y)
+		await bot.ticks()
+	expect(top > 0.08, "things hop when it lands: %.2f m" % top)
+	var bin := thing(&"book", HOME + Vector3(0, 0.02, -1.0))
+	await bot.ticks(20)
+	var there := bin.global_position
+	World.cam.yaw = 0.0
+	hold("forward")
+	hold("run")
+	await bot.ticks(22)
+	await tap("flop")
+	bot.let_go_all()
+	await bot.ticks(60)
+	print("        cat %s, book %s from %s" % [cat.global_position.snappedf(0.01), bin.global_position.snappedf(0.01), there.snappedf(0.01)])
+	expect(not is_instance_valid(bin) or bin.global_position.distance_to(there) > 0.25, "limp it bowls a book away: %.2f m" % bin.global_position.distance_to(there))
+	await tap("jump")
+	charms.all[&"heavy"].left = 0.05
+	await bot.ticks(10)
+	expect(is_equal_approx(cat.weight, Cat.MASS) and not charms.is_on(), "and it is over")
+	# the sofa gives everything back
+	charms.all[&"heavy"].rest = 0.0
+	await stand(Vector3(-1.2, 0.50, 2.35))
+	expect(CatBounce.of(cat.floor_body) > 0.0, "it stands on the sofa")
+	await tap()
+	await bot.ticks(40)
+	await tap()
+	top = 0.0
+	for i in 60:
+		top = maxf(top, cat.global_position.y)
+		await bot.ticks()
+	expect(top > 1.9 and said("Forty kilograms up"), "the sofa throws it %.2f m high" % top)
+	expect(is_equal_approx(cat.weight, Cat.MASS), "with the weight of a cat")
+	await bot.until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 3.0)
+	var t := FirTree.now
+	if t:
+		charms.all[&"heavy"].rest = 0.0
+		await stand(Vector3(-1.2, 0.02, 3.6), -PI * 0.5)
+		await tap()
+		hold("forward")
+		hold("run")
+		await bot.until(func() -> bool: return t.state != FirTree.STAND, 4.0)
+		bot.let_go_all()
+		expect(t.state != FirTree.STAND, "the tree falls at a touch")
+		charms.end_all(&"test")
+
+
+# =====================================================================  rubber
+
+func _part_rubber() -> void:
+	own(9, ["rubber"])
+	await stand(Vector3(-3.0, 0.02, 0.6))
+	var speeds: Array = []
+	var on_wall := func(_n: int, _at: Vector3, _w: Vector3) -> void: speeds.append(snappedf((cat.stunt.limp as CatFlop).linear_velocity.length(), 0.1))
+	charms.all[&"rubber"].walled.connect(on_wall)
+	World.cam.yaw = PI * 0.5
+	await tap()
+	expect(cat.mode == Cat.Mode.FLOP and cat.rubber == 1.0, "the key lets go of the bones")
+	await bot.until(func() -> bool: return speeds.size() >= 4, 6.0)
+	charms.all[&"rubber"].walled.disconnect(on_wall)
+	expect(speeds.size() >= 3 and speeds[1] > speeds[0], "faster from wall to wall: %s" % [speeds])
+	expect(speeds.all(func(v: float) -> bool: return v <= 11.01), "never faster than 11")
+	expect(said("Pinball"), "%s" % [words().slice(-6)])
+	await bot.until(func() -> bool: return cat.stunt.limp.lies > 0.4, 12.0)
+	expect(cat.stunt.limp.lies > 0.4, "it comes to rest")
+	await tap("jump")
+	await bot.ticks(10)
+	expect(cat.rubber == 0.0 and not charms.is_on(), "bones back, no rubber")
+
+
+# =====================================================================  two charms
+
+func _part_pairs() -> void:
+	var only := World.arg("pair")
+	for k: String in CharmPairs.LIST:
+		if only != "" and k != only: continue
+		own(9, Array(k.split("+")))
+		tricks.clear()
+		await stand(HOME)
+		var l: Array[Prop] = []
+		for i in 6: l.append(thing([&"sock", &"paper", &"mug", &"ball", &"letter", &"toy_mouse"][i], HOME + Vector3(cos(i * 1.0), 0.02, sin(i * 1.0)) * 0.75))
+		await bot.ticks(20)
+		charms.pairs.rest = 0.0
+		await tap()
+		var began: bool = charms.pairs.on == k
+		await bot.ticks(100)
+		await tap()
+		await bot.ticks(100)
+		var t := words().duplicate()
+		charms.end_all(&"test")
+		await bot.ticks(2)
+		var left := clean()
+		expect(began and not t.is_empty() and left.is_empty(), "%s (%s): %s %s" % [charms.pairs.title(Array(k.split("+"))), k, t.slice(0, 5), left])
+		for p in l: if is_instance_valid(p): p.queue_free()
+		await tap("jump")
+
+
+# =====================================================================  the seams
+
+## In the middle of every charm: limp, thrown, carried, asleep, riding, teleported, paused, a new life.
+func _part_seams() -> void:
+	var stool := Node3D.new()
+	World.stage.add_child(stool)
+	stool.position = HOME + Vector3(0.5, 0.4, 0)
+	var ways := {
+		"limp": func() -> void: cat.flop(), "thrown": func() -> void: cat.launch(Vector3(2, 4, 0), &"bed"), "carried": func() -> void: cat.carry(stool), "riding": func() -> void: cat.ride(stool),
+		"teleport": func() -> void: cat.teleport(HOME), "paused": func() -> void: World.set_state(&"paused"), "sleep": func() -> void: Bus.spells_end.emit(&"sleep"), "new life": func() -> void: charms.unpack({}),
+	}
+	var rows: Array = Charms.ORDER.map(func(i: StringName) -> Array: return [String(i)])
+	for k: String in CharmPairs.LIST: rows.append(Array(k.split("+")))
+	for row: Array in rows:
+		var bad := []
+		for w: String in ways:
+			own(9, row)
+			for id: StringName in charms.all: charms.all[id].rest = 0.0
+			charms.all[&"toast"].butter = 8.0
+			charms.pairs.rest = 0.0
+			await stand(HOME)
+			await tap()
+			await bot.ticks(12)
+			(ways[w] as Callable).call()
+			await bot.ticks(20)
+			if w in ["limp", "thrown", "riding", "teleport"]: charms.end_all(&"test")
+			await bot.ticks(3)
+			var left := clean()
+			if not left.is_empty(): bad.append("%s: %s" % [w, left])
+			if cat.mode == Cat.Mode.CARRIED: cat.release()
+			if cat.mode == Cat.Mode.RIDE: cat.get_off()
+			World.set_state(&"playing")
+		expect(bad.is_empty(), "%s ends well %s" % ["+".join(row), bad])
+	# things that go away while they stick
+	own(9, ["static"])
+	await stand(HOME)
+	var sock := thing(&"sock", HOME + Vector3(0.4, 0.02, 0))
+	await bot.ticks(10)
+	charms.all[&"static"].rest = 0.0
+	await tap()
+	await bot.ticks(30)
+	sock.queue_free()
+	await bot.ticks(10)
+	charms.end_all(&"test")
+	expect(clean().is_empty(), "a thing that is freed on the fur does no harm")
+	stool.queue_free()
+
+
+# =====================================================================  the saved life
+
+func _part_save() -> void:
+	own(9, ["dot", "toast"])
+	var d: Dictionary = JSON.parse_string(JSON.stringify(charms.pack()))
+	charms.unpack({})
+	expect(charms.found.is_empty() and charms.worn.is_empty() and charms.bells.bells.all(func(b: LostBells.Bell) -> bool: return b.lost and b.looks.visible), "a new life has lost all bells again")
+	charms.unpack(d)
+	expect(charms.found.size() == 9 and charms.worn.size() == 2 and charms.bells.bells.all(func(b: LostBells.Bell) -> bool: return not b.lost), "the old one has them: %s" % [d])
+	charms.unpack({"bells": ["shelf", "nonsense", "shelf"], "worn": ["rubber", "thunder", "x"]})
+	expect(charms.found == ["shelf"] and charms.worn == [&"thunder"], "what cannot be is left out: %s %s" % [charms.found, charms.worn])
+	if World.sim:
+		expect((World.sim as Sim).keepers.get("charms") == charms, "it is kept in the life of the cat")
+		var all := JSON.stringify((World.sim as Sim)._more())
+		expect(all.contains("shelf"), "and in the file")
+
+
+# =====================================================================  what it costs
+
+func _part_cost() -> void:
+	own(0)
+	await stand(HOME)
+	await bot.ticks(30)
+	var sum := 0
+	for i in 60:
+		await bot.ticks()
+		sum += charms.cost_usec
+	expect(sum == 0, "nothing on the collar: %d us" % sum)
+	for i in 14: thing([&"sock", &"paper", &"letter", &"sponge"][i % 4], HOME + Vector3(cos(i * 0.45), 0.02, sin(i * 0.45)) * (0.6 + 0.04 * i))
+	for id: StringName in Charms.ORDER:
+		own(9, [id])
+		await stand(HOME)
+		await bot.ticks(20)
+		charms.all[id].rest = 0.0
+		var worst := 0
+		sum = 0
+		var n := 0
+		await tap()
+		for i in 120:
+			await bot.ticks()
+			sum += charms.cost_usec
+			worst = maxi(worst, charms.cost_usec)
+			n += 1
+		charms.end_all(&"test")
+		expect(sum / n < 350, "%s: %.3f ms, at most %.2f ms" % [id, sum / 1000.0 / n, worst / 1000.0])
+		await tap("jump")

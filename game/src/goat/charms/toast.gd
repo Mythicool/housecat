@@ -1,7 +1,7 @@
 extends Charm
 ## Buttered toast on the back. Toast lands on the butter and a cat lands on its feet, so this cat does not land at all: it stops 25 cm above whatever is below and turns round its long axis, faster and faster.
 ## The stick steers. The key unties it and ties it again, as long as there is butter. Jump hops, flop turns it into a drill.
-## use(o): height, speed, roll (radians per second at the end), blow (metres), free_walls: walls give the speed back
+## use(o): height, speed, grip, roll (radians per second at the end), blow (metres), free_walls: walls give the speed back
 
 const HIGH := 0.27
 const SPEED := 3.0
@@ -68,7 +68,7 @@ func _give_back() -> void:
 
 func _lift() -> void:
 	if cat.mode == Cat.Mode.CARRIED: return
-	cat.float_on({"who": &"toast", "kind": &"hover", "height": float(_o.get("height", HIGH)), "speed": float(_o.get("speed", SPEED)), "rise": 2.6, "grip": 4.0, "roll": _roll(), "pose": &"fall", "on_key": _key, "on_end": _landed})
+	cat.float_on({"who": &"toast", "kind": &"hover", "height": float(_o.get("height", HIGH)), "speed": float(_o.get("speed", SPEED)), "rise": 2.6, "grip": float(_o.get("grip", 4.0)), "roll": _roll(), "pose": &"fall", "on_key": _key, "on_end": _landed})
 	if _hum < 0: _hum = Sfx.loop(&"toast_hover", cat, -4.0, 0.8)
 
 

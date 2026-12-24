@@ -3,6 +3,8 @@ extends Charm
 ## on the floor half a metre, in the air upwards, limp through a door.
 ## use(o): reach, wide (cosine of the half angle), breath (seconds), force, from (Vector3) and way (Vector3): somewhere else than the mouth, push false: the cat stays where it is
 
+signal roared(from: Vector3, way: Vector3)
+
 const REACH := 3.0
 const BATH := 4.5                ## it echoes there
 const PAUSE := 2.5
@@ -87,6 +89,7 @@ func _roar() -> void:
 	ShockRing.send(from, way, reach * 0.45, reach * 0.42, 0.7, 0.42)
 	if cat.camera: cat.camera.kick(0.5)
 	trick(_o.get("trick", "THUNDER MEOW"), 30)
+	roared.emit(from, way)
 	blow(from, way, reach, float(_o.get("wide", WIDE)), float(_o.get("force", 1.0)))
 	if _o.get("push", true): _recoil(way)
 

@@ -1,7 +1,7 @@
 class_name Scents
 extends Control
 ## The senses of the cat, as long as the key "sense" is held: the colours of a cat, sounds through the walls (Space.sense), and marks where the wish on the note can come true, where the human is
-## and where a need finds help. Marks shine through walls, what lies outside of the picture waits at its edge. Hud calls go() in every picture.
+## and where a need finds help, and the nearest lost bell. Marks shine through walls, what lies outside of the picture waits at its edge. Hud calls go() in every picture.
 
 const NEEDS := {&"hunger": "d:eat", &"thirst": "d:drink", &"litter": "d:litter", &"claws": "m:scratched"}
 const EDGE := Vector2(150.0, 130.0)
@@ -69,6 +69,9 @@ func _smell() -> void:
 		for n: StringName in NEEDS:
 			if s.needs.value[n] < 0.62: continue
 			for l: Array in Whereabouts.find(NEEDS[n]).slice(0, 1): _mark(l[0], "", hud.get("SIGNS")[n], Color(0.62, 0.86, 1.0))
+	if Charms.me and Charms.me.bells:            # the nearest bell that is still lost
+		var b := Charms.me.bells.nearest()
+		if b: _mark(b.place(), "a bell", &"bell", Color(1.0, 0.80, 0.36))
 	if World.human: _mark(World.human.global_position + Vector3.UP * 1.5, "the human", &"eye", Color(1.0, 0.86, 0.45), true)
 
 

@@ -99,6 +99,10 @@ func tick(dt: float) -> void:
 			_sled = r
 			_sled_mass = r.mass
 			r.mass += cat.weight * 0.7                      # nothing stops it any more
+	var t := FirTree.now
+	if t and not t.is_down() and t.state == FirTree.STAND and cat.velocity.length() > 0.3 and Vector2(cat.global_position.x - t.global_position.x, cat.global_position.z - t.global_position.z).length() < 0.42 and cat.global_position.y < 1.9:
+		t.shove(t.global_position + Vector3.UP * 1.6, (t.global_position - cat.global_position).normalized() * 2.6)
+		_first()
 	_beep -= dt
 	var v := RobotVac.now
 	if _beep <= 0.0 and v and cat.mode == Cat.Mode.GROUND and cat.floor_body == v:
@@ -121,9 +125,9 @@ func _first() -> void:
 	trick("Forty kilograms", 30)
 
 
-## Everything that stands near hops. how: 0 a step .. 1 dropped from a cupboard
-func quake(how: float) -> void:
-	var at := cat.global_position
+## Everything that stands near hops. how: 0 a step .. 1 dropped from a cupboard. place: somewhere else than under the cat
+func quake(how: float, place: Variant = null) -> void:
+	var at: Vector3 = place if place != null else cat.global_position
 	var far: float = float(_o.get("quake", QUAKE)) * lerpf(0.5, 1.0, how)
 	var n := 0
 	for p in Props.near(at, far):
@@ -140,7 +144,7 @@ func quake(how: float) -> void:
 	if cat.camera: cat.camera.kick(lerpf(0.12, 0.6, how))
 	if how > 0.4:
 		ShockRing.flat(at, far * 0.8, how)
-		_first()
+		if place == null: _first()
 	var t := FirTree.now
 	if t and not t.is_down() and t.global_position.distance_to(at) < far + 0.4: t.shove(t.global_position + Vector3.UP, (t.global_position - at).normalized() * 2.4 * how)
 	var h := World.human as Human

@@ -1,7 +1,7 @@
 extends Charm
 ## Static fur. Every hair stands up, and small light things fly to the cat and stay on its fur. Again, or a touch of metal or of Robin: ZAP, and all of them shoot away.
 ## Sliding on a carpet and rolling about limp charges the fur: from there it reaches further.
-## use(o): reach, most (things), kilos (heaviest thing), shot (metres per second)
+## use(o): reach, most (things), kilos (heaviest thing), shot (metres per second), off (metres: things fly in circles at this distance), about (Callable -> Vector3: they fly about this place, not on the fur)
 
 const REACH := [1.5, 2.6]        ## without and with a full charge
 const MOST := 12
@@ -34,6 +34,9 @@ var _count := 0                  ## that arrived
 var _turn := 0
 var _rubs := 0.0
 var _grace := 0.0
+var _off := 0.0
+var _about := Callable()
+var _time := 0.0
 var _q := PhysicsShapeQueryParameters3D.new()
 
 
@@ -57,6 +60,8 @@ func use(o := {}) -> bool:
 		return true
 	if rest > 0.0: return false
 	_shot = o.get("shot", SHOT)
+	_off = o.get("off", 0.0)
+	_about = o.get("about", Callable())
 	var reach: float = o.get("reach", lerpf(REACH[0], REACH[1], charge))
 	charge = 0.0
 	_count = 0
@@ -119,7 +124,7 @@ func _place(s: Stuck, nr: int) -> void:
 	if thin == 0: turn = Basis(Vector3.BACK, PI * 0.5)
 	elif thin == 2: turn = Basis(Vector3.RIGHT, PI * 0.5)
 	b = b * Basis(Vector3.UP, randf_range(-1.2, 1.2)) * Basis(Vector3.RIGHT, randf_range(-0.22, 0.22)) * turn
-	var out := box.size[thin] * 0.35 + 0.006 + 0.012 * int(nr / SPOTS.size())
+	var out := box.size[thin] * 0.35 + 0.006 + 0.012 * int(nr / SPOTS.size()) + _off * (0.7 + 0.12 * (nr % 5))
 	s.at = CatBodyBones.unbind(s.bone) * Transform3D(b, (row[1] as Vector3) + n * out - b * box.get_center())
 
 
@@ -134,7 +139,7 @@ func tick(dt: float) -> void:
 	if _turn % 20 == 0:
 		for s in stuck: if is_instance_valid(s.p): Props.follow_room(s.p)
 	if _turn % 9 == 0 and randf() < 0.35 and _count > 0: ZapFlash.now.tickle(middle() + Vector3(randf_range(-0.1, 0.1), 0.06, randf_range(-0.1, 0.1)))
-	if _grace < 0.0 and _turn % 3 == 0:
+	if _grace < 0.0 and _turn % 3 == 0 and not _about.is_valid():
 		var what := _touches()
 		if what != null: zap(&"touch", what)
 
@@ -174,6 +179,8 @@ func _process(_dt: float) -> void:
 	var b := body()
 	if b == null: return
 	var dt := _dt
+	_time += dt
+	var mid: Variant = _about.call() if _about.is_valid() else null
 	for i in range(stuck.size() - 1, -1, -1):
 		var s := stuck[i]
 		if not is_instance_valid(s.p) or s.p.is_broken or s.p.claimed_by != &"static":
@@ -181,6 +188,10 @@ func _process(_dt: float) -> void:
 			continue
 		var to := b.skel.global_transform * b.skel.get_bone_global_pose(s.bone) * s.at
 		to = to.orthonormalized()
+		if mid != null:
+			var a := _time * 5.0 + i * TAU / maxf(stuck.size(), 1.0)
+			to.origin = mid + Vector3(cos(a) * 0.17, 0.05 * sin(a * 2.0 + i), sin(a) * 0.17)
+			to.basis = Basis(Vector3.UP, -a) * Basis(Vector3.RIGHT, _time * 3.0 + i)
 		if s.there:
 			s.p.global_transform = to
 			continue
@@ -220,6 +231,21 @@ func zap(how: StringName, what: Node3D = null) -> void:
 	if cat.camera: cat.camera.kick(0.25)
 	if n > 0: trick("ZAP × %d" % n if n > 1 else "ZAP", 10 + 4 * n)
 	_shock(what, from)
+	_over(0.35)
+
+
+## All of them into one direction, like shot out of a gun.
+func shoot_along(from: Vector3, way: Vector3, fast: float) -> void:
+	var n := 0
+	for s in stuck:
+		if not is_instance_valid(s.p) or s.p.claimed_by != &"static": continue
+		n += 1
+		var v := (way + Vector3(randf_range(-0.16, 0.16), randf_range(-0.04, 0.16), randf_range(-0.16, 0.16))).normalized() * fast * randf_range(0.8, 1.05)
+		var at := from + way * 0.12 + Vector3(randf_range(-1, 1), randf_range(-0.6, 1), randf_range(-1, 1)) * 0.06
+		if cat.ray(middle(), at).is_empty(): s.p.global_position = at
+		_free(s.p, v)
+	stuck.clear()
+	if n > 0: ZapFlash.now.zap(from, [from + way * 0.5, from + way * 0.4 + Vector3.UP * 0.1], 0.8)
 	_over(0.35)
 
 

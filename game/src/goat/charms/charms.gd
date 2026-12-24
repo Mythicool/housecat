@@ -59,6 +59,29 @@ func _ready() -> void:
 	if World.sim: (World.sim as Sim).keepers["charms"] = self
 
 
+## Everything that is new to the graphics card is drawn once behind the loading screen, and all shapes are made.
+func warm_up() -> void:
+	if cat == null or World.cam == null: return
+	var show := MeshInstance3D.new()
+	World.stage.add_child(show)
+	for id in ORDER: show.mesh = CharmShapes.charm(id)
+	show.global_transform = World.cam.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.05, 0, -0.4))
+	ShockRing.warm(World.cam)
+	if ZapFlash.now: ZapFlash.now.zap(show.global_position, [show.global_position + Vector3.UP * 0.1], 1.0, 0.3)
+	var dot: MeshInstance3D = all[&"dot"]._dot if all.has(&"dot") else null
+	if dot:
+		dot.global_transform = show.global_transform
+		dot.visible = true
+	if all.has(&"toast"): all[&"toast"]._tie()
+	for i in ORDER.size():
+		show.mesh = CharmShapes.charm(ORDER[i])
+		await get_tree().process_frame
+	ShockRing.warmed()
+	if dot: dot.visible = false
+	if all.has(&"toast"): all[&"toast"]._slice.visible = false
+	show.queue_free()
+
+
 func _exit_tree() -> void:
 	if me == self: me = null
 

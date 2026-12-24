@@ -105,7 +105,8 @@ func pause() -> void:
 # --- clothes ---
 
 func dress() -> void:
-	var p := Page.new(Vector2(820, 560), "Dress up")
+	var more := 0.0 if Charms.me == null else (128.0 if Charms.me.slots() > 1 else 64.0)
+	var p := Page.new(Vector2(820, 560 + more), "Dress up")
 	p.back = menu.close
 	var s := World.sim as Sim
 	if s:
@@ -114,10 +115,46 @@ func dress() -> void:
 		_clothes(p, "Collar", 150.0, "collar", have.call("collar_", ["red"]), "Big plans bring other colours.")
 		_clothes(p, "Head", 214.0, "head", heads, "Nobody asked the cat." if heads.size() > 1 else "Nothing yet. A certain tree still stands.")
 		_clothes(p, "Coat", 278.0, "coat", ["gray", "solid", "tabby", "tuxedo"], "A cat can change its mind. And its coat.")
-	p.button("Back", Vector2(66, 380), menu.close)
-	p.foot = p.text(" ", Vector2(70, 464), 32.0, Ink.RED, 680.0, Ink.PEN)
-	menu.open(p, Vector2(ui.wide * 0.5 - 410.0, 240), 0.7)
+	if Charms.me: for i in Charms.me.slots(): _charm(p, i, 342.0 + 64.0 * i)
+	p.button("Back", Vector2(66, 380 + more), menu.close)
+	p.foot = p.text(" ", Vector2(70, 464 + more), 32.0, Ink.RED, 680.0, Ink.PEN)
+	menu.open(p, Vector2(ui.wide * 0.5 - 410.0, 240 - more * 0.5), 0.7)
 	p.choose(0, false)
+
+
+## What hangs beside the bell. With nine bells there is room for two, and two of them are something new.
+func _charm(p: Page, slot: int, y: float) -> void:
+	var c := Charms.me
+	var ids: Array = ["none"] + c.unlocked().map(func(i: StringName) -> String: return String(i))
+	var r := p.choice("Charm" if slot == 0 else "And", Vector2(66, y), 690.0, "", ids, ids.map(func(i: String) -> String: return "nothing" if i == "none" else (c.all[StringName(i)] as Charm).title.to_lower()))
+	r.read = func() -> Variant: return String(c.worn[slot]) if c.worn.size() > slot else "none"
+	r.store = func(v: Variant) -> void:
+		var l := c.worn.duplicate()
+		if str(v) == "none":
+			if l.size() > slot: l.remove_at(slot)
+		else:
+			var id := StringName(str(v))
+			if l.size() > slot:
+				if l.has(id): l[1 - slot] = l[slot]           # the other place has it: they change places
+				l[slot] = id
+			else:
+				if l.has(id): id = StringName(ids[ids.find(String(id)) % (ids.size() - 1) + 1])
+				l.append(id)
+		c.wear(l)
+		r.hint = _charm_hint()
+		for q in p.rows: if q != r and q.has_meta("charm"): q.refresh()
+		if p.foot: p.foot.put(r.hint)
+	r.set_meta("charm", true)
+	r.hint = _charm_hint()
+	r.refresh()
+
+
+static func _charm_hint() -> String:
+	var c := Charms.me
+	if c.found.is_empty(): return "Eight cats have lost their bells in this house."
+	if c.worn.is_empty(): return "%d of 9 bells. The collar has room." % c.found.size()
+	if c.worn.size() == 2: return "%s. %s" % [c.title(), CharmPairs.LIST[CharmPairs.key(c.worn)].words]
+	return (c.all[c.worn[0]] as Charm).words
 
 
 func _clothes(p: Page, words: String, y: float, key: String, values: Array, hint: String) -> void:
@@ -286,7 +323,7 @@ func settings() -> void:
 const KEYS := [
 	[["forward", "left", "back", "right"], "Walk"], [["run"], "Run"], [["sneak"], "Sneak"], [["jump"], "Jump to where you look, climb"], [["paw"], "Tap: swat. Hold: push slowly"],
 	[["stalk"], "Hold: stalk. Let go: pounce"], [["use"], "Eat, drink, scratch, open, curl up"], [["mouth"], "Take or drop with the mouth"], [["meow"], "Meow"],
-	[["rest"], "Sit, loaf, lie. Hold: sleep"], [["groom"], "Wash. Nothing happened"], [["flop"], "Let go of all bones"], [["stalk"], "In the air: turn over"], [["zoomies"], "Zoomies, when you are full of energy"], [["sense"], "Hold: senses of a cat"], [["view"], "Look through your own eyes"],
+	[["rest"], "Sit, loaf, lie. Hold: sleep"], [["groom"], "Wash. Nothing happened"], [["flop"], "Let go of all bones"], [["charm"], "Tap: the charm. Hold: the next one"], [["stalk"], "In the air: turn over"], [["zoomies"], "Zoomies, when you are full of energy"], [["sense"], "Hold: senses of a cat"], [["view"], "Look through your own eyes"],
 	[["notes"], "Your notes"], [["pause"], "Pause"],
 ]
 
@@ -294,7 +331,7 @@ func keys() -> void:
 	var p := Page.new(Vector2(1520, 900), "Keys")
 	p.back = menu.close
 	for i in KEYS.size():
-		var at := Vector2(66.0 + 720.0 * (i / 9), 146.0 + (i % 9) * 70.0)
+		var at := Vector2(66.0 + 720.0 * (i / 10), 142.0 + (i % 10) * 64.0)
 		var x := 0.0
 		var done := {}
 		for a: String in KEYS[i][0]:

@@ -6,6 +6,7 @@ const SPEED := 6.4
 const WALLS := 3
 const MORE := 1.24
 const BEND := 35.0               ## degrees
+const TIRED := 0.8               ## metres per second that a flight loses in a second
 const LATE := 0.25               ## seconds after a wall in which the stick still bends the way
 const TONES := [0, 2, 4, 7, 9]
 
@@ -61,8 +62,22 @@ func tick(dt: float) -> void:
 	if _late > 0.0:
 		_late -= dt
 		_bend(dt)
+	_keep_going(dt)
 	if cat.stunt.limp.lies > 0.3 and hits > 0:   # it lies still: the next flight counts from the beginning
 		hits = 0
+
+
+## Rubber loses little on the floor: it hops on until the flight has used up its speed.
+func _keep_going(dt: float) -> void:
+	_fast = maxf(_fast - TIRED * dt * (1.0 if hits > 0 else 0.4), 0.0)
+	var limp := cat.stunt.limp
+	if _fast < 1.6 or not limp.on_floor: return
+	var v := limp.linear_velocity
+	var flat := Vector3(v.x, 0.0, v.z)
+	if flat.length() < 0.35: return              # something holds it
+	limp.sleeping = false
+	limp.linear_velocity = flat.normalized() * _fast + Vector3.UP * maxf(v.y, minf(1.2 + _fast * 0.16, 2.6))
+	if v.y < 1.0: Toys.sound(&"boing_soft", &"land_fabric", middle(), -9.0, 0.8)
 
 
 func end(_why: StringName) -> void:
