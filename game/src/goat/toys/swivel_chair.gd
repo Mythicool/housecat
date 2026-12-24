@@ -351,6 +351,7 @@ func _hit(what: Object, at: Vector3, speed: float, _normal: Vector3) -> void:
 func _rested() -> void:
 	super()
 	if is_home(): _robin.stop()
+	elif _robin.is_inside_tree() and _robin.is_stopped(): _robin.start()
 
 
 func _put(at: Transform3D) -> void:
