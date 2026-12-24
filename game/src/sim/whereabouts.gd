@@ -25,7 +25,12 @@ static func _all(event: String, when: Dictionary) -> Array:
 	if p[0] in ["fell", "carry", "drop"] or p[0] == "m" and p[1] == "broke": return _things(StringName(p[-1] if p[0] == "m" else (p[1] if p.size() > 1 else "")), &"", false, false, 0.25 if p[0] in ["m", "fell"] else -1.0)
 	if p[0] == "slip" or event == "t:shoulder": return _node(World.human, "")
 	if event == "launch:cucumber": return _things(&"cucumber", &"", false, false, -1.0)
-	if event == "launch:toaster": return _room(&"kitchen")
+	if event == "launch:toaster": return _node(Toaster.now, "the hot box") if is_instance_valid(Toaster.now) else _room(&"kitchen")
+	if event == "t:bounce":
+		var soft := []
+		for n: StringName in [&"sofa", &"bed_edge"]: if Plan.stations.has(n): soft.append([(Plan.stations[n].at as Transform3D).origin, "something soft"])
+		return soft
+	if event == "bell": return []                 # its mark is always there, see Scents
 	if event == "t:chair": return _room(&"office")
 	if event == "t:sled": return _uses("get in the box", "a box")
 	if p[0] in ["t", "launch", "run", "wash", "dare", "secret"]: return []

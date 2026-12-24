@@ -9,9 +9,10 @@ const HINTS := {
 	"walk": [["forward", "left", "back", "right"], "Walk. The mouse looks around", 20.0], "jump": [["jump"], "Jump to the place you look at", 16.0], "paw": [["paw"], "Tap: swat. Hold: push. Slowly", 16.0],
 	"run": [["run"], "Run", 12.0], "meow": [["meow"], "Tell Robin", 9.0], "sense": [["sense"], "Hold. The nose finds what you want", 14.0], "notes": [["notes"], "What you want today", 14.0],
 	"flop": [["flop"], "Let go of all bones", 14.0], "flip": [["stalk", "forward"], "In the air, hold both: turn over", 12.0], "higher": [["jump"], "Hold it: bounce. Higher and higher", 12.0], "slide": [["sneak"], "Belly slide", 6.0],
+	"bell": [["sense"], "Something rings up there. Whose?", 12.0],
 	"charm": [["charm"], "What the bell can do", 14.0], "paddle": [["forward"], "Paddle", 10.0],
 }
-const GOAT := ["flop", "flip", "higher", "slide", "charm", "paddle"]       ## the nonsense: each at most three times, the others twice
+const GOAT := ["flop", "flip", "higher", "slide", "bell", "charm", "paddle"]       ## the nonsense: each at most three times, the others twice
 const LATE := 90.0               ## without a crime the first of the nonsense comes after so many seconds awake
 const AGAIN := 45.0              ## seconds until a hint that was not followed may come back
 const GAP := 2.5                 ## and between any two
@@ -501,6 +502,9 @@ func _fits(id: String) -> float:
 		"flip": return 9.0 if _flies_far() else (5.0 if _hint == "flip" else 0.0)          # once it stands there it waits for the next jump
 		"higher": return 9.5 if cat.mode == Cat.Mode.GROUND and CatBounce.of(cat.floor_body) > CatBounce.FUN or cat.stunt.row > 0 else 0.0
 		"slide": return 9.0 if (ground or cat.mode == Cat.Mode.LEAP) and _ran > 0.7 and absf(cat.speed) > CatGround.SLIDE_FROM and float(CatGround.GRIP.get(cat.floor_surf, 14.0)) < 14.0 else 0.0
+		"bell":
+			if not ground or _awake < 60.0 or Charms.me == null or Charms.me.bells == null or not Charms.me.found.is_empty(): return 0.0
+			return 6.5 if Charms.me.bells.nearest(3.5) else (2.0 if _awake > 200.0 else 0.0)
 		"charm": return 11.0 if ground and Charms.me and not Charms.me.worn.is_empty() else 0.0
 		"paddle": return 12.0 if cat.mode == Cat.Mode.RIDE and cat.stunt.on is Sled else 0.0
 	return 0.0
@@ -513,6 +517,7 @@ func _understood(id: String) -> bool:
 		"paw": return _paw != null and _paw.is_working()
 		"run": return _ran > 0.8
 		"sense": return scents.held > 0.35
+		"bell": return _hint == "bell" and scents.held > 0.35 or Charms.me != null and not Charms.me.found.is_empty()
 		"flop": return cat.mode == Cat.Mode.FLOP and Input.is_action_pressed(&"flop")
 		"flip": return cat.mode in [Cat.Mode.LEAP, Cat.Mode.FALL] and Input.is_action_pressed(&"stalk") and cat.stick.length() > 0.5
 		"slide": return cat.ground_move.slides

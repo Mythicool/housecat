@@ -50,7 +50,8 @@ func _ready() -> void:
 	Bus.secret_found.connect(func(id: StringName, title: String, _p: Vector3) -> void:
 		if not found.has(String(id)): today.found.append(title)
 		found[String(id)] = title
-		_hear("secret:%s" % id))
+		_hear("secret:%s" % id)
+		if String(id).begins_with("bell_"): _hear("bell"))
 	if World.sim: (World.sim as Sim).keepers["tricks"] = self
 	if World.sim and World.args.has("hear"): _all_wishes()
 

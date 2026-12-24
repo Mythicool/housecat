@@ -10,7 +10,7 @@ extends RefCounted
 const PROVEN := [
 	# with the keys of the bot, t_whole --only=wishes
 	"alarm", "armchair", "bauble3", "books", "climbtree", "coins", "curtain", "drawer", "fridge", "kitchen", "laps", "mouse", "night", "pens", "plant", "ride", "roll", "spill", "treewater", "typing", "window", "tv", "record", "dj",
-	"mug", "glass", "pushslow", "eyes", "high", "seen", "desk", "bathroom", "bauble", "remote", "glasses", "soap", "zoomcrime", "frame", "sip", "tap", "tapdrink", "rollall", "piano", "piano3", "tvbird", "ride2", "sofa", "scratch3", "post", "rings", "top",
+	"bell", "mug", "glass", "pushslow", "eyes", "high", "seen", "desk", "bathroom", "bauble", "remote", "glasses", "soap", "zoomcrime", "frame", "sip", "tap", "tapdrink", "rollall", "piano", "piano3", "tvbird", "ride2", "sofa", "scratch3", "post", "rings", "top",
 	"highseat", "cupboard", "jumps", "wallkick", "bed", "box", "basin", "towels", "ownbed", "knead", "warm", "hide", "wash", "litter", "sock", "sockbed", "hairtie", "steal3", "pounce", "hit", "bread", "duck", "rooms", "nightwatch", "sneak", "sing", "songnight",
 	"lookbad", "gift", "call", "follow", "wake", "zoom2", "still", "curtaindown", "gifts5", "quit",
 	# seen while the bot played whole pieces of a day
@@ -64,6 +64,7 @@ const SMALL := [
 	["lookbad", "Stare at Robin for ten seconds. Say nothing", "sec:eyes", 10, {"human": true}], ["gift", "Bring Robin a present. A dead sock is fine", "c:gift", 1, {"human": true}], ["pet", "Allow yourself to be petted", "hr:pet", 1, {"human": true}],
 	["call", "Say something important in the video call", "meow", 2, {"activity": "call", "human": true}], ["follow", "Follow Robin so close that it is dangerous", "sec:near", 15, {"human": true}], ["photo", "Be so pretty that Robin takes a photo", "hr:photo", 1, {"human": true}],
 	["scold", "Hear your full name", "hr:scold", 1, {"human": true}], ["wake", "Wake Robin before the clock does", "meow", 3, {"hours": [4.5, 6.5], "room": "bedroom", "human": true}],
+	["bell", "Another cat has lost its bell here. High up", "bell", 1, {"bell": true}],
 	# --- nonsense
 	["flip", "Turn over in the air. Tell nobody why", "t:flip", 1, {"goat": true}], ["barrel", "Be a barrel, but in the air", "t:roll", 1, {"goat": true}], ["boing", "Find out which furniture throws best", "t:bounce", 3, {"goat": true}],
 	["toast", "Stand on the hot box until it goes ding", "launch:toaster", 1, {"goat": true}], ["chair", "Let the chair with the wheels throw you", "t:chair", 1, {"goat": true}], ["sled", "Travel in a box without getting out", "t:sled", 1, {"goat": true}],

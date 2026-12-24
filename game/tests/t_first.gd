@@ -119,7 +119,7 @@ func _follow(id: String) -> void:
 			hold("jump")
 			await secs(2.5)
 			release("jump")
-		"sense":
+		"sense", "bell":
 			hold("sense")
 			await secs(1.0)
 			release("sense")
