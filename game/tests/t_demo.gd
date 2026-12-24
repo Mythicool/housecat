@@ -36,7 +36,7 @@ func go() -> void:
 	var out := mug.global_position - ((table.collider as Node3D).global_position if table else mug.global_position + Vector3.FORWARD)
 	out = Vector3(out.x, 0, 0).normalized() if absf(out.x) > absf(out.z) else Vector3(0, 0, out.z).normalized()
 	cat.teleport(mug.global_position - out * 0.30 + Vector3.UP * 0.01, atan2(-out.x, -out.z))
-	World.cam.yaw = atan2(-out.x, -out.z) + 0.6           # from the side, or the cat hides the mug
+	World.cam.yaw = atan2(-out.x, -out.z) + 0.25          # a little from the side, or the cat hides the mug. More, and the paw takes the glasses that the camera looks at
 	World.cam.pitch = 0.0
 	await secs(0.8)
 	await shoot()
