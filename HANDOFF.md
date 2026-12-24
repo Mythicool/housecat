@@ -5,20 +5,20 @@
 On 2026-12-23 the user also said: "start a new session before starting T08".
 It is a game in Godot 4.7.2. Rules: `CLAUDE.md`. The game: `docs/DESIGN.md`. The parts: `docs/ARCHITECTURE.md`. The board: `docs/TASKS.md`. The diary: `docs/LOG.md`.
 
-## Where it stands (2026-12-23, 17:20)
-- Done and committed: house with seven furnished rooms, light, snow, the cat (plush gray coat since T16), its motion and controls, all sound, 359 loose things, paw, mouth, things to use, Robin with body, motion, way finding, doors and hands, nine set pieces (fir tree, robot vacuum, curtains, toilet paper, taps, piano, keyboard, television, record player), 23 repaired faults, every room at 67 pictures per second or more.
-- Missing: needs, score, wishes, menus, saving (T09), the mind of Robin (T10), loose ends (T18), whole game (T13), outside reviews (T14).
+## Where it stands (2026-12-23, 20:15)
+- Done and committed: house with seven rooms, the cat, all sound, 359 loose things, nine set pieces, Robin with a mind (34 stops a day, 29 reactions, T10), needs, score, wishes, plans, diary, saving, title, menus and settings (T09). Every room had 67 pictures per second or more before T09 and T10.
+- Missing: a long play of the whole game (T13), loose ends (T18), outside reviews (T14), guest and plumber.
 
 ## Who works now
-T09 and T10, side by side, briefs in `docs/briefs/`. Both wait for the new five-hour limit at 18:40 when it is needed. The sessions of this project on the other account must not go on, their work was finished here.
+T13 and T18, side by side, briefs in `docs/briefs/`. The sessions of this project on the other account must not go on, their work was finished here.
 
-## Windows build (2026-12-23, 17:05, commit ebe0df6)
-`build/Housecat/Housecat.exe`, 107 MB, not in git. `bash tools/export.sh` builds it from the last commit, `bash tools/play_build.sh` plays it: 4 ok. Not tried by hand: mouse and window of a person. No title, no menu, no key to leave it until T09 brings them (Alt+F4).
+## Windows build (2026-12-23, 20:07, commit 123d2e6)
+`build/Housecat/Housecat.exe`, 107 MB, not in git. It has the title, the pause menu with "Leave the game" (Escape) and Robin's mind. `bash tools/export.sh` builds it from the last commit, `bash tools/play_build.sh` plays it. Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next 3 steps
-1. When T09 or T10 ends: check its result against its brief (tests side by side with `tools/side.sh`, look at its sheets), then build and play a new Windows version. A session that ended early has its state in its brief under "STATE": start a fresh one with the same brief.
-2. Start T18 (`docs/briefs/T18.md`), small loose ends, as soon as one of them has ended.
-3. Then T13 (a bot plays the whole game) and T14 (reviews by Codex and Gemini). Stop at 80 percent of the weekly limit, the user needs the rest.
+1. When T13 or T18 ends: check its result against its brief, then build and play a new Windows version. A session that ended early has its state in its brief under "STATE": start a fresh one with the same brief.
+2. T14: reviews by Codex (code) and Gemini (pictures, sounds). Gemini had no allowance left on 2026-12-23, and `ask_gemini.sh` was refused a permission once.
+3. Ask what the user thinks after playing it, that decides what comes next. Stop at 80 percent of the weekly limit, the user needs the rest.
 
 ## How to work here
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
