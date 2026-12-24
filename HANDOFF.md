@@ -33,8 +33,8 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 ## Current state
 - The game before the nonsense is whole and can be played: seven rooms, the cat, all sound, 359 loose things, ten set pieces, Robin with a mind, wishes, plans, diary, saving, menus, three special events.
 - G0 (shared base for the nonsense) is done and committed: `6539531`, test `t_goat`, 10 ok.
-- **Round one (G1 to G4) is being built right now** by four agents of the session `0ec81fba-aee3-4fb4-b537-b0f55a1583d7`, workflow `wf_27cf1be0-45a`, started 05:57. At 06:02 they had changed files in `src/cat`, `src/human`, `src/sim`, `src/goat/toys`, `src/goat/tricks` and the kitchen furniture, and committed nothing yet.
-- Two planning jobs run as well and only read. Codex checks the briefs of round two against the code. Gemini sharpens round two and plans round three. When they are done, their texts go to `docs/plans/G_check_codex.md` and `docs/plans/G_round3_gemini.md`. Until then: `C:/Users/USER/AppData/Local/Temp/claude/s/123315573014/scratchpad/codex_check_out.md` and `neon_round3.md`.
+- **Round one (G1 to G4) is being built right now** by four agents of the session `0ec81fba-aee3-4fb4-b537-b0f55a1583d7`, workflow `wf_27cf1be0-45a`, started 05:57. Committed at 06:23: turning over in the air (G1), Robin's falls (G2), run, strip, slow motion, records, dares, wishes (G3), toaster, cucumber, office chair (G4). `git log` shows what came later.
+- Round two is planned to the end: Gemini's better ideas are in the briefs ("Sharper"), and Codex has checked them against the code (`docs/plans/G_check_codex.md`).
 - Not good yet, from before: Robin runs about 30 minutes late and skips `dishes` and `tree`, so the day part of `t_mind` fails. Before 9 in the morning little happens. Several days in a row were never played. The first start freezes for about 3 s. Guest and plumber are missing.
 
 Run and test (Git Bash, from the project folder):
@@ -50,9 +50,10 @@ bash tools/export.sh && bash tools/play_build.sh                 # Windows build
 1. **Is the session above still open and working?** Then leave G1 to G4 alone, wait for their commits, and never start them a second time: two writers in the same files destroy work. Closing that session stops its agents.
 2. Is it gone (other account, program closed)? `git status --short` shows files that were cut off in the middle. Run `bash tools/check.sh`. Repair them, do not throw them away, test them with the test that the brief names, commit. Then start the unfinished packages again: Workflow tool with `scriptPath` `docs/plans/workflows/round_one.js`, finished packages taken out of the list `PACKAGES`.
 3. Join round one: `check.sh`, `t_boot`, `t_goat`, `t_stunt`, `t_slapstick`, `t_run`, `t_toys`, then one start with everything (`--ui --mind`) and a look at the pictures.
-4. Put the corrections of Codex and the better ideas of Gemini into `docs/briefs/G5.md` to `G8.md`, then start round two with `docs/plans/workflows/round_two.js`.
-5. Write the brief for G9 (all of it played: first ten minutes, every pair of toys, speed, saving, faults), then a new Windows build.
-6. Then T19 (Robin on time, three days in a row, something before 9 in the morning), round three, T14 (Gemini looks at pictures and sounds), guest and plumber.
+4. Start round two with one call: Workflow tool, `scriptPath` `docs/plans/workflows/round_two.js`. First one agent builds the hooks that all share (`docs/briefs/G0b.md`), then G5 to G8 build side by side. When G0b is done already: `args` `{"skipBase": true}`.
+5. G9 (`docs/briefs/G9.md`): the first ten minutes, nothing breaks, speed and a new Windows build. Three packages.
+6. Round three: `docs/briefs/G10.md` to `G14.md` (under the doors, three in the morning, the rival cat, nine lives, the deed to the house). Ideas in full: `docs/plans/G_round3_gemini.md`. Let Codex check these briefs against the code first, as it did for round two.
+7. Then T14 (Gemini looks at pictures and sounds), guest and plumber.
 The board `docs/TASKS.md` says what is done. Each brief ends with STATE.
 
 ## Files
