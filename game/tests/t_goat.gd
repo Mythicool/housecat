@@ -166,7 +166,7 @@ func _part_weight() -> void:
 		s.size = Vector3(0.3, 0.3, 0.3)
 		c.shape = s
 		box.add_child(c)
-		box.mass = 12.0
+		box.mass = 4.0
 		box.collision_layer = World.L_PROPS
 		box.position = HOME + Vector3(0.75, 0.14, 0.0)
 		World.stage.add_child(box)
@@ -184,7 +184,7 @@ func _part_weight() -> void:
 		await until(func() -> bool: return not loud.is_empty(), 2.0)
 		got.append(loud[0] if not loud.is_empty() else 0.0)
 	Bus.noise.disconnect(hear)
-	expect(got[2] > got[0] * 1.6 and got[0] > 0.05, "12 kg in the way get %.2f m/s from a cat, %.2f from forty kilograms" % [got[0], got[2]])
+	expect(got[2] > got[0] * 1.6 and got[0] > 0.05, "4 kg in the way get %.2f m/s from a cat, %.2f from forty kilograms" % [got[0], got[2]])
 	expect(got[3] > got[1] * 2.0, "and it lands louder: %.2f instead of %.2f" % [got[3], got[1]])
 	cat.flop()
 	expect(is_equal_approx(cat.stunt.limp.mass, 40.0), "the limp body weighs it too")
@@ -323,7 +323,7 @@ func _part_walls() -> void:
 	var wall := block(Vector3(0.1, 2.4, 3.0), HOME + Vector3(-1.2, 1.2, 0))
 	await stand(HOME, PI * 0.5)
 	hits.clear()
-	cat.launch(Vector3(-4.0, 2.2, 0), &"test")
+	cat.launch(Vector3(-4.0, 3.0, 0), &"test")
 	await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 2.5)
 	expect(hits.size() == 1 and (hits[0][0] as Vector3).x > 0.95 and hits[0][1] > 3.0 and hits[0][1] < 4.6, "thrown at a wall: told once, with its normal and speed %s" % [hits])
 	await stand(HOME, PI * 0.5)
@@ -413,8 +413,8 @@ func _part_end() -> void:
 	expect(ends == [&"sleep"], "it falls asleep: %s" % [ends])
 	cat.acts.rest = &""
 	ends.clear()
-	World.get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST) if World.human == null else ends.append(&"quit")
-	expect(ends.has(&"quit"), "the window is closed: %s" % [ends])
+	World.main.get_node("Spells").notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	expect(ends == [&"quit"], "the window is closed: %s" % [ends])
 	# the morning
 	var c := World.clock
 	var had := [c.hour, c.day, c.speed, c.running]
@@ -455,6 +455,17 @@ func _mean() -> Color:
 	return c
 
 
+func _longest(pictures: int) -> float:
+	var worst := 0.0
+	var last := Time.get_ticks_usec()
+	for i in pictures:
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		worst = maxf(worst, (now - last) / 1000.0)
+		last = now
+	return worst
+
+
 func _part_mood() -> void:
 	var l := World.light as HouseLight
 	if l == null: return
@@ -464,21 +475,17 @@ func _part_mood() -> void:
 	look(Vector3(-4.5, 1.2, 3.2), Vector3(-1.0, 0.6, 1.0), 60.0)
 	await wait(90)
 	var plain := await _mean()
-	var worst := 0.0
-	var last := Time.get_ticks_usec()
+	await wait(5)
+	var before := await _longest(50)
 	l.mood(&"party", Color(1.0, 0.2, 0.3), 1.0, 0.0)
-	for i in 50:
-		await get_tree().process_frame
-		var now := Time.get_ticks_usec()
-		worst = maxf(worst, (now - last) / 1000.0)
-		last = now
+	var worst := await _longest(50)
 	await secs(HouseLight.FADE + 0.2)
 	var red := await _mean()
 	if World.args.has("pictures"): await snap("mood_red", 640)
 	expect(absf(red.r - plain.r) < 0.03 and red.g < plain.g * 0.3 and red.b < plain.b * 0.4, "red lies over the room: %s, before %s" % [red, plain])
-	print("    the longest picture while it came: %.1f ms" % worst)
+	print("    the longest picture while it came: %.1f ms, before %.1f ms" % [worst, before])
 	l.mood(&"dark", Color(0.3, 0.3, 0.4), 1.0, 0.4)
-	await secs(HouseLight.FADE)
+	await secs(HouseLight.FADE + 0.1)
 	var dark := await _mean()
 	expect(dark.r < red.r * 0.55, "a second one at the same time makes it dark: %.2f instead of %.2f" % [dark.r, red.r])
 	await secs(HouseLight.FADE + 0.6)

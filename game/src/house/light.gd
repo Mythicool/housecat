@@ -283,7 +283,7 @@ func has_mood(id: StringName) -> bool: return _moods.has(id)
 func _fade_moods(dt: float) -> void:
 	for id: StringName in _moods.keys():
 		var m: Dictionary = _moods[id]
-		m.left -= dt
+		if m.now >= m.strength: m.left -= dt
 		if m.left <= 0.0: m.strength = 0.0
 		m.now = move_toward(m.now, m.strength, dt / FADE)
 		m.shown = (m.shown as Color).lerp(m.tint, 1.0 - exp(-dt * 12.0))

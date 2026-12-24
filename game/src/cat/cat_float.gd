@@ -160,7 +160,7 @@ func _turn(dt: float) -> void:
 	var along := flat.dot(cat.ahead())
 	var aside := flat.dot(Vector3(-cat.ahead().z, 0.0, cat.ahead().x))
 	var want := Vector2(-along * 0.10, -aside * 0.16)
-	if kind == &"free": want.x = clampf(atan2(v.y, maxf(fast, 0.4)), -1.1, 1.1) * smoothstep(0.1, 0.8, v.length())
+	if kind == &"free": want.x = clampf(atan2(v.y, maxf(fast, 0.4)), -1.1, 1.1) * 0.35 * smoothstep(0.1, 0.8, v.length())       # the pose does the rest (CatMotionAir)
 	elif kind == &"hang": want = Vector2(along * 0.22 + 0.07 * sin(time * 1.9), aside * 0.22 + 0.08 * sin(time * 1.4))          # it hangs behind the string
 	_lean = _lean.lerp(want, 1.0 - exp(-dt * 4.0))
 	cat.global_basis = Basis(Vector3.UP, cat.yaw) * Basis(Vector3.RIGHT, _lean.x) * Basis(Vector3.BACK, _lean.y)

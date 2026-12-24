@@ -27,6 +27,7 @@ var sim: Node
 var ui: Node
 var props: Node3D                ## all loose things, see src/props/props.gd
 var cam: Camera3D                ## the camera of the game (a test can use its own)
+var scenes := {}                 ## name -> Callable: what Robin can do besides, see HumanMind.add_scene. Not a static variable, or the program crashes when it ends
 var rng := RandomNumberGenerator.new()
 var args := {}                   ## words after "--" on the command line: --hour=8 gives args.hour = "8"
 var is_booted := false
