@@ -98,6 +98,7 @@ static func _build(k: Kit, f: Kit, kind: StringName, o: Dictionary) -> bool:
 		return true
 	if PropShapesLiving.build(k, kind, o): return true
 	if PropShapesSecrets.build(k, kind, o): return true
+	if PropShapesGadgets.build(k, kind, o): return true
 	for path: String in ["res://src/props/shapes_wear.gd", "res://src/props/shapes_desk.gd", "res://src/props/set/shapes_set.gd"]:
 		if ResourceLoader.exists(path) and load(path).build(k, kind, o): return true
 	return PropShapesKitchen.build(k, kind, o, f)

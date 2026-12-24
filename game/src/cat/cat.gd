@@ -57,6 +57,7 @@ var draw_tilt := 0.0
 var pace := 1.0                  ## all speeds are multiplied by this (needs, a heavy thing in the mouth)
 var energy_burst := 0.0          ## at 1 the zoomies are ready. Without the sim module it fills by itself in a minute
 var locked := false              ## true = the keys do nothing (scenes, menus)
+var driver := Callable()         ## func(cat) -> void: called after the keys were read, may change wish, running and sneaking (a bag on the head)
 var attention: Variant = null    ## Vector3 or Node3D that wins over the look_target of the cat itself
 var slick := 0.0                 ## 0 .. 1: nothing holds the paws (soap)
 var light_bones := 0.0           ## 0 .. 1: falls slowly, as on the moon (a charm)
@@ -309,6 +310,7 @@ func _read_keys() -> void:
 	wish = Vector3(stick.x, 0.0, -stick.y).rotated(Vector3.UP, camera.yaw if camera else yaw)
 	running = on and Input.is_action_pressed(&"run")
 	sneaking = on and Input.is_action_pressed(&"sneak")
+	if driver.is_valid(): driver.call(self)
 
 
 # --- the tick ---

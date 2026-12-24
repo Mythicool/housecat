@@ -4,9 +4,10 @@ extends RefCounted
 ##   tricks   names, runs, slow motion, records and dares        toys      things that throw the cat or carry it
 ##   charms   lost bells and what they do                        secrets   what the house hides
 ##   hours    the cat that is there when a can opens, three in the morning at any hour
+##   gadgets  small things that make big trouble: a paper bag, a label, bubble wrap
 ##   social   Robin plays along and loses, and the house remembers
 
-const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social"]
+const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets"]
 
 
 static func steps() -> Array:

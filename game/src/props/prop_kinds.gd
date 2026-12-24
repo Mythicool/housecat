@@ -59,6 +59,8 @@ const LIST := {
 	&"open_parcel": [0.55, "paper", "crate", 0.0, 2, 0.60, 0.03, ""], &"bouncy_ball": [0.012, "plastic", "ball", 0.0, 1, 0.45, 0.93, "ct"], &"party_cannon": [0.30, "paper", "round", 0.0, 2, 0.60, 0.05, "t"],
 	&"roast_chicken": [1.10, "skin", "soft", 0.0, 10, 0.60, 0.04, "c"], &"chicken_bones": [0.05, "wood", "hull", 0.0, 2, 0.50, 0.10, "ct"],
 	&"talking_can": [0.55, "plastic", "round", 0.0, 12, 0.55, 0.06, ""], &"catnip_tin": [0.09, "metal", "round", 0.0, 4, 0.40, 0.15, "c"], &"catnip_bag": [0.02, "paper", "box", 0.0, 2, 0.60, 0.02, "c"],
+	# --- small things, big trouble (shapes_gadgets.gd, src/goat/gadgets)
+	&"paper_bag": [0.07, "paper", "box", 0.0, 2, 0.45, 0.04, ""], &"baguette": [0.24, "fabric", "roll", 0.0, 6, 0.65, 0.05, "c"],
 }
 const OTHER := [-300.0, "plastic", "box", 0.0, 2, 0.45, 0.10, ""]
 
