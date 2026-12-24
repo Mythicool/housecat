@@ -6,7 +6,7 @@
 - Decision: slow motion bends the sound with `AudioServer.playback_speed_scale`, and `slow.gd` is the only place that touches `Engine.time_scale`.
 - Gemini: words cut in the middle, a stamp that does not look like one, an old record that reads like a mistake. All three repaired. "Too dry for Goat Simulator": not followed, the tone is ours.
 - Proof: `t_run` all parts, in the house with real keys (calm, real), `t_goat t_boot`, `t_sim` rules day save, `t_ui` play apart. Paper 0.015 ms, rules 0.008 ms in a picture, one more word 1 ms.
-- Weak: 10 dares only with sent signals. The plans that need many times were not played to their end.
+- Weak: 16 of 20 dares were won only with sent signals. The plans that need many times were not played to their end.
 
 ## 2026-12-23, T13 third session: the first five minutes, speed, and the review by Codex
 - Repaired: a life that was opened in the title made Robin hurry through the whole day, so a new person met nobody. The title shows the real hour, and the clock then went back to 7:12.
