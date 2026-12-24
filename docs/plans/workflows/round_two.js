@@ -62,7 +62,7 @@ const only = args && args.only
 const done = (args && args.done) || []
 const more = p => !(args && args.goon) ? '' : `
 
-You are not the first: the agent before you was cut off by the limit in the middle of the work. So do not begin again. Read STATE at the end of docs/briefs/${p.id}.md, "git log --oneline --grep=^${p.id}", and "git status --short" with "git diff" of your files: changes there without a commit are the last work of that agent, and now they are yours. Finish or repair them, do not throw them away. Then go on with the first part of the brief that is not done. These packages are finished and nobody works on them now: ${done.length ? done.join(', ') : 'none'}.${args.extra && args.extra[p.id] ? `\nFrom the main session: ${args.extra[p.id]}` : ''}`
+You are not the first: the agent before you was cut off by the limit in the middle of the work. So do not begin again. Read STATE at the end of docs/briefs/${p.id}.md, the section ${p.id} of docs/reviews/round_two_state.md (what Codex saw at 11:05, the work went on after it), "git log --oneline --grep=^${p.id}", and "git status --short" with "git diff" of your files: changes there without a commit are the last work of that agent, and now they are yours. Finish or repair them, do not throw them away. Then go on with the first part of the brief that is not done. These packages are finished and nobody works on them now: ${done.length ? done.join(', ') : 'none'}.${args.extra && args.extra[p.id] ? `\nFrom the main session: ${args.extra[p.id]}` : ''}`
 
 let hooks = null
 if (!(args && args.skipBase)) {

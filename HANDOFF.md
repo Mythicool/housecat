@@ -1,4 +1,4 @@
-# Handoff: Housecat (written 2026-12-24, 09:56, by the second account, round two is running)
+# Handoff: Housecat (written 2026-12-24, 11:12, by the second account, at 80 percent of its five-hour limit)
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -34,9 +34,9 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 - The game before the nonsense is whole and can be played: seven rooms, the cat, all sound, 359 loose things, ten set pieces, Robin with a mind, wishes, plans, diary, saving, menus, three special events.
 - **Round one of the nonsense layer (G0 to G4) and its join (J1) are built and committed**, last commit of J1: `e28577c`. The cat turns over in the air, goes limp, bounces, kicks off walls, slides. Robin slips, is climbed and steered, applauds, chases. Runs of tricks on a strip of paper, slow motion, records, dares. Toaster, cucumber, office chair, box and basket sled, salad bowl. The ten bugs of Codex are repaired.
 - **G0b, the hooks for round two, is done** (one line of code for each: STATE in `docs/briefs/G0b.md`).
-- **Round two (G5 to G8) is being built since 09:46** by four agents of the session `735a7d56-ff0b-48e8-993b-716421d2acca` (second account), workflow run `wf_170156ad-663`. They commit every working step. What each has done: `git log --oneline`, and STATE at the end of `docs/briefs/G5.md` to `G8.md`.
-- Codex looks for bugs in J1 and G0b. The answer goes to `docs/reviews/join_codex.md`.
-- Found while testing `e28577c`: `t_slapstick --only=careful` fails (3 checks: Robin flinches at a ball, says HEY, walks round a puddle). Not yet known if J1 has caused it.
+- **Round two (G5 to G8) has been built since 09:46** by four agents of the session `735a7d56-ff0b-48e8-993b-716421d2acca` (second account), run `wf_170156ad-663`. All parts exist as first versions and are committed: bite, paw in the air, tablecloth, elastic line (G5), nine bells, six charms, fifteen pairs (G6), online orders, roast chicken, talking cans, catnip, council of cats (G7), 38 sounds, surfing carpets, robot in a rage, swinging lamps, soap (G8). **What is missing is proof, repair and polish.** Part by part, with file and line: `docs/reviews/round_two_state.md` (stock by Codex at 11:05). The agents had not written STATE in their briefs by then.
+- The agent "J1 end" (run `wf_8e4fe497-bf5`) repairs what Codex found in J1 and G0b (`docs/reviews/join_codex.md`): eight of nine done in `37cf82d` and `8de29ba`, `careful` repaired (the test depended on earlier parts). Still to come from it: stare and spared in `t_mind`, the entry in the log, the row J1 in the board.
+- The old tests on `e28577c`: boot, goat 75, run 100, stunt in the house, cat_house, props (one fails: a toy carried into the office is "not seen"), use, sim rules, ui, shadows, set tree robot round blanket ok. `t_stunt` alone with core and cat had a red check, `t_human_way` ran out of time on the busy computer.
 - Not good yet, from before: Robin runs about 30 minutes late and skips `dishes` and `tree`, so the day part of `t_mind` fails (task T19). Before 9 in the morning little happens. Several days in a row were never played. The first start freezes for about 3 s. Guest and plumber are missing.
 
 Run and test (Git Bash, from the project folder):
@@ -46,12 +46,12 @@ TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_boot   # the game st
 TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_goat   # shared base of the nonsense
 bash tools/export.sh && bash tools/play_build.sh                 # Windows build from the last commit
 ```
-`build/Housecat/Housecat.exe` is from commit `e28577c` (10:12): all of round one with the repairs of J1, nothing of round two. `tools/play_build.sh`: 3 ok, 1 fails: the mug on the coffee table is not pushed over the edge, because the cat turns to the magazine and glasses that J1 has laid beside it (`living_things.gd`). The agent "J1 end" has this on its list. Tests have no mind and no screen without `--mind` and `--ui`.
+`build/Housecat/Housecat.exe` is from commit `e28577c` (10:09): all of round one with the repairs of J1, nothing of round two. It starts and plays. Its test had one red check only because the camera looked at the glasses beside the mug (repaired in `56dec66`). Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next steps
 1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When commits of G5 to G8 still come in or files change, agents are still at work: wait, two writers in the same files destroy work.
 2. When nobody works any more: `bash tools/check.sh`. Files without a commit are half finished work of G5 to G8. Repair them, do not throw them away.
-3. **Finish round two.** A brief whose STATE says that parts are missing goes on: Workflow tool, `scriptPath` `docs/plans/workflows/round_two.js`, `args` `{"skipBase": true}`. In the same session add `resumeFromRunId`. In a new session take the packages that are done out of `PACKAGES` first (they stay in the list of neighbours only when they still work), and tell the others in the prompt to go on from STATE in their brief.
+3. **Finish round two.** The script can go on where agents were cut off: Workflow tool, `scriptPath` `docs/plans/workflows/round_two.js`, `args` `{"skipBase": true, "goon": true, "only": ["G5", "G6", "G7", "G8"], "done": []}`. Packages that have ended with a report go from `only` to `done`. Each new agent reads the stock, STATE, commits and the open changes of the one before. When the stock is old, take it again first (free, 8 minutes): `node ~/.claude/skills/codex-delegate/delegate.mjs run --engine read --tier workhorse --project "D:/CLAUDE PROJECTS/housecat" --task "stock" --brief "D:/CLAUDE PROJECTS/housecat/docs/reviews/brief_codex_state.md" --by <model>`.
 4. Write what the agents call weak into `docs/reviews/round_two_reports.md`. Let Codex hunt for bugs in round two (`docs/reviews/brief_codex_bugs.md`, change the commit to `e28577c..HEAD`), answer into `docs/reviews/round_two_codex.md`.
 5. **Repair the seams and play the whole**: `scriptPath` `docs/plans/workflows/play_all.js` (P1 first ten minutes, P2 wild half, P3 quiet half with task T19, then P4 speed and build alone). `args` `{"only": ["P2"]}` starts single ones, `{"extra": "..."}` hands over what is open. It takes the place of J2 and G9.
 6. Round three: `docs/briefs/G10.md` to `G14.md` (under the doors, three in the morning, the rival cat, nine lives, the deed to the house). Ideas in full: `docs/plans/G_round3_gemini.md`. Let Codex check these briefs against the code first, as it did for round two (`docs/reviews/brief_codex_check.md`).
@@ -85,6 +85,8 @@ At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictu
 - `Workspace requires trust approval before starting a session.` It stopped new sessions on 2026-12-22. On 2026-12-23 a new session started without it. If it comes back, only the user can approve the folder. Never edit the trust settings.
 - Gemini answered `Individual quota reached` on 2026-12-23, twice. On 2026-12-24 it works again (65 percent of its week left in the morning).
 - Codex: `gpt-6.2-astra` is refused with a ChatGPT account, `gpt-6-astra` works.
+- Tests wait up to 20 minutes for one of the three places when five agents and a whole test set run at once. Do not start the whole set while agents build.
+- Four agents reading themselves in cost 20 percent of a five-hour limit at once, after that about 0.8 percent a minute.
 - `t_mind --only=scenes`: the scenes stare and spared failed since round one. J1 has moved the salad bowl away from the favourite mug (`2734e89`), the test after that is still to come.
 - `t_motion`: trot, run and stairs were not ok before the nonsense layer either (knee 50 and 62 degrees, paw 17 mm).
 - `board: sync failed (non-generated conflict or network). Rebase aborted; nothing lost.` The agent board keeps new posts on this PC only.
