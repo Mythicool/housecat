@@ -28,7 +28,7 @@ const PACKAGES = [
   { id: 'G8', what: 'all new sounds and music cues, then surfing carpets, the robot in a rage, swinging lamps, soap', owns: 'src/audio, shaders/audio, src/props/set/robot_vac.gd, src/goat/toys/rug_surf.gd lamp_swing.gd soap.gd, src/house/fixtures.gd' },
 ]
 
-const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat: ${p.what}.
+const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat: ${p.what}.
 
 Your brief is docs/briefs/${p.id}.md. Read it first and completely, then its section in docs/plans/G_check_codex.md and the STATE of docs/briefs/G0b.md, then docs/plans/G_PLAN.md and docs/briefs/COMMON.md, then the code that the brief names. The brief says what to build, which files are yours, what proves it, and when it is done. Its numbers are good first guesses: change them when the game feels better with others, and say so.
 
@@ -48,7 +48,7 @@ How to work well here:
 
 Your last answer is the report in the given form. It is read by the main session, not by a person: facts, names, numbers, no praise. Say plainly what does not work.`
 
-const base = `You build the shared base G0b of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat.
+const base = `You build the shared base G0b of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat.
 
 Your brief is docs/briefs/G0b.md. Read it first and completely, then the files that it names. When its STATE says that it is done already, only run its tests and report. Four agents start after you and use exactly the names in the brief.
 

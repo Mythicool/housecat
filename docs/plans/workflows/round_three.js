@@ -33,7 +33,7 @@ const others = (args && args.others) || 'nobody else'
 const extra = args && args.extra ? `\nFrom the main session: ${args.extra}` : ''
 const goon = id => args && args.goon ? `\nYou are not the first: the agent before you was cut off by the limit in the middle of the work. Do not begin again. Read STATE at the end of docs/briefs/${id}.md, "git log --oneline --grep=^${id}", and "git status --short" with "git diff" of your files: changes there without a commit are its last work and now yours. Finish or repair them, then go on with the first part that is not done.` : ''
 
-const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat: ${p.what}. The user wants "features that are fun to play, somewhat like Goat Simulator but for cats".
+const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat: ${p.what}. The user wants "features that are fun to play, somewhat like Goat Simulator but for cats".
 
 Read first docs/briefs/${p.id}.md completely, then its section in docs/plans/G_check3_codex.md when it has one (what exists already with line numbers, what is wrong in the brief, the trap), then docs/plans/G_PLAN.md, docs/briefs/COMMON.md and STATE of docs/briefs/G0b.md (the hooks that all share). Then only the code that you need. The numbers in the brief are good first guesses: change them when the game feels better with others, and say so.
 

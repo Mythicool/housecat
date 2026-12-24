@@ -1,4 +1,6 @@
-# Handoff: Housecat (written 2026-12-24, 16:20, near the end of a five-hour window that renews at 19:30)
+# Handoff: Housecat (final, written 2026-12-24, 16:30, after the move to drive F:)
+
+**The project lives in `F:\CLAUDE PROJECTS\housecat` now** (wish of the user, 2026-12-24). Start new sessions there. `D:\CLAUDE PROJECTS\housecat` is only a link to it, so old paths still work. Never delete the D: folder with a recursive command, it would reach through the link. A copy of the old state lies in `D:\CLAUDE PROJECTS\_housecat_old_copy` until the game has been proven from F:.
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -34,15 +36,15 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 
 ## Current state
 - **The game, rounds one and two of the nonsense (G0 to G8) and the first ten minutes (P1) are done.** Every known bug of the reviews is repaired.
-- **Session `228c7ddb-3a15-49b5-a1a2-0908a09d5287` directs these agents** (Workflow tool, all in this one checkout). All commit step by step, and each brief has a STATE at its end:
+- **Nobody works now.** All agents were stopped at 16:20 for the move, at 83 percent of the five-hour window (it renews at 19:30). Their work is committed step by step, and about 40 files with open changes are their last, unproven work: each belongs to the package in the table. Each brief has a STATE at its end.
 
-| Package | What | Script and run | State at 16:15 |
+| Package | What | Script | State |
 |---|---|---|---|
-| P2 P3 P5 | whole game played, repairs (STATE in `docs/briefs/G9.md`) | `play_all.js`, `wf_fb8ec098-298` | nearly done, last tests |
-| G11 | the cat that is there when a can opens, three in the morning | `round_three.js`, `wf_6dadb9f5-bd3` | nearly done |
-| H1 | **the man in the chimney**, for tonight | `round_three.js`, `wf_4c166d94-cb1` | first version in `3175c22`: comes, is stuck, is pulled out, hides, presents, goes. Cap, sack, list, morning: open |
-| H3 H4 | paper bag, label, bubble wrap; Robin has only two hands, the house remembers | `build.js`, `wf_fa4aaafb-113` | first versions of nearly all parts |
-| H7 H8 H9 | the pet camera; the office; exercise ball and toilet | `build.js`, `wf_59f6f61c-977` | begun at 15:55 |
+| P2 P3 P5 | whole game played, repairs (STATE in `docs/briefs/G9.md`) | `play_all.js` | nearly done, only last tests were missing |
+| G11 | the cat that is there when a can opens, three in the morning | `build.js` | nearly done |
+| H1 | **the man in the chimney**, wanted for the evening of 24 December | `build.js` | first version in `3175c22`: comes, is stuck, is pulled out, whispers, hides from Robin, lays presents, goes. Looks very good. Cap, sack, list, present for the cat, morning: open |
+| H3 H4 | paper bag, label, bubble wrap; Robin has only two hands, the house remembers | `build.js` | first versions of nearly all parts |
+| H7 H8 H9 | the pet camera; the office; exercise ball and toilet | `build.js` | begun at 15:55. `src/goat/office/copier.gd` (H8) and `src/goat/replay/pet_cams.gd` (H7) are half written and do not compile |
 
 - **Round four is planned** (`docs/plans/H_PLAN.md`, joined from Codex, Gemini and Claude), all briefs exist (`docs/briefs/H1.md` to `H9.md`) and are checked by Codex (`docs/plans/H_check_codex.md`, `G_check3_codex.md`). Not begun: **H2** (camera and papers, very important, needs that P2 has ended), **H6** (porch and snowball), **H5** (visitors, needs H1), G10, G14, G12, G13.
 - Not done: **P4, speed and build** (nothing was measured with `QUIET=1` since round one).
@@ -59,13 +61,16 @@ bash tools/export.sh && bash tools/play_build.sh                 # Windows build
 Tests have no mind and no screen without `--mind` and `--ui`.
 
 ## Next steps
-1. **Look who is working.** `git log --oneline | head -20` and `git status --short`. When new commits come in or files change, agents are still at work: wait. Tests of agents that were cut off go on by themselves for up to 15 minutes, they end alone. Same session after the limit has renewed: the workflows may go on by themselves, look at `/workflows` before you start anything twice.
-2. When nobody works any more: `bash tools/check.sh`. Files without a commit are half finished work. Repair them, do not throw them away.
-3. **Open the test desk** when nobody sits at it: `bash tools/desk_run.sh > shots/.desk_log.txt 2>&1` in the background. All old tests stand in `tools/desk_all.txt` (`bash tools/desk_all.sh` plays them on a clean copy, Codex explains what is red, `docs/reviews/desk_all.md`).
-4. **Go on with every package that has not ended with a report** (no entry in `docs/LOG.md`): Workflow tool, `scriptPath` `docs/plans/workflows/build.js`, `args` `{"only": ["H1", "H3", "H4", "H7", "H8", "H9", "G11"], "goon": true, "others": "nobody else"}`. P2, P3, P5: `play_all.js`, `args` `{"only": ["P5"], "goon": true}`.
-5. Then the ones that have not begun: `{"only": ["H2", "H6"]}` as soon as P2 has ended, `H5` after H1, then `G10`, `G14`, `G12`, `G13`.
+1. `cd "F:/CLAUDE PROJECTS/housecat"`, `bash tools/check.sh`, `git status --short`. Files without a commit are the last work of the stopped agents. Do not throw them away.
+2. **Open the test desk**, in the background: `bash tools/desk_run.sh > shots/.desk_log.txt 2>&1`. The user wants the tests to be done by Codex and Gemini.
+3. **Start the builders again, about ten at once.** Workflow tool:
+   - `scriptPath` `docs/plans/workflows/build.js`, `args` `{"only": ["H1", "H3", "H4", "H7", "H8", "H9", "G11"], "goon": true, "others": "P2, P3 and P5 in their last tests"}`. H1 first of all: it is for tonight.
+   - `docs/plans/workflows/play_all.js`, `args` `{"only": ["P2", "P3", "P5"], "goon": true}`.
+   - When P2 has ended: `build.js` with `{"only": ["H2", "H6"]}` (H2 is very important: camera and papers hide half of the jokes). Then `H5` after H1, `G10`, `G14`, `G12`, `G13`.
+4. All old tests once an hour: `bash tools/desk_all.sh` in the background, the answer is `docs/reviews/desk_all.md`. It has not run yet.
+5. After every hour of building: `bash tools/export.sh && bash tools/play_build.sh`, so that the user always has something new to play.
 6. **P4 alone** (speed): `play_all.js`, `args` `{"only": ["P4"]}`.
-7. After every hour of building: `bash tools/export.sh && bash tools/play_build.sh`, so that the user always has something new to play.
+7. When the game has started from F: once (`t_boot` ok), delete `D:\CLAUDE PROJECTS\_housecat_old_copy`.
 The board `docs/TASKS.md` says what is done. Each brief ends with STATE.
 
 Test only in a clean copy while agents work, or their half written files make tests fail: `git archive <commit> game tools | tar -x -C <folder>`, import it once (`Godot --headless --path <folder>/game --import`), then a junction `<folder>/shots` to `shots` of the project, so that all tests share the three places.
@@ -84,7 +89,7 @@ Used: `session-handoff`, `codex-delegate` (rules for Codex), `workflow-authoring
 - After a change to Robin: `t_human_motion` in parts side by side, `FPS=240 bash tools/side.sh` with lines like `w1 70 --auto=t_human_motion --mods=core,gen --only=walk,sit`. Parts: walk styles square turn orders bed sit lie reach plays rest cost, and cat with `--mods=core,gen,cat`. Pictures: `--fixed-fps 60 --film=walk,sit,reach,plays,lie`, all real seats with `--film=seats --mods=core,gen,house,props,human`. They land in `shots/robin`.
 - After a change to furniture, cat or things: `t_cat_house`, `t_props` (parts calm, fall, push, play, land), `t_use`, and `t_gym` in parts (`--only=`). `t_exit` tests a clean end of the program.
 - Several sessions at once: tests take turns by themselves, speed tests run alone with `QUIET=1`, see `docs/briefs/COMMON.md`.
-- D: has about 18 GB left. **C: had only 1.8 GB free at 16:12.** Look at it (`df -h /c`) before more tests run. The big things there belong to the user (history of Codex 6.3 GB), leave them alone and tell them. Keep `shots/` small.
+- F: has about 53 GB left, D: 17 GB. **C: had only 1.9 GB free at 16:18.** Look at it (`df -h /c`) before more tests run. The big things there belong to the user (history of Codex 6.3 GB), leave them alone and tell them. Keep `shots/` small.
 
 ## Speed
 At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictures per second, evening kitchen 87, falling tree 69, two gifts at once 64 with one picture of 64 ms. Compare only with `QUIET=1`, old and new directly one after the other.

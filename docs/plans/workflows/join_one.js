@@ -24,7 +24,7 @@ Your last answer is the report in the given form. It is read by the main session
 
 const extra = args && args.weak ? `\nWhat the four agents themselves called weak or open (repair what a player would notice, most annoying first):\n${args.weak}` : ''
 
-const join = `Round one of the "Goat Simulator for cats" layer of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat was built by four agents side by side: G1 body, G2 Robin, G3 judge, G4 toys. You join it (task id J1). Read docs/plans/G_PLAN.md, docs/briefs/COMMON.md, the STATE at the end of docs/briefs/G1.md to G4.md, then docs/reviews/round_one_codex.md.
+const join = `Round one of the "Goat Simulator for cats" layer of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat was built by four agents side by side: G1 body, G2 Robin, G3 judge, G4 toys. You join it (task id J1). Read docs/plans/G_PLAN.md, docs/briefs/COMMON.md, the STATE at the end of docs/briefs/G1.md to G4.md, then docs/reviews/round_one_codex.md.
 
 1. Codex has read the code and found ten bugs, with a repair for each. Check each against the code, repair the real ones at the root, prove each with a small test that failed before (in the test of that package).
 2. Run the whole set of tests, side by side where it is allowed (tools/side.sh): t_boot also with --ui --mind, t_goat, t_stunt, t_slapstick, t_run, t_toys, t_gym, t_cat_house, t_props, t_use, t_set, t_sim, t_ui, t_mind (words, cost, scenes, ears), t_human_way, t_human_motion, t_shadows, t_sound, t_exit. Repair what round one has broken. The day part of t_mind failed before (Robin 30 minutes late), leave it.
@@ -33,7 +33,7 @@ const join = `Round one of the "Goat Simulator for cats" layer of the game House
 Another agent (G0b) builds at the same moment: hooks in src/human/mind.gd, src/cat (cat.gd, cat_ground.gd, cat_flop.gd, cat_leap.gd, cat_motion_face.gd, new cat_float.gd), src/props/prop.gd, src/house/light.gd, src/audio/voice.gd, src/core/bus.gd, tests/t_goat.gd. Do not touch these files; when a repair is needed there, make it as small as possible, commit it at once and say so.
 ${rules}`
 
-const base = `You build the shared base G0b of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat. Your brief is docs/briefs/G0b.md. Read it first and completely, then the files that it names. Four agents (G5 to G8) start after you and use exactly the names in the brief.
+const base = `You build the shared base G0b of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat. Your brief is docs/briefs/G0b.md. Read it first and completely, then the files that it names. Four agents (G5 to G8) start after you and use exactly the names in the brief.
 You are not quite alone: the agent J1 repairs round one at the same moment in src/goat, src/sim, src/ui, src/human (not mind.gd), cat_motion_flop.gd and in the tests of G1 to G4. Do not touch these.
 ${rules}`
 

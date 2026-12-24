@@ -55,7 +55,7 @@ Your last answer is the report in the given form. It is read by the main session
 const extra = args && args.extra ? `\nFrom the main session: ${args.extra}` : ''
 const goon = args && args.goon ? `\nYou are not the first: the agent before you was cut off by the limit in the middle of this task. Do not begin again. Read STATE of your part at the end of docs/briefs/G9.md, "git log --oneline --grep=^PID", and "git status --short" with "git diff" of your files: changes without a commit are its last work and now yours. Finish or repair them, then go on.` : ''
 
-const prompt = p => `The game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat has got a layer "Goat Simulator for cats". Eight agents have built parts of it side by side (G1 to G8), and nobody has played the whole. You are package ${p.id}: ${p.what}.
+const prompt = p => `The game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat has got a layer "Goat Simulator for cats". Eight agents have built parts of it side by side (G1 to G8), and nobody has played the whole. You are package ${p.id}: ${p.what}.
 
 Read first docs/plans/G_PLAN.md, docs/briefs/COMMON.md and docs/reviews/round_two_reports.md, then ${p.read}. Then only the code that you need. Two more files come while you read: docs/reviews/round_two_tests.md (the results of all tests on a clean copy) and docs/reviews/round_two_codex.md (bugs that Codex has found, with the owner of each). When they are not there yet, begin with the first part of your task and look again after it.
 
@@ -66,7 +66,7 @@ ${PACKAGES.filter(o => o.id !== p.id).map(o => `- ${o.id}: ${o.what}. Owns ${o.o
 A finding in the files of another package is the work of that package. When you need a repair there, make it as small as possible, commit it at once and say so.${goon.replace('PID', p.id)}${extra}
 ${rules}`
 
-const speed = `The game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat has got a layer "Goat Simulator for cats". It is built, repaired and played (G1 to G8, P1 to P5). You are package P4, the part G9c of docs/briefs/G9.md: speed and build. You are alone on the computer, so every speed test runs with QUIET=1.
+const speed = `The game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat has got a layer "Goat Simulator for cats". It is built, repaired and played (G1 to G8, P1 to P5). You are package P4, the part G9c of docs/briefs/G9.md: speed and build. You are alone on the computer, so every speed test runs with QUIET=1.
 Read docs/briefs/G9.md with its STATE, docs/briefs/COMMON.md, the paragraph on speed in docs/ARCHITECTURE.md, and the entries about speed in docs/LOG.md (T15, T18). Then measure, repair what is slow at the root, and measure again, old and new directly one after the other. Keep the quality of the picture as it is: less light, fewer hairs or a smaller picture are not repairs. All files are yours.
 Then the old tests of what you have touched, side by side, then bash tools/export.sh and bash tools/play_build.sh, and the bot for ten minutes in the finished program.${goon.replace('PID', 'P4')}${extra}
 ${rules}`

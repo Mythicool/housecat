@@ -27,7 +27,7 @@ const PACKAGES = [
   { id: 'G4', what: 'things that throw the cat and carry it: toaster, cucumber, office chair, box and basket sled, salad bowl', owns: 'src/goat/toys and the furniture that its brief names' },
 ]
 
-const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat: ${p.what}.
+const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat: ${p.what}.
 
 Your brief is docs/briefs/${p.id}.md. Read it first and completely, then docs/plans/G_PLAN.md and docs/briefs/COMMON.md, then the code that the brief names. The brief says what to build, which files are yours, what proves it, and when it is done. Its numbers are good first guesses: change them when the game feels better with others, and say so.
 

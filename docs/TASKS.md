@@ -51,5 +51,5 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | H8 | The office: printer and video call | `src/goat/office` | - | open |
 | H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | open |
 
-## Who works now (2026-12-24, 12:50)
-The main session is `228c7ddb` ("Project orchestrator continuation", third change of account). It directs the four agents P1, P2, P3, P5 in one checkout. The older sessions of this project must not go on.
+## Who works now (2026-12-24, 16:30)
+Nobody. The agents were stopped for the move to `F:\CLAUDE PROJECTS\housecat`. `HANDOFF.md` says how to start them again. The older sessions of this project must not go on.
