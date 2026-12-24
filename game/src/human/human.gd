@@ -616,6 +616,12 @@ func pick_up(thing: Prop, side := "") -> void:
 			motion.arms.grip[i] = hands.grip_of(thing), func() -> bool: return _job_time > 0.22],
 		[func() -> void:
 			var i := _side(_with)
+			if not is_instance_valid(thing) or thing.carried or thing.is_broken:          # while the fingers closed somebody else has taken it
+				let_go(_with)
+				grip(_with, -1.0)
+				look(null)
+				_give_up.call_deferred()
+				return
 			hands.grab(i, thing)
 			hands.take_up(i)
 			look(null), func() -> bool: return _job_time > 0.6]])
@@ -699,7 +705,8 @@ func take_cat() -> void:
 			var g := hands.cat_points(cat)
 			for i in 2: hands.follow(i, cat, g[i], &"side", 0.16), func() -> bool: return _job_time > 1.5 or _job_time > 0.7 and motion.hand_at(0).distance_to(at.call()) < 0.17 and motion.hand_at(1).distance_to(at.call()) < 0.17],
 		[func() -> void:
-			if cat.mode != Cat.Mode.GROUND or motion.hand_at(0).distance_to(at.call()) > 0.32 or motion.hand_at(1).distance_to(at.call()) > 0.32:
+			if cat.heaviness() > 3.0: Bus.human_reacted.emit(&"too_heavy", cat)          # forty kilograms (src/goat/charms/heavy.gd)
+			if cat.heaviness() > 3.0 or cat.mode != Cat.Mode.GROUND or motion.hand_at(0).distance_to(at.call()) > 0.32 or motion.hand_at(1).distance_to(at.call()) > 0.32:
 				look(null)
 				_give_up.call_deferred()
 				return
