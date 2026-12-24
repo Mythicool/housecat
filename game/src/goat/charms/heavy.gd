@@ -46,6 +46,7 @@ func use(o := {}) -> bool:
 	now_on(true)
 	cat.weight = o.get("kilos", KILOS)
 	cat.pace_by(&"heavy", 0.74)
+	cat.look(&"heavy", {"puff": 0.42, "breath": 1.0, "pupil": 0.1})          # one sees it: a round cat
 	Toys.sound(&"heavy_step", &"thud_wood", middle(), 6.0, 0.7)
 	if cat.mode == Cat.Mode.GROUND: quake(0.55)
 	var h := World.human as Human
@@ -84,6 +85,7 @@ func end(_why: StringName) -> void:
 	if not on: return
 	cat.weight = Cat.MASS
 	cat.pace_by(&"heavy", 1.0)
+	cat.look(&"heavy", {})
 	_give_sled_back()
 	_anvil = false
 	now_on(false)

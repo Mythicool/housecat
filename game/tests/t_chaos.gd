@@ -248,7 +248,7 @@ func _calm() -> float:
 		if now > next and cat.mode != Cat.Mode.CARRIED:
 			next = now + 1.0
 			if cat.mode in [Cat.Mode.FLOP, Cat.Mode.RIDE, Cat.Mode.CLIMB]: press("jump", 0.06)
-			elif charms.is_on(): press("charm", 0.06)
+			elif cat.mode != Cat.Mode.FALL and charms.is_on() and not charms.all[&"rubber"].on: press("charm", 0.06)
 		if cat.mode == Cat.Mode.CARRIED or Catnip.now.is_on() or Council.now.is_on(): from += get_physics_process_delta_time()
 		await bot.ticks()
 	return now - from
@@ -280,7 +280,7 @@ func _grown(before: Dictionary) -> Dictionary:
 	var d := {}
 	for k: String in after:
 		var by := int(after[k]) - int(before.get(k, 0))
-		if by > 12: d[k] = by
+		if by > 12 and k != "props @RigidBody3D": d[k] = by          # shards have a limit of their own (PropShards)
 	return d
 
 
@@ -326,6 +326,58 @@ func _left() -> Array:
 	var mates := cat.get_collision_exceptions().filter(func(b: Node) -> bool: return is_instance_valid(b) and b.has_method(&"mount"))
 	if not mates.is_empty(): l.append("walks through %s" % [mates.map(func(b: Node) -> String: return b.name)])
 	return l
+
+
+# =====================================================================  gaps
+
+## The cat falls onto edges and into gaps between furniture, 250 times, with a push to some side. It has to stand after 2.5 seconds.
+func _part_gaps() -> void:
+	charms.wear([])
+	robin.mind.has_day = false
+	var bad := {}
+	var n := 0
+	var longest := 0.0
+	for i in 6000:
+		if n >= int(World.arg("drops", "250")): break
+		var p := Vector3(bot.r.randf_range(-6.4, 6.4), 0.0, bot.r.randf_range(-4.9, 4.9))
+		if World.args.has("near"):
+			var q := World.arg("near").split_floats(",")
+			p = Vector3(q[0] + bot.r.randf_range(-1.2, 1.2), 0.0, q[1] + bot.r.randf_range(-1.2, 1.2))
+		var a := _low(p)
+		var b := _low(p + Vector3(0.18, 0, 0).rotated(Vector3.UP, bot.r.randf() * TAU))
+		if absf(a - b) < 0.2 or maxf(a, b) > 1.9: continue
+		_core.transform.origin = Vector3(p.x, maxf(a, b) + 0.3, p.z)
+		(_core.shape as SphereShape3D).radius = 0.14
+		var free := cat.space.intersect_shape(_core, 1).is_empty()
+		(_core.shape as SphereShape3D).radius = 0.035
+		if not free: continue
+		n += 1
+		cat.teleport(Vector3(p.x, maxf(a, b) + 0.2, p.z), bot.r.randf() * TAU)
+		_rescues = cat.rescues
+		var push := Vector3(bot.r.randf_range(-1.5, 1.5), 0.0, bot.r.randf_range(-1.5, 1.5)) if n % 2 else Vector3.ZERO
+		cat.leap.fall(push, 0.0)
+		var t := 0.0
+		while cat.mode != Cat.Mode.GROUND and cat.mode != Cat.Mode.RIDE and t < 5.0:          # or it sits in a box
+			await bot.ticks()
+			t += 1.0 / 60.0
+		longest = maxf(longest, t)
+		if t > 2.5: bad["(%.1f, %.1f)" % [p.x, p.z]] = "%.1f s, %s" % [t, _where()]
+		await bot.ticks(40)                               # and it is not lost afterwards
+		if cat.rescues != _rescues: bad["(%.1f, %.1f)" % [p.x, p.z]] = "lost, now %s" % _where()
+	var w := _thing(&"yarn_ball", Vector3(-2.2, 0.1, 1.2))                # the wool lies on the floor however it turns
+	var low := 1.0
+	for i in 60:
+		if i % 20 == 0: w.apply_central_impulse(Vector3(0.09, 0.0, 0.06 * (i / 20 - 1)))
+		await bot.ticks(4)
+		low = minf(low, (w.global_transform * Vector3(0, 0.038, 0)).y)
+	expect(low > 0.028, "a ball of wool rolls on the floor, its middle at least %.3f m high" % low)
+	expect(bad.is_empty(), "%d falls into gaps, the longest %.1f s, %d bad" % [n, longest, bad.size()])
+	for k: String in bad: print("        %s: %s" % [k, bad[k]])
+
+
+func _low(p: Vector3) -> float:
+	var h := cat.ray(Vector3(p.x, 2.3, p.z), Vector3(p.x, -0.1, p.z))
+	return h.position.y if not h.is_empty() else 0.0
 
 
 # =====================================================================  pairs

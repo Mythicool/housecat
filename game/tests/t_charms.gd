@@ -3,7 +3,7 @@ extends CatBench
 ##   TAG=g6 bash tools/gd.sh 200 --resolution 320x180 -- --auto=t_charms --mods=core,gen,house,props,cat,goat --only=bells,reach
 ## Parts: see PARTS. dot, robin and save need human and sim (leave out --mods, give --mind).
 
-const PARTS := ["bells", "reach", "wear", "meow", "static", "toast", "dot", "heavy", "rubber", "pairs", "seams", "save", "cost"]
+const PARTS := ["bells", "reach", "wear", "meow", "static", "toast", "dot", "heavy", "rubber", "pairs", "seams", "save", "cost", "film"]
 const HOME := Vector3(-2.2, 0.02, 1.6)
 
 var cat: Cat
@@ -39,7 +39,7 @@ func go() -> void:
 	await secs(0.5)
 	var only := World.arg("only").split(",", false)
 	for p: String in PARTS:
-		if not only.is_empty() and not only.has(p): continue
+		if not only.is_empty() and not only.has(p) or p == "film" and only.is_empty(): continue
 		print(" ", p)
 		charms.unpack({})
 		tricks.clear()
@@ -681,6 +681,17 @@ func _part_pairs() -> void:
 		expect(began and not t.is_empty() and left.is_empty(), "%s (%s): %s %s" % [charms.pairs.title(Array(k.split("+"))), k, t.slice(0, 5), left])
 		for p in l: if is_instance_valid(p): p.queue_free()
 		await tap("jump")
+	# the lightning is over when the cat stands on its paws again
+	if only != "" and only != "rubber+static": return
+	own(9, ["rubber", "static"])
+	await stand(HOME)
+	thing(&"sock", HOME + Vector3(0.4, 0.02, 0.2))
+	await bot.ticks(20)
+	charms.pairs.rest = 0.0
+	await tap()
+	await bot.ticks(60)
+	await tap("jump")
+	expect(await bot.until(func() -> bool: return not charms.is_on() and charms.pairs.on == "", 3.0), "on its paws again the ball lightning goes out by itself, mode %d" % cat.mode)
 
 
 # =====================================================================  the seams
@@ -730,6 +741,59 @@ func _part_seams() -> void:
 	charms.end_all(&"test")
 	expect(clean().is_empty(), "a thing that is freed on the fur does no harm")
 	stool.queue_free()
+
+
+# =====================================================================  a look at it
+
+## Like a player who has just found it, from the camera of the game: --only=film --charm=thunder,static --resolution 640x360. One sheet for each, shots/charm_<id>.jpg
+func _part_film() -> void:
+	game_view()
+	for id in World.arg("charm", "bell,thunder,static,toast,dot,heavy,rubber").split(","):
+		var list: Array[Image] = []
+		tricks.clear()
+		await stand(HOME + Vector3(0.0, 0.0, -0.4), 0.4)
+		var row: Array[Prop] = []
+		if id != "bell":
+			own(9, [id])
+			for i in 7: row.append(thing([&"sock", &"paper", &"mug", &"ball", &"letter", &"feather", &"toy_mouse"][i], HOME + Vector3(-0.8 + 0.22 * i, 0.02, -1.35 - 0.2 * (i % 2))))
+			await bot.ticks(40)
+			list.append(await picture(480))
+			await tap()
+		else:
+			own(1)
+			charms.take_bell("fridge")
+			await bot.ticks(100)
+			list.append(await picture(480))
+			charms.take_bell("wardrobe")
+			await tap()
+			look(Vector3(-3.9, 1.5, 3.1), Vector3(-3.1, 2.1, 2.1), 40.0)
+			await bot.ticks(30)
+		for i in 11 if id != "bell" else 1:
+			match id:
+				"static":
+					if i == 4: hold("forward")
+					if i == 7:
+						release("forward")
+						await tap()
+				"toast":
+					if i == 3: hold("forward")
+					if i == 6: World.cam.yaw += 0.8
+					if i == 8: await tap("flop")
+				"heavy":
+					if i == 2: await tap("jump")
+					if i == 6: await tap()
+				"dot": await bot.look_at([Vector3(-2.6, 0.0, 0.3), Vector3(-3.4, 0.0, 0.6), Vector3(-3.0, 0.0, -0.3)][(i / 2) % 3])
+			await bot.ticks([3, 16, 3, 2, 2, 2, 2, 3, 4, 6, 8][i] if id == "thunder" else 8 if id == "rubber" else 16)
+			list.append(await picture(480))
+		_let_go()
+		paste("charm_" + id, list, 4)
+		print("        %s: %s" % [id, words().slice(0, 8)])
+		charms.end_all(&"test")
+		game_view()
+		for p in row: if is_instance_valid(p): p.queue_free()
+
+
+func _let_go() -> void: for a: String in _down.keys(): release(a)
 
 
 # =====================================================================  the saved life

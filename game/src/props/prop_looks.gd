@@ -119,7 +119,7 @@ static func _shapes(form: String, l: Look, kind: StringName) -> Array:
 		"ball":
 			var s := SphereShape3D.new()
 			s.radius = minf(size.x, minf(size.y, size.z)) * 0.5
-			return [[s, Transform3D(Basis.IDENTITY, mid)]]
+			return [[s, Transform3D(Basis.IDENTITY, mid if kind != &"yarn_ball" else Vector3(0.0, s.radius, 0.0))]]          # its loose end does not count, or the wool rolls about a point beside itself and through the floor
 		"roll":
 			var c := CylinderShape3D.new()
 			var along := size.max_axis_index()

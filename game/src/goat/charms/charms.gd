@@ -185,6 +185,7 @@ func may_use() -> bool: return cat.listening() and not worn.is_empty()
 
 func use() -> bool:
 	if not may_use(): return false
+	paper.away()
 	cat.acts.stir()
 	if worn.size() == 2:
 		if pairs.use(worn): return true

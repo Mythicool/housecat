@@ -31,6 +31,7 @@ var _wait := -1.0                ## seconds until the next thing that this pair 
 var _ball := Vector3.ZERO        ## the dot that rolls about by itself
 var _speed := Vector3.ZERO
 var _angle := 0.0
+var _idle := 0.0
 
 
 func _init(of: Charms) -> void:
@@ -67,6 +68,7 @@ func use(ids: Array) -> bool:
 	_row = LIST[k]
 	on = k
 	time = 0.0
+	_idle = 0.0
 	_count = 0
 	_wait = -1.0
 	var ok := false
@@ -129,6 +131,9 @@ func tick(dt: float) -> void:
 	if _wait > 0.0:
 		_wait -= dt
 		if _wait <= 0.0: _by_itself()
+	if on == "rubber+static":                    # on its paws again: the last ZAP, or everything would stick for ever
+		_idle = 0.0 if _c(&"rubber").on else _idle + dt
+		if _idle > 0.6: _finish()
 	if on != "" and not _works(): end(&"")
 
 

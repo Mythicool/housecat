@@ -31,7 +31,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 				var ring := []
 				for j in 25: ring.append(Vector3(0, 0.038, 0) + (a * cos(TAU * j / 24.0) + b * sin(TAU * j / 24.0)) * 0.0372 + axis * n.randf_range(-0.004, 0.004))
 				k.tube(ring, 0.0015, Kit.HERE, wool, false, 0, 5)
-			k.tube([Vector3(0.03, 0.01, 0.02), Vector3(0.08, 0.0016, 0.05), Vector3(0.14, 0.0016, 0.01), Vector3(0.22, 0.0016, 0.07), Vector3(0.33, 0.0016, 0.03)], 0.0015, Kit.HERE, wool, true, 1, 5)
+			k.tube([Vector3(0.03, 0.01, 0.02), Vector3(0.056, 0.0016, 0.036), Vector3(0.082, 0.0016, 0.018), Vector3(0.105, 0.0016, 0.036)], 0.0015, Kit.HERE, wool, true, 1, 5)
 		&"slipper":
 			var felt := Mats.of("terry", c)
 			k.slab(Vector3(0.088, 0.014, 0.255), 0.042, Vector3(0, 0.007, 0), Mats.of("rubber", Color(0.2, 0.17, 0.15)), 0.004)

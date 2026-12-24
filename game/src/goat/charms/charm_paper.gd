@@ -63,6 +63,17 @@ func slip(who: String, line: String, count: int, fresh: Charm, more := false) ->
 		if _slip == p: _slip = null)
 
 
+## The player has understood it and uses the key: the slip goes, it hung before the very thing that they look at.
+func away() -> void:
+	if _slip == null: return
+	var p := _slip
+	_slip = null
+	if _move: _move.kill()
+	var t := create_tween()
+	t.tween_property(p, ^"position:y", -390.0, 0.18).set_ease(Tween.EASE_IN)
+	t.tween_callback(p.queue_free)
+
+
 ## The small paper label at the cat, when another charm is chosen.
 func label(words: String, _ids: Array) -> void:
 	if _label: _label.queue_free()

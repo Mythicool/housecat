@@ -69,7 +69,7 @@ func tick(dt: float) -> void:
 
 ## Rubber loses little on the floor: it hops on until the flight has used up its speed.
 func _keep_going(dt: float) -> void:
-	_fast = maxf(_fast - TIRED * dt * (1.0 if hits > 0 else 0.4), 0.0)
+	_fast = maxf(_fast - TIRED * (1.0 + 0.16 * time) * dt * (1.0 if hits > 0 else 0.4), 0.0)          # and it gets tired sooner the longer it goes, or it would never lie still
 	var limp := cat.stunt.limp
 	if _fast < 1.6 or not limp.on_floor: return
 	var v := limp.linear_velocity
