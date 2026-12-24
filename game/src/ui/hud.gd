@@ -309,11 +309,14 @@ func _find_prompts() -> void:
 	if _hint < HINTS.size() and _hint_wait <= 0.0: want["hint"] = HINTS[_hint][2]
 	if cat.acts.is_busy(): want["use"] = "Stop"
 	elif use and use.words() != "": want["use"] = use.words()
-	if is_instance_valid(cat.holding): want["mouth"] = "Drop the " + _name(cat.holding)
+	if cat.bite.on: want["mouth"] = "Hold on. Or let go" if _learned("bite") < 3 else ""
+	elif is_instance_valid(cat.holding): want["mouth"] = "Hold: tie the thread" if not Bungee.can_tie(cat).is_empty() else "Drop the " + _name(cat.holding)
 	elif mouth and is_instance_valid(mouth.near): want["mouth"] = "Take the " + _name(mouth.near)
 	if Cfg.v("game/hints") and paw and _hint > 3 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
 	if cat.energy_burst >= 1.0 and not cat.zooming and cat.mode == Cat.Mode.GROUND and _ring_seen < 9.0: want["zoomies"] = "Zoomies!"
 	if Tricks.me and Tricks.me.innocent.is_time() and cat.mode == Cat.Mode.GROUND and _learned("innocent") < 6: want["groom"] = "Look innocent"
+	if not want.has("mouth") and _learned("bite") < 5 and cat.mode == Cat.Mode.GROUND and absf(cat.speed) < 1.2 and cat.bite.find(): want["mouth"] = "Hold: bite"
+	if want.get("mouth", " ") == "": want.erase("mouth")
 	var jump := _jump_words()
 	if jump != "" and not (want.has("hint") and HINTS[_hint][0] == "jump"): want["jump"] = jump
 	var changed := false

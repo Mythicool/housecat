@@ -84,6 +84,8 @@ func cut(name_of: String, most := 12, columns := 4) -> void:
 	paste(name_of, _some(most), columns)
 	game_view()
 var _beside := ""
+var subject: Node3D
+var subject_yaw := 0.0
 
 
 func _some(most: int) -> Array[Image]:
@@ -100,7 +102,14 @@ func _physics_process(dt: float) -> void:
 
 
 func _shoot() -> void:
-	if _beside != "" or World.args.has("beside"):
+	if subject:                                      # a person, whole, from the height of a cat on a chair
+		var to := subject.global_position + Vector3.UP * 1.0
+		var from := to + Vector3(sin(subject_yaw), -0.1, cos(subject_yaw)) * 2.4
+		var h := World.ray(to, from)
+		if not h.is_empty(): from = (h.position as Vector3).lerp(to, 0.08)
+		look(from, to, 52.0)
+		await get_tree().process_frame
+	elif _beside != "" or World.args.has("beside"):
 		var side := cat.global_basis.x if cat.mode != Cat.Mode.FLOP else Vector3.RIGHT
 		var to := cat.global_position + Vector3.UP * 0.12 + cat.ahead() * 0.2
 		var from := to + side.rotated(Vector3.UP, float(_beside if _beside != "" else World.arg("beside", "0"))) * 1.15 + Vector3.UP * 0.22
@@ -310,6 +319,7 @@ func _hang() -> void:
 		await until(func() -> bool: return c.rings_off >= 2, 5.0)
 		var two := c.rings_off
 		await until(func() -> bool: return c.is_down(), 6.0)
+		await ticks(3)
 		expect(got and two >= 2 and c.is_down() and not bite.on, "curtain: bitten %s, %d rings, down %s" % [got, c.rings_off, c.is_down()])
 		_let_go()
 		await ticks(60)
@@ -533,7 +543,7 @@ func wake_robin() -> void:
 ## Teeth in the sock of a Robin who stands: off it comes. In the trousers of one who walks: down they go.
 func _sock() -> void:
 	await clear(FREE, 1.6)
-	var r := quiet_robin(FREE + Vector3(0, 0, -0.55), PI)
+	var r := quiet_robin(FREE + Vector3(0, 0, -0.44), PI)
 	await start(FREE)
 	hold("mouth")
 	await until(func() -> bool: return bite.on, 0.8)
@@ -548,11 +558,11 @@ func _sock() -> void:
 	CatGrips.new_socks()
 	expect(CatGrips.Sock.has_sock(r, 0) and CatGrips.Sock.has_sock(r, 1), "new socks in the morning")
 	tricks.clear()
-	r = quiet_robin(FREE + Vector3(0, 0, -0.5), -PI * 0.5)
+	r = quiet_robin(FREE + Vector3(0, 0, -0.42), -PI * 0.5)
 	await start(FREE)
 	hold("mouth")
 	await until(func() -> bool: return bite.on, 0.8)
-	r.walk([FREE + Vector3(0, 0, -0.5), FREE + Vector3(0.4, 0, -0.55), FREE + Vector3(2.6, 0, -0.6)])
+	r.walk([FREE + Vector3(0, 0, -0.42), FREE + Vector3(0.4, 0, -0.45), FREE + Vector3(2.6, 0, -0.6)])
 	var down := await until(func() -> bool: return tricks.has(&"slip"), 5.0)
 	expect(down, "a Robin who walks with a cat on the leg falls: %s, towed %.1f m" % [tricks, bite.towed])
 	_let_go()
@@ -610,3 +620,160 @@ func _paper() -> void:
 	await ticks(3)
 	expect(PaperTrail.all.is_empty(), "and it can be cleaned")
 	r.replace()
+
+
+## Breakfast for a cloth: six things that can fall.
+func breakfast() -> Array:
+	var c := TableCloth.now
+	for p in Props.near(c.table + Vector3.UP * 0.8, 0.75): p.queue_free()
+	var top := c.table + Vector3.UP * 0.747
+	var l := []
+	for one: Array in [[&"vase", -0.1, -0.14], [&"plate", 0.1, 0.27], [&"mug", 0.31, 0.1], [&"bowl", 0.33, -0.16], [&"cereal_box", 0.1, -0.3], [&"glass", -0.25, 0.17]]:
+		l.append(Props.make(one[0], Transform3D(Basis.IDENTITY, top + Vector3(one[1], 0, one[2])), {}, false))
+	await ticks(40)
+	return l
+
+
+func still_there(l: Array) -> int:
+	return l.filter(func(p: Variant) -> bool: return is_instance_valid(p) and not (p as Prop).is_broken and (p as Prop).global_position.y > 0.70).size()
+
+
+## At a run the cloth goes alone, at a walk everything comes along.
+func _cloth() -> void:
+	var c := TableCloth.now
+	if c == null: return
+	# at a run, ten times, from the wall under the table
+	var fine := 0
+	var tries := int(World.arg("tries", "5"))
+	var stands := []
+	for k in tries:
+		c.state = TableCloth.LIES
+		c.lay()
+		var l: Array = await breakfast()
+		var n := tricks.count(&"tablecloth")
+		await start(Vector3(-6.3, 0.01, -3.25 + randf_range(-0.05, 0.05)), -PI * 0.5 + randf_range(-0.05, 0.05))
+		hold("forward")
+		hold("run")
+		await until(func() -> bool: return cat.global_position.x > -6.0, 2.0)
+		hold("mouth")
+		await ticks(45)
+		if tricks.count(&"tablecloth") > n: fine += 1
+		_let_go()
+		await ticks(40)
+		stands.append(still_there(l))
+	expect(fine >= tries - 1, "Magician %d of %d at a run" % [fine, tries])
+	expect(stands.count(6) >= tries - 1, "and everything stands: %s of 6" % [stands])
+	# from a standstill
+	c.state = TableCloth.LIES
+	c.lay()
+	var l: Array = await breakfast()
+	crimes.clear()
+	await start(Vector3(-5.5, 0.01, -3.25), -PI * 0.5)
+	hold("mouth")
+	await until(func() -> bool: return bite.on, 0.8)
+	hold("forward")
+	await ticks(110)
+	expect(still_there(l) <= 3 and crimes.has(&"tablecloth"), "at a walk %d of 6 are left, crime %s" % [still_there(l), crimes.has(&"tablecloth")])
+	_let_go()
+	await until(func() -> bool: return c.is_in_group(&"mess"), 8.0)
+	expect(c.is_in_group(&"mess") and not c.is_processing(), "the cloth lies still and costs nothing")
+	c._t = TableCloth.AGAIN + 1.0
+	await start(Vector3(3.9, 0.01, -1.9))
+	await ticks(30)
+	expect(c.state == TableCloth.LIES and not c.is_physics_processing(), "nobody looks: it is back on the table")
+
+
+## Over Robin's head.
+func _cape() -> void:
+	var c := TableCloth.now
+	if c == null: return
+	await clear(FREE, 1.6)
+	var r := quiet_robin(FREE + Vector3(0, 0, -0.75), 0.4)
+	wake_robin()
+	await start(FREE)
+	c.state = TableCloth.FLOOR
+	for i in c._p.size():
+		c._p[i] = FREE + Vector3(c._uv[i].x, 0.02, c._uv[i].y + 0.45)
+		c._old[i] = c._p[i]
+	hold("mouth")
+	await until(func() -> bool: return bite.on and bite.what == c, 1.2)
+	expect(bite.what == c, "the cloth from the floor into the mouth")
+	hold("forward")
+	hold("jump")
+	await ticks(10)
+	await until(func() -> bool: return cat.mode != Cat.Mode.GROUND and cat.global_position.distance_to(r.global_position) < 0.9, 1.0)
+	release("mouth")
+	release("forward")
+	release("jump")
+	await until(func() -> bool: return not bite.on, 0.3)
+	expect(c.state == TableCloth.HEAD and tricks.has(&"lights_out"), "over the head: state %d, %s" % [c.state, tricks])
+	await ticks(60)
+	var id: StringName = r.mind.scene.id if r.mind and r.mind.scene else &""
+	expect(r.mind == null or id == &"lights_out", "Robin walks blind: %s" % id)
+	await until(func() -> bool: return c.state != TableCloth.HEAD, 8.0)
+	expect(c.state == TableCloth.FLOOR and r.playing() != &"blind" or c.state == TableCloth.LIES, "and takes it off again")
+	await ticks(60)
+	c.state = TableCloth.LIES
+	c.lay()
+
+
+## Yarn, a knot, and off.
+func _bungee() -> void:
+	await clear(FREE, 1.6)
+	if World.human is Human: quiet_robin(Vector3(-5.0, 0, 2.6))
+	var yarn := Props.make(&"yarn_ball", Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0, -0.30)), {}, false)
+	await ticks(10)
+	await start(FREE)
+	await tap("mouth", 4)
+	await ticks(45)
+	expect(cat.holding == yarn, "the yarn is in the mouth")
+	var box: Sled = null
+	for s in Sled.all: if s.title == "moving box": box = s
+	for one: String in ["fixed", "box", "drop"]:
+		if cat.holding != yarn:
+			yarn.global_position = cat.global_position
+			(cat.get_node("Mouth") as CatMouth)._grab(yarn)
+		tricks.clear()
+		if one == "box":
+			if box == null: continue
+			box._put(Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0.0, -0.65)))
+			await start(FREE)
+		else:                                        # the leg of the coffee table, or what else stands there: a post for the test
+			_post = Kit.solid(World.stage, Vector3(0.05, 0.6, 0.05), Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0.3, -0.35)), &"wood")
+			await start(FREE)
+		if cat.holding != yarn:
+			yarn.global_position = cat.global_position
+			(cat.get_node("Mouth") as CatMouth)._grab(yarn)
+		hold("mouth")
+		await ticks(28)
+		release("mouth")
+		var line := Bungee.now
+		var ok := line != null and cat.holding == yarn
+		var how := [&""]
+		if line: line.ended.connect(func(w: StringName) -> void: how[0] = w)
+		cat.camera.yaw = PI
+		hold("forward")
+		hold("run")
+		await until(func() -> bool: return Bungee.now == null or Bungee.now.stretch > 1.6, 2.5)
+		var tight := Bungee.now.stretch if Bungee.now else 0.0
+		var from := cat.global_position
+		var box_from := box.global_position if box else Vector3.ZERO
+		if one == "drop": await tap("mouth", 3)
+		else: await tap("jump", 6)
+		var fast := [0.0, 0.0]
+		await until(func() -> bool:
+			fast[0] = maxf(fast[0], -cat.velocity.z)
+			fast[1] = maxf(fast[1], box.linear_velocity.length() if box else 0.0)
+			return false, 0.6)
+		_let_go()
+		await ticks(60)
+		if one == "fixed": expect(ok and tight > 1.2 and fast[0] > 4.0 and how[0] == &"shot" and tricks.has(&"bungee"), "tied to a post: tight by %.1f m, the cat goes back with %.1f m/s (%s)" % [tight, fast[0], how[0]])
+		elif one == "box": expect(ok and fast[1] > 2.0 and box.global_position.distance_to(box_from) > 0.4, "tied to a box: it comes with %.1f m/s, %.1f m" % [fast[1], box.global_position.distance_to(box_from)])
+		else: expect(ok and how[0] == &"dropped" and cat.holding == null, "the ball is let go and flies: %s" % how[0])
+		if _post: _post.queue_free()
+		_post = null
+		await ticks(5)
+	if box: box._put(box.home)
+	expect(Bungee.now == null, "no line is left")
+	if is_instance_valid(yarn): yarn.queue_free()
+var _post: Node3D

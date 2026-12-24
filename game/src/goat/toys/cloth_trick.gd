@@ -304,18 +304,14 @@ func _step(dt: float) -> void:
 		var v := (p[i] - old[i]).limit_length(0.25) * keep
 		old[i] = p[i]
 		p[i] += v + fall
-	var pin := Vector3.INF
+	if state == HEAD:
+		_like_a_ghost(p)
+		_p = p
+		_old = old
+		return
+	var pin := _pin if state == HELD else Vector3.INF
 	var from := _corner
 	var slack := 1.02
-	var head := Vector3.INF
-	var neck := Vector3.INF
-	if state == HELD: pin = _pin
-	elif state == HEAD:
-		var h: Variant = World.human
-		head = h.motion.head_at() + Vector3.UP * 0.085
-		neck = h.motion.chest_at() + Vector3.UP * 0.10
-		pin = head + Vector3.UP * 0.135
-		from = N * N / 2
 	for k in 2:
 		_draw_together(p)
 		if pin != Vector3.INF: p[from] = pin
@@ -327,9 +323,30 @@ func _step(dt: float) -> void:
 			var d := p[i] - pin
 			var l := d.length_squared()
 			if l > most * most: p[i] = pin + d * (most / sqrt(l))
-	_keep_out(p, old, head, neck)
+	_keep_out(p, old)
 	_p = p
 	_old = old
+
+
+## Over a head: round it, down to the elbows, in folds. Every point is drawn to its place there and swings a little behind.
+func _like_a_ghost(p: PackedVector3Array) -> void:
+	var h: Variant = World.human
+	var top: Vector3 = h.motion.head_at() + Vector3.UP * 0.215
+	var body := Basis(Vector3.UP, h.yaw)
+	var chest: Vector3 = h.motion.chest_at()
+	for i in N * N:
+		var q := _uv[i]
+		var r := q.length()
+		var a := q.angle()
+		var c := cos(a)
+		var s := sin(a)
+		var down := maxf(r - 0.13, 0.0)
+		var low := smoothstep(0.10, 0.34, down)
+		var out := minf(r, 0.13) * 1.15 + 0.030 * smoothstep(0.0, 0.08, down) + low * (0.085 + 0.055 * absf(c)) + 0.024 * sin(a * 7.0) * smoothstep(0.05, 0.35, down)
+		var y := top.y - 0.5 * minf(r, 0.13) * minf(r, 0.13) / 0.13 - down * 0.97
+		var mid := top.lerp(chest, low)
+		var goal := Vector3(mid.x, y, mid.z) + body * Vector3(c * out, 0.0, s * out * 0.92 - 0.02)
+		p[i] = p[i].lerp(goal, lerpf(0.55, 0.20, smoothstep(0.0, 0.4, down)) * smoothstep(0.0, 0.25, _t))
 
 
 ## Threads do not get longer, and the cloth does not crumple into nothing.
@@ -367,7 +384,7 @@ func _draw_together(p: PackedVector3Array) -> void:
 
 var _floor_y := 0.0
 
-func _keep_out(p: PackedVector3Array, old: PackedVector3Array, head: Vector3, neck: Vector3) -> void:
+func _keep_out(p: PackedVector3Array, old: PackedVector3Array) -> void:
 	var cat := World.cat as Cat
 	var back := Vector3.INF
 	var rump := Vector3.INF
@@ -395,14 +412,6 @@ func _keep_out(p: PackedVector3Array, old: PackedVector3Array, head: Vector3, ne
 			old[i] = Vector3(lerpf(old[i].x, q.x, 0.5), low, lerpf(old[i].z, q.z, 0.5))
 		if back != Vector3.INF and i != _corner:
 			q = _out_of(_out_of(q, back, 0.092), rump, 0.090)
-		if head != Vector3.INF:
-			q = _out_of(q, head, 0.135)
-			var s := q - neck
-			s.y *= 1.6
-			var l := s.length_squared()
-			if l < 0.0552 and l > 0.00001:
-				s *= 0.235 / sqrt(l)
-				q = neck + Vector3(s.x, s.y / 1.6, s.z)
 		p[i] = q
 
 

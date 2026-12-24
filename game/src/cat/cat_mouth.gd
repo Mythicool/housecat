@@ -12,6 +12,7 @@ var motion: CatMotion
 var near: Prop                   ## what it would take now, for the prompts
 var _hold := Transform3D.IDENTITY
 var _wait := 0.0
+var _tie := -1.0                 ## seconds that the key is down with yarn in the mouth, see Bungee
 var _look := 0                   ## ticks until it looks for a thing again
 var _key := -1.0                 ## seconds that the key is down with nothing in the mouth, -1 = up. Longer than CatBite.HOLD is a bite
 var _q := PhysicsShapeQueryParameters3D.new()
@@ -69,7 +70,19 @@ func _physics_process(dt: float) -> void:
 
 ## With something in the mouth the key drops it at once. Else a tap takes, and a long press bites, or takes when there is nothing to bite.
 func _keys(dt: float, press: bool) -> void:
+	if _tie >= 0.0:                                  # yarn in the mouth beside something: held long enough it is tied, else it falls
+		_tie += dt
+		var where := Bungee.can_tie(cat)
+		if Input.is_action_pressed(&"mouth") and not where.is_empty() and _tie < Bungee.TIE: return
+		_wait = 0.25
+		if _tie >= Bungee.TIE and not where.is_empty(): Bungee.tie(cat, where)
+		elif cat.holding: drop(_swing())
+		_tie = -1.0
+		return
 	if press:
+		if cat.holding and not Bungee.can_tie(cat).is_empty():
+			_tie = 0.0
+			return
 		if cat.holding:
 			_wait = 0.25
 			drop(_swing())

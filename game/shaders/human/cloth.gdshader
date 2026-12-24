@@ -144,9 +144,9 @@ void fragment() {
 	bool naked = is_sock && (side == 0 ? bare.x : bare.y) > 0.5;
 	if (naked) {
 		vec3 f = q - vec3(j_foot.x, 0.0, j_foot.z);
-		a = vec3(0.74, 0.50, 0.40);
-		float toes = smoothstep(-104.0, -118.0, f.z), line = min(min(abs(f.x + 14.0), abs(f.x)), min(abs(f.x - 11.0), abs(f.x - 21.0)));
-		a = mix(a, vec3(0.80, 0.47, 0.38), smoothstep(-90.0, -125.0, f.z) * 0.6);
+		a = vec3(0.52, 0.285, 0.20);
+		float toes = 1.0 - smoothstep(-142.0, -128.0, f.z), line = min(min(abs(f.x + 14.0), abs(f.x)), min(abs(f.x - 11.0), abs(f.x - 21.0)));
+		a = mix(a, vec3(0.60, 0.27, 0.20), (1.0 - smoothstep(-150.0, -110.0, f.z)) * 0.6);
 		shade *= 1.0 - 0.55 * toes * smoothstep(2.6, 0.6, line);
 		rib = 0.0;
 	}

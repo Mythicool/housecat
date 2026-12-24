@@ -356,7 +356,7 @@ class Sock extends Grip:
 	func _off() -> void:
 		var h: Variant = body
 		var b := bite
-		var p := Props.make(&"sock", Transform3D(Basis(Vector3.UP, b.cat.yaw), at()), {"title": "sock of Robin"}, false)
+		var p := Props.make(&"sock", Transform3D(Basis(Vector3.UP, b.cat.yaw), at()), {"title": "sock of Robin", "color": Color(0.80, 0.74, 0.62)}, false)
 		strip(h, side, true)
 		b.seize(Loose.new(p, p.center()))
 		p.touch(&"cat")

@@ -440,7 +440,7 @@ func _put(i: int) -> void:
 	up[i] = _goal_up[i]
 	way[i] = _way_to[i]
 	load_[i] = 0.0
-	_on[i] = _goal_on[i]
+	_on[i] = _goal_on[i] if is_instance_valid(_goal_on[i]) else null
 	if _on[i]: _mark[i] = _on[i].get_global_transform_interpolated().affine_inverse() * at[i]
 
 

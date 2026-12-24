@@ -122,6 +122,7 @@ func let_go(why: StringName = &"key") -> void:
 	strain = 0.0
 	spinning = 0.0
 	cat.pace_by(&"teeth", 1.0)
+	if held > 0.6 and World.sim and World.sim.get(&"hints") is Dictionary: World.sim.hints["bite"] = int(World.sim.hints.get("bite", 0)) + 1          # the screen needs not say it for ever
 	if g and g.is_there(): _throw(g, why, whirl)
 	if g: g.end(why)
 	if hangs and cat.mode == Cat.Mode.FLOP and not cat.stunt.limp.on_floor: cat.stunt.rise()
