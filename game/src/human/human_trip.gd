@@ -24,6 +24,7 @@ const PATIENCE := 9.0
 
 var done := false
 var lost := false
+var by_cat := false              ## lost because the cat did not move
 var state := THINK
 var goal := Vector3.ZERO
 var yaw := INF                   ## where Robin looks in the end
@@ -369,6 +370,7 @@ func _watch_cat(dt: float) -> void:
 		return
 	_wait(dt, 0.12)
 	if _waits > PATIENCE:
+		by_cat = true
 		lost = true
 		end()
 

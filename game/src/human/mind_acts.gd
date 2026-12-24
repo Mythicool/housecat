@@ -323,7 +323,7 @@ func lap(s: MindScene) -> void:
 	s.mood(&"happy")
 	s.tell(&"pet")
 	s.say(&"lap", false)
-	var on := func() -> bool: return c.mode == Cat.Mode.GROUND and c.floor_body == human.lap
+	var on := func() -> bool: return c.mode == Cat.Mode.GROUND and human.motion.posture == &"sit" and c.global_position.distance_to(human.lap.to_global(human._lap_shape.position)) < 0.40
 	while not s.over and on.call():
 		await s.order(human.stroke_cat.bind(7.0), 10.0)
 		mind.gain(0.02)

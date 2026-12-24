@@ -75,7 +75,7 @@ func spot(p: Vector3, wanted := "", leaf: Leaf = null, to := 1.0, both := false)
 	var h := human
 	var list := []
 	var room := Plan.room_at(p)
-	var best := 0.30 if both else 0.46
+	var best := 0.30 if both else lerpf(0.35, 0.46, smoothstep(0.10, 0.60, p.y))             # the hand gets to the floor from 0.40 m at most
 	for ring in 5 if both else 9:
 		for k in 24:
 			var far := (0.26 if both else 0.32) + 0.075 * ring

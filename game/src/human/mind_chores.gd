@@ -49,6 +49,7 @@ func sweep(s: MindScene) -> void:
 		next[0] = mind.time + 0.65
 		Sfx.play(&"sweep", floor_at)
 		_clean(f.pos, 0.16)
+	human._style(&"hurry")
 	await s.order(human.sweep.bind(at, 6.5), 70.0, work)
 	if s.over: return
 	_clean(f.pos, 1.0)

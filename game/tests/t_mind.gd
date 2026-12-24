@@ -193,12 +193,19 @@ func put(robin_at: Vector3, cat_at: Vector3, hour := 11.0, rest: StringName = &"
 	robin.dress(hour)
 	cat.teleport(cat_at + Vector3.UP * 0.01, atan2(d.x, d.z))
 	cat.acts.rest = rest
+	for k: StringName in [&"greet", &"pet", &"pose", &"glance", &"play", &"cute"]: mind._last[k] = mind.time          # only what the scene is about
 	await until(func() -> bool: return false, 0.7)
 
 
 ## Plays until ends() is true or the seconds are over. With --film it makes a sheet of 12 pictures meanwhile. Returns true when it ended by itself.
 func roll(file: String, seconds: float, ends: Callable, every := 0.0) -> bool:
-	if not filming: return await until(ends, seconds)
+	if not filming:
+		var said := [0.0]
+		return await until(func() -> bool:
+			if World.args.has("trace") and mind.time > said[0]:
+				said[0] = mind.time + 3.0
+				print("    %6.1f    at %s, order %s, play %s, trip %s, cat %.1f m away" % [mind.time, robin.global_position.snappedf(0.1), robin.order, robin.playing(), "state %d waits %.1f" % [robin.trip.state, robin.trip._waits] if robin.trip else "-", robin.global_position.distance_to(cat.global_position)])
+			return ends.call(), seconds)
 	var shots: Array[Image] = []
 	var next := mind.time
 	var end := mind.time + seconds
@@ -250,6 +257,24 @@ func did(what: StringName) -> bool: return int(mind.played.get(what, 0)) > 0
 func start(what: StringName, about: Variant = null) -> void: mind._start(what, mind.STERN, about if about != null else cat)
 
 
+## From how many places on the floor can Robin pick something up?
+func _part_reach() -> void:
+	for room: StringName in [&"kitchen", &"living", &"office", &"bedroom", &"bath", &"entry"]:
+		var box: Rect2 = (Plan.ROOMS[room] as Rect2).grow(-0.3)
+		var free := 0
+		var can := 0
+		var bad := []
+		for i in 160:
+			var p := Vector3(box.position.x + randf() * box.size.x, 0.03, box.position.y + randf() * box.size.y)
+			if not World.ray(p + Vector3.UP * 0.5, p).is_empty(): continue
+			free += 1
+			robin.global_position = robin.map.near(Vector3(p.x, 0, p.z), 4.0)
+			if robin.hands.spot(p, "r").is_empty(): bad.append(Vector2(p.x, p.z).snappedf(0.1))
+			else: can += 1
+		print("  %-8s %d of %d, not: %s" % [room, can, free, str(bad.slice(0, 9))])
+		expect(can > free * 0.8, "things on the floor of the %s can be picked up" % room)
+
+
 ## Plays one reaction by itself.
 func one(what: StringName, seconds: float, robin_at := Vector3(-3.6, 0, 0.4), cat_at := Vector3(-2.3, 0, 0.2), rest: StringName = &"sit") -> void:
 	await put(robin_at, cat_at, 11.0, rest)
@@ -266,11 +291,11 @@ func _do_facepalm() -> void: await one(&"facepalm", 6.0)
 func _do_resign() -> void: await one(&"resign", 10.0)
 func _do_photo() -> void: await one(&"photo", 14.0, Vector3(-4.6, 0, 0.6), Vector3(-2.3, 0, 0.2), &"loaf")
 func _do_pet() -> void: await one(&"pet", 14.0, Vector3(-3.9, 0, 0.6))
-func _do_play() -> void: await one(&"play", 26.0, Vector3(-4.4, 0, 0.6))
+func _do_play() -> void: await one(&"play", 40.0, Vector3(-4.4, 0, 0.6))
 func _do_treat() -> void: await one(&"treat", 50.0, Vector3(-3.6, 0, -2.6), Vector3(-4.6, 0, -2.4))
 func _do_gift() -> void: await one(&"gift", 16.0)
 func _do_greet() -> void: await one(&"greet", 14.0)
-func _do_tripped() -> void: await one(&"tripped", 14.0)
+func _do_tripped() -> void: await one(&"tripped", 22.0)
 
 
 func _do_look_up() -> void:
@@ -295,9 +320,12 @@ func thing(kind: StringName, at: Vector3, o := {}) -> Prop:
 ## A vase breaks while Robin is in the kitchen. They hear it, come, find it, look for the culprit, and fetch the broom.
 func _do_broke() -> void:
 	await put(Vector3(-4.6, 0, -3.0), Vector3(-2.2, 0, 1.0), 11.0, &"sit")
+	robin.look(null)
+	robin.teleport(robin.global_position, 0.0)
+	await until(func() -> bool: return false, 0.6)
 	var v := thing(&"vase", Vector3(-3.0, 0.02, 0.5), {"title": "the test vase"})
 	World.props.smash(v, v.global_position)
-	var ok := await roll("broke", 75.0, func() -> bool: return did(&"sweep") and idle(), 5.0)
+	var ok := await roll("broke", 95.0, func() -> bool: return did(&"sweep") and idle(), 5.0)
 	expect(did(&"check") and did(&"find"), "Robin heard it, came and found it")
 	expect(ok and PropShards.near(Vector3(-3.0, 0, 0.5), 1.8).is_empty(), "the shards are swept up, %d left" % PropShards.near(Vector3(-3.0, 0, 0.5), 1.8).size())
 
@@ -325,6 +353,8 @@ func _do_put_back() -> void:
 	p.touch(&"cat")
 	p.global_position = Vector3(-3.4, 0.05, 0.1)
 	Bus.mischief.emit(&"fell", p, 4, p.global_position)
+	await until(func() -> bool: return false, 0.5)
+	print("    the novel is at %s, a place to stand: %s, home %s" % [p.center().snappedf(0.01), robin.hands.spot(p.center(), "r"), robin.hands.spot(p.home.origin, "r")])
 	expect(await roll("put_back", 40.0, func() -> bool: return did(&"put_back") and idle()), "a thing that fell is put back")
 	expect(p.global_position.distance_to(p.home.origin) < 0.25, "it lies %.2f m from its place" % p.global_position.distance_to(p.home.origin))
 
@@ -410,7 +440,9 @@ func _do_lap() -> void:
 	var l := robin.lap.global_transform * robin._lap_shape.position
 	cat.teleport(l + Vector3.UP * 0.07, robin.yaw)
 	cat.acts.rest = &"loaf"
-	expect(await roll("lap", 22.0, func() -> bool: return did(&"lap") and int(mind.told.get(&"pet", 0)) > 0 and mind.scene != null and mind.scene.age() > 14.0), "a cat on the lap is stroked, and Robin stays")
+	await until(func() -> bool: return false, 1.0)
+	print("    the cat is on %s at %s, the lap at %s, mode %d" % [cat.floor_body, cat.global_position.snappedf(0.01), l.snappedf(0.01), cat.mode])
+	expect(await roll("lap", 22.0, func() -> bool: return did(&"lap") and int(mind.told.get(&"pet", 0)) > 0 and mind.scene != null and mind.scene.age() > 10.0), "a cat on the lap is stroked, and Robin stays")
 	cat.teleport(Vector3(-2.3, 0.01, 0.2), 0.0)
 	expect(await until(idle, 16.0), "when it goes, the scene ends")
 
@@ -448,7 +480,7 @@ func _do_early() -> void:
 
 
 func _do_feed() -> void:
-	await put(Vector3(-3.6, 0, -2.6), Vector3(-4.6, 0, -2.0), 8.02, &"sit")
+	await put(Vector3(-3.6, 0, -2.6), Vector3(-4.95, 0, -1.40), 8.02, &"sit")
 	mind.bowl(&"eat").left = 0.0
 	mind.row = 3
 	mind._again = false

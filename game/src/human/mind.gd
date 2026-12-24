@@ -11,6 +11,7 @@ signal beat                      ## scenes that wait look here if they can go on
 
 enum { DAY, CHORE, SMALL, REACT, STERN, STARE }              ## levels of scenes. A higher one breaks off a lower one
 const EACH := 0.2
+const FIRM: Array[StringName] = [&"feed", &"parcel", &"tv_on", &"tv_off"]                    ## parts of the day that nothing small breaks off
 const RECOVER := 1.0 / 300.0     ## patience that comes back in a second
 
 var human: Human
@@ -68,7 +69,7 @@ func _ready() -> void:
 	human.finished.connect(func(_o: StringName) -> void: _wake = true)
 	human.lost.connect(func(_o: StringName) -> void:
 		if scene: scene.lost = true
-		if senses.near_cat(1.4) and human.sees(World.cat) and cool(&"moved", 12.0): want(&"in_way", REACT, World.cat)
+		if human.trip_lost_by_cat and cool(&"moved", 12.0): want(&"in_way", REACT, World.cat)
 		_wake = true)
 	human.wait_for_cat.connect(func() -> void: if cool(&"in_way", 7.0): speak(&"in_way"))
 	human.tripped.connect(func(_c: Node3D) -> void: want(&"tripped", REACT, World.cat))
@@ -126,7 +127,7 @@ func walk_style() -> StringName:
 
 ## Asks for a scene. It plays as soon as nothing of the same or a higher level plays, and is forgotten after some seconds.
 func want(what: StringName, level: int, about: Variant = null, seconds := 5.0) -> void:
-	if scene and scene.id == what and level <= scene.level: return
+	if scene and (scene.id == what and level <= scene.level or level <= SMALL and scene.id in FIRM): return
 	for w in _wants:
 		if w.id == what: return
 	_wants.append({"id": what, "level": level, "about": about, "until": time + seconds})
@@ -156,6 +157,7 @@ func _start(what: StringName, level: int, about: Variant) -> void:
 	_cancel()
 	var s := MindScene.new(self, what, level, about)
 	scene = s
+	if World.args.has("trace"): print("    %6.1f  %s, level %d, patience %.2f, love %.2f" % [time, what, level, patience, love])
 	played[what] = int(played.get(what, 0)) + 1
 	human.look(null)
 	human.mood(&"rest")
@@ -173,6 +175,7 @@ func _run(s: MindScene) -> void:
 	var from: Object = day if s.level == DAY else chores if s.level == CHORE else acts
 	await from.call(s.id, s)
 	if scene != s: return
+	if World.args.has("trace"): print("    %6.1f  %s ends%s" % [time, s.id, ", the last order was lost" if s.lost else ""])
 	scene = null
 	s.over = true
 	if s.level > DAY:

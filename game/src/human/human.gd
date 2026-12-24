@@ -50,6 +50,7 @@ var lap: StaticBody3D            ## a warm place for the cat, only while Robin s
 
 var hands: HumanHands
 var mind: HumanMind              ## null in most tests: then nobody gives orders but the test
+var trip_lost_by_cat := false    ## the last trip ended because the cat did not move
 var shuts_doors := true          ## Robin shuts doors again that were shut before
 var patience: float:             ## 0 .. 1, see HumanMind
 	get: return mind.patience if mind else 0.85
@@ -334,7 +335,7 @@ func _begin(what: StringName, jobs: Array, keep := false) -> void:
 		if motion.posture != &"stand" or motion.poses.moving:
 			jobs.insert(1 if motion.posture == &"lie" else 0, [func() -> void:
 				if motion.posture != &"stand": motion.rise(), motion.settled])
-		elif motion.low.at.x > 0.05 or motion.low.at.y > 0.05: jobs.push_front([func() -> void: pass, func() -> bool: return motion.low.at.x < 0.12 and motion.low.at.y < 0.08])
+		elif motion.low.at.x > 0.05 or motion.low.at.y > 0.05: jobs.push_front([func() -> void: pass, func() -> bool: return motion.low.at.x < 0.12 and motion.low.at.y < 0.08 or _job_time > 1.2])           # a broom in low hands keeps Robin bent until they walk
 	if what != &"walk" and what != &"go_to" and what != &"stop" and what != &"shut" and way and not jobs.is_empty(): way.stop_after(gone, speed)
 	_jobs = jobs
 	_started = false
@@ -667,7 +668,10 @@ func stroke_cat(seconds := 6.0) -> void:
 		_begin(&"stroke", [[func() -> void: hands.strokes = true, func() -> bool: return _job_time > seconds], [func() -> void: hands.strokes = false, func() -> bool: return true]], true)
 		return
 	var from := cat.global_position
-	_begin(&"stroke", [_near_job(func() -> Vector3: return cat.global_position + Vector3.UP * 0.18),
+	var first := _near_job(func() -> Vector3: return cat.global_position + Vector3.UP * 0.18)
+	if motion.posture == &"sit" and global_position.distance_to(cat.global_position) < 1.05:                # on the lap or beside it: Robin stays seated
+		first = [func() -> void: _with = "r" if (global_transform.affine_inverse() * cat.global_position).x > -0.05 else "l", func() -> bool: return true]
+	_begin(&"stroke", [first,
 		[func() -> void:
 			look(cat)
 			hands.follow(_side(_with), cat, Vector3(0.0, 0.26, -0.12), &"down", 0.10), func() -> bool: return _job_time > 0.8],
@@ -713,6 +717,7 @@ func _physics_process(dt: float) -> void:
 		trip.tick(dt)
 		if trip.done:
 			var gave_up := trip.lost
+			trip_lost_by_cat = trip.by_cat
 			trip = null
 			if gave_up:
 				_jobs.clear()
