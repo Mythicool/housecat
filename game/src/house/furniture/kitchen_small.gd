@@ -70,15 +70,9 @@ static func toaster(k: Kit, tint := Color(0.83, 0.79, 0.65)) -> void:
 		k.slab(Vector3(0.223, 0.001, 0.019), 0.009, Vector3(0, 0.1653, z), P.m(k, &"black_metal"), 0.0002)
 		for s: float in [-1.0, 1.0]:
 			k.tube([Vector3(-0.1, 0.164, z + s * 0.01), Vector3(0.1, 0.164, z + s * 0.01)], 0.001, Kit.HERE, P.m(k, &"chrome"), false, 1, 6)
-	for x: float in [-0.054, 0.054]:
-		var pose := Kit.put(x, 0.154, -0.033, 0, 0, -2 if x < 0 else 2)
-		k.extrude(Kit.round_rect(0.096, 0.068, 0.018), 0.014, pose, P.m(k, &"paper", Color(0.27, 0.095, 0.026)), 0.003)
-		for s: float in [-1.0, 1.0]:
-			k.extrude(Kit.round_rect(0.087, 0.06, 0.016), 0.0007, pose * Kit.put(0, 0.001, s * 0.0072), P.m(k, &"paper", Color(0.68, 0.43, 0.17)), 0.0002)
-	k.box(Vector3(0.002, 0.06, 0.005), Vector3(0.146, 0.101, 0.032), P.m(k, &"black_metal"), 0.001)
-	k.box(Vector3(0.009, 0.005, 0.013), Vector3(0.1455, 0.09, 0.032), P.m(k, &"chrome"), 0.001)
-	k.cylinder(0.018, 0.005, Kit.put(0.145, 0.061, -0.022, 0, 0, -90), P.m(k, &"chrome"))
-	k.box(Vector3(0.001, 0.01, 0.002), Kit.put(0.15, 0.066, -0.022, 0, 20), P.m(k, &"plastic", Color(0.025, 0.024, 0.022)), 0.0003)
+	k.box(Vector3(0.002, 0.075, 0.005), Vector3(-0.146, 0.094, 0.032), P.m(k, &"black_metal"), 0.001)          # the slit of the lever. Lever and slices move, see Toaster
+	k.cylinder(0.018, 0.005, Kit.put(-0.145, 0.061, -0.022, 0, 0, 90), P.m(k, &"chrome"))
+	k.box(Vector3(0.001, 0.01, 0.002), Kit.put(-0.15, 0.066, -0.022, 0, -20), P.m(k, &"plastic", Color(0.025, 0.024, 0.022)), 0.0003)
 	k.box(Vector3(0.079, 0.003, 0.002), Vector3(0, 0.024, -0.084), P.m(k, &"chrome"), 0.0005)
 
 

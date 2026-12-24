@@ -121,7 +121,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			k.box(Vector3(s.x, 0.0003, s.z), Kit.put(0.002, s.y * 0.94, 0, 0.7), P.m(k, &"paper", cover), 0.0)
 			k.box(Vector3(s.x * 0.72, 0.0003, s.z * 0.13), Kit.put(0.002, s.y * 0.94 + 0.0003, -s.z * 0.37, 0.7), P.m(k, &"paper", Color(0.95, 0.93, 0.86)), 0.0)
 			for i in 4: k.box(Vector3(s.x * (0.42 - 0.05 * i), 0.0003, 0.005), Kit.put(-s.x * 0.22, s.y * 0.94 + 0.0003, s.z * (0.16 + 0.055 * i), 0.7), P.m(k, &"paper", Color(0.95, 0.93, 0.86)), 0.0)
-		&"bread": k.extrude(Kit.round_rect(0.092, 0.085, 0.026), 0.014, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(0, 0.007, 0)), P.m(k, &"cork", Color(1.0, 0.86, 0.60)), 0.003)
+		&"bread": k.extrude(Kit.round_rect(0.092, 0.085, 0.026), 0.014, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(0, 0.007, 0)), P.m(k, &"cork", Color(0.10, 0.075, 0.06) if o.get("burnt", false) else Color(1.0, 0.86, 0.60)), 0.003)
 		&"apple":
 			k.lathe([[0.0, 0.006], [0.012, 0.0], [0.030, 0.012], [0.037, 0.036], [0.031, 0.060], [0.016, 0.068], [0.004, 0.061], [0.0, 0.058]], H, P.m(k, &"gloss", Color(0.66, 0.12, 0.07)), 0.004, 24)
 			k.rod(Vector3(0, 0.058, 0), Vector3(0.004, 0.078, 0), 0.0013, P.m(k, &"walnut"))

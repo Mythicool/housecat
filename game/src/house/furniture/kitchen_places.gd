@@ -243,9 +243,7 @@ static func counters(root: Node3D) -> void:
 	on.call(-2.545, 0.150, -8.0)
 	S.knife_block(k)
 	hold.call(&"knife_block", &"wood")
-	on.call(-2.27, 0.215, 6.0)
-	S.toaster(k, Color(0.66, 0.74, 0.70))
-	hold.call(&"toaster", &"metal")
+	Toaster.place(root, P.NORTH * Kit.put(-2.33, P.TOP, 0.425, 180.0), Color(0.66, 0.74, 0.70))          # in front of the wall cupboards: what it throws goes up beside them
 	on.call(-3.53, 0.255, -2.0)
 	S.dish_rack(k)
 	Kit.solid(root, Vector3(0.42, 0.10, 0.32), k.frame * Vector3(0, 0.05, 0), &"metal")

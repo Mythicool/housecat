@@ -1,0 +1,32 @@
+class_name Toys
+extends RefCounted
+## Small things that all toys need.
+
+
+## Plays a new sound, or an old one as long as nobody has made the new one.
+static func sound(name: StringName, old: StringName, at: Vector3, db := 0.0, pitch := 1.0) -> void:
+	var n := name if Sfx.find(name) != &"" else old
+	if n != &"": Sfx.play(n, at, db, pitch)
+
+
+## The same for a sound that goes on. on: the node it hangs on. Returns the handle for Sfx.tune and Sfx.stop, -1 = nothing.
+static func hum(name: StringName, old: StringName, on: Node3D, db := 0.0, pitch := 1.0) -> int:
+	var n := name if Sfx.find(name) != &"" else old
+	return Sfx.loop(n, on, db, pitch) if n != &"" else -1
+
+
+static func trick(id: StringName, words: String, points: int, at: Vector3) -> void:
+	Bus.trick.emit(id, words, points, at)
+
+
+## Can the player see this place now? Things are put back only when nobody looks.
+static func is_seen(p: Vector3, wide := 0.4) -> bool:
+	var cam := World.cam
+	if cam == null: return false
+	for off: Vector3 in [Vector3.ZERO, Vector3.UP * wide, cam.global_basis.x * wide, -cam.global_basis.x * wide]:
+		if cam.is_position_in_frustum(p + off) and World.ray(cam.global_position, p + off, World.L_WORLD).is_empty(): return true
+	return false
+
+
+static func motion() -> CatMotion:
+	return World.cat.get_node_or_null("Motion") as CatMotion if World.cat else null
