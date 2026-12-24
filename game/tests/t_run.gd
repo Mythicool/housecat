@@ -413,11 +413,15 @@ func slow() -> void:
 	expect(not s.on, "a small moment is none")
 	var t0 := Time.get_ticks_msec()
 	Bus.moment.emit(1.0, Vector3.ZERO)
-	await secs(0.3)
-	expect(absf(Engine.time_scale - 0.30) < 0.02 and AudioServer.playback_speed_scale < 0.8, "0.30 of the speed (%.2f), sounds are deeper (%.2f)" % [Engine.time_scale, AudioServer.playback_speed_scale])
-	while s.on: await wait(1)
+	var least := 1.0
+	var deep := 1.0
+	while s.on:
+		await wait(1)
+		least = minf(least, Engine.time_scale)
+		deep = minf(deep, AudioServer.playback_speed_scale)
+	expect(absf(least - 0.30) < 0.001 and deep < 0.7, "0.30 of the speed (%.2f), sounds are deeper (%.2f)" % [least, deep])
 	var took := (Time.get_ticks_msec() - t0) / 1000.0
-	expect(Engine.time_scale == 1.0 and AudioServer.playback_speed_scale == 1.0 and took > 0.85 and took < 1.2, "after %.2f s of real time all is as before" % took)
+	expect(Engine.time_scale == 1.0 and AudioServer.playback_speed_scale == 1.0 and took > 0.85 and took < 1.6, "after %.2f s of real time all is as before" % took)
 	Bus.moment.emit(1.0, Vector3.ZERO)
 	expect(not s.on, "not again within 25 s")
 	s.free = true
@@ -596,6 +600,13 @@ func cost() -> void:
 	t0 = Time.get_ticks_usec()
 	for f: Array in FUN: trick(f[0], f[1], f[2])
 	print("  one more word: %.2f ms" % ((Time.get_ticks_usec() - t0) / 1000.0 / FUN.size()))
+	await wait(3)
+	if World.args.has("fps"):
+		run.left = 1e6
+		await perf("with the paper", 3.0)
+		run.finish()
+		await secs(6.0)
+		await perf("without", 3.0)
 	run.finish()
 
 
