@@ -40,6 +40,14 @@ func middle() -> Vector3: return cat.global_position + (Vector3.UP * CatFlop.THI
 func trick(what: String, points: int) -> void: Bus.trick.emit(&"charm", what, points, cat.global_position)
 
 
+## Robin has to do this now, whatever they do. Only the days on which they take the cat along are more important, and a cat on their head.
+func call_robin(what: StringName, about: Variant, seconds: float) -> void:
+	var h := World.human as Human
+	if h == null or h.mind == null: return
+	var firm := h.rodeo.on or h.hands.cat_on_arm or h.mind.scene != null and h.mind.scene.id in MindEvents.ALL
+	h.mind.want(what, HumanMind.STERN if firm else HumanMind.STARE, about, seconds)
+
+
 ## Switches the state, and tells it.
 func now_on(yes: bool) -> void:
 	if on == yes: return

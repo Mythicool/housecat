@@ -188,7 +188,7 @@ func _people(from: Vector3, way: Vector3, reach: float, wide: float) -> void:
 		return
 	if not _in_cone(from, way, h.motion.chest_at(), reach + 0.6, wide * 0.7) or not _hears(from, h.motion.chest_at()): return
 	h.body._speed += h.body.skel.global_basis.inverse() * (way * 2.4 + Vector3.UP * 0.9)
-	if h.mind and not h.motion.face.asleep: h.mind.want(&"thunder", HumanMind.STERN, cat, 1.5)
+	if h.mind and not h.motion.face.asleep: call_robin(&"thunder", cat, 1.5)
 	elif h.mind == null: h.play(&"flinch")
 
 

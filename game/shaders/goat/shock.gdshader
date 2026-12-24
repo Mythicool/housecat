@@ -21,9 +21,9 @@ void fragment() {
 	float fade = (1.0 - age) * (1.0 - age) * smoothstep(1.0, 0.94, r) * smoothstep(0.12, 0.42, r) * power;
 	vec2 out_way = r > 0.001 ? p / r : vec2(0.0);
 	vec3 n = normalize(vec3(out_way * slope * 0.5, 1.0));
-	vec2 bend = vec2(out_way.x, -out_way.y) * slope * 0.030 * fade;
+	vec2 bend = vec2(out_way.x, -out_way.y) * slope * 0.052 * fade;
 	bend.x *= VIEWPORT_SIZE.y / VIEWPORT_SIZE.x;
 	vec3 c = textureLod(screen, clamp(SCREEN_UV + bend, vec2(0.002), vec2(0.998)), 0.0).rgb;
-	ALBEDO = c * (1.0 + slope * 0.16 * fade) + vec3(0.010, 0.011, 0.012) * max(wave, 0.0) * fade * n.z;
+	ALBEDO = c * (1.0 + slope * 0.30 * fade) + vec3(0.10, 0.105, 0.11) * max(wave, 0.0) * fade * n.z;
 	ALPHA = clamp((wave + abs(slope)) * fade * 4.0, 0.0, 1.0);
 }

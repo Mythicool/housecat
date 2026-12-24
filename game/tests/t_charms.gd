@@ -530,7 +530,7 @@ func _part_dot() -> void:
 	await bot.ticks(20)
 	await tap()
 	for i in 12:                                  # it lies on the mug until both hands have been there
-		if vase.is_broken or vase.global_position.distance_to(Vector3(-2.6, 0.03, 1.55)) > 0.05: break
+		if d.caught > 0: break
 		await bot.look_at(Vector3(-2.6, 0.03, 1.5))
 		await bot.ticks(40)
 		print("        dot %s on %s, Robin %s in %s, caught %d, mug %s, cat %s" % [(d.spot as Vector3).snappedf(0.01), (d.body_there as Node).get_path() if is_instance_valid(d.body_there) else NodePath(), h.global_position.snappedf(0.01), h.mind.activity, d.caught, vase.global_position.snappedf(0.01), cat.global_position.snappedf(0.01)])
@@ -788,6 +788,10 @@ func _part_film() -> void:
 					if i == 2: await tap("jump")
 					if i == 6: await tap()
 				"dot": await bot.look_at([Vector3(-2.6, 0.0, 0.3), Vector3(-3.4, 0.0, 0.6), Vector3(-3.0, 0.0, -0.3)][(i / 2) % 3])
+			if id == "dot" and i % 2:
+				var d: Charm = charms.all[&"dot"]
+				print("        dot %s at %s, seen %s, on the screen at %s, Robin in %s, %.1f m away" % [d.on, (d.spot as Vector3).snappedf(0.01), d._dot.is_visible_in_tree(), World.cam.unproject_position(d.spot).snappedf(1.0), (World.human as Human).mind.activity if World.human else &"", World.human.global_position.distance_to(d.spot) if World.human else 0.0])
+				if i == 5: await snap("charm_dot_big")
 			await bot.ticks([3, 16, 3, 2, 2, 2, 2, 3, 4, 6, 8][i] if id == "thunder" else 8 if id == "rubber" else 16)
 			list.append(await picture(480))
 		_let_go()

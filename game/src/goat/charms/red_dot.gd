@@ -122,7 +122,7 @@ func _call_robin() -> void:
 	var far := r.global_position.distance_to(spot)          # near by they feel it, however they stand
 	if far > 7.0 or not (r.sees_point(spot + normal * 0.05, 7.0) or far < 4.5 and cat.ray(r.motion.head_at(), spot + normal * 0.06, World.L_WORLD).is_empty()): return
 	_seen = true
-	r.mind.want(&"red_dot", HumanMind.STERN, self, 1.0)
+	call_robin(&"red_dot", self, 1.0)
 
 
 func _call_robot() -> void:
@@ -157,7 +157,7 @@ func _out() -> void:
 	rest = float(_o.get("pause", PAUSE))
 	Toys.sound(&"dot_blip", &"tick", spot, 0.0, 0.6)
 	var r := World.human as Human
-	if seen and r and r.mind and not r.motion.face.asleep: r.mind.want(&"dot_over", HumanMind.STERN, {"caught": caught}, 4.0)
+	if seen and r and r.mind and not r.motion.face.asleep: r.mind.want(&"dot_over", HumanMind.STERN, {"caught": caught}, 6.0)
 
 
 func _off() -> void:

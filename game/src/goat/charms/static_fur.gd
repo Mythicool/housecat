@@ -304,7 +304,7 @@ func _shock(what: Node3D, from: Vector3) -> void:
 	var h := World.human as Human
 	if h == null or h.motion.face.asleep: return
 	var hit := what is CollisionObject3D and (what as CollisionObject3D).collision_layer & World.L_HUMAN != 0
-	if hit and h.mind: h.mind.want(&"shocked", HumanMind.STERN, cat, 1.5)
+	if hit and h.mind: call_robin(&"shocked", cat, 1.5)
 	elif hit: h.play(&"flinch")
 	elif h.mind and h.global_position.distance_to(from) < 3.0 and h.sees(cat): h.mind.want(&"shocked_far", HumanMind.REACT, cat, 1.5)
 
