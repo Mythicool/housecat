@@ -145,6 +145,8 @@ func _find_lost() -> void:
 	var thing := p as Prop
 	if thing.global_position.y > -0.4 and not INSIDE.has_point(thing.home.origin): return             # it belongs outside
 	var to := thing.home
+	var here := thing.global_position
+	if here.y < 0.0 and INSIDE.has_point(Vector3(here.x, 0.1, here.z)): to = Transform3D(thing.global_basis, Vector3(here.x, 0.06, here.z))       # it fell through the floor: back up where it vanished, not onto its shelf
 	to.origin = Vector3(clampf(to.origin.x, -6.3, 6.3), maxf(to.origin.y, 0.0) + 0.01, clampf(to.origin.z, -4.7, 4.7))
 	thing.global_transform = to
 	thing.linear_velocity = Vector3.ZERO

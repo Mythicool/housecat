@@ -418,10 +418,12 @@ func _solids() -> void:
 		var m: StringName = Plan.FLOORS.get(r, &"oak_floor")
 		# floors reach under the walls so there is no gap at the doors
 		var full: Rect2 = (Plan.ROOMS[r] as Rect2)
-		var body := Kit.solid(root, Vector3(full.size.x, 0.3, full.size.y), Vector3(full.get_center().x, -0.15, full.get_center().y), Mats.surf(m), null, World.L_WORLD)
+		var body := Kit.solid(root, Vector3(full.size.x, 1.0, full.size.y), Vector3(full.get_center().x, -0.5, full.get_center().y), Mats.surf(m), null, World.L_WORLD)          # thick: a small ball that something heavy presses into a thin floor comes out below
 		body.name = "Floor_" + r
 		_gi(Vector3(full.size.x, 0.2, full.size.y), Vector3(full.get_center().x, -0.1, full.get_center().y), Mats.color(m), r)
 		_gi(Vector3(full.size.x, 0.2, full.size.y), Vector3(full.get_center().x, Plan.CEIL + 0.1, full.get_center().y), Color(0.93, 0.925, 0.91), r)
+	# the rooms end at the wall line. In the glass door and the front door a ball rolls farther, onto this
+	Kit.solid(root, Vector3(13.8, 1.0, 10.6), Vector3(0, -0.503, 0), &"wood", null, World.L_WORLD).name = "Foundation"
 	Kit.solid(root, Vector3(14.0, 0.3, 11.0), Vector3(0, Plan.CEIL + 0.15, 0), &"wood", null, World.L_WORLD).name = "Ceiling"
 	shade.box(Vector3(13.8, 0.3, 10.6), Vector3(0, Plan.CEIL + 0.158, 0), dark, 0.0)
 	shade.box(Vector3(13.8, 0.3, 10.6), Vector3(0, -0.158, 0), dark, 0.0)
