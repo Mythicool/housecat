@@ -404,6 +404,59 @@ func _test_ride() -> void:
 	await on_paws()
 
 
+# --- the eye ---
+
+func _test_camera() -> void:
+	var cam := World.cam as CatCamera
+	var roll := 0.0
+	var out := 0.0
+	var inside := 0
+	var high := 0.0
+	var step := 0.0
+	var old := cam.global_transform
+	for how: int in 4:
+		await stand()
+		cat.launch(Vector3(1.0, 6.5, -1.0), &"test")
+		await bot.ticks(3)
+		if how == 0: hold("stalk")
+		if how == 1: cat.flop()
+		if how == 2:
+			cam.look_through(true)
+			await bot.ticks(3)
+			hold("stalk")
+			hold("left")
+			await bot.ticks(5)
+			expect(cam.global_position.distance_to(cat.global_position + Vector3.UP * 0.2) > 0.3, "through its eyes: the view goes out while it turns over (%.2f m away)" % cam.global_position.distance_to(cat.global_position))
+		old = cam.global_transform
+		for i in 90:
+			await get_tree().process_frame
+			await get_tree().process_frame
+			roll = maxf(roll, absf(cam.global_basis.x.y))
+			high = maxf(high, cam.global_position.y)
+			var p := cam.unproject_position(cat.global_position + Vector3.UP * 0.12) / get_viewport().get_visible_rect().size
+			if how != 2: out = maxf(out, maxf(absf(p.x - 0.5), absf(p.y - 0.5)))
+			step = maxf(step, absf(angle_difference(old.basis.get_euler().y, cam.global_basis.get_euler().y)))
+			old = cam.global_transform
+			if not cam._is_free(cam.global_position) and not cam._inside: inside += 1
+		if how == 2:
+			bot.let_go_all()
+			await on_paws()
+			await bot.ticks(50)
+			expect(cam.global_position.distance_to(cat.global_position + Vector3.UP * 0.2) < 0.3, "and in again when it stands")
+			cam.look_through(false)
+	expect(roll < 0.03, "the horizon stays level (%.3f)" % roll)
+	expect(out < 0.42, "the cat stays in the picture (at most %.2f from the middle)" % out)
+	expect(inside == 0 and high < 2.62, "the eye is never inside of something and stays below the ceiling (%.2f m, %d)" % [high, inside])
+	var s0 := cam._shake
+	var before: float = Cfg.v("video/shake")
+	Cfg.put("video/shake", 0.0)
+	cam._shake = 0.0
+	cam.kick(0.5)
+	expect(cam._shake == 0.0, "the shake can be switched off")
+	Cfg.put("video/shake", before)
+	cam._shake = s0
+
+
 # --- everything at once ---
 
 func _test_random() -> void:
@@ -555,7 +608,8 @@ func _film_ride() -> void:
 	await bot.ticks(3)
 	cat.ride(tray, Transform3D(Basis.IDENTITY, Vector3(0, 0.02, 0)), &"loaf")
 	await bot.ticks(40)
-	await _film("ride", 8, 6, [Vector3(1.9, 0.9, 0.6), Vector3(0, 0.35, 0), 42.0])
+	await _film("ride", 8, 6, [Vector3(1.4, 0.8, 0.6), Vector3(0, 0.35, 0), 42.0])
+	tray.queue_free()
 
 
 ## Runs a piece of code from a file (--piece=path), like the live bench: a script with func run(t).

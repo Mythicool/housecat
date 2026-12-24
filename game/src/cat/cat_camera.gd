@@ -40,6 +40,10 @@ var _yaw_was := 0.0
 var _turning := 0.0              ## radians per second of the view, smooth
 var _shake := 0.0
 var _wide := 0.0
+var _up := Vector3.UP            ## where the back of the cat points, only on a wall. It never rolls with the cat
+var _wild := 0.0
+var _inside := false
+var _tumbled := 0.0
 var _seen := true
 var _shadow_only := false
 var _grip: MouseGrip
@@ -85,7 +89,7 @@ func _unhandled_input(e: InputEvent) -> void:
 
 ## A short shake, for example after a hard landing. strength 0..1
 func kick(strength: float) -> void:
-	_shake = minf(_shake + strength, 1.0)
+	_shake = minf(_shake + strength * float(Cfg.v("video/shake")), 1.0)
 	if not Cfg.v("control/vibration"): return
 	for pad in Input.get_connected_joypads(): Input.start_joy_vibration(pad, strength * 0.4, strength * 0.7, 0.13)
 
@@ -105,12 +109,24 @@ func snap() -> void:
 func look_through(on: bool) -> void:
 	eyes = on
 	if on: yaw = cat.yaw
-	near = 0.01 if on else NEAR
+
+
+## Limp or upside down, and a moment longer, so that the view does not jump to and fro.
+func _tumbles(dt: float) -> bool:
+	var now := cat.mode == Cat.Mode.FLOP or cat.stunt.spin.on or cat.stunt.spin.off() > 0.25
+	_tumbled = 0.35 if now else maxf(_tumbled - dt, 0.0)
+	return _tumbled > 0.0
+
+
+## 1 while the cat is limp, thrown, turning over or riding: then the eye stays a little farther away and calmer.
+func _is_wild() -> bool:
+	var s := cat.stunt
+	return cat.mode == Cat.Mode.FLOP or cat.mode == Cat.Mode.RIDE or s.by != &"" or s.kicks > 0 or s.row > 0 or s.spin.on
 
 
 ## Where the player looks: the middle of the picture, without the help that the camera adds by itself.
 func aim_dir() -> Vector3:
-	return _dir(yaw, pitch if eyes else pitch + OVER)
+	return _dir(yaw, pitch if _inside else pitch + OVER)
 
 
 func aim_from() -> Vector3:
@@ -125,7 +141,12 @@ func _process(dt: float) -> void:
 	var x := cat.get_global_transform_interpolated()
 	_turn_view(dt)
 	_follow(x, dt)
-	if eyes: _from_the_eyes(x, dt)
+	var inside := eyes and not _tumbles(dt)
+	if inside != _inside:                        # nobody wants to look out of a cat that turns over
+		_inside = inside
+		near = 0.01 if inside else NEAR
+		if not inside: _boom = 0.35
+	if inside: _from_the_eyes(x, dt)
 	else: _from_behind(x, dt)
 	cost_usec = Time.get_ticks_usec() - t0
 
@@ -178,14 +199,17 @@ static func _ease(now: float, from: float, to: float, k: float, dt: float) -> fl
 
 func _follow(x: Transform3D, dt: float) -> void:
 	var p := x.origin
-	if cat.mode == Cat.Mode.CLIMB or cat.mode == Cat.Mode.GLIDE: p += x.basis.y * 0.12
+	_wild = move_toward(_wild, 1.0 if _is_wild() else 0.0, dt * (3.5 if _is_wild() else 1.4))
+	var on_wall := cat.mode == Cat.Mode.CLIMB or cat.mode == Cat.Mode.GLIDE
+	_up = _up.lerp(x.basis.y if on_wall else Vector3.UP, 1.0 - exp(-14.0 * dt)).normalized()
+	if on_wall: p += _up * 0.12
 	p.y += cat.draw_lift
 	if p.distance_to(_last) > 1.5: _soft += p - _last             # it was put somewhere else
 	_soft.x = _ease(_soft.x, _last.x, p.x, 22.0, dt)
 	_soft.z = _ease(_soft.z, _last.z, p.z, 22.0, dt)
 	# calm on small steps, close behind in a fall
-	var calm := 7.0 if cat.mode == Cat.Mode.GROUND else 9.0
-	_soft.y = clampf(_ease(_soft.y, _last.y, p.y, maxf(calm, absf(p.y - _soft.y) * 40.0), dt), p.y - 0.4, p.y + 0.4)
+	var calm := 7.0 if cat.mode == Cat.Mode.GROUND else lerpf(9.0, 6.0, _wild)
+	_soft.y = clampf(_ease(_soft.y, _last.y, p.y, maxf(calm, absf(p.y - _soft.y) * lerpf(40.0, 22.0, _wild)), dt), p.y - 0.4, p.y + 0.4)
 	_last = p
 
 
@@ -217,12 +241,13 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	if cat.mode == Cat.Mode.CLIMB: tall = 0.05
 	var tight := smoothstep(0.6, 0.2, _boom) * (1.0 - under)      # a wall right behind the cat: look over its head from above
 	_high = lerpf(_high, tall + 0.27 * tight, 1.0 - exp(-8.0 * dt))
-	var base := x.origin + x.basis.y * 0.08
+	var base := x.origin + _up * 0.08
 	var way := Vector3(_soft.x, _soft.y + _high, _soft.z) - base
 	var pivot := base + way * _reach(base, way)
 	# how far and how steep
 	var want := FAR_BACK - 0.04 * _wide - 0.35 * smoothstep(0.1, -0.7, pitch)       # the delay in _follow already adds distance in a run
 	if cat.acts.is_still(): want -= 0.16
+	want += 0.42 * smoothstep(0.0, 1.0, _wild)
 	want = lerpf(want, 0.62, under)
 	var steep := pitch if pitch > 0.03 else maxf(0.03 + (pitch - 0.03) * 0.3, -0.12)
 	steep = lerpf(steep, 0.02, under)
@@ -238,7 +263,7 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	if cat.mode == Cat.Mode.GROUND and (fast > 0.4 or absf(_turning) > 0.3) and _sees(pivot, soon):
 		var then := _reach(soon, -_dir(yaw + _turning * SOON, _climb) * want) * want
 		if then < _boom: _boom = lerpf(_boom, maxf(then, 0.3), 1.0 - exp(-7.0 * dt))
-	_boom = minf(free, lerpf(_boom, want, 1.0 - exp(-2.6 * dt)))
+	_boom = minf(free, lerpf(_boom, want, 1.0 - exp(-(2.6 + 2.0 * _wild) * dt)))
 	if _boom > _hard + 0.001 and not _is_free(pivot + back * _boom): _boom = _hard
 	# the camera helps to see a high place that the cat looks at
 	var help := 0.0
@@ -250,12 +275,12 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	var down := pitch + OVER * smoothstep(0.15, 0.7, _boom) + (_climb - steep_of(pitch)) * 0.8 - _tilt + 0.42 * tight * smoothstep(0.7, 0.0, pitch)
 	var eye := pivot + back * _boom
 	# whatever happens, the cat stays in the picture
-	var to_cat := x.origin + x.basis.y * 0.14 - eye
+	var to_cat := x.origin + _up * 0.14 - eye
 	var low := -atan2(to_cat.y, maxf(Vector2(to_cat.x, to_cat.z).length(), 0.05))
 	var half := deg_to_rad(fov) * 0.5
-	if _boom > 0.3: down = clampf(down, low - half * 0.86, low + half * 0.8)
+	if _boom > 0.3: down = clampf(down, low - half * lerpf(0.86, 0.5, _wild), low + half * lerpf(0.8, 0.5, _wild))
 	_put(eye, yaw, down, dt)
-	_show_cat(global_position.distance_to(x.origin + x.basis.y * 0.2) > 0.19)
+	_show_cat(global_position.distance_to(x.origin + _up * 0.2) > 0.19)
 
 
 static func steep_of(p: float) -> float:
