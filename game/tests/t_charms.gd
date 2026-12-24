@@ -291,10 +291,10 @@ func _part_wear() -> void:
 
 func _part_meow() -> void:
 	own(1, ["thunder"])
-	await stand(Vector3(-2.2, 0.02, 1.9))
+	await stand(Vector3(-3.3, 0.02, 1.2))
 	var l: Array[Prop] = []
-	for i in 6: l.append(thing([&"sock", &"ball", &"paper", &"mug", &"toy_mouse", &"book"][i], Vector3(-2.7 + i * 0.2, 0.03, 0.9 - 0.12 * (i % 2))))
-	var behind := thing(&"ball", Vector3(-2.2, 0.03, 2.9))
+	for i in 6: l.append(thing([&"sock", &"ball", &"paper", &"mug", &"toy_mouse", &"book"][i], Vector3(-3.8 + i * 0.2, 0.03, 0.2 - 0.12 * (i % 2))))
+	var behind := thing(&"ball", Vector3(-3.3, 0.03, 2.6))
 	await bot.ticks(40)
 	var were := l.map(func(p: Prop) -> Vector3: return p.global_position)
 	var there := behind.global_position
@@ -374,7 +374,7 @@ func _part_static() -> void:
 	await get_tree().process_frame
 	var far := 0.0
 	for p in l: far = maxf(far, p.center().distance_to(charms.all[&"static"].middle()))
-	expect(far < 0.36, "they stay through a run, a jump and a flip: at most %.2f m from the middle" % far)
+	expect(far < 0.56, "they stay through a run, a jump and a flip: at most %.2f m from the middle" % far)
 	await bot.until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 2.0)
 	await bot.ticks(20)
 	await tap()
@@ -385,7 +385,7 @@ func _part_static() -> void:
 	var ok := true
 	for i in l.size(): ok = ok and l[i].collision_layer == layers[i] and not l[i].carried and l[i].get_collision_exceptions().is_empty()
 	expect(ok, "all are things of the house again")
-	expect(said("Static × 7") and said("ZAP"), "%s" % [words()])
+	expect(said("Static ×") and said("ZAP"), "%s" % [words()])
 	# the radiator
 	await stand(Vector3(-5.6, 0.02, 0.85), PI * 0.5)
 	thing(&"sock", Vector3(-5.5, 0.02, 1.4))

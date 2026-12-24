@@ -37,6 +37,7 @@ func use(o := {}) -> bool:
 	_in = 0.0
 	now_on(true)
 	cat.look(&"thunder", {"puff": 0.35, "pupil": 0.05, "breath": 1.0, "jaw": 0.12})
+	if cat.mode == Cat.Mode.GROUND: cat.acts.stop()
 	Sfx.play(&"sniff", middle(), 8.0, 0.55)
 	return true
 
@@ -189,8 +190,7 @@ func _recoil(way: Vector3) -> void:
 	var back := Vector3(-way.x, 0.0, -way.z)
 	match cat.mode:
 		Cat.Mode.GROUND:
-			if not cat.acts.is_still(): cat.acts.stop()
-			cat.ground_move.start_with(back * 2.9, true)
+			cat.ground_move.start_with(back * 2.3, true)
 		Cat.Mode.FLOP:
 			_clear_way(back)
 			cat.launch(back.normalized() * 8.6 + Vector3.UP * 2.0, &"charm")

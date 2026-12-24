@@ -76,9 +76,10 @@ func tick(dt: float) -> void:
 	if not h.is_empty():
 		var before := spot
 		spot = spot.lerp(h.position, 1.0 - exp(-24.0 * dt))
-		normal = normal.slerp(h.normal, 1.0 - exp(-20.0 * dt)).normalized() if normal.dot(h.normal) > -0.9 else h.normal
+		var n: Vector3 = h.normal
+		normal = normal.lerp(n, 1.0 - exp(-20.0 * dt)).normalized() if normal.dot(n) > -0.9 else n
 		body_there = h.collider as Node3D
-		if spot.distance_to(before) > 0.0005: _show()
+		if spot.distance_to(before) > 0.0005 or _turn % 10 == 0: _show()
 	if spot.distance_to(_mark) > 0.11:
 		_mark = spot
 		still = 0.0
@@ -93,14 +94,16 @@ func tick(dt: float) -> void:
 func _show() -> void:
 	var n := normal if normal.length_squared() > 0.5 else Vector3.UP
 	var up := Vector3.UP if absf(n.y) < 0.95 else Vector3.BACK
-	_dot.global_transform = Transform3D(Basis.looking_at(-n, up), spot + n * 0.006)
+	var far := World.cam.global_position.distance_to(spot) if World.cam else 1.0       # far away it is a little larger, or nobody finds it
+	_dot.global_transform = Transform3D(Basis.looking_at(-n, up).scaled_local(Vector3.ONE * clampf(0.6 + far * 0.22, 0.7, 2.2)), spot + n * 0.006)
 
 
 func _call_robin() -> void:
 	var r := World.human as Human
 	if r == null or r.mind == null or r.motion.face.asleep or cat.mode == Cat.Mode.CARRIED: return
 	if r.mind.scene and r.mind.scene.id == &"red_dot": return
-	if r.global_position.distance_to(spot) > 7.0 or not r.sees_point(spot + normal * 0.05, 7.0): return
+	var far := r.global_position.distance_to(spot)          # near by they feel it, however they stand
+	if far > 7.0 or not (r.sees_point(spot + normal * 0.05, 7.0) or far < 4.5 and cat.ray(r.motion.head_at(), spot + normal * 0.06, World.L_WORLD).is_empty()): return
 	_seen = true
 	r.mind.want(&"red_dot", HumanMind.STERN, self, 1.0)
 

@@ -73,7 +73,7 @@ static func dot(s: MindScene) -> void:
 	s.look(d.spot)
 	s.tell(&"notice")
 	_tell(s, SEES, &"surprised", false)
-	await s.wait(0.55)
+	await s.wait(0.35)
 	var next := 0.0
 	var talk := s.mind.time + 3.5
 	var turned := 0.0
@@ -91,17 +91,17 @@ static func dot(s: MindScene) -> void:
 			if h.slip(&"soap", -h.global_basis.x * 0.6): return              # the fall has a scene of its own
 		var way := Vector3(at.x - h.global_position.x, 0.0, at.z - h.global_position.z)
 		var far := way.length()
-		if far < 0.82 and d.still > 0.30 and at.y < 2.2:
+		if far < 0.98 and d.still > 0.16 and at.y < 2.2:
 			await _pounce(s, d)
 			goal = Vector3.INF
 			yaw = h.yaw
 			continue
 		if far > 0.62 and s.mind.time > next:
-			next = s.mind.time + 0.3
+			next = s.mind.time + 0.4
 			var to := h.map.near(Vector3(at.x, 0.0, at.z) - way.normalized() * 0.48, 1.3) if h.map else Vector3.INF
-			if to != Vector3.INF and to.distance_to(h.global_position) > 0.12 and (goal == Vector3.INF or to.distance_to(goal) > 0.16 or not h.busy()):
+			if to != Vector3.INF and to.distance_to(h.global_position) > 0.12 and (goal == Vector3.INF or to.distance_to(goal) > 0.30 or not h.busy()):
 				goal = to
-				h.go_to(to, &"chase" if far > 1.6 else &"hurry")
+				h.go_to(to, &"chase")
 			elif to != Vector3.INF and not h.busy(): h.face(way)
 		elif far <= 0.62 and not h.busy() and way.length() > 0.05: h.face(way)
 		if s.mind.time > talk:
@@ -124,13 +124,13 @@ static func _pounce(s: MindScene, d: Object) -> void:
 	var palm: StringName = &"ahead" if absf((d.normal as Vector3).y) < 0.5 else &"down"
 	h.reach("l", at - right, palm)
 	h.reach("r", at + right, palm)
-	await s.wait(0.42)
+	await s.wait(0.44)
 	if s.over or not is_instance_valid(d): return
 	var hands := (h.motion.hand_at(0) + h.motion.hand_at(1)) * 0.5
 	var before := Props.fell_count
-	var got: bool = d.on and hands.distance_to(d.spot) < 0.45
+	var got: bool = d.on and hands.distance_to(d.spot) < 0.60
 	if got: d.slapped(at)
-	await s.wait(0.45)
+	await s.wait(0.30)
 	if s.over: return
 	if got and (d.caught == 1 or Props.fell_count > before):                 # two hands that did something
 		var c := h.global_transform
