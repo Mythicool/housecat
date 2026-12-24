@@ -32,6 +32,7 @@ func _ready() -> void:
 	menu = Menu.new(self)
 	root.add_child(menu)
 	menu.make_veil(self)
+	if hud: hud.scents.make_eyes(self)
 	eyes = Eyelids.new()
 	add_child(eyes)
 	pages = Pages.new(self)
@@ -46,6 +47,7 @@ func _ready() -> void:
 func warm_up() -> void:
 	eyes.half(0.3)
 	menu.veil(true)
+	if hud: hud.scents.show_eyes(0.01)
 	var all := Control.new()
 	root.add_child(all)
 	for kind in 7: all.add_child(Paper.new(Vector2(60, 40), kind))
@@ -56,6 +58,7 @@ func warm_up() -> void:
 		await get_tree().process_frame
 	all.queue_free()
 	eyes.half(0.0)
+	if hud: hud.scents.show_eyes(0.0)
 	menu.veil(false)
 
 

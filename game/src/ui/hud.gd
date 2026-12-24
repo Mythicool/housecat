@@ -3,7 +3,7 @@ extends Control
 
 const SIGNS := {&"hunger": &"fish", &"thirst": &"drop", &"sleep": &"moon", &"litter": &"tray", &"coat": &"comb", &"claws": &"claws", &"play": &"ball", &"warmth": &"sun"}
 const MATTERS := 0.62
-const HINTS := [["walk", ["forward", "left", "back", "right"], "Walk. The mouse looks around"], ["jump", ["jump"], "Jump to the place you look at"], ["paw", ["paw"], "Tap to swat. Hold to push. Slowly"], ["notes", ["notes"], "Read what you want today"]]
+const HINTS := [["walk", ["forward", "left", "back", "right"], "Walk. The mouse looks around"], ["jump", ["jump"], "Jump to the place you look at"], ["sense", ["sense"], "Hold. The nose knows where to find what you want"], ["paw", ["paw"], "Tap to swat. Hold to push. Slowly"], ["notes", ["notes"], "Read what you want today"]]
 
 var ui: Ui
 var cat: Cat
@@ -28,6 +28,7 @@ var _news: Array = []            ## [words, small words] of notices that wait: a
 const KEYS_X := 300.0            ## from the middle of the screen to the keys
 const KEYS_LOW := 872.0          ## the lowest one
 var _news_left := 0.0
+var scents := Scents.new()       ## what the nose knows, key "sense"
 
 
 func _init() -> void:
@@ -38,6 +39,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	cat = World.cat as Cat
 	visible = false
+	scents.hud = self
+	add_child(scents)
 	add_child(_low)
 	_ring = Paper.new(Vector2(46, 46), Paper.RING)
 	_ring.tint = Color(1.0, 0.80, 0.32)
@@ -51,7 +54,7 @@ func _ready() -> void:
 	if World.sim:
 		var s := World.sim as Sim
 		s.mischief.scored.connect(func(words: String, points: int, _k: StringName, tags: Array) -> void: stick(words, points, _top(tags, s.mischief.chain)))
-		s.wishes.moved.connect(func(w: Dictionary) -> void: if not w.done: _show_wish(w))
+		s.wishes.moved.connect(func(w: Dictionary) -> void: if not w.done and w.event != "points": _show_wish(w))      # points move all the time, the sticker tells them
 		s.day_told.connect(_evening)
 
 
@@ -207,7 +210,7 @@ func _wish_done(id: StringName, words: String) -> void:
 func _next_wish(dt: float) -> void:
 	_note_time += dt
 	if _busy_note or World.sim == null: return
-	if not _note_wish.is_empty() and _note_time < 45.0: return
+	if not _note_wish.is_empty() and _note_time < (45.0 if (World.sim as Sim).wishes.today.has(_note_wish) else 7.0): return          # the news of a big plan does not hide the wish of today for long
 	var list := (World.sim as Sim).wishes.left()
 	if list.is_empty():
 		if _note: _note.queue_free()
@@ -235,7 +238,7 @@ func _find_prompts() -> void:
 	elif use and use.words() != "": want["use"] = use.words()
 	if is_instance_valid(cat.holding): want["mouth"] = "Drop the " + _name(cat.holding)
 	elif mouth and is_instance_valid(mouth.near): want["mouth"] = "Take the " + _name(mouth.near)
-	if Cfg.v("game/hints") and paw and _hint > 2 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
+	if Cfg.v("game/hints") and paw and _hint > 3 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
 	if cat.energy_burst >= 1.0 and not cat.zooming and cat.mode == Cat.Mode.GROUND and _ring_seen < 9.0: want["zoomies"] = "Zoomies!"
 	var changed := false
 	for a: String in _prompts.keys():
@@ -304,6 +307,7 @@ func _teach(dt: float) -> void:
 			ok = _hint_way > 2.5
 		"jump": ok = cat.mode == Cat.Mode.LEAP
 		"paw": ok = (cat.get_node("Paw") as CatPaw).is_working()
+		"sense": ok = scents.held > 0.9
 	if ok: _hint_done()
 
 
@@ -405,6 +409,7 @@ func _process(dt: float) -> void:
 	_tell_news(dt)
 	_next_wish(dt)
 	_teach(dt)
+	scents.go(dt)
 	_wait -= dt
 	if _wait <= 0.0:
 		_wait = 0.12
@@ -421,3 +426,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		ui.show_notes()
 	elif e.is_action_released(&"paw") and cat.get_node("Paw").get("target"): _learn("pushes")
+
+
+## The wish on the note, {} when there is none.
+func wish_now() -> Dictionary: return {} if _busy_note else _note_wish

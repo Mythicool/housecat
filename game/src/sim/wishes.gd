@@ -18,6 +18,9 @@ var _slept := 0.0
 var _still := 0.0
 
 
+const FIRST_DAY := ["mug", "pushslow", "sip", "box", "laps"]       ## in this order: a first day that shows what a cat can do. The first laugh stands on a table beside the bed of the cat
+
+
 func _ready() -> void:
 	_cat = World.cat as Cat
 	for row: Array in WishList.BIG: if WishList.proven(row[0]): plans[row[0]] = _new(row)
@@ -49,7 +52,8 @@ func morning(day: int) -> void:
 	for row: Array in WishList.SMALL:
 		if row[4].has("human") and World.human == null or not WishList.proven(row[0]): continue
 		var score := r.randf() - 0.9 * float(done.get(row[0], 0))
-		if day == 1 and row[0] in ["mug", "pushslow", "box", "laps", "sip"]: score += 3.0        # a first day that shows what a cat can do
+		var first := FIRST_DAY.find(row[0])
+		if day == 1 and first >= 0: score = 9.0 - first
 		if row[4].has("hours") and float(row[4].hours[1]) < 7.0 and day < 2: score -= 2.0
 		for w in today: if w.id == row[0]: score -= 1.5
 		list.append([score, row])
