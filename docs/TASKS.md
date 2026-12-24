@@ -29,6 +29,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | G2 | Robin slips, is climbed and steered, applauds, chases | `src/human` | G0 | running |
 | G3 | The judge: runs, strip of paper, slow motion, records, dares, wishes, diary, hints | `src/goat/tricks`, `src/sim`, `src/ui` | G0 | running |
 | G4 | Toaster, cucumber, office chair, box sled, salad bowl | `src/goat/toys`, their furniture | G0 | running |
+| G0b | Shared base for round two: scenes from outside, weight, pace, floating, claimed things, end of all spells, moods of the light, a second voice | core, one hook in each module | G1 to G4 | open |
 | G5 | Bite and do not let go, swat in the air and at full speed, tablecloth | `cat_paw.gd`, `cat_mouth.gd` | G1 | open |
 | G6 | Nine lost bells and six charms | `src/goat/charms` | G1 G3 | open |
 | G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | open |

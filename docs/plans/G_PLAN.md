@@ -34,6 +34,7 @@ Round one, four agents side by side. Round two, four more. Then one that plays e
 
 | Id | What | Owns |
 |---|---|---|
+| G0b | **Shared base for round two**, one agent, before G5 to G8: scenes from outside, weight, pace, floating, claimed things, end of all spells, moods of the light, a second voice | see brief |
 | G1 | **Body.** Limp, thrown, turning over, chains of wall kicks, bouncing on beds, belly slide, camera | `src/cat` without paw, mouth, use |
 | G2 | **Robin.** Slips, windmills, throws the coffee up, is climbed and steered, chases, applauds | `src/human` |
 | G3 | **The judge.** Strip of paper with the run, points, records, dares, slow motion, "nothing happened", wishes, diary, hints | `src/goat/tricks`, `src/sim`, `src/ui` |

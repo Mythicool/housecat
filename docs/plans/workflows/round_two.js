@@ -2,6 +2,7 @@ export const meta = {
   name: 'housecat-goat-round-two',
   description: 'Four Claude agents build the second half of the Goat Simulator layer for cats: teeth, charms, secrets, sound and more toys',
   phases: [
+    { title: 'Base', detail: 'G0b: the hooks that all four packages share, one agent alone' },
     { title: 'Build', detail: 'G5 teeth and claws, G6 charms, G7 secrets, G8 sound and toys two, side by side in one checkout, each with files of its own' },
   ],
 }
@@ -29,7 +30,7 @@ const PACKAGES = [
 
 const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat: ${p.what}.
 
-Your brief is docs/briefs/${p.id}.md. Read it first and completely, then docs/plans/G_PLAN.md and docs/briefs/COMMON.md, then the code that the brief names. The brief says what to build, which files are yours, what proves it, and when it is done. Its numbers are good first guesses: change them when the game feels better with others, and say so.
+Your brief is docs/briefs/${p.id}.md. Read it first and completely, then its section in docs/plans/G_check_codex.md and the STATE of docs/briefs/G0b.md, then docs/plans/G_PLAN.md and docs/briefs/COMMON.md, then the code that the brief names. The brief says what to build, which files are yours, what proves it, and when it is done. Its numbers are good first guesses: change them when the game feels better with others, and say so.
 
 You work alone and to the end. Nobody answers questions, so ask none, show no cards and start no timers: choose the best answer and write it into the log. Do not start other agents or sessions and give no work to Codex. Round one (G1 to G4) is finished, read the STATE at the end of its briefs. Three other agents build at the same moment in the same checkout:
 ${PACKAGES.filter(o => o.id !== p.id).map(o => `- ${o.id}: ${o.what}. Owns ${o.owns}.`).join('\n')}
@@ -45,9 +46,25 @@ How to work well here:
 
 Your last answer is the report in the given form. It is read by the main session, not by a person: facts, names, numbers, no praise. Say plainly what does not work.`
 
+const base = `You build the shared base G0b of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in D:/CLAUDE PROJECTS/housecat.
+
+Your brief is docs/briefs/G0b.md. Read it first and completely, then the files that it names. When its STATE says that it is done already, only run its tests and report. Four agents start after you and use exactly the names in the brief.
+
+You work alone and to the end. Nobody answers questions, so ask none, show no cards and start no timers. Do not start other agents or sessions and give no work to Codex. No branches, no stash, no reset. Shell: Git Bash, from the project folder, commands that open Godot get a time limit of 600000 ms. Names of this Godot version: grep in .api/. The allowance can end at any moment, so commit every working hook at once, only your own paths: git add <paths> && git commit -m "..." -- <paths>, with the line "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" at the end. Never push. At the end: bash tools/check.sh clean, the tests of the brief ok, STATE in the brief, a short entry at the top of docs/LOG.md, the row in docs/TASKS.md.
+
+Your last answer is the report in the given form. It is read by the main session: facts, names, numbers. Say plainly what does not work.`
+
+let hooks = null
+if (!(args && args.skipBase)) {
+  phase('Base')
+  hooks = await agent(base, { label: 'G0b shared base', phase: 'Base', schema: REPORT, effort: 'high' })
+  if (!hooks) return { stopped: 'G0b ended without a report. Finish it first, then start again with args {skipBase: true}.' }
+  log(`G0b is back: ${hooks.finished.length} hooks done, ${hooks.not_finished.length} open`)
+}
+
 phase('Build')
 const reports = await parallel(PACKAGES.map(p => () =>
   agent(prompt(p), { label: `${p.id} ${p.owns.split(' ')[0]}`, phase: 'Build', schema: REPORT, effort: 'high' })
     .then(r => { log(r ? `${p.id} is back: ${r.finished.length} parts done, ${r.not_finished.length} open` : `${p.id} ended without a report`); return { id: p.id, report: r } })
 ))
-return reports.filter(Boolean)
+return { base: hooks, reports: reports.filter(Boolean) }
