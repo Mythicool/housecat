@@ -2,14 +2,17 @@ class_name Music
 extends Node
 ## The trio follows the mischief. Music.tension: 0 asleep .. 0.2 sneaking (a few single notes) .. 0.5 trotting (walking bass, brushes) .. 0.9 things break in a chain (full swing).
 ## Music.wild: 0 .. 1 zoomies (frantic). Set them from outside, or leave them below 0: then they follow the cat, broken things and mischief by themselves.
+## A run of tricks (Music.run) wakes it up and makes it faster. At a great moment (Bus.moment above 0.7) it holds its breath for a third of a second, so that the bonk stands alone, and comes back with a crash.
 ## It answers within one beat, it is quiet, and it often rests for a minute or two. Music.on = false switches it off (the record player and the piano have their own turn).
 
 static var tension := -1.0
 static var wild := -1.0
 static var on := true
+static var run := 0.0                          ## the factor of the run of tricks that goes on (RunSounds), 0 = none. The trio plays faster with it
 static var playing := Band.REST                ## what the band does now, see Band
 
 const AHEAD := 0.29                            ## seconds of music that are ready in advance. A spoken line may keep the sound thread for a while
+const BREATH := 0.35                           ## seconds of silence at a great moment
 const PLAY := [45.0, 80.0]
 const PAUSE := [50.0, 120.0]
 
@@ -23,6 +26,7 @@ var _loaded := false
 var _chain := 0.0                              ## rises when things fall and break
 var _calm := 20.0                              ## seconds until the next visit of the band (while it rests) or until it rests
 var _resting := true
+var _quiet := -9.0                             ## seconds of silence that are left
 
 
 func _ready() -> void:
@@ -41,12 +45,32 @@ func _ready() -> void:
 	Bus.prop_broke.connect(func(_p: Node, _at: Vector3, by_cat: bool) -> void: _chain = minf(_chain + (0.42 if by_cat else 0.1), 1.2))
 	Bus.prop_fell.connect(func(_p: Node, _s: float, by_cat: bool) -> void: _chain = minf(_chain + (0.16 if by_cat else 0.03), 1.2))
 	Bus.mischief.connect(func(_k: StringName, _w: Node, points: int, _at: Vector3) -> void: _chain = minf(_chain + clampf(points * 0.02, 0.05, 0.4), 1.2))
+	Bus.moment.connect(func(weight: float, _at: Vector3) -> void: if weight > 0.7: breathe())
+	Bus.human_slipped.connect(func(_c: StringName, _d: Array, _p: Vector3) -> void: breathe())
 	Sfx.work(func(y: Synth) -> void:
 		band.load_from(Sfx.bank, y)
 		_loaded = true)
 
 
+## Silence, at once. Not when it does not play, and not twice in a row.
+func breathe() -> void:
+	if playing == Band.REST or _quiet > -2.5: return
+	_quiet = BREATH
+	_player.volume_db = -80.0
+
+
+func _breath(dt: float) -> void:
+	if _quiet < -2.5: return
+	var before := _quiet
+	_quiet -= dt / maxf(Engine.time_scale, 0.1)          # it is the same third of a second in slow motion
+	if before <= 0.0 or _quiet > 0.0: return
+	_player.volume_db = 0.0
+	Sfx.play(&"drum_crash", Vector3.ZERO, -3.0)
+	Sfx.play(&"drum_kick", Vector3.ZERO, 5.0)
+
+
 func _process(dt: float) -> void:
+	_breath(dt)
 	_chain = maxf(_chain - dt * 0.07, 0.0)
 	if not _loaded or _busy or _out == null: return
 	var want := _want(dt)
@@ -55,6 +79,7 @@ func _process(dt: float) -> void:
 		return
 	if _size - _out.get_frames_available() > int(AHEAD * 44100.0): return
 	_busy = true
+	band.push = 1.0 + clampf(run - 1.0, 0.0, 3.5) * 0.10
 	Sfx.work(func(y: Synth) -> void:
 		var t0 := Time.get_ticks_usec()
 		_out.push_buffer(band.next(y, want))
@@ -76,8 +101,9 @@ func _want(dt: float) -> int:
 			t = 0.12 if v < 0.1 else (0.2 if cat.sneaking or cat.stalking else clampf(0.25 + v * 0.14, 0.0, 0.7))
 	t = clampf(maxf(t, 0.0) + _chain, 0.0, 1.0)
 	_calm -= dt
-	if w > 0.6: return _awake(Band.FRANTIC)
-	if t > 0.76 or w > 0.3: return _awake(Band.SWING)
+	if w > 0.6 or run >= 3.0: return _awake(Band.FRANTIC)
+	if t > 0.76 or w > 0.3 or run >= 1.6: return _awake(Band.SWING)
+	if run > 0.0: return _awake(Band.WALK)
 	if _calm <= 0.0:
 		_resting = not _resting
 		_calm = randf_range(PAUSE[0], PAUSE[1]) if _resting else randf_range(PLAY[0], PLAY[1])

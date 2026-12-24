@@ -27,6 +27,7 @@ var now := 0                     ## samples since the band began
 var bar := 0
 var half := 0                    ## eighth of the bar, 0..7
 var tempo := 112.0
+var push := 1.0                  ## how much faster than written, for a run of tricks
 var fresh := true                ## the next bar begins a new piece
 var chorus := 0
 var blues := false
@@ -65,8 +66,8 @@ func is_silent() -> bool:
 ## Makes the next half beat. want: one of the modes above.
 func next(y: Synth, want: int) -> PackedVector2Array:
 	if want != mode: _change(want)
-	var goal: float = TEMPO[mode]
-	tempo = goal if absf(goal - tempo) > 60.0 else move_toward(tempo, goal, 2.5)
+	var goal: float = TEMPO[mode] * (push if mode != FRANTIC else 1.0)
+	tempo = goal if absf(goal - tempo) > 60.0 else move_toward(tempo, goal, 2.5 if push <= 1.0 else 5.0)
 	var beat := 60.0 / tempo * RATE
 	var swing := clampf(remap(tempo, 120.0, 236.0, 0.655, 0.555), 0.54, 0.655) if mode != NIGHT else 0.5
 	var long := int(beat * (swing if half % 2 == 0 else 1.0 - swing))

@@ -150,7 +150,7 @@ func play(sound: StringName, pos := Vector3.ZERO, db := 0.0, pitch := 1.0) -> vo
 	var t0 := Time.get_ticks_usec()
 	var n := find(sound)
 	if n != &"" and ready_:
-		if bank.rows[n][5].get("flat", false): ui(sound, db)
+		if bank.rows[n][5].get("flat", false): ui(sound, db, pitch)
 		else: _start(n, pos, db, pitch)
 	cost_usec += Time.get_ticks_usec() - t0
 
@@ -183,13 +183,14 @@ func play_stream(stream: AudioStream, own: float, loud: float, pos: Vector3, pit
 
 
 ## A sound without a place, for menus.
-func ui(sound: StringName, db := 0.0) -> void:
+func ui(sound: StringName, db := 0.0, pitch := 1.0) -> void:
 	var n := find(sound)
 	if n == &"" or not ready_: return
 	var take: Array = _take(n)
 	_turn = (_turn + 1) % _flat.size()
 	_flat[_turn].stream = take[0]
 	_flat[_turn].volume_db = bank.rows[n][4] - take[1] + db
+	_flat[_turn].pitch_scale = pitch * (RunSounds.lift() if bank.rows[n][5].has("climbs") else 1.0)
 	_flat[_turn].play()
 
 
@@ -234,6 +235,7 @@ func _start(n: StringName, pos: Vector3, db: float, pitch: float, bright := 2000
 	var row: Array = bank.rows[n]
 	var take := _take(n)
 	var vary: float = row[5].get("vary", 0.03)
+	if row[5].has("climbs"): pitch *= RunSounds.lift()
 	var p := play_stream(take[0], take[1], row[4] + db + randf_range(-0.8, 0.8) * (1.0 if vary > 0.0 else 0.0), pos, pitch * randf_range(1.0 - vary, 1.0 + vary), _group(row))
 	if p and bright < space.dull: _shape(p, p.volume_db, bright)
 

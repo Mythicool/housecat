@@ -6,4 +6,5 @@ static func steps() -> Array:
 		if Sfx.bank == null: return
 		if World.cat: World.main.add_child(CatSounds.new(World.cat))
 		World.main.add_child(Ambience.new())
-		World.main.add_child(Music.new())}]
+		World.main.add_child(Music.new())
+		World.main.add_child(RunSounds.new())}]

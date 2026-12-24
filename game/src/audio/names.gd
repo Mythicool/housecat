@@ -201,6 +201,45 @@ const TABLE := [
 	["pspsps", "voice.noise", 3, -26.0, {"of": "pss", "kind": "voice"}],
 	["kiss", "voice.noise", 2, -30.0, {"of": "kiss", "kind": "voice"}],
 	["tut", "voice.noise", 2, -27.0, {"of": "tut", "kind": "voice"}],
+	# --- the nonsense (src/goat). climbs: goes one half tone up with every trick of a run, see RunSounds
+	["flop", "nonsense.knock", 4, -20.0, {"of": "flop", "vary": 0.05}],         # the cat lets go of all its bones
+	["boing_soft", "nonsense.spring", 3, -17.0, {"of": "soft", "climbs": true}],         # a sofa, a cushion
+	["boing_big", "nonsense.spring", 3, -14.0, {"of": "big", "climbs": true}],           # a bed
+	["cucumber_boing", "nonsense.spring", 2, -14.0, {"of": "cucumber"}],
+	["bungee_pluck", "nonsense.spring", 2, -21.0, {"of": "bungee", "vary": 0.0}],        # an elastic line, higher when it is tight
+	["rubber_wall", "nonsense.spring", 2, -18.0, {"of": "wall", "vary": 0.0}],
+	["toaster_tick", "nonsense.toaster", 4, -40.0, {"of": "tick", "vary": 0.01}],        # the toaster asks for +10 dB
+	["toaster_lever", "nonsense.toaster", 2, -18.0, {"of": "lever"}],
+	["toaster_pop", "nonsense.toaster", 2, -21.0, {"of": "pop"}],                        # and for +8
+	["ding", "nonsense.toaster", 1, -18.0, {"of": "ding", "vary": 0.0}],
+	["whoosh_flip", "nonsense.air", 5, -24.0, {"of": "flip", "vary": 0.07}],
+	["cloth_whip", "nonsense.air", 2, -16.0, {"of": "cloth"}],                           # a table cloth is gone
+	["slip_whistle", "nonsense.slip", 4, -17.0, {"of": "whistle", "vary": 0.04}],        # a wet sock on wood
+	["soap_zing", "nonsense.slip", 3, -18.0, {"of": "zing", "vary": 0.05}],
+	["rug_slide", "nonsense.slip", 1, -22.0, {"of": "rug", "loop": true}],
+	["bonk", "nonsense.knock", 4, -15.0, {"of": "bonk", "vary": 0.05}],
+	["heavy_step", "nonsense.knock", 4, -15.0, {"of": "heavy", "vary": 0.05}],
+	["chair_kick", "nonsense.knock", 3, -20.0, {"of": "kick"}],
+	["bowl_pour", "nonsense.knock", 2, -23.0, {"of": "pour"}],
+	["zap", "nonsense.spark", 3, -12.0, {"of": "zap"}],
+	["crackle", "nonsense.spark", 5, -28.0, {"of": "crackle", "vary": 0.0}],             # one thing sticks to the fur. Give it a pitch
+	["sonic_meow", "nonsense.sonic", 2, -6.0, {}],
+	["toast_hover", "nonsense.tone", 1, -24.0, {"of": "toast", "loop": true}],
+	["dot_blip", "nonsense.tone", 1, -27.0, {"of": "dot", "vary": 0.0}],
+	["bell_found", "nonsense.tone", 1, -17.0, {"of": "bell", "vary": 0.0}],
+	["gong", "nonsense.tone", 1, -14.0, {"of": "gong", "vary": 0.0}],
+	["can_chime", "nonsense.tone", 1, -22.0, {"of": "chime", "vary": 0.0}],              # the loudspeaker listens
+	["can_voice", "nonsense.tone", 1, -22.0, {"of": "understood", "vary": 0.0}],         # and is sure that it has understood
+	["robot_beep", "nonsense.tone", 1, -21.0, {"of": "beep", "vary": 0.0}],
+	["robot_rage", "nonsense.robot", 1, -17.0, {"loop": true}],
+	["lamp_creak", "nonsense.furniture", 5, -25.0, {"of": "lamp", "vary": 0.05}],
+	["chair_whirr", "nonsense.furniture", 1, -23.0, {"of": "whirr", "loop": true}],
+	["chair_roll", "nonsense.furniture", 3, -22.0, {"of": "roll"}],
+	["sled_scrape", "nonsense.furniture", 5, -21.0, {"of": "sled", "vary": 0.06}],
+	["run_tick", "nonsense.count", 1, -31.0, {"of": "tick", "flat": true, "climbs": true, "vary": 0.0}],
+	["run_bank", "nonsense.count", 2, -25.0, {"of": "bank", "flat": true, "vary": 0.0}],
+	["record", "nonsense.count", 1, -23.0, {"of": "record", "flat": true, "vary": 0.0}],
+	["crowd_purr", "nonsense.crowd", 1, -24.0, {"loop": true}],
 	# --- the screen: paper notes, pencil, stickers
 	["ui_note", "house.screen", 3, -30.0, {"of": "note", "flat": true}],
 	["ui_pencil", "house.screen", 4, -34.0, {"of": "pencil", "flat": true}],

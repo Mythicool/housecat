@@ -5,7 +5,7 @@ extends RefCounted
 
 const CACHE := "user://cache/sound/"
 const PIECES := 7                              ## how many parts are written at the same time
-const LONG := ["hairball", "kettle", "coffee", "car", "church_bell", "flush", "printer", "snore", "wind_gust", "doorbell", "snow_slide"]        ## not loops, but long: they are worked out together with the loops
+const LONG := ["hairball", "kettle", "coffee", "car", "church_bell", "flush", "printer", "snore", "wind_gust", "doorbell", "snow_slide", "gong", "sonic_meow", "bell_found"]        ## not loops, but long: they are worked out together with the loops
 
 var takes := {}                                ## name -> Array of [AudioStreamWAV, loudness in dB]
 var rows := SoundNames.all()                   ## name -> row of the table
