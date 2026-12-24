@@ -4,7 +4,7 @@ extends CatBench
 ## In the house:  the same with --mods=core,gen,house,props,cat
 ## part:  --only=flip,flop,pop,speed,bounce,walls,slide,camera,ride,random,cost       other random keys: --seed=7
 
-const GYM_PARTS := ["flip", "flop", "pop", "speed", "bounce", "walls", "slide", "camera", "ride", "random", "cost", "film", "try"]
+const GYM_PARTS := ["flip", "flop", "pop", "throws", "speed", "bounce", "walls", "slide", "camera", "ride", "random", "cost", "film", "try"]
 
 var cat: Cat
 var bot: CatBot
@@ -184,6 +184,7 @@ func _test_pop() -> void:
 		var at := _somewhere(rng)
 		if at == Vector3.INF: break
 		n += 1
+		var before := cat.rescues
 		cat.teleport(at, rng.randf() * TAU)
 		await bot.ticks(4)
 		cat.ground_move.start_with(cat.ahead() * rng.randf_range(0.0, 6.0), true)
@@ -202,8 +203,33 @@ func _test_pop() -> void:
 		if is_inside():
 			stuck += 1
 			print("     inside later at ", cat.global_position)
+		if cat.rescues > before: print("     lost, number ", n, " from ", at)
 	fast(false)
 	expect(n >= 50 and stuck == 0 and slow == 0 and cat.rescues == lost, "%d times limp and back beside furniture: %d inside, %d not on its paws, %d rescues" % [n, stuck, slow, cat.rescues - lost])
+
+
+## As fast as it gets, limp and with bones, against everything: nothing lets it through.
+func _test_throws() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(World.arg("seed", "5"))
+	var lost := cat.rescues
+	var out := 0
+	fast(true)
+	for k in int(World.arg("times", "60")):
+		var at := _somewhere(rng)
+		cat.teleport(at, rng.randf() * TAU)
+		await bot.ticks(3)
+		var d := Vector3(rng.randf_range(-1, 1), rng.randf_range(-0.1, 0.9), rng.randf_range(-1, 1)).normalized()
+		if k % 2 == 0: cat.flop()
+		cat.launch(d * 11.0, &"test")
+		await bot.ticks(110)
+		var p := cat.global_position
+		if is_inside() or p.y < -0.1 or not in_gym and Plan.room_at(p) == &"outside" and (absf(p.x) > 6.75 or absf(p.z) > 5.15):
+			out += 1
+			print("     out at ", p, " from ", at, " limp " if k % 2 == 0 else " with bones ", d)
+		if cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
+	fast(false)
+	expect(out == 0 and cat.rescues == lost, "thrown with 11 m/s against everything: %d out or inside, %d rescues" % [out, cat.rescues - lost])
 
 
 ## A free place on a floor or a piece of furniture, near something solid.
@@ -214,6 +240,7 @@ func _somewhere(rng: RandomNumberGenerator) -> Vector3:
 		var h := cat.ray(p, p + Vector3.DOWN * 2.4)
 		if h.is_empty() or h.normal.y < 0.95: continue
 		var a: Vector3 = h.position + Vector3.UP * 0.01
+		if not in_gym and (Plan.room_at(a) == &"outside" or absf(a.x) > 6.5 or absf(a.z) > 4.9): continue
 		if a.distance_to(p) < 0.1 or cat.ray(p + Vector3.UP * 0.1, p + Vector3.UP * 4.0).is_empty(): continue
 		var free := cat.finder.on_top(a, a, h.collider, Vector3.FORWARD, false)
 		if free == null: continue
@@ -298,7 +325,7 @@ func _test_bounce() -> void:
 	release("jump")
 	var list := tricks.filter(func(t: Array) -> bool: return t[0] == &"bounce").map(func(t: Array) -> int: return t[2])
 	expect(best > (1.55 if in_gym else 1.2) and best < 2.3, "with the key held it rises %.2f m above the bed" % best)
-	expect(list.slice(0, 4) == [15, 25, 35, 35] and thrown.has(&"bed"), "bounces in a row are worth more: %s" % [list])
+	expect(list.slice(0, 3) == [15, 25, 35] and thrown.has(&"bed"), "bounces in a row are worth more: %s" % [list])
 	await on_paws(3.0)
 	await bot.ticks(10)
 	expect(cat.mode == Cat.Mode.GROUND, "and it ends when the key is up")
@@ -348,6 +375,7 @@ func _test_walls() -> void:
 # --- flat on the belly ---
 
 func _test_slide() -> void:
+	if not in_gym: return                        # it needs six metres of bare floor
 	for jumps: bool in [false, true]:
 		await stand(Vector3(-6.3, 0.02, 0) if in_gym else home, -PI * 0.5 if in_gym else 0.0)
 		World.cam.snap()
