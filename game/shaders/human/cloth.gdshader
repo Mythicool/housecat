@@ -23,6 +23,7 @@ uniform vec3 leg_tint : source_color = vec3(0.27, 0.30, 0.35);
 uniform vec3 sock_tint : source_color = vec3(0.93, 0.87, 0.77);
 uniform vec3 sock_mark : source_color = vec3(0.60, 0.22, 0.13);
 uniform vec3 sock_mark2 : source_color = vec3(0.20, 0.33, 0.27);
+uniform vec2 bare = vec2(0.0);               // 1: this sock (left, right) is gone, a cat has it
 uniform vec3 pyjama_tint : source_color = vec3(0.900, 0.865, 0.790);
 uniform vec3 pyjama_mark : source_color = vec3(0.270, 0.380, 0.490);
 uniform vec3 pyjama_mark2 : source_color = vec3(0.640, 0.270, 0.180);
@@ -140,11 +141,20 @@ void fragment() {
 		if (!shaft && (abs(f.z + 128.0) < 2.0)) shade *= 0.75;
 	}
 	// threads: derivatives by hand, so that the angle has no edge where it starts again
+	bool naked = is_sock && (side == 0 ? bare.x : bare.y) > 0.5;
+	if (naked) {
+		vec3 f = q - vec3(j_foot.x, 0.0, j_foot.z);
+		a = vec3(0.74, 0.50, 0.40);
+		float toes = smoothstep(-104.0, -118.0, f.z), line = min(min(abs(f.x + 14.0), abs(f.x)), min(abs(f.x - 11.0), abs(f.x - 21.0)));
+		a = mix(a, vec3(0.80, 0.47, 0.38), smoothstep(-90.0, -125.0, f.z) * 0.6);
+		shade *= 1.0 - 0.55 * toes * smoothstep(2.6, 0.6, line);
+		rib = 0.0;
+	}
 	float two = max(dot(r, r), 1e-6);
 	vec2 uv = vec2(atan(r.y, r.x) * girth, along_) * 0.001;
 	vec2 rx = dFdx(r), ry = dFdy(r);
 	vec2 ux = vec2((r.x * rx.y - r.y * rx.x) / two * girth, dFdx(along_)) * 0.001, uy = vec2((r.x * ry.y - r.y * ry.x) / two * girth, dFdy(along_)) * 0.001;
-	bool wool = sweater || is_sock;
+	bool wool = sweater || is_sock && !naked;
 	float gain = wool ? knit_gain : robe ? pile_gain : cloth_gain;
 	if (pyjama) a = mix(checks(uv * 1000.0), vec3(0.62, 0.55, 0.44), button);
 	vec4 c = vec4(0.72, 0.70, 0.67, 1.0), t = vec4(0.5, 0.5, 0.95, 1.0);

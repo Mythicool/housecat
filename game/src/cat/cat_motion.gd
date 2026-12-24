@@ -352,8 +352,9 @@ var _teeth := 0.0                                ## 0..1
 var _bite_at := Vector3.ZERO                     ## world
 
 func _watch_teeth(dt: float) -> void:
-	_teeth = move_toward(_teeth, 1.0 if cat.bite.on else 0.0, dt / 0.09)
-	if cat.bite.on: _bite_at = cat.bite.anchor_now()
+	var on := cat.bite.on and not cat.bite.grip.is_soft()
+	_teeth = move_toward(_teeth, 1.0 if on else 0.0, dt / 0.09)
+	if on: _bite_at = cat.bite.anchor_now()
 
 
 ## The body comes to the thing as far as the neck is too short: chest down for something on the floor, back and rump low when it pulls.

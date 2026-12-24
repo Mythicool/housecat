@@ -52,6 +52,7 @@ func _init(of: Cat) -> void:
 	cat = of
 	name = "Bite"
 	Bus.spells_end.connect(func(_why: StringName) -> void: let_go(&"spell"))
+	Bus.morning.connect(func(_d: int) -> void: CatGrips.new_socks())
 
 
 # =====================================================================  for others
@@ -143,13 +144,14 @@ func _physics_process(dt: float) -> void:
 		else: _hold(dt)
 	elif down:
 		_key = 0.0 if _key < 0.0 else _key + dt
-		if _key >= HOLD and _key < 900.0 and cat.holding == null:
+		var hold := HOLD if cat.mode == Cat.Mode.GROUND and absf(cat.speed) < 2.5 else 0.04          # who runs or flies past has no time
+		if _key >= hold and _key < 900.0 and cat.holding == null:
 			# in the air and limp it snaps at everything that comes by, on its paws it bites once
-			var g := find()
+			var g := find() if _key < hold + 0.05 or Engine.get_physics_frames() & 1 == 0 else null
 			if g:
 				_key = 1000.0
 				seize(g)
-			elif cat.mode == Cat.Mode.GROUND and _key > 0.45: _key = 1000.0
+			elif cat.mode == Cat.Mode.GROUND and _key > 0.45 and absf(cat.speed) < 1.2: _key = 1000.0
 	else: _key = -1.0
 	cost_usec = Time.get_ticks_usec() - t0
 

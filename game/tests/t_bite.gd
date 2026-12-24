@@ -2,7 +2,7 @@ extends CatBench
 ## Teeth and claws, played with the real keys.   TAG=g5 bash tools/gd.sh 120 --resolution 320x180 -- --auto=t_bite --mods=core,gen,house,props,cat --only=drag,open
 ## Parts: see PARTS. sock, lift and bungee need the module human. cost: QUIET=1. --film=<part> takes pictures from the eye of the game, --side from beside the cat: shots/bite_<part>.jpg
 
-const PARTS := ["drag", "tow", "throw", "open", "hang", "sock", "lift", "air", "rally", "cloth", "cape", "bungee", "seams", "calm", "cost"]
+const PARTS := ["drag", "tow", "throw", "open", "hang", "paper", "sock", "lift", "air", "rally", "cloth", "cape", "bungee", "seams", "calm", "cost"]
 const NEED_HUMAN := ["sock", "lift", "cape", "rally"]
 
 var cat: Cat
@@ -507,3 +507,106 @@ func _seams() -> void:
 		expect(not bite.on and is_equal_approx(cat.full_pace(), cat.pace) and layers and cat.mode == Cat.Mode.GROUND, "after it all is as before (mode %d, pace %.2f, layers %s)" % [cat.mode, cat.full_pace(), layers])
 		if is_instance_valid(p): p.queue_free()
 		await ticks(3)
+
+
+## Robin is calm and gives no orders to themselves.
+func quiet_robin(at: Vector3, yaw := 0.0) -> Human:
+	var r := World.human as Human
+	if r.mind:
+		r.mind.has_day = false
+		r.mind._cancel()
+		r.mind.set_physics_process(false)
+	r.let_all_go()
+	if r.hands.broom: r.hands.take_broom(false)
+	r.stand()
+	r.teleport(at, yaw)
+	r.fall._last_at = -1000.0
+	r.fall._on = false
+	return r
+
+
+func wake_robin() -> void:
+	var r := World.human as Human
+	if r.mind: r.mind.set_physics_process(true)
+
+
+## Teeth in the sock of a Robin who stands: off it comes. In the trousers of one who walks: down they go.
+func _sock() -> void:
+	await clear(FREE, 1.6)
+	var r := quiet_robin(FREE + Vector3(0, 0, -0.55), PI)
+	await start(FREE)
+	hold("mouth")
+	await until(func() -> bool: return bite.on, 0.8)
+	var got := bite.grip is CatGrips.Sock
+	hold("back")
+	await until(func() -> bool: return tricks.has(&"sock"), 4.0)
+	var p := bite.what as Prop
+	expect(got and tricks.has(&"sock") and p != null and p.kind == &"sock" and not (CatGrips.Sock.has_sock(r, 0) and CatGrips.Sock.has_sock(r, 1)), "the sock is in the mouth: %s, %s" % [bite.what, tricks])
+	await ticks(60)
+	_let_go()
+	await ticks(150)
+	CatGrips.new_socks()
+	expect(CatGrips.Sock.has_sock(r, 0) and CatGrips.Sock.has_sock(r, 1), "new socks in the morning")
+	tricks.clear()
+	r = quiet_robin(FREE + Vector3(0, 0, -0.5), -PI * 0.5)
+	await start(FREE)
+	hold("mouth")
+	await until(func() -> bool: return bite.on, 0.8)
+	r.walk([FREE + Vector3(0, 0, -0.5), FREE + Vector3(0.4, 0, -0.55), FREE + Vector3(2.6, 0, -0.6)])
+	var down := await until(func() -> bool: return tricks.has(&"slip"), 5.0)
+	expect(down, "a Robin who walks with a cat on the leg falls: %s, towed %.1f m" % [tricks, bite.towed])
+	_let_go()
+	await ticks(60)
+	wake_robin()
+
+
+## Robin picks up a shoe with a cat on it.
+func _lift() -> void:
+	await clear(FREE, 1.6)
+	var p := Props.make(&"shoe", Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0, -0.36)), {}, false)
+	var r := quiet_robin(FREE + Vector3(-0.9, 0, -0.9), -2.4)
+	await ticks(15)
+	await start(FREE)
+	hold("mouth")
+	await until(func() -> bool: return bite.on, 0.8)
+	var got := bite.what == p
+	r.pick_up(p)
+	var up := [0.0]
+	await until(func() -> bool:
+		up[0] = maxf(up[0], cat.global_position.y)
+		return tricks.has(&"lift"), 8.0)
+	await until(func() -> bool:
+		up[0] = maxf(up[0], cat.global_position.y)
+		return cat.mode == Cat.Mode.GROUND, 3.0)
+	expect(got and tricks.has(&"lift") and up[0] > 0.7 and not p.carried and p.collision_layer == World.L_PROPS, "room service: %s, the cat flew %.2f m high, the shoe is free %s" % [tricks, up[0], not p.carried])
+	_let_go()
+	await ticks(30)
+	p.queue_free()
+	wake_robin()
+
+
+## All of the toilet paper through the house.
+func _paper() -> void:
+	var r := PaperRoll.now
+	if r == null: return
+	r.replace()
+	var out := r.global_basis.z
+	var foot := Vector3(r.global_position.x, r.global_position.y + r._floor + 0.02, r.global_position.z)
+	await start(foot + out * 0.42, atan2(out.x, out.z))
+	hold("mouth")
+	await until(func() -> bool: return bite.on, 0.8)
+	var got := bite.what == r
+	cat.camera.yaw = atan2(-out.x, -out.z)
+	var before := r.left
+	hold("forward")
+	hold("run")
+	await ticks(int(World.arg("run", "90")))
+	var trail := PaperTrail.all[-1] if not PaperTrail.all.is_empty() else null
+	expect(got and trail != null and trail.long > 1.0 and absf((before - r.left) - trail.long) < 0.6, "the paper runs behind the cat: %.1f m gone from the roll, %.1f m lie there, cat at %s" % [before - r.left, trail.long if trail else 0.0, cat.global_position.snappedf(0.1)])
+	_let_go()
+	await ticks(50)
+	expect(trail.is_in_group(&"mess"), "somebody has to clean that up")
+	while not trail.clean(0.34): pass
+	await ticks(3)
+	expect(PaperTrail.all.is_empty(), "and it can be cleaned")
+	r.replace()

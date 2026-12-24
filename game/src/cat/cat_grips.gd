@@ -97,8 +97,7 @@ class Loose extends Grip:
 		var cat := bite.cat
 		if cat.mode != Cat.Mode.FLOP: return
 		var human: Variant = World.human       # no type: the cat must not need all of Robin to be compiled
-		var up: float = cat.stunt.limp.global_position.y - human.global_position.y
-		if _lift == 0.0 and (up < 0.45 or cat.stunt.limp.on_floor): return
+		if _lift == 0.0 and at().y - human.global_position.y < 0.42: return
 		var before := _lift
 		_lift += dt
 		human._hold_up = maxf(human._hold_up, 0.3)
@@ -275,7 +274,119 @@ class Branch extends Grip:                           ## the garland of the fir t
 	func minds_walls() -> bool: return false
 
 
+class Tissue extends Grip:                            ## the end of the toilet paper. It weighs nothing, and there are 18 metres of it
+	var trail: PaperTrail
+
+	func _init(r: PaperRoll) -> void: body = r
+	func begin(b: CatBite) -> void:
+		super(b)
+		var r := body as PaperRoll
+		trail = PaperTrail.begin(r.global_transform * Vector3(0.0, 0.0, 0.075 + r.radius()), at())
+		Sfx.play(&"paper", at())
+	func at() -> Vector3: return bite.mouth_at() if bite else body.global_transform * Vector3(0.0, -0.45, 0.13)
+	func at_now() -> Vector3:
+		var m := bite.cat.get_node_or_null(^"Motion") as CatMotion
+		return m.mouth().origin if m else at()
+	func tick(_dt: float) -> void:
+		var r := body as PaperRoll
+		if not is_instance_valid(trail):
+			bite.let_go(&"gone")
+			return
+		r.run_off(trail.follow(at_now()))
+		if r.left <= 0.0: bite.let_go(&"gone")
+	func end(_why: StringName) -> void: if is_instance_valid(trail): trail.drop()
+	func give(_n: Vector3) -> float: return 20.0
+	func is_heavy() -> bool: return false
+	func is_soft() -> bool: return true
+	func surf() -> StringName: return &"paper"
+
+
+## Robin's sock, or the hem of the trousers when the sock is gone.
+class Sock extends Grip:
+	const SAY := ["My SOCK!", "That is my sock!", "Let go of my sock!", "Not the sock!"]
+	var side := 0
+	var _t := 0.0
+
+	func _init(human: Node3D, i: int) -> void:
+		body = human
+		side = i
+
+	static func place(human: Variant, i: int) -> Vector3: return human.motion._x * (human.motion.feet.place[i] + Vector3(0.0, 0.01, 0.035))
+	static func can(human: Variant) -> bool: return human != null and human.get(&"motion") != null and human.motion.posture == &"stand" and not human.motion.face.asleep
+
+	func begin(b: CatBite) -> void:
+		super(b)
+		var h: Variant = body
+		h.look(b.cat)
+		h.motion.face.mood = &"oh"
+		if not has_sock(h, side): h.say("My TROUSERS!", &"surprised")
+		else: h.say(SAY.pick_random(), &"surprised")
+		if h.speed < 0.2: h.play(&"claws")
+
+	func end(_why: StringName) -> void:
+		var h: Variant = body
+		if not is_instance_valid(body): return
+		if h.playing() == &"claws": h.stop_play()
+		h.motion.face.mood = &"rest"
+		h.look(null)
+
+	func is_there() -> bool: return super() and can(body)
+	func at() -> Vector3: return place(body, side)
+	func at_now() -> Vector3: return at()
+	func goes_alone() -> bool: return true
+	func surf() -> StringName: return &"fabric"
+	func minds_walls() -> bool: return false
+
+	func tick(dt: float) -> void:
+		super(dt)
+		var h: Variant = body
+		if h.speed > 0.25: _t += dt * (1.0 if bite.strain > 0.25 else 0.3)
+		elif bite.strain > 0.5: _t += dt
+		if h.speed > 0.25 and _t > 1.4:
+			_t = 0.0
+			var way: Vector3 = (bite.cat.global_position - h.global_position).normalized() * 2.0
+			if h.slip(&"cat", way): bite.let_go(&"thrown")
+		elif h.speed <= 0.25 and _t > 1.1:
+			if has_sock(h, side): _off()
+			else:
+				_t = 0.0
+				if h.slip(&"cat", Vector3.ZERO): bite.let_go(&"thrown")
+
+	## Off it comes. Robin dances on one leg, and then they want it back.
+	func _off() -> void:
+		var h: Variant = body
+		var b := bite
+		var p := Props.make(&"sock", Transform3D(Basis(Vector3.UP, b.cat.yaw), at()), {"title": "sock of Robin"}, false)
+		strip(h, side, true)
+		b.seize(Loose.new(p, p.center()))
+		p.touch(&"cat")
+		Sfx.play(&"tear_cloth", at(), -8.0, 1.6)
+		h.fall.forced = &"windmill"
+		h.slip(&"cat", (b.cat.global_position - h.global_position).normalized() * 1.5)
+		h.fall.forced = &""
+		Bus.trick.emit(&"sock", "Sock thief", 50, at())
+		Bus.moment.emit(0.6, at())
+		var cat := b.cat
+		cat.get_tree().create_timer(1.6, false, true).timeout.connect(func() -> void:
+			if is_instance_valid(h) and is_instance_valid(p) and h.mind and (cat.holding == p or cat.bite.what == p): h.mind.want(&"chase", h.mind.STERN, p, 6.0))
+
+	static func has_sock(h: Variant, i: int) -> bool: return not h.get_meta(&"bare_%d" % i, false)
+
+	## The foot is bare until the next morning.
+	static func strip(h: Variant, i: int, off: bool) -> void:
+		h.set_meta(&"bare_%d" % i, off)
+		var m := h.body.clothes.material_override as ShaderMaterial
+		m.set_shader_parameter(&"bare", Vector2(float(h.get_meta(&"bare_0", false)), float(h.get_meta(&"bare_1", false))))
+
+
 # =====================================================================  the search
+
+## Robin has a drawer full of them.
+static func new_socks() -> void:
+	var h: Variant = World.human
+	if h == null or h.get(&"body") == null: return
+	for i in 2: if not Sock.has_sock(h, i): Sock.strip(h, i, false)
+
 
 ## The nearest point of a box, cylinder or other shape of a body.
 static func near_point(body: Node3D, from: Vector3) -> Vector3:
@@ -355,7 +466,15 @@ static func around(bite: CatBite, nose: Vector3, reach: float) -> Array:
 		if not hit.is_empty() and not g.owns(hit.collider): continue
 		list.append([g, p.distance_to(nose) + worse])
 	# what Robin holds has no body, and Robin's own things have no shape
+	if PaperRoll.now and PaperRoll.now.left > 0.0 and ground:
+		var far := PaperRoll.now._tab.global_position.distance_to(nose + Vector3.UP * 0.1)
+		if far < reach + 0.05: list.append([Tissue.new(PaperRoll.now), maxf(far - 0.15, 0.0)])
 	var human: Variant = World.human
+	if Sock.can(human):
+		for i in 2:
+			var p := Sock.place(human, i)
+			var far := p.distance_to(nose)
+			if far < reach and (not ground or (p - cat.global_position).dot(ahead) > 0.0): list.append([Sock.new(human, i), far - 0.06])
 	if human and human.get(&"hands"):
 		for i in 2:
 			var p: Prop = human.hands.held[i] as Prop

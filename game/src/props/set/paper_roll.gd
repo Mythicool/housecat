@@ -14,6 +14,8 @@ const STEP := 0.03               ## metres between two points of the way
 static var now: PaperRoll
 
 var left := LONG
+var away := 0.0                  ## metres that a cat has carried off in its mouth, see PaperTrail. They do not lie below the roll
+var _taken := 0.0
 var heap: Heap
 var speed := 0.0                 ## metres per second that run off
 
@@ -91,6 +93,7 @@ func radius() -> float:
 ## Somebody has cleaned up and folded the end.
 func _tidy() -> void:
 	left = LONG - 0.02
+	away = 0.0
 	speed = 0.0
 	_mat.set_shader_parameter("swept", 0.0)
 	_awake = true
@@ -199,11 +202,20 @@ func pull(more := 1.1) -> void:
 	World.noise(global_position, 0.1, &"paper", self)
 
 
+## A cat runs away with the end (CatGrips.Tissue). metres: since the last call.
+func run_off(metres: float) -> void:
+	_awake = true
+	_taken += minf(metres, left)
+
+
 func _process(dt: float) -> void:
 	_time += dt
 	if not _awake: return
 	var before := left
-	left = maxf(left - speed * dt, 0.0)
+	left = maxf(left - speed * dt - _taken, 0.0)
+	away += _taken
+	var runs := maxf(speed, minf(_taken / dt, 5.0))
+	_taken = 0.0
 	var drag := 1.5 if speed > 2.4 else 3.4       # once it really turns, it goes on by its own weight
 	speed = maxf(speed - (drag * speed * 0.42 + 0.28) * dt, 0.0)
 	if left <= 0.0 and before > 0.0: _empty()
@@ -213,7 +225,7 @@ func _process(dt: float) -> void:
 	_paper.visible = left > 0.01
 	_swing_speed += (-_swing * 40.0 - _swing_speed * 3.0) * dt
 	_swing += _swing_speed * dt
-	var out := LONG - left
+	var out := LONG - left - away
 	var hang := -_floor - 0.02
 	var lies := maxf(out - hang + 0.10, 0.0)       # a tidy roll shows a short end only
 	var from := Vector3(0, 0, 0.075 + radius())
@@ -229,9 +241,9 @@ func _process(dt: float) -> void:
 	_mat.set_shader_parameter("swing", _swing)
 	_mat.set_shader_parameter("fresh", clampf(speed, 0.0, 4.0))
 	if lies > 0.2 and not heap.is_in_group(&"mess"): heap.add_to_group(&"mess")
-	if speed > 0.25 and left > 0.0:
+	if runs > 0.25 and left > 0.0:
 		if _hum < 0: _hum = Sfx.loop(&"unroll", self)
-		Sfx.tune(_hum, linear_to_db(clampf(speed / 3.0, 0.1, 1.0)), clampf(0.75 + speed * 0.12, 0.7, 1.5))
+		Sfx.tune(_hum, linear_to_db(clampf(runs / 3.0, 0.1, 1.0)), clampf(0.75 + runs * 0.12, 0.7, 1.5))
 	elif _hum >= 0:
 		Sfx.stop(_hum, 0.15)
 		_hum = -1
