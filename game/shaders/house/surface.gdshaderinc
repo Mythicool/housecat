@@ -20,6 +20,9 @@ uniform vec4 through : source_color = vec4(0.4, 0.4, 0.4, 1.0);     // light tha
 
 void vertex() {
 	COLOR.rgb = mix(COLOR.rgb / 12.92, pow((COLOR.rgb + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), COLOR.rgb));
+#ifdef MORE_VERTEX
+	MORE_VERTEX          // a cloth that moves, see props/set_blanket.gdshader
+#endif
 }
 
 void fragment() {

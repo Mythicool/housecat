@@ -76,3 +76,7 @@ static func machines() -> void:
 	var keys := tree.get_first_node_in_group(&"keyboard") as Node3D
 	var screen := tree.get_first_node_in_group(&"desk_screen") as MeshInstance3D
 	if keys and screen: TypingCat.place(keys, screen)
+	var lid := tree.get_first_node_in_group(&"laptop") as Leaf
+	if lid: TypingCat.place_laptop(lid)
+	var duvet := tree.get_first_node_in_group(&"blanket") as Node3D
+	if duvet: BlanketCat.place(duvet)

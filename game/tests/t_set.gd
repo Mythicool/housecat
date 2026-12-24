@@ -460,6 +460,73 @@ func _machines() -> void:
 	if not _shots.is_empty(): paste("set_machines_film", _shots, 3)
 
 
+## Under the duvet of the bed and out again, and a cat on the laptop.
+func _blanket() -> void:
+	points.clear()
+	var b := BlanketCat.now
+	if not expect(b != null and b._mats.size() > 0, "there is a duvet that can be lifted"): return
+	var x := b.global_transform
+	var body: Node3D = cat.get_meta("body")
+	_shots.clear()
+	await stand(x * Vector3(0.12, BlanketCat.TOP + 0.02, -0.15), x * Vector3(0.12, 0.6, -1.0))
+	await ticks(20)
+	print("        offered on the bed: ", (cat.get_node("Use") as CatUse).words(), ", cat at ", b.to_local(cat.global_position))
+	var film_it := World.args.has("film")
+	await press("use", 0.06)
+	for i in 200:
+		await ticks(1)
+		if b.state == BlanketCat.ENTER: break
+	if film_it:
+		await ticks(14)
+		await _shoot(x * Vector3(-1.15, 1.15, 0.35), x * Vector3(0.05, 0.6, -0.1))
+	await ticks(60)
+	expect(b.state == BlanketCat.UNDER and not body.visible and cat.is_hidden(), "the cat is under the blanket, state %d, seen %s, roof %.2f" % [b.state, body.visible, cat.roof])
+	if film_it: await _shoot(x * Vector3(-1.15, 1.15, 0.35), x * Vector3(0.05, 0.6, 0.0))
+	var from := b.at
+	World.cam.yaw = PI                       # the eye at the pillows, forward is the foot of the bed
+	var least := 0.0
+	for k: String in ["left", "forward", "right", "forward", "left"]:
+		hold(k, 1.0)
+		await ticks(45)
+		if film_it and k == "right": await _shoot(x * Vector3(-0.9, 0.78, 0.9), x * Vector3(0.0, 0.62, 0.05), 45.0)
+		release(k)
+		least = maxf(least, b.at.distance_to(from))
+		if b.state != BlanketCat.UNDER: break
+	expect(least > 0.15 and cat.global_position.distance_to(b.to_global(Vector3(b.at.x, BlanketCat.TOP, b.at.y))) < 0.12, "the bump walks %.2f m, the cat goes with it" % least)
+	print("  cost %.3f ms per tick while it walks" % cost(b))
+	var lay := x * Vector3(b.at.x + 0.05, BlanketCat.TOP + 0.10, b.at.y)
+	var thing := Props.make(&"mug", Transform3D(Basis.IDENTITY, lay), {}, false)
+	await ticks(60)
+	expect(not is_instance_valid(thing) or Vector2(thing.global_position.x - lay.x, thing.global_position.z - lay.z).length() > 0.10, "a mug on the bump rolls off")
+	if b.state == BlanketCat.UNDER: await press("use", 0.06)
+	for i in 200:
+		await ticks(1)
+		if b.state == BlanketCat.OUTSIDE: break
+	await ticks(30)
+	expect(b.state == BlanketCat.OUTSIDE and body.visible and not cat.locked and cat.is_on_floor() and not cat.is_busy() and b.to_local(cat.global_position).z < -0.3, "it comes out at the open end and is free, at %s" % b.to_local(cat.global_position))
+	if film_it: await _shoot(x * Vector3(-1.15, 1.15, 0.35), x * Vector3(0.05, 0.6, -0.2))
+	# somebody lifts it out of the bed
+	await ticks(20)
+	b.enter(cat)
+	await ticks(70)
+	cat.teleport(Vector3(0.2, 0.02, -1.7), 0.0)
+	await ticks(10)
+	expect(b.state == BlanketCat.OUTSIDE and body.visible and not cat.locked, "carried off from under the blanket it is a free cat again")
+	# the laptop
+	var l := TypingCat.laptop
+	if not expect(l != null and TypingCat.now != l, "there is a laptop and another keyboard"): return
+	var y := l._keys.global_transform
+	await stand(y * Vector3(-0.04, 0.03, 0.02), y * Vector3(0.6, 0.03, 0.02))
+	await ticks(120)
+	expect(l.typed > 5, "a cat on the laptop types %d letters, lid %.2f" % [l.typed, l._lid.amount])
+	expect(cat.is_warm(), "and it is warm there")
+	if film_it:
+		await _shoot(y * Vector3(0.10, 0.28, 0.42), y * Vector3(0.0, 0.07, -0.08), 40.0)
+		cat.teleport(Vector3(0.2, 0.02, -1.7), 0.0)
+		await _shoot(y * Vector3(0.02, 0.18, 0.28), y * Vector3(0.0, 0.08, -0.12), 45.0)
+	if not _shots.is_empty(): paste("set_blanket_film", _shots, 3)
+
+
 func _walk(seconds: float) -> void:
 	hold("forward", 0.6)
 	await ticks(int(seconds * 60.0))
