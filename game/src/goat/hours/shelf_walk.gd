@@ -4,7 +4,7 @@ extends RefCounted
 ##   walk.beat(cat, seconds since the last one)      walk.look()  once in a tick
 
 const REACH := 1.4
-const HOP := Vector2(0.40, 0.36) ## metres per second towards the edge, and up: about three centimetres
+const HOP := Vector2(0.32, 0.36) ## metres per second towards the edge, and up: about three centimetres
 const MOST := 12
 const FAR := 0.44                ## an edge that is farther away is no edge
 

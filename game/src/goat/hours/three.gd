@@ -5,7 +5,7 @@ extends Node3D
 
 const LONG := 180.0
 const ZOOM := 12.0               ## seconds until the zoomies are back
-const BLUE := Color(0.27, 0.40, 0.82)
+const BLUE := Color(0.35, 0.48, 0.90)
 const DARK := 0.62               ## seconds until the lights are out. Then everything changes at once
 const HITS := 3
 const WITHIN := 10.0
@@ -25,7 +25,7 @@ var _hit_at := -1.0
 var _down := {}                  ## clocks that were knocked down today
 var _beats := 0
 var _door := 0.0
-var _came := false
+var came := false                ## Robin has said what time it is
 var _pillow: Node3D
 var _lucky := false
 var _clumsy := 0.4
@@ -102,7 +102,7 @@ func start(reason: StringName) -> void:
 	_t = 0.0
 	_back = -1.0
 	_night = false
-	_came = false
+	came = false
 	_door = 2.0
 	_hits.clear()
 	_down.clear()
@@ -172,16 +172,14 @@ func _physics_process(dt: float) -> void:
 	if _door <= 0.0:
 		_door = randf_range(5.0, 9.0)
 		_creak(cat)
-	if not _came and _t > 5.0 and Engine.get_physics_frames() % 30 == 0: _call_robin()
+	if not came and _t > 1.5 and Engine.get_physics_frames() % 30 == 0: _call_robin()
 
 
 ## Until it was played: something more important may be in the way.
 func _call_robin() -> void:
 	var h := World.human as Human
-	if h == null or h.mind == null or h.mind.scene and h.mind.scene.level >= HumanMind.REACT: return
-	if h.mind.scene and h.mind.scene.id == &"hours_three": return
-	_came = true
-	h.mind.want(&"hours_three", HumanMind.REACT, World.cat, 8.0)
+	if h == null or h.mind == null or h.mind.scene and h.mind.scene.level >= HumanMind.STERN: return
+	h.mind.want(&"hours_three", HumanMind.STERN, World.cat, 2.0)          # before Robin has eyes for the shelves
 
 
 ## A hoof. The dice of a gallop: two close together, then a gap, as the legs of the cat really come down.
@@ -252,6 +250,6 @@ func _hold_pillow() -> void:
 	if not is_instance_valid(h):
 		_pillow.visible = false
 		return
-	var x := h.motion.palm(0)
-	var down := Basis(Vector3.UP, h.yaw) * Basis(Vector3.BACK, PI * 0.5) * Basis(Vector3.RIGHT, 0.18)
-	_pillow.global_transform = Transform3D(down, x.origin + down * Vector3(-0.21, 0.0, 0.08))
+	var hand := h.motion.palm(0).origin
+	var b := Basis(Vector3.UP, h.yaw) * Basis(Vector3.BACK, -0.16) * Basis(Vector3.UP, Vector3.BACK, Vector3.RIGHT)          # broad from the front, narrow from the side
+	_pillow.global_transform = Transform3D(b, hand + Vector3.DOWN * 0.18 - h.global_basis.x * 0.12)

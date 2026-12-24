@@ -6,7 +6,7 @@ extends CatBench
 ## After every storm of keys the hand is still, like a player who wants his cat back: jump gets it off a thing or gives the bones back, the charm key ends a charm.
 
 const MASH := ["forward", "forward", "forward", "back", "left", "right", "run", "jump", "jump", "jump", "stalk", "sneak", "use", "paw", "paw", "mouth", "meow", "flop", "flop", "charm", "charm", "charm", "groom", "rest", "zoomies", "sense", "view"]
-const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save"]
+const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three"]
 const CHARMS := ["thunder", "static", "toast", "dot", "heavy", "rubber"]
 
 var cat: Cat
@@ -317,6 +317,8 @@ func _left() -> Array:
 	if robin and robin.hands.cat_on_arm: l.append("on the arm")
 	if Catnip.now.is_on() or not Catnip.now.things.is_empty(): l.append("catnip")
 	if Council.now.is_on(): l.append("council")
+	if Hours.me.can.going >= 0.0 or not cat.is_physics_processing() or not (cat.get_meta("body") as Node3D).visible: l.append("still on the way to a can")
+	if Hours.me.three.on or robin.fall.lucky or LivingClock.pretend >= 0.0 and Hours.me.three._back < 0.0 or Hours.me.three._pillow.visible: l.append("three in the morning")
 	if RoastChicken.now and RoastChicken.now.held: l.append("chicken")
 	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
 	if not moods.is_empty(): l.append("light %s" % [moods])
@@ -373,6 +375,51 @@ func _part_gaps() -> void:
 	expect(low > 0.028, "a ball of wool rolls on the floor, its middle at least %.3f m high" % low)
 	expect(bad.is_empty(), "%d falls into gaps, the longest %.1f s, %d bad" % [n, longest, bad.size()])
 	for k: String in bad: print("        %s: %s" % [k, bad[k]])
+
+
+# =====================================================================  shots
+
+## The cat flies at full speed through the house, limp, on its paws, as a drill and as a rubber ball. No wall lets it out.
+func _part_shots() -> void:
+	robin.mind.has_day = false
+	var bad := []
+	var n := {"limp": 0, "thrown": 0, "drill": 0, "rubber": 0}
+	for i in int(World.arg("shots", "160")):
+		var how: String = n.keys()[i % 4]
+		var p := beside(Vector3(bot.r.randf_range(-6.2, 6.2), 0.1, bot.r.randf_range(-4.7, 4.7)), 0.1)
+		own(9, ["toast"] if how == "drill" else ["rubber"] if how == "rubber" else [])
+		cat.teleport(p + Vector3.UP * 0.1, bot.r.randf() * TAU)
+		World.cam.yaw = cat.yaw
+		_rescues = cat.rescues
+		await bot.ticks(3)
+		n[how] += 1
+		var a := bot.r.randf() * TAU
+		var v := Vector3(cos(a), bot.r.randf_range(0.0, 0.5), sin(a)) * 11.0
+		match how:
+			"limp":
+				cat.flop()
+				cat.launch(v, &"bed")
+			"thrown": cat.launch(v, &"bed")
+			"drill":
+				charms.all[&"toast"].rest = 0.0
+				charms.use()
+				await bot.ticks(12)
+				press("flop", 0.05)
+			"rubber":
+				charms.all[&"rubber"].rest = 0.0
+				charms.use()
+				charms.all[&"rubber"]._fast = 10.4
+				cat.stunt.limp.linear_velocity = v
+		var was := cat.global_position
+		for k in 100:
+			await bot.ticks()
+			var c := cat.global_position
+			if absf(c.x) > 6.7 or absf(c.z) > 5.1 or c.y < -0.12 or c.y > 2.7 or cat.rescues != _rescues:
+				bad.append("%s from %s with %s: %s, before %s, tick %d" % [how, p.snappedf(0.1), v.snappedf(0.1), c.snappedf(0.01), was.snappedf(0.01), k])
+				break
+			was = c
+	expect(bad.is_empty(), "shots %s, %d go through a wall" % [n, bad.size()])
+	for w: String in bad: print("        ", w)
 
 
 func _low(p: Vector3) -> float:
@@ -440,6 +487,15 @@ func _begin(id: String) -> bool:
 			if RoastChicken.now == null: return false
 			RoastChicken.now._run_off(cat)
 			return true
+		"warp":                                  # a can opens in the kitchen (G11)
+			var way := Hours.me.can
+			way.rest = 0.0
+			way.opened(FoodCan.all[0].prop, &"cat")
+			return way.takes(&"meow") and way.go()
+		"three":
+			Hours.me.three.start(&"test")
+			await bot.ticks(45)
+			return Hours.me.three.on
 		"rage":
 			RobotVac.now.rage()
 			return true
@@ -483,6 +539,7 @@ func _undo(id: String) -> void:
 			robin.hands.free_cat()
 		"carried": robin.hands.free_cat()
 		"rage": RobotVac.now.calm()
+		"three": Hours.me.three.stop()
 		"asleep": cat.acts.stir()
 
 

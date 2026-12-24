@@ -87,6 +87,7 @@ static func three(s: MindScene) -> void:
 	await s.near(World.cat.global_position, 1.5, &"tired")
 	if s.over: return
 	s.look(World.cat)
+	t.came = true
 	s.tell(&"notice")
 	s.sound(&"yawn")
 	await s.wait(1.0)
