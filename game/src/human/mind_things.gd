@@ -94,12 +94,20 @@ func flash() -> void:
 	get_tree().create_timer(0.09).timeout.connect(func() -> void: _flash.visible = false)
 
 
+var _old_mugs: Array = []
+
+
 ## Robin's own mug, full of coffee. When it is broken there is another one the next morning.
 func take_mug() -> void:
 	if World.props == null: return
-	if is_instance_valid(mug) and not mug.is_broken and not mug.carried and human.mind.unseen(mug.global_position):
-		Props.all.erase(mug)
-		mug.queue_free()
+	if is_instance_valid(mug): _old_mugs.append(mug)
+	for k in range(_old_mugs.size() - 1, -1, -1):              # those of the last days go as soon as nobody looks
+		var old: Variant = _old_mugs[k]
+		if is_instance_valid(old) and not old.is_broken and (old.carried or not human.mind.unseen(old.global_position)): continue
+		_old_mugs.remove_at(k)
+		if not is_instance_valid(old) or old.is_broken: continue
+		Props.all.erase(old)
+		old.queue_free()
 	mug = Props.make(&"mug", human.motion.palm(1), {"color": Color(0.24, 0.36, 0.46), "holds": "coffee", "title": "Robin's mug", "worth": 18})
 	mug.home = Transform3D(Basis.IDENTITY, Vector3(-3.20, 0.92, -4.62))
 	human.hands.grab(1, mug)
