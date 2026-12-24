@@ -158,6 +158,7 @@ func on_mischief(kind: StringName, what: Node, points: int, pos: Vector3, known:
 
 ## Robin comes into a room and sees what has happened there.
 func on_found(f: Dictionary) -> void:
+	if mind.blames.is_valid() and mind.blames.call(f): return
 	mind.lose(minf(f.points * 0.0045, 0.2))
 	if f.points < 6 and not mind.cool(&"find_small", 30.0): return
 	mind.want(&"find", mind.STERN, f)

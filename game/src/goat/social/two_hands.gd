@@ -18,15 +18,15 @@ const BELOW := 0.075             ## and so far below the top
 const APART := 0.25              ## from the middle of the body to a hand that holds something up
 const SLIP := 0.12               ## how often a caught thing slips out again
 
-const SEE := ["I can SEE what you are doing.", "Oh no. NOT this time.", "I am STANDING right HERE."]
-const FIRST := ["GOT it.", "Ha! GOT it.", "And... GOT it."]
-const SECOND := ["ALSO got it.", "And THIS one. Ha!", "TWO. That is TWO."]
-const FULL := ["I have TWO hands.", "No. No no. I have TWO HANDS.", "TWO hands. I only HAVE two."]
-const SPARED := ["Oh. THANK you?", "Oh. That is... NICE?", "You CAN be good."]
-const GONE := ["Of COURSE.", "I had it. I ALMOST had it.", "That was the THIRD one."]
-const MISSED := ["Oh. MISSED it.", "Too... FAST.", "I nearly HAD that."]
-const OOPS := ["No no no NO!", "Oh. That was ME.", "SLIPPERY."]
-const PUTS := ["And they stay THERE.", "NOBODY touches these.", "There. ALL is well."]
+const SEE := ["I can SEE what you are doing.", "Oh NO. Not THIS time.", "I am STANDING right HERE."]
+const FIRST := ["GOT IT.", "Ha! GOT IT.", "And... GOT IT."]
+const SECOND := ["ALSO GOT IT.", "And THIS ONE. Ha!", "TWO. That is TWO."]
+const FULL := ["I have TWO HANDS.", "NO. No no. I have TWO HANDS.", "TWO HANDS. I only have TWO."]
+const SPARED := ["Oh. THANK YOU?", "Oh. That is... NICE?", "You CAN be GOOD."]
+const GONE := ["Of COURSE.", "I ALMOST had it.", "And that was THREE."]
+const MISSED := ["Oh. MISSED IT.", "Too... FAST.", "I NEARLY had that."]
+const OOPS := ["NO NO NO NO!", "Oh. That was ME.", "SLIPPERY."]
+const PUTS := ["And they STAY THERE.", "NOBODY TOUCHES these.", "There. ALL IS WELL."]
 
 static var me: TwoHands
 
@@ -62,7 +62,10 @@ static func steps() -> Array:
 	return [{"at": 712, "name": "Teaching Robin to catch", "run": func() -> void:
 		if World.cat == null or World.props == null or Social.me == null: return
 		HumanMind.add_scene(&"two_hands", _scene)
-		Social.me.add_child(TwoHands.new())}]
+		Social.me.add_child(TwoHands.new())},
+		{"at": 791, "name": "Robin wakes their hands", "run": func() -> void:
+			var robin := World.human as Human
+			if me and robin and robin.mind: robin.mind.takes_push = me.takes}]
 
 
 func _init() -> void:
@@ -80,8 +83,6 @@ func _ready() -> void:
 		_aim.append(n)
 	_paw = World.cat.get_node_or_null(^"Paw") as CatPaw
 	if _paw: _paw.pushing.connect(_on_push)
-	var robin := World.human as Human
-	if robin and robin.mind: robin.mind.takes_push = takes
 
 
 func _exit_tree() -> void:
@@ -94,6 +95,7 @@ static func _scene(s: MindScene) -> void: if me: await me._play(s)
 # --- does it begin? ---
 
 func takes(p: Prop) -> bool:
+	if HouseMemory.me and HouseMemory.me.smiles_at(p): return true
 	if on: return true                           # this scene looks after it
 	var now := Props.now()
 	if p == _asked and now - _asked_at < 0.25: return _answer
@@ -109,9 +111,11 @@ func takes(p: Prop) -> bool:
 func _may(p: Prop) -> bool:
 	var r := World.human as Human
 	if Props.now() < rest_until or not _good(p) or p.global_position.distance_to(r.global_position) > NEAR + p.global_position.y: return false
-	if r.hands.cat_on_arm or r.hands.broom or r.is_down() or r.is_blind() or r.motion.posture == &"lie" or r.hands.holds(0) and r.hands.holds(1): return false
+	if r.hands.cat_on_arm or r.hands.broom or r.fall.is_down() or r.is_blind() or r.motion.posture == &"lie" or r.hands.holds(0) and r.hands.holds(1): return false
 	if Plan.room_at(p.global_position) != Plan.room_at(r.global_position) and Vector2(p.global_position.x - r.global_position.x, p.global_position.z - r.global_position.z).length() > 1.6: return false
-	return find_edge(p, _way_of_push(p))
+	var yes := find_edge(p, _way_of_push(p))
+	if not yes and World.args.has("trace"): print("    two hands: no edge from %s along %s" % [p.center().snappedf(0.01), _way_of_push(p).snappedf(0.01)])
+	return yes
 
 
 static func _good(p: Prop) -> bool:
@@ -313,8 +317,8 @@ func _guard(s: MindScene) -> void:
 	if caught == 0: Social.tell(s, SEE.pick_random(), &"calm", false)
 	var i := await _stand_ready(s)
 	if s.over: return
-	if i >= 0: _hand_out(i)
-	await s.until(func() -> bool: return _over_or_new() or quiet() > 4.0, 45.0)
+	if i >= 0 and not _out[i]: _hand_out(i)
+	await s.until(func() -> bool: return _over_or_new() or quiet() > 4.0, 20.0)
 	if s.over: return
 	if _got >= 0:
 		await _hold_up(s, _got)
@@ -348,15 +352,20 @@ func _stand_ready(s: MindScene) -> int:
 		var spot := r.hands.spot(p, "l" if i == 0 else "r")
 		if spot.is_empty(): return -1
 		var from := _edge
-		if not await _go(s, spot) or s.over: return -1 if s.over or has_fallen() else i
+		if not await _go(s, spot, i) or s.over: return -1 if s.over or has_fallen() else i
 		if _edge.distance_to(from) < 0.15 or has_fallen(): return i
 	return 1 if not r.hands.holds(1) else 0
 
 
-func _go(s: MindScene, spot: Array) -> bool:
+## A dash, with the arm already stretched out for the last metre.
+func _go(s: MindScene, spot: Array, i: int) -> bool:
 	var r := s.human
-	if Vector2(spot[0].x - r.global_position.x, spot[0].z - r.global_position.z).length() < 0.08: return await s.face(_edge)
-	return await s.go(Transform3D(Basis(Vector3.UP, spot[1]), spot[0]), &"hurry")
+	var to := Vector2(spot[0].x - r.global_position.x, spot[0].z - r.global_position.z).length()
+	if to < 0.08: return await s.face(_edge)
+	r.stop_play()
+	return await s.order(r.go_to.bind(Transform3D(Basis(Vector3.UP, spot[1]), spot[0]), &"chase" if to > 0.7 else &"hurry"), 12.0, func() -> void:
+		if has_fallen(): s.lost = true
+		elif not _out[i] and Vector2(_edge.x - r.global_position.x, _edge.z - r.global_position.z).length() < 1.05: _hand_out(i))
 
 
 ## Up with it, so that everybody can see it.
@@ -414,9 +423,12 @@ func _third(s: MindScene) -> void:
 	var r := s.human
 	if r.way or r.trip: r.stop()
 	s.mood(&"oh")
+	if r.motion.posture == &"stand": r.crouch(16.0, 0.42)                  # down to the cat, so that both can see each other's faces
+	for i in 2:
+		if r.hands.held[i]: r.hands.follow(i, r, Vector3((APART + 0.04) * HumanMotionRig.SIDE[i], 0.98, -0.42), &"side", r.hands.grip_of(r.hands.held[i]))
 	for i in 2:
 		s.look(r.held("l" if i == 0 else "r"))
-		await s.until(has_fallen, 0.42)
+		await s.until(has_fallen, 0.38)
 	if s.over: return
 	if not is_gone(): s.look(_p)
 	await s.until(has_fallen, 0.25)
@@ -424,7 +436,7 @@ func _third(s: MindScene) -> void:
 		Social.tell(s, FULL.pick_random(), &"worried", false)
 		if r.motion.posture == &"stand" and _edge.distance_to(r.global_position + Vector3.UP * _edge.y) < 0.95:
 			for i in 2: _hand_out(i)
-	await s.until(func() -> bool: return has_fallen() or quiet() > 3.0, 45.0)
+	await s.until(func() -> bool: return has_fallen() or quiet() > 3.0, 20.0)
 	if s.over: return
 	if has_fallen():
 		_give(&"capacity", "Capacity exceeded", 50)
@@ -434,6 +446,7 @@ func _third(s: MindScene) -> void:
 		s.look(World.cat)
 		s.mind.lose(0.04)
 		if s.over: return
+		r.crouch(0.0, 0.0)
 		s.sound(&"sigh")
 		await s.wait(0.6)
 		await Social.tell(s, GONE.pick_random(), &"sigh")
@@ -445,6 +458,7 @@ func _third(s: MindScene) -> void:
 	s.mood(&"happy")
 	s.mind.gain(0.04)
 	from_cat.erase(_p)
+	r.crouch(0.0, 0.0)
 	await Social.tell(s, SPARED.pick_random(), &"surprised")
 
 
