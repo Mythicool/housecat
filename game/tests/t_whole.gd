@@ -3,7 +3,7 @@ extends CatBench
 ##   TAG=whole bash tools/gd.sh 80 --resolution 1280x720 -- --auto=t_whole --mind --ui --from=9 --minutes=1          real time
 ##   FPS=60 bash tools/side.sh <<< "wh1 300 --auto=t_whole --mind --ui --fast --fps=0 --from=7 --minutes=180"        fast: 180 minutes on the clock of the house (3 real minutes without naps)
 ## Parts instead of play (--only=): list (all things to use), wishes (every wish by its own events), nodes (three days, does anything grow)
-## --seed=3 another person, --log every aim, --line the timeline, --day=2, --snap one picture every 15 seconds
+## --seed=3 another person, --load what the processor does, --log every aim, --line the timeline, --day=2, --snap one picture every 15 seconds
 
 const NEWS := 1                  ## only these count as "something new happened"
 var bot: WholeBot
@@ -28,6 +28,7 @@ var _look := 0.0
 var _snap := 0.0
 var _nap := 0.0
 var _was_at := {}
+var _out_for := {}
 
 
 func go() -> void:
@@ -83,10 +84,17 @@ func _process(_dt: float) -> void:
 		_slow.append("%.0f ms at %.1f s, %s, last: %s" % [(now - _last_usec) / 1000.0, seconds, bot.aim, line.back()[2] if line else "-"])
 	_made_picture = false
 	_last_usec = now
+	if World.args.has("load") and bot and now - _told_load > 4000000:
+		var q := func(m: int) -> float: return Performance.get_monitor(m)
+		print("    %6.1f  %s  LOAD %.1f s of the game in a second, script %.1f ms, physics %.1f ms, nodes %d, bodies awake %d, pairs %d, objects %d, %s" % [seconds, World.clock.text(), (seconds - _load_at) / ((now - _told_load) / 1e6), q.call(Performance.TIME_PROCESS) * 1000.0, q.call(Performance.TIME_PHYSICS_PROCESS) * 1000.0, q.call(Performance.OBJECT_NODE_COUNT), q.call(Performance.PHYSICS_3D_ACTIVE_OBJECTS), q.call(Performance.PHYSICS_3D_COLLISION_PAIRS), q.call(Performance.OBJECT_COUNT), bot.aim])
+		_told_load = now
+		_load_at = seconds
 	if World.args.has("snap") and bot and seconds > _snap:
 		_snap = seconds + 15.0
 		_shoot()
 var _made_picture := false
+var _told_load := 0
+var _load_at := 0.0
 
 
 func _shoot() -> void:
@@ -117,8 +125,11 @@ func _watch(dt: float) -> void:
 		if not is_instance_valid(p) or p.is_queued_for_deletion() or p.get("carried"): continue
 		var a := p.global_position
 		if a.y < -0.2 or a.x < -6.75 or a.x > 6.75 or a.z < -5.15 or a.z > 5.15 or a.y > 2.9:
-			if not _outside.has(p.get_instance_id()): _outside[p.get_instance_id()] = "%s at %s, %.1f s, before at %s, aim %s" % [p.kind, CatWatch.v(a), seconds, _was_at.get(p.get_instance_id(), "-"), bot.aim]
-		else: _was_at[p.get_instance_id()] = CatWatch.v(a)
+			_out_for[p.get_instance_id()] = float(_out_for.get(p.get_instance_id(), 0.0)) + dt            # Props brings it back within some seconds
+			if _out_for[p.get_instance_id()] > 8.0 and not _outside.has(p.get_instance_id()): _outside[p.get_instance_id()] = "%s at %s, %.1f s, before at %s, aim %s" % [p.kind, CatWatch.v(a), seconds, _was_at.get(p.get_instance_id(), "-"), bot.aim]
+		else:
+			_out_for.erase(p.get_instance_id())
+			_was_at[p.get_instance_id()] = CatWatch.v(a)
 	var c := cat.global_position
 	if c.y < -0.2 or absf(c.x) > 6.7 or absf(c.z) > 5.1: _outside[0] = "THE CAT at %s, %s" % [CatWatch.v(c), cat.pose]
 	if robin == null or robin.mind == null: return
