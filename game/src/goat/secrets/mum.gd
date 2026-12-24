@@ -179,6 +179,7 @@ func _hum(dt: float) -> void:
 		Sfx.play(&"phone_buzz", phone.center(), 7.0)
 		if _hums % 2 == 1: Sfx.play(&"phone", phone.center(), 0.0)
 		World.noise(phone.center(), 0.4, &"phone", phone)
+		if _hums == 2 and talks < 3 and World.cat.global_position.distance_to(phone.center()) > 1.5: Bus.thought.emit("Something hums in the %s. It sounds pushable." % String(Plan.room_at(phone.center())).replace("living", "living room"), 6.0)
 		var r := World.human as Human
 		if _hums == 4 and r and not r.motion.face.asleep and (r.mind == null or r.mind.scene == null or r.mind.scene.level == HumanMind.DAY):
 			var l: Array = ROBIN[_day % ROBIN.size()]

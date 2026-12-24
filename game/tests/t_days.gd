@@ -172,6 +172,7 @@ func _part_days() -> void:
 func _wait_for(day: int, h: float, speed: float) -> void:
 	while World.clock.day * 24.0 + World.clock.hour < day * 24.0 + h:
 		World.clock.speed = 20.0 if World.clock.hour > 23.5 or World.clock.hour < 6.2 else speed
+		if World.state != &"playing": (World.ui as Ui).go_on()          # the page of the diary in the evening
 		await get_tree().physics_frame
 	World.clock.speed = 1.0
 
