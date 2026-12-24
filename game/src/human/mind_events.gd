@@ -140,7 +140,7 @@ func _place_carrier() -> void:
 	var k := Kit.new()
 	var shell := Mats.of(&"plastic", Color(0.42, 0.50, 0.55))
 	var pale := Mats.of(&"plastic", Color(0.80, 0.80, 0.77))
-	var wire := Mats.of(&"steel")
+	var wire := Mats.of(&"brushed_metal")
 	k.box(Vector3(0.34, 0.025, 0.50), Kit.put(0, 0.0125, 0), shell, 0.006)
 	k.box(Vector3(0.34, 0.025, 0.50), Kit.put(0, 0.3375, 0), pale, 0.010)
 	for x: float in [-1.0, 1.0]:
