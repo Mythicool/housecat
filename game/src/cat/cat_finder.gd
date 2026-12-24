@@ -352,6 +352,7 @@ func _note(b: Object, p: Vector3, dir: Vector3, kind: StringName) -> Spot:
 	if kind == &"catch": s.score += 0.12
 	if kind == &"cling": s.score += 0.05
 	if spot and spot.body == b and spot.now().distance_to(p) < 0.12: s.score -= 0.07       # stay with the last choice
+	if b is Toaster and (b as Toaster).left > 0.0: s.score -= 0.6                                    # it ticks: nobody who has pushed the lever wants to jump past it
 	_list.append(s)
 	return s
 

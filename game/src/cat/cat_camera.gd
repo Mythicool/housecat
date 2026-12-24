@@ -24,6 +24,9 @@ var pitch := RESTING             ## positive = looks down
 var eyes := false                ## through the eyes of the cat
 var cost_usec := 0
 var _mouse := Vector2.ZERO
+var _cramped := 0.0              ## seconds without room for the eye, and the side with more of it
+var _room_yaw := INF
+var _room_pitch := 0.0
 var _quiet := 9.0                ## seconds since the player moved the view
 var _steady := 0.0               ## seconds since the last sharp turn of the cat
 var _soft := Vector3.ZERO        ## the place of the cat, followed softly
@@ -274,6 +277,7 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 		if then < _boom: _boom = lerpf(_boom, maxf(then, 0.3), 1.0 - exp(-7.0 * dt))
 	_boom = minf(free, lerpf(_boom, want, 1.0 - exp(-(2.6 + 2.0 * _wild) * dt)))
 	if _boom > _hard + 0.001 and not _is_free(pivot + back * _boom): _boom = _hard
+	_out_of_the_corner(pivot, want, dt)
 	# the camera helps to see a high place that the cat looks at
 	var help := 0.0
 	var s := cat.finder.spot
@@ -290,6 +294,35 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	if _boom > 0.3: down = clampf(down, low - half * lerpf(0.86, 0.5, _wild), low + half * lerpf(0.8, 0.5, _wild))
 	_put(eye, yaw, down, dt)
 	_show_cat(global_position.distance_to(x.origin + _up * 0.2) > 0.19)
+
+
+## In a cupboard or under a bed the eye has no room behind the cat, sees nothing but boards, and the player nothing of themselves. When the cat stands or lies there and nobody moves the view, the eye goes round to the side with the most room.
+func _out_of_the_corner(pivot: Vector3, want: float, dt: float) -> void:
+	var calm := _quiet > 0.5 and cat.wish.length() < 0.1 and (cat.mode == Cat.Mode.GROUND or cat.mode == Cat.Mode.RIDE)
+	if not calm:
+		_cramped = 0.0
+		_room_yaw = INF
+		return
+	if _room_yaw == INF:
+		_cramped = _cramped + dt if _boom < 0.46 else maxf(_cramped - dt, 0.0)
+		if _cramped < 0.4: return
+		_cramped = -1.0                               # not again at once when there is no better side
+		var best := _boom + 0.12
+		for i in 16:
+			var y := yaw + i * TAU / 16.0
+			for steep: float in [0.08, 0.35]:
+				var l := _reach(pivot, -_dir(y, steep) * want) * want - 0.03 * absf(angle_difference(yaw, y))
+				if l > best:
+					best = l
+					_room_yaw = y
+					_room_pitch = steep
+		return
+	var off := angle_difference(yaw, _room_yaw)
+	yaw = wrapf(yaw + off * (1.0 - exp(-4.0 * dt)), -PI, PI)
+	pitch = lerpf(pitch, _room_pitch, 1.0 - exp(-4.0 * dt))
+	if absf(off) < 0.03:
+		_room_yaw = INF
+		_cramped = 0.0
 
 
 static func steep_of(p: float) -> float:
