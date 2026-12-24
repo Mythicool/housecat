@@ -176,7 +176,7 @@ func before(p: PackedVector3Array, dt: float, sits: bool) -> void:
 			face = &"oh"
 			jaw = 6.0 + 4.0 * sin(t * TAU * 0.9)
 		&"flinch":
-			var up := _arc(0.10, 0.60)
+			var up := _arc(0.24, 0.60)
 			P.low(p, 0.20 * up, 0.16 * up, 0.35 * up, 0.12 * up)
 			p[P.HEAD] += Vector3(-14.0 * D, 0.45, 0.0) * up
 			face = &"strain" if up > 0.3 else &"oh"
@@ -263,7 +263,7 @@ func after(rig: HumanMotionRig) -> void:
 				var s: float = HumanMotionRig.SIDE[i]
 				_hand(i, rig.knee[i] + Vector3(0.015 * s, 0.075, -0.045), Vector3(0.95 * s, -0.2, 0.4), Vector3(50.0, -30.0, 0.0), 0.22, REST)
 		&"flinch":
-			var up := _arc(0.10, 0.60)
+			var up := _arc(0.24, 0.60)
 			for i in 2:
 				var s: float = HumanMotionRig.SIDE[i]
 				var low := h + Vector3(0.24 * s, 0.05, -0.12)
