@@ -469,11 +469,14 @@ func give_way(b: Object, at: Vector3, n: Vector3, hard: float, dt: float) -> flo
 	if b is RigidBody3D and not (b as RigidBody3D).freeze:
 		var r := b as RigidBody3D
 		var share := cat.weight / (cat.weight + r.mass)
-		r.apply_impulse(-n * hard * share * r.mass * 1.2, at - r.global_position)
+		var push := hard * share * 1.2
+		if r is Sled and not cat.zooming: push = minf(push, maxf(1.8 - r.linear_velocity.dot(-n), 0.0))          # an empty box weighs nothing, but it should not leave the room before the cat can get in
+		r.apply_impulse(-n * push * r.mass, at - r.global_position)
 		cat.bumped.emit(b, at, hard)
 		if slides: struck[r.get_instance_id()] = r
 		return share
 	if b and b.has_method(&"shove") and not b.get("locked"):
+		if b.get_parent() is Sled and not cat.zooming: hard = minf(hard, 1.5)
 		b.call(&"shove", at, -n * (hard * 0.7 + LEAN * _go * dt) * minf(cat.heaviness(), 5.0))
 		return 0.4
 	return 0.0

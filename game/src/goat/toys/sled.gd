@@ -58,7 +58,7 @@ class Nest extends Uses.Nest:
 			Bus.thought.emit("Fits. And it slides.", 3.0)
 	func tick(cat: Cat, dt: float) -> bool:
 		if naps: time = maxf(time, 2.2)                  # the key was held long enough already
-		if naps or time < 0.35: return super(cat, dt)
+		if naps or time < 0.10: return super(cat, dt)
 		sled.mount.call_deferred(cat)
 		return false
 	func end(cat: Cat) -> void:
@@ -162,7 +162,7 @@ func begin() -> void:
 	nest = Nest.new()
 	nest.sled = self
 	nest.prompt = words
-	nest.rank = 1.4
+	nest.rank = 2.4
 	nest.put_on(self, Vector3(0, deck + 0.05, 0), 0.42 if rim > 0.3 else 0.30)
 
 

@@ -206,7 +206,7 @@ func _be_slick(cat: Cat, dt: float) -> void:
 		var off := angle_difference(atan2(-cat.ground_move.vel.x, -cat.ground_move.vel.z), atan2(-cat.wish.x, -cat.wish.z))
 		if absf(off) > 0.6: _spin(signf(off))
 	if _whirl > 0.0:
-		if not on_paws or cat.ground_move.vel.length() < 0.5: _whirl = 0.0
+		if not on_paws: _whirl = 0.0               # a wall does not stop it, it goes on turning on the spot
 		else:
 			var step := minf(WHIRL * dt, _whirl)
 			_whirl -= step

@@ -995,9 +995,9 @@ func _act_cloth() -> String:
 
 
 func _act_soap() -> String:
-	Props.make(&"soap", Transform3D(Basis.IDENTITY, Vector3(-3.6, 0.02, -3.1)), {}, true)
+	Props.make(&"soap", Transform3D(Basis.IDENTITY, Vector3(-3.9, 0.02, 0.4)), {}, true)
 	SoapSlide.now._soaps.clear()
-	await run_from(Vector3(-5.2, 0.02, -3.1), -PI * 0.5, 0.1)
+	await run_from(Vector3(-5.4, 0.02, 0.4), -PI * 0.5, 0.1)
 	var ok := await until(func() -> bool: return cat.slick > 0.5, 2.0)
 	World.cam.yaw = -PI * 0.5
 	hold("left")

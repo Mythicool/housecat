@@ -49,9 +49,11 @@ func _physics_process(dt: float) -> void:
 			cat.acts.stop()
 			return
 		_early = EARLY
-	if _early > 0.0 and not busy and not is_instance_valid(best) and Engine.get_physics_frames() % 3 == 0 and cat.mode == Cat.Mode.GROUND and not cat.locked and not cat.stalking and not cat.holding and absf(cat.speed) < 2.2:
-		best = _find(0.75)                     # whoever ran at it has pushed it away a little: the cat walks up to it
+	if _early > 0.0 and not busy and (not is_instance_valid(best) or best in _own) and Engine.get_physics_frames() % 3 == 0 and cat.mode == Cat.Mode.GROUND and not cat.locked and not cat.stalking and not cat.holding:
+		var more := _find(0.75)
+		if more: best = more                   # in a run it jumps right in, and to what it has bumped away it walks
 	if _early <= 0.0 or busy or not is_instance_valid(best) or best.can(cat) != true: return
+	if best in _own and _early > 0.05 and Sled.all.any(func(b: Variant) -> bool: return is_instance_valid(b) and b.awake and b.global_position.distance_to(cat.global_position) < 1.0): return          # nobody wants to scratch the box that slides away before the nose
 	_early = 0.0
 	cat.do_verb(best.verb, best)
 
