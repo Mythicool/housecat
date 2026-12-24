@@ -1,5 +1,16 @@
 # Diary (newest first)
 
+## 2026-12-24, G7 what the house hides, and P3 Robin, saving, whole days
+- Built (G7): the cat orders things, roast chicken, talking can, catnip, council of cats, one file each in `src/goat/secrets`. New in P3: Mum calls every morning at 8:30, while Robin showers (`mum.gd`). It is the event before nine that T19 asked for.
+- Built (P3): Robin comes in after the catnip, and finds a cat that washes a paw. The council sits in the dark, its eyes are nearly twice as big, and the moon stays until Robin has bowed. Before, the room was as bright as day.
+- Repaired: nine findings of Codex (B1 B2 B3 B6 B7 B8 A3 A4 A6), all real. The checks of `t_secrets --only=codex,post` were red on 1adef22.
+- T19: Robin sets off before the hour of a row, by the length of the way (`MindDay.lead`). They were 15 to 50 minutes late and are now at most 16, nothing of the plan is left out.
+- Repaired: a folded carpet was forgotten for two minutes when something came between Robin and it. Robin did not flee from the angry robot when they had to get up first.
+- `t_toys2` robin: three red checks were faults of the test. It set the place of Robin by hand, and they walked on to where they were going.
+- Saving: `t_days --only=mid` leaves and opens the life in the middle of 27 states, `--only=old` opens lives from before the nonsense, with holes, and half a file.
+- Decision: the chore "look for the quiet cat" comes at most every 170 s, and never shortly before the next part of the day.
+- Lesson: `Human.global_position = x` does not move Robin for long. Use `teleport`.
+
 ## 2026-12-24, G5 teeth and claws, G8 sounds and toys two (written by P2 from their STATE)
 - G5 built: `CatBite` and `CatGrips` (bite and do not let go: things, doors, curtain, tree, paper, robot, sock, what Robin holds), the paw in the air with rally, `TableCloth` (Magician, cape, lights out), `Bungee` (yarn as an elastic line).
 - G5 decision: no spring but one impulse a tick between mouth and thing. A spring of 65 N/m left 0.4 m of air. The legs pull with 26 N, the teeth hold more, or a running start tears the cat off.

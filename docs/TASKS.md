@@ -23,7 +23,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | T16 | Smokey looks like a plush gray cat from the camera of the game: colour, fur, outline, paws, rest poses. See `docs/briefs/T16.md` | `src/cat/cat_body*`, `shaders/cat` | T02 | done |
 | T17 | Check and repair the 28 faults that Codex found in cat, things, sound and shared code. See `docs/briefs/T17.md` | `src/cat` (not cat_body*), `src/props` (not set), `src/audio`, `src/gen` | T07 | done: 24 real faults, 23 repaired, first start still freezes 3 s (sound 3) |
 | T18 | Loose ends of the second round: stutter at the first break, loaf pose, cat in full sun, blanket, speed of set pieces. See `docs/briefs/T18.md` | see brief | T12 T16 T17 | done. Open: one line in `prop.gd` against things that fly through walls (T13 knows), freeze at the first start |
-| T19 | Robin on time (day part of `t_mind`), three days in a row, an event before 9 in the morning, the first five minutes once more in one piece | `src/human/mind*`, `src/sim` | T13 | open |
+| T19 | Robin on time (day part of `t_mind`), three days in a row, an event before 9 in the morning, the first five minutes once more in one piece | `src/human/mind*`, `src/sim` | T13 | done (P3), except the first five minutes (P1) |
 | G0 | Goat Simulator for cats: plans of Codex, Gemini and Claude merged (`docs/plans/G_PLAN.md`), shared base (signals, keys, `launch flop ride`, `src/goat`) | core, `src/goat/boot.gd` | T13 | done |
 | G1 | The body without dignity: limp, turning over, trampolines, wall kicks, belly slide, camera | `src/cat` without paw, mouth, use | G0 | done, see STATE in `docs/briefs/G1.md` |
 | G2 | Robin slips, is climbed and steered, applauds, chases | `src/human` | G0 | done, see STATE in `docs/briefs/G2.md` |
@@ -33,7 +33,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | J1 | Join round one: ten and nine bugs of Codex (repaired), weak points of the four packages, the whole test set, film, speed | `src/goat`, `src/sim`, `src/ui`, tests | G1 to G4 | done, see the log. A part of the old test set was not run |
 | G5 | Bite and do not let go, swat in the air and at full speed, tablecloth | `cat_paw.gd`, `cat_mouth.gd` | G1 | done 2026-12-24 (finished by P2) |
 | G6 | Nine lost bells and six charms | `src/goat/charms` | G1 G3 | done (P5), STATE in `docs/briefs/G6.md` |
-| G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | built, being finished by the P agents |
+| G7 | Roast chicken, council of cats, catnip, the talking can, the laptop orders things | `src/goat/secrets` | G2 G3 | done (P3), STATE in `docs/briefs/G7.md` and P3 in `G9.md` |
 | G8 | Surfing carpets, angry robot, swinging lamps, soap, all new sounds | `src/goat/toys`, `src/audio` | G4 | done 2026-12-24 (finished by P2, Robin on the carpet by P3) |
 | G9 | Everything played together (`docs/briefs/G9.md`): P1 first ten minutes, P2 teeth and toys (finishes G5, G8), P3 Robin, secrets, days (finishes G7, T19), P5 charms and chaos (finishes G6), then P4 speed and build | all | G1 to G8 | P1 P2 P3 P5 running since 12:48, P4 open |
 | G10 | Doors: under them like a liquid, one paw, door service | `door.gd`, `src/goat/doors` | G9 | open |
