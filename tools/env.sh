@@ -23,9 +23,9 @@ wait_person() {
   done
 }
 take_turn() {  # take_turn [bench]. The place is given back when the script ends.
-  local i t0=$SECONDS places="3 2 1"; [ "$1" = bench ] && places="1 2"; mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT
+  local i t0=$SECONDS asked=-100 places="3 2 1"; [ "$1" = bench ] && places="1 2"; mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT
   while [ -z "$TURN" ]; do
-    [ -z "$OWN_BUILD" ] && wait_person
+    if [ $((SECONDS-asked)) -ge 10 ]; then wait_person; asked=$SECONDS; fi      # not in every turn of the loop, each look starts a program
     _sweep
     if [ -n "$QUIET" ]; then
       if mkdir "$TURNS/quiet" 2>/dev/null; then TURN=quiet; echo $$ > "$TURNS/quiet/pid"; while _tests_run; do sleep 1; _sweep; done; sleep 2; fi
