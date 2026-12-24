@@ -5,7 +5,7 @@ extends Node
 ##   innocent  the cat washes a paw, nothing happened (Innocent)
 ##   slow      slow motion for great moments (SlowTime)
 ##   records   the best run of every room (RunRecords)
-##   dares     twenty of them, three open at a time (Dares)
+##   dares     thirty of them, three open at a time (Dares)
 ##   today     what the diary tells in the evening
 ## All of it is kept in the life of the cat as World.sim.keepers["tricks"].
 

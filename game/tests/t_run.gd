@@ -310,7 +310,7 @@ func records() -> void:
 func dares() -> void:
 	var t := Tricks.me
 	t.dares.unpack({})
-	expect(Dares.LIST.size() == 20, "%d dares" % Dares.LIST.size())
+	expect(Dares.LIST.size() == 30, "%d dares" % Dares.LIST.size())
 	expect(t.dares.open.size() == 3, "three are open: %s" % [t.dares.open])
 	for r: Array in Dares.LIST: for c: String in r[1]: if not PenLetters.has(c): expect(false, "letter %s" % c)
 	var day := sim.mischief.today
@@ -328,20 +328,36 @@ func dares() -> void:
 		"clean300": func() -> void: run_of.call({"points": 300}),
 		"wall4": func() -> void: trick(&"wall_kick", "Four walls", 90),
 		"box": func() -> void: run_of.call({"points": 100, "place": "box"}),
-		"kinds5": func() -> void: run_of.call({"points": 100, "kinds": 6, "crimes": 1, "ids": [&"flip", &"roll", &"bounce", &"slide", &"ride", &"crime:mug"]}),
 		"splat": func() -> void: n.call(&"splat", &"", {"fell": 1.5, "pos": Vector3.ZERO}),
 		"eyes": func() -> void: run_of.call({"points": 200, "bonus": [["Eye contact", 2.0]]}),
 		"triple": func() -> void: trick(&"flip", "Triple backflip", 90),
 		"wash300": func() -> void: n.call(&"wash", &"", {"worth": 300}),
-		"rooms3": func() -> void: run_of.call({"points": 50, "rooms": 3}),
 		"thrown3": func() -> void: for by: StringName in [&"bed", &"sofa", &"toaster"]: Bus.cat_launched.emit(by, Vector3.UP),
 		"night": func() -> void:
 			World.clock.hour = 3.0
 			run_of.call({"points": 200})
 			World.clock.hour = 12.0,
-		"turns3": func() -> void: run_of.call({"points": 100, "ids": [&"flip", &"roll", &"corkscrew"]}),
 		"bounce5": func() -> void: for i in 5: trick(&"bounce", "Boing", 30),
 		"run1000": func() -> void: run_of.call({"points": 1000}),
+		"sled5": func() -> void: trick(&"sled", "Box sled 6 m", 60),
+		"puddle": func() -> void:
+			Bus.spilled.emit(&"milk", Vector3(-3, 0, -3), 0.2, true)
+			Bus.human_slipped.emit(&"puddle", [], Vector3(-3.4, 0, -3)),
+		"soup": func() -> void: trick(&"bowl", "Rolled out", 60),
+		"cloth": func() -> void: trick(&"tablecloth", "Magician", 80),
+		"lamp": func() -> void: trick(&"lamp", "Off the chandelier", 70),
+		"door": func() -> void: trick(&"shoulder", "Knock knock", 25),
+		"sock": func() -> void: trick(&"sock", "Sock thief", 50),
+		"rodeo": func() -> void: trick(&"robot", "Rodeo", 50),
+		"coffee": func() -> void: trick(&"midair_bat", "Caught the coffee", 90),
+		"chicken": func() -> void: trick(&"chicken", "Dinner for one", 150),
+		"cucumber": func() -> void: trick(&"cucumber", "CUCUMBER", 40),
+		"slide_room": func() -> void:
+			t.dares._slid_in = &"attic"
+			trick(&"slide", "Belly slide", 30),
+		"tow2": func() -> void:
+			t.dares._towed = {&"hall": true, &"living": true}
+			trick(&"tow", "Towed 9 m", 40),
 	}
 	var bad := []
 	for r: Array in Dares.LIST:
@@ -361,12 +377,13 @@ func dares() -> void:
 	expect(bad.is_empty(), "%d dares are won by what they say and by nothing smaller %s" % [acts.size(), bad])
 	expect(sim.mischief.today >= day + acts.size() * Dares.PAYS, "each pays %d" % Dares.PAYS)
 	t.dares.done.clear()
-	t.dares.open = ["kinds5"]
-	run_of.call({"points": 100, "kinds": 6, "crimes": 4, "ids": [&"flip", &"roll", &"crime:mug", &"crime:vase", &"crime:glass", &"crime:book"]})
-	expect(not t.dares.done.has("kinds5"), "two tricks and four crimes are not five different tricks")
+	t.dares.open = ["puddle"]
+	Bus.spilled.emit(&"milk", Vector3(-3, 0, -3), 0.2, true)
+	Bus.human_slipped.emit(&"puddle", [], Vector3(2.0, 0, 2.0))
+	expect(not t.dares.done.has("puddle"), "another puddle than the one of the cat does not count")
 	run.clear()
-	t.dares.unpack({"open": ["sofa2", "nonsense"], "done": {"meow_air": 2.0}})
-	expect(t.dares.open == ["sofa2", "robin2", "break_air"] or t.dares.open == ["sofa2", "break_air", "bowl5"], "an unknown one of a saved life is left out: %s" % [t.dares.open])
+	t.dares.unpack({"open": ["sofa2", "nonsense"], "done": {"meow_air": 2.0, "kinds5": 1.0}})
+	expect(t.dares.open == ["sofa2", "splat", "sled5"] and t.dares.done.size() == 1, "an unknown one of a saved life is left out: %s" % [t.dares.open])
 
 
 func wishes() -> void:
@@ -381,7 +398,7 @@ func wishes() -> void:
 		most = maxi(most, odd)
 		if d == 1: first = odd
 		if odd > 0: often += 1
-	expect(first == 0 and most <= Wishes.NONSENSE, "no nonsense on the first day, later at most %d of five (on %d of 59 days)" % [most, often])
+	expect(first <= 2 and most <= Wishes.NONSENSE, "at most %d of five (on %d of 59 days)" % [most, often])
 	# every one of them comes true through the signal that the tricks send
 	var send := {"slip": func() -> void: Bus.human_slipped.emit(&"soap", [], Vector3.ZERO), "wash": func() -> void: Tricks.me.innocent.done.emit(20, false),
 		"run:150": func() -> void: _big_run(150), "run:300": func() -> void: _big_run(300)}

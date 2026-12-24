@@ -1,31 +1,44 @@
 class_name Dares
 extends Node
-## Twenty dares. Three are open at a time, the next one of the list comes when one is done. note() hears everything that happens and asks the open ones.
+## Thirty dares, from easy to mad. Three are open at a time, the next one of the list comes when one is done. note() hears everything that happens and asks the open ones.
 ## A row of LIST: [id, words, needs]. needs "human" = only with Robin in the house. The test for it stands in _is() under the same id.
 
 signal won(id: String, words: String)
 
 const OPEN := 3
 const LIST := [
+	# where a new player gets by chance
 	["meow_air", "Meow in the air", ""],
-	["sofa2", "Two flips off the sofa", ""],
-	["robin2", "Make Robin sit down twice in a minute", "human"],
-	["break_air", "Break something while you fly", ""],
-	["bowl5", "Bowl over five things", ""],
-	["clean300", "Ruin nothing for a whole run of 300", ""],
-	["fridge", "From the toaster to the fridge", ""],
-	["wall4", "Four walls, no floor", ""],
-	["box", "End a run of 100 in a box", ""],
-	["kinds5", "Five different tricks in one run", ""],
 	["splat", "Splat. From the height of a cupboard", ""],
+	["sofa2", "Two flips off the sofa", ""],
+	["sled5", "Five metres by box. No stamp needed", ""],
+	["break_air", "Break something while you fly", ""],
+	["puddle", "Robin finds the puddle that you made", "human"],
+	["fridge", "From the toaster to the fridge", ""],
+	["bowl5", "Bowl over five things", ""],
+	["slide_room", "Arrive in another room on your belly", ""],
+	["box", "End a run of 100 in a box", ""],
+	# with a plan
+	["cucumber", "Meet the green one far from the kitchen", ""],
+	["robin2", "Make Robin sit down twice in a minute", "human"],
+	["soup", "Be a soup. Fall off the table with the bowl", ""],
+	["wash300", "Do something worth 300. Then wash a paw", ""],
+	["cloth", "Pull the cloth. The plates stay", ""],
+	["lamp", "Leave by the lamp", ""],
+	["door", "Drive the tall one into a door", "human"],
+	["tow2", "Let the robot drag you through two rooms", ""],
+	["sock", "Take the sock. There is a foot in it", "human"],
 	["eyes", "End a run of 200 and look Robin in the eye", "human"],
 	["triple", "Turn three times before the floor comes", ""],
-	["wash300", "Do something worth 300. Then wash a paw", ""],
-	["rooms3", "One run through three rooms", ""],
+	["wall4", "Four walls, no floor", ""],
 	["thrown3", "Be thrown by three different things in one run", ""],
-	["night", "A run of 200 while everyone sleeps", ""],
-	["turns3", "Flip, roll and corkscrew in one run", ""],
+	["rodeo", "Stay on the angry robot until it is over", ""],
 	["bounce5", "Bounce five times. The floor is not invited", ""],
+	# for a legend
+	["clean300", "Ruin nothing for a whole run of 300", ""],
+	["coffee", "Catch the coffee before the floor does", "human"],
+	["night", "A run of 200 while everyone sleeps", ""],
+	["chicken", "Dinner for one, under the furniture", ""],
 	["run1000", "A run of 1000. Nobody will believe you", ""],
 ]
 const PAYS := 100                ## points into the day
@@ -40,6 +53,9 @@ var _flips := 0
 var _bounces := 0
 var _high := -1e9
 var _up := false
+var _lakes: Array = []           ## [clock, place] of what the cat has spilled in the last minutes
+var _slid_in: StringName = &""   ## the room in which the belly slide began
+var _towed := {}                 ## rooms of this ride behind the robot
 
 
 func _ready() -> void:
@@ -52,8 +68,10 @@ func _ready() -> void:
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _p: Vector3) -> void:
 		if id in [&"flip", &"roll", &"corkscrew"]: _flips += 1
 		if id == &"bounce": _bounces += 1
-		note(&"trick", id, {"words": words, "points": points}))
-	Bus.human_slipped.connect(func(c: StringName, _d: Array, _p: Vector3) -> void: note(&"slip", c))
+		note(&"trick", id, {"words": words, "points": points, "pos": _p}))
+	Bus.human_slipped.connect(func(c: StringName, _d: Array, p: Vector3) -> void: note(&"slip", c, {"pos": p}))
+	Bus.spilled.connect(func(_k: StringName, at: Vector3, _l: float, by_cat: bool) -> void: if by_cat: _lakes.append([_clock, at]))
+	Bus.cat_did.connect(func(verb: StringName, _w: Node) -> void: if verb == &"slide": _slid_in = _room())
 	Bus.cat_meowed.connect(func(k: StringName, _p: Vector3) -> void: note(&"meow", k))
 	Bus.prop_broke.connect(func(p: Node, _at: Vector3, by_cat: bool) -> void: if by_cat: note(&"broke", (p as Prop).kind if p is Prop else &""))
 	fill()
@@ -106,18 +124,35 @@ func _is(d: String, what: StringName, id: StringName, more: Dictionary) -> bool:
 		"fridge": return what == &"land" and _launched == &"toaster" and _on_fridge(more.pos)
 		"wall4": return what == &"trick" and id == &"wall_kick" and more.points >= 90
 		"box": return what == &"run" and more.points >= 100 and more.get("place", "") == "box"
-		"kinds5": return what == &"run" and more.ids.filter(func(k: Variant) -> bool: return not String(k).begins_with("crime:")).size() >= 5
 		"splat": return what == &"splat" and more.fell > 1.2
 		"eyes": return what == &"run" and more.points >= 200 and more.bonus.any(func(b: Array) -> bool: return b[0] == "Eye contact")
 		"triple": return what == &"trick" and id in [&"flip", &"roll", &"corkscrew"] and more.points >= 85
 		"wash300": return what == &"wash" and more.worth >= 300
-		"rooms3": return what == &"run" and more.rooms >= 3
 		"thrown3": return what == &"launch" and _thrown.size() >= 3
 		"night": return what == &"run" and more.points >= 200 and World.clock and (World.clock.hour >= 23.0 or World.clock.hour < 5.0)
-		"turns3": return what == &"run" and more.ids.has(&"flip") and more.ids.has(&"roll") and more.ids.has(&"corkscrew")
 		"bounce5": return what == &"trick" and _bounces >= 5
+		"sled5": return what == &"trick" and id == &"sled" and int(String(more.words).get_slice(" sled ", 1)) >= 5
+		"puddle":
+			if what != &"slip" or id != &"puddle": return false
+			return _lakes.any(func(l: Array) -> bool: return _clock - float(l[0]) < 180.0 and Vector2(l[1].x - more.pos.x, l[1].z - more.pos.z).length() < 1.6)
+		"slide_room": return what == &"trick" and id == &"slide" and _slid_in != &"" and _room() != _slid_in
+		"cucumber": return what == &"trick" and id == &"cucumber" and Plan.room_at(more.pos) != &"kitchen"
+		"soup": return what == &"trick" and id == &"bowl" and more.words == "Rolled out"
+		"cloth": return what == &"trick" and id == &"tablecloth"
+		"lamp": return what == &"trick" and id == &"lamp" and more.words == "Off the chandelier"
+		"door": return what == &"trick" and id == &"shoulder" and more.words == "Knock knock"
+		"tow2": return what == &"trick" and id == &"tow" and _towed.size() >= 2
+		"sock": return what == &"trick" and id == &"sock"
+		"rodeo": return what == &"trick" and id == &"robot" and more.words == "Rodeo"
+		"coffee": return what == &"trick" and id == &"midair_bat" and more.words == "Caught the coffee"
+		"chicken": return what == &"trick" and id == &"chicken"
 		"run1000": return what == &"run" and more.points >= 1000
 	return false
+
+
+static func _room() -> StringName:
+	var r := Plan.room_at((World.cat as Cat).global_position) if World.cat else &""
+	return &"hall" if r == &"entry" else r
 
 
 static func flies() -> bool:
@@ -134,6 +169,9 @@ func _process(dt: float) -> void:
 	_clock += dt
 	var c := World.cat as Cat
 	if c == null: return
+	if c.bite.on and c.mode == Cat.Mode.FLOP: _towed[_room()] = true
+	elif not _towed.is_empty(): _towed.clear()
+	while not _lakes.is_empty() and _clock - float(_lakes[0][0]) > 180.0: _lakes.pop_front()
 	var up := flies()
 	if up: _high = maxf(_high, c.global_position.y) if _up else c.global_position.y
 	elif _up:
@@ -150,5 +188,6 @@ func pack() -> Dictionary: return {"open": open, "done": done}
 
 func unpack(d: Dictionary) -> void:
 	done = d.get("done", {})
+	for id: String in done.keys(): if row(id).is_empty(): done.erase(id)          # a dare of an older game
 	open = (d.get("open", []) as Array).filter(func(id: String) -> bool: return not row(id).is_empty() and not done.has(id))
 	fill()

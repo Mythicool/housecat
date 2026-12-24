@@ -6,7 +6,7 @@ extends Node
 signal moved(wish: Dictionary)                 ## it was counted
 
 const EACH_DAY := 5
-const NONSENSE := 2             ## at most so many of them are nonsense (goat), and none on the first day
+const NONSENSE := 2             ## at most so many of them are nonsense (goat). On the first day those two of FIRST_DAY
 
 var today: Array[Dictionary] = []
 var plans := {}
@@ -19,7 +19,7 @@ var _slept := 0.0
 var _still := 0.0
 
 
-const FIRST_DAY := ["mug", "pushslow", "sip", "box", "laps"]       ## in this order: a first day that shows what a cat can do. The first laugh stands on a table beside the bed of the cat
+const FIRST_DAY := ["mug", "boing", "pushslow", "toast", "box"]       ## in this order: a first day that shows what a cat can do. The first laugh stands on a table beside the bed of the cat
 
 
 func _ready() -> void:
@@ -51,7 +51,7 @@ func morning(day: int) -> void:
 	r.seed = hash("%d/%d" % [day, randi()])
 	var list := []
 	for row: Array in WishList.SMALL:
-		if row[4].has("human") and World.human == null or not WishList.proven(row[0]) or row[4].has("goat") and day < 2: continue
+		if row[4].has("human") and World.human == null or not WishList.proven(row[0]) or row[4].has("goat") and day < 2 and not row[0] in FIRST_DAY: continue
 		var score := r.randf() - 0.9 * float(done.get(row[0], 0))
 		var first := FIRST_DAY.find(row[0])
 		if day == 1 and first >= 0: score = 9.0 - first
