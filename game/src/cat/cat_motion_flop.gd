@@ -10,7 +10,7 @@ const COUNT := TAIL + CatMotionTail.COUNT
 const LONGEST := [0.205, 0.225, 0.205, 0.225]    ## from the hip or the shoulder blade to the joint above the toes
 const SOFT := [Vector3(-0.045, -0.125, 0.085), Vector3(-0.040, -0.130, -0.095), Vector3(0.045, -0.125, 0.085), Vector3(0.040, -0.130, -0.095)]       ## where a paw floats when nothing pulls
 
-const SPLAY := [Vector3(-0.125, -0.115, 0.115), Vector3(-0.120, -0.120, -0.110), Vector3(0.125, -0.115, 0.115), Vector3(0.120, -0.120, -0.110)]      ## the same when it lies
+const SPLAY := [Vector3(-0.075, -0.125, 0.105), Vector3(-0.062, -0.150, -0.070), Vector3(0.082, -0.120, 0.090), Vector3(0.056, -0.150, -0.095)]      ## the same when it lies
 
 var cat: Cat
 var rig: CatMotionRig
@@ -21,6 +21,8 @@ var _p := PackedVector3Array()   ## world
 var _old := PackedVector3Array() ## one step before, for the speed
 var _was := PackedVector3Array() ## what was shown one tick ago
 var _tick := -1
+var _cheek := 0.0                ## 0..1: the head lies on something
+var _roll := 0.0
 var _flat := 0.0                 ## 0..1: it lies on something
 var _t := 0.0
 var _down := Vector3.DOWN        ## gravity in the space of the trunk, soft
@@ -52,6 +54,7 @@ func begin(x: Transform3D, tail: CatMotionTail, v: Vector3) -> void:
 	_tick = Engine.get_physics_frames()
 	sag_front = 0.0
 	sag_back = 0.0
+	_cheek = 0.0
 	_t = 0.0
 
 
@@ -82,7 +85,7 @@ func shape(goal: PackedVector3Array, free: PackedByteArray, x: Transform3D, dt: 
 	goal[P.TURN] = Vector3(-_down.y * b, _down.x * b, 0.0)
 	goal[P.LOW] = Vector3(-0.10 + _down.y * (f * 0.35 + b * 0.9), -_down.x * (f * 0.35 + b * 0.9), 0.0)
 	goal[P.HIGH] = Vector3(-0.16 + _down.y * f, -_down.x * f, 0.0)
-	goal[P.BEND] = Vector3(0.45, 0.35, 0.0)
+	goal[P.BEND] = Vector3(0.10, 0.02, 0.0)
 	goal[P.EARS] = Vector3(-0.35, -0.25, -0.6)
 	goal[P.FACE] = Vector3(0.58, 0.10, 0.62)
 	goal[P.LOOK] = Vector3(0.0, 0.0, 1.0)
@@ -101,7 +104,7 @@ func place_paws(inv: Transform3D) -> void:
 		if absf(ahead.dot(up.normalized())) > 0.98: up = Vector3.UP
 		paws.place[i] = at
 		paws.foot[i] = paws.foot[i].slerp(Basis.looking_at(ahead, up).get_rotation_quaternion(), 0.35)
-		paws.flex[i] = 0.35
+		paws.flex[i] = 0.1
 		paws.toe[i] = -0.25
 		paws.grip[i] = 0.0
 
@@ -112,7 +115,8 @@ func hang(inv: Transform3D, tail: PackedInt32Array) -> void:
 	rig.stretch_neck(to, 1.0)
 	var d := (rig.head_at - rig.neck_at).normalized()
 	var rest := (rig.chest * REST_NECK).normalized()
-	rig.head = (Quaternion(rest, d) if rest.dot(d) > -0.95 else Quaternion.IDENTITY) * rig.chest * Quaternion(Vector3.RIGHT, -0.35)
+	var hangs := (Quaternion(rest, d) if rest.dot(d) > -0.95 else Quaternion.IDENTITY) * rig.chest * Quaternion(Vector3.RIGHT, -0.35)
+	rig.head = hangs.slerp(_on_cheek(inv, d), smoothstep(0.0, 1.0, _cheek)) if _cheek > 0.0 else hangs
 	var q := rig.hips
 	var before := rig.hips * CatMotionTail.REST
 	var from := rig.tail_at
@@ -125,6 +129,20 @@ func hang(inv: Transform3D, tail: PackedInt32Array) -> void:
 		q = next
 		before = o
 const REST_NECK := Vector3(0.0, 0.587, -0.810)
+
+
+## The head of a lying cat rests on its chin, on a cheek, or on its nape, so one always sees the silly face. d: where the neck points.
+func _on_cheek(inv: Transform3D, d: Vector3) -> Quaternion:
+	var sky := (inv.basis * Vector3.UP).normalized()
+	var ahead := d - sky * d.dot(sky)
+	if ahead.length() < 0.2: ahead = rig.chest * Vector3.FORWARD
+	ahead = (ahead - sky * ahead.dot(sky)).normalized()
+	var back := rig.chest * Vector3.UP
+	var roll := sky.signed_angle_to((back - ahead * back.dot(ahead)).normalized(), ahead)
+	var far := absf(roll)
+	var goal := far * 0.3 if far < 0.6 else (lerpf(0.18, 1.25, smoothstep(0.6, 1.1, far)) if far < 2.2 else lerpf(1.25, 2.75, smoothstep(2.2, 2.7, far)))
+	_roll = lerp_angle(_roll, goal * signf(roll), 0.25)
+	return Basis.looking_at(ahead, sky.rotated(ahead, _roll)).get_rotation_quaternion()
 
 
 # --- the strings ---
@@ -147,8 +165,9 @@ func _step(x: Transform3D, dt: float) -> void:
 		var soft := (SOFT[i] as Vector3).lerp(SPLAY[i], _flat)
 		_p[i] += x.basis * (rig.root[i] + soft - inv * _p[i]) * (lerpf(34.0, 120.0, _flat) * dt * dt)
 		var loose := _p[i]
-		_leash(i, root, LONGEST[i], 0.075)
+		_leash(i, root, LONGEST[i], 0.150 if i & 1 == 1 else 0.140)
 		_out_of_trunk(i, x, inv, 0.052)
+		_in_joint(i, x, inv)
 		_old[i] += (_p[i] - loose) * 0.6                 # what a string takes away does not come back as speed
 		_meet(i, root if _is_out(root, core) else core, 0.012)
 	var neck := x * rig.neck_at
@@ -158,14 +177,18 @@ func _step(x: Transform3D, dt: float) -> void:
 	var ahead := inv * _p[HEAD]
 	if ahead.z > rig.neck_at.z - 0.020: _p[HEAD] = x * Vector3(ahead.x, ahead.y, rig.neck_at.z - 0.020)
 	_old[HEAD] += (_p[HEAD] - free) * 0.75
-	_meet(HEAD, core, 0.040)
+	var lies := _meet(HEAD, core, 0.044)
+	_cheek = move_toward(_cheek, 1.0 if lies and _flat > 0.5 else 0.0, dt * (7.0 if lies else 3.0))
 	var root := x * rig.tail_at
 	_x_tail = root
+	for i in CatMotionTail.COUNT:                            # it points away from the rump, and never lies inside of the belly
+		_p[TAIL + i] += x.basis * (rig.tail_at + CatMotionTail.REST * CatMotionTail.LONG * (i + 1) - inv * _p[TAIL + i]) * (34.0 * dt * dt)
+		_out_of_trunk(TAIL + i, x, inv, 0.060)
 	for k in 2:
 		var from := root
 		var before := x * (rig.tail_at + Vector3(0.0, 0.0, -CatMotionTail.LONG))
 		for i in CatMotionTail.COUNT:
-			_leash(TAIL + i, before, 9.0, CatMotionTail.LONG * 1.86)           # it bends, but has no kinks
+			_leash(TAIL + i, before, 9.0, CatMotionTail.LONG * 1.93)           # it bends, but has no kinks
 			_leash(TAIL + i, from, CatMotionTail.LONG, CatMotionTail.LONG)
 			before = from
 			if k == 1: _meet(TAIL + i, from if i > 0 else core, 0.009)
@@ -180,6 +203,16 @@ func _leash(i: int, from: Vector3, most: float, least: float) -> void:
 	var l := w.length()
 	if l > most: _p[i] = from + w * (most / l)
 	elif l < least: _p[i] = from + (w * (least / l) if l > 0.0001 else Vector3.DOWN * least)
+
+
+## A limp leg still has joints: a paw does not come up over the back, a front leg does not lie along the belly, and none is on the wrong side. Else the skin tears.
+func _in_joint(i: int, x: Transform3D, inv: Transform3D) -> void:
+	var side := -1.0 if i < 2 else 1.0
+	var a := inv * _p[i] - rig.root[i]
+	a.x = clampf(a.x * side, -0.035, 0.085) * side
+	a.y = minf(a.y, -0.105)                              # on its back the paws stay up in the air, like those of a sleeping cat
+	a.z = clampf(a.z, -0.115, 0.010) if i & 1 == 1 else clampf(a.z, 0.0, 0.150)
+	_p[i] = x * (rig.root[i] + a)
 
 
 ## Is there nothing between the middle of the body and this joint?
@@ -197,19 +230,20 @@ func _out_of_trunk(i: int, x: Transform3D, inv: Transform3D, thick: float) -> vo
 
 
 ## It lies on whatever is between it and the body, and does not slide well there.
-func _meet(i: int, from: Vector3, thick: float) -> void:
+func _meet(i: int, from: Vector3, thick: float) -> bool:
 	var w := _p[i] - from
 	var l := w.length()
-	if l < 0.001: return
-	var h := cat.ray(from, _p[i] + w * (thick / l), World.SOLID)
-	if h.is_empty(): return
+	if l < 0.001: return false
+	var h := cat.ray(from, _p[i] + w * (thick / l), World.SOLID | World.L_PROPS)
+	if h.is_empty(): return false
 	var n: Vector3 = h.normal
 	var deep: float = (h.position + n * thick - _p[i]).dot(n)
-	if deep <= 0.0: return
+	if deep <= 0.0: return deep > -0.012
 	_p[i] += n * deep
 	var v := _p[i] - _old[i]
 	var flat := v - n * v.dot(n)
 	_old[i] = _p[i] - flat * 0.72
+	return true
 
 
 ## Is there something below the chest and below the hips?
