@@ -495,7 +495,7 @@ func _robin() -> void:
 	for i in 100:
 		await secs(0.1)
 		if h.motion.posture == &"sit": break
-	expect(h.motion.posture == &"sit" and c.global_position.distance_to(c.home.origin) < 0.03, "Robin sits, and the chair is below them: %s" % c.global_position.snappedf(0.01))
+	expect(h.motion.posture == &"sit" and c.global_position.distance_to(c.home.origin) < 0.03, "Robin sits (%s), and the chair is below them: %s, its place %s" % [h.motion.posture, c.global_position.snappedf(0.01), c.home.origin])
 	h.call(&"stand")
 	await secs(3.0)
 	var got := []

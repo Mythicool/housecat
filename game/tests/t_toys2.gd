@@ -410,7 +410,7 @@ func _soap() -> void:
 			if not cat.ground_move.slides: break
 			far[wet] += last.distance_to(cat.global_position)
 			last = cat.global_position
-	expect(far[1] > far[0] * 1.3, "a belly slide with soap goes %.1f m, without %.1f m" % [far[1], far[0]])
+	expect(far[1] > far[0] * 1.3, "a belly slide with soap goes %.1f m, without %.1f m, it ends at %s" % [far[1], far[0], cat.global_position])
 	# shampoo
 	var bottle := Props.make(&"shampoo", Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(-0.6, 0.1, -1.7)), {"holds": "suds"}, false)
 	s._fill()

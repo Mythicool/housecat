@@ -10,7 +10,7 @@ import ctypes, os, shutil, subprocess, sys, time
 from ctypes import wintypes as w
 
 # Which places a kind may use, the best one first. At most four games at once: a fifth one was tried on 24 Dec 2026, all together were no faster (4 cores), and the page file grew by 4 GB in half an hour.
-PLACES = {"window": "321", "blind": "43", "bench": "12", "quiet": ""}
+PLACES = {"window": "321", "blind": "432", "bench": "12", "quiet": ""}
 K = ctypes.WinDLL("kernel32", use_last_error=True)
 K.OpenProcess.restype = w.HANDLE
 K.CreateToolhelp32Snapshot.restype = w.HANDLE

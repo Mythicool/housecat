@@ -33,5 +33,4 @@ if [ "$R" = shapes ] && [ -n "$BLIND" ]; then      # a test with an empty cat pr
     mkdir "$SHAPES" 2>/dev/null; MAKES=1; STEPS="--fixed-fps ${FPS:-60}"; [ -n "$TURN" ] && echo 2900 > "$TURNS/$TURN/need"; play "$@"; fi
 fi
 clean_log "$LOG"; echo "[exit $R]"
-[ -z "$DESK" ] && echo "(MAIN SESSION, 24 Dec, 21:50. 1. Between 21:30 and 21:50 some tests without a window ran with an empty cat or an empty Robin: 'storage_buffer_create' or 'material_override' in the log, thousands of errors. That was the shared cache, not your code. Play such a red test again before you repair anything. 2. Tests wait in line now, first come, first served, and it costs nothing: start all parts at once. 3. H1 H2 H7 H8 H9: finish the part that you have in hand, commit, write STATE, and end with your report, new sessions go on with it. BLIND=1 for what needs no picture, W=\$(bash tools/copy.sh --with <name> <paths>) when files of others do not compile, old tests to bash tools/desk.sh.)"; exit 0
 exit; }
