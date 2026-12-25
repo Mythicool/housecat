@@ -109,9 +109,9 @@ const wake = () => sounds.forEach(c => { if (c.state !== "running") c.resume().c
 for (const e of ["pointerdown", "keydown"]) addEventListener(e, wake, true);
 
 // ---------------------------------------------------------------- the mouse: the browser gives it only after a click, and takes it back with Esc
-let wants = false, asked = 0, onEscape = null, onHide = null, playing = false;
+let wants = false, asked = 0, refused = "", onEscape = null, onHide = null, playing = false;
 const lock = canvas.requestPointerLock.bind(canvas), unlock = document.exitPointerLock.bind(document);
-const take = o => { asked = performance.now(); try { const p = lock(o); if (p && p.catch) p.catch(() => 0); return p; } catch { return undefined; } };
+const take = o => { asked = performance.now(); try { const p = lock(o); if (p && p.catch) p.catch(e => { refused = String(e); }); return p; } catch { return undefined; } };
 canvas.requestPointerLock = o => { wants = true; return take(o); };
 document.exitPointerLock = () => { wants = false; hint(""); return unlock(); };
 canvas.addEventListener("pointerdown", () => { canvas.focus(); if (wants && !document.pointerLockElement) take(); }, true);

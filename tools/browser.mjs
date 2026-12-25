@@ -40,7 +40,7 @@ ws.onmessage = e => { const m = JSON.parse(e.data);
   else if (m.method === "Inspector.targetCrashed") { gone = true; code ||= 4; put("THE PAGE HAS CRASHED (memory?)"); for (const f of pend.values()) f({}); } };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); if (gone) return r({}); ws.send(JSON.stringify({id: i, method, params})); });
 for (const d of ["Runtime", "Page", "Log", "Inspector", "Performance"]) await send(d + ".enable");
-const [w, h] = o.size.split("x").map(Number); await send("Emulation.setDeviceMetricsOverride", {width: w, height: h, deviceScaleFactor: 1, mobile: false});
+const [w, h] = o.size.split("x").map(Number); await send("Emulation.setDeviceMetricsOverride", {width: w, height: h, deviceScaleFactor: 1, mobile: false}); await send("Emulation.setFocusEmulationEnabled", {enabled: true}); await send("Page.bringToFront");      // without the focus no page gets the mouse
 await send("Page.addScriptToEvaluateOnNewDocument", {source: `(() => { const keep = r => { const x = (r.instance || r).exports; for (const k in x) if (x[k] instanceof WebAssembly.Memory) window.__mem = x[k]; return r; };
   for (const f of ["instantiate", "instantiateStreaming"]) { const g = WebAssembly[f]; WebAssembly[f] = function (...a) { return g.apply(this, a).then(keep); }; }
   const s = window.__s = {n: 0, worst: 0, last: 0, long: []}; const t = q => { if (s.last) { const d = q - s.last; if (d > s.worst) s.worst = d; if (d > 100) s.long.push(Math.round(d)); } s.last = q; s.n++; requestAnimationFrame(t); }; requestAnimationFrame(t); })();`});
