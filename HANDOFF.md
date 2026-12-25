@@ -1,28 +1,14 @@
-# Handoff: Housecat (written 2026-12-25, 03:45, by the night shift lead)
+# Handoff: Housecat (written 2026-12-25, 04:45, by the night shift lead)
 
-**Play it in the browser: https://housecat-game.netlify.app** (public since 25 December 2026; page of `bb81a0b` since 03:33; the code stays private). Publish again: `cd browser; bash tools/publish_web.sh build/web`.
+**Play it in the browser: https://housecat-game.netlify.app** (public since 25 December 2026; page of `cdac3a3` since 04:38; the code stays private). Publish again: `cd browser; bash tools/publish_web.sh build/web`.
 
 **The project lives in `F:\CLAUDE PROJECTS\housecat`**, and since 19:40 also at `github.com/Mythicool/housecat` (private, branch `main`). Start new sessions in the F: folder and say: *Read HANDOFF.md and continue.* `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
 
 ## Who leads now
-- **State, 25 December, 03:45: the browser version is online, runs smoothly and looks right.** First visit through the public link while three other games ran on this PC: ready after 63 s with download, 36 to 55 pictures per second, longest picture 0.23 s, no slow shader, `web/play.js` ends with `RESULT ok`. The black marks on cat and Robin and the vanishing cat are repaired (`docs/LOG.md`).
-- **Now the main game: J4** (`docs/briefs/J4.md`, H1 H2 H7 H8 H9 have all ended). Done so far: `check.sh` clean, `t_boot` ok, seven repairs from `docs/reviews/desk_first.md` (`cff356e`), log for H3 H4 G11. All old tests run at the desk, the answer comes into `docs/reviews/desk_j4.md`.
-
-### Next, exactly
-1. `docs/reviews/desk_j4.md`: repair what is red, then `docs/reviews/open_faults.md` (office chair in `t_toys --only=robin`, soap slide and heap of the carpet in `t_toys2`) and `t_gadgets`, `t_hours`, `t_social`.
-2. A Windows build: `bash tools/export.sh && LIMIT=240 bash tools/play_build.sh`.
-3. Take the state of `main` over into `browser` (`git merge main` in `browser/`), export, record the shaders, play, publish. The page of today still has the game of the evening of 24 December.
-4. Not checked in the browser version: ten minutes of play, the sound by ear, a saved life after a reload on the public page, Firefox and Safari, a telephone.
-- For the user in the morning: Gemini needs a sign-in ("Authentication required"); the lead could not start sessions of its own (Remote Control).
-
-- What was learned about shaders in Chrome: prepare them in the context of the canvas of the game (`web/warm.js`), a context of its own does not help. The engine makes a general version of every surface that it never draws, they get a stand-in. After each change of a shader: `bash tools/shaders_web.sh`.
-- The lead cannot start sessions (the app refuses it while the user is on Remote Control, because this session was started by another one). Briefs for two sessions lie ready: `browser/docs/briefs/W3.md` (speed, picture). W1 and W2 have ended, an unfinished step of W1 is on the branch `browser-light-step`.
-- **After that:** 30 pictures per second (the processor is the limit, 18 on the full computer), measure on a calm one: `QUIET=1`.
-- `FIRST=1` puts a run to the front of the line of tests. All exports of the page belong to the lead. Notes between the agents: `browser/docs/reviews/open_faults.md`.
-- Main game: H1 has ended (`3f842ab`, all green, open ends in `docs/briefs/H1.md`). H7 and H8 have ended too, J4 has a brief and waits for H2 and H9; end reports: `docs/reviews/end_reports.md`. A new Windows build is due: the one of 19:37 has a cache fault that is repaired since. Gemini needs a sign-in by the user ("Authentication required"): into the message of the morning.
-- **The session "Housecat: night shift (lead)" (`local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) leads since 20:45.** Its orders: `docs/briefs/NIGHT.md`. Go on from there when it has stopped.
+- The night shift lead (this session, `local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) stops here at half of its context. **A new session goes on with "Next steps".** Its orders are `docs/briefs/NIGHT.md`.
+- The session "Extra agents setup" (`local_14e7eea8-3c14-4e23-842f-57c0da95a2b2`) builds **H6, the porch**, in the same folder. Its files: `game/src/goat/porch/**`, `garden.gd`, `openings.gd`, `t_porch.gd`, shaders `porch_*` and `snow_*`, small hooks in `props.gd`, `toy_body.gd`, `visible_rooms.gd`, `light.gd`, `cat_body.gd`, `cat_camera.gd`, `prints.gd`, `grains.gd`. Commit only your own paths, never `git add game`. Its log entry lies below STATE in `docs/briefs/H6.md`, take it over into `docs/LOG.md`.
+- Neither session could start new sessions (the app refuses it). Only a message of the user can.
 - The browser version is a version of its own: folder `browser/`, branch `browser`. `game/` on `main` is never changed for it. The game that the user knew is the tag `windows-2026-12-24`.
-- The old session `91083bab` only keeps its agents alive (H1 H2 H7 H8 H9 in `game/`, W1 W2 in `browser/`), the test desk, and until about 21:40 a watcher (`shots/m/w_move.sh`) that moves commits "W1:" and "W2:" from `main` to `browser`. At 20:54 both browser agents had moved, and `game/` was free of browser code.
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -62,23 +48,13 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 - A bad landing is a trick of its own. Nothing is ever punished, nobody is hurt.
 - Every package owns its files. Packages talk through `Bus` signals and `cat.launch flop ride`.
 
-## Current state (20:57)
-Everything is committed step by step. The seven agents run as workflows inside of session `91083bab`. While it is open, start none of them a second time. When it is closed, or they have changed nothing for 20 minutes, they were cut off: their work lies in the commits, in open files and in STATE of their briefs.
-
-| Package | What | State |
-|---|---|---|
-| **W1 W2** | **the browser version**, `browser/`, brief `browser/docs/briefs/W1.md` | baked pack (textures, meshes, light), sounds without compute shaders, page and export script are written. Whether it runs in Chrome is not reported yet, STATE is still empty. Not published |
-| H1 | the man in the chimney | whole night playable, the nine findings of Astra repaired (`5753234`), after the build that the user has |
-| H2 | camera and papers | camera done, papers at work |
-| H7 H8 H9 | pet camera; office; ball and toilet | built, last tests |
-| H3 H4 G11 | small things; two hands and a house that remembers; can and three o'clock | built, ten findings of Astra repaired. `t_gadgets` 37 of 41. Missing: LOG, TASKS |
-| P2 P3 P5 | whole game played | done, six findings of Astra repaired. Old tests: `docs/reviews/desk_first.md`, nine small repairs open |
-| not begun | J4 (join), P4 (speed), H6, H5, G10, G14, G12, G13 | order in `docs/briefs/NIGHT.md` |
-
-- Builds: `build/Housecat/Housecat.exe` is `c45f918` with the chimney man. It starts and plays; its test `t_demo` ran out of its 90 s on the full computer before the end, so run `LIMIT=240 bash tools/play_build.sh` once more. `build/Housecat_prev` is the one before.
-- Everything until 20:30 is on GitHub. Push after every hour of work: `bash tools/push.sh` (main session only, it also works when name lookup fails).
-- First look with the browser renderer (`--rendering-method gl_compatibility`, log `shots/gd_web_gl.log`): the game starts, shaders with premultiplied alpha do not compile there (`'premul_alpha' : undeclared identifier`).
-- The visitor comes in the first night of play on 24 to 26 December, from 21:30 of the game. A new life begins at 7:12, one hour is one minute.
+## Current state (25 December, 04:45)
+- **Browser version: online, smooth, picture right.** It has the game of main up to `8e83be6` (merge `110c689`: H1 H2 H7 H8 H9 and the first repairs of J4). First visit with three other games beside it: ready after 60 to 63 s with download, 36 to 55 pictures per second, no slow shader, `web/play.js` `RESULT ok`.
+- Not seen in a picture yet: Robin's face after the last repair of the hair (no lines over the coat any more, the face was not in view).
+- Repaired tonight: black marks (the engine hands over 1 of 4 packed numbers, `browser/web/warm.js`), the cat that vanished on the run, lines from the hair down over Robin's face.
+- **Main game: J4 (join) is half done.** Finished: check, boot, merge into the browser version, log of H3 H4 G11, and these are green again: running flop, bubble wrap, baguette, paper roll, elastic line, shins, office chair, call of Mum, saved secrets, stare, rubber cat. Real faults that were repaired in the game: spark on a broken thing (script error), paws between two bubbles, limp cat on the carpet, toaster help, paper roll, grains, catnip drawer, dissolving cat.
+- **Windows build: `build/Housecat/Housecat.exe` is `8c68a84` (25 December, 04:42)**, `tools/play_build.sh` `RESULT ok, 4 passed`. `build/Housecat_prev` is the one of 24 December, 19:37 (its cache fault is repaired in the new one).
+- All old tests of `e1d096b` run at the desk, the answer comes into `docs/reviews/desk_j4.md` (it may stop when this session closes). What it says about the tests named above is out of date.
 
 Run and test (Git Bash, from the project folder):
 ```
@@ -90,10 +66,18 @@ bash tools/desk_all.sh '^(a_bite|a_stunt) ' teeth                               
 bash tools/export.sh && bash tools/play_build.sh                                 # Windows build
 ```
 
-## Next 3 steps
-1. The browser version: `docs/briefs/NIGHT.md`, part 1 (runs in Chrome, published, smooth).
-2. The main game: the table in `docs/briefs/NIGHT.md`, part 2, a new session for each task, first J4 (join and test what the old agents have left).
-3. The message for the morning: part 3 there.
+## Next steps
+1. J4, what is left (`docs/briefs/J4.md`):
+   - `t_run` ended with exit 139 (crash) in a run without a window, after "a run that goes on at bedtime". Run it with a window.
+   - `t_toys --only=toaster` (give it 320 s): the first landing is green, but only 29 of 36 throws end on the cupboards (34 are asked for). All misses come when the stick is moved 0.4 to 0.5 s late: H2 throws the cat farther out (`OUT` 0.95, before 0.6). Holding it away from the wall made it worse (26) and is taken back. Try `OUT` 0.75.
+   - `t_mind --only=scenes --list=spared`: Robin pets the cat instead of being grateful.
+   - `t_props`: an orange or a pen moves 3 to 15 mm when woken up; blind only: old puddle, ball through the wall (`--only=push,wet`).
+   - `t_use --only=knead` is red blind and green with a window. `t_goat --only=walls`, "an aimed jump", is red in two of ten runs.
+   - `t_social`, `t_hours`, `t_human_way --only=map`, `t_roll` (third jet), `t_exit` on the newest commit.
+   - Then all old tests again: `bash tools/desk_all.sh . j4b` (about two hours).
+2. Ten minutes of play in the browser version with sound, a saved life after a reload on the public page, Firefox.
+3. `docs/briefs/NIGHT.md`, part 2: H6 is at work, then G10, H5, G14, G12, G13, P4 (speed, needs the computer alone).
+4. After each package: `git merge main` in `browser/`, then `FIRST=1 bash tools/export_web.sh`, `bash tools/shaders_web.sh`, `node web/shader_join.mjs`, `web/play.js`, look at the pictures, `bash tools/publish_web.sh build/web`.
 
 ## Files
 `docs/DESIGN.md` what the game is. `docs/ARCHITECTURE.md` how the parts fit. `docs/TASKS.md` the board. `docs/LOG.md` the diary with all lessons. `docs/briefs/` one brief for each task, `COMMON.md` the rules for every agent. `docs/plans/` the plans and the scripts that start the agents. `game/src/goat/` the nonsense layer. `game/tests/` one test for each part, `bench.gd` is their base.
@@ -119,6 +103,10 @@ Used: `workflow-authoring`, `codex-delegate`, `session-handoff`, `resume-after-a
 At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictures per second, evening kitchen 87, falling tree 69, two gifts at once 64 with one picture of 64 ms. Compare only with `QUIET=1`, old and new directly one after the other.
 
 ## Known errors
+- `t_*: exit 124` with only the first line in the log: the game did not get past its start within the time, the computer was full. Give it 200 to 300 s. The time of `tools/side.sh` counts only the play, not the wait.
+- `THE PAGE HAS CRASHED (memory?)`: once while the shaders were recorded beside three games, not seen again.
+- `t_toys2 --only=soap,rug,lamp` with `--mind` is red now and then, because Robin stands in the way. Use the modules of `tools/desk_all.txt`.
+- The camera turns to a better side by itself (H2). A test sets `World.cam.yaw` right before it presses "forward", not before a pause.
 - White walls in the browser, no error: pictures of `web_pack` were imported (`.ctex`) and not kept. Repaired in `tools/export_web.sh` (`e067e2b`).
 - `Cannot call method 'storage_buffer_create' on a null value`, `Invalid access to property or key 'material_override' on a base object of type 'Nil'`, `Out of bounds get index '0' (on base: 'Array[MeshInstance3D]')`: a test without a window found no finished cat in `user://cache`. `tools/gd.sh` then runs it once with a window. Red checks beside such lines say nothing.
 - `(the queue does not answer, this test was NOT played)`: python did not start for ten minutes (no memory), or `tools/turn.py` is broken: `bash tools/t_turn.sh` shows it.
@@ -146,4 +134,4 @@ At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictu
 - The dots at the edge of the sunlight on the floor come from the soft shadow of the sun. Better quality costs 2.8 ms in a window of 1280 x 720, so it stays.
 
 ## Open questions for the user
-None. Nothing waits for an answer.
+None waits for an answer. For the user to do: sign in to Gemini again ("Authentication required"), free the disk of the HP mini (0.1 GB left, so it cannot help), and start a new session.

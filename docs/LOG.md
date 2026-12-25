@@ -1,5 +1,12 @@
 # Diary (newest first)
 
+## 2026-12-25, J4 the evening of the 24th is joined (first half)
+- H1 H2 H7 H8 H9 play together, `check.sh` and `t_boot` are ok, the Windows build `8c68a84` starts and plays, and the browser version has the same game.
+- Faults of the game that the old tests found: a spark asked a thing that had just broken (script error), a paw between two bubbles burst only one, a limp cat that slid on the carpet burst none, the paper roll never came to its end, a rubber cat never came to rest, heaps of grains lost their number, the drawer of the catnip could be gone.
+- Many red lines were the tests: Robin had breakfast instead of sitting down at the desk, the camera turned the view before the run, a throw and a flop in the same moment, tests with Robin that are meant without.
+- Tools: three tests without a window at once, `FIRST=1` in the tools of main, a quiet bench no longer waits for itself.
+- Not solved: the toaster (29 of 36 throws land on the cupboards, 34 are asked for), a crash of `t_run` without a window, the list in `HANDOFF.md`.
+
 ## 2026-12-25, the browser version is online (night shift, branch `browser`, folder `browser/`)
 - https://housecat-game.netlify.app, public, the code stays private. `game/` here was not changed for it. Everything about it stands in `browser/docs/`.
 - It stood still for minutes at first: Chrome on Windows translates each shader for Direct3D, 1 to 15 s each. Now the page prepares all of them side by side during the download, in the context of the game itself.
