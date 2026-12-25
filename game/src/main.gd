@@ -7,6 +7,7 @@ const TIMES := "user://boot_times.json"
 
 var loading: Node                ## has tell(share: float, words: String) and finish()
 var timings := {}
+var _before := Time.get_ticks_msec()
 
 
 func _ready() -> void:
@@ -16,8 +17,8 @@ func _ready() -> void:
 	if World.is_test:            # a locked or dark screen must not slow a test down
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		Engine.max_fps = int(World.arg("fps", "60"))
-		if not World.args.has("show"): get_window().position = Vector2i(12000, 300)      # outside the screens, a person works on this computer
-	elif DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS):          # override.cfg hides the windows of tests, a person wants to see the game
+		if not World.args.has("show") and not WebPage.here: get_window().position = Vector2i(12000, 300)      # outside the screens, a person works on this computer
+	elif not WebPage.here and DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS):          # override.cfg hides the windows of tests, a person wants to see the game
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, false)
 		get_window().move_to_center()
 		get_window().grab_focus()
@@ -49,6 +50,10 @@ func _boot() -> void:
 		await s.run.call()
 		timings[s.name] = (Time.get_ticks_usec() - t0) / 1e6
 		done += known.get(s.name, 0.3)
+	if World.web or World.args.has("times"):       # what the start costs, the slowest first
+		var slow := timings.keys()
+		slow.sort_custom(func(a: String, b: String) -> bool: return timings[a] > timings[b])
+		print("start: %.1f s in %d steps, engine and scripts before that %.1f s. %s" % [timings.values().reduce(func(a: float, b: float) -> float: return a + b, 0.0), steps.size(), _before / 1000.0, ", ".join(slow.slice(0, 14).map(func(n: String) -> String: return "%s %.1f" % [n, timings[n]]))])
 	loading.tell(1.0, "Ready")
 	await get_tree().process_frame
 	loading.finish()
@@ -64,7 +69,10 @@ func _known_times() -> Dictionary:
 
 
 func _make_loading() -> void:
-	if ResourceLoader.exists("res://src/ui/loading.gd"): loading = load("res://src/ui/loading.gd").new()
+	if WebPage.here:
+		loading = load("res://src/ui/loading_page.gd").new()
+		add_child(WebPage.new())
+	elif ResourceLoader.exists("res://src/ui/loading.gd"): loading = load("res://src/ui/loading.gd").new()
 	else: loading = PlainLoading.new()
 	add_child(loading)
 

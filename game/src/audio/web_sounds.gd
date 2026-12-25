@@ -8,7 +8,8 @@ extends Node
 
 const FILE := "sound.bin"
 const RATE := 32000                            ## of the bank and the music
-const SPEECH := 22050
+const LOW := 22050                             ## of everything longer than three seconds: wind, water, machines
+const SPEECH := 14000
 const MOST := 3                                ## versions of a sound, instead of up to 14
 const STEPS := 4                               ## of what is heard all the time
 const BARS := {Band.SNEAK: 16, Band.WALK: 24, Band.SWING: 32, Band.FRANTIC: 24, Band.NIGHT: 16}
@@ -29,7 +30,7 @@ static func open(bank: Bank) -> bool:
 	for n: StringName in head.bank:
 		var list := []
 		for t: Array in head.bank[n]:
-			list.append([_wav(f.get_buffer(t[0]), t[1], RATE, false), t[2]])
+			list.append([_wav(f.get_buffer(t[0]), t[1], t[3], false), t[2]])
 			bank.bytes += t[0]
 		bank.takes[n] = list
 	for l: Array in head.lines:
@@ -158,10 +159,12 @@ static func _bake(y: Synth) -> void:
 	for n: StringName in Sfx.bank.takes:
 		var list := []
 		var all: Array = Sfx.bank.takes[n]
-		for i in mini(all.size(), STEPS if String(n).begins_with("step_") or String(n) in ["lick", "lap", "key", "bell"] else MOST):
+		var long: float = all[0][0].get_length()
+		var rate := LOW if long > 3.0 else RATE
+		for i in mini(all.size(), STEPS if String(n).begins_with("step_") or String(n) in ["lick", "lap", "key", "bell"] else (MOST if long < 1.4 else 2)):
 			var w: AudioStreamWAV = all[i][0]
-			var q := _press(w.data, 44100, RATE, false)
-			list.append([q.data.size(), roundi(q.get_length() * RATE) if w.loop_mode != AudioStreamWAV.LOOP_DISABLED else 0, all[i][1]])
+			var q := _press(w.data, 44100, rate, false)
+			list.append([q.data.size(), roundi(q.get_length() * rate) if w.loop_mode != AudioStreamWAV.LOOP_DISABLED else 0, all[i][1], rate])
 			data.append(q.data)
 			sizes.bank += q.data.size()
 		head.bank[n] = list

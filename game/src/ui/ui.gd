@@ -72,7 +72,7 @@ func _fit() -> void:
 
 ## Full screen and vsync as the player wants it. Tests have their own window.
 static func use_screen() -> void:
-	if World.is_test: return
+	if World.is_test or WebPage.here: return
 	var full: bool = Cfg.v("video/fullscreen")
 	var now := DisplayServer.window_get_mode()
 	if full and now != DisplayServer.WINDOW_MODE_FULLSCREEN: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
