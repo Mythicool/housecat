@@ -1,16 +1,25 @@
-# Handoff: Housecat (written 2026-12-24, 23:45, session `91083bab`; the night shift may be further, see `git log`)
+# Handoff: Housecat (written 2026-12-25, 02:55, by the night shift lead)
 
 **Play it in the browser: https://housecat-game.netlify.app** (public since 25 December 2026; page of `e73dfaf` since 02:28; the code stays private). Publish again: `cd browser; bash tools/publish_web.sh build/web_try`.
 
 **The project lives in `F:\CLAUDE PROJECTS\housecat`**, and since 19:40 also at `github.com/Mythicool/housecat` (private, branch `main`). Start new sessions in the F: folder and say: *Read HANDOFF.md and continue.* `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
 
 ## Who leads now
-- **State of the night shift, 25 December, 02:35: the browser version is online and playable.** Public link, first visit: ready after 76 s (21 s of it download), no standstill for shaders any more (0.4 s in all), longest picture 0.23 s, `web/play.js` ends with `RESULT ok`. **Only the speed is missing: 10 to 13 pictures per second on the full computer, goal 30.**
-- Where the time goes (public page, `t_browser --only=speed`): a picture 71 ms, with everything at rest 19 ms, so 52 ms are scripts and physics, not drawing. `t_browser --only=scripts [--walk]` is a stopwatch for every script. Committed, not yet proven in Chrome: 30 steps of physics a second, and no invalid numbers in the shaders (black blotches on the cat, only in Chrome).
-- Still open: the cat is not drawn in the walking picture of `web/play.js` (`4_walk.jpg`, only its shadow; `cat_camera.gd` `_fade_cat` hides it when the eye is within 0.13 m).
+- **State, 25 December, 02:55: the browser version is online and playable.** Public link, first visit: ready after 76 s with download, no standstill for shaders, longest picture 0.23 s, `web/play.js` ends with `RESULT ok`. **Only the speed is missing: 10 to 13 pictures per second on the full computer, goal 30.**
+- **The brake is found (`web/draws.js`): the engine bends the bodies of cat and Robin into a buffer (transform feedback) and draws from it, Chrome needs 52 ms of each picture for that, 44 of them for the coat.** Repair, committed on `browser` but not yet seen in Chrome: `WebBones` (`src/core/web_bones.gd`, `shaders/web_bones.gdshaderinc`), the shaders bend the points themselves, bones lie in a small picture. A chain runs since 02:52: export into `build/web_fix`, list of shaders, a visit. Results: `build/export_fix.txt`, `shots/play.txt`, `shots/play/sheet.jpg`.
+- Already in that version as well: 30 steps of physics a second, two questions of the engine answered by the page (`web/warm.js`), which waited for the graphics card.
+
+### Next, exactly
+1. Look at `browser/shots/play.txt` and `shots/play/sheet.jpg`: do cat and Robin stand right (own bones), how many pictures per second? When the bodies are wrong: `bend_bones`, order of the rows, `BONE_INDICES`.
+2. Good: `cd browser; FIRST=1 SKIP=test bash tools/export_web.sh` (bakes what is old), `bash tools/shaders_web.sh`, `TAG=play WIDE=300 LINES_MAX=200 bash tools/browser.sh --time=300 < web/play.js`, `bash tools/publish_web.sh build/web`, play the public link with `--url=https://housecat-game.netlify.app/`.
+3. **Black marks along the middle of the back of the cat, only in Chrome** (`3_begin.jpg`), not in the Windows engine with the same renderer. The `0.0 / 0.0` in the shaders was not the reason. Perhaps gone with the own bones, else look at the seam of the fur mesh.
+4. **No cat in the picture while it walks** (`4_walk.jpg`, twice): `cat_camera.gd` `_fade_cat` and `_show_cat`, at few pictures per second the eye may be inside of the cat.
+5. Next brakes after the bones (`web/passes.js`, ms per picture): the lamp picture 7, `bufferData` 9, twelve `texImage2D` of 256 x 1 with 4, the small pictures of the light 8. Then the ten minutes of the bot, sound and saved life on the public page.
+6. Then J4 (`docs/briefs/J4.md`, H2 and H9 may have ended by now, `docs/reviews/end_reports.md`), and the table in `docs/briefs/NIGHT.md`.
+- For the user in the morning: Gemini needs a sign-in; the lead could not start sessions of its own (Remote Control).
+
 - What was learned about shaders in Chrome: prepare them in the context of the canvas of the game (`web/warm.js`), a context of its own does not help. The engine makes a general version of every surface that it never draws, they get a stand-in. After each change of a shader: `bash tools/shaders_web.sh`.
 - The lead cannot start sessions (the app refuses it while the user is on Remote Control, because this session was started by another one). Briefs for two sessions lie ready: `browser/docs/briefs/W3.md` (speed, picture). W1 and W2 have ended, an unfinished step of W1 is on the branch `browser-light-step`.
-- Way to a new version: `cd browser; FIRST=1 SKIP=test bash tools/export_web.sh`, `bash tools/shaders_web.sh`, `TAG=play bash tools/browser.sh --time=400 < web/play.js`, look at `shots/play/`, `bash tools/publish_web.sh`, play the public link (`--url=https://housecat-game.netlify.app/`).
 - **After that:** 30 pictures per second (the processor is the limit, 18 on the full computer), measure on a calm one: `QUIET=1`.
 - `FIRST=1` puts a run to the front of the line of tests. All exports of the page belong to the lead. Notes between the agents: `browser/docs/reviews/open_faults.md`.
 - Main game: H1 has ended (`3f842ab`, all green, open ends in `docs/briefs/H1.md`). H7 and H8 have ended too, J4 has a brief and waits for H2 and H9; end reports: `docs/reviews/end_reports.md`. A new Windows build is due: the one of 19:37 has a cache fault that is repaired since. Gemini needs a sign-in by the user ("Authentication required"): into the message of the morning.
