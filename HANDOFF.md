@@ -1,6 +1,6 @@
-# Handoff: Housecat (final, written 2026-12-24, 16:30, after the move to drive F:)
+# Handoff: Housecat (written 2026-12-24, 20:00, session `91083bab` in F:)
 
-**The project lives in `F:\CLAUDE PROJECTS\housecat` now** (wish of the user, 2026-12-24). Start new sessions there and say: *Read HANDOFF.md and continue.* A session "Housecat: orchestrator on drive F:" was prepared, but its setup did not finish: only the user can start it, or open a new one in the folder. `D:\CLAUDE PROJECTS\housecat` is only a link to it, so old paths still work. Never delete the D: folder with a recursive command, it would reach through the link. A copy of the old state lies in `D:\CLAUDE PROJECTS\_housecat_old_copy` until the game has been proven from F:.
+**The project lives in `F:\CLAUDE PROJECTS\housecat`**, and since 19:40 also at `github.com/Mythicool/housecat` (private, branch `main`). Start new sessions in the F: folder and say: *Read HANDOFF.md and continue.* `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -27,6 +27,9 @@ What that means: a Godot 4.7.2 game for Windows. The house stays real, and the c
 | Length of a day | 24 minutes, naps make time fly |
 | "No assets" | Said twice by the user: everything is code, no image, sound, model or font file anywhere in the project. Results made by the code may be kept on disk |
 
+- 2026-12-24, 18:22: "continue from handoff. get at least 2 od the 4 aetra agents running. codex and gemini and yourself can thread the testing to get it done faster". Read as: at least two builders (Claude) and at least two agents of Codex Astra, tests shared by Codex, Gemini and the main session.
+- 2026-12-24, 19:35: "**push this project to github and make it playable online**". The newest and most important wish. Chosen for the user: the code is private like all their repositories (every commit carries their real mail address, so never make it public without asking and rewriting), only the playable page becomes public.
+
 ## Decisions of the nonsense layer
 The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemini 4 Neon, Gemini 4 Carbon, Claude) that lie beside it. The important ones:
 - One real body for the limp cat, no chain of joints: joints explode, and the fur follows the bones.
@@ -34,46 +37,36 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 - A bad landing is a trick of its own. Nothing is ever punished, nobody is hurt.
 - Every package owns its files. Packages talk through `Bus` signals and `cat.launch flop ride`.
 
-## Current state
-- **The game, rounds one and two of the nonsense (G0 to G8) and the first ten minutes (P1) are done.** Every known bug of the reviews is repaired.
-- **Only H1 works now** (the man in the chimney, since 16:28, started by the old session `228c7ddb` with `build.js`): do not start H1 a second time, it writes its report into `docs/LOG.md` and its STATE into `docs/briefs/H1.md`. When it has made no commit and changed no file for 20 minutes, it was cut off: then go on with it. All other agents were stopped at 16:20 for the move, at 83 percent of the five-hour window (it renews at 19:30). Their work is committed step by step, and about 40 files with open changes are their last, unproven work: each belongs to the package in the table. Each brief has a STATE at its end.
+## Current state (20:00)
+Everything is committed step by step. Agents run as workflows inside of session `91083bab`; when that session is closed they are cut off, their last work then lies in the files and in STATE of their briefs.
 
-| Package | What | Script | State |
-|---|---|---|---|
-| P2 P3 P5 | whole game played, repairs (STATE in `docs/briefs/G9.md`) | `play_all.js` | nearly done, only last tests were missing |
-| G11 | the cat that is there when a can opens, three in the morning | `build.js` | nearly done |
-| H1 | **the man in the chimney**, wanted for the evening of 24 December | `build.js` | first version in `3175c22`: comes, is stuck, is pulled out, whispers, hides from Robin, lays presents, goes. Looks very good. Cap, sack, list, present for the cat, morning: open |
-| H3 H4 | paper bag, label, bubble wrap; Robin has only two hands, the house remembers | `build.js` | first versions of nearly all parts |
-| H7 H8 H9 | the pet camera; the office; exercise ball and toilet | `build.js` | begun at 15:55. `src/goat/office/copier.gd` (H8) and `src/goat/replay/pet_cams.gd` (H7) are half written and do not compile |
+| Package | What | State |
+|---|---|---|
+| **W1 W2** | **the browser version** (`docs/briefs/W1.md`, plan of Astra `docs/plans/W_codex.md`) | begun at 19:45. W1 picture, W2 page, sound, start, `tools/export_web.sh`. Agents do not publish, the main session does |
+| H1 | the man in the chimney | whole night playable with keys, build of `c45f918`. Nine findings of Astra (`docs/reviews/round_four_codex_H1.md`, three serious) are with its agent |
+| H2 | camera and papers | at work, camera done (`d385cfd`) |
+| H7 H8 H9 | pet camera; office; ball and toilet | nearly done, each with a test |
+| H3 H4 G11 | small things; two hands and the house that remembers; can and three o'clock | built. Ten findings of Astra repaired. `t_hours` 26 ok, `t_social` begun, `t_gadgets` 37 of 41 (open: bubble wrap "48 bubbles", "a walk", "a limp cat", baguette sweeps the table). Missing: entries in LOG, rows in TASKS |
+| P2 P3 P5 | whole game played, repairs | done, six findings of Astra repaired (`round_four_codex_P.md`). Their old tests run on the desk, answer `docs/reviews/desk_first.md` |
+| not begun | H6 (porch and snowball), H5 (visitors), G10 G14 G12 G13, **P4 speed** | |
 
-- **Round four is planned** (`docs/plans/H_PLAN.md`, joined from Codex, Gemini and Claude), all briefs exist (`docs/briefs/H1.md` to `H9.md`) and are checked by Codex (`docs/plans/H_check_codex.md`, `G_check3_codex.md`). Not begun: **H2** (camera and papers, very important, needs that P2 has ended), **H6** (porch and snowball), **H5** (visitors, needs H1), G10, G14, G12, G13.
-- Not done: **P4, speed and build** (nothing was measured with `QUIET=1` since round one).
-- Builds: `build/Housecat/Housecat.exe` (see `version.txt` beside it), `build/Housecat_prev` (the one before), `build/Housecat_round_one` (`e28577c`). The visitor comes in the first night of play on 24 to 26 December, from 21:30 in the game, `--visitor` starts it in a test.
-- While a person plays the finished game, all tests wait (`wait_person` in `tools/env.sh`, for up to 25 minutes).
+- Builds: `build/Housecat/Housecat.exe` (`version.txt` beside it), `build/Housecat_prev` the one before.
+- The visitor comes in the first night of play on 24 to 26 December, from 21:30 of the game. A new life begins at 7:12, one hour is one minute.
 
 Run and test (Git Bash, from the project folder):
 ```
-bash tools/check.sh                                              # all scripts
-TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_boot   # the game starts with all modules
-TAG=x bash tools/gd.sh 90 --resolution 1280x720 -- --auto=t_goat   # shared base of the nonsense
-bash tools/export.sh && bash tools/play_build.sh                 # Windows build from the last commit
+bash tools/check.sh                                                              # all scripts
+BLIND=1 TAG=x bash tools/gd.sh 120 -- --auto=t_boot --ui --mind                  # no window, a quarter of the memory, no false reds
+W=$(bash tools/copy.sh)                                                          # clean copy of the last commit, then $W/tools/gd.sh or side.sh
+bash tools/desk_run.sh                                                           # the test desk (background): Codex and Gemini
+bash tools/desk_all.sh '^(a_bite|a_stunt) ' teeth                                # old tests, in pieces
+bash tools/export.sh && bash tools/play_build.sh                                 # Windows build
 ```
-Tests have no mind and no screen without `--mind` and `--ui`.
 
-## Next steps
-1. `cd "F:/CLAUDE PROJECTS/housecat"`, `bash tools/check.sh`, `git status --short`. Files without a commit are the last work of the stopped agents. Do not throw them away.
-2. **Open the test desk**, in the background: `bash tools/desk_run.sh > shots/.desk_log.txt 2>&1`. The user wants the tests to be done by Codex and Gemini.
-3. **Start the builders again, about ten at once.** Workflow tool:
-   - `scriptPath` `docs/plans/workflows/build.js`, `args` `{"only": ["H3", "H4", "H7", "H8", "H9", "G11"], "goon": true, "others": "H1 (src/goat/visitor), P2, P3 and P5 in their last tests"}`.
-   - `docs/plans/workflows/play_all.js`, `args` `{"only": ["P2", "P3", "P5"], "goon": true}`.
-   - When P2 has ended: `build.js` with `{"only": ["H2", "H6"]}` (H2 is very important: camera and papers hide half of the jokes). Then `H5` after H1, `G10`, `G14`, `G12`, `G13`.
-4. All old tests once an hour: `bash tools/desk_all.sh` in the background, the answer is `docs/reviews/desk_all.md`. It has not run yet.
-5. After every hour of building: `bash tools/export.sh && bash tools/play_build.sh`, so that the user always has something new to play.
-6. **P4 alone** (speed): `play_all.js`, `args` `{"only": ["P4"]}`.
-7. The game has started from F: (`t_boot` and `t_demo` ok in the build of `f79e05c`). So the user can delete `D:\CLAUDE PROJECTS\_housecat_old_copy`.
-The board `docs/TASKS.md` says what is done. Each brief ends with STATE.
-
-Test only in a clean copy while agents work, or their half written files make tests fail: `git archive <commit> game tools | tar -x -C <folder>`, import it once (`Godot --headless --path <folder>/game --import`), then a junction `<folder>/shots` to `shots` of the project, so that all tests share the three places.
+## Next 3 steps
+1. **The browser version online**: read STATE of W1 and W2, run `bash tools/export_web.sh`, look at it in Chrome, then publish `build/web/` with the skill `netlify-deploy` (and `netlify-badge-off`), name without personal data. The user has asked for it, no further question is needed. Then send the link.
+2. Start the agents again that were cut off: Workflow tool, `scriptPath` `docs/plans/workflows/build.js`, `args` `{"only": ["W1", "W2"], "goon": true, "others": "..."}`, the same for H1 H2 H7 H8 H9. At most seven at once, five is better: the processor is the limit.
+3. Join: `desk_all.sh` on the last commit, repair, build, push (`git push`, only the main session). Then H6, H5, G10, G14, and P4 alone.
 
 ## Files
 `docs/DESIGN.md` what the game is. `docs/ARCHITECTURE.md` how the parts fit. `docs/TASKS.md` the board. `docs/LOG.md` the diary with all lessons. `docs/briefs/` one brief for each task, `COMMON.md` the rules for every agent. `docs/plans/` the plans and the scripts that start the agents. `game/src/goat/` the nonsense layer. `game/tests/` one test for each part, `bench.gd` is their base.
@@ -95,6 +88,9 @@ Used: `resume-after-account-switch`, `codex-delegate`, `workflow-authoring`, `se
 At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictures per second, evening kitchen 87, falling tree 69, two gifts at once 64 with one picture of 64 ms. Compare only with `QUIET=1`, old and new directly one after the other.
 
 ## Known errors
+- **Memory**: a game with a window reserves 3 GB. With several of them the page file on C: grew from 6.5 to 12.7 GB, C: had 0.65 GB left and Codex died with `memory allocation of 3702784 bytes failed`. Now each test waits until there is room (`tools/room.py`, `_room` in `tools/env.sh`). Look at `python tools/room.py` (MB of memory, MB on C:).
+- Gemini: `error: invalid model selection (--model "gemini-4-neon-medium"...) is not recognized`. Seen at 19:20 on the full computer, `agy models` says `timed out waiting for available models`. At 18:26 the same call worked. Try again when the computer is calm.
+- A folder in `build/copies` that is still being made gives `Failed to load script "res://src/audio/sfx.gd"`. Take the path that `tools/copy.sh` prints, never the newest folder.
 - New session in `F:\CLAUDE PROJECTS\housecat`: `This session never started: its setup did not finish.` Seen on 2026-12-24, 16:26. Probably the app wants the approval of the user for the new folder (guess).
 - Workflow tool in a session that was started in the D: folder: `scriptPath must be a script path this tool returned, or a file you can already read`. It does not follow the link. In a session of the F: folder it works, else pass the script inline.
 - `t_visitor` was not run in the finished build, and the whole night of the visitor was not played by a person.
