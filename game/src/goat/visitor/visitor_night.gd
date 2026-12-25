@@ -11,7 +11,8 @@ extends Node
 signal beat
 
 const FROM := 21.5
-const EMBERS := 0.24             ## of the fire that he has put out: a little light for his boots
+const GLOW := 0.9
+const EMBERS := 0.13             ## of the fire that he has put out: a little light for his boots
 const MOST := 290.0              ## seconds from his first boot to his last crawl
 const LAST := 365.0              ## whatever happens: then he is gone
 const PATIENCE := 180.0          ## he hangs there. Then he falls out by himself
@@ -55,6 +56,7 @@ var _on_back := false
 var _run := 0
 var _look := 0.0
 var _boots: Array[Node3D] = []
+var _glow: OmniLight3D
 var _dress: Node3D               ## what he hides under
 var _rng := RandomNumberGenerator.new()
 var _bells := -1
@@ -272,7 +274,10 @@ func _eye(dt: float) -> void:
 	var way := to - c.global_position
 	if stage == &"out" or Vector2(way.x, way.z).length() < 0.6 or Vector2(way.x, way.z).length() > 9.0: return
 	var off := wrapf(atan2(-way.x, -way.z) - eye.yaw, -PI, PI)
-	if absf(off) > 0.35: eye.yaw += clampf((off - signf(off) * 0.30) * 0.9, -0.8, 0.8) * dt * smoothstep(2.0, 3.0, eye._quiet)
+	if stage in [&"stuck", &"cork"]:             # beside the cat and not behind it: it would sit before the only thing that there is to see
+		off -= 0.34 * (signf(off) if off != 0.0 else 1.0)
+		eye.yaw += clampf(off * 0.9, -0.6, 0.6) * dt * smoothstep(2.0, 3.0, eye._quiet)
+	elif absf(off) > 0.35: eye.yaw += clampf((off - signf(off) * 0.30) * 0.9, -0.8, 0.8) * dt * smoothstep(2.0, 3.0, eye._quiet)
 
 
 # =====================================================================  he comes
@@ -447,6 +452,13 @@ func _he_in_chimney() -> void:
 	he.stepped.connect(func(_i: int, at: Vector3) -> void: soot.step(at, he.yaw))
 	MoverLamps.add(he.body, World.SEE_HUMAN, 0.9)
 	_boots.clear()
+	_glow = OmniLight3D.new()                    # black boots in a black hole: the embers below them have to show what kicks there
+	_glow.light_color = Color(1.0, 0.56, 0.26)
+	_glow.omni_range = 1.5
+	_glow.shadow_enabled = false
+	_glow.light_energy = 0.0
+	World.stage.add_child(_glow)
+	_glow.global_position = _hearth(0.10, 0.62, 0.20)
 	for i in 2:
 		var n := Node3D.new()
 		n.name = "Boot%d" % i
@@ -1012,7 +1024,11 @@ func _undress() -> void:
 		he.motion.crouch = Vector2.ZERO
 
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	if is_instance_valid(_glow):
+		var on := stage in [&"stuck", &"out", &"cork"]
+		_glow.light_energy = lerpf(_glow.light_energy, GLOW * (0.88 + 0.12 * sin(_time * 7.0 + 2.0 * sin(_time * 2.3))) if on else 0.0, 1.0 - exp(-dt * 3.0))
+		_glow.visible = _glow.light_energy > 0.01
 	if hidden == &"lamp" and is_instance_valid(_dress) and is_instance_valid(he):
 		_dress.transform = Transform3D(Basis(he.motion.rig.head), he.motion.rig.head_at + Vector3.UP * 0.05)
 
@@ -1307,6 +1323,8 @@ func _finish() -> void:
 	if is_instance_valid(sack): sack.queue_free()
 	sack = null
 	_on_back = false
+	if is_instance_valid(_glow): _glow.queue_free()
+	_glow = null
 	for b in _boots: if is_instance_valid(b): b.queue_free()
 	_boots.clear()
 	if is_instance_valid(he):
