@@ -524,7 +524,13 @@ func _process(dt: float) -> void:
 
 # =====================================================================  the saved life
 
-func pack() -> Dictionary: return {"brought": brought, "stage": String(stage), "at": Gadgets.place(bag) if not on else []}
+func pack() -> Dictionary:
+	var at := Gadgets.place(bag)
+	if on:                                           # it lies beside the cat when the life goes on
+		var q := Quaternion(Vector3.UP, _yaw) * Quaternion(Vector3.RIGHT, PI * 0.5)
+		var p: Vector3 = World.cat.global_position + Vector3.UP * (PropShapesGadgets.BAG.z * 0.5 + 0.005)
+		at = [p.x, p.y, p.z, q.x, q.y, q.z, q.w]
+	return {"brought": brought, "stage": String(stage), "at": at}
 
 
 func unpack(d: Dictionary) -> void:

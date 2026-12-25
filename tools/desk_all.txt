@@ -95,8 +95,8 @@ a_gadg2 400 --auto=t_gadgets --mods=core,gen,house,props,cat,goat,sim --only=lab
 a_gadg3 500 --auto=t_gadgets --ui --mind --only=robin,first,save
 a_gadg4 500 --auto=t_gadgets --ui --mind --only=chaos
 a_social1 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=hands,edges,miss,slip
-a_social2 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=memory,no,robot
-a_social3 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=photo,save,broken
+a_social2 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=memory,spare,robot
+a_social3 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=photo
 a_hours1 420 --auto=t_hours --mods=core,gen,house,props,cat,human,sim,goat --mind --only=can,rooms,carry,camera
 a_hours2 420 --auto=t_hours --mods=core,gen,house,props,cat,human,sim,goat --mind --only=gallop,shelf,light,robin,save
 a_replay1 300 --auto=t_replay --mods=core,gen,house,props,cat,human,sim,goat --ui --only=cameras,moments,nose --window

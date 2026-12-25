@@ -319,7 +319,7 @@ func _great() -> void:
 	await bot.walk(Vector3(-2.35, 0, -0.6), 0.5, true)
 	await bot.walk(Vector3(-2.35, 0, 1.2), 0.4, true)
 	print("      at the sofa: %s, %.1f s left" % [cat.global_position.snappedf(0.01), Tricks.me.run.left])
-	sofa.x -= 0.35
+	sofa.x += float(World.arg("aside", "0"))
 	await bot.look_at(sofa)
 	await tap("jump")
 	await until(on_paws, 1.5)

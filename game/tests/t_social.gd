@@ -426,10 +426,11 @@ func _photo() -> void:
 	ph.unpack({})
 	await calm()
 	var spot := Vector3(-2.3, 0.02, 0.35)
+	mind.row = -1                                 # the day of Robin stands still in this test, and a part of it that has no time left lets nobody take a picture
 	for how: String in World.arg("photos", "sit,run,fall,away").split(","):
 		tricks.clear()
 		cat.teleport(spot, 0.0)
-		robin.teleport(robin.map.near(Vector3(-3.0, 0, -0.2)), 0.0)
+		robin.teleport(robin.map.near(Vector3(-3.0, 0, 2.3)), 0.0)          # nearer than 1.5 m Robin pets the cat instead
 		ph.day = 0
 		mind.love = 0.6
 		mind.patience = 0.8

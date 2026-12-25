@@ -556,6 +556,7 @@ func _begin(id: String) -> bool:
 		"ball", "jet":                           # round things (H9)
 			var b := YogaBall.now
 			if cat.global_position.y > 1.5: return false            # no room for a ball below the ceiling
+			if cat.mode == Cat.Mode.RIDE: return false              # nobody climbs from one ride onto another, the key is not offered there
 			b.fill()
 			b._put(Transform3D(Basis.IDENTITY, cat.global_position + Vector3(0.0, 0.33, 0.0)))
 			cat.global_position += Vector3.UP * 0.34
@@ -567,6 +568,7 @@ func _begin(id: String) -> bool:
 			if not cat.mode in [Cat.Mode.GROUND, Cat.Mode.FALL]: return false
 			j.calm()
 			j._lid_up()
+			if j.lid and j.lid.amount < 0.95: await bot.ticks(40)          # the first time it is shut, and it would press the cat against the tank
 			cat.teleport(j._place_of(Vector3(0, 0.4, 0)).origin, 0.0)
 			if id == "stare": j.flush(&"cat")
 			else:
