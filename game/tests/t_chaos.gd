@@ -559,7 +559,7 @@ func _begin(id: String) -> bool:
 			if World.state != &"playing": return false
 			for i in 3:
 				Bus.trick.emit(&"flip", "Flip", 120, cat.global_position)
-				await bot.ticks(20)
+				await bot.ticks(45)
 			OnceMore.me._on_run(400, [], &"living")
 			OnceMore.me.play()
 			await bot.ticks(20)
@@ -624,6 +624,7 @@ func _undo(id: String) -> void:
 		"three": Hours.me.three.stop()
 		"stare": ToiletJoke.now._no_stare()
 		"again": OnceMore.me.stop()
+		"films": cat.acts.stop()                 # the player walks away
 		"geyser": BathFlood.now.dry()
 		"asleep": cat.acts.stir()
 		"call": VideoCall.now.leave()

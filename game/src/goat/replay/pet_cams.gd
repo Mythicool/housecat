@@ -471,6 +471,7 @@ func unpack(d: Dictionary) -> void:
 	_last = null
 	_alert = 0.0
 	_stop()
+	if Television.now: Television.now.stop_films()
 	films.clear()
 	_next_id = maxi(int(d.get("next", 1)), 1)
 	shown_day = int(d.get("shown", 0))
