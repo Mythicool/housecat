@@ -15,4 +15,4 @@ while kill -0 $PID 2>/dev/null; do
 done
 [ "$R" = 0 ] && { wait $PID; R=$?; }
 clean_log "$LOG"; echo "[exit $R]"
-[ -z "$DESK" ] && echo "(New at 19:05, the memory of this computer is nearly full. 1. Everything that needs no picture: BLIND=1 before the command (gd.sh and side.sh), no window, a quarter of the memory, and the checks do not depend on the speed. 2. Files of others do not compile? W=\$(bash tools/copy.sh --with <name> <your paths below game/>), then \$W/tools/gd.sh: the last commit plus your files. 3. Old tests, long lists, films to judge and new test files: bash tools/desk.sh)"; exit 0
+[ -z "$DESK" ] && echo "(MAIN SESSION, 24 Dec, 20:50. W1 and W2: your brief docs/briefs/W1.md has a new first paragraph, read it before your next step, the browser version has a folder of its own now. H1 H2 H7 H8 H9: the browser version comes first now. Finish the part that you have in hand, commit, write STATE, and end with your report; begin no new part, new sessions go on with it. Everybody: BLIND=1 for what needs no picture, W=\$(bash tools/copy.sh --with <name> <paths>) when files of others do not compile, old tests to bash tools/desk.sh.)"; exit 0
