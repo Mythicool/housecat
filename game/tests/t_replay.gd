@@ -720,7 +720,7 @@ func _seams() -> void:
 			&"broken": c.prop.is_broken = true # reversible broken-camera fixture, no object destroyed
 			&"mouth":
 				# Put camera within the real bite reach, then hold the mouth key.
-				c.prop.global_transform = Transform3D(Basis.IDENTITY, FLOOR + Vector3(0, 0.04, -0.22))
+				c.prop.global_transform = Transform3D(Basis.IDENTITY, cat.global_position + Vector3.UP * 0.01 - cat.global_basis.z * 0.24)
 				await press("mouth", 0.05)
 				expect(await until(func() -> bool: return cat.holding == c.prop and c.prop.claimed_by == &"mouth", 2.0), "recording camera is picked up by mouth key")
 		expect(await until(func() -> bool: return not cams.rolling and cams._film == null, 5.0), "%s seam: rolling=false and no pending film within 5 s; src/goat/replay/pet_cams.gd:168" % how)

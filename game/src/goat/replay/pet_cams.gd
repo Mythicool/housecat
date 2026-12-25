@@ -14,7 +14,7 @@ const GREAT := 0.6
 const FAR := 7.5                 ## metres that a camera sees well
 const PLACES := [                ## room, place, point that it looks at, name, degrees that it looks down
 	[&"living", Vector3(0.200, 1.55, -0.050), Vector3(-2.6, 0.2, 1.5), "pet camera", 24.0],
-	[&"kitchen", Vector3(-2.295, 1.80, -2.985), Vector3(-5.0, 0.3, -2.7), "pet camera", 26.0],
+	[&"kitchen", Vector3(-2.275, 1.80, -2.985), Vector3(-5.0, 0.3, -2.7), "pet camera", 26.0],
 	[&"entry", Vector3(0.665, 0.79, 3.12), Vector3(1.5, 0.35, 0.2), "pet camera", 9.0],
 ]
 
