@@ -594,7 +594,7 @@ func _things() -> void:
 	j._asked = 0                                          # the mind was off, and it does not ask for ever
 	h.mind.want(&"toilet_plunger", HumanMind.REACT, j, 25.0)
 	var drained := await until(func() -> bool: return j._plunged and flood.level == 0.0 and not pl._taken, 40.0)
-	expect(started and wet and drained and pl.prop.global_basis.y.y > 0.95, "toilet_plunger: wet=%s drained=%s level=%.3f plunger up.y=%.3f" % [wet, drained, flood.level, pl.prop.global_basis.y.y])
+	expect(started and wet and drained and pl.prop.global_basis.y.y > 0.95, "toilet_plunger: wet=%s drained=%s level=%.3f plunger up.y=%.3f, Robin %s %s at %s, asked %d" % [wet, drained, flood.level, pl.prop.global_basis.y.y, h.mind.scene.id if h.mind.scene else &"-", h.order, h.global_position, j._asked])
 
 
 func begin_state(state: String) -> bool:

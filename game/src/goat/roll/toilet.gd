@@ -212,7 +212,7 @@ func hop_up(cat: Cat) -> void:
 
 
 ## A paw has it open, and it stays open: there is something to see.
-func _lid_up() -> void: if lid and lid.amount < 0.97: lid.open(1.0, 11.0)
+func _lid_up() -> void: if lid: lid.open(1.0, 11.0)          # also when it is open: open() holds it, and nobody who bumps into it shuts it
 
 
 # =====================================================================  the lever
@@ -340,7 +340,9 @@ func blast() -> void:
 	Sfx.play(&"geyser", at, 4.0)
 	World.noise(at, 1.0, &"geyser", self)
 	Bus.moment.emit(0.8, at)
-	if lid and lid.amount < 0.9: lid.open(1.0, 14.0)
+	if lid:
+		if lid.amount < 0.7: lid.place(0.7)                   # not with open() alone: a lid is gentle with a cat that stands beside it, water is not
+		lid.open(1.0, 14.0)
 	_full = true
 	for p in Props.near(at + Vector3.UP * 0.5, 0.45):                            # what stands on the lid and on the tank
 		if p.carried or p.linear_velocity.y > 2.0: continue
