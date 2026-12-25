@@ -92,10 +92,10 @@ class Lever extends Interact:
 		spot = spot.interpolate_with(place, 1.0 - exp(-12.0 * dt))
 		if time > 0.10 and Input.is_action_just_pressed(&"paw") and cat.listening(): again = true          # also while the lever is still down
 		if time - dt < 0.17 and time >= 0.17: of.flush(&"cat")
+		if again and time > 0.32: begin(cat)
 		if time > 0.45:
 			if pose != &"sit": cat.get_node("Motion").set(&"paw_target", null)
 			pose = &"sit"
-			if again: begin(cat)
 		return time < 0.6 or of.state == ToiletJoke.SPIN
 	func end(cat: Cat) -> void:
 		cat.get_node("Motion").set(&"paw_target", null)
@@ -464,7 +464,8 @@ func _physics_process(dt: float) -> void:
 		RUMBLE:
 			if Engine.get_physics_frames() % 14 == 0:
 				Grains.burst(&"drops", to_global(BOWL + Vector3(randf_range(-0.06, 0.06), 0.05, randf_range(-0.08, 0.08))), 5, 0.4 + time * 0.3)
-				for p in Props.near(to_global(BOWL + Vector3.UP * 0.4), 0.42): if not p.carried: p.shove(p.center(), Vector3(randf() - 0.5, 0.35, randf() - 0.5) * p.mass * 0.5 * time / WARN, &"")
+				var stay := things()
+				for p in Props.near(to_global(BOWL + Vector3.UP * 0.4), 0.42): if not p.carried and not p in stay: p.shove(p.center(), Vector3(randf() - 0.5, 0.35, randf() - 0.5) * p.mass * 0.5 * time / WARN, &"")
 			if cat and cat.camera and cat.global_position.distance_to(global_position) < 2.5 and Engine.get_physics_frames() % 9 == 0: cat.camera.kick(0.03 + 0.05 * time / WARN)
 			if cat and cat.mode == Cat.Mode.GROUND and cat.global_position.distance_to(to_global(BOWL)) < 1.7: cat.attention = to_global(BOWL + Vector3(0, 0.03, 0))          # what is it doing in there?
 			if time > WARN:

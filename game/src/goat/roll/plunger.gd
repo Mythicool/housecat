@@ -69,6 +69,7 @@ func stick(what: Node3D, at: Vector3, normal: Vector3) -> void:
 	var x := normal.cross(Vector3.UP)
 	if x.length() < 0.1: x = prop.global_basis.x.slide(normal)
 	x = x.normalized()
+	_robot_knows(true)
 	prop.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	prop.freeze = true
 	prop.global_transform = Transform3D(Basis(x, normal, x.cross(normal)), at)
@@ -81,8 +82,19 @@ func stick(what: Node3D, at: Vector3, normal: Vector3) -> void:
 	set_physics_process(true)
 
 
+## The robot does not bump into what stands on its own back.
+func _robot_knows(yes: bool) -> void:
+	var q := stuck.get("_q") as PhysicsShapeQueryParameters3D if stuck is RobotVac else null
+	if q == null: return
+	var l := q.exclude
+	l.erase(prop.get_rid())
+	if yes: l.append(prop.get_rid())
+	q.exclude = l
+
+
 func let_go(push := Vector3.ZERO) -> void:
 	if stuck == null: return
+	_robot_knows(false)
 	stuck = null
 	_free = Props.now() + 0.5
 	if not is_instance_valid(prop): return
@@ -102,6 +114,7 @@ func _physics_process(dt: float) -> void:
 		if prop.sleeping or prop.freeze: set_physics_process(false)
 		return
 	if not is_instance_valid(stuck) or not stuck.is_inside_tree() or prop.carried:
+		if is_instance_valid(stuck): _robot_knows(false)
 		stuck = null
 		if not prop.carried: prop.freeze = false
 		return
@@ -109,7 +122,9 @@ func _physics_process(dt: float) -> void:
 	_swing += _swing_v * dt
 	var t := (stuck.global_transform * _at).orthonormalized()
 	prop.global_transform = t * Transform3D(Basis(Vector3.RIGHT, clampf(_swing, -0.3, 0.3)), Vector3.ZERO)
-	if not prop.freeze: let_go()
+	if not prop.freeze:
+		if stuck is RobotVac: prop.freeze = true         # the robot bumps into what stands on its own back, a paw tells us itself (swatted)
+		else: let_go()
 	Props.follow_room(prop)
 
 
@@ -142,6 +157,7 @@ func grip() -> Node3D:
 
 func put_down(p: Vector3) -> void:
 	if not is_instance_valid(prop): return
+	_robot_knows(false)
 	stuck = null
 	if _taken:
 		_taken = false
