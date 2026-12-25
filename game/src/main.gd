@@ -49,6 +49,7 @@ func _boot() -> void:
 		var t0 := Time.get_ticks_usec()
 		await s.run.call()
 		timings[s.name] = (Time.get_ticks_usec() - t0) / 1e6
+		if WebPage.here and World.args.has("times"): print("step %.2f s  %s  (%d MB, kits %s)" % [timings[s.name], s.name, OS.get_static_memory_usage() / 1048576, Kit.asked])
 		done += known.get(s.name, 0.3)
 	if World.web or World.args.has("times"):       # what the start costs, the slowest first
 		var slow := timings.keys()

@@ -3,7 +3,7 @@
 //   node tools/browser.mjs [--args="--auto=t_demo"] [--time=120] [--size=1280x720] [--dir=build/web] [--url=https://...] [--profile=keep] < steps.js
 // steps.js is the body of an async function with: log(...), ev(js), shot(name), key(code, ms), click(x, y), move(dx, dy), sleep(ms), until(js or text of the log, seconds), stats(), fps(seconds), reload(), send(method, params), lines
 import {spawn, spawnSync} from "node:child_process"; import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import {fileURLToPath} from "node:url";
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = {args: "", time: "120", size: "1280x720", dir: "build/web", url: "", profile: "", serve: ""};
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = {args: "", time: "120", size: "1280x720", dir: "build/web", url: "", profile: "", serve: "", live: ""};
 for (const a of process.argv.slice(2)) { const m = a.match(/^--(\w+)=([^]*)$/); if (m) o[m[1]] = m[2]; }
 const sleep = ms => new Promise(r => setTimeout(r, ms)), t0 = Date.now(), at = () => ((Date.now() - t0) / 1000).toFixed(1).padStart(6);
 const TYPES = {".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".css": "text/css"};
@@ -57,7 +57,11 @@ const fps = async (s = 5) => { await ev("__s.n = 0; __s.worst = 0; __s.long = []
 const go = q => send("Page.navigate", {url: q || url}), reload = () => { seen.clear(); return go(); };
 const guard = setTimeout(async () => { console.log(at(), "TIME IS OVER"); await Promise.race([sleep(6000), shot("end").then(stats)]); end(3); }, +o.time * 1000);
 const log = (...a) => console.log(at(), ...a);
+// --live=1: stays open and runs shots/<TAG>/do.js whenever that file appears (the pieces share the object `m`). Ends with the piece `end()` or after ten quiet minutes.
+const live = async run => { const f = path.join(out, "do.js"), d = path.join(out, "done.txt"); let quiet = Date.now(); log("live, waits for", f); while (Date.now() - quiet < 600000) { if (!fs.existsSync(f)) { await sleep(300); continue; }
+  await sleep(100); const js = fs.readFileSync(f, "utf8"); fs.rmSync(f); seen.clear(); let r = "ok"; if (/^\s*end\(\)/.test(js)) break; try { await run(js); } catch (e) { r = String(e); } log("done", r); fs.writeFileSync(d, r); quiet = Date.now(); } };
 let body = ""; if (!process.stdin.isTTY) for await (const c of process.stdin) body += c;
 await go(); clearTimeout(start); log("open", url);
-try { await new (Object.getPrototypeOf(async () => {}).constructor)("log", "ev", "shot", "key", "raw", "mouse", "click", "move", "sleep", "until", "stats", "fps", "reload", "go", "send", "lines", body)(log, ev, shot, key, raw, mouse, click, move, sleep, until, stats, fps, reload, go, send, lines); } catch (e) { log("STEP ERROR", e); }
+const m = {}, run = js => new (Object.getPrototypeOf(async () => {}).constructor)("log", "ev", "shot", "key", "raw", "mouse", "click", "move", "sleep", "until", "stats", "fps", "reload", "go", "send", "lines", "m", js)(log, ev, shot, key, raw, mouse, click, move, sleep, until, stats, fps, reload, go, send, lines, m);
+try { await run(body); if (o.live) { clearTimeout(guard); await live(run); } } catch (e) { log("STEP ERROR", e); }
 clearTimeout(guard); clearTimeout(hard); await end(0);
