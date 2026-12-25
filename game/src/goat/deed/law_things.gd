@@ -30,14 +30,18 @@ func _init(of: Human) -> void:
 func laptop(to: int) -> void:
 	if to == state: return
 	if _laptop == null: _make_laptop()
-	_from = _laptop.global_transform if state != AWAY else _place(to)
+	_from = _laptop.global_transform if state != AWAY and to != ARM else _place(to)
 	_fade = 0.0
 	if to == FLOOR:                              # there it stays, whatever Robin does then
-		var l := FloorSeat.lap(human)
+		var l := FloorSeat.lap(human) if state == LAP else human.global_transform * Vector3(-0.30, 0.0, -0.22)
 		_to = Transform3D(Basis(Vector3.UP, human.yaw + 0.35), Vector3(l.x, human.global_position.y + 0.004, l.z))
 	state = to
 	_laptop.visible = to != AWAY
 	if to == LAP: Sfx.play(&"key", _from.origin, 0.0, 0.8)
+
+
+## Does it lie so near to this place that somebody who sits down there can reach it?
+func lies_at(place: Vector3) -> bool: return state == FLOOR and Vector2(_to.origin.x - place.x, _to.origin.z - place.z).length() < 0.8
 
 
 func _place(at: int) -> Transform3D:
@@ -131,9 +135,10 @@ func bite() -> void:
 func plate_at() -> Vector3: return plate.global_position + Vector3.UP * 0.05 if plate else human.global_position + Vector3.UP
 
 
+## Robin does something else now.
 func clear() -> void:
 	dinner(false)
-	if state in [ARM, LAP]: laptop(FLOOR if state == LAP else AWAY)
+	if state in [ARM, LAP]: laptop(FLOOR)
 
 
 ## The next morning it is back in its drawer.

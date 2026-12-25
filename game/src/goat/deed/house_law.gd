@@ -133,7 +133,7 @@ func _on_the_floor(s: MindScene, station: StringName, way: Dictionary, how: Stri
 	if not (r.motion.posture == &"floor" and r.global_position.distance_to(at.origin) < FloorSeat.NEAR):
 		await _nearly(s, station, how)
 		if s.over: return false
-		if station == &"desk": await _take_laptop(s)
+		if station == &"desk" and not things.lies_at(at.origin): await _take_laptop(s)
 		if s.over: return false
 		if not await s.order(FloorSeat.sit.bind(r, at, how), 45.0):
 			return not s.over and await s.go(at.origin, how)          # then Robin stands there. It goes on
@@ -148,12 +148,12 @@ func _on_the_floor(s: MindScene, station: StringName, way: Dictionary, how: Stri
 
 ## The old one lies on the desk, behind the new one.
 func _take_laptop(s: MindScene) -> void:
-	if things.state == LawThings.FLOOR: return               # it lies there from the last time
 	var r := s.human
 	r.reach("l", r.global_transform * Vector3(-0.30, 0.86, 0.30), &"side")
 	await s.wait(0.55)
 	if s.over: return
 	r.let_go("l")
+	_for = s                                     # whoever is called away now puts it down
 	things.laptop(LawThings.ARM)
 
 

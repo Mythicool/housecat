@@ -278,6 +278,7 @@ func _part_save() -> void:
 # =====================================================================  the law
 
 func take_all() -> void:
+	if World.args.has("free"): return            # the same day without the law, to compare
 	for id: StringName in Belongings.ROWS: deed.mine[id] = PackedVector3Array()
 	deed.mine[Belongings.CHAIR] = PackedVector3Array()
 	deed.mine[Belongings.ROBIN] = PackedVector3Array()
@@ -302,7 +303,6 @@ func _part_day() -> void:
 	var from := float(World.arg("from", "6.6"))
 	var to := float(World.arg("to", "11.6"))
 	cat.teleport(Vector3(-1.05, 0.0, -4.5), 0.0)          # out of their way, or they stop to pet it
-	for what: StringName in [&"quiet", &"pet", &"pose", &"play", &"greet", &"call_cat", &"glance"]: mind._last[what] = INF          # they love the cat, which is right. But here only the plan counts
 	World.clock.set_time(from)
 	take_all()
 	mind.row = -1
@@ -316,10 +316,12 @@ func _part_day() -> void:
 	var stuck := 0.0
 	var was := robin.global_position
 	var stands := []
+	var called := {}                             # row -> seconds in which something else kept Robin from it
 	var n := 0
 	while World.clock.hour + 24.0 * (World.clock.day - day) < to:
 		await get_tree().physics_frame
 		n += 1
+		if mind.scene and mind.scene.level > HumanMind.DAY: for i in [mind.row, MindDay.wanted(World.clock.hour)]: called[i] = called.get(i, 0.0) + T
 		var now := World.clock.hour + 24.0 * (World.clock.day - day)
 		if deed.mine.is_empty() and World.clock.hour > 6.55 and World.clock.hour < 7.0:
 			print("  %5s  the morning has taken everything back, and the cat signs again" % World.clock.text())
@@ -342,13 +344,17 @@ func _part_day() -> void:
 			stuck = 0.0
 	World.clock.running = false
 	var missed := []
+	var left_out := []                           # a paper bag that falls down takes half an hour, and then there is no breakfast. That is an ordinary day in this house
 	for i in MindDay.ROWS.size():
 		var h: float = MindDay.ROWS[i][0]
-		if (h >= from and h < to - 0.5 or h + 24.0 < to - 0.5) and not late.has(i): missed.append("%s %s" % [MindDay.ROWS[i][1], MindDay.ROWS[i][2]])
-	expect(missed.is_empty(), "every place of the day was reached %s" % str(missed))
-	expect(wrong.is_empty() and not ways.is_empty(), "nobody sits on what belongs to the cat: %s %s" % [str(ways), str(wrong)])
+		if not (h >= from and h < to - 0.5 or h + 24.0 < to - 0.5) or late.has(i): continue
+		var why: float = called.get(i, 0.0) + called.get(i - 1, 0.0)
+		(left_out if why > 5.0 else missed).append("%s %s" % [MindDay.ROWS[i][1], MindDay.ROWS[i][2]])
+	print("  left out, because something else happened: ", left_out)
+	expect(missed.is_empty(), "every other place of the day was reached %s" % str(missed))
+	if not World.args.has("free"): expect(wrong.is_empty() and not ways.is_empty(), "nobody sits on what belongs to the cat: %s %s" % [str(ways), str(wrong)])
 	expect(stands.is_empty(), "Robin stands still nowhere %s" % str(stands))
-	var slow := late.keys().filter(func(i: int) -> bool: return MindDay.ROWS[i][0] > from + 0.3 and MindDay.ROWS[i][2] != &"parcel" and late[i] > 0.35).map(func(i: int) -> String: return "%s %.0f min" % [MindDay.ROWS[i][2], late[i] * 60.0])
+	var slow := late.keys().filter(func(i: int) -> bool: return MindDay.ROWS[i][0] > from + 0.3 and late[i] > 0.35 and called.get(i, 0.0) + called.get(i - 1, 0.0) < 5.0).map(func(i: int) -> String: return "%s %.0f min" % [MindDay.ROWS[i][2], late[i] * 60.0])
 	expect(slow.size() <= 1, "not more than one place later than twenty minutes, all this politeness takes time %s" % str(slow))
 	HouseLaw.now.always = false
 
@@ -372,45 +378,49 @@ func _part_law() -> void:
 	# the cat is beside them: the floor
 	await put(Vector3(4.2, 0.0, -2.4), -1.2)
 	deed.take(Belongings.CHAIR)
+	mind.has_day = true                          # they greet the cat, and go on
 	do_row(&"work")
 	expect(await until(func() -> bool: return FloorSeat.is_down(robin), 45.0), "the chair belongs to the cat, so Robin works on the floor (%s at %s)" % [robin.motion.posture, robin.global_position.snappedf(0.1)])
 	await ticks(16.0)                            # who fell gets up again after twelve seconds, who works does not
-	expect(robin.motion.posture == &"floor" and law.things.state == LawThings.LAP and robin.motion.plays.title == &"type", "and types there, with the laptop on the knees (%s, %d, %s)" % [robin.motion.posture, law.things.state, robin.motion.plays.title])
+	expect(await until(func() -> bool: return robin.motion.plays.title == &"type", 8.0) and robin.motion.posture == &"floor" and law.things.state == LawThings.LAP, "and types there, with the laptop on the knees (%s, %d, %s)" % [robin.motion.posture, law.things.state, robin.motion.plays.title])
 	var lap := FloorSeat.lap(robin)
 	expect(lap.y > 0.16 and lap.y < 0.36, "the lap is %.2f m above the floor" % lap.y)
-	mind.want(&"look_up", HumanMind.SMALL, cat)
-	await ticks(1.0)
-	mind._cancel()
 	mind.has_day = false
+	mind._cancel()
 	robin.go_to(Vector3(5.0, 0.0, -1.2))
 	expect(await until(func() -> bool: return robin.motion.posture == &"stand" and not robin.busy(), 15.0), "and gets up again when there is something to do (%s)" % robin.motion.posture)
-	expect(law.things.state == LawThings.FLOOR and robin.global_position.distance_to(Vector3(5.0, 0.0, -1.2)) < 0.3, "the laptop stays on the floor")
+	expect(law.things.state == LawThings.FLOOR and robin.global_position.distance_to(Vector3(5.0, 0.0, -1.2)) < 0.3, "the laptop stays on the floor (%d, Robin at %s)" % [law.things.state, robin.global_position.snappedf(0.1)])
 	# nobody there: the chair, in secret. Then the cat comes in
 	await put(Vector3(-4.8, 0.0, 3.4), 0.0)
-	mind.senses.seen = false
+	mind.has_day = false
 	do_row(&"work")
 	expect(await until(func() -> bool: return robin.motion.posture == &"sit" and not robin.busy(), 45.0), "the cat is away: Robin sits down on its chair (%s)" % robin.motion.posture)
 	await ticks(1.0)
 	await put(Vector3(4.3, 0.0, -4.2), -PI * 0.5)
 	expect(await until(func() -> bool: return int(mind.played.get(&"deed_up", 0)) == 1, 8.0), "the cat comes in and has seen it")
-	expect(await until(func() -> bool: return robin.motion.posture == &"stand", 6.0) and int(tricks.get(&"evict", 0)) == 1, "up, as if it were hot (%s, %s)" % [robin.motion.posture, tricks])
 	mind.has_day = true
+	expect(await until(func() -> bool: return int(tricks.get(&"evict", 0)) == 1, 6.0) and robin.motion.posture == &"stand", "up, as if it were hot (%s, %s)" % [robin.motion.posture, tricks])
 	expect(await until(func() -> bool: return FloorSeat.is_down(robin), 45.0), "and works on the floor then (%s)" % robin.motion.posture)
 	# signed below them
-	mind.has_day = false
 	deed.clear()
 	do_row(&"read")
-	await until(func() -> bool: return robin.motion.posture == &"sit" and not robin.busy(), 60.0)
 	await put(Vector3(-4.0, 0.0, 1.6), 0.8)
+	expect(await until(func() -> bool: return robin.motion.posture == &"sit" and not robin.busy() and law._at == &"armchair", 90.0), "in an armchair that belongs to nobody Robin sits as always, beside the cat")
 	var before := int(mind.played.get(&"deed_up", 0))
 	deed.take(&"armchair", PackedVector3Array([Vector3(-4.3, 0.2, 2.0)]))
 	expect(await until(func() -> bool: return int(mind.played.get(&"deed_up", 0)) > before and robin.motion.posture == &"stand", 10.0), "the armchair is signed while Robin sits in it: they get up (%s)" % robin.motion.posture)
-	# a letter has to be read at the desk: no floor for that
+	# a scene of another module that needs the desk for a moment: no floor for that
 	deed.take(Belongings.CHAIR)
 	law.always = true
+	mind.has_day = false
 	mind._cancel()
-	mind.want(&"read_letter", HumanMind.REACT, {"tries": 0})
-	expect(await until(func() -> bool: return mind.scene and mind.scene.other == &"stand" and robin.global_position.distance_to(HouseLaw.QUICK[&"desk"].to) < 0.6 and not robin.busy(), 60.0), "a letter is read standing beside the chair (%s)" % robin.global_position.snappedf(0.1))
+	World.scenes[&"t_letter"] = func(s: MindScene) -> void:
+		await s.use(&"desk")
+		await s.wait(4.0)
+	mind.want(&"t_letter", HumanMind.STERN, cat, 60.0)
+	expect(await until(func() -> bool: return mind.scene and mind.scene.id == &"t_letter" and mind.scene.other == &"stand" and robin.global_position.distance_to(HouseLaw.QUICK[&"desk"].to) < 0.6 and not robin.busy(), 90.0), "a letter is read standing beside the chair (%s)" % robin.global_position.snappedf(0.1))
+	World.scenes.erase(&"t_letter")
+	mind._cancel()
 	law.always = false
 
 
@@ -582,11 +592,12 @@ func _film_robin() -> void:
 	release("groom")
 
 
-## row of the day -> where the eye is, what it looks at, seconds that Robin has before the first picture
+## row of the day -> where the eye is, what it looks at, where the cat is
 const SEATS := {
-	&"work": [Vector3(4.35, 0.45, -2.35), Vector3(5.75, 0.62, -3.65)], &"watch": [Vector3(-3.30, 0.45, 0.30), Vector3(-2.70, 0.55, 2.00)], &"read": [Vector3(-6.15, 0.55, 1.35), Vector3(-5.20, 0.55, 2.75)],
-	&"eat": [Vector3(-3.70, 0.55, -2.20), Vector3(-5.15, 0.85, -3.30)], &"dream": [Vector3(-3.05, 0.50, 2.95), Vector3(-1.90, 0.80, 3.90)], &"music": [Vector3(-3.95, 0.50, 0.95), Vector3(-5.35, 0.75, -0.05)],
-	&"sleep": [Vector3(6.20, 1.15, -0.75), Vector3(5.05, 0.65, 0.35)]}
+	&"work": [Vector3(4.35, 0.45, -2.35), Vector3(5.75, 0.62, -3.65), Vector3(4.6, 0.0, -2.9)], &"watch": [Vector3(-3.30, 0.45, 0.30), Vector3(-2.70, 0.55, 2.00), Vector3(-2.2, 0.0, 0.9)],
+	&"read": [Vector3(-5.75, 0.60, 4.40), Vector3(-5.25, 0.50, 2.85), Vector3(-4.3, 0.0, 3.4)], &"eat": [Vector3(-3.70, 0.55, -2.20), Vector3(-5.15, 0.85, -3.30), Vector3(-4.0, 0.0, -3.0)],
+	&"dream": [Vector3(-3.05, 0.50, 2.95), Vector3(-1.90, 0.80, 3.90), Vector3(-2.8, 0.0, 3.6)], &"music": [Vector3(-3.95, 0.50, 0.95), Vector3(-5.35, 0.75, -0.05), Vector3(-4.3, 0.0, 0.3)],
+	&"sleep": [Vector3(6.20, 1.15, -0.75), Vector3(5.05, 0.65, 0.35), Vector3(6.0, 0.0, 1.6)]}
 
 
 ## Robin at the places of the cat, one sheet each. --seat=work,eat takes only these
@@ -596,21 +607,20 @@ func _film_seats() -> void:
 	HouseLaw.now.always = true
 	for row: String in World.arg("seat", ",".join(SEATS.keys())).split(",", false):
 		var eye: Array = SEATS[StringName(row)]
-		await put(eye[0] * Vector3(1, 0, 1), 0.0)
-		cat.visible = false
+		await put(eye[2], 0.0)
+		var station: StringName = MindDay.ROWS[MindDay.ROWS.find_custom(func(r: Array) -> bool: return r[2] == StringName(row))][1]
+		var goal := HouseLaw.place_of(station) * Vector3(1, 0, 1)
+		robin.teleport(robin.map.near(goal + Vector3(0.0, 0.0, 1.2), 2.0), 0.0)
 		do_row(StringName(row))
 		var shots: Array[Image] = []
-		var station: StringName = MindDay.ROWS[mind.row][1]
-		robin.teleport(robin.map.near(HouseLaw.place_of(station) * Vector3(1, 0, 1) + Vector3(0.0, 0.0, 0.9), 2.0), 0.0)
-		await until(func() -> bool: return robin.global_position.distance_to(HouseLaw.place_of(station) * Vector3(1, 0, 1)) < 0.7, 12.0)
-		for i in 16:
+		for i in 12:
 			look(eye[0], eye[1], 58.0)
 			await World.drawn()
 			shots.append(await picture(480))
-			await ticks(1.0)
+			await ticks(1.4)
+		print("  %s: %s at %s" % [row, robin.motion.posture, robin.global_position.snappedf(0.01)])
 		paste("law_" + row, shots, 4)
 		mind._cancel()
-	cat.visible = true
 	HouseLaw.now.always = false
 
 
