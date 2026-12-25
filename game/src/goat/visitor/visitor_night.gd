@@ -274,6 +274,7 @@ func _eye(dt: float) -> void:
 	var way := to - c.global_position
 	if stage == &"out" or Vector2(way.x, way.z).length() < 0.6 or Vector2(way.x, way.z).length() > 9.0: return
 	var off := wrapf(atan2(-way.x, -way.z) - eye.yaw, -PI, PI)
+	if eye.pitch > 0.22: eye.pitch = lerpf(eye.pitch, 0.16, 1.0 - exp(-1.1 * dt * smoothstep(2.0, 3.0, eye._quiet)))          # he is tall: from above one sees only his boots
 	if stage in [&"stuck", &"cork"]:             # beside the cat and not behind it: it would sit before the only thing that there is to see
 		off -= 0.34 * (signf(off) if off != 0.0 else 1.0)
 		eye.yaw += clampf(off * 0.9, -0.6, 0.6) * dt * smoothstep(2.0, 3.0, eye._quiet)
