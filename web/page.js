@@ -97,7 +97,7 @@ async function part(name, tries = 3) {
 async function whole(name) {
   const f = FILES[name], jobs = f.parts.map(p => part(p[0]));
   jobs.forEach(j => j.catch(() => 0));
-  const src = new ReadableStream({async start(c) { try { for (const j of jobs) { for (const b of await j) c.enqueue(b); } if (name === "index.pck") await window.warming; c.close(); } catch (e) { c.error(e); } }});
+  const src = new ReadableStream({async start(c) { try { for (const j of jobs) { for (const b of await j) c.enqueue(b); } c.close(); } catch (e) { c.error(e); } }});
   return new Response(f.gzip ? src.pipeThrough(new DecompressionStream("gzip")) : src, {headers: {"content-type": name.endsWith(".wasm") ? "application/wasm" : "application/octet-stream"}});
 }
 window.fetch = (what, o) => { const n = String(what && what.url || what).split("/").pop().split("?")[0]; return FILES[n] ? whole(n) : ask(what, o); };

@@ -4,8 +4,8 @@
 // shaders.json is made by web/shader_list.mjs from a recording in Chrome. A program that is missing or different there does no harm, the game then makes it by itself.
 
 // Godot makes a general version of every surface first (all kinds of light at once, single and for crowds) and never draws with it: what it draws is made for the lights that are there, and says DISABLE_FOG, because the browser version has no fog.
-// The general ones were the most expensive, 58 of 195 on 24 Dec 2026. Chrome gets a stand-in for them. If fog ever comes into this version, take this out.
-const spare = s => s.length > 25000 && s.includes("#define BASE_PASS\n") && !s.includes("#define DISABLE_FOG\n") && !s.includes("#define DISABLE_LIGHTING\n") && !s.includes("#define MODE_RENDER_DEPTH\n");
+// The general ones were the most expensive, 58 of 195 on 24 Dec 2026. Chrome gets a stand-in for them. The same for the depth versions: no lamp of the engine throws a shadow here and there is no depth pre-pass. If fog or such shadows ever come into this version, take this out (web/visit.js says STAND-IN DRAWN).
+const spare = s => s.length > 25000 && s.includes("#define BASE_PASS\n") && !s.includes("#define DISABLE_FOG\n") && !s.includes("#define DISABLE_LIGHTING\n");
 { const P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype, o = P && P.shaderSource;
   if (o) P.shaderSource = function (shader, s) {
     if (spare(s)) { warm.spared++; s = "#version 300 es\nprecision highp float;\n" + (this.getShaderParameter(shader, this.SHADER_TYPE) === this.VERTEX_SHADER ? "void main() { gl_Position = vec4(0.0); }\n" : "out vec4 c;\nvoid main() { c = vec4(0.5); }\n"); }

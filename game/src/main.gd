@@ -45,6 +45,8 @@ func _boot() -> void:
 	var done := 0.0
 	for s in steps:
 		loading.tell(done / maxf(total, 0.001), s.name)
+		if WebPage.here and s.at >= 790 and get_viewport().disable_3d:          # the page prepares the shaders beside the building (web/warm.js), the first look at the house waits for the rest of them
+			while JavaScriptBridge.eval("warm.all > 0 && warm.done < warm.all", true): await get_tree().process_frame
 		if WebPage.here: get_viewport().disable_3d = s.at < 790          # nobody sees the half built house behind the page, and drawing it costs as much as building. The steps after that draw to get ready
 		await get_tree().process_frame
 		var t0 := Time.get_ticks_usec()
