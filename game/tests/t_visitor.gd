@@ -433,20 +433,22 @@ func _broken() -> void:
 	for s: StringName in World.arg("stages", "sky,stuck,out,shh,work,hide,away,cork").split(","):
 		for how: StringName in [&"title", &"sleep", &"unpack", &"pause"]:
 			await stand(n._hearth(0.5, 1.9), n._flue(0.4))
-			n.begin()
-			if s != &"sky":
-				await until(func() -> bool: return n.stage == &"stuck", 20.0)
+			if s in [&"work", &"hide", &"away", &"cork"]:
+				n.begin(&"work")
 				await ticks(20)
-				if s != &"stuck":
-					n.pulls = 3
-					await until(func() -> bool: return n.stage == (&"out" if s == &"out" else &"shh"), 9.0)
-					if s in [&"work", &"hide", &"away", &"cork"]:
-						await until(func() -> bool: return n.stage == &"work", 20.0)
-						if s == &"hide": n.bang(0.9, cat.global_position)
-						elif s != &"work":
-							n.todo.clear()
-							n.age = VisitorNight.MOST
-						await until(func() -> bool: return n.stage == s, 50.0)
+				if s == &"hide": n.bang(0.9, cat.global_position)
+				elif s != &"work":
+					n.todo.clear()
+					n.age = VisitorNight.MOST
+				await until(func() -> bool: return n.stage == s, 50.0)
+			else:
+				n.begin()
+				if s != &"sky":
+					await until(func() -> bool: return n.stage == &"stuck", 20.0)
+					await ticks(20)
+					if s != &"stuck":
+						n.pulls = 3
+						await until(func() -> bool: return n.stage == s, 9.0)
 			await ticks(25)
 			var stage := n.stage
 			match how:
@@ -454,6 +456,8 @@ func _broken() -> void:
 					Bus.spells_end.emit(&"paused")
 					await ticks(5)
 					expect(n.is_on() == (stage != &"") and stage == s, "%s: a pause is only a pause" % s)
+					n.unpack({})
+					await ticks(2)
 					continue
 				&"unpack": n.unpack(n.pack())
 				&"sleep":
