@@ -14,6 +14,9 @@ const MORNING := 6.5
 
 func _process(delta: float) -> void:
 	if not running: return
+	# A life without a saved morning may cross dawn on the very first tick.
+	if World.state == &"playing" and (_woke < 0 or _woke > day):
+		_woke = day if hour >= MORNING else day - 1
 	hour += delta / 60.0 * speed
 	while hour >= 24.0:
 		hour -= 24.0
@@ -25,10 +28,10 @@ func _process(delta: float) -> void:
 
 ## Bus.morning, however the clock got here.
 func _wake() -> void:
-	if _woke < 0 or _woke > day: _woke = day if hour >= MORNING else day - 1
 	if hour < MORNING or _woke >= day: return
 	_woke = day
 	Bus.morning.emit(day)
+	Bus.event_started.emit(&"morning")          # the same dawn, after the house has reset for the day
 
 
 # --- in the life of the cat (Sim.keepers) ---

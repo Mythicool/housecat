@@ -73,6 +73,8 @@ var _hero_left := 0.0
 var _film: Film                  ## it is being made
 var _left := 0                   ## pictures that it still needs
 var _maybe: Film                 ## only kept when the run of tricks becomes a great one
+var _maybe_jpeg := PackedByteArray()
+var _generation := 0             ## a new morning or a load cancels unfinished films, even if IDs are reused
 var _last: Film                  ## the newest one, a crime may still belong to it
 var _judged := {}
 var _words := ""                 ## the last trick
@@ -261,7 +263,7 @@ func _shoot() -> void:
 		if _film and _cam and _cam.alive(): c = _cam   # the film goes on, although there is nothing to see any more
 		else:
 			if _misses > 3:
-				if _film and _ring.size() > 3: _finish.call_deferred(_film, _ring.duplicate())          # it ends with what is there
+				if _film and _ring.size() > 3: _finish.call_deferred(_film, _ring.duplicate(), _generation)          # it ends with what is there
 				_film = null
 				_stop()
 			return
@@ -281,7 +283,7 @@ func _shoot() -> void:
 	if _left > 0: return
 	var f := _film
 	_film = null
-	_finish.call_deferred(f, _ring.slice(-Film.COUNT))
+	_finish.call_deferred(f, _ring.slice(-Film.COUNT), _generation)
 
 
 func _stop() -> void:
@@ -340,9 +342,9 @@ func keep_film(weight: float, at: Vector3, words: String, kind: StringName = &"m
 	return true
 
 
-func _finish(f: Film, ring: Array) -> void:
+func _finish(f: Film, ring: Array, generation: int = _generation) -> void:
 	await World.drawn()
-	if not is_inside_tree() or ring.is_empty(): return
+	if generation != _generation or not is_inside_tree() or ring.is_empty(): return
 	while ring.size() < Film.COUNT: ring.append(ring.back())
 	var count := {}
 	for r: Dictionary in ring:
@@ -351,21 +353,36 @@ func _finish(f: Film, ring: Array) -> void:
 	f.nr = count.keys().reduce(func(a: int, b: int) -> int: return a if count[a] >= count[b] else b)
 	_last = f
 	var done := func(i: Image) -> void:
+		if generation != _generation or not is_inside_tree(): return
 		f.tex = ImageTexture.create_from_image(i)
-		if f.weight >= GREAT or f.kind == &"wall": _keep(f)
-		else: _maybe = f
-	if not eye.read(ring.map(func(r: Dictionary) -> int: return r.place), file_of(f), done): push_warning("PetCams: the card does not give the film back")
+		if f.weight >= GREAT or f.kind == &"wall":
+			_keep(f, PetEye.jpeg(i))
+		else:
+			_maybe = f
+			_maybe_jpeg = PetEye.jpeg(i)
+	if not eye.read(ring.map(func(r: Dictionary) -> int: return r.place), "", done): push_warning("PetCams: the card does not give the film back")
 
 
 func file_of(f: Film) -> String: return "%sfilm_%d.jpg" % [_dir, f.id]
 
 
-func _keep(f: Film) -> void:
+func _keep(f: Film, jpeg: PackedByteArray) -> void:
 	if films.has(f): return
 	films.append(f)
 	films.sort_custom(func(a: Film, b: Film) -> bool: return a.weight < b.weight)
+	if films.size() > MOST and films.front() == f:
+		films.pop_front()
+		return
+	var file := FileAccess.open(file_of(f), FileAccess.WRITE) if not jpeg.is_empty() else null
+	var saved := file != null and file.store_buffer(jpeg)
+	if file: file.close()
+	if not saved:
+		if file: _throw_away(f)
+		films.erase(f)
+		push_warning("PetCams: could not save " + file_of(f))
+		return
 	while films.size() > MOST: _throw_away(films.pop_front())
-	if films.has(f): kept.emit(f)
+	kept.emit(f)
 
 
 func _throw_away(f: Film) -> void:
@@ -395,8 +412,10 @@ func _on_run(points: int, list: Array, _room: StringName) -> void:
 	f.weight = maxf(f.weight, 0.6 + minf(points, 4000.0) / 5000.0)
 	f.words = " + ".join(list.slice(-3))
 	if f == _maybe:
+		var jpeg := _maybe_jpeg
 		_maybe = null
-		_keep(f)
+		_maybe_jpeg = PackedByteArray()
+		_keep(f, jpeg)
 
 
 func _on_slip(cause: StringName, _dropped: Array, pos: Vector3) -> void:
@@ -434,11 +453,20 @@ func reel() -> Array[Film]:
 
 # --- days and the saved life ---
 
+func _reset_capture() -> void:
+	_generation += 1
+	_film = null
+	_maybe = null
+	_maybe_jpeg = PackedByteArray()
+	_last = null
+	_alert = 0.0
+	_stop()
+
+
 func _on_morning(_day: int) -> void:
+	_reset_capture()
 	for f in films: _throw_away(f)
 	films.clear()
-	_maybe = null
-	_last = null
 	for c in cams:                                  # Robin puts them back where they belong, as soon as nobody looks
 		if c.alive() and not c.prop.carried and not c.prop.global_transform.is_equal_approx(home(c.nr - 1)): _put_back(c)
 
@@ -466,11 +494,7 @@ func pack() -> Dictionary:
 
 
 func unpack(d: Dictionary) -> void:
-	_film = null
-	_maybe = null
-	_last = null
-	_alert = 0.0
-	_stop()
+	_reset_capture()
 	if Television.now: Television.now.stop_films()
 	films.clear()
 	_next_id = maxi(int(d.get("next", 1)), 1)

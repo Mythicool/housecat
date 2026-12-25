@@ -37,7 +37,13 @@ func title() -> void:
 	if not life.is_empty():
 		p.button("Go on as %s" % life.name, Vector2(70, y), func() -> void: ui.play(), "Day %d. The human still thinks it was the wind." % life.day)
 		y += 66.0
-	p.button("A new life", Vector2(70, y), new_life, "You have nine. Nobody counts." if not life.is_empty() else "Small, gray, innocent.")
+	var unreadable := World.sim is Sim and life.is_empty() and Save.exists()
+	if unreadable:
+		p.button("Retry loading", Vector2(70, y), ui.play, "Could not read your save. It is still on disk.")
+		y += 66.0
+	var hint := "You have nine. Nobody counts." if not life.is_empty() else "Small, gray, innocent."
+	if unreadable: hint = "Starting over will replace your unreadable save."
+	p.button("A new life", Vector2(70, y), new_life, hint)
 	p.button("Settings", Vector2(70, y + 66.0), settings)
 	p.button("Keys", Vector2(70, y + 132.0), keys)
 	p.button("Leave the game", Vector2(70, y + 198.0), func() -> void: ui.leave_game(), "The house will manage. Probably not.")
@@ -90,7 +96,7 @@ func pause() -> void:
 	p.button("Dress up", Vector2(66, 238), dress)
 	p.button("Settings", Vector2(66, 300), settings)
 	p.button("Keys", Vector2(66, 362), keys)
-	p.button("Leave the game", Vector2(66, 424), ui.leave_game, "Everything important is written down.")
+	p.button("Leave the game", Vector2(66, 424), ui.leave_game, "Save this life and quit.")
 	var joke: String = PAUSED[randi() % PAUSED.size()]
 	for r in p.rows: if r.hint == "": r.hint = joke
 	p.foot = p.text(joke, Vector2(70, 530), 33.0, Ink.RED, 560.0, Ink.PEN)
@@ -100,6 +106,22 @@ func pause() -> void:
 	c.write_in(0.8, 0.15)
 	menu.open(p, Vector2(ui.wide * 0.5 - 350.0, 200), -0.8)
 	p.choose(0, false)
+
+
+func failed_exit() -> void:
+	# A second close request or a failed retry must not stack another warning.
+	if menu.page and menu.page.has_meta(&"failed_exit"):
+		menu.page.choose(0, false)
+		menu.page.rows[0].label.write_in(0.3)
+		return
+	var p := Page.new(Vector2(740, 490), "Could not save")
+	p.set_meta(&"failed_exit", true)
+	p.back = menu.close if menu.is_open() else ui.go_on
+	p.text("If you quit now, you will lose progress\nsince the last save.", Vector2(68, 116), 32.0, Ink.RED)
+	p.button("Retry save and quit", Vector2(66, 222), ui.leave_game)
+	p.button("Back", Vector2(66, 286), p.back)
+	p.button("Quit without saving", Vector2(66, 390), ui.quit_game)
+	menu.open(p, Vector2(ui.wide * 0.5 - 370.0, 295), -0.8)
 
 
 # --- clothes ---

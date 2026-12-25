@@ -5,7 +5,7 @@ extends Node
 
 ## [hour, id, hours that it lasts]
 const DAY := [
-	[6.5, &"morning", 0.0], [7.0, &"breakfast", 0.8], [10.0, &"video_call", 0.75], [12.5, &"lunch", 0.6], [14.0, &"parcel", 0.4], [16.4, &"dusk", 0.0], [18.0, &"dinner", 0.4],
+	[7.0, &"breakfast", 0.8], [10.0, &"video_call", 0.75], [12.5, &"lunch", 0.6], [14.0, &"parcel", 0.4], [16.4, &"dusk", 0.0], [18.0, &"dinner", 0.4],
 	[19.6, &"television", 2.4], [22.5, &"bedtime", 0.0], [3.0, &"cat_hour", 1.0],
 ]
 ## id: [from hour, to hour, hours that it lasts, words of the cat when it begins]
@@ -49,6 +49,7 @@ func _process(_dt: float) -> void:
 
 ## A life was opened in the middle of a snow storm, a power cut or the visit of a fly: it goes on for the rest of its time. What Robin acts has to wait for another day.
 func go_on() -> void:
+	_was = World.clock.day * 24.0 + World.clock.hour          # even the first tick can cross bedtime
 	if not special in [&"snow_storm", &"fly", &"power_cut"]: return
 	var rest: float = special_at + SPECIAL[special][2] - World.clock.hour
 	if World.clock.hour >= special_at and rest > 0.05: start(special, rest)

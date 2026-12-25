@@ -14,6 +14,7 @@ var hud: Node                    ## notes, prompts and stickers while you play
 var title: TitleView
 var eyes: Eyelids
 var cost_usec := 0
+var _save_warning: Ink
 
 
 func _init() -> void:
@@ -23,6 +24,9 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	# Godot must wait for leave_game() to decide whether it is safe to close.
+	get_tree().auto_accept_quit = false
+	if World.sim is Sim: (World.sim as Sim).save_status_changed.connect(_save_status)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	if ResourceLoader.exists("res://src/ui/hud.gd"):
@@ -109,18 +113,27 @@ func play() -> void:
 	menu.close_all()
 	await eyes.shut(0.7)
 	menu.veil(false)
-	if World.sim and World.sim.has_method(&"wake_up"): World.sim.call(&"wake_up")          # sets the hour and the day
+	if World.sim and World.sim.has_method(&"wake_up"):
+		if not World.sim.call(&"wake_up"):
+			# A failed restore must not turn into a playable, unsaved life.
+			if title:
+				menu.veil(true, 1.0)
+				pages.title()
+			else: show_title()
+			eyes.open(0.7)
+			return
 	elif World.clock: World.clock.set_time(7.2, 1)
+	if World.clock: World.clock.running = false          # hold the restored hour until play begins
 	if title: title.leave()
 	title = null
 	if World.cat:
 		for n in Plan.nests:
 			if (n.words as String).contains("your bed"): World.cat.teleport((n.at as Transform3D).origin + Vector3.UP * 0.03, (n.at as Transform3D).basis.get_euler().y)
 		World.cat.acts.rest = &"loaf"
+	await get_tree().create_timer(0.5).timeout          # let the light settle at the restored hour
 	if World.clock:
 		World.clock.speed = 1.0
 		World.clock.running = true
-	await get_tree().create_timer(0.5).timeout          # the house needs a moment to get used to the new light
 	World.set_state(&"playing")
 	eyes.open(1.6)
 
@@ -151,14 +164,29 @@ func go_on() -> void:
 	World.set_state(&"playing")
 
 
+func _save_status(failed: bool) -> void:
+	if failed and not _save_warning:
+		_save_warning = Ink.new("Save failed. Will retry during play.", 34.0, Ink.CHALK).outlined()
+		root.add_child(_save_warning)
+		_save_warning.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_KEEP_SIZE, 36)
+	if _save_warning: _save_warning.visible = failed
+
+
 func leave_game() -> void:
-	if World.sim and World.sim.has_method(&"leave"): World.sim.call(&"leave")
+	if World.sim and World.sim.has_method(&"leave") and not World.sim.call(&"leave"):
+		pause()
+		pages.failed_exit()
+		return
+	quit_game()
+
+
+func quit_game() -> void:
 	get_tree().paused = false
 	get_tree().quit()
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and World.sim and World.sim.has_method(&"leave"): World.sim.call(&"leave")
+	if what == NOTIFICATION_WM_CLOSE_REQUEST: leave_game()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and World.is_booted and not World.is_test: pause()
 
 

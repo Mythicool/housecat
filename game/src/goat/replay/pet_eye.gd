@@ -151,8 +151,15 @@ static func _cut(d: PackedByteArray, size: Vector2i, places: Array, path: String
 	for k in places.size():
 		film.blit_rect(all, Rect2i(Vector2i(places[k] % COLS, places[k] / COLS) * Film.SIZE, Film.SIZE), Film.cell(k).position)
 	film.convert(Image.FORMAT_RGB8)
+	# Keep compression off the main thread even when the camera hasn't decided to save yet.
 	if path != "": film.save_jpg(path, 0.82)
+	else: film.set_meta(&"replay_jpeg", film.save_jpg_to_buffer(0.82))
 	_hand_over.call_deferred(film, done)
+
+
+static func jpeg(film: Image) -> PackedByteArray:
+	if film.has_meta(&"replay_jpeg"): return film.get_meta(&"replay_jpeg")
+	return film.save_jpg_to_buffer(0.82)
 
 
 static func _hand_over(film: Image, done: Callable) -> void:

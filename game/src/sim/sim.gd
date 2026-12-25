@@ -6,6 +6,9 @@ extends Node
 ##   World.sim.director.can[&"vet"] = true         a module says that it can act this special event
 
 signal day_told(page: Dictionary)          ## the evening: the page of the diary is written
+signal save_status_changed(failed: bool)
+
+const AUTOSAVE := 90.0
 
 var needs := Needs.new()
 var mischief := Mischief.new()
@@ -21,6 +24,8 @@ var keepers := {}                ## name -> an object with pack() -> Dictionary 
 var _awake_day := 0              ## the last day that has got its wishes
 var _told_day := 0               ## the last day that is in the diary
 var _keep := 0.0
+var save_failed := false
+var _restoring := false          ## signals during wake-up must never save half a life
 var _fly: Fly
 var _lamps := {}
 var _was_automatic := true
@@ -68,25 +73,35 @@ func life() -> Dictionary:
 
 ## A new life. The old one is over.
 func begin_life() -> void:
+	var was_restoring := _restoring
+	_restoring = true
 	alive = true
 	var b := World.cat.get_meta("body") as CatBody if World.cat and World.cat.has_meta("body") else null
 	if b: wear = {"coat": String(b.coat_name), "collar": "red" if b.collar else "none", "head": "none"}
 	mischief.ever.clear()
 	for k: String in keepers: keepers[k].unpack({})
 	if World.clock: World.clock.set_time(7.2, 1)
+	_restoring = was_restoring
 
 
 ## Called when the eyes open: takes up the saved life, or begins the new one.
-func wake_up() -> void:
+func wake_up() -> bool:
+	if _restoring: return false
+	_restoring = true
 	if not alive:
 		var d := Save.read()
-		if d.is_empty(): begin_life()
-		else: _unpack(d)
+		if d.is_empty() and not Save.exists():
+			begin_life()
+		elif d.is_empty() or not _unpack(d):
+			_restoring = false
+			return false
 	alive = true
 	dress()
 	for id: String in unlocked: Gifts.give(id)
 	if _awake_day != World.clock.day and World.clock.hour >= 6.5: _morning()
+	_restoring = false
 	keep()
+	return true
 
 
 ## What goes on right now counts for this day: crimes that wait for their sticker, and the run of tricks.
@@ -96,16 +111,23 @@ func close_day() -> void:
 
 
 ## The player leaves the game, also in the middle of a run.
-func leave() -> void:
-	if alive: close_day()
-	keep()
+func leave() -> bool:
+	if not alive: return true
+	close_day()
+	return keep()
 
 
 ## Writes everything down.
 func keep() -> bool:
+	if _restoring: return false
 	if not alive or World.is_test and not World.args.has("life"): return false
 	mischief.settle()
-	return Save.write(_pack())
+	var failed := not Save.write(_pack())
+	_keep = 0.0
+	if save_failed != failed:
+		save_failed = failed
+		save_status_changed.emit(failed)
+	return not failed
 
 
 func _pack() -> Dictionary:
@@ -121,7 +143,14 @@ func _more() -> Dictionary:
 	return d
 
 
-func _unpack(d: Dictionary) -> void:
+func _unpack(d: Dictionary) -> bool:
+	# {} explicitly resets the keepers. A failed disk read must never reach here.
+	if not d.is_empty() and not Save.valid(d):
+		if d.has("version"): return false
+		d = Save.clean_snapshot(d)
+		if not Save.valid(d): return false
+	var was_restoring := _restoring
+	_restoring = true
 	Cfg.put("game/cat_name", d.get("name", "Smokey"))
 	for n: String in d.get("needs", {}): if needs.value.has(StringName(n)): needs.value[StringName(n)] = clampf(float(d.needs[n]), 0.0, 1.0)
 	wishes.unpack(d.get("wishes", {}))
@@ -148,6 +177,8 @@ func _unpack(d: Dictionary) -> void:
 	director.go_on()
 	var more: Dictionary = d.get("more", {})
 	for k: String in keepers: keepers[k].unpack(more.get(k, {}))
+	_restoring = was_restoring
+	return true
 
 
 func dress() -> void:
@@ -162,7 +193,7 @@ func _process(dt: float) -> void:
 	if not alive or World.state != &"playing": return
 	life_seconds += dt
 	_keep += dt
-	if _keep > 90.0:
+	if _keep >= (10.0 if save_failed else AUTOSAVE) and mischief._wait.is_empty():
 		_keep = 0.0
 		keep()
 
@@ -220,7 +251,8 @@ func _wish_done(id: StringName, _words: String) -> void:
 		dress()
 		Gifts.give(s)
 		Bus.unlocked.emit(StringName(s), Gifts.LIST[s])
-	keep()
+	# A fall can finish one wish before the same mug breaks. Save once its sticker is scored.
+	_keep = AUTOSAVE
 
 
 # --- special events that only need the house ---
