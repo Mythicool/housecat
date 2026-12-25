@@ -119,3 +119,23 @@ a_porch2 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --min
 a_porch3 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=ball,burst
 a_porch4 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=wall,robin
 a_porch5 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=coat,shovel,roof,lost,night,reset
+a_porch6 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=gerald,grief,ice
+a_porch7 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=clear,sled,cost
+a_doors1 400 --auto=t_doors --mind --only=under,locked,half
+a_doors2 400 --auto=t_doors --mind --only=paw,service
+a_doors3 400 --auto=t_doors --mind --only=how,save,foot
+a_visits1 400 --auto=t_visitors --mods=core,gen,house,props,cat,human,sim,goat --mind --only=check,body,bell,leave
+a_visits2 400 --auto=t_visitors --mods=core,gen,house,props,cat,human,sim,goat --mind --only=plumber,tools,water,belly
+a_visits3 400 --auto=t_visitors --mods=core,gen,house,props,cat,human,sim,goat --mind --only=guest,lap,fur,robin
+a_visits4 400 --auto=t_visitors --mods=core,gen,house,props,cat,human,sim,goat --mind --only=broken,save,cost
+a_seeds1 400 --auto=t_chaos --ui --mind --only=seeds --seed=4 --minutes=2 --fps=0
+a_seeds2 400 --auto=t_chaos --ui --mind --only=seeds --seed=7 --minutes=2 --fps=0
+a_fix01 150 --auto=t_fix01 --mods=core,gen,house,props,cat,human,sim,goat --mind --life=fix01
+a_fix02 150 --auto=t_fix02 --ui --mind --life=fix02
+a_fix05 150 --auto=t_fix05 --ui --mind --life=fix05
+a_fix06 100 --auto=t_fix06 --mods=core,sim --life=fix06
+a_fix07 100 --auto=t_fix07 --mods=core,sim --life=fix07
+a_fix08 150 --auto=t_fix08 --ui --mind
+a_fix09 150 --auto=t_fix09 --ui --mind --life=fix09
+a_fix13 150 --auto=t_fix13 --ui --mind
+a_fix16 100 --auto=t_fix16 --mods=core,gen,house,props,cat,human,sim,goat

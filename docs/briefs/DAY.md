@@ -1,25 +1,24 @@
-# 25 December 2026: who works on what (read this after CLAUDE.md and COMMON.md)
+# 25 December 2026, from 12:40: who works on what (read this after CLAUDE.md and COMMON.md)
 
-**07:15: the limit ended all five sessions at 06:14, and the user is on the first account again. h6b is done by the lead itself (session "Extra agents setup"). g10, h5, j4b and w3 wait for fresh sessions, their orders stand in `START.md`. Their work lies in the folder without a commit (g10, h5) or in the last commits (j4b, w3). Never reset, clean, stash or check out anything: a copy of all open files is `refs/snapshots/20261225-0613`.**
-**Save the allowance: commit every working step at once, look at small pictures, do not wait in long loops, start no agents. When the five-hour limit is at 90 percent, write STATE into your brief, commit and stop. The app continues you when it is renewed (12:00).**
+The older table of this day is over: porch, doors, visitors, old tests and the browser version are done and committed. Base of everything below: `0960673`, all scripts clean, start, doors, visitors, porch, saves and gym green on the second computer (12:28).
 
-The PC restarted at 05:09 and the user changed the account. No older session is at work any more. Base of everything below: `cb679fb`, `check.sh` clean, `t_boot --ui --mind` ok (05:26).
-
-| Session | Task | Its files. Nobody else touches them |
+| Who | Task | Its files. Nobody else touches them |
 |---|---|---|
-| h6b | the porch: repair what is red, then snowman, icicles, sled, magpie (`H6b.md`) | `src/goat/porch/**`, `garden.gd`, `openings.gd`, shaders `porch_*` `snow_*`, `t_porch.gd` |
-| j4b | old tests green, sits at the test desk (`J4b.md`) | all old tests, small repairs in every module that has no owner in this table |
-| w3 | the browser version gets the porch (`W3.md`) | the folder `browser/` only |
-| g10 | doors (`G10.md`, check of Codex in `docs/plans/G_check3_codex.md`) | `door.gd`, `src/goat/doors/`, `cat_squeeze.gd`, `t_doors.gd` |
-| h5 | visitors (`H5.md`, check of Codex in `docs/plans/H_check_codex.md`) | `src/goat/visitors/`, `t_visitors.gd` |
-
-The briefs G10 and H5 are older than H1 to H9. Look at the code first where a line number no longer fits.
+| session `g14` | the deed to the house (`G14.md`) | `src/goat/deed/`, `src/human/mind_day.gd`, `mind_scene.gd`, `tests/t_deed.gd` |
+| session `g12` | the other cat (`G12.md`) | `src/goat/rival/`, `tests/t_rival.gd` |
+| session `g13` | nobody will believe it (`G13.md`), first part 2, then 1, then 3 | `src/goat/ghosts/`, `src/house/light.gd` (one request "lamps on"), `cat_flop.gd` and `cat_stunt.gd` (one signal), `tests/t_ghosts.gd` |
+| the lead ("Extra agents setup") | red old tests, speed, builds, everything that has no owner here | `tools/`, `src/goat/porch/`, old tests |
+| Codex chat of the user | the look of Smokey (T02r) | `src/cat/cat_body*.gd`, `cat_motion_face.gd`, `cat_motion_poses.gd`, `shaders/cat/`, `tests/t_cat_portrait.gd`. **Open changes without a commit. Read them, never edit, stage or undo them** |
+| Codex chat of the user | the look of the rooms and the garden (T05j and later) | `src/house/furniture/`, `src/house/garden.gd`, `shell.gd`, `openings.gd`, `shaders/house/`, `tests/t_interiors.gd`. The same rule |
 
 ## Rules for today
-- One checkout for all, branch `main`. Commit only your own paths, early and often, never `git add game`. Never push, never publish (only w3 publishes, only the lead pushes).
-- A fault in a file of another session: one line into `docs/reviews/open_faults.md` with the owner, then go on.
-- The newest words of the user about Codex and Gemini (24 December, 20:45): "enlist gemini and codex and yourself to get it done". So Codex may write well described pieces (`codex-delegate`, `write`, tier `workhorse`), on files that you own, and you check each result against the code. Without `--tier` or `-m` Codex answers `The 'gpt-6.3-astra' model is not supported`: always name the tier.
-- Gemini works again (05:28).
-- The user sleeps or is away. Decide, write it into `docs/LOG.md`, go on.
-- A limit can end you in the middle of a sentence. Commit every working step, keep STATE in your brief current.
-- Your last message goes to the lead, at most 20 lines: what works, the proof, what is weak, what should come next.
+- One checkout for all, branch `main`. **Commit with `bash tools/ci.sh "message" paths ..`**: it takes only your paths and leaves the staged files of others alone. Commit every working step at once. Never push, never publish, no branches, no stash, no reset, no clean.
+- Tests go to the second computer: `WITH="src/goat/deed src/human/mind_scene.gd tests/t_deed.gd" bash tools/hp.sh <<'L'`. That is the last commit plus your files, so open files of others disturb nothing. Five places for all of us: send short parts, `FIRST=1` only for what you build right now.
+- Pictures: `WIN=1 SIZE=640x360 .. bash tools/hp.sh` gives small ones without waiting here. The live bench on this computer only for a last look in full size.
+- `src/goat/boot.gd`: add your one word to `PARTS` and one line to the comment, commit it at once. The folder also needs its own `boot.gd` with `steps()`.
+- Saved life: register a keeper in `World.sim.keepers`. `Save.valid` checks the whole life since today. Unknown keepers may hold anything that JSON knows, only `at` has to be a list of numbers. When your data has a fixed form, add your row to `Save.MORE`. `t_chaos --only=seeds` proves that a wildly played life still fits.
+- Picture layers: `1<<10` cat, `1<<11` Robin, `1<<12` robot, `1<<13` visitors. Free: `1<<14` for g12, `1<<15` for g13.
+- Things that lie about are fine in `Props.INSIDE` and `Props.also` (the porch). `Bus.spells_end` ends everything of yours, `Bus.morning` begins a day.
+- The user is away. Ask nothing, decide, write it into `docs/LOG.md`, go on. No subagents, no other sessions. Codex has 12 percent left until 26 December, 15:50, and the user's own chats need it: **no Codex jobs, no test desk today.** Gemini may judge a film sheet once or twice.
+- A fault in a file of another owner: one line into `docs/reviews/open_faults.md`, then go on.
+- Last message: at most 20 lines (what works, the proof, what is weak, what comes next).
