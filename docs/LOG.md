@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-25, H9 round things and water
+- The exercise ball: the cat runs backwards on it, steers through every door, a wall throws both back, forty kilograms make a pancake of it. Claws three times: four seconds through the house, then an empty skin on the lamp, and Robin pumps.
+- The lever: the cat hops on the rim, and its head goes round with the water. Again. What it drops before the bowl goes in. Then 2.8 s of rumbling, a column of water, cat and duck at the ceiling, the bathroom swims, Robin skates in and works with the plunger, which sticks to things, to the robot for example.
+- Not in the brief: Robin really stands in the bath now, behind a curtain that closes. Flush, and a head and a hand come out: COLD!
+- Numbers changed: a wall throws from 1.9 m/s on, 45 s of flood, no puddles of `Spills` but one sheet of water (`flood.gd`).
+- Repaired on the way: a camera in the niche of a window made the bedroom black (`light.gd`).
+- Found by the pairs of `t_chaos`: wide eyes stayed after a jump out of the jet, and who jumped off without the stick came down on the ball again.
+- Proof: `t_roll` (15 rides through all doors 92 checks, seams 174), `t_chaos --only=pairs` with `ball jet stare geyser` in both directions.
+- Lesson: `body_entered` comes when the speed is gone already, keep the speed of the tick before. `Human.reach` follows a Node3D, not a function. A waiting `MindScene` goes on only at the beat of the mind, so small movements belong into `_process`.
+
 ## 2026-12-25, H2 the picture shows the joke
 - `tests/t_frame.gd` measures it: three small extra views (all, without the cat, the cat alone) tell in every sixth picture how much of the cat is really seen, how much fur and Robin fill, and whether a paper lies over the cat or a face. Rays know nothing of hair, leaves and fading.
 - Camera: when something hides the cat it looks for the side from where head, back and hips are seen (under a bed and in a cupboard it looks in from the opening). Farther and higher when limp, on the chair and at the toaster. When Robin is the joke it goes 0.75 m back and at most 12 degrees round (`World.cam.look_also`), off with "camera shake" 0.

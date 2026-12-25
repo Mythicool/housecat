@@ -49,7 +49,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | H6 | The porch: deep snow, the snowball cat | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | open |
 | H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | built, all four parts, `t_replay` (see STATE of the brief) |
 | H8 | The office: printer and video call | `src/goat/office` | - | built, both parts, `t_office` (see STATE of the brief) |
-| H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | open |
+| H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | done 25 Dec |
 
 ## Who works now (2026-12-24, 16:30)
 H1 only (started from the old session `228c7ddb`). All others were stopped for the move to `F:\CLAUDE PROJECTS\housecat`. `HANDOFF.md` says how to start them again. The session "Housecat: orchestrator on drive F:" takes over the direction as soon as the user has started it.

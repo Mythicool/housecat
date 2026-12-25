@@ -359,7 +359,10 @@ func _toss() -> void:
 	for p in things():
 		p.touch(&"cat" if _by_cat else &"")
 		p.add_collision_exception_with(World.cat)                            # they fly faster than the cat, and it is above them
-		get_tree().create_timer(1.2, false).timeout.connect(func() -> void: if is_instance_valid(p): p.remove_collision_exception_with(World.cat))
+		var id := p.get_instance_id()                                        # it may break up there
+		get_tree().create_timer(1.2, false).timeout.connect(func() -> void:
+			var q := instance_from_id(id) as Prop
+			if q: q.remove_collision_exception_with(World.cat))
 		p.linear_velocity = Vector3(randf_range(-0.5, 0.5), sqrt(2.0 * 9.8 * maxf(top - 0.5, 0.3)) * randf_range(0.85, 1.0), randf_range(-0.5, 0.5)) + global_basis.z * randf_range(0.3, 1.0)
 		p.angular_velocity = Vector3(randf(), randf(), randf()) * 14.0
 
