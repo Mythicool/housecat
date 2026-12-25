@@ -14,7 +14,7 @@ Not played in this round: `frame1` to `frame3`, `shadows` (they need a window, a
 
 ## Why the old checks were wrong
 - `hway*`: the list gave `--mind`, and Robin's own wishes took over the way. `hmotion*`, `motion`: they measure at 240 pictures per second (`--rate=240`), and waited for a picture that no blind test draws. `gym3` the same.
-- `gadg4`: the place lay below the coffee table, which is new there. `charms1` television: a new piece stands on the board. `social1` bedside: a new lamp. `wild2`: the cat landed on the edge of the new sofa.
+- `gadg4`: the place lay below the coffee table, which is new there. `charms1` television: a new piece stands on the board. `social1` bedside: a new lamp. `wild2`: the cat landed on the edge of the new sofa (repaired, one full run since then).
 - `secret5`: the cans do not listen in the first two minutes of a life. `secret3`: the parcel was gone before its number was read. `office2` behind: so near, the tail fills the picture.
 - `mind3`, `toys6`, `bite1`, `charms2` balls, `social3`: Robin did something else meanwhile. `gadg3`: nobody waited without `--film`. `run2` words: one word is wider than the paper in a square window.
 - `pairs*`, `charms3`: the face "can" is the smell of an opened can, it lasts some seconds and is nothing left over. The bag of one pair lay in the way of the next. The flush went on after a pause.
@@ -25,11 +25,11 @@ Not played in this round: `frame1` to `frame3`, `shadows` (they need a window, a
 | Part | How often | Why |
 |---|---|---|
 | `charms1` wardrobe | always | new since `1835153` (H5, visitors), green in `2d095ea`. The jump from the chest to the top of the wardrobe finds no mark. The cause is not found. Television is green |
-| `office2` green key | 9 of 14 | The paw already stands on the key when the test begins to walk, and only a new step counts. Red in `2d095ea` as well. "photocopy" and "storm scene" are red now and then. The check "behind" of rounds 1 and 2 is green |
-| `run2` "slow again" | about 6 of 10 | `Slow` counts the real clock, and the HP plays faster or slower than that. Not proven. "from the fridge without bones" is red in about 4 of 10, cause open |
-| `social2` spare, robot | 7 of 10 | either the second mug is not caught, or the robot is not blamed. Each is green alone. Cause open |
-| `social3` | 2 of 6 | Robin does not see the cat for 30 s and takes no photo. Hanging the photos up is not tested: that needs a window, and there 420 s were over |
-| `charms2` dot | 4 of 12 | the dot is caught beside the mug, and the mug stays |
+| `office2` green key | 12 of 17 | The paw already stands on the key when the test begins to walk, and only a new step counts. Red in `2d095ea` as well. "photocopy" and "storm scene" are red now and then. The check "behind" of rounds 1 and 2 is green |
+| `run2` "slow again" | more than half | `Slow` counts the real clock, and the HP plays faster or slower than that. Not proven. "from the fridge without bones" is red in about a third of the runs, cause open |
+| `social2` spare, robot | 8 of 10 | either the second mug is not caught, or the robot is not blamed. Each is green alone. Cause open |
+| `social3` | 2 of 5 | Robin does not see the cat for 30 s and takes no photo. Hanging the photos up is not tested: that needs a window, and there 420 s were over |
+| `charms2` dot | 6 of about 16 | the dot is caught beside the mug, and the mug stays |
 | `motion` turns | always | a hind knee turns 64 degrees in 1/60 s, the limit is 52. `cat_motion*.gd` is being changed by others |
 | `pairs2` | 1 of 2 in the last tree | once "bite + label: Robin stands on one leg", once green |
 | `replay1` `2` `3` `6` | always | They need a window. The HP then runs out of memory (`LLVM ERROR: out of memory`, `bad_alloc`). `replay4` (25 passed) and `replay5` (68 passed) were green once each, and crashed on the next try. So nothing is known about the game here |
@@ -37,7 +37,7 @@ Not played in this round: `frame1` to `frame3`, `shadows` (they need a window, a
 
 Seen once and green in two more runs: `stunt2` seed 13, `housecat` wild keys, `goat2`, `bite2` box, `gadg4` label thrown.
 
-## Results of the parts that were red twice, last run
+## Results of parts that were red in round 1 or 2, last run
 ```
 bite1    RESULT ok, 32 passed, 0 failed      toys2    RESULT ok, 12 passed, 0 failed      toys4   RESULT ok, 47 passed, 0 failed
 secret2  RESULT ok, 32 passed, 0 failed      secret3  RESULT ok, 12 passed, 0 failed      secret5 RESULT ok, 33 passed, 0 failed
