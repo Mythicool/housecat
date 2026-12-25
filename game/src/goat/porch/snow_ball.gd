@@ -13,6 +13,8 @@ const STICKS := 0.28             ## metres that a limp cat slides over snow unti
 const PUSH := 6.5                ## metres per second², the stick on snow
 const PUSH_IN := 3.4             ## and indoors
 const FAST := 7.0
+const BENDS := 13.0              ## metres per second², how hard its way is bent towards the open door
+const LANE := -3.60              ## here the way is free from the door to the far end of the kitchen, for a ball of 64 cm (measured on 25 December)
 const HARD := 2.7                ## a wall at this speed ends it
 const CLINGS := 9                ## things that stay on it
 const PAWS := [Vector3(-0.115, 0.060, 0.180), Vector3(-0.115, 0.075, -0.150), Vector3(0.115, 0.060, 0.180), Vector3(0.115, 0.075, -0.150)]       ## where the soles go: away from the middle
@@ -43,6 +45,10 @@ var _sound := -1
 var _trail: Trail
 var _rest := {}                  ## bones that were moved, and where they belong
 var _dirt := 0.0
+var _bend := INF                 ## the speed along x that ends in the door, INF = nobody helps
+var met := ""                    ## the last wall, for the tests
+var _bare := false               ## the key has shaken the snow off. No new ball until the cat has stood, or the key would do nothing on snow
+var _calm := -1.0                ## seconds since a cat has come out of it that washes itself as soon as it stands
 
 
 ## Where the cat sits: in the middle.
@@ -153,9 +159,12 @@ func watch(cat: Cat, dt: float) -> void:
 	if on:
 		_tick(cat, dt)
 		return
+	if _calm >= 0.0: _as_if_nothing(cat, dt)
 	if cat.mode != Cat.Mode.FLOP:
 		_stick = 0.0
+		_bare = false
 		return
+	if _bare: return
 	var limp := cat.stunt.limp
 	var p := limp.global_position
 	var v := limp.linear_velocity
@@ -184,11 +193,14 @@ func start(cat: Cat) -> void:
 	_slow = 0.0
 	_t = 0.0
 	_dirt = 0.0
+	_bend = INF
+	_calm = -1.0
 	_hit = {}
 	cat.collision_layer = 0
+	if not cat in get_collision_exceptions(): add_collision_exception_with(cat)          # it sits inside, and it feels things: in the first moment the ball burst at its own cat
 	freeze = false
 	collision_layer = World.L_PROPS
-	collision_mask = World.L_WORLD | World.L_FURNITURE | World.L_PROPS | World.L_HUMAN
+	collision_mask = World.L_WORLD | World.L_FURNITURE | World.L_PROPS          # Robin is no wall for it: it would stand still before _strike has seen how fast it was
 	linear_velocity = v
 	angular_velocity = Vector3.UP.cross(v) / r
 	_was = v
@@ -214,7 +226,7 @@ func _grow(by: float) -> void:
 
 func _steer(cat: Cat, dt: float) -> void:
 	if not on: return
-	_find_the_door()
+	_find_the_way()
 	var wish := cat.wish
 	if wish.length() > 0.15 and _touch:
 		var flat := linear_velocity * Vector3(1, 0, 1)
@@ -223,19 +235,29 @@ func _steer(cat: Cat, dt: float) -> void:
 		apply_central_force(wish * push * mass)
 
 
-## Out there everything rolls towards the open door. A little help from the wind: it bends the way of the ball a little, and pushes the door wide open just before the ball arrives.
-func _find_the_door() -> void:
+## Out there everything rolls towards the open door. The wind helps: it bends the way of the ball, and pushes the door wide open just before the ball arrives.
+## In the room it keeps the ball between the table and the plant, all the way past the bar into the kitchen. Whoever steers to the side gets no help.
+func _find_the_way() -> void:
+	_bend = INF
 	var p := global_position
 	var v := linear_velocity
+	if v.z > -0.9 or p.z > Porch.Z1 or p.z < -1.2: return
+	var side := rider.wish.x if rider else 0.0
+	if p.z < 4.85:
+		var by := LANE - p.x
+		if absf(by) < 0.8 and absf(side) < 0.45: _bend = clampf(by * 2.2, -0.9, 0.9)
+		return
 	var door := Porch.now.door
-	if v.z > -0.9 or p.z < Porch.Z0 - 0.15 or p.z > Porch.Z1 or door.leaf.value < 0.12: return
-	var time := (p.z - 5.12) / -v.z
-	if time < 0.45 and door.leaf.amount < 0.9 and not door.leaf.is_moving():
+	if door.leaf.value < 0.12: return
+	var time := maxf((p.z - 5.12) / -v.z, 0.0)
+	if time < 0.60 and door.leaf.amount < 0.9 and not door.leaf.is_moving():
 		door.leaf.open(1.0, 3.4)
 		Sfx.play(&"slider_stop", door.leaf.global_transform * door.leaf.handle, 2.0)
-	if time < 0.03 or time > 2.2: return
-	var miss := -3.25 - door.leaf.travel * 0.5 - (p.x + v.x * time)
-	if absf(miss) < 1.7: apply_central_force(Vector3.RIGHT * clampf(2.0 * miss / (time * time), -6.0, 6.0) * mass)
+	var post := -3.25                                    # the gap lies between this post and the edge of the leaf
+	var goal := clampf(LANE, post - door.leaf.travel + r + 0.05, post - r - 0.05) if door.leaf.travel > 2.0 * r + 0.1 else post - door.leaf.travel * 0.5
+	var off := goal - p.x
+	if time > 2.2 or absf(off) > 1.7 or side * signf(off) < -0.45: return
+	_bend = clampf(off * clampf(2.6 / maxf(time, 0.1), 2.0, 7.0), -3.2, 3.2)          # less and less, so that it rolls straight on in the room
 
 
 func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
@@ -250,8 +272,13 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 			_touch = true
 			_floor = World.surface(b)
 			continue
+		if b == Porch.now.ground:                        # an edge inside of its net of triangles. The snow is no wall: the ball keeps its way
+			_touch = true
+			_floor = &"snow"
+			s.linear_velocity = Vector3(_was.x, maxf(s.linear_velocity.y, 0.0), _was.z)
+			continue
 		var hard := -(_was - s.get_contact_collider_velocity_at_position(i)).dot(n)
-		if hard > 0.5 and _hush <= 0.0 and (_hit.is_empty() or hard > float(_hit.hard)): _hit = {"what": b, "hard": hard, "at": s.get_contact_collider_position(i), "n": n}
+		if hard > 0.5 and _hush <= 0.0 and (_hit.is_empty() or hard > float(_hit.hard)): _hit = {"what": b, "hard": hard, "at": s.get_contact_collider_position(i), "n": n, "v": _was}
 	# it rolls and does not slide, whatever it rolls over
 	if _touch:
 		var v := s.linear_velocity
@@ -261,13 +288,19 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 		var flat := Vector3(v.x, 0, v.z)
 		flat = flat.move_toward(Vector3.ZERO, drag * s.step)
 		s.linear_velocity = Vector3(flat.x, v.y, flat.z)
+	if _bend != INF:                                     # the spin has to follow at once, or the snow below holds the ball in its old way
+		var more := move_toward(s.linear_velocity.x, _bend, BENDS * s.step) - s.linear_velocity.x
+		s.linear_velocity.x += more
+		s.angular_velocity += Vector3.UP.cross(Vector3(more, 0.0, 0.0)) / maxf(r, 0.1)
 	if s.linear_velocity.length() > FAST: s.linear_velocity = s.linear_velocity.limit_length(FAST)
 	_was = s.linear_velocity
 
 
 func _tick(cat: Cat, dt: float) -> void:
 	if cat != rider or cat.mode != Cat.Mode.RIDE or cat.stunt.on != _core:
-		end(&"lost")
+		if cat == rider and cat.mode == Cat.Mode.FLOP: burst(&"flop")            # the key: the snow falls off, the cat stays as it is
+		elif cat == rider and cat.mode == Cat.Mode.CARRIED: burst(&"carried")    # a hand takes the cat out of it
+		else: end(&"lost")
 		return
 	_t += dt
 	var p := global_position
@@ -289,6 +322,10 @@ func _tick(cat: Cat, dt: float) -> void:
 		_near_fire(p, dt)
 	if not Porch.is_out(p): rooms[Plan.room_at(p)] = true
 	_take_along(flat)
+	if Porch.now.snowman.meets(self, flat):
+		linear_velocity *= 0.8
+		_was = linear_velocity
+		_grow(0.03)
 	_strike(cat, flat)
 	if not on: return
 	if not _hit.is_empty():
@@ -311,6 +348,13 @@ func _meets(h: Dictionary) -> void:
 	if o is Object and (o as Object).has_method(&"shove"): (o as Object).call(&"shove", h.at, -(h.n as Vector3) * float(h.hard) * mass * 0.5)
 	_hush = 0.10
 	if float(h.hard) < HARD:
+		# a chair or the leg of a table: it rolls round it, a little to the side where it was going, or to where the stick points
+		var n := Vector3((h.n as Vector3).x, 0.0, (h.n as Vector3).z).normalized()
+		var along := n.cross(Vector3.UP)
+		var go := (h.v as Vector3) + (rider.wish * 2.0 if rider else Vector3.ZERO)
+		if along.dot(go) < 0.0: along = -along
+		linear_velocity += n * float(h.hard) * 0.40 + along * float(h.hard) * 0.55
+		_was = linear_velocity
 		if float(h.hard) > 1.0:
 			SnowCat.puff(h.at, int(float(h.hard) * 7.0), 0.8, (h.n as Vector3) * 0.8)
 			Sfx.play(&"land_snow", h.at, -2.0)
@@ -318,16 +362,23 @@ func _meets(h: Dictionary) -> void:
 		return
 	if rider and rider.camera: rider.camera.kick(0.3)
 	World.noise(h.at, 0.6, &"thud", self)
+	met = "%s of %s at %s, %.1f m/s, normal %s" % [(o as Node).name, (o as Node).get_parent().name, (h.at as Vector3).snappedf(0.01), h.hard, (h.n as Vector3).snappedf(0.01)] if o is Node and (o as Node).get_parent() else str(o)
 	burst(&"wall")
 
 
-## Whoever stands in the way goes down.
+## Whoever stands in the way goes down. Robin is asked by the distance, not by a collision, so the ball still has its whole speed.
 func _strike(cat: Cat, flat: Vector3) -> void:
 	var h := World.human as Human
-	if h == null or flat.length() < 0.9: return
+	if h == null or h.fall == null or h.fall.holds(): return
 	var to := h.global_position - global_position
-	if Vector2(to.x, to.z).length() > r + 0.27 or absf(global_position.y - h.global_position.y) > 0.9 or h.fall == null or h.fall.holds(): return
+	to.y = 0.0
+	if to.length() > r + 0.27 or absf(global_position.y - h.global_position.y) > 0.9: return
 	if h.has_meta(&"snow_strike") and float(h.get_meta(&"snow_strike")) > World._time - 3.0: return
+	if flat.length() < 0.9:                              # too slow for anybody: it stops at the feet
+		if flat.dot(to) > 0.0:
+			linear_velocity -= to.normalized() * flat.dot(to.normalized())
+			_was = linear_velocity
+		return
 	h.set_meta(&"snow_strike", World._time)
 	var at := global_position
 	SnowCat.puff(at + Vector3.UP * r * 0.6, 50, 1.6, flat * 0.5 + Vector3.UP)
@@ -400,11 +451,13 @@ func _near_fire(p: Vector3, dt: float) -> void:
 func burst(reason: StringName) -> void:
 	if not on: return
 	why = reason
+	_bare = reason == &"flop"
 	var cat := rider
 	var p := global_position
 	var v := linear_velocity
 	var big := r
 	var out := Porch.is_out(p)
+	var stands := cat != null and cat.mode == Cat.Mode.RIDE
 	SnowCat.puff(p, int(60 + 220 * big), 1.2 + 2.4 * big, Vector3(v.x, 0, v.z) * 0.25 + Vector3.UP * 1.1)
 	SnowCat.puff(p, int(30 + 120 * big), 2.2 + 3.0 * big, Vector3.UP * 0.8)
 	Sfx.play(&"snow_burst", p, linear_to_db(0.5 + big * 1.6)) if Sfx.find(&"snow_burst") != &"" else Sfx.play(&"land_snow", p, 6.0, 0.7)
@@ -416,16 +469,24 @@ func burst(reason: StringName) -> void:
 		Toys.trick(&"snowball", "Snowball %d m" % int(gone), points, p)
 		if rooms.size() >= 3: Toys.trick(&"snow_tour", "Through %d rooms" % rooms.size(), 20 * rooms.size(), p)
 	if reason == &"wall": Bus.moment.emit(0.5, p)
+	Porch.now.cat_in.coat = 1.0
+	if out and Porch.now.field.has(p): Porch.now.field.press(p, 0.24, Porch.floor_at(p.x, p.z) + 0.03, 2.0)
+	if not stands: return
 	var ground := World.ray(p, p + Vector3.DOWN * (big + 0.5))
 	var y := float(ground.position.y) if not ground.is_empty() else p.y - big
 	cat.global_transform = Transform3D(Basis(Vector3.UP, cat.yaw), Vector3(p.x, y + 0.04, p.z))
 	cat.reset_physics_interpolation()
-	if cat.mode == Cat.Mode.RIDE: cat.get_off(Vector3(v.x, 0, v.z) * (0.0 if reason == &"wall" else 0.3) + Vector3.UP * 1.5, &"snow")
-	Porch.now.cat_in.coat = 1.0
-	if out and Porch.now.field.has(p): Porch.now.field.press(p, 0.24, Porch.floor_at(p.x, p.z) + 0.03, 2.0)
-	# as if nothing had happened
-	get_tree().create_timer(0.75, true, true).timeout.connect(func() -> void:
-		if is_instance_valid(cat) and cat.mode == Cat.Mode.GROUND and cat.wish.length() < 0.2 and not cat.is_busy(): cat.acts.groom())
+	cat.get_off(Vector3(v.x, 0, v.z) * (0.0 if reason == &"wall" else 0.3) + Vector3.UP * 1.5, &"snow")
+	_calm = 0.0
+
+
+## A cat that comes out of a snowball sits down and washes itself. It has always been here. Whoever holds the stick is in a hurry and does not.
+func _as_if_nothing(cat: Cat, dt: float) -> void:
+	_calm += dt
+	if _calm > 3.0 or cat.mode in [Cat.Mode.FLOP, Cat.Mode.CARRIED, Cat.Mode.RIDE]: _calm = -1.0
+	elif _calm > 0.7 and cat.mode == Cat.Mode.GROUND and cat.recover < 0.1 and cat.wish.length() < 0.2 and absf(cat.speed) < 0.4 and not cat.is_busy():
+		_calm = -1.0
+		if cat.acts.rest != &"groom": cat.acts.groom()
 
 
 ## Somebody else ends it: a menu, a hand, a teleport.
@@ -459,7 +520,7 @@ func _done() -> void:
 	var cat := rider
 	rider = null
 	if cat:
-		cat.collision_layer = World.L_CAT
+		if cat.mode != Cat.Mode.FLOP: cat.collision_layer = World.L_CAT             # a limp cat has a body of its own (CatFlop)
 		cat.remove_meta(&"taste")
 		cat.look(&"snowball", {})
 	var m := Toys.motion()

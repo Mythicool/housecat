@@ -36,6 +36,11 @@ static func ice(s: Score, of: String) -> void:
 			s.hit(0.001, set_, 1.0, 1.0, 9000.0, 0.0002)
 			s.ring(0.0)
 			s.air(0.0, 0.012, -14.0, {"a": [Score.HIGH, 1.0]}, {"fa": 3800, "gain": [0, 1, 0.011, 0]})
+		"note":                                  # the row under the bench: one clean tone (E6) that hangs in the cold air
+			s.take(1.3, {"room": 0.22})
+			s.hit(0.001, s.tones([[1318.5, 9, 1.0], [1318.5 * 2.76, 20, 0.45], [1318.5 * 5.40, 44, 0.22]]), 1.0, 1.0, 9000.0, 0.0002)
+			s.ring(0.0)
+			s.air(0.0, 0.010, -18.0, {"a": [Score.HIGH, 1.0]}, {"fa": 4200, "gain": [0, 1, 0.009, 0]})
 		"break":
 			s.take(0.9, {"room": 0.14})
 			s.air(0.0, 0.03, -5.0, {"a": [Score.HIGH, 0.9]}, {"fa": 2400, "gain": [0, 0, 0.001, 1, 0.028, 0]})

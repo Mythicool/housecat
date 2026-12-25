@@ -293,6 +293,35 @@ func _loops() -> int:
 	return n
 
 
+## Only the current pieces held in place by Snowman._take belong here.
+func _on_snowman(p: Prop) -> bool:
+	if p.claimed_by != &"snowman" or not is_instance_valid(Porch.now): return false
+	var man := Porch.now.snowman
+	if not is_instance_valid(man) or not man.is_inside_tree() or man.is_queued_for_deletion(): return false
+	if not is_instance_valid(man.head) or man.head.is_queued_for_deletion(): return false
+	if not p.carried or not p.freeze or p.freeze_mode != RigidBody3D.FREEZE_MODE_KINEMATIC or p.collision_layer != 0 or p.collision_mask != 0: return false
+	var at: Transform3D
+	if p == man.head and man.has_head():
+		at = man._head_at()
+	elif p == man.hat and man.has_head():
+		at = man._hat_at()
+	elif p == man.nose:
+		# The carrot stays in the face even when the head rolls away.
+		at = man.head.global_transform * man._head_at().affine_inverse() * man._nose_at()
+	else:
+		return false
+	# The last small wobble can stop short of the exact resting pose.
+	return p.global_position.distance_to(at.origin) < 0.001 and p.global_basis.get_rotation_quaternion().angle_to(at.basis.get_rotation_quaternion()) < 0.003
+
+
+func _left_claims() -> Array:
+	var l := []
+	for p in Props.all:
+		if not is_instance_valid(p) or p.is_queued_for_deletion() or p.claimed_by == &"": continue
+		if not _on_snowman(p): l.append("%s holds %s" % [p.claimed_by, p.kind])
+	return l
+
+
 ## Everything that has to be as it was.
 func _left() -> Array:
 	var l := []
@@ -308,7 +337,7 @@ func _left() -> Array:
 	if absf(cat.global_basis.y.y - 1.0) > 0.01 and cat.mode == Cat.Mode.GROUND: l.append("not upright")
 	if not cat.visible: l.append("not to be seen")
 	if cat.bite.on: l.append("bites")
-	for p in Props.all: if is_instance_valid(p) and not p.is_queued_for_deletion() and p.claimed_by != &"": l.append("%s holds %s" % [p.claimed_by, p.kind])
+	l.append_array(_left_claims())
 	if charms.all[&"dot"]._dot.visible: l.append("dot")
 	if charms.all[&"toast"]._slice and charms.all[&"toast"]._slice.visible: l.append("toast on the back")
 	if SwivelChair.now.rider: l.append("rides the chair")

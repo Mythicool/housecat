@@ -5,6 +5,7 @@ extends MeshInstance3D
 ##   field.top_at(p)              height of the snow at a place of the world
 ##   field.deep_at(p)             how deep it is there now, 0 = trampled down
 ##   field.press(p, r, y)         presses a round place down to the height y, the edge rises. Returns how much snow was moved, litres
+##   field.mound(p, r, high)      a round heap more
 ##   field.fill(share)            new snow, 1 = as if nobody had ever been here
 
 const CELL := 0.025
@@ -167,6 +168,22 @@ func press(p: Vector3, r: float, y: float, edge := 1.0) -> float:
 	set_process(true)
 	cost_usec += Time.get_ticks_usec() - t0
 	return moved * CELL * CELL * 1000.0
+
+
+## A round heap that is suddenly there: what is left of a snowman. high: metres in its middle.
+func mound(p: Vector3, r: float, high: float) -> void:
+	if not has(p): return
+	var cx := (p.x - from.x) / CELL
+	var cz := (p.z - from.y) / CELL
+	var rc := r / CELL
+	for z in range(maxi(ceili(cz - rc), 0), mini(floori(cz + rc), nz - 1) + 1):
+		for x in range(maxi(ceili(cx - rc), 0), mini(floori(cx + rc), nx - 1) + 1):
+			var d := Vector2(x - cx, z - cz).length() / rc
+			if d >= 1.0: continue
+			var i := z * nx + x
+			now[i] += high * (1.0 - d * d) * (0.72 + 0.28 * sin(x * 0.9) * sin(z * 1.1 + 1.0) + 0.16 * sin(x * 2.3 + z * 1.7))
+	_dirty = true
+	set_process(true)
 
 
 ## Snow that falls in one place: a ridge from x0 to x1 along the line z. more: metres in its middle. Every call does one half of the rows, the next one the other half.

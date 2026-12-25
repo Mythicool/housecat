@@ -124,7 +124,9 @@ func _ready() -> void:
 	leaf = Openings.leaves[&"porch"]
 	leaf.locked = false
 	leaf.latch = 0.9
-	leaf.opened.connect(func() -> void: _open_for = 0.0)
+	leaf.opened.connect(func() -> void:
+		_open_for = 0.0
+		_asked = -99.0)                                  # answered. Else the latch gives way right behind Robin, who has just shut the door
 	bells = Bells.new()
 	bells.door = self
 	leaf.add_child(bells)
@@ -201,6 +203,8 @@ func shut_now() -> void:
 	leaf.place(0.0)
 	_drift.emitting = false
 	_open_for = 0.0
+	_asked = -99.0
+	_meows.clear()
 
 
 ## The cat wants the other side.

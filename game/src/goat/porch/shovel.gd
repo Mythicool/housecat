@@ -5,6 +5,8 @@ extends ToyBody
 const RED := Color(0.62, 0.075, 0.055)
 const PARTS := [[Vector3(0.44, 0.34, 0.075), Vector3(0.0, 0.17, -0.032)], [Vector3(0.036, 0.98, 0.036), Vector3(0.0, 0.81, 0.004)], [Vector3(0.135, 0.050, 0.030), Vector3(0.0, 1.32, 0.004)]]
 
+const TIPS := 2.1                ## radians per second at the first touch. It has to climb over the upright, that takes 0.7 of them
+
 var falls := 0                   ## for the tests
 
 
@@ -38,13 +40,22 @@ func watch(cat: Cat) -> void:
 	if absf(to.x) > 0.44 or absf(to.z) > 0.42 or absf(to.y) > 0.9: return
 	var fast := Vector3(cat.velocity.x, 0.0, cat.velocity.z)
 	if cat.mode == Cat.Mode.FLOP: fast = cat.stunt.limp.linear_velocity
-	if fast.length() > 0.55 or cat.mode in [Cat.Mode.FALL, Cat.Mode.LEAP]: shove(global_position + Vector3(0.0, 0.25, 0.0), fast.limit_length(2.0) * 0.5)
+	if fast.length() > 0.55 or cat.mode in [Cat.Mode.FALL, Cat.Mode.LEAP]: wake()
 
 
+## It leans, so a push alone only makes it rattle: the wall holds its handle. It turns about the edge of its blade, over the upright, away from the wall,
+## and to the side where the cat is not. Else it would lie on the back of the cat.
 func _woke() -> void:
 	falls += 1
-	# away from the wall: that is where the room is
-	if is_home() or global_basis.y.y > 0.9: angular_velocity += Vector3(1.1, 0.0, randf_range(-0.9, 0.9))
+	if global_basis.y.y < 0.9: return
+	var to := Vector3(randf_range(-0.5, 0.5), 0.0, 1.0)
+	var cat := World.cat as Node3D
+	var off := cat.global_position - global_position if cat else Vector3.INF
+	if off.length() < 1.6: to.x = 1.5 * (signf(-off.x) if absf(off.x) > 0.12 else -1.0)
+	if to.x > 0.0: to.x *= 0.3                           # there the rail is too near
+	to = to.normalized()
+	angular_velocity = Vector3.UP.cross(to) * TIPS
+	linear_velocity = angular_velocity.cross(global_basis * center_of_mass)
 
 
 func _hit(what: Object, at: Vector3, speed: float, _normal: Vector3) -> void:

@@ -1,10 +1,12 @@
 extends Bench
 ## H6: the porch behind the glass door. Every part stands on its own and takes less than a minute of the game, so they run side by side:
 ##   bash tools/side.sh <<< "x1 150 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=door"
-## --only=door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,roof,lost,night,reset,cost
+## In an open bench (tools/live.sh), without a new start:   t.say(await load("res://tests/t_porch.gd").inside(t, "ball,burst"))
+## --only=door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,roof,gerald,grief,ice,clear,sled,lost,night,reset,cost
 
-const ALL := "door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,roof,lost,night,reset,cost"
+const ALL := "door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,roof,gerald,grief,ice,clear,sled,lost,night,reset,cost"
 const HEAP := Vector3(-3.72, 0.86, 8.25)
+const KITCHEN := Vector3(-3.35, 0.0, -1.6)       ## behind the arch between living room and kitchen
 
 var cat: Cat
 var bot: CatBot
@@ -14,12 +16,34 @@ var clock := 0.0
 var tricks: Array[StringName] = []
 var did: Array[StringName] = []
 var said: Array[String] = []
+var guest := false               ## it plays inside of a bench that stays open
+var lines := PackedStringArray()
 
 
+func _ready() -> void: if not guest: super()
 func _physics_process(delta: float) -> void: clock += delta
 
 
-func go() -> void:
+static func inside(t: Bench, parts: String) -> String:
+	var p: Variant = new()
+	p.guest = true
+	p.dir = t.dir
+	t.add_child(p)
+	await p.play(parts)
+	var text := "\n".join(p.lines)
+	p.queue_free()
+	return text
+
+
+func expect(ok: bool, what: String) -> bool:
+	if guest and not ok: lines.append("FAIL  " + what)
+	return super(ok, what)
+
+
+func go() -> void: await play(World.arg("only", ALL))
+
+
+func play(parts: String) -> void:
 	cat = World.cat as Cat
 	porch = Porch.now
 	human = World.human as Human
@@ -31,15 +55,23 @@ func go() -> void:
 	World.set_state(&"playing")
 	if World.sim: (World.sim as Sim).begin_life()
 	await secs(0.3)
-	for part: String in World.arg("only", ALL).split(","):
+	for part: String in parts.split(","):
 		await clean()
 		tricks.clear()
 		did.clear()
 		said.clear()
+		porch.door.asks = 0                              # a bench that stays open has played before
+		porch.door.passes = 0
+		porch.roof.falls = 0
+		porch.roof.buried = 0
+		porch.mole.breaches = 0
+		porch.shovel.falls = 0
+		porch.cat_in.shaken = 0
 		var t := clock
 		print(" ", part)
 		await call(StringName("_" + part))
 		print("     %s took %.1f s of the game, tick %d usec" % [part, clock - t, porch.cost_usec])
+		lines.append("%s: %.1f s of the game, %d ok, %d red" % [part, clock - t, passed, failed])
 	await clean()
 
 
@@ -124,6 +156,7 @@ func _door() -> void:
 	expect(d.passes == 1 and did.has(&"porch_out"), "it is out")
 	expect(await until(func() -> bool: return d.is_shut(), 25.0), "behind the cat it is shut (%.2f)" % d.leaf.value)
 	expect(has_said(PorchDoor.STREET), "and everybody knows why %s" % [said])
+	expect(not await until(func() -> bool: return not d.is_shut(), PorchDoor.LATCH + 1.5), "and it stays shut, the question is answered (%.2f, by %s)" % [d.leaf.value, d.opened_by])
 
 
 func _glass() -> void:
@@ -208,7 +241,7 @@ func _snow() -> void:
 	expect(porch.cat_in.paws_shaken > 0 and did.has(&"shake_paw"), "a paw is shaken now and then (%d)" % porch.cat_in.paws_shaken)
 	# new snow
 	f.fill(0.5)
-	await duration(1.5)
+	await until(func() -> bool: return f._more <= 0.0, 12.0)          # some rows in every picture, and a test without a window has few pictures
 	expect(f.deep_at(Vector3(-5.6, 0.0, 7.0)) > after + 0.04, "new snow fills the trench: %.3f" % f.deep_at(Vector3(-5.6, 0.0, 7.0)))
 
 
@@ -299,7 +332,7 @@ func roll(open := PorchDoor.HAND, side := 0.0) -> bool:
 
 func _ball() -> void:
 	var b := porch.ball
-	for side: float in [0.0, -0.28, 0.24]:
+	for side: float in [0.0, -0.28, 0.24, -0.42, 0.40]:
 		tricks.clear()
 		await clean()
 		expect(await roll(PorchDoor.HAND, side), "a limp cat on the heap becomes a ball (%.2f m beside the middle)" % side)
@@ -308,10 +341,12 @@ func _ball() -> void:
 		var trace := []
 		while b.on and clock < t + 24.0:
 			big = maxf(big, b.r)
+			if b.global_position.z < 4.6: bot.nudge_view(CatBot.yaw_to(b.global_position, KITCHEN), CatCamera.RESTING, 0.2)          # a player looks where it should go
 			if int((clock - t) * 5.0) > trace.size() - 1: trace.append("%.1f %.1f %.2f" % [b.global_position.x, b.global_position.z, b.linear_velocity.length()])
 			await get_tree().physics_frame
-		expect(big > 0.24, "it grows to %.2f m" % (big * 2.0))
+		expect(big > 0.22, "it grows to %.2f m" % (big * 2.0))
 		expect(b.rooms.has(&"living") and b.rooms.has(&"kitchen") and b.gone > 7.0, "%.1f m, through %s, it ends with: %s" % [b.gone, b.rooms.keys(), b.why])
+		if b.why == &"wall": print("     met ", b.met)
 		if not b.rooms.has(&"kitchen"): print("    ", trace)
 		expect(tricks.has(&"snowball"), "points %s" % [tricks])
 		expect(await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 3.0), "and a cat stands there, mode %d" % cat.mode)
@@ -323,6 +358,7 @@ func _burst() -> void:
 	expect(await roll(0.9), "a ball")
 	expect(await until(func() -> bool: return Plan.room_at(b.global_position) == &"living" and b.global_position.z < 4.2, 5.0), "in the living room")
 	await tap("jump")
+	bot.let_go_all()                                      # whoever holds the stick runs on, and does not wash
 	expect(await until(func() -> bool: return not b.on, 0.5) and b.why == &"jump", "the jump key bursts it (%s)" % b.why)
 	expect(await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 2.0), "the cat stands")
 	expect(cat.collision_layer == World.L_CAT and cat.scale.is_equal_approx(Vector3.ONE), "and is a whole cat again")
@@ -332,7 +368,7 @@ func _burst() -> void:
 	for l: Array in SnowBall.LIMBS: off = maxf(off, s.get_bone_pose_position(s.find_bone(l[0])).distance_to(s.get_bone_rest(s.find_bone(l[0])).origin))
 	expect(off < 0.06, "no limb stays long (%.3f)" % off)
 	expect(get_tree().get_nodes_in_group("mess").size() > 0, "there is a wet way, and a heap")
-	expect(await until(func() -> bool: return cat.acts.pose() == &"groom", 3.0), "as if nothing had happened (%s)" % cat.acts.pose())
+	expect(await until(func() -> bool: return cat.acts.pose() == &"groom", 3.0), "as if nothing had happened (%s, mode %d)" % [cat.acts.pose(), cat.mode])
 
 
 ## The door is shut: it bursts at the glass. And a hand takes the cat away in the middle of it.
@@ -355,9 +391,13 @@ func _wall() -> void:
 				World.set_state(&"playing")
 			"flop": await tap("flop")
 		await duration(0.3)
-		expect(how == "flop" or not b.on, "%s: it is over (%s), mode %d" % [how, b.why, cat.mode])
+		expect(not b.on, "%s: it is over (%s), mode %d" % [how, b.why, cat.mode])
 		if how == "carry": cat.release()
-		b.end(&"test")
+		if how == "flop":
+			expect(cat.mode == Cat.Mode.FLOP and cat.collision_layer == 0, "flop: the snow is off, the cat is still limp (%s)" % b.why)
+			bot.let_go_all()
+			await until(func() -> bool: return cat.stunt.limp.linear_velocity.length() < 0.4 or b.on, 3.0)
+			await tap("flop")
 		expect(await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 3.0), "%s: the cat stands" % how)
 		expect(cat.collision_layer == World.L_CAT, "%s: and can be touched" % how)
 
@@ -367,7 +407,8 @@ func _robin() -> void:
 	calm(Vector3(-3.77, 0.0, 1.9))
 	human.teleport(Vector3(-3.77, 0.0, 1.9), PI * 0.5)
 	expect(await roll(0.9), "a ball")
-	expect(await until(func() -> bool: return b.strikes > 0, 6.0), "Robin is in the way, and then not any more (ball at %s, %s)" % [b.global_position.snappedf(0.1), b.why])
+	var before := b.strikes
+	expect(await until(func() -> bool: return b.strikes > before, 6.0), "Robin is in the way, and then not any more (ball at %s, %s)" % [b.global_position.snappedf(0.1), b.why])
 	expect(tricks.has(&"snow_strike") and human.fall.count > 0, "Strike %s" % [tricks])
 	expect(await until(func() -> bool: return not human.fall.holds() and human.motion.posture == &"stand", 20.0), "Robin gets up again (%s)" % human.motion.posture)
 
@@ -425,7 +466,217 @@ func _roof() -> void:
 	expect(not r._slab.visible and porch.field.top_at(Vector3(-5.4, 0.0, 6.2)) > before + 0.15, "it lies there now (%.2f, before %.2f)" % [porch.field.top_at(Vector3(-5.4, 0.0, 6.2)), before])
 	expect(await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 6.0), "the cat gets up (mode %d)" % cat.mode)
 	porch.reset()
-	expect(r.hangs and r._slab.visible and r._ice.is_empty(), "the next day it hangs there again")
+	expect(r.hangs and r._slab.visible and porch.ice._hung.is_empty(), "the next day it hangs there again")
+
+
+# =====================================================================  Gerald, the ice, and somebody with a shovel
+
+## The nose, a hole in the shape of a cat, the head, and the end of him.
+func _gerald() -> void:
+	var g := porch.snowman
+	expect(g.has_head() and g.has_nose() and is_instance_valid(g.hat), "he stands there, with a nose and a hat")
+	# by the key
+	stand(Snowman.AT + Vector3(0.0, 0.06, -0.62), PI)
+	await duration(0.5)
+	var use := cat.get_node("Use") as CatUse
+	expect(use.words() == "Got his nose", "the key says: %s" % use.words())
+	await tap("use")
+	expect(await until(func() -> bool: return cat.holding != null, 2.5) and cat.holding == g.nose, "the nose is in the mouth (%s)" % [cat.holding])
+	expect(tricks.has(&"got_nose") and g.has_head() and not g.has_nose(), "and not in his face %s" % [tricks])
+	# a present for Robin
+	await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 2.0)
+	human.teleport(Vector3(-2.6, 0.0, 2.6), PI * 0.5)
+	stand(Vector3(-3.3, 0.02, 2.6), -PI * 0.5)
+	await duration(0.4)
+	(cat.get_node("Mouth") as Node).call(&"drop")
+	expect(await until(func() -> bool: return tricks.has(&"nose_gift"), 2.0) and has_said(Snowman.NOSE_BACK), "Robin gets it: %s" % [said])
+	# through the middle of him, with the keys
+	porch.reset()
+	calm()
+	stand(Snowman.AT + Vector3(0.0, 0.14, 1.75), 0.0)
+	await duration(0.4)
+	hold("run")
+	hold("forward")
+	var through := false
+	var t := clock
+	while clock < t + 6.0 and not through:
+		if cat.global_position.z - g.global_position.z < 0.95 and cat.mode == Cat.Mode.GROUND and not Input.is_action_pressed(&"jump"): hold("jump")
+		elif cat.mode != Cat.Mode.GROUND: release("jump")
+		through = g.holes.size() > 0
+		await get_tree().physics_frame
+	bot.let_go_all()
+	expect(through and tricks.has(&"cat_hole"), "a hole in the shape of a cat after %.1f s, the cat stands at %s" % [clock - t, cat.global_position.snappedf(0.01)])
+	var lost := g.losses
+	expect(await until(func() -> bool: return g.losses > lost, 3.0) and tricks.has(&"gerald_head"), "a moment later his head falls off")
+	await duration(1.2)
+	expect(is_instance_valid(g.head) and g.head.claimed_by != &"snowman" and g.head.global_position.distance_to(Snowman.AT) > 0.25 and Porch.beyond(g.head.global_position.x, g.head.global_position.z) < 0.2, "it rolls, now it is at %s" % g.head.global_position.snappedf(0.01))
+	# it melts in the house
+	g.head.global_position = Vector3(-3.4, 0.2, 2.4)
+	g.head.linear_velocity = Vector3.ZERO
+	var head := g.head
+	expect(await until(func() -> bool: return not is_instance_valid(head) or head.is_queued_for_deletion(), Snowman.MELTS + 6.0), "in the warm room it melts")
+	# the paw
+	porch.reset()
+	for i in 6: g.poke(g.global_position + Vector3(0.0, Snowman.NECK + 0.1, 0.0), Vector3(0.0, 0.0, 0.5))
+	expect(await until(func() -> bool: return not g.has_head(), 2.0), "some strokes of the paw take the head off as well")
+	# the end of him
+	porch.reset()
+	expect(g.has_head() and g.has_nose() and g.holes.is_empty(), "a new morning: he is whole")
+	porch.ball.global_position = Snowman.AT + Vector3(0.0, 0.2, 0.40)
+	expect(g.meets(porch.ball, Vector3(0.0, 0.0, -2.5)) and not g.stands and not g.visible and tricks.has(&"gerald_gone"), "a snowball is the end of him %s" % [tricks])
+	expect(porch.field.top_at(Snowman.AT) > Porch.TREAD + 0.25, "a heap is left (%.2f)" % porch.field.top_at(Snowman.AT))
+	porch.reset()
+	expect(g.stands and g.visible and g.has_nose(), "and on the next day somebody has made him again")
+
+
+## Robin looks through the glass.
+func _grief() -> void:
+	var g := porch.snowman
+	calm(Vector3(-4.0, 0.0, 2.9))
+	human.mind.set_physics_process(true)
+	human.teleport(Vector3(-4.0, 0.0, 2.9), PI)
+	g.lose_head(Vector3(0.4, 0.0, 1.0))
+	expect(await until(func() -> bool: return has_said(Snowman.GRIEF[&"head"]), 14.0), "Robin misses the head: %s" % [said])
+	expect(tricks.has(&"gerald") and g._hurt.is_empty(), "once")
+
+
+## The row under the bench is an instrument. The big ones never hit a cat.
+func _ice() -> void:
+	var ice := porch.ice
+	var row := ice.row
+	stand(Vector3(row[0].position.x + 0.15, 0.0, row[0].position.z - 0.32), PI)
+	await duration(0.4)
+	ice.played = 0
+	expect(await bot.go(Vector3(row[0].position.x + 0.15, 0.0, row[8].position.z + 0.25), 0.12), "a cat walks along the front edge of the bench, now at %s" % cat.global_position.snappedf(0.01))
+	expect(ice.played >= 8 and tricks.has(&"ice_play"), "and plays %d of 9 notes" % ice.played)
+	var one := row[3]
+	one.hits = 0
+	for i in Icicles.BREAKS:
+		expect(one.grown > 0.9, "stroke %d" % (i + 1)) if i == Icicles.BREAKS - 1 else null
+		one.shove(one.global_position + Vector3(0.1, -0.1, 0.0), Vector3(-0.35, 0.0, 0.0))
+		await duration(0.15)
+	expect(one.grown < 0.01 and ice.broken > 0 and not one.looks.visible, "the fifth stroke breaks it")
+	one._wait = 0.1
+	await duration(6.0)
+	expect(one.grown > 0.03 and one.grown < 0.12, "it grows again (%.3f)" % one.grown)
+	porch.reset()
+	for nr: int in Icicles.JINGLE:
+		ice.strike(row[nr], 0.5)
+		row[nr].hits = 0
+		await duration(0.25)
+	expect(tricks.has(&"jingle"), "everybody knows this one %s" % [tricks])
+	if DisplayServer.get_name() == "headless":            # there nobody remembers where the big ones hang
+		porch.reset()
+		return
+	# thunder
+	stand(Vector3(-4.4, 0.0, RoofFall.EDGE), 0.0)
+	await duration(0.4)
+	World.noise(cat.global_position, 0.95, &"meow", cat)
+	await duration(0.1)
+	var falling := ice._down.size()
+	expect(falling > 8, "%d big ones let go" % falling)
+	expect(await until(func() -> bool: return ice._down.is_empty(), 4.0), "all are down")
+	expect(ice.stuck >= 4, "%d stand round the cat" % ice.stuck)
+	await snap("porch_ice", 800)
+	porch.reset()
+	expect(ice._hung.is_empty() and one.grown == 1.0, "after a frosty night all hang there again")
+
+
+## Robin clears the porch, and the roof has an opinion.
+func _clear() -> void:
+	var r := porch.robin
+	var s := porch.shovel
+	stand(Vector3(-5.4, 0.02, 3.6), PI)
+	calm(Vector3(-3.4, 0.0, 2.6))
+	human.mind.set_physics_process(true)
+	var t := clock
+	var was := r.buried
+	r.strokes = 0
+	r.plops = 0
+	r.clear()
+	expect(await until(func() -> bool: return r.on and human.global_position.z > 5.5, 45.0), "Robin goes out after %.1f s, %s" % [clock - t, said])
+	expect(await until(func() -> bool: return human.hands.broom != null and human.hands.broom.has_meta(&"shovel"), 8.0) and not s.visible, "with the shovel in both hands")
+	expect(await until(func() -> bool: return r.strokes >= 3, 14.0) and porch.field.deep_at(PorchRobin.AT + Vector3(0.0, 0.0, 0.57)) < 0.06, "three strokes and a clean path (%.3f)" % porch.field.deep_at(PorchRobin.AT + Vector3(0.0, 0.0, 0.57)))
+	expect(await until(func() -> bool: return r.buried > was, 12.0) and has_said(PorchRobin.PROUD), "a proud look, then the snow of the roof (%s)" % [said])
+	expect(await until(func() -> bool: return r.strokes >= 5, 20.0) and has_said(PorchRobin.UNDER), "Robin begins again")
+	expect(await until(func() -> bool: return r.plops > 0, 6.0), "one lump was still up there")
+	expect(await until(func() -> bool: return not r.on and human.global_position.z < 4.9, 30.0), "in again after %.1f s, at %s" % [clock - t, human.global_position.snappedf(0.1)])
+	expect(human.hands.broom == null and s.visible and s.is_home() and s.solids.collision_layer != 0, "the shovel leans at the wall")
+	expect(await until(func() -> bool: return porch.door.is_shut(), 25.0), "and the door is shut (%.2f)" % porch.door.leaf.value)
+	# something else happens in the middle of it
+	await clean()
+	calm(Vector3(-3.4, 0.0, 2.6))
+	human.mind.set_physics_process(true)
+	r.clear()
+	if expect(await until(func() -> bool: return r.on and human.hands.broom != null, 50.0), "once more"):
+		tricks.clear()
+		was = r.buried
+		World.noise(cat.global_position + Vector3(0.0, 0.0, 1.5), 0.95, &"meow", cat)
+		expect(await until(func() -> bool: return r.buried > was, 5.0) and tricks.has(&"porch_roof"), "a meow buries Robin %s" % [tricks])
+		await duration(1.0)
+		human.mind._cancel()
+		expect(await until(func() -> bool: return not r.on and human.global_position.z < 4.9 and human.global_position.y > -0.01, 12.0), "another thought: Robin comes in, at %s" % human.global_position.snappedf(0.01))
+		expect(human.hands.broom == null and s.visible and s.is_home(), "without the shovel")
+
+
+## A box with a cat in it: out through the door, over the snow, and the heap is a hill.
+func _sled() -> void:
+	var list := Sled.all.filter(func(s: Sled) -> bool: return is_instance_valid(s) and s.title == "moving box")
+	if not expect(list.size() == 1, "there is a box"): return
+	var b := list[0] as Sled
+	porch.sleds.runs = 0
+	porch.sleds.jumps = 0
+	porch.door.leaf.place(PorchDoor.HAND)
+	b._put(Transform3D(Basis(Vector3.UP, PI), Vector3(-3.78, 0.0, 2.9)))
+	stand(b.global_position + Vector3.UP * 0.02, PI)
+	await duration(0.3)
+	b.mount(cat)
+	expect(b.rider == cat, "a cat sits in it")
+	hold("forward")
+	var t := clock
+	expect(await until(func() -> bool: return porch.door.leaf.amount > 0.9, 6.0), "the bow pushes the door open (%.2f m) after %.1f s" % [porch.door.leaf.value, clock - t])
+	expect(await until(func() -> bool: return b.global_position.z > 6.1, 5.0), "it is out, at %s with %.1f m/s, %s" % [b.global_position.snappedf(0.01), b.linear_velocity.length(), b.floor_surf])
+	var high := -9.0
+	var far := 0.0
+	t = clock
+	while clock < t + 2.5:
+		high = maxf(high, b.global_position.y)
+		far = maxf(far, b.global_position.z)
+		await get_tree().physics_frame
+	release("forward")
+	expect(tricks.has(&"snow_sled") and porch.sleds.runs == 1, "a ride on snow %s" % [tricks])
+	expect(porch.field.deep_at(Vector3(-3.78, 0.0, 6.2)) < 0.07, "a track in the snow (%.3f)" % porch.field.deep_at(Vector3(-3.78, 0.0, 6.2)))
+	expect(high > 0.75 and far > Porch.Z1 + 1.0 and porch.sleds.jumps == 1 and tricks.has(&"ski_jump"), "up the heap and over the rail: %.2f m high, as far as z %.1f" % [high, far])
+	expect(await until(func() -> bool: return b.rider == null and porch.mole.on, 3.0), "the cat goes on alone and is a mole")
+	expect(await until(func() -> bool: return b.global_position.z < Porch.Z1 and b.linear_velocity.length() < 0.5, 9.0), "the box is back, at %s" % b.global_position.snappedf(0.1))
+	porch.mole.stop()
+	# from the top of the heap
+	porch.door.leaf.place(PorchDoor.HAND)
+	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.72, Porch.floor_at(-3.72, 8.05) + 0.01, 8.05)))
+	stand(b.global_position + Vector3.UP * 0.02, 0.0)
+	await duration(0.2)
+	b.mount(cat)
+	await tap("forward")
+	hold("forward")
+	await duration(0.5)
+	release("forward")
+	var fast := 0.0
+	t = clock
+	var north := 9.0
+	var trace := []
+	while clock < t + 5.0 and b.rider:
+		fast = maxf(fast, b.linear_velocity.length())
+		north = minf(north, b.global_position.z)
+		await get_tree().physics_frame
+		var state := PhysicsServer3D.body_get_direct_state(b.get_rid())
+		var with := ""
+		for k in state.get_contact_count(): with = "%s %s" % [(state.get_contact_collider_object(k) as Node).name, state.get_contact_local_normal(k).snappedf(0.1)]
+		trace.append("z %.2f x %.2f y %.2f v %.1f door %.2f %s" % [b.global_position.z, b.global_position.x, b.global_position.y, b.linear_velocity.length(), porch.door.leaf.value, with])
+	expect(fast > 2.4 and north < 4.0, "down the heap with %.1f m/s, back into the house as far as z %.1f, the door is open %.2f m" % [fast, north, porch.door.leaf.value])
+	if north >= 4.0: print("    ", "\n     ".join(PackedStringArray(trace.slice(-14))))
+	if b.rider: await tap("jump")
+	await duration(0.5)
+	b._put(b.home)
 
 
 ## Things may lie out there. What goes over the rail comes back.

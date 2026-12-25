@@ -9,6 +9,7 @@ const PULL := 15.0               ## metres per second², at the best moment of a
 const STROKE := 2.7              ## strokes per second
 const FAST := 4.0                ## metres per second on a smooth floor, SLOW on a carpet
 const SLOW := 1.6
+const ON_SNOW := 5.5
 const TURN := 3.2                ## radians per second
 const THROWS := 3.0              ## a hit harder than this throws the cat over the rim
 const WITH_CAT := 5.6            ## kilograms
@@ -26,6 +27,7 @@ var light := 1.0                 ## kilograms without the cat
 var rider: Cat
 var gone := 0.0                  ## metres of this ride
 var way := 0.0                   ## the way ahead, in the space of the box
+var tilt := Vector3.UP           ## the way up of the ground below it, on a hill of snow (SnowSled)
 var _phase := 0.0
 var _slide := Vector3.ZERO       ## the cat in the box goes on when it stops
 var _calm := 0.0
@@ -35,6 +37,7 @@ var _out := -9.0                ## when a cat has jumped out: it does not get in
 var _rowing := false
 var _look_for_door := 0.0
 var _guide := Vector3.ZERO
+var _away := -1.0                ## when it flew over the rail of the porch
 var _jam := 0.0                 ## seconds of paddling without getting anywhere
 var nest: Nest
 
@@ -202,6 +205,7 @@ func mount(cat: Cat) -> void:
 	wake()
 	if not cat.ride(self, at, &"loaf"): return
 	rider = cat
+	_away = -1.0
 	way = at.basis.get_euler().y
 	gone = 0.0
 	_slide = Vector3.ZERO
@@ -326,6 +330,15 @@ func _throw_off() -> void:
 	if rider: _throw(rider, Vector3.UP * 2.5, &"")
 
 
+## Over the rail of the porch: it lies in the snow of the garden for a while, then somebody has brought it back.
+func _lose() -> void:
+	if Porch.now and global_position.z > Porch.Z0 and Porch.beyond(global_position.x, global_position.z) < 9.0:
+		if _away < 0.0: _away = Props.now()
+		if Props.now() - _away < 5.0: return
+	_away = -1.0
+	super()
+
+
 # =====================================================================  the box
 
 func _is_watched() -> bool: return rider != null
@@ -335,7 +348,7 @@ func _look_after() -> void:
 	if rider and rider.mode != Cat.Mode.RIDE: _part(rider)
 
 
-func _may_rest() -> bool: return not _rowing and (rider == null or _calm > 0.6)
+func _may_rest() -> bool: return _away < 0.0 and not _rowing and (rider == null or _calm > 0.6)
 
 
 func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
@@ -344,10 +357,10 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 	var w := s.angular_velocity
 	# it wants to stand upright: the cat holds it in balance. Over an edge that is not enough
 	var hold := 60.0 * grounded / maxf(feet.size(), 1.0) if up.y > 0.5 else (22.0 if s.linear_velocity.length() < 0.6 else 6.0)
-	var lean := Vector3.UP
+	var lean := tilt
 	if grounded > 0 and rider:                       # it leans into the curve, and every stroke lifts the bow
 		var bow := s.transform.basis * (Basis(Vector3.UP, way) * Vector3.FORWARD)
-		lean = (Vector3.UP + bow.cross(Vector3.UP) * w.y * 0.03 - bow * (0.13 * maxf(sin(_phase * TAU), 0.0) if _rowing else 0.0)).normalized()
+		lean = (tilt + bow.cross(Vector3.UP) * w.y * 0.03 - bow * (0.13 * maxf(sin(_phase * TAU), 0.0) if _rowing else 0.0)).normalized()
 	w += up.cross(lean) * hold * dt
 	var flat_w := Vector3(w.x, 0, w.z) * exp(-(7.0 if grounded > 0 else 0.6) * dt)
 	w = Vector3(flat_w.x, w.y, flat_w.z)
@@ -356,7 +369,8 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 		var flat := Vector3(v.x, 0, v.z)
 		var was := flat.length()                 # what is left of the last stroke. After the next one a wedged box would look fast
 		var soft := floor_surf == &"carpet" or floor_surf == &"fabric"
-		var most := SLOW if soft else FAST
+		var snow := floor_surf == &"snow"        # the porch: nothing holds it there (SnowSled)
+		var most := SLOW if soft else (ON_SNOW if snow else FAST)
 		var ahead := s.transform.basis * (Basis(Vector3.UP, way) * Vector3.FORWARD)
 		ahead.y = 0.0
 		ahead = ahead.normalized()
@@ -381,8 +395,8 @@ func _roll(s: PhysicsDirectBodyState3D, dt: float) -> void:
 				_stroke()
 		else: w.y = move_toward(w.y, 0.0, 3.0 * dt)
 		var along := ahead * flat.dot(ahead)
-		var side := (flat - along).move_toward(Vector3.ZERO, (5.0 if rider else 1.5) * dt)
-		var drag := (3.4 if soft else 0.75) if rider else (4.5 if soft else 1.9)
+		var side := (flat - along).move_toward(Vector3.ZERO, (1.6 if snow else (5.0 if rider else 1.5)) * dt)
+		var drag := (3.4 if soft else (0.30 if snow else 0.75)) if rider else (4.5 if soft else (0.6 if snow else 1.9))
 		if flat.length() > most: drag += (flat.length() - most) * 3.0
 		flat = (along + side).move_toward(Vector3.ZERO, drag * dt)
 		s.linear_velocity = Vector3(flat.x, v.y, flat.z)

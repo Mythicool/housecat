@@ -18,9 +18,9 @@ var buried := 0
 var _t := -1.0
 var _slab: MeshInstance3D
 var _mat: ShaderMaterial
-var _ice := {}                   ## [multimesh, number] -> where it hung
 var _puff := 0.0
 var _hit := false
+var _by_cat := false
 
 
 func _ready() -> void:
@@ -58,16 +58,18 @@ void vertex() {
 func _heard(p: Vector3, loud: float, kind: StringName, source: Node) -> void:
 	if not hangs or _t >= 0.0 or loud < 0.8 and not (source is SnowBall and loud > 0.5) or absf(p.x + 4.5) > 3.4 or p.z < 3.2 or p.z > 9.5: return
 	if kind in [&"door", &"voice"]: return
-	drop(kind)
+	drop(kind, source is Cat or source is SnowBall)
 
 
-func drop(_why := &"") -> void:
+func drop(_why := &"", by_cat := false) -> void:
 	if not hangs or _slab == null or _mat == null: return
 	hangs = false
 	falls += 1
+	_by_cat = by_cat
 	_t = 0.0
 	_hit = false
 	set_physics_process(true)
+	Porch.now.ice.all_down()                             # they hang on the same gutter, and they are quicker
 	Sfx.play(&"snow_slide", Vector3(-4.5, 2.6, EDGE), 6.0)
 
 
@@ -87,7 +89,6 @@ func _physics_process(dt: float) -> void:
 	if u > 0.25: Porch.now.field.pile(X0 + 0.45, X1 - 0.45, EDGE + 0.28, 0.42, RIDGE * dt / (POURS * 0.75))
 	if u > 0.22 and not _hit:
 		_hit = true
-		_icicles_go()
 		_bury()
 	if u >= 1.0:
 		_slab.visible = false
@@ -102,6 +103,8 @@ func _bury() -> void:
 	var cat := World.cat as Cat
 	if cat == null: return
 	if cat.camera: cat.camera.kick(0.35)
+	Porch.now.snowman.roof_falls()
+	Porch.now.robin.roof_falls(_by_cat)
 	var ball := Porch.now.ball
 	var p := cat.global_position
 	if p.x < X0 or p.x > X1 or absf(p.z - EDGE - 0.25) > 0.62 or p.y > 1.4: return
@@ -117,18 +120,6 @@ func _bury() -> void:
 		Porch.now.cat_in.shake())
 
 
-func _icicles_go() -> void:
-	for i in 3:
-		var n := World.house.garden.find_child("Icicles%d" % i, true, false) as MultiMeshInstance3D
-		if n == null: continue
-		for k in n.multimesh.instance_count:
-			var x := n.multimesh.get_instance_transform(k)
-			if x.origin.z < 5.0 or x.origin.x < X0 or x.origin.x > X1: continue
-			_ice[[n.multimesh, k]] = x
-			n.multimesh.set_instance_transform(k, Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), x.origin))
-	for i in 5: get_tree().create_timer(0.12 + 0.13 * i, true, true).timeout.connect(func() -> void: Sfx.play(&"ice_break" if randf() < 0.6 else &"ice_ring", Vector3(randf_range(X0, X1), 0.2, EDGE + 0.2), 2.0))
-
-
 ## New snow over night.
 func back() -> void:
 	hangs = true
@@ -136,5 +127,3 @@ func back() -> void:
 	set_physics_process(false)
 	if _slab: _slab.visible = true
 	if _mat: _mat.set_shader_parameter("slide", 0.0)
-	for key: Array in _ice: (key[0] as MultiMesh).set_instance_transform(key[1], _ice[key])
-	_ice.clear()

@@ -252,7 +252,7 @@ const TABLE := [
 	["pipe_rumble", "nonsense.pipes", 1, -13.0, {"of": "rumble", "vary": 0.0}], ["geyser", "nonsense.pipes", 1, -11.0, {"of": "geyser", "vary": 0.0}], ["plunger", "nonsense.pipes", 3, -17.0, {"of": "plunger", "vary": 0.06}],          # the toilet
 	# --- the porch (src/goat/porch)
 	["snow_roll", "snow.ball", 1, -23.0, {"of": "roll", "loop": true}], ["snow_burst", "snow.ball", 3, -13.0, {"of": "burst", "vary": 0.05}],
-	["ice_ring", "snow.ice", 7, -27.0, {"of": "ring", "vary": 0.06}], ["ice_break", "snow.ice", 4, -21.0, {"of": "break", "vary": 0.06}],
+	["ice_ring", "snow.ice", 7, -27.0, {"of": "ring", "vary": 0.06}], ["ice_break", "snow.ice", 4, -21.0, {"of": "break", "vary": 0.06}], ["ice_note", "snow.ice", 1, -25.0, {"of": "note", "vary": 0.0}],          # in tune: Icicles plays it at nine heights
 	# --- the pet cameras (src/goat/replay)
 	["tv_hiss", "replay.tv", 3, -27.0, {"of": "hiss", "vary": 0.03}], ["cam_zoom", "replay.tv", 1, -28.0, {"of": "zoom", "vary": 0.0}], ["cam_beep", "replay.tv", 1, -36.0, {"of": "beep", "vary": 0.0}],
 	# --- the man in the chimney (src/goat/visitor)

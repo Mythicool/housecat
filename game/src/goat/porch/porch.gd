@@ -2,10 +2,10 @@ class_name Porch
 extends Node3D
 ## What lies behind the glass door of the living room: a wooden porch under deep snow, with a rail, a bench, and a heap that somebody has shovelled together and never taken away.
 ## The heap stands in one line with the door, the living room and the kitchen. That is no accident.
-##   Porch.now            field (SnowField), door (PorchDoor), cat_in (SnowCat), ball (SnowBall), mole (SnowMole)
+##   Porch.now            field (SnowField), door (PorchDoor), cat_in (SnowCat), ball (SnowBall), mole (SnowMole), snowman (Snowman), ice (Icicles), robin (PorchRobin), sleds (SnowSled)
 ##   Porch.is_out(p)      is this place outside, on the porch or behind its rail?
 ##   Porch.now.rail()     a place on the rail where somebody can sit and look into the house (the rival of G12)
-## While the door is shut and the cat is inside nothing in here runs, except a look every quarter of a second.
+## While the porch sleeps we look every quarter of a second. Loose snow and broken ice keep their own time.
 
 const X0 := -6.75
 const X1 := -2.35
@@ -29,7 +29,12 @@ var mole: SnowMole
 var ball: SnowBall
 var shovel: Shovel
 var roof: RoofFall
+var snowman: Snowman
+var ice: Icicles
+var robin: PorchRobin
+var sleds := SnowSled.new()
 var ground: StaticBody3D
+var sill: StaticBody3D
 var lights: Node3D
 var cost_usec := 0               ## of the last tick, for the tests
 var _awake := false
@@ -82,6 +87,7 @@ static func snow_at(x: float, z: float) -> float:
 	var h := heap(x, z)
 	var deep := lerpf(0.045, 0.175, smoothstep(0.0, 1.1, z - Z0))
 	deep += 0.10 * smoothstep(0.9, 0.0, x - X0) * smoothstep(0.5, 2.5, z - Z0) + 0.05 * smoothstep(0.6, 0.0, X1 - x) * smoothstep(0.5, 2.0, z - Z0)
+	deep *= lerpf(0.30, 1.0, smoothstep(0.0, 0.32, maxf(x + 5.98, absf(z - 7.02) - 0.62)))          # below the bench and right before it: the wind has swept there
 	deep += 0.022 * sin(x * 2.1 + 0.6) * cos(z * 1.7) + 0.014 * sin(x * 4.7 - z * 3.1)
 	var y := TREAD + h + deep * lerpf(1.0, 0.72, h / HEAP.y)
 	var out := beyond(x, z)
@@ -151,7 +157,7 @@ func _ground() -> void:
 	var pts := PackedVector3Array()
 	for x: float in [-wide, wide]: for q: Vector2 in [Vector2(-0.05, -0.03), Vector2(-0.05, 0.0), Vector2(0.06, 0.020), Vector2(0.24, 0.020), Vector2(0.38, -0.07), Vector2(0.38, -0.12)]: pts.append(Vector3(x, q.y, q.x))
 	hull.points = pts
-	var sill := StaticBody3D.new()
+	sill = StaticBody3D.new()
 	sill.name = "PorchSill"
 	sill.collision_layer = World.L_WORLD
 	sill.collision_mask = 0
@@ -203,10 +209,18 @@ func begin() -> void:
 	add_child(ball)
 	roof = RoofFall.new()
 	add_child(roof)
+	snowman = Snowman.new()
+	add_child(snowman)
+	ice = Icicles.new()
+	add_child(ice)
+	robin = PorchRobin.new()
+	add_child(robin)
 	Bus.hour_passed.connect(func(_h: int, _d: int) -> void: _evening())
 	Bus.day_started.connect(func(_d: int) -> void: if not _awake:
 		field.fill(1.0)
-		roof.back())
+		roof.back()
+		snowman.back()
+		ice.back())
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": reset())
 	var t := Timer.new()
 	t.wait_time = 0.25
@@ -221,21 +235,26 @@ func reset() -> void:
 	ball.end(&"gone")
 	mole.stop()
 	cat_in.dry()
+	robin.back()
 	door.shut_now()
 	field.fill(1.0)
 	shovel._put(shovel.home)
 	roof.back()
+	snowman.back()
+	ice.back()
 
 
 func _look() -> void:
 	var cat := World.cat as Cat
 	if cat == null: return
+	snowman.watch()
 	var p := cat.global_position
 	var near := p.z > 3.0 and p.z < Z0 + 14.0 and p.x > -9.5 and p.x < 0.5
 	var busy: bool = near or not door.is_shut() or ball.on or mole.on or cat_in.busy()
 	if busy != _awake:
 		_awake = busy
 		set_physics_process(busy)
+		if busy: ice.refresh()
 		_evening()
 	if World.house.garden.snowfall > 0.3 and World.house.garden.snowfall * 0.25 * 0.012 > 0.0: field.fill(World.house.garden.snowfall * 0.25 * 0.012)
 
@@ -250,4 +269,7 @@ func _physics_process(dt: float) -> void:
 	mole.tick(cat, dt)
 	ball.watch(cat, dt)
 	shovel.watch(cat)
+	snowman.tick(cat, dt)
+	ice.tick(cat, dt)
+	sleds.tick(dt)
 	cost_usec = Time.get_ticks_usec() - t0
