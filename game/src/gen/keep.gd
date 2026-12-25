@@ -4,6 +4,8 @@ extends RefCounted
 ## So a file is written under a name of its own and gets its real name when it is whole. Nobody ever reads half a file.
 ##   Keep.write(file, func(f: FileAccess) -> void: f.store_var(v))
 
+const OTHERS := 6           ## so many files of other versions stay
+
 ## Any thread. False when it could not be written, for example on a full disk: then there is no file, and the next start makes it again.
 static func write(file: String, fill: Callable, squeezed := false) -> bool:
 	if not _can_make(): return false
@@ -19,8 +21,8 @@ static func write(file: String, fill: Callable, squeezed := false) -> bool:
 	return false
 
 
-## Removes older files with the same beginning and the same end, but not this one and not the two newest others:
-## tests of different versions run side by side, and each of them would throw away the files of the others.
+## Removes older files with the same beginning and the same end, but not this one and not the six newest others:
+## tests of different versions run side by side, and each of them would throw away the files of the others. With two, four sessions on one computer took each other's cat away.
 static func only(file: String, beginning: String) -> void:
 	if not _can_make(): return
 	var dir := file.get_base_dir()
@@ -28,9 +30,9 @@ static func only(file: String, beginning: String) -> void:
 	for f in DirAccess.get_files_at(dir):
 		if f.ends_with(".new") and f.begins_with(beginning) and Time.get_unix_time_from_system() - FileAccess.get_modified_time(dir.path_join(f)) > 600.0: DirAccess.remove_absolute(dir.path_join(f))      # of a game that was ended while it wrote
 		if f != file.get_file() and f.begins_with(beginning) and f.get_extension() == file.get_extension(): old.append(dir.path_join(f))
-	if old.size() <= 2: return
+	if old.size() <= OTHERS: return
 	old.sort_custom(func(a: String, b: String) -> bool: return FileAccess.get_modified_time(a) > FileAccess.get_modified_time(b))
-	for i in range(2, old.size()): DirAccess.remove_absolute(old[i])
+	for i in range(OTHERS, old.size()): DirAccess.remove_absolute(old[i])
 
 
 ## Without a graphics card (a test without a window, or with OpenGL) the makers of shapes give nothing. An empty cat in the cache is loaded by every later start, also by the game of the user.

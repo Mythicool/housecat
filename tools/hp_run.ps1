@@ -8,6 +8,7 @@ $exe = (Get-ChildItem $far/godot/*_console.exe | Select-Object -Last 1).FullName
 $gate = [System.Threading.Mutex]::new($false, 'Global\housecat_start')
 $stop = { param($after, $dir, $mark) Start-Sleep $after; Get-CimInstance Win32_Process -Filter "Name like 'Godot%'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains("$dir/") -and $_.CommandLine.EndsWith($mark) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction Ignore }; 'over' }
 
+# With a window a whole house reserves up to 5.5 GB over there, because what the small card (2 GB) cannot hold lies in memory. Without one it is about 1 to 2.4 GB.
 # -First and every preparation go before all others that wait: they leave a file with their number
 function Wait-Place([int]$most, [double]$needs) {
 	$came = Get-Date
@@ -55,7 +56,7 @@ if ($Prepare) {
 	$id = [BitConverter]::ToString([Security.Cryptography.MD5]::HashData([Text.Encoding]::ASCII.GetBytes($sum -join ''))).Replace('-', '').Substring(0, 16)
 	if (-not (Test-Path "$far/baked/$id")) {
 		$First = $true
-		Wait-Place 6 2.1
+		Wait-Place 6 4.5
 		$t = Get-Date
 		$said = Start-Game @('--resolution', '320x180', '--audio-driver', 'Dummy') @('--auto=t_boot', '--ui', '--mind') "--tag=$Tag" 260
 		$said | Where-Object { $_ -match 'ERROR|RESULT|FAIL' } | Select-Object -First 12
@@ -69,14 +70,14 @@ $words = @($Line -split ' ' | Where-Object { $_ })
 $seen = @('--resolution', $Size, '--audio-driver', 'Dummy', '--fixed-fps', "$Fps")
 if ($Win) {
 	New-Item -ItemType Directory -Force "$Dir/shots" | Out-Null
-	Wait-Place 3 2.4
+	Wait-Place 3 4.5
 	Start-Game $seen $words "--tag=$Tag" $Secs
 } else {
 	Wait-Place $Places 1.5
 	Start-Game @('--headless', '--fixed-fps', "$Fps") $words "--tag=$Tag" $Secs
 	if ($shapes) {
 		'(a body was missing in the cache: once more, with a window)'
-		Wait-Place 3 2.4
+		Wait-Place 3 4.5
 		Start-Game $seen $words "--tag=$Tag" $Secs
 	}
 }
