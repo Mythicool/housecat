@@ -84,15 +84,6 @@ vec4 gi_irradiance(vec3 p, vec3 n) {
 	return vec4(gi_light(p, n), 1.0);
 }
 
-// Soft shade of big things: under a sofa, behind a door, below a table.
-float gi_block(vec3 p, vec3 n, float d) {
-	float o = max(d - gi_dist(p + n * d), 0.0) / d;
-	return o < 1.0 ? 0.15 * o * o : min(0.15 + (o - 1.0) * 1.5, 1.0);
-}
-float gi_shade(vec3 p, vec3 n) {
-	return clamp(1.0 - 0.36 * gi_block(p, n, 0.09) - 0.46 * gi_block(p, n, 0.21) - 0.42 * gi_block(p, n, 0.45), 0.035, 1.0);
-}
-
 // The soft shadow of a ball in the light that comes from `to`. wide: how fast it gets softer.
 float gi_ball(vec3 p, vec3 to, vec4 ball, float wide) {
 	vec3 o = ball.xyz - p;
@@ -106,6 +97,15 @@ float gi_near(vec3 p, vec3 n) {
 #else
 	return gi_ball(p, n, gi_cat, 1.1) * gi_ball(p, n, gi_man, 1.1);
 #endif
+}
+
+// Soft shade of big things: under a sofa, behind a door, below a table.
+float gi_block(vec3 p, vec3 n, float d) {
+	float o = max(d - gi_dist(p + n * d), 0.0) / d;
+	return o < 1.0 ? 0.15 * o * o : min(0.15 + (o - 1.0) * 1.5, 1.0);
+}
+float gi_shade(vec3 p, vec3 n) {
+	return clamp(1.0 - 0.36 * gi_block(p, n, 0.09) - 0.46 * gi_block(p, n, 0.21) - 0.42 * gi_block(p, n, 0.45), 0.035, 1.0) * gi_near(p, n);
 }
 
 // How much of the sun gets here: 0 .. 1, with an edge two centimetres wide.
@@ -142,7 +142,7 @@ vec3 gi_mirror(vec3 p, vec3 dir, float ro) {
 
 // Light and mirror for one point, ready for IRRADIANCE and RADIANCE. n: normal with relief, flat_n: without.
 void gi_all(vec3 p, vec3 n, vec3 flat_n, vec3 look, float ro, out vec4 irradiance, out vec4 radiance) {
-	float shade = gi_shade(p, flat_n) * gi_near(p, flat_n);
+	float shade = gi_shade(p, flat_n);
 	vec3 m = reflect(look, n), all = gi_soft(p, n) * shade + gi_lamp(p, n) * mix(shade, 1.0, 0.35);
 	irradiance = vec4(all, 1.0);
 	float dull = smoothstep(0.32, 0.46, ro);
