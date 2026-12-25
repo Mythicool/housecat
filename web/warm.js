@@ -19,9 +19,11 @@ window.warm = {
     try {
       const gl = document.createElement("canvas").getContext("webgl2"), k = gl && gl.getExtension("KHR_parallel_shader_compile");
       if (!k) return this;                                  // Firefox: without the extension asking would block, and its cache works in another way
+      // the engine switches on all extensions, and Chrome keeps a shader apart from the same one in a context with others: without this line the game found hardly any
+      for (const e of gl.getSupportedExtensions()) if (!/lose_context|debug/i.test(e)) gl.getExtension(e);
       const r = await fetch(url); if (!r.ok) return this;
       const {lines, sources, programs} = await r.json(), text = sources.map(s => s.map(i => lines[i]).join("\n"));
-      this.all = programs.length; this.keep = [gl];
+      this.texts = new Set(text); this.all = programs.length; this.keep = [gl];
       const open = [], shaders = new Map(), shader = (type, i) => { const key = type + "," + i; let s = shaders.get(key); if (!s) { shaders.set(key, s = gl.createShader(type)); gl.shaderSource(s, text[i]); gl.compileShader(s); } return s; };
       for (const p of programs) {
         const o = gl.createProgram();

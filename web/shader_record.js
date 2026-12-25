@@ -9,4 +9,9 @@ await send("Page.addScriptToEvaluateOnNewDocument", {source: `(() => { window.__
   wrap("transformFeedbackVaryings", function (o, a) { get(a[0]).tf = [[...a[1]], a[2]]; return o.apply(this, a); });
   wrap("linkProgram", function (o, a) { if (!seen.has(a[0])) { seen.add(a[0]); const i = get(a[0]); console.log("@@" + (++n) + "@@" + JSON.stringify({t: Math.round(performance.now()), s: i.s, at: i.at, tf: i.tf})); } return o.apply(this, a); }); })()`});
 await reload(); const ok = await until('document.querySelector(".click") !== null', 250); log("STUBBED ready:", ok);
-if (ok) { await stats(); await click(640, 360); await sleep(12000); for (let i = 0; i < 6; i++) { await key("KeyW", 2500); await move(350, 0); await key("Space", 100); await sleep(900); } await fps(6); log("STUBBED walked"); }
+if (ok) {
+  await stats(); await click(640, 360); await sleep(5000); await key("Enter"); await sleep(1500); await key("Enter");      // title, a new life, wake up
+  log("STUBBED life:", await until("document.body.dataset.state === 'playing'", 60)); await sleep(3000); await click(640, 360);
+  for (let i = 0; i < 8; i++) { await key("KeyW", 2500); await move(350, 0); await key("Space", 100); await sleep(900); if (i % 3 === 2) { await key("KeyX"); await sleep(1500); } }
+  await fps(6); log("STUBBED walked");
+}
