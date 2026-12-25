@@ -414,6 +414,8 @@ func _on_tail(cat: Cat, s: Stuck, dt: float) -> void:
 		_rest -= dt
 		if _rest > 0.0 or cat.driver.is_valid(): return
 		_chase = 0.0
+		cat.acts.stop()                            # it may sit there and wait
+		cat.acts.stir()
 		_turned = -1.0 if randf() < 0.5 else 1.0
 		cat.driver = _round
 		_driving = true
@@ -433,6 +435,7 @@ func _round(cat: Cat) -> void:
 		_stop_chase()
 		_rest = CHASE[0]
 		return
+	cat.acts.stir()                                # only the player ends it, not boredom
 	var hurry := 0.55 + 0.45 * absf(sin(_chase * 2.1))
 	cat.wish = cat.ahead().rotated(Vector3.UP, _turned * 1.25) * hurry
 	cat.running = false

@@ -700,6 +700,7 @@ func _robin() -> void:
 	await until(func() -> bool: return h.motion.posture == &"stand", 12.0)
 	expect(h.motion.posture == &"stand", "and comes down when it is over")
 	# the heap in the hall is put straight, the lamp too
+	if PaperBag.now: PaperBag.now.brought = 1000          # no shopping bag now, Robin would carry it first
 	said.clear()
 	var g := hall()
 	g.lie_flat()

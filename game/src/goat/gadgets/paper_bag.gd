@@ -235,6 +235,7 @@ func wear() -> bool:
 	if cat.holding: (cat.get_node(^"Mouth") as CatMouth).drop()
 	cat.bite.let_go(&"other")
 	cat.acts.stop()
+	cat.acts.stir()
 	on = true
 	trips += 1
 	time = 0.0
@@ -273,6 +274,7 @@ func _drive(cat: Cat) -> void:
 	if cat.acts.rest != &"":                          # who lies down or washes takes it off first
 		strip(cat.ahead() * 0.9 + Vector3.UP * 1.1)
 		return
+	cat.acts.stir()                                    # it does not sit down out of boredom in there
 	if time < PULL or _stun > 0.0 or _off >= 0.0:
 		cat.wish = Vector3.ZERO
 		return

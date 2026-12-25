@@ -326,7 +326,7 @@ func one(what: StringName, seconds: float, robin_at := Vector3(-3.6, 0, 0.4), ca
 	await put(robin_at, cat_at, 11.0, rest)
 	mind.has_day = false
 	start(what)
-	expect(await roll(String(what), seconds, idle), what + " ends by itself")
+	expect(await roll(String(what), seconds, func() -> bool: return idle() or mind.scene != null and mind.scene.id != what), what + " ends by itself")          # what Robin does after it is another matter
 
 
 func _do_no() -> void: await one(&"no", 7.0)
@@ -407,6 +407,9 @@ func _do_put_back() -> void:
 
 ## The cat on the low table with a glass before it. key: how long the paw pushes.
 func _push(file: String, seconds: float) -> Prop:
+	mind._cancel()                                # what is left of the push before: Robin is still busy with that mug and does not stare
+	mind._wants.clear()
+	robin.stop()
 	var t := Vector3.ZERO
 	for q in Props.all: if q.title == "favourite mug": t = q.home.origin
 	for q in Props.near(t, 0.40): q.global_position += Vector3(0, -5, 0)                   # room for one thing

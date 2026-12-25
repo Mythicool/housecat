@@ -40,7 +40,8 @@ func _calm() -> void:
 			continue
 		var way := p.global_position.distance_to((from[p] as Transform3D).origin)
 		worst = maxf(worst, way)
-		if way > 0.012 or p.global_basis.y.dot((from[p] as Transform3D).basis.y) < 0.985:
+		var axis := p.look.box.size.max_axis_index() if p.kind == &"pen" else 1          # a round pen may roll by the width of its clip, that is no hovering and no wedge
+		if way > 0.012 or p.global_basis[axis].dot((from[p] as Transform3D).basis[axis]) < 0.985:
 			var key := "%s in %s" % [p.kind, p.room]
 			if not bad.has(key): bad[key] = "%.3f m, from %.2f %.2f %.2f to %.2f %.2f %.2f" % [way, from[p].origin.x, from[p].origin.y, from[p].origin.z, p.global_position.x, p.global_position.y, p.global_position.z]
 	expect(bad.is_empty(), "woken up, everything stays where it is, %d kinds do not (farthest %.2f m)" % [bad.size(), worst])

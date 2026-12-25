@@ -173,10 +173,10 @@ func _way_lamp() -> void:
 
 
 func _way_television() -> void:
-	await stand(Vector3(-2.3, 0.02, 0.3))
-	await up_to(Vector3(-1.93, 0.50, -0.40), 0.3)
-	await bot.go(Vector3(-1.93, 0, -0.64), 0.05, false, 2.0)
-	await bot.go(Vector3(-1.45, 0, -0.65), 0.05, false, 3.0)
+	await stand(Vector3(-1.7, 0.02, 0.3))            # between the television and the piece on the end of the board
+	await up_to(Vector3(-1.70, 0.50, -0.40), 0.12)
+	await bot.go(Vector3(-1.68, 0, -0.63), 0.04, false, 2.0)
+	await bot.go(Vector3(-1.45, 0, -0.64), 0.05, false, 3.0)
 
 
 func _way_curtain() -> void:

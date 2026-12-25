@@ -621,6 +621,7 @@ func _deliver() -> void:
 		expect(ok, "Robin fetches a parcel, %s" % [r.mind.played])
 		if not ok: continue
 		var p := shop.parcels[0]
+		var id := p.get_instance_id()                  # before the slip: a parcel that bursts is gone at once
 		if World.args.has("film") and round_ == 0:
 			look(Vector3(1.9, 0.75, 0.9), Vector3(1.35, 0.85, 3.2), 62.0)
 			await F.film(self, "deliver", 7.0, 12, 4, 480)
@@ -632,7 +633,6 @@ func _deliver() -> void:
 			var fell := r.slip(&"sled")
 			await ticks(120)
 			print("    slip %s, parcel %s" % [fell, "open" if not is_instance_valid(p) or p.is_queued_for_deletion() else str(p.global_position.snappedf(0.01))])
-		var id := p.get_instance_id()
 		await until(func() -> bool: return gone(id) or not (instance_from_id(id) as Prop).carried and (instance_from_id(id) as Prop).global_position.y < 0.3, 30.0)
 		expect(not is_instance_valid(p) or p.global_position.y < 0.3, "it is on the floor%s" % ["" if is_instance_valid(p) else " and has burst"])
 		if is_instance_valid(p) and not p.is_queued_for_deletion(): (p.get_node(^"Wrap") as OrderGoods.Wrap).open()

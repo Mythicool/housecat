@@ -6,7 +6,7 @@ extends CatBench
 ## After every storm of keys the hand is still, like a player who wants his cat back: jump gets it off a thing or gives the bones back, the charm key ends a charm.
 
 const MASH := ["forward", "forward", "forward", "back", "left", "right", "run", "jump", "jump", "jump", "stalk", "sneak", "use", "paw", "paw", "mouth", "meow", "flop", "flop", "charm", "charm", "charm", "groom", "rest", "zoomies", "sense", "view"]
-const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor", "ball", "jet", "stare", "geyser", "films", "again", "call", "copies"]
+const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor", "ball", "jet", "stare", "geyser", "films", "again", "call", "copies", "plumber", "guest"]
 const CHARMS := ["thunder", "static", "toast", "dot", "heavy", "rubber"]
 
 var cat: Cat
@@ -361,6 +361,7 @@ func _left() -> Array:
 	if ToiletJoke.now.state != ToiletJoke.STILL and ToiletJoke.now.time > ToiletJoke.TURNS + 0.5 or cat.attention is Vector3 or ToiletJoke.now._jet.visible and ToiletJoke.now.state != ToiletJoke.BLAST: l.append("the toilet, state %d, the cat looks at %s" % [ToiletJoke.now.state, cat.attention])          # the water may turn to its end
 	if VideoCall.now.on or cat.has_meta(&"taste") or Copier.now.storm > 0 or Copier.now._bar.visible: l.append("the office: call %s, storm %d" % [VideoCall.now.on, Copier.now.storm])
 	if VisitorNight.now and (VisitorNight.now.is_on() or VisitorNight.now.he != null or VisitorNight.now.sack != null or not VisitorNight.now.fire.automatic or World.stage.get_node_or_null(^"Visitor") != null): l.append("the man in the chimney, %s" % VisitorNight.now.stage)
+	if Visits.now and (Visits.now.is_on() or is_instance_valid(Visits.now.he) or Visits.now._wall != null or is_instance_valid(Visits.now.on_hook) or not Mischief.witnesses.is_empty() or robin.mind.company.is_valid()): l.append("somebody who rang the bell")
 	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
 	if not moods.is_empty(): l.append("light %s" % [moods])
 	if World.state != &"playing": l.append("state %s" % World.state)
@@ -597,6 +598,13 @@ func _begin(id: String) -> bool:
 		"visitor":                               # the man in the chimney at his work (H1)
 			VisitorNight.now.begin(&"work")
 			return VisitorNight.now.is_on()
+		"plumber", "guest":                      # below the sink, on the armchair (H5)
+			var v := Visits.now
+			v.begin(StringName(id), &"there")
+			for i in 600:
+				if not v.is_on() or v.stage == &"leave" or (v.job.under if v.job is Plumber else v.job.sits): break
+				await bot.ticks()
+			return v.is_on()
 		"bread":
 			Baguette.now.bring(cat.global_position + Vector3(0.0, 0.15, -0.2))
 			(cat.get_node(^"Mouth") as CatMouth)._grab(Baguette.now.bread)
@@ -652,16 +660,21 @@ func _undo(id: String) -> void:
 		"bread": if cat.holding: (cat.get_node(^"Mouth") as CatMouth).drop()
 		"label": Labels.now.unpack({})
 		"three": Hours.me.three.stop()
-		"stare": ToiletJoke.now._no_stare()
+		"stare": ToiletJoke.now.calm()           # the flush runs for longer than this test waits, and it stands still while the game is paused
 		"again": OnceMore.me.stop()
 		"films": cat.acts.stop()                 # the player walks away
-		"geyser": BathFlood.now.dry()
+		"geyser":
+			ToiletJoke.now.calm()                # or it breaks out only after the pause of the first one
+			BathFlood.now.dry()
 		"asleep": cat.acts.stir()
 		"call": VideoCall.now.leave()
 		"copies": Copier.now.stop()              # it ends by itself after five to eight seconds, longer than this test waits
 		"visitor":
 			VisitorNight.now.go_away(&"test")
 			VisitorNight.now.unpack({})
+		"plumber", "guest":
+			Visits.now.go_away(&"test")
+			Visits.now.unpack({})
 
 
 func _part_pairs() -> void:

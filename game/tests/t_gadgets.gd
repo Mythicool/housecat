@@ -279,6 +279,7 @@ func _places() -> void:
 
 func _wrap() -> void:
 	var w := BubbleWrap.now
+	await stand(Vector3(-3.0, 0.02, 0.5), Vector3(-3.0, 0, -1))          # the part before leaves the cat where the bubbles come to lie
 	w.lay(Transform3D(Basis(), Vector3(1.4, 0.004, 0.4)))
 	await secs(1.2)
 	expect(w.left() == 48, "48 bubbles (%d, by the cat %d, by Robin %d)" % [w.left(), w.by_cat, w.by_robin])
@@ -401,6 +402,7 @@ func _robin() -> void:
 	Bus.human_slipped.connect(func(_c: StringName, _d: Variant, _p: Vector3) -> void: slips[0] += 1)
 	b.wear()
 	await film("robin_bag", 3.5)
+	await until(func() -> bool: return b._robin, 4.0)          # without --film nobody waited
 	expect(b._robin, "the bag meets the ankles of Robin (%d falls)" % slips[0])
 	if b.on: b.strip(Vector3.ZERO)
 	_clear_labels()
@@ -415,6 +417,7 @@ func _first() -> void:
 	sim.wake_up()
 	World.set_state(&"playing")
 	World.clock.set_time(7.1)
+	World.human.mind.has_day = true                # the part before takes the day away from Robin
 	cat.teleport(Vector3(-1.4, 0.02, 1.9), 0.5)
 	expect(await until(func() -> bool: return b.stage == &"counter", 5.0), "a full bag stands on the counter")
 	expect(Baguette.now.bread != null and Baguette.now.bread.global_position.y > 0.9, "with a bread that is too long for it")

@@ -252,6 +252,7 @@ func _verb_tick(dt: float) -> void:
 				if place: cat.leap.go(place)
 				else: stop()
 			elif flat < 0.03 and cat.ground_move.vel.length() < SLOW or (flat < 0.3 and cat.ground_move.blocked > 0.1): _settle()
+			elif _time > 1.2 and flat < 0.12: _settle()            # it circles round the spot and would give up in the end
 			elif _time > 3.0: stop()
 		SETTLE:
 			var u := clampf(_time / 0.22, 0.0, 1.0)

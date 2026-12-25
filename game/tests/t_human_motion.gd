@@ -86,6 +86,7 @@ func moment(rows: Array, views: Array, size: Vector2i, from: Variant = null) -> 
 		while rows.size() <= k: rows.append([] as Array[Image])
 		rows[k].append(i)
 	Engine.time_scale = 1.0
+	for i in 2: await get_tree().physics_frame          # the first step after it still counts no time
 	if World.cat: World.cat.set_physics_process(true)
 
 
