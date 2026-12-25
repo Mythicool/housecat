@@ -7,6 +7,7 @@
 ## Who leads now
 - The night shift lead (this session, `local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) stops here at half of its context. **A new session goes on with "Next steps".** Its orders are `docs/briefs/NIGHT.md`.
 - The session "Extra agents setup" (`local_14e7eea8-3c14-4e23-842f-57c0da95a2b2`) builds **H6, the porch**, in the same folder. Its files: `game/src/goat/porch/**`, `garden.gd`, `openings.gd`, `t_porch.gd`, shaders `porch_*` and `snow_*`, small hooks in `props.gd`, `toy_body.gd`, `visible_rooms.gd`, `light.gd`, `cat_body.gd`, `cat_camera.gd`, `prints.gd`, `grains.gd`. Commit only your own paths, never `git add game`. Its log entry lies below STATE in `docs/briefs/H6.md`, take it over into `docs/LOG.md`.
+- **H6 is in `main` since `de18005`** (sliding glass door, deep snow, snowball cat), its tests still run, more is to come (snow from the roof, `human_hands.gd`; open: snowman, icicles, sled on snow, magpie). It is neither in the Windows build `8c68a84` nor in the browser version `cdac3a3`: build both again when H6 has reported its end. `Could not find type RoofFall` in a test between 04:50 and 04:53 is no fault, run it again.
 - Neither session could start new sessions (the app refuses it). Only a message of the user can.
 - The browser version is a version of its own: folder `browser/`, branch `browser`. `game/` on `main` is never changed for it. The game that the user knew is the tag `windows-2026-12-24`.
 
