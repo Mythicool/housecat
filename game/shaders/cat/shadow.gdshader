@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode unshaded;
 // The cat as its shadow sees it: one coarse layer in the middle of the fur. The fine skin and the many layers cast no shadow themselves.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "life.gdshaderinc"

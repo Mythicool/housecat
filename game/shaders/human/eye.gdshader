@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode unshaded;
 // Both eyes. The surface is the cornea, the iris lies 3 mm behind it and is seen through the bent light.
 // CUSTOM0: the place in the eye, millimetres, -z is where it looks; w: -1 left, 1 right.
 #include "res://shaders/house/near_lens.gdshaderinc"
@@ -60,4 +61,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * 1.2, 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(w, wn), 0.07), 1.0);
 	}
+	WEB_LIGHT
 }

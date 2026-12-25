@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode unshaded, cull_disabled;
 // The long list of the man in the chimney. names: the picture that the pen has written, UV.y above 1 is only paper with faint lines.
 #include "res://shaders/house/gi.gdshaderinc"
 uniform sampler2D names : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -22,4 +22,5 @@ void fragment() {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, n3 = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 		IRRADIANCE = vec4(gi_light(wp, n3) * gi_shade(wp, n3), 1.0);
 	}
+	WEB_LIGHT
 }

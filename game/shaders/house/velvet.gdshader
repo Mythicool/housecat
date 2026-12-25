@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode specular_disabled;
+render_mode unshaded;
 // Velvet: a dense pile of short standing fibres. Seen from above one looks into the pile, where light gets lost: dark. Seen from the side one sees the flanks of the fibres: bright.
 // Hands and paws have brushed the pile over in patches, so its direction changes, and with it the brightness, without any change of colour. The patches move when you walk past.
 // The texture set is shaders/tex/velvet. UV is in metres. claw: up to four scratched places (xyz in the space of the mesh, w how bad, 0..1), see LivingSofa.scratch.
@@ -22,6 +22,19 @@ varying float hurt;
 void vertex() {
 	COLOR.rgb = mix(COLOR.rgb / 12.92, pow((COLOR.rgb + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), COLOR.rgb));
 	place = VERTEX;
+}
+
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	float nl = clamp((dot(N_, L_) + 0.12) / 1.12, 0.0, 1.0);
+	float lf = dot(L_, pile), vf = dot(V_, pile);
+	float across = sqrt(max(1.0 - lf * lf, 0.0));
+	D_ += nl * mix(0.42 + 0.72 * across, 1.0, hurt) * 1.0 * C_ / PI;
+	// light that brushes over the tips glows towards the eye (the "Charlie" sheen: strongest where neither light nor eye look along the fibres)
+	vec3 h = normalize(V_ + L_);
+	float hf = dot(h, pile), s = sqrt(max(1.0 - hf * hf, 0.0));
+	float d = 4.9 * pow(s, 2.9) / TAU;
+	float nv = clamp(vf, 0.05, 1.0), l2 = clamp(lf, 0.05, 1.0);
+	S_ += (A_ * 0.9 + 0.02) * sheen * (1.0 - hurt) * d / (4.0 * (l2 + nv - l2 * nv)) * nl * 1.0 * C_ / PI * 1.05;
 }
 
 void fragment() {
@@ -78,17 +91,6 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * gi_shade(wp, normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz)), 1.0);
 		RADIANCE = vec4(0.0, 0.0, 0.0, 1.0);
 	}
+	WEB_LIGHT_OWN
 }
 
-void light() {
-	float nl = clamp((dot(NORMAL, LIGHT) + 0.12) / 1.12, 0.0, 1.0);
-	float lf = dot(LIGHT, pile), vf = dot(VIEW, pile);
-	float across = sqrt(max(1.0 - lf * lf, 0.0));
-	DIFFUSE_LIGHT += nl * mix(0.42 + 0.72 * across, 1.0, hurt) * ATTENUATION * LIGHT_COLOR / PI;
-	// light that brushes over the tips glows towards the eye (the "Charlie" sheen: strongest where neither light nor eye look along the fibres)
-	vec3 h = normalize(VIEW + LIGHT);
-	float hf = dot(h, pile), s = sqrt(max(1.0 - hf * hf, 0.0));
-	float d = 4.9 * pow(s, 2.9) / TAU;
-	float nv = clamp(vf, 0.05, 1.0), l2 = clamp(lf, 0.05, 1.0);
-	SPECULAR_LIGHT += (ALBEDO * 0.9 + 0.02) * sheen * (1.0 - hurt) * d / (4.0 * (l2 + nv - l2 * nv)) * nl * ATTENUATION * LIGHT_COLOR / PI * 1.05;
-}

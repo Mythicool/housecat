@@ -1,7 +1,7 @@
 shader_type spatial;
 // One half of a pair of curtains. UV: u across, v from the rod (0) to the hem (1). The mesh is only a grid of UVs, the cloth is made here.
 // The script moves eight columns like pendulums, tells where the claws hold, which rings are off, and where bodies press against the cloth.
-render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+render_mode unshaded, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 uniform sampler2D tex_col : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D tex_relief : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -136,4 +136,5 @@ void fragment() {
 		IRRADIANCE = vec4(l, 1.0);
 		RADIANCE = IRRADIANCE;
 	}
+	WEB_LIGHT_THIN
 }

@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled;
+render_mode unshaded;
 // The bricks inside the fireplace. Years of fires have blackened them: most behind and above the flames, least at the bottom corners, where the heat burns the soot away again.
 // The fire lamp stands a hand away from these walls, so its light is limited here. Else the back wall shows a white spot.
 #include "res://shaders/house/gi.gdshaderinc"
@@ -17,6 +17,10 @@ float soft(vec2 p) {
 }
 
 void vertex() { place = VERTEX; }
+
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	D_ += clamp(dot(N_, L_), 0.0, 1.0) * min(1.0, 2.0) * C_ / PI;
+}
 
 void fragment() {
 	vec4 c = texture(tex_col, UV / tile);
@@ -38,8 +42,6 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * gi_shade(wp, wn), 1.0);
 		RADIANCE = vec4(0.0, 0.0, 0.0, 1.0);
 	}
+	WEB_LIGHT_OWN
 }
 
-void light() {
-	DIFFUSE_LIGHT += clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * min(ATTENUATION, 2.0) * LIGHT_COLOR / PI;
-}

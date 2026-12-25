@@ -1,6 +1,6 @@
 shader_type spatial;
 // Trunk, branches and the cable of the lights. COLOR: the tone. UV in metres.
-render_mode world_vertex_coords;
+render_mode unshaded, world_vertex_coords;
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://shaders/props/set_fir.gdshaderinc"
 varying vec3 tone;
@@ -25,4 +25,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * shade, 1.0);
 		RADIANCE = IRRADIANCE;
 	}
+	WEB_LIGHT
 }

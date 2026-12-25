@@ -1,7 +1,7 @@
 shader_type spatial;
 // A puddle: drops that flow into each other, with a round edge, a shine, and the darkness of a wet floor. Drawn on a flat sheet just above the ground.
 // What lies lower than the sheet (beyond the edge of a table) is left out by comparing the depth.
-render_mode blend_premul_alpha, depth_draw_never, specular_schlick_ggx;
+render_mode unshaded, blend_premul_alpha, depth_draw_never;
 #include "res://shaders/house/gi.gdshaderinc"
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform vec4 blob[16];              // x, z, radius
@@ -61,4 +61,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wpos, n) * gi_shade(wpos, n), 1.0);
 		RADIANCE = vec4(gi_mirror(wpos, reflect(dir, n), ROUGHNESS) * (1.0 - soak), 1.0);
 	}
+	WEB_LIGHT
 }

@@ -1,7 +1,7 @@
 shader_type spatial;
 // The bathroom swims: one thin sheet of clean water over the whole floor. It bends what lies below it, carries rings, and throws bright lines onto the tiles.
 // The mesh lies in the world, its height comes from here. At its edge it is as thin as nothing.
-render_mode blend_mix, depth_draw_never, specular_schlick_ggx;
+render_mode unshaded, blend_mix, depth_draw_never;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_linear_mipmap;
@@ -88,4 +88,5 @@ void fragment() {
 		IRRADIANCE = vec4(0.0, 0.0, 0.0, 1.0);
 		RADIANCE = vec4(gi_mirror(wpos, reflect(dir, n), 0.03), 1.0);
 	}
+	WEB_LIGHT
 }

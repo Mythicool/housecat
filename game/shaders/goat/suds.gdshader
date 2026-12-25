@@ -1,6 +1,6 @@
 shader_type spatial;
 // Soap suds on the floor: small domes of bubbles, white in the light, with a hint of colour at the edge. INSTANCE_CUSTOM: r born (game_time within its minute, because these numbers are short), g how long, b a number of its own.
-render_mode cull_back, diffuse_burley, shadows_disabled;
+render_mode unshaded, cull_back;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 varying float own;
@@ -24,4 +24,5 @@ void fragment() {
 		IRRADIANCE = vec4(l, 1.0);
 		RADIANCE = vec4(l, 1.0);
 	}
+	WEB_LIGHT
 }

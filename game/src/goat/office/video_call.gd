@@ -153,6 +153,7 @@ func _green_key() -> void:
 	b.size = Vector3(0.0185, 0.0040, 0.0195)
 	m.mesh = b
 	_key_light = StandardMaterial3D.new()
+	_key_light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_key_light.albedo_color = Color(0.10, 0.42, 0.18)
 	_key_light.emission_enabled = true
 	_key_light.emission = Color(0.12, 0.9, 0.3)

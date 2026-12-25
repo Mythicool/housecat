@@ -3,6 +3,8 @@ extends Bounce
 ## The bounce light without compute shaders (browser). Light adds up, so the Windows game works out once what the house makes of each lamp alone, of the sun and the moon from 40 sides and of the three parts of the sky
 ## (WebBake.light, "answers" in the pack, one picture for each). Here these pictures are added up with the colours and strengths of this moment, in one small picture that all materials read. It is drawn again only when
 ## something has changed, so it costs nothing and never wavers. The furniture does not move in it, and doors stand as they stood.
+## All lamps together make a third picture (gi_lamps: cells of 15 cm with soft shadows, four heights in each frame while something burns differently), and the sun a fourth one (gi_sun: how far up the first
+## solid thing lies. Two of them take turns: one is shown while the other is drawn, one strip in each frame). So no light of the engine is needed, and no thing is drawn twice.
 ## The round pictures of the rooms for mirror images are made here, with rays through the rough copy of the house (field, paint), one room in each frame after a change.
 
 const LAYERS := 96               ## most answers at once, see gi_sum.gdshader
@@ -23,6 +25,15 @@ var _strips: SubViewport
 var _sum_mat: ShaderMaterial
 var _quads: Array = []           ## for each room [quad of the round picture, quad of the strip]
 var _turn := -1                  ## which room is next, -1: all are done
+var _lamps: SubViewport
+var _rows: Array[ColorRect] = []
+var _row := 99                   ## which heights are next, 4 and more: all are done
+var _burn := []                  ## the lamps as they were drawn last
+var _suns: Array[SubViewport] = []
+var _strips_of: Array = []       ## for each sun picture its eight quads
+var _sun_turn := -1              ## strip that is next, -1: nothing to do
+var _sun_back := 0               ## the picture that is drawn, the other one is shown
+var _sun_way := Vector3.ZERO     ## the sun of the picture that is drawn or was drawn last
 var _again := false              ## something has changed while the rooms took their turns
 var _lamps_now := []
 
@@ -63,6 +74,26 @@ func _init() -> void:
 		a.material.set_shader_parameter("paint_of", paint)
 		b.material.set_shader_parameter("sharp", _view.get_texture())
 		_quads.append([a, b])
+	_lamps = _stage(Vector2i(768, 364))
+	for r in 4:
+		var q := _quad(_lamps, Rect2(0, r * 91, 768, 91), "gi_lamps")
+		q.material.set_shader_parameter("row", r)
+		q.material.set_shader_parameter("gi_far", far)
+		q.visible = false
+		_rows.append(q)
+	RenderingServer.global_shader_parameter_set(&"gi_lamps", _lamps.get_texture())
+	var bars := _windows()
+	for k in 2:
+		_suns.append(_stage(Vector2i(1024, 1024)))
+		var list_of := []
+		for s in 8:
+			var q := _quad(_suns[k], Rect2(0, s * 128, 1024, 128), "gi_sun")
+			q.material.set_shader_parameter("strip", float(s))
+			q.material.set_shader_parameter("gi_far", far)
+			for key: String in bars: q.material.set_shader_parameter(key, bars[key])
+			q.visible = false
+			list_of.append(q)
+		_strips_of.append(list_of)
 	RenderingServer.global_shader_parameter_set(&"gi_far", far)
 	RenderingServer.global_shader_parameter_set(&"gi_sum", _sum.get_texture())
 	RenderingServer.global_shader_parameter_set(&"gi_strips", _strips.get_texture())
@@ -110,7 +141,7 @@ func cost() -> Vector2: return Vector2.ZERO
 func close() -> void:
 	paused = true
 	RenderingServer.global_shader_parameter_set(&"gi_on", 0.0)
-	for n: StringName in [&"gi_sum", &"gi_strips", &"gi_far"]: RenderingServer.global_shader_parameter_set(n, null)
+	for n: StringName in [&"gi_sum", &"gi_strips", &"gi_far", &"gi_lamps", &"gi_sun"]: RenderingServer.global_shader_parameter_set(n, null)
 
 
 # =====================================================================  every frame
@@ -118,6 +149,7 @@ func close() -> void:
 func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down: Vector3, lamps: Array) -> void:
 	if paused or not ready: return
 	_frame += 1
+	_follow_sun(sun_to, sun_light.length_squared() > 1e-6)
 	var w := PackedVector4Array()
 	for s: Array in [["up", up], ["side", side], ["down", down]]: _weigh(w, _names[s[0]], s[1])
 	if sun_light.length_squared() > 1e-6:                # between the two nearest sides
@@ -154,6 +186,96 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 	if _turn > ROOMS:
 		_turn = 0 if _again else -1
 		_again = false
+
+
+## The bars of all windows for the shadow of the sun: they are thinner than the rough copy of the house.
+static func _windows() -> Dictionary:
+	var at := PackedVector4Array()
+	var along := PackedVector4Array()
+	var panes := PackedVector2Array()
+	for n: StringName in Plan.OPENINGS:
+		var o: Dictionary = Plan.OPENINGS[n]
+		if o.kind != "window": continue
+		var e := 0.045
+		var w := Shell.width(o) - e * 2.0
+		var h: float = o.head - o.sill - e * 2.0
+		var f := Shell.frame(o)
+		var c := f * Vector3(-w * 0.5, o.sill + e, -0.09)
+		at.append(Vector4(c.x, c.y, c.z, w))
+		along.append(Vector4(f.basis.x.x, 0.0, f.basis.x.z, h))
+		panes.append(Vector2(2 * maxi(1, roundi(w * 0.5 / 0.44)), maxi(1, roundi(h / 0.52))))
+	var many := at.size()
+	at.resize(16)
+	along.resize(16)
+	panes.resize(16)
+	return {"windows": many, "window_at": at, "window_along": along, "window_panes": panes}
+
+
+func _follow_sun(to: Vector3, shines: bool) -> void:
+	if not shines:
+		if _sun_way != Vector3.ZERO: RenderingServer.global_shader_parameter_set(&"gi_sun_x", Vector4(1, 0, 0, 0))
+		_sun_way = Vector3.ZERO
+		_sun_turn = -1
+		return
+	var quads: Array = _strips_of[_sun_back]
+	if _sun_turn < 0:
+		if _sun_way.angle_to(to) < 0.004 and _sun_way != Vector3.ZERO: return
+		_sun_way = to
+		_sun_turn = 0
+		var x := Vector3.UP.cross(to).normalized()
+		for q: ColorRect in quads:
+			q.material.set_shader_parameter("to", to)
+			q.material.set_shader_parameter("way_x", x)
+			q.material.set_shader_parameter("way_y", to.cross(x))
+	if _sun_turn < 8:
+		for s in 8: quads[s].visible = s == _sun_turn
+		_suns[_sun_back].render_target_update_mode = SubViewport.UPDATE_ONCE
+		_sun_turn += 1
+		return
+	var x := Vector3.UP.cross(_sun_way).normalized()
+	var y := _sun_way.cross(x)
+	RenderingServer.global_shader_parameter_set(&"gi_sun", _suns[_sun_back].get_texture())
+	RenderingServer.global_shader_parameter_set(&"gi_sun_x", Vector4(x.x, x.y, x.z, 1.0))
+	RenderingServer.global_shader_parameter_set(&"gi_sun_y", Vector4(y.x, y.y, y.z, 0.0))
+	_sun_back = 1 - _sun_back
+	_sun_turn = -1
+
+
+## Every lamp that burns, for the materials: [place, light, reach]. The strongest at the eye come first, there is room for 24. In each frame four heights of the picture, as long as something is different.
+func show_lamps(list: Array, eye: Vector3) -> void:
+	if not ready: return
+	var c := World.cat.global_position if World.cat else Vector3.ZERO
+	var h := World.human.global_position if World.human else Vector3.ZERO
+	RenderingServer.global_shader_parameter_set(&"gi_cat", Vector4(c.x, c.y + 0.13, c.z, 0.12 if World.cat else 0.0))
+	RenderingServer.global_shader_parameter_set(&"gi_man", Vector4(h.x, h.y + 0.75, h.z, 0.24 if World.human else 0.0))
+	if _row > 3:
+		if list.size() > 24:
+			list.sort_custom(func(a: Array, b: Array) -> bool: return a[1].length() / (0.5 + eye.distance_squared_to(a[0])) > b[1].length() / (0.5 + eye.distance_squared_to(b[0])))
+			list.resize(24)
+		if _same(list): return
+		_burn = list
+		_row = 0
+		var at := PackedVector4Array()
+		var light := PackedVector3Array()
+		for i in 24:
+			var l: Array = list[i] if i < list.size() else [Vector3.ZERO, Vector3.ZERO, 1.0]
+			at.append(Vector4(l[0].x, l[0].y, l[0].z, l[2]))
+			light.append(l[1])
+		for q in _rows:
+			q.material.set_shader_parameter("lamp_at", at)
+			q.material.set_shader_parameter("lamp_light", light)
+			q.material.set_shader_parameter("lamps", list.size())
+	for r in 4: _rows[r].visible = r == _row
+	_lamps.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_row += 1
+
+
+## Nobody sees two centimetres or two parts of a hundred.
+func _same(list: Array) -> bool:
+	if list.size() != _burn.size(): return false
+	for i in list.size():
+		if (list[i][0] as Vector3).distance_squared_to(_burn[i][0]) > 0.0004 or (list[i][1] as Vector3).distance_to(_burn[i][1]) > 0.02 * (_burn[i][1] as Vector3).length() + 1e-4: return false
+	return true
 
 
 func _weigh(w: PackedVector4Array, layer: int, light: Vector3) -> void:

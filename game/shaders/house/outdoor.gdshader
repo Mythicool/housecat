@@ -1,9 +1,7 @@
 shader_type spatial;
 // Everything in the garden: light from the sky, snow on all upper sides, haze with distance. Cheap, because it is only seen through glass.
-render_mode diffuse_lambert, specular_schlick_ggx;
-global uniform vec3 sky_up;
-global uniform vec3 sky_side;
-global uniform vec3 sky_down;
+render_mode unshaded;
+#include "res://shaders/house/gi.gdshaderinc"
 global uniform float night;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform sampler2D tex_col : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
@@ -52,4 +50,5 @@ void fragment() {
 	RADIANCE = vec4(l * 0.5, 1.0);
 	float d = length(VERTEX);
 	FOG = vec4(sky_side * (0.72 - 0.30 * night), 1.0 - exp(-max(d - 12.0, 0.0) * 0.0045));
+	WEB_LIGHT
 }

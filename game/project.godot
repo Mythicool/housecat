@@ -125,6 +125,30 @@ gi_strips={
 "type": "sampler2D",
 "value": ""
 }
+gi_lamps={
+"type": "sampler2D",
+"value": ""
+}
+gi_sun={
+"type": "sampler2D",
+"value": ""
+}
+gi_sun_x={
+"type": "vec4",
+"value": Vector4(1, 0, 0, 0)
+}
+gi_sun_y={
+"type": "vec4",
+"value": Vector4(0, 1, 0, 0)
+}
+gi_cat={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+gi_man={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
 gi_on={
 "type": "float",
 "value": 0.0

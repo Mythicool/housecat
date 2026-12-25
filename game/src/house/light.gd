@@ -140,6 +140,9 @@ func _ready() -> void:
 	Cfg.changed.connect(func(k: String) -> void:
 		if k in ["video/quality", "video/render_scale"]: Quality.apply(get_viewport(), env))
 	bounce = BounceWeb.new() if World.web else Bounce.new()
+	if World.web:
+		get_tree().node_added.connect(_tame)
+		for n: Node in get_tree().root.find_children("*", "OmniLight3D", true, false): _tame(n)
 	_follow_clock(true)
 
 
@@ -184,8 +187,33 @@ func _process(delta: float) -> void:
 		var o: Light3D = l.light
 		var c := o.light_color.srgb_to_linear() * o.light_energy
 		list.append([o.global_position, Vector3(c.r, c.g, c.b), l.reach, id])
+	if World.web: _show_lamps()
 	bounce.step(_ray_to, _ray_light, sky_up, sky_side, sky_down, list)
 	_adapt(delta)
+
+
+## Browser: the lamps are lights only by name, the materials work them out themselves (shaders/house/gi.gdshaderinc). So is every other light that somebody switches on: a flash, a spark, the glow of the toaster.
+func _show_lamps() -> void:
+	var list := []
+	for l: OmniLight3D in _omnis:
+		if not is_instance_valid(l) or l.light_energy <= 0.0: continue
+		if l.has_meta(&"lamp"):
+			if not lamps[l.get_meta(&"lamp")].on: continue          # also in rooms that nobody sees: its light may come through a door
+		elif not l.is_visible_in_tree(): continue
+		var c := l.light_color.srgb_to_linear() * l.light_energy
+		list.append([l.global_position, Vector3(c.r, c.g, c.b), l.omni_range])
+	var cam := get_viewport().get_camera_3d()
+	(bounce as BounceWeb).show_lamps(list, cam.global_position if cam else Vector3.ZERO)
+
+
+var _omnis: Array[OmniLight3D] = []
+
+func _tame(n: Node) -> void:
+	if not n is OmniLight3D or _omnis.has(n): return
+	n.shadow_enabled = false
+	n.light_cull_mask = 0              # shines on nothing by itself
+	_omnis.append(n)
+	n.tree_exiting.connect(func() -> void: _omnis.erase(n), CONNECT_ONE_SHOT)
 
 
 ## Automatic exposure. It follows the light of the room and of the side one looks at, not the picture itself, so a black cat close to the camera does not turn the room white.
@@ -217,13 +245,13 @@ func _follow_clock(force: bool) -> void:
 	sun.light_angular_distance = lerpf(0.22, 0.6, smoothstep(2.0, 9.0, elevation))      # a very low sun shines past far trees, their shadows would get so wide that they turn to noise
 	sun.light_color = c
 	sun.light_energy = 9.0 * smoothstep(-0.6, 9.0, elevation) * pow(1.0 - overcast, 1.5) if elevation > -0.6 else 0.0
-	sun.visible = elevation > -0.6
+	sun.visible = elevation > -0.6 and not World.web          # browser: the materials know the sun by its picture gi_sun
 	# the moon stands high in the south at midnight in winter
 	var m := moon_at(hour)
 	moon.look_at_from_position(m * 50.0, Vector3.ZERO, Vector3.UP)
 	moon.light_color = Color(0.66, 0.79, 1.0)
 	moon.light_energy = 0.19 * smoothstep(0.55, 1.0, night) * (1.0 - 0.9 * overcast)
-	moon.visible = moon.light_energy > 0.001
+	moon.visible = moon.light_energy > 0.001 and not World.web
 	_sky_colors(d, c)
 	if elevation > -0.6:
 		var cl := c.srgb_to_linear() * sun.light_energy
@@ -318,6 +346,7 @@ func add_lamp(id: StringName, node: Node3D, color := Color(1.0, 0.905, 0.775), e
 	l.shadow_bias = 0.03
 	l.position = at
 	l.visible = false
+	l.set_meta(&"lamp", id)
 	node.add_child(l)
 	lamps[id] = {"node": node, "light": l, "on": false, "near": true, "full": l.light_energy, "bright": 1.0, "reach": reach}       # near: see VisibleRooms
 	_lamp_hours()
@@ -338,6 +367,9 @@ func add_street(id: StringName, node: Node3D, at: Vector3) -> void:
 	node.add_child(l)
 	l.look_at_from_position(at, Vector3(-2.6, 0.0, 3.0), Vector3.UP)
 	l.visible = false
+	if World.web:                      # only its light on walls and floor. A cone would need one more program for every material
+		l.shadow_enabled = false
+		l.light_cull_mask = 0
 	lamps[id] = {"node": node, "light": l, "on": false, "near": true, "full": l.light_energy, "bright": 1.0, "reach": 26.0, "street": true}
 	_lamp_hours()
 

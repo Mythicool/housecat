@@ -1,6 +1,6 @@
 shader_type spatial;
 // The television: birds at a feeder in the snow, made for cats. on: 0 dark .. 1. scare: 1 = a paw has just hit the glass, the birds are up and away and come back one by one.
-render_mode specular_schlick_ggx;
+render_mode unshaded;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform float on = 0.0;
@@ -104,4 +104,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn), 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), wn), 0.2) * 0.7, 1.0);
 	}
+	WEB_LIGHT
 }

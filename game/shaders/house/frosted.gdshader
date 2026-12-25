@@ -1,6 +1,7 @@
 shader_type spatial;
 // Milk glass: shows what is behind it as a soft blur.
-render_mode cull_disabled, specular_schlick_ggx;
+render_mode unshaded, cull_disabled;
+#include "res://shaders/house/gi.gdshaderinc"
 
 uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D tex_relief : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -20,4 +21,5 @@ void fragment() {
 	EMISSION = s / 6.0 * tint.rgb * 0.82;
 	ROUGHNESS = 0.35 + 0.2 * r.z;
 	SPECULAR = 0.5;
+	WEB_LIGHT
 }

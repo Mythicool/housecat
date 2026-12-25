@@ -1,5 +1,6 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_disabled, specular_schlick_ggx;
+render_mode unshaded, blend_mix, depth_draw_opaque, cull_disabled;
+#include "res://shaders/house/gi.gdshaderinc"
 // Plastic film with 6 x 8 bubbles. UV2.x: number of the bubble, -1 = the film between them. UV2.y: 0 at its foot .. 1 at its top. Burst ones are flat and wrinkled.
 uniform int low = 0;                  // bubbles 0 .. 23, a bit for each that has burst
 uniform int high = 0;                 // 24 .. 47
@@ -39,4 +40,5 @@ void fragment() {
 	ROUGHNESS = mix(0.07, 0.30, max(burst, film * 0.5));
 	SPECULAR = 0.75;
 	METALLIC = 0.0;
+	WEB_LIGHT
 }

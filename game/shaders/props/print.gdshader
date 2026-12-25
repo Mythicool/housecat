@@ -1,6 +1,6 @@
 shader_type spatial;
 // Paw prints: one pad and four toes on a small sheet. INSTANCE_CUSTOM: colour, and the game_time when it was made (w). COLOR.a: how wet the paw was.
-render_mode blend_mix, depth_draw_never;
+render_mode unshaded, blend_mix, depth_draw_never;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform float life = 75.0;
@@ -30,4 +30,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, n) * gi_shade(wp, n), 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), n), ROUGHNESS), 1.0);
 	}
+	WEB_LIGHT
 }

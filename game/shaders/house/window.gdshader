@@ -1,10 +1,8 @@
 shader_type spatial;
 // Window glass. It reflects the room, darkens the bright garden a little (as a camera filter would), and grows ice ferns in its corners. UV: metres from the lower left corner, UV2: size of the pane.
-render_mode blend_premul_alpha, depth_draw_never, cull_disabled, specular_schlick_ggx, shadows_disabled;
+render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 
-global uniform vec3 sun_dir;
-global uniform vec3 sun_color;
 global uniform float night;
 uniform float milk = 0.0;           // 1: bath window, nothing can be seen through it
 uniform float frost = 1.0;          // how far the ice has grown
@@ -35,6 +33,18 @@ float ferns(vec2 p) {
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize(mat3(MODEL_MATRIX) * NORMAL);
+}
+
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	if (!true) {
+		float nl = clamp(dot(N_, L_), 0.0, 1.0);
+		vec3 h = normalize(L_ + V_);
+		float nh = clamp(dot(N_, h), 0.0, 1.0), a = max(R_ * R_, 0.003);
+		float d = a * a / (PI * pow(nh * nh * (a * a - 1.0) + 1.0, 2.0));
+		float f = 0.04 + 0.96 * pow(1.0 - clamp(dot(L_, h), 0.0, 1.0), 5.0);
+		D_ += C_ / PI * 1.0 * nl;
+		S_ += C_ * 1.0 * nl * min(d, 400.0) * f * 0.25;
+	}
 }
 
 void fragment() {
@@ -69,17 +79,8 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp + wn * 0.18, n), 1.0);
 		RADIANCE = vec4(gi_mirror(wp + wn * 0.18, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), n), ROUGHNESS), 1.0);
 	}
+	WEB_LIGHT_OWN
 }
 
 // Lamps make a bright spot in the glass. Sun and moon are left out: a pane gets no shadow, so they would shine on its inner side right through the house. Their part comes from behind (glow).
-void light() {
-	if (!LIGHT_IS_DIRECTIONAL) {
-		float nl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
-		vec3 h = normalize(LIGHT + VIEW);
-		float nh = clamp(dot(NORMAL, h), 0.0, 1.0), a = max(ROUGHNESS * ROUGHNESS, 0.003);
-		float d = a * a / (PI * pow(nh * nh * (a * a - 1.0) + 1.0, 2.0));
-		float f = 0.04 + 0.96 * pow(1.0 - clamp(dot(LIGHT, h), 0.0, 1.0), 5.0);
-		DIFFUSE_LIGHT += LIGHT_COLOR / PI * ATTENUATION * nl;
-		SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * nl * min(d, 400.0) * f * 0.25;
-	}
-}
+

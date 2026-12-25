@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode unshaded;
 // A cat's eye. The surface is the cornea, the iris lies 5 mm behind it and is seen through the bent light.
 // Eye space: millimetres, -z is where the eye looks, y up.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
@@ -26,6 +27,18 @@ varying float on_iris;
 void vertex() {
 	at = VERTEX * 1000.0;
 	camera = (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xyz * 1000.0;
+}
+
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	vec3 n = normalize(N_), h = normalize(L_ + V_);
+	float nl = clamp(dot(n, L_), 0.0, 1.0), nh = clamp(dot(n, h), 0.0, 1.0);
+	float a2 = true ? 0.00035 : 0.0012, q = nh * nh * (a2 - 1.0) + 1.0;
+	S_ += C_ * 1.0 * min(a2 / (PI * q * q) * 0.012, 14.0) * nl;
+	vec3 i = normalize(iris_n);
+	float inner = clamp(dot(i, L_) * 0.75 + 0.25, 0.0, 1.0);             // light spreads behind the cornea
+	D_ += C_ * 1.0 * (true ? 1.0 : LAMP_GAIN) * mix(nl, inner * 1.25, on_iris) / PI;
+	float back = pow(clamp(dot(L_, V_), 0.0, 1.0), 26.0) * clamp(dot(i, V_), 0.0, 1.0);
+	S_ += shine_back * C_ * 1.0 * back * in_pupil * on_iris * smoothstep(0.35, 0.95, pupil) * 0.55;
 }
 
 void fragment() {
@@ -88,16 +101,6 @@ void fragment() {
 	LIGHT_VERTEX = VERTEX + normalize(to_view * vec3(0.0, 0.0, -1.0)) * 0.016;      // in front of the lids, or the coarse shadow of the coat would cover the eye
 	IRRADIANCE = room_here(VERTEX, NORMAL, INV_VIEW_MATRIX);
 	RADIANCE = room_mirror(VERTEX, NORMAL, ROUGHNESS, INV_VIEW_MATRIX);
+	WEB_LIGHT_OWN
 }
 
-void light() {
-	vec3 n = normalize(NORMAL), h = normalize(LIGHT + VIEW);
-	float nl = clamp(dot(n, LIGHT), 0.0, 1.0), nh = clamp(dot(n, h), 0.0, 1.0);
-	float a2 = LIGHT_IS_DIRECTIONAL ? 0.00035 : 0.0012, q = nh * nh * (a2 - 1.0) + 1.0;
-	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * min(a2 / (PI * q * q) * 0.012, 14.0) * nl;
-	vec3 i = normalize(iris_n);
-	float inner = clamp(dot(i, LIGHT) * 0.75 + 0.25, 0.0, 1.0);             // light spreads behind the cornea
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * (LIGHT_IS_DIRECTIONAL ? 1.0 : LAMP_GAIN) * mix(nl, inner * 1.25, on_iris) / PI;
-	float back = pow(clamp(dot(LIGHT, VIEW), 0.0, 1.0), 26.0) * clamp(dot(i, VIEW), 0.0, 1.0);
-	SPECULAR_LIGHT += shine_back * LIGHT_COLOR * ATTENUATION * back * in_pupil * on_iris * smoothstep(0.35, 0.95, pupil) * 0.55;
-}

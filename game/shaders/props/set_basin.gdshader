@@ -1,6 +1,6 @@
 shader_type spatial;
 // The water in a basin: rings around the place where the stream falls in, and its way to the drain. UV: -1..1 over the surface.
-render_mode blend_mix, depth_draw_never, specular_schlick_ggx;
+render_mode unshaded, blend_mix, depth_draw_never;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform vec2 hit = vec2(0.0);       // metres from the middle
@@ -43,4 +43,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, n), 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), n), 0.05), 1.0);
 	}
+	WEB_LIGHT
 }

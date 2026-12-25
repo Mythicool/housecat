@@ -1,7 +1,7 @@
 shader_type spatial;
 // Grains, splinters and drops that fly once and then lie still. The place of an instance is where it ends up. INSTANCE_CUSTOM: xyz = from there to the start, w = seconds of the flight.
 // COLOR: colour, its alpha = seconds that it waits before it starts (times 0.1). Nothing is calculated on the processor while they fly.
-render_mode specular_schlick_ggx;
+render_mode unshaded;
 #include "res://shaders/house/gi.gdshaderinc"
 uniform float born = 0.0;           // game_time of the start
 uniform float life = 60.0;          // seconds until they shrink away, 0 = they stay
@@ -46,4 +46,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, n) * gi_shade(wp, n), 1.0);
 		if (rough < 0.4) RADIANCE = vec4(gi_mirror(wp, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), n), ROUGHNESS), 1.0);
 	}
+	WEB_LIGHT
 }

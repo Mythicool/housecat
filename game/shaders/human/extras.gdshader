@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode unshaded, cull_disabled;
 // Frame of the glasses, watch, teeth, gums and tongue (human_extras.gd). CUSTOM0.w says what a point is.
 #include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
@@ -88,4 +88,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * dim, 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(w, wn), rough) * dim, 1.0);
 	}
+	WEB_LIGHT
 }

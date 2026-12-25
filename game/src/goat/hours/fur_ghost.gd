@@ -20,7 +20,8 @@ func _init() -> void:
 	var hair := PrismMesh.new()
 	hair.size = Vector3(0.0026, 0.030, 0.0012)
 	_mat.vertex_color_use_as_albedo = true
-	_mat.roughness = 1.0
+	_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_mat.albedo_color = Color(0.45, 0.45, 0.45)
 	_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_HASH
 	hair.material = _mat
 	var mm := MultiMesh.new()

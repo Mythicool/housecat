@@ -111,9 +111,6 @@ static func _blob(r: float, much: float) -> Array:
 
 static func _red() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.7, 0.01, 0.01)
-	m.emission_enabled = true
-	m.emission = Color(1.0, 0.04, 0.02)
-	m.emission_energy_multiplier = 1.6
-	m.roughness = 0.12
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED          # browser: a lit material of the engine takes seconds to translate
+	m.albedo_color = Color(1.9, 0.07, 0.04)
 	return m

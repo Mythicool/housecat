@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode unshaded, cull_disabled;
 // Single longer hairs that stand out of the coat and make its edge soft. Every hair is a ribbon that turns to the camera.
 // All corners of a ribbon carry the data of its root (like the coat). VERTEX_ID tells which corner it is.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
@@ -101,4 +101,5 @@ void fragment() {
 	SPECULAR = 0.25;
 	LIGHT_VERTEX = VERTEX + normalize(flat_n) * 0.006;
 	if (!FRONT_FACING) NORMAL = -NORMAL;
+	WEB_LIGHT_OWN
 }

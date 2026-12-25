@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, alpha_to_coverage;
+render_mode unshaded, cull_disabled, alpha_to_coverage;
 // Robin's hair, brows and lashes (see human_hair.gd). A lock is a bent strip, the strands on it are worked out here: each one has its own shade, its own end and
 // its own gaps. Loose hairs, brows and lashes are ribbons that turn to the camera and never get thinner than a third of a pixel.
 #include "res://shaders/house/near_lens.gdshaderinc"
@@ -68,6 +68,18 @@ void vertex() {
 	}
 }
 
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	vec3 t = normalize(strand), n = N_;
+	float tl = dot(t, L_), tv = dot(t, V_), nl = dot(n, L_);
+	float sin_l = sqrt(max(1.0 - tl * tl, 0.0)), sin_v = sqrt(max(1.0 - tv * tv, 0.0));
+	float front = clamp((nl + 0.35) / 1.35, 0.0, 1.0);
+	D_ += C_ * 1.0 * mix(sin_l, 1.0, 0.25) * front * 0.95 / PI;
+	float th = tl + tv, a = 0.13 + 0.10 * R_, b = a * 1.9;
+	float one = exp(-pow((th - 0.10) / a, 2.0)) / a, two = exp(-pow((th + 0.16) / b, 2.0)) / b;
+	float rim = 0.045 + 0.5 * pow(1.0 - clamp(dot(normalize(L_ + V_), V_), 0.0, 1.0), 5.0);
+	S_ += C_ * 1.0 * 0.5 * front * front * (vec3(one * rim) * 0.065 + A_ * two * 0.30);
+}
+
 void fragment() {
 	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.62, 0.30, 0.0)) discard;
 	float across = UV.x, s = UV.y, shade = COLOR.r, tone = id, cover = 1.0;
@@ -104,17 +116,8 @@ void fragment() {
 	LIGHT_VERTEX = VERTEX + normalize(NORMAL) * 0.006;
 	IRRADIANCE = room;
 	RADIANCE = room * 0.6;
+	WEB_LIGHT_OWN
 }
 
 // Light on hair: two highlights along a cone around the strand. The first has the colour of the light, the second went through the hair and is warm and wider.
-void light() {
-	vec3 t = normalize(strand), n = NORMAL;
-	float tl = dot(t, LIGHT), tv = dot(t, VIEW), nl = dot(n, LIGHT);
-	float sin_l = sqrt(max(1.0 - tl * tl, 0.0)), sin_v = sqrt(max(1.0 - tv * tv, 0.0));
-	float front = clamp((nl + 0.35) / 1.35, 0.0, 1.0);
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * mix(sin_l, 1.0, 0.25) * front * 0.95 / PI;
-	float th = tl + tv, a = 0.13 + 0.10 * ROUGHNESS, b = a * 1.9;
-	float one = exp(-pow((th - 0.10) / a, 2.0)) / a, two = exp(-pow((th + 0.16) / b, 2.0)) / b;
-	float rim = 0.045 + 0.5 * pow(1.0 - clamp(dot(normalize(LIGHT + VIEW), VIEW), 0.0, 1.0), 5.0);
-	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * SPECULAR_AMOUNT * front * front * (vec3(one * rim) * 0.065 + ALBEDO * two * 0.30);
-}
+

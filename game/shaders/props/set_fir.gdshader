@@ -1,7 +1,7 @@
 shader_type spatial;
 // Needles of the fir tree, real geometry: one triangle each. UV.x: side of the needle (-1, 0 at the tip, 1), UV.y: 0 at the twig .. 1 at the tip of the needle. TANGENT: across the needle.
 // COLOR.rgb: tone of the twig, COLOR.a: how deep it is inside of the tree (0) or outside (1).
-render_mode world_vertex_coords, cull_disabled, diffuse_burley, specular_schlick_ggx;
+render_mode unshaded, world_vertex_coords, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://shaders/props/set_fir.gdshaderinc"
 uniform float open_up = 0.0;        // 1 while the cat climbs: twigs between the eye and the cat make room
@@ -51,4 +51,5 @@ void fragment() {
 		IRRADIANCE = vec4(l, 1.0);
 		RADIANCE = vec4(l * 0.45, 1.0);
 	}
+	WEB_LIGHT_THIN
 }

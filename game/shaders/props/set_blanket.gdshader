@@ -1,6 +1,6 @@
 shader_type spatial;
 // The duvet of the bed, the same cloth as in cloth.gdshader, with a cat under it: a long bump with a round head and two ears.
-render_mode diffuse_lambert_wrap, specular_schlick_ggx;
+render_mode unshaded;
 #define CLOTH
 #define MORE_VERTEX lift_cloth(VERTEX, NORMAL);
 uniform vec4 cat_under = vec4(0.0);     // x, z: middle of the cat in the space of the duvet, yaw, how high it lifts the cloth (0 = nobody there)

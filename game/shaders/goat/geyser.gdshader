@@ -1,6 +1,6 @@
 shader_type spatial;
 // A column of water that shoots up and spreads below the ceiling. UV.y 0 at the bottom .. 1 at the top. UV2.x: 0 the clear outside, 1 the white inside.
-render_mode blend_mix, depth_draw_never, cull_disabled, specular_schlick_ggx;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform float tall = 1.8;      // metres from the water to the ceiling
@@ -59,4 +59,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn), 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), wn), 0.1) * 1.2, 1.0);
 	}
+	WEB_LIGHT
 }

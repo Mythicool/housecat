@@ -1,6 +1,6 @@
 shader_type spatial;
 // The wet stripe behind the robot vacuum. UV.x: -1..1 across, UV.y: metres along. COLOR.a: how much is left on the wheels.
-render_mode blend_mix, depth_draw_never, cull_disabled, specular_schlick_ggx;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 uniform vec3 liquid : source_color = vec3(0.5);
 uniform float murk = 0.0;
@@ -29,4 +29,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, up) * gi_shade(wp, up), 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), up), 0.12), 1.0);
 	}
+	WEB_LIGHT
 }

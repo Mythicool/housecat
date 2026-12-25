@@ -19,10 +19,7 @@ func _ready() -> void:
 	s.rings = 4
 	m.mesh = s
 	m.rotation.x = PI * 0.5
-	var dark := StandardMaterial3D.new()
-	dark.albedo_color = Color(0.03, 0.03, 0.035)
-	dark.roughness = 0.35
-	m.material_override = dark
+	m.material_override = Mats.plain(Color(0.03, 0.03, 0.035), 0.35)
 	add_child(m)
 	for side: float in [-1.0, 1.0]:
 		var w := MeshInstance3D.new()
@@ -30,7 +27,8 @@ func _ready() -> void:
 		q.size = Vector2(0.006, 0.013)
 		w.mesh = q
 		var glass := StandardMaterial3D.new()
-		glass.albedo_color = Color(0.7, 0.72, 0.75, 0.35)
+		glass.albedo_color = Color(0.5, 0.52, 0.55, 0.35)
+		glass.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		glass.cull_mode = BaseMaterial3D.CULL_DISABLED
 		w.material_override = glass

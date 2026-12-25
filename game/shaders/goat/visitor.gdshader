@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_lambert_wrap, specular_schlick_ggx;
+render_mode unshaded;
 // What the man in the chimney wears. CUSTOM0: place in the rest pose (metres), w = which piece: 20 gloves, 21 coat, 22 white wool, 23 belt, 24 trousers, 25 and 31 boots, 26 beard, 27 cap, 28 and 29 white wool of the cap, 30 buckle.
 // soot: 0 clean .. 1 straight out of the chimney.
 #include "res://shaders/house/near_lens.gdshaderinc"
@@ -114,4 +114,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * dim, 1.0);
 		RADIANCE = vec4((rough < 0.6 ? gi_mirror(wp, reflect(look, wn), rough) : gi_light(wp, wn)) * dim, 1.0);
 	}
+	WEB_LIGHT
 }

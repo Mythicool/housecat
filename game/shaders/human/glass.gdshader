@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_add, depth_draw_never, cull_back, shadows_disabled, specular_schlick_ggx;
+render_mode unshaded, blend_add, depth_draw_never, cull_back;
 // The lenses of the glasses and the glass of the watch: only what they mirror is added to the picture. A thin coat makes the mirror image a little green.
 #include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
@@ -28,4 +28,5 @@ void fragment() {
 		RADIANCE = vec4(0.0, 0.0, 0.0, 1.0);
 		EMISSION = gi_mirror(wp, reflect(w, wn), 0.04) * much * mix(vec3(0.75, 1.0, 0.85), vec3(1.0), edge);
 	}
+	WEB_LIGHT
 }

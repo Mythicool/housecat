@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_never;
+render_mode unshaded, blend_mix, depth_draw_never;
 // The sole of a big boot, in soot. COLOR.a: how much of it is left. The heel is at +y of the sheet.
 #include "res://shaders/house/gi.gdshaderinc"
 varying float dirt;
@@ -25,4 +25,5 @@ void fragment() {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, n3 = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 		IRRADIANCE = vec4(gi_light(wp, n3) * gi_shade(wp, n3), 1.0);
 	}
+	WEB_LIGHT
 }

@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_back;
+render_mode unshaded, cull_back;
 // The skin: hidden under the coat nearly everywhere, bare at lids, lips, pads and inside the ears.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "life.gdshaderinc"
@@ -73,4 +73,5 @@ void fragment() {
 		NORMAL = normalize(mix(NORMAL, dot(flat_, VIEW) < 0.0 ? -flat_ : flat_, 0.85 * lip));
 		SPECULAR = mix(0.35, 0.22, lip);
 	}
+	WEB_LIGHT_THIN
 }

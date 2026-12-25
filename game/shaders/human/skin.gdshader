@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode specular_schlick_ggx;
+render_mode unshaded;
 // The skin of face and hands. Light goes a little way through it: red the farthest, so the edge of every shadow is warm. That is done in light(), without a pass of its own.
 #include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
@@ -29,6 +29,20 @@ void vertex() {
 	piece = CUSTOM0.w;
 	mask = COLOR;
 	if (piece < 0.5) live_face(rest, CUSTOM1.xyz * 2.0 - 1.0, VERTEX, NORMAL);
+}
+
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	vec3 n = N_, h = normalize(L_ + V_);
+	float nl = dot(n, L_);
+	vec3 wrap = vec3(0.20, 0.105, 0.075);                                                    // how far around the edge the light creeps
+	vec3 d = clamp((vec3(nl) + wrap) / ((1.0 + wrap) * (1.0 + wrap)), 0.0, 1.0);
+	float open_ = smoothstep(0.0, 1.0, 1.0);
+	vec3 sss = vec3(1.0) + vec3(0.10, 0.02, 0.0) * 1.0 * (1.0 - open_);
+	D_ += C_ * sss * d / PI;
+	float nh = clamp(dot(n, h), 0.0, 1.0), a = R_ * R_, a2 = a * a, k = nh * nh * (a2 - 1.0) + 1.0;
+	float f = 0.028 + 0.972 * pow(1.0 - clamp(dot(L_, h), 0.0, 1.0), 5.0);
+	float v = 0.25 / max(mix(clamp(nl, 0.0, 1.0), 1.0, a) * mix(clamp(dot(n, V_), 0.0, 1.0), 1.0, a), 0.05);
+	S_ += C_ * 1.0 * 1.0 * min(a2 / (PI * k * k) * v * f, 8.0) * clamp(nl, 0.0, 1.0);
 }
 
 void fragment() {
@@ -105,18 +119,6 @@ void fragment() {
 		IRRADIANCE = vec4(l, 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(look, wn), rough) * dim, 1.0);
 	}
+	WEB_LIGHT_OWN
 }
 
-void light() {
-	vec3 n = NORMAL, h = normalize(LIGHT + VIEW);
-	float nl = dot(n, LIGHT);
-	vec3 wrap = vec3(0.20, 0.105, 0.075);                                                    // how far around the edge the light creeps
-	vec3 d = clamp((vec3(nl) + wrap) / ((1.0 + wrap) * (1.0 + wrap)), 0.0, 1.0);
-	float open_ = smoothstep(0.0, 1.0, ATTENUATION);
-	vec3 sss = vec3(ATTENUATION) + vec3(0.10, 0.02, 0.0) * ATTENUATION * (1.0 - open_);
-	DIFFUSE_LIGHT += LIGHT_COLOR * sss * d / PI;
-	float nh = clamp(dot(n, h), 0.0, 1.0), a = ROUGHNESS * ROUGHNESS, a2 = a * a, k = nh * nh * (a2 - 1.0) + 1.0;
-	float f = 0.028 + 0.972 * pow(1.0 - clamp(dot(LIGHT, h), 0.0, 1.0), 5.0);
-	float v = 0.25 / max(mix(clamp(nl, 0.0, 1.0), 1.0, a) * mix(clamp(dot(n, VIEW), 0.0, 1.0), 1.0, a), 0.05);
-	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * SPECULAR_AMOUNT * min(a2 / (PI * k * k) * v * f, 8.0) * clamp(nl, 0.0, 1.0);
-}

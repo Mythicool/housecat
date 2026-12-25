@@ -1,7 +1,8 @@
 shader_type spatial;
 // Dust in the air. Every mote is a small square that looks at the eye. It hangs in the room and drifts, the shader does all of it. Only the light that really falls on a mote
 // makes it visible, so dust floats in the sunbeams and nowhere else, and it is much brighter when one looks towards the sun.
-render_mode blend_add, depth_draw_never, cull_disabled, ambient_light_disabled, specular_disabled;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+#include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 global uniform vec4 cat_pos;
 uniform float amount = 1.0;
@@ -28,14 +29,16 @@ void vertex() {
 	if (fract(COLOR.b * 7.0) > amount) thin = 0.0;
 }
 
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	float c = dot(-V_, L_);
+	float g = 0.72;
+	float phase = 0.10 + 0.55 * (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * c, 1.5);
+	D_ += C_ / PI * 1.0 * phase * (true ? 0.55 : 0.12);
+}
+
 void fragment() {
 	ALBEDO = vec3(1.0);
 	ALPHA = smoothstep(1.0, 0.1, length(UV - 0.5) * 2.0) * thin * glint;
+	WEB_LIGHT_OWN
 }
 
-void light() {
-	float c = dot(-VIEW, LIGHT);
-	float g = 0.72;
-	float phase = 0.10 + 0.55 * (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * c, 1.5);
-	DIFFUSE_LIGHT += LIGHT_COLOR / PI * ATTENUATION * phase * (LIGHT_IS_DIRECTIONAL ? 0.55 : 0.12);
-}

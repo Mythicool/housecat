@@ -1,7 +1,7 @@
 shader_type spatial;
 // Toilet paper: the strip from the roll to the floor and the heap below. The heap is one long way that is known from the start, only the part up to `laid` is drawn.
 // UV.x: -1..1 across. UV.y: metres from the free end. COLOR.r: 1 = the strip that hangs, UV2.x: 0 at the roll .. 1 at the floor.
-render_mode cull_disabled, diffuse_burley;
+render_mode unshaded, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 uniform float laid = 0.0;           // metres that lie on the floor
 uniform float swept = 0.0;          // metres that somebody has taken away again
@@ -59,4 +59,5 @@ void fragment() {
 		IRRADIANCE = vec4(l, 1.0);
 		RADIANCE = IRRADIANCE;
 	}
+	WEB_LIGHT_THIN
 }

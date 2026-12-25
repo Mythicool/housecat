@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_always, cull_back, diffuse_lambert_wrap, specular_disabled;
+render_mode unshaded, blend_mix, depth_draw_always, cull_back;
 // The pile of the wool rug. The mesh is only the upper side of the pile. From there every pixel follows its line of sight down between the hairs until it meets wool,
 // and writes the depth of that place, so paws and table legs really stand in it. 20 drawn layers looked the same and cost four times as much (3.7 ms against 0.8 ms, whole screen).
 // It is drawn with the transparent things, as the first of them (render_priority), because there is no early depth pass there: two passes would never agree exactly on the depth.
@@ -101,4 +101,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * gi_shade(wp + vec3(0.0, 0.01, 0.0), vec3(0.0, 1.0, 0.0)), 1.0);
 		RADIANCE = vec4(0.0, 0.0, 0.0, 1.0);
 	}
+	WEB_LIGHT
 }

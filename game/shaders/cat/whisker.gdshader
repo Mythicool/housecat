@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, depth_draw_never;
+render_mode unshaded, cull_disabled, depth_draw_never;
 // Whiskers: ribbons that turn to the camera, thick at the root and thin at the tip. All corners carry the data of the root.
 // NORMAL: direction at the root, TANGENT: where it bends to, COLOR: r length / 0.1 m, g bend, b 1 = on the lip (moves), a random.
 #include "room.gdshaderinc"
@@ -39,6 +39,13 @@ void vertex() {
 	s_ = s;
 }
 
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	float tl = dot(normalize(dir), L_), across = sqrt(max(1.0 - tl * tl, 0.0));
+	D_ += C_ * 1.0 * across * 0.62 / PI;
+	float a = dot(normalize(dir), normalize(L_ + V_));
+	S_ += C_ * 1.0 * pow(max(1.0 - a * a, 0.0), 60.0) * 0.05;
+}
+
 void fragment() {
 	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
 	ALBEDO = color * mix(0.55, 1.0, smoothstep(0.0, 0.12, s_));
@@ -46,11 +53,6 @@ void fragment() {
 	ROUGHNESS = 0.5;
 	IRRADIANCE = room;
 	RADIANCE = room;
+	WEB_LIGHT_OWN
 }
 
-void light() {
-	float tl = dot(normalize(dir), LIGHT), across = sqrt(max(1.0 - tl * tl, 0.0));
-	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * across * 0.62 / PI;
-	float a = dot(normalize(dir), normalize(LIGHT + VIEW));
-	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * pow(max(1.0 - a * a, 0.0), 60.0) * 0.05;
-}

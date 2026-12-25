@@ -330,8 +330,8 @@ func _frame(img: Image, at: Transform3D, i: int) -> Node3D:
 	k.build(n, "Frame")
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = ImageTexture.create_from_image(img)
-	m.roughness = 0.35
-	m.metallic_specular = 0.4
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(0.55, 0.53, 0.50)
 	var q := QuadMesh.new()
 	q.size = Vector2(w - 0.056, h - 0.056)
 	q.material = m

@@ -2,6 +2,7 @@
 #include "res://shaders/house/near_lens.gdshaderinc"
 uniform vec3 lens_a = vec3(0.0, -90.0, 0.0);      // hips and head of the cat in the world, so that every view knows how near it is
 uniform vec3 lens_b = vec3(0.0, -90.0, 0.1);
+#define GI_MOVER                     // it throws no shadow on itself
 #include "res://shaders/house/gi.gdshaderinc"
 // The sun is many times stronger than the light in the shade of a room, and the fur keeps part of every light for itself. These three numbers bring the
 // coat as a whole to the brightness of a matte card with the colour fur_color, in the sun and in the shade (measured by tests/t_cat_looks.gd).
@@ -18,7 +19,7 @@ vec3 seen_light(vec3 c) { return mix(c, vec3(dot(c, vec3(0.2126, 0.7152, 0.0722)
 varying vec4 room;
 
 // p, n: place and normal in the world
-vec4 room_light(vec3 p, vec3 n) { return gi_on < 0.5 ? vec4(0.0) : vec4(seen_light(gi_light(p, n)) * gi_shade(p, n) * SOFT_GAIN, 1.0); }
+vec4 room_light(vec3 p, vec3 n) { return gi_on < 0.5 ? vec4(0.0) : vec4(seen_light(gi_soft(p, n) * gi_shade(p, n) * SOFT_GAIN + gi_lamp(p, n) * LAMP_GAIN * 1.3), 1.0); }
 
 // The same in fragment() for small things. p, n: in the space of the camera, as VERTEX and NORMAL are there.
 vec4 room_here(vec3 p, vec3 n, mat4 to_world) { return room_light((to_world * vec4(p, 1.0)).xyz, normalize(mat3(to_world) * n)); }

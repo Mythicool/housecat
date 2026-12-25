@@ -1,6 +1,6 @@
 shader_type spatial;
 // A cotton cloth with red checks. UV: metres from its middle. Its points are moved by TableCloth.
-render_mode cull_disabled, diffuse_burley;
+render_mode unshaded, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://shaders/house/near_lens.gdshaderinc"
 uniform vec3 red : source_color = vec3(0.62, 0.09, 0.075);
@@ -31,4 +31,5 @@ void fragment() {
 		IRRADIANCE = vec4(l, 1.0);
 		RADIANCE = IRRADIANCE;
 	}
+	WEB_LIGHT_THIN
 }

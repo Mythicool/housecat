@@ -1,6 +1,6 @@
 shader_type spatial;
 // Drops that hop out of the place where a stream hits the basin, again and again.
-render_mode specular_schlick_ggx, shadows_disabled;
+render_mode unshaded;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform float run = 1.0;
@@ -31,4 +31,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * 0.6, 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), wn), 0.1), 1.0);
 	}
+	WEB_LIGHT
 }

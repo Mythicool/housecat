@@ -1,6 +1,6 @@
 shader_type spatial;
 // The body of a heap of soil, flour or rice: small bits next to each other, each with its own shade and slope. It rises while it is poured.
-render_mode specular_schlick_ggx;
+render_mode unshaded;
 #include "res://shaders/house/gi.gdshaderinc"
 uniform vec3 dark : source_color = vec3(0.2);
 uniform vec3 light : source_color = vec3(0.4);
@@ -49,4 +49,5 @@ void fragment() {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		IRRADIANCE = vec4(gi_light(wp, wn) * gi_shade(wp, wn), 1.0);
 	}
+	WEB_LIGHT
 }

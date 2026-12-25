@@ -8,7 +8,7 @@ const ROOMS: Array[String] = ["living", "kitchen", "hall", "bedroom", "office", 
 static func steps() -> Array:
 	var list := [
 		{"at": 200, "name": "Raising walls", "run": func() -> void:
-			Kit.keep = World.arg("shadows") != "old"
+			Kit.keep = World.arg("shadows") != "old" and not World.web          # browser: no light throws a shadow by drawing
 			World.house = House.new()
 			World.stage.add_child(World.house)
 			World.house.build_shell()
@@ -17,7 +17,7 @@ static func steps() -> Array:
 		{"at": 210, "name": "Waiting for the sun", "run": func() -> void:
 			World.light = load("res://src/house/light.gd").new()
 			World.stage.add_child(World.light)
-			World.light.add_child(MoverLamps.new())},
+			if not World.web: World.light.add_child(MoverLamps.new())},          # there no lamp has a shadow of the engine
 		{"at": 220, "name": "Screwing in bulbs", "run": func() -> void: World.house.build_fixtures()},
 		{"at": 230, "name": "Letting it snow", "run": func() -> void: World.house.build_garden()},
 		{"at": 389, "name": "Gathering shadows", "run": func() -> void:

@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_lambert, specular_schlick_ggx;
+render_mode unshaded;
 // Burnt wood and coals: black charcoal that has cracked along and across the grain, powdery ash where nothing disturbs it, and a glow deep in the cracks where the air reaches it.
 // COLOR.r: how much it glows here, COLOR.g: ash. The logs lie along x, so the cracks are longer that way.
 #include "res://shaders/house/gi.gdshaderinc"
@@ -31,6 +31,10 @@ vec2 flakes(vec3 p) {
 
 void vertex() { place = VERTEX; }
 
+void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_, inout vec3 S_) {
+	D_ += clamp(dot(N_, L_), 0.0, 1.0) * min(1.0, 2.2) * C_ / PI;
+}
+
 void fragment() {
 	float big = soft(place * 21.0), mid = soft(place * 74.0 + 5.0), fine = soft(place * 260.0);
 	vec3 bent = place + 0.011 * (vec3(big, mid, soft(place * 48.0 + 9.0)) - 0.5);
@@ -53,9 +57,8 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn) * gi_shade(wp, wn), 1.0);
 		RADIANCE = IRRADIANCE;
 	}
+	WEB_LIGHT_OWN
 }
 
 // The lamp of the fire stands a hand away. Without a limit everything near it would be plain white.
-void light() {
-	DIFFUSE_LIGHT += clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * min(ATTENUATION, 2.2) * LIGHT_COLOR / PI;
-}
+

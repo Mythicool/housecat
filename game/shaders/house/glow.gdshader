@@ -1,6 +1,6 @@
 shader_type spatial;
 // Bulbs, white glass and lamp shades. `on` is set by the light module (0 off .. 1 on).
-render_mode cull_disabled, specular_schlick_ggx;
+render_mode unshaded, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 instance uniform float on : instance_index(2) = 0.0;
 uniform vec4 light : source_color = vec4(1.0, 0.8, 0.56, 1.0);
@@ -29,4 +29,5 @@ void fragment() {
 		IRRADIANCE = irr;
 		RADIANCE = rad;
 	}
+	WEB_LIGHT_THIN
 }

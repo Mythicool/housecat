@@ -59,9 +59,14 @@ void fragment() {
 		vec4 irr, rad;
 		gi_all(wp, wn, normalize((INV_VIEW_MATRIX * vec4(flat_n, 0.0)).xyz), wv, ro, irr, rad);
 #ifdef THIN
-		irr.rgb = irr.rgb * 0.65 + gi_light(wp, -wn) * 0.45;
+		irr.rgb = irr.rgb * 0.65 + (gi_soft(wp, -wn) + gi_lamp(wp, -wn)) * 0.45;
 #endif
 		IRRADIANCE = irr;
 		RADIANCE = rad;
 	}
+#ifdef THIN
+	WEB_LIGHT_THIN
+#else
+	WEB_LIGHT
+#endif
 }

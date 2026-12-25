@@ -1,6 +1,6 @@
 shader_type spatial;
 // The curtain round the bath. It hangs on an oval rail and is one long strip: UV.x along the strip, UV.y down. shut: 0 gathered at the wall .. 1 all the way round.
-render_mode cull_disabled, specular_schlick_ggx;
+render_mode unshaded, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform vec3 rail = vec3(0.65, 1.58, 0.27);     // width, length, radius of the corners
@@ -67,4 +67,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wpos, n) * gi_shade(wpos, n), 1.0);
 		RADIANCE = vec4(gi_light(wpos, n) * 0.3, 1.0);
 	}
+	WEB_LIGHT_THIN
 }

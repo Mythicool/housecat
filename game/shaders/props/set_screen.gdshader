@@ -1,6 +1,6 @@
 shader_type spatial;
 // The desk screen: a letter that Robin is writing. The words are drawn by code: every letter is a pattern of 5 by 6 dots in GLYPH. `page` holds one letter number for every place (0 = empty).
-render_mode specular_schlick_ggx;
+render_mode unshaded;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform sampler2D page : filter_nearest;
@@ -176,4 +176,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn), 1.0);
 		RADIANCE = IRRADIANCE;
 	}
+	WEB_LIGHT
 }

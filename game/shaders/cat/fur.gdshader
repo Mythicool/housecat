@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_back;
+render_mode unshaded, cull_back;
 // The coat: many thin layers in one mesh. The layer comes from VERTEX_ID, the outermost layer is drawn first.
 // COLOR: r length / 30 mm, g paler, b bare, a shade.  CUSTOM0: rest place, lie.  CUSTOM1: share of head, leg, tail, w open sky.
 // CUSTOM2, CUSTOM3: normal and lie of the fur in the rest pose.
@@ -111,4 +111,5 @@ void fragment() {
 	SPECULAR = 0.25;
 	LIGHT_VERTEX = VERTEX + NORMAL * (0.004 + (1.0 - h) * long_);
 	NORMAL = round_;
+	WEB_LIGHT_OWN
 }

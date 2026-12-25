@@ -1,3 +1,3 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
+render_mode unshaded;
 #include "res://shaders/house/surface.gdshaderinc"

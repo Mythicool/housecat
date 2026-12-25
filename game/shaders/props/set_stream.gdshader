@@ -1,6 +1,6 @@
 shader_type spatial;
 // Water that runs from a tap. UV.y: 0 at the spout .. 1 at the bottom. A clear stream is seen by what it mirrors, by its bright edges and by the light in its waves.
-render_mode blend_mix, cull_back, specular_schlick_ggx, depth_draw_never;
+render_mode unshaded, blend_mix, cull_back, depth_draw_never;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform float open = 1.0;
@@ -32,4 +32,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, wn), 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(look, wn), 0.1) * 1.3, 1.0);
 	}
+	WEB_LIGHT
 }

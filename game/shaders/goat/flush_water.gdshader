@@ -1,6 +1,6 @@
 shader_type spatial;
 // The water in the toilet. Still, or it turns round and round and goes down a hole in the middle, or it boils because something is stuck below. UV: 0..1 over the sheet.
-render_mode blend_mix, depth_draw_never, specular_schlick_ggx, cull_disabled;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 global uniform float game_time;
 uniform vec2 size = vec2(0.20, 0.26);   // metres
@@ -48,4 +48,5 @@ void fragment() {
 		IRRADIANCE = vec4(gi_light(wp, n), 1.0);
 		RADIANCE = vec4(gi_mirror(wp, reflect(normalize((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), n), 0.05), 1.0);
 	}
+	WEB_LIGHT
 }

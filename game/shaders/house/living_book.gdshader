@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
+render_mode unshaded;
 // Spines and covers of books. UV: whole part of x = number of the book, rest = place across the back (0..1), y = place along it in units of its width.
 // COLOR: cloth, its alpha: height over width / 64, plus 0.5 for a cloth binding.
 // Every number gives another design: bands, a title in made-up letters that run along the back, the name of the author, a sign of the publisher.
@@ -98,4 +98,5 @@ void fragment() {
 		IRRADIANCE = irr;
 		RADIANCE = rad;
 	}
+	WEB_LIGHT
 }

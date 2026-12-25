@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_lambert_wrap, specular_schlick_ggx;
+render_mode unshaded;
 // The clothes of Robin. Every point knows its place in the rest pose (CUSTOM0, metres, w = which piece), and from there the way of the threads is worked out:
 // around and along the trunk, the arms, the legs and the feet. So the stitches follow the body without any seam but the real ones.
 // Pieces: 2 sweater, 3 trousers, 4 socks, 5 pyjama shirt, 6 pyjama trousers, 7 bathrobe.
@@ -198,4 +198,5 @@ void fragment() {
 		IRRADIANCE = vec4(l, 1.0);
 		RADIANCE = vec4(l, 1.0);
 	}
+	WEB_LIGHT
 }

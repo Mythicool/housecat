@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
+render_mode unshaded;
 // The pictures on the walls, painted stroke by stroke. COLOR.r * 255 / 8: number of the picture, COLOR.g * 2.55, COLOR.b * 2.55: width and height in metres. UV: metres from the upper left corner.
 // 0 winter field, 1 shapes, 2 portrait of a cat, 3 pressed fern, 4 sea with a sail, 5 robin on a branch
 #include "res://shaders/house/gi.gdshaderinc"
@@ -159,4 +159,5 @@ void fragment() {
 		IRRADIANCE = irr;
 		RADIANCE = rad;
 	}
+	WEB_LIGHT
 }

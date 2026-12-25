@@ -88,8 +88,8 @@ static func tie(of: Cat, where: Dictionary) -> Bungee:
 
 func _init() -> void:
 	mesh = ArrayMesh.new()
-	_mat.albedo_color = Color(0.72, 0.10, 0.09)
-	_mat.roughness = 0.9
+	_mat.albedo_color = Color(0.40, 0.055, 0.05)
+	_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material_override = _mat
 	custom_aabb = AABB(Vector3(-7, -3, -7), Vector3(14, 6, 14))
 	process_priority = 4
