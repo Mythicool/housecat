@@ -21,7 +21,7 @@ take_turn() {  # take_turn [bench]. The place is given back when the script ends
   [ -n "$LAST" ] && at=$((at+600000000))           # LAST=1: whatever comes in the next ten minutes goes first. The long lists of old tests, so that nobody who builds waits for them
   mkdir -p "$TURNS"; trap _give EXIT; read -r win < /proc/$$/winpid
   while [ -z "$TURN" ]; do
-    _sweep; ans=$(python -S "$ROOT/tools/turn.py" "$TURNS" $kind "${NEED:-2900}" $$ "$win" "$at" 25)
+    _sweep; ans=$(python -S "$ROOT/tools/turn.py" "$TURNS" $kind "${NEED:-2900}" $$ "$win" "$at" 90)
     case "$ans" in
       [1-9]|quiet) TURN=$ans;;
       wait*) bad=0; ans=${ans#wait }; [ "${ans%%[0-9:,]*}" != "$said" ] && echo "($ans)"; said=${ans%%[0-9:,]*};;

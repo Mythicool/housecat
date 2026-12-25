@@ -4,10 +4,11 @@
 # TAG=name keeps separate logs (needed when two sessions work at once). KEEP=1 goes on after errors. LINES_MAX=60 lines of output.
 # BLIND=1 for everything that nobody has to look at: no window, fixed steps of 1/60 s. It needs 0.8 GB instead of 2.8 GB, and a busy computer cannot make a check red. No pictures. FPS=60 alone: fixed steps with a window (films).
 # CRASH=1 when a program ends with 139 and says nothing: tools/crash.py watches it and prints the thread, the module and the way there.
+# The seconds of a blind test count three times: its time runs in steps, so on a full computer it only takes longer (25 December: 400 s were over before the house stood).
 # QUIET=1 for speed tests: nobody else runs meanwhile. A test may have to wait for a place, so give the call a long time limit.
 { # bash reads up to the closing bracket before it begins: whoever changes this file breaks no script that waits in it
 source "$(dirname "$0")/env.sh"; S=$1; shift; STEPS=
-if [ -n "$BLIND" ]; then STEPS="--headless --fixed-fps ${FPS:-60}"; export NEED=${NEED:-900}; elif [ -n "$FPS" ]; then STEPS="--fixed-fps $FPS"; fi
+if [ -n "$BLIND" ]; then STEPS="--headless --fixed-fps ${FPS:-60}"; export NEED=${NEED:-900}; S=$((S*3)); elif [ -n "$FPS" ]; then STEPS="--fixed-fps $FPS"; fi
 export SHOT_DIR="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$SHOT_DIR"; LOG="$SHOT_DIR/gd_${TAG:-main}.log"; take_turn; SHAPES="$(dirname "$TURNS")/.shapes"; MAKES=
 play() {      # starts the game and watches its log. R is the exit code, error, or shapes: without a window the game cannot make the bodies, it needs the finished ones in user://cache
   local L= HALF= PID T1=$SECONDS; R=0; : > "$LOG"; exec 7< "$LOG"
