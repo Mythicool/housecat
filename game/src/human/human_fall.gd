@@ -348,12 +348,12 @@ func on_foot(at: Vector3) -> void:
 			last_puddle = weakref(n)
 			return
 	for p in Props.near(Vector3(at.x, 0.05, at.z) + ahead * 0.07, 0.22):
-		if p.global_position.y > 0.12 or p.carried or not (p.kind == &"soap" or p.kind in ROLLS): continue
+		if p.global_position.y > 0.12 or p.carried or not (p.kind == &"soap" or p.kind in ROLLS or p.has_meta(&"slips")): continue          # slips: a photocopy of a cat
 		if p.who != &"cat" and not lucky: continue              # what lies there since ever, Robin knows
 		var off := p.global_position - at
 		if absf(off.dot(ahead) - 0.07) > 0.15 + p.look.box.size.x * 0.5 or absf(off.dot(human.global_basis.x)) > 0.055 + p.look.box.size.x * 0.5: continue
 		blamed = p.who == &"cat"
-		if not slip(&"soap" if p.kind == &"soap" else &"ball", Vector3.ZERO): continue
+		if not slip(&"soap" if p.kind == &"soap" else &"paper" if p.kind == &"paper" else &"ball", Vector3.ZERO): continue
 		p.shove(p.global_position, (-human.global_basis.z * 3.2 + Vector3.UP * 0.7) * p.mass, p.who)
 		return
 

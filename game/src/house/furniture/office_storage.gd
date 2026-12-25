@@ -47,11 +47,22 @@ static func printer(root: Node3D) -> void:
 		for z: float in [-0.125, 0.125]:
 			P.block(root, k, Vector3(0.022, 0.012, 0.022), Kit.put(x, 0.006, z), &"rubber", P.INK)
 	P.board(root, k, Vector3(0.44, 0.020, 0.35), Kit.put(0, 0.193, 0), &"plastic", P.INK)
-	P.board(root, k, Vector3(0.428, 0.011, 0.337), Kit.put(0, 0.2095, -0.001), &"plastic", Color("e5e5dc"))
+	# The glass, in a frame. The lid stands open against the wall: somebody wanted to copy something, and then there was a cat. See src/goat/office/copier.gd
+	var white := P.m(k, &"plastic", Color("e5e5dc"))
+	for side: float in [-1.0, 1.0]:
+		k.box(Vector3(0.024, 0.011, 0.337), Vector3(side * 0.202, 0.2095, -0.001), white, 0.002)
+		k.box(Vector3(0.380, 0.011, 0.020 if side < 0.0 else 0.037), Vector3(0, 0.2095, -0.1595 if side < 0.0 else 0.149), white, 0.002)
+	k.box(Vector3(0.380, 0.0012, 0.280), Vector3(0, 0.2036, -0.010), P.m(k, &"plastic", Color("0d1012")), 0.0)
+	Kit.solid(root, Vector3(0.428, 0.011, 0.337), k.frame * Kit.put(0, 0.2095, -0.001), &"glass", Mats.color(&"plastic", Color("9aa09c")))
+	var lid := Kit.put(0, 0.216, -0.166, 0, -83)
+	k.slab(Vector3(0.428, 0.016, 0.318), 0.010, lid * Kit.put(0, 0.008, 0.159), white, 0.003)
+	k.box(Vector3(0.372, 0.004, 0.268), lid * Vector3(0, -0.002, 0.159), P.m(k, &"plastic", Color("f4f4f0")), 0.002)
+	Kit.solid(root, Vector3(0.428, 0.016, 0.318), k.frame * lid * Kit.put(0, 0.008, 0.159), &"plastic", Mats.color(&"plastic", Color("e5e5dc")))
+	for side: float in [-1.0, 1.0]: k.cylinder(0.008, 0.05, Kit.put(side * 0.14 - 0.025, 0.216, -0.168, 0, 0, -90), P.m(k, &"plastic", P.INK))
 	k.box(Vector3(0.31, 0.023, 0.004), Vector3(0, 0.095, 0.1735), P.m(k, &"plastic", P.INK), 0.002)
 	P.board(root, k, Vector3(0.29, 0.008, 0.15), Kit.put(0, 0.064, 0.245), &"plastic", P.INK)
 	for i in 3:
-		k.box(Vector3(0.008, 0.001, 0.008), Vector3(0.14 + i * 0.019, 0.216, 0.13), P.m(k, &"plastic", P.GREEN), 0.001)
+		k.box(Vector3(0.008, 0.001, 0.008), Vector3(0.14 + i * 0.019, 0.216, 0.152), P.m(k, &"plastic", P.GREEN), 0.001)
 	for i in 18:
 		k.box(Vector3(0.001, 0.032, 0.002), Vector3(0.218, 0.067, -0.12 + i * 0.010), P.m(k, &"plastic", P.INK), 0.0)
 	k.box(Vector3(0.022, 0.006, 0.004), Vector3(0, 0.21, 0.170), P.m(k, &"brushed_metal"))
