@@ -61,7 +61,7 @@ static func slim(v: Variant, fine: float) -> Variant:
 		TYPE_PACKED_VECTOR3_ARRAY:
 			var unit := true                       # directions: seven bits are enough
 			for i in range(0, v.size(), 1 + v.size() / 24): unit = unit and absf((v[i] as Vector3).length() - 1.0) < 0.002
-			var whole := v.size() > 0 and (v[0] as Vector3) == (v[0] as Vector3).round() and (v[-1] as Vector3) == (v[-1] as Vector3).round() and (v[v.size() / 2] as Vector3) == (v[v.size() / 2] as Vector3).round()
+			var whole: bool = v.size() > 0 and (v[0] as Vector3) == (v[0] as Vector3).round() and (v[-1] as Vector3) == (v[-1] as Vector3).round() and (v[v.size() / 2] as Vector3) == (v[v.size() / 2] as Vector3).round()
 			if whole: return v                     # numbers of points
 			var by := Vector3.ONE * (1.0 / 128.0 if unit else fine)
 			for i in v.size(): v[i] = (v[i] as Vector3).snapped(by)
