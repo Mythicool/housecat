@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-24, H8 the office
+- **The printer copies the cat.** Sit on the glass, press `use`: a light goes by below the belly and a sheet comes out with the cat from below, drawn from its bones: paws with pads, belly, tail, whiskers. Three presses: 20 sheets fly. Robin hits the button, and it gets faster. Robin slips on the sheets, holds one upside down, turns it, and hangs it at the freezer, where it still hangs the next day.
+- **The video call.** At ten, or when a paw takes a call: six drawn people and the real picture of a camera over the screen. One has a frozen picture, one eats, one has a dog that the cat stares at, one shows only the forehead. They see a tail, an eye, the behind. Front paws press mute, background (a beach with half a cat), share (39 ducks), raise a paw, and a meow after that gets applause. A fall of Robin gets silence, and then "You are not muted."
+- After three calls the cat is the boss: tie, mug, and the old boss is called "ex-boss". Robin reaches for that mug once a meeting, and six people gasp.
+- Different from the brief: the call is on the big screen, and shutting the laptop ends it. A storm that Robin stops at once was no joke, so the button does not help.
+- New for all: `cat.set_meta(&"taste", Vector2(farther, steeper))` asks the camera for a view. `World.scenes[&"video_call"]` replaces the meeting of `MindDay`.
+- Lesson: `KitchenParts.m(k, ..)` keeps the colour in `k`: ask for it right before each shape. A key that starts a verb also ends it, so quick presses have to be counted directly.
+- Proof: `t_office`, film tool `tests/office_film.gd`. States `call` and `copies` are in the pairs of `t_chaos`.
+
 ## 2026-12-24, 22:40, the queue reviewed
 - Two reviewers and two sceptics (all Claude) read the tools of the evening. Six faults of the queue were real, all are repaired, each has a check in `tools/t_turn.sh` (24 ok).
 - The dangerous one: when the queue does not answer, for example for lack of memory, all waiting tests would have begun at once. Now such a test ends after ten minutes with "NOT played".
