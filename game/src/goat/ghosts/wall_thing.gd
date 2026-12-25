@@ -136,6 +136,7 @@ func _behind(angle: float) -> Vector3:
 ## high: how many of them like it high up, 0 .. 1
 func _wander(high: float) -> void:
 	if randf() < 0.25: _turn = -_turn
+	if not ring.holds(Vector2(p.x + _turn * 0.3, p.y)): _turn = -_turn          # a doorway: the other way
 	var to := p.y
 	if randf() < 0.45: to = _lane(high)
 	_go(p.x + _turn * randf_range(0.7, 2.6), to, randf_range(PACE.x, PACE.y))

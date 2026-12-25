@@ -2,7 +2,6 @@ extends CatBench
 ## What nobody will believe. Parts: walls pounce robin save cost, and film with a window
 ##   WITH="src/goat/ghosts src/goat/boot.gd src/house/light.gd src/sim/save.gd src/audio tests/t_ghosts.gd" bash tools/hp.sh <<< "g 200 --auto=t_ghosts --mods=core,gen,house,props,cat,human,sim,goat --mind --only=walls,pounce"
 
-const BARE := Vector3(-0.35, 0.0, 2.0)          ## living room, before the wall beside the arch
 var cat: Cat
 var hunt: WallHunt
 var tricks := {}                 ## id -> how often
