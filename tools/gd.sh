@@ -7,7 +7,7 @@
 source "$(dirname "$0")/env.sh"; S=$1; shift; STEPS=
 if [ -n "$BLIND" ]; then STEPS="--headless --fixed-fps ${FPS:-60}"; export NEED=${NEED:-900}; elif [ -n "$FPS" ]; then STEPS="--fixed-fps $FPS"; fi
 export SHOT_DIR="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$SHOT_DIR"; LOG="$SHOT_DIR/gd_${TAG:-main}.log"; take_turn; : > "$LOG"
-timeout -k 2 "$S" "$GDEXE" $STEPS --path "$GAME" "$@" > "$LOG" 2>&1 & PID=$!
+$([ -z "$QUIET" ] && echo "nice -n 10") timeout -k 2 "$S" "$GDEXE" $STEPS --path "$GAME" "$@" > "$LOG" 2>&1 & PID=$!
 R=0
 while kill -0 $PID 2>/dev/null; do
   sleep 0.4

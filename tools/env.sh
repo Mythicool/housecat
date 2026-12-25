@@ -2,8 +2,6 @@
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -W)"
 GDEXE=$(ls "$LOCALAPPDATA"/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_*/Godot_v*_console.exe 2>/dev/null | sort | tail -1)
 GAME="$ROOT/game"
-# Everything that these tools start runs below the programs of the user: with five games at once even the name lookup of this computer timed out (24 Dec 2026). Speed tests run at the normal priority.
-if [ -z "$NICED$QUIET" ] && [[ "$0" == *.sh ]]; then export NICED=1; exec nice -n 10 bash "$0" "$@"; fi
 clean_log() { grep -avP "^Godot Engine v|^Vulkan [0-9]|^\s*$|OpenGL API|GDScript backtrace|^\s+\[[0-9]+\]|Unreferenced static|RID allocations|PagedAllocator|leaked|Leaked|at: (_free_rids|finalize|cleanup|~|unref)|\x1b\[" "$1" | awk '!seen[$0]++' | cut -c1-${WIDE:-240} | awk -v n="${LINES_MAX:-60}" 'NR<=n || /RESULT/'; }
 
 # --- Taking turns. Several sessions share this computer (4 cores, one full game needs 2.6 GB). Three places, at most two of them for live benches, and one more for tests without a window (BLIND=1), so four games at most: with six of them every single one crawls. The others wait.
