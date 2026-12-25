@@ -6,7 +6,7 @@ extends CatBench
 ## After every storm of keys the hand is still, like a player who wants his cat back: jump gets it off a thing or gives the bones back, the charm key ends a charm.
 
 const MASH := ["forward", "forward", "forward", "back", "left", "right", "run", "jump", "jump", "jump", "stalk", "sneak", "use", "paw", "paw", "mouth", "meow", "flop", "flop", "charm", "charm", "charm", "groom", "rest", "zoomies", "sense", "view"]
-const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor"]
+const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor", "ball", "jet", "stare", "geyser"]
 const CHARMS := ["thunder", "static", "toast", "dot", "heavy", "rubber"]
 
 var cat: Cat
@@ -299,7 +299,7 @@ func _left() -> Array:
 	if charms.is_on() or charms.pairs.on != "": l.append("a charm works")
 	if not is_equal_approx(cat.weight, Cat.MASS): l.append("weight %.1f" % cat.weight)
 	if cat.rubber != 0.0: l.append("rubber")
-	if cat.slick > 0.0 and not (SoapSlide.now and SoapSlide.now.is_physics_processing()): l.append("slick %.1f" % cat.slick)
+	if cat.slick > 0.0 and not BathFlood.now._cat_in and not (SoapSlide.now and SoapSlide.now.is_physics_processing()): l.append("slick %.1f" % cat.slick)
 	if not cat._looks.is_empty(): l.append("face %s" % [cat._looks])
 	var paces := cat._paces.keys().filter(func(k: Variant) -> bool: return not is_equal_approx(cat._paces[k], 1.0))
 	if not paces.is_empty(): l.append("pace %s" % [paces])
@@ -325,6 +325,8 @@ func _left() -> Array:
 	if not (cat.get_meta("body") as Node3D).visible and World.cam.global_position.distance_to(cat.global_position) > 0.7: l.append("the cat is not to be seen")          # nearer than that the camera hides it
 	if Hours.me.three.on or robin.fall.lucky or LivingClock.pretend >= 0.0 and Hours.me.three._back < 0.0 or Hours.me.three._pillow.visible: l.append("three in the morning")
 	if RoastChicken.now and RoastChicken.now.held: l.append("chicken")
+	if YogaBall.now.rider != null and cat.mode != Cat.Mode.RIDE or YogaBall.now.state == YogaBall.JET or YogaBall.now._air >= 0 or YogaBall.now.state == YogaBall.FULL and YogaBall.now.flat > 0.05: l.append("the ball, state %d" % YogaBall.now.state)
+	if ToiletJoke.now.state != ToiletJoke.STILL or cat.attention != null or ToiletJoke.now._jet.visible: l.append("the toilet, state %d, the cat looks at %s" % [ToiletJoke.now.state, cat.attention])
 	if VisitorNight.now and (VisitorNight.now.is_on() or VisitorNight.now.he != null or VisitorNight.now.sack != null or not VisitorNight.now.fire.automatic or World.stage.get_node_or_null(^"Visitor") != null): l.append("the man in the chimney, %s" % VisitorNight.now.stage)
 	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
 	if not moods.is_empty(): l.append("light %s" % [moods])
@@ -505,6 +507,26 @@ func _begin(id: String) -> bool:
 		"bag":                                   # small things, big trouble (H3)
 			if not PaperBag.now.may_wear(): PaperBag.now.bring(cat.global_position + Vector3(0.0, 0.1, 0.4))
 			return PaperBag.now.wear()
+		"ball", "jet":                           # round things (H9)
+			var b := YogaBall.now
+			b.fill()
+			b._put(Transform3D(Basis.IDENTITY, cat.global_position + Vector3(0.0, 0.33, 0.0)))
+			cat.global_position += Vector3.UP * 0.34
+			b.mount(cat)
+			if id == "jet" and b.rider == cat: b.jet()
+			return b.rider == cat
+		"stare", "geyser":                       # and water (H9)
+			var j := ToiletJoke.now
+			if not cat.mode in [Cat.Mode.GROUND, Cat.Mode.FALL]: return false
+			j.calm()
+			j._lid_up()
+			cat.teleport(j._place_of(Vector3(0, 0.4, 0)).origin, 0.0)
+			if id == "stare": j.flush(&"cat")
+			else:
+				j.clog()
+				j._what = "sock"
+				j.time = ToiletJoke.WARN - 0.1
+			return j.state != ToiletJoke.STILL
 		"visitor":                               # the man in the chimney at his work (H1)
 			VisitorNight.now.begin(&"work")
 			return VisitorNight.now.is_on()
@@ -563,6 +585,8 @@ func _undo(id: String) -> void:
 		"bread": if cat.holding: (cat.get_node(^"Mouth") as CatMouth).drop()
 		"label": Labels.now.unpack({})
 		"three": Hours.me.three.stop()
+		"stare": ToiletJoke.now._no_stare()
+		"geyser": BathFlood.now.dry()
 		"asleep": cat.acts.stir()
 		"visitor":
 			VisitorNight.now.go_away(&"test")
