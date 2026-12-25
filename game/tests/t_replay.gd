@@ -1,10 +1,10 @@
 extends CatBench
-## H7. --auto=t_replay --ui --mind --only=cameras,moments,nose,tv,evening,off,diary,album,save,seams,cost
+## H7. --auto=t_replay --ui --mind --only=cameras,moments,nose,tv,evening,off,diary,album,save,seams,cost,again,back      again and back work with BLIND=1
 ## No screenshots. Only the package's normal, isolated user:// test stores are written.
 ## Teleports, metadata and scene props below are fixtures; use/paw/mouth/menu actions go through input.
 ## Bench._run/done prints the standard RESULT line, including failures caught by ErrorLog.
 
-const PARTS := ["cameras", "moments", "nose", "tv", "evening", "off", "diary", "album", "save", "seams", "cost"]
+const PARTS := ["cameras", "moments", "nose", "tv", "evening", "off", "diary", "album", "save", "seams", "cost", "again", "back"]
 const FLOOR := Vector3(-2.6, 0.025, 1.5)
 
 class ErrorLog extends Logger:
@@ -268,7 +268,7 @@ func _cameras() -> void:
 			drift[0] = maxf(drift[0], c.prop.global_position.distance_to(PetCams.home(i).origin))
 			if drift[0] > 0.02 or not c.prop.sleeping: return false
 		return true, 3.0)
-	expect(settled, "three home cameras asleep throughout 3 s, maximum drift %.4f m <= 0.02 m" % drift[0])
+	expect(settled, "three home cameras asleep throughout 3 s, maximum drift %.4f m <= 0.02 m, awake: %s" % [drift[0], cams.cams.filter(func(c: PetCams.PetCam) -> bool: return not c.prop.sleeping).map(func(c: PetCams.PetCam) -> int: return c.nr)])
 	for i in cams.cams.size():
 		var c := cams.cams[i]
 		var at: Vector3 = PetCams.PLACES[i][2]
@@ -460,10 +460,10 @@ func paw_off() -> bool:
 		bot.nudge_view(CatBot.yaw_to(World.cam.global_position, remote.global_position), pitch, 0.5)
 		return absf(World.cam.pitch - pitch) < 0.03, 0.7)
 	if not tv.is_on: return false # touching it during setup is not proof of the paw key
-	hold("paw")
-	var off := await until(func() -> bool: return not tv.is_on, 2.0)
-	release("paw")
-	return off
+	for i in 3:                      # a tap is a swat, a long press only pushes slowly
+		await press("paw", 0.06)
+		if await until(func() -> bool: return not tv.is_on, 1.4): return true
+	return false
 
 
 func _off() -> void:
@@ -765,3 +765,107 @@ func _cost() -> void:
 	print("  speed H7 recording: longest whole frame %.3f ms; last eye.take CPU %.3f ms" % [worst_frame[0] / 1000.0, cams.eye.last_usec / 1000.0])
 	expect(complete, "cost: real recording completed, so longest-frame sample includes capture/readback")
 	if World.args.has("quiet"): expect(worst_frame[0] > 0 and worst_frame[0] < 50000, "longest recording frame %.3f ms <50 ms (H7 brief)" % (worst_frame[0] / 1000.0))
+
+
+# --- once more ---
+
+## Three tricks and a flight. big: worth more than 300 together.
+func great_run(big := true) -> void:
+	await stand(Vector3(-3.6, 0.03, 0.3), Vector3(0.0, 0.0, 0.3))
+	OnceMore.me._forget()
+	if Tricks.me: Tricks.me.run.clear()
+	Bus.trick.emit(&"flip", "Flip", 60, cat.global_position)
+	var from := ms()
+	await until(func() -> bool: return ms() > from + 500, 2.0)
+	cat.launch(Vector3(1.6, 5.6, 0.2), &"sofa", Vector2(9.0, 0.0))
+	await until(func() -> bool: return ms() > from + 1050, 2.0)
+	if big: Bus.trick.emit(&"corkscrew", "Corkscrew", 280, cat.global_position)
+	await until(func() -> bool: return ms() > from + 1700, 2.0)
+	Bus.trick.emit(&"splat", "Splat", 110 if big else 10, cat.global_position)
+
+
+func whole_house() -> Dictionary:
+	var d := {"cat": cat.global_transform, "cat speed": cat.velocity, "points": (World.sim as Sim).mischief.today, "body": (cat.get_meta("body") as Node3D).transform}
+	var skels := {"cat": (cat.get_meta("body") as CatBody).skel}
+	if World.human:
+		d["Robin"] = World.human.global_transform
+		d["Robin body"] = (World.human as Human).body.transform
+		skels["Robin"] = (World.human as Human).body.skel
+	for who: String in skels:
+		for i in skels[who].get_bone_count(): d["%s bone %d" % [who, i]] = skels[who].get_bone_pose(i)
+	for p in Props.all:
+		var n := "%s %d " % [p.kind, p.get_instance_id()]
+		d[n + "place"] = p.global_transform
+		d[n + "speed"] = p.linear_velocity
+		d[n + "turn"] = p.angular_velocity
+		d[n + "sleeps"] = float(p.sleeping)
+		d[n + "seen"] = float(p.visible)
+	for a in Controls.MAP: d["key " + a] = float(Input.is_action_pressed(a))
+	return d
+
+
+func apart(a: Variant, b: Variant) -> float:
+	if a is Transform3D: return maxf(maxf(a.origin.distance_to(b.origin), a.basis.x.distance_to(b.basis.x)), maxf(a.basis.y.distance_to(b.basis.y), a.basis.z.distance_to(b.basis.z)))
+	if a is Vector3: return a.distance_to(b)
+	return absf(float(a) - float(b))
+
+
+func tidy() -> bool:
+	return World.state == &"playing" and not get_tree().paused and World.cam.current and not (cat.get_meta("body") as Node3D).top_level and OnceMore.me.get_children().all(func(n: Node) -> bool: return n.is_queued_for_deletion())
+
+
+func _again() -> void:
+	var o := OnceMore.me
+	await great_run(false)
+	await until(func() -> bool: return not Tricks.me.run.is_on(), 12.0)
+	expect(not o.offered, "a run below 300 offers nothing")
+	await great_run()
+	if not expect(await until(func() -> bool: return o.offered, 14.0), "a run above 300 offers it once more, %d pictures" % o.clip.size()): return
+	expect(o._tab != null and o._tab.is_inside_tree(), "the tab stands at the edge")
+	expect(await until(func() -> bool: return not o.offered, 7.0), "the tab goes away after some seconds")
+	await key("notes")
+	expect(await until(func() -> bool: return World.ui.menu.is_open(), 2.0) and not o.on, "without the tab the key of the notes opens the notes")
+	World.ui.go_on()
+	for by_key: bool in [false, true]:
+		await great_run()
+		if not expect(await until(func() -> bool: return o.offered, 14.0), "offered again"): return
+		await key("notes")
+		expect(o.on and not World.ui.menu.is_open() and World.state == &"paused" and get_tree().paused and not World.cam.current, "the key of the notes shows the clip and not the notes, and the game stands still")
+		var skel: Skeleton3D = (cat.get_meta("body") as CatBody).skel
+		var from := skel.global_position
+		var stood := cat.global_transform
+		expect(await until(func() -> bool: return skel.global_position.distance_to(from) > 0.3, 9.0), "what is seen of the cat flies again")
+		expect(cat.global_transform == stood, "the cat itself does not move")
+		if by_key: await key("jump")
+		expect(await until(func() -> bool: return not o.on, 1.0 if by_key else 20.0), "it is over %s" % ("at once with a key" if by_key else "by itself"))
+		expect(await until(tidy, 1.0), "everything is as always afterwards")
+		expect(cat.mode == Cat.Mode.GROUND or not by_key, "the key that ends it does nothing else, mode %d" % cat.mode)
+
+
+func _back() -> void:
+	var o := OnceMore.me
+	for i in 3:
+		var m := Props.make(&"mug", Transform3D(Basis.IDENTITY, Vector3(-2.7 + i * 0.2, 0.6, 0.25)))
+		fixtures.append(m)
+	await great_run()
+	if not expect(await until(func() -> bool: return o.offered, 14.0), "offered"): return
+	var ball := Props.make(&"apple", Transform3D(Basis.IDENTITY, cat.global_position + Vector3(0.5, 1.2, 0.0)))          # something is falling at this moment
+	fixtures.append(ball)
+	await until(func() -> bool: return ball.linear_velocity.y < -0.5, 1.0)
+	var before := {}
+	var after := {}
+	Bus.state_changed.connect(func(_s: StringName) -> void: before.merge(whole_house()), CONNECT_ONE_SHOT)
+	o.closed.connect(func() -> void: after.merge(whole_house()), CONNECT_ONE_SHOT)
+	await key("notes")
+	expect(await until(func() -> bool: return not after.is_empty(), 25.0), "it was shown to its end")
+	expect(before.size() > 100 and before.keys() == after.keys(), "%d numbers of the house are compared" % before.size())
+	var worst := 0.0
+	var where := ""
+	for k: String in before:
+		if not after.has(k): continue
+		var far := apart(before[k], after[k])
+		if far > worst:
+			worst = far
+			where = k
+	expect(worst < 0.0001, "everything is where it was, the worst is off by %.6f %s" % [worst, where])
+	expect(is_instance_valid(ball) and before["apple %d speed" % ball.get_instance_id()].length() > 0.4, "the apple was falling meanwhile")

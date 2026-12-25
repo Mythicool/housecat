@@ -192,21 +192,19 @@ func _cost() -> void:
 	cat.teleport(Vector3(-3.6, 0.03, 0.3), -1.2)
 	var views := [pc.eye._view.get_viewport_rid(), pc.eye._strip.get_viewport_rid(), get_viewport().get_viewport_rid()]
 	for v: RID in views: RenderingServer.viewport_set_measure_render_time(v, true)
-	var rows := [[], [], [], [], []]
-	for i in 40:
-		pc.record(1.0)
-		var had := pc.eye.taken
+	await wait(30)
+	var alone := []
+	for i in 60:
 		await get_tree().process_frame
-		if pc.eye.taken == had: continue
-		var card := 0.0
-		var proc := 0.0
-		for k in 5:                         # the numbers come later, and only for one picture
-			card = maxf(card, RenderingServer.viewport_get_measured_render_time_gpu(views[0]))
-			proc = maxf(proc, RenderingServer.viewport_get_measured_render_time_cpu(views[0]))
-			await get_tree().process_frame
-		rows[0].append(card)
-		rows[1].append(proc)
-		rows[2].append(RenderingServer.viewport_get_measured_render_time_gpu(views[2]))
-		rows[3].append(pc.eye.last_usec / 1000.0)
-	for r: Array in rows: r.sort()
-	for k in 4: if not rows[k].is_empty(): print("    %s: middle %.2f ms, worst %.2f ms, %d times" % [["small view, card", "small view, processor", "the game itself, card", "asking for it"][k], rows[k][rows[k].size() / 2], rows[k].back(), rows[k].size()])
+		alone.append(RenderingServer.viewport_get_measured_render_time_gpu(views[2]))
+	pc.eye.take(pc.cams[0].lens(), "CAM 1 0:00")
+	pc.eye._view.render_target_update_mode = SubViewport.UPDATE_ALWAYS          # for the clock only: a view that is drawn once tells no time
+	var card := []
+	var proc := []
+	for i in 60:
+		await get_tree().process_frame
+		card.append(RenderingServer.viewport_get_measured_render_time_gpu(views[0]))
+		proc.append(RenderingServer.viewport_get_measured_render_time_cpu(views[0]))
+	pc.eye._view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	for r: Array in [alone, card, proc]: r.sort()
+	print("    one small picture: card %.2f ms (worst %.2f), processor %.2f ms (worst %.2f), asking for it %.2f ms. The game itself: card %.2f ms" % [card[30], card.back(), proc[30], proc.back(), pc.eye.last_usec / 1000.0, alone[30]])
