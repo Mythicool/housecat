@@ -52,20 +52,36 @@ func _bounds(n: Node3D, local: AABB) -> AABB:
 	return n.global_transform * local
 
 
+## Test both the resting solids and the moving cores. The chair has round
+## castor and seat envelopes when it rolls. A box enclosing them gives a
+## conservative sweep for drawers and loose items.
+func _collision_bounds(c: CollisionShape3D) -> AABB:
+	var size: Vector3
+	if c.shape is BoxShape3D:
+		size = (c.shape as BoxShape3D).size
+	elif c.shape is CylinderShape3D:
+		var cylinder := c.shape as CylinderShape3D
+		size = Vector3(cylinder.radius * 2.0, cylinder.height, cylinder.radius * 2.0)
+	else:
+		_expect(false, "unmeasured office collider: " + str(c.get_path()))
+		return AABB()
+	return _bounds(c, AABB(-size * 0.5, size))
+
+
 func _layout(room: Node3D) -> void:
 	var door := AABB(Vector3(2.9, 0, -2.3), Vector3(0.95, 2.10, 1.20))
 	var radiator := AABB(Vector3(6.34, 0, -3.55), Vector3(0.26, 0.74, 1.30))
 	var bodies: Array[CollisionShape3D] = []
 	for n: Node in room.find_children("*", "CollisionShape3D", true, false):
 		var shape := n as CollisionShape3D
-		var box := shape.shape as BoxShape3D
-		_expect(box != null, "office uses only measured box colliders")
-		if box == null:
-			continue
-		var bounds := _bounds(shape, AABB(-box.size * 0.5, box.size))
+		var bounds := _collision_bounds(shape)
+		_expect(bounds.has_volume(), "empty collision shape: " + str(shape.get_path()))
 		_expect(not bounds.intersects(door), "door clearance: " + str(shape.get_path()))
 		_expect(not bounds.intersects(radiator), "radiator clearance: " + str(shape.get_path()))
-		_expect(shape.get_parent().has_meta("surf"), "missing contact material")
+		var contact := shape.get_parent()
+		# ToyBody stores contact metadata on its companion static body.
+		if contact is ToyBody: contact = (contact as ToyBody).solids
+		_expect(contact.has_meta("surf"), "missing contact material: " + str(contact.get_path()))
 		bodies.append(shape)
 	for piece: Node in room.get_children():
 		var meshes := piece.find_children("*", "MeshInstance3D", true, false)
@@ -84,17 +100,20 @@ func _layout(room: Node3D) -> void:
 				continue
 			var a := bodies[i]
 			var b := bodies[j]
-			var sa := (a.shape as BoxShape3D).size
-			var sb := (b.shape as BoxShape3D).size
-			var ba := _bounds(a, AABB(-sa * 0.5, sa)).grow(-0.001)
-			var bb := _bounds(b, AABB(-sb * 0.5, sb)).grow(-0.001)
+			var ba := _collision_bounds(a).grow(-0.001)
+			var bb := _collision_bounds(b).grow(-0.001)
 			_expect(not ba.intersects(bb), "overlapping pieces: %s / %s" % [a.get_path(), b.get_path()])
 	# The cat-sized interior is tested against every collision box, including the folded flaps.
-	var interior := AABB(Vector3(5.78, 0.009, -1.83), Vector3(0.40, 0.30, 0.36))
-	for b: CollisionShape3D in bodies:
-		var size := (b.shape as BoxShape3D).size
-		_expect(not _bounds(b, AABB(-size * 0.5, size)).intersects(interior), "blocked cat box interior")
-	print("  measured ", bodies.size(), " collision boxes")
+	var sleds := room.find_children("*", "Sled", true, false)
+	_expect(sleds.size() == 1, "one open moving box in the office")
+	for sled: Sled in sleds:
+		_expect(sled.half.x > 0.20 and sled.half.y > 0.18 and sled.rim > 0.30, "cat-sized open box")
+		for b: CollisionShape3D in bodies:
+			# Sled.hollow lifts its moving floor above the rug on a 16 mm plate.
+			var floor_y := ToyBody.LIFT + 0.017 if b.get_parent() == sled else 0.009
+			var interior := _bounds(sled, AABB(Vector3(-0.20, floor_y, -0.18), Vector3(0.40, 0.30, 0.36)))
+			_expect(not _collision_bounds(b).intersects(interior), "blocked cat box interior: " + str(b.get_path()))
+	print("  measured ", bodies.size(), " collision shapes")
 
 
 func _piece(n: Node, room: Node) -> Node:
@@ -128,14 +147,12 @@ func _motion(room: Node3D) -> void:
 			_expect(absf(leaf.amount - amount) < 0.001, "leaf travel: " + str(leaf.name))
 			for own: Node in leaf.find_children("*", "CollisionShape3D", true, false):
 				var moving := own as CollisionShape3D
-				var size := (moving.shape as BoxShape3D).size
-				var swept := _bounds(moving, AABB(-size * 0.5, size)).grow(-0.001)
+				var swept := _collision_bounds(moving).grow(-0.001)
 				for other: Node in room.find_children("*", "CollisionShape3D", true, false):
 					if leaf.is_ancestor_of(other):
 						continue
 					var collider := other as CollisionShape3D
-					var other_size := (collider.shape as BoxShape3D).size
-					var obstacle := _bounds(collider, AABB(-other_size * 0.5, other_size)).grow(-0.001)
+					var obstacle := _collision_bounds(collider).grow(-0.001)
 					_expect(not swept.intersects(obstacle), "leaf obstructed: %s at %.2f against %s" % [leaf.name, amount, collider.get_path()])
 		leaf.place(before)
 
@@ -157,8 +174,7 @@ func _loose(room: Node3D) -> void:
 			measured.append({"box": bounds, "title": t.options.get("title", t.kind)})
 			for n: Node in room.find_children("*", "CollisionShape3D", true, false):
 				var collider := n as CollisionShape3D
-				var solid_size := (collider.shape as BoxShape3D).size
-				var solid_box := _bounds(collider, AABB(-solid_size * 0.5, solid_size)).grow(-0.0001)
+				var solid_box := _collision_bounds(collider).grow(-0.0001)
 				_expect(not bounds.intersects(solid_box), "loose thing intersects furniture: %s / %s" % [t.options.get("title", t.kind), collider.get_path()])
 		if t.kind == &"paper" and str(t.options.get("text", "")).begins_with("office draft"):
 			_expect(absf(at.origin.y - (OfficeParts.TOP + sheets * 0.0004)) < 0.00001, "sheet contact height")
