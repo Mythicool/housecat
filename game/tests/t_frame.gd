@@ -269,6 +269,39 @@ func _joke_of(act: String) -> Callable:
 	return Callable()
 
 
+## The cat paddles in the box into Robin's heels, from close by and from far away: a word, then a fall. Not in the list, --acts=heels.
+func _act_heels() -> String:
+	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
+	var said := []
+	Bus.human_said.connect(func(w: String, _m: StringName, _p: Vector3) -> void: said.append(w))
+	var slips := []
+	Bus.human_slipped.connect(func(c: StringName, _d: Array, _p: Vector3) -> void: slips.append(c))
+	var words := 0
+	for far_: float in [0.62, 0.63]:                    # the first time only one short stroke
+		_rest = 99.0
+		b._throw_off()
+		var h := await _calm_robin(Vector3(-3.4, 0.0, 0.2 - far_), 0.0)
+		b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0.0, 0.2)))
+		await stand(Vector3(-3.4, 0.02, 0.2), 0.0, 0.2)
+		b.mount(cat)
+		_rest = 0.0
+		said.clear()
+		h.mind.set_physics_process(true)
+		b.wake()
+		if far_ < 0.625: b.linear_velocity = Vector3(0, 0, -0.95)
+		else: hold("forward")
+		var fast := [0.0]
+		await until(func() -> bool:
+			fast[0] = maxf(fast[0], b.linear_velocity.length())
+			return not said.is_empty() or not slips.is_empty(), 2.5)
+		release("forward")
+		await secs(1.6)
+		print("    from %.1f m, at most %.1f m/s: said %s, slips %s" % [far_, fast[0], said, slips])
+		if not said.is_empty(): words += 1
+	b._throw_off()
+	return "" if words > 0 and slips.has(&"sled") else "no word or no fall"
+
+
 ## In the box from close by, then paddle until it bumps into Robin.
 func _act_box() -> String:
 	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]

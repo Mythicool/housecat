@@ -433,7 +433,7 @@ func _taste(dt: float) -> void:
 		if cat.stunt.on is SwivelChair:
 			steep = 0.72
 			far_ = 0.1
-		elif cat.stunt.on is Sled: steep = 0.34
+		elif cat.stunt.on is Sled: steep = 0.52                 # over the wall of the box
 	var t := Toaster.now
 	if is_instance_valid(t) and t.left > 0.0 and cat.global_position.distance_to(t.global_position) < 0.6:          # it will fly up: from the side of the room, so that there is something to see
 		var out := t.global_basis.z * -1.0
