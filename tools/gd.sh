@@ -8,10 +8,13 @@ source "$(dirname "$0")/env.sh"; S=$1; shift; STEPS=
 if [ -n "$BLIND" ]; then STEPS="--headless --fixed-fps ${FPS:-60}"; export NEED=${NEED:-900}; elif [ -n "$FPS" ]; then STEPS="--fixed-fps $FPS"; fi
 export SHOT_DIR="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$SHOT_DIR"; LOG="$SHOT_DIR/gd_${TAG:-main}.log"; take_turn; : > "$LOG"
 $([ -z "$QUIET" ] && echo "nice -n 10") timeout -k 2 "$S" "$GDEXE" $STEPS --path "$GAME" "$@" > "$LOG" 2>&1 & PID=$!
-R=0
-while kill -0 $PID 2>/dev/null; do
-  sleep 0.4
-  if [ -z "$KEEP" ] && grep -qaE "SCRIPT ERROR|SHADER ERROR|Parse Error|Failed to load script" "$LOG"; then sleep 1; kill $PID 2>/dev/null; R=error; break; fi
+R=0; exec 7< "$LOG"; L=; HALF=
+while kill -0 $PID 2>/dev/null; do      # reads only what is new in the log and starts one small program per second, not five
+  sleep 1
+  while IFS= read -r -u 7 L || { HALF="$HALF$L"; false; }; do
+    L="$HALF$L"; HALF=; case "$L" in *"SCRIPT ERROR"*|*"SHADER ERROR"*|*"Parse Error"*|*"Failed to load script"*) [ -z "$KEEP" ] && R=error;; esac
+  done
+  [ "$R" = error ] && { sleep 1; kill $PID 2>/dev/null; break; }
 done
 [ "$R" = 0 ] && { wait $PID; R=$?; }
 clean_log "$LOG"; echo "[exit $R]"

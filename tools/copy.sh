@@ -9,7 +9,7 @@ if [ "$1" = --with ]; then
   N=$2; shift 2; C=$(git -C "$ROOT" rev-parse --short HEAD); W="$ROOT/build/copies/with_$N"; mkdir -p "$W"
   if [ "$(cat "$W/.c" 2>/dev/null)" != "$C" ]; then rm -rf "$W/game/src" "$W/game/tests" "$W/game/shaders" "$W/tools"; git -C "$ROOT" archive "$C" game tools | tar -x -C "$W"; echo "$C" > "$W/.c"; fi
   for f in "$@"; do f=${f#game/}; if [ -d "$ROOT/game/$f" ]; then mkdir -p "$W/game/$f"; cp -r "$ROOT/game/$f/." "$W/game/$f/"; elif [ -f "$ROOT/game/$f" ]; then mkdir -p "$(dirname "$W/game/$f")"; cp "$ROOT/game/$f" "$W/game/$f"; else echo "no such file: game/$f" >&2; fi; done
-  cp "$ROOT"/tools/*.sh "$ROOT"/tools/*.py "$W/tools/"
+  mkdir -p "$W/tools/.new" && cp "$ROOT"/tools/*.sh "$ROOT"/tools/*.py "$W/tools/.new/" && mv -f "$W/tools/.new/"* "$W/tools/"      # by renaming: bash reads a script while it runs it
 else C=$(git -C "$ROOT" rev-parse --short "${1:-HEAD}") || exit 1; W="$ROOT/build/copies/$C"
   if ! mkdir "$W" 2>/dev/null; then for i in $(seq 200); do [ -f "$W/.ready" ] && break; sleep 1; done; echo "$W"; exit; fi
   git -C "$ROOT" archive "$C" game tools | tar -x -C "$W"
