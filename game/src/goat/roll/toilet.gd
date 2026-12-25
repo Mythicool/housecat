@@ -384,6 +384,10 @@ func _throw_cat() -> void:
 	if flat < 0.36 and q.y > 0.2 and q.y < 1.2:
 		_shot = true
 		_held = 0.0
+		if lid:                                          # the lid flies open below the cat, not into it
+			var l := lid
+			cat.add_collision_exception_with(l)
+			get_tree().create_timer(0.7, false).timeout.connect(func() -> void: cat.remove_collision_exception_with(l))
 		var free := maxf(top - q.y - 0.34, 0.2)
 		var mid := (to_global(BOWL) - cat.global_position) * Vector3(1, 0, 1)
 		cat.launch(mid * 1.6 + Vector3.UP * (sqrt(2.0 * CatArc.G * free) + 0.4), &"geyser", Vector2(0.0, 0.0))
@@ -570,7 +574,7 @@ func _ask_robin() -> void:
 func _remind() -> void:
 	await get_tree().create_timer(8.0, false).timeout
 	var h := World.human as Human
-	if _plunged or state != STILL or _asked >= 5 or not is_instance_valid(h): return
+	if _plunged or state != STILL or _asked >= 9 or not is_instance_valid(h): return
 	if h.fall.holds() or h.mind.scene and h.mind.scene.id == &"toilet_plunger": _remind()
 	else: _ask_robin()
 

@@ -402,7 +402,7 @@ func _robin() -> void:
 	var slips := 0
 	for run in 5:
 		calm()
-		var standing := await until(func() -> bool: return not h.fall._on and h.motion.posture == &"stand", 4.0)
+		var standing := await until(func() -> bool: return not h.fall._on and h.motion.posture == &"stand" and not h.motion.poses.moving, 9.0)          # to get up takes its time
 		h.fall._last_at = -1000.0
 		h.teleport(Vector3(1.4, 0, 3.8), 0.0)
 		var count := h.fall.count
@@ -465,8 +465,13 @@ func _shower() -> void:
 	World.clock.set_time(8.45)                            # a part of the day, and its hour must not pass meanwhile
 	World.clock.running = false
 	h.teleport(Vector3(1.7, 0.0, -1.5), 0.0)
-	h.mind._start(&"shower", HumanMind.DAY, null)
-	var showering := await until(func() -> bool: return ShowerBox.now.inside and ShowerBox.now.on >= 1.0, 30.0)
+	var had_day := h.mind.has_day
+	h.mind.activity = &"shower"                           # and nobody looks for a cat meanwhile (MindActs.ALONE)
+	h.mind.has_day = false                                # or breakfast comes first when the cat is hungry
+	for i in MindDay.ROWS.size(): if MindDay.ROWS[i][1] == &"shower": h.mind.row = i
+	var showering := await until(func() -> bool:
+		if h.mind.scene == null or h.mind.scene.id != &"shower": h.mind._start(&"shower", HumanMind.DAY, null)          # an old noise may have called Robin away
+		return ShowerBox.now.inside and ShowerBox.now.on >= 1.0, 30.0)
 	expect(showering, "Robin stands in the bath, behind the curtain")
 	var peeks := ShowerBox.now.peeks
 	var on := await lever()
@@ -475,6 +480,7 @@ func _shower() -> void:
 	expect(ShowerBox.now.peeks == peeks + 1 and await until(func() -> bool: return h.motion.head_at().x - ShowerBox.now.global_position.x > 0.3, 2.0), "the head comes out of the curtain (%.2f m)" % (h.motion.head_at().x - ShowerBox.now.global_position.x))
 	h.mind._cancel()
 	expect(await until(func() -> bool: return not ShowerBox.now.inside and h.global_position.y < 0.01 and not h.has_meta(&"covered"), 0.5), "scene over: on the floor before the bath at once: %s" % h.global_position)
+	h.mind.has_day = had_day
 	World.clock.running = true
 
 
@@ -508,6 +514,9 @@ func _geyser() -> void:
 		flood.dry()
 		tricks.clear()
 		launches.clear()
+		for p in made: if is_instance_valid(p): p.queue_free()          # what fell back into the bowl would make the next flush a fountain at once
+		made.clear()
+		await duration(0.1)
 		j.lid.place(1.0)
 		var started := await rumble()
 		expect(started and j.things().size() == 2, "%s: duck/sock in bowl, use starts RUMBLE" % variant)
@@ -590,6 +599,7 @@ func _things() -> void:
 	var wet := await until(func() -> bool: return j.state == ToiletJoke.STILL and flood.level > 0.9, 5.0)
 	h.mind.set_physics_process(true)
 	h.teleport(Vector3(1.7, 0.0, -1.5), 0.0)               # the way through the house is not what this part measures
+	h.mind._cancel()                                      # the talking can may have a question
 	flood._robin_in = true                                # the slip on the way was seen by eye, and it takes ten seconds
 	j._asked = 0                                          # the mind was off, and it does not ask for ever
 	h.mind.want(&"toilet_plunger", HumanMind.REACT, j, 25.0)
