@@ -12,6 +12,7 @@ uniform vec2 tile = vec2(1.0);
 uniform float gain = 0.0;
 uniform float snow = 1.0;           // how much snow lies on it
 uniform float boards = 0.0;         // height of the wall boards in metres, 0 = none
+uniform bool tree_bark = false;
 uniform float ground = 0.0;         // 1: this is the snow cover itself, with footprints of wind and glitter
 uniform vec4 lots[6];               // centre and local x axis of each neighbour
 uniform vec4 walls[6];              // main half extents and the offset to the lower wing
@@ -62,9 +63,25 @@ void fragment() {
 	float rough = 0.9;
 	float glint = 0.0;
 	if (gain > 0.0) {
-		vec4 texel = texture(tex_col, UV / tile);
+		vec2 uv = UV / tile;
+		float mottling = 0.0;
+		if (tree_bark) {
+			// Break up the repeating rows of plates without opening a UV seam.
+			// The first coordinate follows the stem, the second circles it.
+			vec2 p = wp.xz * 5.5 + wp.y * vec2(2.3, -1.7);
+			mottling = noise(p);
+			uv += vec2(0.19 * mottling, 0.105 * mottling + 0.03 * noise(p * 4.5));
+		}
+		vec4 texel = texture(tex_col, uv);
+		if (tree_bark) {
+			// Fine flakes interrupt the dark furrows. An integer number of
+			// repeats around each ring keeps even the smaller scales joined.
+			vec3 flakes = texture(tex_col, uv * vec2(2.7, 2.0) + vec2(0.48, 0.27)).rgb;
+			vec3 ash = mix(vec3(0.10, 0.071, 0.051), vec3(0.22, 0.20, 0.16), mottling);
+			texel.rgb = mix(ash, texel.rgb * 0.52 + flakes * 0.70, 0.62);
+		}
 		a *= texel.rgb;
-		vec4 r = texture(tex_relief, UV / tile);
+		vec4 r = texture(tex_relief, uv);
 		vec2 s = (r.xy * 2.0 - 1.0) / gain * (1.0 - 0.7 * ground);
 		NORMAL = normalize(NORMAL + TANGENT * s.x + BINORMAL * s.y);
 		rough = r.z;
@@ -86,7 +103,8 @@ void fragment() {
 		vec2 p = wp.xz * vec2(0.72, 4.6);
 		p.y += 1.8 * noise(wp.xz * 0.69);
 		float drift = noise(p) - 0.5;
-		a *= 1.0 + 0.095 * drift + 0.025 * (n - 0.5);
+		// Vertex tint retains the soft occlusion in the hollows around trunks.
+		a *= COLOR.rgb * (1.0 + 0.095 * drift + 0.025 * (n - 0.5));
 		if (dot(wp.xz, wp.xz) > 256.0) {
 			a *= 1.0 - vec3(0.55, 0.49, 0.42) * shelter(wp.xz);
 		}

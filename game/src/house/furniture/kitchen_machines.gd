@@ -134,9 +134,7 @@ static func dishwasher(root: Node3D) -> void:
 	var k := Kit.new()
 	k.box(Vector3(w, h - 0.112, 0.026), Vector3(0, (h - 0.112) * 0.5, -0.013), P.enamel(k), 0.004)
 	k.box(Vector3(w, 0.108, 0.030), Vector3(0, h - 0.054, -0.013), P.enamel(k), 0.005)
-	k.box(Vector3(0.20, 0.032, 0.0012), Vector3(-0.155, h - 0.050, 0.0022), P.black_glass(k), 0.0)
-	for i in 4: k.cylinder(0.0065, 0.002, Transform3D(P.OUT.basis, Vector3(0.05 + i * 0.030, h - 0.050, 0.0018)), P.m(k, &"chrome"), 0.0006)
-	k.box(Vector3(0.0032, 0.0032, 0.0008), Vector3(0.215, h - 0.050, 0.0026), Mats.plain(Color(0.2, 0.75, 0.3), 0.3), 0.0)
+	_dishwasher_fascia(k, w, h)
 	P.bar(k, Vector3(-0.21, h - 0.138, 0.0), Vector3(0.21, h - 0.138, 0.0), 0.040, 0.0075, P.m(k, &"chrome"))
 	k.box(Vector3(w - 0.03, h - 0.03, 0.020), Vector3(0, h * 0.5, -0.034), P.m(k, &"brushed_metal"), 0.004)
 	k.box(Vector3(0.16, 0.10, 0.008), Vector3(0.02, h * 0.55, -0.047), P.m(k, &"plastic", Color(0.70, 0.70, 0.68)), 0.002)
@@ -150,22 +148,171 @@ static func dishwasher(root: Node3D) -> void:
 	var a := Vector3(-0.280, 0.125, 0.03)
 	var b := Vector3(0.280, 0.870, P.FACE - 0.004)
 	_hollow(s, a, b, P.m(s, &"brushed_metal", Color(0.80, 0.80, 0.80)))
-	for y: float in [0.200, 0.530]:                       # two racks of wire
-		for x in 9: s.box(Vector3(0.0035, 0.0035, 0.47), Vector3(-0.25 + x * 0.0625, y, 0.29), P.m(s, &"plastic", Color(0.55, 0.57, 0.60)), 0.0)
-		for z2 in 8: s.box(Vector3(0.50, 0.0035, 0.0035), Vector3(0, y - 0.003, 0.06 + z2 * 0.066), P.m(s, &"plastic", Color(0.55, 0.57, 0.60)), 0.0)
-		for y2: float in [0.05, 0.10]:
-			for q: float in [-1.0, 1.0]:
-				s.box(Vector3(0.50, 0.004, 0.004), Vector3(0, y + y2, 0.29 + q * 0.232), P.m(s, &"plastic", Color(0.55, 0.57, 0.60)), 0.0)
-				s.box(Vector3(0.004, 0.004, 0.47), Vector3(q * 0.25, y + y2, 0.29), P.m(s, &"plastic", Color(0.55, 0.57, 0.60)), 0.0)
-	for i in 6: s.lathe([[0.0, 0.0], [0.055, 0.0], [0.115, 0.013], [0.115, 0.016], [0.055, 0.004], [0.0, 0.004]], Kit.put(-0.20 + i * 0.042, 0.318, 0.24, 0, 0, 84.0 - i % 2 * 2.0), P.m(s, &"porcelain"), 0.0012, 28)
-	for i in 3: s.lathe([[0.0, 0.0], [0.03, 0.0], [0.07, 0.042], [0.073, 0.056], [0.069, 0.056], [0.064, 0.042], [0.0, 0.006]], Kit.put(0.12 + i * 0.055, 0.275, 0.18, 0, 0, 72), P.m(s, &"glazed_ceramic", Color(0.55, 0.66, 0.70)), 0.0015, 24)
-	for i in 5: s.lathe([[0.0, 0.0], [0.028, 0.0], [0.034, 0.10], [0.032, 0.10], [0.026, 0.006], [0.0, 0.006]], Kit.put(-0.20 + i * 0.085, 0.636, 0.17 + 0.02 * (i % 2), 0, 180), P.m(s, &"glass"), 0.0008, 20)
-	for i in 3: s.lathe([[0.0, 0.0], [0.033, 0.0], [0.039, 0.006], [0.040, 0.084], [0.037, 0.086], [0.034, 0.010], [0.0, 0.008]], Kit.put(-0.16 + i * 0.11, 0.620, 0.40, 0, 180), P.m(s, &"glazed_ceramic", [Color(0.93, 0.90, 0.82), Color(0.80, 0.42, 0.30), Color(0.36, 0.48, 0.52)][i]), 0.0015, 24)
+	_dishwasher_rack(s, 0.200, true)
+	_dishwasher_rack(s, 0.530, false)
+	_dishwasher_wash_arms(s)
+	_dishwasher_load(s)
 	_behind(root, l, s)
 	P.solid(root, f, Vector3(-0.29, 0.0, 0.0), Vector3(0.29, 0.120, P.FACE), &"metal", Color(0.7, 0.7, 0.7))
 	P.solid(root, f, Vector3(-0.29, 0.200, 0.0), Vector3(0.29, P.TOP - P.STONE, 0.03), &"metal")
 	P.inside([l], [P.solid(root, f, Vector3(-0.29, 0.120, 0.0), Vector3(0.29, 0.200, P.FACE), &"metal"), P.solid(root, f, Vector3(-0.26, 0.520, 0.05), Vector3(0.26, 0.534, 0.52), &"metal")])
 	P.shade(root, f, Vector3(-0.29, 0.20, 0.0), Vector3(0.29, 0.88, 0.10), Color(0.7, 0.7, 0.7))
+
+
+## Continuous bent wires carry the two perimeter rails down to the floor grid.
+static func _dishwasher_rack(s: Kit, y: float, lower: bool) -> void:
+	var wire := P.m(s, &"plastic", Color("a7afae"))
+	for i in 9:
+		var x := -0.25 + i * 0.0625
+		s.tube([Vector3(x, y + 0.10, 0.058), Vector3(x, y + 0.009, 0.058), Vector3(x, y, 0.067),
+			Vector3(x, y, 0.513), Vector3(x, y + 0.009, 0.522), Vector3(x, y + 0.10, 0.522)], 0.002, P.HERE, wire, false, 0, 5)
+	for z: float in [0.077, 0.140, 0.180, 0.220, 0.240, 0.300, 0.353, 0.400, 0.449, 0.504]:
+		# Three raised cross wires support the lower dishes at their rims.
+		var base := y + (0.0035 if lower and z in [0.18, 0.24, 0.30] else -0.0035)
+		s.tube([Vector3(-0.25, y + 0.10, z), Vector3(-0.25, base + 0.009, z), Vector3(-0.241, base, z),
+			Vector3(0.241, base, z), Vector3(0.25, base + 0.009, z), Vector3(0.25, y + 0.10, z)], 0.002, P.HERE, wire, false, 0, 5)
+	for rise: float in [0.05, 0.10]:
+		for side: float in [-1.0, 1.0]:
+			s.rod(Vector3(-0.25, y + rise, 0.29 + side * 0.232), Vector3(0.25, y + rise, 0.29 + side * 0.232), 0.0025, wire, 0)
+			s.rod(Vector3(side * 0.25, y + rise, 0.058), Vector3(side * 0.25, y + rise, 0.522), 0.0025, wire, 0)
+	s.box(Vector3(0.136, 0.013, 0.010), Vector3(0, y + 0.10, 0.522), P.m(s, &"plastic", Color("4e605c")), 0.003)
+	# Wall channels, end stops and two captive nylon rollers on each side.
+	for side: float in [-1.0, 1.0]:
+		var steel := P.m(s, &"brushed_metal", Color("babfbd"))
+		s.box(Vector3(0.006, 0.040, 0.476), Vector3(side * 0.277, y, 0.290), steel, 0.0)
+		for dy: float in [-0.0175, 0.0175]:
+			s.box(Vector3(0.024, 0.005, 0.476), Vector3(side * 0.266, y + dy, 0.290), steel, 0.0)
+		s.box(Vector3(0.021, 0.030, 0.008), Vector3(side * 0.265, y, 0.523), P.m(s, &"plastic", Color("56615f")), 0.001)
+		for z: float in [0.14, 0.449]:
+			var axle := Kit.put(side * 0.272, y, z, 0, 0, side * 90.0)
+			s.lathe([[0.015, 0], [0.015, 0.011], [0.013, 0.013], [0.005, 0.013], [0, 0.011]],
+				axle, P.m(s, &"plastic", Color("dfdfd5")), 0.0, 12)
+			s.lathe([[0.005, 0.011], [0.005, 0.023], [0, 0.023]], axle, P.m(s, &"brushed_metal"), 0.0, 8)
+
+
+## The rear feed serves the shower head and spray arms below the baskets.
+static func _dishwasher_wash_arms(s: Kit) -> void:
+	var casing := P.m(s, &"plastic", Color("7a8384"))
+	s.box(Vector3(0.042, 0.745, 0.019), Vector3(0, 0.4975, 0.0395), casing, 0.004)
+	s.box(Vector3(0.037, 0.017, 0.258), Vector3(0, 0.509, 0.164), casing, 0.003)
+	s.box(Vector3(0.037, 0.014, 0.258), Vector3(0, 0.863, 0.164), casing, 0.003)
+	var shower := Kit.put(0, 0.858, 0.290, 0, 180)
+	s.lathe([[0, 0], [0.065, 0], [0.064, 0.007], [0.058, 0.011], [0.018, 0.011], [0.014, 0.015], [0, 0.015]], shower, casing, 0.0, 20)
+	for i in 8:
+		var p := Vector2.from_angle(i * TAU / 8.0) * 0.043
+		s.lathe([[0.004, 0], [0, 0]], shower * Kit.put(p.x, 0.0112, p.y), P.m(s, &"plastic", Color("38434a")), 0.0, 8)
+	s.lathe([[0.075, 0], [0.072, 0.005], [0.042, 0.005], [0.034, 0.012], [0.020, 0.012], [0.020, 0.034]],
+		Vector3(0, 0.125, 0.290), P.m(s, &"brushed_metal"), 0.0, 20)
+	for upper in [false, true]:
+		var y := 0.488 if upper else 0.161
+		var arm := Kit.put(0, y, 0.290, 14 if upper else -19)
+		s.box(Vector3(0.404, 0.013, 0.030), arm, P.m(s, &"plastic", Color("9ca6a4")), 0.003)
+		s.lathe([[0, 0], [0.019, 0], [0.023, 0.004], [0.023, 0.024], [0.019, 0.028], [0, 0.028]],
+			arm * Kit.put(0, -0.013, 0), P.m(s, &"plastic", Color("4e605c")), 0.0, 12)
+		for side: float in [-1.0, 1.0]:
+			for i in 4:
+				s.lathe([[0.004, 0], [0.003, 0.0015], [0, 0.0015]], arm * Kit.put(side * (0.054 + 0.043 * i), 0.0065, 0.005 * side),
+					P.m(s, &"plastic", Color("455352")), 0.0, 6)
+
+
+static func _dishwasher_pin(s: Kit, foot: Vector3, length: float, lean := 0.0) -> void:
+	s.lathe([[0.0024, 0], [0.0024, length], [0.0017, length + 0.0015], [0, length + 0.002]],
+		Kit.put(foot.x, foot.y, foot.z, 0, 0, lean), P.m(s, &"plastic", Color("a7afae")), 0.0, 6)
+
+
+## A pair of inclined tines touches each plate or bowl on the back. The offset
+## accounts for the depth of the dish at the radius where the tines meet it.
+static func _dishwasher_tines(s: Kit, centre: Vector3, angle: float, radius: float, depth: float, foot_y: float) -> void:
+	var a := deg_to_rad(angle)
+	var x := centre.x + ((foot_y - centre.y) * cos(a) + 0.0024 - depth) / sin(a)
+	for side: float in [-1.0, 1.0]:
+		_dishwasher_pin(s, Vector3(x, foot_y, centre.z + side * radius), (centre.y - foot_y + 0.033) / sin(a), angle - 90.0)
+
+
+static func _dishwasher_load(s: Kit) -> void:
+	# The projecting rim rests on the raised wire at 205.5 mm.
+	for i in 6:
+		var angle := 84.0 - i % 2 * 2.0
+		var a := deg_to_rad(angle)
+		var centre := Vector3(-0.20 + i * 0.042, 0.2055 + 0.115 * sin(a) - 0.013 * cos(a), 0.24)
+		s.lathe([[0.0, 0.0], [0.055, 0.0], [0.115, 0.013], [0.115, 0.016], [0.055, 0.004], [0.0, 0.004]],
+			Kit.put(centre.x, centre.y, centre.z, 0, 0, angle), P.m(s, &"porcelain"), 0.0012, 28)
+		_dishwasher_tines(s, centre, angle, 0.060, 0.00108, 0.2035)
+	for i in 3:
+		var centre := Vector3(0.12 + i * 0.055, 0.2587, 0.18)
+		s.lathe([[0.0, 0.0], [0.03, 0.0], [0.07, 0.042], [0.073, 0.056], [0.069, 0.056], [0.064, 0.042], [0.0, 0.006]],
+			Kit.put(centre.x, centre.y, centre.z, 0, 0, 72), P.m(s, &"glazed_ceramic", Color(0.55, 0.66, 0.70)), 0.0015, 24)
+		_dishwasher_tines(s, centre, 72.0, 0.040, 0.0105, 0.1965)
+	for i in 5:
+		var x := -0.20 + i * 0.085
+		_dishwasher_pin(s, Vector3(x, 0.5265, 0.18), 0.055)
+		s.lathe([[0.0, 0.0], [0.028, 0.0], [0.034, 0.10], [0.032, 0.10], [0.026, 0.006], [0.0, 0.006]],
+			Kit.put(x, 0.6318, 0.17 + 0.02 * (i % 2), 0, 180), P.m(s, &"glass"), 0.0008, 20)
+	for i in 3:
+		var x := -0.16 + i * 0.11
+		var c: Color = [Color(0.93, 0.90, 0.82), Color(0.80, 0.42, 0.30), Color(0.36, 0.48, 0.52)][i]
+		_dishwasher_pin(s, Vector3(x, 0.5265, 0.40), 0.051)
+		var mug := Kit.put(x, 0.6178, 0.40, 0, 180)
+		s.lathe([[0.0, 0.0], [0.033, 0.0], [0.039, 0.006], [0.040, 0.084], [0.037, 0.086], [0.034, 0.010], [0.0, 0.008]],
+			mug, P.m(s, &"glazed_ceramic", c), 0.0015, 24)
+		s.tube([Vector3(0.037, 0.014, 0), Vector3(0.054, 0.014, 0), Vector3(0.061, 0.021, 0),
+			Vector3(0.061, 0.047, 0), Vector3(0.055, 0.057, 0), Vector3(0.037, 0.060, 0)],
+			0.0045, mug, P.m(s, &"glazed_ceramic", c), false, 0, 7)
+
+
+## The window sits behind a folded stainless bezel. The lens and the glass stay dark.
+static func _dishwasher_fascia(k: Kit, w: float, h: float) -> void:
+	var y := h - 0.050
+	var seal := Color("353836")
+	var steel := Color("d4d2c9")
+	var window := Kit.put(-0.155, y, 0.0019) * P.OUT
+	P.loft(k, Vector2(0.212, 0.044), 0.008, [[0, 0], [-0.0005, 0.0015], [-0.0015, 0.0022],
+		[-0.004, 0.0022], [-0.006, 0.0007]], window, P.m(k, &"brushed_metal", steel), 0.0, 4)
+	k.box(Vector3(0.202, 0.034, 0.0012), Vector3(-0.155, y, 0.0022), P.black_glass(k), 0.0)
+	# Dark clearance around each key, a chrome shoulder and a flat satin centre.
+	for i in 4:
+		var key := Kit.put(0.050 + i * 0.030, y, 0.0018) * P.OUT
+		k.lathe([[0.0087, 0], [0.0084, 0.0009], [0.0062, 0.0009]], key, P.m(k, &"plastic", seal), 0.0, 16)
+		k.lathe([[0.0065, 0], [0.0065, 0.0015], [0.006, 0.002], [0.0049, 0.002]],
+			key, P.m(k, &"chrome"), 0.0, 16)
+		k.lathe([[0.0049, 0.002], [0, 0.002]], key, P.m(k, &"brushed_metal", steel), 0.0, 16)
+	var lens := Kit.put(0.215, y, 0.0019) * P.OUT
+	k.lathe([[0.004, 0], [0.0035, 0.0008], [0.0022, 0.0008]], lens, P.m(k, &"plastic", seal), 0.0, 12)
+	k.lathe([[0.0022, 0.0008], [0.0015, 0.0011], [0, 0.0012]], lens, P.m(k, &"gloss", Color("274736")), 0.0, 12)
+	# Screen-printed saucepan, stemware, leaf, short cycle and standby symbols.
+	var row := y + 0.023
+	_dishwasher_ink(k, 0.050, row, [[-8, 2, -5, 2, -5, -4, -4, -5, 4, -5, 5, -4, 5, 2, 8, 2],
+		[-6, 4, 6, 4], [-1.5, 6, 1.5, 6]])
+	_dishwasher_ink(k, 0.080, row, [[-5, 6, 5, 6, 4, 0, 2, -1.5, -2, -1.5, -4, 0, -5, 6],
+		[0, -1.5, 0, -7], [-3, -7, 3, -7], [-4, 2, 4, 2]])
+	_dishwasher_ink(k, 0.110, row, [[-4, -4, -5, 0, -3, 3, 0, 5, 6, 6, 5, 0, 3, -3, 0, -5, -4, -4],
+		[-6, -6, 2, 2]])
+	_dishwasher_ink(k, 0.140, row, [[0, 6.5, 3.3, 5.6, 5.6, 3.3, 6.5, 0, 5.6, -3.3, 3.3, -5.6, 0, -6.5,
+		-3.3, -5.6, -5.6, -3.3, -6.5, 0, -5.6, 3.3, -3.3, 5.6, 0, 6.5], [0, 4, 0, 0, 3, -2]])
+	_dishwasher_ink(k, 0.215, row, [[-3, 4.5, -5, 2, -5, -2, -3, -5, 0, -6, 3, -5, 5, -2, 5, 2, 3, 4.5], [0, 7, 0, 0]])
+	# The seal lies behind the joint between fascia and door skin. The steel returns
+	# and handle washers travel with the door as it lowers.
+	k.box(Vector3(w - 0.012, 0.008, 0.004), Vector3(0, h - 0.110, -0.005), P.m(k, &"plastic", seal), 0.0)
+	k.box(Vector3(w - 0.010, 0.002, 0.004), Vector3(0, h - 0.113, -0.0015), P.m(k, &"brushed_metal", steel), 0.0005)
+	k.box(Vector3(w - 0.012, 0.004, 0.003), Vector3(0, 0.005, -0.0008), P.m(k, &"brushed_metal", steel), 0.0006)
+	for side: float in [-1.0, 1.0]:
+		var mount := Kit.put(side * 0.175, h - 0.138, 0) * P.OUT
+		k.lathe([[0.013, -0.0002], [0.013, 0.0008], [0.011, 0.0011]], mount, P.m(k, &"plastic", seal), 0.0, 16)
+		k.lathe([[0.0072, 0.003], [0.0072, 0.007], [0.0053, 0.008]], mount, P.m(k, &"brushed_metal", steel), 0.0, 16)
+
+
+## Flat strokes in millimetres on the front of the enamel panel.
+static func _dishwasher_ink(k: Kit, x: float, y: float, strokes: Array) -> void:
+	var centre := Vector3(x, y, 0.00225)
+	var ink := P.m(k, &"plastic", Color("414a49"))
+	for line: Array in strokes:
+		var a := centre + Vector3(line[0], line[1], 0) * 0.001
+		for i in range(2, line.size(), 2):
+			var b := centre + Vector3(line[i], line[i + 1], 0) * 0.001
+			var cap := (b - a).normalized() * 0.00068
+			var edge := Vector3(-cap.y, cap.x, 0)
+			k.quad(a - cap + edge, b + cap + edge, b + cap - edge, a - cap - edge, ink)
+			a = b
 
 
 # =====================================================================  refrigerator

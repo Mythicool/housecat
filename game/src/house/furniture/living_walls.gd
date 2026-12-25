@@ -60,7 +60,8 @@ static func rod(root: Node3D, opening: StringName, over := 0.13, more := 0.24) -
 	var f := Shell.frame(o)
 	var x := Shell.width(o) * 0.5 + more
 	var y: float = o.head + over
-	var z := 0.085
+	# At the piano the deepest folds need 60 mm clear of the 45 mm sill.
+	var z := 0.110 if opening == &"living_west" else 0.085
 	var k := Kit.new()
 	k.frame = f
 	var brass := Mats.of("brass", Color(0.90, 0.86, 0.78))

@@ -9,6 +9,20 @@ const SNOW_CELLS := 90
 const WING_SIZE := Vector3(4.2, 2.8, 5.6)
 const GATE_POST := 0.86
 const GATE_RAIL := Vector2(1.6, -0.55)
+# Root position, tree form and scale. The same placements shape the drifts.
+const BARE_SPOTS := [
+	[Vector3(-8.6, 0, 10.6), 0, 1.05],
+	[Vector3(2.9, 0, 11.8), 1, 1.15],
+	[Vector3(9.8, 0, 3.2), 0, 0.95],
+	[Vector3(-10.4, 0, -1.6), 1, 1.0],
+	[Vector3(-3.0, 0, -10.2), 0, 1.1],
+	[Vector3(7.4, 0, 12.9), 0, 0.85],
+	[Vector3(-16.5, 0, 18.5), 1, 1.4],
+	[Vector3(-3.5, 0, 24.0), 0, 1.5],
+	[Vector3(11.5, 0, 22.0), 1, 1.35],
+	[Vector3(19.0, 0, -4.0), 0, 1.4],
+	[Vector3(-20.0, 0, 3.0), 1, 1.3],
+]
 
 var snowfall := 0.10: set = set_snowfall       ## 0 none, 0.1 a few flakes from a clear sky, 0.5 soft snow, 1 thick
 var _flakes: Array[GPUParticles3D] = []
@@ -19,13 +33,16 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	name = "Garden"
 	_rng.seed = 2112
-	var ground := _snow_cover()
+	var axis := PackedFloat32Array()
+	for n in SNOW_CELLS + 1:
+		axis.append(_snow_axis((n / float(SNOW_CELLS) - 0.5) * 2.0))
+	var ground := _snow_cover(axis)
 	_fence()
 	_trees()
 	_bushes()
 	_feeder()
 	_roof()
-	_neighbours(ground)
+	_neighbours(ground, axis)
 	_far_woods()
 	_street_lamp()
 	_snow_in_the_air()
@@ -68,20 +85,57 @@ static func _wing_centre(s: Vector3, end: float) -> Vector3:
 	return Vector3(end * (s.x + WING_SIZE.x) * 0.5, 0, 0.6)
 
 
-func _snow_cover() -> ShaderMaterial:
+func _snow_cover(axis: PackedFloat32Array) -> ShaderMaterial:
 	var k := Kit.new()
 	k.shift = false
 	var m := mat(&"snow", Color.WHITE, 1.0)
 	m.set_shader_parameter("ground", 1.0)
 	# fine near the house, coarse far away: the grid is stretched with the distance
 	var f := func(u: float, v: float) -> Vector3:
-		var x := _snow_axis((u - 0.5) * 2.0)
-		var z := _snow_axis((v - 0.5) * 2.0)
+		var x := axis[roundi(u * SNOW_CELLS)]
+		var z := axis[roundi(v * SNOW_CELLS)]
 		return Vector3(x, height(x, z), z)
 	k.sheet(SNOW_CELLS, SNOW_CELLS, f, Kit.HERE, m, Vector2(180, 180))
+	for spot: Array in BARE_SPOTS:
+		_root_drift(k, m, axis, spot[0], spot[2])
 	var n := k.build(self, "Snow")
 	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return m
+
+
+## A small bank to leeward, with a shallow shaded hollow against the bark.
+## Its outer rim turns below the actual snow triangles, including on slopes.
+static func _root_drift(k: Kit, m: Material, axis: PackedFloat32Array, root: Vector3, size: float) -> void:
+	var buf: Kit.Buf = k._bufs[m]
+	var first := buf.v.size()
+	var drift := func(u: float, v: float) -> Vector3:
+		var a := -TAU * u
+		var side := cos(a)
+		var lump := sin(3.0 * a + root.x) * 0.08 + cos(5.0 * a - root.z) * 0.045
+		var r := (0.08 + v * 0.64 * (1.0 + 0.26 * side + lump)) * size
+		var p := root + Vector3(side * r, 0, sin(a) * r)
+		var crest := 0.078 + side * 0.032 + lump * 0.17
+		var h := lerpf(0.014, crest, smoothstep(0.0, 0.32, v))
+		p.y = _snow_level(axis, p) + lerpf(h, -0.012, smoothstep(0.32, 0.96, v)) * size
+		return p
+	k.sheet(24, 8, drift, Kit.HERE, m, Vector2(2.2, 0.64) * size)
+	for i in range(first, buf.v.size()):
+		var d := buf.v[i] - root
+		var r := Vector2(d.x, d.z).length() / size
+		buf.c[i] = Color(0.59, 0.65, 0.72).lerp(Color.WHITE, smoothstep(0.12, 0.37, r))
+		# Match the underlying sheet's lighting where the two surfaces meet.
+		var blend := smoothstep(0.46, 0.80, buf.uv[i].y / (size * 0.64))
+		if blend <= 0.0: continue
+		var p := buf.v[i]
+		var x := axis.bsearch(p.x)
+		var z := axis.bsearch(p.z)
+		var u := inverse_lerp(axis[x - 1], axis[x], p.x)
+		var v := inverse_lerp(axis[z - 1], axis[z], p.z)
+		var j := (z - 1) * (SNOW_CELLS + 1) + x - 1
+		var a := buf.n[j].lerp(buf.n[j + 1], u)
+		j += SNOW_CELLS + 1
+		var b := buf.n[j].lerp(buf.n[j + 1], u)
+		buf.n[i] = buf.n[i].lerp(a.lerp(b, v), blend).normalized()
 
 
 func _fence() -> void:
@@ -115,15 +169,17 @@ func _fence() -> void:
 
 # =====================================================================  trees
 func _trees() -> void:
-	var bark := mat(&"bark", Color(0.80, 0.76, 0.74), 0.9, 1.0)
+	# Finer plates, with less relief on the narrow stems.
+	var bark := mat(&"bark", Color(0.82, 0.81, 0.80), 0.82, 0.42)
+	bark.set_shader_parameter("tree_bark", true)
+	bark.set_shader_parameter("gain", float(bark.get_shader_parameter("gain")) * 2.4)
 	var kinds: Array[Mesh] = []
 	for i in 2:
 		var k := Kit.new()
-		_branch(k, bark, Vector3.ZERO, Vector3(_rng.randf_range(-0.08, 0.08), 1, _rng.randf_range(-0.08, 0.08)).normalized(), 2.1, 0.125 + 0.02 * i, 0)
+		_branch(k, bark, Vector3.ZERO, Vector3(_rng.randf_range(-0.08, 0.08), 1, _rng.randf_range(-0.08, 0.08)).normalized(), 2.1, 0.125 + 0.02 * i, 0, [], [])
 		kinds.append(k.mesh())
 	var spots := [[], []]
-	for s: Array in [[Vector3(-8.6, 0, 10.6), 0, 1.05], [Vector3(2.9, 0, 11.8), 1, 1.15], [Vector3(9.8, 0, 3.2), 0, 0.95], [Vector3(-10.4, 0, -1.6), 1, 1.0], [Vector3(-3.0, 0, -10.2), 0, 1.1], [Vector3(7.4, 0, 12.9), 0, 0.85],
-			[Vector3(-16.5, 0, 18.5), 1, 1.4], [Vector3(-3.5, 0, 24.0), 0, 1.5], [Vector3(11.5, 0, 22.0), 1, 1.35], [Vector3(19.0, 0, -4.0), 0, 1.4], [Vector3(-20.0, 0, 3.0), 1, 1.3]]:
+	for s: Array in BARE_SPOTS:
 		var p: Vector3 = s[0]
 		p.y = height(p.x, p.z) - 0.05
 		spots[s[1]].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * float(s[2])), p))
@@ -144,7 +200,8 @@ func _trees() -> void:
 	for i in 3: Kit.spread(self, "Firs%d" % i, fir[i], firs[i])
 
 
-func _branch(k: Kit, m: Material, from: Vector3, dir: Vector3, length: float, r: float, depth: int) -> void:
+func _branch(k: Kit, m: ShaderMaterial, from: Vector3, dir: Vector3, length: float, r: float, depth: int,
+		spine: Array, widths: Array, parent_axis := Vector3.ZERO) -> void:
 	var pts := [from]
 	var rad := [r]
 	var d := dir
@@ -156,15 +213,96 @@ func _branch(k: Kit, m: Material, from: Vector3, dir: Vector3, length: float, r:
 		p += d * length / steps
 		pts.append(p)
 		rad.append(r * lerpf(1.0, 0.62 if depth < 4 else 0.3, (i + 1.0) / steps))
-	k.tube(pts, rad, Kit.HERE, m, false, 0, maxi(7 - depth, 3))
-	if depth >= 5 or r < 0.004: return
-	var n := 3 if depth < 2 else 2 + _rng.randi() % 2
-	var turn := _rng.randf() * TAU
-	for i in n:
-		var at := p if i < 2 else (pts[pts.size() - 2] as Vector3).lerp(p, _rng.randf())
-		var side := d.cross(Vector3.UP if absf(d.y) < 0.9 else Vector3.RIGHT).normalized().rotated(d, turn + TAU * i / n)
-		var open := _rng.randf_range(0.42, 0.85) if i > 0 else _rng.randf_range(0.15, 0.4)
-		_branch(k, m, at, (d * cos(open) + side * sin(open)).normalized(), length * _rng.randf_range(0.58, 0.82), rad[-1] * (0.95 if i == 0 else _rng.randf_range(0.55, 0.8)), depth + 1)
+	# The leader continues through each fork as one unbroken tube. Side
+	# branches start inside the parent, swelling into a collar as they emerge.
+	var new_stem := spine.is_empty()
+	if depth == 0:
+		spine.append_array([from - dir * 0.16, from + dir * 0.06, from + dir * 0.24])
+		widths.append_array([r * 1.62, r * 1.32, r * 1.04])
+		_bole(k, m, pts, dir, r)
+	elif new_stem:
+		if depth <= 2:
+			var axis := from.direction_to(pts[1])
+			spine.append_array([from - parent_axis * r, from + axis * r * 1.25])
+			widths.append_array([r * 0.68, r * 1.17])
+			if depth == 1:
+				spine.append(from + axis * r * 2.7)
+				widths.append(r * 0.98)
+		else:
+			spine.append(from)
+			widths.append(r * 0.65)
+	# Skip a ring on fine twigs but keep the last segment intact for
+	# the lateral shoot. Growth and the shared random stream are unchanged.
+	for j in range(2 if depth >= 3 else 1, pts.size()):
+		spine.append(pts[j])
+		widths.append(rad[j])
+	if depth < 5 and r >= 0.004:
+		var n := 3 if depth < 2 else 2 + _rng.randi() % 2
+		var turn := _rng.randf() * TAU
+		for i in n:
+			var at := p if i < 2 else (pts[pts.size() - 2] as Vector3).lerp(p, _rng.randf())
+			var side := d.cross(Vector3.UP if absf(d.y) < 0.9 else Vector3.RIGHT).normalized().rotated(d, turn + TAU * i / n)
+			var open := _rng.randf_range(0.42, 0.85) if i > 0 else _rng.randf_range(0.15, 0.4)
+			_branch(k, m, at, (d * cos(open) + side * sin(open)).normalized(), length * _rng.randf_range(0.58, 0.82),
+					rad[-1] * (0.95 if i == 0 else _rng.randf_range(0.55, 0.8)), depth + 1,
+					spine if i == 0 else [], widths if i == 0 else [], d)
+	else:
+		widths[-1] = 0.0
+	if new_stem:
+		var sides := 10 if depth == 0 else (7 - depth if depth < 3 else 3)
+		k.tube(spine, widths, Kit.HERE, m, false, 0, sides)
+		if depth < 2: _bark_rings(k, m, spine, sides, r, depth == 0)
+
+
+## Two old branch scars follow the actual centreline, with different
+## heights and bearings on either tree.
+static func _bole(k: Kit, m: Material, pts: Array, dir: Vector3, r: float) -> void:
+	var phase := atan2(dir.z, dir.x)
+	for j in 2:
+		var at := (pts[j + 1] as Vector3).lerp(pts[j + 2], 0.48 + 0.21 * cos(phase + j))
+		var a := phase + j * 2.38
+		var out := Vector3(cos(a), 0.43, sin(a)).normalized() * r
+		var tip := at + out * (1.34 - j * 0.22)
+		k.tube([at + out * 0.38, at + out * 0.90, tip, tip + out * 0.045],
+				[r * 0.25, r * 0.32, r * 0.19, 0.0], Kit.HERE, m, false, 0, 7)
+
+
+## Wrap whole bark tiles around the visible stems so the grain meets across
+## the seam, with darker damp wood low down and grey-green patches higher up.
+static func _bark_rings(k: Kit, m: ShaderMaterial, spine: Array, sides: int, r: float, trunk: bool) -> void:
+	var b: Kit.Buf = k._bufs[m]
+	var start := b.v.size() - spine.size() * (sides + 1)
+	var tile: Vector2 = m.get_shader_parameter("tile")
+	var span := tile.y * maxf(1.0, roundf(TAU * r / tile.y))
+	if trunk:
+		# Form the root flares in the trunk itself. Alternate ridges run
+		# below the snowline and taper smoothly out over the first rings.
+		for j in 3:
+			var row := start + j * (sides + 1)
+			var centre: Vector3 = spine[j]
+			var flare := r * (1.0 - smoothstep(-0.12, 0.36, centre.y))
+			for i in range(0, sides + 1, 2):
+				var reach := flare * (0.34 + 0.085 * cos(TAU * 2.0 * i / sides))
+				b.v[row + i] += centre.direction_to(b.v[row + i]) * reach
+	for j in spine.size():
+		var row := start + j * (sides + 1)
+		var offset := b.uv[row].y + 0.009 * sin(j * 1.8)
+		for i in sides + 1:
+			var f := i / float(sides)
+			var p := b.v[row + i]
+			if trunk and j < 4:
+				# Smooth across the UV seam and keep the steep flutes clear of snow.
+				var across := b.v[row + (i + 1) % sides] - b.v[row + (i + sides - 1) % sides]
+				var along := b.v[row + i + sides + 1] - b.v[row + i - (sides + 1 if j > 0 else 0)]
+				var normal := across.cross(along).normalized()
+				normal.y = minf(normal.y, 0.20)
+				b.n[row + i] = normal.normalized()
+				var tangent := along.slide(b.n[row + i]).normalized()
+				b.t[row + i] = Vector4(tangent.x, tangent.y, tangent.z, 1.0)
+			b.uv[row + i] = Vector2(b.uv[row + i].x, offset + f * span)
+			var lichen := smoothstep(0.25, 1.0, sin(f * TAU * 2.0 + p.y * 1.8) * cos(p.y * 5.1))
+			var tone := Color.WHITE.lerp(Color("b2bf9e"), lichen * 0.74)
+			b.c[row + i] = Color("e3dbd0").lerp(tone, smoothstep(0.0, 0.5, p.y))
 
 
 ## A fir of 3.4 m with about `arms` boughs in a spiral, so no floors can be seen. Every bough hangs down, has twigs on both sides, and most of them carry a pad of snow.
@@ -433,7 +571,7 @@ static func _snow_level(axis: PackedFloat32Array, p: Vector3) -> float:
 	return height(axis[i - 1], axis[j - 1]) * (1.0 - maxf(x, z)) + height(axis[i], axis[j]) * minf(x, z) + third * absf(x - z)
 
 
-func _neighbours(ground: ShaderMaterial) -> void:
+func _neighbours(ground: ShaderMaterial, axis: PackedFloat32Array) -> void:
 	_window_mat = ShaderMaterial.new()
 	_window_mat.shader = load("res://shaders/house/far_window.gdshader")
 	# All the painted parts of a house share one surface. A separate,
@@ -442,9 +580,6 @@ func _neighbours(ground: ShaderMaterial) -> void:
 	var snow := mat(&"", Color.WHITE, 1.0)
 	var paint := mat(&"", Color.WHITE, 0.0)
 	var brick := mat(&"brick", Color.WHITE, 1.0)
-	var axis := PackedFloat32Array()
-	for n in SNOW_CELLS + 1:
-		axis.append(_snow_axis((n / float(SNOW_CELLS) - 0.5) * 2.0))
 	# Far snow cells span several metres. Shade the footprints using the
 	# actual local axes, foundation bounds and gate positions instead.
 	var lots := PackedVector4Array()

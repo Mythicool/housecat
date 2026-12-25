@@ -15,6 +15,9 @@ const VIEWS := {
 	"feeder": [Vector3(-1.83, 1.13, 4.85), Vector3(-1.90, 1.07, 8.60), 23.0],
 	"garden": [Vector3(-1.13, 1.04, 4.72), Vector3(0.23, 0.23, 6.43), 49.0],
 	"fir": [Vector3(-1.90, 1.28, 4.89), Vector3(-7.60, 1.86, 19.50), 19.0],
+	"bark": [Vector3(-6.99, 1.05, -0.96), Vector3(-10.4, 1.42, -1.6), 42.0],
+	"roots": [Vector3(-9.10, -0.04, -1.12), Vector3(-10.4, -0.21, -1.6), 43.0],
+	"bough": [Vector3(2.3, 1.55, 8.1), Vector3(2.9, 2.2, 11.8), 46.0],
 	"street": [Vector3(-1.82, 1.21, 4.87), Vector3(-15.0, 3.2, 34.0), 19.0],
 	"gables": [Vector3(-1.88, 1.37, 4.86), Vector3(9.0, 3.4, 38.0), 17.0],
 	"clapboard": [Vector3(-3.8, 2.15, 19.0), Vector3(-10.8, 3.2, 31.8), 42.0],
@@ -32,6 +35,8 @@ const VIEWS := {
 	"keys": [Vector3(-5.48, 0.924, 0.02), Vector3(-5.87, 0.775, -0.49), 42.0],
 	"pedals": [Vector3(-5.50, 0.145, -0.10), Vector3(-5.84, 0.115, -0.568), 43.0],
 	"stool": [Vector3(-5.33, 0.73, 0.58), Vector3(-5.83, 0.45, 0.06), 43.0],
+	"fern": [Vector3(-5.99, 0.31, 0.54), Vector3(-6.33, 0.49, -0.06), 61.0],
+	"fronds": [Vector3(-5.91, 0.98, 0.34), Vector3(-6.33, 0.718, -0.06), 52.0],
 	"books": [Vector3(4.64, 0.335, -3.43), Vector3(3.23, 0.89, -4.11), 69.0],
 	"rowan": [Vector3(3.90, 1.68, -4.22), Vector3(3.03, 1.709, -4.38), 25.0],
 	"supplies": [Vector3(4.49, 0.28, -2.68), Vector3(3.52, 0.563, -3.005), 54.0],
@@ -52,6 +57,10 @@ const VIEWS := {
 	"shade": [Vector3(-4.62, 1.735, -4.30), Vector3(-5.01, 2.021, -5.047), 29.0],
 	"blinds": [Vector3(-4.30, 0.28, -3.35), Vector3(-4.20, 1.61, -5.02), 65.0],
 	"west": [Vector3(-5.53, 1.69, -2.78), Vector3(-6.662, 2.075, -2.80), 43.0],
+	"dishwasher": [Vector3(-4.688, 0.26, -3.46), Vector3(-4.995, 0.514, -4.421), 51.0],
+	"cycles": [Vector3(-4.995, 0.797, -3.865), Vector3(-4.995, 0.803, -4.418), 37.0],
+	"rack": [Vector3(-4.84, 0.405, -3.50), Vector3(-4.995, 0.448, -4.65), 48.0],
+	"tines": [Vector3(-4.85, 0.374, -4.105), Vector3(-5.028, 0.304, -4.737), 39.0],
 	"apron": [Vector3(-3.72, 0.48, -3.38), Vector3(-4.25, 0.65, -4.42), 58.0],
 	"table": [Vector3(-3.70, 0.42, -3.60), Vector3(-6.20, 0.72, -2.00), 60.0],
 	"tile": [Vector3(-3.08, 0.25, -3.20), Vector3(-4.01, 0.02, -3.62), 47.0],
@@ -83,6 +92,21 @@ func _has_detail(tile: Image) -> bool:
 	return false
 
 
+## Use the hinge so that the same signals which reveal the racks in the game
+## also drive the inspection camera. Leave the door shut for the next view.
+func _dishwasher(open: bool) -> void:
+	# Both the assembly and its hinged child are named Dishwasher.
+	var door := World.house.get_node_or_null("Kitchen/Dishwasher/Dishwasher") as Leaf
+	var rack := World.house.get_node_or_null("Kitchen/Dishwasher/DishwasherInside") as Node3D
+	if not expect(door != null and rack != null, "dishwasher and racks are present"): return
+	door.open(1.0 if open else 0.0, 6.0)
+	for i in 90:
+		await get_tree().physics_frame
+		if not door.is_moving(): break
+	expect(door.amount > 0.97 if open else door.amount < 0.03, "dishwasher opens" if open else "dishwasher shuts")
+	expect(rack.visible == open, "racks visible only with door open")
+
+
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
 	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
@@ -97,9 +121,12 @@ func go() -> void:
 				expect(false, "unknown view " + id)
 				continue
 			var v: Array = VIEWS[id]
+			var open_door := id in ["rack", "tines"]
+			if open_door: await _dishwasher(true)
 			look(v[0], v[1], v[2])
 			await wait(24)
 			var frame := await picture(width)
+			if open_door: await _dishwasher(false)
 			expect(frame.save_jpg(dir.path_join(prefix + id + ".jpg"), 0.95) == OK, prefix + id)
 			frame.resize(480, 480 * frame.get_height() / frame.get_width(), Image.INTERPOLATE_LANCZOS)
 			expect(_has_detail(frame), prefix + id + " has visible contrast")

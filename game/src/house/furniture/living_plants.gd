@@ -145,56 +145,124 @@ static func _heart(k: LivingKit, rng: RandomNumberGenerator, at: Vector3, out: V
 static func fern(root: Node3D, at: Transform3D) -> void:
 	var k := LivingKit.start("Fern")
 	k.frame = at
-	k.lathe([[0.0, 0.0], [0.080, 0.0], [0.085, 0.005], [0.108, 0.150], [0.116, 0.152], [0.118, 0.182], [0.106, 0.184], [0.102, 0.155], [0.0, 0.150]], Kit.HERE, "terracotta", 0.002, 44)
-	k.lathe([[0.103, 0.156], [0.05, 0.161], [0.0, 0.160]], Kit.HERE, "soil", 0.0, 24)
+	_fern_pot(k)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 23
 	var leaf := Mats.of("leaf", Color(1.15, 1.22, 0.70), 0.35)
+	k.only(leaf)
 	for i in 46:
 		var a := i * 2.39996 + rng.randf_range(-0.2, 0.2)
 		var inner := i / 46.0
 		var out := Vector3(cos(a), 0, sin(a))
 		var long := lerpf(0.30, 0.42, rng.randf()) * lerpf(0.65, 1.0, inner)
-		var rise := lerpf(1.35, 0.62, inner)                     # inner fronds stand, outer ones hang over
-		var side := out.cross(Vector3.UP).normalized()
+		var shade := rng.randf()
+		if k.known: continue
+		# Shorten growth toward the piano (-z) and wall (-x), keeping the long
+		# arching fronds on the open sides. The newest fronds stand almost upright.
+		var reach := out
+		reach.z *= 1.0 - 0.52 * smoothstep(0.24, 0.90, -out.z)
+		reach.x *= 1.0 - 0.50 * smoothstep(0.24, 0.90, -out.x)
+		var side := reach.cross(Vector3.UP).normalized()
+		var rise := lerpf(1.43, 0.68, inner) + 0.085 * sin(i * 4.7)
 		var line := []
-		for j in 13:
-			var f := j / 12.0
-			var bend := rise - 2.0 * f * f * lerpf(0.5, 1.05, inner)
-			var prev: Vector3 = line[-1] if j > 0 else out * 0.02 + Vector3(0, 0.155, 0)
-			line.append(prev + (out * cos(bend) + Vector3.UP * sin(bend)) * (long / 12.0 if j > 0 else 0.0))
-		k.tint = Color(0.80, 0.85, 0.45)
-		k.tube(line, [0.0018, 0.0016, 0.0015, 0.0014, 0.0013, 0.0012, 0.0011, 0.0010, 0.0009, 0.0008, 0.0007, 0.0006, 0.0005], Kit.HERE, leaf, false, 0, 4)
-		k.tint = Color(1.05, 1.18, 0.70).lerp(Color(0.80, 0.98, 0.60), rng.randf())
-		var pairs := 27
-		var v := PackedVector3Array()
-		var n := PackedVector3Array()
-		var t := PackedVector4Array()
-		var uv := PackedVector2Array()
-		var tri := PackedVector3Array()
-		for j in pairs:
-			var f := 0.10 + 0.90 * j / float(pairs - 1)
-			var g := f * 12.0
-			var m := mini(int(g), 11)
-			var p: Vector3 = (line[m] as Vector3).lerp(line[m + 1], g - m)
-			var d := ((line[m + 1] as Vector3) - (line[m] as Vector3)).normalized()
-			var up := side.cross(d).normalized()
-			var len := long * 0.235 * pow(sin(PI * pow(f * 0.94 + 0.04, 0.75)), 0.8)
-			for s: float in [-1.0, 1.0]:
-				var way := (side * s + d * 0.42 - up * 0.22).normalized()
-				var w := long * 0.026
-				var base := v.size()
-				# a small leaf of four triangles, bent down at its end
-				for q: Array in [[0.0, -0.8, 0.0], [0.0, 0.8, 0.0], [0.45, -1.0, 0.015], [0.45, 1.0, 0.015], [1.0, 0.1, -0.10]]:
-					v.append(p + way * len * q[0] + d * w * q[1] * 0.5 + up * len * q[2])
-					n.append((up + way * 0.3 * q[0]).normalized())
-					t.append(Vector4(way.x, way.y, way.z, 1.0))
-					uv.append(Vector2(q[0] * len, q[1] * w))
-				tri.append_array([Vector3(base, base + 2, base + 1), Vector3(base + 1, base + 2, base + 3), Vector3(base + 2, base + 4, base + 3)])
-		for j in t.size():
-			var w: Vector3 = k.frame.basis * Vector3(t[j].x, t[j].y, t[j].z)
-			t[j] = Vector4(w.x, w.y, w.z, 1.0)
-		k.raw(leaf, k.frame, v, n, t, uv, tri)
+		var p := out * (0.012 + inner * 0.020) + Vector3.UP * 0.155
+		line.append(p)
+		for j in range(1, 11):
+			var f := j * 0.10
+			var bend := rise - f * f * lerpf(0.72, 2.35, inner)
+			var sway := side * 0.078 * sin(a + f * 3.0)
+			p += (reach * cos(bend) + Vector3.UP * sin(bend) + sway) * long * 0.10
+			line.append(p)
+		k.tint = Color(0.86, 0.91, 0.51)
+		k.tube(line, [0.0019, 0.0017, 0.0015, 0.0014, 0.0012, 0.0011, 0.0010, 0.0009, 0.0008, 0.0007, 0.0005], Kit.HERE, leaf, false, 0, 4)
+		k.tint = Color(1.0, 1.0, 0.57).lerp(Color(0.65, 0.83, 0.89), 0.68 * inner + 0.32 * shade)
+		_frond(k, line, side, long, a, leaf)
+	if not k.known:
+		# Two young fiddleheads still unrolling above the darker canopy.
+		for s: float in [-1.0, 1.0]:
+			var across := Vector3(0.75, 0, -0.66) * s
+			var crown := Vector3(0.018, 0.406 + 0.018 * s, 0.008) + across * 0.041
+			var curl := [Vector3.UP * 0.158, crown * Vector3(0.65, 0.78, 0.65), crown]
+			for j in range(1, 17):
+				var angle := j * 0.51
+				var r := 0.018 - j * 0.0009
+				curl.append(crown + across * (0.018 - r * cos(angle)) + Vector3.UP * r * sin(angle))
+			k.tint = Color(1.0, 1.0, 0.46)
+			k.tube(curl, 0.0023, Kit.HERE, leaf, false, 1, 5)
 	k.tint = Color.WHITE
 	k.place(root)
 	Kit.solid(root, Vector3(0.18, 0.17, 0.18), at * Kit.put(0, 0.085, 0), &"ceramic")
+
+
+## From the leaflet's midrib to its six edge points. A raised crease and a curled tip
+## catch light as the whole frond twists. Both banks face up around the same stalk.
+const PINNA := [
+	Vector3(0.43, 0, 0.050), Vector3(0, 0, 0), Vector3(0.23, 0.51, 0.015),
+	Vector3(0.73, 0.37, -0.018), Vector3(1.0, 0.04, -0.085),
+	Vector3(0.69, -0.40, -0.013), Vector3(0.19, -0.46, 0.009)
+]
+
+
+static func _frond(k: LivingKit, line: Array, side: Vector3, length: float, phase: float, leaf: Material) -> void:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var t := PackedVector4Array()
+	var uv := PackedVector2Array()
+	var tri := PackedVector3Array()
+	var pairs := roundi(7.0 + 25.0 * length)
+	for j in pairs:
+		for s: float in [-1.0, 1.0]:
+			var f := 0.155 + 0.834 * (j + 0.20 + s * 0.18) / float(pairs)
+			var g := f * (line.size() - 1)
+			var m := int(g)
+			var p: Vector3 = (line[m] as Vector3).lerp(line[m + 1], g - m)
+			var d := ((line[m + 1] as Vector3) - (line[m] as Vector3)).normalized()
+			var twist := 0.38 * sin(phase * 2.0 + f * 3.2)
+			var span := side.rotated(d, twist)
+			var up := span.cross(d).normalized()
+			var leaf_size := pow(sin(PI * pow(f, 0.80)), 0.70)
+			var len := length * (0.165 + 0.016 * sin(j * 2.4 + s * phase)) * leaf_size
+			var w := length * (0.033 + 0.024 * leaf_size)
+			var way := (span * s + d * (0.28 + 0.55 * f) - up * 0.14).normalized()
+			var across := (d - way * way.dot(d)).normalized() * s
+			var face := way.cross(across).normalized()
+			var base := v.size()
+			for q: Vector3 in PINNA:
+				var normal := (face + way * (0.32 * q.x - 0.08) + across * (0.36 * q.y)).normalized()
+				var tangent := k.frame.basis * (way - normal * way.dot(normal)).normalized()
+				v.append(p + way * (len * q.x) + across * (w * q.y) + face * (len * q.z))
+				n.append(normal)
+				t.append(Vector4(tangent.x, tangent.y, tangent.z, -1.0))
+				uv.append(Vector2(q.x * len + f, q.y * w + phase * 0.03))
+			for index in 6:
+				tri.append(Vector3(base, base + 1 + index, base + 1 + (index + 1) % 6))
+	k.raw(leaf, k.frame, v, n, t, uv, tri)
+
+
+static func _fern_pot(k: LivingKit) -> void:
+	# A separate drainage saucer rests on the crossed birch rails. The pot has a
+	# wheel-cut foot, a rolled lip and two shallow throwing lines under the rim.
+	k.tint = Color(0.77, 0.69, 0.62)
+	k.lathe([[0, 0], [0.093, 0], [0.103, 0.003], [0.113, 0.016], [0.113, 0.020],
+		[0.107, 0.020], [0.097, 0.008], [0, 0.008]], Kit.HERE, "terracotta", 0.001, 36)
+	k.tint = Color.WHITE
+	k.lathe([[0, 0.008], [0.074, 0.008], [0.081, 0.012], [0.081, 0.019], [0.084, 0.022],
+		[0.104, 0.123], [0.103, 0.126], [0.105, 0.129], [0.106, 0.134], [0.105, 0.137],
+		[0.107, 0.140], [0.108, 0.149], [0.115, 0.152], [0.118, 0.176], [0.117, 0.181],
+		[0.113, 0.184], [0.106, 0.184], [0.102, 0.155], [0, 0.150]], Kit.HERE, "terracotta", 0.0007, 40)
+	k.tint = Color(0.79, 0.66, 0.54)
+	k.lathe([[0.115, 0.157], [0.1165, 0.157], [0.117, 0.160], [0.115, 0.160]], Kit.HERE, "terracotta", 0, 40)
+	k.tint = Color.WHITE
+	k.lathe([[0.103, 0.156], [0.05, 0.161], [0.0, 0.160]], Kit.HERE, "soil", 0.0, 24)
+	# Match LivingTables.stand. Bearing blocks on the lower diagonal bring both rails
+	# level. End-grain dowels mark the joints on the outer faces of the uprights.
+	var birch := Mats.of("birch", Color(0.92, 0.84, 0.74))
+	for i in 4:
+		var a := TAU * (i + 0.5) / 4.0
+		var along := Transform3D(Basis(Vector3.UP, -a), Vector3.ZERO)
+		var lower := i % 2 == 0
+		if lower:
+			k.box(Vector3(0.087, 0.026, 0.020), along * Kit.put(0.080, -0.013, 0), birch, 0.001)
+		k.tint = Color(0.59, 0.49, 0.44)
+		k.cylinder(0.0046, 0.003, along * Kit.put(0.146, -0.039 if lower else -0.013, 0, 0, 0, -90), birch, 0.0005)
+		k.tint = Color.WHITE
