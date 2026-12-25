@@ -15,6 +15,7 @@ _give() { local p=; [ -n "$TURN" ] || return 0; { read -r p < "$TURNS/$TURN/pid"
 wait_quiet() { while [ -d "$TURNS/quiet" ] && ! _dead "$TURNS/quiet"; do sleep 1; done; }
 take_turn() {  # take_turn [bench]. The place is given back when the script ends.
   local t0=$SECONDS at=${EPOCHREALTIME/[.,]/} kind=window win= said= ans= bad=0; [ "$1" = bench ] && kind=bench; [ "${NEED:-2900}" -lt 1500 ] && kind=blind; [ -n "$QUIET" ] && kind=quiet
+  [ -n "$FIRST" ] && at=$((at-1000000000000))      # FIRST=1: before all others that wait (the lead session, 25 Dec: the browser version comes first). Never more games at once
   mkdir -p "$TURNS"; trap _give EXIT; read -r win < /proc/$$/winpid
   while [ -z "$TURN" ]; do
     _sweep; ans=$(python -S "$ROOT/tools/turn.py" "$TURNS" $kind "${NEED:-2900}" $$ "$win" "$at" 25)
