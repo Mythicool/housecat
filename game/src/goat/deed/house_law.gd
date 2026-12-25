@@ -56,8 +56,8 @@ func _init(of: Deed) -> void:
 
 
 func _ready() -> void:
-	_robin = World.human as Human
-	if _robin == null or _robin.mind == null:
+	_robin = World.human as Human                # their mind wakes up later than this
+	if _robin == null:
 		set_physics_process(false)
 		return
 	things = LawThings.new(_robin)
@@ -138,6 +138,7 @@ func _on_the_floor(s: MindScene, station: StringName, way: Dictionary, how: Stri
 		if not await s.order(FloorSeat.sit.bind(r, at, how), 45.0):
 			return not s.over and await s.go(at.origin, how)          # then Robin stands there. It goes on
 	_for = s
+	s.arrived()
 	if station == &"desk": things.laptop(LawThings.LAP)
 	s.look(cat())
 	await s.wait(0.6)
@@ -160,6 +161,7 @@ func _on_two_feet(s: MindScene, station: StringName, way: Dictionary, how: Strin
 	await _nearly(s, station, how)
 	if s.over or not await s.go(free_place(way), how) or s.over: return false
 	_for = s
+	s.arrived()
 	match station:
 		&"table":
 			things.dinner(true)
@@ -193,7 +195,8 @@ static func edge() -> Transform3D:
 func _with_a_bow(s: MindScene, id: StringName, station: StringName, how: StringName) -> bool:
 	var r := s.human
 	if not await s.order(r.use.bind(station, how), 55.0) or s.over: return false
-	if s.again or told.has(id) or not is_near(place_of(station)) or r.motion.posture != &"stand" or not s.mind.cool(&"deed_bow", 14.0): return true
+	s.arrived()
+	if s.again or told.has(id) or not is_near(place_of(station)) or r.motion.posture != &"stand" or not s.mind.cool(&"deed_bow", 45.0): return true
 	told[id] = 1
 	s.look(cat())
 	r.say(MAY[told.size() % MAY.size()] % ("YOUR " + Belongings.title(id).trim_prefix("the ").to_upper()), &"calm")
@@ -236,7 +239,7 @@ func _line(of: StringName, list: Array) -> String:
 
 ## The cat has just rubbed its cheek on what Robin sits on.
 func _on_taken(id: StringName, _first: bool) -> void:
-	if _robin.motion.posture != &"sit" or not Belongings.of_station(_at).has(id) or not SEATS.has(_at): return
+	if _robin.mind == null or _robin.motion.posture != &"sit" or not Belongings.of_station(_at).has(id) or not SEATS.has(_at): return
 	_sits = &""
 	_robin.mind.want(&"deed_up", HumanMind.REACT, {"what": cat(), "why": &"taken", "id": id}, 4.0)
 

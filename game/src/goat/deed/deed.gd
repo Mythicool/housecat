@@ -47,6 +47,7 @@ func _ready() -> void:
 	marks = DeedMarks.new(self)
 	add_child(marks)
 	add_child(HouseLaw.new(self))
+	add_child(HouseStaff.new(self))
 	if World.sim: (World.sim as Sim).keepers["deed"] = self
 	Bus.morning.connect(func(_d: int) -> void: clear())
 	Bus.spells_end.connect(func(_why: StringName) -> void: let_go())
@@ -109,6 +110,7 @@ func pack() -> Dictionary:
 func unpack(d: Dictionary) -> void:
 	let_go()
 	clear()
+	if HouseStaff.now: HouseStaff.now.off()          # another life: nobody bows in it yet
 	for row: Variant in d.get("mine", []):
 		if not row is Dictionary or not row.get("id") is String: continue
 		var id := Belongings.known(row.id)
@@ -194,7 +196,8 @@ func _sign() -> void:
 	marks.flash(id)
 	Bus.cute.emit(&"rub", at, 0.6)
 	if cat.camera: cat.camera.kick(0.03)
-	Sfx.play(&"pat", at, -4.0, 0.9)
+	Sfx.play(&"label_peel", at, -5.0, 1.1)
+	if World.sim: (World.sim as Sim).hints["deed"] = int((World.sim as Sim).hints.get("deed", 0)) + 1          # the player knows it now
 	if first:
 		Bus.trick.emit(&"deed", "Mine now", WORTH, at)
 		if World.ui and World.ui.get("hud"): World.ui.hud.stick("Mine now.", WORTH, Belongings.title(id))

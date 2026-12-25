@@ -77,7 +77,7 @@ func order(give: Callable, longest := 40.0, each := Callable()) -> bool:
 func go(where: Variant, how: StringName = &"") -> bool:
 	if over: return false
 	human.stop_play()
-	return await order(human.go_to.bind(where, _walk(how)), 50.0)
+	return await order(human.go_to.bind(where, how if how != &"" else mind.walk_style()), 50.0)
 
 
 ## Sits, lies or stands at a station. The furniture may belong to somebody else: World.scenes["house_law"] is asked first, func(s, station, how) -> null (nobody objects)
@@ -87,18 +87,17 @@ func use(station: StringName, how: StringName = &"") -> bool:
 	human.stop_play()
 	other = &""
 	instead = Callable()
+	var style := how if how != &"" else mind.walk_style()
 	var law: Callable = World.scenes.get(&"house_law", Callable())
-	var there: Variant = await law.call(self, station, _walk(how)) if law.is_valid() else null
-	if there == null: there = await order(human.use.bind(station, _walk(how)), 55.0)
-	if there and level == HumanMind.DAY and not over: mind.reached[mind.row] = true
+	var there: Variant = await law.call(self, station, style) if law.is_valid() else null
+	if there == null: there = await order(human.use.bind(station, style), 55.0)
+	if there: arrived()
 	return there and not over
 
 
-## Somebody may lay down how Robin has to walk: World.scenes["house_walk"], func(how) -> how.
-func _walk(how: StringName) -> StringName:
-	var way := how if how != &"" else mind.walk_style()
-	var rule: Callable = World.scenes.get(&"house_walk", Callable())
-	return rule.call(way) if rule.is_valid() else way
+## For the day: Robin is where the present part of it is done, however it is done there.
+func arrived() -> void:
+	if level == HumanMind.DAY and not over: mind.reached[mind.row] = true
 
 
 ## Goes to a free place at this distance from a point and looks at it.
