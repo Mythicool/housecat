@@ -1,13 +1,13 @@
-# Handoff: Housecat (25 December 2026, 05:45)
+# Handoff: Housecat (25 December 2026, 06:11, five-hour limit at 91 percent)
 
 **Play it in the browser: https://housecat-game.netlify.app** (public; the code stays private at `github.com/Mythicool/housecat`). Windows build: `build/Housecat/Housecat.exe` (`8c68a84`, still without the porch).
 
 The project lives in `F:\CLAUDE PROJECTS\housecat`. `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
 
 ## Next 3 steps
-1. **See who still works.** `list_sessions {"linked": true}`, then STATE in each brief and `git log --oneline -20`. After a change of the account none of them runs any more: start each unfinished one again with its brief (table below), one new session for each task.
-2. **When a package has landed**: `check.sh`, `t_boot --ui --mind`, read its report, then `bash tools/push.sh` (only the lead pushes). When `docs/briefs/H6b.md` says `REPAIRS IN:`, w3 brings the porch online and j4b makes the Windows build.
-3. **Next round**: G14 (the deed), G12 (the rival, needs `garden.gd` from h6b), then G13 (nine lives, needs the second body of G12), then P4 (speed, needs the computer alone, `docs/briefs/G9.md` part G9c). After that a new plan of Astra, Gemini and Claude as in `docs/plans/H_brief.md`.
+1. **See who still works.** `list_sessions {"linked": true}`. The limit probably ended all five sessions in the middle of their work soon after 06:11. Same account after 08:00: the app may continue them by itself, so look before you start anything twice. Other account: none of them runs, start each one again (table below), all in one message in the turn of the user, one session for each task, with its brief and this line: "The work of the session before you lies in the folder without a commit. Read it, finish it, commit it."
+2. **Work without a commit** belongs to h6b (porch, snowman, icicles, sounds of snow), g10 (cat_squeeze, shaders of the cat, door, callers) and h5 (`src/goat/visitors/`, `t_visitors.gd`). Never reset, clean or stash this folder. A copy of all open files lies in Git: `git log --all --oneline refs/snapshots/20261225-0610`, one file of it: `git show refs/snapshots/20261225-0610:<path>`.
+3. **When a package has landed**: `check.sh`, `t_boot --ui --mind`, its report, then `bash tools/push.sh` (only the lead pushes). When `docs/briefs/H6b.md` says `REPAIRS IN:`, w3 brings the porch online and j4b makes the Windows build. Then the next round: G14 and G12 (needs `garden.gd` from h6b), then G13 (needs the second body of G12), then P4 (speed, needs the computer alone, `docs/briefs/G9.md` part G9c). `src/goat/boot.gd` needs the folders `deed`, `rival`, `ghosts` in `PARTS`.
 
 ## Who works now (started 05:40, account two, all in this folder)
 | Session | Task | Brief |
@@ -30,7 +30,8 @@ Which files belong to whom: `docs/briefs/DAY.md`.
 - The review of the porch is done: nine proven faults with repairs in `docs/reviews/porch_review_world.md` and `porch_review_seams.md`. h6b got them at 05:51.
 - The browser version has the game up to `8e83be6`, without the porch.
 - The briefs G12 G13 G14 were checked against the code of today: `docs/plans/G_check5_codex.md` (read it together with the brief).
-- **Allowance**: five sessions at the highest effort used 27 percent of the five-hour limit in their first ten minutes (4 percent at 05:30, 31 at 05:40, 59 at 05:51, renewed at 08:00). When it ends, the sessions stop in the middle. What counts then is the last commit and STATE in each brief. Look at `git status` for work without a commit, read it, and give it to the new session of the same task.
+- **State of the five at 06:11**: j4b committed (`1f656d8`), found the crash with exit 139 (a film of the pet camera was still being written when the program ended, repaired in `1ab925d`), STATE is written, the test desk plays on by itself. w3 committed on `browser` (`fe2294e`), the porch fits the browser now, not checked and not published yet, STATE in `docs/briefs/W3.md`. g10 has written STATE in `docs/briefs/G10.md`, its code has no commit yet. h6b and h5 have neither a commit nor STATE: read their files and the last words of their sessions (`py -I ~/.claude/skills/resume-after-account-switch/sessions.py`).
+- **Allowance**: five sessions at the highest effort used the five-hour limit in 45 minutes (4 percent at 05:30, 31 at 05:40, 59 at 05:51, 72 at 06:00, 91 at 06:10). It is renewed at 08:00. Three sessions, or a lower effort for the ones that mostly wait for tests, last longer.
 
 ## Known errors (exact text)
 - `The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.`: Codex was started without a model. Use `codex-delegate` with a tier, or `-m gpt-6-astra`.
