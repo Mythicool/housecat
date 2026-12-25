@@ -194,6 +194,7 @@ func notes() -> void:
 	for w: Dictionary in all: y += _wish(p, w, Vector2(790, y), 700.0, small) + (9.0 if all.size() < 16 else 6.0)
 	p.button("Back to work", Vector2(70, 840), ui.go_on)
 	if Tricks.me: _tab(p, "Dares and records", 1130.0, nonsense, not Tricks.me.records.rooms.is_empty() and int(s.hints.get("leaf", 0)) == 0)
+	if Album.me and not Album.me.shots.is_empty(): _tab(p, "Pictures", 830.0, Album.me.leaf.bind(self, 0))
 	menu.open(p, Vector2(ui.wide * 0.5 - 780.0, 70), -0.4)
 
 
@@ -302,6 +303,7 @@ func diary(page: Dictionary) -> void:
 	t.tween_property(s, ^"modulate:a", 1.0, 0.05)
 	t.parallel().tween_property(s, ^"scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	p.button("Good night", Vector2(78, 810), ui.go_on)
+	if Album.me: Album.me.pin(p, page.day, wait + 0.45, ui.wide)
 	menu.open(p, Vector2(ui.wide * 0.5 - 450.0, 84), 0.8)
 	Sfx.ui(&"ui_title")
 

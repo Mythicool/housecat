@@ -65,6 +65,7 @@ func _ready() -> void:
 	_cam.near = 0.012
 	_cam.far = 40.0
 	_cam.current = true
+	_cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF      # it jumps from one camera to the other
 	_mat.shader = load("res://shaders/goat/pet_cam.gdshader")
 	_mat.set_shader_parameter("size", Vector2(Film.SIZE))
 	_paint.texture = _view.get_texture()

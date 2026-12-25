@@ -28,6 +28,8 @@ var film: Film                   ## the one that runs now
 var stage: StringName = &""      ## hiss, runs, still
 var reel: Array[Film] = []       ## what comes after it
 var viewer: StringName = &""     ## who has asked for them: cat or human
+var hold := false                ## the best picture stands on: somebody has something to say about it (20 s at most)
+var still_for := 0.0             ## seconds that it has been standing
 var _t := 0.0
 var _step := -1
 var _was_on := false
@@ -141,6 +143,7 @@ func _end_reel(whole: bool) -> void:
 	if film == null: return
 	film = null
 	stage = &""
+	hold = false
 	reel.clear()
 	viewer = &""
 	_mat.set_shader_parameter("films", 0.0)
@@ -154,6 +157,7 @@ func _next_film() -> void:
 		return
 	film = reel.pop_front()
 	stage = &"hiss"
+	still_for = 0.0
 	_t = 0.0
 	_step = -1
 	_mat.set_shader_parameter("film", film.tex)
@@ -191,10 +195,19 @@ func _run_film(dt: float) -> void:
 				_step = i
 				_mat.set_shader_parameter("zoom", ZOOMS[i])
 				if i > 0: Sfx.play(&"cam_zoom", global_position)
-			if _t < STILL: return
+			still_for = _t
+			if _t < STILL or hold and _t < 20.0: return
 			var f := film
 			film_over.emit(f)
 			if film == f: _next_film()
+
+
+## The cat sits or stands between the sofa and the picture.
+func hidden_by_cat() -> bool:
+	var cat := World.cat as Cat
+	if cat == null or not is_on: return false
+	var p := _screen.global_transform.affine_inverse() * (cat.global_position + Vector3.UP * 0.12)
+	return p.z > 0.0 and p.z < 0.75 and absf(p.x) < 0.55 and p.y > -0.62 and p.y < 0.5
 
 
 ## The birds fly up.

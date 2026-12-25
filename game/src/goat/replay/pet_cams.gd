@@ -12,10 +12,10 @@ signal kept(film: Film)
 const MOST := 6
 const GREAT := 0.6
 const FAR := 7.5                 ## metres that a camera sees well
-const PLACES := [                ## room, place, point that it looks at, name
-	[&"living", Vector3(0.200, 1.52, 0.235), Vector3(-2.6, 0.2, 1.5), "pet camera"],
-	[&"kitchen", Vector3(-2.215, 1.80, -2.985), Vector3(-5.0, 0.3, -2.7), "pet camera"],
-	[&"entry", Vector3(0.665, 0.79, 3.12), Vector3(1.5, 0.35, 0.2), "pet camera"],
+const PLACES := [                ## room, place, point that it looks at, name, degrees that it looks down
+	[&"living", Vector3(0.200, 1.55, -0.050), Vector3(-2.6, 0.2, 1.5), "pet camera", 24.0],
+	[&"kitchen", Vector3(-2.295, 1.80, -2.985), Vector3(-5.0, 0.3, -2.7), "pet camera", 26.0],
+	[&"entry", Vector3(0.665, 0.79, 3.12), Vector3(1.5, 0.35, 0.2), "pet camera", 9.0],
 ]
 
 
@@ -30,7 +30,7 @@ class PetCam extends RefCounted:
 	var _was := Vector3.ZERO
 
 	func alive() -> bool: return is_instance_valid(prop) and not prop.is_broken and prop.is_inside_tree()
-	func lens() -> Transform3D: return prop.global_transform * Transform3D(Basis.IDENTITY, PetCamShape.LENS)
+	func lens() -> Transform3D: return prop.global_transform * PetCamShape.head(prop.options) * Transform3D(Basis.IDENTITY, PetCamShape.LENS)
 	func room() -> StringName: return Props.room_of(lens().origin)
 
 	## 0: it does not see this place. Else the better the nearer and the more in the middle.
@@ -88,7 +88,7 @@ static func steps() -> Array:
 			if World.house == null or World.props == null: return
 			for i in PLACES.size():
 				var r: Array = PLACES[i]
-				Props.make(&"pet_cam", home(i), {"title": r[3], "nr": i + 1}).add_to_group(&"pet_cam")},
+				Props.make(&"pet_cam", home(i), {"title": r[3], "nr": i + 1, "tilt": r[4]}).add_to_group(&"pet_cam")},
 		{"at": 762, "name": "Watching the cat", "run": func() -> void:
 			if World.cat == null or World.light == null or World.get_tree().get_nodes_in_group(&"pet_cam").is_empty(): return
 			var c := PetCams.new()
@@ -113,7 +113,7 @@ func _ready() -> void:
 		var c := PetCam.new()
 		c.nr = int(p.options.get("nr", 1))
 		c.prop = p
-		c.lamp = PetCamShape.lamp(p)
+		c.lamp = PetCamShape.lamp(p, p.options)
 		cams.append(c)
 	cams.sort_custom(func(a: PetCam, b: PetCam) -> bool: return a.nr < b.nr)
 	add_child(eye)
