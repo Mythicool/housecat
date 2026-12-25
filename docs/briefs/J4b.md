@@ -24,6 +24,6 @@ Every test of the list with its `RESULT` line in the table below, no crash at th
 ## STATE (25 December, 12:15)
 - Three rounds on the HP are done. What was repaired, why old checks were wrong and what is still red: `docs/reviews/hp_r3.md`. The test desk is not needed for this any more.
 - `tools/desk_all.txt`: a line may say `--window` (proves nothing without pictures) or `--rate=240` (fixed pictures per second). `tools/hp.sh` understands both.
-- Open, most important first: `charms1` wardrobe (H5), `office2` green key, `social2` spare and robot, `run2` slow and fridge, `motion` turns, `replay1 2 3 6` on a computer with a larger card.
+- Open, most important first: `charms1` wardrobe (H5), `office2` green key, `social2` spare and robot, `run2` slow and fridge, `wild2` the great run, `motion` turns, `replay1 2 3 6` on a computer with a larger card.
 - My scripts: `shots/j4b/ci.sh "message" paths` commits only these paths through an index of its own. `shots/j4b/put.sh <AT>` sends changed copies from `shots/j4b/w/game` to one run on the HP, so prints for a search never lie in the common folder.
 - Not touched: `t_set.gd:337` (paper roll), `t_gym --only=tight`, `t_exit` that sometimes crashes while it closes.

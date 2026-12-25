@@ -1,13 +1,13 @@
 # Diary (newest first)
 
 ## 2026-12-25, J4b · The old tests on the second computer, third round
-- 27 parts that were red twice are green. 9 are not, each with its cause or the words "cause open" in `docs/reviews/hp_r3.md`.
+- 26 parts that were red in an earlier round are green. 10 entries are not, each with its cause or the words "cause open" in `docs/reviews/hp_r3.md`.
 - Faults of the game: the paper bag never came to the counter, was thrown into the wrong room and got lost when saved. The telephone stood on its head, so every photo showed the floor. The cat circled round the catnip and gave up. Teeth and hands stumbled over things that were gone. The toaster threw too far out.
 - Most red checks were old tests: furniture has moved, Robin did something else meanwhile, or the list gave `--mind` where it does not belong.
 - The cache keeps the shapes of six other versions (`Keep.OTHERS`), because sessions took each other's cat away. A window on the HP waits for 4.5 GB.
 - New in the list: `--window` and `--rate=240` in a line, read by `tools/hp.sh`.
 - Decided: a thrown cat keeps the bag on its head, who lies down or washes takes it off. Robin fills the bowl before carrying the bag.
-- Weak: `replay` cannot be tested on the HP, its card is too small. `social2`, `office2` and `run2` are red in more than half of the runs.
+- Weak: `replay` cannot be tested on the HP, its card is too small. `social2`, `office2`, `run2` and `wild2` are red in more than half of the runs.
 
 ## 2026-12-25, G10 · Doors: a liquid cat, one long arm, a butler
 - Hold sneak and walk against a shut door, also a locked one: the cat gets flat, flows below it and pops up again. Let go in the middle and half of it lies in each room.
