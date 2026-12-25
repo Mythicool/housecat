@@ -9,7 +9,7 @@ extends Human
 const VOICE := {"size": 0.80, "base": 84.0, "room": 0.10, "throat": {"vib": 0.0}}
 
 var lips: Node3D                 ## where the finger goes
-var sack_hand := false
+var for_eye: StaticBody3D        ## only the camera bumps into it
 var talks := 0.0                 ## seconds that he still speaks
 
 
@@ -53,6 +53,7 @@ func _ready() -> void:
 	add_child(lips)
 	shuts_doors = false
 	clumsy = 0.0
+	for_eye = Kit.solid(self, Vector3(0.46, 1.25, 0.42), Vector3(0.0, 1.05, 0.0), &"fabric", null, 0)
 	(_legs.shape as CapsuleShape3D).radius = 0.16
 	(_trunk.shape as CapsuleShape3D).radius = 0.25
 
@@ -76,6 +77,9 @@ func hush_up() -> void:
 
 func _process(dt: float) -> void:
 	var head := motion._x * Transform3D(Basis(motion.rig.head), motion.rig.head_at)
+	var cat := World.cat as Cat
+	if cat and Engine.get_process_frames() % 6 == 0:          # the eye of the player stays out of his coat, but never closes around a cat that is close to him
+		for_eye.collision_layer = World.L_CAMERA if motion.posture == &"stand" and my().stunt != &"crawl" and cat.mode != Cat.Mode.RIDE and Vector2(cat.global_position.x - global_position.x, cat.global_position.z - global_position.z).length() > 0.48 else 0
 	mouth.global_position = head * Vector3(0.0, -0.030, -0.12)
 	lips.global_position = head * Vector3(0.004, -0.030, -0.135)
 	if talks > 0.0:

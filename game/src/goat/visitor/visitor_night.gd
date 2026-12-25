@@ -211,6 +211,11 @@ func order(give: Callable, r: int, longest := 25.0) -> bool:
 func _may(r: int) -> bool: return r == _run and is_instance_valid(he) and not (stage == &"work" and (alarm or _cap_gone()))
 
 
+## Hands that hold nothing hang down again. A hand that still reaches for something low keeps him bent.
+func free_hands() -> void:
+	for i in 2: if he.hands.held[i] == null and not (i == 1 and _on_back): he.let_go("l" if i == 0 else "r")
+
+
 func _go(to: StringName) -> void:
 	stage = to
 	t = 0.0
@@ -301,6 +306,7 @@ func _night(r: int) -> void:
 			await jokes.dot(r)
 			continue
 		if todo.is_empty(): break
+		free_hands()
 		var job: StringName = todo[0]
 		var n := String(job)
 		var done := false
@@ -860,6 +866,7 @@ const PLACES := {
 func _hide(r: int) -> void:
 	_let_catch_go()
 	he.stop_play()
+	free_hands()
 	he.my().fear = 1.0
 	he.look(Plan.center(&"bedroom") + Vector3.UP * 1.2)
 	he.mood(&"oh")
@@ -1066,14 +1073,19 @@ func _present(r: int, nr: int) -> bool:
 	if not await order(he.go_to.bind(_beside(SACK_SPOT, 0.55), &"tiptoe"), r, 20.0) and not _may(r): return false
 	he.look(sack)
 	if not await jokes.instead_of_present(r): return false
+	he.crouch(46.0, 0.25)                        # he rummages, and his head with the cap comes down to where cats live
 	he.reach("r", SACK_SPOT + Vector3.UP * 0.62, &"down")
-	if not await step(0.8, r): return false
+	if not await step(0.9, r): return false
+	Sfx.play(&"sack_drag", SACK_SPOT, -3.0, 1.1)
+	if nr != 1: he.say(["Hm. No, that is Oslo.", "", "Last one. Last one..."][nr])
+	if not await step(1.5, r): return false
 	Sfx.play(&"sack_drag", SACK_SPOT, 0.0, 1.3)
 	var p := VisitorThings.present(Transform3D(Basis(Vector3.UP, 0.3), SACK_SPOT + Vector3.UP * 0.62), nr)
 	gave.append(p)
 	he.hands.grab(1, p)
 	he.hands.take_up(1)
-	if not await step(0.5, r):
+	he.crouch(0.0, 0.0)
+	if not await step(0.7, r):
 		_drop_present(p, nr)
 		return true
 	he.look(null)
@@ -1095,6 +1107,7 @@ func _drop_present(p: Prop, nr: int) -> void:
 
 
 func _do_snack(r: int) -> bool: return await jokes.snack(r)
+func _do_tidy(r: int) -> bool: return await jokes.tidy(r)
 func _do_list(r: int) -> bool: return await jokes.read_list(r)
 func _do_gift(r: int) -> bool: return await jokes.give(r)
 func _cap_gone() -> bool: return jokes.thief

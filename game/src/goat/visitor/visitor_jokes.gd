@@ -21,6 +21,7 @@ var _seat: SackSeat
 var _wall: StaticBody3D            ## the sack for paws and for the camera
 var _said_heavy := false
 var _spill := 0.0
+var _spilled: Array[Prop] = []   ## what has rolled out of the sack: he wants it back
 var _lost := 0
 var _rest := 0.0                 ## seconds in which the cap is safe
 var _dot := 0.0
@@ -43,6 +44,7 @@ func begin() -> void:
 	ate = 0
 	_said_heavy = false
 	_lost = 0
+	_spilled.clear()
 	_rest = 0.0
 	_dot = 0.0
 	if VisitorSnack.plate == null or not is_instance_valid(VisitorSnack.plate): VisitorSnack.serve()
@@ -93,10 +95,10 @@ func find(bite: CatBite, nose: Vector3, reach: float) -> Array:
 	var out := []
 	if n.stage in [&"work", &"shh"] and n.he.look_of().capped and _rest <= 0.0:
 		var d := cap_at().distance_to(nose)
-		if d < reach + (0.30 if bite.cat.mode != Cat.Mode.GROUND else 0.16):
+		if d < reach + (0.48 if bite.cat.mode != Cat.Mode.GROUND else 0.16):          # in the air nobody can aim
 			var g := CapGrip.new()
 			g.body = n.he.look_of().cap_node
-			out.append([g, clampf(d - 0.25, 0.0, reach - 0.02) * 0.3])
+			out.append([g, clampf(d - 0.45, 0.0, reach - 0.02) * 0.3])
 	if is_instance_valid(list):
 		var f := Vector3(nose.x, 0.02, nose.z)
 		var d2 := list.foot.distance_to(f)
@@ -141,6 +143,8 @@ func chase(r: int) -> void:
 	n._let_catch_go()
 	n._put_sack_down()
 	he.stop_play()
+	n.free_hands()
+	he.stop()
 	he.my().stunt = &"holds_head"
 	he.look(cap)
 	he.mood(&"oh")
@@ -149,8 +153,9 @@ func chase(r: int) -> void:
 	he.say(["My cap!", "No. No no. My cap."].pick_random())
 	if not await n.step(0.7, r): return
 	he.my().stunt = &"reach_out"
-	he.pace = 1.75
+	he.pace = 2.4
 	var end := n._time + CHASE
+	var last := Vector3.INF
 	while n._may(r) and thief and n._time < end and not n.alarm:
 		if not is_instance_valid(cap): break
 		var c := _cat()
@@ -158,10 +163,12 @@ func chase(r: int) -> void:
 		var to: Vector3 = c.global_position if has else cap.global_position
 		var flat := Vector2(to.x - he.global_position.x, to.z - he.global_position.z).length()
 		if flat < 0.78 and to.y < 1.9 and not cap.carried or has and flat < 0.72 and to.y < 1.3 and c.speed < 1.2:
+			last = Vector3.INF
 			if await _grab_cap(r): break
 		else:
-			var goal := n._beside(to, 0.5)
-			he.go_to(goal, &"tiptoe")
+			if last.distance_to(to) > 0.35 or not he.busy():          # each order begins with a breath: not more of them than needed
+				last = to
+				he.go_to(n._beside(to, 0.5), &"tiptoe")
 			he.look(cap)
 			if not await n.step(0.45, r): break
 	if r != n._run or not is_instance_valid(n.he): return
@@ -278,7 +285,7 @@ func _tick_sack(dt: float) -> void:
 			Bus.moment.emit(0.6, _seat.global_position)
 		var eye := c.camera
 		if eye and eye._quiet > 1.2:             # behind him: from there one sees both ends of the joke
-			eye.yaw = lerp_angle(eye.yaw, n.he.yaw - 0.45, 1.0 - exp(-2.2 * dt))
+			eye.yaw = lerp_angle(eye.yaw, n.he.yaw - 0.85, 1.0 - exp(-2.2 * dt))
 			eye.pitch = lerpf(eye.pitch, 0.12, 1.0 - exp(-2.2 * dt))
 		_spill -= dt
 		if _spill < 0.0 and _lost < 6 and n.he.speed > 0.1:
@@ -288,6 +295,8 @@ func _tick_sack(dt: float) -> void:
 			if p:
 				p.touch(&"")
 				p.linear_velocity = Vector3(randf_range(-0.6, 0.6), 0.9, randf_range(-0.6, 0.6))
+				_spilled.append(p)
+				if not n.todo.has(&"tidy"): n.todo.insert(mini(1, n.todo.size()), &"tidy")
 		return
 	if _rest > 0.0 or c.mode not in [Cat.Mode.GROUND, Cat.Mode.LEAP, Cat.Mode.FALL] or c.velocity.y > 0.6: return
 	var at := c.global_position - n.sack.global_transform * Vector3(0.0, 0.56, 0.0)
@@ -295,7 +304,7 @@ func _tick_sack(dt: float) -> void:
 		_rest = 0.5
 		_said_heavy = false
 		Sfx.play(&"sack_drop", _seat.global_position, -4.0, 1.4)
-		c.ride(_seat, Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO), &"loaf")
+		c.ride(_seat, Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO), &"sit")
 
 
 func _get_out(v: Vector3) -> void: if in_sack(): _cat().stunt.get_off(v if v != Vector3.ZERO else Vector3.UP * 2.6, &"")
@@ -313,6 +322,42 @@ func instead_of_present(r: int) -> bool:
 	_rest = 3.0
 	Toys.trick(&"sack", "Not a train", 20, n.sack.global_position)
 	return await n.step(0.8, r)
+
+
+## On his way he has lost toys. He picks them up, at most four, and a cat that takes the next one away has understood the game.
+func tidy(r: int) -> bool:
+	var he := n.he
+	he.my().stunt = &"back"
+	for i in 4:
+		_spilled.assign(_spilled.filter(func(p: Variant) -> bool: return is_instance_valid(p) and not p.is_broken and not p.carried and p.global_position.y < 0.15))
+		if _spilled.is_empty(): break
+		_spilled.sort_custom(func(a: Prop, b: Prop) -> bool: return a.global_position.distance_to(he.global_position) < b.global_position.distance_to(he.global_position))
+		var p := _spilled[0]
+		he.look(p)
+		if i == 0: he.say("Oh. The toys.")
+		if not await n.order(he.go_to.bind(n._beside(p.global_position, 0.42), &"tiptoe"), r, 15.0) and not n._may(r): return false
+		if not is_instance_valid(p) or p.carried or Vector2(p.global_position.x - he.global_position.x, p.global_position.z - he.global_position.z).length() > 0.9:
+			if is_instance_valid(p) and p.carried:
+				he.look(_cat())
+				he.say("That is for a child in Oslo.")
+				if not await n.step(1.4, r): return false
+			_spilled.erase(p)
+			continue
+		he.my().stunt = &""
+		he.crouch(50.0, 0.5)
+		he.reach("l", p, &"down")
+		if not await n.step(0.75, r): return false
+		if is_instance_valid(p) and not p.carried and p.global_position.distance_to(he.motion.hand_at(0)) < 0.7:
+			Secrets.away(p)
+			Sfx.play(&"cloth", he.motion.hand_at(0), -4.0)
+		_spilled.erase(p)
+		he.reach("l", he.global_transform * Vector3(-0.24, 0.92, -0.18), &"side")
+		he.crouch(0.0, 0.0)
+		if not await n.step(0.6, r): return false
+		he.let_go("l")
+	_spilled.clear()
+	he.look(null)
+	return n._may(r)
 
 
 # =====================================================================  biscuit and milk
@@ -444,9 +489,8 @@ class ListGrip extends CatGrips.Grip:
 	func begin(b: CatBite) -> void:
 		super(b)
 		trail = PaperTrail.begin((body as VisitorList).foot, at())
-		trail._mat = Mats.of("paper", Color(0.90, 0.83, 0.68))
-		trail._live.material_override = trail._mat
-		body = trail                             # his end of the list may go, this end belongs to the cat
+		body = trail
+		b.what = trail                           # his end of the list may go, this end belongs to the cat
 		Sfx.play(&"paper", at())
 		if VisitorNight.now: VisitorNight.now.jokes.tear.call_deferred()
 	func at() -> Vector3: return bite.mouth_at() if bite else (body as VisitorList).foot
@@ -591,11 +635,15 @@ func dot(r: int) -> bool:
 	he.my().stunt = &"reach_out"
 	he.pace = 1.5
 	Toys.trick(&"shh", "Him too", 30, he.global_position + Vector3.UP * 1.6)
+	n.free_hands()
+	var last := Vector3.INF
 	for i in 16:
 		var s := _spot()
 		if s == Vector3.INF: break
 		he.look(s)
-		he.go_to(n._beside(s, 0.45), &"tiptoe")
+		if last.distance_to(s) > 0.35 or not he.busy():
+			last = s
+			he.go_to(n._beside(s, 0.45), &"tiptoe")
 		if not await n.step(0.5, r): break
 	if r != n._run or not is_instance_valid(n.he): return false
 	he.pace = 1.0

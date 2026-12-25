@@ -248,8 +248,8 @@ func _cap() -> void:
 	await ticks(30)
 	var perch := cat.global_position.y
 	expect(perch > 0.6, "the cat sits on the back of the sofa, %.2f m high" % perch)
-	await until(func() -> bool: return n.he.motion.crouch.x > 0.25 or n.he.held("r") != null, 40.0)
-	await ticks(50)
+	await until(func() -> bool: return n.todo[0] == &"present_0" and n.he.motion.crouch.x > 0.25, 60.0)
+	await ticks(45)
 	var to := n.jokes.cap_at()
 	World.cam.yaw = atan2(cat.global_position.x - to.x, cat.global_position.z - to.z)
 	print("      cap %s, cat %s" % [to.snappedf(0.01), cat.global_position.snappedf(0.01)])
@@ -267,30 +267,32 @@ func _cap() -> void:
 	expect(cat.holding == n.jokes.cap and tricks.get(&"cap", 0) == 1, "it hangs in the mouth, Cap thief")
 	expect(not n.he.look_of().capped, "he is bald")
 	expect(await until(func() -> bool: return n.stage == &"chase", 3.0), "he comes after it")
-	await film("visitor_cap", 3.0, 8)
-	var said_before := said.size()
-	var far := 0.0
-	for k in 5:                                  # round the sofa
-		var c: Vector3 = [Vector3(-3.1, 0, 3.5), Vector3(-3.0, 0, 1.6), Vector3(-1.2, 0, 1.75), Vector3(0.4, 0, 1.7), Vector3(0.1, 0, 3.4)][k]
-		World.cam.yaw = atan2(cat.global_position.x - c.x, cat.global_position.z - c.z)
+	film("visitor_chase", 9.0)
+	var far := [0.0]
+	for k in 6:                                  # round the sofa, and once more
+		var c: Vector3 = [Vector3(-3.1, 0, 3.5), Vector3(-3.0, 0, 1.6), Vector3(-1.2, 0, 1.75), Vector3(-3.0, 0, 1.6), Vector3(-3.4, 0, 3.4), Vector3(-5.0, 0, 3.4)][k]
 		hold("forward")
 		hold("run")
 		await until(func() -> bool:
+			far[0] = maxf(far[0], n.he.speed)
 			World.cam.yaw = atan2(cat.global_position.x - c.x, cat.global_position.z - c.z)
 			return Vector2(cat.global_position.x - c.x, cat.global_position.z - c.z).length() < 0.4, 3.0)
-		far = maxf(far, n.he.speed)
-	release("run")
-	release("forward")
-	expect(far > 0.7, "on tiptoe with big steps, %.1f m/s" % far)
+		release("run")
+		release("forward")
+		await until(func() -> bool:
+			far[0] = maxf(far[0], n.he.speed)
+			return n.he.global_position.distance_to(cat.global_position) < 1.2, 4.0)
+	expect(far[0] > 0.7, "on tiptoe with big steps, %.1f m/s" % far[0])
 	expect(not n.alarm and n.noise < 0.7, "without a sound (%.2f)" % n.noise)
-	await film("visitor_chase", 6.0)
-	await stand(n.he.global_position + n.he.global_basis * Vector3(0.0, 0.02, -1.6), n.he.global_position)
+	expect(cat.holding == n.jokes.cap and n.jokes.thief, "a cat that runs keeps it")
+	await stand(Vector3(-4.6, 0.02, 3.5), n.he.global_position)
+	await until(func() -> bool: return n.he.global_position.distance_to(cat.global_position) < 1.3, 12.0)
 	press("mouth")
 	await ticks(30)
 	print("      holding %s" % cat.holding)
 	expect(await until(func() -> bool: return n.he.look_of().capped and n.stage == &"work", 26.0), "given back: he puts it on again (given %s)" % n.jokes.cap_back)
 	expect(n.jokes.cap_back and n.jokes.was_good(), "and that counts")
-	expect(await until(func() -> bool: return n.gave.size() >= 1 and n.todo.size() < 4, 60.0), "he goes on with his work")
+	expect(await until(func() -> bool: return n.gave.size() >= 1 and n.todo.size() < 5, 60.0), "he goes on with his work")
 
 
 ## In the sack, on his back, and out of it instead of a present.
@@ -316,7 +318,7 @@ func _sack() -> void:
 	expect(cat.global_position.y > 0.8, "the cat rides %.2f m above the floor" % cat.global_position.y)
 	await film("visitor_sack", 9.0, 12)
 	expect(await until(func() -> bool: return not n._on_back, 30.0), "he puts it down at the tree, the cat is still in it: %s" % n.jokes.in_sack())
-	expect(await until(func() -> bool: return "|".join(said).contains("no train"), 20.0), "That is no train")
+	expect(await until(func() -> bool: return "|".join(said).contains("no train"), 60.0), "That is no train")
 	await film("visitor_train", 4.0, 8)
 	expect(await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 6.0), "the cat stands on its paws")
 	expect(await until(func() -> bool: return n.gave.size() == 1, 30.0), "and then he finds a real present")
@@ -333,7 +335,7 @@ func _list() -> void:
 	hold("mouth")
 	await ticks(25)
 	expect(cat.bite.on and n.jokes.torn and tricks.get(&"list", 0) == 1, "the teeth have the end of the list")
-	World.cam.yaw = atan2(cat.global_position.x + 0.9, cat.global_position.z - 3.4)
+	World.cam.yaw = atan2(cat.global_position.x + 0.4, cat.global_position.z - 3.3)
 	hold("forward")
 	hold("run")
 	await film("visitor_tear", 3.0, 8)
@@ -353,9 +355,10 @@ func _present() -> void:
 	await ticks(60)
 	var p := n.jokes.gift
 	await stand(p.global_position + n._out_way() * 0.36, p.global_position)
-	await until(func() -> bool:
-		press("swat")
-		return n.jokes.gift_kind == "", 3.0)
+	await film("visitor_parcel", 0.1, 2)
+	for i in 4:
+		if n.jokes.gift_kind == "hat": await press("paw")
+		await ticks(40)
 	expect(n.jokes.gift_kind == "" and n.jokes.gift == null, "a paw opens it")
 	var sim := World.sim as Sim
 	expect(sim == null or sim.wear.head == "hat" and sim.unlocked.has("hat"), "the cat wears a red cap, and may choose it from now on")
@@ -368,7 +371,7 @@ func _present() -> void:
 	await ticks(20)
 	var marks := n.soot.laid.size()
 	await film("visitor_coal", 0.2, 2)
-	press("swat")
+	press("paw")
 	await film("visitor_coal", 2.5, 8)
 	await ticks(90)
 	expect(n.soot.laid.size() > marks + 3, "coal writes on the floor: %d marks" % (n.soot.laid.size() - marks))
