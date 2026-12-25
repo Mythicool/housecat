@@ -33,7 +33,11 @@ var _frame := 0
 var _age := 0                                   ## frames since the light changed suddenly (a lamp was switched, the clock jumped)
 var _nodes: Array = []                          ## [node, last transform]
 var _look := 0
-var _seen: PackedByteArray                      ## the green probes in normal memory, a few frames old
+var _room_means: Dictionary[int, float] = {}     ## shared by the camera and movers until the next readback
+var _seen: PackedByteArray:                     ## the green probes in normal memory, a few frames old
+	set(data):
+		_seen = data
+		_room_means.clear()
 var _asked := false
 
 
@@ -242,24 +246,29 @@ func brightness(p: Vector3, ahead: Vector3) -> float:
 			_asked = false)
 		_asked = e == OK
 		if e != OK: push_warning("Bounce: the card did not take the question, error %d" % e)
+	return _sample_brightness(p, ahead)
+
+
+func _sample_brightness(p: Vector3, ahead: Vector3) -> float:
 	if _seen.is_empty(): return 0.0
 	var room := -1
 	for i in ROOMS:
 		if RECT[i].grow(0.08).has_point(Vector2(p.x, p.z)): room = i
 	if room < 0 or p.y > TOP + 0.1: return -1.0
 	var g := GRID[room]
-	var sum := 0.0
-	var n := 0
-	for z in range(0, g.z, 2):
-		for x in range((z / 2) % 2, g.y, 2):
-			sum += _seen.decode_half(_place(g.x + x, 1 + (x + z) % 5, z))
-			n += 1
-	sum /= n
+	if not _room_means.has(room):
+		var sum := 0.0
+		var n := 0
+		for z in range(0, g.z, 2):
+			for x in range((z / 2) % 2, g.y, 2):
+				sum += _seen.decode_half(_place(g.x + x, 1 + (x + z) % 5, z))
+				n += 1
+		_room_means[room] = sum / n
 	var r := RECT[room]
 	var o := _place(g.x + _step(p.x - r.position.x, r.size.x, g.y), _step(p.y, TOP, CELLS.y), _step(p.z - r.position.y, r.size.y, g.z))
 	var m := maxf(_seen.decode_half(o), 1e-6)
 	var d := Vector3(_seen.decode_half(o + 2), _seen.decode_half(o + 4), _seen.decode_half(o + 6))
-	return sqrt(maxf(sum, 1e-6) * maxf(m + d.dot(ahead), m * 0.1))
+	return sqrt(maxf(_room_means[room], 1e-6) * maxf(m + d.dot(ahead), m * 0.1))
 
 
 static func _place(x: int, y: int, z: int) -> int:
