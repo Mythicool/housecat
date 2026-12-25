@@ -1,31 +1,37 @@
 class_name ClawMarks
 extends RefCounted
-## Scratches on sofas, posts and boxes: four torn lines, drawn once by code and laid on the surface as a decal. Scratching again at the same place makes the mark darker. At most MOST, then the oldest one moves.
+## Scratches on sofas, posts and boxes: four torn lines, drawn once by code and laid on the surface. Scratching again at the same place makes the mark darker. At most MOST, then the oldest one moves.
 
 const MOST := 24
 static var _pic: ImageTexture
-static var _list: Array[Decal] = []
+static var _sheet: PlaneMesh
+static var _list: Array[MeshInstance3D] = []
 
 
+## Browser: a sheet on the surface instead of a decal, see claw_mark.gdshader.
 static func add(at: Vector3, normal: Vector3) -> void:
 	_list = _list.filter(func(d: Variant) -> bool: return is_instance_valid(d))
 	for d in _list:
 		if d.global_position.distance_to(at) < 0.030:
-			d.albedo_mix = minf(d.albedo_mix + 0.13, 0.95)
+			d.material_override.set_shader_parameter("deep", minf(d.material_override.get_shader_parameter("deep") + 0.13, 0.95))
 			return
-	var d: Decal
+	var d: MeshInstance3D
 	if _list.size() >= MOST:
 		d = _list.pop_front()
 	else:
-		d = Decal.new()
-		d.texture_albedo = _draw()
-		d.size = Vector3(0.075, 0.07, 0.17)
-		d.cull_mask = 0xFFFFF & ~(World.SEE_CAT | World.SEE_HUMAN)
-		d.normal_fade = 0.4
-		d.distance_fade_enabled = true
-		d.distance_fade_begin = 5.0
+		if _sheet == null:
+			_sheet = PlaneMesh.new()
+			_sheet.size = Vector2(0.075, 0.17)
+			_sheet.subdivide_depth = 3
+		d = MeshInstance3D.new()
+		d.mesh = _sheet
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/props/claw_mark.gdshader")
+		m.set_shader_parameter("marks", _draw())
+		d.material_override = m
+		d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		World.props.add_child(d)
-	d.albedo_mix = 0.35
+	d.material_override.set_shader_parameter("deep", 0.35)
 	var down := (Vector3.DOWN + normal * normal.y).normalized()
 	var turn := Basis(normal, randf_range(-0.10, 0.10))
 	d.global_transform = Transform3D(turn * Basis(normal.cross(down), normal, down), at + Vector3(randf_range(-0.012, 0.012), randf_range(-0.05, 0.03), randf_range(-0.012, 0.012)))

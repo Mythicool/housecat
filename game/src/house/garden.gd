@@ -7,7 +7,7 @@ const GROUND := -0.38            ## the garden lies lower than the floor of the 
 const FEEDER := Vector3(-1.9, GROUND, 8.6)      ## the bird feeder, in front of the big window
 
 var snowfall := 0.10: set = set_snowfall       ## 0 none, 0.1 a few flakes from a clear sky, 0.5 soft snow, 1 thick
-var _flakes: Array[GPUParticles3D] = []
+var _flakes: Array[MeshInstance3D] = []
 var _window_mat: ShaderMaterial
 var _rng := RandomNumberGenerator.new()
 
@@ -366,45 +366,41 @@ func _evening() -> void:
 
 
 # =====================================================================  falling snow
+## Browser: no particles of the engine (they are worked out for seven seconds before the first picture), all of it happens in flake.gdshader.
 func _snow_in_the_air() -> void:
-	var out := GPUParticlesCollisionBox3D.new()       # no flakes inside of the house
-	out.size = Vector3(Plan.BOUNDS.size.x + Plan.OUTER * 2.0, 4.0, Plan.BOUNDS.size.y + Plan.OUTER * 2.0)
-	out.position.y = 1.4
-	add_child(out)
-	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/house/flake.gdshader")
-	var q := QuadMesh.new()
-	q.size = Vector2(0.022, 0.022)
-	q.material = m
-	for b: Array in [[Vector3(-1.0, 2.6, 10.4), Vector3(13, 3.2, 4.8), 2600], [Vector3(-10.4, 2.6, 0), Vector3(3.3, 3.2, 6), 1100], [Vector3(10.4, 2.6, 0), Vector3(3.3, 3.2, 6), 1100], [Vector3(0, 2.6, -8.8), Vector3(9, 3.2, 3.2), 1100]]:
-		var g := GPUParticles3D.new()
+	var r := RandomNumberGenerator.new()
+	r.seed = 24
+	for b: Array in [[Vector3(-1.0, 2.6, 10.4), Vector3(13, 3.2, 4.8), 2600], [Vector3(-10.4, 2.6, 0), Vector3(3.1, 3.2, 6), 1100], [Vector3(10.4, 2.6, 0), Vector3(3.1, 3.2, 6), 1100], [Vector3(0, 2.6, -8.8), Vector3(9, 3.2, 3.0), 1100]]:
+		var v := PackedVector3Array()
+		var c := PackedColorArray()
+		var uv := PackedVector2Array()
+		var ids := PackedInt32Array()
+		for i: int in b[2]:
+			var at := Vector3(r.randf_range(-1, 1), r.randf_range(-1, 1), r.randf_range(-1, 1))
+			var luck := Color(r.randf(), r.randf(), r.randf(), r.randf())
+			for q: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:
+				v.append(at)
+				c.append(luck)
+				uv.append(q)
+			for k: int in [0, 1, 2, 0, 2, 3]: ids.append(i * 4 + k)
+		var a := []
+		a.resize(Mesh.ARRAY_MAX)
+		a[Mesh.ARRAY_VERTEX] = v
+		a[Mesh.ARRAY_COLOR] = c
+		a[Mesh.ARRAY_TEX_UV] = uv
+		a[Mesh.ARRAY_INDEX] = ids
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/house/flake.gdshader")
+		m.set_shader_parameter("box", b[1])
+		var g := MeshInstance3D.new()
 		g.name = "Flakes"
+		g.mesh = mesh
+		g.material_override = m
 		g.position = b[0]
-		g.amount = b[2]
-		g.lifetime = 7.0
-		g.preprocess = 7.0
-		g.fixed_fps = 0
-		g.interpolate = false
-		g.visibility_aabb = AABB(-b[1] - Vector3.ONE * 2.0, (b[1] + Vector3.ONE * 2.0) * 2.0)
+		g.custom_aabb = AABB(-b[1] - Vector3.ONE * 2.0, (b[1] + Vector3.ONE * 2.0) * 2.0)
 		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var p := ParticleProcessMaterial.new()
-		p.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-		p.emission_box_extents = b[1]
-		p.direction = Vector3(0.3, -1, 0.1)
-		p.spread = 12.0
-		p.initial_velocity_min = 0.45
-		p.initial_velocity_max = 0.85
-		p.gravity = Vector3.ZERO
-		p.scale_min = 0.5
-		p.scale_max = 1.3
-		p.collision_mode = ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT
-		p.turbulence_enabled = true
-		p.turbulence_noise_strength = 0.35
-		p.turbulence_noise_scale = 3.0
-		p.turbulence_influence_min = 0.03
-		p.turbulence_influence_max = 0.08
-		g.process_material = p
-		g.draw_pass_1 = q
 		add_child(g)
 		_flakes.append(g)
 
@@ -413,5 +409,5 @@ func set_snowfall(v: float) -> void:
 	snowfall = clampf(v, 0.0, 1.0)
 	if World.light: World.light.overcast = smoothstep(0.2, 0.7, snowfall)
 	for g in _flakes:
-		g.amount_ratio = snowfall
-		g.emitting = snowfall > 0.01
+		g.material_override.set_shader_parameter("amount", snowfall)
+		g.visible = snowfall > 0.01

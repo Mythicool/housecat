@@ -61,6 +61,7 @@ static func _make(kind: StringName, o: Dictionary) -> Look:
 
 ## A lamp draws every material of a thing again for its shadow. One plain mesh for all of them is enough. Glass throws none.
 static func _shade(k: Kit, l: Look) -> ArrayMesh:
+	if World.web: return null              # no lamp throws a shadow by drawing there
 	var v := PackedVector3Array()
 	var tri := PackedVector3Array()
 	var parts := 0
