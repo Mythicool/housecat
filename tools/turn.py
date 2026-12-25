@@ -9,8 +9,8 @@ First come, first served, for each kind on its own: a test with a window that wa
 import ctypes, os, shutil, subprocess, sys, time
 from ctypes import wintypes as w
 
-# Which places a kind may use, the best one first. At most five games at once: the computer has 4 cores.
-PLACES = {"window": "321", "blind": "453", "bench": "12", "quiet": ""}
+# Which places a kind may use, the best one first. At most four games at once: a fifth one was tried on 24 Dec 2026, all together were no faster (4 cores), and the page file grew by 4 GB in half an hour.
+PLACES = {"window": "321", "blind": "43", "bench": "12", "quiet": ""}
 K = ctypes.WinDLL("kernel32", use_last_error=True)
 K.OpenProcess.restype = w.HANDLE
 K.CreateToolhelp32Snapshot.restype = w.HANDLE
@@ -151,7 +151,8 @@ class Turns:
                     a -= int(read(os.path.join(d, "need")) or 2900) * 2 // 3
             except (OSError, ValueError):
                 pass
-        return a >= need + (700 if self.tests() else 300) and c >= 250
+        others = self.tests()      # they still grow, and Chrome and the agents live beside them. One test alone may always run, or the whole night waits for a full drive
+        return a >= need + (2000 if others else 300) and c >= (1200 if others else 250)
 
     def why_not(self, kind, need, ticket):
         """(reason to wait or None, free places)"""
