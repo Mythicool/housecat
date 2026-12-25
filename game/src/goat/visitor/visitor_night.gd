@@ -11,7 +11,7 @@ extends Node
 signal beat
 
 const FROM := 21.5
-const EMBERS := 0.13             ## of the fire that he has put out: a little light for his boots
+const EMBERS := 0.24             ## of the fire that he has put out: a little light for his boots
 const MOST := 290.0              ## seconds from his first boot to his last crawl
 const LAST := 365.0              ## whatever happens: then he is gone
 const PATIENCE := 180.0          ## he hangs there. Then he falls out by himself
@@ -418,9 +418,9 @@ func _night_light(on: bool) -> void:
 ## The clock puts them out at eleven, but tonight they stay.
 func _small_lamps() -> void:
 	var l := World.light as HouseLight
-	if l and not l.has_mood(WHO): l.mood(WHO, NIGHT, 0.75, 0.0)          # the end of a charm or a page takes it away with all the others
+	if l and not l.has_mood(WHO): l.mood(WHO, NIGHT, 0.62, 0.0)          # the end of a charm or a page takes it away with all the others
 	if l and not (World.sim and (World.sim as Sim).director.is_on(&"power_cut")):
-		for id: Array in [[&"fir", 1.0], [&"table_lamp", 0.5], [ROOF_LAMP, 0.06]]: if l.lamps.has(id[0]) and not l.is_on(id[0]): l.switch(id[0], true, id[1])
+		for id: Array in [[&"fir", 1.0], [&"table_lamp", 0.5], [&"floor_lamp", 0.20], [ROOF_LAMP, 0.06]]: if l.lamps.has(id[0]) and not l.is_on(id[0]): l.switch(id[0], true, id[1])
 
 
 ## A cat that sleeps hears bells before everybody else.
@@ -1126,6 +1126,7 @@ func _present(r: int, nr: int) -> bool:
 	Sfx.play(&"sack_drag", SACK_SPOT, 0.0, 1.3)
 	var p := VisitorThings.present(Transform3D(Basis(Vector3.UP, 0.3), SACK_SPOT + Vector3.UP * 0.62), nr)
 	gave.append(p)
+	p.add_collision_exception_with(he.solid)          # his big boots do not kick it through the room
 	he.hands.grab(1, p)
 	he.hands.take_up(1)
 	he.crouch(0.0, 0.0)

@@ -581,7 +581,8 @@ func _open() -> void:
 		if not s.unlocked.has("hat"): s.unlocked.append("hat")
 		s.wear.head = "hat"
 		s.dress()
-		Bus.unlocked.emit(&"hat", Gifts.LIST["hat"])
+		var hud: Variant = World.ui.get("hud") if World.ui else null
+		if hud and hud.get("_news") is Array: hud._news.append(["For you", "a cap like his. It fits"])          # not from Robin
 	else: Gifts.dress(&"none", &"hat")
 	_cat().acts.stop()
 	Toys.trick(&"cap", "One of your own", 50, at)
