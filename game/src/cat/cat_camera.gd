@@ -110,7 +110,7 @@ func _ready() -> void:
 	Bus.state_changed.connect(_on_state)
 	fov = Cfg.v("video/fov")
 	Bus.human_slipped.connect(func(_c: StringName, _d: Array, _p: Vector3) -> void: look_also(World.human, 2.2))
-	Bus.charm_changed.connect(func(id: StringName, on: bool) -> void: if on and id == &"thunder": look_also(World.human, 1.8))
+	Bus.charm_changed.connect(func(id: StringName, on: bool) -> void: if id == (&"thunder" if on else &"static"): look_also(World.human, 1.8))          # the meow, or the ZAP that ends the static fur
 	Bus.human_reacted.connect(func(kind: StringName, _about: Node) -> void:
 		if not kind in REACTIONS or World._time - _star_last < 12.0: return          # now and then, or the picture breathes all day
 		look_also(World.human, 1.6))
@@ -397,7 +397,7 @@ func _through_leaves(a: Vector3, b: Vector3) -> bool:
 		if a.distance_squared_to(foot) > 16.0 and b.distance_squared_to(foot) > 16.0: continue
 		for i in 9:
 			var p := a.lerp(b, i / 9.0) - foot
-			var wide := lerpf(0.56, 0.05, clampf((p.y - 0.3) / 1.6, 0.0, 1.0)) if plant == 0 else 0.62
+			var wide := lerpf(0.56, 0.05, clampf((p.y - 0.3) / 1.6, 0.0, 1.0)) if plant == 0 else 0.85
 			if p.y > 0.3 and p.y < 1.9 and p.x * p.x + p.z * p.z < wide * wide: return true
 	return false
 
@@ -422,7 +422,7 @@ func _taste(dt: float) -> void:
 	_taste_yaw = INF
 	if cat.mode == Cat.Mode.FLOP:
 		steep = 0.46
-		if cat.bite.on: far_ = 0.15
+		if cat.bite.on: far_ = -0.25                          # towed: near enough to see the teeth
 	elif cat.mode == Cat.Mode.RIDE and is_instance_valid(cat.stunt.on):
 		if cat.stunt.on is SwivelChair:
 			steep = 0.72
@@ -467,6 +467,13 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		_trouble = 0.0
 		_swing = 0.0
 		return
+	if _to_yaw != INF and _boom < 0.2 and cat.mode == Cat.Mode.FLOP:          # on the way it got stuck below a shelf: the rest of the way at once, or another side
+		if _room_for(pivot, -_dir(_to_yaw, _to_pitch), want) > CRAMPED:
+			_cut_to(_to_yaw, _to_pitch, pivot, want)
+		else:
+			_hold = 0.0
+			_trouble = 1.0
+		_to_yaw = INF
 	if walks and _to_yaw != INF and absf(angle_difference(yaw, _to_yaw)) > 0.02: _to_yaw = INF
 	if _to_yaw != INF and _to_time < 1.0 and not walks:              # the cat was dragged on, and the side that was good is none any more
 		_stuck = _stuck + dt if _boom < 0.3 or _shows(global_position) < 0.4 else 0.0
@@ -489,7 +496,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	var bad := good < 0.5 or _boom < CRAMPED - 0.03
 	_trouble = _trouble + dt if bad else maxf(_trouble - dt * 2.0, 0.0)
 	if _search < 0:
-		if _hold > 0.0 or _trouble < (0.13 if walks else 0.07): return
+		if _hold > 0.0 or _trouble < _patience(walks): return
 		_search = 0
 		_found = [_worth(pivot, yaw, pitch, _boom, good) + 0.22, INF, 0.0]
 	if cat.mode == Cat.Mode.FLOP:                             # it slides on while the eye is on its way
@@ -512,13 +519,27 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	_hold = 0.4 if cat.mode == Cat.Mode.FLOP or walks else 1.6                 # who sits there does not want a view that wanders to and fro
 	if _found[1] == INF: return
 	_trouble = 0.0
-	if _boom < 0.2 and not walks:                             # there is nothing in the picture but boards: no way round, straight there
-		yaw = wrapf(_found[1], -PI, PI)
-		pitch = _found[2]
-		_climb = pitch
-		_borrowed = true
+	if _boom < 0.2 and (cat.mode == Cat.Mode.FLOP or cat.acts.is_still() or _boom < 0.1):                             # there is nothing in the picture but boards: no way round, straight there
+		_cut_to(_found[1], _found[2], pivot, want)
 	else: _go_to(wrapf(_found[1], -PI, PI), _found[2], 1.3)
 	if not walks and cat.roof < 0.6 and cat.mode != Cat.Mode.LEAP: _peek = 1.0
+
+
+## Straight to a view, only when there is nothing in the picture now.
+func _cut_to(y: float, p: float, pivot: Vector3, want: float) -> void:
+	yaw = wrapf(y, -PI, PI)
+	pitch = p
+	_climb = p
+	_borrowed = true
+	_boom = _room_for(pivot, -_dir(yaw, p), want)
+	_hard = _boom
+
+
+## Seconds before the eye helps itself. Who stands on their paws is about to run, and "forward" must not become the wall behind them.
+func _patience(walks: bool) -> float:
+	if walks: return 0.13
+	if cat.mode != Cat.Mode.GROUND: return 0.07
+	return 0.25 if cat.acts.is_still() or _boom < 0.1 else 0.8          # less than 0.1: the eye sits in the fur and sees nothing at all
 
 
 ## How good a view is: the cat is seen, there is room, and it is not far from the view that the player has now.

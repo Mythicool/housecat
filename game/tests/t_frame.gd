@@ -18,7 +18,8 @@ var rows: Array[Dictionary] = []
 var _rest := 0.0                 ## seconds that are not judged, after the test has put the cat somewhere
 var _jump_was := Vector3.INF
 var _joke: Callable              ## func() -> Node3D: what the joke of this act is about, or null
-var _joke_layer := 0
+var _us := 0                   ## microseconds that the script of the camera took, all together
+var _us_n := 1
 
 
 func go() -> void:
@@ -63,6 +64,7 @@ func go() -> void:
 		if World.args.has("all") and not log_.film.is_empty(): paste("frame_" + act, (log_.film as Array[Image]).slice(0, 48), 8)
 		if _judge(log_, r): good += 1
 	if not worst.is_empty(): paste(World.arg("name", "frame_worst"), worst, 4)
+	print("  the camera takes %.2f ms in a picture, the papers %.2f ms" % [_us / 1000.0 / _us_n, (World.ui as Ui).hud.cost_usec / 1000.0 if World.ui else 0.0])
 	expect(good >= ceili(list.size() * 0.9), "%d of %d acts are seen" % [good, list.size()])
 
 
@@ -120,6 +122,8 @@ func _watch(going: Array, l: Dictionary) -> void:
 		if cat.global_position.distance_to(_jump_was) > 0.7: _rest = maxf(_rest, 0.35)             # the test has put it there
 		_jump_was = cat.global_position
 		_rest -= dt
+		_us += cam.cost_usec
+		_us_n += 1
 		var angle := rad_to_deg(way.get_rotation_quaternion().angle_to(cam.global_basis.get_rotation_quaternion()))
 		if _rest <= 0.0:
 			if cam._quiet > 0.1: l.turn = maxf(l.turn, angle / dt)
@@ -359,7 +363,8 @@ func _act_slip() -> String:
 func _hide(at: Vector3) -> String:
 	if at == Vector3.INF: return "no place found"
 	await stand(at, 0.0)
-	await secs(3.0)
+	_rest = 1.3                                  # a second of patience for somebody who stands on their paws
+	await secs(3.6)
 	return ""
 
 
