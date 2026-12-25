@@ -167,6 +167,30 @@ const VIEWS := {
 	"suds": [Vector3(-3.888, 1.057, -4.624), Vector3(-3.883, 1.025, -4.937), 40.0],
 	"wires": [Vector3(-2.195, 1.195, -4.62), Vector3(-2.397, 1.025, -4.906), 32.0],
 	"crock": [Vector3(-5.834, 1.306, -4.15), Vector3(-6.248, 1.04, -4.815), 37.0],
+	"snags": [Vector3(-0.026, 0.318, 1.705), Vector3(-0.158, 0.359, 2.061), 49.0],
+	"rail": [Vector3(-0.725, 0.105, 1.617), Vector3(-0.329, 0.173, 2.171), 41.0],
+	"velvet": [Vector3(-1.52, 0.786, 1.705), Vector3(-1.2, 0.609, 2.514), 47.0],
+	"studs": [Vector3(-5.669, 0.282, 2.296), Vector3(-5.186, 0.353, 2.17), 46.0],
+	"hide": [Vector3(-4.98, 0.813, 2.48), Vector3(-4.508, 0.645, 2.009), 44.0],
+	"wool": [Vector3(1.57, 1.51, 1.48), Vector3(2.14, 1.625, 1.76), 32.0],
+	"lapel": [Vector3(1.57, 1.75, 2.49), Vector3(2.135, 1.575, 2.3), 34.0],
+	"cuffs": [Vector3(1.54, 0.86, 1.83), Vector3(2.1, 1.125, 2.145), 40.0],
+	"clasp": [Vector3(1.42, 1.39, 2.86), Vector3(2.005, 1.228, 2.56), 33.0],
+	"hems": [Vector3(1.58, 0.37, 2.66), Vector3(2.09, 1.25, 2.12), 57.0],
+	"bar": [Vector3(-4.455, 0.24, -2.06), Vector3(-4.46, 0.493, -1.1), 58.0],
+	"recipes": [Vector3(-4.25, 0.734, -1.484), Vector3(-4.105, 0.852, -1.112), 40.0],
+	"bowls": [Vector3(-4.435, 0.33, -1.463), Vector3(-4.445, 0.336, -1.026), 68.0],
+	"pantry": [Vector3(-6.164, 0.216, -1.971), Vector3(-6.136, 0.226, -1.218), 42.0],
+	"cookbooks": [Vector3(-5.736, 1.012, -1.76), Vector3(-5.937, 0.958, -1.326), 38.0],
+	"radio": [Vector3(-6.117, 1.368, -2.085), Vector3(-6.134, 1.335, -1.232), 36.0],
+	"tuner": [Vector3(-6.243, 1.324, -1.515), Vector3(-6.343, 1.299, -1.254), 33.0],
+	"aerial": [Vector3(-6.47, 1.53, -1.443), Vector3(-6.38, 1.365, -1.216), 37.0],
+	"shelving": [Vector3(-6.205, 0.214, -1.935), Vector3(-6.154, 0.81, -1.235), 80.0],
+	"carafe": [Vector3(-5.965, 1.48, -1.696), Vector3(-5.852, 1.323, -1.25), 38.0],
+	"onions": [Vector3(-6.155, 0.419, -1.855), Vector3(-6.135, 0.214, -1.229), 44.0],
+	"underlay": [Vector3(-1.744, 0.092, 1.953), Vector3(-1.11, 0.136, 2.598), 59.0],
+	"buttons": [Vector3(-0.896, 0.923, 1.697), Vector3(-0.78, 0.583, 2.47), 40.0],
+	"twill": [Vector3(1.683, 1.38, 2.019), Vector3(2.144, 1.336, 1.905), 30.0],
 }
 
 
@@ -329,7 +353,47 @@ func _check_piano() -> void:
 	expect(count == 88, "all 88 keys move and return independently (%d passed)" % count)
 
 
+func _check_upholstery() -> void:
+	var living: Script = load("res://src/house/rooms/living.gd")
+	for id: StringName in [&"sofa", &"armchair"]:
+		var at: Transform3D = living.place(id)
+		var height := LivingSofa.FREE + 0.297 if id == &"sofa" else 0.46
+		var point := at * Vector3(0, height, -0.10)
+		var hit := World.ray(point + Vector3.UP * 0.08, point - Vector3.UP * 0.05, World.L_FURNITURE)
+		var bounce := 0.95 if id == &"sofa" else 0.9
+		expect(not hit.is_empty() and point.distance_to(hit.position) < 0.001 and is_equal_approx(float(hit.collider.get_meta("bounce", 0.0)), bounce), "%s cushions the landing at %.3f m" % [id, height])
+	var sofa: Transform3D = living.place(&"sofa")
+	for i in 2:
+		var x := (i - 0.5) * (LivingSofa.WIDE - LivingSofa.ARM)
+		var hit := World.ray(sofa * Vector3(x, 0.36, -0.56), sofa * Vector3(x, 0.36, -0.39), World.L_FURNITURE)
+		if not expect(not hit.is_empty() and hit.collider.has_meta("scratch") and hit.collider.has_meta("claws"), "sofa corner %d can be scratched" % i): continue
+		var claws: Array = hit.collider.get_meta("claws")
+		var velvet := claws[0] as ShaderMaterial
+		var before: Array = velvet.get_shader_parameter("claw").duplicate()
+		LivingSofa.scratch(hit.collider, 0.01)
+		var now: Array = velvet.get_shader_parameter("claw")
+		velvet.set_shader_parameter("claw", before)
+		expect(claws[1] == i and is_equal_approx(now[i].w, minf(1.0, before[i].w + 0.01)) and now[1 - i] == before[1 - i], "only the touched corner changes")
+	var path := World.ray(sofa * Vector3(0, 0.11, -0.54), sofa * Vector3(0, 0.11, 0.54), World.L_FURNITURE)
+	expect(path.is_empty(), "the cat still fits beneath the sofa")
+
+
+func _check_pantry() -> void:
+	for y: float in KitchenPlaces.BOARDS:
+		var point := KitchenPlaces.SHELF * Vector3(0.034, y, 0.299)
+		var board := World.ray(point + Vector3.UP * 0.09, point - Vector3.UP * 0.03, World.L_FURNITURE)
+		expect(not board.is_empty() and point.distance_to(board.position) < 0.001, "open shelf has a clear front edge at %.2f m" % y)
+	var rim := KitchenPlaces.BAR * Vector3(0.15, KitchenPlaces.BAR_TOP, 0.24)
+	var bar := World.ray(rim + Vector3.UP * 0.05, rim - Vector3.UP * 0.05, World.L_FURNITURE)
+	expect(not bar.is_empty() and rim.distance_to(bar.position) < 0.001, "the oak overhang is still a landing")
+	var radio := KitchenPlaces.SHELF * Vector3(0.24, KitchenPlaces.BOARDS[3] + 0.17, 0.15)
+	var top := World.ray(radio + Vector3.UP * 0.05, radio - Vector3.UP * 0.05, World.L_FURNITURE)
+	expect(not top.is_empty() and radio.distance_to(top.position) < 0.001, "the radio still supports a paw")
+
+
 func _check_landings(views: PackedStringArray) -> void:
+	if views.has("velvet") or views.has("snags"): _check_upholstery()
+	if views.has("bar") or views.has("shelving"): _check_pantry()
 	if views.has("keys"): _check_piano()
 	if views.has("bench"):
 		for y: float in [0.068, 0.275, 0.5]:
@@ -363,6 +427,12 @@ func _check_surfaces(views: PackedStringArray) -> void:
 		var guard := World.ray(Vector3(-6.0, 0.30, 3.14), Vector3(-6.5, 0.30, 3.14), World.L_FURNITURE)
 		expect(not guard.is_empty() and guard.collider.name == &"TooHot", "the firebox still blocks the cat")
 	if views.has("pegs"):
+		var ledge := HallParts.COATS * Vector3(0.24, 1.94, 0.14)
+		var top := World.ray(ledge + Vector3.UP * 0.05, ledge - Vector3.UP * 0.05, World.L_FURNITURE)
+		expect(not top.is_empty() and ledge.distance_to(top.position) < 0.001, "the oak shelf above the coats remains solid")
+		var bag := HallParts.COATS * Vector3(0.47, 1.3025, 0.3)
+		var flap := World.ray(bag + Vector3.UP * 0.05, bag - Vector3.UP * 0.05, World.L_FURNITURE)
+		expect(not flap.is_empty() and bag.distance_to(flap.position) < 0.001, "the satchel keeps its contact height")
 		var scarf := World.house.get_node_or_null("Hall/Build/LongScarf") as Node3D
 		if expect(scarf != null, "the long scarf hangs from the rail"):
 			expect(scarf.is_in_group("climbable") and scarf.has_meta("scratch"), "the scarf can be climbed and scratched")
@@ -383,11 +453,43 @@ func _position_lid(raised: bool) -> void:
 	expect(lid.amount > 0.98 if raised else lid.amount < 0.02, "bath lid lifts clear" if raised else "bath lid closes again")
 
 
+## Check the triangles the lamps see, independent of the physics shapes.
+## Limit GPU readback to --geometry and to cells crossing the short segment.
+func _casts(cells: Array[MeshInstance3D], a: Vector3, b: Vector3) -> bool:
+	for cell in cells:
+		var start := cell.to_local(a)
+		var end := cell.to_local(b)
+		if cell.get_aabb().intersects_segment(start, end) == null: continue
+		var points := cell.mesh.get_faces()
+		for i in range(0, points.size(), 3):
+			if Geometry3D.segment_intersects_triangle(start, end, points[i], points[i + 1], points[i + 2]) != null:
+				return true
+	return false
+
+
+func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
+	if room == "Living":
+		var living: Script = load("res://src/house/rooms/living.gd")
+		for id: StringName in [&"sofa", &"armchair"]:
+			var frame: Transform3D = living.place(id)
+			expect(_casts(cells, frame * Vector3(0.045, 0.56, -0.11), frame * Vector3(0.045, 0.40, -0.11)), "%s seat casts a shadow" % id)
+			expect(not _casts(cells, frame * Vector3(0.045, 0.10, 0.49), frame * Vector3(0.045, 0.10, -0.49)), "light passes under the %s" % id)
+	elif room == "Kitchen":
+		var bar := KitchenPlaces.BAR * Vector3(0.15, KitchenPlaces.BAR_TOP, 0.24)
+		expect(_casts(cells, bar + Vector3.UP * 0.04, bar - Vector3.UP * 0.04), "the bar overhang casts a shadow")
+		var radio := KitchenPlaces.SHELF * Vector3(0.24, KitchenPlaces.BOARDS[3] + 0.083, 0.15)
+		expect(_casts(cells, radio + Vector3.BACK * 0.11, radio), "the radio cabinet casts a shadow")
+	elif room == "Hall":
+		for x: float in [-0.34, 0.20, 0.47]:
+			var rail := HallParts.COATS
+			expect(_casts(cells, rail * Vector3(x, 1.21, 0.43), rail * Vector3(x, 1.21, 0.045)), "the item at %.2f on the coat rail casts a shadow" % x)
+
+
 ## Count the actual room cells after the static meshes have been batched.
 ## Each triangle is counted once here, before culling and the lamps' passes.
 func _geometry() -> void:
 	for room in ["Kitchen", "Living", "Hall"]:
-		var cells := 0
+		var cells: Array[MeshInstance3D] = []
 		var faces := 0
 		var largest: Array[Array] = []
 		var root := World.house.get_node(room)
@@ -399,13 +501,14 @@ func _geometry() -> void:
 				var indices := mesh.surface_get_array_index_len(s)
 				count += (indices if indices > 0 else mesh.surface_get_array_len(s)) / 3
 			if part.get_parent() == root and String(part.name).begins_with("RoomShadow"):
-				cells += 1
+				cells.append(part)
 				faces += count
 			elif part.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
 				largest.append([count, root.get_path_to(part)])
 		largest.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
-		print("GEOMETRY %s static shadow cells %d triangles %d, largest visible meshes %s" % [room, cells, faces, largest.slice(0, 8)])
-		expect(cells > 0 and faces > 0, "%s has batched shadows" % room)
+		print("GEOMETRY %s static shadow cells %d triangles %d, largest visible meshes %s" % [room, cells.size(), faces, largest.slice(0, 8)])
+		expect(not cells.is_empty() and faces > 0, "%s has batched shadows" % room)
+		_check_shadows(room, cells)
 
 
 func go() -> void:

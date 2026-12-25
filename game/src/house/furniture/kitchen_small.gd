@@ -643,28 +643,106 @@ static func boards(k: Kit, tint := Color.WHITE) -> void:
 
 
 static func radio(k: Kit, tint := Color.WHITE) -> void:
+	# Edge of the walnut cabinet, inset brass surround and bakelite fascia.
 	k.extrude(Kit.round_rect(0.27, 0.139, 0.017), 0.098, Vector3(0, 0.0825, 0), P.m(k, &"walnut", tint), 0.004)
-	k.extrude(Kit.round_rect(0.251, 0.117, 0.012), 0.002, Vector3(0, 0.082, -0.049), P.m(k, &"brass"), 0.0004)
-	k.extrude(Kit.round_rect(0.243, 0.109, 0.009), 0.0015, Vector3(0, 0.082, -0.05), P.m(k, &"cotton", Color(0.42, 0.36, 0.26)), 0.0003)
-	k.cylinder(0.034, 0.003, Kit.put(0.069, 0.09, -0.051, 0, 90), P.m(k, &"brass"))
-	k.cylinder(0.03, 0.001, Kit.put(0.069, 0.09, -0.054, 0, 90), P.m(k, &"plastic", Color(0.77, 0.69, 0.49)))
-	for i in 7:
-		var a: float = PI * (0.15 + i * 0.7 / 6.0)
-		k.box(Vector3(0.001, 0.004, 0.0004), Kit.put(0.069 + cos(a) * 0.023, 0.09 + sin(a) * 0.023, -0.0553, 0, 0, rad_to_deg(a) - 90), P.m(k, &"brass"), 0.0001)
-	k.box(Vector3(0.0012, 0.022, 0.0005), Kit.put(0.073, 0.098, -0.0558, 0, 0, -28), P.m(k, &"black_metal"), 0.0002)
-	for x: float in [0.043, 0.096]:
-		k.cylinder(0.011, 0.008, Kit.put(x, 0.044, -0.05, 0, 90), P.m(k, &"brass"))
-		k.box(Vector3(0.001, 0.006, 0.0004), Vector3(x, 0.047, -0.0583), P.m(k, &"black_metal"), 0.0001)
-	for x: float in [-0.105, 0.105]:
-		k.box(Vector3(0.022, 0.013, 0.061), Vector3(x, 0.0065, 0), P.m(k, &"rubber", Color(0.025, 0.025, 0.025)), 0.003)
-		k.box(Vector3(0.014, 0.003, 0.019), Vector3(x * 0.72, 0.152, 0), P.m(k, &"brass"), 0.001)
-		k.cylinder(0.002, 0.001, Vector3(x * 0.72, 0.1535, 0), P.m(k, &"brass"), 0.0002)
+	k.extrude(Kit.round_rect(0.251, 0.117, 0.012), 0.003, Vector3(0, 0.082, -0.049), P.brass(k), 0.0007)
+	k.extrude(Kit.round_rect(0.245, 0.111, 0.010), 0.002, Vector3(0, 0.082, -0.0505), P.m(k, &"plastic", Color("25443e")), 0.00065)
+	_radio_grille(k)
+	_radio_dial(k)
+	for side: float in [-1.0, 1.0]:
+		var x := 0.067 + 0.025 * side
+		# Turn the two controls towards the listener (-Z). A dark milled
+		# rim surrounds the ivory inset and its offset indicator.
+		var knob := Kit.put(x, 0.043, -0.051, 0, -90)
+		k.lathe([[0.009, 0], [0.012, 0.0004], [0.012, 0.002], [0.009, 0.002]], knob, P.brass(k), 0.0, 24)
+		k.lathe([[0.01, 0.0015], [0.01, 0.011], [0.009, 0.012], [0, 0.012]], knob, P.dark(k), 0.0, 24)
+		for i in 20:
+			var a := TAU * i / 20.0
+			k.box(Vector3(0.00135, 0.0068, 0.00065), knob * Kit.put(0.01 * sin(a), 0.0065, 0.01 * cos(a), rad_to_deg(a)), P.m(k, &"plastic", Color("4d4338")), 0.0)
+		k.lathe([[0.008, 0.0118], [0.008, 0.0125], [0.007, 0.0135], [0, 0.0135]], knob, P.enamel(k), 0.0, 24)
+		var index := Kit.put(x, 0.043, -0.0646, 0, 0, -14.0 + 27.0 * side)
+		k.box(Vector3(0.0011, 0.0054, 0.0003), index * Kit.put(0, 0.004, 0), P.dark(k), 0.0)
+		for i in 9:
+			var angle := deg_to_rad(-105.0 + i * 26.25)
+			k.box(Vector3(0.00065, 0.0014, 0.0002), Kit.put(x - 0.0133 * sin(angle), 0.043 + 0.0133 * cos(angle), -0.0516, 0, 0, rad_to_deg(angle)), P.brass(k), 0.0)
+		k.box(Vector3(0.022, 0.013, 0.061), Vector3(0.105 * side, 0.0065, 0), P.m(k, &"rubber", Color("302923")), 0.0025)
+		k.box(Vector3(0.018, 0.004, 0.022), Vector3(0.076 * side, 0.153, 0), P.brass(k), 0.001)
+		k.cylinder(0.0023, 0.0024, Vector3(0.076 * side, 0.155, 0), P.brass(k), 0.0004)
+		k.box(Vector3(0.0035, 0.0004, 0.0006), Kit.put(0.076 * side, 0.1574, 0, 34 * side), P.dark(k), 0.0)
 	var handle := func(u: float, v: float) -> Vector3:
-		return Vector3(lerpf(-0.076, 0.076, u), 0.154 + 0.016 * sin(PI * u), (v - 0.5) * 0.016)
-	k.sheet(20, 2, handle, Kit.HERE, P.m(k, &"paper", Color(0.18, 0.09, 0.038)), Vector2(0.16, 0.016), 0.002)
-	k.sphere(0.005, Vector3(-0.108, 0.155, 0.032), P.m(k, &"chrome"), 16)
-	k.tube([Vector3(-0.108, 0.155, 0.032), Vector3(0.104, 0.157, 0.032)], [0.0022, 0.0012], Kit.HERE, P.m(k, &"chrome"), false, 1, 8)
-	k.sphere(0.002, Vector3(0.104, 0.157, 0.032), P.m(k, &"chrome"), 12)
+		return Vector3(lerpf(-0.08, 0.08, u), 0.154 + 0.015 * pow(maxf(0.0, sin(PI * clampf((u - 0.06) / 0.88, 0.0, 1.0))), 1.2), (v - 0.5) * 0.016)
+	k.sheet(24, 1, handle, Kit.HERE, P.m(k, &"leather", Color("99522c")), Vector2(0.16, 0.016), 0.002)
+	for z: float in [0.14, 0.86]:
+		for i in range(2, 22):
+			var a: Vector3 = handle.call(i / 24.0, z) + Vector3.UP * 0.00012
+			var b: Vector3 = handle.call((i + 1) / 24.0, z) + Vector3.UP * 0.00012
+			var p := a.lerp(b, 0.16)
+			var q := a.lerp(b, 0.84)
+			var half := Vector3.BACK * 0.0003
+			k.quad(p - half, q - half, q + half, p + half, P.m(k, &"cotton", Color("e2c59a")))
+	# Telescoping sections rest on a saddle on the far end.
+	k.sphere(0.005, Vector3(-0.108, 0.155, 0.032), P.m(k, &"chrome"), 12)
+	k.box(Vector3(0.009, 0.005, 0.006), Vector3(0.097, 0.154, 0.032), P.dark(k), 0.001)
+	k.lathe([[0.0026, 0], [0.0026, 0.078], [0.0021, 0.078], [0.0021, 0.148], [0.0016, 0.148], [0.0016, 0.211]], Kit.put(-0.108, 0.157, 0.032, 0, 0, -90), P.m(k, &"chrome"), 0.0, 10)
+	k.sphere(0.0028, Vector3(0.104, 0.157, 0.032), P.m(k, &"chrome"), 10)
+
+
+static func _radio_grille(k: Kit) -> void:
+	var centre := Vector3(-0.0465, 0.082, -0.0515)
+	k.extrude(Kit.round_rect(0.139, 0.099, 0.007), 0.002, centre, P.brass(k), 0.0005)
+	k.extrude(Kit.round_rect(0.135, 0.095, 0.005), 0.001, centre + Vector3.FORWARD * 0.001, P.m(k, &"cotton", Color("66412c")), 0.00025)
+	# Intersecting threads on a recessed cloth face. Each thread costs
+	# just a pair of triangles, while the wider brass guards have depth.
+	for i in 56:
+		var x := -0.1125 + i * 0.0024
+		var z := -0.05306
+		k.quad(Vector3(x - 0.00047, 0.037, z), Vector3(x + 0.00047, 0.037, z), Vector3(x + 0.00047, 0.127, z), Vector3(x - 0.00047, 0.127, z), P.m(k, &"cotton", Color("bf985d")))
+	for i in 38:
+		var y := 0.0376 + i * 0.0024
+		var z := -0.05316
+		k.quad(Vector3(-0.113, y - 0.00042, z), Vector3(0.020, y - 0.00042, z), Vector3(0.020, y + 0.00042, z), Vector3(-0.113, y + 0.00042, z), P.m(k, &"cotton", Color("edce94")))
+	for i in 5:
+		var y := 0.050 + 0.016 * i
+		k.tube([Vector3(-0.115, y, -0.054), Vector3(0.022, y, -0.054)], 0.00125, Kit.HERE, P.brass(k), false, 0, 7)
+	for x: float in [-0.114, 0.021]:
+		k.box(Vector3(0.0038, 0.087, 0.004), Vector3(x, 0.082, -0.0535), P.brass(k), 0.0007)
+
+
+static func _radio_dial(k: Kit) -> void:
+	var dial := Kit.put(0.067, 0.094, -0.0513, 0, -90)
+	k.lathe([[0.030, 0], [0.034, 0], [0.035, 0.003], [0.034, 0.005], [0.031, 0.005], [0.030, 0.003]], dial, P.brass(k), 0.0003, 44)
+	k.lathe([[0.031, 0.002], [0.031, 0.0035], [0.0, 0.0035]], dial, P.m(k, &"plastic", Color("efdbab")), 0.0, 44)
+	var centre := Vector3(0.067, 0.094, -0.05493)
+	for i in 21:
+		var angle := -110.0 + i * 11.0
+		var ray := Vector3.UP.rotated(Vector3.BACK, deg_to_rad(angle))
+		var major := i % 4 == 0
+		var size := Vector3(0.00084, 0.005, 0.00012) if major else Vector3(0.00052, 0.0026, 0.00012)
+		var point := centre + ray * (0.029 - size.y * 0.5)
+		k.box(size, Kit.put(point.x, point.y, point.z, 0, 0, angle), P.dark(k), 0.0)
+		if major:
+			_radio_word(k, str(88 + i), centre + ray * 0.0176, 0.0035)
+	_radio_word(k, "FM", centre + Vector3.DOWN * 0.014, 0.0045)
+	var pointer := Kit.put(centre.x, centre.y, -0.0555, 0, 0, 43)
+	k.box(Vector3(0.00105, 0.034, 0.0005), pointer * Kit.put(0, 0.010, 0), P.m(k, &"plastic", Color("ad230e")), 0.0)
+	k.lathe([[0.0045, 0.004], [0.0045, 0.005], [0.0035, 0.006], [0, 0.006]], dial, P.brass(k), 0.0, 20)
+	k.lathe([[0.002, 0.006], [0.0018, 0.0064], [0, 0.0064]], dial, P.dark(k), 0.0, 16)
+
+
+# Each dial stroke is a flat ribbon in the plane of the instrument face.
+static func _radio_word(k: Kit, word: String, centre: Vector3, height: float) -> void:
+	var ink := P.dark(k)
+	for i in word.length():
+		var x := 0.5 * (word.length() - 1) - i + 0.35
+		for stroke: String in KitchenPrints.GLYPHS[word[i]].split("|"):
+			var prev := Vector3.ZERO
+			for pair: String in stroke.split(" "):
+				var xy := pair.split_floats(",")
+				var point := centre + Vector3(x - xy[0], 0.5 - xy[1], 0) * height
+				if prev != Vector3.ZERO:
+					var side := Vector3.BACK.cross(point - prev).normalized() * (0.066 * height)
+					k.quad(prev - side, point - side, point + side, prev + side, ink)
+				prev = point
 
 
 static func stool(k: Kit, tint := Color.WHITE) -> void:

@@ -40,13 +40,35 @@ static func bar(root: Node3D) -> void:
 	P.board(k, Vector3(a, 0.0, 0.085), Vector3(b, 0.080, 0.095), P.paint(k), 0.0)
 	P.board(k, Vector3(-0.012, 0.100, -0.086), Vector3(0.006, 1.022, 0.122), P.white(k), 0.0015)
 	k.slab(Vector3(1.105, 0.042, 0.515), 0.028, Vector3(-0.0415, BAR_TOP - 0.021, 0.100), P.oak(k), 0.006)
-	for x: float in [-0.30, 0.26]:                       # brackets under the overhang
-		var o := [Vector2(0, 0), Vector2(0.20, 0), Vector2(0.20, -0.022)]
-		for i in 7: o.append(Vector2(0.032 + 0.165 * pow(1.0 - (i + 1) / 8.0, 1.0), -0.022 - 0.165 * pow((i + 1) / 8.0, 2.0)))
-		o.append(Vector2(0.0, -0.215))
-		k.extrude(o, 0.030, Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(x, 1.022, 0.126)), P.white(k), 0.003)
-	_bar_books(k)
-	P.build(k, root, "Bar")
+	var dark := Kit.new()
+	dark.frame = f
+	var ink := P.dark(dark)
+	P.board(dark, Vector3(a, 0.0, -0.115), Vector3(b, 1.022, -0.086), ink, 0.0)
+	P.board(dark, Vector3(a - 0.02, 0.0, -0.10), Vector3(a, 1.022, 0.13), ink, 0.0)
+	P.board(dark, Vector3(b - 0.018, 0.0, -0.10), Vector3(b, 1.022, 0.13), ink, 0.0)
+	P.board(dark, Vector3(-0.012, 0.1, -0.086), Vector3(0.006, 1.022, 0.122), ink, 0.0)
+	P.board(dark, Vector3(a, 0, -0.086), Vector3(b, 0.1, 0.095), ink, 0.0)
+	P.board(dark, Vector3(-0.591, 1.022, -0.155), Vector3(0.508, BAR_TOP, 0.355), ink, 0.0)
+	for y: float in [0.100, 0.415, 0.725]:
+		P.board(dark, Vector3(a, y - 0.022, -0.086), Vector3(b, y, 0.126), ink, 0.0)
+		P.board(k, Vector3(a, y - 0.019, 0.125), Vector3(b - 0.018, y - 0.014, 0.129), P.white(k), 0.0018)
+	# Narrow stiles carry the corbels down to the upper shelf, clear of the books.
+	P.board(k, Vector3(a, 0.991, 0.097), Vector3(b - 0.018, 1.022, 0.123), P.white(k), 0.002)
+	P.board(dark, Vector3(a, 0.991, 0.097), Vector3(b, 1.022, 0.123), ink, 0.0)
+	for x: float in [-0.158, 0.433]:
+		var stile := Vector3(x, 0.8735, 0.125)
+		k.box(Vector3(0.039, 0.297, 0.019), stile, P.white(k), 0.002)
+		dark.box(Vector3(0.039, 0.297, 0.019), stile, ink, 0.0)
+		var brace := Kit.put(x, 1.022, 0.134, -90)
+		var o := [[0, 0], [0.191, 0], [0.191, -0.015], [0.185, -0.022], [0.161, -0.023], [0.129, -0.029],
+				[0.096, -0.042], [0.070, -0.06], [0.049, -0.084], [0.031, -0.116], [0.020, -0.16], [0.018, -0.2], [0, -0.215]]
+		k.extrude(o, 0.03, brace, P.white(k), 0.0022)
+		dark.box(Vector3(0.19, 0.025, 0.03), brace * Kit.put(0.095, -0.0125, 0), ink, 0.0)
+		dark.box(Vector3(0.025, 0.186, 0.03), brace * Kit.put(0.0125, -0.118, 0), ink, 0.0)
+		k.cylinder(0.0046, 0.0019, Kit.put(x, 0.762, 0.134, 0, 90), P.brass(k), 0.0005)
+		k.box(Vector3(0.006, 0.0008, 0.00025), Kit.put(x, 0.762, 0.136, 0, 0, 22), P.m(k, &"paper", Color("594124")), 0.0)
+	_bar_books(k, dark)
+	_storage_mesh(k, dark, root, "Bar")
 	var gi := Mats.color("painted_wood", P.WHITE)
 	P.solid(root, f, Vector3(-0.594, BAR_TOP - 0.042, -0.1575), Vector3(0.511, BAR_TOP, 0.3575), &"wood", Mats.color("oak"))
 	P.solid(root, f, Vector3(a, 0.0, -0.12), Vector3(b, 1.022, -0.086), &"wood", Mats.color("painted_wood", P.SAGE))
@@ -57,34 +79,111 @@ static func bar(root: Node3D) -> void:
 	for y: float in [0.415, 0.725]: P.solid(root, f, Vector3(a, y - 0.022, -0.09), Vector3(b, y, 0.126), &"wood", gi)
 
 
-static func _bar_books(k: Kit) -> void:
-	books(k, Kit.put(-0.485, 0.725, 0.112), [0, 5, 8, 2, 6, 1, 9], 11)
-	books(k, Kit.put(0.02, 0.415, 0.112), [7, 3, 4, 9, 0, 6], 4)
-	books(k, Kit.put(-0.47, 0.100, 0.112), [2, 8, 1], 7)
-	# a basket with napkins, bowls, a stack of magazines
-	basket(k, Kit.put(0.30, 0.725, 0.02), Vector3(0.30, 0.13, 0.18))
-	for i in 3: k.lathe([[0.0, 0.0], [0.040, 0.0], [0.082, 0.050], [0.086, 0.074], [0.081, 0.074], [0.076, 0.050], [0.0, 0.007]], Vector3(-0.24, 0.415 + i * 0.022, 0.02), P.m(k, &"glazed_ceramic", [Color(0.93, 0.86, 0.70), Color(0.62, 0.70, 0.62), Color(0.80, 0.50, 0.36)][i]), 0.002, 28)
-	var c := [Color(0.75, 0.30, 0.24), Color(0.30, 0.42, 0.50), Color(0.88, 0.84, 0.72), Color(0.42, 0.52, 0.38), Color(0.85, 0.68, 0.32)]
-	for i in 9: k.box(Vector3(0.21, 0.0055, 0.17), Kit.put(0.25 + 0.006 * sin(i * 3.0), 0.103 + i * 0.0062, 0.02, sin(i * 5.0) * 4.0), P.m(k, &"paper", c[i % 5]), 0.0006)
-	P.loft(k, Vector2(0.17, 0.14), 0.02, [[-0.006, 0.0], [0.0, 0.004], [0.003, 0.105], [0.0, 0.107], [-0.004, 0.103], [-0.008, 0.006]], Vector3(-0.20, 0.100, 0.02), P.m(k, &"glazed_ceramic", Color(0.58, 0.66, 0.68)), 0.002, 4, true)
+## Keep the detailed bindings and wicker out of the room's shared static caster.
+static func _storage_mesh(k: Kit, dark: Kit, root: Node3D, title: String) -> void:
+	k.build(root, title, Kit.HERE, false)
+	var b: Kit.Buf = dark._bufs[P.dark(dark)]
+	P._shadow(root, title + "Shadow", b.v, PackedInt32Array(Array(b.tri.to_byte_array().to_float32_array())))
 
 
-## Cook books side by side. at: lower left corner of the row at the front. The last one leans.
-static func books(k: Kit, at: Transform3D, which: Array, seed_: int) -> void:
+static func _bar_books(k: Kit, dark: Kit) -> void:
+	books(k, dark, Kit.put(-0.485, 0.725, 0.112), [0, 5, 8, 2, 6, 1, 9], 11)
+	books(k, dark, Kit.put(0.02, 0.415, 0.112), [7, 3, 4, 9, 0, 6], 4)
+	books(k, dark, Kit.put(-0.47, 0.100, 0.112), [2, 8, 1], 7)
+	_napkins(k, dark)
+	# The foot clears the bowl below. The upper flare rests on its rolled lip.
+	for i in 3:
+		var at := Vector3(-0.24, 0.415 + i * 0.022, 0.02)
+		var c: Color = [Color("e4c991"), Color("779283"), Color("b86b4a")][i]
+		var profile := [[0, 0.003], [0.032, 0.003], [0.034, 0], [0.04, 0], [0.043, 0.005], [0.06, 0.022],
+				[0.076, 0.047], [0.081, 0.052], [0.0855, 0.069], [0.086, 0.071]]
+		k.lathe(profile, at, P.m(k, &"glazed_ceramic", c), 0.0, 32)
+		k.lathe([[0.086, 0.071], [0.085, 0.074], [0.081, 0.074], [0.079, 0.068], [0.074, 0.052], [0.062, 0.034], [0.038, 0.012], [0, 0.009]], at, P.m(k, &"glazed_ceramic", P.CREAM), 0.0, 32)
+	dark.lathe([[0, 0], [0.04, 0], [0.081, 0.052], [0.086, 0.118], [0, 0.118]], Vector3(-0.24, 0.415, 0.02), P.dark(dark), 0.0, 12)
+	_recipe_box(k, dark)
+	_journals(k, dark)
+
+
+static func _napkins(k: Kit, dark: Kit) -> void:
+	var at := Kit.put(0.30, 0.725, 0.02)
+	basket(k, at, Vector3(0.30, 0.13, 0.18))
+	for i in 5:
+		var c: Color = [P.CREAM, Color("a7b3a1"), Color("bd8a73")][i % 3]
+		k.slab(Vector3(0.224, 0.027, 0.112), 0.012, at * Kit.put(0.003 * sin(i * 2.0), 0.0235 + 0.026 * i, 0, 2 * sin(i * 4.0)), P.m(k, &"linen", c), 0.006)
+	# A folded corner hangs over the rolled wicker rim.
+	var fold := func(u: float, v: float) -> Vector3:
+		var a := clampf((v - 0.5) * PI * 2.0, 0, PI * 0.5)
+		var z := minf(0.062, -0.05 + v * 0.224) + 0.046 * sin(a)
+		var y := 0.1425 + 0.008 * smoothstep(0.23, 0.5, v) + 0.0018 * sin(u * 8.0 + v)
+		y -= 0.023 * (1.0 - cos(a)) + maxf(0.0, v - 0.75) * 0.21
+		return Vector3(-0.10 + u * 0.11, y, z + 0.002 * sin(u * 10.0) * v)
+	k.sheet(8, 12, fold, at, P.m(k, &"linen", P.CREAM), Vector2(0.11, 0.19), 0.0018)
+	dark.box(Vector3(0.275, 0.133, 0.165), at * Kit.put(0, 0.0665, 0), P.dark(dark), 0.0)
+	dark.box(Vector3(0.11, 0.07, 0.016), at * Kit.put(-0.045, 0.107, 0.094), P.dark(dark), 0.0)
+
+
+static func _recipe_box(k: Kit, dark: Kit) -> void:
+	var at := Kit.put(-0.20, 0.100, 0.02)
+	var blue := Color("739490")
+	P.loft(k, Vector2(0.17, 0.14), 0.02, [[-0.006, 0.0], [0.0, 0.004], [0.003, 0.105], [0.0, 0.107], [-0.004, 0.103], [-0.008, 0.006]], at, P.m(k, &"glazed_ceramic", blue), 0.002, 4, true)
+	for i in 9:
+		var h := 0.11 + 0.003 * sin(i * 1.9)
+		var z := 0.05 - i * 0.012
+		k.box(Vector3(0.134, h, 0.012), at * Kit.put(0, 0.006 + h * 0.5, z), P.m(k, &"paper", Color(0.95, 0.91 - i * 0.008, 0.78)), 0.0)
+		if i % 2 == 0:
+			k.box(Vector3(0.024, 0.014, 0.002), at * Kit.put(0.013 * (i - 4), h + 0.011, z + 0.005), P.m(k, &"paper", SPINES[i]), 0.0006)
+	# A brass label holder with the apple motif from a recipe card.
+	k.box(Vector3(0.069, 0.03, 0.003), at * Kit.put(0, 0.065, 0.0725, 0, 1.7), P.brass(k), 0.001)
+	k.box(Vector3(0.051, 0.019, 0.001), at * Kit.put(0, 0.065, 0.0744, 0, 1.7), P.m(k, &"paper", P.CREAM), 0.0)
+	k.lathe([[0.0055, 0], [0, 0]], at * Kit.put(0, 0.0635, 0.0752, 0, 91.7), P.m(k, &"paper", Color("a94c36")), 0.0, 14)
+	k.box(Vector3(0.0055, 0.0016, 0.00035), at * Kit.put(0.002, 0.0698, 0.07525, 0, 0, 31), P.m(k, &"paper", Color("586a44")), 0.0)
+	for s: float in [-1, 1]:
+		k.cylinder(0.002, 0.001, at * Kit.put(s * 0.03, 0.065, 0.074, 0, 90), P.brass(k), 0.0003)
+	dark.box(Vector3(0.17, 0.116, 0.14), at * Kit.put(0, 0.058, 0), P.dark(dark), 0.0)
+
+
+static func _journals(k: Kit, dark: Kit) -> void:
+	for i in 9:
+		var at := Kit.put(0.25 + 0.006 * sin(i * 3.0), 0.10 + i * 0.0062, 0.02, sin(i * 5.0) * 4.0)
+		var c := SPINES[(i * 3 + 1) % 10]
+		k.box(Vector3(0.207, 0.0049, 0.166), at * Kit.put(0, 0.00245, 0), P.m(k, &"paper", Color("f1dfbd")), 0.0)
+		k.box(Vector3(0.21, 0.0013, 0.17), at * Kit.put(0, 0.00555, 0), P.m(k, &"paper", c), 0.0)
+		k.box(Vector3(0.21, 0.0055, 0.0025), at * Kit.put(0, 0.00275, 0.084), P.m(k, &"paper", c), 0.0)
+		if i == 8:
+			for j in 3:
+				k.box(Vector3(0.102 - j * 0.022, 0.0003, 0.0025), at * Kit.put(-0.017 - j * 0.011, 0.0063, -0.017 + j * 0.011), P.m(k, &"paper", P.CREAM), 0.0)
+			k.lathe([[0.024, 0.0064], [0, 0.0064]], at * Kit.put(0.055, 0, 0.016), P.m(k, &"paper", Color("d99d45")), 0.0, 18)
+	dark.box(Vector3(0.21, 0.0558, 0.17), Vector3(0.25, 0.1279, 0.02), P.dark(dark), 0.0)
+
+
+## Book coordinates start at the lower left edge of each spine. The final
+## volume pivots on the shelf until its cover touches the preceding book.
+static func books(k: Kit, dark: Kit, at: Transform3D, which: Array, seed_: int) -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = seed_
 	var x := 0.0
+	var previous := 0.0
 	for i in which.size():
 		var w := r.randf_range(0.022, 0.036)
 		var h := r.randf_range(0.205, 0.262)
 		var d := r.randf_range(0.150, 0.185)
 		var t := at * Kit.put(x, 0, r.randf_range(-0.014, 0.0))
-		if i == which.size() - 1: t = t * Kit.put(0.004 + h * 0.22, 0, 0, 0, 0, 13.0)
+		if i == which.size() - 1:
+			var a := deg_to_rad(13.0)
+			var offset := minf(h * sin(a), previous * tan(a)) - 0.0012
+			t = t * Kit.put(offset, 0, 0, 0, 0, 13.0)
+		previous = h
 		var c := SPINES[which[i]].lerp(Color(0.42, 0.38, 0.34), 0.38)
-		for s: float in [0.0, w - 0.0025]: k.box(Vector3(0.0025, h, d), t * Vector3(s + 0.00125, h * 0.5, -d * 0.5), P.m(k, &"linen", c), 0.0006)
-		k.box(Vector3(w, h, 0.003), t * Vector3(w * 0.5, h * 0.5, -0.0015), P.m(k, &"linen", c), 0.001)
-		k.box(Vector3(w - 0.005, h - 0.008, d - 0.008), t * Vector3(w * 0.5, h * 0.5, -d * 0.5), P.m(k, &"paper", Color(0.95, 0.91, 0.82)), 0.0)
+		for s: float in [0.00125, w - 0.00125]:
+			k.box(Vector3(0.0025, h, d - 0.004), t * Kit.put(s, h * 0.5, -d * 0.5 - 0.002), P.m(k, &"linen", c), 0.0)
+		k.box(Vector3(w, h, 0.004), t * Kit.put(w * 0.5, h * 0.5, -0.002), P.m(k, &"linen", c), 0.001)
+		k.box(Vector3(w - 0.005, h - 0.008, d - 0.008), t * Kit.put(w * 0.5, h * 0.5, -d * 0.5), P.m(k, &"paper", Color("f2e3c4")), 0.0)
 		P.card(k, StringName("spine_%d" % which[i]), t * Kit.put(w * 0.5, h * 0.5, 0.0003), Vector2(w - 0.002, h - 0.002))
+		# A short woven headband and a few slips marking favourite recipes.
+		k.box(Vector3(w - 0.005, 0.002, 0.004), t * Kit.put(w * 0.5, h - 0.0031, -0.006), P.m(k, &"linen", c.lightened(0.3)), 0.0)
+		if which[i] in [0, 3, 7]:
+			k.box(Vector3(0.00065, 0.017, 0.021), t * Kit.put(w * 0.48, h + 0.002, -d * (0.38 + 0.045 * (i % 5))), P.m(k, &"paper", Color("efc779")), 0.0)
+		dark.box(Vector3(w, h, d), t * Kit.put(w * 0.5, h * 0.5, -d * 0.5), P.dark(dark), 0.0)
 		x += w + 0.0012
 
 
@@ -139,36 +238,129 @@ static func shelf(root: Node3D) -> void:
 	k.frame = f
 	var hw := 0.40
 	var d := 0.32
+	var dark := Kit.new()
+	dark.frame = f
+	var ink := P.dark(dark)
+	var metal := P.m(k, &"black_metal")
 	for x: float in [-hw, hw]:
-		for z: float in [0.012, d - 0.010]: P.board(k, Vector3(x - 0.008, 0.0, z - 0.008), Vector3(x + 0.008, 1.80, z + 0.008), P.m(k, &"black_metal"), 0.002)
-		for y: float in [0.06, 1.792]: P.board(k, Vector3(x - 0.0075, y - 0.008, 0.012), Vector3(x + 0.0075, y + 0.008, d - 0.010), P.m(k, &"black_metal"), 0.002)
-	k.rod(Vector3(-hw, 0.10, 0.010), Vector3(hw, 1.60, 0.010), 0.004, P.m(k, &"black_metal"), 0)
+		for z: float in [0.012, d - 0.010]:
+			var post := Vector3(x, 0.90, z)
+			k.box(Vector3(0.016, 1.80, 0.016), post, metal, 0.002)
+			dark.box(Vector3(0.016, 1.80, 0.016), post, ink, 0.0)
+			k.box(Vector3(0.022, 0.014, 0.022), Vector3(x, 0.007, z), metal, 0.002)
+		for y: float in [0.06, 1.792]:
+			k.box(Vector3(0.015, 0.016, d - 0.022), Vector3(x, y, 0.161), metal, 0.002)
+			dark.box(Vector3(0.015, 0.016, d - 0.022), Vector3(x, y, 0.161), ink, 0.0)
+	var brace := [Vector3(-hw, 0.10, 0.010), Vector3(hw, 1.60, 0.010)]
+	k.tube(brace, 0.004, Kit.HERE, metal, false, 0, 8)
+	dark.tube(brace, 0.004, Kit.HERE, ink, false, 0, 4)
 	for y: float in BOARDS:
-		k.box(Vector3(hw * 2.0 - 0.018, 0.026, d - 0.004), Vector3(0, y - 0.013, d * 0.5), P.oak(k), 0.003)
+		var plank := Vector3(hw * 2.0 - 0.018, 0.026, d - 0.004)
+		var centre := Vector3(0, y - 0.013, d * 0.5)
+		k.box(plank, centre, P.oak(k), 0.003)
+		dark.box(plank, centre, ink, 0.0)
+		# Steel cleats bear on the underside. Nothing projects above the climbing surface.
+		for s: float in [-1, 1]:
+			var support := Vector3(s * (hw - 0.014), y - 0.031, 0.16)
+			k.box(Vector3(0.03, 0.01, 0.308), support, P.m(k, &"black_metal"), 0.0)
+			dark.box(Vector3(0.03, 0.01, 0.308), support, ink, 0.0)
+			k.box(Vector3(0.035, 0.017, 0.003), Vector3(s * (hw - 0.009), y - 0.0275, 0.3185), metal, 0.0008)
+			k.lathe([[0.004, 0], [0.004, 0.0012], [0.003, 0.002], [0, 0.002]], Kit.put(s * hw, y - 0.027, 0.3198, 0, 90), P.brass(k), 0.0, 8)
 		P.solid(root, f, Vector3(-hw, y - 0.026, 0.0), Vector3(hw, y, d), &"wood", Mats.color("oak"))
 	for x: float in [-hw, hw]: P.solid(root, f, Vector3(x - 0.008, 0.0, 0.0), Vector3(x + 0.008, 1.80, 0.02), &"metal")
-	# below: a crate with bottles, a basket with onions. Above: books, the radio, a big jug
-	basket(k, Kit.put(-0.19, BOARDS[0], 0.17), Vector3(0.34, 0.17, 0.25))
-	var r := RandomNumberGenerator.new()
-	r.seed = 21
-	for i in 15:
-		var c := Color(0.66, 0.38, 0.16).lerp(Color(0.56, 0.20, 0.22), r.randf() * 0.8)
-		var q := Vector3(-0.30 + (i % 5) * 0.055 + r.randf_range(-0.01, 0.01), BOARDS[0] + 0.13 + 0.030 * (i / 10), 0.10 + (i / 5 % 2) * 0.075 + r.randf_range(-0.01, 0.01))
-		k.lathe([[0.0, -0.028], [0.016, -0.026], [0.031, -0.008], [0.031, 0.008], [0.016, 0.026], [0.005, 0.034], [0.003, 0.046], [0.0, 0.047]], Transform3D(Basis.from_euler(Vector3(r.randf_range(-1.2, 1.2), r.randf() * 6.0, r.randf_range(-1.2, 1.2))), q), P.m(k, &"gloss", c), 0.004, 14)
-	k.lathe([[0.0, 0.0], [0.115, 0.0], [0.120, 0.008], [0.120, 0.150], [0.126, 0.153], [0.123, 0.160], [0.075, 0.180], [0.0, 0.188]], Vector3(0.20, BOARDS[0], 0.17), P.m(k, &"gloss", Color(0.62, 0.20, 0.13)), 0.004, 36)
-	k.sphere(Vector3(0.019, 0.014, 0.019), Vector3(0.20, BOARDS[0] + 0.198, 0.17), P.brass(k), 14)
-	for s: float in [-1.0, 1.0]: k.tube([Vector3(0.20 + s * 0.118, BOARDS[0] + 0.118, 0.135), Vector3(0.20 + s * 0.154, BOARDS[0] + 0.120, 0.17), Vector3(0.20 + s * 0.118, BOARDS[0] + 0.118, 0.205)], 0.008, P.HERE, P.m(k, &"gloss", Color(0.62, 0.20, 0.13)), true, 0, 8)
-	books(k, Kit.put(-0.385, BOARDS[2], 0.27), [9, 1, 4, 7, 0, 3, 5, 2, 8, 6], 3)
+	_pantry_basket(k, dark)
+	_pantry_pot(k, dark)
+	books(k, dark, Kit.put(-0.385, BOARDS[2], 0.27), [9, 1, 4, 7, 0, 3, 5, 2, 8, 6], 3)
 	k.frame = f * Kit.put(0.24, BOARDS[3], 0.15, 174)
 	S.radio(k)
+	dark.frame = k.frame
+	dark.box(Vector3(0.265, 0.139, 0.098), Vector3(0, 0.0825, 0), ink, 0.0)
+	for x: float in [-0.105, 0.105]:
+		dark.box(Vector3(0.022, 0.013, 0.061), Vector3(x, 0.0065, 0), ink, 0.0)
+	var strap := func(u: float, v: float) -> Vector3:
+		return Vector3(lerpf(-0.076, 0.076, u), 0.154 + 0.016 * sin(PI * u), (v - 0.5) * 0.016)
+	dark.sheet(4, 1, strap, Kit.HERE, ink, Vector2(0.16, 0.016), 0.002)
 	k.frame = f
-	k.lathe([[0.0, 0.0], [0.050, 0.0], [0.074, 0.050], [0.076, 0.090], [0.052, 0.150], [0.046, 0.185], [0.055, 0.215], [0.052, 0.216], [0.042, 0.185], [0.047, 0.150], [0.070, 0.090], [0.0, 0.010]], Vector3(-0.30, BOARDS[3], 0.15), P.m(k, &"glazed_ceramic", Color(0.93, 0.90, 0.82)), 0.002, 36)
-	k.tube([Vector3(-0.254, BOARDS[3] + 0.185, 0.15), Vector3(-0.210, BOARDS[3] + 0.195, 0.15), Vector3(-0.190, BOARDS[3] + 0.150, 0.15), Vector3(-0.215, BOARDS[3] + 0.090, 0.15), Vector3(-0.230, BOARDS[3] + 0.080, 0.15)], [0.008, 0.009, 0.0085, 0.008, 0.007], P.HERE, P.m(k, &"glazed_ceramic", Color(0.93, 0.90, 0.82)), true, 0, 10)
-	P.build(k, root, "OpenShelf")
+	dark.frame = f
+	_carafe(k, dark)
+	_storage_mesh(k, dark, root, "OpenShelf")
 	P.solid(root, f, Vector3(0.115, BOARDS[3], 0.08), Vector3(0.375, BOARDS[3] + 0.17, 0.22), &"wood")
 	P.solid(root, f, Vector3(-0.38, BOARDS[2], 0.10), Vector3(-0.04, BOARDS[2] + 0.23, 0.27), &"paper")
 	P.solid(root, f, Vector3(-0.36, BOARDS[0], 0.05), Vector3(-0.02, BOARDS[0] + 0.15, 0.29), &"plant")
 	P.solid(root, f, Vector3(0.09, BOARDS[0], 0.06), Vector3(0.31, BOARDS[0] + 0.18, 0.28), &"metal")
+
+
+static func _pantry_basket(k: Kit, dark: Kit) -> void:
+	var at := Kit.put(-0.19, BOARDS[0], 0.17)
+	basket(k, at, Vector3(0.34, 0.17, 0.25))
+	# The liner rises under the middle of the heap so a few bulbs show above the rim.
+	P.loft(k, Vector2(0.28, 0.185), 0.04, [[-0.005, 0.01], [0, 0.117], [0.007, 0.127], [-0.022, 0.136], [-0.038, 0.157]], at, P.m(k, &"wicker", Color("ad7958")), 0.0, 4, true)
+	var r := RandomNumberGenerator.new()
+	r.seed = 21
+	for i in 15:
+		var c := Color("e4ac62").lerp(Color("8c3538"), r.randf())
+		var x := (i % 5 - 2) * 0.058 + r.randf_range(-0.002, 0.002) + (0.009 if i >= 5 and i < 10 else -0.003)
+		var z := (i / 5 - 1) * 0.062 + r.randf_range(-0.004, 0.004)
+		var inset := minf(0.118 - absf(x), 0.0705 - absf(z))
+		var y := 0.162 + 0.021 * clampf(inset / 0.016, 0.0, 1.0)
+		var bulb := at * Kit.put(x, y, z, r.randf_range(-165, 165), r.randf_range(-30, 30), r.randf_range(-24, 24))
+		var h := 0.020 + 0.003 * sin(2.1 * i)
+		k.lathe([[0, -0.029], [0.021, -0.02], [0.028, -0.005], [0.027, 0.008], [0.021, h], [0.01, h + 0.006], [0.004, h + 0.012]], bulb, P.m(k, &"paper", c), 0.0, 12)
+		var neck := Vector3(0, h + 0.008, 0)
+		var tip := Vector3(0.008 * cos(i * 2.2), h + 0.021 + 0.005 * sin(i), 0.003)
+		k.tube([neck, Vector3(0, h + 0.015, 0), tip], [0.006, 0.003, 0.0006], bulb, P.m(k, &"paper", Color("c49154")), false, 0, 5)
+		k.tube([neck, tip + Vector3(-0.006, -0.003, -0.006)], [0.004, 0.0004], bulb, P.m(k, &"paper", Color("deb177")), false, 0, 4)
+		if i >= 10 or (i >= 6 and i <= 8):
+			dark.lathe([[0.027, 0.168], [0.019, y + h], [0, y + h + 0.014]], at * Kit.put(x, 0, z), P.dark(dark), 0.0, 6)
+	dark.box(Vector3(0.307, 0.17, 0.225), at * Kit.put(0, 0.085, 0), P.dark(dark), 0.0)
+
+
+static func _pantry_pot(k: Kit, dark: Kit) -> void:
+	var at := Kit.put(0.20, BOARDS[0], 0.17)
+	var red := Color("aa4230")
+	var body := [[0, 0.002], [0.094, 0.002], [0.102, 0], [0.109, 0], [0.115, 0.003], [0.119, 0.008], [0.12, 0.016], [0.12, 0.145], [0.123, 0.148]]
+	k.lathe(body, at, P.m(k, &"gloss", red), 0.0, 40)
+	k.lathe([[0.123, 0.148], [0.125, 0.149], [0.125, 0.151], [0.122, 0.153], [0.12, 0.154]], at, P.m(k, &"black_metal"), 0.0, 40)
+	var lid := [[0.12, 0.153], [0.126, 0.154], [0.126, 0.157], [0.122, 0.161], [0.11, 0.164],
+			[0.104, 0.169], [0.088, 0.176], [0.061, 0.183], [0.04, 0.186], [0.038, 0.188], [0, 0.188]]
+	k.lathe(lid, at, P.m(k, &"gloss", red), 0.0, 40)
+	k.lathe([[0.018, 0.187], [0.018, 0.19], [0.01, 0.191], [0.009, 0.196], [0.018, 0.20], [0.019, 0.205], [0.016, 0.21], [0, 0.212]], at, P.brass(k), 0.0, 18)
+	var ink := P.dark(dark)
+	dark.lathe([[0, 0], [0.112, 0], [0.12, 0.01], [0.12, 0.16], [0.06, 0.183], [0, 0.188]], at, ink, 0.0, 16)
+	dark.box(Vector3(0.027, 0.025, 0.027), at * Kit.put(0, 0.1995, 0), ink, 0.0)
+	for s: float in [-1, 1]:
+		var ear := [Vector3(s * 0.11, 0.114, -0.036), Vector3(s * 0.144, 0.119, -0.034), Vector3(s * 0.154, 0.122, -0.021),
+				Vector3(s * 0.154, 0.122, 0.021), Vector3(s * 0.144, 0.119, 0.034), Vector3(s * 0.11, 0.114, 0.036)]
+		k.tube(ear, 0.008, at, P.m(k, &"gloss", red), false, 0, 8)
+		dark.tube(ear, 0.008, at, ink, false, 0, 4)
+		for z: float in [-0.036, 0.036]:
+			k.lathe([[0.014, 0.107], [0.013, 0.118], [0.009, 0.121], [0, 0.121]], at * Kit.put(0, 0.114, z, 0, 0, -90 * s), P.m(k, &"gloss", red), 0.0, 10)
+
+
+static func _carafe(k: Kit, dark: Kit) -> void:
+	var at := Kit.put(-0.30, BOARDS[3], 0.15)
+	var clay := Color("f0ead6")
+	var blue := Color("608486")
+	var body := [[0, 0.004], [0.04, 0.004], [0.042, 0], [0.049, 0], [0.051, 0.003], [0.05, 0.007],
+			[0.057, 0.014], [0.066, 0.025], [0.073, 0.042], [0.076, 0.061], [0.076, 0.077], [0.074, 0.091],
+			[0.068, 0.108], [0.056, 0.134], [0.051, 0.147]]
+	k.lathe(body, at, P.m(k, &"glazed_ceramic", clay), 0.0, 40)
+	k.lathe([[0.051, 0.147], [0.0493, 0.153]], at, P.m(k, &"glazed_ceramic", blue), 0.0, 40)
+	k.lathe([[0.0493, 0.153], [0.048, 0.159], [0.046, 0.172], [0.046, 0.185]], at, P.m(k, &"glazed_ceramic", clay), 0.0, 40)
+	k.lathe([[0.042, 0.185], [0.043, 0.16], [0.049, 0.14], [0.065, 0.104], [0.071, 0.075], [0.068, 0.048], [0.051, 0.018], [0, 0.01]], at, P.m(k, &"glazed_ceramic", clay), 0.0, 40)
+	# Pull one side of the rolled rim into the pour spout.
+	var lip := [Vector2(0.046, 0.185), Vector2(0.049, 0.20), Vector2(0.055, 0.212), Vector2(0.055, 0.215),
+			Vector2(0.053, 0.216), Vector2(0.051, 0.214), Vector2(0.045, 0.201), Vector2(0.042, 0.185)]
+	var pour := func(u: float, v: float) -> Vector3:
+		var p: Vector2 = lip[roundi(v * (lip.size() - 1))]
+		var a := TAU * u
+		var pull := pow(maxf(-cos(a), 0.0), 18.0) * smoothstep(0.185, 0.216, p.y)
+		return Vector3(p.x * cos(a) - 0.014 * pull, p.y + 0.004 * pull, p.x * sin(a))
+	k.sheet(40, lip.size() - 1, pour, at, P.m(k, &"glazed_ceramic", blue), Vector2(0.32, 0.064))
+	var handle := [Vector3(0.043, 0.178, 0), Vector3(0.091, 0.19, 0), Vector3(0.11, 0.15, 0), Vector3(0.095, 0.096, 0), Vector3(0.07, 0.076, 0)]
+	k.tube(handle, [0.01, 0.009, 0.0085, 0.0085, 0.012], at, P.m(k, &"glazed_ceramic", clay), true, 0, 10)
+	dark.lathe([[0, 0], [0.05, 0], [0.075, 0.05], [0.075, 0.087], [0.049, 0.15], [0.046, 0.185], [0.054, 0.216], [0.05, 0.216], [0.04, 0.18], [0, 0.04]], at, P.dark(dark), 0.0, 12)
+	dark.tube(handle, 0.009, at, P.dark(dark), false, 0, 5)
 
 
 # =====================================================================  the corner of the cat, the trash can

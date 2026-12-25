@@ -104,9 +104,11 @@ static func list(place: Callable) -> void:
 	put.call(&"book", Kit.put(-1.25, SEAT, 4.74, 35), {"color": Color(0.70, 0.30, 0.18), "size": Vector3(0.135, 0.024, 0.20)})
 	# --- sofa and floor
 	t = place.call(&"sofa")
-	put.call(&"cushion", t * Kit.put(0.69, SOFA + 0.205, 0.075, -14, 70, 3), {"color": Color(0.80, 0.47, 0.27), "size": 0.44, "cloth": "corduroy"})
-	put.call(&"cushion", t * Kit.put(-0.62, SOFA + 0.200, 0.085, 12, 70, -4), {"color": Color(0.93, 0.87, 0.75), "size": 0.44})
-	put.call(&"cushion", t * Kit.put(-0.33, SOFA + 0.150, -0.02, 20, 62, 5), {"color": Color(0.52, 0.30, 0.22), "size": 0.34, "cloth": "corduroy"})
+	# The front faces -Z. Set the lower edge into the seat, with the
+	# upper corners leaning back against the upholstery.
+	put.call(&"cushion", t * Kit.put(0.69, SOFA + 0.207, -0.041, -16, -62, 4), {"color": Color(0.80, 0.47, 0.27), "size": 0.44, "cloth": "corduroy"})
+	put.call(&"cushion", t * Kit.put(-0.62, SOFA + 0.204, -0.037, 11, -60, -7), {"color": Color(0.93, 0.87, 0.75), "size": 0.44})
+	put.call(&"cushion", t * Kit.put(-0.33, SOFA + 0.154, -0.128, 22, -51, 8), {"color": Color(0.52, 0.30, 0.22), "size": 0.34, "cloth": "corduroy"})
 	put.call(&"ball", t * Kit.put(0.42, 0, 0.10), {"title": "the lost ball"})
 	put.call(&"sock", t * Kit.put(-0.20, 0, 0.22, 40), {"color": Color(0.72, 0.36, 0.22)})
 	put.call(&"hair_tie", t * Kit.put(0.05, 0, 0.30))
@@ -116,7 +118,7 @@ static func list(place: Callable) -> void:
 	t = place.call(&"armchair")
 	put.call(&"slipper", t * Kit.put(-0.13, 0, -0.62, 12), {"color": Color(0.50, 0.40, 0.33), "side": "left"})
 	put.call(&"slipper", t * Kit.put(0.05, 0, -0.68, -16), {"color": Color(0.50, 0.40, 0.33), "side": "right"})
-	put.call(&"cushion", t * Kit.put(0.03, 0.455 + 0.165, 0.10, 4, 66), {"color": Color(0.88, 0.83, 0.74), "size": 0.36})
+	put.call(&"cushion", t * Kit.put(0.03, 0.455 + 0.170, 0.113, 7, -56, 4), {"color": Color(0.88, 0.83, 0.74), "size": 0.36})
 	for i in 3: put.call(&"book", Kit.put(-5.40 + 0.012 * i, i * 0.034, 2.02, 30.0 + [0, 14, -7][i]), {"color": LivingBooks.INKS[[4, 7, 1][i]], "size": Vector3(0.17, 0.034, 0.235)})
 	t = place.call(&"toys")
 	for a: Array in [[&"ball", 0.05, 0.015, 0.03, 0], [&"toy_mouse", -0.05, 0.020, 0.05, 80], [&"spring", -0.06, 0.018, -0.04, 10], [&"yarn_ball", 0.045, 0.062, -0.045, 0], [&"feather", 0.0, 0.10, 0.02, 60]]:
