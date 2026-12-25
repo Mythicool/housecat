@@ -3,7 +3,8 @@ extends Node
 ## A cat is always there when a can opens. For four seconds after the sound a tap on meow or jump brings it there, from any room, with everything that it has in its mouth and in its fur.
 ##   Hours.me.can.opened(thing, by)       a can opens or was hit. by: human or cat
 ##   Hours.me.can.warps                   how often it was there
-## Jump counts for a can of Robin only while the cat stands or walks, because nobody wants to vanish in the middle of a leap that he has planned. Who has hit a can himself may do it in every flight.
+## Jump counts for a can of Robin only while the cat stands or walks, because nobody wants to vanish in the middle of a leap that he has planned. A can that something of yours has hit far away
+## takes it in every flight. Who has hit it with his own paw and runs away is brought back by a meow only.
 
 signal arrived(can: Node3D, from: Vector3)
 
@@ -18,6 +19,7 @@ var left := 0.0                  ## seconds that the offer still stands
 var rest := 0.0                  ## seconds until the next one counts
 var what: Node3D                 ## the can
 var by: StringName
+var _far := false                ## the cat was somewhere else when it opened
 var going := -1.0                ## seconds since the cat has vanished, -1 = it is there
 var last_from := &""             ## the room that it has left, for Robin
 var _to := Transform3D.IDENTITY
@@ -77,10 +79,12 @@ func opened(can: Node3D, who: StringName) -> void:
 		Sfx.play(&"can_open", can.global_position, 6.0 if who == &"human" else 0.0)
 		if far > 3.0: Sfx.play(&"can_open", cat().global_position.move_toward(can.global_position, 0.9) + Vector3.UP * 0.4, -5.0, 0.94)          # these ears hear it through every wall
 	if rest > 0.0 or cat().mode == Cat.Mode.CARRIED or cat().acts.pose() == &"sleep": return
+	var near := cat().global_position.distance_to(can.global_position) < NEAR
+	if near or left <= 0.0: _far = not near
 	what = can
 	by = who
 	left = WINDOW
-	if cat().global_position.distance_to(can.global_position) < NEAR: return
+	if near: return
 	cat().look(&"can", {"pupil": 1.0})
 	if Hours.me.still_new("can", 4): Bus.thought.emit("A can. Somewhere a CAN. One meow, and you are there.", 3.5)
 
@@ -89,6 +93,7 @@ func opened(can: Node3D, who: StringName) -> void:
 func takes(key: StringName) -> bool:
 	var c := cat()
 	if left <= 0.0 or going >= 0.0 or not is_instance_valid(what) or not c.listening() or c.mode == Cat.Mode.CARRIED or c.acts.pose() == &"sleep": return false
+	if key == &"jump" and not _far: return false
 	if key == &"jump" and by == &"human" and (c.mode != Cat.Mode.GROUND or absf(c.speed) > 1.4): return false
 	return c.global_position.distance_to(what.global_position) > NEAR
 

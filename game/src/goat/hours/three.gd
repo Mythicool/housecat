@@ -109,6 +109,10 @@ func start(reason: StringName) -> void:
 	walk.forget()
 	walk.fallen = 0
 	_spin_from = World.clock.hour if World.clock else 12.0
+	_beats = 0
+	if reason == &"real":                        # it is dark already, and nobody has to be deceived
+		_fall_night()
+		return
 	World.light.mood(&"hours_dark", Color(0.015, 0.02, 0.05), 1.0, 0.25)
 	Sfx.play(&"lamp_creak" if Sfx.find(&"lamp_creak") != &"" else &"floor_creak", World.cat.global_position + Vector3.UP, 4.0, 0.6)
 
@@ -116,7 +120,7 @@ func start(reason: StringName) -> void:
 ## The lights are out: now it is three.
 func _fall_night() -> void:
 	_night = true
-	World.light.mood(&"hours", BLUE, 0.92, 0.0)
+	World.light.mood(&"hours", BLUE, 0.35 if why == &"real" else 0.92, 0.0)
 	var cat := World.cat as Cat
 	cat.energy_burst = 1.0
 	var window := cat.global_position + (Vector3(3.0, 1.4, 0) if cat.global_position.x > 0.0 else Vector3(-3.0, 1.4, 0))
@@ -179,6 +183,7 @@ func _physics_process(dt: float) -> void:
 func _call_robin() -> void:
 	var h := World.human as Human
 	if h == null or h.mind == null or h.mind.scene and h.mind.scene.level >= HumanMind.STERN: return
+	if h.motion.face.asleep and _beats < 16: return                        # nobody gets up for a cat that sits still
 	h.mind.want(&"hours_three", HumanMind.STERN, World.cat, 2.0)          # before Robin has eyes for the shelves
 
 
