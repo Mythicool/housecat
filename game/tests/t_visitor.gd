@@ -527,7 +527,7 @@ func _kept() -> void:
 	n.unpack({})
 	n.unpack(d)
 	expect(is_instance_valid(n.jokes.cap), "saved in the chase: the cap is still there")
-	await to_work([&"snack", &"list"])
+	await to_work([&"sack", &"snack", &"list"])
 	expect(await until(func() -> bool: return is_instance_valid(n.he.held("l")), 40.0), "he holds something to eat")
 	var bite := n.he.held("l") as Prop
 	n.jokes.steal()
