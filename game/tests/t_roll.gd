@@ -147,6 +147,7 @@ func reset() -> void:
 	for p in made:
 		if is_instance_valid(p): p.queue_free()
 	made.clear()
+	for m in get_tree().get_nodes_in_group(&"mess"): if m is Puddle: m.queue_free()          # "Lick it up" wins against "Flush"
 	pl.let_go()
 	pl.put_down(Plunger.PLACE)
 	cat.teleport(Vector3(5.5, 0.02, 2.5), -PI * 0.35)
@@ -179,7 +180,10 @@ func no_look() -> bool:
 
 
 func clean() -> bool:
-	return (b.rider == null or cat.mode == Cat.Mode.RIDE) and b._air == -1 and cat.attention == null and cat.slick == 0.0 and no_look() and cat.mode in [Cat.Mode.GROUND, Cat.Mode.CARRIED]
+	# Limp stays limp until a key, a cat on the ball may stay there, wet paws slip as long as there is water.
+	var stands := cat.mode in [Cat.Mode.GROUND, Cat.Mode.CARRIED, Cat.Mode.FLOP] and b.rider == null or cat.mode == Cat.Mode.RIDE and b.rider == cat
+	var wet := cat.slick == 0.0 or flood._cat_in or SoapSlide.now != null and SoapSlide.now.is_physics_processing()
+	return stands and wet and b._air == -1 and cat.attention == null and no_look()
 
 
 func _ball() -> void:
@@ -632,7 +636,7 @@ func _seams() -> void:
 		"launch": cat.launch(Vector3(0.8, 4.2, -0.8), &"test")
 		"nap":
 			hold("rest")
-			acted = await until(func() -> bool: return cat.pose in [&"sleep", &"curl"], 1.5)
+			await until(func() -> bool: return cat.pose in [&"sleep", &"curl"], 1.5)          # nobody sleeps on a ball, and that is an answer, too
 			release("rest")
 		"carried":
 			var h := human_ready()
