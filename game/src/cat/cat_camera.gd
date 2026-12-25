@@ -398,6 +398,9 @@ func _taste(dt: float) -> void:
 		_taste_yaw = atan2(out.x, out.z) + 0.6 * signf(angle_difference(atan2(out.x, out.z), yaw) + 0.001)
 		steep = 0.16
 		far_ = 0.35
+	if cat.has_meta(&"taste"):                   # somebody else asks for a view (the video call): metres farther away, and how steep
+		far_ += (cat.get_meta(&"taste") as Vector2).x
+		steep = maxf(steep, (cat.get_meta(&"taste") as Vector2).y)
 	var k := 1.0 - exp(-3.5 * dt)
 	_taste_far = lerpf(_taste_far, far_, k)
 	_taste_steep = lerpf(_taste_steep, steep, k)
@@ -437,12 +440,12 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	var bad := good < 0.5 or _boom < 0.42
 	_trouble = _trouble + dt if bad else maxf(_trouble - dt * 2.0, 0.0)
 	if _search < 0:
-		if _hold > 0.0 or _trouble < (0.3 if walks else 0.12): return
+		if _hold > 0.0 or _trouble < (0.2 if walks else 0.12): return
 		_search = 0
 		_found = [_worth(pivot, yaw, pitch, _boom, good) + 0.22, INF, 0.0]
 	for i in 9:
 		var side := (_search / 3 + 1) / 2 * (1 if (_search / 3) % 2 else -1)          # 0 +1 -1 +2 -2 ..
-		if not (walks and absi(side) > 2):
+		if not (walks and absi(side) > 1):
 			var y := yaw + side * TAU / VIEWS
 			var p: float = HEIGHTS[_search % 3]
 			var way := -_dir(y, p)
@@ -453,7 +456,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		_search += 1
 	if _search < VIEWS * 3: return
 	_search = -1
-	_hold = 0.5
+	_hold = 0.4 if cat.mode == Cat.Mode.FLOP or walks else 1.6                 # who sits there does not want a view that wanders to and fro
 	if _found[1] == INF: return
 	_trouble = 0.0
 	_go_to(wrapf(_found[1], -PI, PI), _found[2], 1.3)
