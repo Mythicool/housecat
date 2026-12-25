@@ -211,7 +211,6 @@ func _film(n: StringName) -> void:
 
 func _play(n: String) -> void:
 	hush()
-	if PaperBag.now: PaperBag.now.brought = 1000          # the clock jumps to eight o'clock, and Robin would carry the shopping bag first
 	mind.has_day = false
 	mind.patience = 0.8
 	mind.love = 0.6

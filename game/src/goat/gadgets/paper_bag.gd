@@ -176,7 +176,7 @@ func _look_at_clock() -> void:
 	if stage != &"counter": _shopping()
 	if stage != &"counter" or World.clock.hour < HOURS[t % 2]: return
 	var r := World.human as Human
-	if r and r.mind and r.mind.has_day and not r.motion.face.asleep: r.mind.want(&"drop_bag", HumanMind.REACT, bag, 4.0)
+	if r and r.mind and r.mind.has_day and not r.motion.face.asleep and not (r.mind.scene and r.mind.scene.id in HumanMind.FIRM): r.mind.want(&"drop_bag", HumanMind.REACT, bag, 4.0)          # the bowl of the cat comes first
 
 
 static func drop_scene(s: MindScene) -> void:
