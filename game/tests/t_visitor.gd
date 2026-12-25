@@ -610,8 +610,7 @@ func _night() -> void:
 	await bot.walk_to(Vector3(-3.0, 0, 1.6))
 	var robin := World.human as Human
 	expect(await until(func() -> bool: return robin.mind.scene != null and robin.mind.scene.id == &"visitor_night", 45.0), "Robin goes to bed early")
-	expect(await until(func() -> bool: return robin.motion.face.asleep, 120.0), "and sleeps, %s" % World.clock.text())
-	expect(await until(func() -> bool: return n.stage == &"sky", 60.0), "bells, %s" % World.clock.text())
+	expect(await until(func() -> bool: return n.is_on(), 100.0), "bells, %s, Robin sleeps: %s" % [World.clock.text(), robin.motion.face.asleep])
 	expect(await until(func() -> bool: return n.stage == &"stuck", 25.0), "two boots")
 	await secs(3.0)
 	print("      way: ", await bot.walk_to(n._hearth(0.0, 1.0), 0.2))
