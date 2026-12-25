@@ -28,12 +28,19 @@ void vertex() {
 void fragment() {
 	vec3 a = tint.rgb * COLOR.rgb;
 	float rough = 0.9;
+	float glint = 0.0;
 	if (gain > 0.0) {
-		a *= texture(tex_col, UV / tile).rgb;
+		vec4 texel = texture(tex_col, UV / tile);
+		a *= texel.rgb;
 		vec4 r = texture(tex_relief, UV / tile);
 		vec2 s = (r.xy * 2.0 - 1.0) / gain * (1.0 - 0.7 * ground);
 		NORMAL = normalize(NORMAL + TANGENT * s.x + BINORMAL * s.y);
 		rough = r.z;
+		if (ground > 0.5) {
+			// Only resolved crystals catch a sharp highlight. Fade their mask
+			// into the snow's satin finish before the specks become subpixel.
+			glint = smoothstep(0.12, 0.72, texel.a) * (1.0 - smoothstep(0.002, 0.008, fwidth(wp.x) + fwidth(wp.z)));
+		}
 	}
 	if (boards > 0.0) {
 		float b = fract(wp.y / boards), w = fwidth(wp.y) / boards;
@@ -42,10 +49,17 @@ void fragment() {
 	float n = noise(wp.xz * 9.0 + wp.y * 3.0) * 0.6 + noise(wp.xz * 31.0 + wp.y * 11.0) * 0.4;
 	float cover = max(smoothstep(0.42, 0.62, wn.y + (n - 0.5) * 0.5) * snow, ground);
 	a = mix(a, vec3(0.80, 0.84, 0.90), cover);
+	if (ground > 0.5) {
+		// Wind scours shallow, broken ridges across the open snow.
+		vec2 p = wp.xz * vec2(0.72, 4.6);
+		p.y += 1.8 * noise(wp.xz * 0.69);
+		float drift = noise(p) - 0.5;
+		a *= 1.0 + 0.095 * drift + 0.025 * (n - 0.5);
+	}
 	if (!FRONT_FACING) NORMAL = -NORMAL;
 	ALBEDO = a;
-	ROUGHNESS = mix(rough, 0.75, cover);
-	SPECULAR = 0.25;
+	ROUGHNESS = mix(mix(rough, 0.75, cover), 0.30, glint);
+	SPECULAR = 0.25 + 0.35 * glint;
 	vec3 w = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 l = mix(sky_side, w.y > 0.0 ? sky_up * 1.15 : sky_down * 0.8, abs(w.y));
 	IRRADIANCE = vec4(l * 0.75 + sky_side * 0.15, 1.0);

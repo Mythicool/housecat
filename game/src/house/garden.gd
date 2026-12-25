@@ -225,6 +225,39 @@ func _bushes() -> void:
 	for s: Vector3 in [Vector3(-7.6, 0, 6.6), Vector3(0.2, 0, 6.4), Vector3(2.7, 0, 6.3), Vector3(3.6, 0, 6.6), Vector3(6.0, 0, 6.8), Vector3(8.0, 0, 4.4), Vector3(8.1, 0, 0.6), Vector3(8.2, 0, -1.6), Vector3(-8.1, 0, 2.8), Vector3(-8.0, 0, -4.0), Vector3(-5.8, 0, -6.6), Vector3(-2.6, 0, -6.5), Vector3(4.6, 0, -6.8), Vector3(9.4, 0, 14.2), Vector3(-4.8, 0, 14.4)]:
 		places.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(1, _rng.randf_range(0.8, 1.15), 1) * _rng.randf_range(0.75, 1.15)), Vector3(s.x, height(s.x, s.z) + 0.18, s.z)))
 	Kit.spread(self, "Bushes", k.mesh(), places)
+	_winterberry(places)
+
+
+## Slender fruiting shoots break up the round snow caps. The garden's
+## shared random sequence also places the houses and icicles, so use our own.
+func _winterberry(places: Array) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2784
+	var k := Kit.new()
+	var bark := mat(&"", Color.WHITE, 0.12)
+	var fruit := mat(&"", Color.WHITE, 0.72)
+	for i in 9:
+		var angle := 2.4 * i
+		var along := Vector3(cos(angle), 0.0, sin(angle))
+		var side := along.cross(Vector3.UP)
+		var reach := rng.randf_range(0.33, 0.69)
+		var base := along * 0.20 + Vector3.UP * 0.08
+		var crown := along * reach + Vector3.UP * rng.randf_range(0.54, 0.89)
+		var fork := base.lerp(crown, 0.61) + along * 0.035 + side * rng.randf_range(-0.07, 0.07)
+		k.tint = Color("5c3121")
+		k.tube([base, fork, crown], [0.012, 0.0065, 0.002], Kit.HERE, bark, false, 0, 5)
+		for sign_x: float in [-1.0, 1.0]:
+			var joint := fork.lerp(crown, rng.randf_range(0.0, 0.48))
+			var dir := (side * sign_x + along * 0.5 + Vector3.UP * rng.randf_range(0.45, 1.7)).normalized()
+			var end := joint + dir * rng.randf_range(0.12, 0.23)
+			k.tint = Color("703e25")
+			k.tube([joint, end], [0.0045, 0.0015], Kit.HERE, bark, false, 0, 4)
+			for j in rng.randi_range(2, 5):
+				var stem := joint.lerp(end, 1.0 - 0.135 * j)
+				var berry := stem + along * (0.010 if j % 2 else -0.010)
+				k.tint = Color("a82219").lerp(Color("ef512b"), rng.randf())
+				k.sphere(rng.randf_range(0.011, 0.015), berry, fruit, 6)
+	Kit.spread(self, "Winterberry", k.mesh(), places, false)
 
 
 ## A little house on a post. The birds of a later task land on it.
@@ -235,9 +268,36 @@ func _feeder() -> void:
 	k.box(Vector3(0.07, 1.45, 0.07), Vector3(0, 0.70, 0), wood)
 	k.box(Vector3(0.40, 0.02, 0.32), Vector3(0, 1.42, 0), wood)
 	for x: float in [-0.19, 0.19]: k.box(Vector3(0.016, 0.03, 0.32), Vector3(x, 1.44, 0), wood)
-	for x: float in [-0.13, 0.13]: for z: float in [-0.11, 0.11]: k.box(Vector3(0.018, 0.22, 0.018), Vector3(x, 1.53, z), wood)
-	for s: float in [-1.0, 1.0]: k.box(Vector3(0.27, 0.016, 0.40), Transform3D(Basis(Vector3(0, 0, 1), -0.62 * s), Vector3(0.105 * s, 1.70, 0)), wood)
-	k.sheet(10, 6, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.46, 1.80 - 0.30 * absf(u - 0.5) + 0.035 * sin(PI * v), (v - 0.5) * 0.43), Kit.HERE, mat(&"", Color.WHITE, 1.0))
+	# A bracket under the tray and two perches just outside its grain lip.
+	k.box(Vector3(0.108, 0.048, 0.099), Vector3(0, 1.38, 0), wood, 0.005)
+	for s: float in [-1.0, 1.0]:
+		k.rod(Vector3(0.026 * s, 1.26, 0), Vector3(0.158 * s, 1.413, 0), 0.015, wood)
+		k.tint = Color("cf8262")
+		k.box(Vector3(0.366, 0.035, 0.016), Vector3(0, 1.442, s * 0.15), wood, 0.002)
+		k.rod(Vector3(-0.172, 1.428, 0.202 * s), Vector3(0.172, 1.428, 0.202 * s), 0.007, wood)
+		k.tint = Color.WHITE
+		for x: float in [-0.13, 0.13]:
+			k.box(Vector3(0.018, 0.262, 0.018), Vector3(x, 1.55, 0.11 * s), wood)
+			k.box(Vector3(0.014, 0.012, 0.072), Vector3(x, 1.418, s * 0.18), wood)
+		k.box(Vector3(0.312, 0.022, 0.019), Vector3(0, 1.659, 0.11 * s), wood)
+		# Pierced, painted gables leave a small opening below the ridge.
+		k.tint = Color("cc6048")
+		for side: float in [-1.0, 1.0]:
+			var beam := Transform3D(Basis(Vector3.BACK, -0.62 * side), Vector3(0.103 * side, 1.681, s * 0.194))
+			k.box(Vector3(0.258, 0.034, 0.023), beam, wood, 0.003)
+		k.tint = Color.WHITE
+	const PITCH := 0.62
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(0.27, 0.016, 0.40), Transform3D(Basis(Vector3.BACK, -PITCH * s), Vector3(0.105 * s, 1.70, 0)), wood)
+	# A solid lip curls down over the eaves. The base follows the actual
+	# roof pitch so that no daylight shows between the snow and the boards.
+	k.sheet(18, 10, func(u: float, v: float) -> Vector3:
+		var x := (u - 0.5) * 0.455
+		var board := 1.70 + (0.105 - absf(x)) * tan(PITCH) + 0.008 / cos(PITCH)
+		var rim := maxf(absf(2.0 * u - 1.0), absf(2.0 * v - 1.0))
+		var depth := 0.016 + 0.017 * (1.0 - rim * rim) + 0.003 * sin(10.0 * u + 7.0 * v)
+		return Vector3(x, board + depth, (v - 0.5) * 0.416),
+		Kit.HERE, mat(&"", Color.WHITE, 1.0), Vector2(0.455, 0.416), 0.021)
 	k.build(self, "Feeder")
 
 
@@ -401,7 +461,8 @@ static func _body(k: Kit, s: Vector3, at: Vector3, wall: Material, white: Materi
 		k.sheet(26, 9, cover, on, snow)
 
 
-## The edge of a forest behind the last houses, two jagged strips in the haze.
+## Two strips of forest in the haze. The nearer treeline has broken tiers
+## of branches, still visible in the gaps between houses through the glass.
 func _far_woods() -> void:
 	var noise := FastNoiseLite.new()
 	noise.seed = 9
@@ -417,11 +478,27 @@ func _far_woods() -> void:
 			var hill := 3.8 + 2.0 * layer + 2.6 * noise.get_noise_2dv(c * 2.2 + Vector2(layer * 5.0, 0)) + 1.6 * noise.get_noise_2dv(c * 11.0)
 			tops.append(hill + (_rng.randf_range(0.8, 2.6) if i % 2 == 0 else _rng.randf_range(-0.6, 0.2)))
 		tops[n] = tops[0]
+		# Reuse the hill and crown samples above. Vary width and lean without
+		# consuming any more numbers from the shared garden generator.
+		var boughs := PackedFloat32Array([0.0, 0.33, 0.27, 0.64, 0.58, 1.0, 0.52, 0.57, 0.20, 0.28])
+		var stride := 4 if layer == 0 else 2
+		var count := n / stride
+		var steps := count * boughs.size()
 		var f := func(u: float, v: float) -> Vector3:
-			var i := roundi(u * n)
-			var a := TAU * i / n
-			return Vector3(-cos(a) * r, lerpf(tops[i], -1.5, v), sin(a) * r)
-		k.sheet(n, 1, f, Kit.HERE, mat(&"", Color(0.17, 0.215, 0.215) if layer == 0 else Color(0.27, 0.32, 0.345), 0.35, 1.0, true))
+			var column := roundi(u * steps) % steps
+			var i := column / boughs.size()
+			var j := column % boughs.size()
+			var base := i * stride
+			var t := float(j) / boughs.size()
+			var peak := tops[base]
+			var low := lerpf(tops[base + 1], tops[(base + 1 + stride) % n], t)
+			var rank := boughs[j]
+			var lean := 0.085 * sin(7.91 * i) * rank
+			var spread := lerpf(sin(2.7 * i), sin(2.7 * ((i + 1) % count)), t) * 0.17
+			var a := TAU * (i + t + spread + lean) / count
+			var y := lerpf(low, peak, rank)
+			return Vector3(-cos(a) * r, lerpf(y, -1.5, v), sin(a) * r)
+		k.sheet(steps, 1, f, Kit.HERE, mat(&"", Color(0.17, 0.215, 0.215) if layer == 0 else Color(0.27, 0.32, 0.345), 0.35, 1.0, true))
 		k.build(self, "Woods%d" % layer, Kit.HERE, false)
 
 

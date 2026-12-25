@@ -1,0 +1,84 @@
+extends Bench
+## Compare the same details at paw height and at their working height.
+## --auto=t_interiors --mods=core,gen,house,props --hours=10,19 --pass=after
+## --views=oak,sofa selects shots. --measure also samples the two wide views.
+
+const VIEWS := {
+	"living": [Vector3(-3.55, 0.41, -0.38), Vector3(-2.28, 0.67, 3.55), 64.0],
+	"sofa": [Vector3(-2.93, 0.36, 1.32), Vector3(-1.30, 0.54, 2.45), 53.0],
+	"blanket": [Vector3(-2.72, 0.46, 2.09), Vector3(-2.20, 0.44, 2.52), 50.0],
+	"chair": [Vector3(-5.48, 0.47, 3.07), Vector3(-4.70, 0.58, 2.15), 56.0],
+	"coffee": [Vector3(-2.61, 0.30, 0.73), Vector3(-1.52, 0.34, 1.21), 51.0],
+	"radiator": [Vector3(-5.55, 0.28, 1.26), Vector3(-6.53, 0.30, 0.83), 56.0],
+	"window": [Vector3(-1.44, 0.85, 3.93), Vector3(-1.50, 1.08, 5.05), 58.0],
+	"casement": [Vector3(-1.22, 1.00, 4.44), Vector3(-1.60, 1.06, 5.15), 51.0],
+	"feeder": [Vector3(-1.83, 1.13, 4.85), Vector3(-1.90, 1.07, 8.60), 23.0],
+	"garden": [Vector3(-1.13, 1.04, 4.72), Vector3(0.23, 0.23, 6.43), 49.0],
+	"portrait": [Vector3(-0.36, 1.53, 3.20), Vector3(0.32, 1.60, 3.26), 47.0],
+	"birches": [Vector3(-1.18, 1.54, 0.38), Vector3(-1.05, 1.80, -0.925), 36.0],
+	"gallery": [Vector3(-0.72, 1.405, -2.12), Vector3(-0.72, 1.403, -1.11), 43.0],
+	"village": [Vector3(-0.72, 1.406, -1.69), Vector3(-0.72, 1.406, -1.11), 47.0],
+	"lake": [Vector3(4.64, 1.43, 0.08), Vector3(4.64, 1.665, -0.925), 42.0],
+	"sunset": [Vector3(4.91, 1.51, -0.20), Vector3(5.03, 1.685, -0.925), 46.0],
+	"calendar": [Vector3(-2.12, 1.35, -2.015), Vector3(-1.99, 1.34, -2.625), 39.0],
+	"recipe": [Vector3(-2.80, 0.81, -3.106), Vector3(-2.34, 0.805, -3.106), 27.0],
+	"bedroom": [Vector3(4.35, 0.31, 3.85), Vector3(4.60, 0.80, 5.10), 58.0],
+	"oak": [Vector3(-3.42, 0.27, 1.45), Vector3(-3.59, 0.04, 3.30), 53.0],
+	"hall": [Vector3(1.31, 0.31, 1.47), Vector3(1.23, 0.46, -2.35), 62.0],
+	"trim": [Vector3(1.40, 0.30, -0.36), Vector3(2.34, 0.45, 0.10), 54.0],
+	"kitchen": [Vector3(-3.86, 0.36, -2.60), Vector3(-4.15, 0.78, -4.60), 63.0],
+	"apron": [Vector3(-3.72, 0.48, -3.38), Vector3(-4.25, 0.65, -4.42), 58.0],
+	"table": [Vector3(-3.70, 0.42, -3.60), Vector3(-6.20, 0.72, -2.00), 60.0],
+	"tile": [Vector3(-3.08, 0.25, -3.20), Vector3(-4.01, 0.02, -3.62), 47.0],
+	"fridge": [Vector3(-3.02, 0.32, -2.70), Vector3(-2.32, 0.52, -2.95), 59.0],
+	"sink": [Vector3(-4.76, 1.24, -4.25), Vector3(-4.18, 0.96, -4.74), 54.0],
+	"bed": [Vector3(4.59, 0.38, 3.40), Vector3(4.58, 0.59, 0.10), 60.0],
+	"hem": [Vector3(3.43, 0.32, 2.38), Vector3(4.67, 0.50, 0.41), 63.0],
+	"duvet": [Vector3(5.74, 1.06, 1.68), Vector3(4.53, 0.62, -0.12), 54.0],
+	"office": [Vector3(6.20, 0.35, -2.40), Vector3(3.40, 0.70, -4.60), 64.0],
+	"desk": [Vector3(5.59, 1.07, -3.99), Vector3(5.00, 0.92, -4.625), 60.0],
+	"cables": [Vector3(4.81, 0.29, -3.20), Vector3(4.90, 0.58, -4.70), 60.0],
+	"bath": [Vector3(2.05, 0.31, -3.01), Vector3(0.85, 0.42, -4.06), 60.0],
+	"feet": [Vector3(1.45, 0.18, -3.42), Vector3(1.07, 0.13, -3.59), 48.0],
+	"basin": [Vector3(1.62, 1.12, -4.01), Vector3(2.58, 0.79, -4.43), 53.0],
+}
+
+
+## A successful file write can still leave a blank frame. Sample the small
+## contact-sheet tile so the check costs the same at all capture resolutions.
+func _has_detail(tile: Image) -> bool:
+	var low := 1.0
+	var high := 0.0
+	for y in range(4, tile.get_height(), 8):
+		for x in range(4, tile.get_width(), 8):
+			var value := tile.get_pixel(x, y).get_luminance()
+			low = minf(low, value)
+			high = maxf(high, value)
+			if high - low > 0.025: return true
+	return false
+
+
+func go() -> void:
+	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
+	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
+	var width := int(World.arg("width", "960"))
+	for h in World.arg("hours", "10").split(",", false):
+		var prefix := "%s_%s_" % [World.arg("pass", "home").validate_filename(), h.validate_filename()]
+		var tiles: Array[Image] = []
+		World.clock.set_time(float(h))
+		await World.light.settle()
+		for id in views:
+			if not VIEWS.has(id):
+				expect(false, "unknown view " + id)
+				continue
+			var v: Array = VIEWS[id]
+			look(v[0], v[1], v[2])
+			await wait(24)
+			var frame := await picture(width)
+			expect(frame.save_jpg(dir.path_join(prefix + id + ".jpg"), 0.95) == OK, prefix + id)
+			frame.resize(480, 480 * frame.get_height() / frame.get_width(), Image.INTERPOLATE_LANCZOS)
+			expect(_has_detail(frame), prefix + id + " has visible contrast")
+			tiles.append(frame)
+			if World.args.has("measure") and id in ["living", "kitchen"]:
+				await perf(prefix + id, 2.0)
+		paste(prefix + "sheet", tiles, 2)
