@@ -15,6 +15,8 @@ for (const f of fs.readdirSync(from)) if (/\.js$/.test(f)) { fs.copyFileSync(pat
 const stamp = Date.now().toString(36); for (const f of Object.values(files)) for (const p of f.parts) p[0] += "?" + stamp;      // a new version is not mixed with the old one in the cache of a browser
 const put = {LETTERS: letters, WINDOW: win, FILES: files, GODOT: godot}; let page = fs.readFileSync(path.join(here, "page.html"), "utf8");
 for (const k in put) page = page.replace(new RegExp(`/\\*${k}\\*/(\\{\\}|"")`), () => JSON.stringify(put[k]).replace(/</g, "\\u003c"));
-page = page.replace(/src="(\w+\.js)"/g, `src="$1?${stamp}"`);
-fs.writeFileSync(path.join(to, "index.html"), page); fs.copyFileSync(path.join(here, "page.js"), path.join(to, "page.js"));
+page = page.replace("/*WARM*/\"\"", JSON.stringify("shaders.json?" + stamp)).replace(/src="(\w+\.js)"/g, `src="$1?${stamp}"`);
+fs.writeFileSync(path.join(to, "index.html"), page); fs.copyFileSync(path.join(here, "page.js"), path.join(to, "page.js")); fs.copyFileSync(path.join(here, "warm.js"), path.join(to, "warm.js"));
+const list = path.join(here, "../build/shaders.json");      // the shaders that the page prepares, recorded by tools/shaders_web.sh
+if (fs.existsSync(list)) fs.copyFileSync(list, path.join(to, "shaders.json")); else console.log("no list of shaders yet: bash tools/shaders_web.sh");
 console.log(`download ${(sum / 1048576).toFixed(1)} MB`);

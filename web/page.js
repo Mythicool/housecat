@@ -97,7 +97,7 @@ async function part(name, tries = 3) {
 async function whole(name) {
   const f = FILES[name], jobs = f.parts.map(p => part(p[0]));
   jobs.forEach(j => j.catch(() => 0));
-  const src = new ReadableStream({async start(c) { try { for (const j of jobs) { for (const b of await j) c.enqueue(b); } c.close(); } catch (e) { c.error(e); } }});
+  const src = new ReadableStream({async start(c) { try { for (const j of jobs) { for (const b of await j) c.enqueue(b); } if (name === "index.pck") await window.warming; c.close(); } catch (e) { c.error(e); } }});
   return new Response(f.gzip ? src.pipeThrough(new DecompressionStream("gzip")) : src, {headers: {"content-type": name.endsWith(".wasm") ? "application/wasm" : "application/octet-stream"}});
 }
 window.fetch = (what, o) => { const n = String(what && what.url || what).split("/").pop().split("?")[0]; return FILES[n] ? whole(n) : ask(what, o); };
@@ -136,7 +136,7 @@ document.addEventListener("fullscreenchange", () => { full.textContent = documen
 // ---------------------------------------------------------------- what the game calls
 window.housecat = {
   tell(s, w, rest) { if (phase !== "house") next("house"); left = rest >= 0 ? seconds(rest) : ""; show(E + (1 - E) * s * .999, w); },
-  ready() { next("done"); show(1); state = "click"; paper.classList.add("click"); draw(); try { localStorage.setItem("housecat_times", JSON.stringify(took)); } catch {}
+  ready() { warm.end(); next("done"); show(1); state = "click"; paper.classList.add("click"); draw(); try { localStorage.setItem("housecat_times", JSON.stringify(took)); } catch {}
     const go = () => { if (state !== "click") return; state = "play"; wake(); paper.classList.add("gone"); canvas.focus(); document.dispatchEvent(new Event("housecat")); };
     if (query.has("args")) go(); else { paper.onclick = go; addEventListener("keydown", go, {once: true}); } },
   listen(escape, hide) { onEscape = escape; onHide = hide; },
@@ -151,6 +151,7 @@ function start() {
   message = null; state = "load"; since = performance.now(); draw(); tick();
   GODOT.args = (query.get("args") || "").split(" ").filter(Boolean); if (GODOT.args.length) GODOT.args.unshift("--");
   GODOT.canvas = canvas;
+  if (!window.__nowarm) window.warming = window.warming || warm.start(WARM).then(w => { if (w.all) console.log(`shaders: ${w.done} of ${w.all} prepared in ${w.seconds.toFixed(1)} s, ${w.failed} failed`); });      // see warm.js
   const engine = window.engine = new Engine(GODOT);
   engine.startGame({onProgress: () => { if (phase === "down" && got >= total) next("engine"); }, onExit: () => { playing = false; stop(["The cat has gone to sleep.", 60, INK], ["Load the page again to wake it up.", 34, LEAD]); }})
     .catch(e => { console.error(e); stop(["Something fell off a table.", 56, INK], [String(e && e.message || e).slice(0, 160), 28, LEAD], ["Load the page again. If that does not help, close other tabs: the house needs about 1 GB of memory.", 32, RED]); });
