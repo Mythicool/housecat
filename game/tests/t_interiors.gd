@@ -390,9 +390,74 @@ const VIEWS := {
 	"weft": [Vector3(5.567, 0.163, 2.821), Vector3(5.323, 0.012, 2.823), 35.0],
 	"elbow": [Vector3(6.102, 0.637, 2.997), Vector3(6.071, 0.274, 3.227), 60.0],
 	"stack": [Vector3(3.883, 0.654, -4.22), Vector3(3.244, 0.522, -3.753), 48.0],
+	"casementlock": [Vector3(-1.47, 1.23, 4.82), Vector3(-1.615, 1.206, 5.112), 48.0],
+	"hingepin": [Vector3(6.402, 1.083, -3.392), Vector3(6.715, 1.005, -3.655), 43.0],
+	"windowboard": [Vector3(6.216, 0.965, -2.64), Vector3(6.616, 0.798, -2.934), 46.0],
+	"astragal": [Vector3(-1.08, 1.39, 4.75), Vector3(-1.12, 1.6, 5.12), 47.0],
+	"eastsash": [Vector3(5.18, 0.39, -2.68), Vector3(6.6, 1.35, -2.975), 72.0],
+	"kitchenlock": [Vector3(-4.45, 1.5, -4.65), Vector3(-4.18, 1.294, -5.106), 40.0],
+	"milkpane": [Vector3(1.75, 1.153, -4.33), Vector3(1.6, 1.46, -5.109), 62.0],
+	"southsill": [Vector3(4.76, 0.48, 4.63), Vector3(4.313, 0.56, 4.995), 52.0],
+	"stonecap": [Vector3(-1.4, 0.726, 5.77), Vector3(-1.98, 0.49, 5.27), 48.0],
+	"terrace": [Vector3(-4.62, 0.295, 3.21), Vector3(-4.34, 0.89, 5.14), 65.0],
+	"sliderpull": [Vector3(-4.16, 0.916, 4.73), Vector3(-4.397, 1.019, 5.09), 45.0],
+	"track": [Vector3(-4.14, 0.185, 4.55), Vector3(-4.394, 0.043, 5.123), 45.0],
+	"jamb": [Vector3(-3.94, 0.473, 4.84), Vector3(-3.298, 0.247, 5.101), 52.0],
+	"rollers": [Vector3(-4.61, 0.2, 4.73), Vector3(-4.42, 0.043, 5.12), 34.0],
+	"guitar": [Vector3(4.62, 0.47, -2.9), Vector3(4.22, 0.52, -1.48), 49.0],
+	"soundhole": [Vector3(4.06, 0.36, -1.85), Vector3(4.22, 0.37, -1.53), 47.0],
+	"bridge": [Vector3(4.311, 0.312, -1.715), Vector3(4.22, 0.285, -1.53), 36.0],
+	"strings": [Vector3(4.16, 0.638, -1.747), Vector3(4.22, 0.721, -1.488), 46.0],
+	"tuners": [Vector3(4.32, 0.96, -1.71), Vector3(4.22, 0.97, -1.48), 46.0],
+	"cradle": [Vector3(4.52, 0.09, -1.9), Vector3(4.22, 0.13, -1.5), 43.0],
+	"bout": [Vector3(4.39, 0.37, -1.105), Vector3(4.22, 0.36, -1.43), 55.0],
+	"packing": [Vector3(5.766, 0.575, -2.95), Vector3(5.801, 0.268, -1.76), 67.0],
+	"carton": [Vector3(5.84, 0.25, -2.05), Vector3(6.26, 0.21, -1.45), 52.0],
+	"tape": [Vector3(6.359, 0.497, -1.802), Vector3(6.265, 0.335, -1.566), 42.0],
+	"studyfloor": [Vector3(4.07, 0.75, -2.05), Vector3(4.92, 0.03, -3.12), 69.0],
+	"turnededge": [Vector3(5.94, 0.15, -2.05), Vector3(5.66, 0.018, -2.35), 40.0],
+	"loom": [Vector3(4.35, 0.119, -3.036), Vector3(4.72, 0.052, -4.35), 60.0],
+	"strip": [Vector3(4.81, 0.23, -4.345), Vector3(4.986, 0.035, -4.8), 51.0],
+	"strain": [Vector3(5.17, 0.143, -4.656), Vector3(5.013, 0.05, -4.8), 49.0],
+	"wallplug": [Vector3(3.648, 0.204, -4.719), Vector3(3.4, 0.27, -4.977), 42.0],
+	"riser": [Vector3(4.795, 0.229, -4.652), Vector3(5.037, 0.432, -4.914), 57.0],
+	"bottleshelf": [Vector3(1.91, 1.54, -4.21), Vector3(2.45, 1.41, -4.88), 50.0],
+	"brace": [Vector3(2.38, 1.03, -4.49), Vector3(2.2, 1.28, -4.893), 47.0],
+	"bathbasket": [Vector3(1.46, 0.27, -3.11), Vector3(0.77, 0.29, -2.79), 58.0],
+	"basketlid": [Vector3(1.22, 0.85, -2.53), Vector3(0.76, 0.56, -2.79), 55.0],
+	"basketopen": [Vector3(0.93, 0.96, -3.15), Vector3(0.74, 0.46, -2.79), 58.0],
+	"basketpin": [Vector3(1.246, 0.65, -3.116), Vector3(0.967, 0.547, -2.799), 42.0],
+	"bathseat": [Vector3(1.39, 0.16, -4.18), Vector3(1.72, 0.16, -4.63), 49.0],
+	"wedges": [Vector3(1.41, 0.54, -4.4), Vector3(1.69, 0.31, -4.6), 42.0],
+	"tufting": [Vector3(1.45, 0.12, -3.42), Vector3(1.56, 0.01, -3.8), 41.0],
+	"bathmat": [Vector3(1.9, 0.94, -3.5), Vector3(1.59, 0, -3.91), 60.0],
+	"scales": [Vector3(2.25, 0.23, -3.08), Vector3(2.54, 0.03, -2.83), 56.0],
+	"scaledial": [Vector3(2.46, 0.19, -2.79), Vector3(2.54, 0.048, -2.93), 44.0],
+	"soak": [Vector3(1.952, 0.48, -3.065), Vector3(0.89, 0.576, -4.238), 62.0],
+	"taptub": [Vector3(1.12, 0.917, -4.33), Vector3(0.86, 0.708, -4.796), 47.0],
+	"taphead": [Vector3(0.727, 0.87, -4.655), Vector3(0.766, 0.732, -4.835), 37.0],
+	"bathplug": [Vector3(0.888, 0.673, -4.287), Vector3(0.86, 0.289, -4.642), 53.0],
+	"waste": [Vector3(0.82, 0.328, -4.383), Vector3(0.862, 0.208, -4.59), 42.0],
+	"overflow": [Vector3(1.015, 0.539, -4.531), Vector3(0.86, 0.534, -4.838), 35.0],
+	"rainhead": [Vector3(0.986, 1.697, -4.48), Vector3(0.88, 2.029, -4.68), 48.0],
+	"gooseneck": [Vector3(1.44, 1.78, -4.207), Vector3(0.795, 2.054, -4.67), 51.0],
+	"canopy": [Vector3(1.636, 1.507, -3.226), Vector3(0.86, 2.094, -4.092), 69.0],
+	"showerbrace": [Vector3(0.864, 1.187, -4.556), Vector3(0.556, 1.052, -4.69), 48.0],
+	"rings": [Vector3(0.875, 1.846, -4.322), Vector3(0.547, 1.98, -4.249), 43.0],
+	"openrail": [Vector3(-4.663, 0.366, 4.225), Vector3(-4.245, 0.268, 5.109), 61.0],
+	"latchfoot": [Vector3(-3.86, 0.146, 4.856), Vector3(-3.28, 0.032, 5.139), 32.0],
+	"dropper": [Vector3(0.974, 2.21, -3.829), Vector3(0.87, 1.996, -3.332), 57.0],
+	"crowncap": [Vector3(1.355, 2.271, -3.623), Vector3(0.86, 2.57, -3.49), 54.0],
+	"adaptor": [Vector3(4.845, 0.129, -4.465), Vector3(4.755, 0.026, -4.722), 53.0],
+	"socketplate": [Vector3(3.493, 0.408, -4.857), Vector3(3.4, 0.272, -4.97), 38.0],
+	"endpin": [Vector3(4.068, 0.057, -1.647), Vector3(4.22, 0.129, -1.479), 44.0],
+	"supply": [Vector3(0.984, 0.835, -4.473), Vector3(0.625, 0.71, -4.727), 40.0],
+	"aeratorbath": [Vector3(0.767, 0.657, -4.419), Vector3(0.86, 0.746, -4.624), 35.0],
 }
 
 const OPEN_LEAVES := {
+	"basketopen": ["Bath/BasketLid"],
+	"openrail": ["GlassDoor"],
 	"wardrobe": ["Bedroom/Wardrobe/WardrobeLeft", "Bedroom/Wardrobe/WardrobeRight"],
 	"shirts": ["Bedroom/Wardrobe/WardrobeLeft", "Bedroom/Wardrobe/WardrobeRight"],
 	"hanger": ["Bedroom/Wardrobe/WardrobeLeft", "Bedroom/Wardrobe/WardrobeRight"],
@@ -695,6 +760,32 @@ func _check_room_lights(views: PackedStringArray) -> void:
 
 func _check_surfaces(views: PackedStringArray) -> void:
 	_check_landings(views)
+	if views.has("casementlock"):
+		for key: StringName in Plan.OPENINGS:
+			var o: Dictionary = Plan.OPENINGS[key]
+			if o.kind != "window": continue
+			var at := Shell.frame(o)
+			var glass := World.ray(at * Vector3(0.12, o.sill + 0.3, 0.01), at * Vector3(0.12, o.sill + 0.3, -0.28), World.L_WORLD)
+			expect(not glass.is_empty() and glass.collider.name == "Glass_" + key, "%s retains its glass collider" % key)
+			var sill := at * Vector3(-0.15, o.sill + 0.008, 0.023)
+			var ledge := World.ray(sill + Vector3.UP * 0.04, sill - Vector3.UP * 0.035, World.L_WORLD)
+			expect(not ledge.is_empty() and ledge.position.distance_to(sill) < 0.001, "%s sill keeps its landing height" % key)
+		var slider := World.house.get_node("GlassDoor") as Leaf
+		expect(slider.locked and slider.slides and slider.amount < 0.001, "the porch door begins shut and locked")
+	if views.has("guitar"):
+		_landing(Vector3(4.28, 0.009, -2.55), "office rug")
+		_landing(Vector3(4.99, 0.04, -4.80), "power strip")
+		_landing(Vector3(6.43, 0.348, -1.48), "sealed carton")
+		var body := World.ray(Vector3(4.22, 0.375, -1.65), Vector3(4.22, 0.375, -1.35), World.L_FURNITURE)
+		expect(not body.is_empty() and absf(body.position.z + 1.525) < 0.001, "guitar body stays in its original footprint")
+	if views.has("bathbasket"):
+		_landing(BathParts.BASKET + Vector3.UP * 0.571, "wicker lid")
+		_landing(BathParts.BASKET + Vector3.UP * 0.020, "hamper base")
+		_landing(BathParts.STOOL + Vector3.UP * 0.320, "stool seat")
+		_landing(BathParts.MAT + Vector3.UP * 0.014, "bath mat")
+		_landing(Vector3(2.54, 0.044, -2.83), "scales")
+		_landing(Vector3(2.42, BathParts.SHELF_TOP, -4.855), "bottle shelf")
+		_landing(BathParts.TUB + Vector3.UP * 0.21, "tub floor")
 	if views.has("bedstead"):
 		# A correctly placed landing can hide a rotated visual mattress.
 		var bedding := World.house.get_node("Bedroom/Build/MattressSheetPillows") as MeshInstance3D
@@ -830,12 +921,20 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 			expect(not _casts(cells, Vector3(x, 0.427, -4.448), Vector3(x, 0.427, -4.80)), "light enters the drum at %.2f" % x)
 			expect(_casts(cells, Vector3(x, 0.427, -4.80), Vector3(x, 0.427, -4.985)), "the drum back blocks light at %.2f" % x)
 	if room == "Office":
+		expect(_casts(cells, Vector3(4.25, 0.27, -1.66), Vector3(4.25, 0.27, -1.32)), "the guitar body blocks light")
+		expect(_casts(cells, Vector3(6.26, 0.40, -1.31), Vector3(6.26, 0.31, -1.31)), "the carton casts a lid shadow")
 		expect(_casts(cells, Vector3(3.37, 0.36, -2.85), Vector3(3.37, 0.28, -2.85)), "the paper shelf casts a shadow")
 		expect(not _casts(cells, Vector3(3.71, 0.05, -2.95), Vector3(3.09, 0.05, -2.95)), "light travels between printer stand feet")
 		expect(_casts(cells, Vector3(5.13, 1.145, -4.71), Vector3(5.13, 1.145, -4.79)), "the monitor casts a shadow")
 		expect(_casts(cells, Vector3(4.65, 0.80, -4.24), Vector3(4.65, 0.70, -4.24)), "the desk casts a shadow")
 		expect(not _casts(cells, Vector3(4.81, 0.30, -4.18), Vector3(4.81, 0.30, -4.90)), "light reaches under the desk")
 	if room == "Bath":
+		expect(_casts(cells, Vector3(0.86, 0.37, -4.49), Vector3(0.86, 0.06, -4.49)), "the tub floor casts a shadow")
+		expect(not _casts(cells, Vector3(0.86, 0.86, -4.25), Vector3(0.86, 0.31, -4.25)), "the bath stays hollow")
+		expect(not _casts(cells, Vector3(0.50, 0.085, -4.21), Vector3(1.29, 0.085, -4.21)), "light reaches below the tub")
+		expect(_casts(cells, Vector3(1.72, 0.39, -4.63), Vector3(1.72, 0.21, -4.63)), "the stool seat blocks light")
+		expect(not _casts(cells, Vector3(1.72, 0.06, -4.87), Vector3(1.72, 0.06, -4.37)), "light passes between the stool legs")
+		expect(_casts(cells, Vector3(2.44, 1.46, -4.89), Vector3(2.44, 1.28, -4.89)), "the bottle shelf casts a shadow")
 		var at := BathParts.BASIN
 		expect(_casts(cells, at * Vector3(0.29, 0.89, 0.21), at * Vector3(0.29, 0.79, 0.21)), "the stone counter casts a shadow")
 		expect(_casts(cells, at * Vector3(0.11, 0.24, 0.18), at * Vector3(0.11, 0.14, 0.18)), "the washstand shelf casts a shadow")
@@ -875,6 +974,28 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 ## Count the actual room cells after the static meshes have been batched.
 ## Each triangle is counted once here, before culling and the lamps' passes.
 func _geometry() -> void:
+	# The shell is batched separately from the furniture. Trace through
+	# an open pane and its meeting stile on each side of the house.
+	var shell: Array[MeshInstance3D] = []
+	var triangles := 0
+	for child in World.house.get_children():
+		if not child is MeshInstance3D or not String(child.name).begins_with("RoomShadow"): continue
+		var mesh := child.mesh as ArrayMesh
+		if mesh == null: continue
+		shell.append(child)
+		for part in mesh.get_surface_count():
+			var count := mesh.surface_get_array_index_len(part)
+			triangles += (count if count > 0 else mesh.surface_get_array_len(part)) / 3
+	print("GEOMETRY Shell static shadow cells %d triangles %d" % [shell.size(), triangles])
+	for key: StringName in Plan.OPENINGS:
+		var o: Dictionary = Plan.OPENINGS[key]
+		if o.kind != "window": continue
+		var opening := Shell.frame(o)
+		var height: float = lerpf(o.sill, o.head, 0.22)
+		var panel := Vector3(Shell.width(o) * 0.15, height, 0)
+		var stile := Vector3(0.014, height, 0)
+		expect(not _casts(shell, opening * panel, opening * (panel + Vector3.FORWARD * 0.27)), "light passes through %s" % key)
+		expect(_casts(shell, opening * stile, opening * (stile + Vector3.FORWARD * 0.27)), "the meeting stile shades %s" % key)
 	for room in ["Kitchen", "Living", "Hall", "Bedroom", "Office", "Bath", "Utility"]:
 		var cells: Array[MeshInstance3D] = []
 		var faces := 0

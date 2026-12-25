@@ -25,16 +25,96 @@ static func tub(root: Node3D) -> void:
 			var foot := Vector3(s * 0.22, 0, z)
 			_claw(k, foot, s)
 			P.solid(root, Vector3(0.065, 0.17, 0.09), k.frame * Kit.put(foot.x, 0.085, z), &"brass")
-	# Drain, overflow and a tether chain are permanent fittings, not loose props.
-	k.lathe([[0, 0.136], [0.021, 0.136], [0.021, 0.207], [0.030, 0.209], [0.029, 0.211], [0, 0.211]], Vector3(0, 0, -0.48), P.m(k, &"chrome"), 0.0006, 20)
-	for i in 7:
-		var a := TAU * i / 7.0
-		k.cylinder(0.002, 0.0008, Vector3(cos(a) * 0.016, 0.211, -0.48 + sin(a) * 0.016), P.m(k, &"black_metal"), 0)
-	k.lathe([[0.031, -0.008], [0.032, 0.004], [0.026, 0.010], [0.014, 0.012], [0.0, 0.012]], Kit.put(0, 0.53, -0.732, 0, 80), P.m(k, &"chrome"), 0.001, 20)
-	k.tube([Vector3(0, 0.53, -0.721), Vector3(0.018, 0.34, -0.652), Vector3(0.035, 0.217, -0.573), Vector3(0.025, 0.213, -0.494), Vector3(0, 0.213, -0.48)], 0.0018, Kit.HERE, P.m(k, &"brass"), true, 1, 6)
+	_waste(k)
 	_taps(k)
 	_shower(k, root)
-	k.build(root, "ClawfootBath")
+	var tub_mesh := k.build(root, "ClawfootBath")
+	if Kit.keep: tub_mesh.set_meta(&"kit", _tub_shadow(k.frame))
+
+
+# Keep the bath hollow and let light pass beneath the belly and between
+# the four feet. No need to project every link or spray hole.
+static func _tub_shadow(at: Transform3D) -> Kit:
+	var k := Kit.new()
+	k.frame = at
+	var profile: Array[Vector4] = [
+		Vector4(0.006, 0.140, 0.015, 0), Vector4(0.19, 0.145, 0.615, 0),
+		Vector4(0.26, 0.209, 0.69, 0), Vector4(0.31, 0.60, 0.773, 0),
+		Vector4(0.337, 0.61, 0.803, 0), Vector4(0.325, 0.64, 0.79, 0),
+		Vector4(0.285, 0.637, 0.75, 0), Vector4(0.245, 0.325, 0.68, 0),
+		Vector4(0.21, 0.23, 0.63, 0), Vector4(0.152, 0.21, 0.576, 0),
+		Vector4(0.005, 0.21, 0.012, 0)]
+	_bath_skin(k, profile, Color.WHITE, 28)
+	var brass := Mats.of(&"brass")
+	for s: float in [-1.0, 1.0]:
+		for z: float in [-0.54, 0.54]:
+			k.tube([Vector3(s * 0.22, 0.0, z), Vector3(s * 0.22, 0.045, z),
+					Vector3(s * 0.222, 0.118, z), Vector3(s * 0.18, 0.20, z)],
+					[0.024, 0.034, 0.021, 0.047], Kit.HERE, brass, false, 1, 7)
+		k.tube([Vector3(s * 0.097, 0.627, -0.759), Vector3(s * 0.097, 0.75, -0.759)], 0.015, Kit.HERE, brass, false, 1, 6)
+		k.tube([Vector3(0, 1.98, s * 0.79), Vector3(0, 2.6, s * 0.79)], 0.005, Kit.HERE, brass, false, 0, 5)
+	k.tube([Vector3(0.097, 0.702, -0.759), Vector3(0.097, 0.702, -0.673), Vector3(-0.097, 0.702, -0.673),
+			Vector3(-0.265, 0.702, -0.57), Vector3(-0.265, 1.96, -0.57), Vector3(-0.22, 2.12, -0.57),
+			Vector3(0.02, 2.105, -0.57), Vector3(0.02, 2.06, -0.57)], 0.011, Kit.HERE, brass, false, 0, 6)
+	k.tube([Vector3(0, 0.702, -0.673), Vector3(0, 0.80, -0.61), Vector3(0, 0.79, -0.525),
+			Vector3(0, 0.735, -0.51)], 0.013, Kit.HERE, brass, false, 1, 6)
+	k.lathe([[0, 2.023], [0.099, 2.023], [0.099, 2.036], [0.011, 2.078], [0, 2.078]],
+			Vector3(0.02, 0, -0.57), brass, 0, 16)
+	var rail := []
+	for p: Vector2 in Kit.round_rect(0.65, 1.58, 0.27, 4): rail.append(Vector3(p.x, 1.98, p.y))
+	rail.append(rail[0])
+	k.tube(rail, 0.008, Kit.HERE, brass, false, 0, 6)
+	return k
+
+
+static func _waste(k: Kit) -> void:
+	var drain := Vector3(0, 0, -0.48)
+	var chrome := P.m(k, &"chrome")
+	k.lathe([[0.019, 0.136], [0.023, 0.136], [0.023, 0.208], [0.030, 0.209],
+			[0.030, 0.210], [0.028, 0.2115], [0.023, 0.2115], [0.022, 0.2105], [0, 0.2105]], drain, chrome, 0, 28)
+	for i in 8:
+		var a := TAU * i / 8.0
+		var origin := drain + Vector3(0.014 * cos(a), 0.2107, 0.014 * sin(a))
+		k.lathe([[0.003, -0.0006], [0.0034, 0], [0, 0]], origin, P.m(k, &"black_metal"), 0, 9)
+	k.lathe([[0.004, 0.210], [0.0036, 0.2115], [0, 0.212]], drain, P.m(k, &"brass"), 0, 12)
+	k.box(Vector3(0.006, 0.0004, 0.0009), Kit.put(0, 0.212, -0.48, 27), P.m(k, &"black_metal"), 0)
+	# The overflow leans with the end wall. Its lower lip stands clear
+	# of a dark inlet and carries the ball chain's retaining eye.
+	var overflow := Kit.put(0, 0.53, -0.732, 0, 80)
+	k.lathe([[0.034, -0.007], [0.035, 0.002], [0.033, 0.004], [0.027, 0.004], [0.026, 0.003]],
+			overflow, P.m(k, &"chrome"), 0, 28)
+	k.lathe([[0.027, 0], [0.027, 0.005], [0, 0.005]], overflow, P.m(k, &"black_metal"), 0, 24)
+	k.lathe([[0.029, 0.002], [0.030, 0.006], [0.027, 0.010], [0.021, 0.013], [0, 0.014]],
+			overflow * Kit.put(0, 0, -0.004), P.m(k, &"chrome"), 0, 28)
+	for s: float in [-1, 1]:
+		var screw := overflow * Kit.put(s * 0.018, 0.012, -0.004)
+		k.cylinder(0.0031, 0.002, screw, P.m(k, &"brass"), 0.0004)
+		k.box(Vector3(0.0048, 0.0004, 0.00075), screw * Kit.put(0, 0.001, 0, s * 21), P.m(k, &"black_metal"), 0)
+	# The rubber stopper lies clear of the strainer on the flat of the tub.
+	var plug := Vector3(0.066, 0.210, -0.443)
+	k.lathe([[0, 0], [0.018, 0], [0.021, 0.013], [0.026, 0.014], [0.026, 0.018], [0.024, 0.019],
+			[0.020, 0.019], [0.019, 0.017], [0.006, 0.017], [0.005, 0.020], [0, 0.020]],
+			plug, P.m(k, &"rubber", Color("3a4240")), 0.00045, 24)
+	var brass := P.m(k, &"brass")
+	k.cylinder(0.0053, 0.0035, plug + Vector3.UP * 0.02, brass, 0.0004)
+	k.tube([Vector3(-0.003, 0.021, 0), Vector3(-0.004, 0.026, 0), Vector3(0, 0.029, 0),
+			Vector3(0.004, 0.026, 0), Vector3(0.003, 0.021, 0)], 0.001, plug, brass, true, 0, 6)
+	k.tube([Vector3(0, 0.536, -0.720), Vector3(0, 0.531, -0.711), Vector3(0, 0.522, -0.71),
+			Vector3(0, 0.52, -0.723)], 0.0018, Kit.HERE, brass, true, 0, 7)
+	# Resample by length so the beads remain evenly spaced through the bend.
+	var chain := PackedVector3Array([Vector3(0, 0.523, -0.711), Vector3(0.013, 0.348, -0.666),
+			Vector3(0.024, 0.257, -0.621), Vector3(0.039, 0.221, -0.591), Vector3(0.056, 0.215, -0.558),
+			Vector3(0.076, 0.213, -0.522), Vector3(0.086, 0.213, -0.485), Vector3(0.09, 0.218, -0.469),
+			Vector3(0.088, 0.232, -0.461), Vector3(0.079, 0.237, -0.455),
+			Vector3(0.066, 0.237, -0.443)])
+	k.tube(Array(chain), 0.00095, Kit.HERE, brass, false, 0, 5)
+	var travel := 0.0
+	for i in range(1, chain.size()):
+		var length := chain[i].distance_to(chain[i - 1])
+		while travel < length:
+			k.sphere(0.0026, chain[i - 1].lerp(chain[i], travel / length), brass, 6)
+			travel += 0.0068
+		travel -= length
 
 
 ## Each ring has its own width, height, length and lengthwise offset. The
@@ -69,13 +149,13 @@ static func _bath_shell(k: Kit) -> void:
 	_bath_skin(k, enamel, Color.WHITE)
 
 
-static func _bath_skin(k: Kit, rings: Array[Vector4], color: Color) -> void:
+static func _bath_skin(k: Kit, rings: Array[Vector4], color: Color, sides := 72) -> void:
 	var shape := func(u: float, v: float) -> Vector3:
 		var r := rings[roundi(v * (rings.size() - 1))]
 		var a := Vector2.from_angle(TAU * u)
 		# Broader sides than an ellipse, with continuous tangents at the ends.
 		return Vector3(r.x * a.x * (1.0 + 0.47 * a.y * a.y), r.y, r.w + r.z * a.y * (1.0 + 0.23 * a.x * a.x))
-	k.sheet(72, rings.size() - 1, shape, Kit.HERE, P.m(k, &"porcelain", color), Vector2(3.8, 0.9))
+	k.sheet(sides, rings.size() - 1, shape, Kit.HERE, P.m(k, &"porcelain", color), Vector2(3.8, 0.9))
 
 
 ## A brass ball in the grip of three toes, with a fluted knee casting
@@ -125,46 +205,127 @@ static func _taps(k: Kit) -> void:
 	# still room for the shampoo bottle centred on the back ledge.
 	for x: float in [-0.097, 0.097]:
 		var brass := P.m(k, &"brass")
-		k.lathe([[0.024, 0.633], [0.025, 0.645], [0.023, 0.648], [0.014, 0.651],
+		k.lathe([[0.010, 0.618], [0.014, 0.625], [0.016, 0.636], [0.018, 0.638],
+				[0.018, 0.642], [0.016, 0.644], [0.016, 0.646], [0.013, 0.649],
 				[0.011, 0.665], [0.011, 0.684], [0.016, 0.690], [0.016, 0.713],
 				[0.011, 0.718], [0.011, 0.724], [0.008, 0.726], [0.008, 0.738],
-				[0.013, 0.742], [0.013, 0.749], [0, 0.750]], Vector3(x, 0, -0.750), brass, 0.001, 16)
-		k.rod(Vector3(x, 0.702, -0.750), Vector3(x, 0.702, -0.673), 0.0105, brass, 2)
+				[0.013, 0.742], [0.013, 0.749], [0, 0.750]], Vector3(x, 0, -0.759), brass, 0.001, 16)
+		k.rod(Vector3(x, 0.702, -0.759), Vector3(x, 0.702, -0.673), 0.0105, brass, 2)
 		for d: Vector3 in [Vector3.RIGHT, Vector3.BACK]:
-			var hub := Vector3(x, 0.743, -0.750)
+			var hub := Vector3(x, 0.743, -0.759)
 			k.tube([hub - d * 0.034, hub - d * 0.021, hub + d * 0.021, hub + d * 0.034],
 					[0.006, 0.004, 0.004, 0.006], Kit.HERE, brass, false, 2, 8)
-		k.sphere(Vector3(0.010, 0.004, 0.010), Vector3(x, 0.750, -0.750), P.m(k, &"porcelain"), 12)
+		var cap := Kit.put(x, 0.750, -0.759)
+		k.lathe([[0.010, -0.003], [0.014, -0.002], [0.014, 0.001], [0.013, 0.003],
+				[0.010, 0.003], [0.010, 0]], cap, brass, 0.0003, 20)
+		k.lathe([[0.011, 0], [0.011, 0.002], [0.009, 0.003], [0, 0.003]], cap, P.m(k, &"porcelain"), 0, 20)
+		var hot := x < 0
+		var ink := P.m(k, &"gloss", Color("a3312d") if hot else Color("2d5577"))
+		# Single-stroke marks in the white enamel, viewed from the bath.
+		var points := [Vector3(-0.003, 0, -0.0045), Vector3(-0.003, 0, 0.0045)]
+		if hot:
+			k.box(Vector3(0.0014, 0.0003, 0.010), cap * Kit.put(0.003, 0.0031, 0), ink, 0)
+			k.box(Vector3(0.006, 0.0003, 0.0014), cap * Kit.put(0, 0.0031, 0), ink, 0)
+		else:
+			points = [Vector3(0.003, 0, -0.003), Vector3(0, 0, -0.0045), Vector3(-0.0035, 0, -0.0025),
+					Vector3(-0.0035, 0, 0.0025), Vector3(0, 0, 0.0045), Vector3(0.003, 0, 0.003)]
+		k.tube(points, 0.00075, cap * Kit.put(0, 0.003, 0), ink, not hot, 2, 6)
+		k.lathe([[0.011, 0.657], [0.014, 0.658], [0.014, 0.665], [0.011, 0.666]],
+				Vector3(x, 0, -0.759), P.m(k, &"brass"), 0, 8)
+		k.lathe([[0.010, -0.013], [0.014, -0.01], [0.014, 0.01], [0.010, 0.013]],
+				Kit.put(x, 0.702, -0.706, 0, 90), brass, 0, 8)
 	var metal := P.m(k, &"brass")
 	k.rod(Vector3(-0.097, 0.702, -0.673), Vector3(0.097, 0.702, -0.673), 0.012, metal, 2)
 	k.tube([Vector3(0, 0.702, -0.673), Vector3(0, 0.775, -0.650), Vector3(0, 0.800, -0.595),
 			Vector3(0, 0.790, -0.535), Vector3(0, 0.751, -0.510)], 0.012, Kit.HERE, metal, true, 0, 14)
 	k.lathe([[0.012, 0.735], [0.017, 0.735], [0.017, 0.741], [0.014, 0.744],
 			[0.014, 0.757], [0.010, 0.761]], Vector3(0, 0, -0.510), metal, 0.001, 16)
-	k.cylinder(0.013, 0.003, Vector3(0, 0.736, -0.510), P.m(k, &"black_metal"), 0)
+	k.lathe([[0, 0.734], [0.012, 0.734], [0.012, 0.736]], Vector3(0, 0, -0.51), P.m(k, &"black_metal"), 0, 24)
+	for i in range(-4, 5):
+		var d := i * 0.0025
+		var length := 2 * sqrt(0.012 * 0.012 - d * d)
+		var steel := P.m(k, &"brushed_metal")
+		k.box(Vector3(length, 0.0005, 0.00045), Vector3(0, 0.7339, -0.51 + d), steel, 0)
+		k.box(Vector3(0.00045, 0.0005, length), Vector3(d, 0.7336, -0.51), steel, 0)
+	k.lathe([[0.012, 0.735], [0.012, 0.733], [0.014, 0.7325], [0.015, 0.734], [0.015, 0.737]],
+			Vector3(0, 0, -0.51), P.m(k, &"brass"), 0, 24)
 
 
 static func _shower(k: Kit, root: Node3D) -> void:
 	k.tube([Vector3(-0.097, 0.702, -0.673), Vector3(-0.213, 0.702, -0.655),
 			Vector3(-0.265, 0.702, -0.600), Vector3(-0.265, 0.712, -0.57)], 0.010, Kit.HERE, P.m(k, &"brass"), true, 2, 10)
-	k.tube([Vector3(-0.265, 0.70, -0.57), Vector3(-0.265, 1.96, -0.57), Vector3(-0.24, 2.09, -0.57), Vector3(-0.12, 2.13, -0.57), Vector3(0.02, 2.08, -0.57)], 0.011, Kit.HERE, P.m(k, &"brass"))
+	var brass := P.m(k, &"brass")
+	k.tube([Vector3(-0.265, 0.706, -0.57), Vector3(-0.265, 1.16, -0.57), Vector3(-0.265, 1.62, -0.57),
+			Vector3(-0.265, 1.89, -0.57), Vector3(-0.265, 1.973, -0.57), Vector3(-0.234, 2.076, -0.57),
+			Vector3(-0.135, 2.124, -0.57), Vector3(-0.033, 2.118, -0.57), Vector3(0.017, 2.092, -0.57),
+			Vector3(0.02, 2.068, -0.57)], 0.011, Kit.HERE, brass, true, 0, 14)
 	for y: float in [1.05, 1.83]:
-		k.lathe([[0.029, 0.0], [0.029, 0.014], [0.023, 0.018], [0.011, 0.024],
-				[0.008, 0.030], [0.008, 0.135]], Kit.put(-0.40, y, -0.57, 0, 0, -90), P.m(k, &"brass"), 0.001, 14)
-	k.lathe([[0, -0.055], [0.088, -0.055], [0.089, -0.058], [0.096, -0.058], [0.099, -0.054],
-			[0.099, -0.047], [0.093, -0.043], [0.086, -0.043], [0.068, -0.028],
-			[0.037, -0.015], [0.020, -0.012], [0.016, 0.005], [0, 0.006]], Vector3(0.02, 2.08, -0.57), P.m(k, &"brass"), 0.001, 32)
-	for i in 24:
-		var a := i * 2.39996
-		var r := 0.082 * sqrt((i + 0.5) / 24.0)
-		k.cylinder(0.002, 0.002, Vector3(0.02 + cos(a) * r, 2.024, -0.57 + sin(a) * r), P.m(k, &"black_metal"), 0)
-	P.ring(k, 0.65, 1.58, 0.27, 1.98, Vector3.ZERO, P.m(k, &"brass"), 0.008)
-	for z: float in [-0.52, 0.52]:
-		k.rod(Vector3(0, 1.98, z), Vector3(0, 2.59, z), 0.005, P.m(k, &"brass"))
-	# The curtain itself is src/goat/roll/shower.gd: it moves.
-	for i in 9:
-		k.lathe([[0.014, 0], [0.017, 0], [0.017, 0.003], [0.014, 0.003], [0.014, 0]], Kit.put(-0.317, 1.98, -0.32 + i * 0.07, 0, 0, 90), P.m(k, &"brass"), 0.0005, 16)
+		var plate := Kit.put(-0.389 if y < 1.2 else -0.401, y, -0.57, 0, 0, -90)
+		k.lathe([[0.03, 0], [0.03, 0.006], [0.026, 0.008], [0.025, 0.012], [0.018, 0.016],
+				[0.013, 0.021], [0.01, 0.026], [0.008, 0.030], [0.008, 0.127]], plate, brass, 0.0006, 18)
+		for side: float in [-1, 1]:
+			k.cylinder(0.003, 0.0035, plate * Kit.put(0, 0.013, side * 0.021), brass, 0.00045)
+			k.box(Vector3(0.004, 0.0006, 0.0008), plate * Kit.put(0, 0.0147, side * 0.021, 24), P.m(k, &"black_metal"), 0)
+		# Raised collar clamps the wall stay to the riser.
+		k.lathe([[0.010, -0.019], [0.013, -0.018], [0.013, -0.014], [0.016, -0.012], [0.016, 0.012],
+				[0.013, 0.014], [0.013, 0.018], [0.010, 0.019]], Vector3(-0.265, y, -0.57), P.m(k, &"brass"), 0.0004, 16)
+	for height: float in [0.719, 1.935]:
+		k.lathe([[0.010, -0.014], [0.014, -0.013], [0.014, -0.007], [0.017, -0.006],
+				[0.017, 0.006], [0.014, 0.007], [0.014, 0.013], [0.010, 0.014]], Vector3(-0.265, height, -0.57), brass, 0, 8)
+	_rose(k)
+	_rail(k)
 	P.solid(root, Vector3(0.022, 1.25, 0.022), k.frame * Kit.put(-0.265, 1.325, -0.57), &"brass")
+
+
+static func _rose(k: Kit) -> void:
+	var head := Kit.put(0.02, 2.08, -0.57)
+	# An inset face, rolled lip, turned collar and clamping nut. The lowest
+	# ring is at 2.022 m, immediately above the existing rain emitter.
+	k.lathe([[0.085, -0.054], [0.09, -0.054], [0.092, -0.058], [0.096, -0.058],
+			[0.099, -0.055], [0.099, -0.051], [0.097, -0.05], [0.097, -0.047], [0.093, -0.043],
+			[0.086, -0.043], [0.068, -0.028], [0.037, -0.015], [0.021, -0.012], [0.019, -0.009],
+			[0.019, -0.005], [0.014, -0.003], [0.014, 0.004], [0.01, 0.006]], head, P.m(k, &"brass"), 0.0005, 36)
+	k.lathe([[0.013, -0.002], [0.018, 0.000], [0.018, 0.008], [0.012, 0.010], [0, 0.010]],
+			head, P.m(k, &"brass"), 0, 8)
+	k.lathe([[0, -0.056], [0.085, -0.056], [0.089, -0.054], [0.089, -0.049]], head,
+			P.m(k, &"brushed_metal", Color("eec681")), 0, 36)
+	var patina := P.m(k, &"brass", Color("b5925f"))
+	for radius: float in [0.010, 0.086]:
+		k.lathe([[radius - 0.001, -0.055], [radius - 0.001, -0.0567], [radius, -0.0574],
+				[radius + 0.001, -0.0567], [radius + 0.001, -0.055]], head, patina, 0, 32)
+	k.cylinder(0.006, 0.004, head * Kit.put(0, -0.056, 0), P.m(k, &"brass"), 0.0006)
+	k.box(Vector3(0.0085, 0.0004, 0.0014), head * Kit.put(0, -0.058, 0, 37), P.m(k, &"black_metal"), 0)
+	for row in 4:
+		var count := 6 * (row + 1)
+		for i in count:
+			var a := (i + 0.5 * (row % 2)) * TAU / count
+			var radius := 0.0195 * (row + 1)
+			var jet := head * Kit.put(radius * cos(a), -0.056, radius * sin(a))
+			k.lathe([[0.00135, 0.0002], [0.0014, -0.0016], [0.0023, -0.0016], [0.0031, 0.0002]],
+					jet, P.m(k, &"brass"), 0, 8)
+			k.lathe([[0, -0.00045], [0.00155, -0.00045]], jet, P.m(k, &"black_metal"), 0, 8)
+
+
+static func _rail(k: Kit) -> void:
+	# Match the moving curtain's plan and hem at 1.945. Anchor the drops
+	# to the short end rails instead of leaving them suspended in midair.
+	var brass := P.m(k, &"brass")
+	P.ring(k, 0.65, 1.58, 0.27, 1.98, Vector3.ZERO, brass, 0.008)
+	for z: float in [-0.79, 0.79]:
+		k.lathe([[0.008, 1.98], [0.011, 1.986], [0.011, 1.993], [0.008, 1.996], [0.005, 2.002],
+				[0.005, 2.545], [0.009, 2.549], [0.009, 2.555], [0.012, 2.561], [0.012, 2.567],
+				[0.017, 2.577], [0.029, 2.586], [0.034, 2.587], [0.034, 2.591], [0.045, 2.593],
+				[0.045, 2.601]], Vector3(0, 0, z), brass, 0.0005, 18)
+		k.lathe([[0.008, -0.026], [0.011, -0.024], [0.011, -0.02], [0.010, -0.018],
+				[0.012, -0.014], [0.012, 0.014], [0.010, 0.018], [0.011, 0.02], [0.011, 0.024],
+				[0.008, 0.026]], Kit.put(0, 1.98, z, 0, 0, -90), brass, 0.0004, 12)
+	# Rings hang from the rail rather than passing through it at right angles.
+	for i in 9:
+		var z := -0.32 + i * 0.07
+		k.lathe([[0.015, -0.001], [0.016, -0.002], [0.018, -0.001], [0.018, 0.001],
+				[0.016, 0.002], [0.015, 0.001], [0.015, -0.001]], Kit.put(-0.325, 1.973, z, 0, 90), brass, 0, 18)
+		k.lathe([[0, -0.001], [0.004, 0], [0.004, 0.007], [0.003, 0.008], [0.003, 0.012],
+				[0.001, 0.013]], Vector3(-0.325, 1.944, z), brass, 0, 8)
 
 
 static func toilet(root: Node3D) -> void:
