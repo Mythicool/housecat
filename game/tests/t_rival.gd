@@ -170,6 +170,74 @@ func _copy() -> void:
 	d.release()
 
 
+# =====================================================================  round the house
+
+## The lane touches nothing, and the cat really gets from window to window, on the snow and with paws that hold.
+func _path() -> void:
+	var things: Array = []                             # [place, radius]
+	var bushes := (World.house.garden.get_node("Bushes") as MultiMeshInstance3D).multimesh
+	for i in bushes.instance_count:
+		var x := bushes.get_instance_transform(i)
+		things.append([Vector2(x.origin.x, x.origin.z), 0.46 * x.basis.x.length()])
+	for t: Array in Garden.BARE_SPOTS: things.append([Vector2(t[0].x, t[0].z), 0.24 * float(t[2])])
+	things.append([Vector2(Garden.FEEDER.x, Garden.FEEDER.z), 0.25])
+	var walls := Plan.BOUNDS.grow(Plan.OUTER)
+	var deck := Rect2(Porch.X0, Porch.Z0, Porch.X1 - Porch.X0, Porch.Z1 - Porch.Z0)
+	var ways := {}
+	for a in RivalWay.WINDOWS:
+		ways["fence to %s" % a] = RivalWay.from_fence(a)
+		for b in RivalWay.WINDOWS: if a != b: ways["%s to %s" % [a, b]] = RivalWay.between(a, b)
+	var tight := INF
+	var where := ""
+	for n: String in ways:
+		var w: Array[Vector3] = ways[n]
+		for i in range(1, w.size()):
+			for k in 21:
+				var q := w[i - 1].lerp(w[i], k / 20.0)
+				var p := Vector2(q.x, q.z)
+				var room := INF
+				for t: Array in things: room = minf(room, p.distance_to(t[0]) - float(t[1]))
+				if walls.has_point(p) or deck.has_point(p): room = -1.0
+				if room < tight:
+					tight = room
+					where = "%s at %.1f, %.1f" % [n, p.x, p.y]
+	expect(tight > 0.12, "%d ways are free: the narrowest place leaves %.2f m (%s)" % [ways.size(), tight, where])
+	# one of them on foot
+	var c := SecondCat.make(World.stage, &"rival")
+	c.ground = RivalWay.snow
+	var way := RivalWay.between(&"living_south", &"bedroom_south")
+	c.put(way[0], PI)
+	var done := [false]
+	c.arrived.connect(func() -> void: done[0] = true)
+	c.go(way, 1.6)
+	var t0 := clock
+	var off := 0.0
+	var slip := 0.0
+	var was := {}
+	while not done[0] and clock - t0 < 20.0:
+		await get_tree().process_frame
+		off = maxf(off, absf(c.at.y - RivalWay.snow(c.at.x, c.at.z)))
+		for i in 4:
+			var p := c.motion.paws.at[i]
+			if c.motion.paws.state[i] == CatMotionPaws.DOWN and was.has(i): slip = maxf(slip, p.distance_to(was[i]))
+			if c.motion.paws.state[i] == CatMotionPaws.DOWN: was[i] = p
+			else: was.erase(i)
+	expect(done[0] and c.at.distance_to(way[-1]) < 0.12, "it walks %.1f m from the living room to the bedroom in %.1f s" % [RivalWay.length(way), clock - t0])
+	expect(off < 0.06, "on the snow all the way, at most %.0f mm above or below" % (off * 1000.0))
+	expect(slip < 0.012, "no paw slides: %.1f mm" % (slip * 1000.0))
+	# up to the window
+	var spot := RivalWay.spot(&"bedroom_south")
+	var up := [false]
+	c.landed.connect(func(_p: Vector3) -> void: up[0] = true)
+	c.jump_to(spot.origin)
+	c.ground = func(_x: float, _z: float) -> float: return spot.origin.y
+	expect(await until(func() -> bool: return up[0], 3.0) and c.at.distance_to(spot.origin) < 0.01, "and jumps up to the window, %.2f m" % (spot.origin.y - way[-1].y))
+	c.act(&"sit")
+	await duration(1.0)
+	expect(c.motion.title == &"sit" and absf(angle_difference(c.yaw, spot.basis.get_euler().y)) < 0.35, "there it sits with its face to the room")
+	c.release()
+
+
 # =====================================================================  to look at
 
 ## Pictures of the other cat: from the side, from ahead, the face, the ear, and what it does. WIN=1
