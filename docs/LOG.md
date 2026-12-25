@@ -1,5 +1,40 @@
 # Diary (newest first)
 
+## 2026-12-25, H6b the porch, second half
+- Every ride of the snowball now reaches the kitchen (25 of 25, before 2 of 3). It burst at its own cat, and the wind blew it into the coffee table.
+- Gerald the snowman wears Robin's scarf. His nose fits into a mouth, Robin gets it back as a present. Who jumps through him leaves a hole with ears and a tail, a moment later his head falls off, rolls, and melts in the warm room.
+- Under the bench hang nine icicles in tune. A cat that rubs along them plays them all. A thunder meow brings the big ones down round the cat.
+- Robin clears a path, looks proud, and the snow of the roof comes down on them.
+- A box with a cat in it goes out through the glass door, up the heap and over the rail: ski jump. From the top of the heap it goes back into the kitchen.
+- `tools/hp.sh` plays tests on the HP in the other room: the whole porch in one minute, all 121 parts of the desk list in 45, the script check in 20 s. It has a card, so it makes bodies and pictures too. `FIRST=1`, `TREE=`, `WITH=`, `PATCH=`, `piece` for a few lines of code.
+- Lesson: a body whose layer is 0 still collides when its own mask sees the other one. Test a commit from an index of its own (`GIT_INDEX_FILE`), then half finished work of others cannot make it red or green.
+
+## 2026-12-25, T02r · Smokey’s face, coat and paws
+- Reshaped the head, nose, ears, chin and jaw. The lids travel over the cornea. Four rows of whiskers grow from matching marks on each cheek.
+- Changed the direction and lighting of locks of fur. The mesh now stores the broad bends in the tabby stripes.
+- Refined the waist, shoulder, legs and tail. Joining the wrist before adding the paw pads keeps fur off their centers.
+- Both eyes now follow the same point at different depths. The paw bones carry soft shadows. Reduced indirect light in shaded rooms.
+- In `shots/smokey`, `detail2` passed 6 checks with zero eye or claw leaks. `house2` passed all 8 lighting checks and `studio2` passed 26. The 1440p costs were 2.46 ms close and 0.83 ms in play.
+- The later `lab3` views check facial grain, tongue, iris and bent limbs. Corrected the floating forepaws and tail in the still poses. The outer thigh still needs a smoother fold.
+
+## 2026-12-25, T05c · Interiors at cat height
+- Three agents worked on furnishings, architecture and kitchen fittings. The same three refined the bedroom, bath and office. The lead integrated the materials and cameras.
+- Hall panelling, glazed sashes and hardware, cast radiator feet, turned chairs, cabinet mouldings and sink fittings are in `4ce06c2`. All art remains procedural.
+- The oak shader filters joints at grazing angles. Grain, worn finish, split slate, limestone, glazed tiles and polished stone vary with the light. All four changed compute generators passed SPIR-V validation.
+- `t_interiors` captured 26 views at 10 and 19. Both sheets and individual views are under `shots/interiors/studio_*`. All 53 checks passed. The full project check loaded 490 scripts.
+- At 1280×720 with core, gen, house and props, the Radeon RX 6800 XT measured 78/131 fps in the living room and 102/117 fps in the kitchen at 10/19. These are isolated room views.
+- `09090c9` added weight to the quilt hem, joined the bath feet, refined the leather and gave the office a detailed lamp, mouse, keyboard and cables.
+- `506cea3` added winterberries, a bracketed feeder with a fitted snow cap, a broken treeline and the camera checks. `70f14db` added original artwork for the rooms and fridge.
+- All 491 scripts loaded. The full boot test passed, as did 45 house, 35 living room and 26 kitchen checks. The final `winter` sweep passed 149 checks. Godot reported 13 ObjectDB instances on renderer shutdown.
+- Open `shots/interiors/index.html` to compare all 37 daylight and evening pairs. The next garden pass should focus on the neighbouring façades and fir trees.
+
+## 2026-12-25, O1–O3 · Room light, toy searches and window shadows
+- Three fresh sessions changed the desktop game. The [measurements](reviews/runtime_optimizations.md) compare the same starting copy with and without those changes.
+- The room mean lasts until the next light readback. Position and direction still affect every eye. Four views per room used 361 half-precision reads instead of 1,060.
+- Soap and cucumber searches follow groups registered by `Props.make`. In the test house they checked 5 and 2 props respectively, down from 386.
+- Each sun or moon sweep skips rooms it already reached. Three sweeps made 7,786 box checks instead of 13,048 and returned the same masks.
+- All 62 focused checks passed. Compare work counts separately from frame rate when other games or builds are running.
+
 ## 2026-12-25, H6 the porch: snow behind the glass
 - The glass door slides. Two meows, the bells on its handle or the key "use" ask, Robin opens it a hand wide: "In or out?" It takes the cat too long, and nobody heats the street. When nobody comes, the latch gives way, so no cat is ever locked out.
 - Deep snow is a map of heights, one number for every 2.5 cm. It is only seen, nothing stands on it, so nothing gets stuck in it. The cat wades in a trench that stays, runs in bows, shakes a paw, and after a pounce only its tail looks out.

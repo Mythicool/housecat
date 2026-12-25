@@ -2,6 +2,7 @@ extends Bench
 ## H6: the porch behind the glass door. Every part stands on its own and takes less than a minute of the game, so they run side by side:
 ##   bash tools/side.sh <<< "x1 150 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=door"
 ## In an open bench (tools/live.sh), without a new start:   t.say(await load("res://tests/t_porch.gd").inside(t, "ball,burst"))
+## --only=perf measures the speed (QUIET=1, a window of 1920x1080)
 ## --only=door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,roof,gerald,grief,ice,clear,sled,lost,night,reset,cost
 
 const ALL := "door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,roof,gerald,grief,ice,clear,sled,lost,night,reset,cost"
@@ -720,6 +721,22 @@ func _reset() -> void:
 	Bus.day_started.emit(2)
 	await duration(0.4)
 	expect(low < 0.06 and porch.field.deep_at(Vector3(-5.0, 0.0, 6.5)) > 0.12, "from %.3f to %.3f m over night" % [low, porch.field.deep_at(Vector3(-5.0, 0.0, 6.5))])
+
+
+## Only when it is asked for, with QUIET=1 and a window.
+func _perf() -> void:
+	calm(Vector3(-2.6, 0.0, 2.2))
+	for hour: float in [11.0, 19.0]:
+		World.clock.hour = hour
+		porch._evening()
+		await secs(1.5)
+		for v: Array in [["from the porch into the garden", Vector3(-4.6, 0.35, 5.7), Vector3(-4.4, 0.3, 9.0)], ["from the garden rail into the house", Vector3(-4.2, 0.45, 8.0), Vector3(-3.8, 0.4, 4.0)], ["in the living room, the door open", Vector3(-3.6, 0.35, 1.6), Vector3(-3.9, 0.4, 6.0)]]:
+			porch.door.leaf.place(1.0)
+			stand(Vector3(-4.3, 0.0, 6.6), PI)
+			look(v[1], v[2], 62.0)
+			await secs(0.8)
+			await perf("%s, %02d:00" % [v[0], int(hour)], 3.0)
+	game_view()
 
 
 ## Nobody is there and the door is shut: nothing runs.

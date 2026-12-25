@@ -36,13 +36,12 @@ Judge each by one question: would you do it a second time?
 
 Add your states to the list of `tests/t_chaos.gd`. DONE WHEN 1 and 2 are done and at least the first three of part 3 are in, with a film sheet that you and Gemini have looked at.
 
-## STATE (25 December, 07:10, written by the lead from the logs)
-The session h6b ended at 06:14 by the limit. **Its work lies in the folder without a commit: read it, finish it, commit it.** Changed: `porch.gd porch_door.gd roof_fall.gd snow_ball.gd snow_field.gd t_porch.gd`, new: `snowman.gd icicles.gd porch_robin.gd snow_shapes.gd`, a few lines in `audio/make_snow.gd` and `audio/names.gd`. Findings of the review: `docs/reviews/porch_review_seams.md`, `porch_review_world.md` (check in the diff which of the nine are repaired already).
+## STATE (25 December, 08:50)
 
-Last full run (06:13 to 06:18, logs `shots/gd_h6ra.log`, `gd_h6rb.log`, `gd_h6rc.log`): 140 checks green, 6 red. Hints from the session that built the porch, none of them tried:
-- `FAIL  4.6 m, through [&"outside", &"living"], it ends with: rest` and `FAIL  3.1 m, through [], it ends with: rest`: a ride that dies. Print place, speed and `_floor` in every tick of the last second. Suspects: the sill (2 cm, `PorchSill`), the edge of the leaf while it still slides (`_find_the_door` opens it only 0.45 s before the ball arrives), a ball that has grown wider than the gap.
-- `FAIL  it lies (0.98)`: the shovel is awake but stands. It leans 10 degrees against the wall, so it must first pass the upright: more than 1.1 in `Shovel._woke`, or its blade stands in the ground (`DECK + 0.02` against `TREAD`).
-- `FAIL  flop: the cat stands`, `flop: and can be touched`: the test. The key flop during a ride makes a limp cat, and it stays limp until the key comes again. Tap it a second time before the two checks.
-- `FAIL  new snow fills the trench: 0.057`: `fill()` does 12 rows in each picture, and a test without a window has few pictures. Wait until `field._more` is 0, not 1.5 seconds.
+REPAIRS IN: bfcc1b3
 
-Order: green, commit, line `REPAIRS IN: <commit>` here, then part 2 and 3.
+Part 1 is done, all red checks are repaired. Part 3: 1 to 4 are done (Gerald, icicles, Robin with the shovel, the box on the snow). The states of the porch are in `t_chaos` (`_on_snowman`). 195 checks of `t_porch` are green, `check` and `t_boot --ui --mind` too.
+- What was wrong: the ball burst at its own cat in the first tick (now an exception for the collision), it was steered into the table (now `LANE`, x = -3.60, measured), the snow ground counted as a wall at the edges of its triangles, `Strike` came too late because Robin was solid for the ball. The shovel leaned against the wall and its push went into the wall (now it turns about the edge of its blade). The key flop made a new ball at once (`_bare`).
+- `cat_in`, `sleds`, `robin`, `ice`, `snowman` hang on `Porch.now`. New parts of the test: `gerald, grief, ice, clear, sled`, and `perf` (only with a window and `QUIET=1`).
+- Open: the magpie (part 3, number 5).
+- Test it on the second computer, all of it in a minute: `WITH="src/goat/porch tests/t_porch.gd" bash tools/hp.sh < shots/h6/hp_full.txt`.

@@ -6,10 +6,13 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 |---|---|---|---|---|
 | T01 | House shell, material library, light, sky, garden | `src/gen` (kit, mats, tex_baker), `src/house`, `shaders/tex` | - | done |
 | T02 | Cat body: shape, skeleton, fur, face, eyes | `src/cat/cat_body*`, `src/gen/sdf_mesher*`, `shaders/cat` | - | done |
+| T02r | Smokey realism passes requested on 25 December. Keep the G10 flow edits separate from the face and coat edits in the shared shaders. | `src/cat/cat_body*`, `src/cat/cat_motion_face.gd` (eye focus), `shaders/cat`, `tests/t_cat_portrait.gd` | T02 T04 | running |
 | T03 | Cat controller, jumps, climbing, camera | `src/cat` (all but cat_body*, cat_motion*) | - | done |
 | T04 | Cat motion: gaits, poses, tail, ears, breathing | `src/cat/cat_motion*` | T02 T03 | done |
 | T05a | Living room furniture | `src/house/rooms/living.gd`, `src/house/furniture/living_*` | T01 | done |
 | T05b | Kitchen furniture | `src/house/rooms/kitchen.gd`, `src/house/furniture/kitchen_*` | T01 | done |
+| T05c | Interior detail at cat height. Review geometry, materials, artwork and the winter garden by daylight and lamplight. | `src/house/{shell,openings,fixtures,garden}.gd`, room furniture, `shaders/{house,tex}`, `tests/t_interiors.gd` | T01, T05a, T05b | done, 37 paired views |
+| T05d | Window seat and study fittings, winter trees and neighbouring houses through glass. | `src/house/garden.gd`, `furniture/{living_walls,office_storage}.gd`, `shaders/house/far_window.gdshader`, `tests/t_interiors.gd` | T05c | in review |
 | T06 | Sound: synth, steps, impacts, purr, meows, house, music | `src/audio`, `shaders/audio` | - | done |
 | T07 | Loose things, breaking, spills, paw, mouth, things to use | `src/props`, `src/cat/cat_paw.gd`, `cat_mouth.gd`, `cat_use.gd` | T01 T03 | done |
 | T08 | Human body and walking. T08a the body and T08b the motion: done, Robin is in the game. T08c way, doors, holding things and the cat: done, orders in `docs/briefs/T08_plan.md` | `src/human` | T02 | done |
@@ -45,11 +48,12 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | H2 | The picture shows the joke: camera, papers, effects | `cat_camera.gd`, `hud.gd`, `run_strip.gd` | P2 | built, 11 to 13 of 17 acts reach the aim (`t_frame`), table in `docs/briefs/H2.md` |
 | H3 | Small things, big trouble: paper bag, sticky label, bubble wrap | `src/goat/gadgets` | - | built, `t_gadgets` has three red checks (J4) |
 | H4 | Robin has only two hands, the house remembers | `src/goat/social` | P3 | built, `t_social` |
-| H5 | Visitors: the plumber, the guest who is no cat person | `src/goat/visitors` | H1 | running, session h5, 25 Dec |
-| H6 | The porch: deep snow, the snowball cat | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | done, parts 1 to 3 and the snow of the roof. Open: snowman, icicles to bat, sled on snow, magpie |
+| H5 | Visitors: the plumber, the guest who is no cat person | `src/goat/visitors` | H1 | half done, 25 Dec: all code is written, both bodies are proven, no visit has been tested or seen. NOT in the start list yet. Go on with STATE in `docs/briefs/H5.md` |
+| H6 | The porch: deep snow, the snowball cat, Gerald the snowman, ice in tune, Robin with the shovel, the ski jump | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | done 25 Dec, `t_porch` 195 checks. Open: the magpie |
 | H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | built, all four parts, `t_replay` (see STATE of the brief) |
 | H8 | The office: printer and video call | `src/goat/office` | - | built, both parts, `t_office` (see STATE of the brief) |
 | H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | done 25 Dec |
+| O1–O3 | Reuse room light samples, narrow toy searches and skip rooms already reached by the sun or moon. [Measurements](reviews/runtime_optimizations.md) | `src/house`, `src/props/props.gd`, `src/goat/toys` | - | done 25 Dec, 62 checks passed |
 
 ## Who works now
 `docs/briefs/DAY.md` (files of each session) and `HANDOFF.md` (names of the sessions). Since 25 December, 05:40: h6b (porch, second half), j4b (old tests and test desk), w3 (browser version), g10 (doors), h5 (visitors). All sessions of 24 December have ended.
