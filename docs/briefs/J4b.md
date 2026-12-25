@@ -21,4 +21,10 @@ Repair the game when the game is wrong, the test when the test is wrong. Never l
 ## Done
 Every test of the list with its `RESULT` line in the table below, no crash at the end of a program, everything that is still red with its cause. Then a Windows build from the last commit: `bash tools/export.sh && LIMIT=240 bash tools/play_build.sh` (the build before goes to `build/Housecat_prev`). Wait with the build for the line `REPAIRS IN:` in `H6b.md`, so that the porch is in it.
 
-## STATE
+## STATE (25 December, 06:20)
+- The desk is open (`tools/desk_run.sh`, started 05:40). All 121 pieces of `tools/desk_all.txt` are handed in as 13 jobs, answers: `docs/reviews/desk_r1_<play small toys robin office base magic visit game house view mixa mixb>.md`. A new round: `bash tools/desk_all.sh '<pattern>' <name>`, it returns at once.
+- `tools/desk_all.txt`: new, in short pieces, with the tests of H1 to H9 and G11. Old tests stand behind the tests of those who build (`LAST=1`).
+- **Exit 139 is found**: the pet camera (H7) cut a film in a worker thread while the program was closing. Repaired in `pet_eye.gd` (1ab925d). All four runs that cut a film at the end had crashed. It has nothing to do with `BUG, indexing did not unpair geometries from light`, that message is harmless so far, its cause is open. `CRASH=1 bash tools/gd.sh ..` prints where a program crashed (`tools/crash.py`).
+- `t_props --only=wet`: the test took the first puddle of the house, that was the one of the broken vase. Repaired. The ball that lands 0.9 m beside its place: still open.
+- In work: toaster (scratch test `t_try.gd` in `build/copies/with_j4b`, prints throws for `OUT` 0.95 0.75 0.6), `spared` (`t_try2.gd` prints the scenes of Robin).
+- The processor is the bottleneck: 100 percent, 43 of them inside of Windows (starting programs, virus scanner). The test tools wait without `sleep` programs now (`nap` in `tools/env.sh`). Use it instead of `sleep` in loops.
