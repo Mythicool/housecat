@@ -6,7 +6,7 @@ extends CatBench
 ## After every storm of keys the hand is still, like a player who wants his cat back: jump gets it off a thing or gives the bones back, the charm key ends a charm.
 
 const MASH := ["forward", "forward", "forward", "back", "left", "right", "run", "jump", "jump", "jump", "stalk", "sneak", "use", "paw", "paw", "mouth", "meow", "flop", "flop", "charm", "charm", "charm", "groom", "rest", "zoomies", "sense", "view"]
-const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label"]
+const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor"]
 const CHARMS := ["thunder", "static", "toast", "dot", "heavy", "rubber"]
 
 var cat: Cat
@@ -325,6 +325,7 @@ func _left() -> Array:
 	if not (cat.get_meta("body") as Node3D).visible and World.cam.global_position.distance_to(cat.global_position) > 0.7: l.append("the cat is not to be seen")          # nearer than that the camera hides it
 	if Hours.me.three.on or robin.fall.lucky or LivingClock.pretend >= 0.0 and Hours.me.three._back < 0.0 or Hours.me.three._pillow.visible: l.append("three in the morning")
 	if RoastChicken.now and RoastChicken.now.held: l.append("chicken")
+	if VisitorNight.now and (VisitorNight.now.is_on() or VisitorNight.now.he != null or VisitorNight.now.sack != null or not VisitorNight.now.fire.automatic or World.stage.get_node_or_null(^"Visitor") != null): l.append("the man in the chimney, %s" % VisitorNight.now.stage)
 	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
 	if not moods.is_empty(): l.append("light %s" % [moods])
 	if World.state != &"playing": l.append("state %s" % World.state)
@@ -504,6 +505,9 @@ func _begin(id: String) -> bool:
 		"bag":                                   # small things, big trouble (H3)
 			if not PaperBag.now.may_wear(): PaperBag.now.bring(cat.global_position + Vector3(0.0, 0.1, 0.4))
 			return PaperBag.now.wear()
+		"visitor":                               # the man in the chimney at his work (H1)
+			VisitorNight.now.begin(&"work")
+			return VisitorNight.now.is_on()
 		"bread":
 			Baguette.now.bring(cat.global_position + Vector3(0.0, 0.15, -0.2))
 			(cat.get_node(^"Mouth") as CatMouth)._grab(Baguette.now.bread)
@@ -560,6 +564,9 @@ func _undo(id: String) -> void:
 		"label": Labels.now.unpack({})
 		"three": Hours.me.three.stop()
 		"asleep": cat.acts.stir()
+		"visitor":
+			VisitorNight.now.go_away(&"test")
+			VisitorNight.now.unpack({})
 
 
 func _part_pairs() -> void:
