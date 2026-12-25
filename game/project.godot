@@ -139,3 +139,6 @@ sky_down={
 "type": "vec3",
 "value": Vector3(0.4, 0.4, 0.4)
 }
+
+[compression]
+formats/zstd/compression_level=19

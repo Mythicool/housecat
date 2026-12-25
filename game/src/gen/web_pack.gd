@@ -32,8 +32,14 @@ static func has(name: String) -> bool: return on() and (FileAccess.file_exists(_
 ## The thing or null. Any thread.
 static func get_var(name: String) -> Variant:
 	if not on(): return null
-	var f := FileAccess.open_compressed(_dir + name + ".var", FileAccess.READ, FileAccess.COMPRESSION_ZSTD) if FileAccess.file_exists(_dir + name + ".var") else null
-	return f.get_var() if f else null
+	var f := FileAccess.open(_dir + name + ".var", FileAccess.READ) if FileAccess.file_exists(_dir + name + ".var") else null
+	if f == null: return null
+	if f.get_32() == 0x46504347:               # "GCPF": written with open_compressed, by an older bake
+		f = FileAccess.open_compressed(_dir + name + ".var", FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+		return f.get_var()
+	f.seek(0)
+	var size := f.get_64()
+	return bytes_to_var(f.get_buffer(f.get_length() - 8).decompress(size, FileAccess.COMPRESSION_ZSTD))
 
 
 static func image(name: String) -> Image:

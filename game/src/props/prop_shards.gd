@@ -27,6 +27,12 @@ static var _bare := StandardMaterial3D.new()             ## stands in while a wo
 
 ## Cuts the pieces of these things, one after the other in the background. Things that were cut before cost nothing.
 static func prepare(list: Array[Prop]) -> void:
+	if World.web and WebPack.has("shards"):              # finished pieces, unpacked at the moment of the break
+		if _packed.is_empty(): _packed = WebPack.get_var("shards")
+		list = list.filter(func(p: Prop) -> bool: return not _packed.has(_key(p)))
+		if list.is_empty() and _todo.is_empty():
+			is_ready = true
+			return
 	for p in list:
 		if p.breaks_at > 0.0 and not _made.has(_key(p)): _todo.append(p)
 	if _running: return
@@ -70,6 +76,42 @@ static func stop() -> void:
 	_job = -1
 
 
+## All pieces for the pack of the browser: key -> [[[arrays of every surface], points of the hull, center, mass], ...], squeezed.
+static func pack() -> Dictionary:
+	var out := {}
+	for key: String in _made:
+		var list := []
+		for p: Piece in _made[key]:
+			var faces := []
+			for i in p.mesh.get_surface_count():
+				var a := p.mesh.surface_get_arrays(i)
+				faces.append([a[Mesh.ARRAY_VERTEX], a[Mesh.ARRAY_NORMAL], a[Mesh.ARRAY_TANGENT], a[Mesh.ARRAY_TEX_UV], a[Mesh.ARRAY_COLOR], a[Mesh.ARRAY_INDEX]])
+			list.append([faces, p.shape.points, p.center, p.mass])
+		var b := var_to_bytes(list)
+		out[key] = [b.size(), b.compress(FileAccess.COMPRESSION_ZSTD)]
+	return out
+
+
+static var _packed := {}
+
+static func _unpack(key: String) -> void:
+	var made: Array[Piece] = []
+	for l: Array in bytes_to_var((_packed[key][1] as PackedByteArray).decompress(_packed[key][0], FileAccess.COMPRESSION_ZSTD)):
+		var p := Piece.new()
+		p.mesh = ArrayMesh.new()
+		for f: Array in l[0]:
+			var a := []
+			a.resize(Mesh.ARRAY_MAX)
+			for k: Array in [[Mesh.ARRAY_VERTEX, 0], [Mesh.ARRAY_NORMAL, 1], [Mesh.ARRAY_TANGENT, 2], [Mesh.ARRAY_TEX_UV, 3], [Mesh.ARRAY_COLOR, 4], [Mesh.ARRAY_INDEX, 5]]: a[k[0]] = f[k[1]]
+			p.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		p.shape = ConvexPolygonShape3D.new()
+		p.shape.points = l[1]
+		p.center = l[2]
+		p.mass = l[3]
+		made.append(p)
+	_made[key] = made
+
+
 static func _store(key: String, made: Array[Piece]) -> void:
 	_made[key] = made
 
@@ -110,6 +152,7 @@ static func _fit(p: Prop, w: Dictionary) -> Vector3:
 static func burst(p: Prop, at: Vector3, speed: float) -> void:
 	var key := _key(p)
 	var flies := p.linear_velocity
+	if _packed.has(key) and not _made.has(key): _unpack(key)
 	if not _made.has(key):
 		_todo.push_front(p)
 		if not _running: prepare([])
