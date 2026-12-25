@@ -12,12 +12,13 @@ const STAYS := 13.0              ## seconds that it stays open with nobody in it
 const COLD := 34.0               ## then Robin feels it
 const ASK_NEAR := 1.7
 
-const IN_OR_OUT := [["In or out?", &"calm"], ["In. Or. Out.", &"sigh"], ["You wanted this. Go on.", &"calm"], ["It is minus six. Choose.", &"sigh"], ["Out? In this? Really?", &"surprised"]]
-const DECIDE := [["Smokey. A door has two sides. Pick one.", &"scold"], ["I am growing old here.", &"sigh"], ["My feet. My FEET are cold.", &"scold"]]
-const STREET := [["We are not heating the street!", &"scold"], ["Close the door, they said. Get a cat, they said.", &"sigh"], ["That was a hundred degrees. Gone.", &"scold"], ["Bye. Write to me.", &"calm"]]
-const BACK := [["That was quick.", &"laugh"], ["And? How was it?", &"calm"], ["Oh, NOW it is cold.", &"laugh"], ["Paws. Wipe. No? No.", &"sigh"], ["You were out there for one minute.", &"laugh"]]
-const YES := [["One moment!", &"calm"], ["Yes, yes. I am coming.", &"sigh"], ["AGAIN?", &"surprised"], ["You were out there an hour ago!", &"calm"], ["I can hear you. The whole street can hear you.", &"sigh"]]
-const WHO := [["Why is it snowing in here?", &"surprised"], ["Who... Of course. You.", &"sigh"], ["Is that a DRAUGHT?", &"scold"]]
+## On the screen only words in capitals can be read, the rest is "blah" (MindWords.heard)
+const IN_OR_OUT := [["IN or OUT?", &"calm"], ["IN. Or. OUT.", &"sigh"], ["You wanted OUT. Go on. OUT.", &"calm"], ["It is MINUS SIX. IN or OUT?", &"sigh"], ["OUT? In THIS? Really?", &"surprised"]]
+const DECIDE := [["SMOKEY. A door has TWO sides. Pick ONE.", &"scold"], ["I am growing OLD here.", &"sigh"], ["My feet. My FEET are COLD.", &"scold"]]
+const STREET := [["We are NOT heating the STREET!", &"scold"], ["Close the door, they said. Get a CAT, they said.", &"sigh"], ["That was a HUNDRED degrees. GONE.", &"scold"], ["BYE. Write to me.", &"calm"]]
+const BACK := [["That was QUICK.", &"laugh"], ["And? HOW was it?", &"calm"], ["Oh, NOW it is COLD.", &"laugh"], ["PAWS. WIPE. No? NO.", &"sigh"], ["You were out there for ONE MINUTE.", &"laugh"]]
+const YES := [["ONE moment!", &"calm"], ["Yes, yes. I am COMING.", &"sigh"], ["AGAIN?", &"surprised"], ["You were out there an HOUR ago!", &"calm"], ["I can HEAR you. The whole STREET can hear you.", &"sigh"]]
+const WHO := [["Why is it SNOWING in here?", &"surprised"], ["Who... Of course. YOU.", &"sigh"], ["Is that a DRAUGHT?", &"scold"]]
 
 var leaf: Leaf
 var bells: Bells
@@ -293,8 +294,8 @@ func _ask_scene(s: MindScene) -> void:
 	if cat == null or not await s.empty_hands() or s.over: return
 	var began_out := Porch.is_out(cat.global_position)
 	if is_shut():
+		opened_by = &"human"
 		if not await s.order(s.human.open.bind(leaf, HAND / leaf.travel), 32.0) or s.over: return
-	opened_by = &"human"
 	s.look(cat)
 	await s.wait(0.35)
 	if s.over: return
@@ -312,11 +313,11 @@ func _ask_scene(s: MindScene) -> void:
 	if not went and _in_the_way(cat):                    # it sits in the gap and thinks. That is a victory
 		Toys.trick(&"doorstep", "On the doorstep", 25, cat.global_position)
 		s.mood(&"tired")
-		await s.wait(s.human.say("Fine. I will put on a sweater.", &"sigh"))
+		await s.wait(s.human.say("FINE. I will put on a SWEATER.", &"sigh"))
 		return
 	if went: await s.wait(0.8)
 	if s.over: return
-	line = _one(STREET) if not began_out or not went else ["There. Shut. For ever.", &"calm"]
+	line = _one(STREET) if not began_out or not went else ["There. SHUT. For EVER.", &"calm"]
 	s.human.say(line[0], line[1])
 	await s.order(s.human.close.bind(leaf), 14.0)
 	s.tell(&"scold" if not began_out else &"pet")

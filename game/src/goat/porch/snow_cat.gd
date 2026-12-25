@@ -4,7 +4,7 @@ extends Node
 ## and shakes a paw. Snow sticks to the fur, indoors it melts: wet prints, and one good shake that everybody in the room gets something of. Whoever pounces into it goes in head first.
 ##   Porch.now.cat_in   coat (0 .. 1 how much snow is on the cat), deep (metres of snow before it), dive (seconds head down), dry(), shake()
 
-const SLOW := 0.52               ## of the usual pace in untouched snow
+const SLOW := 0.46               ## of the usual pace in untouched snow
 const HOP := 0.075               ## snow deeper than this is crossed in bows
 const EACH := 9                  ## steps until a paw is shaken
 const SHAKE := 0.62
@@ -294,7 +294,7 @@ func _on_robin(cat: Cat) -> void:
 	var h := World.human as Human
 	if h == null or h.mind == null or h.global_position.distance_to(cat.global_position) > 1.5: return
 	Bus.trick.emit(&"wet_shake", "For everyone", 30, cat.global_position)
-	h.say(["ON me. Thank you.", "Smokey! That is ICE water!", "Why always next to me?"][randi() % 3], &"surprised")
+	h.say(["ON ME. Thank you.", "SMOKEY! That is ICE water!", "Why ALWAYS next to ME?"][randi() % 3], &"surprised")
 
 
 ## The skin turns round the bones, the head first.

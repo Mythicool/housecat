@@ -274,14 +274,14 @@ func _roof() -> void:
 	var n := FastNoiseLite.new()
 	n.seed = 31
 	n.frequency = 1.0
-	for s: float in [-1.0, 1.0]:
+	for part: Array in [[-1.0, -w * 0.5 - 0.03, w * 0.5 + 0.03], [1.0, -w * 0.5 - 0.03, -6.95], [1.0, -6.95, -2.10], [1.0, -2.10, w * 0.5 + 0.03]]:
+		var s: float = part[0]
+		var x0: float = part[1]
+		var x1: float = part[2]
 		var c := Kit.new()
-		c.sheet(170, 16, func(u: float, v: float) -> Vector3:
-			var x := (u - 0.5) * (w + 0.06) * s
+		var at := func(x: float, v: float) -> Vector3:
 			var wave := n.get_noise_2d(x * 0.8, s * 7.0) * 0.5 + n.get_noise_2d(x * 2.6, s * 3.0) * 0.28 + n.get_noise_2d(x * 7.0, 1.0) * 0.10
-			var thick := 0.24 + 0.07 * wave
-			var end := clampf(minf(u, 1.0 - u) * 40.0, 0.0, 1.0)
-			thick *= sqrt(end)
+			var thick := (0.24 + 0.07 * wave) * sqrt(clampf((w * 0.5 + 0.03 - absf(x)) * 2.6, 0.0, 1.0))
 			var run := minf(v / 0.62, 1.0)                    # most of the grid is needed at the edge
 			var z := lerpf(0.0, half - 0.02, run)
 			var y := Y + 0.19 + (half - z) * RISE + thick
@@ -290,9 +290,16 @@ func _roof() -> void:
 				var out := 0.105 + 0.075 * wave
 				z += sin(minf(q * 1.25, 1.0) * PI * 0.62) * out - maxf(q - 0.80, 0.0) * 0.30
 				y -= (thick + 0.045 + 0.055 * maxf(wave + 0.35, 0.0)) * pow(q, 1.45)
-			return Vector3(x, y, z * s), Kit.HERE, mat(&"", Color.WHITE, 1.0), Vector2(w, 6.0))
-		var m := c.build(self, "RoofSnow%d" % int(s))
-		if s > 0.0: roof_snow = m
+			return Vector3(x, y, z * s)
+		var white_ := mat(&"", Color.WHITE, 1.0)
+		c.sheet(maxi(ceili((x1 - x0) * 11.4), 8), 16, func(u: float, v: float) -> Vector3: return at.call(lerpf(x0, x1, u if s > 0.0 else 1.0 - u), v), Kit.HERE, white_, Vector2(x1 - x0, 6.0))
+		if s > 0.0:                                            # the broken edges beside the piece that has gone
+			for cut: Array in [[x0, 1.0], [x1, -1.0]]:
+				if absf(cut[0]) < w * 0.5: c.sheet(16, 2, func(u: float, v: float) -> Vector3:
+					var top: Vector3 = at.call(cut[0], u if cut[1] < 0.0 else 1.0 - u)
+					return top.lerp(Vector3(top.x, Y + 0.17 + maxf(half - top.z, -0.02) * RISE, top.z), v), Kit.HERE, white_, Vector2(6.0, 0.3))
+		var m := c.build(self, "RoofSnow" + ("North" if s < 0.0 else "South"))
+		if s > 0.0 and x0 > -7.0 and x1 < -2.0: roof_snow = m
 	_icicles(w, half, Y)
 
 

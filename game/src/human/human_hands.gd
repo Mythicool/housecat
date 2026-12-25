@@ -75,6 +75,9 @@ func spot(p: Vector3, wanted := "", leaf: Leaf = null, to := 1.0, both := false)
 	var h := human
 	var list := []
 	var room := Plan.room_at(p)
+	if room == &"outside":                               # a handle in the thickness of the outer wall (the glass door): the room before it counts
+		var b := Plan.BOUNDS.grow(-0.35)
+		room = Plan.room_at(Vector3(clampf(p.x, b.position.x, b.end.x), 0.0, clampf(p.z, b.position.y, b.end.y)))
 	var best := 0.30 if both else lerpf(0.35, 0.46, smoothstep(0.10, 0.60, p.y))             # the hand gets to the floor from 0.40 m at most
 	for ring in 5 if both else 9:
 		for k in 24:

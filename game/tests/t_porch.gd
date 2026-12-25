@@ -1,9 +1,9 @@
 extends Bench
 ## H6: the porch behind the glass door. Every part stands on its own and takes less than a minute of the game, so they run side by side:
 ##   bash tools/side.sh <<< "x1 150 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=door"
-## --only=door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,lost,night,reset,cost
+## --only=door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,roof,lost,night,reset,cost
 
-const ALL := "door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,lost,night,reset,cost"
+const ALL := "door,glass,latch,bite,snow,hop,dive,mole,ball,burst,wall,robin,coat,shovel,roof,lost,night,reset,cost"
 const HEAP := Vector3(-3.72, 0.86, 8.25)
 
 var cat: Cat
@@ -97,7 +97,7 @@ func stand(at: Vector3, yaw := 0.0) -> void:
 
 
 func has_said(list: Array) -> bool:
-	for l: Array in list: if said.has(l[0]): return true
+	for l: Array in list: if said.has(MindWords.heard(l[0])): return true
 	return false
 
 
@@ -116,7 +116,7 @@ func _door() -> void:
 	expect(await until(func() -> bool: return d.asks == 1, 1.0), "two meows before the glass are a question")
 	var t := clock
 	expect(await until(func() -> bool: return d.leaf.value > PorchDoor.HAND - 0.03, 45.0) and d.opened_by == &"human", "Robin opens it a hand wide (%.2f m, %.1f s, by %s)" % [d.leaf.value, clock - t, d.opened_by])
-	expect(await until(func() -> bool: return has_said(PorchDoor.IN_OR_OUT), 4.0), "In or out? %s" % [said])
+	expect(await until(func() -> bool: return has_said(PorchDoor.IN_OR_OUT), 4.0), "IN or OUT? %s" % [said])
 	expect(d._drift.emitting, "snow blows in")
 	# the cat does not know
 	expect(await until(func() -> bool: return has_said(PorchDoor.DECIDE), 14.0), "it takes too long %s" % [said])
@@ -161,7 +161,7 @@ func _latch() -> void:
 func _bite() -> void:
 	var d := porch.door
 	d.leaf.place(0.14)
-	stand(Vector3(-3.62, 0.02, 4.62), PI)
+	stand(Vector3(-3.55, 0.02, 4.90), PI)
 	await duration(0.3)
 	var from := d.leaf.value
 	hold("mouth")
@@ -407,6 +407,25 @@ func _shovel() -> void:
 	expect(await until(func() -> bool: return not s.awake, 8.0), "and rests at %s" % s.global_position.snappedf(0.01))
 	expect(s.global_position.y > -0.25 and Porch.beyond(s.global_position.x, s.global_position.z) < 0.1, "on the porch")
 	expect(porch.field.top_at(s.global_transform * Vector3(0, 0.17, 0)) < s.global_transform.origin.y + 0.16, "nobody has to look for it")
+
+
+## A loud noise below the roof, and the winter comes down.
+func _roof() -> void:
+	var r := porch.roof
+	expect(r.hangs and r._slab != null and r._mat != null, "snow hangs above the porch")
+	stand(Vector3(-4.6, 0.0, 6.2), 0.0)
+	await duration(0.4)
+	World.noise(cat.global_position, 0.4, &"meow", cat)
+	await duration(0.3)
+	expect(r.hangs, "a small noise does nothing")
+	var before := porch.field.top_at(Vector3(-4.6, 0.0, 6.2))
+	World.noise(cat.global_position, 0.95, &"meow", cat)
+	expect(await until(func() -> bool: return r.falls == 1 and r._t < 0.0, 5.0), "thunder brings it down")
+	expect(r.buried == 1 and tricks.has(&"avalanche"), "on the cat %s" % [tricks])
+	expect(not r._slab.visible and porch.field.top_at(Vector3(-5.4, 0.0, 6.2)) > before + 0.15, "it lies there now (%.2f, before %.2f)" % [porch.field.top_at(Vector3(-5.4, 0.0, 6.2)), before])
+	expect(await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 6.0), "the cat gets up (mode %d)" % cat.mode)
+	porch.reset()
+	expect(r.hangs and r._slab.visible and r._ice.is_empty(), "the next day it hangs there again")
 
 
 ## Things may lie out there. What goes over the rail comes back.

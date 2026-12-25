@@ -31,6 +31,16 @@ func _ready() -> void:
 	Bus.day_started.connect(func(_day: int) -> void: go_home())
 
 
+## Called by Porch while a cat is near: a shoulder is enough, or a paw in a jump.
+func watch(cat: Cat) -> void:
+	if awake or not is_home(): return
+	var to := global_position - cat.global_position
+	if absf(to.x) > 0.44 or absf(to.z) > 0.42 or absf(to.y) > 0.9: return
+	var fast := Vector3(cat.velocity.x, 0.0, cat.velocity.z)
+	if cat.mode == Cat.Mode.FLOP: fast = cat.stunt.limp.linear_velocity
+	if fast.length() > 0.55 or cat.mode in [Cat.Mode.FALL, Cat.Mode.LEAP]: shove(global_position + Vector3(0.0, 0.25, 0.0), fast.limit_length(2.0) * 0.5)
+
+
 func _woke() -> void:
 	falls += 1
 	# away from the wall: that is where the room is

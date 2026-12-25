@@ -1,5 +1,15 @@
 # Diary (newest first)
 
+## 2026-12-25, H6 the porch: snow behind the glass
+- The glass door slides. Two meows, the bells on its handle or the key "use" ask, Robin opens it a hand wide: "In or out?" It takes the cat too long, and nobody heats the street. When nobody comes, the latch gives way, so no cat is ever locked out.
+- Deep snow is a map of heights, one number for every 2.5 cm. It is only seen, nothing stands on it, so nothing gets stuck in it. The cat wades in a trench that stays, runs in bows, shakes a paw, and after a pounce only its tail looks out.
+- Behind the rail the snow is higher than a cat: the tail swims through the garden like the fin of a shark, with leaps like a dolphin.
+- A limp cat on the heap becomes a ball with paws and a tail. It rolls through the door, the living room and the kitchen, takes small things along and Robin down, and bursts at a wall or with the jump key.
+- A loud noise below the roof brings its snow down. A shovel falls over. Snow in the fur melts indoors: a shake, wet paws, a puddle.
+- Not in the brief: the house has a roof now, with a gutter and icicles, because one sees it from the porch.
+- Lesson: a uniform called `r` beside an include file with a local `r` ends Godot 4.7.2 at the start (signal 4), and the script check does not see it. A handle in an outer wall counted as "outside", so Robin found no place to stand.
+- Open: snowman, icicles to bat, sled on snow, magpie.
+
 ## 2026-12-25, J4 the evening of the 24th is joined (first half)
 - H1 H2 H7 H8 H9 play together, `check.sh` and `t_boot` are ok, the Windows build `8c68a84` starts and plays, and the browser version has the same game.
 - Faults of the game that the old tests found: a spark asked a thing that had just broken (script error), a paw between two bubbles burst only one, a limp cat that slid on the carpet burst none, the paper roll never came to its end, a rubber cat never came to rest, heaps of grains lost their number, the drawer of the catnip could be gone.

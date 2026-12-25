@@ -28,6 +28,7 @@ var cat_in: SnowCat
 var mole: SnowMole
 var ball: SnowBall
 var shovel: Shovel
+var roof: RoofFall
 var ground: StaticBody3D
 var lights: Node3D
 var cost_usec := 0               ## of the last tick, for the tests
@@ -200,8 +201,12 @@ func begin() -> void:
 	add_child(mole)
 	ball = SnowBall.new()
 	add_child(ball)
+	roof = RoofFall.new()
+	add_child(roof)
 	Bus.hour_passed.connect(func(_h: int, _d: int) -> void: _evening())
-	Bus.day_started.connect(func(_d: int) -> void: if not _awake: field.fill(1.0))
+	Bus.day_started.connect(func(_d: int) -> void: if not _awake:
+		field.fill(1.0)
+		roof.back())
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": reset())
 	var t := Timer.new()
 	t.wait_time = 0.25
@@ -219,6 +224,7 @@ func reset() -> void:
 	door.shut_now()
 	field.fill(1.0)
 	shovel._put(shovel.home)
+	roof.back()
 
 
 func _look() -> void:
@@ -243,4 +249,5 @@ func _physics_process(dt: float) -> void:
 	cat_in.tick(cat, dt)
 	mole.tick(cat, dt)
 	ball.watch(cat, dt)
+	shovel.watch(cat)
 	cost_usec = Time.get_ticks_usec() - t0

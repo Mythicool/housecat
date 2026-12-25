@@ -339,7 +339,7 @@ func _strike(cat: Cat, flat: Vector3) -> void:
 		linear_velocity *= 0.72
 		_was = linear_velocity
 	else:
-		h.say(["Was that... a snowball? With EARS?", "Smokey?! SMOKEY!", "No. NO. Not in the house!"][randi() % 3], &"surprised")
+		h.say(["Was that... a SNOWBALL? With EARS?", "SMOKEY?! SMOKEY!", "No. NO. Not in the HOUSE!"][randi() % 3], &"surprised")
 		linear_velocity = -flat * 0.35 + Vector3.UP * 1.0
 		_was = linear_velocity
 	if cat.camera: cat.camera.look_also(h, 1.6)

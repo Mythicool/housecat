@@ -164,7 +164,7 @@ static func slider(root: Node3D, name: StringName, o: Dictionary) -> void:
 
 ## The half that slides. Its own space: the middle of its lower edge, seen from the room it slides to the right, the garden lies at -z.
 static func _sliding(root: Node3D, at: Transform3D, size: Vector2, white: Material, steel: Material) -> Leaf:
-	var l := Leaf.slide(root, "GlassDoor", at, Vector3.RIGHT, size.x - SASH * 2.0, 26.0)
+	var l := Leaf.slide(root, "GlassDoor", at, Vector3.RIGHT, size.x - SASH * 2.0, 8.0)          # it runs on rollers, so it feels light
 	var k := Kit.new()
 	_sash(k, l, Vector3(0, size.y * 0.5, 0), size, SASH, white, 1, 1, false, 0.040, 0.125)
 	var x := size.x * 0.5 - SASH * 0.5                  # the handle is in the middle of the door. The other edge, where the gap opens, is behind the curtain

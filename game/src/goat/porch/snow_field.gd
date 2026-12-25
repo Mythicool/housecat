@@ -24,6 +24,8 @@ var cost_usec := 0
 var _tex: ImageTexture
 var _dirty := false
 var _mat := ShaderMaterial.new()
+var _lumps := PackedFloat32Array()         ## of a ridge, see pile()
+var _odd := 0
 var _row := 0                    ## the next row that new snow falls on
 var _more := 0.0                 ## what still has to fall, share of the whole
 
@@ -129,7 +131,7 @@ func press(p: Vector3, r: float, y: float, edge := 1.0) -> float:
 	var cz := (p.z - from.y) / CELL
 	var rc := r / CELL
 	# The wall leans outwards. A wall that stands upright follows the cells, and a way across them gets teeth like a saw.
-	var wall := clampf((_at(full, p.x, p.z) + HIGHEST - y) / STEEP / CELL, 0.0, 6.0)
+	var wall := clampf((maxf(_at(full, p.x, p.z), maxf(_at(now, p.x + r, p.z), _at(now, p.x, p.z + r))) + HIGHEST - y) / STEEP / CELL, 0.0, 9.0)
 	var wide := rc + wall + RIM / CELL
 	var x0 := maxi(ceili(cx - wide), 0)
 	var x1 := mini(floori(cx + wide), nx - 1)
@@ -159,12 +161,33 @@ func press(p: Vector3, r: float, y: float, edge := 1.0) -> float:
 				var i := z * nx + x
 				if now[i] < full[i] - 0.03: continue             # not into the trench beside it
 				var share := 1.0 - absf(d - rc - wall) / (RIM / CELL)
-				if share > 0.0: now[i] = minf(now[i] + up * share * (0.6 + 0.8 * fposmod(sin(i * 12.9898) * 43758.5453, 1.0)), full[i] + HIGHEST)
+				if share > 0.0: now[i] = maxf(now[i], minf(now[i] + up * share * (0.6 + 0.8 * fposmod(sin(i * 12.9898) * 43758.5453, 1.0)), full[i] + HIGHEST))
 	presses += 1
 	_dirty = true
 	set_process(true)
 	cost_usec += Time.get_ticks_usec() - t0
 	return moved * CELL * CELL * 1000.0
+
+
+## Snow that falls in one place: a ridge from x0 to x1 along the line z. more: metres in its middle. Every call does one half of the rows, the next one the other half.
+func pile(x0: float, x1: float, z: float, half: float, more: float) -> void:
+	var i0 := maxi(floori((x0 - from.x) / CELL), 0)
+	var i1 := mini(ceili((x1 - from.x) / CELL), nx - 1)
+	if _lumps.size() != i1 - i0 + 1:                     # uneven along the wall
+		_lumps.resize(i1 - i0 + 1)
+		for i in _lumps.size():
+			var x := from.x + (i0 + i) * CELL
+			_lumps[i] = (0.80 + 0.22 * sin(x * 5.1 + 1.0) + 0.14 * sin(x * 13.7)) * smoothstep(0.0, 0.30, minf(x - x0, x1 - x))
+	_odd = 1 - _odd
+	var a := maxi(floori((z - half - from.y) / CELL), 0)
+	for j in range(a + _odd, mini(ceili((z + half - from.y) / CELL), nz - 1) + 1, 2):
+		var side := absf(from.y + j * CELL - z) / half
+		if side >= 1.0: continue
+		var k := (1.0 - side * side) * more * 2.0
+		var o := j * nx + i0
+		for i in _lumps.size(): now[o + i] += k * _lumps[i]
+	_dirty = true
+	set_process(true)
 
 
 ## New snow. A share of what is missing comes back, some rows in every picture.

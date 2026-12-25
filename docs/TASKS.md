@@ -46,7 +46,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | H3 | Small things, big trouble: paper bag, sticky label, bubble wrap | `src/goat/gadgets` | - | built, `t_gadgets` has three red checks (J4) |
 | H4 | Robin has only two hands, the house remembers | `src/goat/social` | P3 | built, `t_social` |
 | H5 | Visitors: the plumber, the guest who is no cat person | `src/goat/visitors` | H1 | open |
-| H6 | The porch: deep snow, the snowball cat | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | open |
+| H6 | The porch: deep snow, the snowball cat | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | done, parts 1 to 3 and the snow of the roof. Open: snowman, icicles to bat, sled on snow, magpie |
 | H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | built, all four parts, `t_replay` (see STATE of the brief) |
 | H8 | The office: printer and video call | `src/goat/office` | - | built, both parts, `t_office` (see STATE of the brief) |
 | H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | done 25 Dec |
