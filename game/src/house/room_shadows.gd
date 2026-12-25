@@ -253,7 +253,7 @@ func _ask(i: int, light: DirectionalLight3D) -> void:
 		if (w.frame as Transform3D).basis.z.dot(to) > -0.01:       # the sun stands behind this wall
 			_row[i] = (_row[i] / STEPS + 1) * STEPS
 			continue
-		_found[i] |= _shine(w, _row[i] % STEPS, _asked[i])
+		_found[i] = _shine(w, _row[i] % STEPS, _asked[i], _found[i])
 		_row[i] += 1
 		if not all: break
 	if _row[i] >= n:
@@ -266,8 +266,9 @@ func _ask(i: int, light: DirectionalLight3D) -> void:
 
 
 ## The rooms that a few rays go through: one row of the window, one of the directions side by side. Doors count as open.
-func _shine(w: Dictionary, step: int, to: Vector3) -> int:
-	var rooms := 0
+## Carry only this sweep's hits across rows. Even when every room is lit, _ask keeps its usual timing.
+func _shine(w: Dictionary, step: int, to: Vector3, rooms: int = 0) -> int:
+	if rooms == ROOMS: return rooms
 	var f: Transform3D = w.frame
 	var high := lerpf(w.sill + 0.02, w.head, (step / FAN.size()) / (ROWS - 1.0))
 	var way := -to.rotated(Vector3.UP, FAN[step % FAN.size()])
@@ -276,7 +277,9 @@ func _shine(w: Dictionary, step: int, to: Vector3) -> int:
 		var hit := World.ray(p, p + way * 15.0, World.L_WORLD)
 		var end: Vector3 = p + way * 15.0 if hit.is_empty() else hit.position
 		for bit: int in _boxes:
-			if rooms & bit == 0 and _touches(_boxes[bit], p, end): rooms |= bit
+			if rooms & bit == 0 and _touches(_boxes[bit], p, end):
+				rooms |= bit
+				if rooms == ROOMS: return rooms
 	return rooms
 
 
