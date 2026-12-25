@@ -14,6 +14,7 @@ if not os.environ.get("QUIET"):
         p = all_[p][0]
     ticket = "%020d_%s_%d" % (turn.born(p) * 1e6, kind, os.getpid())
     open(os.path.join(q.line, ticket), "a").close()
+    turn.share()
     while time.monotonic() < end:
         if not q.why_not(kind, need, ticket)[0]:
             open(os.path.join(q.line, "sent_%.1f_%d" % (time.time(), os.getpid())), "a").close()

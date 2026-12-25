@@ -6,7 +6,7 @@ Prints the place that it took, or "wait <reason>" when the seconds are over. The
 
 A place is a folder with the files pid, win, need and, for a live bench, bench. A ticket is a file in shots/.queue: <arrival>_<kind>_<pid in Windows>.
 First come, first served, for each kind on its own: a test with a window that waits for memory does not hold up a small one."""
-import ctypes, os, shutil, sys, time
+import ctypes, os, shutil, subprocess, sys, time
 from ctypes import wintypes as w
 
 # Which places a kind may use, the best one first. At most five games at once: the computer has 4 cores.
@@ -14,6 +14,8 @@ PLACES = {"window": "321", "blind": "453", "bench": "12", "quiet": ""}
 K = ctypes.WinDLL("kernel32", use_last_error=True)
 K.OpenProcess.restype = w.HANDLE
 K.CreateToolhelp32Snapshot.restype = w.HANDLE
+K.OpenMutexW.restype = w.HANDLE
+SHARE = "Local\\housecat_share"
 FAKE = os.environ.get("TURN_FAKE", "")      # for tools/t_turn.sh: "<MB of memory>,<MB on C:>,<seconds since a person plays, or ->"
 
 
@@ -73,6 +75,15 @@ def person():
         return None if s == "-" else float(s)
     since = [born(p) for p, (_, n) in processes().items() if n == "housecat.exe"]
     return time.time() - max(since) if any(since) else None
+
+
+def share():
+    """Starts tools/share.py when it does not run. It keeps the games from starving, and the user from waiting for the games."""
+    h = K.OpenMutexW(0x100000, False, SHARE)
+    if h:
+        K.CloseHandle(w.HANDLE(h))
+    elif not FAKE:
+        subprocess.Popen([sys.executable, "-S", os.path.join(os.path.dirname(os.path.abspath(__file__)), "share.py")], stdin=-3, stdout=-3, stderr=-3, creationflags=0x08000208, close_fds=True)      # no window, a group of its own, lives on without its parent
 
 
 class Turns:
@@ -172,6 +183,7 @@ def main():
     q, need, end, why = Turns(os.path.abspath(folder)), int(need), time.monotonic() + float(seconds), ""
     ticket = "%020d_%s_%s" % (int(arrival), kind, win)
     open(os.path.join(q.line, ticket), "a").close()
+    share()
     while born(win):      # nobody waits for a place any more when the script has gone
         why, free = q.why_not(kind, need, ticket)
         if not why:
