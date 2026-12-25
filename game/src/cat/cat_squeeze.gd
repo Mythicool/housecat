@@ -20,8 +20,9 @@ const START := 0.29              ## it is out of the gap on the old side
 const END := 0.45                ## and on the new one, with the tip of the tail
 const STAYS := 0.17              ## between - and + this it can lie still
 const HALF := 0.06               ## so far it gets when there is no room behind the door, or only snow
-const FAST := 1.0                ## metres per second in the gap
+const FAST := 0.8                ## metres per second in the gap
 const EDGE := 0.13               ## the frame of the door is this far away
+const THIN := 0.010              ## so thin it is below the leaf
 const WAIT := 0.09               ## seconds of pushing until it begins
 const BIG := 0.085               ## the smallest side of a thing that does not come along in the mouth
 
@@ -41,6 +42,7 @@ var beyond := 0.0
 var press := 0.0                 ## how much the gap presses
 var gap_at := 0.0                ## its place in the space of the cat
 var longer := 0.0
+var sill := Vector3.ZERO         ## the board below the leaf in the space of the cat, as in the shader
 var arm := Vector4.ZERO          ## a paw that is pulled out, w: 1 right, -1 left
 var arch := 0.0
 var reacher := Callable()        ## func(goal, free, dt) -> void: the pose "reach"
@@ -198,6 +200,7 @@ func tick(dt: float) -> void:
 	if still > 0.4 and not _told and is_half():
 		_told = true
 		halfway.emit(door)
+		Bus.trick.emit(&"half_in", "Half in, half out", 15, cat.global_position)
 	_swim(dt)
 	_y = lerpf(_y, _floor(), 1.0 - exp(-dt * 14.0))
 	cat.yaw = rotate_toward(cat.yaw, atan2(-way.x, -way.z), 12.0 * dt)
@@ -318,13 +321,13 @@ func looks_at() -> Variant:
 func sink(p: Vector3, on_head := 0.0) -> Vector3:
 	if not _shown: return p
 	if arm.w != 0.0 and on_head == 0.0 and p.x * arm.w > 0.0 and p.z < -0.02: p += Vector3(arm.x, arm.y, arm.z)
-	return Vector3(p.x, p.y * high_at(p.z, on_head), p.z)
+	return Vector3(p.x, p.y * high_at(p.z, on_head) + sill.x * smoothstep(sill.z + 0.03, sill.z * 0.68, absf(p.z - sill.y)), p.z)
 
 
 func high_at(z: float, on_head := 0.0) -> float:
 	var k := 1.0 - lerpf(behind, beyond, smoothstep(0.03, -0.03, z - gap_at)) * lerpf(0.66, 0.42, on_head)
 	var d := clampf((absf(z - gap_at) - 0.02) / 0.135, 0.0, 1.0)
-	return lerpf(0.055, k, lerpf(1.0, sqrt(d * (2.0 - d)), press))
+	return lerpf(THIN / 0.11, k, lerpf(1.0, sqrt(d * (2.0 - d)), press))
 
 
 func _process(dt: float) -> void:
@@ -340,6 +343,7 @@ func _process(dt: float) -> void:
 func _flatten(dt: float) -> void:
 	var x := cat.get_global_transform_interpolated()
 	gap_at = -(door.place(_along, 0.0) - x.origin).dot(-x.basis.z)
+	sill_from(door, x, way)
 	var calm := smoothstep(0.15, 0.5, still)
 	var k := 1.0 - exp(-dt * 16.0)
 	press = lerpf(press, smoothstep(0.0, 0.12, time), 1.0 - exp(-dt * 30.0))
@@ -350,6 +354,12 @@ func _flatten(dt: float) -> void:
 	_beyond_v = 0.0
 
 
+## Where the board of this door lies, for a cat that stands at x and looks along to_.
+func sill_from(d: Door, x: Transform3D, to_: Vector3) -> void:
+	var middle := gap_at + (Shell.HALF - Door.THICK * 0.5 + 0.001) * signf(d.into().dot(to_))
+	sill = Vector3(maxf(d.global_position.y + d.sill - x.origin.y, 0.0), middle, 0.15 if d.title == &"front" else 0.08)
+
+
 ## Out: a spring that swings over once, so the cat is a little too tall for a moment.
 func _pop_up(dt: float) -> void:
 	for i in 2:
@@ -358,6 +368,7 @@ func _pop_up(dt: float) -> void:
 		behind += _behind_v * dt * 0.5
 		beyond += _beyond_v * dt * 0.5
 	press = move_toward(press, 0.0, dt * 9.0)
+	sill.x = move_toward(sill.x, 0.0, dt * 0.12)
 	longer = move_toward(longer, 0.0, dt * 0.4)
 	arm = arm.lerp(Vector4(0, 0, 0, arm.w), 1.0 - exp(-dt * 14.0))
 	if absf(behind) + absf(beyond) < 0.01 and absf(_behind_v) + absf(_beyond_v) < 0.15 and press <= 0.0:
@@ -365,6 +376,7 @@ func _pop_up(dt: float) -> void:
 		beyond = 0.0
 		longer = 0.0
 		arch = 0.0
+		sill = Vector3.ZERO
 		arm = Vector4.ZERO
 
 
@@ -382,7 +394,8 @@ func show() -> void:
 	if m and arm.w != 0.0: tip = m.rig.tip[3 if arm.w > 0.0 else 1]
 	for s: ShaderMaterial in body._mats + body._eye_mats:
 		s.set_shader_parameter(&"flat_gap", Vector4(behind, beyond, gap_at, press) if on else Vector4.ZERO)
-		s.set_shader_parameter(&"flat_size", Vector4(Door.THICK * 0.5, 0.006, arch, longer))
+		s.set_shader_parameter(&"flat_size", Vector4(Door.THICK * 0.5, THIN, arch, longer))
+		s.set_shader_parameter(&"flat_sill", sill)
 		s.set_shader_parameter(&"arm", arm if on else Vector4.ZERO)
 		s.set_shader_parameter(&"arm_at", tip)
 	for s in body._eye_mats: s.set_shader_parameter(&"to_cat", back)

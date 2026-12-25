@@ -10,6 +10,7 @@ var cat: Cat
 func go() -> void:
 	cat = World.cat as Cat
 	World.set_state(&"playing")
+	if DoorView.now == null: World.stage.add_child(DoorView.new())          # without the module "goat"
 	await ticks(30)
 	for part in World.arg("only", "under,locked,half").split(","):
 		print("--- ", part)
@@ -151,3 +152,41 @@ func _part_half() -> void:
 	await ticks(110)
 	expect(cat.mode == Cat.Mode.GROUND and d.angle > 0.8 and not is_stuck(), "somebody opens the door: the cat is out, the door is open %.2f" % d.angle)
 	expect(cat.rescues == rescued, "never rescued")
+
+
+# --- pictures: WIN=1 SIZE=960x540 .. --only=film --views=side,behind --every=8 ---
+
+## The eye beside the cat in the line of the wall, or behind it on the floor.
+func _film_eye(view: String, d: Door, side: float) -> void:
+	var lane := cat.squeeze._lane if cat.squeeze.door else d.beside(cat.global_position).x
+	match view:
+		"side":
+			var left := -1.0 if lane > d.wide * 0.5 else 1.0
+			look(d.place(lane + 0.85 * left, 0.0) + Vector3.UP * 0.17, d.place(lane, 0.0) + Vector3.UP * 0.07, 62.0)
+			eye.near = 0.60
+		"behind": look(d.place(lane + 0.12, side * 0.95) + Vector3.UP * 0.30, d.place(lane, 0.0) + Vector3.UP * 0.05, 52.0)
+		"before": look(d.place(lane + 0.35, -side * 0.85) + Vector3.UP * 0.16, d.place(lane, -side * 0.1) + Vector3.UP * 0.06, 52.0)
+
+
+func _part_film() -> void:
+	var d: Door = (World.house as House).doors[StringName(World.arg("door", "hall_bath"))]
+	var side := float(World.arg("side", "-1"))
+	var every := int(World.arg("every", "8"))
+	(World.house as House).view.on = false
+	for view in World.arg("views", "side").split(","):
+		await stand(d, side)
+		hold("sneak")
+		hold("forward")
+		var list: Array[Image] = []
+		await wait(int(World.arg("skip", "0")))
+		for i in int(World.arg("shots", "12")):
+			for k in every: await wait(1)
+			if view != "game": _film_eye(view, d, side)
+			if World.arg("still", "") != "" and cat.squeeze.door and cat.squeeze.at > float(World.arg("still", "")): _let_go()
+			await wait(1)
+			list.append(await picture(int(World.arg("wide", "480"))))
+		_let_go()
+		paste("doors_%s_%s" % [d.title, view], list, int(World.arg("columns", "3")))
+		game_view()
+		if eye: eye.near = 0.02
+		await ticks(40)

@@ -446,6 +446,9 @@ func _find_prompts() -> void:
 	if cat.energy_burst >= 1.0 and not cat.zooming and cat.mode == Cat.Mode.GROUND and _ring_seen < 9.0: want["zoomies"] = "Zoomies!"
 	if _rarely("innocent", Tricks.me != null and Tricks.me.innocent.is_time() and cat.mode == Cat.Mode.GROUND): want["groom"] = "Act innocent"
 	if _rarely("bite", not want.has("mouth") and cat.mode == Cat.Mode.GROUND and absf(cat.speed) < 1.2 and cat.bite.find()): want["mouth"] = "Hold: bite"
+	if cat.mode == Cat.Mode.GROUND and not cat.is_busy() and absf(cat.speed) < 0.6 and cat.squeeze.before():
+		if _rarely("under_door", not cat.sneaking): want["sneak"] = "Hold and walk: under the door"
+		if _rarely("one_paw", _learned("seen_under_door") > 0 and not want.has("paw")): want["paw"] = "Hold: reach below the door"
 	if cat.mode == Cat.Mode.RIDE and cat.stunt.on is Sled and absf(cat.stunt.on.linear_velocity.length()) < 0.3 and _off_time < 8.0: want["rest"] = "Hold: sleep"
 	if want.get("mouth", " ") == "": want.erase("mouth")
 	var jump := _jump_words()
@@ -507,7 +510,7 @@ func _prompt(action: String, words: String) -> Control:
 
 ## One below the other at the right side of the cat, so the cat itself stays free.
 func _line_up(y: float) -> void:
-	for a: String in ["jump", "rest", "zoomies", "paw", "mouth", "use", "groom", "hint"]:
+	for a: String in ["jump", "rest", "zoomies", "paw", "mouth", "use", "groom", "sneak", "hint"]:
 		if not _prompts.has(a): continue
 		(_prompts[a][1] as Control).position = Vector2(KEYS_X, y)
 		y -= 56.0

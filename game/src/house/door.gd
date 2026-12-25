@@ -17,6 +17,7 @@ var speed := 0.0                 ## radians per second, positive = opening
 var limit := deg_to_rad(104.0)
 var locked := false              ## a locked door does not move when pushed
 var wide := 0.8                  ## width of the leaf
+var sill := 0.0                  ## height of the board on the floor below it, see Shell._threshold
 var _side := 1.0                 ## turning direction around +y that opens the door
 var _rest: Transform3D           ## place of the closed door
 var _goal := -1.0
@@ -44,6 +45,9 @@ static func make(name: StringName, o: Dictionary) -> Door:
 	d._side = -1.0 if along.cross(Vector3.UP).dot(n) > 0.0 else 1.0
 	d.angle = deg_to_rad(o.ajar)
 	d.locked = o.kind == "front"
+	var there: StringName = Plan.room_at(f * Vector3(0, 0, 0.3))
+	var here: StringName = Plan.room_at(f * Vector3(0, 0, -0.3))
+	d.sill = 0.018 if Shell.is_outer(o) else 0.010 if Plan.FLOORS.get(there, &"oak_floor") != Plan.FLOORS.get(here, &"oak_floor") else 0.0
 	d._leaf(o)
 	d._apply()
 	return d

@@ -85,6 +85,7 @@ var _tumbled := 0.0
 var _seen := true
 var _shadow_only := false
 var _grip: MouseGrip
+var guide := Callable()          ## func(dt) -> bool: asked in every picture when the eye has its place. Somebody else may put it elsewhere (DoorView)
 static var above := Callable()   ## func(place) -> height: the eye never goes lower than this. For what looks solid and is not: deep snow (Porch)
 var _space: PhysicsDirectSpaceState3D
 var _ball := PhysicsShapeQueryParameters3D.new()
@@ -221,6 +222,7 @@ func _process(dt: float) -> void:
 		if not inside: _boom = 0.35
 	if inside: _from_the_eyes(x, dt)
 	else: _from_behind(x, dt)
+	if guide.is_valid(): guide.call(dt)
 	cost_usec = Time.get_ticks_usec() - t0
 
 

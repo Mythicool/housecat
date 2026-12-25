@@ -11,8 +11,9 @@ extends RefCounted
 ##   replay   the pet cameras: what has happened, once more, on the television and in the diary
 ##   roll     round things and water: the exercise ball, the lever of the toilet
 ##   porch    behind the glass door: deep snow, and a cat that comes back as a snowball
+##   doors    a cat is a liquid: under the door, one long arm, and Robin as the butler
 
-const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll", "porch"]
+const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll", "porch", "doors"]
 
 
 static func steps() -> Array:
