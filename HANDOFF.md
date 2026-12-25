@@ -3,6 +3,8 @@
 **The project lives in `F:\CLAUDE PROJECTS\housecat`**, and since 19:40 also at `github.com/Mythicool/housecat` (private, branch `main`). Start new sessions in the F: folder and say: *Read HANDOFF.md and continue.* `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
 
 ## Who leads now
+- **State of the night shift, 24 December, about 21:00:** nothing is published yet, there is no link. W1 and W2 were at work in `browser/` (files changed at 20:53), so no session was started for them. The brief for the joining task is ready: `docs/briefs/J4.md`, not begun, it waits for the end of H1 H2 H7 H8 H9.
+- **Next, exactly:** (1) `git -C browser log --oneline -5` and the changed files there. Quiet for 20 minutes: start one session for the picture (W1) and one for page, sound and start (W2). (2) In `browser/`: `bash tools/export_web.sh` in the background, it bakes, exports and tries the page in Chrome. (3) It starts and the cat walks: publish `browser/build/web/` with the skill `netlify-deploy` as `housecat-game`, then `netlify-badge-off`.
 - **The session "Housecat: night shift (lead)" (`local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) leads since 20:45.** Its orders: `docs/briefs/NIGHT.md`. Go on from there when it has stopped.
 - The browser version is a version of its own: folder `browser/`, branch `browser`. `game/` on `main` is never changed for it. The game that the user knew is the tag `windows-2026-12-24`.
 - The old session `91083bab` only keeps its agents alive (H1 H2 H7 H8 H9 in `game/`, W1 W2 in `browser/`), the test desk, and until about 21:40 a watcher (`shots/m/w_move.sh`) that moves commits "W1:" and "W2:" from `main` to `browser`. At 20:54 both browser agents had moved, and `game/` was free of browser code.
