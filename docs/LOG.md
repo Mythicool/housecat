@@ -1,5 +1,13 @@
 # Diary (newest first)
 
+## 2026-12-25, the browser version is online (night shift, branch `browser`, folder `browser/`)
+- https://housecat-game.netlify.app, public, the code stays private. `game/` here was not changed for it. Everything about it stands in `browser/docs/`.
+- It stood still for minutes at first: Chrome on Windows translates each shader for Direct3D, 1 to 15 s each. Now the page prepares all of them side by side during the download, in the context of the game itself.
+- It was slow, 10 to 13 pictures per second. Three brakes: the engine asked the graphics card two questions in every picture (the page answers them), the engine bent cat and Robin into a buffer (their shaders bend them now), and 60 steps of physics (30 there).
+- Black marks on the cat and on Robin's face were a fault of Godot 4.7.2: its browser renderer hands only the first of four packed numbers to a shader (`mesh_storage.cpp`, `fmtsize / sizeof(float)`). The page corrects it.
+- Found there and repaired here too: the cat dissolved while it ran, because the shaders heard of its place only in every 16th picture (`cat_camera.gd`).
+- Lesson: colour the broken quantity in the shader and look at the picture. Three guesses before that were wrong, and one test had changed nothing without saying so: always print how many places were patched.
+
 ## 2026-12-25, H9 round things and water
 - The exercise ball: the cat runs backwards on it, steers through every door, a wall throws both back, forty kilograms make a pancake of it. Claws three times: four seconds through the house, then an empty skin on the lamp, and Robin pumps.
 - The lever: the cat hops on the rim, and its head goes round with the water. Again. What it drops before the bowl goes in. Then 2.8 s of rumbling, a column of water, cat and duck at the ceiling, the bathroom swims, Robin skates in and works with the plunger, which sticks to things, to the robot for example.
@@ -18,6 +26,11 @@
 - Effects: suds, a spark that is seen in the sun and holds on to what flies away, a box in Robin's heels, cans silent for the first two minutes of a life.
 - Numbers, the same rule for both: 7 of 17 acts were good before, 11 to 13 are now, from run to run. The aim of nine in ten is **not reached**: towed, box, chair, line and sometimes robot and lamp stay at 81 to 95 percent (aim 97). But the cat is never lost longer than half a second any more (before 0.9), and no paper lies on a face.
 - Lesson: never turn the view of a cat that stands or walks to help the picture. The keys follow the view, "forward" became the wall, and `t_gym` found it.
+
+## 2026-12-24, H3 small things, H4 two hands, G11 three in the morning (written by the lead from their briefs and code)
+- **H3** (`src/goat/gadgets`): a paper bag over the head, a baguette of 92 cm in the mouth (the doors have 85), a sticky label on the paw, a sheet of bubble wrap each day. `Cat.driver` changes wish and run after the keys, `HumanMotion.extra` the pose of Robin. The third wall tears the bag, not the first.
+- **H4** (`src/goat/social`): Robin catches what the cat pushes off the table, with one hand, then with the other, and has none for the third. The house remembers: a mug in putty, a vase in a scarf, tape on a drawer, a card NO that grows. The robot gets the blame when nobody saw the cat. One photograph a day hangs in the hall for ever.
+- **G11** (`src/goat/hours`): a key makes it three at night at any hour, with things that hop to the edge. When a can opens anywhere, one jump or meow puts the cat beside it.
 
 ## 2026-12-24, H8 the office
 - **The printer copies the cat.** Sit on the glass, press `use`: a light goes by below the belly and a sheet comes out with the cat from below, drawn from its bones: paws with pads, belly, tail, whiskers. Three presses: 20 sheets fly. Robin hits the button, and it gets faster. Robin slips on the sheets, holds one upside down, turns it, and hangs it at the freezer, where it still hangs the next day.
