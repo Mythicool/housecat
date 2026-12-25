@@ -45,6 +45,7 @@ func _boot() -> void:
 	var done := 0.0
 	for s in steps:
 		loading.tell(done / maxf(total, 0.001), s.name)
+		if WebPage.here: get_viewport().disable_3d = s.at < 790          # nobody sees the half built house behind the page, and drawing it costs as much as building. The steps after that draw to get ready
 		await get_tree().process_frame
 		var t0 := Time.get_ticks_usec()
 		await s.run.call()

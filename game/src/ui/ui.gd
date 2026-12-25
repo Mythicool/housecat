@@ -4,6 +4,8 @@ extends CanvasLayer
 ## Everything below `root` counts in units of a screen that is 1080 high, `wide` is its width then. So it looks the same at every size.
 ## Tests: the game begins at once and the screen stays empty, as before. "--ui" shows notes and prompts in a test, "--title" the title.
 
+const PENS: Array[float] = [1.0, 1.15, 1.2, 1.3, 1.35, 1.5, 1.2 * 2.6, 1.35 * 2.6, 1.15 * 2.6]
+
 static var pad := false          ## the player holds a gamepad
 
 var root := Control.new()
@@ -53,13 +55,25 @@ func warm_up() -> void:
 	for kind in 7: all.add_child(Paper.new(Vector2(60, 40), kind))
 	var i := Ink.new("a", 30.0, Ink.CHALK).outlined()
 	all.add_child(i)
-	for w: float in [1.0, 1.15, 1.2, 1.3, 1.35, 1.5, 1.2 * 2.6, 1.35 * 2.6, 1.15 * 2.6]:      # every letter in the pens that are used while playing. Making them later cost up to 12 ms
+	if WebPage.here: _letters()  # in the browser 5 s in one piece, so they are made beside the title and the first minutes
+	else: for w: float in PENS:  # every letter in the pens that are used while playing. Making them later cost up to 12 ms
 		for c: String in PenLetters.LETTERS: for take in Pen.TAKES: Pen.shape(c, take, w)
 		await get_tree().process_frame
+	await get_tree().process_frame
 	all.queue_free()
 	eyes.half(0.0)
 	if hud: hud.scents.show_eyes(0.0)
 	menu.veil(false)
+
+
+## The same in small pieces, 2 ms in each picture.
+func _letters() -> void:
+	var t0 := Time.get_ticks_usec()
+	for w: float in PENS: for c: String in PenLetters.LETTERS: for take in Pen.TAKES:
+		Pen.shape(c, take, w)
+		if Time.get_ticks_usec() - t0 < 2000: continue
+		await get_tree().process_frame
+		t0 = Time.get_ticks_usec()
 
 
 func _fit() -> void:
