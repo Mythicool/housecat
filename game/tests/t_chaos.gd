@@ -170,8 +170,12 @@ func _part_seeds() -> void:
 		expect(total < 500, "%d nodes more: %s" % [total, more])
 		expect(_scenes.size() >= 3, "Robin has a life: %s" % [_scenes])
 		var lost := []
-		for p in Props.all: if is_instance_valid(p) and not p.is_queued_for_deletion() and not p.carried and not Props.INSIDE.has_point(p.global_position): lost.append("%s %s" % [p.kind, p.global_position.snappedf(0.1)])
+		for p in Props.all: if is_instance_valid(p) and not p.is_queued_for_deletion() and not p.carried and not Props.INSIDE.has_point(p.global_position) and not Props.also.has_point(p.global_position): lost.append("%s %s" % [p.kind, p.global_position.snappedf(0.1)])
 		expect(lost.size() <= _lost_before, "all things are in the house: %s" % [lost])
+		var life: Dictionary = JSON.parse_string(JSON.stringify((World.sim as Sim)._pack()))
+		var odd := []
+		for k: String in life.more: if not Save.valid({"day": 1, "more": {k: life.more[k]}}): odd.append(k + Save.fault(life.more[k], Save.MORE.get(k, Save.MORE["*"])))
+		expect(Save.valid(life), "all of this life can be saved: %s" % [odd])
 
 
 var _lost_before := 0
