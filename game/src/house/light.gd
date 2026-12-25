@@ -139,7 +139,7 @@ func _ready() -> void:
 	Quality.apply(get_viewport(), env)
 	Cfg.changed.connect(func(k: String) -> void:
 		if k in ["video/quality", "video/render_scale"]: Quality.apply(get_viewport(), env))
-	bounce = Bounce.new()
+	bounce = BounceWeb.new() if World.web else Bounce.new()
 	_follow_clock(true)
 
 
@@ -169,6 +169,11 @@ static func sun_at(hour: float) -> Vector3:
 	return Vector3(-west, up, south).normalized()
 
 
+static func moon_at(hour: float) -> Vector3:
+	var m := sun_at(fposmod(hour + 12.0, 24.0))
+	return Vector3(m.x, maxf(absf(m.y) + 0.35, 0.3), absf(m.z) + 0.2).normalized()
+
+
 func _process(delta: float) -> void:
 	_follow_clock(false)
 	if not _moods.is_empty(): _fade_moods(delta)
@@ -178,7 +183,7 @@ func _process(delta: float) -> void:
 		if not l.on: continue
 		var o: Light3D = l.light
 		var c := o.light_color.srgb_to_linear() * o.light_energy
-		list.append([o.global_position, Vector3(c.r, c.g, c.b), l.reach])
+		list.append([o.global_position, Vector3(c.r, c.g, c.b), l.reach, id])
 	bounce.step(_ray_to, _ray_light, sky_up, sky_side, sky_down, list)
 	_adapt(delta)
 
@@ -214,9 +219,7 @@ func _follow_clock(force: bool) -> void:
 	sun.light_energy = 9.0 * smoothstep(-0.6, 9.0, elevation) * pow(1.0 - overcast, 1.5) if elevation > -0.6 else 0.0
 	sun.visible = elevation > -0.6
 	# the moon stands high in the south at midnight in winter
-	var m := sun_at(fposmod(hour + 12.0, 24.0))
-	m.y = absf(m.y) + 0.35
-	m = Vector3(m.x, maxf(m.y, 0.3), absf(m.z) + 0.2).normalized()
+	var m := moon_at(hour)
 	moon.look_at_from_position(m * 50.0, Vector3.ZERO, Vector3.UP)
 	moon.light_color = Color(0.66, 0.79, 1.0)
 	moon.light_energy = 0.19 * smoothstep(0.55, 1.0, night) * (1.0 - 0.9 * overcast)

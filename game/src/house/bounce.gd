@@ -217,6 +217,11 @@ func hurry() -> void:
 	_age = 0
 
 
+## For the web pack: the light of all probes now (red, green, blue: four halves for each), and the rough copy of the house (distances as halves, colours).
+func probes() -> Array: return [_rd.texture_get_data(_tex.r, 0), _rd.texture_get_data(_tex.g, 0), _rd.texture_get_data(_tex.b, 0)]
+func field() -> Array: return [_rd.texture_get_data(_tex.far, 0), _rd.texture_get_data(_tex.paint, 0)]
+
+
 ## Gives everything back when the game ends. The card may still owe an answer to brightness(). It would call this script after the scripts are gone, which crashes, so fetch it now.
 func close() -> void:
 	paused = true

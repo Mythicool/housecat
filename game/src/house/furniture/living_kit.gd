@@ -31,7 +31,8 @@ static func start(title: String, at := Transform3D.IDENTITY) -> LivingKit:
 	var k := LivingKit.new()
 	k._title = title
 	k.frame = at
-	k.known = not _fresh and FileAccess.file_exists(k._file())
+	k.known = WebPack.has("living_" + title) if World.web else not _fresh and FileAccess.file_exists(k._file())
+	if WebBake.on: WebBake.used["living_" + title] = k._file()
 	return k
 
 
@@ -172,13 +173,14 @@ func _finish() -> Dictionary:
 		tri.append_array(Transform3D(Basis.IDENTITY, Vector3.ONE * v.size()) * keep)
 		v.append_array(b.v)
 	var d := {"seen": seen, "dark": [v, _index(tri)], "materials": _mats.size()}
-	if _title == "" or _fresh: return d
+	if _title == "" or _fresh or World.web: return d
 	Keep.write(_file(), func(f: FileAccess) -> void: f.store_var(d), true)
 	Keep.only(_file(), _title + "_")
 	return d
 
 
 func _load() -> Dictionary:
+	if World.web: return WebPack.get_var("living_" + _title)
 	var f := FileAccess.open_compressed(_file(), FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
 	var d: Variant = f.get_var() if f else null
 	if d is Dictionary and d.get("materials", -1) == _mats.size(): return d

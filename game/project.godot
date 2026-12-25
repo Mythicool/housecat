@@ -115,6 +115,14 @@ gi_view={
 "type": "sampler2DArray",
 "value": ""
 }
+gi_sum={
+"type": "sampler2D",
+"value": ""
+}
+gi_strips={
+"type": "sampler2D",
+"value": ""
+}
 gi_on={
 "type": "float",
 "value": 0.0

@@ -77,7 +77,7 @@ func build() -> void:
 	var tufts := CatBodyFur.volume(parts.tufts)
 	skin = _instance("Skin", parts.skin, "res://shaders/cat/skin.gdshader")
 	coat = _instance("Coat", parts.coat, "res://shaders/cat/fur.gdshader")
-	_give(coat, {"points": parts.coat.points, "layers": float(CatBodyMake.LAYERS), "gap": CatBodyFur.GAP, "strands": strands, "tufts": tufts})
+	_give(coat, {"points": parts.coat.points, "layers": float(parts.coat.times), "gap": parts.coat.get("gap", CatBodyFur.GAP), "strands": strands, "tufts": tufts})
 	_instance("Shadow", parts.shadow, "res://shaders/cat/shadow.gdshader").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	hairs = _hairs("Hairs", parts.hair, "res://shaders/cat/hair.gdshader")
 	down = _hairs("Down", parts.down, "res://shaders/cat/hair.gdshader")

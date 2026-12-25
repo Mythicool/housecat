@@ -26,7 +26,7 @@ static var times := {}           ## name -> [milliseconds to translate, millisec
 ## Starts to translate many textures at once, without waiting.
 static func warm(list: Array) -> void:
 	for n: StringName in [&"finish"] + list:
-		if _pipes.has(n) or _tasks.has(n) or _source(n) == "": continue
+		if World.web or _pipes.has(n) or _tasks.has(n) or _source(n) == "": continue
 		_pipes[n] = []
 		_tasks[n] = WorkerThreadPool.add_task(_translate.bind(n, _source(n)), false, "texture " + n)
 
@@ -43,6 +43,7 @@ static func get_set(name: StringName) -> Dictionary:
 	if _sets.has(name): return _sets[name]
 	var src := _source(name)
 	if src == "": return {}
+	if World.web: return _from_pack(name, src)
 	var s := {
 		"albedo": Texture2DRD.new(), "relief": Texture2DRD.new(), "px": Vector2i(_vec(src, "PX", Vector2(1024, 1024))),
 		"tile": _vec(src, "TILE", Vector2.ONE), "gain": _vec(src, "GAIN", Vector2(2, 2)).x, "shade": _vec(src, "SHADE", Vector2.ONE).x,
@@ -54,6 +55,45 @@ static func get_set(name: StringName) -> Dictionary:
 	return s
 
 
+## Without compute shaders (browser): the finished picture from the pack. It is unpacked at once, about 10 ms for each.
+static func _from_pack(name: StringName, src: String) -> Dictionary:
+	var a := WebPack.texture("tex_%s_albedo" % name)
+	var r := WebPack.texture("tex_%s_relief" % name)
+	if a == null: a = _flat(Color.WHITE)
+	if r == null: r = _flat(Color(0.5, 0.5, 0.6, 1.0))
+	_sets[name] = {"albedo": a, "relief": r, "px": Vector2i(a.get_size()), "tile": _vec(src, "TILE", Vector2.ONE), "gain": _vec(src, "GAIN", Vector2(2, 2)).x, "shade": _vec(src, "SHADE", Vector2.ONE).x}
+	return _sets[name]
+
+
+static func _flat(c: Color) -> ImageTexture:
+	var i := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	i.fill(c)
+	return ImageTexture.create_from_image(i)
+
+
+## The pictures of a finished set, half as big when they are bigger than most: [albedo, relief]. For the web pack.
+static func pictures(name: StringName, most: int) -> Array[Image]:
+	var list: Array[Image] = []
+	var rd := RenderingServer.get_rendering_device()
+	for k: String in ["albedo", "relief"]:
+		var t: Texture2DRD = _sets[name][k]
+		var px: Vector2i = _sets[name].px
+		var i := Image.create_from_data(px.x, px.y, true, Image.FORMAT_RGBA8, rd.texture_get_data(t.texture_rd_rid, 0))
+		var level := 0
+		while maxi(px.x, px.y) > most:                    # the levels are made with care: what gets too small to be seen as relief becomes roughness
+			px = (px / 2).max(Vector2i.ONE)
+			level += 1
+		if level > 0:
+			var from := i.get_mipmap_offset(level)
+			i = Image.create_from_data(px.x, px.y, false, Image.FORMAT_RGBA8, i.get_data().slice(from, from + px.x * px.y * 4))
+		else: i.clear_mipmaps()
+		list.append(i)
+	return list
+
+
+static func names() -> Array: return _sets.keys()
+
+
 ## Forgets a texture, so that the next get_set draws it again. The live bench uses it after a change of the file.
 static func forget(name: StringName) -> void:
 	_pipes.erase(name)
@@ -63,6 +103,9 @@ static func forget(name: StringName) -> void:
 ## Gives the memory of the card back when the game ends.
 static func close() -> void:
 	var rd := RenderingServer.get_rendering_device()
+	if World.web:
+		_sets.clear()
+		return
 	for n: StringName in _tasks.keys():
 		WorkerThreadPool.wait_for_task_completion(_tasks[n])
 		_take(n)

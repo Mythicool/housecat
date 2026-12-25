@@ -113,9 +113,17 @@ static func _layer() -> Array:
 	return _arrays
 
 
-static func _coat() -> Dictionary:
+static func _coat() -> Dictionary: return coat(LAYERS)
+
+## With fewer layers (web pack) they lie farther apart. Call close() after it.
+static func coat(layers: int) -> Dictionary:
 	var a := _layer().duplicate()
-	return CatBodyFur.pack(a, LAYERS, func() -> PackedInt32Array: return CatBodyFur.layer_ids(a, LAYERS), true)
+	var gap := CatBodyFur.GAP * LAYERS / layers
+	var part := CatBodyFur.pack(a, layers, func() -> PackedInt32Array: return CatBodyFur.layer_ids(a, layers, gap), true)
+	part.gap = gap
+	return part
+
+static func close() -> void: _clean()
 
 
 ## One layer of the coat alone casts the shadow.

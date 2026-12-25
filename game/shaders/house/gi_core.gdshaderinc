@@ -24,7 +24,14 @@ const vec3 GI_GRID[8] = {
 
 vec3 gi_uvw(vec3 p) { return (p - GI_FROM) / GI_SPAN; }
 bool gi_inside(vec3 p) { vec3 u = gi_uvw(p); return u.x > 0.004 && u.y > 0.01 && u.z > 0.004 && u.x < 0.996 && u.y < 0.99 && u.z < 0.996; }
+// GI_WEB: the browser has no compute shaders. The distances come finished in 8 bits, and the light of all probes is one flat picture that src/house/bounce_web.gd adds up
+// from the finished answers of the house to every lamp, the sun and the sky: red, green and blue side by side, the seven heights below each other.
+#ifdef GI_WEB
+float gi_dist(vec3 p) { return textureLod(gi_far, gi_uvw(p), 0.0).r * 0.64 - 0.04; }
+vec4 gi_probe(vec2 at, float column) { return textureLod(gi_sum, vec2(at.x + column * GI_CELLS.x, at.y) / vec2(GI_CELLS.x * 3.0, GI_CELLS.y * GI_CELLS.z), 0.0); }
+#else
 float gi_dist(vec3 p) { return textureLod(gi_far, gi_uvw(p), 0.0).r; }
+#endif
 vec3 gi_normal(vec3 p) {
 	const float e = 0.035;
 	return normalize(vec3(
@@ -56,8 +63,15 @@ vec4 gi_rooms(vec3 q, vec3 n) {
 		if (w <= 0.0) continue;
 		vec3 g = GI_GRID[i];
 		vec2 t = clamp((q.xz - r.xy - GI_EDGE) / (r.zw - r.xy - 2.0 * GI_EDGE), vec2(0.0), vec2(1.0));
+#ifdef GI_WEB
+		float h = ty * (GI_CELLS.y - 1.0), h0 = min(floor(h), GI_CELLS.y - 2.0);
+		vec2 lo = vec2(g.x + 0.5 + t.x * (g.y - 1.0), h0 * GI_CELLS.z + 0.5 + t.y * (g.z - 1.0)), hi = lo + vec2(0.0, GI_CELLS.z);
+		sum += w * vec3(gi_l1(mix(gi_probe(lo, 0.0), gi_probe(hi, 0.0), h - h0), n), gi_l1(mix(gi_probe(lo, 1.0), gi_probe(hi, 1.0), h - h0), n),
+			gi_l1(mix(gi_probe(lo, 2.0), gi_probe(hi, 2.0), h - h0), n));
+#else
 		vec3 c = vec3(g.x + 0.5 + t.x * (g.y - 1.0), 0.5 + ty * (GI_CELLS.y - 1.0), 0.5 + t.y * (g.z - 1.0)) / GI_CELLS;
 		sum += w * vec3(gi_l1(textureLod(gi_r, c, 0.0), n), gi_l1(textureLod(gi_g, c, 0.0), n), gi_l1(textureLod(gi_b, c, 0.0), n));
+#endif
 		all += w;
 	}
 	if (q.y > GI_TOP + 0.3 || q.y < -0.25) return vec4(0.0);
@@ -84,8 +98,16 @@ vec3 gi_unoct(vec2 u) {
 const float GI_VIEW = 256.0;                       // pixels of the sharpest room picture
 const float GI_VIEW_H = 1.0;                       // height of the eye that takes it
 #ifndef GI_COMPUTE
+#ifdef GI_WEB
+// Only three steps of blur, for each room a strip: 128 pixels, below it 64, below it 32. What is duller mirrors the light of the probes.
+vec3 gi_view_level(vec3 v, int room, float level) {
+	float l = clamp(level, 1.0, 3.0) - 1.0, s = 128.0 / exp2(l);
+	return textureLod(gi_strips, (vec2(float(room) * 128.0, 256.0 - 2.0 * s) + gi_oct(v) * (s - 2.0) + 1.0) / vec2(1024.0, 224.0), 0.0).rgb;
+}
+#else
 vec3 gi_view_level(vec3 v, int room, float level) {
 	float s = GI_VIEW / exp2(level);
 	return textureLod(gi_view, vec3((gi_oct(v) * (s - 2.0) + 1.0) / s, float(room)), level).rgb;
 }
+#endif
 #endif

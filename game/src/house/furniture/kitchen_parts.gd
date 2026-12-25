@@ -341,14 +341,15 @@ static func make_prints(host: Node) -> void:
 	_print.set_shader_parameter("shiny", 0.4)
 	# Drawing takes 0.8 s, reading it back from the disk 0.1 s. An exported game has no source text, therefore the cells and the version are in the name too.
 	var key := "%s%d.bin" % [PRINTS, hash([(load("res://src/house/furniture/kitchen_prints.gd") as GDScript).source_code, str(KitchenPrints.CELLS), ProjectSettings.get_setting("application/config/version", "")])]
-	var i := _read_prints(key)
+	if WebBake.on: WebBake.used["kitchen_prints"] = key
+	var i := WebPack.image("kitchen_prints") if World.web else read_prints(key)
 	if i == null: i = await _draw_prints(host, key)
 	if i == null: return
 	i.generate_mipmaps()
 	_print.set_shader_parameter("tex_col", ImageTexture.create_from_image(i))
 
 
-static func _read_prints(key: String) -> Image:
+static func read_prints(key: String) -> Image:
 	var f := FileAccess.open_compressed(key, FileAccess.READ, FileAccess.COMPRESSION_ZSTD) if FileAccess.file_exists(key) else null
 	var d := f.get_buffer(KitchenPrints.SIZE * KitchenPrints.SIZE * 3) if f else PackedByteArray()
 	return Image.create_from_data(KitchenPrints.SIZE, KitchenPrints.SIZE, false, Image.FORMAT_RGB8, d) if d.size() == KitchenPrints.SIZE * KitchenPrints.SIZE * 3 else null
@@ -368,6 +369,7 @@ static func _draw_prints(host: Node, key: String) -> Image:
 	vp.queue_free()
 	if i == null: return null
 	i.convert(Image.FORMAT_RGB8)
+	if World.web: return i
 	Keep.write(key, func(f: FileAccess) -> void: f.store_buffer(i.get_data()), true)
 	Keep.only(key, "")
 	return i

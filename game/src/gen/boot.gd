@@ -6,4 +6,5 @@ static func steps() -> Array:
 			World.main.tree_exited.connect(TexBaker.close)
 			TexBaker.warm(Mats.textures())},
 		{"at": 950, "name": "Letting the paint dry", "run": func() -> void: await TexBaker.finish()},
+		{"at": 9999, "name": "Packing for the browser", "run": func() -> void: if WebBake.on: await WebBake.run()},
 	]
