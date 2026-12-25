@@ -125,7 +125,8 @@ func _trees() -> void:
 		fir.append(k.mesh())
 	var firs := [[], [], []]
 	for s: Array in [[Vector3(-11.4, 0, 13.4), 1.0], [Vector3(11.6, 0, 8.6), 1.15], [Vector3(-7.6, 0, 19.5), 1.5], [Vector3(6.0, 0, 20.5), 1.7], [Vector3(-12.6, 0, -8.6), 1.2], [Vector3(10.8, 0, -8.0), 1.3], [Vector3(-1.0, 0, -17.0), 1.5],
-			[Vector3(-22.0, 0, 25.0), 2.0], [Vector3(-13.0, 0, 30.0), 2.3], [Vector3(1.5, 0, 31.0), 2.1], [Vector3(15.0, 0, 29.0), 2.4], [Vector3(25.0, 0, 17.0), 2.2], [Vector3(-27.0, 0, 8.0), 2.3], [Vector3(24.0, 0, -9.0), 2.0], [Vector3(-24.0, 0, -12.0), 2.2], [Vector3(8.0, 0, -22.0), 2.1], [Vector3(-12.0, 0, -22.0), 1.9]]:
+			# The outer crowns must clear the rotated walls, wings and overhanging snow.
+			[Vector3(-22.0, 0, 25.0), 2.0], [Vector3(-25.5, 0, 31.2), 2.3], [Vector3(1.1, 0, 29.8), 2.1], [Vector3(15.0, 0, 29.0), 2.4], [Vector3(24.5, 0, 16.1), 2.2], [Vector3(-21.6, 0, 11.2), 2.3], [Vector3(22.0, 0, -10.2), 2.0], [Vector3(-24.0, 0, -12.0), 2.2], [Vector3(8.0, 0, -22.0), 2.1], [Vector3(-12.0, 0, -22.0), 1.9]]:
 		var p: Vector3 = s[0]
 		p.y = height(p.x, p.z) - 0.1
 		firs[2 if Vector2(p.x, p.z).length() > 24.0 else firs[0].size() % 2 if firs[0].size() <= firs[1].size() else 1].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(1, _rng.randf_range(0.95, 1.2), 1) * float(s[1])), p))
@@ -158,7 +159,9 @@ func _branch(k: Kit, m: Material, from: Vector3, dir: Vector3, length: float, r:
 ## A fir of 3.4 m with about `arms` boughs in a spiral, so no floors can be seen. Every bough hangs down, has twigs on both sides, and most of them carry a pad of snow.
 ## Lengths are uneven and some boughs are missing, because no real fir is a perfect cone.
 func _fir(k: Kit, arms: int, twigs: int) -> void:
-	var needles := mat(&"", Color(0.070, 0.118, 0.088), 0.34, 1.0, true)
+	# Snow is already modelled in clumps. Keep the undersides of the sprays
+	# dark green instead of bleaching the entire tree with the ground shader.
+	var needles := mat(&"", Color(0.160, 0.265, 0.202), 0.045, 1.0, true)
 	var white := mat(&"", Color.WHITE, 1.0)
 	k.tube([Vector3(0, 0, 0), Vector3(0.02, 1.7, 0.01), Vector3(0, 3.40, 0)], [0.075, 0.045, 0.006], Kit.HERE, mat(&"bark", Color(0.6, 0.55, 0.5), 0.3), false, 0, 6)
 	var bulge := FastNoiseLite.new()
@@ -176,7 +179,8 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 		var root := Transform3D(Basis(Vector3.UP, yaw), Vector3(0, y, 0))
 		# the line of the bough: out, down with the weight of the snow, the tip a little up again
 		var line := func(v: float) -> Vector3: return Vector3(0, len * (lift * v - droop * v * v + 0.16 * droop * v * v * v), -len * v * (1.0 - 0.18 * droop * v))
-		_needles(k, root, line, len * 0.17 + 0.035, 5, needles, _rng.randf() * 9.0)
+		k.tint = Color("c5d1c0").lerp(Color.WHITE, clampf(f * 0.64 + 0.22 + 0.21 * sin(yaw * 3.0), 0, 1))
+		_needles(k, root, line, len * 0.20 + 0.039, 5, needles, _rng.randf() * 9.0)
 		for t in twigs:
 			var v0 := 0.28 + 0.50 * (t / 2) / maxf(twigs / 2 - 1, 1) + _rng.randf_range(-0.06, 0.06)
 			var from: Vector3 = line.call(v0)
@@ -184,7 +188,8 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 			var size := len * (0.56 - 0.34 * v0) * _rng.randf_range(0.8, 1.25)
 			var open := side * _rng.randf_range(0.65, 0.95)
 			var way := func(v: float) -> Vector3: return from + Vector3(sin(open) * size * v, -droop * size * (0.55 * v + 0.55 * v * v), -cos(open) * size * v)
-			_needles(k, root, way, size * 0.20 + 0.02, 3, needles, _rng.randf() * 9.0)
+			_needles(k, root, way, size * 0.23 + 0.019, 3, needles, _rng.randf() * 9.0, open)
+		k.tint = Color.WHITE
 		if _rng.randf() < 0.72:
 			var a := _rng.randf_range(0.18, 0.42)
 			var b := _rng.randf_range(0.72, 1.0)
@@ -193,20 +198,26 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 				var q := lerpf(b, a, v)
 				var s := (u - 0.5) * 2.0
 				var p: Vector3 = line.call(q)
-				var w := wide * pow(sin(PI * clampf(v * 0.92 + 0.04, 0.0, 1.0)), 0.6)
-				return p + Vector3(s * w, 0.012 + (0.030 + 0.045 * wide / 0.2) * (1.0 - s * s) - 0.35 * absf(s) * w * 0.6, 0)
+				var w := wide * pow(sin(PI * (v * 0.94 + 0.03)), 0.56)
+				var crown := (0.018 + 0.22 * w) * (1.0 - s * s)
+				var fringe := 0.94 + 0.14 * sin(v * 13.0 + yaw + s)
+				return p + Vector3(s * w * fringe, 0.004 + crown - 0.33 * absf(s) * w, 0)
 			k.sheet(4, 5, pad, root, white)
 	k.lathe([[0.0, 3.22], [0.040, 3.25], [0.018, 3.44], [0.0, 3.58]], Kit.HERE, needles, 0.0, 5)
 
 
-## One flat, ragged strip of needles along a line. Its sides hang lower than its middle.
-static func _needles(k: Kit, root: Transform3D, line: Callable, wide: float, steps: int, m: Material, id: float) -> void:
+## Fold a spray around its own stem. The cross section follows the twig's
+## opening angle so both flanks spread out even on sideways-facing shoots.
+static func _needles(k: Kit, root: Transform3D, line: Callable, wide: float, steps: int, m: Material, id: float, angle := 0.0) -> void:
+	var across := Vector3(cos(angle), 0.0, sin(angle))
+	var along := Vector3(sin(angle), 0.0, -cos(angle))
 	var f := func(u: float, v: float) -> Vector3:
 		var s := (u - 0.5) * 2.0
 		var q := 1.0 - v
 		var p: Vector3 = line.call(q)
-		var w := wide * pow(sin(PI * minf(v * 0.80 + 0.10, 1.0)), 0.7) * (0.70 + 0.30 * sin(q * 21.0 + id + s * 2.0))
-		return p + Vector3(s * w, -0.38 * absf(s) * w, 0.10 * absf(s) * w)
+		var w := wide * pow(sin(PI * (v * 0.83 + 0.018)), 0.65) * (0.84 + 0.22 * sin(q * 21.0 + id + s * 2.0))
+		var tip := 0.19 + 0.15 * cos(id + s * 2.6 + q * 11.0)
+		return p + across * (s * w) + (along * tip + Vector3.DOWN * (0.47 + 0.12 * sin(id + s))) * (absf(s) * w)
 	k.sheet(2, steps, f, root, m)
 
 
@@ -391,6 +402,12 @@ func _icicles(w: float, half: float, y: float) -> void:
 func _neighbours() -> void:
 	_window_mat = ShaderMaterial.new()
 	_window_mat.shader = load("res://shaders/house/far_window.gdshader")
+	# All the painted parts of a house share one surface. A separate,
+	# snow-free finish lets the dark trim show below the projecting caps.
+	var white := mat(&"", Color(0.86, 0.85, 0.82), 1.0)
+	var snow := mat(&"", Color.WHITE, 1.0)
+	var paint := mat(&"", Color.WHITE, 0.0)
+	var brick := mat(&"brick", Color.WHITE, 1.0)
 	var i := 0
 	for h: Array in [[Vector3(-15.0, 0, 34.0), 0.15, Vector3(11, 5.4, 8), Color(0.74, 0.69, 0.60), 0.17], [Vector3(9.0, 0, 38.0), -0.2, Vector3(9.5, 5.6, 8), Color(0.80, 0.62, 0.56), 0.0], [Vector3(27.0, 0, 26.0), -0.8, Vector3(10, 5.0, 8), Color(0.55, 0.62, 0.67), 0.20],
 			[Vector3(-30.0, 0, 10.0), 1.4, Vector3(10, 5.2, 8), Color(0.80, 0.76, 0.66), 0.18], [Vector3(30.0, 0, -4.0), -1.5, Vector3(9, 5.0, 8), Color(0.86, 0.72, 0.62), 0.0], [Vector3(-4.0, 0, -31.0), 3.1, Vector3(11, 5.4, 8), Color(0.60, 0.64, 0.58), 0.17]]:
@@ -403,62 +420,165 @@ func _neighbours() -> void:
 		# painted boards or brick
 		var wall := mat(&"brick" if h[4] == 0.0 else &"", h[3], 0.6)
 		wall.set_shader_parameter("boards", h[4])
-		var white := mat(&"", Color(0.86, 0.85, 0.82), 1.0)
-		var snow := mat(&"", Color.WHITE, 1.0)
-		_body(k, s, Vector3.ZERO, wall, white, snow)
+		var base := k.frame
+		var accent: Color = [Color("354e49"), Color("535d66"), Color("704439")][i % 3]
+		_body(k, s, Vector3.ZERO, wall, white, snow, paint)
 		var end := -1.0 if i % 2 == 0 else 1.0                # a lower wing on one side
-		_body(k, Vector3(4.2, 2.8, 5.6), Vector3(end * (s.x * 0.5 + 2.1), 0, 0.6), wall, white, snow)
-		var peak := s.z * 0.36
-		k.box(Vector3(0.7, 1.9, 0.6), Vector3(s.x * 0.28, s.y + peak * 0.92, 0.5), mat(&"brick", Color.WHITE, 1.0), 0.0)
-		k.box(Vector3(0.82, 0.10, 0.72), Vector3(s.x * 0.28, s.y + peak * 0.92 + 0.92, 0.5), mat(&"", Color(0.42, 0.40, 0.38), 0.0), 0.0)
-		k.box(Vector3(0.74, 0.18, 0.64), Vector3(s.x * 0.28, s.y + peak * 0.92 + 1.05, 0.5), snow, 0.07)
+		var wing := Vector3(end * (s.x * 0.5 + 2.1), 0, 0.6)
+		_body(k, Vector3(4.2, 2.8, 5.6), wing, wall, white, snow, paint)
+		var stack := Vector3(s.x * 0.28, s.y + s.z * 0.36 * 0.92, 0.5)
+		k.box(Vector3(0.7, 1.9, 0.6), stack, brick, 0.0)
+		k.tint = Color("584a42")
+		k.box(Vector3(0.84, 0.14, 0.74), stack + Vector3.UP * 0.91, paint, 0.0)
+		k.tint = Color.WHITE
+		k.box(Vector3(0.80, 0.15, 0.70), stack + Vector3.UP * 1.04, snow, 0.04)
+		for x: float in [-0.17, 0.17]:
+			k.tint = Color("8c503d")
+			k.lathe([[0.107, 0.0], [0.093, 0.31], [0.12, 0.33], [0.12, 0.40], [0.074, 0.40]],
+					stack + Vector3(x, 1.09, 0), paint, 0.0, 8)
+		k.tint = Color.WHITE
 		for f: float in [-1.0, 1.0]:
+			var face := base * Kit.put(0, 0, f * s.z * 0.5, 180 if f < 0 else 0)
+			# Keep the original order of the fourteen randomly lit rooms.
+			# Additional panes use stable colours so the forest stays put.
 			for y: float in [1.55, 4.15]:
 				for w in 4:
-					var x := (w - 1.5) * s.x / 4.4
-					var z := f * (s.z * 0.5 + 0.03)
-					if y < 2.0 and w == 1:                    # the door, with a small lamp above it
-						k.box(Vector3(1.10, 2.15, 0.10), Vector3(x, 1.08, z), white, 0.0)
-						k.box(Vector3(0.92, 2.00, 0.12), Vector3(x, 1.02, z), mat(&"", Color(0.20, 0.27, 0.25), 0.0), 0.0)
-						k.box(Vector3(1.7, 0.30, 1.0), Vector3(x, 0.12, z + f * 0.4), snow, 0.04)
-						k.box(Vector3(1.5, 0.10, 0.9), Vector3(x, 2.42, z + f * 0.4), white, 0.0)
-						k.box(Vector3(1.5, 0.14, 0.9), Vector3(x, 2.53, z + f * 0.4), snow, 0.05)
-						k.tint = Color.BLACK                          # the lantern beside it is the first light that comes on
-						k.quad(Vector3(x + 0.72 * f - 0.09 * f, 1.95, z + 0.09 * f), Vector3(x + 0.72 * f + 0.09 * f, 1.95, z + 0.09 * f), Vector3(x + 0.72 * f + 0.09 * f, 1.68, z + 0.09 * f), Vector3(x + 0.72 * f - 0.09 * f, 1.68, z + 0.09 * f), _window_mat)
-						k.tint = Color.WHITE
+					var x := (w - 1.5) * s.x / 4.4 * f
+					if y < 2.0 and w == 1:
+						k.frame = face * Kit.put(x, 0, 0)
+						_entry(k, accent, white, snow, paint, true)
 						continue
-					k.box(Vector3(1.30, 1.62, 0.08), Vector3(x, y, z), white, 0.0)
-					k.box(Vector3(1.42, 0.12, 0.20), Vector3(x, y - 0.80, z + f * 0.03), snow, 0.03)
-					k.tint = Color(_rng.randf(), _rng.randf(), _rng.randf())
-					var a := Vector3(x - 0.55 * f, y + 0.7, z + 0.05 * f)
-					var b := Vector3(x + 0.55 * f, y + 0.7, z + 0.05 * f)
-					k.quad(a, b, b - Vector3(0, 1.4, 0), a - Vector3(0, 1.4, 0), _window_mat)
-					k.tint = Color.WHITE
+					k.frame = face * Kit.put(x, minf(y, s.y - 1.1), 0)
+					var id := Color(_rng.randf(), _rng.randf(), _rng.randf())
+					_casement(k, id, white, snow, paint)
+					if w in [0, 3] and i % 2 == 1:
+						k.tint = accent
+						for side: float in [-1.0, 1.0]:
+							k.box(Vector3(0.25, 1.51, 0.08), Vector3(side * 0.82, 0, 0.04), paint, 0.0)
+						k.tint = Color.WHITE
+			# A boot-room door and a window look out over the fence.
+			var low := base * Kit.put(wing.x, 0, wing.z + f * 2.8, 180 if f < 0 else 0)
+			k.frame = low * Kit.put(0.94 * end, 0, 0)
+			_entry(k, accent, white, snow, paint, false)
+			k.frame = low * Kit.put(-0.94 * end, 1.46, 0)
+			_casement(k, Color(i * 0.14, 0.56 + f * 0.3, 0.63), white, snow, paint)
+			# On the extension side its roof abuts the main gable. Only the
+			# high vent is clear there. The opposite end has two storeys.
+			var gable := base * Kit.put(f * s.x * 0.5, 0, 0, f * 90)
+			k.frame = gable * Kit.put(0, s.y + 0.92, 0)
+			_louvres(k, white, paint)
+			if f == end:
+				gable = base * Kit.put(wing.x + f * 2.1, 0, wing.z, f * 90)
+				k.frame = gable * Kit.put(0, 3.45, 0)
+				_louvres(k, white, paint)
+			for side: float in [-1.0, 1.0]:
+				k.frame = gable * Kit.put(side * 1.25, 1.45, 0)
+				_casement(k, Color(0.5 + side * 0.3, 0.37 + f * 0.1, 0.15 * i), white, snow, paint)
+				if f != end:
+					k.frame = gable * Kit.put(side * 1.25, s.y - 1.26, 0)
+					_casement(k, Color(0.5 + side * 0.3, 0.71, 0.13 * i), white, snow, paint)
+		k.frame = base
 		k.build(self, "Neighbour%d" % i, Kit.HERE, false)
 
 
+## One planar patch with a full 0..1 pane coordinate system, regardless
+## of the actual opening size. Black identifies the first lights at dusk.
+func _glazing(k: Kit, at: Vector3, w: float, h: float, id: Color) -> void:
+	var was := k.shift
+	k.shift = false
+	k.tint = id
+	k.sheet(1, 1, func(u: float, v: float) -> Vector3:
+		return Vector3((u - 0.5) * w, (0.5 - v) * h, 0), at, _window_mat)
+	k.tint = Color.WHITE
+	k.shift = was
+
+
+func _casement(k: Kit, id: Color, white: Material, snow: Material, paint: Material) -> void:
+	k.tint = Color("4b5151")
+	k.box(Vector3(1.20, 1.52, 0.04), Vector3.ZERO, paint, 0.0)
+	_glazing(k, Vector3(0, 0, 0.027), 1.08, 1.40, id)
+	for x: float in [-0.61, 0.61]:
+		k.box(Vector3(0.096, 1.51, 0.15), Vector3(x, 0, 0.056), white, 0.0)
+	k.box(Vector3(1.36, 0.12, 0.17), Vector3(0, 0.80, 0.065), white, 0.0)
+	k.box(Vector3(1.43, 0.11, 0.26), Vector3(0, -0.80, 0.11), white, 0.0)
+	k.box(Vector3(1.39, 0.065, 0.14), Vector3(0, -0.718, 0.18), snow, 0.0)
+
+
+func _entry(k: Kit, accent: Color, white: Material, snow: Material, paint: Material, porch: bool) -> void:
+	k.box(Vector3(1.22, 2.24, 0.16), Vector3(0, 1.12, 0.05), white, 0.0)
+	k.tint = accent
+	k.box(Vector3(0.99, 2.13, 0.12), Vector3(0, 1.065, 0.08), paint, 0.0)
+	k.tint = accent.lightened(0.09)
+	for x: float in [-0.21, 0.21]:
+		k.box(Vector3(0.32, 0.78, 0.04), Vector3(x, 0.73, 0.15), paint, 0.0)
+	k.tint = Color("bc9358")
+	k.box(Vector3(0.08, 0.15, 0.105), Vector3(0.42, 1.05, 0.18), paint, 0.0)
+	if porch: k.box(Vector3(0.36, 0.063, 0.052), Vector3(0, 1.21, 0.15), paint, 0.0)
+	_glazing(k, Vector3(0, 1.64, 0.15), 0.71, 0.71, Color(accent.r, accent.g, 0.12 if porch else 0.73))
+	k.tint = Color("283236")
+	k.box(Vector3(0.245, 0.34, 0.22), Vector3(0.76, 1.83, 0.10), paint, 0.0)
+	_glazing(k, Vector3(0.76, 1.83, 0.217), 0.18, 0.245, Color.BLACK)
+	k.box(Vector3(1.86, 0.65, 1.05), Vector3(0, -0.13, 0.46), white, 0.0)
+	k.box(Vector3(1.90, 0.065, 1.00), Vector3(0, 0.22, 0.50), snow, 0.0)
+	if not porch: return
+	for x: float in [-0.72, 0.72]:
+		k.box(Vector3(0.12, 2.15, 0.12), Vector3(x, 1.31, 0.82), white, 0.0)
+		k.box(Vector3(0.21, 0.36, 0.21), Vector3(x, 0.41, 0.82), white, 0.0)
+	k.box(Vector3(1.80, 0.14, 1.05), Vector3(0, 2.43, 0.50), white, 0.0)
+	k.box(Vector3(1.84, 0.15, 1.09), Vector3(0, 2.56, 0.50), snow, 0.045)
+
+
+static func _louvres(k: Kit, white: Material, paint: Material) -> void:
+	k.box(Vector3(1.04, 0.78, 0.10), Vector3(0, 0, 0.036), white, 0.0)
+	k.tint = Color("39474a")
+	k.box(Vector3(0.84, 0.60, 0.08), Vector3(0, 0, 0.06), paint, 0.0)
+	k.tint = Color.WHITE
+	for y: float in [-0.15, 0.0, 0.15]:
+		k.box(Vector3(0.86, 0.06, 0.095), Kit.put(0, y, 0.11, 0, 25), white, 0.0)
+
+
 ## Walls with a gable, corner boards, and a roof with an overhang, a white edge and thick snow.
-static func _body(k: Kit, s: Vector3, at: Vector3, wall: Material, white: Material, snow: Material) -> void:
-	k.box(s, at + Vector3(0, s.y * 0.5, 0), wall, 0.0)
+static func _body(k: Kit, s: Vector3, at: Vector3, wall: Material, white: Material, snow: Material, paint: Material) -> void:
+	# Run the foundation below the windblown ground at all four corners.
+	k.box(s + Vector3.UP * 0.55, at + Vector3.UP * (s.y - 0.55) * 0.5, wall, 0.0)
 	var peak := s.z * 0.36
-	k.extrude([[-s.z * 0.5, 0.0], [s.z * 0.5, 0.0], [0.0, peak]], s.x - 0.02, Transform3D(Basis(Vector3.UP, PI * 0.5), at + Vector3(0, s.y, 0)), wall, 0.0)
+	k.extrude([[-s.z * 0.5, 0.0], [s.z * 0.5, 0.0], [0.0, peak]], s.x, Transform3D(Basis(Vector3.UP, PI * 0.5), at + Vector3(0, s.y, 0)), wall, 0.0)
 	for x: float in [-1.0, 1.0]: for z: float in [-1.0, 1.0]: k.box(Vector3(0.18, s.y, 0.18), at + Vector3(x * (s.x * 0.5 - 0.05), s.y * 0.5, z * (s.z * 0.5 - 0.05)), white, 0.0)
-	var tiles := mat(&"", Color(0.19, 0.175, 0.175), 0.0)
+	for x: float in [-1.0, 1.0]:
+		k.box(Vector3(0.16, 0.17, s.z + 0.14), at + Vector3(x * s.x * 0.5, s.y - 0.025, 0), white, 0.0)
 	var slope := atan2(peak, s.z * 0.5)
-	var len := s.z * 0.5 / cos(slope) + 0.55
+	var run := s.z * 0.5 + 0.42
+	var len := run / cos(slope)
+	var ridge := s.y + peak + 0.025
+	var eaves := ridge - run * 0.72
 	for e: float in [-1.0, 1.0]:
-		var on := Transform3D(Basis(Vector3.RIGHT, slope * e), at + Vector3(0, s.y + peak * 0.5 + 0.02, e * s.z * 0.25))
-		k.box(Vector3(s.x + 0.90, 0.14, len), on, tiles, 0.0)
-		k.box(Vector3(s.x + 0.94, 0.20, 0.06), on * Kit.put(0, -0.04, e * len * 0.5), white, 0.0)          # gutter
-		for x: float in [-1.0, 1.0]: k.box(Vector3(0.06, 0.24, len), on * Kit.put(x * (s.x + 0.92) * 0.5, -0.03, 0), white, 0.0)
-		# the snow has slid down a little and hangs over the edge in waves
-		var cover := func(u: float, v: float) -> Vector3:
-			var x := (u - 0.5) * (s.x + 0.78)
-			var z := (v - 0.5) * len
-			var low := clampf((z * e / len + 0.5), 0.0, 1.0)
-			var rim := minf(minf(u, 1.0 - u) * 16.0, 1.0) * minf(minf(v, 1.0 - v) * 9.0, 1.0)
-			return Vector3(x, 0.06 + rim * (0.16 + 0.10 * low + 0.03 * sin(x * 2.1 + e)), z + (0.10 * sin(x * 1.7 + s.x) + 0.05 * sin(x * 4.3)) * low * e)
-		k.sheet(26, 9, cover, on, snow)
+		var on := Transform3D(Basis(Vector3.RIGHT, slope * e), at + Vector3(0, (ridge + eaves) * 0.5, e * run * 0.5))
+		k.tint = Color("403c39")
+		k.box(Vector3(s.x + 0.86, 0.14, len + 0.06), on * Kit.put(0, -0.025, 0), paint, 0.0)
+		k.tint = Color.WHITE
+		k.box(Vector3(s.x + 0.94, 0.235, 0.20), at + Vector3(0, eaves - 0.03, e * (run + 0.015)), white, 0.0)
+		for x: float in [-1.0, 1.0]:
+			k.box(Vector3(0.09, 0.26, len + 0.09), on * Kit.put(x * (s.x * 0.5 + 0.43), -0.044, 0), white, 0.0)
+		var down := e * (s.x * 0.5 - 0.185)
+		k.tint = Color("6e7271")
+		k.tube([Vector3(down, eaves, e * run), Vector3(down, eaves - 0.23, e * run),
+				Vector3(down, eaves - 0.49, e * (s.z * 0.5 + 0.075)),
+				Vector3(down, -0.45, e * (s.z * 0.5 + 0.075))], 0.052, at, paint, false, 0, 6)
+		k.tint = Color.WHITE
+	# A single mantle across the ridge prevents the opposing slopes from
+	# poking through. The outermost row folds into the white fascia.
+	var steps := 26 if s.x > 5.0 else 14
+	var cover := func(u: float, v: float) -> Vector3:
+		var x := (u - 0.5) * (s.x + 0.84)
+		var row := roundi(v * 14.0) - 7
+		var z := row * (run - 0.065) / 6.0
+		var rim := clampf(minf(u, 1.0 - u) * steps, 0.0, 1.0)
+		if absi(row) == 7:
+			z = signf(z) * (run + 0.03 + 0.044 * sin(x * 1.7 + s.x))
+			rim = 0.0
+		var drift := 0.16 + 0.09 * absf(z) / run + 0.025 * sin(2.1 * x + z)
+		return Vector3(x, ridge - 0.72 * absf(z) + 0.065 + rim * drift, z)
+	k.sheet(steps, 14, cover, at, snow)
 
 
 ## Two strips of forest in the haze. The nearer treeline has broken tiers
