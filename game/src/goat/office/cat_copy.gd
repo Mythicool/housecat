@@ -75,6 +75,7 @@ func full() -> float:
 ## Draws it. Nobody has to wait: the sheets that are already there get the picture when it is done.
 func develop(host: Node) -> void:
 	_make_mat()
+	if DisplayServer.get_name() == "headless": return          # a test without a window has no pictures
 	var order := []
 	for i in N: if kinds[i] >= 0.0: order.append(i)
 	order.sort_custom(func(i: int, j: int) -> bool: return minf(a[i].w, b[i].w) - (0.02 if kinds[i] > 0.5 else 0.0) > minf(a[j].w, b[j].w) - (0.02 if kinds[j] > 0.5 else 0.0))          # the nearest one comes last

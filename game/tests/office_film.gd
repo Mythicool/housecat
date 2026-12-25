@@ -127,3 +127,16 @@ func _boss() -> void:
 	eye.queue_free()
 	eye = null
 	game_view()
+
+
+## QUIET=1: what the call costs. The same view without and with it.
+func _perf() -> void:
+	(World.human as Human).mind.has_day = false
+	await put(KEYS, 0.0)
+	c.leave()
+	await secs(4.0)
+	await perf("letter", 6.0)
+	c.join(true)
+	await secs(5.0)
+	await perf("call", 6.0)
+	c.leave()
