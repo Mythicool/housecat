@@ -375,11 +375,18 @@ func _best() -> Spot:
 	return null
 
 
-## Is there a wall between the place and the air above the cat, at the height where the cat would come in?
+## Can the cat come in neither from the side nor from above? A shelf in a shut cupboard, but not an open drawer or a box: their front is only an edge to jump over.
 func _is_shut_in(s: Spot) -> bool:
 	if s.kind != &"land": return false
-	var from := s.at + Vector3.UP * CatArc.BALL_UP
-	return not cat.ray(from, Vector3(_feet.x, maxf(from.y, _feet.y + CatArc.BALL_UP), _feet.z)).is_empty()
+	var low := s.at + Vector3.UP * CatArc.BALL_UP
+	if _open_to(low): return false
+	var high := s.at + Vector3.UP * 0.6
+	return not cat.ray(low, high).is_empty() or not _open_to(high)
+
+
+## Is the air free from here to above the cat?
+func _open_to(from: Vector3) -> bool:
+	return cat.ray(from, Vector3(_feet.x, maxf(from.y, _feet.y + CatArc.BALL_UP), _feet.z)).is_empty()
 
 
 func _solid_under(p: Vector3) -> bool:

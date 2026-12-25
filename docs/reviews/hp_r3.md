@@ -36,8 +36,9 @@ Repaired since the third round, each played two to four times:
 | `replay1` to `6` | see below | they need a window and more memory than the HP has. Played on the main computer now |
 | `rooms` | RESULT ok | but the script says "Bath mesh in doorway", `bath_parts.gd:76`. Owner of the house |
 | `frame1` `frame2` | 3 of 10 acts reach the aim | the same numbers as in the table of `docs/briefs/H2.md`, nothing got worse |
+| `housecat` wild keys | 2 of 7 | once the cat was stuck inside of something for a moment and the eye for 15 pictures, once the eye for one picture. 3 of 3 green on `acc2528`, but it was seen there before as well. Cause open |
 
-Seen once and green in two more runs: `stunt2` seed 13, `housecat` wild keys, `goat2`, `bite2` box, `gadg4` label thrown.
+Seen once and green in two more runs: `stunt2` seed 13, `goat2`, `bite2` box, `gadg4` label thrown.
 
 ## Results of parts that were red in round 1 or 2, last run
 ```
