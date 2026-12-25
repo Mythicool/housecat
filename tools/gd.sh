@@ -4,6 +4,7 @@
 # TAG=name keeps separate logs (needed when two sessions work at once). KEEP=1 goes on after errors. LINES_MAX=60 lines of output.
 # BLIND=1 for everything that nobody has to look at: no window, fixed steps of 1/60 s. It needs 0.8 GB instead of 2.8 GB, and a busy computer cannot make a check red. No pictures. FPS=60 alone: fixed steps with a window (films).
 # QUIET=1 for speed tests: nobody else runs meanwhile. A test may have to wait for a place, so give the call a long time limit.
+{ # bash reads up to the closing bracket before it begins: whoever changes this file breaks no script that waits in it
 source "$(dirname "$0")/env.sh"; S=$1; shift; STEPS=
 if [ -n "$BLIND" ]; then STEPS="--headless --fixed-fps ${FPS:-60}"; export NEED=${NEED:-900}; elif [ -n "$FPS" ]; then STEPS="--fixed-fps $FPS"; fi
 export SHOT_DIR="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$SHOT_DIR"; LOG="$SHOT_DIR/gd_${TAG:-main}.log"; take_turn; SHAPES="$(dirname "$TURNS")/.shapes"; MAKES=
@@ -33,3 +34,4 @@ if [ "$R" = shapes ] && [ -n "$BLIND" ]; then      # a test with an empty cat pr
 fi
 clean_log "$LOG"; echo "[exit $R]"
 [ -z "$DESK" ] && echo "(MAIN SESSION, 24 Dec, 21:50. 1. Between 21:30 and 21:50 some tests without a window ran with an empty cat or an empty Robin: 'storage_buffer_create' or 'material_override' in the log, thousands of errors. That was the shared cache, not your code. Play such a red test again before you repair anything. 2. Tests wait in line now, first come, first served, and it costs nothing: start all parts at once. 3. H1 H2 H7 H8 H9: finish the part that you have in hand, commit, write STATE, and end with your report, new sessions go on with it. BLIND=1 for what needs no picture, W=\$(bash tools/copy.sh --with <name> <paths>) when files of others do not compile, old tests to bash tools/desk.sh.)"; exit 0
+exit; }

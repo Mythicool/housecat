@@ -4,6 +4,7 @@
 #   W=$(bash tools/copy.sh --with h8 src/goat/office tests/t_office.gd)   the last commit plus YOUR files (paths below game/), in the folder "h8". Half written files of others cannot stop your test
 #   then:  TAG=x bash "$W/tools/gd.sh" 60 -- --auto=t_boot     or  bash "$W/tools/side.sh" <<'X' ...     bash "$W/tools/check.sh" checks the scripts
 # To delete an old copy: first  cmd //c rmdir "<copy>\shots"  (only the link), then the folder. Never the other way round.
+{ # bash reads up to the closing bracket before it begins: whoever changes this file breaks no script that waits in it
 source "$(dirname "$0")/env.sh"; mkdir -p "$ROOT/build/copies"
 if [ "$1" = --with ]; then
   N=$2; shift 2; C=$(git -C "$ROOT" rev-parse --short HEAD); W="$ROOT/build/copies/with_$N"; mkdir -p "$W"
@@ -27,3 +28,4 @@ fi
 # new class names have to be registered once
 S=$(cd "$W/game" && grep -rhE "^class_name " src tests --include=*.gd | sort | md5sum); if [ "$(cat "$W/.names" 2>/dev/null)" != "$S" ]; then timeout 200 "$GDEXE" --headless --path "$W/game" --import > /dev/null 2>&1; echo "$S" > "$W/.names"; fi
 : > "$W/.ready"; echo "$W"
+exit; }
