@@ -479,15 +479,16 @@ func _shower() -> void:
 
 
 func bowl_things() -> bool:
-	for p in made:
-		if is_instance_valid(p): p.queue_free()
-	made.clear()
-	await get_tree().physics_frame
-	for kind: StringName in [&"rubber_duck", &"sock"]:
-		var p := Props.make(kind, Transform3D(Basis.IDENTITY, j.global_transform * Vector3(0.03, 0.40, 0.37)))
-		made.append(p)
-		await until(func() -> bool: return j.things().size() == made.size() and p.linear_velocity.length() < 0.3, 1.0)          # one after the other: two in one place throw each other out
-	return await until(func() -> bool: return j.things().size() == 2, 1.5)
+	for attempt in 3:                                     # a sock may hang over the rim and slide out
+		for p in made:
+			if is_instance_valid(p): p.queue_free()
+		made.clear()
+		await get_tree().physics_frame
+		for kind: StringName in [&"rubber_duck", &"sock"]:
+			made.append(Props.make(kind, Transform3D(Basis.IDENTITY, j.global_transform * Vector3(0.03, 0.40, 0.37))))
+			await duration(0.6)                              # one after the other: two in one place throw each other out
+		if j.things().size() == 2: return true
+	return false
 
 
 func rumble() -> bool:
@@ -553,6 +554,7 @@ func _things() -> void:
 	for c: Array in cases:
 		pl.let_go()
 		await duration(0.5)
+		if c[0] == "robot_vac": c[1] = robot.global_position + Vector3.UP * 0.5          # it may be on its way
 		var down: Vector3 = c[2]
 		var up := -down
 		var x := up.cross(Vector3.FORWARD).normalized()
@@ -586,6 +588,7 @@ func _things() -> void:
 	var wet := await until(func() -> bool: return j.state == ToiletJoke.STILL and flood.level > 0.9, 5.0)
 	h.mind.set_physics_process(true)
 	h.teleport(Vector3(1.7, 0.0, -1.5), 0.0)               # the way through the house is not what this part measures
+	j._asked = 0                                          # the mind was off, and it does not ask for ever
 	h.mind.want(&"toilet_plunger", HumanMind.REACT, j, 25.0)
 	var drained := await until(func() -> bool: return j._plunged and flood.level == 0.0 and not pl._taken, 40.0)
 	expect(started and wet and drained and pl.prop.global_basis.y.y > 0.95, "toilet_plunger: wet=%s drained=%s level=%.3f plunger up.y=%.3f" % [wet, drained, flood.level, pl.prop.global_basis.y.y])

@@ -358,6 +358,8 @@ func _toss() -> void:
 	_full = false
 	for p in things():
 		p.touch(&"cat" if _by_cat else &"")
+		p.add_collision_exception_with(World.cat)                            # they fly faster than the cat, and it is above them
+		get_tree().create_timer(1.2, false).timeout.connect(func() -> void: if is_instance_valid(p): p.remove_collision_exception_with(World.cat))
 		p.linear_velocity = Vector3(randf_range(-0.5, 0.5), sqrt(2.0 * 9.8 * maxf(top - 0.5, 0.3)) * randf_range(0.85, 1.0), randf_range(-0.5, 0.5)) + global_basis.z * randf_range(0.3, 1.0)
 		p.angular_velocity = Vector3(randf(), randf(), randf()) * 14.0
 
@@ -474,7 +476,7 @@ func _physics_process(dt: float) -> void:
 				else: blast()
 		BLAST:
 			_hold_cat(dt)
-			if _full and (lid == null or lid.amount > 0.8 or time > 0.3): _toss()
+			if _full and (lid == null or lid.amount > 0.96 or time > 0.35): _toss()
 			_spray -= dt
 			if _spray <= 0.0 and time > 0.25:
 				_spray = 0.24
