@@ -20,6 +20,7 @@ void vertex() {
 	part = CUSTOM1;
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
 	float turn = live(rest, CUSTOM1.x, v, n, t);
+	flow(rest, CUSTOM1, v, n, t);
 	// The skin lies a little deeper than the coat begins, or it would show through where a joint or a lid bends the coarser coat.
 	v -= n * (0.0004 + 0.0012 * min(turn, 0.8)) * smoothstep(0.015, 0.04, mask.r) * CUSTOM1.x;
 	v -= n * min(mask.r * 0.009, 0.0014) * smoothstep(0.03, 0.08, mask.r) * (1.0 - CUSTOM1.x);

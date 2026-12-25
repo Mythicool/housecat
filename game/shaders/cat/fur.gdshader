@@ -34,6 +34,7 @@ void vertex() {
 	part = CUSTOM1;
 	vec3 v = VERTEX, n = NORMAL, t = TANGENT;
 	bent = live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);
+	long_ *= flow(CUSTOM0.xyz, CUSTOM1, v, n, t);
 	float k = layers - 1.0 - float(VERTEX_ID / points);       // 0 is the lowest layer
 	vec2 a = rise_of(CUSTOM0.w, CUSTOM1.x);
 	float many = clamp(long_ * sin(mix(a.x, a.y, 0.5)) / (gap * mix(1.0, 1.6, CUSTOM1.x)), 5.0, layers);      // on the head single hairs hide the gaps

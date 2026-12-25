@@ -45,6 +45,7 @@ void vertex() {
 	} else {
 		vec3 r = hash3(CUSTOM0.xyz * 4111.0), v = VERTEX, n = NORMAL, t = TANGENT;
 		live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);
+		long_ *= flow(CUSTOM0.xyz, CUSTOM1, v, n, t);
 		float gap_ = CUSTOM1.y > 0.5 && mm.y < 26.0 ? toe_gap(mm) : 0.0;
 		long_ *= free_ ? 0.7 + 0.5 * r.x : (0.86 + 0.24 * r.x) * (1.0 - 0.5 * gap_);
 		vec2 a = free_ ? vec2(0.0, 0.35) : rise_of(CUSTOM0.w, CUSTOM1.x) + (r.y - 0.5) * 0.18;

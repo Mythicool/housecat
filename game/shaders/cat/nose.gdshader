@@ -4,6 +4,7 @@ shader_type spatial;
 #include "eye_shape.gdshaderinc"
 #include "marks.gdshaderinc"
 #include "room.gdshaderinc"
+#include "flow.gdshaderinc"
 uniform vec3 color : source_color = vec3(0.455, 0.375, 0.385);
 uniform vec3 rim : source_color = vec3(0.27, 0.22, 0.235);
 uniform float moist = 0.6;
@@ -21,6 +22,10 @@ float bumps(vec3 p) {
 
 void vertex() {
 	rest = CUSTOM0.xyz * 1000.0;
+	vec3 v = VERTEX, n = NORMAL, t = vec3(0.0, 0.0, 1.0);
+	flow(CUSTOM0.xyz, vec4(1.0, 0.0, 0.0, 0.0), v, n, t);
+	VERTEX = v;
+	NORMAL = n;
 }
 
 void fragment() {

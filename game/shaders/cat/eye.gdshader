@@ -4,6 +4,7 @@ shader_type spatial;
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "eye_shape.gdshaderinc"
 #include "room.gdshaderinc"
+#include "flow.gdshaderinc"
 uniform vec3 iris_inner : source_color = vec3(0.50, 0.31, 0.145);
 uniform vec3 iris_middle : source_color = vec3(0.355, 0.415, 0.205);
 uniform vec3 iris_outer : source_color = vec3(0.195, 0.345, 0.225);
@@ -12,6 +13,7 @@ uniform float pupil = 0.35;
 uniform float shut = 0.0;
 uniform vec2 look = vec2(0.0);           // gaze: yaw, pitch
 uniform float side = 1.0;                // 1 right eye, -1 left eye
+uniform mat4 to_cat = mat4(1.0);         // from the world to the space of the cat, only right while it flows
 const float BALL = 10.3;
 const float CORNEA = 8.9;
 const float CORNEA_AT = 2.65;
@@ -26,6 +28,12 @@ varying float on_iris;
 void vertex() {
 	at = VERTEX * 1000.0;
 	camera = (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xyz * 1000.0;
+	if (flows()) {
+		mat4 m = to_cat * MODEL_MATRIX;
+		vec3 v = (m * vec4(VERTEX, 1.0)).xyz, n = vec3(0.0, 1.0, 0.0), t = vec3(0.0, 0.0, 1.0);
+		flow(vec3(0.0), vec4(1.0, 0.0, 0.0, 0.0), v, n, t);
+		VERTEX = (inverse(m) * vec4(v, 1.0)).xyz;
+	}
 }
 
 void fragment() {

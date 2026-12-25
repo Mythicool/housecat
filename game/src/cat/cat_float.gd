@@ -39,6 +39,7 @@ func _init(of: Cat) -> void:
 
 func start(wanted: Dictionary) -> bool:
 	if cat.mode == Cat.Mode.CARRIED: return false
+	cat.squeeze.let_go()
 	v = cat.velocity if cat.mode != Cat.Mode.GROUND else cat.ground_move.vel
 	if not how.is_empty(): _over()
 	kind = wanted.get("kind", &"hover")

@@ -10,7 +10,7 @@ signal clawed(body: Object, at: Vector3, strength: float)  ## the claws pull on 
 signal bumped(body: Object, at: Vector3, bump_speed: float) ## the cat ran into something
 signal hit_wall(normal: Vector3, speed: float)             ## in the air or limp, once for every new wall. normal: flat, away from it. Sent after the cat has moved, so launch may be called
 
-enum Mode { GROUND, LEAP, FALL, GLIDE, CLIMB, CARRIED, FLOP, RIDE, FLOAT }     ## GLIDE: pulls itself up at an edge, or steps off a climbed surface. FLOP: without bones, RIDE: on something that moves, see CatStunt. FLOAT: see CatFloat
+enum Mode { GROUND, LEAP, FALL, GLIDE, CLIMB, CARRIED, FLOP, RIDE, FLOAT, SQUEEZE }     ## GLIDE: pulls itself up at an edge, or steps off a climbed surface. FLOP: without bones, RIDE: on something that moves, see CatStunt. FLOAT: see CatFloat. SQUEEZE: under a shut door, see CatSqueeze
 
 const MASS := 4.2                ## of a real cat. What it weighs now is weight
 const RADIUS := 0.075            ## of the round collision shape. Twice the radius is the flattest cat
@@ -83,6 +83,7 @@ var finder: CatFinder
 var stunt: CatStunt
 var floating: CatFloat
 var bite: CatBite
+var squeeze: CatSqueeze
 var cost_usec := 0               ## time spent in the last tick, for the tests
 var rescues := 0                 ## how often the cat had to be put back, because it was lost or stuck inside of something
 var _jump_wait := 0.0
@@ -124,6 +125,8 @@ func _init() -> void:
 	floating = CatFloat.new(self)
 	bite = CatBite.new(self)
 	add_child(bite)
+	squeeze = CatSqueeze.new(self)
+	add_child(squeeze)
 	Bus.spells_end.connect(func(_why: StringName) -> void: float_off())
 
 
@@ -320,6 +323,7 @@ func _physics_process(dt: float) -> void:
 	_was = [lift, stride, crouch, tilt]
 	_read_keys()
 	floating.check()
+	squeeze.check(dt)
 	acts.tick(dt)
 	if _jump_wait > 0.0:
 		_jump_wait -= dt
@@ -337,6 +341,7 @@ func _physics_process(dt: float) -> void:
 		Mode.FLOP: stunt.tick(dt)
 		Mode.RIDE: stunt.tick_ride(dt)
 		Mode.FLOAT: floating.tick(dt)
+		Mode.SQUEEZE: squeeze.tick(dt)
 	if may_jump() and absf(speed) < 2.4 and not acts.is_still(): finder.tick()
 	else: finder.forget()
 	_burst(dt)
@@ -411,6 +416,7 @@ func _choose_pose(dt: float) -> void:
 		Mode.FLOP: p = &"flop"
 		Mode.RIDE: p = stunt.how
 		Mode.FLOAT: p = floating.pose
+		Mode.SQUEEZE: p = &"flow"
 	pose_time += dt
 	if p != pose:
 		pose = p
@@ -438,6 +444,7 @@ func _ground_pose() -> StringName:
 func _look_around() -> void:
 	if attention is Node3D: look_target = (attention as Node3D).global_position if is_instance_valid(attention) else null
 	elif attention is Vector3: look_target = attention
+	elif mode == Mode.SQUEEZE: look_target = squeeze.looks_at()
 	elif mode != Mode.GROUND: look_target = jump.to if not jump.is_empty() else null
 	elif stalking: look_target = acts.prey
 	elif finder.spot and not finder.spot.is_floor() and absf(speed) < 0.5: look_target = finder.spot.at
@@ -451,7 +458,7 @@ func _look_around() -> void:
 
 func _stay_safe(dt: float) -> void:
 	_safe_wait -= dt
-	if _safe_wait > 0.0 or mode == Mode.CARRIED or mode == Mode.RIDE: return          # on the arm of a person or in a box it may touch a door frame
+	if _safe_wait > 0.0 or mode == Mode.CARRIED or mode == Mode.RIDE or mode == Mode.SQUEEZE: return          # on the arm of a person or in a box it may touch a door frame, and a liquid may be inside of a door
 	_safe_wait = 0.25
 	_core.transform.origin = global_position + global_basis.y * RADIUS
 	_core.exclude = [(bite.what as CollisionObject3D).get_rid()] if bite.on and bite.what is CollisionObject3D and is_instance_valid(bite.what) else []

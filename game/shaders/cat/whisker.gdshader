@@ -3,6 +3,7 @@ render_mode cull_disabled, depth_draw_never;
 // Whiskers: ribbons that turn to the camera, thick at the root and thin at the tip. All corners carry the data of the root.
 // NORMAL: direction at the root, TANGENT: where it bends to, COLOR: r length / 0.1 m, g bend, b 1 = on the lip (moves), a random.
 #include "room.gdshaderinc"
+#include "flow.gdshaderinc"
 uniform mat4 head_now = mat4(1.0);
 uniform int points = 1;
 uniform int rows = 14;
@@ -26,7 +27,8 @@ void vertex() {
 	d = around(d, up, a);
 	c = around(c, up, a) * (forward > 0.0 ? 1.0 - 0.6 * forward : 1.0 - 0.3 * forward);
 	vec3 p = VERTEX + (d * s + c * s * s) * long_ + sway * s * s * long_ / 0.06;
-	vec3 along = normalize(d + 2.0 * c * s);
+	vec3 along = normalize(d + 2.0 * c * s), n_ = up;
+	flow(CUSTOM0.xyz, vec4(1.0, 0.0, 0.0, 0.0), p, n_, along);
 	vec4 at = MODELVIEW_MATRIX * vec4(p, 1.0);
 	dir = normalize(mat3(MODELVIEW_MATRIX) * along);
 	float pixel = 2.0 * -at.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);

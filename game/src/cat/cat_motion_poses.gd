@@ -105,6 +105,10 @@ static func _make() -> void:
 	_pose(&"slide", &"crawl", {"hips": [0, 62, 128], "turn": [1, 0, 0], "low": [-1, 0, 0], "high": [5, 0, 0], "neck": [-14, -16, 0], "head": [6, 0, 0],
 		"hind": [128, 6, 214], "front": [132, 6, -178], "lay_hind": [60, -50, 0.6], "lay_front": [60, -48, 1], "bend": [1.0, 0.9, 0],
 		"tail_up": [14, 22, 26], "ears": [-0.7, -0.45, 0.6], "face": [0.06, 0.05, 0.25], "look": [0.4, 0.2, 1]})
+	# under a door (CatSqueeze): as long as it can be. The rest is done by the shaders
+	_pose(&"flow", &"slide", {"hips": [0, 64, 128], "turn": [0, 0, 0], "low": [-1, 0, 0], "high": [2, 0, 0], "neck": [-22, -18, 0], "head": [2, 0, 0],
+		"hind": [58, 6, 232], "front": [44, 8, -268], "lay_hind": [70, 14, 0.7], "lay_front": [40, 4, 1], "bend": [0.8, 0.5, 0],
+		"tail_up": [-6, 0, 2], "ears": [-0.8, -0.7, -0.8], "face": [0.5, 0, 0], "look": [0.0, 0.0, 1]})
 
 	# --- at rest ---
 	_pose(&"sit", &"stand", {"hips": [0, 60, 72], "turn": [63, 0, 0], "low": [-13, 0, 0], "high": [-4, 0, 0], "neck": [36, 25, 0], "head": [-3, 0, 0],

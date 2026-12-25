@@ -92,6 +92,7 @@ func lands(fall_speed: float, _height: float, what: Object) -> bool:
 # --- thrown ---
 
 func launch(v: Vector3, who: StringName, turns: Vector2) -> void:
+	cat.squeeze.let_go()
 	v = v.limit_length(FASTEST)
 	if cat.mode == Cat.Mode.FLOP:            # a sack flies like a sack
 		by = who
@@ -115,6 +116,9 @@ func launch(v: Vector3, who: StringName, turns: Vector2) -> void:
 # --- without bones ---
 
 func flop_key() -> void:
+	if cat.mode == Cat.Mode.SQUEEZE:
+		cat.squeeze.out(&"flop")
+		return
 	if cat.mode == Cat.Mode.FLOAT and cat.floating.takes(&"flop"): return
 	if cat.mode == Cat.Mode.FLOP: rise()
 	else: flop()
@@ -140,6 +144,7 @@ func flop() -> void:
 
 
 func _go_limp(v: Vector3, w: Vector3) -> void:
+	cat.squeeze.let_go()
 	var at := _trunk()
 	cat.acts.stop()
 	cat.climb.let_go()
@@ -361,6 +366,9 @@ func _new_flight(of_row := 0) -> void:
 
 ## The jump key, before the jump itself asks for it. True: it was used up here.
 func takes_jump() -> bool:
+	if cat.mode == Cat.Mode.SQUEEZE:
+		cat.squeeze.out(&"jump")
+		return true
 	if cat.mode == Cat.Mode.FLOP:
 		rise()
 		return true
@@ -394,6 +402,7 @@ func _jump_at() -> bool:
 
 func ride(what: Node3D, place: Transform3D, pose: StringName) -> bool:
 	if cat.mode == Cat.Mode.CARRIED or not is_instance_valid(what): return false
+	cat.squeeze.let_go()
 	cat.acts.stop()
 	cat.climb.let_go()
 	cat.jump = {}

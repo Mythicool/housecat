@@ -1,5 +1,6 @@
 // What lives in the skin between the bones: lids, breath, raised fur. Used by the vertex step of skin, coat and guard hairs.
 #include "eye_shape.gdshaderinc"
+#include "flow.gdshaderinc"
 uniform mat4 head_now = mat4(1.0);       // from the rest place of the head to where it is now
 uniform vec2 lids = vec2(0.0);           // left, right: -0.3 wide open, 0 normal, 1 closed
 uniform float breath = 0.0;              // 0 empty .. 1 full

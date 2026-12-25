@@ -2,6 +2,7 @@ shader_type spatial;
 // Collar, claws, teeth, tongue and bell. What the vertices carry is written in src/cat/cat_body_extras.gd.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "room.gdshaderinc"
+#include "flow.gdshaderinc"
 uniform float claws = 0.0;               // 0 hidden .. 1 out
 uniform float tongue = 0.0;              // 0 in the mouth .. 1 far out
 uniform vec3 jaw_up = vec3(0.0, 1.0, 0.0);
@@ -26,6 +27,13 @@ void vertex() {
 		VERTEX += TANGENT * CUSTOM0.x * s + jaw_up * tongue * (0.0062 * sin(3.14 * min(pow(far_, 0.8), 1.0)) - 0.0035 * pow(far_, 5.0));
 	} else if (kind < 0.5 && collar_on < 0.5) {
 		VERTEX = vec3(0.0 / 0.0);
+	}
+	if (kind < 3.5 && flows()) {              // the bell hangs in a space of its own
+		vec3 v = VERTEX, n = NORMAL, t = vec3(0.0, 0.0, 1.0);
+		if (arm.w != 0.0 && kind > 2.5 && distance(v, arm_at) < 0.05) v += arm.xyz;
+		flow(vec3(0.0), vec4(smoothstep(-0.11, -0.17, v.z), 0.0, 0.0, 0.0), v, n, t);
+		VERTEX = v;
+		NORMAL = n;
 	}
 }
 

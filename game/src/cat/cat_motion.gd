@@ -17,7 +17,7 @@ const P := preload("res://src/cat/cat_motion_poses.gd")
 ## Seconds until the old pose is gone.
 const TIMES := {&"stand": 0.32, &"walk": 0.26, &"trot": 0.22, &"run": 0.17, &"sneak": 0.30, &"stalk": 0.34, &"skid": 0.15, &"land": 0.17, &"gather": 0.10, &"air": 0.10,
 	&"climb": 0.16, &"sit": 0.44, &"loaf": 0.55, &"lie": 0.62, &"side": 0.80, &"curl": 0.95, &"stretch": 0.60, &"lunge": 0.50, &"groom": 0.42, &"eat": 0.38, &"drink": 0.38,
-	&"scratch": 0.32, &"dig": 0.30, &"knead": 0.45, &"rub": 0.40, &"push": 0.24, &"flop": 0.10, &"slide": 0.12, &"swat": 0.10, &"carried": 0.30}
+	&"scratch": 0.32, &"dig": 0.30, &"knead": 0.45, &"rub": 0.40, &"push": 0.24, &"flop": 0.10, &"slide": 0.12, &"swat": 0.10, &"carried": 0.30, &"flow": 0.13, &"reach": 0.24}
 const RESTS: Array[StringName] = [&"loaf", &"lie", &"side", &"curl"]
 
 # --- set by others ---
@@ -101,16 +101,16 @@ func _exit_tree() -> void:
 ## The tip of a front paw in the world. side: 1 right, -1 left.
 func paw_at(side: int) -> Vector3:
 	var i := 3 if side > 0 else 1
-	return _x * rig.tip[i]
+	return _x * cat.squeeze.sink(rig.tip[i])
 
 
 ## Where a carried thing hangs: between the teeth, -z ahead.
 func mouth() -> Transform3D:
-	return _x * Transform3D(Basis(rig.head), rig.head_at + rig.head * Vector3(0.0, -0.014, -0.086))
+	return _x * Transform3D(Basis(rig.head), cat.squeeze.sink(rig.head_at + rig.head * Vector3(0.0, -0.014, -0.086), 1.0))
 
 
 func head_at() -> Vector3:
-	return _x * rig.head_at
+	return _x * cat.squeeze.sink(rig.head_at, 1.0)
 
 
 # --- every picture ---
@@ -161,6 +161,7 @@ func _process(delta: float) -> void:
 			if cat.mode == Cat.Mode.CLIMB: air.climb(goal, gait)
 			else: air.pull_up(goal, _free, num[REACH])
 		&"flop": limp.shape(goal, _free, x, dt)
+		&"flow", &"reach": cat.squeeze.shape(title, goal, _free, dt)
 		&"land": paws.hurry = 0.085
 		&"skid": _free.fill(1)                   # braced legs that slide with the body
 		_: acts.shape(title, goal, _free, dt, inv)

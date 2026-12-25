@@ -7,7 +7,9 @@ signal moved_by_cat
 signal shut
 
 const THICK := 0.040
-const GAP := 0.008               ## air under the leaf
+const GAP := 0.008               ## air under the leaf. Enough for a cat, see CatSqueeze
+const SHUT := 0.03               ## radians. Less than that is shut
+const RATTLE := 0.02             ## radians that a held leaf gives way
 
 var title: StringName            ## name of the opening in Plan
 var angle := 0.0                 ## how far it stands open, radians
@@ -20,6 +22,7 @@ var _rest: Transform3D           ## place of the closed door
 var _goal := -1.0
 var _goal_speed := 1.4
 var _creak := 0.0
+var _holds := {}                 ## who -> true: the leaf stays where it is, see hold()
 
 
 static func make(name: StringName, o: Dictionary) -> Door:
@@ -132,6 +135,46 @@ func openness() -> float:
 	return angle / limit
 
 
+func is_shut() -> bool: return angle < SHUT
+
+
+## Flat, from the leaf into the room into which it opens.
+func into() -> Vector3:
+	var x := pose_at(PI * 0.5).basis.x
+	return Vector3(x.x, 0.0, x.z).normalized()
+
+
+## A place beside the shut leaf. x: metres along it from the hinge, y: metres from its middle, + = in the room into which it opens.
+func beside(p: Vector3) -> Vector2:
+	var shut_ := pose_at(0.0)
+	var v := p - shut_.origin
+	return Vector2(v.dot(shut_.basis.x), v.dot(into()) + THICK * 0.5)
+
+
+## The other way round: the place on the floor that has these numbers.
+func place(along: float, deep: float) -> Vector3:
+	var shut_ := pose_at(0.0)
+	return shut_.origin + shut_.basis.x * along + into() * (deep - THICK * 0.5)
+
+
+## Something lies under the leaf or before it (a cat that flows through, a shoe, somebody who leans on it): nobody and nothing turns it until release(). It rattles, and wants_open() tells who has it below.
+func hold(who: StringName) -> void: _holds[who] = true
+
+
+func release(who: StringName) -> void: _holds.erase(who)
+
+
+func is_held() -> bool: return not _holds.is_empty()
+
+
+## Somebody has a hand on it and would like to open it.
+func wants_open() -> bool: return _goal > angle + 0.01
+
+
+## A cat that sneaks does not push a shut door open, it goes below it.
+func _is_careful(cat: Node3D) -> bool: return is_shut() and cat is Cat and ((cat as Cat).sneaking or (cat as Cat).mode == Cat.Mode.SQUEEZE)
+
+
 ## Somebody opens the door by hand. degrees 0 closes it.
 func open_to(degrees: float, turn_speed := 1.4) -> void:
 	_goal = clampf(deg_to_rad(degrees), 0.0, limit)
@@ -144,7 +187,7 @@ func close() -> void:
 
 ## A push at a place, impulse in kg m/s. A paw is about 0.3, a running cat 6, a person 20.
 func shove(at: Vector3, impulse: Vector3) -> void:
-	if locked: return
+	if locked or is_held() or World.cat and _is_careful(World.cat) and at.distance_to(World.cat.global_position) < 0.5: return
 	var arm := at - global_position
 	arm.y = 0.0
 	var turn := arm.cross(impulse).y * _side
@@ -154,13 +197,24 @@ func shove(at: Vector3, impulse: Vector3) -> void:
 
 ## Teeth pull at it (CatBite). more: radians per second.
 func pull(more: float) -> void:
-	if locked: return
+	if locked or is_held(): return
 	speed = clampf(speed + more, -5.0, 5.0)
 	_goal = -1.0
 
 
 func _physics_process(delta: float) -> void:
 	var before := angle
+	if is_held():
+		speed = 0.0
+		if not wants_open() or not is_shut():
+			_apply()
+			return
+		_creak -= delta                       # somebody shakes the handle
+		if _creak < 0.0:
+			_creak = 0.55
+			Sfx.play(&"door_latch", global_position + global_basis.x * wide + Vector3.UP, -6.0)
+		transform = _rest * Transform3D(Basis(Vector3.UP, (angle + RATTLE * maxf(sin(Time.get_ticks_msec() * 0.045), 0.0)) * _side), Vector3.ZERO)
+		return
 	if _goal >= 0.0:
 		speed = clampf((_goal - angle) * 5.0, -_goal_speed, _goal_speed)
 		if absf(_goal - angle) < 0.004:
@@ -194,7 +248,7 @@ func _physics_process(delta: float) -> void:
 ## The cat is a moving shape without weight for the physics engine, so the door looks for it: whatever part of the cat touches the leaf pushes it away.
 func _feel_cat(delta: float) -> void:
 	var cat := World.cat
-	if cat == null: return
+	if cat == null or _is_careful(cat): return
 	var here := global_transform.affine_inverse() * cat.global_position
 	if here.y > 1.9 or here.y < -0.3 or here.length_squared() > 2.6: return
 	var fwd := global_transform.basis.inverse() * (-cat.global_transform.basis.z)
