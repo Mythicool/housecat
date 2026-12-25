@@ -6,7 +6,7 @@ extends CatBench
 ## After every storm of keys the hand is still, like a player who wants his cat back: jump gets it off a thing or gives the bones back, the charm key ends a charm.
 
 const MASH := ["forward", "forward", "forward", "back", "left", "right", "run", "jump", "jump", "jump", "stalk", "sneak", "use", "paw", "paw", "mouth", "meow", "flop", "flop", "charm", "charm", "charm", "groom", "rest", "zoomies", "sense", "view"]
-const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor", "ball", "jet", "stare", "geyser", "films", "again", "call", "copies", "plumber", "guest"]
+const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor", "ball", "jet", "stare", "geyser", "films", "again", "call", "copies", "plumber", "guest", "under", "paw", "butler"]
 const CHARMS := ["thunder", "static", "toast", "dot", "heavy", "rubber"]
 
 var cat: Cat
@@ -364,6 +364,9 @@ func _left() -> Array:
 	if Visits.now and (Visits.now.is_on() or is_instance_valid(Visits.now.he) or Visits.now._wall != null or is_instance_valid(Visits.now.on_hook) or not Mischief.witnesses.is_empty() or robin.mind.company.is_valid()): l.append("somebody who rang the bell")
 	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
 	if not moods.is_empty(): l.append("light %s" % [moods])
+	if cat.squeeze.door or cat.squeeze._shown or cat.squeeze.reacher.is_valid() or PawSearch.now.on: l.append("a flat cat or a long arm, %s" % cat.squeeze.arm)
+	if DoorView.now.much > 0.0 or DoorView.now._sheet.visible: l.append("the house is cut open")
+	for d: Door in (World.house as House).doors.values(): if d.is_held() and d != DoorService.now._shoe_door: l.append("%s is held by %s" % [d.title, d._holds.keys()])
 	if World.state != &"playing": l.append("state %s" % World.state)
 	if get_tree().paused: l.append("the tree is paused")
 	if not is_equal_approx(Engine.time_scale, 1.0): l.append("time %.2f" % Engine.time_scale)
@@ -643,7 +646,32 @@ func _begin(id: String) -> bool:
 			var text := JSON.stringify(sim._pack())
 			sim._unpack(JSON.parse_string(text))
 			return true
+		"under":
+			if cat.mode != Cat.Mode.GROUND: return false
+			var d := _shut_door()
+			cat.teleport(d.place(d.wide * 0.5, -0.36), cat.yaw)
+			cat.squeeze.start(d)
+			return cat.mode == Cat.Mode.SQUEEZE
+		"paw":
+			if cat.mode != Cat.Mode.GROUND: return false
+			var d := _shut_door()
+			cat.teleport(d.place(d.wide * 0.5, -0.36), cat.yaw)
+			if not PawSearch.now.search(d): return false
+			PawSearch.now._hand = 0.8            # nobody holds the key here
+			PawSearch.now.far = 0.4
+			return PawSearch.now.on
+		"butler": return DoorService.now.call_robin(_shut_door())
 	return false
+
+
+func _shut_door() -> Door:
+	var d: Door = (World.house as House).doors[&"hall_bath"]
+	if not d.is_held():
+		d._goal = -1.0
+		d.angle = 0.0
+		d.speed = 0.0
+		d._apply()
+	return d
 
 
 ## What gets the player out of it. The rest has to end by itself.
@@ -677,6 +705,11 @@ func _undo(id: String) -> void:
 		"plumber", "guest":
 			Visits.now.go_away(&"test")
 			Visits.now.unpack({})
+		"butler":
+			robin.mind._cancel()
+			robin.mind._wants.clear()
+			robin.stop()
+			DoorService.now.unpack({})
 
 
 func _part_pairs() -> void:

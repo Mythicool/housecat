@@ -2,7 +2,7 @@ class_name Visits
 extends Node
 ## Somebody rings the bell: the plumber (Plumber) or the guest who is no cat person (Guest). One at a time. They come through the front door, Robin opens and says hello, coat or cap goes on the hook,
 ## then they do what they came for, and after a while they go again, whatever has happened. Nobody has a mind of the day here: orders and reactions only.
-##   Visits.now.begin(&"plumber" or &"guest")   (kind, &"stay") without the way from the door, for tests   leave()  soon, on their own feet    go_away(why)  at once, nothing is left behind    is_on()    who()
+##   Visits.now.begin(&"plumber" or &"guest")   (kind, &"stay") without the way from the door, for tests, and (kind, &"there") already at work   leave()  soon, on their own feet    go_away(why)  at once, nothing is left behind    is_on()    who()
 ##   stage: "" nobody is there, bell, door, hook, stay, leave.      stay_left: seconds until they want to go home
 ## A day has one special event (Director): "plumber" or "guest" begins the visit. While somebody is there, Robin smiles and whispers (VisitRobin), and a crime that the visitor sees counts double (Mischief.witnesses).
 ## It costs nothing while nobody is there: no body, no tick.
@@ -133,6 +133,7 @@ func _visit(r: int, from: StringName) -> void:
 		greeted = true
 		he.teleport(job.NEAR, 0.0)
 		_hang()
+		if from == &"there": job.at_once = true
 	if r != _run: return
 	stage = &"stay"
 	await job.run(r)

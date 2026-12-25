@@ -160,7 +160,7 @@ static func _pulled(root: Vector3) -> Dictionary:
 		var p := (root + HumanHair._out(root) * 0.15).lerp(end, s) + Vector3.UP * lift * sin(PI * s)
 		if s < 0.97:
 			for k in 6:
-				var d := HumanHair._head(p) - lerpf(0.4, high, smoothstep(0.0, 0.06, s))
+				var d := HumanHair._head(p) - lerpf(2.0, high + 1.4, smoothstep(0.0, 0.06, s))          # the real forehead is up to 2 mm higher than _head() says
 				p -= HumanHair._out(p) * d * (1.0 if d < 0.0 else 0.35 * (1.0 - s))
 		way.append(p)
 		outs.append(HumanHair._out(p))

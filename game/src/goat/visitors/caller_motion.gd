@@ -15,6 +15,7 @@ var under := false
 var slim := true                 ## no belly that holds the arms away
 var _stiff := 0.0
 var _lift := 0.0
+var _hands_off := false
 var _bonk := 0.0
 var _song := 0.0
 var _weight_on := 0.0            ## of a cat on the belly
@@ -136,6 +137,11 @@ func _idle(dt: float, p: PackedVector3Array, on: bool) -> void:
 	if posture == &"lie" and under and not poses.moving: _under(dt, p)
 	_stiff = move_toward(_stiff, stiff if posture == &"sit" else 0.0, dt * 1.6)
 	_lift = move_toward(_lift, lift, dt * 2.6)
+	if (lift > 0.0 and posture == &"sit") != _hands_off:                     # the hands of a person who sits lie on the thighs, whatever the pose says
+		_hands_off = not _hands_off
+		for i in 2:
+			if _hands_off and arms.job[i] == HumanMotionArms.LAP: arms.give(i, HumanMotionArms.HANG, 0.30)
+			elif not _hands_off and posture == &"sit" and arms.job[i] == HumanMotionArms.HANG: arms.give(i, HumanMotionArms.LAP, 0.9)
 	if _stiff > 0.0: _sit_stiffly(smoothstep(0.0, 1.0, _stiff), p)
 
 

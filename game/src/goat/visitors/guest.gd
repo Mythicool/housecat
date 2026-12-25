@@ -8,6 +8,7 @@ extends RefCounted
 const STAY := 150.0
 const MOST_POINTS := 12          ## tufts that give points in one visit
 const NEAR := Vector3(-3.5, 0.0, 1.15)           ## tests begin here
+const CHAIR := Vector3(-5.10, 0.0, 2.45)         ## before the armchair
 const TEA_AT := Vector3(-4.30, 0.0, 2.68)        ## the small table beside the chair, see LivingRoom.PLACES
 
 ## On the screen only the words in capitals can be read, the rest is "blah": they have to carry the joke.
@@ -37,6 +38,7 @@ const GIFTS := {&"sock": "A SOCK. NOT my SOCK.", &"toy_mouse": "A MOUSE. Is that
 var v: Visits
 var he: Caller
 var mug: Prop
+var at_once := false             ## for tests: without the way to the chair
 var sits := false
 var on_lap := false
 var laps := 0                    ## times that the cat has chosen this lap
@@ -91,6 +93,7 @@ func _tea_place() -> Transform3D:
 # =====================================================================  the visit
 
 func run(r: int) -> void:
+	if at_once: he.teleport(CHAIR, 0.0)
 	if not await v.order(r, he.use.bind(&"armchair"), 45.0):
 		if v.alive(r): await v.talk(r, LINES.short)
 		return

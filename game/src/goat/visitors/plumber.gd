@@ -58,6 +58,7 @@ const WRONG := {
 
 var v: Visits
 var he: Caller
+var at_once := false             ## for tests: without the way to the sink
 var under := false               ## he lies below the sink
 var phase: StringName = &""
 var t := 0.0                     ## seconds of this phase
@@ -111,6 +112,11 @@ func prepare() -> void:
 
 
 func run(r: int) -> void:
+	if at_once:
+		_start_below()
+		await v.until(r, func() -> bool: return phase == &"done", 400.0)
+		if v.alive(r): await _come_out(r)
+		return
 	await v.order(r, he.go_to.bind(Transform3D(Basis.IDENTITY, FRONT), &"walk"), 46.0)
 	if not v.alive(r): return
 	if Vector2(he.global_position.x - FRONT.x, he.global_position.z - FRONT.z).length() > 0.7:
@@ -133,10 +139,38 @@ func run(r: int) -> void:
 	await _come_out(r)
 
 
-func _open_sink(r: int) -> void:
+func _start_below() -> void:
+	he.teleport(STAND, PI)
+	_find_leaves()
+	for l in _leaves: l.open(1.0, 4.0)
+	he.hands.let_fall(0)
+	box.global_transform = Transform3D(Basis(Vector3.UP, 0.30), BOX)
+	box.reset_physics_interpolation()
+	_lay_cloth()
+	_drop_wrench()
+	he.moves().put_in()
+	_lie_down()
+
+
+func _find_leaves() -> void:
 	for n: String in ["SinkLeft", "SinkRight"]:
 		var l := World.house.find_child(n, true, false) as Leaf
 		if l: _leaves.append(l)
+
+
+func _lay_cloth() -> void:
+	_rag = _cloth()
+	World.stage.add_child(_rag)
+	_rag.global_position = _on_floor(SPOT)
+
+
+func _drop_wrench() -> void:
+	wrench = Props.make(&"pipe_wrench", Transform3D(Basis(Vector3.UP, 1.9), LOST + Vector3.UP * 0.004), {"title": "pipe wrench"}, false)
+	wrench.set_meta(&"no_kick", true)
+
+
+func _open_sink(r: int) -> void:
+	_find_leaves()
 	for i in _leaves.size():
 		he.reach("r", _leaves[i].global_transform * _leaves[i].handle, &"side")
 		await v.wait(r, 0.4)
@@ -151,15 +185,12 @@ func _unpack(r: int) -> void:
 	if not v.alive(r): return
 	if he.held("l"): he.drop("l")
 	Sfx.play(&"metal_l", BOX, -2.0, 0.8)
-	_rag = _cloth()
-	World.stage.add_child(_rag)
-	_rag.global_position = _on_floor(SPOT)
+	_lay_cloth()
 	he.crouch(34.0, 0.55)
 	he.reach("r", LOST + Vector3.UP * 0.05, &"down")
 	await v.wait(r, 0.9)
 	if not v.alive(r): return
-	wrench = Props.make(&"pipe_wrench", Transform3D(Basis(Vector3.UP, 1.9), LOST + Vector3.UP * 0.004), {"title": "pipe wrench"}, false)
-	wrench.set_meta(&"no_kick", true)
+	_drop_wrench()
 	Sfx.play(&"metal_m", LOST, 0.0, 0.9)
 	await v.wait(r, 0.3)
 	if not v.alive(r): return

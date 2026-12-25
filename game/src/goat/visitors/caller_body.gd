@@ -58,7 +58,7 @@ func build() -> void:
 		s.set_shader_parameter("skin_tone", Color(0.77, 0.575, 0.47))
 		s.set_shader_parameter("blush", Color(0.74, 0.42, 0.36))
 		s.set_shader_parameter("freckles", 0.0)
-		s.set_shader_parameter("hair_tone", Color(0.02, 0.018, 0.02))
+		s.set_shader_parameter("hair_tone", Color(-0.42, -0.17, -0.08))          # the skin lets 5 % of itself through its paint: brown below black hair. This takes it away
 		h.set_shader_parameter("dark", Color(0.020, 0.018, 0.020))
 		h.set_shader_parameter("tips", Color(0.075, 0.066, 0.068))
 		h.set_shader_parameter("brow_tone", Color(0.040, 0.034, 0.034))

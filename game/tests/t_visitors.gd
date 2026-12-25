@@ -154,7 +154,7 @@ func _plumber() -> void:
 	var h := v.he.motion.head_at()
 	expect(h.z < -4.45 and h.y > 0.18 and h.y < 0.52, "his head is in the cupboard, at %s" % h.snappedf(0.01))
 	var foot: Vector3 = v.he.global_transform * v.he.motion.rig.ankle[1]
-	expect(foot.z > -3.9 and foot.y < 0.2, "and his feet are not, at %s" % foot.snappedf(0.01))
+	expect(foot.z > -3.9 and foot.y < 0.2 and foot.y > 0.04, "and his feet are not, at %s" % foot.snappedf(0.01))
 	expect(is_instance_valid(pat().wrench), "there is a wrench")
 	expect(await until(func() -> bool: return pat().phase == &"work", 45.0), "nobody helps: he finds it by himself after %.0f s" % v.time)
 	expect(await until(func() -> bool: return pat().phase == &"hold", 12.0), "the pipe is open, he holds it")
@@ -268,7 +268,7 @@ func _lap() -> void:
 	expect(await on_the_lap(), "the cat has chosen this lap")
 	expect(int(tricks.get(&"lap", 0)) == 1, "\"Chosen\"")
 	await ticks(60)
-	expect(v.he.moves()._lift > 0.5, "both hands in the air")
+	expect(minf(v.he.motion.rig.wrist[0].y, v.he.motion.rig.wrist[1].y) > 1.0, "both hands in the air, %.2f m" % v.he.motion.rig.wrist[0].y)
 	expect(await until(func() -> bool: return heard(["MOVE.", "ALLOWED"]), 8.0), "\"Could you bring me my tea? I can't move.\"")
 	expect(cat.is_warm(), "a warm lap")
 	if World.args.has("mind"):
