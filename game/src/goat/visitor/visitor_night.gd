@@ -11,7 +11,7 @@ extends Node
 signal beat
 
 const FROM := 21.5
-const GLOW := 0.9
+const GLOW := 0.55
 const EMBERS := 0.13             ## of the fire that he has put out: a little light for his boots
 const MOST := 290.0              ## seconds from his first boot to his last crawl
 const LAST := 365.0              ## whatever happens: then he is gone
@@ -453,8 +453,8 @@ func _he_in_chimney() -> void:
 	MoverLamps.add(he.body, World.SEE_HUMAN, 0.9)
 	_boots.clear()
 	_glow = OmniLight3D.new()                    # black boots in a black hole: the embers below them have to show what kicks there
-	_glow.light_color = Color(1.0, 0.56, 0.26)
-	_glow.omni_range = 1.5
+	_glow.light_color = Color(1.0, 0.66, 0.40)
+	_glow.omni_range = 1.15
 	_glow.shadow_enabled = false
 	_glow.light_energy = 0.0
 	World.stage.add_child(_glow)
