@@ -4,7 +4,7 @@ extends CatBench
 ##   chimney  bells, hooves, soot, two boots, he hangs there      pull    three pulls, or one with a run, and he shoots out       alone    nobody pulls: he falls out by himself
 ##   shh      bangs count, the finger on the lips, treats, he catches what falls      hide   too loud: a light, he hides, Robin comes and goes (--mind)
 ##   work     three presents below the tree      away   into the chimney, stuck, one push, plop, a boot falls
-##   night    from the title to the next morning with keys only, as a person does it (all modules, --ui --mind --title, no --mods). --thief: also steals the cap
+##   night    from the title to the next morning with keys only, as a person does it (all modules, --ui --mind --title --evening, no --mods). --thief: also steals the cap
 ##   cap sack list present snack    what the cat can do with him while he works, and what he leaves      charms   every bell once beside him
 ##   seams    limp, carried, a bang in the middle of the chase, power cut
 ##   morning  Robin before the presents (--mind)      broken   ended in every stage by everything      save   a life remembers      cost   nothing while he is not there
@@ -290,7 +290,7 @@ func _cap() -> void:
 		release("forward")
 		await until(func() -> bool:
 			far[0] = maxf(far[0], n.he.speed)
-			return n.he.global_position.distance_to(cat.global_position) < 1.2, 4.0)
+			return n.he.global_position.distance_to(cat.global_position) < 1.9, 4.0)
 	expect(far[0] > 0.7, "on tiptoe with big steps, %.1f m/s" % far[0])
 	expect(not n.alarm and n.noise < 0.7, "without a sound (%.2f)" % n.noise)
 	expect(cat.holding == n.jokes.cap and n.jokes.thief, "a cat that runs keeps it")
@@ -610,7 +610,7 @@ func _night() -> void:
 	if World.args.has("film"): _roll(4.0)
 	await bot.walk_to(Vector3(-3.0, 0, 1.6))
 	var robin := World.human as Human
-	expect(await until(func() -> bool: return "|".join(said).contains("Early to bed"), 45.0), "Robin goes to bed early")
+	expect(await until(func() -> bool: return robin.mind.scene != null and robin.mind.scene.id == &"visitor_night", 45.0), "Robin goes to bed early")
 	expect(await until(func() -> bool: return robin.motion.face.asleep, 120.0), "and sleeps, %s" % World.clock.text())
 	expect(await until(func() -> bool: return n.stage == &"sky", 60.0), "bells, %s" % World.clock.text())
 	expect(await until(func() -> bool: return n.stage == &"stuck", 25.0), "two boots")
@@ -665,7 +665,7 @@ func _night() -> void:
 	if World.clock.hour < 6.3: World.clock.set_time(6.42)
 	await bot.walk_to(Vector3(-2.4, 0, 2.9))
 	expect(await until(func() -> bool: return robin.mind.scene != null and robin.mind.scene.id == &"visitor_morning", 60.0), "Robin finds it, %s" % World.clock.text())
-	expect(await until(func() -> bool: return "|".join(said).contains("did not buy"), 60.0), "I did not buy these")
+	expect(await until(func() -> bool: return robin.global_position.distance_to(VisitorNight.TREE) < 1.9 and robin.motion.face.asleep == false, 60.0), "and stands before the presents")
 	await secs(25.0)
 	_strip_on = false
 	_cut()

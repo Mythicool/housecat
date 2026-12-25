@@ -1,6 +1,7 @@
 class_name VisitorNight
 extends Node
 ## The night of the man in the chimney, from the first bell to the last. He is stuck, the cat pulls him out, he works on tiptoe, and he must not wake Robin.
+## --evening: also in a test he comes when the clock says so.
 ## When: on 24, 25 and 26 December (the real date) in the first night of play, once for each evening. Else in the third night of a life and in every tenth one after it. --visitor: at once.
 ##   VisitorNight.now.stage   &"" nobody is here, sky, stuck, out, shh, work, chase, hide, away, cork
 ##   begin()   go_away(why)   is_on()   bang(how, at)   pull_out(at_once)   he: Visitor, null when nobody is here
@@ -152,7 +153,7 @@ func due() -> bool:
 
 ## From nine o'clock on Robin puts out milk and a biscuit and goes to bed. In a test nobody comes who was not asked.
 func _watch_clock() -> void:
-	if World.state != &"playing" or World.is_test and not World.args.has("visitor") or not due(): return
+	if World.state != &"playing" or World.is_test and not World.args.has("visitor") and not World.args.has("evening") or not due(): return
 	var h: float = World.clock.hour
 	if h > 3.0 and h < 6.0 and h < FROM and night != _clock_night() and not World.args.has("visitor"):          # he did not come after all (a power cut, a council): the evening gets its page without him
 		if (World.sim as Sim) and (World.sim as Sim)._told_day != _clock_night(): _write_diary(_clock_night())
@@ -1320,7 +1321,7 @@ func _on_morning(_day: int) -> void:
 # ---- the diary waits until he is gone
 
 ## Sim asks this before the cat writes its diary at half past ten.
-static func keeps_diary() -> bool: return now != null and (now.is_on() or not (World.is_test and not World.args.has("visitor")) and now.due())
+static func keeps_diary() -> bool: return now != null and (now.is_on() or not (World.is_test and not World.args.has("visitor") and not World.args.has("evening")) and now.due())
 
 
 static func hint() -> String:
