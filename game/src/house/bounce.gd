@@ -28,6 +28,8 @@ var _tex := {}                                  ## name -> RID
 var _shown := {}                                ## name -> Texture3DRD
 var _box_buf: RID
 var _now_buf: RID
+var _clouds: WinterClouds
+var _beam := 0.0
 var _sets := []
 var _frame := 0
 var _age := 0                                   ## frames since the light changed suddenly (a lamp was switched, the clock jumped)
@@ -41,7 +43,8 @@ var _seen: PackedByteArray:                     ## the green probes in normal me
 var _asked := false
 
 
-func _init() -> void:
+func _init(clouds: WinterClouds = null) -> void:
+	_clouds = clouds
 	_rd = RenderingServer.get_rendering_device()
 	if _rd == null: return                       # a test without a window: nobody sees the light
 	_pipes.resize(4)
@@ -72,13 +75,14 @@ func _init() -> void:
 		_shown[n] = t
 		RenderingServer.global_shader_parameter_set(StringName("gi_" + n), t)
 	RenderingServer.global_shader_parameter_set(&"gi_on", 1.0)
-	_now_buf = _rd.storage_buffer_create(80 + 24 * 32)
+	_now_buf = _rd.storage_buffer_create(9 * 16 + 24 * 32)
 
 
 static func _translate(mode: int) -> Array:
 	var rd := RenderingServer.get_rendering_device()
 	var core: String = (load(DIR + "gi_core.gdshaderinc") as ShaderInclude).code
-	var src: String = "#version 450\n#define MODE %d\n" % mode + (load(DIR + "bounce.gdshaderinc") as ShaderInclude).code.replace("//CORE", core)
+	var deck: String = (load(DIR + "clouds.gdshaderinc") as ShaderInclude).code
+	var src: String = "#version 450\n#define MODE %d\n" % mode + (load(DIR + "bounce.gdshaderinc") as ShaderInclude).code.replace("//CORE", core).replace("//CLOUDS", deck)
 	return TexBaker.translate_text("bounce%d" % mode, src)
 
 
@@ -162,6 +166,7 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 	var n := mini(lamps.size(), 24)
 	d.append_array([sun_to.x, sun_to.y, sun_to.z, float(n), sun_light.x, sun_light.y, sun_light.z, 1.0 if sun_light.length_squared() > 1e-6 else 0.0])
 	for c: Vector3 in [up, side, down]: d.append_array([c.x, c.y, c.z, 0.0])
+	d.append_array(_clouds.parameters)
 	for i in n:
 		var l: Array = lamps[i]
 		d.append_array([l[0].x, l[0].y, l[0].z, l[2], l[1].x, l[1].y, l[1].z, 0.0])
@@ -171,6 +176,12 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 	_rd.capture_timestamp("bounce")
 	# after a jump the average starts anew: the first pictures count a lot, later ones less and less, until the light is calm
 	var blend := clampf(3.0 / (_age + 5.0), 0.007, 0.5)
+	# A settled probe takes about 100 frames to lose half of its old light.
+	# Shorten that memory while a cloud passes without tracing extra rays.
+	var beam := sun_light.length()
+	var change := absf(beam - _beam) / maxf(maxf(beam, _beam), 0.12)
+	blend = maxf(blend, 0.026 * smoothstep(0.02, 0.12, change))
+	_beam = lerpf(_beam, beam, blend)
 	var rays := 24 if _age < 45 else 8
 	_age += 1
 	var l := _rd.compute_list_begin()
@@ -291,6 +302,9 @@ func _make_sets() -> void:
 	var hard := _sampler(false)
 	var look: Array[RDUniform] = [_buffer(0, _box_buf), _buffer(1, _now_buf), _sampled(2, smooth, _tex.far), _sampled(3, hard, _tex.paint),
 		_sampled(4, smooth, _tex.r), _sampled(5, smooth, _tex.g), _sampled(6, smooth, _tex.b), _image(7, _tex.new_r), _image(8, _tex.new_g), _image(9, _tex.new_b)]
+	# Borrow the visible sky's texture. WinterClouds owns it, so close() frees only the sampler.
+	var cloud := _sampled(10, _sampler(true, true), RenderingServer.texture_get_rd_texture(_clouds.texture.get_rid()))
+	look.append(cloud)
 	var rooms := []
 	for r in ROOMS:
 		var levels := []
@@ -299,6 +313,7 @@ func _make_sets() -> void:
 			list.append_array(look.slice(0, 7))
 			list.append(_sampled(7, smooth, _slice(r, maxi(i - 1, 0)) if i > 0 else _dummy()))
 			list.append(_image(8, _slice(r, i)))
+			if i == 0: list.append(cloud)
 			levels.append(_rd.uniform_set_create(list, _pipes[2 if i == 0 else 3][0], 0))
 		rooms.append(levels)
 	_sets = [_rd.uniform_set_create(fill, _pipes[0][0], 0), _rd.uniform_set_create(look, _pipes[1][0], 0), rooms]
@@ -318,12 +333,16 @@ func _dummy() -> RID:
 		_tex.dummy = _rd.texture_create(f, RDTextureView.new())
 	return _tex.dummy
 
-func _sampler(linear: bool) -> RID:
-	var key := "smooth" if linear else "hard"
+func _sampler(linear: bool, wrap := false) -> RID:
+	var key := "cloud" if wrap else ("smooth" if linear else "hard")
 	if _tex.has(key): return _tex[key]
 	var s := RDSamplerState.new()
 	s.min_filter = RenderingDevice.SAMPLER_FILTER_LINEAR if linear else RenderingDevice.SAMPLER_FILTER_NEAREST
 	s.mag_filter = s.min_filter
+	if wrap:
+		s.repeat_u = RenderingDevice.SAMPLER_REPEAT_MODE_REPEAT
+		s.repeat_v = RenderingDevice.SAMPLER_REPEAT_MODE_REPEAT
+		s.mip_filter = s.min_filter
 	_tex[key] = _rd.sampler_create(s)
 	return _tex[key]
 

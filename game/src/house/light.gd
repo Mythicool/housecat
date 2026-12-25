@@ -17,6 +17,7 @@ var env: Environment
 var sun: DirectionalLight3D
 var moon: DirectionalLight3D
 var sky_mat: ShaderMaterial
+var clouds: WinterClouds
 var lamps := {}                  ## id -> {node, light, on, color, energy, glow}
 var elevation := 0.0             ## of the sun, degrees
 var night := 0.0                 ## 0 day .. 1 night
@@ -25,6 +26,7 @@ var sky_up := Vector3.ZERO       ## light of the sky: from above, from the horiz
 var sky_side := Vector3.ZERO
 var sky_down := Vector3.ZERO
 var _hour := -99.0
+var _day := -1
 var overcast := 0.0: set = set_overcast      ## 0 clear sky .. 1 thick snow clouds. The garden sets it together with the snowfall
 var automatic := true            ## lamps follow their hours. The human sets it to false when they take over the switches
 var _kept := {}                  ## who -> the lamps that have to burn for them, see keep_lit()
@@ -94,6 +96,7 @@ func _ready() -> void:
 	env = Environment.new()
 	sky_mat = ShaderMaterial.new()
 	sky_mat.shader = load("res://shaders/house/sky.gdshader")
+	clouds = WinterClouds.new(sky_mat)
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_128
@@ -141,7 +144,7 @@ func _ready() -> void:
 	Quality.apply(get_viewport(), env)
 	Cfg.changed.connect(func(k: String) -> void:
 		if k in ["video/quality", "video/render_scale"]: Quality.apply(get_viewport(), env))
-	bounce = Bounce.new()
+	bounce = Bounce.new(clouds)
 	_follow_clock(true)
 
 
@@ -203,40 +206,41 @@ func _adapt(delta: float) -> void:
 
 func _follow_clock(force: bool) -> void:
 	var hour := World.clock.hour if World.clock else 9.0
-	if not force and absf(hour - _hour) < 0.004: return
+	var day := World.clock.day if World.clock else 1
+	# Follow bright cloud edges in small steps. A stopped clock holds the picture still.
+	if not force and day == _day and absf(hour - _hour) < 0.0005: return
 	_hour = hour
+	_day = day
 	var d := sun_at(hour)
 	elevation = rad_to_deg(asin(d.y))
 	night = 1.0 - smoothstep(-7.0, 1.0, elevation)
-	var cv: Vector3 = _between(SUN, elevation)[0]
-	var c := Color(cv.x, cv.y, cv.z).linear_to_srgb()
-	sun.look_at_from_position(d * 50.0, Vector3.ZERO, Vector3.UP)
-	sun.light_angular_distance = lerpf(0.22, 0.6, smoothstep(2.0, 9.0, elevation))      # a very low sun shines past far trees, their shadows would get so wide that they turn to noise
-	sun.light_color = c
-	sun.light_energy = 9.0 * smoothstep(-0.6, 9.0, elevation) * pow(1.0 - overcast, 1.5) if elevation > -0.6 else 0.0
-	sun.visible = elevation > -0.6
-	# the moon stands high in the south at midnight in winter
+	# The moon stands high in the south at midnight in winter.
 	var m := sun_at(fposmod(hour + 12.0, 24.0))
 	m.y = absf(m.y) + 0.35
 	m = Vector3(m.x, maxf(m.y, 0.3), absf(m.z) + 0.2).normalized()
+	_ray_to = d if elevation > -0.6 else m
+	var daylight := 9.0 * smoothstep(-0.6, 9.0, elevation) * pow(1.0 - overcast, 1.5)
+	var cv: Vector3 = _between(SUN, elevation)[0]
+	var shade := clouds.follow(_ray_to, WinterClouds.drift(day, hour), overcast, cv * daylight, night)
+	var c := Color(cv.x, cv.y, cv.z).linear_to_srgb()
+	sun.look_at_from_position(d * 50.0, Vector3.ZERO, Vector3.UP)
+	# Thin cloud scatters light around the solar disc. Keep low sun shadows narrow
+	# so the penumbra of a distant tree doesn't turn to noise at sunrise.
+	sun.light_angular_distance = lerpf(0.22, 0.60 + 0.26 * shade, smoothstep(2.0, 9.0, elevation))
+	sun.light_color = c
+	sun.light_energy = daylight * (1.0 - 0.81 * shade)
+	sun.visible = elevation > -0.6
 	moon.look_at_from_position(m * 50.0, Vector3.ZERO, Vector3.UP)
 	moon.light_color = Color(0.66, 0.79, 1.0)
-	moon.light_energy = 0.19 * smoothstep(0.55, 1.0, night) * (1.0 - 0.9 * overcast)
+	var moon_beam := lerpf(1.0 - 0.67 * shade, 0.10, overcast)
+	moon.light_energy = 0.19 * smoothstep(0.55, 1.0, night) * moon_beam
 	moon.visible = moon.light_energy > 0.001
-	_sky_colors(d, c)
-	if elevation > -0.6:
-		var cl := c.srgb_to_linear() * sun.light_energy
-		_ray_to = d
-		_ray_light = Vector3(cl.r, cl.g, cl.b)
-	else:
-		var cl := moon.light_color.srgb_to_linear() * moon.light_energy
-		_ray_to = m
-		_ray_light = Vector3(cl.r, cl.g, cl.b)
+	_sky_colors(d, cv, daylight)
+	var source := sun if elevation > -0.6 else moon
+	var cl := source.light_color.srgb_to_linear() * source.light_energy
+	_ray_light = Vector3(cl.r, cl.g, cl.b)
 	sky_mat.set_shader_parameter("sun", d)
-	sky_mat.set_shader_parameter("sun_light", cv * sun.light_energy)
 	sky_mat.set_shader_parameter("moon", m)
-	sky_mat.set_shader_parameter("dark", night)
-	sky_mat.set_shader_parameter("clouds", lerpf(0.30, 1.0, overcast))
 	RenderingServer.global_shader_parameter_set(&"sun_dir", _ray_to)
 	RenderingServer.global_shader_parameter_set(&"sun_color", _ray_light)
 	RenderingServer.global_shader_parameter_set(&"night", night)
@@ -261,13 +265,18 @@ static func _between(table: Array, height: float) -> Array:
 	return r
 
 
-func _sky_colors(d: Vector3, c: Color) -> void:
+func _sky_colors(d: Vector3, color: Vector3, daylight: float) -> void:
 	var s := _between(SKY, elevation)
 	var gray: float = (s[0].y + s[1].y) * 0.5            # clouds spread the light evenly
 	sky_up = s[0].lerp(Vector3(0.94, 1.0, 1.08) * gray * 1.10, overcast)
 	sky_side = s[1].lerp(Vector3(0.95, 1.0, 1.06) * gray * 0.85, overcast)
-	var l := c.srgb_to_linear() * sun.light_energy * maxf(d.y, 0.0)
-	sky_down = (Vector3(l.r, l.g, l.b) + sky_up * 0.55 + sky_side * 0.45) * 0.82
+	# A fraction of the intercepted beam returns as diffuse skylight. Snow reflects
+	# both the attenuated beam and the sky back through windows into the rooms.
+	var up := maxf(d.y, 0.0)
+	var scatter := (daylight - sun.light_energy) * up * 0.16
+	sky_up += color * scatter
+	sky_side += color * scatter * 0.45
+	sky_down = (color * sun.light_energy * up + sky_up * 0.55 + sky_side * 0.45) * 0.82
 
 
 # =====================================================================  moods

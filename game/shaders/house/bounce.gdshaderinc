@@ -11,6 +11,7 @@ struct Lamp { vec4 at_reach; vec4 light; };
 layout(set = 0, binding = 0, std430) restrict readonly buffer Boxes { Box boxes[]; };
 layout(set = 0, binding = 1, std430) restrict readonly buffer Now {
 	vec4 sun_to; vec4 sun_light; vec4 up; vec4 side; vec4 down;       // sun_to.w: number of lamps
+	vec4 geometry; vec4 offsets; vec4 band; vec4 above;               // WinterClouds.parameters
 	Lamp lamps[24];
 } now;
 layout(push_constant, std430) uniform Push { ivec4 from; ivec4 to; int count; int frame; float blend; int zero; } pc;
@@ -52,6 +53,23 @@ layout(set = 0, binding = 8, rgba16f) uniform restrict image2D out_view;
 #define sky_down now.down.rgb
 #define GI_COMPUTE
 //CORE
+#if MODE == 1 || MODE == 2
+layout(set = 0, binding = 10) uniform sampler2D cloud_map;
+#define cloud_geometry now.geometry
+#define drift now.offsets
+#define cloud_band now.band
+#define sun_light now.above.rgb
+#define dark now.above.a
+//CLOUDS
+#undef sun_light
+
+// Every ray escaping through a window sees its own patch of sky. No disc:
+// the directional light and its shadows already account for the direct beam.
+vec3 window_sky(vec3 d) {
+	float through;
+	return cloud_light(gi_sky(d), d, now.sun_to.xyz, MODE == 1 ? 2.0 : 1.0, through);
+}
+#endif
 const int RAYS = 48;
 
 // Walks from p along d. Returns the distance to the first box, or -1 when the ray leaves the house.
@@ -125,7 +143,7 @@ void main() {
 		float a = a0 + float(i) * 2.3999632, w = sqrt(max(1.0 - z * z, 0.0));
 		vec3 d = vec3(cos(a) * w, z, sin(a) * w);
 		float hit = march(p, d, 40.0);
-		vec3 l = hit < 0.0 ? gi_sky(d) * 0.80 : shade(p + d * hit);
+		vec3 l = hit < 0.0 ? window_sky(d) * 0.80 : shade(p + d * hit);
 		l = min(l, vec3(6.0));
 		vec4 b = vec4(1.0, d) / float(pc.count);
 		sr += b * l.r; sg += b * l.g; sb += b * l.b;
@@ -154,7 +172,7 @@ void main() {
 	vec3 eye = vec3((r.x + r.z) * 0.5, GI_VIEW_H, (r.y + r.w) * 0.5);
 	for (int i = pc.zero; i < 6; i++) { float f = gi_dist(eye); if (f > 0.10) break; eye += gi_normal(eye) * (0.12 - f); }
 	float hit = march(eye, d, 40.0);
-	vec3 l = min(hit < 0.0 ? gi_sky(d) * 0.8 : shade(eye + d * hit), vec3(20.0));
+	vec3 l = min(hit < 0.0 ? window_sky(d) * 0.8 : shade(eye + d * hit), vec3(20.0));
 	// Where the picture has an edge, four rays instead of one: polished stone shows the steps of single pixels like the teeth of a saw.
 	vec3 old = imageLoad(out_view, p).rgb, side = max(max(abs(imageLoad(out_view, p + ivec2(1, 0)).rgb - l), abs(imageLoad(out_view, p - ivec2(1, 0)).rgb - l)),
 		max(abs(imageLoad(out_view, p + ivec2(0, 1)).rgb - l), abs(imageLoad(out_view, p - ivec2(0, 1)).rgb - l)));
@@ -163,7 +181,7 @@ void main() {
 		for (int i = pc.zero; i < 4; i++) {
 			d = pixel_dir(p, s, vec2(float(i & 1), float(i >> 1)) * 0.5 - 0.25);
 			hit = march(eye, d, 40.0);
-			l += 0.25 * min(hit < 0.0 ? gi_sky(d) * 0.8 : shade(eye + d * hit), vec3(20.0));
+			l += 0.25 * min(hit < 0.0 ? window_sky(d) * 0.8 : shade(eye + d * hit), vec3(20.0));
 		}
 	}
 	imageStore(out_view, p, vec4(mix(old, l, pc.blend), 1.0));
