@@ -125,14 +125,19 @@ func _good() -> Array[Can]:
 
 
 func _on_meow(_kind: StringName, at: Vector3) -> void:
-	if World.state != &"playing" or chain > 0 or _rest > 0.0: return
+	if World.state != &"playing" or chain > 0 or _rest > 0.0 or _is_new(): return
 	for c in _good():
 		if c.prop.center().distance_to(at) < REACH and Plan.room_at(c.prop.global_position) == Plan.room_at(at):
 			hear(c)
 			return
 
 
+## The first two minutes of a life belong to an ordinary morning. A house in red light is not one.
+static func _is_new() -> bool: return World.sim != null and (World.sim as Sim).life_seconds < 120.0
+
+
 func _on_fell(p: Node, speed: float, _by_cat: bool) -> void:
+	if _is_new(): return
 	for c in _good():
 		if c.prop != p or c._fell > 0.0 or speed < 1.5: continue
 		c._fell = 6.0

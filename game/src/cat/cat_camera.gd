@@ -25,6 +25,7 @@ const VIEWS := 12                ## sides that are tried in a search, each from 
 const HEIGHTS := [0.10, 0.42, 0.9]
 const FASTEST := 3.2             ## radians per second when the eye goes round by itself
 const AT_MOST := 0.21            ## 12 degrees: so far the view turns for somebody else
+const REACTIONS := [&"scold", &"laugh", &"chase", &"shoo", &"lights_out", &"scold_robot", &"too_heavy"]
 const BACK := 0.75               ## and so many metres it goes back
 
 var cat: Cat
@@ -50,6 +51,7 @@ var _taste_steep := 0.0
 var _taste_yaw := INF
 var _star: Node3D                ## who the joke happens to
 var _star_time := 0.0
+var _star_last := -99.0
 var _star_much := 0.0
 var _star_turn := 0.0            ## the turn that is added for it, never more than AT_MOST
 var _star_lift := 0.0
@@ -104,6 +106,10 @@ func _ready() -> void:
 	Bus.state_changed.connect(_on_state)
 	fov = Cfg.v("video/fov")
 	Bus.human_slipped.connect(func(_c: StringName, _d: Array, _p: Vector3) -> void: look_also(World.human, 2.2))
+	Bus.charm_changed.connect(func(id: StringName, on: bool) -> void: if on and id == &"thunder": look_also(World.human, 1.8))
+	Bus.human_reacted.connect(func(kind: StringName, _about: Node) -> void:
+		if not kind in REACTIONS or World._time - _star_last < 12.0: return          # now and then, or the picture breathes all day
+		look_also(World.human, 1.6))
 	snap()
 
 
@@ -149,6 +155,7 @@ func look_also(who: Node3D, seconds := 1.5) -> void:
 	if who != _star: _star_time = 0.0
 	_star = who
 	_star_time = maxf(_star_time, seconds)
+	_star_last = World._time
 
 
 ## The view comes round to this side by itself, but never against a hand on the mouse.
@@ -415,7 +422,7 @@ func _go_to(y: float, p: float, seconds: float) -> void:
 
 
 ## Something stands before the cat, or it sits under a bed, in a cupboard, behind a table leg: the eye goes round to the side from where it is seen best.
-## The search takes four pictures, the way there less than a second. While the cat walks only sides close to the present one count, because the keys follow the view.
+## The search takes four pictures, the way there less than a second. While the cat walks only the height may change: the keys follow the view, and a cat that runs straight on has to run straight on.
 func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	_hold -= dt
 	var walks := cat.wish.length() > 0.1 and cat.mode == Cat.Mode.GROUND
@@ -427,6 +434,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		_trouble = 0.0
 		_swing = 0.0
 		return
+	if walks and _to_yaw != INF and absf(angle_difference(yaw, _to_yaw)) > 0.02: _to_yaw = INF
 	if _to_yaw != INF:                                        # on the way: like a spring that does not swing over
 		var off := angle_difference(yaw, _to_yaw)
 		_swing = clampf(_swing + (off * 49.0 - _swing * 14.0) * dt, -FASTEST, FASTEST)
@@ -445,7 +453,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		_found = [_worth(pivot, yaw, pitch, _boom, good) + 0.22, INF, 0.0]
 	for i in 9:
 		var side := (_search / 3 + 1) / 2 * (1 if (_search / 3) % 2 else -1)          # 0 +1 -1 +2 -2 ..
-		if not (walks and absi(side) > 1):
+		if not (walks and side != 0):
 			var y := yaw + side * TAU / VIEWS
 			var p: float = HEIGHTS[_search % 3]
 			var way := -_dir(y, p)

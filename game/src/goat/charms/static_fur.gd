@@ -223,10 +223,11 @@ func zap(how: StringName, what: Node3D = null) -> void:
 		var at := what.global_position
 		var h := cat.ray(from, Vector3(at.x, from.y, at.z), World.SOLID | World.L_HUMAN)
 		to.append(h.position if not h.is_empty() else from.lerp(at, 0.5))
+	for s in stuck: if is_instance_valid(s.p) and to.size() < 9: to.append(s.p)
 	_shoot(_shot)
 	to.append_array(_appliances(from))
 	for i in 3: to.append(from + Vector3(randf_range(-1, 1), randf_range(-0.3, 1), randf_range(-1, 1)).normalized() * randf_range(0.18, 0.34))
-	ZapFlash.now.zap(from, to, 1.0, 0.2)
+	ZapFlash.now.zap(from, to, 1.0, 0.34)
 	Toys.sound(&"zap", &"spring", from, 5.0, 1.0)
 	World.noise(from, 0.4, &"zap", cat)
 	if cat.camera: cat.camera.kick(0.25)

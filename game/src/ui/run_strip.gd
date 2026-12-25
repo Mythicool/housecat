@@ -214,8 +214,8 @@ func _process(dt: float) -> void:
 		var home := Vector2(X, minf(Y, low - HIGH - 16.0 - (34.0 if _goal else 0.0)))
 		var step := Vector2.ZERO
 		if hud.has_method(&"clear_of"): step = hud.clear_of(Rect2(home - Vector2(0, _tall), Vector2(_wide, HIGH + _tall + (40.0 if _goal else 0.0))), [Vector2.LEFT, Vector2.DOWN])
-		_aside = _aside.lerp(step, 1.0 - exp(-dt * 15.0))
-		position.y = lerpf(position.y, home.y + step.y, 1.0 - exp(-dt * (15.0 if step != Vector2.ZERO else 12.0)))
+		_aside = _aside.lerp(step, 1.0 - exp(-dt * 22.0))
+		position.y = lerpf(position.y, home.y + step.y, 1.0 - exp(-dt * (22.0 if step != Vector2.ZERO else 12.0)))
 		if _age > 0.24: position.x = X + _aside.x
 	var share := 1.0 - exp(-dt * 14.0)
 	for row: Array in _rows + [_low]:                          # one behind the other: a word that moves waits for the one before it

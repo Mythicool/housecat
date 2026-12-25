@@ -138,6 +138,9 @@ func stick(words: String, points: int, top := "", loud := -1, tint := Color(0, 0
 	_homes[s] = home
 	s.position = home + clear_of(Rect2(home, s.size), STICKER_WAYS)
 	add_child(s)
+	s.tree_exiting.connect(func() -> void:
+		_stickers.erase(s)
+		_homes.erase(s))
 	_stickers.append(s)
 	s.slap()
 
@@ -162,7 +165,7 @@ func hot() -> Array[Rect2]:
 		var r := 0.13 * _pixels(cam, p) * k                    # as thick as the cat is
 		var at := Rect2(cam.unproject_position(p) * k, Vector2.ZERO).grow(minf(r, 190.0))
 		all = at if all.size == Vector2.ZERO else all.merge(at)
-	if all.size != Vector2.ZERO: _hot.append(all)
+	if all.size != Vector2.ZERO: _hot.append(all.grow(14.0))
 	var h := World.human as Human
 	if h and h.global_position.distance_to(cam.global_position) < 6.0:
 		var s := h.body.skel
@@ -197,7 +200,7 @@ func clear_of(paper: Rect2, ways: Array, more: Array[Rect2] = []) -> Vector2:
 
 
 func _step_aside(dt: float) -> void:
-	var share := 1.0 - exp(-dt * 15.0)
+	var share := 1.0 - exp(-dt * 22.0)
 	var before: Array[Rect2] = []
 	for s: Variant in _homes.keys():
 		if not is_instance_valid(s):
@@ -205,7 +208,7 @@ func _step_aside(dt: float) -> void:
 			continue
 		if s.falling: continue
 		var home: Vector2 = _homes[s]
-		var to := home + clear_of(Rect2(home, s.size).grow(6.0), STICKER_WAYS, before)
+		var to := home + clear_of(Rect2(home, s.size).grow(16.0), STICKER_WAYS, before)
 		s.position = s.position.lerp(to, share)
 		before.append(Rect2(to, s.size))
 	for p: Paper in [_note, _new_paper]:

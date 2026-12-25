@@ -1,7 +1,8 @@
 class_name ZapFlash
 extends MeshInstance3D
 ## A spark: thin blue zigzags from one place to others for a tenth of a second, and a short light without a shadow.
-##   ZapFlash.now.zap(from, [places], 1.0)      ZapFlash.now.tickle(at)     one tiny spark
+## Bright in the middle with a blue skin round it that is not added to the picture, or nobody would see it on a floor in the sun.
+##   ZapFlash.now.zap(from, [places or things], 1.0)      ZapFlash.now.tickle(at)     one tiny spark
 
 static var now: ZapFlash
 
@@ -27,11 +28,11 @@ func _init() -> void:
 	top_level = true
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.vertex_color_use_as_albedo = true
-	m.albedo_color = Color(5.0, 7.0, 13.0)
+	m.albedo_color = Color(4.0, 4.0, 4.0)
 	material_override = m
 	extra_cull_margin = 3.0
 	_light.light_color = Color(0.45, 0.62, 1.0)
@@ -81,15 +82,23 @@ func _draw() -> void:
 	if _to.is_empty(): return
 	var cam := World.cam.global_position if World.cam else _from + Vector3.BACK
 	_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	_mesh.surface_set_color(Color(1, 1, 1, clampf(_left / _long * 1.4, 0.0, 1.0)))
-	for t: Vector3 in _to:
+	var there := clampf(_left / _long * 1.4, 0.0, 1.0)
+	for goal: Variant in _to:
+		if goal is Object and not is_instance_valid(goal): continue
+		var t: Vector3 = goal if goal is Vector3 else (goal as Prop).center()          # the spark holds on to what flies away
+		if t.distance_to(_from) > 1.9: continue
 		var far := t.distance_to(_from)
 		var n := clampi(int(far / 0.06), 3, 14)
 		var a := _from
 		for i in n:
 			var b := _from.lerp(t, (i + 1.0) / n)
 			if i < n - 1: b += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * minf(far * 0.10, 0.055)
-			var side := (b - a).cross(cam - a).normalized() * (0.0016 + 0.0016 * _bright) * (1.0 - 0.6 * i / n)
-			for v: Vector3 in [a - side, a + side, b + side, a - side, b + side, b - side]: _mesh.surface_add_vertex(v)
+			var side := (b - a).cross(cam - a).normalized() * (0.0014 + 0.0020 * _bright) * (1.0 - 0.5 * i / n)
+			var to_eye := (cam - a).normalized() * 0.004
+			for k in 3:                          # a wide pale skin, a narrow blue one, a white core
+				_mesh.surface_set_color([Color(0.03, 0.05, 0.42, 0.30 * there), Color(0.05, 0.10, 0.75, 0.75 * there), Color(0.85, 0.92, 1.0, there)][k])
+				var w: Vector3 = side * [5.0, 2.4, 1.0][k]
+				var o: Vector3 = to_eye * k
+				for v: Vector3 in [a - w, a + w, b + w, a - w, b + w, b - w]: _mesh.surface_add_vertex(v + o)
 			a = b
 	_mesh.surface_end()

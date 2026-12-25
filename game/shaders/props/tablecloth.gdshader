@@ -2,11 +2,13 @@ shader_type spatial;
 // A cotton cloth with red checks. UV: metres from its middle. Its points are moved by TableCloth.
 render_mode cull_disabled, diffuse_burley;
 #include "res://shaders/house/gi.gdshaderinc"
+#include "res://shaders/house/near_lens.gdshaderinc"
 uniform vec3 red : source_color = vec3(0.62, 0.09, 0.075);
 uniform vec3 white : source_color = vec3(0.90, 0.87, 0.80);
 uniform float half_wide = 0.62;
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.80, 0.40, 0.06)) discard;          // it must not hide the table with all the cups on it
 	vec3 n = normalize(FRONT_FACING ? NORMAL : -NORMAL);
 	vec2 px = max(fwidth(UV), vec2(1e-5));
 	vec2 s = abs(fract(UV / 0.062) - 0.5) * 0.062;

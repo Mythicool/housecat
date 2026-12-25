@@ -79,12 +79,16 @@ class Places extends RefCounted:
 		for s in Sled.all: if is_instance_valid(s): s.unpack(d.get(s.title, {}))
 
 
+static var _said_at := -9.0
+
+
 static func steps() -> Array:
 	return [
 		{"at": 582, "name": "Waxing the boxes", "run": func() -> void:
 			for s in all: if is_instance_valid(s): s.move_in()},
 		{"at": 726, "name": "Fitting into boxes", "run": func() -> void:
 			if World.sim: (World.sim as Sim).keepers["sleds"] = Places.new()
+			HumanMind.add_scene(&"box_heels", _heels)
 			for s in all: if is_instance_valid(s): s.begin()},
 	]
 
@@ -391,13 +395,33 @@ func _stroke() -> void:
 	World.noise(global_position, 0.22, &"sled", self)
 
 
+## Into the heels of Robin: they look down and say something, and from 1.1 metres per second on it takes their feet away.
+func _bumps(h: Human, speed: float) -> void:
+	if speed >= 1.1 and h.slip(&"sled", _was): return
+	if speed < 0.45 or h.mind == null or h.motion.posture != &"stand" or World._time - _said_at < 3.0: return
+	_said_at = World._time
+	h.mind.want(&"box_heels", HumanMind.REACT, self, 1.5)
+
+
+static func _heels(s: MindScene) -> void:
+	s.most = 5.0
+	s.human.stop()
+	s.look(s.thing())
+	s.human.crouch(24.0, 0.0)
+	await s.wait(maxf(s.human.say(["Oh! A box.", "Ow, my HEELS.", "The box is ALIVE.", "Excuse me?"].pick_random(), &"surprised") * 0.8, 1.1))
+	if s.over: return
+	s.look(World.cat)
+	await s.wait(0.7)
+
+
 func _hit(what: Object, at: Vector3, speed: float, _normal: Vector3) -> void:
 	Sfx.impact(solids.get_meta("surf", &"paper"), World.surface(what), speed, at, 0.5)
 	World.noise(at, clampf(speed * 0.13, 0.1, 0.6), &"bump", self)
 	var little := what is Prop and (what as Prop).mass < 2.5
 	if what is Prop: (what as Prop).touch(&"cat")
 	elif what is CollisionObject3D and (what as CollisionObject3D).collision_layer & World.L_HUMAN:
-		if speed > 1.8 and World.human.has_method(&"slip"): World.human.call(&"slip", &"sled", _was)
+		if what is Human and what == World.human: _bumps(what as Human, speed)
+		elif speed > 1.8 and what.has_method(&"slip"): what.call(&"slip", &"sled", _was)
 	elif what.has_method(&"shove"): what.call(&"shove", at, _was * mass * 0.5)
 	if rider == null or little: return
 	if rider.camera: rider.camera.kick(clampf(speed * 0.09, 0.05, 0.4))

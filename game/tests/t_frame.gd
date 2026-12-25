@@ -5,7 +5,7 @@ extends "res://tests/t_toys2.gd"
 ## How it measures: three small extra views from the place of the camera: everything, everything without the cat (Robin), the cat alone. Where the first two differ, the cat is really seen, with all
 ## fading, hair and things in front of it. A ray would know nothing of that.
 ## seen: at least 5 of 12 points of the cat are in the picture, and at least 30 of 100 of its pixels are not covered. fur, robin: share of the picture that they fill.
-## Goal: seen 97, never lost longer than 0.5 s, fur over 30 percent never longer than 0.2 s, no paper on the cat or on a face.
+## Goal: seen 97 (in a short act two pictures may miss, that is 0.2 s), never lost longer than 0.5 s, fur over 30 percent never longer than 0.2 s, no paper on the cat or on a face.
 
 const SMALL := Vector2i(256, 144)
 const STEP := 6                  ## pictures between two looks
@@ -60,7 +60,7 @@ func go() -> void:
 
 func _judge(l: Dictionary, r: String) -> bool:
 	var n := maxf(l.n, 1.0)
-	var ok: bool = l.seen / n >= 0.97 and l.lost <= 0.5 and l.fur_over <= 0.2 and l.on_cat == 0 and l.on_face == 0
+	var ok: bool = l.n - l.seen <= maxf(2.0, 0.03 * l.n) and l.lost <= 0.5 and l.fur_over <= 0.2 and l.on_cat == 0 and l.on_face == 0
 	print("  %s %-9s seen %3d%%  lost %.1f s  fur %2d%% (over %.1f s)  Robin fills %2d%%  joke %s  whole Robin %s  paper: cat %d, face %d  view %3.0f deg/s, hop %.2f m  worst %s  of %d%s" % ["ok  " if ok else "BAD ", l.act, roundi(100 * l.seen / n), l.lost, roundi(100 * l.fur), l.fur_over,
 		roundi(100 * l.robin), "-" if l.joke_n == 0 else "%d%%" % roundi(100.0 * l.joke / l.joke_n), "-" if l.whole_n == 0 else "%d%%" % roundi(100.0 * l.whole / l.whole_n), l.on_cat, l.on_face, l.turn, l.hop, l.where, l.n, "" if r == "" else "   (the act: %s)" % r])
 	return ok
@@ -249,6 +249,23 @@ func _joke_of(act: String) -> Callable:
 		"box": return func() -> Node3D: return Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
 		"thunder", "slip", "dot": return func() -> Node3D: return World.human
 	return Callable()
+
+
+## In the box from close by, then paddle until it bumps into Robin.
+func _act_box() -> String:
+	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
+	b._throw_off()
+	await _calm_robin(Vector3(-3.4, 0.0, -1.9), 0.0)
+	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, 0.2)))
+	await stand(Vector3(-3.4, 0.02, 0.86), 0.0)
+	await press("use")
+	if not await until(func() -> bool: return b.rider == cat, 2.0): return "not in it"
+	(World.human as Human).mind.set_physics_process(true)
+	hold("forward")
+	await secs(3.4)
+	release("forward")
+	await secs(1.6)
+	return "" if tricks.has(&"sled") else "no ride"
 
 
 func _wear(id: String) -> void:

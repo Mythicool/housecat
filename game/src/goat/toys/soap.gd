@@ -83,6 +83,9 @@ func dry() -> void:
 	_land()
 
 
+var _foam := 0.0                 ## metres until the next suds
+
+
 func _physics_process(dt: float) -> void:
 	var cat := World.cat as Cat
 	if cat == null: return
@@ -172,6 +175,7 @@ func _fly(cat: Cat, dt: float) -> void:
 			return
 		_v = _v.bounce(Vector3(h.normal.x, 0, h.normal.z).normalized()) * 0.92
 	p.linear_velocity = Vector3(_v.x, minf(p.linear_velocity.y, 0.6), _v.z)
+	if p.linear_velocity.y > -0.5 and _t > 0.05: Suds.drop(Vector3(at.x, p.global_position.y, at.z) - way * 0.05, 1, 0.025)
 	var r := World.human
 	if r and r.has_method(&"slip") and not _hit.has(r):
 		var to := r.global_position - p.global_position
@@ -200,6 +204,10 @@ func _be_slick(cat: Cat, dt: float) -> void:
 		return
 	cat.slick = maxf(smoothstep(0.0, 1.0, left / LONG * 1.4), 0.0)
 	var on_paws := cat.mode == Cat.Mode.GROUND and not cat.ground_move.slides
+	_foam -= dt * cat.velocity.length()
+	if _foam <= 0.0 and cat.mode == Cat.Mode.GROUND:                 # suds under the paws, so that everybody sees why it slides
+		_foam = 0.07
+		Suds.drop(cat.global_position + cat.basis * Vector3(randf_range(-0.05, 0.05), 0.0, [-0.13, 0.13].pick_random()), 4, 0.045)
 	_turned = _turned + angle_difference(_yaw, cat.yaw) if on_paws else 0.0
 	_yaw = cat.yaw
 	if on_paws and cat.ground_move.vel.length() > 1.6 and _whirl <= 0.0 and cat.wish.length() > 0.2:          # the hind paws overtake the front ones
