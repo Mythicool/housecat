@@ -63,6 +63,6 @@ const live = async run => { const f = path.join(out, "do.js"), d = path.join(out
   await sleep(100); const js = fs.readFileSync(f, "utf8"); fs.rmSync(f); seen.clear(); let r = "ok"; if (/^\s*end\(\)/.test(js)) break; const l = limit(+o.time + 30, "HARD LIMIT, this piece does not end"); try { await run(js); } catch (e) { r = String(e); } finally { clearTimeout(l); } log("done", r); fs.writeFileSync(d, r); quiet = Date.now(); } };
 let body = ""; if (!process.stdin.isTTY) for await (const c of process.stdin) body += c;
 await go(); clearTimeout(start); log("open", url);
-const m = {}, run = js => new (Object.getPrototypeOf(async () => {}).constructor)("log", "ev", "shot", "key", "raw", "mouse", "click", "move", "sleep", "until", "stats", "fps", "reload", "go", "send", "lines", "m", js)(log, ev, shot, key, raw, mouse, click, move, sleep, until, stats, fps, reload, go, send, lines, m);
+const m = {}, run = js => new (Object.getPrototypeOf(async () => {}).constructor)("log", "ev", "shot", "key", "raw", "mouse", "click", "move", "sleep", "until", "stats", "fps", "reload", "go", "send", "lines", "m", "w", "h", js)(log, ev, shot, key, raw, mouse, click, move, sleep, until, stats, fps, reload, go, send, lines, m, w, h);
 try { await run(body); if (o.live) { clearTimeout(guard); clearTimeout(hard); await live(run); } } catch (e) { code ||= 4; log("STEP ERROR", e); }
 clearTimeout(guard); clearTimeout(hard); await end(code);
