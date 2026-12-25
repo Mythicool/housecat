@@ -5,6 +5,7 @@
 #   tools/live.sh stop
 # BENCH=name gives every session its own bench folder (shots/<name>). Use it always.
 # At most two benches are open at once, a third one waits. A bench closes by itself after 5 minutes without a piece (--rest=seconds changes that), then start it again.
+{ # bash reads up to the closing bracket before it begins: whoever changes this file breaks no script that waits in it
 source "$(dirname "$0")/env.sh"; L="$ROOT/shots/${BENCH:-live}"; mkdir -p "$L"
 if [ "$1" = start ]; then
   shift; echo "waiting for a place" > "$L/log.txt"; take_turn bench; rm -f "$L/out.txt" "$L/cmd.gd"; A=(); B=(); X=
@@ -23,3 +24,4 @@ for i in $(seq ${WAIT:-240}); do
   sleep 0.25
 done
 tail -n +$((N+1)) "$L/log.txt" | grep -aA2 "ERROR" | grep -av "^--" | cut -c1-240 | awk '!s[$0]++' | head -${ERRS:-12}
+exit; }

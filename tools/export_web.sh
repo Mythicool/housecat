@@ -3,6 +3,7 @@
 # usage: tools/export_web.sh [release|debug]     SKIP="bake test" leaves parts out, BAKE=all makes both packs again.     A look at it: node tools/browser.mjs --serve=8123, then http://127.0.0.1:8123/
 # NAME=_try SKIP="bake test" makes build/web_try beside the real one, with the packs as they are, while another export runs.
 # Ends with 0 only when everything went well, the test in Chrome too. After a failed bake or export build/web stays as it was.
+{ # bash reads up to the closing bracket before it begins: whoever changes this file breaks no script that waits in it
 source "$(dirname "$0")/env.sh"; KIND="${1:-release}"; W="$ROOT/build/src_web$NAME"; R="$ROOT/build/raw_web$NAME"; O="$ROOT/build/web$NAME"; P="$ROOT/build/web_pack"; export NEED=${NEED:-900}; HERE="$ROOT/tools"
 mkdir -p "$W" "$R" "$O" "$P"; echo "*" > "$ROOT/build/.gdignore"
 # one export at a time, all of them use the same folders. Nobody holds a test place while waiting here
@@ -37,3 +38,4 @@ node "$ROOT/web/build.mjs" "$R" "$O" || exit 1
 git -C "$ROOT" log -1 --format='built from %h, %ad: %s' --date=format:'%d %b %H:%M' "$C" | tee "$O/version.txt"; _give
 [[ " $SKIP " == *" test "* ]] && exit 0
 set -o pipefail; TAG=web NEED=2200 bash "$HERE/browser.sh" --args="--auto=t_browser" --time=300 <<< 'await until("RESULT", 280); await stats(); await shot("export")' | tail -15
+exit; }

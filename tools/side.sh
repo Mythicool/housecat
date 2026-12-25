@@ -7,6 +7,7 @@
 #   X
 # BLIND=1: no window, fixed steps of 1/60 s, a quarter of the memory. Use it for all parts that make no pictures.
 # RES=640x360 changes the size of the windows. FPS=240 lets the time run in fixed steps (t_human_motion, t_motion). The whole text of a part lies in shots/o_<tag>.txt
+{ # bash reads up to the closing bracket before it begins: whoever changes this file breaks no script that waits in it
 source "$(dirname "$0")/env.sh"; mkdir -p "$ROOT/shots"; N=0
 # On the test desk (DESK=1) every part without pictures runs blind, and the others in fixed steps with a window. Costs and slow motion need the real clock.
 needs_window() { grep -qE -- "--film|--shots|t_(frame|replay|cat_looks|cat_studio|shadows|sound|kit|perf|stutter|cost|kitchen|living|rooms|house|human) |--show" <<< "$* "; }
@@ -19,3 +20,4 @@ while read -r TAGN SECS ARGS; do
   one "$TAGN" "$SECS" $ARGS &
 done
 wait
+exit; }

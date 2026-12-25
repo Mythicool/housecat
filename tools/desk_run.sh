@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Sits at the test desk (tools/desk.sh): plays the tests, lets Codex explain what is red and write new tests, lets Gemini look at films. Costs no Claude allowance.
 # usage: bash tools/desk_run.sh &        one is enough for all sessions. It ends when shots/.desk/stop exists, or after 10 hours.
+{ # bash reads up to the closing bracket before it begins: whoever changes this file breaks no script that waits in it
 source "$(dirname "$0")/env.sh"; D="$ROOT/shots/.desk"; mkdir -p "$D"; rm -f "$D/stop"; export DESK=1
 { read -r p < "$D/pid"; } 2>/dev/null; if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "somebody sits there already ($p)"; exit 0; fi
 echo $$ > "$D/pid"; DELEGATE=~/.claude/skills/codex-delegate/delegate.mjs
@@ -55,3 +56,4 @@ while [ ! -f "$D/stop" ] && [ $((SECONDS-T0)) -lt 36000 ]; do
     echo taken > "$J/state"; work "$J" & done
   sleep 4
 done; wait; rm -f "$D/pid"
+exit; }
