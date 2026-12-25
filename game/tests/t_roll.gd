@@ -404,11 +404,11 @@ func _robin() -> void:
 		var count := h.fall.count
 		var mounted := await mount_at(Vector3(1.4, 0.02, 1.8), PI)
 		hold("forward")
-		var fast := await until(func() -> bool: return b.linear_velocity.length() >= 2.5, 1.2)
+		var fast := await until(func() -> bool: return b.linear_velocity.length() >= 2.2, 1.2)          # a carpet lies there
 		var slip := await until(func() -> bool: return h.fall.count > count, 1.2)
 		bot.let_go_all()
 		if standing and mounted and fast and slip: slips += 1
-	expect(slips >= 3, "ball+rider at >=2.5m/s makes fall.count grow in %d/5 trials (>=3)" % slips)
+	expect(slips >= 3, "ball+rider at >=2.2m/s makes fall.count grow in %d/5 trials (>=3)" % slips)
 
 
 func lever() -> bool:
@@ -458,12 +458,20 @@ func _shower() -> void:
 	var h := human_ready()
 	if h == null: return
 	h.mind.set_physics_process(true)
-	h.mind.want(&"shower", HumanMind.REACT, null, 25.0)
-	var showering := await until(func() -> bool: return h.mind.scene != null and h.mind.scene.id == &"shower" and Plan.room_at(h.global_position) == &"bath" and h.motion.posture == &"stand", 30.0)
-	expect(showering, "Robin starts actual shower scene standing in bath")
+	World.clock.set_time(8.45)                            # a part of the day, and its hour must not pass meanwhile
+	World.clock.running = false
+	h.teleport(Vector3(1.7, 0.0, -1.5), 0.0)
+	h.mind._start(&"shower", HumanMind.DAY, null)
+	var showering := await until(func() -> bool: return ShowerBox.now.inside and ShowerBox.now.on >= 1.0, 30.0)
+	expect(showering, "Robin stands in the bath, behind the curtain")
+	var peeks := ShowerBox.now.peeks
 	var on := await lever()
 	var cold := await until(func() -> bool: return tricks.has(&"cold") and said.any(func(w: String) -> bool: return "COLD" in w), 3.0)
 	expect(showering and on and cold, "cat flush during shower: cold trick and COLD speech, words=%s" % [said])
+	expect(ShowerBox.now.peeks == peeks + 1 and await until(func() -> bool: return h.motion.head_at().x - ShowerBox.now.global_position.x > 0.3, 2.0), "the head comes out of the curtain (%.2f m)" % (h.motion.head_at().x - ShowerBox.now.global_position.x))
+	h.mind._cancel()
+	expect(await until(func() -> bool: return not ShowerBox.now.inside and h.global_position.y < 0.01 and not h.has_meta(&"covered"), 0.5), "scene over: on the floor before the bath at once: %s" % h.global_position)
+	World.clock.running = true
 
 
 func bowl_things() -> bool:

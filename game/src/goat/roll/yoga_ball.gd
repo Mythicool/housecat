@@ -891,7 +891,8 @@ func _move(dt: float) -> void:
 	if _look_for_door <= 0.0 and (_flat_v.length() > 0.4 or rider):
 		_look_for_door = 0.15
 		_through_door()
-	_guide = _to_middle(rider.wish) if rider else Vector3.ZERO
+	if rider == null: _guide = Vector3.ZERO
+	elif Engine.get_physics_frames() % 3 == 0: _guide = _to_middle(rider.wish)
 	if state != JET: super(dt)
 	else:
 		_room_wait -= dt
@@ -950,7 +951,9 @@ func _hit(what: Object, at: Vector3, speed: float, normal: Vector3) -> void:
 		(what as Prop).touch(&"cat")
 		if (what as Prop).mass < 1.0 and _was.length() > 1.0: (what as Prop).apply_central_impulse((_was * 0.5 + Vector3.UP * 0.9) * (what as Prop).mass)          # skittles
 	elif what is CollisionObject3D and (what as CollisionObject3D).collision_layer & World.L_HUMAN:
-		if speed > 1.1 and World.human.has_method(&"slip"): World.human.call(&"slip", &"ball", _was)
+		if speed > 1.1 and World.human.has_method(&"slip"):
+			var push := _was
+			if not World.human.call(&"slip", &"ball", push): get_tree().create_timer(0.25, false).timeout.connect(func() -> void: if is_instance_valid(World.human): World.human.call(&"slip", &"ball", push))          # in the middle of a step: a moment later then
 		return
 	elif what.has_method(&"shove"): what.call(&"shove", at, _was * (1.8 if rider else 0.7))
 	if rider == null or little or state == JET: return
