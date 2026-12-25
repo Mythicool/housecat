@@ -31,13 +31,19 @@ func _ready() -> void:
 	if m is ShaderMaterial:
 		_mat = m.duplicate() as ShaderMaterial
 		var s := Shader.new()
-		s.code = _mat.shader.code.replace("void vertex() {", """uniform float slide = 0.0;
+		s.code = _mat.shader.code.replace("void fragment() {", """void fragment() {
+	// what falls is torn into flakes and lumps, the lower the more
+	if (fallen > 0.0 && noise(vec2(wp.x * 11.0, wp.y * 4.0 + slide * 2.5)) * 0.62 + noise(vec2(wp.x * 37.0, wp.y * 17.0 + slide * 7.0)) * 0.38 > 0.92 - 0.30 * min(fallen, 1.7)) discard;
+""").replace("void vertex() {", """uniform float slide = 0.0;
+varying float fallen;
 void vertex() {
+	fallen = 0.0;
 	if (slide > 0.0) {
 		float over = VERTEX.z + slide * 0.92 - 5.95;
 		VERTEX.z += slide * 0.92;
 		VERTEX.y -= slide * 0.387;
 		if (over > 0.0) {
+			fallen = over;
 			float rag = 0.5 + 0.5 * sin(VERTEX.x * 9.0 + slide * 3.0) * sin(VERTEX.x * 23.0 + 1.0);
 			VERTEX.z = 5.95 + (0.30 + 0.16 * rag) * (1.0 - exp(-over * 1.7)) + 0.05 * sin(VERTEX.x * 17.0 + over * 9.0);
 			VERTEX.y = max(mix(VERTEX.y, 2.62 - over * (1.35 + 0.35 * rag), smoothstep(0.0, 0.22, over)), -0.12);
