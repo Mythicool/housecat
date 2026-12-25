@@ -1,5 +1,13 @@
 # Diary (newest first)
 
+## 2026-12-25, W3 the browser version has the porch (not published yet)
+- `main` up to `185ce6f` is in the branch `browser` (`b8cb125`). Snowman with the hole of a cat, his head, icicles, Robin under the snow of the roof, snowball, box and all new furniture are drawn in Chrome.
+- **The page that is online is silent for everybody.** In the browser Godot 4.7.2 puts a bus made by `AudioServer.add_bus()` before Master, so all sounds end nowhere. `AudioServer.bus_count += 1` is right. Repaired in `browser`, loudness measured.
+- Chrome refuses to draw a mesh without bones when its shader reads `BONE_INDICES`, and the game does not hear of it. So the snowball and the bell of the cat had been missing there. `web/porch2.js` lists refused draws, now there are none.
+- Numbers at 1280 x 720: ready after 53 s, 35 to 49 pictures per second (the online page in the same hour 53 s, 37 to 57). Ten minutes with keys without an error, 46.8 on average. A saved life goes on after a reload.
+- One stop of 1.25 s in the ten minutes came from a shader that was not prepared. Repaired after that run, the ten minutes were not played again.
+- To publish, in `browser/`: `bash tools/publish_web.sh build/web`. Decision: built in a worktree of its own (`browser/build/w3`), because another session has open changes in `browser/`.
+
 ## 2026-12-25, J4b · The old tests on the second computer, third round
 - 26 parts that were red in an earlier round are green. 10 entries are not, each with its cause or the words "cause open" in `docs/reviews/hp_r3.md`.
 - Faults of the game: the paper bag never came to the counter, was thrown into the wrong room and got lost when saved. The telephone stood on its head, so every photo showed the floor. The cat circled round the catnip and gave up. Teeth and hands stumbled over things that were gone. The toaster threw too far out.

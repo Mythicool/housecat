@@ -53,6 +53,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | built, all four parts, `t_replay` (see STATE of the brief) |
 | H8 | The office: printer and video call | `src/goat/office` | - | built, both parts, `t_office` (see STATE of the brief) |
 | J4b | The old tests on the second computer, three rounds. [What is still red](reviews/hp_r3.md) | all old tests, `tools/desk_all.txt` | - | done 25 Dec, 10 entries still red |
+| W3 | The browser version gets the porch, and sound. Ready, one command publishes it ([STATE](briefs/W3.md)) | `browser/` (branch `browser`) | H6 | done 25 Dec, the lead publishes |
 | H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | done 25 Dec |
 | O1–O3 | Reuse room light samples, narrow toy searches and skip rooms already reached by the sun or moon. [Measurements](reviews/runtime_optimizations.md) | `src/house`, `src/props/props.gd`, `src/goat/toys` | - | done 25 Dec, 62 checks passed |
 
