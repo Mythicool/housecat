@@ -508,6 +508,7 @@ static func around(bite: CatBite, nose: Vector3, reach: float) -> Array:
 			if far < reach and (not ground or (p - cat.global_position).dot(ahead) > 0.0): list.append([Sock.new(human, i), far - 0.06])
 	if human and human.get(&"hands"):
 		for i in 2:
+			if not is_instance_valid(human.hands.held[i]): continue          # gone in this very tick: casting it ends the search, and the teeth hold nothing
 			var p: Prop = human.hands.held[i] as Prop
 			if p == null or p.is_broken: continue
 			var near := p.global_transform * (p.global_transform.affine_inverse() * nose).clamp(p.look.box.position, p.look.box.end)

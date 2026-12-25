@@ -589,7 +589,9 @@ func _begin(id: String) -> bool:
 			await bot.ticks(6)
 			for v in Television.now._screen.find_children("*", "Area3D", true, false):
 				if v is Television.Viewing and v.can(cat): cat.do_verb(&"sit", v)
-			await bot.ticks(20)
+			for i in 120:                         # it goes to its place first, and that takes from 0.3 to 1.5 seconds
+				if Television.now.film != null: break
+				await bot.ticks(1)
 			return Television.now.film != null
 		"again":                                 # the end of a great run once more (H7)
 			if World.state != &"playing": return false
@@ -783,6 +785,7 @@ func _fresh(rug: Vector3) -> void:
 	World.clock.set_time(11.0)
 	sim.needs.frozen = true
 	own(9)
+	if PaperBag.now: PaperBag.now.unpack({"brought": 1000})          # or the bag of the pair before lies between the cat and the bread
 	Sled.all[0]._put(Sled.all[0].home)
 	SaladBowl.all[0]._put(SaladBowl.all[0].home)
 	SwivelChair.now._put(SwivelChair.now.home)
