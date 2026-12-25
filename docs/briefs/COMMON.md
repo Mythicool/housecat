@@ -37,6 +37,14 @@ X
 - Codex is often right and sometimes wrong. Look at the line that it names before you repair, and repair the game, not the test, when the game is wrong.
 - All old tests run every hour or so on a clean copy of the last commit, the main session does that. What is red there lands in `docs/reviews/open_faults.md` with an owner. So you need not prove the old tests of your brief yourself: name in your report which ones the desk has shown green.
 
+## Tests without a window (from 2026-12-24, 19:05)
+A game with a window reserves 2.8 to 3 GB, and Windows has little left. At 19:00 the page file had filled drive C: and Codex crashed. So:
+- **`BLIND=1`** before `gd.sh` or `side.sh` for everything that needs no picture: no window, 0.8 GB, fixed steps of 1/60 s. A busy computer cannot make a check red there, so a red check is real. No sound, no graphics device, pictures are empty. `World.drawn()` instead of `await RenderingServer.frame_post_draw`, or a blind test waits for ever.
+- `FPS=60` the same with a window, for films. Costs, slow motion (`Slow` counts the real clock) and `QUIET=1` need neither.
+- A test waits by itself until there is memory. Close your live bench when you do not look.
+- **Files of others do not compile, or you change something that all load?** `W=$(bash tools/copy.sh --with h8 src/goat/office tests/t_office.gd)` makes a copy of the last commit plus your files, `bash "$W/tools/gd.sh"` tests there. Your half written files stop nobody then, and theirs do not stop you.
+- The desk takes a copy of the last commit, so commit before you hand in.
+
 ## The nonsense (G1 to G9, from 2026-12-24)
 - The plan is `docs/plans/G_PLAN.md`, your brief is `docs/briefs/G<number>.md`. The user wants "features that are fun to play, somewhat like Goat Simulator but for cats". Judge everything you build by one question: would you press the key again?
 - Only Claude agents build. Codex and Gemini may be asked for a review: once in each package show your best film sheet to Gemini (`tools/ask_gemini.sh`, "What looks wrong, what is not funny?").

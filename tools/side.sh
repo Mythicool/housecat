@@ -8,7 +8,10 @@
 # BLIND=1: no window, fixed steps of 1/60 s, a quarter of the memory. Use it for all parts that make no pictures.
 # RES=640x360 changes the size of the windows. FPS=240 lets the time run in fixed steps (t_human_motion, t_motion). The whole text of a part lies in shots/o_<tag>.txt
 source "$(dirname "$0")/env.sh"; mkdir -p "$ROOT/shots"; N=0
-one() { local t0=$SECONDS; TAG=$1 bash "$ROOT/tools/gd.sh" "$2" --audio-driver Dummy --resolution "${RES:-320x180}" -- "${@:3}" --side > "$ROOT/shots/o_$1.txt" 2>&1
+# On the test desk (DESK=1) every part without pictures runs blind, and the others in fixed steps with a window. Costs and slow motion need the real clock.
+needs_window() { grep -qE -- "--film|--shots|t_(frame|replay|cat_looks|cat_studio|shadows|sound|kit|perf|stutter|cost|kitchen|living|rooms|house|human) |--show" <<< "$* "; }
+real_clock() { grep -qE -- "cost|slow|t_(stutter|perf|exit) " <<< "$* "; }
+one() { local t0=$SECONDS; if [ -n "$DESK" ] && [ -z "$BLIND$FPS" ]; then if real_clock "${@:3}"; then :; elif needs_window "${@:3}"; then export FPS=60; else export BLIND=1; fi; fi; TAG=$1 bash "$ROOT/tools/gd.sh" "$2" --audio-driver Dummy --resolution "${RES:-320x180}" -- "${@:3}" --side > "$ROOT/shots/o_$1.txt" 2>&1
   echo "$1  $((SECONDS-t0)) s  $(grep -a RESULT "$ROOT/shots/o_$1.txt" | tail -1)  $(tail -1 "$ROOT/shots/o_$1.txt")"; grep -aE "FAIL|ERROR" "$ROOT/shots/o_$1.txt" | cut -c1-260 | head -12; }
 while read -r TAGN SECS ARGS; do
   [ -z "$TAGN" ] && continue
