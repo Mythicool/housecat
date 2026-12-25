@@ -1,6 +1,11 @@
-# Handoff: Housecat (written 2026-12-24, 20:10, session `91083bab` in F:)
+# Handoff: Housecat (written 2026-12-24, 21:10, session `91083bab`)
 
 **The project lives in `F:\CLAUDE PROJECTS\housecat`**, and since 19:40 also at `github.com/Mythicool/housecat` (private, branch `main`). Start new sessions in the F: folder and say: *Read HANDOFF.md and continue.* `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
+
+## Who leads now
+- **The session "Housecat: night shift (lead)" (`local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) leads since 21:00.** Its orders: `docs/briefs/NIGHT.md`. Go on from there when it has stopped.
+- The browser version is a version of its own: folder `browser/`, branch `browser`. `game/` on `main` is never changed for it. The game that the user knew is the tag `windows-2026-12-24`.
+- The old session `91083bab` only keeps its agents alive (H1 H2 H7 H8 H9 in `game/`, W1 W2 in `browser/`), the test desk, and a watcher (`shots/m/w_move.sh`, until about 22:00) that moves commits "W1:" and "W2:" from `main` to `browser`. At 21:05 there were still browser edits without a commit in `game/`: `src/house/room_shadows.gd`, `src/core/web_page.gd`, `src/core/controls.gd`, `src/cat/mouse_grip.gd`, `src/ui/loading_page.gd`. When nobody works on them any more, copy them to `browser/` and set them back here, or the game does not compile (`World.web` is gone).
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -29,6 +34,9 @@ What that means: a Godot 4.7.2 game for Windows. The house stays real, and the c
 
 - 2026-12-24, 18:22: "continue from handoff. get at least 2 od the 4 aetra agents running. codex and gemini and yourself can thread the testing to get it done faster". Read as: at least two builders (Claude) and at least two agents of Codex Astra, tests shared by Codex, Gemini and the main session.
 - 2026-12-24, 19:35: "**push this project to github and make it playable online**". The newest and most important wish. Chosen for the user: the code is private like all their repositories (every commit carries their real mail address, so never make it public without asking and rewriting), only the playable page becomes public.
+
+- 2026-12-24, 20:35: "ok **i don't want to change the current game, simply make a version of it that can be deplooyed and playable in the browser**".
+- 2026-12-24, 20:45: "im going to sleep. i am resetting the 5 hour window so you have more usage. **once you deploy it to the browser and get it running smoothly continue the development of the main game. enlist gemini and codex and yourself to get it done. start new sessions for each new task.** your context has been getting too large". So Codex and Gemini may build too.
 
 ## Decisions of the nonsense layer
 The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemini 4 Neon, Gemini 4 Carbon, Claude) that lie beside it. The important ones:
@@ -66,9 +74,9 @@ bash tools/export.sh && bash tools/play_build.sh                                
 ```
 
 ## Next 3 steps
-1. **The browser version online**: read STATE of W1 and W2, run `bash tools/export_web.sh`, look at it in Chrome, then publish `build/web/` with the skill `netlify-deploy` (and `netlify-badge-off`), name without personal data. The user has asked for it, no further question is needed. Then send the link.
-2. Start the agents again that were cut off: Workflow tool, `scriptPath` `docs/plans/workflows/build.js`, `args` `{"only": ["W1", "W2"], "goon": true, "others": "..."}`, the same for H1 H2 H7 H8 H9. At most seven at once, five is better: the processor is the limit.
-3. Join: `desk_all.sh` on the last commit, repair, build, push (`git push`, only the main session). Then H6, H5, G10, G14, and P4 alone.
+1. The browser version: `docs/briefs/NIGHT.md`, part 1 (runs in Chrome, published, smooth).
+2. The main game: the table in `docs/briefs/NIGHT.md`, part 2, a new session for each task, first J4 (join and test what the old agents have left).
+3. The message for the morning: part 3 there.
 
 ## Files
 `docs/DESIGN.md` what the game is. `docs/ARCHITECTURE.md` how the parts fit. `docs/TASKS.md` the board. `docs/LOG.md` the diary with all lessons. `docs/briefs/` one brief for each task, `COMMON.md` the rules for every agent. `docs/plans/` the plans and the scripts that start the agents. `game/src/goat/` the nonsense layer. `game/tests/` one test for each part, `bench.gd` is their base.
