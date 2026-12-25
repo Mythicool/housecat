@@ -135,17 +135,118 @@ static func walls(root: Node3D) -> void:
 static func _art(root: Node3D) -> void:
 	var k := Kit.new()
 	for i: int in 2:
-		k.frame = Kit.put(4.25 + i * 0.78, 1.65 + i * 0.035, -0.956)
-		k.box(Vector3(0.47, 0.55, 0.026), Kit.HERE, P.m(k, &"oak"), 0.004)
-		k.box(Vector3(0.418, 0.498, 0.003), Vector3(0, 0, 0.015), P.m(k, &"paper", P.CREAM), 0.001)
-		# Fixed woodcut landscapes: muted layers of hills, with a brass coloured moon.
-		k.box(Vector3(0.35, 0.425, 0.001), Vector3(0, 0, 0.017), P.m(k, &"paper", Color(0.64, 0.72, 0.72)), 0.0)
-		for layer: int in 3:
-			var points: Array[Vector2] = [Vector2(-0.175, -0.212), Vector2(0.175, -0.212)]
-			for j: int in 13:
-				var x := 0.175 - j / 12.0 * 0.35
-				points.append(Vector2(x, -0.04 - layer * 0.055 + 0.045 * sin(x * 13.0 + i + layer)))
-			k.extrude(points, 0.0008, Kit.put(0, 0, 0.019 + layer * 0.001), P.m(k, &"paper", P.BLUE.lerp(Color(0.26, 0.34, 0.29), layer / 3.0)), 0.0)
-		k.sphere(Vector3(0.026, 0.026, 0.0008), Vector3(0.085 - i * 0.14, 0.11, 0.019), P.m(k, &"paper", Color(0.84, 0.70, 0.43)), 16)
-		Kit.solid(root, Vector3(0.47, 0.55, 0.029), k.frame, &"wood", Mats.color(&"oak"))
+		var at := Kit.put(4.25 + i * 0.78, 1.65 + i * 0.035, -0.956)
+		Kit.solid(root, Vector3(0.47, 0.55, 0.029), at, &"wood", Mats.color(&"oak"))
+		# The hanger is recessed in the plaster. Start the moulding at the wall face.
+		k.frame = at.translated_local(Vector3(0, 0, 0.016))
+		var frame := _ring(0.211, 0.251)
+		k.trim([[0.024, 0], [0.024, 0.020], [0.021, 0.024], [0.016, 0.024],
+			[0.014, 0.021], [0.006, 0.018], [0.004, 0.020], [0.001, 0.020], [0, 0.018], [0, 0.010]],
+			frame, Vector3.BACK, P.m(k, &"oak", Color("bc9575")), true, 0.0009)
+		k.trim([[0.041, 0.013], [0.004, 0.013], [0, 0.009], [0, 0.003]], _ring(0.174, 0.211),
+			Vector3.BACK, P.m(k, &"paper", P.CREAM), true, 0)
+		# Offset the second plate within the print coordinates so the lake stays level
+		# across the wall, even though the right frame hangs 35 mm higher.
+		k.frame = k.frame.translated_local(Vector3(-0.175, -0.212 - 0.035 * i, 0))
+		_lake(k, i)
 	k.build(root, "FixedWoodcutPictures")
+
+
+static func _ring(x: float, y: float) -> Array:
+	return [Vector3(-x, -y, 0), Vector3(x, -y, 0), Vector3(x, y, 0), Vector3(-x, y, 0)]
+
+
+## Flat ink shapes, in millimetres from the lower left of the first print. A whole pair
+## shares one paper surface. Layering single faces avoids thick sides and hidden backs.
+static func _cut(k: Kit, layer: int, ink: Color, xy: Array) -> void:
+	var uv := PackedVector2Array()
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var tangents := PackedVector4Array()
+	for j in range(0, xy.size(), 2):
+		var p := Vector2(xy[j], xy[j + 1]) * 0.001
+		uv.append(Vector2(p.x, -p.y))
+		points.append(Vector3(p.x, p.y, 0.004 + layer * 0.00032))
+		normals.append(Vector3.BACK)
+		tangents.append(Vector4(1, 0, 0, 1))
+	var indices := Geometry2D.triangulate_polygon(uv)
+	var triangles := PackedVector3Array()
+	# The V flip reverses the winding. Keep the front of every ink shape facing the bed.
+	for j in range(0, indices.size(), 3):
+		var a := indices[j]
+		var b := indices[j + 1]
+		var c := indices[j + 2]
+		var front := (uv[b] - uv[a]).cross(uv[c] - uv[a]) > 0.0
+		triangles.append(Vector3(a, b, c) if front else Vector3(a, c, b))
+	k.raw(P.m(k, &"paper", ink), k.frame, points, normals, tangents, uv, triangles)
+
+
+## Broken silhouettes of spruce boughs. Each tree is a single cut with a few snow flecks.
+static func _spruce(k: Kit, x: float, base: float, h: float, layer: int, ink: Color) -> void:
+	var outline := [x, base + h]
+	var right := []
+	for tier in range(1, 7):
+		var y := base + h * (1.0 - tier * 0.138)
+		var w := h * (0.024 + 0.025 * tier)
+		var l := w * (1.0 + 0.12 * sin(x + tier * 2.1))
+		var r := w * (1.0 + 0.14 * cos(x + tier * 3.3))
+		outline.append_array([x - l, y, x - l * 0.43, y + h * 0.034])
+		right.push_front([x + r * 0.36, y + h * 0.025, x + r, y - h * 0.015])
+		if h > 140 and tier % 2 == 0:
+			_cut(k, layer + 1, Color("d6dcd1"), [x - l, y, x - l * 0.50, y + h * 0.08, x - l * 0.59, y + h * 0.038])
+	outline.append_array([x - 3, base + h * 0.18, x - 4, base, x + 4, base, x + 3, base + h * 0.18])
+	for part: Array in right: outline.append_array(part)
+	_cut(k, layer, ink, outline)
+
+
+static func _lake(k: Kit, panel: int) -> void:
+	var lo := panel * 35
+	var hi := lo + 424
+	var snow := Color("ede8d6")
+	var fir := Color("203e42")
+	var ochre := Color("e99c53")
+	_cut(k, 0, Color("8aa6ae"), [0, lo, 350, lo, 350, hi, 0, hi])
+	_cut(k, 1, Color("bfd0c8"), [0, 159, 350, 159, 350, 340, 200, 330, 128, 337, 0, 332])
+	_cut(k, 2, Color("edd3b2"), [0, 159, 350, 159, 350, 280, 252, 291, 214, 281, 140, 287, 0, 272])
+	if panel == 0:
+		# The high shore. Snow breaks over the ridge, and a pair of birds crosses the pass.
+		_cut(k, 3, snow, [0, 355, 46, 359, 61, 368, 102, 368, 124, 360, 201, 355])
+		_cut(k, 4, Color("748a97"), [0, 159, 350, 159, 350, 222, 288, 249, 238, 238, 166, 302, 145, 294, 120, 310, 40, 251, 0, 239])
+		_cut(k, 5, snow, [46, 255, 120, 310, 145, 294, 166, 302, 222, 252, 168, 280, 160, 269, 122, 296, 115, 276, 104, 283])
+		_cut(k, 6, Color("43646a"), [0, 159, 350, 159, 350, 182, 240, 202, 169, 201, 102, 229, 0, 254])
+		_cut(k, 4, fir, [229, 332, 244, 327, 252, 318, 262, 324, 279, 324, 265, 321, 251, 312, 241, 324])
+		_cut(k, 4, fir, [289, 351, 303, 346, 319, 351, 304, 342])
+	else:
+		# The lower shore. A single disk of winter light and its broken reflection.
+		var sun := []
+		for j in 32:
+			var a := j * TAU / 32.0
+			sun.append_array([136 + 46 * cos(a), 303 + 46 * sin(a)])
+		_cut(k, 3, ochre, sun)
+		_cut(k, 4, snow, [0, 278, 202, 280, 163, 286, 116, 286, 88, 295, 52, 288, 0, 289])
+		_cut(k, 5, Color("748a97"), [0, 159, 350, 159, 350, 282, 315, 266, 294, 270, 212, 224, 140, 211, 57, 228, 0, 222])
+		_cut(k, 6, Color("43646a"), [0, 159, 350, 159, 350, 237, 321, 240, 222, 196, 149, 185, 117, 195, 0, 182])
+		_cut(k, 12, fir, [350, 390, 310, 399, 284, 420, 291, 402, 247, 416, 214, 415, 248, 410, 271, 394, 246, 394, 293, 381, 305, 387, 350, 374])
+		_cut(k, 12, fir, [350, 338, 322, 360, 310, 376, 313, 359, 285, 374, 268, 372, 293, 359, 274, 354, 315, 349, 350, 326])
+	_cut(k, 7, Color("537f88"), [0, lo, 350, lo, 350, 165, 0, 165])
+	_cut(k, 8, Color("9abdb8"), [0, 139, 91, 134, 162, 141, 315, 138, 350, 141, 350, 164, 0, 164])
+	for n in 6:
+		var x := 54 + (n * 91 + panel * 44) % 238
+		var y := 155 - n * 13
+		_cut(k, 9, snow, [x - 34, y, x + 4, y + 2, x + 39, y - 1, x - 14, y - 2])
+	if panel == 0:
+		_cut(k, 10, Color("426067"), [0, 0, 350, 0, 350, 43, 220, 70, 182, 66, 144, 94, 0, 127])
+		_spruce(k, 135, 59, 171, 11, Color("325557"))
+		_spruce(k, 62, 37, 318, 12, fir)
+		_spruce(k, 188, 50, 79, 12, fir)
+		_cut(k, 14, snow, [0, 0, 350, 0, 350, 26, 307, 38, 268, 35, 190, 60, 108, 51, 0, 72])
+	else:
+		for n in 7:
+			var x := 136 + 10 * sin(n * 2.4)
+			var y := 161 - n * 14
+			var w := 42 - 4 * n
+			_cut(k, 10, ochre, [x - w, y, x + 9, y + 3, x + w, y, x + 2, y - 4])
+		_cut(k, 11, Color("426067"), [40, lo, 350, lo, 350, 155, 305, 128, 269, 108, 238, 111, 207, 77, 164, 68])
+		_spruce(k, 235, 81, 108, 12, Color("325557"))
+		_spruce(k, 299, 70, 222, 12, fir)
+		_cut(k, 14, snow, [100, lo, 350, lo, 350, 99, 309, 84, 232, 81, 169, 50])

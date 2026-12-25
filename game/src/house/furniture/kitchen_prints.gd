@@ -187,10 +187,20 @@ func _rounded(points: PackedVector2Array, color: Color, width: float) -> void:
 
 func paper(rect: Rect2, color: Color) -> void:
 	draw_rect(rect, color)
+	# Short flecks of pulp in the paper. Batch the two shades across each sheet.
+	var pulp := PackedVector2Array()
+	var grain := PackedVector2Array()
 	for i: int in range(330):
 		var a := rect.position + Vector2(_rng.randf_range(3.0, rect.size.x - 5.0), _rng.randf_range(3.0, rect.size.y - 4.0))
-		var b := a + Vector2(_rng.randf_range(0.8, 2.0), _rng.randf_range(-0.4, 0.4))
-		draw_line(a, b, Color(0.22, 0.18, 0.12, 0.045), 0.45, true)
+		var delta := Vector2(_rng.randf_range(0.8, 2.0), _rng.randf_range(-0.4, 0.4))
+		if i % 3 == 0:
+			grain.append(a)
+			grain.append(a + delta * 1.8)
+		else:
+			pulp.append(a)
+			pulp.append(a + delta)
+	draw_multiline(grain, Color(WHITE, .12), .9)
+	draw_multiline(pulp, Color(.22, .18, .12, .085), .8)
 	draw_rect(rect.grow(-0.75), color.darkened(0.14), false, 1.0)
 
 func scribble(from: Vector2, to: Vector2, color: Color = INK, height: float = 5.0, weight: float = 1.0) -> void:
@@ -250,12 +260,19 @@ func paw(at: Vector2, size: float, color: Color) -> void:
 		var angle := PI * (1.15 + float(i) * 0.23)
 		_ellipse(at + Vector2(cos(angle), sin(angle)) * size * 0.36, Vector2(0.10, 0.13) * size, color)
 
-func fir(at: Vector2, size: float, color: Color) -> void:
-	draw_rect(Rect2(at + Vector2(-0.035, -0.12) * size, Vector2(0.07, 0.15) * size), color.darkened(0.2))
-	for i: int in range(3):
-		var y := -0.96 + float(i) * 0.23
-		var w := 0.20 + float(i) * 0.10
-		draw_colored_polygon(PackedVector2Array([at + Vector2(0.0, y) * size, at + Vector2(w, y + 0.48) * size, at + Vector2(-w, y + 0.48) * size]), color)
+func fir(at: Vector2, size: float, color: Color, snowy := false) -> void:
+	draw_rect(Rect2(at + Vector2(-.024, -.19) * size, Vector2(.048, .19) * size), color.darkened(.2))
+	for i: int in range(4):
+		var y := -.99 + float(i) * .182
+		var w := .118 + float(i) * .062
+		var lean := sin(at.x + float(i) * 3.0) * .028
+		var tip := at + Vector2(lean, y) * size
+		var left := at + Vector2(-w, y + .35 + lean) * size
+		var right := at + Vector2(w, y + .32) * size
+		var crotch := at + Vector2(.02, y + .288) * size
+		draw_colored_polygon(PackedVector2Array([tip, right, crotch, left]), color)
+		if snowy:
+			draw_colored_polygon(PackedVector2Array([tip, tip.lerp(right, .53), tip.lerp(crotch, .48), left]), Color("b7d4e4"))
 
 func face(at: Vector2, size: float, color: Color = INK, happy: bool = true, fill: Color = Color("a4a7a5")) -> void:
 	_ellipse(at, Vector2(0.43, 0.33) * size, fill)
@@ -298,23 +315,80 @@ func _star(at: Vector2, radius: float, color: Color) -> void:
 		points.append(at + Vector2(cos(angle), sin(angle)) * radius * (1.0 if i % 2 == 0 else 0.40))
 	draw_colored_polygon(points, color)
 
+func _calendar_cabin() -> void:
+	# Ochre light from the two windows falls across the blue snow.
+	_poly([Vector2(.52, .395), Vector2(.73, .396), Vector2(.81, .412), Vector2(.645, .417), Vector2(.465, .407)], Color("85a7c3"))
+	_poly([Vector2(.69, .396), Vector2(.72, .396), Vector2(.79, .43), Vector2(.7, .426)], Color("f8e1ae"))
+	_poly([Vector2(.513, .396), Vector2(.553, .396), Vector2(.535, .433), Vector2(.461, .43)], Color("ffeabe"))
+	var timber := Color("653841")
+	_box(.625, .326, .16, .075, timber)
+	_poly([Vector2(.482, .401), Vector2(.482, .334), Vector2(.56, .28), Vector2(.64, .334), Vector2(.64, .401)], Color("ae5341"))
+	for i: int in range(7):
+		_box(.484, .342 + float(i) * .009, .298, .0016, Color("582d395c"))
+	_box(.578, .349, .039, .052, timber)
+	_dot(.608, .377, .0028, GOLD)
+	for x: float in [.507, .684]:
+		_box(x - .006, .344, .055, .041, Color("f29852"))
+		_box(x, .348, .043, .033, Color("fff0a6"))
+		_box(x + .019, .347, .004, .035, timber)
+		_box(x, .36, .043, .003, timber)
+		_box(x - .009, .384, .061, .003, WHITE)
+	# Fascia below the thick snow cap, then the chimney and a curl of woodsmoke.
+	_poly([Vector2(.457, .331), Vector2(.558, .271), Vector2(.705, .271), Vector2(.809, .331), Vector2(.809, .342), Vector2(.646, .342), Vector2(.558, .291), Vector2(.457, .343)], Color("283849"))
+	_poly([Vector2(.45, .331), Vector2(.554, .266), Vector2(.7, .266), Vector2(.815, .331), Vector2(.644, .332), Vector2(.555, .281), Vector2(.456, .336)], WHITE)
+	_line([Vector2(.592, .284), Vector2(.654, .324), Vector2(.727, .324)], Color("bfd8e0"), 3.0)
+	_box(.676, .241, .034, .052, timber)
+	_box(.668, .24, .05, .009, Color("8f4940"))
+	_box(.668, .236, .05, .005, WHITE)
+	_poly([Vector2(.689, .237), Vector2(.676, .217), Vector2(.624, .202), Vector2(.602, .177), Vector2(.521, .145), Vector2(.619, .164), Vector2(.643, .194), Vector2(.695, .214), Vector2(.697, .237)], Color(WHITE, .42))
+
+func _winter_print() -> void:
+	var dusk := Color("152d51")
+	var horizon := Color("779cb4")
+	draw_polygon(PackedVector2Array([_p(.012, .008), _p(.988, .008), _p(.988, .36), _p(.012, .36)]), PackedColorArray([dusk, dusk, horizon, horizon]))
+	for i: int in range(60):
+		var x := _rng.randf_range(.04, .96)
+		var y := _rng.randf_range(.025, .28)
+		var r := _rng.randf_range(.001, .0026)
+		if i % 8 == 0:
+			_star(_p(x, y), r * _cell.size.x * 4.0, CREAM)
+		else:
+			_dot(x, y, r, WHITE)
+	# Leave the sky visible through the crescent, including its soft halo.
+	_dot(.76, .105, .109, Color(CREAM, .046))
+	_dot(.76, .105, .079, Color(CREAM, .08))
+	var moon := PackedVector2Array()
+	for i: int in range(48):
+		var arc := Vector2.from_angle(PI * (.5 + float(i if i <= 24 else 48 - i) / 24.0))
+		if i > 24:
+			arc.x *= .48
+		moon.append(_p(.76, .105) + arc.rotated(-.65) * _cell.size.x * .061)
+	draw_colored_polygon(moon, Color("fff1c2"))
+	_poly([Vector2(.012, .285), Vector2(.23, .178), Vector2(.39, .253), Vector2(.47, .215), Vector2(.68, .293), Vector2(.86, .2), Vector2(.988, .268), Vector2(.988, .4), Vector2(.012, .4)], Color("507798"))
+	_poly([Vector2(.092, .246), Vector2(.23, .178), Vector2(.368, .243), Vector2(.264, .214), Vector2(.236, .222), Vector2(.221, .207)], Color("b6d3e3"))
+	_poly([Vector2(.71, .278), Vector2(.86, .2), Vector2(.964, .257), Vector2(.862, .224), Vector2(.846, .238), Vector2(.823, .234)], Color("99bdd2"))
+	_poly([Vector2(.012, .273), Vector2(.24, .289), Vector2(.51, .34), Vector2(.80, .292), Vector2(.988, .283), Vector2(.988, .48), Vector2(.012, .48)], Color("89adc5"))
+	for i: int in range(12):
+		var x := .065 + float(i) * .079
+		fir(_p(x, .36 + sin(float(i) * .63) * .015), _cell.size.y * _rng.randf_range(.05, .102), Color("396178"))
+	_poly([Vector2(.012, .376), Vector2(.29, .34), Vector2(.76, .38), Vector2(.988, .325), Vector2(.988, .493), Vector2(.012, .493)], Color("c9dfe9"))
+	_calendar_cabin()
+	_poly([Vector2(.012, .42), Vector2(.26, .397), Vector2(.598, .436), Vector2(.89, .411), Vector2(.988, .427), Vector2(.988, .493), Vector2(.012, .493)], Color("edf3ec"))
+	# A curved track and alternating boot prints on the path home.
+	_poly([Vector2(.572, .401), Vector2(.62, .401), Vector2(.67, .425), Vector2(.656, .446), Vector2(.498, .493), Vector2(.311, .493), Vector2(.582, .444), Vector2(.615, .428)], Color("abc8da"))
+	for i: int in range(12):
+		var t := float(i) / 11.0
+		var x := .595 + t * (.354 - .559 * t)
+		var y := .408 + t * .075 + (.002 if i % 2 == 0 else -.002)
+		_ellipse(_p(x, y), Vector2(1.3 + 4.0 * t, 1.7 + t), Color("688da5"))
+	fir(_p(.266, .416), _cell.size.y * .118, Color("275169"), true)
+	fir(_p(.118, .462), _cell.size.y * .19, Color("183f54"), true)
+	fir(_p(.882, .448), _cell.size.y * .164, Color("20495e"), true)
+	draw_rect(Rect2(_p(.012, .008), _cell.size * Vector2(.976, .485)), Color(dusk, .55), false, 1.8)
+
 func _calendar() -> void:
 	_begin(&"calendar", WHITE)
-	_box(0.012, 0.008, 0.976, 0.485, Color("142d50"))
-	_dot(0.76, 0.105, 0.057, Color("ffefbd"))
-	_dot(0.785, 0.091, 0.051, Color("142d50"))
-	for i: int in range(60):
-		_dot(_rng.randf_range(0.04, 0.96), _rng.randf_range(0.025, 0.28), _rng.randf_range(0.0008, 0.002), WHITE)
-	_poly([Vector2(.012,.34), Vector2(.19,.25), Vector2(.42,.31), Vector2(.7,.245), Vector2(.988,.32), Vector2(.988,.49), Vector2(.012,.49)], Color("8ba5ba"))
-	_poly([Vector2(.012,.4), Vector2(.24,.33), Vector2(.52,.38), Vector2(.79,.32), Vector2(.988,.39), Vector2(.988,.49), Vector2(.012,.49)], Color("c9dce4"))
-	_poly([Vector2(.012,.45), Vector2(.28,.39), Vector2(.56,.46), Vector2(.81,.4), Vector2(.988,.43), Vector2(.988,.493), Vector2(.012,.493)], Color("eff5ec"))
-	for i: int in range(12):
-		var x := .06 + float(i) * .078
-		fir(_p(x, .39 + sin(float(i)) * .025), _cell.size.y * _rng.randf_range(.048, .10), Color("284b59"))
-	_box(.57, .36, .12, .066, Color("916253"))
-	_poly([Vector2(.55,.362), Vector2(.63,.32), Vector2(.71,.362)], WHITE)
-	_box(.62, .378, .031, .026, GOLD)
-	_line([Vector2(.635,.378), Vector2(.635,.404)], Color("795347"), 1.2)
+	_winter_print()
 	_label("DECEMBER", .5, .522, .037, .84, RED, 0.0, .085, 1)
 	_label("SMALL DAYS / BIG NAPS", .5, .575, .009, .65, INK, 0.0, .07, 1)
 	var days: Array[String] = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"]
@@ -332,8 +406,10 @@ func _calendar() -> void:
 		var y := .65 + float(row) * .066
 		_label(str(day), x, y, .021, .09, RED if col >= 5 else INK, 0.0, .065, 1)
 		if day <= 20:
-			_line([Vector2(x-.037,y+.001), Vector2(x+.032,y+.028)], BLUE, 1.8)
-			_line([Vector2(x-.03,y+.03), Vector2(x+.039,y-.001)], Color("416b9b"), 1.3)
+			var slip := sin(float(day) * 2.63) * .007
+			var slant := cos(float(day) * 1.91) * .004
+			_line([Vector2(x-.037+slip,y+.001), Vector2(x+.032,y+.028+slant)], BLUE, 1.8)
+			_line([Vector2(x-.03,y+.03-slant), Vector2(x+.039+slip,y-.001)], Color("416b9b"), 1.3)
 		if day == 24:
 			var loop := PackedVector2Array()
 			for j: int in range(45):
@@ -364,7 +440,8 @@ func _shopping() -> void:
 	_poly(torn, WHITE)
 	var items: Array[String] = ["CAT FOOD", "MILK", "EGGS", "CANDLES", "NEW VASE", "GLUE", "NEW MUG", "TUNA", "(NOT FOR CAT)"]
 	for i: int in range(items.size()):
-		var y := .095 + float(i)*.094
+		# Door magnets sit 12 mm below the top, so keep the writing below them.
+		var y := .176 + float(i) * .089
 		_label(items[i], .16, y, .032, .77, BLUE, 1.0, .073)
 		if i < 2:
 			_line([Vector2(.14,y+.019), Vector2(.89 if i == 0 else .55,y+.009)], BLUE, 1.5)
@@ -373,19 +450,19 @@ func _shopping() -> void:
 func _sticky_yellow() -> void:
 	_begin(&"sticky_yellow", Color("f7de70"))
 	_box(.012,.012,.976,.11,Color("eed269"))
-	_label("NOT ON THE", .5, .19, .085, .83, INK, 1.0, .07, 1)
-	_label("COUNTER!", .5, .34, .09, .82, INK, 1.0, .07, 1)
-	face(_p(.5,.72), _cell.size.x*.35, INK, false, Color("f7de70"))
-	_line([Vector2(.29,.52),Vector2(.72,.91)], RED, 3.0)
-	_line([Vector2(.28,.9),Vector2(.71,.53)], RED, 3.0)
+	_label("NOT ON THE", .5, .345, .085, .83, INK, 1.0, .07, 1)
+	_label("COUNTER!", .5, .475, .083, .82, INK, 1.0, .07, 1)
+	face(_p(.5, .767), _cell.size.x * .34, INK, false, Color("f7de70"))
+	_line([Vector2(.29, .592), Vector2(.72, .937)], RED, 3.0)
+	_line([Vector2(.28, .924), Vector2(.71, .603)], RED, 3.0)
 
 func _sticky_pink() -> void:
 	_begin(&"sticky_pink", Color("efa7b8"))
 	_box(.012,.012,.976,.11,Color("e99bad"))
 	var lines: Array[String] = ["CAT WAS FED", "AT 7.", "DON'T", "BELIEVE IT."]
 	for i: int in range(4):
-		_label(lines[i], .5, .20+float(i)*.17, .082, .83, INK, 1.0, .073, 1)
-	_line([Vector2(.19,.87),Vector2(.79,.85)], INK, 1.7)
+		_label(lines[i], .5, .345 + float(i) * .147, .082, .83, INK, 1.0, .073, 1)
+	_line([Vector2(.19, .911), Vector2(.79, .891)], INK, 1.7)
 	paw(_p(.83,.15), _cell.size.x*.12, Color("b35571"))
 
 func _wax(points: Array[Vector2], color: Color, width: float) -> void:
@@ -425,8 +502,8 @@ func _vet() -> void:
 	_begin(&"vet", WHITE)
 	_box(.01,.012,.22,.976,TEAL)
 	paw(_p(.12,.34),_cell.size.y*.28,WHITE)
-	_label("VET",.29,.12,.18,.62,TEAL,0.0,.10)
-	_label("DR. BARK",.29,.43,.095,.63,INK)
+	_label("VET", .727, .132, .15, .235, TEAL, 0.0, .10)
+	_label("DR. BARK", .29, .485, .095, .63, INK)
 	_label("TUE 22 DEC 9:30",.29,.68,.10,.63,BLUE,.7,.075)
 	_label("CATS WELCOME. HUMANS TOO.",.29,.87,.037,.63,TEAL,0.0,.06)
 
@@ -459,15 +536,46 @@ func _pizza() -> void:
 
 func _polaroid() -> void:
 	_begin(&"polaroid", WHITE)
-	_box(.07,.055,.86,.73,Color("73818a"))
-	_box(.08,.51,.84,.26,Color("b38456"))
-	_poly([Vector2(.08,.51),Vector2(.25,.43),Vector2(.77,.45),Vector2(.92,.53),Vector2(.79,.62),Vector2(.22,.60)],Color("674b39"))
-	_ellipse(_p(.5,.49),_cell.size*Vector2(.27,.14),Color("a7aaa8"))
-	face(_p(.68,.48),_cell.size.x*.27,Color("404d56"),true,Color("b9bbba"))
-	draw_arc(_p(.41,.5),_cell.size.x*.12,-.4,PI*1.5,28,Color("858e92"),_cell.size.x*.047,true)
-	_poly([Vector2(.08,.51),Vector2(.28,.58),Vector2(.29,.74),Vector2(.08,.68)],Color("d5ab77"))
-	_poly([Vector2(.73,.59),Vector2(.92,.53),Vector2(.92,.7),Vector2(.74,.75)],Color("c89863"))
-	_line([Vector2(.36,.64),Vector2(.64,.65)],Color("8a633f"),1.0)
+	# Frosted panes behind the tabby. The two thin edges suggest a recessed print.
+	_box(.06, .047, .88, .748, Color("ddd9cb"))
+	_box(.068, .053, .864, .732, Color("465767"))
+	_box(.077, .064, .848, .714, Color("8eb0bd"))
+	_poly([Vector2(.077, .25), Vector2(.53, .167), Vector2(.925, .276), Vector2(.925, .45), Vector2(.077, .45)], Color("dce5df"))
+	_box(.343, .064, .036, .337, CREAM)
+	_box(.077, .184, .848, .025, CREAM)
+	_box(.077, .346, .848, .034, WHITE)
+	_box(.077, .38, .848, .398, Color("855446"))
+	_ellipse(_p(.493, .69), _cell.size * Vector2(.408, .075), Color("563b38"))
+	_poly([Vector2(.103, .476), Vector2(.245, .39), Vector2(.765, .393), Vector2(.899, .482), Vector2(.795, .589), Vector2(.22, .587)], Color("563d32"))
+	var stripe := Color("57676f")
+	var coat := Color("9fa8aa")
+	_ellipse(_p(.411, .438), _cell.size * Vector2(.245, .153), coat)
+	for i: int in range(3):
+		var x := .251 + float(i) * .068
+		var y := .292 + float((2-i) * (2-i)) * .009
+		_poly([Vector2(x, y), Vector2(x + .041, y - .01), Vector2(x + .025, y + .08)], stripe)
+	_ellipse(_p(.603, .489), _cell.size * Vector2(.143, .057), RED)
+	_dot(.61, .534, .029, GOLD)
+	_dot(.601, .527, .008, WHITE)
+	face(_p(.61, .385), _cell.size.x * .455, INK, true, Color("c3c8c5"))
+	for side: float in [-1.0, 1.0]:
+		_poly([Vector2(.61 + side * .151, .236), Vector2(.61 + side * .147, .302), Vector2(.61 + side * .094, .283)], Color("ce8f81"))
+	for x: float in [.557, .61, .663]:
+		_poly([Vector2(x - .019, .274), Vector2(x, .335), Vector2(x + .019, .274)], stripe)
+	# Corrugated carton with a strip of packing tape and a curled tail over the lip.
+	_poly([Vector2(.103, .476), Vector2(.232, .561), Vector2(.241, .739), Vector2(.111, .664)], Color("ac7449"))
+	_poly([Vector2(.776, .566), Vector2(.899, .482), Vector2(.889, .679), Vector2(.772, .748)], Color("bd8656"))
+	_poly([Vector2(.232, .561), Vector2(.776, .566), Vector2(.772, .748), Vector2(.241, .739)], Color("dfb379"))
+	_box(.449, .567, .077, .175, Color("edd19c"))
+	_line([Vector2(.103, .476), Vector2(.232, .561), Vector2(.776, .566), Vector2(.899, .482)], Color("ffe5b7"), 3.0)
+	draw_arc(_p(.326, .581), _cell.size.x * .094, PI * .34, PI * 1.75, 22, stripe, 18.0, true)
+	for i: int in range(3):
+		var a := PI * (.53 + float(i) * .427)
+		draw_arc(_p(.326, .581), _cell.size.x * .094, a, a + .51, 6, coat, 18.0, true)
+	for x: float in [.56, .703]:
+		_ellipse(_p(x, .566), _cell.size * Vector2(.06, .049), Color("f5eee3"))
+		for dx: float in [-.017, .017]:
+			_line([Vector2(x + dx, .594), Vector2(x + dx, .611)], Color("998c82"), 1.7)
 	_label("BOX = CAT",.5,.86,.046,.83,BLUE,1.0,.075,1)
 	_label("RENT: ONE TUNA",.5,.947,.018,.72,BLUE,.7,.07,1)
 
@@ -494,13 +602,35 @@ func _postcard() -> void:
 func _recipe() -> void:
 	_begin(&"recipe", CREAM)
 	_line([Vector2(.045,.06),Vector2(.955,.06)],RED,2.2)
-	_label("GINGER COOKIES",.07,.12,.085,.85,RED,.75,.075)
+	# Leave a gap for the square magnet, slightly to the right of centre.
+	_label("GINGER", .073, .12, .085, .325, RED, .75, .075)
+	_label("COOKIES", .625, .12, .085, .326, RED, .75, .075)
 	var lines: Array[String] = ["200 G FLOUR", "100 G BUTTER", "75 G SUGAR", "1 EGG + 2 TSP GINGER", "180 C / 12 MIN", "MAKES 18. OR 12 BIG ONES."]
 	for i: int in range(6):
-		_label(lines[i],.08,.29+float(i)*.105,.04,.82,INK,.85,.065)
+		var y := .29 + float(i) * .105
+		_box(.045, y + .058, .91, .004, Color(TEAL, .19))
+		_label(lines[i], .08, y, .04, .82, INK, .85, .065)
+	# Doodle of icing on a toasted biscuit and a star cut from the same dough.
+	var biscuit := _p(.736, .342)
+	var size := _cell.size.y * .104
+	draw_circle(biscuit + Vector2(1, 3), size, Color("99532c"), true, -1.0, true)
+	draw_circle(biscuit, size, Color("c37d45"), true, -1.0, true)
+	draw_arc(biscuit, size * .84, 0.0, TAU, 25, WHITE, 2.0, true)
+	for i: int in range(6):
+		var arm := Vector2.from_angle(float(i) * PI / 3.0 - .24) * size
+		draw_line(biscuit, biscuit + arm * .69, WHITE, 2.4, true)
+		draw_circle(biscuit + arm * .58, 3.1, WHITE, true, -1.0, true)
+	var star := _p(.842, .412)
+	_star(star + Vector2(1, 3), size * 1.37, Color("894931"))
+	_star(star, size * 1.37, Color("d89150"))
+	_star(star, size * .93, WHITE)
+	_dot(.842, .412, .023, RED)
+	# A broken ring left by a mug.
 	for i: int in range(7):
-		draw_arc(_p(.79,.63)+Vector2(_rng.randf_range(-1.5,1.5),_rng.randf_range(-1.5,1.5)),_cell.size.y*.22+float(i)*.4,.2,TAU-.35,64,Color(.43,.27,.12,.055),1.4,true)
-	_dot(.91,.83,.009,Color(.43,.27,.12,.12))
+		var shift := Vector2(_rng.randf_range(-1.5, 1.5), _rng.randf_range(-1.5, 1.5))
+		draw_arc(_p(.79, .63) + shift, _cell.size.y * .22 + float(i) * .4, .2 + shift.x * .24, TAU - .35 + shift.y * .39, 64, Color(.43, .27, .12, .075), 1.6, true)
+	_dot(.91, .83, .013, Color(.43, .27, .12, .21))
+	_dot(.931, .807, .007, Color(.43, .27, .12, .17))
 	_label("MUM'S / KEEP THIS ONE",.08,.94,.018,.77,RED,.8,.065)
 
 func _jar(key: StringName, title: String) -> void:

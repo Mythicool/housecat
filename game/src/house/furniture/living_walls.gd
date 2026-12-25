@@ -21,9 +21,21 @@ static func picture(k: Kit, at: Transform3D, art: int, size: Vector2, frame: Var
 	if mount > 0.0:                    # the cut edge of the mount
 		for e: Array in [[Vector3(size.x + 0.006, 0.003, 0.002), Vector3(0, s.y + 0.0015, -0.0082)], [Vector3(size.x + 0.006, 0.003, 0.002), Vector3(0, -s.y - 0.0015, -0.0082)], [Vector3(0.003, size.y, 0.002), Vector3(s.x + 0.0015, 0, -0.0082)], [Vector3(0.003, size.y, 0.002), Vector3(-s.x - 0.0015, 0, -0.0082)]]:
 			k.box(e[0], e[1], Mats.of("paper", Color(0.98, 0.97, 0.94)), 0.0)
+	# A clockwise path puts the moulding outside the mount when the art faces -Z.
 	var ring := [Vector3(-o.x, o.y, 0), Vector3(o.x, o.y, 0), Vector3(o.x, -o.y, 0), Vector3(-o.x, -o.y, 0)]
-	ring.reverse()
-	k.trim([[wide, 0.0], [wide, 0.016], [wide * 0.8, 0.021], [wide * 0.35, 0.018], [0.002, 0.013], [0.0, 0.008]], ring, Vector3(0, 0, -1), frame, true, 0.0015)
+	if art == 2:
+		# A hollow between two gilded beads, with a raised flower at each mitre.
+		k.trim([[wide, 0.0], [wide, 0.020], [0.031, 0.024], [0.028, 0.024], [0.025, 0.018],
+			[0.021, 0.015], [0.015, 0.014], [0.009, 0.016], [0.007, 0.020], [0.004, 0.020],
+			[0.002, 0.016], [0.0, 0.011], [0.0, 0.008]], ring, Vector3.FORWARD, frame, true, 0.0009)
+		for corner: Vector3 in ring:
+			var c := corner + corner.sign() * 0.017 + Vector3.FORWARD * 0.016
+			k.sphere(Vector3(0.0045, 0.0045, 0.0035), c + Vector3.FORWARD * 0.002, frame, 8)
+			for i in 6:
+				var turn := Basis(Vector3.BACK, TAU * i / 6.0)
+				k.sphere(Vector3(0.005, 0.0028, 0.0028), Transform3D(turn, c + turn.x * 0.007), frame, 8)
+	else:
+		k.trim([[wide, 0.0], [wide, 0.016], [wide * 0.8, 0.021], [wide * 0.35, 0.018], [0.002, 0.013], [0.0, 0.008]], ring, Vector3.FORWARD, frame, true, 0.0015)
 	k.frame = old
 
 

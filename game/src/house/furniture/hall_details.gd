@@ -72,21 +72,135 @@ static func walls(root: Node3D) -> void:
 	P.solid(root, f, Vector3(-0.175, 1.365, 0), Vector3(0.175, 1.555, 0.019), &"wood", Mats.color("oak"))
 
 
+const SNOW := Color("f3ead5")
+const SHADE := Color("aec5c3")
+const FIR := Color("284743")
+const INK := Color("233539")
+const RED := Color("ae5140")
+
+
 static func _picture(k: Kit, f: Transform3D, index: int) -> void:
-	for x: float in [-0.16, 0.16]:
-		k.box(Vector3(0.020, 0.44, 0.025), f * Vector3(x, 0, 0.0125), P.m(k, &"walnut"))
-	for y: float in [-0.21, 0.21]:
-		k.box(Vector3(0.30, 0.020, 0.025), f * Vector3(0, y, 0.0125), P.m(k, &"walnut"))
-	k.box(Vector3(0.30, 0.40, 0.008), f * Vector3(0, 0, 0.009), P.m(k, &"paper", P.CREAM))
-	k.box(Vector3(0.234, 0.306, 0.001), f * Vector3(0, 0, 0.014), P.m(k, &"paper", Color("a7b7b0")), 0.0002)
-	# Geometric cut-paper landscapes are permanently mounted art, with no external image files.
-	for hill in 3:
-		var y := -0.075 + hill * 0.048
-		k.extrude([Vector2(-0.115, -0.151), Vector2(0.115, -0.151), Vector2(0.115, y), Vector2(0.05 - index * 0.03, y + 0.07), Vector2(-0.035, y + 0.035), Vector2(-0.115, y + 0.06)], 0.0008, f * Kit.put(0, 0, 0.015 + hill * 0.001), P.m(k, &"paper", [Color("8a998a"), Color("677c70"), Color("445d52")][hill]), 0.0)
-	for tree in 3:
-		var x := -0.08 + tree * 0.072
-		var y := -0.04 + tree * 0.023
-		k.extrude([Vector2(x - 0.018, y - 0.065), Vector2(x + 0.018, y - 0.065), Vector2(x, y + 0.015)], 0.0008, f * Kit.put(0, 0, 0.019), P.m(k, &"paper", Color("344a3f")), 0.0)
+	var wall := k.frame
+	k.frame = wall * f
+	# Mitred walnut returns all the way to the plaster. A stepped inner lip
+	# holds the bevel-cut mount in front of the raised paper silhouettes.
+	var frame := [Vector3(0.15, -0.20, 0), Vector3(0.15, 0.20, 0),
+			Vector3(-0.15, 0.20, 0), Vector3(-0.15, -0.20, 0)]
+	k.trim([[0.020, -0.032], [0.020, 0.019], [0.017, 0.023], [0.013, 0.023],
+			[0.010, 0.019], [0.006, 0.018], [0.003, 0.021], [0, 0.021], [0, 0.015]],
+			frame, Vector3.BACK, P.m(k, &"walnut"), true, 0.0007)
+	var mount := [Vector3(0.113, -0.149, 0), Vector3(0.113, 0.149, 0),
+			Vector3(-0.113, 0.149, 0), Vector3(-0.113, -0.149, 0)]
+	k.trim([[0.053, 0.017], [0.004, 0.017], [0, 0.013], [0, -0.001]],
+			mount, Vector3.BACK, P.m(k, &"paper", P.CREAM), true, 0.0002)
+	k.trim([[0.009, 0.0172], [0.008, 0.0172]], mount, Vector3.BACK, P.m(k, &"paper", Color("aa8754")), true)
+	k.box(Vector3(0.31, 0.41, 0.007), Vector3(0, 0, -0.0035), P.m(k, &"paper", Color("79999a")), 0.0)
+	_village(k, index)
+	k.frame = wall
+
+
+## Paper patterns in millimetres, measured from the centre of the mount.
+## Only the cut edges need thickness. The little pasted details are flat.
+static func _cut(k: Kit, xy: Array, z: float, color: Color, at := Vector2.ZERO, scale := 1.0) -> void:
+	var edge := []
+	for i in range(0, xy.size(), 2):
+		edge.append((at + Vector2(xy[i], xy[i + 1]) * scale) * 0.001)
+	k.extrude(edge, 0.00048, Vector3(0, 0, z * 0.001), P.m(k, &"paper", color), 0.00006)
+
+
+static func _patch(k: Kit, x: float, y: float, w: float, h: float, z: float, color: Color) -> void:
+	var p := Vector3(x - w * 0.5, y + h * 0.5, z) * 0.001
+	var right := Vector3.RIGHT * w * 0.001
+	var down := Vector3.DOWN * h * 0.001
+	k.quad(p, p + right, p + right + down, p + down, P.m(k, &"paper", color))
+
+
+## Three views of the same winter walk. The distant ridge and the snowbank
+## leave each print at the height where they enter the next.
+static func _village(k: Kit, index: int) -> void:
+	if index == 1:
+		var moon := []
+		for i in 28: moon.append(Vector2(-0.024, 0.093) + Vector2.from_angle(TAU * i / 28.0) * 0.028)
+		k.extrude(moon, 0.0005, Vector3(0, 0, 0.0007), P.m(k, &"paper", Color("ffe2a4")), 0.00006)
+	for i in 16:
+		var x := (i * 71 + 29 * index) % 208 - 104
+		var y := (i * 43 + 17 * index) % 106 + 34
+		if index == 1 and Vector2(x + 24, y - 93).length() < 34: continue
+		var size := 1.6 + i % 3
+		_patch(k, x, y, size, size, 1.1, SNOW)
+	var cloud := Vector2(-64 + 60 * index, 97 - 23 * (index % 2))
+	_cut(k, [-50, 0, -36, 4, -25, 4, -10, 10, 6, 9, 17, 4, 34, 3, 52, -1], 1.5, SHADE, cloud)
+	var rise := 6 if index == 1 else 0
+	var ridge := [10, 32, 5, 39]
+	_cut(k, [-116, -152, 116, -152, 116, ridge[index + 1] - rise, 67, 26, 44, 47 - index * 9,
+			5, 23, -29, 35, -64, 16 + index * 9, -116, ridge[index] - rise], 2.1, Color("627f7b"))
+	for i in 6:
+		_pine(k, Vector2(-99 + i * 39, -31), 39 + (i * 19 + index * 17) % 45, 2.7, Color("46635e"))
+	_cut(k, [-116, -152, 116, -152, 116, -19 - rise, 54, -10, 4, -24, -61, -28, -116, -19 - rise], 3.5, SHADE)
+	match index:
+		0:
+			_cottage(k, Vector2(37, -54), 0.73, RED)
+			_pine(k, Vector2(-27, -74), 108, 7.6, Color("375953"))
+			_pine(k, Vector2(-75, -83), 177, 8.2, FIR)
+		1:
+			_cottage(k, Vector2(4, -58), 1.16, RED)
+			_pine(k, Vector2(-75, -74), 120, 7.8, FIR)
+			_pine(k, Vector2(91, -70), 80, 8.3, FIR)
+		2:
+			_cottage(k, Vector2(-51, -60), 0.68, Color("546963"))
+			_pine(k, Vector2(26, -58), 92, 7.6, Color("375953"))
+			_pine(k, Vector2(79, -77), 185, 8.2, FIR)
+	var bank := [-76, -35, -56, -70]
+	_cut(k, [-116, -152, 116, -152, 116, bank[index + 1] - rise, 60, -47, 5, -53, -48, -57,
+			-116, bank[index] - rise], 9.0, SNOW)
+	if index == 1:
+		_cut(k, [-12, -53, 2, -53, 35, -81, 27, -94, -9, -115, -2, -130,
+				36, -152, -46, -152, -55, -130, -40, -110, 9, -87, 11, -78], 9.7, SHADE)
+		# A little grey cat sits beside the bend in the lane.
+		_cut(k, [-11, 0, -13, 7, -9, 15, -4, 20, -6, 25, -5, 34, 0, 30, 6, 30,
+				11, 34, 10, 24, 7, 20, 9, 3, 12, 0], 10.4, INK, Vector2(-73, -115))
+		_cut(k, [-80, -112, -93, -111, -98, -103, -96, -98, -100, -96, -104, -104,
+				-101, -113, -91, -117, -78, -116], 11.0, INK)
+	else:
+		var side := 1.0 if index == 0 else -1.0
+		_cut(k, [-115, -152, 115, -152, 115, -91, 56, -103, -33, -112, -115, -82], 9.7, SHADE)
+		for i in 6:
+			var x := side * (13 + 19 * i)
+			_patch(k, x, -108 + i * 2, 6, 32, 10.3, FIR)
+			_patch(k, x, -92 + i * 2, 8, 3, 10.4, SNOW)
+		_cut(k, [0, -100, 115 * side, -88, 115 * side, -93, 0, -105], 11.0, FIR)
+		if index == 2:
+			# The red-breasted visitor from the garden.
+			_cut(k, [-65, -94, -70, -82, -67, -75, -56, -74, -46, -79, -54, -81,
+					-58, -93], 11.5, RED)
+			_cut(k, [-97, -86, -75, -81, -68, -72, -59, -72, -55, -77, -64, -80,
+					-68, -89], 12.1, INK)
+
+
+static func _pine(k: Kit, at: Vector2, height: float, z: float, color: Color) -> void:
+	var scale := height * 0.01
+	_cut(k, [-2, 0, 2, 0, 2, 14, 22, 12, 10, 37, 18, 35, 6, 59, 11, 57, 0, 100,
+			-13, 54, -7, 57, -19, 32, -11, 35, -22, 11, -2, 14], z, color, at, scale)
+	if height < 90: return
+	_cut(k, [0, 100, -13, 54, -3, 66, 1, 62, 5, 68, 11, 57], z + 0.55, SNOW, at, scale)
+	_cut(k, [-19, 32, -11, 35, -4, 41, 6, 38, -1, 46, -11, 44], z + 0.55, SHADE, at, scale)
+
+
+static func _cottage(k: Kit, at: Vector2, scale: float, color: Color) -> void:
+	_cut(k, [-39, 0, 43, 0, 43, 53, 13, 80, -11, 80, -39, 53], 4.2, color, at, scale)
+	_cut(k, [16, 0, 43, 0, 43, 53, 16, 53], 4.8, color.darkened(0.30), at, scale)
+	_cut(k, [-14, 80, 14, 80, 48, 51, 16, 51], 5.4, INK, at, scale)
+	_cut(k, [16, 74, 16, 92, 25, 92, 25, 67], 6.0, color, at, scale)
+	_cut(k, [-45, 52, -12, 85, 17, 85, 49, 54, 46, 50, 14, 78, -9, 78, -42, 47],
+			6.6, SNOW, at, scale)
+	_cut(k, [-16, 0, -3, 0, -3, 22, -16, 22], 5.0, FIR, at, scale)
+	for xy: Vector2 in [Vector2(-28, 14), Vector2(6, 14), Vector2(-28, 39), Vector2(6, 39),
+			Vector2(-11, 64), Vector2(30, 37), Vector2(30, 14)]:
+		var p := at + xy * scale
+		_patch(k, p.x, p.y, 11 * scale, 14 * scale, 5.7, INK)
+		_patch(k, p.x, p.y, 8 * scale, 11 * scale, 6.1, Color("ffd185"))
+		_patch(k, p.x, p.y, 1.4 * scale, 12 * scale, 6.5, INK)
+		_patch(k, p.x, p.y - 7 * scale, 13 * scale, 2 * scale, 6.5, SNOW)
 
 
 static func umbrella_stand(root: Node3D) -> void:
