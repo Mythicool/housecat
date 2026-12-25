@@ -1,5 +1,11 @@
 # Diary (newest first)
 
+## 2026-12-24, 22:40, the queue reviewed
+- Two reviewers and two sceptics (all Claude) read the tools of the evening. Six faults of the queue were real, all are repaired, each has a check in `tools/t_turn.sh` (24 ok).
+- The dangerous one: when the queue does not answer, for example for lack of memory, all waiting tests would have begun at once. Now such a test ends after ten minutes with "NOT played".
+- Others: a place was given back without looking whose it was, Windows uses process numbers again, a copy of a commit that was begun and never finished stopped everybody for 200 s, a speed test looked only once.
+- Decision: four games at once. A fifth made nothing faster and cost 4 GB of page file.
+
 ## 2026-12-24, H7 the pet camera
 - Three small white cameras (shelf in the living room, refrigerator, hall) look down on everything. They sleep until something happens, then the one that sees the cat best takes ten small pictures, four in a second. Six films a day at most, a better one takes the place of the weakest. A nose, a wall and the flight of the camera itself are films too.
 - In the evening Robin sits on the sofa with toast and looks at them: laughs, stops laughing, turns the head slowly to the cat. "DELETE that!" at a fall of their own, "It was YOU!" at a crime that nobody had seen (half of the points once more). The cat can sit in the picture, switch it off (once "No. Again.", then Robin gives up), or look at the films itself (`use` before the television).
