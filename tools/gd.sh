@@ -12,8 +12,8 @@ export SHOT_DIR="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$SHOT_DIR"; LOG="$SHOT_DIR
 play() {      # starts the game and watches its log. R is the exit code, error, or shapes: without a window the game cannot make the bodies, it needs the finished ones in user://cache
   local L= HALF= PID T1=$SECONDS; R=0; : > "$LOG"; exec 7< "$LOG"
   $([ -z "$QUIET" ] && echo "nice -n 10") timeout -k 2 "$S" ${CRASH:+python -S "$ROOT/tools/crash.py"} "$GDEXE" $STEPS --path "$GAME" "$@" > "$LOG" 2>&1 & PID=$!
-  while kill -0 $PID 2>/dev/null; do      # reads only what is new in the log and starts one small program per second, not five
-    sleep 1
+  while kill -0 $PID 2>/dev/null; do      # reads only what is new in the log and starts no program for it
+    nap 1
     while IFS= read -r -u 7 L || { HALF="$HALF$L"; false; }; do
       L="$HALF$L"; HALF=
       case "$L" in
@@ -29,7 +29,7 @@ play() {      # starts the game and watches its log. R is the exit code, error, 
 }
 play "$@"
 if [ "$R" = shapes ] && [ -n "$BLIND" ]; then      # a test with an empty cat proves nothing
-  if ! mkdir "$SHAPES" 2>/dev/null; then echo "(the cache has no finished bodies for this version of the game, another test makes them now)"; for i in {1..50}; do [ -d "$SHAPES" ] || break; sleep 2; done; rmdir "$SHAPES" 2>/dev/null; play "$@"; fi
+  if ! mkdir "$SHAPES" 2>/dev/null; then echo "(the cache has no finished bodies for this version of the game, another test makes them now)"; for i in {1..50}; do [ -d "$SHAPES" ] || break; nap 2; done; rmdir "$SHAPES" 2>/dev/null; play "$@"; fi
   if [ "$R" = shapes ]; then echo "(the cache has no finished bodies for this version of the game: this test runs with a window, that makes them)"
     mkdir "$SHAPES" 2>/dev/null; MAKES=1; STEPS="--fixed-fps ${FPS:-60}"; [ -n "$TURN" ] && echo 2900 > "$TURNS/$TURN/need"; play "$@"; fi
 fi

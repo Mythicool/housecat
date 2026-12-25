@@ -476,6 +476,7 @@ func _wet() -> void:
 	Spills.pour(&"water", at, 0.2, Vector3.ZERO, false)
 	await wait(4)
 	var list := get_tree().get_nodes_in_group(&"mess").filter(func(n: Node) -> bool: return n is Puddle and (n as Puddle).kind == &"water")
+	list.sort_custom(func(a: Puddle, b: Puddle) -> bool: return a.global_position.distance_to(at) < b.global_position.distance_to(at))      # the vase of the part before has left one, too
 	var p: Puddle = list[0]
 	p._dry = 0.98
 	Spills.pour(&"water", at, 0.2, Vector3.ZERO, false)

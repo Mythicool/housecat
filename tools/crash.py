@@ -36,89 +36,98 @@ def main():
     line = subprocess.list2cmdline(sys.argv[1:])
     s, i = Startup(), Info()
     s.cb = ctypes.sizeof(s)
-    if not K.CreateProcessW(None, ctypes.create_unicode_buffer(line), None, None, True, 2, None, None, ctypes.byref(s), ctypes.byref(i)):
+    if not K.CreateProcessW(None, ctypes.create_unicode_buffer(line), None, None, True, 1, None, None, ctypes.byref(s), ctypes.byref(i)):
         sys.exit("crash.py: the program does not start (%d)" % ctypes.get_last_error())
-    mods, threads, told, ready = {}, {}, [], False
+    procs, code = {}, 0          # the console program of Godot is only a small one that starts the real one: all children are watched
 
-    def where(a):
-        b = max((m for m in mods if m <= a), default=None)
-        if b is None or a - b > 0x20000000:
-            return "%x" % a
-        name = ""
-        if ready:
-            y, off = Symbol(), Q()
-            y.size, y.max = 88, 299
-            if D.SymFromAddrW(i.process, a, ctypes.byref(off), ctypes.byref(y)) and off.value < 0x4000:
-                name = "  " + y.name + "+%x" % off.value
-        return "%s+%x%s" % (os.path.basename(mods[b]), a - b, name)
+    class Proc:
+        def __init__(self, h, name):
+            self.h, self.name, self.mods, self.threads, self.told, self.ready, self.first = h, name, {}, {}, [], False, True
 
-    def name_of(h, tid):
+        def where(self, a):
+            b = max((m for m in self.mods if m <= a), default=None)
+            if b is None or a - b > 0x20000000:
+                return "%x" % a
+            name = ""
+            if self.ready:
+                y, off = Symbol(), Q()
+                y.size, y.max = 88, 299
+                if D.SymFromAddrW(self.h, a, ctypes.byref(off), ctypes.byref(y)) and off.value < 0x4000:
+                    name = "  " + y.name + "+%x" % off.value
+            return "%s+%x%s" % (os.path.basename(self.mods[b]), a - b, name)
+
+        def stack(self, h):
+            raw = ctypes.create_string_buffer(1232 + 16)
+            at = (ctypes.addressof(raw) + 15) & ~15
+            ctypes.c_ulong.from_address(at + 0x30).value = 0x10000B
+            if not K.GetThreadContext(h, at):
+                return ["(no context, %d)" % ctypes.get_last_error()]
+            q = lambda o: Q.from_address(at + o).value
+            f = (Q * 40)()          # STACKFRAME64: AddrPC, AddrReturn, AddrFrame, AddrStack, .. each one offset, segment, mode (3 = flat)
+            for n, o in ((0, 0xF8), (4, 0xA0), (6, 0x98)):
+                f[n], f[n + 1] = q(o), 3 << 32
+            out = []
+            for _ in range(28):
+                if not D.StackWalk64(0x8664, self.h, h, f, at, None, D.SymFunctionTableAccess64, D.SymGetModuleBase64, None) or not f[0]:
+                    break
+                out.append(self.where(f[0]))
+            return out
+
+        def tell(self, tid, x, u):
+            if not self.ready:
+                D.SymSetOptions(0x10 | 0x4 | 0x2)
+                self.ready = bool(D.SymInitializeW(self.h, None, True))
+            n, h, start = self.threads.get(tid, ("?", None, 0))
+            kind = {0: "reads", 1: "writes", 8: "runs"}.get(u[4], "?")
+            self.told.append("%x %s %x at %s\n   thread %d %s '%s' started at %s, %d threads alive\n      %s" % (x, kind, u[5], self.where(u[2]), tid, n, name_of(h) if h else "", self.where(start) if start else "-", len(self.threads), "\n      ".join(self.stack(h)) if h else ""))
+
+    def name_of(h):
         t = w.LPWSTR()
         return (t.value or "") if K.GetThreadDescription(h, ctypes.byref(t)) >= 0 else ""
 
-    def stack(h):
-        raw = ctypes.create_string_buffer(1232 + 16)
-        at = (ctypes.addressof(raw) + 15) & ~15
-        ctx = (ctypes.c_char * 1232).from_address(at)
-        ctypes.c_ulong.from_address(at + 0x30).value = 0x10000B
-        if not K.GetThreadContext(h, at):
-            return ["(no context, %d)" % ctypes.get_last_error()]
-        q = lambda o: Q.from_address(at + o).value
-        f = (Q * 40)()          # STACKFRAME64: AddrPC, AddrReturn, AddrFrame, AddrStack, .. each one offset, segment, mode (3 = flat)
-        for n, o in ((0, 0xF8), (4, 0xA0), (6, 0x98)):
-            f[n], f[n + 1] = q(o), 3 << 32
-        out, _ = [], ctx
-        for _ in range(28):
-            if not D.StackWalk64(0x8664, i.process, h, f, at, None, D.SymFunctionTableAccess64, D.SymGetModuleBase64, None) or not f[0]:
-                break
-            out.append(where(f[0]))
-        return out
+    def file_name(h):
+        b = ctypes.create_unicode_buffer(400)
+        K.GetFinalPathNameByHandleW(h, b, 400, 0)
+        K.CloseHandle(h)
+        return b.value
 
-    e, code, first = Event(), 0, True
+    e, crashed = Event(), False
     while K.WaitForDebugEvent(ctypes.byref(e), 0xFFFFFFFF):
-        go, u = 0x00010002, e.u
-        if e.code == 3:          # the program itself
-            mods[u[3]] = sys.argv[1]
-            threads[e.tid] = ("first thread", w.HANDLE(u[2]), 0)
-            i.process = w.HANDLE(u[1])
-            K.CloseHandle(w.HANDLE(u[0]))
+        go, u, o = 0x00010002, e.u, procs.get(e.pid)
+        if e.code == 3:          # a program begins
+            o = procs[e.pid] = Proc(w.HANDLE(u[1]), file_name(w.HANDLE(u[0])))
+            o.mods[u[3]] = o.name
+            o.threads[e.tid] = ("first thread", w.HANDLE(u[2]), 0)
         elif e.code == 2:
-            threads[e.tid] = ("", w.HANDLE(u[0]), u[2])
+            o.threads[e.tid] = ("", w.HANDLE(u[0]), u[2])
         elif e.code == 4:
-            threads.pop(e.tid, None)
+            o.threads.pop(e.tid, None)
         elif e.code == 6:
-            b = ctypes.create_unicode_buffer(400)
-            K.GetFinalPathNameByHandleW(w.HANDLE(u[0]), b, 400, 0)
-            mods[u[1]] = b.value
-            K.CloseHandle(w.HANDLE(u[0]))
+            o.mods[u[1]] = file_name(w.HANDLE(u[0]))
         elif e.code == 7:
-            mods[u[0]] = mods.get(u[0], "?") + " (unloaded)"
+            o.mods[u[0]] = o.mods.get(u[0], "?") + " (unloaded)"
         elif e.code == 1:
             x = u[0] & 0xFFFFFFFF
             go = 0x80010001
-            if x == 0x80000003 and first:
-                go, first = 0x00010002, False
-            elif x in (0xC0000005, 0xC000001D, 0xC0000409, 0xC0000374, 0xC00000FD, 0xC0000094) and len(told) < 6:
-                if not ready:
-                    D.SymSetOptions(0x10 | 0x4 | 0x2)
-                    ready = bool(D.SymInitializeW(i.process, None, True))
-                n, h, start = threads.get(e.tid, ("?", None, 0))
-                kind = {0: "reads", 1: "writes", 8: "runs"}.get(u[4], "?")
-                told.append("%x %s %x at %s\n   thread %d %s '%s' started at %s, %d threads alive\n      %s" % (x, kind, u[5], where(u[2]), e.tid, n, name_of(h, e.tid) if h else "", where(start) if start else "-", len(threads), "\n      ".join(stack(h)) if h else ""))
+            if x == 0x80000003 and o.first:
+                go, o.first = 0x00010002, False
+            elif x in (0xC0000005, 0xC000001D, 0xC0000409, 0xC0000374, 0xC00000FD, 0xC0000094) and len(o.told) < 6:
+                o.tell(e.tid, x, u)
         elif e.code == 5:
-            code = u[0] & 0xFFFFFFFF
-            K.ContinueDebugEvent(e.pid, e.tid, go)
-            break
+            c = u[0] & 0xFFFFFFFF
+            if e.pid == i.pid:
+                code = c
+            if c >= 0xC0000000:
+                crashed = True
+                print("CRASH of %s, exit code %x" % (os.path.basename(o.name), c))
+                for t in o.told:
+                    print("  " + t)
+                sys.stdout.flush()
+            procs.pop(e.pid)
         K.ContinueDebugEvent(e.pid, e.tid, go)
-    if code >= 0xC0000000 or code in (3, 139):
-        print("CRASH, exit code %x" % code)
-        for t in told:
-            print("  " + t)
-        if not told:
-            print("  alive at the end: " + ", ".join("%s %s" % (t, n) for t, (n, _, _) in threads.items()))
-        sys.stdout.flush()
-        os._exit(139)
-    os._exit(code & 0xFF)
+        if not procs:
+            break
+    os._exit(139 if crashed else code & 0xFF)
 
 
 main()

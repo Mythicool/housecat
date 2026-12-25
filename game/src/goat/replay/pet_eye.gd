@@ -18,7 +18,8 @@ var _mat := ShaderMaterial.new()
 var _dots := Dots.new()
 var _env: Environment
 var _next := 0
-var _busy: Array[Callable] = []  ## films that wait for their pictures: one for each picture of the game
+static var _jobs: Array[int] = []          ## films that are being cut on another core
+static var _shut := false                  ## the house is going, no more films
 
 
 ## Number and time, in the letters that such cameras have: 5 x 7 points.
@@ -46,6 +47,7 @@ class Dots extends Control:
 
 
 func _ready() -> void:
+	_shut = false
 	name = "Eye"
 	var root := get_tree().root
 	_strip.disable_3d = true
@@ -120,9 +122,27 @@ func read(places: Array, path: String, done: Callable) -> bool:
 	var t := RenderingServer.texture_get_rd_texture(_strip.get_texture().get_rid())
 	if not t.is_valid(): return false
 	var size := _strip.size
-	return rd.texture_get_data_async(t, 0, func(d: PackedByteArray) -> void:
-		if d.size() != size.x * size.y * 4: return
-		WorkerThreadPool.add_task(_cut.bind(d, size, places, path, done), false, "a film of a pet camera")) == OK
+	return rd.texture_get_data_async(t, 0, PetEye._arrived.bind(size, places, path, done)) == OK
+
+
+static func _arrived(d: PackedByteArray, size: Vector2i, places: Array, path: String, done: Callable) -> void:
+	if _shut or d.size() != size.x * size.y * 4: return
+	_tidy(false)
+	_jobs.append(WorkerThreadPool.add_task(PetEye._cut.bind(d, size, places, path, done), false, "a film of a pet camera"))
+
+
+## Forgets the films that are finished. all: waits for the others, too.
+static func _tidy(all: bool) -> void:
+	for j: int in _jobs.duplicate():
+		if not all and not WorkerThreadPool.is_task_completed(j): continue
+		WorkerThreadPool.wait_for_task_completion(j)
+		_jobs.erase(j)
+
+
+## A film that is still being cut when the program ends meets scripts that are not there any more, and the program crashes without a word (exit 139).
+func _exit_tree() -> void:
+	_shut = true
+	_tidy(true)
 
 
 static func _cut(d: PackedByteArray, size: Vector2i, places: Array, path: String, done: Callable) -> void:

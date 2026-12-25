@@ -49,7 +49,8 @@ E
 For each sheet: does one understand the joke without a word? What looks wrong or broken (row and column)? What is not funny, and the one change that would help most? At most 180 words for each sheet." "${F[@]}" >> "$J/gem.md" 2>&1; fi
   fi
   [ -n "$WHY" ] && wait $WHY; cat "$J/why.md" "$J/gem.md" >> "$A" 2>/dev/null
-  mv "$A" "$J/answer.md"; echo "done" > "$J/state"; }
+  mv "$A" "$J/answer.md"; echo "done" > "$J/state"
+  { read -r OUT < "$J/out"; } 2>/dev/null; if [ -n "$OUT" ]; then { cat "$J/head"; echo; cat "$J/answer.md"; } > "$OUT.new" && mv "$OUT.new" "$OUT"; fi; }
 for X in "$D"/*/state; do S=; { read -r S < "$X"; } 2>/dev/null; case "$S" in taken|running) echo "ended in the middle" > "$X";; esac; done      # jobs of a desk that was killed
 T0=$SECONDS; echo "the desk is open ($$)"
 while [ ! -f "$D/stop" ] && [ $((SECONDS-T0)) -lt 36000 ]; do
@@ -57,6 +58,6 @@ while [ ! -f "$D/stop" ] && [ $((SECONDS-T0)) -lt 36000 ]; do
     [ "$(jobs -rp | wc -l)" -ge "${DESK_HANDS:-7}" ] && break
     if [[ $J == *_ALL* ]]; then N=0; for X in "$D"/*_ALL*/state; do S=; { read -r S < "$X"; } 2>/dev/null; [ "$S" = taken ] || [ "$S" = running ] && N=$((N+1)); done; [ $N -ge "${DESK_OLD:-4}" ] && continue; fi      # the old tests leave hands for the others
     echo taken > "$J/state"; work "$J" & done
-  sleep 4
+  nap 4
 done; wait; P=; { read -r P < "$D/pid"; } 2>/dev/null; [ "$P" = $$ ] && rm -f "$D/pid"
 exit; }
