@@ -32,8 +32,8 @@ static func below() -> PackedVector3Array:
 	p[P.HIGH] = Vector3(0.26, 0.0, 0.0)
 	p[P.HEAD] = Vector3(-0.38, 0.0, 0.0)
 	for i in 2:
-		p[P.LEG + i] = Vector3(0.62 if i == 0 else 0.80, 0.16 if i == 0 else 0.10, 0.0)
-		p[P.KNEE + i] = Vector3(1.72 if i == 0 else 1.98, 0.42 if i == 0 else 0.36, 0.0)
+		p[P.LEG + i] = Vector3(0.95 if i == 0 else 1.12, 0.16 if i == 0 else 0.10, 0.0)
+		p[P.KNEE + i] = Vector3(1.56 if i == 0 else 1.98, -0.67 if i == 0 else -0.43, 0.0)          # so both soles stand flat on the floor
 		p[P.ARM + i] = Vector3(0.75, 0.35, 0.3)
 		p[P.FORE + i] = Vector3(1.15, 0.6, 0.0)
 		p[P.HAND + i] = Vector3(0.1, 0.0, 0.35)
@@ -62,6 +62,7 @@ func crawl_in() -> void:
 	down[P.TURN] = Vector3(-0.15, 0.0, 0.0)
 	down[P.LOW] = Vector3(-0.12, 0.0, 0.0)
 	for i in 2:
+		down[P.LEG + i].x += 0.74                # half upright: the thighs keep their angle to the floor
 		down[P.ARM + i] = Vector3(-0.55, 0.35, 0.0)
 		down[P.FORE + i] = Vector3(0.35, 0.5, 0.0)
 	var full := below_base()
@@ -88,10 +89,11 @@ func crawl_out() -> void:
 	var full := below_base()
 	var up := below()
 	up[P.HIPS] = LIE + Vector3(0.0, 0.110, -0.16)
-	up[P.TURN] = Vector3(-0.35, 0.0, 0.0)
+	up[P.TURN] = Vector3(-0.20, 0.0, 0.0)
 	up[P.LOW] = Vector3(-0.30, 0.0, 0.0)
 	up[P.HIGH] = Vector3(-0.1, 0.0, 0.0)
 	for i in 2:
+		up[P.LEG + i].x += 0.79
 		up[P.ARM + i] = Vector3(-0.35, 0.40, 0.0)
 		up[P.FORE + i] = Vector3(0.4, 0.5, 0.0)
 	var low_ := P.stand()

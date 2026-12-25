@@ -321,7 +321,7 @@ func _finish() -> void:
 	if job and job.has_method(&"clean"): job.clean()
 	job = null
 	if is_instance_valid(he):
-		for i in 2: if he.hands.held[i]: he.hands.let_fall(i)
+		for i in 2: if he.hands.held[i]: he.drop_now(i)
 		he.hush_up()
 		he._cat_off_lap()
 		he.queue_free()

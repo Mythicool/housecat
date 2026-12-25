@@ -355,5 +355,5 @@ func _watch_gifts() -> void:
 func clean() -> void:
 	sits = false
 	if is_instance_valid(_hand): _hand.queue_free()
-	if is_instance_valid(mug) and is_instance_valid(he) and he.held("r") == mug: he.hands.let_fall(1)
+	if is_instance_valid(mug) and is_instance_valid(he) and he.held("r") == mug: he.drop_now(1)
 	if is_instance_valid(mug) and not mug.is_broken and mug.claimed_by == &"": mug.queue_free()

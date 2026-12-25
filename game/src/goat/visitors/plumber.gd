@@ -153,7 +153,7 @@ func _unpack(r: int) -> void:
 	Sfx.play(&"metal_l", BOX, -2.0, 0.8)
 	_rag = _cloth()
 	World.stage.add_child(_rag)
-	_rag.global_position = SPOT
+	_rag.global_position = _on_floor(SPOT)
 	he.crouch(34.0, 0.55)
 	he.reach("r", LOST + Vector3.UP * 0.05, &"down")
 	await v.wait(r, 0.9)
@@ -451,12 +451,17 @@ func _wrong() -> Vector3:
 		thing = null
 		he.hands.let_fall(1)
 		p.set_meta(&"tried_now", true)
-		he.get_tree().create_timer(5.0, false).timeout.connect(func() -> void: if is_instance_valid(p): p.remove_meta(&"tried_now"))
+		he.get_tree().create_timer(5.0, false).timeout.connect(_forget_tried.bind(p.get_instance_id()))
 		if tried.size() == 3 and not tried.has(&"said"):
 			tried[&"said"] = true
 			he.say(LINES.hired, &"laugh")
 		_to(&"feel")
 	return SPOT.lerp(_back_to, smoothstep(0.2, 0.7, t)) + Vector3.UP * lerpf(0.22, 0.055, smoothstep(0.35, 0.8, t))
+
+
+static func _forget_tried(id: int) -> void:
+	var p := instance_from_id(id) as Prop if is_instance_id_valid(id) else null
+	if p: p.remove_meta(&"tried_now")
 
 
 func _count(what: StringName) -> void:
@@ -488,7 +493,7 @@ func _worked() -> void:
 func _lay_wrench() -> void:
 	if not is_instance_valid(wrench) or he.held("r") != wrench: return
 	he.hands.let_fall(1)
-	wrench.global_transform = Transform3D(Basis(Vector3.UP, 0.25), SPOT + Vector3.UP * 0.012)
+	wrench.global_transform = Transform3D(Basis(Vector3.UP, 0.25), _on_floor(SPOT) + Vector3.UP * 0.008)
 	wrench.reset_physics_interpolation()
 	wrench.linear_velocity = Vector3.ZERO
 	wrench.touch(&"human")
@@ -583,6 +588,12 @@ func _hits_his_head() -> void:
 
 # =====================================================================  things
 
+## The top of what lies there: tiles or the striped runner.
+func _on_floor(at: Vector3) -> Vector3:
+	var h := World.ray(at + Vector3.UP * 0.25, at + Vector3.DOWN * 0.1, World.L_FURNITURE | World.L_WORLD)
+	return at if h.is_empty() else Vector3(at.x, h.position.y, at.z)
+
+
 func _cloth() -> MeshInstance3D:
 	var k := Kit.new()
 	k.sheet(16, 16, func(u: float, w: float) -> Vector3:
@@ -619,14 +630,14 @@ func clean() -> void:
 	under = false
 	_end_reaction()
 	_stop_water()
-	if thing and is_instance_valid(thing) and is_instance_valid(he) and he.held("r") == thing: he.hands.let_fall(1)
+	if thing and is_instance_valid(thing) and is_instance_valid(he) and he.held("r") == thing: he.drop_now(1)
 	thing = null
 	for n: Variant in [_rag, _lamp, _light, _gold] + _hand: if is_instance_valid(n): (n as Node).queue_free()
 	_hand.clear()
 	for p: Variant in [wrench, box]:
 		if not is_instance_valid(p): continue
 		var q := p as Prop
-		if is_instance_valid(he): for i in 2: if he.hands.held[i] == q: he.hands.let_fall(i)
+		if is_instance_valid(he): for i in 2: if he.hands.held[i] == q: he.drop_now(i)
 		var c := World.cat as Cat
 		if q.claimed_by != &"" or c and c.bite.on and c.bite.what == q: continue           # it is in somebody's mouth: it stays in the house
 		q.queue_free()

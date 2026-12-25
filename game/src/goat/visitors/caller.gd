@@ -51,6 +51,10 @@ func seated(on: bool) -> void:
 	_legs.position.y = c.height * 0.5
 
 
+## Also right while the game is closing and nothing is in the tree any more.
+func drop_now(i: int) -> void: if hands.is_inside_tree(): hands.let_fall(i)
+
+
 func looks() -> CallerBody: return body as CallerBody
 func moves() -> CallerMotion: return motion as CallerMotion
 
