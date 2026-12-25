@@ -154,11 +154,15 @@ func due() -> bool:
 func _watch_clock() -> void:
 	if World.state != &"playing" or World.is_test and not World.args.has("visitor") or not due(): return
 	var h: float = World.clock.hour
+	if h > 3.0 and h < 6.0 and h < FROM and night != _clock_night() and not World.args.has("visitor"):          # he did not come after all (a power cut, a council): the evening gets its page without him
+		if (World.sim as Sim) and (World.sim as Sim)._told_day != _clock_night(): _write_diary(_clock_night())
+		return
 	if h < 21.0 and h > 4.0 and not World.args.has("visitor"): return
+	if World.clock.speed > 2.5: _wake_cat()          # asleep the whole night would be over in twenty seconds
 	var r := World.human as Human
 	if r and r.mind:
 		if r.mind.scene == null or r.mind.scene.id != &"visitor_night": r.mind.want(&"visitor_night", HumanMind.PRATFALL, null, 6.0)
-		if not r.motion.face.asleep: return
+		if not r.motion.face.asleep and h >= 6.0 and h < 23.2: return
 	if (h >= FROM or h < 3.0 or World.args.has("visitor")) and _sim_free(): begin()
 
 
@@ -1316,7 +1320,7 @@ func _on_morning(_day: int) -> void:
 # ---- the diary waits until he is gone
 
 ## Sim asks this before the cat writes its diary at half past ten.
-static func keeps_diary() -> bool: return now != null and now.is_on()
+static func keeps_diary() -> bool: return now != null and (now.is_on() or not (World.is_test and not World.args.has("visitor")) and now.due())
 
 
 static func hint() -> String:
@@ -1324,11 +1328,11 @@ static func hint() -> String:
 	return "Two boots hung in the fireplace. I pulled. A man fell out. Nobody will believe me." if now.pulls > 0 else "A man fell out of the fireplace. He says shh. Nobody will believe me."
 
 
-func _write_diary() -> void:
+func _write_diary(of := night) -> void:
 	var sim := World.sim as Sim
-	if sim == null or not sim.alive or sim._told_day == night or not (World.clock.hour >= 22.5 or World.clock.hour < 12.0): return
+	if sim == null or not sim.alive or sim._told_day == of or not (World.clock.hour >= 22.5 or World.clock.hour < 12.0): return
 	var today: int = World.clock.day
-	World.clock.day = night                          # the page belongs to the evening, not to the hour
+	World.clock.day = of                             # the page belongs to the evening, not to the hour
 	sim._evening()
 	World.clock.day = today
 	sim.keep()

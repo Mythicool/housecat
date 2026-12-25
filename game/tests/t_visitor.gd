@@ -3,7 +3,8 @@ extends CatBench
 ##   body     his looks in the studio (sheets visitor_body, visitor_near): --mods=core,gen --only=body
 ##   chimney  bells, hooves, soot, two boots, he hangs there      pull    three pulls, or one with a run, and he shoots out       alone    nobody pulls: he falls out by himself
 ##   shh      bangs count, the finger on the lips, treats, he catches what falls      hide   too loud: a light, he hides, Robin comes and goes (--mind)
-##   work     three presents below the tree      away   into the chimney, stuck, one push, plop, a boot falls       night   all of it with keys only, once
+##   work     three presents below the tree      away   into the chimney, stuck, one push, plop, a boot falls
+##   night    from the title to the next morning with keys only, as a person does it (all modules, --ui --mind --title, no --mods). --thief: also steals the cap
 ##   cap sack list present snack    what the cat can do with him while he works, and what he leaves      charms   every bell once beside him
 ##   seams    limp, carried, a bang in the middle of the chase, power cut
 ##   morning  Robin before the presents (--mind)      broken   ended in every stage by everything      save   a life remembers      cost   nothing while he is not there
@@ -25,12 +26,12 @@ func go() -> void:
 		return
 	cat = World.cat as Cat
 	n = VisitorNight.now
+	if "night" in only:
+		_listen()
+		await _night()
+		return
 	World.set_state(&"playing")
-	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: tricks[id] = int(tricks.get(id, 0)) + 1)
-	Bus.secret_found.connect(func(id: StringName, _t: String, _at: Vector3) -> void: secrets[id] = int(secrets.get(id, 0)) + 1)
-	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void:
-		said.append(w)
-		if World.args.has("trace"): print("      says: ", w))
+	_listen()
 	if World.sim: (World.sim as Sim).begin_life()
 	World.clock.set_time(23.0)
 	await secs(0.5)
@@ -42,6 +43,14 @@ func go() -> void:
 		await call(StringName("_" + part))
 		n.go_away(&"test")
 		await ticks(3)
+
+
+func _listen() -> void:
+	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: tricks[id] = int(tricks.get(id, 0)) + 1)
+	Bus.secret_found.connect(func(id: StringName, _t: String, _at: Vector3) -> void: secrets[id] = int(secrets.get(id, 0)) + 1)
+	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void:
+		said.append(w)
+		if World.args.has("trace"): print("      says: ", w))
 
 
 func ticks(count: int) -> void: for i in count: await get_tree().physics_frame
@@ -536,3 +545,138 @@ func _body() -> void:
 	await sheet("visitor_body", [[Vector3(-2.2, 1.2, -4.4), Vector3(0, 0.95, 0), 24.0], [Vector3(4.6, 0.9, -1.2), Vector3(0, 0.95, 0), 24.0], [Vector3(1.0, 1.4, 5), Vector3(0, 0.95, 0), 24.0]], 3, 480)
 	await sheet("visitor_near", [[Vector3(-0.35, 1.52, -1.35), Vector3(0, 1.56, -0.05), 18.0], [Vector3(1.0, 1.7, -0.8), Vector3(0, 1.56, 0.0), 22.0],
 		[Vector3(-0.5, 0.3, -1.6), Vector3(0, 0.75, 0.0), 40.0], [Vector3(-0.9, 1.1, -0.9), Vector3(-0.35, 1.05, 0.0), 40.0]], 2, 480)
+
+
+# =====================================================================  the whole evening, as a person has it
+
+var _strip: Array[Image] = []
+var _strip_on := false
+
+
+## One picture every few seconds, from the camera of the game.
+func _roll(every: float) -> void:
+	_strip_on = true
+	while _strip_on:
+		_strip.append(await picture(320))
+		if _strip.size() >= 30: _cut()
+		await secs(every)
+
+
+func _cut() -> void:
+	var nr := 1
+	while FileAccess.file_exists(dir.path_join("visitor_night%d.jpg" % nr)): nr += 1
+	paste("visitor_night%d" % nr, _strip, 6)
+	_strip.clear()
+
+
+func _physics_process(dt: float) -> void:
+	super(dt)
+	if bot: bot.now += dt
+
+
+var bot: WholeBot
+var _pages := 0
+
+
+## The diary opens in the middle of everything. Somebody reads it and goes on.
+func _reads() -> void:
+	Bus.state_changed.connect(func(s: StringName) -> void:
+		if s != &"paused": return
+		_pages += 1
+		print("      a page opens, %s, %s" % [World.clock.text(), n.stage])
+		await secs(2.0)
+		_cut()
+		await picture(960)
+		await snap("visitor_page%d" % _pages, 960)
+		if World.state == &"paused": await press("pause"))
+
+
+func _night() -> void:
+	for f in DirAccess.get_files_at(dir): if f.begins_with("visitor_night"): DirAccess.remove_absolute(dir.path_join(f))
+	game_view()
+	expect(World.state == &"title", "the title")
+	await secs(3.0)
+	(World.ui as Ui).menu.page.press()
+	await secs(1.0)
+	(World.ui as Ui).menu.page.press()
+	expect(await until(func() -> bool: return World.state == &"playing", 30.0), "a new life")
+	bot = WholeBot.new(self, 4)
+	bot.ends = 1e9
+	_reads()
+	await secs(4.0)
+	print("      it is %s of day %d, due %s" % [World.clock.text(), World.clock.day, n.due()])
+	if not World.args.has("whole"): World.clock.set_time(20.93)
+	expect(n.due(), "tonight he comes")
+	if World.args.has("film"): _roll(4.0)
+	await bot.walk_to(Vector3(-3.0, 0, 1.6))
+	var robin := World.human as Human
+	expect(await until(func() -> bool: return "|".join(said).contains("Early to bed"), 45.0), "Robin goes to bed early")
+	expect(await until(func() -> bool: return robin.motion.face.asleep, 120.0), "and sleeps, %s" % World.clock.text())
+	expect(await until(func() -> bool: return n.stage == &"sky", 60.0), "bells, %s" % World.clock.text())
+	expect(await until(func() -> bool: return n.stage == &"stuck", 25.0), "two boots")
+	await secs(3.0)
+	print("      way: ", await bot.walk_to(n._hearth(0.0, 1.0), 0.2))
+	await _to_boots()
+	hold("mouth")
+	await secs(0.5)
+	expect(cat.bite.on and cat.bite.grip is VisitorNight.BootGrip, "teeth in a boot (cat %s)" % cat.global_position.snappedf(0.01))
+	hold("back")
+	expect(await until(func() -> bool: return n.stage != &"stuck", 8.0), "he is out after %d pulls, %.1f s" % [n.pulls, n.t])
+	release("back")
+	release("mouth")
+	expect(await until(func() -> bool: return n.stage == &"work", 30.0), "he works")
+	await secs(3.0)
+	cat.meow(&"ask")
+	if World.args.has("thief"):
+		await until(func() -> bool: return n.gave.size() >= 1, 90.0)
+		n.jokes.steal()
+		await bot.walk_to(Vector3(-3.0, 0, 1.6), 0.3, true)
+	if World.args.has("loud"):
+		await secs(6.0)
+		n.bang(0.9, cat.global_position)
+		expect(await until(func() -> bool: return n.searching, 60.0), "Robin comes to look")
+		expect(await until(func() -> bool: return n.stage == &"work", 120.0), "and goes back to bed")
+	await bot.walk_to(Vector3(-2.6, 0, 3.0))
+	expect(await until(func() -> bool: return n.stage == &"away", 330.0), "his work is done, %s, %.0f s: %d presents, %s" % [World.clock.text(), n.age, n.gave.size(), n.jokes.gift_kind])
+	await bot.walk_to(n._hearth(1.0, 2.0))
+	expect(await until(func() -> bool: return n.stage == &"cork", 60.0), "stuck again")
+	await secs(3.0)
+	await bot.walk_to(n._hearth(0.0, 0.9), 0.2)
+	for i in 4:
+		if n._pushed: break
+		await _to_boots()
+		await press("jump")
+		await secs(1.2)
+	expect(n._pushed, "a push from below")
+	expect(await until(func() -> bool: return not n.is_on(), 15.0), "gone, %s" % World.clock.text())
+	expect(n.boot_at is Transform3D and n.gave.size() == 3, "one boot, three presents")
+	await secs(6.0)
+	expect(_pages == 1, "one page in the diary (%d)" % _pages)
+	if is_instance_valid(n.jokes.gift):
+		await bot.walk_to(n.jokes.gift.global_position, 0.3)
+		for i in 5:
+			if not is_instance_valid(n.jokes.gift) or n.jokes.gift_kind == "coal": break
+			var g := n.jokes.gift.global_position
+			World.cam.yaw = atan2(cat.global_position.x - g.x, cat.global_position.z - g.z)
+			await press("forward", 0.25)
+			await press("paw")
+			await secs(0.6)
+		print("      parcel: '%s', wears %s" % [n.jokes.gift_kind, (World.sim as Sim).wear.head])
+	if World.clock.hour < 6.3: World.clock.set_time(6.42)
+	await bot.walk_to(Vector3(-2.4, 0, 2.9))
+	expect(await until(func() -> bool: return robin.mind.scene != null and robin.mind.scene.id == &"visitor_morning", 60.0), "Robin finds it, %s" % World.clock.text())
+	expect(await until(func() -> bool: return "|".join(said).contains("did not buy"), 60.0), "I did not buy these")
+	await secs(25.0)
+	_strip_on = false
+	_cut()
+
+
+## The nose before the boots, with the stick.
+func _to_boots() -> void:
+	var to := (n._boots[0].global_position + n._boots[1].global_position) * 0.5
+	hold("forward")
+	await until(func() -> bool:
+		World.cam.yaw = atan2(cat.global_position.x - to.x, cat.global_position.z - to.z)
+		return Vector2(cat.global_position.x - to.x, cat.global_position.z - to.z).length() < 0.42, 2.0)
+	release("forward")
+	await secs(0.2)

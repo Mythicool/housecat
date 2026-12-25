@@ -129,6 +129,7 @@ func steal() -> void:
 	n.he.look_of().capped = false
 	cap = VisitorThings.cap(Transform3D(Basis(Vector3.UP, n.he.yaw), at))
 	cap.touch(&"cat")
+	cap.global_position = c.bite.mouth_at()          # the teeth have it already, however far away his head was
 	(c.get_node(^"Mouth") as CatMouth)._grab(cap)
 	Sfx.play(&"whoosh_flip", at, -4.0, 1.3)
 	Bus.moment.emit(0.8, at)
