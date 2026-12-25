@@ -15,6 +15,7 @@ K = ctypes.WinDLL("kernel32", use_last_error=True)
 K.OpenProcess.restype = w.HANDLE
 K.CreateToolhelp32Snapshot.restype = w.HANDLE
 K.OpenMutexW.restype = w.HANDLE
+K.CreateFileW.restype = w.HANDLE
 SHARE = "Local\\housecat_share"
 FAKE = os.environ.get("TURN_FAKE", "")      # for tools/t_turn.sh: "<MB of memory>,<MB on C:>,<seconds since a person plays, or ->"
 
@@ -51,11 +52,14 @@ def born(pid):
 
 
 def read(path):
-    try:
-        with open(path) as f:
-            return f.read().strip()
-    except OSError:
+    """The text of a small file. It is opened so that its owner can delete it at the same moment (open() of Python would forbid that)."""
+    h = K.CreateFileW(path, 0x80000000, 7, None, 3, 0, None)
+    if h in (None, w.HANDLE(-1).value):
         return ""
+    b, n = ctypes.create_string_buffer(64), w.DWORD()
+    K.ReadFile(w.HANDLE(h), b, 64, ctypes.byref(n), None)
+    K.CloseHandle(w.HANDLE(h))
+    return b.raw[:n.value].decode("ascii", "ignore").strip()
 
 
 def memory():
