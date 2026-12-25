@@ -159,8 +159,8 @@ func find_stand(c: Cat) -> Array:
 		var score := (1.0 if b.kind == &"vase" else 0.0) - absf(far - 1.9) - b.global_position.distance_to((World.human as Human).global_position) * 0.15
 		if score <= top: continue
 		top = score
-		# the glass looks back at Robin and the lens at the cat: +y of the telephone is its glass
-		best = [b, Transform3D(Basis(way.cross(Vector3.UP).normalized(), -way, Vector3.UP).orthonormalized() * Basis(Vector3.RIGHT, 0.0), foot + Vector3.UP * 0.075)]
+		# the glass looks back at Robin and the lens at the cat: +y of the telephone is its glass, -z its upper end. With +z up it stood on its head, mirrored, and every photo was one of the floor
+		best = [b, Transform3D(Basis(way.cross(Vector3.UP).normalized(), -way, Vector3.DOWN).orthonormalized(), foot + Vector3.UP * 0.075)]
 	return best
 
 

@@ -434,6 +434,8 @@ func _photo() -> void:
 		ph.day = 0
 		mind.love = 0.6
 		mind.patience = 0.8
+		mind._last.clear()
+		for side: String in ["l", "r"]: if robin.held(side): robin.drop(side)          # with something in the hand Robin takes no photo
 		if how != "sit": await press("rest", 0.1)
 		var began: bool = await roll(func() -> bool: return ph.left > 0.0, 30.0)
 		if not expect(began, "%s: the telephone stands there: %s" % [how, ph.find_stand(cat)]): continue
@@ -465,6 +467,9 @@ func _photo() -> void:
 		await calm()
 	cat.teleport(Vector3(-4.0, 0.02, -2.6), 0.0)
 	await until(func() -> bool: return not ph._to_hang, 6.0)
+	if DisplayServer.get_name() == "headless":      # nothing is drawn there, so there is nothing to hang
+		print("    no window, no photos")
+		return
 	expect(ph._frames.size() == ph.photos.size() and ph.photos.size() > 0, "%d hang in the hall" % ph._frames.size())
 	var kept := JSON.parse_string(JSON.stringify(ph.pack())) as Dictionary
 	ph.unpack({})
