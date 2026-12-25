@@ -4,9 +4,9 @@ extends Node
 ##   CatBoss.is_boss()     CatBoss.after(present) from the call     CatBoss.me.mug, tie
 
 const CALLS := 3
-const PLACE := Vector3(5.46, 0.760, -4.36)       ## of the mug, beside the mouse
+const PLACE := Vector3(5.63, 0.760, -4.60)       ## of the mug, beside the lamp
 const TIE := Color(0.72, 0.07, 0.10)
-const LINES := [[0, "all in favour?"], [0, "SMOKEY is the new HEAD of the department."]]
+const LINES := [[0, "WHO is for the CAT?"], [0, "SMOKEY is the new BOSS."]]
 const DOTS := {"B": "11110100011111010001100011111", "O": "0111010001100011000110001", "S": "0111110000011100000111110"}
 
 static var me: CatBoss
@@ -96,7 +96,7 @@ func _dress() -> void:
 	k.extrude([Vector2(-0.0036, -0.006), Vector2(0.0036, -0.006), Vector2(0.0105, -0.050), Vector2(0.0, -0.062), Vector2(-0.0105, -0.050)], 0.0024, Transform3D.IDENTITY, red, 0.0006)
 	for i in 3: k.box(Vector3(0.0095 + i * 0.0030, 0.0028, 0.0030), Kit.put(0, -0.018 - i * 0.012, 0.0002, 0, 0, 24), gold, 0.0004)
 	k.build(tie, "Tie", HANGS)
-const HANGS := Transform3D(Basis(Vector3.RIGHT, 0.0), Vector3(0, -0.030, -0.045))
+const HANGS := Transform3D(Basis(Vector3(1.35, 0, 0), Vector3(0, 1.35, 0), Vector3(0, 0, 1.35)), Vector3(0, -0.030, -0.066))
 
 
 func _undress() -> void:
@@ -105,7 +105,7 @@ func _undress() -> void:
 
 
 func _put_mug() -> void:
-	mug = Props.make(&"mug", Transform3D(Basis(Vector3.UP, 2.2), PLACE), {"color": Color(0.95, 0.94, 0.90), "title": "BOSS", "worth": 5})
+	mug = Props.make(&"mug", Transform3D(Basis(Vector3.UP, -0.35), PLACE), {"color": Color(0.95, 0.94, 0.90), "title": "BOSS", "worth": 5})
 	mug.is_toy = true                            # Robin leaves it where the boss has left it
 	mug.set_meta("boss", true)
 	var k := Kit.new()

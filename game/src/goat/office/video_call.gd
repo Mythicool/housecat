@@ -18,21 +18,22 @@ const NAMES := ["gloria", "tom", "bo", "priya", "otto", "ines", "robin"]
 const VOICES := [{"size": 0.98, "base": 188.0}, {"size": 0.90, "base": 118.0}, {"size": 0.84, "base": 98.0}, {"size": 1.08, "base": 222.0}, {"size": 0.87, "base": 136.0}, {"size": 1.03, "base": 204.0}]
 const RINGS := 21.0              ## seconds until they give up
 const COUNTS := 9.0              ## seconds of cat until the call is hers
+const VIEW := Vector2(-0.42, 0.62)               ## for the camera: metres farther away, steepness
 const LONELY := 16.0             ## seconds without anybody before the lens until they go
 
 const WORK := ["the numbers for the third quarter, by friday.", "i think we should put a pin in that.", "can everybody see my screen?", "let us circle back on the budget.", "as i said in my last letter,", "there is a small problem with the big problem."]
-const FIRST := [[BOSS, "wait. is that a CAT?"], [DOG, "oh! a KITTY!"], [EATS, "look! a CAT!"]]
-const LOVE := ["hello KITTY!", "GOOD KITTY. GOOD KITTY.", "come HERE, SMOKEY!", "oh, look at the KITTY!", "who is a GOOD KITTY?"]
-const BEHIND := [[BOSS, "that is... the other end."], [BALD, "oh. oh NO."], [EATS, "i am eating!"]]
-const TAIL := [[BALD, "who switched off the light?"], [BOSS, "i see... a snake?"], [EATS, "is that a feather duster?"]]
-const EYE := [[DOG, "hello, big EYE!"], [BOSS, "it looks into my soul."], [INES, "so close!"]]
-const ASLEEP := [[BOSS, "shh. everybody whisper."], [DOG, "it sleeps. nobody move."]]
-const GONE := [[BOSS, "where is the KITTY?"], [EATS, "COME back, KITTY!"], [DOG, "i miss the CAT."]]
-const MUTED := [[BOSS, "you are on MUTE."], [BALD, "MUTE! you are on MUTE!"], [EATS, "we can not hear you!"]]
-const DUCKS := [[BOSS, "is that... thirty nine?"], [BALD, "why? WHY?"], [EATS, "i want one."]]
-const BEACH := [[BOSS, "are you on a BEACH?"], [EATS, "take me with you."], [BALD, "half of you is gone!"]]
-const AGREED := [[BOSS, "excellent point."], [BALD, "YES. what the CAT said."], [DOG, "finally somebody says it."]]
-const BYE := [[BOSS, "same time tomorrow. bring the CAT."], [EATS, "bye, KITTY!"]]
+const FIRST := [[BOSS, "WAIT. IS that a CAT?"], [DOG, "OH! A KITTY!"], [EATS, "LOOK! A CAT!"]]
+const LOVE := ["HELLO KITTY!", "GOOD KITTY. GOOD KITTY.", "COME HERE, SMOKEY!", "OH, LOOK at the KITTY!", "WHO is a GOOD KITTY?"]
+const BEHIND := [[BOSS, "THAT is... the OTHER END."], [BALD, "OH. OH NO."], [EATS, "I am EATING!"]]
+const TAIL := [[BALD, "WHO switched off the LIGHT?"], [BOSS, "I see... a SNAKE?"], [EATS, "IS that a DUSTER?"]]
+const EYE := [[DOG, "HELLO, big EYE!"], [BOSS, "It LOOKS into my SOUL."], [INES, "SO CLOSE!"]]
+const ASLEEP := [[BOSS, "SHH. everybody WHISPER."], [DOG, "It SLEEPS. NOBODY MOVE."]]
+const GONE := [[BOSS, "WHERE is the KITTY?"], [EATS, "COME BACK, KITTY!"], [DOG, "I MISS the CAT."]]
+const MUTED := [[BOSS, "YOU are on MUTE."], [BALD, "MUTE! YOU are on MUTE!"], [EATS, "we can NOT HEAR you!"]]
+const DUCKS := [[BOSS, "IS that... THIRTY NINE?"], [BALD, "WHY? WHY?"], [EATS, "I WANT one."]]
+const BEACH := [[BOSS, "ARE you on a BEACH?"], [EATS, "TAKE ME with you."], [BALD, "HALF of you is GONE!"]]
+const AGREED := [[BOSS, "GOOD point. VERY GOOD."], [BALD, "YES. WHAT the CAT SAID."], [DOG, "FINALLY somebody SAYS it."]]
+const BYE := [[BOSS, "same time TOMORROW. BRING the CAT."], [EATS, "BYE, KITTY!"]]
 
 static var now: VideoCall
 
@@ -211,6 +212,7 @@ func press(b: int) -> void:
 				if _once(&"share"): Bus.mischief.emit(&"call_share", _kb, 12, _kb.global_position)
 		3:
 			hand = 0.0 if hand > 0.0 else 9.0
+			sharing = 0.0
 			if hand > 0.0:
 				Sfx.play(&"call_hand", _kb._keys.global_position)
 				_lines.clear()
@@ -280,6 +282,7 @@ func leave(why: StringName = &"end") -> void:
 	on = false
 	last_end = why
 	view.rest()
+	_ask_for_a_view()
 	_lines.clear()
 	for h in heads: Voice.hush(h)
 	if why != &"off": Sfx.play(&"call_leave", heads[BOSS].global_position)
@@ -307,6 +310,7 @@ func tick(dt: float) -> bool:
 	age += dt
 	_here = minf(_here + dt * 5.0, 6.0)
 	view.tick(dt)
+	_ask_for_a_view()
 	_watch(dt)
 	_speak(dt)
 	hand = maxf(hand - dt, 0.0)
@@ -344,6 +348,14 @@ func _wait_for_a_call(dt: float) -> void:
 
 
 func _kb_busy() -> bool: return _kb.page != null and _kb.page.on
+
+
+## The faces are small. While the cat is at the keyboard and looks at them, the eye of the player comes nearer and higher, so that they are above the cat and not behind it.
+func _ask_for_a_view() -> void:
+	var cat := World.cat as Cat
+	var there: bool = on and cat.mode == Cat.Mode.GROUND and cat.global_position.y > 0.7 and cat.global_position.distance_to(_kb._keys.global_position) < 0.55 and World.cam is CatCamera and absf(angle_difference((World.cam as CatCamera).yaw, 0.0)) < 1.1
+	if there: cat.set_meta(&"taste", VIEW)
+	elif cat.has_meta(&"taste"): cat.remove_meta(&"taste")
 
 
 ## What is before the lens, and what they think of it.
@@ -425,7 +437,7 @@ func _on_meow(_kind: StringName, at: Vector3) -> void:
 	if not on or at.distance_to(CallView.LENS) > 4.5: return
 	if muted:
 		all(DEAF, 2.4)
-		_say(0.7, BOSS, "KITTY? we can not hear the KITTY.", &"worried")
+		_say(0.7, BOSS, "KITTY? we can NOT HEAR the KITTY.", &"worried")
 		return
 	if hand > 0.0:
 		hand = 0.0
@@ -475,7 +487,7 @@ func _pratfall() -> void:
 	for h in heads: Voice.hush(h)
 	all(SHOCK, 3.0)
 	_pause = 2.6
-	_say(2.6, BALD, "you are not muted." if not muted else "you ARE muted.", &"calm")
+	_say(2.6, BALD, "YOU are NOT MUTED." if not muted else "YOU ARE MUTED.", &"calm")
 	_after(4.2, func() -> void: laugh(2.4))
 	_froze += 1.0
 
@@ -546,7 +558,7 @@ func _speak(dt: float) -> void:
 		how["dull"] = true
 		if l[1] == INES and not _cam5: _camera_on()
 		_pause = Voice.say(words, l[3], heads[l[1]], 3.0, how) + 0.25
-		Bus.human_said.emit(words.substr(0, 1).to_upper() + words.substr(1), l[3], heads[l[1]].global_position)
+		Bus.human_said.emit(MindWords.heard(words), l[3], heads[l[1]].global_position)
 		return
 	_idle -= dt
 	if _idle > 0.0 or not _lines.is_empty() or _pause > 0.0 or _going > 0.0 or hand > 0.0: return

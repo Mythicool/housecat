@@ -164,7 +164,7 @@ vec3 tile(int who, vec2 q, float w, float t) {                    // q: 0..1 in 
 		float a = atan(p.y, p.x), r = abs(length(p) - 0.10);
 		c = mix(c, vec3(1.0), 0.85 * smoothstep(0.020, 0.012, r) * smoothstep(0.1, 0.9, fract(a / 6.2832 + t * 0.9)));
 	}
-	vec2 g = (vec2(p.x + w * 0.5, 0.5 - p.y) - vec2(0.03, 0.865)) / vec2(0.066, 0.115);
+	vec2 g = (vec2(p.x + w * 0.5, 0.5 - p.y) - vec2(0.03, 0.835)) / vec2(0.080, 0.140);
 	if (here[who] > 0.5 && g.x > -0.5 && g.x < 8.0 && g.y > -0.2) { c *= 0.45; c = mix(c, vec3(1.0), name_of(who, g)); }
 	return c;
 }
@@ -255,7 +255,7 @@ vec3 call_page(vec2 uv, float t) {
 	}
 	for (int i = 0; i < 6; i++) {
 		vec4 big = vec4(float(i % 3) / 3.0, float(i / 3) * 0.435, 1.0 / 3.0, 0.435);
-		vec4 small = vec4(float(i) / 6.0, 0.0, 1.0 / 6.0, 0.225);
+		vec4 small = vec4(float(i) / 6.0, 0.0, 1.0 / 6.0, 0.300);
 		vec4 r = mix(big, small, k);
 		vec2 q = (uv - r.xy - 0.004) / (r.zw - 0.008);
 		if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) continue;
@@ -263,7 +263,7 @@ vec3 call_page(vec2 uv, float t) {
 		vec2 e = min(q, 1.0 - q) * vec2(r.z / r.w * A, 1.0);
 		if (talk[i] > 0.06 && min(e.x, e.y) < 0.028) c = vec3(0.35, 0.86, 0.45);
 	}
-	vec4 r = mix(vec4(0.755, 0.625, 0.235, 0.235), vec4(0.182, 0.232, 0.636, 0.632), k);
+	vec4 r = mix(vec4(0.755, 0.625, 0.235, 0.235), vec4(0.225, 0.306, 0.550, 0.556), k);
 	vec2 q = (uv - r.xy) / r.zw;
 	if (q.x > -0.012 && q.x < 1.012 && q.y > -0.02 && q.y < 1.02) c = vec3(0.98, 0.80, 0.25);
 	if (q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) c = self_view(q, t);
