@@ -233,50 +233,199 @@ static func trash(root: Node3D) -> void:
 # =====================================================================  on the counters
 static func counters(root: Node3D) -> void:
 	var k := Kit.new()
-	var on := func(x: float, z: float, yaw: float, y := P.TOP) -> void: k.frame = P.NORTH * Kit.put(x, y, z, 180.0 + yaw)          # the small objects look to -z, a counter needs them the other way round
+	# Only the opaque silhouettes enter RoomShadows. The stone, open sink and tap
+	# belong to NorthRun, and the working toaster keeps its own shadow.
+	var dark := Kit.new()
+	var ink := P.dark(dark)
+	var on := func(x: float, z: float, yaw: float, y := P.TOP) -> void:
+		k.frame = P.NORTH * Kit.put(x, y, z, 180.0 + yaw)
+		dark.frame = k.frame
 	var hold := func(what: StringName, surf: StringName, gi: Variant = null) -> void:
 		var s: Vector3 = S.SIZE[what]
 		Kit.solid(root, s, k.frame * Vector3(0, s.y * 0.5, 0), surf, gi)
 	on.call(-2.86, 0.235, 3.0)
 	S.coffee_machine(k)
+	_coffee_shadow(dark, ink)
 	hold.call(&"coffee_machine", &"metal", Color(0.45, 0.45, 0.45))
 	on.call(-2.545, 0.150, -8.0)
 	S.knife_block(k)
+	dark.box(Vector3(0.108, 0.014, 0.166), Vector3(0, 0.007, 0), ink, 0.0)
+	var lean := Kit.put(0, 0.014, -0.037, 0, 20)
+	dark.box(Vector3(0.102, 0.12, 0.103), lean * Kit.put(0, 0.071, 0), ink, 0.0)
+	for i in 5:
+		var h := 0.081 + float(i % 3) * 0.01
+		dark.box(Vector3(0.014, h, 0.013), lean * Kit.put((i - 2) * 0.019, 0.131 + h * 0.5, (i % 2) * 0.02 - 0.012), ink, 0.0)
 	hold.call(&"knife_block", &"wood")
 	Toaster.place(root, P.NORTH * Kit.put(-2.33, P.TOP, 0.425, 180.0), Color(0.66, 0.74, 0.70))          # in front of the wall cupboards: what it throws goes up beside them
 	on.call(-3.53, 0.255, -2.0)
 	S.dish_rack(k)
+	_rack_shadow(dark, ink)
 	Kit.solid(root, Vector3(0.42, 0.10, 0.32), k.frame * Vector3(0, 0.05, 0), &"metal")
 	on.call(-3.20, 0.058, 2.0)
 	S.boards(k)
+	var large := Kit.put(0, 0.00113, -0.027, 0, 7)
+	dark.box(Vector3(0.292, 0.316, 0.02), large * Kit.put(0, 0.158, 0), ink, 0.0)
+	dark.box(Vector3(0.16, 0.021, 0.02), large * Kit.put(0, 0.3265, 0), ink, 0.0)
+	dark.box(Vector3(0.055, 0.049, 0.02), large * Kit.put(0, 0.3615, 0), ink, 0.0)
+	for x: float in [-0.019, 0.019]:
+		dark.box(Vector3(0.018, 0.02, 0.02), large * Kit.put(x, 0.396, 0), ink, 0.0)
+	dark.box(Vector3(0.04, 0.012, 0.02), large * Kit.put(0, 0.412, 0), ink, 0.0)
+	dark.box(Vector3(0.216, 0.284, 0.017), large * Kit.put(0.031, 0.13875, -0.022, 0, 1), ink, 0.0)
 	Kit.solid(root, Vector3(0.28, 0.40, 0.04), k.frame * Vector3(0, 0.20, 0.0), &"wood")
 	on.call(-3.150, 0.225, 20.0)
 	S.paper_roll(k)
+	dark.lathe([[0, 0], [0.061, 0], [0.061, 0.286], [0.019, 0.286], [0.019, 0.01], [0, 0.01]], Kit.HERE, ink, 0.0, 14)
+	dark.lathe([[0.005, 0], [0.005, 0.292], [0.009, 0.3], [0, 0.31]], Kit.HERE, ink, 0.0, 6)
 	# The rims must clear the projecting trim under the window sill.
 	on.call(-3.885, 0.056, 12.0)
 	S.soap(k)
+	# Leave the clear glass above the soap open to the light.
+	dark.lathe([[0, 0.007], [0.035, 0.007], [0.035, 0.088], [0, 0.088]], Kit.HERE, ink, 0.0, 10)
+	dark.box(Vector3(0.05, 0.062, 0.002), Vector3(0, 0.077, -0.034), ink, 0.0)
+	dark.lathe([[0, 0.155], [0.013, 0.155], [0.013, 0.167], [0.004, 0.167], [0.004, 0.186], [0, 0.186]], Kit.HERE, ink, 0.0, 8)
+	dark.box(Vector3(0.021, 0.01, 0.05), Vector3(0, 0.187, -0.019), ink, 0.0)
 	on.call(-4.505, 0.057, -20.0)
 	S.brush_cup(k)
+	dark.lathe([[0, 0], [0.028, 0], [0.038, 0.009], [0.039, 0.105], [0.036, 0.105], [0.035, 0.01], [0, 0.01]], Kit.HERE, ink, 0.0, 10)
+	var brush := S.brush_pose()
+	dark.box(Vector3(0.01, 0.16, 0.01), brush * Kit.put(0, 0.105, 0), ink, 0.0)
+	dark.lathe([[0, 0], [0.022, 0], [0.022, 0.038], [0, 0.038]], brush * Kit.put(0, 0.188, -0.026, 0, 90), ink, 0.0, 8)
 	on.call(-6.36, 0.235, 30.0)
 	S.crock(k, Color(0.90, 0.86, 0.76))
+	dark.lathe([[0, 0], [0.048, 0], [0.061, 0.008], [0.064, 0.148], [0.058, 0.148], [0.056, 0.012], [0, 0.012]], Kit.HERE, ink, 0.0, 12)
+	for i in 2:
+		var spoon := Kit.put(-0.018 + i * 0.028, 0.065, 0, -18 + i * 51, -5 + i * 12, 5 - i * 12)
+		dark.box(Vector3(0.009, 0.18, 0.009), spoon * Kit.put(0, 0.11, 0), ink, 0.0)
+		dark.box(Vector3(0.028, 0.054, 0.007), spoon * Kit.put(0, 0.229 - i * 0.02, 0), ink, 0.0)
+	var spatula := Kit.put(-0.017, 0.062, 0.012, 24, 7, 6)
+	dark.box(Vector3(0.008, 0.18, 0.008), spatula * Kit.put(0, 0.11, 0), ink, 0.0)
+	dark.box(Vector3(0.032, 0.081, 0.004), spatula * Kit.put(0, 0.24, 0), ink, 0.0)
+	dark.box(Vector3(0.012, 0.16, 0.012), Kit.put(0.023, 0.066, -0.01, -25, -7, -4) * Kit.put(0, 0.095, 0), ink, 0.0)
 	hold.call(&"crock", &"ceramic")
 	on.call(-6.20, 0.110, 0.0)
 	S.oil_bottle(k)
+	dark.lathe([[0, 0.006], [0.03, 0.008], [0.03, 0.165], [0, 0.165]], Kit.HERE, ink, 0.0, 10)
+	dark.box(Vector3(0.016, 0.026, 0.016), Vector3(0, 0.257, 0), ink, 0.0)
 	on.call(-6.105, 0.150, 40.0)
 	S.mill(k, Color(0.55, 0.36, 0.22))
+	dark.lathe([[0, 0], [0.026, 0], [0.024, 0.06], [0.014, 0.11], [0.027, 0.16], [0.023, 0.184], [0, 0.195]], Kit.HERE, ink, 0.0, 9)
 	k.frame = KitchenMachines.STOVE * Kit.put(0.145, KitchenMachines.GRATE, 0.170, 145)
 	S.kettle(k, Color(0.30, 0.42, 0.43))
+	dark.frame = k.frame
+	_kettle_shadow(dark, ink)
 	hold.call(&"kettle", &"metal")
-	# cables on the tiles
 	k.frame = P.NORTH
-	for x: float in [-2.70, -2.42]:
-		k.slab(Vector3(0.072, 0.006, 0.117), 0.005, Transform3D(P.OUT.basis, Vector3(x, 1.105, 0.012)), P.m(k, &"gloss", Color(0.95, 0.945, 0.92)), 0.0025)
-		k.box(Vector3(0.030, 0.034, 0.024), Vector3(x, 1.085, 0.027), P.dark(k), 0.006)
-	k.tube([Vector3(-2.70, 1.070, 0.030), Vector3(-2.705, 0.99, 0.050), Vector3(-2.73, 0.932, 0.045), Vector3(-2.78, 0.925, 0.070), Vector3(-2.82, 0.930, 0.10)], 0.0032, P.HERE, P.dark(k), true, 0, 6)
-	k.tube([Vector3(-2.42, 1.070, 0.030), Vector3(-2.415, 0.98, 0.046), Vector3(-2.40, 0.927, 0.040), Vector3(-2.36, 0.924, 0.075), Vector3(-2.32, 0.928, 0.13)], 0.0032, P.HERE, P.dark(k), true, 0, 6)
-	P.build(k, root, "OnTheCounter")
+	dark.frame = k.frame
+	_appliance_cords(k, dark, ink)
+	k.build(root, "OnTheCounter", Kit.HERE, false)
+	var b: Kit.Buf = dark._bufs[ink]
+	P._shadow(root, "OnTheCounterShadow", b.v, PackedInt32Array(Array(b.tri.to_byte_array().to_float32_array())))
 	_bread_box(root)
 	_high_things(root)
+
+
+static func _coffee_shadow(k: Kit, ink: Material) -> void:
+	# Keep the open bay between the drip tray and the group head.
+	for x: float in [-0.104, 0.104]:
+		for z: float in [-0.114, 0.114]:
+			k.box(Vector3(0.022, 0.012, 0.022), Vector3(x, 0.006, z), ink, 0.0)
+	k.box(Vector3(0.262, 0.018, 0.275), Vector3(0, 0.021, 0.02), ink, 0.0)
+	k.box(Vector3(0.256, 0.226, 0.102), Vector3(0, 0.143, 0.098), ink, 0.0)
+	k.box(Vector3(0.262, 0.052, 0.244), Vector3(0, 0.282, 0.025), ink, 0.0)
+	k.box(Vector3(0.228, 0.018, 0.156), Vector3(0, 0.039, -0.052), ink, 0.0)
+	k.lathe([[0, 0], [0.034, 0], [0.038, 0.048], [0, 0.048]], Vector3(-0.025, 0.208, -0.058), ink, 0.0, 10)
+	k.lathe([[0.009, 0], [0.012, 0.068], [0, 0.07]], Kit.put(-0.025, 0.221, -0.086, 0, -101), ink, 0.0, 6)
+	k.tube([Vector3(0.093, 0.256, -0.051), Vector3(0.108, 0.215, -0.119), Vector3(0.108, 0.115, -0.119), Vector3(0.098, 0.095, -0.122)], 0.004, Kit.HERE, ink, false, 0, 4)
+
+
+static func _rack_shadow(k: Kit, ink: Material) -> void:
+	k.box(Vector3(0.413, 0.01, 0.313), Vector3(0, 0.0155, 0), ink, 0.0)
+	for x: float in [-0.187, 0.187]:
+		for z: float in [-0.137, 0.137]:
+			k.box(Vector3(0.014, 0.011, 0.014), Vector3(x, 0.0055, z), ink, 0.0)
+	for z: float in [-0.111, -0.085, 0.015, 0.105]:
+		k.tube([Vector3(-0.198, 0.0285, z), Vector3(0.198, 0.0285, z)], 0.002, Kit.HERE, ink, false, 0, 4)
+	# Open rack rails and five thin, separately tilted dishes admit the window light.
+	for y: float in [0.0285, 0.07]:
+		k.tube([Vector3(-0.198, y, -0.148), Vector3(0.198, y, -0.148), Vector3(0.198, y, 0.148), Vector3(-0.198, y, 0.148), Vector3(-0.198, y, -0.148)], 0.002, Kit.HERE, ink, false, 0, 4)
+	for i in 5:
+		var lean: float = [79.0, 82.0, 80.5, 77.0, 81.0][i]
+		var a := deg_to_rad(lean)
+		var y := 0.0305 + 0.115 * sin(a) - 0.018 * cos(a)
+		var plate := Kit.put(-0.142 + i * 0.0545, y, 0.012 + 0.006 * (i % 2), 0, 0, lean)
+		var stop := plate.origin.x + ((0.095 - y) * cos(a) + 0.0018) / sin(a)
+		k.tube([Vector3(0, 0.026, -0.065), Vector3(0, 0.095, -0.065), Vector3(0, 0.095, 0.065), Vector3(0, 0.026, 0.065)], 0.0018, Vector3(stop, 0, plate.origin.z), ink, false, 0, 4)
+		k.lathe([[0, 0.002], [0.07, 0.005], [0.115, 0.017], [0.114, 0.02], [0.07, 0.009], [0, 0.008]], plate, ink, 0.0, 16)
+	k.lathe([[0, 0], [0.049, 0], [0.042, 0.03], [0.022, 0.051], [0, 0.051]], Vector3(0.144, 0.0305, 0.065), ink, 0.0, 10)
+	k.lathe([[0, 0], [0.024, 0], [0.024, 0.062], [0, 0.062]], Vector3(0.151, 0.0305, -0.098), ink, 0.0, 8)
+	for i in 3:
+		k.box(Vector3(0.009, 0.034, 0.003), Kit.put(0.151 + 0.017 * (i - 1), 0.109, -0.108, 0, -4, 4 - i * 4), ink, 0.0)
+
+
+static func _kettle_shadow(k: Kit, ink: Material) -> void:
+	k.lathe([[0, 0], [0.066, 0], [0.08, 0.012], [0.085, 0.05], [0.077, 0.095], [0.061, 0.12], [0.04, 0.14], [0.025, 0.152], [0, 0.153]], Vector3(0.02, 0, 0), ink, 0.0, 16)
+	k.lathe([[0.009, 0], [0.014, 0.013], [0, 0.02]], Vector3(0.02, 0.152, 0), ink, 0.0, 7)
+	k.tube([Vector3(-0.05, 0.068, 0), Vector3(-0.076, 0.082, 0), Vector3(-0.093, 0.104, 0)], [0.021, 0.014, 0.011], Kit.HERE, ink, false, 0, 7)
+	var arch := []
+	for i in 9:
+		var a := PI * i / 8.0
+		arch.append(Vector3(0.02, 0.104 + 0.115 * sin(a), 0.073 * cos(a)))
+	k.tube(arch, [0.006, 0.005, 0.005, 0.01, 0.011, 0.01, 0.005, 0.005, 0.006], Kit.HERE, ink, false, 0, 5)
+
+
+## Recessed duplex sockets, occupied lower receptacles and ribbed cord grips.
+static func _outlet(k: Kit, x: float) -> void:
+	var ivory := Color("f5efe4")
+	var plate := Transform3D(P.OUT.basis, Vector3(x, 1.105, 0.012))
+	k.slab(Vector3(0.072, 0.006, 0.117), 0.005, plate, P.m(k, &"gloss", ivory), 0.0025)
+	for y: float in [1.085, 1.125]:
+		k.extrude(Kit.round_rect(0.037, 0.033, 0.012, 5), 0.001, Vector3(x, y, 0.015), P.dark(k), 0.0002)
+		k.extrude(Kit.round_rect(0.0355, 0.0315, 0.011, 5), 0.003, Vector3(x, y, 0.0165), P.m(k, &"gloss", ivory), 0.0008)
+	for s: float in [-1, 1]:
+		k.box(Vector3(0.002, 0.007 - s * 0.0007, 0.0004), Vector3(x + s * 0.00635, 1.1285, 0.01805), P.dark(k), 0.0)
+	k.extrude([[-0.0025, -0.002], [0.0025, -0.002], [0.0025, 0.0006], [0.0016, 0.002], [0, 0.0026], [-0.0016, 0.002], [-0.0025, 0.0006]], 0.0005, Vector3(x, 1.117, 0.018), P.dark(k), 0.0)
+	k.cylinder(0.0027, 0.001, Kit.put(x, 1.105, 0.0149, 0, 90), P.m(k, &"brushed_metal"), 0.00025)
+	k.box(Vector3(0.0042, 0.00065, 0.0003), Kit.put(x, 1.105, 0.01595, 0, 0, -28), P.dark(k), 0.0)
+	k.extrude(Kit.round_rect(0.03, 0.031, 0.009, 4), 0.021, Vector3(x, 1.085, 0.028), P.dark(k), 0.003)
+	for i in 3:
+		k.box(Vector3(0.015, 0.0013, 0.001), Vector3(x, 1.081 + i * 0.003, 0.0387), P.m(k, &"rubber", Color(0.067, 0.066, 0.062)), 0.0004)
+	var boot := Kit.put(x, 1.071, 0.03, 0, 180)
+	k.lathe([[0.006, 0], [0.006, 0.005], [0.0049, 0.006], [0.0044, 0.013], [0.0033, 0.015]], boot, P.dark(k), 0.0, 10)
+	for i in 3:
+		var y := 0.006 + i * 0.0027
+		k.lathe([[0.0048, y], [0.0054, y + 0.0007], [0.0045, y + 0.0015]], boot, P.dark(k), 0.0, 10)
+
+
+static func _appliance_cords(k: Kit, dark: Kit, ink: Material) -> void:
+	# The espresso cord enters the rear upright, the toaster cord its fixed plinth.
+	# Keep the laid lengths on the stone without spline dips at the bends.
+	for i in 2:
+		var x := -2.70 if i == 0 else -2.42
+		_outlet(k, x)
+		dark.box(Vector3(0.028, 0.031, 0.023), Vector3(x, 1.085, 0.027), ink, 0.0)
+		var path := [Vector3(x, 1.07, 0.03), Vector3(x, 1.05, 0.03)]
+		var gland := Kit.put(-2.86, P.TOP, 0.235, 183) * Kit.put(-0.052, 0.042, 0.148, 0, 90)
+		if i == 0:
+			path.append_array([Vector3(-2.703, 0.986, 0.038), Vector3(-2.708, 0.961, 0.04), Vector3(-2.72, 0.942, 0.04),
+					Vector3(-2.735, 0.929, 0.039), Vector3(-2.75, 0.9232, 0.038), Vector3(-2.768, 0.9232, 0.037),
+					Vector3(-2.789, 0.929, 0.036), Vector3(-2.805, 0.944, 0.039), Vector3(-2.814, 0.957, 0.048), Vector3(-2.817, 0.962, 0.061)])
+		else:
+			gland = Kit.put(-2.31, P.TOP + 0.0195, 0.343, 0, -90)
+			path.append_array([Vector3(-2.415, 0.989, 0.044), Vector3(-2.406, 0.961, 0.05), Vector3(-2.392, 0.942, 0.062),
+					Vector3(-2.374, 0.929, 0.077), Vector3(-2.355, 0.9232, 0.092), Vector3(-2.315, 0.9232, 0.119),
+					Vector3(-2.291, 0.9232, 0.143), Vector3(-2.277, 0.9232, 0.169), Vector3(-2.275, 0.9232, 0.195),
+					Vector3(-2.282, 0.9232, 0.224), Vector3(-2.299, 0.9232, 0.262), Vector3(-2.307, 0.929, 0.291), Vector3(-2.31, 0.9395, 0.317)])
+		path.append(gland * Vector3(0, 0.007, 0))
+		k.lathe([[0.008, 0], [0.008, 0.004], [0.005, 0.007], [0.0045, 0.012], [0.003, 0.013]], gland, P.dark(k), 0.0, 12)
+		# Round each bend inside the control polygon, preserving both plug ends.
+		var curve := [path[0]]
+		for j in range(1, path.size() - 1):
+			var p: Vector3 = path[j]
+			curve.append(p.lerp(path[j - 1], 0.25))
+			curve.append(p.lerp(path[j + 1], 0.25))
+		curve.append(path[-1])
+		k.tube(curve, 0.0032, Kit.HERE, P.dark(k), false, 0, 8)
+		dark.tube(path, 0.003, Kit.HERE, ink, false, 0, 4)
 
 
 ## A bread box with a rounded lid that turns up.

@@ -63,6 +63,7 @@ func _build() -> void:
 	var dark := Mats.plain(Color(0.027, 0.018, 0.014), 0.85)
 	var felt := Mats.plain(Color(0.20, 0.024, 0.031), 0.95)
 	var gi := Mats.color("walnut", TINT)
+	k.quiet = true
 	for side: float in [-1.0, 1.0]:
 		k.box(Vector3(0.032, 1.185, 0.323), Vector3(side * 0.714, 0.5925, -0.1735), wood)
 		# The outline is in z/y; extrusion runs across the arm.
@@ -130,6 +131,8 @@ func _build() -> void:
 		k.box(Vector3(0.040, 0.043, 0.002), Vector3(x, 0.071, -0.303), felt, 0.0006)
 		k.box(Vector3(0.033, 0.037, 0.002), Vector3(x, 0.071, -0.304), dark, 0.0006)
 		k.lathe(pedal, Transform3D(pedal_axis, Vector3(x, 0.075, -0.294)), brass, 0, 16)
+	k.quiet = false
+	if not k.known: _case_shadow(k, wood, panel, pedal_axis)
 	k.place(self)
 	Kit.solid(self, Vector3(1.52, 0.026, 0.375), Kit.put(0, 1.202, -0.185), &"wood", gi)
 	Kit.solid(self, Vector3(1.46, 1.19, 0.30), Kit.put(0, 0.595, -0.15), &"wood", gi)
@@ -137,6 +140,33 @@ func _build() -> void:
 	bed.set_meta("piano", self)
 	_build_keys()
 	_build_lid(wood, brass, gi)
+
+
+## The main panels, keybed and two consoles block the light. The little
+## mouldings and brass trim stay in the picture only. Keep the key slot open.
+static func _case_shadow(k: LivingKit, wood: Material, panel: Transform3D, pedal_axis: Basis) -> void:
+	k.ghost = true
+	k.box(Vector3(1.396, 1.185, 0.279), Vector3(0, 0.5925, -0.1455), wood, 0.0)
+	k.box(Vector3(1.396, 0.110, 0.028), Vector3(0, 0.055, -0.286), wood, 0.0)
+	k.box(Vector3(1.396, 0.370, 0.024), panel, wood, 0.0)
+	k.box(Vector3(1.52, 0.026, 0.375), Vector3(0, 1.202, -0.185), wood, 0.0)
+	k.box(Vector3(1.46, 0.018, 0.057), Vector3(0, 1.180, -0.332), wood, 0.0)
+	k.box(Vector3(0.80, 0.016, 0.045), Vector3(0, 0.990, -0.336), wood, 0.0)
+	k.box(Vector3(1.396, 0.041, 0.070), Vector3(0, 0.590, -0.301), wood, 0.0)
+	k.box(Vector3(1.396, 0.050, 0.270), Vector3(0, 0.625, -0.465), wood, 0.0)
+	k.box(Vector3(1.36, 0.055, 0.018), Vector3(0, 0.6725, -0.592), wood, 0.0)
+	k.box(Vector3(1.224, 0.030, 0.175), Vector3(0, 0.665, -0.488), wood, 0.0)
+	k.box(Vector3(1.222, 0.040, 0.073), Vector3(0, 0.714, -0.3785), wood, 0.0)
+	for side: float in [-1.0, 1.0]:
+		k.box(Vector3(0.032, 1.185, 0.323), Vector3(side * 0.714, 0.5925, -0.1735), wood, 0.0)
+		k.box(Vector3(0.032, 0.152, 0.260), Vector3(side * 0.714, 0.661, -0.465), wood, 0.0)
+		k.box(Vector3(0.085, 0.085, 0.163), Vector3(side * 0.6535, 0.6925, -0.5015), wood, 0.0)
+		k.box(Vector3(0.075, 0.065, 0.30), Vector3(side * 0.655, 0.0475, -0.43), wood, 0.0)
+		_taper(k, Vector3(side * 0.655, 0.08, -0.545), 0.52, 0.040, 0.058, wood)
+		k.box(Vector3(0.022, 0.016, 0.026), Vector3(side * 0.655, 0.008, -0.548), wood, 0.0)
+	for x: float in [-0.085, 0.0, 0.085]:
+		k.lathe([[0.011, 0], [0.011, 0.061], [0.019, 0.097], [0, 0.124]], Transform3D(pedal_axis, Vector3(x, 0.075, -0.294)), wood, 0, 8)
+	k.ghost = false
 
 
 ## Console brackets curve back into the case. The small axle and brass collars are easiest
@@ -175,7 +205,16 @@ func _build_keys() -> void:
 	var ivory := Mats.of("gloss", Color(0.93, 0.90, 0.82))
 	var ebony := Mats.of("gloss", Color(0.05, 0.045, 0.045))
 	var w := Kit.new()
-	w.box(Vector3(0.0226, 0.022, 0.155), Vector3(0, -0.011, -0.1025), ivory, 0.001)
+	# The cap projects a millimetre over the warmer vertical facing. Extrude
+	# the actual key profile so its cheaper shadow follows every key press.
+	var keytop := [[-0.025, -0.022], [-0.1788, -0.022], [-0.1788, -0.0037],
+		[-0.180, -0.0030], [-0.180, 0.0], [-0.025, 0.0]]
+	w.extrude(keytop, 0.0226, Kit.put(0, 0, 0, -90), ivory, 0.00056, true)
+	var face: Kit.Buf = w._bufs[ivory]
+	for i in face.v.size():
+		var p := face.v[i]
+		var age := smoothstep(0.0025, 0.0042, -p.y)
+		face.c[i] = Color.WHITE.lerp(Color(0.89, 0.84, 0.75), age)
 	var b := Kit.new()
 	# Three rings give a tapered body, sloping front and a tiny bevel on the ebony top.
 	var rings: Array = []
@@ -225,11 +264,21 @@ func _build_lid(wood: Material, brass: Material, gi: Color) -> void:
 	# two millimetres proud, clear of even the highest ebony with the cover closed.
 	k.frame = Kit.put(0, -0.0317, -0.103, 0, -90)
 	for side: float in [-1.0, 1.0]:
-		k.tube([Vector3(0, -0.020, 0), Vector3(side * 0.017, -0.013, 0),
-			Vector3(side * 0.021, 0.002, 0), Vector3(side * 0.016, 0.018, 0),
-			Vector3(side * 0.023, 0.025, 0)], [0.0012, 0.0016, 0.0015, 0.0010, 0.0007], Kit.HERE, brass, true, 0, 6)
+		k.tube([Vector3(0, -0.020, 0), Vector3(side * 0.011, -0.017, 0), Vector3(side * 0.017, -0.013, 0),
+			Vector3(side * 0.020, -0.006, 0), Vector3(side * 0.021, 0.002, 0), Vector3(side * 0.019, 0.010, 0),
+			Vector3(side * 0.016, 0.018, 0), Vector3(side * 0.018, 0.022, 0), Vector3(side * 0.023, 0.025, 0)],
+			[0.0012, 0.0015, 0.0016, 0.0018, 0.0015, 0.0012, 0.001, 0.0009, 0.0007], Kit.HERE, brass, false, 0, 6)
 		k.tube([Vector3(side * 0.037, 0, 0), Vector3(side * 0.062, 0, 0), Vector3(side * 0.151, 0, 0)],
 			[0.0002, 0.0013, 0.0002], Kit.HERE, brass, false, 0, 5)
+		# Flat laurel leaves set into the wood on either side of the lyre.
+		for j in 5:
+			var x := side * (0.040 + 0.010 * j)
+			var length := 0.014 - 0.0013 * j
+			for sign_y: float in [-1.0, 1.0]:
+				var tip := Vector3(side, sign_y * 0.58, 0) * length
+				var across := Vector3(tip.y, -tip.x, 0) * 0.14
+				var p := Vector3(x, 0, 0)
+				k.quad(p, p + tip * 0.55 + across, p + tip, p + tip * 0.45 - across, brass)
 	k.rod(Vector3(-0.018, 0.014, 0), Vector3(0.018, 0.014, 0), 0.0012, brass)
 	k.rod(Vector3(-0.012, -0.021, 0), Vector3(0.012, -0.021, 0), 0.0013, brass)
 	for i in range(-2, 3):
@@ -257,10 +306,13 @@ static func stool(root: Node3D, at: Transform3D) -> void:
 	k.frame = at
 	var wood := Mats.of("walnut", TINT)
 	var leather := Mats.of("leather", Color(0.30, 0.16, 0.11))
+	k.quiet = true
 	k.slab(Vector3(0.60, 0.030, 0.35), 0.012, Vector3(0, 0.4225, 0), wood)
 	k.tint = Color(0.65, 0.57, 0.55)
 	k.slab(Vector3(0.582, 0.008, 0.335), 0.010, Vector3(0, 0.405, 0), wood, 0.002)
 	k.tint = Color.WHITE
+	# Record the cushion's quiet range once its buried triangles are removed.
+	k.quiet = false
 	k.pillow(Vector3(0.58, 0.070, 0.33), Vector3(0, 0.455, 0), leather, 0.0026, 0.035)
 	# Press the cushion mesh down around six buttons, keeping its sewn border intact.
 	var buf: Kit.Buf = Kit.Buf.new() if k.known else k._bufs[leather]      # an empty one when the finished mesh comes from the file
@@ -273,6 +325,8 @@ static func stool(root: Node3D, at: Transform3D) -> void:
 		var c := inverse * buf.v[int(triangle.z)]
 		if maxf(a.y, maxf(b.y, c.y)) > 0.4376: exposed.append(triangle)
 	buf.tri = exposed
+	if not k.known: k._quiet.append([leather, 0, exposed.size()])
+	k.quiet = true
 	var buttons: Array[Vector3] = []
 	var closest := PackedFloat32Array()
 	for x: float in [-0.17, 0.0, 0.17]:
@@ -328,5 +382,19 @@ static func stool(root: Node3D, at: Transform3D) -> void:
 			k.cylinder(0.0045, 0.004, Kit.put(side * 0.251, 0.374, signf(z) * 0.150, 0, signf(z) * 90), wood, 0.0004)
 			k.cylinder(0.0045, 0.004, Kit.put(side * 0.265, 0.165, z, 0, 0, -side * 90), wood, 0.0004)
 			k.tint = Color.WHITE
+	k.quiet = false
+	if not k.known:
+		# The legs and stretchers stay open, the cushion has a low shoulder
+		# and a gently raised crown. The buttons don't affect the silhouette.
+		k.ghost = true
+		k.box(Vector3(0.60, 0.036, 0.35), Vector3(0, 0.4195, 0), wood, 0.0)
+		k.box(Vector3(0.58, 0.035, 0.33), Vector3(0, 0.455, 0), leather, 0.0)
+		k.box(Vector3(0.523, 0.015, 0.296), Vector3(0, 0.480, 0), leather, 0.0)
+		k.box(Vector3(0.532, 0.060, 0.302), Vector3(0, 0.3775, 0), wood, 0.0)
+		for side: float in [-1.0, 1.0]:
+			k.box(Vector3(0.022, 0.024, 0.258), Vector3(side * 0.251, 0.165, 0), wood, 0.0)
+			for z: float in [-0.132, 0.132]:
+				_taper(k, Vector3(side * 0.251, 0, z), 0.389, 0.029, 0.042, wood)
+		k.ghost = false
 	k.place(root)
 	Kit.solid(root, Vector3(0.60, 0.10, 0.35), at * Kit.put(0, 0.44, 0), &"fabric", Mats.color("leather", Color(0.30, 0.16, 0.11))).set_meta("bounce", 0.7)

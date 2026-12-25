@@ -2,6 +2,7 @@ extends Bench
 ## Compare the same details at paw height and at their working height.
 ## --auto=t_interiors --mods=core,gen,house,props --hours=10,19 --pass=after
 ## --views=oak,sofa selects shots. --measure also samples the two wide views.
+## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
 	"living": [Vector3(-3.55, 0.41, -0.38), Vector3(-2.28, 0.67, 3.55), 64.0],
@@ -147,6 +148,25 @@ const VIEWS := {
 	"tissue": [Vector3(2.3, 0.65, -3.02), Vector3(2.708, 0.565, -3.16), 50.0],
 	"bowl": [Vector3(1.994, 1.061, -3.29), Vector3(2.478, 0.49, -3.595), 54.0],
 	"lever": [Vector3(2.337, 0.865, -3.958), Vector3(2.628, 0.687, -3.725), 38.0],
+	"folios": [Vector3(-5.04, 0.428, 4.13), Vector3(-6.35, 1.12, 4.43), 76.0],
+	"spines": [Vector3(-5.906, 0.25, 4.024), Vector3(-6.33, 0.235, 4.108), 46.0],
+	"pile": [Vector3(-5.91, 1.319, 4.22), Vector3(-6.34, 1.215, 4.395), 43.0],
+	"lid": [Vector3(-5.72, 0.823, -0.178), Vector3(-5.84, 0.866, -0.544), 37.0],
+	"bench": [Vector3(1.18, 0.21, 2.47), Vector3(2.13, 0.26, 2.09), 48.0],
+	"boots": [Vector3(1.65, 0.26, 1.53), Vector3(2.14, 0.22, 1.74), 43.0],
+	"sneakers": [Vector3(1.7, 0.18, 2.41), Vector3(2.11, 0.115, 2.26), 32.0],
+	"oxfords": [Vector3(1.76, 0.468, 2.44), Vector3(2.12, 0.342, 2.32), 32.0],
+	"slats": [Vector3(1.7, 0.255, 2.97), Vector3(2.16, 0.25, 2.54), 47.0],
+	"faucet": [Vector3(-4.23, 1.19, -4.12), Vector3(-4.18, 1.021, -4.834), 52.0],
+	"stone": [Vector3(-3.67, 1.26, -4.167), Vector3(-3.4, 0.975, -4.734), 45.0],
+	"appliances": [Vector3(-2.85, 1.21, -4.196), Vector3(-2.753, 1.042, -4.792), 46.0],
+	"plinth": [Vector3(-3.38, 0.28, -3.4), Vector3(-3.85, 0.9, -4.715), 57.0],
+	"outlet": [Vector3(-2.4, 1.218, -4.615), Vector3(-2.421, 1.078, -4.953), 35.0],
+	"lead": [Vector3(-2.14, 1.315, -4.58), Vector3(-2.362, 0.989, -4.808), 42.0],
+	"scour": [Vector3(-4.31, 1.175, -4.695), Vector3(-4.486, 1.094, -4.949), 34.0],
+	"suds": [Vector3(-3.888, 1.057, -4.624), Vector3(-3.883, 1.025, -4.937), 40.0],
+	"wires": [Vector3(-2.195, 1.195, -4.62), Vector3(-2.397, 1.025, -4.906), 32.0],
+	"crock": [Vector3(-5.834, 1.306, -4.15), Vector3(-6.248, 1.04, -4.815), 37.0],
 }
 
 
@@ -286,7 +306,50 @@ func _check_fittings() -> void:
 	expect(not shelf.is_empty() and shelf.position.distance_to(ledge) < 0.001, "the spare roll has a solid ledge")
 
 
+## Follow the real instance slots. Both keys pivot behind their playing
+## surfaces, so the front edge should move down 9 mm and return exactly.
+func _check_piano() -> void:
+	var piano := World.house.get_node_or_null("Living/LivingPiano") as LivingPiano
+	if not expect(piano != null, "the upright is in place"): return
+	var count := 0
+	for black: bool in [false, true]:
+		var rows := piano.get_node("EbonyKeys" if black else "IvoryKeys") as MultiMeshInstance3D
+		var keys := rows.multimesh
+		if not expect(keys.instance_count == (36 if black else 52), "%s has all keys" % rows.name): continue
+		var edge := Vector3.FORWARD * (0.114 if black else 0.180)
+		for i in keys.instance_count:
+			var rest := keys.get_instance_transform(i)
+			var key := piano.key_at(rows.to_global(rest * edge))
+			if key < 0 or piano.is_black(key) != black: continue
+			piano.press(key, 1.0)
+			var down := keys.get_instance_transform(i) * edge
+			piano.press(key, 0.0)
+			if absf((rest * edge).y - down.y - 0.009) < 0.0001 and rest.is_equal_approx(keys.get_instance_transform(i)):
+				count += 1
+	expect(count == 88, "all 88 keys move and return independently (%d passed)" % count)
+
+
+func _check_landings(views: PackedStringArray) -> void:
+	if views.has("keys"): _check_piano()
+	if views.has("bench"):
+		for y: float in [0.068, 0.275, 0.5]:
+			var p := HallParts.COATS * Vector3(0.42, y, 0.206)
+			var hit := World.ray(p + Vector3.UP * 0.04, p - Vector3.UP * 0.04, World.L_FURNITURE)
+			expect(not hit.is_empty() and p.distance_to(hit.position) < 0.001, "the slat at %.3f m supports a paw" % y)
+	if views.has("folios"):
+		var at: Transform3D = load("res://src/house/rooms/living.gd").place(&"bookcase")
+		for gap: Vector2 in [Vector2(0.0, 0), Vector2(-0.31, 2), Vector2(0.29, 4)]:
+			var p := at * Vector3(gap.x, LivingBooks.shelf_y(int(gap.y)), -0.18)
+			var hit := World.ray(p + Vector3.UP * 0.23, p - Vector3.UP * 0.03, World.L_FURNITURE)
+			expect(not hit.is_empty() and p.distance_to(hit.position) < 0.001, "bookcase shelf %d keeps its clear landing" % (int(gap.y) + 1))
+	if views.has("faucet"):
+		var p := KitchenLife.SPOUT
+		var hit := World.ray(p, p - Vector3.UP * 0.5, World.L_FURNITURE)
+		expect(not hit.is_empty() and absf(hit.position.y - KitchenLife.SINK_FLOOR) < 0.001, "the tap drips into the basin")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	_check_landings(views)
 	if views.has("cattree") or views.has("catbed"): _check_cat_furniture()
 	if views.has("porcelain") or views.has("fittings"): _check_fittings()
 	if views.has("drainer"):
@@ -320,12 +383,38 @@ func _position_lid(raised: bool) -> void:
 	expect(lid.amount > 0.98 if raised else lid.amount < 0.02, "bath lid lifts clear" if raised else "bath lid closes again")
 
 
+## Count the actual room cells after the static meshes have been batched.
+## Each triangle is counted once here, before culling and the lamps' passes.
+func _geometry() -> void:
+	for room in ["Kitchen", "Living", "Hall"]:
+		var cells := 0
+		var faces := 0
+		var largest: Array[Array] = []
+		var root := World.house.get_node(room)
+		for part: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+			if not part.is_visible_in_tree() or not part.mesh is ArrayMesh: continue
+			var mesh := part.mesh as ArrayMesh
+			var count := 0
+			for s in mesh.get_surface_count():
+				var indices := mesh.surface_get_array_index_len(s)
+				count += (indices if indices > 0 else mesh.surface_get_array_len(s)) / 3
+			if part.get_parent() == root and String(part.name).begins_with("RoomShadow"):
+				cells += 1
+				faces += count
+			elif part.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+				largest.append([count, root.get_path_to(part)])
+		largest.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+		print("GEOMETRY %s static shadow cells %d triangles %d, largest visible meshes %s" % [room, cells, faces, largest.slice(0, 8)])
+		expect(cells > 0 and faces > 0, "%s has batched shadows" % room)
+
+
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
 	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
 	await get_tree().physics_frame
 	_check_contacts(views)
 	_check_surfaces(views)
+	if World.args.has("geometry"): _geometry()
 	var width := int(World.arg("width", "960"))
 	for h in World.arg("hours", "10").split(",", false):
 		var prefix := "%s_%s_" % [World.arg("pass", "home").validate_filename(), h.validate_filename()]

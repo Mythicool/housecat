@@ -482,32 +482,77 @@ static func _rack_cutlery(k: Kit) -> void:
 
 static func soap(k: Kit, tint := Color(0.53, 0.25, 0.055)) -> void:
 	k.lathe([[0, 0], [0.03, 0], [0.0375, 0.007], [0.0375, 0.119], [0.031, 0.138], [0.013, 0.15], [0.013, 0.164], [0.011, 0.164], [0.011, 0.149], [0.029, 0.136], [0.0355, 0.118], [0.0355, 0.008], [0, 0.004]], Kit.HERE, P.m(k, &"glass", tint), 0.001, 40)
-	k.cylinder(0.014, 0.012, Vector3(0, 0.155, 0), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)))
-	k.cylinder(0.004, 0.016, Vector3(0, 0.167, 0), P.m(k, &"chrome"))
+	# Honey-coloured soap with a raised meniscus. The dip tube runs up
+	# inside the bottle and the chrome plunger seats inside the pump.
+	k.lathe([[0, 0.0045], [0.035, 0.008], [0.035, 0.088], [0.034, 0.088], [0.032, 0.086], [0, 0.086]], Kit.HERE, P.m(k, &"gloss", tint), 0.00045, 32)
+	k.cylinder(0.0021, 0.066, Vector3(0, 0.085, 0), P.m(k, &"plastic", Color(0.88, 0.84, 0.72)), 0.0)
+	k.lathe([[0.012, 0.149], [0.015, 0.149], [0.015, 0.165], [0.011, 0.167], [0.008, 0.167], [0.008, 0.171], [0, 0.171]], Kit.HERE, P.dark(k), 0.00055, 24)
+	for i in 28:
+		var a := TAU * i / 28.0
+		k.box(Vector3(0.0012, 0.0125, 0.001), Kit.put(0.015 * sin(a), 0.157, 0.015 * cos(a), rad_to_deg(a)), P.dark(k), 0.0)
+	k.cylinder(0.004, 0.014, Vector3(0, 0.170, 0), P.m(k, &"chrome"), 0.0005)
 	# The pump projects forward over the basin, clear of the sill behind the stem.
-	k.slab(Vector3(0.023, 0.01, 0.052), 0.008, Vector3(0, 0.187, -0.019), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)), 0.002)
-	k.box(Vector3(0.014, 0.009, 0.01), Vector3(0, 0.182, -0.038), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)), 0.002)
-	k.cylinder(0.002, 0.002, Vector3(0, 0.177, -0.038), P.m(k, &"black_metal"), 0.0002)
-	var label := func(u: float, v: float) -> Vector3:
-		var a: float = (u - 0.5) * 1.55
-		return Vector3(sin(a) * 0.0378, 0.108 - v * 0.062, -cos(a) * 0.0378)
-	k.sheet(16, 2, label, Kit.HERE, P.m(k, &"paper"), Vector2(0.058, 0.062), 0.00015)
-	for y: float in [0.071, 0.076, 0.094]:
-		k.box(Vector3(0.019 if y < 0.08 else 0.026, 0.001, 0.0003), Vector3(0, y, -0.0382), P.m(k, &"paper", Color(0.18, 0.19, 0.13)), 0.0001)
-	k.cylinder(0.009, 0.0035, Vector3(0, 0.1915, -0.004), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)))
+	k.slab(Vector3(0.023, 0.01, 0.052), 0.008, Vector3(0, 0.187, -0.019), P.dark(k), 0.002)
+	k.box(Vector3(0.014, 0.009, 0.01), Vector3(0, 0.182, -0.038), P.dark(k), 0.002)
+	k.cylinder(0.002, 0.002, Vector3(0, 0.176, -0.038), P.m(k, &"black_metal"), 0.0002)
+	k.cylinder(0.009, 0.0035, Vector3(0, 0.1915, -0.004), P.dark(k))
+	# Wrap the print to the bottle too. Flat ink strips hovered over the edges.
+	_soap_band(k, 0.0378, 0.077, 0.062, 1.55, Color(0.97, 0.915, 0.79))
+	var ink := Color(0.095, 0.24, 0.20)
+	for h: float in [0.0495, 0.1045]: _soap_band(k, 0.0380, h, 0.0011, 1.39, ink)
+	_soap_band(k, 0.0380, 0.066, 0.0012, 0.62, ink)
+	_soap_band(k, 0.0380, 0.061, 0.0008, 0.42, ink)
+	# Sprig with two leaves and a tiny orange fruit.
+	for s: float in [-1, 1]:
+		var leaf := func(u: float, v: float) -> Vector3:
+			var a := s * u * 0.395 + (v - 0.5) * 0.12 * sin(PI * u)
+			var y := 0.073 + u * (0.012 + s * 0.004) - s * (v - 0.5) * 0.010 * sin(PI * u)
+			return Vector3(sin(a) * 0.0381, y, -cos(a) * 0.0381)
+		k.sheet(8, 1, leaf, Kit.HERE, P.m(k, &"paper", ink), Vector2(0.018, 0.009), 0.00006)
+	k.sphere(Vector3(0.005, 0.005, 0.0006), Vector3(-0.003, 0.089, -0.038), P.m(k, &"paper", Color(0.86, 0.42, 0.115)), 12)
+
+
+static func _soap_band(k: Kit, radius: float, centre: float, height: float, angle: float, colour: Color) -> void:
+	var arc := func(u: float, v: float) -> Vector3:
+		var a := (u - 0.5) * angle
+		return Vector3(sin(a) * radius, centre + height * (0.5 - v), -cos(a) * radius)
+	k.sheet(20, 1, arc, Kit.HERE, P.m(k, &"paper", colour), Vector2(radius * angle, height), 0.00008)
+
+
+## The handle rests against the lip of the cup. Share this pose with the caster.
+static func brush_pose() -> Transform3D:
+	return Kit.put(0.019, 0.025, 0.003, -12, -6, -4)
 
 
 static func brush_cup(k: Kit, tint := Color(0.73, 0.59, 0.42)) -> void:
-	k.lathe([[0, 0], [0.028, 0], [0.029, 0.004], [0.038, 0.009], [0.04, 0.093], [0.039, 0.105], [0.036, 0.105], [0.037, 0.093], [0.035, 0.012], [0, 0.009]], Kit.HERE, P.m(k, &"glazed_ceramic", tint), 0.001)
-	k.lathe([[0.036, 0.099], [0.04, 0.102], [0.039, 0.106], [0.036, 0.106]], Kit.HERE, P.m(k, &"glazed_ceramic", tint), 0.0006)
-	var brush := Kit.put(0.002, 0.025, 0.003, -12, -6, -4)
-	k.tube([Vector3.ZERO, Vector3(0, 0.152, 0), Vector3(0, 0.177, -0.004)], [0.005, 0.006, 0.009], brush, P.m(k, &"birch"), true, 1, 8)
-	k.cylinder(0.023, 0.012, brush * Kit.put(0, 0.188, 0, 0, 90), P.m(k, &"birch"))
-	k.lathe([[0, 0], [0.021, 0], [0.022, 0.003], [0.021, 0.018], [0.018, 0.022], [0, 0.022]], brush * Kit.put(0, 0.188, -0.012, 0, 90), P.m(k, &"paper", Color(0.73, 0.64, 0.43)), 0.0003, 32)
-	for i in 4:
-		k.box(Vector3(0.001, 0.027, 0.0005), brush * Kit.put((i - 1.5) * 0.008, 0.188, -0.033, 0, 0, 9), P.m(k, &"paper", Color(0.48, 0.4, 0.24)), 0.0001)
-	k.sphere(Vector3(0.003, 0.0035, 0.0004), brush * Kit.put(0, 0.035, -0.005), P.m(k, &"black_metal"), 12)
-	k.cylinder(0.027, 0.001, Vector3(0, 0.001, 0), P.m(k, &"glazed_ceramic", tint), 0.0002)
+	k.lathe([[0, 0], [0.028, 0], [0.029, 0.004], [0.038, 0.009], [0.04, 0.093], [0.039, 0.105], [0.036, 0.105], [0.037, 0.093], [0.035, 0.012], [0, 0.009]], Kit.HERE, P.m(k, &"glazed_ceramic", tint), 0.001, 32)
+	var trim := Color(0.18, 0.31, 0.30)
+	k.lathe([[0.039, 0.098], [0.0404, 0.101], [0.0395, 0.106], [0.036, 0.106], [0.0355, 0.102]], Kit.HERE, P.m(k, &"glazed_ceramic", trim), 0.0006, 32)
+	for h: float in [0.087, 0.091]:
+		k.lathe([[0.039, h], [0.04035, h], [0.04035, h + 0.0016], [0.039, h + 0.0016]], Kit.HERE, P.m(k, &"glazed_ceramic", trim), 0.0, 32)
+	# A turned handle rests on the cup floor. Its metal band wraps around the head.
+	var brush := brush_pose()
+	k.lathe([[0, -0.0158], [0.005, -0.015], [0.0085, -0.009], [0.009, 0.055], [0.006, 0.118], [0.0054, 0.148], [0.007, 0.163], [0.007, 0.172], [0, 0.172]], brush, P.m(k, &"birch"), 0.0007, 14)
+	var head := brush * Kit.put(0, 0.188, 0, 0, -90)
+	k.lathe([[0, -0.012], [0.015, -0.012], [0.022, -0.009], [0.023, 0.005], [0.021, 0.007], [0, 0.007]], head, P.m(k, &"birch"), 0.0012, 24)
+	k.lathe([[0.022, -0.003], [0.0236, -0.003], [0.0236, 0.002], [0.022, 0.002]], head, P.m(k, &"brushed_metal"), 0.00045, 24)
+	# Separate fibre bundles fan out from their sockets. Shorter outer tufts
+	# break the outline without hundreds of individual strand meshes.
+	for ring in 4:
+		var count := maxi(1, 6 * ring)
+		for j in count:
+			var a := TAU * j / count + ring * 0.32
+			var spoke := Vector3(cos(a), 0, sin(a)) * ring
+			var start := spoke * 0.0058 + Vector3.UP * 0.0065
+			var tip := spoke * 0.0073 + Vector3.UP * (0.028 - 0.0007 * ring + 0.001 * sin(j * 9.0 + ring))
+			var straw := Color(0.80, 0.68, 0.43).lerp(Color(0.49, 0.33, 0.16), 0.42 + 0.38 * cos(13.7 * j + ring))
+			# Each tuft splits near its tip, with small variations in length.
+			for strand in 5:
+				var angle := a + strand * TAU / 5.0 + 0.71 * j
+				var delta := Vector3(cos(angle), 0, sin(angle))
+				var end := tip + delta * 0.00185 + Vector3.UP * 0.0011 * sin(13 * j + 5 * strand)
+				var fibre := straw.lightened(0.16 + 0.11 * cos(angle * 2.0))
+				k.tube([start + delta * 0.00095, end, end + Vector3.UP * 0.00035], [0.00098, 0.00112, 0.000025], head, P.m(k, &"paper", fibre), false, 0, 4)
 
 
 static func trash_body(k: Kit, tint := Color(0.72, 0.76, 0.69)) -> void:
