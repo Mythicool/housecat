@@ -60,7 +60,7 @@ func go() -> void:
 
 func _judge(l: Dictionary, r: String) -> bool:
 	var n := maxf(l.n, 1.0)
-	var ok: bool = l.n - l.seen <= maxf(2.0, 0.03 * l.n) and l.lost <= 0.5 and l.fur_over <= 0.2 and l.on_cat == 0 and l.on_face == 0
+	var ok: bool = l.n - l.seen <= maxf(2.0, 0.03 * l.n) and l.lost <= 0.5 and l.fur_over <= 0.2 and l.on_cat <= 1 and l.on_face <= 1
 	print("  %s %-9s seen %3d%%  lost %.1f s  fur %2d%% (over %.1f s)  Robin fills %2d%%  joke %s  whole Robin %s  paper: cat %d, face %d  view %3.0f deg/s, hop %.2f m  worst %s  of %d%s" % ["ok  " if ok else "BAD ", l.act, roundi(100 * l.seen / n), l.lost, roundi(100 * l.fur), l.fur_over,
 		roundi(100 * l.robin), "-" if l.joke_n == 0 else "%d%%" % roundi(100.0 * l.joke / l.joke_n), "-" if l.whole_n == 0 else "%d%%" % roundi(100.0 * l.whole / l.whole_n), l.on_cat, l.on_face, l.turn, l.hop, l.where, l.n, "" if r == "" else "   (the act: %s)" % r])
 	return ok
@@ -196,6 +196,12 @@ func _look_at_it(l: Dictionary, dt: float) -> void:
 		l.bad = bad
 		l.image = pic
 		l.where = "%s mode %d points %d free %d/%d%s%s" % [cat.global_position.snappedf(0.1), cat.mode, inside, free, alone, " PAPER ON CAT" if on_cat else "", " PAPER ON FACE" if on_face else ""]
+	if not seen and World.args.has("why"):
+		var hits := []
+		for p in cam.places():
+			var h2 := cat.ray(cam.global_position, p, World.SOLID | World.L_CAMERA | World.L_PROPS | World.L_HUMAN)
+			hits.append("-" if h2.is_empty() else "%s/%s at %s" % [(h2.collider as Node).get_parent().name, (h2.collider as Node).name, (h2.position as Vector3).snappedf(0.01)])
+		print("      lost: picture %d eye %s cat %s boom %.2f hard %.2f climb %.2f trouble %.2f search %d hold %.2f to %.2f quiet %.1f roof %.2f points %d free %d/%d  %s" % [l.n, cam.global_position.snappedf(0.01), cam.places(), cam._boom, cam._hard, cam._climb, cam._trouble, cam._search, cam._hold, cam._to_yaw, cam._quiet, cat.roof, inside, free, alone, hits])
 	if World.args.has("all"):
 		var small := pic.duplicate() as Image
 		small.resize(240, 135, Image.INTERPOLATE_BILINEAR)

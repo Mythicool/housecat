@@ -18,6 +18,7 @@ const HIGHEST := -0.9            ## looks up at the ceiling
 const LOWEST := 1.15             ## looks down on the back of the cat
 const RESTING := 0.2             ## usual pitch
 const OVER := -0.13              ## the middle of the picture is this much above the cat, so you see where you go
+const CRAMPED := 0.45            ## metres, with less room the eye looks for another place
 const PATIENCE := 0.4            ## seconds that a thin thing (a table leg) may stand in front of the cat
 const SOON := 0.22               ## seconds that the eye looks ahead for walls
 const EYE := Vector3(0.0, 0.245, -0.19)      ## the eyes of the standing cat
@@ -42,6 +43,7 @@ var _to_pitch := 0.0
 var _to_time := 0.0
 var _swing := 0.0                ## radians per second
 var _peek := 0.0                 ## 1 = it looks in from outside: under a bed, into a cupboard
+var _borrowed := false           ## the height of the view was changed for a better look, and goes back when the cat walks on
 var _hold := 0.0                 ## seconds that a found side stays without a new search
 var _spots: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]      ## head, back and hips, where they really are
 var _bones: Array[int] = []
@@ -285,6 +287,16 @@ func _reach(from: Vector3, way: Vector3) -> float:
 	return _space.cast_motion(_ball)[0]
 
 
+## How far the eye can go from here. Below a shelf or between two legs the ball is stuck at once. Then a place farther out counts too, when the eye stands free there and sees the cat through the gap.
+func _room_for(pivot: Vector3, way: Vector3, want: float) -> float:
+	var free := _reach(pivot, way * want) * want
+	if free > CRAMPED: return free
+	for share: float in [1.0, 0.8, 0.62, 0.46]:
+		var eye := pivot + way * want * share
+		if want * share > free + 0.1 and _is_free(eye) and _sees(pivot, eye): return want * share
+	return free
+
+
 func _is_free(p: Vector3) -> bool:
 	_ball.transform.origin = p
 	_ball.motion = Vector3.ZERO
@@ -340,7 +352,7 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	else:                                                     # in, but not in one jump, as long as the eye itself stands in free air
 		_boom = lerpf(minf(_boom, out), free, 1.0 - exp(-16.0 * dt))
 		if _boom < free + 0.02: _boom = free
-	if _boom > _hard + 0.001 and not _is_free(pivot + back * _boom): _boom = _hard
+	if absf(_boom - _hard) > 0.001 and (_boom > _hard or _hard > CRAMPED) and not _is_free(pivot + back * _boom): _boom = _hard          # never inside of a thing, on the way out neither
 	_find_a_view(pivot, want, dt)
 	# the camera helps to see a high place that the cat looks at
 	var help := 0.0
@@ -428,7 +440,11 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	var walks := cat.wish.length() > 0.1 and cat.mode == Cat.Mode.GROUND
 	var free_hands := _quiet > 0.45 and cat.mode != Cat.Mode.CLIMB
 	if not free_hands or walks: _peek = move_toward(_peek, 0.0, dt * 3.0)
+	if walks and _borrowed and _to_yaw == INF and _quiet > 0.45:
+		pitch = lerpf(pitch, RESTING, 1.0 - exp(-1.3 * dt))
+		_borrowed = pitch > RESTING + 0.05
 	if not free_hands:
+		_borrowed = _borrowed and _quiet > 0.0
 		_to_yaw = INF
 		_search = -1
 		_trouble = 0.0
@@ -440,12 +456,13 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		_swing = clampf(_swing + (off * 49.0 - _swing * 14.0) * dt, -FASTEST, FASTEST)
 		yaw = wrapf(yaw + _swing * dt, -PI, PI)
 		pitch = lerpf(pitch, _to_pitch, 1.0 - exp(-4.5 * dt))
+		_borrowed = _borrowed or _to_pitch > RESTING + 0.1
 		_to_time -= dt
 		if _to_time <= 0.0 or absf(off) < 0.03 and absf(pitch - _to_pitch) < 0.05: _to_yaw = INF
 		return
 	_swing = 0.0
 	var good := _shows(pivot - _dir(yaw, _climb) * _boom)
-	var bad := good < 0.5 or _boom < 0.42
+	var bad := good < 0.5 or _boom < CRAMPED - 0.03
 	_trouble = _trouble + dt if bad else maxf(_trouble - dt * 2.0, 0.0)
 	if _search < 0:
 		if _hold > 0.0 or _trouble < (0.2 if walks else 0.12): return
@@ -457,7 +474,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 			var y := yaw + side * TAU / VIEWS
 			var p: float = HEIGHTS[_search % 3]
 			var way := -_dir(y, p)
-			var free := _reach(pivot, way * want) * want
+			var free := _room_for(pivot, way, want)
 			if free > 0.25:
 				var w := _worth(pivot, y, p, free, _shows(pivot + way * free))
 				if w > _found[0]: _found = [w, y, p]
@@ -540,7 +557,7 @@ func _other_way(pivot: Vector3, steep: float, want: float, dt: float) -> float:
 
 
 func _boom_length(pivot: Vector3, back: Vector3, want: float, dt: float) -> float:
-	var free := _reach(pivot, back * want) * want
+	var free := _room_for(pivot, back, want)
 	_hard = free
 	if free > want - 0.01:
 		_hidden = maxf(_hidden - dt * 2.0, 0.0)
