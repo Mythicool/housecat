@@ -11,7 +11,13 @@ const PICTURES := 220            ## how long each light is watched until it is c
 
 static var on := World.args.has("bake_web")
 static var used := {}            ## title -> file in user://cache, filled by SdfMesher.held
+static var _kits := {}           ## name -> [size, points of a finished Kit, squeezed]
 static var _dir := ""
+
+
+static func keep_kit(name: String, what: Dictionary) -> void:
+	var b := var_to_bytes(what)
+	_kits[name] = [b.size(), b.compress(FileAccess.COMPRESSION_ZSTD)]
 
 
 static func run() -> void:
@@ -66,6 +72,8 @@ static func _mesh() -> void:
 		if title == "cat_coat": v = CatBodyFur.finish(CatBodyMake.coat(LAYERS))
 		_put(title, v)
 	CatBodyMake.close()
+	_put("kits", _kits)
+	print("bake  %d kits" % _kits.size())
 
 
 static func _prints() -> void:

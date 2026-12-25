@@ -43,7 +43,11 @@ var tint := Color.WHITE
 var grain := -1                   ## axis of the grain for box and slab: 0 x, 1 y, 2 z, -1 the longest side
 var shift := true                 ## false: textures start at the origin (tiles, bricks)
 static var keep := false          ## while the rooms are built: a node remembers its kit, so that RoomShadows can put all shadows of a room into one mesh
-var _bufs := {}                   ## Material -> Buf
+var _bufs: Dictionary:            ## Material -> Buf
+	get:
+		if not _later.is_empty(): _work()
+		return _done
+var _done := {}
 var _parts := 0
 
 class Buf:
@@ -63,6 +67,7 @@ static func put(x: float, y: float, z: float, yaw := 0.0, pitch := 0.0, roll := 
 # =====================================================================  parts
 ## A box around its middle. bevel -1 = 3 mm or less for thin things, 0 = sharp.
 func box(size: Vector3, at: Variant, mat: Variant, bevel := -1.0) -> void:
+	if lazy and _wait(box, [size, at, mat, bevel]): return
 	var b := clampf(0.003 if bevel < 0.0 else bevel, 0.0, minf(size.x, minf(size.y, size.z)) * (0.24 if bevel < 0.0 else 0.499))
 	var xf := _xf(at)
 	var g := grain if grain >= 0 else size.max_axis_index()
@@ -122,6 +127,7 @@ func box(size: Vector3, at: Variant, mat: Variant, bevel := -1.0) -> void:
 
 ## Turned on a lathe: points [radius, height] from the bottom to the top. Hollow things go up outside and down inside. round: radius of the corners.
 func lathe(profile: Array, at: Variant, mat: Variant, round := 0.0015, sides := 0) -> void:
+	if lazy and _wait(lathe, [profile, at, mat, round, sides]): return
 	var p := _soften(_points2(profile), round, false)
 	var far := 0.0
 	for q in p: far = maxf(far, q.x)
@@ -174,6 +180,7 @@ func sphere(radius: Variant, at: Variant, mat: Variant, sides := 0) -> void:
 
 ## A round bar along points. radius: one number or one per point. Three or more points are joined by a smooth curve (smooth = false keeps the corners). cap: 0 open, 1 flat, 2 round.
 func tube(points: Array, radius: Variant, at: Variant, mat: Variant, smooth := true, cap := 1, sides := 0) -> void:
+	if lazy and _wait(tube, [points, radius, at, mat, smooth, cap, sides]): return
 	var src := PackedVector3Array(points)
 	var rad := PackedFloat32Array()
 	for i in src.size():
@@ -264,6 +271,7 @@ func rod(a: Vector3, b: Vector3, radius: Variant, mat: Variant, cap := 1) -> voi
 
 ## A flat shape with thickness. outline: Vector2 points in the xy plane, any direction. It is drawn out along z, around the middle.
 func extrude(outline: Array, depth: float, at: Variant, mat: Variant, bevel := 0.002, turn_grain := false) -> void:
+	if lazy and _wait(extrude, [outline, depth, at, mat, bevel, turn_grain]): return
 	var o := PackedVector2Array(_points2(outline))
 	if Geometry2D.is_polygon_clockwise(o): o.reverse()
 	var b := minf(bevel, depth * 0.45)
@@ -360,6 +368,7 @@ static func round_rect(w: float, h: float, r: float, steps := 6) -> Array:
 ## Draws a profile along a line of points, with clean mitres: skirting, picture frames, crown moulding, handles of drawers.
 ## profile: points (distance to the right hand side of the walk, height along `up`), listed so that the outside is on the right: for a skirting from the floor up. closed: the line is a ring.
 func trim(profile: Array, path: Array, up: Vector3, mat: Variant, closed := false, round := 0.0012) -> void:
+	if lazy and _wait(trim, [profile, path, up, mat, closed, round]): return
 	var p := _soften(_points2(profile), round, false)
 	var nr := _profile_normals(p, false)
 	var xf := _xf(HERE)
@@ -430,6 +439,7 @@ func trim(profile: Array, path: Array, up: Vector3, mat: Variant, closed := fals
 ## A cushion lying flat: size.x by size.z, size.y thick. plump: how full it is. piping: a cord along the seam (0 = none, else its radius). border: height of a side band, 0 for a throw pillow,
 ## about 60 % of the thickness for the seat of a sofa.
 func pillow(size: Vector3, at: Variant, mat: Variant, piping := 0.0, border := 0.0, plump := 1.0, piping_mat: Variant = null) -> void:
+	if lazy and _wait(pillow, [size, at, mat, piping, border, plump, piping_mat]): return
 	var xf := _xf(at)
 	var off := _offset()
 	var m := clampi(int(maxf(size.x, size.z) / 0.018), 14, 40)
@@ -486,6 +496,7 @@ func pillow(size: Vector3, at: Variant, mat: Variant, piping := 0.0, border := 0
 ## A free surface: f(u, v) gives the place for u and v in 0..1. size: its width and height in metres for the texture. Seen from the front, u goes right and v goes down.
 ## thick: gives cloth and rugs a back and an edge. Without it the surface has one side only (use a material without culling, or call it twice).
 func sheet(nu: int, nv: int, f: Callable, at: Variant, mat: Variant, size := Vector2.ONE, thick := 0.0) -> void:
+	if lazy and _wait(sheet, [nu, nv, f, at, mat, size, thick]): return
 	var xf := _xf(at)
 	var off := _offset()
 	var pts := _grid(nu, nv, f, xf, mat, off, size, false)
@@ -618,6 +629,101 @@ static func mark(body: Node3D, surf: StringName, gi: Variant = null, size := Vec
 		body.add_to_group("gi")
 
 
+# =====================================================================  parts that wait (web pack)
+# The browser has one slow thread. There, and while the pack is written, a part is only noted down. When somebody asks for the points (mesh, _bufs), a sum over all numbers of all parts is the name
+# under which the finished points lie in the pack. A name that is not there (a thing that is different each time) is simply worked out. So nothing can be wrong, only slow.
+static var asked := [0, 0]        ## how many were in the pack, how many not
+static var _pack: Variant
+var lazy := World.web or WebBake.on
+var _later: Array[Array] = []     ## [function, arguments, frame, tint, grain, shift]
+var _numbers := PackedFloat32Array()
+var _named := []
+
+func _init() -> void:
+	lazy = lazy and (get_script() as Script).resource_path == "res://src/gen/kit.gd"          # the others look at their points while they build
+
+## The house stands: the finished points are no longer needed.
+static func empty_pack() -> void: _pack = {}
+
+func _wait(what: Callable, args: Array) -> bool:
+	_numbers.append(hash(what.get_method()) % 65536)
+	for i in args.size():
+		var v: Variant = args[i]
+		if v is Array or typeof(v) >= TYPE_PACKED_BYTE_ARRAY: args[i] = v.duplicate()         # the caller may go on with it
+		if v is StringName or v is String:
+			args[i] = Mats.of(v)
+			v = args[i]
+		_feed(v)
+	for v: Variant in [frame, tint, grain, shift]: _feed(v)
+	_later.append([what, args, frame, tint, grain, shift])
+	return true
+
+## All numbers with 32 bits: the last digit of a sine is not the same on every computer.
+func _feed(v: Variant) -> void:
+	match typeof(v):
+		TYPE_NIL: _numbers.append(-7.0)
+		TYPE_BOOL, TYPE_INT, TYPE_FLOAT: _numbers.append(float(v))
+		TYPE_VECTOR2: _numbers.append_array([v.x, v.y])
+		TYPE_VECTOR3: _numbers.append_array([v.x, v.y, v.z])
+		TYPE_COLOR: _numbers.append_array([v.r, v.g, v.b])
+		TYPE_TRANSFORM3D: for a: Vector3 in [v.basis.x, v.basis.y, v.basis.z, v.origin]: _numbers.append_array([a.x, a.y, a.z])
+		TYPE_ARRAY:
+			_numbers.append(v.size())
+			for e: Variant in v: _feed(e)
+		TYPE_CALLABLE: for at: Vector2 in [Vector2.ZERO, Vector2(1, 0), Vector2(0.31, 0.43), Vector2(0.5, 0.5), Vector2(0.77, 0.86), Vector2(0.2, 1.0)]: _feed(v.call(at.x, at.y))
+		TYPE_OBJECT:
+			var i := _named.find(v)
+			if i < 0:
+				i = _named.size()
+				_named.append(v)
+			_numbers.append(i)
+		TYPE_PACKED_FLOAT32_ARRAY: _numbers.append_array(v)
+		TYPE_PACKED_VECTOR2_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR4_ARRAY, TYPE_PACKED_COLOR_ARRAY: _numbers.append_array(v.to_byte_array().to_float32_array())
+		_: _numbers.append(hash(v) % 65536)
+
+func _work() -> void:
+	var list := _later.duplicate()
+	_later.clear()
+	var name := "%x_%d_%d" % [hash(_numbers), _numbers.size(), hash(_numbers.slice(_numbers.size() / 2))]
+	if World.web:
+		if _pack == null: _pack = WebPack.get_var("kits") if WebPack.has("kits") else {}
+		if _pack.has(name):
+			asked[0] += 1
+			var d: Dictionary = bytes_to_var((_pack[name][1] as PackedByteArray).decompress(_pack[name][0], FileAccess.COMPRESSION_ZSTD))
+			_parts = d.parts
+			_done.clear()
+			for e: Array in d.list:
+				var b := Buf.new()
+				b.v = e[1]
+				b.n = e[2]
+				b.t = e[3]
+				b.uv = e[4]
+				b.c = e[5]
+				b.tri = e[6]
+				_done[_named[e[0]]] = b
+			return
+		asked[1] += 1
+	var now := [frame, tint, grain, shift]
+	lazy = false
+	for l: Array in list:
+		frame = l[2]
+		tint = l[3]
+		grain = l[4]
+		shift = l[5]
+		(l[0] as Callable).callv(l[1])
+	frame = now[0]
+	tint = now[1]
+	grain = now[2]
+	shift = now[3]
+	lazy = true
+	if not WebBake.on: return
+	var out := []
+	for m: Variant in _done:
+		var b: Buf = _done[m]
+		out.append([_named.find(m), b.v, b.n, b.t, b.uv, b.c, b.tri])
+	WebBake.keep_kit(name, {"parts": _parts, "list": out})
+
+
 # =====================================================================  inside
 func _xf(at: Variant, framed := true) -> Transform3D:
 	var t: Transform3D = at if at is Transform3D else Transform3D(Basis.IDENTITY, at as Vector3)
@@ -629,6 +735,7 @@ func _offset() -> Vector2:
 
 ## Adds finished points. t: direction of +u, w is 1 when v goes down seen from the front. tri: three vertex numbers each, clockwise seen from the front.
 func raw(mat: Variant, xf: Transform3D, v: PackedVector3Array, n: PackedVector3Array, t: PackedVector4Array, uv: PackedVector2Array, tri: PackedVector3Array) -> void:
+	if lazy and _wait(raw, [mat, xf, v, n, t, uv, tri]): return
 	var m: Material = mat if mat is Material else Mats.of(mat)
 	if not _bufs.has(m): _bufs[m] = Buf.new()
 	var b: Buf = _bufs[m]
