@@ -44,7 +44,7 @@ static func night(s: MindScene) -> void:
 			await _search(s)
 			done = true
 		var h := s.mind.hour()
-		if not n.is_on() and not n.due() and (h > 23.0 or h < 12.0): break
+		if not n.is_on() and (h > 6.4 and h < 20.0 or not n.due() and (h > 23.0 or h < 12.0)): break          # also when he never came
 	if not s.over: s.mind._wear = "pyjama"
 
 

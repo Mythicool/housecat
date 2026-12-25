@@ -429,7 +429,7 @@ func _charms() -> void:
 
 ## Everything that can end the night, in every stage.
 func _broken() -> void:
-	for s: StringName in [&"sky", &"stuck", &"out", &"shh", &"work", &"hide", &"away", &"cork"]:
+	for s: StringName in World.arg("stages", "sky,stuck,out,shh,work,hide,away,cork").split(","):
 		for how: StringName in [&"title", &"sleep", &"unpack", &"pause"]:
 			await stand(n._hearth(0.5, 1.9), n._flue(0.4))
 			n.begin()
@@ -489,6 +489,7 @@ func _seams() -> void:
 	n.bang(0.9, cat.global_position)
 	expect(await until(func() -> bool: return n.stage == &"hide" and n.hidden != &"", 6.0), "too loud in the middle of the chase: he hides without a cap (%s)" % n.hidden)
 	expect(await until(func() -> bool: return n.stage in [&"work", &"chase"], 40.0), "and comes out again")
+	World.clock.running = true
 	(World.sim as Sim).director.start(&"power_cut", 0.4)
 	expect(await until(func() -> bool: return not n.is_on(), 3.0), "the power is cut: he is gone within a second")
 	expect(n.gave.size() == 3 and get_tree().get_nodes_in_group(&"one_boot").size() == 1, "the presents lie there, one boot too")
@@ -497,6 +498,7 @@ func _seams() -> void:
 	n.unpack(d)
 	expect(is_instance_valid(n.jokes.cap), "he went home without his cap, and a saved life knows it")
 	expect(await until(func() -> bool: return not (World.sim as Sim).director.is_on(&"power_cut"), 90.0), "the light comes back")
+	World.clock.running = false
 
 
 func _save() -> void:
