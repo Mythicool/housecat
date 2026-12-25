@@ -157,8 +157,33 @@ func _test_flop() -> void:
 	await on_paws()
 
 
+## [place, yaw, metres] of the longest straight way that is free for a whole cat.
+func _lane() -> Array:
+	var best := [home, 0.0, 0.0]
+	for x in range(-11, 12):
+		for z in range(-8, 9):
+			var p := Vector3(x * 0.5, 0.02, z * 0.5)
+			if Plan.room_at(p) == &"outside" or not World.ray(p + Vector3.UP * 0.9, p + Vector3.UP * 0.06).is_empty(): continue
+			for i in 16:
+				var yaw := i * PI / 8.0
+				var d := Vector3(-sin(yaw), 0, -cos(yaw))
+				var far := 9.0
+				for side: float in [-0.16, 0.0, 0.16]:
+					for y: float in [0.07, 0.2, 0.34]:
+						var from := p + d.rotated(Vector3.UP, PI * 0.5) * side + Vector3.UP * y
+						var hit := World.ray(from, from + d * far)
+						if not hit.is_empty(): far = from.distance_to(hit.position)
+				if far > best[2]: best = [p, yaw, far]
+	return best
+
+
 func _test_pop() -> void:
 	if in_gym: await stand(Vector3(-6.3, 0.02, 0), -PI * 0.5)
+	else:                                          # the longest free way through the house, or the cat runs into a table and that is what stops it
+		var way := _lane()
+		print("    a free lane of %.1f m from %s" % [way[2], way[0]])
+		await stand(way[0], way[1])
+		World.cam.yaw = way[1]
 	hold("forward")
 	hold("run")
 	await bot.ticks(60)

@@ -102,6 +102,7 @@ void fragment() {
 	vec3 below, c = coat_color(at * 1000.0, part, mask.g, below);
 	ALBEDO = hair_tone(c, below, part, mask.g, tip, mix(s.y, 0.5, calm)) * mix(mix(0.62, 1.05, seam), 0.90, calm) * mix(1.0, 0.45, wet) * mix(0.55, 1.0, part.w) * (1.0 - 0.6 * gap_);
 	ALBEDO = lock_tone(ALBEDO, below, lock_, open_, part);
+	if (powder > 0.01) ALBEDO = mix(ALBEDO, SNOW, snow_on(root.xyz, part.x, h, vec2(textureLod(tufts, root.xyz / (tuft_tile * 1.3) + 0.21, 0.0).a, s.y)));
 	vec3 round_ = normalize(NORMAL - mat3(VIEW_MATRIX) * (mat3(MODEL_MATRIX) * lock_.xyz) * lock_round * (1.0 - 0.8 * part.x));      // every lock is round, so one side of it catches the light
 	// From far away single hairs melt together. Then what counts is how the coat looks on average: mostly tips.
 	float melt = max(smoothstep(0.22, 0.75, length(rest_x) * 1000.0), smoothstep(0.05, 0.25, bent));      // a lid pulls the hairs apart

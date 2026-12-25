@@ -47,6 +47,13 @@ func _physics_process(_dt: float) -> void:
 		_was[i] = 1 if down else 0
 
 
+## All four paws carry it now: snow that melts in the fur.
+func soak(kind: StringName) -> void:
+	for i in 4:
+		_kind[i] = kind
+		_dirt[i] = STEPS
+
+
 func _step(i: int, at: Vector3) -> void:
 	var dirt := Spills.at_paw(at)
 	if dirt != &"":

@@ -88,6 +88,7 @@ void vertex() {
 			tone = lock_tone(tone, below, lock_, open_, CUSTOM1);      // the mean tone of the coat, a little uneven
 		}
 		tone *= mix(1.0, 0.45, wet);
+		if (powder > 0.01 && !free_) tone = mix(tone, SNOW, snow_on(CUSTOM0.xyz, CUSTOM1.x, h, vec2(textureLod(tufts, CUSTOM0.xyz / (tuft_tile * 1.3) + 0.21, 0.0).a, r2.x)));
 		room = room_light((MODEL_MATRIX * vec4(CUSTOM0.xyz, 1.0)).xyz, normalize(mat3(MODEL_MATRIX) * n));
 	}
 }

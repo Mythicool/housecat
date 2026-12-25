@@ -425,21 +425,21 @@ func _push(file: String, seconds: float) -> Prop:
 	var paw := cat.get_node("Paw") as CatPaw
 	paw.target = p
 	hold("paw")
+	var hands := mind.takes_push                  # Robin with a hand free would catch it (TwoHands), and here they only stare
+	mind.takes_push = Callable()
 	var t0 := mind.time
 	await roll(file, 24.0, func() -> bool:
 		if mind.time - t0 > seconds and _down.has("paw"): release("paw")
 		return did(&"stare") and (mind.scene == null or mind.scene.id != &"stare"), 1.3)
 	if _down.has("paw"): release("paw")
+	mind.takes_push = hands
 	return p
 
 
 func _do_stare() -> void:
 	mind.played.clear()
 	mind.told.clear()
-	var hands := mind.takes_push                  # Robin with a hand free would catch it (TwoHands), and here they only stare
-	mind.takes_push = Callable()
 	var p := await _push("stare", 99.0)
-	mind.takes_push = hands
 	expect(did(&"stare"), "Robin sees the slow push")
 	expect(int(mind.told.get(&"beaten", 0)) == 1, "the thing fell, and Robin has lost: %s, height %.2f" % [mind.told, p.global_position.y if is_instance_valid(p) else -1.0])
 

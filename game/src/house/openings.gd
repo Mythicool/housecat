@@ -132,7 +132,11 @@ static func _snow_cushion(k: Kit, w: float, id: int) -> void:
 	k.sheet(28, 8, f, HERE, "snow", Vector2(w, 0.15))
 
 
-## The big glass door to the porch: a fixed half and a sliding half.
+## The big glass door to the porch: a fixed half and a half that slides (leaves[name], a Leaf). It is locked until somebody has built a place behind it (src/goat/porch).
+static var leaves := {}
+
+const SASH := 0.066              ## width of the wood round the panes of the glass door
+
 static func slider(root: Node3D, name: StringName, o: Dictionary) -> void:
 	var f := Shell.frame(o)
 	var w := Shell.width(o)
@@ -147,15 +151,29 @@ static func slider(root: Node3D, name: StringName, o: Dictionary) -> void:
 	k.box(Vector3(w - e * 2.0, e, 0.13), Vector3(0, h - e * 0.5, FRAME_Z), white, 0.003)
 	k.box(Vector3(w, 0.022, 0.30), Vector3(0, 0.005, -0.15), "oak", 0.004)
 	for z: float in [-0.025, 0.030]: k.box(Vector3(w - e * 2.0, 0.008, 0.007), Vector3(0, 0.019, FRAME_Z + z), steel, 0.001)
-	var iw := (w - e * 2.0 + 0.06) * 0.5
-	var ih := h - e - 0.024
-	for i in 2:
-		var c := Vector3((-1.0 if i == 0 else 1.0) * (w * 0.5 - e - iw * 0.5), 0.022 + ih * 0.5, FRAME_Z + (0.030 if i == 0 else -0.025))
-		_sash(k, root, c, Vector2(iw, ih), 0.066, white, 1, 1, false, 0.040, 0.125)
-		if i == 0:
-			var x := c.x + iw * 0.5 - 0.033
-			k.slab(Vector3(0.034, 0.008, 0.20), 0.012, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(x, 1.02, c.z + 0.024)), steel, 0.002)
-			k.tube([Vector3(x, 0.95, c.z + 0.026), Vector3(x, 0.955, c.z + 0.058), Vector3(x, 1.02, c.z + 0.066), Vector3(x, 1.085, c.z + 0.058), Vector3(x, 1.09, c.z + 0.026)], 0.007, HERE, steel, true, 1)
+	var size := Vector2((w - e * 2.0 + 0.06) * 0.5, h - e - 0.024)
+	var x := w * 0.5 - e - size.x * 0.5
+	_sash(k, root, Vector3(x, 0.022 + size.y * 0.5, FRAME_Z - 0.025), size, SASH, white, 1, 1, false, 0.040, 0.125)
 	Shell.casing(k, HERE, w, 0.0, h, 0.0, white)
 	k.build(root, "Slider_" + name)
-	Kit.solid(root, Vector3(w, h, 0.08), f * Kit.put(0, h * 0.5, FRAME_Z), &"glass", null, World.L_WORLD).name = "Glass_" + name
+	Kit.solid(root, Vector3(size.x + e, h, 0.08), f * Kit.put(x + e * 0.5, h * 0.5, FRAME_Z), &"glass", null, World.L_WORLD).name = "Glass_" + name
+	for s: float in [-1.0, 1.0]: Kit.solid(root, Vector3(e, h, 0.13), f * Kit.put(s * (w - e) * 0.5, h * 0.5, FRAME_Z), &"wood", null, World.L_WORLD).name = "Post_" + name
+	Kit.solid(root, Vector3(w, 0.10, 0.13), f * Kit.put(0, h + 0.0, FRAME_Z), &"wood", null, World.L_WORLD).name = "Lintel_" + name
+	leaves[name] = _sliding(root, f * Kit.put(-x, 0.022, FRAME_Z + 0.030), size, white, steel)
+
+
+## The half that slides. Its own space: the middle of its lower edge, seen from the room it slides to the right, the garden lies at -z.
+static func _sliding(root: Node3D, at: Transform3D, size: Vector2, white: Material, steel: Material) -> Leaf:
+	var l := Leaf.slide(root, "GlassDoor", at, Vector3.RIGHT, size.x - SASH * 2.0, 8.0)          # it runs on rollers, so it feels light
+	var k := Kit.new()
+	_sash(k, l, Vector3(0, size.y * 0.5, 0), size, SASH, white, 1, 1, false, 0.040, 0.125)
+	var x := size.x * 0.5 - SASH * 0.5                  # the handle is in the middle of the door. The other edge, where the gap opens, is behind the curtain
+	k.slab(Vector3(0.034, 0.008, 0.20), 0.012, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(x, 0.998, 0.024)), steel, 0.002)
+	k.tube([Vector3(x, 0.928, 0.026), Vector3(x, 0.933, 0.058), Vector3(x, 0.998, 0.066), Vector3(x, 1.063, 0.058), Vector3(x, 1.068, 0.026)], 0.007, HERE, steel, true, 1)
+	k.build(l, "Looks")
+	l.solid(Vector3(size.x, size.y, 0.040), Vector3(0, size.y * 0.5, 0), &"glass")
+	l.handle = Vector3(x, 0.998, 0.062)
+	l.sound = &"slider"
+	l.loud = 0.35
+	l.locked = true
+	return l

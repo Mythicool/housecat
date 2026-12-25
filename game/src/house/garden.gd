@@ -20,6 +20,7 @@ func _ready() -> void:
 	_trees()
 	_bushes()
 	_feeder()
+	_roof()
 	_neighbours()
 	_far_woods()
 	_street_lamp()
@@ -238,6 +239,92 @@ func _feeder() -> void:
 	for s: float in [-1.0, 1.0]: k.box(Vector3(0.27, 0.016, 0.40), Transform3D(Basis(Vector3(0, 0, 1), -0.62 * s), Vector3(0.105 * s, 1.70, 0)), wood)
 	k.sheet(10, 6, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.46, 1.80 - 0.30 * absf(u - 0.5) + 0.035 * sin(PI * v), (v - 0.5) * 0.43), Kit.HERE, mat(&"", Color.WHITE, 1.0))
 	k.build(self, "Feeder")
+
+
+## The roof of the own house. Nobody in the rooms sees it, but whoever stands on the porch looks up: white boards below the eaves, a gutter, snow that hangs over its edge, icicles.
+## World.house.garden.eaves   the lower edge of the gutter above the porch: height and z
+const EAVES := Vector2(2.50, 5.93)
+var roof_snow: MeshInstance3D    ## of the south side
+
+func _roof() -> void:
+	var b := Plan.BOUNDS.grow(Plan.OUTER)
+	const OVER := 0.55                                   # how far it reaches over the walls
+	const RISE := 0.42                                   # metres up for each metre in
+	const Y := 2.62
+	var w := b.size.x + OVER * 2.0
+	var half := b.size.y * 0.5 + OVER
+	var slope := atan(RISE)
+	var long := half / cos(slope)
+	var white := mat(&"", Color(0.80, 0.79, 0.76), 0.25)
+	var tiles := mat(&"", Color(0.17, 0.16, 0.165), 0.0)
+	var zinc := mat(&"", Color(0.33, 0.34, 0.35), 0.35)
+	var k := Kit.new()
+	for s: float in [-1.0, 1.0]:
+		for i in 4: k.box(Vector3(w, 0.014, 0.143), Vector3(0, Y + 0.007, s * (half - 0.075 - i * 0.150)), white, 0.003)
+		k.box(Vector3(w, 0.17, 0.024), Vector3(0, Y + 0.080, s * (half + 0.010)), white, 0.003)
+		var on := Transform3D(Basis(Vector3.RIGHT, slope * s), Vector3(0, Y + 0.16 + half * RISE * 0.5, s * half * 0.5))
+		k.box(Vector3(w, 0.05, long + 0.03), on, tiles, 0.0)
+		k.trim([[0.0, 0.0], [0.052, 0.020], [0.078, 0.066], [0.082, 0.108], [0.074, 0.108], [0.064, 0.060], [0.046, 0.030], [0.0, 0.012]], [Vector3(-w * 0.5 * s, Y + 0.012, s * (half + 0.022)), Vector3(w * 0.5 * s, Y + 0.012, s * (half + 0.022))], Vector3.UP, zinc)
+	for x: float in [-1.0, 1.0]:
+		k.extrude([[-half, 0.0], [half, 0.0], [0.0, half * RISE]], 0.05, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(x * (b.size.x * 0.5 - 0.02), Y + 0.13, 0)), mat(&"brick", Color.WHITE, 0.0), 0.0)
+		k.box(Vector3(OVER, 0.014, half * 2.0), Vector3(x * (w - OVER) * 0.5, Y + 0.004, 0), white, 0.0)
+	# a drain pipe at the corner, with a bend at the top
+	k.tube([Vector3(-6.98, Y + 0.02, half + 0.05), Vector3(-6.98, Y - 0.08, half + 0.02), Vector3(-6.98, Y - 0.32, b.end.y + 0.07), Vector3(-6.98, Y - 0.48, b.end.y + 0.05), Vector3(-6.98, 0.8, b.end.y + 0.05), Vector3(-6.98, GROUND, b.end.y + 0.05)], 0.037, Kit.HERE, zinc, false, 0, 10)
+	k.build(self, "Roof")
+	var n := FastNoiseLite.new()
+	n.seed = 31
+	n.frequency = 1.0
+	for part: Array in [[-1.0, -w * 0.5 - 0.03, w * 0.5 + 0.03], [1.0, -w * 0.5 - 0.03, -6.95], [1.0, -6.95, -2.10], [1.0, -2.10, w * 0.5 + 0.03]]:
+		var s: float = part[0]
+		var x0: float = part[1]
+		var x1: float = part[2]
+		var c := Kit.new()
+		var at := func(x: float, v: float) -> Vector3:
+			var wave := n.get_noise_2d(x * 0.8, s * 7.0) * 0.5 + n.get_noise_2d(x * 2.6, s * 3.0) * 0.28 + n.get_noise_2d(x * 7.0, 1.0) * 0.10
+			var thick := (0.24 + 0.07 * wave) * sqrt(clampf((w * 0.5 + 0.03 - absf(x)) * 2.6, 0.0, 1.0))
+			var run := minf(v / 0.62, 1.0)                    # most of the grid is needed at the edge
+			var z := lerpf(0.0, half - 0.02, run)
+			var y := Y + 0.19 + (half - z) * RISE + thick
+			if v > 0.62:                                       # round over the edge and down, and a little back below
+				var q := (v - 0.62) / 0.38
+				var out := 0.105 + 0.075 * wave
+				z += sin(minf(q * 1.25, 1.0) * PI * 0.62) * out - maxf(q - 0.80, 0.0) * 0.30
+				y -= (thick + 0.045 + 0.055 * maxf(wave + 0.35, 0.0)) * pow(q, 1.45)
+			return Vector3(x, y, z * s)
+		var white_ := mat(&"", Color.WHITE, 1.0)
+		c.sheet(maxi(ceili((x1 - x0) * 11.4), 8), 16, func(u: float, v: float) -> Vector3: return at.call(lerpf(x0, x1, u if s > 0.0 else 1.0 - u), v), Kit.HERE, white_, Vector2(x1 - x0, 6.0))
+		if s > 0.0:                                            # the broken edges beside the piece that has gone
+			for cut: Array in [[x0, 1.0], [x1, -1.0]]:
+				if absf(cut[0]) < w * 0.5: c.sheet(16, 2, func(u: float, v: float) -> Vector3:
+					var top: Vector3 = at.call(cut[0], u if cut[1] < 0.0 else 1.0 - u)
+					return top.lerp(Vector3(top.x, Y + 0.17 + maxf(half - top.z, -0.02) * RISE, top.z), v), Kit.HERE, white_, Vector2(6.0, 0.3))
+		var m := c.build(self, "RoofSnow" + ("North" if s < 0.0 else "South"))
+		if s > 0.0 and x0 > -7.0 and x1 < -2.0: roof_snow = m
+	_icicles(w, half, Y)
+
+
+## Longer where the warm air of the door comes out. Three kinds, one draw call for each.
+func _icicles(w: float, half: float, y: float) -> void:
+	var ice := ShaderMaterial.new()
+	ice.shader = load("res://shaders/house/icicle.gdshader")
+	var spots := [[], [], []]
+	var x := -w * 0.5 + 0.2
+	while x < w * 0.5 - 0.2:
+		var group := 0.5 + 0.5 * sin(x * 2.3) * sin(x * 0.9 + 1.0)
+		var warm := exp(-pow((x + 4.2) / 1.6, 2.0))
+		var long := (0.05 + 0.24 * group * _rng.randf() + 0.20 * warm * _rng.randf()) * _rng.randf_range(0.6, 1.25)
+		var wide := clampf(0.010 + long * 0.045, 0.008, 0.030)
+		if _rng.randf() < 0.82: spots[_rng.randi() % 3].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU) * Basis(Vector3.RIGHT, _rng.randf_range(-0.05, 0.05)) * Basis.from_scale(Vector3(wide, long, wide)), Vector3(x, y + 0.018, half + 0.085 + _rng.randf_range(-0.012, 0.012))))
+		x += _rng.randf_range(0.035, 0.16) * lerpf(1.5, 0.8, group)
+	for i in 3:
+		var k := Kit.new()
+		var p := []
+		for j in 15:
+			var v := j / 14.0
+			p.append([maxf((1.0 - pow(v, 0.80)) * (1.0 + 0.13 * sin(v * 19.0 + i * 2.1)) * (1.0 + 0.5 * smoothstep(0.12, 0.0, v)), 0.02), -v])
+		p.reverse()
+		k.lathe(p, Kit.HERE, ice, 0.0, 9)
+		if not spots[i].is_empty(): Kit.spread(self, "Icicles%d" % i, k.mesh(), spots[i], false)
 
 
 # =====================================================================  beyond the fence

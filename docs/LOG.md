@@ -1,5 +1,22 @@
 # Diary (newest first)
 
+## 2026-12-25, H6 the porch: snow behind the glass
+- The glass door slides. Two meows, the bells on its handle or the key "use" ask, Robin opens it a hand wide: "In or out?" It takes the cat too long, and nobody heats the street. When nobody comes, the latch gives way, so no cat is ever locked out.
+- Deep snow is a map of heights, one number for every 2.5 cm. It is only seen, nothing stands on it, so nothing gets stuck in it. The cat wades in a trench that stays, runs in bows, shakes a paw, and after a pounce only its tail looks out.
+- Behind the rail the snow is higher than a cat: the tail swims through the garden like the fin of a shark, with leaps like a dolphin.
+- A limp cat on the heap becomes a ball with paws and a tail. It rolls through the door, the living room and the kitchen, takes small things along and Robin down, and bursts at a wall or with the jump key.
+- A loud noise below the roof brings its snow down. A shovel falls over. Snow in the fur melts indoors: a shake, wet paws, a puddle.
+- Not in the brief: the house has a roof now, with a gutter and icicles, because one sees it from the porch.
+- Lesson: a uniform called `r` beside an include file with a local `r` ends Godot 4.7.2 at the start (signal 4), and the script check does not see it. A handle in an outer wall counted as "outside", so Robin found no place to stand.
+- Open: snowman, icicles to bat, sled on snow, magpie.
+
+## 2026-12-25, J4 the evening of the 24th is joined (first half)
+- H1 H2 H7 H8 H9 play together, `check.sh` and `t_boot` are ok, the Windows build `8c68a84` starts and plays, and the browser version has the same game.
+- Faults of the game that the old tests found: a spark asked a thing that had just broken (script error), a paw between two bubbles burst only one, a limp cat that slid on the carpet burst none, the paper roll never came to its end, a rubber cat never came to rest, heaps of grains lost their number, the drawer of the catnip could be gone.
+- Many red lines were the tests: Robin had breakfast instead of sitting down at the desk, the camera turned the view before the run, a throw and a flop in the same moment, tests with Robin that are meant without.
+- Tools: three tests without a window at once, `FIRST=1` in the tools of main, a quiet bench no longer waits for itself.
+- Not solved: the toaster (29 of 36 throws land on the cupboards, 34 are asked for), a crash of `t_run` without a window, the list in `HANDOFF.md`.
+
 ## 2026-12-25, the browser version is online (night shift, branch `browser`, folder `browser/`)
 - https://housecat-game.netlify.app, public, the code stays private. `game/` here was not changed for it. Everything about it stands in `browser/docs/`.
 - It stood still for minutes at first: Chrome on Windows translates each shader for Direct3D, 1 to 15 s each. Now the page prepares all of them side by side during the download, in the context of the game itself.
@@ -14,8 +31,8 @@
 - Not in the brief: Robin really stands in the bath now, behind a curtain that closes. Flush, and a head and a hand come out: COLD!
 - Numbers changed: a wall throws from 1.9 m/s on, 45 s of flood, no puddles of `Spills` but one sheet of water (`flood.gd`).
 - Repaired on the way: a camera in the niche of a window made the bedroom black (`light.gd`).
-- Found by the pairs of `t_chaos`: wide eyes stayed after a jump out of the jet, and who jumped off without the stick came down on the ball again.
-- Proof: `t_roll` (15 rides through all doors 92 checks, seams 174), `t_chaos --only=pairs` with `ball jet stare geyser` in both directions.
+- Found by tests: the hall runner in folds before the bath door locked Robin out of the bath for ever (`rug_surf.gd`, one line); the lid lay shut while it said open; wide eyes stayed after a jump out of the jet.
+- Proof, all without a window: `t_roll` 109 + 41 + doors 92 + seams 174, 0 failed; `t_chaos --only=pairs` with `ball jet stare geyser` first ok; `t_boot --ui --mind` ok. 1920x1080: cat on the ball 62 pictures per second, bath dry 83, flooded 76.
 - Lesson: `body_entered` comes when the speed is gone already, keep the speed of the tick before. `Human.reach` follows a Node3D, not a function. A waiting `MindScene` goes on only at the beat of the mind, so small movements belong into `_process`.
 
 ## 2026-12-25, H2 the picture shows the joke

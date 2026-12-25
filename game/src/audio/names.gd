@@ -107,9 +107,9 @@ const TABLE := [
 	["door_latch", "house.door", 3, -25.0, {"of": "latch"}],
 	["door_front", "house.door", 2, -13.0, {"of": "front"}],
 	["knock", "house.door", 3, -17.0, {"of": "knock"}],
-	["%s", "house.leaf", 3, -23.0, {"each": ["cupboard_open", "drawer_open", "oven_open", "trash_open", "piano_lid_open", "plastic_lid_open", "wardrobe_open", "washer_door_open", "toilet_lid_open", "laptop_open"]}],
-	["%s", "house.leaf", 4, -20.0, {"each": ["cupboard_shut", "drawer_shut", "oven_shut", "trash_shut", "piano_lid_shut", "plastic_lid_shut", "wardrobe_shut", "washer_door_shut", "toilet_lid_shut", "laptop_shut"]}],
-	["%s", "house.leaf", 2, -24.0, {"each": ["cupboard_stop", "drawer_stop", "oven_stop", "fridge_stop", "trash_stop", "piano_lid_stop"]}],
+	["%s", "house.leaf", 3, -23.0, {"each": ["cupboard_open", "drawer_open", "slider_open", "oven_open", "trash_open", "piano_lid_open", "plastic_lid_open", "wardrobe_open", "washer_door_open", "toilet_lid_open", "laptop_open"]}],
+	["%s", "house.leaf", 4, -20.0, {"each": ["cupboard_shut", "drawer_shut", "slider_shut", "oven_shut", "trash_shut", "piano_lid_shut", "plastic_lid_shut", "wardrobe_shut", "washer_door_shut", "toilet_lid_shut", "laptop_shut"]}],
+	["%s", "house.leaf", 2, -24.0, {"each": ["cupboard_stop", "drawer_stop", "slider_stop", "oven_stop", "fridge_stop", "trash_stop", "piano_lid_stop"]}],
 	# --- machines and small things of the house
 	["clock", "house.clock", 1, -31.0, {"of": "both", "loop": true}],           # tick, tock, one each second. The clock in the living room asks for -14 dB, so this is meant for that
 	["clock_tick", "house.clock", 4, -41.0, {"of": "tick", "vary": 0.0}],
@@ -250,6 +250,9 @@ const TABLE := [
 	["ball_boing", "nonsense.rubber", 4, -16.0, {"of": "boing", "vary": 0.05}], ["ball_hiss", "nonsense.rubber", 3, -21.0, {"of": "hiss", "vary": 0.05}], ["ball_jet", "nonsense.rubber", 1, -13.0, {"of": "jet", "loop": true}],          # the exercise ball (src/goat/roll)
 	["ball_pump", "nonsense.rubber", 3, -22.0, {"of": "pump", "vary": 0.04}], ["ball_skin", "nonsense.rubber", 2, -20.0, {"of": "skin"}],
 	["pipe_rumble", "nonsense.pipes", 1, -13.0, {"of": "rumble", "vary": 0.0}], ["geyser", "nonsense.pipes", 1, -11.0, {"of": "geyser", "vary": 0.0}], ["plunger", "nonsense.pipes", 3, -17.0, {"of": "plunger", "vary": 0.06}],          # the toilet
+	# --- the porch (src/goat/porch)
+	["snow_roll", "snow.ball", 1, -23.0, {"of": "roll", "loop": true}], ["snow_burst", "snow.ball", 3, -13.0, {"of": "burst", "vary": 0.05}],
+	["ice_ring", "snow.ice", 7, -27.0, {"of": "ring", "vary": 0.06}], ["ice_break", "snow.ice", 4, -21.0, {"of": "break", "vary": 0.06}],
 	# --- the pet cameras (src/goat/replay)
 	["tv_hiss", "replay.tv", 3, -27.0, {"of": "hiss", "vary": 0.03}], ["cam_zoom", "replay.tv", 1, -28.0, {"of": "zoom", "vary": 0.0}], ["cam_beep", "replay.tv", 1, -36.0, {"of": "beep", "vary": 0.0}],
 	# --- the man in the chimney (src/goat/visitor)

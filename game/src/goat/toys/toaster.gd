@@ -141,7 +141,7 @@ func _help(cat: Cat, dt: float) -> void:
 	var p := cat.global_position
 	var way := cat.wish.normalized()
 	var flat := cat.leap.flat_speed()
-	for d: float in [0.0, 0.16, 0.30, 0.45, 0.60, 0.80, 1.0]:
+	for d: float in [0.0, 0.16, 0.30, 0.45, 0.60, 0.80, 1.0, 1.2, 1.4]:          # as far as OUT may carry the cat away from the cupboards
 		var h := cat.ray(p + way * d + Vector3.UP * 0.32, p + way * d + Vector3.DOWN * 0.9)
 		if h.is_empty() or h.normal.y < 0.8 or h.position.y < HIGH: continue
 		var vy := cat.velocity.y

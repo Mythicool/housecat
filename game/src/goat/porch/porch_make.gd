@@ -1,0 +1,213 @@
+class_name PorchMake
+extends RefCounted
+## How the porch looks: boards, rail, a bench under snow, a shovel, a pot, the lamp beside the door and the lights on the rail. Nothing in here moves. Porch puts it in its place.
+
+const WOOD := Color(0.47, 0.41, 0.36)
+const DARK := Color(0.40, 0.35, 0.31)
+
+static var _noise: FastNoiseLite
+
+
+static func bumps(p: Vector3) -> float:
+	if _noise == null:
+		_noise = FastNoiseLite.new()
+		_noise.seed = 77
+		_noise.frequency = 1.0
+	return _noise.get_noise_3dv(p)
+
+
+## Snow that lies on something: a cushion around the middle of its lower side, x by z, thick in the middle, uneven, hanging over a little.
+static func cushion(k: Kit, size: Vector3, at: Transform3D, mat: Material, seed_ := 0.0) -> void:
+	var nu := clampi(ceili(size.x / 0.035), 6, 60)
+	var nv := clampi(ceili(size.z / 0.035), 5, 20)
+	k.sheet(nu, nv, func(u: float, v: float) -> Vector3:
+		var a := (u - 0.5) * 2.0
+		var b := (v - 0.5) * 2.0
+		# a round edge: the grid goes over the side and down
+		var ea := signf(a) * (1.0 - pow(1.0 - absf(a), 1.8))
+		var eb := signf(b) * (1.0 - pow(1.0 - absf(b), 1.8))
+		var rim := pow(clampf((1.0 - absf(ea)) * size.x / size.z * 1.6, 0.0, 1.0), 0.45) * pow(clampf((1.0 - absf(eb)) * 1.6, 0.0, 1.0), 0.45)
+		var p := Vector3(ea * size.x * 0.5, 0.0, eb * size.z * 0.5)
+		var n := bumps(Vector3(p.x * 2.6 + seed_, 3.0, p.z * 2.6)) * 0.45 + bumps(Vector3(p.x * 8.0, seed_, p.z * 8.0)) * 0.16
+		return Vector3(p.x * (1.0 + 0.02 * n), size.y * rim * (0.78 + 0.5 * n) - 0.004, p.z * (1.0 + 0.10 * n)), at, mat, Vector2(size.x, size.z))
+
+
+static func snow() -> Material: return Garden.mat(&"", Color.WHITE, 1.0)
+
+
+## Boards that nobody sees in winter except at the edge, and the rail on three sides.
+static func deck(root: Node3D) -> void:
+	var k := Kit.new()
+	var w := Garden.mat(&"oak", WOOD, 0.9)
+	var d := Garden.mat(&"oak", DARK, 0.8)
+	var wide := Porch.X1 - Porch.X0
+	var deep := Porch.Z1 - Porch.Z0
+	var mid := Vector3((Porch.X0 + Porch.X1) * 0.5, Porch.DECK, (Porch.Z0 + Porch.Z1) * 0.5)
+	for i in ceili(deep / 0.145): k.box(Vector3(wide + 0.06, 0.028, 0.138), Vector3(mid.x, Porch.DECK - 0.014, Porch.Z0 + 0.07 + i * 0.145), w, 0.004)
+	k.box(Vector3(wide + 0.02, 0.20, 0.035), Vector3(mid.x, Porch.DECK - 0.13, Porch.Z1 + 0.02), d)
+	for x: float in [Porch.X0 - 0.01, Porch.X1 + 0.01]: k.box(Vector3(0.035, 0.20, deep), Vector3(x, Porch.DECK - 0.13, mid.z), d)
+	k.build(root, "Deck")
+
+
+## The three sides of the rail as [from, to], always with the house on the left.
+static func sides() -> Array:
+	return [[Vector3(Porch.X0, 0, Porch.Z0 + 0.14), Vector3(Porch.X0, 0, Porch.Z1)], [Vector3(Porch.X0, 0, Porch.Z1), Vector3(Porch.X1, 0, Porch.Z1)], [Vector3(Porch.X1, 0, Porch.Z1), Vector3(Porch.X1, 0, Porch.Z0 + 0.14)]]
+
+
+static func rail(root: Node3D) -> void:
+	var k := Kit.new()
+	var white := Kit.new()
+	var w := Garden.mat(&"oak", WOOD, 0.75)
+	var d := Garden.mat(&"oak", DARK, 0.6)
+	var s := snow()
+	var bars := []
+	var top := Porch.DECK + Porch.RAIL
+	var nr := 0
+	for side: Array in sides():
+		var a: Vector3 = side[0]
+		var b: Vector3 = side[1]
+		var way := (b - a).normalized()
+		var long := a.distance_to(b)
+		var turn := Basis(Vector3.UP, atan2(-way.z, way.x))
+		var mid := (a + b) * 0.5
+		k.box(Vector3(long, 0.032, 0.105), Transform3D(turn, mid + Vector3.UP * (top - 0.016)), w, 0.006)
+		k.box(Vector3(long, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (top - 0.066)), d)
+		k.box(Vector3(long, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (Porch.DECK + 0.13)), d)
+		var posts := maxi(roundi(long / 1.55), 2)
+		for i in posts + 1:
+			if i == posts and nr < 2: continue                      # the next side begins with this post
+			var p := a.lerp(b, i / float(posts))
+			k.box(Vector3(0.092, Porch.RAIL + 0.40, 0.092), Transform3D(turn, p + Vector3.UP * (Porch.DECK + (Porch.RAIL - 0.20) * 0.5)), w, 0.006)
+			cushion(white, Vector3(0.125, 0.085, 0.125), Transform3D(turn, p + Vector3.UP * top), s, p.x * 3.0 + p.z)
+			if i < posts:
+				var q := a.lerp(b, (i + 1.0) / posts)
+				var gap := p.distance_to(q) - 0.14
+				cushion(white, Vector3(gap, 0.070, 0.120), Transform3D(turn, (p + q) * 0.5 + Vector3.UP * top), s, p.x + p.z * 2.0)
+		var n := int(long / 0.118)
+		for i in n:
+			var p := a + way * (i + 0.5) * long / n
+			bars.append(Transform3D(turn, p + Vector3.UP * (Porch.DECK + Porch.RAIL * 0.5 + 0.02)))
+		nr += 1
+	k.build(root, "Rail")
+	white.build(root, "RailSnow").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var bar := Kit.new()
+	bar.box(Vector3(0.034, Porch.RAIL - 0.20, 0.034), Vector3.ZERO, d, 0.004)
+	Kit.spread(root, "Bars", bar.mesh(), bars)
+
+
+## A garden bench. In summer somebody reads here. at: the middle of its back, on the boards.
+static func bench(root: Node3D, at: Transform3D) -> void:
+	var k := Kit.new()
+	k.frame = at
+	var w := Garden.mat(&"oak", Color(0.56, 0.47, 0.39), 0.55)
+	const L := 1.24
+	for i in 4: k.box(Vector3(L, 0.022, 0.092), Vector3(0, 0.425, -0.085 - i * 0.104), w, 0.005)
+	for x: float in [-1.0, 1.0]:
+		k.box(Vector3(0.055, 0.86, 0.055), Transform3D(Basis(Vector3.RIGHT, -0.16), Vector3(x * (L * 0.5 - 0.04), 0.43, 0.030)), w)
+		k.box(Vector3(0.055, 0.62, 0.055), Vector3(x * (L * 0.5 - 0.04), 0.31, -0.415), w)
+		k.box(Vector3(0.070, 0.026, 0.52), Vector3(x * (L * 0.5 - 0.04), 0.632, -0.205), w, 0.006)
+		k.box(Vector3(0.040, 0.060, 0.42), Vector3(x * (L * 0.5 - 0.04), 0.385, -0.21), w)
+	for i in 3: k.box(Vector3(L - 0.06, 0.085, 0.020), Transform3D(Basis(Vector3.RIGHT, -0.16), Vector3(0, 0.56 + i * 0.115, 0.015 + i * 0.019)), w, 0.004)
+	k.build(root, "Bench")
+	var s := Kit.new()
+	s.frame = at
+	cushion(s, Vector3(L - 0.02, 0.125, 0.43), Kit.put(0, 0.434, -0.235), snow(), 4.0)
+	cushion(s, Vector3(L - 0.05, 0.060, 0.075), Kit.put(0, 0.842, 0.060), snow(), 9.0)
+	for x: float in [-1.0, 1.0]: cushion(s, Vector3(0.095, 0.055, 0.50), Kit.put(x * (L * 0.5 - 0.04), 0.643, -0.205), snow(), x * 5.0)
+	s.build(root, "BenchSnow").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	Kit.solid(root, Vector3(L, 0.14, 0.44), at * Kit.put(0, 0.46, -0.235), &"snow", null, World.L_WORLD).name = "BenchSeat"
+	Kit.solid(root, Vector3(L, 0.50, 0.05), at * Kit.put(0, 0.64, 0.035, 0, -9.0), &"wood", null, World.L_WORLD).name = "BenchBack"
+	for x: float in [-1.0, 1.0]: Kit.solid(root, Vector3(0.07, 0.66, 0.48), at * Kit.put(x * (L * 0.5 - 0.04), 0.33, -0.215), &"wood", null, World.L_WORLD).name = "BenchSide"
+
+
+## See Shovel.
+static func shovel_looks(n: Node3D) -> void:
+	var k := Kit.new()
+	var red := Garden.mat(&"", Shovel.RED, 0.0)
+	var ash := Garden.mat(&"oak", Color(0.72, 0.58, 0.42), 0.0)
+	var black := Garden.mat(&"", Color(0.05, 0.05, 0.055), 0.0)
+	# the blade: a wide scoop with ribs, 44 cm
+	k.sheet(14, 9, func(u: float, v: float) -> Vector3:
+		var x := (u - 0.5) * 0.44
+		var y := (1.0 - v) * 0.34
+		var side := absf(u - 0.5) * 2.0
+		return Vector3(x, y, -0.055 * pow(side, 3.0) - 0.035 * sin(PI * minf(v * 1.1, 1.0)) - 0.004 * cos(x * 60.0)), Kit.HERE, red, Vector2(0.44, 0.34), 0.004)
+	k.rod(Vector3(0, 0.20, 0.004), Vector3(0, 1.24, 0.004), 0.0155, ash)
+	k.tube([Vector3(0, 1.20, 0.004), Vector3(-0.055, 1.27, 0.004), Vector3(-0.060, 1.335, 0.004), Vector3(0.060, 1.335, 0.004), Vector3(0.055, 1.27, 0.004), Vector3(0, 1.20, 0.004)], 0.0115, Kit.HERE, black, true, 1, 8)
+	k.build(n, "Looks")
+
+
+## A box tree in a clay pot, for the look of the thing.
+static func pot(root: Node3D, at: Vector3, r := 0.17) -> void:
+	var k := Kit.new()
+	k.frame = Transform3D(Basis(Vector3.UP, 0.6), at)
+	var clay := Garden.mat(&"", Color(0.50, 0.255, 0.165), 0.25)
+	k.lathe([[0.0, 0.0], [r * 0.68, 0.0], [r * 0.96, r * 1.55], [r * 1.10, r * 1.56], [r * 1.12, r * 1.86], [r * 1.00, r * 1.88], [r * 0.96, r * 1.70], [0.0, r * 1.66]], Kit.HERE, clay, 0.004, 28)
+	var leaf := Garden.mat(&"leaf", Color(0.42, 0.45, 0.30), 1.0, 2.0)
+	k.sheet(26, 16, func(u: float, v: float) -> Vector3:
+		var t := TAU * u
+		var q := PI * lerpf(0.0, 0.93, v)
+		var d := Vector3(sin(q) * cos(t), cos(q), -sin(q) * sin(t))
+		return d * r * 1.45 * (1.0 + 0.16 * bumps(d * 4.0) + 0.10 * bumps(d * 11.0)) + Vector3.UP * r * 3.05, Kit.HERE, leaf, Vector2(1.6, 0.8))
+	cushion(k, Vector3(r * 2.1, r * 0.55, r * 2.1), Kit.put(0, r * 4.20, 0), snow(), 2.0)
+	k.build(root, "PotTree")
+	Kit.solid(root, Vector3(r * 2.1, r * 4.2, r * 2.1), at + Vector3.UP * r * 2.1, &"plant", null, World.L_WORLD).name = "PotSolid"
+
+
+## The lamp on the wall and the little lights on the rail: one lamp for World.light, "porch".
+static func lights(root: Node3D, at: Vector3) -> Node3D:
+	var n := Node3D.new()
+	n.name = "PorchLights"
+	root.add_child(n)
+	var iron := Garden.mat(&"", Color(0.055, 0.058, 0.062), 0.5)
+	var k := Kit.new()
+	k.frame = Transform3D(Basis.IDENTITY, at)
+	k.box(Vector3(0.085, 0.20, 0.018), Vector3(0, 0.02, 0.009), iron)
+	k.tube([Vector3(0, 0.07, 0.012), Vector3(0, 0.13, 0.05), Vector3(0, 0.135, 0.105)], 0.008, Kit.HERE, iron, true, 1, 8)
+	k.lathe([[0.012, 0.145], [0.030, 0.125], [0.076, 0.098], [0.080, 0.088], [0.0, 0.092]], Kit.put(0, 0, 0.105), iron, 0.001, 18)
+	k.lathe([[0.0, -0.105], [0.050, -0.100], [0.052, -0.088], [0.0, -0.086]], Kit.put(0, 0, 0.105), iron, 0.001, 18)
+	for i in 6: k.rod(Vector3(cos(i * TAU / 6.0) * 0.050, -0.094, 0.105 + sin(i * TAU / 6.0) * 0.050), Vector3(cos(i * TAU / 6.0) * 0.068, 0.092, 0.105 + sin(i * TAU / 6.0) * 0.068), 0.0028, iron)
+	k.build(n, "Lantern")
+	var g := Kit.new()
+	g.frame = Transform3D(Basis.IDENTITY, at)
+	g.sphere(Vector3(0.026, 0.040, 0.026), Vector3(0, 0.0, 0.105), Fixtures.glow_mat(Color(1.0, 0.72, 0.42)), 14)
+	g.build(n, "Bulb", Kit.HERE, false)
+	# the wire hangs from post to post, a bulb every 14 cm, and some of them have slipped
+	var wire := Kit.new()
+	var green := Garden.mat(&"", Color(0.030, 0.055, 0.035), 0.0)
+	var spots := []
+	var top := Porch.DECK + Porch.RAIL - 0.045
+	var i := 0
+	for side: Array in sides():
+		var a: Vector3 = side[0]
+		var b: Vector3 = side[1]
+		var in_ := Vector3.UP.cross((b - a).normalized()) * -0.062
+		var c := Vector3((Porch.X0 + Porch.X1) * 0.5, 0, (Porch.Z0 + Porch.Z1) * 0.5)
+		if in_.dot(c - (a + b) * 0.5) < 0.0: in_ = -in_
+		var n_ := int(a.distance_to(b) / 0.14)
+		var pts := []
+		for j in n_ + 1:
+			var u := j / float(n_)
+			var sag := 0.055 * absf(sin(u * PI * maxf(roundf(a.distance_to(b) / 0.78), 1.0)))
+			var p := a.lerp(b, u) + in_ + Vector3.UP * (top - sag)
+			pts.append(p)
+			spots.append(Transform3D(Basis(Vector3(1, 0, 0.3).normalized(), 0.5 * sin(i * 2.4)), p + Vector3.DOWN * 0.012))
+			i += 1
+		wire.tube(pts, 0.0022, Kit.HERE, green, true, 0, 4)
+	wire.build(n, "Wire", Kit.HERE, false)
+	var bulb := Kit.new()
+	bulb.sphere(Vector3(0.0062, 0.0100, 0.0062), Vector3.ZERO, Fixtures.glow_mat(Color(1.0, 0.66, 0.33)), 8)
+	Kit.spread(n, "Bulbs", bulb.mesh(), spots, false)
+	return n
+
+
+## Boxes for the rail. What is thrown over it lands in the garden.
+static func rail_solids(root: Node3D) -> void:
+	for side: Array in sides():
+		var a: Vector3 = side[0]
+		var b: Vector3 = side[1]
+		var way := (b - a).normalized()
+		var s := Kit.solid(root, Vector3(a.distance_to(b) + 0.09, Porch.RAIL + 0.42, 0.075), Transform3D(Basis(Vector3.UP, atan2(-way.z, way.x)), (a + b) * 0.5 + Vector3.UP * (Porch.DECK + (Porch.RAIL - 0.36) * 0.5)), &"wood", null, World.L_WORLD)
+		s.name = "RailSolid"
+		# the cat looks for a place 13 cm behind an edge (CatFinder.INSET), so the top is a little wider than the board with its snow
+		Kit.solid(root, Vector3(a.distance_to(b) + 0.16, 0.05, 0.19), Transform3D(Basis(Vector3.UP, atan2(-way.z, way.x)), (a + b) * 0.5 + Vector3.UP * (Porch.DECK + Porch.RAIL + 0.005)), &"snow", null, World.L_WORLD).name = "RailTop"

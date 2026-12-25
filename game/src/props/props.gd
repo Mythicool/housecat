@@ -12,6 +12,7 @@ static var tipped: Array[Prop] = []
 static var fell_count := 0
 static var found := 0                      ## lost things that came back, for the tests
 const INSIDE := AABB(Vector3(-6.85, -0.06, -5.25), Vector3(13.7, 8.66, 10.5))       ## the house up to the outside of its walls. Lower than that something heavy has pressed a thing into the floor
+static var also := AABB()                  ## a second place where things may lie, set by whoever has built it (Porch)
 
 static var _turn := 0
 static var _later: Array[Callable] = []    ## one of these is done in every tick, so that one tick does not carry a whole accident
@@ -141,7 +142,7 @@ func _find_lost() -> void:
 	if all.is_empty(): return
 	_turn = (_turn + 1) % all.size()
 	var p: Variant = all[_turn]
-	if not is_instance_valid(p) or (p as Prop).carried or INSIDE.has_point((p as Prop).global_position): return
+	if not is_instance_valid(p) or (p as Prop).carried or INSIDE.has_point((p as Prop).global_position) or also.has_point((p as Prop).global_position): return
 	var thing := p as Prop
 	if thing.global_position.y > -0.4 and not INSIDE.has_point(thing.home.origin): return             # it belongs outside
 	var to := thing.home

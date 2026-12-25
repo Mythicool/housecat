@@ -31,6 +31,7 @@ var whiskers := 0.0              ## -1 flat along the cheeks, 0 at ease, 1 pushe
 var claws := 0.0                 ## 0 hidden .. 1 out
 var puff := 0.0                  ## 0 calm .. 1 every hair stands up
 var wet := 0.0                   ## 0 dry .. 1 soaked
+var powder := 0.0                ## 0 .. 1 snow in the coat
 var breath := 0.0                ## 0 empty .. 1 full
 var coat_name := &"gray":        ## one of COATS
 	set(v):
@@ -137,6 +138,7 @@ func _process(delta: float) -> void:
 		m.set_shader_parameter("breath", breath)
 		m.set_shader_parameter("puff", puff)
 		m.set_shader_parameter("wet", wet)
+		m.set_shader_parameter("powder", powder)
 	var gape := smoothstep(0.0, 0.12, maxf(jaw, tongue))
 	_give(skin, {"mouth_open": gape})
 	_give(extras, {"mouth_open": gape, "claws": clampf(claws, 0.0, 1.0), "tongue": clampf(tongue, 0.0, 1.0), "jaw_up": skel.get_bone_global_pose(_bone.jaw).basis.y})

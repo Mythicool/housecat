@@ -11,6 +11,7 @@ const R := 0.043
 const TALL := 0.021
 const ALL := (1 << 48) - 1
 const PLACE := Vector3(1.86, 0.004, 2.92)
+const PAD := 0.014               ## half of the width of a paw
 const LEVEL := 0.12              ## a paw higher than this does not touch it
 const AFTER := ["We tell nobody.", "...One more parcel. For science.", "That was the best part of my day. The BEST part.", "Same time tomorrow?"]
 const DARK := ["What. Was. That.", "Nobody move.", "There is somebody in the house. It is me."]
@@ -235,7 +236,7 @@ func _cat_on_it() -> void:
 	var cat := World.cat as Cat
 	var q := global_transform.affine_inverse() * cat.global_position
 	if absf(q.x) > 0.62 or absf(q.z) > 0.72 or q.y > 0.3 or q.y < -0.1 or cat.mode == Cat.Mode.CARRIED: return
-	if cat.mode == Cat.Mode.FLOP or cat.ground_move.slides or cat.mode == Cat.Mode.GROUND and cat.acts.pose() in [&"loaf", &"lie", &"sleep", &"side"]:
+	if cat.mode == Cat.Mode.FLOP or cat.mode == Cat.Mode.RIDE and q.y < 0.05 or cat.ground_move.slides or cat.mode == Cat.Mode.GROUND and cat.acts.pose() in [&"loaf", &"lie", &"sleep", &"side"]:
 		var fwd := cat.ahead()
 		for d: float in [-0.12, 0.0, 0.12]: pop(cell(cat.global_position + fwd * d))
 		return
@@ -244,7 +245,7 @@ func _cat_on_it() -> void:
 	if m == null: return
 	for i in 4:
 		if m.paws.state[i] != CatMotionPaws.DOWN: continue
-		pop(cell(m.paws.at[i]))
+		for x: float in [-PAD, PAD]: for z: float in [-PAD, PAD]: pop(cell(m.paws.at[i] + global_basis * Vector3(x, 0.0, z)))          # a paw between two bubbles bursts both
 
 
 ## Boxes, bowls, the chair, the robot.
