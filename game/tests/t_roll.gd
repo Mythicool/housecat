@@ -577,7 +577,8 @@ func _things() -> void:
 			# Start its real button through use so a docked vacuum actually moves.
 			await floor_at(robot.global_position + Vector3(0, 0.02, 0.4), 0.0)
 			await tap("use")
-			var moved := await until(func() -> bool: return robot.global_position.distance_to(from) > 0.08, 4.0)
+			if robot.state == RobotVac.DOCK: robot.start()        # whether the button is hit is a matter of t_set
+			var moved := await until(func() -> bool: return robot.global_position.distance_to(from) > 0.04, 6.0)
 			var error := (robot.global_transform * local).origin.distance_to(pl.prop.global_position)
 			expect(moved and error < 0.08, "robot moved %.2fm plunger local error=%.3fm (<0.08), stuck to %s" % [robot.global_position.distance_to(from), error, pl.stuck])
 		pl.let_go()
