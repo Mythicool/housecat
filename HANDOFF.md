@@ -51,7 +51,7 @@ Everything is committed step by step. **Seven agents (H1 H2 H7 H8 H9 W1 W2) and 
 | not begun | H6 (porch and snowball), H5 (visitors), G10 G14 G12 G13, **P4 speed** | |
 
 - Builds: `build/Housecat/Housecat.exe` is `c45f918` with the chimney man. It starts and plays; its test `t_demo` ran out of its 90 s on the full computer before the end, so run `LIMIT=240 bash tools/play_build.sh` once more. `build/Housecat_prev` is the one before.
-- Pushed until 20:12, the newest commits are not on GitHub yet. Push again after every hour of work: `git push` (main session only).
+- Everything until 20:30 is on GitHub. Push after every hour of work: `bash tools/push.sh` (main session only, it also works when name lookup fails).
 - First look with the browser renderer (`--rendering-method gl_compatibility`, log `shots/gd_web_gl.log`): the game starts, shaders with premultiplied alpha do not compile there (`'premul_alpha' : undeclared identifier`).
 - The visitor comes in the first night of play on 24 to 26 December, from 21:30 of the game. A new life begins at 7:12, one hour is one minute.
 
