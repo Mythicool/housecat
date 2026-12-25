@@ -4,8 +4,8 @@ extends Node
 ## A piece that hits Robin's feet takes them away. Shampoo and washing-up liquid can be thrown over now, and what runs out is as slick as the soap.
 ##   SoapSlide.now   shoot(prop, v)   slick(seconds)   on: every kind in SOAPS is soap, wherever it lies
 
-const SOAPS: Array[StringName] = [&"soap"]
-const BOTTLES: Array[StringName] = [&"shampoo", &"detergent_bottle"]
+const SOAPS := Props.SOAP_KINDS
+const BOTTLES := Props.SUDS_BOTTLES
 const SUDS: StringName = &"suds"
 const SHOT := 8.0                ## metres per second
 const LONG := 5.0                ## seconds until the paws are dry again
@@ -32,7 +32,7 @@ var _rest := 0.0
 var _hum := -1
 var _look := 0
 var _hit := {}
-var _soaps: Array = []
+var _soaps: Array[Prop] = []
 var _suds := false               ## some has run out in this life
 
 
@@ -59,8 +59,8 @@ func _exit_tree() -> void:
 
 ## Bottles with something in them that pours.
 func _fill() -> void:
-	for p in Props.all:
-		if is_instance_valid(p) and p.kind in BOTTLES and p.holds in ["", String(SUDS)] and not p.has_meta("suds"):
+	for p: Prop in get_tree().get_nodes_in_group(&"prop_suds_bottle"):
+		if not p.is_broken and not p.is_queued_for_deletion() and p.holds in ["", String(SUDS)] and not p.has_meta("suds"):
 			p.set_meta("suds", true)
 			p.holds = String(SUDS)
 			p._opens = true
@@ -96,10 +96,12 @@ func _physics_process(dt: float) -> void:
 	_look += 1
 	if cat.velocity.length_squared() < 0.3: return
 	if _rest <= 0.0:
-		if _look % 15 == 0 or _soaps.is_empty(): _soaps = Props.all.filter(func(p: Prop) -> bool: return is_instance_valid(p) and p.kind in SOAPS)
-		for q: Variant in _soaps:
-			if not is_instance_valid(q): continue
-			var p := q as Prop
+		if _look % 15 == 0 or _soaps.is_empty():
+			_soaps.clear()
+			for p: Prop in get_tree().get_nodes_in_group(&"prop_soap"):
+				if not p.is_broken and not p.is_queued_for_deletion(): _soaps.append(p)
+		for p in _soaps:
+			if not is_instance_valid(p) or p.is_queued_for_deletion(): continue
 			if p != _flying and not p.carried and not p.is_broken and _steps_on(cat, p):
 				_step(cat, p)
 				break

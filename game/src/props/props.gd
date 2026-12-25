@@ -5,6 +5,8 @@ extends Node3D
 ##   Props.all is the list of everything that is still whole. A prop tells who moved it: mug.by_cat()
 
 const SOFT := {&"carpet": 0.45, &"fabric": 0.35, &"skin": 0.45, &"plant": 0.6, &"paper": 0.75, &"snow": 0.3}      ## how much of a hit is left on soft ground
+const SOAP_KINDS: Array[StringName] = [&"soap"]
+const SUDS_BOTTLES: Array[StringName] = [&"shampoo", &"detergent_bottle"]
 
 static var all: Array[Prop] = []
 static var hits: Array = []                ## [prop, other body, speed, place, normal, height that it fell]
@@ -37,6 +39,10 @@ static func make(kind: StringName, at: Transform3D, o := {}, quiet := true) -> P
 	if World.house and World.house.view: World.house.view.attach(p.room, p)
 	p.sleeping_state_changed.connect(func() -> void: _rested(p))
 	all.append(p)
+	# Siblings under World.props have the same order as all. The tree drops them from the groups on exit.
+	if kind == &"cucumber": p.add_to_group(&"prop_cucumber")
+	elif kind in SOAP_KINDS: p.add_to_group(&"prop_soap")
+	elif kind in SUDS_BOTTLES: p.add_to_group(&"prop_suds_bottle")
 	if Uses.DRINKS.has(StringName(p.holds)) and p.kind != &"egg":          # nobody drinks from a whole egg
 		Uses.Sip.new(p)
 	if World.is_booted and p.breaks_at > 0.0: PropShards.prepare([p])

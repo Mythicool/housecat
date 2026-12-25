@@ -63,8 +63,9 @@ func _exit_tree() -> void:
 func _look_out() -> void:
 	_list.clear()
 	var at := World.cat.global_position
-	for p in Props.all:
-		if is_instance_valid(p) and p.kind == &"cucumber" and p.global_position.distance_squared_to(at) < (VIEW + 0.5) * (VIEW + 0.5): _list.append(p)
+	for p: Prop in get_tree().get_nodes_in_group(&"prop_cucumber"):
+		if p.is_broken or p.is_queued_for_deletion(): continue
+		if p.global_position.distance_squared_to(at) < (VIEW + 0.5) * (VIEW + 0.5): _list.append(p)
 	set_physics_process(not _list.is_empty() or _gasp >= 0.0 or _doubt > 0.0 or _air)
 
 
@@ -79,7 +80,7 @@ func _physics_process(dt: float) -> void:
 		_after(cat, dt)
 		return
 	for p in _list:
-		if not is_instance_valid(p) or p.is_broken: continue
+		if not is_instance_valid(p) or p.is_broken or p.is_queued_for_deletion(): continue
 		var id := p.get_instance_id()
 		if cat.holding == p:                       # in the mouth it is only a green thing
 			_seen[id] = Props.now()
