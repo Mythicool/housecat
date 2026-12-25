@@ -274,6 +274,84 @@ func _part_save() -> void:
 	expect(deed.mine.is_empty(), "the next morning nothing belongs to anybody")
 
 
+# =====================================================================  the law
+
+func take_all() -> void:
+	for id: StringName in Belongings.ROWS: deed.mine[id] = PackedVector3Array()
+	deed.mine[Belongings.CHAIR] = PackedVector3Array()
+	deed.mine[Belongings.ROBIN] = PackedVector3Array()
+
+
+## Without pictures, and three ticks in every one of them. A tick still counts as 1/60 s.
+func blind() -> void:
+	get_viewport().disable_3d = true
+	Engine.physics_ticks_per_second = 180
+	Engine.time_scale = 3.0
+
+
+## How Robin has to be at a place of the cat: posture, and where the hips are at least from the seat.
+const OTHERWISE := {&"desk": &"floor", &"sofa": &"floor", &"armchair": &"floor", &"table": &"stand", &"window": &"stand", &"piano": &"stand", &"bed": &"lie"}
+
+## A piece of the day (--from=9 --to=13, over midnight: --to=31), and every place in the house belongs to the cat. Every row is reached, and Robin stands still nowhere.
+func _part_day() -> void:
+	blind()
+	hush()
+	mind.has_day = true
+	HouseLaw.now.always = true
+	var from := float(World.arg("from", "6.6"))
+	var to := float(World.arg("to", "11.6"))
+	cat.teleport(Vector3(-1.05, 0.0, -4.5), 0.0)          # out of their way, or they stop to pet it
+	mind._last[&"quiet"] = INF
+	World.clock.set_time(from)
+	take_all()
+	mind.row = -1
+	mind._go_on()
+	await until(func() -> bool: return mind.reached.get(mind.row, false), 40.0)
+	World.clock.running = true
+	var day := World.clock.day
+	var late := {}
+	var wrong := []
+	var ways := {}
+	var stuck := 0.0
+	var was := robin.global_position
+	var stands := []
+	var n := 0
+	while World.clock.hour + 24.0 * (World.clock.day - day) < to:
+		await get_tree().physics_frame
+		n += 1
+		var now := World.clock.hour + 24.0 * (World.clock.day - day)
+		if deed.mine.is_empty() and World.clock.hour > 6.55 and World.clock.hour < 7.0:
+			print("  %5s  the morning has taken everything back, and the cat signs again" % World.clock.text())
+			take_all()
+		if mind.row >= 0 and mind.reached.get(mind.row, false) and not late.has(mind.row):
+			var row: Array = MindDay.ROWS[mind.row]
+			late[mind.row] = MindDay.ahead(row[0], World.clock.hour)
+			if late[mind.row] > 12.0: late[mind.row] = 0.0
+			print("  %5s  %-10s %-10s late %2.0f min, at %s, %s" % [World.clock.text(), row[1], row[2], late[mind.row] * 60.0, robin.global_position.snappedf(0.1), robin.motion.posture])
+			if OTHERWISE.has(row[1]):
+				ways[row[1]] = robin.motion.posture
+				if robin.motion.posture != OTHERWISE[row[1]]: wrong.append("%s %s: %s" % [row[1], row[2], robin.motion.posture])
+		if World.args.has("trace") and n % 180 == 0: print("      %s %s at %s, order %s, posture %s" % [World.clock.text(), mind.scene.id if mind.scene else &"-", robin.global_position.snappedf(0.1), robin.order, robin.motion.posture])
+		if robin.trip and robin.global_position.distance_to(was) < 0.02: stuck += T
+		else:
+			was = robin.global_position
+			stuck = 0.0
+		if stuck > 9.0:
+			stands.append("%s in %s at %.2f" % [was.snappedf(0.01), mind.scene.id if mind.scene else &"-", now])
+			stuck = 0.0
+	World.clock.running = false
+	var missed := []
+	for i in MindDay.ROWS.size():
+		var h: float = MindDay.ROWS[i][0]
+		if (h >= from and h < to - 0.5 or h + 24.0 < to - 0.5) and not late.has(i): missed.append("%s %s" % [MindDay.ROWS[i][1], MindDay.ROWS[i][2]])
+	expect(missed.is_empty(), "every place of the day was reached %s" % str(missed))
+	expect(wrong.is_empty() and not ways.is_empty(), "nobody sits on what belongs to the cat: %s %s" % [str(ways), str(wrong)])
+	expect(stands.is_empty(), "Robin stands still nowhere %s" % str(stands))
+	var slow := late.keys().filter(func(i: int) -> bool: return MindDay.ROWS[i][0] > from + 0.3 and MindDay.ROWS[i][2] != &"parcel" and late[i] > 0.25).map(func(i: int) -> String: return "%s %.0f min" % [MindDay.ROWS[i][2], late[i] * 60.0])
+	expect(slow.size() <= 1, "not more than one place later than a quarter of an hour %s" % str(slow))
+	HouseLaw.now.always = false
+
+
 # =====================================================================  films
 
 ## So many pictures of what happens now. from: where the eye is, in the space of the cat at the beginning (x right, y up, z behind).
