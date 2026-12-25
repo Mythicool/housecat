@@ -106,6 +106,7 @@ static func lay(parent: Node3D, at: Transform3D, kit: Kit, h: Vector2, named: St
 	parent.add_child(r)
 	r._mesh = kit.build(r, "Wool", Kit.HERE, true)
 	r.solid_ = Kit.solid(r, Vector3(h.x * 2.0, thick, h.y * 2.0), Kit.put(0, thick * 0.5, 0), &"carpet", gi)
+	r.solid_.set_meta("human", true)                      # HumanMap leaves it out: folds before a door locked Robin out of the bath, and a person steps over a carpet
 	r._shape = (r.solid_.get_child(0) as CollisionShape3D).shape
 	return r
 
