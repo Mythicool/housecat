@@ -745,44 +745,94 @@ static func _radio_word(k: Kit, word: String, centre: Vector3, height: float) ->
 				prev = point
 
 
+## Slotted fasteners stand out from the underside. Each shank starts inside
+## the wood or metal and the slot follows the rotation of its own head.
+static func _seat_screw(k: Kit, at: Transform3D) -> void:
+	k.lathe([[0, -0.0017], [0.0046, -0.0017], [0.0054, -0.0008], [0.0054, 0.0024]], at, P.brass(k), 0.0, 10)
+	k.box(Vector3(0.007, 0.00025, 0.001), at * Kit.put(0, -0.00175, 0), P.m(k, &"brass", Color("4f4031")), 0.0)
+
+
 static func stool(k: Kit, tint := Color.WHITE) -> void:
-	k.lathe([[0, 0.685], [0.157, 0.685], [0.17, 0.692], [0.17, 0.713], [0.163, 0.72], [0.144, 0.719], [0.1, 0.714], [0, 0.711]], Kit.HERE, P.m(k, &"oak", tint), 0.0015, 64)
-	k.lathe([[0.148, 0.684], [0.155, 0.684], [0.155, 0.689], [0.148, 0.689]], Kit.HERE, P.m(k, &"black_metal"), 0.0007)
-	for x: float in [-1.0, 1.0]:
-		for z: float in [-1.0, 1.0]:
-			k.tube([Vector3(x * 0.178, 0.014, z * 0.178), Vector3(x * 0.125, 0.24, z * 0.125), Vector3(x * 0.105, 0.688, z * 0.105)], 0.009, Kit.HERE, P.m(k, &"black_metal"), true, 1, 8)
-			k.cylinder(0.012, 0.014, Vector3(x * 0.178, 0, z * 0.178), P.m(k, &"rubber", Color(0.025, 0.025, 0.025)))
-	for spec: Vector2 in [Vector2(0.177, 0.24), Vector2(0.151, 0.65)]:
-		var ring: Array = []
-		for i in 49:
-			var a: float = TAU * i / 48.0
-			ring.append(Vector3(cos(a) * spec.x, spec.y, sin(a) * spec.x))
-		k.tube(ring, 0.006, Kit.HERE, P.m(k, &"black_metal"), false, 0, 8)
+	var oak := P.m(k, &"oak", tint)
+	# Project straight grain over both faces of the scooped seat. The rolled
+	# edge alone keeps its circumferential grain.
+	var first := 0
+	if k._bufs.has(oak):
+		var previous: Kit.Buf = k._bufs[oak]
+		first = previous.v.size()
+	k.lathe([[0, 0.685], [0.157, 0.685], [0.164, 0.687], [0.168, 0.69], [0.17, 0.694], [0.17, 0.712],
+			[0.168, 0.717], [0.164, 0.72], [0.155, 0.72], [0.144, 0.719], [0.10, 0.714], [0, 0.711]], Kit.HERE, oak, 0.0, 56)
+	var buf: Kit.Buf = k._bufs[oak]
+	var inv := k.frame.affine_inverse()
+	for j in range(first, buf.v.size()):
+		var n := buf.n[j]
+		var up := n.dot(k.frame.basis.y)
+		if absf(up) < 0.72: continue
+		var v := inv * buf.v[j]
+		buf.uv[j] = Vector2(v.x, -v.z * signf(up))
+		var t := k.frame.basis.x.slide(n).normalized()
+		buf.t[j] = Vector4(t.x, t.y, t.z, 1.0)
+	# A flat rolled mounting ring and sockets under the seat.
+	k.lathe([[0.113, 0.6855], [0.113, 0.682], [0.115, 0.681], [0.157, 0.681], [0.159, 0.683], [0.159, 0.686]], Kit.HERE, P.m(k, &"black_metal"), 0.0, 48)
+	for i in 4:
+		var leg := Kit.put(0, 0, 0, 45 + 90 * i)
+		k.tube([Vector3(0, 0.011, 0.252), Vector3(0, 0.15, 0.198), Vector3(0, 0.199, 0.184),
+				Vector3(0, 0.24, 0.177), Vector3(0, 0.292, 0.1735), Vector3(0, 0.683, 0.1485)],
+				0.009, leg, P.m(k, &"black_metal"), false, 0, 10)
+		k.lathe([[0, 0], [0.012, 0], [0.013, 0.002], [0.013, 0.006], [0.0115, 0.008],
+				[0.0115, 0.016], [0.006, 0.016]], leg * Kit.put(0, 0, 0.252), P.m(k, &"rubber", Color("292828")), 0.0, 12)
+		k.lathe([[0.008, 0.666], [0.011, 0.667], [0.011, 0.676], [0.014, 0.68], [0.014, 0.683]],
+				leg * Kit.put(0, 0, 0.1485), P.m(k, &"black_metal"), 0.0, 12)
+		_seat_screw(k, leg * Kit.put(0, 0.681, 0.125, 21 + i * 37))
+		# Swaged ferrules at the two hoops follow the splay of the upright.
+		for joint: Vector2 in [Vector2(0.177, 0.24), Vector2(0.151, 0.65)]:
+			var socket := leg * Kit.put(0, joint.y, joint.x, 0, -6.5 if joint.y < 0.4 else -3.6)
+			k.lathe([[0.008, -0.013], [0.011, -0.012], [0.012, -0.009], [0.012, 0.009],
+					[0.011, 0.012], [0.008, 0.013]], socket, P.m(k, &"black_metal"), 0.0, 10)
+			_seat_screw(k, socket * Kit.put(0, 0, 0.0118, 0, -90) * Kit.put(0, 0, 0, 17 + i * 28))
+	for spec: Vector3 in [Vector3(0.177, 0.24, 0.0075), Vector3(0.151, 0.65, 0.006)]:
+		var rim := []
+		for i in 9:
+			var a := TAU * i / 8.0
+			rim.append(Vector2(spec.x + cos(a) * spec.z, spec.y + sin(a) * spec.z))
+		k.lathe(rim, Kit.HERE, P.m(k, &"black_metal"), 0.0, 48)
 
 
 static func chair(k: Kit, wood := &"birch", tint := Color.WHITE) -> void:
 	var seat: Array = [[-0.18, -0.225], [0.18, -0.225], [0.215, -0.18], [0.207, 0.116], [0.17, 0.184], [0.1, 0.212], [-0.1, 0.212], [-0.17, 0.184], [-0.207, 0.116], [-0.215, -0.18]]
-	k.extrude(seat, 0.036, Kit.put(0, 0.432, 0, 0, 90), P.m(k, wood, tint), 0.009)
-	for x: float in [-1.0, 1.0]:
-		for z: float in [-1.0, 1.0]:
-			# Broad shoulders take the stretcher tenons, narrower coves catch the sidelight.
-			var leg := []
-			for y: float in [0.004, 0.014, 0.033, 0.049, 0.060, 0.068, 0.076, 0.142, 0.151, 0.160, 0.201, 0.210, 0.220, 0.235, 0.30, 0.364, 0.377, 0.385, 0.393, 0.425]:
-				leg.append(Vector3(x * (0.197 - 0.13 * y), y, z * (0.205 - 0.16 * y)))
-			k.tube(leg, [0.011, 0.014, 0.015, 0.012, 0.011, 0.015, 0.011, 0.013, 0.018, 0.016, 0.017, 0.020, 0.016, 0.012, 0.017, 0.014, 0.021, 0.021, 0.017, 0.022],
-				Kit.HERE, P.m(k, wood, tint), false, 1, 12)
-			k.cylinder(0.011, 0.004, Vector3(x * 0.197, 0, z * 0.205), P.m(k, wood, tint.darkened(0.43)), 0.0005)
+	var outline := Kit._soften(Kit._points2(seat), 0.018, true)
+	k.extrude(outline, 0.036, Kit.put(0, 0.432, 0, 0, 90), P.m(k, wood, tint), 0.008)
+	var nosing := []
+	for p: Vector2 in outline: nosing.append(Vector3(p.x, 0.426, p.y))
+	nosing.append(nosing[0])
+	k.tube(nosing, 0.0015, Kit.HERE, P.m(k, wood, tint.darkened(0.14)), false, 0, 6)
+	for x: float in [-1, 1]:
+		# A pair of shaped oak bearers give the splayed legs a full-depth socket.
+		var bearer := [[-0.171, 0.415], [0.171, 0.415], [0.171, 0.399], [0.165, 0.393], [0.118, 0.393],
+				[0.101, 0.395], [0.074, 0.402], [0.054, 0.403], [-0.054, 0.403], [-0.074, 0.402],
+				[-0.101, 0.395], [-0.118, 0.393], [-0.165, 0.393], [-0.171, 0.399]]
+		k.extrude(bearer, 0.050, Kit.put(x * 0.144, 0, 0, -90), P.m(k, wood, tint.darkened(0.05)), 0.0018)
+		for z: float in [-1, 1]:
+			_chair_leg(k, wood, tint, x, z)
+			var pin := Kit.put(x * 0.169, 0.404, z * 0.14, 0, 0, -90 * x)
+			k.lathe([[0.0048, -0.002], [0.0048, 0], [0.004, 0.0007], [0, 0.0007]], pin, P.m(k, wood, tint.darkened(0.29)), 0.0, 10)
 		var beam := []
-		for z: float in [-0.176, -0.135, -0.125, -0.113, -0.04, 0.0, 0.04, 0.113, 0.125, 0.135, 0.176]:
+		for z: float in [-0.176, -0.152, -0.132, -0.126, -0.122, -0.116, -0.04, 0.0, 0.04, 0.116, 0.122, 0.126, 0.132, 0.152, 0.176]:
 			beam.append(Vector3(x * 0.174, 0.18, z))
-		k.tube(beam, [0.009, 0.009, 0.013, 0.008, 0.010, 0.014, 0.010, 0.008, 0.013, 0.009, 0.009], Kit.HERE, P.m(k, wood, tint), false, 0, 8)
-	k.tube([Vector3(-0.174, 0.18, 0), Vector3(0.174, 0.18, 0)], 0.010, Kit.HERE, P.m(k, wood, tint), false, 0, 8)
+		k.tube(beam, [0.010, 0.010, 0.009, 0.012, 0.012, 0.008, 0.010, 0.014, 0.010, 0.008, 0.012, 0.012, 0.009, 0.01, 0.01],
+				Kit.HERE, P.m(k, wood, tint), false, 0, 10)
+	var crosspiece := []
+	for x: float in [-0.174, -0.152, -0.149, -0.143, -0.138, -0.08, 0.0, 0.08, 0.138, 0.143, 0.149, 0.152, 0.174]:
+		crosspiece.append(Vector3(x, 0.18, 0))
+	k.tube(crosspiece, [0.009, 0.009, 0.012, 0.012, 0.008, 0.009, 0.011, 0.009, 0.008, 0.012, 0.012, 0.009, 0.009],
+			Kit.HERE, P.m(k, wood, tint), false, 0, 10)
 	var back := Kit.put(0, 0.442, 0.121, 0, 12)
 	for x: float in [-0.185, 0.185]:
 		var post := []
-		for y: float in [0.0, 0.03, 0.04, 0.05, 0.18, 0.32, 0.343, 0.355, 0.366, 0.38, 0.424, 0.432, 0.438]:
+		for y: float in [0.0, 0.03, 0.04, 0.05, 0.18, 0.32, 0.343, 0.35, 0.354, 0.358, 0.366, 0.38, 0.424, 0.429, 0.434, 0.437, 0.438]:
 			post.append(Vector3(x * (1.0 - 0.094 * y), y, 0))
-		k.tube(post, [0.018, 0.017, 0.021, 0.015, 0.012, 0.016, 0.014, 0.019, 0.014, 0.018, 0.018, 0.014, 0.006], back, P.m(k, wood, tint), false, 1, 12)
+		k.tube(post, [0.018, 0.017, 0.021, 0.015, 0.012, 0.016, 0.014, 0.017, 0.019, 0.019, 0.014, 0.018, 0.018, 0.017, 0.014, 0.010, 0.006],
+				back, P.m(k, wood, tint), false, 1, 14)
 		k.cylinder(0.005, 0.037, back * Kit.put(x * 0.96, 0.406, -0.0185, 0, 90), P.m(k, wood, tint.darkened(0.27)), 0.0006)
 	for i in 6:
 		var x: float = (i - 2.5) * 0.049
@@ -792,40 +842,98 @@ static func chair(k: Kit, wood := &"birch", tint := Color.WHITE) -> void:
 		for y: float in [0.002, 0.044, 0.053, 0.062, 0.103, 0.14, 0.155, 0.17, 0.26, 0.34, 0.348, 0.355, 0.405]:
 			spindle.append(Vector3(x * (1.0 - 0.30 * y), y, top_z * y / 0.405))
 		k.tube(spindle, [0.008, 0.007, 0.010, 0.006, 0.011, 0.010, 0.007, 0.005, 0.005, 0.007, 0.010, 0.007, 0.007], back, P.m(k, wood, tint), false, 0, 8)
+	# Stop the crest and bead inside the posts, beneath the transverse pins.
 	var rail := func(u: float, v: float) -> Vector3:
-		var x: float = (u - 0.5) * 0.39
+		var x: float = (u - 0.5) * 0.352
 		var arch := 1.0 - pow(x / 0.195, 2.0)
 		return Vector3(x, 0.386 + v * 0.037 + (0.008 + v * 0.004) * arch, -0.013 * arch)
-	k.sheet(24, 3, rail, back, P.m(k, wood, tint), Vector2(0.39, 0.035), 0.018)
+	k.sheet(24, 3, rail, back, P.m(k, wood, tint), Vector2(0.352, 0.035), 0.018)
 	var bead := []
-	for i in 21: bead.append(rail.call(0.04 + 0.92 * i / 20.0, 0.96) + Vector3(0, 0, 0.016))
+	for i in 21: bead.append(rail.call(i / 20.0, 0.96) + Vector3(0, 0, 0.016))
 	k.tube(bead, 0.0038, back, P.m(k, wood, tint), false, 0, 7)
 
 
+static func _chair_leg(k: Kit, wood: StringName, tint: Color, x: float, z: float) -> void:
+	# Short coves and beads either side of the pinned stretcher.
+	var leg := []
+	for y: float in [0.005, 0.01, 0.017, 0.03, 0.048, 0.059, 0.063, 0.068, 0.072, 0.077, 0.138, 0.145, 0.151, 0.155, 0.16,
+			0.2, 0.205, 0.21, 0.215, 0.221, 0.235, 0.274, 0.316, 0.36, 0.368, 0.375, 0.378, 0.384, 0.389, 0.393, 0.406]:
+		leg.append(Vector3(x * (0.197 - 0.13 * y), y, z * (0.205 - 0.16 * y)))
+	k.tube(leg, [0.011, 0.013, 0.0145, 0.015, 0.012, 0.010, 0.011, 0.0145, 0.0145, 0.011, 0.013, 0.014, 0.018, 0.018, 0.016,
+			0.016, 0.018, 0.019, 0.018, 0.014, 0.012, 0.015, 0.017, 0.014, 0.014, 0.019, 0.021, 0.021, 0.018, 0.017, 0.020],
+			Kit.HERE, P.m(k, wood, tint), false, 0, 12)
+	k.lathe([[0, 0], [0.010, 0], [0.012, 0.001], [0.012, 0.0075], [0.009, 0.008], [0, 0.008]],
+			Vector3(x * 0.196, 0, z * 0.204), P.m(k, wood, tint.darkened(0.51)), 0.0, 10)
+	var pin := Kit.put(x * 0.1896, 0.18, z * 0.176, 0, 0, -90 * x)
+	k.lathe([[0.0045, -0.003], [0.0045, 0], [0.0038, 0.0011], [0, 0.0011]], pin, P.m(k, wood, tint.darkened(0.3)), 0.0, 10)
+
+
 static func table(k: Kit, tint := Color.WHITE) -> void:
-	var round_top := []
-	for i in 72: round_top.append(Vector2.from_angle(TAU * i / 72.0) * 0.46)
-	k.extrude(round_top, 0.032, Transform3D(P.FLAT.basis, Vector3(0, 0.729, 0)), P.m(k, &"oak", tint), 0.007)
-	# The underside is at eye level for a kitten. The curved apron ties into the mounting
-	# plate with short battens, leaving the overhang and the top of the table unchanged.
-	k.lathe([[0.372,0.714], [0.372,0.672], [0.376,0.668], [0.393,0.668], [0.396,0.671], [0.396,0.675],
-		[0.392,0.679], [0.392,0.705], [0.399,0.710], [0.399,0.714]], Kit.HERE, P.m(k, &"painted_wood"), 0.0, 64)
-	k.lathe([[0.079,0.696], [0.093,0.692], [0.172,0.692], [0.180,0.700], [0.180,0.714]], Kit.HERE, P.m(k, &"oak", tint.darkened(0.12)), 0.0, 40)
+	_table_top(k, tint)
+	# A recessed apron, a proud bead and a turned mounting plate.
+	k.lathe([[0.372, 0.714], [0.372, 0.672], [0.376, 0.668], [0.393, 0.668], [0.396, 0.671], [0.396, 0.675],
+			[0.392, 0.679], [0.392, 0.705], [0.399, 0.71], [0.399, 0.714]], Kit.HERE, P.m(k, &"painted_wood"), 0.0, 64)
+	k.lathe([[0.079, 0.696], [0.093, 0.692], [0.161, 0.692], [0.163, 0.694], [0.165, 0.692], [0.172, 0.692],
+			[0.18, 0.7], [0.18, 0.714]], Kit.HERE, P.m(k, &"oak", tint.darkened(0.12)), 0.0, 40)
 	for i in 4:
 		var brace := Kit.put(0, 0, 0, i * 90 + 45)
-		k.box(Vector3(0.055, 0.020, 0.203), brace * Kit.put(0, 0.703, 0.276), P.m(k, &"oak", tint), 0.002)
+		k.box(Vector3(0.055, 0.021, 0.203), brace * Kit.put(0, 0.7035, 0.276), P.m(k, &"oak", tint), 0.002)
+		# Washers and slotted heads sit on both ends of each batten.
 		for z: float in [0.205, 0.343]:
-			k.cylinder(0.005, 0.002, brace * Kit.put(0, 0.692, z), P.m(k, &"brass"), 0.0005)
-	for x: float in [-0.12, 0, 0.12]:
-		var half: float = sqrt(0.445 * 0.445 - x * x)
-		k.box(Vector3(0.00055, 0.00025, half * 2.0), Vector3(x, 0.7449, 0), P.m(k, &"paper", Color(0.27, 0.19, 0.1)), 0.00005)
-	k.lathe(P.turned([[0, 0.123], [0.078, 0.123], [0.089, 0.146], [0.087, 0.184], [0.061, 0.221], [0.042, 0.284], [0.04, 0.407], [0.051, 0.469], [0.071, 0.5], [0.073, 0.535], [0.06, 0.56], [0.05, 0.579], [0.049, 0.666], [0.073, 0.691], [0.091, 0.703], [0.091, 0.714], [0, 0.714]]), Kit.HERE, P.m(k, &"painted_wood"), 0.0, 40)
-	for i in 3:
-		var foot := Kit.put(0, 0, 0, 30 + i * 120)
-		k.tube([Vector3(0, 0.171, 0.018), Vector3(0, 0.128, 0.133), Vector3(0, 0.043, 0.25), Vector3(0, 0.032, 0.341)], [0.042, 0.035, 0.026, 0.019], foot, P.m(k, &"painted_wood"), true, 1, 12)
-		k.cylinder(0.006, 0.018, foot * Kit.put(0, 0.007, 0.337), P.m(k, &"brass"), 0.0006)
-		k.cylinder(0.013, 0.007, foot * Kit.put(0, 0, 0.337), P.m(k, &"brass"), 0.0008)
-	k.lathe([[0.071, 0.688], [0.082, 0.691], [0.082, 0.696], [0.073, 0.699]], Kit.HERE, P.m(k, &"painted_wood"), 0.0007)
+			var screw := brace * Kit.put(0, 0.693, z, 37 * i + 550 * z)
+			k.lathe([[0.003, -0.001], [0.009, -0.001], [0.01, -0.0005], [0.01, 0.0006]], screw, P.m(k, &"brass", Color("988164")), 0.0, 14)
+			_seat_screw(k, screw * Kit.put(0, -0.001, 0))
+		var bolt := Kit.put(0, 0, 0, i * 90) * Kit.put(0, 0.692, 0.124)
+		k.lathe([[0.004, -0.002], [0.012, -0.002], [0.013, -0.001], [0.013, 0.0004]], bolt, P.brass(k), 0.0, 16)
+		k.lathe([[0, -0.008], [0.007, -0.008], [0.009, -0.007], [0.009, -0.001]], bolt, P.m(k, &"brass", Color("bfac88")), 0.0, 6)
+	# Cove and bead profiles are cut directly into the spindle.
+	var post := [[0, 0.123], [0.079, 0.123], [0.086, 0.126], [0.089, 0.132], [0.089, 0.137], [0.086, 0.139],
+			[0.088, 0.144], [0.088, 0.19], [0.084, 0.194], [0.084, 0.197], [0.078, 0.202], [0.073, 0.204],
+			[0.073, 0.207], [0.076, 0.21], [0.075, 0.215], [0.071, 0.218], [0.062, 0.219], [0.058, 0.224],
+			[0.05, 0.245], [0.042, 0.284], [0.04, 0.359], [0.04, 0.407], [0.043, 0.438], [0.05, 0.469],
+			[0.058, 0.473], [0.058, 0.478], [0.055, 0.482], [0.064, 0.488], [0.071, 0.499], [0.074, 0.514],
+			[0.073, 0.528], [0.069, 0.539], [0.06, 0.551], [0.052, 0.556], [0.052, 0.561], [0.059, 0.564],
+			[0.06, 0.57], [0.057, 0.574], [0.05, 0.577], [0.048, 0.594], [0.048, 0.654], [0.05, 0.666],
+			[0.058, 0.677], [0.073, 0.686], [0.082, 0.689], [0.084, 0.692], [0.084, 0.699], [0, 0.703]]
+	k.lathe(post, Kit.HERE, P.m(k, &"painted_wood"), 0.0, 40)
+	for i in 3: _table_foot(k, Kit.put(0, 0, 0, 30 + i * 120))
+
+
+## Six joined boards follow the circular cut of the rim. Run each board's
+## grain in a straight line all the way from one sawn end to the other.
+static func _table_top(k: Kit, tint: Color) -> void:
+	var stains := [0.026, 0.0, 0.032, 0.008, 0.048, 0.016]
+	var board := 0
+	for i in 42:
+		if i in [10, 16, 21, 26, 32]: board += 1
+		var l := Vector2.from_angle(PI * (i + 0.5) / 43.0) * 0.453
+		var r := Vector2.from_angle(PI * (i + 1.5) / 43.0) * 0.453
+		var oak := P.m(k, &"oak", tint.darkened(stains[board]))
+		var uv := Vector2(-l.y + board * 0.37, -l.x + board * 0.21)
+		k.quad(Vector3(l.x, 0.745, -l.y), Vector3(l.x, 0.745, l.y), Vector3(r.x, 0.745, r.y), Vector3(r.x, 0.745, -r.y), oak, uv)
+		k.quad(Vector3(l.x, 0.713, l.y), Vector3(l.x, 0.713, -l.y), Vector3(r.x, 0.713, -r.y), Vector3(r.x, 0.713, r.y), oak, uv)
+	k.lathe([[0.453, 0.713], [0.457, 0.714], [0.459, 0.716], [0.46, 0.72], [0.46, 0.736], [0.459, 0.741],
+			[0.457, 0.744], [0.453, 0.745]], Kit.put(0, 0, 0, 180.0 / 86.0), P.m(k, &"oak", tint), 0.0, 86)
+
+
+static func _table_foot(k: Kit, at: Transform3D) -> void:
+	# A scroll-sawn foot with a round socket for the screw-in brass leveller.
+	var curve := [[0.045, 0.188], [0.093, 0.188], [0.119, 0.176], [0.144, 0.16], [0.17, 0.139],
+			[0.208, 0.101], [0.23, 0.083], [0.251, 0.071], [0.274, 0.063], [0.297, 0.058], [0.33, 0.058],
+			[0.345, 0.054], [0.354, 0.047], [0.359, 0.036], [0.357, 0.025], [0.35, 0.018], [0.31, 0.018],
+			[0.289, 0.023], [0.271, 0.025], [0.246, 0.027], [0.225, 0.032], [0.201, 0.042], [0.17, 0.062],
+			[0.143, 0.085], [0.124, 0.099], [0.107, 0.11], [0.084, 0.123], [0.066, 0.130], [0.045, 0.132]]
+	k.extrude(curve, 0.056, at * Kit.put(0, 0, 0, -90), P.m(k, &"painted_wood"), 0.007)
+	for side: float in [-1, 1]:
+		var bead := []
+		for p: Vector2 in [Vector2(0.094, 0.168), Vector2(0.118, 0.155), Vector2(0.141, 0.139), Vector2(0.169, 0.114),
+				Vector2(0.197, 0.087), Vector2(0.22, 0.069), Vector2(0.242, 0.056), Vector2(0.267, 0.047), Vector2(0.3, 0.04)]:
+			bead.append(Vector3(side * 0.028, p.y, p.x))
+		k.tube(bead, [0.001, 0.003, 0.003, 0.003, 0.003, 0.003, 0.003, 0.0025, 0.0004], at, P.m(k, &"painted_wood"), false, 0, 7)
+	var shoe := at * Kit.put(0, 0, 0.334)
+	k.lathe([[0, 0], [0.014, 0], [0.015, 0.002], [0.015, 0.005], [0.013, 0.007], [0.006, 0.007],
+			[0.006, 0.014], [0.014, 0.014], [0.016, 0.016], [0.016, 0.019]], shoe, P.brass(k), 0.0, 18)
+	k.lathe([[0.006, 0.009], [0.009, 0.009], [0.009, 0.013], [0.006, 0.013]], shoe, P.m(k, &"brass", Color("b89c75")), 0.0, 6)
 
 
 const SIZE := {

@@ -191,6 +191,46 @@ const VIEWS := {
 	"underlay": [Vector3(-1.744, 0.092, 1.953), Vector3(-1.11, 0.136, 2.598), 59.0],
 	"buttons": [Vector3(-0.896, 0.923, 1.697), Vector3(-0.78, 0.583, 2.47), 40.0],
 	"twill": [Vector3(1.683, 1.38, 2.019), Vector3(2.144, 1.336, 1.905), 30.0],
+	"monstera": [Vector3(-3.49, 0.315, 3.56), Vector3(-2.92, 0.66, 4.62), 67.0],
+	"planter": [Vector3(-3.227, 0.165, 4.138), Vector3(-2.92, 0.165, 4.66), 42.0],
+	"loam": [Vector3(-3.284, 0.535, 4.432), Vector3(-2.93, 0.302, 4.65), 44.0],
+	"lobes": [Vector3(-3.315, 1.27, 3.664), Vector3(-2.986, 1.021, 4.319), 46.0],
+	"veins": [Vector3(-2.67, 0.455, 4.175), Vector3(-2.902, 0.935, 4.341), 61.0],
+	"pothos": [Vector3(-0.906, 0.935, 0.589), Vector3(0.083, 1.274, 0.424), 56.0],
+	"tendrils": [Vector3(-0.52, 0.8, 0.62), Vector3(0.08, 1.04, 0.45), 42.0],
+	"sprigs": [Vector3(-0.163, 1.741, 0.554), Vector3(0.204, 1.601, 0.422), 41.0],
+	"fernware": [Vector3(-5.841, 0.647, -0.155), Vector3(-6.33, 0.589, -0.06), 42.0],
+	"entry": [Vector3(1.68, 0.27, 3.292), Vector3(0.61, 0.56, 3.804), 61.0],
+	"letterbox": [Vector3(1.347, 0.726, 3.705), Vector3(0.655, 0.704, 3.797), 48.0],
+	"handlebar": [Vector3(1.088, 0.65, 3.91), Vector3(0.767, 0.704, 3.821), 31.0],
+	"drawer": [Vector3(1.143, 1.165, 3.666), Vector3(0.815, 0.702, 3.784), 42.0],
+	"keyring": [Vector3(0.75, 1.044, 3.791), Vector3(0.658, 0.803, 3.76), 36.0],
+	"foxes": [Vector3(1.024, 0.199, 3.366), Vector3(0.614, 0.263, 3.504), 44.0],
+	"ferrules": [Vector3(1.138, 0.089, 4.433), Vector3(0.72, 0.139, 4.24), 39.0],
+	"mirror": [Vector3(1.455, 1.289, 3.581), Vector3(0.5, 1.422, 3.79), 52.0],
+	"trunk": [Vector3(-0.426, 0.245, -2.152), Vector3(-0.722, 0.318, -1.23), 52.0],
+	"escutcheon": [Vector3(-0.938, 0.407, -1.678), Vector3(-0.741, 0.429, -1.356), 38.0],
+	"hinges": [Vector3(-1.118, 0.819, -1.259), Vector3(-0.938, 0.529, -1.122), 37.0],
+	"trunkfoot": [Vector3(-1.206, 0.117, -1.576), Vector3(-0.985, 0.148, -1.302), 42.0],
+	"spindles": [Vector3(-4.344, 0.435, -3.235), Vector3(-4.979, 0.477, -2.7), 62.0],
+	"tenons": [Vector3(-4.84, 0.18, -3.24), Vector3(-4.99, 0.365, -2.72), 55.0],
+	"seatpad": [Vector3(-5.93, 0.73, -1.68), Vector3(-5.72, 0.479, -1.99), 54.0],
+	"ribbon": [Vector3(-5.31, 0.415, -1.563), Vector3(-5.517, 0.432, -1.906), 44.0],
+	"pedestal": [Vector3(-5.34, 0.14, -3.17), Vector3(-5.8, 0.146, -2.8), 54.0],
+	"battens": [Vector3(-5.49, 0.35, -3.2), Vector3(-5.8, 0.671, -2.8), 62.0],
+	"stools": [Vector3(-4.48, 0.413, -2.065), Vector3(-4.17, 0.654, -1.66), 58.0],
+	"footrest": [Vector3(-4.13, 0.104, -2.203), Vector3(-4.17, 0.287, -1.657), 49.0],
+	"oakrim": [Vector3(-5.384, 0.838, -3.459), Vector3(-5.585, 0.709, -3.143), 43.0],
+	"lampstand": [Vector3(1.213, 0.939, 4.288), Vector3(0.615, 0.975, 4.157), 45.0],
+	"socket": [Vector3(1.07, 0.52, 4.595), Vector3(0.523, 0.483, 4.24), 63.0],
+	"binding": [Vector3(0.913, 0.831, 4.099), Vector3(0.622, 1.048, 4.157), 41.0],
+	"bookledge": [Vector3(-0.286, 1.518, -0.093), Vector3(0.237, 1.587, -0.017), 44.0],
+	"finial": [Vector3(0.783, 1.389, 4.277), Vector3(0.599, 1.086, 4.136), 47.0],
+	"cord": [Vector3(0.971, 0.347, 4.232), Vector3(0.495, 0.363, 4.11), 47.0],
+	"memento": [Vector3(-0.87, 0.721, -1.796), Vector3(-0.702, 0.585, -1.201), 45.0],
+	"knot": [Vector3(-5.309, 0.573, -1.75), Vector3(-5.514, 0.471, -1.968), 33.0],
+	"tuft": [Vector3(-5.44, 0.81, -2.32), Vector3(-5.729, 0.48, -2.102), 48.0],
+	"crest": [Vector3(-4.545, 0.777, -3.013), Vector3(-4.791, 0.794, -2.805), 53.0],
 }
 
 
@@ -412,8 +452,53 @@ func _check_landings(views: PackedStringArray) -> void:
 		expect(not hit.is_empty() and absf(hit.position.y - KitchenLife.SINK_FLOOR) < 0.001, "the tap drips into the basin")
 
 
+func _landing(point: Vector3, label: String) -> void:
+	var hit := World.ray(point + Vector3.UP * 0.057, point - Vector3.UP * 0.041, World.L_FURNITURE)
+	expect(not hit.is_empty() and point.distance_to(hit.position) < 0.001, label + " keeps its contact height")
+
+
+func _check_dining() -> void:
+	_landing(KitchenPlaces.TABLE + Vector3(0.24, 0.745, 0.06), "oak tabletop")
+	for i in KitchenPlaces.CHAIRS.size():
+		var chair: Array = KitchenPlaces.CHAIRS[i]
+		_landing(Vector3(chair[0], 0.480 if i == 0 else 0.450, chair[1]), "chair %d" % i)
+	for stool: Array in KitchenPlaces.STOOLS:
+		_landing(Vector3(stool[0], 0.720, stool[1]), "stool at %.2f" % stool[0])
+
+
+func _check_plants() -> void:
+	var living: Script = load("res://src/house/rooms/living.gd")
+	var pot: Transform3D = living.place(&"monstera")
+	_landing(pot * Vector3(0.05, 0.27, 0), "monstera planter")
+	_landing(living.place(&"fern") * Vector3(0.04, 0.63, 0), "fern pot")
+	_landing(living.place(&"wall_shelf") * Vector3(0.16, 1.52, -0.112), "shelf beneath the books")
+	var fronds := World.ray(pot * Vector3(0.0, 0.38, -0.27), pot * Vector3(0.0, 0.38, 0.27), World.L_FURNITURE)
+	expect(fronds.is_empty(), "the fronds still let the cat through")
+
+
+func _check_entry_light() -> void:
+	var hour := float(World.clock.hour)
+	var expected := hour >= 16.0 and hour < 22.8 or hour >= 6.5 and hour < 7.6
+	if not expect(World.light.lamps.has(&"entry_table"), "entry lamp is present"): return
+	# HallLife polls the clock once per second.
+	for i in 90:
+		if World.light.is_on(&"entry_table") == expected: break
+		await get_tree().physics_frame
+	expect(World.light.is_on(&"entry_table") == expected, "entry lamp follows its schedule")
+	var body := World.house.get_node("Hall/Life/EntryTableLamp/BrassAndLinen") as GeometryInstance3D
+	var glow: Variant = body.get_instance_shader_parameter(&"on")
+	expect(is_equal_approx(float(glow) if glow != null else 0.0, 1.0 if expected else 0.0), "entry shade and bulb agree")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
 	_check_landings(views)
+	if views.has("spindles") or views.has("seatpad"): _check_dining()
+	if views.has("monstera") or views.has("pothos"): _check_plants()
+	if views.has("entry"):
+		_landing(HallParts.CONSOLE * Vector3(0.12, HallParts.TOP, 0.23), "console")
+		_landing(HallParts.CONSOLE * Vector3(0.07, HallParts.SHELF, 0.17), "lower shelf")
+	if views.has("trunk"):
+		_landing(HallParts.CHEST * Vector3(0.132, HallParts.LID, 0.20), "chest lid")
 	if views.has("cattree") or views.has("catbed"): _check_cat_furniture()
 	if views.has("porcelain") or views.has("fittings"): _check_fittings()
 	if views.has("drainer"):
@@ -444,13 +529,13 @@ func _check_surfaces(views: PackedStringArray) -> void:
 			expect(not hit.is_empty() and top.distance_to(hit.position) < 0.001, "wooden counter accessory keeps its height at %s" % top)
 
 
-func _position_lid(raised: bool) -> void:
-	var lid := World.house.get_node("Bath/ToiletLid") as Leaf
+func _position_leaf(path: String, raised: bool) -> void:
+	var lid := World.house.get_node(path) as Leaf
 	lid.open(1.0 if raised else 0.0, 4.0)
 	for i in 90:
 		await get_tree().physics_frame
 		if not lid.is_moving(): break
-	expect(lid.amount > 0.98 if raised else lid.amount < 0.02, "bath lid lifts clear" if raised else "bath lid closes again")
+	expect(lid.amount > 0.98 if raised else lid.amount < 0.02, path + (" opens fully" if raised else " closes again"))
 
 
 ## Check the triangles the lamps see, independent of the physics shapes.
@@ -474,12 +559,27 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 			var frame: Transform3D = living.place(id)
 			expect(_casts(cells, frame * Vector3(0.045, 0.56, -0.11), frame * Vector3(0.045, 0.40, -0.11)), "%s seat casts a shadow" % id)
 			expect(not _casts(cells, frame * Vector3(0.045, 0.10, 0.49), frame * Vector3(0.045, 0.10, -0.49)), "light passes under the %s" % id)
+		var pot: Transform3D = living.place(&"monstera")
+		expect(_casts(cells, pot * Vector3(0.06, 0.18, -0.23), pot * Vector3(0.06, 0.18, 0)), "the planter casts a shadow")
 	elif room == "Kitchen":
+		var edge := KitchenPlaces.TABLE + Vector3(0.289, 0.744, 0.105)
+		expect(_casts(cells, edge + Vector3.UP * 0.04, edge - Vector3.UP * 0.06), "the round table casts a shadow")
+		for chair: Array in KitchenPlaces.CHAIRS:
+			var at := Kit.put(chair[0], 0, chair[1], chair[2]) * Kit.put(0.0, 0.442, 0.121, 0.0, 12.0)
+			expect(_casts(cells, at * Vector3(0.023, 0.19, -0.05), at * Vector3(0.023, 0.19, 0.05)), "the spindle casts a shadow")
+			expect(not _casts(cells, at * Vector3(0, 0.19, -0.05), at * Vector3(0, 0.19, 0.05)), "light passes between the spindles")
+		for stool: Array in KitchenPlaces.STOOLS:
+			var centre := Vector3(stool[0], 0.716, stool[1])
+			expect(_casts(cells, centre + Vector3(0.045, 0.04, 0), centre + Vector3(0.045, -0.04, 0)), "the stool casts a shadow")
 		var bar := KitchenPlaces.BAR * Vector3(0.15, KitchenPlaces.BAR_TOP, 0.24)
 		expect(_casts(cells, bar + Vector3.UP * 0.04, bar - Vector3.UP * 0.04), "the bar overhang casts a shadow")
 		var radio := KitchenPlaces.SHELF * Vector3(0.24, KitchenPlaces.BOARDS[3] + 0.083, 0.15)
 		expect(_casts(cells, radio + Vector3.BACK * 0.11, radio), "the radio cabinet casts a shadow")
 	elif room == "Hall":
+		var console := HallParts.CONSOLE
+		expect(_casts(cells, console * Vector3(0.12, 0.83, 0.21), console * Vector3(0.12, 0.74, 0.21)), "console top casts a shadow")
+		expect(not _casts(cells, console * Vector3(0.12, 0.40, 0.32), console * Vector3(0.12, 0.40, 0.02)), "space above the shelf stays open")
+		expect(_casts(cells, HallParts.CHEST * Vector3(0.08, 0.33, 0.32), HallParts.CHEST * Vector3(0.08, 0.33, 0.21)), "chest front casts a shadow")
 		for x: float in [-0.34, 0.20, 0.47]:
 			var rail := HallParts.COATS
 			expect(_casts(cells, rail * Vector3(x, 1.21, 0.43), rail * Vector3(x, 1.21, 0.045)), "the item at %.2f on the coat rail casts a shadow" % x)
@@ -524,6 +624,7 @@ func go() -> void:
 		var tiles: Array[Image] = []
 		World.clock.set_time(float(h))
 		await World.light.settle()
+		if views.has("lampstand"): await _check_entry_light()
 		for id in views:
 			if not VIEWS.has(id):
 				expect(false, "unknown view " + id)
@@ -531,7 +632,10 @@ func go() -> void:
 			var v: Array = VIEWS[id]
 			var path: String = OPEN_DOORS.get(id, "")
 			if not path.is_empty(): await _appliance(path, true)
-			if id == "bowl": await _position_lid(true)
+			var leaf := ""
+			if id == "bowl": leaf = "Bath/ToiletLid"
+			if id == "drawer": leaf = "Hall/Console/ConsoleDrawer"
+			if not leaf.is_empty(): await _position_leaf(leaf, true)
 			look(v[0], v[1], v[2])
 			await wait(24)
 			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
@@ -545,7 +649,7 @@ func go() -> void:
 				var roll := frame.get_pixel(x, roundi(frame.get_height() * 0.20)).get_luminance()
 				var strip := frame.get_pixel(x, roundi(frame.get_height() * 0.37)).get_luminance()
 				expect(strip > 0.60 * roll, "the loose paper receives the bathroom light")
-			if id == "bowl": await _position_lid(false)
+			if not leaf.is_empty(): await _position_leaf(leaf, false)
 			if not path.is_empty(): await _appliance(path, false)
 			expect(frame.save_jpg(dir.path_join(prefix + id + ".jpg"), 0.95) == OK, prefix + id)
 			frame.resize(480, 480 * frame.get_height() / frame.get_width(), Image.INTERPOLATE_LANCZOS)
@@ -554,3 +658,8 @@ func go() -> void:
 			if World.args.has("measure") and id in ["living", "kitchen"]:
 				await perf(prefix + id, 2.0)
 		paste(prefix + "sheet", tiles, 2)
+	# A moving lid can dislodge the loose props. Exercise it only after
+	# recording the last view, leaving every comparison at its original pose.
+	if views.has("trunk"):
+		await _position_leaf("Hall/Chest/ChestLid", true)
+		await _position_leaf("Hall/Chest/ChestLid", false)

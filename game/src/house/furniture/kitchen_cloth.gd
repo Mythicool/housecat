@@ -141,9 +141,87 @@ static func _back(list: Array) -> Array:
 	return r
 
 
-## A flat cushion for a chair with ribbons at its back corners. at: middle of the seat, the back of the chair is at +z.
+## A tied seat pad. Its back edge ends in front of the spindles. The ties
+## alone wrap around the posts. All distances below are local to the seat.
 static func cushion(k: Kit, at: Transform3D, size: float, color: Color) -> void:
-	k.pillow(Vector3(size, 0.058, size), at * Kit.put(0, 0.021, 0), P.m(k, &"linen", color), 0.0032, 0.0, 0.9)
-	for s: float in [-1.0, 1.0]:
-		var c := Vector3(s * size * 0.47, 0.018, size * 0.47)
-		k.tube([c, c + Vector3(s * 0.012, 0.004, 0.022), c + Vector3(s * 0.020, -0.030, 0.030), c + Vector3(s * 0.016, -0.085, 0.026)], [0.004, 0.0035, 0.0035, 0.002], at, P.m(k, &"linen", color), true, 0, 5)
+	var half := Vector2(size * 0.48, size * 0.39)
+	var linen := P.m(k, &"linen", color)
+	var button := color.darkened(0.22)
+	var stripe := Color("924631")
+	var shape := func(a: float, b: float) -> Vector3:
+		var corner := pow(absf(a * b), 6.0)
+		var x := half.x * a * (1.0 - 0.052 * corner - 0.015 * b)
+		var z := half.y * b * (1.0 - 0.058 * corner)
+		var tuft := exp(-Vector2(absf(a) - 0.40, absf(b) - 0.40).length_squared() * 48.0)
+		var fill := sqrt(maxf(0.0, (1.0 - pow(absf(a), 5.0)) * (1.0 - pow(absf(b), 5.0))))
+		var fold := 0.0014 * sin(17.0 * a + 3.1 * b) * cos(18.0 * b) * pow(maxf(absf(a), absf(b)), 3.0)
+		return Vector3(x, 0.015 + fill * (0.024 - 0.009 * tuft + fold), z - 0.040)
+	# Extra columns at the two narrow woven bands, with no decal surfaces.
+	var columns := PackedFloat32Array([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.76, 0.768, 0.80, 0.808, 0.83, 0.838, 0.849, 0.857, 0.92, 0.98, 1.0])
+	var n := columns.size() - 1
+	var face := func(u: float, v: float) -> Vector3:
+		var i := roundi((2.0 * u - 1.0) * n)
+		return shape.call(signi(i) * columns[absi(i)], v * 2.0 - 1.0)
+	k.sheet(n * 2, 20, face, at, linen, half * 2.0)
+	var fabric: Kit.Buf = k._bufs[linen]
+	var width := n * 2 + 1
+	var start := fabric.c.size() - width * 21
+	for j in 21:
+		for i in width:
+			var column := absi(i - n)
+			var index := start + j * width + i
+			if column in [9, 10, 13, 14]:
+				fabric.c[index] = stripe
+			else:
+				var d := Vector2(columns[column], absf(j / 10.0 - 1.0)) - Vector2(0.4, 0.4)
+				fabric.c[index] = color.darkened(0.15 * exp(-66.0 * d.length_squared()))
+	# Match the underside to the piped edge and flatten the centre on the oak.
+	var underside := func(u: float, v: float) -> Vector3:
+		var point: Vector3 = face.call(1.0 - u, v)
+		point.y = 0.015 - 0.015 * minf(1.0, (point.y - 0.015) / 0.016)
+		return point
+	k.sheet(n * 2, 8, underside, at, P.m(k, &"linen", color.darkened(0.12)), half * 2.0)
+	var piping := []
+	for edge in 4:
+		for i in 18:
+			var t := i / 9.0 - 1.0
+			var ab: Vector2 = [Vector2(t, -1), Vector2(1, t), Vector2(-t, 1), Vector2(-1, -t)][edge]
+			piping.append(shape.call(ab.x, ab.y))
+	piping.append(piping[0])
+	k.tube(piping, 0.003, at, P.m(k, &"linen", button), false, 0, 6)
+	for side: float in [-1.0, 1.0]:
+		for row: float in [-0.4, 0.4]:
+			var p: Vector3 = shape.call(side * 0.4, row)
+			k.sphere(Vector3(0.009, 0.003, 0.009), at * Kit.put(p.x, p.y, p.z), P.m(k, &"linen", button), 10)
+			for angle: float in [-42, 42]:
+				k.box(Vector3(0.0044, 0.0005, 0.00065), at * Kit.put(p.x, p.y + 0.0031, p.z, angle + row * 30.0), P.m(k, &"linen", color), 0.0)
+		_tie(k, at, side, shape.call(side * 0.98, 1.0), color)
+
+
+static func _tie(k: Kit, at: Transform3D, side: float, corner: Vector3, color: Color) -> void:
+	# The sloping back post has its centre at z = 0.137 here.
+	var knot := Vector3(side * 0.191, 0.016, 0.160)
+	var cloth := P.m(k, &"linen", color)
+	for s: float in [-1, 1]:
+		var wrap := [corner]
+		for j in 9:
+			var a := PI * j / 8.0
+			wrap.append(Vector3(side * (0.184 + s * 0.021 * sin(a)), 0.016 + s * 0.002 * sin(a), 0.137 - 0.021 * cos(a)))
+		wrap.append(knot)
+		k.tube(wrap, 0.0034, at, cloth, false, 0, 5)
+		var loop := func(u: float, v: float) -> Vector3:
+			var a := u * TAU
+			return knot + Vector3(side * s * 0.020 * (1.0 - cos(a)), 0.010 * sin(a) + 0.003 * s * (1.0 - cos(a)) + (v - 0.5) * 0.009, 0.012 * (1.0 - cos(a)) + 0.006 * sin(a))
+		k.sheet(14, 1, loop, at, cloth, Vector2(0.113, 0.009), 0.0012)
+		var tail := func(u: float, v: float) -> Vector3:
+			var bend := smoothstep(0.0, 0.48, u)
+			var across := (v - 0.5) * 0.011
+			var length := 0.076 + 0.012 * side - 0.014 * s
+			var drop := smoothstep(0.22, 1.22, u) * length * 0.78
+			var notch := 0.004 * (1.0 - absf(v * 2.0 - 1.0)) * pow(u, 14.0)
+			var twist := (3.4 + 0.5 * s) * u
+			var x := side * (s * (0.025 * u + 0.005 * sin(PI * u)) + 0.013 * bend)
+			var z := 0.051 * bend + 0.009 * sin((4.3 + s) * u)
+			return knot + Vector3(x + across * cos(twist), 0.003 * sin(u * PI) - drop + notch, z + across * sin(twist))
+		k.sheet(14, 2, tail, at, cloth, Vector2(0.12, 0.011), 0.001)
+	k.sphere(Vector3(0.008, 0.007, 0.008), at * Kit.put(knot.x, knot.y, knot.z), P.m(k, &"linen", color.darkened(0.13)), 10)

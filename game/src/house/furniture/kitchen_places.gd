@@ -201,7 +201,7 @@ static func seats(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = Transform3D(Basis(Vector3.UP, 0.3), TABLE)
 	S.table(k, Color(0.86, 0.90, 0.98))
-	P.build(k, root, "Table")
+	_table_mesh(k, root)
 	var at := Transform3D(Basis.IDENTITY, TABLE)
 	P.round_solid(root, 0.46, 0.032, at * Kit.put(0, 0.729, 0), &"wood", Mats.color("oak"))
 	P.round_solid(root, 0.075, 0.60, at * Kit.put(0, 0.42, 0), &"wood", Mats.color("painted_wood"))
@@ -212,7 +212,7 @@ static func seats(root: Node3D) -> void:
 		k.frame = Kit.put(c[0], 0, c[1], c[2])
 		S.chair(k, &"oak", Color(0.74, 0.76, 0.80))
 		if i == 0: KitchenCloth.cushion(k, Kit.put(0, 0.450, -0.01), 0.385, Color(0.86, 0.78, 0.66))
-		P.build(k, root, "Chair%d" % i)
+		_chair_mesh(k, root, i)
 		var t := Kit.put(c[0], 0, c[1], c[2])
 		var top := 0.450 if i == 1 else 0.480
 		P.solid(root, t, Vector3(-0.205, 0.414, -0.215), Vector3(0.205, top, 0.200), &"wood" if i == 1 else &"fabric", Mats.color("oak"))
@@ -224,10 +224,71 @@ static func seats(root: Node3D) -> void:
 		k = Kit.new()
 		k.frame = Kit.put(c[0], 0, c[1], c[2])
 		S.stool(k, Color(0.80, 0.83, 0.90))
-		P.build(k, root, "Stool%d" % i)
+		_stool_mesh(k, root, i)
 		P.round_solid(root, 0.170, 0.035, Kit.put(c[0], 0.7025, c[1]), &"wood", Mats.color("oak"))
 		for x: float in [-1.0, 1.0]: for z: float in [-1.0, 1.0]: Kit.solid(root, Vector3(0.022, 0.66, 0.022), Kit.put(c[0], 0, c[1], c[2]) * Kit.put(x * 0.150, 0.34, z * 0.150), &"metal")
 		i += 1
+
+
+## Keep the open spaces below the seats. Only the larger turnings and rails
+## need to interrupt the light, even when the lamps are close to the table.
+static func _table_mesh(k: Kit, root: Node3D) -> void:
+	var dark := Kit.new()
+	dark.frame = k.frame
+	var ink := P.dark(dark)
+	dark.lathe([[0, 0.692], [0.178, 0.692], [0.178, 0.713], [0.372, 0.713], [0.372, 0.669],
+			[0.394, 0.669], [0.394, 0.713], [0.459, 0.713], [0.459, 0.745], [0, 0.745]], Kit.HERE, ink, 0.0, 32)
+	dark.lathe([[0, 0.123], [0.084, 0.123], [0.089, 0.182], [0.060, 0.225], [0.042, 0.283],
+			[0.04, 0.407], [0.052, 0.47], [0.072, 0.503], [0.072, 0.538], [0.05, 0.579],
+			[0.05, 0.665], [0.08, 0.693]], Kit.HERE, ink, 0.0, 12)
+	for i in 4:
+		dark.box(Vector3(0.055, 0.02, 0.20), Kit.put(0, 0, 0, i * 90 + 45) * Kit.put(0, 0.703, 0.275), ink, 0.0)
+	for i in 3:
+		var foot := Kit.put(0, 0, 0, 30 + i * 120)
+		dark.extrude([[0.065, 0.187], [0.104, 0.181], [0.159, 0.145], [0.222, 0.09], [0.27, 0.062], [0.344, 0.052],
+				[0.354, 0.022], [0.236, 0.029], [0.164, 0.069], [0.113, 0.107], [0.065, 0.131]],
+				0.055, foot * Kit.put(0, 0, 0, -90), ink, 0.002)
+		dark.box(Vector3(0.025, 0.021, 0.025), foot * Kit.put(0, 0.0105, 0.334), ink, 0.0)
+	_storage_mesh(k, dark, root, "Table")
+
+
+static func _chair_mesh(k: Kit, root: Node3D, i: int) -> void:
+	var dark := Kit.new()
+	dark.frame = k.frame
+	var ink := P.dark(dark)
+	dark.extrude([[-0.18, -0.225], [0.18, -0.225], [0.215, -0.18], [0.205, 0.116], [0.17, 0.184],
+			[0.1, 0.212], [-0.1, 0.212], [-0.17, 0.184], [-0.205, 0.116], [-0.215, -0.18]],
+			0.036, Kit.put(0, 0.432, 0, 0, 90), ink, 0.004)
+	if i == 0: dark.box(Vector3(0.36, 0.038, 0.29), Vector3(0, 0.469, -0.05), ink, 0.0)
+	var back := Kit.put(0, 0.442, 0.121, 0, 12)
+	for s: float in [-1, 1]:
+		for z: float in [-1, 1]:
+			dark.tube([Vector3(s * 0.197, 0, z * 0.205), Vector3(s * 0.174, 0.18, z * 0.176),
+					Vector3(s * 0.143, 0.417, z * 0.138)], [0.012, 0.015, 0.018], Kit.HERE, ink, false, 0, 6)
+		dark.box(Vector3(0.048, 0.017, 0.333), Vector3(s * 0.144, 0.4055, 0), ink, 0.0)
+		dark.tube([Vector3(s * 0.174, 0.18, -0.176), Vector3(s * 0.174, 0.18, 0.176)], 0.01, Kit.HERE, ink, false, 0, 5)
+		dark.tube([Vector3(s * 0.185, 0.004, 0), Vector3(s * 0.178, 0.429, 0)], 0.016, back, ink, false, 0, 6)
+	dark.tube([Vector3(-0.174, 0.18, 0), Vector3(0.174, 0.18, 0)], 0.01, Kit.HERE, ink, false, 0, 5)
+	for j in 6:
+		var x := (j - 2.5) * 0.049
+		dark.tube([Vector3(x, 0.005, 0), Vector3(x * 0.88, 0.403, -0.002)], 0.007, back, ink, false, 0, 5)
+	dark.box(Vector3(0.352, 0.038, 0.018), back * Kit.put(0, 0.412, 0), ink, 0.0)
+	_storage_mesh(k, dark, root, "Chair%d" % i)
+
+
+static func _stool_mesh(k: Kit, root: Node3D, i: int) -> void:
+	var dark := Kit.new()
+	dark.frame = k.frame
+	var ink := P.dark(dark)
+	dark.lathe([[0, 0.685], [0.169, 0.685], [0.169, 0.718], [0, 0.718]], Kit.HERE, ink, 0.0, 24)
+	for x: float in [-1, 1]:
+		for z: float in [-1, 1]:
+			dark.tube([Vector3(x * 0.178, 0, z * 0.178), Vector3(x * 0.14, 0.15, z * 0.14), Vector3(x * 0.125, 0.24, z * 0.125),
+					Vector3(x * 0.105, 0.687, z * 0.105)], [0.011, 0.009, 0.009, 0.009], Kit.HERE, ink, false, 0, 5)
+	for spec: Vector3 in [Vector3(0.177, 0.24, 0.0075), Vector3(0.151, 0.65, 0.006)]:
+		var r := spec.x
+		dark.lathe([[r, -spec.z], [r + spec.z, 0], [r, spec.z], [r - spec.z, 0], [r, -spec.z]], Vector3(0, spec.y, 0), ink, 0.0, 24)
+	_storage_mesh(k, dark, root, "Stool%d" % i)
 
 
 # =====================================================================  open shelf

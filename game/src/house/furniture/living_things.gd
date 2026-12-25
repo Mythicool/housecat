@@ -93,7 +93,10 @@ static func list(place: Callable) -> void:
 	# --- shelf on the wall
 	t = place.call(&"wall_shelf")
 	put.call(&"jar", t * Kit.put(0.37, 0, -0.09), {"holds": "shells", "size": 0.9})
-	for i in 4: put.call(&"book", t * Kit.put(0.20 - i * 0.031, 0, -0.10, 90, 0, 90), {"color": LivingBooks.INKS[i * 3 + 1], "size": Vector3(0.13, 0.028, 0.19), "stands": true})
+	# The upright mesh starts at the foot of the spine. Rotating the flat
+	# version around its cover used to put half of each book under the shelf.
+	for i in 4:
+		put.call(&"book", t * Kit.put(0.20 - i * 0.031, 0, -0.114), {"color": LivingBooks.INKS[i * 3 + 1], "size": Vector3(0.028, 0.19, 0.13), "upright": true, "stands": true})
 	put.call(&"vase", t * Kit.put(-0.02, 0, -0.12), {"color": Color(0.58, 0.66, 0.60), "size": 0.75})
 	# --- windows
 	for i in 3: put.call(&"plant_pot", Kit.put(-2.32 + i * 0.56, SILL_S, 5.055, i * 60.0), {"plant": ["cactus", "succulent", "ivy"][i], "size": [0.050, 0.044, 0.052][i]})

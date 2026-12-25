@@ -28,14 +28,14 @@ static func list() -> void:
 	_on(&"magazine", c, -0.285, P.SHELF + 0.008, 0.147, 1.5, {"size": Vector3(0.23, 0.006, 0.20), "title": "last month's gardens"})
 	_on(&"book", c, 0.16, P.SHELF, 0.145, 0, {"size": Vector3(0.18, 0.022, 0.19), "title": "Winter walks"})
 	_on(&"book", c, 0.16, P.SHELF + 0.022, 0.145, -2, {"size": Vector3(0.17, 0.018, 0.18), "title": "Local birds"})
-	_on(&"figure", c, 0.39, P.SHELF, 0.14, 15, {"size": Vector3(0.045, 0.085, 0.045), "title": "little wooden fox"})
-	_on(&"figure", c, 0.31, P.SHELF, 0.19, -20, {"size": Vector3(0.04, 0.065, 0.035), "title": "wooden cub"})
+	_on(&"figure", c, 0.39, P.SHELF, 0.14, 195, {"size": Vector3(0.045, 0.085, 0.045), "title": "little wooden fox"})
+	_on(&"figure", c, 0.31, P.SHELF, 0.19, 160, {"size": Vector3(0.04, 0.065, 0.035), "title": "wooden cub"})
 	var h := P.CHEST
 	_on(&"vase", h, 0.22, P.LID, 0.13, 0, {"size": Vector3(0.10, 0.18, 0.10), "holds": "fir twigs", "color": Color("657966")})
-	_on(&"picture_frame", h, 0.03, P.LID, 0.10, 0, {"size": Vector3(0.13, 0.17, 0.07), "picture": "a cat in a snowy garden"})
+	_on(&"picture_frame", h, 0.03, P.LID, 0.10, 180, {"size": Vector3(0.13, 0.17, 0.07), "picture": "a cat in a snowy garden"})
 	_on(&"candle", h, -0.13, P.LID, 0.20, 0, {"size": Vector3(0.055, 0.10, 0.055), "color": P.CREAM})
-	_on(&"figure", h, -0.255, P.LID, 0.08, 15, {"size": Vector3(0.045, 0.09, 0.04), "title": "carved wooden hare"})
-	_on(&"figure", h, -0.25, P.LID, 0.23, -30, {"size": Vector3(0.04, 0.07, 0.035), "title": "carved wooden bird"})
+	_on(&"figure", h, -0.255, P.LID, 0.08, 195, {"size": Vector3(0.045, 0.09, 0.04), "title": "carved wooden hare"})
+	_on(&"figure", h, -0.25, P.LID, 0.23, 150, {"size": Vector3(0.04, 0.07, 0.035), "title": "carved wooden bird"})
 	_on(&"letter", c, 0.16, P.SHELF + 0.040, 0.145, 0, {"size": Vector3(0.17, 0.0006, 0.15), "title": "a Christmas card"})
 	_on(&"pen", c, 0.16, P.SHELF + 0.0406, 0.145, 0, {"size": Vector3(0.10, 0.008, 0.008)})
 	var rack := P.COATS
@@ -53,6 +53,11 @@ static func list() -> void:
 	# Two tiny floor objects tell the story of coming home without narrowing the walking route.
 	Plan.loose_thing(&"hair_tie", Kit.put(2.29, 0, 3.55), {"size": Vector3(0.035, 0.003, 0.035)})
 	Plan.loose_thing(&"toy_mouse", Kit.put(0.55, 0, 3.92, 25), {"size": Vector3(0.04, 0.03, 0.08), "title": "lost under the console"})
-	_on(&"keys", c, -0.004, P.TOP + 0.008, 0.200, 0, {"size": Vector3(0.032, 0.004, 0.04), "title": "front door keys in the bowl"})
+	# The origin of the keys is the ring. Leave space in front of it for
+	# the blades, inside the shallow foot of the bowl.
+	_on(&"keys", c, 0.031, P.TOP + 0.008, 0.170, 0, {"size": Vector3(0.032, 0.004, 0.04), "title": "front door keys in the bowl"})
+	# Use the existing 4 mm collision thickness for the relief. The floor
+	# of the glazed bowl rises slightly around the outside of the ring.
+	var change := [Vector2(0.056, 0.165), Vector2(0.056, 0.1825), Vector2(0.048, 0.200), Vector2(0.030, 0.199)]
 	for i in 4:
-		_on(&"coin", c, [0.020, 0.047, 0.074, 0.054][i], P.TOP + 0.008, 0.199 if i == 3 else 0.164, i * 37.0, {"size": Vector3(0.017, 0.0015, 0.017), "title": "change inside the key bowl"})
+		_on(&"coin", c, change[i].x, P.TOP + 0.008, change[i].y, i * 90.0, {"size": Vector3(0.017, 0.004, 0.017), "title": "change inside the key bowl"})
