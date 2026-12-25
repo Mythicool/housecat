@@ -267,7 +267,9 @@ func begin() -> void:
 	HumanMind.add_scene(&"ball_pump", _pump_scene)
 	Bus.spells_end.connect(func(_why: StringName) -> void: if state == JET: _empty())
 	Bus.morning.connect(func(_day: int) -> void: if state != FULL and not Toys.is_seen(home.origin): fill())
-	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": fill())
+	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title":
+			fill()
+			_put(home))
 	var t := Timer.new()
 	t.wait_time = 1.0
 	t.autostart = true

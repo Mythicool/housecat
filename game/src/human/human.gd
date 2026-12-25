@@ -510,8 +510,8 @@ func teleport(pos: Vector3, to_yaw := 0.0) -> void:
 
 # --- to see and to speak ---
 
-## The cloth of the table hangs over their head.
-func is_covered() -> bool: return is_instance_valid(TableCloth.now) and TableCloth.now.state == TableCloth.HEAD
+## The cloth of the table hangs over their head, or they stand behind the curtain of the shower (src/goat/roll/shower.gd).
+func is_covered() -> bool: return has_meta(&"covered") or is_instance_valid(TableCloth.now) and TableCloth.now.state == TableCloth.HEAD
 
 
 ## Is it in the view of Robin, with nothing in between? node: the cat, a thing, anything. most: metres.

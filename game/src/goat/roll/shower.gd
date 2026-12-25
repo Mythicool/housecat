@@ -6,7 +6,7 @@ extends Node3D
 
 const IN := Vector3(0.0, 0.215, -0.42)                          ## where Robin stands, in the bath
 const SHUTS := 0.9               ## seconds of the curtain
-const BEND := 31.0               ## degrees, then the head is outside and the robe is not
+const BEND := 52.0               ## degrees, then the head is outside and the robe is not
 
 static var now: ShowerBox
 
@@ -140,7 +140,7 @@ func _look() -> void:
 	set_physics_process(true)
 
 
-func cold(seconds := 2.6) -> void:
+func cold(seconds := 3.4) -> void:
 	if not inside or _step >= 0.0: return
 	_peek = seconds
 	peeks += 1
@@ -156,9 +156,12 @@ func _physics_process(dt: float) -> void:
 			h.global_position = _before.lerp(global_position + IN, u) + Vector3.UP * sin(u * PI) * 0.34
 			h.yaw = lerp_angle(h.yaw, -PI * 0.5, 1.0 - exp(-6.0 * dt))
 			h.yaw_goal = h.yaw
-			if _step >= 1.0: _step = -1.0
+			if _step >= 1.0:
+				_step = -1.0
+				h.teleport(global_position + IN, -PI * 0.5)              # the feet come, too
+				h.set_meta(&"covered", true)
 		else:
-			h.global_position = global_position + IN
+			h.global_position = global_position + IN + Vector3.RIGHT * 0.10 * _bent / BEND
 			h.yaw_goal = -PI * 0.5
 		_peek = maxf(_peek - dt, 0.0)
 	var bend := BEND if inside and _peek > 0.0 else 0.0
@@ -168,6 +171,9 @@ func _physics_process(dt: float) -> void:
 	_rain.visible = on > 0.0
 	_mat.set_shader_parameter("shut", smoothstep(0.0, 1.0, on))
 	_mat.set_shader_parameter("shake", _peek * 0.3)
+	if inside and _step < 0.0:                           # the cloth covers the shoulders, the head is out
+		var head := h.motion.head_at() - global_position
+		_mat.set_shader_parameter("poke", Vector3(clampf(head.x - 0.325 + 0.02, 0.0, 0.4), head.y - 0.13, head.z))
 	_wet.set_shader_parameter("on", on if inside else on * 0.4)
 	_wet.set_shader_parameter("cold", 1.0 if _peek > 0.0 else 0.0)
 	if not inside and on <= 0.0: set_physics_process(false)
@@ -182,5 +188,8 @@ func _out() -> void:
 	_bent = 0.0
 	var h := World.human as Human
 	if h == null: return
+	h.remove_meta(&"covered")
 	if h.motion.crouch.x > 0.0: h.motion.crouch = Vector2.ZERO
 	h.global_position = _before
+	h.reset_physics_interpolation()
+	h.motion.restart()                                   # not teleport(): the next scene may have given its first order already

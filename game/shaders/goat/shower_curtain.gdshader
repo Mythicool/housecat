@@ -8,6 +8,7 @@ uniform float top = 1.945;
 uniform float tall = 1.44;
 uniform float shut = 0.0;
 uniform float shake = 0.0;                      // somebody in there does not like it
+uniform vec3 poke = vec3(0.0, 1.5, -0.42);      // metres that somebody leans out, below which height the cloth goes along, where
 uniform vec3 tint : source_color = vec3(0.91, 0.86, 0.74);
 varying vec3 wpos;
 varying vec3 wn;
@@ -37,6 +38,9 @@ vec3 cloth(vec2 u) {
 	float fold = sin(u.x * 6.2831853 * 26.0) * mix(0.023, 0.014, shut) * (0.55 + 0.45 * u.y);
 	fold += u.y * 0.012 * sin(a * 7.0 + game_time * 0.9);
 	fold += shake * 0.055 * u.y * sin(a * 9.0 - game_time * 31.0);
+	float y = top - u.y * tall;
+	float by = (p.y - poke.z) / 0.24;
+	fold += poke.x * max(p.z, 0.0) * exp(-by * by) * smoothstep(poke.y + 0.03, poke.y - 0.05, y) * smoothstep(poke.y - 1.0, poke.y - 0.3, y);
 	return vec3(p.x + p.z * fold, top - u.y * tall + 0.005 * sin(u.x * 90.0) * u.y, p.y + p.w * fold);
 }
 
@@ -50,7 +54,8 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 n = FRONT_FACING ? wn : -wn;
+	vec3 to_eye = normalize((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz);
+	vec3 n = normalize(dot(wn, to_eye) > 0.0 ? wn : -wn);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	float hem = smoothstep(0.972, 0.975, UV.y) * 0.10 + smoothstep(0.02, 0.017, UV.y) * 0.12;
 	float weave = 0.97 + 0.03 * sin(UV.y * 900.0) * smoothstep(2.0, 0.5, -VERTEX.z);
