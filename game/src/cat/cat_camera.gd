@@ -439,7 +439,7 @@ func _taste(dt: float) -> void:
 		steep = maxf(steep, (cat.get_meta(&"taste") as Vector2).y)
 	var k := 1.0 - exp(-3.5 * dt)
 	_taste_far = lerpf(_taste_far, far_, k)
-	_taste_steep = lerpf(_taste_steep, steep, k)
+	_taste_steep = lerpf(_taste_steep, steep, 1.0 - exp(-(7.0 if steep > _taste_steep else 3.5) * dt))
 	if _taste_yaw != INF and _quiet > 0.5 and _to_yaw == INF: _go_to(_taste_yaw, 0.12, 0.9)
 
 
@@ -478,7 +478,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		var off := angle_difference(yaw, _to_yaw)
 		_swing = clampf(_swing + (off * 49.0 - _swing * 14.0) * dt, -FASTEST, FASTEST)
 		yaw = wrapf(yaw + _swing * dt, -PI, PI)
-		pitch = lerpf(pitch, _to_pitch, 1.0 - exp(-4.5 * dt))
+		pitch = lerpf(pitch, _to_pitch, 1.0 - exp(-7.0 * dt))
 		_borrowed = _borrowed or _to_pitch > RESTING + 0.1
 		_to_time -= dt
 		if _to_time <= 0.0 or absf(off) < 0.03 and absf(pitch - _to_pitch) < 0.05: _to_yaw = INF
@@ -489,13 +489,14 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	var bad := good < 0.5 or _boom < CRAMPED - 0.03
 	_trouble = _trouble + dt if bad else maxf(_trouble - dt * 2.0, 0.0)
 	if _search < 0:
-		if _hold > 0.0 or _trouble < (0.2 if walks else 0.12): return
+		if _hold > 0.0 or _trouble < (0.13 if walks else 0.07): return
 		_search = 0
 		_found = [_worth(pivot, yaw, pitch, _boom, good) + 0.22, INF, 0.0]
 	if cat.mode == Cat.Mode.FLOP:                             # it slides on while the eye is on its way
 		var next := pivot + cat.velocity.limit_length(2.0) * 0.2
 		if _sees(pivot, next): pivot = next
-	for i in 9:
+	for i in 18 if _boom < 0.3 else 9:                        # with nothing in the picture it has to be quick
+		if _search >= VIEWS * 3: break
 		var side := (_search / 3 + 1) / 2 * (1 if (_search / 3) % 2 else -1)          # 0 +1 -1 +2 -2 ..
 		if not (walks and side != 0):
 			var y := yaw + side * TAU / VIEWS

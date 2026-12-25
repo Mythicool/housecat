@@ -205,7 +205,7 @@ func clear_of(paper: Rect2, ways: Array, more: Array[Rect2] = []) -> Vector2:
 
 
 func _step_aside(dt: float) -> void:
-	var share := 1.0 - exp(-dt * 22.0)
+	var share := 1.0 - exp(-dt * 30.0)
 	var before: Array[Rect2] = []
 	for s: Variant in _homes.keys():
 		if not is_instance_valid(s):

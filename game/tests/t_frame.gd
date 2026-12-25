@@ -39,6 +39,10 @@ func go() -> void:
 		tricks.clear()
 		words_.clear()
 		thrown.clear()
+		if cat.mode != Cat.Mode.GROUND:                        # it may still ride what the act before was about
+			await press("jump")
+			await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 3.0)
+			if RobotVac.now: RobotVac.now.calm()
 		_joke = _joke_of(act)
 		var going := [true]
 		var log_ := {"act": act, "n": 0, "seen": 0, "lost": 0.0, "lost_now": 0.0, "fur": 0.0, "fur_over": 0.0, "fur_now": 0.0, "robin": 0.0, "joke": 0, "joke_n": 0, "whole": 0, "whole_n": 0, "on_cat": 0, "on_face": 0,
@@ -50,7 +54,11 @@ func go() -> void:
 		await secs(0.5)
 		going[0] = false
 		await wait(3)
-		if Charms.me: Charms.me.end_all(&"test")
+		if Charms.me:
+			Charms.me.end_all(&"test")
+			Charms.me.unpack({})
+		var mouth := cat.get_node_or_null("Mouth") as CatMouth
+		if mouth and cat.holding: mouth.drop()
 		if log_.image: worst.append(log_.image)
 		if World.args.has("all") and not log_.film.is_empty(): paste("frame_" + act, (log_.film as Array[Image]).slice(0, 48), 8)
 		if _judge(log_, r): good += 1
@@ -60,7 +68,7 @@ func go() -> void:
 
 func _judge(l: Dictionary, r: String) -> bool:
 	var n := maxf(l.n, 1.0)
-	var ok: bool = l.n - l.seen <= maxf(2.0, 0.03 * l.n) and l.lost <= 0.5 and l.fur_over <= 0.2 and l.on_cat <= 1 and l.on_face <= 1
+	var ok: bool = r == "" and l.n - l.seen <= maxf(2.0, 0.03 * l.n) and l.lost <= 0.5 and l.fur_over <= 0.2 and l.on_cat <= 1 and l.on_face <= 1
 	print("  %s %-9s seen %3d%%  lost %.1f s  fur %2d%% (over %.1f s)  Robin fills %2d%%  joke %s  whole Robin %s  paper: cat %d, face %d  view %3.0f deg/s, hop %.2f m  worst %s  of %d%s" % ["ok  " if ok else "BAD ", l.act, roundi(100 * l.seen / n), l.lost, roundi(100 * l.fur), l.fur_over,
 		roundi(100 * l.robin), "-" if l.joke_n == 0 else "%d%%" % roundi(100.0 * l.joke / l.joke_n), "-" if l.whole_n == 0 else "%d%%" % roundi(100.0 * l.whole / l.whole_n), l.on_cat, l.on_face, l.turn, l.hop, l.where, l.n, "" if r == "" else "   (the act: %s)" % r])
 	return ok
