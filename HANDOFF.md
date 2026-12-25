@@ -29,6 +29,8 @@ Which files belong to whom: `docs/briefs/DAY.md`.
 - The porch (H6) is in `main`, five checks of `t_porch` are red, the list with exact texts is in `docs/briefs/H6b.md`.
 - The review of the porch that the old account could not finish runs again: Codex Astra reads, Claude tries to refute. The answer comes into `docs/reviews/porch_review.md`.
 - The browser version has the game up to `8e83be6`, without the porch.
+- Codex Astra also checks the briefs G12 G13 G14 against the code of today. The answer comes into `docs/plans/G_check5_codex.md`. Without that file: start it again with `docs/reviews/brief_codex_check5.md`.
+- **Allowance**: five sessions at the highest effort used 27 percent of the five-hour limit in their first ten minutes (4 percent at 05:30, 31 at 05:40, renewed at 08:00). When it ends, the sessions stop in the middle. What counts then is the last commit and STATE in each brief. Look at `git status` for work without a commit, read it, and give it to the new session of the same task.
 
 ## Known errors (exact text)
 - `The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.`: Codex was started without a model. Use `codex-delegate` with a tier, or `-m gpt-6-astra`.
