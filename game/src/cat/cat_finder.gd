@@ -359,14 +359,27 @@ func _note(b: Object, p: Vector3, dir: Vector3, kind: StringName) -> Spot:
 
 # --- is it good ---
 
+## Five places are looked at closely. Those behind a wall come last: the shelves in a shut wardrobe are often nearer to the middle of the view than its top, and then there was no mark at all.
 func _best() -> Spot:
 	_list.sort_custom(func(a: Spot, b: Spot) -> bool: return a.score < b.score)
 	var tried := 0
+	var shut: Array[Spot] = []
 	for s in _list:
-		if tried >= 5: break
+		if tried >= 5: return null
+		if _is_shut_in(s):
+			shut.append(s)
+			continue
 		tried += 1
 		if _fits(s) and _way(s): return s
+	for s in shut.slice(0, 5 - tried): if _fits(s) and _way(s): return s
 	return null
+
+
+## Is there a wall between the place and the air above the cat, at the height where the cat would come in?
+func _is_shut_in(s: Spot) -> bool:
+	if s.kind != &"land": return false
+	var from := s.at + Vector3.UP * CatArc.BALL_UP
+	return not cat.ray(from, Vector3(_feet.x, maxf(from.y, _feet.y + CatArc.BALL_UP), _feet.z)).is_empty()
 
 
 func _solid_under(p: Vector3) -> bool:
