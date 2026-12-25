@@ -21,20 +21,21 @@ Not played in this round: `frame1` to `frame3`, `shadows` (they need a window, a
 - `social2`, `social3`: the list named the parts `no`, `save`, `broken`, which do not exist. `spare` had never been played.
 - `props1`: a round pen rolls by 3 mm. `days`: without a window no film has a picture.
 
-## Still red
+## Still red, brought up to date by the lead (25 December, 12:50, tree `0960673` and the tests of `e12fae2`)
+Repaired since the third round, each played two to four times:
+- `charms1` wardrobe: **a fault of the game**. The cat looks closely at the five places nearest to the middle of the view, and four of them were shelves inside the shut wardrobe. So there was no mark for its top. Places behind a wall come last now (`cat_finder.gd`). The visitors had nothing to do with it.
+- `office2` green key: the test took the stance of the cat before the paws stood still, and missed the 2 cm key by 3 cm. `social3`: Robin looked away for 30 s. `charms2` dot: the hand came down beside the mug, and the test did not go on. `run2` fridge: the flop slid over the top of the fridge. `wild2`: the bot landed on the arm of the new sofa, and its run ended on the long way.
+- `social2`, `pairs2`, `run2` "slow again": green three times in a row now.
+- `t_chaos` with seed 4: things may lie on the porch.
+
 | Part | How often | Why |
 |---|---|---|
-| `charms1` wardrobe | always | new since `1835153` (H5, visitors), green in `2d095ea`. The jump from the chest to the top of the wardrobe finds no mark. The cause is not found. Television is green |
-| `office2` green key | 12 of 17 | The paw already stands on the key when the test begins to walk, and only a new step counts. Red in `2d095ea` as well. "photocopy" and "storm scene" are red now and then. The check "behind" of rounds 1 and 2 is green |
-| `run2` "slow again" | more than half | `Slow` counts the real clock, and the HP plays faster or slower than that. Not proven. "from the fridge without bones" is red in about a third of the runs, cause open |
-| `social2` spare, robot | 8 of 10 | either the second mug is not caught, or the robot is not blamed. Each is green alone. Cause open |
-| `social3` | 2 of 5 | Robin does not see the cat for 30 s and takes no photo. Hanging the photos up is not tested: that needs a window, and there 420 s were over |
-| `charms2` dot | 6 of about 16 | the dot is caught beside the mug, and the mug stays |
-| `motion` turns | always | a hind knee turns 64 degrees in 1/60 s, the limit is 52. `cat_motion*.gd` is being changed by others |
-| `wild2` "a good run" | 3 of 5 | The bot has to bring toaster, sofa and bounces into one run of 400 points. It got 390, 273 and 219 when one link broke. No fault of the game is proven, cause open |
-| `pairs2` | 1 of 2 in the last tree | once "bite + label: Robin stands on one leg", once green |
-| `replay1` `2` `3` `6` | always | They need a window. The HP then runs out of memory (`LLVM ERROR: out of memory`, `bad_alloc`). `replay4` (25 passed) and `replay5` (68 passed) were green once each, and crashed on the next try. So nothing is known about the game here |
+| `motion` turns | always | a hind knee turns 64 degrees in 1/60 s, the limit is 52. The open changes of the Codex chat (T02r) are green at 240 pictures per second |
+| `office2` "a new real photocopy" | 2 of 9 | the key `use` on the copier makes no copy right after a storm. The test says now what the copier does at that moment |
+| `toys6` "Robin gets the feet off the floor" | 1 of 4 | Robin stands and shouts instead of climbing. Cause open |
+| `replay1` to `6` | see below | they need a window and more memory than the HP has. Played on the main computer now |
 | `rooms` | RESULT ok | but the script says "Bath mesh in doorway", `bath_parts.gd:76`. Owner of the house |
+| `frame1` `frame2` | 3 of 10 acts reach the aim | the same numbers as in the table of `docs/briefs/H2.md`, nothing got worse |
 
 Seen once and green in two more runs: `stunt2` seed 13, `housecat` wild keys, `goat2`, `bite2` box, `gadg4` label thrown.
 

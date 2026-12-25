@@ -317,14 +317,22 @@ func _great() -> void:
 		await until(on_paws, 1.5)
 		release("forward")
 	await bot.walk(Vector3(-2.35, 0, -0.6), 0.5, true)
+	hold("forward")                                  # a turn on the way keeps the run alive, as a player would do it: it waits 2.6 s only, and the sofa is far
+	await tap("jump")
+	await turn(["back"], 0.6)
+	await until(on_paws, 1.5)
+	release("forward")
 	await bot.walk(Vector3(-2.35, 0, 1.2), 0.4, true)
 	print("      at the sofa: %s, %.1f s left" % [cat.global_position.snappedf(0.01), Tricks.me.run.left])
-	sofa.x += float(World.arg("aside", "0"))
+	sofa.x += float(World.arg("aside", "0.5"))          # the middle of the seat. The arm does not bounce
 	await bot.look_at(sofa)
 	await tap("jump")
+	await turn(["back"], 0.5)                        # and one onto the sofa: until the first bounce counts, the run would be over
 	await until(on_paws, 1.5)
+	print("      on the sofa: %s, %.1f s left, %s" % [cat.global_position.snappedf(0.01), Tricks.me.run.left, tricks.slice(-4)])
 	hold("jump")
 	await until(func() -> bool: return tricks.count(&"bounce") >= 3, 6.0)
+	print("      three bounces: %.1f s left, %s" % [Tricks.me.run.left, tricks.slice(-6)])
 	for keys: Array in [["left"], ["back", "right"]]:
 		await until(func() -> bool: return cat.mode == Cat.Mode.FALL and cat.velocity.y > 3.0, 2.0)
 		await turn(keys)
