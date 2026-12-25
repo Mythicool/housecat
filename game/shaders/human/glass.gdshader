@@ -9,7 +9,7 @@ varying flat float kind;
 
 void vertex() {
 	kind = CUSTOM0.w;
-	if ((kind < 7.5 ? glasses_on : watch_on) < 0.5) VERTEX = vec3(0.0 / 0.0);
+	if ((kind < 7.5 ? glasses_on : watch_on) < 0.5) VERTEX = vec3(0.0);
 }
 
 void fragment() {

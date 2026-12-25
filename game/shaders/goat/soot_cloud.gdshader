@@ -24,7 +24,7 @@ void vertex() {
 	vec4 eye = MODELVIEW_MATRIX * vec4(at, 1.0);
 	eye.xy += c;
 	VERTEX = (inverse(MODELVIEW_MATRIX) * eye).xyz;
-	if (a <= 0.0) VERTEX = vec3(0.0 / 0.0);
+	if (a <= 0.0) VERTEX = vec3(0.0);
 }
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;

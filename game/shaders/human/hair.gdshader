@@ -53,7 +53,7 @@ void vertex() {
 		float pixel = 2.0 * -at.z / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y), want = wide * (1.0 - 0.8 * UV.y * UV.y);
 		float fine = wide * 2.0 / (pixel * THIN);
 		if (kind > 2.5) at = mix(MODELVIEW_MATRIX * vec4(foot, 1.0), at, mix(0.30, 1.0, smoothstep(0.35, 1.5, fine)));      // from far away lashes are a dark line on the lid
-		if (kind < 1.5 && fract(id * 7.31) > fine * 1.3) VERTEX = vec3(0.0 / 0.0);         // from far away fewer hairs, not dimmer ones
+		if (kind < 1.5 && fract(id * 7.31) > fine * 1.3) VERTEX = vec3(0.0);         // from far away fewer hairs, not dimmer ones
 		else {
 			at.xyz += normalize(cross(way, normalize(-at.xyz))) * UV.x * max(want, pixel * THIN * 0.5);
 			VERTEX = (inverse(MODELVIEW_MATRIX) * at).xyz;

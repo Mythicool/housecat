@@ -41,7 +41,7 @@ void vertex() {
 		if (max(bare.x, bare.y) > 0.2 || nose_solid(h) < 0.9) gone = true;
 	}
 	if (gone) {
-		VERTEX = vec3(0.0 / 0.0);
+		VERTEX = vec3(0.0);
 	} else {
 		vec3 r = hash3(CUSTOM0.xyz * 4111.0), v = VERTEX, n = NORMAL, t = TANGENT;
 		live(CUSTOM0.xyz, CUSTOM1.x, v, n, t);

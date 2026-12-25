@@ -26,7 +26,7 @@ void vertex() {
 		float s = pow(far_, 1.4) * tongue;
 		VERTEX += TANGENT * CUSTOM0.x * s + jaw_up * tongue * (0.0062 * sin(3.14 * min(pow(far_, 0.8), 1.0)) - 0.0035 * pow(far_, 5.0));
 	} else if (kind < 0.5 && collar_on < 0.5) {
-		VERTEX = vec3(0.0 / 0.0);
+		VERTEX = vec3(0.0);
 	}
 }
 

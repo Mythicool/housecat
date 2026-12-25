@@ -22,7 +22,7 @@ void vertex() {
 	rest = CUSTOM0.xyz * 1000.0;
 	kind = int(CUSTOM0.w + 0.5);
 	bool on_head = rest.y > 1540.0, mouth = kind >= TOOTH;
-	if (!mouth && (on_head ? glasses_on : watch_on) < 0.5) VERTEX = vec3(0.0 / 0.0);
+	if (!mouth && (on_head ? glasses_on : watch_on) < 0.5) VERTEX = vec3(0.0);
 }
 
 float hand(vec2 p, float turn, float long_, float wide) {

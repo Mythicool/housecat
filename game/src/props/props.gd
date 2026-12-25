@@ -18,7 +18,7 @@ static var _later: Array[Callable] = []    ## one of these is done in every tick
 
 
 static func now() -> float:
-	return Engine.get_physics_frames() / 60.0          # one tick is 1/60 s for the game, also when a test runs at double speed
+	return Engine.get_physics_frames() / (30.0 if WebPage.here else 60.0)          # one tick is 1/60 s for the game (1/30 s in the browser), also when a test runs at double speed
 
 
 ## at: middle of the underside. quiet: it sleeps at once, for things that stand well.

@@ -52,8 +52,9 @@ void vertex() {
 	step_ = vec4(t0 * ((cos(bend) * h - cos(bend0) * low) * long_ - seen.x) - cross(n0, t0) * seen.y, h - low);
 	root = vec4(CUSTOM0.xyz, h);
 	lump = mix(0.84, 1.08, textureLod(tufts, CUSTOM0.xyz / (tuft_tile * 3.1) + 0.37, 0.0).a);
-	if (h > 1.0 + 1.0 / many || long_ < 0.0002) VERTEX = vec3(0.0 / 0.0);
-	else room = room_light((MODEL_MATRIX * vec4(CUSTOM0.xyz, 1.0)).xyz, normalize(mat3(MODEL_MATRIX) * n));
+	// Not needed layers lie on the skin, where fragment() throws them away. No 0.0 / 0.0 here: Chrome makes black blotches of it, and every vertex needs its light, or the triangles between are black.
+	if (h > 1.0 + 1.0 / many || long_ < 0.0002) VERTEX = v;
+	room = room_light((MODEL_MATRIX * vec4(CUSTOM0.xyz, 1.0)).xyz, normalize(mat3(MODEL_MATRIX) * n));
 }
 
 // Looks up the hair at a root place. Returns its height (r) and number (g). The tips lean to the middle of their tuft.
