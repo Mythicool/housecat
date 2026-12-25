@@ -300,6 +300,7 @@ func play() -> void:
 	if _man and is_instance_valid(_man.body): _man.keep()
 	for id: int in _things: (_things[id] as Thing).make(self)
 	for w: Array in _wet: if is_instance_valid(w[0]): w[0].visible = w[1] < clip[0].t
+	for n in World.stage.get_children(): if n is PawMark: n.visible = false          # it comes back by itself
 	_eye = Camera3D.new()
 	_eye.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_eye.near = 0.03
@@ -470,5 +471,9 @@ func _word(words: String) -> void:
 	i.rotation_degrees = -1.5
 	i.pivot_offset = i.size * 0.5
 	i.scale = Vector2.ONE * 1.3
-	i.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(i, ^"scale", Vector2.ONE, 0.12).set_ease(Tween.EASE_OUT)
+	var t := i.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	t.tween_property(i, ^"scale", Vector2.ONE, 0.12).set_ease(Tween.EASE_OUT)
+	t.tween_interval(1.3)
+	t.tween_property(i, ^"modulate:a", 0.0, 0.2)
+	t.tween_callback(i.queue_free)
 	Sfx.ui(&"run_tick")

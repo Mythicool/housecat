@@ -420,8 +420,10 @@ func _hit(what: Object, at: Vector3, speed: float, _normal: Vector3) -> void:
 	var little := what is Prop and (what as Prop).mass < 2.5
 	if what is Prop: (what as Prop).touch(&"cat")
 	elif what is CollisionObject3D and (what as CollisionObject3D).collision_layer & World.L_HUMAN:
-		if what is Human and what == World.human: _bumps(what as Human, speed)
-		elif speed > 1.8 and what.has_method(&"slip"): what.call(&"slip", &"sled", _was)
+		var who := what as Node                             # the solid shape is a child of the person, and there are visitors too
+		while who and not who is Human: who = who.get_parent()
+		if who and who == World.human: _bumps(who as Human, speed)
+		elif who and speed > 1.8: (who as Human).slip(&"sled", _was)
 	elif what.has_method(&"shove"): what.call(&"shove", at, _was * mass * 0.5)
 	if rider == null or little: return
 	if rider.camera: rider.camera.kick(clampf(speed * 0.09, 0.05, 0.4))

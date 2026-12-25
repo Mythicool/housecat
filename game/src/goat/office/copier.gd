@@ -11,7 +11,7 @@ signal stormed
 const TIME := 0.80               ## seconds for the light to go by
 const OUT := 0.45                ## seconds from the light to the sheet
 const MANY := 20
-const EACH := 0.23               ## seconds between two sheets that fly
+const EACH := 0.14               ## seconds between two sheets that fly
 const AGAIN := 6.5               ## three presses within so many seconds
 const GLOW := 1.2                ## light on the belly, for the eye
 const MOST := 26                 ## sheets in the house
@@ -27,6 +27,7 @@ var storm := 0
 var last: CatCopy
 var sheets: Array[Prop] = []
 var poses := {}                  ## what was copied in this life
+var angry := false               ## somebody has hit it in the middle of a storm, now it is really fast
 var _queue := 0
 var _t := -1.0                   ## of the light, -1 = it rests
 var _was := 0.0
@@ -37,6 +38,8 @@ var _clock := 0.0
 var _coming: Array = []          ## [seconds, CatCopy]
 var _next := 0.0
 var _limp := 0.0
+var _by_key := -9.0              ## when the key "use" was the button
+var _use: CopyUse
 var _by := false                 ## the picture was taken without a cat on the glass
 var _bar := MeshInstance3D.new()
 var _glow := StandardMaterial3D.new()
@@ -73,8 +76,8 @@ func _ready() -> void:
 	_bar.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_bar)
 	_light.light_color = Color(0.72, 0.97, 1.0)
-	_light.omni_range = 0.6
-	_light.omni_attenuation = 1.4
+	_light.omni_range = 0.42
+	_light.omni_attenuation = 1.9
 	_light.shadow_enabled = false
 	add_child(_light)
 	_dark()
@@ -82,6 +85,7 @@ func _ready() -> void:
 	u.verb = &"copy"
 	u.rank = 1.5
 	u.put_on(self, Vector3(0, 0.26, 0.0), 0.24)
+	_use = u
 	PawPlaces.add(self, AABB(Vector3(0.120, 0.205, 0.128), Vector3(0.075, 0.05, 0.05)), func(_i: int, _at: Vector3) -> void: if _t < 0.0: press())
 	var paw := World.cat.get_node_or_null(^"Paw") as CatPaw
 	if paw: paw.swatted.connect(func(_what: Node, at: Vector3) -> void:
@@ -112,7 +116,7 @@ class CopyUse extends Interact:
 
 	func begin(cat: Cat) -> void:
 		super(cat)
-		if Copier.now: Copier.now.press()
+		if Copier.now and Copier.now._clock - Copier.now._by_key > 0.8: Copier.now.press()          # the key has already pressed it
 
 	func tick(_cat: Cat, dt: float) -> bool:
 		time += dt
@@ -137,9 +141,20 @@ func press() -> void:
 	if _queue < 3: _queue += 1
 
 
+## Every press counts and counts at once, also three in half a second. (The cat takes a moment to begin with something, and a second press would end it.)
+func _key() -> void:
+	var cat := World.cat as Cat
+	if storm > 0 or cat.mode != Cat.Mode.GROUND or cat.locked or cat.holding or not has_cat(): return
+	var other: Variant = (cat.get_node(^"Use") as CatUse).best
+	if _clock - _by_key > 1.5 and is_instance_valid(other) and not is_same(other, _use): return
+	_by_key = _clock
+	press()
+
+
 ## It gives up: what was to come does not come.
 func stop() -> void:
 	storm = 0
+	angry = false
 	_queue = 0
 	_t = -1.0
 	_coming.clear()
@@ -158,6 +173,7 @@ func _dark() -> void:
 func _physics_process(dt: float) -> void:
 	if World.state != &"playing": return
 	_clock += dt
+	if Input.is_action_just_pressed(&"use"): _key()
 	if _t >= 0.0: _scan(dt)
 	elif _queue > 0 and storm == 0:
 		_queue -= 1
@@ -221,6 +237,7 @@ func _scan(dt: float) -> void:
 
 func _start_storm() -> void:
 	storm = MANY
+	angry = false
 	_queue = 0
 	_presses.clear()
 	_next = OUT + 0.35
@@ -237,7 +254,7 @@ func _storm(dt: float) -> void:
 	_light.position.x = _bar.position.x
 	_next -= dt
 	if _next > 0.0: return
-	_next = EACH * randf_range(0.7, 1.3)
+	_next = EACH * randf_range(0.7, 1.3) * (0.5 if angry else 1.0)
 	storm -= 1
 	_out(last, 1.0)
 	if storm > 0: return
@@ -257,12 +274,12 @@ func _out(copy: CatCopy, wild := 0.0) -> void:
 			sheets.erase(p)
 			p.queue_free()
 			break
-	var turn := randf_range(-0.7, 0.7) * wild
+	var turn := randf_range(-0.9, 0.9) * wild
 	var x := global_transform * Transform3D(Basis(Vector3.RIGHT, -0.10 - 0.5 * wild * randf()), Vector3(0, 0.100, 0.290))
 	var p := copy.sheet(x)
 	sheets.append(p)
 	made += 1
-	var way := global_basis * (Basis(Vector3.UP, turn) * Vector3(0, randf_range(0.9, 2.5) * wild + 0.35, lerpf(0.95, randf_range(2.2, 4.4), wild)))
+	var way := global_basis * (Basis(Vector3.UP, turn) * Vector3(0, randf_range(1.6, 3.4) * wild + 0.35, lerpf(0.95, randf_range(2.2, 4.4), wild)))
 	p.shove(p.global_position, way * p.mass)
 	p.angular_velocity = Vector3(randf_range(-4, 4), randf_range(-5, 5), randf_range(-4, 4)) * wild
 	Sfx.play(&"copy_sheet", x.origin, 0.0, randf_range(0.94, 1.1))

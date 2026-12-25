@@ -18,7 +18,7 @@ const NAMES := ["gloria", "tom", "bo", "priya", "otto", "ines", "robin"]
 const VOICES := [{"size": 0.98, "base": 188.0}, {"size": 0.90, "base": 118.0}, {"size": 0.84, "base": 98.0}, {"size": 1.08, "base": 222.0}, {"size": 0.87, "base": 136.0}, {"size": 1.03, "base": 204.0}]
 const RINGS := 21.0              ## seconds until they give up
 const COUNTS := 9.0              ## seconds of cat until the call is hers
-const VIEW := Vector2(-0.52, 0.66)               ## for the camera: metres farther away, steepness
+const VIEW := Vector2(-0.52, 0.50)               ## for the camera: metres farther away, steepness
 const LONELY := 16.0             ## seconds without anybody before the lens until they go
 
 const WORK := ["the numbers for the third quarter, by friday.", "i think we should put a pin in that.", "can everybody see my screen?", "let us circle back on the budget.", "as i said in my last letter,", "there is a small problem with the big problem."]
@@ -80,6 +80,7 @@ var _key_light: StandardMaterial3D
 var _tried := false              ## Robin has spoken while nobody could hear it
 var _going := 0.0
 var _tick := 0.0
+var _doze := 0.0
 var _nr := 0                     ## what was planned in the last call does not happen in this one
 
 
@@ -345,6 +346,10 @@ func _wait_for_a_call(dt: float) -> void:
 		_tell("ring", smoothstep(0.0, 0.4, ringing) * smoothstep(RINGS, RINGS - 0.5, ringing))
 		_key_light.emission_energy_multiplier = 0.2 + 0.9 * absf(sin(ringing * 4.5)) if ringing > 0.0 else 0.02
 		return
+	_doze += dt
+	if _doze < 0.25: return                      # nobody calls: four looks a second are enough
+	dt = _doze
+	_doze = 0.0
 	var cat := World.cat as Cat
 	if cat == null or not _in_office(cat.global_position): return
 	_ring_in -= dt
@@ -491,7 +496,7 @@ func _swat(at: Vector3) -> void:
 
 
 func _on_said(_w: String, _m: StringName, at: Vector3) -> void:
-	if not on or World.human == null or at.distance_to(World.human.global_position) > 2.2 or not _in_office(World.human.global_position): return
+	if not on or World.human == null or at.distance_to((World.human as Human).mouth.global_position) > 0.15 or not _in_office(World.human.global_position): return          # the six speak too
 	_pause = maxf(_pause, 1.6)
 	if muted:
 		all(DEAF, 3.0)
@@ -593,7 +598,7 @@ func _speak(dt: float) -> void:
 		return
 	_idle -= dt
 	if _idle > 0.0 or not _lines.is_empty() or _pause > 0.0 or _going > 0.0 or hand > 0.0: return
-	_idle = randf_range(3.0, 6.0)
+	_idle = randf_range(3.0, 6.0) if view.what == &"" else randf_range(5.0, 10.0)
 	if view.what == &"sleep": return
 	if view.what != &"":
 		if randf() < 0.6: _say(0.0, [BOSS, EATS, DOG, INES, BALD].pick_random(), LOVE.pick_random(), &"baby_talk")

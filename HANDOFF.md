@@ -1,6 +1,28 @@
-# Handoff: Housecat (written 2026-12-24, 20:10, session `91083bab` in F:)
+# Handoff: Housecat (written 2026-12-25, 03:45, by the night shift lead)
+
+**Play it in the browser: https://housecat-game.netlify.app** (public since 25 December 2026; page of `bb81a0b` since 03:33; the code stays private). Publish again: `cd browser; bash tools/publish_web.sh build/web`.
 
 **The project lives in `F:\CLAUDE PROJECTS\housecat`**, and since 19:40 also at `github.com/Mythicool/housecat` (private, branch `main`). Start new sessions in the F: folder and say: *Read HANDOFF.md and continue.* `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
+
+## Who leads now
+- **State, 25 December, 03:45: the browser version is online, runs smoothly and looks right.** First visit through the public link while three other games ran on this PC: ready after 63 s with download, 36 to 55 pictures per second, longest picture 0.23 s, no slow shader, `web/play.js` ends with `RESULT ok`. The black marks on cat and Robin and the vanishing cat are repaired (`docs/LOG.md`).
+- **Now the main game: J4** (`docs/briefs/J4.md`, H1 H2 H7 H8 H9 have all ended). Done so far: `check.sh` clean, `t_boot` ok, seven repairs from `docs/reviews/desk_first.md` (`cff356e`), log for H3 H4 G11. All old tests run at the desk, the answer comes into `docs/reviews/desk_j4.md`.
+
+### Next, exactly
+1. `docs/reviews/desk_j4.md`: repair what is red, then `docs/reviews/open_faults.md` (office chair in `t_toys --only=robin`, soap slide and heap of the carpet in `t_toys2`) and `t_gadgets`, `t_hours`, `t_social`.
+2. A Windows build: `bash tools/export.sh && LIMIT=240 bash tools/play_build.sh`.
+3. Take the state of `main` over into `browser` (`git merge main` in `browser/`), export, record the shaders, play, publish. The page of today still has the game of the evening of 24 December.
+4. Not checked in the browser version: ten minutes of play, the sound by ear, a saved life after a reload on the public page, Firefox and Safari, a telephone.
+- For the user in the morning: Gemini needs a sign-in ("Authentication required"); the lead could not start sessions of its own (Remote Control).
+
+- What was learned about shaders in Chrome: prepare them in the context of the canvas of the game (`web/warm.js`), a context of its own does not help. The engine makes a general version of every surface that it never draws, they get a stand-in. After each change of a shader: `bash tools/shaders_web.sh`.
+- The lead cannot start sessions (the app refuses it while the user is on Remote Control, because this session was started by another one). Briefs for two sessions lie ready: `browser/docs/briefs/W3.md` (speed, picture). W1 and W2 have ended, an unfinished step of W1 is on the branch `browser-light-step`.
+- **After that:** 30 pictures per second (the processor is the limit, 18 on the full computer), measure on a calm one: `QUIET=1`.
+- `FIRST=1` puts a run to the front of the line of tests. All exports of the page belong to the lead. Notes between the agents: `browser/docs/reviews/open_faults.md`.
+- Main game: H1 has ended (`3f842ab`, all green, open ends in `docs/briefs/H1.md`). H7 and H8 have ended too, J4 has a brief and waits for H2 and H9; end reports: `docs/reviews/end_reports.md`. A new Windows build is due: the one of 19:37 has a cache fault that is repaired since. Gemini needs a sign-in by the user ("Authentication required"): into the message of the morning.
+- **The session "Housecat: night shift (lead)" (`local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) leads since 20:45.** Its orders: `docs/briefs/NIGHT.md`. Go on from there when it has stopped.
+- The browser version is a version of its own: folder `browser/`, branch `browser`. `game/` on `main` is never changed for it. The game that the user knew is the tag `windows-2026-12-24`.
+- The old session `91083bab` only keeps its agents alive (H1 H2 H7 H8 H9 in `game/`, W1 W2 in `browser/`), the test desk, and until about 21:40 a watcher (`shots/m/w_move.sh`) that moves commits "W1:" and "W2:" from `main` to `browser`. At 20:54 both browser agents had moved, and `game/` was free of browser code.
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -30,6 +52,9 @@ What that means: a Godot 4.7.2 game for Windows. The house stays real, and the c
 - 2026-12-24, 18:22: "continue from handoff. get at least 2 od the 4 aetra agents running. codex and gemini and yourself can thread the testing to get it done faster". Read as: at least two builders (Claude) and at least two agents of Codex Astra, tests shared by Codex, Gemini and the main session.
 - 2026-12-24, 19:35: "**push this project to github and make it playable online**". The newest and most important wish. Chosen for the user: the code is private like all their repositories (every commit carries their real mail address, so never make it public without asking and rewriting), only the playable page becomes public.
 
+- 2026-12-24, 20:35: "ok **i don't want to change the current game, simply make a version of it that can be deplooyed and playable in the browser**".
+- 2026-12-24, 20:45: "im going to sleep. i am resetting the 5 hour window so you have more usage. **once you deploy it to the browser and get it running smoothly continue the development of the main game. enlist gemini and codex and yourself to get it done. start new sessions for each new task.** your context has been getting too large". So Codex and Gemini may build too.
+
 ## Decisions of the nonsense layer
 The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemini 4 Neon, Gemini 4 Carbon, Claude) that lie beside it. The important ones:
 - One real body for the limp cat, no chain of joints: joints explode, and the fur follows the bones.
@@ -37,18 +62,18 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 - A bad landing is a trick of its own. Nothing is ever punished, nobody is hurt.
 - Every package owns its files. Packages talk through `Bus` signals and `cat.launch flop ride`.
 
-## Current state (20:00)
-Everything is committed step by step. **Seven agents (H1 H2 H7 H8 H9 W1 W2) and the test desk still run inside of session `91083bab`. While that session is open, start none of them a second time**, only read `git log`, STATE in the briefs and `docs/reviews/`. When the session is closed, or they have made no commit and changed no file for 20 minutes, they were cut off: then step 2 below.
+## Current state (20:57)
+Everything is committed step by step. The seven agents run as workflows inside of session `91083bab`. While it is open, start none of them a second time. When it is closed, or they have changed nothing for 20 minutes, they were cut off: their work lies in the commits, in open files and in STATE of their briefs.
 
 | Package | What | State |
 |---|---|---|
-| **W1 W2** | **the browser version** (`docs/briefs/W1.md`, plan of Astra `docs/plans/W_codex.md`) | begun at 19:45. W1 picture, W2 page, sound, start, `tools/export_web.sh`. Agents do not publish, the main session does |
-| H1 | the man in the chimney | whole night playable with keys, build of `c45f918`. Nine findings of Astra (`docs/reviews/round_four_codex_H1.md`, three serious) are with its agent |
-| H2 | camera and papers | at work, camera done (`d385cfd`) |
-| H7 H8 H9 | pet camera; office; ball and toilet | nearly done, each with a test |
-| H3 H4 G11 | small things; two hands and the house that remembers; can and three o'clock | built. Ten findings of Astra repaired. `t_hours` 26 ok, `t_social` begun, `t_gadgets` 37 of 41 (open: bubble wrap "48 bubbles", "a walk", "a limp cat", baguette sweeps the table). Missing: entries in LOG, rows in TASKS |
-| P2 P3 P5 | whole game played, repairs | done, six findings of Astra repaired (`round_four_codex_P.md`). Their old tests run on the desk, answer `docs/reviews/desk_first.md` |
-| not begun | H6 (porch and snowball), H5 (visitors), G10 G14 G12 G13, **P4 speed** | |
+| **W1 W2** | **the browser version**, `browser/`, brief `browser/docs/briefs/W1.md` | baked pack (textures, meshes, light), sounds without compute shaders, page and export script are written. Whether it runs in Chrome is not reported yet, STATE is still empty. Not published |
+| H1 | the man in the chimney | whole night playable, the nine findings of Astra repaired (`5753234`), after the build that the user has |
+| H2 | camera and papers | camera done, papers at work |
+| H7 H8 H9 | pet camera; office; ball and toilet | built, last tests |
+| H3 H4 G11 | small things; two hands and a house that remembers; can and three o'clock | built, ten findings of Astra repaired. `t_gadgets` 37 of 41. Missing: LOG, TASKS |
+| P2 P3 P5 | whole game played | done, six findings of Astra repaired. Old tests: `docs/reviews/desk_first.md`, nine small repairs open |
+| not begun | J4 (join), P4 (speed), H6, H5, G10, G14, G12, G13 | order in `docs/briefs/NIGHT.md` |
 
 - Builds: `build/Housecat/Housecat.exe` is `c45f918` with the chimney man. It starts and plays; its test `t_demo` ran out of its 90 s on the full computer before the end, so run `LIMIT=240 bash tools/play_build.sh` once more. `build/Housecat_prev` is the one before.
 - Everything until 20:30 is on GitHub. Push after every hour of work: `bash tools/push.sh` (main session only, it also works when name lookup fails).
@@ -66,9 +91,9 @@ bash tools/export.sh && bash tools/play_build.sh                                
 ```
 
 ## Next 3 steps
-1. **The browser version online**: read STATE of W1 and W2, run `bash tools/export_web.sh`, look at it in Chrome, then publish `build/web/` with the skill `netlify-deploy` (and `netlify-badge-off`), name without personal data. The user has asked for it, no further question is needed. Then send the link.
-2. Start the agents again that were cut off: Workflow tool, `scriptPath` `docs/plans/workflows/build.js`, `args` `{"only": ["W1", "W2"], "goon": true, "others": "..."}`, the same for H1 H2 H7 H8 H9. At most seven at once, five is better: the processor is the limit.
-3. Join: `desk_all.sh` on the last commit, repair, build, push (`git push`, only the main session). Then H6, H5, G10, G14, and P4 alone.
+1. The browser version: `docs/briefs/NIGHT.md`, part 1 (runs in Chrome, published, smooth).
+2. The main game: the table in `docs/briefs/NIGHT.md`, part 2, a new session for each task, first J4 (join and test what the old agents have left).
+3. The message for the morning: part 3 there.
 
 ## Files
 `docs/DESIGN.md` what the game is. `docs/ARCHITECTURE.md` how the parts fit. `docs/TASKS.md` the board. `docs/LOG.md` the diary with all lessons. `docs/briefs/` one brief for each task, `COMMON.md` the rules for every agent. `docs/plans/` the plans and the scripts that start the agents. `game/src/goat/` the nonsense layer. `game/tests/` one test for each part, `bench.gd` is their base.
@@ -77,9 +102,13 @@ bash tools/export.sh && bash tools/play_build.sh                                
 None, and none are wanted. Everything is made by code, so there is no `CREDITS.md`.
 
 ## Skills
-Used: `resume-after-account-switch`, `codex-delegate`, `workflow-authoring`, `session-handoff`. Made or extended: `elite-plan-parallel-build` (now with the test desk), `move-project-drive` (new, with a script), `resume-after-account-switch`. None of the three is on the toolkit page yet (`publish-toolkit`).
+Used: `workflow-authoring`, `codex-delegate`, `session-handoff`, `resume-after-account-switch`. Extended today: `elite-plan-parallel-build` (test desk, tests without a window), `move-project-drive` (new). None of them is on the toolkit page yet (`publish-toolkit`). Worth a new skill when it works: how a Forward+ game with compute shaders gets into the browser.
 
 ## How to work here
+- **Tests wait in line since 21:40** (`tools/turn.py`): first come, first served, four games at once, and only when Windows can promise 2 GB more than the test needs. Start all parts at once, write no waiting loops: starting a program costs about a second on the full computer. `QUIET=1` runs alone. Test of the queue: `bash tools/t_turn.sh` (24 ok).
+- **The processor is the limit, not the memory.** Three or four builders at once are enough. `tools/share.py` runs once for all and keeps the games below normal priority.
+- Put a changed script in place with `mv`, never with `cp`: bash reads a script while it runs it.
+- For the user in the morning: the Minecraft server and the ChatGPT app were ended with their permission (world saved, copy in `Downloads/minecraftmcp/world_backup_2026-12-24`). The HP mini has 0.1 GB of disk left. About 2 GB of old scratch files of other sessions lie in `Temp/claude/s` (558523496819, 986828002714), not touched.
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
 - After a change to Robin: `t_human_motion` in parts side by side, `FPS=240 bash tools/side.sh` with lines like `w1 70 --auto=t_human_motion --mods=core,gen --only=walk,sit`. Parts: walk styles square turn orders bed sit lie reach plays rest cost, and cat with `--mods=core,gen,cat`. Pictures: `--fixed-fps 60 --film=walk,sit,reach,plays,lie`, all real seats with `--film=seats --mods=core,gen,house,props,human`. They land in `shots/robin`.
 - After a change to furniture, cat or things: `t_cat_house`, `t_props` (parts calm, fall, push, play, land), `t_use`, and `t_gym` in parts (`--only=`). `t_exit` tests a clean end of the program.
@@ -90,6 +119,11 @@ Used: `resume-after-account-switch`, `codex-delegate`, `workflow-authoring`, `se
 At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictures per second, evening kitchen 87, falling tree 69, two gifts at once 64 with one picture of 64 ms. Compare only with `QUIET=1`, old and new directly one after the other.
 
 ## Known errors
+- White walls in the browser, no error: pictures of `web_pack` were imported (`.ctex`) and not kept. Repaired in `tools/export_web.sh` (`e067e2b`).
+- `Cannot call method 'storage_buffer_create' on a null value`, `Invalid access to property or key 'material_override' on a base object of type 'Nil'`, `Out of bounds get index '0' (on base: 'Array[MeshInstance3D]')`: a test without a window found no finished cat in `user://cache`. `tools/gd.sh` then runs it once with a window. Red checks beside such lines say nothing.
+- `(the queue does not answer, this test was NOT played)`: python did not start for ten minutes (no memory), or `tools/turn.py` is broken: `bash tools/t_turn.sh` shows it.
+- `the bake of sound.bin failed`: the time limit on a full computer, 1200 s now (`0f28e04`).
+- `board: sync failed (non-generated conflict or network)`: one lesson of 22:55 lies only on this computer. Later: `py ~/agent-board/board.py sync`.
 - **Network**: since 19:50 name lookup on this PC comes and goes (a push worked at 20:12, the next one failed at 20:15): `Resolve-DnsName github.com` times out through the system, 1.1.1.1 and 127.0.0.1 (AdGuardHome), while `ping 1.1.1.1` answers in 17 ms. Six games ran on four cores then (guess: overload). `git push`, `gh`, Gemini and the publishing need it. When it stays bad: a matter for the user (AdGuardHome or router).
 - **Processor**: at most four games at once (`take_turn` in `tools/env.sh`). With six of them each command took ten times as long. Do not put `exec nice` into `env.sh`, it hung; `nice` stands only before the game in `gd.sh`.
 - **Memory**: a game with a window reserves 3 GB. With several of them the page file on C: grew from 6.5 to 12.7 GB, C: had 0.65 GB left and Codex died with `memory allocation of 3702784 bytes failed`. Now each test waits until there is room (`tools/room.py`, `_room` in `tools/env.sh`). Look at `python tools/room.py` (MB of memory, MB on C:).

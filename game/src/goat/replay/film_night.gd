@@ -40,7 +40,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	Bus.spells_end.connect(func(why: StringName) -> void:
-		if why in [&"title", &"sleep", &"quit"] and Television.now and Television.now.viewer == &"human": Television.now.stop_films())
+		if why in [&"title", &"sleep", &"quit"] and Television.now: Television.now.stop_films())
 
 
 func _mind() -> HumanMind: return World.human.get("mind") as HumanMind if World.human else null

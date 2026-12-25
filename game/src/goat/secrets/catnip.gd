@@ -156,11 +156,13 @@ func use_up(p: Prop) -> void:
 func _bag_falls(drawer: Leaf) -> void:
 	if _bag_day == _day() or World.state != &"playing": return
 	_bag_day = _day()
+	var id := drawer.get_instance_id()             # the drawer may be gone by then
 	get_tree().create_timer(0.35, false).timeout.connect(func() -> void:
-		if not is_instance_valid(drawer): return
-		var at := drawer.global_transform * Vector3(0.02, 0.10, 0.075)
+		var from := instance_from_id(id) as Leaf
+		if from == null: return
+		var at := from.global_transform * Vector3(0.02, 0.10, 0.075)
 		var bag := Props.make(&"catnip_bag", Transform3D(Basis(Vector3.UP, 0.7), at), {"title": "catnip"}, false)
-		bag.linear_velocity = drawer.global_basis.z * 0.5
+		bag.linear_velocity = from.global_basis.z * 0.5
 		Roll.new(bag)
 		Sfx.play(&"crinkle_bag", at))
 

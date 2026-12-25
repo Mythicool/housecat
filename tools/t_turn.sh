@@ -24,7 +24,7 @@ order = lambda k: [n for _, s, n in ev if s == "+" and n[0] == k]
 swaps = lambda o: max((abs(i - (int(n[1:]) - 1)) for i, n in enumerate(o)), default=99)
 ok(len(ev) == 16, "8 tests have begun and ended", len(ev))
 ok(most(lambda n: 1) == 4, "four at once, never more", most(lambda n: 1))
-ok(most(lambda n: n[0] == "b") == 2, "two small ones at once", most(lambda n: n[0] == "b"))
+ok(most(lambda n: n[0] == "b") == 3, "three small ones at once", most(lambda n: n[0] == "b"))
 for k in "bw": ok(swaps(order(k)) <= 1, "first come, first served: " + " ".join(order(k)), "out of order")
 P
 }

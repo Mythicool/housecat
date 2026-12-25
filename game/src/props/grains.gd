@@ -189,7 +189,11 @@ func _put(i: int, end: Vector3, away: Vector3, flight: float, wait: float, tint:
 
 ## Sweeps a share of it away. Returns true when nothing is left.
 func clean(share := 0.34) -> bool:
-	if left == 1.0: multimesh = multimesh.duplicate()          # other heaps share it
+	if left == 1.0:                                # other heaps share it. duplicate() would hand over the numbers before the count
+		var own := _multi(kind, multimesh.instance_count)
+		var all := multimesh.buffer
+		if not all.is_empty(): own.buffer = all
+		multimesh = own
 	left = maxf(left - share, 0.0)
 	multimesh.visible_instance_count = int(multimesh.instance_count * left)
 	if mound: mound.shrink(left)

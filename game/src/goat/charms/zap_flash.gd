@@ -32,7 +32,7 @@ func _init() -> void:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.vertex_color_use_as_albedo = true
-	m.albedo_color = Color(4.0, 4.0, 4.0)
+	m.albedo_color = Color(2.8, 2.8, 2.8)
 	material_override = m
 	extra_cull_margin = 3.0
 	_light.light_color = Color(0.45, 0.62, 1.0)

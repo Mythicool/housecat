@@ -175,7 +175,7 @@ func loudness(pos: Vector3, loud: float) -> float:
 	var l := loud / (1.0 + far * far / 40.0) * _through(Plan.room_at(pos), Plan.room_at(human.global_position))
 	if human.motion.face.asleep: l *= 0.75
 	if mind.activity == &"call" or mind.activity == &"shower": l *= 0.6
-	if human.has_meta(&"covered"): l *= 0.25                 # water in both ears
+	if human.has_meta(&"covered"): l *= 0.08                 # water in both ears. Not even the flush beside them
 	return l
 
 

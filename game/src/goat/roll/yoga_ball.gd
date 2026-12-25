@@ -50,6 +50,7 @@ var _still_ball := SphereShape3D.new()
 var _seat := SphereShape3D.new() ## the cat on it needs room, too
 var _seat_shape := CollisionShape3D.new()
 var _handle := Node3D.new()
+var _plume := MeshInstance3D.new()          ## the air that comes out
 var _q := Quaternion.IDENTITY
 var _w := Vector3.ZERO
 var _yaw := 0.0                  ## where the nose of the cat points
@@ -198,6 +199,14 @@ func _ready() -> void:
 			var x := Vector3.RIGHT.slide(up).normalized()
 			k.box(Vector3(long, 0.0006, 0.013), Transform3D(Basis(x, up, x.cross(up)), at), Mats.plain(Color(0.82, 0.90, 0.88), 0.6), 0.0)
 	k.build(_skin, "Skin")
+	_plume.mesh = ShowerBox.cones([[0.010, 0.085, 0.0, 0.62, 0.0], [0.004, 0.045, 0.0, 0.75, 0.0]])
+	var air := ShaderMaterial.new()
+	air.shader = load("res://shaders/goat/shower_rain.gdshader")
+	air.set_shader_parameter("on", 1.0)
+	_plume.material_override = air
+	_plume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_plume.visible = false
+	add_child(_plume)
 	_q = Quaternion(Vector3(0.3, 1, 0.1).normalized(), 0.7)
 	_skin.quaternion = _q
 	_make_rag()
@@ -279,6 +288,10 @@ func begin() -> void:
 
 func _exit_tree() -> void:
 	if now == self and is_queued_for_deletion(): now = null
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(rag) and rag.get_parent() == null: rag.free()          # nobody else has it
 
 
 func pack() -> Dictionary: return super() if state == FULL else {}
@@ -442,6 +455,7 @@ func _paws(goal: PackedVector3Array) -> void:
 ## The jump key: the ball is a trampoline that rolls on.
 func let_go(cat: Cat) -> Vector3:
 	var v := _flat_v * 0.85 + cat.wish * 0.7
+	if cat.wish.length() < 0.25: v += Basis(Vector3.UP, _yaw) * Vector3.FORWARD * maxf(1.5 - _flat_v.length(), 0.6)          # without the stick it gets off, and does not come down on the ball again
 	var up := 5.7 if state != JET else 3.4
 	_drop(cat, v + Vector3.UP * up, &"")
 	_squeeze(4.0)
@@ -458,6 +472,7 @@ func _drop(cat: Cat, v: Vector3, by: StringName, spin := Vector2.ZERO) -> void:
 
 func _part(cat: Cat) -> void:
 	rider = null
+	cat.look(&"ball", {})
 	_wait = 0.45
 	physics_material_override.bounce = BOUNCE
 	_seat_shape.set_deferred(&"disabled", true)
@@ -505,7 +520,7 @@ func prick(at: Vector3) -> void:
 	_wob_v += 2.2
 	Sfx.play(&"claw_fabric", at, 2.0, 1.25)
 	Sfx.play(&"ball_hiss", at, 2.0 + pricks * 2.0, 0.9 + 0.12 * pricks)
-	Grains.burst(&"flour", at, 26, 0.6)                  # the powder that is in every new ball
+	Grains.burst(&"clay_dust", at, 26, 0.6, Color(1.15, 1.2, 1.25))                  # the powder that is in every new ball
 	World.noise(at, 0.3, &"hiss", self)
 	if pricks < PRICKS: return
 	var cat := World.cat as Cat
@@ -615,6 +630,7 @@ func _put_away() -> void:
 	_off = true
 	size = 1.0
 	_press.visible = false
+	_plume.visible = false
 	_put(home)
 
 
@@ -891,7 +907,8 @@ func _move(dt: float) -> void:
 	if _look_for_door <= 0.0 and (_flat_v.length() > 0.4 or rider):
 		_look_for_door = 0.15
 		_through_door()
-	_guide = _to_middle(rider.wish) if rider else Vector3.ZERO
+	if rider == null: _guide = Vector3.ZERO
+	elif Engine.get_physics_frames() % 3 == 0: _guide = _to_middle(rider.wish)
 	if state != JET: super(dt)
 	else:
 		_room_wait -= dt
@@ -937,6 +954,13 @@ func _shape_up() -> void:
 	var x := size * sqrt((1.0 - 0.74 * flat) / maxf((1.0 - 0.74 * flat) * (1.0 - _wob), 0.05)) * lerpf(1.0, 1.62, flat)
 	if size < 0.6 and state == PUMP:                     # a ball without air is no ball
 		x = lerpf(0.75, size, size / 0.6)
+	_plume.visible = state == JET
+	if state == JET:                                     # loose rubber flutters, more and more
+		var f := (0.05 + 0.10 * _t / LONG) * sin(_t * 43.0)
+		x *= 1.0 + f
+		y *= 1.0 - f
+		var back := -_way.normalized()
+		_plume.transform = Transform3D(Basis(Quaternion(Vector3.UP, back)) if back.y > -0.99 else Basis.IDENTITY, back * r * 0.96)
 	_press.scale = Vector3(x, y, x)
 	_press.position.y = -r * _wob * 0.8
 	_skin.quaternion = _q
@@ -950,7 +974,9 @@ func _hit(what: Object, at: Vector3, speed: float, normal: Vector3) -> void:
 		(what as Prop).touch(&"cat")
 		if (what as Prop).mass < 1.0 and _was.length() > 1.0: (what as Prop).apply_central_impulse((_was * 0.5 + Vector3.UP * 0.9) * (what as Prop).mass)          # skittles
 	elif what is CollisionObject3D and (what as CollisionObject3D).collision_layer & World.L_HUMAN:
-		if speed > 1.1 and World.human.has_method(&"slip"): World.human.call(&"slip", &"ball", _was)
+		if speed > 1.1 and World.human.has_method(&"slip"):
+			var push := _was
+			if not World.human.call(&"slip", &"ball", push): get_tree().create_timer(0.25, false).timeout.connect(func() -> void: if is_instance_valid(World.human): World.human.call(&"slip", &"ball", push))          # in the middle of a step: a moment later then
 		return
 	elif what.has_method(&"shove"): what.call(&"shove", at, _was * (1.8 if rider else 0.7))
 	if rider == null or little or state == JET: return

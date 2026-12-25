@@ -6,8 +6,8 @@ extends Node3D
 ##   view.places    where cat and Robin are on the picture, for the background that cuts them out badly
 
 const SIZE := Vector2i(320, 180)
-const FOV := 62.0
-const TILT := -24.0
+const FOV := 78.0                ## wide, as these things are: it sees the keys below it and the face of somebody on the chair
+const TILT := -27.0
 const EVERY := 0.1               ## seconds between two pictures
 const LENS := Vector3(5.04, 1.371, -4.719)
 const CAT := ["head", "chest", "hips", "tail4", "tail7"]

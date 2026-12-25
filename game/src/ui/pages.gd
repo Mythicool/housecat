@@ -303,8 +303,8 @@ func diary(page: Dictionary) -> void:
 	t.tween_property(s, ^"modulate:a", 1.0, 0.05)
 	t.parallel().tween_property(s, ^"scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	p.button("Good night", Vector2(78, 810), ui.go_on)
-	if Album.me: Album.me.pin(p, page.day, wait + 0.45, ui.wide)
-	menu.open(p, Vector2(ui.wide * 0.5 - 450.0, 84), 0.8)
+	var x: float = Album.me.pin(p, page.day, wait + 0.45, ui.wide) if Album.me else ui.wide * 0.5 - 450.0
+	menu.open(p, Vector2(x, 84), 0.8)
 	Sfx.ui(&"ui_title")
 
 

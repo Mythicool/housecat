@@ -31,6 +31,7 @@ var _stickers: Array[Sticker] = []
 var _homes := {}                 ## sticker -> its place when nothing is in the way
 var _hot: Array[Rect2] = []      ## where the cat and the face of Robin are on the screen now
 var _hot_age := -1
+var _hot_was := Vector2.ZERO
 var _new_paper: Paper            ## the notice that hangs there now
 var _thought: Ink
 var _said: Ink
@@ -165,7 +166,11 @@ func hot() -> Array[Rect2]:
 		var r := 0.13 * _pixels(cam, p) * k                    # as thick as the cat is
 		var at := Rect2(cam.unproject_position(p) * k, Vector2.ZERO).grow(minf(r, 190.0))
 		all = at if all.size == Vector2.ZERO else all.merge(at)
-	if all.size != Vector2.ZERO: _hot.append(all.grow(14.0))
+	if all.size != Vector2.ZERO:
+		var by := (all.get_center() - _hot_was).limit_length(60.0) * 5.0          # where it will be in a moment
+		_hot_was = all.get_center()
+		all = all.grow(14.0)
+		_hot.append(all.merge(Rect2(all.position + by, all.size)) if by.length() < 299.0 else all)
 	var h := World.human as Human
 	if h and h.global_position.distance_to(cam.global_position) < 6.0:
 		var s := h.body.skel
@@ -200,7 +205,7 @@ func clear_of(paper: Rect2, ways: Array, more: Array[Rect2] = []) -> Vector2:
 
 
 func _step_aside(dt: float) -> void:
-	var share := 1.0 - exp(-dt * 22.0)
+	var share := 1.0 - exp(-dt * 30.0)
 	var before: Array[Rect2] = []
 	for s: Variant in _homes.keys():
 		if not is_instance_valid(s):

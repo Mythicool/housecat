@@ -37,19 +37,19 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | G8 | Surfing carpets, angry robot, swinging lamps, soap, all new sounds | `src/goat/toys`, `src/audio` | G4 | done 2026-12-24 (finished by P2, Robin on the carpet by P3) |
 | G9 | Everything played together (`docs/briefs/G9.md`): P1 first ten minutes (done 2026-12-24), P2 teeth and toys (finishes G5, G8), P3 Robin, secrets, days (finishes G7, T19), P5 charms and chaos (finishes G6), then P4 speed and build | all | G1 to G8 | P1 P2 P3 P5 running since 12:48, P4 open |
 | G10 | Doors: under them like a liquid, one paw, door service | `door.gd`, `src/goat/doors` | G9 | open |
-| G11 | Three in the morning at any hour, and there when a can opens | `src/goat/hours` | G9 | running since 14:10 (script `docs/plans/workflows/round_three.js`) |
+| G11 | Three in the morning at any hour, and there when a can opens | `src/goat/hours` | G9 | built, see the log and `docs/reviews/end_reports.md` |
 | G12 | The rival behind the glass, the choir of the neighbourhood | `src/goat/rival`, `garden.gd` | G9 | open |
 | G13 | Nine lives, things in the walls, the cat in the mirror | `src/goat/ghosts` | G9 G12 | open |
 | G14 | The deed to the house: Robin becomes staff | `src/goat/deed`, `mind_day.gd` | G9 | open |
-| H1 | The man in the chimney: a visitor in the night of 24 December (`docs/briefs/H1.md`) | `src/goat/visitor` | G9 | running since 15:10 |
-| H2 | The picture shows the joke: camera, papers, effects | `cat_camera.gd`, `hud.gd`, `run_strip.gd` | P2 | open |
-| H3 | Small things, big trouble: paper bag, sticky label, bubble wrap | `src/goat/gadgets` | - | running since 15:15 |
-| H4 | Robin has only two hands, the house remembers | `src/goat/social` | P3 | running since 15:15 |
+| H1 | The man in the chimney: a visitor in the night of 24 December (`docs/briefs/H1.md`) | `src/goat/visitor` | G9 | done, open ends in `docs/reviews/end_reports.md` |
+| H2 | The picture shows the joke: camera, papers, effects | `cat_camera.gd`, `hud.gd`, `run_strip.gd` | P2 | built, 11 to 13 of 17 acts reach the aim (`t_frame`), table in `docs/briefs/H2.md` |
+| H3 | Small things, big trouble: paper bag, sticky label, bubble wrap | `src/goat/gadgets` | - | built, `t_gadgets` has three red checks (J4) |
+| H4 | Robin has only two hands, the house remembers | `src/goat/social` | P3 | built, `t_social` |
 | H5 | Visitors: the plumber, the guest who is no cat person | `src/goat/visitors` | H1 | open |
 | H6 | The porch: deep snow, the snowball cat | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | open |
-| H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | open |
-| H8 | The office: printer and video call | `src/goat/office` | - | open |
-| H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | open |
+| H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | built, all four parts, `t_replay` (see STATE of the brief) |
+| H8 | The office: printer and video call | `src/goat/office` | - | built, both parts, `t_office` (see STATE of the brief) |
+| H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | done 25 Dec |
 
 ## Who works now (2026-12-24, 16:30)
 H1 only (started from the old session `228c7ddb`). All others were stopped for the move to `F:\CLAUDE PROJECTS\housecat`. `HANDOFF.md` says how to start them again. The session "Housecat: orchestrator on drive F:" takes over the direction as soon as the user has started it.

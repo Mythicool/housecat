@@ -1,11 +1,79 @@
 # Diary (newest first)
 
-## 2026-12-24, 22:40, the export reviewed
-- Fault: all 79 pictures of the pack were missing in every export, the house was white, and nothing said so. The import of Godot turns a `.webp` into a `.ctex`, and `WebPack.image()` looks for the `.webp`. Now each gets an `.import` file with `importer="keep"`, the script counts them in `index.pck`, and a missing one is an error in the page.
-- Fault: a failed export went on with the files of the one before and gave them the name of the new commit. Now it stops, `build/web` stays as it was, and code 0 means that everything was good.
-- The pack knows its commit (`build/pack.txt.from`) and is baked again when shapes, light or shaders have changed. One export at a time (`build/.export`).
-- `browser.mjs`: always ends, and ends with 0 only after a good test. Codes at the top of the file. `--live=1` is not ended after 150 s any more.
-- Not proven yet when this was written: a full export with the new script, it was still baking.
+## 2026-12-25, the browser version is online (night shift, branch `browser`, folder `browser/`)
+- https://housecat-game.netlify.app, public, the code stays private. `game/` here was not changed for it. Everything about it stands in `browser/docs/`.
+- It stood still for minutes at first: Chrome on Windows translates each shader for Direct3D, 1 to 15 s each. Now the page prepares all of them side by side during the download, in the context of the game itself.
+- It was slow, 10 to 13 pictures per second. Three brakes: the engine asked the graphics card two questions in every picture (the page answers them), the engine bent cat and Robin into a buffer (their shaders bend them now), and 60 steps of physics (30 there).
+- Black marks on the cat and on Robin's face were a fault of Godot 4.7.2: its browser renderer hands only the first of four packed numbers to a shader (`mesh_storage.cpp`, `fmtsize / sizeof(float)`). The page corrects it.
+- Found there and repaired here too: the cat dissolved while it ran, because the shaders heard of its place only in every 16th picture (`cat_camera.gd`).
+- Lesson: colour the broken quantity in the shader and look at the picture. Three guesses before that were wrong, and one test had changed nothing without saying so: always print how many places were patched.
+
+## 2026-12-25, H9 round things and water
+- The exercise ball: the cat runs backwards on it, steers through every door, a wall throws both back, forty kilograms make a pancake of it. Claws three times: four seconds through the house, then an empty skin on the lamp, and Robin pumps.
+- The lever: the cat hops on the rim, and its head goes round with the water. Again. What it drops before the bowl goes in. Then 2.8 s of rumbling, a column of water, cat and duck at the ceiling, the bathroom swims, Robin skates in and works with the plunger, which sticks to things, to the robot for example.
+- Not in the brief: Robin really stands in the bath now, behind a curtain that closes. Flush, and a head and a hand come out: COLD!
+- Numbers changed: a wall throws from 1.9 m/s on, 45 s of flood, no puddles of `Spills` but one sheet of water (`flood.gd`).
+- Repaired on the way: a camera in the niche of a window made the bedroom black (`light.gd`).
+- Found by the pairs of `t_chaos`: wide eyes stayed after a jump out of the jet, and who jumped off without the stick came down on the ball again.
+- Proof: `t_roll` (15 rides through all doors 92 checks, seams 174), `t_chaos --only=pairs` with `ball jet stare geyser` in both directions.
+- Lesson: `body_entered` comes when the speed is gone already, keep the speed of the tick before. `Human.reach` follows a Node3D, not a function. A waiting `MindScene` goes on only at the beat of the mind, so small movements belong into `_process`.
+
+## 2026-12-25, H2 the picture shows the joke
+- `tests/t_frame.gd` measures it: three small extra views (all, without the cat, the cat alone) tell in every sixth picture how much of the cat is really seen, how much fur and Robin fill, and whether a paper lies over the cat or a face. Rays know nothing of hair, leaves and fading.
+- Camera: when something hides the cat it looks for the side from where head, back and hips are seen (under a bed and in a cupboard it looks in from the opening). Farther and higher when limp, on the chair and at the toaster. When Robin is the joke it goes 0.75 m back and at most 12 degrees round (`World.cam.look_also`), off with "camera shake" 0.
+- Fur, Robin and the tablecloth dissolve before the lens (`near_lens.gdshaderinc`), each view for itself. Fur filled up to 45 percent of the picture, 17 at most in the runs of the end.
+- Papers only at the edges: wish, notice and bell card in a column at the left, two stickers at the right, words of the strip never over each other. All step aside for the cat and for Robin's face. Hints and notices wait for the end of the run.
+- Effects: suds, a spark that is seen in the sun and holds on to what flies away, a box in Robin's heels, cans silent for the first two minutes of a life.
+- Numbers, the same rule for both: 7 of 17 acts were good before, 11 to 13 are now, from run to run. The aim of nine in ten is **not reached**: towed, box, chair, line and sometimes robot and lamp stay at 81 to 95 percent (aim 97). But the cat is never lost longer than half a second any more (before 0.9), and no paper lies on a face.
+- Lesson: never turn the view of a cat that stands or walks to help the picture. The keys follow the view, "forward" became the wall, and `t_gym` found it.
+
+## 2026-12-24, H3 small things, H4 two hands, G11 three in the morning (written by the lead from their briefs and code)
+- **H3** (`src/goat/gadgets`): a paper bag over the head, a baguette of 92 cm in the mouth (the doors have 85), a sticky label on the paw, a sheet of bubble wrap each day. `Cat.driver` changes wish and run after the keys, `HumanMotion.extra` the pose of Robin. The third wall tears the bag, not the first.
+- **H4** (`src/goat/social`): Robin catches what the cat pushes off the table, with one hand, then with the other, and has none for the third. The house remembers: a mug in putty, a vase in a scarf, tape on a drawer, a card NO that grows. The robot gets the blame when nobody saw the cat. One photograph a day hangs in the hall for ever.
+- **G11** (`src/goat/hours`): a key makes it three at night at any hour, with things that hop to the edge. When a can opens anywhere, one jump or meow puts the cat beside it.
+
+## 2026-12-24, H8 the office
+- **The printer copies the cat.** Sit on the glass, press `use`: a light goes by below the belly and a sheet comes out with the cat from below, drawn from its bones: paws with pads, belly, tail, whiskers. Three presses: 20 sheets fly. Robin hits the button, and it gets faster. Robin slips on the sheets, holds one upside down, turns it, and hangs it at the freezer, where it still hangs the next day.
+- **The video call.** At ten, or when a paw takes a call: six drawn people and the real picture of a camera over the screen. One has a frozen picture, one eats, one has a dog that the cat stares at, one shows only the forehead. They see a tail, an eye, the behind. Front paws press mute, background (a beach with half a cat), share (39 ducks), raise a paw, and a meow after that gets applause. A fall of Robin gets silence, and then "You are not muted."
+- After three calls the cat is the boss: tie, mug, and the old boss is called "ex-boss". Robin reaches for that mug once a meeting, and six people gasp.
+- Different from the brief: the call is on the big screen, and shutting the laptop ends it. A storm that Robin stops at once was no joke, so the button does not help.
+- New for all: `cat.set_meta(&"taste", Vector2(farther, steeper))` asks the camera for a view. `World.scenes[&"video_call"]` replaces the meeting of `MindDay`.
+- Lesson: `KitchenParts.m(k, ..)` keeps the colour in `k`: ask for it right before each shape. A key that starts a verb also ends it, so quick presses have to be counted directly.
+- Proof: `t_office`, film tool `tests/office_film.gd`. States `call` and `copies` are in the pairs of `t_chaos`.
+
+## 2026-12-24, 22:40, the queue reviewed
+- Two reviewers and two sceptics (all Claude) read the tools of the evening. Six faults of the queue were real, all are repaired, each has a check in `tools/t_turn.sh` (24 ok).
+- The dangerous one: when the queue does not answer, for example for lack of memory, all waiting tests would have begun at once. Now such a test ends after ten minutes with "NOT played".
+- Others: a place was given back without looking whose it was, Windows uses process numbers again, a copy of a commit that was begun and never finished stopped everybody for 200 s, a speed test looked only once.
+- Decision: four games at once. A fifth made nothing faster and cost 4 GB of page file.
+
+## 2026-12-24, H7 the pet camera
+- Three small white cameras (shelf in the living room, refrigerator, hall) look down on everything. They sleep until something happens, then the one that sees the cat best takes ten small pictures, four in a second. Six films a day at most, a better one takes the place of the weakest. A nose, a wall and the flight of the camera itself are films too.
+- In the evening Robin sits on the sofa with toast and looks at them: laughs, stops laughing, turns the head slowly to the cat. "DELETE that!" at a fall of their own, "It was YOU!" at a crime that nobody had seen (half of the points once more). The cat can sit in the picture, switch it off (once "No. Again.", then Robin gives up), or look at the films itself (`use` before the television).
+- The best picture of the day is stuck into the diary with a dry line. Up to 60 hang on a page behind the notes ("Pictures").
+- "Again?": after a run of 300 the key of the notes shows its end once more, slowly, from the place in the room that sees it best. Only the looks move (bodies and copies), so nothing has to be put back: measured difference 0.
+- Numbers changed: 384 x 216 instead of 320 x 180, the evening starts when Robin sits (from 19:45), the clip is 6.7 s long.
+- Proof: `t_replay`, film tool `tests/replay_film.gd`. States `films` and `again` are in the pairs of `t_chaos`.
+- Lesson: a camera in a second view needs physics interpolation off, or its first picture is taken half way between two cameras. A place on the floor is not seen by a ray, the pile of the rug hides it: ask 14 cm higher.
+
+## 2026-12-24, 22:00, why every test was slow, and a cat that was empty
+- The waiting tests were the load, not the games: about 40 scripts asked for a place every 2 seconds and started some 100 small programs per second. Now `tools/turn.py` waits, one sleeping process per test, first come, first served, four games at once. A fifth place was tried and taken back: no faster, and the page file grew by 4 GB. Test: `tools/t_turn.sh`.
+- `tools/share.py` puts all games below normal priority, also those with a window. Before, tests without a window got 18 seconds of processor time in 5 minutes and died at their time limit.
+- Fault in the game (`src/gen/keep.gd`): without a graphics card the bodies cannot be made, and the empty result was saved in `user://cache`. Every later start loaded an empty cat. Now nothing is saved without a graphics card.
+- Second half of the same fault: each version of the game deleted the cache of all others. Now the two newest others stay, and the browser version has a data folder of its own.
+- A test without a window that finds no bodies runs once with a window (`tools/gd.sh`). Proven with an empty cache: 10 shapes made, none empty, the next blind run found them.
+- Tests that ran with a broken cat: 21:34 to 21:41 (`gd_h1u h8b h8t2 h1r_d h2o_strip h1r_e`). Their red checks say nothing.
+- Memory: Minecraft server, ChatGPT app and a hanging browser test ended, 9 GB free instead of 2.
+- Honest: the processor stays full. Seven builders, Codex, Chrome and four games want more than 8 threads. Three or four builders at once are enough for this computer.
+
+## 2026-12-24, H1 the man in the chimney
+- The whole evening can be played from the title with keys: Robin puts out milk and a biscuit at 21:00, from 21:30 on bells, hooves, two boots that kick. Pull with teeth or with a run, he shoots out, whispers, works on tiptoe, hides from Robin (lamp, parcel, curtain), lays three presents, reads the list, leaves a cap or a lump of coal, is stuck again, PLOP, one boot stays. In the morning Robin finds it all.
+- When: 24 to 26 December each evening once in every life, else in the third night and every tenth one after it. A nap ends at 21:00, the diary waits until he is gone.
+- While he is here the house is darker, embers glow on the boots, and the camera of a cat that sits still turns slowly to him. Any touch of the mouse ends that.
+- Numbers changed: soot stays a minute, Robin is out of bed in 3 s when nobody sees it, what he drops himself does not wake Robin, 290 s of work at most.
+- Nine findings of Codex repaired (part `kept`): most of them lost something when the night was left, saved or robbed in the wrong moment.
+- Proof: `t_visitor`, all parts, one of them the whole evening (`--only=night --ui --mind --title --evening`), `t_chaos` pairs with the state `visitor` in both directions (68 checks).
+- Lesson: wait for a stage to be over, not for the stage before it. A black thing in a black hole needs its own small light.
 
 ## 2026-12-24, P5 bells, charms and chaos (G6 finished, G9b points 1 and 2)
 - Built: `tests/t_chaos.gd`. `seeds`: a hand without a plan presses everything for minutes at every toy, charm and secret, with Robin and the screen. `pairs`: 27 states, each begun in the middle of each other one (702 pairs). `gaps`: 250 falls between furniture. `shots`: 160 flights at 11 m/s against walls.

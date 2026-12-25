@@ -35,6 +35,6 @@ bash tools/ask_gemini.sh "Look at a.jpg. What looks fake?" shots/x/a.jpg
 - Godot's own list of classes, properties and methods of exactly this version is in `.api/` (grep the XML files). It has names and types, not descriptions. Check names there instead of guessing.
 - `tests/bench.gd` is the base of all tests: `look`, `snap`, `sheet`, `press`, `mouse`, `expect`, `perf`.
 - A changed constant, a new file or a new `class_name` needs a new start (run `check.sh` first, it registers new files).
-- Tests take turns: three places for all sessions, the rest waits. Speed tests run alone with `QUIET=1`. Test windows lie outside the screens. Details: `docs/briefs/COMMON.md`.
+- Tests take turns: four places for all sessions (three with a window), the rest waits in line. Speed tests run alone with `QUIET=1`. Test windows lie outside the screens. Details: `docs/briefs/COMMON.md`.
 - `bash tools/export.sh` builds `build/Housecat/Housecat.exe` from the last commit, `bash tools/play_build.sh` tests it.
 - Stop only programs that you started. Another Godot game (Castor) may be running on this PC.

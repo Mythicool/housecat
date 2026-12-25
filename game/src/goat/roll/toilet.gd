@@ -3,7 +3,7 @@ extends Node3D
 ## The lever of the toilet. Water turns round and round, and a cat has to look. Again. And again.
 ##   lever    the key "use" (from the floor the cat hops onto the rim first), or a paw that hits it. While it looks: paw = once more, groom or the stick = enough
 ##   shower   while Robin stands under the shower: COLD! COLD!
-##   geyser   something lies in it (a sock, a duck, the toilet paper): 2.8 seconds of rumbling, and then everything that is in it or on it goes to the ceiling on a column of water, and Robin comes with the plunger
+##   geyser   something lies in it (a sock, a duck, the toilet paper; what a cat drops from its mouth near the bowl goes in by itself): 2.8 seconds of rumbling, and then everything that is in it or on it goes to the ceiling on a column of water, and Robin comes with the plunger
 ## The origin is that of the toilet (BathParts.TOILET): +z points into the room, the bowl is at z = 0.36.
 ##   ToiletJoke.now   flush(by), clog(), things() (what lies in the bowl), state (STILL SPIN RUMBLE BLAST), blast()
 
@@ -40,7 +40,6 @@ var _pull := 1.0                 ## seconds since the lever went down
 var _jet := MeshInstance3D.new()
 var _jet_mat := ShaderMaterial.new()
 var _key := Lever.new()
-var _in := Into.new()
 var _wants := 0.0                ## seconds that a cat on its way up still wants the lever
 var _stare := false
 var _row := 0                    ## flushes while nobody is seen near it
@@ -48,6 +47,7 @@ var _hello := -99.0
 var _cold := -99.0
 var _by_cat := false
 var _shot := false
+var _full := false                ## something still has to fly
 var _held := 0.0
 var _spray := 0.0
 var _what := ""                  ## what was in it, for Robin
@@ -61,6 +61,7 @@ var _plunged := true
 class Lever extends Interact:
 	var of: ToiletJoke
 	var place := Transform3D.IDENTITY
+	var again := false
 	func can(cat: Cat) -> bool:
 		if of.state == ToiletJoke.RUMBLE or of.state == ToiletJoke.BLAST: return false
 		var q := of.global_transform.affine_inverse() * cat.global_position
@@ -75,6 +76,7 @@ class Lever extends Interact:
 		return true
 	func begin(cat: Cat) -> void:
 		time = 0.0
+		again = false
 		var up := of._is_up(of.global_transform.affine_inverse() * cat.global_position)
 		pose = &"swat" if up else &""
 		if up: cat.get_node("Motion").set(&"paw_target", of._lever.global_transform * Vector3(-0.06, 0.0, 0.02))
@@ -88,22 +90,17 @@ class Lever extends Interact:
 			return false
 		if time > 0.5: place = of._place_of(of.global_transform.affine_inverse() * spot.origin)          # the lever is down: now it turns to the water
 		spot = spot.interpolate_with(place, 1.0 - exp(-12.0 * dt))
+		if time > 0.10 and Input.is_action_just_pressed(&"paw") and cat.listening(): again = true          # also while the lever is still down
 		if time - dt < 0.17 and time >= 0.17: of.flush(&"cat")
+		if again and time > 0.32: begin(cat)
 		if time > 0.45:
 			if pose != &"sit": cat.get_node("Motion").set(&"paw_target", null)
 			pose = &"sit"
-			if Input.is_action_just_pressed(&"paw") and cat.listening(): begin(cat)
 		return time < 0.6 or of.state == ToiletJoke.SPIN
 	func end(cat: Cat) -> void:
 		cat.get_node("Motion").set(&"paw_target", null)
 		if pose == &"sit" and Input.is_action_just_pressed(&"use") and cat.listening(): cat.do_verb.call_deferred(verb, self)          # once more
 		pose = &"swat"
-
-
-## Something in the mouth: in with it.
-class Into extends Interact:
-	var of: ToiletJoke
-	func can(_cat: Cat) -> bool: return false
 
 
 static func steps() -> Array:
@@ -150,6 +147,8 @@ func _ready() -> void:
 	var cat := World.cat as Cat
 	var paw := cat.get_node_or_null("Paw") as CatPaw
 	if paw: paw.swatted.connect(func(_w: Node, at: Vector3) -> void: if at.distance_to(_lever.global_transform * Vector3(-0.05, 0, 0.01)) < 0.13: flush(&"cat"))
+	var mouth := cat.get_node_or_null("Mouth") as CatMouth
+	if mouth: mouth.dropped.connect(_into)
 	Bus.spells_end.connect(func(_why: StringName) -> void: if state >= RUMBLE: calm())
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": calm())
 	plunger = Plunger.now
@@ -212,8 +211,14 @@ func hop_up(cat: Cat) -> void:
 	set_physics_process(true)
 
 
+## Always the whole pose: the lid takes what is written to it at the next physics step only, so its place alone would bring back an old angle, and the lid lay shut in front of the water.
+func _lid_at(off: Vector3) -> void:
+	var t: Transform3D = lid._pose(lid.value)
+	lid.transform = Transform3D(t.basis, t.origin + off)
+
+
 ## A paw has it open, and it stays open: there is something to see.
-func _lid_up() -> void: if lid and lid.amount < 0.97: lid.open(1.0, 11.0)
+func _lid_up() -> void: if lid: lid.open(1.0, 11.0)          # also when it is open: open() holds it, and nobody who bumps into it shuts it
 
 
 # =====================================================================  the lever
@@ -296,6 +301,25 @@ func things() -> Array[Prop]:
 	return l
 
 
+## What a cat lets go of before the bowl goes in, in a high arc: nobody would believe that it was an accident.
+func _into(p: Prop, _at: Vector3) -> void:
+	var cat := World.cat as Cat
+	if state >= RUMBLE or p.mass > 0.9 or cat.mode != Cat.Mode.GROUND: return
+	var to := to_global(BOWL + Vector3(0, 0.10, 0.0))
+	var way := (to - p.center()) * Vector3(1, 0, 1)
+	if way.length() > 0.95 or p.center().y > 0.95 or way.length() > 0.2 and way.normalized().dot(cat.ahead()) < 0.35: return
+	_lid_up()
+	var high := maxf(p.center().y, global_position.y + 0.50) + 0.16
+	var up := sqrt(2.0 * 9.8 * (high - p.center().y))
+	var time_ := up / 9.8 + sqrt(2.0 * (high - to.y) / 9.8)
+	p.linear_velocity = way / time_ + Vector3.UP * up
+	Sfx.play(&"whoosh_flip", p.center(), -9.0, 1.4)
+	await get_tree().create_timer(time_, false).timeout
+	if is_instance_valid(p) and p in things():
+		Sfx.play(&"plop", to, 3.0)
+		Grains.burst(&"splash", to, 16, 1.1)
+
+
 func clog() -> void:
 	if state >= RUMBLE: return
 	state = RUMBLE
@@ -322,11 +346,10 @@ func blast() -> void:
 	Sfx.play(&"geyser", at, 4.0)
 	World.noise(at, 1.0, &"geyser", self)
 	Bus.moment.emit(0.8, at)
-	if lid and lid.amount < 0.9: lid.open(1.0, 14.0)
-	for p in things():
-		p.touch(&"cat" if _by_cat else &"")
-		p.linear_velocity = Vector3(randf_range(-0.5, 0.5), sqrt(2.0 * 9.8 * maxf(top - 0.5, 0.3)) * randf_range(0.85, 1.0), randf_range(-0.5, 0.5)) + global_basis.z * randf_range(0.3, 1.0)
-		p.angular_velocity = Vector3(randf(), randf(), randf()) * 14.0
+	if lid:
+		if lid.amount < 0.7: lid.place(0.7)                   # not with open() alone: a lid is gentle with a cat that stands beside it, water is not
+		lid.open(1.0, 14.0)
+	_full = true
 	for p in Props.near(at + Vector3.UP * 0.5, 0.45):                            # what stands on the lid and on the tank
 		if p.carried or p.linear_velocity.y > 2.0: continue
 		p.touch(&"cat" if _by_cat else &"")
@@ -338,6 +361,20 @@ func blast() -> void:
 	if h and h.mind and h.mind.events and (World.cat as Cat).global_position.distance_to(at) < 0.9: h.mind.events.wet = 1.0
 
 
+## What was in it. A shut lid has to be out of the way first.
+func _toss() -> void:
+	_full = false
+	for p in things():
+		p.touch(&"cat" if _by_cat else &"")
+		p.add_collision_exception_with(World.cat)                            # they fly faster than the cat, and it is above them
+		var id := p.get_instance_id()                                        # it may break up there
+		get_tree().create_timer(1.2, false).timeout.connect(func() -> void:
+			var q := instance_from_id(id) as Prop
+			if q: q.remove_collision_exception_with(World.cat))
+		p.linear_velocity = Vector3(randf_range(-0.5, 0.5), sqrt(2.0 * 9.8 * maxf(top - 0.5, 0.3)) * randf_range(0.85, 1.0), randf_range(-0.5, 0.5)) + global_basis.z * randf_range(0.3, 1.0)
+		p.angular_velocity = Vector3(randf(), randf(), randf()) * 14.0
+
+
 ## Whoever stands there now.
 func _throw_cat() -> void:
 	var cat := World.cat as Cat
@@ -347,6 +384,10 @@ func _throw_cat() -> void:
 	if flat < 0.36 and q.y > 0.2 and q.y < 1.2:
 		_shot = true
 		_held = 0.0
+		if lid:                                          # the lid flies open below the cat, not into it
+			var l := lid
+			cat.add_collision_exception_with(l)
+			get_tree().create_timer(0.7, false).timeout.connect(func() -> void: cat.remove_collision_exception_with(l))
 		var free := maxf(top - q.y - 0.34, 0.2)
 		var mid := (to_global(BOWL) - cat.global_position) * Vector3(1, 0, 1)
 		cat.launch(mid * 1.6 + Vector3.UP * (sqrt(2.0 * CatArc.G * free) + 0.4), &"geyser", Vector2(0.0, 0.0))
@@ -357,7 +398,7 @@ func _throw_cat() -> void:
 		cat.launch(away.normalized() * 1.7 + Vector3.UP * 2.7, &"")
 		cat.look(&"geyser", {"puff": 1.0, "pupil": 1.0})
 		_shot = false
-	get_tree().create_timer(3.0, false).timeout.connect(func() -> void: if is_instance_valid(cat): cat.look(&"geyser", {}))
+	get_tree().create_timer(2.2, false).timeout.connect(func() -> void: if is_instance_valid(cat): cat.look(&"geyser", {}))
 
 
 ## The cat dances on the top of the column for as long as there is one.
@@ -408,7 +449,7 @@ func calm() -> void:
 	_jet.visible = false
 	_wants = 0.0
 	if World.cat: (World.cat as Cat).look(&"geyser", {})
-	if lid: lid.position = lid._rest.origin
+	if lid: _lid_at(Vector3.ZERO)
 	set_process(true)
 
 
@@ -440,7 +481,8 @@ func _physics_process(dt: float) -> void:
 		RUMBLE:
 			if Engine.get_physics_frames() % 14 == 0:
 				Grains.burst(&"drops", to_global(BOWL + Vector3(randf_range(-0.06, 0.06), 0.05, randf_range(-0.08, 0.08))), 5, 0.4 + time * 0.3)
-				for p in Props.near(to_global(BOWL + Vector3.UP * 0.4), 0.42): if not p.carried: p.shove(p.center(), Vector3(randf() - 0.5, 0.35, randf() - 0.5) * p.mass * 0.5 * time / WARN, &"")
+				var stay := things()
+				for p in Props.near(to_global(BOWL + Vector3.UP * 0.4), 0.42): if not p.carried and not p in stay: p.shove(p.center(), Vector3(randf() - 0.5, 0.35, randf() - 0.5) * p.mass * 0.5 * time / WARN, &"")
 			if cat and cat.camera and cat.global_position.distance_to(global_position) < 2.5 and Engine.get_physics_frames() % 9 == 0: cat.camera.kick(0.03 + 0.05 * time / WARN)
 			if cat and cat.mode == Cat.Mode.GROUND and cat.global_position.distance_to(to_global(BOWL)) < 1.7: cat.attention = to_global(BOWL + Vector3(0, 0.03, 0))          # what is it doing in there?
 			if time > WARN:
@@ -449,6 +491,7 @@ func _physics_process(dt: float) -> void:
 				else: blast()
 		BLAST:
 			_hold_cat(dt)
+			if _full and (lid == null or lid.amount > 0.96 or time > 0.35): _toss()
 			_spray -= dt
 			if _spray <= 0.0 and time > 0.25:
 				_spray = 0.24
@@ -506,10 +549,10 @@ func _process(dt: float) -> void:
 	(_water.mesh as PlaneMesh).size = Vector2(0.20, 0.26) * (1.0 + maxf(_level, 0.0) * 3.0)
 	if lid and state == RUMBLE and lid.speed == 0.0:                       # the lid trembles
 		_shook = 0.004 * smoothstep(0.4, WARN, time)
-		lid.position = lid._rest.origin + Vector3(randf() - 0.5, randf() * 0.9, randf() - 0.5) * _shook * 2.0
+		_lid_at(Vector3(randf() - 0.5, randf() * 0.9, randf() - 0.5) * _shook * 2.0)
 	elif lid and _shook > 0.0:
 		_shook = 0.0
-		lid.position = lid._rest.origin
+		_lid_at(Vector3.ZERO)
 	if state == STILL and spin < 0.002 and _boil < 0.002 and absf(_level) < 0.0005 and _pull > 0.7:
 		_mat.set_shader_parameter("spin", 0.0)
 		_mat.set_shader_parameter("boil", 0.0)
@@ -531,7 +574,7 @@ func _ask_robin() -> void:
 func _remind() -> void:
 	await get_tree().create_timer(8.0, false).timeout
 	var h := World.human as Human
-	if _plunged or state != STILL or _asked >= 5 or not is_instance_valid(h): return
+	if _plunged or state != STILL or _asked >= 9 or not is_instance_valid(h): return
 	if h.fall.holds() or h.mind.scene and h.mind.scene.id == &"toilet_plunger": _remind()
 	else: _ask_robin()
 

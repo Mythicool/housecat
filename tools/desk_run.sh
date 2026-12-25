@@ -51,9 +51,9 @@ For each sheet: does one understand the joke without a word? What looks wrong or
   mv "$A" "$J/answer.md"; echo "done" > "$J/state"; }
 T0=$SECONDS; echo "the desk is open ($$)"
 while [ ! -f "$D/stop" ] && [ $((SECONDS-T0)) -lt 36000 ]; do
-  for J in "$D"/*/; do J=${J%/}; [ "$(cat "$J/state" 2>/dev/null)" = new ] || continue
+  for J in "$D"/*/; do J=${J%/}; S=; { read -r S < "$J/state"; } 2>/dev/null; [ "$S" = new ] || continue      # no cat: two programs for each old job, all day long
     [ "$(jobs -rp | wc -l)" -ge "${DESK_HANDS:-4}" ] && break
     echo taken > "$J/state"; work "$J" & done
   sleep 4
-done; wait; rm -f "$D/pid"
+done; wait; P=; { read -r P < "$D/pid"; } 2>/dev/null; [ "$P" = $$ ] && rm -f "$D/pid"
 exit; }

@@ -71,6 +71,10 @@ func _evening() -> void:
 	World.clock.set_time(19.7)
 	cat.teleport(Vector3(-0.9, 0.03, 1.1), 2.4)
 	var r := World.human as Human
+	r.mind._cancel()
+	r.mind.row = -1
+	r.stop()
+	r.teleport(Vector3(r.stand_place(&"sofa")[0].x, 0.0, r.stand_place(&"sofa")[0].z), r.yaw)
 	print("    begins: ", await until(func() -> bool: return Television.now.film != null, 50.0), " at ", snappedf(World.clock.hour, 0.01))
 	var tv := Television.now._screen.global_transform
 	var list: Array[Image] = []
@@ -104,7 +108,7 @@ func _own() -> void:
 
 func _diary() -> void:
 	(World.ui as Ui).show_diary(Diary.write(World.sim as Sim))
-	await secs(4.0)
+	await secs(11.0)
 	await snap("replay_diary", 960)
 	(World.ui as Ui).go_on()
 	await secs(0.3)
@@ -123,3 +127,88 @@ func _album() -> void:
 	var b := await picture(640)
 	paste("replay_album", [a, b] as Array[Image], 2)
 	(World.ui as Ui).go_on()
+
+
+## A run of 300, then the key of the notes. Prints how far everything is from where it was.
+func _again() -> void:
+	game_view()
+	World.human.mind.has_day = false
+	cat.teleport(Vector3(-3.6, 0.03, 0.3), -1.2)
+	await secs(0.6)
+	var list: Array[Prop] = []
+	for i in 3: list.append(Props.make(&"mug", Transform3D(Basis.IDENTITY, Vector3(-2.7 + i * 0.12, 1.0 + i * 0.25, 0.25))))
+	Bus.trick.emit(&"flip", "Flip", 60, cat.global_position)
+	await secs(0.5)
+	cat.launch(Vector3(1.6, 5.6, 0.2), &"sofa", Vector2(9.0, 0.0))
+	await secs(0.55)
+	Bus.trick.emit(&"corkscrew", "Corkscrew", 180, cat.global_position)
+	list[0].shove(list[0].global_position, Vector3(0.6, 0.5, 0.0))
+	await secs(0.6)
+	Bus.trick.emit(&"splat", "Splat", 110, cat.global_position)
+	var ok := await until(func() -> bool: return OnceMore.me.offered, 12.0)
+	print("    offered: ", ok, "  pictures: ", OnceMore.me.clip.size(), "  things: ", OnceMore.me._things.size(), "  usec: ", OnceMore.me.cost_usec)
+	if not ok: return
+	await secs(0.5)
+	var tab := await picture(640)
+	var kept := {}
+	OnceMore.me.closed.connect(func() -> void: kept.merge(_state()), CONNECT_ONE_SHOT)
+	var before := {}
+	Bus.state_changed.connect(func(_s: StringName) -> void: before.merge(_state()), CONNECT_ONE_SHOT)
+	await press("notes")
+	print("    asked for in the same tick: ", OnceMore.me.on)
+	await secs(0.3)
+	print("    on: ", OnceMore.me.on, "  eye at ", OnceMore.me._eye.global_position.snappedf(0.01) if OnceMore.me._eye else null)
+	var shots: Array[Image] = [tab]
+	while OnceMore.me.on and shots.size() < 16:
+		shots.append(await picture(320))
+		await secs(0.5)
+	shots[0].resize(320, 180)
+	paste("replay_again", shots, 4)
+	await until(func() -> bool: return not OnceMore.me.on, 20.0)
+	var after := kept
+	var worst := 0.0
+	for k: String in before:
+		if not after.has(k): continue
+		var d := _far(before[k], after[k])
+		if d > 0.0005: print("    ", k, " is off by ", d)
+		worst = maxf(worst, d)
+	print("    worst: %.6f  state %s  paused %s" % [worst, World.state, get_tree().paused])
+
+
+func _far(a: Variant, b: Variant) -> float:
+	if a is Transform3D: return maxf(a.origin.distance_to(b.origin), maxf(a.basis.x.distance_to(b.basis.x), a.basis.y.distance_to(b.basis.y)))
+	if a is Vector3: return a.distance_to(b)
+	return absf(float(a) - float(b))
+
+
+func _state() -> Dictionary:
+	var d := {"cat": cat.global_transform, "cat_v": cat.velocity, "robin": World.human.global_transform, "points": (World.sim as Sim).mischief.today}
+	var b: Node3D = cat.get_meta("body")
+	d["body"] = b.transform
+	for p in Props.all: d["p%d" % p.get_instance_id()] = p.global_transform
+	for p in Props.all: d["v%d" % p.get_instance_id()] = p.linear_velocity
+	return d
+
+
+## What one small picture costs: the graphics card for the small view, and the main thread for asking for it.
+func _cost() -> void:
+	game_view()
+	cat.teleport(Vector3(-3.6, 0.03, 0.3), -1.2)
+	var views := [pc.eye._view.get_viewport_rid(), pc.eye._strip.get_viewport_rid(), get_viewport().get_viewport_rid()]
+	for v: RID in views: RenderingServer.viewport_set_measure_render_time(v, true)
+	await wait(30)
+	var alone := []
+	for i in 60:
+		await get_tree().process_frame
+		alone.append(RenderingServer.viewport_get_measured_render_time_gpu(views[2]))
+	pc.eye.take(pc.cams[0].lens(), "CAM 1 0:00")
+	pc.eye._view.render_target_update_mode = SubViewport.UPDATE_ALWAYS          # for the clock only: a view that is drawn once tells no time
+	var card := []
+	var proc := []
+	for i in 60:
+		await get_tree().process_frame
+		card.append(RenderingServer.viewport_get_measured_render_time_gpu(views[0]))
+		proc.append(RenderingServer.viewport_get_measured_render_time_cpu(views[0]))
+	pc.eye._view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	for r: Array in [alone, card, proc]: r.sort()
+	print("    one small picture: card %.2f ms (worst %.2f), processor %.2f ms (worst %.2f), asking for it %.2f ms. The game itself: card %.2f ms" % [card[30], card.back(), proc[30], proc.back(), pc.eye.last_usec / 1000.0, alone[30]])

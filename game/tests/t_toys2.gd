@@ -186,6 +186,9 @@ func _ends() -> void:
 
 ## A paused game is quiet: nothing slides on in the ears. Needs the module audio.
 func _hush() -> void:
+	if DisplayServer.get_name() == "headless":     # without a window there are no players to listen to
+		print("    hush: left out, a test without a window has no sound")
+		return
 	var r := hall()
 	r.lie_flat()
 	await until(func() -> bool: return Sfx.ready_, 60.0)

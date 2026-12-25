@@ -65,8 +65,8 @@ class Seat extends Camera3D:
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		near = 0.03
 		attributes = World.cam.attributes
+		make_current()               # first: an eye that is not used goes away
 		_process(0.0)
-		make_current()
 	func _process(dt: float) -> void:
 		var stay := Television.now != null and Television.now.film != null and Television.now.viewer == &"cat"
 		share = move_toward(share, 1.0 if stay else 0.0, dt / (0.7 if stay else 0.4))

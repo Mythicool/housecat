@@ -198,7 +198,8 @@ static func held(title: String, key: String) -> Variant:
 	if World.web: return WebPack.get_var(title)              # the browser has no script texts and no card that could make it: the pack knows it by its name alone
 	if WebBake.on: WebBake.used[title] = _place(title, key)
 	var f := FileAccess.open(_place(title, key), FileAccess.READ)
-	return f.get_var() if f else null
+	var v: Variant = f.get_var() if f else null
+	return null if v is Dictionary and v.is_empty() or v is PackedByteArray and v.is_empty() else v          # an empty shape comes from a start without a graphics card
 
 
 static func hold(title: String, key: String, v: Variant) -> void:

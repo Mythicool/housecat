@@ -151,7 +151,7 @@ vec3 person(int who, vec2 p, float t) {
 	return c;
 }
 
-vec3 tile(int who, vec2 q, float w, float t) {                    // q: 0..1 in the tile, w: how wide it is when it is 1 high
+vec3 tile(int who, vec2 q, float w, float t, float close) {                    // q: 0..1 in the tile, w: how wide it is when it is 1 high
 	vec2 p = vec2((q.x - 0.5) * w, 0.5 - q.y);
 	vec3 c;
 	if (here[who] < 0.5) c = vec3(0.13, 0.15, 0.17);
@@ -159,7 +159,7 @@ vec3 tile(int who, vec2 q, float w, float t) {                    // q: 0..1 in 
 		c = vec3(0.16, 0.18, 0.21);
 		c = mix(c, vec3(0.52, 0.36, 0.62) * (1.0 + 0.5 * talk[5]), disc(p, vec2(0.0, 0.03), vec2(0.21 + 0.02 * talk[5])));
 		c = mix(c, vec3(1.0), dots(9, vec2(p.x, 0.03 - p.y) * 3.2 + 0.5));
-	} else c = person(who, p, t);
+	} else c = person(who, p / mix(1.0, 1.28, close) - vec2(0.0, 0.03 * close), t);
 	if (who == 1 && here[1] > 0.5) {                               // it is still loading
 		float a = atan(p.y, p.x), r = abs(length(p) - 0.10);
 		c = mix(c, vec3(1.0), 0.85 * smoothstep(0.020, 0.012, r) * smoothstep(0.1, 0.9, fract(a / 6.2832 + t * 0.9)));
@@ -201,12 +201,23 @@ vec3 behind(vec2 q, vec3 c, float t) {                            // the backgro
 	return mix(b, c, keep);
 }
 
-vec3 basket(vec2 q) {                                             // what is in the basket: 39 of them
-	vec3 c = vec3(0.965, 0.955, 0.93);
-	if (q.y < 0.13) return mix(vec3(0.86, 0.33, 0.16), vec3(1.0), step(abs(q.y - 0.065), 0.018) * step(0.05, q.x) * step(q.x, 0.34));
-	vec2 g = vec2(q.x * 10.0, (q.y - 0.15) / 0.85 * 4.0);
-	int n = int(floor(g.y)) * 10 + int(floor(g.x));
-	if (n < 39) c = picture(int(goods.x + 0.5) > 0 ? int(goods.x + 0.5) : 1, (vec2(fract(g.x), 1.0 - fract(g.y)) - 0.5) * vec2(1.15, 1.35), c);
+vec3 basket(vec2 q) {                                             // the shop of the cat, and what lies in the basket: 39 of them
+	vec3 c = vec3(0.965, 0.955, 0.93), red = vec3(0.86, 0.33, 0.16);
+	int what = int(goods.x + 0.5) > 0 ? int(goods.x + 0.5) : 1;
+	vec2 p = (q - vec2(0.27, 0.56)) * vec2(1.78, -1.0);
+	c = picture(what, p / 0.92, c);                               // a big one, so that nobody can say it was something else
+	vec2 g = vec2((q.x - 0.52) / 0.46 * 7.0, (q.y - 0.18) / 0.46 * 6.0);
+	int n = int(floor(g.y)) * 7 + int(floor(g.x));
+	if (g.x > 0.0 && g.x < 7.0 && g.y > 0.0 && n < 39) c = picture(what, (vec2(fract(g.x), 1.0 - fract(g.y)) - 0.5) * vec2(1.15, 1.25), c);
+	if (q.y < 0.13) {
+		c = red;
+		vec2 b = (q - vec2(0.88, 0.07)) * vec2(1.78, 1.0);
+		c = mix(c, vec3(1.0), max(step(abs(b.y - 0.010), 0.024) * step(abs(b.x), 0.050 - 0.4 * max(b.y, 0.0)), bar(b, vec2(-0.050, -0.014), vec2(-0.080, -0.036), 0.006)));
+	}
+	vec2 d = (q - vec2(0.465, 0.79)) * vec2(1.78, 1.0);           // so many
+	c = mix(c, vec3(0.85, 0.13, 0.11), disc(d, vec2(0.0), vec2(0.150)));
+	vec2 l = (d + vec2(0.105, 0.085)) / vec2(0.110, 0.180);
+	if (l.x > 0.0 && l.x < 2.0 && l.y > 0.0 && l.y < 1.0) c = mix(c, vec3(1.0), dots(l.x < 1.0 ? 39 : 45, fract(l)));
 	return c;
 }
 
@@ -224,10 +235,9 @@ vec3 mic(vec2 p, vec3 c, vec3 ink, float crossed) {
 vec3 self_view(vec2 q, float t) {
 	vec3 c = behind(q, texture(lens, vec2(1.0 - q.x, q.y)).rgb, t);       // people see themselves as in a mirror
 	if (share > 0.5) {
-		vec2 s = (q - vec2(0.70, 0.66)) / vec2(0.28, 0.30);
-		vec3 small = c;
+		vec2 s = (q - vec2(0.60, 0.58)) / vec2(0.38, 0.40);
 		c = basket(q);
-		if (s.x > 0.0 && s.x < 1.0 && s.y > 0.0 && s.y < 1.0) c = texture(lens, vec2(1.0 - s.x, s.y)).rgb;
+		if (s.x > 0.0 && s.x < 1.0 && s.y > 0.0 && s.y < 1.0) c = behind(s, texture(lens, vec2(1.0 - s.x, s.y)).rgb, t);
 	}
 	vec2 g = (q - vec2(0.02, 0.885)) / vec2(0.040, 0.090);
 	if (g.x > -0.5 && g.x < 8.0 && g.y > -0.2) { c *= 0.45; c = mix(c, vec3(1.0), name_of(6, g)); }
@@ -259,7 +269,7 @@ vec3 call_page(vec2 uv, float t) {
 		vec4 r = mix(big, small, k);
 		vec2 q = (uv - r.xy - 0.004) / (r.zw - 0.008);
 		if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) continue;
-		c = tile(i, q, r.z / r.w * A, t);
+		c = tile(i, q, r.z / r.w * A, t, k);
 		vec2 e = min(q, 1.0 - q) * vec2(r.z / r.w * A, 1.0);
 		if (talk[i] > 0.06 && min(e.x, e.y) < 0.028) c = vec3(0.35, 0.86, 0.45);
 	}

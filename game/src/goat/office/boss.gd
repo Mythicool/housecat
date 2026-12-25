@@ -64,6 +64,7 @@ func _vote() -> void:
 
 ## The call may have ended between the question and the answer.
 func _later(_why: StringName) -> void:
+	if not boss: return
 	_dress()
 	VideoCall.now._names()
 	_want_mug = true
@@ -105,6 +106,7 @@ func _undress() -> void:
 
 
 func _put_mug() -> void:
+	if not boss or is_instance_valid(mug) and not mug.is_queued_for_deletion(): return
 	mug = Props.make(&"mug", Transform3D(Basis(Vector3.UP, -0.35), PLACE), {"color": Color(0.95, 0.94, 0.90), "title": "BOSS", "worth": 5})
 	mug.is_toy = true                            # Robin leaves it where the boss has left it
 	mug.set_meta("boss", true)

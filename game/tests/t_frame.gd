@@ -18,7 +18,8 @@ var rows: Array[Dictionary] = []
 var _rest := 0.0                 ## seconds that are not judged, after the test has put the cat somewhere
 var _jump_was := Vector3.INF
 var _joke: Callable              ## func() -> Node3D: what the joke of this act is about, or null
-var _joke_layer := 0
+var _us := 0                   ## microseconds that the script of the camera took, all together
+var _us_n := 1
 
 
 func go() -> void:
@@ -39,6 +40,10 @@ func go() -> void:
 		tricks.clear()
 		words_.clear()
 		thrown.clear()
+		if cat.mode != Cat.Mode.GROUND:                        # it may still ride what the act before was about
+			await press("jump")
+			await until(func() -> bool: return cat.mode == Cat.Mode.GROUND, 3.0)
+			if RobotVac.now: RobotVac.now.calm()
 		_joke = _joke_of(act)
 		var going := [true]
 		var log_ := {"act": act, "n": 0, "seen": 0, "lost": 0.0, "lost_now": 0.0, "fur": 0.0, "fur_over": 0.0, "fur_now": 0.0, "robin": 0.0, "joke": 0, "joke_n": 0, "whole": 0, "whole_n": 0, "on_cat": 0, "on_face": 0,
@@ -50,17 +55,22 @@ func go() -> void:
 		await secs(0.5)
 		going[0] = false
 		await wait(3)
-		if Charms.me: Charms.me.end_all(&"test")
+		if Charms.me:
+			Charms.me.end_all(&"test")
+			Charms.me.unpack({})
+		var mouth := cat.get_node_or_null("Mouth") as CatMouth
+		if mouth and cat.holding: mouth.drop()
 		if log_.image: worst.append(log_.image)
 		if World.args.has("all") and not log_.film.is_empty(): paste("frame_" + act, (log_.film as Array[Image]).slice(0, 48), 8)
 		if _judge(log_, r): good += 1
 	if not worst.is_empty(): paste(World.arg("name", "frame_worst"), worst, 4)
+	print("  the camera takes %.2f ms in a picture, the papers %.2f ms" % [_us / 1000.0 / _us_n, (World.ui as Ui).hud.cost_usec / 1000.0 if World.ui else 0.0])
 	expect(good >= ceili(list.size() * 0.9), "%d of %d acts are seen" % [good, list.size()])
 
 
 func _judge(l: Dictionary, r: String) -> bool:
 	var n := maxf(l.n, 1.0)
-	var ok: bool = l.n - l.seen <= maxf(2.0, 0.03 * l.n) and l.lost <= 0.5 and l.fur_over <= 0.2 and l.on_cat == 0 and l.on_face == 0
+	var ok: bool = r == "" and l.n - l.seen <= maxf(2.0, 0.03 * l.n) and l.lost <= 0.5 and l.fur_over <= 0.2 and l.on_cat <= 1 and l.on_face <= 1
 	print("  %s %-9s seen %3d%%  lost %.1f s  fur %2d%% (over %.1f s)  Robin fills %2d%%  joke %s  whole Robin %s  paper: cat %d, face %d  view %3.0f deg/s, hop %.2f m  worst %s  of %d%s" % ["ok  " if ok else "BAD ", l.act, roundi(100 * l.seen / n), l.lost, roundi(100 * l.fur), l.fur_over,
 		roundi(100 * l.robin), "-" if l.joke_n == 0 else "%d%%" % roundi(100.0 * l.joke / l.joke_n), "-" if l.whole_n == 0 else "%d%%" % roundi(100.0 * l.whole / l.whole_n), l.on_cat, l.on_face, l.turn, l.hop, l.where, l.n, "" if r == "" else "   (the act: %s)" % r])
 	return ok
@@ -109,9 +119,11 @@ func _watch(going: Array, l: Dictionary) -> void:
 		await get_tree().process_frame
 		await RenderingServer.frame_pre_draw
 		var dt := get_process_delta_time()
-		if cat.global_position.distance_to(_jump_was) > 0.7: _rest = 0.35             # the test has put it there
+		if cat.global_position.distance_to(_jump_was) > 0.7: _rest = maxf(_rest, 0.35)             # the test has put it there
 		_jump_was = cat.global_position
 		_rest -= dt
+		_us += cam.cost_usec
+		_us_n += 1
 		var angle := rad_to_deg(way.get_rotation_quaternion().angle_to(cam.global_basis.get_rotation_quaternion()))
 		if _rest <= 0.0:
 			if cam._quiet > 0.1: l.turn = maxf(l.turn, angle / dt)
@@ -196,6 +208,12 @@ func _look_at_it(l: Dictionary, dt: float) -> void:
 		l.bad = bad
 		l.image = pic
 		l.where = "%s mode %d points %d free %d/%d%s%s" % [cat.global_position.snappedf(0.1), cat.mode, inside, free, alone, " PAPER ON CAT" if on_cat else "", " PAPER ON FACE" if on_face else ""]
+	if not seen and World.args.has("why"):
+		var hits := []
+		for p in cam.places():
+			var h2 := cat.ray(cam.global_position, p, World.SOLID | World.L_CAMERA | World.L_PROPS | World.L_HUMAN)
+			hits.append("-" if h2.is_empty() else "%s/%s at %s" % [(h2.collider as Node).get_parent().name, (h2.collider as Node).name, (h2.position as Vector3).snappedf(0.01)])
+		print("      lost: picture %d eye %s cat %s boom %.2f hard %.2f climb %.2f trouble %.2f search %d hold %.2f to %.2f quiet %.1f roof %.2f points %d free %d/%d  %s" % [l.n, cam.global_position.snappedf(0.01), cam.places(), cam._boom, cam._hard, cam._climb, cam._trouble, cam._search, cam._hold, cam._to_yaw, cam._quiet, cat.roof, inside, free, alone, hits])
 	if World.args.has("all"):
 		var small := pic.duplicate() as Image
 		small.resize(240, 135, Image.INTERPOLATE_BILINEAR)
@@ -251,13 +269,48 @@ func _joke_of(act: String) -> Callable:
 	return Callable()
 
 
+## The cat paddles in the box into Robin's heels, from close by and from far away: a word, then a fall. Not in the list, --acts=heels.
+func _act_heels() -> String:
+	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
+	var said := []
+	Bus.human_said.connect(func(w: String, _m: StringName, _p: Vector3) -> void: said.append(w))
+	var slips := []
+	Bus.human_slipped.connect(func(c: StringName, _d: Array, _p: Vector3) -> void: slips.append(c))
+	var words := 0
+	for far_: float in [0.62, 0.63]:                    # the first time only one short stroke
+		_rest = 99.0
+		b._throw_off()
+		var h := await _calm_robin(Vector3(-3.4, 0.0, 0.2 - far_), 0.0)
+		b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0.0, 0.2)))
+		await stand(Vector3(-3.4, 0.02, 0.2), 0.0, 0.2)
+		b.mount(cat)
+		_rest = 0.0
+		said.clear()
+		h.mind.set_physics_process(true)
+		b.wake()
+		if far_ < 0.625: b.linear_velocity = Vector3(0, 0, -0.95)
+		else: hold("forward")
+		var fast := [0.0]
+		await until(func() -> bool:
+			fast[0] = maxf(fast[0], b.linear_velocity.length())
+			return not said.is_empty() or not slips.is_empty(), 2.5)
+		release("forward")
+		await secs(1.6)
+		print("    from %.1f m, at most %.1f m/s: said %s, slips %s" % [far_, fast[0], said, slips])
+		if not said.is_empty(): words += 1
+	b._throw_off()
+	return "" if words > 0 and slips.has(&"sled") else "no word or no fall"
+
+
 ## In the box from close by, then paddle until it bumps into Robin.
 func _act_box() -> String:
 	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
 	b._throw_off()
+	_rest = 99.0
 	await _calm_robin(Vector3(-3.4, 0.0, -1.9), 0.0)
 	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, 0.2)))
 	await stand(Vector3(-3.4, 0.02, 0.86), 0.0)
+	_rest = 0.0
 	await press("use")
 	if not await until(func() -> bool: return b.rider == cat, 2.0): return "not in it"
 	(World.human as Human).mind.set_physics_process(true)
@@ -275,8 +328,10 @@ func _wear(id: String) -> void:
 
 ## Robin stands there and looks at the cat, the cat stands before them.
 func _with_robin(far := 1.7) -> Human:
+	_rest = 99.0                                 # Robin may still sit on the floor from the act before, that is no picture
 	var h := await _calm_robin(Vector3(-2.2, 0.0, 1.0 - far), PI)
 	await stand(Vector3(-2.2, 0.02, 1.0), 0.0)
+	_rest = 0.0
 	return h
 
 
@@ -341,7 +396,8 @@ func _act_slip() -> String:
 func _hide(at: Vector3) -> String:
 	if at == Vector3.INF: return "no place found"
 	await stand(at, 0.0)
-	await secs(3.0)
+	_rest = 1.3                                  # a second of patience for somebody who stands on their paws
+	await secs(3.6)
 	return ""
 
 

@@ -274,6 +274,7 @@ func _eye(dt: float) -> void:
 	var way := to - c.global_position
 	if stage == &"out" or Vector2(way.x, way.z).length() < 0.6 or Vector2(way.x, way.z).length() > 9.0: return
 	var off := wrapf(atan2(-way.x, -way.z) - eye.yaw, -PI, PI)
+	if eye.pitch > 0.22: eye.pitch = lerpf(eye.pitch, 0.16, 1.0 - exp(-1.1 * dt * smoothstep(2.0, 3.0, eye._quiet)))          # he is tall: from above one sees only his boots
 	if stage in [&"stuck", &"cork"]:             # beside the cat and not behind it: it would sit before the only thing that there is to see
 		off -= 0.34 * (signf(off) if off != 0.0 else 1.0)
 		eye.yaw += clampf(off * 0.9, -0.6, 0.6) * dt * smoothstep(2.0, 3.0, eye._quiet)
@@ -1360,6 +1361,7 @@ func go_away(why: StringName) -> void:
 	_finish()
 	if was in [&"shh", &"work", &"hide", &"away", &"cork", &"chase"] or why in [&"morning", &"late"]:
 		_all_presents()
+		morning_due = seen
 		if not jokes.gift_done and seen: jokes.lay_gift(what, VisitorJokes.GIFT_SPOT)
 	elif seen:                                   # he was not really here yet: he comes again
 		night = -1
@@ -1370,8 +1372,8 @@ func go_away(why: StringName) -> void:
 		Soot.puff(at, 0.9)
 		Sfx.play(&"soot_puff", at, 4.0)
 		Sfx.play(&"cork_plop", _flue(0.8), 2.0)
-	if was != &"sky" and was != &"stuck" and boot_at == null: lay_boot(Transform3D(Basis(Vector3.UP, fire.global_rotation.y + 0.5), _hearth(-0.30, 1.16)))
-	if why in [&"late", &"others", &"morning", &"sleep"]: _write_diary()
+	if not was in [&"sky", &"stuck", &"out"] and boot_at == null: lay_boot(Transform3D(Basis(Vector3.UP, fire.global_rotation.y + 0.5), _hearth(-0.30, 1.16)))
+	if night >= 0 and why in [&"late", &"others", &"morning", &"sleep"]: _write_diary()
 
 
 func _on_end(why: StringName) -> void:
