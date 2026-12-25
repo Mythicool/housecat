@@ -102,21 +102,53 @@ static func basket(root: Node3D) -> void:
 	lid.falls = 2.0
 
 
-static func floor_things(root: Node3D) -> void:
-	_mat(root)
+## Splayed oak legs with a turned collar at each stretcher. The horizontal
+## rings leave a flat contact patch at the floor despite the lean.
+static func _stool(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = Transform3D(Basis.IDENTITY, P.STOOL)
-	P.board(k, root, Vector3(0.30, 0.032, 0.30), Vector3(0, 0.304, 0), &"oak", Color.WHITE, 0.012)
+	k.slab(Vector3(0.30, 0.032, 0.30), 0.035, Vector3(0, 0.304, 0), P.m(k, &"oak"), 0.006)
+	P.solid(root, Vector3(0.30, 0.032, 0.30), k.frame * Kit.put(0, 0.304, 0), &"oak")
+	var profile: Array[Vector2] = [
+		Vector2(0.012, 0.0), Vector2(0.014, 0.004), Vector2(0.014, 0.009),
+		Vector2(0.011, 0.018), Vector2(0.011, 0.027), Vector2(0.013, 0.064),
+		Vector2(0.012, 0.075), Vector2(0.016, 0.081), Vector2(0.016, 0.085),
+		Vector2(0.014, 0.088), Vector2(0.016, 0.094), Vector2(0.016, 0.107),
+		Vector2(0.014, 0.112), Vector2(0.016, 0.115), Vector2(0.016, 0.119),
+		Vector2(0.012, 0.125), Vector2(0.012, 0.140), Vector2(0.015, 0.193),
+		Vector2(0.017, 0.218), Vector2(0.015, 0.229), Vector2(0.013, 0.235),
+		Vector2(0.018, 0.241), Vector2(0.018, 0.246), Vector2(0.015, 0.250),
+		Vector2(0.015, 0.254), Vector2(0.018, 0.258), Vector2(0.018, 0.290)
+	]
 	for x: float in [-0.115, 0.115]:
 		for z: float in [-0.115, 0.115]:
-			k.rod(Vector3(x * 1.25, 0.012, z * 1.25), Vector3(x, 0.288, z), [0.013, 0.018], P.m(k, &"oak"))
+			var leg := func(u: float, v: float) -> Vector3:
+				var p := profile[roundi(u * (profile.size() - 1))]
+				var centre := Vector2(x, z) * lerpf(1.25, 1.0, p.y / 0.288)
+				var q := centre + Vector2.from_angle(-TAU * v) * p.x
+				return Vector3(q.x, p.y, q.y)
+			k.sheet(profile.size() - 1, 14, leg, Kit.HERE, P.m(k, &"oak"), Vector2(0.29, 0.095))
 			P.solid(root, Vector3(0.032, 0.288, 0.032), k.frame * Kit.put(x * 1.12, 0.144, z * 1.12), &"oak")
-		k.rod(Vector3(x * 1.15, 0.10, -0.135), Vector3(x * 1.15, 0.10, 0.135), 0.009, P.m(k, &"oak"))
-	# Pale nicks on the exposed front edge show where it is used as a step.
-	for i in 6:
-		k.box(Vector3(0.009 + 0.003 * (i % 2), 0.001, 0.003), Vector3(-0.09 + i * 0.031, 0.3195, 0.137), P.m(k, &"birch"), 0.0003)
+			# A flush wedged tenon above each leg, visible around the folded towel.
+			k.cylinder(0.009, 0.001, Vector3(x, 0.3193, z), P.m(k, &"oak", Color("b99e81")), 0.0002)
+			k.box(Vector3(0.017, 0.0006, 0.002), Kit.put(x, 0.3203, z, 32), P.m(k, &"birch"), 0.0)
+		k.lathe([[0.008, -0.134], [0.008, -0.110], [0.011, -0.104], [0.011, -0.099],
+				[0.007, -0.093], [0.009, 0.0], [0.007, 0.093], [0.011, 0.099],
+				[0.011, 0.104], [0.008, 0.110], [0.008, 0.134]],
+				Kit.put(x * 1.163, 0.10, 0, 0, 90), P.m(k, &"oak"), 0.001, 10)
+		# Shallow scallops leave the centre of the seat clear beneath.
+		var apron := [[-0.116, 0.289], [-0.116, 0.257], [-0.085, 0.257], [-0.075, 0.264],
+				[-0.058, 0.269], [0.0, 0.273], [0.058, 0.269], [0.075, 0.264],
+				[0.085, 0.257], [0.116, 0.257], [0.116, 0.289]]
+		k.extrude(apron, 0.015, Kit.put(x, 0, 0, 90), P.m(k, &"oak"), 0.0015)
+		k.extrude(apron, 0.015, Kit.put(0, 0, x), P.m(k, &"oak"), 0.0015)
 	k.build(root, "SmallStool")
-	k = Kit.new()
+
+
+static func floor_things(root: Node3D) -> void:
+	_mat(root)
+	_stool(root)
+	var k := Kit.new()
 	P.board(k, root, Vector3(0.30, 0.035, 0.28), Vector3(2.54, 0.0265, -2.83), &"gloss", Color(0.83, 0.85, 0.81), 0.012)
 	for x: float in [2.43, 2.65]:
 		for z: float in [-2.93, -2.73]:

@@ -7,7 +7,23 @@ const SIDE_H := 0.52
 const SHADE := Color(0.95, 0.89, 0.77)
 
 
-## Oak, three planks wide, with a lower shelf of slats where a cat can lie.
+## Splayed legs with a turned shoulder at the apron and a small spun ferrule at the floor.
+## Run the wood grain along the leg. Tube follows the axis, unlike a lathe's circular UVs.
+static func _leg(k: LivingKit, foot: Vector3, top: Vector3, wood: Material, radius: float) -> void:
+	var axis := (top - foot).normalized()
+	var small := radius * 0.56
+	var start := foot + axis * 0.002
+	var collar := top - axis * 0.065
+	k.tube([start + axis * 0.025, collar - axis * 0.025, collar - axis * 0.010, collar, collar + axis * 0.004, top + axis * 0.004],
+		[small, radius * 0.90, radius * 0.97, radius * 0.85, radius, radius], Kit.HERE, wood, false, 0, 16)
+	k.tube([start, start + axis * 0.003, start + axis * 0.025, start + axis * 0.027],
+		[small * 0.86, small, small * 1.09, small * 1.02], Kit.HERE, "brass", false, 1, 16)
+	k.quiet = true
+	k.tube([collar - axis * 0.0018, collar + axis * 0.002], radius * 0.94, Kit.HERE, "brass", false, 1, 16)
+	k.quiet = false
+
+
+## Four oak boards, pegged breadboard ends and a slatted shelf where a cat can lie.
 static func coffee(root: Node3D, at: Transform3D) -> void:
 	var k := LivingKit.start("CoffeeTable")
 	k.frame = at
@@ -15,19 +31,49 @@ static func coffee(root: Node3D, at: Transform3D) -> void:
 	var s := COFFEE
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
+	var end := 0.068
+	# A dark tongue sits inside the tiny gaps between the boards, so sunlight cannot leak through.
+	k.tint = Color(0.49, 0.40, 0.34)
+	k.box(Vector3(s.x - 0.054, 0.021, s.z - 0.018), Vector3(0, s.y - 0.015, 0), oak)
 	for i in 4:
 		k.tint = Color.WHITE * rng.randf_range(0.90, 1.05)
 		k.tint.a = 1.0
-		k.box(Vector3(s.x, 0.030, s.z / 4.0 - 0.0012), Vector3(rng.randf_range(-0.0006, 0.0006), s.y - 0.015 + rng.randf_range(-0.0004, 0.0004), (i - 1.5) * s.z / 4.0), oak, 0.0035)
+		k.box(Vector3(s.x - 2.0 * end - 0.0004, 0.030, s.z / 4.0 - 0.0005), Vector3(0, s.y - 0.015 + rng.randf_range(-0.0003, 0.0003), (i - 1.5) * s.z / 4.0), oak, 0.0022)
 	k.tint = Color.WHITE
-	for z: float in [-1.0, 1.0]: k.box(Vector3(s.x - 0.20, 0.050, 0.020), Vector3(0, s.y - 0.055, z * (s.z * 0.5 - 0.055)), oak)
-	for x: float in [-1.0, 1.0]: k.box(Vector3(0.020, 0.050, s.z - 0.17), Vector3(x * (s.x * 0.5 - 0.085), s.y - 0.055, 0), oak)
+	for side: float in [-1.0, 1.0]:
+		var x := side * (s.x * 0.5 - end * 0.5)
+		var z := side * (s.z * 0.5 - 0.055)
+		k.slab(Vector3(end, 0.030, s.z), 0.012, Vector3(x, s.y - 0.015, 0), oak, 0.003)
+		k.box(Vector3(s.x - 0.172, 0.050, 0.024), Vector3(0, s.y - 0.055, z), oak)
+		k.box(Vector3(0.024, 0.050, s.z - 0.136), Vector3(x - side * 0.041, s.y - 0.055, 0), oak)
+		k.quiet = true
+		k.tint = Color(0.58, 0.48, 0.40)
+		for i in 4:
+			k.cylinder(0.006, 0.0025, Vector3(x - side * 0.007, s.y - 0.002, (i - 1.5) * s.z / 4.0), oak, 0.0004)
+		# Apron bead and flush plugs over the rail pins.
+		k.box(Vector3(s.x - 0.183, 0.003, 0.003), Vector3(0, s.y - 0.069, z + side * 0.012), oak, 0.001)
+		for sx: float in [-1.0, 1.0]:
+			var pin := Vector3(sx * 0.457, s.y - 0.050, z + side * 0.012)
+			k.rod(pin - Vector3.BACK * 0.0008, pin + Vector3.BACK * 0.0008, 0.0055, oak)
+		k.tint = Color.WHITE
+		k.quiet = false
 	for c: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
 		var top := Vector3(c.x * (s.x * 0.5 - 0.075), s.y - 0.030, c.y * (s.z * 0.5 - 0.055))
-		k.tube([top, Vector3(top.x + c.x * 0.035, 0.0, top.z + c.y * 0.018)], [0.024, 0.0145], Kit.HERE, oak, false, 1, 20)
-	# lower shelf: two rails and nine slats with gaps
-	for z: float in [-1.0, 1.0]: k.rod(Vector3(-s.x * 0.5 + 0.055, 0.145, z * (s.z * 0.5 - 0.043)), Vector3(s.x * 0.5 - 0.055, 0.145, z * (s.z * 0.5 - 0.043)), 0.009, oak)
-	for i in 13: k.box(Vector3(0.046, 0.011, s.z - 0.090), Vector3((i - 6) * 0.0745, 0.1585, 0), oak, 0.002)
+		_leg(k, Vector3(top.x + c.x * 0.035, 0.0, top.z + c.y * 0.018), top, oak, 0.027)
+	# Slats sit on the inner shoulders of the rails, pegged through from above.
+	for side: float in [-1.0, 1.0]:
+		k.box(Vector3(1.035, 0.020, 0.030), Vector3(0, 0.143, side * 0.256), oak, 0.003)
+		k.box(Vector3(1.035, 0.011, 0.010), Vector3(0, 0.1585, side * 0.270), oak, 0.002)
+	for i in 13:
+		var x := (i - 6) * 0.0745
+		k.tint = Color.WHITE.lerp(Color(0.83, 0.82, 0.80), rng.randf())
+		k.box(Vector3(0.046, 0.011, s.z - 0.090), Vector3(x, 0.1585, 0), oak, 0.002)
+		k.quiet = true
+		k.tint = Color(0.59, 0.49, 0.41)
+		for z: float in [-0.252, 0.252]:
+			k.cylinder(0.0038, 0.0025, Vector3(x, 0.162, z), oak, 0.0004)
+		k.quiet = false
+	k.tint = Color.WHITE
 	k.place(root)
 	var gi := Mats.color("oak", Color(0.90, 0.84, 0.76))
 	Kit.solid(root, Vector3(s.x, 0.030, s.z), at * Kit.put(0, s.y - 0.015, 0), &"wood", gi)
@@ -41,11 +87,19 @@ static func side(root: Node3D, at: Transform3D) -> void:
 	var k := LivingKit.start("SideTable")
 	k.frame = at
 	var y := SIDE_H
-	k.lathe([[0.0, y - 0.024], [0.205, y - 0.024], [0.222, y - 0.012], [0.222, y - 0.004], [0.216, y], [0.206, y - 0.0025], [0.0, y - 0.003]], Kit.HERE, "walnut", 0.0015, 56)
+	var walnut := Mats.of("walnut")
+	# A straight-grained inset sits in the turned tray. The book and cocoa rest 3 mm below the lip.
+	k.extrude(Kit.round_rect(0.412, 0.412, 0.2059, 16), 0.021, Kit.put(0, y - 0.0135, 0, 0, -90), walnut, 0.0008)
+	k.lathe([[0.200, y - 0.0238], [0.205, y - 0.024], [0.219, y - 0.015], [0.222, y - 0.012], [0.222, y - 0.005], [0.219, y - 0.002], [0.216, y], [0.211, y], [0.206, y - 0.0025], [0.204, y - 0.0025], [0.204, y - 0.010]], Kit.HERE, walnut, 0.001, 64)
+	k.quiet = true
+	k.lathe([[0.221, y - 0.010], [0.2225, y - 0.010], [0.2225, y - 0.007], [0.221, y - 0.007]], Kit.HERE, "brass", 0.0004, 64)
+	k.lathe([[0.193, y - 0.004], [0.193, y - 0.0026], [0.191, y - 0.0026], [0.191, y - 0.004]], Kit.HERE, "brass", 0.0003, 64)
+	k.quiet = false
 	for i in 3:
 		var a := TAU * i / 3.0 + 0.4
-		k.tube([Vector3(cos(a) * 0.125, y - 0.022, sin(a) * 0.125), Vector3(cos(a) * 0.195, 0.0, sin(a) * 0.195)], [0.0165, 0.0095], Kit.HERE, "walnut", false, 1, 16)
-	k.lathe([[0.0, y - 0.050], [0.14, y - 0.050], [0.15, y - 0.045], [0.15, y - 0.022]], Kit.HERE, "walnut", 0.002, 40)
+		var radial := Vector3(cos(a), 0, sin(a))
+		_leg(k, radial * 0.195, radial * 0.125 + Vector3.UP * (y - 0.022), walnut, 0.021)
+	k.lathe([[0.0, y - 0.050], [0.146, y - 0.050], [0.153, y - 0.045], [0.153, y - 0.041], [0.150, y - 0.039], [0.150, y - 0.030], [0.158, y - 0.022]], Kit.HERE, walnut, 0.001, 48)
 	k.place(root)
 	Kit.solid(root, Vector3(0.38, 0.026, 0.38), at * Kit.put(0, y - 0.014, 0), &"wood", Mats.color("walnut"))
 
