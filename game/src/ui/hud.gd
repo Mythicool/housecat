@@ -445,6 +445,7 @@ func _find_prompts() -> void:
 	if Cfg.v("game/hints") and paw and _learned("paw") > 0 and is_instance_valid(paw.target) and _learned("pushes") < 4 and not cat.acts.is_still(): want["paw"] = "Hold: push"
 	if cat.energy_burst >= 1.0 and not cat.zooming and cat.mode == Cat.Mode.GROUND and _ring_seen < 9.0: want["zoomies"] = "Zoomies!"
 	if _rarely("innocent", Tricks.me != null and Tricks.me.innocent.is_time() and cat.mode == Cat.Mode.GROUND): want["groom"] = "Act innocent"
+	if _learned("deed") < 3 and _rarely("deed", not want.has("groom") and Deed.me != null and Deed.me.offer() != ""): want["groom"] = "Hold: rub your cheek on it"
 	if _rarely("bite", not want.has("mouth") and cat.mode == Cat.Mode.GROUND and absf(cat.speed) < 1.2 and cat.bite.find()): want["mouth"] = "Hold: bite"
 	if cat.mode == Cat.Mode.GROUND and not cat.is_busy() and absf(cat.speed) < 0.6 and cat.squeeze.before():
 		if _rarely("under_door", not cat.sneaking): want["sneak"] = "Hold and walk: under the door"
