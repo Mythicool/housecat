@@ -404,7 +404,7 @@ func _part_walls() -> void:
 	wall.rotation.y = PI * 0.5
 	var stopped := await until(func() -> bool: return cat.mode == Cat.Mode.FALL, 1.0)
 	await ticks(2)
-	expect(aims and stopped and hits.size() == 1 and (hits[0][0] as Vector3).z > 0.9 and hits[0][1] > 0.8, "an aimed jump against something new: %s %s told once %s, aimed at %s, now at %s %s" % [aims, stopped, hits, cat.jump.to, cat.global_position, Cat.Mode.keys()[cat.mode]])
+	expect(aims and stopped and hits.size() == 1 and (hits[0][0] as Vector3).z > 0.9 and hits[0][1] > 0.8, "an aimed jump against something new: %s %s told once %s, aimed at %s, now at %s %s" % [aims, stopped, hits, cat.jump.get("to", "nothing any more"), cat.global_position, Cat.Mode.keys()[cat.mode]])
 	await secs(0.8)
 	wall.queue_free()
 	shelf.queue_free()
