@@ -11,7 +11,7 @@ a_use 400 --auto=t_use --mods=core,gen,house,props,cat --only=bowls,claws,leaves
 a_toys1 420 --auto=t_toys --mods=core,gen,house,props,cat,goat --only=cucumber
 a_toys2 500 --auto=t_toys --mods=core,gen,house,props,cat,human,sim,goat --mind --only=toaster
 a_toys3 400 --auto=t_toys2 --mods=core,gen,house,props,cat,goat,audio --only=rug,robot,lamp
-a_toys4 400 --auto=t_toys --mods=core,gen,house,props,cat,human,sim,goat --mind --only=chair,sled,bowl,robin,gift --rides=5
+a_toys4 400 --auto=t_toys --mods=core,gen,house,props,cat,human,sim,goat --mind --only=chair,sled,bowl,robin,gift --rides=8
 a_toys5 400 --auto=t_toys2 --mods=core,gen,house,props,cat,goat,audio --only=soap,ends,hush
 a_toys6 400 --auto=t_toys2 --mods=core,gen,house,props,cat,human,sim,goat --mind --only=robin
 a_bite1 400 --auto=t_bite --mods=core,gen,house,props,cat,human,goat --mind --only=drag,tow,throw,open,hang,paper,sock

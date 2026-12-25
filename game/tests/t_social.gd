@@ -376,6 +376,7 @@ func _memory() -> void:
 
 func _robot() -> void:
 	var v := RobotVac.now
+	Blame.me.rest_until = -1.0                    # the part before may have used it up
 	mind.senses.findings.clear()
 	# a thing that lies on it, and nobody has seen how it got there
 	v.start(&"human")
@@ -430,7 +431,8 @@ func _photo() -> void:
 	for how: String in World.arg("photos", "sit,run,fall,away").split(","):
 		tricks.clear()
 		cat.teleport(spot, 0.0)
-		robin.teleport(robin.map.near(Vector3(-3.0, 0, 2.3)), 0.0)          # nearer than 1.5 m Robin pets the cat instead
+		var stands: Vector3 = robin.map.near(Vector3(-3.0, 0, 2.3))
+		robin.teleport(stands, atan2(stands.x - spot.x, stands.z - spot.z))          # nearer than 1.5 m Robin pets the cat instead
 		ph.day = 0
 		mind.love = 0.6
 		mind.patience = 0.8

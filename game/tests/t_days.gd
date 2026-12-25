@@ -54,7 +54,12 @@ func _part_mid() -> void:
 		var wrong := [] if not saved.is_empty() else ["nothing was written"]
 		if World.state != &"playing": (World.ui as Ui).go_on() if World.state != &"title" else World.set_state(&"playing")
 		var now_ := await _open()
-		for w: String in other(saved, now_): if not (w.begins_with("/ever") or w.begins_with("/wishes") or w.begins_with("/feelings")): wrong.append(w)          # what fell down while the title came up has happened, too
+		var skip: Array[String] = []
+		for i in range(3, 7): skip.append("/more/gadgets/bag/at/%d" % i)          # the paper bag lies where it lay, but an empty bag still rolls on a little
+		if DisplayServer.get_name() == "headless": skip.append("/more/replay/films")          # without a window no film has a picture, and an empty film is not kept
+		for w: String in other(saved, now_):
+			if skip.any(func(k: String) -> bool: return w.begins_with(k)): continue
+			if not (w.begins_with("/ever") or w.begins_with("/wishes") or w.begins_with("/feelings")): wrong.append(w)          # what fell down while the title came up has happened, too
 		await bot.ticks(20)
 		_undo(id)
 		await _calm()
