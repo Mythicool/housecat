@@ -1,0 +1,44 @@
+// Prepares the shaders of the game while the page still downloads.
+// Chrome on Windows translates every shader for Direct3D, 1 to 15 s each, and Godot asks for them one after the other: the page stood still for minutes.
+// Here all of them are asked for at once in a small context of their own. Chrome works on them side by side, and Godot finds the finished ones in its cache (24 Dec 2026: 12 s became 0.1 s).
+// shaders.json is made by web/shader_list.mjs from a recording in Chrome. A program that is missing or different there does no harm, the game then makes it by itself.
+
+// Godot makes a general version of every surface first (all kinds of light at once, single and for crowds) and never draws with it: what it draws is made for the lights that are there, and says DISABLE_FOG, because the browser version has no fog.
+// The general ones were the most expensive, 58 of 195 on 24 Dec 2026. Chrome gets a stand-in for them. If fog ever comes into this version, take this out.
+const spare = s => s.length > 25000 && s.includes("#define BASE_PASS\n") && !s.includes("#define DISABLE_FOG\n") && !s.includes("#define DISABLE_LIGHTING\n") && !s.includes("#define MODE_RENDER_DEPTH\n");
+{ const P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype, o = P && P.shaderSource;
+  if (o) P.shaderSource = function (shader, s) {
+    if (spare(s)) { warm.spared++; s = "#version 300 es\nprecision highp float;\n" + (this.getShaderParameter(shader, this.SHADER_TYPE) === this.VERTEX_SHADER ? "void main() { gl_Position = vec4(0.0); }\n" : "out vec4 c;\nvoid main() { c = vec4(0.5); }\n"); }
+    return o.call(this, shader, s); }; }
+
+window.warm = {
+  spared: 0,
+  all: 0, done: 0, failed: 0, seconds: 0,
+  async start(url = "shaders.json") {
+    const t = performance.now();
+    try {
+      const gl = document.createElement("canvas").getContext("webgl2"), k = gl && gl.getExtension("KHR_parallel_shader_compile");
+      if (!k) return this;                                  // Firefox: without the extension asking would block, and its cache works in another way
+      const r = await fetch(url); if (!r.ok) return this;
+      const {lines, sources, programs} = await r.json(), text = sources.map(s => s.map(i => lines[i]).join("\n"));
+      this.all = programs.length; this.keep = [gl];
+      const open = [], shaders = new Map(), shader = (type, i) => { const key = type + "," + i; let s = shaders.get(key); if (!s) { shaders.set(key, s = gl.createShader(type)); gl.shaderSource(s, text[i]); gl.compileShader(s); } return s; };
+      for (const p of programs) {
+        const o = gl.createProgram();
+        for (const [type, i] of p.s) gl.attachShader(o, shader(type, i));
+        for (const [i, name] of p.at) gl.bindAttribLocation(o, i, name);
+        if (p.tf) gl.transformFeedbackVaryings(o, p.tf[0], p.tf[1]);
+        gl.linkProgram(o); open.push(o); this.keep.push(o);
+        if (open.length % 8 === 0) await new Promise(f => setTimeout(f));
+      }
+      while (open.length) {
+        for (let i = open.length - 1; i >= 0; i--) if (gl.isContextLost() || gl.getProgramParameter(open[i], k.COMPLETION_STATUS_KHR)) { if (!gl.getProgramParameter(open[i], gl.LINK_STATUS)) this.failed++; open.splice(i, 1); this.done++; }
+        this.seconds = (performance.now() - t) / 1000;
+        if (open.length) await new Promise(f => setTimeout(f, 100));
+      }
+    } catch (e) { console.warn("shaders are not prepared: " + e); }
+    return this;
+  },
+  share() { return this.all ? this.done / this.all : 1; },
+  end() { if (this.keep) { const gl = this.keep[0]; for (const p of this.keep.slice(1)) gl.deleteProgram(p); const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); this.keep = null; } },
+};
