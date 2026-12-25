@@ -3,7 +3,7 @@ extends Node3D
 ## The lever of the toilet. Water turns round and round, and a cat has to look. Again. And again.
 ##   lever    the key "use" (from the floor the cat hops onto the rim first), or a paw that hits it. While it looks: paw = once more, groom or the stick = enough
 ##   shower   while Robin stands under the shower: COLD! COLD!
-##   geyser   something lies in it (a sock, a duck, the toilet paper): 2.8 seconds of rumbling, and then everything that is in it or on it goes to the ceiling on a column of water, and Robin comes with the plunger
+##   geyser   something lies in it (a sock, a duck, the toilet paper; what a cat drops from its mouth near the bowl goes in by itself): 2.8 seconds of rumbling, and then everything that is in it or on it goes to the ceiling on a column of water, and Robin comes with the plunger
 ## The origin is that of the toilet (BathParts.TOILET): +z points into the room, the bowl is at z = 0.36.
 ##   ToiletJoke.now   flush(by), clog(), things() (what lies in the bowl), state (STILL SPIN RUMBLE BLAST), blast()
 
@@ -40,7 +40,6 @@ var _pull := 1.0                 ## seconds since the lever went down
 var _jet := MeshInstance3D.new()
 var _jet_mat := ShaderMaterial.new()
 var _key := Lever.new()
-var _in := Into.new()
 var _wants := 0.0                ## seconds that a cat on its way up still wants the lever
 var _stare := false
 var _row := 0                    ## flushes while nobody is seen near it
@@ -100,12 +99,6 @@ class Lever extends Interact:
 		pose = &"swat"
 
 
-## Something in the mouth: in with it.
-class Into extends Interact:
-	var of: ToiletJoke
-	func can(_cat: Cat) -> bool: return false
-
-
 static func steps() -> Array:
 	return [{"at": 731, "name": "Teaching a cat to flush", "run": func() -> void:
 		var works := World.get_tree().get_first_node_in_group(&"toilet_works") as Node3D
@@ -150,6 +143,8 @@ func _ready() -> void:
 	var cat := World.cat as Cat
 	var paw := cat.get_node_or_null("Paw") as CatPaw
 	if paw: paw.swatted.connect(func(_w: Node, at: Vector3) -> void: if at.distance_to(_lever.global_transform * Vector3(-0.05, 0, 0.01)) < 0.13: flush(&"cat"))
+	var mouth := cat.get_node_or_null("Mouth") as CatMouth
+	if mouth: mouth.dropped.connect(_into)
 	Bus.spells_end.connect(func(_why: StringName) -> void: if state >= RUMBLE: calm())
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": calm())
 	plunger = Plunger.now
@@ -294,6 +289,25 @@ func things() -> Array[Prop]:
 		var q := global_transform.affine_inverse() * p.center()
 		if absf(q.x) < 0.17 and q.z > 0.17 and q.z < 0.56 and q.y > 0.18 and q.y < 0.46: l.append(p)
 	return l
+
+
+## What a cat lets go of before the bowl goes in, in a high arc: nobody would believe that it was an accident.
+func _into(p: Prop, _at: Vector3) -> void:
+	var cat := World.cat as Cat
+	if state >= RUMBLE or p.mass > 0.9 or cat.mode != Cat.Mode.GROUND: return
+	var to := to_global(BOWL + Vector3(0, 0.10, 0.0))
+	var way := (to - p.center()) * Vector3(1, 0, 1)
+	if way.length() > 0.95 or p.center().y > 0.95 or way.length() > 0.2 and way.normalized().dot(cat.ahead()) < 0.35: return
+	_lid_up()
+	var high := maxf(p.center().y, global_position.y + 0.50) + 0.16
+	var up := sqrt(2.0 * 9.8 * (high - p.center().y))
+	var time_ := up / 9.8 + sqrt(2.0 * (high - to.y) / 9.8)
+	p.linear_velocity = way / time_ + Vector3.UP * up
+	Sfx.play(&"whoosh_flip", p.center(), -9.0, 1.4)
+	await get_tree().create_timer(time_, false).timeout
+	if is_instance_valid(p) and p in things():
+		Sfx.play(&"plop", to, 3.0)
+		Grains.burst(&"splash", to, 16, 1.1)
 
 
 func clog() -> void:
