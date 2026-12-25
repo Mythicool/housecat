@@ -48,7 +48,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | H2 | The picture shows the joke: camera, papers, effects | `cat_camera.gd`, `hud.gd`, `run_strip.gd` | P2 | built, 11 to 13 of 17 acts reach the aim (`t_frame`), table in `docs/briefs/H2.md` |
 | H3 | Small things, big trouble: paper bag, sticky label, bubble wrap | `src/goat/gadgets` | - | built, `t_gadgets` has three red checks (J4) |
 | H4 | Robin has only two hands, the house remembers | `src/goat/social` | P3 | built, `t_social` |
-| H5 | Visitors: the plumber, the guest who is no cat person | `src/goat/visitors` | H1 | half done, 25 Dec: all code is written, both bodies are proven, no visit has been tested or seen. NOT in the start list yet. Go on with STATE in `docs/briefs/H5.md` |
+| H5 | Visitors: the plumber, the guest who is no cat person | `src/goat/visitors` | H1 | done, 25 Dec: both visits play from the bell to the goodbye in the normal game, `t_visitors` green with all parts. What is weak: STATE in `docs/briefs/H5.md` |
 | H6 | The porch: deep snow, the snowball cat, Gerald the snowman, ice in tune, Robin with the shovel, the ski jump | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | done 25 Dec, `t_porch` 195 checks. Open: the magpie |
 | H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | built, all four parts, `t_replay` (see STATE of the brief) |
 | H8 | The office: printer and video call | `src/goat/office` | - | built, both parts, `t_office` (see STATE of the brief) |

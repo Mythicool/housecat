@@ -1,5 +1,13 @@
 # Diary (newest first)
 
+## 2026-12-25, H5 · The bell rings: Pat the plumber, and Alex, who is no cat person
+- Both visits are in the normal game (`"visitors"` in `PARTS`). Played there from the bell to the goodbye: the plumber 196 s, the guest 200 s. They come as the special event of a day (`Director`).
+- Repaired: Pat lay the wrong way round and his boots were below the floor. No cat fitted on the lap of Alex, because the upright collision shape of the legs stood in it. The hands of Alex never went up. Robin tiptoed 40 s to bring the tea. A visit that was broken off in the second when the door opened left it open. Pat gave points for his own wrench.
+- Repaired after looking at the sheets: the brown band below the black hair (the skin shader lets 5 % of the skin through its paint), the red cloth lay under the runner, the jet was a few splinters and is a white beam now, the note of the guest lay under the book.
+- Tests on the HP: all 13 parts of `t_visitors`, `t_boot --ui --mind`, `t_sim day,save`, `t_visitor`, `t_human_motion`, `t_exit`, pairs of `t_chaos` with both visitors as the first state and as the second. `begin(kind, &"there")` puts a visitor to work at once, for tests.
+- Speed at 2560x1440 (QUIET, before the new jet): kitchen 125 pictures per second without him, 103 with him. 153 us of scripts in a tick.
+- Red, not from here: `t_mind` "the bowl is filled at eight o'clock" and "breakfast before dawn". Green in `6fa9fa8~1`, red in `6fa9fa8` (see `docs/reviews/open_faults.md`). `t_exit` ends with RESULT ok, but in 2 of 6 runs the program crashes while it closes, with and without the visitors.
+
 ## 2026-12-25, H6b the porch, second half
 - Every ride of the snowball now reaches the kitchen (25 of 25, before 2 of 3). It burst at its own cat, and the wind blew it into the coffee table.
 - Gerald the snowman wears Robin's scarf. His nose fits into a mouth, Robin gets it back as a present. Who jumps through him leaves a hole with ears and a tail, a moment later his head falls off, rolls, and melts in the warm room.
