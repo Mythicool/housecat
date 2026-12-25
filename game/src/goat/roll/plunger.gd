@@ -17,7 +17,7 @@ var _free := 0.0                 ## seconds until it can stick again
 var _swing := 0.0
 var _swing_v := 0.0
 var _taken := false
-var _rob := 0.0
+var _was := Vector3.ZERO         ## its speed one tick ago
 
 
 static func steps() -> Array:
@@ -39,7 +39,7 @@ func _ready() -> void:
 	prop = Props.make(&"plunger", Transform3D(Basis(Vector3.UP, 0.4), PLACE))
 	prop.home = prop.global_transform
 	prop.body_entered.connect(_meets)
-	set_physics_process(false)
+	prop.sleeping_state_changed.connect(func() -> void: if not prop.sleeping: set_physics_process(true))
 	var paw := World.cat.get_node_or_null("Paw") as CatPaw if World.cat else null
 	if paw: paw.swatted.connect(func(what: Node, at: Vector3) -> void: if stuck and (what == prop or at.distance_to(prop.center()) < 0.2): let_go((prop.center() - World.cat.global_position).normalized() * 1.5))
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": put_down(PLACE))
@@ -48,15 +48,15 @@ func _ready() -> void:
 
 func _meets(what: Node) -> void:
 	if stuck or _taken or prop.carried or Props.now() < _free or not what is Node3D or what is Cat or what is Prop and (what as Prop).mass < 0.6: return
-	var fast := prop._v.length()
+	var fast := _was.length()
 	var down := -prop.global_basis.y
-	if fast < STICKS or prop._v.normalized().dot(down) < 0.15: return
+	if fast < STICKS or _was.normalized().dot(down) < 0.15: return
 	var from := prop.global_transform * Vector3(0, 0.10, 0)
 	var space := prop.get_world_3d().direct_space_state
 	var q := PhysicsRayQueryParameters3D.create(from, from + down * 0.22, World.SOLID | World.L_PROPS | World.L_HUMAN, [prop.get_rid()])
 	var h := space.intersect_ray(q)
 	if h.is_empty(): 
-		q.to = from + prop._v.normalized() * 0.22
+		q.to = from + _was.normalized() * 0.22
 		h = space.intersect_ray(q)
 	if h.is_empty() or h.collider is Cat: return
 	stick.call_deferred(h.collider, h.position, h.normal)
@@ -85,7 +85,6 @@ func let_go(push := Vector3.ZERO) -> void:
 	if stuck == null: return
 	stuck = null
 	_free = Props.now() + 0.5
-	set_physics_process(false)
 	if not is_instance_valid(prop): return
 	prop.freeze = false
 	prop.linear_velocity = push + prop.global_basis.y * 1.2 + Vector3.UP * 0.5
@@ -95,8 +94,12 @@ func let_go(push := Vector3.ZERO) -> void:
 
 ## It goes along with what it sticks to, and its handle swings for a while.
 func _physics_process(dt: float) -> void:
-	if stuck == null or not is_instance_valid(prop):
+	if not is_instance_valid(prop):
 		set_physics_process(false)
+		return
+	if stuck == null:
+		_was = prop.linear_velocity                      # a hit is told only when the speed is gone
+		if prop.sleeping or prop.freeze: set_physics_process(false)
 		return
 	if not is_instance_valid(stuck) or not stuck.is_inside_tree() or prop.carried:
 		stuck = null
@@ -149,4 +152,5 @@ func put_down(p: Vector3) -> void:
 	prop.reset_physics_interpolation()
 	prop.start_again()
 	prop.freeze = false
+	set_physics_process(true)
 	Props.follow_room(prop)
