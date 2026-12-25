@@ -389,8 +389,19 @@ func _film() -> void:
 	await film.series("g13_catch_before", 4, 8)
 	hunt._catch(hunt.things[0], cat)
 	await film.series("g13_catch", 8, 3)
+	for i in 7:
+		hunt._catch(hunt.things[0], cat)
+		await secs(0.2)
+	await snap("g13_paper", 1280)
 	hunt.stop()
-	if robin() == null: return
+
+
+## Robin at the wall, from the side that has room for an eye.
+func _filmrobin() -> void:
+	var film := CatFilm.new(self)
+	var w := bare(&"hall")
+	var ring: WallRing = w[0]
+	var x: float = w[1]
 	robin().stop()
 	robin().teleport(Vector3(1.4, 0.0, 1.6), 0.0)
 	hunt.rest = 0.0
@@ -400,6 +411,15 @@ func _film() -> void:
 	hunt._asked = 0.0
 	await until(func() -> bool: return said.any(func(s: String) -> bool: return s.contains("WALL")), 40.0)
 	await secs(1.0)
-	var at := robin().global_position
-	await film.series("g13_robin", 8, 24, [at + Vector3(1.5, 0.35, 1.7), at + Vector3.UP * 1.0, 60.0])
+	var chest := robin().global_position + Vector3.UP * 1.15
+	var eye := chest + Vector3.BACK
+	var most := 0.0
+	for i in 16:
+		var way := Vector3(1.9, -0.35, 0.0).rotated(Vector3.UP, TAU * i / 16.0)
+		var h := World.ray(chest, chest + way, World.SOLID)
+		var free := way.length() if h.is_empty() else chest.distance_to(h.position)
+		if free <= most + 0.05: continue
+		most = free
+		eye = chest + way.normalized() * (free - 0.12)
+	await film.series("g13_robin", 12, 20, [eye, chest, 66.0])
 	hunt.stop()
