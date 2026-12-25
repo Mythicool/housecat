@@ -50,25 +50,19 @@ void fragment() {
 	vec3 d = normalize(look);
 	float down = max(-d.y, 0.10);
 	vec2 slide = d.xz / down * tall;                       // way over the rug while the line of sight goes through the whole pile
-	int steps = int(mix(16.0, 7.0, clamp(down * 1.6 + lod * 0.12, 0.0, 1.0)));
-	float each = 1.0 / float(steps);
-	float h = 1.0, was_h = 1.0, was_a = 0.0;
+	float h = 1.0, a_ = 0.0, was_h = 1.0, was_a = 0.0, open_ = 1.0;
 	vec2 q = UV;
-	vec4 c = vec4(0.0);
-	for (int i = 0; i < steps; i++) {
-		h = 1.0 - (float(i) + 0.35) * each;
+	for (int i = 0; i < 9; i++) {                          // browser: always nine looks and no way out of the loop, that is translated much faster
+		was_h = mix(was_h, h, open_);
+		was_a = mix(was_a, a_, open_);
+		h = mix(h, 1.0 - (float(i) + 0.35) / 9.0, open_);
 		q = UV + slide * (1.0 - h) - lie * h * h * tall * 0.75;
-		c = web_lin4(textureLod(tex_col, q / tile, lod));
-		if (c.a >= h) break;
-		was_h = h;
-		was_a = c.a;
+		a_ = mix(a_, textureLod(tex_col, q / tile, lod).a, open_);
+		open_ *= step(a_, h);
 	}
-	if (c.a >= h && was_h > h) {                           // between the last two looks: where the line crosses the slope of the wool
-		float f = clamp((was_h - was_a) / max((was_h - was_a) + (c.a - h), 1e-4), 0.0, 1.0);
-		h = mix(was_h, h, f);
-		q = UV + slide * (1.0 - h) - lie * h * h * tall * 0.75;
-		c = web_lin4(textureLod(tex_col, q / tile, lod));
-	}
+	h = mix(was_h, h, clamp((was_h - was_a) / max((was_h - was_a) + (a_ - h), 1e-4), 0.0, 1.0));          // between the last two looks: where the line crosses the slope of the wool
+	q = UV + slide * (1.0 - h) - lie * h * h * tall * 0.75;
+	vec4 c = web_lin4(textureLod(tex_col, q / tile, lod));
 	if (max(abs(q.x) - size.x * 0.5, abs(q.y) - size.y * 0.5) > 0.004) discard;
 	vec3 hit = VERTEX - VIEW * (1.0 - h) * tall / down;
 	vec4 clip = PROJECTION_MATRIX * vec4(hit, 1.0);

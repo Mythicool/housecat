@@ -50,14 +50,12 @@ void fragment() {
 	hurt = 0.0;
 	float tear = 0.0;                         // a cut down to the dark cloth below
 	for (int i = 0; i < 4; i++) {
-		if (claw[i].w <= 0.0) continue;
 		vec3 d = (place - claw[i].xyz) / vec3(0.085, 0.17, 0.085);
-		float near = 1.0 - smoothstep(0.25, 1.0, length(d));
-		if (near <= 0.0) continue;
+		float near = (1.0 - smoothstep(0.25, 1.0, length(d))) * step(0.0001, claw[i].w);
 		// claws pull downwards: long upright scratches that start and end at different heights
 		float side = (place.x * claw_way[i] + place.z) * 1.9;
-		float s = texture(tex_relief, vec2(side * 1.3, place.y * 0.16 + 0.3 * claw[i].x)).x;
-		float f = texture(tex_relief, vec2(side * 4.1, place.y * 0.5)).y;
+		float s = textureLod(tex_relief, vec2(side * 1.3, place.y * 0.16 + 0.3 * claw[i].x), 1.0).x;
+		float f = textureLod(tex_relief, vec2(side * 4.1, place.y * 0.5), 1.0).y;
 		float worn = smoothstep(0.62 - 0.30 * claw[i].w * near, 0.72, s * 0.75 + f * 0.40 * near) * smoothstep(0.0, 0.35, near);
 		// single claws: four side by side, a finger apart, pulled down again and again at slightly different places
 		float lane = side * 50.0 + 0.30 * sin(place.y * 9.0 + 3.0 * claw[i].x) + 0.10 * sin(place.y * 47.0);

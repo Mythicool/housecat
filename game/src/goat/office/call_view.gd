@@ -74,7 +74,8 @@ func tick(dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	if _env == null and World.light:
 		_env = World.light.env.duplicate() as Environment
-		for p: String in ["ssao_enabled", "ssr_enabled", "glow_enabled", "volumetric_fog_enabled", "adjustment_enabled"]: _env.set(p, false)
+		for p: String in ["ssao_enabled", "ssr_enabled", "glow_enabled", "volumetric_fog_enabled"]: _env.set(p, false)
+		_env.adjustment_enabled = World.web          # see pet_eye.gd
 		_cam.environment = _env
 	if _env:
 		var l: float = World.light.bounce.brightness(LENS + Vector3(0, 0, 0.3), Vector3.BACK)

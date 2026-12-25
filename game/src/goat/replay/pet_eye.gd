@@ -81,7 +81,7 @@ func _environment() -> Environment:
 	e.ssr_enabled = false
 	e.glow_enabled = false
 	e.volumetric_fog_enabled = false
-	e.adjustment_enabled = false
+	e.adjustment_enabled = World.web          # browser: with it the picture is finished in a step of its own as in the big view. Without it every material needs a second shader
 	return e
 
 
