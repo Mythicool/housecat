@@ -98,10 +98,12 @@ class Turns:
 
     def taken(self, place):
         d = os.path.join(self.dir, place)
-        if not os.path.isdir(d):
-            return False
         pid = read(os.path.join(d, "win"))      # places of older versions have no such file, the script looks after them
-        if pid and not born(pid):
+        try:
+            made = os.path.getmtime(d)
+        except OSError:
+            return os.path.isdir(d)
+        if pid and not 0 < born(pid) <= made + 2:      # the owner is gone, or Windows has given its number to a younger program
             shutil.rmtree(d, ignore_errors=True)
             return os.path.isdir(d)
         return True
@@ -118,7 +120,11 @@ class Turns:
             p = t.split("_")
             if len(p) != 3 or p[1] != kind or t == ticket or (p[0], p[2]) > (arrival, ticket.split("_")[2]):
                 continue
-            if born(p[2]):
+            try:
+                made = os.path.getmtime(os.path.join(self.line, t))
+            except OSError:
+                continue
+            if 0 < born(p[2]) <= made + 2:      # the same again: a younger program with this number is not the one that waits
                 n += 1
             else:
                 self.drop(t)
@@ -196,9 +202,12 @@ def main():
                 if q.take(p, need, pid, win, kind == "bench"):
                     q.drop(ticket)
                     if p == "quiet":
-                        while q.tests() and born(win):
-                            time.sleep(0.5)
-                        time.sleep(2)
+                        while born(win):
+                            while q.tests() and born(win):
+                                time.sleep(0.5)
+                            time.sleep(2)
+                            if not q.tests():      # one that had looked just before may have begun meanwhile
+                                break
                     print(p, flush=True)
                     return
             why = "all places are taken"
