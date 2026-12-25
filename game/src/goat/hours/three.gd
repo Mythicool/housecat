@@ -95,6 +95,7 @@ func _on_fell(p: Node, _speed: float, by_cat: bool) -> void:
 
 func start(reason: StringName) -> void:
 	if on or World.state != &"playing" or World.light == null: return
+	if World.sim: for id in ENDS: if World.sim.director.is_on(id): return        # what ends it does not let it begin either
 	on = true
 	why = reason
 	starts += 1

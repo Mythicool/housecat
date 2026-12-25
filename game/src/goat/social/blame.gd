@@ -40,6 +40,10 @@ func _init() -> void:
 func _ready() -> void:
 	Social.keep("blame", self)
 	Bus.cat_did.connect(_on_cat_did)
+	var paw := World.cat.get_node_or_null(^"Paw") as CatPaw
+	if paw:
+		paw.swatted.connect(func(p: Node, _at: Vector3) -> void: _on_cat_did(&"drop", p))
+		paw.pushing.connect(func(p: Node, _seconds: float) -> void: _on_cat_did(&"drop", p))
 	Bus.spells_end.connect(func(_why: StringName) -> void: _let_go())
 
 
@@ -103,7 +107,7 @@ func _physics_process(dt: float) -> void:
 	var r := World.human as Human
 	if r == null or not _free() or not r.sees(v, 6.0): return
 	for p in rides:
-		if p.who != &"cat" and p.home.origin.distance_to(p.global_position) < 0.6: continue
+		if p.who != &"cat" and p.home.origin.distance_to(p.global_position) < 0.6 or p.get_meta(&"blamed", -1.0) == p.who_time: continue        # each deed once
 		if p.who == &"cat" and r.mind.senses.seen and Props.now() - p.who_time < 1.0 or p.is_toy and p.kind != &"sock": witnessed[p.get_instance_id()] = Props.now()
 		if witnessed.has(p.get_instance_id()) or float(_rode[p.get_instance_id()]) < 0.8: continue
 		r.mind.want(&"blame_robot", HumanMind.REACT, p, 4.0)
@@ -174,6 +178,7 @@ func _play(s: MindScene) -> void:
 	await Social.tell(s, TALK[talks % TALK.size()], &"scold")
 	if s.over: return
 	talks += 1
+	if is_instance_valid(thing) and thing is Prop: thing.set_meta(&"blamed", (thing as Prop).who_time)
 	rest_until = Props.now() + REST
 	Bus.trick.emit(&"blame", "It was like that", 40, v.global_position)
 	Bus.moment.emit(0.3, v.global_position)

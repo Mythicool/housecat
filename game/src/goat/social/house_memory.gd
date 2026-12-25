@@ -8,6 +8,7 @@ extends Node
 ## At most one of each. They come at half past six, as soon as nobody looks, and go the next morning.
 
 const KEYS := ["mug", "vase", "drawer", "counter"]
+const SIGNS := {"mug": ^"Putty", "vase": ^"Scarf", "drawer": ^"Tape"}      ## the node by which one sees that it still holds
 const TABLE := Vector3(-1.24, 0.415, 1.20)           ## the middle of the coffee table
 const LONG := 4.0                                    ## seconds on the counter that count
 const NO := [30, 45, 60, 100]
@@ -157,8 +158,13 @@ func _put(k: String, d: Dictionary) -> Node:
 			if not _hidden(TABLE): return null
 			var at: Variant = free_top(TABLE, 0.07)
 			if at == null: return null
+			var old: Prop = null                 # it is the same mug, wherever it lies: moved and not copied
 			for p in Props.all:
-				if is_instance_valid(p) and p.kind == &"mug" and p.title == d.title and p.rests() and p.claimed_by == &"" and Plan.room_at(p.global_position) == &"living" and _hidden(p.global_position): Secrets.away(p)
+				if not is_instance_valid(p) or p.is_queued_for_deletion() or p.kind != &"mug" or p.is_broken or p.title != d.title or _color(p) != str(d.color): continue
+				if old == null or p.global_position.distance_squared_to(TABLE) < old.global_position.distance_squared_to(TABLE): old = p
+			if old:
+				if old.carried or not old.rests() or old.claimed_by != &"" or not _hidden(old.global_position): return null
+				Secrets.away(old)
 			var m := Props.make(&"mug", Transform3D(Basis(Vector3.UP, 0.7), at), {"color": Color(str(d.color)), "title": d.title, "worth": 25})
 			m.add_child(Putty.new())
 			return m
@@ -187,8 +193,7 @@ func _put(k: String, d: Dictionary) -> Node:
 		"counter":
 			var p := Vector3(d.at[0], d.at[1], d.at[2])
 			if not _hidden(p): return null
-			var c := NoCard.stand(p, int(d.level))
-			return c if c else self
+			return NoCard.stand(p, int(d.level))         # null: something stands there now, it comes later
 	return self
 
 
@@ -286,7 +291,11 @@ static func _no_pushed(s: MindScene) -> void:
 
 # --- the saved life ---
 
-func pack() -> Dictionary: return {"today": today, "stands": stands, "level": level, "pushed": pushed, "told": told}
+func pack() -> Dictionary:
+	var still := stands.duplicate(true)          # what the cat has got rid of does not come back with the saved life
+	for k: String in SIGNS:
+		if things.has(k) and (not is_instance_valid(things[k]) or not (things[k] as Node).has_node(SIGNS[k])): still.erase(k)
+	return {"today": today, "stands": still, "level": level, "pushed": pushed, "told": told}
 
 
 func unpack(d: Dictionary) -> void:

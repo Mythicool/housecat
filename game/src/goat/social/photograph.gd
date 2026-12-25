@@ -90,7 +90,7 @@ func warm_up() -> void:
 
 # --- the saved life ---
 
-func pack() -> Dictionary: return {"photos": photos, "day": day}
+func pack() -> Dictionary: return {"photos": photos, "day": day if left < 0.0 and not _busy else 0}          # saved while it counts: Robin tries it once more
 
 
 func unpack(d: Dictionary) -> void:
@@ -243,9 +243,9 @@ func _click(bright: float) -> Image:
 		_light.light_energy = bright
 		_light.visible = true
 	_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-	await RenderingServer.frame_post_draw
+	await World.drawn()
 	if not is_inside_tree(): return null
-	await RenderingServer.frame_post_draw
+	await World.drawn()
 	_light.visible = false
 	_busy = false
 	var i := _view.get_texture().get_image() if DisplayServer.get_name() != "headless" else null

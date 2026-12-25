@@ -173,6 +173,11 @@ func _arrive() -> void:
 	if not is_instance_valid(what):
 		c.look(&"can", {})
 		return
+	var fresh: Variant = place_by(what)          # a door, a hand or Robin may stand there by now
+	if fresh == null:
+		c.look(&"can", {})
+		return
+	_to = fresh
 	var from := c.global_transform
 	if c.mode == Cat.Mode.RIDE:
 		if is_instance_valid(c.stunt.on) and c.stunt.on.has_method(&"get_off"): c.stunt.on.call(&"get_off", c)
