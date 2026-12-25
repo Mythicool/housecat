@@ -39,6 +39,7 @@ var _asked := false
 
 func _init() -> void:
 	_rd = RenderingServer.get_rendering_device()
+	if _rd == null: return                       # a test without a window: nobody sees the light
 	_pipes.resize(4)
 	var job := WorkerThreadPool.add_group_task(func(m: int) -> void: _pipes[m] = _translate(m), 4, -1, true, "bounce light")
 	WorkerThreadPool.wait_for_group_task_completion(job)
@@ -80,6 +81,7 @@ static func _translate(mode: int) -> Array:
 # =====================================================================  the rough copy of the house
 ## Reads all boxes again and fills the whole field. Call it when furniture was added or removed (World.light.refresh()).
 func gather() -> void:
+	if _rd == null: return
 	_nodes.clear()
 	for n: Node3D in World.get_tree().get_nodes_in_group("gi"): _nodes.append([n, n.global_transform])
 	boxes = _nodes.size()
@@ -149,7 +151,7 @@ func _watch() -> void:
 # =====================================================================  every frame
 ## sun, sky: linear light. lamps: Array of [place, light (linear colour * energy), reach]
 func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down: Vector3, lamps: Array) -> void:
-	if _nodes.is_empty() or paused: return
+	if _nodes.is_empty() or paused or _rd == null: return
 	_watch()
 	if _sets.is_empty(): _make_sets()
 	var d := PackedFloat32Array()
@@ -233,6 +235,7 @@ func close() -> void:
 # =====================================================================  for the exposure
 ## How bright it is for an eye at p that looks along ahead: the whole room and what lies in front of it. 0: not known yet, -1: p is outside.
 func brightness(p: Vector3, ahead: Vector3) -> float:
+	if _rd == null: return 0.0
 	if not _asked and _frame % 4 == 0:
 		var e := _rd.texture_get_data_async(_tex.g, 0, func(d: PackedByteArray) -> void:
 			_seen = d

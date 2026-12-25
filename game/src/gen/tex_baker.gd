@@ -140,6 +140,7 @@ static func _translate(name: StringName, src: String) -> void:
 static func translate_text(name: String, src: String) -> Array:
 	DirAccess.make_dir_recursive_absolute(CACHE)
 	var rd := RenderingServer.get_rendering_device()
+	if rd == null: return []                     # a test without a window: nothing is drawn
 	var t0 := Time.get_ticks_msec()
 	var file := CACHE + "%s_%s.program" % [name, (src + Engine.get_version_info().string).md5_text().left(12)]
 	var spv := kept(file)
