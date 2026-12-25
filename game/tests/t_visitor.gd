@@ -7,6 +7,7 @@ extends CatBench
 ##   night    from the title to the next morning with keys only, as a person does it (all modules, --ui --mind --title --evening, no --mods). --thief: also steals the cap
 ##   cap sack list present snack    what the cat can do with him while he works, and what he leaves      charms   every bell once beside him
 ##   seams    limp, carried, a bang in the middle of the chase, power cut
+##   kept     left, saved, robbed or slept in the wrong moment: nothing is lost
 ##   morning  Robin before the presents (--mind)      broken   ended in every stage by everything      save   a life remembers      cost   nothing while he is not there
 ## TAG=h1 bash tools/gd.sh 200 --resolution 320x180 -- --auto=t_visitor --only=chimney,pull --mods=core,gen,house,props,cat,human,sim,goat       --film makes sheets at 1280x720
 
@@ -499,6 +500,49 @@ func _seams() -> void:
 	expect(is_instance_valid(n.jokes.cap), "he went home without his cap, and a saved life knows it")
 	expect(await until(func() -> bool: return not (World.sim as Sim).director.is_on(&"power_cut"), 90.0), "the light comes back")
 	World.clock.running = false
+
+
+## The nine findings of Codex (docs/reviews/round_four_codex_H1.md): nobody loses anything, whatever comes between.
+func _kept() -> void:
+	await stand(n._hearth(0.5, 2.4), n._flue(0.4))
+	await to_stage(&"stuck")
+	Bus.spells_end.emit(&"title")
+	expect(not n.is_on() and n.night == -1 and not n.morning_due, "the game is left while he hangs there: he comes again (night %d)" % n.night)
+	await to_stage(&"stuck")
+	await ticks(30)
+	cat.acts.rest = &"sleep"
+	Bus.spells_end.emit(&"sleep")
+	await ticks(60)
+	expect(n.is_on() and cat.acts.rest != &"sleep" and cat.pose != &"sleep", "nobody sleeps beside two boots that kick (%s)" % cat.pose)
+	await to_work([&"list", &"gift"])
+	await ticks(30)
+	var d: Dictionary = JSON.parse_string(JSON.stringify(n.pack()))
+	n.unpack({})
+	n.unpack(d)
+	expect(n.gave.size() == 3 and n.jokes.gift_kind == "hat" and n.boot_at is Transform3D, "saved at work: %d presents, a parcel for the cat ('%s'), a boot (%s)" % [n.gave.size(), n.jokes.gift_kind, n.boot_at is Transform3D])
+	await to_work([&"list", &"gift"])
+	n.jokes.steal()
+	await until(func() -> bool: return n.stage == &"chase", 3.0)
+	d = JSON.parse_string(JSON.stringify(n.pack()))
+	n.unpack({})
+	n.unpack(d)
+	expect(is_instance_valid(n.jokes.cap), "saved in the chase: the cap is still there")
+	await to_work([&"snack", &"list"])
+	expect(await until(func() -> bool: return is_instance_valid(n.he.held("l")), 40.0), "he holds something to eat")
+	var bite := n.he.held("l") as Prop
+	n.jokes.steal()
+	await until(func() -> bool: return n.stage == &"chase", 3.0)
+	await ticks(30)
+	expect(not is_instance_valid(bite) or not bite.carried and not bite.freeze, "the cap is stolen in the middle of a bite: the biscuit falls")
+	await to_work([&"sack"])
+	expect(await until(func() -> bool: return n.stage == &"away" and n._on_back, 60.0), "he takes the sack on his back")
+	cat.teleport(n.sack.global_position, 0.0)
+	cat.ride(n.jokes._seat, Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO), &"sit")
+	var saved := cat.rescues
+	expect(await until(func() -> bool: return n.stage == &"cork", 60.0), "he goes with a cat in the sack")
+	await ticks(60)
+	expect(cat.rescues == saved and cat.mode != Cat.Mode.RIDE and cat.global_position.x > n._hearth(0, 0.3).x, "the cat stays in the room (%s, %s)" % [Cat.Mode.keys()[cat.mode], cat.global_position.snappedf(0.1)])
+	expect(n.gave.size() == 3, "he had no time for them, and three presents lie there: %d" % n.gave.size())
 
 
 func _save() -> void:

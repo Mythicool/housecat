@@ -23,6 +23,9 @@ static func night(s: MindScene) -> void:
 	done = false
 	leaves = false
 	if not s.human.motion.face.asleep:
+		await s.empty_hands()                    # a cat on the arm would keep him away the whole night
+		if s.over: return
+		if s.human.hands.cat_on_arm: s.human.hands.free_cat()
 		if _night() and not _night().is_on(): await _evening(s)
 		if s.over: return
 		await s.use(&"bed", &"tired")

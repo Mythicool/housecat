@@ -4,6 +4,7 @@ extends RefCounted
 ##   VisitorNight.now.jokes      thief: the cap is away and he wants it back      cap: the Prop      was_good()   the end of the list
 
 const CHASE := 26.0              ## seconds, then he gives up
+const GIFT_SPOT := Vector3(-2.2, 0.0, 3.3)          ## when he had no time to lay it down himself
 const TOYS := [&"ball", &"spring", &"toy_mouse", &"yarn_ball", &"coin"]
 
 var n: VisitorNight
@@ -16,6 +17,7 @@ var list: VisitorList
 var torn := false                ## the cat ran away with the list
 var gift: Prop                   ## a parcel for the cat, or a lump of coal
 var gift_kind := ""              ## "hat", "coal", "" when nothing is there or it was opened
+var gift_done := false           ## in this night the cat has got something
 var dressed := false             ## it has opened the parcel in this night. Robin has not seen the cap yet
 var _seat: SackSeat
 var _wall: StaticBody3D            ## the sack for paws and for the camera
@@ -39,6 +41,7 @@ func _init(of: VisitorNight) -> void:
 func begin() -> void:
 	thief = false
 	cap_back = false
+	gift_done = false
 	brought = false
 	torn = false
 	ate = 0
@@ -55,6 +58,9 @@ func finish() -> void:
 	thief = false
 	_get_out(Vector3.ZERO)
 	drop_list()
+
+
+func what_gift() -> String: return "hat" if was_good() else "coal"
 
 
 func was_good() -> bool: return cap_back or brought or n.shushed <= 3 and ate == 0 and not torn and not thief
@@ -381,7 +387,9 @@ func snack(r: int) -> bool:
 			if b == null: break                      # a cat was faster
 			he.hands.grab(0, b)
 			he.reach("l", he.mouth, &"up")
-			if not await n.step(0.75, r): return false
+			if not await n.step(0.75, r):
+				if is_instance_valid(he) and he.held("l") == b: he.hands.let_fall(0)
+				return false
 			if he.held("l") == b: he.hands.let_fall(0)
 			Grains.burst(&"crumbs", he.mouth.global_position, 10, 0.4)
 			Secrets.away(b)
@@ -406,10 +414,14 @@ func _milk(r: int) -> bool:
 	var home := g.global_transform
 	he.hands.grab(0, g)
 	he.reach("l", he.mouth, &"side")
-	if not await n.step(0.8, r): return false
-	Sfx.play(&"lap", he.mouth.global_position, 2.0, 0.6)
-	g.empty()
-	if not await n.step(0.9, r): return false
+	var drank := await n.step(0.8, r)
+	if drank:
+		Sfx.play(&"lap", he.mouth.global_position, 2.0, 0.6)
+		g.empty()
+		drank = await n.step(0.9, r)
+	if not drank:                                # a glass that nobody lets go would hang in the air for ever
+		if is_instance_valid(he) and he.held("l") == g: he.hands.let_fall(0)
+		return false
 	var ok: bool = await n.order(he.put_down.bind("l", home), r, 6.0)
 	if not ok and is_instance_valid(he) and he.held("l") == g: he.hands.let_fall(0)
 	return n._may(r)
@@ -560,6 +572,7 @@ func give(r: int) -> bool:
 
 func lay_gift(what: String, at: Vector3) -> void:
 	if is_instance_valid(gift): Secrets.away(gift)
+	gift_done = true
 	gift_kind = what
 	gift = VisitorThings.present(Transform3D(Basis(Vector3.UP, 0.4), at), 3) if what == "hat" else VisitorThings.coal(Transform3D(Basis(), at + Vector3.UP * 0.035))
 	gift.who = &""
@@ -661,7 +674,8 @@ func dot(r: int) -> bool:
 func pack() -> Dictionary:
 	var d := {}
 	if gift_kind != "" and is_instance_valid(gift): d.gift = [gift_kind, gift.global_position.x, gift.global_position.y, gift.global_position.z]
-	if is_instance_valid(cap) and not (n.is_on() and thief): d.cap = [cap.global_position.x, cap.global_position.y, cap.global_position.z]          # he went home without it
+	elif n.is_on() and not gift_done and n.stage not in [&"sky", &"stuck", &"out"]: d.gift = [what_gift(), GIFT_SPOT.x, GIFT_SPOT.y, GIFT_SPOT.z]
+	if is_instance_valid(cap): d.cap = [cap.global_position.x, cap.global_position.y, cap.global_position.z]          # he went home without it
 	return d
 
 

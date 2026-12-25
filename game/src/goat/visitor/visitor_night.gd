@@ -363,6 +363,7 @@ func _working(r: int) -> void:
 	_go(&"away")
 	await _away(r)
 	if r != _run: return
+	_all_presents()                              # somebody kept him from his work. He has done it all the same
 	_go(&"cork")
 	await _cork(r)
 	if r != _run: return
@@ -1212,6 +1213,7 @@ func _away(r: int) -> void:
 
 ## The sack goes first, into the dark.
 func _put_sack_away() -> void:
+	if jokes.in_sack(): jokes._get_out(_out_way() * 1.8 + Vector3.UP * 2.6)          # no cat goes through bricks
 	_on_back = false
 	if is_instance_valid(he):
 		var hold := he.get_node_or_null(^"SackHand")
@@ -1345,15 +1347,25 @@ func _finish() -> void:
 	beat.emit()
 
 
+func _all_presents() -> void: for nr in range(gave.size(), 3): gave.append(VisitorThings.present(Transform3D(Basis(Vector3.UP, 0.5 + nr * 1.1), SPOTS[nr]), nr))
+
+
 ## Broken off in the middle: he is up the chimney, however he did it, and the presents lie there.
 func go_away(why: StringName) -> void:
 	if not is_on(): return
 	var was := stage
 	var at := he.global_position + Vector3.UP * 0.7 if is_instance_valid(he) else _flue(0.4)
 	var seen := why != &"unpack"
+	var what := jokes.what_gift()
 	_finish()
-	if was in [&"shh", &"work", &"hide", &"away", &"cork", &"chase"] or why == &"morning":
-		for nr in range(gave.size(), 3): gave.append(VisitorThings.present(Transform3D(Basis(Vector3.UP, 0.5 + nr * 1.1), SPOTS[nr]), nr))
+	if was in [&"shh", &"work", &"hide", &"away", &"cork", &"chase"] or why in [&"morning", &"late"]:
+		_all_presents()
+		if not jokes.gift_done and seen: jokes.lay_gift(what, VisitorJokes.GIFT_SPOT)
+	elif seen:                                   # he was not really here yet: he comes again
+		night = -1
+		date = ""
+		morning_due = false
+		tells = false
 	if was in [&"shh", &"work", &"hide", &"away", &"chase"] and seen:
 		Soot.puff(at, 0.9)
 		Sfx.play(&"soot_puff", at, 4.0)
@@ -1364,7 +1376,9 @@ func go_away(why: StringName) -> void:
 
 func _on_end(why: StringName) -> void:
 	if why == &"paused" or not is_on(): return               # a pause is only a pause: he holds his breath
-	if why == &"sleep" and stage in [&"sky", &"stuck"]: return       # the bells wake it
+	if why == &"sleep" and stage in [&"sky", &"stuck"]:              # the bells wake it, or two boots against the bricks
+		_wake_cat.call_deferred()
+		return
 	if why == &"carried": return
 	go_away(why)
 
@@ -1445,6 +1459,9 @@ func pack() -> Dictionary:
 	for p in gave: if is_instance_valid(p) and not p.is_broken: d.presents.append([p.global_position.x, p.global_position.y, p.global_position.z, p.global_basis.get_euler().y])
 	if is_on() and stage not in [&"sky", &"stuck", &"out"]:
 		for nr in range(gave.size(), 3): d.presents.append([SPOTS[nr].x, 0.0, SPOTS[nr].z, 0.5 + nr * 1.1])
+		if d.boot == null:
+			var at := _hearth(-0.30, 1.16)
+			d.boot = [at.x, at.y, at.z, fire.global_rotation.y + 0.5]
 	elif is_on():                                # he was not here yet: he comes again when this life goes on
 		d.night = -1
 		d.date = ""
