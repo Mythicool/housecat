@@ -32,13 +32,13 @@ void fragment() {
 	if (it.z < 0.5) {
 		float legs = sin(p.x * 15.0 - t * 41.0 + it.y * 9.0);
 		float back = sin(p.x * 5.0 + p.y * 7.0 + t * 19.0 + it.y * 5.0);
-		bend = vec2(legs * 0.55 + back * 0.45, back * 0.8 - legs * 0.5) * 0.34 * edge * it.x;
+		bend = vec2(legs * 0.55 + back * 0.45, back * 0.8 - legs * 0.5) * 0.50 * edge * it.x;
 		shine = (legs * 0.05 + back * 0.05) * edge * it.x + sense * it.x * smoothstep(0.45, 0.62, r) * edge * 0.16;
 	} else {
 		float d = (r - mix(0.15, 0.92, it.w)) / 0.13;
 		float ring = exp(-d * d) * (1.0 - it.w);
-		bend = (r > 0.001 ? p / r : vec2(0.0)) * -d * ring * 0.9 * it.x;
-		shine = -d * ring * 0.16 * it.x;
+		bend = (r > 0.001 ? p / r : vec2(0.0)) * -d * ring * 0.42 * it.x;          // more, and the skirting board looks like wax
+		shine = -d * ring * 0.12 * it.x;
 	}
 	bend *= high * vec2(VIEWPORT_SIZE.y / VIEWPORT_SIZE.x, 1.0);
 	ALBEDO = textureLod(screen, clamp(SCREEN_UV + bend, vec2(0.002), vec2(0.998)), 0.0).rgb * (1.0 + shine);

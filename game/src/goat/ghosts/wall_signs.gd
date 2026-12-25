@@ -77,14 +77,14 @@ func look_round(space: StringName) -> Array[Prop]:
 
 func show_it(t: WallThing, dt: float) -> void:
 	var runs := t.speed > 0.3
-	_bodies[t.nr] = [t.at, t.way, 1.0 if runs else 0.24 + 0.10 * sin(World._time * 3.0 + t.nr)]
+	_bodies[t.nr] = [t.at, t.way, 1.0 if runs else 0.36 + 0.14 * sin(World._time * 3.0 + t.nr)]
 	if t.landed: _land(t)
 	if t.behind and t.state == WallThing.SIT: _stir(t, dt)
 	if not runs: return
 	_to_puff[t.nr] = float(_to_puff.get(t.nr, 0.0)) - t.speed * dt
 	if _to_puff[t.nr] < 0.0:
-		_to_puff[t.nr] = randf_range(0.09, 0.20)
-		puff(t.at, t.way * 0.22 + t.normal * 0.12, randf_range(0.022, 0.040))
+		_to_puff[t.nr] = randf_range(0.03, 0.34)             # uneven, or it is a row of dots
+		puff(t.at + t.normal * randf_range(-0.02, 0.03), t.way * randf_range(0.05, 0.5) + t.normal * randf_range(0.02, 0.2), randf_range(0.010, 0.046))
 		_brush(t)
 	_to_talk[t.nr] = float(_to_talk.get(t.nr, 0.0)) - dt
 	if _to_talk[t.nr] < 0.0 and _words >= 1.0 and (t.state == WallThing.RUN or t.state == WallThing.HOP and t.on_feet):
@@ -222,7 +222,7 @@ func _draw_dust(dt: float) -> void:
 		c.v = Vector3(c.v.x * slow, lerpf(-DUST_FALLS, c.v.y, slow), c.v.z * slow)
 		c.at += (c.v as Vector3) * dt
 		c.at.y = maxf(c.at.y, 0.015)
-		_row(_dust_rows, k, Basis.from_scale(Vector3.ONE * float(c.size) * (1.0 + 2.2 * sqrt(share))), c.at, [smoothstep(0.0, 0.08, share) * (1.0 - share) * (1.0 - share), c.a, c.b, c.turn])
+		_row(_dust_rows, k, Basis.from_scale(Vector3.ONE * float(c.size) * (1.0 + 2.2 * sqrt(share))), c.at, [smoothstep(0.0, 0.08, share) * (1.0 - share) * (1.0 - share) * lerpf(0.35, 1.0, c.b), c.a, c.b, c.turn])
 		k += 1
 	_dust.multimesh.buffer = _dust_rows
 	_dust.multimesh.visible_instance_count = k
@@ -238,7 +238,7 @@ func _draw_air(dt: float) -> void:
 	var k := 0
 	for nr: int in _bodies:
 		var one: Array = _bodies[nr]
-		_row(_air_rows, k, Basis((one[1] as Vector3) * 0.13, Vector3.UP * 0.07, Vector3.BACK * 0.07), one[0], [one[2], nr * 0.7, 0.0, 0.0])
+		_row(_air_rows, k, Basis((one[1] as Vector3) * 0.17, Vector3.UP * 0.095, Vector3.BACK * 0.095), one[0], [one[2], nr * 0.7, 0.0, 0.0])
 		k += 1
 	for r in _rings:
 		_row(_air_rows, k, Basis.from_scale(Vector3.ONE * float(r.size)), r.at, [r.power, 0.0, 1.0, r.age / r.life])

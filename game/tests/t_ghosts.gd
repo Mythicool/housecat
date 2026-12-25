@@ -364,3 +364,42 @@ func _cost() -> void:
 	print("    fifteen of them: %.3f ms in a tick, %.3f at most, to draw %.3f" % [sum / 1000.0 / n, worst / 1000.0, draw / 1000.0 / n])
 	expect(sum / 1000.0 / n + draw / 1000.0 / n < 1.0, "less than one millisecond")
 	hunt.stop()
+
+
+# =====================================================================  to look at (needs a window)
+
+## Sheets for the eye: the knock, one that crosses the floor, the catch, Robin at the wall. The paper on the screen needs "ui" in --mods and --ui.
+func _film() -> void:
+	var film := CatFilm.new(self)
+	var w := bare(&"hall")
+	var ring: WallRing = w[0]
+	var x: float = w[1]
+	var out := ring.out(x)
+	await before(ring, x, 1.0)
+	hunt.begin(ring, Vector2(x, 0.3))
+	await secs(0.5)
+	var wall := ring.place(Vector2(x, 0.25))
+	await film.series("g13_knock", 8, 9, [wall + out * 1.7 + ring.along(x) * 0.9 + Vector3.UP * 0.35, wall + out * 0.3, 42.0])
+	await until(func() -> bool: return hunt._start <= 0.0, 3.0)
+	await before(ring, x, 1.7)
+	one_at(ring, Vector2(x, 2.4))
+	hunt.lure(cat)
+	await film.series("g13_floor", 8, 6)
+	hunt._look_at(hunt.things[0].at)
+	await film.series("g13_catch_before", 4, 8)
+	hunt._catch(hunt.things[0], cat)
+	await film.series("g13_catch", 8, 3)
+	hunt.stop()
+	if robin() == null: return
+	robin().stop()
+	robin().teleport(Vector3(1.4, 0.0, 1.6), 0.0)
+	hunt.rest = 0.0
+	await before(ring, x, 1.0)
+	hunt.begin(ring, Vector2(x, 0.3))
+	await until(func() -> bool: return hunt._start <= 0.0, 3.0)
+	hunt._asked = 0.0
+	await until(func() -> bool: return said.any(func(s: String) -> bool: return s.contains("WALL")), 40.0)
+	await secs(1.0)
+	var at := robin().global_position
+	await film.series("g13_robin", 8, 24, [at + Vector3(1.5, 0.35, 1.7), at + Vector3.UP * 1.0, 60.0])
+	hunt.stop()
