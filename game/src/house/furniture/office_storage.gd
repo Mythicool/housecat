@@ -56,7 +56,7 @@ static func printer(root: Node3D) -> void:
 	Kit.solid(root, Vector3(0.428, 0.011, 0.337), k.frame * Kit.put(0, 0.2095, -0.001), &"glass", Mats.color(&"plastic", Color("9aa09c")))
 	var lid := Kit.put(0, 0.216, -0.166, 0, -83)
 	k.slab(Vector3(0.428, 0.016, 0.318), 0.010, lid * Kit.put(0, 0.008, 0.159), white, 0.003)
-	k.box(Vector3(0.372, 0.004, 0.268), lid * Vector3(0, -0.002, 0.159), P.m(k, &"plastic", Color("f4f4f0")), 0.002)
+	k.box(Vector3(0.372, 0.004, 0.268), lid * Kit.put(0, -0.002, 0.159), P.m(k, &"plastic", Color("f4f4f0")), 0.002)
 	Kit.solid(root, Vector3(0.428, 0.016, 0.318), k.frame * lid * Kit.put(0, 0.008, 0.159), &"plastic", Mats.color(&"plastic", Color("e5e5dc")))
 	for side: float in [-1.0, 1.0]: k.cylinder(0.008, 0.05, Kit.put(side * 0.14 - 0.025, 0.216, -0.168, 0, 0, -90), P.m(k, &"plastic", P.INK))
 	k.box(Vector3(0.31, 0.023, 0.004), Vector3(0, 0.095, 0.1735), P.m(k, &"plastic", P.INK), 0.002)

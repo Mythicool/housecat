@@ -104,13 +104,13 @@ func develop(host: Node) -> void:
 	r.material = m
 	vp.add_child(r)
 	host.add_child(vp)
-	await RenderingServer.frame_post_draw
-	await RenderingServer.frame_post_draw
+	await World.drawn()
+	await World.drawn()
 	if not is_instance_valid(vp): return
 	var i := vp.get_texture().get_image()
 	vp.queue_free()
 	if i == null or i.is_empty(): return
-	i.convert(Image.FORMAT_R8)
+	i.convert(Image.FORMAT_L8)          # R8 would come back red
 	i.convert(Image.FORMAT_RGB8)
 	i.generate_mipmaps()
 	tex = ImageTexture.create_from_image(i)

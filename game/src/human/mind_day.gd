@@ -247,6 +247,9 @@ func work(s: MindScene) -> void:
 
 ## A video call. The cat makes it better.
 func meeting(s: MindScene) -> void:
+	if World.scenes.has(&"video_call"):          # src/goat/office/call_scenes.gd: with six people and a cat
+		await World.scenes[&"video_call"].call(s)
+		return
 	await s.use(&"desk")
 	s.mood(&"happy")
 	while mind.stays(s):

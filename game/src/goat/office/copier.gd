@@ -13,6 +13,7 @@ const OUT := 0.45                ## seconds from the light to the sheet
 const MANY := 20
 const EACH := 0.23               ## seconds between two sheets that fly
 const AGAIN := 6.5               ## three presses within so many seconds
+const GLOW := 1.2                ## light on the belly, for the eye
 const MOST := 26                 ## sheets in the house
 const GLASS := Vector3(0.0, 0.2155, -0.010)      ## from the printer
 const WORDS := {&"sit": "Photocopy, seated", &"stand": "Photocopy, four paws", &"loaf": "Photocopy, one loaf", &"lie": "Photocopy, full length", &"sleep": "Photocopy, asleep", &"limp": "Photocopy, limp",
@@ -72,9 +73,8 @@ func _ready() -> void:
 	_bar.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_bar)
 	_light.light_color = Color(0.72, 0.97, 1.0)
-	_light.omni_range = 0.75
+	_light.omni_range = 0.6
 	_light.omni_attenuation = 1.4
-	_light.light_energy = 1.7
 	_light.shadow_enabled = false
 	add_child(_light)
 	_dark()
@@ -186,10 +186,18 @@ func _begin() -> void:
 	var cat := World.cat as Cat
 	_pose = &"limp" if cat.mode == Cat.Mode.FLOP else cat.pose if cat.pose in [&"sit", &"loaf", &"lie", &"sleep"] else &"stand"
 	_by = not has_cat()
-	_bar.visible = true
-	_light.visible = true
+	_shine()
 	Sfx.play(&"copy_scan", global_position + Vector3.UP * 0.15)
 	World.noise(global_position, 0.12, &"printer", self)
+
+
+## The eye has got used to the room: what is a bright light by day would be a searchlight at night.
+func _shine() -> void:
+	var e := clampf((World.light as HouseLight).exposure if World.light else 1.0, 0.2, 60.0)
+	_light.light_energy = GLOW / e
+	_glow.albedo_color = Color(2.6, 5.2, 5.6) / e
+	_bar.visible = true
+	_light.visible = true
 
 
 func _scan(dt: float) -> void:
@@ -222,6 +230,7 @@ func _start_storm() -> void:
 
 func _storm(dt: float) -> void:
 	_box.position = _home + Vector3(randf_range(-1, 1), randf_range(0, 0.8), randf_range(-1, 1)) * 0.0028
+	_shine()
 	_bar.visible = randf() < 0.6                 # the light has lost its way
 	_light.visible = _bar.visible
 	_bar.position.x = 0.17 * sin(_clock * 9.0)

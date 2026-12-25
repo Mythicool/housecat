@@ -13,6 +13,7 @@ static var now: TypingCat        ## the one on the desk
 static var laptop: TypingCat
 
 var page: OrderShop.Leaflet         ## the shop on this screen, null when nobody has opened one
+var call_: Node3D                ## the video call on this screen (src/goat/office/video_call.gd). Whoever is on asks first: call, shop, letter
 var typed := 0
 var sent := 0
 var _wide := 44                  ## letters in a line, and lines on the page
@@ -129,11 +130,13 @@ func _letter(at: Vector3) -> String:
 
 func _lift(i: int) -> void:
 	_down[i] = ""
+	if call_: call_.lift(i)
 	if page: page.lift(i)
 
 
 func _press(i: int, at: Vector3) -> void:
 	if _lid and _lid.amount < 0.4: return
+	if call_ and call_.paw(i, at): return
 	if page and _show <= 0.0 and page.paw(i, (_keys.global_transform.affine_inverse() * at).x / _half.x):
 		for k in 2: _count(at)
 		return
@@ -163,6 +166,7 @@ func _count(at: Vector3) -> void:
 
 
 func _physics_process(dt: float) -> void:
+	if call_ and call_.tick(dt): return
 	if page and page.tick(dt): return
 	if _show > 0.0:
 		_show -= dt

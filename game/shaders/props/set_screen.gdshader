@@ -130,10 +130,13 @@ vec3 shop_page(vec2 uv) {
 	return c;
 }
 
+#include "res://shaders/props/call_page.gdshaderinc"
+
 void fragment() {
 	vec2 uv = UV;
 	vec3 c = vec3(0.93, 0.94, 0.92);
-	if (shop > 0.5) c = shop_page(uv);
+	if (call > 0.5) c = call_page(uv, game_time);
+	else if (shop > 0.5) c = shop_page(uv);
 	else if (uv.x < 0.20) {              // the list of other letters
 		c = vec3(0.16, 0.23, 0.26);
 		float row = floor(uv.y * 9.0), f = fract(uv.y * 9.0);
@@ -162,6 +165,7 @@ void fragment() {
 			c = mix(c, vec3(0.20, 0.48, 0.42), step(a, 0.0) * step(-0.16, fly.x) * step(fly.x, 0.17));
 		}
 	}
+	if (ring > 0.01) c = ring_card(uv, c, game_time);
 	ALBEDO = vec3(0.02);
 	EMISSION = pow(c, vec3(2.2)) * 0.40 * on;
 	ROUGHNESS = 0.35;
