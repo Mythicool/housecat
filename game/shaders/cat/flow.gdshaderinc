@@ -5,6 +5,7 @@ uniform vec4 flat_size = vec4(0.020, 0.006, 0.0, 0.0);      // half of its depth
 uniform vec3 flat_sill = vec3(0.0);           // the board on the floor below the leaf: how high it is, where its middle lies, half of its width. The cat flows over it
 uniform vec4 arm = vec4(0.0);             // one front paw is pulled out of its sleeve by so much (metres).   w: 1 the right one, -1 the left one, 0 none
 uniform vec3 arm_at = vec3(0.0);          // where the bones have this paw
+const float BIG_PAW = 1.35;
 const float SLIT_FAR = 0.135;              // metres beside the leaf from where on it has its own height again
 const float THICK = 0.11;                 // height of a cat that lies on its belly
 
@@ -25,6 +26,9 @@ float flow(vec3 rest, vec4 part, inout vec3 v, inout vec3 n, inout vec3 t) {
 	if (!flows()) return 1.0;
 	if (arm.w != 0.0 && part.y > 0.4 && rest.z < -0.02 && rest.x * arm.w > 0.0) {
 		float s = clamp((0.124 - rest.y) / 0.080, 0.0, 1.0);        // 0 at the elbow .. 1 from the wrist on: between them the arm is drawn out like dough
+		float much = smoothstep(0.05, 0.40, -arm.z);
+		v = mix(v, arm_at + (v - arm_at) * BIG_PAW, much * smoothstep(0.70, 1.0, s));                 // a paw at the end of a long arm wants to be seen
+		v.y = max(v.y - 0.062 * (1.0 - s) * smoothstep(0.0, 0.10, s) * much, min(v.y, 0.004));        // the elbow lies on the floor, or the arm would climb up behind the leaf
 		v += vec3(arm.x * s * s, arm.y * s * s + flat_size.z * sin(3.14159 * s), arm.z * s);
 	}
 	float side = v.z < flat_gap.z ? -1.0 : 1.0, away = abs(v.z - flat_gap.z);

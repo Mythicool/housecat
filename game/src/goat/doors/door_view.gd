@@ -25,6 +25,7 @@ var _door: Door
 var _lane := 0.0
 var _way := Vector3.FORWARD
 var _ahead := 0.0
+var _fov := FOV
 var _led := 0                    ## the picture in which somebody asked for the view last
 var _rooms: Array[StringName] = []
 
@@ -64,14 +65,16 @@ func _exit_tree() -> void:
 
 
 ## way: through the door, away from the cat. ahead: metres that the middle of the picture lies beyond the leaf.
-func lead(door: Door, lane: float, way: Vector3, ahead := 0.0) -> void:
+func lead(door: Door, lane: float, way: Vector3, ahead := 0.0, fov := FOV) -> void:
 	if door != _door or much <= 0.0:
+		_fov = fov
 		_lane = lane
 		_ahead = ahead
 	_door = door
 	_way = way
 	_lane = lerpf(_lane, lane, 0.2)
 	_ahead = lerpf(_ahead, ahead, 0.12)
+	_fov = lerpf(_fov, fov, 0.12)
 	_led = Engine.get_process_frames()
 
 
@@ -98,11 +101,11 @@ func _place(k: float) -> void:
 	var side := _way.cross(Vector3.UP).normalized()          # the right hand of the cat: it always goes from left to right in the picture
 	var foot := _door.place(_lane, 0.0)
 	var eye := foot + side * SIDE + _way * _ahead * 0.5 + Vector3.UP * HIGH
-	var to := foot + _way * _ahead + Vector3.UP * (HIGH + 0.075)
+	var to := foot + _way * _ahead + Vector3.UP * (HIGH + 0.075 * _fov / FOV)
 	var cut := Transform3D(Basis.looking_at(to - eye), eye)
 	var x := Transform3D(Basis(own.basis.get_rotation_quaternion().slerp(cut.basis.get_rotation_quaternion(), k)), own.origin.lerp(eye, k))
 	_cam.global_transform = x
-	_cam.fov = lerpf(_cam.fov, FOV, k)
+	_cam.fov = lerpf(_cam.fov, _fov, k)
 	# the frame of the door, the wall and what stands beside it open as soon as the eye comes near to them
 	var into_wall := smoothstep(0.42, 0.16, absf((x.origin - foot).dot(_way)))
 	var frame := (_door.wide - _lane if side.dot(_door.pose_at(0.0).basis.x) > 0.0 else _lane) - 0.012
@@ -119,10 +122,19 @@ func _place(k: float) -> void:
 		_mat.set_shader_parameter(&"leaf", Vector4(_door.wide, 2.02, facing * -Door.THICK * 0.5, Door.THICK * 0.5))
 		_mat.set_shader_parameter(&"sill", Vector4(_door.sill, facing * -(Shell.HALF + 0.001), 0.15 if _door.title == &"front" else 0.08, _door.sill + 0.018))
 	_show_rooms(foot)
-	if _rooms.has(&"outside") and World.light:               # one half of the picture is a snowy garden: the eye narrows
-		var l := World.light as HouseLight
-		l.env.tonemap_exposure = lerpf(l.exposure, minf(l.exposure, HouseLight.EYE * pow(maxf(l.sky_side.y, HouseLight.DARKEST), -HouseLight.ADAPT) * 1.7), k)
+	_adapt(foot, k)
 	_cam._fade_cat()
+
+
+## The usual eye gets used to the room in which it stands, and here it sees two. The brighter one counts, or a sunny hall beside a dark bathroom would be white.
+func _adapt(foot: Vector3, k: float) -> void:
+	var l := World.light as HouseLight
+	if l == null or l.bounce == null or l.exposure <= 0.0: return
+	var most := 0.0
+	for side: float in [-0.5, 0.5]:
+		var b := l.bounce.brightness(foot + _way * side + Vector3.UP * 0.3, -_cam.global_basis.z)
+		most = maxf(most, b if b >= 0.0 else l.sky_side.y)
+	if most > 0.0: l.env.tonemap_exposure = lerpf(l.exposure, minf(l.exposure, HouseLight.EYE * pow(maxf(most, HouseLight.DARKEST), -HouseLight.ADAPT) * 1.35), k)
 
 
 ## Both rooms are drawn, whatever the shut door says.
