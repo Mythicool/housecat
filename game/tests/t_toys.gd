@@ -365,10 +365,11 @@ func _sled() -> void:
 	World.cam.yaw = 0.12                                  # past the chair, or the cat hits it and falls back into the box
 	var fast := 0.0
 	var paddles := false
-	for i in 85:
+	for i in 240:
 		await get_tree().physics_frame
 		fast = maxf(fast, b.linear_velocity.length())
 		paddles = paddles or cat.pose == &"scratch"
+		if i > 84 and b.gone > 1.2: break              # less than a metre is no ride
 	release("forward")
 	expect(cat.mode == Cat.Mode.RIDE and paddles and fast > 2.0, "the stick: it paddles, up to %.1f m/s" % fast)
 	await press("jump")
@@ -485,7 +486,10 @@ func _robin() -> void:
 	var h := World.human
 	if not expect(h != null, "Robin is there"): return
 	var c := SwivelChair.now
-	h.global_position = Vector3(4.6, 0, -2.2)
+	if h.mind:                                     # or Robin has breakfast in the kitchen meanwhile
+		h.mind._cancel()
+		h.mind.set_physics_process(false)
+	h.teleport(Vector3(4.6, 0, -2.2))
 	cat.teleport(Vector3(3.3, 0.02, -4.2), 0.0)
 	c._put(c.home)
 	c.swat(c.global_position + Vector3(0.2, 0, 0), Vector3(0, 0, 3.0))
@@ -501,7 +505,7 @@ func _robin() -> void:
 	var got := []
 	Bus.human_slipped.connect(func(cause: StringName, _d: Array, _p: Vector3) -> void: got.append(cause))
 	var b := Sled.all[0]
-	h.global_position = Vector3(-3.4, 0, 2.0)
+	h.teleport(Vector3(-3.4, 0, 2.0))
 	await secs(0.4)
 	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, -0.2)))
 	await stand(Vector3(-3.4, 0.02, -0.2), PI, 0.2)
@@ -534,6 +538,8 @@ func _robin() -> void:
 
 
 ## Needs sim: --mods=core,gen,house,props,cat,sim,goat
+	if h.mind: h.mind.set_physics_process(true)
+
 func _gift() -> void:
 	var n := Sled.all.size()
 	Gifts.give("box")

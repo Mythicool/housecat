@@ -133,6 +133,15 @@ func _rug() -> void:
 	expect(cat.rescues == 0, "the cat was never stuck")
 
 
+## What stands in the way of the cat.
+func _ahead() -> String:
+	for y: float in [0.05, 0.12, 0.2]:
+		var p := cat.global_position + Vector3.UP * y
+		var hit := World.ray(p, p + cat.ahead() * 0.7)
+		if not hit.is_empty(): return "%s of %s at %s" % [hit.collider.name, hit.collider.get_parent().name, (hit.position as Vector3).snappedf(0.01)]
+	return "nothing"
+
+
 func _ramp(r: RugSurf) -> void:
 	thrown.clear()
 	var mid := r._place(r._heap.x - 1.5, 0.0, 0.03)
@@ -147,7 +156,7 @@ func _ramp(r: RugSurf) -> void:
 		up = maxf(up, cat.global_position.y - floor_y)
 		await get_tree().physics_frame
 	bot.let_go_all()
-	expect(thrown.has(&"rug") and up > 1.1 and up < 1.7, "the heap throws a running cat %.2f m high" % up)
+	expect(thrown.has(&"rug") and up > 1.1 and up < 1.7, "the heap throws a running cat %.2f m high, thrown by %s, it is at %s before %s, the heap from %s to %s" % [up, thrown, cat.global_position.snappedf(0.01), _ahead(), r._place(r._heap.x, 0.0, 0.0).snappedf(0.01), r._place(r._heap.y, 0.0, 0.0).snappedf(0.01)])
 	await secs(0.6)
 	expect(not r.is_folded(), "and lies flat again")
 	await secs(0.6)
@@ -410,7 +419,7 @@ func _soap() -> void:
 			if not cat.ground_move.slides: break
 			far[wet] += last.distance_to(cat.global_position)
 			last = cat.global_position
-	expect(far[1] > far[0] * 1.3, "a belly slide with soap goes %.1f m, without %.1f m, it ends at %s" % [far[1], far[0], cat.global_position])
+	expect(far[1] > far[0] * 1.3, "a belly slide with soap goes %.1f m, without %.1f m, it ends at %s before %s" % [far[1], far[0], cat.global_position, _ahead()])
 	# shampoo
 	var bottle := Props.make(&"shampoo", Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(-0.6, 0.1, -1.7)), {"holds": "suds"}, false)
 	s._fill()

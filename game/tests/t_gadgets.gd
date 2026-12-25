@@ -159,7 +159,7 @@ func _baguette() -> void:
 		hold(["left", "back", "right"][i])
 		await secs(0.35)
 		release(["left", "back", "right"][i])
-	expect(b.swept > 0, "it sweeps the table (%d things)" % b.swept)
+	expect(b.swept > 0, "it sweeps the table (%d things), holds %s at %s" % [b.swept, cat.holding, cat.global_position.snappedf(0.01)])
 	if cat.holding: await press("mouth")
 
 
@@ -281,13 +281,13 @@ func _wrap() -> void:
 	var w := BubbleWrap.now
 	w.lay(Transform3D(Basis(), Vector3(1.4, 0.004, 0.4)))
 	await secs(1.2)
-	expect(w.left() == 48, "48 bubbles")
+	expect(w.left() == 48, "48 bubbles (%d, by the cat %d, by Robin %d)" % [w.left(), w.by_cat, w.by_robin])
 	await stand(Vector3(1.4, 0.02, 2.0), Vector3(1.4, 0, 0))
 	hold("forward")
 	await film("wrap", 2.6)
 	release("forward")
 	var n := 48 - w.left()
-	expect(n >= 6 and n < 40, "a walk over it bursts what is below the paws (%d)" % n)
+	expect(n >= 6 and n < 40, "a walk over it bursts what is below the paws (%d), the cat came to %s" % [n, cat.global_position.snappedf(0.01)])
 	expect(int(tricks.get(&"pop", 0)) == w.by_cat and w.by_cat == n, "one trick for each")
 	w.lay(Transform3D(Basis(), Vector3(1.4, 0.004, 0.4)), false)
 	cat.teleport(Vector3(1.4, 1.3, 0.4), 0.0)
@@ -299,8 +299,11 @@ func _wrap() -> void:
 	cat.teleport(Vector3(1.4, 0.05, 1.6), 0.0)
 	cat.launch(Vector3(0, 1.0, -4.5), &"bed")
 	cat.flop()
-	await secs(1.4)
-	expect(48 - w.left() >= 3, "a limp cat bursts them too (%d)" % (48 - w.left()))
+	var trace := []
+	for i in 14:
+		await secs(0.1)
+		trace.append("%s %s" % [cat.global_position.snappedf(0.01), Cat.Mode.keys()[cat.mode]])
+	expect(48 - w.left() >= 3, "a limp cat bursts them too (%d) %s" % [48 - w.left(), trace if w.left() > 45 else []])
 	await press("jump")
 	w.storm(w.global_position, 1.0)
 	await secs(2.0)
