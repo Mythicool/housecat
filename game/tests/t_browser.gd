@@ -62,4 +62,17 @@ func play() -> void:
 func speed() -> void:
 	game_view()
 	await secs(1.0)
-	await perf("the game's own view", 6.0)
+	await _speed("the game's own view")
+	get_tree().paused = true
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	await _speed("the same, everything rests")
+	get_viewport().disable_3d = true
+	await _speed("the same, nothing is drawn")
+	get_viewport().disable_3d = false
+	get_tree().paused = false
+
+
+func _speed(what: String) -> void:
+	await perf(what, 5.0)
+	print("    physics %.1f ms for each step, %d nodes, %d objects drawn, %d MB of pictures and points" % [Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+		Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME), Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0])
