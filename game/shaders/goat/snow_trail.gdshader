@@ -1,6 +1,6 @@
 shader_type spatial;
-// The wet way of a snowball over a floor: water that shines, and crumbs of snow along the sides. UV: across (-1 .. 1), metres along.
-render_mode blend_mix, depth_draw_never, cull_disabled, specular_schlick_ggx, shadows_disabled;
+// The wet way of a snowball over a floor, browser version: water that shines, and crumbs of snow along the sides. UV: across (-1 .. 1), metres along.
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
 #include "res://shaders/house/gi.gdshaderinc"
 uniform float dry = 0.0;
 varying vec3 wp;
@@ -13,8 +13,8 @@ void fragment() {
 	float wet = smoothstep(1.0, 0.45, a + (n - 0.5) * 0.9) * smoothstep(0.0, 0.25, n + 0.35 - dry * 1.2);
 	// crumbs, most of them where the side of the ball has lost them, and a few flat pieces
 	float crumbs = noise(wp.xz * 145.0) * 0.55 + noise(wp.xz * 310.0 + 5.0) * 0.25 + noise(wp.xz * 34.0 + 11.0) * 0.42;
-	float side = 0.16 * smoothstep(0.30, 0.62, a) * smoothstep(1.0, 0.72, a) - 0.30 * smoothstep(0.70, 1.0, a);
-	float snow = smoothstep(0.735, 0.775, crumbs + side - dry * 0.6) * smoothstep(0.55, 0.1, dry);
+	float side_ = 0.16 * smoothstep(0.30, 0.62, a) * smoothstep(1.0, 0.72, a) - 0.30 * smoothstep(0.70, 1.0, a);
+	float snow = smoothstep(0.735, 0.775, crumbs + side_ - dry * 0.6) * smoothstep(0.55, 0.1, dry);
 	vec3 up = vec3(0.0, 1.0, 0.0);
 	vec3 bump = normalize(vec3((noise(wp.xz * 40.0) - 0.5) * 0.25, 1.0, (noise(wp.xz * 40.0 + 9.0) - 0.5) * 0.25));
 	NORMAL = normalize((VIEW_MATRIX * vec4(bump, 0.0)).xyz);
@@ -28,4 +28,5 @@ void fragment() {
 		RADIANCE = rad;
 	}
 	ALPHA = max(snow * 0.95, wet * 0.42 * (1.0 - dry));
+	WEB_LIGHT
 }

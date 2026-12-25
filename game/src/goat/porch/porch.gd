@@ -99,18 +99,22 @@ func rail() -> Transform3D: return Transform3D(Basis(Vector3.UP, 0.25), Vector3(
 
 func _ready() -> void:
 	field = SnowField.make(AREA, floor_at, snow_at)
-	add_child(field)
-	PorchMake.deck(self)
-	PorchMake.rail(self)
+	var looks := Node3D.new()                            # browser: hidden while nobody can see the living room or the garden behind it
+	looks.name = "PorchLooks"
+	add_child(looks)
+	looks.add_child(field)
+	PorchMake.deck(looks)
+	PorchMake.rail(looks)
 	PorchMake.rail_solids(self)
-	PorchMake.bench(self, Kit.put(X0 + 0.14, DECK, 7.02, -90))
+	PorchMake.bench(looks, Kit.put(X0 + 0.14, DECK, 7.02, -90))
 	shovel = Shovel.new()
 	add_child(shovel)
 	shovel.transform = Kit.put(-2.74, DECK + 0.02, Z0 + 0.26, 8, 10)
 	shovel.home = shovel.transform
 	shovel._good = shovel.transform
-	PorchMake.pot(self, Vector3(-6.18, DECK, 5.62))
-	lights = PorchMake.lights(self, LAMP)
+	PorchMake.pot(looks, Vector3(-6.18, DECK, 5.62))
+	lights = PorchMake.lights(looks, LAMP)
+	if World.house and World.house.view: World.house.view.attach(&"living", looks)
 	_ground()
 	_lamp()
 
@@ -166,6 +170,12 @@ func _ground() -> void:
 ## One lamp with a cone that points away from the house, so it needs no shadow and does not shine through the wall.
 func _lamp() -> void:
 	if World.light == null: return
+	if World.web:
+		# browser: a lamp by name like all others, the materials work its light out (gi.gdshaderinc). Its shadows come from the rough copy of the house, so it does not shine through the wall
+		World.light.add_lamp(&"porch", lights, Color(1.0, 0.74, 0.46), 2.1, 6.5, LAMP + Vector3(0.0, 0.0, 0.16))
+		World.light.lamps[&"porch"].street = true
+		_evening()
+		return
 	var l := SpotLight3D.new()
 	l.light_color = Color(1.0, 0.74, 0.46)
 	l.light_energy = 3.4

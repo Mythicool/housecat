@@ -35,7 +35,7 @@ static func mat(tex: StringName, tint := Color.WHITE, snow := 1.0, scale := 1.0,
 	m.shader = load("res://shaders/house/outdoor.gdshader")
 	if two_sided:
 		var s := Shader.new()
-		s.code = m.shader.code.replace("render_mode diffuse_lambert", "render_mode cull_disabled, diffuse_lambert")
+		s.code = m.shader.code.replace("render_mode unshaded", "render_mode unshaded, cull_disabled")
 		m.shader = s
 	m.set_shader_parameter("tint", tint)
 	m.set_shader_parameter("snow", snow)
@@ -458,38 +458,44 @@ func _snow_in_the_air() -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = 24
 	for b: Array in [[Vector3(-1.0, 2.6, 10.4), Vector3(13, 3.2, 4.8), 2600], [Vector3(-10.4, 2.6, 0), Vector3(3.1, 3.2, 6), 1100], [Vector3(10.4, 2.6, 0), Vector3(3.1, 3.2, 6), 1100], [Vector3(0, 2.6, -8.8), Vector3(9, 3.2, 3.0), 1100]]:
-		var v := PackedVector3Array()
-		var c := PackedColorArray()
-		var uv := PackedVector2Array()
-		var ids := PackedInt32Array()
-		for i: int in b[2]:
-			var at := Vector3(r.randf_range(-1, 1), r.randf_range(-1, 1), r.randf_range(-1, 1))
-			var luck := Color(r.randf(), r.randf(), r.randf(), r.randf())
-			for q: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:
-				v.append(at)
-				c.append(luck)
-				uv.append(q)
-			for k: int in [0, 1, 2, 0, 2, 3]: ids.append(i * 4 + k)
-		var a := []
-		a.resize(Mesh.ARRAY_MAX)
-		a[Mesh.ARRAY_VERTEX] = v
-		a[Mesh.ARRAY_COLOR] = c
-		a[Mesh.ARRAY_TEX_UV] = uv
-		a[Mesh.ARRAY_INDEX] = ids
-		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-		var m := ShaderMaterial.new()
-		m.shader = load("res://shaders/house/flake.gdshader")
-		m.set_shader_parameter("box", b[1])
-		var g := MeshInstance3D.new()
-		g.name = "Flakes"
-		g.mesh = mesh
-		g.material_override = m
+		var g := flakes(b[2], b[1], r)
 		g.position = b[0]
-		g.custom_aabb = AABB(-b[1] - Vector3.ONE * 2.0, (b[1] + Vector3.ONE * 2.0) * 2.0)
-		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(g)
 		_flakes.append(g)
+
+
+## So many flakes that fall in a box (half its size) along its -y, see flake.gdshader.
+static func flakes(many: int, box: Vector3, r: RandomNumberGenerator) -> MeshInstance3D:
+	var v := PackedVector3Array()
+	var c := PackedColorArray()
+	var uv := PackedVector2Array()
+	var ids := PackedInt32Array()
+	for i in many:
+		var at := Vector3(r.randf_range(-1, 1), r.randf_range(-1, 1), r.randf_range(-1, 1))
+		var luck := Color(r.randf(), r.randf(), r.randf(), r.randf())
+		for q: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:
+			v.append(at)
+			c.append(luck)
+			uv.append(q)
+		for k: int in [0, 1, 2, 0, 2, 3]: ids.append(i * 4 + k)
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = v
+	a[Mesh.ARRAY_COLOR] = c
+	a[Mesh.ARRAY_TEX_UV] = uv
+	a[Mesh.ARRAY_INDEX] = ids
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/house/flake.gdshader")
+	m.set_shader_parameter("box", box)
+	var g := MeshInstance3D.new()
+	g.name = "Flakes"
+	g.mesh = mesh
+	g.material_override = m
+	g.custom_aabb = AABB(-box - Vector3.ONE * 2.0, (box + Vector3.ONE * 2.0) * 2.0)
+	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return g
 
 
 func set_snowfall(v: float) -> void:

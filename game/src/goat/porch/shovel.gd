@@ -53,7 +53,7 @@ func _hit(what: Object, at: Vector3, speed: float, _normal: Vector3) -> void:
 
 
 func _roll(s: PhysicsDirectBodyState3D, _dt: float) -> void:
-	if Engine.get_physics_frames() % 2 == 1 or Porch.now == null or not Porch.now.field.has(s.transform.origin): return
+	if Engine.get_physics_frames() % 2 == 1 and not WebPage.here or Porch.now == null or not Porch.now.field.has(s.transform.origin): return
 	var fast := s.linear_velocity.length() + s.angular_velocity.length() * 0.6
 	for h: float in [0.02, 0.17, 0.32, 0.56, 0.80, 1.04, 1.32]:
 		var p := s.transform * Vector3(0.0, h, 0.0)

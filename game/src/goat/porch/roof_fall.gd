@@ -91,6 +91,7 @@ func _physics_process(dt: float) -> void:
 		_bury()
 	if u >= 1.0:
 		_slab.visible = false
+		_slab.set_meta(&"gone", true)                    # VisibleRooms shows the roof and hides it
 		_mat.set_shader_parameter("slide", 0.0)
 		_t = -1.0
 		set_physics_process(false)
@@ -134,7 +135,9 @@ func back() -> void:
 	hangs = true
 	_t = -1.0
 	set_physics_process(false)
-	if _slab: _slab.visible = true
+	if _slab:
+		_slab.visible = true
+		_slab.set_meta(&"gone", null)
 	if _mat: _mat.set_shader_parameter("slide", 0.0)
 	for key: Array in _ice: (key[0] as MultiMesh).set_instance_transform(key[1], _ice[key])
 	_ice.clear()

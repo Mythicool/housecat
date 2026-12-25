@@ -28,7 +28,7 @@ var _shake := -1.0
 var _in := false                 ## in the snow in the tick before
 var _wait := 0.0                 ## until the next hop
 var _head := Node3D.new()        ## the ride of a cat that is head down
-var _lumps: Array[Node3D] = []
+var _lumps: MeshInstance3D
 var _grown := -1.0
 var _inside := 0.0               ## seconds indoors with snow on the fur
 var _drip := 0.0
@@ -48,6 +48,7 @@ func _connect() -> void:
 	if _cat == null: return
 	_cat.stepped.connect(_stepped)
 	_cat.landed.connect(_landed)
+	_make_lumps()
 
 
 func busy() -> bool: return coat > 0.02 or wet > 0.05 or dive > 0.0 or _shake >= 0.0
@@ -318,38 +319,53 @@ const PLACES := [
 
 func _show_lumps() -> void:
 	var much := smoothstep(0.03, 0.55, coat)
-	if much <= 0.0 and _lumps.is_empty() or absf(much - _grown) < 0.004: return
-	if _lumps.is_empty(): _make_lumps()
+	if much <= 0.0 and not (_lumps and _lumps.visible) or absf(much - _grown) < 0.004: return
+	if _lumps == null: _make_lumps()
+	if _lumps == null: return
 	_grown = much
-	for i in _lumps.size():
-		var late := (i * 0.37 - floorf(i * 0.37)) * 0.45                # not all at once
-		var u := smoothstep(late, late + 0.5, much)
-		_lumps[i].visible = u > 0.01
-		_lumps[i].scale = Vector3.ONE * maxf(u, 0.01)
+	_lumps.visible = much > 0.0
+	(_lumps.material_override as ShaderMaterial).set_shader_parameter("grown", much)          # each lump begins at another moment, see snow_ball.gdshader
 
 
+## Browser: all lumps are one mesh that the bones bend (WebBones), so they cost one drawing call and not seventy. COLOR.r: when it begins to grow, CUSTOM0: its middle.
 func _make_lumps() -> void:
 	var b := _body()
 	if b == null: return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 9
-	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/goat/snow_ball.gdshader")
-	mat.set_shader_parameter("fine", 1.0)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_custom_format(0, SurfaceTool.CUSTOM_RGB_FLOAT)
+	const NU := 8
+	const NV := 6
+	var from := 0
+	var number := 0
 	for l: Array in PLACES:
-		var hold := BoneAttachment3D.new()
-		b.skel.add_child(hold)
-		hold.bone_name = l[0]
-		var at: Vector3 = l[1] - CatBodyBones.joint(l[0])
+		st.set_bones(PackedInt32Array([CatBodyBones.ORDER.find(l[0]), 0, 0, 0]))
+		st.set_weights(PackedFloat32Array([1.0, 0.0, 0.0, 0.0]))
 		for i in int(l[3]):
-			var k := Kit.new()
 			var r: float = float(l[4]) * lerpf(0.40, 1.0, pow(rng.randf(), 1.6))
-			var off: Vector3 = Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * (l[2] as Vector3)
-			k.sheet(9, 7, func(u: float, v: float) -> Vector3:
-				var q := Vector3(sin(PI * v) * cos(TAU * u), cos(PI * v), -sin(PI * v) * sin(TAU * u))
-				return q * r * (1.0 + 0.75 * PorchMake.bumps(q * 1.4 + Vector3(i * 3.1, float(l[3]), 0.0))) * Vector3(1.15, 0.80, 1.25), Kit.HERE, mat)
-			var n := Node3D.new()
-			hold.add_child(n)
-			n.position = at + off
-			k.build(n, "Lump", Kit.HERE, false)
-			_lumps.append(n)
+			var at: Vector3 = (l[1] as Vector3) + Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * (l[2] as Vector3)
+			st.set_color(Color((number * 0.37 - floorf(number * 0.37)) * 0.45, 0, 0))          # not all at once
+			st.set_custom(0, Color(at.x, at.y, at.z))
+			st.set_smooth_group(number)
+			number += 1
+			for v in NV + 1: for u in NU + 1:
+				var q := Vector3(sin(PI * v / NV) * cos(TAU * u / NU), cos(PI * v / NV), -sin(PI * v / NV) * sin(TAU * u / NU))
+				st.add_vertex(at + q * r * (1.0 + 0.75 * PorchMake.bumps(q * 1.4 + Vector3(i * 3.1, float(l[3]), 0.0))) * Vector3(1.15, 0.80, 1.25))
+			for v in NV: for u in NU:
+				var k := from + v * (NU + 1) + u
+				for j: int in [k, k + 1, k + NU + 1, k + 1, k + NU + 2, k + NU + 1]: st.add_index(j)
+			from += (NU + 1) * (NV + 1)
+	st.generate_normals()
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/goat/snow_ball.gdshader")
+	m.set_shader_parameter("fine", 1.0)
+	_lumps = MeshInstance3D.new()
+	_lumps.name = "SnowLumps"
+	_lumps.mesh = st.commit()
+	_lumps.material_override = m
+	_lumps.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lumps.visible = false
+	b.skel.add_child(_lumps)
+	WebBones.follow(_lumps, b.skel, CatBodyBones.binds())

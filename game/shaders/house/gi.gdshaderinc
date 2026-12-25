@@ -76,6 +76,12 @@ vec3 gi_lamp(vec3 p, vec3 n) {
 	return c * (one * max(dot(d, n) / max(l, 1e-5), 0.0) + (1.0 - one) * 0.30);
 }
 
+// The same outside of the house: warm light on the snow before a window, and the lamp of the porch. Behind the last cell it gets weaker with every metre.
+vec3 gi_lamp_out(vec3 p, vec3 n) {
+	vec2 w_far = max(abs(p.xz - GI_FROM.xz - vec2(7.2, 6.825)) - vec2(7.1, 6.72), vec2(0.0));
+	return gi_lamp(p, n) * exp(-0.8 * (w_far.x + w_far.y));
+}
+
 // Light that falls on a surface from all sides, without the sun.
 vec3 gi_light(vec3 p, vec3 n) { return gi_soft(p, n) + gi_lamp(p, n); }
 

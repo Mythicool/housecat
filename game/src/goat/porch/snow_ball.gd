@@ -280,7 +280,7 @@ func _tick(cat: Cat, dt: float) -> void:
 		_grow(step * GROW * lerpf(1.25, 0.8, r / BIG))
 		if field.has(p):
 			var low := maxf(p.y - r, Porch.floor_at(p.x, p.z))
-			if Engine.get_physics_frames() % 2 == 0: field.press(p, minf(r * 0.72, 0.17), low + 0.02, 0.7)
+			if Engine.get_physics_frames() % 2 == 0 or WebPage.here: field.press(p, minf(r * 0.72, 0.17), low + 0.02, 0.7)          # the browser has 30 steps a second, not 60
 	elif _touch:
 		_grow(-step * LOSE * (3.5 if _floor in [&"carpet", &"fabric"] else 1.0))
 		_dirt = minf(_dirt + step * 0.05, 0.8)

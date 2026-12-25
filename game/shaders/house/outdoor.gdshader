@@ -46,7 +46,7 @@ void fragment() {
 	SPECULAR = 0.25;
 	vec3 w = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 l = mix(sky_side, w.y > 0.0 ? sky_up * 1.15 : sky_down * 0.8, abs(w.y));
-	IRRADIANCE = vec4(l * 0.75 + sky_side * 0.15, 1.0);
+	IRRADIANCE = vec4(l * 0.75 + sky_side * 0.15 + gi_lamp_out(wp, w), 1.0);
 	RADIANCE = vec4(l * 0.5, 1.0);
 	float d = length(VERTEX);
 	WEB_LIGHT

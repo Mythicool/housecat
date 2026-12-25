@@ -13,6 +13,8 @@ var seen := {}                   ## room -> true, for the rooms that the eye can
 var also: Array[StringName] = [] ## rooms that a second eye looks at (the pet cameras while they record), src/goat/replay
 
 var _links := {}                 ## room -> [[other room, one end, other end, name of the door or empty], ...]
+var _panes := []                 ## [room, one end, other end, way out] of every window and of the glass door: from the porch one looks through these
+var _eaves: Array[Node3D] = []   ## roof, its snow and its ice: seen from outside, or when one stands at the glass of the living room and looks up
 var _extra := {}                 ## room -> nodes that others attached
 var _left := {}                  ## room -> seconds until it disappears
 var _last := Vector3.INF
@@ -27,6 +29,14 @@ func _ready() -> void:
 		if not o.kind in ["arch", "door"]: continue
 		_link(o.run, o.at, o.from, o.to, n if o.kind == "door" else &"")
 	_link("x", -1.0, 0.4, 2.4, &"")          # hall and entry are one space
+	for n: StringName in Plan.OPENINGS:
+		var o: Dictionary = Plan.OPENINGS[n]
+		if not o.kind in ["window", "slider"]: continue
+		var x: bool = o.run == "x"
+		var out := Vector2(0, signf(o.at)) if x else Vector2(signf(o.at), 0)          # the outer walls stand on both sides of the origin
+		var mid: float = (o.from + o.to) * 0.5
+		var inside := Plan.room_at((Vector3(mid, 0, o.at) if x else Vector3(o.at, 0, mid)) - Vector3(out.x, 0, out.y) * 0.3)
+		_panes.append([inside, Vector2(o.from, o.at) if x else Vector2(o.at, o.from), Vector2(o.to, o.at) if x else Vector2(o.at, o.to), out])
 	for r: StringName in Plan.ROOMS: _left[r] = LINGER
 
 
@@ -83,11 +93,27 @@ func _process(delta: float) -> void:
 func look(eye: Vector3) -> void:
 	seen.clear()
 	var r := Plan.room_at(eye)
-	if r == &"outside":
-		for q: StringName in Plan.ROOMS: seen[q] = true
+	if r == &"outside": _look_in(Vector2(eye.x, eye.z))
 	else: _walk(seen, r, Vector2(eye.x, eye.z), 0.0, PI, [r])
 	for q in also: seen[q] = true
+	if _eaves.is_empty() and World.house and World.house.garden: _eaves.assign(World.house.garden.find_children("Roof*", "Node3D", false, false) + World.house.garden.find_children("Icicles*", "Node3D", false, false))
+	var up := r == &"outside" or seen.has(&"living") and eye.z > 2.4
+	for n in _eaves: if is_instance_valid(n) and n.visible != up and not n.has_meta(&"gone"): n.visible = up
 	_lamps()
+
+
+## Browser: the eye stands on the porch or in the snow before the house. Only what lies behind the panes is drawn, not the whole house.
+func _look_in(at: Vector2) -> void:
+	seen[&"living"] = true                   # the porch belongs to it, and its wall is always near
+	for p: Array in _panes:
+		var a: Vector2 = p[1] - at
+		var b: Vector2 = p[2] - at
+		if (at - (p[1] as Vector2)).dot(p[3]) < -0.12: continue          # on the other side of the house
+		if Geometry2D.get_closest_point_to_segment(at, p[1], p[2]).distance_to(at) < 0.25:
+			_walk(seen, p[0], at, 0.0, PI, [p[0]])               # in the niche of a window, or on the sill of the door
+			continue
+		var half := absf(angle_difference(a.angle(), b.angle())) * 0.5
+		if half > 0.025: _walk(seen, p[0], at, (a.normalized() + b.normalized()).angle(), half, [p[0]])
 
 
 ## The rooms that light from this place can reach, or nothing when it is outside. Light goes the same ways as a look.

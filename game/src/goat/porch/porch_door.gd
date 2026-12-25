@@ -31,7 +31,8 @@ var _asked := -99.0
 var _open_for := 0.0
 var _was_out := false
 var _gust := 0.0
-var _drift := GPUParticles3D.new()
+var _drift: MeshInstance3D       ## browser: no particles of the engine, the flakes of the garden fall sideways into the room
+var _blow := 0.0                 ## how much of it is seen, it goes softly
 var _curtains: Array[Curtain] = []
 
 
@@ -142,37 +143,13 @@ func _ready() -> void:
 
 ## Powder that blows in through the gap.
 func _make_drift() -> void:
-	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/house/flake.gdshader")
-	var q := QuadMesh.new()
-	q.size = Vector2(0.014, 0.014)
-	q.material = m
-	var p := ParticleProcessMaterial.new()
-	p.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	p.emission_box_extents = Vector3(0.10, 0.7, 0.03)
-	p.direction = Vector3(0.05, -0.05, -1)
-	p.spread = 24.0
-	p.initial_velocity_min = 0.5
-	p.initial_velocity_max = 1.5
-	p.gravity = Vector3(0, -0.42, 0)
-	p.damping_min = 0.3
-	p.damping_max = 0.7
-	p.scale_min = 0.25
-	p.scale_max = 0.7
-	p.turbulence_enabled = true
-	p.turbulence_noise_strength = 0.8
-	p.turbulence_noise_scale = 2.0
-	p.turbulence_influence_min = 0.05
-	p.turbulence_influence_max = 0.14
+	var r := RandomNumberGenerator.new()
+	r.seed = 5
+	_drift = Garden.flakes(90, Vector3(0.10, 0.75, 0.60), r)
 	_drift.name = "Drift"
-	_drift.process_material = p
-	_drift.draw_pass_1 = q
-	_drift.amount = 90
-	_drift.lifetime = 2.6
-	_drift.emitting = false
-	_drift.visibility_aabb = AABB(Vector3(-2, -1.5, -3.5), Vector3(4, 3, 4))
-	_drift.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_drift)
+	_drift.basis = Basis(Vector3.RIGHT, 1.15)            # what falls goes into the room and down
+	_drift.visible = false
+	Porch.now.add_child(_drift)
 
 
 ## The half of the curtain that would hang in the gap is pushed to the wall, so that one sees where it is open.
@@ -199,7 +176,8 @@ func open(metres := HAND, by := &"") -> void:
 
 func shut_now() -> void:
 	leaf.place(0.0)
-	_drift.emitting = false
+	_blow = 0.0
+	_drift.visible = false
 	_open_for = 0.0
 
 
@@ -249,13 +227,14 @@ func tick(cat: Cat, dt: float) -> void:
 			if absf(cat.global_position.x + 3.8) < 2.0: Bus.thought.emit("The latch has never worked. Humans do not know.", 3.0)
 	var wide := leaf.value
 	var blows := wide > 0.04
-	if _drift.emitting != blows: _drift.emitting = blows
+	_blow = move_toward(_blow, clampf(wide / 0.8, 0.25, 1.0) if blows else 0.0, dt)
+	_drift.visible = _blow > 0.0
+	if _drift.visible: (_drift.material_override as ShaderMaterial).set_shader_parameter("amount", _blow)
 	if not blows:
 		_open_for = 0.0
 		return
-	_drift.global_position = Vector3(-3.25 - wide * 0.5, 0.75, 5.22)
-	(_drift.process_material as ParticleProcessMaterial).emission_box_extents.x = maxf(wide * 0.5, 0.03)
-	_drift.amount_ratio = clampf(wide / 0.8, 0.25, 1.0)
+	_drift.global_position = Vector3(-3.25 - wide * 0.5, 0.62, 4.62)
+	(_drift.material_override as ShaderMaterial).set_shader_parameter("box", Vector3(maxf(wide * 0.5, 0.03), 0.75, 0.60))
 	_gust -= dt
 	if _gust <= 0.0:
 		_gust = randf_range(0.7, 1.9)

@@ -191,7 +191,7 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 		_again = false
 
 
-## The bars of all windows for the shadow of the sun: they are thinner than the rough copy of the house.
+## The bars of all windows and the rail of the porch for the shadow of the sun: they are thinner than the rough copy of the house.
 static func _windows() -> Dictionary:
 	var at := PackedVector4Array()
 	var along := PackedVector4Array()
@@ -211,7 +211,17 @@ static func _windows() -> Dictionary:
 	at.resize(16)
 	along.resize(16)
 	panes.resize(16)
-	return {"windows": many, "window_at": at, "window_along": along, "window_panes": panes}
+	var out := {"windows": many, "window_at": at, "window_along": along, "window_panes": panes}
+	var from := PackedVector4Array()
+	var way := PackedVector4Array()
+	for side: Array in PorchMake.sides():
+		var a: Vector3 = side[0]
+		var b: Vector3 = side[1]
+		var w := (b - a).normalized()
+		from.append(Vector4(a.x, a.y, a.z, a.distance_to(b)))
+		way.append(Vector4(w.x, w.y, w.z, int(a.distance_to(b) / 0.118)))          # as many bars as PorchMake.rail makes
+	out.merge({"fences": from.size(), "fence_at": from, "fence_way": way, "fence_high": Vector4(Porch.DECK, Porch.DECK + Porch.RAIL, 0.034, 1.55)})
+	return out
 
 
 func _follow_sun(to: Vector3, shines: bool) -> void:
@@ -249,7 +259,9 @@ func show_lamps(list: Array, eye: Vector3) -> void:
 	if not ready: return
 	var c := World.cat.global_position if World.cat else Vector3.ZERO
 	var h := World.human.global_position if World.human else Vector3.ZERO
-	RenderingServer.global_shader_parameter_set(&"gi_cat", Vector4(c.x, c.y + 0.13, c.z, 0.12 if World.cat else 0.0))
+	var ball: bool = is_instance_valid(Porch.now) and Porch.now.ball != null and Porch.now.ball.on          # the cat inside of a ball of snow
+	if ball: c = Porch.now.ball.global_position - Vector3.UP * 0.13
+	RenderingServer.global_shader_parameter_set(&"gi_cat", Vector4(c.x, c.y + 0.13, c.z, Porch.now.ball.r * 0.95 if ball else 0.12 if World.cat else 0.0))
 	RenderingServer.global_shader_parameter_set(&"gi_man", Vector4(h.x, h.y + 0.75, h.z, 0.24 if World.human else 0.0))
 	if _row > 3:
 		if list.size() > LAMPS:

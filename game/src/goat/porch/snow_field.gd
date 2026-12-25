@@ -96,10 +96,10 @@ func _build(area: Rect2) -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_tex = ImageTexture.create_from_image(_picture(now))
 	_mat.shader = load("res://shaders/goat/snow_field.gdshader")
-	_mat.set_shader_parameter("high", _tex)
-	_mat.set_shader_parameter("untouched", ImageTexture.create_from_image(_picture(full)))
-	_mat.set_shader_parameter("cells", Vector2(nx, nz))
-	_mat.set_shader_parameter("cell", CELL)
+	_mat.set_shader_parameter("snow_now", _tex)
+	_mat.set_shader_parameter("snow_full", ImageTexture.create_from_image(_picture(full)))
+	_mat.set_shader_parameter("snow_cells", Vector2(nx, nz))
+	_mat.set_shader_parameter("snow_cell", CELL)
 	material_override = _mat
 	set_process(false)
 
