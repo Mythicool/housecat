@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-25, G10 · Doors: a liquid cat, one long arm, a butler
+- Hold sneak and walk against a shut door, also a locked one: the cat gets flat, flows below it and pops up again. Let go in the middle and half of it lies in each room.
+- The house is cut open for it like a doll's house: the eye goes into the line of the wall, the near plane cuts, a sheet closes the cut (wood of the leaf, boards, joists). Both rooms are in one picture. `CatCamera.guide` lets others lead the eye.
+- Hold paw at a shut door: an arm comes out on the other side, up to a metre long, pats blindly, brings small things back, finds the foot of Robin. Robin comes and shakes hands with it.
+- Two meows at a shut door call Robin. Who only looks and goes away again brings them through six stages, from kind to "I am the DOOR now". The fourth puts a shoe before the door. Push it away and the door falls shut.
+- Decided: the first search of the day finds something at every door, or nobody would search twice. The camera goes round to the right side always, so the cat always flows from left to right.
+- `t_doors` 71 passed, `t_boot --ui --mind` ok, `t_chaos` pairs with `under paw butler` first and in the middle: 6 and 92 passed. Before the door 101 fps, cut open 153 fps (1280x720, this PC).
+- Not built: sofa skirt, gap beside the refrigerator, toilet paper with one paw. `t_gym --only=tight` was red before (4) and has one red check more, see open_faults.
+
 ## 2026-12-25, H5 · The bell rings: Pat the plumber, and Alex, who is no cat person
 - Both visits are in the normal game (`"visitors"` in `PARTS`). Played there from the bell to the goodbye: the plumber 196 s, the guest 200 s. They come as the special event of a day (`Director`).
 - Repaired: Pat lay the wrong way round and his boots were below the floor. No cat fitted on the lap of Alex, because the upright collision shape of the legs stood in it. The hands of Alex never went up. Robin tiptoed 40 s to bring the tea. A visit that was broken off in the second when the door opened left it open. Pat gave points for his own wrench.
