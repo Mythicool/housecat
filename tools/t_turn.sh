@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Tests the queue of the tests (tools/turn.py, take_turn in tools/env.sh) with small scripts in place of games, in a folder of its own. Six situations side by side, about 40 seconds.
+# Tests the queue of the tests (tools/turn.py, take_turn in tools/env.sh) with small scripts in place of games, in a folder of its own. Six situations side by side, about a minute. It waits for events, so a busy computer does not make it red.
 HERE="$(cd "$(dirname "$0")" && pwd)"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; export TURN_FAKE=60000,9000,-
-waiter() {  # waiter <folder> <name> <seconds> [bench]: waits, holds its place, writes down when
-  TURNS_DIR="$1/.turns" bash -c 'source "$0/env.sh"; echo $$ > "$1/pid_$2"; take_turn $4 >> "$1/said_$2"; echo "$EPOCHREALTIME + $2 $TURN" >> "$1/log"; sleep "$3"; echo "$EPOCHREALTIME - $2 $TURN" >> "$1/log"' "${TOOLS:-$HERE}" "$1" "$2" "$3" "$4"
+waiter() {  # waiter <folder> <name> <seconds, or a file to wait for> [bench]: waits, holds its place, writes down when
+  TURNS_DIR="$1/.turns" bash -c 'source "$0/env.sh"; echo $$ > "$1/pid_$2"; take_turn $4 >> "$1/said_$2"; echo "$EPOCHREALTIME + $2 $TURN" >> "$1/log"; case "$3" in /*) until [ -f "$3" ]; do sleep 0.3; done;; *) sleep "$3";; esac; echo "$EPOCHREALTIME - $2 $TURN" >> "$1/log"' "${TOOLS:-$HERE}" "$1" "$2" "$3" "$4"
 }
 ask() { local w; read -r w < /proc/$$/winpid; python -S "$HERE/turn.py" "$1/.turns" "$2" "$3" $$ "$w" "${EPOCHREALTIME/[.,]/}" "$4"; }
 say() { if [ "$1" = 0 ]; then echo "  ok    $2"; else echo "  RED   $2   $3"; fi; }
+till() { local t=$SECONDS; until eval "$1"; do [ $((SECONDS-t)) -gt 45 ] && return 1; sleep 0.3; done; }      # till "<condition>"
 has() { case "$1" in $2) say 0 "$3";; *) say 1 "$3" "($1)";; esac; }
-line() {      # first come, first served, at most three small ones and five in all
-  local d=$T/line i; mkdir -p "$d"; for i in 1 2 3 4 5 6 7 8; do NEED=900 waiter "$d" "b$i" 2 & sleep 0.3; done; for i in 1 2 3 4 5; do waiter "$d" "w$i" 2 & sleep 0.3; done; wait
+line() {      # first come, first served, at most three small ones and five in all. The first ones hold their places until everybody is there
+  local d=$T/line i; mkdir -p "$d"; for i in 1 2 3 4 5; do NEED=900 waiter "$d" "b$i" "$d/go" & till "[ -f $d/pid_b$i ]"; done; for i in 1 2 3; do waiter "$d" "w$i" "$d/go" & till "[ -f $d/pid_w$i ]"; done
+  till '[ $(ls "'"$d"'/.turns" | wc -l) = 5 ]'; sleep 3; : > "$d/go"; wait
   python - "$(cygpath -m "$d/log")" <<'P'
 import sys
 ev = sorted((float(a), s, n) for a, s, n, *_ in (l.split() for l in open(sys.argv[1])))
@@ -20,20 +22,20 @@ def most(f):
     return top
 order = lambda k: [n for _, s, n in ev if s == "+" and n[0] == k]
 swaps = lambda o: max((abs(i - (int(n[1:]) - 1)) for i, n in enumerate(o)), default=99)
-ok(len(ev) == 26, "13 tests have begun and ended", len(ev))
-ok(most(lambda n: 1) <= 5 and most(lambda n: 1) >= 4, "never more than five at once, and the places are used", most(lambda n: 1))
+ok(len(ev) == 16, "8 tests have begun and ended", len(ev))
+ok(most(lambda n: 1) == 5, "five at once, never more", most(lambda n: 1))
 ok(most(lambda n: n[0] == "b") == 3, "three small ones at once", most(lambda n: n[0] == "b"))
 for k in "bw": ok(swaps(order(k)) <= 1, "first come, first served: " + " ".join(order(k)), "out of order")
 P
 }
 dead() {      # the place and the ticket of a killed script are given on
-  local d=$T/dead t; mkdir -p "$d"; waiter "$d" one 40 bench & waiter "$d" two 6 bench & sleep 3; waiter "$d" gone 1 bench & sleep 2; waiter "$d" next 1 bench & sleep 1.5
-  kill -9 "$(cat "$d/pid_gone")"; kill -9 "$(cat "$d/pid_one")"; t=$SECONDS; until grep -q "+ next" "$d/log" 2>/dev/null || [ $((SECONDS-t)) -gt 25 ]; do sleep 0.5; done
-  grep -q "+ next" "$d/log"; say $? "a killed test gives its place on ($((SECONDS-t)) s)"; ! grep -q "+ gone" "$d/log"; say $? "a killed waiting test takes no place"
-  sleep 7; [ -z "$(ls "$d/.queue")" ]; say $? "no ticket is left over" "$(ls "$d/.queue")"
+  local d=$T/dead t; mkdir -p "$d"; waiter "$d" one "$d/go" bench & waiter "$d" two "$d/go" bench & till "[ -d $d/.turns/1 ] && [ -d $d/.turns/2 ]"
+  waiter "$d" gone 1 bench & till "compgen -G '$d/.queue/*_bench_*' > /dev/null"; waiter "$d" next 1 bench & till '[ $(compgen -G "'"$d"'/.queue/*_bench_*" | wc -l) = 2 ]'
+  kill -9 "$(cat "$d/pid_gone")" "$(cat "$d/pid_one")"; t=$SECONDS; till "grep -q '+ next' $d/log 2>/dev/null"; say $? "a killed test gives its place on ($((SECONDS-t)) s)"
+  till "[ -z \"\$(ls $d/.queue)\" ]"; say $? "no ticket is left over" "$(ls "$d/.queue")"; ! grep -q "+ gone" "$d/log"; say $? "a killed waiting test takes no place"; : > "$d/go"
 }
 quiet() {     # a speed test waits for those that run, all others wait for the speed test
-  local d=$T/quiet; mkdir -p "$d"; NEED=900 waiter "$d" a 4 & sleep 2.5; QUIET=1 waiter "$d" q 3 & sleep 2; NEED=900 waiter "$d" b 1 & waiter "$d" c 1 & wait
+  local d=$T/quiet; mkdir -p "$d"; NEED=900 waiter "$d" a "$d/go" & till "[ -d $d/.turns/4 ]"; QUIET=1 waiter "$d" q 3 & till "[ -d $d/.turns/quiet ]"; NEED=900 waiter "$d" b 1 & waiter "$d" c 1 & till "[ -f $d/pid_b ] && [ -f $d/pid_c ]"; sleep 3; : > "$d/go"; wait
   local o; o=$(sort "$d/log" | awk '{printf "%s%s ", $2, $3}'); has "$o" "+a -a +q -q +[bc] *" "a speed test runs alone: $o"
 }
 memory() {    # no place without memory, and none when drive C: is full
