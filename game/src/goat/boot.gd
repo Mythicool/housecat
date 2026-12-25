@@ -13,9 +13,11 @@ extends RefCounted
 ##   porch    behind the glass door: deep snow, and a cat that comes back as a snowball
 ##   visitors people who ring the bell: a plumber, and a guest who is no cat person
 ##   doors    a cat is a liquid: under the door, one long arm, and Robin as the butler
+##   rival    a second cat behind the glass, fat and orange: the duel at the windows, and the choir
+##   deed     what a cat has rubbed its cheek on belongs to it, and Robin knows the law
 ##   ghosts   nobody will believe it: fifteen of something in the walls
 
-const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll", "porch", "doors", "visitors", "ghosts"]
+const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll", "porch", "doors", "visitors", "rival", "ghosts", "deed"]
 
 
 static func steps() -> Array:
