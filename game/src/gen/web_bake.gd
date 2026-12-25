@@ -12,7 +12,7 @@ const PICTURES := 220            ## how long each light is watched until it is c
 static var on: bool:             ## not worked out once: some scripts are read before the words of the command line
 	get: return World.args.has("bake_web")
 static var used := {}            ## title -> file in user://cache, filled by SdfMesher.held
-static var shadows := {}         ## from RoomShadows.gather
+
 static var _kits := {}           ## name -> [size, points of a finished Kit, squeezed]
 static var _dir := ""
 
@@ -124,6 +124,7 @@ static func _mesh() -> void:
 
 static func _shards() -> void:
 	var t0 := Time.get_ticks_msec()
+	PropShards.prepare(Props.all.filter(func(p: Prop) -> bool: return is_instance_valid(p)))          # the game itself asks for it only after the last step of the start
 	while not PropShards.is_ready and Time.get_ticks_msec() - t0 < 400000: await World.get_tree().process_frame
 	_put("shards", PropShards.pack())
 

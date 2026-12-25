@@ -24,7 +24,6 @@ var lit := [EVERYTHING, EVERYTHING]        ## layers of the rooms that sun and m
 var _loose: Array[RigidBody3D] = []        ## things that belong to a room while they rest
 var _bits := {}                  ## thing -> [layer of its room, layer now]
 var _next := 0
-var _pack := {}                  ## browser: the finished cells of every room, by the name of its node
 var _windows: Array[Dictionary] = []
 var _boxes := {}                 ## layer of a room -> its boxes
 var _asked := [Vector3.ZERO, Vector3.ZERO]
@@ -52,7 +51,6 @@ func _ready() -> void:
 ## Kit.keep must be on while the rooms are built, so that the points are still at hand. Reading them back from the graphics card would take seconds.
 func gather() -> void:
 	Kit.keep = false
-	if World.web and WebPack.has("shadows"): _pack = WebPack.get_var("shadows")
 	var jobs: Array[Dictionary] = []
 	for room: StringName in VisibleRooms.NODES:
 		var root := World.house.get_node_or_null(NodePath(VisibleRooms.NODES[room])) as Node3D
@@ -65,11 +63,8 @@ func gather() -> void:
 		if n is Node3D and n != World.house.garden and not n is Door and not n.has_meta(&"gathered"): rest.append(n)
 	jobs.append(_gather(rest, World.house, 1))
 	_gather_leaves(World.house.get_children().filter(func(n: Node) -> bool: return n is Door), World.house, 1)
-	if _pack.is_empty():
-		var all := WorkerThreadPool.add_group_task(func(i: int) -> void: jobs[i].parts = ShadowCells.cut(jobs[i].v, jobs[i].tri), jobs.size(), -1, true)
-		WorkerThreadPool.wait_for_group_task_completion(all)
-		if WebBake.on: for j in jobs: WebBake.shadows[String(j.home.name)] = j.parts
-	else: for j in jobs: j.parts = _pack.get(String(j.home.name), [])
+	var all := WorkerThreadPool.add_group_task(func(i: int) -> void: jobs[i].parts = ShadowCells.cut(jobs[i].v, jobs[i].tri), jobs.size(), -1, true)
+	WorkerThreadPool.wait_for_group_task_completion(all)
 	for j in jobs:
 		for p: Array in j.parts:
 			var i := ShadowCells.caster(p[0], p[1], j.bit)
@@ -89,12 +84,10 @@ func _gather(roots: Array[Node], home: Node3D, bit: int) -> Dictionary:
 	for r in roots: list.append_array(([r] if r is MeshInstance3D else []) + r.find_children("*", "MeshInstance3D", true, false))
 	for m: MeshInstance3D in list:
 		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or m.layers != 1 or not m.is_visible_in_tree() or _moves(m, home): continue
-		if _pack.is_empty():
-			var p := _points(m)
-			if p.is_empty(): continue
-			tri.append_array(_shift(p[1], v.size()))
-			v.append_array(back * m.global_transform * (p[0] as PackedVector3Array))
-		elif not m.has_meta(&"dark") and not m.has_meta(&"kit"): continue
+		var p := _points(m)
+		if p.is_empty(): continue
+		tri.append_array(_shift(p[1], v.size()))
+		v.append_array(back * m.global_transform * (p[0] as PackedVector3Array))
 		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY: m.queue_free()
 		else: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if home != World.house: paint(home, bit)

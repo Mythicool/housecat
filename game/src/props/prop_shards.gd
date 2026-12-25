@@ -27,10 +27,10 @@ static var _bare := StandardMaterial3D.new()             ## stands in while a wo
 
 ## Cuts the pieces of these things, one after the other in the background. Things that were cut before cost nothing.
 static func prepare(list: Array[Prop]) -> void:
-	if World.web and WebPack.has("shards"):              # finished pieces, unpacked at the moment of the break
-		if _packed.is_empty(): _packed = WebPack.get_var("shards")
-		list = list.filter(func(p: Prop) -> bool: return not _packed.has(_key(p)))
-		if list.is_empty() and _todo.is_empty():
+	if World.web:                      # finished pieces, unpacked at the moment of the break. What is not in the pack is cut at that moment, never before: there is no thread for it
+		if _packed.is_empty() and WebPack.has("shards"): _packed = WebPack.get_var("shards")
+		list = []
+		if _todo.is_empty():
 			is_ready = true
 			return
 	for p in list:
