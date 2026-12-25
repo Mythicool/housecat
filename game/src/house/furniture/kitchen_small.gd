@@ -10,29 +10,156 @@ static func coffee_machine(k: Kit, tint := Color(0.94, 0.94, 0.92)) -> void:
 		for z: float in [-0.114, 0.114]:
 			k.cylinder(0.014, 0.012, Vector3(x, 0, z), P.m(k, &"rubber", Color(0.025, 0.025, 0.025)))
 	k.slab(Vector3(0.27, 0.018, 0.28), 0.018, Vector3(0, 0.021, 0.02), P.m(k, &"brushed_metal", tint))
-	k.slab(Vector3(0.264, 0.278, 0.104), 0.022, Vector3(0, 0.169, 0.098), P.m(k, &"brushed_metal", tint))
+	# The upright terminates at the underside of the control housing.
+	k.slab(Vector3(0.264, 0.226, 0.104), 0.022, Vector3(0, 0.143, 0.098), P.m(k, &"brushed_metal", tint))
 	k.slab(Vector3(0.27, 0.052, 0.25), 0.023, Vector3(0, 0.282, 0.025), P.m(k, &"brushed_metal", tint))
-	k.box(Vector3(0.235, 0.002, 0.064), Vector3(0, 0.309, 0.03), P.m(k, &"plastic", Color(0.025, 0.027, 0.028)))
-	k.slab(Vector3(0.232, 0.02, 0.16), 0.012, Vector3(0, 0.038, -0.052), P.m(k, &"plastic", Color(0.025, 0.027, 0.028)))
-	# Nine strips leave eight open drainage slots above a dark sump.
+	for side: float in [-1.0, 1.0]:
+		for j in 7:
+			var a := Vector3(side * 0.13225, 0.2325, 0.074 + j * 0.008)
+			var b := a + Vector3.FORWARD * side * 0.003
+			k.quad(a, b, b + Vector3.DOWN * 0.039, a + Vector3.DOWN * 0.039, P.m(k, &"black_metal"))
+	_coffee_trays(k, tint)
+	_coffee_group(k)
+	_coffee_wand(k)
+	# Face the instrument panel towards the viewer for the printing.
+	var machine := k.frame
+	k.frame = machine * Kit.put(0, 0.282, -0.100, 180)
+	_coffee_gauge(k)
+	_coffee_switches(k)
+	k.frame = machine
+
+
+static func _coffee_trays(k: Kit, tint: Color) -> void:
+	# The grate rests on a pair of rails above a recessed sump.
+	k.slab(Vector3(0.232, 0.016, 0.16), 0.012, Vector3(0, 0.036, -0.052), P.m(k, &"plastic", Color("242422")))
+	P.loft(k, Vector2(0.232, 0.16), 0.012, [[-0.0008, 0], [0, 0.001], [0, 0.0075], [-0.0015, 0.009], [-0.005, 0.009], [-0.006, 0]],
+		Vector3(0, 0.041, -0.052), P.m(k, &"brushed_metal", tint), 0.0, 4)
+	for side: float in [-1.0, 1.0]:
+		k.box(Vector3(0.006, 0.0045, 0.144), Vector3(side * 0.100, 0.046, -0.052), P.m(k, &"black_metal"), 0.0)
 	for i in 9:
 		k.box(Vector3(0.216, 0.0015, 0.009), Vector3(0, 0.049, -0.118 + i * 0.016), P.m(k, &"brushed_metal", tint), 0.0005)
-	k.lathe([[0, 0], [0.036, 0], [0.04, 0.009], [0.036, 0.026], [0.029, 0.03], [0, 0.03]], Vector3(-0.025, 0.226, -0.058), P.m(k, &"chrome"))
-	k.lathe([[0, 0], [0.032, 0], [0.036, 0.007], [0.035, 0.016], [0.034, 0.016], [0.031, 0.002], [0, 0.002]], Vector3(-0.025, 0.21, -0.058), P.m(k, &"chrome"), 0.0005)
-	k.tube([Vector3(-0.025, 0.216, -0.083), Vector3(-0.025, 0.213, -0.112)], 0.007, Kit.HERE, P.m(k, &"chrome"), false, 1, 8)
-	k.tube([Vector3(-0.025, 0.213, -0.11), Vector3(-0.025, 0.205, -0.147)], [0.011, 0.013], Kit.HERE, P.m(k, &"plastic", Color(0.025, 0.027, 0.028)), false, 1, 8)
-	k.tube([Vector3(0.093, 0.257, -0.051), Vector3(0.108, 0.225, -0.071), Vector3(0.114, 0.123, -0.084), Vector3(0.098, 0.1, -0.105)], 0.003, Kit.HERE, P.m(k, &"chrome"), true, 1, 8)
-	k.cylinder(0.005, 0.009, Kit.put(0.098, 0.1, -0.105, 0, 150), P.m(k, &"chrome"))
-	k.cylinder(0.021, 0.005, Kit.put(-0.064, 0.283, -0.102, 0, 90), P.m(k, &"chrome"))
-	k.cylinder(0.018, 0.001, Kit.put(-0.064, 0.283, -0.108, 0, 90), P.m(k, &"porcelain"), 0.0002)
-	k.box(Vector3(0.001, 0.013, 0.0006), Kit.put(-0.061, 0.285, -0.1095, 0, 0, -32), P.m(k, &"black_metal"), 0.0001)
-	for x: float in [0.006, 0.04]:
-		k.cylinder(0.009, 0.006, Kit.put(x, 0.282, -0.102, 0, 90), P.m(k, &"chrome"))
-	k.tube([Vector3(0.087, 0.278, -0.102), Vector3(0.087, 0.287, -0.115)], 0.0025, Kit.HERE, P.m(k, &"chrome"), false, 2, 6)
+	# Cup warmer and bent guard rail.
+	k.slab(Vector3(0.206, 0.002, 0.167), 0.010, Vector3(0, 0.309, 0.03), P.m(k, &"brushed_metal", tint), 0.0006)
+	for j in 11:
+		for side: float in [-1.0, 1.0]:
+			var a := Vector3(side * 0.049 - 0.039, 0.31025, -0.033 + j * 0.0125)
+			var b := a + Vector3.RIGHT * 0.078
+			k.quad(a, b, b + Vector3.BACK * 0.003, a + Vector3.BACK * 0.003, P.m(k, &"black_metal"))
 	for x: float in [-0.112, 0.112]:
 		for z: float in [-0.065, 0.124]:
-			k.tube([Vector3(x, 0.308, z), Vector3(x, 0.327, z)], 0.003, Kit.HERE, P.m(k, &"chrome"), false, 1, 8)
-	k.tube([Vector3(-0.112, 0.327, -0.065), Vector3(-0.112, 0.327, 0.124), Vector3(0.112, 0.327, 0.124), Vector3(0.112, 0.327, -0.065)], 0.003, Kit.HERE, P.m(k, &"chrome"), false, 1, 8)
+			k.lathe([[0.006, 0], [0.006, 0.002], [0.003, 0.004], [0.003, 0.019]], Vector3(x, 0.308, z), P.m(k, &"chrome"), 0.0, 10)
+	k.tube([Vector3(-0.112, 0.327, -0.065), Vector3(-0.112, 0.327, 0.119), Vector3(-0.110, 0.327, 0.122),
+		Vector3(-0.107, 0.327, 0.124), Vector3(0.107, 0.327, 0.124), Vector3(0.110, 0.327, 0.122),
+		Vector3(0.112, 0.327, 0.119), Vector3(0.112, 0.327, -0.065)], 0.003, Kit.HERE, P.m(k, &"chrome"), false, 1, 8)
+
+
+static func _coffee_group(k: Kit) -> void:
+	# Measure down from the underside of the head casting.
+	var group := Kit.put(-0.025, 0.256, -0.058, 0, 180)
+	k.lathe([[0.036, -0.001], [0.040, 0.003], [0.040, 0.010], [0.038, 0.012], [0.036, 0.026], [0.032, 0.028]],
+		group, P.m(k, &"chrome"), 0.0, 28)
+	k.lathe([[0.034, 0.026], [0.034, 0.031]], group, P.m(k, &"rubber", Color("222320")), 0.0, 24)
+	k.lathe([[0.033, 0.030], [0.037, 0.031], [0.037, 0.038], [0.035, 0.041], [0.029, 0.045], [0.018, 0.048], [0, 0.048]],
+		group, P.m(k, &"chrome"), 0.0, 28)
+	k.tube([Vector3(-0.013, 0.060, 0), Vector3(-0.013, 0.054, 0), Vector3(-0.008, 0.051, 0), Vector3(0, 0.050, 0),
+		Vector3(0.008, 0.051, 0), Vector3(0.013, 0.054, 0), Vector3(0.013, 0.060, 0)], 0.0035, group, P.m(k, &"chrome"), false, 0, 8)
+	for side: float in [-1.0, 1.0]:
+		k.box(Vector3(0.008, 0.006, 0.018), group * Kit.put(side * 0.036, 0.033, 0), P.m(k, &"brushed_metal"), 0.001)
+		var outlet := group * Kit.put(side * 0.013, 0.058, 0)
+		k.lathe([[0.0032, 0], [0.0045, 0.0008], [0.0045, 0.006], [0.0036, 0.008], [0.0026, 0.008], [0.0026, 0.005]], outlet, P.m(k, &"chrome"), 0.0, 12)
+		k.lathe([[0.0027, 0.005], [0, 0.005]], outlet, P.m(k, &"black_metal"), 0.0, 12)
+	# The ferrule and tapered grip share a single axis through the portafilter.
+	var grip := Kit.put(-0.025, 0.221, -0.086, 0, -101)
+	k.lathe([[0.007, 0], [0.007, 0.014], [0.0105, 0.016], [0.011, 0.019], [0.011, 0.023], [0.009, 0.024]], grip, P.m(k, &"chrome"), 0.0, 16)
+	k.lathe([[0.009, 0.021], [0.0105, 0.024], [0.010, 0.033], [0.0115, 0.052], [0.013, 0.063], [0.012, 0.068],
+		[0.009, 0.070], [0, 0.071]], grip, P.m(k, &"plastic", Color("28231f")), 0.0, 18)
+	k.lathe([[0.005, 0.070], [0.005, 0.071], [0.004, 0.0717], [0, 0.0717]], grip, P.m(k, &"brushed_metal"), 0.0, 12)
+
+
+static func _coffee_wand(k: Kit) -> void:
+	var pivot := Kit.put(0.093, 0.256, -0.051, 0, 180)
+	k.lathe([[0.013, -0.001], [0.013, 0.002], [0.010, 0.007], [0.008, 0.008]], pivot, P.m(k, &"chrome"), 0.0, 16)
+	k.sphere(0.009, Vector3(0.093, 0.246, -0.051), P.m(k, &"brushed_metal"), 12)
+	# Swing forward of the milk carton, then down over the edge of the grate.
+	var elbow := Vector3(0.106, 0.115, -0.120)
+	var tip := Vector3(0.098, 0.100, -0.122)
+	k.tube([Vector3(0.093, 0.246, -0.051), Vector3(0.105, 0.230, -0.080), Vector3(0.108, 0.217, -0.106),
+		Vector3(0.108, 0.206, -0.116), Vector3(0.108, 0.194, -0.119), Vector3(0.108, 0.134, -0.119), elbow, tip],
+		0.003, Kit.HERE, P.m(k, &"chrome"), false, 0, 10)
+	k.lathe([[0.003, 0], [0.006, 0.002], [0.006, 0.005], [0.005, 0.007], [0.005, 0.033], [0.006, 0.035],
+		[0.006, 0.038], [0.003, 0.040]], Vector3(0.108, 0.148, -0.119), P.m(k, &"rubber", Color("292625")), 0.0, 12)
+	var axis := (tip - elbow).normalized()
+	var right := axis.cross(Vector3.BACK).normalized()
+	var nozzle := Transform3D(Basis(right, axis, right.cross(axis)), tip)
+	k.lathe([[0.0028, -0.003], [0.0055, -0.002], [0.0055, 0.003], [0.004, 0.009], [0.0015, 0.009], [0.0015, 0.006]],
+		nozzle, P.m(k, &"chrome"), 0.0, 12)
+	k.lathe([[0.0016, 0.006], [0, 0.006]], nozzle, P.m(k, &"black_metal"), 0.0, 10)
+
+
+## Printed strokes on the control face. The outline coordinates are in millimetres.
+static func _coffee_ink(k: Kit, c: Vector3, path: Array, ink: Material, width := 0.00075) -> void:
+	var a := c + Vector3(path[0], path[1], 0) * 0.001
+	for i in range(2, path.size(), 2):
+		var b := c + Vector3(path[i], path[i + 1], 0) * 0.001
+		var cap := (b - a).normalized() * width * 0.5
+		var edge := Vector3(-cap.y, cap.x, 0)
+		k.quad(a - cap + edge, b + cap + edge, b + cap - edge, a - cap - edge, ink)
+		a = b
+
+
+static func _coffee_gauge(k: Kit) -> void:
+	var mount := Kit.put(0.064, 0.001, 0) * P.OUT
+	k.lathe([[0.022, -0.0004], [0.022, 0.001], [0.020, 0.001]], mount, P.m(k, &"rubber", Color("30322f")), 0.0, 36)
+	k.lathe([[0.021, 0], [0.021, 0.004], [0.020, 0.006], [0.019, 0.0065], [0.018, 0.006], [0.0175, 0.0037]],
+		mount, P.m(k, &"chrome"), 0.0, 36)
+	k.lathe([[0.018, 0.004], [0, 0.004]], mount, P.m(k, &"porcelain", Color("fff3de")), 0.0, 36)
+	var face := Vector3(0.064, 0.001, 0.0042)
+	# Thirty half-bar intervals. A short sage sector marks the brew range.
+	for j in 31:
+		var angle := deg_to_rad(-126.0 + j * 8.4)
+		var ray := Vector3(sin(angle), cos(angle), 0)
+		var edge := Vector3(ray.y, -ray.x, 0) * (0.00041 if j % 10 == 0 else 0.00024)
+		var start := face + ray * (0.0125 if j % 2 == 0 else 0.0136)
+		var end := face + ray * 0.0149
+		k.quad(end - edge, end + edge, start + edge, start - edge, P.m(k, &"black_metal"))
+		if j >= 16 and j < 20:
+			var next := ray.rotated(Vector3.FORWARD, deg_to_rad(8.4))
+			k.quad(face + ray * 0.0168, face + next * 0.0168, face + next * 0.0153, face + ray * 0.0153, P.m(k, &"plastic", Color("63846e")))
+	var ink := P.m(k, &"black_metal")
+	for j in 4:
+		var a := deg_to_rad(-111.0 if j == 0 else -126.0 + j * 84.0)
+		var c := face + Vector3(sin(a), cos(a), 0) * 0.0095
+		if j >= 2:
+			_coffee_ink(k, c, [-1.9, 0.7, -1.2, 1.3, -1.2, -1.3], ink, 0.00045)
+			c.x += 0.0013
+		if j % 2 == 0:
+			_coffee_ink(k, c, [-0.8, 1.3, 0.8, 1.3, 0.8, -1.3, -0.8, -1.3, -0.8, 1.3], ink, 0.00045)
+		else:
+			_coffee_ink(k, c, [0.8, 1.3, -0.8, 1.3, -0.8, 0, 0.8, 0, 0.8, -1.3, -0.8, -1.3], ink, 0.00045)
+	# Rest the pointer at zero, held above the printing by the centre spindle.
+	_coffee_ink(k, face + Vector3.BACK * 0.0005, [2.4, 1.75, -10.1, -7.34], P.m(k, &"plastic", Color("aa4133")), 0.0011)
+	k.lathe([[0.0019, 0.004], [0.0019, 0.0053], [0.0014, 0.0057], [0, 0.0057]], mount, P.m(k, &"black_metal"), 0.0, 12)
+
+
+static func _coffee_switches(k: Kit) -> void:
+	for x: float in [-0.006, -0.040]:
+		var button := Kit.put(x, 0, 0) * P.OUT
+		k.lathe([[0.0105, -0.0004], [0.0105, 0.001], [0.0095, 0.0024], [0.0075, 0.0024], [0.007, 0.0015]],
+			button, P.m(k, &"chrome"), 0.0, 20)
+		k.lathe([[0.0073, 0.001], [0.0073, 0.003], [0.006, 0.0043], [0, 0.0045]], button, P.m(k, &"plastic", Color("303431")), 0.0, 20)
+	var toggle := Kit.put(-0.087, -0.004, 0) * P.OUT
+	k.lathe([[0.009, -0.0005], [0.009, 0.0018], [0.007, 0.003], [0, 0.003]], toggle, P.m(k, &"brushed_metal"), 0.0, 6)
+	k.tube([Vector3(-0.087, -0.004, 0.001), Vector3(-0.087, 0.005, 0.015)], 0.0025, Kit.HERE, P.m(k, &"chrome"), false, 1, 8)
+	k.tube([Vector3(-0.087, 0.002, 0.0103), Vector3(-0.087, 0.005, 0.015)], [0.0038, 0.0033], Kit.HERE, P.m(k, &"plastic", Color("342f2b")), false, 1, 10)
+	var ink := P.m(k, &"black_metal")
+	var cup := Vector3(-0.006, 0.017, 0.00025)
+	_coffee_ink(k, cup, [-4, 2.6, 3, 2.6, 2.2, -1.1, 1, -2, -2, -2, -3.2, -1.1, -4, 2.6], ink)
+	_coffee_ink(k, cup, [3, 1.8, 5, 1.8, 5, 0, 2.5, -0.6], ink)
+	_coffee_ink(k, cup, [-5, -3.5, 4.5, -3.5], ink)
+	for j in 3:
+		_coffee_ink(k, Vector3(-0.043 + j * 0.003, 0.017, 0.00025), [0.4, 3, -0.6, 1, 0.6, -1, -0.4, -3], ink)
+	_coffee_ink(k, Vector3(-0.087, 0.017, 0.00025), [0, -2.3, 0, 2.3], ink)
+	k.lathe([[0.0025, 0], [0.0016, 0]], Kit.put(-0.087, -0.018, 0.00025) * P.OUT, ink, 0.0, 12)
 
 
 static func kettle(k: Kit, tint := Color(0.68, 0.16, 0.1)) -> void:

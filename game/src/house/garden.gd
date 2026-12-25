@@ -54,14 +54,19 @@ func _ready() -> void:
 	_evening()
 
 
-static func mat(tex: StringName, tint := Color.WHITE, snow := 1.0, scale := 1.0, two_sided := false, fir := false) -> ShaderMaterial:
+enum Foliage { NONE, FIR, SHRUB }
+
+
+static func mat(tex: StringName, tint := Color.WHITE, snow := 1.0, scale := 1.0, two_sided := false, foliage := Foliage.NONE) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/house/outdoor.gdshader")
-	if two_sided or fir:
+	if two_sided or foliage != Foliage.NONE:
 		var s := Shader.new()
 		# Only the fir material cuts notches out of its silhouette. Keep
 		# early depth testing for the rest of the garden, including far woods.
-		var define := "#define FIR_NEEDLES\n" if fir else ""
+		var define := ""
+		if foliage == Foliage.FIR: define = "#define FIR_NEEDLES\n"
+		if foliage == Foliage.SHRUB: define = "#define SHRUB_LEAVES\n"
 		s.code = m.shader.code.replace("render_mode diffuse_lambert", define + "render_mode cull_disabled, diffuse_lambert")
 		m.shader = s
 	m.set_shader_parameter("tint", tint)
@@ -405,7 +410,7 @@ static func _bark_rings(k: Kit, m: ShaderMaterial, spine: Array, sides: int, r: 
 func _fir(k: Kit, arms: int, twigs: int) -> void:
 	# Snow is already modelled in clumps. Keep the undersides of the sprays
 	# dark green instead of bleaching the entire tree with the ground shader.
-	var needles := mat(&"", Color(0.160, 0.265, 0.202), 0.045, 1.0, true, true)
+	var needles := mat(&"", Color(0.160, 0.265, 0.202), 0.045, 1.0, true, Foliage.FIR)
 	var wood := mat(&"bark", Color(0.6, 0.55, 0.5), 0.3)
 	var white := mat(&"", Color.WHITE, 1.0)
 	k.tube([Vector3(0, 0, 0), Vector3(0.02, 1.7, 0.01), Vector3(0, 3.40, 0)], [0.075, 0.045, 0.006], Kit.HERE, wood, false, 0, 6)
@@ -545,51 +550,169 @@ static func _needles(k: Kit, root: Transform3D, line: Callable, wide: float, m: 
 
 func _bushes() -> void:
 	var k := Kit.new()
-	var m := mat(&"leaf", Color(0.55, 0.52, 0.42), 1.0, 2.0)
-	var noise := FastNoiseLite.new()
-	noise.frequency = 1.9
-	var lump := func(u: float, v: float) -> Vector3:
-		var t := TAU * u
-		var q := PI * 0.62 * v
-		var d := Vector3(sin(q) * cos(t), cos(q), -sin(q) * sin(t))
-		return d * Vector3(0.62, 0.55, 0.62) * (1.0 + 0.28 * noise.get_noise_3dv(d * 1.4) + 0.14 * noise.get_noise_3dv(d * 5.0))
-	k.sheet(22, 12, lump, Kit.HERE, m, Vector2(3.0, 1.2))
+	var leaf := mat(&"", Color(0.207, 0.327, 0.214), 0.022, 1.0, true, Foliage.SHRUB)
+	# Four unequal lobes break up the crown. The skirt runs below the
+	# snow even where the ground falls away from a short plant.
+	var shrub := func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var q := PI * 0.71 * v
+		var lobe := cos(4.0 * a + 0.55)
+		var r := 0.46 + 0.061 * lobe + 0.044 * sin(3.0 * a - 0.4) + 0.027 * sin(7.0 * a + v * 7.0)
+		var shoulder := 0.049 * lobe + 0.038 * sin(2.0 * a + 2.5 * v)
+		var h := 0.38 * cos(q) + shoulder * sin(PI * v) - 0.40 * smoothstep(0.72, 1.0, v)
+		return Vector3(r * sin(q) * cos(a) - 0.06 * (1.0 - v), h, -0.89 * r * sin(q) * sin(a))
+	k.sheet(14, 7, shrub, Kit.HERE, leaf, Vector2(3.0, 1.2))
+	var body: Kit.Buf = k._bufs[leaf]
+	var hull := body.v.duplicate()
+	for i in hull.size():
+		var light := smoothstep(-0.30, 0.45, hull[i].y)
+		body.c[i] = Color("8b9b8a").lerp(Color("d3decb"), light)
+		# The negative UV range marks the sheltered leaves under the sprays.
+		body.uv[i] = Vector2(3.0 * (i % 15) / 14.0 - 8.0, 1.2 * (i / 15) / 7.0)
+	_shrub_leaves(body, hull)
 	var places := []
 	for s: Vector3 in [Vector3(-7.6, 0, 6.6), Vector3(0.2, 0, 6.4), Vector3(2.7, 0, 6.3), Vector3(3.6, 0, 6.6), Vector3(6.0, 0, 6.8), Vector3(8.0, 0, 4.4), Vector3(8.1, 0, 0.6), Vector3(8.2, 0, -1.6), Vector3(-8.1, 0, 2.8), Vector3(-8.0, 0, -4.0), Vector3(-5.8, 0, -6.6), Vector3(-2.6, 0, -6.5), Vector3(4.6, 0, -6.8), Vector3(9.4, 0, 14.2), Vector3(-4.8, 0, 14.4)]:
 		places.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(1, _rng.randf_range(0.8, 1.15), 1) * _rng.randf_range(0.75, 1.15)), Vector3(s.x, height(s.x, s.z) + 0.18, s.z)))
 	Kit.spread(self, "Bushes", k.mesh(), places)
-	_winterberry(places)
+	_winterberry(places, hull)
 
 
-## Slender fruiting shoots break up the round snow caps. The garden's
-## shared random sequence also places the houses and icicles, so use our own.
-func _winterberry(places: Array) -> void:
+## Sample the two actual triangles of a cell on the 14 by 7 canopy.
+## The angular coordinate wraps at the seam, including under a drift.
+static func _shrub_skin(hull: PackedVector3Array, u: float, v: float) -> Vector3:
+	var x := fposmod(u, 1.0) * 14.0
+	var y := v * 7.0
+	var j := floori(y) * 15 + floori(x)
+	x -= floorf(x)
+	y -= floorf(y)
+	var third := hull[j + 1] if x > y else hull[j + 15]
+	return hull[j] * (1.0 - maxf(x, y)) + hull[j + 16] * minf(x, y) + third * absf(x - y)
+
+
+## Five staggered tiers of four-leaf sprays. Each blade starts just
+## inside the canopy, arches away from its neighbours and bends back down.
+static func _shrub_leaves(body: Kit.Buf, hull: PackedVector3Array) -> void:
+	var counts := [10, 13, 14, 16, 19]
+	for row in counts.size():
+		var count: int = counts[row]
+		for i in count:
+			var phase := 7.3 * i + 2.1 * row
+			var a := TAU * i / count + row * 2.4 + 0.066 * sin(phase)
+			var radial := Vector3(cos(a), 0, -sin(a))
+			var tier := 0.29 + 0.106 * row + 0.034 * cos(phase)
+			for j in 4:
+				var wave := sin(phase + 2.28 * j)
+				var fan := (j - 1.5) * 0.51 + 0.13 * wave
+				var at := _shrub_skin(hull, a / TAU + 0.026 * fan, tier + 0.027 * wave)
+				var base := at - radial * 0.012 - Vector3.UP * 0.010
+				var ray := radial.rotated(Vector3.UP, fan)
+				var reach := 0.175 - 0.045 * tier + 0.033 * cos(phase * 1.7 + 3.6 * j)
+				var fall := 0.040 + 0.17 * tier + 0.045 * wave
+				var tip := base + ray * reach + radial * 0.018 - Vector3.UP * fall
+				var width := 0.049 + 0.011 * cos(phase + j * 1.32)
+				_shrub_blade(body, base, tip, width, wave, phase + j * 1.83)
+
+
+## The two sides share a raised midrib. Four triangles per leaf, with
+## smooth edge normals and a full 0..1 blade coordinate system.
+static func _shrub_blade(body: Kit.Buf, base: Vector3, tip: Vector3, width: float, wave: float, phase: float) -> void:
+	var a := body.v.size()
+	var along := base.direction_to(tip)
+	var side := along.cross(Vector3.UP).normalized().rotated(along, 0.46 * sin(phase))
+	var normal := side.cross(along)
+	var v := 0.46 + 0.08 * wave
+	var mid := base.lerp(tip, v) + normal * (0.026 + 0.009 * cos(phase))
+	var edge := side * width + along * (wave * 0.014)
+	var tint := Color("acc7ad").lerp(Color("f7f4cb"), 0.5 + 0.43 * cos(phase))
+	body.v.append(base)
+	body.v.append(mid + normal * 0.013)
+	body.v.append(tip)
+	body.v.append(mid + edge)
+	body.v.append(mid - edge)
+	body.uv.append(Vector2(0.5, 0.0))
+	body.uv.append(Vector2(0.5, v))
+	body.uv.append(Vector2(0.5, 1.0))
+	body.uv.append(Vector2(1.0, v + wave * 0.06))
+	body.uv.append(Vector2(0.0, v - wave * 0.06))
+	body.c.append(tint.darkened(0.32))
+	body.c.append(tint)
+	body.c.append(tint.lightened(0.11))
+	body.c.append(tint.darkened(0.10))
+	body.c.append(tint.darkened(0.07))
+	for dir: Vector3 in [normal - along * 0.44, normal, normal + along * 0.48, normal + side * 0.34, normal - side * 0.34]:
+		var n := dir.normalized()
+		var t := side.slide(n).normalized()
+		body.n.append(n)
+		body.t.append(Vector4(t.x, t.y, t.z, 1.0))
+	body.tri.append(Vector3(a, a + 1, a + 3))
+	body.tri.append(Vector3(a + 1, a + 2, a + 3))
+	body.tri.append(Vector3(a, a + 4, a + 1))
+	body.tri.append(Vector3(a + 1, a + 4, a + 2))
+
+
+## A single blanket spans the crown. It bulges over the outer leaves
+## at unequal heights before rolling under into the sampled canopy.
+static func _shrub_snow(k: Kit, m: Material, hull: PackedVector3Array) -> void:
+	k.tint = Color("e7ecf3")
+	# Fraction of reach, horizontal overhang, depth above the foliage.
+	const SEGMENTS := 36
+	var section := [Vector3(0, 0, 0.083), Vector3(0.30, 0.030, 0.094), Vector3(0.60, 0.067, 0.108),
+			Vector3(0.82, 0.097, 0.106), Vector3(0.94, 0.113, 0.083), Vector3(1.0, 0.119, 0.042),
+			Vector3(1.0, 0.092, 0.010), Vector3(1.0, -0.045, -0.064)]
+	var blanket := func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var lip := 0.398 + 0.076 * sin(3.0 * a + 0.55) + 0.050 * cos(5.0 * a) - 0.031 * sin(7.0 * a)
+		var p: Vector3 = section[roundi(v * 7.0)]
+		# Snow bridges the creases between the angular folds of the leaves.
+		var q := lip * p.x
+		var skin := _shrub_skin(hull, u, q) * 0.50
+		skin += 0.25 * (_shrub_skin(hull, u - 0.030, q) + _shrub_skin(hull, u + 0.030, q))
+		var out := Vector3(cos(a), 0, -sin(a))
+		var drift := p.z + p.x * (0.024 * sin(2.0 * a + 3.0 * v) + 0.012 * sin(9.0 * a))
+		return skin + out * p.y * (1.0 + 0.18 * cos(6.0 * a)) + Vector3.UP * drift
+	k.sheet(SEGMENTS, 7, blanket, Kit.HERE, m)
+	var snow: Kit.Buf = k._bufs[m]
+	for i in SEGMENTS + 1:
+		snow.n[i] = Vector3.UP
+		snow.t[i] = Vector4(1, 0, 0, 1)
+		snow.c[5 * (SEGMENTS + 1) + i] = Color("d1dfea")
+		snow.c[6 * (SEGMENTS + 1) + i] = Color("94adc1")
+
+
+## Slender forked shoots carry small clusters, each fruit touching its twig.
+## Keep this seed and its draws independent of the rest of the garden.
+func _winterberry(places: Array, hull: PackedVector3Array) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2784
 	var k := Kit.new()
 	var bark := mat(&"", Color.WHITE, 0.12)
-	var fruit := mat(&"", Color.WHITE, 0.72)
+	var fruit := mat(&"", Color.WHITE, 0.14)
+	_shrub_snow(k, fruit, hull)
 	for i in 9:
-		var angle := 2.4 * i
+		var angle := 2.4 * i + 0.22 * sin(7.3 * i)
 		var along := Vector3(cos(angle), 0.0, sin(angle))
 		var side := along.cross(Vector3.UP)
 		var reach := rng.randf_range(0.33, 0.69)
-		var base := along * 0.20 + Vector3.UP * 0.08
-		var crown := along * reach + Vector3.UP * rng.randf_range(0.54, 0.89)
-		var fork := base.lerp(crown, 0.61) + along * 0.035 + side * rng.randf_range(-0.07, 0.07)
+		var base := along * 0.11 - Vector3.UP * 0.04
+		var crown := along * reach + Vector3.UP * rng.randf_range(0.64, 0.89) + side * 0.068 * cos(i * 1.72)
+		var fork := base.lerp(crown, 0.57 + 0.09 * sin(i * 1.6)) + along * 0.076 + side * rng.randf_range(-0.07, 0.07)
 		k.tint = Color("5c3121")
-		k.tube([base, fork, crown], [0.012, 0.0065, 0.002], Kit.HERE, bark, false, 0, 5)
+		k.tube([base, fork, crown], [0.014, 0.0065, 0.0006], Kit.HERE, bark, false, 0, 5)
 		for sign_x: float in [-1.0, 1.0]:
 			var joint := fork.lerp(crown, rng.randf_range(0.0, 0.48))
-			var dir := (side * sign_x + along * 0.5 + Vector3.UP * rng.randf_range(0.45, 1.7)).normalized()
+			var lean := 0.35 + 0.36 * sin(angle + sign_x)
+			var dir := (side * sign_x + along * lean + Vector3.UP * rng.randf_range(0.45, 1.7)).normalized()
 			var end := joint + dir * rng.randf_range(0.12, 0.23)
 			k.tint = Color("703e25")
 			k.tube([joint, end], [0.0045, 0.0015], Kit.HERE, bark, false, 0, 4)
 			for j in rng.randi_range(2, 5):
-				var stem := joint.lerp(end, 1.0 - 0.135 * j)
-				var berry := stem + along * (0.010 if j % 2 else -0.010)
+				var stem := joint.lerp(end, 1.0 - j * (0.155 + 0.018 * sin(angle + j)))
 				k.tint = Color("a82219").lerp(Color("ef512b"), rng.randf())
-				k.sphere(rng.randf_range(0.011, 0.015), berry, fruit, 6)
+				var radius := rng.randf_range(0.011, 0.015)
+				var bearing := j * 2.4 + angle
+				var berry := stem + along.rotated(dir, bearing) * (radius * 0.52)
+				var pose := Transform3D(Basis(side, bearing) * Basis.from_scale(Vector3.ONE * radius), berry)
+				k.lathe([[0, -0.94], [0.73, -0.65], [1.0, -0.04], [0.77, 0.61], [0, 0.94]], pose, fruit, 0.0, 8)
 	Kit.spread(self, "Winterberry", k.mesh(), places, false)
 
 

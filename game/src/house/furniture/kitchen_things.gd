@@ -37,7 +37,7 @@ static func list() -> void:
 	put.call(&"mug", -2.675, TOP, -4.545, 130, {"color": Color(0.93, 0.90, 0.82)})
 	put.call(&"spoon", -2.605, TOP, -4.470, 15)
 	for i in 3: put.call(&"egg", -2.085 + i * 0.052, TOP, -4.470 + 0.012 * (i % 2), i * 50.0)
-	put.call(&"milk_carton", -2.98, TOP, -4.700, 160)
+	put.call(&"milk_carton", -3.055, TOP, -4.682, 160)
 	put.call(&"sponge", -3.86, TOP, -4.445, 12)
 	# --- window sills: herbs, a snow globe, room for a cat between them
 	for i in 3: put.call(&"plant_pot", -4.98 + i * 0.165, SILL_N, -5.035, i * 70.0, {"plant": ["basil", "chives", "parsley"][i], "size": 0.056})

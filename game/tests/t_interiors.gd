@@ -14,6 +14,10 @@ const VIEWS := {
 	"casement": [Vector3(-1.22, 1.00, 4.44), Vector3(-1.60, 1.06, 5.15), 51.0],
 	"feeder": [Vector3(-1.83, 1.13, 4.85), Vector3(-1.90, 1.07, 8.60), 23.0],
 	"garden": [Vector3(-1.13, 1.04, 4.72), Vector3(0.23, 0.23, 6.43), 49.0],
+	"hedge": [Vector3(3.45, 0.65, 8.85), Vector3(3.15, 0.12, 6.45), 43.0],
+	"bush": [Vector3(9.87, -0.083, 1.05), Vector3(8.1, 0.12, 0.6), 44.0],
+	"berries": [Vector3(-4.44, 0.635, 13.21), Vector3(-4.8, 0.3, 14.4), 36.0],
+	"holly": [Vector3(0.88, 0.25, 7.16), Vector3(0.38, 0.085, 6.72), 44.0],
 	"fir": [Vector3(-1.90, 1.28, 4.89), Vector3(-7.60, 1.86, 19.50), 19.0],
 	"eastfir": [Vector3(7.4, 1.32, 6.49), Vector3(11.6, 1.60, 8.6), 54.0],
 	"spruce": [Vector3(-9.0, 1.2, 10.5), Vector3(-11.4, 1.45, 13.4), 52.0],
@@ -52,6 +56,10 @@ const VIEWS := {
 	"collar": [Vector3(-0.22, 0.785, -0.115), Vector3(0.17, 0.994, -0.20), 46.0],
 	"standing": [Vector3(-5.05, 1.135, 1.115), Vector3(-4.52, 1.426, 1.50), 50.0],
 	"lampfoot": [Vector3(-4.91, 0.206, 1.18), Vector3(-4.52, 0.106, 1.47), 43.0],
+	"toybin": [Vector3(-2.94, 0.205, 2.43), Vector3(-2.6, 0.099, 2.86), 36.0],
+	"lining": [Vector3(-2.76, 0.545, 3.075), Vector3(-2.6, 0.075, 2.86), 44.0],
+	"loops": [Vector3(-2.99, 0.205, 2.705), Vector3(-2.75, 0.144, 2.86), 36.0],
+	"coil": [Vector3(-2.645, 0.066, 2.446), Vector3(-2.595, 0.083, 2.718), 31.0],
 	"chain": [Vector3(-4.85, 1.243, 1.43), Vector3(-4.54, 1.307, 1.50), 38.0],
 	"speaker": [Vector3(-1.50, 0.82, 0.01), Vector3(-1.799, 0.633, -0.42), 41.0],
 	"fern": [Vector3(-5.99, 0.31, 0.54), Vector3(-6.33, 0.49, -0.06), 61.0],
@@ -85,6 +93,10 @@ const VIEWS := {
 	"hob": [Vector3(-5.84, 1.65, -3.86), Vector3(-6.28, 0.947, -4.005), 43.0],
 	"burner": [Vector3(-5.94, 1.048, -4.02), Vector3(-6.17, 0.932, -4.15), 31.0],
 	"kettle": [Vector3(-5.98, 1.21, -4.00), Vector3(-6.430, 1.063, -4.146), 34.0],
+	"espresso": [Vector3(-2.68, 1.185, -4.145), Vector3(-2.854, 1.082, -4.72), 40.0],
+	"gauge": [Vector3(-2.835, 1.186, -4.29), Vector3(-2.855, 1.202, -4.665), 23.0],
+	"grouphead": [Vector3(-2.84, 1.028, -4.315), Vector3(-2.846, 1.064, -4.707), 35.0],
+	"breakfast": [Vector3(-3.22, 0.355, -3.5), Vector3(-2.82, 1.075, -4.7), 29.0],
 	"whistle": [Vector3(-6.12, 1.205, -4.430), Vector3(-6.403, 1.076, -4.18), 26.0],
 	"handle": [Vector3(-6.205, 1.400, -4.05), Vector3(-6.434, 1.104, -4.135), 31.0],
 	"spout": [Vector3(-5.70, 1.015, -4.52), Vector3(-6.43, 1.050, -4.15), 23.0],
@@ -154,9 +166,54 @@ func _check_lamp(id: StringName, hour: float) -> void:
 	expect(is_equal_approx(float(value) if value != null else 0.0, expected), "%s shade matches the bulb" % id)
 
 
+## The rope and brass details are visual. The cat should still find the
+## same landing surface and toys should stay inside all eight sides.
+func _check_contacts(views: PackedStringArray) -> void:
+	if views.has("toybin"):
+		var centre: Vector3 = load("res://src/house/rooms/living.gd").place(&"toys").origin
+		var p := centre + Vector3.UP * 0.08
+		var base := World.ray(p, centre, World.L_FURNITURE)
+		expect(not base.is_empty() and absf(base.position.y - 0.012) < 0.001, "the toy basket has a low floor")
+		var walls := 0
+		for i in 8:
+			var hit := World.ray(p, p + Vector3.RIGHT.rotated(Vector3.UP, i * TAU / 8.0) * 0.20, World.L_FURNITURE)
+			if not hit.is_empty() and absf(p.distance_to(hit.position) - 0.147) < 0.001: walls += 1
+		expect(walls == 8, "all eight walls retain the toys")
+	if views.has("espresso"):
+		var c := Vector3(-2.86, 1.25, -4.765)
+		var hit := World.ray(c + 0.06 * Vector3.UP, c - 0.06 * Vector3.UP, World.L_FURNITURE)
+		expect(not hit.is_empty() and c.distance_to(hit.position) < 0.001, "the coffee machine keeps its landing height")
+		var milk_clear := false
+		for item: Dictionary in Plan.loose:
+			if item.kind != &"milk_carton": continue
+			var box := BoxShape3D.new()
+			box.size = Vector3(0.070, 0.182, 0.070)
+			var query := PhysicsShapeQueryParameters3D.new()
+			query.shape = box
+			query.transform = item.at * Kit.put(0, 0.095, 0)
+			query.collision_mask = World.L_FURNITURE
+			milk_clear = World.house.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+		expect(milk_clear, "the milk carton clears the coffee machine and paper roll")
+	if views.has("hedge"):
+		var bushes := World.house.garden.get_node("Bushes") as MultiMeshInstance3D
+		var berries := World.house.garden.get_node("Winterberry") as MultiMeshInstance3D
+		if not expect(bushes != null and berries != null, "both shrub layers exist"): return
+		var b := bushes.multimesh
+		var w := berries.multimesh
+		if not expect(b.instance_count == 15 and w.instance_count == 15, "fifteen planted shrubs"): return
+		var rooted := 0
+		for i in b.instance_count:
+			var t := b.get_instance_transform(i)
+			var low := (t * b.mesh.get_aabb()).position.y
+			if t.is_equal_approx(w.get_instance_transform(i)) and low <= Garden.height(t.origin.x, t.origin.z): rooted += 1
+		expect(rooted == b.instance_count, "all berry stems follow shrubs that reach the snow")
+
+
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
 	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
+	await get_tree().physics_frame
+	_check_contacts(views)
 	var width := int(World.arg("width", "960"))
 	for h in World.arg("hours", "10").split(",", false):
 		var prefix := "%s_%s_" % [World.arg("pass", "home").validate_filename(), h.validate_filename()]

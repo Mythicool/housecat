@@ -106,6 +106,39 @@ vec4 fir_colour(vec3 leaf, vec2 uv, float variation, float distance_to_eye) {
 }
 #endif
 
+#ifdef SHRUB_LEAVES
+// In the spaces between the large folded leaves, show layers of smaller
+// leaves on the dark core. Vary their inclination and spacing in each row.
+float undergrowth(vec2 p) {
+	vec2 id = floor(p);
+	vec2 q = fract(p) - 0.5;
+	float turn = hash(id);
+	q.x += (turn - 0.5) * (q.y + 0.3);
+	float radius = abs(q.x) + q.y * q.y * 1.75;
+	float face = 1.0 - smoothstep(0.30, 0.53, radius);
+	float centre = 1.0 - smoothstep(0.0, 0.045, abs(q.x));
+	return face * (0.22 + 0.7 * turn + 0.24 * q.y + 0.19 * centre);
+}
+
+vec3 shrub_colour(vec3 base, vec2 uv, float variation) {
+	vec2 pixel = fwidth(uv);
+	if (uv.x < 0.0) {
+		vec2 p = uv * vec2(14.0, 10.0);
+		float fade = 1.0 - smoothstep(0.013, 0.045, max(pixel.x, pixel.y));
+		p += (variation - 0.5) * vec2(0.68, 0.44);
+		float layer = max(undergrowth(p), undergrowth(p + vec2(0.5, 0.52)) * 0.86);
+		return base * mix(0.54, 0.19 + 0.98 * layer, fade) * (0.6 + 0.8 * variation);
+	}
+	float across = abs(uv.x - 0.5);
+	float vein = 1.0 - smoothstep(0.005, 0.024 + 0.4 * pixel.x, across);
+	float fine = 1.0 - smoothstep(0.012, 0.100, max(pixel.x, pixel.y));
+	float rib = 0.5 + 0.5 * cos((uv.y - 0.39 * across) * 51.0);
+	float shade = 0.46 + 0.86 * smoothstep(0.0, 0.91, uv.y) + 0.35 * (variation - 0.5);
+	vec3 green = base * shade * (1.0 + fine * 0.21 * rib * rib * rib);
+	return green * (1.0 + vec3(1.15, 0.66, 0.25) * vein * fine);
+}
+#endif
+
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize(mat3(MODEL_MATRIX) * NORMAL);
@@ -174,6 +207,11 @@ void fragment() {
 	ALBEDO = a;
 	ROUGHNESS = mix(mix(rough, 0.75, cover), 0.30, glint);
 	SPECULAR = 0.25 + 0.35 * glint;
+#ifdef SHRUB_LEAVES
+	ALBEDO = shrub_colour(a, UV, n);
+	SPECULAR = 0.11;
+	ROUGHNESS = 0.85;
+#endif
 	vec3 w = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 l = mix(sky_side, w.y > 0.0 ? sky_up * 1.15 : sky_down * 0.8, abs(w.y));
 	IRRADIANCE = vec4(l * 0.75 + sky_side * 0.15, 1.0);

@@ -154,27 +154,118 @@ static func basket(root: Node3D, at: Transform3D) -> void:
 	var k := LivingKit.start("ToyBasket")
 	k.frame = at
 	var rope := Mats.of("sisal", Color(1.0, 0.95, 0.86), 1.4)
-	# coiled rope: rings that grow
-	var outer := [[0.0, 0.0], [0.125, 0.0]]
-	var inner := [[0.0, 0.012]]
-	for i in 12:
-		var y := 0.007 + i * 0.0135
-		var r := 0.138 + 0.030 * sin(PI * minf(i / 13.0, 1.0) * 0.9)
-		for q: Vector2 in [Vector2(-0.0012, -0.42), Vector2(0.0030, 0.0), Vector2(-0.0012, 0.42)]: outer.append([r + q.x, y + q.y * 0.0135])
-		if i > 0: inner.push_front([r - 0.013, y])
-	inner.append([0.0, 0.012])
-	outer.append([0.152, 0.170])
-	outer.append([0.142, 0.170])
-	inner.reverse()
-	k.lathe(outer, Kit.HERE, rope, 0.0, 44)
-	var ins := []
-	for i in 12: ins.append([0.138 + 0.030 * sin(PI * minf((11 - i) / 13.0, 1.0) * 0.9) - 0.012, 0.166 - i * 0.0135])
-	ins.append([0.12, 0.012])
-	ins.append([0.0, 0.012])
-	k.lathe(ins, Kit.HERE, rope, 0.0, 44)
-	for s: float in [-1.0, 1.0]: k.tube([Vector3(s * 0.150, 0.150, -0.040), Vector3(s * 0.175, 0.185, -0.028), Vector3(s * 0.175, 0.185, 0.028), Vector3(s * 0.150, 0.150, 0.040)], 0.0062, Kit.HERE, Mats.of("leather", Color(0.55, 0.33, 0.20)), true, 0, 7)
+	var leather := Mats.of("leather", Color(0.55, 0.33, 0.20))
+	if k.known:
+		k.only(rope)
+		k.only(leather)
+	else:
+		_coils(k, rope)
+		for s: float in [-1.0, 1.0]: _strap(k, s, leather, rope)
 	k.place(root)
 	Kit.solid(root, Vector3(0.24, 0.012, 0.24), at * Kit.put(0, 0.006, 0), &"wood")
 	for i in 8:
 		var a := TAU * i / 8.0
 		Kit.solid(root, Vector3(0.012, 0.16, 0.125), at * Transform3D(Basis(Vector3.UP, -a), Vector3(cos(a) * 0.153, 0.082, sin(a) * 0.153)), &"wood")
+
+
+## The last coil is rolled over the edge. One continuous profile goes from
+## the underside up over the lip and back down to the floor under the toys.
+static func _coils(k: LivingKit, rope: Material) -> void:
+	var profile := [[0, 0], [0.124, 0]]
+	for i in 11:
+		for offset: float in [-0.5, -0.18, 0.18]:
+			var r := 0.138 + 0.030 * sin(PI * (i + offset) * 0.9 / 13.0)
+			profile.append([r + (-0.0017 if offset < -0.4 else 0.0029), 0.007 + (i + offset) * 0.0135])
+	profile.append_array([[0.1585, 0.14875], [0.162, 0.152], [0.161, 0.158], [0.158, 0.1645],
+		[0.155, 0.168], [0.151, 0.170], [0.147, 0.169], [0.143, 0.166], [0.143, 0.161],
+		[0.146, 0.154], [0.150, 0.14875]])
+	for i in range(10, 0, -1):
+		for offset: float in [0.0, -0.5]:
+			var r := 0.138 + 0.030 * sin(PI * (i + offset) * 0.9 / 13.0)
+			profile.append([r - (0.0124 if offset == 0.0 else 0.0097), 0.007 + (i + offset) * 0.0135])
+	profile.append_array([[0.120, 0.012], [0.0, 0.012]])
+	k.lathe(profile, Kit.HERE, rope, 0, 36)
+	# Pressed-in seams and small changes of tension from one turn to the next.
+	var buf: Kit.Buf = k._bufs[rope]
+	var inverse := k.frame.affine_inverse()
+	for i in buf.v.size():
+		var p := inverse * buf.v[i]
+		var y := p.y
+		if y <= 0.012: continue
+		var a := atan2(p.z, p.x)
+		var rise := smoothstep(0.012, 0.045, y)
+		var ripple := sin(3.0 * a + y * 17.0) + 0.58 * sin(7.0 * a - y * 28.0)
+		p.y += rise * 0.0011 * ripple * (1.0 - 0.7 * smoothstep(0.146, 0.170, y))
+		p += Vector3(p.x, 0, p.z) * (rise * 0.006 * sin(5.0 * a - y * 16.0))
+		buf.v[i] = k.frame * p
+		var crease := 1.0 - smoothstep(0.05, 0.72, absf(cos(PI * (y - 0.007) / 0.0135)))
+		var lay := Color.WHITE.lerp(Color(0.69, 0.56, 0.43), crease)
+		if y > 0.149: lay = Color(0.96, 0.89, 0.77)
+		elif y < 0.029: lay *= Color(0.86, 0.73, 0.60)
+		buf.c[i] = lay.lerp(Color(0.84, 0.74, 0.65), 0.08 + 0.05 * ripple)
+
+
+## Flat leather bends round the handhold. The ends follow the curve of the
+## basket, so both edges of the strap lie against the plaited wall.
+static func _strap(k: LivingKit, s: float, leather: Material, rope: Material) -> void:
+	var path: Array[Vector3] = [
+		Vector3(0.164, 0.126, -0.041), Vector3(0.158, 0.150, -0.041), Vector3(0.162, 0.166, -0.040),
+		Vector3(0.168, 0.176, -0.035), Vector3(0.174, 0.182, -0.026), Vector3(0.176, 0.184, -0.014),
+		Vector3(0.176, 0.184, 0.014), Vector3(0.174, 0.182, 0.026), Vector3(0.168, 0.176, 0.035),
+		Vector3(0.162, 0.166, 0.040), Vector3(0.158, 0.150, 0.041), Vector3(0.164, 0.126, 0.041)]
+	var section: Array[Vector2] = [Vector2(8, -1.3), Vector2(8, 1.3), Vector2(6.8, 2.3), Vector2(-6.8, 2.3),
+		Vector2(-8, 1.3), Vector2(-8, -1.3), Vector2(-6.8, -2.3), Vector2(6.8, -2.3)]
+	# Unroll the leather in metres, leaving its texture seam on the back bevel.
+	section.append(section[0])
+	var stride := section.size()
+	var across := PackedFloat32Array([0.0])
+	for i in range(1, stride):
+		across.append(across[-1] + section[i].distance_to(section[i - 1]) * 0.001)
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var t := PackedVector4Array()
+	var uv := PackedVector2Array()
+	var tri := PackedVector3Array()
+	var run := 0.0
+	var mirror := Vector3(s, 1, 1)
+	for j in path.size():
+		var p := path[j] * mirror
+		if j > 0: run += path[j].distance_to(path[j - 1])
+		var d := (path[mini(j + 1, path.size() - 1)] - path[maxi(j - 1, 0)]).normalized() * mirror
+		var side := d.cross(Vector3(s, 0, p.z * 5.8)).normalized()
+		var face := side.cross(d)
+		var grain := k.frame.basis * d
+		for i in stride:
+			var q: Vector2 = section[i]
+			var norm := Vector2(1, 0.16) if absf(q.x) == 8 else Vector2(0.16, 1)
+			v.append(p + (side * q.x + face * q.y) * 0.001)
+			n.append((side * norm.x * signf(q.x) + face * norm.y * signf(q.y)).normalized())
+			t.append(Vector4(grain.x, grain.y, grain.z, -1))
+			uv.append(Vector2(run, across[i]))
+			if j == 0 or i == 0: continue
+			var a := (j - 1) * stride + i - 1
+			var b := a + 1
+			tri.append(Vector3(a, b, b + stride))
+			tri.append(Vector3(a, b + stride, a + stride))
+	var last := v.size() - stride
+	for i in range(1, 7):
+		tri.append(Vector3(0, i + 1, i))
+		tri.append(Vector3(last, last + i, last + i + 1))
+	k.raw(leather, k.frame, v, n, t, uv, tri)
+	# Short running stitches sit on the broad face, just inside the cut edge.
+	k.quiet = true
+	k.tint = Color(0.90, 0.73, 0.52)
+	for j: int in [0, 4, 5, 6, 10]:
+		var a := j * stride + 2
+		var b := a + stride
+		var count := 2 if j == 4 or j == 6 else 4
+		var half_width := (v[a + 1] - v[a]).lerp(v[b + 1] - v[b], 0.5) * 0.04
+		for f: float in [0.13, 0.87]:
+			var start := v[a].lerp(v[a + 1], f) + n[a].lerp(n[a + 1], f) * 0.0004
+			var end := v[b].lerp(v[b + 1], f) + n[b].lerp(n[b + 1], f) * 0.0004
+			for i in count:
+				var lo := start.lerp(end, (i + 0.18) / count)
+				var hi := start.lerp(end, (i + 0.82) / count)
+				k.quad(lo - half_width, lo + half_width, hi + half_width, hi - half_width, rope)
+	k.tint = Color.WHITE
+	k.quiet = false

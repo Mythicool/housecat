@@ -176,11 +176,11 @@ static func _turn(ring: PackedVector2Array, i: int) -> float:
 
 
 ## One wall face with its holes, as a grid of fields that share all corners. Seen from the room, s runs from left to right.
-func _face(k: Kit, a: Vector2, b: Vector2, hs: Array, mat: Material, cut_a: float, cut_b: float) -> void:
+func _face(k: Kit, a: Vector2, b: Vector2, hs: Array, mat: Material, cut_a: float, cut_b: float, bottom := 0.0) -> void:
 	var d := (b - a).normalized()
 	var length := a.distance_to(b)
 	var xs := [cut_a, length - cut_b]
-	var ys := [0.0, Plan.CEIL]
+	var ys := [bottom, Plan.CEIL]
 	var cuts := []                            # [s0, s1, y0, y1, round]
 	for h: Array in hs:
 		var arch: bool = h[2].kind == "arch"
@@ -428,7 +428,9 @@ func _outside() -> void:
 		var inward := Vector2(d.y, -d.x) * Plan.OUTER
 		var hs := []
 		for h: Array in holes(a + inward, c + inward): hs.append(h)
-		_face(k, a, c, hs, brick, 0.0, 0.0)
+		# The garden is below the floor. Continue the same courses of
+		# brick past the snowline, including below the door thresholds.
+		_face(k, a, c, hs, brick, 0.0, 0.0, Garden.GROUND - 0.16)
 	# round the holes: brick on the outer 10 cm, the window frame stands behind it
 	for name: StringName in Plan.OPENINGS:
 		var o: Dictionary = Plan.OPENINGS[name]
