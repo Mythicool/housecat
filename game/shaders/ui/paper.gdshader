@@ -49,13 +49,13 @@ void fragment() {
 	vec4 tint = COLOR;
 	float px = fwidth(at.x);
 	float past = dot(p, fold.xy) - fold.z;
-	if (fold.w > 0.5) {                                 // the back of the peeled corner, seen from above
-		vec2 q = p - 2.0 * past * fold.xy;
-		float a = clamp(inside(q, 0.0) / px + 0.5, 0.0, 1.0) * step(past, 0.0);
+	bool back = fold.w > 0.5;                          // the back of the peeled corner, seen from above
+	float d = inside(back ? p - 2.0 * past * fold.xy : p, 0.0);      // browser version: asked twice at most, Direct3D needs seconds for every call of it
+	if (back) {
+		float a = clamp(d / px + 0.5, 0.0, 1.0) * step(past, 0.0);
 		float roll = exp(past * 0.09);                  // bright where it bends, darker behind
 		COLOR = vec4(vec3(0.90, 0.885, 0.85) * (0.80 + 0.22 * roll), a * tint.a);
 	} else {
-		float d = inside(p, 0.0);
 		float a = clamp(d / px + 0.5, 0.0, 1.0);
 		vec3 c = tint.rgb;
 		float grain = cloud(p * 0.018 + look.y * 3.0), fine = noise(p * 0.9), fibre = noise(vec2(p.x * 0.07 + grain * 3.0, p.y * 0.8));
@@ -93,7 +93,8 @@ void fragment() {
 			c = mix(vec3(0.1, 0.09, 0.09), c * (0.9 + 0.2 * noise(p * 0.6)), full);
 		}
 		a *= tint.a * step(past, 0.0);
-		float far = -inside(p - vec2(3.0, 7.0), 0.0);
+		vec2 low = p - vec2(3.0, 7.0);                  // the shadow does not need the torn edge
+		float far = kind >= 4 ? length(low - box * 0.5) - box.y * 0.5 : rounded(low, box, kind == 0 ? 0.0 : 9.0) + (kind == 0 && look.z > 0.5 ? 6.0 : 0.0);
 		float dark = extra.x * 0.40 * exp(-pow(max(far + 7.0, 0.0) / 11.0, 1.5)) * tint.a * step(past, 0.0);
 		if (kind == 1 || kind == 5) dark = 0.0;
 		float all = a + dark * (1.0 - a);
