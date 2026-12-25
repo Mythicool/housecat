@@ -36,9 +36,6 @@ void fragment() {
 	float f = field(wpos.xz);
 	if (f < 0.0) discard;
 	float z = textureLod(depth_tex, SCREEN_UV, 0.0).r;
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-	z = z * 2.0 - 1.0;
-#endif
 	vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, z, 1.0);
 	vec3 below = (INV_VIEW_MATRIX * vec4(v.xyz / v.w, 1.0)).xyz;
 	if (below.y < wpos.y - 0.011 - 0.004 * length(VERTEX)) discard;

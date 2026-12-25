@@ -19,7 +19,6 @@ const PAUSE := [50.0, 120.0]
 var band := Band.new()
 var cost_ms := 0.0                             ## time in the sound thread for one half beat, for the tests
 var _player := AudioStreamPlayer.new()
-var _web: WebSounds                            ## without a sound thread finished loops play instead
 var _out: AudioStreamGeneratorPlayback
 var _size := 0
 var _busy := false
@@ -33,26 +32,22 @@ var _quiet := -9.0                             ## seconds of silence that are le
 func _ready() -> void:
 	name = "Music"
 	process_mode = Node.PROCESS_MODE_PAUSABLE
-	if World.web:
-		_web = WebSounds.new()
-		add_child(_web)
-	else:
-		var g := AudioStreamGenerator.new()
-		g.mix_rate = 44100.0
-		g.buffer_length = 0.8
-		_player.stream = g
-		_player.bus = &"Music"
-		add_child(_player)
-		_player.play()
-		_out = _player.get_stream_playback()
-		_size = _out.get_frames_available()
-		band.rng.randomize()
+	var g := AudioStreamGenerator.new()
+	g.mix_rate = 44100.0
+	g.buffer_length = 0.8
+	_player.stream = g
+	_player.bus = &"Music"
+	add_child(_player)
+	_player.play()
+	_out = _player.get_stream_playback()
+	_size = _out.get_frames_available()
+	band.rng.randomize()
 	Bus.prop_broke.connect(func(_p: Node, _at: Vector3, by_cat: bool) -> void: _chain = minf(_chain + (0.42 if by_cat else 0.1), 1.2))
 	Bus.prop_fell.connect(func(_p: Node, _s: float, by_cat: bool) -> void: _chain = minf(_chain + (0.16 if by_cat else 0.03), 1.2))
 	Bus.mischief.connect(func(_k: StringName, _w: Node, points: int, _at: Vector3) -> void: _chain = minf(_chain + clampf(points * 0.02, 0.05, 0.4), 1.2))
 	Bus.moment.connect(func(weight: float, _at: Vector3) -> void: if weight > 0.7: breathe())
 	Bus.human_slipped.connect(func(_c: StringName, _d: Array, _p: Vector3) -> void: breathe())
-	if not World.web: Sfx.work(func(y: Synth) -> void:
+	Sfx.work(func(y: Synth) -> void:
 		band.load_from(Sfx.bank, y)
 		_loaded = true)
 
@@ -61,12 +56,7 @@ func _ready() -> void:
 func breathe() -> void:
 	if playing == Band.REST or _quiet > -2.5: return
 	_quiet = BREATH
-	_loud(-80.0)
-
-
-func _loud(db: float) -> void:
-	if _web: _web.loud(db)
-	else: _player.volume_db = db
+	_player.volume_db = -80.0
 
 
 func _breath(dt: float) -> void:
@@ -74,7 +64,7 @@ func _breath(dt: float) -> void:
 	var before := _quiet
 	_quiet -= dt / maxf(Engine.time_scale, 0.1)          # it is the same third of a second in slow motion
 	if before <= 0.0 or _quiet > 0.0: return
-	_loud(0.0)
+	_player.volume_db = 0.0
 	Sfx.play(&"drum_crash", Vector3.ZERO, -3.0)
 	Sfx.play(&"drum_kick", Vector3.ZERO, 5.0)
 
@@ -82,9 +72,6 @@ func _breath(dt: float) -> void:
 func _process(dt: float) -> void:
 	_breath(dt)
 	_chain = maxf(_chain - dt * 0.07, 0.0)
-	if _web:
-		playing = _web.want(_want(dt), 1.0 + clampf(run - 1.0, 0.0, 3.5) * 0.10, dt)
-		return
 	if not _loaded or _busy or _out == null: return
 	var want := _want(dt)
 	if want == Band.REST and band.is_silent():

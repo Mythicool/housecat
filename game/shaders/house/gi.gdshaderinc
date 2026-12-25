@@ -5,19 +5,12 @@
 // Use in fragment():   IRRADIANCE = gi_irradiance(world_position, world_normal);
 // Rooms have their own grids, so light never leaks through a wall. The numbers here must fit Plan (tests/t_house.gd compares them).
 
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-#define GI_WEB
-global uniform sampler2D gi_sum : filter_linear, repeat_disable;         // light of all probes, see gi_core
-global uniform sampler2D gi_strips : filter_linear, repeat_disable;      // round pictures of the rooms
-global uniform sampler3D gi_far : filter_linear, repeat_disable;
-#else
 global uniform sampler3D gi_r : filter_linear, repeat_disable;
 global uniform sampler3D gi_g : filter_linear, repeat_disable;
 global uniform sampler3D gi_b : filter_linear, repeat_disable;
 global uniform sampler3D gi_far : filter_linear, repeat_disable;
 global uniform sampler3D gi_paint : filter_nearest, repeat_disable;
 global uniform sampler2DArray gi_view : filter_linear_mipmap, repeat_disable;
-#endif
 global uniform float gi_on;             // 0 when a test runs without the house: then the normal light of the environment stays
 global uniform vec3 sky_up;             // light from straight above, from the horizon, from the snow on the ground
 global uniform vec3 sky_side;
@@ -76,11 +69,7 @@ void gi_all(vec3 p, vec3 n, vec3 flat_n, vec3 look, float ro, out vec4 irradianc
 	float shade = gi_shade(p, flat_n);
 	vec3 m = reflect(look, n);
 	irradiance = vec4(gi_light(p, n) * shade, 1.0);
-#ifdef GI_WEB
-	float dull = smoothstep(0.32, 0.46, ro);
-#else
 	float dull = smoothstep(0.42, 0.62, ro);
-#endif
 	vec3 r = vec3(0.0);
 	if (dull < 1.0) r = gi_mirror(p + flat_n * 0.01, m, ro) * mix(1.0, shade, 0.5);
 	if (dull > 0.0) r = mix(r, gi_light(p, m) * shade, dull);

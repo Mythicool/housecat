@@ -69,9 +69,6 @@ void fragment() {
 	vec2 at = SCREEN_UV + bend;
 	// not the leg of the cat that stands in front of the water
 	float z = textureLod(depth_tex, at, 0.0).r;
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-	z = z * 2.0 - 1.0;
-#endif
 	vec4 v = INV_PROJECTION_MATRIX * vec4(at * 2.0 - 1.0, z, 1.0);
 	if (v.z / v.w > VERTEX.z + 0.01) at = SCREEN_UV;
 	vec3 below = textureLod(screen_tex, at, 0.0).rgb;

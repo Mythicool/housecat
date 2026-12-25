@@ -73,9 +73,6 @@ void fragment() {
 	vec3 hit = VERTEX - VIEW * (1.0 - h) * tall / down;
 	vec4 clip = PROJECTION_MATRIX * vec4(hit, 1.0);
 	DEPTH = clip.z / clip.w;
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-	DEPTH = DEPTH * 0.5 + 0.5;
-#endif
 	vec2 s = (textureLod(tex_relief, q / tile, lod).xy * 2.0 - 1.0) / gain;
 	vec3 n = normalize(NORMAL * 1.6 + (TANGENT * s.x + BINORMAL * s.y) * 0.22);
 	// thin dark lines in uneven diamonds, tied tuft by tuft

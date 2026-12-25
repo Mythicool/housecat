@@ -195,8 +195,6 @@ static func kept(title: String, key: String, make: Callable) -> Variant:
 
 ## The kept result or null. May be called from any thread, like hold.
 static func held(title: String, key: String) -> Variant:
-	if World.web: return WebPack.get_var(title)              # the browser has no script texts and no card that could make it: the pack knows it by its name alone
-	if WebBake.on: WebBake.used[title] = _place(title, key)
 	var f := FileAccess.open(_place(title, key), FileAccess.READ)
 	return f.get_var() if f else null
 

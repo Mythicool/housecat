@@ -155,7 +155,7 @@ static func _repeat(b: PackedByteArray, times: int) -> PackedByteArray:
 
 ## The triangles of all layers. The outer layer comes first: what it covers is hidden for the layers below, which saves most of the drawing.
 ## Over short fur the upper layers are left out: a triangle only gets as many as its hair needs when it stands straight up.
-static func layer_ids(a: Array, layers: int, gap := GAP) -> PackedInt32Array:
+static func layer_ids(a: Array, layers: int) -> PackedInt32Array:
 	var ids: PackedInt32Array = a[Mesh.ARRAY_INDEX]
 	var color: PackedColorArray = a[Mesh.ARRAY_COLOR]
 	var part: PackedFloat32Array = a[Mesh.ARRAY_CUSTOM1]
@@ -164,7 +164,7 @@ static func layer_ids(a: Array, layers: int, gap := GAP) -> PackedInt32Array:
 	need.resize(n)
 	for i in n:
 		var long := color[i].r * 0.030
-		need[i] = 0 if long < 0.0002 else mini(ceili(maxf(long / (gap * lerpf(1.0, 1.6, part[i * 4])), 5.0 * GAP / gap)) + 1, layers)
+		need[i] = 0 if long < 0.0002 else mini(ceili(maxf(long / (GAP * lerpf(1.0, 1.6, part[i * 4])), 5.0)) + 1, layers)
 	var of_layer: Array[PackedInt32Array] = []             # triangles by the number of layers they need
 	for l in layers + 1: of_layer.append(PackedInt32Array())
 	for i in range(0, ids.size(), 3):
