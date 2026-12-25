@@ -51,7 +51,7 @@ Everything is committed step by step. **Seven agents (H1 H2 H7 H8 H9 W1 W2) and 
 | not begun | H6 (porch and snowball), H5 (visitors), G10 G14 G12 G13, **P4 speed** | |
 
 - Builds: `build/Housecat/Housecat.exe` is `c45f918` with the chimney man. It starts and plays; its test `t_demo` ran out of its 90 s on the full computer before the end, so run `LIMIT=240 bash tools/play_build.sh` once more. `build/Housecat_prev` is the one before.
-- 14 and more commits are not pushed yet: at 20:00 `Could not resolve host: github.com` (see Known errors). `git push` again.
+- Pushed until 20:12. Push again after every hour of work: `git push` (main session only).
 - First look with the browser renderer (`--rendering-method gl_compatibility`, log `shots/gd_web_gl.log`): the game starts, shaders with premultiplied alpha do not compile there (`'premul_alpha' : undeclared identifier`).
 - The visitor comes in the first night of play on 24 to 26 December, from 21:30 of the game. A new life begins at 7:12, one hour is one minute.
 
@@ -90,7 +90,7 @@ Used: `resume-after-account-switch`, `codex-delegate`, `workflow-authoring`, `se
 At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictures per second, evening kitchen 87, falling tree 69, two gifts at once 64 with one picture of 64 ms. Compare only with `QUIET=1`, old and new directly one after the other.
 
 ## Known errors
-- **Network**: since 19:50 names are not resolved on this PC: `Resolve-DnsName github.com` times out through the system, 1.1.1.1 and 127.0.0.1 (AdGuardHome), while `ping 1.1.1.1` answers in 17 ms. Six games ran on four cores then (guess: overload). `git push`, `gh` and Gemini need it. When it stays: a matter for the user (AdGuardHome or router).
+- **Network**: from 19:50 to 20:10 names were not resolved on this PC: `Resolve-DnsName github.com` times out through the system, 1.1.1.1 and 127.0.0.1 (AdGuardHome), while `ping 1.1.1.1` answers in 17 ms. Six games ran on four cores then (guess: overload). It came back by itself. `git push`, `gh` and Gemini need it.
 - **Processor**: at most four games at once (`take_turn` in `tools/env.sh`). With six of them each command took ten times as long. Do not put `exec nice` into `env.sh`, it hung; `nice` stands only before the game in `gd.sh`.
 - **Memory**: a game with a window reserves 3 GB. With several of them the page file on C: grew from 6.5 to 12.7 GB, C: had 0.65 GB left and Codex died with `memory allocation of 3702784 bytes failed`. Now each test waits until there is room (`tools/room.py`, `_room` in `tools/env.sh`). Look at `python tools/room.py` (MB of memory, MB on C:).
 - Gemini: `error: invalid model selection (--model "gemini-4-neon-medium"...) is not recognized`. Seen at 19:20 on the full computer, `agy models` says `timed out waiting for available models`. At 18:26 the same call worked. Try again when the computer is calm.
