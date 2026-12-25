@@ -14,8 +14,8 @@
 - Not in the brief: Robin really stands in the bath now, behind a curtain that closes. Flush, and a head and a hand come out: COLD!
 - Numbers changed: a wall throws from 1.9 m/s on, 45 s of flood, no puddles of `Spills` but one sheet of water (`flood.gd`).
 - Repaired on the way: a camera in the niche of a window made the bedroom black (`light.gd`).
-- Found by the pairs of `t_chaos`: wide eyes stayed after a jump out of the jet, and who jumped off without the stick came down on the ball again.
-- Proof: `t_roll` (15 rides through all doors 92 checks, seams 174), `t_chaos --only=pairs` with `ball jet stare geyser` in both directions.
+- Found by tests: the hall runner in folds before the bath door locked Robin out of the bath for ever (`rug_surf.gd`, one line); the lid lay shut while it said open; wide eyes stayed after a jump out of the jet.
+- Proof, all without a window: `t_roll` 109 + 41 + doors 92 + seams 174, 0 failed; `t_chaos --only=pairs` with `ball jet stare geyser` first ok; `t_boot --ui --mind` ok. 1920x1080: cat on the ball 62 pictures per second, bath dry 83, flooded 76.
 - Lesson: `body_entered` comes when the speed is gone already, keep the speed of the tick before. `Human.reach` follows a Node3D, not a function. A waiting `MindScene` goes on only at the beat of the mind, so small movements belong into `_process`.
 
 ## 2026-12-25, H2 the picture shows the joke
