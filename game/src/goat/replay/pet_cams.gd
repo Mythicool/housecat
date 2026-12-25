@@ -126,6 +126,8 @@ func _ready() -> void:
 	Bus.mischief.connect(func(_k: StringName, _w: Node, _n: int, pos: Vector3) -> void: if _seen_by_any(pos): record(1.6))
 	Bus.cat_launched.connect(func(_by: StringName, _v: Vector3) -> void: record(2.0))
 	Bus.prop_fell.connect(func(p: Node, _s: float, by_cat: bool) -> void: if by_cat and p is Prop and (p as Prop).worth > 3: record(1.2))
+	var paw := World.cat.get_node_or_null(^"Paw") as CatPaw
+	if paw: paw.swatted.connect(func(_what: Node, at: Vector3) -> void: if _seen_by_any(at): record(1.6))          # before the mug falls, or the film begins with the pieces
 	Bus.morning.connect(_on_morning)
 	if World.sim:
 		var s := World.sim as Sim
@@ -333,7 +335,7 @@ func keep_film(weight: float, at: Vector3, words: String, kind: StringName = &"m
 
 
 func _finish(f: Film, ring: Array) -> void:
-	await RenderingServer.frame_post_draw
+	await World.drawn()
 	if not is_inside_tree() or ring.is_empty(): return
 	while ring.size() < Film.COUNT: ring.append(ring.back())
 	var count := {}
