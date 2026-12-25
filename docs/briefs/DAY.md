@@ -1,5 +1,8 @@
 # 25 December 2026: who works on what (read this after CLAUDE.md and COMMON.md)
 
+**07:10: the limit ended all five sessions at 06:14, and the user is on the first account again. Each task goes on in a fresh session with the same name and the same files (table below). The work of the session before you lies in the folder without a commit (h6b, g10, h5) or in the last commits (j4b, w3). Read it, finish it, commit it. Never reset, clean, stash or check out anything: a copy of all open files is `refs/snapshots/20261225-0613`. The lead is now the session "Extra agents setup".**
+**Save the allowance: commit every working step at once, look at small pictures, do not wait in long loops, start no agents. When the five-hour limit is at 90 percent, write STATE into your brief, commit and stop. The app continues you when it is renewed (12:00).**
+
 The PC restarted at 05:09 and the user changed the account. No older session is at work any more. Base of everything below: `cb679fb`, `check.sh` clean, `t_boot --ui --mind` ok (05:26).
 
 | Session | Task | Its files. Nobody else touches them |

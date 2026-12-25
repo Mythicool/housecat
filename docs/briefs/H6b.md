@@ -36,4 +36,13 @@ Judge each by one question: would you do it a second time?
 
 Add your states to the list of `tests/t_chaos.gd`. DONE WHEN 1 and 2 are done and at least the first three of part 3 are in, with a film sheet that you and Gemini have looked at.
 
-## STATE
+## STATE (25 December, 07:10, written by the lead from the logs)
+The session h6b ended at 06:14 by the limit. **Its work lies in the folder without a commit: read it, finish it, commit it.** Changed: `porch.gd porch_door.gd roof_fall.gd snow_ball.gd snow_field.gd t_porch.gd`, new: `snowman.gd icicles.gd porch_robin.gd snow_shapes.gd`, a few lines in `audio/make_snow.gd` and `audio/names.gd`. Findings of the review: `docs/reviews/porch_review_seams.md`, `porch_review_world.md` (check in the diff which of the nine are repaired already).
+
+Last full run (06:13 to 06:18, logs `shots/gd_h6ra.log`, `gd_h6rb.log`, `gd_h6rc.log`): 140 checks green, 6 red. Hints from the session that built the porch, none of them tried:
+- `FAIL  4.6 m, through [&"outside", &"living"], it ends with: rest` and `FAIL  3.1 m, through [], it ends with: rest`: a ride that dies. Print place, speed and `_floor` in every tick of the last second. Suspects: the sill (2 cm, `PorchSill`), the edge of the leaf while it still slides (`_find_the_door` opens it only 0.45 s before the ball arrives), a ball that has grown wider than the gap.
+- `FAIL  it lies (0.98)`: the shovel is awake but stands. It leans 10 degrees against the wall, so it must first pass the upright: more than 1.1 in `Shovel._woke`, or its blade stands in the ground (`DECK + 0.02` against `TREAD`).
+- `FAIL  flop: the cat stands`, `flop: and can be touched`: the test. The key flop during a ride makes a limp cat, and it stays limp until the key comes again. Tap it a second time before the two checks.
+- `FAIL  new snow fills the trench: 0.057`: `fill()` does 12 rows in each picture, and a test without a window has few pictures. Wait until `field._more` is 0, not 1.5 seconds.
+
+Order: green, commit, line `REPAIRS IN: <commit>` here, then part 2 and 3.
