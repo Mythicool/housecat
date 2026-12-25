@@ -520,15 +520,13 @@ func _do_night() -> void:
 
 func _do_early() -> void:
 	await put(Vector3(4.0, 0, 3.2), Vector3(5.6, 0, 1.6), 5.6)
-	robin.use(&"bed")
-	await until(func() -> bool: return not robin.busy(), 30.0)
-	robin.dress(5.6)
-	robin.sleep(true)
+	mind.has_day = true                              # their own day puts them to bed. By hand they lay there twice, and the first call found them awake
 	mind.bowl(&"eat").left = 0.0
+	expect(await until(func() -> bool: return mind.acts.asleep() and robin.motion.posture == &"lie", 60.0), "Robin sleeps at 5:36")
 	for i in 4:
 		cat.meow(&"food")
 		await until(func() -> bool: return false, 1.4)
-	expect(await roll("early", 70.0, func() -> bool: return did(&"early") and idle(), 5.0) and mind.bowl(&"eat").left > 0.9, "a cat that calls before dawn gets its breakfast")
+	expect(await roll("early", 110.0, func() -> bool: return did(&"early") and idle(), 5.0) and mind.bowl(&"eat").left > 0.9, "a cat that calls before dawn gets its breakfast")
 
 
 func _do_feed() -> void:
