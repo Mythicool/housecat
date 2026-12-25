@@ -2,7 +2,7 @@
 //   node tools/browser.mjs --serve=8123          only serves the folder, for a person
 //   node tools/browser.mjs [--args="--auto=t_demo"] [--time=120] [--size=1280x720] [--dir=build/web] [--url=https://...] [--profile=keep] < steps.js
 // steps.js is the body of an async function with: log(...), ev(js), shot(name), key(code, ms), click(x, y), move(dx, dy), sleep(ms), until(js or text of the log, seconds), stats(), fps(seconds), reload(), send(method, params), lines
-import {spawn} from "node:child_process"; import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import {fileURLToPath} from "node:url";
+import {spawn, spawnSync} from "node:child_process"; import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import {fileURLToPath} from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = {args: "", time: "120", size: "1280x720", dir: "build/web", url: "", profile: "", serve: ""};
 for (const a of process.argv.slice(2)) { const m = a.match(/^--(\w+)=([^]*)$/); if (m) o[m[1]] = m[2]; }
 const sleep = ms => new Promise(r => setTimeout(r, ms)), t0 = Date.now(), at = () => ((Date.now() - t0) / 1000).toFixed(1).padStart(6);
@@ -19,8 +19,10 @@ const prof = path.join(root, "build", "chrome_" + (o.profile || process.pid)), o
 const chrome = spawn(process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--no-first-run", "--mute-audio", "--hide-scrollbars",
   "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disk-cache-size=1", "--remote-debugging-port=0", `--user-data-dir=${prof}`, `--window-size=${o.size.replace("x", ",")}`, "about:blank"], {stdio: "ignore"});
 let port; for (let i = 0; i < 120 && !port; i++) { try { port = +fs.readFileSync(path.join(prof, "DevToolsActivePort"), "utf8").split("\n")[0]; await fetch(`http://127.0.0.1:${port}/json/version`); } catch { port = 0; await sleep(250); } }
-const end = async c => { try { send("Browser.close"); await sleep(700); } catch {} try { chrome.kill(); } catch {} server.close(); if (!o.profile) for (let i = 0; i < 8; i++) { try { fs.rmSync(prof, {recursive: true, force: true}); break; } catch { await sleep(400); } } process.exit(c); };
-if (!port) { console.log("Chrome did not start"); chrome.kill(); process.exit(1); }
+const kill = () => { try { spawnSync("taskkill", ["/T", "/F", "/PID", String(chrome.pid)], {stdio: "ignore"}); } catch {} };      // a page that hangs does not close its browser, and keeps 3 GB
+const end = async c => { setTimeout(() => { kill(); process.exit(c || 4); }, 9000); try { if (o.profile) { send("Browser.close"); await sleep(1500); } } catch {} kill(); server.close(); if (!o.profile) for (let i = 0; i < 8; i++) { try { fs.rmSync(prof, {recursive: true, force: true}); break; } catch { await sleep(400); } } process.exit(c); };
+if (!port) { console.log("Chrome did not start"); kill(); process.exit(1); }
+for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { kill(); process.exit(5); });
 const tgt = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === "page");
 const ws = new WebSocket(tgt.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(), lines = [], seen = new Map(); let gone = false;
@@ -49,7 +51,7 @@ const until = async (what, s = 60) => { const isText = !/[(.=]/.test(what), e = 
 const stats = async () => { const m = (await send("Performance.getMetrics")).result?.metrics || [], g = n => m.find(x => x.name === n)?.value || 0; const s = {wasm_mb: Math.round(await ev("window.__mem ? __mem.buffer.byteLength / 1048576 : 0") || 0), js_mb: Math.round(g("JSHeapUsedSize") / 1048576), sent_mb: Math.round(sent / 1048576)}; console.log(at(), "stats", JSON.stringify(s)); return s; };
 const fps = async (s = 5) => { await ev("__s.n = 0; __s.worst = 0; __s.long = []; 0"); const a = Date.now(); await sleep(s * 1000); const r = await ev("({n: __s.n, worst: Math.round(__s.worst), long: __s.long.length})"); if (r) console.log(at(), `fps ${(r.n / (Date.now() - a) * 1000).toFixed(1)}, longest picture ${r.worst} ms, above 100 ms: ${r.long}`); return r; };
 const go = q => send("Page.navigate", {url: q || url}), reload = () => { seen.clear(); return go(); };
-const guard = setTimeout(async () => { console.log(at(), "TIME IS OVER"); await shot("end"); await stats(); end(3); }, +o.time * 1000);
+const guard = setTimeout(async () => { console.log(at(), "TIME IS OVER"); await Promise.race([sleep(6000), shot("end").then(stats)]); end(3); }, +o.time * 1000);
 const log = (...a) => console.log(at(), ...a);
 let body = ""; if (!process.stdin.isTTY) for await (const c of process.stdin) body += c;
 await go(); log("open", url);
