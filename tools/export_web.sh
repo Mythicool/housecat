@@ -16,8 +16,8 @@ bake() {  # bake <file that is written last> <words of the lines to show> <secon
   echo "$C" > "$ROOT/build/$f.from"
 }
 if [[ " $SKIP " != *" bake "* ]]; then
-  if old pack.txt game/src/gen game/src/cat game/src/human game/src/house game/src/props game/src/goat/visitor game/shaders; then echo "bake the picture"; NEED=2900 bake pack.txt bake 900 --resolution 640x360 -- --auto=bake --bake_web || exit 1; fi
-  if old sound.bin game/src/audio game/shaders/audio game/src/human/mind_words.gd; then echo "bake the sounds"; NEED=1500 bake sound.bin "bake  sound" 400 --resolution 320x180 -- --mods=core,audio --auto=bake --bake_sound || exit 1; fi
+  if old pack.txt game/src/gen game/src/cat game/src/human game/src/house game/src/props game/src/goat/visitor game/shaders; then echo "bake the picture"; NEED=2900 bake pack.txt bake 1800 --resolution 640x360 -- --auto=bake --bake_web || exit 1; fi
+  if old sound.bin game/src/audio game/shaders/audio game/src/human/mind_words.gd; then echo "bake the sounds"; NEED=1500 bake sound.bin "bake  sound" 1200 --resolution 320x180 -- --mods=core,audio --auto=bake --bake_sound || exit 1; fi
 fi
 take_turn; trap '_give; rm -rf "$L"' EXIT; rm -rf "$W/game/src" "$W/game/tests" "$W/game/shaders" "$W/game/web_pack"; git -C "$ROOT" archive "$C" game | tar -x -C "$W"
 mkdir -p "$W/game/web_pack"; cp "$P"/* "$W/game/web_pack/"
@@ -26,8 +26,8 @@ for f in "$W/game/web_pack/"*.webp; do printf '[remap]\n\nimporter="keep"\n' > "
 # only the tests that play in the page (?args=--auto=t_demo), the others stay at home
 (cd "$W/game/tests" && ls | grep -vE "^(bench|t_demo|t_boot|t_browser|cat_bot|cat_bench|whole_bot)\." | xargs rm -rf)
 rm -f "$R"/index.*      # or the files of the last export are taken when this one fails
-timeout 170 "$GDEXE" --headless --path "$W/game" --import > "$ROOT/build/import_web.log" 2>&1
-timeout 300 "$GDEXE" --headless --path "$W/game" --export-$KIND "Web" "$R/index.html" > "$ROOT/build/export_web.log" 2>&1; E=$?; echo "export $KIND: exit $E"
+timeout 600 "$GDEXE" --headless --path "$W/game" --import > "$ROOT/build/import_web.log" 2>&1
+timeout 900 "$GDEXE" --headless --path "$W/game" --export-$KIND "Web" "$R/index.html" > "$ROOT/build/export_web.log" 2>&1; E=$?; echo "export $KIND: exit $E"
 grep -aE "ERROR|WARNING" "$ROOT/build/export_web.log" | sort | uniq -c | cut -c1-200 | head -6
 [ $E = 0 ] && [ -s "$R/index.pck" ] && [ -s "$R/index.html" ] || { echo "the export failed, build/web stays as it was"; exit 1; }
 N=$(ls "$P"/*.webp | wc -l); H=$(node -e 'const b = require("fs").readFileSync(process.argv[1]); let n = 0; for (let i = b.indexOf("web_pack/"); i >= 0; i = b.indexOf("web_pack/", i + 9)) if (/^web_pack\/\w+\.webp(?!\.)/.test(b.toString("latin1", i, i + 90))) n++; console.log(n)' "$R/index.pck")
