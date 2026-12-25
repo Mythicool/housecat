@@ -47,7 +47,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | H4 | Robin has only two hands, the house remembers | `src/goat/social` | P3 | running since 15:15 |
 | H5 | Visitors: the plumber, the guest who is no cat person | `src/goat/visitors` | H1 | open |
 | H6 | The porch: deep snow, the snowball cat | `src/goat/porch`, `garden.gd`, `openings.gd` | P2 | open |
-| H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | open |
+| H7 | The pet camera: the best moments again | `src/goat/replay`, `television.gd` | - | built, all four parts, `t_replay` (see STATE of the brief) |
 | H8 | The office: printer and video call | `src/goat/office` | - | open |
 | H9 | Round things and water: exercise ball, the toilet that shoots | `src/goat/roll` | - | open |
 

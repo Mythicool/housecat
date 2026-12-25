@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-24, H7 the pet camera
+- Three small white cameras (shelf in the living room, refrigerator, hall) look down on everything. They sleep until something happens, then the one that sees the cat best takes ten small pictures, four in a second. Six films a day at most, a better one takes the place of the weakest. A nose, a wall and the flight of the camera itself are films too.
+- In the evening Robin sits on the sofa with toast and looks at them: laughs, stops laughing, turns the head slowly to the cat. "DELETE that!" at a fall of their own, "It was YOU!" at a crime that nobody had seen (half of the points once more). The cat can sit in the picture, switch it off (once "No. Again.", then Robin gives up), or look at the films itself (`use` before the television).
+- The best picture of the day is stuck into the diary with a dry line. Up to 60 hang on a page behind the notes ("Pictures").
+- "Again?": after a run of 300 the key of the notes shows its end once more, slowly, from the place in the room that sees it best. Only the looks move (bodies and copies), so nothing has to be put back: measured difference 0.
+- Numbers changed: 384 x 216 instead of 320 x 180, the evening starts when Robin sits (from 19:45), the clip is 6.7 s long.
+- Proof: `t_replay`, film tool `tests/replay_film.gd`. States `films` and `again` are in the pairs of `t_chaos`.
+- Lesson: a camera in a second view needs physics interpolation off, or its first picture is taken half way between two cameras. A place on the floor is not seen by a ray, the pile of the rug hides it: ask 14 cm higher.
+
 ## 2026-12-24, 22:00, why every test was slow, and a cat that was empty
 - The waiting tests were the load, not the games: about 40 scripts asked for a place every 2 seconds and started some 100 small programs per second. Now `tools/turn.py` waits, one sleeping process per test, first come, first served, four games at once. A fifth place was tried and taken back: no faster, and the page file grew by 4 GB. Test: `tools/t_turn.sh`.
 - `tools/share.py` puts all games below normal priority, also those with a window. Before, tests without a window got 18 seconds of processor time in 5 minutes and died at their time limit.
