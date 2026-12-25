@@ -55,6 +55,12 @@ func set_state(s: StringName) -> void:
 	Bus.state_changed.emit(s)
 
 
+## Waits until the next picture is drawn. A test without a window never draws one, there it waits for the next round of the game.
+func drawn() -> void:
+	if DisplayServer.get_name() == "headless": await get_tree().process_frame
+	else: await RenderingServer.frame_post_draw
+
+
 ## Straight line test. Returns {} or {position, normal, collider, rid, shape}.
 func ray(from: Vector3, to: Vector3, mask := SOLID, exclude: Array[RID] = []) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(from, to, mask, exclude)

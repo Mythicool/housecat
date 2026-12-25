@@ -362,8 +362,8 @@ static func _draw_prints(host: Node, key: String) -> Image:
 	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	vp.add_child(KitchenPrints.new())
 	host.add_child(vp)
-	await RenderingServer.frame_post_draw
-	await RenderingServer.frame_post_draw
+	await World.drawn()
+	await World.drawn()
 	var i := vp.get_texture().get_image()
 	vp.queue_free()
 	if i == null: return null

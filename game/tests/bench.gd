@@ -64,8 +64,9 @@ func game_view() -> void:
 	if World.cam: World.cam.make_current()
 
 func picture(width := 960) -> Image:
-	await RenderingServer.frame_post_draw
-	var i := get_viewport().get_texture().get_image()
+	await World.drawn()
+	var i := get_viewport().get_texture().get_image() if DisplayServer.get_name() != "headless" else null
+	if i == null: i = Image.create(16, 9, false, Image.FORMAT_RGB8)          # BLIND=1: there is no picture
 	i.convert(Image.FORMAT_RGB8)
 	if width > 0 and i.get_width() > width: i.resize(width, i.get_height() * width / i.get_width(), Image.INTERPOLATE_LANCZOS)
 	return i
