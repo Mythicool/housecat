@@ -58,13 +58,17 @@ var _shook := 0.0
 ## The key "use" at the lever. The cat stays and looks for as long as the water turns.
 class Lever extends Interact:
 	var of: ToiletJoke
+	var place := Transform3D.IDENTITY
 	func can(cat: Cat) -> bool:
 		if of.state == ToiletJoke.RUMBLE or of.state == ToiletJoke.BLAST: return false
 		var q := of.global_transform.affine_inverse() * cat.global_position
 		var up := of._is_up(q)
 		if not up and (q.y > 0.3 or q.y < -0.2 or Vector2(q.x, q.z - 0.36).length() > 0.85): return false
 		prompt = "Flush"
-		spot = of._place_of(q) if up else Transform3D(Basis(Vector3.UP, cat.yaw), cat.global_position)
+		place = of._place_of(q)
+		if not up: place = Transform3D(Basis(Vector3.UP, cat.yaw), cat.global_position)
+		var close := Vector2(place.origin.x - cat.global_position.x, place.origin.z - cat.global_position.z).length() < 0.24
+		spot = place if not close else Transform3D(place.basis if not up else Basis(Vector3.UP, cat.yaw), cat.global_position)          # on the rim nobody walks: it turns where it is, and slides over (tick)
 		pose = &"swat" if up else &""
 		return true
 	func begin(cat: Cat) -> void:
@@ -76,6 +80,12 @@ class Lever extends Interact:
 	func tick(cat: Cat, dt: float) -> bool:
 		if pose == &"": return false
 		time += dt
+		if Input.is_action_just_pressed(&"groom") and cat.listening():          # it can end it, but only by washing a paw
+			of._no_stare()
+			cat.acts.groom.call_deferred()
+			return false
+		if time > 0.5: place = of._place_of(of.global_transform.affine_inverse() * spot.origin)          # the lever is down: now it turns to the water
+		spot = spot.interpolate_with(place, 1.0 - exp(-12.0 * dt))
 		if time - dt < 0.17 and time >= 0.17: of.flush(&"cat")
 		if time > 0.45:
 			if pose != &"sit": cat.get_node("Motion").set(&"paw_target", null)
@@ -123,7 +133,7 @@ func _ready() -> void:
 	_key.of = self
 	_key.verb = &"watch"
 	_key.rank = 1.25
-	_key.put_on(self, Vector3(-0.17, 0.60, 0.26), 0.42)
+	_key.put_on(self, Vector3(-0.10, 0.46, 0.30), 0.45)
 	_jet.mesh = _column()
 	_jet_mat.shader = load("res://shaders/goat/geyser.gdshader")
 	_jet_mat.set_shader_parameter("tall", top - BOWL.y)
@@ -179,15 +189,16 @@ func _is_up(q: Vector3) -> bool: return absf(q.x) < 0.26 and q.z > -0.02 and q.z
 
 func _place_of(q: Vector3) -> Transform3D:
 	if q.y > 0.7: return global_transform * Transform3D(Basis(Vector3.UP, PI * 0.92), Vector3(clampf(q.x, -0.12, 0.1), q.y, 0.05))                 # from the tank it looks down over the edge
-	if lid and lid.amount < 0.3: return global_transform * Transform3D(Basis(Vector3.UP, 0.35), Vector3(-0.06, 0.466, 0.33))
-	return global_transform * Transform3D(Basis(Vector3.UP, 0.0), RIM)
+	if lid and lid.amount < 0.3 and lid._goal < 0.5: return global_transform * Transform3D(Basis(Vector3.UP, 0.35), Vector3(-0.06, 0.466, 0.33))
+	return global_transform * Transform3D(Basis(Vector3.UP, 0.0 if state != SPIN else -1.05), RIM)
 
 
 ## From the floor to the rim. The lever goes down as soon as it is there.
 func hop_up(cat: Cat) -> void:
 	if cat.mode != Cat.Mode.GROUND: return
+	_lid_up()
 	var to := _place_of(Vector3(0, 0.4, 0)).origin + Vector3.UP * 0.01
-	var arc := CatArc.make(cat.global_position, to, 0.12)
+	var arc := CatArc.make(cat.global_position, to, 0.18)
 	var v := (to - cat.global_position) * Vector3(1, 0, 1) / arc.time + Vector3.UP * arc.rise
 	cat.acts.stop()
 	cat.yaw = atan2(-v.x, -v.z)
@@ -197,6 +208,10 @@ func hop_up(cat: Cat) -> void:
 	Bus.cat_did.emit(&"jump", null)
 	_wants = arc.time + 0.5
 	set_physics_process(true)
+
+
+## A paw has it open, and it stays open: there is something to see.
+func _lid_up() -> void: if lid and lid.amount < 0.97: lid.open(1.0, 11.0)
 
 
 # =====================================================================  the lever
@@ -404,9 +419,15 @@ func _physics_process(dt: float) -> void:
 	var cat := World.cat as Cat
 	if _wants > 0.0:
 		_wants -= dt
+		var rim := _place_of(global_transform.affine_inverse() * cat.global_position)
+		if cat.mode == Cat.Mode.FALL and cat.velocity.y < 0.0 and cat.global_position.distance_to(rim.origin) < 0.15:          # the rim is as narrow as a paw: four paws find it, a ball would roll off
+			var fall := -cat.velocity.y
+			cat.global_position = rim.origin
+			cat.leap.touch_down(fall, 0.2)
+			_lid_up()
 		if cat.mode == Cat.Mode.GROUND and not cat.acts.is_busy() and _is_up(global_transform.affine_inverse() * cat.global_position):
 			_wants = 0.0
-			cat.do_verb(_key.verb, _key)
+			if _key.can(cat): cat.do_verb(_key.verb, _key)
 	match state:
 		SPIN:
 			if _stare: _follow(cat, dt)
@@ -502,8 +523,9 @@ func _ask_robin() -> void:
 static func _plunger_scene(s: MindScene) -> void:
 	var t := s.thing() as ToiletJoke
 	if t == null or t.plunger == null: return
-	s.most = 40.0
+	s.most = 45.0
 	s.mood(&"oh")
+	if not await s.empty_hands() or s.over: return
 	var at := t.to_global(Vector3(0.05, 0, 1.02))
 	if not await s.go(at, &"hurry") or s.over: return
 	await s.face(t.to_global(BOWL))

@@ -676,7 +676,8 @@ func _second() -> void:
 static func _pump_scene(s: MindScene) -> void:
 	var b := s.thing() as YogaBall
 	if b == null or b.state not in [SKIN, PUMP]: return
-	s.most = 45.0
+	s.most = 50.0
+	if not await s.empty_hands() or s.over: return
 	if b.state == SKIN:
 		var at := b.rag.global_position
 		if not await s.near(at * Vector3(1, 0, 1), 0.55): return
