@@ -170,9 +170,9 @@ func _shh() -> void:
 
 func _hide() -> void:
 	await stand(n._hearth(0.3, 2.2), n._flue(0.4))
-	await to_stage(&"stuck")
-	n.pulls = 3
-	await until(func() -> bool: return n.stage == &"work", 25.0)
+	n.unpack({})
+	n.begin(&"work")
+	await ticks(30)
 	if World.args.has("mind"): await until(func() -> bool: return World.human.motion.face.asleep and n._robin_plays(), 40.0)
 	n.bang(0.9, cat.global_position)
 	expect(await until(func() -> bool: return n.hidden != &"", 5.0), "too loud: he hides (%s)" % n.hidden)
@@ -190,10 +190,9 @@ func _hide() -> void:
 
 
 func _work() -> void:
+	n.unpack({})
 	await stand(Vector3(-2.2, 0.02, 3.4), VisitorNight.TREE)
-	await to_stage(&"stuck")
-	n.pulls = 3
-	await until(func() -> bool: return n.stage == &"work", 25.0)
+	n.begin(&"work")
 	if World.args.has("film"): await F.film(self, "visitor_work", 55.0, 20, 5, 384)
 	expect(await until(func() -> bool: return n.gave.size() == 3 and n.todo.size() < 3, 100.0), "three presents")
 	for p in n.gave: expect(is_instance_valid(p) and p.global_position.distance_to(VisitorNight.TREE) < 1.5 and p.global_position.y < 0.1 and not p.carried, "a present at %s" % p.global_position.snappedf(0.01))
@@ -201,9 +200,9 @@ func _work() -> void:
 
 func _away() -> void:
 	await stand(n._hearth(0.5, 2.2), n._flue(0.4))
-	await to_stage(&"stuck")
-	n.pulls = 3
-	await until(func() -> bool: return n.stage == &"work", 25.0)
+	n.unpack({})
+	n.begin(&"work")
+	await ticks(30)
 	n.todo.clear()
 	n.age = VisitorNight.MOST
 	if World.args.has("film"): await F.film(self, "visitor_away", 16.0, 16, 4, 480)

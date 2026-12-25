@@ -1142,6 +1142,7 @@ func _present(r: int, nr: int) -> bool:
 	Sfx.play(&"sack_drag", SACK_SPOT, 0.0, 1.3)
 	var p := VisitorThings.present(Transform3D(Basis(Vector3.UP, 0.3), SACK_SPOT + Vector3.UP * 0.62), nr)
 	gave.append(p)
+	p.set_meta(&"no_kick", true)
 	p.add_collision_exception_with(he.solid)          # his big boots do not kick it through the room
 	he.hands.grab(1, p)
 	he.hands.take_up(1)

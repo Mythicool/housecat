@@ -184,8 +184,12 @@ func let_fall(i: int, push := Vector3.ZERO) -> void:
 	p.angular_velocity = Vector3.ZERO
 	p.touch(&"human")
 	p.add_collision_exception_with(human.solid)
+	var a := p.get_instance_id()                     # both may be gone by then
+	var b := human.solid.get_instance_id()
 	get_tree().create_timer(0.8).timeout.connect(func() -> void:
-		if is_instance_valid(p) and is_instance_valid(human): p.remove_collision_exception_with(human.solid))
+		var q := instance_from_id(a) as Prop
+		var s := instance_from_id(b) as PhysicsBody3D
+		if q and s and not q.has_meta(&"no_kick"): q.remove_collision_exception_with(s))
 
 
 ## A thing that was just being put down stays in the hand.
