@@ -6,6 +6,9 @@ var _slip: Paper
 var _label: Paper
 var _move: Tween
 var _fade: Tween
+const SMALL := 0.75
+const LEFT_X := 38.0
+const TIME := 3.8
 
 
 func _init() -> void:
@@ -18,6 +21,20 @@ func _ready() -> void:
 
 
 func _wide() -> float: return (World.ui as Ui).wide if World.ui else 1920.0
+
+
+func _hud() -> Control: return (World.ui as Ui).hud if World.ui else null
+
+
+## A slip hangs there now, so other papers wait.
+func shows() -> bool: return is_instance_valid(_slip)
+
+
+## It hangs below the wish at the left. When the cat or a face comes there it steps aside.
+func _process(dt: float) -> void:
+	if not is_instance_valid(_slip) or not _slip.has_meta(&"home") or _hud() == null: return
+	var home: Vector2 = _slip.get_meta(&"home")
+	_slip.position = _slip.position.lerp(home + _hud().clear_of(Rect2(home, _slip.size * SMALL), [Vector2.LEFT]), 1.0 - exp(-dt * 15.0))
 
 
 ## who: the cat. line: what one knows about it. fresh: a charm that this bell has set free, or null
@@ -50,14 +67,18 @@ func slip(who: String, line: String, count: int, fresh: Charm, more := false) ->
 			h.position = Vector2(48 + k.size.x, f.position.y + f.size.y + 4.0)
 			p.add_child(h)
 			h.write_in(0.4, 1.6)
-	var x := _wide() * 0.5 - 280.0
-	p.position = Vector2(x, -390)
-	p.rotation_degrees = -2.4
+	p.pivot_offset = Vector2.ZERO
+	p.scale = Vector2.ONE * SMALL
+	var y0: float = _hud().column_y() if _hud() else 190.0
+	p.position = Vector2(-p.size.x * SMALL - 60.0, y0)
+	p.rotation_degrees = -1.4
 	Sfx.ui(&"ui_note")
 	_move = create_tween()
-	_move.tween_property(p, ^"position:y", 64.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_move.tween_interval(7.0 if fresh else 4.5)
-	_move.tween_property(p, ^"position:y", -390.0, 0.3).set_ease(Tween.EASE_IN)
+	_move.tween_property(p, ^"position:x", LEFT_X, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_move.tween_callback(p.set_meta.bind(&"home", Vector2(LEFT_X, y0)))
+	_move.tween_interval(TIME)
+	_move.tween_callback(p.remove_meta.bind(&"home"))
+	_move.tween_property(p, ^"position:x", -p.size.x * SMALL - 60.0, 0.3).set_ease(Tween.EASE_IN)
 	_move.tween_callback(func() -> void:
 		p.queue_free()
 		if _slip == p: _slip = null)
@@ -70,7 +91,8 @@ func away() -> void:
 	_slip = null
 	if _move: _move.kill()
 	var t := create_tween()
-	t.tween_property(p, ^"position:y", -390.0, 0.18).set_ease(Tween.EASE_IN)
+	p.remove_meta(&"home")
+	t.tween_property(p, ^"position:x", -p.size.x * SMALL - 60.0, 0.18).set_ease(Tween.EASE_IN)
 	t.tween_callback(p.queue_free)
 
 

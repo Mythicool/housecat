@@ -29,6 +29,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
 	vec3 mm = rest * 1000.0, h = mm - vec3(0.0, EYE_AT.yz);
 	vec2 open_ = part.x > 0.5 ? bare_at(h) : vec2(0.0);
 	// the skin between the lips stretches to a wide pink band when the mouth opens

@@ -3,6 +3,7 @@ render_mode diffuse_lambert_wrap, specular_schlick_ggx;
 // The clothes of Robin. Every point knows its place in the rest pose (CUSTOM0, metres, w = which piece), and from there the way of the threads is worked out:
 // around and along the trunk, the arms, the legs and the feet. So the stitches follow the body without any seam but the real ones.
 // Pieces: 2 sweater, 3 trousers, 4 socks, 5 pyjama shirt, 6 pyjama trousers, 7 bathrobe.
+#include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "cloth.gdshaderinc"
@@ -67,6 +68,7 @@ vec3 checks(vec2 m) {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.62, 0.30, 0.0)) discard;
 	vec3 p = rest, q = vec3(abs(p.x), p.yz);
 	int side = p.x < 0.0 ? 0 : 1;
 	bool sweater = piece < 2.5, shirt = abs(piece - 5.0) < 0.5, robe = piece > 6.5, pyjama = piece > 4.5 && piece < 6.5, is_top = sweater || shirt || robe, is_sock = abs(piece - 4.0) < 0.5, is_leg = !is_top && !is_sock;

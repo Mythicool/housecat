@@ -36,6 +36,9 @@ var _wide := 0.0                 ## of the paper
 var _shown := 0
 var _count := 0.0
 var _nod: Tween
+var _aside := Vector2.ZERO       ## a step to the left or down, off the cat
+var _age := 0.0
+var _away := false               ## it flies to the stickers
 
 
 func _init(of: Control, r: TrickRun) -> void:
@@ -110,8 +113,14 @@ static func _long_of(row: Array, scale_ := 1.0) -> float:
 	return l
 
 
+## Room that the number and its factor need now.
+func _needs() -> float: return maxf(NUMBER, 26.0 + _number.size.x + 12.0 + (_factor.size.x if run.factor() > 1.0 else 0.0) + 18.0)
+
+
 ## Finds the place of every word, and the size of the paper.
 func _fit() -> void:
+	_factor.put("× " + String.num(run.factor(), 2) if run.factor() > 1.0 else " ")
+	if not over: _room_right = maxf(_room_right, _needs())
 	var room := most_wide() - _room_right - 52.0
 	_rows = [[]]                               # from the beginning: a word in a row above may have grown
 	_low.assign(_words)
@@ -133,16 +142,20 @@ func _fit() -> void:
 	_paper.pivot_offset = Vector2(_wide * 0.8, HIGH + _tall)
 	_fuse.scale.x = (_wide - 62.0) / _fuse.size.x
 	_fuse.position = Vector2(30.0, HIGH + _tall - 25.0)
-	_factor.put("× " + String.num(run.factor(), 2) if run.factor() > 1.0 else " ")
 	_put_numbers()
 
 
 func _set_row(row: Array, y: float, big: float) -> void:
 	var x := 0.0
 	for i: Ink in row:
+		var other_row: bool = absf(i.position.y - y) > 20.0 and not i.has_meta(&"new")
 		i.set_meta(&"to", Vector2(x, y + (1.0 - big) * 8.0))
 		i.set_meta(&"big", big)
 		x += (i.size.x + 11.0) * big
+		if other_row:                       # it does not fly over the others, it is written again up there
+			i.set_meta(&"new", true)
+			i.modulate.a = 0.0
+			i.create_tween().tween_property(i, ^"modulate:a", 1.0, 0.16)
 		if not i.has_meta(&"new"): continue
 		i.remove_meta(&"new")
 		i.position = i.get_meta(&"to")
@@ -196,11 +209,22 @@ func _cross_out() -> void:
 
 func _process(dt: float) -> void:
 	var low: float = hud.words_top(X + _wide)
-	position.y = lerpf(position.y, minf(Y, low - HIGH - 16.0 - (34.0 if _goal else 0.0)) if not over else position.y, 1.0 - exp(-dt * 12.0))
+	_age += dt
+	if not _away:
+		var home := Vector2(X, minf(Y, low - HIGH - 16.0 - (34.0 if _goal else 0.0)))
+		var step := Vector2.ZERO
+		if hud.has_method(&"clear_of"): step = hud.clear_of(Rect2(home - Vector2(0, _tall), Vector2(_wide, HIGH + _tall + (40.0 if _goal else 0.0))), [Vector2.LEFT, Vector2.DOWN])
+		_aside = _aside.lerp(step, 1.0 - exp(-dt * 15.0))
+		position.y = lerpf(position.y, home.y + step.y, 1.0 - exp(-dt * (15.0 if step != Vector2.ZERO else 12.0)))
+		if _age > 0.24: position.x = X + _aside.x
 	var share := 1.0 - exp(-dt * 14.0)
-	for i in _words:
-		i.position = i.position.lerp(i.get_meta(&"to"), share)
-		i.scale = i.scale.lerp(Vector2.ONE * float(i.get_meta(&"big")), share)
+	for row: Array in _rows + [_low]:                          # one behind the other: a word that moves waits for the one before it
+		var from := -INF
+		for i: Ink in row:
+			var to: Vector2 = i.get_meta(&"to")
+			i.scale = i.scale.lerp(Vector2.ONE * float(i.get_meta(&"big")), share)
+			i.position = Vector2(maxf(lerpf(i.position.x, to.x, share), from), to.y)
+			from = i.position.x + (i.size.x + 6.0) * i.scale.x
 	if over: return
 	_fuse.drawn = clampf(run.left / TrickRun.GRACE, 0.0, 0.999)
 	_fuse.color = Ink.RED if run.left < 0.9 else Ink.LEAD
@@ -211,6 +235,7 @@ func _process(dt: float) -> void:
 	_count = 0.035
 	_shown = want if absi(want - _shown) < 3 else _shown + ceili((want - _shown) * 0.4)
 	_number.put(str(_shown))
+	if _needs() > _room_right: _fit()
 	_put_numbers()
 	if _goal and not _beaten and _shown > int(_goal.get_meta(&"points")): _cross_out()
 
@@ -260,6 +285,7 @@ func _stamp(points: int, level: int) -> void:
 
 func _fly(points: int, comment: String, on_top: String, level: int) -> void:
 	Sfx.ui(&"ui_note")
+	_away = true
 	var t := create_tween().set_parallel()
 	pivot_offset = Vector2(_wide * 0.5, HIGH * 0.5)
 	var to: Vector2 = hud.sticker_place() - pivot_offset

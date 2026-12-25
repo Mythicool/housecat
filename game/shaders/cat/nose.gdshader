@@ -24,6 +24,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
 	vec3 h = rest - vec3(0.0, 288.0, -234.0);
 	float hole = smoothstep(0.55, -0.05, nostril(vec3(abs(h.x), h.yz)));
 	float b = bumps(rest * 1.7), near_ = smoothstep(0.35, 0.10, length(fwidth(rest)));

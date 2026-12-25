@@ -1,6 +1,7 @@
 shader_type spatial;
 // Both eyes. The surface is the cornea, the iris lies 3 mm behind it and is seen through the bent light.
 // CUSTOM0: the place in the eye, millimetres, -z is where it looks; w: -1 left, 1 right.
+#include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "face.gdshaderinc"
@@ -24,6 +25,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.62, 0.30, 0.0)) discard;
 	vec3 mid = vec3(0.0, 0.0, -CORNEA_AT);
 	float far_ = length(at.xy), clear_ = (1.0 - smoothstep(5.5, 6.3, far_)) * step(at.z, 0.0);
 	vec3 n = normalize(mix(at, at - mid, clear_)), d = normalize(at - camera), r = refract(d, n, 1.0 / 1.336);

@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 // Frame of the glasses, watch, teeth, gums and tongue (human_extras.gd). CUSTOM0.w says what a point is.
+#include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 const int HORN = 0;
@@ -31,6 +32,7 @@ float hand(vec2 p, float turn, float long_, float wide) {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.62, 0.30, 0.0)) discard;
 	vec3 c = vec3(0.5);
 	float rough = 0.4, metal = 0.0, spec = 0.5, ao = 1.0, inside = 0.0;
 	vec3 n = normalize(NORMAL);

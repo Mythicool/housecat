@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode diffuse_lambert_wrap, specular_schlick_ggx;
 // What the man in the chimney wears. CUSTOM0: place in the rest pose (metres), w = which piece: 20 gloves, 21 coat, 22 white wool, 23 belt, 24 trousers, 25 and 31 boots, 26 beard, 27 cap, 28 and 29 white wool of the cap, 30 buckle.
 // soot: 0 clean .. 1 straight out of the chimney.
+#include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 uniform vec3 red : source_color = vec3(0.560, 0.030, 0.036);
@@ -27,6 +28,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.62, 0.30, 0.0)) discard;
 	if ((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).y > hidden_above) discard;
 	vec3 p = rest, n = NORMAL, c;
 	float open_ = COLOR.r, fold = COLOR.a, rough = 0.9, spec = 0.25, metal = 0.0, sheen = 0.5, high = 0.0, bump = 0.0;

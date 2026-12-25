@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode cull_disabled, alpha_to_coverage;
 // Robin's hair, brows and lashes (see human_hair.gd). A lock is a bent strip, the strands on it are worked out here: each one has its own shade, its own end and
 // its own gaps. Loose hairs, brows and lashes are ribbons that turn to the camera and never get thinner than a third of a pixel.
+#include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "moves.gdshaderinc"
@@ -68,6 +69,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.62, 0.30, 0.0)) discard;
 	float across = UV.x, s = UV.y, shade = COLOR.r, tone = id, cover = 1.0;
 	vec3 n = normalize(NORMAL), t = normalize(strand);
 	if (!FRONT_FACING) n = -n;

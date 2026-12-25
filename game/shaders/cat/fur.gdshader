@@ -65,6 +65,7 @@ vec2 strand(vec3 p, float h, vec4 tuft, float level) {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
 	vec3 rest_x = dFdx(root.xyz), rest_y = dFdy(root.xyz);
 	float wide = max(length(rest_x), length(rest_y)), level = max(log2(wide / strand_tile * 128.0 + 1e-6), 0.0);
 	float h = root.w;

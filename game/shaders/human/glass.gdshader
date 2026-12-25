@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode blend_add, depth_draw_never, cull_back, shadows_disabled, specular_schlick_ggx;
 // The lenses of the glasses and the glass of the watch: only what they mirror is added to the picture. A thin coat makes the mirror image a little green.
+#include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 uniform float glasses_on = 1.0;
 uniform float watch_on = 1.0;
@@ -12,6 +13,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.62, 0.30, 0.0)) discard;
 	vec3 n = normalize(NORMAL);
 	float edge = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 5.0), much = 0.045 + 0.85 * edge;
 	ALBEDO = vec3(0.0);

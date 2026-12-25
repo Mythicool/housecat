@@ -1,4 +1,5 @@
 extends Control
+## Papers lie at the edges only: the wish, a bell and notices below each other at the left, two stickers at the right, the run at the lower left. When the cat or Robin's face comes there, the paper steps aside (clear_of).
 ## What you see while you play, as little as possible: one wish on a scrap of paper, keys for what is near, stickers for mischief, a thought of the cat, words of Robin, small signs when a need matters, a ring for the zoomies.
 
 const SIGNS := {&"hunger": &"fish", &"thirst": &"drop", &"sleep": &"moon", &"litter": &"tray", &"coat": &"comb", &"claws": &"claws", &"play": &"ball", &"warmth": &"sun"}
@@ -27,6 +28,10 @@ var _busy_note := false
 var _prompts := {}               ## action -> [words, node]
 var _low := Control.new()
 var _stickers: Array[Sticker] = []
+var _homes := {}                 ## sticker -> its place when nothing is in the way
+var _hot: Array[Rect2] = []      ## where the cat and the face of Robin are on the screen now
+var _hot_age := -1
+var _new_paper: Paper            ## the notice that hangs there now
 var _thought: Ink
 var _said: Ink
 var _signs := {}
@@ -117,16 +122,101 @@ static func _top(tags: Array, chain: int) -> String:
 func stick(words: String, points: int, top := "", loud := -1, tint := Color(0, 0, 0, 0)) -> void:
 	if not visible: return
 	_stickers = _stickers.filter(func(s: Variant) -> bool: return is_instance_valid(s) and not s.falling)
-	while _stickers.size() >= 4: (_stickers.pop_front() as Sticker).fall()
+	while _stickers.size() >= MOST_STICKERS:              # the best ones stay. A small new one waits for no place, it was heard
+		var least: Sticker = _stickers[0]
+		for o in _stickers: if int(o.get_meta(&"points", 0)) < int(least.get_meta(&"points", 0)): least = o
+		if points < int(least.get_meta(&"points", 0)) and _awake - float(least.get_meta(&"at", 0.0)) < 1.6: return
+		_stickers.erase(least)
+		least.fall()
 	var s := Sticker.new(words, points, top, loud)
+	s.set_meta(&"points", points)
+	s.set_meta(&"at", _awake)
 	if tint.a > 0.0: s.tint = tint
 	var y := 210.0
-	for o in _stickers: y = maxf(y, o.position.y + o.size.y + 16.0)
-	if y + s.size.y > 900.0: y = 210.0
-	s.position = Vector2(ui.wide - 70.0 - s.size.x - randf() * 40.0, y)
+	for o in _stickers: if (_homes.get(o, o.position) as Vector2).y < y + s.size.y + 16.0: y = maxf(y, (_homes.get(o, o.position) as Vector2).y + o.size.y + 16.0)
+	var home := Vector2(ui.wide - 60.0 - s.size.x - randf() * 30.0, y)
+	_homes[s] = home
+	s.position = home + clear_of(Rect2(home, s.size), STICKER_WAYS)
 	add_child(s)
 	_stickers.append(s)
 	s.slap()
+
+
+# --- papers and what is behind them ---
+
+const MOST_STICKERS := 2
+const STICKER_WAYS := [Vector2.RIGHT, Vector2.DOWN, Vector2.UP]
+const COLUMN := 38.0             ## x of the papers at the left
+
+## The cat and the face of Robin on the screen, worked out once for each picture.
+func hot() -> Array[Rect2]:
+	if _hot_age == Engine.get_process_frames(): return _hot
+	_hot_age = Engine.get_process_frames()
+	_hot.clear()
+	var cam := get_viewport().get_camera_3d() as CatCamera
+	if cam == null or cam.eyes: return _hot
+	var k: float = 1.0 / ui.root.scale.x
+	var all := Rect2()
+	for p in cam.places():
+		if cam.is_position_behind(p): continue
+		var r := 0.13 * _pixels(cam, p) * k                    # as thick as the cat is
+		var at := Rect2(cam.unproject_position(p) * k, Vector2.ZERO).grow(minf(r, 190.0))
+		all = at if all.size == Vector2.ZERO else all.merge(at)
+	if all.size != Vector2.ZERO: _hot.append(all)
+	var h := World.human as Human
+	if h and h.global_position.distance_to(cam.global_position) < 6.0:
+		var s := h.body.skel
+		var face := s.global_transform * s.get_bone_global_pose(s.find_bone("head")).origin + Vector3.UP * 0.06
+		if not cam.is_position_behind(face): _hot.append(Rect2(cam.unproject_position(face) * k, Vector2.ZERO).grow(clampf(0.17 * _pixels(cam, face) * k, 20.0, 170.0)))
+	return _hot
+
+
+## So many pixels has a metre there.
+static func _pixels(cam: Camera3D, at: Vector3) -> float: return cam.get_viewport().get_visible_rect().size.y / (2.0 * tan(deg_to_rad(cam.fov) * 0.5) * maxf(cam.global_position.distance_to(at), 0.1))
+
+
+## The smallest step into one of these directions that takes a paper off the cat and off the face of Robin.
+func clear_of(paper: Rect2, ways: Array, more: Array[Rect2] = []) -> Vector2:
+	var list := hot() + more
+	var best := Vector2.ZERO
+	var least := INF
+	for w: Vector2 in ways:
+		var r := paper
+		for turn in 3:
+			for q in list:
+				if not r.intersects(q): continue
+				if w.x < 0.0: r.position.x = q.position.x - r.size.x - 1.0
+				elif w.x > 0.0: r.position.x = q.end.x + 1.0
+				elif w.y < 0.0: r.position.y = q.position.y - r.size.y - 1.0
+				else: r.position.y = q.end.y + 1.0
+		var by := r.position - paper.position
+		if by.length() < least:
+			least = by.length()
+			best = by
+	return best
+
+
+func _step_aside(dt: float) -> void:
+	var share := 1.0 - exp(-dt * 15.0)
+	var before: Array[Rect2] = []
+	for s: Variant in _homes.keys():
+		if not is_instance_valid(s):
+			_homes.erase(s)
+			continue
+		if s.falling: continue
+		var home: Vector2 = _homes[s]
+		var to := home + clear_of(Rect2(home, s.size).grow(6.0), STICKER_WAYS, before)
+		s.position = s.position.lerp(to, share)
+		before.append(Rect2(to, s.size))
+	for p: Paper in [_note, _new_paper]:
+		if is_instance_valid(p) and p.has_meta(&"home"): p.position = p.position.lerp(p.get_meta(&"home") + clear_of(Rect2(p.get_meta(&"home"), p.size), [Vector2.LEFT, Vector2.UP]), share)
+
+
+## Where the next paper of the column at the left begins: below the wish and the notice.
+func column_y(but: Paper = null) -> float:
+	var y := 34.0
+	for p: Paper in [_note, _new_paper]: if is_instance_valid(p) and p != but and not p.is_queued_for_deletion(): y = maxf(y, p.get_meta(&"home", p.position).y + p.size.y * p.scale.y + 22.0)
+	return y
 
 
 ## Where the next sticker lands, about.
@@ -273,7 +363,8 @@ func _show_wish(w: Dictionary) -> void:
 		_note.add_child(n)
 	_note.tape(Vector2(_note.size.x * 0.5, 3.0), 3.0, 84.0)
 	_note.rotation_degrees = -1.6
-	_note.position = Vector2(38, 34)
+	_note.position = Vector2(COLUMN, 34)
+	_note.set_meta(&"home", _note.position)
 	add_child(_note)
 	if fresh: i.write_in()
 
@@ -301,6 +392,7 @@ func _wish_done(id: StringName, words: String) -> void:
 	var note := _note
 	var t := note.create_tween()
 	t.tween_interval(3.2)
+	t.tween_callback(note.remove_meta.bind(&"home"))
 	t.tween_property(note, ^"position:y", -note.size.y - 60.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	t.tween_callback(func() -> void:
 		_busy_note = false
@@ -447,6 +539,10 @@ func _teach(dt: float) -> void:
 	for id: String in _open: if _understood(id) and _learned(id) == 0: _hint_done(id)
 	if not Cfg.v("game/hints"):
 		_hint = ""
+		return
+	if _runs():                                          # nobody reads in a run
+		if _hint != "": _hint_away(_hint_up > 4.0)
+		_hint_wait = GAP
 		return
 	if _hint == "":
 		if _hint_wait <= 0.0:
@@ -599,20 +695,26 @@ func _show_ring(dt: float) -> void:
 	_ring.scale = Vector2.ONE * (1.0 + (0.10 * sin(_ring_seen * 9.0) if full >= 1.0 else 0.0))
 
 
+## A run with a paper goes on, or its number is being stamped.
+func _runs() -> bool: return is_instance_valid(_strip) and not _strip.is_queued_for_deletion()
+
+
 func _tell_news(dt: float) -> void:
 	_news_left -= dt
-	if _news_left > 0.0 or _news.is_empty(): return
+	if _news_left > 0.0 or _news.is_empty() or _runs() or Charms.me and Charms.me.paper and Charms.me.paper.shows(): return
 	_news_left = 5.0
 	var n: Array = _news.pop_front()
-	var a := Ink.new(n[0], 54.0, Ink.BLUE, Ink.PEN, {"weight": 1.3})
-	var b := Ink.new(n[1] if n.size() < 3 else n[2], 34.0, Ink.RED if n.size() < 3 else Ink.LEAD, Ink.PEN, {"wide": 640.0, "align": 0.5})
-	var p := Paper.new(Vector2(maxf(a.size.x, b.size.x if n.size() < 3 else 0.0) + 110.0, a.size.y + b.size.y + 58.0), Paper.NOTE, Paper.LEFT | Paper.RIGHT)
-	a.position = Vector2((p.size.x - a.size.x) * 0.5, 22.0)
-	b.position = Vector2((p.size.x - b.size.x) * 0.5, 28.0 + a.size.y)
+	var a := Ink.new(n[0], 38.0, Ink.BLUE, Ink.PEN, {"wide": 380.0, "gap": 0.92, "weight": 1.25})
+	var b := Ink.new(n[1] if n.size() < 3 else n[2], 29.0, Ink.RED if n.size() < 3 else Ink.LEAD, Ink.PEN, {"wide": 380.0})
+	var p := Paper.new(Vector2(maxf(a.size.x, b.size.x if n.size() < 3 else 0.0) + 64.0, a.size.y + b.size.y + 42.0), Paper.NOTE, Paper.LEFT | Paper.RIGHT)
+	a.position = Vector2(32.0, 16.0)
+	b.position = Vector2(32.0, 20.0 + a.size.y)
 	p.add_child(a)
 	p.add_child(b)
 	p.rotation_degrees = randf_range(-1.4, 1.4)
-	p.position = Vector2((ui.wide - p.size.x) * 0.5, -p.size.y - 60.0)
+	var y := column_y()
+	p.position = Vector2(-p.size.x - 60.0, y)
+	_new_paper = p
 	add_child(p)
 	a.write_in(0.5, 0.3)
 	if n.size() < 3: b.write_in(0.7, 0.7)
@@ -620,14 +722,16 @@ func _tell_news(dt: float) -> void:
 		var x := Ink.drawing(&"under", 13.0, Ink.RED, Ink.CRAYON, 1.7)
 		var wide: float = b.written.ends[0] + 26.0
 		x.scale.x = wide / x.size.x
-		x.position = Vector2((p.size.x - wide) * 0.5, b.position.y + 14.0)
+		x.position = Vector2(b.position.x - 13.0, b.position.y + 11.0)
 		p.add_child(x)
 		x.write_in(0.25, 0.9)
 	Sfx.ui(&"ui_note")
 	var t := p.create_tween()
-	t.tween_property(p, ^"position:y", 92.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(p, ^"position:x", COLUMN, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_callback(p.set_meta.bind(&"home", Vector2(COLUMN, y)))
 	t.tween_interval(3.6)
-	t.tween_property(p, ^"position:y", -p.size.y - 80.0, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_callback(p.remove_meta.bind(&"home"))
+	t.tween_property(p, ^"position:x", -p.size.x - 80.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.tween_callback(p.queue_free)
 
 
@@ -651,6 +755,7 @@ func _process(dt: float) -> void:
 	_tell_news(dt)
 	_next_wish(dt)
 	_teach(dt)
+	_step_aside(dt)
 	scents.go(dt)
 	_wait -= dt
 	if _wait <= 0.0:

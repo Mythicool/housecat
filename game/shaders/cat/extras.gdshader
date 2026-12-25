@@ -30,6 +30,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
 	vec3 c = COLOR.rgb;
 	float rough = COLOR.a, m = metal;
 	vec3 n = normalize(NORMAL);

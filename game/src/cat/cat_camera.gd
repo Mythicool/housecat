@@ -4,6 +4,10 @@ extends Camera3D
 ##
 ## It moves in _process and follows the smooth place of the cat between two physics ticks. So nothing trembles at 60, 120 or 144 pictures per second.
 ## A ball is moved from the cat to the eye. Walls and furniture stop the ball, so the eye never ends up inside of them.
+## Three things help the picture to show what is funny, and none of them works against a hand on the mouse (package H2, measured by tests/t_frame.gd):
+##   _find_a_view: something hides the cat, or there is no room behind it: the eye goes round to the side from where the cat is seen best.
+##   _taste: some states look better from farther away or from above (limp, on the chair, at the toaster).
+##   look_also(who): the joke happens to somebody else, so the eye goes back and up a little until both are in the picture from head to feet. Off when "camera shake" is 0.
 
 const NEAR := 0.03
 const BALL := 0.06               ## free space around the eye. The corners of the near plane are 0.047 away
@@ -17,6 +21,11 @@ const OVER := -0.13              ## the middle of the picture is this much above
 const PATIENCE := 0.4            ## seconds that a thin thing (a table leg) may stand in front of the cat
 const SOON := 0.22               ## seconds that the eye looks ahead for walls
 const EYE := Vector3(0.0, 0.245, -0.19)      ## the eyes of the standing cat
+const VIEWS := 12                ## sides that are tried in a search, each from three heights
+const HEIGHTS := [0.10, 0.42, 0.9]
+const FASTEST := 3.2             ## radians per second when the eye goes round by itself
+const AT_MOST := 0.21            ## 12 degrees: so far the view turns for somebody else
+const BACK := 0.75               ## and so many metres it goes back
 
 var cat: Cat
 var yaw := 0.0
@@ -24,9 +33,27 @@ var pitch := RESTING             ## positive = looks down
 var eyes := false                ## through the eyes of the cat
 var cost_usec := 0
 var _mouse := Vector2.ZERO
-var _cramped := 0.0              ## seconds without room for the eye, and the side with more of it
-var _room_yaw := INF
-var _room_pitch := 0.0
+var _trouble := 0.0              ## seconds that something hides the cat or that the eye has no room
+var _search := -1                ## the next view that is tried, -1 = nothing is searched
+var _found := [0.0, 0.0, 0.0]    ## the best so far: how good, yaw, pitch
+var _to_yaw := INF               ## the eye is on its way to this side
+var _to_pitch := 0.0
+var _to_time := 0.0
+var _swing := 0.0                ## radians per second
+var _peek := 0.0                 ## 1 = it looks in from outside: under a bed, into a cupboard
+var _hold := 0.0                 ## seconds that a found side stays without a new search
+var _spots: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]      ## head, back and hips, where they really are
+var _bones: Array[int] = []
+var _coats: Array[ShaderMaterial] = []
+var _taste_far := 0.0            ## metres farther away, and steeper, see _taste
+var _taste_steep := 0.0
+var _taste_yaw := INF
+var _star: Node3D                ## who the joke happens to
+var _star_time := 0.0
+var _star_much := 0.0
+var _star_turn := 0.0            ## the turn that is added for it, never more than AT_MOST
+var _star_lift := 0.0
+var _down := 0.0                 ## where the view points without that help
 var _quiet := 9.0                ## seconds since the player moved the view
 var _steady := 0.0               ## seconds since the last sharp turn of the cat
 var _soft := Vector3.ZERO        ## the place of the cat, followed softly
@@ -76,6 +103,7 @@ func _ready() -> void:
 	_grip.moved.connect(func(by: Vector2) -> void: _mouse += by)
 	Bus.state_changed.connect(_on_state)
 	fov = Cfg.v("video/fov")
+	Bus.human_slipped.connect(func(_c: StringName, _d: Array, _p: Vector3) -> void: look_also(World.human, 2.2))
 	snap()
 
 
@@ -107,6 +135,20 @@ func snap() -> void:
 	_other = 0.0
 	_boom = FAR_BACK
 	_tilt = 0.0
+	_to_yaw = INF
+	_search = -1
+	_trouble = 0.0
+	_swing = 0.0
+	_peek = 0.0
+	_star_much = 0.0
+
+
+## The joke happens to somebody else: the eye goes back and up a little, so that they and the cat are in the picture. Call it again and again as long as it lasts.
+func look_also(who: Node3D, seconds := 1.5) -> void:
+	if who == null or float(Cfg.v("video/shake")) <= 0.0: return
+	if who != _star: _star_time = 0.0
+	_star = who
+	_star_time = maxf(_star_time, seconds)
 
 
 ## The view comes round to this side by itself, but never against a hand on the mouse.
@@ -115,6 +157,10 @@ func come_round(to: float, dt: float) -> void:
 	var much := smoothstep(0.6, 1.4, _quiet)
 	yaw = wrapf(yaw + clampf(angle_difference(yaw, to) * 2.4, -1.9, 1.9) * much * dt, -PI, PI)
 	pitch = lerpf(pitch, RESTING, 1.0 - exp(-1.6 * much * dt))
+
+
+## Head, back and hips of the cat in the world, where they really are.
+func places() -> Array[Vector3]: return _spots
 
 
 func look_through(on: bool) -> void:
@@ -152,6 +198,7 @@ func _process(dt: float) -> void:
 	var x := cat.get_global_transform_interpolated()
 	if cat.mode == Cat.Mode.RIDE and is_instance_valid(cat.stunt.on) and cat.stunt.on.has_method(&"look_here"): x.origin = cat.stunt.on.call(&"look_here")          # on a lamp the eye stays calm
 	_turn_view(dt)
+	_where_is_it(x)
 	_follow(x, dt)
 	var inside := eyes and not _tumbles(dt)
 	if inside != _inside:                        # nobody wants to look out of a cat that turns over
@@ -260,12 +307,18 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	var want := FAR_BACK - 0.04 * _wide - 0.35 * smoothstep(0.1, -0.7, pitch)       # the delay in _follow already adds distance in a run
 	if cat.acts.is_still(): want -= 0.16
 	want += 0.42 * smoothstep(0.0, 1.0, _wild)
+	_taste(dt)
+	want += _taste_far
 	want = lerpf(want, 0.62, under)
-	var steep := pitch if pitch > 0.03 else maxf(0.03 + (pitch - 0.03) * 0.3, -0.12)
-	steep = lerpf(steep, 0.02, under)
+	want = lerpf(want, maxf(want, 1.05), _peek)
+	want += BACK * _star_much
+	var steep := steep_of(pitch)
+	steep = lerpf(steep, 0.02, under * (1.0 - _peek))
+	steep = lerpf(steep, maxf(steep, _taste_steep), smoothstep(0.3, 1.0, _quiet) * (1.0 - under)) + 0.10 * _star_much
 	steep = _other_way(pivot, steep, want, dt)
 	_climb = lerpf(_climb, steep, 1.0 - exp(-7.0 * dt))
-	var back := -_dir(yaw, _climb)
+	_look_at_the_star(dt)
+	var back := -_dir(yaw + _star_turn, _climb)
 	var free := _boom_length(pivot, back, want, dt)
 	# in at once, out slowly. And a look into the next moment, so that the eye is already on its way in when a wall comes
 	var turning := clampf(wrapf(yaw - _yaw_was, -PI, PI) / dt, -4.0, 4.0)
@@ -275,9 +328,13 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	if cat.mode == Cat.Mode.GROUND and (fast > 0.4 or absf(_turning) > 0.3) and _sees(pivot, soon):
 		var then := _reach(soon, -_dir(yaw + _turning * SOON, _climb) * want) * want
 		if then < _boom: _boom = lerpf(_boom, maxf(then, 0.3), 1.0 - exp(-7.0 * dt))
-	_boom = minf(free, lerpf(_boom, want, 1.0 - exp(-(2.6 + 2.0 * _wild) * dt)))
+	var out := lerpf(_boom, want, 1.0 - exp(-(2.6 + 2.0 * _wild) * dt))
+	if out <= free: _boom = out
+	else:                                                     # in, but not in one jump, as long as the eye itself stands in free air
+		_boom = lerpf(minf(_boom, out), free, 1.0 - exp(-16.0 * dt))
+		if _boom < free + 0.02: _boom = free
 	if _boom > _hard + 0.001 and not _is_free(pivot + back * _boom): _boom = _hard
-	_out_of_the_corner(pivot, want, dt)
+	_find_a_view(pivot, want, dt)
 	# the camera helps to see a high place that the cat looks at
 	var help := 0.0
 	var s := cat.finder.spot
@@ -292,40 +349,149 @@ func _from_behind(x: Transform3D, dt: float) -> void:
 	var low := -atan2(to_cat.y, maxf(Vector2(to_cat.x, to_cat.z).length(), 0.05))
 	var half := deg_to_rad(fov) * 0.5
 	if _boom > 0.3: down = clampf(down, low - half * lerpf(0.86, 0.5, _wild), low + half * lerpf(0.8, 0.5, _wild))
-	_put(eye, yaw, down, dt)
-	var here := x.affine_inverse() * global_position          # the nearest place of the trunk or the head: inside of the fur one sees nothing but fur
-	_show_cat(here.distance_to(Vector3(0.0, 0.15 if cat.mode != Cat.Mode.FLOP else 0.06, clampf(here.z, -0.27, 0.20))) > 0.15 and global_position.distance_to(x.origin + _up * 0.2) > 0.19)
+	_down = down
+	down = maxf(down + _star_lift, minf(down, low - half * 0.86))
+	_put(eye, yaw + _star_turn, down, dt)
+	_fade_cat()
 
 
-## In a cupboard or under a bed the eye has no room behind the cat, sees nothing but boards, and the player nothing of themselves. When the cat stands or lies there and nobody moves the view, the eye goes round to the side with the most room.
-func _out_of_the_corner(pivot: Vector3, want: float, dt: float) -> void:
-	var calm := _quiet > 0.5 and cat.wish.length() < 0.1 and (cat.mode == Cat.Mode.GROUND or cat.mode == Cat.Mode.RIDE)
-	if not calm:
-		_cramped = 0.0
-		_room_yaw = INF
+## Head, back and hips: from the bones, because a limp or a rolled up cat is not where its middle is.
+func _where_is_it(x: Transform3D) -> void:
+	var body: Node3D = cat.get_meta(&"body") if cat.has_meta(&"body") else null
+	var skel := body.get(&"skel") as Skeleton3D if body else null
+	if skel == null:
+		_spots.assign([x * Vector3(0, 0.24, -0.18), x * Vector3(0, 0.18, 0.0), x * Vector3(0, 0.17, 0.14)])
 		return
-	if _room_yaw == INF:
-		_cramped = _cramped + dt if _boom < 0.46 else maxf(_cramped - dt, 0.0)
-		if _cramped < 0.4: return
-		_cramped = -1.0                               # not again at once when there is no better side
-		var best := _boom + 0.12
-		for i in 16:
-			var y := yaw + i * TAU / 16.0
-			for steep: float in [0.08, 0.35, 0.8]:
-				var free := _reach(pivot, -_dir(y, steep) * want) * want
-				var l := free - 0.03 * absf(angle_difference(yaw, y))
-				if l > best and not cat.ray(pivot - _dir(y, steep) * free, cat.global_position + Vector3.UP * 0.07, World.L_PROPS).is_empty(): l *= 0.6          # a pot in front of it
-				if l > best:
-					best = l
-					_room_yaw = y
-					_room_pitch = steep
+	if _bones.is_empty(): for b: String in ["head", "spine3", "hips"]: _bones.append(skel.find_bone(b))
+	for i in 3: _spots[i] = skel.global_transform * skel.get_bone_global_pose(_bones[i]).origin
+
+
+## How much of the cat is seen from here, 0..1. What the cat holds or sits on does not count.
+func _shows(from: Vector3) -> float:
+	var n := 0
+	for p in _spots:
+		_line.from = from
+		_line.to = p + (from - p).limit_length(0.05)
+		_line.collision_mask = World.SOLID | World.L_CAMERA | World.L_PROPS | World.L_HUMAN
+		var h := _space.intersect_ray(_line)
+		if h.is_empty() or h.collider == cat.holding: n += 1
+	_line.collision_mask = World.SOLID | World.L_CAMERA
+	return n / 3.0
+
+
+## What is seen badly from right behind: a limp cat among table legs, a chair with a back that turns, a toaster in the corner.
+func _taste(dt: float) -> void:
+	var far_ := 0.0
+	var steep := 0.0
+	_taste_yaw = INF
+	if cat.mode == Cat.Mode.FLOP:
+		steep = 0.46
+		if cat.bite.on: far_ = 0.15
+	elif cat.mode == Cat.Mode.RIDE and is_instance_valid(cat.stunt.on):
+		if cat.stunt.on is SwivelChair:
+			steep = 0.72
+			far_ = 0.1
+		elif cat.stunt.on is Sled: steep = 0.34
+	var t := Toaster.now
+	if is_instance_valid(t) and t.left > 0.0 and cat.global_position.distance_to(t.global_position) < 0.6:          # it will fly up: from the side of the room, so that there is something to see
+		var out := t.global_basis.z * -1.0
+		_taste_yaw = atan2(out.x, out.z) + 0.6 * signf(angle_difference(atan2(out.x, out.z), yaw) + 0.001)
+		steep = 0.16
+		far_ = 0.35
+	var k := 1.0 - exp(-3.5 * dt)
+	_taste_far = lerpf(_taste_far, far_, k)
+	_taste_steep = lerpf(_taste_steep, steep, k)
+	if _taste_yaw != INF and _quiet > 0.5 and _to_yaw == INF: _go_to(_taste_yaw, 0.12, 0.9)
+
+
+func _go_to(y: float, p: float, seconds: float) -> void:
+	if absf(angle_difference(yaw, y)) < 0.05 and absf(p - pitch) < 0.08: return
+	_to_yaw = y
+	_to_pitch = p
+	_to_time = seconds
+
+
+## Something stands before the cat, or it sits under a bed, in a cupboard, behind a table leg: the eye goes round to the side from where it is seen best.
+## The search takes four pictures, the way there less than a second. While the cat walks only sides close to the present one count, because the keys follow the view.
+func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
+	_hold -= dt
+	var walks := cat.wish.length() > 0.1 and cat.mode == Cat.Mode.GROUND
+	var free_hands := _quiet > 0.45 and cat.mode != Cat.Mode.CLIMB
+	if not free_hands or walks: _peek = move_toward(_peek, 0.0, dt * 3.0)
+	if not free_hands:
+		_to_yaw = INF
+		_search = -1
+		_trouble = 0.0
+		_swing = 0.0
 		return
-	var off := angle_difference(yaw, _room_yaw)
-	yaw = wrapf(yaw + off * (1.0 - exp(-4.0 * dt)), -PI, PI)
-	pitch = lerpf(pitch, _room_pitch, 1.0 - exp(-4.0 * dt))
-	if absf(off) < 0.03:
-		_room_yaw = INF
-		_cramped = 0.0
+	if _to_yaw != INF:                                        # on the way: like a spring that does not swing over
+		var off := angle_difference(yaw, _to_yaw)
+		_swing = clampf(_swing + (off * 49.0 - _swing * 14.0) * dt, -FASTEST, FASTEST)
+		yaw = wrapf(yaw + _swing * dt, -PI, PI)
+		pitch = lerpf(pitch, _to_pitch, 1.0 - exp(-4.5 * dt))
+		_to_time -= dt
+		if _to_time <= 0.0 or absf(off) < 0.03 and absf(pitch - _to_pitch) < 0.05: _to_yaw = INF
+		return
+	_swing = 0.0
+	var good := _shows(pivot - _dir(yaw, _climb) * _boom)
+	var bad := good < 0.5 or _boom < 0.42
+	_trouble = _trouble + dt if bad else maxf(_trouble - dt * 2.0, 0.0)
+	if _search < 0:
+		if _hold > 0.0 or _trouble < (0.3 if walks else 0.12): return
+		_search = 0
+		_found = [_worth(pivot, yaw, pitch, _boom, good) + 0.22, INF, 0.0]
+	for i in 9:
+		var side := (_search / 3 + 1) / 2 * (1 if (_search / 3) % 2 else -1)          # 0 +1 -1 +2 -2 ..
+		if not (walks and absi(side) > 2):
+			var y := yaw + side * TAU / VIEWS
+			var p: float = HEIGHTS[_search % 3]
+			var way := -_dir(y, p)
+			var free := _reach(pivot, way * want) * want
+			if free > 0.25:
+				var w := _worth(pivot, y, p, free, _shows(pivot + way * free))
+				if w > _found[0]: _found = [w, y, p]
+		_search += 1
+	if _search < VIEWS * 3: return
+	_search = -1
+	_hold = 0.5
+	if _found[1] == INF: return
+	_trouble = 0.0
+	_go_to(wrapf(_found[1], -PI, PI), _found[2], 1.3)
+	if not walks and cat.roof < 0.6 and cat.mode != Cat.Mode.LEAP: _peek = 1.0
+
+
+## How good a view is: the cat is seen, there is room, and it is not far from the view that the player has now.
+func _worth(_pivot: Vector3, y: float, p: float, free: float, seen: float) -> float:
+	return seen * 1.4 + smoothstep(0.2, 0.95, free) - 0.35 * absf(angle_difference(yaw, y)) / PI - 0.12 * absf(p - pitch)
+
+
+## Both are in the picture: the star of the joke from head to feet, and the cat.
+func _look_at_the_star(dt: float) -> void:
+	var h := World.human as Human
+	if h and h.rodeo.on: look_also(h, 0.2)
+	elif h and Charms.me and Charms.me.all.has(&"dot") and Charms.me.all[&"dot"].on: look_also(h, 0.2)
+	_star_time -= dt
+	var on := _star_time > 0.0 and _quiet > 0.4 and is_instance_valid(_star)
+	var turn := 0.0
+	var lift := 0.0
+	if on:
+		var foot := _star.global_position
+		var off := angle_difference(yaw, atan2(global_position.x - foot.x, global_position.z - foot.z))
+		var far_ := Vector2(foot.x - global_position.x, foot.z - global_position.z).length()
+		if absf(off) > 1.0 or far_ > 5.5 or far_ < 0.5: on = false
+		else:
+			var wide := atan(tan(deg_to_rad(fov) * 0.5) * 1.6)               # half of the picture from left to right
+			turn = clampf(signf(off) * maxf(absf(off) - wide * 0.62, 0.0), -AT_MOST, AT_MOST)
+			var head := foot + Vector3.UP * 1.72
+			if _star is Human:
+				var s := (_star as Human).body.skel
+				head = s.global_transform * s.get_bone_global_pose(s.find_bone("head")).origin + Vector3.UP * 0.2
+			var up := atan2(head.y - global_position.y, far_)
+			lift = clampf(deg_to_rad(fov) * 0.5 - _down - up - 0.03, -AT_MOST, 0.0)
+	_star_much = move_toward(_star_much, 1.0 if on else 0.0, dt * (2.6 if on else 1.3))
+	var k := 1.0 - exp(-4.0 * dt)
+	_star_turn = lerpf(_star_turn, turn if on else 0.0, k)
+	_star_lift = lerpf(_star_lift, lift if on else 0.0, k)
 
 
 static func steep_of(p: float) -> float:
@@ -418,6 +584,25 @@ func _from_the_eyes(x: Transform3D, dt: float) -> void:
 	var head := x.origin + x.basis.y * (_high + cat.draw_lift) - x.basis.z * -EYE.z
 	var f := _reach(base, head - base)
 	_put(base + (head - base) * f, yaw, pitch, dt)
+
+
+## Close to the lens the fur dissolves (shaders/house/near_lens.gdshaderinc, every view for itself), and inside of the cat it is hidden.
+func _fade_cat() -> void:
+	var a := _spots[2]
+	var b := _spots[0]
+	var off := Geometry3D.get_closest_point_to_segment(global_position, a, b).distance_to(global_position)
+	_show_cat(off > 0.13)
+	var near_ := off < 0.7 or not Engine.get_process_frames() % 16          # other views may be near when this one is not
+	if not near_: return
+	if _coats.is_empty():
+		var body: Node3D = cat.get_meta(&"body") if cat.has_meta(&"body") else null
+		if body == null: return
+		for g: GeometryInstance3D in body.find_children("*", "GeometryInstance3D", true, false):
+			var m := g.material_override as ShaderMaterial
+			if m and m.shader and m.shader.resource_path.begins_with("res://shaders/cat/") and not _coats.has(m): _coats.append(m)
+	for m in _coats:
+		m.set_shader_parameter(&"lens_a", a)
+		m.set_shader_parameter(&"lens_b", b)
 
 
 ## Hides the cat when the eye is almost inside of it. In the view through its eyes the shadow stays.

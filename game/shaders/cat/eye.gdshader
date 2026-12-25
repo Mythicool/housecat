@@ -29,6 +29,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
 	vec3 mid = vec3(0.0, 0.0, -CORNEA_AT);
 	float clear_ = smoothstep(0.05, -0.25, length(at - mid) - CORNEA - 0.05) * step(at.z, 0.0);
 	clear_ = 1.0 - smoothstep(7.6, 8.3, length(at.xy)) * 1.0;

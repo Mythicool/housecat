@@ -1,4 +1,7 @@
 // The light of the rooms on the cat, see shaders/house/gi.gdshaderinc. When a test runs without the house, the light of the environment stays.
+#include "res://shaders/house/near_lens.gdshaderinc"
+uniform vec3 lens_a = vec3(0.0, -90.0, 0.0);      // hips and head of the cat in the world, so that every view knows how near it is
+uniform vec3 lens_b = vec3(0.0, -90.0, 0.1);
 #include "res://shaders/house/gi.gdshaderinc"
 // The sun is many times stronger than the light in the shade of a room, and the fur keeps part of every light for itself. These three numbers bring the
 // coat as a whole to the brightness of a matte card with the colour fur_color, in the sun and in the shade (measured by tests/t_cat_looks.gd).

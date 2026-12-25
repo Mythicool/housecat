@@ -91,6 +91,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
 	ALBEDO = tone;
 	AO = exp(-cover_ * 0.08);
 	AO_LIGHT_AFFECT = 0.0;

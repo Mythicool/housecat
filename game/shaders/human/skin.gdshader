@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode specular_schlick_ggx;
 // The skin of face and hands. Light goes a little way through it: red the farthest, so the edge of every shadow is warm. That is done in light(), without a pass of its own.
+#include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "moves.gdshaderinc"
@@ -31,6 +32,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_eats(FRAGCOORD.xy, length(VERTEX), 0.62, 0.30, 0.0)) discard;
 	vec3 mm = rest * 1000.0, h = mm - vec3(0.0, 1606.0, -78.0), q = vec3(abs(h.x), h.yz);
 	float n1 = noise(mm * 0.05), n2 = noise(mm * 0.16), n3 = noise(mm * 0.7);
 	n3 *= smoothstep(0.9, 0.3, fwidth(mm.y) + fwidth(mm.x));                                                              // too fine to be seen from far away
