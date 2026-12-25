@@ -57,12 +57,22 @@ static func get_set(name: StringName) -> Dictionary:
 
 ## Without compute shaders (browser): the finished picture from the pack. It is unpacked at once, about 10 ms for each.
 static func _from_pack(name: StringName, src: String) -> Dictionary:
-	var a := WebPack.texture("tex_%s_albedo" % name)
+	var a := _with_height(name) if HIGH.has(name) else WebPack.texture("tex_%s_albedo" % name)
 	var r := WebPack.texture("tex_%s_relief" % name)
 	if a == null: a = _flat(Color.WHITE)
 	if r == null: r = _flat(Color(0.5, 0.5, 0.6, 1.0))
 	_sets[name] = {"albedo": a, "relief": r, "px": Vector2i(a.get_size()), "tile": _vec(src, "TILE", Vector2.ONE), "gain": _vec(src, "GAIN", Vector2(2, 2)).x, "shade": _vec(src, "SHADE", Vector2.ONE).x}
 	return _sets[name]
+
+
+const HIGH := [&"velvet", &"living_pile"]          ## only their shaders read the height, the fourth part of the colour
+
+static func _with_height(name: StringName) -> ImageTexture:
+	var v: Variant = WebPack.get_var("tex_%s" % name)
+	if v == null: return null
+	var i := Image.create_from_data(v[0], v[1].size() / 4 / v[0], false, Image.FORMAT_RGBA8, v[1])
+	i.generate_mipmaps()
+	return ImageTexture.create_from_image(i)
 
 
 static func _flat(c: Color) -> ImageTexture:

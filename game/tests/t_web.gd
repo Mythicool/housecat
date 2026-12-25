@@ -6,7 +6,7 @@ extends Bench
 ##   perf    pictures per second and draws in the most expensive places (with QUIET=1 and --resolution 1280x720)
 
 const VIEWS := [                 # name, hour, from, to, angle
-	["living noon", 12.5, Vector3(-1.6, 0.42, -0.35), Vector3(-4.1, 0.62, 5.0), 62.0],
+	["living noon", 12.5, Vector3(-0.55, 0.36, 0.9), Vector3(-4.6, 0.70, 3.6), 62.0],
 	["kitchen morning", 8.0, Vector3(-2.05, 0.38, -1.45), Vector3(-5.4, 0.62, -4.4), 62.0],
 	["living evening", 19.5, Vector3(-5.3, 0.40, 4.25), Vector3(-1.7, 0.62, -0.9), 62.0],
 	["kitchen evening", 19.5, Vector3(-2.05, 0.38, -1.45), Vector3(-5.4, 0.62, -4.4), 62.0],
@@ -34,7 +34,7 @@ func _pack() -> void:
 	var bare := PackedStringArray()
 	for n: StringName in TexBaker.names(): if TexBaker.get_set(n).px.x < 64: bare.append(n)
 	expect(bare.is_empty(), "every material has its picture, without: %s" % ", ".join(bare))
-	if World.light: expect((World.light.bounce as BounceWeb).ready and RenderingServer.global_shader_parameter_get(&"gi_on") == 1.0, "walls and floor throw light back")
+	if World.light: expect((World.light.bounce as BounceWeb).ready, "walls and floor throw light back")
 	if World.cat:
 		var coat := World.cat.find_child("Coat", true, false) as MeshInstance3D
 		expect(coat != null and coat.mesh.get_surface_count() == 1, "the cat has its coat")

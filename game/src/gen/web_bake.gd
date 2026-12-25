@@ -98,7 +98,10 @@ static func _size() -> int:
 static func _tex() -> void:
 	for n: StringName in TexBaker.names():
 		var two := TexBaker.pictures(n, PIXELS.get(n, PIXELS_MOST))
+		if TexBaker.HIGH.has(n): _put("tex_%s" % n, [two[0].get_width(), two[0].get_data()])          # a .webp forgets the colour where the alpha is 0
+		two[0].convert(Image.FORMAT_RGB8)
 		for i in 2:
+			if i == 0 and TexBaker.HIGH.has(n): continue
 			var f := FileAccess.open(_dir + "tex_%s_%s.webp" % [n, ["albedo", "relief"][i]], FileAccess.WRITE)
 			f.store_buffer(two[i].save_webp_to_buffer(true, [0.82, 0.88][i]))
 			f.close()
