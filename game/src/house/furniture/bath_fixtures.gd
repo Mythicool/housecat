@@ -76,16 +76,15 @@ static func toilet(root: Node3D) -> void:
 	P.loft(k, Vector2(0.37, 0.44), 0.18, [[0, 0.411], [0, 0.430], [-0.035, 0.435], [-0.041, 0.412], [0, 0.411]], Vector3(0, 0, 0.36), P.m(k, &"gloss"))
 	P.board(k, root, Vector3(0.37, 0.36, 0.15), Vector3(0, 0.62, 0.085), &"porcelain", Color.WHITE, 0.022)
 	P.board(k, root, Vector3(0.39, 0.025, 0.17), Vector3(0, 0.8125, 0.085), &"porcelain", Color.WHITE, 0.009)
-	k.rod(Vector3(-0.19, 0.72, 0.12), Vector3(-0.22, 0.72, 0.18), 0.009, P.m(k, &"brass"), 2)
+	k.cylinder(0.013, 0.006, Kit.put(-0.150, 0.72, 0.159, 0, 90), P.m(k, &"brass"))
 	P.solid(root, Vector3(0.23, 0.28, 0.27), P.TOILET * Kit.put(0, 0.14, 0.34), &"porcelain")
 	P.solid(root, Vector3(0.27, 0.025, 0.30), P.TOILET * Kit.put(0, 0.2475, 0.36), &"porcelain")
 	for x: float in [-0.158, 0.158]:
 		P.solid(root, Vector3(0.035, 0.15, 0.27), P.TOILET * Kit.put(x, 0.35, 0.36), &"porcelain")
 	for z: float in [0.163, 0.56]:
 		P.solid(root, Vector3(0.24, 0.025, 0.04), P.TOILET * Kit.put(0, 0.4225, z), &"porcelain")
-	var water := Mats.plain(Color(0.36, 0.53, 0.52, 0.86), 0.045, 0.35)
-	k.slab(Vector3(0.16, 0.002, 0.22), 0.07, Vector3(0, 0.275, 0.36), water, 0.0005)
 	k.build(root, "Toilet")
+	_works(root)
 	var lid := Leaf.hinge(root, "ToiletLid", P.TOILET * Kit.put(0, 0.442, 0.18), Vector3.RIGHT, -86, 0.8)
 	k = Kit.new()
 	k.slab(Vector3(0.365, 0.022, 0.44), 0.17, Vector3(0, 0.011, 0.205), P.m(k, &"gloss"), 0.004)
@@ -97,6 +96,40 @@ static func toilet(root: Node3D) -> void:
 	lid.falls = 1.6
 	lid.place(1.0)
 	_paper_holder(root)
+
+
+## What moves: the lever and the water. Whoever wants to play with them finds the node in the group "toilet_works" (src/goat/roll/toilet.gd).
+const LEVER := Vector3(-0.150, 0.72, 0.166)
+const WATER := Vector3(0, 0.276, 0.36)
+
+static func _works(root: Node3D) -> void:
+	var works := Node3D.new()
+	works.name = "ToiletWorks"
+	works.transform = P.TOILET
+	root.add_child(works)
+	works.add_to_group(&"toilet_works")
+	var lever := Node3D.new()
+	lever.name = "Lever"
+	lever.position = LEVER
+	works.add_child(lever)
+	var k := Kit.new()
+	k.rod(Vector3(0, 0, -0.006), Vector3(0, 0, 0.010), 0.007, P.m(k, &"brass"), 2)
+	k.tube([Vector3(0.004, 0, 0.010), Vector3(-0.030, 0.001, 0.013), Vector3(-0.078, -0.006, 0.016)], [0.0065, 0.0055, 0.0075], Kit.HERE, P.m(k, &"brass"), true, 2, 12)
+	k.build(lever, "Arm")
+	var water := MeshInstance3D.new()
+	water.name = "Water"
+	var sheet := PlaneMesh.new()
+	sheet.size = Vector2(0.20, 0.26)
+	sheet.subdivide_width = 30
+	sheet.subdivide_depth = 38
+	water.mesh = sheet
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/goat/flush_water.gdshader")
+	water.material_override = m
+	water.position = WATER
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	water.visibility_range_end = 7.0
+	works.add_child(water)
 
 
 static func _paper_holder(root: Node3D) -> void:

@@ -6,10 +6,12 @@ extends RefCounted
 ##   hours    the cat that is there when a can opens, three in the morning at any hour
 ##   visitor  the man in the chimney, in the night of 24 December
 ##   gadgets  small things that make big trouble: a paper bag, a label, bubble wrap
+##   office   the printer copies the cat, the cat takes over the video call
 ##   social   Robin plays along and loses, and the house remembers
 ##   replay   the pet cameras: what has happened, once more, on the television and in the diary
+##   roll     round things and water: the exercise ball, the lever of the toilet
 
-const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay"]
+const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll"]
 
 
 static func steps() -> Array:

@@ -301,6 +301,7 @@ func _ride(goal: PackedVector3Array, dt: float) -> void:
 	if cat.mode == Cat.Mode.FLOAT: _free.fill(1)
 	if cat.mode == Cat.Mode.RIDE:
 		_free.fill(1)
+		if is_instance_valid(cat.stunt.on) and cat.stunt.on.has_method(&"pose_rider"): cat.stunt.on.call(&"pose_rider", goal, dt)          # it moves the paws itself (a cat that runs on a ball)
 		push = (_x.basis.inverse() * ((v - _ride_v) / dt)).limit_length(22.0)
 	_ride_v = v
 	_push = _push.lerp(push, 1.0 - exp(-7.0 * dt))
