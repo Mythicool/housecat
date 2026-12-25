@@ -329,7 +329,9 @@ func _left() -> Array:
 	if not is_equal_approx(cat.weight, Cat.MASS): l.append("weight %.1f" % cat.weight)
 	if cat.rubber != 0.0: l.append("rubber")
 	if cat.slick > 0.0 and not BathFlood.now._cat_in and not (SoapSlide.now and SoapSlide.now.is_physics_processing()): l.append("slick %.1f" % cat.slick)
-	if not cat._looks.is_empty(): l.append("face %s" % [cat._looks])
+	var faces := cat._looks.duplicate()
+	if Hours.me and Hours.me.can and Hours.me.can.left > 0.0: faces.erase(&"can")          # a can that a fall has opened: the cat smells it for some seconds, that is nothing left over
+	if not faces.is_empty(): l.append("face %s" % [faces])
 	var paces := cat._paces.keys().filter(func(k: Variant) -> bool: return not is_equal_approx(cat._paces[k], 1.0))
 	if not paces.is_empty(): l.append("pace %s" % [paces])
 	if cat.mode != Cat.Mode.GROUND: l.append("mode %d %s" % [cat.mode, cat.pose])

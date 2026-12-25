@@ -257,7 +257,9 @@ func clean() -> Array:
 	if charms.pairs.on != "": l.append("pair " + charms.pairs.on)
 	if not is_equal_approx(cat.weight, Cat.MASS): l.append("weight %s" % cat.weight)
 	if cat.rubber != 0.0: l.append("rubber")
-	if not cat._looks.is_empty(): l.append("face %s" % [cat._looks])
+	var faces := cat._looks.duplicate()
+	if Hours.me and Hours.me.can and Hours.me.can.left > 0.0: faces.erase(&"can")          # a can that a fall has opened: the cat smells it for some seconds, that is nothing left over
+	if not faces.is_empty(): l.append("face %s" % [faces])
 	if cat._paces.has(&"heavy"): l.append("pace")
 	if cat.mode == Cat.Mode.FLOAT: l.append("floats")
 	for p in Props.all: if is_instance_valid(p) and p.claimed_by == &"static": l.append("holds %s" % p.kind)
