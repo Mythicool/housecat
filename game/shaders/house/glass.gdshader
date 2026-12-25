@@ -18,7 +18,6 @@ void fragment() {
 	SPECULAR = 0.5;
 	METALLIC = 0.0;
 	ALPHA = clamp(mix(body, edge, e), 0.0, 1.0);
-	PREMUL_ALPHA_FACTOR = 1.0;
 	if (gi_on > 0.5) {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);

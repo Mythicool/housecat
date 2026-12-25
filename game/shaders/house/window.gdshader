@@ -63,7 +63,6 @@ void fragment() {
 	float f = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 4.0);
 	float take = mix(mix(filter_day, filter_night, night), 1.0, 0.75 * f);
 	ALPHA = clamp(1.0 - (1.0 - take) * (1.0 - cover), 0.0, 1.0);
-	PREMUL_ALPHA_FACTOR = 1.0;
 	if (gi_on > 0.5) {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);

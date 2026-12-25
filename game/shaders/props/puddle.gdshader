@@ -54,7 +54,6 @@ void fragment() {
 	cover = clamp(cover + (1.0 - high) * murk * 0.25 * (0.4 + dry), 0.0, 1.0);
 	ALBEDO = mix(vec3(0.012), liquid, max(murk, 0.0)) * cover;
 	ALPHA = cover;
-	PREMUL_ALPHA_FACTOR = 1.0;
 	ROUGHNESS = mix(0.035, 0.9, soak);
 	SPECULAR = mix(0.5, 0.1, soak);
 	if (gi_on > 0.5) {
