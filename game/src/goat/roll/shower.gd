@@ -50,7 +50,7 @@ func _ready() -> void:
 	_curtain.visibility_range_end = 14.0
 	add_child(_curtain)
 	_wet.shader = load("res://shaders/goat/shower_rain.gdshader")
-	_rain.mesh = _cones()
+	_rain.mesh = cones([[0.025, 0.05, 2.02, 0.22, 0.0], [0.055, 0.11, 2.02, 0.22, 0.0], [0.082, 0.17, 2.02, 0.22, 0.0], [0.22, 0.26, 2.45, 1.0, 1.0]])
 	_rain.material_override = _wet
 	_rain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_rain.position = Vector3(0.02, 0.0, -0.57)
@@ -87,14 +87,14 @@ static func _strip(across: int, down: int) -> ArrayMesh:
 	return m
 
 
-## Three cones of water, and one of steam that is wider and higher.
-static func _cones() -> ArrayMesh:
+## Cones for shower_rain.gdshader: [radius and radius at the end, height and height at the end, 0 lines or 1 steam].
+static func cones(list: Array) -> ArrayMesh:
 	var v := PackedVector3Array()
 	var n := PackedVector3Array()
 	var u := PackedVector2Array()
 	var u2 := PackedVector2Array()
 	var t := PackedInt32Array()
-	for c: Array in [[0.025, 0.05, 2.02, 0.22, 0.0], [0.055, 0.11, 2.02, 0.22, 0.0], [0.082, 0.17, 2.02, 0.22, 0.0], [0.22, 0.26, 2.45, 1.0, 1.0]]:
+	for c: Array in list:
 		var first := v.size()
 		for y in 2: for a in 25:
 			var w := a * TAU / 24.0
@@ -144,6 +144,7 @@ func cold(seconds := 3.4) -> void:
 	if not inside or _step >= 0.0: return
 	_peek = seconds
 	peeks += 1
+	(World.human as Human).reach("r", global_position + Vector3(0.35, 1.40, IN.z + 0.17))          # a hand holds the curtain
 
 
 func _physics_process(dt: float) -> void:
@@ -163,6 +164,7 @@ func _physics_process(dt: float) -> void:
 		else:
 			h.global_position = global_position + IN + Vector3.RIGHT * 0.10 * _bent / BEND
 			h.yaw_goal = -PI * 0.5
+		if _peek > 0.0 and _peek <= dt: h.let_go("r")
 		_peek = maxf(_peek - dt, 0.0)
 	var bend := BEND if inside and _peek > 0.0 else 0.0
 	_bent = move_toward(_bent, bend, dt * (190.0 if bend > 0.0 else 70.0))
@@ -188,6 +190,7 @@ func _out() -> void:
 	_bent = 0.0
 	var h := World.human as Human
 	if h == null: return
+	h.let_go("r")
 	h.remove_meta(&"covered")
 	if h.motion.crouch.x > 0.0: h.motion.crouch = Vector2.ZERO
 	h.global_position = _before
