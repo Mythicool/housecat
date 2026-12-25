@@ -16,7 +16,7 @@
 - Fur, Robin and the tablecloth dissolve before the lens (`near_lens.gdshaderinc`), each view for itself. Fur filled up to 45 percent of the picture, 17 at most in the runs of the end.
 - Papers only at the edges: wish, notice and bell card in a column at the left, two stickers at the right, words of the strip never over each other. All step aside for the cat and for Robin's face. Hints and notices wait for the end of the run.
 - Effects: suds, a spark that is seen in the sun and holds on to what flies away, a box in Robin's heels, cans silent for the first two minutes of a life.
-- Numbers, the same rule for both: 7 of 17 acts were good before, 12 are now. The aim of nine in ten is **not reached**: towed, box, robot, chair and line stay at 88 to 95 percent (aim 97). But the cat is never lost longer than half a second any more (before 0.9), and no paper lies on a face.
+- Numbers, the same rule for both: 7 of 17 acts were good before, 11 to 13 are now, from run to run. The aim of nine in ten is **not reached**: towed, box, chair, line and sometimes robot and lamp stay at 81 to 95 percent (aim 97). But the cat is never lost longer than half a second any more (before 0.9), and no paper lies on a face.
 - Lesson: never turn the view of a cat that stands or walks to help the picture. The keys follow the view, "forward" became the wall, and `t_gym` found it.
 
 ## 2026-12-24, H8 the office

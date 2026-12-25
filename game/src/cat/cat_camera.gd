@@ -44,6 +44,7 @@ var _to_pitch := 0.0
 var _to_time := 0.0
 var _swing := 0.0                ## radians per second
 var _peek := 0.0                 ## 1 = it looks in from outside: under a bed, into a cupboard
+var _lies := 0.0                 ## seconds that the cat sits or lies there
 var _stuck := 0.0                ## seconds on the way to a side without seeing the cat
 var _borrowed := false           ## the height of the view was changed for a better look, and goes back when the cat walks on
 var _hold := 0.0                 ## seconds that a found side stays without a new search
@@ -274,7 +275,12 @@ func _follow(x: Transform3D, dt: float) -> void:
 	_up = _up.lerp(x.basis.y if on_wall else Vector3.UP, 1.0 - exp(-14.0 * dt)).normalized()
 	if on_wall: p += _up * 0.12
 	p.y += cat.draw_lift
-	if p.distance_to(_last) > 1.5: _soft += p - _last             # it was put somewhere else
+	if p.distance_to(_last) > 1.5:                                # it was put somewhere else
+		_soft += p - _last
+		_trouble = 0.0
+		_lies = 0.0
+		_to_yaw = INF
+		_search = -1
 	_soft.x = _ease(_soft.x, _last.x, p.x, 22.0, dt)
 	_soft.z = _ease(_soft.z, _last.z, p.z, 22.0, dt)
 	# calm on small steps, close behind in a fall
@@ -454,6 +460,7 @@ func _go_to(y: float, p: float, seconds: float) -> void:
 ## The search takes four pictures, the way there less than a second. While the cat walks only the height may change: the keys follow the view, and a cat that runs straight on has to run straight on.
 func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	_hold -= dt
+	_lies = _lies + dt if cat.acts.is_still() else 0.0
 	var walks := cat.wish.length() > 0.1 and cat.mode == Cat.Mode.GROUND
 	var free_hands := _quiet > 0.45 and cat.mode != Cat.Mode.CLIMB
 	if not free_hands or walks: _peek = move_toward(_peek, 0.0, dt * 3.0)
@@ -496,7 +503,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	var bad := good < 0.5 or _boom < CRAMPED - 0.03
 	_trouble = _trouble + dt if bad else maxf(_trouble - dt * 2.0, 0.0)
 	if _search < 0:
-		if _hold > 0.0 or _trouble < _patience(walks): return
+		if _hold > 0.0 or _trouble < _patience(walks, good): return
 		_search = 0
 		_found = [_worth(pivot, yaw, pitch, _boom, good) + 0.22, INF, 0.0]
 	if cat.mode == Cat.Mode.FLOP:                             # it slides on while the eye is on its way
@@ -519,7 +526,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	_hold = 0.4 if cat.mode == Cat.Mode.FLOP or walks else 1.6                 # who sits there does not want a view that wanders to and fro
 	if _found[1] == INF: return
 	_trouble = 0.0
-	if _boom < 0.2 and (cat.mode == Cat.Mode.FLOP or cat.acts.is_still() or _boom < 0.1):                             # there is nothing in the picture but boards: no way round, straight there
+	if _boom < 0.2 and (cat.mode == Cat.Mode.FLOP or _lies > 0.6 or _boom < 0.1 and cat.roof < 0.6):                             # there is nothing in the picture but boards: no way round, straight there
 		_cut_to(_found[1], _found[2], pivot, want)
 	else: _go_to(wrapf(_found[1], -PI, PI), _found[2], 1.3)
 	if not walks and cat.roof < 0.6 and cat.mode != Cat.Mode.LEAP: _peek = 1.0
@@ -536,10 +543,12 @@ func _cut_to(y: float, p: float, pivot: Vector3, want: float) -> void:
 
 
 ## Seconds before the eye helps itself. Who stands on their paws is about to run, and "forward" must not become the wall behind them.
-func _patience(walks: bool) -> float:
+func _patience(walks: bool, good: float) -> float:
 	if walks: return 0.13
-	if cat.mode != Cat.Mode.GROUND: return 0.07
-	return 0.25 if cat.acts.is_still() or _boom < 0.1 else 0.8          # less than 0.1: the eye sits in the fur and sees nothing at all
+	if cat.mode in [Cat.Mode.FLOP, Cat.Mode.RIDE, Cat.Mode.FLOAT]: return 0.07
+	if cat.mode != Cat.Mode.GROUND: return 0.3 if _is_wild() else 0.8          # a hop ends on the paws, and then somebody presses "forward"
+	if good > 0.5 and _boom > 0.1: return 0.6 if _lies > 0.6 else 0.8          # near, but it is seen
+	return 0.25 if _lies > 0.6 or _boom < 0.1 and cat.roof < 0.6 else 0.8          # below a chair the eye sits in the fur and sees nothing at all. Only a wall behind the cat is no reason
 
 
 ## How good a view is: the cat is seen, there is room, and it is not far from the view that the player has now.
