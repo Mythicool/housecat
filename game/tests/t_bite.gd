@@ -802,12 +802,15 @@ func _bungee() -> void:
 		if one == "drop": await tap("mouth", 3)
 		else: await tap("jump", 6)
 		var fast := [0.0, 0.0]
+		var path := []
 		await until(func() -> bool:
+			if path.size() < 12: path.append("%s %s %s" % [cat.global_position.snappedf(0.01), cat.velocity.snappedf(0.1), Cat.Mode.keys()[cat.mode]])
 			fast[0] = maxf(fast[0], -cat.velocity.z)
 			fast[1] = maxf(fast[1], box.linear_velocity.length() if box else 0.0)
 			return false, 0.6)
 		_let_go()
 		await ticks(60)
+		print("    %s, from %s: %s" % [one, from.snappedf(0.01), path])
 		if one == "fixed": expect(ok and tight > 1.2 and fast[0] > 4.0 and how[0] == &"shot" and tricks.has(&"bungee"), "tied to a post: tight by %.1f m, the cat goes back with %.1f m/s (%s)" % [tight, fast[0], how[0]])
 		elif one == "box": expect(ok and fast[1] > 2.0 and box.global_position.distance_to(box_from) > 0.4, "tied to a box: it comes with %.1f m/s, %.1f m" % [fast[1], box.global_position.distance_to(box_from)])
 		else: expect(ok and how[0] == &"dropped" and cat.holding == null, "the ball is let go and flies: %s" % how[0])

@@ -147,6 +147,7 @@ func _ramp(r: RugSurf) -> void:
 	var mid := r._place(r._heap.x - 1.5, 0.0, 0.03)
 	var yaw := atan2(-r._ahead().x, -r._ahead().z)
 	await stand(mid, yaw)
+	print("    before the run: folded %s, heap %s, cat %s" % [r.is_folded(), r._heap, cat.global_position.snappedf(0.01)])
 	var floor_y := cat.global_position.y
 	hold("run")
 	hold("forward")
@@ -405,6 +406,7 @@ func _soap() -> void:
 	expect(cat.slick == 0.0, "after five seconds the paws hold again")
 	# the belly slide
 	var far := [0.0, 0.0]
+	var way := ["", ""]
 	for wet in 2:
 		await stand(Vector3(-5.6, 0.02, 1.0), -PI * 0.5)
 		cat.teleport(Vector3(1.9, 0.02, 4.4), 0.0)
@@ -418,8 +420,10 @@ func _soap() -> void:
 			await get_tree().physics_frame
 			if not cat.ground_move.slides: break
 			far[wet] += last.distance_to(cat.global_position)
+			if i % 6 == 0: way[wet] += " %.1f %s" % [cat.ground_move.vel.length(), cat.floor_surf]
 			last = cat.global_position
 	expect(far[1] > far[0] * 1.3, "a belly slide with soap goes %.1f m, without %.1f m, it ends at %s before %s" % [far[1], far[0], cat.global_position, _ahead()])
+	if far[1] <= far[0] * 1.3: print("    dry", way[0], "\n    soap", way[1])
 	# shampoo
 	var bottle := Props.make(&"shampoo", Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(-0.6, 0.1, -1.7)), {"holds": "suds"}, false)
 	s._fill()

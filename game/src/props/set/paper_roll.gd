@@ -277,7 +277,7 @@ class Tab extends StaticBody3D:
 	var roll: PaperRoll
 
 	func shove(_at: Vector3, _impulse: Vector3) -> void:
-		roll.pull(1.35)
+		roll.pull(1.6)
 
 
 ## The key "use": the cat stands up at the wall and works with both paws.

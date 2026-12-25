@@ -298,6 +298,7 @@ func _wrap() -> void:
 	w.lay(Transform3D(Basis(), Vector3(1.4, 0.004, 0.4)), false)
 	cat.teleport(Vector3(1.4, 0.05, 1.6), 0.0)
 	cat.launch(Vector3(0, 1.0, -4.5), &"bed")
+	await secs(0.05)                               # in the same moment the bones would take the speed away
 	cat.flop()
 	var trace := []
 	for i in 14:

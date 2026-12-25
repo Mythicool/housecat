@@ -50,6 +50,7 @@ func _toaster() -> void:
 	var top := 0.0
 	var egg := 0.0
 	var steered := false
+	var path := []
 	for i in 330:
 		await get_tree().physics_frame
 		top = maxf(top, cat.global_position.y)
@@ -57,9 +58,11 @@ func _toaster() -> void:
 		if t.pops > 0 and not steered:
 			steered = true
 			hold("forward")
+		if steered and t.pops > 0 and cat.mode == Cat.Mode.GROUND and cat.global_position.y > Toaster.HIGH: release("forward")          # up there. Who goes on pushing walks off the end
+		if steered and path.size() < 30 and i % 4 == 0: path.append("%s %s" % [(cat.global_position - t.global_position).snappedf(0.01), Cat.Mode.keys()[cat.mode]])
 	release("forward")
 	expect(t.pops == 1 and top > 2.0 and thrown.has(&"toaster") and tricks.count(&"toaster") == 1, "it throws the cat %.2f m high, once" % top)
-	expect(cat.global_position.y > 2.0, "and with the stick it lands on the wall cupboards: %s" % cat.global_position)
+	if not expect(cat.global_position.y > 2.0, "and with the stick it lands on the wall cupboards: %s" % cat.global_position): print("    beside the toaster, which looks to %s: %s" % [-t.global_basis.z, path])
 	expect(egg > 1.6, "an egg goes with it, %.2f m" % egg)
 	expect(Props.all.filter(func(p: Prop) -> bool: return p.kind == &"bread" and p.title.ends_with("toast")).size() >= 2, "and two slices of toast")
 	await secs(1.0)

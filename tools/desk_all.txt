@@ -8,7 +8,8 @@ a_toys2 420 --auto=t_toys --mods=core,gen,house,props,cat,human,sim,goat --mind 
 a_toys3 360 --auto=t_toys2 --mods=core,gen,house,props,cat,goat,audio --only=rug,robot,lamp,soap,ends,hush
 a_bite 360 --auto=t_bite --mods=core,gen,house,props,cat,human,goat --mind --only=drag,open,hang,paper,sock,lift,cape,bungee,seams,calm
 a_charms 420 --auto=t_charms --mind --only=bells,wear,meow,static,toast,heavy,rubber,pairs,seams,save
-a_secret 420 --auto=t_secrets --mods=core,gen,house,props,cat,human,sim,goat --mind --only=ducks,balls,goods,catnip,council,save,deliver,theft,stop,codex,post,mum
+a_secret 420 --auto=t_secrets --mods=core,gen,house,props,cat,human,sim,goat --mind --only=ducks,balls,goods,catnip,council,save,deliver,theft,stop,codex,post
+a_mum 240 --auto=t_secrets --mods=core,gen,house,props,cat,sim,goat --only=mum
 a_run 300 --auto=t_run --mods=core,gen,house,props,cat,sim,goat,ui --ui --slow --only=points,amounts,repeat,grace,crime,washing,strip,records,dares,wishes,slow,save,long,calm,real,places,ends
 a_slap1 360 --auto=t_slapstick --mind --only=fall,windmill,skate,reasons,shins,drop,scene,climb,audience,careful --fps=0
 a_slap2 420 --auto=t_slapstick --mind --only=rodeo,chase,again --fps=0
