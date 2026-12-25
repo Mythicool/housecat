@@ -38,21 +38,69 @@ static func towel(k: Kit, at: Transform3D, width: float, front: float, back: flo
 		k.sheet(30 if b - a > 0.5 else 2, 30, func(u: float, v: float) -> Vector3: return over.call(lerpf(a, b, u), v), at, P.m(k, &"cotton", colors[i % 2], 2.0), Vector2(width * (b - a), all), 0.0028)
 
 
-## A linen blind, pulled up into soft folds. at: middle of the upper edge, +z looks into the room.
+## A raised Roman blind. The two windows have different drops, so the weight
+## pocket takes its height out of the folded portion, even over the short west one.
 static func blind(k: Kit, at: Transform3D, width: float, flat := 0.12, folds := 4) -> void:
-	var n := FastNoiseLite.new()
-	n.seed = int(width * 100.0)
-	n.frequency = 1.6
-	var tall := flat + 0.045 * folds
-	var f := func(u: float, v: float) -> Vector3:
-		var d := v * tall
-		var t := maxf(d - flat, 0.0) / 0.045                        # number of the fold
-		var part := fposmod(t, 1.0)
-		var bulge := sin(part * PI) * minf(t * 3.0, 1.0)
-		var sag := 0.010 * (1.0 - pow(absf(u * 2.0 - 1.0), 2.0)) * (0.4 + 0.25 * floorf(t))
-		return Vector3((u - 0.5) * width, -d - sag * minf(t, 1.0) - 0.012 * bulge, 0.004 * n.get_noise_2d(u * 2.0, d * 3.0) + (0.030 + 0.004 * floorf(t)) * bulge * (1.0 + 0.22 * n.get_noise_2d(u * 3.0, floorf(t) * 7.0)))
-	k.sheet(22, 8 + folds * 9, f, at, P.m(k, &"curtain", Color(0.93, 0.87, 0.76)), Vector2(width, tall))
+	var linen := Color("eee0c6")
+	var sage := Color("788964")
+	var ochre := Color("bf8b47")
+	var w := width - 0.008
+	var hem := 0.025
+	var drop := flat + 0.045 * folds - hem
+	var pitch := (drop - flat) / float(folds)
+	var bays := maxi(2, roundi(width / 0.60))
+	var across := bays * 10
+	# Each section turns under itself before rising back to the next lift seam.
+	# The curve needs more samples than the flat fabric above it.
+	var section := [Vector2(0.21, 0.26), Vector2(0.51, 0.65), Vector2(0.79, 0.91),
+		Vector2(0.96, 1.0), Vector2(1.07, 0.94), Vector2(1.13, 0.76),
+		Vector2(1.11, 0.46), Vector2(1.06, 0.18), Vector2(1.0, 0.0)]
+	var profile := PackedVector2Array()
+	var top := maxi(1, ceili(flat / 0.021))
+	for j in top + 1:
+		profile.append(Vector2(flat * j / top, 0.0))
+	for fold in folds:
+		for p: Vector2 in section:
+			profile.append(Vector2(flat + (fold + p.x) * pitch, p.y * (0.030 + 0.003 * fold)))
+	var field := func(u: float, v: float) -> Vector3:
+		if v >= 1.0:
+			return Vector3((u - 0.5) * w, -drop, 0.0) # shared edge with the weight pocket
+		var row := profile[roundi(v * (profile.size() - 1))]
+		var t := minf(row.x / drop, 1.0)
+		var slack := sin(PI * t)
+		var bay := (u - 0.07) * bays / 0.86
+		var dip := sin(PI * bay)
+		var ripple := sin(bay * 5.4 + t * 1.6) + 0.46 * sin(bay * 13.7 - t * 2.7)
+		var fall := row.x + slack * (0.011 * dip * dip + 0.0018 * ripple)
+		var depth := row.y * (0.96 + 0.09 * ripple) + slack * 0.004 * ripple * smoothstep(0.02, 0.05, row.x)
+		depth -= 0.002 * (1.0 - smoothstep(0.0, 0.018, row.x)) # fixed to the face of the headrail
+		return Vector3((u - 0.5) * w, -fall, depth)
+	# Narrow woven borders share the fold profile, including the underside of each lip.
+	var cuts := [0.0, 0.009, 0.025, 0.030, 0.034, w - 0.034, w - 0.030, w - 0.025, w - 0.009, w]
+	var bands := [linen, sage, linen, ochre, linen, ochre, linen, sage, linen]
+	for i in bands.size():
+		var a: float = cuts[i]
+		var b: float = cuts[i + 1]
+		k.sheet(across if i == 4 else 1, profile.size() - 1, func(u: float, v: float) -> Vector3:
+			return field.call(lerpf(a, b, u) / w, v), at, P.m(k, &"curtain", bands[i]), Vector2(b - a, flat + folds * 0.093))
+	# A rod in a sewn sleeve keeps the last edge level. Its rounded bottom
+	# and the return towards the glass are both visible looking up from the floor.
+	var sleeve := [Vector2.ZERO, Vector2(0.004, 0.002), Vector2(0.007, 0.002),
+		Vector2(0.010, 0.006), Vector2(0.018, 0.010), Vector2(0.023, 0.008),
+		Vector2(hem, 0.003), Vector2(0.023, -0.002), Vector2(0.018, -0.004), Vector2(0.003, -0.003), Vector2.ZERO]
+	for band: Array in [[0, 1, linen], [1, 2, ochre], [2, 3, linen], [3, 5, sage], [5, 10, linen]]:
+		var first: int = band[0]
+		var count: int = band[1] - first
+		k.sheet(across, count, func(u: float, v: float) -> Vector3:
+			var p: Vector2 = sleeve[first + roundi(v * count)]
+			return Vector3((u - 0.5) * w, -drop - p.x, p.y),
+			at, P.m(k, &"curtain", band[2]), Vector2(w, count * 0.005))
 	k.box(Vector3(width, 0.022, 0.020), at * Kit.put(0, -0.008, -0.012), P.white(k), 0.002)
+	for side: float in [-1.0, 1.0]:
+		var bracket := at * Kit.put(side * (width * 0.5 - 0.013), -0.009, 0)
+		k.box(Vector3(0.024, 0.023, 0.005), bracket, P.m(k, &"painted_wood", P.SAGE), 0.001)
+		k.cylinder(0.0034, 0.0018, bracket * Kit.put(0, 0, 0.002, 0, 90), P.brass(k), 0.0006)
+		k.cylinder(0.0067, 0.006, at * Kit.put(side * width * 0.5, -drop - 0.018, 0.003, 0, 0, side * 90), P.brass(k), 0.0006)
 
 
 ## A flat woven rug with stripes and fringes. It lies along x. The cat can surf on it, see RugSurf: that is why it has so many points and a back.

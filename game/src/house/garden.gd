@@ -5,6 +5,10 @@ extends Node3D
 
 const GROUND := -0.38            ## the garden lies lower than the floor of the house
 const FEEDER := Vector3(-1.9, GROUND, 8.6)      ## the bird feeder, in front of the big window
+const SNOW_CELLS := 90
+const WING_SIZE := Vector3(4.2, 2.8, 5.6)
+const GATE_POST := 0.86
+const GATE_RAIL := Vector2(1.6, -0.55)
 
 var snowfall := 0.10: set = set_snowfall       ## 0 none, 0.1 a few flakes from a clear sky, 0.5 soft snow, 1 thick
 var _flakes: Array[GPUParticles3D] = []
@@ -15,13 +19,13 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	name = "Garden"
 	_rng.seed = 2112
-	_snow_cover()
+	var ground := _snow_cover()
 	_fence()
 	_trees()
 	_bushes()
 	_feeder()
 	_roof()
-	_neighbours()
+	_neighbours(ground)
 	_far_woods()
 	_street_lamp()
 	_snow_in_the_air()
@@ -56,21 +60,28 @@ static func height(x: float, z: float) -> float:
 	return GROUND + roll * smoothstep(0.5, 5.0, d) + 0.10 * exp(-maxf(d, 0.0) * 1.6) + 0.02 * maxf(d - 14.0, 0.0)
 
 
-func _snow_cover() -> void:
+static func _snow_axis(a: float) -> float:
+	return signf(a) * (absf(a) * 14.0 + pow(absf(a), 5.0) * 76.0)
+
+
+static func _wing_centre(s: Vector3, end: float) -> Vector3:
+	return Vector3(end * (s.x + WING_SIZE.x) * 0.5, 0, 0.6)
+
+
+func _snow_cover() -> ShaderMaterial:
 	var k := Kit.new()
 	k.shift = false
 	var m := mat(&"snow", Color.WHITE, 1.0)
 	m.set_shader_parameter("ground", 1.0)
 	# fine near the house, coarse far away: the grid is stretched with the distance
 	var f := func(u: float, v: float) -> Vector3:
-		var a := (u - 0.5) * 2.0
-		var b := (v - 0.5) * 2.0
-		var x := signf(a) * (absf(a) * 14.0 + pow(absf(a), 5.0) * 76.0)
-		var z := signf(b) * (absf(b) * 14.0 + pow(absf(b), 5.0) * 76.0)
+		var x := _snow_axis((u - 0.5) * 2.0)
+		var z := _snow_axis((v - 0.5) * 2.0)
 		return Vector3(x, height(x, z), z)
-	k.sheet(90, 90, f, Kit.HERE, m, Vector2(180, 180))
+	k.sheet(SNOW_CELLS, SNOW_CELLS, f, Kit.HERE, m, Vector2(180, 180))
 	var n := k.build(self, "Snow")
 	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return m
 
 
 func _fence() -> void:
@@ -399,7 +410,30 @@ func _icicles(w: float, half: float, y: float) -> void:
 
 
 # =====================================================================  beyond the fence
-func _neighbours() -> void:
+# Centre, yaw, body size, wall colour, board height (zero for brick)
+# and gate position measured across and out from the front door.
+const NEIGHBOURS := [
+	[Vector3(-15.0, 0, 34.0), 0.15, Vector3(11, 5.4, 8), Color(0.74, 0.69, 0.60), 0.17, Vector2(-1.1, 4.8)],
+	[Vector3(9.0, 0, 38.0), -0.2, Vector3(9.5, 5.6, 8), Color(0.80, 0.62, 0.56), 0.0, Vector2(1.2, 4.4)],
+	[Vector3(27.0, 0, 26.0), -0.8, Vector3(10, 5.0, 8), Color(0.55, 0.62, 0.67), 0.20, Vector2(0.75, 4.6)],
+	[Vector3(-30.0, 0, 10.0), 1.4, Vector3(10, 5.2, 8), Color(0.80, 0.76, 0.66), 0.18, Vector2(-1.55, 3.4)],
+	[Vector3(30.0, 0, -4.0), -1.5, Vector3(9, 5.0, 8), Color(0.86, 0.72, 0.62), 0.0, Vector2(1.2, 4.1)],
+	[Vector3(-4.0, 0, -31.0), 3.1, Vector3(11, 5.4, 8), Color(0.60, 0.64, 0.58), 0.17, Vector2(-0.8, 4.4)],
+]
+
+
+# The snow sheet spans several metres per cell this far from the house.
+# Follow the same diagonal as Kit._grid, interpolating only its three corners.
+static func _snow_level(axis: PackedFloat32Array, p: Vector3) -> float:
+	var i := axis.bsearch(p.x)
+	var j := axis.bsearch(p.z)
+	var x := inverse_lerp(axis[i - 1], axis[i], p.x)
+	var z := inverse_lerp(axis[j - 1], axis[j], p.z)
+	var third := height(axis[i], axis[j - 1]) if x > z else height(axis[i - 1], axis[j])
+	return height(axis[i - 1], axis[j - 1]) * (1.0 - maxf(x, z)) + height(axis[i], axis[j]) * minf(x, z) + third * absf(x - z)
+
+
+func _neighbours(ground: ShaderMaterial) -> void:
 	_window_mat = ShaderMaterial.new()
 	_window_mat.shader = load("res://shaders/house/far_window.gdshader")
 	# All the painted parts of a house share one surface. A separate,
@@ -408,26 +442,43 @@ func _neighbours() -> void:
 	var snow := mat(&"", Color.WHITE, 1.0)
 	var paint := mat(&"", Color.WHITE, 0.0)
 	var brick := mat(&"brick", Color.WHITE, 1.0)
+	var axis := PackedFloat32Array()
+	for n in SNOW_CELLS + 1:
+		axis.append(_snow_axis((n / float(SNOW_CELLS) - 0.5) * 2.0))
+	# Far snow cells span several metres. Shade the footprints using the
+	# actual local axes, foundation bounds and gate positions instead.
+	var lots := PackedVector4Array()
+	var walls := PackedVector4Array()
+	var gates := PackedVector4Array()
 	var i := 0
-	for h: Array in [[Vector3(-15.0, 0, 34.0), 0.15, Vector3(11, 5.4, 8), Color(0.74, 0.69, 0.60), 0.17], [Vector3(9.0, 0, 38.0), -0.2, Vector3(9.5, 5.6, 8), Color(0.80, 0.62, 0.56), 0.0], [Vector3(27.0, 0, 26.0), -0.8, Vector3(10, 5.0, 8), Color(0.55, 0.62, 0.67), 0.20],
-			[Vector3(-30.0, 0, 10.0), 1.4, Vector3(10, 5.2, 8), Color(0.80, 0.76, 0.66), 0.18], [Vector3(30.0, 0, -4.0), -1.5, Vector3(9, 5.0, 8), Color(0.86, 0.72, 0.62), 0.0], [Vector3(-4.0, 0, -31.0), 3.1, Vector3(11, 5.4, 8), Color(0.60, 0.64, 0.58), 0.17]]:
+	for h: Array in NEIGHBOURS:
 		i += 1
 		var k := Kit.new()
-		var p: Vector3 = h[0]
-		p.y = height(p.x, p.z) - 0.1
-		k.frame = Transform3D(Basis(Vector3.UP, h[1]), p)
 		var s: Vector3 = h[2]
+		var base := Transform3D(Basis(Vector3.UP, h[1]), h[0])
+		var end := -1.0 if i % 2 == 0 else 1.0                # a lower wing on one side
+		var wing := _wing_centre(s, end)
+		lots.append(Vector4(base.origin.x, base.origin.z, base.basis.x.x, base.basis.x.z))
+		walls.append(Vector4(s.x * 0.5, s.z * 0.5, wing.x, wing.z))
+		# Set one level for both buildings just below the highest drift
+		# at step depth. The downhill stoops need extra treads.
+		var high := -INF
+		for x: float in [-0.5, 0.5]:
+			for z: float in [-0.5, 0.5]:
+				high = maxf(high, _snow_level(axis, base * Vector3(x * s.x, 0, z * (s.z + 2.6))))
+				high = maxf(high, _snow_level(axis, base * (wing + Vector3(x * WING_SIZE.x, 0, z * (WING_SIZE.z + 2.6)))))
+		base.origin.y = high - 0.15
+		k.frame = base
 		# painted boards or brick
 		var wall := mat(&"brick" if h[4] == 0.0 else &"", h[3], 0.6)
 		wall.set_shader_parameter("boards", h[4])
-		var base := k.frame
 		var accent: Color = [Color("354e49"), Color("535d66"), Color("704439")][i % 3]
 		_body(k, s, Vector3.ZERO, wall, white, snow, paint)
-		var end := -1.0 if i % 2 == 0 else 1.0                # a lower wing on one side
-		var wing := Vector3(end * (s.x * 0.5 + 2.1), 0, 0.6)
-		_body(k, Vector3(4.2, 2.8, 5.6), wing, wall, white, snow, paint)
+		_body(k, WING_SIZE, wing, wall, white, snow, paint)
 		var stack := Vector3(s.x * 0.28, s.y + s.z * 0.36 * 0.92, 0.5)
+		k.grain = Vector3.AXIS_X
 		k.box(Vector3(0.7, 1.9, 0.6), stack, brick, 0.0)
+		k.grain = -1
 		k.tint = Color("584a42")
 		k.box(Vector3(0.84, 0.14, 0.74), stack + Vector3.UP * 0.91, paint, 0.0)
 		k.tint = Color.WHITE
@@ -446,7 +497,12 @@ func _neighbours() -> void:
 					var x := (w - 1.5) * s.x / 4.4 * f
 					if y < 2.0 and w == 1:
 						k.frame = face * Kit.put(x, 0, 0)
-						_entry(k, accent, white, snow, paint, true)
+						_entry(k, accent, white, snow, paint, true, axis)
+						if face.basis.z.dot(-base.origin) > 0.0:
+							var gate: Vector2 = h[5]
+							var door_x := f * x
+							gates.append(Vector4(door_x + f * gate.x, f * (s.z * 0.5 + gate.y), door_x, f))
+							_front_walk(k, axis, h[5], accent, white, snow, paint)
 						continue
 					k.frame = face * Kit.put(x, minf(y, s.y - 1.1), 0)
 					var id := Color(_rng.randf(), _rng.randf(), _rng.randf())
@@ -457,9 +513,9 @@ func _neighbours() -> void:
 							k.box(Vector3(0.25, 1.51, 0.08), Vector3(side * 0.82, 0, 0.04), paint, 0.0)
 						k.tint = Color.WHITE
 			# A boot-room door and a window look out over the fence.
-			var low := base * Kit.put(wing.x, 0, wing.z + f * 2.8, 180 if f < 0 else 0)
+			var low := base * Kit.put(wing.x, 0, wing.z + f * WING_SIZE.z * 0.5, 180 if f < 0 else 0)
 			k.frame = low * Kit.put(0.94 * end, 0, 0)
-			_entry(k, accent, white, snow, paint, false)
+			_entry(k, accent, white, snow, paint, false, axis)
 			k.frame = low * Kit.put(-0.94 * end, 1.46, 0)
 			_casement(k, Color(i * 0.14, 0.56 + f * 0.3, 0.63), white, snow, paint)
 			# On the extension side its roof abuts the main gable. Only the
@@ -468,7 +524,7 @@ func _neighbours() -> void:
 			k.frame = gable * Kit.put(0, s.y + 0.92, 0)
 			_louvres(k, white, paint)
 			if f == end:
-				gable = base * Kit.put(wing.x + f * 2.1, 0, wing.z, f * 90)
+				gable = base * Kit.put(wing.x + f * WING_SIZE.x * 0.5, 0, wing.z, f * 90)
 				k.frame = gable * Kit.put(0, 3.45, 0)
 				_louvres(k, white, paint)
 			for side: float in [-1.0, 1.0]:
@@ -479,6 +535,11 @@ func _neighbours() -> void:
 					_casement(k, Color(0.5 + side * 0.3, 0.71, 0.13 * i), white, snow, paint)
 		k.frame = base
 		k.build(self, "Neighbour%d" % i, Kit.HERE, false)
+	ground.set_shader_parameter("lots", lots)
+	ground.set_shader_parameter("walls", walls)
+	ground.set_shader_parameter("gates", gates)
+	ground.set_shader_parameter("wing_half", Vector2(WING_SIZE.x, WING_SIZE.z) * 0.5)
+	ground.set_shader_parameter("gate_size", Vector3(GATE_POST, GATE_RAIL.x, GATE_RAIL.y))
 
 
 ## One planar patch with a full 0..1 pane coordinate system, regardless
@@ -504,7 +565,7 @@ func _casement(k: Kit, id: Color, white: Material, snow: Material, paint: Materi
 	k.box(Vector3(1.39, 0.065, 0.14), Vector3(0, -0.718, 0.18), snow, 0.0)
 
 
-func _entry(k: Kit, accent: Color, white: Material, snow: Material, paint: Material, porch: bool) -> void:
+func _entry(k: Kit, accent: Color, white: Material, snow: Material, paint: Material, porch: bool, axis: PackedFloat32Array) -> void:
 	k.box(Vector3(1.22, 2.24, 0.16), Vector3(0, 1.12, 0.05), white, 0.0)
 	k.tint = accent
 	k.box(Vector3(0.99, 2.13, 0.12), Vector3(0, 1.065, 0.08), paint, 0.0)
@@ -518,14 +579,107 @@ func _entry(k: Kit, accent: Color, white: Material, snow: Material, paint: Mater
 	k.tint = Color("283236")
 	k.box(Vector3(0.245, 0.34, 0.22), Vector3(0.76, 1.83, 0.10), paint, 0.0)
 	_glazing(k, Vector3(0.76, 1.83, 0.217), 0.18, 0.245, Color.BLACK)
-	k.box(Vector3(1.86, 0.65, 1.05), Vector3(0, -0.13, 0.46), white, 0.0)
-	k.box(Vector3(1.90, 0.065, 1.00), Vector3(0, 0.22, 0.50), snow, 0.0)
+	# Stone courses are keyed into the ground, with a projecting snowy nose.
+	var level := _snow_level(axis, k.frame * Vector3(0, 0, 1.35)) - k.frame.origin.y
+	var drop := 0.25 - level
+	var count := clampi(ceili(drop / 0.21), 1, 3)
+	for step in count:
+		var top := 0.25 - step * drop / count
+		var w := 1.86 if step == 0 else 1.40 + 0.14 * step
+		var d := 1.0 if step == 0 else 0.32
+		var z := 1.0 + step * 0.32 - d * 0.5
+		var h := top - 0.06 - level + 0.20
+		k.tint = Color("777370")
+		k.box(Vector3(w, h, d), Vector3(0, top - 0.06 - h * 0.5, z - 0.02), paint, 0.0)
+		k.tint = Color.WHITE
+		k.box(Vector3(w + 0.065, 0.06, d + 0.045), Vector3(0, top - 0.03, z), snow, 0.0)
 	if not porch: return
 	for x: float in [-0.72, 0.72]:
 		k.box(Vector3(0.12, 2.15, 0.12), Vector3(x, 1.31, 0.82), white, 0.0)
 		k.box(Vector3(0.21, 0.36, 0.21), Vector3(x, 0.41, 0.82), white, 0.0)
 	k.box(Vector3(1.80, 0.14, 1.05), Vector3(0, 2.43, 0.50), white, 0.0)
 	k.box(Vector3(1.84, 0.15, 1.09), Vector3(0, 2.56, 0.50), snow, 0.045)
+
+
+## A shovelled track with two irregular banks. Its sides tuck under the
+## banks and the far end disappears into the drift beyond the gate.
+static func _front_walk(k: Kit, axis: PackedFloat32Array, gate: Vector2, accent: Color, white: Material, snow: Material, paint: Material) -> void:
+	var door := k.frame
+	for side: float in [0.0, -1.0, 1.0]:
+		var track := side == 0.0
+		var colours := PackedColorArray()
+		var strip := func(u: float, v: float) -> Vector3:
+			var z := 0.93 + (gate.y + 0.35) * v
+			var centre := gate.x * smoothstep(1.2, gate.y, z) + 0.036 * sin(z * 5.0 + gate.x)
+			var half := (0.49 + 0.029 * sin(z * 8.0) + 0.04 * sin(z * 3.0)) * (1.0 - 0.58 * smoothstep(0.72, 1.0, v))
+			var lane := 2.0 * u - 1.0
+			var x := centre + lane * half
+			var lift: float
+			if track:
+				# Alternating heel marks break up the packed centre. Fresh snow
+				# feathers across it from one side just beyond the gate.
+				var grain := sin(z * 13.0 + lane * 8.0) * cos(z * 4.0 - lane * 11.0)
+				var stride := cos(z * 5.9 + 0.31 * sin(z * 3.0) + gate.x)
+				var boot := smoothstep(0.40, 1.0, stride * signf(lane)) * (1.0 - smoothstep(0.2, 0.6, absf(lane)))
+				var drift := v + 0.048 * lane * signf(gate.x) + 0.016 * grain
+				var wear := (1.0 - smoothstep(0.31, 1.0, absf(lane))) * (1.0 - smoothstep(0.69, 0.91, drift))
+				var packed := Color("c9d4df").lerp(Color("a29787"), 0.16 + 0.15 * grain + 0.48 * boot)
+				colours.append(Color("e7ecf3").lerp(packed, wear))
+				var fade := maxf(smoothstep(0.6, 1.0, absf(lane)), smoothstep(0.84, 0.99, drift))
+				lift = lerpf(0.018 + 0.004 * grain - 0.004 * boot, -0.02, fade)
+			else:
+				var out := u if side > 0.0 else 1.0 - u
+				x = centre + side * (half - 0.085 + 0.25 * out)
+				var bank := (0.10 + 0.024 * sin(z * 6.0 + side)) * (1.0 - smoothstep(0.68, 0.97, v + side * 0.035))
+				lift = -0.025 + sin(PI * out) * bank
+			var q := Vector3(x, 0, z)
+			q.y = _snow_level(axis, door * q) - door.origin.y + lift
+			return q
+		k.tint = Color.WHITE
+		k.sheet(5 if track else 2, 28, strip, Kit.HERE, paint if track else snow)
+		if track:
+			# Only recolour the vertices appended by this sheet.
+			var buf: Kit.Buf = k._bufs[paint]
+			var first := buf.c.size() - colours.size()
+			for j in colours.size(): buf.c[first + j] = colours[j]
+	for side: float in [-1.0, 1.0]:
+		var a := Vector3(gate.x + side * GATE_POST, 0, gate.y)
+		var b := a + Vector3(side * GATE_RAIL.x, 0, GATE_RAIL.y)
+		a.y = _snow_level(axis, door * a) - door.origin.y
+		b.y = _snow_level(axis, door * b) - door.origin.y
+		_gate_wing(k, a, b, side, accent, white, snow, paint)
+		if side == signf(gate.x):
+			# Enamel postbox with a folded lid, letter slot and brass flap.
+			k.tint = Color("913c32") if gate.x < 0.0 else Color("345857")
+			k.extrude(Kit.round_rect(0.40, 0.34, 0.04, 1), 0.20, a + Vector3(0, 0.83, 0.18), paint, 0.012)
+			k.tint = Color("392e2b")
+			k.box(Vector3(0.30, 0.066, 0.02), a + Vector3(0, 0.89, 0.29), paint, 0.0)
+			k.tint = Color("c59a60")
+			k.box(Vector3(0.32, 0.035, 0.05), a + Vector3(0, 0.93, 0.30), paint, 0.0)
+			k.tint = Color.WHITE
+			k.extrude([[-0.22, 0.98], [0.22, 0.98], [0.22, 1.02], [0.16, 1.055], [-0.16, 1.055], [-0.22, 1.02]],
+					0.26, a + Vector3(0, 0, 0.20), snow, 0.009)
+
+
+static func _gate_wing(k: Kit, a: Vector3, b: Vector3, side: float, accent: Color, white: Material, snow: Material, paint: Material) -> void:
+	# Rails follow the grade back into the garden. Pickets stay plumb.
+	var d := (b - a) * side
+	var yaw := Basis(Vector3.UP, atan2(-d.z, d.x))
+	var slope := yaw * Basis(Vector3.BACK, asin(d.y / d.length()))
+	k.tint = accent
+	k.box(Vector3(0.19, 1.30, 0.19), a + Vector3.UP * 0.47, paint, 0.0)
+	k.box(Vector3(0.15, 1.04, 0.15), b + Vector3.UP * 0.34, paint, 0.0)
+	for y: float in [0.24, 0.66]:
+		k.box(Vector3(d.length(), 0.095, 0.085), Transform3D(slope, (a + b) * 0.5 + Vector3.UP * y), paint, 0.0)
+	k.tint = Color.WHITE
+	k.box(Vector3(0.245, 0.07, 0.245), a + Vector3.UP * 1.09, white, 0.0)
+	k.box(Vector3(0.26, 0.075, 0.26), a + Vector3.UP * 1.16, snow, 0.0)
+	k.box(Vector3(0.205, 0.072, 0.205), b + Vector3.UP * 0.89, snow, 0.0)
+	for j in range(1, 8):
+		var t := j / 8.0
+		var h := 0.78 - 0.105 * sin(PI * t)
+		var at := a.lerp(b, t) + yaw * Vector3(0, h * 0.5 + 0.10, 0.06)
+		k.box(Vector3(0.125, h, 0.055), Transform3D(yaw, at), white, 0.0)
 
 
 static func _louvres(k: Kit, white: Material, paint: Material) -> void:
@@ -539,8 +693,10 @@ static func _louvres(k: Kit, white: Material, paint: Material) -> void:
 
 ## Walls with a gable, corner boards, and a roof with an overhang, a white edge and thick snow.
 static func _body(k: Kit, s: Vector3, at: Vector3, wall: Material, white: Material, snow: Material, paint: Material) -> void:
-	# Run the foundation below the windblown ground at all four corners.
+	# Brick courses stay horizontal even on a wing deeper than it is wide.
+	k.grain = Vector3.AXIS_X
 	k.box(s + Vector3.UP * 0.55, at + Vector3.UP * (s.y - 0.55) * 0.5, wall, 0.0)
+	k.grain = -1
 	var peak := s.z * 0.36
 	k.extrude([[-s.z * 0.5, 0.0], [s.z * 0.5, 0.0], [0.0, peak]], s.x, Transform3D(Basis(Vector3.UP, PI * 0.5), at + Vector3(0, s.y, 0)), wall, 0.0)
 	for x: float in [-1.0, 1.0]: for z: float in [-1.0, 1.0]: k.box(Vector3(0.18, s.y, 0.18), at + Vector3(x * (s.x * 0.5 - 0.05), s.y * 0.5, z * (s.z * 0.5 - 0.05)), white, 0.0)
