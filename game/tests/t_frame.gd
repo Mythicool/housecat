@@ -109,7 +109,7 @@ func _watch(going: Array, l: Dictionary) -> void:
 		await get_tree().process_frame
 		await RenderingServer.frame_pre_draw
 		var dt := get_process_delta_time()
-		if cat.global_position.distance_to(_jump_was) > 0.7: _rest = 0.35             # the test has put it there
+		if cat.global_position.distance_to(_jump_was) > 0.7: _rest = maxf(_rest, 0.35)             # the test has put it there
 		_jump_was = cat.global_position
 		_rest -= dt
 		var angle := rad_to_deg(way.get_rotation_quaternion().angle_to(cam.global_basis.get_rotation_quaternion()))
@@ -261,9 +261,11 @@ func _joke_of(act: String) -> Callable:
 func _act_box() -> String:
 	var b: Sled = Sled.all.filter(func(q: Sled) -> bool: return q.title == "moving box")[0]
 	b._throw_off()
+	_rest = 99.0
 	await _calm_robin(Vector3(-3.4, 0.0, -1.9), 0.0)
 	b._put(Transform3D(Basis.IDENTITY, Vector3(-3.4, 0, 0.2)))
 	await stand(Vector3(-3.4, 0.02, 0.86), 0.0)
+	_rest = 0.0
 	await press("use")
 	if not await until(func() -> bool: return b.rider == cat, 2.0): return "not in it"
 	(World.human as Human).mind.set_physics_process(true)
@@ -281,8 +283,10 @@ func _wear(id: String) -> void:
 
 ## Robin stands there and looks at the cat, the cat stands before them.
 func _with_robin(far := 1.7) -> Human:
+	_rest = 99.0                                 # Robin may still sit on the floor from the act before, that is no picture
 	var h := await _calm_robin(Vector3(-2.2, 0.0, 1.0 - far), PI)
 	await stand(Vector3(-2.2, 0.02, 1.0), 0.0)
+	_rest = 0.0
 	return h
 
 
