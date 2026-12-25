@@ -344,42 +344,140 @@ static func crock(k: Kit, tint := Color(0.72, 0.77, 0.66)) -> void:
 
 
 static func paper_roll(k: Kit, tint := Color(0.98, 0.97, 0.92)) -> void:
-	k.lathe([[0, 0], [0.06, 0], [0.065, 0.005], [0.063, 0.009], [0, 0.009]], Kit.HERE, P.m(k, &"brushed_metal"))
-	k.cylinder(0.005, 0.286, Vector3(0, 0.009, 0), P.m(k, &"chrome"))
-	k.sphere(0.009, Vector3(0, 0.301, 0), P.m(k, &"chrome"))
-	k.lathe([[0.061, 0.012], [0.061, 0.286], [0.02, 0.286], [0.02, 0.012], [0.061, 0.012]], Kit.HERE, P.m(k, &"paper", tint), 0.0004, 48)
-	k.lathe([[0.02, 0.012], [0.02, 0.2865], [0.0185, 0.2865], [0.0185, 0.012]], Kit.HERE, P.m(k, &"paper", Color(0.48, 0.35, 0.21)), 0.0002)
-	for r: float in [0.029, 0.038, 0.047, 0.056]:
-		k.lathe([[r, 0.2861], [r + 0.0003, 0.2861]], Kit.HERE, P.m(k, &"paper", Color(0.83, 0.81, 0.74)), 0.0, 48)
+	# Weighted foot with a non-slip underside. The inner step carries the roll.
+	k.lathe([[0, 0], [0.059, 0], [0.061, 0.0012], [0.061, 0.003]], Kit.HERE, P.m(k, &"rubber", Color(0.04, 0.04, 0.04)), 0.0, 36)
+	k.lathe([[0.059, 0.0018], [0.064, 0.0025], [0.065, 0.004], [0.065, 0.007], [0.063, 0.009], [0.054, 0.009], [0.052, 0.012], [0.012, 0.012], [0.01, 0.016], [0, 0.016]], Kit.HERE, P.m(k, &"brushed_metal"), 0.0, 40)
+	k.lathe([[0.005, 0.015], [0.005, 0.289], [0.007, 0.29], [0.007, 0.292], [0.005, 0.294], [0.005, 0.297]], Kit.HERE, P.m(k, &"chrome"), 0.0, 16)
+	k.sphere(0.009, Vector3(0, 0.301, 0), P.m(k, &"chrome"), 16)
+	k.lathe([[0.0202, 0.012], [0.0202, 0.2865], [0.0185, 0.2865], [0.0185, 0.012]], Kit.HERE, P.m(k, &"paper", Color(0.48, 0.35, 0.21)), 0.0002, 28)
+	k.lathe([[0.02, 0.012], [0.06, 0.012], [0.061, 0.0127]], Kit.HERE, P.m(k, &"paper", tint), 0.0, 48)
+	k.lathe([[0.061, 0.2853], [0.0606, 0.286], [0.02, 0.286]], Kit.HERE, P.m(k, &"paper", tint), 0.0, 48)
+	for r: float in [0.025, 0.032, 0.038, 0.042, 0.049, 0.055, 0.058]:
+		k.lathe([[r + 0.00045, 0.28612], [r, 0.28612]], Kit.HERE, P.m(k, &"paper", tint * Color(0.81, 0.79, 0.74)), 0.0, 40)
+	# Shallow diamond embossing continues onto the loose end. Both edges meet the rolled rims.
+	var winding := func(u: float, v: float) -> Vector3:
+		return _paper_point(u * TAU, v)
+	k.sheet(48, 32, winding, Kit.HERE, P.m(k, &"paper", tint), Vector2(0.383, 0.273))
+	var tear := func(v: float) -> float:
+		return 0.009 * cos(v * PI * 32) + 0.022 * sin(v * 17) - 0.052 * v
+	var crease := func(u: float, v: float) -> Vector3:
+		# Taper the contact shadow beneath the dropped top corner of the loose sheet.
+		var width := minf(0.035, 0.001 + (1.0 - v))
+		return _paper_point(PI * 0.25 + float(tear.call(v)) + (u - 0.5) * width, minf(v, 0.985), 0.00023)
+	k.sheet(1, 32, crease, Kit.HERE, P.m(k, &"paper", tint * Color(0.82, 0.81, 0.78)), Vector2(0.002, 0.273))
 	var loose := func(u: float, v: float) -> Vector3:
-		var x: float = (u - 0.5) * 0.09
-		return Vector3(x, 0.284 - 0.09 * v, -sqrt(0.061 * 0.061 - x * x) - 0.0005 - 0.003 * sin(v * PI * 0.5))
-	k.sheet(16, 16, loose, Kit.HERE, P.m(k, &"paper", tint), Vector2(0.09, 0.09), 0.00025)
-	k.cylinder(0.007, 0.004, Vector3(0, 0.009, 0), P.m(k, &"brushed_metal"))
+		var curl := u * u
+		var a := u * PI * 0.25 + curl * float(tear.call(v))
+		var lift := u * 0.0007 + curl * (0.002 + 0.00055 * cos(v * 9))
+		var p := _paper_point(a, v, lift)
+		p.y -= curl * (0.0005 + 0.0015 * v * v)
+		return p
+	k.sheet(6, 32, loose, Kit.HERE, P.m(k, &"paper", tint), Vector2(0.048, 0.273), 0.00048)
+
+
+static func _paper_point(a: float, v: float, lift := 0.0) -> Vector3:
+	var r := 0.061 + lift + 0.00052 * cos(12 * a) * sin(16 * PI * v)
+	return Vector3(r * sin(a), 0.0127 + v * 0.2726, -r * cos(a))
 
 
 static func dish_rack(k: Kit, tint := Color.WHITE) -> void:
-	k.slab(Vector3(0.42, 0.005, 0.32), 0.018, Vector3(0, 0.013, 0), P.m(k, &"plastic", Color(0.12, 0.13, 0.13)), 0.001)
+	var tray := P.m(k, &"plastic", Color(0.12, 0.13, 0.13))
+	var lip := [[-0.003, 0.0105], [-0.001, 0.011], [0, 0.013], [0, 0.021], [-0.001, 0.022], [-0.003, 0.022], [-0.004, 0.021], [-0.005, 0.0165], [-0.008, 0.0155]]
+	P.loft(k, Vector2(0.42, 0.32), 0.02, lip, Kit.HERE, tray, 0.0, 4, true)
+	k.slab(Vector3(0.415, 0.002, 0.315), 0.017, Vector3(0, 0.0115, 0), tray, 0.0005)
+	for i in 13:
+		k.box(Vector3(0.004, 0.002, 0.25), Vector3(0.03 * (i - 6), 0.0163, 0), tray, 0.0007)
 	for x: float in [-0.187, 0.187]:
 		for z: float in [-0.137, 0.137]:
 			k.cylinder(0.009, 0.011, Vector3(x, 0, z), P.m(k, &"rubber", Color(0.025, 0.025, 0.025)))
-	for y: float in [0.025, 0.07]:
-		k.tube([Vector3(-0.198, y, -0.148), Vector3(0.198, y, -0.148), Vector3(0.198, y, 0.148), Vector3(-0.198, y, 0.148), Vector3(-0.198, y, -0.148)], 0.002, Kit.HERE, P.m(k, &"chrome"), false, 0, 8)
-	for i in 14:
-		var x: float = -0.185 + i * 0.0284
-		k.tube([Vector3(x, 0.069, -0.144), Vector3(x, 0.027, -0.125), Vector3(x, 0.026, 0.125), Vector3(x, 0.069, 0.144)], 0.0015, Kit.HERE, P.m(k, &"chrome"), true, 1, 6)
-	for i in 5:                    # plates stand between the wires, none quite like its neighbour
+	_rack_wires(k)
+	for i in 5:
 		var lean: float = [79.0, 82.0, 80.5, 77.0, 81.0][i]
-		k.lathe([[0, 0], [0.055, 0], [0.057, 0.003], [0.085, 0.006], [0.112, 0.014], [0.115, 0.018], [0.112, 0.02], [0.084, 0.009], [0.052, 0.006], [0, 0.006]], Kit.put(-0.155 + i * 0.0568, 0.139, 0.012 + 0.006 * (i % 2), 0, 0, lean), P.m(k, &"porcelain", tint), 0.0012, 44)
-	k.lathe([[0.014, 0], [0.023, 0.004], [0.042, 0.027], [0.047, 0.049], [0.05, 0.049], [0.045, 0.026], [0.026, 0.002], [0.023, -0.004], [0.014, -0.004]], Kit.put(0.145, 0.069, 0.065, 0, 180), P.m(k, &"porcelain", tint), 0.001)
-	k.lathe([[0, 0], [0.023, 0], [0.025, 0.068], [0.024, 0.07], [0.023, 0.068], [0.022, 0.002], [0, 0.002]], Vector3(0.153, 0.018, -0.098), P.m(k, &"brushed_metal"), 0.0005)
+		_rack_plate(k, -0.142 + i * 0.0545, lean, tint, i)
+	_rack_bowl(k, tint)
+	_rack_cutlery(k)
+
+
+static func _rack_wires(k: Kit) -> void:
+	var steel := P.m(k, &"chrome")
+	# Continuous rolled hoops, held off the drain tray by the corner stanchions.
+	for y: float in [0.0285, 0.07]:
+		var path := [Vector3(0.198, y, 0)]
+		for p: Vector2 in Kit.round_rect(0.396, 0.296, 0.016, 3):
+			path.append(Vector3(p.x, y, p.y))
+		path.append(path[0])
+		k.tube(path, 0.0021, Kit.HERE, steel, false, 0, 8)
+	for x: float in [-0.1933, 0.1933]:
+		for z: float in [-0.1433, 0.1433]:
+			k.tube([Vector3(x, 0.015, z), Vector3(x, 0.07, z)], 0.002, Kit.HERE, P.m(k, &"chrome"), false, 0, 8)
+			k.lathe([[0.0045, 0.015], [0.004, 0.022], [0.002, 0.022]], Vector3(x, 0, z), P.m(k, &"plastic", Color(0.12, 0.13, 0.13)), 0.0, 10)
+	# Bearers under plate rims, the inverted bowl and the cutlery pot.
+	for z: float in [-0.111, -0.085, 0.015, 0.105]:
+		k.tube([Vector3(-0.198, 0.0285, z), Vector3(0.198, 0.0285, z)], 0.002, Kit.HERE, P.m(k, &"chrome"), false, 0, 8)
+	for x: float in [-0.182, -0.125, -0.071, -0.016, 0.039, 0.095, 0.126, 0.155, 0.184]:
+		_rack_crosswire(k, x)
+
+
+static func _rack_crosswire(k: Kit, x: float) -> void:
+	var path := [Vector3(0, 0.07, -0.148), Vector3(0, 0.037, -0.148), Vector3(0, 0.03, -0.146), Vector3(0, 0.0255, -0.137),
+			Vector3(0, 0.0255, 0.137), Vector3(0, 0.03, 0.146), Vector3(0, 0.037, 0.148), Vector3(0, 0.07, 0.148)]
+	k.tube(path, 0.0016, Vector3(x, 0, 0), P.m(k, &"chrome"), false, 0, 6)
+
+
+static func _rack_plate(k: Kit, x: float, lean: float, tint: Color, i: int) -> void:
+	# Set the lowest point of the lip on the central wire. The back stop touches
+	# the raised foot ring, so plates with different tilts all sit in their slots.
+	var a := deg_to_rad(lean)
+	var y := 0.0305 + 0.115 * sin(a) - 0.018 * cos(a)
+	var z := 0.012 + 0.006 * (i % 2)
+	var stop := x + ((0.095 - y) * cos(a) + 0.0018) / sin(a)
+	_rack_crosswire(k, stop)
+	var bow := [Vector3(0, 0.0255, -0.065), Vector3(0, 0.082, -0.065), Vector3(0, 0.091, -0.061), Vector3(0, 0.095, -0.052),
+			Vector3(0, 0.095, 0.052), Vector3(0, 0.091, 0.061), Vector3(0, 0.082, 0.065), Vector3(0, 0.0255, 0.065)]
+	k.tube(bow, 0.0018, Vector3(stop, 0, z), P.m(k, &"chrome"), false, 0, 7)
+	var plate := Kit.put(x, y, z, 0, 0, lean)
+	var glaze := tint * (Color("8f9c86") if i % 3 != 1 else Color("bf8d64"))
+	k.lathe([[0, 0.003], [0.048, 0.003], [0.051, 0], [0.056, 0], [0.058, 0.003], [0.077, 0.005], [0.088, 0.008], [0.11, 0.0148]], plate, P.m(k, &"porcelain", tint), 0.0, 44)
+	k.lathe([[0.11, 0.0148], [0.114, 0.016], [0.115, 0.018], [0.114, 0.02], [0.112, 0.0205], [0.109, 0.0196]], plate, P.m(k, &"porcelain", glaze), 0.0, 44)
+	k.lathe([[0.109, 0.0196], [0.085, 0.011], [0.075, 0.009], [0.055, 0.008], [0, 0.008]], plate, P.m(k, &"porcelain", tint), 0.0, 44)
+
+
+static func _rack_bowl(k: Kit, tint: Color) -> void:
+	var bowl := Kit.put(0.144, 0.0795, 0.065, 0, 180)
+	k.lathe([[0, 0.001], [0.018, 0.001], [0.019, -0.004], [0.023, -0.004], [0.025, 0.001], [0.033, 0.008], [0.042, 0.019], [0.047, 0.032], [0.0495, 0.044]], bowl, P.m(k, &"porcelain", tint), 0.0, 32)
+	k.lathe([[0.0495, 0.044], [0.05, 0.048], [0.049, 0.049], [0.047, 0.049], [0.046, 0.048], [0.0455, 0.044]], bowl, P.m(k, &"porcelain", tint * Color("8f9c86")), 0.0, 32)
+	k.lathe([[0.0455, 0.044], [0.043, 0.033], [0.039, 0.021], [0.03, 0.011], [0.02, 0.006], [0, 0.006]], bowl, P.m(k, &"porcelain", tint), 0.0, 32)
+
+
+static func _rack_cutlery(k: Kit) -> void:
+	# Rolled lip and low crimped foot, seated on the two front bearers.
+	var pot := Kit.put(0.151, 0.0305, -0.098)
+	var profile := [[0, 0.001], [0.02, 0.001], [0.021, 0], [0.023, 0], [0.024, 0.002],
+			[0.0235, 0.004], [0.024, 0.058], [0.025, 0.059], [0.025, 0.061], [0.024, 0.062],
+			[0.0225, 0.062], [0.022, 0.061], [0.022, 0.003], [0, 0.003]]
+	k.lathe(profile, pot, P.m(k, &"brushed_metal"), 0.0, 28)
+	# Staggered drainage slots.
+	for row in 2:
+		for i in 14:
+			var at := pot * Kit.put(0, 0.015 + row * 0.023, 0, (i + row * 0.5) * 360.0 / 14.0)
+			var z := -0.0238 - row * 0.0002
+			k.quad(at * Vector3(-0.0017, -0.007, z), at * Vector3(0.0017, -0.007, z), at * Vector3(0.0017, 0.007, z), at * Vector3(-0.0017, 0.007, z), P.m(k, &"rubber", Color(0.04, 0.045, 0.045)))
+	var fork_shape := [[-0.0024, 0], [0.0024, 0], [0.0018, 0.064], [0.006, 0.075], [0.006, 0.092],
+			[0.0047, 0.092], [0.0044, 0.079], [0.0024, 0.079], [0.0024, 0.092], [0.0012, 0.092],
+			[0.001, 0.079], [-0.001, 0.079], [-0.0012, 0.092], [-0.0024, 0.092], [-0.0024, 0.079],
+			[-0.0044, 0.079], [-0.0047, 0.092], [-0.006, 0.092], [-0.006, 0.075], [-0.0018, 0.064]]
 	for i in 3:
-		var fork := Kit.put(0.141 + i * 0.011, 0.031, -0.1, i * 12 - 12, -4 + i * 3, -6 + i * 4)
-		k.extrude([[-0.002, 0], [0.002, 0], [0.002, 0.073], [0.006, 0.081], [0.006, 0.094], [0.004, 0.094], [0.004, 0.083], [0.001, 0.083], [0.001, 0.094], [-0.001, 0.094], [-0.001, 0.083], [-0.004, 0.083], [-0.004, 0.094], [-0.006, 0.094], [-0.006, 0.081], [-0.002, 0.073]], 0.001, fork, P.m(k, &"chrome"), 0.0002)
-	for i in 2:
-		var spoon := Kit.put(0.149 + i * 0.011, 0.029, -0.088, -15 + i * 35, 7, -5 + i * 10)
-		k.tube([Vector3.ZERO, Vector3(0, 0.076, 0)], 0.0015, spoon, P.m(k, &"chrome"), false, 1, 6)
-		k.sphere(Vector3(0.007, 0.013, 0.0015), spoon * Kit.put(0, 0.085, 0), P.m(k, &"chrome"))
+		var fork := pot * Kit.put(0.011 * (i - 1), 0.003, -0.005, 15 - 12 * i, -4 - i, 4 - 4 * i)
+		k.extrude(fork_shape, 0.0012, fork, P.m(k, &"chrome"), 0.0002)
+	var scoop := func(u: float, v: float) -> Vector3:
+		var t := (v - 0.5) * 2.0
+		var width := sqrt(1.0 - 0.99 * t * t)
+		var edge := u * 2.0 - 1.0
+		return Vector3(0.007 * edge * width, 0.084 + t * 0.012, 0.0035 * width * width * (1.0 - edge * edge))
+	for s: float in [-1, 1]:
+		var spoon := pot * Kit.put(s * 0.006, 0.003, 0.006, s * 13, 4, -s * 6)
+		k.tube([Vector3.ZERO, Vector3(0, 0.053, 0), Vector3(0, 0.074, 0)], [0.0022, 0.0013, 0.0017], spoon, P.m(k, &"chrome"), false, 1, 6)
+		k.sheet(5, 10, scoop, spoon, P.m(k, &"chrome"), Vector2(0.014, 0.024), 0.0006)
 
 
 static func soap(k: Kit, tint := Color(0.53, 0.25, 0.055)) -> void:

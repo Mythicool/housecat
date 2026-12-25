@@ -170,21 +170,11 @@ static func _shower(k: Kit, root: Node3D) -> void:
 static func toilet(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = P.TOILET
-	k.lathe([[0.138, 0], [0.144, 0.005], [0.145, 0.017], [0.142, 0.023], [0.130, 0.028],
-			[0.128, 0.035], [0.125, 0.040], [0.114, 0.049], [0.105, 0.067], [0.096, 0.107],
-			[0.091, 0.156], [0.093, 0.193], [0.099, 0.219], [0.113, 0.242], [0.126, 0.265]],
-			Vector3(0, 0, 0.34), P.m(k, &"porcelain"), 0.002, 40)
-	P.loft(k, Vector2(0.36, 0.43), 0.175, [[-0.144, 0.215], [-0.112, 0.219], [-0.086, 0.228],
-			[-0.068, 0.248], [-0.041, 0.270],
-			[-0.024, 0.292], [-0.012, 0.318], [-0.006, 0.346], [-0.005, 0.380], [0, 0.388],
-			[0, 0.401], [-0.006, 0.408], [-0.025, 0.408], [-0.045, 0.39], [-0.065, 0.31],
-			[-0.11, 0.25]], Vector3(0, 0, 0.36), P.m(k, &"porcelain"), true)
-	P.loft(k, Vector2(0.37, 0.44), 0.18, [[-0.004, 0.411], [0, 0.415], [0, 0.427],
-			[-0.004, 0.433], [-0.012, 0.435], [-0.033, 0.435], [-0.040, 0.431], [-0.043, 0.418],
-			[-0.041, 0.412], [-0.004, 0.411]], Vector3(0, 0, 0.36), P.m(k, &"gloss"))
-	P.board(k, root, Vector3(0.37, 0.36, 0.15), Vector3(0, 0.62, 0.085), &"porcelain", Color.WHITE, 0.022)
-	P.board(k, root, Vector3(0.39, 0.025, 0.17), Vector3(0, 0.8125, 0.085), &"porcelain", Color.WHITE, 0.009)
-	k.cylinder(0.013, 0.006, Kit.put(-0.150, 0.72, 0.159, 0, 90), P.m(k, &"brass"))
+	_pan(k)
+	_cistern(k)
+	_inlet(k)
+	P.solid(root, Vector3(0.37, 0.36, 0.15), P.TOILET * Kit.put(0, 0.62, 0.085), &"porcelain")
+	P.solid(root, Vector3(0.39, 0.025, 0.17), P.TOILET * Kit.put(0, 0.8125, 0.085), &"porcelain")
 	P.solid(root, Vector3(0.23, 0.28, 0.27), P.TOILET * Kit.put(0, 0.14, 0.34), &"porcelain")
 	P.solid(root, Vector3(0.27, 0.025, 0.30), P.TOILET * Kit.put(0, 0.2475, 0.36), &"porcelain")
 	for x: float in [-0.158, 0.158]:
@@ -195,15 +185,94 @@ static func toilet(root: Node3D) -> void:
 	_works(root)
 	var lid := Leaf.hinge(root, "ToiletLid", P.TOILET * Kit.put(0, 0.442, 0.18), Vector3.RIGHT, -86, 0.8)
 	k = Kit.new()
-	k.slab(Vector3(0.365, 0.022, 0.44), 0.17, Vector3(0, 0.011, 0.205), P.m(k, &"gloss"), 0.004)
-	for x: float in [-0.10, 0.10]:
-		k.box(Vector3(0.022, 0.010, 0.045), Vector3(x, -0.005, 0.29), P.m(k, &"rubber"))
+	# The top still reaches the handle and the underside rests on the ring.
+	var cover := Transform3D(Basis.from_scale(Vector3(1, 1, 0.220 / 0.1825)), Vector3(0, 0, 0.205))
+	k.lathe([[0, 0], [0.171, 0], [0.178, 0.001], [0.181, 0.004], [0.1825, 0.008],
+			[0.182, 0.012], [0.178, 0.016], [0.169, 0.018], [0.166, 0.021],
+			[0.153, 0.022], [0, 0.022]], cover, P.m(k, &"gloss", IVORY), 0.0, 48)
+	for x: float in [-0.139, 0.139]:
+		for z: float in [0.108, 0.285]:
+			k.lathe([[0, -0.007], [0.009, -0.007], [0.010, -0.005], [0.010, 0.001]],
+					Vector3(x, 0, z), P.m(k, &"rubber", Color("c5c2b2")), 0.0, 10)
 	k.build(lid, "Lid")
 	lid.solid(Vector3(0.34, 0.022, 0.40), Vector3(0, 0.011, 0.205), &"plastic", Mats.color("gloss"))
 	lid.handle = Vector3(0, 0.015, 0.415)
 	lid.falls = 1.6
 	lid.place(1.0)
 	_paper_holder(root)
+
+
+const IVORY := Color(0.965, 0.936, 0.854)
+
+
+## One continuous fired body from the flange on the tile, over the rolled lip
+## and down to the well. At the water level it fits inside the moving sheet.
+static func _pan(k: Kit) -> void:
+	var oval := Transform3D(Basis.from_scale(Vector3(1, 1, 0.215 / 0.18)), Vector3(0, 0, 0.36))
+	k.lathe([[0.138, 0], [0.143, 0.003], [0.145, 0.008], [0.145, 0.012], [0.142, 0.016],
+			[0.137, 0.018], [0.124, 0.018], [0.119, 0.021], [0.119, 0.026], [0.122, 0.029],
+			[0.122, 0.033], [0.119, 0.037], [0.111, 0.042], [0.103, 0.055], [0.096, 0.083],
+			[0.092, 0.122], [0.092, 0.158], [0.096, 0.185], [0.102, 0.201],
+			[0.108, 0.206], [0.109, 0.211], [0.107, 0.215], [0.109, 0.221], [0.114, 0.228],
+			[0.139, 0.250], [0.155, 0.270], [0.165, 0.291], [0.170, 0.311], [0.174, 0.341],
+			[0.175, 0.370], [0.174, 0.378], [0.176, 0.382], [0.180, 0.387], [0.180, 0.399],
+			[0.177, 0.405], [0.171, 0.408], [0.155, 0.408], [0.146, 0.405], [0.140, 0.397],
+			[0.138, 0.383], [0.129, 0.341], [0.116, 0.309], [0.099, 0.282], [0.081, 0.264],
+			[0.067, 0.255], [0.050, 0.250], [0, 0.250]], oval, P.m(k, &"porcelain"), 0.0, 44)
+	k.lathe([[0.178, 0.413], [0.184, 0.416], [0.185, 0.422], [0.183, 0.430], [0.177, 0.435],
+			[0.149, 0.435], [0.144, 0.433], [0.141, 0.427], [0.141, 0.419], [0.146, 0.414],
+			[0.152, 0.413], [0.155, 0.408], [0.170, 0.408], [0.173, 0.413], [0.178, 0.413]],
+			oval, P.m(k, &"gloss", IVORY), 0.0, 44)
+	for x: float in [-0.132, 0.132]:
+		k.lathe([[0.010, 0.017], [0.010, 0.020], [0.008, 0.021], [0.007, 0.026],
+				[0.005, 0.028], [0, 0.029]], Vector3(x, 0, 0.36), P.m(k, &"brass"), 0.0, 12)
+	# Socket against the tile, with a raised coupling where the waste enters the pan.
+	k.lathe([[0.068, 0], [0.068, 0.008], [0.063, 0.013], [0.052, 0.016],
+			[0.049, 0.021], [0.049, 0.145], [0.055, 0.150], [0.056, 0.158],
+			[0.055, 0.164], [0.051, 0.166], [0.051, 0.298]],
+			Kit.put(0, 0.205, -0.029, 0, 90), P.m(k, &"porcelain"), 0.0, 20)
+
+
+static func _cistern(k: Kit) -> void:
+	var china := P.m(k, &"porcelain")
+	# The tank stands on a glazed bridge reaching into the back of the bowl.
+	k.slab(Vector3(0.214, 0.039, 0.164), 0.024, Vector3(0, 0.3855, 0.096), china, 0.009)
+	k.slab(Vector3(0.164, 0.050, 0.115), 0.032, Vector3(0, 0.421, 0.086), china, 0.008)
+	k.slab(Vector3(0.37, 0.36, 0.15), 0.032, Vector3(0, 0.62, 0.085), china, 0.016)
+	k.slab(Vector3(0.38, 0.014, 0.159), 0.036, Vector3(0, 0.789, 0.085), china, 0.004)
+	k.slab(Vector3(0.39, 0.025, 0.17), 0.040, Vector3(0, 0.8125, 0.085), china, 0.007)
+	P.loft(k, Vector2(0.244, 0.178), 0.025, [[0.007, -0.001], [0.005, 0.002],
+			[0.003, 0.004], [0.0, 0.004], [-0.004, 0.001], [-0.006, -0.001]],
+			Kit.put(0, 0.632, 0.16, 0, 90), china)
+	var brass := P.m(k, &"brass")
+	k.lathe([[0.021, 0.152], [0.021, 0.160], [0.0205, 0.1615], [0.019, 0.163],
+			[0.014, 0.163], [0.012, 0.166], [0.009, 0.168], [0, 0.168]],
+			Kit.put(-0.15, 0.72, 0, 0, 90), brass, 0.0, 28)
+	# Each brass barrel is concentric with the real lid pivot.
+	for x: float in [-0.078, 0.078]:
+		k.lathe([[0.014, 0.403], [0.014, 0.408], [0.009, 0.411], [0.006, 0.416], [0.006, 0.427]],
+				Vector3(x, 0, 0.124), brass, 0.0, 12)
+		k.tube([Vector3(x, 0.422, 0.124), Vector3(x, 0.431, 0.130), Vector3(x, 0.439, 0.152),
+				Vector3(x, 0.442, 0.18)], 0.006, Kit.HERE, brass, false, 0, 9)
+		k.lathe([[0, -0.026], [0.007, -0.025], [0.009, -0.021], [0.009, -0.017],
+				[0.007, -0.016], [0.007, 0.016], [0.009, 0.017], [0.009, 0.021],
+				[0.007, 0.025], [0, 0.026]], Kit.put(x, 0.442, 0.18, 0, 0, -90), brass, 0.0, 12)
+
+
+## A narrow supply with a wall flange, stopcock and compression nuts.
+static func _inlet(k: Kit) -> void:
+	var brass := P.m(k, &"brass")
+	var wall := Kit.put(0.145, 0.243, -0.029, 0, 90)
+	k.lathe([[0.025, 0], [0.025, 0.005], [0.022, 0.008], [0.013, 0.009], [0.010, 0.014],
+			[0.008, 0.019], [0.008, 0.077], [0.014, 0.083], [0.014, 0.105], [0.009, 0.112],
+			[0.005, 0.114], [0.005, 0.134]], wall, brass, 0.0, 12)
+	k.lathe([[0.009, 0.243], [0.009, 0.266], [0.006, 0.268], [0.006, 0.426],
+			[0.012, 0.430], [0.017, 0.436], [0.017, 0.442]], Vector3(0.145, 0, 0.065), brass, 0.0, 10)
+	for y: float in [0.261, 0.420]:
+		k.lathe([[0.007, 0], [0.013, 0.002], [0.013, 0.012], [0.007, 0.014]],
+				Vector3(0.145, y, 0.065), brass, 0.0, 6)
+	k.tube([Vector3(-0.026, 0.132, 0), Vector3(0, 0.132, 0), Vector3(0.026, 0.132, 0)],
+			[0.005, 0.007, 0.005], wall, brass, false, 2, 8)
 
 
 ## What moves: the lever and the water. Whoever wants to play with them finds the node in the group "toilet_works" (src/goat/roll/toilet.gd).
@@ -221,8 +290,9 @@ static func _works(root: Node3D) -> void:
 	lever.position = LEVER
 	works.add_child(lever)
 	var k := Kit.new()
-	k.rod(Vector3(0, 0, -0.006), Vector3(0, 0, 0.010), 0.007, P.m(k, &"brass"), 2)
-	k.tube([Vector3(0.004, 0, 0.010), Vector3(-0.030, 0.001, 0.013), Vector3(-0.078, -0.006, 0.016)], [0.0065, 0.0055, 0.0075], Kit.HERE, P.m(k, &"brass"), true, 2, 12)
+	# Both ends of the pivot sit inside the castings, below the polished grip.
+	k.tube([Vector3(0, 0, -0.002), Vector3(0, 0, 0.009)], 0.006, Kit.HERE, P.m(k, &"brass"), false, 0, 16)
+	k.tube([Vector3(0.004, 0, 0.010), Vector3(-0.030, 0.001, 0.013), Vector3(-0.078, -0.006, 0.016)], [0.0065, 0.0055, 0.0075], Kit.HERE, P.m(k, &"brass"), true, 2, 16)
 	k.build(lever, "Arm")
 	var water := MeshInstance3D.new()
 	water.name = "Water"
@@ -248,7 +318,16 @@ static func _paper_holder(root: Node3D) -> void:
 	holder.add_to_group("paper_holder")
 	var k := Kit.new()
 	for x: float in [-0.085, 0.085]:
-		k.sphere(Vector3(0.026, 0.026, 0.006), Vector3(x, 0, 0), P.m(k, &"brass"))
-		k.rod(Vector3(x, 0, 0), Vector3(x, 0, 0.075), 0.008, P.m(k, &"brass"))
+		var foot := Kit.put(x, 0, 0, 0, 90)
+		var brass := P.m(k, &"brass")
+		k.lathe([[0.026, -0.004], [0.026, 0.004], [0.024, 0.006], [0.021, 0.006],
+				[0.019, 0.008], [0.014, 0.009], [0.012, 0.012], [0.012, 0.016],
+				[0.008, 0.018], [0.0065, 0.022], [0.006, 0.057], [0.008, 0.062],
+				[0.008, 0.065], [0.006, 0.068], [0.006, 0.075]], foot, brass, 0.0005, 20)
+		k.sphere(0.0105, Vector3(x, 0, 0.075), brass, 14)
+		for side: float in [-1, 1]:
+			var screw := foot * Kit.put(0.017 * side, 0.0078, 0, 18 * side)
+			k.sphere(Vector3(0.0028, 0.0017, 0.0028), screw, P.m(k, &"brass"), 10)
+			k.box(Vector3(0.004, 0.0004, 0.0005), screw * Kit.put(0, 0.0016, 0), P.m(k, &"brass", Color(0.43, 0.33, 0.24)))
 	k.rod(Vector3(-0.085, 0, 0.075), Vector3(0.085, 0, 0.075), 0.006, P.m(k, &"brass"))
 	k.build(holder, "EmptySpindle")

@@ -129,6 +129,24 @@ const VIEWS := {
 	"bath": [Vector3(2.05, 0.31, -3.01), Vector3(0.85, 0.42, -4.06), 60.0],
 	"feet": [Vector3(1.45, 0.18, -3.42), Vector3(1.07, 0.13, -3.59), 48.0],
 	"basin": [Vector3(1.62, 1.12, -4.01), Vector3(2.58, 0.79, -4.43), 53.0],
+	"cattree": [Vector3(-4.99, 0.385, 1.425), Vector3(-6.24, 0.675, 2), 69.0],
+	"den": [Vector3(-5.49, 0.19, 1.81), Vector3(-6.105, 0.237, 2), 47.0],
+	"sisal": [Vector3(-5.68, 0.705, 2.32), Vector3(-6.24, 0.79, 2.105), 49.0],
+	"perch": [Vector3(-5.64, 1.85, 2.28), Vector3(-6.24, 1.467, 2), 45.0],
+	"catbed": [Vector3(-5.17, 0.328, 0.695), Vector3(-5.86, 0.083, 0.9), 44.0],
+	"pillow": [Vector3(-5.63, 0.55, 1.12), Vector3(-5.86, 0.074, 0.9), 54.0],
+	"drainer": [Vector3(-3.636, 1.02, -4.194), Vector3(-3.53, 1.035, -4.724), 41.0],
+	"plates": [Vector3(-3.262, 1.32, -4.445), Vector3(-3.495, 1.009, -4.738), 37.0],
+	"cutlery": [Vector3(-3.878, 1.191, -4.468), Vector3(-3.67, 0.984, -4.738), 31.0],
+	"roll": [Vector3(-3.227, 1.083, -4.428), Vector3(-3.15, 1.069, -4.775), 55.0],
+	"spindle": [Vector3(-3.245, 1.35, -4.586), Vector3(-3.15, 1.184, -4.775), 36.0],
+	"threshold": [Vector3(1.62, 0.3, -4.34), Vector3(1.82, 0.34, -2.47), 65.0],
+	"porcelain": [Vector3(1.67, 0.32, -2.77), Vector3(2.46, 0.39, -3.56), 47.0],
+	"fittings": [Vector3(1.87, 0.88, -3.87), Vector3(2.53, 0.56, -3.57), 42.0],
+	"cistern": [Vector3(2.03, 0.535, -3.195), Vector3(2.65, 0.55, -3.55), 53.0],
+	"tissue": [Vector3(2.3, 0.65, -3.02), Vector3(2.708, 0.565, -3.16), 50.0],
+	"bowl": [Vector3(1.994, 1.061, -3.29), Vector3(2.478, 0.49, -3.595), 54.0],
+	"lever": [Vector3(2.337, 0.865, -3.958), Vector3(2.628, 0.687, -3.725), 38.0],
 }
 
 
@@ -238,7 +256,43 @@ func _check_fire() -> void:
 	expect(World.light.is_on(&"fire"), "the embers still cast light")
 
 
+## Landings and scratchable posts must remain at the heights used by the jump finder.
+func _check_cat_furniture() -> void:
+	var living: Script = load("res://src/house/rooms/living.gd")
+	var tree: Transform3D = living.place(&"cat_tree")
+	for local: Vector3 in [Vector3(0, LivingCat.HOUSE, 0), Vector3(0.10, LivingCat.MIDDLE, 0.02), Vector3(-0.06, LivingCat.TOP, 0.02)]:
+		var top := tree * local
+		var hit := World.ray(top + Vector3.UP * 0.05, top - Vector3.UP * 0.05, World.L_FURNITURE)
+		expect(not hit.is_empty() and top.distance_to(hit.position) < 0.001, "the cat tree supports a landing at %.2f m" % local.y)
+	for x: float in [0.115, -0.12]:
+		var hit := World.ray(tree * Vector3(x, 0.65, -0.10), tree * Vector3(x, 0.65, 0.14), World.L_FURNITURE)
+		expect(not hit.is_empty() and hit.collider.is_in_group("climbable") and hit.collider.has_meta("scratch"), "the post at %.3f m is within reach" % x)
+	var bed: Transform3D = living.place(&"cat_bed")
+	var pad := World.ray(bed * Vector3(0, 0.12, 0), bed.origin, World.L_FURNITURE)
+	expect(not pad.is_empty() and pad.collider.has_meta("bed") and is_equal_approx(float(pad.collider.get_meta("bounce", 0.0)), 0.6), "the centre of the bed still cushions the landing")
+
+
+func _check_fittings() -> void:
+	var works := World.house.get_node_or_null("Bath/ToiletWorks") as Node3D
+	if not expect(works != null and works.is_in_group(&"toilet_works"), "the plumbing is connected"): return
+	for key in ["Lever", "Water"]:
+		var part := works.get_node_or_null(key) as Node3D
+		var at := BathFixtures.LEVER if key == "Lever" else BathFixtures.WATER
+		expect(part != null and part.global_position.is_equal_approx(BathParts.TOILET * at), "%s keeps its working position" % key)
+	var lid := World.house.get_node_or_null("Bath/ToiletLid") as Leaf
+	expect(lid != null and is_equal_approx(lid.travel, deg_to_rad(86.0)), "the seat lid can travel the full arc")
+	var ledge := BathParts.TOILET * Vector3(0.09, 0.825, 0.085)
+	var shelf := World.ray(ledge + Vector3.UP * 0.05, ledge - Vector3.UP * 0.05, World.L_FURNITURE)
+	expect(not shelf.is_empty() and shelf.position.distance_to(ledge) < 0.001, "the spare roll has a solid ledge")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("cattree") or views.has("catbed"): _check_cat_furniture()
+	if views.has("porcelain") or views.has("fittings"): _check_fittings()
+	if views.has("drainer"):
+		var centre := KitchenParts.NORTH * Vector3(-3.53, KitchenParts.TOP + 0.10, 0.255)
+		var rack := World.ray(centre + Vector3.UP * 0.04, centre - Vector3.UP * 0.04, World.L_FURNITURE)
+		expect(not rack.is_empty() and rack.position.distance_to(centre) < 0.001, "the dish rack keeps its landing height")
 	if views.has("fireplace"):
 		var beam := Vector3(-6.055, LivingFire.SHELF, 3.14)
 		var hit := World.ray(beam + Vector3.UP * 0.10, beam - Vector3.UP * 0.08, World.L_FURNITURE)
@@ -255,6 +309,15 @@ func _check_surfaces(views: PackedStringArray) -> void:
 		for top: Vector3 in [Vector3(-2.545, 1.16, -4.85), Vector3(-3.2, 1.32, -4.942)]:
 			var hit := World.ray(top + Vector3.UP * 0.06, top - Vector3.UP * 0.08, World.L_FURNITURE)
 			expect(not hit.is_empty() and top.distance_to(hit.position) < 0.001, "wooden counter accessory keeps its height at %s" % top)
+
+
+func _position_lid(raised: bool) -> void:
+	var lid := World.house.get_node("Bath/ToiletLid") as Leaf
+	lid.open(1.0 if raised else 0.0, 4.0)
+	for i in 90:
+		await get_tree().physics_frame
+		if not lid.is_moving(): break
+	expect(lid.amount > 0.98 if raised else lid.amount < 0.02, "bath lid lifts clear" if raised else "bath lid closes again")
 
 
 func go() -> void:
@@ -276,12 +339,21 @@ func go() -> void:
 			var v: Array = VIEWS[id]
 			var path: String = OPEN_DOORS.get(id, "")
 			if not path.is_empty(): await _appliance(path, true)
+			if id == "bowl": await _position_lid(true)
 			look(v[0], v[1], v[2])
 			await wait(24)
 			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
+			if id == "tissue" and PaperRoll.now != null:
+				# The exposed side of the strip used to face into the wall.
+				# Compare it to the roll, so the check adapts to the time of day.
+				var x := roundi(frame.get_width() * 0.49)
+				var roll := frame.get_pixel(x, roundi(frame.get_height() * 0.20)).get_luminance()
+				var strip := frame.get_pixel(x, roundi(frame.get_height() * 0.37)).get_luminance()
+				expect(strip > 0.60 * roll, "the loose paper receives the bathroom light")
+			if id == "bowl": await _position_lid(false)
 			if not path.is_empty(): await _appliance(path, false)
 			expect(frame.save_jpg(dir.path_join(prefix + id + ".jpg"), 0.95) == OK, prefix + id)
 			frame.resize(480, 480 * frame.get_height() / frame.get_width(), Image.INTERPOLATE_LANCZOS)

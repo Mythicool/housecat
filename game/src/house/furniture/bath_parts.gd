@@ -67,19 +67,26 @@ static func check_places() -> void:
 ## Check the generated boxes too, so a later handle or pipe cannot silently foul the door.
 static func check_geometry(room: Node3D) -> void:
 	var door := AABB(Vector3(1.2, 0.001, -3.35), Vector3(1.05, 2.1, 0.95))
+	# Apply the 0.2 mm tolerance to the opening. Shrinking the flat water
+	# surface would give it a negative height and invalidate the test.
+	var clearance := door.grow(-0.0002)
 	var meshes := room.find_children("*", "MeshInstance3D", true, false)
 	for node: MeshInstance3D in meshes:
+		# Shadow cells combine separate pieces on opposite sides of the door.
+		# The originals, their solids and the full lid sweeps are checked below.
+		if node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			continue
 		# This mesh wraps all four walls; its individual collision boards check the door gap.
 		if node.name == &"TileWainscot":
 			continue
 		var bounds: AABB = node.global_transform * node.get_aabb()
-		assert(not bounds.grow(-0.0002).intersects(door), "Bath mesh in doorway: " + str(node.name))
+		assert(not bounds.intersects(clearance), "Bath mesh in doorway: " + str(node.get_path()))
 	for node: CollisionShape3D in room.find_children("*", "CollisionShape3D", true, false):
 		var shape := node.shape as BoxShape3D
 		if shape == null:
 			continue
 		var bounds: AABB = node.global_transform * AABB(-shape.size * 0.5, shape.size)
-		assert(not bounds.grow(-0.0002).intersects(door), "Bath solid in doorway: " + str(node.get_parent().name))
+		assert(not bounds.intersects(clearance), "Bath solid in doorway: " + str(node.get_parent().name))
 	# Check all four moving leaves through their whole travel, then restore the starting pose.
 	var leaves := 0
 	for leaf: Leaf in room.find_children("*", "AnimatableBody3D", true, false):

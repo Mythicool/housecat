@@ -20,12 +20,18 @@ void vertex() {
 		float t = UV2.x;
 		vec3 a = roll_at, b = end_at;
 		vec3 p = mix(a, b, vec3(t * t, t, t * t));
-		p.z += sin(t * 9.0 + along * 3.0) * 0.012 * t * (1.0 + fresh);
+		// The first few millimetres leave the roll tangentially.
+		float phase = t * 9.0 + along * 3.0;
+		float wave = t * (1.0 - exp(-14.0 * t));
+		p.z += sin(phase) * 0.012 * wave * (1.0 + fresh);
 		p.z += (swing * 0.10 + fresh * 0.030) * sin(t * 3.14159) ;
 		p.x += UV.x * 0.050 + swing * 0.03 * t * t;
 		VERTEX = p;
-		vec3 along_dir = normalize(vec3(0.0, b.y - a.y, 2.0 * t * (b.z - a.z) + 0.04 * cos(t * 9.0)));
-		NORMAL = normalize(cross(vec3(1.0, 0.0, 0.0), along_dir));
+		// Differentiate the curl and swing so the highlight follows the hanging sheet.
+		float slope = 1.0 + (14.0 * t - 1.0) * exp(-14.0 * t);
+		float dz = 2.0 * t * (b.z - a.z) + 0.012 * (1.0 + fresh) * (slope * sin(phase) + 9.0 * wave * cos(phase));
+		dz += (swing * 0.10 + fresh * 0.030) * 3.14159 * cos(t * 3.14159);
+		NORMAL = normalize(vec3(0.0, dz, max(a.y - b.y, 0.0001)));
 		along = laid + (1.0 - t) * abs(a.y - b.y);
 	} else {
 		// whoever walks through it presses it flat
@@ -39,23 +45,27 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 n = normalize(FRONT_FACING ? NORMAL : -NORMAL);
+	// Both sides are paper. Even a fold that reverses winding should take
+	// its light from the side visible to the camera.
+	vec3 n = normalize(dot(NORMAL, VIEW) < 0.0 ? -NORMAL : NORMAL);
 	vec2 q = vec2(UV.x * 0.05, along);
 	// pressed little diamonds, and a row of holes every 12 cm
 	vec2 g = mat2(vec2(0.7071, 0.7071), vec2(-0.7071, 0.7071)) * q * 95.0;
 	vec2 f = abs(fract(g) - 0.5);
-	float dent = smoothstep(0.40, 0.49, max(f.x, f.y));
+	float fine = 1.0 - smoothstep(0.09, 0.42, max(fwidth(g.x), fwidth(g.y)));
+	float dent = mix(0.20, smoothstep(0.40, 0.49, max(f.x, f.y)), fine);
 	float tear = abs(fract(along / 0.12) - 0.5) * 0.12;
-	float holes = smoothstep(0.0012, 0.0004, tear) * step(0.35, fract(UV.x * 14.0));
-	ALBEDO = vec3(0.90, 0.895, 0.88) * (1.0 - 0.10 * dent - 0.25 * holes);
+	float holes = (1.0 - smoothstep(0.0004, 0.0012, tear)) * step(0.35, fract(UV.x * 14.0)) * fine;
+	float attached = hangs * (1.0 - smoothstep(0.0, 0.13, UV2.x));
+	ALBEDO = vec3(0.87, 0.85, 0.80) * (1.0 - 0.085 * dent - 0.25 * holes);
 	NORMAL = n;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.05;
-	BACKLIGHT = vec3(0.45, 0.44, 0.42);
+	BACKLIGHT = vec3(0.45, 0.44, 0.42) * (1.0 - attached);
 	if (gi_on > 0.5) {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 wn = normalize((INV_VIEW_MATRIX * vec4(n, 0.0)).xyz);
-		vec3 l = (gi_light(wp, wn) * 0.75 + gi_light(wp, -wn) * 0.25) * gi_shade(wp, wn);
+		vec3 l = mix(gi_light(wp, wn), gi_light(wp, -wn), 0.25 * (1.0 - attached)) * gi_shade(wp, wn);
 		IRRADIANCE = vec4(l, 1.0);
 		RADIANCE = IRRADIANCE;
 	}
