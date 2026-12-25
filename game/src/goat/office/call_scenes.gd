@@ -81,7 +81,7 @@ static func meeting(s: MindScene) -> void:
 	if not c.on: c.join(false)
 	s.look(CallView.LENS)
 	await s.wait(1.2)
-	await s.wait(Office.line(s, HI, &"phone") + 0.6)
+	if not s.again: await s.wait(Office.line(s, HI, &"phone") + 0.6)
 	await _wrong_mug(s, c)
 	var next := s.mind.time + 2.0
 	while s.mind.stays(s):
@@ -93,7 +93,7 @@ static func meeting(s: MindScene) -> void:
 			await s.say(&"call")
 			if c.view.what == &"" and randf() < 0.15: await s.play(&"laugh", 2.0)
 		await s.wait(0.35)
-	if c.on: c.finish()
+	if c.on and not s.over: c.finish()          # broken off: Robin comes back, and the six wait
 
 
 ## Robin is thirsty, and there is a mug. Six people hold their breath.

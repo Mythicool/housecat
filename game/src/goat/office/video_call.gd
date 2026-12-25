@@ -490,7 +490,7 @@ func _swat(at: Vector3) -> void:
 
 
 func _on_said(_w: String, _m: StringName, at: Vector3) -> void:
-	if not on or World.human == null or at.distance_to(World.human.global_position) > 2.2 or not _in_office(World.human.global_position): return
+	if not on or World.human == null or at.distance_to((World.human as Human).mouth.global_position) > 0.15 or not _in_office(World.human.global_position): return          # the six speak too
 	_pause = maxf(_pause, 1.6)
 	if muted:
 		all(DEAF, 3.0)

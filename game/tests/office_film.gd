@@ -30,6 +30,12 @@ func put(at: Vector3, yaw: float, cam: Variant = null) -> void:
 	await secs(0.5)
 
 
+## The cat turns, the eye stays.
+func turn(at: Vector3, yaw: float) -> void:
+	cat.teleport(at, yaw)
+	World.cam.yaw = 0.0
+
+
 func _copy() -> void:
 	await put(Copier.now.to_global(Vector3(0, 0.24, 0)), 0.0, 0.6)
 	await F.film(self, "copy", 10.0, 16, 4, 400, {0.2: func() -> void: press("use"), 2.6: func() -> void: press("use"), 4.0: func() -> void: press("use"), 5.2: func() -> void: press("use")})
@@ -45,7 +51,7 @@ func _copy() -> void:
 func _call() -> void:
 	await put(KEYS, 0.0)
 	c.join(true)
-	await F.film(self, "call", 20.0, 16, 4, 480, {6.0: func() -> void: cat.teleport(Vector3(5.04, 0.79, -4.50), PI * 0.5), 10.0: func() -> void: cat.teleport(Vector3(5.04, 0.79, -4.42), PI), 15.0: func() -> void: cat.meow()})
+	await F.film(self, "call", 20.0, 16, 4, 480, {6.0: func() -> void: turn(Vector3(5.04, 0.79, -4.50), PI * 0.5), 10.0: func() -> void: turn(Vector3(5.04, 0.79, -4.42), PI), 15.0: func() -> void: cat.meow()})
 	print("    seen %.1f present %d pictures %d, %d us" % [c.seen_for, c.present, c.view.pictures, c.view.usec])
 
 
@@ -56,7 +62,7 @@ func _page() -> void:
 	var list: Array[Image] = []
 	for k in 8:
 		match k:
-			1: cat.teleport(Vector3(5.04, 0.79, -4.45), PI)
+			1: turn(Vector3(5.04, 0.79, -4.45), PI)
 			2: c.press(0)
 			3: c.press(1)
 			4:
@@ -83,7 +89,7 @@ func _meeting() -> void:
 	for i in 600:
 		if c.on: break
 		await secs(0.1)
-	await F.film(self, "meeting", 34.0, 16, 4, 480, {4.0: func() -> void: cat.teleport(Vector3(5.04, 0.79, -4.45), PI), 9.0: func() -> void: c.press(0), 24.0: func() -> void: c.press(2)})
+	await F.film(self, "meeting", 34.0, 16, 4, 480, {4.0: func() -> void: turn(Vector3(5.04, 0.79, -4.45), PI), 9.0: func() -> void: c.press(0), 24.0: func() -> void: c.press(2)})
 
 
 func _rescue() -> void:
