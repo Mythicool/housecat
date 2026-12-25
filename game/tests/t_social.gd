@@ -439,7 +439,13 @@ func _photo() -> void:
 		mind._last.clear()
 		for side: String in ["l", "r"]: if robin.held(side): robin.drop(side)          # with something in the hand Robin takes no photo
 		if how != "sit": await press("rest", 0.1)
-		var began: bool = await roll(func() -> bool: return ph.left > 0.0, 30.0)
+		var began := false
+		for again in 6:                               # Robin looks about in the room. Who wants to be in the photo goes and sits down before their eyes once more
+			began = await roll(func() -> bool: return ph.left > 0.0, 5.0)
+			if began: break
+			if mind.scene == null and not mind.senses.seen: robin.teleport(stands, atan2(stands.x - spot.x, stands.z - spot.z))
+		if not began: print("    %s: Robin sees the cat %s, the cat %s %s %.2f m/s, Robin %s, %.1f m away, love %.2f, patience %.2f, scene %s, hands %s %s, photo of day %d, today %d, %.1f o'clock, wants %s" % [how, mind.senses.seen, Cat.Mode.keys()[cat.mode], cat.pose, cat.speed, robin.motion.posture,
+			cat.global_position.distance_to(robin.global_position), mind.love, mind.patience, mind.scene.id if mind.scene else &"none", robin.held("l"), robin.held("r"), ph.day, ph._today(), World.clock.hour, mind._wants])
 		if not expect(began, "%s: the telephone stands there: %s" % [how, ph.find_stand(cat)]): continue
 		var lens := ph.phone.global_position
 		var way := lens - cat.global_position

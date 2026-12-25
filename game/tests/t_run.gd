@@ -683,7 +683,7 @@ func real() -> void:
 	await secs(1.0)
 	expect(t.dares.done.has("fridge"), "thrown by the toaster, landed on the fridge at %s" % cat.global_position)
 	t.dares.open.assign(["splat"])
-	cat.launch(Vector3(-2.5, 1.0, 1.0), &"test")
+	cat.launch(Vector3(-2.5, 2.4, 1.0), &"test")          # high enough to clear the edge. With 1.0 it sometimes only slid over the top of the fridge
 	await secs(0.1)
 	cat.flop()
 	await secs(2.5)

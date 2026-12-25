@@ -124,21 +124,31 @@ func glass() -> void:
 func scan() -> bool:
 	var n := copies.size()
 	await press("use", 0.06)
-	return await until(func() -> bool: return copies.size() > n, 2.5)
+	var got := await until(func() -> bool: return copies.size() > n, 2.5)
+	if not got: print("    no copy: storm %d, at work %.2f, %d wait, on the glass %s, the cat %s, locked %s, holds %s, the key would do: %s" % [cp.storm, cp._t, cp._queue, cp.has_cat(), Cat.Mode.keys()[cat.mode], cat.locked, cat.holding, cat.get_node(^"Use").get("target") if cat.has_node(^"Use") else "?"])
+	return got
 
 
 ## Place a real front paw, then take a step with the bot. PawPlaces/TypingCat dispatch it.
 ## Facing across the keys puts both front paws in the same button quarter.
 func step_key(local: Vector3, event: Callable) -> bool:
-	await put(AWAY, PI * 0.5)
+	var stood := await put(AWAY, PI * 0.5)
 	var motion := cat.get_node(^"Motion") as CatMotion
-	var offset: Vector3 = motion.paws.at[1] - cat.global_position
+	var offset := Vector3.INF
+	var still := 0
+	for i in 90:                                     # the paws come to rest after the body, by up to 3 cm, and the green key is 2 cm wide
+		var o: Vector3 = motion.paws.at[1] - cat.global_position
+		still = still + 1 if o.distance_to(offset) < 0.0005 else 0
+		offset = o
+		if still > 14: break
+		await get_tree().physics_frame
 	var at := TypingCat.now._keys.to_global(local)
 	cat.teleport(at - offset + Vector3.UP * 0.015, PI * 0.5)
 	World.cam.yaw = PI * 0.5
 	hold("forward", 0.15)
 	var got := await until(event, 1.8)
 	release("forward")
+	if not got: print("    no step on the key %s: paw %s from the key, state %d, the cat %s, %s, on the floor %s, offset %s, away it stood %s, call %s" % [local, (TypingCat.now._keys.to_local(motion.paws.at[1]) - local).snappedf(0.001), motion.paws.state[1], cat.global_position.snappedf(0.01), Cat.Mode.keys()[cat.mode], cat.is_on_floor(), offset.snappedf(0.001), stood, c.on])
 	return got
 
 

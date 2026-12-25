@@ -534,7 +534,7 @@ func _part_dot() -> void:
 	await tap()
 	var hand := place
 	for i in 14:                                  # it lies on the mug until both hands have been there
-		if d.caught > 0 and (d.spot as Vector3).distance_to(place) < 0.3: break
+		if d.caught > 0 and (vase.is_broken or vase.global_position.distance_to(place) > 0.05): break          # a hand that comes down beside the mug is not enough
 		var off: Vector3 = d.spot - place                  # the player sees where the dot lies, and brings it to the mug from there
 		if i > 0 and off.length() > 0.2: hand -= (off * 0.5).limit_length(0.5)
 		await bot.look_at(hand)
