@@ -32,6 +32,8 @@ const PACKAGES = [
   { id: 'H6', what: 'the porch: a door that opens, deep snow, the snowball cat, the roof', owns: 'src/goat/porch (new), src/house/garden.gd, src/house/openings.gd, tests/t_porch.gd (new)' },
   { id: 'H7', what: 'the pet camera: the best moments again, on a page, on the television, in the diary', owns: 'src/goat/replay (new), src/props/set/television.gd, tests/t_replay.gd (new)' },
   { id: 'H8', what: 'the office: the printer copies the cat, the cat takes over the video call', owns: 'src/goat/office (new), src/props/set/typing_cat.gd, shaders/props/set_screen.gdshader, src/house/furniture/office_things.gd, tests/t_office.gd (new)' },
+  { id: 'W1', brief: 'W1', what: 'the browser version, the picture: textures, meshes, fur and light without compute shaders', owns: 'src/gen, src/house/light.gd, bounce.gd, quality.gd, src/cat/cat_body_fur.gd, shaders, tests/t_web.gd (new)' },
+  { id: 'W2', brief: 'W1', what: 'the browser version, everything around it: export, page, sound pack, start, keys, saving', owns: 'game/export_presets.cfg, tools/export_web.sh (new), src/audio (only for the sound pack), src/ui/loading.gd, src/main.gd, src/core, web (new), tests/t_browser (new)' },
   { id: 'H9', what: 'round things and water: the exercise ball, the toilet that shoots', owns: 'src/goat/roll (new), src/house/furniture/bath_fixtures.gd, tests/t_roll.gd (new)' },
 ]
 
@@ -39,11 +41,11 @@ const only = (args && args.only) || []
 const mine = PACKAGES.filter(p => only.includes(p.id))
 const others = (args && args.others) || 'nobody else'
 const extra = args && args.extra ? `\nFrom the main session: ${args.extra}` : ''
-const goon = id => args && args.goon ? `\nYou are not the first: the agent before you was cut off by the limit in the middle of the work. Do not begin again. Read STATE at the end of docs/briefs/${id}.md, "git log --oneline --grep=^${id}", and "git status --short" with "git diff" of your files: changes there without a commit are its last work and now yours. Finish or repair them, then go on with the first part that is not done.` : ''
+const goon = id => args && args.goon ? `\nYou are not the first: the agent before you was cut off by the limit in the middle of the work. Do not begin again. Read STATE at the end of docs/briefs/${id[0] === 'W' ? 'W1' : id}.md, "git log --oneline --grep=^${id}", and "git status --short" with "git diff" of your files: changes there without a commit are its last work and now yours. Finish or repair them, then go on with the first part that is not done.` : ''
 
 const prompt = p => `You build package ${p.id} of the game Housecat (Godot 4.7.2, GDScript, everything made by code) in F:/CLAUDE PROJECTS/housecat: ${p.what}. The user wants "features that are fun to play, somewhat like Goat Simulator but for cats".
 
-Read first docs/briefs/${p.id}.md completely, then its section in docs/plans/G_check3_codex.md or docs/plans/H_check_codex.md when it has one (what exists already with line numbers, what is wrong in the brief, the trap), then docs/plans/H_PLAN.md (round four), docs/plans/G_PLAN.md, docs/briefs/COMMON.md and STATE of docs/briefs/G0b.md (the hooks that all share). Then only the code that you need. The numbers in the brief are good first guesses: change them when the game feels better with others, and say so.
+Read first docs/briefs/${p.brief || p.id}.md completely, then its section in docs/plans/G_check3_codex.md or docs/plans/H_check_codex.md when it has one (what exists already with line numbers, what is wrong in the brief, the trap), then docs/plans/H_PLAN.md (round four), docs/plans/G_PLAN.md, docs/briefs/COMMON.md and STATE of docs/briefs/G0b.md (the hooks that all share). Then only the code that you need. The numbers in the brief are good first guesses: change them when the game feels better with others, and say so.
 
 You own: ${p.owns}. In other files only the smallest line, committed at once, and say so.
 At work in the same checkout at this moment: ${others}${mine.length > 1 ? '; and ' + mine.filter(o => o.id !== p.id).map(o => `${o.id} (${o.what}, owns ${o.owns})`).join('; ') : ''}. Do not touch their files, and undo nothing that is not yours.${goon(p.id)}${extra}
