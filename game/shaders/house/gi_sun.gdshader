@@ -25,23 +25,22 @@ void fragment() {
 	vec3 a = (lo - o) / -to, b = (hi - o) / -to, near = min(a, b), far = max(a, b);
 	float t = max(near.x, max(near.y, near.z)) + 0.001, end = min(far.x, min(far.y, far.z));
 	float h = -100.0;
-	if (t < end) {
-		for (int i = 0; i < 90; i++) {
-			float s = gi_dist(o - to * t);
-			if (s < 0.008) { h = -t; break; }
-			t += max(s * 0.95, 0.012);
-			if (t > end) break;
-		}
+	float hit = 0.0;                   // no way out of the loop: Direct3D translates it much faster
+	end = max(end, t);
+	for (int i = 0; i < 80; i++) {
+		float s = gi_dist(o - to * t);
+		hit = max(hit, step(s, 0.008) * step(t + 0.001, end));
+		t = min(t + max(s * 0.95, 0.012) * (1.0 - hit), end);
 	}
-	for (int i = 0; i < 16; i++) {
-		if (i >= windows) break;
+	h = mix(h, -t, hit);
+	for (int i = 0; i < 8; i++) {
 		vec3 c = window_at[i].xyz, x = window_along[i].xyz, n = vec3(-x.z, 0.0, x.x);
 		float f = dot(to, n);
 		float k = dot(c - o, n) / (abs(f) < 1e-4 ? 1e-4 : f);
 		vec3 q = o + to * k - c;
 		vec2 u = vec2(dot(q, x), q.y), size = vec2(window_at[i].w, window_along[i].w), pane = size / window_panes[i];
 		vec2 bar = abs(fract(u / pane + 0.5) - 0.5) * pane;
-		if (u.x > 0.0 && u.y > 0.0 && u.x < size.x && u.y < size.y && (bar.y < 0.0105 || bar.x < (abs(u.x - size.x * 0.5) < pane.x * 0.5 ? 0.042 : 0.0105))) h = max(h, k);
+		if (i < windows && u.x > 0.0 && u.y > 0.0 && u.x < size.x && u.y < size.y && (bar.y < 0.0105 || bar.x < (abs(u.x - size.x * 0.5) < pane.x * 0.5 ? 0.042 : 0.0105))) h = max(h, k);
 	}
 	COLOR = vec4(h, 0.0, 0.0, 1.0);
 }

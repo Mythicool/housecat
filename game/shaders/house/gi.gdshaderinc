@@ -71,9 +71,9 @@ vec3 gi_lamp(vec3 p, vec3 n) {
 	float h = clamp((w_q.y - 0.05) / 0.17, 0.0, GI_LAMP_CELLS.z - 1.0), h0 = min(floor(h), GI_LAMP_CELLS.z - 2.0), f = h - h0;
 	vec2 lo = gi_lamp_at(w_q, h0), hi = gi_lamp_at(w_q, h0 + 1.0), side = vec2(0.5, 0.0);
 	vec3 c = mix(textureLod(gi_lamps, lo, 0.0).rgb, textureLod(gi_lamps, hi, 0.0).rgb, f);
-	vec4 d = mix(textureLod(gi_lamps, lo + side, 0.0), textureLod(gi_lamps, hi + side, 0.0), f);
-	float one = clamp(length(d.xyz) / max(d.w, 1e-5), 0.0, 1.0);        // 1: all of it comes from one side
-	return c * (one * max(dot(d.xyz, n) / max(length(d.xyz), 1e-5), 0.0) + (1.0 - one) * 0.30);
+	vec3 d = mix(textureLod(gi_lamps, lo + side, 0.0).xyz, textureLod(gi_lamps, hi + side, 0.0).xyz, f);
+	float l = length(d), one = clamp(l / max(dot(c, vec3(0.2126, 0.7152, 0.0722)), 1e-5), 0.0, 1.0);        // 1: all of it comes from one side
+	return c * (one * max(dot(d, n) / max(l, 1e-5), 0.0) + (1.0 - one) * 0.30);
 }
 
 // Light that falls on a surface from all sides, without the sun.

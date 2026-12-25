@@ -26,6 +26,8 @@ var _sum_mat: ShaderMaterial
 var _quads: Array = []           ## for each room [quad of the round picture, quad of the strip]
 var _turn := -1                  ## which room is next, -1: all are done
 var _lamps: SubViewport
+const LAMPS := 24
+var _hold := -1
 var _rows: Array[ColorRect] = []
 var _row := 99                   ## which heights are next, 4 and more: all are done
 var _burn := []                  ## the lamps as they were drawn last
@@ -67,7 +69,7 @@ func _init() -> void:
 		var a := _quad(_view, Rect2(r % 4 * 128, r / 4 * 128, 128, 128), "gi_view")
 		var b := _quad(_strips, Rect2(r * 128, 0, 128, 224), "gi_strips")
 		for q: ColorRect in [a, b]:
-			q.material.set_shader_parameter("room", r)
+			q.material.set_shader_parameter("room_nr" if q == a else "room", r)
 			q.material.set_shader_parameter("gi_far", far)
 			q.material.set_shader_parameter("gi_sum", _sum.get_texture())
 			q.visible = false
@@ -75,10 +77,9 @@ func _init() -> void:
 		b.material.set_shader_parameter("sharp", _view.get_texture())
 		_quads.append([a, b])
 	_lamps = _stage(Vector2i(768, 364))
-	for r in 4:
-		var q := _quad(_lamps, Rect2(0, r * 91, 768, 91), "gi_lamps")
-		q.material.set_shader_parameter("row", r)
-		q.material.set_shader_parameter("gi_far", far)
+	for i in LAMPS + 1:                      # the first empties the row, the others add one lamp each
+		var q := _quad(_lamps, Rect2(0, 0, 768, 91), "gi_lamps" if i else "gi_zero")
+		if i: q.material.set_shader_parameter("gi_far", far)
 		q.visible = false
 		_rows.append(q)
 	RenderingServer.global_shader_parameter_set(&"gi_lamps", _lamps.get_texture())
@@ -169,12 +170,14 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 		_sum_mat.set_shader_parameter("weight", padded)
 		_sum_mat.set_shader_parameter("count", w.size())
 		_sum.render_target_update_mode = SubViewport.UPDATE_ONCE
-		_lamps_now = [sun_to, sun_light, up, side, down, lamps.duplicate(true)]
+		_lamps_now = lamps.duplicate(true)
 		if _turn < 0:
 			_turn = 0
+			_hold = 5                       # the picture of the lamps needs four frames, the mirrors look into it
 			return
 		_again = true
-	if _turn < 0: return
+	_hold -= 1
+	if _turn < 0 or _hold >= 0: return
 	for r in ROOMS:
 		_quads[r][0].visible = r == _turn
 		_quads[r][1].visible = r == _turn - 1
@@ -249,23 +252,20 @@ func show_lamps(list: Array, eye: Vector3) -> void:
 	RenderingServer.global_shader_parameter_set(&"gi_cat", Vector4(c.x, c.y + 0.13, c.z, 0.12 if World.cat else 0.0))
 	RenderingServer.global_shader_parameter_set(&"gi_man", Vector4(h.x, h.y + 0.75, h.z, 0.24 if World.human else 0.0))
 	if _row > 3:
-		if list.size() > 24:
+		if list.size() > LAMPS:
 			list.sort_custom(func(a: Array, b: Array) -> bool: return a[1].length() / (0.5 + eye.distance_squared_to(a[0])) > b[1].length() / (0.5 + eye.distance_squared_to(b[0])))
-			list.resize(24)
+			list.resize(LAMPS)
 		if _same(list): return
 		_burn = list
 		_row = 0
-		var at := PackedVector4Array()
-		var light := PackedVector3Array()
-		for i in 24:
-			var l: Array = list[i] if i < list.size() else [Vector3.ZERO, Vector3.ZERO, 1.0]
-			at.append(Vector4(l[0].x, l[0].y, l[0].z, l[2]))
-			light.append(l[1])
-		for q in _rows:
-			q.material.set_shader_parameter("lamp_at", at)
-			q.material.set_shader_parameter("lamp_light", light)
-			q.material.set_shader_parameter("lamps", list.size())
-	for r in 4: _rows[r].visible = r == _row
+		for i in list.size():
+			var m: ShaderMaterial = _rows[i + 1].material
+			m.set_shader_parameter("lamp_at", Vector4(list[i][0].x, list[i][0].y, list[i][0].z, list[i][2]))
+			m.set_shader_parameter("lamp_light", list[i][1])
+	for i in _rows.size():
+		_rows[i].visible = i <= _burn.size()
+		_rows[i].position.y = _row * 91.0
+		if i and i <= _burn.size(): _rows[i].material.set_shader_parameter("row", float(_row))
 	_lamps.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_row += 1
 
@@ -293,17 +293,16 @@ func _changed(w: PackedVector4Array) -> bool:
 
 
 func _tell(m: ShaderMaterial) -> void:
-	var l := _lamps_now
-	for k: Array in [["sun_to", l[0]], ["sun_light", l[1]], ["sky_up", l[2]], ["sky_side", l[3]], ["sky_down", l[4]]]: m.set_shader_parameter(k[0], k[1])
+	var list: Array = _lamps_now
 	var at := PackedVector4Array()
 	var light := PackedVector3Array()
-	for i in 24:
-		var e: Array = l[5][i] if i < l[5].size() else [Vector3.ZERO, Vector3.ZERO, 1.0]
+	for i in LAMPS:
+		var e: Array = list[i] if i < list.size() else [Vector3.DOWN * 50.0, Vector3.ZERO, 1.0]
 		at.append(Vector4(e[0].x, e[0].y, e[0].z, e[2]))
 		light.append(e[1])
 	m.set_shader_parameter("lamp_at", at)
 	m.set_shader_parameter("lamp_light", light)
-	m.set_shader_parameter("lamps", mini(l[5].size(), 24))
+
 
 
 # =====================================================================  for the exposure

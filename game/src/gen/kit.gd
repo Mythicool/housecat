@@ -630,12 +630,14 @@ static func mark(body: Node3D, surf: StringName, gi: Variant = null, size := Vec
 
 
 # =====================================================================  parts that wait (web pack)
-# The browser has one slow thread. There, and while the pack is written, a part is only noted down. When somebody asks for the points (mesh, _bufs), a sum over all numbers of all parts is the name
-# under which the finished points lie in the pack. A name that is not there (a thing that is different each time) is simply worked out. So nothing can be wrong, only slow.
+# The browser has one slow thread. There, and while the pack is written, a part is only noted down. When somebody asks for the points (mesh, _bufs), the kinds of its parts are the name
+# under which the finished points lie in the pack, and among those of one name eight sums over all numbers find the right one. The sums may differ a little: the last digit of a sine is not the same on every
+# computer (in Chrome 258 of 700 were not found while the name was made of the numbers). What is not there (a thing that is different each time) is simply worked out. So nothing can be wrong, only slow.
 static var asked := [0, 0]        ## how many were in the pack, how many not
 static var _pack: Variant
 var lazy := World.web or WebBake.on
 var _later: Array[Array] = []     ## [function, arguments, frame, tint, grain, shift]
+var _shape := PackedInt32Array()          ## functions, yes and no, how many, which material
 var _numbers := PackedFloat32Array()
 var _named := []
 
@@ -646,7 +648,7 @@ func _init() -> void:
 static func empty_pack() -> void: _pack = {}
 
 func _wait(what: Callable, args: Array) -> bool:
-	_numbers.append(hash(what.get_method()) % 65536)
+	_shape.append(hash(what.get_method()))
 	for i in args.size():
 		var v: Variant = args[i]
 		if v is Array or typeof(v) >= TYPE_PACKED_BYTE_ARRAY: args[i] = v.duplicate()         # the caller may go on with it
@@ -658,17 +660,17 @@ func _wait(what: Callable, args: Array) -> bool:
 	_later.append([what, args, frame, tint, grain, shift])
 	return true
 
-## All numbers with 32 bits: the last digit of a sine is not the same on every computer.
 func _feed(v: Variant) -> void:
 	match typeof(v):
-		TYPE_NIL: _numbers.append(-7.0)
-		TYPE_BOOL, TYPE_INT, TYPE_FLOAT: _numbers.append(float(v))
+		TYPE_NIL: _shape.append(-7)
+		TYPE_BOOL, TYPE_INT: _shape.append(hash(int(v)))
+		TYPE_FLOAT: _numbers.append(v)
 		TYPE_VECTOR2: _numbers.append_array([v.x, v.y])
 		TYPE_VECTOR3: _numbers.append_array([v.x, v.y, v.z])
 		TYPE_COLOR: _numbers.append_array([v.r, v.g, v.b])
 		TYPE_TRANSFORM3D: for a: Vector3 in [v.basis.x, v.basis.y, v.basis.z, v.origin]: _numbers.append_array([a.x, a.y, a.z])
 		TYPE_ARRAY:
-			_numbers.append(v.size())
+			_shape.append(v.size())
 			for e: Variant in v: _feed(e)
 		TYPE_CALLABLE: for at: Vector2 in [Vector2.ZERO, Vector2(1, 0), Vector2(0.31, 0.43), Vector2(0.5, 0.5), Vector2(0.77, 0.86), Vector2(0.2, 1.0)]: _feed(v.call(at.x, at.y))
 		TYPE_OBJECT:
@@ -676,20 +678,42 @@ func _feed(v: Variant) -> void:
 			if i < 0:
 				i = _named.size()
 				_named.append(v)
-			_numbers.append(i)
+			_shape.append(i)
 		TYPE_PACKED_FLOAT32_ARRAY: _numbers.append_array(v)
 		TYPE_PACKED_VECTOR2_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_VECTOR4_ARRAY, TYPE_PACKED_COLOR_ARRAY: _numbers.append_array(v.to_byte_array().to_float32_array())
-		_: _numbers.append(hash(v) % 65536)
+		_: _shape.append(hash(v))
+
+
+## Eight sums over all numbers, four at a time.
+func _sums() -> Array[Vector4]:
+	var n := _numbers.duplicate()
+	while n.size() % 4: n.append(0.0)
+	var a := Vector4.ZERO
+	var b := Vector4.ZERO
+	var i := 0
+	for v in n.to_byte_array().to_vector4_array():
+		i += 1
+		if i & 1: a += v * (1.0 + (i % 7) * 0.31)
+		else: b += v * (1.0 + (i % 7) * 0.31)
+	return [a, b]
 
 func _work() -> void:
 	var list := _later.duplicate()
 	_later.clear()
-	var name := "%x_%d_%d" % [hash(_numbers), _numbers.size(), hash(_numbers.slice(_numbers.size() / 2))]
+	var name := "%x_%d" % [hash(_shape), _numbers.size()]
+	var sums := _sums()
 	if World.web:
 		if _pack == null: _pack = WebPack.get_var("kits") if WebPack.has("kits") else {}
-		if _pack.has(name):
+		var best: Variant = null
+		var off := 0.0003 + 0.000002 * (_numbers.size() + sums[0].length() + sums[1].length())
+		for k: Array in _pack.get(name, []):
+			var d: float = (sums[0] - k[0]).length() + (sums[1] - k[1]).length()
+			if d <= off:
+				best = k
+				off = d
+		if best != null:
 			asked[0] += 1
-			var d: Dictionary = bytes_to_var((_pack[name][1] as PackedByteArray).decompress(_pack[name][0], FileAccess.COMPRESSION_ZSTD))
+			var d: Dictionary = bytes_to_var((best[3] as PackedByteArray).decompress(best[2], FileAccess.COMPRESSION_ZSTD))
 			_parts = d.parts
 			_done.clear()
 			for e: Array in d.list:
@@ -721,7 +745,7 @@ func _work() -> void:
 	for m: Variant in _done:
 		var b: Buf = _done[m]
 		out.append([_named.find(m), b.v, b.n, b.t, b.uv, b.c, b.tri])
-	WebBake.keep_kit(name, {"parts": _parts, "list": out})
+	WebBake.keep_kit(name, sums, {"parts": _parts, "list": out})
 
 
 # =====================================================================  inside

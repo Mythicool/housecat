@@ -13,13 +13,15 @@ static var on: bool:             ## not worked out once: some scripts are read b
 	get: return World.args.has("bake_web")
 static var used := {}            ## title -> file in user://cache, filled by SdfMesher.held
 
-static var _kits := {}           ## name -> [size, points of a finished Kit, squeezed]
+static var _kits := {}           ## name -> [[two times four sums, size, points of a finished Kit, squeezed], ...]
 static var _dir := ""
 
 
-static func keep_kit(name: String, what: Dictionary) -> void:
+static func keep_kit(name: String, sums: Array[Vector4], what: Dictionary) -> void:
 	var b := var_to_bytes(slim(what, 1.0 / 16384.0))
-	_kits[name] = [b.size(), b.compress(FileAccess.COMPRESSION_ZSTD)]
+	if not _kits.has(name): _kits[name] = []
+	for k: Array in _kits[name]: if k[0] == sums[0] and k[1] == sums[1]: return
+	_kits[name].append([sums[0], sums[1], b.size(), b.compress(FileAccess.COMPRESSION_ZSTD)])
 
 
 static func run() -> void:
@@ -122,7 +124,7 @@ static func _mesh() -> void:
 		_put(title, v)
 	CatBodyMake.close()
 	_put("kits", _kits)
-	print("bake  %d kits" % _kits.size())
+	print("bake  %d kinds of kits" % _kits.size())
 
 
 static func _shards() -> void:
