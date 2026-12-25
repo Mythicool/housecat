@@ -1,6 +1,7 @@
 // Opens build/web in headless Chrome on the real graphics card, plays with it and reports. Called by tools/browser.sh, needs nothing but Node.
 //   node tools/browser.mjs --serve=8123          only serves the folder, for a person
 //   node tools/browser.mjs [--args="--auto=t_demo"] [--time=120] [--size=1280x720] [--dir=build/web] [--url=https://...] [--profile=keep] < steps.js
+// Ends with 0 only when all went well. 1 Chrome did not start, 3 time is over, 4 a RESULT that is not ok, a step with an error, something waited for in vain or a crashed page, 5 stopped, 6 Chrome does not answer.
 // steps.js is the body of an async function with: log(...), ev(js), shot(name), key(code, ms), click(x, y), move(dx, dy), sleep(ms), until(js or text of the log, seconds), stats(), fps(seconds), reload(), send(method, params), lines
 import {spawn, spawnSync} from "node:child_process"; import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import {fileURLToPath} from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = {args: "", time: "120", size: "1280x720", dir: "build/web", url: "", profile: "", serve: "", live: ""};
@@ -29,14 +30,14 @@ if (!port) { console.log("Chrome did not start"); kill(); process.exit(1); }
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { kill(); process.exit(5); });
 const tgt = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === "page");
 const ws = new WebSocket(tgt.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-let id = 0; const pend = new Map(), lines = [], seen = new Map(); let gone = false;
-const put = s => { lines.push(s); const k = s.slice(0, 160), n = (seen.get(k) || 0) + 1; seen.set(k, n); if (n < 2 && seen.size < +(process.env.LINES_MAX || 70) || /RESULT/.test(s)) console.log(at(), s.slice(0, +(process.env.WIDE || 260))); };
+let id = 0; const pend = new Map(), lines = [], seen = new Map(); let gone = false, code = 0;
+const put = s => { lines.push(s); if (/RESULT (?!ok)/.test(s)) code ||= 4; const k = s.slice(0, 160), n = (seen.get(k) || 0) + 1; seen.set(k, n); if (n < 2 && seen.size < +(process.env.LINES_MAX || 70) || /RESULT/.test(s)) console.log(at(), s.slice(0, +(process.env.WIDE || 260))); };
 ws.onmessage = e => { const m = JSON.parse(e.data);
   if (m.id) { pend.get(m.id)?.(m); pend.delete(m.id); }
   else if (m.method === "Runtime.exceptionThrown") put("EXC " + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text));
   else if (m.method === "Runtime.consoleAPICalled") put((m.params.type === "log" ? "" : m.params.type.toUpperCase() + " ") + m.params.args.map(a => a.value ?? a.description).join(" "));
   else if (m.method === "Log.entryAdded" && m.params.entry.level === "error") put("LOG " + m.params.entry.text + " " + (m.params.entry.url || ""));
-  else if (m.method === "Inspector.targetCrashed") { gone = true; put("THE PAGE HAS CRASHED (memory?)"); for (const f of pend.values()) f({}); } };
+  else if (m.method === "Inspector.targetCrashed") { gone = true; code ||= 4; put("THE PAGE HAS CRASHED (memory?)"); for (const f of pend.values()) f({}); } };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); if (gone) return r({}); ws.send(JSON.stringify({id: i, method, params})); });
 for (const d of ["Runtime", "Page", "Log", "Inspector", "Performance"]) await send(d + ".enable");
 const [w, h] = o.size.split("x").map(Number); await send("Emulation.setDeviceMetricsOverride", {width: w, height: h, deviceScaleFactor: 1, mobile: false});
@@ -51,17 +52,17 @@ const key = async (code, ms = 80) => { await raw("keyDown", code); await sleep(m
 const mouse = (type, x, y, more = {}) => send("Input.dispatchMouseEvent", {type, x, y, button: "left", clickCount: 1, ...more});
 const click = async (x, y) => { await mouse("mouseMoved", x, y, {button: "none"}); await mouse("mousePressed", x, y); await sleep(60); await mouse("mouseReleased", x, y); };
 let mx = w / 2, my = h / 2; const move = async (dx, dy) => { mx += dx; my += dy; await mouse("mouseMoved", mx, my, {button: "none"}); };
-const until = async (what, s = 60) => { const isText = !/[(.=]/.test(what), e = Date.now() + s * 1000; while (Date.now() < e && !gone) { if (isText ? lines.some(l => l.includes(what)) : await ev(what) === true) return true; await sleep(200); } console.log(at(), "WAITED IN VAIN for", what); return false; };
+const until = async (what, s = 60) => { const isText = !/[(.=]/.test(what), e = Date.now() + s * 1000; while (Date.now() < e && !gone) { if (isText ? lines.some(l => l.includes(what)) : await ev(what) === true) return true; await sleep(200); } code ||= 4; console.log(at(), "WAITED IN VAIN for", what); return false; };
 const stats = async () => { const m = (await send("Performance.getMetrics")).result?.metrics || [], g = n => m.find(x => x.name === n)?.value || 0; const s = {wasm_mb: Math.round(await ev("window.__mem ? __mem.buffer.byteLength / 1048576 : 0") || 0), js_mb: Math.round(g("JSHeapUsedSize") / 1048576), sent_mb: Math.round(sent / 1048576)}; console.log(at(), "stats", JSON.stringify(s)); return s; };
 const fps = async (s = 5) => { await ev("__s.n = 0; __s.worst = 0; __s.long = []; 0"); const a = Date.now(); await sleep(s * 1000); const r = await ev("({n: __s.n, worst: Math.round(__s.worst), long: __s.long.length})"); if (r) console.log(at(), `fps ${(r.n / (Date.now() - a) * 1000).toFixed(1)}, longest picture ${r.worst} ms, above 100 ms: ${r.long}`); return r; };
 const go = q => send("Page.navigate", {url: q || url}), reload = () => { seen.clear(); return go(); };
-const guard = setTimeout(async () => { console.log(at(), "TIME IS OVER"); await Promise.race([sleep(6000), shot("end").then(stats)]); end(3); }, +o.time * 1000);
+const guard = setTimeout(async () => { code = 3; console.log(at(), "TIME IS OVER"); await Promise.race([sleep(6000), shot("end").then(stats)]); end(3); }, +o.time * 1000);
 const log = (...a) => console.log(at(), ...a);
 // --live=1: stays open and runs shots/<TAG>/do.js whenever that file appears (the pieces share the object `m`). Ends with the piece `end()` or after ten quiet minutes.
 const live = async run => { const f = path.join(out, "do.js"), d = path.join(out, "done.txt"); let quiet = Date.now(); log("live, waits for", f); while (Date.now() - quiet < 600000) { if (!fs.existsSync(f)) { await sleep(300); continue; }
-  await sleep(100); const js = fs.readFileSync(f, "utf8"); fs.rmSync(f); seen.clear(); let r = "ok"; if (/^\s*end\(\)/.test(js)) break; try { await run(js); } catch (e) { r = String(e); } log("done", r); fs.writeFileSync(d, r); quiet = Date.now(); } };
+  await sleep(100); const js = fs.readFileSync(f, "utf8"); fs.rmSync(f); seen.clear(); let r = "ok"; if (/^\s*end\(\)/.test(js)) break; const l = limit(+o.time + 30, "HARD LIMIT, this piece does not end"); try { await run(js); } catch (e) { r = String(e); } finally { clearTimeout(l); } log("done", r); fs.writeFileSync(d, r); quiet = Date.now(); } };
 let body = ""; if (!process.stdin.isTTY) for await (const c of process.stdin) body += c;
 await go(); clearTimeout(start); log("open", url);
 const m = {}, run = js => new (Object.getPrototypeOf(async () => {}).constructor)("log", "ev", "shot", "key", "raw", "mouse", "click", "move", "sleep", "until", "stats", "fps", "reload", "go", "send", "lines", "m", js)(log, ev, shot, key, raw, mouse, click, move, sleep, until, stats, fps, reload, go, send, lines, m);
-try { await run(body); if (o.live) { clearTimeout(guard); await live(run); } } catch (e) { log("STEP ERROR", e); }
-clearTimeout(guard); clearTimeout(hard); await end(0);
+try { await run(body); if (o.live) { clearTimeout(guard); clearTimeout(hard); await live(run); } } catch (e) { code ||= 4; log("STEP ERROR", e); }
+clearTimeout(guard); clearTimeout(hard); await end(code);

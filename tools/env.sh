@@ -10,17 +10,19 @@ clean_log() { grep -avP "^Godot Engine v|^Vulkan [0-9]|^\s*$|OpenGL API|GDScript
 TURNS="${TURNS_DIR:-$ROOT/shots/.turns}"; TURN=
 [ -f "$GAME/override.cfg" ] || printf '; Written by tools/env.sh, not in git. Windows of tests never take the keyboard from the user, and main.gd puts them outside the screens. For a person main.gd undoes it.\n[display]\nwindow/size/no_focus=true\nwindow/size/initial_position_type=0\nwindow/size/initial_position=Vector2i(12000, 300)\n' > "$GAME/override.cfg"
 _dead() { local p=; { read -r p < "$1/pid"; } 2>/dev/null; if [ -n "$p" ]; then ! kill -0 "$p" 2>/dev/null; else [ -n "$(find "$1" -maxdepth 0 -mmin +1 2>/dev/null)" ]; fi; }
-_sweep() { local d; for d in "$TURNS"/*; do if [ -d "$d" ] && _dead "$d"; then rm -rf "$d"; fi; done; }
+_sweep() { local d; for d in "$TURNS"/*; do if [ -d "$d" ] && [ ! -s "$d/win" ] && _dead "$d"; then rm -rf "$d"; fi; done; }      # places with a file win belong to turn.py: rm starts so slowly that somebody else can have the place by then
+_give() { local p=; [ -n "$TURN" ] || return 0; { read -r p < "$TURNS/$TURN/pid"; } 2>/dev/null; [ "$p" = $$ ] && rm -rf "$TURNS/$TURN"; TURN=; }      # gives the place back, only the own one
 wait_quiet() { while [ -d "$TURNS/quiet" ] && ! _dead "$TURNS/quiet"; do sleep 1; done; }
 take_turn() {  # take_turn [bench]. The place is given back when the script ends.
   local t0=$SECONDS at=${EPOCHREALTIME/[.,]/} kind=window win= said= ans= bad=0; [ "$1" = bench ] && kind=bench; [ "${NEED:-2900}" -lt 1500 ] && kind=blind; [ -n "$QUIET" ] && kind=quiet
-  mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT; read -r win < /proc/$$/winpid
+  mkdir -p "$TURNS"; trap _give EXIT; read -r win < /proc/$$/winpid
   while [ -z "$TURN" ]; do
     _sweep; ans=$(python -S "$ROOT/tools/turn.py" "$TURNS" $kind "${NEED:-2900}" $$ "$win" "$at" 25)
     case "$ans" in
       [1-9]|quiet) TURN=$ans;;
-      wait*) ans=${ans#wait }; [ "${ans%%[0-9:,]*}" != "$said" ] && echo "($ans)"; said=${ans%%[0-9:,]*};;
-      *) bad=$((bad+1)); sleep 3; [ $bad -ge 5 ] && { echo "(the queue does not answer, this test begins without a place)"; break; };;
+      wait*) bad=0; ans=${ans#wait }; [ "${ans%%[0-9:,]*}" != "$said" ] && echo "($ans)"; said=${ans%%[0-9:,]*};;
+      *) bad=$((bad+1)); sleep "${TURN_NAP:-15}"      # python does not start: no memory, or somebody is just writing turn.py. All who wait would begin at once, so nobody does
+         [ $bad -ge "${TURN_TRIES:-40}" ] && { rm -f "${TURNS%/*}/.queue/"*"_$win"; echo "(the queue does not answer, this test was NOT played)"; exit 1; };;
     esac
   done
   [ $((SECONDS-t0)) -gt 3 ] && echo "(waited $((SECONDS-t0)) s for a place)"; return 0

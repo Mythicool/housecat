@@ -26,6 +26,7 @@ static func only(file: String, beginning: String) -> void:
 	var dir := file.get_base_dir()
 	var old: Array[String] = []
 	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".new") and f.begins_with(beginning) and Time.get_unix_time_from_system() - FileAccess.get_modified_time(dir.path_join(f)) > 600.0: DirAccess.remove_absolute(dir.path_join(f))      # of a game that was ended while it wrote
 		if f != file.get_file() and f.begins_with(beginning) and f.get_extension() == file.get_extension(): old.append(dir.path_join(f))
 	if old.size() <= 2: return
 	old.sort_custom(func(a: String, b: String) -> bool: return FileAccess.get_modified_time(a) > FileAccess.get_modified_time(b))

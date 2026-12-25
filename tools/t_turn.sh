@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the queue of the tests (tools/turn.py, take_turn in tools/env.sh) with small scripts in place of games, in a folder of its own. Six situations side by side, about a minute. It waits for events, so a busy computer does not make it red.
+# Tests the queue of the tests (tools/turn.py, take_turn in tools/env.sh) with small scripts in place of games, in a folder of its own. Nine situations side by side, about a minute. It waits for events, so a busy computer does not make it red.
 HERE="$(cd "$(dirname "$0")" && pwd)"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; export TURN_FAKE=60000,9000,-
 waiter() {  # waiter <folder> <name> <seconds, or a file to wait for> [bench]: waits, holds its place, writes down when
   TURNS_DIR="$1/.turns" bash -c 'source "$0/env.sh"; echo $$ > "$1/pid_$2"; take_turn $4 >> "$1/said_$2"; echo "$EPOCHREALTIME + $2 $TURN" >> "$1/log"; case "$3" in /*) until [ -f "$3" ]; do sleep 0.3; done;; *) sleep "$3";; esac; echo "$EPOCHREALTIME - $2 $TURN" >> "$1/log"' "${TOOLS:-$HERE}" "$1" "$2" "$3" "$4"
@@ -53,5 +53,20 @@ old() {       # loops of before (commit dfec4ea) and new ones in one queue
   for i in 1 2 3 4; do (export NEED=900; TOOLS=$d/tools waiter "$d/shots" "o$i" 2) & sleep 0.3; done; for i in 1 2 3; do NEED=900 waiter "$d/shots" "n$i" 2 & sleep 0.3; done; wait
   [ "$(grep -c -- " - " "$d/shots/log")" = 7 ]; say $? "old and new loops together: $(sort "$d/shots/log" | awk '$2=="+"{printf "%s ", $3}')"
 }
-for s in line dead quiet memory person old; do ( $s > "$T/$s.txt" 2>&1 ) & done; wait
-cat "$T"/{line,dead,quiet,memory,person,old}.txt | tee "$T/all"; echo "RESULT $(grep -q RED "$T/all" && echo fail || echo ok), $(grep -c "  ok " "$T/all") ok, $(grep -c RED "$T/all") red, $SECONDS s"
+numbers() {   # Windows gives the number of an ended program to a new one: it neither waits nor holds a place
+  local d=$T/numbers w s; mkdir -p "$d/.queue" "$d/.turns/3"; sleep 60 & s=$!; read -r w < /proc/$s/winpid; echo "$w" > "$d/.turns/3/win"; echo 2900 > "$d/.turns/3/need"
+  for i in 1 2; do : > "$d/.queue/0000000000000000000${i}_bench_$w"; done; touch -d "1 hour ago" "$d/.queue/"* "$d/.turns/3"
+  has "$(ask "$d" window 2900 1)" 3 "a place whose number has a new owner is free"; has "$(ask "$d" bench 2900 1)" 1 "a ticket whose number has a new owner does not count"; kill $s
+}
+silent() {    # python does not answer: nobody plays without a place. And nobody gives back the place of somebody else
+  local d=$T/silent i; mkdir -p "$d/tools" "$d/game" "$d/shots/.turns/4"; cp "$HERE/env.sh" "$d/tools/"; echo 'raise SystemExit(1)' > "$d/tools/turn.py"; : > "$d/game/override.cfg"
+  TURN_NAP=0 TURN_TRIES=4 TOOLS=$d/tools waiter "$d/shots" x 1; [ ! -f "$d/shots/log" ] && grep -q "NOT played" "$d/shots/said_x"; say $? "without an answer of the queue the test is not played"
+  echo 1 > "$d/shots/.turns/4/pid"; ( source "$d/tools/env.sh"; TURN=4; _give ); [ -d "$d/shots/.turns/4" ]; say $? "the place of somebody else stays"
+}
+copies() {    # copy.sh: the script that made a copy was ended in the middle, two others want the same copy
+  local d=$T/copies c w i; mkdir -p "$d/tools" "$d/game/src" "$d/game/tests" "$d/shots"; echo "extends Node" > "$d/game/tests/t.gd"; cp "$HERE/env.sh" "$HERE/copy.sh" "$d/tools/"; echo 'GDEXE=/usr/bin/true' >> "$d/tools/env.sh"; echo "class_name X" > "$d/game/src/x.gd"
+  git -C "$d" init -q 2>/dev/null; git -C "$d" add game tools 2>/dev/null; git -C "$d" -c user.name=t -c user.email=t@t commit -qm t; c=$(git -C "$d" rev-parse --short HEAD); w="$d/build/copies/$c"; mkdir -p "$w"; echo 9999999 > "$w/.pid"
+  for i in 1 2; do bash "$d/tools/copy.sh" > "$d/out$i" 2>&1 & done; wait; [ -f "$w/.ready" ] && [ -f "$w/game/src/x.gd" ] && [ "$(cat "$d/out1")" = "$(cat "$d/out2")" ] && [ -n "$(cat "$d/out1")" ]; say $? "an unfinished copy is finished by the next one" "$(cat "$d"/out*)"
+}
+SITUATIONS="line dead quiet memory person old numbers silent copies"; for s in $SITUATIONS; do ( $s > "$T/$s.txt" 2>&1 ) & done; wait
+for s in $SITUATIONS; do cat "$T/$s.txt"; done | tee "$T/all"; echo "RESULT $(grep -q RED "$T/all" && echo fail || echo ok), $(grep -c "  ok " "$T/all") ok, $(grep -c RED "$T/all") red, $SECONDS s"

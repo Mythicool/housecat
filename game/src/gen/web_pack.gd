@@ -43,7 +43,10 @@ static func get_var(name: String) -> Variant:
 
 
 static func image(name: String) -> Image:
-	if not on() or not FileAccess.file_exists(_dir + name + ".webp"): return null
+	if not on(): return null
+	if not FileAccess.file_exists(_dir + name + ".webp"):
+		push_error("WebPack: the picture %s is not in the pack" % name)      # or the walls are white, and nobody knows why
+		return null
 	var i := Image.new()
 	return i if i.load_webp_from_buffer(FileAccess.get_file_as_bytes(_dir + name + ".webp")) == OK else null
 
