@@ -747,6 +747,7 @@ func _on_noise(pos: Vector3, loud: float, kind: StringName, source: Node) -> voi
 		return
 	if source == he or loud < LOUD or kind in [&"meow", &"steps", &"growl", &"boot", &"sniff"]: return
 	var here := Plan.room_at(pos) in [&"living", &"hall", &"entry", &"kitchen"]
+	if source is Prop and not (source as Prop).by_cat(): loud = minf(loud, BIG - 0.1)          # that was himself. He is startled, but he does not wake Robin alone
 	bang(loud if here else loud * 0.6, pos)
 
 
