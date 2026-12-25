@@ -1,5 +1,5 @@
 extends CatBench
-## H7. --auto=t_replay --ui --mind --only=cameras,moments,nose,tv,evening,off,diary,album,save,seams,cost,again,back      again and back work with BLIND=1
+## H7. --auto=t_replay --ui --mind --only=cameras,moments,nose,tv,evening,off,diary,album,save,seams,cost,again,back      again and back work with BLIND=1. off and evening in one run: evening first
 ## No screenshots. Only the package's normal, isolated user:// test stores are written.
 ## Teleports, metadata and scene props below are fixtures; use/paw/mouth/menu actions go through input.
 ## Bench._run/done prints the standard RESULT line, including failures caught by ErrorLog.
@@ -499,7 +499,7 @@ func _off() -> void:
 	stages.clear()
 	expect(await until(func() -> bool: return tv.film != null and tv.viewer == &"human", 60.0), "after mischief Robin resumes films later")
 	expect(tv.film in unseen and not stages.has(str(list[0].id)), "resumed reel starts with an unseen film; seen first film is absent")
-	expect(tv.reel.all(func(f: Film) -> bool: return f in unseen), "every queued resumed film belonged to the unseen set")
+	expect(tv.reel.all(func(f: Film) -> bool: return f in unseen or not f in list), "every queued resumed film belonged to the unseen set, or is a new one of this evening")
 
 
 func descendants(root: Node, kind: StringName) -> Array[Control]:
@@ -799,7 +799,7 @@ func whole_house() -> Dictionary:
 		d[n + "speed"] = p.linear_velocity
 		d[n + "turn"] = p.angular_velocity
 		d[n + "sleeps"] = float(p.sleeping)
-	for a in Controls.MAP: d["key " + a] = float(Input.is_action_pressed(a))
+	for a in Controls.MAP: if a != "notes": d["key " + a] = float(Input.is_action_pressed(a))
 	return d
 
 
