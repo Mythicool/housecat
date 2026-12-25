@@ -1,11 +1,11 @@
-# Handoff: Housecat (written 2026-12-24, 21:10, session `91083bab`)
+# Handoff: Housecat (written 2026-12-24, 20:57, session `91083bab`)
 
 **The project lives in `F:\CLAUDE PROJECTS\housecat`**, and since 19:40 also at `github.com/Mythicool/housecat` (private, branch `main`). Start new sessions in the F: folder and say: *Read HANDOFF.md and continue.* `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
 
 ## Who leads now
-- **The session "Housecat: night shift (lead)" (`local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) leads since 21:00.** Its orders: `docs/briefs/NIGHT.md`. Go on from there when it has stopped.
+- **The session "Housecat: night shift (lead)" (`local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) leads since 20:45.** Its orders: `docs/briefs/NIGHT.md`. Go on from there when it has stopped.
 - The browser version is a version of its own: folder `browser/`, branch `browser`. `game/` on `main` is never changed for it. The game that the user knew is the tag `windows-2026-12-24`.
-- The old session `91083bab` only keeps its agents alive (H1 H2 H7 H8 H9 in `game/`, W1 W2 in `browser/`), the test desk, and a watcher (`shots/m/w_move.sh`, until about 22:00) that moves commits "W1:" and "W2:" from `main` to `browser`. At 21:05 there were still browser edits without a commit in `game/`: `src/house/room_shadows.gd`, `src/core/web_page.gd`, `src/core/controls.gd`, `src/cat/mouse_grip.gd`, `src/ui/loading_page.gd`. When nobody works on them any more, copy them to `browser/` and set them back here, or the game does not compile (`World.web` is gone).
+- The old session `91083bab` only keeps its agents alive (H1 H2 H7 H8 H9 in `game/`, W1 W2 in `browser/`), the test desk, and until about 21:40 a watcher (`shots/m/w_move.sh`) that moves commits "W1:" and "W2:" from `main` to `browser`. At 20:54 both browser agents had moved, and `game/` was free of browser code.
 
 ## Goal
 In the words of the user: "Make me a house-cat life simulator, where I play as a gray kitty and roam around a house causing problems and being a cat. it should be fun, and highly detailed and realistic. Everything should be in code, no assets. I am going to bed, you should continue to iterate, expand, and refine this project until told to stop. chunk work into smaller tasks and work in new sessions for every separate task. whenever you feel it would be most helpful have gemini or codex review the project"
@@ -45,18 +45,18 @@ The plan is `docs/plans/G_PLAN.md`. It joins four plans (Codex GPT-6-Astra, Gemi
 - A bad landing is a trick of its own. Nothing is ever punished, nobody is hurt.
 - Every package owns its files. Packages talk through `Bus` signals and `cat.launch flop ride`.
 
-## Current state (20:00)
-Everything is committed step by step. **Seven agents (H1 H2 H7 H8 H9 W1 W2) and the test desk still run inside of session `91083bab`. While that session is open, start none of them a second time**, only read `git log`, STATE in the briefs and `docs/reviews/`. When the session is closed, or they have made no commit and changed no file for 20 minutes, they were cut off: then step 2 below.
+## Current state (20:57)
+Everything is committed step by step. The seven agents run as workflows inside of session `91083bab`. While it is open, start none of them a second time. When it is closed, or they have changed nothing for 20 minutes, they were cut off: their work lies in the commits, in open files and in STATE of their briefs.
 
 | Package | What | State |
 |---|---|---|
-| **W1 W2** | **the browser version** (`docs/briefs/W1.md`, plan of Astra `docs/plans/W_codex.md`) | begun at 19:45. W1 picture, W2 page, sound, start, `tools/export_web.sh`. Agents do not publish, the main session does |
-| H1 | the man in the chimney | whole night playable with keys, build of `c45f918`. Nine findings of Astra (`docs/reviews/round_four_codex_H1.md`, three serious) are with its agent |
-| H2 | camera and papers | at work, camera done (`d385cfd`) |
-| H7 H8 H9 | pet camera; office; ball and toilet | nearly done, each with a test |
-| H3 H4 G11 | small things; two hands and the house that remembers; can and three o'clock | built. Ten findings of Astra repaired. `t_hours` 26 ok, `t_social` begun, `t_gadgets` 37 of 41 (open: bubble wrap "48 bubbles", "a walk", "a limp cat", baguette sweeps the table). Missing: entries in LOG, rows in TASKS |
-| P2 P3 P5 | whole game played, repairs | done, six findings of Astra repaired (`round_four_codex_P.md`). Their old tests run on the desk, answer `docs/reviews/desk_first.md` |
-| not begun | H6 (porch and snowball), H5 (visitors), G10 G14 G12 G13, **P4 speed** | |
+| **W1 W2** | **the browser version**, `browser/`, brief `browser/docs/briefs/W1.md` | baked pack (textures, meshes, light), sounds without compute shaders, page and export script are written. Whether it runs in Chrome is not reported yet, STATE is still empty. Not published |
+| H1 | the man in the chimney | whole night playable, the nine findings of Astra repaired (`5753234`), after the build that the user has |
+| H2 | camera and papers | camera done, papers at work |
+| H7 H8 H9 | pet camera; office; ball and toilet | built, last tests |
+| H3 H4 G11 | small things; two hands and a house that remembers; can and three o'clock | built, ten findings of Astra repaired. `t_gadgets` 37 of 41. Missing: LOG, TASKS |
+| P2 P3 P5 | whole game played | done, six findings of Astra repaired. Old tests: `docs/reviews/desk_first.md`, nine small repairs open |
+| not begun | J4 (join), P4 (speed), H6, H5, G10, G14, G12, G13 | order in `docs/briefs/NIGHT.md` |
 
 - Builds: `build/Housecat/Housecat.exe` is `c45f918` with the chimney man. It starts and plays; its test `t_demo` ran out of its 90 s on the full computer before the end, so run `LIMIT=240 bash tools/play_build.sh` once more. `build/Housecat_prev` is the one before.
 - Everything until 20:30 is on GitHub. Push after every hour of work: `bash tools/push.sh` (main session only, it also works when name lookup fails).
@@ -85,7 +85,7 @@ bash tools/export.sh && bash tools/play_build.sh                                
 None, and none are wanted. Everything is made by code, so there is no `CREDITS.md`.
 
 ## Skills
-Used: `resume-after-account-switch`, `codex-delegate`, `workflow-authoring`, `session-handoff`. Made or extended: `elite-plan-parallel-build` (now with the test desk), `move-project-drive` (new, with a script), `resume-after-account-switch`. None of the three is on the toolkit page yet (`publish-toolkit`).
+Used: `workflow-authoring`, `codex-delegate`, `session-handoff`, `resume-after-account-switch`. Extended today: `elite-plan-parallel-build` (test desk, tests without a window), `move-project-drive` (new). None of them is on the toolkit page yet (`publish-toolkit`). Worth a new skill when it works: how a Forward+ game with compute shaders gets into the browser.
 
 ## How to work here
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
