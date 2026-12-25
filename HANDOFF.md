@@ -7,10 +7,18 @@
 ## Who leads now
 - The night shift lead (this session, `local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) stops here at half of its context. **A new session goes on with "Next steps".** Its orders are `docs/briefs/NIGHT.md`.
 - The session "Extra agents setup" (`local_14e7eea8-3c14-4e23-842f-57c0da95a2b2`) builds **H6, the porch**, in the same folder. Its files: `game/src/goat/porch/**`, `garden.gd`, `openings.gd`, `t_porch.gd`, shaders `porch_*` and `snow_*`, small hooks in `props.gd`, `toy_body.gd`, `visible_rooms.gd`, `light.gd`, `cat_body.gd`, `cat_camera.gd`, `prints.gd`, `grains.gd`. Commit only your own paths, never `git add game`. Its log entry lies below STATE in `docs/briefs/H6.md`, take it over into `docs/LOG.md`.
-- **H6 is in `main` since `de18005`, second part `0b4097c` (05:00).** What is in, every file and how to look at it: `docs/briefs/H6.md`, section STATE. To finish it:
-  1. Tests: `bash tools/side.sh <<< "h6x 400 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=ball,burst"`, the same for `wall,robin`, `door,glass`, `bite,roof`, `shovel`. Results of the last runs: `shots/h6/side2.txt`, `side3.txt` (old tests), `side4.txt`. Green so far: latch, hop, dive, mole, lost, coat, night, reset, cost, `t_boot`, `t_bite --only=open`, `t_human_way --only=map`.
-  2. Findings of a code review, when it came through: `docs/reviews/h6_review.md`.
-  3. Look: the torn snow curtain in `roof_fall.gd` (changed after the last picture), the porch at night, `t.perf` with `QUIET=1`.
+- **H6 is in `main` since `de18005`, all of it committed at 05:05.** What is in, every file and how to look at it: `docs/briefs/H6.md`, section STATE. Next steps, in this order:
+  1. Repair what the last test runs found (05:03, exact lines):
+     - `FAIL  Robin is in the way, and then not any more (ball at (-3.9, 0.2, 2.3), rest)`: the ball hits Robin's capsule and stands still before `SnowBall._strike` sees its speed. Proposal: take `World.L_HUMAN` out of `collision_mask` in `SnowBall.start`, `_strike` works by distance.
+     - `FAIL  1.7 m, through [], it ends with: wall`: one of three rides (0, -0.28, 0.24 m beside the middle of the heap) misses the door. See `_find_the_door`, perhaps the door opens too late (`time < 0.45`).
+     - `FAIL  the key says: ` and `FAIL  a paw at the glass asks` (part `glass` after part `door`, it was green one run earlier, before the door weighed 8 instead of 26 kg): `Ask.can` says no. Perhaps Robin's hand still follows the leaf after `clean()`, so it is not shut.
+     - `FAIL  as if nothing had happened ()`: the cat does not wash itself after a burst by the jump key, in the window it did.
+     - `FAIL  flop: the cat stands` and `flop: and can be touched`: probably the test. After the key flop the cat is limp until the key is pressed again.
+     - `FAIL  Robin opens it a hand wide (.., by )`: repaired after that run (`opened_by`), look at `shots/h6/side4.txt`.
+     - `ERROR: BUG, indexing did not unpair geometries from light.` and `[exit 139]` at the end of `ball` and `wall`: only when the program ends. Look whether other tests with a window do the same.
+  2. Tests: `bash tools/side.sh <<< "h6x 400 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=ball,burst"`, the same for `wall,robin`, `door,glass`, `shovel`. Green: bite, roof, latch, snow, hop, dive, mole, lost, coat, night, reset, cost, `t_boot`, `t_bite --only=open`, `t_human_way --only=map`, `check.sh`. Not through yet: `t_cat_house`, `t_house`, `t_living`, `t_shadows` (`shots/h6/side3.txt`).
+  3. A code review by four readers was still running (workflow `wf_4b03beab-fb1`). Its answers are in `~/.claude/projects/F--CLAUDE-PROJECTS-housecat/91083bab-0f6f-4bdf-bc96-162332bdc699/subagents/workflows/wf_4b03beab-fb1/journal.jsonl`. If it is not finished: do the review again, the two questions are in the script beside it.
+     Look at the porch at night, and measure `t.perf` with `QUIET=1` (from the porch into the garden, and into the house).
   4. Then the browser page and the Windows build need the porch.
   5. Open from the brief: snowman, icicles to bat, sled on snow, magpie.
 - Neither session could start new sessions (the app refuses it). Only a message of the user can.
