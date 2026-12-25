@@ -32,6 +32,8 @@ var rng := RandomNumberGenerator.new()
 var args := {}                   ## words after "--" on the command line: --hour=8 gives args.hour = "8"
 var is_booted := false
 var is_test := false
+## No compute shaders: the browser, or --rendering-method gl_compatibility on a PC. Everything that they would make comes from a pack, see src/gen/web_pack.gd. False in a test without a window.
+var web := DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() == null
 var state: StringName = &"title"
 
 
