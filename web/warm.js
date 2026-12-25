@@ -17,10 +17,11 @@ window.warm = {
   async start(url = "shaders.json") {
     const t = performance.now();
     try {
-      const gl = document.createElement("canvas").getContext("webgl2"), k = gl && gl.getExtension("KHR_parallel_shader_compile");
+      // In the context of the game itself: the engine asks the same canvas for a context later and gets this one. In a context of its own the page prepared all of them in vain,
+      // Chrome made each one again for the game, 0.5 to 6 s (25 Dec 2026). The settings are those that the engine would ask for.
+      const gl = document.getElementById("canvas").getContext("webgl2", {alpha: false, antialias: false, depth: true, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: true}), k = gl && gl.getExtension("KHR_parallel_shader_compile");
       if (!k) return this;                                  // Firefox: without the extension asking would block, and its cache works in another way
-      // the engine switches on all extensions, and Chrome keeps a shader apart from the same one in a context with others: without this line the game found hardly any
-      for (const e of gl.getSupportedExtensions()) if (!/lose_context|debug/i.test(e)) gl.getExtension(e);
+      for (const e of gl.getSupportedExtensions()) if (!/lose_context|debug/i.test(e)) gl.getExtension(e);      // as the engine does
       const r = await fetch(url); if (!r.ok) return this;
       const {lines, sources, programs} = await r.json(), text = sources.map(s => s.map(i => lines[i]).join("\n"));
       this.texts = new Set(text); this.all = programs.length; this.keep = [gl];
@@ -42,5 +43,5 @@ window.warm = {
     return this;
   },
   share() { return this.all ? this.done / this.all : 1; },
-  end() { if (this.keep) { const gl = this.keep[0]; for (const p of this.keep.slice(1)) gl.deleteProgram(p); const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); this.keep = null; } },
+  end() { if (this.keep) { const gl = this.keep[0]; for (const p of this.keep.slice(1)) gl.deleteProgram(p); this.keep = null; } },
 };
