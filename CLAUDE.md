@@ -31,7 +31,16 @@ await t.snap("a")
 X
 BENCH=x bash tools/live.sh stop
 bash tools/ask_gemini.sh "Look at a.jpg. What looks fake?" shots/x/a.jpg
+
+# FIRST CHOICE for every test: the second computer (HP), nobody waits there. All scripts 20 s, a whole start 16 s, a part of a test 20 to 60 s
+WITH="src/mine tests/t_mine.gd" bash tools/hp.sh <<'L'         # the last commit plus these files below game/. Without WITH: all files as they are now
+check
+x1 200 --auto=t_mine --mods=core,gen,house,props,cat --only=a,b
+L
+AT=... PATCH="src/mine" bash tools/hp.sh piece <<< 't.say(World.cat.global_position)'      # a few lines of code in 20 s. AT is the folder that the call before has printed
+WIN=1 SIZE=852x480 bash tools/hp.sh <<< "x2 200 --auto=t_mine --only=film"                 # with a window, the pictures come to shots/
 ```
+- On this computer only what needs its card: the live bench, films in full size, speed (`QUIET=1`). Everything else goes to the HP. The head of `tools/hp.sh` explains all switches. `FIRST=1` is for the few parts of what you build right now, never for long lists.
 - Godot's own list of classes, properties and methods of exactly this version is in `.api/` (grep the XML files). It has names and types, not descriptions. Check names there instead of guessing.
 - `tests/bench.gd` is the base of all tests: `look`, `snap`, `sheet`, `press`, `mouse`, `expect`, `perf`.
 - A changed constant, a new file or a new `class_name` needs a new start (run `check.sh` first, it registers new files).
