@@ -9,7 +9,7 @@ signal rewarded(points: int)     ## points that are no crime: a run of tricks, o
 
 const CHAIN := 8.0
 const GATHER := 0.35             ## seconds in which things belong together. A mug falls and breaks: one sticker, not two
-const WORTH := {"eyes": 3.0, "zoom": 2.0, "first": 2.0, "slow": 2.0, "seen": 1.6, "high": 1.3}
+const WORTH := {"eyes": 3.0, "zoom": 2.0, "first": 2.0, "slow": 2.0, "seen": 1.6, "high": 1.3, "guest": 2.0}
 
 var today := 0
 var best := {}                   ## {words, points, what}
@@ -17,6 +17,7 @@ var count := 0                   ## things today
 var chain := 0
 var longest := 0
 var ever := {}                   ## "broke:mug" -> how often in this life
+static var witnesses: Array[Callable] = []       ## func(what: Node3D) -> bool: somebody who is not Robin has seen it too, then it counts double (visitors, src/goat/visitors)
 var twice := false               ## the council of cats has decided: until sunrise every point of the day counts double. Only here, where points enter the day
 var _wait: Array[Dictionary] = []
 var _left := 0.0
@@ -55,6 +56,10 @@ func _happened(kind: StringName, what: Node, points: int, pos: Vector3) -> void:
 	if cat and cat.zooming: tags.append("zoom")
 	var seen := who_sees(what if what is Node3D else cat)
 	if seen > 0: tags.push_front("eyes" if seen == 2 else "seen")
+	for w in witnesses:
+		if w.is_valid() and w.call(what if what is Node3D else cat):
+			tags.append("guest")
+			break
 	var h: float = World.clock.hour if World.clock else 12.0
 	if h < 5.0: tags.append("night")
 	var key := "%s:%s" % [kind, thing] if thing != "" else String(kind)

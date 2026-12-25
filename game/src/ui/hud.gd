@@ -115,7 +115,7 @@ func place() -> void:
 
 static func _top(tags: Array, chain: int) -> String:
 	if chain >= 3: return "%d in a row" % chain
-	return {"eyes": "eye contact", "zoom": "at full speed", "slow": "on purpose", "first": "first time", "seen": "with a witness", "high": "from high up", "many": "all at once"}.get(tags[0] if not tags.is_empty() else "", "")
+	return {"eyes": "eye contact", "zoom": "at full speed", "slow": "on purpose", "first": "first time", "seen": "with a witness", "guest": "before a guest", "high": "from high up", "many": "all at once"}.get(tags[0] if not tags.is_empty() else "", "")
 
 
 # --- stickers ---

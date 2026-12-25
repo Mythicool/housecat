@@ -58,6 +58,7 @@ var _stood := 0.0                ## seconds that a trip did not move Robin
 var _stood_at := Vector3.ZERO
 var _seat_done := false
 var _hold := 0.0                 ## seconds until Robin goes back to the day after a scene
+var company := Callable()        ## somebody else is here: func(situation, [how, line]) -> [how, line]. Before a guest Robin says things differently (src/goat/visitors)
 
 
 func _init(of: Human) -> void:
@@ -406,6 +407,7 @@ func one_of(list: Array) -> StringName:
 ## Says a line that fits the situation and the feelings. Returns the seconds that it takes.
 func speak(situation: StringName) -> float:
 	var l := MindWords.pick(situation, cross(), love, cat_name)
+	if company.is_valid(): l = company.call(situation, l)
 	return human.say(l[1], l[0])
 
 

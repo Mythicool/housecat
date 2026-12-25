@@ -93,6 +93,7 @@ const LINES := {
 	# --- situations
 	"+eyes": ["you looked Robin in the eye", "eye contact was made", "without blinking", "a statement", "you both knew it would happen", "who blinks, sweeps", "power move"],
 	"+slow": ["slowly. on purpose", "one centimetre at a time", "nobody can prove intent", "patience is a skill", "the long goodbye"],
+	"+guest": ["in front of the guest", "company has seen it", "now two people know", "Robin smiles. Robin does not smile", "the guest will tell everybody", "best behaviour, almost"],
 	"+seen": ["there was a witness", "Robin saw that", "in front of everyone", "act surprised", "look at the plant. blame the plant"],
 	"+zoom": ["you cannot steer at this speed", "collateral", "it was in the racing line", "too fast to feel sorry", "brakes: theoretical"],
 	"+chain": ["and another one", "while you are at it", "you are on a roll", "it is a series now", "domino", "do not stop now"],

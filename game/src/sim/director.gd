@@ -12,7 +12,7 @@ const DAY := [
 const SPECIAL := {
 	&"snow_storm": [8.0, 13.0, 6.0, "The sky is falling. In small pieces."], &"fly": [9.0, 15.0, 3.0, "A fly. Finally someone with ambition."], &"power_cut": [17.2, 20.0, 1.2, "Someone has switched off the evening. You see fine."],
 	&"big_parcel": [13.8, 14.4, 0.3, "A big box! There was something in it. Who cares."],
-	&"guest": [15.0, 17.0, 1.5, "Someone else is here. They smell of dog."], &"plumber": [9.5, 11.0, 1.0, "A man lies under your sink. You help."], &"bath_day": [10.0, 16.0, 0.4, "Robin has filled the tub. Robin is looking at you."],
+	&"guest": [15.0, 17.0, 1.5, "Someone else is here. They smell of dog."], &"plumber": [9.5, 11.0, 1.0, "The bell. A man with a red box. He smells of pipes."], &"bath_day": [10.0, 16.0, 0.4, "Robin has filled the tub. Robin is looking at you."],
 	&"vet": [9.0, 10.0, 1.5, "The box with the door is out. You do not live here any more."], &"baking": [15.0, 17.0, 1.2, "It smells of butter. You love butter. You have always loved Robin."],
 }
 

@@ -63,6 +63,7 @@ const LIST := {
 	&"paper_bag": [0.07, "paper", "box", 0.0, 2, 0.45, 0.04, ""], &"baguette": [0.24, "fabric", "roll", 0.0, 6, 0.65, 0.05, "c"],
 	&"plunger": [0.34, "plastic", "hull", 0.0, 6, 0.70, 0.05, "c"],          # looks: src/goat/roll/plunger_shape.gd
 	&"pet_cam": [0.13, "plastic", "hull", 0.0, 6, 0.42, 0.14, "c"],          # looks: src/goat/replay/cam_shape.gd
+	&"pipe_wrench": [0.55, "metal", "hull", 0.0, 8, 0.45, 0.10, "c"], &"toolbox": [4.2, "metal", "box", 0.0, 10, 0.50, 0.04, ""],          # looks: src/goat/visitors/tools_shape.gd
 	&"snow_head": [3.0, "snow", "ball", 0.0, 2, 0.45, 0.03, ""], &"carrot": [0.06, "plant", "roll", 0.0, 2, 0.55, 0.10, "c"],          # looks: src/goat/porch/snow_shapes.gd
 }
 const OTHER := [-300.0, "plastic", "box", 0.0, 2, 0.45, 0.10, ""]
