@@ -211,14 +211,15 @@ func _step_aside(dt: float) -> void:
 		var to := home + clear_of(Rect2(home, s.size).grow(16.0), STICKER_WAYS, before)
 		s.position = s.position.lerp(to, share)
 		before.append(Rect2(to, s.size))
-	for p: Paper in [_note, _new_paper]:
+	if not is_instance_valid(_new_paper): _new_paper = null
+	for p: Variant in [_note, _new_paper]:
 		if is_instance_valid(p) and p.has_meta(&"home"): p.position = p.position.lerp(p.get_meta(&"home") + clear_of(Rect2(p.get_meta(&"home"), p.size), [Vector2.LEFT, Vector2.UP]), share)
 
 
 ## Where the next paper of the column at the left begins: below the wish and the notice.
 func column_y(but: Paper = null) -> float:
 	var y := 34.0
-	for p: Paper in [_note, _new_paper]: if is_instance_valid(p) and p != but and not p.is_queued_for_deletion(): y = maxf(y, p.get_meta(&"home", p.position).y + p.size.y * p.scale.y + 22.0)
+	for p: Variant in [_note, _new_paper]: if is_instance_valid(p) and p != but and not p.is_queued_for_deletion(): y = maxf(y, p.get_meta(&"home", p.position).y + p.size.y * p.scale.y + 22.0)
 	return y
 
 
