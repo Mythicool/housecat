@@ -481,7 +481,7 @@ func _save() -> void:
 
 
 func physics_cost() -> float:
-	var total := 0
+	var all: Array[int] = []
 	var nodes: Array[Node] = [cp, CopyScenes.me, CatBoss.me, TypingCat.now]
 	# TypingCat owns VideoCall.tick; measuring it separately would count the call twice.
 	for batch in 12:
@@ -490,8 +490,9 @@ func physics_cost() -> float:
 		for i in 20:
 			for node: Node in nodes:
 				if node and node.is_physics_processing(): node.call(&"_physics_process", 1.0 / 60.0)
-		total += Time.get_ticks_usec() - t0
-	return total / 240000.0
+		all.append(Time.get_ticks_usec() - t0)
+	all.sort()                                   # the middle one: other programs on this computer push single ones up
+	return all[all.size() / 2] / 20000.0
 
 
 func _cost() -> void:

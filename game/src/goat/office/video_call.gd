@@ -80,6 +80,7 @@ var _key_light: StandardMaterial3D
 var _tried := false              ## Robin has spoken while nobody could hear it
 var _going := 0.0
 var _tick := 0.0
+var _doze := 0.0
 var _nr := 0                     ## what was planned in the last call does not happen in this one
 
 
@@ -344,6 +345,10 @@ func _wait_for_a_call(dt: float) -> void:
 		_tell("ring", smoothstep(0.0, 0.4, ringing) * smoothstep(RINGS, RINGS - 0.5, ringing))
 		_key_light.emission_energy_multiplier = 0.2 + 0.9 * absf(sin(ringing * 4.5)) if ringing > 0.0 else 0.02
 		return
+	_doze += dt
+	if _doze < 0.25: return                      # nobody calls: four looks a second are enough
+	dt = _doze
+	_doze = 0.0
 	var cat := World.cat as Cat
 	if cat == null or not _in_office(cat.global_position): return
 	_ring_in -= dt
