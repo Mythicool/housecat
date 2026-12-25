@@ -110,10 +110,8 @@ static func _stone(k: Kit, root: Node3D) -> void:
 static func _sink(k: Kit, root: Node3D) -> void:
 	var at := Vector3(SINK, 0.655, 0.354)
 	P.loft(k, Vector2(0.798, 0.532), 0.016, [[-0.012, 0.0], [0.0, 0.004], [0.0, 0.252], [-0.027, 0.254], [-0.030, 0.235], [-0.038, 0.050], [-0.062, 0.026], [-0.16, 0.022], [-0.235, 0.020]], at, P.m(k, &"porcelain"), 0.007, 5, true, Vector2(-0.03, 0.05))
-	k.lathe([[0.0, 0.0], [0.043, 0.0], [0.043, 0.0025], [0.036, 0.003], [0.030, -0.003], [0.0, -0.004]], at + Vector3(0, 0.0205, 0), P.m(k, &"chrome"), 0.0008, 24)
-	for i in 6:
-		var w := TAU * i / 6.0
-		k.cylinder(0.0045, 0.0006, at + Vector3(cos(w) * 0.017, 0.0168, sin(w) * 0.017), P.dark(k), 0.0)
+	_apron(k, at)
+	_strainer(k, at + Vector3(0, 0.0205, 0))
 	var f := P.NORTH
 	var gi := Mats.color("porcelain")
 	P.solid(root, f, at + Vector3(-0.399, 0.0, -0.266), at + Vector3(0.399, 0.022, 0.266), &"ceramic", gi)
@@ -128,17 +126,50 @@ static func _sink(k: Kit, root: Node3D) -> void:
 		for w: float in [0.35, 0.35 + PI * 0.5]:
 			var d := Vector3(cos(w), 0, sin(w)) * 0.031
 			k.rod(c + Vector3(0, 0.103, 0) - d, c + Vector3(0, 0.103, 0) + d, [0.0052, 0.0052], P.brass(k), 2)
-		k.sphere(Vector3(0.0095, 0.006, 0.0095), c + Vector3(0, 0.109, 0), P.m(k, &"porcelain"), 12)
+		# Porcelain index buttons in turned brass collars.
+		k.lathe([[0.009, 0.097], [0.012, 0.101], [0.012, 0.111], [0.010, 0.114], [0.0, 0.114]], c, P.brass(k), 0.001, 18)
+		k.cylinder(0.009, 0.0018, c + Vector3(0, 0.114, 0), P.m(k, &"porcelain"), 0.0005)
+		var enamel := Color(0.74, 0.19, 0.095) if s < 0 else Color(0.13, 0.32, 0.61)
+		k.cylinder(0.0044, 0.0007, c + Vector3(0, 0.1152, 0), P.m(k, &"gloss", enamel), 0.0002)
 	k.rod(Vector3(SINK - 0.095, TOP + 0.067, z), Vector3(SINK + 0.095, TOP + 0.067, z), 0.0105, P.brass(k), 0)
 	k.lathe([[0.0, 0.050], [0.0175, 0.050], [0.0175, 0.090], [0.013, 0.096], [0.0, 0.096]], Vector3(SINK, TOP, z), P.brass(k), 0.002, 20)
 	var y := TOP + 0.09
 	k.tube([Vector3(SINK, y, z), Vector3(SINK, y + 0.12, z), Vector3(SINK, y + 0.205, z + 0.012), Vector3(SINK, y + 0.253, z + 0.065), Vector3(SINK, y + 0.258, z + 0.120), Vector3(SINK, y + 0.225, z + 0.172),
 		Vector3(SINK, y + 0.165, z + 0.190), Vector3(SINK, y + 0.125, z + 0.192)], [0.0118, 0.0112, 0.0112, 0.0110, 0.0108, 0.0106, 0.0106, 0.0112], P.HERE, P.brass(k), true, 1, 14)
-	k.cylinder(0.0085, 0.001, Vector3(SINK, y + 0.1235, z + 0.192), P.dark(k), 0.0)
+	# Keep the underside of the aerator at KitchenLife.SPOUT so the stream meets its mouth.
+	var mouth := Vector3(SINK, TOP + 0.212, z + 0.192)
+	k.lathe([[0.008, 0.002], [0.008, 0.0], [0.014, 0.0], [0.014, 0.005], [0.013, 0.006],
+		[0.013, 0.016], [0.014, 0.017], [0.014, 0.020], [0.010, 0.022]], mouth, P.brass(k), 0.0006, 20)
+	k.cylinder(0.0085, 0.001, mouth + Vector3(0, 0.0006, 0), P.dark(k), 0.0)
 	P.solid(root, f, Vector3(SINK - 0.012, TOP, z - 0.012), Vector3(SINK + 0.012, TOP + 0.33, z + 0.012), &"metal")
 	# drain pipe with its bend, seen when the doors stand open
 	k.tube([at + Vector3(0, 0.0, 0), at + Vector3(0, -0.10, 0), at + Vector3(0, -0.18, 0.0), at + Vector3(0.03, -0.215, 0), at + Vector3(0.07, -0.19, 0), at + Vector3(0.075, -0.14, 0), at + Vector3(0.075, -0.13, -0.10), at + Vector3(0.075, -0.13, -0.33)],
 		0.021, P.HERE, P.m(k, &"plastic", Color(0.86, 0.86, 0.84)), true, 0, 12)
+	for joint: Transform3D in [Kit.put(0, -0.082, 0), Kit.put(0.075, -0.13, -0.15, 0, 90)]:
+		k.lathe([[0.020,-0.013], [0.027,-0.012], [0.030,-0.009], [0.030,0.009], [0.027,0.012], [0.020,0.013]],
+			Transform3D(Basis.IDENTITY, at) * joint, P.m(k, &"plastic", Color(0.77, 0.77, 0.75)), 0.001, 10)
+
+
+## A moulded fireclay apron. Each rib rolls back into the flat glaze above and below.
+static func _apron(k: Kit, at: Vector3) -> void:
+	var count := 19
+	var flutes := func(u: float, v: float) -> Vector3:
+		var side := smoothstep(0.0, 0.012, minf(u, 1.0 - u))
+		var end := smoothstep(0.0, 0.075, minf(v, 1.0 - v))
+		var ridge := pow(absf(sin(PI * count * u)), 0.76)
+		var depth := (0.0018 + ridge * 0.0065) * side * end
+		return Vector3((u - 0.5) * 0.754, 0.235 - v * 0.222, 0.265 + depth)
+	k.sheet(count * 8, 18, flutes, at, P.m(k, &"porcelain"), Vector2(0.754, 0.222))
+
+
+## Open slots between the metal spokes. The bottom of the basket sits above the solid basin floor.
+static func _strainer(k: Kit, at: Vector3) -> void:
+	k.lathe([[0.043,-0.001], [0.043,0.0025], [0.036,0.003], [0.032,0.002], [0.030,0.001], [0.030,0.0]], at, P.m(k, &"chrome"), 0.0006, 36)
+	k.cylinder(0.031, 0.0009, at + Vector3(0, 0.0005, 0), P.dark(k), 0.0)
+	for i in 16:
+		var turn := Transform3D(Basis(Vector3.UP, TAU * i / 16.0), at)
+		k.box(Vector3(0.0042, 0.0011, 0.021), turn * Kit.put(0, 0.00145, 0.0215), P.m(k, &"brushed_metal"), 0.0)
+	k.lathe([[0.013,0.0], [0.013,0.0022], [0.006,0.0022], [0.005,0.007], [0.007,0.008], [0.007,0.010], [0.0,0.011]], at, P.m(k, &"chrome"), 0.0005, 20)
 
 
 ## White tiles between the stone and the cupboards. The pattern runs on around the corner.

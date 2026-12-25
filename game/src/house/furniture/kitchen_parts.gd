@@ -10,6 +10,7 @@ const FACE := 0.555              ## front of the carcass, the fronts lie on it
 const THICK := 0.020             ## of the fronts
 const KICK := 0.10               ## free height below the fronts
 const RAIL := 0.056              ## width of the frame of a shaker front
+const RECESS := 0.0095           ## depth of the panel below the rails
 const NORTH := Transform3D(Basis.IDENTITY, Vector3(0, 0, -5.0))                                                          ## x is the x of the house
 const WEST := Transform3D(Basis(Vector3(0, 0, -1), Vector3(0, 1, 0), Vector3(1, 0, 0)), Vector3(-6.6, 0, -3.545))        ## x counts from the south end of the run to the corner
 
@@ -148,24 +149,46 @@ static func front(k: Kit, x: float, y: float, w: float, h: float, z: float, mat:
 	if flat:
 		k.box(Vector3(w, h, THICK), Vector3(x + w * 0.5, y + h * 0.5, z + THICK * 0.5), mat, 0.0026)
 		return
-	k.trim([[0.0, 0.0], [0.0, THICK], [-RAIL, THICK], [-RAIL, THICK - 0.0095]], [Vector3(x, y, z), Vector3(x + w, y, z), Vector3(x + w, y + h, z), Vector3(x, y + h, z)], Vector3.BACK, mat, true, 0.0018)
-	k.box(Vector3(w - 0.001, h - 0.001, THICK - 0.0095), Vector3(x + w * 0.5, y + h * 0.5, z + (THICK - 0.0095) * 0.5), mat, 0.0)
+	# A small bead inside the rail catches the window. A dark joint separates it from the floating panel.
+	var path := [Vector3(x, y, z), Vector3(x + w, y, z), Vector3(x + w, y + h, z), Vector3(x, y + h, z)]
+	var panel := THICK - RECESS
+	var paint_color := k.tint
+	k.trim([[0.0, 0.0], [0.0, THICK], [0.009 - RAIL, THICK], [0.009 - RAIL, THICK - 0.0035],
+		[0.006 - RAIL, THICK - 0.0035], [0.004 - RAIL, THICK - 0.002], [0.001 - RAIL, THICK - 0.003],
+		[-RAIL, THICK - 0.006], [-RAIL, panel]], path, Vector3.BACK, mat, true, 0.0012)
+	k.tint = paint_color.darkened(0.34)
+	k.trim([[-RAIL, panel + 0.0006], [-RAIL - 0.0028, panel + 0.0006], [-RAIL - 0.0028, panel - 0.0002]], path, Vector3.BACK, mat, true, 0.0)
+	k.tint = paint_color.darkened(0.045)
+	k.box(Vector3(w - 0.001, h - 0.001, panel), Vector3(x + w * 0.5, y + h * 0.5, z + panel * 0.5), mat, 0.0)
+	k.tint = paint_color
 
 
 ## A handle like half a shell, open below.
 static func cup(k: Kit, at: Vector3) -> void:
+	# The pressing sits on a tarnished backplate. The rolled lip is visible from the floor.
+	k.extrude(Kit.round_rect(0.114, 0.038, 0.014, 4), 0.0026, at + Vector3(0, 0, 0.0012), m(k, &"brass", Color(0.57, 0.48, 0.39)), 0.0009)
 	var mat := brass(k)
 	var shell := func(u: float, v: float) -> Vector3:
 		var s := u * 2.0 - 1.0
 		var e := pow(maxf(1.0 - s * s, 0.0), 0.33)
 		var a := v * PI * 0.5
-		return at + Vector3(s * 0.044, 0.031 * (cos(a) * e - 0.5), 0.0245 * e * sin(a) + 0.0006)
-	k.sheet(12, 5, shell, HERE, mat, Vector2(0.09, 0.05), 0.0014)
-	for s: float in [-1.0, 1.0]: k.sphere(Vector3(0.0032, 0.0032, 0.0016), at + Vector3(s * 0.0335, 0.0135, 0.0004), mat, 8)
+		return at + Vector3(s * 0.044, 0.031 * (cos(a) * e - 0.5), 0.0245 * e * sin(a) + 0.0020)
+	k.sheet(16, 6, shell, HERE, mat, Vector2(0.09, 0.05), 0.0014)
+	var lip := []
+	for i in 17: lip.append(shell.call(i / 16.0, 1.0))
+	k.tube(lip, 0.0016, HERE, mat, false, 0, 6)
+	for s: float in [-1.0, 1.0]:
+		var screw := at + Vector3(s * 0.047, 0, 0.0024)
+		k.sphere(Vector3(0.0039, 0.0039, 0.0017), screw, brass(k), 10)
+		k.box(Vector3(0.005, 0.0008, 0.0006), Transform3D(Basis(Vector3.BACK, s * 0.74), screw + Vector3(0, 0, 0.0015)), m(k, &"brass", Color(0.25, 0.21, 0.17)), 0.0)
 
 
 static func knob(k: Kit, at: Vector3) -> void:
-	k.lathe([[0.0, 0.0], [0.0095, 0.0], [0.0095, 0.002], [0.006, 0.0035], [0.0052, 0.011], [0.0125, 0.0165], [0.0155, 0.0225], [0.0130, 0.0275], [0.0, 0.0295]], Transform3D(OUT.basis, at), brass(k), 0.001, 14)
+	var face := Transform3D(OUT.basis, at)
+	k.lathe([[0.0, -0.0001], [0.0175, -0.0001], [0.0175, 0.002], [0.015, 0.003], [0.013, 0.0018], [0.0, 0.0018]], face, m(k, &"brass", Color(0.68, 0.60, 0.50)), 0.0006, 18)
+	k.lathe([[0.0, 0.001], [0.010, 0.001], [0.010, 0.003], [0.006, 0.0045], [0.0052, 0.011],
+		[0.0125, 0.0165], [0.016, 0.0205], [0.016, 0.024], [0.0145, 0.025], [0.013, 0.0245],
+		[0.011, 0.0275], [0.0, 0.0295]], face, brass(k), 0.001, 18)
 
 
 ## A bar on two posts. a and b lie on the front, out is how far the bar stands away from it.
@@ -216,7 +239,9 @@ static func drawer(root: Node3D, title: String, f: Transform3D, r: Rect2, z: flo
 	var w := r.size.x
 	var h := r.size.y
 	front(k, -w * 0.5, 0.0, w, h, 0.0, m(k, &"painted_wood", color), flat)
-	cup(k, Vector3(0, h * (0.52 if h < 0.2 else 0.76), THICK))
+	# Tall pull-out rack spans both rails. Wide drawer pulls screw into the recessed panel itself.
+	var mount := THICK if flat or w < RAIL * 2.0 + 0.120 else THICK - RECESS
+	cup(k, Vector3(0, h * (0.52 if h < 0.2 else 0.73), mount))
 	var inner := m(k, &"birch")
 	var bw := w - 0.075
 	var bh := minf(h - 0.045, 0.16)

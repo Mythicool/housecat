@@ -154,16 +154,17 @@ static func soap(k: Kit, tint := Color(0.53, 0.25, 0.055)) -> void:
 	k.lathe([[0, 0], [0.03, 0], [0.0375, 0.007], [0.0375, 0.119], [0.031, 0.138], [0.013, 0.15], [0.013, 0.164], [0.011, 0.164], [0.011, 0.149], [0.029, 0.136], [0.0355, 0.118], [0.0355, 0.008], [0, 0.004]], Kit.HERE, P.m(k, &"glass", tint), 0.001, 40)
 	k.cylinder(0.014, 0.012, Vector3(0, 0.155, 0), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)))
 	k.cylinder(0.004, 0.016, Vector3(0, 0.167, 0), P.m(k, &"chrome"))
-	k.slab(Vector3(0.023, 0.01, 0.052), 0.008, Vector3(0, 0.187, -0.01), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)), 0.002)
-	k.box(Vector3(0.014, 0.009, 0.01), Vector3(0, 0.192, -0.026), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)), 0.002)
-	k.cylinder(0.002, 0.002, Kit.put(0, 0.185, -0.032, 0, 90), P.m(k, &"black_metal"), 0.0002)
+	# The pump projects forward over the basin, clear of the sill behind the stem.
+	k.slab(Vector3(0.023, 0.01, 0.052), 0.008, Vector3(0, 0.187, -0.019), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)), 0.002)
+	k.box(Vector3(0.014, 0.009, 0.01), Vector3(0, 0.182, -0.038), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)), 0.002)
+	k.cylinder(0.002, 0.002, Vector3(0, 0.177, -0.038), P.m(k, &"black_metal"), 0.0002)
 	var label := func(u: float, v: float) -> Vector3:
 		var a: float = (u - 0.5) * 1.55
 		return Vector3(sin(a) * 0.0378, 0.108 - v * 0.062, -cos(a) * 0.0378)
 	k.sheet(16, 2, label, Kit.HERE, P.m(k, &"paper"), Vector2(0.058, 0.062), 0.00015)
 	for y: float in [0.071, 0.076, 0.094]:
 		k.box(Vector3(0.019 if y < 0.08 else 0.026, 0.001, 0.0003), Vector3(0, y, -0.0382), P.m(k, &"paper", Color(0.18, 0.19, 0.13)), 0.0001)
-	k.cylinder(0.009, 0.0035, Vector3(0, 0.1965, 0), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)))
+	k.cylinder(0.009, 0.0035, Vector3(0, 0.1915, -0.004), P.m(k, &"plastic", Color(0.018, 0.019, 0.018)))
 
 
 static func brush_cup(k: Kit, tint := Color(0.73, 0.59, 0.42)) -> void:
@@ -295,26 +296,57 @@ static func chair(k: Kit, wood := &"birch", tint := Color.WHITE) -> void:
 	k.extrude(seat, 0.036, Kit.put(0, 0.432, 0, 0, 90), P.m(k, wood, tint), 0.009)
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:
-			k.tube([Vector3(x * 0.197, 0.0015, z * 0.205), Vector3(x * 0.186, 0.055, z * 0.195), Vector3(x * 0.17, 0.17, z * 0.17), Vector3(x * 0.166, 0.212, z * 0.166), Vector3(x * 0.16, 0.24, z * 0.16), Vector3(x * 0.145, 0.395, z * 0.14), Vector3(x * 0.142, 0.431, z * 0.137)], [0.011, 0.014, 0.012, 0.019, 0.015, 0.019, 0.022], Kit.HERE, P.m(k, wood, tint), true, 1, 12)
-		k.tube([Vector3(x * 0.174, 0.18, -0.175), Vector3(x * 0.17, 0.18, 0.17)], [0.01, 0.01], Kit.HERE, P.m(k, wood, tint), false, 1, 8)
-	k.tube([Vector3(-0.17, 0.18, 0), Vector3(0.17, 0.18, 0)], 0.011, Kit.HERE, P.m(k, wood, tint), false, 1, 8)
+			# Broad shoulders take the stretcher tenons, narrower coves catch the sidelight.
+			var leg := []
+			for y: float in [0.004, 0.014, 0.033, 0.049, 0.060, 0.068, 0.076, 0.142, 0.151, 0.160, 0.201, 0.210, 0.220, 0.235, 0.30, 0.364, 0.377, 0.385, 0.393, 0.425]:
+				leg.append(Vector3(x * (0.197 - 0.13 * y), y, z * (0.205 - 0.16 * y)))
+			k.tube(leg, [0.011, 0.014, 0.015, 0.012, 0.011, 0.015, 0.011, 0.013, 0.018, 0.016, 0.017, 0.020, 0.016, 0.012, 0.017, 0.014, 0.021, 0.021, 0.017, 0.022],
+				Kit.HERE, P.m(k, wood, tint), false, 1, 12)
+			k.cylinder(0.011, 0.004, Vector3(x * 0.197, 0, z * 0.205), P.m(k, wood, tint.darkened(0.43)), 0.0005)
+		var beam := []
+		for z: float in [-0.176, -0.135, -0.125, -0.113, -0.04, 0.0, 0.04, 0.113, 0.125, 0.135, 0.176]:
+			beam.append(Vector3(x * 0.174, 0.18, z))
+		k.tube(beam, [0.009, 0.009, 0.013, 0.008, 0.010, 0.014, 0.010, 0.008, 0.013, 0.009, 0.009], Kit.HERE, P.m(k, wood, tint), false, 0, 8)
+	k.tube([Vector3(-0.174, 0.18, 0), Vector3(0.174, 0.18, 0)], 0.010, Kit.HERE, P.m(k, wood, tint), false, 0, 8)
 	var back := Kit.put(0, 0.442, 0.121, 0, 12)
 	for x: float in [-0.185, 0.185]:
-		k.tube([Vector3(x, 0, 0), Vector3(x, 0.2, 0), Vector3(x * 0.96, 0.424, 0)], [0.017, 0.014, 0.016], back, P.m(k, wood, tint), true, 1, 12)
-		k.sphere(0.016, back * Kit.put(x * 0.96, 0.424, 0), P.m(k, wood, tint), 20)
+		var post := []
+		for y: float in [0.0, 0.03, 0.04, 0.05, 0.18, 0.32, 0.343, 0.355, 0.366, 0.38, 0.424, 0.432, 0.438]:
+			post.append(Vector3(x * (1.0 - 0.094 * y), y, 0))
+		k.tube(post, [0.018, 0.017, 0.021, 0.015, 0.012, 0.016, 0.014, 0.019, 0.014, 0.018, 0.018, 0.014, 0.006], back, P.m(k, wood, tint), false, 1, 12)
+		k.cylinder(0.005, 0.037, back * Kit.put(x * 0.96, 0.406, -0.0185, 0, 90), P.m(k, wood, tint.darkened(0.27)), 0.0006)
 	for i in 6:
 		var x: float = (i - 2.5) * 0.049
-		k.tube([Vector3(x, 0.002, 0), Vector3(x * 0.94, 0.19, 0.001), Vector3(x * 0.88, 0.401, 0)], [0.0065, 0.005, 0.006], back, P.m(k, wood, tint), true, 1, 8)
+		# Seat the tenon halfway through the curved crest rail.
+		var top_z := 0.009 - 0.013 * (1.0 - pow(x * 0.88 / 0.195, 2.0))
+		var spindle := []
+		for y: float in [0.002, 0.044, 0.053, 0.062, 0.103, 0.14, 0.155, 0.17, 0.26, 0.34, 0.348, 0.355, 0.405]:
+			spindle.append(Vector3(x * (1.0 - 0.30 * y), y, top_z * y / 0.405))
+		k.tube(spindle, [0.008, 0.007, 0.010, 0.006, 0.011, 0.010, 0.007, 0.005, 0.005, 0.007, 0.010, 0.007, 0.007], back, P.m(k, wood, tint), false, 0, 8)
 	var rail := func(u: float, v: float) -> Vector3:
 		var x: float = (u - 0.5) * 0.39
-		return Vector3(x, 0.39 + v * 0.035 + 0.009 * (1.0 - pow(x / 0.195, 2.0)), -0.013 * (1.0 - pow(x / 0.195, 2.0)))
+		var arch := 1.0 - pow(x / 0.195, 2.0)
+		return Vector3(x, 0.386 + v * 0.037 + (0.008 + v * 0.004) * arch, -0.013 * arch)
 	k.sheet(24, 3, rail, back, P.m(k, wood, tint), Vector2(0.39, 0.035), 0.018)
+	var bead := []
+	for i in 21: bead.append(rail.call(0.04 + 0.92 * i / 20.0, 0.96) + Vector3(0, 0, 0.016))
+	k.tube(bead, 0.0038, back, P.m(k, wood, tint), false, 0, 7)
 
 
 static func table(k: Kit, tint := Color.WHITE) -> void:
 	var round_top := []
 	for i in 72: round_top.append(Vector2.from_angle(TAU * i / 72.0) * 0.46)
 	k.extrude(round_top, 0.032, Transform3D(P.FLAT.basis, Vector3(0, 0.729, 0)), P.m(k, &"oak", tint), 0.007)
+	# The underside is at eye level for a kitten. The curved apron ties into the mounting
+	# plate with short battens, leaving the overhang and the top of the table unchanged.
+	k.lathe([[0.372,0.714], [0.372,0.672], [0.376,0.668], [0.393,0.668], [0.396,0.671], [0.396,0.675],
+		[0.392,0.679], [0.392,0.705], [0.399,0.710], [0.399,0.714]], Kit.HERE, P.m(k, &"painted_wood"), 0.0, 64)
+	k.lathe([[0.079,0.696], [0.093,0.692], [0.172,0.692], [0.180,0.700], [0.180,0.714]], Kit.HERE, P.m(k, &"oak", tint.darkened(0.12)), 0.0, 40)
+	for i in 4:
+		var brace := Kit.put(0, 0, 0, i * 90 + 45)
+		k.box(Vector3(0.055, 0.020, 0.203), brace * Kit.put(0, 0.703, 0.276), P.m(k, &"oak", tint), 0.002)
+		for z: float in [0.205, 0.343]:
+			k.cylinder(0.005, 0.002, brace * Kit.put(0, 0.692, z), P.m(k, &"brass"), 0.0005)
 	for x: float in [-0.12, 0, 0.12]:
 		var half: float = sqrt(0.445 * 0.445 - x * x)
 		k.box(Vector3(0.00055, 0.00025, half * 2.0), Vector3(x, 0.7449, 0), P.m(k, &"paper", Color(0.27, 0.19, 0.1)), 0.00005)

@@ -7,8 +7,25 @@ const HALF := Plan.INNER * 0.5
 const ARCH_R := 0.22             ## round corners of the open passages
 const LIP := 0.011               ## round edge of plaster corners
 const CASING := 0.088            ## width of the wooden frame around doors and windows
-const SKIRT := [[0.0165, 0.0], [0.0165, 0.088], [0.0125, 0.096], [0.0125, 0.106], [0.006, 0.122], [0.0, 0.124]]
-const SHOE := [[0.032, 0.0], [0.0305, 0.009], [0.024, 0.016], [0.0165, 0.018]]          # quarter round where skirting and floor meet
+const SKIRT := [
+	[0.0, 0.0], [0.0165, 0.0], [0.0165, 0.077], [0.015, 0.081], [0.011, 0.083],
+	[0.011, 0.087], [0.016, 0.089], [0.016, 0.094], [0.010, 0.102], [0.009, 0.109],
+	[0.012, 0.113], [0.012, 0.119], [0.008, 0.124], [0.0, 0.124]
+]
+const SHOE := [[0.0165, 0.0], [0.032, 0.0], [0.0305, 0.009], [0.024, 0.016], [0.0165, 0.018]]          # quarter round where skirting and floor meet
+const PLINTH := [
+	[0.0, 0.0], [0.034, 0.0], [0.034, 0.016], [0.027, 0.023], [0.027, 0.124],
+	[0.025, 0.129], [0.030, 0.136], [0.030, 0.145], [0.026, 0.150], [0.0, 0.150]
+]
+const DADO := [
+	[0.0, 0.117], [0.001, 0.117], [0.001, 0.808], [0.009, 0.808], [0.011, 0.814],
+	[0.009, 0.819], [0.009, 0.848], [0.013, 0.857], [0.013, 0.864], [0.009, 0.868],
+	[0.014, 0.873], [0.014, 0.882], [0.011, 0.886], [0.0, 0.886]
+]
+const PANEL_BEAD := [
+	[0.023, 0.0], [0.023, 0.008], [0.021, 0.011], [0.016, 0.011], [0.014, 0.009],
+	[0.009, 0.010], [0.005, 0.014], [0.001, 0.012], [0.0, 0.0]
+]
 const CROWN := [[0.0, -0.078], [0.007, -0.078], [0.009, -0.066], [0.018, -0.058], [0.031, -0.038], [0.050, -0.020], [0.058, -0.012], [0.070, -0.009], [0.070, 0.0]]
 const FRAME := [[CASING, 0.0], [CASING, 0.020], [CASING - 0.012, 0.022], [CASING - 0.020, 0.0165], [0.022, 0.0135], [0.014, 0.016], [0.006, 0.0135], [0.004, 0.0]]
 
@@ -92,7 +109,7 @@ func _space(name: StringName) -> void:
 		if path.is_empty(): path.append(a)
 		for h: Array in hs:
 			if h[2].sill > 0.0: continue
-			var gap := 0.0 if h[2].kind == "arch" else CASING - 0.004
+			var gap := LIP if h[2].kind == "arch" else CASING - 0.004
 			path.append(a + d * (h[0] - gap))
 			runs.append(path)
 			path = [a + d * (h[1] + gap)]
@@ -109,11 +126,45 @@ func _space(name: StringName) -> void:
 		if pts.size() == 2 and pts[0].distance_to(pts[1]) < 0.01: continue
 		k.trim(SKIRT, pts, Vector3.UP, white, r.size() == m and runs.size() == 1)
 		k.trim(SHOE, pts, Vector3.UP, white, r.size() == m and runs.size() == 1)
+		if name == &"hall": _panelling(k, pts, white)
 	var top := []
 	for p in ring: top.append(Vector3(p.x, Plan.CEIL, p.y))
 	k.trim(CROWN, top, Vector3.UP, white, true)
 	var node := k.build(root, "Shell_" + name)
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF      # thick boxes throw the shadow instead (_solids), so no light can slip through a corner
+
+
+## The hall and entry share one painted dado. The rail returns at each
+## opening and stays within the 15 mm gap behind the coat rack and console.
+static func _panelling(k: Kit, pts: Array, white: Material) -> void:
+	k.tint = Color("c0cabc")
+	k.trim(DADO, pts, Vector3.UP, white)
+	k.tint = Color("d2d9ca")
+	for i in pts.size() - 1:
+		var a: Vector3 = pts[i]
+		var b: Vector3 = pts[i + 1]
+		var length := a.distance_to(b)
+		if length < 0.32: continue
+		var along := (b - a) / length
+		var normal := along.cross(Vector3.UP)
+		# The open chest lid folds almost flat against the wall. Leave the
+		# backing smooth there and distribute the fields on either side.
+		var chest := HallParts.CHEST.origin - a
+		var spans := [Vector2(0.0, length)]
+		var x := chest.dot(along)
+		if absf(chest.dot(normal)) < 0.03 and x > 0.38 and x < length - 0.38:
+			spans = [Vector2(0.0, x - 0.38), Vector2(x + 0.38, length)]
+		for span: Vector2 in spans:
+			var run := span.y - span.x
+			if run < 0.32: continue
+			var count := maxi(1, roundi(run / 0.57))
+			for j in count:
+				var left := a + along * (span.x + run * j / count + 0.067)
+				var right := a + along * (span.x + run * (j + 1) / count - 0.067)
+				var low := Vector3.UP * 0.198
+				var high := Vector3.UP * 0.738
+				k.trim(PANEL_BEAD, [right + low, right + high, left + high, left + low], normal, white, true, 0.0)
+	k.tint = Color.WHITE
 
 
 static func _turn(ring: PackedVector2Array, i: int) -> float:
@@ -348,6 +399,15 @@ func _jamb(k: Kit, o: Dictionary, f: Transform3D, mat: Material) -> void:
 ## Moulded frame around an opening, on the face of the wall that looks along +z of f.
 static func casing(k: Kit, f: Transform3D, w: float, sill: float, head: float, face: float, mat: Material) -> void:
 	var x := w * 0.5
+	if is_zero_approx(sill):
+		# The shoe projects farther than the casing. A wider block at the
+		# foot of each upright lets both skirtings finish against wood.
+		# Sink the cut end into the block by 1 mm. The 2 mm reveal on the
+		# opening side keeps the end face clear of the threshold board.
+		sill = 0.149
+		for s: float in [-1.0, 1.0]:
+			var mid := s * (x + 0.047)
+			k.trim(PLINTH, [f * Vector3(mid - 0.045, 0, face), f * Vector3(mid + 0.045, 0, face)], Vector3.UP, mat)
 	var pts := []
 	for p: Vector2 in [Vector2(x, sill), Vector2(x, head), Vector2(-x, head), Vector2(-x, sill)]: pts.append(f * Vector3(p.x, p.y, face))
 	k.trim(FRAME, pts, f.basis.z, mat)

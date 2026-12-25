@@ -26,12 +26,20 @@ static func window(root: Node3D, name: StringName, o: Dictionary) -> void:
 	for i in n:
 		var c := Vector3(-w * 0.5 + e + iw * (i + 0.5), e + ih * 0.5, FRAME_Z + 0.012)
 		_sash(k, root, c, Vector2(iw - 0.004, ih - 0.004), 0.044, white, maxi(1, roundi(iw / 0.44)), maxi(1, roundi(ih / 0.52)), milk)
-	# handle in the middle, at a height for hands
+	# Mortised hinges leave only the knuckles and ends of the pins exposed.
 	var brass := Mats.of("brass", Color(0.94, 0.90, 0.84))
-	var hx := 0.0 if n == 2 else w * 0.5 - e - 0.022
+	for i in n:
+		var x := (w * 0.5 - e) * (-1.0 if i == 0 else 1.0)
+		for y: float in [e + 0.16, h - e - 0.16]:
+			k.lathe(HINGE, Vector3(x, y, FRAME_Z + 0.040), brass, 0.0, 8)
+	var hx := 0.022 if n == 2 else w * 0.5 - e - 0.022
 	var hy := clampf(1.25 - o.sill, 0.18, h * 0.5)
-	k.slab(Vector3(0.024, 0.006, 0.115), 0.010, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(hx + (0.022 if n == 2 else 0.0), hy, FRAME_Z + 0.036)), brass, 0.0015)
-	k.tube([Vector3(hx + (0.022 if n == 2 else 0.0), hy, FRAME_Z + 0.036), Vector3(hx + (0.022 if n == 2 else 0.0), hy, FRAME_Z + 0.062), Vector3(hx + (0.022 if n == 2 else 0.0), hy - 0.03, FRAME_Z + 0.070), Vector3(hx + (0.022 if n == 2 else 0.0), hy - 0.115, FRAME_Z + 0.066)], [0.0075, 0.0075, 0.0072, 0.0058], Kit.HERE, brass, true, 2)
+	var latch := Kit.put(hx, hy, FRAME_Z + 0.036)
+	k.slab(Vector3(0.026, 0.006, 0.115), 0.010, latch * Kit.put(0, 0, 0, 0, 90), brass, 0.0015)
+	for y: float in [-0.044, 0.044]:
+		k.lathe([[0.0038, 0.0], [0.0034, 0.001], [0, 0.0016]], latch * Kit.put(0, y, 0.0028, 0, 90), brass, 0.0, 8)
+	k.lathe([[0.012, 0.002], [0.012, 0.006], [0.009, 0.008], [0.008, 0.012], [0.006, 0.012]], latch * Kit.put(0, 0, 0, 0, 90), brass, 0.0006, 12)
+	k.tube([Vector3(0, 0, 0.008), Vector3(0, 0, 0.026), Vector3(0, -0.03, 0.034), Vector3(0, -0.09, 0.031), Vector3(0, -0.113, 0.032)], [0.0075, 0.0075, 0.0072, 0.0058, 0.008], latch, brass, true, 2)
 	_sill(k, w, white)
 	# stone sill outside with a cushion of snow
 	k.box(Vector3(w + 0.10, 0.05, 0.17), Transform3D(Basis(Vector3.RIGHT, 0.10), Vector3(0, -0.018, -0.265)), Mats.of("marble", Color(0.72, 0.71, 0.69)), 0.006)
@@ -45,6 +53,10 @@ static func window(root: Node3D, name: StringName, o: Dictionary) -> void:
 	Kit.solid(root, Vector3(w, h, 0.03), f * Kit.put(0, o.sill + h * 0.5, FRAME_Z), &"glass", null, World.L_WORLD).name = "Glass_" + name
 
 const HERE := Transform3D.IDENTITY
+const HINGE := [
+	[0, -0.039], [0.005, -0.038], [0.007, -0.035], [0.007, -0.002],
+	[0.005, 0.0], [0.007, 0.002], [0.007, 0.035], [0.008, 0.036], [0.008, 0.038], [0, 0.039]
+]
 
 
 ## Boards that cover the wall inside of the hole.
@@ -62,8 +74,12 @@ static func _sill(k: Kit, w: float, mat: Material) -> void:
 	var out := [Vector2(-x + 0.002, 0.13), Vector2(-x + 0.002, 0.0), Vector2(-x - over, 0.0), Vector2(-x - over, -SILL_OUT + 0.012), Vector2(-x - over + 0.012, -SILL_OUT), Vector2(x + over - 0.012, -SILL_OUT), Vector2(x + over, -SILL_OUT + 0.012), Vector2(x + over, 0.0), Vector2(x - 0.002, 0.0), Vector2(x - 0.002, 0.13)]
 	k.extrude(out, 0.030, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(0, -0.007, 0)), mat, 0.007)
 
-	# apron under the board
-	k.trim([[0.0, 0.0], [0.0, 0.012], [0.058, 0.016], [0.064, 0.013], [0.066, 0.0]], [Vector3(-x - Shell.CASING, -0.022, 0.0), Vector3(x + Shell.CASING, -0.022, 0.0)], Vector3(0, 0, 1), mat)
+	# The apron runs left to right, so the first coordinate points down.
+	# Walk the profile from the foot up for the moulding to face the room.
+	k.trim([[0.077, 0.0], [0.077, 0.011], [0.074, 0.015], [0.069, 0.016],
+			[0.065, 0.012], [0.058, 0.014], [0.022, 0.014], [0.021, 0.018],
+			[0.014, 0.019], [0.005, 0.028], [0.0, 0.028], [0.0, 0.0]],
+			[Vector3(-x - Shell.CASING, -0.022, 0.0), Vector3(x + Shell.CASING, -0.022, 0.0)], Vector3.BACK, mat)
 
 
 ## One frame with bars and a pane of glass per field.
@@ -80,6 +96,18 @@ static func _sash(k: Kit, root: Node3D, c: Vector3, size: Vector2, rail: float, 
 	for i in cols: for j in rows:
 		var p := mid + Vector3(-gw * 0.5 + gw * (i + 0.5) / cols, -gh * 0.5 + gh * (j + 0.5) / rows, 0)
 		pane(root, k.frame * Transform3D(Basis.IDENTITY, p), Vector2(gw / cols, gh / rows), milk)
+		# Bars straddle the boundary of two panes. Fit a mitred bead to the
+		# exposed opening, allowing half the bar width on internal edges.
+		var left := p.x - gw * 0.5 / cols + (0.0105 if i > 0 else 0.0)
+		var right := p.x + gw * 0.5 / cols - (0.0105 if i < cols - 1 else 0.0)
+		var low := p.y - gh * 0.5 / rows + (0.0105 if j > 0 else 0.0)
+		var high := p.y + gh * 0.5 / rows - (0.0105 if j < rows - 1 else 0.0)
+		var rim := [Vector3(right, low, p.z), Vector3(right, high, p.z), Vector3(left, high, p.z), Vector3(left, low, p.z)]
+		k.trim([[0.003, 0.011], [-0.002, 0.011], [-0.007, 0.006], [-0.007, 0.002]], rim, Vector3.BACK, mat, true, 0.0)
+		# A narrow putty line seats the glass. Vertex tint keeps it in the same surface.
+		k.tint = Color("998d7b")
+		k.trim([[-0.007, 0.002], [-0.010, 0.0015], [-0.010, -0.001]], rim, Vector3.BACK, mat, true, 0.0)
+		k.tint = Color.WHITE
 
 
 ## A sheet of window glass, the garden behind it at -z. UV: metres from the lower left corner, UV2: size of the pane, so the frost knows where the corners are.

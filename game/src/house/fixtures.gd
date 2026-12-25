@@ -27,15 +27,48 @@ static func radiators(root: Node3D) -> void:
 		var steel := Mats.of("chrome")
 		var brass := Mats.of("brass")
 		for z: float in [-0.036, 0.036]: k.rod(Vector3(-x + 0.01, 0.135, z), Vector3(x - 0.01, 0.135, z), 0.008, paint)
-		# valve and pipes that go into the floor
+		# Put the wall stay through a gap and cast feet under the second rib
+		# from each end. The centre sections stay clear of the floor.
+		var stay_x := 0.0 if n % 2 == 0 else step * 0.5
+		k.lathe([[0.020, 0.0], [0.020, 0.015], [0.017, 0.018], [0.006, 0.022], [0.006, 0.111]],
+				Kit.put(stay_x, size.y - 0.045, 0.11, 0, -90), paint, 0.0, 10)
 		for s: float in [-1.0, 1.0]:
-			k.tube([Vector3(s * x, 0.125, 0), Vector3(s * (x + 0.045), 0.125, 0), Vector3(s * (x + 0.060), 0.110, 0), Vector3(s * (x + 0.060), -0.01, 0)], 0.0095, Kit.HERE, paint, true, 0)
-			k.lathe([[0.0095, 0.0], [0.026, 0.0], [0.024, 0.006], [0.0095, 0.010]], Vector3(s * (x + 0.060), 0.0, 0), steel, 0.001)
-		k.lathe([[0.0, 0.0], [0.015, 0.0], [0.015, 0.018], [0.010, 0.022], [0.010, 0.032], [0.021, 0.034], [0.022, 0.060], [0.018, 0.066], [0.0, 0.067]], Vector3(x + 0.060, 0.122, 0), brass, 0.0015)
+			for z: float in [-0.036, 0.036]:
+				k.lathe([[0.020, 0.0], [0.020, 0.006], [0.017, 0.010], [0.012, 0.019],
+						[0.010, 0.042], [0.013, 0.070], [0.018, 0.090], [0.017, 0.111]],
+						Vector3(s * (x - step * 1.5), 0, z), paint, 0.0, 10)
+			_radiator_end(k, s, x, size.y, paint, steel, brass)
 		k.build(root, "Pipes_" + room)
 		var body := Kit.solid(root, Vector3(n * step + 0.02, size.y, 0.15), f * Kit.put(0, size.y * 0.5, -0.11), &"metal", Color(0.9, 0.89, 0.87), World.L_FURNITURE)
 		body.name = "Warm_" + room
 		body.set_meta("warm", 1.0)
+
+
+static func _radiator_end(k: Kit, side: float, end: float, h: float, paint: Material, steel: Material, brass: Material) -> void:
+	var plug := Kit.put(side * end, h - 0.045, 0, 0, 0, -90 * side)
+	k.lathe([[0.018, -0.002], [0.021, 0.001], [0.021, 0.006], [0.015, 0.009], [0.0, 0.009]], plug, paint, 0.0, 12)
+	if side < 0.0:
+		k.lathe([[0.009, 0.008], [0.009, 0.014], [0.006, 0.015], [0.006, 0.022], [0.0, 0.022]], plug, brass, 0.0, 6)
+	# The pipe rises through an escutcheon, then turns into the lower hub.
+	var x := side * (end + 0.060)
+	k.tube([Vector3(side * end, 0.120, 0), Vector3(x - side * 0.015, 0.120, 0),
+			Vector3(x, 0.105, 0), Vector3(x, -0.01, 0)], 0.0095, Kit.HERE, paint, true, 0)
+	k.lathe([[0.0095, 0.0], [0.026, 0.0], [0.024, 0.006], [0.0095, 0.010]], Vector3(x, 0, 0), steel, 0.001)
+	var union := Kit.put(side * end, 0.120, 0, 0, 0, -90 * side)
+	k.lathe([[0.016, 0.0], [0.018, 0.002], [0.018, 0.013], [0.013, 0.015],
+			[0.013, 0.018], [0.016, 0.019], [0.016, 0.029], [0.009, 0.032]], union, brass, 0.0, 6)
+	k.lathe([[0.009, 0.074], [0.015, 0.076], [0.015, 0.088], [0.009, 0.090]], Vector3(x, 0, 0), steel, 0.0, 6)
+	if side < 0.0: return
+	k.lathe([[0.009, 0.090], [0.011, 0.093], [0.016, 0.108], [0.015, 0.132], [0.010, 0.139],
+			[0.012, 0.142], [0.012, 0.146], [0.008, 0.148], [0.008, 0.161]], Vector3(x, 0, 0), brass, 0.0, 12)
+	# Scalloped enamel grip and retaining nut, using the existing paint and brass.
+	var grip := []
+	for i in 24:
+		grip.append(Vector2.from_angle(TAU * i / 24.0) * (0.019 if i % 3 == 0 else 0.023))
+	k.tint = Color("4a3932")
+	k.extrude(grip, 0.023, Kit.put(x, 0.170, 0, 0, -90), paint, 0.002)
+	k.tint = Color.WHITE
+	k.lathe([[0.008, 0.181], [0.008, 0.184], [0.006, 0.186], [0.0, 0.186]], Vector3(x, 0, 0), brass, 0.0, 6)
 
 
 static func _section(k: Kit, h: float, mat: Material) -> void:

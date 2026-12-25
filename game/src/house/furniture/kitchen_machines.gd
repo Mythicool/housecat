@@ -187,6 +187,11 @@ static func fridge(root: Node3D) -> void:
 	k.slab(Vector3(FW - 0.004, 0.055, FD), 0.03, Vector3(0, 0.0725, FD * 0.5), P.enamel(k), 0.003)
 	P.board(k, Vector3(-iw, SPLIT - 0.030, WALL), Vector3(iw, SPLIT + 0.030, FD), P.enamel(k), 0.002)
 	P.board(k, Vector3(-hw + 0.02, 0.012, FD - 0.05), Vector3(hw - 0.02, 0.050, FD - 0.03), P.dark(k), 0.0)
+	# The grille is recessed under the sweep of the door; its vanes tilt down to the floor.
+	for row in 4:
+		k.box(Vector3(FW - 0.046, 0.003, 0.019), Kit.put(0, 0.017 + row * 0.009, FD - 0.021, 0, 12), P.m(k, &"plastic", Color(0.39, 0.37, 0.34)), 0.0007)
+	for x: float in [-0.32, -0.107, 0.107, 0.32]:
+		k.box(Vector3(0.008, 0.039, 0.020), Vector3(x, 0.031, FD - 0.021), P.m(k, &"plastic", Color(0.45, 0.43, 0.39)), 0.001)
 	for s: float in [-1.0, 1.0]:
 		for z: float in [0.07, FD - 0.07]: k.cylinder(0.018, 0.046, Vector3(s * (hw - 0.06), 0, z), P.dark(k))
 	k.box(Vector3(0.03, 0.014, 0.05), Vector3(-hw + 0.04, FH + 0.006, FD + 0.01), P.m(k, &"chrome"), 0.003)
@@ -233,6 +238,26 @@ static func _fridge_door(root: Node3D, f: Transform3D, title: String, y0: float,
 	return [l, k]
 
 
+## Moulded alphabet magnets, traced in millimetres. The D has a small split on its bottom stroke
+## so the inside and the outside can share one outline on the bevelled extrusion.
+static func _alphabet(k: Kit) -> void:
+	var f := [[-14,-21], [-14,21], [14,21], [14,13], [-5,13], [-5,4], [10,4], [10,-4], [-5,-4], [-5,-21]]
+	var e := f.slice(0, 9) + [[-5,-13], [14,-13], [14,-21]]
+	var d := [[-3,-21], [-15,-21], [-15,21], [-1,21], [7,19], [13,13], [16,5], [16,-5], [13,-13], [7,-19], [-1,-21],
+		[-1,-13], [4,-11], [7,-5], [7,5], [4,11], [-1,13], [-6,13], [-6,-13], [-3,-13]]
+	var m := [[-17,-21], [-17,21], [-8,21], [0,2], [8,21], [17,21], [17,-21], [9,-21], [9,3], [2,-12], [-2,-12], [-9,3], [-9,-21]]
+	var colors := [Color("d44f31"), Color("f2be39"), Color("4384b9"), Color("4d9662"), Color("e48631"), Color("b84147")]
+	for i in 6:
+		var letter: Array = [f, e, e, d, m, e][i]
+		var outline := []
+		for point: Array in letter:
+			outline.append(Vector2(point[0], point[1]) * 0.001)
+		var x := 0.17 + 0.043 * i + (0.025 if i >= 4 else 0.0)
+		var at := Kit.put(x, 0.42 + 0.006 * sin(i * 2.3), 0, 0, 0, [8, -11, 4, 12, -6, 5][i])
+		k.extrude(outline, 0.0016, at * Kit.put(0, 0, 0.0007), P.m(k, &"plastic", Color(0.10, 0.09, 0.085)), 0.0003)
+		k.extrude(outline, 0.007, at * Kit.put(0, 0, 0.0049), P.m(k, &"gloss", colors[i]), 0.0014)
+
+
 static func _cold(root: Node3D, f: Transform3D, iw: float) -> void:
 	var y0 := 0.055
 	var parts := _fridge_door(root, f, "FridgeDoor", y0, SPLIT - 0.005, Vector2(0.80, 1.17))
@@ -244,8 +269,7 @@ static func _cold(root: Node3D, f: Transform3D, iw: float) -> void:
 		P.card(k, c[0], at, Vector2.ZERO, 0.009)
 		var size: Vector2 = KitchenPrints.CELLS[c[0]][1]
 		_magnet(k, at * Kit.put(0.004, size.y * 0.5 - 0.012, 0.0008), String(c[0]).length())
-	# letters that spell something, low on the door
-	for i in 5: k.box(Vector3(0.016, 0.024, 0.006), Kit.put(0.16 + i * 0.030, 0.42 + 0.006 * sin(i * 2.3), 0.003, 0, 0, [8, -11, 4, 14, -6][i]), P.m(k, &"gloss", [Color(0.80, 0.2, 0.16), Color(0.93, 0.74, 0.18), Color(0.2, 0.42, 0.66), Color(0.25, 0.52, 0.30), Color(0.86, 0.45, 0.14)][i]), 0.002)
+	_alphabet(k)
 	# the inner side: a white plate with three racks and what stands in them
 	var h := SPLIT - 0.005 - y0
 	k.box(Vector3(FW - 0.09, h - 0.09, 0.016), Vector3(FW * 0.5, h * 0.5, -0.060), P.m(k, &"plastic", Color(0.95, 0.96, 0.96)), 0.004)

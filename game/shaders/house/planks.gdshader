@@ -25,6 +25,13 @@ vec3 hash3(vec2 p) {
 	return vec3(v) / 4294967295.0;
 }
 
+// Fraction of the pixel on either side of a joint. Integrating the line
+// keeps its width steady even when the cat looks almost along the floor.
+float joint_coverage(float dist, float width, float footprint) {
+	float overlap = 0.5 * (width + footprint) - dist;
+	return clamp(overlap / footprint, 0.0, min(width / footprint, 1.0));
+}
+
 void fragment() {
 	vec2 p = UV;
 	vec2 dx = dFdx(UV), dy = dFdy(UV);
@@ -42,8 +49,8 @@ void fragment() {
 	// the piece of wood
 	vec2 flip = vec2(h.x < 0.5 ? 1.0 : -1.0, h.y < 0.5 ? 1.0 : -1.0);
 	float board = floor(h.z * 8.0);
-	vec2 q = vec2(p.x * flip.x / tile.x + g.x, (board + 0.5 + across * flip.y / 0.15) / 8.0);
-	vec2 sc = vec2(flip.x / tile.x, flip.y / 1.2);
+	vec2 sc = flip * vec2(mix(0.86, 1.12, g.z), mix(0.89, 1.0, g.x)) / tile;
+	vec2 q = vec2(p.x, across) * sc + vec2(g.x, (board + 0.5) / 8.0);
 	vec4 c = textureGrad(tex_col, q, dx * sc, dy * sc);
 	vec4 r = textureGrad(tex_relief, q, dx * sc, dy * sc);
 	vec2 slope = (r.xy * 2.0 - 1.0) / gain * flip;
@@ -59,13 +66,16 @@ void fragment() {
 	float ey = plank.y * 0.5 - abs(across);
 	float e0 = (x - cut0) * plank.x, e1 = (cut1 - x) * plank.x;
 	float ex = min(e0, e1);
-	// (two neighbour pixels always share the full width of a thin line, so far lines do not break into dots)
-	float open_y = clamp(1.0 - max(ey - gap * 0.5, 0.0) / px, 0.0, 1.0) * min(gap / px, 1.0);
-	float open_x = clamp(1.0 - max(ex - gap * 0.5, 0.0) / pl, 0.0, 1.0) * min(gap / pl, 1.0);
+	// Finish thins over the shoulders and flakes in tiny patches along the cut.
+	float chip = smoothstep(0.58, 0.78, wc.g + wc.b * 0.52);
+	float seam = gap * (1.0 + chip * 0.85);
+	float open_y = joint_coverage(ey, seam, px);
+	float open_x = joint_coverage(ex, seam, pl);
 	float open = max(open_y, open_x);
 	float ry = clamp(1.0 - ey / max(edge, px), 0.0, 1.0) * min(edge / px, 1.0);
 	float rx = clamp(1.0 - ex / max(edge, pl), 0.0, 1.0) * min(edge / pl, 1.0);
-	vec2 lean = vec2(rx * rx * (e0 < e1 ? -1.0 : 1.0), -ry * ry * sign(across)) * 0.55;
+	float shoulder = max(rx, ry);
+	vec2 lean = vec2(rx * rx * (e0 < e1 ? -1.0 : 1.0), -ry * ry * sign(across)) * (0.40 + 0.16 * chip);
 	// planks never lie perfectly flat
 	lean += (vec2(h.x, g.y) - 0.5) * vec2(0.004, 0.010) + vec2(0.0, across / plank.y * 0.012 * (g.z - 0.3));
 	slope = slope * (1.0 - open) + lean;
@@ -73,11 +83,14 @@ void fragment() {
 	vec3 col = c.rgb * tint.rgb;
 	float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
 	col = mix(vec3(l), col, 0.60 + 0.20 * g.x) * (0.95 + 0.42 * g.y) * mix(vec3(1.0), vec3(1.05, 0.97, 0.88), g.z);
-	col *= (0.92 + 0.16 * wide.r) * (0.95 + 0.10 * wc.r) * (1.0 + 0.10 * wc.b);
-	col *= 1.0 - 0.22 * max(rx, ry);
+	col *= (0.92 + 0.16 * wide.r) * (0.95 + 0.10 * wc.r);
+	vec3 exposed = vec3(0.78, 0.54, 0.31);
+	col = mix(col, exposed, min(0.45, 0.18 * wc.b + 0.34 * chip * shoulder));
+	col *= 1.0 - 0.24 * shoulder;
 	col = mix(col, vec3(0.040, 0.027, 0.018), open * 0.90);
 	ALBEDO = col;
 	float rough = r.z * shine * (0.86 + 0.24 * h.z) + (w.z - 0.4) * 0.55 + (wide.g - 0.5) * 0.18;
+	rough += 0.12 * shoulder + 0.09 * wc.b;
 	ROUGHNESS = clamp(mix(rough, 0.95, open), 0.12, 1.0);
 	SPECULAR = mix(0.5, 0.05, open);
 	AO = r.w * (1.0 - 0.8 * open);

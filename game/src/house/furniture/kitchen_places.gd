@@ -252,9 +252,10 @@ static func counters(root: Node3D) -> void:
 	Kit.solid(root, Vector3(0.28, 0.40, 0.04), k.frame * Vector3(0, 0.20, 0.0), &"wood")
 	on.call(-3.150, 0.225, 20.0)
 	S.paper_roll(k)
-	on.call(-3.885, 0.046, 12.0)
+	# The rims must clear the projecting trim under the window sill.
+	on.call(-3.885, 0.056, 12.0)
 	S.soap(k)
-	on.call(-4.505, 0.047, -20.0)
+	on.call(-4.505, 0.057, -20.0)
 	S.brush_cup(k)
 	on.call(-6.36, 0.235, 30.0)
 	S.crock(k, Color(0.90, 0.86, 0.76))
