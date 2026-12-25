@@ -79,14 +79,16 @@ func _process(dt: float) -> void:
 func _draw() -> void:
 	_mesh.clear_surfaces()
 	_light.light_energy = 3.0 * _bright * _left / _long
-	if _to.is_empty(): return
+	var goals: Array[Vector3] = []
+	for goal: Variant in _to:                    # the spark holds on to what flies away, and lets go of what is broken by now ("is" fails on a thing that is gone, so typeof)
+		if typeof(goal) == TYPE_VECTOR3: goals.append(goal)
+		elif is_instance_valid(goal): goals.append((goal as Prop).center())
+	goals = goals.filter(func(t: Vector3) -> bool: return t.distance_to(_from) <= 1.9)
+	if goals.is_empty(): return
 	var cam := World.cam.global_position if World.cam else _from + Vector3.BACK
 	_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	var there := clampf(_left / _long * 1.4, 0.0, 1.0)
-	for goal: Variant in _to:
-		if goal is Object and not is_instance_valid(goal): continue
-		var t: Vector3 = goal if goal is Vector3 else (goal as Prop).center()          # the spark holds on to what flies away
-		if t.distance_to(_from) > 1.9: continue
+	for t in goals:
 		var far := t.distance_to(_from)
 		var n := clampi(int(far / 0.06), 3, 14)
 		var a := _from
