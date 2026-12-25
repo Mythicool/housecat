@@ -126,7 +126,15 @@ func take() -> bool:
 func hold_at(p: Vector3) -> void: if _taken and is_instance_valid(prop): prop.global_transform = Transform3D(Basis(Vector3.UP, 0.4), p)
 
 
-func grip() -> Vector3: return prop.global_transform * Vector3(0, TALL - 0.05, 0)
+## Where the hand holds it: a node that goes along.
+func grip() -> Node3D:
+	var g := prop.get_node_or_null(^"Grip") as Node3D
+	if g: return g
+	g = Node3D.new()
+	g.name = "Grip"
+	g.position.y = TALL - 0.05
+	prop.add_child(g)
+	return g
 
 
 func put_down(p: Vector3) -> void:

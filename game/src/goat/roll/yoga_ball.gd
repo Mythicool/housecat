@@ -23,6 +23,7 @@ const PRICKS := 3
 const LONG := 4.0                ## seconds until it is empty
 const JET_SPEED := 6.2
 const TIDY := 70.0               ## seconds until Robin thinks of the pump
+const STROKE := 0.5              ## seconds of one stroke of the pump
 const STRIDE := 0.21             ## metres of one cycle of the paws on it
 const TEAL := Color(0.10, 0.42, 0.45)
 const SAYS := [["This week I start.", &"calm"], ["This week I start. Again.", &"sigh"], ["I have seen that. I have SEEN that.", &"calm"], ["It was guaranteed up to a hundred and fifty kilos.", &"sigh"], ["You are ahead of me, you know. Core and all.", &"calm"]]
@@ -76,6 +77,7 @@ var _said := -99.0
 var _rag_from := Transform3D.IDENTITY
 var _rag_fly := -1.0
 var _lamp: Node3D
+var _work := -1.0                ## seconds that Robin pumps, -1 = not
 var _off := false                ## it is put away while it lies as a skin somewhere
 
 
@@ -246,6 +248,10 @@ func _make_pump() -> void:
 	k.rod(Vector3(-0.062, 0.058, 0), Vector3(0.062, 0.058, 0), 0.0115, black, 2)
 	k.build(_handle, "Handle")
 	p.add_child(_handle)
+	var g := Node3D.new()                                # Robin's hand
+	g.name = "Grip"
+	g.position.y = 0.07
+	_handle.add_child(g)
 	_handle.position.y = 0.256
 	Kit.solid(p, Vector3(0.07, 0.31, 0.07), Kit.put(0, 0.155, 0), &"plastic", Color(0.8, 0.17, 0.10))
 	if World.house and World.house.get("view"): World.house.view.attach(Props.room_of(at.origin), p)
@@ -640,8 +646,15 @@ func _rag_goal() -> Transform3D:
 
 
 func _process(dt: float) -> void:
+	if _work >= 0.0 and state == PUMP:
+		var was := fposmod(_work / STROKE, 1.0)
+		_work += dt
+		var k := fposmod(_work / STROKE, 1.0)
+		pump_stroke = sin(minf(k / 0.45, 1.0) * PI * 0.5) if k < 0.45 else 0.5 + 0.5 * cos((k - 0.45) / 0.55 * PI)
+		_handle.position.y = 0.256 - 0.15 * pump_stroke
+		if was < 0.15 and k >= 0.15: pump()
 	if _rag_fly < 0.0:
-		set_process(false)
+		if _work < 0.0 or state != PUMP: set_process(false)
 		return
 	_rag_fly += dt / 0.55
 	var u := minf(_rag_fly, 1.0)
@@ -699,20 +712,14 @@ static func _pump_scene(s: MindScene) -> void:
 	if not await s.near(PUMP_AT, 0.42) or s.over: return
 	b._lie_at_home()
 	await s.order(s.human.crouch.bind(30.0, 0.85), 3.0)
-	while not s.over and b.state == PUMP and b.size < 0.985:
-		b.pump()
-		var hand := func() -> Vector3: return b._handle.global_position + Vector3.UP * 0.07
-		s.look(b.global_position)
-		for i in 12:
-			b.pump_stroke = sin(i / 11.0 * PI)
-			b._handle.position.y = 0.256 - 0.15 * b.pump_stroke
-			s.human.reach("r", hand.call(), &"down")
-			await s.wait(0.045)
-			if s.over: break
-	b.pump_stroke = 0.0
-	b._handle.position.y = 0.256
-	if s.over: return
+	s.human.reach("r", b._handle.get_node(^"Grip"), &"down")
+	s.look(b.global_position)
+	b._work = 0.0
+	b.set_process(true)
+	await s.until(func() -> bool: return b._work < 0.0 or b.state != PUMP or b.size > 0.985, 12.0)
+	b._rest_pump()
 	s.human.let_go("r")
+	if s.over: return
 	b.fill()
 	await s.order(s.human.crouch.bind(0.0, 0.0), 3.0)
 	s.look(b.global_position)
@@ -732,6 +739,12 @@ func _lie_at_home() -> void:
 	size = s
 	_shape_up()
 	global_position.y = home.origin.y - R + radius()
+
+
+func _rest_pump() -> void:
+	_work = -1.0
+	pump_stroke = 0.0
+	_handle.position.y = 0.256
 
 
 ## One stroke.

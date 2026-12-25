@@ -13,6 +13,7 @@ const BOWL := Vector3(0, 0.276, 0.36)
 const TURNS := 5.2               ## seconds of one flush
 const WARN := 2.8                ## seconds of rumbling
 const SPOUT := 1.7               ## seconds of the column
+const STROKE := 0.62             ## seconds of one stroke with the plunger
 const RIM := Vector3(-0.158, 0.437, 0.34)          ## here a cat can stand and reach the lever
 const COLD := ["COLD! COLD! WHO IS THAT?", "COLD! That is COLD! WHO flushed?", "AAH! Not AGAIN! COLD!", "I am IN here! COLD!"]
 const NOBODY := ["Hello? ... Is somebody in there?", "I live alone. Who is on the toilet?", "It did it again. By itself.", "... That was the toilet. I am here. Who is there?"]
@@ -52,6 +53,7 @@ var _spray := 0.0
 var _what := ""                  ## what was in it, for Robin
 var _shook := 0.0
 var _asked := 0
+var _work := -1.0                 ## seconds that Robin works with the plunger, -1 = not
 var _plunged := true
 
 
@@ -425,6 +427,7 @@ func _physics_process(dt: float) -> void:
 		if cat.mode == Cat.Mode.GROUND and not cat.acts.is_busy() and _is_up(global_transform.affine_inverse() * cat.global_position):
 			_wants = 0.0
 			if _key.can(cat): cat.do_verb(_key.verb, _key)
+	if _work >= 0.0: _plunge(dt)
 	match state:
 		SPIN:
 			if _stare: _follow(cat, dt)
@@ -457,7 +460,7 @@ func _physics_process(dt: float) -> void:
 				_asked = 0
 				_plunged = false
 				_ask_robin()
-		STILL: if _wants <= 0.0: set_physics_process(false)
+		STILL: if _wants <= 0.0 and _work < 0.0: set_physics_process(false)
 
 
 ## Head and eyes go round with the water, a little faster than is good for them.
@@ -532,6 +535,18 @@ func _remind() -> void:
 	else: _ask_robin()
 
 
+## Down with all the weight, and up with that noise. Robin's hand holds the stick (Human.reach).
+func _plunge(dt: float) -> void:
+	var was := fposmod(_work / STROKE, 1.0)
+	_work += dt
+	var u := fposmod(_work / STROKE, 1.0)
+	var bowl := to_global(BOWL + Vector3(0, 0.02, 0.05))
+	plunger.hold_at(bowl + Vector3.UP * 0.17 * (0.5 + 0.5 * cos(minf(u / 0.62, 1.0) * PI) if u < 0.62 else 0.5 - 0.5 * cos((u - 0.62) / 0.38 * PI)))
+	if was < 0.55 and u >= 0.55:
+		Sfx.play(&"plunger", bowl, 2.0, 0.78 + 0.05 * _work / STROKE)
+		Grains.burst(&"drops", bowl + Vector3.UP * 0.12, 9, 1.0)
+
+
 static func _plunger_scene(s: MindScene) -> void:
 	var t := s.thing() as ToiletJoke
 	if t == null or t.plunger == null: return
@@ -549,17 +564,12 @@ static func _plunger_scene(s: MindScene) -> void:
 	var h := s.human
 	var bowl := t.to_global(Vector3(0, 0.30, 0.42))
 	await s.order(h.crouch.bind(24.0, 0.35), 3.0)
-	for i in 5:
-		for k in 14:
-			if s.over: break
-			var down := 0.5 - 0.5 * cos(k / 14.0 * TAU)
-			t.plunger.hold_at(bowl + Vector3.UP * lerpf(0.16, 0.0, down))
-			h.reach("r", t.plunger.grip(), &"down")
-			s.look(bowl)
-			await s.wait(0.05)
-		if s.over: break
-		Sfx.play(&"plunger", bowl, 0.0 + i, 0.8 + i * 0.07)
-		Grains.burst(&"drops", bowl + Vector3.UP * 0.05, 8, 0.9)
+	h.reach("r", t.plunger.grip(), &"down")
+	s.look(bowl)
+	t._work = 0.0
+	t.set_physics_process(true)
+	await s.until(func() -> bool: return t._work < 0.0 or t._work > STROKE * 6.0, 8.0)
+	t._work = -1.0
 	h.let_go("r")
 	if not s.over: await s.order(h.crouch.bind(0.0, 0.0), 3.0)
 	t.plunger.put_down(t.to_global(Vector3(0.44, 0.0, 0.80)))

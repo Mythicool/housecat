@@ -70,7 +70,7 @@ func pour(from: Vector3, by_cat := false) -> void:
 	if level <= 0.02:
 		far = 0.2
 		floods += 1
-		Bus.spilled.emit(&"water", from * Vector3(1, 0, 1), 9.0, by_cat)
+		if by_cat: Bus.mischief.emit(&"spilled", self, 12, from * Vector3(1, 0, 1))          # not Bus.spilled: Robin would come with a cloth, and this needs a plunger
 	_mat.set_shader_parameter("from_at", Vector2(from.x, from.z))
 	_goal = 1.0
 	_pace = 0.7
@@ -163,7 +163,7 @@ func _feet(dt: float) -> void:
 			Sfx.play(&"drop", h.global_position, 0.0, 0.7)
 	if not _robin_in:                                    # and a wet floor is a wet floor
 		_robin_in = true
-		if h.speed > 0.9 and h.motion.posture == &"stand" and h.slip(&"water"): slips += 1
+		if h.speed > 0.3 and h.motion.posture == &"stand" and h.slip(&"water"): slips += 1
 
 
 func _cat_leaves() -> void:

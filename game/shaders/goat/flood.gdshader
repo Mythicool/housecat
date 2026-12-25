@@ -42,7 +42,7 @@ float high(vec2 p) {
 		if (ring[i].w <= 0.0) continue;
 		float d = distance(p, ring[i].xy);
 		float r = ring[i].z * 0.62;
-		h += ring[i].w * 0.0040 * sin((d - r) * 95.0) * exp(-pow((d - r) * 17.0, 2.0)) * exp(-ring[i].z * 1.5);
+		h += ring[i].w * 0.0021 * sin((d - r) * 80.0) * exp(-pow((d - r) * 15.0, 2.0)) * exp(-ring[i].z * 1.7);
 	}
 	return h;
 }
@@ -73,7 +73,7 @@ void fragment() {
 	if (v.z / v.w > VERTEX.z + 0.01) at = SCREEN_UV;
 	vec3 below = textureLod(screen_tex, at, 0.0).rgb;
 	float curve = (hx + lx + hz + lz - 4.0 * h) / (e * e);
-	float light = clamp(1.0 - curve * 0.14, 0.55, 2.4);
+	float light = clamp(1.0 - curve * 0.085, 0.72, 1.7);
 	float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0);
 	EMISSION = below * vec3(0.74, 0.86, 0.88) * light * (1.0 - f) * (1.0 - round_edge);
 	ALBEDO = vec3(0.0);
