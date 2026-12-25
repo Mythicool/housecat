@@ -60,11 +60,9 @@ static func _shower(k: Kit, root: Node3D) -> void:
 	P.ring(k, 0.65, 1.58, 0.27, 1.98, Vector3.ZERO, P.m(k, &"brass"), 0.008)
 	for z: float in [-0.52, 0.52]:
 		k.rod(Vector3(0, 1.98, z), Vector3(0, 2.59, z), 0.005, P.m(k, &"brass"))
-	# The curtain is gathered against the west wall, leaving the bowl visible at cat height.
+	# The curtain itself is src/goat/roll/shower.gd: it moves.
 	for i in 9:
 		k.lathe([[0.014, 0], [0.017, 0], [0.017, 0.003], [0.014, 0.003], [0.014, 0]], Kit.put(-0.317, 1.98, -0.32 + i * 0.07, 0, 0, 90), P.m(k, &"brass"), 0.0005, 16)
-	k.sheet(48, 24, func(u: float, v: float) -> Vector3:
-		return Vector3(-0.283 + 0.023 * sin(u * TAU * 8.0), 1.945 - v * 1.44 + 0.007 * sin(u * 29.0) * v, -0.35 + u * 0.63), Kit.HERE, P.m(k, &"curtain", P.CREAM), Vector2(0.95, 1.44), 0.0015)
 	P.solid(root, Vector3(0.022, 1.25, 0.022), k.frame * Kit.put(-0.265, 1.325, -0.57), &"brass")
 
 

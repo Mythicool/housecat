@@ -264,7 +264,8 @@ func _robin_hears() -> void:
 		get_tree().create_timer(0.75, false).timeout.connect(func() -> void:
 			if not is_instance_valid(h) or h.mind.scene == null or h.mind.scene.id != &"shower" or h.fall.holds(): return
 			h.say(COLD[randi() % COLD.size()], &"scold")
-			h.play(&"flinch")
+			if ShowerBox.now and ShowerBox.now.inside: ShowerBox.now.cold()
+			else: h.play(&"flinch")
 			h.mood(&"oh")
 			h.mind.lose(0.05)
 			Toys.trick(&"cold", "Who is that", 50, h.global_position)
