@@ -209,7 +209,7 @@ func _watch(dt: float) -> void:
 				_begin(0.68, &"fall", "Camera %d, its last flight" % c.nr, 7)
 		elif c.wild <= 0.0:
 			c.remove_meta("falls")
-			if p.sleeping and not p.carried: _look_at_wall(c)
+			if not p.carried and (p.sleeping or v.length_squared() < 0.0004): _look_at_wall(c)
 		_face(c, cat, dt)
 
 

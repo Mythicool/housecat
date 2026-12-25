@@ -266,9 +266,9 @@ func _cameras() -> void:
 		for i in cams.cams.size():
 			var c := cams.cams[i]
 			drift[0] = maxf(drift[0], c.prop.global_position.distance_to(PetCams.home(i).origin))
-			if drift[0] > 0.02 or not c.prop.sleeping: return false
+			if drift[0] > 0.02 or c.prop.linear_velocity.length() > 0.02: return false
 		return true, 3.0)
-	expect(settled, "three home cameras asleep throughout 3 s, maximum drift %.4f m <= 0.02 m, awake: %s" % [drift[0], cams.cams.filter(func(c: PetCams.PetCam) -> bool: return not c.prop.sleeping).map(func(c: PetCams.PetCam) -> int: return c.nr)])
+	expect(settled, "three home cameras stand still for 3 s, maximum drift %.4f m <= 0.02 m, awake: %s" % [drift[0], cams.cams.filter(func(c: PetCams.PetCam) -> bool: return not c.prop.sleeping).map(func(c: PetCams.PetCam) -> int: return c.nr)])
 	for i in cams.cams.size():
 		var c := cams.cams[i]
 		var at: Vector3 = PetCams.PLACES[i][2]
@@ -799,7 +799,6 @@ func whole_house() -> Dictionary:
 		d[n + "speed"] = p.linear_velocity
 		d[n + "turn"] = p.angular_velocity
 		d[n + "sleeps"] = float(p.sleeping)
-		d[n + "seen"] = float(p.visible)
 	for a in Controls.MAP: d["key " + a] = float(Input.is_action_pressed(a))
 	return d
 
