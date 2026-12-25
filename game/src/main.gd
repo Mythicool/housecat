@@ -74,6 +74,7 @@ func _make_loading() -> void:
 	if WebPage.here:
 		loading = load("res://src/ui/loading_page.gd").new()
 		add_child(WebPage.new())
+		Engine.max_physics_steps_per_frame = 3          # usual are 8: after one slow picture the browser would only work off steps, and that makes the next picture slow. Three steps are 20 pictures per second at full speed
 	elif ResourceLoader.exists("res://src/ui/loading.gd"): loading = load("res://src/ui/loading.gd").new()
 	else: loading = PlainLoading.new()
 	add_child(loading)
