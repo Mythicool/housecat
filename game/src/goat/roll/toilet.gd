@@ -566,6 +566,7 @@ static func _plunger_scene(s: MindScene) -> void:
 	await s.order(h.crouch.bind(24.0, 0.35), 3.0)
 	h.reach("r", t.plunger.grip(), &"down")
 	s.look(bowl)
+	t._lid_up()
 	t._work = 0.0
 	t.set_physics_process(true)
 	await s.until(func() -> bool: return t._work < 0.0 or t._work > STROKE * 6.0, 8.0)

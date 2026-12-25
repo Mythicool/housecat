@@ -161,9 +161,9 @@ func _feet(dt: float) -> void:
 		if Engine.get_physics_frames() % 22 == 0:
 			ring(h.global_position, 1.8)
 			Sfx.play(&"drop", h.global_position, 0.0, 0.7)
-	if not _robin_in:                                    # and a wet floor is a wet floor
+	if not _robin_in and h.speed > 0.55 and h.motion.posture == &"stand" and h.slip(&"water"):          # and a wet floor is a wet floor, once
 		_robin_in = true
-		if h.speed > 0.3 and h.motion.posture == &"stand" and h.slip(&"water"): slips += 1
+		slips += 1
 
 
 func _cat_leaves() -> void:
