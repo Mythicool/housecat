@@ -37,9 +37,9 @@ void fragment() {
 	vec3 n = normalize(NORMAL);
 	if (kind < 0.5 && metal < 0.5) {
 		// leather with a rounded back, two seams, small pores
-		c = collar_color * (0.86 + 0.20 * noise(vec3(UV * vec2(0.35, 6.0), 1.0)) + 0.10 * noise(vec3(UV * vec2(2.6, 11.0), 5.0)));
+		c = web_lin3(collar_color) * (0.86 + 0.20 * noise(vec3(UV * vec2(0.35, 6.0), 1.0)) + 0.10 * noise(vec3(UV * vec2(2.6, 11.0), 5.0)));
 		float seam = smoothstep(0.075, 0.035, abs(abs(UV.y) - 0.74)), stitch = smoothstep(0.42, 0.30, abs(fract(UV.x / 1.9) - 0.5));
-		c = mix(c * mix(1.0, 0.55, seam), collar_color * 1.9 + 0.05, seam * stitch * 0.8);
+		c = mix(c * mix(1.0, 0.55, seam), web_lin3(collar_color) * 1.9 + 0.05, seam * stitch * 0.8);
 		c *= mix(1.0, 0.55, smoothstep(0.86, 1.0, abs(UV.y)));
 	} else if (kind < 1.5 && kind > 0.5) {
 		c *= mix(vec3(0.90, 0.80, 0.68), vec3(1.0), smoothstep(0.0, 0.5, far_));

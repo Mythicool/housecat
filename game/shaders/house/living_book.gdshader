@@ -46,7 +46,7 @@ void fragment() {
 	vec2 p = vec2(fract(UV.x), UV.y);
 	float a = rnd(id, 1.0), b = rnd(id, 2.0), c = rnd(id, 3.0), d = rnd(id, 4.0);
 	vec3 base = COLOR.rgb;
-	vec4 cloth = texture(tex_col, vec2(p.x, p.y) * 0.18);
+	vec4 cloth = web_lin4(texture(tex_col, vec2(p.x, p.y) * 0.18));
 	vec2 weave = (texture(tex_relief, vec2(p.x, p.y) * 0.18).xy * 2.0 - 1.0);
 	base *= mix(1.0, cloth.g * 1.25, 0.65 * hard);
 	// ink: gold or cream on dark books, dark on pale ones

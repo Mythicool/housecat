@@ -17,8 +17,8 @@ void fragment() {
 		float a = float(i) * 1.0472 + 0.5;
 		s += textureLod(screen, SCREEN_UV + vec2(cos(a), sin(a)) * 0.022 * vec2(VIEWPORT_SIZE.y / VIEWPORT_SIZE.x, 1.0), blur).rgb;
 	}
-	ALBEDO = tint.rgb * 0.18;
-	EMISSION = s / 6.0 * tint.rgb * 0.82;
+	ALBEDO = web_lin4(tint).rgb * 0.18;
+	EMISSION = web_lin3(s / 6.0) * web_lin4(tint).rgb * 0.82;
 	ROUGHNESS = 0.35 + 0.2 * r.z;
 	SPECULAR = 0.5;
 	WEB_LIGHT

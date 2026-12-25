@@ -1,4 +1,5 @@
 shader_type sky;
+#include "res://shaders/house/web_color.gdshaderinc"
 // The sky over a cold December day: clear, pale near the horizon, thin clouds, stars and the moon at night.
 // sky_up and sky_side are the same colours that light the rooms (HouseLight.SKY), so what one sees and what comes in fit together.
 global uniform vec3 sky_up;
@@ -53,5 +54,5 @@ void sky() {
 		float seas = 0.62 + 0.38 * smoothstep(0.30, 0.62, fbm(on * 1.3 + 5.0));
 		c += vec3(0.86, 0.92, 1.0) * (smoothstep(0.999955, 0.999964, md) * 1.6 * seas + pow(max(md, 0.0), 2500.0) * 0.09 + pow(max(md, 0.0), 160.0) * 0.016) * n * (1.0 - 0.7 * cl);
 	}
-	COLOR = mix(c, sky_down * 0.8, smoothstep(0.0, -0.02, d.y));
+	COLOR = web_srgb(mix(c, sky_down * 0.8, smoothstep(0.0, -0.02, d.y)));
 }

@@ -100,11 +100,11 @@ void vertex() {
 
 void fragment() {
 	vec2 uv = at / tile;
-	vec3 c = texture(tex_col, uv).rgb;
+	vec3 c = web_lin4(texture(tex_col, uv)).rgb;
 	vec4 r = texture(tex_relief, uv);
 	vec2 s = (r.xy * 2.0 - 1.0) / max(gain, 0.001);
 	vec3 n = normalize(NORMAL + TANGENT * s.x + BINORMAL * s.y);
-	vec3 a = c * tint.rgb;
+	vec3 a = c * web_lin4(tint).rgb;
 	float thin = 1.0;
 	// hem and heading are double
 	if (at.y > high - 0.055 || at.y < 0.045) { a *= 0.93; thin = 0.45; }

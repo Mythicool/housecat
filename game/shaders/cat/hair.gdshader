@@ -76,7 +76,7 @@ void vertex() {
 		round_n = m * NORMAL;
 		cover_ = mix((1.0 - h) * long_ * 1000.0 * 0.7, 3.6, 0.9 * distant * smoothstep(0.15, 0.65, facing));      // as much shade as the coat has there, see "melt" in fur.gdshader
 		if (free_) {
-			tone = fur_pale * (0.7 + 0.5 * r2.x);
+			tone = web_lin3(fur_pale) * (0.7 + 0.5 * r2.x);
 		} else {
 			vec3 below, c = coat_color(mm, CUSTOM1, COLOR.g, below);
 			tone = hair_tone(c, below, CUSTOM1, COLOR.g, 0.35 + 0.65 * h, r2.x);

@@ -50,14 +50,14 @@ void fragment() {
 	vec3 mm = rest * 1000.0, h = mm - vec3(0.0, 1606.0, -78.0), q = vec3(abs(h.x), h.yz);
 	float n1 = noise(mm * 0.05), n2 = noise(mm * 0.16), n3 = noise(mm * 0.7);
 	n3 *= smoothstep(0.9, 0.3, fwidth(mm.y) + fwidth(mm.x));                                                              // too fine to be seen from far away
-	vec3 c = skin_tone * (1.0 + 0.05 * n1 + 0.04 * n2 + 0.03 * n3);
+	vec3 c = web_lin3(skin_tone) * (1.0 + 0.05 * n1 + 0.04 * n2 + 0.03 * n3);
 	float rough = 0.50, shine = 0.42, shade = mix(0.45, 1.0, mask.r);
 	if (piece < 0.5) {
 		float red = 0.34 * exp(-dot(q - vec3(40.0, -30.0, -5.0), q - vec3(40.0, -30.0, -5.0)) / 420.0);              // cheeks
 		red += 0.42 * exp(-dot(q - vec3(5.0, -36.0, -38.0), q - vec3(5.0, -36.0, -38.0)) / 150.0);                    // tip of the nose
 		red += 0.40 * exp(-dot((q - vec3(76.0, -10.0, 88.0)) / vec3(12.0, 30.0, 24.0), (q - vec3(76.0, -10.0, 88.0)) / vec3(12.0, 30.0, 24.0)));     // ears
 		red += 0.12 * exp(-dot(q.xy - vec2(0.0, -98.0), q.xy - vec2(0.0, -98.0)) / 250.0);
-		c = mix(c, blush, clamp(red * (0.85 + 0.4 * n2), 0.0, 0.7));
+		c = mix(c, web_lin3(blush), clamp(red * (0.85 + 0.4 * n2), 0.0, 0.7));
 		vec2 under = (q.xy - vec2(30.0, -9.0)) / vec2(15.0, 7.0);
 		c *= 1.0 - vec3(0.10, 0.14, 0.12) * exp(-dot(under, under)) * step(h.z, 5.0);                                  // tired eyes
 		c *= 1.0 - vec3(0.10, 0.12, 0.12) * smoothstep(6.0, 1.0, abs(q.x - 31.0) * 0.25 + abs(h.y - 9.0)) * step(h.z, 2.0);
@@ -65,9 +65,9 @@ void fragment() {
 		vec3 g = floor(mm * 0.36), f = fract(mm * 0.36) - 0.5, r = hash3(g);
 		float spot = smoothstep(0.36, 0.12, length(f - (r - 0.5) * 0.5) / (0.45 + 0.9 * r.y)) * step(0.56, r.x);
 		float zone = exp(-pow((h.y + 24.0) / 21.0, 2.0)) * smoothstep(66.0, 30.0, q.x) + 0.18 * smoothstep(10.0, 40.0, h.y);
-		c = mix(c, freckle, freckles * spot * zone * step(h.z, 20.0) * (0.4 + 0.6 * r.z));
+		c = mix(c, web_lin3(freckle), freckles * spot * zone * step(h.z, 20.0) * (0.4 + 0.6 * r.z));
 		float lip = lip_red(q);
-		c = mix(c, lip_tone * (1.0 + 0.10 * n2 + 0.10 * noise(vec3(h.x * 1.6, h.y * 0.25, 3.0))), lip * 0.80);
+		c = mix(c, web_lin3(lip_tone) * (1.0 + 0.10 * n2 + 0.10 * noise(vec3(h.x * 1.6, h.y * 0.25, 3.0))), lip * 0.80);
 		rough = mix(rough, 0.36, lip);
 		rough = mix(rough, 0.40, exp(-q.x * q.x / 160.0) * smoothstep(-50.0, -20.0, h.y));                              // forehead and nose shine
 		// inside of the mouth: dark, and darker towards the throat
@@ -77,7 +77,7 @@ void fragment() {
 		float line = exp(-pow(q.y - mouth_y(q.x), 2.0) / 0.9) * step(q.x, MOUTH) * step(h.z, 0.0);
 		c *= 1.0 - 0.55 * line * (1.0 - mask.b);
 		float hairy = smoothstep(-3.0, 9.0, scalp(h) + 4.0 * n3 + 3.0 * n2) * (1.0 - smoothstep(69.0, 71.0, q.x) * smoothstep(30.0, 20.0, h.y));                                              // the scalp below the hair
-		c = mix(c, hair_tone * 0.5, hairy * 0.95);
+		c = mix(c, web_lin3(hair_tone) * 0.5, hairy * 0.95);
 		rough = mix(rough, 0.75, hairy);
 		shine *= 1.0 - 0.8 * hairy;
 		vec2 u = on_ball(q - vec3(EYE_X, 0.0, 0.0));                                                                    // the wet rim of the lids
@@ -86,7 +86,7 @@ void fragment() {
 		rough = mix(rough, 0.22, wet);
 		c *= mix(vec3(1.0), vec3(0.93, 0.90, 0.89), smoothstep(-118.0, -150.0, h.y));
 	} else {
-		c = mix(c, blush, 0.16 + 0.16 * n2 + 0.10 * n1);
+		c = mix(c, web_lin3(blush), 0.16 + 0.16 * n2 + 0.10 * n1);
 		rough = 0.56;
 		vec3 g = (q_hand(mm) - hand_at) * hand_axes;                                                                    // into the space of the hand
 		for (int f = 0; f < 5; f++) {

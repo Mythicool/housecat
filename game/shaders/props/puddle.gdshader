@@ -52,7 +52,7 @@ void fragment() {
 	cover = mix(cover, mix(0.34, 0.62, murk) * smoothstep(0.0, 0.35, f), soak);
 	// a coffee ring: the edge of a drying puddle is darker
 	cover = clamp(cover + (1.0 - high) * murk * 0.25 * (0.4 + dry), 0.0, 1.0);
-	ALBEDO = mix(vec3(0.012), liquid, max(murk, 0.0)) * cover;
+	ALBEDO = mix(vec3(0.012), web_lin3(liquid), max(murk, 0.0)) * cover;
 	ALPHA = cover;
 	ROUGHNESS = mix(0.035, 0.9, soak);
 	SPECULAR = mix(0.5, 0.1, soak);

@@ -48,7 +48,7 @@ void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_
 
 void fragment() {
 	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
-	ALBEDO = color * mix(0.55, 1.0, smoothstep(0.0, 0.12, s_));
+	ALBEDO = web_lin3(color) * mix(0.55, 1.0, smoothstep(0.0, 0.12, s_));
 	ALPHA = fade * mix(0.95, 0.60, s_);
 	ROUGHNESS = 0.5;
 	IRRADIANCE = room;

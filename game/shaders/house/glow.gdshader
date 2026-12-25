@@ -16,11 +16,11 @@ void fragment() {
 		float s = clamp(0.0012 / max(fwidth(UV.x), 1e-6), 0.0, 1.0);
 		w = 1.0 + s * (0.10 * sin(UV.x * 4200.0) + 0.10 * sin(UV.y * 4200.0));
 	}
-	ALBEDO = body.rgb * w;
+	ALBEDO = web_lin4(body).rgb * w;
 	ROUGHNESS = mix(0.12, 0.9, weave);
 	SPECULAR = 0.4;
-	BACKLIGHT = body.rgb * 0.4 * weave;
-	EMISSION = light.rgb * on * strength * power * mix(0.55 + 0.45 * e, 1.0, weave) * w;
+	BACKLIGHT = web_lin4(body).rgb * 0.4 * weave;
+	EMISSION = web_lin4(light).rgb * on * strength * power * mix(0.55 + 0.45 * e, 1.0, weave) * w;
 	if (gi_on > 0.5) {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);

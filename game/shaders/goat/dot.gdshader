@@ -1,6 +1,7 @@
 shader_type spatial;
 // The light of a small red laser on a surface: a bright red spot whose edge glitters a little, and a soft red glow. It is not added to the picture, or it would be white on a white wall.
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+#include "res://shaders/house/web_color.gdshaderinc"
 uniform float gain = 1.0;
 
 float grain(vec2 p) { return fract(sin(dot(floor(p), vec2(12.99, 78.23))) * 43758.5); }
@@ -13,4 +14,5 @@ void fragment() {
 	float glow = pow(max(1.0 - r, 0.0), 2.6);
 	ALBEDO = mix(vec3(0.55, 0.0, 0.004) * speck, vec3(0.95, 0.03, 0.03), hot) * gain;          // brighter than this the picture makes it pink
 	ALPHA = clamp(max(core, glow * 0.62), 0.0, 1.0);
+	WEB_OUT
 }

@@ -35,7 +35,7 @@ void fragment() {
 	float t = clamp((f - hole) / (IRIS - hole), 0.0, 1.0);
 	float fine = noise(vec3(cos(ang) * 9.0, sin(ang) * 9.0, f * 0.5)) * 0.55 + noise(vec3(cos(ang) * 24.0, sin(ang) * 24.0, f * 0.8)) * 0.45;
 	fine *= smoothstep(0.35, 0.05, px);
-	vec3 c = mix(iris_inner, iris_outer, smoothstep(0.10, 0.65, t + fine * 0.18)) * (0.85 + 0.45 * fine);
+	vec3 c = mix(web_lin3(iris_inner), web_lin3(iris_outer), smoothstep(0.10, 0.65, t + fine * 0.18)) * (0.85 + 0.45 * fine);
 	c *= mix(1.0, 0.22, smoothstep(0.78, 1.0, t));
 	c = mix(c, vec3(0.004), smoothstep(hole + px, hole - px, f));
 	vec3 white = vec3(0.80, 0.765, 0.735) * mix(1.0, 0.86, smoothstep(9.0, 12.0, far_));

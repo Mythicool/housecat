@@ -24,6 +24,7 @@ global uniform vec4 gi_sun_y;
 global uniform vec4 gi_cat;             // middle and radius of the cat and of Robin, they throw a soft round shadow
 global uniform vec4 gi_man;
 #define GI_WEB
+#include "res://shaders/house/web_color.gdshaderinc"
 #include "res://shaders/house/gi_core.gdshaderinc"
 
 // The room of a place and the second one that blends into it in a passage: x and y numbers of the rooms, z share of the second, w 0 outside of the house.
@@ -163,8 +164,8 @@ vec3 web_light(vec3 albedo, float metal, float ro, float spec, float ao, vec3 n,
 #define WEB_PLACE (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz
 #define WEB_TURN(d) normalize((INV_VIEW_MATRIX * vec4(d, 0.0)).xyz)
 #define WEB_SUN (sun_color * sun_seen(WEB_PLACE, WEB_TURN(NORMAL)))
-#define WEB_LIGHT ALBEDO = EMISSION + web_light(ALBEDO, METALLIC, ROUGHNESS, SPECULAR, AO, WEB_TURN(NORMAL), WEB_TURN(VIEW), sun_dir, WEB_SUN, IRRADIANCE.rgb, RADIANCE.rgb);
+#define WEB_LIGHT ALBEDO = web_srgb(EMISSION + web_light(ALBEDO, METALLIC, ROUGHNESS, SPECULAR, AO, WEB_TURN(NORMAL), WEB_TURN(VIEW), sun_dir, WEB_SUN, IRRADIANCE.rgb, RADIANCE.rgb));
 // for thin things: BACKLIGHT is what comes through from behind
-#define WEB_LIGHT_THIN { vec3 web_s_ = WEB_SUN, web_n_ = WEB_TURN(NORMAL); ALBEDO = EMISSION + web_light(ALBEDO, METALLIC, ROUGHNESS, SPECULAR, AO, web_n_, WEB_TURN(VIEW), sun_dir, web_s_, IRRADIANCE.rgb, RADIANCE.rgb) + BACKLIGHT * web_s_ * max(-dot(web_n_, sun_dir), 0.0); }
+#define WEB_LIGHT_THIN { vec3 web_s_ = WEB_SUN, web_n_ = WEB_TURN(NORMAL); ALBEDO = web_srgb(EMISSION + web_light(ALBEDO, METALLIC, ROUGHNESS, SPECULAR, AO, web_n_, WEB_TURN(VIEW), sun_dir, web_s_, IRRADIANCE.rgb, RADIANCE.rgb) + BACKLIGHT * web_s_ * max(-dot(web_n_, sun_dir), 0.0)); }
 // for materials with an answer of their own to the light of the sun:   void sun_on(vec3 L, vec3 C, vec3 N, vec3 V, vec3 A, float R, inout vec3 D, inout vec3 S)      all directions in the space of the camera
-#define WEB_LIGHT_OWN { vec3 web_s_ = WEB_SUN, web_d_ = vec3(0.0), web_g_ = vec3(0.0); sun_on(normalize((VIEW_MATRIX * vec4(sun_dir, 0.0)).xyz), web_s_ * PI, NORMAL, VIEW, ALBEDO, ROUGHNESS, web_d_, web_g_); ALBEDO = EMISSION + ALBEDO * (1.0 - METALLIC) * web_d_ + web_g_ + web_light(ALBEDO, METALLIC, ROUGHNESS, SPECULAR, AO, WEB_TURN(NORMAL), WEB_TURN(VIEW), sun_dir, vec3(0.0), IRRADIANCE.rgb, RADIANCE.rgb); }
+#define WEB_LIGHT_OWN { vec3 web_s_ = WEB_SUN, web_d_ = vec3(0.0), web_g_ = vec3(0.0); sun_on(normalize((VIEW_MATRIX * vec4(sun_dir, 0.0)).xyz), web_s_ * PI, NORMAL, VIEW, ALBEDO, ROUGHNESS, web_d_, web_g_); ALBEDO = web_srgb(EMISSION + ALBEDO * (1.0 - METALLIC) * web_d_ + web_g_ + web_light(ALBEDO, METALLIC, ROUGHNESS, SPECULAR, AO, WEB_TURN(NORMAL), WEB_TURN(VIEW), sun_dir, vec3(0.0), IRRADIANCE.rgb, RADIANCE.rgb)); }

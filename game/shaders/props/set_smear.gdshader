@@ -19,7 +19,7 @@ void fragment() {
 	float body = smoothstep(1.0, 0.8, abs(x)) * smoothstep(0.62 - 0.55 * wet, 0.95 - 0.35 * wet, comb);
 	float a = max(body, wheels * (0.5 + 0.5 * line(UV.y * 60.0))) * smoothstep(0.0, 0.25, wet) * left;
 	if (a < 0.02) discard;
-	ALBEDO = mix(vec3(0.02), liquid, murk);
+	ALBEDO = mix(vec3(0.02), web_lin3(liquid), murk);
 	ALPHA = a * mix(0.30, 0.85, murk);
 	ROUGHNESS = 0.12;
 	SPECULAR = 0.5;

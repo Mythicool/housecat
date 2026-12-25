@@ -74,7 +74,7 @@ void fragment() {
 #endif
 	vec4 v = INV_PROJECTION_MATRIX * vec4(at * 2.0 - 1.0, z, 1.0);
 	if (v.z / v.w > VERTEX.z + 0.01) at = SCREEN_UV;
-	vec3 below = textureLod(screen_tex, at, 0.0).rgb;
+	vec3 below = web_lin3(textureLod(screen_tex, at, 0.0).rgb);
 	float curve = (hx + lx + hz + lz - 4.0 * h) / (e * e);
 	float light = clamp(1.0 - curve * 0.085, 0.72, 1.7);
 	float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0);

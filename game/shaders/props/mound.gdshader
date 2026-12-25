@@ -39,7 +39,7 @@ void fragment() {
 	float far = smoothstep(0.35, 1.6, length(VERTEX));          // from far away the bits flow together
 	vec3 h = hash3(id + 7.3);
 	float gap = smoothstep(0.0, 0.35, sqrt(second) - sqrt(best));
-	ALBEDO = mix(dark, light, mix(h.x, 0.5, far)) * mix(mix(1.0 - 0.75 * bump, 1.0, gap), 1.0 - 0.2 * bump, far);
+	ALBEDO = mix(web_lin3(dark), web_lin3(light), mix(h.x, 0.5, far)) * mix(mix(1.0 - 0.75 * bump, 1.0, gap), 1.0 - 0.2 * bump, far);
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	wn = normalize(wn - to * bump * (1.0 - far) + (h - 0.5) * 0.6 * bump * (1.0 - far));
 	NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);

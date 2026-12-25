@@ -37,26 +37,26 @@ void fragment() {
 	int k = int(piece + 0.5);
 	if (k == 21 || k == 24 || k == 27) {             // thick felt
 		float a = noise(p * 0.8) * 0.6 + noise(p * 1.9) * 0.4, b = noise(p * 0.03);
-		c = red * (1.0 + 0.10 * b + 0.16 * a * near);
+		c = web_lin3(red) * (1.0 + 0.10 * b + 0.16 * a * near);
 		high = 0.00045 * a;
 		sheen = 1.0;
 	} else if (k == 22 || k == 28 || k == 29) {      // curly wool
 		float a = abs(noise(p * 0.24)) + 0.6 * abs(noise(p * 0.53 + 4.0));
-		c = white * mix(0.80, 1.04, smoothstep(0.05, 0.55, a));
+		c = web_lin3(white) * mix(0.80, 1.04, smoothstep(0.05, 0.55, a));
 		high = 0.0020 * a;
 		shade = mix(0.72, 1.0, smoothstep(0.1, 0.7, fold)) * mix(0.62, 1.0, open_);
 		sheen = 0.25;
 	} else if (k == 26) {
 		vec3 w = vec3(p.x * 0.42, p.y * 0.055, p.z * 0.42);
 		float a = noise(w) * 0.6 + noise(w * 2.1) * 0.4 * near;
-		c = beard_tone * (0.92 + 0.22 * a);
+		c = web_lin3(beard_tone) * (0.92 + 0.22 * a);
 		high = 0.0016 * a;
 		shade = mix(0.50, 1.0, smoothstep(0.0, 0.7, fold)) * mix(0.55, 1.0, open_);
 		sheen = 0.2;
 	} else if (k == 20) {                            // knitted gloves
 		vec2 u = vec2(p.x * 0.8 + p.z * 0.6, p.y) * 1.25;
 		float a = sin(u.x) * sin(u.y + 1.2 * sin(u.x)) * smoothstep(2.6, 0.9, px);
-		c = white * vec3(0.98, 0.97, 0.95) * (0.93 + 0.07 * a);
+		c = web_lin3(white) * vec3(0.98, 0.97, 0.95) * (0.93 + 0.07 * a);
 		high = 0.0004 * a;
 		sheen = 0.3;
 	} else if (k == 30) {                            // old brass

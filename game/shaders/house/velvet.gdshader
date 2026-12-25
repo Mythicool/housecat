@@ -39,12 +39,12 @@ void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_
 
 void fragment() {
 	vec2 uv = UV / tile;
-	vec4 c = texture(tex_col, uv);
+	vec4 c = web_lin4(texture(tex_col, uv));
 	vec4 r = texture(tex_relief, uv);
 	vec2 grain = (r.xy * 2.0 - 1.0) / gain;
 	// patches: large ones from two turned and stretched looks at the mask of the texture, strokes about as wide as a hand
-	float p1 = texture(tex_col, mat2(vec2(0.31, 0.17), vec2(-0.12, 0.44)) * uv).a;
-	float p2 = texture(tex_col, mat2(vec2(0.62, -0.95), vec2(0.40, 0.24)) * uv + 0.31).a;
+	float p1 = web_lin4(texture(tex_col, mat2(vec2(0.31, 0.17), vec2(-0.12, 0.44)) * uv)).a;
+	float p2 = web_lin4(texture(tex_col, mat2(vec2(0.62, -0.95), vec2(0.40, 0.24)) * uv + 0.31)).a;
 	float stroke = smoothstep(0.25, 0.75, p1) - 0.5 + 0.7 * (smoothstep(0.35, 0.65, p2) - 0.5);
 	vec2 lie = vec2(0.10, -0.24) + brushed * vec2(0.30, 0.42) * stroke + grain * 0.35;
 	hurt = 0.0;
@@ -74,10 +74,10 @@ void fragment() {
 	float vf = dot(VIEW, pile);
 	float flank = sqrt(max(1.0 - vf * vf, 0.0));
 	float bright = mix(0.36, 1.20, pow(flank, 1.6));
-	vec3 a = c.rgb * tint.rgb * COLOR.rgb;
+	vec3 a = c.rgb * web_lin4(tint).rgb * COLOR.rgb;
 	vec3 pale = mix(a, vec3(dot(a, vec3(0.2126, 0.7152, 0.0722))), 0.22) * 2.1 + 0.015;
 	a = mix(a * bright, pale, 0.62 * sheen * pow(flank, 6.0));
-	a = mix(a, torn.rgb * (0.40 + 0.75 * r.x), hurt * 0.62);
+	a = mix(a, web_lin4(torn).rgb * (0.40 + 0.75 * r.x), hurt * 0.62);
 	a = mix(a, a * 0.30 + vec3(0.014, 0.012, 0.008), tear);
 	hurt = max(hurt, tear * 0.6);
 	ALBEDO = a;

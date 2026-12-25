@@ -14,10 +14,10 @@ void fragment() {
 	vec2 s = abs(fract(UV / 0.062) - 0.5) * 0.062;
 	vec2 band = smoothstep(vec2(0.0155) + px, vec2(0.0155) - px, s);
 	float twill = 0.5 + 0.5 * sin((UV.x + UV.y) * 2600.0) * smoothstep(0.0009, 0.0002, max(px.x, px.y));
-	vec3 c = mix(white, red, max(band.x * band.y, 0.5 * (band.x * twill + band.y * (1.0 - twill))));
+	vec3 c = mix(web_lin3(white), web_lin3(red), max(band.x * band.y, 0.5 * (band.x * twill + band.y * (1.0 - twill))));
 	vec2 edge = vec2(half_wide) - abs(UV);
 	float hem = smoothstep(0.012, 0.010, min(edge.x, edge.y));
-	c = mix(c, red * 0.9, hem);
+	c = mix(c, web_lin3(red) * 0.9, hem);
 	vec2 thread = sin(UV * 4200.0) * smoothstep(vec2(0.0007), vec2(0.0002), px);
 	ALBEDO = c * (1.0 + 0.05 * (thread.x + thread.y));
 	NORMAL = n;

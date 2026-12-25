@@ -58,7 +58,7 @@ void fragment() {
 	for (int i = 0; i < steps; i++) {
 		h = 1.0 - (float(i) + 0.35) * each;
 		q = UV + slide * (1.0 - h) - lie * h * h * tall * 0.75;
-		c = textureLod(tex_col, q / tile, lod);
+		c = web_lin4(textureLod(tex_col, q / tile, lod));
 		if (c.a >= h) break;
 		was_h = h;
 		was_a = c.a;
@@ -67,7 +67,7 @@ void fragment() {
 		float f = clamp((was_h - was_a) / max((was_h - was_a) + (c.a - h), 1e-4), 0.0, 1.0);
 		h = mix(was_h, h, f);
 		q = UV + slide * (1.0 - h) - lie * h * h * tall * 0.75;
-		c = textureLod(tex_col, q / tile, lod);
+		c = web_lin4(textureLod(tex_col, q / tile, lod));
 	}
 	if (max(abs(q.x) - size.x * 0.5, abs(q.y) - size.y * 0.5) > 0.004) discard;
 	vec3 hit = VERTEX - VIEW * (1.0 - h) * tall / down;
@@ -86,7 +86,7 @@ void fragment() {
 	float line = 1.0 - smoothstep(0.017, 0.024, min(g.x, g.y) + 0.010 * (hash(k) - 0.5));
 	vec2 e = size * 0.5 - abs(k);
 	line *= step(0.10, min(e.x, e.y));
-	vec3 a = mix(c.rgb, dark.rgb * (0.7 + 0.5 * c.r), line * 0.92);
+	vec3 a = mix(c.rgb, web_lin4(dark).rgb * (0.7 + 0.5 * c.r), line * 0.92);
 	float open = exp(-clamp((0.86 - h) * 2.1, 0.0, 2.0));
 	float side = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	ALBEDO = min(a * mix(0.50, 1.24, open) * (1.0 + 0.25 * side) * mix(1.0, 0.88, pressed), vec3(0.92));

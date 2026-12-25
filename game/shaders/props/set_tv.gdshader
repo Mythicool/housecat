@@ -85,7 +85,7 @@ vec3 pet(vec2 uv, float t) {
 	vec2 q = clamp(middle, half_, 1.0 - half_) + (uv - 0.5) / zoom;
 	vec2 texel = vec2(384.0, 216.0);
 	q = clamp(zoom > 1.0 ? (floor(q * texel) + 0.5 + 0.25 * (fract(q * texel) - 0.5)) / texel : q, 0.5 / texel, 1.0 - 0.5 / texel);      // near it falls apart into points
-	return textureLod(film, (vec2(float(picture % int(grid.x)), float(picture / int(grid.x))) + q) / grid, 0.0).rgb;
+	return web_lin4(textureLod(film, (vec2(float(picture % int(grid.x)), float(picture / int(grid.x))) + q) / grid, 0.0)).rgb;
 }
 
 void fragment() {

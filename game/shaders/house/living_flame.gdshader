@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode blend_add, unshaded, cull_disabled, depth_draw_never, fog_disabled, skip_vertex_transform;
+#include "res://shaders/house/web_color.gdshaderinc"
 // One tongue of the log fire: an upright card that turns to the eye around +y. Several of them stand between the logs. UV2.x: number of the card.
 global uniform float game_time;
 uniform float strength = 1.0;          // 0 out .. 1 a good fire
@@ -43,4 +44,5 @@ void fragment() {
 	float v = body * (0.42 + 1.1 * core * core) + flake;
 	v *= smoothstep(0.0, 0.12, UV.x) * smoothstep(1.0, 0.88, UV.x) * smoothstep(0.0, 0.10, UV.y);
 	ALBEDO = c * v * power * 0.72 * smoothstep(0.0, 0.25, strength);
+	WEB_OUT
 }

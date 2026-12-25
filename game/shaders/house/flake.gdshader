@@ -1,6 +1,7 @@
 shader_type spatial;
 // One snow flake: a small soft disc that always looks at the eye. It is never smaller than a pixel, but then it gets thinner, so far snow does not flicker.
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
+#include "res://shaders/house/web_color.gdshaderinc"
 global uniform vec3 sky_side;
 global uniform vec3 sky_up;
 global uniform vec3 sun_color;
@@ -19,4 +20,5 @@ void fragment() {
 	float d = length(UV - 0.5) * 2.0;
 	ALBEDO = sky_side * 0.75 + sky_up * 0.35 + sun_color * 0.10;
 	ALPHA = smoothstep(1.0, 0.25, d) * thin * 0.9;
+	WEB_OUT
 }

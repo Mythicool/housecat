@@ -1,6 +1,7 @@
 shader_type spatial;
 // Windows of the neighbours. Some are lit in the evening. lights: share of the windows with light, set by the garden every hour.
 render_mode unshaded;
+#include "res://shaders/house/web_color.gdshaderinc"
 uniform float lights = 0.0;
 global uniform vec3 sky_side;
 varying flat float id;
@@ -11,4 +12,5 @@ void fragment() {
 	float on = step(id, lights);
 	vec3 warm = mix(vec3(1.0, 0.62, 0.28), vec3(1.0, 0.78, 0.50), id) * (0.55 + 0.45 * UV.y) * 1.1;
 	ALBEDO = mix(mix(sky_side * 0.28, warm, on), vec3(0.10), bar * 0.8);
+	WEB_OUT
 }

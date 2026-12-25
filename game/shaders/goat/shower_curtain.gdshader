@@ -59,10 +59,10 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	float hem = smoothstep(0.972, 0.975, UV.y) * 0.10 + smoothstep(0.02, 0.017, UV.y) * 0.12;
 	float weave = 0.97 + 0.03 * sin(UV.y * 900.0) * smoothstep(2.0, 0.5, -VERTEX.z);
-	ALBEDO = tint * weave * (1.0 - hem);
+	ALBEDO = web_lin3(tint) * weave * (1.0 - hem);
 	ROUGHNESS = 0.72;
 	SPECULAR = 0.3;
-	BACKLIGHT = tint * 0.35;
+	BACKLIGHT = web_lin3(tint) * 0.35;
 	if (gi_on > 0.5) {
 		IRRADIANCE = vec4(gi_light(wpos, n) * gi_shade(wpos, n), 1.0);
 		RADIANCE = vec4(gi_light(wpos, n) * 0.3, 1.0);

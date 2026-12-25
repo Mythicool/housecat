@@ -30,12 +30,12 @@ void fragment() {
 	vec3 flat_n = NORMAL, n = NORMAL;
 	if (gain > 0.0) {
 		vec2 uv = UV / tile;
-		c = texture(tex_col, uv);
+		c = web_lin4(texture(tex_col, uv));
 		r = texture(tex_relief, uv);
 		vec2 s = (r.xy * 2.0 - 1.0) / gain;
 		n = normalize(NORMAL + TANGENT * s.x + BINORMAL * s.y);
 	}
-	vec3 a = c.rgb * tint.rgb * COLOR.rgb;
+	vec3 a = c.rgb * web_lin4(tint).rgb * COLOR.rgb;
 	float ro = clamp(r.z * rough, 0.03, 1.0);
 #ifdef CLOTH
 	float e = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), edge_power);
@@ -50,7 +50,7 @@ void fragment() {
 	AO = r.w;
 	AO_LIGHT_AFFECT = 0.5;
 #ifdef THIN
-	BACKLIGHT = through.rgb * a;
+	BACKLIGHT = web_lin4(through).rgb * a;
 #endif
 	if (gi_on > 0.5) {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;

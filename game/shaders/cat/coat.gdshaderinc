@@ -1,5 +1,6 @@
 // The colours of the coat, worked out from the rest place of a hair. Another cat only needs other numbers.
 group_uniforms coat;
+#include "res://shaders/house/web_color.gdshaderinc"
 uniform vec3 fur_color : source_color = vec3(0.488, 0.515, 0.565);
 uniform vec3 fur_dark : source_color = vec3(0.300, 0.321, 0.364);
 uniform vec3 fur_pale : source_color = vec3(0.675, 0.713, 0.778);
@@ -35,9 +36,9 @@ float tabby(vec3 p, vec4 part) {
 // Colours of the coat at a place: of the hair (result) and of the soft wool below it. Costly, so ask only once.
 vec3 coat_color(vec3 p, vec4 part, float pale, out vec3 below) {
 	float dark = tabby(p, part) * stripes * (1.0 - 0.75 * pale);
-	vec3 c = mix(fur_color, fur_dark, dark);
-	below = fur_under;
-	c = mix(c, fur_pale, pale * mix(0.80, 0.92, part.x));
+	vec3 c = mix(web_lin3(fur_color), web_lin3(fur_dark), dark);
+	below = web_lin3(fur_under);
+	c = mix(c, web_lin3(fur_pale), pale * mix(0.80, 0.92, part.x));
 	if (white > 0.0) {
 		float wob = 0.14 * (noise(p * 0.11) - 0.5), sock = p.z < 0.0 ? 46.0 : 70.0;
 		float w = white * max(smoothstep(0.36, 0.48, pale + wob), smoothstep(sock + 3.0, sock - 3.0, p.y + 50.0 * wob));
@@ -47,7 +48,7 @@ vec3 coat_color(vec3 p, vec4 part, float pale, out vec3 below) {
 	if (part.x > 0.5) {
 		vec3 h = p - vec3(0.0, 288.0, -234.0);
 		float round_eye = length(vec2(abs(h.x) - 18.0, h.y));
-		c = mix(c, fur_pale, part.x * 0.32 * smoothstep(20.0, 13.5, round_eye) * step(h.z, 8.0) * (1.0 - white));
+		c = mix(c, web_lin3(fur_pale), part.x * 0.32 * smoothstep(20.0, 13.5, round_eye) * step(h.z, 8.0) * (1.0 - white));
 		if (h.z < -10.0) {
 			float lips = smoothstep(1.5, 0.3, abs(h.y - mouth_line(vec3(abs(h.x), h.yz)))) * smoothstep(13.0, 6.0, abs(h.x));
 			c *= 1.0 - 0.55 * lips;

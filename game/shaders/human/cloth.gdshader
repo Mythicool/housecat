@@ -62,9 +62,9 @@ float bend_folds(vec4 l, float at, float bend, float inside) {
 vec3 checks(vec2 m) {
 	vec2 f = abs(fract(m / 48.0) - 0.5) * 48.0, px = max(fwidth(m) * 0.5, vec2(0.01)), wide = smoothstep(vec2(8.0) + px, vec2(8.0) - px, f), thin = smoothstep(vec2(22.8) - px, vec2(22.8) + px, f);
 	float twill = 0.5 + 0.12 * sin((m.x + m.y) * 2.6) * smoothstep(0.8, 0.2, max(px.x, px.y));
-	vec3 c = mix(pyjama_tint, pyjama_mark, wide.x * twill);
-	c = mix(c, pyjama_mark, wide.y * (1.0 - twill) * 1.1);
-	return mix(c, pyjama_mark2, max(thin.x * twill, thin.y * (1.0 - twill)) * 1.3);
+	vec3 c = mix(web_lin3(pyjama_tint), web_lin3(pyjama_mark), wide.x * twill);
+	c = mix(c, web_lin3(pyjama_mark), wide.y * (1.0 - twill) * 1.1);
+	return mix(c, web_lin3(pyjama_mark2), max(thin.x * twill, thin.y * (1.0 - twill)) * 1.3);
 }
 
 void fragment() {
@@ -110,7 +110,7 @@ void fragment() {
 				shade *= 1.0 - 0.5 * bell(d - 6.8, 1.1) - 0.8 * smoothstep(1.0, 0.7, hole);
 			}
 		}
-		a = sweater ? top_tint : robe_tint;
+		a = sweater ? web_lin3(top_tint) : web_lin3(robe_tint);
 		if (!sweater) tile = robe ? pile_tile : cloth_tile;
 	} else if (is_leg) {
 		vec4 l = limb(q, j_thigh, j_shin, j_foot, vec3(0.0, 0.0, -1.0));
@@ -123,7 +123,7 @@ void fragment() {
 		float stitch = pyjama ? 94.0 : 133.0, hem = smoothstep(stitch + 1.0, stitch, q.y);
 		shade *= 1.0 - 0.5 * bell(q.y - stitch, 1.2);
 		high += 0.0008 * hem;
-		a = leg_tint;
+		a = web_lin3(leg_tint);
 	} else {
 		vec3 f = q - vec3(j_foot.x, 0.0, j_foot.z);
 		float up = smoothstep(-10.0, 14.0, dot(f - vec3(0.0, 70.0, -6.0), normalize(vec3(0.0, 0.80, 0.60))));
@@ -132,14 +132,14 @@ void fragment() {
 		girth = 45.837;
 		if (shaft) { r = vec2(f.x - 3.0 - (q.y - 80.0) * -0.115, -f.z); along_ = q.y; }
 		else { r = vec2(f.x - 4.0, f.y - 26.0); along_ = 62.0 - f.z; }
-		a = sock_tint;
+		a = web_lin3(sock_tint);
 		vec2 cell = floor(vec2(atan(r.y, r.x) * girth / 4.5, along_ / 3.6));
 		if (shaft) {
 			float row = cell.y - 24.0, c = abs(mod(cell.x, 12.0) - 6.0);
 			bool on_ = row == 0.0 || row == 12.0 || (row > 1.0 && row < 11.0 && (c + abs(row - 6.0) == 4.0 || c + abs(row - 6.0) == 1.0)) || (row == 6.0 && c >= 5.0);
-			if (on_) a = (row == 0.0 || row == 12.0) ? sock_mark2 : sock_mark;
+			if (on_) a = (row == 0.0 || row == 12.0) ? web_lin3(sock_mark2) : web_lin3(sock_mark);
 			rib = smoothstep(150.0, 156.0, q.y);
-		} else if (f.z < -128.0 || (f.z > 10.0 && f.y < 52.0)) a = sock_mark;
+		} else if (f.z < -128.0 || (f.z > 10.0 && f.y < 52.0)) a = web_lin3(sock_mark);
 		if (!shaft && (abs(f.z + 128.0) < 2.0)) shade *= 0.75;
 	}
 	// threads: derivatives by hand, so that the angle has no edge where it starts again
@@ -161,7 +161,7 @@ void fragment() {
 	if (pyjama) a = mix(checks(uv * 1000.0), vec3(0.62, 0.55, 0.44), button);
 	vec4 c = vec4(0.72, 0.70, 0.67, 1.0), t = vec4(0.5, 0.5, 0.95, 1.0);
 	if (gain > 0.0) {
-		c = wool ? textureGrad(knit_col, uv / tile, ux / tile, uy / tile) : robe ? textureGrad(pile_col, uv / tile, ux / tile, uy / tile) : textureGrad(cloth_col, uv / tile, ux / tile, uy / tile);
+		c = wool ? web_lin4(textureGrad(knit_col, uv / tile, ux / tile, uy / tile)) : robe ? web_lin4(textureGrad(pile_col, uv / tile, ux / tile, uy / tile)) : web_lin4(textureGrad(cloth_col, uv / tile, ux / tile, uy / tile));
 		t = wool ? textureGrad(knit_relief, uv / tile, ux / tile, uy / tile) : robe ? textureGrad(pile_relief, uv / tile, ux / tile, uy / tile) : textureGrad(cloth_relief, uv / tile, ux / tile, uy / tile);
 	}
 	a *= c.rgb * (pyjama ? 1.05 : 1.25);

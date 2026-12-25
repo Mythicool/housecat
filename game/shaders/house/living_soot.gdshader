@@ -23,7 +23,7 @@ void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_
 }
 
 void fragment() {
-	vec4 c = texture(tex_col, UV / tile);
+	vec4 c = web_lin4(texture(tex_col, UV / tile));
 	vec4 r = texture(tex_relief, UV / tile);
 	vec2 g = (r.xy * 2.0 - 1.0) / gain;
 	NORMAL = normalize(NORMAL + (TANGENT * g.x + BINORMAL * g.y) * 0.8);

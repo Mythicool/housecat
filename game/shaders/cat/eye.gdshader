@@ -38,7 +38,7 @@ void sun_on(vec3 L_, vec3 C_, vec3 N_, vec3 V_, vec3 A_, float R_, inout vec3 D_
 	float inner = clamp(dot(i, L_) * 0.75 + 0.25, 0.0, 1.0);             // light spreads behind the cornea
 	D_ += C_ * 1.0 * (true ? 1.0 : LAMP_GAIN) * mix(nl, inner * 1.25, on_iris) / PI;
 	float back = pow(clamp(dot(L_, V_), 0.0, 1.0), 26.0) * clamp(dot(i, V_), 0.0, 1.0);
-	S_ += shine_back * C_ * 1.0 * back * in_pupil * on_iris * smoothstep(0.35, 0.95, pupil) * 0.55;
+	S_ += web_lin3(shine_back) * C_ * 1.0 * back * in_pupil * on_iris * smoothstep(0.35, 0.95, pupil) * 0.55;
 }
 
 void fragment() {
@@ -66,8 +66,8 @@ void fragment() {
 	float fine = noise(vec3(cos(ang) * 11.0, sin(ang) * 11.0, far * 0.55 + wave)) * 0.55 + noise(vec3(cos(ang) * 27.0, sin(ang) * 27.0, far * 0.9)) * 0.45;
 	float sharp = smoothstep(0.30, 0.05, px);
 	fine *= sharp;
-	vec3 c = mix(iris_inner, iris_middle, smoothstep(0.00, 0.30, t + fine * 0.12));
-	c = mix(c, iris_outer, smoothstep(0.35, 0.95, t + fine * 0.12));
+	vec3 c = mix(web_lin3(iris_inner), web_lin3(iris_middle), smoothstep(0.00, 0.30, t + fine * 0.12));
+	c = mix(c, web_lin3(iris_outer), smoothstep(0.35, 0.95, t + fine * 0.12));
 	c *= 0.80 + 0.42 * fine + 0.12 * noise(vec3(hit * 1.1, 9.0));
 	c *= mix(0.45, 1.0, smoothstep(0.0, 0.10, t));                          // dark hem of the pupil
 	c *= mix(1.0, 0.10, smoothstep(6.9, 8.2, far));                         // dark ring at the rim

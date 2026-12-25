@@ -34,7 +34,7 @@ void fragment() {
 	vec3 g = (cross(py, n) * bx + cross(n, px) * by) / max(abs(dot(px, cross(py, n))), 1e-12);
 	NORMAL = normalize(n + g * 0.00009 * near_);
 	float edge = smoothstep(4.2, 6.6, length(vec2(h.x, (h.y + 7.8) * 1.35)));
-	vec3 c = mix(color, rim, edge * 0.8);
+	vec3 c = mix(web_lin3(color), web_lin3(rim), edge * 0.8);
 	c *= mix(1.0, 0.62, smoothstep(-11.5, -14.0, h.y));
 	c *= mix(0.86, 1.05, smoothstep(0.75, 0.25, b) * near_ + (1.0 - near_) * 0.5);
 	ALBEDO = mix(c, vec3(0.012, 0.009, 0.009), hole);

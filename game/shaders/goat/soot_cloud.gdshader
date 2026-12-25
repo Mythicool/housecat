@@ -30,6 +30,7 @@ void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float n = soft(p * 2.2 + rnd.xy * 40.0) * 0.6 + soft(p * 5.1 + rnd.yz * 60.0) * 0.4;
 	float d = smoothstep(1.0, 0.15, length(p) + (n - 0.5) * 0.85);
-	ALBEDO = tone.rgb * (0.7 + 0.8 * n) * room * 1.6;
-	ALPHA = d * a * tone.a;
+	ALBEDO = web_lin4(tone).rgb * (0.7 + 0.8 * n) * room * 1.6;
+	ALPHA = d * a * web_lin4(tone).a;
+	WEB_OUT
 }

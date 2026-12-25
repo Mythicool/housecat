@@ -44,7 +44,7 @@ void fragment() {
 	float board = floor(h.z * 8.0);
 	vec2 q = vec2(p.x * flip.x / tile.x + g.x, (board + 0.5 + across * flip.y / 0.15) / 8.0);
 	vec2 sc = vec2(flip.x / tile.x, flip.y / 1.2);
-	vec4 c = textureGrad(tex_col, q, dx * sc, dy * sc);
+	vec4 c = web_lin4(textureGrad(tex_col, q, dx * sc, dy * sc));
 	vec4 r = textureGrad(tex_relief, q, dx * sc, dy * sc);
 	vec2 slope = (r.xy * 2.0 - 1.0) / gain * flip;
 
@@ -70,7 +70,7 @@ void fragment() {
 	lean += (vec2(h.x, g.y) - 0.5) * vec2(0.004, 0.010) + vec2(0.0, across / plank.y * 0.012 * (g.z - 0.3));
 	slope = slope * (1.0 - open) + lean;
 
-	vec3 col = c.rgb * tint.rgb;
+	vec3 col = c.rgb * web_lin4(tint).rgb;
 	float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
 	col = mix(vec3(l), col, 0.60 + 0.20 * g.x) * (0.95 + 0.42 * g.y) * mix(vec3(1.0), vec3(1.05, 0.97, 0.88), g.z);
 	col *= (0.92 + 0.16 * wide.r) * (0.95 + 0.10 * wc.r) * (1.0 + 0.10 * wc.b);

@@ -102,8 +102,8 @@ void fragment() {
 		shade *= mix(mix(0.55, 1.0, smoothstep(0.5, 0.15, abs(f))), 0.85, melt);
 		n = normalize(n + normalize(cross(t, n)) * (f * 1.3 + (r - 0.5) * 0.7) * (1.0 - melt) * (FRONT_FACING ? 1.0 : -1.0));
 	}
-	vec3 c = mix(dark, tips, clamp(0.12 + 0.55 * s * s + 0.60 * (tone - 0.4), 0.0, 1.0));
-	if (kind > 1.5) c = kind > 2.5 ? dark * 0.55 : mix(brow_tone, tips, 0.35 * tone);
+	vec3 c = mix(web_lin3(dark), web_lin3(tips), clamp(0.12 + 0.55 * s * s + 0.60 * (tone - 0.4), 0.0, 1.0));
+	if (kind > 1.5) c = kind > 2.5 ? web_lin3(dark) * 0.55 : mix(web_lin3(brow_tone), web_lin3(tips), 0.35 * tone);
 	ALBEDO = c * mix(0.45, 1.0, shade);
 	ALPHA = clamp(cover, 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.18;

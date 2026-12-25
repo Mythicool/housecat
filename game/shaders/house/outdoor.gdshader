@@ -24,10 +24,10 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 a = tint.rgb * COLOR.rgb;
+	vec3 a = web_lin4(tint).rgb * COLOR.rgb;
 	float rough = 0.9;
 	if (gain > 0.0) {
-		a *= texture(tex_col, UV / tile).rgb;
+		a *= web_lin4(texture(tex_col, UV / tile)).rgb;
 		vec4 r = texture(tex_relief, UV / tile);
 		vec2 s = (r.xy * 2.0 - 1.0) / gain * (1.0 - 0.7 * ground);
 		NORMAL = normalize(NORMAL + TANGENT * s.x + BINORMAL * s.y);
@@ -49,6 +49,6 @@ void fragment() {
 	IRRADIANCE = vec4(l * 0.75 + sky_side * 0.15, 1.0);
 	RADIANCE = vec4(l * 0.5, 1.0);
 	float d = length(VERTEX);
-	FOG = vec4(sky_side * (0.72 - 0.30 * night), 1.0 - exp(-max(d - 12.0, 0.0) * 0.0045));
 	WEB_LIGHT
+	ALBEDO = mix(web_srgb(sky_side * (0.72 - 0.30 * night)), ALBEDO, exp(-max(d - 12.0, 0.0) * 0.0045));         // haze
 }

@@ -30,4 +30,5 @@ void fragment() {
 		ALBEDO = light * 1.25;
 		ALPHA = on * smoothstep(0.16, 0.05, x) * smoothstep(0.0, 0.15, drop) * smoothstep(1.0, 0.55, drop) * 0.55;
 	}
+	WEB_OUT
 }
