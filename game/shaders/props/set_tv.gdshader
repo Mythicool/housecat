@@ -6,6 +6,14 @@ global uniform float game_time;
 uniform float on = 0.0;
 uniform float scared = -100.0;      // game_time of the last paw
 uniform float bright = 0.42;
+// the other channel: a film of a pet camera (src/goat/replay), ten pictures side by side
+uniform float films = 0.0;
+uniform sampler2D film : source_color, filter_linear;
+uniform vec2 grid = vec2(5.0, 2.0);
+uniform int picture = 0;
+uniform float hiss = 0.0;           // snow between two films
+uniform float zoom = 1.0;
+uniform vec2 middle = vec2(0.5);    // where the hero is: that place comes nearer
 
 float hash(float p) { return fract(sin(p * 127.1 + 0.7) * 43758.5453); }
 float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -42,7 +50,7 @@ vec3 bird(vec3 c, vec2 p, float id, float t) {
 	return c;
 }
 
-vec3 film(vec2 uv, float t) {
+vec3 film_birds(vec2 uv, float t) {
 	vec2 p = (uv - 0.5) * vec2(1.777, -1.0);
 	vec3 c = mix(vec3(0.62, 0.72, 0.84), vec3(0.93, 0.95, 0.97), smoothstep(0.45, -0.35, p.y));
 	// a dim wood far behind, out of focus
@@ -68,12 +76,24 @@ vec3 film(vec2 uv, float t) {
 	return c;
 }
 
+vec3 pet(vec2 uv, float t) {
+	if (hiss > 0.5) {
+		float n = hash2(floor(uv * vec2(192.0, 108.0)) + floor(t * 24.0) * 7.3);
+		return vec3(0.62 * n * n + 0.25 * step(0.5, fract(uv.y * 1.6 + t * 2.3)));
+	}
+	vec2 half_ = vec2(0.5 / zoom);
+	vec2 q = clamp(middle, half_, 1.0 - half_) + (uv - 0.5) / zoom;
+	vec2 texel = vec2(384.0, 216.0);
+	q = clamp(zoom > 1.0 ? (floor(q * texel) + 0.5 + 0.25 * (fract(q * texel) - 0.5)) / texel : q, 0.5 / texel, 1.0 - 0.5 / texel);      // near it falls apart into points
+	return textureLod(film, (vec2(float(picture % int(grid.x)), float(picture / int(grid.x))) + q) / grid, 0.0).rgb;
+}
+
 void fragment() {
 	ALBEDO = vec3(0.010);
 	ROUGHNESS = 0.18;
 	SPECULAR = 0.5;
 	if (on > 0.0) {
-		vec3 c = pow(film(UV, game_time), vec3(1.5));
+		vec3 c = films > 0.5 ? pet(UV, game_time) * 1.7 : pow(film_birds(UV, game_time), vec3(1.5));
 		float open = smoothstep(0.0, 1.0, on);
 		c *= step(abs(UV.y - 0.5), 0.5 * open + 0.004);             // it opens from a line in the middle
 		EMISSION = c * bright * mix(3.0, 1.0, open);

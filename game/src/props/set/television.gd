@@ -1,7 +1,16 @@
 class_name Television
 extends Node3D
 ## The television. A paw on the remote control switches it. It shows birds at a feeder. A paw on the glass scares them away, they come back.
+## It has a second channel: the films of the pet cameras (src/goat/replay). Each film runs once as it was taken, wide and jerky, then the best picture stands still and comes nearer in three hard steps.
+##   Television.now.show_films(list)   film   stage   film_over (signal)   reel_over (signal)   stop_films()       a cat that presses `use` before it sees the films of the day
 ##   Television.now   switch(on, by)   is_on    Bus.mischief: tv_on 4, tv_paw 2. Bus.cat_did(&"watch_tv") when the cat sits before it for a while.
+
+signal film_over(film: Film)
+signal reel_over(whole: bool)    ## false: somebody has switched it off
+
+const STILL := 1.9               ## seconds that the best picture stands
+const ZOOMS := [1.0, 1.9, 3.3]
+const HISS := 0.30               ## seconds of snow before every film
 
 static var now: Television
 
@@ -14,6 +23,33 @@ var _hum := -1
 var _chirp := 1.0
 var _pressed := -100.0
 var _remotes: Array[Prop] = []
+
+var film: Film                   ## the one that runs now
+var stage: StringName = &""      ## hiss, runs, still
+var reel: Array[Film] = []       ## what comes after it
+var viewer: StringName = &""     ## who has asked for them: cat or human
+var _t := 0.0
+var _step := -1
+var _was_on := false
+
+
+## The cat sits down on the carpet and looks at its own work.
+class Viewing extends Interact:
+	var tv: Television
+	func can(cat: Cat) -> bool:
+		prompt = "What the cameras saw"
+		if tv.film or PetCams.me == null or PetCams.me.films.is_empty() or cat.mode != Cat.Mode.GROUND or cat.global_position.y > 0.3: return false
+		var at := tv._screen.global_transform * Vector3(0.0, 0.0, 1.45)
+		spot = Transform3D(Basis(Vector3.UP, atan2(-(tv.global_position.x - at.x), -(tv.global_position.z - at.z))), Vector3(at.x, cat.global_position.y, at.z))
+		return true
+	func begin(_cat: Cat) -> void:
+		time = 0.0
+		tv.show_films(PetCams.me.reel(), &"cat")
+	func tick(_cat: Cat, dt: float) -> bool:
+		time += dt
+		return tv.film != null and tv.viewer == &"cat"
+	func end(_cat: Cat) -> void:
+		if tv.viewer == &"cat": tv.stop_films()
 
 
 static func place(screen: MeshInstance3D) -> Television:
@@ -37,7 +73,12 @@ func _ready() -> void:
 		_remotes.append(p)
 		PawPlaces.add(p, p.look.box.grow(0.035), func(_i: int, _at: Vector3) -> void: _button(p))
 	for x: float in [-0.42, 0.0, 0.42]:
-		PawUse.add(_screen, Vector3(x, -0.20, 0.0), 0.14, func() -> String: return "Catch the birds" if is_on else "", scare)
+		PawUse.add(_screen, Vector3(x, -0.20, 0.0), 0.14, func() -> String: return "Catch the birds" if is_on and film == null else "", scare)
+	var v := Viewing.new()
+	v.tv = self
+	v.verb = &"sit"
+	v.rank = 1.5
+	v.put_on(_screen, Vector3(0.0, -0.75, 1.05), 0.55)
 	set_physics_process(false)
 
 
@@ -71,12 +112,96 @@ func switch(on: bool, by: StringName = &"cat") -> void:
 		World.noise(global_position, 0.35, &"tv", self)
 		if by == &"cat": Bus.mischief.emit(&"tv_on", self, 4, global_position)
 	else:
+		_end_reel(false)
 		Sfx.stop(_hum, 0.1)
 		_hum = -1
 
 
+# --- the other channel ---
+
+## Films one after the other. It switches itself on, and goes back to what it was before.
+func show_films(list: Array, by: StringName = &"human") -> void:
+	var good := list.filter(func(f: Film) -> bool: return f != null and f.tex != null)
+	if good.is_empty(): return
+	if film == null: _was_on = is_on
+	reel.assign(good)
+	viewer = by
+	switch(true, &"human")
+	set_physics_process(true)
+	_next_film()
+
+
+func stop_films() -> void:
+	if film == null: return
+	_end_reel(false)
+	if not _was_on: switch(false, &"human")
+
+
+func _end_reel(whole: bool) -> void:
+	if film == null: return
+	film = null
+	stage = &""
+	reel.clear()
+	viewer = &""
+	_mat.set_shader_parameter("films", 0.0)
+	reel_over.emit(whole)
+
+
+func _next_film() -> void:
+	if reel.is_empty():
+		_end_reel(true)
+		if not _was_on: switch(false, &"human")
+		return
+	film = reel.pop_front()
+	stage = &"hiss"
+	_t = 0.0
+	_step = -1
+	_mat.set_shader_parameter("film", film.tex)
+	_mat.set_shader_parameter("grid", Vector2(Film.GRID))
+	_mat.set_shader_parameter("films", 1.0)
+	_mat.set_shader_parameter("hiss", 1.0)
+	_mat.set_shader_parameter("zoom", 1.0)
+	Sfx.play(&"tv_hiss", global_position)
+
+
+func _run_film(dt: float) -> void:
+	_t += dt
+	match stage:
+		&"hiss":
+			if _t < HISS: return
+			stage = &"runs"
+			_t = 0.0
+			_mat.set_shader_parameter("hiss", 0.0)
+			_run_film(0.0)
+		&"runs":
+			var i := int(_t / Film.EACH)
+			if i < Film.COUNT:
+				if i != _step: _mat.set_shader_parameter("picture", i)
+				_step = i
+				return
+			stage = &"still"
+			_t = 0.0
+			_step = -1
+			_mat.set_shader_parameter("picture", film.best)
+			_mat.set_shader_parameter("middle", film.spot(film.best))
+			_run_film(0.0)
+		&"still":
+			var i := mini(int(_t / STILL * ZOOMS.size()), ZOOMS.size() - 1)
+			if i != _step:
+				_step = i
+				_mat.set_shader_parameter("zoom", ZOOMS[i])
+				if i > 0: Sfx.play(&"cam_zoom", global_position)
+			if _t < STILL: return
+			var f := film
+			film_over.emit(f)
+			if film == f: _next_film()
+
+
 ## The birds fly up.
 func scare(at: Vector3) -> void:
+	if film:
+		Sfx.impact(&"skin", &"glass", 1.0, at, 0.3)
+		return
 	_mat.set_shader_parameter("scared", World._time)
 	_chirp = 5.0
 	Sfx.impact(&"skin", &"glass", 1.4, at, 0.3)
@@ -89,6 +214,9 @@ func _physics_process(dt: float) -> void:
 	_mat.set_shader_parameter("on", _glow)
 	if not is_on:
 		if _glow <= 0.0: set_physics_process(false)
+		return
+	if film:
+		_run_film(dt)
 		return
 	_chirp -= dt
 	if _chirp < 0.0:
