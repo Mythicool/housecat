@@ -145,7 +145,8 @@ func press() -> void:
 func _key() -> void:
 	var cat := World.cat as Cat
 	if storm > 0 or cat.mode != Cat.Mode.GROUND or cat.locked or cat.holding or not has_cat(): return
-	if _clock - _by_key > 1.5 and not is_same((cat.get_node(^"Use") as CatUse).best, _use): return
+	var other: Variant = (cat.get_node(^"Use") as CatUse).best
+	if _clock - _by_key > 1.5 and is_instance_valid(other) and not is_same(other, _use): return
 	_by_key = _clock
 	press()
 

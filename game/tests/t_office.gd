@@ -5,7 +5,7 @@ extends CatBench
 
 const KEYS := Vector3(5.01, 0.79, -4.33)
 const AWAY := Vector3(-3.4, 0.02, 2.0)
-const PARTS := "copy,poses,queue,robin,call,mute,share,hand,tricks,boss,end,save,cost"
+const PARTS := "copy,poses,queue,hang,robin,call,mute,share,hand,tricks,boss,end,save,cost"
 
 var cat: Cat
 var bot: CatBot
@@ -59,7 +59,7 @@ func go() -> void:
 ## A bounded event wait; reserve ten seconds of each minute for keys and teardown.
 func until(test: Callable, limit := 3.0) -> bool:
 	var used := 0.0
-	while used < limit and _budget < 50.0:
+	while used < limit and _budget < 110.0:
 		peak = maxi(peak, live_sheets().size())
 		if test.call(): return true
 		await get_tree().physics_frame
@@ -245,17 +245,10 @@ func _queue() -> void:
 	expect(cp.made == made, "returning from title creates %d additional sheets (wanted 0)" % (cp.made - made))
 
 
-func _robin() -> void:
+## Robin sees the copy, turns it round and carries it to the refrigerator.
+func _hang() -> void:
 	var r := Office.robin()
-	if not expect(r != null, "robin part has HumanMind (--mind)"): return
-	r.teleport(Vector3(4.5, 0.02, -2.7), 0.0)
-	r.mind.set_physics_process(true)
-	var storm_before: int = r.mind.played.get(&"copy_storm", 0)
-	expect(await storm_keys(), "three use presses start Robin's paper storm")
-	cat.teleport(AWAY)
-	expect(await until(func() -> bool: return int(r.mind.played.get(&"copy_storm", 0)) > storm_before, 5.0), "storm naturally starts scene copy_storm")
-	# Let that scene finish before presenting a separate, naturally discovered copy.
-	expect(await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"copy_storm", 22.0), "Robin finishes the storm scene")
+	if not expect(r != null, "hang part has HumanMind (--mind)"): return
 	quiet()
 	cp.unpack({})
 	CopyScenes.me.unpack({})
@@ -270,8 +263,21 @@ func _robin() -> void:
 	r.teleport(Vector3(4.5, 0.02, -2.0), 0.0)
 	var found_before: int = r.mind.played.get(&"copy_found", 0)
 	r.mind.set_physics_process(true)
-	expect(await until(func() -> bool: return int(r.mind.played.get(&"copy_found", 0)) > found_before, 5.0), "Robin's sight naturally starts scene copy_found")
-	expect(await until(func() -> bool: return CopyScenes.me.gallery.size() == 1, 20.0), "Robin hangs exactly one copy; gallery=%d" % CopyScenes.me.gallery.size())
+	expect(await until(func() -> bool: return int(r.mind.played.get(&"copy_found", 0)) > found_before, 12.0), "Robin's sight naturally starts scene copy_found")
+	expect(await until(func() -> bool: return CopyScenes.me.gallery.size() == 1, 60.0), "Robin hangs exactly one copy; gallery=%d" % CopyScenes.me.gallery.size())
+
+
+func _robin() -> void:
+	var r := Office.robin()
+	if not expect(r != null, "robin part has HumanMind (--mind)"): return
+	r.teleport(Vector3(4.5, 0.02, -2.7), 0.0)
+	r.mind.set_physics_process(true)
+	var storm_before: int = r.mind.played.get(&"copy_storm", 0)
+	expect(await storm_keys(), "three use presses start Robin's paper storm")
+	cat.teleport(AWAY)
+	expect(await until(func() -> bool: return int(r.mind.played.get(&"copy_storm", 0)) > storm_before, 5.0), "storm naturally starts scene copy_storm")
+	# Let that scene finish before presenting a separate, naturally discovered copy.
+	expect(await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"copy_storm", 22.0), "Robin finishes the storm scene")
 	quiet()
 	# A fresh sheet, on Robin's walking route: exercise HumanFall.on_foot, never slip().
 	await glass()

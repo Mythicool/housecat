@@ -89,7 +89,7 @@ func _meeting() -> void:
 	for i in 600:
 		if c.on: break
 		await secs(0.1)
-	await F.film(self, "meeting", 34.0, 16, 4, 480, {4.0: func() -> void: turn(Vector3(5.04, 0.79, -4.45), PI), 9.0: func() -> void: c.press(0), 24.0: func() -> void: c.press(2)})
+	await F.film(self, "meeting", 30.0, 16, 4, 480, {4.0: func() -> void: turn(Vector3(5.04, 0.79, -4.45), PI), 9.0: func() -> void: c.press(0), 24.0: func() -> void: c.press(2)})
 
 
 func _rescue() -> void:
@@ -97,7 +97,7 @@ func _rescue() -> void:
 	await put(KEYS, 0.0)
 	c.join(true)
 	c.age = 20.0
-	await F.film(self, "rescue", 40.0, 16, 4, 480)
+	await F.film(self, "rescue", 30.0, 16, 4, 480)
 
 
 func _boss() -> void:
