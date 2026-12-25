@@ -3,6 +3,7 @@
 # usage: tools/gd.sh <seconds> [godot arguments] -- [game arguments]     example: tools/gd.sh 60 --resolution 1280x720 -- --auto=t_boot
 # TAG=name keeps separate logs (needed when two sessions work at once). KEEP=1 goes on after errors. LINES_MAX=60 lines of output.
 # BLIND=1 for everything that nobody has to look at: no window, fixed steps of 1/60 s. It needs 0.8 GB instead of 2.8 GB, and a busy computer cannot make a check red. No pictures. FPS=60 alone: fixed steps with a window (films).
+# CRASH=1 when a program ends with 139 and says nothing: tools/crash.py watches it and prints the thread, the module and the way there.
 # QUIET=1 for speed tests: nobody else runs meanwhile. A test may have to wait for a place, so give the call a long time limit.
 { # bash reads up to the closing bracket before it begins: whoever changes this file breaks no script that waits in it
 source "$(dirname "$0")/env.sh"; S=$1; shift; STEPS=
@@ -10,7 +11,7 @@ if [ -n "$BLIND" ]; then STEPS="--headless --fixed-fps ${FPS:-60}"; export NEED=
 export SHOT_DIR="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$SHOT_DIR"; LOG="$SHOT_DIR/gd_${TAG:-main}.log"; take_turn; SHAPES="$(dirname "$TURNS")/.shapes"; MAKES=
 play() {      # starts the game and watches its log. R is the exit code, error, or shapes: without a window the game cannot make the bodies, it needs the finished ones in user://cache
   local L= HALF= PID T1=$SECONDS; R=0; : > "$LOG"; exec 7< "$LOG"
-  $([ -z "$QUIET" ] && echo "nice -n 10") timeout -k 2 "$S" "$GDEXE" $STEPS --path "$GAME" "$@" > "$LOG" 2>&1 & PID=$!
+  $([ -z "$QUIET" ] && echo "nice -n 10") timeout -k 2 "$S" ${CRASH:+python -S "$ROOT/tools/crash.py"} "$GDEXE" $STEPS --path "$GAME" "$@" > "$LOG" 2>&1 & PID=$!
   while kill -0 $PID 2>/dev/null; do      # reads only what is new in the log and starts one small program per second, not five
     sleep 1
     while IFS= read -r -u 7 L || { HALF="$HALF$L"; false; }; do
