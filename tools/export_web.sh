@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Builds build/web/ (the page with the game) from the last commit: bakes what is missing or old, exports, makes the page (web/build.mjs), and starts it once in Chrome.
 # usage: tools/export_web.sh [release|debug]     SKIP="bake test" leaves parts out, BAKE=all makes both packs again.     A look at it: node tools/browser.mjs --serve=8123, then http://127.0.0.1:8123/
+# NAME=_try SKIP="bake test" makes build/web_try beside the real one, with the packs as they are, while another export runs.
 # Ends with 0 only when everything went well, the test in Chrome too. After a failed bake or export build/web stays as it was.
-source "$(dirname "$0")/env.sh"; KIND="${1:-release}"; W="$ROOT/build/src_web"; R="$ROOT/build/raw_web"; O="$ROOT/build/web"; P="$ROOT/build/web_pack"; export NEED=${NEED:-900}; HERE="$ROOT/tools"
+source "$(dirname "$0")/env.sh"; KIND="${1:-release}"; W="$ROOT/build/src_web$NAME"; R="$ROOT/build/raw_web$NAME"; O="$ROOT/build/web$NAME"; P="$ROOT/build/web_pack"; export NEED=${NEED:-900}; HERE="$ROOT/tools"
 mkdir -p "$W" "$R" "$O" "$P"; echo "*" > "$ROOT/build/.gdignore"
 # one export at a time, all of them use the same folders. Nobody holds a test place while waiting here
-L="$ROOT/build/.export"; SAID=; until mkdir "$L" 2>/dev/null; do [ -z "$SAID" ] && { SAID=1; echo "(another export runs, this one waits)"; }; _dead "$L" && rm -rf "$L"; sleep 5; done; echo $$ > "$L/pid"; trap 'rm -rf "$L"' EXIT
+L="$ROOT/build/.export$NAME"; SAID=; until mkdir "$L" 2>/dev/null; do [ -z "$SAID" ] && { SAID=1; echo "(another export runs, this one waits)"; }; _dead "$L" && rm -rf "$L"; sleep 5; done; echo $$ > "$L/pid"; trap 'rm -rf "$L"' EXIT
 C=$(git -C "$ROOT" rev-parse --short HEAD)
 # A pack knows its commit (build/<file>.from). It is old when something that is in it has changed since: the page finds shapes by their names alone, and an old sofa would stand in the new house without a word
 old() { local c; [ "$BAKE" = all ] || [ ! -f "$P/$1" ] || ! c=$(cat "$ROOT/build/$1.from" 2>/dev/null) || ! git -C "$ROOT" diff --quiet "$c" "$C" -- "${@:2}" 2>/dev/null; }
