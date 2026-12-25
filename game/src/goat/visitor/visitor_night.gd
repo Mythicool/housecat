@@ -21,6 +21,7 @@ const LOUD := 0.26               ## a noise that counts
 const BIG := 0.68                ## one of these is enough
 const MEMORY := 20.0             ## seconds until a bang is forgotten
 const WHO := &"visitor"
+const NIGHT := Color(0.52, 0.57, 0.80)          ## the eye does not get used to it: the house sleeps
 const ROOF_LAMP := &"ceiling_hall"
 const NAMES := ["Shh!", "SHH!", "Shhhhh!", "He is begging you"]
 
@@ -163,7 +164,7 @@ func _watch_clock() -> void:
 	var r := World.human as Human
 	if r and r.mind:
 		if r.mind.scene == null or r.mind.scene.id != &"visitor_night": r.mind.want(&"visitor_night", HumanMind.PRATFALL, null, 6.0)
-		if not r.motion.face.asleep and h >= 6.0 and h < 23.2: return
+		if not r.motion.face.asleep and Plan.room_at(r.global_position) != &"bedroom" and h >= 6.0 and h < 23.2: return
 	if (h >= FROM or h < 3.0 or World.args.has("visitor")) and _sim_free(): begin()
 
 
@@ -256,14 +257,28 @@ func _physics_process(dt: float) -> void:
 		_follow_sack()
 		if stage in [&"work", &"shh"]: _catch_things(dt)
 		_make_way()
+	_eye(dt)
 	_sing(dt)
 	jokes.tick(dt)
 	beat.emit()
 
 
+## Somebody who sits still and does not touch the mouse wants to watch. The camera turns slowly to where it happens, and any touch ends that.
+func _eye(dt: float) -> void:
+	var c := World.cat as Cat
+	var eye := c.camera
+	if eye == null or eye._quiet < 2.0 or c.speed > 0.1 or c.mode != Cat.Mode.GROUND or not is_instance_valid(he): return
+	var to := he.global_position if stage in [&"shh", &"work", &"away", &"hide", &"chase"] else _flue(0.0)
+	var way := to - c.global_position
+	if stage == &"out" or Vector2(way.x, way.z).length() < 0.6 or Vector2(way.x, way.z).length() > 9.0: return
+	var off := wrapf(atan2(-way.x, -way.z) - eye.yaw, -PI, PI)
+	if absf(off) > 0.35: eye.yaw += clampf((off - signf(off) * 0.30) * 0.9, -0.8, 0.8) * dt * smoothstep(2.0, 3.0, eye._quiet)
+
+
 # =====================================================================  he comes
 
-func begin() -> void:
+## from = &"work": he is already out of the chimney and at work (tests).
+func begin(from := &"sky") -> void:
 	if is_on(): return
 	_run += 1
 	night = _clock_night()
@@ -283,7 +298,23 @@ func begin() -> void:
 	todo = [&"sack", &"present_0", &"present_1", &"snack", &"present_2", &"list", &"gift"]
 	jokes.begin()
 	_go(&"sky")
-	_night(_run)
+	if from == &"work": _at_work(_run)
+	else: _night(_run)
+
+
+func _at_work(r: int) -> void:
+	fire.automatic = false
+	fire.strength = EMBERS
+	_night_light(true)
+	_he_in_chimney()
+	he.motion.posture = &"stand"
+	he.motion._fresh = true
+	he.my().up_there = 0.0
+	he.visible = true
+	he.teleport(_hearth(0.0, 1.4), he.yaw)
+	he.solid_on(true)
+	_sack_lands()
+	_working(r)
 
 
 func _night(r: int) -> void:
@@ -297,6 +328,10 @@ func _night(r: int) -> void:
 	if r != _run: return
 	_go(&"shh")
 	await _meet(r)
+	if r == _run: _working(r)
+
+
+func _working(r: int) -> void:
 	while r == _run and age < MOST:
 		if alarm:
 			_go(&"hide")
@@ -377,14 +412,15 @@ func _night_light(on: bool) -> void:
 	Secrets.dark(WHO, on)
 	if on:
 		_small_lamps()
-	l.mood(WHO, Color(0.62, 0.68, 0.92) if on else Color.WHITE, 0.25 if on else 0.0, 0.0)
+	if not on: l.mood(WHO, Color.WHITE, 0.0, 0.0)
 
 
 ## The clock puts them out at eleven, but tonight they stay.
 func _small_lamps() -> void:
 	var l := World.light as HouseLight
+	if l and not l.has_mood(WHO): l.mood(WHO, NIGHT, 0.75, 0.0)          # the end of a charm or a page takes it away with all the others
 	if l and not (World.sim and (World.sim as Sim).director.is_on(&"power_cut")):
-		for id: Array in [[&"fir", 1.0], [&"table_lamp", 0.5], [&"floor_lamp", 0.42], [ROOF_LAMP, 0.08]]: if l.lamps.has(id[0]) and not l.is_on(id[0]): l.switch(id[0], true, id[1])
+		for id: Array in [[&"fir", 1.0], [&"table_lamp", 0.5], [ROOF_LAMP, 0.06]]: if l.lamps.has(id[0]) and not l.is_on(id[0]): l.switch(id[0], true, id[1])
 
 
 ## A cat that sleeps hears bells before everybody else.
@@ -709,6 +745,7 @@ func bang(how: float, at: Vector3) -> void:
 		_give_away(at)
 		return
 	if not _bangs.is_empty() and _time - _bangs[-1].x < 0.5 and how < BIG: return
+	if World.is_test and World.args.has("trace"): print("      bang %.2f at %s, stage %s" % [how, at.snappedf(0.1), stage])
 	_bangs.append(Vector2(_time, 1.0 if how >= BIG else 0.34))
 	he.my().fear = 1.0
 	he.hold_up(0.8)
@@ -890,6 +927,8 @@ func _hide(r: int) -> void:
 	if comes: await till(func() -> bool: return VisitorRobin.done, 75.0, r)
 	else: await step(6.0, r)
 	searching = false
+	if r != _run: return
+	if comes: await till(func() -> bool: return not Plan.room_at((World.human as Human).global_position) == &"living", 14.0, r)          # first the slippers have to be far away
 	if r != _run: return
 	if World.light and not comes: World.light.switch(MindActs.BED_LAMP, false)
 	if not await step(1.2, r): return
@@ -1263,6 +1302,7 @@ func _finish() -> void:
 	alarm = false
 	searching = false
 	VisitorRobin.wake = false
+	VisitorRobin.leaves = false
 	if is_instance_valid(sack): sack.queue_free()
 	sack = null
 	_on_back = false
@@ -1343,7 +1383,7 @@ func _write_diary(of := night) -> void:
 func _make_way() -> void:
 	var robin := World.human as Human
 	if robin == null or stage in [&"sky", &"stuck", &"out", &"cork"] or hidden != &"": return
-	if robin.mind and robin.motion.posture == &"stand" and robin.global_position.distance_to(he.global_position) < 3.0 and stage in [&"work", &"chase"] and not searching and not robin.motion.face.asleep: alarm = true
+	if robin.mind and robin.motion.posture == &"stand" and robin.global_position.distance_to(he.global_position) < 3.0 and stage in [&"work", &"chase"] and not searching and not VisitorRobin.leaves and not robin.motion.face.asleep: alarm = true
 
 
 # =====================================================================  music: a plucked bass on tiptoe and small bells

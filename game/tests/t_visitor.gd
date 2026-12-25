@@ -241,10 +241,9 @@ func _morning() -> void:
 func to_work(jobs: Array[StringName]) -> void:
 	n.unpack({})
 	await stand(n._hearth(0.5, 2.4), n._flue(0.4))
-	await to_stage(&"stuck")
-	n.pulls = 3
-	await until(func() -> bool: return n.stage == &"work", 25.0)
+	n.begin(&"work")
 	n.todo.assign(jobs)
+	await ticks(20)
 
 
 func film(file: String, seconds: float, count := 16) -> void: if World.args.has("film"): await F.film(self, file, seconds, count, 4, 480)
@@ -618,7 +617,7 @@ func _night() -> void:
 	print("      way: ", await bot.walk_to(n._hearth(0.0, 1.0), 0.2))
 	await _to_boots()
 	hold("mouth")
-	await secs(0.5)
+	await until(func() -> bool: return cat.bite.on, 1.5)
 	expect(cat.bite.on and cat.bite.grip is VisitorNight.BootGrip, "teeth in a boot (cat %s)" % cat.global_position.snappedf(0.01))
 	hold("back")
 	expect(await until(func() -> bool: return n.stage != &"stuck", 8.0), "he is out after %d pulls, %.1f s" % [n.pulls, n.t])

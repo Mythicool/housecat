@@ -3,7 +3,7 @@ extends Node3D
 ## Everything black: clouds, the prints of big boots, and a cat that has stood below a chimney.
 ##   Soot.puff(at, 1.0, push)     a cloud, 1.0 is a whole chimney
 ##   Soot.me.step(at, way)        the print of a boot, as long as "dirty" lasts
-##   Soot.me.cat = 1.0            black as coal. It wears off in a minute, and most of it at once with shake()
+##   Soot.me.cat = 1.0            black as coal. It wears off in a minute, a little faster with shake()
 
 const MOST := 90
 const TIME := 60.0               ## seconds until the cat is gray again
@@ -153,9 +153,9 @@ func _physics_process(dt: float) -> void:
 	var c := World.cat as Cat
 	if c == null or not c.has_meta("body"): return
 	cat = maxf(cat - dt / TIME, 0.0)
-	_itch = _itch + dt if cat > 0.3 and c.mode == Cat.Mode.GROUND and c.speed < 0.15 and not c.bite.on else maxf(_itch - dt, 0.0)
+	_itch = _itch + dt if cat > 0.3 and c.mode == Cat.Mode.GROUND and c.speed < 0.15 and not c.bite.on else (maxf(_itch - dt, 0.0) if _itch > 0.0 else _itch + dt)
 	if _itch > 5.0:                              # nobody has to tell a cat
-		_itch = 0.0
+		_itch = -16.0
 		shake()
 	if _shake > 0.0:
 		var before := _shake
@@ -165,7 +165,7 @@ func _physics_process(dt: float) -> void:
 		if before > 0.55 and _shake <= 0.55 or before > 0.2 and _shake <= 0.2:
 			puff(c.global_position + Vector3.UP * 0.14, 0.42, c.velocity * 0.5, 2.4)
 			Sfx.play(&"soot_puff", c.global_position, -9.0, 1.7)
-			cat = minf(cat, 0.5 if before > 0.55 else 0.22)
+			cat *= 0.86
 		if _shake <= 0.0: b.rotation.z = 0.0
 	var p := World.props.get_node_or_null(^"Prints") as Prints if World.props else null
 	if p and cat > 0.08:

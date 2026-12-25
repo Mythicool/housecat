@@ -5,6 +5,7 @@ extends RefCounted
 
 static var wake := false
 static var done := false
+static var leaves := false       ## on the way back to bed: does not look round any more
 static var turn_to: Variant = null
 
 
@@ -20,6 +21,7 @@ static func night(s: MindScene) -> void:
 	s.most = 1200.0
 	wake = false
 	done = false
+	leaves = false
 	if not s.human.motion.face.asleep:
 		if _night() and not _night().is_on(): await _evening(s)
 		if s.over: return
@@ -76,15 +78,20 @@ static func _search(s: MindScene) -> void:
 	s.sound(&"yawn", null, 2.0)
 	await s.wait(1.0)
 	if s.over: return
-	var hall := Vector3(1.1, 0.0, 1.9)
 	await s.wait(1.2)
 	if s.over: return
-	if s.mind.unseen(s.human.global_position) and s.mind.unseen(hall): s.human.teleport(hall, PI * 0.5)          # nobody sees how long it takes to get out of a bed
-	else: await s.use(&"bed_edge")
+	var up := false
+	if s.mind.unseen(s.human.global_position):       # nobody sees how long it takes to get out of a bed
+		for q: Vector3 in [Vector3(1.1, 0.0, 1.9), Vector3(1.8, 0.0, 0.7), Vector3(3.1, 0.0, 0.75)]:
+			if not s.mind.unseen(q): continue
+			s.human.teleport(q, PI * 0.5)
+			up = true
+			break
+	if not up: await s.use(&"bed_edge")
 	if s.over: return
 	if n and n.is_on(): n.searching = true
 	turn_to = null
-	await s.go(Vector3(-0.75, 0.0, 1.75), &"tired")
+	await s.go(Vector3(-0.75, 0.0, 1.75), &"walk")
 	if s.over: return
 	for k in 2:                                  # right, left, and right before him
 		var p: Vector3 = VisitorNight.PLACES[n.hidden][0] if n and n.hidden != &"" else Vector3(-2.5, 0.0, 2.6)
@@ -121,8 +128,10 @@ static func _search(s: MindScene) -> void:
 	s.look(null)
 	await s.play(&"yawn", 3.0)
 	if n: n.searching = false
+	leaves = true
 	done = true
 	await s.use(&"bed", &"tired")
+	leaves = false
 	if s.over: return
 	s.mind.acts.bed_lamp(s, false)
 	s.human.sleep(true)
