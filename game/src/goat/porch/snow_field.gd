@@ -1,0 +1,194 @@
+class_name SnowField
+extends MeshInstance3D
+## Deep snow that remembers. One number for every 2.5 cm says how high it lies on the porch now. Whoever goes through it presses it down, and it stays like that until new snow falls.
+## The cat walks on the ground below (Porch.floor_at), the snow is only seen and never holds anybody. So nothing gets stuck in it.
+##   field.top_at(p)              height of the snow at a place of the world
+##   field.deep_at(p)             how deep it is there now, 0 = trampled down
+##   field.press(p, r, y)         presses a round place down to the height y, the edge rises. Returns how much snow was moved, litres
+##   field.fill(share)            new snow, 1 = as if nobody had ever been here
+
+const CELL := 0.025
+const ROUGH := 0.10              ## the two functions of the porch are only asked every 10 cm
+const RIM := 0.055               ## width of the edge that rises
+const HIGHEST := 0.030           ## so much more than untouched snow
+const STEEP := 3.0               ## how steep the wall of a trench is, metres up for each metre out
+
+var from := Vector2.ZERO         ## the corner with the smallest x and z
+var nx := 0
+var nz := 0
+var low := PackedFloat32Array()  ## the ground below
+var full := PackedFloat32Array() ## untouched
+var now := PackedFloat32Array()
+var presses := 0                 ## for the tests
+var cost_usec := 0
+var _tex: ImageTexture
+var _dirty := false
+var _mat := ShaderMaterial.new()
+var _row := 0                    ## the next row that new snow falls on
+var _more := 0.0                 ## what still has to fall, share of the whole
+
+
+## area: x, z, width and depth. ground and top: func(x, z) -> height.
+static func make(area: Rect2, ground: Callable, top: Callable) -> SnowField:
+	var f := SnowField.new()
+	f.name = "SnowField"
+	f.from = area.position
+	f.nx = roundi(area.size.x / CELL) + 1
+	f.nz = roundi(area.size.y / CELL) + 1
+	f.low = f._ask(area, ground)
+	f.full = f._ask(area, top)
+	for i in f.full.size(): if f.full[i] < f.low[i]: f.full[i] = f.low[i]
+	f.now = f.full.duplicate()
+	f._build(area)
+	return f
+
+
+## The function on a wide grid, and soft curves in between.
+func _ask(area: Rect2, what: Callable) -> PackedFloat32Array:
+	var w := roundi(area.size.x / ROUGH) + 1
+	var h := roundi(area.size.y / ROUGH) + 1
+	var v := PackedFloat32Array()
+	v.resize(w * h)
+	for z in h: for x in w: v[z * w + x] = what.call(area.position.x + area.size.x * x / (w - 1), area.position.y + area.size.y * z / (h - 1))
+	var out := PackedFloat32Array()
+	out.resize(nx * nz)
+	for z in nz:                                         # not Image.resize: that one puts the borders half a cell off
+		var q := z * (h - 1) / float(nz - 1)
+		var zi := mini(int(q), h - 2)
+		var zf := smoothstep(0.0, 1.0, q - zi) * 0.5 + (q - zi) * 0.5
+		for x in nx:
+			var p := x * (w - 1) / float(nx - 1)
+			var xi := mini(int(p), w - 2)
+			var xf := p - xi
+			var i := zi * w + xi
+			out[z * nx + x] = lerpf(lerpf(v[i], v[i + 1], xf), lerpf(v[i + w], v[i + w + 1], xf), q - zi)
+	return out
+
+
+func _build(area: Rect2) -> void:
+	var v := PackedVector3Array()
+	var u := PackedVector2Array()
+	var t := PackedInt32Array()
+	v.resize(nx * nz)
+	u.resize(nx * nz)
+	for z in nz: for x in nx:
+		v[z * nx + x] = Vector3(x * CELL, 0.0, z * CELL)
+		u[z * nx + x] = Vector2((x + 0.5) / nx, (z + 0.5) / nz)
+	t.resize((nx - 1) * (nz - 1) * 6)
+	var k := 0
+	for z in nz - 1: for x in nx - 1:
+		var i := z * nx + x
+		for j: int in [i, i + 1, i + nx, i + 1, i + nx + 1, i + nx]:
+			t[k] = j
+			k += 1
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = v
+	a[Mesh.ARRAY_TEX_UV] = u
+	a[Mesh.ARRAY_INDEX] = t
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	mesh = m
+	position = Vector3(from.x, 0.0, from.y)
+	custom_aabb = AABB(Vector3(0, -0.8, 0), Vector3(area.size.x, 2.4, area.size.y))
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_tex = ImageTexture.create_from_image(_picture(now))
+	_mat.shader = load("res://shaders/goat/snow_field.gdshader")
+	_mat.set_shader_parameter("high", _tex)
+	_mat.set_shader_parameter("untouched", ImageTexture.create_from_image(_picture(full)))
+	_mat.set_shader_parameter("cells", Vector2(nx, nz))
+	_mat.set_shader_parameter("cell", CELL)
+	material_override = _mat
+	set_process(false)
+
+
+func _picture(v: PackedFloat32Array) -> Image: return Image.create_from_data(nx, nz, false, Image.FORMAT_RF, v.to_byte_array())
+
+
+# =====================================================================  questions
+
+func _at(l: PackedFloat32Array, x: float, z: float) -> float:
+	var p := clampf((x - from.x) / CELL, 0.0, nx - 1.001)
+	var q := clampf((z - from.y) / CELL, 0.0, nz - 1.001)
+	var i := int(q) * nx + int(p)
+	var f := p - int(p)
+	return lerpf(lerpf(l[i], l[i + 1], f), lerpf(l[i + nx], l[i + nx + 1], f), q - int(q))
+
+
+func has(p: Vector3) -> bool: return p.x > from.x and p.z > from.y and p.x < from.x + (nx - 1) * CELL and p.z < from.y + (nz - 1) * CELL
+func top_at(p: Vector3) -> float: return _at(now, p.x, p.z)
+func deep_at(p: Vector3) -> float: return _at(now, p.x, p.z) - _at(low, p.x, p.z) if has(p) else 0.0
+
+
+# =====================================================================  the paws
+
+func press(p: Vector3, r: float, y: float, edge := 1.0) -> float:
+	if not has(p): return 0.0
+	var t0 := Time.get_ticks_usec()
+	var cx := (p.x - from.x) / CELL
+	var cz := (p.z - from.y) / CELL
+	var rc := r / CELL
+	# The wall leans outwards. A wall that stands upright follows the cells, and a way across them gets teeth like a saw.
+	var wall := clampf((_at(full, p.x, p.z) + HIGHEST - y) / STEEP / CELL, 0.0, 6.0)
+	var wide := rc + wall + RIM / CELL
+	var x0 := maxi(ceili(cx - wide), 0)
+	var x1 := mini(floori(cx + wide), nx - 1)
+	var z0 := maxi(ceili(cz - wide), 0)
+	var z1 := mini(floori(cz + wide), nz - 1)
+	var moved := 0.0
+	for z in range(z0, z1 + 1):
+		var dz := z - cz
+		for x in range(x0, x1 + 1):
+			var d := sqrt((x - cx) * (x - cx) + dz * dz)
+			if d > rc + wall: continue
+			var i := z * nx + x
+			var e := minf(d / rc, 1.0)
+			var to := maxf(y + 0.030 * e * e * e * e + maxf(d - rc, 0.0) * CELL * STEEP, low[i] + 0.006)
+			if now[i] > to:
+				moved += now[i] - to
+				now[i] = to
+	if moved < 0.02: return 0.0
+	# a part of what was there lies on the edge now
+	var up := minf(moved * 0.09 / maxf(rc, 1.0), 0.016) * edge
+	if up > 0.0005:
+		for z in range(z0, z1 + 1):
+			var dz := z - cz
+			for x in range(x0, x1 + 1):
+				var d := sqrt((x - cx) * (x - cx) + dz * dz)
+				if d <= rc or d > wide: continue
+				var i := z * nx + x
+				if now[i] < full[i] - 0.03: continue             # not into the trench beside it
+				var share := 1.0 - absf(d - rc - wall) / (RIM / CELL)
+				if share > 0.0: now[i] = minf(now[i] + up * share * (0.6 + 0.8 * fposmod(sin(i * 12.9898) * 43758.5453, 1.0)), full[i] + HIGHEST)
+	presses += 1
+	_dirty = true
+	set_process(true)
+	cost_usec += Time.get_ticks_usec() - t0
+	return moved * CELL * CELL * 1000.0
+
+
+## New snow. A share of what is missing comes back, some rows in every picture.
+func fill(share: float) -> void:
+	if share >= 1.0:
+		now = full.duplicate()
+		_more = 0.0
+		_dirty = true
+	else: _more = minf(_more + share, 1.0)
+	set_process(true)
+
+
+func _process(_dt: float) -> void:
+	if _more > 0.0:
+		var part := minf(_more, 0.10)
+		for z in range(_row, mini(_row + 12, nz)):
+			for i in range(z * nx, (z + 1) * nx): if now[i] != full[i]: now[i] += (full[i] - now[i]) * part
+		_row += 12
+		if _row >= nz:
+			_row = 0
+			_more -= part
+			if _more < 0.001: _more = 0.0
+		_dirty = true
+	if _dirty and is_visible_in_tree():
+		_dirty = false
+		_tex.update(_picture(now))
+	if _more <= 0.0 and not _dirty: set_process(false)

@@ -87,6 +87,7 @@ static func touch_(s: Score, at: float, db: float) -> void:
 const LEAF := {
 	"cupboard": {"board": 2.4, "latch": [2300, -7.0], "inside": ["ceramic", 1.3, 2, -19.0]},
 	"drawer": {"board": 1.25, "latch": [900, -22.0], "inside": ["metal", 2.4, 8, -19.0], "slides": true},
+	"slider": {"board": 0.72, "latch": [1250, -7.0], "inside": ["glass", 0.42, 3, -13.0], "slides": true},          # the glass door to the porch
 	"oven": {"board": 1.5, "metal": 0.62, "latch": [1500, -9.0], "inside": ["metal", 0.9, 4, -9.0]},
 	"fridge": {"board": 1.1, "latch": [900, -9.0], "inside": ["glass", 0.9, 7, -7.0]},
 	"trash": {"board": 0.0, "plastic": 0.75, "latch": [1700, -8.0]},

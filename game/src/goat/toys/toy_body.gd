@@ -249,7 +249,7 @@ func _move(dt: float) -> void:
 	if _room_wait <= 0.0:
 		_room_wait = 0.25
 		_follow_room()
-		if global_position.y < -0.6 or not Props.INSIDE.grow(0.3).has_point(global_position):
+		if global_position.y < -0.6 or not Props.INSIDE.grow(0.3).has_point(global_position) and not Props.also.has_point(global_position):
 			_lose()
 			return
 	if _push != Vector3.ZERO: _drift(dt)

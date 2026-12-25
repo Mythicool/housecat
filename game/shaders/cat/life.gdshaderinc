@@ -5,6 +5,7 @@ uniform vec2 lids = vec2(0.0);           // left, right: -0.3 wide open, 0 norma
 uniform float breath = 0.0;              // 0 empty .. 1 full
 uniform float puff = 0.0;                // 0 calm .. 1 every hair stands up
 uniform float wet = 0.0;
+uniform float powder = 0.0;              // 0 .. 1 snow that hangs in the tips of the hair
 uniform vec4 collar = vec4(0.0);         // xyz: axis of the collar, w: 1 = the cat wears it
 uniform vec3 collar_at = vec3(0.0);      // its middle, millimetres
 const vec3 EYE_AT = vec3(18.0, 288.0, -234.0);        // the joint "eye_r" in cat_body_bones.gd
@@ -61,4 +62,12 @@ float pressed(vec3 rest) { return mix(1.0, press(dot(rest * 1000.0 - collar_at, 
 vec2 rise_of(float flat_, float on_head) {
 	vec2 a = mix(vec2(1.10, 0.60), vec2(0.40, 0.15), flat_);
 	return mix(mix(a, a * 0.55, wet), vec2(1.50, 1.35), puff * (1.0 - on_head * 0.6));
+}
+
+const vec3 SNOW = vec3(0.86, 0.90, 0.95);
+// Snow in the coat: legs and belly first, then the back and the top of the head, always in clots. rest: metres, h: height on the hair 0..1, clot: two numbers 0..1 of a noise, wide and fine.
+float snow_on(vec3 rest, float on_head, float h, vec2 clot) {
+	float low = smoothstep(0.165, 0.060, rest.y), top = on_head > 0.5 ? smoothstep(0.306, 0.330, rest.y) * 0.9 : smoothstep(0.215, 0.262, rest.y) * smoothstep(-0.175, -0.095, rest.z);      // not on the throat
+	float much = powder * (0.10 + 0.95 * max(low, top * 0.75));
+	return smoothstep(1.02 - much, 1.20 - much, clot.x * 0.75 + clot.y * 0.35) * smoothstep(0.25, 0.75, h);
 }

@@ -85,6 +85,7 @@ var _tumbled := 0.0
 var _seen := true
 var _shadow_only := false
 var _grip: MouseGrip
+static var above := Callable()   ## func(place) -> height: the eye never goes lower than this. For what looks solid and is not: deep snow (Porch)
 var _space: PhysicsDirectSpaceState3D
 var _ball := PhysicsShapeQueryParameters3D.new()
 var _line := PhysicsRayQueryParameters3D.new()
@@ -660,6 +661,7 @@ func _put(p: Vector3, y: float, down: float, dt: float) -> void:
 		var a := _shake * _shake * 0.035
 		b = b * Basis.from_euler(Vector3(sin(t * 47.0), sin(t * 39.0 + 1.0) * 0.6, sin(t * 53.0 + 2.0)) * a)
 		_shake = maxf(_shake - dt * 2.4, 0.0)
+	if above.is_valid(): p.y = maxf(p.y, above.call(p))
 	global_transform = Transform3D(b, p)
 
 

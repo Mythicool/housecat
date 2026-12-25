@@ -10,8 +10,9 @@ extends RefCounted
 ##   social   Robin plays along and loses, and the house remembers
 ##   replay   the pet cameras: what has happened, once more, on the television and in the diary
 ##   roll     round things and water: the exercise ball, the lever of the toilet
+##   porch    behind the glass door: deep snow, and a cat that comes back as a snowball
 
-const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll"]
+const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll", "porch"]
 
 
 static func steps() -> Array:
