@@ -11,7 +11,7 @@ const RIGHT := 8
 const CREAM := Color(0.955, 0.925, 0.85)
 const ROOM := 26.0               ## for the shadow around it
 
-static var _mat: ShaderMaterial
+static var _mat: ShaderMaterial  ## the browser version gives each one a copy: numbers of its own for each thing (instance uniforms) do not reach a flat shader in WebGL, and nothing was drawn
 
 var kind := NOTE
 var tint := CREAM: set = set_tint
@@ -27,7 +27,7 @@ func _init(wide: Vector2, what := NOTE, torn_sides := 0, sd := -1.0) -> void:
 	if _mat == null:
 		_mat = ShaderMaterial.new()
 		_mat.shader = load("res://shaders/ui/paper.gdshader")
-	material = _mat
+	material = _mat.duplicate()
 	kind = what
 	torn = torn_sides
 	seed_ = sd if sd >= 0.0 else randf() * 90.0
@@ -38,13 +38,13 @@ func resize(to: Vector2) -> void:
 	custom_minimum_size = to
 	size = to
 	pivot_offset = to * 0.5
-	set_instance_shader_parameter(&"box", to)
+	(material as ShaderMaterial).set_shader_parameter(&"box", to)
 	show_look()
 
 
 func show_look() -> void:
-	set_instance_shader_parameter(&"look", Vector4(kind, seed_, torn, lines))
-	set_instance_shader_parameter(&"extra", Vector4(1.0, 0.0, first, 0.0))
+	(material as ShaderMaterial).set_shader_parameter(&"look", Vector4(kind, seed_, torn, lines))
+	(material as ShaderMaterial).set_shader_parameter(&"extra", Vector4(1.0, 0.0, first, 0.0))
 	queue_redraw()
 
 
@@ -57,7 +57,7 @@ func ruled(gap: float, from: float) -> Paper:
 
 ## For a RING: how full it is, 0..1.
 func fill(share: float) -> void:
-	set_instance_shader_parameter(&"extra", Vector4(1.0, share, 0.0, 0.0))
+	(material as ShaderMaterial).set_shader_parameter(&"extra", Vector4(1.0, share, 0.0, 0.0))
 
 
 func set_tint(c: Color) -> void:
@@ -80,19 +80,19 @@ func peel(way: Vector2, share: float) -> void:
 	way = way.normalized()
 	var far := absf(way.x) * size.x * 0.5 + absf(way.y) * size.y * 0.5
 	var z := way.dot(size * 0.5) + far * (1.0 - 2.0 * share)
-	set_instance_shader_parameter(&"fold", Vector4(way.x, way.y, z, 0.0))
+	(material as ShaderMaterial).set_shader_parameter(&"fold", Vector4(way.x, way.y, z, 0.0))
 	for c in get_children():
 		if c is Ink: (c as Ink).peel(Vector4(way.x, way.y, z - way.dot((c as Ink).position), 0.0))
 	if share <= 0.0: return
 	if _flap == null:
 		_flap = Control.new()
-		_flap.material = _mat
+		_flap.material = _mat.duplicate()
 		_flap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_flap.draw.connect(func() -> void: _flap.draw_rect(Rect2(Vector2.ZERO, size).grow(ROOM), Color.WHITE))
 		add_child(_flap)
-	_flap.set_instance_shader_parameter(&"box", size)
-	_flap.set_instance_shader_parameter(&"look", Vector4(kind, seed_, torn, 0.0))
-	_flap.set_instance_shader_parameter(&"fold", Vector4(way.x, way.y, z, 1.0))
+	(_flap.material as ShaderMaterial).set_shader_parameter(&"box", size)
+	(_flap.material as ShaderMaterial).set_shader_parameter(&"look", Vector4(kind, seed_, torn, 0.0))
+	(_flap.material as ShaderMaterial).set_shader_parameter(&"fold", Vector4(way.x, way.y, z, 1.0))
 
 
 func _draw() -> void:

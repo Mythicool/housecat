@@ -1,9 +1,9 @@
 shader_type canvas_item;
 // All paper of the screen: notes with torn edges, tape, stickers, key caps, round scraps. One rectangle, a little bigger than the paper because of its shadow.
-instance uniform vec2 box = vec2(200.0, 100.0);   // size of the paper
-instance uniform vec4 look = vec4(0.0);           // kind, seed, torn sides (1 top, 2 bottom, 4 left, 8 right), distance of ruled lines
-instance uniform vec4 fold = vec4(0.0, 0.0, 100000.0, 0.0);     // a corner that peels off, see ink.gdshader. w = 1: draws the corner that is folded over
-instance uniform vec4 extra = vec4(1.0, 0.0, 0.0, 0.0);         // shadow, share of a ring, height of the first line, -
+uniform vec2 box = vec2(200.0, 100.0);   // size of the paper
+uniform vec4 look = vec4(0.0);           // kind, seed, torn sides (1 top, 2 bottom, 4 left, 8 right), distance of ruled lines
+uniform vec4 fold = vec4(0.0, 0.0, 100000.0, 0.0);     // a corner that peels off, see ink.gdshader. w = 1: draws the corner that is folded over
+uniform vec4 extra = vec4(1.0, 0.0, 0.0, 0.0);         // shadow, share of a ring, height of the first line, -
 varying vec2 at;
 
 float hash(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13); }

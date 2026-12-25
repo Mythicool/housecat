@@ -10,7 +10,7 @@ const RED := Color(0.72, 0.13, 0.12)
 const CHALK := Color(0.99, 0.97, 0.92)
 enum { PEN, PENCIL, CRAYON }
 
-static var _mat: ShaderMaterial
+static var _mat: ShaderMaterial  ## the browser version gives each one a copy: numbers of its own for each thing (instance uniforms) do not reach a flat shader in WebGL, and nothing was drawn
 
 var written: Pen.Written
 var color := BLUE: set = set_color
@@ -30,11 +30,11 @@ func _init(words := "", size_ := 30.0, tint := BLUE, style := PEN, o := {}) -> v
 	if _mat == null:
 		_mat = ShaderMaterial.new()
 		_mat.shader = load("res://shaders/ui/ink.gdshader")
-	material = _mat
+	material = _mat.duplicate()
 	letters = size_
 	color = tint
 	options = o
-	set_instance_shader_parameter(&"style", float(style))
+	(material as ShaderMaterial).set_shader_parameter(&"style", float(style))
 	if words != "": put(words)
 
 
@@ -65,7 +65,7 @@ func outlined(tone := Color(0.05, 0.04, 0.06, 0.85), wide := 2.6) -> Ink:
 	if _rim == null:
 		_rim = Node2D.new()
 		_rim.show_behind_parent = true
-		_rim.material = _mat
+		_rim.material = _mat.duplicate()
 		_rim.draw.connect(func() -> void:
 			var fat := options.duplicate()
 			fat.weight = float(options.get("weight", 1.0)) * wide
@@ -84,8 +84,8 @@ func set_color(c: Color) -> void:
 func set_drawn(share: float) -> void:
 	drawn = share
 	var far := 1e6 if share >= 1.0 or written == null else written.length * share
-	set_instance_shader_parameter(&"drawn", far)
-	if _rim: _rim.set_instance_shader_parameter(&"drawn", far)
+	(material as ShaderMaterial).set_shader_parameter(&"drawn", far)
+	if _rim: (_rim.material as ShaderMaterial).set_shader_parameter(&"drawn", far)
 
 
 ## The pen writes it now. Returns the seconds that it takes, at the usual speed when seconds = 0.
@@ -100,7 +100,7 @@ func write_in(seconds := 0.0, wait := 0.0) -> float:
 
 
 func peel(line: Vector4) -> void:
-	set_instance_shader_parameter(&"fold", line)
+	(material as ShaderMaterial).set_shader_parameter(&"fold", line)
 
 
 func _fit() -> void:

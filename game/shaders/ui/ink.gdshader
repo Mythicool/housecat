@@ -1,9 +1,9 @@
 shader_type canvas_item;
 // Lines of Pen: pen, pencil, crayon or chalk. UV.x = way of the pen until here, UV.y = across the line, the ink ends at 1.
-instance uniform float drawn = 1000000.0;      // the pen has come this far
-instance uniform vec4 fold = vec4(0.0, 0.0, 100000.0, 0.0);     // a corner that peels off: everything behind the line x * p.x + y * p.y = z is gone
-instance uniform float style = 0.0;            // 0 pen, 1 pencil, 2 crayon
-instance uniform float edge = 1.0;             // above 1 the line is fatter (for the dark rim around light words)
+uniform float drawn = 1000000.0;      // the pen has come this far
+uniform vec4 fold = vec4(0.0, 0.0, 100000.0, 0.0);     // a corner that peels off: everything behind the line x * p.x + y * p.y = z is gone
+uniform float style = 0.0;            // 0 pen, 1 pencil, 2 crayon
+uniform float edge = 1.0;             // above 1 the line is fatter (for the dark rim around light words)
 varying vec2 at;
 
 float hash(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13); }
