@@ -290,6 +290,10 @@ func _exit_tree() -> void:
 	if now == self and is_queued_for_deletion(): now = null
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(rag) and rag.get_parent() == null: rag.free()          # nobody else has it
+
+
 func pack() -> Dictionary: return super() if state == FULL else {}
 
 

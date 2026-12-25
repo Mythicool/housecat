@@ -211,6 +211,12 @@ func hop_up(cat: Cat) -> void:
 	set_physics_process(true)
 
 
+## Always the whole pose: the lid takes what is written to it at the next physics step only, so its place alone would bring back an old angle, and the lid lay shut in front of the water.
+func _lid_at(off: Vector3) -> void:
+	var t: Transform3D = lid._pose(lid.value)
+	lid.transform = Transform3D(t.basis, t.origin + off)
+
+
 ## A paw has it open, and it stays open: there is something to see.
 func _lid_up() -> void: if lid: lid.open(1.0, 11.0)          # also when it is open: open() holds it, and nobody who bumps into it shuts it
 
@@ -439,7 +445,7 @@ func calm() -> void:
 	_jet.visible = false
 	_wants = 0.0
 	if World.cat: (World.cat as Cat).look(&"geyser", {})
-	if lid: lid.position = lid._rest.origin
+	if lid: _lid_at(Vector3.ZERO)
 	set_process(true)
 
 
@@ -539,10 +545,10 @@ func _process(dt: float) -> void:
 	(_water.mesh as PlaneMesh).size = Vector2(0.20, 0.26) * (1.0 + maxf(_level, 0.0) * 3.0)
 	if lid and state == RUMBLE and lid.speed == 0.0:                       # the lid trembles
 		_shook = 0.004 * smoothstep(0.4, WARN, time)
-		lid.position = lid._rest.origin + Vector3(randf() - 0.5, randf() * 0.9, randf() - 0.5) * _shook * 2.0
+		_lid_at(Vector3(randf() - 0.5, randf() * 0.9, randf() - 0.5) * _shook * 2.0)
 	elif lid and _shook > 0.0:
 		_shook = 0.0
-		lid.position = lid._rest.origin
+		_lid_at(Vector3.ZERO)
 	if state == STILL and spin < 0.002 and _boil < 0.002 and absf(_level) < 0.0005 and _pull > 0.7:
 		_mat.set_shader_parameter("spin", 0.0)
 		_mat.set_shader_parameter("boil", 0.0)

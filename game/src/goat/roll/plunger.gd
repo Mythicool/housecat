@@ -3,7 +3,7 @@ extends Node
 ## The plunger beside the toilet. Hit hard enough, it sticks to what it meets: the floor, a wall, the refrigerator, the robot. A paw, a tooth or a hand gets it off again, with the noise that it makes.
 ##   Plunger.now   prop (a Prop like every other one), stuck (what it sticks to or null), take(), hold_at(p), put_down(p), let_go()
 
-const PLACE := Vector3(2.66, 0.0, -3.17)
+const PLACE := Vector3(2.76, 0.0, -2.57)          ## in the corner by the door. Beside the toilet it stood between the cat and the paper
 const STICKS := 1.9              ## metres per second with the rubber ahead
 const TALL := 0.46
 
