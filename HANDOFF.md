@@ -1,8 +1,11 @@
-# Handoff: Housecat (written 2026-12-24, 20:57, session `91083bab`)
+# Handoff: Housecat (written 2026-12-24, 23:45, session `91083bab`; the night shift may be further, see `git log`)
 
 **The project lives in `F:\CLAUDE PROJECTS\housecat`**, and since 19:40 also at `github.com/Mythicool/housecat` (private, branch `main`). Start new sessions in the F: folder and say: *Read HANDOFF.md and continue.* `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
 
 ## Who leads now
+- **State at 23:45:** still nothing is published, there is no link. The page in `browser/build/web` is OLD (21:44, `f677927`, every texture white): never publish it. A new export runs since 23:42 from `0f28e04`; its output is in `browser/build/export_run.txt` and must end with "export script ended with 0" and "N of N pictures of the pack are in the export".
+- **Then, exactly:** (1) `cd browser; bash tools/shaders_web.sh` (records which shaders the page prepares, up to 5 minutes). (2) The test: `TAG=web bash tools/browser.sh --args="--auto=t_browser" --time=300 <<< 'await until("RESULT", 280); await stats(); await shot("a")'`, code 0 = good, and look at the picture. (3) Publish with the script of the lead (`publish_web.sh`) and turn the Netlify badge off. The export failed? Start it again: `SKIP=test bash tools/export_web.sh`.
+- Alive in the old session `91083bab` at 23:40: W1 (light, shaders, `browser/`), W2 (start of the page, `browser/`), H2 H8 H9 (last tests, `game/`). H1 and H7 have written diary and STATE. J4 (`docs/briefs/J4.md`) joins them when all have ended.
 - **State of the night shift, 24 December, about 21:00:** nothing is published yet, there is no link. W1 and W2 were at work in `browser/` (files changed at 20:53), so no session was started for them. The brief for the joining task is ready: `docs/briefs/J4.md`, not begun, it waits for the end of H1 H2 H7 H8 H9.
 - **Next, exactly:** (1) `git -C browser log --oneline -5` and the changed files there. Quiet for 20 minutes: start one session for the picture (W1) and one for page, sound and start (W2). (2) In `browser/`: `bash tools/export_web.sh` in the background, it bakes, exports and tries the page in Chrome. (3) It starts and the cat walks: publish `browser/build/web/` with the skill `netlify-deploy` as `housecat-game`, then `netlify-badge-off`.
 - **The session "Housecat: night shift (lead)" (`local_cc934d99-327a-421c-ab15-8f9f4d8f8eda`) leads since 20:45.** Its orders: `docs/briefs/NIGHT.md`. Go on from there when it has stopped.
@@ -90,6 +93,10 @@ None, and none are wanted. Everything is made by code, so there is no `CREDITS.m
 Used: `workflow-authoring`, `codex-delegate`, `session-handoff`, `resume-after-account-switch`. Extended today: `elite-plan-parallel-build` (test desk, tests without a window), `move-project-drive` (new). None of them is on the toolkit page yet (`publish-toolkit`). Worth a new skill when it works: how a Forward+ game with compute shaders gets into the browser.
 
 ## How to work here
+- **Tests wait in line since 21:40** (`tools/turn.py`): first come, first served, four games at once, and only when Windows can promise 2 GB more than the test needs. Start all parts at once, write no waiting loops: starting a program costs about a second on the full computer. `QUIET=1` runs alone. Test of the queue: `bash tools/t_turn.sh` (24 ok).
+- **The processor is the limit, not the memory.** Three or four builders at once are enough. `tools/share.py` runs once for all and keeps the games below normal priority.
+- Put a changed script in place with `mv`, never with `cp`: bash reads a script while it runs it.
+- For the user in the morning: the Minecraft server and the ChatGPT app were ended with their permission (world saved, copy in `Downloads/minecraftmcp/world_backup_2026-12-24`). The HP mini has 0.1 GB of disk left. About 2 GB of old scratch files of other sessions lie in `Temp/claude/s` (558523496819, 986828002714), not touched.
 - One test: `tools/gd.sh`. Many parts at once: `tools/side.sh`. Looking again and again: `tools/live.sh`. Speed is measured with nothing else running.
 - After a change to Robin: `t_human_motion` in parts side by side, `FPS=240 bash tools/side.sh` with lines like `w1 70 --auto=t_human_motion --mods=core,gen --only=walk,sit`. Parts: walk styles square turn orders bed sit lie reach plays rest cost, and cat with `--mods=core,gen,cat`. Pictures: `--fixed-fps 60 --film=walk,sit,reach,plays,lie`, all real seats with `--film=seats --mods=core,gen,house,props,human`. They land in `shots/robin`.
 - After a change to furniture, cat or things: `t_cat_house`, `t_props` (parts calm, fall, push, play, land), `t_use`, and `t_gym` in parts (`--only=`). `t_exit` tests a clean end of the program.
@@ -100,6 +107,11 @@ Used: `workflow-authoring`, `codex-delegate`, `session-handoff`, `resume-after-a
 At 2560 x 1440 with everything on, alone on the computer (T13): morning 78 pictures per second, evening kitchen 87, falling tree 69, two gifts at once 64 with one picture of 64 ms. Compare only with `QUIET=1`, old and new directly one after the other.
 
 ## Known errors
+- White walls in the browser, no error: pictures of `web_pack` were imported (`.ctex`) and not kept. Repaired in `tools/export_web.sh` (`e067e2b`).
+- `Cannot call method 'storage_buffer_create' on a null value`, `Invalid access to property or key 'material_override' on a base object of type 'Nil'`, `Out of bounds get index '0' (on base: 'Array[MeshInstance3D]')`: a test without a window found no finished cat in `user://cache`. `tools/gd.sh` then runs it once with a window. Red checks beside such lines say nothing.
+- `(the queue does not answer, this test was NOT played)`: python did not start for ten minutes (no memory), or `tools/turn.py` is broken: `bash tools/t_turn.sh` shows it.
+- `the bake of sound.bin failed`: the time limit on a full computer, 1200 s now (`0f28e04`).
+- `board: sync failed (non-generated conflict or network)`: one lesson of 22:55 lies only on this computer. Later: `py ~/agent-board/board.py sync`.
 - **Network**: since 19:50 name lookup on this PC comes and goes (a push worked at 20:12, the next one failed at 20:15): `Resolve-DnsName github.com` times out through the system, 1.1.1.1 and 127.0.0.1 (AdGuardHome), while `ping 1.1.1.1` answers in 17 ms. Six games ran on four cores then (guess: overload). `git push`, `gh`, Gemini and the publishing need it. When it stays bad: a matter for the user (AdGuardHome or router).
 - **Processor**: at most four games at once (`take_turn` in `tools/env.sh`). With six of them each command took ten times as long. Do not put `exec nice` into `env.sh`, it hung; `nice` stands only before the game in `gd.sh`.
 - **Memory**: a game with a window reserves 3 GB. With several of them the page file on C: grew from 6.5 to 12.7 GB, C: had 0.65 GB left and Codex died with `memory allocation of 3702784 bytes failed`. Now each test waits until there is room (`tools/room.py`, `_room` in `tools/env.sh`). Look at `python tools/room.py` (MB of memory, MB on C:).
