@@ -209,6 +209,8 @@ func _pounce() -> void:
 	if prey is Vector3 and d.length() <= most: p.y = maxf((prey as Vector3).y, p.y - 0.6)
 	cat.stalking = false
 	cat.wiggle = 0.0
+	if cat.leap.pounce(p, _prey_body): return
+	p = cat.global_position + d.normalized() * maxf(far - 0.24, 0.3)             # a wall, or something at its foot: the cat lands right before it
 	if not cat.leap.pounce(p, _prey_body): cat.leap.hop()
 
 

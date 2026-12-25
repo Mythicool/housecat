@@ -266,6 +266,8 @@ const TABLE := [
 	["call_mute", "office.tone", 1, -26.0, {"of": "mute", "vary": 0.0}], ["call_hand", "office.tone", 1, -25.0, {"of": "hand", "vary": 0.0}], ["call_fanfare", "office.tone", 1, -20.0, {"of": "fanfare", "vary": 0.0}],
 	["call_applause", "office.people", 2, -21.0, {"of": "applause", "vary": 0.0}], ["call_aww", "office.people", 3, -20.0, {"of": "aww", "vary": 0.03}], ["call_ooh", "office.people", 3, -21.0, {"of": "ooh", "vary": 0.03}],
 	["call_munch", "office.people", 3, -29.0, {"of": "munch", "vary": 0.05}], ["dog_woof", "office.dog", 3, -20.0, {"of": "woof", "vary": 0.05}], ["dog_whine", "office.dog", 2, -24.0, {"of": "whine", "vary": 0.05}],
+	# --- nobody will believe it (src/goat/ghosts)
+	["wall_patter", "ghosts.walls", 6, -28.0, {"of": "patter", "vary": 0.05}], ["wall_knock", "ghosts.walls", 4, -17.0, {"of": "knock", "vary": 0.03}], ["nothing", "ghosts.walls", 4, -20.0, {"of": "nothing", "vary": 0.05}],
 	# --- the screen: paper notes, pencil, stickers
 	["ui_note", "house.screen", 3, -30.0, {"of": "note", "flat": true}],
 	["ui_pencil", "house.screen", 4, -34.0, {"of": "pencil", "flat": true}],

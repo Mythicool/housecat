@@ -27,6 +27,8 @@ var sky_down := Vector3.ZERO
 var _hour := -99.0
 var overcast := 0.0: set = set_overcast      ## 0 clear sky .. 1 thick snow clouds. The garden sets it together with the snowfall
 var automatic := true            ## lamps follow their hours. The human sets it to false when they take over the switches
+var _kept := {}                  ## who -> the lamps that have to burn for them, see keep_lit()
+var _asked := {}                 ## such a lamp -> [on, brightness] that it gets when nobody needs it any more
 var _ray_to := Vector3.UP        ## sun by day, moon by night
 var _ray_light := Vector3.ZERO
 var exposure := 0.0              ## what the eye makes of the brightness of the room
@@ -342,6 +344,10 @@ func add_street(id: StringName, node: Node3D, at: Vector3) -> void:
 func switch(id: StringName, on: bool, brightness := 1.0) -> void:
 	if not lamps.has(id): return
 	var l: Dictionary = lamps[id]
+	if automatic and is_kept(id):
+		_asked[id] = [on, brightness]
+		if not on: brightness = 1.0
+		on = true
 	if l.on == on and l.bright == brightness: return
 	l.on = on
 	l.bright = brightness
@@ -362,3 +368,23 @@ func _lamp_hours() -> void:
 
 func is_on(id: StringName) -> bool:
 	return lamps.has(id) and lamps[id].on
+
+
+## Somebody (who) wants these lamps to burn, whatever the hour is. Again with more lamps: those too. Without lamps: they are done, and every lamp does what was asked of it meanwhile.
+## A power cut and a house that has to be dark (automatic = false) are stronger. Only for lamps that something switches by the clock.
+func keep_lit(who: StringName, ids: Array = []) -> void:
+	var before: Array = _kept.get(who, [])
+	if ids.is_empty(): _kept.erase(who)
+	else: _kept[who] = ids
+	for id: StringName in ids:
+		if not lamps.has(id) or before.has(id): continue
+		if not _asked.has(id): _asked[id] = [lamps[id].on, lamps[id].bright]
+		if automatic: switch(id, _asked[id][0], _asked[id][1])
+	for id: StringName in _asked.keys():
+		if is_kept(id): continue
+		var was: Array = _asked[id]
+		_asked.erase(id)
+		if automatic: switch(id, was[0], was[1])
+
+
+func is_kept(id: StringName) -> bool: return _kept.values().any(func(ids: Array) -> bool: return ids.has(id))
