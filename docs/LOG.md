@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-25, H2 the picture shows the joke
+- `tests/t_frame.gd` measures it: three small extra views (all, without the cat, the cat alone) tell in every sixth picture how much of the cat is really seen, how much fur and Robin fill, and whether a paper lies over the cat or a face. Rays know nothing of hair, leaves and fading.
+- Camera: when something hides the cat it looks for the side from where head, back and hips are seen (under a bed and in a cupboard it looks in from the opening). Farther and higher when limp, on the chair and at the toaster. When Robin is the joke it goes 0.75 m back and at most 12 degrees round (`World.cam.look_also`), off with "camera shake" 0.
+- Fur, Robin and the tablecloth dissolve before the lens (`near_lens.gdshaderinc`), each view for itself. Fur filled up to 45 percent of the picture, 17 at most in the runs of the end.
+- Papers only at the edges: wish, notice and bell card in a column at the left, two stickers at the right, words of the strip never over each other. All step aside for the cat and for Robin's face. Hints and notices wait for the end of the run.
+- Effects: suds, a spark that is seen in the sun and holds on to what flies away, a box in Robin's heels, cans silent for the first two minutes of a life.
+- Numbers, the same rule for both: 7 of 17 acts were good before, 12 are now. The aim of nine in ten is **not reached**: towed, box, robot, chair and line stay at 88 to 95 percent (aim 97). But the cat is never lost longer than half a second any more (before 0.9), and no paper lies on a face.
+- Lesson: never turn the view of a cat that stands or walks to help the picture. The keys follow the view, "forward" became the wall, and `t_gym` found it.
+
 ## 2026-12-24, H8 the office
 - **The printer copies the cat.** Sit on the glass, press `use`: a light goes by below the belly and a sheet comes out with the cat from below, drawn from its bones: paws with pads, belly, tail, whiskers. Three presses: 20 sheets fly. Robin hits the button, and it gets faster. Robin slips on the sheets, holds one upside down, turns it, and hangs it at the freezer, where it still hangs the next day.
 - **The video call.** At ten, or when a paw takes a call: six drawn people and the real picture of a camera over the screen. One has a frozen picture, one eats, one has a dog that the cat stares at, one shows only the forehead. They see a tail, an eye, the behind. Front paws press mute, background (a beach with half a cat), share (39 ducks), raise a paw, and a meow after that gets applause. A fall of Robin gets silence, and then "You are not muted."
