@@ -188,7 +188,9 @@ func _process(delta: float) -> void:
 func _adapt(delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null: return
-	var l := bounce.brightness(cam.global_position, -cam.global_basis.z)
+	var p := cam.global_position
+	if World.cat and Plan.room_at(p) == &"outside" and Plan.room_at(World.cat.global_position) != &"outside": p = p.move_toward(World.cat.global_position, 0.45)          # in the niche of a window it still looks into the room
+	var l := bounce.brightness(p, -cam.global_basis.z)
 	if l == 0.0: return
 	if l < 0.0: l = sky_side.y
 	var want := EYE * pow(maxf(l, DARKEST), -ADAPT)

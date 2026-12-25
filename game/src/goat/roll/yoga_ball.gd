@@ -16,7 +16,7 @@ const PUMP_AT := Vector3(6.30, 0.0, 1.62)
 const FAST := 2.7                ## metres per second with a cat on it
 const RUN := 4.1                 ## with the key "run"
 const PULL := 6.5
-const THROWS := 2.15             ## a wall at this speed throws the cat
+const THROWS := 1.9              ## a wall at this speed throws the cat
 const BOUNCE := 0.66
 const HOLD := 0.36               ## seconds that the claws need, each time
 const PRICKS := 3
@@ -59,6 +59,7 @@ var _flat_v := Vector3.ZERO      ## speed over the floor in the tick before
 var _wob := 0.0                  ## the ball is a spring: 0 at rest, + = pressed flat
 var _wob_v := 0.0
 var _jam := 0.0
+var _jams := 0
 var _guide := Vector3.ZERO
 var _look_for_door := 0.0
 var _t := 0.0
@@ -102,6 +103,7 @@ class Near extends Area3D:
 		var cat := World.cat as Cat
 		if cat == null or ball.rider == null and cat.global_position.distance_to(global_position) > 1.4 and ball.state != YogaBall.JET:
 			set_physics_process(false)
+			ball._wait = 0.0
 			return
 		ball._feel_cat(cat, dt)
 
@@ -390,9 +392,12 @@ func steer(cat: Cat, stick: Vector2, dt: float) -> void:
 		_jam += dt
 		if _jam > 0.45:                                  # wedged: ball and cat jump out of it
 			_jam = 0.0
-			linear_velocity = wish.normalized() * 1.7 + Vector3.UP * 2.3
+			_jams = mini(_jams + 1, 3)                       # higher each time, until it is over the thing
+			linear_velocity = wish.normalized() * 1.7 + Vector3.UP * (1.5 + 0.9 * _jams)
 			_boing(-6.0, 1.1)
-	else: _jam = 0.0
+	else:
+		_jam = 0.0
+		if _flat_v.length() > 1.8: _jams = 0
 	if state == FULL: gone += _flat_v.length() * dt
 
 
