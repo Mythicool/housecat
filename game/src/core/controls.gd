@@ -3,7 +3,7 @@ extends RefCounted
 ## Builds the input map in code. Use these action names everywhere, never raw keys. Controls.label("jump") gives the word for the screen.
 
 ## action: [keys and mouse buttons], [gamepad buttons], [gamepad axis, direction]
-const MAP := {
+static var MAP := {
 	"forward": [["W", "Up"], [], [JOY_AXIS_LEFT_Y, -1.0]], "back": [["S", "Down"], [], [JOY_AXIS_LEFT_Y, 1.0]],
 	"left": [["A", "Left"], [], [JOY_AXIS_LEFT_X, -1.0]], "right": [["D", "Right"], [], [JOY_AXIS_LEFT_X, 1.0]],
 	"look_left": [[], [], [JOY_AXIS_RIGHT_X, -1.0]], "look_right": [[], [], [JOY_AXIS_RIGHT_X, 1.0]],
@@ -29,6 +29,9 @@ const MAP := {
 
 
 static func build() -> void:
+	if WebPage.here:                                                  # Ctrl+W closes the page of a browser, and nobody can forbid that
+		MAP.sneak[0] = ["C"]
+		MAP.rest[0] = ["B"]
 	for a: String in MAP:
 		if InputMap.has_action(a): InputMap.erase_action(a)
 		InputMap.add_action(a, 0.25)

@@ -48,6 +48,10 @@ func _where() -> Vector2:
 
 ## Hides the pointer and waits a moment, so that old movements are gone before the question.
 func _ask_soon() -> void:
+	if WebPage.here:             # a browser only knows distances, and only after a click (web/page.js)
+		state = REAL
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		return
 	state = SETTLE
 	_frames = 4
 	_votes = 0

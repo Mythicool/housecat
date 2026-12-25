@@ -1,8 +1,9 @@
 // Opens build/web in headless Chrome on the real graphics card, plays with it and reports. Called by tools/browser.sh, needs nothing but Node.
+//   node tools/browser.mjs --serve=8123          only serves the folder, for a person
 //   node tools/browser.mjs [--args="--auto=t_demo"] [--time=120] [--size=1280x720] [--dir=build/web] [--url=https://...] [--profile=keep] < steps.js
 // steps.js is the body of an async function with: log(...), ev(js), shot(name), key(code, ms), click(x, y), move(dx, dy), sleep(ms), until(js or text of the log, seconds), stats(), fps(seconds), reload(), send(method, params), lines
 import {spawn} from "node:child_process"; import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import {fileURLToPath} from "node:url";
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = {args: "", time: "120", size: "1280x720", dir: "build/web", url: "", profile: "", quiet: ""};
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = {args: "", time: "120", size: "1280x720", dir: "build/web", url: "", profile: "", serve: ""};
 for (const a of process.argv.slice(2)) { const m = a.match(/^--(\w+)=([^]*)$/); if (m) o[m[1]] = m[2]; }
 const sleep = ms => new Promise(r => setTimeout(r, ms)), t0 = Date.now(), at = () => ((Date.now() - t0) / 1000).toFixed(1).padStart(6);
 const TYPES = {".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".css": "text/css"};
@@ -12,7 +13,7 @@ const server = http.createServer((q, s) => {
   if (!f.startsWith(dir) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); }
   const n = fs.statSync(f).size; sent += n; s.writeHead(200, {"content-type": TYPES[path.extname(f)] || "application/octet-stream", "content-length": n, "cache-control": "no-store"}); fs.createReadStream(f).pipe(s);
 });
-await new Promise(r => server.listen(0, "127.0.0.1", r));
+await new Promise(r => server.listen(+o.serve || 0, "127.0.0.1", r)); if (o.serve) { console.log(`http://127.0.0.1:${o.serve}/  (Ctrl+C ends it)`); await new Promise(() => 0); }
 const base = o.url || `http://127.0.0.1:${server.address().port}/`, url = base + (o.args ? (base.includes("?") ? "&" : "?") + "args=" + encodeURIComponent(o.args) : "");
 const prof = path.join(root, "build", "chrome_" + (o.profile || process.pid)), out = path.join(root, "shots", process.env.TAG || "web"); fs.mkdirSync(out, {recursive: true});
 const chrome = spawn(process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--no-first-run", "--mute-audio", "--hide-scrollbars",
