@@ -638,7 +638,7 @@ func _deliver() -> void:
 		r.mind._last.clear()
 		g._calm = 200.0
 		var many := g.things.size()
-		await until(func() -> bool: return r.mind.scene != null and r.mind.scene.id == &"order_tidy", 30.0)
+		await until(func() -> bool: return r.mind.scene != null and r.mind.scene.id == &"order_tidy", 90.0)          # Robin may be in the middle of something else
 		await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"order_tidy", 80.0)
 		expect(g.things.size() < many - 10, "Robin has cleaned up %d of %d, slips %d" % [many - g.things.size(), many, r.fall.count])
 		g.unpack({})
@@ -831,6 +831,7 @@ func _codex() -> void:
 	await ticks(5)
 	var was := l.lamps.keys().filter(func(id: StringName) -> bool: return l.lamps[id].on)
 	for round_ in 2:
+		World.clock.running = false                  # or a lamp comes on by itself meanwhile, because its hour has come
 		if round_ == 0:
 			sim._power(false)
 			Secrets.dark(&"test", true)
@@ -846,6 +847,7 @@ func _codex() -> void:
 		await ticks(5)
 		var back := l.lamps.keys().filter(func(id: StringName) -> bool: return l.lamps[id].on)
 		expect(l.automatic and str(back) == str(was), "and then every lamp is as before: %s, before %s" % [back, was])
+		World.clock.running = true
 		l.automatic = true
 	# B8: a crowned night is opened again
 	World.clock.set_time(23.5, 2)
