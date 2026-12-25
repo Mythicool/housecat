@@ -27,7 +27,7 @@ wait_person() {
 _room() {
   local a c n=${NEED:-2900} spare=700; read -r a c < <(python "$ROOT/tools/room.py" 2>/dev/null | tr -d '\r'); [ -z "$c" ] && return 0
   ROOM="$a MB of memory, $c MB on C:"; _tests_run || spare=300
-  a=$((a - 2000 * $(find "$TURNS"/[0-9] -maxdepth 0 -mmin -1 2>/dev/null | wc -l)))      # those that have just begun have not taken their part yet
+  local d m; for d in $(find "$TURNS"/[0-9] -maxdepth 0 -mmin -1 2>/dev/null | sed 's/ /?/g'); do m=2900; { read -r m < "$d/need"; } 2>/dev/null; a=$((a - m * 2 / 3)); done      # those that have just begun have not taken their part yet
   [ "$a" -ge $((n+spare)) ] && [ "$c" -ge 250 ]      # as long as there is enough to promise, the page file does not grow
 }
 take_turn() {  # take_turn [bench]. The place is given back when the script ends.
@@ -40,7 +40,7 @@ take_turn() {  # take_turn [bench]. The place is given back when the script ends
     elif [ ! -d "$TURNS/quiet" ]; then
       for i in $places; do
         mkdir "$TURNS/$i" 2>/dev/null || continue
-        echo $$ > "$TURNS/$i/pid"; [ "$1" = bench ] && : > "$TURNS/$i/bench"
+        echo $$ > "$TURNS/$i/pid"; echo "${NEED:-2900}" > "$TURNS/$i/need"; [ "$1" = bench ] && : > "$TURNS/$i/bench"
         if [ -d "$TURNS/quiet" ]; then rm -rf "$TURNS/$i"; else TURN=$i; fi      # a speed test came at the same moment
         break
       done
