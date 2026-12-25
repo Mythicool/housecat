@@ -87,7 +87,7 @@ func show_it(t: WallThing, dt: float) -> void:
 		puff(t.at, t.way * 0.22 + t.normal * 0.12, randf_range(0.022, 0.040))
 		_brush(t)
 	_to_talk[t.nr] = float(_to_talk.get(t.nr, 0.0)) - dt
-	if _to_talk[t.nr] < 0.0 and _words >= 1.0 and t.state == WallThing.RUN:
+	if _to_talk[t.nr] < 0.0 and _words >= 1.0 and (t.state == WallThing.RUN or t.state == WallThing.HOP and t.on_feet):
 		_to_talk[t.nr] = randf_range(0.26, 0.34)
 		_words -= 1.0
 		patter(t)

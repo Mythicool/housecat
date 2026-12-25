@@ -125,7 +125,7 @@ func _come_out() -> void:
 	for i in 10: signs.puff(at, ring.out(_door.x) * randf_range(0.2, 0.7) + Vector3(randf_range(-0.5, 0.5), randf_range(-0.3, 0.6), randf_range(-0.5, 0.5)), 0.05)
 	for t in things:
 		var side := 1.0 if t.nr % 2 == 0 else -1.0
-		t.pass_by(ring, _door.x + side * 0.05, side)
+		t.pass_by(ring, Vector2(_door.x + side * 0.05, WallThing.LOW), side)
 		if t.nr > 5: t._go(_door.x + side * randf_range(0.6, 2.4), WallThing._lane(0.9), 2.6)
 	Ghosts.me.think("walls", ["There are FIFTEEN of them. You can see them. Nobody else can.", "They are back."])
 	if World.ui == null or not (World.ui as Ui).hud.visible: return
@@ -194,7 +194,7 @@ func _far_place(ring: WallRing, c: Cat) -> Vector2:
 	return Vector2(ring.nearest(c.global_position) + ring.long * 0.5, WallThing.LOW)
 
 
-## One of them runs past before the cat, along the wall that it looks at.
+## One of them runs over the floor before the nose of the cat and stops in the open. The more are caught, the shorter it stops. On a cupboard: along the wall beside it.
 func lure(c: Cat) -> void:
 	_calm = 0.0
 	var ring := WallRing.of(Plan.room_at(c.global_position))
@@ -202,11 +202,23 @@ func lure(c: Cat) -> void:
 	var best: WallThing = null
 	for t in things: if t.behind == null and t.dazed <= 0.0 and (best == null or t.at.distance_to(c.global_position) < best.at.distance_to(c.global_position)): best = t
 	if best == null: return
-	var ahead := c.global_position + c.view_dir().slide(Vector3.UP).normalized() * 1.1
-	var x := ring.nearest(ahead)
+	var view := c.view_dir().slide(Vector3.UP).normalized()
 	var side := 1.0 if randf() < 0.5 else -1.0
-	best.pass_by(ring, x - side * 0.9, side)
+	for turn: float in [0.0, 0.5, -0.5, 1.0, -1.0, 1.7, -1.7]:
+		var way := view.rotated(Vector3.UP, turn)
+		var spot := _open_floor(c, c.global_position + way * randf_range(1.15, 1.5))
+		if spot == Vector3.INF: continue
+		best.run_past(ring, spot - way.cross(Vector3.UP) * side * 1.3, spot, lerpf(3.0, 1.5, count / float(MANY)))
+		return signs.patter(best, 4.0)
+	best.pass_by(ring, Vector2(ring.nearest(c.global_position + view * 0.8) - side * 0.9, clampf(c.global_position.y + 0.12, WallThing.LOW, 2.3)), side)
 	signs.patter(best, 4.0)
+
+
+## The floor below this place, if the cat can see it and jump there. Else INF.
+func _open_floor(c: Cat, at: Vector3) -> Vector3:
+	if not World.ray(c.global_position + Vector3.UP * 0.16, at + Vector3.UP * 0.10, World.SOLID).is_empty(): return Vector3.INF
+	var h := World.ray(at + Vector3.UP * 0.12, at + Vector3.DOWN * 0.5, World.SOLID)
+	return (h.position as Vector3) + Vector3.UP * 0.02 if not h.is_empty() and (h.normal as Vector3).y > 0.9 else Vector3.INF
 
 
 ## A cat that comes fast frightens them, one that creeps does not. After a catch they are too surprised to run.

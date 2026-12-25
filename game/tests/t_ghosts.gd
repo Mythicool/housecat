@@ -98,8 +98,8 @@ func _walls() -> void:
 			var x := r.long * i / 60.0
 			worst = maxf(worst, absf(r.way(x, r.nearest(r.place(Vector2(x, 1.0))))))
 		expect(worst < 0.06, "%s: %.1f m of wall, %d openings, a place finds its wall again (%.3f)" % [room, r.long, r.holes.size(), worst])
-	var w := bare(&"living")
-	expect(not w.is_empty(), "there is a bare wall in the living room")
+	var w := bare(&"hall", 1.4)
+	expect(not w.is_empty(), "there is a bare wall in the hall")
 	if w.is_empty(): return
 	await before(w[0], w[1])
 	press("meow")
@@ -160,7 +160,7 @@ func one_at(ring: WallRing, p: Vector2) -> WallThing:
 
 
 func _pounce() -> void:
-	var w := bare(&"living")
+	var w := bare(&"hall")
 	var ring: WallRing = w[0]
 	var x: float = w[1]
 	await before(ring, x, 1.5)
@@ -186,10 +186,10 @@ func _pounce() -> void:
 	expect(await until(func() -> bool: return hunt.count == 2, 1.5) and words.has("Nothing, twice"), "twice: %s" % [words])
 	# through a wall nothing is caught
 	var before_ := hunt.count
-	var hall := WallRing.of(&"hall")
-	var at := ring.place(Vector2(x, 0.1)) - ring.out(x) * 0.25
-	await before(ring, x, 0.5)
-	var behind := one_at(hall, Vector2(hall.nearest(at), 0.05))
+	var at := ring.place(Vector2(x, 0.1)) - ring.out(x) * 0.22
+	var other := WallRing.of(Plan.room_at(at))
+	await before(ring, x, 0.4)
+	var behind := one_at(other, Vector2(other.nearest(at), 0.05))
 	behind.at = at
 	behind.state = WallThing.SIT
 	cat.leap.hop()
@@ -197,6 +197,7 @@ func _pounce() -> void:
 	expect(hunt.count == before_, "but not through a wall")
 	# a cat that runs frightens them
 	await before(ring, x, 1.6)
+	hunt._hurry = 0.0                            # after a catch they are too surprised to run
 	var t := one_at(ring, Vector2(x, WallThing.LOW))
 	var start := t.at
 	hold("run")
@@ -204,6 +205,11 @@ func _pounce() -> void:
 	expect(await until(func() -> bool: return t.at.distance_to(start) > 0.5, 1.5), "one that is run at runs away")
 	release("forward")
 	release("run")
+	# one crosses the floor before the cat and stops there
+	await before(ring, x, 1.7)
+	one_at(ring, Vector2(x, 2.4))
+	hunt.lure(cat)
+	expect(await until(func() -> bool: return t.is_quiet(), 2.0) and t.at.y < 0.05 and t.at.distance_to(cat.global_position) < 1.7, "one runs over the floor and stops in the open, %.2f m away" % t.at.distance_to(cat.global_position))
 	await _vase(ring)
 	await _ceiling(ring, x)
 	await _last_one(ring, x)
@@ -272,8 +278,8 @@ func _robin() -> void:
 	await secs(0.5)
 	var light := World.light as HouseLight
 	var before_ := light.lamps.keys().filter(func(id: StringName) -> bool: return light.is_on(id))
-	var w := bare(&"living")
-	await before(w[0], w[1], 1.2)
+	var w := bare(&"hall", 1.4)
+	await before(w[0], w[1], 1.0)
 	hunt.begin(w[0], Vector2(w[1], 0.3))
 	await until(func() -> bool: return hunt._start <= 0.0, 3.0)
 	hunt.left = 500.0
@@ -302,9 +308,9 @@ func _robin() -> void:
 
 func _save() -> void:
 	var sim := World.sim as Sim
-	var w := bare(&"living")
+	var w := bare(&"hall", 1.4)
 	for why: String in ["paused", "save", "sleep", "carried", "bath_day", "title"]:
-		await before(w[0], w[1], 1.2)
+		await before(w[0], w[1], 1.0)
 		hunt.rest = 0.0
 		hunt.begin(w[0], Vector2(w[1], 0.3))
 		await until(func() -> bool: return hunt._start <= 0.0, 3.0)
@@ -342,8 +348,8 @@ func _save() -> void:
 
 func _cost() -> void:
 	expect(not hunt.is_physics_processing(), "without a hunt nothing runs")
-	var w := bare(&"living")
-	await before(w[0], w[1], 1.2)
+	var w := bare(&"hall", 1.4)
+	await before(w[0], w[1], 1.0)
 	hunt.begin(w[0], Vector2(w[1], 0.3))
 	await until(func() -> bool: return hunt._start <= 0.0, 3.0)
 	var sum := 0

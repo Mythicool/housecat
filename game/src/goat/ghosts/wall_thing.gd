@@ -2,7 +2,7 @@ class_name WallThing
 extends RefCounted
 ## One of fifteen. Nobody has ever seen one, and that is because there is nothing to see: it is a point that runs along the walls (WallRing) and hides behind vases.
 ## What shows that it is there: WallSigns. Who wants it where: WallHunt.
-## It moves like a gecko: a short burst, a stop, a burst. A cat that runs at it frightens it, a cat that creeps does not.
+## It moves like a gecko: a short burst, a stop, a burst. A cat that runs at it frightens it, a cat that creeps does not. Now and then one crosses the open floor and stops there to listen: run_past().
 
 enum { RUN, SIT, HOP, DROP }
 
@@ -29,6 +29,7 @@ var behind: Prop                 ## it sits behind this
 var dazed := 0.0                 ## seconds that it cannot run: it has fallen off the ceiling
 var fear := 0.0                  ## 1 = it runs away
 var landed := false              ## it has just come down somewhere, for the signs
+var on_feet := false             ## a hop that is none: it runs over the floor
 var _legs: Array[Vector2] = []
 var _pace := 2.0
 var _wait := 0.0
@@ -41,6 +42,7 @@ var _time := 1.0
 var _high := 0.0
 var _goal := Vector2.INF         ## where on the strip a jump ends
 var _around := 0.0               ## where it sits around the thing that hides it
+var _stay := 1.0                 ## seconds that it stops in the open
 
 
 func _init(number: int) -> void: nr = number
@@ -183,14 +185,15 @@ func hop_behind(q: Prop, cat: Vector3) -> void:
 	_hop(_behind(_around), Vector2.INF)
 
 
-## Back to the nearest wall.
+## Back to the nearest wall: over the floor, or with a jump from a table.
 func _home(y: float) -> void:
 	behind = null
 	var x := ring.nearest(at) + randf_range(-0.5, 0.5)
+	if at.y < 0.1: y = LOW
 	_hop(ring.place(Vector2(x, y)), Vector2(x, y) if ring.holds(Vector2(x, y)) else Vector2(x, LOW))
 
 
-## Through the air. goal: where on the strip it ends, INF = not on a wall.
+## Through the air, or over the floor when both ends lie there. goal: where on the strip it ends, INF = not on a wall.
 func _hop(to: Vector3, goal: Vector2) -> void:
 	state = HOP
 	on_wall = false
@@ -198,8 +201,9 @@ func _hop(to: Vector3, goal: Vector2) -> void:
 	_from = at
 	_to = ring.place(goal) if goal != Vector2.INF else to
 	_t = 0.0
-	_time = maxf(at.distance_to(_to) / JUMP, 0.16)
-	_high = 0.06 + 0.13 * at.distance_to(_to)
+	on_feet = at.y < 0.1 and _to.y < 0.1
+	_time = maxf(at.distance_to(_to) / (FLIGHT if on_feet else JUMP), 0.16)
+	_high = 0.0 if on_feet else 0.06 + 0.13 * at.distance_to(_to)
 
 
 func _fly(dt: float) -> void:
@@ -214,7 +218,7 @@ func _fly(dt: float) -> void:
 		_rest(randf_range(0.05, 0.4))
 	else:
 		normal = Vector3.UP
-		_rest(randf_range(3.0, 8.0))
+		_rest(randf_range(3.0, 8.0) if behind else _stay)
 
 
 # --- the cat ---
@@ -230,11 +234,22 @@ func flee(from: Vector3) -> void:
 	_go(p.x + _turn * randf_range(1.3, 2.6), p.y, FLIGHT)
 
 
-## Comes along the skirting board, past the nose of the cat. x: where on the strip it begins
-func pass_by(on: WallRing, x: float, side: float) -> void:
-	put(on, Vector2(x, LOW))
+## Over the floor, past the nose of the cat. It stops where everybody can see that nobody is there, for so many seconds.
+func run_past(on: WallRing, from: Vector3, to: Vector3, seconds: float) -> void:
+	put(on, Vector2(on.nearest(from), LOW))
+	at = from
+	_hop(to, Vector2.INF)
+	on_feet = true
+	_high = 0.0
+	_time = maxf(from.distance_to(to) / 2.2, 0.2)
+	_stay = seconds
+
+
+## Along the wall, when there is no floor before the cat. from: where on the strip it begins
+func pass_by(on: WallRing, from: Vector2, side: float) -> void:
+	put(on, from)
 	_turn = side
-	_go(x + side * randf_range(1.8, 2.6), LOW, 2.0)
+	_go(from.x + side * randf_range(1.8, 2.6), from.y, 2.0)
 
 
 ## A meow has shaken it off the ceiling.
