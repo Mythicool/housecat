@@ -82,6 +82,7 @@ static func meeting(s: MindScene) -> void:
 	s.look(CallView.LENS)
 	await s.wait(1.2)
 	await s.wait(Office.line(s, HI, &"phone") + 0.6)
+	await _wrong_mug(s, c)
 	var next := s.mind.time + 2.0
 	while s.mind.stays(s):
 		if not c.on: c.join(false)               # somebody has shut something. It goes on
@@ -93,6 +94,23 @@ static func meeting(s: MindScene) -> void:
 			if c.view.what == &"" and randf() < 0.15: await s.play(&"laugh", 2.0)
 		await s.wait(0.35)
 	if c.on: c.finish()
+
+
+## Robin is thirsty, and there is a mug. Six people hold their breath.
+static func _wrong_mug(s: MindScene, c: VideoCall) -> void:
+	var m := CatBoss.me.mug if CatBoss.is_boss() else null
+	if s.over or not is_instance_valid(m) or m.is_broken or m.carried or m.global_position.distance_to(CatBoss.PLACE) > 0.35: return
+	s.look(m)
+	s.human.reach("r", m.global_position + Vector3(0, 0.10, 0.02), &"side")
+	await s.wait(0.9)
+	if s.over or not c.on: return
+	c.all(VideoCall.SHOCK, 2.2)
+	Sfx.play(&"call_ooh", c.heads[0].global_position)
+	s.mood(&"oh")
+	await s.wait(1.5)
+	if s.over: return
+	s.human.let_go("r")
+	await s.wait(Office.line(s, MUG, &"worried") + 0.3)
 
 
 ## Robin says something about the last thing that has happened. True: something had happened.

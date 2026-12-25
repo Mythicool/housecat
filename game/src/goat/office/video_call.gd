@@ -116,6 +116,8 @@ func _ready() -> void:
 	Bus.state_changed.connect(func(s: StringName) -> void: if s in [&"title", &"diary"]: leave(&"off"))
 	Bus.spells_end.connect(func(why: StringName) -> void: if why in [&"bath_day", &"vet", &"title", &"quit"]: leave(&"off"))
 	if TypingCat.laptop: TypingCat.laptop._lid.shut.connect(func() -> void: leave(&"lid"))          # the big screen hangs on the laptop beside it
+	var pat := World.cat.get_node_or_null(^"Paw") as CatPaw
+	if pat: pat.swatted.connect(func(_what_: Node, at: Vector3) -> void: _swat(at))
 	Office.keep("call", self)
 	_draw()
 
@@ -282,6 +284,7 @@ func leave(why: StringName = &"end") -> void:
 	on = false
 	last_end = why
 	view.rest()
+	(World.cat as Cat).look(&"call", {})
 	_ask_for_a_view()
 	_lines.clear()
 	for h in heads: Voice.hush(h)
@@ -317,6 +320,7 @@ func tick(dt: float) -> bool:
 	sharing = maxf(sharing - dt, 0.0)
 	_clap = maxf(_clap - dt, 0.0)
 	_dog_for -= dt
+	if _dog_for <= 0.0 and _dog == 2.0: (World.cat as Cat).look(&"call", {})
 	if _dog_for <= 0.0: _dog = 1.0 if view.what != &"" else 0.0
 	_dip = lerpf(_dip, 1.0 if moods[BALD] in [AWW, SHOCK, LAUGH] else 0.42 if moods[BALD] == WAITS else 0.0, 1.0 - exp(-dt * 7.0))
 	_pin = move_toward(_pin, 1.0 if sharing > 0.0 or hand > 0.0 or _what_for > 0.7 or _empty > 0.0 and _empty < 3.0 and seen_for > 1.0 else 0.0, dt * 2.2)
@@ -453,10 +457,26 @@ func _on_meow(_kind: StringName, at: Vector3) -> void:
 	if _once(&"meow", 5.0): Sfx.play(&"call_aww", heads[BOSS].global_position, -3.0)
 
 
+## There is a dog in the television of Robin, and it looks at me.
 func _bark() -> void:
 	_dog = 2.0
 	_dog_for = 1.3
 	Sfx.play(&"dog_woof", heads[DOG].global_position)
+	if view.what != &"": (World.cat as Cat).look(&"call", {"puff": 0.45, "pupil": 1.0})
+
+
+## A paw against the glass: whoever sits there ducks.
+func _swat(at: Vector3) -> void:
+	if not on or absf(at.z + 4.732) > 0.12 or absf(at.x - 5.04) > 0.29 or absf(at.y - 1.175) > 0.17: return
+	var x := (at.x - 5.04) / 0.545 + 0.5
+	var i := clampi(int(x * 6.0), 0, 5) if _pin > 0.5 else clampi(int(x * 3.0), 0, 2) + (3 if at.y < 1.19 else 0)
+	moods[i] = SHOCK
+	_until[i] = age + 1.5
+	if i == DOG:
+		_dog = 0.0
+		_dog_for = 3.0
+		Sfx.play(&"dog_whine", heads[DOG].global_position)
+	elif _lines.is_empty() and _once(&"ow", 3.0): _say(0.2, i if i != FROZEN else BOSS, ["OW! HEY!", "NOT the NOSE!", "OH! CLAWS!"].pick_random(), &"surprised")
 
 
 func _on_said(_w: String, _m: StringName, at: Vector3) -> void:
