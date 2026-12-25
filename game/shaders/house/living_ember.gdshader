@@ -34,8 +34,15 @@ void vertex() { place = VERTEX; }
 void fragment() {
 	float big = soft(place * 21.0), mid = soft(place * 74.0 + 5.0), fine = soft(place * 260.0);
 	vec3 bent = place + 0.011 * (vec3(big, mid, soft(place * 48.0 + 9.0)) - 0.5);
-	vec2 f = flakes(bent * vec3(58.0, 96.0, 96.0));
-	float crack = (1.0 - smoothstep(0.0, 0.05 + 0.13 * mid, f.x)) * smoothstep(0.18, 0.55, mid + 0.35 * big);
+	// Char splits along the log grain. The little coals on the grate
+	// break into more nearly round flakes. Filter narrow distant cracks.
+	float wood = smoothstep(0.095, 0.155, place.y);
+	vec3 scale = mix(vec3(79.0), vec3(31.0, 110.0, 97.0), wood);
+	vec2 f = flakes(bent * scale);
+	float width = 0.048 + 0.12 * mid;
+	float pixel = min(0.5, length(fwidth(bent * scale)) * 0.48);
+	float crack = (1.0 - smoothstep(-pixel, width + pixel, f.x)) * smoothstep(0.18, 0.55, mid + 0.35 * big);
+	crack = mix(crack, 0.12, smoothstep(0.12, 0.48, pixel));
 	float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
 	float breath = 0.72 + 0.28 * sin(game_time * (0.6 + 0.7 * big) + big * 30.0) * sin(game_time * 1.7 + mid * 9.0);
 	float hot = COLOR.r * mix(1.35, 0.30, smoothstep(-0.6, 0.7, up)) * smoothstep(0.30, 0.72, big + 0.30 * COLOR.r) * breath * glow;
@@ -44,8 +51,8 @@ void fragment() {
 	ROUGHNESS = mix(0.50, 0.97, ash);
 	SPECULAR = 0.4 * (1.0 - ash);
 	// a thin skin of ash glows through in deep red, cracks burn orange, only the hottest places turn yellow
-	float e = hot * (crack + 0.10 * (1.0 - ash) * smoothstep(0.35, 0.8, mid + 0.4 * f.y));
-	EMISSION = mix(vec3(1.0, 0.055, 0.004), vec3(1.0, 0.30, 0.045), smoothstep(0.10, 0.95, e)) * e * 1.5;
+	float e = hot * (crack + 0.09 * (1.0 - ash) * smoothstep(0.35, 0.8, mid + 0.4 * f.y));
+	EMISSION = mix(vec3(1.0, 0.034, 0.002), vec3(1.0, 0.26, 0.031), smoothstep(0.14, 0.98, e)) * e * 1.33;
 	AO = 1.0 - 0.6 * crack;
 	if (gi_on > 0.5) {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;

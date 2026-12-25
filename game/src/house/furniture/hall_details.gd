@@ -12,7 +12,10 @@ static func rugs(root: Node3D) -> void:
 	var dark := Color("333f3b")
 	var long := 4.58
 	var strip := func(x0: float, x1: float, z0: float, z1: float, y: float, color: Color, thick: float) -> void:
-		k.sheet(maxi(roundi((x1 - x0) / 0.14), 1), maxi(roundi((z1 - z0) / 0.028), 1), func(u: float, v: float) -> Vector3: return Vector3(lerpf(x0, x1, u), y - 0.004 * pow(absf(lerpf(z0, z1, v)) / long * 2.0, 60.0), lerpf(z0, z1, v)), Kit.HERE,
+		# The backing is 8 mm thick. Let it meet the floor at the fringe.
+		k.sheet(maxi(roundi((x1 - x0) / 0.14), 1), maxi(roundi((z1 - z0) / 0.028), 1), func(u: float, v: float) -> Vector3:
+			var z := lerpf(z0, z1, v)
+			return Vector3(lerpf(x0, x1, u), y - 0.0015 * pow(absf(z) / long * 2.0, 60.0), z), Kit.HERE,
 			P.m(k, &"carpet", color), Vector2(x1 - x0, z1 - z0), thick)
 	for side: float in [-1.0, 1.0]:
 		var cut: Array = [[0.2855, 0.2985, dark], [0.2985, 0.310, rust], [0.310, 0.346, P.CREAM], [0.346, 0.370, rust]]

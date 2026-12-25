@@ -23,24 +23,32 @@ float noise(vec2 p) {
 }
 
 void fragment() {
-	float t = game_time * (0.95 + 0.17 * fract(id * 0.37)) + id * 7.3;
-	vec2 p = vec2(UV.x - 0.5, 1.0 - UV.y);
-	// the air pulls the flame up and apart: slow swaying of the whole tongue, faster and finer ragged edges
-	p.x += 0.16 * p.y * noise(vec2(id * 3.1, t * 0.9)) + 0.10 * p.y * noise(vec2(p.y * 2.2 - t * 2.4, id));
-	vec2 q = vec2(p.x * 3.4, p.y * 1.9 - t * 1.75);
-	float n = noise(q + id) + 0.5 * noise(q * 2.1 + vec2(id, -t * 0.9)) + 0.25 * noise(q * 4.3 - vec2(0.0, t * 1.4));
-	float alive = 0.72 + 0.28 * noise(vec2(t * 1.3, id * 5.0)) * 2.0;
-	float tall = (0.52 + 0.40 * alive);
-	float wide = 0.30 * pow(max(1.0 - p.y / tall, 0.0), 0.62) * smoothstep(-0.02, 0.14, p.y + 0.05);
-	float d = wide - abs(p.x) + n * (0.055 + 0.26 * p.y);
-	float body = smoothstep(0.0, 0.075, d) * smoothstep(0.0, 0.06, p.y) * (1.0 - smoothstep(tall * 0.7, tall * 1.15, p.y));
-	float core = smoothstep(0.03, 0.22, d) * (1.0 - 0.80 * p.y);
-	// loose flakes of flame above
-	float flake = smoothstep(0.30, 0.42, n + 0.22 - abs(p.x) * 1.6 - abs(p.y - 0.72) * 1.1) * 0.35;
-	vec3 c = mix(vec3(1.0, 0.12, 0.008), vec3(1.0, 0.33, 0.035), core);
-	c = mix(c, vec3(1.0, 0.60, 0.16), smoothstep(0.5, 1.0, core));
-	c += vec3(0.02, 0.06, 0.30) * smoothstep(0.10, 0.0, p.y) * body;
-	float v = body * (0.42 + 1.1 * core * core) + flake;
-	v *= smoothstep(0.0, 0.12, UV.x) * smoothstep(1.0, 0.88, UV.x) * smoothstep(0.0, 0.10, UV.y);
-	ALBEDO = c * v * power * 0.72 * smoothstep(0.0, 0.25, strength);
+	float t = game_time * (0.92 + 0.23 * fract(id * 0.37)) + id * 7.3;
+	float h = 1.0 - UV.y;
+	// Increasing lateral motion as gas rises off the logs. Successive
+	// eddies travel up the tongue instead of scaling the whole flame.
+	float draft = noise(vec2(t * 1.23, id * 2.5));
+	float curl = noise(vec2(h * 3.7 - t * 2.9, id + t * 0.47));
+	float x = UV.x - 0.5 + h * (0.24 * draft + 0.38 * curl);
+	vec2 q = vec2(4.8 * x + 0.55 * curl, h * 2.9 - t * 2.1);
+	float wave = noise(q + id);
+	float ripple = noise(q * 2.17 + vec2(wave * 1.42, -t * 1.1));
+	float n = wave + 0.56 * ripple + 0.21 * noise(q * 5.3 - vec2(0.0, t * 1.85));
+	float tall = 0.80 + 0.21 * draft + 0.07 * sin(t * 3.8);
+	float y = h / tall;
+	float wide = 0.255 * pow(max(1.0 - y, 0.0), 0.71) * smoothstep(-0.06, 0.15, h);
+	float d = wide - abs(x) + (0.085 + 0.23 * h) * n;
+	float edge = 0.024 + 0.051 * h + min(0.05, fwidth(d));
+	float fuel = smoothstep(0.0, 0.062, h) * (1.0 - smoothstep(0.73, 1.14, y));
+	float veil = smoothstep(-edge, 0.035, d) * fuel;
+	float core = smoothstep(0.025, 0.21, d + ripple * 0.048) * (1.0 - 0.79 * h);
+	// A hot narrow inner streak and an ochre veil can overlap without
+	// turning the whole stack of log faces white.
+	float wisp = smoothstep(0.31, 0.51, n + 0.21 - abs(x) * 1.32 - abs(y - 0.86)) * 0.26;
+	vec3 c = mix(vec3(1.0, 0.069, 0.004), vec3(1.0, 0.39, 0.032), smoothstep(0.015, 0.72, core));
+	c = mix(c, vec3(1.0, 0.66, 0.21), smoothstep(0.61, 1.0, core));
+	c += vec3(0.015, 0.045, 0.26) * (1.0 - smoothstep(0.0, 0.11, h)) * veil;
+	float v = veil * (0.33 + 1.04 * core * core) * (0.96 + 0.40 * ripple) + wisp;
+	v *= smoothstep(0.0, 0.10, 0.5 - abs(UV.x - 0.5)) * smoothstep(0.0, 0.10, UV.y);
+	ALBEDO = c * v * power * 0.66 * smoothstep(0.0, 0.25, strength);
 }

@@ -8,6 +8,11 @@ const VIEWS := {
 	"sofa": [Vector3(-2.93, 0.36, 1.32), Vector3(-1.30, 0.54, 2.45), 53.0],
 	"blanket": [Vector3(-2.72, 0.46, 2.09), Vector3(-2.20, 0.44, 2.52), 50.0],
 	"chair": [Vector3(-5.48, 0.47, 3.07), Vector3(-4.70, 0.58, 2.15), 56.0],
+	"fireplace": [Vector3(-4.61, 0.3, 3.48), Vector3(-6.04, 0.78, 3.14), 64.0],
+	"grate": [Vector3(-5.28, 0.213, 3.25), Vector3(-6.18, 0.295, 3.14), 56.0],
+	"mantel": [Vector3(-5.05, 1.105, 3.54), Vector3(-5.972, 1.132, 3.13), 45.0],
+	"irons": [Vector3(-5.39, 0.294, 2.825), Vector3(-5.982, 0.374, 2.555), 61.0],
+	"birch": [Vector3(-5.49, 0.564, 3.5), Vector3(-5.966, 0.29, 3.725), 45.0],
 	"coffee": [Vector3(-2.61, 0.30, 0.73), Vector3(-1.52, 0.34, 1.21), 51.0],
 	"radiator": [Vector3(-5.55, 0.28, 1.26), Vector3(-6.53, 0.30, 0.83), 56.0],
 	"window": [Vector3(-1.44, 0.85, 3.93), Vector3(-1.50, 1.08, 5.05), 58.0],
@@ -79,6 +84,11 @@ const VIEWS := {
 	"bedroom": [Vector3(4.35, 0.31, 3.85), Vector3(4.60, 0.80, 5.10), 58.0],
 	"oak": [Vector3(-3.42, 0.27, 1.45), Vector3(-3.59, 0.04, 3.30), 53.0],
 	"hall": [Vector3(1.31, 0.31, 1.47), Vector3(1.23, 0.46, -2.35), 62.0],
+	"pegs": [Vector3(0.68, 0.32, 2.57), Vector3(2.09, 0.98, 2.08), 63.0],
+	"coats": [Vector3(0.925, 1.23, 2.1), Vector3(2.13, 1.2, 2.1), 57.0],
+	"hooks": [Vector3(1.28, 1.51, 1.8), Vector3(2.21, 1.73, 2.05), 32.0],
+	"satchel": [Vector3(1.33, 1.01, 2.85), Vector3(2.07, 1.17, 2.39), 37.0],
+	"scarf": [Vector3(1.46, 0.35, 1.57), Vector3(1.96, 0.5, 2), 44.0],
 	"trim": [Vector3(1.40, 0.30, -0.36), Vector3(2.34, 0.45, 0.10), 54.0],
 	"kitchen": [Vector3(-3.86, 0.36, -2.60), Vector3(-4.15, 0.78, -4.60), 63.0],
 	"shade": [Vector3(-4.62, 1.735, -4.30), Vector3(-5.01, 2.021, -5.047), 29.0],
@@ -94,6 +104,10 @@ const VIEWS := {
 	"burner": [Vector3(-5.94, 1.048, -4.02), Vector3(-6.17, 0.932, -4.15), 31.0],
 	"kettle": [Vector3(-5.98, 1.21, -4.00), Vector3(-6.430, 1.063, -4.146), 34.0],
 	"espresso": [Vector3(-2.68, 1.185, -4.145), Vector3(-2.854, 1.082, -4.72), 40.0],
+	"knives": [Vector3(-2.57, 1.04, -4.46), Vector3(-2.545, 1.039, -4.85), 40.0],
+	"slots": [Vector3(-2.645, 1.315, -4.575), Vector3(-2.545, 1.09, -4.852), 25.0],
+	"boards": [Vector3(-3.296, 1.232, -4.554), Vector3(-3.223, 1.121, -4.92), 64.0],
+	"paddle": [Vector3(-3.292, 1.372, -4.715), Vector3(-3.199, 1.292, -4.954), 31.0],
 	"gauge": [Vector3(-2.835, 1.186, -4.29), Vector3(-2.855, 1.202, -4.665), 23.0],
 	"grouphead": [Vector3(-2.84, 1.028, -4.315), Vector3(-2.846, 1.064, -4.707), 35.0],
 	"breakfast": [Vector3(-3.22, 0.355, -3.5), Vector3(-2.82, 1.075, -4.7), 29.0],
@@ -209,11 +223,46 @@ func _check_contacts(views: PackedStringArray) -> void:
 		expect(rooted == b.instance_count, "all berry stems follow shrubs that reach the snow")
 
 
+## Check the visible state and the warmth the cat feels against the
+## automatic fire. Include a late-night capture to exercise the embers.
+func _check_fire() -> void:
+	var fire := World.house.get_node_or_null("Living/Fireplace") as LivingFire
+	if not expect(fire != null and fire.automatic, "scheduled fireplace present"): return
+	var hearth := fire.get_node_or_null("Hearth") as StaticBody3D
+	var flames := fire.get_node_or_null("Flames") as MeshInstance3D
+	if not expect(hearth != null and flames != null, "stone hearth and flame mesh present"): return
+	expect(flames.visible == (fire.strength > 0.16), "flames subside to embers at night")
+	expect(hearth.has_meta("warm") == (fire.strength > 0.2), "hearth warmth follows the fire")
+	if hearth.has_meta("warm"):
+		expect(is_equal_approx(float(hearth.get_meta("warm")), fire.strength), "the cat feels the current heat")
+	expect(World.light.is_on(&"fire"), "the embers still cast light")
+
+
+func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("fireplace"):
+		var beam := Vector3(-6.055, LivingFire.SHELF, 3.14)
+		var hit := World.ray(beam + Vector3.UP * 0.10, beam - Vector3.UP * 0.08, World.L_FURNITURE)
+		expect(not hit.is_empty() and hit.collider.name == &"Mantel" and beam.distance_to(hit.position) < 0.001, "the cat can land on the mantel")
+		var guard := World.ray(Vector3(-6.0, 0.30, 3.14), Vector3(-6.5, 0.30, 3.14), World.L_FURNITURE)
+		expect(not guard.is_empty() and guard.collider.name == &"TooHot", "the firebox still blocks the cat")
+	if views.has("pegs"):
+		var scarf := World.house.get_node_or_null("Hall/Build/LongScarf") as Node3D
+		if expect(scarf != null, "the long scarf hangs from the rail"):
+			expect(scarf.is_in_group("climbable") and scarf.has_meta("scratch"), "the scarf can be climbed and scratched")
+			var hit := World.ray(Vector3(1.70, 0.55, 2.0), Vector3(2.10, 0.55, 2.0), World.L_FURNITURE)
+			expect(not hit.is_empty() and hit.collider.is_in_group("climbable"), "the lower scarf is within reach")
+	if views.has("knives"):
+		for top: Vector3 in [Vector3(-2.545, 1.16, -4.85), Vector3(-3.2, 1.32, -4.942)]:
+			var hit := World.ray(top + Vector3.UP * 0.06, top - Vector3.UP * 0.08, World.L_FURNITURE)
+			expect(not hit.is_empty() and top.distance_to(hit.position) < 0.001, "wooden counter accessory keeps its height at %s" % top)
+
+
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
 	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
 	await get_tree().physics_frame
 	_check_contacts(views)
+	_check_surfaces(views)
 	var width := int(World.arg("width", "960"))
 	for h in World.arg("hours", "10").split(",", false):
 		var prefix := "%s_%s_" % [World.arg("pass", "home").validate_filename(), h.validate_filename()]
@@ -231,6 +280,7 @@ func go() -> void:
 			await wait(24)
 			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
+			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
 			if not path.is_empty(): await _appliance(path, false)
 			expect(frame.save_jpg(dir.path_join(prefix + id + ".jpg"), 0.95) == OK, prefix + id)

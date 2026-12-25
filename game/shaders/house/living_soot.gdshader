@@ -29,7 +29,19 @@ void fragment() {
 	float black = 1.0 - smoothstep(wide * 0.45, wide * 1.25, abs(place.x) + 0.16 * (cloud - 0.5));
 	black = max(black, smoothstep(0.34, 0.60, place.y + 0.22 * (cloud - 0.5)));
 	black = max(black * smoothstep(0.03, 0.16, place.y), 0.42 + 0.30 * cloud);
-	ALBEDO = mix(c.rgb * vec3(0.40, 0.36, 0.33), vec3(0.009, 0.0085, 0.008) * (0.7 + 0.7 * cloud), clamp(black, 0.0, 0.97));
+	// Fine deposits darken the mortar and build up in streaks behind
+	// the grate, where the brick is protected from the hottest flame.
+	vec2 wall = vec2(place.x + sign(place.x) * max(0.0, -place.z - 0.10), place.y);
+	float soot = soft(wall * vec2(40.0, 12.0) + cloud);
+	float fleck = soft(wall * vec2(118.0, 93.0));
+	black = clamp(black + 0.11 + (soot - 0.5) * 0.23 + (fleck - 0.5) * 0.09, 0.0, 0.975);
+	vec3 clay = c.rgb * vec3(0.165, 0.212, 0.236);
+	// Pale joints pick up carbon too. Blend away the red of fired clay
+	// in the small recesses along the sides of the firebox.
+	float chalk = dot(clay, vec3(0.30, 0.59, 0.11));
+	clay = mix(clay, vec3(chalk), 0.39) * (0.62 + 0.44 * soot);
+	vec3 coal = vec3(0.008, 0.007, 0.006) * (0.45 + 0.75 * cloud + 0.30 * fleck);
+	ALBEDO = mix(clay, coal, black);
 	ROUGHNESS = 1.0;
 	AO = r.w;
 	if (gi_on > 0.5) {

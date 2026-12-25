@@ -280,17 +280,48 @@ static func toaster(k: Kit, tint := Color(0.83, 0.79, 0.65)) -> void:
 static func knife_block(k: Kit, tint := Color.WHITE) -> void:
 	var lean := Kit.put(0, 0.014, -0.037, 0, 20)
 	k.slab(Vector3(0.11, 0.014, 0.17), 0.009, Vector3(0, 0.007, 0), P.m(k, &"walnut", tint))
-	k.box(Vector3(0.106, 0.131, 0.105), lean * Kit.put(0, 0.0655, 0), P.m(k, &"walnut", tint), 0.006)
+	# The bottom of the sloping stock is sawn level against the plinth.
+	var side := [[-0.0525, 0.0186], [-0.0525, 0.127], [-0.051, 0.13], [-0.048, 0.131],
+			[0.048, 0.131], [0.051, 0.13], [0.0525, 0.127], [0.0525, 0.014], [0.051, 0.005], [0.041, -0.0155]]
+	k.extrude(side, 0.106, lean * Kit.put(0, 0, 0, 90), P.m(k, &"walnut", tint), 0.0036)
+	_knife_stamp(k, lean * Kit.put(0, 0.046, -0.0525))
 	for i in 5:
-		var x: float = (i - 2) * 0.019
-		var h: float = 0.068 + float(i % 3) * 0.01
-		var pose := lean * Kit.put(x, 0.131, float(i % 2) * 0.02 - 0.012, 0, 0, float(i - 2) * 0.8)
-		k.box(Vector3(0.003, 0.0008, 0.038), pose, P.m(k, &"black_metal"), 0.0001)
-		k.box(Vector3(0.0015, 0.006, 0.027 + i * 0.001), pose * Kit.put(0, 0.003, 0), P.m(k, &"brushed_metal"), 0.0002)
-		k.box(Vector3(0.012, 0.007, 0.022), pose * Kit.put(0, 0.0095, 0), P.m(k, &"chrome"), 0.001)
-		k.box(Vector3(0.014, h, 0.02), pose * Kit.put(0, 0.013 + h * 0.5, 0), P.m(k, &"plastic", Color(0.023, 0.021, 0.02)), 0.004)
-		for y: float in [0.028, h - 0.003]:
-			k.cylinder(0.002, 0.0008, pose * Kit.put(0, y, -0.0102, 0, 90), P.m(k, &"brushed_metal"), 0.0002)
+		var slot := lean * Kit.put((i - 2) * 0.019, 0.131, float(i % 2) * 0.02 - 0.012)
+		var width := 0.032 - absf(i - 2) * 0.007
+		k.box(Vector3(width + 0.004, 0.0008, 0.0045), slot, P.m(k, &"black_metal"), 0.0003)
+		var pose := slot * Kit.put(0, 0, 0, 0, 0, float(i - 2) * 0.8)
+		var edge := width * 0.5
+		var blade := [[-edge, -0.001], [edge, -0.001], [edge, 0.0035], [0.007, 0.0045], [0.005, 0.008], [-0.005, 0.008], [-edge, 0.006]]
+		k.extrude(blade, 0.002, pose, P.m(k, &"brushed_metal"), 0.00045)
+		_knife_grip(k, pose, 0.068 + float(i % 3) * 0.01)
+
+
+static func _knife_grip(k: Kit, pose: Transform3D, h: float) -> void:
+	# A forged bolster, then two pinned scales around the exposed steel tang.
+	P.loft(k, Vector2(0.016, 0.013), 0.0035, [[-0.0056, 0.0053], [-0.004, 0.0048], [-0.001, 0.007], [0, 0.009], [0, 0.0127], [-0.0007, 0.0134]], pose, P.m(k, &"chrome"), 0.0, 3, true)
+	var grip := pose * Kit.put(0, 0.013, 0)
+	var profile := [[-0.0076, 0], [0.0076, 0], [0.0078, 0.003], [0.006, 0.01], [0.006, 0.017],
+			[0.0073, h * 0.5], [0.0069, h - 0.013], [0.0084, h - 0.005], [0.0082, h - 0.002],
+			[0.006, h], [-0.0035, h - 0.001], [-0.0063, h - 0.003], [-0.0075, h - 0.007], [-0.008, h * 0.5]]
+	k.extrude(profile, 0.0023, grip, P.m(k, &"brushed_metal"), 0.0003)
+	for s: float in [-1, 1]:
+		k.extrude(profile, 0.0058, grip * Kit.put(0, 0, s * 0.0039), P.m(k, &"plastic", Color(0.032, 0.027, 0.024)), 0.00165)
+	for y: float in [0.012, h - 0.011]:
+		k.lathe([[0, -0.0071], [0.0018, -0.0071], [0.0022, -0.0067], [0.0022, 0.0067], [0.0018, 0.0071], [0, 0.0071]], grip * Kit.put(0, y, 0, 0, 90), P.m(k, &"brushed_metal", Color(1, 0.84, 0.59)), 0.0, 12)
+
+
+static func _knife_stamp(k: Kit, at: Transform3D) -> void:
+	# A small ear of wheat burned into the walnut.
+	var mark := P.m(k, &"walnut", Color(0.23, 0.16, 0.1))
+	k.lathe([[0.0145, 0], [0.0142, 0.00025], [0.0134, 0.00025], [0.0132, 0]], at * Kit.put(0, 0, 0, 0, -90), mark, 0.0, 32)
+	k.quad(at * Vector3(-0.0005, -0.01, -0.0002), at * Vector3(0.0005, -0.01, -0.0002), at * Vector3(0.0003, 0.007, -0.0002), at * Vector3(-0.0003, 0.007, -0.0002), mark)
+	for i in 7:
+		var base := Vector3(0, floorf(i * 0.5) * 0.004 - 0.006, -0.00026)
+		var tip := Vector3(0.0057 if i % 2 == 0 else -0.0057, 0.0045, 0)
+		if i == 6: tip = Vector3(0, 0.005, 0)
+		var across := Vector3(-tip.y, tip.x, 0).normalized() * 0.0016
+		var mid := base + tip * 0.52
+		k.quad(at * base, at * (mid - across), at * (base + tip), at * (mid + across), mark)
 
 
 static func crock(k: Kit, tint := Color(0.72, 0.77, 0.66)) -> void:
@@ -435,21 +466,37 @@ static func oil_bottle(k: Kit, tint := Color(0.29, 0.43, 0.15)) -> void:
 
 
 static func boards(k: Kit, tint := Color.WHITE) -> void:
-	var large := Kit.put(0, 0.0013, -0.027, 0, 7)
-	var outline: Array = [[-0.15, 0], [0.15, 0], [0.15, 0.29], [0.139, 0.313], [0.042, 0.338], [0.03, 0.351], [0.03, 0.388], [0.021, 0.4], [-0.021, 0.4], [-0.03, 0.388], [-0.03, 0.351], [-0.042, 0.338], [-0.139, 0.313], [-0.15, 0.29]]
-	for point: Array in outline:
-		point[1] = float(point[1]) * 1.05
-	k.extrude(outline, 0.021, large, P.m(k, &"oak", tint), 0.005)
-	# A dark inset suggests the bored hanging hole without a boolean mesh.
-	k.cylinder(0.009, 0.0007, large * Kit.put(0, 0.396, -0.0108, 0, 90), P.m(k, &"black_metal"), 0.0002)
-	var small := Kit.put(0.031, 0.144, -0.013, -8, 5)
-	k.extrude(Kit.round_rect(0.225, 0.284, 0.028), 0.018, small, P.m(k, &"walnut"), 0.004)
-	for x: float in [-0.102, 0.102]:
-		k.box(Vector3(0.0006, 0.216, 0.0004), small * Kit.put(x, 0, -0.0093), P.m(k, &"paper", Color(0.2, 0.12, 0.065)), 0.0001)
-	for y: float in [-0.123, 0.123]:
-		k.box(Vector3(0.168, 0.0006, 0.0004), small * Kit.put(0, y, -0.0093), P.m(k, &"paper", Color(0.2, 0.12, 0.065)), 0.0001)
-	for x: float in [-0.12, 0, 0.12]:
-		k.box(Vector3(0.0005, 0.246, 0.0003), large * Kit.put(x, 0.154, -0.0107), P.m(k, &"oak", Color(0.75, 0.73, 0.69)), 0.0001)
+	var large := Kit.put(0, 0.00113, -0.027, 0, 7)
+	# Two long-grain staves. A half-round notch in each leaves a true hanging hole.
+	var edge := [[0, 0], [0.133, 0], [0.142, 0.002], [0.148, 0.008], [0.15, 0.017],
+			[0.15, 0.297], [0.148, 0.308], [0.142, 0.318], [0.132, 0.325], [0.119, 0.33],
+			[0.056, 0.347], [0.044, 0.352], [0.036, 0.358], [0.031, 0.368], [0.03, 0.378],
+			[0.03, 0.394], [0.029, 0.403], [0.025, 0.411], [0.018, 0.417], [0.009, 0.42], [0, 0.42]]
+	for s: float in [-1, 1]:
+		var half := []
+		for p: Array in edge:
+			half.append(Vector2(s * p[0], p[1]))
+		for i in 17:
+			var a := PI * i / 16.0
+			half.append(Vector2(s * sin(a) * 0.01, 0.396 + cos(a) * 0.01))
+		var oak := tint if s < 0 else tint * Color(0.95, 0.92, 0.87)
+		k.extrude(half, 0.021, large, P.m(k, &"oak", oak), 0.00125, true)
+	# Rest the front board on its bottom edge, leaning against the paddle at the top.
+	var small := large * Kit.put(0.031, 0.13875, -0.022, 0, 1)
+	var wood := P.m(k, &"walnut")
+	k.extrude(Kit.round_rect(0.225, 0.284, 0.028), 0.015, small * Kit.put(0, 0, 0.0015), wood, 0.0025, true)
+	# Raised perimeter and cutting face leave a continuous, rounded juice channel.
+	var rim := [[0, 0.0035], [-0.0005, 0.0065], [-0.002, 0.0083], [-0.004, 0.009],
+			[-0.008, 0.009], [-0.0095, 0.0084], [-0.011, 0.006], [-0.012, 0.0055]]
+	P.loft(k, Vector2(0.225, 0.284), 0.028, rim, small * Kit.put(0, 0, 0, 0, -90), wood, 0.0, 6)
+	k.extrude(Kit.round_rect(0.196, 0.255, 0.015), 0.006, small * Kit.put(0, 0, -0.006), wood, 0.0025, true)
+	# Light, tapered blade scores where the board gets used the most.
+	for i in 18:
+		var centre := Vector3(0.038 * sin(i * 5.2), 0.063 * cos(i * 1.82), -0.00922)
+		var cut := Vector3(0.026 + 0.016 * cos(i * 3.7), 0.033 * sin(i * 2.45), 0)
+		var nick := Vector3(-cut.y, cut.x, 0).normalized() * (0.00018 + 0.00005 * (i % 4))
+		var shade := Color(1.46, 1.36, 1.22) if i % 3 != 0 else Color(0.58, 0.54, 0.48)
+		k.quad(small * (centre - cut), small * (centre - nick), small * (centre + cut), small * (centre + nick), P.m(k, &"walnut", shade))
 
 
 static func radio(k: Kit, tint := Color.WHITE) -> void:

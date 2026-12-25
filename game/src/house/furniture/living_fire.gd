@@ -17,6 +17,7 @@ const SHELF_DEEP := 0.25                   ## how far the beam stands out of the
 const FIRE := [[0.0, 0.10], [4.5, 0.05], [6.8, 0.05], [7.3, 0.75], [9.5, 0.55], [12.0, 0.35], [15.5, 0.40], [16.6, 1.0], [22.6, 0.85], [23.4, 0.22], [24.0, 0.10]]
 
 static var _soot: ShaderMaterial
+static var _log_bark: ShaderMaterial
 
 var strength := 0.0
 var automatic := true
@@ -82,6 +83,7 @@ func _chimney() -> void:
 	for i in 10:
 		k.tint = _clay_color(rng, (i - 4.5) * 0.074, 0.75)
 		k.box(Vector3(BRICK.y, ROW * 3.0 - JOINT, BRICK.z), Transform3D(Basis(Vector3(0, 0, 1), rng.randf_range(-0.006, 0.006)), Vector3((i - 4.5) * 0.074, o.y + ROW * 1.5, -DEEP + BRICK.z * 0.5 - 0.004 + rng.randf_range(-0.001, 0.001))), clay, 0.005)
+	if not k.known: _firing(k._bufs[clay])
 	k.quiet = false
 	k.tint = Color.WHITE
 	k.box(Vector3(OPEN.x + 0.12, 0.006, 0.09), Vector3(0, o.y + 0.002, -DEEP + 0.055), "black_metal", 0.001)
@@ -93,10 +95,7 @@ func _chimney() -> void:
 	var oak := Mats.of("oak", Color(0.60, 0.50, 0.42))
 	LivingSoft.block(k, Vector3(SHELF_WIDE, 0.115, SHELF_DEEP + 0.05), Vector3(0, SHELF - 0.0575, -DEEP - SHELF_DEEP * 0.5 + 0.02), oak, {"radius": 0.012, "bulge": Vector3.ZERO, "fold": 0.0045, "grain": 0, "step": 0.03, "seed": 44})
 	for s: float in [-1.0, 1.0]:
-		var prof := [[0.0, 0.0], [0.045, 0.012], [0.080, 0.045], [0.105, 0.095], [0.150, 0.135], [0.185, 0.150], [0.185, 0.175], [0.0, 0.175]]
-		var pts := []
-		for q: Array in prof: pts.append(Vector2(q[0], q[1]))
-		k.extrude(pts, 0.075, Transform3D(Basis(Vector3(0, 0, -1), Vector3.UP, Vector3(1, 0, 0)), Vector3(s * 0.56, SHELF - 0.115 - 0.174, -DEEP + 0.002)), oak, 0.004)
+		_corbel(k, s * 0.56, oak)
 	k.place(self)
 	_stockings()
 	var red := Color(0.47, 0.32, 0.27)
@@ -108,6 +107,43 @@ func _chimney() -> void:
 	h.name = "Hearth"
 	_hearth = h
 	Kit.solid(self, Vector3(SHELF_WIDE, 0.11, SHELF_DEEP), Vector3(0, SHELF - 0.055, -DEEP - SHELF_DEEP * 0.5), &"wood", Mats.color("oak", Color(0.60, 0.50, 0.42))).name = "Mantel"
+
+
+## Darker clay at the arrises, a soft smoke stain above the opening, and a
+## little irregularity in the bottom courses. Use the existing bevel vertices.
+func _firing(buf: Kit.Buf) -> void:
+	for i in buf.v.size():
+		var p := buf.v[i]
+		if p.y <= HEARTH or p.y > 1.35 or p.z > -DEEP + 0.009: continue
+		var edge := 1.0 - absf(buf.n[i].z)
+		var speckle := sin(73.0 * p.x + 53.0 * p.y) * cos(29.0 * p.x - 123.0 * p.y)
+		var plume := 1.0 - smoothstep(0.22, 0.52, absf(p.x) + 0.029 * speckle)
+		plume *= smoothstep(0.35, 0.65, p.y) * (1.0 - smoothstep(0.68, 1.16, p.y))
+		var patina := 0.11 * edge + 0.035 * speckle
+		buf.c[i] *= Color(1.0 - patina, 1.0 - patina, 1.0 - patina).lerp(Color(0.54, 0.60, 0.64), plume)
+		p.y += 0.00125 * speckle * (1.0 - smoothstep(1.05, 1.35, p.y))
+		buf.v[i] = p
+
+
+## A shouldered oak knee, bedded on a wall plate and pinned through the beam.
+func _corbel(k: LivingKit, x: float, oak: Material) -> void:
+	var base := SHELF - 0.115 - 0.174
+	var side := Kit.put(x, base, -DEEP - 0.010, 90)
+	k.box(Vector3(0.099, 0.192, 0.020), Vector3(x, base + 0.078, -DEEP - 0.006), oak, 0.003)
+	k.extrude([[0, 0], [0.031, 0], [0.034, 0.010], [0.032, 0.014], [0.044, 0.019],
+		[0.054, 0.029], [0.061, 0.047], [0.068, 0.077], [0.079, 0.099],
+		[0.096, 0.118], [0.118, 0.133], [0.147, 0.141], [0.165, 0.142],
+		[0.169, 0.154], [0, 0.154]], 0.075, side, oak, 0.0025)
+	k.box(Vector3(0.195, 0.024, 0.098), side * Kit.put(0.095, 0.164, 0), oak, 0.002)
+	k.quiet = true
+	k.tint = Color(0.64, 0.55, 0.48)
+	k.box(Vector3(0.177, 0.007, 0.088), side * Kit.put(0.087, 0.151, 0), oak, 0.001)
+	for s: float in [-1.0, 1.0]:
+		k.lathe([[0.008, 0], [0.007, 0.001], [0, 0.001]], side * Kit.put(0.035, 0.115, s * 0.0375, 0, s * 90.0), oak, 0, 12)
+	k.lathe([[0.011, 0], [0.011, 0.008], [0.009, 0.010], [0, 0.010]],
+		Kit.put(x, SHELF - 0.061, -DEEP - SHELF_DEEP + 0.001, 0, -90), oak, 0, 14)
+	k.tint = Color.WHITE
+	k.quiet = false
 
 
 ## An upright face seen from the front, from the left lower to the right lower corner.
@@ -289,14 +325,29 @@ func _stockings() -> void:
 	var k := LivingKit.start("Stockings")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6
+	var knit := Mats.of("knit", Color.WHITE, 0.62)
+	var fleece := Mats.of("terry", Color.WHITE)
+	var brass := Mats.of("brass")
+	k.only(knit)
+	k.only(fleece)
+	k.only(brass)
+	var designs := [
+		["....x....", ".x..x..x.", "..x.x.x..", "...xxx...", "xxxxxxxxx", "...xxx...", "..x.x.x..", ".x..x..x.", "....x...."],
+		["....x....", "...xxx...", "..xxxxx..", "...xxx...", "..xxxxx..", ".xxxxxxx.", "..xxxxx..", "xxxxxxxxx", "....x...."],
+		["....x....", "...xxx...", ".x..x..x.", "..x.x.x..", "xxx...xxx", "..x.x.x..", ".x..x..x.", "...xxx...", "....x...."]]
+	var index := -1
 	for s: Array in [[-0.36, Color(0.70, 0.12, 0.10), Color(0.95, 0.92, 0.86)], [-0.08, Color(0.90, 0.87, 0.79), Color(0.62, 0.11, 0.10)], [0.21, Color(0.20, 0.33, 0.24), Color(0.95, 0.92, 0.86)]]:
 		var hang := Vector3(s[0], SHELF - 0.075, -DEEP - SHELF_DEEP - 0.030)
 		k.frame = Transform3D(Basis.from_euler(Vector3(0.02, rng.randf_range(-0.25, 0.25), rng.randf_range(-0.05, 0.05))), hang)
+		if k.known: continue
+		index += 1
+		var pull := sin(float(s[0]) * 7.0)
 		# a tube of cloth along a bent line: leg, heel, foot, toe
-		var line := [Vector2(0.0, 0.0), Vector2(0.001, -0.10), Vector2(0.002, -0.20), Vector2(0.006, -0.275), Vector2(0.030, -0.335), Vector2(0.080, -0.360), Vector2(0.130, -0.368), Vector2(0.165, -0.366)]
-		var wide := [0.070, 0.066, 0.063, 0.066, 0.068, 0.058, 0.050, 0.020]
-		var thick := [0.024, 0.026, 0.026, 0.030, 0.031, 0.028, 0.022, 0.008]
-		var knit := Mats.of("knit", Color.WHITE, 0.62)
+		var line := [Vector2(0.0, -0.016), Vector2(0.001, -0.10), Vector2(0.002, -0.20), Vector2(0.006, -0.275),
+			Vector2(0.030, -0.335), Vector2(0.080, -0.360), Vector2(0.130, -0.368),
+			Vector2(0.160, -0.366 + pull * 0.004), Vector2(0.172, -0.365 + pull * 0.005)]
+		var wide := [0.068, 0.066, 0.063, 0.063, 0.059, 0.057, 0.048, 0.031, 0.0]
+		var thick := [0.024, 0.026, 0.026, 0.030, 0.031, 0.028, 0.025, 0.016, 0.0]
 		k.tint = s[1]
 		var body := func(u: float, v: float) -> Vector3:
 			var f := v * (line.size() - 1)
@@ -307,17 +358,50 @@ func _stockings() -> void:
 			var side := Vector2(-d.y, d.x)
 			var a := -TAU * u
 			var w := side * cos(a) * lerpf(wide[i], wide[i + 1], t)
-			return Vector3(p.x + w.x, p.y + w.y, sin(a) * lerpf(thick[i], thick[i + 1], t) + 0.004 * sin(p.y * 40.0 + a * 2.0))
-		k.sheet(22, 26, body, Kit.HERE, knit, Vector2(0.27, 0.52))
+			var gather := 0.004 * sin(p.y * 40.0 + a * 2.0 + pull) * (1.0 - smoothstep(0.72, 1.0, v))
+			return Vector3(p.x + w.x + pull * 0.009 * sin(PI * v), (p.y + w.y) * (1.0 + 0.041 * pull),
+				sin(a) * lerpf(thick[i], thick[i + 1], t) + gather)
+		k.sheet(22, 32, body, Kit.HERE, knit, Vector2(0.27, 0.52))
+		# The heels and toes are worked in the same wool as the snow motifs.
+		var buf: Kit.Buf = k._bufs[knit]
+		var inverse := k.frame.affine_inverse()
+		var first := buf.v.size() - 23 * 33
+		for j in range(first, buf.v.size()):
+			var p := inverse * buf.v[j]
+			# Count across and down the knitted rows. Picking a circle in space
+			# made the patch jump between triangles where the ankle bends.
+			var stitch := Vector2((j - first) % 23, floorf((j - first) / 23.0))
+			var heel := 1.0 - smoothstep(0.67, 1.23, ((stitch - Vector2(11, 16)) / Vector2(6.3, 2.9)).length())
+			var toe := smoothstep(0.103, 0.117, p.x - (p.y + 0.37) * 0.12)
+			buf.c[j] = buf.c[j].lerp(s[2], maxf(toe, heel))
 		k.tint = s[2]
-		k.sheet(22, 5, func(u: float, v: float) -> Vector3:
-			var a := -TAU * u
-			return Vector3(cos(a) * (0.0765 + 0.003 * sin(v * PI)), 0.006 - v * 0.072, sin(a) * (0.0290 + 0.003 * sin(v * PI))), Kit.HERE, Mats.of("terry", Color.WHITE), Vector2(0.27, 0.07))
-		k.lathe([[1.0, 0.0], [0.0, 0.0]], Transform3D(Basis.from_scale(Vector3(0.074, 1, 0.026)), Vector3(0, -0.004, 0)), Mats.of("terry", Color.WHITE), 0.0, 18)
-		k.tube([Vector3(-0.060, -0.004, 0), Vector3(-0.066, 0.030, 0.004), Vector3(-0.058, 0.044, 0.010), Vector3(-0.050, 0.030, 0.004), Vector3(-0.056, -0.004, 0)], 0.0028, Kit.HERE, Mats.of("terry", Color.WHITE), true, 0, 6)
+		k.quiet = true
+		_stitches(k, body, designs[index], knit)
+		k.quiet = false
+		# Fold the fleece back inside the opening and round off its bottom edge.
+		k.lathe([[0.066, -0.060], [0.070, -0.066], [0.076, -0.066], [0.079, -0.060],
+			[0.080, -0.049], [0.078, -0.006], [0.076, 0.003], [0.073, 0.007],
+			[0.065, 0.007], [0.060, 0.001], [0.060, -0.018], [0, -0.035]],
+			Transform3D(Basis.from_scale(Vector3(1, 1, 0.40)), Vector3.ZERO), fleece, 0, 22)
+		k.tube([Vector3(-0.060, -0.004, 0), Vector3(-0.066, 0.030, 0.004), Vector3(-0.058, 0.044, 0.010), Vector3(-0.050, 0.030, 0.004), Vector3(-0.056, -0.004, 0)], 0.0028, Kit.HERE, fleece, true, 0, 6)
 		k.tint = Color.WHITE
-		k.tube([Vector3(-0.058, 0.070, 0.050), Vector3(-0.058, 0.060, 0.020), Vector3(-0.058, 0.036, 0.006), Vector3(-0.058, 0.044, -0.006)], 0.0022, Kit.HERE, "brass", true, 2, 7)
+		var eye := k.frame * Vector3(-0.058, 0.036, 0.006)
+		var plate := inverse * Kit.put(eye.x, eye.y, -DEEP - SHELF_DEEP + 0.001, 0, -90)
+		k.lathe([[0.011, 0], [0.011, 0.008], [0.009, 0.010], [0.005, 0.010],
+			[0.004, 0.013], [0, 0.013]], plate, brass, 0, 14)
+		k.tube([plate * (Vector3.UP * 0.012), Vector3(-0.058, 0.036, 0.006),
+			Vector3(-0.058, 0.044, -0.006)], 0.0022, Kit.HERE, brass, true, 2, 7)
 	k.place(self)
+
+
+## A short run of contrasting stitches wraps the front of each stocking.
+func _stitches(k: LivingKit, body: Callable, design: Array, knit: Material) -> void:
+	var at := func(u: float, v: float) -> Vector3:
+		return (body.call(0.25 + (u - 4.5) * 0.022, 0.191 + (v - 4.5) * 0.011) as Vector3) + Vector3.FORWARD * 0.001
+	for y in design.size():
+		for x in 9:
+			if design[y][x] == ".": continue
+			k.quad(at.call(x + 0.02, y), at.call(x + 0.98, y), at.call(x + 0.85, y + 1), at.call(x + 0.15, y + 1), knit)
 
 
 ## Poker, shovel and brush on an iron stand.
@@ -326,7 +410,9 @@ func _tools() -> void:
 	k.frame = Kit.put(-0.585, HEARTH, -DEEP - 0.20)
 	var iron := Mats.of("black_metal")
 	var brass := Mats.of("brass", Color(0.92, 0.88, 0.80))
-	k.lathe([[0.0, 0.0], [0.090, 0.0], [0.092, 0.006], [0.030, 0.014], [0.010, 0.022]], Kit.HERE, iron, 0.0015, 40)
+	k.lathe([[0.0, 0.0], [0.090, 0.0], [0.092, 0.003], [0.092, 0.007], [0.088, 0.009],
+		[0.084, 0.009], [0.081, 0.007], [0.028, 0.014], [0.018, 0.018],
+		[0.014, 0.023], [0.014, 0.029], [0.006, 0.031]], Kit.HERE, iron, 0, 36)
 	k.rod(Vector3(0, 0.015, 0), Vector3(0, 0.60, 0), 0.0065, iron, 0)
 	k.lathe([[0.0, 0.595], [0.011, 0.597], [0.008, 0.612], [0.017, 0.630], [0.010, 0.650], [0.0, 0.655]], Kit.HERE, brass, 0.001)
 	for i in 3:
@@ -335,15 +421,41 @@ func _tools() -> void:
 		k.tube([Vector3(0, 0.555, 0), d * 0.035 + Vector3(0, 0.560, 0), d * 0.056 + Vector3(0, 0.552, 0), d * 0.060 + Vector3(0, 0.566, 0)], 0.0035, Kit.HERE, iron)
 		var h := d * 0.056
 		k.rod(h + Vector3(0, 0.10, 0), h + Vector3(0, 0.50, 0), 0.0046, iron)
-		k.lathe([[0.0, 0.0], [0.0062, 0.0], [0.0095, 0.03], [0.0105, 0.06], [0.0075, 0.085], [0.0, 0.090]], h + Vector3(0, 0.485, 0), brass, 0.001)
+		k.lathe([[0, 0], [0.008, 0], [0.008, 0.006], [0.006, 0.008], [0.0095, 0.030],
+			[0.010, 0.044], [0.008, 0.056], [0.006, 0.061], [0.006, 0.071],
+			[0.0105, 0.074], [0.0105, 0.079], [0.008, 0.084], [0, 0.089]],
+			h + Vector3(0, 0.485, 0), brass, 0, 12)
 		match i:
 			0: k.tube([h + Vector3(0, 0.12, 0), h + Vector3(0, 0.055, 0), h + d.cross(Vector3.UP) * 0.022 + Vector3(0, 0.050, 0)], [0.0046, 0.0044, 0.002], Kit.HERE, iron)
-			1: k.sheet(8, 8, func(u: float, v: float) -> Vector3: return h + d.cross(Vector3.UP) * (u - 0.5) * 0.105 + Vector3(0, 0.135 - v * 0.105, 0) + d * (0.018 * pow(absf(u - 0.5) * 2.0, 2.5) - 0.008), Kit.HERE, iron, Vector2(0.1, 0.1), 0.0018)
+			1:
+				k.sheet(8, 6, func(u: float, v: float) -> Vector3:
+					return h + d.cross(Vector3.UP) * (u - 0.5) * (0.083 + 0.022 * v) + Vector3.UP * (0.135 - v * 0.105) + d * (0.021 * pow(absf(u - 0.5) * 2.0, 3.0) - 0.008),
+					Kit.HERE, iron, Vector2(0.1, 0.1), 0.0018)
+				k.rod(h + Vector3.UP * 0.144, h - d * 0.008 + Vector3.UP * 0.104, [0.005, 0.008], iron)
 			2:
-				k.lathe([[0.0, 0.0], [0.030, 0.0], [0.033, 0.075], [0.026, 0.090], [0.0, 0.092]], h + Vector3(0, 0.040, 0), Mats.of("sisal", Color(0.45, 0.34, 0.24)), 0.002)
-				k.lathe([[0.0, 0.0], [0.027, 0.0], [0.025, 0.018], [0.008, 0.026], [0.0, 0.026]], h + Vector3(0, 0.128, 0), iron, 0.001)
+				_brush(k, h, iron, brass)
 	k.place(self)
 	Kit.solid(self, Vector3(0.15, 0.62, 0.15), k.frame * Kit.put(0, 0.31, 0), &"metal")
+
+
+## The brass band gathers the bristles. The outer tufts spread at the ends.
+func _brush(k: LivingKit, h: Vector3, iron: Material, brass: Material) -> void:
+	var fibre := Mats.of("sisal", Color(0.45, 0.34, 0.24))
+	k.tint = Color(0.55, 0.52, 0.49)
+	k.tube([h + Vector3.UP * 0.038, h + Vector3.UP * 0.130], [0.027, 0.021], Kit.HERE, fibre, false, 1, 16)
+	k.quiet = true
+	for j in 22:
+		var a := TAU * j / 22.0
+		var d := Vector3(cos(a), 0, sin(a))
+		var tip := h + d * (0.029 + 0.003 * sin(j * 1.63)) + Vector3.UP * (0.035 + 0.004 * cos(j * 2.7))
+		k.tint = Color(0.75, 0.68, 0.59).lerp(Color.WHITE, 0.5 + 0.5 * sin(j * 4.5))
+		k.tube([tip, tip + Vector3.UP * 0.004, h + d * 0.020 + Vector3.UP * 0.131],
+			[0.0002, 0.0056, 0.0038], Kit.HERE, fibre, false, 0, 4)
+	k.quiet = false
+	k.tint = Color.WHITE
+	k.lathe([[0.022, 0.120], [0.026, 0.120], [0.026, 0.136], [0.022, 0.140],
+		[0.010, 0.143], [0.008, 0.154], [0.004, 0.154]], h, iron, 0.0, 20)
+	k.lathe([[0.026, 0.124], [0.027, 0.125], [0.027, 0.130], [0.026, 0.131]], h, brass, 0, 20)
 
 
 ## A basket of birch wood beside the fire.
@@ -366,7 +478,11 @@ func _wood() -> void:
 
 ## A piece of firewood standing on `at`: a round one, or a split one with two flat faces.
 static func log_(k: Kit, rng: RandomNumberGenerator, at: Transform3D, r: float, long: float, split: bool) -> void:
-	var bark := Mats.of("birch" if rng.randf() < 0.5 else "bark", Color(0.93, 0.91, 0.88))
+	var pale := rng.randf() < 0.5
+	if not _log_bark:
+		_log_bark = ShaderMaterial.new()
+		_log_bark.shader = load("res://shaders/house/living_bark.gdshader")
+	var bark := Mats.of("birch", Color(0.93, 0.91, 0.88), 0.76) if pale else _log_bark
 	var wood := Mats.of("birch", Color(0.95, 0.83, 0.66))
 	var up := Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, long * 0.5, 0))           # an outline in xy stands upright
 	var arc := []
@@ -382,5 +498,31 @@ static func log_(k: Kit, rng: RandomNumberGenerator, at: Transform3D, r: float, 
 	if split:
 		arc.append(Vector2(-r * 0.25, 0))
 		inner.append(Vector2(-r * 0.25 - 0.004, 0))
-	k.extrude(arc, long - 0.004, at * up, bark, 0.002, true)
-	k.extrude(inner if split else inner, long, at * up, wood, 0.001, true)
+	k.extrude(arc, long - 0.0016, at * up, bark, 0.001, true)
+	k.extrude(inner, long, at * up, wood, 0.001, true)
+	if k is LivingKit and not (k as LivingKit).known:
+		_sawn_end(k as LivingKit, at, r, long, split, wood)
+
+
+## The cut face has a small off-centre heart and drying checks across the rings.
+static func _sawn_end(k: LivingKit, at: Transform3D, r: float, length: float, split: bool, wood: Material) -> void:
+	var end := at * Kit.put((0.57 if split else 0.035) * r, length + 0.00035, -0.045 * r, length * 920.0)
+	var scale := 0.50 if split else 0.78
+	k.quiet = true
+	k.tint = Color(0.61, 0.52, 0.41)
+	k.lathe([[r * 0.070, 0], [0, 0]], end, wood, 0, 9)
+	for f: float in [0.24, 0.48, 0.63, 0.92]:
+		var radius := f * scale * r
+		k.tint = Color(0.69, 0.60, 0.48).lerp(Color(0.86, 0.78, 0.64), f)
+		var ring := end * Kit.put(f * r * 0.045, 0, 0)
+		ring.basis = ring.basis * Basis.from_scale(Vector3(1, 1, 0.86 + f * 0.042))
+		k.lathe([[radius, 0], [radius - 0.001, 0]], ring, wood, 0, 15)
+	k.tint = Color(0.34, 0.25, 0.20)
+	for a: float in [r * 200.0, r * 200.0 + 2.65]:
+		var d := Vector3(cos(a), 0, sin(a))
+		var side := d.cross(Vector3.UP)
+		var start := d * (scale * r * 0.35) + Vector3.UP * 0.0003
+		var tip := d * (scale * r * 1.03) + Vector3.UP * 0.0003
+		k.quad(end * start, end * (tip - side * 0.0009), end * (tip + side * 0.0009), end * (start + side * 0.0002), wood)
+	k.tint = Color.WHITE
+	k.quiet = false
