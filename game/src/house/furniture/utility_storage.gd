@@ -192,43 +192,153 @@ static func basket(root: Node3D) -> void:
 		b.solid(Vector3(0.49, 0.195, 0.018), Kit.put(0, 0.1275, sign_ * 0.195), &"wood", Mats.color(&"wicker"))
 
 
+# The tapered nose goes at the top, leaving the two folded feet below.
+static func _board_width(y: float) -> float:
+	var u := clampf((y - 0.17) / 0.39, 0.0, 1.0)
+	return 0.154 - 0.041 * u * u - 0.082 * pow(u, 10.0)
+
+
 static func ironing_board(root: Node3D) -> void:
 	var k := Kit.new()
-	# Lay the board's long axis upright with its padded face looking east.
-	var f := Transform3D(Basis(Vector3.BACK, Vector3.RIGHT, Vector3.UP), Vector3(-1.455, 0.67, -3.13))
-	k.frame = f
-	var shape: Array[Vector2] = [Vector2(-0.15, -0.56), Vector2(0.15, -0.56), Vector2(0.16, 0.28), Vector2(0.12, 0.48), Vector2(0.04, 0.56), Vector2(-0.04, 0.56), Vector2(-0.12, 0.48), Vector2(-0.16, 0.28)]
-	# extrude uses xy; this extra turn puts the outline in the board's xz plane.
-	k.extrude(shape, 0.026, Kit.put(0, 0.02, 0, 0, -90), P.mat(k, &"cotton", Color(0.63, 0.72, 0.70)), 0.007)
-	for i in 9:
-		k.rod(Vector3(-0.15, 0.035, -0.47 + i * 0.10), Vector3(0.15, 0.035, -0.47 + i * 0.10), 0.0013, P.mat(k, &"cotton", Color(0.86, 0.86, 0.77)))
-	for s: float in [-1.0, 1.0]:
-		k.tube([Vector3(s * 0.12, -0.030, -0.48), Vector3(s * 0.10, -0.035, 0.24), Vector3(s * 0.12, -0.03, 0.42)], 0.010, Kit.HERE, P.mat(k, &"brushed_metal"), false)
-		k.cylinder(0.015, 0.036, Vector3(s * 0.12, -0.046, -0.47), P.mat(k, &"rubber", P.DARK))
-	k.rod(Vector3(-0.13, -0.03, 0.25), Vector3(0.13, -0.03, 0.25), 0.010, P.mat(k, &"brushed_metal"))
-	k.build(root, "FoldedIroningBoard")
+	k.frame = Kit.put(-1.425, 0.67, -3.13, 90)
+	var shape := [Vector2(-0.140, -0.56), Vector2(0.140, -0.56), Vector2(0.154, -0.546)]
+	for side: float in [1, -1]:
+		for i in 21:
+			var y := 0.17 + (i if side > 0 else 20 - i) * 0.0195
+			shape.append(Vector2(side * _board_width(y), y))
+	shape.append(Vector2(-0.154, -0.546))
+	var cotton := Color("a6bdb5")
+	var edging := Color("577c79")
+	k.extrude(shape, 0.026, Kit.HERE, P.mat(k, &"cotton", cotton), 0.006)
+	# A stitched binding with a continuous join centred on the straight lower edge.
+	var welt := [Vector3(0.0, -0.555, 0.010)]
+	for p: Vector2 in shape:
+		welt.append(Vector3(p.x * 0.97, p.y * 0.991, 0.010))
+	welt.append(welt[0])
+	k.tube(welt, 0.004, Kit.HERE, P.mat(k, &"cotton", edging), false, 0, 8)
+	for i in 17:
+		var y := -0.51 + i * 0.064
+		for line in 3:
+			var h := y + line * 0.006
+			var width := 2.0 * (_board_width(h) - 0.011)
+			k.box(Vector3(width, 0.0038 if line == 1 else 0.0012, 0.00025),
+				Vector3(0, h, 0.01305), P.mat(k, &"cotton", edging if line == 1 else P.WHITE), 0.0)
+	# Canvas keeper, brass snaps and a little sewn-on size tag.
+	k.slab(Vector3(0.307, 0.002, 0.039), 0.004, Kit.put(0, -0.397, 0.014) * P.OUT, P.mat(k, &"linen", edging), 0.0005)
+	for side: float in [-1, 1]:
+		for i in 24:
+			k.box(Vector3(0.006, 0.0009, 0.0005), Vector3(-0.139 + i * 0.012, -0.397 + 0.015 * side, 0.015), P.mat(k, &"cotton", P.WHITE), 0)
+		k.cylinder(0.006, 0.002, Kit.put(side * 0.124, -0.397, 0.015) * P.OUT, P.mat(k, &"brass"), 0.0005)
+	k.box(Vector3(0.057, 0.026, 0.001), Vector3(0, -0.397, 0.0155), P.mat(k, &"cotton", P.WHITE), 0.0004)
+	var frame := k.frame
+	k.frame = frame * Kit.put(0, -0.397, 0.0162) * P.OUT
+	OfficeTech.stamp(k, Vector3.ZERO, "112", edging, 0.0028, &"cotton")
+	k.frame = frame
+	var steel := P.mat(k, &"brushed_metal")
+	for side: float in [-1, 1]:
+		var z := -0.044 + side * 0.011
+		k.rod(Vector3(side * 0.107, -0.473, z), Vector3(-side * 0.071, 0.315, z), 0.009, steel)
+		k.box(Vector3(0.051, 0.049, 0.022), Vector3(-side * 0.071, 0.315, z + 0.007), steel, 0.003)
+		k.rod(Vector3(side * 0.107, -0.475, z), Vector3(side * 0.117, -0.475, -0.010), 0.010, steel)
+		k.rod(Vector3(side * 0.107, -0.475, z), Vector3(side * 0.132, -0.475, z), 0.014, P.mat(k, &"rubber", P.DARK))
+		k.tint = Color.WHITE
+	k.cylinder(0.021, 0.052, Kit.put(0, -0.003, -0.064) * P.OUT, steel, 0.002)
+	k.rod(Vector3(-0.09, 0.315, -0.037), Vector3(0.09, 0.315, -0.037), 0.011, steel)
+	# Wall brackets reach the folded crossbar rather than floating at its ends.
+	for x: float in [-0.045, 0.045]:
+		k.box(Vector3(0.028, 0.072, 0.010), Vector3(x, 0.321, -0.109), steel)
+		k.tube([Vector3(x, 0.302, -0.106), Vector3(x, 0.302, -0.042), Vector3(x, 0.308, -0.022),
+			Vector3(x, 0.325, -0.022)], 0.005, Kit.HERE, steel, true, 1, 8)
+	var mesh := k.build(root, "FoldedIroningBoard")
+	if Kit.keep:
+		var shade := Kit.new()
+		shade.frame = frame
+		shade.extrude(shape, 0.026, Kit.HERE, Mats.of(&"cotton"), 0)
+		for side: float in [-1, 1]:
+			shade.rod(Vector3(side * 0.107, -0.473, -0.044), Vector3(-side * 0.071, 0.315, -0.044), 0.009, steel)
+		mesh.set_meta(&"kit", shade)
 	Kit.solid(root, Vector3(0.052, 1.12, 0.32), Vector3(-1.435, 0.67, -3.13), &"fabric", Mats.color(&"cotton", P.BLUE))
+
+
+# Fold the two faces around the same gusset. Leave a smooth printable panel
+# in the middle and gather the paper into the narrow seal at the top.
+static func _paper(side: float, u: float, v: float) -> Vector3:
+	var x := 2.0 * u - 1.0
+	var y := (1.0 - v) * 0.45
+	var hip := smoothstep(0.032, 0.18, y) - smoothstep(0.26, 0.448, y)
+	var seam := smoothstep(0.331, 0.453, y)
+	var fold := smoothstep(0.65, 1.0, absf(x))
+	var width := 0.119 + 0.019 * hip - 0.008 * seam
+	var depth := lerpf(0.111 - 0.009 * (1 - smoothstep(0.0, 0.081, y)), 0.009, seam)
+	var pinch := 0.005 * sin(9.0 * x + y * 32.0) + 0.003 * sin(17.0 * x - y * 61.0)
+	depth += fold * (pinch - 0.032) * (1.0 - seam) + seam * (1.0 - seam) * 1.5 * pinch
+	return Vector3(width * x, y, side * depth)
+
+
+static func _food_label(k: Kit) -> void:
+	var fir := Color("305950")
+	var cream := Color("f6e5bc")
+	var gold := Color("e8ae58")
+	var rust := Color("bc5837")
+	var frame := k.frame
+	k.slab(Vector3(0.163, 0.001, 0.212), 0.015, Kit.put(0, 0.218, 0.111) * P.OUT, P.mat(k, &"paper", fir), 0.00025)
+	for side: float in [-1, 1]:
+		k.box(Vector3(0.135, 0.0015, 0.0004), Vector3(0, 0.218 + side * 0.093, 0.1116), P.mat(k, &"paper", gold), 0)
+		k.box(Vector3(0.132, 0.0007, 0.0004), Vector3(0, 0.218 + side * 0.089, 0.1116), P.mat(k, &"paper", gold), 0)
+	var head := Kit.put(0, 0.239, 0.1117)
+	k.cylinder(0.057, 0.0005, head * P.OUT, P.mat(k, &"paper", gold), 0)
+	for side: float in [-1, 1]:
+		var ear := head * Kit.put(side * 0.026, 0.016, 0.0007)
+		k.extrude([[-0.016, 0], [0.016, 0], [side * 0.013, 0.029]], 0.0005, ear, P.mat(k, &"paper", cream), 0)
+		k.extrude([[-0.010, 0], [0.010, 0], [side * 0.010, 0.020]], 0.0004, ear * Kit.put(0, 0.004, 0.0004), P.mat(k, &"paper", rust), 0)
+	k.sphere(Vector3(0.044, 0.033, 0.0009), head * Kit.put(0, -0.004, 0.0012), P.mat(k, &"paper", cream), 28)
+	for side: float in [-1, 1]:
+		var line := P.mat(k, &"paper", fir)
+		k.tube([Vector3(0.01 * side, 0.001, 0), Vector3(0.015 * side, -0.002, 0),
+			Vector3(0.021 * side, -0.002, 0), Vector3(0.026 * side, 0.002, 0)], 0.0013, head * Kit.put(0, 0, 0.0024), line, true, 1, 6)
+		for i in 3:
+			k.box(Vector3(0.021, 0.0011, 0.0004), head * Kit.put(0.036 * side, -0.011 - 0.004 * i, 0.0023, 0, 0, side * (11 - 14 * i)), line, 0)
+	k.extrude([[-0.005, 0], [0.005, 0], [0, -0.005]], 0.0004, head * Kit.put(0, -0.007, 0.0023), P.mat(k, &"paper", rust), 0)
+	k.frame = frame * Kit.put(0, 0.160, 0.1119) * P.OUT
+	OfficeTech.stamp(k, Vector3.ZERO, "KIBBLE", cream, 0.0047, &"paper")
+	k.frame = frame
 
 
 static func sack(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = Kit.put(-1.30, 0, -4.815)
-	# The side gussets bulge below a pinched, twice-folded paper mouth.
-	var bag := func(u: float, v: float) -> Vector3:
-		var a := u * TAU
-		var w := sin(PI * clampf(v * 0.90 + 0.05, 0, 1)) * 0.25 + 0.73
-		var pinch := lerpf(1.0, 0.25, pow(v, 6))
-		return Vector3(signf(cos(a)) * pow(absf(cos(a)), 0.55) * 0.145 * w, 0.012 + v * 0.435, signf(sin(a)) * pow(absf(sin(a)), 0.55) * 0.12 * w * pinch)
-	k.sheet(32, 18, bag, Kit.HERE, P.mat(k, &"paper", Color(0.66, 0.48, 0.29)), Vector2(0.80, 0.44), 0.001)
-	k.box(Vector3(0.235, 0.025, 0.024), Kit.put(0, 0.455, 0, 0, 0, -3), P.mat(k, &"paper", Color(0.59, 0.40, 0.24)), 0.004)
-	k.box(Vector3(0.185, 0.20, 0.004), Vector3(0, 0.25, 0.113), P.mat(k, &"paper", Color(0.30, 0.42, 0.34)), 0.005)
-	# Embossed cat-face emblem reads without requiring a printed image.
-	k.sphere(Vector3(0.034, 0.029, 0.002), Vector3(0, 0.27, 0.117), P.mat(k, &"paper", Color(0.84, 0.77, 0.56)), 16)
-	for s: float in [-1.0, 1.0]:
-		k.extrude([Vector2(-0.013, 0), Vector2(0.013, 0), Vector2(0, 0.026)], 0.002, Vector3(s * 0.024, 0.287, 0.118), P.mat(k, &"paper", Color(0.84, 0.77, 0.56)), 0.0005)
-	for i in 4:
-		k.box(Vector3(0.12 - i * 0.015, 0.003, 0.002), Vector3(0, 0.19 - i * 0.011, 0.117), P.mat(k, &"paper", Color(0.78, 0.75, 0.60)), 0)
-	k.build(root, "GussetedCatFoodSack")
+	var kraft := Color("c99565")
+	for side: float in [-1, 1]:
+		k.sheet(24, 30, func(u: float, v: float) -> Vector3:
+			return _paper(side, u if side > 0 else 1.0 - u, v),
+			Kit.HERE, P.mat(k, &"paper", kraft), Vector2(0.26, 0.45))
+		k.sheet(6, 30, func(u: float, v: float) -> Vector3:
+			var p := _paper(side, 1.0 if side > 0 else 0.0, v)
+			p.x += side * (0.003 - 0.018 * absf(1.0 - v * 2.0)) * (1.0 - absf(2.0 * u - 1.0))
+			p.z *= 1.0 - 2.0 * u
+			return p, Kit.HERE, P.mat(k, &"paper", Color("b8885b")), Vector2(0.18, 0.45))
+	# Close the bag on the same folded outline as both gussets. A rectangular
+	# bottom would pierce the corners and both inset side panels.
+	k.sheet(24, 6, func(u: float, v: float) -> Vector3:
+		var p := _paper(1, u, 1)
+		var fold := 1.0 - absf(2.0 * v - 1.0)
+		var x := 2.0 * u - 1.0
+		p.x -= 0.015 * x * pow(x, 8) * fold
+		p.z *= 1.0 - 2.0 * v
+		p.y = 0.003 * (1.0 - x * x) * fold
+		return p, Kit.HERE, P.mat(k, &"paper", kraft), Vector2(0.238, 0.204))
+	for i in 2:
+		k.box(Vector3(0.229, 0.014, 0.023), Vector3(0, 0.45 + 0.013 * i, 0), P.mat(k, &"paper", kraft.darkened(0.08 * (i + 1))), 0.003)
+	for i in 28:
+		k.box(Vector3(0.005, 0.0014, 0.0007), Vector3(-0.108 + i * 0.008, 0.462, 0.0117), P.mat(k, &"cotton", P.WHITE), 0)
+	_food_label(k)
+	var mesh := k.build(root, "GussetedCatFoodSack")
+	if Kit.keep:
+		var shade := Kit.new()
+		shade.frame = k.frame
+		KitchenParts.loft(shade, Vector2(0.26, 0.211), 0.024,
+			[[-0.012, 0], [0.004, 0.23], [0, 0.343], [-0.068, 0.46]], Kit.HERE, Mats.of(&"paper"), 0.0, 3, true)
+		mesh.set_meta(&"kit", shade)
 	Kit.solid(root, Vector3(0.28, 0.43, 0.23), Kit.put(-1.30, 0.215, -4.815), &"paper", Mats.color(&"paper", Color(0.66, 0.48, 0.29)))
 
 

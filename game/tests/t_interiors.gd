@@ -336,6 +336,60 @@ const VIEWS := {
 	"basketend": [Vector3(-0.027, 1.22, -4.416), Vector3(-0.306, 1.109, -4.676), 35.0],
 	"shutoff": [Vector3(-1.032, 1.089, -4.446), Vector3(-1.302, 1.293, -4.907), 52.0],
 	"hemline": [Vector3(-0.194, 1.743, -3.824), Vector3(-0.395, 1.964, -4.076), 38.0],
+	"bedstead": [Vector3(4.5, 0.29, 1.96), Vector3(4.73, 0.37, 1.18), 50.0],
+	"underbed": [Vector3(4.1, 0.083, 1.68), Vector3(4.21, 0.1, 0.93), 53.0],
+	"tab": [Vector3(4.14, 0.12, 1.222), Vector3(4.23, 0.1, 0.93), 38.0],
+	"beam": [Vector3(3.39, 0.112, 0.15), Vector3(4.68, 0.155, 0.134), 60.0],
+	"postfoot": [Vector3(3.55, 0.127, 1.51), Vector3(3.86, 0.146, 1.118), 38.0],
+	"headrail": [Vector3(5.16, 1.108, 0.104), Vector3(4.75, 0.86, -0.9), 54.0],
+	"casefold": [Vector3(4.94, 0.85, 0.04), Vector3(4.17, 0.67, -0.65), 50.0],
+	"stitch": [Vector3(4.432, 0.829, 0.094), Vector3(4.172, 0.58, -0.374), 38.0],
+	"throw": [Vector3(4.64, 0.81, 1.54), Vector3(4.68, 0.59, 1.04), 42.0],
+	"cuff": [Vector3(3.38, 0.7, -0.03), Vector3(3.91, 0.48, -0.23), 45.0],
+	"quilt": [Vector3(4.29, 1.095, 0.53), Vector3(4.47, 0.525, 0.21), 49.0],
+	"rushmat": [Vector3(4.927, 0.982, 3.889), Vector3(4.63, 0, 2.85), 71.0],
+	"border": [Vector3(3.714, 0.083, 3.266), Vector3(4.106, 0.01, 3.139), 37.0],
+	"rosette": [Vector3(4.86, 0.244, 3.15), Vector3(4.63, 0.009, 2.85), 46.0],
+	"reedbasket": [Vector3(5.432, 0.277, 2.68), Vector3(6.08, 0.24, 3.15), 48.0],
+	"drawstring": [Vector3(5.788, 0.635, 3.364), Vector3(6.08, 0.36, 3.16), 55.0],
+	"lugs": [Vector3(5.641, 0.491, 3.027), Vector3(5.869, 0.393, 3.145), 38.0],
+	"shelves": [Vector3(4.72, 0.352, -3.357), Vector3(3.121, 0.88, -4.07), 68.0],
+	"archives": [Vector3(3.943, 0.155, -3.966), Vector3(3.316, 0.231, -4.131), 59.0],
+	"ringfile": [Vector3(3.752, 0.674, -3.685), Vector3(3.259, 0.596, -3.889), 50.0],
+	"reference": [Vector3(3.826, 1.02, -3.668), Vector3(3.263, 0.919, -3.85), 46.0],
+	"posttray": [Vector3(3.578, 1.375, -4.072), Vector3(3.083, 1.31, -3.979), 40.0],
+	"sample": [Vector3(3.46, 1.693, -4.459), Vector3(3.034, 1.712, -4.497), 37.0],
+	"bookplate": [Vector3(3.712, 1.702, -3.973), Vector3(3.142, 1.724, -4.207), 46.0],
+	"filing": [Vector3(4.175, 0.27, -2.728), Vector3(3.528, 0.355, -3.006), 58.0],
+	"paperfeed": [Vector3(3.895, 0.657, -2.855), Vector3(3.54, 0.661, -3.008), 35.0],
+	"copyglass": [Vector3(3.868, 1.086, -2.83), Vector3(3.35, 0.778, -3.005), 46.0],
+	"copykeys": [Vector3(3.771, 0.798, -3.249), Vector3(3.525, 0.71, -3.15), 31.0],
+	"ream": [Vector3(3.85, 0.424, -2.608), Vector3(3.49, 0.382, -2.91), 41.0],
+	"pinboard": [Vector3(4.933, 1.798, -4.095), Vector3(4.887, 1.821, -4.93), 50.0],
+	"pins": [Vector3(4.583, 1.935, -4.515), Vector3(4.601, 1.895, -4.942), 40.0],
+	"prints": [Vector3(5.086, 1.822, -4.57), Vector3(5.23, 1.822, -4.919), 48.0],
+	"wastepaper": [Vector3(4.123, 0.123, -3.033), Vector3(3.886, 0.17, -3.47), 47.0],
+	"scraps": [Vector3(3.925, 0.55, -3.328), Vector3(3.884, 0.129, -3.472), 46.0],
+	"litter": [Vector3(-0.26, 0.19, -3.42), Vector3(0.115, 0.066, -3.62), 48.0],
+	"granules": [Vector3(-0.064, 0.269, -3.745), Vector3(0.086, 0.037, -3.685), 43.0],
+	"scoop": [Vector3(0.009, 0.48, -3.51), Vector3(0.319, 0.476, -3.62), 50.0],
+	"cleanup": [Vector3(-0.66, 0.76, -3.49), Vector3(0.23, 0.82, -3.22), 81.0],
+	"bucket": [Vector3(-0.167, 0.397, -3.05), Vector3(0.19, 0.132, -3.244), 57.0],
+	"bristles": [Vector3(-0.007, 0.327, -3.51), Vector3(0.244, 0.327, -3.25), 43.0],
+	"dustpan": [Vector3(-0.074, 1.103, -3.399), Vector3(0.302, 1.108, -3.213), 53.0],
+	"toolhooks": [Vector3(-0.015, 1.54, -3.16), Vector3(0.295, 1.55, -3.225), 39.0],
+	"charging": [Vector3(-0.165, 0.154, -2.96), Vector3(0.207, 0.104, -2.885), 47.0],
+	"pressing": [Vector3(-0.314, 0.474, -3.141), Vector3(-1.439, 0.669, -3.135), 65.0],
+	"pressedge": [Vector3(-1.038, 0.955, -3.29), Vector3(-1.424, 1.049, -3.13), 43.0],
+	"foldlegs": [Vector3(-1.5, 0.317, -2.675), Vector3(-1.474, 0.36, -3.127), 54.0],
+	"kibble": [Vector3(-1.107, 0.223, -4.335), Vector3(-1.293, 0.228, -4.796), 57.0],
+	"gusset": [Vector3(-1.043, 0.634, -4.493), Vector3(-1.313, 0.435, -4.794), 39.0],
+	"label": [Vector3(-1.309, 0.276, -4.457), Vector3(-1.301, 0.234, -4.696), 47.0],
+	"belt": [Vector3(-1.034, 0.364, -3.047), Vector3(-1.413, 0.272, -3.131), 34.0],
+	"pigtail": [Vector3(0.012, 0.25, -2.585), Vector3(0.285, 0.158, -2.843), 52.0],
+	"weft": [Vector3(5.567, 0.163, 2.821), Vector3(5.323, 0.012, 2.823), 35.0],
+	"elbow": [Vector3(6.102, 0.637, 2.997), Vector3(6.071, 0.274, 3.227), 60.0],
+	"stack": [Vector3(3.883, 0.654, -4.22), Vector3(3.244, 0.522, -3.753), 48.0],
 }
 
 const OPEN_LEAVES := {
@@ -641,6 +695,34 @@ func _check_room_lights(views: PackedStringArray) -> void:
 
 func _check_surfaces(views: PackedStringArray) -> void:
 	_check_landings(views)
+	if views.has("bedstead"):
+		# A correctly placed landing can hide a rotated visual mattress.
+		var bedding := World.house.get_node("Bedroom/Build/MattressSheetPillows") as MeshInstance3D
+		var bounds: AABB = bedding.global_transform * bedding.get_aabb()
+		expect(absf(bounds.position.y - 0.30) < 0.005 and bounds.end.y < 0.81 and bounds.size.z > 2.0 and bounds.size.x > 1.58, "bedding lies flat and meets the deck")
+		var pad := World.ray(Vector3(4.65, 0.62, 0.33), Vector3(4.65, 0.50, 0.33), World.L_FURNITURE)
+		expect(not pad.is_empty() and absf(pad.position.y - 0.5825) < 0.001 and is_equal_approx(float(pad.collider.get_meta("bounce", 0)), 1.0), "the duvet still cushions a landing")
+		_landing(Vector3(4.26, 0.625, -0.545), "left pillow")
+		_landing(Vector3(4.23, 0.178, 0.69), "underbed storage")
+		var gap := World.ray(Vector3(3.61, 0.148, 0.28), Vector3(5.64, 0.148, 0.28), World.L_FURNITURE)
+		expect(gap.is_empty(), "the cat can pass below the bed rails")
+	if views.has("rushmat"):
+		var rug := World.ray(Vector3(4.63, 0.04, 2.85), Vector3(4.63, 0.002, 2.85), World.L_FURNITURE)
+		expect(not rug.is_empty() and rug.collider.has_meta("scratch") and is_equal_approx(rug.position.y, 0.012), "the rug stays scratchable at twelve millimetres")
+	if views.has("reedbasket"):
+		_landing(Vector3(6.08, 0.022, 3.15), "hamper floor")
+		var hollow := World.ray(Vector3(6.08, 0.51, 3.15), Vector3(6.08, 0.04, 3.15), World.L_FURNITURE)
+		expect(hollow.is_empty(), "the liner leaves the hamper open")
+	if views.has("filing"):
+		_landing(Vector3(3.35, OfficeParts.CAB_TOP + 0.215, -3.005), "scanner glass")
+		_landing(Vector3(3.35, 0.344, -2.91), "paper shelf")
+		for y: float in OfficeParts.BOARDS:
+			_landing(OfficeParts.SHELF * Vector3(0.03, y, 0.23), "office shelf at %.2f" % y)
+	if views.has("litter"):
+		_landing(Vector3(-0.051, 0.098, -3.62), "tray rim")
+		_landing(Vector3(-1.30, 0.43, -4.815), "food sack")
+		var dock := get_tree().get_first_node_in_group(&"vacuum_dock") as Node3D
+		expect(dock != null and dock.global_position.distance_to(Vector3(0.185, 0, -2.885)) < 0.001, "the robot keeps its return point")
 	if views.has("wardrobe"):
 		_landing(Vector3(3.005, 2.19, 2.55), "wardrobe cornice")
 	if views.has("valet"):
@@ -731,17 +813,25 @@ func _casts(cells: Array[MeshInstance3D], a: Vector3, b: Vector3) -> bool:
 
 func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 	if room == "Bedroom":
+		expect(_casts(cells, Vector3(4.35, 0.35, 1.19), Vector3(4.35, 0.185, 1.19)), "the bed rail casts a shadow")
+		expect(not _casts(cells, Vector3(3.61, 0.148, 0.28), Vector3(5.64, 0.148, 0.28)), "light travels below the bed")
+		expect(_casts(cells, Vector3(4.778, 0.024, 2.708), Vector3(4.778, 0.002, 2.708)), "the woven rug casts a shallow shadow")
+		expect(not _casts(cells, Vector3(6.08, 0.51, 3.15), Vector3(6.08, 0.04, 3.15)), "light enters the linen hamper")
 		expect(_casts(cells, Vector3(2.56, 0.63, 2.65), Vector3(2.45, 0.63, 2.65)), "the wardrobe back casts a shadow")
 		expect(not _casts(cells, Vector3(3.13, 0.06, 2.65), Vector3(2.45, 0.06, 2.65)), "light reaches between wardrobe feet")
 		for centre: Vector3 in [BedroomParts.LEFT, BedroomParts.RIGHT]:
 			expect(_casts(cells, centre + Vector3(0.09, 0.60, 0.12), centre + Vector3(0.09, 0.48, 0.12)), "bedside top casts a shadow at %s" % centre)
 			expect(not _casts(cells, centre + Vector3(0.06, 0.11, 0.30), centre + Vector3(0.06, 0.11, -0.30)), "space under the shelf stays open at %s" % centre)
 	if room == "Utility":
+		expect(_casts(cells, Vector3(-1.34, 0.74, -3.146), Vector3(-1.49, 0.74, -3.146)), "the ironing board shades the wall")
+		expect(_casts(cells, Vector3(-1.30, 0.22, -4.60), Vector3(-1.30, 0.22, -4.8)), "the food sack casts a shadow")
 		expect(_casts(cells, Vector3(-0.085, 0.91, -4.518), Vector3(-0.085, 0.85, -4.518)), "the worktop casts a shadow")
 		for x: float in [-0.49, 0.02]:
 			expect(not _casts(cells, Vector3(x, 0.427, -4.448), Vector3(x, 0.427, -4.80)), "light enters the drum at %.2f" % x)
 			expect(_casts(cells, Vector3(x, 0.427, -4.80), Vector3(x, 0.427, -4.985)), "the drum back blocks light at %.2f" % x)
 	if room == "Office":
+		expect(_casts(cells, Vector3(3.37, 0.36, -2.85), Vector3(3.37, 0.28, -2.85)), "the paper shelf casts a shadow")
+		expect(not _casts(cells, Vector3(3.71, 0.05, -2.95), Vector3(3.09, 0.05, -2.95)), "light travels between printer stand feet")
 		expect(_casts(cells, Vector3(5.13, 1.145, -4.71), Vector3(5.13, 1.145, -4.79)), "the monitor casts a shadow")
 		expect(_casts(cells, Vector3(4.65, 0.80, -4.24), Vector3(4.65, 0.70, -4.24)), "the desk casts a shadow")
 		expect(not _casts(cells, Vector3(4.81, 0.30, -4.18), Vector3(4.81, 0.30, -4.90)), "light reaches under the desk")

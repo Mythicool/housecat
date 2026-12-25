@@ -349,20 +349,62 @@ static func _wool_arm(k: Kit, shade: Kit, side: float) -> void:
 			cuff, P.m(k, &"knit", P.WOOL.darkened(0.14)), 0.0, 16)
 
 
+const MAT_RADII := [0.023, 0.065, 0.079, 0.110, 0.124, 0.174, 0.193, 0.214,
+	0.296, 0.340, 0.387, 0.435, 0.482, 0.530, 0.554, 0.569, 0.59, 0.617,
+	0.670, 0.686, 0.705, 0.730, 0.746, 0.773]
+const CENTRE_WAVE := [0.037, 0.062, 0.077, 0.074, 0.062]
+const RIM_WAVE := [0.018, 0.035, 0.027, 0.015]
+
+
+# The colour changes share the same edge samples. Rounded ridges between
+# rows give the stitches height without leaving bare backing between cords.
+static func _medallion(edge: int, angle: float) -> float:
+	var petal := 0.5 - 0.5 * cos(12.0 * angle)
+	var wave := 0.5 - 0.5 * cos(24.0 * angle)
+	var radius: float = MAT_RADII[edge]
+	if edge >= 3 and edge <= 7:
+		radius += CENTRE_WAVE[edge - 3] * petal
+	if edge >= 16 and edge <= 19:
+		radius += RIM_WAVE[edge - 16] * wave
+	return radius
+
+
 static func rug(root: Node3D) -> void:
 	var k := Kit.new()
 	var f := Kit.put(4.63, 0, 2.85)
 	k.frame = f
-	# Concentric braided cords keep a round outline and a little irregularity at paw height.
-	k.cylinder(0.78, 0.009, Kit.HERE, P.m(k, &"sisal", P.CREAM), 0.001)
-	for i: int in 24:
-		var ring: Array[Vector3] = []
-		var radius := 0.032 + i * 0.0318
-		for j: int in 97:
-			var a := j / 96.0 * TAU
-			ring.append(Vector3(cos(a) * radius, 0.009 + 0.0012 * sin(a * 12.0 + i), sin(a) * radius))
-		k.tube(ring, 0.004, Kit.HERE, P.m(k, &"sisal", P.CREAM if i % 7 > 1 else P.WOOL), false, 0, 5)
-	k.build(root, "RoundBraidedRug")
+	var clay := Color("c68661")
+	var ink := Color("608388")
+	var sand := Color("e6c395")
+	var ivory := P.CREAM
+	var yarn := [clay, sand, ivory, ink, clay, sand, ink, ivory, Color("eed9b6"),
+		ivory, Color("f4e6ca"), ivory, Color("ecdab9"), sand, ink, ivory, clay, ivory,
+		sand, ink, ivory, clay, sand]
+	k.lathe([[0.0, 0.001], [0.772, 0.001], [0.780, 0.005], [0.780, 0.009],
+		[0.775, 0.012], [0.770, 0.0085], [0.021, 0.0085], [0.021, 0.012], [0.0, 0.012]],
+		Kit.HERE, P.m(k, &"sisal", ink), 0.0, 144)
+	for i in yarn.size():
+		var surface := func(u: float, v: float) -> Vector3:
+			var a := u * TAU
+			var r := lerpf(_medallion(i, a), _medallion(i + 1, a), v)
+			var height := 0.0091 + (0.0024 + 0.00045 * sin(36 * a + i)) * sin(PI * v)
+			return Vector3(r * cos(a), height, -r * sin(a))
+		var length := TAU * _medallion(i + 1, PI / 48)
+		k.sheet(144, 2, surface, Kit.HERE, P.m(k, &"sisal", yarn[i]), Vector2(length, 0.034))
+	# Small overcast stitches cross the binding on the outside of the rug.
+	var thread := P.m(k, &"linen", Color("e5ccb0"))
+	for i in 168:
+		var a := TAU * i / 168.0
+		var at := Kit.put(0, 0, 0, rad_to_deg(a))
+		k.tube([Vector3(0.766, 0.009, -0.002), Vector3(0.773, 0.012, -0.001),
+			Vector3(0.777, 0.0115, 0), Vector3(0.78, 0.009, 0.001), Vector3(0.780, 0.003, 0.002)],
+			0.00115, at, thread, false, 0, 4)
+	var mat := k.build(root, "RoundBraidedRug")
+	if Kit.keep:
+		var shade := Kit.new()
+		shade.frame = f
+		shade.cylinder(0.78, 0.011, Kit.HERE, Mats.of(&"sisal"), 0.0)
+		mat.set_meta(&"kit", shade)
 	# Strips closely follow the circle, with no invisible square corners to trip on.
 	for strip: int in 25:
 		var x := (strip - 12) * 0.0624
@@ -372,24 +414,72 @@ static func rug(root: Node3D) -> void:
 		solid.set_meta("scratch", true)
 
 
+const LINER_RADII := [0.132, 0.135, 0.160, 0.173, 0.178, 0.183, 0.19, 0.203, 0.210, 0.212, 0.209, 0.207, 0.206, 0.207, 0.207, 0.206]
+const LINER_HEIGHTS := [0.023, 0.046, 0.258, 0.385, 0.429, 0.445, 0.453, 0.454, 0.450, 0.443, 0.404, 0.376, 0.37, 0.364, 0.36, 0.352]
+
+
+# Radii trace one continuous fold up the inside, over the lip, then out.
+# Keep the fabric outside the cane even at the troughs of the gathers.
+static func _liner(a: float, row: int) -> Vector3:
+	var flute := cos(16.0 * a + 0.27 * sin(a * 5.0))
+	var edge := sin(5.0 * a + 1.0) * 0.005 + 0.003 * cos(9.0 * a)
+	var r: float = LINER_RADII[row] + flute * (0.003 if row < 6 else 0.0017 if row < 10 else 0.0042)
+	var y: float = LINER_HEIGHTS[row] + (edge if row >= 10 else edge * 0.22)
+	return Vector3(cos(a) * r, y, -sin(a) * r)
+
+
+static func _laundry_strap(k: Kit, side: float) -> void:
+	# Dark leather loops fastened through the body below the edge of the liner.
+	var strap := func(u: float, v: float) -> Vector3:
+		var a := PI * v
+		var offset := (u - 0.5) * 0.019
+		return Vector3(side * (0.191 + 0.052 * sin(a)),
+			0.319 + (0.107 + offset) * sin(a), side * (0.054 + offset) * cos(a))
+	k.sheet(2, 24, strap, Kit.HERE, P.m(k, &"leather", Color("854d35")), Vector2(0.019, 0.267), 0.004)
+	var twine := P.m(k, &"linen", Color("dbb688"))
+	for u: float in [0.09, 0.91]:
+		var stitch := []
+		for i in 25: stitch.append(strap.call(u, i / 24.0))
+		k.tube(stitch, 0.0009, Kit.HERE, twine, false, 0, 5)
+	for sign_: float in [-1, 1]:
+		var f := Kit.put(0.191 * side, 0.313, sign_ * 0.054, 90.0 * side)
+		k.slab(Vector3(0.024, 0.010, 0.057), 0.011, f * Kit.put(0, 0, -0.003, 0, 90), P.m(k, &"leather", Color("854d35")), 0.0015)
+		k.cylinder(0.005, 0.003, f * Kit.put(0, -0.010, 0.002, 0, 90), P.m(k, &"brass"), 0.0008)
+
+
 static func basket(root: Node3D) -> void:
 	var k := Kit.new()
 	var f := Kit.put(6.08, 0, 3.15)
 	k.frame = f
-	k.lathe([[0, 0.012], [0.15, 0.012], [0.20, 0.43], [0.205, 0.445], [0.192, 0.445], [0.185, 0.43], [0.138, 0.023], [0, 0.023]], Kit.HERE, P.m(k, &"wicker"), 0.003, 40)
+	var profile := [[0, 0.001], [0.147, 0.001], [0.15, 0.012], [0.20, 0.43], [0.205, 0.445],
+		[0.192, 0.445], [0.185, 0.43], [0.138, 0.023], [0, 0.023]]
+	k.lathe(profile, Kit.HERE, P.m(k, &"wicker"), 0.003, 48)
 	Kit.solid(root, Vector3(0.28, 0.022, 0.28), f * Kit.put(0, 0.011, 0), &"wood", Mats.color(&"wicker"))
 	# Short wall boxes form an open ring; the cat can actually get inside.
 	for i: int in 16:
 		var a := i * TAU / 16.0
 		Kit.solid(root, Vector3(0.076, 0.42, 0.025), f * Kit.put(sin(a) * 0.18, 0.23, cos(a) * 0.18, rad_to_deg(a)), &"wood", Mats.color(&"wicker"))
-	for side: float in [-1.0, 1.0]:
-		k.tube([Vector3(side * 0.19, 0.37, -0.04), Vector3(side * 0.225, 0.42, -0.04), Vector3(side * 0.225, 0.42, 0.04), Vector3(side * 0.19, 0.37, 0.04)], 0.009, Kit.HERE, P.m(k, &"wicker"), true, 0, 8)
-	# The liner folds over the rim but stops short of the floor, preserving the basket's silhouette.
-	k.sheet(48, 12, func(u: float, v: float) -> Vector3:
-		var a := u * TAU
-		var radius := 0.202 + 0.007 * sin(a * 13.0) + 0.006 * sin(v * PI)
-		return Vector3(cos(a) * radius, 0.45 - v * 0.12 + 0.008 * sin(a * 5.0), sin(a) * radius), Kit.HERE, P.m(k, &"linen", P.CREAM), Vector2(1.28, 0.12), 0.002)
-	k.build(root, "OpenLaundryBasket")
+	for y: float in [0.012, 0.023, 0.272, 0.28]:
+		var r := 0.15 + 0.12 * (y - 0.012)
+		k.lathe([[r, y - 0.004], [r + 0.004, y - 0.002], [r + 0.004, y + 0.002], [r, y + 0.004]],
+			Kit.HERE, P.m(k, &"birch", Color("aa7046")), 0.001, 48)
+	for band: Array in [[0, 11, P.CREAM], [11, 12, P.BLUE], [12, 13, P.CREAM], [13, 14, P.BLUE], [14, 15, P.CREAM]]:
+		var rows: int = band[1] - band[0]
+		k.sheet(96, rows, func(u: float, v: float) -> Vector3:
+			return _liner(TAU * u, band[0] + roundi(v * rows)),
+			Kit.HERE, P.m(k, &"linen", band[2]), Vector2(1.28, maxf(0.005, 0.039 * rows)), 0.0)
+	var hem := []
+	for i in 97: hem.append(_liner(TAU * i / 96.0, 15))
+	k.tube(hem, 0.0024, Kit.HERE, P.m(k, &"linen", P.CREAM), false, 0, 6)
+	k.cylinder(0.136, 0.003, Vector3(0, 0.022, 0), P.m(k, &"linen", P.CREAM), 0.001)
+	for side: float in [-1, 1]: _laundry_strap(k, side)
+	var mesh := k.build(root, "OpenLaundryBasket")
+	if Kit.keep:
+		var shade := Kit.new()
+		shade.frame = f
+		shade.lathe([[0, 0.0], [0.15, 0.0], [0.212, 0.447], [0.18, 0.447], [0.135, 0.023], [0, 0.023]],
+			Kit.HERE, Mats.of(&"wicker"), 0.0, 20)
+		mesh.set_meta(&"kit", shade)
 	root.set_meta("scratch", true)
 
 

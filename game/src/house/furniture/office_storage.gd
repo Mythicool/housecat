@@ -8,10 +8,20 @@ const P := preload("res://src/house/furniture/office_parts.gd")
 static func bookshelf(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = P.SHELF
+	var shade := Kit.new()
+	shade.frame = k.frame
 	for x: float in [-0.59, 0.59]:
 		P.block(root, k, Vector3(0.020, 1.82, 0.32), Kit.put(x, 0.99, 0.16), &"oak")
+		# Stile wraps the raw end of every shelf. Pegs sit in the face of the join.
+		k.box(Vector3(0.020, 1.820, 0.006), Vector3(x, 0.989, 0.321), P.m(k, &"oak", Color("e9d1ae")), 0.0015)
+		k.box(Vector3(0.002, 1.82, 0.32), Vector3(signf(x) * 0.6002, 0.99, 0.16), P.m(k, &"oak"), 0.0006)
+		for y: float in [0.088, 0.808, 1.528, 1.888]:
+			k.lathe([[0.0043, 0], [0.004, 0.0007], [0, 0.0007]], Kit.put(x, y, 0.3238, 0, 90), P.m(k, &"oak", Color("8b6546")), 0, 10)
+		if Kit.keep: shade.box(Vector3(0.020, 1.82, 0.324), Vector3(x, 0.99, 0.162), &"oak", 0)
 		for z: float in [0.045, 0.275]:
 			P.block(root, k, Vector3(0.026, 0.08, 0.026), Kit.put(x, 0.04, z), &"oak")
+			k.box(Vector3(0.031, 0.010, 0.031), Vector3(x, 0.071, z), P.m(k, &"oak", Color("bc946b")), 0.001)
+			if Kit.keep: shade.box(Vector3(0.026, 0.08, 0.026), Vector3(x, 0.04, z), &"oak", 0)
 	P.block(root, k, Vector3(1.16, 1.80, 0.008), Kit.put(0, 0.99, 0.009), &"birch")
 	# Narrow joints between the boards of the backing, behind the climbable spaces.
 	for i in 7:
@@ -19,13 +29,18 @@ static func bookshelf(root: Node3D) -> void:
 	for y: float in P.BOARDS:
 		P.board(root, k, Vector3(1.20, 0.024, 0.32), Kit.put(0, y - 0.012, 0.16))
 		# Solid lipping covers the exposed cut edge. It stops short of the top contact plane.
-		k.box(Vector3(1.17, 0.019, 0.006), Vector3(0, y - 0.012, 0.321), P.m(k, &"oak", Color("e6d5bb")), 0.002)
+		var edge := [Vector3(-0.580, y, 0.320), Vector3(0.580, y, 0.320)]
+		k.trim([[0.023, -0.003], [0.023, 0.001], [0.0215, 0.003], [0.019, 0.003], [0.018, 0.001],
+			[0.016, 0.0036], [0.005, 0.0036], [0.002, 0.0022], [0.001, 0], [0.001, -0.003]],
+			edge, Vector3.BACK, P.m(k, &"oak", Color("ead2b5")), false, 0)
+		if Kit.keep: shade.box(Vector3(1.20, 0.024, 0.323), Vector3(0, y - 0.012, 0.1615), &"oak", 0)
 		for side: float in [-1.0, 1.0]:
 			for z: float in [0.065, 0.265]:
 				if y <= P.BOARDS[0]: continue
-				k.cylinder(0.0042, 0.014, Kit.put(side * 0.581, y - 0.028, z, 0, 0, 90.0 * side), P.m(k, &"brass"), 0.0005)
+				k.lathe([[0.006, 0], [0.006, 0.002], [0.004, 0.003], [0.004, 0.014], [0.0034, 0.015], [0, 0.015]],
+					Kit.put(side * 0.581, y - 0.028, z, 0, 0, 90.0 * side), P.m(k, &"brass"), 0, 8)
 				for hole in 3:
-					k.cylinder(0.0024, 0.001, Kit.put(side * 0.5802, y - 0.060 - hole * 0.032, z, 0, 0, 90.0 * side), P.m(k, &"oak", Color("543827")), 0.0)
+					k.lathe([[0.0024, 0], [0, 0]], Kit.put(side * 0.5796, y - 0.060 - hole * 0.032, z, 0, 0, 90.0 * side), P.m(k, &"oak", Color("543827")), 0, 8)
 	_postcard(k)
 	_field_sample(k)
 	_mail_pocket(k)
@@ -42,7 +57,13 @@ static func bookshelf(root: Node3D) -> void:
 		k.frame = shelf
 	# Small kick rail, not a solid plinth: the cat can inspect the gap beneath.
 	k.box(Vector3(1.16, 0.028, 0.012), Vector3(0, 0.055, 0.28), P.m(k, &"oak"))
-	k.build(root, "OakBookshelf")
+	var node := k.build(root, "OakBookshelf")
+	if Kit.keep:
+		shade.box(Vector3(1.16, 1.80, 0.008), Vector3(0, 0.99, 0.009), &"oak", 0)
+		shade.box(Vector3(1.16, 0.028, 0.012), Vector3(0, 0.055, 0.28), &"oak", 0)
+		shade.box(Vector3(0.334, 0.127, 0.034), Vector3(-0.155, 1.31, 0.030), &"oak", 0)
+		shade.box(Vector3(0.260, 0.072, 0.019), Vector3(-0.155, 1.406, 0.025), &"oak", 0)
+		node.set_meta(&"kit", shade)
 	root.set_meta("scratch", true)
 
 
@@ -61,10 +82,24 @@ static func _mail_pocket(k: Kit) -> void:
 		var letter := rack * Kit.put([-0.021, 0.026, -0.017][i], 0.109 - i * 0.011, 0.007 + 0.006 * i, 0, 0, [3, -5, 2][i])
 		k.box(Vector3(0.240, 0.190 - i * 0.015, 0.004), letter, P.m(k, &"paper", c), 0.0007)
 		k.box(Vector3(0.057, 0.015, 0.002), letter * Kit.put(-0.075 + i * 0.070, 0.100 - i * 0.0075, 0.0), P.m(k, &"paper", c), 0.0006)
+		var base := k.frame
+		k.frame = base * letter * Kit.put(-0.075 + i * 0.070, 0.101 - i * 0.0075, 0.0014, 0, 90)
+		OfficeTech.stamp(k, Vector3.ZERO, ["HOME", "BILLS", "POST"][i], P.INK, 0.0016, &"paper")
+		k.frame = base * letter * Kit.put(0, 0.072 - i * 0.0075, 0.0024, 0, 90)
 		for j in 3:
-			k.box(Vector3(0.057 + j * 0.009, 0.0013, 0.0006), letter * Kit.put(-0.066, 0.072 - i * 0.0075 - j * 0.007, 0.0022), P.m(k, &"paper", Color("6e7974")), 0.0)
+			var a := Vector3(-0.099, 0, j * 0.006)
+			var b := a + Vector3.RIGHT * (0.042 + 0.022 * sin(j * 1.8 + i))
+			var down := Vector3.BACK * 0.0014
+			k.quad(a, b, b + down, a + down, P.m(k, &"paper", Color("6e7974")))
+		k.frame = base
 	var front := [[-0.167, 0], [0.167, 0], [0.167, 0.13], [0.107, 0.13], [0.086, 0.105], [-0.086, 0.105], [-0.107, 0.13], [-0.167, 0.13]]
 	k.extrude(front, 0.004, rack * Kit.put(0, 0, 0.032), P.m(k, &"paper", P.GREEN), 0.0014)
+	# Folded binding follows the thumb cutout. Roll it over both exposed corners.
+	var hem: Array[Vector3] = []
+	for j in range(7, 1, -1):
+		hem.append(rack * Vector3(front[j][0], front[j][1], 0.032))
+	k.trim([[0.006, 0], [0.006, 0.0026], [0.002, 0.003], [-0.0004, 0.002], [-0.0004, -0.002], [0.001, -0.0026]],
+		hem, Vector3.BACK, P.m(k, &"paper", Color("718278")), false, 0)
 	for x: float in [-0.150, 0.150]:
 		k.cylinder(0.004, 0.002, rack * Kit.put(x, 0.110, 0.034, 0, 90), P.m(k, &"brass"), 0.0005)
 	k.box(Vector3(0.101, 0.041, 0.003), rack * Kit.put(0, 0.055, 0.035), P.m(k, &"brass", Color("dbc6aa")), 0.001)
@@ -134,7 +169,10 @@ static func _field_sample(k: Kit) -> void:
 		var offset := Vector2.from_angle(i * 2.4) * (0.0068 * sqrt(float(i)))
 		var at := Vector3(0.054 + offset.x, 0.015 + offset.y, 0.004 + (i % 2) * 0.0007)
 		var c := Color("bd4d31") if i % 3 != 0 else Color("913f2e")
-		k.sphere(Vector3(0.0061, 0.0061, 0.0025), at, P.m(k, &"paper", c), 6)
+		# Fine fruit stalks fan out from the last joint beneath the pressed berries.
+		k.tube([Vector3(0.048, 0.0014, 0.003), at - Vector3.BACK * 0.001], [0.00075, 0.0004],
+			Kit.HERE, P.m(k, &"paper", Color("86552d")), false, 0, 4)
+		k.sphere(Vector3(0.0061, 0.0061, 0.0025), at, P.m(k, &"paper", c), 8)
 	for strip: Transform3D in [Kit.put(0.008, -0.055, 0.0047, 0, 0, 12), Kit.put(-0.021, 0.045, 0.0043, 0, 0, 21)]:
 		k.box(Vector3(0.023, 0.007, 0.0005), strip, P.m(k, &"paper", Color("d7bc8a")), 0.0)
 	k.frame = shelf
@@ -147,22 +185,41 @@ static func printer(root: Node3D) -> void:
 	for x: float in [-0.28, 0.28]:
 		for z: float in [-0.19, 0.19]:
 			P.block(root, k, Vector3(0.035, 0.09, 0.035), Kit.put(x, 0.045, z), &"oak")
+			# The 90 mm feet meet the 99 mm underside at square oak shoulders.
+			k.box(Vector3(0.043, 0.014, 0.043), Vector3(x, 0.0925, z), P.m(k, &"oak", Color("c39d78")), 0.0015)
+			k.box(Vector3(0.040, 0.003, 0.040), Vector3(x, 0.0845, z), P.m(k, &"brass", Color("c8bf9c")), 0.0006)
 	P.board(root, k, Vector3(0.66, 0.025, 0.50), Kit.put(0, P.CAB_TOP - 0.0125, 0), &"painted_wood", P.GREEN)
 	P.board(root, k, Vector3(0.61, 0.018, 0.46), Kit.put(0, 0.108, 0), &"birch")
 	P.board(root, k, Vector3(0.61, 0.018, 0.45), Kit.put(0, 0.335, 0), &"birch")
 	for x: float in [-0.314, 0.314]:
 		P.block(root, k, Vector3(0.018, 0.44, 0.46), Kit.put(x, 0.327, 0), &"painted_wood", P.GREEN)
 	P.block(root, k, Vector3(0.61, 0.44, 0.009), Kit.put(0, 0.327, -0.225), &"birch")
+	_cabinet_trim(k)
 	# An open cubby exposes the paper supply and gives a broad intermediate landing.
 	for i in 2:
 		var rail := Kit.put(0, 0.108 + i * 0.227, 0.23 - i * 0.005)
 		k.box(Vector3(0.602, 0.014, 0.004), rail, P.m(k, &"painted_wood", P.GREEN), 0.001)
 		var tab := rail * Kit.put(0.09 - i * 0.17, 0, 0.0024)
-		k.box(Vector3(0.082, 0.011, 0.001), tab, P.m(k, &"painted_wood", P.CREAM), 0.0004)
-		k.frame = f * tab * Kit.put(0, 0, 0.0007, 0, 90)
+		k.box(Vector3(0.097, 0.015, 0.0018), tab, P.m(k, &"brass", Color("cebca1")), 0.0005)
+		k.box(Vector3(0.072, 0.011, 0.001), tab * Kit.put(0, 0, 0.001), P.m(k, &"painted_wood", P.CREAM), 0.0004)
+		for side: float in [-1.0, 1.0]:
+			k.lathe([[0.002, 0], [0.002, 0.0007], [0, 0.0012]], tab * Kit.put(side * 0.042, 0, 0.0008, 0, 90), P.m(k, &"brass"), 0, 8)
+		k.frame = f * tab * Kit.put(0, 0, 0.0018, 0, 90)
 		OfficeTech.stamp(k, Vector3.ZERO, "INK" if i == 0 else "PAPER", P.INK, 0.0016, &"painted_wood")
 		k.frame = f
-	k.build(root, "PrinterCabinet")
+	var cabinet := k.build(root, "PrinterCabinet")
+	if Kit.keep:
+		var shade := Kit.new()
+		shade.frame = f
+		shade.box(Vector3(0.66, 0.025, 0.50), Vector3(0, P.CAB_TOP - 0.0125, 0), &"oak", 0)
+		shade.box(Vector3(0.61, 0.018, 0.46), Vector3(0, 0.108, 0), &"oak", 0)
+		shade.box(Vector3(0.61, 0.018, 0.45), Vector3(0, 0.335, 0), &"oak", 0)
+		shade.box(Vector3(0.61, 0.44, 0.009), Vector3(0, 0.327, -0.225), &"oak", 0)
+		for side: float in [-1.0, 1.0]:
+			shade.box(Vector3(0.018, 0.44, 0.46), Vector3(side * 0.314, 0.327, 0), &"oak", 0)
+			for z: float in [-0.19, 0.19]:
+				shade.box(Vector3(0.035, 0.099, 0.035), Vector3(side * 0.28, 0.0495, z), &"oak", 0)
+		cabinet.set_meta(&"kit", shade)
 	k = Kit.new()
 	k.frame = f * Kit.put(0.015, P.CAB_TOP, 0)
 	P.board(root, k, Vector3(0.435, 0.17, 0.345), Kit.put(0, 0.097, 0), &"plastic", Color("dadbd5"))
@@ -178,17 +235,68 @@ static func printer(root: Node3D) -> void:
 	k.box(Vector3(0.380, 0.0012, 0.280), Vector3(0, 0.2036, -0.010), P.m(k, &"plastic", Color("0d1012")), 0.0)
 	Kit.solid(root, Vector3(0.428, 0.011, 0.337), k.frame * Kit.put(0, 0.2095, -0.001), &"glass", Mats.color(&"plastic", Color("9aa09c")))
 	var lid := Kit.put(0, 0.216, -0.166, 0, -83)
-	k.slab(Vector3(0.428, 0.016, 0.318), 0.010, lid * Kit.put(0, 0.008, 0.159), white, 0.003)
+	k.slab(Vector3(0.428, 0.016, 0.318), 0.010, lid * Kit.put(0, 0.008, 0.159), P.m(k, &"plastic", Color("e5e5dc")), 0.003)
+	k.box(Vector3(0.379, 0.002, 0.275), lid * Kit.put(0, -0.0007, 0.159), P.m(k, &"rubber", Color("646860")), 0.0008)
 	k.box(Vector3(0.372, 0.004, 0.268), lid * Kit.put(0, -0.002, 0.159), P.m(k, &"plastic", Color("f4f4f0")), 0.002)
 	Kit.solid(root, Vector3(0.428, 0.016, 0.318), k.frame * lid * Kit.put(0, 0.008, 0.159), &"plastic", Mats.color(&"plastic", Color("e5e5dc")))
-	for side: float in [-1.0, 1.0]: k.cylinder(0.008, 0.05, Kit.put(side * 0.14 - 0.025, 0.216, -0.168, 0, 0, -90), P.m(k, &"plastic", P.INK))
-	k.box(Vector3(0.31, 0.023, 0.004), Vector3(0, 0.095, 0.1735), P.m(k, &"plastic", P.INK), 0.002)
+	_scanner(k, lid)
+	k.box(Vector3(0.310, 0.023, 0.002), Vector3(0, 0.095, 0.173), P.m(k, &"rubber", Color("18191b")), 0.0007)
 	P.board(root, k, Vector3(0.29, 0.008, 0.15), Kit.put(0, 0.064, 0.245), &"plastic", P.INK)
 	_printer_detail(k)
-	for i in 18:
-		k.box(Vector3(0.001, 0.032, 0.002), Vector3(0.218, 0.067, -0.12 + i * 0.010), P.m(k, &"plastic", P.INK), 0.0)
-	k.box(Vector3(0.022, 0.006, 0.004), Vector3(0, 0.21, 0.170), P.m(k, &"brushed_metal"))
-	k.build(root, "Printer")
+	k.box(Vector3(0.022, 0.006, 0.005), Vector3(0, 0.21, 0.1695), P.m(k, &"brushed_metal"))
+	var machine := k.build(root, "Printer")
+	if Kit.keep:
+		var shell := Kit.new()
+		shell.frame = k.frame
+		shell.box(Vector3(0.435, 0.17, 0.345), Vector3(0, 0.097, 0), &"plastic", 0)
+		shell.box(Vector3(0.44, 0.028, 0.35), Vector3(0, 0.197, 0), &"plastic", 0)
+		shell.box(Vector3(0.428, 0.016, 0.318), lid * Kit.put(0, 0.008, 0.159), &"plastic", 0)
+		shell.box(Vector3(0.29, 0.008, 0.15), Vector3(0, 0.064, 0.245), &"plastic", 0)
+		machine.set_meta(&"kit", shell)
+
+
+static func _cabinet_trim(k: Kit) -> void:
+	var edge := [Vector3(-0.316, 0.545, 0.250), Vector3(0.316, 0.545, 0.250)]
+	k.trim([[0.007, -0.016], [0.007, -0.010], [0.005, -0.007], [0.004, -0.004], [0, -0.003], [-0.002, -0.004]],
+		edge, Vector3.BACK, P.m(k, &"painted_wood", P.GREEN.lightened(0.09)), false, 0)
+	for s: float in [-1.0, 1.0]:
+		var x := 0.314 * s
+		var face := [Vector3(x, 0.107, 0.230), Vector3(x, 0.546, 0.230)]
+		k.trim([[0.009, -0.003], [0.009, 0], [0.007, 0.002], [0.005, 0.002], [0.003, 0.003],
+			[-0.006, 0.003], [-0.009, 0], [-0.009, -0.003]], face, Vector3.BACK, P.m(k, &"painted_wood", Color("60736a")), false, 0)
+		for y: float in [0.135, 0.335, 0.514]:
+			k.lathe([[0.004, -0.001], [0.004, 0.0005], [0.003, 0.001], [0, 0.001]],
+				Kit.put(x, y, 0.233, 0, 90), P.m(k, &"brass", Color("c1ac89")), 0, 10)
+			k.box(Vector3(0.005, 0.0009, 0.0004), Kit.put(x, y, 0.234, 0, 0, y * s * 330), P.m(k, &"painted_wood", P.INK), 0)
+		for z: float in [-0.175, 0.185]:
+			k.lathe([[0.006, 0], [0.006, 0.002], [0.004, 0.003], [0.004, 0.015], [0, 0.015]],
+				Kit.put(0.306 * s, 0.322, z, 0, 0, s * 90), P.m(k, &"brass"), 0, 8)
+			for i in 4:
+				k.lathe([[0.0025, 0], [0, 0]], Kit.put(0.3046 * s, 0.290 - i * 0.032, z, 0, 0, s * 90),
+					P.m(k, &"painted_wood", P.INK), 0, 8)
+
+
+static func _scanner(k: Kit, lid: Transform3D) -> void:
+	# Split hinge knuckles and rubber stops lie outside the platen and sweep bar.
+	for side: float in [-1.0, 1.0]:
+		var hinge := Kit.put(side * 0.14 - 0.027, 0.216, -0.166, 0, 0, -90)
+		k.lathe([[0, -0.001], [0.005, -0.001], [0.005, 0.055], [0, 0.055]], hinge, P.m(k, &"brushed_metal"), 0, 10)
+		for j in 3:
+			k.lathe([[0.005, 0], [0.008, 0], [0.008, 0.017], [0.005, 0.017]], hinge * Kit.put(0, 0.0185 * j, 0),
+				P.m(k, &"plastic", P.INK if j == 1 else Color("848680")), 0, 12)
+		for z: float in [0.034, 0.284]:
+			k.lathe([[0.006, 0], [0.0057, 0.0026], [0.0045, 0.0036], [0, 0.0036]],
+				lid * Kit.put(side * 0.200, 0.0002, z, 0, 180), P.m(k, &"rubber", Color("565b58")), 0, 10)
+		k.box(Vector3(0.003, 0.002, 0.274), Vector3(0.189 * side, 0.205, -0.010), P.m(k, &"plastic", Color("565b58")), 0)
+	# Registration marks for long-edge A4 and A5 against the upper left corner.
+	for i in 3:
+		var x: float = [-0.184, 0.026, 0.113][i]
+		k.extrude([[-0.004, 0], [0.004, 0], [0, 0.005]], 0.0002, Kit.put(x, 0.2152, 0.138, 0, -90), P.m(k, &"plastic", P.INK), 0)
+		if i > 0: OfficeTech.stamp(k, Vector3(x - 0.011, 0.2153, 0.136), "A5" if i == 1 else "A4", P.INK, 0.0011)
+	# Single-line LCD, moulded into the rim opposite the green controls.
+	k.extrude(Kit.round_rect(0.106, 0.023, 0.004, 2), 0.0012, Kit.put(-0.116, 0.2153, 0.151, 0, -90), P.m(k, &"plastic", P.INK), 0.0004)
+	k.box(Vector3(0.091, 0.0006, 0.015), Vector3(-0.116, 0.21595, 0.151), P.m(k, &"plastic", Color("b4c8ae")), 0)
+	OfficeTech.stamp(k, Vector3(-0.116, 0.2165, 0.151), "A4  1:1", P.INK, 0.002)
 
 
 ## The output sheet travels down the middle. Keep the guides outside its 210 mm width.
@@ -201,22 +309,59 @@ static func _printer_detail(k: Kit) -> void:
 	k.extrude([[-0.064, 0], [-0.055, -0.010], [0.055, -0.010], [0.064, 0]], 0.001,
 		Kit.put(0, 0.057, 0.176), P.m(k, &"plastic", P.INK), 0.0)
 	k.box(Vector3(0.118, 0.003, 0.004), Vector3(0, 0.047, 0.177), P.m(k, &"plastic", seam), 0.0008)
-	k.frame = printer_frame * Kit.put(-0.148, 0.041, 0.176, 0, 90)
+	k.frame = printer_frame * Kit.put(-0.165, 0.041, 0.176, 0, 90)
 	OfficeTech.stamp(k, Vector3.ZERO, "A4", P.INK, 0.0025)
 	k.frame = printer_frame
+	# A flared chute runs down to the paper guides. Its inner edge and
+	# axle sit behind the four rubber wheels, clear of the sheet path.
+	var slot := [Vector3(-0.154, 0.084, 0.173), Vector3(0.154, 0.084, 0.173),
+		Vector3(0.154, 0.106, 0.173), Vector3(-0.154, 0.106, 0.173)]
+	k.trim([[0.005, -0.001], [0.004, 0.005], [0.003, 0.006], [0, 0.006], [-0.001, 0.004], [-0.002, 0]],
+		slot, Vector3.BACK, P.m(k, &"plastic", Color("576061")), true, 0)
+	k.lathe([[0.0016, 0], [0.0016, 0.308]], Kit.put(-0.154, 0.102, 0.175, 0, 0, -90),
+		P.m(k, &"brushed_metal", Color("999b97")), 0, 8)
 	for side: float in [-1.0, 1.0]:
 		k.box(Vector3(0.007, 0.005, 0.104), Vector3(side * 0.124, 0.070, 0.237), P.m(k, &"plastic", Color("505958")), 0.0015)
+		k.extrude([[-0.024, 0], [0.024, 0], [0.018, 0.011], [-0.021, 0.011]], 0.008,
+			Kit.put(side * 0.124, 0.071, 0.215, 90), P.m(k, &"plastic", Color("505958")), 0.001)
+		for j in 4:
+			k.box(Vector3(0.008, 0.0012, 0.0012), Vector3(side * 0.124, 0.082, 0.208 + j * 0.005), P.m(k, &"plastic", seam), 0)
+		# Rib the underside of the lift-out tray without touching its upper face.
+		for x: float in [0.038, 0.107, 0.138]:
+			k.box(Vector3(0.0025, 0.003, 0.121), Vector3(side * x, 0.059, 0.238), P.m(k, &"plastic", Color("393e3e")), 0)
 		for i in 2:
-			k.cylinder(0.0048, 0.022, Kit.put(side * (0.035 + i * 0.078) - 0.011, 0.102, 0.175, 0, 0, -90), P.m(k, &"rubber", Color("545352")), 0.0008)
+			var wheel := Kit.put(side * (0.035 + i * 0.078) - 0.011, 0.102, 0.175, 0, 0, -90)
+			k.lathe([[0.0014, 0], [0.0041, 0], [0.0048, 0.001], [0.0048, 0.021], [0.0041, 0.022], [0.0014, 0.022]],
+				wheel, P.m(k, &"rubber", Color("565854")), 0, 10)
+			for offset: float in [0.004, 0.016]:
+				k.lathe([[0.00495, offset], [0.00495, offset + 0.0013]], wheel, P.m(k, &"rubber", P.INK), 0, 10)
+		# Recessed slats on each end panel.
+		k.frame = printer_frame * Kit.put(0.2175 * side, 0.065, -0.036, 90 * side)
+		k.box(Vector3(0.189, 0.042, 0.001), Vector3.ZERO, P.m(k, &"plastic", Color("b8bcb7")), 0.0003)
+		for j in 18:
+			var x := 0.010 * (j - 8.5)
+			k.quad(Vector3(x - 0.002, 0.016, 0.0008), Vector3(x + 0.002, 0.016, 0.0008),
+				Vector3(x + 0.002, -0.016, 0.0008), Vector3(x - 0.002, -0.016, 0.0008), P.m(k, &"plastic", P.INK))
+			k.quad(Vector3(x + 0.002, 0.016, 0.0008), Vector3(x + 0.003, 0.016, 0.0016),
+				Vector3(x + 0.003, -0.016, 0.0016), Vector3(x + 0.002, -0.016, 0.0008), P.m(k, &"plastic", shell))
+		k.frame = printer_frame
 	# Access seam and a row of four ink level windows.
 	k.box(Vector3(0.409, 0.0015, 0.001), Vector3(0, 0.114, 0.1725), P.m(k, &"plastic", seam), 0.0)
-	k.box(Vector3(0.062, 0.034, 0.002), Vector3(0.153, 0.146, 0.173), P.m(k, &"plastic", P.INK), 0.0008)
+	k.extrude(Kit.round_rect(0.074, 0.048, 0.004, 2), 0.002, Vector3(0.153, 0.146, 0.173), P.m(k, &"plastic", P.INK), 0.0008)
+	k.frame = printer_frame * Kit.put(0.153, 0.164, 0.1743, 0, 90)
+	OfficeTech.stamp(k, Vector3.ZERO, "C M Y K", P.CREAM, 0.00175)
+	k.frame = printer_frame * Kit.put(-0.149, 0.148, 0.1729, 0, 90)
+	OfficeTech.stamp(k, Vector3.ZERO, "INK / 04", Color("414847"), 0.0028)
+	k.frame = printer_frame
 	for i in 4:
 		var x := 0.132 + i * 0.014
 		var level: float = [0.012, 0.017, 0.007, 0.021][i]
 		var ink: Color = [Color("46979f"), Color("af5774"), Color("deb960"), P.INK][i]
-		k.box(Vector3(0.009, 0.026, 0.001), Vector3(x, 0.146, 0.1744), P.m(k, &"plastic", shell), 0.0)
-		k.box(Vector3(0.009, level, 0.0005), Vector3(x, 0.133 + level * 0.5, 0.175), P.m(k, &"plastic", ink), 0.0)
+		k.box(Vector3(0.009, 0.026, 0.001), Vector3(x, 0.144, 0.1744), P.m(k, &"plastic", shell), 0.0)
+		# Leave a narrow pale rim so the black ink is distinct from the bezel.
+		k.box(Vector3(0.0078, level, 0.0005), Vector3(x, 0.1316 + level * 0.5, 0.175), P.m(k, &"plastic", ink), 0.0)
+		for line in 3:
+			k.box(Vector3(0.002, 0.00065, 0.00035), Vector3(x + 0.0034, 0.135 + line * 0.009, 0.1754), P.m(k, &"plastic", seam), 0)
 	# Registration ticks sit on the scanner rim, clear of the glass and sweep bar.
 	for i in 27:
 		var tip := Vector3(-0.192, 0.21525, -0.14 + 0.01 * i)
