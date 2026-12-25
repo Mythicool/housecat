@@ -14,4 +14,4 @@ void bend_bones(ivec4 b, vec4 w, inout vec3 v, inout vec3 n, inout vec3 t, inout
 	s = vec3(dot(x.xyz, s), dot(y.xyz, s), dot(z.xyz, s));
 }
 
-#define WEB_BONES if (own_bones > 0.5) { vec3 v_ = VERTEX, n_ = NORMAL, t_ = TANGENT, s_ = BINORMAL; bend_bones(ivec4(BONE_INDICES), BONE_WEIGHTS, v_, n_, t_, s_); VERTEX = v_; NORMAL = n_; TANGENT = t_; BINORMAL = s_; }
+#define WEB_BONES if (own_bones > 0.5) { vec3 wb_v = VERTEX, wb_n = NORMAL, wb_t = TANGENT, wb_s = BINORMAL; bend_bones(ivec4(BONE_INDICES), BONE_WEIGHTS, wb_v, wb_n, wb_t, wb_s); VERTEX = wb_v; NORMAL = wb_n; TANGENT = wb_t; BINORMAL = wb_s; }
