@@ -291,7 +291,7 @@ func _robin() -> void:
 func _call() -> void:
 	await join_here()
 	for row: Array in [[PI * 0.5, &"cat"], [0.0, &"eye"], [PI, &"behind"]]:
-		await put(KEYS, row[0])
+		await put(KEYS if row[1] != &"behind" else Vector3(5.04, 0.79, -4.38), row[0])
 		expect(await until(func() -> bool: return c.view.what == row[1], 2.0), "lens classifies yaw %.2f as %s; measured %s" % [row[0], row[1], c.view.what])
 	var seen := c.seen_for
 	expect(await until(func() -> bool: return c.seen_for > seen + 0.25, 1.0), "seen_for grows from %.3f to %.3f" % [seen, c.seen_for])
@@ -328,9 +328,9 @@ func _mute() -> void:
 	expect(c.muted, "mute button sets muted=true")
 	expect(count_trick(&"mute", 30) == 0, "before Robin's line, mute 30 count=%d (wanted 0)" % count_trick(&"mute", 30))
 	# human_said is the logical speech event; Voice.say is deliberately inert in BLIND.
-	Bus.human_said.emit("the quarterly figures", &"calm", r.global_position)
+	Bus.human_said.emit("the quarterly figures", &"calm", r.mouth.global_position)
 	expect(count_trick(&"mute", 30) == 1, "office speech while muted awards mute 30 once: %d" % count_trick(&"mute", 30))
-	Bus.human_said.emit("can you hear me", &"calm", r.global_position)
+	Bus.human_said.emit("can you hear me", &"calm", r.mouth.global_position)
 	expect(count_trick(&"mute", 30) == 1, "second muted line keeps mute 30 count=%d" % count_trick(&"mute", 30))
 	expect(await button(0), "a new front-paw step dispatches mute button 0 again")
 	expect(not c.muted, "second mute press restores muted=false")

@@ -164,7 +164,7 @@ func sheet(at: Transform3D) -> Prop:
 
 
 func pack() -> Array:
-	var l := []
+	var l := [[String(pose)]]
 	for i in N:
 		if kinds[i] < 0.0: continue
 		l.append([i, kinds[i], a[i].x, a[i].y, a[i].z, a[i].w, b[i].x, b[i].y, b[i].z, b[i].w].map(func(v: Variant) -> float: return snappedf(float(v), 0.0001)))
@@ -174,6 +174,7 @@ func pack() -> Array:
 static func from(l: Array) -> CatCopy:
 	var c := CatCopy.new()
 	for r: Variant in l:
+		if r is Array and r.size() == 1: c.pose = StringName(str(r[0]))
 		if not r is Array or r.size() != 10: continue
 		var i := clampi(int(r[0]), 0, N - 1)
 		c.kinds[i] = float(r[1])

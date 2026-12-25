@@ -38,6 +38,8 @@ var _clock := 0.0
 var _coming: Array = []          ## [seconds, CatCopy]
 var _next := 0.0
 var _limp := 0.0
+var _by_key := -9.0              ## when the key "use" was the button
+var _use: CopyUse
 var _by := false                 ## the picture was taken without a cat on the glass
 var _bar := MeshInstance3D.new()
 var _glow := StandardMaterial3D.new()
@@ -83,6 +85,7 @@ func _ready() -> void:
 	u.verb = &"copy"
 	u.rank = 1.5
 	u.put_on(self, Vector3(0, 0.26, 0.0), 0.24)
+	_use = u
 	PawPlaces.add(self, AABB(Vector3(0.120, 0.205, 0.128), Vector3(0.075, 0.05, 0.05)), func(_i: int, _at: Vector3) -> void: if _t < 0.0: press())
 	var paw := World.cat.get_node_or_null(^"Paw") as CatPaw
 	if paw: paw.swatted.connect(func(_what: Node, at: Vector3) -> void:
@@ -113,7 +116,7 @@ class CopyUse extends Interact:
 
 	func begin(cat: Cat) -> void:
 		super(cat)
-		if Copier.now: Copier.now.press()
+		if Copier.now and Copier.now._clock - Copier.now._by_key > 0.8: Copier.now.press()          # the key has already pressed it
 
 	func tick(_cat: Cat, dt: float) -> bool:
 		time += dt
@@ -138,6 +141,15 @@ func press() -> void:
 	if _queue < 3: _queue += 1
 
 
+## Every press counts and counts at once, also three in half a second. (The cat takes a moment to begin with something, and a second press would end it.)
+func _key() -> void:
+	var cat := World.cat as Cat
+	if storm > 0 or cat.mode != Cat.Mode.GROUND or cat.locked or cat.holding or not has_cat(): return
+	if _clock - _by_key > 1.5 and not is_same((cat.get_node(^"Use") as CatUse).best, _use): return
+	_by_key = _clock
+	press()
+
+
 ## It gives up: what was to come does not come.
 func stop() -> void:
 	storm = 0
@@ -160,6 +172,7 @@ func _dark() -> void:
 func _physics_process(dt: float) -> void:
 	if World.state != &"playing": return
 	_clock += dt
+	if Input.is_action_just_pressed(&"use"): _key()
 	if _t >= 0.0: _scan(dt)
 	elif _queue > 0 and storm == 0:
 		_queue -= 1
