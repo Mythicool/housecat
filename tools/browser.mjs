@@ -2,7 +2,7 @@
 //   node tools/browser.mjs --serve=8123          only serves the folder, for a person
 //   node tools/browser.mjs [--args="--auto=t_demo"] [--time=120] [--size=1280x720] [--dir=build/web] [--url=https://...] [--profile=keep] < steps.js
 // Ends with 0 only when all went well. 1 Chrome did not start, 3 time is over, 4 a RESULT that is not ok, a step with an error, something waited for in vain or a crashed page, 5 stopped, 6 Chrome does not answer.
-// steps.js is the body of an async function with: log(...), ev(js), shot(name), key(code, ms), click(x, y), move(dx, dy), sleep(ms), until(js or text of the log, seconds), stats(), fps(seconds), reload(), send(method, params), lines
+// steps.js is the body of an async function with: log(...), ev(js), shot(name), key(code, ms), click(x, y), move(dx, dy), sleep(ms), until(js or text of the log, seconds), stats(), fps(seconds), reload(), send(method, params), gd(lines of GDScript, with --auto=t_page), lines
 import {spawn, spawnSync} from "node:child_process"; import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import {fileURLToPath} from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = {args: "", time: "120", size: "1280x720", dir: "build/web", url: "", profile: "", serve: "", live: ""};
 for (const a of process.argv.slice(2)) { const m = a.match(/^--(\w+)=([^]*)$/); if (m) o[m[1]] = m[2]; }
@@ -55,6 +55,7 @@ let mx = w / 2, my = h / 2; const move = async (dx, dy) => { mx += dx; my += dy;
 const until = async (what, s = 60) => { const isText = !/[(.=]/.test(what), e = Date.now() + s * 1000; while (Date.now() < e && !gone) { if (isText ? lines.some(l => l.includes(what)) : await ev(what) === true) return true; await sleep(200); } code ||= 4; console.log(at(), "WAITED IN VAIN for", what); return false; };
 const stats = async () => { const m = (await send("Performance.getMetrics")).result?.metrics || [], g = n => m.find(x => x.name === n)?.value || 0; const s = {wasm_mb: Math.round(await ev("window.__mem ? __mem.buffer.byteLength / 1048576 : 0") || 0), js_mb: Math.round(g("JSHeapUsedSize") / 1048576), sent_mb: Math.round(sent / 1048576)}; console.log(at(), "stats", JSON.stringify(s)); return s; };
 const fps = async (s = 5) => { await ev("__s.n = 0; __s.worst = 0; __s.long = []; 0"); const a = Date.now(); await sleep(s * 1000); const r = await ev("({n: __s.n, worst: Math.round(__s.worst), long: __s.long.length})"); if (r) console.log(at(), `fps ${(r.n / (Date.now() - a) * 1000).toFixed(1)}, longest picture ${r.worst} ms, above 100 ms: ${r.long}`); return r; };
+const gd = code => ev("housecat_do(" + JSON.stringify(code) + ")");      // lines of GDScript in a page with --auto=t_page, see game/tests/t_page.gd
 const go = q => send("Page.navigate", {url: q || url}), reload = () => { seen.clear(); return go(); };
 const guard = setTimeout(async () => { code = 3; console.log(at(), "TIME IS OVER"); await Promise.race([sleep(6000), shot("end").then(stats)]); end(3); }, +o.time * 1000);
 const log = (...a) => console.log(at(), ...a);
@@ -63,6 +64,6 @@ const live = async run => { const f = path.join(out, "do.js"), d = path.join(out
   await sleep(100); const js = fs.readFileSync(f, "utf8"); fs.rmSync(f); seen.clear(); let r = "ok"; if (/^\s*end\(\)/.test(js)) break; const l = limit(+o.time + 30, "HARD LIMIT, this piece does not end"); try { await run(js); } catch (e) { r = String(e); } finally { clearTimeout(l); } log("done", r); fs.writeFileSync(d, r); quiet = Date.now(); } };
 let body = ""; if (!process.stdin.isTTY) for await (const c of process.stdin) body += c;
 await go(); clearTimeout(start); log("open", url);
-const m = {}, run = js => new (Object.getPrototypeOf(async () => {}).constructor)("log", "ev", "shot", "key", "raw", "mouse", "click", "move", "sleep", "until", "stats", "fps", "reload", "go", "send", "lines", "m", "w", "h", js)(log, ev, shot, key, raw, mouse, click, move, sleep, until, stats, fps, reload, go, send, lines, m, w, h);
+const m = {}, run = js => new (Object.getPrototypeOf(async () => {}).constructor)("log", "ev", "shot", "key", "raw", "mouse", "click", "move", "sleep", "until", "stats", "fps", "reload", "go", "send", "lines", "m", "w", "h", "gd", js)(log, ev, shot, key, raw, mouse, click, move, sleep, until, stats, fps, reload, go, send, lines, m, w, h, gd);
 try { await run(body); if (o.live) { clearTimeout(guard); clearTimeout(hard); await live(run); } } catch (e) { code ||= 4; log("STEP ERROR", e); }
 clearTimeout(guard); clearTimeout(hard); await end(code);

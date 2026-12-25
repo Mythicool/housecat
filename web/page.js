@@ -137,6 +137,7 @@ document.addEventListener("fullscreenchange", () => { full.textContent = documen
 window.housecat = {
   tell(s, w, rest) { if (phase !== "house") next("house"); left = rest >= 0 ? seconds(rest) : ""; show(E + (1 - E) * s * .999, w); },
   ready() { warm.end(); next("done"); show(1); state = "click"; paper.classList.add("click"); draw(); try { localStorage.setItem("housecat_times", JSON.stringify(took)); } catch {}
+    setTimeout(() => warm.more(), 1500);
     const go = () => { if (state !== "click") return; state = "play"; wake(); paper.classList.add("gone"); canvas.focus(); document.dispatchEvent(new Event("housecat")); };
     if (query.has("args")) go(); else { paper.onclick = go; addEventListener("keydown", go, {once: true}); } },
   listen(escape, hide) { onEscape = escape; onHide = hide; },

@@ -18,7 +18,7 @@ bake() {  # bake <file that is written last> <words of the lines to show> <secon
   echo "$C" > "$ROOT/build/$f.from"
 }
 if [[ " $SKIP " != *" bake "* ]]; then
-  if old pack.txt game/src/gen game/src/cat game/src/human game/src/house game/src/props game/src/goat/visitor game/shaders; then echo "bake the picture"; NEED=2900 bake pack.txt bake 1800 --resolution 640x360 -- --auto=bake --bake_web || exit 1; fi
+  if old pack.txt game/src/gen game/src/cat game/src/human game/src/house game/src/props game/src/goat/visitor game/src/goat/porch game/shaders; then echo "bake the picture"; NEED=2900 bake pack.txt bake 1800 --resolution 640x360 -- --auto=bake --bake_web || exit 1; fi
   if old sound.bin game/src/audio game/shaders/audio game/src/human/mind_words.gd; then echo "bake the sounds"; NEED=1500 bake sound.bin "bake  sound" 1200 --resolution 320x180 -- --mods=core,audio --auto=bake --bake_sound || exit 1; fi
 fi
 take_turn; trap '_give; rm -rf "$L"' EXIT; rm -rf "$W/game/src" "$W/game/tests" "$W/game/shaders" "$W/game/web_pack"; git -C "$ROOT" archive "$C" game | tar -x -C "$W"
@@ -26,7 +26,7 @@ mkdir -p "$W/game/web_pack"; cp "$P"/* "$W/game/web_pack/"
 # keep: without it the import turns the pictures into .ctex files, WebPack looks for the .webp, finds none, and every texture of the house is white
 for f in "$W/game/web_pack/"*.webp; do printf '[remap]\n\nimporter="keep"\n' > "$f.import"; done
 # only the tests that play in the page (?args=--auto=t_demo), the others stay at home
-(cd "$W/game/tests" && ls | grep -vE "^(bench|t_demo|t_boot|t_browser|cat_bot|cat_bench|whole_bot)\." | xargs rm -rf)
+(cd "$W/game/tests" && ls | grep -vE "^(bench|t_demo|t_boot|t_browser|t_page|cat_bot|cat_bench|whole_bot)\." | xargs rm -rf)
 rm -f "$R"/index.*      # or the files of the last export are taken when this one fails
 timeout 600 "$GDEXE" --headless --path "$W/game" --import > "$ROOT/build/import_web.log" 2>&1
 timeout 900 "$GDEXE" --headless --path "$W/game" --export-$KIND "Web" "$R/index.html" > "$ROOT/build/export_web.log" 2>&1; E=$?; echo "export $KIND: exit $E"

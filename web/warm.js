@@ -43,8 +43,8 @@ window.warm = {
       if (!k) return this;                                  // Firefox: without the extension asking would block, and its cache works in another way
       for (const e of gl.getSupportedExtensions()) if (!/lose_context|debug/i.test(e)) gl.getExtension(e);      // as the engine does
       const r = await fetch(url); if (!r.ok) return this;
-      const {lines, sources, programs} = await r.json(), text = sources.map(s => s.map(i => lines[i]).join("\n"));
-      this.texts = new Set(text); this.all = programs.length; this.keep = [gl];
+      const {lines, sources, programs: both} = await r.json(), text = sources.map(s => s.map(i => lines[i]).join("\n")), programs = both.filter(p => !p.later);
+      this.texts = new Set(text); this.all = programs.length; this.keep = [gl]; this.rest = {gl, k, text, list: both.filter(p => p.later)};
       const open = [], shaders = new Map(), shader = (type, i) => { const key = type + "," + i; let s = shaders.get(key); if (!s) { shaders.set(key, s = gl.createShader(type)); gl.shaderSource(s, text[i]); gl.compileShader(s); } return s; };
       for (const p of programs) {
         const o = gl.createProgram();
@@ -61,6 +61,20 @@ window.warm = {
       }
     } catch (e) { console.warn("shaders are not prepared: " + e); }
     return this;
+  },
+  // What is only seen when something rare happens (a flood, the visitor, the ball of snow) is not worth a second at the start. It is prepared one after the other while somebody plays, so nothing stands still when it comes.
+  async more() {
+    const {gl, k, text, list} = this.rest || {list: []}; this.rest = null; this.later = 0;
+    for (const p of list) {
+      if (gl.isContextLost()) return;
+      const o = gl.createProgram(), parts = p.s.map(([type, i]) => { const s = gl.createShader(type); gl.shaderSource(s, text[i]); gl.compileShader(s); gl.attachShader(o, s); return s; });
+      for (const [i, name] of p.at) gl.bindAttribLocation(o, i, name);
+      if (p.tf) gl.transformFeedbackVaryings(o, p.tf[0], p.tf[1]);
+      gl.linkProgram(o);
+      do await new Promise(f => setTimeout(f, 150)); while (!gl.isContextLost() && !gl.getProgramParameter(o, k.COMPLETION_STATUS_KHR));
+      parts.forEach(s => gl.deleteShader(s)); gl.deleteProgram(o); this.later++;
+    }
+    if (list.length) console.log(`shaders: ${this.later} rare ones prepared`);
   },
   share() { return this.all ? this.done / this.all : 1; },
   end() { if (this.keep) { const gl = this.keep[0]; for (const p of this.keep.slice(1)) gl.deleteProgram(p); this.keep = null; } },
