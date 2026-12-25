@@ -1,0 +1,15 @@
+// A visit like a stranger's: open the page, wait, click, walk, turn, jump. Prints how long it took, how long the game waited for shaders, whether a stand-in of warm.js was ever drawn with, and pictures per second.
+//   TAG=visit WIDE=300 LINES_MAX=200 bash tools/browser.sh --time=290 < web/visit.js          pictures: shots/visit/
+await send("Page.addScriptToEvaluateOnNewDocument", {source: `(() => {
+  const P = WebGL2RenderingContext.prototype, src = new WeakMap(), of = new WeakMap(), seen = new WeakSet(), bad = new WeakSet(), told = new WeakSet(), now = new WeakMap(); const c = window.__check = {programs: 0, waited_ms: 0, worst_ms: 0, over_100ms: 0, standins: 0, standins_drawn: 0};
+  const wrap = (k, f) => { const o = P[k]; P[k] = function (...a) { return f.call(this, o, a); }; }, own = g => !(window.warm && warm.keep && warm.keep[0] === g);
+  wrap("shaderSource", function (o, a) { src.set(a[0], a[1]); return o.apply(this, a); });
+  wrap("attachShader", function (o, a) { const s = src.get(a[1]) || "", l = of.get(a[0]) || []; l.push(s); of.set(a[0], l); if (s.length < 200 && s.includes("vec4(0.5); }")) { bad.add(a[0]); c.standins++; } return o.apply(this, a); });
+  wrap("useProgram", function (o, a) { now.set(this, a[0]); return o.apply(this, a); });
+  for (const d of ["drawArrays", "drawElements", "drawArraysInstanced", "drawElementsInstanced", "drawRangeElements"]) wrap(d, function (o, a) { const p = now.get(this); if (p && bad.has(p) && !told.has(p)) { told.add(p); c.standins_drawn++; console.log("STAND-IN DRAWN by " + d); } return o.apply(this, a); });
+  wrap("getProgramParameter", function (o, a) { const t = performance.now(), r = o.apply(this, a), d = performance.now() - t; if (a[1] === this.LINK_STATUS && !seen.has(a[0]) && own(this)) { seen.add(a[0]); c.programs++; c.waited_ms = Math.round(c.waited_ms + d); c.worst_ms = Math.round(Math.max(c.worst_ms, d)); if (d > 100) { c.over_100ms++; const f = (of.get(a[0]) || []).sort((x, y) => y.length - x.length)[0] || ""; if (c.over_100ms <= 20) console.log("SLOW SHADER " + c.programs + ": " + Math.round(d) + " ms, " + f.length + " letters, " + (f.match(/uniform [a-z0-9]+ m_\\\\w+/g) || []).slice(0, 5).join(" ") + (f.includes("USE_INSTANCING") ? " crowd" : "") + (f.includes("MODE_RENDER_DEPTH") ? " depth" : "")); } } return r; }); })()`});
+await reload(); const from = Date.now(), ok = await until('document.querySelector(".click") !== null', 250); log("VISIT can start:", ok, "after", Math.round((Date.now() - from) / 1000), "s", JSON.stringify(await ev("__check")), "prepared", await ev("warm.done + ' of ' + warm.all + ' in ' + warm.seconds.toFixed(1) + ' s'"));
+if (ok) {
+  await shot("1_title"); await stats(); await click(640, 360); await sleep(5000); await shot("2_begin"); await key("KeyW", 2500); await shot("3_walked"); await move(300, 0); await key("KeyW", 1500); await shot("4_turned"); await key("Space", 120); await sleep(300); await shot("5_jump");
+  await fps(8); await stats(); log("VISIT end", JSON.stringify(await ev("__check")), "state", await ev("document.body.dataset.state"), "mouse held", await ev("!!document.pointerLockElement"));
+}
