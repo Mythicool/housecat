@@ -6,13 +6,20 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 |---|---|---|---|---|
 | T01 | House shell, material library, light, sky, garden | `src/gen` (kit, mats, tex_baker), `src/house`, `shaders/tex` | - | done |
 | T02 | Cat body: shape, skeleton, fur, face, eyes | `src/cat/cat_body*`, `src/gen/sdf_mesher*`, `shaders/cat` | - | done |
-| T02r | Smokey realism passes requested on 25 December. Keep the G10 flow edits separate from the face and coat edits in the shared shaders. | `src/cat/cat_body*`, `src/cat/cat_motion_face.gd` (eye focus), `shaders/cat`, `tests/t_cat_portrait.gd` | T02 T04 | running |
+| T02r | Smokey realism passes requested on 25 December. Keep the G10 flow edits separate from the face and coat edits in the shared shaders. | `src/cat/cat_body*`, `src/cat/cat_motion_face.gd` (eye focus), `src/cat/cat_motion_poses.gd` (resting poses only), `shaders/cat`, `tests/t_cat_portrait.gd` | T02 T04 | running |
 | T03 | Cat controller, jumps, climbing, camera | `src/cat` (all but cat_body*, cat_motion*) | - | done |
 | T04 | Cat motion: gaits, poses, tail, ears, breathing | `src/cat/cat_motion*` | T02 T03 | done |
 | T05a | Living room furniture | `src/house/rooms/living.gd`, `src/house/furniture/living_*` | T01 | done |
 | T05b | Kitchen furniture | `src/house/rooms/kitchen.gd`, `src/house/furniture/kitchen_*` | T01 | done |
 | T05c | Interior detail at cat height. Review geometry, materials, artwork and the winter garden by daylight and lamplight. | `src/house/{shell,openings,fixtures,garden}.gd`, room furniture, `shaders/{house,tex}`, `tests/t_interiors.gd` | T01, T05a, T05b | done, 37 paired views |
-| T05d | Window seat and study fittings, winter trees and neighbouring houses through glass. | `src/house/garden.gd`, `furniture/{living_walls,office_storage}.gd`, `shaders/house/far_window.gdshader`, `tests/t_interiors.gd` | T05c | in review |
+| T05d | Window seat and study fittings, winter trees and neighbouring houses through glass. | `src/house/garden.gd`, `furniture/{living_walls,office_storage}.gd`, `shaders/house/far_window.gdshader`, `tests/{t_interiors,office_audit}.gd` | T05c | done, 49 paired views |
+| T05e | Walnut piano and stool, folded blinds, snowy doorsteps and garden gates. | `src/house/garden.gd`, `furniture/{living_piano,kitchen_cloth}.gd`, `shaders/house/outdoor.gdshader`, `tests/t_interiors.gd` | T05d | done, 62 paired views |
+| T05f | Bare winter trees, snow at the roots, the fern at the piano and dishwasher controls. | `src/house/garden.gd`, `furniture/{living_plants,living_walls,kitchen_machines}.gd`, `shaders/house/outdoor.gdshader`, `tests/t_interiors.gd` | T05e | done, 71 paired views |
+| T05g | Snow-covered pickets, media cabinet and stereo, stove and hinged oven. | `src/house/garden.gd`, `furniture/{living_media,kitchen_machines}.gd`, `shaders/house/outdoor.gdshader`, `tests/t_interiors.gd` | T05f | done, 86 paired views |
+| T05h | Snow on the firs, glazed and brass lamps with linen shades, enamel kettle. | `src/house/garden.gd`, `furniture/{living_tables,kitchen_small}.gd`, `shaders/house/{outdoor,glow}.gdshader`, `tests/t_interiors.gd` | T05g | done, 99 paired views |
+| T05i | Snowy evergreen shrubs, rope toy basket and espresso machine. | `src/house/{garden,shell}.gd`, `furniture/{living_cat,kitchen_small,kitchen_things}.gd`, `shaders/house/outdoor.gdshader`, `tests/t_interiors.gd` | T05h | done, 111 paired views |
+| T05j | Mantel, fire irons, winter coats and peg rail, hall runner, knife block and cutting boards. | `furniture/{living_fire,hall_coats,hall_details,kitchen_small}.gd`, `shaders/house/living_{flame,soot,ember,bark}.gdshader`, `tests/t_interiors.gd` | T05i | art done, 125 paired views. Drawer jump reported to gameplay lead |
+| T05k | Cat tree and bed, dish rack and kitchen roll, bathroom fittings and clearance. | `furniture/{living_cat,kitchen_small,bath_fixtures}.gd`, `tests/t_interiors.gd` | T05j | in review |
 | T06 | Sound: synth, steps, impacts, purr, meows, house, music | `src/audio`, `shaders/audio` | - | done |
 | T07 | Loose things, breaking, spills, paw, mouth, things to use | `src/props`, `src/cat/cat_paw.gd`, `cat_mouth.gd`, `cat_use.gd` | T01 T03 | done |
 | T08 | Human body and walking. T08a the body and T08b the motion: done, Robin is in the game. T08c way, doors, holding things and the cat: done, orders in `docs/briefs/T08_plan.md` | `src/human` | T02 | done |
@@ -41,9 +48,9 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | G9 | Everything played together (`docs/briefs/G9.md`): P1 first ten minutes (done 2026-12-24), P2 teeth and toys (finishes G5, G8), P3 Robin, secrets, days (finishes G7, T19), P5 charms and chaos (finishes G6), then P4 speed and build | all | G1 to G8 | P1 P2 P3 P5 running since 12:48, P4 open |
 | G10 | Doors: under them like a liquid, one paw, door service | `door.gd`, `src/goat/doors` | G9 | done, 25 Dec |
 | G11 | Three in the morning at any hour, and there when a can opens | `src/goat/hours` | G9 | built, see the log and `docs/reviews/end_reports.md` |
-| G12 | The rival behind the glass, the choir of the neighbourhood | `src/goat/rival`, `garden.gd` | G9 | open |
-| G13 | Nine lives, things in the walls, the cat in the mirror | `src/goat/ghosts` | G9 G12 | open |
-| G14 | The deed to the house: Robin becomes staff | `src/goat/deed`, `mind_day.gd` | G9 | open |
+| G12 | The rival behind the glass, the choir of the neighbourhood | `src/goat/rival`, `garden.gd` | G9 | running, 25 Dec, session `g12` |
+| G13 | Nine lives, things in the walls, the cat in the mirror | `src/goat/ghosts` | G9 G12 | running, 25 Dec, session `g13` |
+| G14 | The deed to the house: Robin becomes staff | `src/goat/deed`, `mind_day.gd` | G9 | running, 25 Dec, session `g14` |
 | H1 | The man in the chimney: a visitor in the night of 24 December (`docs/briefs/H1.md`) | `src/goat/visitor` | G9 | done, open ends in `docs/reviews/end_reports.md` |
 | H2 | The picture shows the joke: camera, papers, effects | `cat_camera.gd`, `hud.gd`, `run_strip.gd` | P2 | built, 11 to 13 of 17 acts reach the aim (`t_frame`), table in `docs/briefs/H2.md` |
 | H3 | Small things, big trouble: paper bag, sticky label, bubble wrap | `src/goat/gadgets` | - | built, `t_gadgets` has three red checks (J4) |

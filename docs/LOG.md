@@ -1,5 +1,21 @@
 # Diary (newest first)
 
+## 2026-12-25, the lead, 12:15 to 13:00: join, proof and old tests
+- Proven on the second computer: doors, visitors, porch, saves, start and leaving the game, 20 runs, one red. The red one was a check that did not know that things may lie on the porch.
+- The 16 repairs of the review by Codex are in `main`. Added: `Save.mend`. A part of the house that packs something wrong used to stop all saving, now only that part is left out, and the test names the place. `t_chaos --only=seeds` checks every wildly played life for it.
+- A fault for players: there was no paw mark for the top of the wardrobe. The cat looks closely at five places, and four were shelves inside the shut wardrobe. Places that are shut from the side and from above come last now. My first version also hid the open drawer with the blanket, the interior chat found that (`t_living`).
+- Seven of ten old red tests are green: green key, photo, red dot, flop from the fridge, great run, second mug, breakfast before dawn. All of them were mistakes of the test, except the wardrobe.
+- Lesson: a test that puts the cat somewhere has to wait until the paws stand still. They move by 3 cm after the body.
+- Speed, alone on the card, 2560x1440: 61 to 111 pictures per second in all rooms by day. In the evening 50 to 55 in living room, kitchen, hall and utility room, and 46 while the cat runs, with up to 53 million triangles. On 23 December it was 69 to 73. Not repaired yet.
+- `tools/ci.sh` commits only the named paths. The guard for the last 5 percent of Codex works again, Codex had renamed its limit.
+- Running: G14, G12, G13.
+
+## 2026-12-25, T05j · Firelight, the coat rail and the kitchen boards
+
+The trio added knitted stocking patterns, fitted fire irons and cut log ends, hung the coats, scarf and satchel from the rail, and fitted the five knives and two boards. The paddle hole goes through the wood. I changed the flames, ember cracks, soot and bark and brought the ends of the hall runner up to the floor. Local checkpoint `36ae563`.
+The local gallery in `shots/interiors/index.html` has 125 paired views and 26 comparisons with the earlier art. Try `#fireplace/changes` and `#grate/embers`. Chrome checked 404 images. Godot loaded 495 scripts, hall passed 15,829 checks and kitchen passed 26. Both boots passed. Only the fresh boot logged unpaired lights at shutdown.
+Living passed 44/45. The open blanket drawer jump also misses with the old art. The revised room passed all 45 checks with the prior finder in an isolated copy. The gameplay lead has the reproduction in `docs/reviews/open_faults.md`. No gameplay changes.
+
 ## 2026-12-25, W3 the browser version has the porch (not published yet)
 - `main` up to `185ce6f` is in the branch `browser` (`b8cb125`). Snowman with the hole of a cat, his head, icicles, Robin under the snow of the roof, snowball, box and all new furniture are drawn in Chrome.
 - **The page that is online is silent for everybody.** In the browser Godot 4.7.2 puts a bus made by `AudioServer.add_bus()` before Master, so all sounds end nowhere. `AudioServer.bus_count += 1` is right. Repaired in `browser`, loudness measured.
@@ -7,6 +23,13 @@
 - Numbers at 1280 x 720: ready after 53 s, 35 to 49 pictures per second (the online page in the same hour 53 s, 37 to 57). Ten minutes with keys without an error, 46.8 on average. A saved life goes on after a reload.
 - One stop of 1.25 s in the ten minutes came from a shader that was not prepared. Repaired after that run, the ten minutes were not played again.
 - To publish, in `browser/`: `bash tools/publish_web.sh build/web`. Decision: built in a worktree of its own (`browser/build/w3`), because another session has open changes in `browser/`.
+
+## 2026-12-25, T05i · Winterberries, a toy basket and an espresso machine
+- Saved seven files locally in `fe2eb11`. Winter shrubs now have individual folded leaves with veins, a continuous snow cap and forked berry stems. All 15 share the same meshes. A cat-height view revealed a gap beneath the house, now closed by extending its exterior brick courses below snow level.
+- Closed the rim of the toy basket, shaped the coils and fitted leather straps with stitched edges. Kept the original nine solids and toy positions.
+- Seated the pressure dial, marked the controls and fitted twin outlets, a steam wand and a supported drip grate. Shifted the milk carton 75 mm left and 18 mm forward out of the machine, preserving its rotation, type and contents.
+- Captured the same 12 cameras before and after by day and evening. Chrome checked the local gallery’s 111 pairs, 82 dusk views and 24 originals. The split slider can now compare revisions in the same light.
+- Godot checked 495 scripts. Capture runs bud, osier, flax and bramble passed 49, 151, 152 and 64 checks. House and living passed 45 each, rendered kitchen 26 and full boot one. The wide room views ran at 80–128 fps at 1280 × 720 under shared load on the RX 6800 XT. No isolated comparison. Existing shutdown warnings remain.
 
 ## 2026-12-25, J4b · The old tests on the second computer, third round
 - 26 parts that were red in an earlier round are green. 10 entries are not, each with its cause or the words "cause open" in `docs/reviews/hp_r3.md`.
@@ -16,6 +39,13 @@
 - New in the list: `--window` and `--rate=240` in a line, read by `tools/hp.sh`.
 - Decided: a thrown cat keeps the bag on its head, who lies down or washes takes it off. Robin fills the bowl before carrying the bag.
 - Weak: `replay` cannot be tested on the HP, its card is too small. `social2`, `office2`, `run2` and `wild2` are red in more than half of the runs.
+
+## 2026-12-25, T05h · Snow on firs, two reading lamps and an enamel kettle
+- Saved six files locally in `efdde99`. The garden now has folded, notched sprays with timber cores and rounded snow. Kept the tree placements, random stream and three fir batches. A last review narrowed the leader and added three ascending shoots to the two nearer meshes.
+- The floor lamp gained a weighted base, fittings and pull chain. The ceramic table lamp has a curved shoulder and fine painted bands. Both shades show the ribs and hems through the linen. Their schedules and light settings are unchanged.
+- Fitted a rolled foot, handle straps, rivets, spout collar and hinged whistle to the kettle. The bright line below the knob is the reflection on its chrome stem.
+- Added 13 cameras and assertions for both lamps against the clock and the shader. Checked cat height and close views at 10, 17 and 19. Chrome decoded 99 daylight and evening pairs plus 65 dusk images in `shots/interiors/index.html`. Checked navigation, split control and mobile layout.
+- Godot checked 495 scripts. Capture runs wick, taiga, spray and crown passed 163, 127, 61 and 61 checks. House and living passed 45 each, rendered kitchen 26 and full boot one. The headless kitchen run reported RID errors so the rendered result is the one counted. Usual ObjectDB and audio buffer warnings on exit. The machine was shared throughout, so no isolated speed claim.
 
 ## 2026-12-25, G10 · Doors: a liquid cat, one long arm, a butler
 - Hold sneak and walk against a shut door, also a locked one: the cat gets flat, flows below it and pops up again. Let go in the middle and half of it lies in each room.
@@ -34,6 +64,42 @@
 - Speed at 2560x1440 (QUIET, before the new jet): kitchen 125 pictures per second without him, 103 with him. 153 us of scripts in a tick.
 - Red, not from here: `t_mind` "the bowl is filled at eight o'clock" and "breakfast before dawn". Green in `6fa9fa8~1`, red in `6fa9fa8` (see `docs/reviews/open_faults.md`). `t_exit` ends with RESULT ok, but in 2 of 6 runs the program crashes while it closes, with and without the visitors.
 
+## 2026-12-25, T05g · Stereo, range and garden fence
+- `c6494bf` seats the amplifier knobs on collars, adds printed scales, adds speaker surrounds and finishes the cabinets with fluted doors and brass pulls. Review corrected the idle meter needles and varied the record spines. The exposed jacket has a sunset print. The first capture missed it. After inspecting the actual mesh in `press`, a normal start in `ridge` showed the print in all three lighting conditions.
+- The cold oven points to off. The clock still tracks game time. Close views show a separate ignition post and burner ports, shelf guides, a fan guard and the grill. The inspection bench now opens and shuts both the oven and dishwasher and checks their contents.
+- All 686 pickets follow the terrain. The two instanced meshes and joined rails share three draws. The snow shader shades the actual post and board locations. Two rounds of close-ups refined snow on the points.
+- Godot loaded 495 scripts. At 10, 17 and 19 the `groove`, `vinyl` and `beech` logs passed 157, 97 and 73 checks. The two follow-ups `press` and `ridge` passed 5 and 25. Living, kitchen, machines and Forward+ boot passed 45, 26, 9 and 1. The usual ObjectDB and audio storage buffer warnings remain at shutdown.
+- Before the last visual adjustments, shared 1280×720 samples at 10/19 reached 121/150 fps in living and 100/223 in kitchen. No isolated measurement.
+- Checked the local gallery on desktop and mobile. It has 86 day/evening pairs and direct dusk viewing for 51. No export or push.
+
+## 2026-12-25, T05f · Fern, dishwasher and bare trees
+- `e23b05c` gives the fern folded leaflets, curled new growth and a terracotta saucer. Moving the west rod 25 mm out stopped the sill breaking through its curtain.
+- The dishwasher has an unlit glass panel, printed cycle symbols and metal buttons. The open view exposed disconnected wires. Both baskets now have guides, rollers, grips, tines and supported crockery, with spray arms and a filter below.
+- Bare trees have continuous forks, fluted roots and finer bark. A second pass removed white spikes at the roots and softened the joint between windblown snow and the ground.
+- The first rack test found the parent instead of the door because both share a name. The corrected test opens and shuts the actual hinge and verifies the contents appear and disappear.
+- Godot checked 494 scripts. `rack`, `rime` and `thaw` passed 43, 73 and 85 checks at 10, 17 and 19. Living, kitchen, curtain and Forward+ boot passed 45, 26, 9 and 1. Known ObjectDB and audio buffer warnings remain on exit.
+- At 1280×720 under shared load the two wide room views measured 74/86 fps for living and 117/171 for kitchen at 10/19. These samples preceded the final rack and snow edge corrections.
+- The local gallery loads 71 paired views and 36 additional dusk images. Desktop interaction and mobile layout checks passed. No export or push.
+
+## 2026-12-25, T05e · The upright, folded blinds and snowy front walks
+- `e81d9cf` gives the piano a walnut case with shaped brackets, a brass lyre on the moving lid, rounded pedals and a tufted leather stool. The cat played 24 notes and released every key.
+- Both kitchen blinds have folded returns, sage and ochre borders, a weighted hem and small brass fixings. Their original drops and translucent material remain.
+- Six neighbouring homes have fitted stoops, packed paths, gate posts and enamel letterboxes. The snow follows the house and gate outlines into shade. There are no extra outdoor meshes or materials.
+- After the first review we closed a gap beneath the keys, recast the pedals, corrected vertical brick courses, softened the path ends and moved two cameras clear of tree trunks.
+- Godot loaded 493 scripts. The `hearth` and `lantern` renders passed 121 and 97 checks at 10, 17 and 19. The gallery now has 62 pairs and 27 dusk views, tested on desktop and at mobile width.
+- In the shared queue the first 1280×720 room captures measured 86/92 fps for living and 83/154 for kitchen at 10/19. Other tests were running. No isolated timing for the final revision.
+- All tests passed after integration. Living had 45 checks, kitchen 26, machines 9 and Forward+ boot 1. The known ObjectDB and audio storage-buffer warnings remain at shutdown.
+
+## 2026-12-25, T05d · The window seat, study and neighbours
+- `9c22d99` added shaded glazing, weathered trim, a continuous snow cap, louvres, covered entries and chimney pots to the neighbouring houses. Each still uses one mesh.
+- The first camera pass caught a trunk sticking through a roof. Five firs moved clear of the walls and eaves. A second pass confirmed their placement at 10, 17 and 19.
+- At paw height the seat has mitred drawer fronts, solid brass cup pulls, buttoned linen and a bound knitted blanket. The study has labelled shelves, a pressed rowan sample and a printer with paper guides, marked scanner bed and ink levels.
+- Godot loaded 491 scripts. The `nook` and `treeline` tests passed 65 and 73 checks. The renderer reported 13 ObjectDB instances on exit.
+- At 1280×720 with core, gen, house and props, the living room measured 130/159 fps and kitchen 147/148 fps at 10/19. No full-game frame rate inferred.
+- The local room selector at `shots/interiors/index.html` covers 49 camera pairs with 12 additional 5 PM views. The desk lamp follows its schedule and turns off before 7 PM.
+- `984307b` saves the furniture and cameras. All 45 living room checks passed. After a dummy renderer error in headless mode, Forward+ boot passed with an audio storage-buffer warning at exit.
+- `9cfb9a6` updates the old office audit for cylindrical chair shapes, resting contact surfaces and the current moving box position. All 20,258 checks passed across 109 shapes and 55 loose items.
+
 ## 2026-12-25, H6b the porch, second half
 - Every ride of the snowball now reaches the kitchen (25 of 25, before 2 of 3). It burst at its own cat, and the wind blew it into the coffee table.
 - Gerald the snowman wears Robin's scarf. His nose fits into a mouth, Robin gets it back as a present. Who jumps through him leaves a hole with ears and a tail, a moment later his head falls off, rolls, and melts in the warm room.
@@ -48,8 +114,13 @@
 - Changed the direction and lighting of locks of fur. The mesh now stores the broad bends in the tabby stripes.
 - Refined the waist, shoulder, legs and tail. Joining the wrist before adding the paw pads keeps fur off their centers.
 - Both eyes now follow the same point at different depths. The paw bones carry soft shadows. Reduced indirect light in shaded rooms.
-- In `shots/smokey`, `detail2` passed 6 checks with zero eye or claw leaks. `house2` passed all 8 lighting checks and `studio2` passed 26. The 1440p costs were 2.46 ms close and 0.83 ms in play.
-- The later `lab3` views check facial grain, tongue, iris and bent limbs. Corrected the floating forepaws and tail in the still poses. The outer thigh still needs a smoother fold.
+- Finer iris fibers and facial fur, rounded tongue, planted still poses and a softer thigh fold. In `shots/smokey`, see `compare.html` and `Smokey.mp4`.
+- `detail5` passed 12 portrait and contact checks. `studio5` passed 26 checks at 1.83 ms close and 0.85 ms in play at 1440p. `house5` passed all 8 lighting checks. `boot6` passed and all 494 scripts loaded.
+- At 60 Hz both the original and new cats failed the same seven motion checks. The new body also clipped the floor in loaf and curl.
+- Adjusted the folded wrists, seated hocks, hips and shoulders in five resting poses. Loaf and curl overlap the floor by 3 and 4 mm. In `natural240`, all 29 checks passed. `natural60` has exactly the original seven motion failures.
+- Pulled the elbow in and rested the forepaws near the nose in `curl5/motion`. Broader canines, rounded incisors and shaded roots. The new test isolates the mouth, with zero exposed pixels from two angles when shut.
+- Softened the shoulder in 09 and the hock in 10. In 11 the coat now covers both folded knees. See `shots/smokey/compare.html#thigh`. Exposed skin fell from 1,017 and 362 pixels to zero in both test crops.
+- `fkstudio` passed 26/26 at 1.74 ms close and 0.83 ms in play. `fkmotion` passed 29/29 at 240 Hz. Floor overlap is 3 mm in loaf and 5 mm in curl. `fkboot` passed 120 steps.
 
 ## 2026-12-25, T05c · Interiors at cat height
 - Three agents worked on furnishings, architecture and kitchen fittings. The same three refined the bedroom, bath and office. The lead integrated the materials and cameras.
