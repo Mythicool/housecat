@@ -16,20 +16,24 @@ static func stations() -> void:
 static func list() -> void:
 	var put := func(kind: StringName, x: float, y: float, z: float, yaw := 0.0, options := {}) -> void:
 		Plan.loose_thing(kind, Kit.put(x, y, z, yaw), options)
+	# In the book mesh the spine faces -X. Turn the titles up and face
+	# them into the room, keeping the bottom of each stack on its shelf.
+	var book := func(x: float, y: float, z: float, angle: float, title: String, size: Vector3, cloth: Color) -> void:
+		Plan.loose_thing(&"book", Kit.put(x, y + size.y, z, 90 + angle, 180), {"title": title, "size": size, "color": cloth})
 	# Left: a water glass is just far enough from the edge to remain balanced.
 	put.call(&"alarm_clock", 3.53, P.LEFT_TOP, -0.60, 170, {"size": Vector3(0.11, 0.085, 0.045)})
 	put.call(&"glass", 3.49, P.LEFT_TOP, -0.365, 0, {"holds": "water", "size": 0.055})
 	put.call(&"glasses", 3.27, P.LEFT_TOP, -0.36, -15, {"size": Vector3(0.115, 0.025, 0.045)})
-	put.call(&"book", 3.40, 0.184, -0.51, 7, {"title": "A Field Guide to Birds", "size": Vector3(0.22, 0.028, 0.15)})
-	put.call(&"book", 3.40, 0.212, -0.51, -3, {"title": "Winter Stories", "size": Vector3(0.20, 0.025, 0.14)})
+	book.call(3.40, 0.184, -0.51, 4, "A Field Guide to Birds", Vector3(0.22, 0.028, 0.15), Color("365955"))
+	book.call(3.40, 0.212, -0.51, -4, "Winter Stories", Vector3(0.20, 0.025, 0.14), Color("914c39"))
 	# Right: phone and cream occupy different corners, away from the lamp base.
 	put.call(&"phone", 5.86, P.RIGHT_TOP, -0.36, -8, {"size": Vector3(0.068, 0.009, 0.13)})
 	put.call(&"hand_cream", 6.12, P.RIGHT_TOP, -0.35, 10, {"size": Vector3(0.038, 0.11, 0.026)})
 	put.call(&"hair_tie", 5.89, P.RIGHT_TOP, -0.60, 0)
-	put.call(&"book", 5.99, 0.245, -0.49, -5, {"title": "The Night Garden", "size": Vector3(0.22, 0.03, 0.15)})
-	put.call(&"book", 5.98, 0.275, -0.49, 3, {"title": "Letters Home", "size": Vector3(0.20, 0.022, 0.14)})
+	book.call(5.99, 0.245, -0.49, -2, "The Night Garden", Vector3(0.22, 0.03, 0.15), Color("ae783e"))
+	book.call(5.98, 0.275, -0.49, 3, "Letters Home", Vector3(0.20, 0.022, 0.14), Color("3d5269"))
 	# Dresser: a restrained row along the back leaves a broad clear landing at the front.
-	put.call(&"picture_frame", 2.78, P.DRESSER_TOP, 4.78, 164, {"picture": "a summer at the lake", "size": Vector3(0.13, 0.17, 0.045)})
+	put.call(&"picture_frame", 2.78, P.DRESSER_TOP, 4.78, -16, {"color": Color("593934"), "picture": "a summer at the lake", "size": Vector3(0.13, 0.17, 0.045)})
 	put.call(&"perfume", 3.12, P.DRESSER_TOP, 4.78, 3, {"color": Color(0.69, 0.49, 0.25), "size": Vector3(0.06, 0.11, 0.04)})
 	put.call(&"perfume", 3.24, P.DRESSER_TOP, 4.79, -8, {"color": Color(0.63, 0.71, 0.68), "size": Vector3(0.05, 0.085, 0.04)})
 	put.call(&"bowl", 3.42, P.DRESSER_TOP, 4.70, 0, {"title": "jewellery bowl", "size": 0.105, "holds": "rings and earrings", "color": P.CREAM})
@@ -45,7 +49,7 @@ static func list() -> void:
 		put.call(&"book", 6.41, P.SHELF_TOP + i * 0.022, 3.70, 90 + i * 3, {"title": ["Poems", "Old Gardens", "Home"][i], "size": Vector3(0.16, 0.022, 0.12)})
 	# The shell builds the sills at sill + 8 mm. Neither plant obstructs the radiator.
 	put.call(&"plant_pot", 4.03, 0.608, 5.04, 0, {"plant": "pothos", "size": 0.075})
-	put.call(&"picture_frame", 5.17, 0.608, 5.03, 180, {"picture": "two people in snow", "size": Vector3(0.12, 0.16, 0.04)})
+	put.call(&"picture_frame", 4.87, 0.608, 5.03, -8, {"color": Color("c2b7a2"), "picture": "two people in snow", "size": Vector3(0.12, 0.16, 0.04)})
 	put.call(&"candle", 4.28, 0.608, 5.02, 0, {"size": 0.05, "color": P.CREAM})
 	put.call(&"plant_pot", 6.64, 0.608, 2.82, 0, {"plant": "aloe", "size": 0.06})
 	# Floor clutter is kept outside the entrance rectangle and the moving furniture sweeps.

@@ -8,30 +8,127 @@ const P := preload("res://src/house/furniture/bedroom_parts.gd")
 static func bedsides(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = Transform3D(Basis.IDENTITY, P.LEFT)
+	var shade := _table_shadow(k.frame)
 	P.shelf(root, k, Vector3(0.44, 0.028, 0.42), Kit.put(0, P.LEFT_TOP - 0.014, 0), &"oak")
+	k.slab(Vector3(0.421, 0.008, 0.401), 0.008, Vector3(0, 0.530, 0), P.m(k, &"oak", Color("c9ad94")), 0.002)
 	for x: float in [-0.18, 0.18]:
 		for z: float in [-0.16, 0.16]:
-			P.leg(root, k, x, z, 0.532)
+			_bedpost(root, k, shade, x, z, true)
+		_table_bead(k, Kit.put(signf(x) * 0.190, 0.460, 0, signf(x) * 90), 0.126, 0.057)
 	P.shelf(root, k, Vector3(0.38, 0.018, 0.34), Kit.put(0, 0.175, 0), &"oak")
 	P.block(root, k, Vector3(0.38, 0.14, 0.33), Kit.put(0, 0.46, 0), &"oak")
-	k.box(Vector3(0.366, 0.124, 0.016), Vector3(0, 0.46, 0.174), P.m(k, &"oak"))
-	P.pull(k, Vector3(0, 0.46, 0.184))
-	k.build(root, "OakBedside")
+	# Inset face fits between the stiles with a fine reveal on all sides.
+	k.extrude(Kit.round_rect(0.309, 0.120, 0.004, 2), 0.018, Vector3(0, 0.46, 0.173), P.m(k, &"oak", Color("ebd2b9")), 0.0025)
+	_table_bead(k, Kit.put(0, 0.46, 0.182), 0.142, 0.048)
+	_drop_ring(k)
+	var oak := k.build(root, "OakBedside")
+	if shade:
+		var wood := Mats.of(&"oak")
+		shade.box(Vector3(0.44, 0.028, 0.42), Vector3(0, 0.546, 0), wood, 0.0)
+		shade.box(Vector3(0.38, 0.018, 0.34), Vector3(0, 0.175, 0), wood, 0.0)
+		shade.box(Vector3(0.38, 0.142, 0.347), Vector3(0, 0.461, 0.0085), wood, 0.0)
+		oak.set_meta(&"kit", shade)
 	k = Kit.new()
 	k.frame = Transform3D(Basis.IDENTITY, P.RIGHT)
+	shade = _table_shadow(k.frame)
 	P.shelf(root, k, Vector3(0.46, 0.026, 0.43), Kit.put(0, P.RIGHT_TOP - 0.013, 0), &"painted_wood", P.PAINT)
 	P.shelf(root, k, Vector3(0.39, 0.020, 0.36), Kit.put(0, 0.235, 0), &"painted_wood", P.PAINT)
 	for x: float in [-0.185, 0.185]:
 		for z: float in [-0.165, 0.165]:
-			P.leg(root, k, x, z, 0.489, &"birch")
+			_bedpost(root, k, shade, x, z, false)
+		k.extrude(Kit.round_rect(0.294, 0.045, 0.0), 0.017, Kit.put(x, 0.461, 0, 90),
+				P.m(k, &"painted_wood", P.PAINT), 0.0015)
+	k.slab(Vector3(0.433, 0.009, 0.406), 0.007, Vector3(0, 0.486, 0),
+			P.m(k, &"painted_wood", P.PAINT.darkened(0.12)), 0.002)
 	for z: float in [-0.185, 0.185]:
 		P.block(root, k, Vector3(0.37, 0.046, 0.018), Kit.put(0, 0.46, z), &"painted_wood", P.PAINT)
-	# Worn paint along the shelf edge lets the birch show through.
-	for i: int in 5:
-		k.box(Vector3(0.012 + i * 0.003, 0.002, 0.001), Vector3(-0.16 + i * 0.019, 0.505, 0.2155), P.m(k, &"birch"), 0.0003)
-	k.build(root, "PaintedBedside")
+	k.trim([[0, 0], [0.002, 0], [0.003, 0.002], [0.003, 0.004], [0, 0.006]],
+			[Vector3(-0.184, 0.440, 0.193), Vector3(0.184, 0.440, 0.193)],
+			Vector3.UP, P.m(k, &"painted_wood", P.PAINT.lightened(0.15)), false, 0.0)
+	for x: float in [-0.172, 0.172]:
+		for y: float in [0.450, 0.472]:
+			k.lathe([[0.0035, 0], [0.0035, 0.001], [0, 0.0015]], Kit.put(x, y, 0.1935, 0, 90),
+					P.m(k, &"birch", Color("d8c5aa")), 0.0, 8)
+	# Uneven slivers of the birch show through the old painted edge.
+	for i in 6:
+		var x: float = [-0.199, -0.166, -0.140, -0.137, 0.064, 0.198][i]
+		var y := 0.505 + 0.004 * sin(3.9 * i)
+		var w := 0.011 + 0.010 * cos(i * 2.7)
+		k.extrude([[0, 0], [-w * 0.12, -0.0012], [w * 0.36, -0.002], [w, -0.001], [w * 0.6, 0]],
+				0.0006, Vector3(x, y, 0.215), P.m(k, &"birch", Color("d4b392")), 0.0001)
+	var painted := k.build(root, "PaintedBedside")
+	if shade:
+		var wood := Mats.of(&"painted_wood")
+		shade.box(Vector3(0.46, 0.026, 0.43), Vector3(0, 0.502, 0), wood, 0.0)
+		shade.box(Vector3(0.39, 0.020, 0.36), Vector3(0, 0.235, 0), wood, 0.0)
+		for z: float in [-0.185, 0.185]:
+			shade.box(Vector3(0.37, 0.052, 0.018), Vector3(0, 0.463, z), wood, 0.0)
+		for x: float in [-0.185, 0.185]:
+			shade.box(Vector3(0.017, 0.052, 0.294), Vector3(x, 0.463, 0), wood, 0.0)
+		painted.set_meta(&"kit", shade)
 	P.lamp(root, Kit.put(3.36, P.LEFT_TOP, -0.62), &"bed_left", true)
 	P.lamp(root, Kit.put(6.05, P.RIGHT_TOP, -0.59), &"bed_right", false)
+
+
+static func _table_shadow(f: Transform3D) -> Kit:
+	if not Kit.keep: return null
+	var shade := Kit.new()
+	shade.frame = f
+	return shade
+
+
+# A turned older oak stand and a simple tapered birch one. Retain the
+# original contact boxes and keep the open space under both shelves.
+static func _bedpost(root: Node3D, k: Kit, shade: Kit, x: float, z: float, oak: bool) -> void:
+	var wood := &"oak" if oak else &"birch"
+	var h := 0.532 if oak else 0.489
+	var at := Kit.put(x, 0, z)
+	var shelf := 0.175 if oak else 0.235
+	var shoulder := 0.389 if oak else 0.436
+	var profile := [[0.017, 0.0], [0.017, 0.007], [0.020, 0.012], [0.020, 0.017],
+			[0.014, 0.026], [0.017, 0.148], [0.021, 0.155], [0.018, 0.161],
+			[0.018, 0.189], [0.021, 0.195], [0.016, 0.202], [0.014, 0.218],
+			[0.019, 0.329], [0.015, 0.347], [0.022, 0.363], [0.022, 0.372],
+			[0.017, 0.382], [0.019, 0.392]] if oak else [
+			[0.014, 0.0], [0.014, 0.009], [0.016, 0.012], [0.019, 0.215],
+			[0.017, 0.224], [0.017, 0.246], [0.019, 0.252], [0.021, 0.439]]
+	var path := []
+	var radii := []
+	for p: Array in profile:
+		path.append(Vector3(0, p[1], 0))
+		radii.append(p[0])
+	k.tube(path, radii, at, P.m(k, wood), false, 0, 10)
+	var square := &"oak" if oak else &"painted_wood"
+	var finish := Color.WHITE if oak else P.PAINT
+	k.extrude(Kit.round_rect(0.044, 0.034, 0.0), 0.044, Vector3(x, shelf, z), P.m(k, square, finish), 0.0015)
+	k.extrude(Kit.round_rect(0.044, h - shoulder, 0.0), 0.044, Vector3(x, (h + shoulder) * 0.5, z), P.m(k, square, finish), 0.002, true)
+	if z > 0:
+		k.lathe([[0.004, 0], [0.004, 0.001], [0, 0.0015]], Kit.put(x, shelf, z + 0.0215, 0, 90),
+				P.m(k, wood, Color("c4a280")), 0.0, 8)
+	if shade:
+		shade.tube([Vector3.ZERO, Vector3.UP * shelf, Vector3.UP * shoulder],
+				[0.016, 0.018, 0.020], at, Mats.of(wood), false, 0, 7)
+		shade.box(Vector3(0.044, h - shoulder, 0.044), Vector3(x, (h + shoulder) * 0.5, z), Mats.of(wood), 0.0)
+	Kit.solid(root, Vector3(0.044, h, 0.044), k.frame * Kit.put(x, h * 0.5, z), &"wood", Mats.color(wood))
+
+
+static func _table_bead(k: Kit, at: Transform3D, w: float, h: float) -> void:
+	var path := [at * Vector3(-w, -h, 0), at * Vector3(w, -h, 0),
+			at * Vector3(w, h, 0), at * Vector3(-w, h, 0)]
+	k.trim([[0.004, -0.001], [0.003, 0.0015], [0.001, 0.003], [-0.001, 0.003],
+			[-0.004, -0.001]], path, at.basis.z, P.m(k, &"oak", Color("dbc3a3")), true, 0.0)
+
+
+static func _drop_ring(k: Kit) -> void:
+	# The ring hangs from a horizontal pivot through the rosette.
+	k.lathe([[0.015, 0], [0.016, 0.002], [0.015, 0.004], [0.011, 0.004], [0.008, 0.006],
+			[0.006, 0.011], [0.005, 0.015], [0, 0.017]], Kit.put(0, 0.480, 0.181, 0, 90),
+			P.m(k, &"brass", Color("dcb690")), 0.0, 18)
+	var loop := []
+	for i in 25:
+		var angle := i * TAU / 24.0
+		loop.append(Vector3(0.025 * sin(angle), 0.025 * (cos(angle) - 1.0), 0))
+	k.tube(loop, 0.0032, Kit.put(0, 0.480, 0.193, 0, 5), P.m(k, &"brass"), false, 0, 7)
 
 
 static func chair(root: Node3D) -> void:

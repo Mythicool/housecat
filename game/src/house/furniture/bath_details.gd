@@ -36,35 +36,78 @@ static func towels(root: Node3D) -> void:
 	rail.transform = Kit.put(0.48, 0, -2.79, 90)
 	root.add_child(rail)
 	var k := Kit.new()
-	for x: float in [-0.275, 0.275]:
-		k.sphere(Vector3(0.025, 0.025, 0.007), Vector3(x, 1.15, 0), P.m(k, &"brass"))
-		k.rod(Vector3(x, 1.15, 0), Vector3(x, 1.15, 0.085), 0.008, P.m(k, &"brass"))
-	k.rod(Vector3(-0.275, 1.15, 0.085), Vector3(0.275, 1.15, 0.085), 0.009, P.m(k, &"brass"))
+	var brass := P.m(k, &"brass")
+	for side: float in [-1, 1]:
+		var x := 0.275 * side
+		# Bed the rosettes against the tile. The standoff ends inside the
+		# turned socket at the end of the rail.
+		k.lathe([[0.024, -0.009], [0.026, -0.007], [0.026, -0.003], [0.024, -0.001], [0.021, 0],
+				[0.019, 0.003], [0.014, 0.006], [0.012, 0.011], [0.009, 0.014], [0.008, 0.018],
+				[0.008, 0.061], [0.011, 0.065], [0.011, 0.069], [0.009, 0.072], [0.009, 0.083]],
+				Kit.put(x, 1.15, 0, 0, 90), brass, 0.0, 18)
+		k.lathe([[0.008, -0.017], [0.011, -0.016], [0.011, -0.013], [0.014, -0.011],
+				[0.015, -0.007], [0.015, 0.008], [0.012, 0.012], [0.009, 0.013], [0.008, 0.016],
+				[0.011, 0.02], [0.01, 0.024], [0.005, 0.028], [0, 0.029]],
+				Kit.put(x, 1.15, 0.085, 0, 0, -side * 90), brass, 0.0, 16)
+	k.rod(Vector3(-0.275, 1.15, 0.085), Vector3(0.275, 1.15, 0.085), 0.009, brass)
 	P.solid(rail, Vector3(0.55, 0.018, 0.018), Kit.put(0, 1.15, 0.085), &"brass")
-	k.build(rail, "Rail")
+	var holder := k.build(rail, "Rail")
+	if Kit.keep:
+		var shadow := Kit.new()
+		shadow.box(Vector3(0.6, 0.017, 0.017), Vector3(0, 1.15, 0.085), brass, 0.0)
+		for x: float in [-0.275, 0.275]:
+			shadow.box(Vector3(0.017, 0.017, 0.094), Vector3(x, 1.15, 0.038), brass, 0.0)
+		holder.set_meta(&"kit", shadow)
 	for i in 2:
 		var towel := Node3D.new()
 		towel.name = "FoldedTowel%d" % i
 		towel.position = Vector3(-0.135 + i * 0.27, 1.16, 0.085)
 		rail.add_child(towel)
 		towel.set_meta("scratch", true)
-		k = Kit.new()
-		var drop := 0.46 if i == 0 else 0.38
-		var color := P.CREAM if i == 0 else P.SAGE
-		# One continuous sheet goes up the short back, over the bar and down the front.
-		k.sheet(32, 44, func(u: float, v: float) -> Vector3:
-			var fold := 0.013 * sin(u * TAU * 4.0 + 0.3) + 0.003 * sin(u * 47.0)
-			var a := v * PI
-			var y := -absf(cos(a)) * (drop if v > 0.5 else drop * 0.68)
-			return Vector3((u - 0.5) * 0.225, y + 0.004 * sin(u * 19.0), (-0.014 if v < 0.5 else 0.014) + fold + sin(a) * 0.006), Kit.HERE, P.m(k, &"terry", color), Vector2(0.31, drop * 1.7), 0.0025)
-		for end: float in [0.04, 0.96]:
-			var y := -drop * (0.68 if end < 0.5 else 1.0) + 0.025
-			var points: Array = []
-			for j in 33:
-				var u := j / 32.0
-				points.append(Vector3((u - 0.5) * 0.225, y + 0.004 * sin(u * 19), (-0.014 if end < 0.5 else 0.014) + 0.013 * sin(u * TAU * 4 + 0.3)))
-			k.tube(points, 0.0014, Kit.HERE, P.m(k, &"cotton", color.darkened(0.13)), false, 0, 5)
-		k.build(towel, "TerryFolds")
+		_towel(towel, i, 0.46 if i == 0 else 0.38, P.CREAM if i == 0 else P.SAGE)
+
+
+## The first and last rows are the hems. Rows 12–18 wrap the 18 mm rail.
+## Blend the folds in below the bend so neither side cuts through the brass.
+static func _towel(parent: Node3D, i: int, drop: float, color: Color) -> void:
+	var k := Kit.new()
+	var phase := 0.32 + i * 1.81
+	var fall := func(u: float, v: float) -> Vector3:
+		var row := v * 30.0
+		var x := (u - 0.5) * 0.225
+		if row >= 12.0 and row <= 18.0:
+			var a := (row - 12.0) * PI / 6.0
+			return Vector3(x, -0.01 + 0.0123 * sin(a), -0.0123 * cos(a))
+		var front := row > 18.0
+		var side := 1.0 if front else -1.0
+		var t := (row - 18.0) / 12.0 if front else (12.0 - row) / 12.0
+		var gather := smoothstep(0.0, 0.63, t)
+		var wave := sin(u * TAU * 3.6 + phase + t * (0.79 - u)) + 0.26 * sin(u * 47.0 + phase)
+		x += t * (0.003 * sin(u * 8.0 + phase) + 0.003 * side * sin(phase))
+		var y := -0.01 - (drop * (1.0 if front else 0.68) - 0.01) * t
+		y += t * (0.004 * sin(u * 18.0 + phase) + 0.008 * (u - 0.5) * cos(phase))
+		return Vector3(x, y, side * (0.0123 + t * 0.004) + gather * (0.011 * wave + 0.002 * sin(t * 6.0 + u)))
+	var terry := P.m(k, &"terry", color)
+	k.sheet(32, 30, fall, Kit.HERE, terry, Vector2(0.245, drop * 1.7), 0.0028)
+	# Interpolate the actual cloth vertices to keep the woven bands flush
+	# through every fold. Wide binding at the cut end and a paired stripe.
+	var stripe := Color("819980") if i == 0 else Color("e5d7bc")
+	for end: int in [0, 30]:
+		var step := 1 if end == 0 else -1
+		for band: Vector2 in [Vector2(0, 0.008), Vector2(0.021, 0.024), Vector2(0.026, 0.033)]:
+			var length := drop * (0.68 if end == 0 else 1.0) - 0.01
+			var hem := func(u: float, v: float) -> Vector3:
+				var inset := lerpf(band.x, band.y, v if end == 0 else 1.0 - v) * 12.0 / length
+				var row := floori(inset)
+				var a: Vector3 = fall.call(u, (end + step * row) / 30.0)
+				var b: Vector3 = fall.call(u, (end + step * (row + 1)) / 30.0)
+				return a.lerp(b, inset - row) + Vector3(0, 0, -step * 0.00065)
+			k.sheet(32, 1, hem, Kit.HERE, P.m(k, &"cotton", color.darkened(0.10) if band.x == 0 else stripe), Vector2(0.225, band.y - band.x))
+	var folded := k.build(parent, "TerryFolds")
+	if Kit.keep:
+		var shadow := Kit.new()
+		shadow.sheet(10, 5, fall, Kit.HERE, terry, Vector2(0.225, drop * 1.7), 0.0028)
+		folded.set_meta(&"kit", shadow)
 
 
 static func shelf(root: Node3D) -> void:

@@ -91,57 +91,169 @@ static func _hatboxes(root: Node3D, f: Transform3D) -> void:
 	k.build(root, "HatBoxes")
 
 
+# The shadow passes keep the open box of each drawer and the space under
+# the chest. Small mouldings and fittings belong to the visible mesh.
+static func _shadow(f := Kit.HERE) -> Kit:
+	if not Kit.keep: return null
+	var shade := Kit.new()
+	shade.frame = f
+	return shade
+
+
+static func _finish(k: Kit, shade: Kit, root: Node3D, title: String) -> void:
+	var part := k.build(root, title)
+	if shade: part.set_meta(&"kit", shade)
+
+
+static func _frame(at: Transform3D, x: float, y: float) -> Array:
+	return [at * Vector3(-x, -y, 0), at * Vector3(x, -y, 0), at * Vector3(x, y, 0), at * Vector3(-x, y, 0)]
+
+
 static func dresser(root: Node3D) -> void:
 	var f := Transform3D(Basis.IDENTITY, P.DRESSER)
 	var k := Kit.new()
 	k.frame = f
+	var shade := _shadow(f)
 	for x: float in [-0.496, 0.496]:
 		P.block(root, k, Vector3(0.028, 0.76, 0.46), Kit.put(x, 0.53, 0), &"walnut")
+		var end := Kit.put(signf(x) * 0.510, 0.526, 0, signf(x) * 90)
+		k.trim([[0.008, -0.001], [0.008, 0.003], [0.006, 0.005], [0.004, 0.005],
+				[0, 0.002], [-0.004, 0.002], [-0.008, -0.001]], _frame(end, 0.194, 0.339),
+				end.basis.z, P.m(k, &"walnut", Color("d5bba5")), true, 0.0)
+		if shade: shade.box(Vector3(0.028, 0.76, 0.46), Vector3(x, 0.53, 0), Mats.of(&"walnut"), 0.0)
 	P.block(root, k, Vector3(0.964, 0.76, 0.012), Kit.put(0, 0.53, 0.224), &"birch")
+	if shade: shade.box(Vector3(0.964, 0.76, 0.012), Vector3(0, 0.53, 0.224), Mats.of(&"birch"), 0.0)
 	for y: float in [0.164, 0.905]:
 		P.block(root, k, Vector3(0.964, 0.028, 0.44), Kit.put(0, y, 0), &"walnut")
+		if shade: shade.box(Vector3(0.964, 0.028, 0.44), Vector3(0, y, 0), Mats.of(&"walnut"), 0.0)
 	P.shelf(root, k, Vector3(1.05, 0.036, 0.50), Kit.put(0, P.DRESSER_TOP - 0.018, 0), &"walnut")
+	if shade: shade.box(Vector3(1.05, 0.036, 0.50), Vector3(0, P.DRESSER_TOP - 0.018, 0), Mats.of(&"walnut"), 0.0)
+	# A stepped plinth over the four turned shoulders. The bottom stays
+	# flush with the case so the clearance for the cat stays the same.
+	k.trim([[-0.011, 0], [0.005, 0.001], [0.008, 0.004], [0.008, 0.012],
+			[0.005, 0.015], [0.003, 0.016], [0.004, 0.020], [0, 0.025], [-0.011, 0.025]],
+			[Vector3(-0.508, 0.151, 0.223), Vector3(0.508, 0.151, 0.223),
+			Vector3(0.508, 0.151, -0.227), Vector3(-0.508, 0.151, -0.227)],
+			Vector3.UP, P.m(k, &"walnut", Color("ddc3ac")), true, 0.0)
 	for x: float in [-0.445, 0.445]:
 		for z: float in [-0.18, 0.18]:
-			P.leg(root, k, x, z, 0.15, &"walnut")
+			_foot(root, k, shade, x, z)
 	for row: int in 3:
-		P.block(root, k, Vector3(0.962, 0.012, 0.028), Kit.put(0, 0.348 + row * 0.183, -0.208), &"walnut")
-	k.build(root, "ChestCarcass")
+		var y := 0.348 + row * 0.183
+		P.block(root, k, Vector3(0.962, 0.012, 0.028), Kit.put(0, y, -0.208), &"walnut")
+		if shade: shade.box(Vector3(0.962, 0.012, 0.028), Vector3(0, y, -0.208), Mats.of(&"walnut"), 0.0)
+		for x: float in [-0.466, 0.466]:
+			# The runner touches the underside of the next drawer.
+			var at := Kit.put(x, y + 0.006, 0.012, 90)
+			k.extrude(Kit.round_rect(0.412, 0.018, 0.0), 0.032, at, P.m(k, &"birch", Color("d2b08b")), 0.001)
+			if shade: shade.box(Vector3(0.412, 0.018, 0.032), at, Mats.of(&"birch"), 0.0)
+	_finish(k, shade, root, "ChestCarcass")
 	for i: int in 4:
 		_drawer(root, f, i)
 	_mirror(root)
+
+
+static func _foot(root: Node3D, k: Kit, shade: Kit, x: float, z: float) -> void:
+	var path := []
+	for y: float in [0, 0.007, 0.010, 0.014, 0.021, 0.079, 0.089, 0.099, 0.110, 0.118, 0.125, 0.130, 0.134]:
+		path.append(Vector3(x, y, z))
+	k.tube(path, [0.017, 0.017, 0.019, 0.019, 0.014, 0.020, 0.016, 0.018, 0.024, 0.023, 0.018, 0.020, 0.020],
+			Kit.HERE, P.m(k, &"walnut"), false, 0, 12)
+	k.extrude(Kit.round_rect(0.049, 0.020, 0.0), 0.049, Vector3(x, 0.142, z),
+			P.m(k, &"walnut", Color("d9bca1")), 0.002)
+	if shade:
+		shade.tube([path[0], path[5], Vector3(x, 0.151, z)], [0.017, 0.019, 0.023],
+				Kit.HERE, Mats.of(&"walnut"), false, 0, 8)
+	Kit.solid(root, Vector3(0.044, 0.15, 0.044), k.frame * Kit.put(x, 0.075, z), &"wood", Mats.color(&"walnut"))
 
 
 static func _drawer(root: Node3D, f: Transform3D, index: int) -> void:
 	var y := 0.18 + index * 0.183
 	var drawer := Leaf.slide(root, "BedroomDrawer%d" % index, f * Kit.put(0, y, 0), Vector3.FORWARD, 0.34, 4.5)
 	var k := Kit.new()
+	var shade := _shadow()
+	k._parts = 13 * index   # a different section of the grain on each drawer
 	var gi := Mats.color(&"birch")
-	k.box(Vector3(0.944, 0.014, 0.395), Vector3(0, 0.007, -0.005), P.m(k, &"birch"))
+	# Seat the floor and both sides in the back of the face. The handle
+	# and all exposed joinery travel with the original five contact boxes.
+	var floor_at := Kit.put(0, 0.007, -0.012, 0, -90)
+	k.extrude(Kit.round_rect(0.944, 0.424, 0.0), 0.014, floor_at, P.m(k, &"birch"), 0.001)
+	if shade: shade.box(Vector3(0.944, 0.014, 0.424), floor_at.origin, Mats.of(&"birch"), 0.0)
 	drawer.solid(Vector3(0.944, 0.014, 0.395), Vector3(0, 0.007, -0.005), &"wood", gi)
 	for x: float in [-0.465, 0.465]:
-		k.box(Vector3(0.014, 0.14, 0.40), Vector3(x, 0.084, 0), P.m(k, &"birch"))
+		k.extrude(Kit.round_rect(0.424, 0.140, 0.0), 0.014, Kit.put(x, 0.084, -0.012, 90),
+				P.m(k, &"birch"), 0.001)
+		if shade: shade.box(Vector3(0.014, 0.14, 0.424), Vector3(x, 0.084, -0.012), Mats.of(&"birch"), 0.0)
+		# Only the flush end grain of the pins shows on the outer face.
+		var up := Vector3.UP * signf(x)
+		for j in 4:
+			var pin := Vector3(signf(x) * 0.4723, 0.033 + j * 0.034, -0.223)
+			var tail := pin + Vector3.BACK * 0.014
+			k.quad(pin - up * 0.005, tail - up * 0.008, tail + up * 0.008, pin + up * 0.005,
+					P.m(k, &"walnut", Color("f9dcbc")), k._offset())
 		drawer.solid(Vector3(0.014, 0.14, 0.40), Vector3(x, 0.084, 0), &"wood", gi)
-	k.box(Vector3(0.93, 0.14, 0.014), Vector3(0, 0.084, 0.193), P.m(k, &"birch"))
+	k.extrude(Kit.round_rect(0.916, 0.14, 0.0), 0.014, Vector3(0, 0.084, 0.193), P.m(k, &"birch"), 0.001)
+	if shade: shade.box(Vector3(0.916, 0.14, 0.014), Vector3(0, 0.084, 0.193), Mats.of(&"birch"), 0.0)
 	drawer.solid(Vector3(0.93, 0.14, 0.014), Vector3(0, 0.084, 0.193), &"wood", gi)
-	k.box(Vector3(0.968, 0.174, 0.025), Vector3(0, 0.087, -0.231), P.m(k, &"walnut"), 0.004)
+	# A narrow reveal each side clears the carcass. Rebate the back of
+	# the front to clear the horizontal dividers as the drawer closes.
+	k.extrude(Kit.round_rect(0.960, 0.174, 0.003, 2), 0.0195, Vector3(0, 0.087, -0.23375), P.m(k, &"walnut"), 0.0025)
+	if shade: shade.box(Vector3(0.960, 0.174, 0.0195), Vector3(0, 0.087, -0.23375), Mats.of(&"walnut"), 0.0)
 	drawer.solid(Vector3(0.968, 0.174, 0.025), Vector3(0, 0.087, -0.231), &"wood", Mats.color(&"walnut"))
 	# The handle frame faces the room, away from the south wall.
-	k.frame = Kit.put(0, 0, -0.245, 180)
+	k.frame = Kit.put(0, 0, -0.2435, 180)
+	var centre := Kit.put(0, 0.087, 0)
+	k.trim([[0.005, -0.001], [0.004, 0.002], [0.003, 0.003], [0.001, 0.0035],
+			[-0.002, 0.0015], [-0.004, -0.001]], _frame(centre, 0.464, 0.071),
+			Vector3.BACK, P.m(k, &"walnut", Color("ddc4a8")), true, 0.0)
+	k.trim([[0.0009, 0.0003], [-0.0009, 0.0003]], _frame(centre, 0.455, 0.062),
+			Vector3.BACK, P.m(k, &"birch", Color("96785c")), true, 0.0)
+	if shade: shade.frame = k.frame
 	for x: float in [-0.26, 0.26]:
-		P.pull(k, Vector3(x, 0.092, 0))
-	k.build(drawer, "DrawerBoxFrontPulls")
+		_bail(k, shade, x)
+	_finish(k, shade, drawer, "DrawerBoxFrontPulls")
 	drawer.handle = Vector3(-0.26, 0.092, -0.270)
 	if index == 2:
 		drawer.place(0.16)
+
+
+static func _bail(k: Kit, shade: Kit, x: float) -> void:
+	# Twin rosettes take the load above the bowed hand grip.
+	for side: float in [-1.0, 1.0]:
+		var at := Kit.put(x + side * 0.052, 0.105, -0.001, 0, 90)
+		k.lathe([[0.012, 0], [0.013, 0.003], [0.011, 0.005], [0.006, 0.005],
+				[0.0036, 0.012]], at, P.m(k, &"brass", Color("d2ac8a")), 0.0, 18)
+	var half := [Vector3(-0.052, 0.105, 0.008), Vector3(-0.052, 0.105, 0.013),
+			Vector3(-0.051, 0.104, 0.017), Vector3(-0.0485, 0.102, 0.0205),
+			Vector3(-0.044, 0.099, 0.023), Vector3(-0.036, 0.0955, 0.025),
+			Vector3(-0.022, 0.093, 0.026), Vector3(0, 0.092, 0.026)]
+	var radii := [0.0038, 0.004, 0.00385, 0.0036, 0.00345, 0.00375, 0.00435, 0.0048]
+	for j in range(half.size() - 2, -1, -1):
+		half.append(half[j] * Vector3(-1, 1, 1))
+		radii.append(radii[j])
+	k.tube(half, radii, Kit.put(x, 0, 0), P.m(k, &"brass"), false, 0, 9)
+	if shade:
+		shade.tube([Vector3(-0.052, 0.105, 0), half[4], half[7], half[-5], Vector3(0.052, 0.105, 0)],
+				0.004, Kit.put(x, 0, 0), Mats.of(&"brass"), false, 0, 5)
 
 
 static func _mirror(root: Node3D) -> void:
 	var k := Kit.new()
 	var f := Kit.put(3.13, 1.39, 4.925)
 	k.frame = f
-	# Recessed reflective metal uses the house material's room reflection probes.
-	k.box(Vector3(0.67, 0.72, 0.028), Kit.HERE, P.m(k, &"walnut"), 0.008)
-	k.box(Vector3(0.585, 0.635, 0.003), Vector3(0, 0, -0.016), Mats.plain(Color(0.86, 0.89, 0.88), 0.035, 1.0), 0.001)
+	# The cove is mitred at each corner so the timber follows the frame.
+	# Its inside lip overlaps the edge of the silvered plate.
+	k.box(Vector3(0.667, 0.717, 0.026), Vector3(0, 0, 0.001), P.m(k, &"walnut"), 0.002)
+	var front := Kit.put(0, 0, 0, 180)
+	k.trim([[0.044, 0.007], [0.044, 0.016], [0.042, 0.020], [0.039, 0.021], [0.035, 0.018],
+			[0.032, 0.017], [0.030, 0.014], [0.019, 0.014], [0.011, 0.017], [0.008, 0.022],
+			[0.004, 0.023], [0.001, 0.021], [0.0, 0.019], [0, 0.014]], _frame(front, 0.291, 0.316),
+			Vector3.FORWARD, P.m(k, &"walnut"), true, 0.0)
+	k.trim([[0.002, 0.016], [0.001, 0.018], [-0.001, 0.018], [-0.002, 0.016]],
+			_frame(front, 0.323, 0.348), Vector3.FORWARD, P.m(k, &"walnut", Color("af8e74")), true, 0.0)
+	k.tint = Color.WHITE
+	k.box(Vector3(0.585, 0.635, 0.0055), Vector3(0, 0, -0.01475), Mats.plain(Color(0.86, 0.89, 0.88), 0.035, 1.0), 0.001)
 	Kit.solid(root, Vector3(0.67, 0.72, 0.032), f, &"glass", Color(0.73, 0.76, 0.75))
-	k.build(root, "WalnutMirror")
+	var shade := _shadow(f)
+	if shade: shade.box(Vector3(0.67, 0.72, 0.032), Kit.HERE, Mats.of(&"walnut"), 0.0)
+	_finish(k, shade, root, "WalnutMirror")

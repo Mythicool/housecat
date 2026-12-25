@@ -235,9 +235,9 @@ static func _socket(k: Kit, brass: Material, y: float, r: float, neck: float) ->
 
 
 ## outer: lower and upper edge of the cloth [radius, height]
-static func _shade(k: Kit, outer: Array, brass: Material, hub_y: float, hub_r: float) -> void:
-	var cloth := Fixtures.shade_mat(SHADE)
-	(cloth as ShaderMaterial).set_shader_parameter("linen_bounds", Vector2(outer[0][1], outer[1][1]))
+static func _shade(k: Kit, outer: Array, brass: Material, hub_y: float, hub_r: float, cloth: ShaderMaterial = null) -> void:
+	if cloth == null: cloth = Fixtures.shade_mat(SHADE) as ShaderMaterial
+	cloth.set_shader_parameter("linen_bounds", Vector2(outer[0][1], outer[1][1]))
 	k.lathe(outer, Kit.HERE, cloth, 0.0, 48)
 	k.lathe([[outer[1][0] - 0.001, outer[1][1]], [outer[0][0] - 0.001, outer[0][1]]], Kit.HERE, cloth, 0.0, 48)
 	var tape := Mats.of("cotton", Color(0.90, 0.84, 0.72))
