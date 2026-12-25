@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
 // Whiskers: ribbons that turn to the camera, thick at the root and thin at the tip. All corners carry the data of the root.
 // NORMAL: direction at the root, TANGENT: where it bends to, COLOR: r length / 0.1 m, g bend, b 1 = on the lip (moves), a random.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "room.gdshaderinc"
 uniform mat4 head_now = mat4(1.0);
 uniform int points = 1;
@@ -17,6 +18,7 @@ varying vec3 dir;
 vec3 around(vec3 v, vec3 axis, float a) { float c = cos(a); return v * c + cross(axis, v) * sin(a) + axis * dot(axis, v) * (1.0 - c); }
 
 void vertex() {
+	WEB_BONES
 	int corner = VERTEX_ID / points;
 	float s = float(corner / 2) / float(rows - 1), side = float(corner % 2) * 2.0 - 1.0;
 	float long_ = COLOR.r * 0.1;

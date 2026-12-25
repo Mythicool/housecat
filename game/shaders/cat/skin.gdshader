@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded, cull_back;
 // The skin: hidden under the coat nearly everywhere, bare at lids, lips, pads and inside the ears.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "life.gdshaderinc"
 #include "marks.gdshaderinc"
@@ -15,6 +16,7 @@ varying vec4 mask;
 varying vec4 part;
 
 void vertex() {
+	WEB_BONES
 	rest = CUSTOM0.xyz;
 	mask = COLOR;
 	part = CUSTOM1;

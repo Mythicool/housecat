@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded;
 // Collar, claws, teeth, tongue and bell. What the vertices carry is written in src/cat/cat_body_extras.gd.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "room.gdshaderinc"
 uniform float claws = 0.0;               // 0 hidden .. 1 out
@@ -15,6 +16,7 @@ varying float far_;
 varying vec3 at;
 
 void vertex() {
+	WEB_BONES
 	kind = CUSTOM0.y;
 	metal = CUSTOM0.w;
 	far_ = CUSTOM0.z;

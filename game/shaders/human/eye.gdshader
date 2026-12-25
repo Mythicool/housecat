@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded;
 // Both eyes. The surface is the cornea, the iris lies 3 mm behind it and is seen through the bent light.
 // CUSTOM0: the place in the eye, millimetres, -z is where it looks; w: -1 left, 1 right.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
@@ -20,6 +21,7 @@ varying vec3 camera;
 varying float side;
 
 void vertex() {
+	WEB_BONES
 	at = CUSTOM0.xyz;
 	side = CUSTOM0.w;
 	camera = at + (inverse(mat3(MODELVIEW_MATRIX)) * -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz) * 1000.0;       // good enough: the eye turns little

@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 // Frame of the glasses, watch, teeth, gums and tongue (human_extras.gd). CUSTOM0.w says what a point is.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
@@ -19,6 +20,7 @@ varying vec3 rest;
 varying flat int kind;
 
 void vertex() {
+	WEB_BONES
 	rest = CUSTOM0.xyz * 1000.0;
 	kind = int(CUSTOM0.w + 0.5);
 	bool on_head = rest.y > 1540.0, mouth = kind >= TOOTH;

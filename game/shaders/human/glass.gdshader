@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_back;
 // The lenses of the glasses and the glass of the watch: only what they mirror is added to the picture. A thin coat makes the mirror image a little green.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 uniform float glasses_on = 1.0;
@@ -8,6 +9,7 @@ uniform float watch_on = 1.0;
 varying flat float kind;
 
 void vertex() {
+	WEB_BONES
 	kind = CUSTOM0.w;
 	if ((kind < 7.5 ? glasses_on : watch_on) < 0.5) VERTEX = vec3(0.0);
 }

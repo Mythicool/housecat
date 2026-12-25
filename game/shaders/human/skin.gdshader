@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded;
 // The skin of face and hands. Light goes a little way through it: red the farthest, so the edge of every shadow is warm. That is done in light(), without a pass of its own.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
@@ -25,6 +26,7 @@ varying flat float piece;
 vec3 q_hand(vec3 mm) { return vec3(abs(mm.x), mm.yz); }
 
 void vertex() {
+	WEB_BONES
 	rest = CUSTOM0.xyz;
 	piece = CUSTOM0.w;
 	mask = COLOR;

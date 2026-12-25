@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled;
 // Single longer hairs that stand out of the coat and make its edge soft. Every hair is a ribbon that turns to the camera.
 // All corners of a ribbon carry the data of its root (like the coat). VERTEX_ID tells which corner it is.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "life.gdshaderinc"
 #include "marks.gdshaderinc"
@@ -22,6 +23,7 @@ varying vec3 round_n;                     // normal of the lock, view space. NOR
 varying vec3 flat_n;                      // normal of the body, view space
 
 void vertex() {
+	WEB_BONES
 	int corner = VERTEX_ID / points;
 	float s = float(corner / 2) / float(rows - 1), side = float(corner % 2) * 2.0 - 1.0;
 	vec3 r2 = hash3(CUSTOM0.xyz * 3001.0 + 9.0), mm = CUSTOM0.xyz * 1000.0;

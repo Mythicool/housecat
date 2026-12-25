@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded;
 // Nose leather: tiny bumps and a wet shine.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "eye_shape.gdshaderinc"
 #include "marks.gdshaderinc"
@@ -21,6 +22,7 @@ float bumps(vec3 p) {
 }
 
 void vertex() {
+	WEB_BONES
 	rest = CUSTOM0.xyz * 1000.0;
 }
 

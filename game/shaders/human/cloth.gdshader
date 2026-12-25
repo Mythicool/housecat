@@ -3,6 +3,7 @@ render_mode unshaded;
 // The clothes of Robin. Every point knows its place in the rest pose (CUSTOM0, metres, w = which piece), and from there the way of the threads is worked out:
 // around and along the trunk, the arms, the legs and the feet. So the stitches follow the body without any seam but the real ones.
 // Pieces: 2 sweater, 3 trousers, 4 socks, 5 pyjama shirt, 6 pyjama trousers, 7 bathrobe.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://shaders/house/near_lens.gdshaderinc"
 #include "res://shaders/house/gi.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
@@ -43,6 +44,7 @@ varying vec3 rest;
 varying flat float piece;
 
 void vertex() {
+	WEB_BONES
 	rest = CUSTOM0.xyz * 1000.0;
 	piece = CUSTOM0.w;
 	if (piece < 2.5 || abs(piece - 5.0) < 0.5 || piece > 6.5) {

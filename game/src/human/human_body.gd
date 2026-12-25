@@ -169,6 +169,8 @@ func _instance(title: String, what: ArrayMesh, shader: String) -> MeshInstance3D
 	m.shader = load("res://shaders/human/%s.gdshader" % shader)
 	mi.material_override = m
 	skel.add_child(mi)
-	mi.skeleton = NodePath("..")
-	mi.skin = HumanBones.binds()
+	if World.web: WebBones.follow(mi, skel, HumanBones.binds())
+	else:
+		mi.skeleton = NodePath("..")
+		mi.skin = HumanBones.binds()
 	return mi

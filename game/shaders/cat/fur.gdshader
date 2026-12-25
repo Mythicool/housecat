@@ -3,6 +3,7 @@ render_mode unshaded, cull_back;
 // The coat: many thin layers in one mesh. The layer comes from VERTEX_ID, the outermost layer is drawn first.
 // COLOR: r length / 30 mm, g paler, b bare, a shade.  CUSTOM0: rest place, lie.  CUSTOM1: share of head, leg, tail, w open sky.
 // CUSTOM2, CUSTOM3: normal and lie of the fur in the rest pose.
+#include "res://shaders/web_bones.gdshaderinc"
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "life.gdshaderinc"
 #include "marks.gdshaderinc"
@@ -29,6 +30,7 @@ varying vec3 lie_;                        // of the fur in the rest pose
 varying vec4 step_;                       // xyz: way in the rest pose to where the line of sight meets the next layer down, w: height of that step
 
 void vertex() {
+	WEB_BONES
 	long_ = COLOR.r * 0.030 * pressed(CUSTOM0.xyz);
 	mask = COLOR;
 	part = CUSTOM1;
