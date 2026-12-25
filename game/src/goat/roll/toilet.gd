@@ -13,7 +13,6 @@ const BOWL := Vector3(0, 0.276, 0.36)
 const TURNS := 5.2               ## seconds of one flush
 const WARN := 2.8                ## seconds of rumbling
 const SPOUT := 1.7               ## seconds of the column
-const LAKES := 5                 ## puddles in the bathroom, not more
 const RIM := Vector3(-0.158, 0.437, 0.34)          ## here a cat can stand and reach the lever
 const COLD := ["COLD! COLD! WHO IS THAT?", "COLD! That is COLD! WHO flushed?", "AAH! Not AGAIN! COLD!", "I am IN here! COLD!"]
 const NOBODY := ["Hello? ... Is somebody in there?", "I live alone. Who is on the toilet?", "It did it again. By itself.", "... That was the toilet. I am here. Who is there?"]
@@ -51,8 +50,9 @@ var _shot := false
 var _held := 0.0
 var _spray := 0.0
 var _what := ""                  ## what was in it, for Robin
-var _lakes := 0
 var _shook := 0.0
+var _asked := 0
+var _plunged := true
 
 
 ## The key "use" at the lever. The cat stays and looks for as long as the water turns.
@@ -314,7 +314,6 @@ func blast() -> void:
 	blasts += 1
 	_shot = false
 	_spray = 0.0
-	_lakes = 0
 	_jet.visible = true
 	var at := to_global(BOWL)
 	Sfx.play(&"geyser", at, 4.0)
@@ -330,6 +329,7 @@ func blast() -> void:
 		p.touch(&"cat" if _by_cat else &"")
 		p.apply_central_impulse((Vector3.UP * randf_range(1.6, 3.0) + (p.center() - at) * 1.5) * p.mass)
 	Grains.burst(&"splash", at + Vector3.UP * 0.2, 60, 2.2)
+	if BathFlood.now: BathFlood.now.pour(at, _by_cat)
 	_throw_cat()
 	var h := World.human as Human
 	if h and h.mind and h.mind.events and (World.cat as Cat).global_position.distance_to(at) < 0.9: h.mind.events.wet = 1.0
@@ -383,23 +383,20 @@ func _let_cat_go() -> void:
 	if cat and cat.mode == Cat.Mode.FLOAT and cat.floating.how.get("who") == &"geyser": cat.float_off(cat.wish * 1.6 + global_basis.z * 0.9 + Vector3.UP * 0.6)
 
 
-## Clean water, and a limit to it.
+## Clean water comes down again. The floor belongs to BathFlood.
 func _rain() -> void:
 	var a := randf() * TAU
 	var r := randf_range(0.28, 1.05)
 	var p := to_global(BOWL + Vector3(cos(a) * r, 0.9, absf(sin(a)) * r + 0.1))
 	if Plan.room_at(p) != &"bath": return
 	Grains.burst(&"splash", p - Vector3.UP * 0.6, 8, 0.8)
-	var lakes := get_tree().get_nodes_in_group(&"mess").filter(func(n: Node) -> bool: return n is Puddle and (n as Puddle).kind == &"water" and Plan.room_at((n as Puddle).global_position) == &"bath").size()
-	if lakes >= LAKES: return
-	_lakes += 1
-	Spills.pour(&"water", p, 0.42, Vector3(cos(a), 0, sin(a)) * 0.6, _by_cat and _lakes == 1, self)
 
 
 ## It is quiet at once: the game is paused, the life ends, a hand has the cat.
 func calm() -> void:
 	_let_cat_go()
 	_no_stare()
+	if state == RUMBLE and World.cat: (World.cat as Cat).attention = null
 	state = STILL
 	time = 0.0
 	spin = 0.0
@@ -441,7 +438,9 @@ func _physics_process(dt: float) -> void:
 				Grains.burst(&"drops", to_global(BOWL + Vector3(randf_range(-0.06, 0.06), 0.05, randf_range(-0.08, 0.08))), 5, 0.4 + time * 0.3)
 				for p in Props.near(to_global(BOWL + Vector3.UP * 0.4), 0.42): if not p.carried: p.shove(p.center(), Vector3(randf() - 0.5, 0.35, randf() - 0.5) * p.mass * 0.5 * time / WARN, &"")
 			if cat and cat.camera and cat.global_position.distance_to(global_position) < 2.5 and Engine.get_physics_frames() % 9 == 0: cat.camera.kick(0.03 + 0.05 * time / WARN)
+			if cat and cat.mode == Cat.Mode.GROUND and cat.global_position.distance_to(to_global(BOWL)) < 1.7: cat.attention = to_global(BOWL + Vector3(0, 0.03, 0))          # what is it doing in there?
 			if time > WARN:
+				if cat: cat.attention = null
 				if things().is_empty() and _what == "" : calm()
 				else: blast()
 		BLAST:
@@ -455,6 +454,8 @@ func _physics_process(dt: float) -> void:
 				state = STILL
 				time = 0.0
 				_jet.visible = false
+				_asked = 0
+				_plunged = false
 				_ask_robin()
 		STILL: if _wants <= 0.0: set_physics_process(false)
 
@@ -518,6 +519,17 @@ func _ask_robin() -> void:
 	var h := World.human as Human
 	if h == null or h.mind == null or plunger == null: return
 	h.mind.want(&"toilet_plunger", HumanMind.REACT, self, 25.0)
+	_asked += 1
+	_remind()
+
+
+## Who slips on the way there has to be asked again.
+func _remind() -> void:
+	await get_tree().create_timer(8.0, false).timeout
+	var h := World.human as Human
+	if _plunged or state != STILL or _asked >= 5 or not is_instance_valid(h): return
+	if h.fall.holds() or h.mind.scene and h.mind.scene.id == &"toilet_plunger": _remind()
+	else: _ask_robin()
 
 
 static func _plunger_scene(s: MindScene) -> void:
@@ -552,6 +564,9 @@ static func _plunger_scene(s: MindScene) -> void:
 	if not s.over: await s.order(h.crouch.bind(0.0, 0.0), 3.0)
 	t.plunger.put_down(t.to_global(Vector3(0.44, 0.0, 0.80)))
 	if s.over: return
+	t._plunged = true
+	if BathFlood.now: BathFlood.now.drain(3.5)                    # there it goes
+	Sfx.play(&"flush", bowl, 0.0, 0.8)
 	s.tell(&"clean")
 	s.look(World.cat)
 	if t._what != "": await s.wait(h.say((FOUND[randi() % FOUND.size()] as String).replace("%s", t._what.capitalize().to_lower() if true else ""), &"sigh") + 0.4)
