@@ -18,6 +18,7 @@ const HIGHEST := -0.9            ## looks up at the ceiling
 const LOWEST := 1.15             ## looks down on the back of the cat
 const RESTING := 0.2             ## usual pitch
 const OVER := -0.13              ## the middle of the picture is this much above the cat, so you see where you go
+const MONSTERA := Vector3(-2.92, 0.0, 4.66)      ## the big plant of the living room. Leaves stop no ball and no ray, but they hide a cat
 const CRAMPED := 0.45            ## metres, with less room the eye looks for another place
 const PATIENCE := 0.4            ## seconds that a thin thing (a table leg) may stand in front of the cat
 const SOON := 0.22               ## seconds that the eye looks ahead for walls
@@ -43,6 +44,7 @@ var _to_pitch := 0.0
 var _to_time := 0.0
 var _swing := 0.0                ## radians per second
 var _peek := 0.0                 ## 1 = it looks in from outside: under a bed, into a cupboard
+var _stuck := 0.0                ## seconds on the way to a side without seeing the cat
 var _borrowed := false           ## the height of the view was changed for a better look, and goes back when the cat walks on
 var _hold := 0.0                 ## seconds that a found side stays without a new search
 var _spots: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]      ## head, back and hips, where they really are
@@ -385,6 +387,21 @@ func _where_is_it(x: Transform3D) -> void:
 	for i in 3: _spots[i] = skel.global_transform * skel.get_bone_global_pose(_bones[i]).origin
 
 
+## Do twigs of the fir tree or leaves of the big plant hang between these two places?
+func _through_leaves(a: Vector3, b: Vector3) -> bool:
+	for plant in 2:
+		var foot := MONSTERA
+		if plant == 0:
+			if not is_instance_valid(FirTree.now) or FirTree.now.is_down(): continue
+			foot = FirTree.now.global_position
+		if a.distance_squared_to(foot) > 16.0 and b.distance_squared_to(foot) > 16.0: continue
+		for i in 9:
+			var p := a.lerp(b, i / 9.0) - foot
+			var wide := lerpf(0.56, 0.05, clampf((p.y - 0.3) / 1.6, 0.0, 1.0)) if plant == 0 else 0.62
+			if p.y > 0.3 and p.y < 1.9 and p.x * p.x + p.z * p.z < wide * wide: return true
+	return false
+
+
 ## How much of the cat is seen from here, 0..1. What the cat holds or sits on does not count.
 func _shows(from: Vector3) -> float:
 	var n := 0
@@ -393,7 +410,7 @@ func _shows(from: Vector3) -> float:
 		_line.to = p + (from - p).limit_length(0.05)
 		_line.collision_mask = World.SOLID | World.L_CAMERA | World.L_PROPS | World.L_HUMAN
 		var h := _space.intersect_ray(_line)
-		if h.is_empty() or h.collider == cat.holding: n += 1
+		if (h.is_empty() or h.collider == cat.holding) and not _through_leaves(from, p): n += 1
 	_line.collision_mask = World.SOLID | World.L_CAMERA
 	return n / 3.0
 
@@ -451,6 +468,12 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		_swing = 0.0
 		return
 	if walks and _to_yaw != INF and absf(angle_difference(yaw, _to_yaw)) > 0.02: _to_yaw = INF
+	if _to_yaw != INF and _to_time < 1.0 and not walks:              # the cat was dragged on, and the side that was good is none any more
+		_stuck = _stuck + dt if _boom < 0.3 or _shows(global_position) < 0.4 else 0.0
+		if _stuck > 0.2:
+			_to_yaw = INF
+			_hold = 0.0
+			_trouble = 1.0
 	if _to_yaw != INF:                                        # on the way: like a spring that does not swing over
 		var off := angle_difference(yaw, _to_yaw)
 		_swing = clampf(_swing + (off * 49.0 - _swing * 14.0) * dt, -FASTEST, FASTEST)
@@ -460,6 +483,7 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		_to_time -= dt
 		if _to_time <= 0.0 or absf(off) < 0.03 and absf(pitch - _to_pitch) < 0.05: _to_yaw = INF
 		return
+	_stuck = 0.0
 	_swing = 0.0
 	var good := _shows(pivot - _dir(yaw, _climb) * _boom)
 	var bad := good < 0.5 or _boom < CRAMPED - 0.03
@@ -468,6 +492,9 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 		if _hold > 0.0 or _trouble < (0.2 if walks else 0.12): return
 		_search = 0
 		_found = [_worth(pivot, yaw, pitch, _boom, good) + 0.22, INF, 0.0]
+	if cat.mode == Cat.Mode.FLOP:                             # it slides on while the eye is on its way
+		var next := pivot + cat.velocity.limit_length(2.0) * 0.2
+		if _sees(pivot, next): pivot = next
 	for i in 9:
 		var side := (_search / 3 + 1) / 2 * (1 if (_search / 3) % 2 else -1)          # 0 +1 -1 +2 -2 ..
 		if not (walks and side != 0):
@@ -484,7 +511,12 @@ func _find_a_view(pivot: Vector3, want: float, dt: float) -> void:
 	_hold = 0.4 if cat.mode == Cat.Mode.FLOP or walks else 1.6                 # who sits there does not want a view that wanders to and fro
 	if _found[1] == INF: return
 	_trouble = 0.0
-	_go_to(wrapf(_found[1], -PI, PI), _found[2], 1.3)
+	if _boom < 0.2 and not walks:                             # there is nothing in the picture but boards: no way round, straight there
+		yaw = wrapf(_found[1], -PI, PI)
+		pitch = _found[2]
+		_climb = pitch
+		_borrowed = true
+	else: _go_to(wrapf(_found[1], -PI, PI), _found[2], 1.3)
 	if not walks and cat.roof < 0.6 and cat.mode != Cat.Mode.LEAP: _peek = 1.0
 
 
