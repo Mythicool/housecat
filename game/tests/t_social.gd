@@ -125,7 +125,7 @@ func shove(p: Prop, out: Vector3, ends: Callable, seconds := 14.0) -> bool:
 
 ## name -> a point on the top and the way out
 const TOPS := {
-	"coffee": [Vector3(-1.45, 0.415, 1.10), Vector3(0, 0, -1)], "bar": [Vector3(-4.45, 1.06, -1.10), Vector3(0, 0, -1)], "counter": [Vector3(-3.35, 0.92, -4.55), Vector3(0, 0, 1)],
+	"coffee": [Vector3(-1.45, 0.415, 1.10), Vector3(0, 0, -1)], "bar": [Vector3(-4.45, 1.06, -1.10), Vector3(0, 0, -1)], "counter": [Vector3(-2.75, 0.92, -4.55), Vector3(0, 0, 1)],
 	"desk": [Vector3(4.55, 0.76, -4.45), Vector3(0, 0, 1)], "bedside": [Vector3(3.40, 0.56, -0.50), Vector3(0, 0, 1)],
 }
 
@@ -415,3 +415,64 @@ func _robot() -> void:
 	expect(v.is_physics_processing(), "a pause lets it go")
 	mind._cancel()
 	shoe.queue_free()
+
+
+# --- one nice photograph ---
+
+func _photo() -> void:
+	var ph := Photograph.me
+	ph.unpack({})
+	await calm()
+	var spot := Vector3(-2.3, 0.02, 0.35)
+	for how: String in World.arg("photos", "sit,run,fall,away").split(","):
+		tricks.clear()
+		cat.teleport(spot, 0.0)
+		robin.teleport(robin.map.near(Vector3(-3.0, 0, -0.2)), 0.0)
+		ph.day = 0
+		mind.love = 0.6
+		mind.patience = 0.8
+		if how != "sit": await press("rest", 0.1)
+		var began: bool = await roll(func() -> bool: return ph.left > 0.0, 30.0)
+		if not expect(began, "%s: the telephone stands there: %s" % [how, ph.find_stand(cat)]): continue
+		var lens := ph.phone.global_position
+		var way := lens - cat.global_position
+		match how:
+			"sit":
+				cat.teleport(cat.global_position, atan2(-way.x, -way.z))
+				await until(func() -> bool: return ph.left < 5.0, 9.0)
+				await press("rest", 0.1)
+			"fall":
+				await until(func() -> bool: return ph.left < 3.0, 9.0)
+				ph.phone.shove(ph.phone.global_position + Vector3.UP * 0.05, (way * Vector3(1, 0, 1)).normalized() * -0.5 * ph.phone.mass + Vector3(0.05, 0.02, 0))
+			"run":
+				await until(func() -> bool: return ph.left < 0.45, 12.0)
+				hold("jump")
+			"away": cat.teleport(Vector3(5.5, 0.02, 1.0), 0.0)
+		var n := ph.photos.size()
+		await roll(func() -> bool: return ph.photos.size() > n, 12.0, 60)
+		release("jump")
+		print("    %s: %s %s, cat %s %s, %d bytes" % [how, ph.last, tricks, cat.pose, Cat.Mode.keys()[cat.mode], str(ph.photos[-1].jpg).length() if not ph.photos.is_empty() else 0])
+		expect(ph.last == {"sit": &"say_fish", "run": &"bomb", "fall": &"floor", "away": &"nobody"}[how] and tricks.has(&"photo"), "%s: what is on it" % how)
+		if filming and not ph.photos.is_empty():
+			var img := Image.new()
+			img.load_jpg_from_buffer(Marshalls.base64_to_raw(ph.photos[-1].jpg))
+			img.save_jpg(dir.path_join("photo_%s.jpg" % how), 0.9)
+		await roll(func() -> bool: return mind.scene == null or mind.scene.id != &"nice_photo", 30.0, 60)
+		film_end("photo_scene_" + how)
+		await calm()
+	cat.teleport(Vector3(-4.0, 0.02, -2.6), 0.0)
+	await until(func() -> bool: return not ph._to_hang, 6.0)
+	expect(ph._frames.size() == ph.photos.size() and ph.photos.size() > 0, "%d hang in the hall" % ph._frames.size())
+	var kept := JSON.parse_string(JSON.stringify(ph.pack())) as Dictionary
+	ph.unpack({})
+	expect(ph._frames.is_empty(), "a new life has none")
+	ph.unpack(kept)
+	expect(ph._frames.size() == kept.photos.size(), "and they are there again in the old life")
+	if filming:
+		var shots: Array[Image] = []
+		for v: Array in [[Vector3(1.6, 0.35, 0.5), Vector3(0.4, 1.2, 0.0), 60.0], [Vector3(1.15, 1.25, 0.1), Vector3(0.4, 1.28, 0.02), 50.0]]:
+			look(v[0], v[1], v[2])
+			await wait(25)
+			shots.append(await picture(640))
+		paste("hall", shots, 2)
+		game_view()
