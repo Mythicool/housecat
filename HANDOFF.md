@@ -14,10 +14,10 @@ The standard check loaded 490 scripts. The rendered `t_boot --ui --mind` and 62 
 
 **Skills.** Used godot-2d-verify with this project's 3D bench, session-handoff and publish-toolkit. Saved godot-procedural-interiors in the user's Codex skills folder. An offline copy is at `shots/interiors/godot-procedural-interiors.html`. Both catalog links redirect to an unrelated host. No upload was made.
 
-**T05d in review.** The three agents revised the neighbour façades and roofs, the study shelves and printer, and the window seat and drawer. The lead revised `_fir`, `_needles`, `far_window.gdshader` and ten cameras in `t_interiors.gd`. This pass is called `nook`. The render, boot, living and office tests are queued under `shots/interiors/gd_interior_nook*.log`. Do not start duplicates.
+**T05d in review.** The three agents revised the neighbour façades and roofs, the study shelves and printer, and the window seat and drawer. The lead revised `_fir`, `_needles`, `far_window.gdshader` and twelve cameras in `t_interiors.gd`. `9c22d99` saves the exterior. The nook and treeline renders passed 65 and 73 checks. Look at treeline for the final tree placement. Godot loaded 491 scripts. The browser test opened all 49 pairs and twelve 5 PM captures in the local gallery. The boot, living and office tests are queued under `shots/interiors/gd_interior_nook_*.log`. Do not start duplicates.
 
 **Next steps**
-1. Inspect the new seat, pull, tufts, street, fir, gables, rowan, books, supplies and printer angles by day and night. Compare the older `winter` views of the office and feeder. Respect the separate porch work in `garden.gd`. Avoid changing the office lamp schedule.
+1. The study becomes very dark at 19 by design, so compare the additional 17 views too. For a future trio consider the landing and shadows at the base of the distant houses, the plain kitchen window blind and the piano and its stool. Respect the separate porch work in `garden.gd`. Avoid changing the office lamp schedule.
 2. Use Git Bash for new views. For example, `TAG=interior_review SHOT_DIR="$PWD/shots/interiors" bash tools/gd.sh 280 --resolution 1280x720 -- --auto=t_interiors --mods=core,gen,house,props --hours=10,19 --pass=review --views=living,sofa,kitchen,bed,desk,bath`. Omit the views option for all angles. Use `QUIET=1` and `--measure` only for isolated timing. Follow the Godot verification skill and use the game's Forward+ renderer for visual checks.
 3. Start with `bash tools/check.sh` and review any new files to catch concurrent changes. Use a fresh pass name so the gallery stays usable. Repeat the boot and affected room tests after edits. Report visible improvements, tests and the next priority. No user questions pending.
 
@@ -49,17 +49,17 @@ BLIND=1 TAG=catboot bash tools/gd.sh 120 -- --auto=t_boot --ui --mind
 
 # Handoff: Housecat (25 December 2026, 08:55, written by the lead)
 
-**Play it in the browser: https://housecat-game.netlify.app** (public, still without the porch; the code stays private at `github.com/Mythicool/housecat`). Windows build: `build/Housecat/Housecat.exe` (`8c68a84`, still without the porch).
+**Play it in the browser: https://housecat-game.netlify.app** (public, still without the porch; the code stays private at `github.com/Mythicool/housecat`). Windows build: `build/Housecat/Housecat.exe` (`9c22d99`, 08:55, with the porch, `play_build.sh` ok).
 
 The project lives in `F:\CLAUDE PROJECTS\housecat`. `D:\CLAUDE PROJECTS\housecat` is only a link to it: never delete it with a recursive command.
 
 ## Next 3 steps
-1. **Start the four waiting tasks**, all in one message in a turn of the user: `j4b` (Windows build, red tests), `w3` (porch in the browser version), `g10` (doors, the liquid cat), `h5` (plumber and guest). Orders and first sentence: `docs/briefs/START.md`. Look at `list_sessions {"linked": true}` first, so nothing starts twice.
+1. **The four tasks run already**, since 09:10, as agents of a workflow inside of the lead session ("Extra agents setup"): `j4b` (red tests), `w3` (porch in the browser version), `g10` (doors, the liquid cat), `h5` (plumber and guest). Do not start them again while that session lives. When it has ended: `git log`, then STATE in each brief says how far they came, orders for a new start in `docs/briefs/START.md`. They never push and never publish.
 2. **When a package has landed**: `check` and `t_boot --ui --mind` on the HP, read its report, then `bash tools/push.sh` (only the lead pushes; `main` is 14 commits ahead of GitHub, among them commits of the user's Codex chats).
 3. Then the next round: G14 and G12, then G13, then P4 (speed). `src/goat/boot.gd` needs the folders `deed`, `rival`, `ghosts` in `PARTS`. Small: the magpie of the porch.
 
 ## Who works now
-- No Claude session but the lead ("Extra agents setup", `local_14e7eea8-3c14-4e23-842f-57c0da95a2b2`). The four tasks above wait, because the app refuses to start sessions in a turn that did not begin with a message of the user.
+- The lead ("Extra agents setup", `local_14e7eea8-3c14-4e23-842f-57c0da95a2b2`) with four agents, one for each task above.
 - The user's own Codex chats work in the same folder: interiors and assets, the look of the cat, speed (sections above, rows T02r, T05c, T05d, O1 to O3 in `docs/TASKS.md`). They commit to `main` themselves. Do not touch their open files, do not stop their tests.
 - Work without a commit: g10 (`cat_squeeze.gd`, `flow.gdshaderinc`, a few lines in `cat*.gd`, `door.gd`), h5 (`src/goat/visitors/`, `callers.*`, `t_visitors.gd`, a line each in `prop_kinds.gd`, `prop_looks.gd`, `mind.gd`, `comments.gd`, `director.gd`, `mischief.gd`), Codex (`save.gd`, `sim.gd`, `t_fix*.gd` and more). Never reset, clean or stash this folder.
 
@@ -91,4 +91,4 @@ To test exactly what you are about to commit while others change the same files,
 `docs/DESIGN.md` what the game is. `docs/ARCHITECTURE.md` how the parts fit. `docs/HOW_WE_WORK.md` words of the user, rules of this PC, known errors. `docs/TASKS.md` the board. `docs/LOG.md` the diary. `docs/briefs/` one brief for each task, `COMMON.md` for all, `START.md` the orders for the next sessions. `game/src/goat/` the nonsense layer. `game/tests/` one test for each part.
 
 ## Open questions for the user
-Start the four waiting tasks now?
+Push `main` to GitHub? Publish the browser version with the porch when w3 has proven it?

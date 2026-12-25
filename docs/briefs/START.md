@@ -3,7 +3,7 @@
 h6b is done (`bfcc1b3`). `REPAIRS IN:` stands in `H6b.md`, so j4b can build for Windows and w3 can bring the porch online.
 **All tests go to the HP now: `tools/hp.sh`** (CLAUDE.md, Tools). A part of a test takes 20 to 60 seconds there, and nobody waits in line.
 
-Four tasks wait. The app refuses to start sessions in a turn that did not begin with a message from the user. Start them at the next message of the user, each with `context: fresh`, `use_worktree: false`, h5 and g10 with effort high, j4b and w3 with effort medium. Every order begins like this:
+**09:10: all four run as agents of a workflow in the session of the lead. Use this file only when that session has ended before they were done.** The app refuses to start sessions in a turn that did not begin with a message from the user. Start them at the next message of the user, each with `context: fresh`, `use_worktree: false`, h5 and g10 with effort high, j4b and w3 with effort medium. Every order begins like this:
 
 "You are session `<name>` of Housecat. Read `CLAUDE.md`, `docs/briefs/COMMON.md`, `docs/briefs/DAY.md`, then your brief, its STATE first. The work of the session before you lies in the folder without a commit: read it, finish it, commit it. Play your tests on the HP with `tools/hp.sh`. Never reset, clean, stash or check out anything. Never push. Save the allowance: small pictures, no long waiting loops, no subagents, commit each working step. Last message: at most 20 lines (works, proof, weak, next)."
 
