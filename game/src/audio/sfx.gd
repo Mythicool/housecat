@@ -69,10 +69,16 @@ func _ready() -> void:
 	if mods != "" and not mods.split(",").has("audio"): return
 	if DisplayServer.get_name() == "headless": return
 	bank = Bank.new()
+	if World.web and not WebSounds.open(bank):  # the browser has no compute shaders: the sounds come finished out of the pack, or there are none
+		bank = null
+		return
 	space = Space.new()
 	Space.make_buses()
 	Cfg.changed.connect(func(key: String) -> void:
 		if key.begins_with("audio/"): Space.levels())
+	if World.web:
+		_done()
+		return
 	_thread = Thread.new()                     # starts at once, so the sounds are made while the house is built
 	_thread.start(_work)
 

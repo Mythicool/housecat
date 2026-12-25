@@ -26,6 +26,11 @@ static func say(words: String, mood: StringName = &"calm", on: Variant = null, d
 	var chance := randi()
 	_said += 1
 	var number := _said
+	if World.web:
+		var l := WebSounds.line(words, mood, options)
+		if l.is_empty(): return _guess(words, mood)
+		_heard.call_deferred(l.stream, l.loud, at, db + float(MakeVoice.MOODS.get(String(mood), MakeVoice.MOODS.calm)[7]), l.mouth, number, l.pitch)
+		return l.stream.get_length() / l.pitch
 	Sfx.work(func(y: Synth) -> void:
 		var t0 := Time.get_ticks_usec()
 		var s := Score.new()
@@ -48,7 +53,7 @@ static func say(words: String, mood: StringName = &"calm", on: Variant = null, d
 static func mouth(on: Variant = null) -> float:
 	var line: Array = _open.get(_face(on), [])
 	if line.is_empty(): return 0.0
-	var t: float = Time.get_ticks_msec() / 1000.0 - line[0]
+	var t: float = (Time.get_ticks_msec() / 1000.0 - line[0]) * line[2]
 	var o: PackedFloat32Array = line[1]
 	for i in range(2, o.size(), 2):
 		if t < o[i]: return lerpf(o[i - 1], o[i + 1], clampf((t - o[i - 2]) / maxf(o[i] - o[i - 2], 0.001), 0.0, 1.0)) if t >= 0.0 else 0.0
@@ -60,7 +65,7 @@ static func speaks(on: Variant = null) -> bool:
 	var line: Array = _open.get(_face(on), [])
 	if line.is_empty(): return false
 	var o: PackedFloat32Array = line[1]
-	return o.size() > 1 and Time.get_ticks_msec() / 1000.0 - line[0] < o[o.size() - 2]
+	return o.size() > 1 and (Time.get_ticks_msec() / 1000.0 - line[0]) * line[2] < o[o.size() - 2]
 
 
 ## Whose lips: the human speaks from a node of its own (its mouth), so everything below World.human is the human.
@@ -90,12 +95,13 @@ static func _stop(on: Variant) -> void:
 	Sfx.stop(_lines.get(_face(on), 0), 0.12)
 
 
-static func _heard(w: AudioStreamWAV, own: float, at: Variant, db: float, open: PackedFloat32Array, number := 0) -> void:
+static func _heard(w: AudioStreamWAV, own: float, at: Variant, db: float, open: PackedFloat32Array, number := 0, pitch := 1.0) -> void:
 	made += 1
 	if typeof(at) == TYPE_OBJECT and not is_instance_valid(at) or number <= _hushed.get(_face(at), -1): return
 	_stop(at)
-	_open[_face(at)] = [Time.get_ticks_msec() / 1000.0, open]
+	_open[_face(at)] = [Time.get_ticks_msec() / 1000.0, open, pitch]
 	_lines[_face(at)] = Sfx.speak(w, own, -20.0 + db, at)
+	if pitch != 1.0: Sfx.tune(_lines[_face(at)], 0.0, pitch)
 
 
 static func _mouth(s: Score) -> PackedFloat32Array:

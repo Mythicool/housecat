@@ -7,4 +7,5 @@ static func steps() -> Array:
 		if World.cat: World.main.add_child(CatSounds.new(World.cat))
 		World.main.add_child(Ambience.new())
 		World.main.add_child(Music.new())
-		World.main.add_child(RunSounds.new())}]
+		World.main.add_child(RunSounds.new())},
+		{"at": 9998, "name": "Packing the sounds", "run": func() -> void: if World.args.has("bake_sound"): await WebSounds.bake()}]
