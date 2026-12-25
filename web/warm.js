@@ -24,6 +24,13 @@ const spare = s => s.length > 25000 && s.includes("#define BASE_PASS\n") && !s.i
     P.isEnabled = function (c) { return c === SCISSOR ? of(this).scissor : isEnabled.call(this, c); };
   } }
 
+// The browser renderer of Godot 4.7.2 counts the numbers of a CUSTOM attribute as bytes / 4 (mesh_storage.cpp, "fmtsize[fmt] / sizeof(float)"). For four bytes that is 1 and not 4, for four halves 2 and not 4, so the shader got
+// x and nothing else: the lie of the fur was nearly zero along the back (black marks), and nobody had shares of legs and tail or open sky. Places 6 to 9 are CUSTOM0 to 3 (25 Dec 2026). When the engine counts right, this does nothing.
+{ const P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype, o = P && P.vertexAttribPointer;
+  if (o) P.vertexAttribPointer = function (i, n, type, norm, stride, at) {
+    if (i >= 6 && i <= 9) { if (n === 1 && (type === 0x1400 || type === 0x1401)) n = 4; else if (type === 0x140B && n <= 2) n *= 2; }
+    return o.call(this, i, n, type, norm, stride, at); }; }
+
 window.warm = {
   spared: 0,
   all: 0, done: 0, failed: 0, seconds: 0,
