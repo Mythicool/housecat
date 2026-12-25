@@ -43,6 +43,7 @@ static func apply(vp: Viewport, env: Environment) -> void:
 static func _apply_web(vp: Viewport, env: Environment) -> void:
 	var l: Dictionary = WEB[clampi(int(Cfg.v("video/quality")), 0, 3)]
 	var scale: float = Cfg.v("video/render_scale")
+	vp.use_hdr_2d = true              # half floats. Without it this renderer keeps linear light in 10 bits (dark corners get steps), or it brings the light of every lamp to the screen on its own and adds that up, which is far too bright
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	vp.scaling_3d_scale = scale if scale > 0.0 else l.scale
 	vp.msaa_3d = l.msaa as Viewport.MSAA
@@ -55,3 +56,4 @@ static func _apply_web(vp: Viewport, env: Environment) -> void:
 	env.glow_enabled = l.glow
 	env.ssr_enabled = false
 	env.volumetric_fog_enabled = false
+	env.adjustment_enabled = true     # keeps the way over half floats also when glow is off

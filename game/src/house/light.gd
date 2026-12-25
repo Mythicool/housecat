@@ -128,7 +128,7 @@ func _ready() -> void:
 	paint.gradient = _grade
 	env.adjustment_color_correction = paint
 	env.adjustment_enabled = true                  # until the game is ready, so that the first mood finds its shader
-	World.booted.connect(func() -> void: env.adjustment_enabled = not _moods.is_empty())
+	World.booted.connect(func() -> void: env.adjustment_enabled = World.web or not _moods.is_empty())         # browser: see Quality
 	Bus.spells_end.connect(func(_why: StringName) -> void:
 		_moods.clear()
 		_show_moods())
@@ -301,7 +301,7 @@ func _show_moods() -> void:
 	for m: Dictionary in _moods.values(): c *= Color.WHITE.lerp(m.shown, m.now)
 	c.a = 1.0
 	if not c.is_equal_approx(_grade.get_color(1)): _grade.set_color(1, c)
-	env.adjustment_enabled = not _moods.is_empty()
+	env.adjustment_enabled = World.web or not _moods.is_empty()
 
 
 # =====================================================================  lamps

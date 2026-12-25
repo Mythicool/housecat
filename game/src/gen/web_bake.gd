@@ -9,8 +9,10 @@ const PIXELS := {&"oak_floor": 2048, &"floor_wear": 512, &"plaster": 1024, &"che
 const PIXELS_MOST := 512
 const PICTURES := 220            ## how long each light is watched until it is calm
 
-static var on := World.args.has("bake_web")
+static var on: bool:             ## not worked out once: some scripts are read before the words of the command line
+	get: return World.args.has("bake_web")
 static var used := {}            ## title -> file in user://cache, filled by SdfMesher.held
+static var shadows := {}         ## from RoomShadows.gather
 static var _kits := {}           ## name -> [size, points of a finished Kit, squeezed]
 static var _dir := ""
 
@@ -73,6 +75,7 @@ static func _mesh() -> void:
 		_put(title, v)
 	CatBodyMake.close()
 	_put("kits", _kits)
+	_put("shadows", shadows)
 	print("bake  %d kits" % _kits.size())
 
 
