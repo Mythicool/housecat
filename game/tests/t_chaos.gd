@@ -613,6 +613,8 @@ func _begin(id: String) -> bool:
 				await bot.ticks()
 			return v.is_on()
 		"bread":
+			if cat.roof < 0.4: cat.teleport(Vector3(-3.0, 0.02, 0.5), 0.0)          # below the shelf of the coffee table there is no way to the bread
+			await bot.ticks(2)
 			Baguette.now.bring(cat.global_position + Vector3(0.0, 0.15, -0.2))
 			(cat.get_node(^"Mouth") as CatMouth)._grab(Baguette.now.bread)
 			return cat.holding == Baguette.now.bread
