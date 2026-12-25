@@ -165,13 +165,8 @@ func tell() -> void:
 func _taste(n: Array) -> void:
 	var s := Sfx.find(n[0])
 	if s == &"" or not Sfx.ready_: return
-	var take := Sfx._take(s)
-	var p := Sfx.play_stream(take[0], take[1], Sfx.bank.rows[s][4] + n[2], cat.global_position + Vector3.UP * 0.2, n[1], &"Effects", TASTE + 0.10)
-	if p == null: return
-	var t := create_tween()
-	t.tween_interval(TASTE)
-	t.tween_property(p, ^"volume_db", -50.0, 0.06)
-	t.tween_callback(p.stop)
+	var h := Sfx.loop_at(n[0], cat.global_position + Vector3.UP * 0.2, n[2], n[1])          # a handle of its own: a player from the pool may belong to another sound by then
+	get_tree().create_timer(TASTE).timeout.connect(func() -> void: Sfx.stop(h, 0.06))
 
 
 func title() -> String:

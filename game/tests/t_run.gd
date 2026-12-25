@@ -348,7 +348,7 @@ func dares() -> void:
 		"lamp": func() -> void: trick(&"lamp", "Off the chandelier", 70),
 		"door": func() -> void: trick(&"shoulder", "Knock knock", 25),
 		"sock": func() -> void: trick(&"sock", "Sock thief", 50),
-		"rodeo": func() -> void: trick(&"robot", "Rodeo", 50),
+		"rodeo": func() -> void: trick(&"robot", "Rage survived", 50),
 		"coffee": func() -> void: trick(&"midair_bat", "Caught the coffee", 90),
 		"chicken": func() -> void: trick(&"chicken", "Dinner for one", 150),
 		"cucumber": func() -> void: trick(&"cucumber", "CUCUMBER", 40),

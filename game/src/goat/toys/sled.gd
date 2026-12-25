@@ -48,7 +48,9 @@ class Nest extends Uses.Nest:
 		if sled.awake:                             # whoever runs at it gives it a push: it has not to wait until the box lies still
 			var p := sled.global_position
 			if sled.linear_velocity.length() > 0.35 or cat.ray(p + Vector3.UP * 0.02, p + Vector3.DOWN * 0.04, World.SOLID).is_empty(): return false
+			sled._good = sled.global_transform         # here it lies from now on, also in the saved life
 			sled._sleep()
+			sled._rested()
 		spot = sled.seat(cat)
 		return super(cat)
 	func begin(cat: Cat) -> void:
@@ -59,11 +61,12 @@ class Nest extends Uses.Nest:
 	func tick(cat: Cat, dt: float) -> bool:
 		if naps: time = maxf(time, 2.2)                  # the key was held long enough already
 		if naps or time < 0.10: return super(cat, dt)
-		sled.mount.call_deferred(cat)
+		_in.call_deferred(cat)
 		return false
+	func _in(cat: Cat) -> void: if is_instance_valid(cat) and cat.mode == Cat.Mode.GROUND: sled.mount(cat)          # whoever has jumped in the meantime wants to jump
 	func end(cat: Cat) -> void:
 		naps = false
-		if cat.mode == Cat.Mode.GROUND and cat.wish.length() > 0.4 and not Input.is_action_pressed(&"jump"): sled.mount.call_deferred(cat)
+		if cat.mode == Cat.Mode.GROUND and cat.wish.length() > 0.4 and not Input.is_action_pressed(&"jump"): _in.call_deferred(cat)
 
 
 class Places extends RefCounted:

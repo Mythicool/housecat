@@ -143,7 +143,7 @@ func _is(d: String, what: StringName, id: StringName, more: Dictionary) -> bool:
 		"door": return what == &"trick" and id == &"shoulder" and more.words == "Knock knock"
 		"tow2": return what == &"trick" and id == &"tow" and _towed.size() >= 2
 		"sock": return what == &"trick" and id == &"sock"
-		"rodeo": return what == &"trick" and id == &"robot" and more.words == "Rodeo"
+		"rodeo": return what == &"trick" and id == &"robot" and more.words == "Rage survived"
 		"coffee": return what == &"trick" and id == &"midair_bat" and more.words == "Caught the coffee"
 		"chicken": return what == &"trick" and id == &"chicken"
 		"run1000": return what == &"run" and more.points >= 1000
@@ -187,6 +187,13 @@ func pack() -> Dictionary: return {"open": open, "done": done}
 
 
 func unpack(d: Dictionary) -> void:
+	for list: Variant in [_log, _lakes, _towed, _thrown]: list.clear()          # what the last life has begun does not count in this one
+	_launched = &""
+	_slid_in = &""
+	_flips = 0
+	_bounces = 0
+	_high = -1e9
+	_up = false
 	done = d.get("done", {})
 	for id: String in done.keys(): if row(id).is_empty(): done.erase(id)          # a dare of an older game
 	open = (d.get("open", []) as Array).filter(func(id: String) -> bool: return not row(id).is_empty() and not done.has(id))

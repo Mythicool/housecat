@@ -400,6 +400,7 @@ func _rage(dt: float) -> void:
 	var c := World.cat as Cat
 	var on := cat_on()
 	if raging <= 0.0:
+		if on and c.mode == Cat.Mode.RIDE: Bus.trick.emit(&"robot", "Rage survived", 50, c.global_position)
 		calm()
 		return
 	if on and c.mode != Cat.Mode.RIDE and (_rider or c.speed < 1.5) and raging < FURY_LONG - 0.15: c.ride(self, seat(c), &"loaf")

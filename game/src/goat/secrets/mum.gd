@@ -63,7 +63,7 @@ class Answer extends Interact:
 
 	func can(cat: Cat) -> bool:
 		var p := get_parent() as Prop
-		if MumCalls.now == null or MumCalls.now.state != RINGS or p.carried: return false
+		if MumCalls.now == null or MumCalls.now.state != RINGS or MumCalls.now.phone != p or p.carried: return false
 		var s: Variant = Interact.around(cat, p.global_position)
 		if s == null: return false
 		spot = s
@@ -73,6 +73,7 @@ class Answer extends Interact:
 	func tick(_cat: Cat, dt: float) -> bool:
 		time += dt
 		if time < 0.35: return true
+		if MumCalls.now == null or MumCalls.now.phone != get_parent(): return false
 		MumCalls.now.pick_up()
 		return time < 0.6
 
