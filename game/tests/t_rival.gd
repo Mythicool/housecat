@@ -162,7 +162,12 @@ func _copy() -> void:
 	await duration(1.3)
 	h = (c.body.skel.global_transform * c.body.skel.get_bone_global_pose(first.skel.find_bone("spine3"))).origin
 	expect(h.y > c.at.y + 0.15, "and gets up from there: %.0f mm" % ((h.y - c.at.y) * 1000.0))
+	# given back as a puppet, the next user gets one that lives
+	c.apply_pose(SecondCat.snapshot(first))
 	c.release()
+	var d := SecondCat.make(World.stage, &"smokey", 1 << 15)
+	expect(d == c and not d.is_puppet and d.motion.can_process(), "a puppet out of the pool moves by itself again")
+	d.release()
 
 
 # =====================================================================  to look at

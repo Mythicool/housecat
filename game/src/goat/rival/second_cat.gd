@@ -104,6 +104,7 @@ func _reset() -> void:
 	_look = null
 	_hiss = 0.0
 	is_puppet = false
+	motion.process_mode = Node.PROCESS_MODE_INHERIT          # it may have come back as a puppet
 	body.wet = 0.0
 	body.powder = 0.0
 	put(at, yaw)
