@@ -628,6 +628,7 @@ func _undo(id: String) -> void:
 		"geyser": BathFlood.now.dry()
 		"asleep": cat.acts.stir()
 		"call": VideoCall.now.leave()
+		"copies": Copier.now.stop()              # it ends by itself after five to eight seconds, longer than this test waits
 		"visitor":
 			VisitorNight.now.go_away(&"test")
 			VisitorNight.now.unpack({})
