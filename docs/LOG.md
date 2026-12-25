@@ -1,5 +1,12 @@
 # Diary (newest first)
 
+## 2026-12-24, 22:40, the export reviewed
+- Fault: all 79 pictures of the pack were missing in every export, the house was white, and nothing said so. The import of Godot turns a `.webp` into a `.ctex`, and `WebPack.image()` looks for the `.webp`. Now each gets an `.import` file with `importer="keep"`, the script counts them in `index.pck`, and a missing one is an error in the page.
+- Fault: a failed export went on with the files of the one before and gave them the name of the new commit. Now it stops, `build/web` stays as it was, and code 0 means that everything was good.
+- The pack knows its commit (`build/pack.txt.from`) and is baked again when shapes, light or shaders have changed. One export at a time (`build/.export`).
+- `browser.mjs`: always ends, and ends with 0 only after a good test. Codes at the top of the file. `--live=1` is not ended after 150 s any more.
+- Not proven yet when this was written: a full export with the new script, it was still baking.
+
 ## 2026-12-24, P5 bells, charms and chaos (G6 finished, G9b points 1 and 2)
 - Built: `tests/t_chaos.gd`. `seeds`: a hand without a plan presses everything for minutes at every toy, charm and secret, with Robin and the screen. `pairs`: 27 states, each begun in the middle of each other one (702 pairs). `gaps`: 250 falls between furniture. `shots`: 160 flights at 11 m/s against walls.
 - Found by it and repaired: Robin looked at things that were gone (an error in every picture), a hint asked a floor that was gone, a ball of wool rolled through the floor (its body lay 15 cm beside the wool), box and bowl kept the weight of the heavy cat, ball lightning never ended, the vet box had a gray door.
