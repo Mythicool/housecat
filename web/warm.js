@@ -11,6 +11,19 @@ const spare = s => s.length > 25000 && s.includes("#define BASE_PASS\n") && !s.i
     if (spare(s)) { warm.spared++; s = "#version 300 es\nprecision highp float;\n" + (this.getShaderParameter(shader, this.SHADER_TYPE) === this.VERTEX_SHADER ? "void main() { gl_Position = vec4(0.0); }\n" : "out vec4 c;\nvoid main() { c = vec4(0.5); }\n"); }
     return o.call(this, shader, s); }; }
 
+// In every picture the engine asks two things that it has set itself: is the scissor test on, and which framebuffer is bound. In a browser such a question waits until the process of the graphics card has done
+// everything before it: 48 of 84 ms of a picture (25 Dec 2026, web/profile.js). So the page remembers both when they are set, and answers at once. Both begin as off and none in a new context.
+{ const P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype, SCISSOR = 0x0C11, BOUND = 0x8CA6, known = new WeakMap(), of = g => { let k = known.get(g); if (!k) known.set(g, k = {scissor: false, bound: null}); return k; };
+  if (P) {
+    const {enable, disable, bindFramebuffer, deleteFramebuffer, getParameter, isEnabled} = P;
+    P.enable = function (c) { if (c === SCISSOR) of(this).scissor = true; enable.call(this, c); };
+    P.disable = function (c) { if (c === SCISSOR) of(this).scissor = false; disable.call(this, c); };
+    P.bindFramebuffer = function (t, f) { if (t !== this.READ_FRAMEBUFFER) of(this).bound = f || null; bindFramebuffer.call(this, t, f); };
+    P.deleteFramebuffer = function (f) { const k = of(this); if (f && k.bound === f) k.bound = null; deleteFramebuffer.call(this, f); };
+    P.getParameter = function (q) { return q === SCISSOR ? of(this).scissor : q === BOUND ? of(this).bound : getParameter.call(this, q); };
+    P.isEnabled = function (c) { return c === SCISSOR ? of(this).scissor : isEnabled.call(this, c); };
+  } }
+
 window.warm = {
   spared: 0,
   all: 0, done: 0, failed: 0, seconds: 0,
