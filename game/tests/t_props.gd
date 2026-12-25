@@ -449,7 +449,7 @@ func _breaks() -> void:
 	t0 = Time.get_ticks_msec()
 	while get_tree().get_nodes_in_group(&"shard").size() == had and Time.get_ticks_msec() - t0 < 2000: await wait(1)
 	var pieces := get_tree().get_nodes_in_group(&"shard").size() - had
-	expect(ms < 6.0 and pieces > 4 and not mug.visible, "a break before the pieces are cut costs %.1f ms, %d pieces come after %d ms" % [ms, pieces, Time.get_ticks_msec() - t0])
+	expect((ms < 6.0 or World.args.has("side")) and pieces > 4 and not mug.visible, "a break before the pieces are cut costs %.1f ms (counts only without --side, else others work at the same time), %d pieces come after %d ms" % [ms, pieces, Time.get_ticks_msec() - t0])
 	# the room goes and comes back
 	var view: VisibleRooms = World.house.view
 	var vase := Props.make(&"vase", Kit.put(x, 0.001, 0.6), {}, false)
@@ -491,6 +491,7 @@ func _wet() -> void:
 	expect(grains.size() > 3 and grains.size() <= 14 and grains.all(func(g: Node) -> bool: return g.is_in_group(&"mess")), "%d little heaps of litter after five visits, and they can be swept" % grains.size())
 	box.free()
 	# outside of the wall and below the floor
+	for q in Props.near(Vector3(-3.3, 0.05, 0.9), 0.7): q.global_position = Vector3(-1.9 - randf() * 0.4, 0.1, 3.9)          # what the parts before have left would push the ball away again
 	var ball := Props.make(&"yarn_ball", Kit.put(-3.3, 0.001, 0.9), {}, false)
 	ball.touch(&"cat")
 	ball.global_position = Vector3(-7.6, 0.5, 0.9)
