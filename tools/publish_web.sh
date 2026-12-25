@@ -14,4 +14,4 @@ if [ -s "$ID_FILE" ]; then three ntl deploy --prod --no-build --dir . --site "$(
 else ntl deploy --prod --no-build --dir . --site-name "$NAME" --team johnvargin --json > "$D.json" || { tail -c 600 "$D.json"; exit 1; }; fi      # one try: a second one could make a second site
 node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8"),j=JSON.parse(s.slice(s.indexOf("{")));require("fs").writeFileSync(process.argv[2],j.site_id+"\n");console.log(j.url||j.deploy_url,j.site_id)' "$(cygpath -m "$D.json")" "$(cygpath -m "$ID_FILE")" || { tail -c 600 "$D.json"; exit 1; }
 three ntl api updateSite --data "{\"site_id\":\"$(cat "$ID_FILE")\",\"body\":{\"built_with_badge_enabled\":false}}" | grep -oE '"built_with_badge_enabled": ?(true|false)'
-rm -rf "$D"
+cd "$ROOT"; rm -rf "$D"; echo "online: https://$NAME.netlify.app"
