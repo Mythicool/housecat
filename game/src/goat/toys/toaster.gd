@@ -151,9 +151,6 @@ func _help(cat: Cat, dt: float) -> void:
 		cat.leap.push((way * want - flat).limit_length(1.1))
 		if vy < 1.0 and high > -0.34: cat.leap.push(Vector3.UP * CatArc.G * (0.5 if high > 0.12 else 1.3) * dt)          # and a moment more in the air
 		return
-	# still below them: the stick must not pull it under the cupboards, there it would only bump its head
-	var out := -global_basis.z
-	if cat.velocity.y > 0.0 and way.dot(out) < 0.0 and flat.dot(out) < OUT: cat.leap.push(out * (OUT - flat.dot(out)))
 
 
 func pop() -> void:
