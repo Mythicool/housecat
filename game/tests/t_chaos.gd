@@ -6,7 +6,7 @@ extends CatBench
 ## After every storm of keys the hand is still, like a player who wants his cat back: jump gets it off a thing or gives the bones back, the charm key ends a charm.
 
 const MASH := ["forward", "forward", "forward", "back", "left", "right", "run", "jump", "jump", "jump", "stalk", "sneak", "use", "paw", "paw", "mouth", "meow", "flop", "flop", "charm", "charm", "charm", "groom", "rest", "zoomies", "sense", "view"]
-const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor", "ball", "jet", "stare", "geyser"]
+const PAIRS := ["limp", "thrown", "chair", "sled", "bowl", "lamp", "rodeo", "bite", "thunder", "static", "toast", "dot", "heavy", "rubber", "catnip", "council", "can", "chicken", "rage", "bath_day", "vet", "carried", "asleep", "diary", "title", "pause", "save", "warp", "three", "bag", "bread", "label", "visitor", "ball", "jet", "stare", "geyser", "films", "again", "call", "copies"]
 const CHARMS := ["thunder", "static", "toast", "dot", "heavy", "rubber"]
 
 var cat: Cat
@@ -325,8 +325,12 @@ func _left() -> Array:
 	if not (cat.get_meta("body") as Node3D).visible and World.cam.global_position.distance_to(cat.global_position) > 0.7: l.append("the cat is not to be seen")          # nearer than that the camera hides it
 	if Hours.me.three.on or robin.fall.lucky or LivingClock.pretend >= 0.0 and Hours.me.three._back < 0.0 or Hours.me.three._pillow.visible: l.append("three in the morning")
 	if RoastChicken.now and RoastChicken.now.held: l.append("chicken")
+	if Television.now.film: l.append("a film runs, seen by %s" % Television.now.viewer)
+	if OnceMore.me.on or (cat.get_meta("body") as Node3D).top_level: l.append("once more")
+	if not World.cam.current: l.append("another eye")
 	if YogaBall.now.rider != null and cat.mode != Cat.Mode.RIDE or YogaBall.now.state == YogaBall.JET or YogaBall.now._air >= 0 or YogaBall.now.state == YogaBall.FULL and YogaBall.now.flat > 0.05: l.append("the ball, state %d" % YogaBall.now.state)
 	if ToiletJoke.now.state != ToiletJoke.STILL or cat.attention != null or ToiletJoke.now._jet.visible: l.append("the toilet, state %d, the cat looks at %s" % [ToiletJoke.now.state, cat.attention])
+	if VideoCall.now.on or cat.has_meta(&"taste") or Copier.now.storm > 0 or Copier.now._bar.visible: l.append("the office: call %s, storm %d" % [VideoCall.now.on, Copier.now.storm])
 	if VisitorNight.now and (VisitorNight.now.is_on() or VisitorNight.now.he != null or VisitorNight.now.sack != null or not VisitorNight.now.fire.automatic or World.stage.get_node_or_null(^"Visitor") != null): l.append("the man in the chimney, %s" % VisitorNight.now.stage)
 	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
 	if not moods.is_empty(): l.append("light %s" % [moods])
@@ -504,6 +508,18 @@ func _begin(id: String) -> bool:
 			Hours.me.three.start(&"test")
 			await bot.ticks(45)
 			return Hours.me.three.on
+		"call":                                  # the office (H8)
+			VideoCall.now.leave(&"off")
+			VideoCall.now.join(true)
+			VideoCall.now.press(3)
+			return VideoCall.now.on
+		"copies":
+			var c := Copier.now
+			if c.last == null:
+				c.last = CatCopy.new()
+				c.last.develop(c)
+			c._start_storm()
+			return c.storm > 0
 		"bag":                                   # small things, big trouble (H3)
 			if not PaperBag.now.may_wear(): PaperBag.now.bring(cat.global_position + Vector3(0.0, 0.1, 0.4))
 			return PaperBag.now.wear()
@@ -527,6 +543,27 @@ func _begin(id: String) -> bool:
 				j._what = "sock"
 				j.time = ToiletJoke.WARN - 0.1
 			return j.state != ToiletJoke.STILL
+		"films":                                 # the cat looks at the films of the pet cameras (H7)
+			if not cat.mode in [Cat.Mode.GROUND, Cat.Mode.FALL]: return false
+			var f := Film.new()
+			f.tex = ImageTexture.create_from_image(Image.create_empty(Film.SIZE.x * Film.GRID.x, Film.SIZE.y * Film.GRID.y, false, Image.FORMAT_RGB8))
+			PetCams.me.films.assign([f])
+			var tv := Television.now._screen.global_transform.origin
+			cat.teleport(Vector3(tv.x, 0.02, tv.z + 0.8), 0.0)
+			await bot.ticks(6)
+			for v in Television.now._screen.find_children("*", "Area3D", true, false):
+				if v is Television.Viewing and v.can(cat): cat.do_verb(&"sit", v)
+			await bot.ticks(20)
+			return Television.now.film != null
+		"again":                                 # the end of a great run once more (H7)
+			if World.state != &"playing": return false
+			for i in 3:
+				Bus.trick.emit(&"flip", "Flip", 120, cat.global_position)
+				await bot.ticks(20)
+			OnceMore.me._on_run(400, [], &"living")
+			OnceMore.me.play()
+			await bot.ticks(20)
+			return OnceMore.me.on
 		"visitor":                               # the man in the chimney at his work (H1)
 			VisitorNight.now.begin(&"work")
 			return VisitorNight.now.is_on()
@@ -586,8 +623,10 @@ func _undo(id: String) -> void:
 		"label": Labels.now.unpack({})
 		"three": Hours.me.three.stop()
 		"stare": ToiletJoke.now._no_stare()
+		"again": OnceMore.me.stop()
 		"geyser": BathFlood.now.dry()
 		"asleep": cat.acts.stir()
+		"call": VideoCall.now.leave()
 		"visitor":
 			VisitorNight.now.go_away(&"test")
 			VisitorNight.now.unpack({})

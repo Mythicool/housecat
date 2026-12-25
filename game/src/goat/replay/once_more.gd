@@ -300,6 +300,7 @@ func play() -> void:
 	if _man and is_instance_valid(_man.body): _man.keep()
 	for id: int in _things: (_things[id] as Thing).make(self)
 	for w: Array in _wet: if is_instance_valid(w[0]): w[0].visible = w[1] < clip[0].t
+	for n in World.stage.get_children(): if n is PawMark: n.visible = false          # it comes back by itself
 	_eye = Camera3D.new()
 	_eye.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_eye.near = 0.03

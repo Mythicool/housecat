@@ -106,13 +106,14 @@ func snapshot(s: Dictionary, wide: float, letters: float, tilt: float) -> Paper:
 	return p
 
 
-## Sticks the picture of this day on the right edge of the diary, after the last line is written.
-func pin(p: Page, day: int, after: float, wide: float) -> void:
+## Sticks the picture of this day on the right edge of the diary, after the last line is written. Returns how far left the page has to begin, so that both have room.
+func pin(p: Page, day: int, after: float, wide: float) -> float:
 	var s := of_the_day(day)
-	if s.is_empty(): return
+	var middle := wide * 0.5 - 450.0
+	if s.is_empty(): return middle
 	var shot := snapshot(s, 430.0, 31.0, 3.6)
-	if shot == null: return
-	shot.position = Vector2(minf(842.0, wide * 0.5 + 450.0 - 460.0), 92.0)
+	if shot == null: return middle
+	shot.position = Vector2(842.0, 92.0)
 	p.add_child(shot)
 	shot.modulate.a = 0.0
 	var t := shot.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -123,6 +124,7 @@ func pin(p: Page, day: int, after: float, wide: float) -> void:
 	t.tween_property(shot, ^"modulate:a", 1.0, 0.05)
 	t.parallel().tween_property(shot, ^"scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if World.sim: (World.sim as Sim).keep.call_deferred()
+	return minf(middle, wide - 1290.0)
 
 
 ## The page where all of them hang, twelve on a leaf, the newest first.

@@ -123,3 +123,85 @@ func _album() -> void:
 	var b := await picture(640)
 	paste("replay_album", [a, b] as Array[Image], 2)
 	(World.ui as Ui).go_on()
+
+
+## A run of 300, then the key of the notes. Prints how far everything is from where it was.
+func _again() -> void:
+	game_view()
+	World.human.mind.has_day = false
+	cat.teleport(Vector3(-3.6, 0.03, 0.3), -1.2)
+	await secs(0.6)
+	var list: Array[Prop] = []
+	for i in 3: list.append(Props.make(&"mug", Transform3D(Basis.IDENTITY, Vector3(-2.7 + i * 0.12, 1.0 + i * 0.25, 0.25))))
+	Bus.trick.emit(&"flip", "Flip", 60, cat.global_position)
+	await secs(0.5)
+	cat.launch(Vector3(1.6, 5.6, 0.2), &"sofa", Vector2(9.0, 0.0))
+	await secs(0.55)
+	Bus.trick.emit(&"corkscrew", "Corkscrew", 180, cat.global_position)
+	list[0].shove(list[0].global_position, Vector3(0.6, 0.5, 0.0))
+	await secs(0.6)
+	Bus.trick.emit(&"splat", "Splat", 110, cat.global_position)
+	var ok := await until(func() -> bool: return OnceMore.me.offered, 12.0)
+	print("    offered: ", ok, "  pictures: ", OnceMore.me.clip.size(), "  things: ", OnceMore.me._things.size(), "  usec: ", OnceMore.me.cost_usec)
+	if not ok: return
+	await secs(0.5)
+	var tab := await picture(640)
+	var kept := {}
+	OnceMore.me.closed.connect(func() -> void: kept.merge(_state()), CONNECT_ONE_SHOT)
+	var before := {}
+	Bus.state_changed.connect(func(_s: StringName) -> void: before.merge(_state()), CONNECT_ONE_SHOT)
+	await press("notes")
+	print("    asked for in the same tick: ", OnceMore.me.on)
+	await secs(0.3)
+	print("    on: ", OnceMore.me.on, "  eye at ", OnceMore.me._eye.global_position.snappedf(0.01) if OnceMore.me._eye else null)
+	var shots: Array[Image] = [tab]
+	while OnceMore.me.on and shots.size() < 16:
+		shots.append(await picture(320))
+		await secs(0.5)
+	shots[0].resize(320, 180)
+	paste("replay_again", shots, 4)
+	await until(func() -> bool: return not OnceMore.me.on, 20.0)
+	var after := kept
+	var worst := 0.0
+	for k: String in before:
+		if not after.has(k): continue
+		var d := _far(before[k], after[k])
+		if d > 0.0005: print("    ", k, " is off by ", d)
+		worst = maxf(worst, d)
+	print("    worst: %.6f  state %s  paused %s" % [worst, World.state, get_tree().paused])
+
+
+func _far(a: Variant, b: Variant) -> float:
+	if a is Transform3D: return maxf(a.origin.distance_to(b.origin), maxf(a.basis.x.distance_to(b.basis.x), a.basis.y.distance_to(b.basis.y)))
+	if a is Vector3: return a.distance_to(b)
+	return absf(float(a) - float(b))
+
+
+func _state() -> Dictionary:
+	var d := {"cat": cat.global_transform, "cat_v": cat.velocity, "robin": World.human.global_transform, "points": (World.sim as Sim).mischief.today}
+	var b: Node3D = cat.get_meta("body")
+	d["body"] = b.transform
+	for p in Props.all: d["p%d" % p.get_instance_id()] = p.global_transform
+	for p in Props.all: d["v%d" % p.get_instance_id()] = p.linear_velocity
+	return d
+
+
+## What one small picture costs: the graphics card for the small view, and the main thread for asking for it.
+func _cost() -> void:
+	game_view()
+	cat.teleport(Vector3(-3.6, 0.03, 0.3), -1.2)
+	var views := [pc.eye._view.get_viewport_rid(), pc.eye._strip.get_viewport_rid(), get_viewport().get_viewport_rid()]
+	for v: RID in views: RenderingServer.viewport_set_measure_render_time(v, true)
+	var rows := [[], [], [], [], []]
+	for i in 40:
+		pc.record(1.0)
+		var had := pc.eye.taken
+		await get_tree().process_frame
+		if pc.eye.taken == had: continue
+		await wait(3)                       # the numbers come later
+		rows[0].append(RenderingServer.viewport_get_measured_render_time_gpu(views[0]))
+		rows[1].append(RenderingServer.viewport_get_measured_render_time_cpu(views[0]))
+		rows[2].append(RenderingServer.viewport_get_measured_render_time_gpu(views[2]))
+		rows[3].append(pc.eye.last_usec / 1000.0)
+	for r: Array in rows: r.sort()
+	for k in 4: if not rows[k].is_empty(): print("    %s: middle %.2f ms, worst %.2f ms, %d times" % [["small view, card", "small view, processor", "the game itself, card", "asking for it"][k], rows[k][rows[k].size() / 2], rows[k].back(), rows[k].size()])

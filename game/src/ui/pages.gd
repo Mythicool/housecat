@@ -40,7 +40,7 @@ func title() -> void:
 	p.button("A new life", Vector2(70, y), new_life, "You have nine. Nobody counts." if not life.is_empty() else "Small, gray, innocent.")
 	p.button("Settings", Vector2(70, y + 66.0), settings)
 	p.button("Keys", Vector2(70, y + 132.0), keys)
-	p.button("Leave the game", Vector2(70, y + 198.0), func() -> void: ui.leave_game(), "The house will manage. Probably not.")
+	if not WebPage.here: p.button("Leave the game", Vector2(70, y + 198.0), func() -> void: ui.leave_game(), "The house will manage. Probably not.")
 	p.foot = p.text(" ", Vector2(74, 440), 33.0, Ink.RED, 470.0, Ink.PEN)
 	var head := Ink.new("Housecat", 190.0, Ink.CHALK, Ink.PEN, {"weight": 1.05, "seed": 11}).outlined(Color(0.06, 0.045, 0.05, 0.55), 1.7)
 	head.position = Vector2(20, -262)
@@ -90,7 +90,7 @@ func pause() -> void:
 	p.button("Dress up", Vector2(66, 238), dress)
 	p.button("Settings", Vector2(66, 300), settings)
 	p.button("Keys", Vector2(66, 362), keys)
-	p.button("Leave the game", Vector2(66, 424), ui.leave_game, "Everything important is written down.")
+	if not WebPage.here: p.button("Leave the game", Vector2(66, 424), ui.leave_game, "Everything important is written down.")
 	var joke: String = PAUSED[randi() % PAUSED.size()]
 	for r in p.rows: if r.hint == "": r.hint = joke
 	p.foot = p.text(joke, Vector2(70, 530), 33.0, Ink.RED, 560.0, Ink.PEN)
@@ -303,8 +303,8 @@ func diary(page: Dictionary) -> void:
 	t.tween_property(s, ^"modulate:a", 1.0, 0.05)
 	t.parallel().tween_property(s, ^"scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	p.button("Good night", Vector2(78, 810), ui.go_on)
-	if Album.me: Album.me.pin(p, page.day, wait + 0.45, ui.wide)
-	menu.open(p, Vector2(ui.wide * 0.5 - 450.0, 84), 0.8)
+	var x: float = Album.me.pin(p, page.day, wait + 0.45, ui.wide) if Album.me else ui.wide * 0.5 - 450.0
+	menu.open(p, Vector2(x, 84), 0.8)
 	Sfx.ui(&"ui_title")
 
 
@@ -320,8 +320,9 @@ func settings() -> void:
 	p.choice("Quality", Vector2(x, y), w, "video/quality", [0, 1, 2, 3], LEVELS)
 	p.choice("Sharpness", Vector2(x, y + 54), w, "video/render_scale", [0.0, 0.5, 0.59, 0.67, 0.77, 1.0], ["as the quality", "50%", "59%", "67%", "77%", "100%"])
 	p.slider("Wide view", Vector2(x, y + 108), w, "video/fov", 50.0, 85.0, 1.0, func(v: float) -> String: return "%d°" % int(v))
-	p.tick("Full screen", Vector2(x, y + 162), w, "video/fullscreen")
-	p.tick("Wait for the screen", Vector2(x, y + 216), w, "video/vsync")
+	if not WebPage.here:         # the page has a button of its own for that
+		p.tick("Full screen", Vector2(x, y + 162), w, "video/fullscreen")
+		p.tick("Wait for the screen", Vector2(x, y + 216), w, "video/vsync")
 	p.text("Words", Vector2(x, y + 292), 34.0, Ink.RED, 0.0, Ink.CRAYON)
 	p.tick("Subtitles", Vector2(x, y + 336), w, "game/subtitles")
 	p.tick("Hints", Vector2(x, y + 390), w, "game/hints")
