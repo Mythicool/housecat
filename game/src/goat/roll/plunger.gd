@@ -41,7 +41,7 @@ func _ready() -> void:
 	prop.body_entered.connect(_meets)
 	prop.sleeping_state_changed.connect(func() -> void: if not prop.sleeping: set_physics_process(true))
 	var paw := World.cat.get_node_or_null("Paw") as CatPaw if World.cat else null
-	if paw: paw.swatted.connect(func(what: Node, at: Vector3) -> void: if stuck and (what == prop or at.distance_to(prop.center()) < 0.2): let_go((prop.center() - World.cat.global_position).normalized() * 1.5))
+	if paw: paw.swatted.connect(func(what: Node, at: Vector3) -> void: if stuck and (what == prop or what != stuck and at.distance_to(prop.center()) < 0.2): let_go((prop.center() - World.cat.global_position).normalized() * 1.5))
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": put_down(PLACE))
 	Bus.morning.connect(func(_d: int) -> void: if stuck and not Toys.is_seen(prop.center()): put_down(PLACE))
 

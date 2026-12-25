@@ -47,6 +47,7 @@ var _hello := -99.0
 var _cold := -99.0
 var _by_cat := false
 var _shot := false
+var _full := false                ## something still has to fly
 var _held := 0.0
 var _spray := 0.0
 var _what := ""                  ## what was in it, for Robin
@@ -60,6 +61,7 @@ var _plunged := true
 class Lever extends Interact:
 	var of: ToiletJoke
 	var place := Transform3D.IDENTITY
+	var again := false
 	func can(cat: Cat) -> bool:
 		if of.state == ToiletJoke.RUMBLE or of.state == ToiletJoke.BLAST: return false
 		var q := of.global_transform.affine_inverse() * cat.global_position
@@ -74,6 +76,7 @@ class Lever extends Interact:
 		return true
 	func begin(cat: Cat) -> void:
 		time = 0.0
+		again = false
 		var up := of._is_up(of.global_transform.affine_inverse() * cat.global_position)
 		pose = &"swat" if up else &""
 		if up: cat.get_node("Motion").set(&"paw_target", of._lever.global_transform * Vector3(-0.06, 0.0, 0.02))
@@ -87,11 +90,12 @@ class Lever extends Interact:
 			return false
 		if time > 0.5: place = of._place_of(of.global_transform.affine_inverse() * spot.origin)          # the lever is down: now it turns to the water
 		spot = spot.interpolate_with(place, 1.0 - exp(-12.0 * dt))
+		if time > 0.10 and Input.is_action_just_pressed(&"paw") and cat.listening(): again = true          # also while the lever is still down
 		if time - dt < 0.17 and time >= 0.17: of.flush(&"cat")
 		if time > 0.45:
 			if pose != &"sit": cat.get_node("Motion").set(&"paw_target", null)
 			pose = &"sit"
-			if Input.is_action_just_pressed(&"paw") and cat.listening(): begin(cat)
+			if again: begin(cat)
 		return time < 0.6 or of.state == ToiletJoke.SPIN
 	func end(cat: Cat) -> void:
 		cat.get_node("Motion").set(&"paw_target", null)
@@ -337,10 +341,7 @@ func blast() -> void:
 	World.noise(at, 1.0, &"geyser", self)
 	Bus.moment.emit(0.8, at)
 	if lid and lid.amount < 0.9: lid.open(1.0, 14.0)
-	for p in things():
-		p.touch(&"cat" if _by_cat else &"")
-		p.linear_velocity = Vector3(randf_range(-0.5, 0.5), sqrt(2.0 * 9.8 * maxf(top - 0.5, 0.3)) * randf_range(0.85, 1.0), randf_range(-0.5, 0.5)) + global_basis.z * randf_range(0.3, 1.0)
-		p.angular_velocity = Vector3(randf(), randf(), randf()) * 14.0
+	_full = true
 	for p in Props.near(at + Vector3.UP * 0.5, 0.45):                            # what stands on the lid and on the tank
 		if p.carried or p.linear_velocity.y > 2.0: continue
 		p.touch(&"cat" if _by_cat else &"")
@@ -350,6 +351,15 @@ func blast() -> void:
 	_throw_cat()
 	var h := World.human as Human
 	if h and h.mind and h.mind.events and (World.cat as Cat).global_position.distance_to(at) < 0.9: h.mind.events.wet = 1.0
+
+
+## What was in it. A shut lid has to be out of the way first.
+func _toss() -> void:
+	_full = false
+	for p in things():
+		p.touch(&"cat" if _by_cat else &"")
+		p.linear_velocity = Vector3(randf_range(-0.5, 0.5), sqrt(2.0 * 9.8 * maxf(top - 0.5, 0.3)) * randf_range(0.85, 1.0), randf_range(-0.5, 0.5)) + global_basis.z * randf_range(0.3, 1.0)
+		p.angular_velocity = Vector3(randf(), randf(), randf()) * 14.0
 
 
 ## Whoever stands there now.
@@ -463,6 +473,7 @@ func _physics_process(dt: float) -> void:
 				else: blast()
 		BLAST:
 			_hold_cat(dt)
+			if _full and (lid == null or lid.amount > 0.8 or time > 0.3): _toss()
 			_spray -= dt
 			if _spray <= 0.0 and time > 0.25:
 				_spray = 0.24
