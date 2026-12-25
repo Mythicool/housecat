@@ -23,7 +23,9 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 		k.box(Vector3(0.5315, 0.019, 0.365), Vector3(x, 0.335, 0.005), wood)
 		_tv_door(root, at, x < 0, wood, brass, gi)
 	_board(k, root, Vector3(0.561, 0.019, 0.38), Kit.put(0, 0.335, 0.005), wood, gi)
-	_legs(k, [-0.78, 0.0, 0.78], 0.16, wood)
+	_legs(k, [-0.78, 0.0, 0.78], 0.16, wood, metal)
+	_edging(k, 0.85, 0.21, 0.4905, 0.335, 0.019, wood)
+	_nosing(k, 0.279, 0.185, 0.335, wood)
 	# Devices sit on the boards, with the router's antennas clear of the top.
 	k.box(Vector3(0.27, 0.055, 0.24), Vector3(-0.065, 0.2215, -0.035), black)
 	k.box(Vector3(0.165, 0.002, 0.0015), Vector3(-0.080, 0.232, -0.1558), rubber, 0.0)
@@ -36,6 +38,17 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 		_glow_mat(root, at * Kit.put(-0.150 + i * 0.015, 0.357, -0.088), Vector3(0.002, 0.002, 0.001), green, 0.25, "RouterLight")
 	k.box(Vector3(0.115, 0.032, 0.13), Vector3(0.105, 0.3605, -0.030), black)
 	k.box(Vector3(0.025, 0.007, 0.001), Vector3(0.105, 0.360, -0.0958), rubber)
+	# Parting lines, vents and the little plated rims of the console's USB ports.
+	k.quiet = true
+	_mark(k, Vector3(-0.065, 0.224, -0.1553), Vector2(0.263, 0.0014), rubber)
+	_mark(k, Vector3(-0.110, 0.351, -0.0878), Vector2(0.150, 0.001), metal)
+	for x: float in [-0.163, -0.141]:
+		_mark(k, Vector3(x, 0.210, -0.1554), Vector2(0.016, 0.007), metal)
+		_mark(k, Vector3(x, 0.210, -0.1558), Vector2(0.014, 0.005), rubber)
+	for i in 12:
+		k.box(Vector3(0.003, 0.0006, 0.032), Vector3(-0.170 + 0.011 * i, 0.3716, -0.026), metal, 0.0)
+		_mark(k, Vector3(0.012 + i * 0.0036, 0.211, -0.1554), Vector2(0.0016, 0.012), rubber)
+	k.quiet = false
 	# The panel has a recessed face; the QuadMesh is the replaceable picture surface.
 	k.box(Vector3(1.24, 0.715, 0.028), Vector3(0, 0.9225, -0.041), black, 0.002)
 	k.box(Vector3(0.80, 0.36, 0.035), Vector3(0, 0.815, -0.0095), black, 0.003)
@@ -76,36 +89,62 @@ static func _tv_door(root: Node3D, at: Transform3D, left: bool, wood: Material, 
 	door.sound = &"cupboard"
 	var k := Kit.new()
 	var centre := sign_x * 0.263
+	k.tint = Color(0.54, 0.47, 0.41)
 	k.box(Vector3(0.526, 0.278, 0.006), Vector3(centre, 0.139, 0), wood, 0.001)
+	k.tint = Color.WHITE
 	for y: float in [0.009, 0.269]:
 		k.extrude([[-0.263, -0.009], [0.263, -0.009], [0.263, 0.009], [-0.263, 0.009]],
 			0.012, Vector3(centre, y, -0.009), wood, 0.001)
 	for x: float in [0.009, 0.517]:
 		k.extrude([[-0.009, -0.121], [0.009, -0.121], [0.009, 0.121], [-0.009, 0.121]],
 			0.012, Vector3(sign_x * x, 0.139, -0.009), wood, 0.001, true)
-	for i in 30:
-		k.extrude([[-0.005, -0.120], [0.005, -0.120], [0.005, 0.120], [-0.005, 0.120]], 0.012,
-			Vector3(sign_x * (0.031 + i * 0.016), 0.139, -0.009), wood, 0.0008, true)
+	# Round reeds let a narrow highlight travel down each door. The latch stile
+	# takes the pull's through-bolt instead of leaving it between two reeds.
+	for i in 28:
+		var x := sign_x * (0.031 + i * 0.016)
+		k.tint = Color(1.07, 1.04, 1.02) * (0.97 + 0.055 * sin(i * 4.3))
+		k.tint.a = 1.0
+		k.trim([[0.006, 0.0028], [0.006, 0.009], [0.0048, 0.0128], [0.0024, 0.0146],
+			[-0.0024, 0.0146], [-0.0048, 0.0128], [-0.006, 0.009], [-0.006, 0.0028]],
+			[Vector3(x, 0.018, 0), Vector3(x, 0.260, 0)], Vector3.FORWARD, wood, false, 0.0)
+	k.tint = Color.WHITE
+	k.box(Vector3(0.033, 0.242, 0.012), Vector3(sign_x * 0.491, 0.139, -0.009), wood, 0.0016)
+	for y: float in [0.041, 0.237]:
+		k.lathe([[0, -0.018], [0.00185, -0.017], [0.00185, -0.006], [0.0016, -0.0055],
+			[0.00185, -0.005], [0.00185, 0.005], [0.0016, 0.0055], [0.00185, 0.006],
+			[0.00185, 0.017], [0, 0.018]], Vector3(0, y, 0), brass, 0, 8)
 	door.handle = Vector3(sign_x * 0.491, 0.145, -0.026)
-	k.rod(Vector3(sign_x * 0.491, 0.145, -0.015), door.handle, 0.003, brass)
-	k.sphere(0.007, door.handle, brass, 12)
+	_pull(k, door.handle, 0.011, brass)
 	k.build(door, "Looks")
 	door.solid(Vector3(0.526, 0.278, 0.018), Vector3(centre, 0.139, -0.006), &"wood", gi)
 
 
-static func _speaker(k: Kit, wood: Material, black: Material, rubber: Material, metal: Material) -> void:
+static func _speaker(k: LivingKit, wood: Material, black: Material, rubber: Material, metal: Material) -> void:
 	for x: float in [-0.052, 0.052]:
 		for z: float in [-0.063, 0.063]:
-			k.cylinder(0.009, 0.008, Vector3(x, 0.004, z), rubber)
+			k.cylinder(0.009, 0.008, Vector3(x, 0, z), rubber)
 	k.box(Vector3(0.155, 0.265, 0.185), Vector3(0, 0.1405, 0), wood, 0.003)
 	k.box(Vector3(0.141, 0.250, 0.005), Vector3(0, 0.1405, -0.094), black, 0.001)
+	k.quiet = true
 	var front := Kit.put(0, 0.102, -0.098, 0, -90)
-	k.lathe([[0.044, 0], [0.055, 0], [0.058, 0.003], [0.054, 0.006], [0.044, 0.004]], front, rubber, 0.0, 32)
-	k.lathe([[0, -0.004], [0.020, -0.004], [0.045, 0.003]], front, black, 0.0, 32)
-	k.lathe([[0.018, -0.003], [0.017, 0.002], [0.010, 0.008], [0, 0.010]], front, rubber, 0.0, 24)
+	# A rolled suspension seats the paper cone inside the mounting flange.
+	k.tint = Color(0.44, 0.41, 0.38)
+	k.lathe([[0.063, -0.0016], [0.063, 0.001], [0.062, 0.002], [0.054, 0.002]], front, metal, 0, 36)
+	k.tint = Color.WHITE
+	k.lathe([[0.055, 0.001], [0.054, 0.005], [0.052, 0.007], [0.049, 0.007],
+		[0.047, 0.005], [0.046, 0.003]], front, rubber, 0.0, 36)
+	k.tint = Color(1.6, 1.55, 1.48)
+	k.lathe([[0.047, 0.0035], [0.026, 0.0002], [0.017, 0.0]], front, black, 0.0, 36)
+	k.tint = Color.WHITE
+	k.lathe([[0.018, -0.001], [0.017, 0.002], [0.010, 0.008], [0, 0.010]], front, rubber, 0.0, 24)
+	for i in 6:
+		var a := i * TAU / 6.0
+		_screw(k, Vector3(0.0584 * cos(a), 0.102 + 0.0584 * sin(a), -0.100), metal, rubber)
 	var tweeter := Kit.put(0, 0.213, -0.098, 0, -90)
-	k.lathe([[0.014, 0], [0.021, 0], [0.021, 0.002], [0.014, 0.003]], tweeter, metal, 0.0, 24)
-	k.lathe([[0.014, 0], [0.012, 0.006], [0.006, 0.011], [0, 0.012]], tweeter, black, 0.0, 24)
+	k.lathe([[0.026, -0.0016], [0.026, 0.001], [0.024, 0.002], [0.017, 0.002],
+		[0.014, 0.0005]], tweeter, metal, 0, 24)
+	k.lathe([[0.0145, 0], [0.012, 0.006], [0.006, 0.011], [0, 0.012]], tweeter, black, 0.0, 24)
+	k.quiet = false
 	# Rear terminals and a flared bass port make the back a finished surface.
 	k.lathe([[0.013, 0], [0.020, 0], [0.020, 0.003], [0.013, 0.004], [0.011, -0.015]],
 		Kit.put(0, 0.195, 0.093, 0, 90), rubber, 0.0, 20)
@@ -205,7 +244,9 @@ static func records(root: Node3D, at: Transform3D) -> Dictionary:
 	k.box(Vector3(1.014, 0.489, 0.018), Vector3(0, 0.4375, 0.191), wood)
 	_board(k, root, Vector3(0.018, 0.334, 0.375), Kit.put(0, 0.36, -0.0035), wood, gi)
 	_board(k, root, Vector3(0.018, 0.137, 0.375), Kit.put(0.03, 0.6135, -0.0035), wood, gi)
-	_legs(k, [-0.455, 0.455], 0.15, wood)
+	_legs(k, [-0.455, 0.455], 0.15, wood, metal)
+	_edging(k, 0.525, 0.20, 0.691, 0.536, 0.018, wood)
+	_nosing(k, 0.506, 0.191, 0.536, wood)
 	_sleeves(k, paper)
 	Kit.solid(root, Vector3(0.336, 0.315, 0.315), at * Kit.put(-0.330, 0.3505, -0.020), &"paper", Color(0.25, 0.23, 0.21))
 	Kit.solid(root, Vector3(0.2016, 0.315, 0.315), at * Kit.put(0.1158, 0.3505, -0.020), &"paper", Color(0.30, 0.27, 0.23))
@@ -214,13 +255,13 @@ static func records(root: Node3D, at: Transform3D) -> Dictionary:
 		var xf := Kit.put(0.222 + i * 0.014 + sin(deg_to_rad(lean)) * 0.1575,
 			0.193 + cos(deg_to_rad(lean)) * 0.1575, -0.02, 0, 0, -lean)
 		Kit.solid(root, Vector3(0.0032, 0.315, 0.315), at * xf, &"paper", Color(0.30, 0.27, 0.23))
-	_amplifier(k, root, at, black, rubber, metal)
+	_amplifier(k, root, at, black, rubber, metal, paper)
 	_record_drawer(root, at, wood, brass, gi)
 	var player := at * Kit.put(-0.23, 0.70, 0)
 	k.frame = player
 	for x: float in [-0.177, 0.177]:
 		for z: float in [-0.131, 0.131]:
-			k.cylinder(0.016, 0.012, Vector3(x, 0.006, z), rubber)
+			k.cylinder(0.016, 0.012, Vector3(x, 0, z), rubber)
 	k.slab(Vector3(0.445, 0.058, 0.355), 0.006, Vector3(0, 0.041, 0), walnut, 0.002)
 	k.box(Vector3(0.429, 0.003, 0.339), Vector3(0, 0.0715, 0), black, 0.0008)
 	Kit.solid(root, Vector3(0.445, 0.058, 0.355), player * Kit.put(0, 0.041, 0), &"wood", Mats.color("walnut"))
@@ -245,9 +286,11 @@ static func records(root: Node3D, at: Transform3D) -> Dictionary:
 	return {"platter": platter, "arm": arm, "lid": lid}
 
 
-static func _sleeves(k: Kit, paper: Material) -> void:
+static func _sleeves(k: LivingKit, paper: Material) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 180054
+	var print_rng := RandomNumberGenerator.new()
+	print_rng.seed = 68317
 	var palette: Array[Color] = [Color("29282c"), Color("444346"), Color("d4c7ab"), Color("67645b"),
 		Color("343c40"), Color("8a3530"), Color("b79a49"), Color("356461"), Color("25272c"), Color("bdb39a")]
 	for bay in 2:
@@ -262,30 +305,121 @@ static func _sleeves(k: Kit, paper: Material) -> void:
 				lean = 2.0 + (i - 63) * 10.0 / 6.0
 				x = 0.222 + (i - 63) * 0.014 + sin(deg_to_rad(lean)) * 0.1575
 			var out := rng.randf_range(0.005, 0.015) if rng.randf() < 0.12 else 0.0
+			if not k.known: out += print_rng.randf_range(-0.0025, 0.0045)
 			var y := 0.193 + 0.1575 * cos(deg_to_rad(lean)) + absf(sin(deg_to_rad(lean))) * 0.0016
-			k.box(Vector3(0.0032, 0.315, 0.315), Kit.put(x, y, -0.020 - out, 0, 0, -lean), paper, 0.0)
+			var pose := Kit.put(x, y, -0.020 - out, 0, 0, -lean)
+			k.box(Vector3(0.0032, 0.315, 0.315), pose, paper, 0.0)
+			if k.known: continue
+			# Short groups of type break up the spines. Some jackets carry a
+			# publisher's band at one end, even when the lettering has worn off.
+			k.quiet = true
+			if bay == 0 and i == count - 1: _jacket(k, pose, paper)
+			var angle := deg_to_rad(lean)
+			k.tint = Color(0.81, 0.71, 0.56) if colour.g < 0.56 else Color(0.22, 0.19, 0.17)
+			if print_rng.randf() < 0.36:
+				var cursor := print_rng.randf_range(-0.035, 0.114)
+				var width := print_rng.randf_range(0.00075, 0.00145)
+				for j in print_rng.randi_range(3, 6):
+					var height := print_rng.randf_range(0.002, 0.009)
+					var centre := pose * Vector3(0, cursor - height * 0.5, -0.1578)
+					_mark(k, centre, Vector2(width, height), paper, angle)
+					cursor -= height + print_rng.randf_range(0.0013, 0.0045)
+			if print_rng.randf() < 0.16:
+				var end := -1.0 if print_rng.randf() < 0.64 else 1.0
+				var band := end * print_rng.randf_range(0.128, 0.147)
+				if print_rng.randf() < 0.48: k.tint = Color(0.76, 0.36, 0.21)
+				var size := print_rng.randf_range(0.004, 0.014)
+				_mark(k, pose * Vector3(0, band, -0.1578), Vector2(0.003, size), paper, angle)
+				if print_rng.randf() < 0.4:
+					_mark(k, pose * Vector3(0, band - end * (size * 0.5 + 0.002), -0.1578), Vector2(0.003, 0.001), paper, angle)
+			k.quiet = false
 	k.tint = Color.WHITE
 
 
-static func _amplifier(k: Kit, root: Node3D, at: Transform3D, black: Material, rubber: Material, metal: Material) -> void:
+## Only the end jacket faces the empty space. Print a mountain sunset on
+## that sheet using the same paper surface as the spines.
+static func _jacket(k: LivingKit, pose: Transform3D, paper: Material) -> void:
+	var cabinet := k.frame
+	k.frame = cabinet * pose * Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3.RIGHT * 0.0016)
+	k.tint = Color("f1bb62")
+	k.lathe([[0.081, 0], [0, 0]], Kit.put(0.028, 0.040, -0.0002, 0, -90), paper, 0, 40)
+	k.tint = Color("ad4838")
+	for i in 4:
+		_mark(k, Vector3(0.028, 0.046 - i * 0.016, -0.00035), Vector2(0.162, 0.002 + i * 0.002), paper)
+	var ridges := [
+		[0.029, 0.013, 0.036, 0.003, -0.005, -0.028, 0.004, 0.024, 0.008],
+		[0.011, -0.010, -0.032, -0.044, -0.025, -0.038, -0.020, 0.003, -0.011],
+		[-0.018, -0.039, -0.048, -0.066, -0.078, -0.062, -0.044, -0.032, -0.029],
+	]
+	for row in ridges.size():
+		k.tint = [Color("c8734e"), Color("645466"), Color("253d43")][row]
+		var z := -0.0005 - row * 0.00015
+		for j in 8:
+			var a := (j - 4) * 0.033
+			var b := a + 0.033
+			k.quad(Vector3(a, -0.12, z), Vector3(b, -0.12, z),
+				Vector3(b, ridges[row][j + 1], z), Vector3(a, ridges[row][j], z), paper)
+	k.tint = Color("f2d9a5")
+	_mark(k, Vector3(0, -0.130, -0.0002), Vector2(0.264, 0.002), paper)
+	for i in 4:
+		_mark(k, Vector3(-0.127 + i * 0.015, 0.095 + i * 0.005, -0.0002), Vector2(0.008, 0.015 + 0.010 * i), paper)
+	k.frame = cabinet
+
+
+static func _amplifier(k: LivingKit, root: Node3D, at: Transform3D, black: Material, rubber: Material, metal: Material, paper: Material) -> void:
 	k.box(Vector3(0.42, 0.115, 0.30), Vector3(-0.238, 0.6025, -0.020), black, 0.002)
 	k.box(Vector3(0.420, 0.109, 0.004), Vector3(-0.238, 0.6025, -0.172), metal, 0.001)
+	k.quiet = true
 	for i in 23:
 		k.box(Vector3(0.004, 0.001, 0.070), Vector3(-0.41 + i * 0.015, 0.6608, 0.035), rubber, 0.0)
 		k.box(Vector3(0.006, 0.034, 0.001), Vector3(-0.41 + i * 0.015, 0.625, 0.1308), rubber, 0.0)
-	k.cylinder(0.024, 0.019, Kit.put(-0.085, 0.607, -0.1835, 0, -90), metal)
-	k.box(Vector3(0.0015, 0.009, 0.001), Vector3(-0.085, 0.620, -0.194), rubber, 0.0)
+	# Turned volume control, seated against the faceplate on a black collar.
+	var knob := Kit.put(-0.085, 0.607, -0.174, 0, -90)
+	k.lathe([[0.025, -0.0005], [0.025, 0.002], [0.021, 0.0025], [0.021, 0.010]], knob, rubber, 0, 28)
+	k.lathe([[0.020, 0.006], [0.024, 0.007], [0.024, 0.026], [0.022, 0.0285],
+		[0.019, 0.0285], [0.018, 0.0275], [0, 0.0275]], knob, metal, 0, 32)
+	_mark(k, Vector3(-0.085, 0.621, -0.202), Vector2(0.0015, 0.007), rubber)
+	for i in 21:
+		var a := deg_to_rad(-135.0 + 13.5 * i)
+		var centre := Vector3(-0.085, 0.607, -0.17435) + Vector3(sin(a), cos(a), 0) * 0.031
+		_mark(k, centre, Vector2(0.001, 0.005 if i % 5 == 0 else 0.0025), black, a)
+	for x: float in [-0.439, -0.037]:
+		for y: float in [0.557, 0.648]:
+			_screw(k, Vector3(x, y, -0.174), metal, black)
 	for i in 3:
-		k.cylinder(0.008, 0.012, Kit.put(-0.41 + i * 0.037, 0.580, -0.180, 0, -90), metal)
+		var x := -0.41 + i * 0.037
+		var a := (i - 1) * 0.66
+		k.cylinder(0.0088, 0.007, Kit.put(x, 0.580, -0.174, 0, -90), rubber, 0)
+		k.cylinder(0.008, 0.012, Kit.put(x, 0.580, -0.180, 0, -90), metal, 0.0008)
+		_mark(k, Vector3(x + sin(a) * 0.004, 0.580 + cos(a) * 0.004, -0.1923), Vector2(0.001, 0.005), black, a)
+		_mark(k, Vector3(x, 0.593, -0.1743), Vector2(0.001, 0.003), black)
 	for i in 4:
-		k.cylinder(0.004, 0.002, Kit.put(-0.272 + i * 0.026, 0.577, -0.175, 0, -90), rubber)
+		k.cylinder(0.004, 0.003, Kit.put(-0.272 + i * 0.026, 0.577, -0.174, 0, -90), rubber, 0.0005)
 		k.rod(Vector3(-0.272 + i * 0.026, 0.577, -0.177), Vector3(-0.272 + i * 0.026, 0.580, -0.187), 0.0017, metal)
+	# The original switchable dial sits beside two ivory moving-coil meters.
 	k.box(Vector3(0.137, 0.039, 0.002), Vector3(-0.333, 0.623, -0.175), rubber, 0.001)
 	_glow(root, at * Kit.put(-0.333, 0.623, -0.1765), Vector3(0.126, 0.029, 0.001),
 		Color(1.0, 0.72, 0.38), 0.0, "AmplifierDial")      # dark until somebody plays a record (instance value `on`)
-	for i in 11:
-		k.box(Vector3(0.001, 0.004 + (i % 5) * 0.001, 0.001), Vector3(-0.385 + i * 0.010, 0.627, -0.1775), black, 0.0)
-	k.rod(Vector3(-0.35, 0.611, -0.178), Vector3(-0.343, 0.629, -0.178), 0.0007, black)
+	k.tint = Color(0.18, 0.14, 0.11)
+	_mark(k, Vector3(-0.333, 0.622, -0.1774), Vector2(0.118, 0.0008), paper)
+	for i in 31:
+		_mark(k, Vector3(-0.390 + i * 0.0038, 0.627, -0.1774), Vector2(0.0008, 0.009 if i % 5 == 0 else 0.004), paper)
+	k.tint = Color(0.95, 0.26, 0.09)
+	_mark(k, Vector3(-0.348, 0.623, -0.178), Vector2(0.0016, 0.022), paper)
+	k.tint = Color.WHITE
+	for x: float in [-0.219, -0.156]:
+		k.box(Vector3(0.058, 0.038, 0.003), Vector3(x, 0.623, -0.1755), black, 0.001)
+		k.tint = Color(0.97, 0.84, 0.62)
+		_mark(k, Vector3(x, 0.623, -0.1773), Vector2(0.051, 0.031), paper)
+		for i in 15:
+			var a := deg_to_rad(-49.0 + i * 7.0)
+			var centre := Vector3(x, 0.607, -0.1777) + Vector3(sin(a), cos(a), 0) * 0.026
+			k.tint = Color(0.74, 0.16, 0.12) if i < 3 else Color(0.15, 0.12, 0.10)
+			_mark(k, centre, Vector2(0.0008, 0.004 if i % 2 == 0 else 0.002), paper, a)
+		k.tint = Color.WHITE
+		_mark(k, Vector3(x + 0.0095, 0.616, -0.1781), Vector2(0.0008, 0.026), black, 0.83)
+		_mark(k, Vector3(x, 0.610, -0.1783), Vector2(0.011, 0.005), black)
+	k.quiet = false
 	Kit.solid(root, Vector3(0.42, 0.115, 0.30), at * Kit.put(-0.238, 0.6025, -0.02), &"metal", Color(0.25, 0.25, 0.25))
 
 
@@ -300,9 +434,17 @@ static func _record_drawer(root: Node3D, at: Transform3D, wood: Material, brass:
 		k.box(part[0], part[1], wood, 0.001)
 		drawer.solid(part[0], part[1], &"wood", gi)
 	k.box(Vector3(0.411, 0.082, 0.009), Vector3(0, 0.049, 0.143), wood, 0.001)
+	# Back the drawer front against the ends of both runners. The mitred bead
+	# follows the face when the cat pulls the drawer clear of the cabinet.
+	k.box(Vector3(0.429, 0.100, 0.005), Vector3(0, 0.050, -0.1755), wood, 0.0006)
+	var rim := [Vector3(-0.212, 0.111, -0.196), Vector3(0.212, 0.111, -0.196),
+		Vector3(0.212, 0.018, -0.196), Vector3(-0.212, 0.018, -0.196)]
+	k.tint = Color(0.80, 0.72, 0.65)
+	k.trim([[0.005, -0.0005], [0.003, 0.001], [0, 0.0025], [-0.002, 0.0025],
+		[-0.005, 0.0003], [-0.005, -0.0005]], rim, Vector3.FORWARD, wood, true, 0.0004)
+	k.tint = Color.WHITE
 	drawer.handle = Vector3(0, 0.069, -0.209)
-	k.rod(Vector3(0, 0.069, -0.196), drawer.handle, 0.003, brass)
-	k.sphere(0.007, drawer.handle, brass, 12)
+	_pull(k, drawer.handle, 0.013, brass)
 	k.build(drawer, "Looks")
 
 
@@ -377,11 +519,68 @@ static func _lid(k: Kit, root: Node3D, player: Transform3D, black: Material) -> 
 	return lid
 
 
-static func _legs(k: Kit, xs: Array, z: float, wood: Material) -> void:
+## Shared details of the two cabinets. A turned pull on a shallow brass rosette.
+static func _pull(k: Kit, handle: Vector3, neck: float, brass: Material) -> void:
+	var face := Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), handle)
+	k.lathe([[0.0095, -neck - 0.0004], [0.0095, -neck + 0.001], [0.0085, -neck + 0.002],
+		[0.005, -neck + 0.002], [0.0035, -neck + 0.0035], [0.0035, -0.004],
+		[0.0088, -0.0015], [0.0095, 0.0], [0.0095, 0.004], [0.0085, 0.0055],
+		[0.0055, 0.0065], [0, 0.0065]], face, brass, 0.0, 16)
+
+
+## Lipping let into the exposed ends of the boards. The darker root of the bead
+## catches a short shadow even in the open bay between the doors.
+static func _nosing(k: Kit, half_width: float, depth: float, y: float, wood: Material) -> void:
+	var path := [Vector3(half_width, y, -depth), Vector3(-half_width, y, -depth)]
+	k.tint = Color(1.10, 1.05, 0.99)
+	k.trim([[-0.001, -0.008], [0.001, -0.006], [0.001, -0.003], [0.0003, -0.002],
+		[0.0003, -0.0006], [0.0018, 0.0005], [0.0018, 0.005], [-0.001, 0.008]],
+		path, Vector3.UP, wood, false, 0.0003)
+	k.tint = Color(0.49, 0.42, 0.38)
+	k.box(Vector3(half_width * 2.0, 0.0014, 0.0005), Vector3(0, y - 0.0013, -depth - 0.0003), wood, 0.0)
+	k.tint = Color.WHITE
+
+
+static func _edging(k: Kit, half_width: float, depth: float, top: float, shelf: float, thickness: float, wood: Material) -> void:
+	_nosing(k, half_width - 0.008, depth, top, wood)
+	_nosing(k, half_width - thickness, depth, 0.175 + thickness * 0.5, wood)
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(thickness, thickness, depth * 2.0),
+			Vector3(s * (half_width - thickness * 0.5), 0.175 + thickness * 0.5, 0), wood, 0.001)
+		k.tint = Color(0.66, 0.57, 0.49)
+		for z: float in [-0.137, 0.137]:
+			k.lathe([[0.0046, 0], [0.0041, 0.0005], [0, 0.0005]],
+				Kit.put(s * half_width, shelf, z, 0, 0, -s * 90.0), wood, 0, 10)
+		k.tint = Color.WHITE
+
+
+static func _legs(k: Kit, xs: Array, z: float, wood: Material, metal: Material) -> void:
 	for x: float in xs:
 		for s: float in [-1.0, 1.0]:
-			k.tube([Vector3(x + signf(x) * 0.018, 0.0015, s * (z + 0.018)), Vector3(x, 0.180, s * z)],
-				[0.010, 0.016], Kit.HERE, wood, false, 1, 12)
+			var foot := Vector3(x + signf(x) * 0.018, 0, s * (z + 0.018))
+			var head := Vector3(x, 0.175, s * z)
+			# Each leg shoulders into its own mounting block. Keep the crawlspace open.
+			k.extrude([[-0.025, -0.009], [0.025, -0.009], [0.025, 0.0], [-0.025, 0.0]], 0.050, head, wood, 0.0015)
+			k.tube([foot.lerp(head, 0.06), foot.lerp(head, 0.82), foot.lerp(head, 0.89),
+				foot.lerp(head, 0.91), head], [0.010, 0.016, 0.017, 0.015, 0.015], Kit.HERE, wood, false, 0, 10)
+			k.tint = Color(0.84, 0.62, 0.38)
+			k.lathe([[0, 0], [0.0105, 0], [0.0115, 0.002], [0.012, 0.015], [0.0115, 0.016],
+				[0, 0.016]], foot.lerp(head, 0.044) * Vector3(1, 0, 1), metal, 0, 10)
+			k.tint = Color.WHITE
+
+
+## Flat printed scales share their material's existing mesh and need no shadow.
+static func _mark(k: LivingKit, p: Vector3, size: Vector2, mat: Material, angle := 0.0) -> void:
+	if k.known: return k.only(mat)
+	var h := Vector3(cos(angle), -sin(angle), 0) * size.x * 0.5
+	var v := Vector3(sin(angle), cos(angle), 0) * size.y * 0.5
+	k.quad(p - h - v, p + h - v, p + h + v, p - h + v, mat)
+
+
+static func _screw(k: LivingKit, p: Vector3, metal: Material, dark: Material) -> void:
+	k.lathe([[0.0026, -0.0002], [0.0021, 0.0008], [0, 0.0008]],
+		Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), p), metal, 0, 8)
+	_mark(k, p + Vector3.FORWARD * 0.001, Vector2(0.0034, 0.0006), dark, 12.0 * p.x + 6.0 * p.y)
 
 
 static func _board(k: Kit, root: Node3D, size: Vector3, pose: Transform3D, mat: Material, gi: Color, radius := 0.0) -> void:

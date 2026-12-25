@@ -33,22 +33,22 @@ static func stove(root: Node3D) -> void:
 	P.board(k, Vector3(-hw + 0.014, 0.060, 0.012), Vector3(hw - 0.014, 0.905, 0.024), P.enamel(k), 0.0)
 	P.board(k, Vector3(-hw + 0.012, 0.085, front - 0.010), Vector3(hw - 0.012, 0.194, front + 0.022), P.enamel(k), 0.004)              # drawer for trays
 	P.board(k, Vector3(-0.20, 0.172, front + 0.0215), Vector3(0.20, 0.184, front + 0.0225), P.dark(k), 0.0)
+	k.box(Vector3(0.406, 0.003, 0.005), Vector3(0, 0.184, front + 0.023), P.m(k, &"brushed_metal"), 0.0008)
 	P.board(k, Vector3(-hw, 0.0, front - 0.075), Vector3(hw, 0.075, front - 0.060), P.dark(k), 0.0)
 	# panel with knobs and a clock
 	P.board(k, Vector3(-hw, 0.779, front - 0.020), Vector3(hw, 0.904, front + 0.026), P.enamel(k), 0.006)
 	for i in 5:
 		var x: float = [-0.245, -0.180, 0.115, 0.180, 0.245][i]
-		_knob(k, Vector3(x, 0.841, front + 0.026), [0.0, 0.0, 0.0, 0.0, 0.7][i])
-	P.card(k, &"dial", Vector3(0.245, 0.841, front + 0.0266), Vector2(0.060, 0.060))
+		_knob(k, Vector3(x, 0.841, front + 0.026))
+		_stove_marks(k, Vector3(x, 0.841, front + 0.02635), i)
 	P.board(k, Vector3(-0.105, 0.822, front + 0.020), Vector3(0.045, 0.862, front + 0.0275), P.black_glass(k), 0.0012)
+	_stove_clock(k, front)
 	# hob: a black tray, four burners, two iron grates
 	P.loft(k, Vector2(0.598, 0.568), 0.014, [[0.0, 0.0], [0.0, 0.018], [-0.012, 0.022], [-0.024, 0.013], [-0.10, 0.012]], Vector3(0, 0.903, 0.306), P.m(k, &"gloss", Color(0.035, 0.035, 0.038)), 0.004, 4, true)
 	var y := 0.9155
-	for b: Array in [[-0.145, 0.165, 0.040], [0.145, 0.165, 0.034], [-0.145, 0.430, 0.032], [0.145, 0.430, 0.048]]:
-		var c := Vector3(b[0], y, b[1])
-		var r: float = b[2]
-		k.lathe([[0.0, 0.0], [r + 0.014, 0.0], [r + 0.012, 0.004], [r, 0.006], [r, 0.014], [0.0, 0.014]], c, P.m(k, &"brushed_metal", Color(0.75, 0.74, 0.72)), 0.001, 28)
-		k.lathe([[0.0, 0.0], [r - 0.002, 0.0], [r, 0.003], [r - 0.003, 0.009], [0.0, 0.011]], c + Vector3(0, 0.015, 0), P.m(k, &"black_metal"), 0.0015, 28)
+	# Same order as the four control diagrams, rear then front on each side.
+	for b: Array in [[-0.145, 0.165, 0.040], [-0.145, 0.430, 0.032], [0.145, 0.165, 0.034], [0.145, 0.430, 0.048]]:
+		_gas_burner(k, Vector3(b[0], y, b[1]), b[2])
 	for s: float in [-1.0, 1.0]:
 		var x0 := s * 0.012
 		var x1 := s * 0.284
@@ -71,11 +71,86 @@ static func stove(root: Node3D) -> void:
 	P.build_boxy(k, root, "Stove")
 
 
-static func _knob(k: Kit, at: Vector3, turn: float) -> void:
+## Screen printing on the enamel face, outside the chrome knob collars.
+static func _stove_line(k: Kit, a: Vector3, b: Vector3, width: float, ink: Material) -> void:
+	var cap := (b - a).normalized() * width * 0.5
+	var edge := Vector3(-cap.y, cap.x, 0)
+	k.quad(a - cap + edge, b + cap + edge, b + cap - edge, a - cap - edge, ink)
+
+
+static func _stove_number(k: Kit, centre: Vector3, label: String, ink: Material) -> void:
+	# Seven strokes per character, laid out in millimetres.
+	var masks := {"0": 63, "1": 6, "2": 91, "5": 109, "°": 99, "C": 57}
+	var strokes := [[-1, 2, 1, 2], [1, 2, 1, 0], [1, 0, 1, -2], [-1, -2, 1, -2],
+		[-1, 0, -1, -2], [-1, 2, -1, 0], [-1, 0, 1, 0]]
+	for i in label.length():
+		var bits: int = masks[label[i]]
+		var c := centre + Vector3.RIGHT * (i - (label.length() - 1) * 0.5) * 0.00365
+		for j in strokes.size():
+			if (bits & (1 << j)) == 0: continue
+			var p: Array = strokes[j]
+			_stove_line(k, c + Vector3(p[0], p[1], 0) * 0.001, c + Vector3(p[2], p[3], 0) * 0.001, 0.00074, ink)
+
+
+static func _stove_marks(k: Kit, at: Vector3, index: int) -> void:
+	var ink := P.m(k, &"plastic", Color("3e4543"))
+	k.lathe([[0.0024, 0], [0.0013, 0]], Transform3D(P.OUT.basis, at + Vector3.UP * 0.027), ink, 0.0, 12)
+	for j in 17:
+		var angle := deg_to_rad(48.0 + j * 16.5)
+		var ray := Vector3(sin(angle), cos(angle), 0)
+		var major := j % 4 == 0
+		_stove_line(k, at + ray * 0.024, at + ray * (0.0275 if major else 0.0256), 0.0013 if major else 0.0008, ink)
+		if index == 4 and major:
+			_stove_number(k, at + ray * 0.0328, str(50 + (j >> 2) * 50), ink)
+	if index == 4:
+		_stove_number(k, at + Vector3.DOWN * 0.044, "°C", ink)
+	else:
+		# A marked corner in each four-burner diagram identifies that control.
+		for j in 4:
+			var pos := at + Vector3(-0.004 if j < 2 else 0.004, -0.040 if j % 2 == 0 else -0.047, 0)
+			k.lathe([[0.00265, 0], [0.0 if j == index else 0.00165, 0]], Transform3D(P.OUT.basis, pos), ink, 0.0, 10)
+
+
+## The clock digits are a separate live surface. Only dress the surround and margins.
+static func _stove_clock(k: Kit, front: float) -> void:
+	P.loft(k, Vector2(0.160, 0.050), 0.007, [[0, 0], [-0.001, 0.002], [-0.002, 0.0028],
+		[-0.004, 0.0028], [-0.0055, 0.001]], Kit.put(-0.030, 0.842, front + 0.0259) * P.OUT, P.m(k, &"brushed_metal"), 0.0, 4)
+	var ink := P.m(k, &"plastic", Color("a8aba6"))
+	for side: float in [-1.0, 1.0]:
+		var key := Vector3(-0.030 + side * 0.055, 0.842, front + 0.0278)
+		_stove_line(k, key - Vector3.RIGHT * 0.004, key + Vector3.RIGHT * 0.004, 0.00125, ink)
+		if side > 0.0:
+			_stove_line(k, key - Vector3.UP * 0.004, key + Vector3.UP * 0.004, 0.00125, ink)
+
+
+static func _gas_burner(k: Kit, c: Vector3, r: float) -> void:
+	var ports := roundi(r * 600.0)
+	k.lathe([[r + 0.014, -0.001], [r + 0.014, 0.0018], [r + 0.012, 0.004], [r + 0.002, 0.004],
+		[r, 0.006], [r, 0.0155], [r - 0.004, 0.0155]], c, P.m(k, &"brushed_metal", Color("c5c1b9")), 0.0, ports)
+	k.lathe([[r - 0.002, 0.015], [r + 0.001, 0.0155], [r + 0.001, 0.018], [r - 0.002, 0.024],
+		[r - 0.005, 0.026], [r - 0.008, 0.026], [r - 0.009, 0.025], [0, 0.025]], c, P.m(k, &"black_metal"), 0.0, 28)
+	# Each dark slot follows a flat facet on the burner crown.
+	var slot := P.dark(k)
+	for j in ports:
+		var a := TAU * (j + 0.5) / ports
+		var radial := Vector3(cos(a), 0, -sin(a))
+		var tangent := Vector3(-sin(a), 0, -cos(a)) * 0.0016
+		var tip := c + radial * (r * cos(PI / ports) + 0.0002) + Vector3.UP * 0.0154
+		var foot := tip - Vector3.UP * 0.0068
+		k.quad(tip - tangent, tip + tangent, foot + tangent, foot - tangent, slot)
+	# Porcelain ignition post and bent electrode between two grate arms.
+	var out := Vector3(0.8, 0, 0.6)
+	var post := c + out * (r + 0.009)
+	k.lathe([[0.0045, 0.003], [0.0045, 0.007], [0.0035, 0.008], [0.0035, 0.020], [0, 0.020]], post, P.enamel(k), 0.0, 10)
+	k.tube([Vector3.UP * 0.020, Vector3.UP * 0.023, Vector3.UP * 0.024 - out * 0.002,
+		Vector3.UP * 0.024 - out * 0.006], 0.0011, post, P.m(k, &"brushed_metal"), false, 1, 5)
+
+
+static func _knob(k: Kit, at: Vector3) -> void:
 	k.lathe([[0.0, 0.0], [0.0225, 0.0], [0.0225, 0.0035], [0.0205, 0.0045], [0.0, 0.0045]], Transform3D(P.OUT.basis, at), P.m(k, &"chrome"), 0.0008, 22)
 	k.lathe([[0.0, 0.0], [0.0185, 0.0], [0.0180, 0.006], [0.0165, 0.020], [0.0155, 0.0225], [0.0, 0.0230]], Transform3D(P.OUT.basis, at + Vector3(0, 0, 0.0042)), P.dark(k), 0.0012, 22)
-	k.box(Vector3(0.0065, 0.032, 0.008), Transform3D(Basis(Vector3.BACK, turn), at + Vector3(0, 0, 0.029)), P.dark(k), 0.002)
-	k.box(Vector3(0.0016, 0.013, 0.0006), Transform3D(Basis(Vector3.BACK, turn), at + Vector3(0, 0, 0.0332)) * Kit.put(0, 0.008, 0), P.m(k, &"plastic", Color(0.9, 0.9, 0.88)), 0.0)
+	k.box(Vector3(0.0065, 0.032, 0.008), at + Vector3(0, 0, 0.029), P.dark(k), 0.002)
+	k.box(Vector3(0.0016, 0.013, 0.0006), at + Vector3(0, 0.008, 0.0332), P.m(k, &"plastic", Color(0.9, 0.9, 0.88)), 0.0)
 
 
 static func _oven(root: Node3D, f: Transform3D, front: float) -> void:
@@ -89,6 +164,7 @@ static func _oven(root: Node3D, f: Transform3D, front: float) -> void:
 	var q := Vector2(0.2025, 0.145)
 	k.trim([[0.0, 0.0], [0.0, 0.0030], [-0.010, 0.0030], [-0.010, 0.0]], [Vector3(-q.x, 0.275 - q.y, 0.0), Vector3(q.x, 0.275 - q.y, 0.0), Vector3(q.x, 0.275 + q.y, 0.0), Vector3(-q.x, 0.275 + q.y, 0.0)], Vector3.BACK, P.m(k, &"brushed_metal", Color(0.86, 0.85, 0.83)), true, 0.0)       # chrome with a bevel this thin breaks into dashes from one metre away
 	k.box(Vector3(w - 0.05, h - 0.06, 0.006), Vector3(0, h * 0.5, -deep + 0.001), P.m(k, &"gloss", Color(0.05, 0.05, 0.055)), 0.002)
+	_oven_door_detail(k, deep)
 	P.bar(k, Vector3(-0.235, 0.505, 0.0), Vector3(0.235, 0.505, 0.0), 0.046, 0.0085, P.m(k, &"chrome"))
 	KitchenCloth.towel(k, Kit.put(-0.075, 0.5135, 0.046), 0.27, 0.36, 0.24, [Color(0.93, 0.91, 0.85), Color(0.62, 0.30, 0.24)], 0.0100)
 	P._looks(l, k)
@@ -106,13 +182,70 @@ static func _oven(root: Node3D, f: Transform3D, front: float) -> void:
 	P.board(i, Vector3(b.x, 0.200, front - 0.014), Vector3(0.284, 0.776, front - 0.002), P.m(i, &"gloss", black), 0.0)
 	P.board(i, Vector3(a.x, 0.200, front - 0.014), Vector3(b.x, a.y, front - 0.002), P.m(i, &"gloss", black), 0.0)
 	P.board(i, Vector3(a.x, b.y, front - 0.014), Vector3(b.x, 0.776, front - 0.002), P.m(i, &"gloss", black), 0.0)
-	_hollow(i, a, b, P.m(i, &"gloss", black))
+	_hollow(i, a, b, P.m(i, &"gloss", Color("383c3e")))
+	_oven_liner(i, front)
 	for y: float in [0.36, 0.50]:
 		for x in 15: i.box(Vector3(0.003, 0.003, 0.42), Vector3(-0.21 + x * 0.03, y, 0.33), P.m(i, &"chrome"), 0.0)
 		for z: float in [0.125, 0.33, 0.535]: i.box(Vector3(0.445, 0.004, 0.004), Vector3(0, y - 0.003, z), P.m(i, &"chrome"), 0.0)
 	P.loft(i, Vector2(0.41, 0.36), 0.03, [[0.0, 0.0], [0.012, 0.028], [0.018, 0.028], [0.010, 0.026], [-0.004, 0.003], [-0.1, 0.002]], Vector3(0, 0.364, 0.33), P.m(i, &"black_metal"), 0.002, 4, true)
 	_behind(root, l, i)
 	P.inside([l], [P.solid(root, f, Vector3(-0.22, 0.350, 0.10), Vector3(0.22, 0.368, 0.54), &"metal")])
+
+
+## Door vents sit above the towel. The second pane faces up when the door opens.
+static func _oven_door_detail(k: Kit, deep: float) -> void:
+	for j in 9:
+		var x := (j - 4) * 0.050
+		var c := Vector3(x, 0.547, 0.00035)
+		var half := Vector3.RIGHT * 0.020
+		var lip := Vector3(0, -0.005, 0)
+		k.quad(c - half, c + half, c + half + lip, c - half + lip, P.m(k, &"gloss", Color("252422")))
+		k.quad(c - half + Vector3.UP * 0.0018, c + half + Vector3.UP * 0.0018,
+			c + half + Vector3.BACK * 0.002, c - half + Vector3.BACK * 0.002, P.enamel(k))
+	k.box(Vector3(0.404, 0.288, 0.0012), Vector3(0, 0.275, -deep - 0.0024), P.black_glass(k), 0.0)
+	P.loft(k, Vector2(0.420, 0.304), 0.013, [[0, 0], [-0.002, 0.002], [-0.006, 0.002], [-0.009, 0.0008]],
+		Kit.put(0, 0.275, -deep - 0.0018, 0, -90), P.m(k, &"gloss", Color("323637")), 0.0, 4)
+
+
+## The fan sits behind a shallow wire guard above the upper rack.
+static func _oven_fan(k: Kit) -> void:
+	var mount := Kit.put(0, 0.598, 0.100) * P.OUT
+	k.lathe([[0.082, 0], [0.082, 0.004], [0.078, 0.007], [0.073, 0.007], [0.070, 0.002], [0, 0.002]],
+		mount, P.m(k, &"black_metal"), 0.0, 32)
+	for j in 8:
+		var turn := Kit.put(0, 0.598, 0.104, 0, 0, j * 45.0)
+		k.quad(turn * Vector3(-0.006, 0.011, 0), turn * Vector3(-0.029, 0.057, 0),
+			turn * Vector3(0.004, 0.066, 0), turn * Vector3(0.006, 0.013, 0), P.m(k, &"gloss", Color("53575b")))
+		if j % 2 == 0:
+			k.rod(turn * Vector3(0, 0.012, 0.005), turn * Vector3(0, 0.077, 0.0035), 0.0016, P.m(k, &"chrome"), 0)
+	for r: float in [0.025, 0.041, 0.057, 0.073]:
+		k.lathe([[r + 0.0015, 0.008], [r, 0.0105], [r - 0.0015, 0.008]], mount, P.m(k, &"gloss", Color("919697")), 0.0, 32)
+	k.lathe([[0.015, 0.002], [0.015, 0.011], [0.011, 0.014], [0, 0.014]], mount, P.m(k, &"chrome"), 0.0, 16)
+
+
+static func _oven_liner(k: Kit, front: float) -> void:
+	_oven_fan(k)
+	P.loft(k, Vector2(0.488, 0.510), 0.021, [[0, 0], [-0.002, 0.002], [-0.007, 0.002], [-0.010, 0]],
+		Kit.put(0, 0.486, front - 0.0022) * P.OUT, P.m(k, &"gloss", Color("343835")), 0.0, 4)
+	# Bent runners return into the side walls. The cross wires sit on their crowns.
+	for side: float in [-1.0, 1.0]:
+		for level: float in [0.29, 0.36, 0.43, 0.50, 0.57, 0.64]:
+			var y := level - 0.008
+			k.tube([Vector3(side * 0.225, y, 0.115), Vector3(side * 0.217, y, 0.126), Vector3(side * 0.217, y, 0.534),
+				Vector3(side * 0.225, y, 0.545)], 0.0032, P.HERE, P.m(k, &"chrome"), false, 0, 6)
+		k.box(Vector3(0.008, 0.0026, 0.293), Vector3(side * 0.150, 0.36275, 0.33), P.m(k, &"black_metal"), 0.0)
+		k.box(Vector3(0.012, 0.019, 0.012), Vector3(side * 0.128, 0.7125, 0.454), P.m(k, &"chrome"), 0.0)
+		k.lathe([[0.012, 0], [0.012, 0.006], [0.009, 0.009], [0, 0.009]], Kit.put(side * 0.159, 0.696, 0.10) * P.OUT, P.m(k, &"chrome"), 0.0, 12)
+	# A cold grill element held by the cross strap and rear sockets.
+	k.box(Vector3(0.334, 0.004, 0.012), Vector3(0, 0.703, 0.454), P.m(k, &"chrome"), 0.0)
+	var bends := [Vector2(-0.159, 0.10), Vector2(-0.159, 0.49), Vector2(-0.146, 0.506), Vector2(-0.067, 0.506),
+		Vector2(-0.053, 0.49), Vector2(-0.053, 0.223), Vector2(-0.039, 0.208), Vector2(0.039, 0.208)]
+	var path := []
+	for p: Vector2 in bends: path.append(Vector3(p.x, 0.696, p.y))
+	for j in range(bends.size() - 3, -1, -1):
+		var p: Vector2 = bends[j]
+		path.append(Vector3(-p.x, 0.696, p.y))
+	k.tube(path, 0.0052, P.HERE, P.m(k, &"gloss", Color("695549")), false, 0, 8)
 
 
 ## Five inner faces of a box that is open to the front.

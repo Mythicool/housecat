@@ -6,6 +6,9 @@ extends Node3D
 const GROUND := -0.38            ## the garden lies lower than the floor of the house
 const FEEDER := Vector3(-1.9, GROUND, 8.6)      ## the bird feeder, in front of the big window
 const SNOW_CELLS := 90
+const FENCE := Rect2(-13, -13, 26.5, 28.5)
+const PICKET_PITCH := 0.16
+const POST_SPAN := 2.4
 const WING_SIZE := Vector3(4.2, 2.8, 5.6)
 const GATE_POST := 0.86
 const GATE_RAIL := Vector2(1.6, -0.55)
@@ -37,7 +40,7 @@ func _ready() -> void:
 	for n in SNOW_CELLS + 1:
 		axis.append(_snow_axis((n / float(SNOW_CELLS) - 0.5) * 2.0))
 	var ground := _snow_cover(axis)
-	_fence()
+	_fence(axis)
 	_trees()
 	_bushes()
 	_feeder()
@@ -90,6 +93,11 @@ func _snow_cover(axis: PackedFloat32Array) -> ShaderMaterial:
 	k.shift = false
 	var m := mat(&"snow", Color.WHITE, 1.0)
 	m.set_shader_parameter("ground", 1.0)
+	var centre := FENCE.get_center()
+	var half := FENCE.size * 0.5
+	m.set_shader_parameter("fence_bounds", Vector4(centre.x, centre.y, half.x, half.y))
+	m.set_shader_parameter("fence_counts", Vector4(floorf(FENCE.size.x / PICKET_PITCH), floorf(FENCE.size.y / PICKET_PITCH),
+			floorf(FENCE.size.x / POST_SPAN), floorf(FENCE.size.y / POST_SPAN)))
 	# fine near the house, coarse far away: the grid is stretched with the distance
 	var f := func(u: float, v: float) -> Vector3:
 		var x := axis[roundi(u * SNOW_CELLS)]
@@ -138,33 +146,117 @@ static func _root_drift(k: Kit, m: Material, axis: PackedFloat32Array, root: Vec
 		buf.n[i] = buf.n[i].lerp(a.lerp(b, v), blend).normalized()
 
 
-func _fence() -> void:
+func _fence(axis: PackedFloat32Array) -> void:
 	var k := Kit.new()
-	k.extrude([[-0.045, 0.0], [0.045, 0.0], [0.045, 1.02], [0.0, 1.10], [-0.045, 1.02]], 0.022, Kit.HERE, mat(&"oak", Color(0.62, 0.60, 0.58), 1.0), 0.003, true)
-	k.sheet(4, 3, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.10, 1.045 + 0.075 * (1.0 - absf(u - 0.5) * 2.0) + 0.02 * sin(PI * v), (v - 0.5) * 0.06), Kit.HERE, mat(&"", Color.WHITE, 1.0))
-	var picket := k.mesh()
-	var places := []
+	var oak := mat(&"oak", Color(0.67, 0.67, 0.66), 0.16)
+	k.extrude([[-0.045, 0.0], [0.045, 0.0], [0.045, 1.02], [0.0, 1.10], [-0.045, 1.02]], 0.024, Kit.HERE, oak, 0.003, true)
+	var stock: Kit.Buf = k._bufs[oak]
+	for i in stock.v.size():
+		if stock.v[i].y < 0.05: stock.c[i] = Color("c8c5c0")
+	# Separate the two instanced surfaces so the wind can strip some caps
+	# entirely. The boards, caps and rail assembly still take three draws.
+	var boards := Kit.spread(self, "Fence", k.mesh(), []).multimesh
+	boards.use_colors = true
+	boards.instance_count = 2 * (int(FENCE.size.x / PICKET_PITCH) + int(FENCE.size.y / PICKET_PITCH))
+	var caps := []
 	var rails := Kit.new()
-	var wood := mat(&"oak", Color(0.58, 0.56, 0.54), 1.0)
-	for side: Array in [[Vector3(-13, 0, 15.5), Vector3(13.5, 0, 15.5)], [Vector3(-13, 0, -13), Vector3(-13, 0, 15.5)], [Vector3(13.5, 0, 15.5), Vector3(13.5, 0, -13)], [Vector3(13.5, 0, -13), Vector3(-13, 0, -13)]]:
+	var wood := mat(&"oak", Color(0.56, 0.56, 0.56), 1.0)
+	var wear := RandomNumberGenerator.new()
+	wear.seed = 614
+	var nw := Vector3(FENCE.position.x, 0, FENCE.position.y)
+	var ne := Vector3(FENCE.end.x, 0, FENCE.position.y)
+	var sw := Vector3(FENCE.position.x, 0, FENCE.end.y)
+	var se := Vector3(FENCE.end.x, 0, FENCE.end.y)
+	var index := 0
+	for side: Array in [[sw, se], [nw, sw], [se, ne], [ne, nw]]:
 		var a: Vector3 = side[0]
 		var b: Vector3 = side[1]
-		var d := (b - a).normalized()
-		var yaw := atan2(-d.z, d.x)
-		var n := int(a.distance_to(b) / 0.16)
-		for i in n:
-			var p := a + d * (i + 0.5) * 0.16
-			places.append(Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3(0, 0, 1), _rng.randf_range(-0.03, 0.03)), Vector3(p.x, height(p.x, p.z) - 0.06, p.z)))
-		var m := int(a.distance_to(b) / 2.4)
-		for i in m:
-			var p := a.lerp(b, i / float(m))
-			var q := a.lerp(b, (i + 1.0) / m)
-			p.y = height(p.x, p.z)
-			q.y = height(q.x, q.z)
-			for h: float in [0.28, 0.80]: rails.tube([p + Vector3(0, h, 0), q + Vector3(0, h, 0)], 0.028, Kit.HERE, wood, false, 0, 5)
-			rails.box(Vector3(0.09, 1.25, 0.09), Transform3D(Basis(Vector3.UP, yaw), p + Vector3(0, 0.5, 0)), wood, 0.004)
-	Kit.spread(self, "Fence", picket, places)
+		var facing := Basis(Vector3.UP, atan2(a.z - b.z, b.x - a.x))
+		var n := int(a.distance_to(b) / PICKET_PITCH)
+		var m := int(a.distance_to(b) / POST_SPAN)
+		for j in m:
+			var p := a.lerp(b, j / float(m))
+			var q := a.lerp(b, (j + 1.0) / m)
+			p.y = _snow_level(axis, p)
+			q.y = _snow_level(axis, q)
+			rails.frame = Transform3D(facing, p)
+			_fence_bay(rails, wood, p.distance_to(q), q.y - p.y)
+			# Distribute the original board count between posts, leaving
+			# clearance on each end even when the stock leans a little.
+			var count := roundi(n * (j + 1.0) / m) - roundi(n * j / float(m))
+			for i in count:
+				var base := p.lerp(q, (i + 1.0) / (count + 1.0))
+				var top := base.y + 1.04 + wear.randf_range(-0.016, 0.016)
+				base.y = _snow_level(axis, base) - 0.065
+				# One draw from the shared stream per picket, as before.
+				var lean := _rng.randf_range(-0.03, 0.03) * 0.53
+				var size := Vector3(wear.randf_range(0.96, 1.04), (top - base.y) / 1.10, 1.0)
+				var basis := facing * Basis(Vector3.BACK, lean)
+				if wear.randf() < 0.5: basis *= Basis(Vector3.UP, PI)
+				var board := Transform3D(basis.scaled_local(size), base)
+				boards.set_instance_transform(index, board)
+				boards.set_instance_color(index, Color("d8d6cf").lerp(Color.WHITE, wear.randf()))
+				var cover := clampf(0.54 + sin(index * 0.61) * 0.29 + wear.randf_range(-0.45, 0.45), 0.0, 1.0)
+				if cover > 0.22:
+					var extent := 0.52 + cover * 0.54
+					var pad := Basis.from_scale(Vector3(extent, extent, 0.73 + 0.36 * cover))
+					caps.append(board * Transform3D(pad, Vector3.UP * 1.10))
+				index += 1
+	Kit.spread(self, "PicketSnow", _picket_snow(), caps)
 	rails.build(self, "Rails")
+
+
+## A shallow ridge over the point, trailing farther down one shoulder.
+## Each section gives the position across the tip, height and half depth.
+static func _picket_snow() -> Mesh:
+	var k := Kit.new()
+	var ridge := [
+		Vector3(-0.029, -0.072, 0.006), Vector3(-0.034, -0.044, 0.015),
+		Vector3(-0.014, -0.001, 0.017), Vector3(0.003, 0.015, 0.019),
+		Vector3(0.017, -0.005, 0.018), Vector3(0.042, -0.058, 0.015),
+		Vector3(0.035, -0.086, 0.006),
+	]
+	var cap := func(u: float, v: float) -> Vector3:
+		var i := roundi(u * 6)
+		var p: Vector3 = ridge[i]
+		var z := 2.0 * v - 1.0
+		if i == 0 or i == 6: return Vector3(p.x, p.y, z * p.z)
+		if absf(z) > 0.9:
+			# Tuck both edges inside the two sloping faces, even at the smallest scale.
+			var x := p.x * 0.75
+			return Vector3(x, -0.012 - absf(x) * 0.08 / 0.045, z * 0.007)
+		return Vector3(p.x + 0.002 * z, p.y - 0.018 * absf(z), 2.0 * z * p.z)
+	k.sheet(6, 4, cap, Kit.HERE, mat(&"", Color("d9e1ed"), 1.0))
+	return k.mesh()
+
+
+## Each bay owns its starting post, including at the four corners. The rails
+## meet the inside faces of the pickets and run into both post mortises.
+static func _fence_bay(k: Kit, wood: Material, length: float, rise: float) -> void:
+	k.box(Vector3(0.128, 1.19, 0.128), Vector3(0, 0.46, 0), wood, 0.0)
+	# A narrow collar casts a dark line under the chamfered cap.
+	k.tint = Color("ad9f91")
+	k.box(Vector3(0.138, 0.018, 0.138), Vector3(0, 1.056, 0), wood, 0.0)
+	k.tint = Color.WHITE
+	var crown := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 1.085, 0))
+	k.extrude(Kit.round_rect(0.154, 0.154, 0.008, 1), 0.044, crown, wood, 0.005)
+	k.sheet(4, 4, func(u: float, v: float) -> Vector3:
+		var x := u * 2.0 - 1.0
+		var z := v * 2.0 - 1.0
+		var drift := (1.0 - x * x) * (1.0 - z * z) * (1.0 + 0.32 * x - 0.17 * z)
+		return Vector3(x * 0.072, 1.102 + 0.034 * drift, z * 0.072), Kit.HERE, wood)
+	var pitch := Basis(Vector3.BACK, asin(rise / length))
+	for h: float in [0.28, 0.80]:
+		var at := Transform3D(pitch, pitch.x * length * 0.5 + Vector3(0, h, -0.032))
+		k.box(Vector3(length, 0.082, 0.048), at, wood, 0.0)
+		k.sheet(5, 2, func(u: float, v: float) -> Vector3:
+			var dust := 0.012 + 0.005 * sin(11.0 * u + h * 7.0)
+			return Vector3((u - 0.5) * length, 0.039 + dust * sin(PI * v), (v - 0.5) * 0.047),
+			at, wood)
+		k.tint = Color("55555b")
+		k.tube([Vector3(0, h, -0.060), Vector3(0, h, -0.068), Vector3(0, h, -0.070)],
+				[0.015, 0.014, 0.0], Kit.HERE, wood, false, 0, 6)
+		k.tint = Color.WHITE
 
 
 # =====================================================================  trees

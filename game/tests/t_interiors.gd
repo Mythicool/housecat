@@ -17,6 +17,10 @@ const VIEWS := {
 	"fir": [Vector3(-1.90, 1.28, 4.89), Vector3(-7.60, 1.86, 19.50), 19.0],
 	"bark": [Vector3(-6.99, 1.05, -0.96), Vector3(-10.4, 1.42, -1.6), 42.0],
 	"roots": [Vector3(-9.10, -0.04, -1.12), Vector3(-10.4, -0.21, -1.6), 43.0],
+	"fence": [Vector3(-10.55, 0.79, 3.4), Vector3(-13, 0.23, 4.9), 39.0],
+	"post": [Vector3(-11.95, -0.08, 4.72), Vector3(-13, -0.22, 5.12), 42.0],
+	"caps": [Vector3(-12.32, 0.83, 4.69), Vector3(-13, 0.54, 5.03), 32.0],
+	"corner": [Vector3(10.3, 1.14, 12.4), Vector3(13.5, 0.31, 15.5), 43.0],
 	"bough": [Vector3(2.3, 1.55, 8.1), Vector3(2.9, 2.2, 11.8), 46.0],
 	"street": [Vector3(-1.82, 1.21, 4.87), Vector3(-15.0, 3.2, 34.0), 19.0],
 	"gables": [Vector3(-1.88, 1.37, 4.86), Vector3(9.0, 3.4, 38.0), 17.0],
@@ -35,6 +39,12 @@ const VIEWS := {
 	"keys": [Vector3(-5.48, 0.924, 0.02), Vector3(-5.87, 0.775, -0.49), 42.0],
 	"pedals": [Vector3(-5.50, 0.145, -0.10), Vector3(-5.84, 0.115, -0.568), 43.0],
 	"stool": [Vector3(-5.33, 0.73, 0.58), Vector3(-5.83, 0.45, 0.06), 43.0],
+	"media": [Vector3(-1.74, 0.24, 0.64), Vector3(-1.07, 0.36, -0.33), 51.0],
+	"console": [Vector3(-1.18, 0.258, 0.12), Vector3(-1.40, 0.333, -0.324), 46.0],
+	"stereo": [Vector3(-0.95, 0.35, 0.70), Vector3(-0.035, 0.445, 0.18), 55.0],
+	"sleeves": [Vector3(-0.49, 0.343, 0.14), Vector3(-0.048, 0.343, 0.39), 43.0],
+	"dial": [Vector3(-0.55, 0.56, 0.56), Vector3(-0.048, 0.598, 0.380), 40.0],
+	"speaker": [Vector3(-1.50, 0.82, 0.01), Vector3(-1.799, 0.633, -0.42), 41.0],
 	"fern": [Vector3(-5.99, 0.31, 0.54), Vector3(-6.33, 0.49, -0.06), 61.0],
 	"fronds": [Vector3(-5.91, 0.98, 0.34), Vector3(-6.33, 0.718, -0.06), 52.0],
 	"books": [Vector3(4.64, 0.335, -3.43), Vector3(3.23, 0.89, -4.11), 69.0],
@@ -61,6 +71,11 @@ const VIEWS := {
 	"cycles": [Vector3(-4.995, 0.797, -3.865), Vector3(-4.995, 0.803, -4.418), 37.0],
 	"rack": [Vector3(-4.84, 0.405, -3.50), Vector3(-4.995, 0.448, -4.65), 48.0],
 	"tines": [Vector3(-4.85, 0.374, -4.105), Vector3(-5.028, 0.304, -4.737), 39.0],
+	"stove": [Vector3(-4.94, 0.281, -3.764), Vector3(-5.995, 0.538, -4.005), 53.0],
+	"knobs": [Vector3(-5.365, 0.787, -3.973), Vector3(-5.998, 0.839, -4.005), 34.0],
+	"hob": [Vector3(-5.84, 1.65, -3.86), Vector3(-6.28, 0.947, -4.005), 43.0],
+	"burner": [Vector3(-5.94, 1.048, -4.02), Vector3(-6.17, 0.932, -4.15), 31.0],
+	"oven": [Vector3(-5.175, 0.53, -3.89), Vector3(-6.23, 0.474, -4.005), 40.0],
 	"apron": [Vector3(-3.72, 0.48, -3.38), Vector3(-4.25, 0.65, -4.42), 58.0],
 	"table": [Vector3(-3.70, 0.42, -3.60), Vector3(-6.20, 0.72, -2.00), 60.0],
 	"tile": [Vector3(-3.08, 0.25, -3.20), Vector3(-4.01, 0.02, -3.62), 47.0],
@@ -92,19 +107,25 @@ func _has_detail(tile: Image) -> bool:
 	return false
 
 
-## Use the hinge so that the same signals which reveal the racks in the game
-## also drive the inspection camera. Leave the door shut for the next view.
-func _dishwasher(open: bool) -> void:
-	# Both the assembly and its hinged child are named Dishwasher.
-	var door := World.house.get_node_or_null("Kitchen/Dishwasher/Dishwasher") as Leaf
-	var rack := World.house.get_node_or_null("Kitchen/Dishwasher/DishwasherInside") as Node3D
-	if not expect(door != null and rack != null, "dishwasher and racks are present"): return
+const OPEN_DOORS := {
+	"rack": "Kitchen/Dishwasher/Dishwasher",
+	"tines": "Kitchen/Dishwasher/Dishwasher",
+	"oven": "Kitchen/Stove/OvenDoor",
+}
+
+
+## Exercise the real hinge and the signal that exposes the interior.
+## Leave each appliance closed for the next view.
+func _appliance(path: String, open: bool) -> void:
+	var door := World.house.get_node_or_null(path) as Leaf
+	var inside := World.house.get_node_or_null(path + "Inside") as Node3D
+	if not expect(door != null and inside != null, path + " has a door and interior"): return
 	door.open(1.0 if open else 0.0, 6.0)
 	for i in 90:
 		await get_tree().physics_frame
 		if not door.is_moving(): break
-	expect(door.amount > 0.97 if open else door.amount < 0.03, "dishwasher opens" if open else "dishwasher shuts")
-	expect(rack.visible == open, "racks visible only with door open")
+	expect(door.amount > 0.97 if open else door.amount < 0.03, path + (" opens" if open else " shuts"))
+	expect(inside.visible == open, path + " interior visible only with door open")
 
 
 func go() -> void:
@@ -121,12 +142,12 @@ func go() -> void:
 				expect(false, "unknown view " + id)
 				continue
 			var v: Array = VIEWS[id]
-			var open_door := id in ["rack", "tines"]
-			if open_door: await _dishwasher(true)
+			var path: String = OPEN_DOORS.get(id, "")
+			if not path.is_empty(): await _appliance(path, true)
 			look(v[0], v[1], v[2])
 			await wait(24)
 			var frame := await picture(width)
-			if open_door: await _dishwasher(false)
+			if not path.is_empty(): await _appliance(path, false)
 			expect(frame.save_jpg(dir.path_join(prefix + id + ".jpg"), 0.95) == OK, prefix + id)
 			frame.resize(480, 480 * frame.get_height() / frame.get_width(), Image.INTERPOLATE_LANCZOS)
 			expect(_has_detail(frame), prefix + id + " has visible contrast")

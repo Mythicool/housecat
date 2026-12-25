@@ -14,6 +14,8 @@ uniform float snow = 1.0;           // how much snow lies on it
 uniform float boards = 0.0;         // height of the wall boards in metres, 0 = none
 uniform bool tree_bark = false;
 uniform float ground = 0.0;         // 1: this is the snow cover itself, with footprints of wind and glitter
+uniform vec4 fence_bounds;           // centre and half extents in the snow plane
+uniform vec4 fence_counts;           // pickets along x and z, then spans along x and z
 uniform vec4 lots[6];               // centre and local x axis of each neighbour
 uniform vec4 walls[6];              // main half extents and the offset to the lower wing
 uniform vec4 gates[6];              // centre, doorstep x and direction out into the garden
@@ -50,6 +52,31 @@ float shelter(vec2 p) {
 		return max(wall_shade, fence + 0.5 * (1.0 - smoothstep(0.06, 0.36, post)));
 	}
 	return 0.0;
+}
+
+// The snow grid is too coarse to resolve a row of pickets. Match the
+// actual spacing between each pair of posts, including the wider bays.
+float fence_shade(vec2 p, float pixel) {
+	vec2 q = p - fence_bounds.xy;
+	vec2 d = abs(q) - fence_bounds.zw;
+	float across = abs(max(d.x, d.y));
+	if (across > 0.43) return 0.0;
+	bool side = d.x > d.y;
+	vec2 counts = side ? fence_counts.yw : fence_counts.xz;
+	float half_run = side ? fence_bounds.w : fence_bounds.z;
+	float span = 2.0 * half_run / counts.y;
+	float u = ((side ? q.y : q.x) + half_run) / span;
+	float bay = clamp(floor(u), 0.0, counts.y - 1.0);
+	float t = u - bay;
+	float count = floor((bay + 1.0) * counts.x / counts.y + 0.5) - floor(bay * counts.x / counts.y + 0.5);
+	float v = t * (count + 1.0);
+	float edge = abs(v - clamp(floor(v + 0.5), 1.0, count)) * span / (count + 1.0);
+	float post = length(vec2(min(abs(t), abs(t - 1.0)) * span, across));
+	float foot = length(vec2(max(edge - 0.036, 0.0), across));
+	float detail = 1.0 - smoothstep(0.025, 0.075, pixel);
+	float board = mix(0.23, 0.42 * (1.0 - smoothstep(0.0, 0.10, foot)), detail);
+	return 0.19 * (1.0 - smoothstep(0.0, 0.43, across))
+		+ max(board * (1.0 - smoothstep(0.0, 0.11, across)), 0.49 * (1.0 - smoothstep(0.05, 0.23, post)));
 }
 
 void vertex() {
@@ -105,6 +132,7 @@ void fragment() {
 		float drift = noise(p) - 0.5;
 		// Vertex tint retains the soft occlusion in the hollows around trunks.
 		a *= COLOR.rgb * (1.0 + 0.095 * drift + 0.025 * (n - 0.5));
+		a *= 1.0 - vec3(0.96, 0.88, 0.79) * fence_shade(wp.xz, fwidth(wp.x) + fwidth(wp.z));
 		if (dot(wp.xz, wp.xz) > 256.0) {
 			a *= 1.0 - vec3(0.55, 0.49, 0.42) * shelter(wp.xz);
 		}
