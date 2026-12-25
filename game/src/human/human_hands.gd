@@ -415,8 +415,9 @@ func tick(dt: float) -> void:
 func _process(dt: float) -> void:
 	if broom: _hold_broom()
 	for i in 2:
+		if not is_instance_valid(held[i]): continue          # first this: a thing that is gone cannot even be cast
 		var p := held[i] as Prop
-		if p == null or not is_instance_valid(p): continue
+		if p == null: continue
 		if _place[i]:
 			var l: Array = _place[i]
 			l[2] = minf(l[2] + dt / 0.22, 1.0)

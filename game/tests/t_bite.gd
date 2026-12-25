@@ -240,6 +240,10 @@ func _tow() -> void:
 
 ## Left, held: round and round, and off it goes.
 func _throw() -> void:
+	if World.human:                                # Robin and the robot of the part before cross this floor, and Robin falls over the cat
+		if World.human.mind: World.human.mind.set_physics_process(false)
+		World.human.stop()
+		World.human.teleport(Vector3(4.6, 0, -2.2))
 	await clear(FREE, 2.5)
 	for kind: StringName in [&"cushion", &"shoe", &"milk_carton"]:
 		var p := Props.make(kind, Transform3D(Basis.IDENTITY, FREE + Vector3(0, 0, -0.36)), {}, false)
