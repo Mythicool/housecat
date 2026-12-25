@@ -468,7 +468,8 @@ func unpack(d: Dictionary) -> void:
 	films.clear()
 	_next_id = maxi(int(d.get("next", 1)), 1)
 	shown_day = int(d.get("shown", 0))
-	for x: Variant in d.get("films", []):
+	var list: Variant = d.get("films")
+	for x: Variant in (list if list is Array else []):
 		if not x is Dictionary: continue
 		var f := Film.from(x)
 		var i := Image.load_from_file(file_of(f)) if FileAccess.file_exists(file_of(f)) else null
@@ -476,7 +477,7 @@ func unpack(d: Dictionary) -> void:
 		f.tex = ImageTexture.create_from_image(i)
 		films.append(f)
 	if d.is_empty(): for f in DirAccess.get_files_at(_dir): if f.begins_with("film_"): DirAccess.remove_absolute(_dir + f)
-	var at: Array = d.get("cams", [])
+	var at: Array = d.cams if d.get("cams") is Array else []
 	for k in cams.size():
 		var c := cams[k]
 		if not c.alive() or c.prop.carried: continue

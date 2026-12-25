@@ -162,7 +162,8 @@ func pack() -> Dictionary: return {"shots": shots.duplicate(true), "next": _next
 func unpack(d: Dictionary) -> void:
 	shots.clear()
 	_next = maxi(int(d.get("next", 1)), 1)
-	for x: Variant in d.get("shots", []):
+	var list: Variant = d.get("shots")
+	for x: Variant in (list if list is Array else []):
 		if x is Dictionary and x.has("file") and FileAccess.file_exists(_dir + str(x.file).get_file()):          # a picture that is gone is no fault
 			shots.append({"file": str(x.file).get_file(), "words": str(x.get("words", "")), "day": int(x.get("day", 1)), "diary": bool(x.get("diary", false))})
 	if d.is_empty(): for f in DirAccess.get_files_at(_dir): DirAccess.remove_absolute(_dir + f)

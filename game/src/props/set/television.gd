@@ -41,7 +41,7 @@ class Viewing extends Interact:
 	func can(cat: Cat) -> bool:
 		prompt = "What the cameras saw"
 		if tv.film or PetCams.me == null or PetCams.me.films.is_empty() or cat.mode != Cat.Mode.GROUND or cat.global_position.y > 0.3: return false
-		var at := tv._screen.global_transform * Vector3(0.0, 0.0, 0.95)          # behind it stands the table
+		var at := tv._screen.global_transform * Vector3(0.0, 0.0, 0.76)          # behind it stands the table
 		spot = Transform3D(Basis(Vector3.UP, atan2(-(tv.global_position.x - at.x), -(tv.global_position.z - at.z))), Vector3(at.x, cat.global_position.y, at.z))
 		return true
 	func begin(_cat: Cat) -> void:
@@ -55,10 +55,10 @@ class Viewing extends Interact:
 		if tv.viewer == &"cat": tv.stop_films()
 
 
-## The eye while the cat looks at its films: over the table, so that the whole picture is seen, and the ears before it. It comes from the eye of the game and goes back there.
+## The eye while the cat looks at its films: right behind it and before the table, so that the whole picture is seen, and the ears before it. It comes from the eye of the game and goes back there.
 class Seat extends Camera3D:
-	const AT := Vector3(0.0, -0.13, 2.10)
-	const TO := Vector3(0.0, -0.20, 0.0)
+	const AT := Vector3(0.0, -0.36, 1.32)
+	const TO := Vector3(0.0, -0.25, 0.0)
 	var share := 0.0
 	func _ready() -> void:
 		top_level = true
@@ -77,7 +77,7 @@ class Seat extends Camera3D:
 		var s: Transform3D = (get_parent() as Node3D).global_transform
 		var e := smoothstep(0.0, 1.0, share)
 		global_transform = World.cam.global_transform.orthonormalized().interpolate_with(Transform3D(Basis.IDENTITY, s * AT).looking_at(s * TO), e)
-		fov = lerpf(World.cam.fov, 50.0, e)
+		fov = lerpf(World.cam.fov, 56.0, e)
 
 
 static func place(screen: MeshInstance3D) -> Television:

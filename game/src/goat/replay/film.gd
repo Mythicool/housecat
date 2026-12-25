@@ -38,8 +38,8 @@ static func from(d: Dictionary) -> Film:
 	f.hour = float(d.get("hour", 12.0))
 	f.nr = int(d.get("nr", 1))
 	f.best = clampi(int(d.get("best", 5)), 0, COUNT - 1)
-	for p: Variant in d.get("spots", []): if p is Array and p.size() == 2: f.spots.append(Vector2(p[0], p[1]))
-	for c: Variant in d.get("crimes", []): if c is Dictionary and c.has("points"): f.crimes.append({"words": str(c.get("words", "")), "points": int(c.points), "seen": bool(c.get("seen", false))})
+	for p: Variant in (d.spots if d.get("spots") is Array else []): if p is Array and p.size() == 2: f.spots.append(Vector2(p[0], p[1]))
+	for c: Variant in (d.crimes if d.get("crimes") is Array else []): if c is Dictionary and c.has("points"): f.crimes.append({"words": str(c.get("words", "")), "points": int(c.points), "seen": bool(c.get("seen", false))})
 	f.seen = bool(d.get("seen", false))
 	return f
 
