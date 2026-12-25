@@ -241,15 +241,17 @@ func _calm() -> float:
 	_let_go()
 	var from := now
 	var next := now + 1.0
+	var bagged := now
 	while now - from < 60.0:
 		if World.state != &"playing": (World.ui as Ui).go_on()
-		if cat.mode == Cat.Mode.GROUND and not CHARMS.any(func(c: String) -> bool: return c != "heavy" and charms.all[StringName(c)].on): break          # the weight goes by itself after ten seconds
+		if cat.mode == Cat.Mode.GROUND and not PaperBag.now.on and not CHARMS.any(func(c: String) -> bool: return c != "heavy" and charms.all[StringName(c)].on): break          # the weight goes by itself after ten seconds
 		if World.args.has("log") and now - from > 6.0 and int(now * 60.0) % 20 == 0: print("        waits: mode %d %s, keys %s" % [cat.mode, _where(), _down.keys()])
 		if now > next and cat.mode != Cat.Mode.CARRIED:
 			next = now + 1.0
 			if cat.mode in [Cat.Mode.FLOP, Cat.Mode.RIDE, Cat.Mode.CLIMB]: press("jump", 0.06)
 			elif cat.mode != Cat.Mode.FALL and charms.is_on() and not charms.all[&"rubber"].on: press("charm", 0.06)
 		if cat.mode == Cat.Mode.CARRIED or Catnip.now.is_on() or Council.now.is_on(): from += get_physics_process_delta_time()
+		if PaperBag.now.on and now - bagged < 12.0: from += get_physics_process_delta_time()          # a bag runs for up to seven seconds
 		await bot.ticks()
 	return now - from
 
@@ -319,7 +321,8 @@ func _left() -> Array:
 	if Council.now.is_on(): l.append("council")
 	if PaperBag.now.on or PaperBag.now._worn.visible or cat.driver.is_valid(): l.append("the bag or something else drives the cat")
 	if robin and robin.motion.extra.is_valid() and Labels.now._dance < 0.0 and BubbleWrap.now._froze < 0.0: l.append("Robin stands on one leg")
-	if Hours.me.can.going >= 0.0 or not cat.is_physics_processing() or not (cat.get_meta("body") as Node3D).visible: l.append("still on the way to a can")
+	if Hours.me.can.going >= 0.0 or not cat.is_physics_processing(): l.append("still on the way to a can")
+	if not (cat.get_meta("body") as Node3D).visible and World.cam.global_position.distance_to(cat.global_position) > 0.7: l.append("the cat is not to be seen")          # nearer than that the camera hides it
 	if Hours.me.three.on or robin.fall.lucky or LivingClock.pretend >= 0.0 and Hours.me.three._back < 0.0 or Hours.me.three._pillow.visible: l.append("three in the morning")
 	if RoastChicken.now and RoastChicken.now.held: l.append("chicken")
 	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
