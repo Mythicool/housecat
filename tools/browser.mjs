@@ -16,11 +16,15 @@ const server = http.createServer((q, s) => {
 await new Promise(r => server.listen(+o.serve || 0, "127.0.0.1", r)); if (o.serve) { console.log(`http://127.0.0.1:${o.serve}/  (Ctrl+C ends it)`); await new Promise(() => 0); }
 const base = o.url || `http://127.0.0.1:${server.address().port}/`, url = base + (o.args ? (base.includes("?") ? "&" : "?") + "args=" + encodeURIComponent(o.args) : "");
 const prof = path.join(root, "build", "chrome_" + (o.profile || process.pid)), out = path.join(root, "shots", process.env.TAG || "web"); fs.mkdirSync(out, {recursive: true});
+for (const d of fs.readdirSync(path.join(root, "build"))) { const m = d.match(/^chrome_(\d+)$/); if (m) try { process.kill(+m[1], 0); } catch { fs.rm(path.join(root, "build", d), {recursive: true, force: true}, () => 0); } }      // folders of tests that have ended
 const chrome = spawn(process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--no-first-run", "--mute-audio", "--hide-scrollbars",
   "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disk-cache-size=1", "--remote-debugging-port=0", `--user-data-dir=${prof}`, `--window-size=${o.size.replace("x", ",")}`, "about:blank"], {stdio: "ignore"});
-let port; for (let i = 0; i < 120 && !port; i++) { try { port = +fs.readFileSync(path.join(prof, "DevToolsActivePort"), "utf8").split("\n")[0]; await fetch(`http://127.0.0.1:${port}/json/version`); } catch { port = 0; await sleep(250); } }
 const kill = () => { try { spawnSync("taskkill", ["/T", "/F", "/PID", String(chrome.pid)], {stdio: "ignore"}); } catch {} };      // a page that hangs does not close its browser, and keeps 3 GB
-const end = async c => { setTimeout(() => { kill(); process.exit(c || 4); }, 9000); try { if (o.profile) { send("Browser.close"); await sleep(1500); } } catch {} kill(); server.close(); if (!o.profile) for (let i = 0; i < 8; i++) { try { fs.rmSync(prof, {recursive: true, force: true}); break; } catch { await sleep(400); } } process.exit(c); };
+// Limits that need no answer of the browser: everything below waits for one, and a Chrome that hangs never gives it (24 Dec 2026: one test held its place for over an hour)
+const limit = (s, why) => setTimeout(() => { console.log(at(), why); kill(); try { if (!o.profile) fs.rmSync(prof, {recursive: true, force: true}); } catch {} process.exit(6); }, s * 1000);
+const hard = limit(+o.time + 30, "HARD LIMIT, the browser does not answer"), start = limit(+(process.env.START || 90), "Chrome does not answer at its start");
+let port; for (let i = 0; i < 120 && !port; i++) { try { port = +fs.readFileSync(path.join(prof, "DevToolsActivePort"), "utf8").split("\n")[0]; await fetch(`http://127.0.0.1:${port}/json/version`, {signal: AbortSignal.timeout(3000)}); } catch { port = 0; await sleep(250); } }
+const end = async c => { setTimeout(() => { console.log(at(), "(Chrome closes slowly, its folder goes at the next start)"); kill(); process.exit(c); }, 9000); try { if (o.profile) { send("Browser.close"); await sleep(1500); } } catch {} kill(); server.close(); if (!o.profile) for (let i = 0; i < 8; i++) { try { fs.rmSync(prof, {recursive: true, force: true}); break; } catch { await sleep(400); } } process.exit(c); };
 if (!port) { console.log("Chrome did not start"); kill(); process.exit(1); }
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { kill(); process.exit(5); });
 const tgt = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === "page");
@@ -54,6 +58,6 @@ const go = q => send("Page.navigate", {url: q || url}), reload = () => { seen.cl
 const guard = setTimeout(async () => { console.log(at(), "TIME IS OVER"); await Promise.race([sleep(6000), shot("end").then(stats)]); end(3); }, +o.time * 1000);
 const log = (...a) => console.log(at(), ...a);
 let body = ""; if (!process.stdin.isTTY) for await (const c of process.stdin) body += c;
-await go(); log("open", url);
+await go(); clearTimeout(start); log("open", url);
 try { await new (Object.getPrototypeOf(async () => {}).constructor)("log", "ev", "shot", "key", "raw", "mouse", "click", "move", "sleep", "until", "stats", "fps", "reload", "go", "send", "lines", body)(log, ev, shot, key, raw, mouse, click, move, sleep, until, stats, fps, reload, go, send, lines); } catch (e) { log("STEP ERROR", e); }
-clearTimeout(guard); await end(0);
+clearTimeout(guard); clearTimeout(hard); await end(0);
