@@ -7,26 +7,157 @@ const P := preload("res://src/house/furniture/utility_parts.gd")
 
 static func worktop(root: Node3D) -> void:
 	var k := Kit.new()
-	k.slab(Vector3(1.28, 0.04, 0.57), 0.012, Vector3(-0.31, 0.88, -4.695), P.mat(k, &"oak"), 0.004)
-	Kit.solid(root, Vector3(1.28, 0.04, 0.57), Vector3(-0.31, 0.88, -4.695), &"wood", Mats.color(&"oak"))
-	# Wall cleats carry the board while leaving the appliance service gap open.
+	var top := Vector3(-0.31, 0.88, -4.695)
+	var size := Vector3(1.28, 0.04, 0.57)
+	Kit.solid(root, size, top, &"wood", Mats.color(&"oak"))
+	# Five oil-finished boards running the length of the appliance pair.
+	for i in 5:
+		var tone := 0.935 + 0.055 * sin(i * 5.4)
+		var shade := Color(tone, tone * 0.978, tone * 0.916)
+		k.slab(Vector3(1.28, 0.04, 0.11385), 0.003, top + Vector3(0, 0, 0.114 * (i - 2)), P.mat(k, &"oak", shade), 0.0013)
+	# An eased edge, with a narrow contrasting fillet below the round-over.
+	k.box(Vector3(1.276, 0.002, 0.001), Vector3(-0.31, 0.87, -4.4103), P.mat(k, &"walnut"), 0.00035)
 	for x: float in [-0.89, 0.28]:
 		k.box(Vector3(0.038, 0.023, 0.51), Vector3(x, 0.8485, -4.715), P.mat(k, &"oak"))
-	for i in 7:
-		k.box(Vector3(0.015 + i * 0.003, 0.0003, 0.0007), Kit.put(-0.20 + i * 0.049, 0.9002, -4.49 - (i % 2) * 0.04, 11.0), P.mat(k, &"oak", Color(0.65, 0.66, 0.61)), 0)
-	k.build(root, "OiledWorktop")
+		for z: float in [-4.89, -4.496]:
+			k.cylinder(0.005, 0.002, Vector3(x, 0.8981, z), P.mat(k, &"birch", Color("b88a59")), 0.0003)
+	# Short nicks near the front. Leave the sorting area and landing clear.
+	for mark: Vector4 in [Vector4(-0.264, -4.48, 0.021, 19), Vector4(-0.263, -4.474, 0.012, 27),
+			Vector4(-0.293, -4.464, 0.018, 36), Vector4(0.145, -4.526, 0.019, -43)]:
+		k.box(Vector3(mark.z, 0.00018, 0.0006), Kit.put(mark.x, 0.90004, mark.y, mark.w), P.mat(k, &"oak", Color("937e63")), 0)
+	var mesh := k.build(root, "OiledWorktop")
+	if Kit.keep:
+		var shadow := Kit.new()
+		shadow.box(size, top, Mats.of(&"oak"), 0.0)
+		mesh.set_meta(&"kit", shadow)
 
 
 static func shelf(root: Node3D) -> void:
 	var k := Kit.new()
-	P.box(k, root, Vector3(1.26, 0.026, 0.26), Kit.put(-0.31, P.SHELF - 0.013, -4.85), &"painted_wood", Color(0.79, 0.83, 0.76))
+	var size := Vector3(1.26, 0.026, 0.26)
+	var centre := Vector3(-0.31, P.SHELF - 0.013, -4.85)
+	P.box(k, root, size, Transform3D(Basis.IDENTITY, centre), &"painted_wood", Color("ced8c1"))
+	# Painted lip, lower bead and a pinstripe echoing the basket binding.
+	k.box(Vector3(1.256, 0.017, 0.007), Vector3(-0.31, 1.563, -4.72), P.mat(k, &"painted_wood", Color("6a9187")), 0.002)
+	k.box(Vector3(1.248, 0.002, 0.001), Vector3(-0.31, 1.568, -4.7164), P.mat(k, &"painted_wood", P.WHITE), 0.0004)
+	var shade := Kit.new() if Kit.keep else null
+	if shade: shade.box(size, centre, Mats.of(&"painted_wood"), 0)
 	for x: float in [-0.80, 0.19]:
-		k.box(Vector3(0.022, 0.20, 0.014), Vector3(x, 1.45, -4.973), P.mat(k, &"black_metal"))
-		k.rod(Vector3(x, 1.35, -4.965), Vector3(x, 1.549, -4.735), 0.007, P.mat(k, &"black_metal"))
-		k.box(Vector3(0.022, 0.011, 0.23), Vector3(x, 1.545, -4.85), P.mat(k, &"black_metal"))
-		for y: float in [1.37, 1.52]:
-			k.sphere(Vector3(0.004, 0.004, 0.002), Vector3(x, y, -4.963), P.mat(k, &"brushed_metal"), 8)
-	k.build(root, "ShelfAndBrackets")
+		var dark := P.mat(k, &"black_metal", Color("91afa0"))
+		k.box(Vector3(0.033, 0.204, 0.012), Vector3(x, 1.452, -4.974), dark, 0.002)
+		k.box(Vector3(0.030, 0.012, 0.239), Vector3(x, 1.548, -4.861), dark, 0.002)
+		# A concave cast web broadens into both flanges, leaving open space below.
+		var brace := []
+		for i in 13:
+			var a := PI * 0.5 * i / 12.0
+			brace.append(Vector3(x, 1.38 + 0.165 * sin(a), -4.969 + 0.204 * (1.0 - cos(a))))
+		k.tube(brace, 0.007, Kit.HERE, dark, false, 0, 9)
+		var curl := []
+		for i in 25:
+			var a := 1.79 * PI * i / 24.0
+			var r := 0.028 - 0.019 * pow(i / 24.0, 2)
+			curl.append(Vector3(x, 1.518 + r * cos(a), -4.946 + r * sin(a)))
+		k.tube(curl, 0.004, Kit.HERE, dark, false, 1, 7)
+		k.sphere(0.0056, curl[-1], dark, 9)
+		for y: float in [1.368, 1.522]:
+			_screw(k, Vector3(x, y, -4.968), y * 286.0)
+		if shade:
+			shade.box(Vector3(0.033, 0.204, 0.012), Vector3(x, 1.452, -4.974), dark, 0)
+			shade.tube([brace[0], brace[4], brace[8], brace[12]], 0.007, Kit.HERE, dark, false, 0, 5)
+	var mesh := k.build(root, "ShelfAndBrackets")
+	if shade: mesh.set_meta(&"kit", shade)
+
+
+static func _screw(k: Kit, pos: Vector3, angle: float) -> void:
+	k.lathe([[0.005, -0.001], [0.005, 0.001], [0.0038, 0.002], [0, 0.002]],
+		Transform3D(P.OUT.basis, pos), P.mat(k, &"brass"), 0, 12)
+	k.box(Vector3(0.006, 0.00075, 0.0003), Kit.put(pos.x, pos.y, pos.z + 0.002, 0, 0, angle), P.mat(k, &"black_metal"), 0)
+
+
+# Each coil follows the same flare and corner radius as the rush body.
+# This stops the strands at the corners from sticking through the rim.
+static func _coil(k: Kit, h: float, offset: float, r: float, tint: Color) -> void:
+	# Start on the flat so the two end rings share the same tangent.
+	var path := [Vector3(0.245 + offset, h, 0)]
+	for p: Vector2 in Kit.round_rect(0.49 + 2 * offset, 0.38 + 2 * offset, 0.060 + offset, 7):
+		path.append(Vector3(p.x, h, p.y))
+	path.append(path[0])
+	k.tube(path, r, Kit.HERE, P.mat(k, &"birch", tint), false, 0, 8)
+
+
+static func _binding(k: Kit) -> void:
+	# A doubled rim lashed with pale cane. Even spacing along the long flats
+	# as well as the curves, with the join tucked under the inner lip.
+	var straw := Color("d19f72")
+	_coil(k, 0.018, 0.001, 0.004, Color("89603f"))
+	_coil(k, 0.026, 0.002, 0.002, straw)
+	_coil(k, 0.193, 0.017, 0.0022, straw)
+	_coil(k, 0.202, 0.018, 0.005, Color("3e7273"))
+	_coil(k, 0.211, 0.019, 0.0022, straw)
+	_coil(k, 0.219, 0.018, 0.0048, Color("a16a43"))
+	_coil(k, 0.226, 0.013, 0.008, straw)
+	var rope := P.mat(k, &"birch", Color("956741"))
+	var corners := Kit.round_rect(0.516, 0.406, 0.073, 5)
+	for i in corners.size():
+		var a: Vector2 = corners[i]
+		var b: Vector2 = corners[(i + 1) % corners.size()]
+		var count := maxi(1, roundi(a.distance_to(b) / 0.022))
+		var tangent := Vector3(b.x - a.x, 0, b.y - a.y).normalized()
+		var outward := Vector3.UP.cross(tangent)
+		for n in count:
+			var point := a.lerp(b, (n + 0.5) / count)
+			var origin := Vector3(point.x, 0.226, point.y)
+			var wrap := []
+			for j in 9:
+				var angle := -1.40 + j * 0.73
+				wrap.append(origin + outward * (0.009 * cos(angle)) + Vector3.UP * (0.009 * sin(angle)) + tangent * ((j - 4) * 0.00091))
+			k.tube(wrap, 0.00135, Kit.HERE, rope, false, 0, 5)
+
+
+static func _grip(k: Kit, side: float) -> void:
+	var x := 0.262 * side
+	# The two feet slip under the coloured band. Two curved arms carry a
+	# tightly wound grip, just below the 26.5 cm clearance above the counter.
+	var frame := P.mat(k, &"birch", Color("966444"))
+	for s: float in [-1, 1]:
+		k.tube([Vector3(0.251 * side, 0.174, 0.072 * s), Vector3(x, 0.204, 0.070 * s),
+			Vector3(x, 0.235, 0.065 * s), Vector3(x, 0.253, 0.052 * s),
+			Vector3(x, 0.256, 0.031 * s)], 0.005, Kit.HERE, frame, true, 0, 8)
+	# A pair of lashings passes over each foot and back into the weave.
+	var binding := P.mat(k, &"birch", Color("c49766"))
+	for s: float in [-1, 1]:
+		for j in 2:
+			var y := 0.185 + j * 0.0031
+			var wrap := []
+			for i in 9:
+				var a := i * PI / 8.0
+				wrap.append(Vector3((0.255 + 0.008 * sin(a)) * side, y + 0.001 * cos(a), s * 0.071 + 0.008 * cos(a)))
+			k.tube(wrap, 0.0015, Kit.HERE, binding, false, 0, 5)
+	var at := Kit.put(x, 0.256, -0.043) * P.OUT
+	k.tint = Color("966444")
+	k.lathe([[0, 0], [0.006, 0], [0.0068, 0.004], [0.006, 0.01], [0.006, 0.076],
+		[0.0068, 0.082], [0.006, 0.086], [0, 0.086]], at, frame, 0.0, 12)
+	var twist := []
+	for i in 201:
+		var angle := i * TAU / 10.0
+		twist.append(Vector3(0.00625 * cos(angle), 0.006 + i * 0.00037, 0.00625 * sin(angle)))
+	k.tube(twist, 0.0019, at, P.mat(k, &"birch", Color("d3a772")), false, 0, 5)
+
+
+static func _basket_shade(b: Sled) -> void:
+	# Sled moves separately from the room. Keep the hollow shadow with it
+	# instead of casting each wrap and each thread of the towels.
+	var shade := Kit.new()
+	var mat := Mats.of(&"wicker")
+	KitchenParts.loft(shade, Vector2(0.49, 0.38), 0.060, [[-0.012, 0], [0.019, 0.229],
+		[0.004, 0.229], [-0.014, 0.060]], Kit.HERE, mat, 0.0, 3, true)
+	for side: float in [-1, 1]:
+		var x := side * 0.262
+		shade.tube([Vector3(x, 0.222, -0.065), Vector3(x, 0.256, -0.049), Vector3(x, 0.256, 0.049),
+			Vector3(x, 0.222, 0.065)], 0.006, Kit.HERE, mat, false, 0, 5)
+	var mesh := shade.build(b, "BasketShadow", Kit.HERE, false)
+	mesh.mesh.surface_set_material(0, null)
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
 static func basket(root: Node3D) -> void:
@@ -34,6 +165,8 @@ static func basket(root: Node3D) -> void:
 	b.add_to_group("warm_basket")
 	b.set_meta("scratch", true)
 	b.set_meta("warm", true)
+	# Sled.hollow mounts the moving contacts directly on the rigid body.
+	b.set_meta("surf", &"wood")
 	b.half = Vector2(0.245, 0.19)
 	b.deck = 0.053
 	b.rim = 0.225
@@ -41,26 +174,18 @@ static func basket(root: Node3D) -> void:
 	b.words = "Curl up on the warm towels"
 	b.hollow(Vector2(0.255, 0.20), 0.225)
 	var k := Kit.new()
-	# Low, sloping weave leaves a 46 x 35 cm opening for a curled-up cat.
-	KitchenParts.loft(k, Vector2(0.49, 0.38), 0.060, [[-0.025, 0], [0, 0.012], [0.020, 0.225], [0.013, 0.232], [0.004, 0.226], [-0.012, 0.025], [-0.035, 0.018]], Kit.HERE, P.mat(k, &"wicker"), 0.002, 6, true)
-	for i in 13:
-		var y := 0.025 + i * 0.0155
-		var path: Array[Vector3] = []
-		for q: Vector2 in Kit.round_rect(0.49 + y * 0.16, 0.38 + y * 0.16, 0.063, 5):
-			path.append(Vector3(q.x, y + 0.0015 * sin(q.x * 80), q.y))
-		path.append(path[0])
-		k.tube(path, 0.0025, Kit.HERE, P.mat(k, &"wicker", Color(1.12, 1.05, 0.89)), false, 0, 6)
-	var outline := Kit.round_rect(0.50, 0.39, 0.063, 7)
-	for i in outline.size():
-		var q: Vector2 = outline[i]
-		k.rod(Vector3(q.x * 0.90, 0.020, q.y * 0.90), Vector3(q.x * 1.06, 0.229, q.y * 1.06), 0.0025, P.mat(k, &"wicker", Color(0.87, 0.90, 0.93)))
-	for sign_: float in [-1.0, 1.0]:
-		k.tube([Vector3(sign_ * 0.265, 0.19, -0.064), Vector3(sign_ * 0.265, 0.255, -0.050), Vector3(sign_ * 0.265, 0.260, 0.045), Vector3(sign_ * 0.265, 0.19, 0.064)], 0.005, Kit.HERE, P.mat(k, &"wicker"), true, 0, 8)
+	KitchenParts.loft(k, Vector2(0.49, 0.38), 0.060, [[-0.025, 0], [-0.008, 0.003], [0, 0.012],
+		[0.020, 0.225], [0.013, 0.228], [0.004, 0.226], [-0.012, 0.025], [-0.035, 0.018]],
+		Kit.HERE, P.mat(k, &"wicker", Color(1.17, 1.19, 1.14)), 0.002, 7, true)
+	_binding(k)
+	k.slab(Vector3(0.444, 0.009, 0.334), 0.035, Vector3(0, 0.0045, 0), P.mat(k, &"birch", Color("936039")), 0.001)
+	for side: float in [-1, 1]: _grip(k, side)
 	# A shallow soft nest, not a basket filled to the rim, keeps the inside usable.
 	k.pillow(Vector3(0.43, 0.035, 0.31), Vector3(0, 0.0355, 0), P.mat(k, &"terry", Color(0.85, 0.79, 0.66)), 0.002)
 	UtilityCloth.towel(k, Kit.put(-0.10, 0.058, -0.035, -12), Vector2(0.19, 0.24), Color(0.72, 0.78, 0.73))
 	UtilityCloth.towel(k, Kit.put(0.07, 0.057, 0.02, 8), Vector2(0.18, 0.23), Color(0.91, 0.87, 0.77))
-	k.build(b, "WovenLaundryBasket")
+	k.build(b, "WovenLaundryBasket", Kit.HERE, false)
+	_basket_shade(b)
 	b.solid(Vector3(0.46, 0.053, 0.35), Kit.put(0, 0.0265, 0), &"fabric", Mats.color(&"terry"))
 	for sign_: float in [-1.0, 1.0]:
 		b.solid(Vector3(0.018, 0.195, 0.40), Kit.put(sign_ * 0.250, 0.1275, 0), &"wood", Mats.color(&"wicker"))
@@ -112,15 +237,72 @@ static func boiler(root: Node3D) -> void:
 	var f := Kit.put(-1.28, 1.24, -4.82)
 	k.slab(Vector3(0.38, 0.30, 0.60), 0.04, f * Kit.put(0, 0.36, 0, 0, 90), P.mat(k, &"gloss", P.WHITE), 0.012)
 	Kit.solid(root, Vector3(0.38, 0.60, 0.30), f * Kit.put(0, 0.36, 0), &"metal", Mats.color(&"gloss", P.WHITE))
-	k.box(Vector3(0.30, 0.07, 0.007), f * Kit.put(0, 0.13, 0.152), P.mat(k, &"plastic", P.DARK))
-	k.lathe([[0, 0], [0.023, 0], [0.023, 0.006], [0, 0.006]], f * Kit.put(-0.06, 0.13, 0.158) * P.OUT, P.mat(k, &"gloss", P.WHITE), 0.001, 24)
-	k.rod(Vector3(-1.34, 1.37, -4.652), Vector3(-1.332, 1.382, -4.652), 0.001, P.mat(k, &"plastic", P.DARK))
-	for i in 9:
-		k.box(Vector3(0.002, 0.016, 0.002), Vector3(-1.27 + i * 0.014, 1.37, -4.665), P.mat(k, &"plastic", P.DARK), 0)
-	for x: float in [-1.46, -1.16]:
-		k.tube([Vector3(x, 0.14, -4.96), Vector3(x, 1.10, -4.96), Vector3(x, 1.19, -4.945), Vector3(x, 1.30, -4.945)], 0.009, Kit.HERE, P.mat(k, &"copper"), true)
-		for y: float in [0.22, 0.75, 1.12]:
-			k.box(Vector3(0.031, 0.012, 0.020), Vector3(x, y, -4.973), P.mat(k, &"plastic", P.WHITE))
-		k.cylinder(0.014, 0.022, Vector3(x, 0.42, -4.96), P.mat(k, &"brass"))
-		k.rod(Vector3(x - 0.023, 0.44, -4.937), Vector3(x + 0.023, 0.44, -4.937), 0.004, P.mat(k, &"plastic", Color(0.50, 0.22, 0.17)))
-	k.build(root, "BoilerAndServicePipes")
+	var panel := Kit.put(-1.28, 1.37, -4.67)
+	k.slab(Vector3(0.325, 0.008, 0.092), 0.018, panel * Kit.put(0, 0, 0.001) * P.OUT, P.mat(k, &"gloss", Color("b9bdb5")), 0.002)
+	k.slab(Vector3(0.312, 0.006, 0.080), 0.013, panel * Kit.put(0, 0, 0.005) * P.OUT, P.mat(k, &"plastic", Color("343933")), 0.001)
+	for side: float in [-1, 1]:
+		_screw(k, Vector3(-1.28 + side * 0.142, 1.37, -4.662), side * 17)
+	# Louvres sit below the fold and cast a fine lip shadow.
+	for i in 16:
+		var x := -1.28 + 0.016 * (i - 7.5)
+		k.box(Vector3(0.006, 0.029, 0.001), Vector3(x, 1.815, -4.6699), P.mat(k, &"black_metal"), 0.0004)
+		k.box(Vector3(0.006, 0.032, 0.003), Kit.put(x - 0.0025, 1.815, -4.669, 14), P.mat(k, &"gloss", P.WHITE), 0.001)
+	k.box(Vector3(0.364, 0.0012, 0.001), Vector3(-1.28, 1.445, -4.6699), P.mat(k, &"gloss", Color("777972")), 0)
+	_gauge(k, panel * Kit.put(-0.080, 0, 0.007))
+	var dial := panel * Kit.put(0.079, 0, 0.007)
+	k.lathe([[0.023, 0], [0.024, 0.003], [0.022, 0.006], [0.022, 0.012],
+		[0.019, 0.014], [0, 0.014]], dial * P.OUT, P.mat(k, &"plastic", P.WHITE), 0.0006, 28)
+	k.box(Vector3(0.002, 0.014, 0.001), dial * Kit.put(-0.005, 0.01, 0.014, 0, 0, 26), P.mat(k, &"plastic", P.DARK), 0)
+	for i in 13:
+		k.box(Vector3(0.0011, 0.004 if i % 3 == 0 else 0.002, 0.0006), dial * Kit.put(0, 0, 0, 0, 0, i * 22 - 132) * Kit.put(0, 0.029, 0.001), P.mat(k, &"plastic", P.WHITE), 0)
+	for i in 2:
+		var led := panel * Kit.put(-0.009 + 0.018 * i, 0, 0.008)
+		k.cylinder(0.0046, 0.0015, led * P.OUT, P.mat(k, &"brushed_metal"), 0.0004)
+		k.sphere(Vector3(0.0034, 0.0034, 0.002), led * Kit.put(0, 0, 0.001), P.mat(k, &"gloss", Color("87b385") if i == 0 else Color("80513c")), 10)
+	for x: float in [-1.46, -1.16]: _pipe(k, x)
+	var mesh := k.build(root, "BoilerAndServicePipes")
+	if Kit.keep:
+		var shade := Kit.new()
+		shade.box(Vector3(0.38, 0.60, 0.30), f * Kit.put(0, 0.36, 0), Mats.of(&"gloss"), 0)
+		for x: float in [-1.46, -1.16]:
+			shade.box(Vector3(0.018, 1.16, 0.018), Vector3(x, 0.72, -4.96), Mats.of(&"copper"), 0)
+		mesh.set_meta(&"kit", shade)
+
+
+static func _gauge(k: Kit, at: Transform3D) -> void:
+	k.lathe([[0.029, 0], [0.030, 0.004], [0.030, 0.007], [0.028, 0.009],
+		[0.025, 0.009], [0.024, 0.005]], at * P.OUT, P.mat(k, &"brushed_metal"), 0.00045, 28)
+	k.cylinder(0.026, 0.004, at * Kit.put(0, 0, 0.001) * P.OUT, P.mat(k, &"plastic", Color("eee9d8")), 0)
+	for i in 25:
+		var pos := at * Kit.put(0, 0, 0.0053, 0, 0, 132 - i * 11)
+		k.box(Vector3(0.0008, 0.002 + (0.002 if i % 4 == 0 else 0.0), 0.00035), pos * Kit.put(0, 0.021, 0), P.mat(k, &"plastic", Color("b53120") if i >= 20 else P.DARK), 0)
+	var needle := at * Kit.put(0, 0, 0.006, 0, 0, 27)
+	k.box(Vector3(0.0013, 0.023, 0.0007), needle * Kit.put(0, 0.006, 0), P.mat(k, &"plastic", Color("9b3029")), 0)
+	k.cylinder(0.0025, 0.002, at * Kit.put(0, 0, 0.0054) * P.OUT, P.mat(k, &"black_metal"), 0)
+	k.cylinder(0.025, 0.0009, at * Kit.put(0, 0, 0.0078) * P.OUT, P.mat(k, &"glass"), 0)
+
+
+static func _pipe(k: Kit, x: float) -> void:
+	var right := x > -1.3
+	# The copper elbows turn into the wall at the bottom and reach the
+	# actual underside of the case behind the rolled corners at the top.
+	var foot := Vector3(x, 0.14, -4.96)
+	var inset := 0.0 if right else 0.023
+	k.tube([Vector3(x, 0.14, -4.987), foot, foot + Vector3(0, 0.025, 0),
+		Vector3(x, 1.10, -4.96), Vector3(x + inset, 1.19, -4.945), Vector3(x + inset, 1.30, -4.945)],
+		0.009, Kit.HERE, P.mat(k, &"copper"), false, 0, 12)
+	for y: float in [0.22, 0.75, 1.093]:
+		k.box(Vector3(0.038, 0.016, 0.012), Vector3(x, y, -4.974), P.mat(k, &"gloss", P.WHITE), 0.002)
+		k.cylinder(0.0115, 0.012, Vector3(x, y - 0.006, -4.96), P.mat(k, &"gloss", P.WHITE), 0.001)
+		_screw(k, Vector3(x + 0.014, y, -4.968), 31.0)
+	var brass := P.mat(k, &"brass")
+	k.cylinder(0.015, 0.021, Vector3(x + inset, 1.281, -4.945), brass, 0.002)
+	k.cylinder(0.012, 0.033, Vector3(x, 0.422, -4.96), brass, 0.002)
+	for y: float in [0.414, 0.452, 1.269]:
+		k.lathe([[0.012, 0], [0.016, 0.002], [0.016, 0.01], [0.012, 0.012]],
+			Vector3(x + (inset if y > 1.0 else 0.0), y, -4.96 if y < 1.0 else -4.945), brass, 0, 6)
+	var valve := Kit.put(x, 0.438, -4.960)
+	k.cylinder(0.008, 0.021, valve * P.OUT, brass, 0.001)
+	k.box(Vector3(0.045, 0.010, 0.007), valve * Kit.put(0, 0, 0.021, 0, 0, -8 if right else 7),
+		P.mat(k, &"plastic", Color("993623") if right else Color("456f82")), 0.002)
+	_screw(k, Vector3(x, 0.438, -4.9355), -25.0)

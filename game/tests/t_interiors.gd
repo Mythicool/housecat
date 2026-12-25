@@ -275,9 +275,76 @@ const VIEWS := {
 	"bobbin": [Vector3(5.813, 0.613, -0.287), Vector3(6.05, 0.629, -0.579), 31.0],
 	"clip": [Vector3(2.278, 0.515, -4.625), Vector3(2.64, 0.567, -4.35), 43.0],
 	"bracket": [Vector3(0.859, 1.213, -3.171), Vector3(0.526, 1.148, -3.062), 35.0],
+	"linenpress": [Vector3(4.68, 0.34, 2.4), Vector3(3.05, 1, 2.59), 66.0],
+	"wardpull": [Vector3(3.809, 1.231, 2.873), Vector3(3.233, 1.128, 2.571), 43.0],
+	"cornice": [Vector3(3.65, 1.84, 1.585), Vector3(3.058, 2.116, 1.836), 37.0],
+	"wardfeet": [Vector3(3.69, 0.095, 3.03), Vector3(3, 0.13, 3.29), 36.0],
+	"knuckle": [Vector3(3.39, 0.465, 1.859), Vector3(3.102, 0.391, 1.728), 31.0],
+	"wardrobe": [Vector3(4.342, 0.938, 2.488), Vector3(2.77, 1.06, 2.54), 65.0],
+	"shirts": [Vector3(3.79, 1.28, 2.32), Vector3(2.84, 1.23, 2.57), 52.0],
+	"hanger": [Vector3(3.31, 1.6, 2.28), Vector3(2.78, 1.69, 2.64), 38.0],
+	"hatboxes": [Vector3(3.88, 2.42, 2.97), Vector3(2.8, 2.3, 2.65), 39.0],
+	"valet": [Vector3(5.42, 0.37, 3.24), Vector3(5.94, 0.55, 4), 55.0],
+	"denim": [Vector3(5.8, 0.41, 3.48), Vector3(5.98, 0.42, 3.82), 45.0],
+	"jumper": [Vector3(5.45, 1.06, 3.72), Vector3(5.89, 0.79, 4.15), 50.0],
+	"screen": [Vector3(4.79, 1.088, -4.099), Vector3(5.04, 1.142, -4.734), 47.0],
+	"webcam": [Vector3(5.117, 1.394, -4.621), Vector3(5.04, 1.364, -4.735), 38.0],
+	"underlip": [Vector3(5.371, 0.91, -4.55), Vector3(5.211, 1.003, -4.737), 41.0],
+	"monitorarm": [Vector3(5.35, 1.26, -4.978), Vector3(5.135, 1.175, -4.823), 49.0],
+	"clamp": [Vector3(5.354, 0.828, -4.933), Vector3(5.15, 0.78, -4.88), 42.0],
+	"dock": [Vector3(4.98, 0.827, -4.564), Vector3(5.09, 0.77, -4.74), 41.0],
+	"typeface": [Vector3(4.903, 0.956, -4.084), Vector3(5.01, 0.77, -4.325), 47.0],
+	"pointer": [Vector3(5.438, 0.864, -4.205), Vector3(5.32, 0.78, -4.33), 40.0],
+	"laptop": [Vector3(4.57, 0.92, -4.31), Vector3(4.34, 0.797, -4.539), 52.0],
+	"anglepoise": [Vector3(5.725, 0.964, -4.136), Vector3(5.505, 0.985, -4.783), 50.0],
+	"reflector": [Vector3(5.37, 0.939, -4.651), Vector3(5.435, 1.15, -4.78), 40.0],
+	"switchgear": [Vector3(5.41, 0.839, -4.61), Vector3(5.508, 0.79, -4.76), 38.0],
+	"pivotarm": [Vector3(5.672, 1.059, -4.633), Vector3(5.577, 1.015, -4.78), 44.0],
+	"utility": [Vector3(-0.158, 0.299, -3.192), Vector3(-0.366, 0.722, -4.586), 68.0],
+	"laundry": [Vector3(-0.51, 0.28, -3.58), Vector3(-0.3, 0.42, -4.48), 54.0],
+	"washer": [Vector3(-0.31, 0.26, -3.99), Vector3(-0.49, 0.42, -4.455), 53.0],
+	"dryer": [Vector3(0.235, 0.53, -4.01), Vector3(0.02, 0.42, -4.455), 52.0],
+	"programme": [Vector3(-0.46, 0.716, -4.16), Vector3(-0.66, 0.758, -4.46), 36.0],
+	"timedry": [Vector3(0.068, 0.805, -4.142), Vector3(-0.005, 0.76, -4.46), 37.0],
+	"service": [Vector3(-0.68, 0.095, -4.143), Vector3(-0.425, 0.107, -4.475), 42.0],
+	"drum": [Vector3(-0.386, 0.403, -4.04), Vector3(-0.49, 0.438, -4.72), 54.0],
+	"doorpin": [Vector3(-0.5, 0.46, -4.28), Vector3(-0.655, 0.43, -4.455), 37.0],
+	"tumble": [Vector3(0.111, 0.441, -4.155), Vector3(0.02, 0.426, -4.73), 58.0],
+	"airing": [Vector3(-0.46, 1.89, -3.465), Vector3(-0.18, 2.19, -4.08), 51.0],
+	"airpeg": [Vector3(-0.45, 2.452, -3.884), Vector3(-0.55, 2.355, -4.08), 42.0],
+	"socks": [Vector3(-0.33, 2.55, -3.97), Vector3(-0.412, 2.349, -4.31), 43.0],
+	"sorting": [Vector3(-0.094, 1.115, -3.643), Vector3(-0.35, 1.05, -4.622), 49.0],
+	"hamper": [Vector3(-0.151, 1.054, -4.024), Vector3(-0.57, 1.045, -4.664), 45.0],
+	"braid": [Vector3(-0.06, 1.17, -4.529), Vector3(-0.296, 1.095, -4.654), 39.0],
+	"osier": [Vector3(-0.812, 0.984, -4.254), Vector3(-0.67, 0.998, -4.491), 38.0],
+	"washcloth": [Vector3(-0.28, 1.41, -4.23), Vector3(-0.57, 1.017, -4.664), 45.0],
+	"sundries": [Vector3(-0.513, 1.462, -3.943), Vector3(-0.323, 1.67, -4.84), 47.0],
+	"wallbrace": [Vector3(-0.543, 1.294, -4.401), Vector3(-0.8, 1.476, -4.812), 37.0],
+	"buttonbox": [Vector3(-0.054, 1.121, -4.348), Vector3(-0.197, 0.916, -4.609), 33.0],
+	"hotwater": [Vector3(-1.026, 1.474, -4.342), Vector3(-1.272, 1.559, -4.793), 84.0],
+	"pressure": [Vector3(-1.115, 1.457, -4.324), Vector3(-1.276, 1.371, -4.66), 36.0],
+	"pipes": [Vector3(-1.005, 0.785, -4.327), Vector3(-1.313, 0.847, -4.944), 48.0],
+	"stopcock": [Vector3(-1.016, 0.519, -4.606), Vector3(-1.16, 0.437, -4.946), 31.0],
+	"bobble": [Vector3(-0.212, 1.287, -4.322), Vector3(-0.377, 1.121, -4.49), 35.0],
+	"plank": [Vector3(0.223, 0.895, -4.121), Vector3(0.116, 0.882, -4.428), 38.0],
+	"shelfpin": [Vector3(-0.237, 1.431, -4.503), Vector3(0.037, 1.574, -4.73), 36.0],
+	"lines": [Vector3(-1.157, 2.018, -3.624), Vector3(-0.59, 2.357, -4.08), 45.0],
+	"mouth": [Vector3(0.283, 0.487, -4.283), Vector3(0.171, 0.438, -4.464), 36.0],
+	"thumb": [Vector3(5.239, 0.869, -4.225), Vector3(5.158, 0.78, -4.369), 33.0],
+	"lapcover": [Vector3(4.692, 1.032, -4.247), Vector3(4.34, 0.785, -4.555), 46.0],
+	"tucked": [Vector3(-0.242, 1.048, -3.322), Vector3(-0.554, 1.146, -4.755), 71.0],
+	"basketend": [Vector3(-0.027, 1.22, -4.416), Vector3(-0.306, 1.109, -4.676), 35.0],
+	"shutoff": [Vector3(-1.032, 1.089, -4.446), Vector3(-1.302, 1.293, -4.907), 52.0],
+	"hemline": [Vector3(-0.194, 1.743, -3.824), Vector3(-0.395, 1.964, -4.076), 38.0],
 }
 
 const OPEN_LEAVES := {
+	"wardrobe": ["Bedroom/Wardrobe/WardrobeLeft", "Bedroom/Wardrobe/WardrobeRight"],
+	"shirts": ["Bedroom/Wardrobe/WardrobeLeft", "Bedroom/Wardrobe/WardrobeRight"],
+	"hanger": ["Bedroom/Wardrobe/WardrobeLeft", "Bedroom/Wardrobe/WardrobeRight"],
+	"drum": ["Utility/Washer/WasherDoor"],
+	"doorpin": ["Utility/Washer/WasherDoor"],
+	"tumble": ["Utility/Dryer/DryerDoor"],
 	"bowl": ["Bath/ToiletLid"],
 	"drawer": ["Hall/Console/ConsoleDrawer"],
 	"dovetail": ["Bedroom/Dresser/BedroomDrawer3"],
@@ -564,6 +631,9 @@ func _check_room_lights(views: PackedStringArray) -> void:
 		var right: bool = h >= 20.4 and h < 23.1 or h >= 6.7 and h < 7.5 or World.human != null and World.human.get(&"bed_lamp") == true
 		await _check_glow(&"bed_left", "Lamp", 1.0 if left else 0.0)
 		await _check_glow(&"bed_right", "Lamp", 1.0 if right else 0.0)
+	if views.has("anglepoise"):
+		var desk_level := 0.8 if h >= 8.7 and h < 12.4 else (1.0 if h >= 14.6 and h < 18.0 else 0.0)
+		await _check_glow(&"desk", "Anglepoise", desk_level)
 	if views.has("opal"):
 		var level := 1.0 if h >= 7.7 and h < 8.5 else (0.45 if h >= 16.1 and h < 22.5 else 0.0)
 		await _check_glow(&"bath_mirror", "OpalGlobes", level)
@@ -571,6 +641,24 @@ func _check_room_lights(views: PackedStringArray) -> void:
 
 func _check_surfaces(views: PackedStringArray) -> void:
 	_check_landings(views)
+	if views.has("wardrobe"):
+		_landing(Vector3(3.005, 2.19, 2.55), "wardrobe cornice")
+	if views.has("valet"):
+		_landing(Vector3(5.94, 0.457, 4.03), "bedroom chair")
+	if views.has("typeface"):
+		_landing(Vector3(5.01, OfficeParts.TOP + 0.022, -4.325), "keyboard")
+		_landing(Vector3(5.32, OfficeParts.TOP + 0.038, -4.33), "mouse")
+	if views.has("anglepoise"):
+		_landing(Vector3(5.52, OfficeParts.TOP + 0.024, -4.78), "task lamp base")
+	if views.has("utility") or views.has("hamper"):
+		_landing(Vector3(-0.085, UtilityParts.TOP, -4.518), "laundry counter")
+		_landing(Vector3(0.118, UtilityParts.SHELF, -4.865), "utility shelf")
+		var basket := get_tree().get_first_node_in_group(&"warm_basket") as Sled
+		if expect(basket != null, "the laundry basket is still movable"):
+			expect(basket.get_meta("warm", false) and basket.get_meta("scratch", false), "warm towels and scratchable rushes")
+			expect(is_equal_approx(basket.deck, 0.053) and is_equal_approx(basket.rim, 0.225), "the basket retains its climb height")
+			var shade := basket.get_node_or_null("BasketShadow") as MeshInstance3D
+			expect(shade != null and shade.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, "the hollow shadow follows the basket")
 	if views.has("nightstand") or views.has("bedside"):
 		_landing(Vector3(3.40, BedroomParts.LEFT_TOP, -0.35), "oak bedside table")
 		_landing(Vector3(5.99, BedroomParts.RIGHT_TOP, -0.345), "painted bedside table")
@@ -643,10 +731,18 @@ func _casts(cells: Array[MeshInstance3D], a: Vector3, b: Vector3) -> bool:
 
 func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 	if room == "Bedroom":
+		expect(_casts(cells, Vector3(2.56, 0.63, 2.65), Vector3(2.45, 0.63, 2.65)), "the wardrobe back casts a shadow")
+		expect(not _casts(cells, Vector3(3.13, 0.06, 2.65), Vector3(2.45, 0.06, 2.65)), "light reaches between wardrobe feet")
 		for centre: Vector3 in [BedroomParts.LEFT, BedroomParts.RIGHT]:
 			expect(_casts(cells, centre + Vector3(0.09, 0.60, 0.12), centre + Vector3(0.09, 0.48, 0.12)), "bedside top casts a shadow at %s" % centre)
 			expect(not _casts(cells, centre + Vector3(0.06, 0.11, 0.30), centre + Vector3(0.06, 0.11, -0.30)), "space under the shelf stays open at %s" % centre)
+	if room == "Utility":
+		expect(_casts(cells, Vector3(-0.085, 0.91, -4.518), Vector3(-0.085, 0.85, -4.518)), "the worktop casts a shadow")
+		for x: float in [-0.49, 0.02]:
+			expect(not _casts(cells, Vector3(x, 0.427, -4.448), Vector3(x, 0.427, -4.80)), "light enters the drum at %.2f" % x)
+			expect(_casts(cells, Vector3(x, 0.427, -4.80), Vector3(x, 0.427, -4.985)), "the drum back blocks light at %.2f" % x)
 	if room == "Office":
+		expect(_casts(cells, Vector3(5.13, 1.145, -4.71), Vector3(5.13, 1.145, -4.79)), "the monitor casts a shadow")
 		expect(_casts(cells, Vector3(4.65, 0.80, -4.24), Vector3(4.65, 0.70, -4.24)), "the desk casts a shadow")
 		expect(not _casts(cells, Vector3(4.81, 0.30, -4.18), Vector3(4.81, 0.30, -4.90)), "light reaches under the desk")
 	if room == "Bath":
@@ -689,7 +785,7 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 ## Count the actual room cells after the static meshes have been batched.
 ## Each triangle is counted once here, before culling and the lamps' passes.
 func _geometry() -> void:
-	for room in ["Kitchen", "Living", "Hall", "Bedroom", "Office", "Bath"]:
+	for room in ["Kitchen", "Living", "Hall", "Bedroom", "Office", "Bath", "Utility"]:
 		var cells: Array[MeshInstance3D] = []
 		var faces := 0
 		var largest: Array[Array] = []
@@ -734,13 +830,24 @@ func go() -> void:
 			var v: Array = VIEWS[id]
 			var path: String = OPEN_DOORS.get(id, "")
 			if not path.is_empty(): await _appliance(path, true)
-			for leaf: String in OPEN_LEAVES.get(id, []): await _position_leaf(leaf, true)
+			var original := {}
+			for leaf: String in OPEN_LEAVES.get(id, []):
+				original[leaf] = (World.house.get_node(leaf) as Leaf).amount
+				await _position_leaf(leaf, true)
+			if id == "lapcover": await _position_leaf("Office/OfficePiece1/LaptopLid", false)
 			look(v[0], v[1], v[2])
 			await wait(24)
 			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
+			if id == "anglepoise" and is_equal_approx(float(h), 17.0):
+				# Sample the bare wall on the right of the articulated arm, above
+				# and below the shade. A flipped projector lights the ceiling.
+				var column := roundi(frame.get_width() * 0.70)
+				var upper := frame.get_pixel(column, roundi(frame.get_height() * 0.11)).get_luminance()
+				var lower := frame.get_pixel(column, roundi(frame.get_height() * 0.53)).get_luminance()
+				expect(lower > upper, "the desk lamp throws its light downwards")
 			if id == "tissue" and PaperRoll.now != null:
 				# The exposed side of the strip used to face into the wall.
 				# Compare it to the roll, so the check adapts to the time of day.
@@ -748,13 +855,17 @@ func go() -> void:
 				var roll := frame.get_pixel(x, roundi(frame.get_height() * 0.20)).get_luminance()
 				var strip := frame.get_pixel(x, roundi(frame.get_height() * 0.37)).get_luminance()
 				expect(strip > 0.60 * roll, "the loose paper receives the bathroom light")
-			for leaf: String in OPEN_LEAVES.get(id, []): await _position_leaf(leaf, false)
+			if id == "lapcover": await _position_leaf("Office/OfficePiece1/LaptopLid", true)
+			for leaf: String in original:
+				await _position_leaf(leaf, false)
+				# The left wardrobe door normally rests a little open.
+				if original[leaf] > 0.001: (World.house.get_node(leaf) as Leaf).place(original[leaf])
 			if not path.is_empty(): await _appliance(path, false)
 			expect(frame.save_jpg(dir.path_join(prefix + id + ".jpg"), 0.95) == OK, prefix + id)
 			frame.resize(480, 480 * frame.get_height() / frame.get_width(), Image.INTERPOLATE_LANCZOS)
 			expect(_has_detail(frame), prefix + id + " has visible contrast")
 			tiles.append(frame)
-			if World.args.has("measure") and id in ["living", "kitchen", "bed", "office", "basin"]:
+			if World.args.has("measure") and id in ["living", "kitchen", "bed", "office", "basin", "utility"]:
 				await perf(prefix + id, 2.0)
 		paste(prefix + "sheet", tiles, 2)
 	# A moving lid can dislodge the loose props. Exercise it only after

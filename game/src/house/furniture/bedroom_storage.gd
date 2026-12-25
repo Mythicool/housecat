@@ -9,39 +9,81 @@ static func wardrobe(root: Node3D) -> void:
 	var f := Kit.put(2.48, 0, 3.40, 90)
 	var k := Kit.new()
 	k.frame = f
+	var shade := _shadow(f)
+	var paint := Mats.of(&"painted_wood")
 	for x: float in [0.016, 1.684]:
-		P.block(root, k, Vector3(0.032, 2.01, 0.60), Kit.put(x, 1.135, 0.30), &"painted_wood", P.PAINT)
+		var side := signf(x - 0.85)
+		var board := Kit.put(x, 1.135, 0.30)
+		P.block(root, k, Vector3(0.032, 2.01, 0.60), board, &"painted_wood", P.PAINT)
+		if shade: shade.box(Vector3(0.032, 2.01, 0.60), board, paint, 0.0)
+		# A fine bead on each exposed end, and a lip behind the hinge knuckles.
+		var end := Kit.put(x + side * 0.016, 1.135, 0.30, side * 90)
+		k.trim([[0.014, -0.001], [0.012, 0.004], [0.004, 0.004], [0, 0.007],
+				[-0.003, 0.007], [-0.008, -0.001]], _frame(end, 0.245, 0.948),
+				end.basis.z, P.m(k, &"painted_wood", P.PAINT.lightened(0.05)), true, 0.0)
+		k.box(Vector3(0.020, 1.955, 0.023), Vector3(x + side * 0.004, 1.135, 0.609),
+				P.m(k, &"painted_wood", P.PAINT), 0.002)
+		for y: float in [0.20, 1.72]:
+			k.extrude(Kit.round_rect(0.017, 0.054, 0.0), 0.006, Vector3(x - side * 0.002, y + 0.167, 0.620),
+					P.m(k, &"brass", Color("b99878")), 0.001)
 	P.block(root, k, Vector3(1.636, 1.98, 0.012), Kit.put(0.85, 1.13, 0.006), &"birch")
+	if shade: shade.box(Vector3(1.636, 1.98, 0.012), Vector3(0.85, 1.13, 0.006), paint, 0.0)
 	for y: float in [0.14, 0.41, 1.87, 2.13]:
-		P.shelf(root, k, Vector3(1.70 if y > 2.0 else 1.636, 0.028, 0.60 if y > 2.0 else 0.56), Kit.put(0.85, y, 0.30), &"painted_wood", P.PAINT)
+		var size := Vector3(1.70 if y > 2.0 else 1.636, 0.028, 0.60 if y > 2.0 else 0.56)
+		if y > 2.0:
+			k.box(Vector3(1.636, 0.035, 0.596), Vector3(0.85, y + 0.0035, 0.30),
+					P.m(k, &"painted_wood", P.PAINT), 0.001)
+			Kit.solid(root, size, f * Kit.put(0.85, y, 0.30), Mats.surf(&"painted_wood"), Mats.color(&"painted_wood", P.PAINT))
+		else:
+			P.shelf(root, k, size, Kit.put(0.85, y, 0.30), &"painted_wood", P.PAINT)
+		if shade: shade.box(size, Vector3(0.85, y, 0.30), paint, 0.0)
+		if y < 2.0:
+			# Flush lipping on the front, with a cleat closing the gap at the back.
+			for z: float in [0.016, 0.584]:
+				k.extrude(Kit.round_rect(1.636, 0.026, 0.0), 0.010, Vector3(0.85, y, z),
+						P.m(k, &"painted_wood", P.PAINT.darkened(0.08)), 0.0015)
 	for x: float in [0.07, 1.63]:
 		for z: float in [0.07, 0.53]:
-			P.leg(root, k, x, z, 0.13, &"birch")
-	# Separate shelves and feet leave a real dark recess at floor level.
+			k.lathe([[0.016, 0], [0.017, 0.008], [0.019, 0.011], [0.019, 0.016],
+					[0.015, 0.020], [0.022, 0.072], [0.020, 0.081], [0.024, 0.095],
+					[0.024, 0.102]], Vector3(x, 0, z), P.m(k, &"birch", Color("cab098")), 0.0, 12)
+			k.extrude(Kit.round_rect(0.054, 0.028, 0.0), 0.054, Vector3(x, 0.115, z),
+					P.m(k, &"painted_wood", P.PAINT), 0.002)
+			if shade: shade.box(Vector3(0.042, 0.13, 0.042), Vector3(x, 0.065, z), paint, 0.0)
+			Kit.solid(root, Vector3(0.044, 0.13, 0.044), f * Kit.put(x, 0.065, z), &"wood", Mats.color(&"birch"))
+	# The cornice seats the top on the upper shelf without projecting above the landing.
 	P.block(root, k, Vector3(1.70, 0.040, 0.65), Kit.put(0.85, 2.17, 0.30), &"painted_wood", P.PAINT)
+	if shade: shade.box(Vector3(1.70, 0.046, 0.65), Vector3(0.85, 2.167, 0.30), paint, 0.0)
+	var edge := [Vector3(0.005, 0, 0.598), Vector3(1.695, 0, 0.598),
+			Vector3(1.695, 0, 0.002), Vector3(0.005, 0, 0.002)]
+	k.trim([[0.001, 2.118], [0.006, 2.121], [0.006, 2.127], [0.004, 2.13],
+			[0.006, 2.137], [0.009, 2.142], [0.012, 2.144], [0.012, 2.151], [-0.008, 2.151]],
+			edge, Vector3.UP, P.m(k, &"painted_wood", P.PAINT.darkened(0.06)), true, 0.0)
+	k.box(Vector3(1.67, 0.027, 0.033), Vector3(0.85, 0.141, 0.605),
+			P.m(k, &"painted_wood", P.PAINT), 0.003)
 	k.rod(Vector3(0.045, 1.72, 0.30), Vector3(1.655, 1.72, 0.30), 0.013, P.m(k, &"brass"), 1)
-	for x: float in [0.04, 1.66]:
-		k.box(Vector3(0.018, 0.065, 0.045), Vector3(x, 1.72, 0.30), P.m(k, &"brass"))
-	_clothes(k)
-	k.build(root, "WardrobeCarcassClothes")
+	if shade: shade.box(Vector3(1.636, 0.026, 0.026), Vector3(0.85, 1.72, 0.30), paint, 0.0)
+	for x: float in [0.031, 1.669]:
+		var mount := Kit.put(x, 1.72, 0.30, 0, 0, signf(x - 0.85) * 90)
+		k.lathe([[0.033, 0], [0.032, 0.005], [0.025, 0.007], [0.018, 0.011],
+				[0.018, 0.023], [0.013, 0.024]], mount, P.m(k, &"brass", Color("dbbb8c")), 0.0, 14)
+	_clothes(k, shade)
+	_finish(k, shade, root, "WardrobeCarcassClothes")
 	for i: int in 2:
 		var left := i == 0
 		var hx := 0.027 if left else 1.673
 		var sign_x := 1.0 if left else -1.0
 		var door := Leaf.hinge(root, "WardrobeLeft" if left else "WardrobeRight", f * Kit.put(hx, 0.167, 0.625), Vector3.UP, -100.0 if left else 100.0, 10.0)
 		k = Kit.new()
+		shade = _shadow()
 		var cx := sign_x * 0.4065
-		k.box(Vector3(0.813, 1.94, 0.024), Vector3(cx, 0.97, -0.012), P.m(k, &"painted_wood", P.PAINT), 0.003)
-		# Raised edging and a recessed centre read clearly in grazing window light.
-		for x: float in [cx - 0.364, cx + 0.364]:
-			k.box(Vector3(0.060, 1.88, 0.012), Vector3(x, 0.97, 0.003), P.m(k, &"painted_wood", P.PAINT))
-		for y: float in [0.065, 0.97, 1.875]:
-			k.box(Vector3(0.73, 0.060, 0.012), Vector3(cx, y, 0.003), P.m(k, &"painted_wood", P.PAINT))
 		var handle_x := sign_x * 0.739
-		KitchenParts.bar(k, Vector3(handle_x, 0.90, 0.010), Vector3(handle_x, 1.04, 0.010), 0.028, 0.0045, P.m(k, &"brass"))
-		for y: float in [0.20, 1.72]:
-			k.cylinder(0.0065, 0.06, Vector3(0, y, -0.002), P.m(k, &"brass"))
-		k.build(door, "PanelAndHandle")
+		_panels(k, cx, handle_x)
+		_grip(k, handle_x)
+		if shade:
+			shade.box(Vector3(0.813, 1.94, 0.030), Vector3(cx, 0.97, -0.009), paint, 0.0)
+			shade.box(Vector3(0.012, 0.154, 0.012), Vector3(handle_x, 0.97, 0.037), paint, 0.0)
+		_finish(k, shade, door, "PanelAndHandle")
 		door.solid(Vector3(0.813, 1.94, 0.036), Vector3(cx, 0.97, -0.006), &"wood", Mats.color(&"painted_wood", P.PAINT))
 		door.handle = Vector3(handle_x, 0.97, 0.038)
 		door.latch = 0.16
@@ -51,44 +93,215 @@ static func wardrobe(root: Node3D) -> void:
 	_hatboxes(root, f)
 
 
-static func _clothes(k: Kit) -> void:
-	var colors: Array[Color] = [Color(0.83, 0.81, 0.73), P.BLUE, Color(0.36, 0.40, 0.32), Color(0.65, 0.40, 0.33), Color(0.29, 0.31, 0.35), P.CREAM, Color(0.52, 0.49, 0.43)]
+static func _panels(k: Kit, cx: float, handle_x: float) -> void:
+	var side := signf(cx)
+	var paint := P.m(k, &"painted_wood", P.PAINT)
+	k.box(Vector3(0.813, 1.94, 0.024), Vector3(cx, 0.97, -0.012), paint, 0.003)
+	# End the rails between the stiles. The two mitred beads sit in their rebates.
+	for x: float in [cx - 0.359, cx + 0.359]:
+		k.extrude(Kit.round_rect(0.072, 1.924, 0.0), 0.011, Vector3(x, 0.97, 0.0035), paint, 0.0018, true)
+	for y: float in [0.054, 0.970, 1.886]:
+		k.extrude(Kit.round_rect(0.646, 0.092, 0.0), 0.011, Vector3(cx, y, 0.0035), paint, 0.0018)
+	for y: float in [0.512, 1.428]:
+		var frame := _frame(Kit.put(cx, y, 0), 0.323, 0.412)
+		k.trim([[0.002, 0.006], [-0.001, 0.009], [-0.005, 0.010], [-0.008, 0.009],
+				[-0.011, 0.004], [-0.018, 0.002], [-0.023, 0.004], [-0.025, 0.004], [-0.029, -0.001]],
+				frame, Vector3.BACK, P.m(k, &"painted_wood", P.PAINT.darkened(0.06)), true, 0.0)
+		k.trim([[-0.006, -0.023], [-0.003, -0.027], [0, -0.027], [0.004, -0.023]],
+				frame, Vector3.BACK, paint, true, 0.0)
+	for y: float in [0.20, 1.72]:
+		var brass := P.m(k, &"brass", Color("b99878"))
+		k.extrude(Kit.round_rect(0.021, 0.064, 0.004, 2), 0.004, Vector3(side * 0.010, y, 0.001), brass, 0.0006)
+		k.lathe([[0, -0.038], [0.007, -0.035], [0.007, -0.030], [0.006, -0.028],
+				[0.006, -0.011], [0.005, -0.010], [0.006, -0.009], [0.006, 0.009],
+				[0.005, 0.010], [0.006, 0.011], [0.006, 0.029], [0.008, 0.032], [0.007, 0.035], [0, 0.038]],
+				Vector3(0, y, -0.002), brass, 0.0, 10)
+	# Little slivers rubbed through the paint on the latch stile and kick rail.
+	for j in 7:
+		var x := handle_x + side * (0.044 + 0.004 * sin(j * 4.2)) if j < 4 else cx + side * (0.300 - j * 0.084)
+		var y: float = [0.887, 0.925, 0.966, 1.034, 0.012, 0.017, 0.013][j] + 0.001 * sin(j + cx)
+		var w := 0.010 + 0.006 * sin(2.2 * j + side)
+		k.extrude([[-w, 0], [-0.004, -0.001], [0.002, -0.0016], [w, 0], [0.001, 0.0005]],
+				0.0008, Kit.put(x, y, 0.009, 0, 0, 87 if j < 4 else 3),
+				P.m(k, &"painted_wood", Color("b59b7c")), 0.0001)
+
+
+static func _grip(k: Kit, x: float) -> void:
+	var brass := P.m(k, &"brass", Color("d5b590"))
+	for y: float in [0.900, 1.040]:
+		var at := Kit.put(x, y, 0.008, 0, 90)
+		k.lathe([[0.016, 0], [0.017, 0.003], [0.015, 0.005], [0.012, 0.005], [0.009, 0.008],
+				[0.005, 0.011], [0.005, 0.022], [0.007, 0.025], [0.007, 0.030]],
+				at, brass, 0.0, 16)
+		k.lathe([[0.008, 0], [0.008, 0.003], [0, 0.005]], Kit.put(x, y, -0.023, 0, -90), brass, 0.0, 10)
+	k.lathe([[0, -0.082], [0.007, -0.080], [0.009, -0.076], [0.009, -0.065], [0.006, -0.060],
+			[0.007, -0.054], [0.006, -0.051], [0.006, 0.051], [0.007, 0.054], [0.006, 0.060],
+			[0.009, 0.065], [0.009, 0.076], [0.007, 0.080], [0, 0.082]], Vector3(x, 0.970, 0.038),
+			P.m(k, &"brass"), 0.0, 14)
+
+
+static func _clothes(k: Kit, shade: Kit) -> void:
+	var colors: Array[Color] = [Color("d6ccbb"), P.BLUE, Color("636953"), Color("ae7058"),
+			Color("414958"), P.CREAM, Color("807a6b")]
+	var rail := k.frame
 	for i: int in 7:
-		var x := 0.23 + i * 0.20
-		var length := 0.83 + 0.08 * sin(i * 2.1)
-		# Hangers span the cabinet depth; their hooks actually meet the rail.
-		k.tube([Vector3(x, 1.665, 0.30), Vector3(x, 1.73, 0.29), Vector3(x, 1.745, 0.31), Vector3(x, 1.72, 0.323)], 0.0026, Kit.HERE, P.m(k, &"brass"), true, 0, 6)
-		k.tube([Vector3(x, 1.665, 0.30), Vector3(x, 1.54, 0.105), Vector3(x, 1.54, 0.495), Vector3(x, 1.665, 0.30)], 0.006, Kit.HERE, P.m(k, &"birch"), false, 1, 6)
-		var mat := P.m(k, &"linen", colors[i])
-		for side: float in [-1.0, 1.0]:
-			k.sheet(18, 22, func(u: float, v: float) -> Vector3:
-				var breadth := lerpf(0.37, 0.42, smoothstep(0.0, 0.25, v))
-				var z := 0.30 + (u - 0.5) * breadth
-				var folds := sin(u * TAU * 3.0 + 0.5 * i) * (0.007 + v * 0.008)
-				return Vector3(x + side * (0.022 + folds), 1.56 - v * length - 0.018 * cos(u * TAU), z), Kit.HERE, mat, Vector2(0.42, length), 0.002)
-	# Folded knits on the upper shelf leave enough room for a cat beside them.
+		var x: float = [0.214, 0.386, 0.535, 0.816, 0.992, 1.263, 1.434][i]
+		var length: float = [0.756, 0.855, 0.704, 0.927, 0.785, 0.723, 0.878][i]
+		var turn: float = [4, -2, -4, 5, 1, -3, 2][i]
+		k.frame = rail * Kit.put(x, 0, 0.30, turn)
+		if shade: shade.frame = k.frame
+		_hanger(k)
+		_shirt(k, shade, i, colors[i], length)
+	k.frame = rail
+	if shade: shade.frame = rail
+	# Soft rolled edges on the stack leave the rest of the shelf for a cat.
 	for i: int in 3:
-		k.pillow(Vector3(0.39, 0.045, 0.39), Vector3(1.28, 1.909 + i * 0.040, 0.30), P.m(k, &"knit", colors[i]), 0.001, 0.018, 0.7)
+		var at := Kit.put(1.28 + 0.008 * sin(i * 3.8), 1.905 + i * 0.040, 0.30, 2.5 * cos(4.3 * i))
+		var w := 0.389 - 0.011 * i
+		for side: float in [-1.0, 1.0]:
+			var layer := at * Kit.put(0.003 * side, 0.010 * side, -0.002 * side, 0, -90)
+			k.extrude(Kit.round_rect(w, 0.377, 0.018, 3), 0.023, layer,
+					P.m(k, &"knit", colors[i].darkened(0.04 - 0.04 * side)), 0.008)
+		if shade: shade.box(Vector3(w, 0.041, 0.38), at, Mats.of(&"knit"), 0.0)
+
+
+static func _hanger(k: Kit) -> void:
+	# The inside of the hook rests on the 26 mm brass rail.
+	var hook := [Vector3(0, 1.640, 0), Vector3(0, 1.678, 0), Vector3(0, 1.689, -0.004),
+			Vector3(0, 1.699, -0.013), Vector3(0, 1.710, -0.017)]
+	for j in 11:
+		var a := PI * j * 0.1
+		hook.append(Vector3(0, 1.72 + 0.0154 * sin(a), -0.017 * cos(a)))
+	hook.append(Vector3(0, 1.711, 0.017))
+	k.tube(hook, 0.0026, Kit.HERE, P.m(k, &"brass"), false, 0, 6)
+	k.sphere(0.0036, hook[-1], P.m(k, &"brass"), 6)
+	# Drop the bow inside the sloping shoulder below the open collar.
+	var bridge := []
+	for j in 11:
+		var z := (j - 5) * 0.031
+		bridge.append(Vector3(0, 1.644 - 0.126 * pow(absf(z) / 0.155, 1.54), z))
+	k.tube(bridge, [0.006, 0.009, 0.007, 0.007, 0.010, 0.012, 0.010, 0.007, 0.007, 0.009, 0.006],
+			Kit.HERE, P.m(k, &"birch"), false, 0, 7)
+
+
+static func _shirt(k: Kit, shade: Kit, i: int, color: Color, length: float) -> void:
+	var buttoned := i != 2 and i != 5
+	var mat := &"linen" if buttoned else &"knit"
+	var phase := 1.83 * i
+	var width := 0.175 + 0.012 * sin(phase)
+	# Beginning at the button band, a single tube turns around both sides.
+	# The first ring lies on the wooden bow and falls away at the throat.
+	var body := func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var neck := smoothstep(0.0, 0.092, v)
+		var wide := lerpf(0.064, width + 0.021 * v, neck)
+		var wave := sin(6.0 * a + phase + v) + 0.46 * cos(9.0 * a - 2.8 * v)
+		var depth := 0.038 + (0.005 + v * 0.008) * wave + 0.007 * sin(PI * v * 2.0)
+		var x := depth * cos(a) + 0.010 * sin(phase + 2.7 * v) * v
+		var z := -wide * sin(a) + 0.008 * sin(3.5 * v + phase) * v
+		var y := 1.652 - v * length - absf(sin(a)) * (0.020 + 0.013 * neck)
+		y -= (1.0 - neck) * maxf(0, cos(a)) * (0.053 if buttoned else 0.035)
+		y += v * (0.018 * sin(3 * a + phase) + 0.005 * wave)
+		return Vector3(x, y, z)
+	k.sheet(20, 12, body, Kit.HERE, P.m(k, mat, color), Vector2(0.79, length), 0.002)
+	if shade: shade.sheet(10, 6, body, Kit.HERE, Mats.of(mat))
+	var hem := []
+	var collar := []
+	for j in 21:
+		hem.append(body.call(j / 20.0, 1.0))
+		collar.append(body.call(j / 20.0, 0.0))
+	k.tube(hem, 0.0027, Kit.HERE, P.m(k, mat, color.darkened(0.15)), false, 0, 4)
+	if buttoned:
+		var lapel := func(u: float, v: float) -> Vector3:
+			var a := TAU * u
+			var p: Vector3 = body.call(u, 0.0)
+			var point := maxf(0.0, 1.0 - absf(cos(a) - 0.81) * 6.0)
+			p.y += 0.023 * sin(PI * v) - (0.015 + 0.031 * point) * v
+			p.z -= sin(a) * 0.046 * v
+			p.x += cos(a) * 0.022 * v
+			return p
+		k.sheet(20, 3, lapel, Kit.HERE, P.m(k, mat, color.lightened(0.08)), Vector2(0.40, 0.05), 0.002)
+		var strip := func(u: float, v: float) -> Vector3:
+			var p: Vector3 = body.call(0.0, v)
+			return p + Vector3(0.002, 0, (0.5 - u) * 0.020)
+		k.sheet(1, 12, strip, Kit.HERE, P.m(k, mat, color.darkened(0.10)), Vector2(0.020, length))
+		for j in range(2, 11, 2):
+			var p: Vector3 = body.call(0.0, j / 12.0)
+			k.lathe([[0.006, 0], [0.005, 0.004], [0, 0.004]], Kit.put(p.x, p.y, p.z, 0, 0, -90),
+					P.m(k, &"birch", Color("f3e7cd")), 0, 8)
+	else:
+		k.tube(collar, 0.007, Kit.HERE, P.m(k, mat, color.darkened(0.20)), false, 0, 6)
+	for side: float in [-1.0, 1.0]:
+		_sleeve(k, shade, i, side, color, mat, width)
+
+
+static func _sleeve(k: Kit, shade: Kit, i: int, side: float, color: Color, mat: StringName, width: float) -> void:
+	var length: float = [0.46, 0.61, 0.25, 0.55, 0.595, 0.32, 0.56][i]
+	length += 0.012 * side * cos(1.4 * i)
+	var sleeve := func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var arm := smoothstep(0.0, 0.32, v)
+		var fold := sin(3.0 * a + 9.0 * v + i) * 0.005 + sin(21.0 * v + i) * 0.003
+		var r := (0.050 - 0.016 * v + fold) * lerpf(0.26, 1.0, smoothstep(0.0, 0.20, v))
+		var x := cos(a) * r + 0.018 * sin(3.2 * v + i) * v
+		var y := 1.583 - length * v + 0.006 * sin(a + i) * v
+		var z := side * (width - 0.062 + 0.084 * arm + 0.014 * v) - r * sin(a)
+		return Vector3(x, y, z)
+	k.sheet(12, 10, sleeve, Kit.HERE, P.m(k, mat, color), Vector2(0.265, length))
+	if shade: shade.sheet(6, 5, sleeve, Kit.HERE, Mats.of(mat))
+	# Turn the cuff back into its dark lining. This closes the bottom even at paw height.
+	var turn := func(u: float, v: float) -> Vector3:
+		var p: Vector3 = sleeve.call(u, 1.0)
+		var start: Vector3 = sleeve.call(u, 0.9)
+		var inset := smoothstep(0.40, 1.0, v)
+		var d := Vector3(cos(TAU * u), 0, -sin(TAU * u))
+		var turnup := p.lerp(start, 0.65 * absf(2.0 * v - 1.0))
+		return turnup + d * (0.002 - 0.009 * inset) - Vector3.UP * 0.003
+	k.sheet(12, 4, turn, Kit.HERE, P.m(k, mat, color.darkened(0.10)), Vector2(0.22, 0.056))
+	var inside := func(u: float, v: float) -> Vector3:
+		var p: Vector3 = turn.call(u, 1.0)
+		var centre: Vector3 = sleeve.call(0.0, 1.0) + sleeve.call(0.5, 1.0)
+		return p.lerp(centre * 0.5 + Vector3.UP * 0.076, v * 0.99)
+	k.sheet(12, 1, inside, Kit.HERE, P.m(k, mat, color.darkened(0.61)), Vector2(0.2, 0.05))
 
 
 static func _hatboxes(root: Node3D, f: Transform3D) -> void:
 	var k := Kit.new()
 	k.frame = f
+	var shade := _shadow(f)
 	for i: int in 2:
 		var x := 0.34 + i * 0.82
 		var radius := 0.23 - i * 0.025
 		var bottom := 2.19
 		var height := 0.21 + i * 0.045
 		var tint := P.CREAM if i == 0 else P.BLUE
-		k.cylinder(radius, height, Vector3(x, bottom, 0.30), P.m(k, &"linen", tint), 0.003)
-		k.cylinder(radius + 0.009, 0.024, Vector3(x, bottom + height, 0.30), P.m(k, &"linen", tint * Color(0.91, 0.91, 0.91)), 0.003)
+		var at := Kit.put(x, bottom, 0.30, -12 + i * 21)
+		var rim := radius + 0.009
+		k.lathe([[radius - 0.003, 0], [radius, 0.002], [radius, height + 0.002]],
+				at, P.m(k, &"linen", tint), 0.0, 48)
+		k.lathe([[radius - 0.002, height], [rim - 0.002, height], [rim, height + 0.002],
+				[rim, height + 0.020], [rim - 0.003, height + 0.024], [0, height + 0.024]],
+				at, P.m(k, &"linen", tint.darkened(0.12)), 0.0, 48)
+		# Bound edges and a card tucked behind the rolled lip of the label holder.
+		for y: float in [0.008, height - 0.020]:
+			k.lathe([[radius + 0.0005, y], [radius + 0.0005, y + 0.006]],
+					at, P.m(k, &"linen", tint.darkened(0.24)), 0.0, 48)
+		var label := at * Kit.put(0, height * 0.62, radius - 0.005)
+		k.extrude(Kit.round_rect(0.089, 0.040, 0.005, 2), 0.012, label, P.m(k, &"brass", Color("c2a481")), 0.001)
+		k.extrude(Kit.round_rect(0.063, 0.027, 0.0), 0.002, label * Kit.put(0, 0, 0.006),
+				P.m(k, &"linen", P.CREAM), 0.0004)
+		for side: float in [-1.0, 1.0]:
+			k.lathe([[0.003, 0], [0.003, 0.002], [0, 0.003]], label * Kit.put(side * 0.038, 0, 0.005, 0, 90),
+					P.m(k, &"brass"), 0.0, 8)
+		if shade:
+			shade.lathe([[radius, 0], [rim, height + 0.024], [0, height + 0.024]], at,
+					Mats.of(&"linen"), 0.0, 16)
 		# Layered boxes approximate the circular landing without blocking the surrounding top.
 		for strip: int in 5:
 			var px := (strip - 2) * radius * 0.36
 			var depth := 2.0 * sqrt(radius * radius - pow(absf(px) + radius * 0.18, 2.0))
 			Kit.solid(root, Vector3(radius * 0.36, height + 0.024, depth), f * Kit.put(x + px, bottom + (height + 0.024) * 0.5, 0.30), &"fabric", Mats.color(&"linen", tint))
-		k.box(Vector3(0.07, 0.028, 0.003), Vector3(x, bottom + height * 0.5, 0.30 + radius), P.m(k, &"brass"), 0.001)
-	k.build(root, "HatBoxes")
+	_finish(k, shade, root, "HatBoxes")
 
 
 # The shadow passes keep the open box of each drawer and the space under

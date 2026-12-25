@@ -135,28 +135,218 @@ static func chair(root: Node3D) -> void:
 	var k := Kit.new()
 	var f := Kit.put(5.94, 0, 4.03, -12)
 	k.frame = f
+	var shade := _table_shadow(f)
+	var walnut := Mats.of(&"walnut")
 	P.shelf(root, k, Vector3(0.46, 0.032, 0.45), Kit.put(0, 0.441, 0), &"walnut")
+	if shade: shade.box(Vector3(0.46, 0.032, 0.45), Vector3(0, 0.441, 0), walnut, 0.0)
 	for x: float in [-0.185, 0.185]:
 		for z: float in [-0.17, 0.17]:
-			P.leg(root, k, x, z, 0.425, &"walnut")
+			var foot := Kit.put(x, 0, z)
+			k.lathe([[0.016, 0], [0.017, 0.007], [0.017, 0.012], [0.015, 0.016],
+					[0.020, 0.159], [0.021, 0.168], [0.021, 0.193], [0.019, 0.198],
+					[0.024, 0.374], [0.022, 0.380], [0.024, 0.386], [0.024, 0.426]],
+					foot, P.m(k, &"walnut"), 0, 10)
+			if shade: shade.tube([Vector3.ZERO, Vector3.UP * 0.425], [0.016, 0.024], foot, walnut, false, 0, 7)
+			Kit.solid(root, Vector3(0.044, 0.425, 0.044), f * Kit.put(x, 0.2125, z), &"wood", Mats.color(&"walnut"))
 		P.block(root, k, Vector3(0.028, 0.51, 0.028), Kit.put(x, 0.685, 0.184), &"walnut")
 		k.rod(Vector3(x, 0.18, -0.17), Vector3(x, 0.18, 0.17), 0.011, P.m(k, &"walnut"))
+		k.extrude(Kit.round_rect(0.312, 0.034, 0.0), 0.017, Kit.put(x, 0.409, 0, 90), P.m(k, &"walnut"), 0.002)
+		if shade:
+			shade.box(Vector3(0.028, 0.51, 0.028), Vector3(x, 0.685, 0.184), walnut, 0.0)
+			shade.box(Vector3(0.021, 0.021, 0.34), Vector3(x, 0.18, 0), walnut, 0.0)
+			shade.box(Vector3(0.017, 0.034, 0.312), Vector3(x, 0.409, 0), walnut, 0.0)
+	for z: float in [-0.17, 0.17]:
+		k.extrude(Kit.round_rect(0.34, 0.034, 0.0), 0.017, Vector3(0, 0.409, z), P.m(k, &"walnut"), 0.002)
+		if shade: shade.box(Vector3(0.34, 0.034, 0.017), Vector3(0, 0.409, z), walnut, 0.0)
 	for y: float in [0.69, 0.88]:
 		P.block(root, k, Vector3(0.39, 0.060, 0.025), Kit.put(0, y, 0.184), &"walnut")
-	# Jeans and a wool cardigan are continuous draped fabric, not floating flattened boxes.
-	for i: int in 2:
-		k.pillow(Vector3(0.36 - i * 0.025, 0.048, 0.33), Kit.put(0.014 * i, 0.481 + i * 0.040, -0.025, i * 11.0 - 7), P.m(k, &"cotton", P.BLUE if i == 0 else P.CREAM), 0.001, 0.018, 0.7)
-	for leg: int in 2:
-		k.sheet(16, 24, func(u: float, v: float) -> Vector3:
-			return Vector3(-0.11 + leg * 0.19 + (u - 0.5) * 0.16, 0.484 - v * 0.31 + 0.008 * sin(u * TAU * 2.0), -0.233 - 0.026 * sin(v * PI) + 0.012 * sin(u * TAU * 2.0 + v * 4.0)), Kit.HERE, P.m(k, &"cotton", P.BLUE), Vector2(0.16, 0.32), 0.007)
-	k.sheet(22, 32, func(u: float, v: float) -> Vector3:
-		var s := v * 0.83 - 0.40
-		var a := clampf(s / 0.065, 0.0, 1.0) * PI
-		var hang := maxf(-s, s - 0.065)
-		return Vector3((u - 0.5) * 0.39, 0.919 + 0.022 * sin(a) - hang, 0.184 - 0.025 * cos(a) + 0.012 * sin(u * TAU * 3.0) * smoothstep(0, 0.2, hang)), Kit.HERE, P.m(k, &"knit", P.WOOL), Vector2(0.40, 0.83), 0.008)
-	k.build(root, "ChairAndAbandonedClothes")
+		if shade: shade.box(Vector3(0.39, 0.060, 0.025), Vector3(0, y, 0.184), walnut, 0.0)
+	for side: float in [-1.0, 1.0]:
+		_jeans(k, shade, side)
+	_folded_shirt(k, shade)
+	_cardigan(k, shade)
+	var chair_mesh := k.build(root, "ChairAndAbandonedClothes")
+	if shade: chair_mesh.set_meta(&"kit", shade)
 	Kit.solid(root, Vector3(0.36, 0.12, 0.33), f * Kit.put(0, 0.50, -0.02), &"fabric", Mats.color(&"cotton", P.CREAM))
 	root.set_meta("scratch", true)
+
+
+static func _jeans(k: Kit, shade: Kit, side: float) -> void:
+	# The same folded leg crosses the seat, wraps its front corner, then
+	# hangs freely. Each row gives the height, depth and bend angle.
+	var bend := [Vector3(0.475, 0.125, 0), Vector3(0.475, 0.085, 0),
+			Vector3(0.475, 0.006, 0), Vector3(0.475, -0.074, 0), Vector3(0.475, -0.160, 0),
+			Vector3(0.476, -0.206, 0), Vector3(0.475, -0.224, 12), Vector3(0.471, -0.237, 34),
+			Vector3(0.463, -0.247, 58), Vector3(0.451, -0.252, 78), Vector3(0.435, -0.254, 90),
+			Vector3(0.408, -0.255, 90), Vector3(0.373, -0.257, 90), Vector3(0.335, -0.259, 90),
+			Vector3(0.299, -0.260, 90), Vector3(0.254, -0.257, 90), Vector3(0.210, -0.251, 90),
+			Vector3(0.187, -0.248, 90), Vector3(0.178, -0.247, 90)]
+	var leg := func(u: float, v: float) -> Vector3:
+		var row: Vector3 = bend[roundi(v * 18.0)]
+		var n := Vector3(0, cos(deg_to_rad(row.z)), -sin(deg_to_rad(row.z)))
+		var a := TAU * u
+		var drop := smoothstep(0.32, 0.95, v)
+		var flare := 0.093 - 0.019 * drop + 0.002 * cos(v * 12.0 + side)
+		var mid := side * (0.088 + drop * 0.012) - 0.010 * drop + side * sin(6.0 * v) * 0.004
+		var x := -sin(a)
+		var crease := 0.008 * sin(7.7 * x + 4.3 * v + side) + 0.003 * cos(14.2 * x - 5.0 * v)
+		var lift := (0.018 - 0.006 * drop) * cos(a) + (0.16 + 0.84 * drop) * crease
+		var y := row.x + drop * (0.011 * side + 0.008 * x + 0.003 * sin(a * 3.0 + side))
+		return Vector3(mid + x * flare, y, row.y + drop * side * 0.005) + n * lift
+	k.sheet(28, 18, leg, Kit.HERE, P.m(k, &"cotton", P.BLUE), Vector2(0.38, 0.67))
+	if shade: shade.sheet(8, 9, leg, Kit.HERE, Mats.of(&"cotton"))
+	# Rolled selvedge and gold topstitching follow the sampled denim exactly.
+	for seam: int in [6, 22]:
+		var line := []
+		for j in range(3, 19): line.append(leg.call(seam / 28.0, j / 18.0))
+		k.tube(line, 0.002, Kit.HERE, P.m(k, &"cotton", P.BLUE.darkened(0.26)), false, 0, 5)
+		var thread := []
+		for p: Vector3 in line: thread.append(p + Vector3.FORWARD * 0.0018)
+		k.tube(thread, 0.00065, Kit.HERE, P.m(k, &"cotton", Color("bf9563")), false, 0, 4)
+	var cuff := func(u: float, v: float) -> Vector3:
+		var bottom: Vector3 = leg.call(u, 1.0)
+		var top: Vector3 = leg.call(u, 16.0 / 18.0)
+		var out := Vector3(-sin(TAU * u), 0, -cos(TAU * u))
+		var a := v * PI
+		return bottom.lerp(top, absf(2.0 * v - 1.0)) + 0.003 * (out * cos(a) - Vector3.UP * sin(a))
+	k.sheet(28, 4, cuff, Kit.HERE, P.m(k, &"cotton", P.BLUE.lightened(0.23)), Vector2(0.34, 0.072))
+	var rim := []
+	for j in 29: rim.append(cuff.call(j / 28.0, 0.0))
+	k.tube(rim, 0.0017, Kit.HERE, P.m(k, &"cotton", P.BLUE.lightened(0.12)), false, 0, 4)
+	# A dark fold inside the opening stops daylight passing straight through the trousers.
+	var inner := func(u: float, v: float) -> Vector3:
+		var p: Vector3 = cuff.call(u, 1.0)
+		var q: Vector3 = cuff.call(fposmod(0.5 - u, 1.0), 1.0)
+		return p.lerp(q, 0.49 * v) + Vector3.UP * (0.033 * v)
+	k.sheet(28, 1, inner, Kit.HERE, P.m(k, &"cotton", P.BLUE.darkened(0.58)), Vector2(0.34, 0.04))
+
+
+static func _folded_shirt(k: Kit, shade: Kit) -> void:
+	# The waistband sits behind the fold, joining the two open ends of the jeans.
+	k.extrude(Kit.round_rect(0.374, 0.049, 0.016, 3), 0.041, Kit.put(0, 0.477, 0.106, 0, -90),
+			P.m(k, &"cotton", P.BLUE.darkened(0.09)), 0.009)
+	var fold := Kit.put(0.012, 0.490, -0.036, 4)
+	k.extrude(Kit.round_rect(0.331, 0.295, 0.028, 4), 0.027, fold * Kit.put(0, 0.012, 0, -2, -90),
+			P.m(k, &"cotton", P.CREAM.darkened(0.09)), 0.011)
+	# Concentrate the cloth rows at the rolled edges. The flatter underside
+	# carries the second fold all the way out to the corners of the first.
+	var chest := func(u: float, v: float) -> Vector3:
+		var x := sin((u - 0.5) * PI)
+		var a := v * TAU
+		var z := -signf(cos(a)) * pow(absf(cos(a)), 0.70)
+		var soft := pow(maxf(0.0, 1.0 - pow(x, 8)), 0.32)
+		var wave := 0.002 * sin(7.0 * x + 2.1 * z) + 0.001 * sin(9.1 * z - 3.7 * x)
+		var y := 0.034 + wave + 0.015 * signf(sin(a)) * pow(absf(sin(a)), 0.57) * soft
+		return Vector3(x * (0.164 - 0.012 * pow(z, 8)), y, z * (0.137 + 0.011 * soft))
+	var surface := k._grid(20, 18, chest, k.frame * fold, P.m(k, &"cotton", P.CREAM),
+			k._offset(), Vector2(0.33, 0.62), false)
+	if shade: shade.box(Vector3(0.334, 0.051, 0.30), fold * Kit.put(0, 0.025, 0), Mats.of(&"cotton"), 0.0)
+	# Ribbed neck and short button band follow the surface of the chest.
+	var top := func(x: float, z: float) -> Vector3:
+		var v := acos(-signf(z) * pow(absf(z), 1.0 / 0.70)) / TAU
+		var p := _on_cloth(surface[0], 20, 18, asin(x) / PI + 0.5, v)
+		return p + Vector3.UP * 0.0009
+	var neck := func(u: float, v: float) -> Vector3:
+		var x := sin(TAU * u) * (0.42 - v * 0.075)
+		var z := 0.47 - cos(TAU * u) * (0.38 - v * 0.08)
+		var p: Vector3 = top.call(x, z)
+		return p + Vector3.UP * (0.006 * sin(PI * v))
+	k.sheet(28, 4, neck, fold, P.m(k, &"knit", P.CREAM.darkened(0.07)), Vector2(0.40, 0.021))
+	var facing := func(u: float, v: float) -> Vector3:
+		var x := sin(TAU * u) * 0.345 * (1.0 - 0.999 * v)
+		var z := 0.47 - cos(TAU * u) * 0.30 * (1.0 - 0.999 * v)
+		return top.call(x, z)
+	k.sheet(28, 4, facing, fold, P.m(k, &"cotton", P.CREAM.darkened(0.26)), Vector2(0.34, 0.052))
+	var band := func(u: float, v: float) -> Vector3:
+		return top.call(0.15 * (0.5 - u), 0.12 - v * 0.72)
+	k.sheet(2, 9, band, fold, P.m(k, &"cotton", P.CREAM.darkened(0.10)), Vector2(0.024, 0.108), 0.002)
+	for j in 3:
+		var button: Vector3 = band.call(0.5, 0.20 + j * 0.32)
+		k.lathe([[0.006, -0.001], [0.006, 0.002], [0.004, 0.003], [0, 0.002]], fold * Transform3D(Basis.IDENTITY, button),
+				P.m(k, &"walnut", Color("ccaa7c")), 0, 10)
+
+
+# Interpolate the same two triangles that Kit emits for each cloth cell.
+# Trim and fasteners can then follow even the low points of a crease.
+static func _on_cloth(points: PackedVector3Array, cols: int, rows: int, u: float, v: float) -> Vector3:
+	var x := clampf(u, 0, 1) * cols
+	var y := clampf(v, 0, 1) * rows
+	var col := mini(cols - 1, floori(x))
+	var row := mini(rows - 1, floori(y))
+	var base := row * (cols + 1) + col
+	x -= col
+	y -= row
+	var corner := points[base + 1] if x > y else points[base + cols + 1]
+	return points[base] * (1.0 - maxf(x, y)) + points[base + cols + 2] * minf(x, y) + corner * absf(x - y)
+
+
+static func _cardigan(k: Kit, shade: Kit) -> void:
+	var cloth := PackedVector3Array()
+	var drape := func(u: float, v: float) -> Vector3:
+		var across := 2.0 * u - 1.0
+		var fall := maxf(0.0, absf(v - 0.50) - 0.125) / 0.375
+		var a := smoothstep(0.375, 0.625, v) * PI
+		var x := across * (0.186 - 0.023 * fall) + 0.011 * sin(v * 7.2)
+		var lift := 0.029 * smoothstep(0.126, 0.162, absf(x))
+		var fold := 0.008 * sin(4.0 * PI * across + 3.1 * v) + 0.004 * cos(18.0 * across + 4.2 * v)
+		var y := 0.895 + 0.022 * sin(a) + lift * (1.0 - fall)
+		y -= fall * (0.365 + 0.030 * across + 0.017 * sin(3.5 * across)) * (1.0 if v < 0.5 else 0.86)
+		var z := 0.184 - (0.032 + (fold + 0.005) * sqrt(fall)) * cos(a)
+		var p := Vector3(x, y, z)
+		cloth.append(p)
+		return p
+	k.sheet(26, 32, drape, Kit.HERE, P.m(k, &"knit", P.WOOL), Vector2(0.39, 0.81), 0.005)
+	var on := func(u: float, v: float) -> Vector3:
+		return _on_cloth(cloth, 26, 32, u, v)
+	if shade: shade.sheet(12, 16, on, Kit.HERE, Mats.of(&"knit"))
+	# The front folds meet below a soft V. A dark triangle of lining shows between them.
+	var facing := func(u: float, v: float) -> Vector3:
+		var width := 0.167 * smoothstep(0.0, 1.0, v) + 0.010
+		var p: Vector3 = on.call(0.5 + (u - 0.5) * 2.0 * width, 0.225 + 0.195 * v)
+		return p + Vector3.FORWARD * 0.0014
+	k.sheet(12, 9, facing, Kit.HERE, P.m(k, &"knit", P.WOOL.darkened(0.47)), Vector2(0.14, 0.15))
+	for side: float in [-1.0, 1.0]:
+		var band := func(u: float, v: float) -> Vector3:
+			var turn := smoothstep(0.536, 1.0, v)
+			var x := 0.5 + side * (0.025 + 0.167 * turn) + (u - 0.5) * 0.052
+			var p: Vector3 = on.call(x, 0.420 * v)
+			return p + Vector3.FORWARD * (0.002 + (0.004 + 0.003 * turn) * sin(PI * u))
+		k.sheet(4, 20, band, Kit.HERE, P.m(k, &"knit", P.WOOL.lightened(0.049)), Vector2(0.021, 0.38), 0.004)
+		_wool_arm(k, shade, side)
+	for j in 4:
+		var p: Vector3 = on.call(0.493, 0.0625 + 0.055 * j)
+		var button := Kit.put(p.x, p.y, p.z - 0.004, 0, -90)
+		k.lathe([[0.008, 0], [0.010, 0.002], [0.010, 0.004], [0.008, 0.006], [0, 0.005]],
+				button, P.m(k, &"walnut", Color("bf946e")), 0.0, 12)
+		for dx: float in [-0.0014, 0.0014]:
+			k.tube([Vector3(dx, 0.005, -0.002), Vector3(dx, 0.006, 0.002)], 0.00075, button,
+					P.m(k, &"cotton", P.CREAM), false, 0, 4)
+	for v: float in [0, 1]:
+		var hem := []
+		for j in 27: hem.append(on.call(j / 26.0, v))
+		k.tube(hem, 0.005, Kit.HERE, P.m(k, &"knit", P.WOOL.darkened(0.15)), false, 0, 6)
+
+
+static func _wool_arm(k: Kit, shade: Kit, side: float) -> void:
+	# One sleeve bunches on the folded shirt, the other falls beside the seat.
+	var wrist := Vector3(0.089, 0.569, 0.033) if side > 0 else Vector3(-0.274, 0.389, 0.051)
+	var up := Vector3(0.85, 0.18, 0.46).normalized() if side > 0 else Vector3(-0.05, 1.0, 0.18).normalized()
+	var elbow := Vector3(0.201, 0.668, 0.109) if side > 0 else Vector3(-0.256, 0.615, 0.102)
+	var bend := Vector3(0.189, 0.634, 0.091) if side > 0 else Vector3(-0.262, 0.557, 0.089)
+	var arm := [Vector3(side * 0.124, 0.897, 0.175), Vector3(side * 0.154, 0.879, 0.158),
+			Vector3(side * 0.181, 0.845, 0.137), Vector3(side * 0.195, 0.794, 0.124),
+			elbow.lerp(Vector3(side * 0.195, 0.794, 0.124), 0.36), elbow, bend,
+			wrist + up * 0.082, wrist + up * 0.069, wrist + up * 0.055, wrist + up * 0.032]
+	k.tube(arm, [0.019, 0.045, 0.051, 0.049, 0.046, 0.049, 0.046, 0.043, 0.046, 0.043, 0.035],
+			Kit.HERE, P.m(k, &"knit", P.WOOL), false, 0, 14)
+	if shade:
+		shade.tube([arm[0], arm[2], arm[4], arm[6], wrist], [0.030, 0.051, 0.048, 0.044, 0.037],
+				Kit.HERE, Mats.of(&"knit"), false, 0, 7)
+	var cuff := Transform3D(Basis(Quaternion(Vector3.UP, up)), wrist)
+	k.lathe([[0, 0.082], [0.022, 0.052], [0.032, 0.009]], cuff, P.m(k, &"knit", P.WOOL.darkened(0.56)), 0.0, 16)
+	k.lathe([[0.032, 0.009], [0.032, 0.001], [0.035, -0.001], [0.039, 0.003],
+			[0.039, 0.032], [0.041, 0.048], [0.039, 0.051], [0.034, 0.051]],
+			cuff, P.m(k, &"knit", P.WOOL.darkened(0.14)), 0.0, 16)
 
 
 static func rug(root: Node3D) -> void:

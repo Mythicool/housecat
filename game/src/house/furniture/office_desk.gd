@@ -200,66 +200,145 @@ static func _drawer(root: Node3D, f: Transform3D, i: int) -> void:
 	l.add_to_group("desk_drawer")
 
 
-## Two flat links and a tension spring between the pivot pins. The winding sits
-## in front of the linkage. Its ends reach the same axles as the arms.
+## A pair of flat links encloses the power feed. Each spring runs from
+## a pin under the upper screw to the next one, with wound ends.
 static func _linkage(k: Kit, a: Vector3, b: Vector3) -> void:
 	var along := (b - a).normalized()
 	var across := along.cross(Vector3.BACK)
 	var basis := Basis(across, along, Vector3.BACK)
 	for side: float in [-1.0, 1.0]:
 		var center := a.lerp(b, 0.5) + across * side * 0.011
-		k.box(Vector3(0.006, a.distance_to(b), 0.012), Transform3D(basis, center), P.m(k, &"black_metal", Color("a0b4aa")), 0.0015)
+		var xf := Transform3D(basis, center)
+		k.box(Vector3(0.006, a.distance_to(b), 0.012), xf, P.m(k, &"black_metal", Color("a0b4aa")), 0.0015)
+		k.box(Vector3(0.0025, a.distance_to(b) - 0.040, 0.0007), xf * Kit.put(0, 0, 0.006),
+			P.m(k, &"black_metal", P.GREEN), 0)
+	# A hook on each side of the slotted screw. The coils sit clear of the arm.
 	var start := a + Vector3.BACK * 0.014
 	var end := b + Vector3.BACK * 0.014
-	var wire := [start, start.lerp(end, 0.15)]
-	for i in 73:
-		var t := i / 72.0
+	var wire := [start + 0.006 * across, start + 0.006 * along + 0.005 * across, start + 0.011 * along, start.lerp(end, 0.147)]
+	for i in 97:
+		var t := i / 96.0
 		var angle := t * TAU * 12.0
-		wire.append(start.lerp(end, 0.17 + 0.34 * t) + 0.0045 * (across * cos(angle) + Vector3.BACK * sin(angle)))
-	wire.append(start.lerp(end, 0.53))
-	wire.append(end)
+		var offset := 0.0045 * (across * cos(angle) + Vector3.BACK * sin(angle))
+		wire.append(start.lerp(end, 0.165 + 0.32 * t) + offset)
+	wire.append(start.lerp(end, 0.505))
+	wire.append(end - 0.011 * along)
+	wire.append(end - 0.006 * along - 0.005 * across)
+	wire.append(end - 0.006 * across)
 	k.tube(wire, 0.0009, Kit.HERE, P.m(k, &"brass", Color("b09b85")), false, 0, 5)
 
 
 static func _pivot(k: Kit, at: Vector3) -> void:
 	var axis := Transform3D(KitchenParts.OUT.basis, at)
-	k.cylinder(0.0165, 0.016, axis * Kit.put(0, -0.008, 0), P.m(k, &"black_metal"), 0.001)
+	k.lathe([[0.012, -0.008], [0.016, -0.008], [0.017, -0.007], [0.017, 0.007],
+		[0.016, 0.008], [0.012, 0.008]], axis, P.m(k, &"black_metal"), 0, 22)
 	for side: float in [-1.0, 1.0]:
 		var cap := axis * Kit.put(0, side * 0.0075, 0, 0, 90.0 * (1.0 - side))
-		k.lathe([[0,0], [0.014,0], [0.014,0.003], [0.010,0.005], [0.008,0.005], [0.008,0.008], [0,0.008]],
-			cap, P.m(k, &"black_metal", Color("b1c2b4")), 0.0006, 16)
-		k.cylinder(0.0055, 0.0024, cap * Kit.put(0, 0.0078, 0), P.m(k, &"brass", Color("d9c8ab")), 0.0004)
-		k.box(Vector3(0.008, 0.0005, 0.0012), cap * Kit.put(0, 0.0101, 0, 35), P.m(k, &"black_metal"), 0.0)
+		k.lathe([[0.014, 0], [0.014, 0.002], [0.013, 0.003], [0.010, 0.004], [0.008, 0.004],
+			[0.007, 0.005], [0.007, 0.0075], [0.006, 0.008], [0, 0.008]], cap, P.m(k, &"black_metal", Color("b1c2b4")), 0, 18)
+		k.lathe([[0.014, 0.0004], [0.0146, 0.001], [0.0146, 0.0018], [0.014, 0.0023]],
+			cap, P.m(k, &"brass", Color("b99b74")), 0, 20)
+		k.lathe([[0.005, 0.0075], [0.0057, 0.0082], [0.0057, 0.0098], [0.0048, 0.0105], [0, 0.0105]],
+			cap, P.m(k, &"brass", Color("d9c8ab")), 0, 16)
+		k.box(Vector3(0.008, 0.0004, 0.0012), cap * Kit.put(0, 0.0105, 0, 35), P.m(k, &"black_metal", P.INK), 0)
 
 
-## Called on the main thread after the room enters the tree, as add_lamp needs global positions.
+## The weighted base stands on a rubber foot. A thin brass roll catches
+## the light just below the green enamel, with a separate switch bushing.
+static func _base(k: Kit, brass: Color) -> void:
+	k.lathe([[0, 0], [0.064, 0], [0.066, 0.001], [0.066, 0.004], [0.062, 0.005]],
+		Kit.HERE, P.m(k, &"rubber", P.INK), 0, 32)
+	k.lathe([[0.061, 0.003], [0.068, 0.003], [0.0695, 0.004], [0.0695, 0.006], [0.068, 0.007]],
+		Kit.HERE, P.m(k, &"brass", brass), 0, 40)
+	k.lathe([[0.067, 0.006], [0.069, 0.006], [0.070, 0.0075], [0.0698, 0.0095], [0.068, 0.0125],
+		[0.063, 0.0165], [0.057, 0.0185], [0.036, 0.022], [0.020, 0.023], [0.015, 0.024], [0, 0.024]],
+		Kit.HERE, P.m(k, &"black_metal", P.GREEN), 0, 40)
+	k.lathe([[0.014, 0.023], [0.015, 0.024], [0.014, 0.026], [0.010, 0.027], [0.009, 0.033]],
+		Kit.HERE, P.m(k, &"brass", brass), 0, 20)
+	var toggle := Kit.put(-0.029, 0.0208, 0.030, 0, 5, 5)
+	k.lathe([[0.010, -0.001], [0.0115, 0], [0.0115, 0.001], [0.009, 0.002], [0.006, 0.002]],
+		toggle, P.m(k, &"rubber", P.INK), 0, 18)
+	k.lathe([[0.010, 0.001], [0.010, 0.0023], [0.008, 0.003], [0.005, 0.003], [0.004, 0.002]],
+		toggle, P.m(k, &"brass", brass), 0, 20)
+	k.sphere(0.004, toggle * Kit.put(0, 0.001, 0), P.m(k, &"black_metal"), 12)
+	k.lathe([[0.0018, 0.001], [0.0018, 0.006], [0.003, 0.012], [0.0028, 0.013], [0.002, 0.014], [0, 0.0145]],
+		toggle * Kit.put(0, 0.002, 0, 0, 0, 19), P.m(k, &"black_metal", Color("737b74")), 0, 14)
+	# The rear run bends around the monitor clamp and the ceramic cat.
+	k.tube([Vector3(0.050, 0.011, -0.028), Vector3(0.068, 0.009, -0.039), Vector3(0.080, 0.003, -0.059),
+		Vector3(0.073, 0.0026, -0.093), Vector3(0.030, 0.0026, -0.118), Vector3(-0.134, 0.0026, -0.127),
+		Vector3(-0.254, 0.0026, -0.118), Vector3(-0.311, 0.0026, -0.106), Vector3(-0.330, 0.0026, -0.074),
+		Vector3(-0.353, 0.0026, -0.053), Vector3(-0.389, 0.0026, -0.054), Vector3(-0.411, 0.0026, -0.076),
+		Vector3(-0.418, 0.003, -0.105), Vector3(-0.418, 0.007, -0.122), Vector3(-0.418, 0.0, -0.130)],
+		0.002, Kit.HERE, P.m(k, &"rubber", P.INK), true, 0, 7)
+
+
+## Rolled lip and an enamelled reflector above a frosted bulb. Both
+## luminous surfaces use the lamp's own instance parameter.
+static func _reflector(k: Kit, brass: Color) -> void:
+	var shade := Vector3(-0.085, 0.365, 0)
+	k.lathe([[0.066, 0.005], [0.066, 0.001], [0.067, -0.0006], [0.069, -0.001],
+		[0.071, 0.0002], [0.072, 0.002], [0.0715, 0.004], [0.069, 0.005]], shade, P.m(k, &"brass", brass), 0, 40)
+	k.lathe([[0.070, 0.003], [0.070, 0.006], [0.067, 0.013], [0.060, 0.021], [0.049, 0.031],
+		[0.043, 0.040], [0.036, 0.055], [0.032, 0.064], [0.027, 0.069], [0.020, 0.072], [0.012, 0.073]],
+		shade, P.m(k, &"black_metal", P.GREEN), 0, 40)
+	var enamel := Fixtures.glow_mat(Color(1.0, 0.84, 0.62)) as ShaderMaterial
+	enamel.set_shader_parameter("body", Color("e1d6bc"))
+	enamel.set_shader_parameter("power", 0.72)
+	k.lathe([[0.012, 0.071], [0.020, 0.069], [0.025, 0.067], [0.029, 0.062], [0.034, 0.054],
+		[0.040, 0.039], [0.047, 0.029], [0.058, 0.019], [0.064, 0.011], [0.067, 0.003]],
+		shade, enamel, 0, 36)
+	k.lathe([[0.013, 0.047], [0.016, 0.047], [0.017, 0.049], [0.017, 0.052],
+		[0.014, 0.054], [0.014, 0.067], [0.016, 0.071], [0, 0.071]], shade, P.m(k, &"porcelain", P.CREAM), 0, 18)
+	k.lathe([[0.010, 0.040], [0.011, 0.041], [0.011, 0.045], [0.014, 0.045], [0.014, 0.048]],
+		shade, P.m(k, &"brass", brass), 0, 18)
+	var opal := Fixtures.glow_mat(Color(1.0, 0.89, 0.70)) as ShaderMaterial
+	opal.set_shader_parameter("power", 3.6)
+	k.lathe([[0, -0.013], [0.008, -0.0115], [0.015, -0.007], [0.020, -0.001], [0.023, 0.006],
+		[0.023, 0.015], [0.021, 0.022], [0.015, 0.031], [0.011, 0.036], [0.010, 0.043]],
+		shade, opal, 0, 26)
+
+
+## A simple opaque shadow for the sun. Omit wire coils and the bulb itself.
+static func _lamp_shadow(n: Node3D, pivots: Array) -> void:
+	var k := Kit.new()
+	k.lathe([[0, 0], [0.069, 0], [0.069, 0.012], [0.052, 0.019], [0, 0.024]], Kit.HERE, &"black_metal", 0, 14)
+	for i in 2:
+		var a: Vector3 = pivots[i]
+		var b: Vector3 = pivots[i + 1]
+		var f := (b - a).normalized()
+		var w := f.cross(Vector3.BACK)
+		for s: float in [-1.0, 1.0]:
+			var at := Transform3D(Basis(w, f, Vector3.BACK), a.lerp(b, 0.5) + w * s * 0.011)
+			k.box(Vector3(0.006, a.distance_to(b), 0.012), at, &"black_metal", 0)
+	for q: Vector3 in pivots:
+		k.box(Vector3(0.032, 0.032, 0.020), q, &"black_metal", 0)
+	k.lathe([[0, 0.365], [0.071, 0.365], [0.070, 0.376], [0.044, 0.405], [0.027, 0.437],
+		[0.010, 0.447], [0, 0.447]], Vector3(-0.085, 0, 0), &"black_metal", 0, 14)
+	var proxy := k.build(n, "LampShadow", Kit.HERE, false)
+	proxy.mesh.surface_set_material(0, null)
+	proxy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+
+
+## Called after the room enters the tree, as add_lamp needs global positions.
 static func lamp(root: Node3D) -> void:
 	var n := P.node(root, "DeskLamp", Kit.put(5.52, P.TOP, -4.78))
 	var k := Kit.new()
-	k.lathe([[0, 0], [0.067, 0], [0.070, 0.009], [0.061, 0.018], [0.020, 0.024], [0, 0.024]], Kit.HERE, P.m(k, &"black_metal", P.GREEN), 0.002, 36)
 	var brass := Color("cab597")
-	k.lathe([[0.066,0.003], [0.070,0.003], [0.070,0.006], [0.067,0.006]], Kit.HERE, P.m(k, &"brass", brass), 0.0005, 32)
-	k.cylinder(0.010, 0.005, Vector3(-0.029, 0.019, 0.030), P.m(k, &"brass", brass), 0.0007)
-	k.tube([Vector3(-0.029, 0.023, 0.030), Vector3(-0.034, 0.034, 0.030)], [0.002, 0.0035], Kit.HERE, P.m(k, &"black_metal"), false, 2, 8)
+	_base(k, brass)
 	var pivots := [Vector3(0, 0.039, 0), Vector3(0.068, 0.239, 0), Vector3(-0.042, 0.468, 0)]
 	_linkage(k, pivots[0], pivots[1])
 	_linkage(k, pivots[1], pivots[2])
 	for q: Vector3 in pivots: _pivot(k, q)
-	k.cylinder(0.011, 0.018, Vector3(0, 0.022, 0), P.m(k, &"brass", brass), 0.001)
 	k.lathe([[0.011, 0.435], [0.015,0.437], [0.015,0.443], [0.009,0.445], [0.009,0.453], [0.005,0.453]], Vector3(-0.085, 0, 0), P.m(k, &"brass", brass), 0.001, 20)
 	k.tube([Vector3(-0.085, 0.449, 0), Vector3(-0.081, 0.464, 0), Vector3(-0.065, 0.468, 0), pivots[2]], 0.006, Kit.HERE, P.m(k, &"black_metal"), true, 0, 10)
-	var shade := Vector3(-0.085, 0.365, 0)
-	k.lathe([[0.066, 0.0], [0.071, 0.0], [0.072, 0.002], [0.070, 0.005]], shade, P.m(k, &"brass", brass), 0.0007, 32)
-	k.lathe([[0.071, 0.002], [0.069, 0.011], [0.043, 0.042], [0.032, 0.064], [0.024, 0.072], [0.012, 0.073]],
-		shade, P.m(k, &"black_metal", P.GREEN), 0.0015, 36)
-	k.lathe([[0.012, 0.071], [0.025, 0.068], [0.030, 0.062], [0.040, 0.040], [0.065, 0.010], [0.068, 0.000]],
-		shade, P.m(k, &"porcelain", P.CREAM), 0.001, 36)
-	k.sphere(Vector3(0.023, 0.028, 0.023), Vector3(-0.085, 0.39, 0), P.m(k, &"porcelain", Color(1.0, 0.91, 0.71)), 16)
-	k.tube([Vector3(0.03, 0.012, -0.01), Vector3(0.06, 0.004, -0.04), Vector3(0.068, 0.0022, -0.075),
-		Vector3(0.052, 0.0022, -0.12), Vector3(0.026, 0.0022, -0.14), Vector3(-0.05, 0.0022, -0.15),
-		Vector3(-0.37, 0.0022, -0.15), Vector3(-0.401, 0.005, -0.146), Vector3(-0.417, 0.009, -0.136),
-		Vector3(-0.418, 0.0, -0.13)], 0.002, Kit.HERE, P.m(k, &"rubber", P.INK), false, 0, 7)
-	k.build(n, "Anglepoise")
+	_reflector(k, brass)
+	k.build(n, "Anglepoise", Kit.HERE, false)
+	_lamp_shadow(n, pivots)
 	Kit.solid(n, Vector3(0.14, 0.024, 0.14), Kit.put(0, 0.012, 0), &"metal", Mats.color(&"black_metal", P.GREEN))
 	if World.light != null:
 		World.light.add_lamp(&"desk", n, Color(1.0, 0.86, 0.65), 0.32, 3.2, Vector3(-0.085, 0.355, 0))
+		# The omni projector samples the first row straight down. Fade the
+		# pool out towards the horizon and block all light above the lip.
+		LivingShade.soften(&"desk", 75.0, 200.0, Color.BLACK, 1.0, 0.0)
+		var bulb: OmniLight3D = World.light.lamps[&"desk"].light
+		bulb.shadow_caster_mask &= ~LivingShade.LAYER

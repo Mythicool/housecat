@@ -18,11 +18,23 @@ static func list() -> void:
 	put(&"sponge", Vector3(0.25, P.TOP, -4.48), 12, {"size": Vector3(0.075, 0.025, 0.055)})
 	put(&"sock", Vector3(0.01, P.TOP, -4.57), 82, {"color": Color(0.45, 0.47, 0.50), "title": "one missing its partner", "size": Vector3(0.12, 0.012, 0.055)})
 	put(&"brush", Vector3(0.19, P.TOP, -4.64), -12, {"size": Vector3(0.09, 0.035, 0.045), "title": "laundry brush"})
-	for i in 7:
-		put(&"clothes_peg", Vector3(-0.22 + i * 0.052, P.TOP, -4.45 - (i % 2) * 0.022), i * 31, {"size": Vector3(0.009, 0.011, 0.045)})
-	# Someone was sorting the button jar; each button can be batted off the worktop.
-	for i in 20:
-		put(&"button", Vector3(-0.265 + (i % 5) * 0.026, P.TOP, -4.69 + (i / 5) * 0.022), i * 27, {"size": Vector3(0.007, 0.003, 0.007), "color": Color(0.70, 0.61, 0.43) if i % 3 == 0 else P.BLUE})
+	var pegs := [Vector3(-0.233, -4.455, 14), Vector3(-0.189, -4.472, 48), Vector3(-0.149, -4.504, 29),
+		Vector3(-0.130, -4.453, 62), Vector3(-0.066, -4.465, 112), Vector3(-0.011, -4.442, 109),
+		Vector3(0.089, -4.512, -27)]
+	for peg: Vector3 in pegs:
+		put(&"clothes_peg", Vector3(peg.x, P.TOP, peg.y), peg.z, {"size": Vector3(0.009, 0.011, 0.045)})
+	# Someone was sorting the button jar. A mound with a few strays trails
+	# towards the pegs. Keep the prop IDs, clearance and deterministic order.
+	var scatter := [
+		Vector2(-0.240, -4.661), Vector2(-0.251, -4.645), Vector2(-0.225, -4.650), Vector2(-0.233, -4.627),
+		Vector2(-0.206, -4.643), Vector2(-0.219, -4.666), Vector2(-0.201, -4.659), Vector2(-0.213, -4.616),
+		Vector2(-0.181, -4.648), Vector2(-0.182, -4.626), Vector2(-0.187, -4.670), Vector2(-0.213, -4.691),
+		Vector2(-0.153, -4.599), Vector2(-0.164, -4.669), Vector2(-0.220, -4.597), Vector2(-0.159, -4.630),
+		Vector2(-0.270, -4.691), Vector2(-0.194, -4.580), Vector2(-0.221, -4.556), Vector2(-0.104, -4.685)]
+	var buttons := [P.BLUE, Color("a06946"), Color("e2c49c"), Color("849883"), P.BLUE]
+	for i in scatter.size():
+		var mark: Vector2 = scatter[i]
+		put(&"button", Vector3(mark.x, P.TOP, mark.y), i * 27, {"size": Vector3(0.007, 0.003, 0.007), "color": buttons[i % buttons.size()]})
 	# Tall objects are at the rear; low jars and loose lids sit near the shelf edge.
 	put(&"detergent_bottle", Vector3(-0.81, P.SHELF, -4.85), 7, {"size": Vector3(0.12, 0.29, 0.10), "color": Color(0.70, 0.73, 0.50), "title": "washing liquid"})
 	put(&"box", Vector3(-0.60, P.SHELF, -4.85), -3, {"size": Vector3(0.16, 0.24, 0.16), "title": "washing powder", "color": Color(0.67, 0.45, 0.29)})
