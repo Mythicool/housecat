@@ -71,6 +71,10 @@ func _evening() -> void:
 	World.clock.set_time(19.7)
 	cat.teleport(Vector3(-0.9, 0.03, 1.1), 2.4)
 	var r := World.human as Human
+	r.mind._cancel()
+	r.mind.row = -1
+	r.stop()
+	r.teleport(Vector3(r.stand_place(&"sofa")[0].x, 0.0, r.stand_place(&"sofa")[0].z), r.yaw)
 	print("    begins: ", await until(func() -> bool: return Television.now.film != null, 50.0), " at ", snappedf(World.clock.hour, 0.01))
 	var tv := Television.now._screen.global_transform
 	var list: Array[Image] = []
@@ -104,7 +108,7 @@ func _own() -> void:
 
 func _diary() -> void:
 	(World.ui as Ui).show_diary(Diary.write(World.sim as Sim))
-	await secs(4.0)
+	await secs(11.0)
 	await snap("replay_diary", 960)
 	(World.ui as Ui).go_on()
 	await secs(0.3)

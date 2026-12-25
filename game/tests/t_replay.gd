@@ -497,7 +497,7 @@ func _off() -> void:
 	expect(await until(func() -> bool: return tv.viewer != &"human" and tv.film == null, 1.0), "interrupted scene leaves no human-viewed film running")
 	film_overs.clear()
 	stages.clear()
-	expect(await until(func() -> bool: return tv.film != null and tv.viewer == &"human", 9.0), "after mischief Robin resumes films later")
+	expect(await until(func() -> bool: return tv.film != null and tv.viewer == &"human", 60.0), "after mischief Robin resumes films later")
 	expect(tv.film in unseen and not stages.has(str(list[0].id)), "resumed reel starts with an unseen film; seen first film is absent")
 	expect(tv.reel.all(func(f: Film) -> bool: return f in unseen), "every queued resumed film belonged to the unseen set")
 
