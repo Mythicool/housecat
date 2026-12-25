@@ -383,7 +383,7 @@ func _throw_cat() -> void:
 		cat.launch(away.normalized() * 1.7 + Vector3.UP * 2.7, &"")
 		cat.look(&"geyser", {"puff": 1.0, "pupil": 1.0})
 		_shot = false
-	get_tree().create_timer(3.0, false).timeout.connect(func() -> void: if is_instance_valid(cat): cat.look(&"geyser", {}))
+	get_tree().create_timer(2.2, false).timeout.connect(func() -> void: if is_instance_valid(cat): cat.look(&"geyser", {}))
 
 
 ## The cat dances on the top of the column for as long as there is one.

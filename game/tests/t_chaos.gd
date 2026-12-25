@@ -329,7 +329,7 @@ func _left() -> Array:
 	if OnceMore.me.on or (cat.get_meta("body") as Node3D).top_level: l.append("once more")
 	if not World.cam.current: l.append("another eye")
 	if YogaBall.now.rider != null and cat.mode != Cat.Mode.RIDE or YogaBall.now.state == YogaBall.JET and YogaBall.now._t > YogaBall.LONG + 0.3 or YogaBall.now._air >= 0 and YogaBall.now.state != YogaBall.JET or YogaBall.now.state == YogaBall.FULL and YogaBall.now.flat > 0.05: l.append("the ball, state %d" % YogaBall.now.state)
-	if ToiletJoke.now.state != ToiletJoke.STILL and ToiletJoke.now.time > ToiletJoke.TURNS + 0.5 or cat.attention is Vector3 or ToiletJoke.now._jet.visible and ToiletJoke.now.state != ToiletJoke.BLAST:          # the water may turn to its end l.append("the toilet, state %d, the cat looks at %s" % [ToiletJoke.now.state, cat.attention])
+	if ToiletJoke.now.state != ToiletJoke.STILL and ToiletJoke.now.time > ToiletJoke.TURNS + 0.5 or cat.attention is Vector3 or ToiletJoke.now._jet.visible and ToiletJoke.now.state != ToiletJoke.BLAST: l.append("the toilet, state %d, the cat looks at %s" % [ToiletJoke.now.state, cat.attention])          # the water may turn to its end
 	if VideoCall.now.on or cat.has_meta(&"taste") or Copier.now.storm > 0 or Copier.now._bar.visible: l.append("the office: call %s, storm %d" % [VideoCall.now.on, Copier.now.storm])
 	if VisitorNight.now and (VisitorNight.now.is_on() or VisitorNight.now.he != null or VisitorNight.now.sack != null or not VisitorNight.now.fire.automatic or World.stage.get_node_or_null(^"Visitor") != null): l.append("the man in the chimney, %s" % VisitorNight.now.stage)
 	var moods: Array = (World.light as HouseLight)._moods.keys().filter(func(k: Variant) -> bool: return (World.light as HouseLight)._moods[k].strength > 0.0)
@@ -525,6 +525,7 @@ func _begin(id: String) -> bool:
 			return PaperBag.now.wear()
 		"ball", "jet":                           # round things (H9)
 			var b := YogaBall.now
+			if cat.global_position.y > 1.5: return false            # no room for a ball below the ceiling
 			b.fill()
 			b._put(Transform3D(Basis.IDENTITY, cat.global_position + Vector3(0.0, 0.33, 0.0)))
 			cat.global_position += Vector3.UP * 0.34
