@@ -292,7 +292,7 @@ func _part_shins() -> void:
 	if Tricks.me: Tricks.me.dares.unpack({"open": ["robin2"]})
 	for limp: bool in [false, true]:
 		for p: Prop in Props.near(OPEN, 3.2): if p.kind in [&"soap", &"ball"]: p.queue_free()          # what is left from the part before lies in the way
-		if Soap.now: Soap.now.dry()
+		if SoapSlide.now: SoapSlide.now.dry()
 		await fresh(OPEN + Vector3(0.0, 0.0, -1.0), PI * 0.5)
 		cat.teleport(OPEN + Vector3(0.0, 0.02, 1.9), 0.0)
 		await rest(0.4)

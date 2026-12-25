@@ -640,7 +640,7 @@ class Judge extends RefCounted:
 	func look() -> void:
 		for i in t.per:
 			await t.get_tree().process_frame
-			await RenderingServer.frame_post_draw
+			if DisplayServer.get_name() != "headless": await RenderingServer.frame_post_draw          # without a window nothing is drawn, and the state of the picture before is as good
 			_picture()
 
 	func _picture() -> void:

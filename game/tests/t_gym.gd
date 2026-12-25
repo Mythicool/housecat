@@ -822,7 +822,7 @@ func _test_view() -> void:
 		var step := 0.0
 		for i in int(rate * 0.8):
 			await get_tree().process_frame
-			await RenderingServer.frame_pre_draw
+			if DisplayServer.get_name() != "headless": await RenderingServer.frame_pre_draw          # without a window nothing is drawn, and the state of the picture before is as good
 			if get_process_delta_time() > 0.04:             # the PC was busy, this says nothing about the eye
 				last = 0.0
 				continue

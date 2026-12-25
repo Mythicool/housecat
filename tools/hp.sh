@@ -15,6 +15,7 @@
 #   AT=<folder> PATCH="src/goat/porch"       the same, but these files as they are now. Takes 3 seconds (a new class_name needs a new folder)
 # bash tools/hp.sh piece [game arguments] <<'X' ... X    runs these lines of GDScript there as a test: t is the Bench (t.say, t.look, await t.wait(20), await t.snap("name")). With WIN=1 the pictures come back.
 #   The arguments are --mods=core,gen,house,props,cat,human,sim,goat --mind when none are given. AT=<folder> saves the time to send.
+# Two words in a line belong to this script: --window plays this one line with a window, --rate=240 with so many fixed pictures per second.
 # FIRST=1 goes before all others that wait over there, for the few parts of what you build right now.
 # WIN=1 plays with a window (SIZE=960x540, at most three at once) and brings the pictures to shots/. KEEP=1 goes on after a script error. JOBS=5 blind games at once over there. FULL=1 prints everything that a test said.
 { # bash reads up to the closing bracket before it begins
@@ -39,6 +40,8 @@ send() {
 one() {
   local tag=$1 secs=$2 log="$OUT/gd_$1.log" t0=$SECONDS win=$WIN; shift 2
   [ "$tag" = check ] && { log="$OUT/gd_check_$AT.log"; win=; set -- --auto=t_check --mods=none; }
+  case " $* " in *" --window "*) win=1;; esac          # parts that prove nothing without pictures
+  case " $* " in *" --rate="*) local words="$*"; FPS="${words##*--rate=}"; FPS="${FPS%% *}";; esac          # so many fixed pictures per second
   $SSH hp "& '$FAR/run.ps1' -Dir '$FAR/runs/$AT' -Tag '$tag' -Secs $secs -Places ${JOBS:-5} -Fps ${FPS:-60} -Size '${SIZE:-640x360}' -Line '$* --side' ${win:+-Win} ${KEEP:+-Keep} ${FIRST:+-First}" 2>&1 < /dev/null | tr -d '\r' > "$log"
   echo "$tag  $((SECONDS-t0)) s  $(grep -a '^RESULT' "$log" | tail -1)  $(tail -1 "$log")"
   if [ -n "$FULL" ]; then clean_log "$log"; else grep -aA1 -E "FAIL|SCRIPT ERROR|SHADER ERROR|Parse Error|on a null|\(waited|\(a body" "$log" | grep -av '^--' | awk '!s[$0]++' | cut -c1-260 | head -${LINES_MAX:-14}; fi

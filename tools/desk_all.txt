@@ -58,18 +58,18 @@ a_house 150 --auto=t_house --mods=core,gen,house --rooms=none
 a_kit 150 --auto=t_kit --mods=core,gen
 a_kitchen 360 --auto=t_kitchen --mods=core,gen,house,cat --rooms=kitchen --standin --only=doors,reach
 a_living 360 --auto=t_living --mods=core,gen,house,cat --rooms=living --standin --part=leaf,place,reach
-a_rooms 150 --auto=t_rooms --mods=core,gen,house --rooms=bedroom,office,bath,hall,utility --only=places
-a_human 150 --auto=t_human --mods=core,gen
-a_hmotion1 360 --auto=t_human_motion --mods=core,gen,cat --mind --only=walk,styles,square,turn,orders
-a_hmotion2 360 --auto=t_human_motion --mods=core,gen,cat --mind --only=bed,sit,lie,reach,plays,rest,cat
-a_hway1 420 --auto=t_human_way --mods=core,gen,house,props,cat,human --mind --only=map,trip,doors --fps=0
-a_hway2 420 --auto=t_human_way --mods=core,gen,house,props,cat,human --mind --only=leaves,mug,cat,arm,sees,sleep --fps=0
-a_coat 240 --auto=t_cat_looks --only=card
-a_motion 300 --auto=t_motion --mods=core,cat --film=none --trace=stand
-a_shadows 240 --auto=t_shadows --mods=core,gen,house,props,cat,human --mind --only=draws --hours=13,19
+a_rooms 150 --auto=t_rooms --mods=core,gen,house --rooms=bedroom,office,bath,hall,utility --only=places --window
+a_human 150 --auto=t_human --mods=core,gen --window
+a_hmotion1 360 --auto=t_human_motion --mods=core,gen,cat --only=walk,styles,square,turn,orders --rate=240
+a_hmotion2 360 --auto=t_human_motion --mods=core,gen,cat --only=bed,sit,lie,reach,plays,rest,cat --rate=240
+a_hway1 420 --auto=t_human_way --mods=core,gen,house,props,cat,human --only=map,trip,doors --fps=0
+a_hway2 420 --auto=t_human_way --mods=core,gen,house,props,cat,human --only=leaves,mug,cat,arm,sees,sleep --fps=0
+a_coat 240 --auto=t_cat_looks --only=card --window
+a_motion 300 --auto=t_motion --mods=core,cat --film=none --trace=stand --rate=240
+a_shadows 240 --auto=t_shadows --mods=core,gen,house,props,cat,human --mind --only=draws --hours=13,19 --window
 a_sim 300 --auto=t_sim --only=rules,day,save --life=a_sim
 a_ui 240 --auto=t_ui --ui --mind --title --only=game,play,apart
-a_sound 240 --auto=t_sound --mods=core,gen,audio --faults
+a_sound 240 --auto=t_sound --mods=core,gen,audio --faults --window
 a_set1 420 --auto=t_set --mods=core,gen,house,props,cat --hour=11 --only=tree,robot,round,curtain
 a_set2 420 --auto=t_set --mods=core,gen,house,props,cat --hour=11 --only=paper,tap,machines,blanket
 a_whole 360 --auto=t_whole --ui --mind --only=events --fps=0
@@ -87,9 +87,9 @@ a_visit7 600 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --o
 a_visit8 600 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=broken --stages=work,hide,away,cork
 a_visit9 500 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --mind --only=hide,morning
 a_visit10 600 --auto=t_visitor --ui --mind --title --evening --only=night
-a_frame1 500 --auto=t_frame --ui --mind --acts=cloth,soap,toaster,robot,towed
-a_frame2 500 --auto=t_frame --ui --mind --acts=lamp,carpet,chair,box,line
-a_frame3 500 --auto=t_frame --ui --mind --acts=thunder,static,toast,dot,slip,heels,bed,cupboard
+a_frame1 500 --auto=t_frame --ui --mind --acts=cloth,soap,toaster,robot,towed --window
+a_frame2 500 --auto=t_frame --ui --mind --acts=lamp,carpet,chair,box,line --window
+a_frame3 500 --auto=t_frame --ui --mind --acts=thunder,static,toast,dot,slip,heels,bed,cupboard --window
 a_gadg1 400 --auto=t_gadgets --mods=core,gen,house,props,cat,goat,sim --only=bag,baguette
 a_gadg2 400 --auto=t_gadgets --mods=core,gen,house,props,cat,goat,sim --only=label,wrap
 a_gadg3 500 --auto=t_gadgets --ui --mind --only=robin,first,save
@@ -99,12 +99,12 @@ a_social2 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --m
 a_social3 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=photo,save,broken
 a_hours1 420 --auto=t_hours --mods=core,gen,house,props,cat,human,sim,goat --mind --only=can,rooms,carry,camera
 a_hours2 420 --auto=t_hours --mods=core,gen,house,props,cat,human,sim,goat --mind --only=gallop,shelf,light,robin,save
-a_replay1 300 --auto=t_replay --mods=core,gen,house,props,cat,human,sim,goat --ui --only=cameras,moments,nose
-a_replay2 300 --auto=t_replay --mods=core,gen,house,props,cat,human,sim,goat --ui --only=save,seams,tv
-a_replay3 400 --auto=t_replay --ui --mind --only=evening
-a_replay4 400 --auto=t_replay --ui --mind --only=off
-a_replay5 300 --auto=t_replay --ui --only=diary,album
-a_replay6 300 --auto=t_replay --ui --mind --only=again,back
+a_replay1 300 --auto=t_replay --mods=core,gen,house,props,cat,human,sim,goat --ui --only=cameras,moments,nose --window
+a_replay2 300 --auto=t_replay --mods=core,gen,house,props,cat,human,sim,goat --ui --only=save,seams,tv --window
+a_replay3 400 --auto=t_replay --ui --mind --only=evening --window
+a_replay4 400 --auto=t_replay --ui --mind --only=off --window
+a_replay5 300 --auto=t_replay --ui --only=diary,album --window
+a_replay6 300 --auto=t_replay --ui --mind --only=again,back --window
 a_office1 420 --auto=t_office --mind --only=copy,poses,queue,hang
 a_office2 420 --auto=t_office --mind --only=robin,call,mute
 a_office3 420 --auto=t_office --mind --only=share,hand,tricks

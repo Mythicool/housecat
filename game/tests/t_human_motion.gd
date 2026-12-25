@@ -74,6 +74,7 @@ func moment(rows: Array, views: Array, size: Vector2i, from: Variant = null) -> 
 	var at: Vector3 = robin.global_position if from == null else from
 	var turn := Basis(Vector3.UP, robin.yaw) if from == null else Basis.IDENTITY
 	Engine.time_scale = 0.0
+	if World.cat: World.cat.set_physics_process(false)          # a step of no time gives a body on the lap a place that is not a number. The game never stops the time like this
 	for k in views.size():
 		var v: Array = views[k]
 		look(at + turn * (v[0] as Vector3), at + turn * (v[1] as Vector3), v[2])
@@ -85,6 +86,7 @@ func moment(rows: Array, views: Array, size: Vector2i, from: Variant = null) -> 
 		while rows.size() <= k: rows.append([] as Array[Image])
 		rows[k].append(i)
 	Engine.time_scale = 1.0
+	if World.cat: World.cat.set_physics_process(true)
 
 
 func save(file: String, rows: Array) -> void:
@@ -714,7 +716,7 @@ class Judge extends RefCounted:
 	func look(ticks: int) -> void:
 		for i in ticks * t.per:
 			await t.get_tree().process_frame
-			await RenderingServer.frame_post_draw
+			if DisplayServer.get_name() != "headless": await RenderingServer.frame_post_draw          # without a window nothing is drawn, and the state of the picture before is as good
 			_picture()
 
 	func until(done: Callable, most: float) -> void:
