@@ -198,9 +198,14 @@ func _cost() -> void:
 		var had := pc.eye.taken
 		await get_tree().process_frame
 		if pc.eye.taken == had: continue
-		await wait(3)                       # the numbers come later
-		rows[0].append(RenderingServer.viewport_get_measured_render_time_gpu(views[0]))
-		rows[1].append(RenderingServer.viewport_get_measured_render_time_cpu(views[0]))
+		var card := 0.0
+		var proc := 0.0
+		for k in 5:                         # the numbers come later, and only for one picture
+			card = maxf(card, RenderingServer.viewport_get_measured_render_time_gpu(views[0]))
+			proc = maxf(proc, RenderingServer.viewport_get_measured_render_time_cpu(views[0]))
+			await get_tree().process_frame
+		rows[0].append(card)
+		rows[1].append(proc)
 		rows[2].append(RenderingServer.viewport_get_measured_render_time_gpu(views[2]))
 		rows[3].append(pc.eye.last_usec / 1000.0)
 	for r: Array in rows: r.sort()
