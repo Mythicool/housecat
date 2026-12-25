@@ -149,6 +149,9 @@ func breakfast(s: MindScene) -> void:
 func eat(s: MindScene) -> void:
 	await s.use(&"table")
 	while mind.stays(s):
+		if s.instead.is_valid():                 # the chair belongs to somebody else
+			await s.instead.call(s)
+			continue
 		if randf() < 0.5:
 			s.sound(&"cutlery", _ahead(0.45, 0.8), -6.0)
 			s.human.play(&"wipe", _table())
@@ -442,7 +445,7 @@ func music(s: MindScene) -> void:
 		s.human.play(&"type", _table(0.76))
 		for i in 20:
 			if s.over: break
-			Sfx.note("piano", TUNE[k % TUNE.size()], _table(0.76))
+			Sfx.note("piano", TUNE[k % TUNE.size()] + (12 if s.other != &"" else 0), _table(0.76))          # who stands beside the stool only gets the high ones
 			k += 1
 			await s.wait(0.4 if k % 5 else 1.0)
 		if not s.over: s.human.stop_play()
@@ -496,8 +499,9 @@ func _ahead(far: float, high: float) -> Vector3:
 	return Vector3(p.x, high, p.z)
 
 
-## The middle of the table, desk or counter before Robin.
+## The middle of the table, desk or counter before Robin. On the floor it is what lies on their legs.
 func _table(high := -1.0) -> Vector3:
+	if mind.human.motion.posture == &"floor": return mind.human.motion._x * (mind.human.motion.rig.hips_at + Vector3(0.0, 0.215, -0.33))
 	var p := _ahead(0.44, 1.0)
 	if high > 0.0: return Vector3(p.x, high, p.z)
 	var h := World.ray(p + Vector3.UP * 0.25, p + Vector3.DOWN * 0.7, World.L_FURNITURE)

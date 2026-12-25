@@ -18,6 +18,8 @@ var again := false               ## a part of the day that was broken off and be
 var lasts := false               ## it goes on until the next part of the day
 var born := 0.0
 var most := 75.0                 ## seconds. No scene lasts longer
+var other: StringName = &""      ## the last place belongs to somebody else, and Robin does it in another way there: floor (sits on it), stand, edge (of the bed). See use()
+var instead := Callable()        ## func(s): what the hands do there now, one round of it (a dinner on two feet)
 
 
 func _init(of: HumanMind, what: StringName, how: int, thing: Variant) -> void:
@@ -75,16 +77,28 @@ func order(give: Callable, longest := 40.0, each := Callable()) -> bool:
 func go(where: Variant, how: StringName = &"") -> bool:
 	if over: return false
 	human.stop_play()
-	return await order(human.go_to.bind(where, how if how != &"" else mind.walk_style()), 50.0)
+	return await order(human.go_to.bind(where, _walk(how)), 50.0)
 
 
-## Sits, lies or stands at a station.
+## Sits, lies or stands at a station. The furniture may belong to somebody else: World.scenes["house_law"] is asked first, func(s, station, how) -> null (nobody objects)
+## or true and false: Robin got there in another way, or not (src/goat/deed/house_law.gd). For the day it is the same: this place was reached.
 func use(station: StringName, how: StringName = &"") -> bool:
 	if over or not Plan.stations.has(station): return false
 	human.stop_play()
-	var there := await order(human.use.bind(station, how if how != &"" else mind.walk_style()), 55.0)
-	if there and level == HumanMind.DAY: mind.reached[mind.row] = true
-	return there
+	other = &""
+	instead = Callable()
+	var law: Callable = World.scenes.get(&"house_law", Callable())
+	var there: Variant = await law.call(self, station, _walk(how)) if law.is_valid() else null
+	if there == null: there = await order(human.use.bind(station, _walk(how)), 55.0)
+	if there and level == HumanMind.DAY and not over: mind.reached[mind.row] = true
+	return there and not over
+
+
+## Somebody may lay down how Robin has to walk: World.scenes["house_walk"], func(how) -> how.
+func _walk(how: StringName) -> StringName:
+	var way := how if how != &"" else mind.walk_style()
+	var rule: Callable = World.scenes.get(&"house_walk", Callable())
+	return rule.call(way) if rule.is_valid() else way
 
 
 ## Goes to a free place at this distance from a point and looks at it.
