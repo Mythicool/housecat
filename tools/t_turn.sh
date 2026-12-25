@@ -8,9 +8,9 @@ ask() { local w; read -r w < /proc/$$/winpid; python -S "$HERE/turn.py" "$1/.tur
 say() { if [ "$1" = 0 ]; then echo "  ok    $2"; else echo "  RED   $2   $3"; fi; }
 till() { local t=$SECONDS; until eval "$1"; do [ $((SECONDS-t)) -gt 45 ] && return 1; sleep 0.3; done; }      # till "<condition>"
 has() { case "$1" in $2) say 0 "$3";; *) say 1 "$3" "($1)";; esac; }
-line() {      # first come, first served, at most three small ones and five in all. The first ones hold their places until everybody is there
+line() {      # first come, first served, at most two small ones and four in all. The first ones hold their places until everybody is there
   local d=$T/line i; mkdir -p "$d"; for i in 1 2 3 4 5; do NEED=900 waiter "$d" "b$i" "$d/go" & till "[ -f $d/pid_b$i ]"; done; for i in 1 2 3; do waiter "$d" "w$i" "$d/go" & till "[ -f $d/pid_w$i ]"; done
-  till '[ $(ls "'"$d"'/.turns" | wc -l) = 5 ]'; sleep 3; : > "$d/go"; wait
+  till '[ $(ls "'"$d"'/.turns" | wc -l) = 4 ]'; sleep 3; : > "$d/go"; wait
   python - "$(cygpath -m "$d/log")" <<'P'
 import sys
 ev = sorted((float(a), s, n) for a, s, n, *_ in (l.split() for l in open(sys.argv[1])))
@@ -23,8 +23,8 @@ def most(f):
 order = lambda k: [n for _, s, n in ev if s == "+" and n[0] == k]
 swaps = lambda o: max((abs(i - (int(n[1:]) - 1)) for i, n in enumerate(o)), default=99)
 ok(len(ev) == 16, "8 tests have begun and ended", len(ev))
-ok(most(lambda n: 1) == 5, "five at once, never more", most(lambda n: 1))
-ok(most(lambda n: n[0] == "b") == 3, "three small ones at once", most(lambda n: n[0] == "b"))
+ok(most(lambda n: 1) == 4, "four at once, never more", most(lambda n: 1))
+ok(most(lambda n: n[0] == "b") == 2, "two small ones at once", most(lambda n: n[0] == "b"))
 for k in "bw": ok(swaps(order(k)) <= 1, "first come, first served: " + " ".join(order(k)), "out of order")
 P
 }
@@ -39,9 +39,10 @@ quiet() {     # a speed test waits for those that run, all others wait for the s
   local o; o=$(sort "$d/log" | awk '{printf "%s%s ", $2, $3}'); has "$o" "+a -a +q -q +[bc] *" "a speed test runs alone: $o"
 }
 memory() {    # no place without memory, and none when drive C: is full
-  local d=$T/memory; mkdir -p "$d"; has "$(TURN_FAKE=1100,9000,- ask "$d" blind 900 1)" "wait waits for memory*" "waits when there is no memory"
-  has "$(TURN_FAKE=60000,100,- ask "$d" blind 900 1)" "wait waits for memory*" "waits when C: is full"; has "$(TURN_FAKE=1250,9000,- ask "$d" blind 900 1)" 4 "a small one fits into 1250 MB"
-  has "$(TURN_FAKE=3500,9000,- ask "$d" window 2900 1)" "wait waits for memory*" "what the first one still will take counts"
+  local d=$T/memory; mkdir -p "$d"; has "$(TURN_FAKE=1100,9000,- ask "$d/1" blind 900 1)" "wait waits for memory*" "waits when there is no memory"
+  has "$(TURN_FAKE=60000,100,- ask "$d/2" blind 900 1)" "wait waits for memory*" "waits when C: is full"; has "$(TURN_FAKE=1250,9000,- ask "$d" blind 900 1)" 4 "a small one fits into 1250 MB"
+  has "$(TURN_FAKE=5300,9000,- ask "$d" window 2900 1)" "wait waits for memory*" "what the first one still will take counts"
+  has "$(TURN_FAKE=60000,1000,- ask "$d" window 2900 1)" "wait waits for memory*" "no second test when C: is nearly full"; has "$(TURN_FAKE=5600,9000,- ask "$d" window 2900 1)" 3 "a second one when there is room"
 }
 person() {    # somebody plays the finished game
   local d=$T/person; mkdir -p "$d"; has "$(TURN_FAKE=60000,9000,100 ask "$d" window 2900 1)" "wait somebody plays*" "no test begins while somebody plays"

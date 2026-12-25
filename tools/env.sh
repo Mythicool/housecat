@@ -4,7 +4,7 @@ GDEXE=$(ls "$LOCALAPPDATA"/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_*/G
 GAME="$ROOT/game"
 clean_log() { grep -avP "^Godot Engine v|^Vulkan [0-9]|^\s*$|OpenGL API|GDScript backtrace|^\s+\[[0-9]+\]|Unreferenced static|RID allocations|PagedAllocator|leaked|Leaked|at: (_free_rids|finalize|cleanup|~|unref)|\x1b\[" "$1" | awk '!seen[$0]++' | cut -c1-${WIDE:-240} | awk -v n="${LINES_MAX:-60}" 'NR<=n || /RESULT/'; }
 
-# --- Taking turns. Several sessions share this computer (4 cores, a game with a window needs 2.8 GB, one without 0.8 GB). Three places for games with a window, two more for tests without one (BLIND=1), so five games at most. The others wait in line, first come, first served.
+# --- Taking turns. Several sessions share this computer (4 cores, a game with a window needs 2.8 GB, one without 0.8 GB). Three places for games with a window, one more for tests without one (BLIND=1), so four games at most. The others wait in line, first come, first served.
 # The queue is tools/turn.py: it also looks whether there is memory and whether somebody plays the finished game. Its test is tools/t_turn.sh.
 # The time limit of a test begins when it has its place. QUIET=1 (speed tests): waits until no other test runs and keeps all others out until it ends, live benches rest meanwhile.
 TURNS="${TURNS_DIR:-$ROOT/shots/.turns}"; TURN=

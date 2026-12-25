@@ -1,14 +1,14 @@
 # Diary (newest first)
 
 ## 2026-12-24, 22:00, why every test was slow, and a cat that was empty
-- The waiting tests were the load, not the games: about 40 scripts asked for a place every 2 seconds and started some 100 small programs per second. Now `tools/turn.py` waits, one sleeping process per test, first come, first served, five games at once. Test: `tools/t_turn.sh`.
+- The waiting tests were the load, not the games: about 40 scripts asked for a place every 2 seconds and started some 100 small programs per second. Now `tools/turn.py` waits, one sleeping process per test, first come, first served, four games at once. A fifth place was tried and taken back: no faster, and the page file grew by 4 GB. Test: `tools/t_turn.sh`.
 - `tools/share.py` puts all games below normal priority, also those with a window. Before, tests without a window got 18 seconds of processor time in 5 minutes and died at their time limit.
 - Fault in the game (`src/gen/keep.gd`): without a graphics card the bodies cannot be made, and the empty result was saved in `user://cache`. Every later start loaded an empty cat. Now nothing is saved without a graphics card.
 - Second half of the same fault: each version of the game deleted the cache of all others. Now the two newest others stay, and the browser version has a data folder of its own.
 - A test without a window that finds no bodies runs once with a window (`tools/gd.sh`). Proven with an empty cache: 10 shapes made, none empty, the next blind run found them.
 - Tests that ran with a broken cat: 21:34 to 21:41 (`gd_h1u h8b h8t2 h1r_d h2o_strip h1r_e`). Their red checks say nothing.
 - Memory: Minecraft server, ChatGPT app and a hanging browser test ended, 9 GB free instead of 2.
-- Honest: the processor stays full. Seven builders, Codex, Chrome and five games want more than 8 threads. Three or four builders at once are enough for this computer.
+- Honest: the processor stays full. Seven builders, Codex, Chrome and four games want more than 8 threads. Three or four builders at once are enough for this computer.
 
 ## 2026-12-24, H1 the man in the chimney
 - The whole evening can be played from the title with keys: Robin puts out milk and a biscuit at 21:00, from 21:30 on bells, hooves, two boots that kick. Pull with teeth or with a run, he shoots out, whispers, works on tiptoe, hides from Robin (lamp, parcel, curtain), lays three presents, reads the list, leaves a cap or a lump of coal, is stuck again, PLOP, one boot stays. In the morning Robin finds it all.

@@ -8,7 +8,6 @@ import turn
 if not os.environ.get("QUIET"):
     need = int(os.environ.get("NEED") or 2900)
     kind = "bench" if os.environ.get("BENCH") else "blind" if need < 1500 else "window"
-    turn.PLACES["blind"] = "43"      # the old loops know no fifth place
     q, end, all_, p = turn.Turns(os.path.join(os.path.dirname(HERE), "shots", ".turns")), time.monotonic() + 120, turn.processes(), os.getpid()
     while all_.get(all_[p][0], (0, ""))[1] == "bash.exe":      # the script that waits is the highest bash above this process
         p = all_[p][0]
