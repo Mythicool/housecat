@@ -48,7 +48,8 @@ static func _rescue(s: MindScene) -> void:
 	await s.wait(Office.line(s, COMES, &"surprised") * 0.7)
 	if not await s.near(Vector3(5.04, 0.8, -4.50), 0.92, &"hurry") or s.over or c == null or not c.on: return
 	s.look(CallView.LENS)
-	await s.wait(0.5)
+	await s.order(s.human.crouch.bind(26.0, 0.28), 2.0)          # until the face is in the picture
+	if s.over: return
 	await s.wait(Office.line(s, SORRY, &"worried") + 0.3)
 	if s.over: return
 	s.mood(&"happy")
@@ -61,7 +62,10 @@ static func _rescue(s: MindScene) -> void:
 	while not s.over and c.on and s.mind.time < end:
 		await _answer(s, c)
 		await s.wait(0.4)
-	if s.over or not c.on: return
+	if s.over: return
+	if not c.on:
+		await s.order(s.human.crouch.bind(0.0, 0.0), 2.0)
+		return
 	await s.wait(Office.line(s, LEAVES, &"happy") * 0.6)
 	if s.over or not c.on: return
 	s.human.reach("r", _table() + Vector3(0.12, 0.04, 0), &"down")
@@ -69,6 +73,7 @@ static func _rescue(s: MindScene) -> void:
 	if s.over: return
 	c.finish()
 	s.human.let_go("r")
+	await s.order(s.human.crouch.bind(0.0, 0.0), 2.0)
 	await s.play(&"facepalm", 2.4)
 
 

@@ -592,7 +592,7 @@ func _speak(dt: float) -> void:
 		return
 	_idle -= dt
 	if _idle > 0.0 or not _lines.is_empty() or _pause > 0.0 or _going > 0.0 or hand > 0.0: return
-	_idle = randf_range(3.0, 6.0)
+	_idle = randf_range(3.0, 6.0) if view.what == &"" else randf_range(5.0, 10.0)
 	if view.what == &"sleep": return
 	if view.what != &"":
 		if randf() < 0.6: _say(0.0, [BOSS, EATS, DOG, INES, BALD].pick_random(), LOVE.pick_random(), &"baby_talk")
