@@ -7,7 +7,7 @@ The user: "push this project to github and make it playable online", and "i don'
 
 ## Current state
 - **Online: still the page of `cdac3a3`**, without the porch. Nothing was published in this session. Numbers to beat: ready after 60 to 63 s with the download, 36 to 55 pictures per second at 1280 x 720.
-- `main` up to `e8048ba` is merged (`e000c99`). What was changed for the browser stands in `docs/briefs/W1.md`, section "STATE of the day". **Nothing of it was seen in a picture yet.**
+- `main` up to `e8048ba` is merged (`e000c99`). The porch was made fit for the browser in `0e71572`, what exactly stands in `docs/briefs/W1.md`, section "STATE of the day". **The scripts are not checked** (the check ran out of time twice on the full computer), **and nothing of it was seen in a picture yet.**
 - Sounds and spoken lines of the porch are baked (`build/web_pack/sound.bin`, from `e000c99`). The picture pack is not baked yet, the export does it by itself.
 - A chain runs in the background: `build/w3_chain.sh`, its log is `build/w3_chain.txt`. It checks the scripts, commits, bakes and exports, records the shaders and takes the pictures `shots/porch/*.jpg`. When the session was closed it may have stopped: look at the last line of the log, and go on by hand from there.
 
