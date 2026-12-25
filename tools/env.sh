@@ -4,7 +4,7 @@ GDEXE=$(ls "$LOCALAPPDATA"/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_*/G
 GAME="$ROOT/game"
 clean_log() { grep -avP "^Godot Engine v|^Vulkan [0-9]|^\s*$|OpenGL API|GDScript backtrace|^\s+\[[0-9]+\]|Unreferenced static|RID allocations|PagedAllocator|leaked|Leaked|at: (_free_rids|finalize|cleanup|~|unref)|\x1b\[" "$1" | awk '!seen[$0]++' | cut -c1-${WIDE:-240} | awk -v n="${LINES_MAX:-60}" 'NR<=n || /RESULT/'; }
 
-# --- Taking turns. Several sessions share this computer (4 cores, one full game needs 2.6 GB). Three places, at most two of them for live benches, the others wait.
+# --- Taking turns. Several sessions share this computer (4 cores, one full game needs 2.6 GB). Three places, at most two of them for live benches, and two more for tests without a window (BLIND=1). The others wait.
 # The time limit of a test begins when it has its place. QUIET=1 (speed tests): waits until no other test runs and keeps all others out until it ends, live benches rest meanwhile.
 TURNS="$ROOT/shots/.turns"; TURN=
 [ -f "$GAME/override.cfg" ] || printf '; Written by tools/env.sh, not in git. Windows of tests never take the keyboard from the user, and main.gd puts them outside the screens. For a person main.gd undoes it.\n[display]\nwindow/size/no_focus=true\nwindow/size/initial_position_type=0\nwindow/size/initial_position=Vector2i(12000, 300)\n' > "$GAME/override.cfg"
@@ -31,7 +31,7 @@ _room() {
   [ "$a" -ge $((n+spare)) ] && [ "$c" -ge 250 ]      # as long as there is enough to promise, the page file does not grow
 }
 take_turn() {  # take_turn [bench]. The place is given back when the script ends.
-  local i t0=$SECONDS asked=-100 full= places="3 2 1"; [ "$1" = bench ] && places="1 2"; mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT
+  local i t0=$SECONDS asked=-100 full= places="3 2 1"; [ "$1" = bench ] && places="1 2"; [ "${NEED:-2900}" -lt 1500 ] && places="5 4 3"; mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT
   while [ -z "$TURN" ]; do
     if [ $((SECONDS-asked)) -ge 10 ]; then wait_person; asked=$SECONDS; _sweep; if _room; then full=; else [ -z "$full" ] && echo "(waits for memory: $ROOM free)"; full=1; fi; fi      # not in every turn of the loop, each look starts a program
     _sweep; if [ -n "$full" ]; then sleep 3; continue; fi
