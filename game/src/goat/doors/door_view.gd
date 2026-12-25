@@ -133,7 +133,7 @@ func _adapt(foot: Vector3, k: float) -> void:
 	var most := 0.0
 	for side: float in [-0.5, 0.5]:
 		var b := l.bounce.brightness(foot + _way * side + Vector3.UP * 0.3, -_cam.global_basis.z)
-		most = maxf(most, b if b >= 0.0 else l.sky_side.y)
+		most = maxf(most, b if b >= 0.0 else l.sky_side.y * 0.5)
 	if most > 0.0: l.env.tonemap_exposure = lerpf(l.exposure, minf(l.exposure, HouseLight.EYE * pow(maxf(most, HouseLight.DARKEST), -HouseLight.ADAPT) * 1.35), k)
 
 

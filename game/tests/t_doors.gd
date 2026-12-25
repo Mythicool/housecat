@@ -5,6 +5,7 @@ extends CatBench
 ##   paw     one arm below every door from both sides: it finds a hair tie and brings it back; walls still stop the usual paw    foot  a foot and a hand of Robin (--mind)
 ##   service two meows, and Robin opens the door six times, a little nearer to despair each time (--mind)    how  a cat below a shut door, and Robin on the other side (--mind)
 ##   save    the stage of the service is kept, a new day begins kindly; the view of the doll's house gives everything back
+##   speed   pictures per second with the house cut open, half a cat in each room (QUIET=1, not in the usual list)
 ##   half    it lies still in the middle, longer than the rescue of a lost cat takes, and every way out of there
 
 var cat: Cat
@@ -263,6 +264,16 @@ func _part_foot() -> void:
 	expect(not me.on and cat.mode == Cat.Mode.GROUND and not d.is_held(), "and everybody goes on, Robin does %s" % r.activity)
 
 
+func _part_speed() -> void:
+	var d: Door = (World.house as House).doors[&"hall_bath"]
+	await stand(d, -1.0)
+	await wait(120)
+	await perf("before the door", 3.0)
+	await _into_the_middle(d, -1.0)
+	await wait(60)
+	await perf("cut open", 3.0)
+
+
 func _quiet_robin(at: Vector3) -> Human:
 	var r := World.human as Human
 	r.mind.has_day = false
@@ -372,6 +383,7 @@ func _part_save() -> void:
 	await _into_the_middle(d, -1.0)
 	var v := (World.house as House).view
 	expect(DoorView.now.much > 0.9 and v.also.has(&"bath") and v.also.has(&"hall") and (World.cam as Camera3D).near > 0.3, "cut open: %.2f, rooms %s, near %.2f" % [DoorView.now.much, v.also, (World.cam as Camera3D).near])
+	expect(DoorView.now.cost_usec < 1500, "the view costs %d microseconds" % DoorView.now.cost_usec)
 	press("jump")
 	await ticks(90)
 	expect(DoorView.now.much <= 0.0 and v.also.is_empty() and is_equal_approx((World.cam as Camera3D).near, CatCamera.NEAR) and not DoorView.now._sheet.visible, "and shut again: rooms %s, near %.3f" % [v.also, (World.cam as Camera3D).near])
