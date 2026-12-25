@@ -1,29 +1,58 @@
-a_boot 150 --auto=t_boot --ui --mind
-a_goat 300 --auto=t_goat --mind --only=base,weight,pace,look,float,walls,claim,end,mood,voice,scenes
-a_stunt 420 --auto=t_stunt --mods=core,gen,house,props,cat --only=flip,flop,pop,throws,bounce,walls,slide,camera,ride,chain,slow,random
-a_props 360 --auto=t_props --mods=core,gen,house,props,cat --only=calm,fall,push,play,land,hands,breaks,wet
-a_use 300 --auto=t_use --mods=core,gen,house,props,cat --only=bowls,claws,leaves,nests,mess,litter,knead
+a_boot 240 --auto=t_boot --ui --mind
+a_goat1 400 --auto=t_goat --mind --only=base,weight,pace,look,float
+a_goat2 400 --auto=t_goat --mind --only=walls,claim,end,mood,voice,scenes
+a_stunt1 400 --auto=t_stunt --mods=core,gen,house,props,cat --only=flip,flop,pop,throws,bounce
+a_stunt2 400 --auto=t_stunt --mods=core,gen,house,props,cat --only=walls,slide,camera,ride,chain,random
+a_stunt3 300 --auto=t_stunt --mods=core,gen,house,props,cat --only=slow
+a_stunt4 400 --auto=t_stunt --mods=core,cat --only=flip,flop,pop,throws,bounce,walls,slide,ride,chain
+a_props1 400 --auto=t_props --mods=core,gen,house,props,cat --only=calm,fall,push,play
+a_props2 400 --auto=t_props --mods=core,gen,house,props,cat --only=land,hands,breaks,wet
+a_use 400 --auto=t_use --mods=core,gen,house,props,cat --only=bowls,claws,leaves,nests,mess,litter,knead
 a_toys1 420 --auto=t_toys --mods=core,gen,house,props,cat,goat --only=cucumber
-a_toys2 420 --auto=t_toys --mods=core,gen,house,props,cat,human,sim,goat --mind --only=toaster,chair,sled,bowl,robin,gift --rides=5
-a_toys3 360 --auto=t_toys2 --mods=core,gen,house,props,cat,goat,audio --only=rug,robot,lamp,soap,ends,hush
-a_bite 360 --auto=t_bite --mods=core,gen,house,props,cat,human,goat --mind --only=drag,open,hang,paper,sock,lift,cape,bungee,seams,calm
-a_charms 420 --auto=t_charms --mind --only=bells,wear,meow,static,toast,heavy,rubber,pairs,seams,save
-a_secret 420 --auto=t_secrets --mods=core,gen,house,props,cat,human,sim,goat --mind --only=ducks,balls,goods,catnip,council,save,deliver,theft,stop,codex,post
-a_mum 240 --auto=t_secrets --mods=core,gen,house,props,cat,sim,goat --only=mum
-a_run 300 --auto=t_run --mods=core,gen,house,props,cat,sim,goat,ui --ui --slow --only=points,amounts,repeat,grace,crime,washing,strip,records,dares,wishes,slow,save,long,calm,real,places,ends
-a_slap1 360 --auto=t_slapstick --mind --only=fall,windmill,skate,reasons,shins,drop,scene,climb,audience,careful --fps=0
-a_slap2 420 --auto=t_slapstick --mind --only=rodeo,chase,again --fps=0
-a_mind1 360 --auto=t_mind --mind --only=words,ears,reach,fly,scenes --list=look_up,check,broke,scold,wipe,put_back,stare,spared,no,shoo,laugh,sigh,facepalm,resign,carry,timeout,off,photo --fps=0
-a_mind2 360 --auto=t_mind --mind --only=scenes --list=play,treat,lap,greet,in_way,night,early,tree,tap,tv,record,curtain,paper,robot,leaf,letter,gift,feed,tripped --fps=0
-a_first1 420 --auto=t_first --ui --mind --title --only=pad,start --nofilm
+a_toys2 500 --auto=t_toys --mods=core,gen,house,props,cat,human,sim,goat --mind --only=toaster
+a_toys3 400 --auto=t_toys2 --mods=core,gen,house,props,cat,goat,audio --only=rug,robot,lamp
+a_toys4 400 --auto=t_toys --mods=core,gen,house,props,cat,human,sim,goat --mind --only=chair,sled,bowl,robin,gift --rides=5
+a_toys5 400 --auto=t_toys2 --mods=core,gen,house,props,cat,goat,audio --only=soap,ends,hush
+a_toys6 400 --auto=t_toys2 --mods=core,gen,house,props,cat,human,sim,goat --mind --only=robin
+a_bite1 400 --auto=t_bite --mods=core,gen,house,props,cat,human,goat --mind --only=drag,tow,throw,open,hang,paper,sock
+a_bite2 400 --auto=t_bite --mods=core,gen,house,props,cat,human,goat --mind --only=lift,air,rally,cloth,cape,bungee,seams,calm
+a_charms1 420 --auto=t_charms --mind --only=bells,reach,wear,meow
+a_charms2 420 --auto=t_charms --mind --only=static,toast,dot,heavy,rubber
+a_charms3 420 --auto=t_charms --mind --only=pairs,seams,save
+a_secret1 420 --auto=t_secrets --mods=core,gen,house,props,cat,sim,goat --only=shop,ducks,balls,goods,balloons
+a_secret2 420 --auto=t_secrets --mods=core,gen,house,props,cat,human,sim,goat --mind --only=catnip,council,save
+a_secret3 420 --auto=t_secrets --mods=core,gen,house,props,cat,human,sim,goat --mind --only=deliver,theft,stop
+a_secret4 420 --auto=t_secrets --mods=core,gen,house,props,cat,human,sim,goat --mind --only=codex,post
+a_secret5 420 --auto=t_secrets --mods=core,gen,house,props,cat,human,sim,goat --mind --only=chicken,can
+a_mum 300 --auto=t_secrets --mods=core,gen,house,props,cat,sim,goat --only=mum
+a_run1 300 --auto=t_run --mods=core,gen,house,props,cat,sim,goat,ui --ui --slow --only=points,amounts,repeat,grace,crime,washing,strip,records,dares,wishes
+a_run2 300 --auto=t_run --mods=core,gen,house,props,cat,sim,goat,ui --ui --slow --only=slow,save,long,calm,real,places,ends
+a_slap1 420 --auto=t_slapstick --mind --only=fall,windmill,skate,reasons,shins --fps=0
+a_slap2 600 --auto=t_slapstick --mind --only=rodeo --fps=0
+a_slap3 420 --auto=t_slapstick --mind --only=drop,scene,climb,audience,careful --fps=0
+a_slap4 600 --auto=t_slapstick --mind --only=chase,again --fps=0
+a_mind1 420 --auto=t_mind --mind --only=words,ears,reach,fly --fps=0
+a_mind2 420 --auto=t_mind --mind --only=scenes --list=play,treat,lap,greet,in_way,night,early,tree,tap,tv --fps=0
+a_mind3 420 --auto=t_mind --mind --only=scenes --list=look_up,check,broke,scold,wipe,put_back,stare,spared,no --fps=0
+a_mind4 420 --auto=t_mind --mind --only=scenes --list=shoo,laugh,sigh,facepalm,resign,carry,timeout,off,photo,pet --fps=0
+a_mind5 420 --auto=t_mind --mind --only=scenes --list=record,curtain,paper,robot,leaf,letter,gift,feed,tripped --fps=0
+a_first1 420 --auto=t_first --ui --mind --title --only=start --nofilm
 a_first2 300 --auto=t_first --ui --mind --title --only=bell --nofilm
-a_pairs1 420 --auto=t_chaos --ui --mind --only=pairs --first=limp,thrown,chair,sled,bowl,lamp --then=limp,thrown,chair,sled,bowl,lamp,rodeo,bite,thunder,static,toast,dot,heavy,rubber,catnip,council,can,chicken,rage,bath_day,vet,carried,asleep,diary,title,pause,save --fps=0
-a_pairs2 420 --auto=t_chaos --ui --mind --only=pairs --first=rodeo,bite,thunder,static,toast,dot --then=limp,thrown,chair,sled,bowl,lamp,rodeo,bite,thunder,static,toast,dot,heavy,rubber,catnip,council,can,chicken,rage,bath_day,vet,carried,asleep,diary,title,pause,save --fps=0
-a_pairs3 420 --auto=t_chaos --ui --mind --only=pairs --first=heavy,rubber,catnip,council,can --then=limp,thrown,chair,sled,bowl,lamp,rodeo,bite,thunder,static,toast,dot,heavy,rubber,catnip,council,can,chicken,rage,bath_day,vet,carried,asleep,diary,title,pause,save --fps=0
-a_pairs4 420 --auto=t_chaos --ui --mind --only=pairs --first=chicken,rage,bath_day,vet,carried --then=limp,thrown,chair,sled,bowl,lamp,rodeo,bite,thunder,static,toast,dot,heavy,rubber,catnip,council,can,chicken,rage,bath_day,vet,carried,asleep,diary,title,pause,save --fps=0
-a_pairs5 420 --auto=t_chaos --ui --mind --only=pairs --first=asleep,diary,title,pause,save --then=limp,thrown,chair,sled,bowl,lamp,rodeo,bite,thunder,static,toast,dot,heavy,rubber,catnip,council,can,chicken,rage,bath_day,vet,carried,asleep,diary,title,pause,save --fps=0
-a_gym1 300 --auto=t_gym --mods=core,cat --standin --only=speeds,jumps,tight,climb,strange,edges,floor,acts
-a_gym2 300 --auto=t_gym --mods=core,cat --standin --only=random,ways,view,gone
+a_first3 300 --auto=t_first --ui --mind --title --only=pad,pages --nofilm
+a_pairs1 600 --auto=t_chaos --ui --mind --only=pairs --first=limp,thrown,chair,sled --fps=0
+a_pairs2 600 --auto=t_chaos --ui --mind --only=pairs --first=bowl,lamp,rodeo,bite --fps=0
+a_pairs3 600 --auto=t_chaos --ui --mind --only=pairs --first=thunder,static,toast,dot --fps=0
+a_pairs4 600 --auto=t_chaos --ui --mind --only=pairs --first=heavy,rubber,catnip,council --fps=0
+a_pairs5 600 --auto=t_chaos --ui --mind --only=pairs --first=can,chicken,rage,bath_day --fps=0
+a_pairs6 600 --auto=t_chaos --ui --mind --only=pairs --first=vet,carried,asleep,diary --fps=0
+a_pairs7 600 --auto=t_chaos --ui --mind --only=pairs --first=title,pause,save,warp --fps=0
+a_pairs8 600 --auto=t_chaos --ui --mind --only=pairs --first=three,bag,bread,label --fps=0
+a_pairs9 600 --auto=t_chaos --ui --mind --only=pairs --first=visitor,ball,jet,stare --fps=0
+a_pairs10 600 --auto=t_chaos --ui --mind --only=pairs --first=geyser,films,again,call,copies --fps=0
+a_gaps 420 --auto=t_chaos --ui --mind --only=gaps,shots --fps=0
+a_gym1 400 --auto=t_gym --mods=core,cat --standin --only=speeds,jumps,tight,climb,strange,edges,floor,acts
+a_gym2 400 --auto=t_gym --mods=core,cat --standin --only=random
+a_gym3 400 --auto=t_gym --mods=core,cat --standin --only=ways,view,gone
 a_housecat 360 --auto=t_cat_house --mods=core,gen,house,props,cat --hands --wild=60
 a_house 150 --auto=t_house --mods=core,gen,house --rooms=none
 a_kit 150 --auto=t_kit --mods=core,gen
@@ -31,16 +60,62 @@ a_kitchen 360 --auto=t_kitchen --mods=core,gen,house,cat --rooms=kitchen --stand
 a_living 360 --auto=t_living --mods=core,gen,house,cat --rooms=living --standin --part=leaf,place,reach
 a_rooms 150 --auto=t_rooms --mods=core,gen,house --rooms=bedroom,office,bath,hall,utility --only=places
 a_human 150 --auto=t_human --mods=core,gen
-a_hmotion 360 --auto=t_human_motion --mods=core,gen,cat --mind --only=walk,styles,square,turn,orders,bed,sit,lie,reach,plays,rest,cat
-a_hway 420 --auto=t_human_way --mods=core,gen,house,props,cat,human --mind --only=map,trip,doors,leaves,mug,cat,arm,sees,sleep --fps=0
+a_hmotion1 360 --auto=t_human_motion --mods=core,gen,cat --mind --only=walk,styles,square,turn,orders
+a_hmotion2 360 --auto=t_human_motion --mods=core,gen,cat --mind --only=bed,sit,lie,reach,plays,rest,cat
+a_hway1 420 --auto=t_human_way --mods=core,gen,house,props,cat,human --mind --only=map,trip,doors --fps=0
+a_hway2 420 --auto=t_human_way --mods=core,gen,house,props,cat,human --mind --only=leaves,mug,cat,arm,sees,sleep --fps=0
 a_coat 240 --auto=t_cat_looks --only=card
 a_motion 300 --auto=t_motion --mods=core,cat --film=none --trace=stand
 a_shadows 240 --auto=t_shadows --mods=core,gen,house,props,cat,human --mind --only=draws --hours=13,19
 a_sim 300 --auto=t_sim --only=rules,day,save --life=a_sim
 a_ui 240 --auto=t_ui --ui --mind --title --only=game,play,apart
 a_sound 240 --auto=t_sound --mods=core,gen,audio --faults
-a_set 420 --auto=t_set --mods=core,gen,house,props,cat --hour=11 --only=tree,robot,round,curtain,paper,tap,machines,blanket
+a_set1 420 --auto=t_set --mods=core,gen,house,props,cat --hour=11 --only=tree,robot,round,curtain
+a_set2 420 --auto=t_set --mods=core,gen,house,props,cat --hour=11 --only=paper,tap,machines,blanket
 a_whole 360 --auto=t_whole --ui --mind --only=events --fps=0
-a_days 360 --auto=t_days --ui --mind --only=mid,old --life=a_days --first=limp,thrown,chair,sled,bowl,lamp,rodeo,bite,thunder,static,toast,dot,heavy,rubber,catnip,council,can,chicken,rage,bath_day,vet,carried,asleep,diary,title,pause,save --fps=0
-a_wild 420 --auto=t_wild --ui --mind --slow --only=kitchen,bed,sofa,chair,sled,bowl,cucumber,rodeo,great
-a_exit 150 --auto=t_exit --mind --ui --frames=240 --do=stop
+a_days 420 --auto=t_days --ui --mind --only=mid,old --life=a_days --fps=0
+a_wild1 420 --auto=t_wild --ui --mind --slow --only=kitchen,bed,sofa,chair
+a_wild2 420 --auto=t_wild --ui --mind --slow --only=sled,bowl,cucumber,rodeo,great
+a_exit 200 --auto=t_exit --mind --ui --frames=240 --do=stop
+a_visit1 500 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=chimney,pull,alone,shh
+a_visit2 500 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=work,away,save
+a_visit3 500 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=cap,sack
+a_visit4 500 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=list,present,snack
+a_visit5 500 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=charms
+a_visit6 500 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=seams,kept
+a_visit7 600 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=broken --stages=sky,stuck,out,shh
+a_visit8 600 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --only=broken --stages=work,hide,away,cork
+a_visit9 500 --auto=t_visitor --mods=core,gen,house,props,cat,human,sim,goat --mind --only=hide,morning
+a_visit10 600 --auto=t_visitor --ui --mind --title --evening --only=night
+a_frame1 500 --auto=t_frame --ui --mind --acts=cloth,soap,toaster,robot,towed
+a_frame2 500 --auto=t_frame --ui --mind --acts=lamp,carpet,chair,box,line
+a_frame3 500 --auto=t_frame --ui --mind --acts=thunder,static,toast,dot,slip,heels,bed,cupboard
+a_gadg1 400 --auto=t_gadgets --mods=core,gen,house,props,cat,goat,sim --only=bag,baguette
+a_gadg2 400 --auto=t_gadgets --mods=core,gen,house,props,cat,goat,sim --only=label,wrap
+a_gadg3 500 --auto=t_gadgets --ui --mind --only=robin,first,save
+a_gadg4 500 --auto=t_gadgets --ui --mind --only=chaos
+a_social1 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=hands,edges,miss,slip
+a_social2 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=memory,no,robot
+a_social3 420 --auto=t_social --mods=core,gen,house,props,cat,human,sim,goat --mind --only=photo,save,broken
+a_hours1 420 --auto=t_hours --mods=core,gen,house,props,cat,human,sim,goat --mind --only=can,rooms,carry,camera
+a_hours2 420 --auto=t_hours --mods=core,gen,house,props,cat,human,sim,goat --mind --only=gallop,shelf,light,robin,save
+a_replay1 300 --auto=t_replay --mods=core,gen,house,props,cat,human,sim,goat --ui --only=cameras,moments,nose
+a_replay2 300 --auto=t_replay --mods=core,gen,house,props,cat,human,sim,goat --ui --only=save,seams,tv
+a_replay3 400 --auto=t_replay --ui --mind --only=evening
+a_replay4 400 --auto=t_replay --ui --mind --only=off
+a_replay5 300 --auto=t_replay --ui --only=diary,album
+a_replay6 300 --auto=t_replay --ui --mind --only=again,back
+a_office1 420 --auto=t_office --mind --only=copy,poses,queue,hang
+a_office2 420 --auto=t_office --mind --only=robin,call,mute
+a_office3 420 --auto=t_office --mind --only=share,hand,tricks
+a_office4 420 --auto=t_office --mind --only=boss,end,save
+a_roll1 420 --auto=t_roll --mods=core,gen,house,props,cat,human,sim,goat --mind --only=ball,wall,bed,heavy
+a_roll2 420 --auto=t_roll --mods=core,gen,house,props,cat,human,sim,goat --mind --only=jet,robin,lever,shower
+a_roll3 420 --auto=t_roll --mods=core,gen,house,props,cat,human,sim,goat --mind --only=geyser,things,save
+a_roll4 500 --auto=t_roll --mods=core,gen,house,props,cat,human,sim,goat --mind --only=doors
+a_roll5 600 --auto=t_roll --mods=core,gen,house,props,cat,human,sim,goat --mind --only=seams
+a_porch1 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=door,glass,latch,bite
+a_porch2 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=snow,hop,dive,mole
+a_porch3 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=ball,burst
+a_porch4 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=wall,robin
+a_porch5 420 --auto=t_porch --mods=core,gen,house,props,cat,human,sim,goat --mind --only=coat,shovel,roof,lost,night,reset

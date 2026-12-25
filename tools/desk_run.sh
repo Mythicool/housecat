@@ -27,6 +27,7 @@ E
   fi
   if [ -s "$J/lines.txt" ]; then
     [ -z "$COPY" ] && COPY=$(bash "$ROOT/tools/copy.sh")          # the last commit
+    [ "$WHO" = ALL ] && export LAST=1          # old tests stand behind the tests of those who build
     LINES_MAX=300 JOBS=${DESK_JOBS:-2} bash "${COPY:-$ROOT}/tools/side.sh" < "$J/lines.txt" > "$J/res.txt" 2>&1
     { echo "## Results"; echo '```'; grep -v "BUG, indexing" "$J/res.txt" | cut -c1-260 | head -60; echo '```'; } >> "$A"
     if grep -qE "RESULT BAD|FAIL|SCRIPT ERROR|exit (124|error|1[0-9][0-9])\]" "$J/res.txt" || [ "$(grep -c 'RESULT ok' "$J/res.txt")" -lt "$(grep -cE '^\S+ [0-9]+ ' "$J/lines.txt")" ]; then
@@ -49,10 +50,12 @@ For each sheet: does one understand the joke without a word? What looks wrong or
   fi
   [ -n "$WHY" ] && wait $WHY; cat "$J/why.md" "$J/gem.md" >> "$A" 2>/dev/null
   mv "$A" "$J/answer.md"; echo "done" > "$J/state"; }
+for X in "$D"/*/state; do S=; { read -r S < "$X"; } 2>/dev/null; case "$S" in taken|running) echo "ended in the middle" > "$X";; esac; done      # jobs of a desk that was killed
 T0=$SECONDS; echo "the desk is open ($$)"
 while [ ! -f "$D/stop" ] && [ $((SECONDS-T0)) -lt 36000 ]; do
   for J in "$D"/*/; do J=${J%/}; S=; { read -r S < "$J/state"; } 2>/dev/null; [ "$S" = new ] || continue      # no cat: two programs for each old job, all day long
-    [ "$(jobs -rp | wc -l)" -ge "${DESK_HANDS:-4}" ] && break
+    [ "$(jobs -rp | wc -l)" -ge "${DESK_HANDS:-7}" ] && break
+    if [[ $J == *_ALL* ]]; then N=0; for X in "$D"/*_ALL*/state; do S=; { read -r S < "$X"; } 2>/dev/null; [ "$S" = taken ] || [ "$S" = running ] && N=$((N+1)); done; [ $N -ge "${DESK_OLD:-4}" ] && continue; fi      # the old tests leave hands for the others
     echo taken > "$J/state"; work "$J" & done
   sleep 4
 done; wait; P=; { read -r P < "$D/pid"; } 2>/dev/null; [ "$P" = $$ ] && rm -f "$D/pid"
