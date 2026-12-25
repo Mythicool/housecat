@@ -1360,6 +1360,7 @@ func go_away(why: StringName) -> void:
 	_finish()
 	if was in [&"shh", &"work", &"hide", &"away", &"cork", &"chase"] or why in [&"morning", &"late"]:
 		_all_presents()
+		morning_due = seen
 		if not jokes.gift_done and seen: jokes.lay_gift(what, VisitorJokes.GIFT_SPOT)
 	elif seen:                                   # he was not really here yet: he comes again
 		night = -1
@@ -1370,8 +1371,8 @@ func go_away(why: StringName) -> void:
 		Soot.puff(at, 0.9)
 		Sfx.play(&"soot_puff", at, 4.0)
 		Sfx.play(&"cork_plop", _flue(0.8), 2.0)
-	if was != &"sky" and was != &"stuck" and boot_at == null: lay_boot(Transform3D(Basis(Vector3.UP, fire.global_rotation.y + 0.5), _hearth(-0.30, 1.16)))
-	if why in [&"late", &"others", &"morning", &"sleep"]: _write_diary()
+	if not was in [&"sky", &"stuck", &"out"] and boot_at == null: lay_boot(Transform3D(Basis(Vector3.UP, fire.global_rotation.y + 0.5), _hearth(-0.30, 1.16)))
+	if night >= 0 and why in [&"late", &"others", &"morning", &"sleep"]: _write_diary()
 
 
 func _on_end(why: StringName) -> void:
