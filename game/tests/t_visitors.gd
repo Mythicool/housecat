@@ -399,6 +399,12 @@ func _cost() -> void:
 		all += v.cost_usec
 		worst = maxi(worst, v.cost_usec)
 	expect(all / 240.0 < 250.0, "%.0f us in a tick with the plumber, worst %d" % [all / 240.0, worst])
+	if DisplayServer.get_name() == "headless": return
+	look(Vector3(-3.0, 0.3, -2.5), Vector3(-4.2, 0.4, -3.9), 65.0)          # QUIET=1: the whole kitchen, with him and without him
+	await perf("with the plumber")
+	v.go_away(&"test")
+	await wait(30)
+	await perf("without him")
 
 
 # =====================================================================  the looks

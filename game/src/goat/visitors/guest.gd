@@ -133,7 +133,10 @@ func _write(r: int) -> void:
 	if laps > 0:
 		await v.talk(r, LINES.note, &"whisper")
 		if not v.alive(r): return
-	var at := Transform3D(Basis(Vector3.UP, 2.2), _table.origin + Vector3(-0.075, 0.003, 0.085))
+	var on := Vector3(TEA_AT.x + 0.11, _table.origin.y, TEA_AT.z + 0.09)          # the free half of the table
+	var top := World.ray(on + Vector3.UP * 0.3, on + Vector3.DOWN * 0.1, World.L_FURNITURE | World.L_PROPS)          # a book may lie there
+	if not top.is_empty(): on.y = top.position.y
+	var at := Transform3D(Basis(Vector3.UP, 2.2), on + Vector3.UP * 0.003)
 	Props.make(&"letter", at, {"size": Vector3(0.105, 0.0006, 0.148), "title": "note of the guest", "text": LINES.note if laps > 0 else "NICE TEA. BIG EYES."}, false)
 	he.look(null)
 
