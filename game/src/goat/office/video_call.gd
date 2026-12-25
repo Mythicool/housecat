@@ -18,7 +18,7 @@ const NAMES := ["gloria", "tom", "bo", "priya", "otto", "ines", "robin"]
 const VOICES := [{"size": 0.98, "base": 188.0}, {"size": 0.90, "base": 118.0}, {"size": 0.84, "base": 98.0}, {"size": 1.08, "base": 222.0}, {"size": 0.87, "base": 136.0}, {"size": 1.03, "base": 204.0}]
 const RINGS := 21.0              ## seconds until they give up
 const COUNTS := 9.0              ## seconds of cat until the call is hers
-const VIEW := Vector2(-0.42, 0.62)               ## for the camera: metres farther away, steepness
+const VIEW := Vector2(-0.52, 0.66)               ## for the camera: metres farther away, steepness
 const LONELY := 16.0             ## seconds without anybody before the lens until they go
 
 const WORK := ["the numbers for the third quarter, by friday.", "i think we should put a pin in that.", "can everybody see my screen?", "let us circle back on the budget.", "as i said in my last letter,", "there is a small problem with the big problem."]
@@ -284,7 +284,7 @@ func leave(why: StringName = &"end") -> void:
 	on = false
 	last_end = why
 	view.rest()
-	(World.cat as Cat).look(&"call", {})
+	_no_dog()
 	_ask_for_a_view()
 	_lines.clear()
 	for h in heads: Voice.hush(h)
@@ -320,7 +320,7 @@ func tick(dt: float) -> bool:
 	sharing = maxf(sharing - dt, 0.0)
 	_clap = maxf(_clap - dt, 0.0)
 	_dog_for -= dt
-	if _dog_for <= 0.0 and _dog == 2.0: (World.cat as Cat).look(&"call", {})
+	if _dog_for <= 0.0 and _dog == 2.0: _no_dog()
 	if _dog_for <= 0.0: _dog = 1.0 if view.what != &"" else 0.0
 	_dip = lerpf(_dip, 1.0 if moods[BALD] in [AWW, SHOCK, LAUGH] else 0.42 if moods[BALD] == WAITS else 0.0, 1.0 - exp(-dt * 7.0))
 	_pin = move_toward(_pin, 1.0 if sharing > 0.0 or hand > 0.0 or _what_for > 0.7 or _empty > 0.0 and _empty < 3.0 and seen_for > 1.0 else 0.0, dt * 2.2)
@@ -462,7 +462,17 @@ func _bark() -> void:
 	_dog = 2.0
 	_dog_for = 1.3
 	Sfx.play(&"dog_woof", heads[DOG].global_position)
-	if view.what != &"": (World.cat as Cat).look(&"call", {"puff": 0.45, "pupil": 1.0})
+	var cat := World.cat as Cat
+	if view.what == &"" or not cat.mode == Cat.Mode.GROUND: return
+	cat.look(&"call", {"puff": 0.45, "pupil": 1.0})
+	if cat.attention == null: cat.attention = heads[DOG]
+
+
+func _no_dog() -> void:
+	var cat := World.cat as Cat
+	if not is_instance_valid(cat): return
+	cat.look(&"call", {})
+	if is_same(cat.attention, heads[DOG]): cat.attention = null
 
 
 ## A paw against the glass: whoever sits there ducks.

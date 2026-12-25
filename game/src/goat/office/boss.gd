@@ -7,7 +7,7 @@ const CALLS := 3
 const PLACE := Vector3(5.63, 0.760, -4.60)       ## of the mug, beside the lamp
 const TIE := Color(0.72, 0.07, 0.10)
 const LINES := [[0, "WHO is for the CAT?"], [0, "SMOKEY is the new BOSS."]]
-const DOTS := {"B": "11110100011111010001100011111", "O": "0111010001100011000110001", "S": "0111110000011100000111110"}
+const DOTS := {"B": "111101000111110100011000111110", "O": "011101000110001100011000101110", "S": "011111000001110000011000101110"}
 
 static var me: CatBoss
 
@@ -91,12 +91,12 @@ func _dress() -> void:
 	tie.bone_name = "neck1"
 	var k := Kit.new()
 	var red := KitchenParts.m(k, &"cotton", TIE)
-	var gold := KitchenParts.m(k, &"cotton", Color(0.93, 0.76, 0.30))
 	k.extrude([Vector2(-0.0055, 0.006), Vector2(0.0055, 0.006), Vector2(0.0040, -0.006), Vector2(-0.0040, -0.006)], 0.006, Transform3D.IDENTITY, red, 0.001)
 	k.extrude([Vector2(-0.0036, -0.006), Vector2(0.0036, -0.006), Vector2(0.0105, -0.050), Vector2(0.0, -0.062), Vector2(-0.0105, -0.050)], 0.0024, Transform3D.IDENTITY, red, 0.0006)
+	var gold := KitchenParts.m(k, &"cotton", Color(0.93, 0.76, 0.30))          # the colour is kept in k until the next one
 	for i in 3: k.box(Vector3(0.0095 + i * 0.0030, 0.0028, 0.0030), Kit.put(0, -0.018 - i * 0.012, 0.0002, 0, 0, 24), gold, 0.0004)
 	k.build(tie, "Tie", HANGS)
-const HANGS := Transform3D(Basis(Vector3(1.35, 0, 0), Vector3(0, 1.35, 0), Vector3(0, 0, 1.35)), Vector3(0, -0.030, -0.066))
+const HANGS := Transform3D(Basis(Vector3(1.35, 0, 0), Vector3(0, 1.35, 0), Vector3(0, 0, 1.35)), Vector3(0, -0.030, -0.078))
 
 
 func _undress() -> void:
