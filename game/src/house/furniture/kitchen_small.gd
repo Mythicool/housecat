@@ -36,24 +36,98 @@ static func coffee_machine(k: Kit, tint := Color(0.94, 0.94, 0.92)) -> void:
 
 
 static func kettle(k: Kit, tint := Color(0.68, 0.16, 0.1)) -> void:
-	k.lathe([[0, 0], [0.065, 0], [0.077, 0.006], [0.081, 0.013], [0.079, 0.015], [0, 0.015]], Vector3(0.02, 0, 0), P.m(k, &"brushed_metal"))
-	k.lathe([[0.074, 0.008], [0.083, 0.025], [0.085, 0.066], [0.075, 0.108], [0.047, 0.136], [0.038, 0.14], [0.037, 0.139], [0.046, 0.135], [0.074, 0.107], [0.084, 0.066], [0.082, 0.025], [0.073, 0.009]], Vector3(0.02, 0, 0), P.m(k, &"gloss", tint), 0.001)
-	k.lathe([[0.037, 0.137], [0.04, 0.139], [0.04, 0.142], [0.037, 0.142]], Vector3(0.02, 0, 0), P.m(k, &"chrome"), 0.0005)
-	k.lathe([[0, 0.143], [0.041, 0.143], [0.037, 0.148], [0.021, 0.153], [0, 0.153]], Vector3(0.02, 0, 0), P.m(k, &"gloss", tint))
-	k.cylinder(0.009, 0.007, Vector3(0.02, 0.152, 0), P.m(k, &"chrome"))
-	k.sphere(Vector3(0.014, 0.009, 0.014), Vector3(0.02, 0.165, 0), P.m(k, &"plastic", Color(0.025, 0.022, 0.02)))
-	var spout := Kit.put(-0.048, 0.076, 0, 0, 0, 57)
-	k.lathe([[0.02, 0], [0.015, 0.028], [0.011, 0.055], [0.01, 0.055], [0.014, 0.028], [0.019, 0]], spout, P.m(k, &"gloss", tint), 0.0007)
-	k.cylinder(0.013, 0.005, spout * Kit.put(0, 0.055, 0), P.m(k, &"chrome"))
-	k.cylinder(0.002, 0.0008, spout * Kit.put(0, 0.06, 0), P.m(k, &"black_metal"), 0.0001)
-	k.box(Vector3(0.006, 0.014, 0.008), spout * Kit.put(0.014, 0.052, 0), P.m(k, &"chrome"), 0.001)
-	for z: float in [-0.065, 0.065]:
-		k.box(Vector3(0.016, 0.014, 0.012), Vector3(0.02, 0.104, z), P.m(k, &"chrome"))
+	var centre := Kit.put(0.020, 0, 0)
+	# A flat steel sole sits directly on the grate. The rolled rim captures
+	# the lower edge of the enamel just above the contact surface.
+	k.lathe([[0, 0], [0.065, 0], [0.070, 0.0007], [0.076, 0.003], [0.0795, 0.006], [0.080, 0.010]],
+		centre, P.m(k, &"brushed_metal"), 0.0, 40)
+	k.lathe([[0.0798, 0.0085], [0.081, 0.009], [0.0815, 0.010], [0.0815, 0.011], [0.0806, 0.012], [0.078, 0.012]],
+		centre, P.m(k, &"chrome"), 0.0, 40)
+	var shell := [[0.079, 0.011], [0.080, 0.016], [0.0818, 0.021], [0.0828, 0.0225],
+		[0.083, 0.0235], [0.0826, 0.025], [0.084, 0.033], [0.0848, 0.043]]
+	for j in 7:
+		var y := 0.050 + j * 0.008
+		shell.append([_kettle_radius(y), y])
+	shell.append_array([[0.071, 0.108], [0.065, 0.117], [0.057, 0.125], [0.049, 0.131],
+		[0.043, 0.134], [0.040, 0.136], [0.039, 0.139]])
+	k.lathe(shell, centre, P.m(k, &"gloss", tint), 0.0, 40)
+	# Neck, shadow line and folded lid edge.
+	k.lathe([[0.040, 0.1358], [0.041, 0.137], [0.041, 0.139], [0.039, 0.1398]], centre, P.m(k, &"chrome"), 0.0, 36)
+	k.lathe([[0.0395, 0.139], [0.0395, 0.142]], centre, P.m(k, &"black_metal"), 0.0, 36)
+	k.lathe([[0.039, 0.141], [0.0416, 0.141], [0.042, 0.1424], [0.041, 0.1435], [0.039, 0.1435]], centre, P.m(k, &"chrome"), 0.0, 36)
+	k.lathe([[0.040, 0.143], [0.038, 0.146], [0.034, 0.149], [0.028, 0.1513], [0.018, 0.153], [0, 0.1535]],
+		centre, P.m(k, &"gloss", tint), 0.0, 36)
+	k.lathe([[0.011, 0.153], [0.011, 0.1545], [0.007, 0.1555], [0.0055, 0.157], [0.0055, 0.160]], centre, P.m(k, &"chrome"), 0.0, 20)
+	k.lathe([[0.005, 0.158], [0.009, 0.159], [0.0135, 0.162], [0.0145, 0.165], [0.014, 0.168],
+		[0.011, 0.171], [0.006, 0.172], [0, 0.172]], centre, P.m(k, &"plastic", Color("27211d")), 0.0, 24)
+	_kettle_whistle(k, tint)
+	_kettle_handle(k)
+
+
+## Shared meridian through the belly, where the spout is swaged into the shell.
+static func _kettle_radius(y: float) -> float:
+	return 0.085 - 4.0 * (y - 0.050) * (y - 0.050)
+
+
+static func _kettle_whistle(k: Kit, tint: Color) -> void:
+	# The first four rings follow the body around the entire oval opening.
+	# Each later ring gives the centre, radius and angle of the rising neck.
+	var flange := [Vector2(0.026, -0.001), Vector2(0.025, 0.0006), Vector2(0.023, 0.0018), Vector2(0.021, 0.0012)]
+	var neck := [Vector4(-0.071, 0.077, 0.0175, 62), Vector4(-0.079, 0.084, 0.0145, 47),
+		Vector4(-0.0845, 0.0915, 0.012, 37), Vector4(-0.088, 0.097, 0.0117, 35)]
+	var spout := func(u: float, v: float) -> Vector3:
+		var ring := roundi(v * 7)
+		var d := Vector2.from_angle(TAU * u)
+		if ring < 4:
+			var edge: Vector2 = flange[ring]
+			var y := 0.073 + d.x * edge.x
+			var z := d.y * edge.x
+			var r := _kettle_radius(y)
+			return Vector3(0.020 - sqrt(r * r - z * z) - edge.y, y, z)
+		var row: Vector4 = neck[ring - 4]
+		var arc := Vector2.from_angle(deg_to_rad(row.w)) * row.z * d.x
+		return Vector3(row.x + arc.x, row.y + arc.y, row.z * d.y)
+	k.sheet(24, 7, spout, Kit.HERE, P.m(k, &"gloss", tint), Vector2(0.115, 0.043))
+	var mouth := Kit.put(-0.088, 0.097, 0, 0, 0, 35)
+	k.lathe([[0.0112, -0.001], [0.0126, -0.0005], [0.013, 0.002], [0.011, 0.003]], mouth, P.m(k, &"chrome"), 0.0, 24)
+	k.lathe([[0.0118, 0.0024], [0.0118, 0.0042]], mouth, P.m(k, &"black_metal"), 0.0, 24)
+	k.lathe([[0.0115, 0.0038], [0.0135, 0.0046], [0.0135, 0.0067], [0.0125, 0.008], [0.0075, 0.0084],
+		[0.0065, 0.0098], [0.0027, 0.0098], [0.0022, 0.0081]], mouth, P.m(k, &"brushed_metal"), 0.0, 24)
+	k.lathe([[0.0025, 0.0081], [0, 0.0081]], mouth, P.m(k, &"black_metal"), 0.0, 12)
+	# A thumb lever attached to the whistle cap by a transverse hinge.
+	k.cylinder(0.003, 0.015, mouth * Kit.put(0.013, 0.002, -0.0075, 0, 90), P.m(k, &"chrome"), 0.0004)
+	k.box(Vector3(0.015, 0.003, 0.008), mouth * Kit.put(0.017, 0.0055, 0), P.m(k, &"brushed_metal"), 0.0005)
+	k.box(Vector3(0.010, 0.005, 0.012), mouth * Kit.put(0.025, 0.006, 0), P.m(k, &"plastic", Color("27211d")), 0.001)
+
+
+static func _kettle_handle(k: Kit) -> void:
+	# A crowned steel band runs between the two shoulder rivets.
 	var strap := func(u: float, v: float) -> Vector3:
-		var a: float = PI * v
-		return Vector3(0.02 + (u - 0.5) * 0.016, 0.11 + sin(a) * 0.116, cos(a) * 0.065)
-	k.sheet(2, 24, strap, Kit.HERE, P.m(k, &"brushed_metal"), Vector2(0.016, 0.28), 0.002)
-	k.tube([Vector3(0.02, 0.207, -0.034), Vector3(0.02, 0.22, 0), Vector3(0.02, 0.207, 0.034)], 0.01, Kit.HERE, P.m(k, &"plastic", Color(0.025, 0.022, 0.02)), true, 1, 8)
+		var crown := 0.003 * u * (1.0 - u)
+		return Vector3(0.020 + (u - 0.5) * 0.014, 0.116 + (0.102 + crown) * sin(PI * v), (0.0725 + crown) * cos(PI * v))
+	k.sheet(3, 28, strap, Kit.HERE, P.m(k, &"brushed_metal"), Vector2(0.014, 0.28), 0.002)
+	var grip := []
+	var radius := []
+	for i in 13:
+		var a := 0.58 * (i - 6) / 6.0
+		grip.append(Vector3(0.020, 0.116 + 0.103 * cos(a), 0.074 * sin(a)))
+		radius.append(0.009 + 0.002 * cos(PI * a / 1.16))
+	k.tube(grip, radius, Kit.HERE, P.m(k, &"plastic", Color("27211d")), false, 0, 12)
+	for side: float in [-1.0, 1.0]:
+		var seat := Kit.put(0.020, 0.1015, side * 0.072, 0, side * 60)
+		k.lathe([[0.013, 0], [0.013, 0.004], [0.012, 0.0055], [0.009, 0.0065], [0.008, 0.009], [0, 0.009]],
+			seat, P.m(k, &"chrome"), 0.0, 16)
+		k.extrude([[-0.010, -0.011], [0.010, -0.011], [0.008, 0.004], [0.005, 0.008], [-0.005, 0.008], [-0.008, 0.004]],
+			0.0035, Kit.put(0.020, 0.116, side * 0.0765), P.m(k, &"brushed_metal"), 0.0006)
+		var pivot := Kit.put(0.020, 0.116, side * 0.071, 0, side * 90)
+		k.lathe([[0, 0], [0.004, 0], [0.004, 0.007], [0.006, 0.0075], [0.006, 0.0085], [0.004, 0.0096], [0, 0.0096]],
+			pivot, P.m(k, &"chrome"), 0.0, 14)
+		k.box(Vector3(0.006, 0.0012, 0.0004), Kit.put(0.020, 0.116, side * 0.0806, 0, 0, side * 24), P.m(k, &"black_metal"), 0.0)
+		# Seat each ferrule perpendicular to the arch where the moulded grip ends.
+		var axis := Vector3(0, -0.103 * sin(0.58), side * 0.074 * cos(0.58)).normalized()
+		var cuff := Transform3D(Basis(Vector3.RIGHT, axis, Vector3.RIGHT.cross(axis)), grip[0 if side < 0 else -1])
+		k.lathe([[0.0088, -0.001], [0.010, -0.0005], [0.010, 0.003], [0.009, 0.0038], [0, 0.0038]],
+			cuff, P.m(k, &"chrome"), 0.0, 16)
 
 
 static func toaster(k: Kit, tint := Color(0.83, 0.79, 0.65)) -> void:

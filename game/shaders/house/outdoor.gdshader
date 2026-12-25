@@ -79,6 +79,33 @@ float fence_shade(vec2 p, float pixel) {
 		+ max(board * (1.0 - smoothstep(0.0, 0.11, across)), 0.49 * (1.0 - smoothstep(0.05, 0.23, post)));
 }
 
+#ifdef FIR_NEEDLES
+// The twig follows the middle of the UVs. A lower layer fills the gaps
+// between the new needles. Fade the cut edges before they become subpixel.
+vec4 fir_colour(vec3 leaf, vec2 uv, float variation, float distance_to_eye) {
+	float side = abs(uv.x * 2.0 - 1.0);
+	float growth = smoothstep(0.08, 0.96, uv.y + side * 0.29);
+	leaf *= mix(vec3(0.76, 0.83, 0.91), vec3(1.45, 1.32, 1.16), growth);
+	leaf *= 0.74 + 0.56 * variation;
+	float vein = (uv.y - side * (0.21 + 0.09 * uv.y)) * 49.0;
+	float nearby = 1.0 - smoothstep(1.5, 6.0, distance_to_eye);
+	float resolved = nearby * (1.0 - smoothstep(0.3, 1.35, fwidth(vein)));
+	if (resolved > 0.0) {
+		float row = vein + sign(uv.x - 0.5) * 0.26 + (variation - 0.5) * 1.4;
+		float fresh = noise(vec2(row * 2.85, side * 3.1));
+		float older = noise(vec2(row * 1.8 + side * 7.0, 6.7));
+		float tips = max(fresh, 0.84 * older);
+		// Round off the end of each twig as well as its outer edges.
+		float edge = max(side, uv.y * uv.y + side * 0.26 * resolved);
+		if (edge > 1.0 + (tips - 0.77) * 0.87 * resolved) return vec4(0.0);
+		leaf *= 1.0 + resolved * (1.05 * fresh + 0.60 * older - 0.82);
+		float stem = (1.0 - smoothstep(0.008, 0.045, side)) * (1.0 - uv.y);
+		leaf = mix(leaf, vec3(0.061, 0.038, 0.02), stem * resolved);
+	}
+	return vec4(leaf, 1.0);
+}
+#endif
+
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize(mat3(MODEL_MATRIX) * NORMAL);
@@ -124,6 +151,12 @@ void fragment() {
 	}
 	float n = noise(wp.xz * 9.0 + wp.y * 3.0) * 0.6 + noise(wp.xz * 31.0 + wp.y * 11.0) * 0.4;
 	float cover = max(smoothstep(0.42, 0.62, wn.y + (n - 0.5) * 0.5) * snow, ground);
+#ifdef FIR_NEEDLES
+	vec4 fir = fir_colour(a, UV, n, length(VERTEX));
+	if (fir.a == 0.0) discard;
+	a = fir.rgb;
+	cover *= smoothstep(0.47, 0.88, n);
+#endif
 	a = mix(a, vec3(0.80, 0.84, 0.90), cover);
 	if (ground > 0.5) {
 		// Wind scours shallow, broken ridges across the open snow.

@@ -54,12 +54,15 @@ func _ready() -> void:
 	_evening()
 
 
-static func mat(tex: StringName, tint := Color.WHITE, snow := 1.0, scale := 1.0, two_sided := false) -> ShaderMaterial:
+static func mat(tex: StringName, tint := Color.WHITE, snow := 1.0, scale := 1.0, two_sided := false, fir := false) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/house/outdoor.gdshader")
-	if two_sided:
+	if two_sided or fir:
 		var s := Shader.new()
-		s.code = m.shader.code.replace("render_mode diffuse_lambert", "render_mode cull_disabled, diffuse_lambert")
+		# Only the fir material cuts notches out of its silhouette. Keep
+		# early depth testing for the rest of the garden, including far woods.
+		var define := "#define FIR_NEEDLES\n" if fir else ""
+		s.code = m.shader.code.replace("render_mode diffuse_lambert", define + "render_mode cull_disabled, diffuse_lambert")
 		m.shader = s
 	m.set_shader_parameter("tint", tint)
 	m.set_shader_parameter("snow", snow)
@@ -402,9 +405,13 @@ static func _bark_rings(k: Kit, m: ShaderMaterial, spine: Array, sides: int, r: 
 func _fir(k: Kit, arms: int, twigs: int) -> void:
 	# Snow is already modelled in clumps. Keep the undersides of the sprays
 	# dark green instead of bleaching the entire tree with the ground shader.
-	var needles := mat(&"", Color(0.160, 0.265, 0.202), 0.045, 1.0, true)
+	var needles := mat(&"", Color(0.160, 0.265, 0.202), 0.045, 1.0, true, true)
+	var wood := mat(&"bark", Color(0.6, 0.55, 0.5), 0.3)
 	var white := mat(&"", Color.WHITE, 1.0)
-	k.tube([Vector3(0, 0, 0), Vector3(0.02, 1.7, 0.01), Vector3(0, 3.40, 0)], [0.075, 0.045, 0.006], Kit.HERE, mat(&"bark", Color(0.6, 0.55, 0.5), 0.3), false, 0, 6)
+	k.tube([Vector3(0, 0, 0), Vector3(0.02, 1.7, 0.01), Vector3(0, 3.40, 0)], [0.075, 0.045, 0.006], Kit.HERE, wood, false, 0, 6)
+	var shift := k.shift
+	k.shift = false
+	var steps := 5 if twigs == 6 else 4
 	var bulge := FastNoiseLite.new()
 	bulge.seed = _rng.randi()
 	bulge.frequency = 0.9
@@ -415,51 +422,125 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 		var yaw := i * 2.39996 + _rng.randf_range(-0.35, 0.35)
 		var full := 1.0 + 0.30 * bulge.get_noise_2d(cos(yaw) * 1.3, y * 1.2 + sin(yaw) * 1.3)
 		var len := (1.10 * pow(1.0 - f, 0.95) + 0.09) * _rng.randf_range(0.62, 1.15) * full
-		var lift := lerpf(0.02, 0.85, f * f * f)
-		var droop := lerpf(0.62, 0.20, f) * _rng.randf_range(0.8, 1.35)
+		var upper := smoothstep(0.16, 0.77, f)
+		var lift := lerpf(0.02, 0.80, f * f * f) + 0.13 * upper * sin(yaw * 4.7)
+		var droop := lerpf(0.62, 0.28, f) * _rng.randf_range(0.8, 1.35)
 		var root := Transform3D(Basis(Vector3.UP, yaw), Vector3(0, y, 0))
-		# the line of the bough: out, down with the weight of the snow, the tip a little up again
-		var line := func(v: float) -> Vector3: return Vector3(0, len * (lift * v - droop * v * v + 0.16 * droop * v * v * v), -len * v * (1.0 - 0.18 * droop * v))
-		k.tint = Color("c5d1c0").lerp(Color.WHITE, clampf(f * 0.64 + 0.22 + 0.21 * sin(yaw * 3.0), 0, 1))
-		_needles(k, root, line, len * 0.20 + 0.039, 5, needles, _rng.randf() * 9.0)
+		# Trace one sagging centreline. The wood, side shoots and snow all
+		# sample these same straight segments so nothing floats at a bend.
+		var spine := PackedVector3Array()
+		for j in steps + 1:
+			var q := j / float(steps)
+			var bend := droop * q * q * (1.0 - 0.16 * q)
+			var lift_tip := 0.055 * smoothstep(0.76, 1.0, q)
+			spine.append(len * Vector3(0.054 * sin(yaw) * q * q, lift * q - bend + lift_tip, -q * (1.0 - 0.18 * droop * q)))
+		var line := func(q: float) -> Vector3:
+			var j := mini(steps - 1, int(q * steps))
+			return spine[j].lerp(spine[j + 1], q * steps - j)
+		var thick := 0.003 + 0.011 * len
+		k.tube([spine[0], spine[1], spine[2]], [thick, thick * 0.64, 0.001], root, wood, false, 0, 3)
+		var tone := Color("c5d1c0").lerp(Color.WHITE, clampf(f * 0.64 + 0.22 + 0.21 * sin(yaw * 3.0), 0, 1))
+		k.tint = tone
+		var id := _rng.randf() * 9.0
+		# The short upper branches still carry full-length needles. Let
+		# these sprays hang across the gaps between successive whorls.
+		var breadth := len * 0.13 + 0.023 + 0.023 * upper
+		var fold := 0.44 + 0.14 * upper
+		var spread := func(v: float) -> float:
+			return breadth * pow(sin(PI * (0.21 + v * 0.789)), 0.72)
+		var centre := func(u: float, v: float) -> Vector3:
+			var s := 1.0 - 2.0 * u
+			var w := float(spread.call(v)) * (0.95 + 0.11 * sin(v * 13.0 + id + s))
+			return spine[roundi(v * steps)] + Vector3(s * w, -absf(s) * fold * w, 0)
+		k.sheet(2, steps, centre, root, needles)
 		for t in twigs:
-			var v0 := 0.28 + 0.50 * (t / 2) / maxf(twigs / 2 - 1, 1) + _rng.randf_range(-0.06, 0.06)
+			var v0 := 0.20 + 0.58 * (t / 2) / maxf(twigs / 2 - 1, 1) + _rng.randf_range(-0.06, 0.06)
 			var from: Vector3 = line.call(v0)
 			var side := -1.0 if t % 2 == 0 else 1.0
 			var size := len * (0.56 - 0.34 * v0) * _rng.randf_range(0.8, 1.25)
 			var open := side * _rng.randf_range(0.65, 0.95)
-			var way := func(v: float) -> Vector3: return from + Vector3(sin(open) * size * v, -droop * size * (0.55 * v + 0.55 * v * v), -cos(open) * size * v)
-			_needles(k, root, way, size * 0.23 + 0.019, 3, needles, _rng.randf() * 9.0, open)
+			var curl := 0.076 + 0.064 * sin(id + 2.3 * t)
+			var tilt := lift * 0.28 + upper * 0.16 * cos(id + 2.8 * t)
+			var way := func(v: float) -> Vector3:
+				var arch := tilt - droop * (0.55 + 0.55 * v) + curl * v * v
+				return from + Vector3(sin(open), arch, -cos(open)) * (size * v)
+			k.tint = tone.lerp(Color("a4c8bb"), 0.17 + 0.16 * sin(id + 4.2 * t))
+			_needles(k, root, way, size * 0.19 + 0.013 + upper * 0.015, needles, _rng.randf() * 9.0, open)
 		k.tint = Color.WHITE
 		if _rng.randf() < 0.72:
 			var a := _rng.randf_range(0.18, 0.42)
 			var b := _rng.randf_range(0.72, 1.0)
 			var wide := len * _rng.randf_range(0.10, 0.17) + 0.02
 			var pad := func(u: float, v: float) -> Vector3:
-				var q := lerpf(b, a, v)
-				var s := (u - 0.5) * 2.0
+				var s := 2.0 * u - 1.0
+				# Pull the corners inward. The rim sinks just beneath the
+				# folded needles, even on a short twig near the crown.
+				var t := 2.0 * v - 1.0
+				var q := lerpf(b, a, 0.5 + 0.5 * t * (1.0 - 0.42 * s * s))
 				var p: Vector3 = line.call(q)
-				var w := wide * pow(sin(PI * (v * 0.94 + 0.03)), 0.56)
-				var crown := (0.018 + 0.22 * w) * (1.0 - s * s)
-				var fringe := 0.94 + 0.14 * sin(v * 13.0 + yaw + s)
-				return p + Vector3(s * w * fringe, 0.004 + crown - 0.33 * absf(s) * w, 0)
-			k.sheet(4, 5, pad, root, white)
-	k.lathe([[0.0, 3.22], [0.040, 3.25], [0.018, 3.44], [0.0, 3.58]], Kit.HERE, needles, 0.0, 5)
+				var waist := minf(wide + upper * 0.015, spread.call(q))
+				var w := waist * (1.0 - 0.45 * t * t) * (0.89 + 0.09 * sin(yaw + 9.0 * v + s))
+				var crown := (0.018 + 0.41 * w) * (1.0 - s * s) * (1.0 - t * t)
+				var x := (s + 0.07 * sin(yaw + v * 5.0)) * w
+				return p + Vector3(x, crown - (fold + 0.05) * absf(x) - 0.008, 0)
+			k.sheet(4, 4 if twigs == 6 and len > 0.5 else 3, pad, root, white)
+	# A narrow leader with three ascending shoots breaks up the silhouette
+	# against the sky. Attach the shoots below the tip of the trunk.
+	var top := func(v: float) -> Vector3: return Vector3(0.012 * v * v, 3.24 + 0.29 * v, 0.0)
+	_needles(k, Kit.HERE, top, 0.030, needles, 1.2, 0.0)
+	_needles(k, Kit.HERE, top, 0.025, needles, 2.7, PI * 0.5)
+	if twigs == 6:
+		for i in 3:
+			var start := Transform3D(Basis(Vector3.UP, 2.40 * i), Vector3(0, 3.26 + 0.039 * i, 0))
+			var shoot := func(v: float) -> Vector3:
+				return Vector3(0, (0.15 - 0.016 * i) * v, -(0.13 - 0.021 * i) * v * (1.3 - 0.3 * v))
+			_needles(k, start, shoot, 0.034 - 0.003 * i, needles, 1.4 * i, 0.0)
+	k.shift = shift
 
 
-## Fold a spray around its own stem. The cross section follows the twig's
-## opening angle so both flanks spread out even on sideways-facing shoots.
-static func _needles(k: Kit, root: Transform3D, line: Callable, wide: float, steps: int, m: Material, id: float, angle := 0.0) -> void:
-	var across := Vector3(cos(angle), 0.0, sin(angle))
-	var along := Vector3(sin(angle), 0.0, -cos(angle))
-	var f := func(u: float, v: float) -> Vector3:
-		var s := (u - 0.5) * 2.0
-		var q := 1.0 - v
-		var p: Vector3 = line.call(q)
-		var w := wide * pow(sin(PI * (v * 0.83 + 0.018)), 0.65) * (0.84 + 0.22 * sin(q * 21.0 + id + s * 2.0))
-		var tip := 0.19 + 0.15 * cos(id + s * 2.6 + q * 11.0)
-		return p + across * (s * w) + (along * tip + Vector3.DOWN * (0.47 + 0.12 * sin(id + s))) * (absf(s) * w)
-	k.sheet(2, steps, f, root, m)
+## One continuous strip on either side of the stem. The margin dips inward
+## after the first point, with both UV edges always advancing towards the tip.
+static func _needles(k: Kit, root: Transform3D, line: Callable, wide: float, m: Material, id: float, angle: float) -> void:
+	var across := Vector3(cos(angle), 0, sin(angle))
+	var p := PackedVector3Array()
+	var n := PackedVector3Array()
+	var tangents := PackedVector4Array()
+	var uv := PackedVector2Array()
+	var tri := PackedVector3Array()
+	for j in 4:
+		var v := j / 3.0
+		p.append(line.call(v))
+		uv.append(Vector2(0.5, v))
+	var up := across.cross(p[-1] - p[0]).normalized()
+	var tangent := root.basis * across
+	for j in 4:
+		n.append(up)
+		tangents.append(Vector4(tangent.x, tangent.y, tangent.z, 1.0))
+	# Distance along the twig, fraction of the spray width.
+	var edge := [Vector2(0.18, 0.63), Vector2(0.49, 1.0), Vector2(0.56, 0.56), Vector2(0.84, 0.71)]
+	for side: float in [-1.0, 1.0]:
+		var first := p.size()
+		var wave := sin(id + side * 1.3)
+		var roll := 0.49 + 0.16 * cos(id + side)
+		var reach := (across * side - up * roll) * wide * (0.96 + 0.12 * wave)
+		var flank := (up + across * side * roll).normalized()
+		var td := root.basis * (across - up * side * roll).normalized()
+		for station: Vector2 in edge:
+			var q := station.x + 0.026 * wave
+			var base: Vector3 = line.call(q)
+			p.append(base + reach * station.y)
+			uv.append(Vector2(0.5 + side * 0.5, q))
+			n.append(flank)
+			tangents.append(Vector4(td.x, td.y, td.z, 1.0))
+		for j in 3:
+			var a := first + j
+			if side > 0.0:
+				tri.append(Vector3(j, j + 1, a + 1))
+				tri.append(Vector3(j, a + 1, a))
+			else:
+				tri.append(Vector3(j, a + 1, j + 1))
+				tri.append(Vector3(j, a, a + 1))
+	k.raw(m, root, p, n, tangents, uv, tri)
 
 
 func _bushes() -> void:

@@ -15,6 +15,10 @@ const VIEWS := {
 	"feeder": [Vector3(-1.83, 1.13, 4.85), Vector3(-1.90, 1.07, 8.60), 23.0],
 	"garden": [Vector3(-1.13, 1.04, 4.72), Vector3(0.23, 0.23, 6.43), 49.0],
 	"fir": [Vector3(-1.90, 1.28, 4.89), Vector3(-7.60, 1.86, 19.50), 19.0],
+	"eastfir": [Vector3(7.4, 1.32, 6.49), Vector3(11.6, 1.60, 8.6), 54.0],
+	"spruce": [Vector3(-9.0, 1.2, 10.5), Vector3(-11.4, 1.45, 13.4), 52.0],
+	"needles": [Vector3(12.86, 1.52, 9.65), Vector3(11.66, 1.29, 8.93), 39.0],
+	"firfoot": [Vector3(9.21, -0.035, 7.02), Vector3(11.60, 0.40, 8.6), 47.0],
 	"bark": [Vector3(-6.99, 1.05, -0.96), Vector3(-10.4, 1.42, -1.6), 42.0],
 	"roots": [Vector3(-9.10, -0.04, -1.12), Vector3(-10.4, -0.21, -1.6), 43.0],
 	"fence": [Vector3(-10.55, 0.79, 3.4), Vector3(-13, 0.23, 4.9), 39.0],
@@ -44,6 +48,11 @@ const VIEWS := {
 	"stereo": [Vector3(-0.95, 0.35, 0.70), Vector3(-0.035, 0.445, 0.18), 55.0],
 	"sleeves": [Vector3(-0.49, 0.343, 0.14), Vector3(-0.048, 0.343, 0.39), 43.0],
 	"dial": [Vector3(-0.55, 0.56, 0.56), Vector3(-0.048, 0.598, 0.380), 40.0],
+	"tablelamp": [Vector3(-0.365, 0.91, 0.015), Vector3(0.17, 0.944, -0.20), 57.0],
+	"collar": [Vector3(-0.22, 0.785, -0.115), Vector3(0.17, 0.994, -0.20), 46.0],
+	"standing": [Vector3(-5.05, 1.135, 1.115), Vector3(-4.52, 1.426, 1.50), 50.0],
+	"lampfoot": [Vector3(-4.91, 0.206, 1.18), Vector3(-4.52, 0.106, 1.47), 43.0],
+	"chain": [Vector3(-4.85, 1.243, 1.43), Vector3(-4.54, 1.307, 1.50), 38.0],
 	"speaker": [Vector3(-1.50, 0.82, 0.01), Vector3(-1.799, 0.633, -0.42), 41.0],
 	"fern": [Vector3(-5.99, 0.31, 0.54), Vector3(-6.33, 0.49, -0.06), 61.0],
 	"fronds": [Vector3(-5.91, 0.98, 0.34), Vector3(-6.33, 0.718, -0.06), 52.0],
@@ -75,6 +84,10 @@ const VIEWS := {
 	"knobs": [Vector3(-5.365, 0.787, -3.973), Vector3(-5.998, 0.839, -4.005), 34.0],
 	"hob": [Vector3(-5.84, 1.65, -3.86), Vector3(-6.28, 0.947, -4.005), 43.0],
 	"burner": [Vector3(-5.94, 1.048, -4.02), Vector3(-6.17, 0.932, -4.15), 31.0],
+	"kettle": [Vector3(-5.98, 1.21, -4.00), Vector3(-6.430, 1.063, -4.146), 34.0],
+	"whistle": [Vector3(-6.12, 1.205, -4.430), Vector3(-6.403, 1.076, -4.18), 26.0],
+	"handle": [Vector3(-6.205, 1.400, -4.05), Vector3(-6.434, 1.104, -4.135), 31.0],
+	"spout": [Vector3(-5.70, 1.015, -4.52), Vector3(-6.43, 1.050, -4.15), 23.0],
 	"oven": [Vector3(-5.175, 0.53, -3.89), Vector3(-6.23, 0.474, -4.005), 40.0],
 	"apron": [Vector3(-3.72, 0.48, -3.38), Vector3(-4.25, 0.65, -4.42), 58.0],
 	"table": [Vector3(-3.70, 0.42, -3.60), Vector3(-6.20, 0.72, -2.00), 60.0],
@@ -128,6 +141,19 @@ func _appliance(path: String, open: bool) -> void:
 	expect(inside.visible == open, path + " interior visible only with door open")
 
 
+## Check the two scheduled lights and the brightness sent to their meshes
+## independently of how the camera exposes the room.
+func _check_lamp(id: StringName, hour: float) -> void:
+	if not expect(World.light.lamps.has(id), "%s is present" % id): return
+	var expected := 0.0
+	for h: Array in LivingHours.HOURS[id]:
+		if hour >= h[0] and hour < h[1]: expected = h[2]
+	expect(World.light.is_on(id) == (expected > 0.0), "%s follows the clock" % id)
+	var body := (World.light.lamps[id].node as Node).get_node("Body") as GeometryInstance3D
+	var value: Variant = body.get_instance_shader_parameter(&"on")
+	expect(is_equal_approx(float(value) if value != null else 0.0, expected), "%s shade matches the bulb" % id)
+
+
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
 	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
@@ -146,6 +172,8 @@ func go() -> void:
 			if not path.is_empty(): await _appliance(path, true)
 			look(v[0], v[1], v[2])
 			await wait(24)
+			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
+			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			var frame := await picture(width)
 			if not path.is_empty(): await _appliance(path, false)
 			expect(frame.save_jpg(dir.path_join(prefix + id + ".jpg"), 0.95) == OK, prefix + id)
