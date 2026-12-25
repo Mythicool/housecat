@@ -18,7 +18,7 @@ const NAMES := ["gloria", "tom", "bo", "priya", "otto", "ines", "robin"]
 const VOICES := [{"size": 0.98, "base": 188.0}, {"size": 0.90, "base": 118.0}, {"size": 0.84, "base": 98.0}, {"size": 1.08, "base": 222.0}, {"size": 0.87, "base": 136.0}, {"size": 1.03, "base": 204.0}]
 const RINGS := 21.0              ## seconds until they give up
 const COUNTS := 9.0              ## seconds of cat until the call is hers
-const VIEW := Vector2(-0.52, 0.66)               ## for the camera: metres farther away, steepness
+const VIEW := Vector2(-0.52, 0.50)               ## for the camera: metres farther away, steepness
 const LONELY := 16.0             ## seconds without anybody before the lens until they go
 
 const WORK := ["the numbers for the third quarter, by friday.", "i think we should put a pin in that.", "can everybody see my screen?", "let us circle back on the budget.", "as i said in my last letter,", "there is a small problem with the big problem."]

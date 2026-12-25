@@ -11,7 +11,7 @@ signal stormed
 const TIME := 0.80               ## seconds for the light to go by
 const OUT := 0.45                ## seconds from the light to the sheet
 const MANY := 20
-const EACH := 0.23               ## seconds between two sheets that fly
+const EACH := 0.14               ## seconds between two sheets that fly
 const AGAIN := 6.5               ## three presses within so many seconds
 const GLOW := 1.2                ## light on the belly, for the eye
 const MOST := 26                 ## sheets in the house
@@ -27,6 +27,7 @@ var storm := 0
 var last: CatCopy
 var sheets: Array[Prop] = []
 var poses := {}                  ## what was copied in this life
+var angry := false               ## somebody has hit it in the middle of a storm, now it is really fast
 var _queue := 0
 var _t := -1.0                   ## of the light, -1 = it rests
 var _was := 0.0
@@ -73,8 +74,8 @@ func _ready() -> void:
 	_bar.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_bar)
 	_light.light_color = Color(0.72, 0.97, 1.0)
-	_light.omni_range = 0.6
-	_light.omni_attenuation = 1.4
+	_light.omni_range = 0.42
+	_light.omni_attenuation = 1.9
 	_light.shadow_enabled = false
 	add_child(_light)
 	_dark()
@@ -140,6 +141,7 @@ func press() -> void:
 ## It gives up: what was to come does not come.
 func stop() -> void:
 	storm = 0
+	angry = false
 	_queue = 0
 	_t = -1.0
 	_coming.clear()
@@ -221,6 +223,7 @@ func _scan(dt: float) -> void:
 
 func _start_storm() -> void:
 	storm = MANY
+	angry = false
 	_queue = 0
 	_presses.clear()
 	_next = OUT + 0.35
@@ -237,7 +240,7 @@ func _storm(dt: float) -> void:
 	_light.position.x = _bar.position.x
 	_next -= dt
 	if _next > 0.0: return
-	_next = EACH * randf_range(0.7, 1.3)
+	_next = EACH * randf_range(0.7, 1.3) * (0.5 if angry else 1.0)
 	storm -= 1
 	_out(last, 1.0)
 	if storm > 0: return
@@ -257,12 +260,12 @@ func _out(copy: CatCopy, wild := 0.0) -> void:
 			sheets.erase(p)
 			p.queue_free()
 			break
-	var turn := randf_range(-0.7, 0.7) * wild
+	var turn := randf_range(-0.9, 0.9) * wild
 	var x := global_transform * Transform3D(Basis(Vector3.RIGHT, -0.10 - 0.5 * wild * randf()), Vector3(0, 0.100, 0.290))
 	var p := copy.sheet(x)
 	sheets.append(p)
 	made += 1
-	var way := global_basis * (Basis(Vector3.UP, turn) * Vector3(0, randf_range(0.9, 2.5) * wild + 0.35, lerpf(0.95, randf_range(2.2, 4.4), wild)))
+	var way := global_basis * (Basis(Vector3.UP, turn) * Vector3(0, randf_range(1.6, 3.4) * wild + 0.35, lerpf(0.95, randf_range(2.2, 4.4), wild)))
 	p.shove(p.global_position, way * p.mass)
 	p.angular_velocity = Vector3(randf_range(-4, 4), randf_range(-5, 5), randf_range(-4, 4)) * wild
 	Sfx.play(&"copy_sheet", x.origin, 0.0, randf_range(0.94, 1.1))

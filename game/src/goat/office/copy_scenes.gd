@@ -88,11 +88,16 @@ static func _stormed(s: MindScene) -> void:
 	await s.near(Copier.now.global_position + Vector3(0.1, 0, 0), 0.85, &"hurry")
 	if s.over or Copier.now == null: return
 	s.look(Copier.now.global_position + Vector3.UP * 0.2)
-	if Copier.now.storm > 0:                     # and there is a button that helps
+	if Copier.now.storm > 0:                     # there is a button that helps. It does not help
 		s.human.reach("r", Copier.now.to_global(Vector3(0.16, 0.24, 0.15)), &"down")
-		await s.wait(0.7)
+		await s.wait(0.6)
+		if s.over or Copier.now == null: return
+		Sfx.play(&"mouse_click", Copier.now.global_position, 6.0)
+		if Copier.now.storm > 0:
+			Copier.now.storm = maxi(Copier.now.storm, 9)
+			Copier.now.angry = true
+			await s.until(func() -> bool: return Copier.now == null or Copier.now.storm == 0, 6.0)
 		if s.over: return
-		if Copier.now: Copier.now.storm = mini(Copier.now.storm, 1)
 		s.human.let_go("r")
 	await s.wait(0.6)
 	await s.play(&"hips", 1.2)
