@@ -80,6 +80,7 @@ var _words_at := -100.0
 var _next_id := 1
 var _tick := 0.0
 var _selfie := -100.0
+var _beeped := -100.0
 var _dir := "user://replay/"
 
 
@@ -165,7 +166,7 @@ func record(seconds: float) -> void:
 
 
 func _seen_by_any(at: Vector3) -> bool:
-	for c in cams: if c.alive() and c.sees(at) > 0.0: return true
+	for c in cams: if c.alive() and (c.sees(at + Vector3.UP * 0.14) > 0.0 or c.sees(at) > 0.0): return true          # most places are the feet of somebody, and the pile of the rug hides those
 	return false
 
 
@@ -259,12 +260,17 @@ func _shoot() -> void:
 		_misses += 1
 		if _film and _cam and _cam.alive(): c = _cam   # the film goes on, although there is nothing to see any more
 		else:
-			if _misses > 3: _stop()
+			if _misses > 3:
+				if _film and _ring.size() > 3: _finish.call_deferred(_film, _ring.duplicate())          # it ends with what is there
+				_film = null
+				_stop()
 			return
 	else: _misses = 0
 	if not rolling:
 		rolling = true
 		_ring.clear()
+		if Props.now() - _beeped > 8.0: Sfx.play(&"cam_beep", c.lens().origin)
+		_beeped = Props.now()
 	if c != _cam: _rooms(World.house.view.reached(c.lens().origin).keys())
 	_cam = c
 	var hero := _hero if _hero_left > 0.0 and is_instance_valid(_hero) else World.cat
