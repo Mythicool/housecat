@@ -22,11 +22,19 @@ wait_person() {
     sleep 12
   done
 }
+# Memory. A game with a window reserves about 2.8 GB (without a window 0.8 GB). When Windows has too little left to promise, the page file on C: grows until the drive is full, and programs of the user crash.
+# (24 Dec 2026: C: fell from 6.8 to 1.7 GB in half an hour, and Codex died with "memory allocation failed".) So a test waits until there is room. NEED=900 for a game without a window.
+_room() {
+  local a c n=${NEED:-2900} spare=700; read -r a c < <(python "$ROOT/tools/room.py" 2>/dev/null | tr -d '\r'); [ -z "$c" ] && return 0
+  ROOM="$a MB of memory, $c MB on C:"; _tests_run || spare=300
+  a=$((a - 2000 * $(find "$TURNS"/[0-9] -maxdepth 0 -mmin -1 2>/dev/null | wc -l)))      # those that have just begun have not taken their part yet
+  [ "$a" -ge $((n+spare)) ] && [ "$c" -ge 250 ]      # as long as there is enough to promise, the page file does not grow
+}
 take_turn() {  # take_turn [bench]. The place is given back when the script ends.
-  local i t0=$SECONDS asked=-100 places="3 2 1"; [ "$1" = bench ] && places="1 2"; mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT
+  local i t0=$SECONDS asked=-100 full= places="3 2 1"; [ "$1" = bench ] && places="1 2"; mkdir -p "$TURNS"; trap '[ -n "$TURN" ] && rm -rf "$TURNS/$TURN"' EXIT
   while [ -z "$TURN" ]; do
-    if [ $((SECONDS-asked)) -ge 10 ]; then wait_person; asked=$SECONDS; fi      # not in every turn of the loop, each look starts a program
-    _sweep
+    if [ $((SECONDS-asked)) -ge 10 ]; then wait_person; asked=$SECONDS; _sweep; if _room; then full=; else [ -z "$full" ] && echo "(waits for memory: $ROOM free)"; full=1; fi; fi      # not in every turn of the loop, each look starts a program
+    _sweep; if [ -n "$full" ]; then sleep 3; continue; fi
     if [ -n "$QUIET" ]; then
       if mkdir "$TURNS/quiet" 2>/dev/null; then TURN=quiet; echo $$ > "$TURNS/quiet/pid"; while _tests_run; do sleep 1; _sweep; done; sleep 2; fi
     elif [ ! -d "$TURNS/quiet" ]; then
