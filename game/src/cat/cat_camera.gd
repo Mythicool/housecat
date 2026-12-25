@@ -654,9 +654,10 @@ func _fade_cat() -> void:
 	_show_cat(off > 0.13)
 	var near_ := off < 0.7 or not Engine.get_process_frames() % 16          # other views may be near when this one is not
 	if not near_: return
-	if _coats.is_empty():
-		var body: Node3D = cat.get_meta(&"body") if cat.has_meta(&"body") else null
-		if body == null: return
+	var body: Node3D = cat.get_meta(&"body") if cat.has_meta(&"body") else null
+	if body == null or not is_instance_valid(body.get(&"coat")): return
+	if not _coats.has(body.coat.material_override):             # the first time, or the body was built again
+		_coats.clear()
 		for g: GeometryInstance3D in body.find_children("*", "GeometryInstance3D", true, false):
 			var m := g.material_override as ShaderMaterial
 			if m and m.shader and m.shader.resource_path.begins_with("res://shaders/cat/") and not _coats.has(m): _coats.append(m)
