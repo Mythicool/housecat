@@ -789,7 +789,7 @@ func _save() -> void:
 	expect(shop.visits == 2 and shop.coming.size() == 1 and shop.coming[0].what == &"balls" and shop.parcels.size() == 1 and OrderGoods.now.keeps.size() == 1, "the saved one: %s" % [back.more.secrets])
 	expect(me.found.has("catnip") and me.found.has("can") and c.stage == &"fridge" and is_instance_valid(c.bird), "found: %s, a chicken in the %s" % [me.found.keys(), c.stage])
 	var n := me.count()
-	expect(n[1] == 5, "second leaf: %s" % [n])
+	expect(n[1] == Secrets.ALL.size(), "second leaf: %s" % [n])
 	for k: String in sim.keepers: sim.keepers[k].unpack({})
 
 

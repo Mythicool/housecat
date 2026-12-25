@@ -76,6 +76,7 @@ var _tilt := 0.0
 var _yaw_was := 0.0
 var _turning := 0.0              ## radians per second of the view, smooth
 var _shake := 0.0
+var _told := Vector3.INF         ## where the shaders think the cat is
 var _wide := 0.0
 var _up := Vector3.UP            ## where the back of the cat points, only on a wall. It never rolls with the cat
 var _wild := 0.0
@@ -683,8 +684,10 @@ func _fade_cat() -> void:
 	var b := _spots[0]
 	var off := Geometry3D.get_closest_point_to_segment(global_position, a, b).distance_to(global_position)
 	_show_cat(off > 0.13)
-	var near_ := off < 0.7 or not Engine.get_process_frames() % 16          # other views may be near when this one is not
+	# The shaders dissolve the fur near the place that they were told last. It has to be told anew as soon as the cat walks on: with few pictures a second the eye stood where the cat had been, and the whole cat was gone.
+	var near_ := off < 0.7 or a.distance_squared_to(_told) > 0.0016 or not Engine.get_process_frames() % 16          # other views may be near when this one is not
 	if not near_: return
+	_told = a
 	var body: Node3D = cat.get_meta(&"body") if cat.has_meta(&"body") else null
 	if body == null or not is_instance_valid(body.get(&"coat")): return
 	if not _coats.has(body.coat.material_override):             # the first time, or the body was built again

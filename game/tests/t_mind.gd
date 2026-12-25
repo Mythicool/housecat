@@ -436,7 +436,10 @@ func _push(file: String, seconds: float) -> Prop:
 func _do_stare() -> void:
 	mind.played.clear()
 	mind.told.clear()
+	var hands := mind.takes_push                  # Robin with a hand free would catch it (TwoHands), and here they only stare
+	mind.takes_push = Callable()
 	var p := await _push("stare", 99.0)
+	mind.takes_push = hands
 	expect(did(&"stare"), "Robin sees the slow push")
 	expect(int(mind.told.get(&"beaten", 0)) == 1, "the thing fell, and Robin has lost: %s, height %.2f" % [mind.told, p.global_position.y if is_instance_valid(p) else -1.0])
 
