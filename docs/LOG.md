@@ -1,5 +1,14 @@
 # Diary (newest first)
 
+## 2026-12-24, H1 the man in the chimney
+- The whole evening can be played from the title with keys: Robin puts out milk and a biscuit at 21:00, from 21:30 on bells, hooves, two boots that kick. Pull with teeth or with a run, he shoots out, whispers, works on tiptoe, hides from Robin (lamp, parcel, curtain), lays three presents, reads the list, leaves a cap or a lump of coal, is stuck again, PLOP, one boot stays. In the morning Robin finds it all.
+- When: 24 to 26 December each evening once in every life, else in the third night and every tenth one after it. A nap ends at 21:00, the diary waits until he is gone.
+- While he is here the house is darker, embers glow on the boots, and the camera of a cat that sits still turns slowly to him. Any touch of the mouse ends that.
+- Numbers changed: soot stays a minute, Robin is out of bed in 3 s when nobody sees it, what he drops himself does not wake Robin, 290 s of work at most.
+- Nine findings of Codex repaired (part `kept`): most of them lost something when the night was left, saved or robbed in the wrong moment.
+- Proof: `t_visitor`, all parts, one of them the whole evening (`--only=night --ui --mind --title --evening`), `t_chaos` pairs with the state `visitor` in both directions (68 checks).
+- Lesson: wait for a stage to be over, not for the stage before it. A black thing in a black hole needs its own small light.
+
 ## 2026-12-24, P5 bells, charms and chaos (G6 finished, G9b points 1 and 2)
 - Built: `tests/t_chaos.gd`. `seeds`: a hand without a plan presses everything for minutes at every toy, charm and secret, with Robin and the screen. `pairs`: 27 states, each begun in the middle of each other one (702 pairs). `gaps`: 250 falls between furniture. `shots`: 160 flights at 11 m/s against walls.
 - Found by it and repaired: Robin looked at things that were gone (an error in every picture), a hint asked a floor that was gone, a ball of wool rolled through the floor (its body lay 15 cm beside the wool), box and bowl kept the weight of the heavy cat, ball lightning never ended, the vet box had a gray door.
