@@ -558,7 +558,19 @@ func _part_dot() -> void:
 
 # =====================================================================  forty kilograms
 
+## Robin catches the mug and walks through the row of balls.
+func _robin_away() -> void:
+	var h := World.human as Human
+	if h == null: return
+	if h.mind:
+		h.mind._cancel()
+		h.mind.set_physics_process(false)
+	h.stop()
+	h.teleport(Vector3(4.6, 0, -2.2))
+
+
 func _part_heavy() -> void:
+	_robin_away()
 	own(7, ["heavy"])
 	await stand(HOME)
 	var l: Array[Prop] = []
@@ -583,7 +595,7 @@ func _part_heavy() -> void:
 	World.cam.yaw = 0.0
 	hold("forward")
 	hold("run")
-	await bot.ticks(22)
+	await bot.until(func() -> bool: return cat.global_position.z < 1.75, 1.0)          # half a metre before the first one: a limp cat does not slide far on the thick new rug
 	await tap("flop")
 	bot.let_go_all()
 	await bot.ticks(60)
@@ -647,6 +659,7 @@ func _part_heavy() -> void:
 # =====================================================================  rubber
 
 func _part_rubber() -> void:
+	_robin_away()
 	own(9, ["rubber"])
 	await stand(Vector3(-3.0, 0.02, 0.6))
 	var speeds: Array = []
