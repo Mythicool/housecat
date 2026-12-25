@@ -133,7 +133,7 @@ func _shopping() -> void:
 	if is_instance_valid(bag):
 		if Toys.is_seen(bag.global_position): return
 		Secrets.away(bag)
-	for p in Props.near(COUNTER + Vector3.UP * (KitchenParts.TOP + 0.1), 0.30): if absf(p.center().x - COUNTER.x) < 0.10: return          # something else stands there
+	for p in Props.near(COUNTER + Vector3.UP * (KitchenParts.TOP + 0.1), 0.30): if absf(p.center().x - COUNTER.x) < 0.10 and absf(p.center().z - COUNTER.z) < 0.18: return          # something else stands there. The cucumber lies in front of it, that is no reason
 	_make(Kit.put(COUNTER.x, KitchenParts.TOP + 0.001, COUNTER.z, 90.0))
 	bag.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 	bag.freeze = true
@@ -193,7 +193,7 @@ static func drop_scene(s: MindScene) -> void:
 	if r.held(side) != b: return
 	me.stage = &"carried"
 	Sfx.play(&"crinkle_bag", b.global_position)
-	await s.go(Transform3D(Basis(), STAND))
+	await s.go(Transform3D(Basis(Vector3.UP, PI), STAND))          # looks into the living room, or the bag flies back into the kitchen
 	if s.over: return                                # whoever interrupts Robin makes it fall right here: see _physics_process
 	s.look(FALLS)
 	await s.wait(0.25)
@@ -270,6 +270,9 @@ func wear() -> bool:
 ## The legs know only one thing: ahead. The stick bends the way, the paper does the rest.
 func _drive(cat: Cat) -> void:
 	if not on: return
+	if cat.acts.rest != &"":                          # who lies down or washes takes it off first
+		strip(cat.ahead() * 0.9 + Vector3.UP * 1.1)
+		return
 	if time < PULL or _stun > 0.0 or _off >= 0.0:
 		cat.wish = Vector3.ZERO
 		return

@@ -429,6 +429,10 @@ func _on_tail(cat: Cat, s: Stuck, dt: float) -> void:
 
 func _round(cat: Cat) -> void:
 	if _chase < 0.0 or cat.stick.length() > 0.15: return
+	if cat.acts.rest != &"":                          # the player wants to sit or wash: the legs do not run on
+		_stop_chase()
+		_rest = CHASE[0]
+		return
 	var hurry := 0.55 + 0.45 * absf(sin(_chase * 2.1))
 	cat.wish = cat.ahead().rotated(Vector3.UP, _turned * 1.25) * hurry
 	cat.running = false
@@ -458,6 +462,7 @@ func _spell(why: StringName) -> void:
 		(World.cat as Cat).attention = null
 		_fall(s)
 	_stop_chase()
+	_rest = CHASE[0]                             # or it begins again in the next tick
 	_shake = -1.0
 	if why in [&"bath_day", &"vet"] and mine(): _away(mine())
 

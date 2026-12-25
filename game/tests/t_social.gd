@@ -126,7 +126,8 @@ func shove(p: Prop, out: Vector3, ends: Callable, seconds := 14.0) -> bool:
 ## name -> a point on the top and the way out
 const TOPS := {
 	"coffee": [Vector3(-1.45, 0.415, 1.10), Vector3(0, 0, -1)], "bar": [Vector3(-4.45, 1.06, -1.10), Vector3(0, 0, -1)], "counter": [Vector3(-2.75, 0.92, -4.55), Vector3(0, 0, 1)],
-	"desk": [Vector3(4.55, 0.76, -4.45), Vector3(0, 0, 1)], "bedside": [Vector3(3.40, 0.56, -0.50), Vector3(0, 0, 1)],
+	# beside the lamp of the bedside table, a paw does not reach through it
+	"desk": [Vector3(4.55, 0.76, -4.45), Vector3(0, 0, 1)], "bedside": [Vector3(3.53, 0.56, -0.50), Vector3(0, 0, 1)],
 }
 
 
@@ -176,6 +177,7 @@ func _hands() -> void:
 ## At every table: two are caught, or Robin has at least tried.
 func _edges() -> void:
 	two.luck = 0.0
+	if Photograph.me: Photograph.me.day = World.clock.day          # no photograph today: Robin would walk away with the telephone
 	for named: String in World.arg("tops", "coffee,bar,counter,desk,bedside").split(","):
 		tricks.clear()
 		var at := top(named)

@@ -430,6 +430,9 @@ func _can() -> void:
 	expect(not c.is_on(), "from 2.6 metres it hears nothing")
 	await stand(Vector3(living.x, 0, living.z + 0.9), living)
 	await ticks(80)
+	(World.sim as Sim).life_seconds = 600.0          # in the first two minutes of a life they do not listen
+	said.clear()
+	var by_cans := func() -> Array: return said.filter(func(w: String) -> bool: return not w.contains("blah"))          # Robin may say something, too
 	var before := _state()
 	c.forced = [&"metal", &"night", &"curtains"]
 	c._until = 3
@@ -440,8 +443,8 @@ func _can() -> void:
 	if World.args.has("film"):
 		look(living + Vector3(0.55, 0.30, 0.95), living + Vector3(0, 0.05, 0.1), 50.0)
 		await F.film(self, "can", 9.0, 12, 4, 480)
-	await until(func() -> bool: return said.size() >= 3, 16.0)
-	expect(said.slice(0, 3) == ["Playing: METAL.", "Good night.", "Curtains."], "they answer each other: %s" % [said])
+	await until(func() -> bool: return by_cans.call().size() >= 3, 16.0)
+	expect(by_cans.call().slice(0, 3) == ["Playing: METAL.", "Good night.", "Curtains."], "they answer each other: %s" % [said])
 	await until(func() -> bool: return not c.is_on() and c._ends.is_empty(), 45.0)
 	await ticks(60)
 	expect(str(_state()) == str(before), "afterwards the house is itself: %s, before %s" % [_state(), before])
@@ -468,7 +471,7 @@ func _can() -> void:
 	c._rest = 0.0
 	c.cans[0].prop.shove(c.cans[0].prop.center(), Vector3(0, 0.3, 1.0))
 	await ticks(120)
-	expect(c.cans[0].prop.global_position.y < 0.2 and said[-1] in ["Ouch. Calling: a lawyer.", "I have fallen, and I am playing: jazz.", "You have arrived."], "pushed down it says: %s" % said[-1])
+	expect(c.cans[0].prop.global_position.y < 0.2 and by_cans.call()[-1] in ["Ouch. Calling: a lawyer.", "I have fallen, and I am playing: jazz.", "You have arrived."], "pushed down it says: %s" % by_cans.call()[-1])
 	game_view()
 
 

@@ -479,7 +479,8 @@ func _bowl() -> void:
 		for j in 900:
 			await get_tree().physics_frame
 			if not b.awake: break
-		expect(not b.awake and b.global_basis.y.y > 0.9, "it lies still, the right way up (%.2f)" % b.global_basis.y.y)
+		var leans := not in_kitchen and Props.near(b.global_position, 0.7).any(func(p: Prop) -> bool: return p.kind == &"bauble")          # against the stand of the Christmas tree a bowl cannot lie flat
+		expect(not b.awake and b.global_basis.y.y > (0.8 if leans else 0.9), "it lies still, the right way up (%.2f)" % b.global_basis.y.y)
 		_judge_place(b)
 		var skel: Skeleton3D = (cat.get_meta("body") as CatBody).skel
 		expect(skel.get_bone_pose_scale(skel.find_bone("hips")).is_equal_approx(Vector3.ONE), "and the cat has its shape again")

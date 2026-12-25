@@ -6,7 +6,7 @@ extends StaticBody3D
 const TIME := 3.0                ## seconds until it pops: enough to get on top
 const REST := 4.0                ## and so long nothing happens after it
 const UP := 6.6                  ## metres per second. That is 1.35 m higher, onto the wall cupboards
-const OUT := 0.95                ## away from the wall, or the cat hits the cupboard from below
+const OUT := 0.6                 ## away from the wall, or the cat hits the cupboard from below. With 0.95 a stick that comes 0.4 s late does not bring it back
 const TOP := 0.166
 const LEVER := Vector3(-0.1455, 0.115, 0.032)
 const HIGH := 1.75               ## what is higher than this counts as "up there": the refrigerator and the cupboards

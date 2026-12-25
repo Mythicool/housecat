@@ -297,7 +297,7 @@ func _robin() -> void:
 func _call() -> void:
 	await join_here()
 	for row: Array in [[PI * 0.5, &"cat"], [0.0, &"eye"], [PI, &"behind"]]:
-		await put(KEYS if row[1] != &"behind" else Vector3(5.04, 0.79, -4.38), row[0])
+		await put(KEYS if row[1] != &"behind" else Vector3(5.04, 0.79, -4.28), row[0])          # any nearer, and it is the tail that fills the picture
 		expect(await until(func() -> bool: return c.view.what == row[1], 2.0), "lens classifies yaw %.2f as %s; measured %s" % [row[0], row[1], c.view.what])
 	var seen := c.seen_for
 	expect(await until(func() -> bool: return c.seen_for > seen + 0.25, 1.0), "seen_for grows from %.3f to %.3f" % [seen, c.seen_for])

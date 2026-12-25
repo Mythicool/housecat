@@ -206,6 +206,7 @@ func _tow() -> void:
 	var r := RobotVac.now
 	if r == null: return
 	var far := float(World.arg("far", "6"))
+	for p: Prop in Props.all.duplicate(): if is_instance_valid(p) and p.kind in RobotVac.JAMS and p.global_position.y < 0.15: p.queue_free()          # or it chokes on a sock in one of four runs and stands still
 	var at := r.global_transform
 	print("      robot at %s state %d" % [at.origin.snappedf(0.01), r.state])
 	var side := -at.basis.z

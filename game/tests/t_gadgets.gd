@@ -423,7 +423,7 @@ func _first() -> void:
 		await wait(30)
 		await snap("first_counter", 640)
 		game_view()
-	World.clock.set_time(7.45)
+	World.clock.set_time(PaperBag.HOURS[0] + 0.02)          # the clock of a test stands still, so it has to be past the time already
 	expect(await until(func() -> bool: return b.stage == &"carried", 45.0), "Robin takes it by themselves (%.2f h)" % World.clock.hour)
 	if World.args.has("film"):
 		for i in 2:
@@ -487,14 +487,18 @@ func _chaos() -> void:
 	var ends := {
 		"flop": func() -> void: cat.flop(), "thrown": func() -> void: cat.launch(Vector3(1, 4, 1), &"bed"), "floats": func() -> void: cat.float_on({"who": &"test", "kind": &"free"}),
 		"teleport": func() -> void: cat.teleport(Vector3(1.4, 0.02, 2.0), 1.0), "spell": func() -> void: Bus.spells_end.emit(&"paused"), "sleeps": func() -> void: cat.acts.rest = &"sleep",
-		"sled": func() -> void: Sled.all[0].mount(cat), "away": func() -> void: Secrets.away(b.bag), "washes": func() -> void: cat.acts.groom()}
+		"sled": func() -> void:
+			cat.global_position = Sled.all[0].seat(cat).origin          # it takes only a cat that stands in it
+			Sled.all[0].mount(cat),
+		"away": func() -> void: Secrets.away(b.bag), "washes": func() -> void: cat.acts.groom()}
+	var open := Vector3(-3.0, 0.02, 0.5)          # the place before was below the coffee table, where nobody can be thrown
 	for how: String in ends:
-		b.bring(Vector3(-1.6, 0.2, 1.8))
-		await stand(Vector3(-1.6, 0.02, 1.4), Vector3(0, 0, 1.4))
+		b.bring(open + Vector3(0, 0.2, 0.4))
+		await stand(open, open + Vector3.FORWARD)
 		b.wear()
 		await ticks(25)
 		(ends[how] as Callable).call()
-		var good := await until(func() -> bool: return not b.on, 0.2 if how != "teleport" else 9.0)
+		var good := await until(func() -> bool: return not b.on, 0.2 if not how in ["teleport", "thrown"] else 9.0)          # a cat that flies keeps the bag on, until it is out of breath
 		expect(good and not b._worn.visible and not cat.driver.is_valid() and is_equal_approx(cat.full_pace(), cat.pace) and not cat._looks.has(&"bag"), "bag, %s" % how)
 		cat.float_off()
 		if cat.mode == Cat.Mode.RIDE: cat.get_off()
@@ -504,7 +508,7 @@ func _chaos() -> void:
 		await secs(0.8)
 	for how: String in ends:
 		_clear_labels()
-		await stand(Vector3(-1.6, 0.02, 1.4), Vector3(0, 0, 1.4))
+		await stand(open, open + Vector3.FORWARD)
 		l.stick(&"fragile", &"tail")
 		l._rest = 0.0
 		await until(func() -> bool: return l._chase > 0.2, 1.0)
