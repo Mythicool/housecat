@@ -28,7 +28,7 @@ bool gi_inside(vec3 p) { vec3 u = gi_uvw(p); return u.x > 0.004 && u.y > 0.01 &&
 // from the finished answers of the house to every lamp, the sun and the sky: red, green and blue side by side, the seven heights below each other.
 #ifdef GI_WEB
 float gi_dist(vec3 p) { return textureLod(gi_far, gi_uvw(p), 0.0).r * 0.64 - 0.04; }
-vec4 gi_probe(vec2 at, float column) { return textureLod(gi_sum, vec2(at.x + column * GI_CELLS.x, at.y) / vec2(GI_CELLS.x * 3.0, GI_CELLS.y * GI_CELLS.z), 0.0); }
+vec4 gi_probe(vec2 c_at, float column) { return textureLod(gi_sum, vec2(c_at.x + column * GI_CELLS.x, c_at.y) / vec2(GI_CELLS.x * 3.0, GI_CELLS.y * GI_CELLS.z), 0.0); }
 #else
 float gi_dist(vec3 p) { return textureLod(gi_far, gi_uvw(p), 0.0).r; }
 #endif
@@ -45,24 +45,24 @@ float gi_l1(vec4 c, vec3 n) {
 	float m = max(c.x, 1e-6);
 	float l = min(length(c.yzw), m * 0.98);
 	float k = l / m;
-	float q = 0.5 + 0.5 * dot(c.yzw, n) / max(length(c.yzw), 1e-6);
+	float c_q = 0.5 + 0.5 * dot(c.yzw, n) / max(length(c.yzw), 1e-6);
 	float a = (1.0 - k) / (1.0 + k);
 	float p = 1.0 + 2.0 * k;
-	return m * (a + (1.0 - a) * (p + 1.0) * pow(max(q, 1e-4), p));
+	return m * (a + (1.0 - a) * (p + 1.0) * pow(max(c_q, 1e-4), p));
 }
 
 // rgb: light at a free point for a surface that looks along n, a: 1 inside of the house, 0 outside.
-vec4 gi_rooms(vec3 q, vec3 n) {
+vec4 gi_rooms(vec3 c_q, vec3 n) {
 	vec3 sum = vec3(0.0);
 	float all = 0.0;
-	float ty = clamp((q.y - GI_EDGE) / (GI_TOP - 2.0 * GI_EDGE), 0.0, 1.0);
+	float ty = clamp((c_q.y - GI_EDGE) / (GI_TOP - 2.0 * GI_EDGE), 0.0, 1.0);
 	for (int i = 0; i < GI_ROOMS; i++) {
 		vec4 r = GI_RECT[i];
-		vec2 o = max(max(r.xy - q.xz, q.xz - r.zw), vec2(0.0));
+		vec2 o = max(max(r.xy - c_q.xz, c_q.xz - r.zw), vec2(0.0));
 		float w = 1.0 - (o.x + o.y) / GI_WALL;
 		if (w <= 0.0) continue;
 		vec3 g = GI_GRID[i];
-		vec2 t = clamp((q.xz - r.xy - GI_EDGE) / (r.zw - r.xy - 2.0 * GI_EDGE), vec2(0.0), vec2(1.0));
+		vec2 t = clamp((c_q.xz - r.xy - GI_EDGE) / (r.zw - r.xy - 2.0 * GI_EDGE), vec2(0.0), vec2(1.0));
 #ifdef GI_WEB
 		float h = ty * (GI_CELLS.y - 1.0), h0 = min(floor(h), GI_CELLS.y - 2.0);
 		vec2 lo = vec2(g.x + 0.5 + t.x * (g.y - 1.0), h0 * GI_CELLS.z + 0.5 + t.y * (g.z - 1.0)), hi = lo + vec2(0.0, GI_CELLS.z);
@@ -74,7 +74,7 @@ vec4 gi_rooms(vec3 q, vec3 n) {
 #endif
 		all += w;
 	}
-	if (q.y > GI_TOP + 0.3 || q.y < -0.25) return vec4(0.0);
+	if (c_q.y > GI_TOP + 0.3 || c_q.y < -0.25) return vec4(0.0);
 	return vec4(sum / max(all, 1e-4), clamp(all * 4.0, 0.0, 1.0));
 }
 
@@ -100,14 +100,14 @@ const float GI_VIEW_H = 1.0;                       // height of the eye that tak
 #ifndef GI_COMPUTE
 #ifdef GI_WEB
 // Only three steps of blur, for each room a strip: 128 pixels, below it 64, below it 32. What is duller mirrors the light of the probes.
-vec3 gi_view_level(vec3 v, int room, float level) {
-	float l = clamp(level, 1.0, 3.0) - 1.0, s = 128.0 / exp2(l);
-	return textureLod(gi_strips, (vec2(float(room) * 128.0, 256.0 - 2.0 * s) + gi_oct(v) * (s - 2.0) + 1.0) / vec2(1024.0, 224.0), 0.0).rgb;
+vec3 gi_view_level(vec3 c_v, int c_room, float c_level) {
+	float l = clamp(c_level, 1.0, 3.0) - 1.0, s = 128.0 / exp2(l);
+	return textureLod(gi_strips, (vec2(float(c_room) * 128.0, 256.0 - 2.0 * s) + gi_oct(c_v) * (s - 2.0) + 1.0) / vec2(1024.0, 224.0), 0.0).rgb;
 }
 #else
-vec3 gi_view_level(vec3 v, int room, float level) {
-	float s = GI_VIEW / exp2(level);
-	return textureLod(gi_view, vec3((gi_oct(v) * (s - 2.0) + 1.0) / s, float(room)), level).rgb;
+vec3 gi_view_level(vec3 c_v, int c_room, float c_level) {
+	float s = GI_VIEW / exp2(c_level);
+	return textureLod(gi_view, vec3((gi_oct(c_v) * (s - 2.0) + 1.0) / s, float(c_room)), c_level).rgb;
 }
 #endif
 #endif

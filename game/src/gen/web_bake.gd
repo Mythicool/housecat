@@ -119,7 +119,6 @@ static func _mesh() -> void:
 		_put(title, v)
 	CatBodyMake.close()
 	_put("kits", _kits)
-	_put("shadows", slim(shadows, 1.0 / 2048.0))
 	print("bake  %d kits" % _kits.size())
 
 

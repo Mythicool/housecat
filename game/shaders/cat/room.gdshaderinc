@@ -25,8 +25,8 @@ vec4 room_light(vec3 p, vec3 n) { return gi_on < 0.5 ? vec4(0.0) : vec4(seen_lig
 vec4 room_here(vec3 p, vec3 n, mat4 to_world) { return room_light((to_world * vec4(p, 1.0)).xyz, normalize(mat3(to_world) * n)); }
 
 // What a smooth place mirrors, for RADIANCE.
-vec4 room_mirror(vec3 p, vec3 n, float rough, mat4 to_world) {
+vec4 room_mirror(vec3 p, vec3 n, float w_rough, mat4 to_world) {
 	if (gi_on < 0.5) return vec4(0.0);
-	vec3 q = (to_world * vec4(p, 1.0)).xyz, m = normalize(mat3(to_world) * reflect(normalize(p), n));
-	return vec4(gi_mirror(q, m, rough), 1.0);
+	vec3 w_q = (to_world * vec4(p, 1.0)).xyz, m = normalize(mat3(to_world) * reflect(normalize(p), n));
+	return vec4(gi_mirror(w_q, m, w_rough), 1.0);
 }
