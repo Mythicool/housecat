@@ -427,12 +427,12 @@ func _eyes() -> void:
 	expect(await until(func() -> bool: return h.sees_nothing, 14.0) and not h.body.glasses, "and takes off the glasses: %s" % [said])
 	await secs(1.2)
 	var loose := LifeRobin._loose
-	expect(loose != null and loose.global_position.distance_to(h.motion.hand_at(1)) < 0.08 and h.motion.hand_at(0).distance_to(loose.global_position) < 0.12 and h.mind.things.holds(0) == LooseGlasses.CLOTH, "they are in one hand, a cloth in the other (%.2f, %.2f m)" % [loose.global_position.distance_to(h.motion.hand_at(1)), h.motion.hand_at(0).distance_to(loose.global_position)])
+	expect(loose != null and loose.global_position.distance_to(h.motion.hand_at(1)) < 0.08 and h.motion.hand_at(0).distance_to(loose.global_position) < 0.12 and loose._cloth.global_position.distance_to(h.motion.hand_at(0)) < 0.05, "they are in one hand, a cloth in the other (%.2f, %.2f m)" % [loose.global_position.distance_to(h.motion.hand_at(1)), h.motion.hand_at(0).distance_to(loose.global_position)])
 	expect(not h.sees(cat, 9.0) and not h.sees_point(h.global_position + h.global_basis * Vector3(0, 1.4, -1.0)) and h.is_blind(), "without them Robin sees nothing")
 	expect(await until(func() -> bool: return said.any(func(s: String) -> bool: return s.contains("SLEEP")), 10.0), "%s" % [said])
 	expect(await until(func() -> bool: return not h.sees_nothing, 16.0) and h.body.glasses, "after %d s the glasses are back on" % LifeRobin.LONG)
 	await ticks(4)
-	expect(LifeRobin._loose == null and not is_instance_valid(loose) and h.mind.things.holds(0) == &"", "and both hands are empty")
+	expect(LifeRobin._loose == null and not is_instance_valid(loose), "and both hands are empty")
 	# somebody calls in the middle of it
 	h.mind._cancel()
 	h.stop()

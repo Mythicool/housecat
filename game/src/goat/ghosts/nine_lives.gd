@@ -36,6 +36,7 @@ var _to := Vector3.ZERO
 var _body := Vector3.ZERO        ## where the other one lies
 var _old_view := Transform3D.IDENTITY
 var _old_fov := 60.0
+var _arch := -1.0                ## how high the eye rises on its way, metres. Not known yet: -1
 var _guide_before := Callable()
 var _driver_before := Callable()
 
@@ -164,6 +165,7 @@ func _change(c: Cat) -> void:
 	used += 1
 	_driver_before = c.driver
 	c.driver = _steer
+	_arch = -1.0
 	_guide_before = c.camera.guide
 	c.camera.guide = _fly
 	Bus.trick.emit(&"life", "Spare cat", 60, _body)
@@ -206,9 +208,35 @@ func _fly(_dt: float) -> bool:
 		if cam.guide == _fly: cam.guide = _guide_before
 		return false
 	var own := cam.global_transform
-	cam.global_transform = Transform3D(Basis(_old_view.basis.get_rotation_quaternion().slerp(own.basis.get_rotation_quaternion(), k)), _old_view.origin.lerp(own.origin, k) + Vector3.UP * 0.75 * sin(PI * minf(k * 1.15, 1.0)))
+	if _arch < 0.0: _arch = _free_arch(own.origin)
+	cam.global_transform = Transform3D(Basis(_old_view.basis.get_rotation_quaternion().slerp(own.basis.get_rotation_quaternion(), k)), _on_the_way(own.origin, k, _arch))
 	cam.fov = lerpf(_old_fov, cam.fov, k)
 	return true
+
+
+func _on_the_way(to: Vector3, k: float, arch: float) -> Vector3: return _old_view.origin.lerp(to, k) + Vector3.UP * arch * sin(PI * minf(k * 1.15, 1.0))
+
+
+## A way on which the eye does not fly through anything. It stays at about a metre when it can: lampshades hang higher, and they are not in the physics.
+func _free_arch(to: Vector3) -> float:
+	var ask := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = 0.13
+	ask.shape = ball
+	ask.collision_mask = World.SOLID | World.L_CAMERA | World.L_PROPS | World.L_HUMAN
+	var space := get_world_3d().direct_space_state
+	var best := 0.3
+	var least := 99
+	for arch: float in [0.3, 0.15, 0.45, 0.0, 0.65]:
+		var hits := 0
+		for i in range(1, 12):
+			ask.transform.origin = _on_the_way(to, i / 12.0, arch)
+			hits += int(not space.intersect_shape(ask, 1).is_empty())
+		if hits == 0: return arch
+		if hits < least:
+			least = hits
+			best = arch
+	return best
 
 
 func _count() -> void:
