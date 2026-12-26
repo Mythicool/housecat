@@ -8,7 +8,7 @@ varying float along;
 
 vec3 lash(float t, float ax, float s, vec2 rnd) {
 	float m = lid_line(ax, s);
-	vec3 base = face_place(ax, m + s * 0.022, 0.050), out_ = normalize(face_place(ax, m, 1.0) - face_place(ax, m, 0.0));
+	vec3 base = face_place(ax, m + s * 0.022, 0.050 + cornea_lift(ax, m)), out_ = normalize(face_place(ax, m, 1.0) - face_place(ax, m, 0.0));
 	float long_ = (s > 0.0 ? mix(0.46, 0.66, rnd.x) : mix(0.20, 0.31, rnd.x)) * mix(1.0, 0.62, smoothstep(0.55, 1.0, abs(ax) / WIDE));
 	vec3 curl = vec3(0.0, s, 0.0);
 	return base + long_ * (out_ * (0.95 * t - 0.22 * t * t) + curl * (0.10 * t + 0.62 * t * t) + vec3(1.0, 0.0, 0.0) * (ax * 0.45 + (rnd.y - 0.5) * 0.55) * t);

@@ -4,6 +4,7 @@ shader_type spatial;
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "res://shaders/under/cave.gdshaderinc"
 #include "eye_shape.gdshaderinc"
+float sq(float x) { return x * x; }
 uniform vec3 iris_inner : source_color = vec3(0.60, 0.38, 0.17);
 uniform vec3 iris_outer : source_color = vec3(0.27, 0.36, 0.26);
 uniform float pupil = 0.5;               // 0 small .. 1 large
@@ -53,7 +54,7 @@ void fragment() {
 	float gap = smoothstep(0.25, 0.75, noise(vec3(cos(ang) * 5.0, sin(ang) * 5.0, f * 0.9 + 7.0))) * smoothstep(0.15, 0.35, t) * smoothstep(0.9, 0.6, t);
 	vec3 c = mix(iris_inner, iris_outer, smoothstep(0.10, 0.60, t + thread * 0.22)) * (0.80 + 0.75 * thread);
 	c *= 1.0 - 0.45 * gap;
-	c = mix(c, iris_inner * 1.5, 0.45 * exp(-pow((t - 0.20 - 0.04 * thread) / 0.05, 2.0)));          // the frill around the pupil
+	c = mix(c, iris_inner * 1.5, 0.45 * exp(-sq((t - 0.20 - 0.04 * thread) / 0.05)));          // the frill around the pupil
 	c *= mix(1.0, 0.16, smoothstep(0.76, 1.0, t));
 	c = mix(c, vec3(0.003), smoothstep(hole + px, hole - px, f));
 	// the white is never white
@@ -72,7 +73,10 @@ void fragment() {
 	float ay = asin(clamp(e.y, -1.0, 1.0)), ax = atan(e.x, -e.z);
 	float above = lid_line(ax, 1.0) - ay, below = ay - lid_line(ax, -1.0);
 	float shade = mix(0.30, 1.0, smoothstep(-0.02, 0.17, above)) * mix(0.55, 1.0, smoothstep(-0.02, 0.06, below));
-	float tear = exp(-pow((below - 0.022) / 0.012, 2.0)) * smoothstep(WIDE, WIDE - 0.2, abs(ax));          // water stands on the lower lid
+	float tear = exp(-sq((below - 0.022) / 0.012)) * smoothstep(WIDE, WIDE - 0.2, abs(ax));          // water stands on the lower lid
+	float flesh = smoothstep(WIDE - 0.15, WIDE - 0.03, abs(ax) + 0.05 * noise(at * 0.9));          // the pink hill in the corner
+	c = mix(c, vec3(0.70, 0.31, 0.28), flesh);
+	shade = mix(shade, 0.9, flesh);
 	ALBEDO = c * shade;
 	AO = shade;
 	AO_LIGHT_AFFECT = 0.5;

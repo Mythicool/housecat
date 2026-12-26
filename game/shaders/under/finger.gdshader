@@ -4,6 +4,7 @@ render_mode specular_schlick_ggx;
 // UV: metres along the finger, angle around it in turns (0 = below, 0.5 = the nail). Creases, the lines of the fingertip and the nail are worked out here.
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "res://shaders/under/cave.gdshaderinc"
+float sq(float x) { return x * x; }
 uniform mat4 bones[4];
 uniform vec4 marks = vec4(2.2, 3.4, 4.2, 4.85);          // where the joints and the tip are, metres
 uniform float palm = 0.0;                                 // 1: the piece of the hand
@@ -75,13 +76,13 @@ void fragment() {
 		float d = pow(pow(abs(q.x), 3.2) + pow(abs(q.y), 3.2), 1.0 / 3.2), on_ = 0.0;
 		px = fwidth(d) + 0.006;
 		on_ = smoothstep(1.0 + px, 1.0 - px, d) * step(0.0, rest_n.y);
-		float fold = exp(-pow((d - 1.05) / 0.055, 2.0)) * step(0.0, rest_n.y);
+		float fold = exp(-sq((d - 1.05) / 0.055)) * step(0.0, rest_n.y);
 		c *= 1.0 - 0.40 * fold;
-		c = mix(c, blush, 0.35 * exp(-pow((d - 1.17) / 0.10, 2.0)) * step(0.0, rest_n.y));
+		c = mix(c, blush, 0.35 * exp(-sq((d - 1.17) / 0.10)) * step(0.0, rest_n.y));
 		vec3 tone = mix(vec3(0.60, 0.265, 0.205), vec3(0.72, 0.47, 0.38), smoothstep(-0.50, -0.68, q.y - 0.30 * q.x * q.x));          // the pale moon at the root
 		float free_ = smoothstep(0.74, 0.78, q.y + 0.14 * q.x * q.x);
 		tone = mix(tone, vec3(0.70, 0.63, 0.52), free_);
-		tone = mix(tone, vec3(0.16, 0.13, 0.10), exp(-pow((q.y + 0.14 * q.x * q.x - 0.775) / 0.030, 2.0)) * (0.5 + 0.3 * n2));          // somebody has been gardening
+		tone = mix(tone, vec3(0.16, 0.13, 0.10), exp(-sq((q.y + 0.14 * q.x * q.x - 0.775) / 0.030)) * (0.5 + 0.3 * n2));          // somebody has been gardening
 		tone *= 1.0 + 0.05 * sin(rest.x * 95.0 + n2 * 2.0) + 0.03 * n3;
 		c = mix(c, tone, on_);
 		rough = mix(rough, 0.27, on_);

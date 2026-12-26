@@ -4,6 +4,7 @@ render_mode specular_schlick_ggx, cull_disabled;
 #include "res://src/gen/sdf_mesher_lib.gdshaderinc"
 #include "res://shaders/under/cave.gdshaderinc"
 #include "eye_shape.gdshaderinc"
+float sq(float x) { return x * x; }
 uniform vec3 skin_tone : source_color = vec3(0.80, 0.605, 0.50);
 uniform vec3 blush : source_color = vec3(0.80, 0.42, 0.34);
 uniform vec3 back_light = vec3(0.0);
@@ -18,13 +19,13 @@ vec3 lid_place(vec2 uv, float s) {
 	float ax = uv.x * 1.55, m = lid_line(ax, s), v = max(uv.y, 0.0);
 	float edge = smoothstep(0.0, 0.05, v), far_ = pow(max(v - 0.03, 0.0) / 0.97, 1.7);
 	float ay = mix(m, s * 1.5, far_), d = abs(ay - m), corner = smoothstep(WIDE - 0.10, WIDE + 0.10, abs(ax));
-	float h = mix(0.014, 0.085, max(edge * (2.0 - edge), corner));
+	float h = mix(-0.06, 0.085, max(edge * (2.0 - edge), smoothstep(WIDE + 0.03, WIDE + 0.16, abs(ax))));          // the rim goes down into the wet, so there is no gap
 	float o = s > 0.0 ? lids.x : lids.y;
-	if (s > 0.0) h += (0.075 * smoothstep(0.17, 0.30, d) - 0.045 * exp(-pow((d - 0.165) / 0.022, 2.0))) * smoothstep(0.15, 0.7, o) * (1.0 - 0.6 * corner);
-	else h += (0.045 * exp(-pow((d - 0.26) / 0.10, 2.0)) - 0.020 * exp(-pow((d - 0.13) / 0.015, 2.0))) * (1.0 - corner);
+	if (s > 0.0) h += (0.075 * smoothstep(0.17, 0.30, d) - 0.045 * exp(-sq((d - 0.165) / 0.022))) * smoothstep(0.15, 0.7, o) * (1.0 - 0.6 * corner);
+	else h += (0.045 * exp(-sq((d - 0.26) / 0.10)) - 0.020 * exp(-sq((d - 0.13) / 0.015))) * (1.0 - corner);
 	// pressed shut: folds run together at the corners
 	h += squeeze * 0.035 * sin(d * 58.0 + ax * ax * 5.0) * smoothstep(0.02, 0.12, d) * smoothstep(1.0, 0.2, d);
-	return face_place(ax, ay, h);
+	return face_place(ax, ay, h + cornea_lift(ax, ay));
 }
 
 void vertex() {
@@ -49,7 +50,7 @@ void fragment() {
 	vec3 c = skin_tone * (1.0 + 0.07 * n1 + 0.06 * n2 + 0.05 * n3);
 	float near_ = exp(-where.y * 7.0);
 	c = mix(c, blush, clamp(near_ * 0.34 + 0.10 * n1 + (side < 0.0 ? 0.13 : 0.05), 0.0, 0.7));
-	c = mix(c, vec3(0.52, 0.30, 0.30), (side < 0.0 ? 0.30 : 0.14) * exp(-pow((where.y - 0.24) / 0.13, 2.0)));          // tired
+	c = mix(c, vec3(0.52, 0.30, 0.30), (side < 0.0 ? 0.30 : 0.14) * exp(-sq((where.y - 0.24) / 0.13)));          // tired
 	// blue and red threads below the thin skin of the upper lid
 	float thread = smoothstep(0.93, 1.0, 1.0 - abs(noise(vec3(mm.xy * 0.42 + n1, 3.0)))) * smoothstep(0.55, 0.05, where.y);
 	c = mix(c, vec3(0.50, 0.33, 0.40), thread * 0.30);
@@ -72,7 +73,7 @@ void fragment() {
 	vec3 wn0 = normalize(mat3(INV_VIEW_MATRIX) * NORMAL);
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * MODEL_MATRIX * vec4(bump, 0.0)).xyz * (1.0 - wet));
 	vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, wn = normalize(mat3(INV_VIEW_MATRIX) * NORMAL), look = normalize(wp - CAMERA_POSITION_WORLD);
-	float deep = mix(1.0, 0.55, exp(-pow((where.y - 0.165) / 0.03, 2.0)) * step(0.0, side) * (1.0 - shut_) * (1.0 - corner));
+	float deep = mix(1.0, 0.55, exp(-sq((where.y - 0.165) / 0.03)) * step(0.0, side) * (1.0 - shut_) * (1.0 - corner));
 	ALBEDO = c;
 	ROUGHNESS = rough;
 	SPECULAR = shine;

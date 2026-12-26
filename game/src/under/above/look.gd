@@ -66,7 +66,7 @@ static func choose(air: Node, cat: Cat) -> Array:
 	for i in air.cracks.size():
 		var c: Dictionary = air.cracks[i]
 		for x in BAYS:
-			if x < c.a.x + 0.3 or x > c.b.x - 2.0: continue
+			if x < c.a.x + 2.0 or x > c.b.x - 2.6: continue          # the black lid above the boards begins there
 			var cost := Vector2(x - head.x, c.a.z - head.z).length()
 			if cost > least: continue
 			if not cat.ray(head, Vector3(x, 23.6, c.a.z)).is_empty(): cost += 14.0

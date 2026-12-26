@@ -4,7 +4,7 @@ extends Node3D
 
 const SKY := 24.0
 const BALL := 1.75
-const FRONT := 24.20             ## y of the ball's lowest point
+const FRONT := 24.14             ## y of the ball's lowest point
 const GAPE := 0.62               ## so far the boards give way to each side
 const TORCH := 2.75              ## metres beside the middle of the eye
 const SPREAD := 6.5              ## degrees from the middle of the beam to its edge
@@ -162,12 +162,12 @@ func _lids_tick(dt: float) -> void:
 	var u := _blink / _blink_long
 	shut = smoothstep(0.0, 0.36, u) * (1.0 - smoothstep(0.55, 1.0, u)) if u < 1.0 else 0.0
 	var want := wide
-	if _hurts > 0.0: want = 0.10 + 0.10 * maxf(sin(_hurts * 21.0), 0.0)
+	if _hurts > 0.0: want = 0.16 * maxf(sin(_hurts * 21.0), 0.0)
 	_lids = lerpf(_lids, want, 1.0 - exp(-dt * (16.0 if _hurts > 0.0 else 7.0)))
 	red = maxf(red - dt * 0.05, 0.0) if _hurts <= 0.0 else red
 	var open := _lids * (1.0 - shut)
 	var press := clampf(_hurts * 2.0, 0.0, 1.0)
-	for m in _mats: m.set_shader_parameter("lids", Vector2(open, clampf(lerpf(1.0, open * 1.05, 0.75), 0.0, 1.2)))
+	for m in _mats: m.set_shader_parameter("lids", Vector2(open, clampf(open * 2.2, 0.0, 1.05)))
 	_mats[1].set_shader_parameter("squeeze", press)
 	_mats[0].set_shader_parameter("red", red)
 
