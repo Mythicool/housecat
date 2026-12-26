@@ -14,7 +14,7 @@ function Wait-Place([int]$most, [double]$needs) {
 	$came = Get-Date
 	if ($First) { Set-Content "$far/first_$PID" '' }
 	while ($true) {
-		$ahead = if ($First) { 0 } else { @(Get-ChildItem "$far/first_*" -ErrorAction Ignore | Where-Object { Get-Process -Id ([int]$_.Name.Substring(6)) -ErrorAction Ignore }).Count }
+		$ahead = if ($First) { 0 } else { @(Get-ChildItem "$far/first_*" -ErrorAction Ignore | Where-Object { $file = $_; Get-Process -Id ([int]$file.Name.Substring(6)) -ErrorAction Ignore | Where-Object { $_.ProcessName -eq 'pwsh' -and $_.StartTime -le $file.LastWriteTime } }).Count }          # Windows gives the number of a dead one to somebody else
 		try { [void]$gate.WaitOne() } catch [System.Threading.AbandonedMutexException] {}
 		$runs = @(Get-Process -Name 'Godot_v*_win64' -ErrorAction Ignore).Count
 		$free = (Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB
