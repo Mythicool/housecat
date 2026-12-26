@@ -102,7 +102,6 @@ func prepare(who: Node, under: Node3D) -> void:
 	Close.give_maps(mat)
 	fluff = ShaderMaterial.new()
 	fluff.shader = read[1]
-	Close.give_maps(fluff)
 	mat.next_pass = fluff
 	var t := Close.texture(&"wool_knit")
 	if not t.is_empty():

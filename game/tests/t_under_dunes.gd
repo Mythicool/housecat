@@ -110,7 +110,12 @@ func _organ() -> void:
 	await ticks(30)
 	expect(tricks.any(func(t: Array) -> bool: return t[0] == &"lint_geyser") and cat.wanted_look("puff") == 1.0, "a meow into the horn: %s, fur %.1f" % [tricks, cat.wanted_look("puff")])
 	expect(cat.global_position.distance_to(o.work.horn) > 1.0, "and the cat is blown away (%.1f m)" % cat.global_position.distance_to(o.work.horn))
-	await ticks(640)
+	await ticks(200)
+	expect(o.is_in_group(&"under_blow") and not o._puff.visible, "the cloud is gone, and the sneeze knows the pipes")
+	o.blown(o.work.horn + Vector3(0, 0, 1.5), Vector3(0, 0, -1), 1.0)
+	await ticks(20)
+	expect(o._puff.visible and o.voice._bend > 0.5 and o.voice._pitch[3] < 1.05, "a sneeze: a ring of steam and the deepest tone (%.2f)" % o.voice._pitch[3])
+	await ticks(420)
 	expect(cat.wanted_look("puff") < 0.5, "after ten seconds it is a cat again (%.2f)" % cat.wanted_look("puff"))
 
 
@@ -146,11 +151,15 @@ func _sun() -> void:
 	expect(absf(sky.z + 22.4) < 0.2 and sky.x > 27.6 and sky.x < 44.4, "the light of the crack falls on it (%s)" % sky)
 	cat.teleport(p + Vector3(0.0, 0.1, 0.35))
 	await ticks(30)
+	if AudioServer.get_bus_index(&"Effects") < 0:          # in a test without sound nobody has made the bus
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, "Effects")
 	var before := AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Effects"))
 	expect(cat.do_verb(d.rest._nest.verb, d.rest._nest), "it lies down")
 	await ticks(420)
 	print("  %.1f s, pose %s, calm %.2f, the hall %.1f dB softer" % [d.rest.since, cat.pose, d.rest.calm, before - AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Effects"))])
 	expect(d.is_loafing(), "it loafs")
+	expect(before - AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Effects")) > 6.0, "and the hall gets quiet")
 	cat.acts.stop()
 	cat.teleport(on_wool(27.0, -9.0))
 	await ticks(180)
@@ -231,6 +240,29 @@ func _look() -> void:
 	if World.arg("views") == "" or World.arg("views").contains("b"):
 		await sheet("dunes_b", [[l.call(34.8, -12.7, 0.35), l.call(37.6, -11.6, 0.5), 60.0], [l.call(28.6, -16.4, 0.5), Vector3(26.2, 3.0, -18.7), 65.0],
 			[l.call(24.4, -11.6, 0.5), l.call(24.6, -14.6, 0.4), 60.0], [l.call(26.2, -6.7, 0.25), l.call(26.8, -8.2, 0.1), 50.0]])
+	if World.arg("views") == "" or World.arg("views").contains("e"):
+		var j := func(col: float, row: float, y: float) -> Vector3:
+			var q: Vector2 = d.Land.JUMPER + Vector2(-d.Land.NECK.y, d.Land.NECK.x) * col * 0.08 - d.Land.NECK * row * 0.064
+			return l.call(q.x, q.y, y)
+		await sheet("dunes_e", [[j.call(-5.0, 46.0, 0.9), j.call(-5.0, 18.0, 0.0), 60.0], [j.call(-8.0, 30.0, 0.32), j.call(-8.5, 17.0, 0.0), 55.0], [j.call(6.5, 38.0, 0.40), j.call(6.5, 18.0, 0.0), 55.0], [l.call(29.0, -15.6, 0.3), l.call(32.0, -14.9, 0.5), 60.0]])
+	if World.arg("views") == "" or World.arg("views").contains("f"):
+		cat.teleport(on_wool(30.6, -16.9))
+		await ticks(20)
+		await walk([Vector2(28.4, -16.2), Vector2(26.9, -15.9)])
+		look(l.call(28.6, -15.3, 0.55), l.call(27.7, -16.1, 0.0), 50.0)
+		await wait(10)
+		var list: Array[Image] = [await picture(800)]
+		look(l.call(40.2, -20.6, 0.5), d.organ.work.horn + Vector3(0, 0.2, 0.4), 60.0)
+		await wait(20)
+		for cloud: float in [0.0, 1.0]:
+			d.organ._blow(d.organ.work.horn, Vector3(0, 0, 1), cloud)
+			await ticks(38)
+			list.append(await picture(800))
+		d.wool.fell(l.call(28.4, -16.2, 0.0), 7.0)
+		look(l.call(29.6, -15.6, 0.4), l.call(28.4, -16.2, 0.0), 55.0)
+		await ticks(3)
+		list.append(await picture(800))
+		paste("dunes_f", list)
 	if World.arg("views") == "" or World.arg("views").contains("c"):
 		d.organ.open = PackedInt32Array([2, 3, 4, 1])
 		await secs(4.0)
@@ -245,7 +277,9 @@ func _look() -> void:
 
 
 func _cost() -> void:
-	for v: Array in [["over the dunes", Vector3(27.0, 5.5, -1.5), Vector3(32.5, 1.5, -15.0)], ["in the wool", on_wool(28.6, -8.0) + Vector3(0, 0.3, 0), on_wool(31.0, -13.0)], ["along the organ", Vector3(29.0, 2.2, -21.0), Vector3(40.0, 2.4, -24.0)]]:
+	d.organ.open.fill(4)          # with all the steam there is
+	await secs(4.0)
+	for v: Array in [["over the dunes", Vector3(27.0, 5.5, -1.5), Vector3(32.5, 1.5, -15.0)], ["in the wool", on_wool(28.6, -8.0) + Vector3(0, 0.3, 0), on_wool(31.0, -13.0)], ["in a column", Vector3(24.4, 4.0, -11.9), Vector3(42.0, 5.0, -10.4)], ["along the organ", Vector3(29.0, 2.2, -21.0), Vector3(40.0, 2.4, -24.0)]]:
 		look(v[1], v[2])
 		await wait(40)
 		await perf(v[0], 4.0)

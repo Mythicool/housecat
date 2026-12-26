@@ -4,6 +4,7 @@ render_mode diffuse_lambert_wrap, specular_schlick_ggx, cull_disabled;
 // UV counts stitches (columns, rows), so each stitch has one colour, as in real knitting. COLOR: the dye, alpha = how much the ribs of a cuff pull together. UV2.x: the pattern, UV2.y: 1 = heel, toe and cuff in the second colour.
 // Paws leave dents that close again (dents), a fall makes the wool sink in and swing (thump). dunes/wool.gd writes both.
 #include "res://shaders/under/cave.gdshaderinc"
+#include "res://shaders/under/wool_wear.gdshaderinc"
 uniform sampler2D knit_map : filter_linear_mipmap_anisotropic, repeat_enable;           // wool_knit.gdshaderinc: gray, alpha = height
 uniform sampler2D knit_relief : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D close_map : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -89,11 +90,27 @@ void fragment() {
 		tilt += (r.xy - 0.5) * 1.5 * aa;
 		ao = mix(0.88, 0.25 + 0.75 * r.a, aa);
 		high = k.a;
+		if (pattern == 6) {
+			float hole = wool_hole(g, fuzz.r * 0.6 + fuzz.a * 0.4);
+			if (hole < 0.0) discard;
+			float frayed = smoothstep(0.7, 0.0, hole);
+			a = mix(a, a * 1.35 + 0.02, frayed * 0.6);
+			ao *= 1.0 - 0.35 * frayed;
+			if (wool_ladder(g)) {
+				// where the stitch is gone, only the rungs between its neighbours are left
+				float rung = abs(fract(g.y + 0.12 * sin(g.x * 3.0)) - 0.5) * 2.0;
+				float thread = smoothstep(0.75, 0.25, rung);
+				a = COLOR.rgb * mix(0.30, 0.80, thread) * (0.8 + 0.4 * fuzz.a);
+				ao = mix(0.45, 0.9, thread);
+				tilt = vec2(0.0, (fract(g.y) - 0.5) * 0.9 * thread);
+			}
+		}
 		// ribs: two columns up, two columns down
 		float rib = cos((g.x + 0.5) * TAU / 4.0);
 		ao *= mix(1.0, 0.72 + 0.28 * smoothstep(-0.9, 0.3, rib), COLOR.a);
 		tilt.x += sin((g.x + 0.5) * TAU / 4.0) * 0.34 * COLOR.a;
 	}
+	if (!FRONT_FACING) ao *= 0.30;          // the inside of a jumper is dark
 	// loose fluff and forty years of dust
 	float lint = smoothstep(0.52, 0.86, fuzz.r);
 	a = mix(a, a * 0.80 + vec3(0.08, 0.07, 0.055), lint * 0.55);
@@ -107,9 +124,9 @@ void fragment() {
 		vec3 q = place - dents[i].xyz;
 		float r2 = dot(q, q);
 		if (r2 > 0.03) continue;
-		float f = dents[i].w * exp(-r2 * 420.0);
-		push += q * f * 26.0;
-		ao *= 1.0 - 0.42 * f;
+		float f = dents[i].w * exp(-r2 * 170.0);
+		push += q * f * 17.0;
+		ao *= 1.0 - 0.58 * f;
 	}
 	n = normalize(NORMAL + TANGENT * tilt.x + BINORMAL * tilt.y);
 	n = normalize(n - mat3(VIEW_MATRIX) * push);
