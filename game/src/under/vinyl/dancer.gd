@@ -9,6 +9,7 @@ const PUSH := 1.75                     ## radians per second² of the first reco
 const FAST_CAT := 7.0
 const LEAST := 0.55                    ## metres from the middle. Nearer it is a cat that turns on the spot
 const COUNTS := 3.0                    ## metres per second over the floor below which leaving the record is no throw
+const UP := Vector2(2.0, 4.9)          ## metres per second upwards at a weak and at a full throw. In the soft air of the place that is 0.9 s and 8 m, long enough to steer
 
 var of: Node
 var on: Platter                        ## the record below its paws, or null
@@ -156,7 +157,7 @@ func _throw(cat: Cat, off: Platter, hard: float) -> void:
 	on = null
 	Sfx.play(&"whoosh_flip", cat.global_position, 2.0, 0.8)
 	World.noise(cat.global_position, 0.3, &"thrown", cat)
-	cat.launch(v + Vector3.UP * lerpf(1.6, 3.2, hard), &"vinyl", Vector2(0.0, -signf(off.speed) * 5.0 * hard))
+	cat.launch(v + Vector3.UP * lerpf(UP.x, UP.y, hard), &"vinyl", Vector2(0.0, -signf(off.speed) * 5.0 * hard))
 
 
 ## The paws are down again, or the sack lies still.

@@ -20,6 +20,7 @@ const PARTS := "res://src/under/parts/"
 const ENDS: Array[StringName] = [&"title", &"quit", &"vet", &"bath_day"]       ## these bring the cat home at once
 const SHARE := 3.0                             ## milliseconds of building in one picture while somebody plays
 const SHARE_DARK := 60.0                       ## and while the screen is dark
+const SOFT_AIR := 0.35                         ## light bones of the cat down here: falls are long, slow and never hurt. away.gd gives the old value back
 
 const Away := preload("res://src/under/away.gd")
 const Things := preload("res://src/under/things.gd")
@@ -296,6 +297,7 @@ func _wake_up() -> void:
 	visits += 1
 	_in_a_hurry = false
 	_away.go()
+	(World.cat as Cat).light_bones = maxf((World.cat as Cat).light_bones, SOFT_AIR)
 	place.visible = true
 	place.process_mode = Node.PROCESS_MODE_INHERIT
 	if air and air.has_method(&"on"): air.call(&"on")

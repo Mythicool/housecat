@@ -199,3 +199,52 @@ func _smooth() -> void:
 	print("  after     ", await frames.call(4.0, func() -> bool: return false))
 	print("  longest bites (ms): ", under.bites)
 	print("  work (ms): ", under.build_ms)
+
+
+# --- the soft air ---
+
+## The first record turns at once with 64 turns a minute, and the cat at its rim is thrown. stick: where the player steers in the flight, seen from the way of the flight: 0 not at all, 1 to the right, -1 to the left.
+func _throw_off(v: Node, angle: float, stick: float) -> Dictionary:
+	var cat := _cat()
+	v.speed = v.IDLE
+	cat.driver = Callable()
+	cat.teleport(v.records[0].global_position + Vector3(cos(angle) * 3.9, 0.03, -sin(angle) * 3.9))
+	for i in 12: await get_tree().physics_frame
+	v.dancer.flown = 0.0
+	v.speed = 64.0 * TAU / 60.0
+	await _until(func() -> bool: return cat.mode == Cat.Mode.FALL and cat.velocity.length() > 2.0, 2.0)
+	v.speed = v.IDLE
+	var from := cat.global_position
+	var way := Vector3(cat.velocity.x, 0.0, cat.velocity.z)
+	var fast := way.length()
+	way = way.normalized()
+	if stick != 0.0: cat.driver = func(c: Cat) -> void: c.wish = way.cross(Vector3.UP) * stick
+	var top := 0.0
+	var t := 0
+	while cat.mode == Cat.Mode.FALL and t < 300:
+		top = maxf(top, cat.global_position.y - from.y)
+		t += 1
+		await get_tree().physics_frame
+	cat.driver = Callable()
+	var to := cat.global_position - from
+	return {"far": Vector2(to.x, to.z).length(), "side": Vector3(to.x, 0.0, to.z).dot(way.cross(Vector3.UP)), "top": top, "fast": fast, "time": t / 60.0, "at": cat.global_position}
+
+
+func _air() -> void:
+	await there([&"vinyl"])
+	var cat := _cat()
+	expect(is_equal_approx(cat.light_bones, Under.SOFT_AIR), "the air is soft without a part that asks for it: %.2f" % cat.light_bones)
+	var v: Node = under.part(&"vinyl")
+	var far: Array[float] = []
+	for angle: float in [0.4, 2.4, 4.4]:
+		var r := {}
+		for stick: float in [0.0, 1.0, -1.0]:
+			r[stick] = await _throw_off(v, angle, stick)
+			print("  thrown at %.1f, stick %+.0f: %.1f m far, %.1f m/s, %.1f m up, %.2f s, %.1f m to the right, lands at %s" % [angle, stick, r[stick].far, r[stick].fast, r[stick].top, r[stick].time, r[stick].side, (r[stick].at as Vector3).snapped(Vector3.ONE * 0.1)])
+		far.append(r[0.0].far)
+		expect(r[1.0].side - r[-1.0].side > 2.5, "the stick decides over %.1f m from left to right" % (r[1.0].side - r[-1.0].side))
+	far.sort()
+	expect(far[1] > 7.0 and far[1] < 9.5, "a throw carries it about 8 m: %s" % [far.map(func(x: float) -> float: return snappedf(x, 0.1))])
+	expect(cat.rescues == 0, "nobody had to rescue the cat")
+	await home()
+	expect(cat.light_bones == 0.0, "in the house it falls like a cat again")

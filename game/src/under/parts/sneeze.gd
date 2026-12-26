@@ -29,7 +29,6 @@ const SLOWEST := 2.5             ## metres per second backwards
 const FASTEST := 10.5
 const FAR := 6.0                 ## metres of a flight that is worth a word
 const TWICE := 1.6               ## seconds after a landing in dust in which a second sneeze counts as the same flight
-const SOFT_AIR := 0.35           ## light bones of the cat down here: falls are long and slow
 const GREAT := 0.85              ## a nose as full as that asks for slow motion
 ## x, z, radius, height. On the free floor beside spire, cliffs and records
 const DRIFTS: Array[Vector4] = [Vector4(28.9, 4.5, 1.35, 0.44), Vector4(28.7, -4.7, 1.30, 0.42), Vector4(48.6, 21.6, 1.75, 0.52), Vector4(48.4, -21.6, 1.75, 0.50), Vector4(20.3, 12.2, 1.50, 0.46), Vector4(20.3, -12.6, 1.50, 0.46)]
@@ -88,7 +87,6 @@ func build(under: Node3D) -> void:
 
 
 func wake() -> void:
-	(World.cat as Cat).light_bones = SOFT_AIR          # away.gd gives the old value back
 	coat = maxf(coat, home.coat if home else 0.0)
 	if home: home.stop()
 	filler.start(World.cat)

@@ -26,8 +26,6 @@ func build(under: Node3D) -> void:
 
 
 func wake() -> void:
-	# the soft air of the place. away.gd gives the old value back when the cat goes home
-	World.cat.light_bones = maxf(World.cat.light_bones, 0.35)
 	scale_.calm()
 	if _under.call(&"part", &"sleeper"): pieces.take_wool()
 	else: pieces.lay_wool()
