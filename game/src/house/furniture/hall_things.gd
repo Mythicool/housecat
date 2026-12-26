@@ -17,13 +17,13 @@ static func _on(kind: StringName, f: Transform3D, x: float, y: float, z: float, 
 
 static func list() -> void:
 	var c := P.CONSOLE
-	_on(&"bowl", c, 0.04, P.TOP, 0.18, 0, {"size": 0.065, "color": Color("b6bfaf"), "inner_floor": 0.008, "title": "chipped key bowl"})
+	_on(&"bowl", c, 0.04, P.TOP, 0.18, 0, {"size": 0.065, "color": Color("b6bfaf"), "flat_well": 0.0088, "title": "chipped key bowl"})
 	_on(&"bell", c, -0.10, P.TOP, 0.11, 20, {"size": Vector3(0.045, 0.055, 0.045), "title": "brass hand bell"})
 	_on(&"orange", c, -0.16, P.TOP, 0.24, 0, {"size": Vector3(0.068, 0.068, 0.068)})
-	_on(&"glasses", c, 0.46, P.TOP, 0.17, 0, {"title": "sun glasses", "size": Vector3(0.13, 0.025, 0.06)})
+	_on(&"glasses", c, 0.46, P.TOP, 0.17, 0, {"shades": true, "title": "sun glasses", "size": Vector3(0.13, 0.025, 0.06)})
 	# Envelopes have their underside on the preceding envelope, including the small stack offsets.
 	for i in 6:
-		_on(&"letter", c, 0.285 + i * 0.002, P.TOP + i * 0.0006, 0.145, 2.0 - i * 0.7, {"size": Vector3(0.145, 0.0006, 0.18), "text": ["December electricity", "A letter from Mum", "Christmas post", "Water bill", "A neighbour's card", "Opened this morning"][i]})
+		_on(&"letter", c, 0.285 + i * 0.002, P.TOP + i * 0.0006, 0.145, 2.0 - i * 0.7, {"post_id": 3 + i, "size": Vector3(0.145, 0.0006, 0.18), "text": ["December electricity", "A letter from Mum", "Christmas post", "Water bill", "A neighbour's card", "Opened this morning"][i]})
 	_on(&"magazine", c, -0.29, P.SHELF, 0.145, 0, {"edition": "walk", "size": Vector3(0.23, 0.008, 0.20), "title": "dog-eared walking magazine", "dog_eared": true})
 	_on(&"magazine", c, -0.285, P.SHELF + 0.008, 0.147, 1.5, {"edition": "spring", "size": Vector3(0.23, 0.006, 0.20), "title": "last month's gardens"})
 	_on(&"book", c, 0.16, P.SHELF, 0.145, 0, {"size": Vector3(0.18, 0.022, 0.19), "title": "Winter walks"})
@@ -36,8 +36,9 @@ static func list() -> void:
 	_on(&"candle", h, -0.13, P.LID, 0.20, 0, {"size": Vector3(0.055, 0.10, 0.055), "color": P.CREAM})
 	_on(&"carving", h, -0.255, P.LID, 0.08, 195, {"title": "carved wooden hare"})
 	_on(&"carving", h, -0.25, P.LID, 0.23, 150, {"title": "carved wooden bird"})
-	_on(&"letter", c, 0.16, P.SHELF + 0.040, 0.145, 0, {"size": Vector3(0.17, 0.0006, 0.15), "title": "a Christmas card"})
-	_on(&"pen", c, 0.16, P.SHELF + 0.0406, 0.145, 0, {"size": Vector3(0.10, 0.008, 0.008)})
+	# A folded card with two leaves. The pen lies across the top fold.
+	_on(&"letter", c, 0.16, P.SHELF + 0.040, 0.145, 0, {"post_id": 9, "size": Vector3(0.17, 0.0024, 0.15), "title": "a Christmas card"})
+	_on(&"pen", c, 0.16, P.SHELF + 0.0424, 0.145, 0, {"size": Vector3(0.10, 0.008, 0.008)})
 	var rack := P.COATS
 	_on(&"glove", rack, -0.43, 0.50, 0.16, -4, {"size": Vector3(0.09, 0.023, 0.19), "color": P.RUST})
 	_on(&"glove", rack, -0.29, 0.50, 0.17, 3, {"size": Vector3(0.09, 0.023, 0.19), "color": P.RUST})
@@ -56,8 +57,7 @@ static func list() -> void:
 	# The origin of the keys is the ring. Leave space in front of it for
 	# the blades, inside the shallow foot of the bowl.
 	_on(&"keys", c, 0.031, P.TOP + 0.008, 0.170, 0, {"size": Vector3(0.032, 0.004, 0.04), "title": "front door keys in the bowl"})
-	# Use the existing 4 mm collision thickness for the relief. The floor
-	# of the glazed bowl rises slightly around the outside of the ring.
-	var change := [Vector2(0.056, 0.165), Vector2(0.056, 0.1825), Vector2(0.048, 0.200), Vector2(0.030, 0.199)]
+	# Leave the centre clear and let the change overlap the blade tips.
+	var change := [Vector2(0.056, 0.164), Vector2(0.061, 0.1825), Vector2(0.048, 0.201), Vector2(0.030, 0.200)]
 	for i in 4:
 		_on(&"coin", c, change[i].x, P.TOP + 0.008, change[i].y, i * 90.0, {"size": Vector3(0.017, 0.004, 0.017), "title": "change inside the key bowl"})

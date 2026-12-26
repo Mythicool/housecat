@@ -14,7 +14,10 @@ static func of(kind: StringName, o: Dictionary) -> Dictionary:
 			"handle": [Vector3(0.038, 0.074, 0), Vector3(0.062, 0.076, 0), Vector3(0.070, 0.050, 0), Vector3(0.060, 0.026, 0), Vector3(0.038, 0.020, 0)]}
 		&"bowl":
 			var r: float = v if v is float else 0.08
-			return {"out": [[0, 0], [r * 0.45, 0], [r * 0.47, 0.006], [r * 0.93, r * 0.40], [r, r * 0.62]], "in": [[0, 0.009], [r * 0.42, 0.011], [r * 0.89, r * 0.42], [r - 0.004, r * 0.625]], "mat": "glazed_ceramic", "raw": "terracotta"}
+			# A flat key dish has a level well under the loose change.
+			var centre: float = o.get("flat_well", 0.009)
+			var foot: float = o.get("flat_well", 0.011)
+			return {"out": [[0, 0], [r * 0.45, 0], [r * 0.47, 0.006], [r * 0.93, r * 0.40], [r, r * 0.62]], "in": [[0, centre], [r * 0.42, foot], [r * 0.89, r * 0.42], [r - 0.004, r * 0.625]], "mat": "glazed_ceramic", "raw": "terracotta"}
 		&"plate":
 			var r: float = (v if v is float else 0.2) * 0.5
 			return {"out": [[0, 0], [r * 0.58, 0], [r, 0.014]], "in": [[0, 0.005], [r * 0.60, 0.005], [r, 0.0165]], "mat": "porcelain", "raw": "terracotta"}

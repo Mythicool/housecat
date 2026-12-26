@@ -5,6 +5,118 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"parcelbend": [Vector3(2.01, 0.296, 4.522), Vector3(2.085, 0.224, 4.558), 24.0],
+	"bowlfloor": [Vector3(0.702, 0.936, 3.784), Vector3(0.656, 0.804, 3.769), 25.0],
+	"keyslots": [Vector3(-4.712, 1.166, -1.31), Vector3(-4.764, 1.068, -1.26), 28.0],
+	"keyseat": [Vector3(-4.858, 1.088, -1.389), Vector3(-4.799, 1.066, -1.281), 19.0],
+	"shadearm": [Vector3(0.569, 0.856, 3.234), Vector3(0.648, 0.801, 3.283), 24.0],
+	"cardedge": [Vector3(0.788, 0.296, 3.582), Vector3(0.685, 0.263, 3.614), 20.0],
+	"cardline": [Vector3(0.744, 0.327, 3.525), Vector3(0.62, 0.269, 3.596), 25.0],
+	"parcelrim": [Vector3(2.36, 0.274, 4.393), Vector3(2.146, 0.157, 4.556), 24.0],
+	"airmail": [Vector3(-4.609, 1.264, -0.999), Vector3(-4.623, 1.067, -1.074), 34.0],
+	"nightseat": [Vector3(3.38, 0.603, -0.483), Vector3(3.293, 0.571, -0.354), 24.0],
+	"readerface": [Vector3(-1.57, 0.558, 1.114), Vector3(-1.414, 0.445, 1.278), 31.0],
+	"newhingepin": [Vector3(-1.301, 0.496, 1.153), Vector3(-1.375, 0.449, 1.239), 19.0],
+	"roundwire": [Vector3(-1.575, 0.47, 1.322), Vector3(-1.461, 0.439, 1.308), 25.0],
+	"paperarms": [Vector3(-5.939, 0.95, -2.453), Vector3(-5.991, 0.769, -2.596), 35.0],
+	"sunfront": [Vector3(0.454, 0.879, 3.346), Vector3(0.644, 0.802, 3.344), 34.0],
+	"sunover": [Vector3(0.692, 1.018, 3.331), Vector3(0.67, 0.801, 3.344), 33.0],
+	"glassesbed": [Vector3(3.229, 0.756, -0.268), Vector3(3.261, 0.571, -0.338), 32.0],
+	"keypair": [Vector3(-4.744, 1.287, -1.212), Vector3(-4.777, 1.068, -1.256), 33.0],
+	"doorward": [Vector3(0.711, 0.866, 3.717), Vector3(0.657, 0.806, 3.758), 20.0],
+	"officeglass": [Vector3(4.745, 1.036, -4.6), Vector3(4.72, 0.768, -4.65), 35.0],
+	"onitsback": [Vector3(4.701, 0.808, -4.478), Vector3(4.711, 0.764, -4.573), 24.0],
+	"phoneright": [Vector3(4.859, 0.786, -4.656), Vector3(4.752, 0.765, -4.663), 25.0],
+	"phoneback": [Vector3(4.816, 0.942, -4.503), Vector3(4.721, 0.767, -4.65), 38.0],
+	"rearoptic": [Vector3(4.801, 0.869, -4.681), Vector3(4.747, 0.768, -4.707), 26.0],
+	"barlock": [Vector3(-4.151, 1.344, -1.151), Vector3(-4.13, 1.071, -1.275), 34.0],
+	"barconnector": [Vector3(-4.203, 1.119, -1.098), Vector3(-4.153, 1.068, -1.2), 23.0],
+	"maststamp": [Vector3(-4.562, 1.209, -1.012), Vector3(-4.593, 1.066, -1.088), 31.0],
+	"postclip": [Vector3(-4.447, 1.153, -1.133), Vector3(-4.512, 1.07, -1.11), 30.0],
+	"poststack": [Vector3(1.073, 1.258, 3.634), Vector3(0.651, 0.804, 3.572), 37.0],
+	"firstpost": [Vector3(0.733, 1.08, 3.512), Vector3(0.622, 0.794, 3.513), 39.0],
+	"christmasink": [Vector3(0.691, 0.542, 3.637), Vector3(0.615, 0.264, 3.64), 37.0],
+	"foldedcard": [Vector3(0.805, 0.291, 3.565), Vector3(0.676, 0.263, 3.629), 24.0],
+	"drawerclip": [Vector3(3.32, 1.015, 4.58), Vector3(3.248, 0.948, 4.66), 26.0],
+	"sixfiles": [Vector3(3.788, 0.618, -3.752), Vector3(3.311, 0.596, -3.846), 35.0],
+	"pullrim": [Vector3(3.423, 0.543, -3.815), Vector3(3.305, 0.513, -3.807), 19.0],
+	"lidtab": [Vector3(3.57, 0.28, -3.766), Vector3(3.306, 0.266, -3.844), 32.0],
+	"paperbox": [Vector3(3.534, 0.261, -4.265), Vector3(3.296, 0.246, -4.369), 34.0],
+	"parcelseam": [Vector3(2.281, 0.514, 4.443), Vector3(2.153, 0.319, 4.686), 35.0],
+	"packend": [Vector3(1.779, 0.397, 4.803), Vector3(2.036, 0.268, 4.702), 35.0],
+	"spectacles": [Vector3(-1.305, 0.558, 1.502), Vector3(-1.392, 0.438, 1.304), 33.0],
+	"lenslevel": [Vector3(-1.524, 0.449, 1.174), Vector3(-1.428, 0.443, 1.273), 28.0],
+	"bridgepins": [Vector3(-1.488, 0.49, 1.166), Vector3(-1.423, 0.447, 1.278), 22.0],
+	"wirearm": [Vector3(-1.236, 0.48, 1.259), Vector3(-1.363, 0.441, 1.259), 29.0],
+	"spectaclepaw": [Vector3(-1.31, 0.492, 1.728), Vector3(-1.396, 0.441, 1.296), 27.0],
+	"morningpair": [Vector3(-5.932, 0.948, -2.533), Vector3(-6.026, 0.763, -2.602), 38.0],
+	"morninglens": [Vector3(-6.185, 0.821, -2.762), Vector3(-6.055, 0.773, -2.64), 34.0],
+	"foldarms": [Vector3(-5.843, 0.788, -2.502), Vector3(-5.964, 0.773, -2.54), 28.0],
+	"morningpaw": [Vector3(-5.803, 0.814, -2.341), Vector3(-6.016, 0.772, -2.603), 25.0],
+	"darkglasses": [Vector3(0.849, 0.929, 3.39), Vector3(0.664, 0.803, 3.345), 37.0],
+	"sunbridge": [Vector3(0.547, 0.87, 3.303), Vector3(0.641, 0.804, 3.343), 34.0],
+	"sunhinge": [Vector3(0.721, 0.845, 3.191), Vector3(0.657, 0.804, 3.285), 27.0],
+	"sunpaw": [Vector3(1.032, 0.855, 3.236), Vector3(0.672, 0.807, 3.351), 27.0],
+	"nightread": [Vector3(3.412, 0.702, -0.169), Vector3(3.264, 0.574, -0.339), 27.0],
+	"nightbridge": [Vector3(3.197, 0.625, -0.474), Vector3(3.257, 0.574, -0.362), 29.0],
+	"nightarm": [Vector3(3.384, 0.615, -0.264), Vector3(3.308, 0.575, -0.343), 28.0],
+	"bedlens": [Vector3(3.162, 0.641, -0.009), Vector3(3.265, 0.575, -0.341), 26.0],
+	"kitchenkeys": [Vector3(-4.814, 1.251, -1.185), Vector3(-4.78, 1.068, -1.267), 34.0],
+	"newkeyring": [Vector3(-4.913, 1.135, -1.285), Vector3(-4.8, 1.068, -1.27), 26.0],
+	"keyteeth": [Vector3(-4.681, 1.111, -1.149), Vector3(-4.765, 1.066, -1.246), 28.0],
+	"keypaw": [Vector3(-4.919, 1.128, -1.503), Vector3(-4.785, 1.069, -1.267), 28.0],
+	"doorkeys": [Vector3(0.718, 0.949, 3.767), Vector3(0.653, 0.81, 3.767), 36.0],
+	"doorbow": [Vector3(0.657, 0.907, 3.786), Vector3(0.654, 0.806, 3.764), 33.0],
+	"lockphone": [Vector3(4.796, 0.994, -4.49), Vector3(4.721, 0.766, -4.65), 36.0],
+	"glassphone": [Vector3(4.704, 0.802, -4.465), Vector3(4.71, 0.766, -4.599), 26.0],
+	"phonefoot": [Vector3(4.545, 0.778, -4.63), Vector3(4.69, 0.764, -4.647), 25.0],
+	"phonelens": [Vector3(4.755, 0.873, -4.683), Vector3(4.728, 0.767, -4.711), 27.0],
+	"phonepaw": [Vector3(4.479, 0.831, -4.409), Vector3(4.719, 0.766, -4.648), 27.0],
+	"barphone": [Vector3(-4.057, 1.34, -1.228), Vector3(-4.13, 1.072, -1.275), 37.0],
+	"barcase": [Vector3(-4.276, 1.12, -1.304), Vector3(-4.163, 1.069, -1.28), 25.0],
+	"barearpiece": [Vector3(-4.03, 1.174, -1.302), Vector3(-4.115, 1.072, -1.332), 30.0],
+	"barpaw": [Vector3(-4.053, 1.135, -1.526), Vector3(-4.128, 1.071, -1.282), 36.0],
+	"bedphone": [Vector3(5.95, 0.762, -0.279), Vector3(5.86, 0.523, -0.36), 37.0],
+	"bedcase": [Vector3(5.964, 0.576, -0.198), Vector3(5.88, 0.521, -0.32), 28.0],
+	"bedcamera": [Vector3(5.801, 0.649, -0.388), Vector3(5.865, 0.523, -0.414), 28.0],
+	"phonebedpaw": [Vector3(5.688, 0.609, -0.071), Vector3(5.862, 0.521, -0.356), 32.0],
+	"morningpost": [Vector3(-4.596, 1.384, -0.939), Vector3(-4.66, 1.068, -1.076), 38.0],
+	"postage": [Vector3(-4.487, 1.23, -1.051), Vector3(-4.579, 1.068, -1.077), 30.0],
+	"barletters": [Vector3(-4.871, 1.181, -0.994), Vector3(-4.683, 1.069, -1.074), 36.0],
+	"bartip": [Vector3(-4.454, 1.187, -1.012), Vector3(-4.551, 1.07, -1.121), 38.0],
+	"barclip": [Vector3(-4.462, 1.135, -1.166), Vector3(-4.521, 1.073, -1.113), 28.0],
+	"inkpaw": [Vector3(-4.484, 1.112, -1.297), Vector3(-4.65, 1.069, -1.074), 27.0],
+	"hallpost": [Vector3(0.726, 1.106, 3.493), Vector3(0.621, 0.798, 3.51), 38.0],
+	"hallstamp": [Vector3(0.688, 0.955, 3.376), Vector3(0.563, 0.796, 3.458), 33.0],
+	"hallletters": [Vector3(0.852, 0.862, 3.624), Vector3(0.677, 0.796, 3.542), 31.0],
+	"letterpaw": [Vector3(1.022, 0.912, 3.428), Vector3(0.631, 0.795, 3.513), 27.0],
+	"hallcard": [Vector3(0.687, 0.501, 3.628), Vector3(0.619, 0.266, 3.643), 41.0],
+	"cardpen": [Vector3(0.772, 0.345, 3.627), Vector3(0.626, 0.266, 3.64), 34.0],
+	"cardpaw": [Vector3(0.991, 0.36, 3.811), Vector3(0.618, 0.266, 3.644), 30.0],
+	"dresspost": [Vector3(3.21, 1.163, 4.746), Vector3(3.168, 0.947, 4.648), 33.0],
+	"dresserpen": [Vector3(3.338, 1.038, 4.552), Vector3(3.196, 0.946, 4.638), 35.0],
+	"dressink": [Vector3(3.058, 1.028, 4.549), Vector3(3.144, 0.947, 4.617), 26.0],
+	"dresspaw": [Vector3(3.358, 1.04, 4.384), Vector3(3.175, 0.946, 4.634), 30.0],
+	"housefiles": [Vector3(3.956, 0.628, -3.904), Vector3(3.3, 0.615, -3.837), 34.0],
+	"filenum": [Vector3(3.565, 0.657, -3.824), Vector3(3.305, 0.638, -3.806), 36.0],
+	"filehole": [Vector3(3.469, 0.522, -3.867), Vector3(3.303, 0.518, -3.806), 28.0],
+	"filetabs": [Vector3(3.53, 0.799, -3.619), Vector3(3.296, 0.729, -3.743), 32.0],
+	"filelow": [Vector3(3.725, 0.303, -3.61), Vector3(3.303, 0.564, -3.833), 36.0],
+	"filepaw": [Vector3(4.184, 0.254, -4.153), Vector3(3.286, 0.459, -3.96), 38.0],
+	"archiveboxes": [Vector3(4.364, 0.33, -4.108), Vector3(3.287, 0.219, -4.097), 32.0],
+	"cablefile": [Vector3(3.799, 0.321, -3.751), Vector3(3.275, 0.22, -3.84), 34.0],
+	"cablepull": [Vector3(3.528, 0.207, -3.814), Vector3(3.303, 0.204, -3.842), 35.0],
+	"oldjournals": [Vector3(3.827, 0.249, -4.526), Vector3(3.292, 0.212, -4.37), 32.0],
+	"journallid": [Vector3(3.611, 0.392, -4.599), Vector3(3.286, 0.293, -4.446), 34.0],
+	"archivepaw": [Vector3(3.853, 0.145, -3.717), Vector3(3.281, 0.214, -4.217), 36.0],
+	"inkbox": [Vector3(3.975, 0.251, -3.168), Vector3(3.474, 0.191, -3.084), 34.0],
+	"inklabel": [Vector3(3.689, 0.184, -3.066), Vector3(3.5, 0.179, -3.084), 31.0],
+	"inkedge": [Vector3(3.683, 0.279, -2.889), Vector3(3.483, 0.215, -2.998), 30.0],
+	"doorparcel": [Vector3(1.965, 0.492, 4.001), Vector3(2.161, 0.165, 4.682), 36.0],
+	"parceltag": [Vector3(2.132, 0.208, 4.272), Vector3(2.16, 0.176, 4.557), 32.0],
+	"parcelcurl": [Vector3(2.006, 0.268, 4.421), Vector3(2.093, 0.213, 4.554), 27.0],
+	"parceltop": [Vector3(2.195, 0.911, 4.523), Vector3(2.157, 0.311, 4.735), 37.0],
+	"parcelpaw": [Vector3(1.696, 0.224, 4.331), Vector3(2.147, 0.156, 4.694), 39.0],
 	"walkturn": [Vector3(0.762, 0.314, 3.989), Vector3(0.706, 0.2275, 3.984), 26.0],
 	"bedcord": [Vector3(5.679, 0.09, 0.849), Vector3(5.714, 0.022, 0.704), 28.0],
 	"winterroof": [Vector3(-1.43, 0.589, 1.392), Vector3(-1.429, 0.421, 1.346), 28.0],
@@ -2421,7 +2533,127 @@ func _check_knits() -> void:
 	expect(socks == 6 and slippers == 4, "both pairs of slippers and all six socks are present")
 
 
+func _check_frames() -> void:
+	var frames := 0
+	var tinted := 0
+	var rings := 0
+	for p in Props.all:
+		if p.kind not in [&"glasses", &"keys"]: continue
+		var l: PropLooks.Look = p.look
+		var size := Vector3(0.077488, 0.004451, 0.090226)
+		var floor_y := 0.001049
+		if p.kind == &"glasses":
+			size = Vector3(0.126623, 0.042425, 0.131912)
+			floor_y = 0.000788
+			if p.options.get("shades", false):
+				size = Vector3(0.126623, 0.025, 0.06)
+				tinted += 1
+			elif p.options.has("size"):
+				size = Vector3(0.115, 0.025, 0.045)
+			var clear := false
+			for i in l.mesh.get_surface_count():
+				var glass := l.mesh.surface_get_material(i) as ShaderMaterial
+				if glass and glass.resource_name == "glass":
+					var opacity := float(glass.get_shader_parameter(&"body"))
+					clear = opacity > 0.5 if p.options.get("shades", false) else opacity < 0.2
+			expect(clear, "the lenses have the right tint")
+			for x: float in [-0.034, 0.034]:
+				expect(_pierces(l.mesh, Vector3(x, 0.022, -0.01), Vector3(x, 0.022, 0.01), 1000.0),
+						"the lens fills its rim")
+			frames += 1
+		else:
+			if p.options.has("size"): size = p.options.size
+			expect(not _pierces(l.mesh, Vector3(0, -0.01, 0), Vector3(0, 0.02, 0), 1000.0),
+					"the key ring has an open centre")
+			rings += 1
+		expect(l.shapes[0][0] is ConvexPolygonShape3D and l.box.size.distance_to(size) < 0.00022 and
+				absf(l.box.position.y - floor_y * l.fit.y) < 0.00006, "%s keeps the original hull bounds %s" % [p.kind, l.box])
+	expect(frames == 4 and tinted == 1 and rings == 2, "three readers, sunglasses and both keyrings")
+
+
+func _check_post() -> void:
+	var printed := {}
+	var pens := 0
+	for p in Props.all:
+		if p.kind not in [&"phone", &"pen", &"letter"]: continue
+		var l: PropLooks.Look = p.look
+		if p.kind == &"pen":
+			var short_pen := p.options.has("size")
+			var size := Vector3(0.1, 0.008, 0.008) if short_pen else Vector3(0.009, 0.007794, 0.14201)
+			var roll := l.shapes[0][0] as CylinderShape3D
+			expect(roll and absf(roll.height - size[size.max_axis_index()]) < 0.00024 and
+					l.box.size.distance_to(size) < 0.00035, "the pen rolls about its long axis %s" % l.box)
+			pens += 1
+			continue
+		var id := int(p.options.get("post_id", -1))
+		var label := _printed_products(l.mesh, preload("res://shaders/house/post.gdshader"))
+		expect(id >= 0 and id <= 12 and label == [id] and (id < 3) == (p.kind == &"phone"),
+				"the %s has the correct printed face %d" % [p.kind, id])
+		printed[id] = true
+		var stock := Vector3(0.074, 0.008, 0.152) if id < 3 else Vector3(0.22, 0.00145, 0.11)
+		var target: Vector3 = p.options.get("size", stock)
+		expect(l.shapes[0][0] is BoxShape3D and l.box.size.distance_to(target) < 0.00018 and
+				absf(l.box.position.y) < 0.00004, "%s sits at the requested height and size %s" % [p.kind, l.box])
+		if p.kind == &"phone":
+			expect(_pierces(l.mesh, Vector3(0, 0.0075, 0), Vector3(0, 0.0081, 0), 1000.0) and
+					l.mesh.get_aabb().end.y <= 0.00805, "the screen fits beneath the incoming call light")
+	expect(printed.size() == 13 and pens == 3, "all three handsets, ten letters and three pens are present")
+
+
+func _check_archives() -> void:
+	var labels := {}
+	for p in Props.all:
+		if p.kind not in [&"binder", &"storage_box", &"parcel"]: continue
+		var l: PropLooks.Look = p.look
+		var id := int(p.options.get("file_id", 9))
+		var tag := _printed_products(l.mesh, preload("res://shaders/house/archive_label.gdshader"))
+		expect(tag == [id] and id >= 0 and id <= 9, "archive label %d is on its own case" % id)
+		expect(l.shapes[0][0] is BoxShape3D and l.box.size.distance_to(p.options.size) < 0.00038
+				and absf(l.box.position.y) < 0.0001, "%s still fits on its support %s" % [p.kind, l.box])
+		if p.kind in [&"binder", &"storage_box"]:
+			# Stop in the recess, then continue until the backing board.
+			var s: Vector3 = p.options.size
+			var binder := p.kind == &"binder"
+			var eye := Vector3(0, s.y * (0.185 if binder else 0.718), -s.z * 0.51)
+			var cut := eye + Vector3.BACK * (0.012 if binder else s.z * 0.086)
+			expect(not _pierces(l.mesh, eye, cut, 1000.0) and _pierces(l.mesh, cut,
+					cut + Vector3.BACK * 0.023, 1000.0), "the finger pull on file %d is recessed" % id)
+		labels[id] = true
+	expect(labels.size() == 10, "six binders, three archive boxes and the hall parcel")
+
+
+func _check_prop_support() -> void:
+	for p in Props.all:
+		if p.kind == &"keys":
+			var floor_y := 0.798 if p.options.has("size") else KitchenPlaces.BAR_TOP
+			var seen := 0
+			var total := 0
+			var l: PropLooks.Look = p.look
+			for i in l.mesh.get_surface_count():
+				for v: Vector3 in l.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+					if (p.home * (v * l.fit)).y > floor_y - 0.0003: seen += 1
+					total += 1
+			expect(seen > total * 0.75, "the keyring clears its support at %s, %d of %d vertices" % [p.home.origin, seen, total])
+		if p.kind != &"letter" or p.options.get("post_id") != 9: continue
+		var supported := 0
+		for x: float in [-0.055, 0.055]:
+			for z: float in [-0.05, 0.05]:
+				var top: Vector3 = p.home * Vector3(x, p.look.box.end.y, z)
+				for other in Props.all:
+					if other.kind != &"book" or other.home.origin.distance_to(top) > 0.15: continue
+					var local := Transform3D(Basis.from_scale(Vector3.ONE / other.look.fit), Vector3.ZERO) * other.home.affine_inverse()
+					if _pierces(other.look.mesh, local * (top - Vector3.UP * 0.0032),
+							local * (top - Vector3.UP * 0.00007), 1000.0):
+						supported += 1
+						break
+		expect(supported == 4, "the printed card clears both books and rests on the upper cover (%d corners)" % supported)
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("kitchenkeys") or views.has("hallcard"): _check_prop_support()
+	if views.has("spectacles"): _check_frames()
+	if views.has("lockphone"): _check_post()
+	if views.has("housefiles"): _check_archives()
 	if views.has("december"): _check_periodicals()
 	if views.has("deskset"): _check_stationery()
 	if views.has("fireshoes"): _check_knits()
@@ -2763,12 +2995,16 @@ func _geometry() -> void:
 				&"soap", &"toothbrush_cup", &"toothbrush", &"shampoo", &"cotton_jar",
 				&"spray_bottle", &"detergent_bottle", &"brush", &"remote", &"controller", &"headphones",
 				&"jar", &"box", &"tin_can", &"light_bulb_box", &"camera", &"alarm_clock", &"metronome",
-				&"magazine", &"slipper", &"sock", &"pen_cup", &"stapler", &"sticky_notes", &"calculator"]: continue
+				&"magazine", &"slipper", &"sock", &"pen_cup", &"stapler", &"sticky_notes", &"calculator",
+				&"glasses", &"keys", &"phone", &"letter", &"pen", &"binder", &"storage_box", &"parcel"]: continue
 		var item := str(p.options.get("plant", p.options.get("sundry", p.kind)))
 		if p.kind == &"jar": item = "jar of " + str(p.holds)
 		if p.kind == &"alarm_clock" and p.options.has("size"): item = "alarm_clock bedside"
 		if p.kind == &"magazine": item = "magazine " + str(p.options.get("edition", "plain"))
 		if p.kind in [&"slipper", &"sock"]: item += " " + str(p.options.get("side", "single"))
+		if p.kind in [&"phone", &"letter"]: item += " " + str(p.options.get("post_id", -1))
+		if p.kind in [&"binder", &"storage_box"]: item += " " + str(p.options.get("file_id", -1))
+		if p.kind in [&"keys", &"glasses", &"pen"]: item += " " + str(p.options.get("size", "regular"))
 		print("LOOSE %s at %s bounds %s fit %s" % [item, p.home.origin, p.look.box, p.look.fit])
 		if item in samples: continue
 		samples[item] = true
@@ -3015,12 +3251,27 @@ func go() -> void:
 						top_issue = p
 						top_issue.hide()
 						break
+			# Inspect the back once. Rotate only the picture, leaving the phone,
+			# its support and the call interaction in their original poses.
+			var handset: MeshInstance3D
+			var face_up := Transform3D.IDENTITY
+			if id in ["phoneback", "rearoptic"]:
+				for p in Props.all:
+					if p.kind != &"phone" or p.options.get("post_id") != 0: continue
+					for child in p.get_children():
+						if child is MeshInstance3D and child.mesh == p.look.mesh:
+							handset = child
+							face_up = handset.transform
+							handset.transform = Transform3D(Basis(Vector3.BACK, PI),
+									Vector3.UP * p.look.box.end.y) * face_up
+							break
 			look(v[0], v[1], v[2])
 			await wait(24)
 			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
+			if handset: handset.transform = face_up
 			if top_issue: top_issue.show()
 			if slice: slice.mesh = original_bread
 			if toast: _toast_pose(false)

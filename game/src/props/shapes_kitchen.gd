@@ -175,24 +175,11 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			k.lathe([[0.0, 0.0], [0.046, 0.0], [0.050, 0.004], [0.046, 0.007], [0.018, 0.008], [0.016, 0.022], [0.0135, 0.022], [0.0135, 0.010], [0.0, 0.010]], H, P.brass(k), 0.001, 28)
 			k.lathe([[0.0, 0.010], [0.0115, 0.010], [0.0112, 0.150], [0.008, 0.152], [0.0, 0.149]], H, P.m(k, &"plastic", c), 0.002, 18)
 			k.rod(Vector3(0, 0.149, 0), Vector3(0.001, 0.159, 0), 0.0009, P.dark(k))
-		&"glasses":
-			for s: float in [-1.0, 1.0]:
-				var ring := []
-				for i in 17: ring.append(Vector3(s * 0.034 + 0.024 * cos(TAU * i / 16.0), 0.022 + 0.020 * sin(TAU * i / 16.0), 0))
-				k.tube(ring, 0.0014, H, P.dark(k), false, 0, 6)
-				k.tube([Vector3(s * 0.058, 0.026, 0), Vector3(s * 0.062, 0.027, 0.06), Vector3(s * 0.060, 0.018, 0.13)], 0.0013, H, P.dark(k), true, 1, 6)
-			k.rod(Vector3(-0.010, 0.026, 0), Vector3(0.010, 0.026, 0), 0.0014, P.dark(k))
-		&"keys":
-			var ring := []
-			for i in 17: ring.append(Vector3(0.015 * cos(TAU * i / 16.0), 0.002, 0.015 * sin(TAU * i / 16.0)))
-			k.tube(ring, 0.0010, H, P.m(k, &"chrome"), false, 0, 5)
-			for i in 3: k.box(Vector3(0.010, 0.002, 0.052), Kit.put(0, 0.0025 + i * 0.001, 0, i * 50 + 10) * Kit.put(0, 0, 0.038), P.brass(k) if i == 1 else P.m(k, &"chrome"), 0.0005)
-		&"letter":
-			k.box(Vector3(0.220, 0.0012, 0.110), Vector3(0, 0.0006, 0), P.m(k, &"paper"), 0.0)
-			k.box(Vector3(0.022, 0.0003, 0.026), Vector3(0.092, 0.0013, -0.036), P.m(k, &"paper", Color(0.72, 0.30, 0.24)), 0.0)
-			for i in 3: k.box(Vector3(0.060, 0.0002, 0.0016), Vector3(0.020, 0.0013, 0.004 + i * 0.010), P.m(k, &"paper", Color(0.15, 0.17, 0.30)), 0.0)
-		&"pen": k.rod(Vector3(0, 0.005, -0.070), Vector3(0, 0.005, 0.070), [0.0022, 0.0045], P.m(k, &"gloss", Color(0.10, 0.18, 0.42)), 1)
-		&"phone": k.slab(Vector3(0.074, 0.008, 0.152), 0.010, Vector3(0, 0.004, 0), P.black_glass(k), 0.002)
+		&"glasses": preload("res://src/props/frames.gd").glasses(k, o)
+		&"keys": preload("res://src/props/frames.gd").keys(k, o)
+		&"letter": preload("res://src/props/correspondence.gd").letter(k, o)
+		&"pen": preload("res://src/props/correspondence.gd").pen(k, o)
+		&"phone": preload("res://src/props/correspondence.gd").phone(k, o)
 		&"toy_mouse":
 			k.sphere(Vector3(0.019, 0.016, 0.034), Vector3(0, 0.016, 0), P.m(k, &"terry", Color(0.45, 0.45, 0.47)), 16)
 			for s: float in [-1.0, 1.0]: k.sphere(Vector3(0.009, 0.009, 0.002), Vector3(s * 0.012, 0.030, -0.018), P.m(k, &"terry", Color(0.80, 0.55, 0.55)), 10)

@@ -68,10 +68,10 @@ static func list() -> void:
 	put.call(&"wine_glass", -4.055, BAR, -0.925, 0)
 	put.call(&"candle", -4.43, BAR, -1.02, 0, {"color": Color(0.70, 0.22, 0.16)})
 	put.call(&"keys", -4.80, BAR, -1.27, 30)
-	put.call(&"letter", -4.70, BAR, -1.06, 14)
-	put.call(&"letter", -4.67, BAR + 0.002, -1.08, -22)
+	put.call(&"letter", -4.70, BAR, -1.06, 14, {"post_id": 11})
+	put.call(&"letter", -4.67, BAR + 0.002, -1.08, -22, {"post_id": 12})
 	put.call(&"pen", -4.56, BAR, -1.13, 65)
-	put.call(&"phone", -4.13, BAR, -1.275, -12)
+	put.call(&"phone", -4.13, BAR, -1.275, -12, {"post_id": 1})
 	# --- open shelf
 	var s := KitchenPlaces.BOARDS
 	for i in 4: put.call(&"jar", -6.44 + i * 0.125, s[1], -1.20 - 0.02 * (i % 2), i * 13.0, {"holds": ["beans", "lentils", "nuts", "corn"][i], "size": 1.25})

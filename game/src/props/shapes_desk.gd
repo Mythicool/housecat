@@ -72,12 +72,12 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 	k = fitted
 	k.tint = Color.WHITE
 	match kind:
-		&"binder": _binder(k, s, m)
+		&"binder": _binder(k, s, c, int(o.get("file_id", 0)))
 		&"box":
 			if o.get("sundry") == "powder": _carton(k, s, false)
 			else: _box_shape(k, s, m)
-		&"storage_box": _storage_box(k, s, m)
-		&"parcel": _parcel(k, s, m)
+		&"storage_box": _storage_box(k, s, c, int(o.get("file_id", 6)))
+		&"parcel": _parcel(k, s, c)
 		&"light_bulb_box":
 			if o.get("sundry") == "bulb": _carton(k, s, true)
 			else: _light_bulb_box(k, s, m)
@@ -117,20 +117,136 @@ static func _label(k: Kit, s: Vector3, y: float, z: float, m: Material) -> void:
 		_box(k, s, Vector3(0.35 - i * 0.06, 0.012, 0.004), Vector3(-0.04, y + 0.07 - i * 0.065, z - 0.003), m)
 	k.tint = Color.WHITE
 
-static func _binder(k: Kit, s: Vector3, m: Material) -> void:
-	for x: float in [-0.47, 0.47]:
-		_box(k, s, Vector3(0.06, 1, 1), Vector3(x, 0.5, 0), m)
-	_box(k, s, Vector3(0.90, 1, 0.05), Vector3(0, 0.5, -0.475), m)
-	k.tint = Color(0.94, 0.91, 0.81)
-	_box(k, s, Vector3(0.80, 0.95, 0.91), Vector3(0, 0.50, 0.02), m)
-	_label(k, s, 0.67, -0.502, m)
-	# the ring for the finger: round and of its own size, whatever the size of the folder. The hole behind it is dark
-	var r := minf(s.x * 0.24, 0.0135)
-	var at := Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 0.17, -0.5) * s)
-	k.tint = Color(0.06, 0.055, 0.05)
-	k.lathe([[r * 0.80, 0.0004], [0, 0.0004]], at, m, 0.0, 20)
+static func _archive_ink(product: int) -> ShaderMaterial:
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/archive_label.gdshader")
+	ink.set_shader_parameter("product", product)
+	return ink
+
+
+## Work in a frame facing the room. Bridge each cut edge to the rectangular
+## board, then turn all the way into the opening. The back is in shadow.
+static func _cut_panel(k: Kit, s: Vector2, centre: Vector3, depth: float,
+		hole: Array, dye: Color, board: Material) -> void:
+	var boundary := func(u: float) -> Vector3:
+		var p: Vector2 = hole[roundi(u * hole.size()) % hole.size()]
+		return centre + Vector3(p.x, p.y, 0)
+	k.tint = dye
+	k.sheet(hole.size(), 1, func(u: float, v: float) -> Vector3:
+		var d := Vector2.from_angle(TAU * u)
+		d /= maxf(absf(d.x), absf(d.y))
+		var height := s.y - centre.y if d.y > 0 else centre.y
+		var edge := centre + Vector3(0.5 * s.x * d.x, height * d.y, 0)
+		return boundary.call(u) if v < 0.5 else edge,
+		Kit.HERE, board, Vector2(2 * (s.x + s.y), s.x * 0.5))
+	k.tint = dye.darkened(0.66)
+	k.sheet(hole.size(), 1, func(u: float, v: float) -> Vector3:
+		return boundary.call(u) + Vector3.FORWARD * (1.0 - v) * depth,
+		Kit.HERE, board, Vector2(0.15, depth))
+	k.tint = Color("231f1c")
+	var back := PackedVector3Array()
+	for p: Vector2 in hole:
+		back.append(centre + Vector3(p.x, p.y, -depth))
+	# Triangle fan directed towards the viewer (the ring runs CCW).
+	back.reverse()
+	_desk_cap(k, back, board)
+
+
+## Folded metal lip around the grip and label holder. Each section specifies
+## how far the edge spreads, then how far it stands proud of the board.
+static func _bead(k: Kit, size: Vector2, radius: float, at: Vector3,
+		profile: Array[Vector2], metal: Material) -> void:
+	var rings := []
+	for q: Vector2 in profile:
+		rings.append(Kit.round_rect(size.x + 2 * q.x, size.y + 2 * q.x, radius + q.x, 3))
+	k.sheet(16, profile.size() - 1, func(u: float, v: float) -> Vector3:
+		var j := roundi(v * (profile.size() - 1))
+		var p: Vector2 = rings[j][roundi(16 * u) % 16]
+		return Vector3(p.x, p.y, profile[j].y),
+		at, metal, Vector2(2 * (size.x + size.y), 0.01))
+
+
+static func _archive_card(k: Kit, face: Vector3, size: Vector2, product: int,
+		metal: Material, board: Material) -> void:
+	var large := product >= 6
+	var band := 0.0043 if large else 0.0018
+	var z := 0.0014 if large else 0.00085
+	# Slip the paper into its holder, in front of the board but just below
+	# the top of the turned metal edge.
+	k.tint = Color("e7ddc6")
+	k.box(Vector3(size.x + 0.0016, size.y + 0.0016, z), face + Vector3.BACK * (0.38 * z), board, 0)
+	k.tint = Color("d7ae77") if large else Color("d8cdbc")
+	_bead(k, size + Vector2.ONE * 0.0007, 0.001, face, [
+		Vector2(0, 0.46 * z), Vector2(0, 1.45 * z), Vector2(band * 0.34, 1.74 * z),
+		Vector2(band * 0.84, 1.48 * z), Vector2(band, -0.0002)], metal)
+	if large:
+		for side: float in [-1.0, 1.0]:
+			var wing := face + Vector3((size.x * 0.5 + 0.009) * side, 0, 0.00055)
+			k.tint = Color("c89966")
+			k.extrude(Kit.round_rect(0.0138, size.y * 0.59, 0.004, 2), 0.0016, wing, metal, 0.00043)
+			k.tint = Color("f0d49f")
+			k.lathe([[0.0033, 0.00065], [0.0026, 0.00187], [0, 0.0021]],
+				Kit.put(wing.x, wing.y, wing.z, 0, 90), metal, 0, 10)
 	k.tint = Color.WHITE
-	k.lathe([[r, 0], [r, 0.0006], [r * 0.93, 0.0020], [r * 0.80, 0.0022], [r * 0.72, 0.0012], [r * 0.72, 0]], at, Mats.of("brushed_metal"), 0.0002, 24)
+	var shift := k.shift
+	k.shift = false
+	k.sheet(1, 1, func(u: float, v: float) -> Vector3:
+		return Vector3(size.x * (u - 0.5), size.y * (0.5 - v), z),
+		face, _archive_ink(product))
+	k.shift = shift
+
+
+static func _binder(k: Kit, s: Vector3, c: Color, product: int) -> void:
+	var board := Mats.of("paper")
+	var metal := Mats.of("brushed_metal")
+	var was := k.frame
+	k.frame = was * Kit.put(0, 0, 0, 180)
+	var face := s.z * 0.50 - 0.0018
+	var eye := Vector3(0, 0.185 * s.y, face)
+	var opening := []
+	for i in 24: opening.append(Vector2.from_angle(i * TAU / 24) * 0.0115)
+	_cut_panel(k, Vector2(s.x * 0.924, s.y), eye, 0.012, opening, c, board)
+	# Rolled finger eyelet. The metal returns down the inside edge into
+	# the recess, short of the backing card a full 12 mm behind the spine.
+	k.tint = Color("dcd1bb")
+	k.lathe([[0.0143, -0.0002], [0.0143, 0.0007], [0.0136, 0.0015],
+		[0.0124, 0.0018], [0.0112, 0.00125], [0.0109, 0], [0.011, -0.0047]],
+		Kit.put(0, eye.y, face, 0, 90), metal, 0, 24)
+	# Rolled edges and a narrow hinge score on the outside of both boards.
+	for side: float in [-1.0, 1.0]:
+		k.tint = c
+		k.box(Vector3(0.055 * s.x, s.y, s.z - 0.0025),
+			Vector3(0.4725 * side * s.x, 0.5 * s.y, -0.00125), board, 0.00115)
+		k.tint = c.darkened(0.24)
+		k.box(Vector3(0.0011, s.y * 0.998, 0.0016), Vector3(side * s.x * 0.433,
+			s.y * 0.50, face - 0.00048), board, 0)
+		k.tint = c.lightened(0.12)
+		k.box(Vector3(0.00115, s.y * 0.995, 0.0017), Vector3(side * s.x * 0.453,
+			s.y * 0.50, face - 0.00035), board, 0.00047)
+	k.tint = c.darkened(0.11)
+	k.box(Vector3(s.x * 0.909, s.y * 0.991, 0.0012), Vector3(0, s.y * 0.50, face - 0.013), board, 0)
+	for y: float in [0.001, s.y - 0.001]:
+		k.tint = c.darkened(0.08)
+		k.box(Vector3(s.x * 0.919, 0.002, 0.003), Vector3(0, y, face - 0.00156), board, 0)
+	# Small bundles of papers and thin tabbed dividers, set far enough back
+	# to leave a real space behind the finger hole.
+	for i in 8:
+		var x := (i - 3.5) * 0.103 * s.x
+		var h := (0.933 + 0.012 * sin(i * 4.27 + product)) * s.y
+		k.tint = Color("ede5d4").darkened(0.035 + 0.034 * cos(i * 2.52))
+		k.box(Vector3(0.103 * s.x, h, s.z * 0.891),
+			Vector3(x, 0.498 * s.y, -s.z * (0.018 + 0.005 * sin(i * 2.15))), board, 0)
+		if i % 2 == 0:
+			k.tint = Color("c5a573") if i % 4 == 0 else c.lightened(0.26)
+			k.box(Vector3(0.0006, s.y * 0.116, s.z * 0.047),
+				Vector3(x, (0.17 + 0.098 * i) * s.y, -s.z * 0.469), board, 0)
+	for y: float in [0.066, 0.315]:
+		k.tint = Color("bbab94")
+		k.lathe([[0.0029, -0.0002], [0.0027, 0.0006], [0.0018, 0.00097], [0, 0.00076]],
+			Kit.put(0, s.y * y, face, 0, 90), metal, 0, 10)
+	_archive_card(k, Vector3(0, 0.64 * s.y, face),
+		Vector2(0.044 * s.x / 0.065, 0.126 * s.y / 0.29), product, metal, board)
+	k.frame = was
 
 static func _box_shape(k: Kit, s: Vector3, m: Material) -> void:
 	_box(k, s, Vector3(1, 1, 1), Vector3(0, 0.5, 0), m)
@@ -139,26 +255,160 @@ static func _box_shape(k: Kit, s: Vector3, m: Material) -> void:
 	_box(k, s, Vector3(0.006, 0.004, 0.98), Vector3(0, 1, 0), m)
 	_box(k, s, Vector3(0.98, 0.005, 0.005), Vector3(0, 0.92, -0.501), m)
 
-static func _storage_box(k: Kit, s: Vector3, m: Material) -> void:
-	_box(k, s, Vector3(0.97, 0.88, 0.97), Vector3(0, 0.44, 0), m)
-	_box(k, s, Vector3(1, 0.10, 1), Vector3(0, 0.95, 0), m)
-	k.tint = Color(0.3, 0.28, 0.24)
-	_box(k, s, Vector3(0.24, 0.08, 0.006), Vector3(0, 0.75, -0.488), m)
-	_label(k, s, 0.40, -0.49, m)
+static func _storage_box(k: Kit, s: Vector3, c: Color, product: int) -> void:
+	var was := k.frame
+	k.frame = was * Kit.put(0, 0, 0, 180)
+	var board := Mats.of("paper")
+	var metal := Mats.of("brushed_metal")
+	var front := 0.477 * s.z
+	var grip := Vector3(0, 0.718 * s.y, front)
+	var mouth := Vector2(0.26 * s.x, 0.114 * s.y)
+	var radius := 0.039 * s.y
+	# The front wall turns into a cut-through finger slot. Its rounded
+	# reinforcement and dark back meet the board all around the cut edge.
+	_cut_panel(k, Vector2(0.97 * s.x, 0.904 * s.y), grip, s.z * 0.082,
+		Kit.round_rect(mouth.x, mouth.y, radius, 3), c, board)
+	k.tint = Color("ac8d65")
+	_bead(k, mouth, radius, grip, [Vector2(-0.0006, -0.003), Vector2(-0.0006, 0.0004),
+		Vector2(0.0004, 0.0015), Vector2(0.0023, 0.0013), Vector2(0.0031, -0.0003)], metal)
+	k.tint = c
+	_box(k, s, Vector3(0.941, 0.891, 0.871), Vector3(0, 0.4585, -0.0475), board)
+	_box(k, s, Vector3(0.969, 0.036, 0.958), Vector3(0, 0.018, -0.0025), board)
+	for side: float in [-1.0, 1.0]:
+		k.tint = c
+		k.box(Vector3(0.022 * s.x, 0.895 * s.y, 0.959 * s.z),
+			Vector3(0.474 * s.x * side, 0.4555 * s.y, -0.0035 * s.z), board, 0.0016)
+		# The sleeve folds around the corner. Its exposed edge and the row of
+		# small brass rivets run up the face of the box inside the lid.
+		k.tint = c.darkened(0.049)
+		_box(k, s, Vector3(0.048, 0.897, 0.006), Vector3(0.461 * side, 0.45, 0.477), board)
+		k.tint = c.darkened(0.17)
+		_box(k, s, Vector3(0.0025, 0.892, 0.006), Vector3(0.437 * side, 0.45, 0.4773), board)
+		for y: float in [0.095, 0.791]:
+			k.tint = Color("deb77d")
+			k.lathe([[0.003, -0.0003], [0.003, 0.00045], [0.0024, 0.0013], [0, 0.00155]],
+				Kit.put(s.x * side * 0.461, y * s.y, 0.48 * s.z, 0, 90), metal, 0, 10)
+	# The rolled lower edge of the lid wraps a darker, seated return.
+	k.tint = c.darkened(0.39)
+	k.box(s * Vector3(0.977, 0.023, 0.976), Vector3(0, 0.875 * s.y, 0), board, 0.0007)
+	k.tint = c.lightened(0.048)
+	k.box(s * Vector3(1, 0.125, 1), Vector3(0, 0.9375 * s.y, 0), board, 0.0021)
+	k.tint = c.darkened(0.086)
+	k.box(s * Vector3(0.997, 0.013, 0.997), Vector3(0, 0.879 * s.y, 0), board, 0.00065)
+	_archive_card(k, Vector3(0, 0.40 * s.y, front),
+		Vector2(0.41, 0.14) * s.x, product, metal, board)
+	k.frame = was
 
-static func _parcel(k: Kit, s: Vector3, m: Material) -> void:
-	_box(k, s, Vector3(1, 1, 1), Vector3(0, 0.5, 0), m)
-	k.tint = Color(0.76, 0.61, 0.38)
-	_box(k, s, Vector3(0.16, 0.003, 1), Vector3(0, 1, 0), m)
-	for z: float in [-0.5, 0.5]:
-		_box(k, s, Vector3(0.16, 1, 0.003), Vector3(0, 0.5, z), m)
-	_label(k, s, 0.55, -0.504, m)
-	k.tint = Color(0.1, 0.1, 0.1)
-	for i in 13:
-		_box(k, s, Vector3(0.006 + (i % 3) * 0.003, 0.045, 0.003), Vector3(-0.23 + i * 0.023, 0.45, -0.511), m)
-	k.tint = Color(0.95, 0.92, 0.83)
-	k.sheet(2, 3, func(u: float, v: float) -> Vector3:
-		return Vector3(0.12 + u * 0.15, 0.67 + v * 0.04, -0.509 - v * v * 0.025), _at(s), m, Vector2(0.04, 0.02), 0.001)
+
+static func _parcel(k: Kit, s: Vector3, c: Color) -> void:
+	var board := Mats.of("cardboard")
+	var tape := Mats.of("gloss")
+	var paper := Mats.of("paper")
+	var was := k.frame
+	k.frame = was * Kit.put(0, 0, 0, 180)
+	# Reserve space for the label curling towards the viewer. Both the curl
+	# and the tape fold stay inside the original shipping dimensions.
+	var back := -0.5 * s.z + 0.0012
+	var front := 0.5 * s.z - 0.0136
+	var depth := front - back
+	var mid := (front + back) * 0.5
+	var kraft := c.lerp(Color.WHITE, 0.91)
+	k.tint = kraft
+	k.box(Vector3(0.995 * s.x, 0.966 * s.y, depth), Vector3(0, 0.486 * s.y, mid),
+		board, 0.0037)
+	k.tint = Color("846a52")
+	k.box(Vector3(0.986 * s.x, 0.015 * s.y, depth - 0.003),
+		Vector3(0, 0.968 * s.y, mid), board, 0.0012)
+	for side: float in [-1.0, 1.0]:
+		k.tint = kraft.darkened(0.017 if side > 0 else 0.0)
+		k.box(Vector3(0.493 * s.x, 0.029 * s.y, depth),
+			Vector3(side * s.x * 0.25, 0.982 * s.y, mid), board, 0.0016)
+		# Where the board doubles back around the vertical seam.
+		k.tint = kraft.darkened(0.085)
+		k.box(Vector3(0.055 * s.x, 0.962 * s.y, 0.00165),
+			Vector3(side * s.x * 0.455, 0.486 * s.y, front - 0.0003), board, 0.00048)
+	# Serrated ends and a few shallow wrinkles where the paper tape bends.
+	var w := 0.086 * s.x
+	var path: Array[Vector2] = [
+		Vector2(back - 0.00042, 0.744 * s.y), Vector2(back - 0.00042, 0.974 * s.y),
+		Vector2(back - 0.00038, 0.992 * s.y), Vector2(back + 0.0009, 0.997 * s.y),
+		Vector2(back + 0.003, 0.998 * s.y), Vector2(front - 0.0041, 0.998 * s.y),
+		Vector2(front - 0.001, 0.9975 * s.y), Vector2(front + 0.00036, 0.992 * s.y),
+		Vector2(front + 0.00042, 0.983 * s.y), Vector2(front + 0.00042, 0.738 * s.y)]
+	var folded := func(u: float, v: float) -> Vector3:
+		var i := roundi(v * (path.size() - 1))
+		var p := path[i]
+		var crease := 0.00042 * pow(maxf(0, sin(34.0 * u + 0.8 * i)), 3.0)
+		if i == 0 or i == path.size() - 1:
+			p.y += (u - 0.5) * 0.006 + (roundi(u * 18) % 2) * 0.0016
+		elif i == 3 or i == 6:
+			p.y += crease
+		elif i == 7 or i == 8:
+			p.x += crease
+		return Vector3((u * 2 - 1) * w + p.x * 0.012, p.y, p.x)
+	k.tint = Color("ba8e52")
+	k.sheet(18, path.size() - 1, folded, Kit.HERE, tape,
+		Vector2(w * 2, depth + s.y * 0.50))
+	# A dark line under the tape marks the meeting edges of the top flaps.
+	k.tint = Color("986938")
+	k.box(Vector3(0.0018, 0.00056, depth - 0.009),
+		Vector3(0, 0.998 * s.y, mid), tape, 0)
+	k.tint = Color("b9915a")
+	for z: float in [front + 0.00029, back - 0.00029]:
+		var run := 0.185 if z > 0 else 0.222
+		k.box(Vector3(w * 2, s.y * run, 0.00058),
+			Vector3(-z * 0.012, s.y * run * 0.5, z), tape, 0)
+	k.box(Vector3(w * 2, 0.00115, depth + 0.0001), Vector3(0, 0.000575, mid), tape, 0)
+	# Stencilled orientation arrows on the box ends.
+	for side: float in [-1.0, 1.0]:
+		k.frame = was * Kit.put(0, 0, mid, side * 90)
+		k.tint = Color("514b3c")
+		for x: float in [-0.019, 0.019]:
+			k.extrude([[-0.004, 0], [0.004, 0], [0.004, 0.033], [0.014, 0.033],
+				[0, 0.055], [-0.014, 0.033], [-0.004, 0.033]],
+				0.0005, Kit.put(x - side * 0.28 * depth, s.y * 0.69, s.x * 0.4976), board, 0)
+		k.box(Vector3(0.074, 0.004, 0.0005), Vector3(-side * 0.28 * depth, s.y * 0.673,
+			s.x * 0.4976), board, 0)
+	k.frame = was * Kit.put(0, 0, 0, 180)
+	# A single piece of printed stock. Bend the last 20 mm around a
+	# diagonal axis rather than laying a second sticker over the address.
+	var print_size := Vector2(0.60 * s.x, 0.325 * s.y)
+	var curl := func(u: float, v: float, underside: bool) -> Vector3:
+		var x := (u - 0.5) * print_size.x
+		var y := (0.5 - v) * print_size.y
+		var d := maxf(0, (u - 1) * print_size.x * 0.8 - v * print_size.y * 0.6 + 0.020)
+		var a := d / 0.013
+		var radius := 0.0133 if underside else 0.013
+		var recoil := radius * sin(a) - d
+		return Vector3(x + recoil * 0.8, 0.55 * s.y + y + recoil * 0.6,
+			front + 0.0135 - radius * cos(a))
+	# Reserve eleven strips in each direction for the turned corner. Remap
+	# the ink to the cut stock so the print keeps its true proportions.
+	var address := func(u: float, v: float) -> Vector2:
+		var x := minf(0.40 * u * 13, 0.80 + (13 * u - 2) * (0.20 / 11))
+		var y := maxf(0.36 * v * (13.0 / 11), 0.36 + (13 * v - 11) * 0.32)
+		return Vector2(x, y)
+	var stock := Kit.new()
+	stock.shift = false
+	stock.sheet(13, 13, func(u: float, v: float) -> Vector3:
+		var p: Vector2 = address.call(u, v)
+		return curl.call(p.x, p.y, false), Kit.HERE, paper)
+	var top: Kit.Buf = stock._bufs[paper]
+	var printed := PackedVector2Array()
+	for point: Vector2 in top.uv:
+		printed.append(address.call(point.x, point.y))
+	k.tint = Color.WHITE
+	k.raw(_archive_ink(9), k.frame, top.v, top.n, top.t, printed, top.tri)
+	k.tint = Color("efe6d3")
+	k.sheet(13, 13, func(u: float, v: float) -> Vector3:
+		var p: Vector2 = address.call(1.0 - u, v)
+		return curl.call(p.x, p.y, true), Kit.HERE, paper, print_size)
+	for edge in 4:
+		k.sheet(13, 1, func(u: float, v: float) -> Vector3:
+			var uv: Vector2 = [Vector2(u, 0), Vector2(1, u), Vector2(1 - u, 1), Vector2(0, 1 - u)][edge]
+			var p: Vector2 = address.call(uv.x, uv.y)
+			return curl.call(p.x, p.y, v < 0.5), Kit.HERE, paper, Vector2(print_size.x, 0.0003))
+	k.frame = was
 
 static func _light_bulb_box(k: Kit, s: Vector3, m: Material) -> void:
 	_box_shape(k, s, m)

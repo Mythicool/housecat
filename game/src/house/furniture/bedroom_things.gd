@@ -27,7 +27,7 @@ static func list() -> void:
 	book.call(3.40, 0.184, -0.51, 4, "A Field Guide to Birds", Vector3(0.22, 0.028, 0.15), Color("365955"))
 	book.call(3.40, 0.212, -0.51, -4, "Winter Stories", Vector3(0.20, 0.025, 0.14), Color("914c39"))
 	# Right: phone and cream occupy different corners, away from the lamp base.
-	put.call(&"phone", 5.86, P.RIGHT_TOP, -0.36, -8, {"size": Vector3(0.068, 0.009, 0.13)})
+	put.call(&"phone", 5.86, P.RIGHT_TOP, -0.36, -8, {"post_id": 2, "size": Vector3(0.068, 0.009, 0.13)})
 	put.call(&"hand_cream", 6.12, P.RIGHT_TOP, -0.35, 10, {"size": Vector3(0.038, 0.11, 0.026)})
 	put.call(&"hair_tie", 5.89, P.RIGHT_TOP, -0.60, 0)
 	book.call(5.99, 0.245, -0.49, -2, "The Night Garden", Vector3(0.22, 0.03, 0.15), Color("ae783e"))
@@ -64,5 +64,5 @@ static func list() -> void:
 	put.call(&"shoe", 2.85, 0.424, 3.13, 90, {"size": Vector3(0.10, 0.11, 0.26)})
 	put.call(&"shoe", 2.85, 0.424, 2.97, 90, {"size": Vector3(0.10, 0.11, 0.26)})
 	put.call(&"scarf", 2.79, 0.424, 1.97, 90, {"size": Vector3(0.26, 0.035, 0.22), "color": P.WOOL})
-	put.call(&"letter", 3.16, P.DRESSER_TOP, 4.64, -8, {"size": Vector3(0.12, 0.001, 0.08)})
+	put.call(&"letter", 3.16, P.DRESSER_TOP, 4.64, -8, {"post_id": 10, "size": Vector3(0.12, 0.001, 0.08)})
 	put.call(&"pen", 3.20, P.DRESSER_TOP + 0.001, 4.64, 65)
