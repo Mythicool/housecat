@@ -10,6 +10,7 @@ extends Node3D
 ## The rest is in src/under/above/: walk.gd the steps, hush.gd the stop, look.gd and eye.gd the eye, feel.gd and fingers.gd the fingers, boards.gd what bends, veil.gd the dust.
 
 signal came(what: StringName)
+signal took(thing: Prop)                   ## the fingers were glad about it and have carried it off. It lies in its old place again when this is sent
 
 const ORDER := 70
 const Boards := preload("res://src/under/above/boards.gd")
@@ -18,6 +19,8 @@ const Hush := preload("res://src/under/above/hush.gd")
 const Eye := preload("res://src/under/above/eye.gd")
 const Look := preload("res://src/under/above/look.gd")
 const Tear := preload("res://src/under/above/tear.gd")
+const Fingers := preload("res://src/under/above/fingers.gd")
+const Feel := preload("res://src/under/above/feel.gd")
 const Loud := preload("res://src/under/above/loud.gd")
 const Veil := preload("res://src/under/above/veil.gd")
 
@@ -41,6 +44,8 @@ var hush: Hush
 var eye: Eye
 var look: Look
 var tear: Tear
+var fingers: Fingers
+var feel: Feel
 var mouth: Node3D                ## the voice comes from here
 var now: StringName = &""
 var visits := 0                  ## how often somebody came, for the tests
@@ -71,6 +76,12 @@ func build(of: Node3D) -> void:
 	tear = Tear.new()
 	add_child(tear)
 	tear.build(under)
+	fingers = Fingers.new()
+	add_child(fingers)
+	await fingers.build(under)
+	feel = Feel.new(self)
+	for f in fingers.fingers: f.hit.connect(feel.batted)
+	fingers.sneezed_at.connect(feel.blown)
 	Bus.noise.connect(_on_noise)
 	Bus.trick.connect(_on_trick)
 	Bus.cat_did.connect(_on_cat)
@@ -98,6 +109,7 @@ func stop() -> void:
 	look.stop()
 	walk.stop()
 	tear.stop()
+	feel.stop()
 	Voice.hush(mouth)
 
 
@@ -134,6 +146,11 @@ func _on_cat(verb: StringName, _what: Node) -> void:
 	if part and not (part.get("last") as Dictionary).is_empty(): look.sneezed(part.last.way, (World.cat as Cat).global_position + Vector3.UP * 0.2)
 
 
+## The key that washes is a cheek beside a fingertip.
+func _input(e: InputEvent) -> void:
+	if now == &"fingers" and e.is_action_pressed(&"groom") and (World.cat as Cat).listening() and feel.rub(World.cat): get_viewport().set_input_as_handled()
+
+
 ## The vacuum is louder than everything else.
 func _on_storm(on: bool) -> void:
 	_storm = on
@@ -150,6 +167,7 @@ func _physics_process(dt: float) -> void:
 	boards.tick(dt)
 	tear.tick(dt)
 	eye.tick(dt)
+	fingers.tick(dt)
 	if _storm or World.state != &"playing": return
 	match now:
 		&"":
@@ -169,6 +187,14 @@ func _physics_process(dt: float) -> void:
 		&"eye":
 			walk.tick(dt)
 			if not look.tick(dt): _after_eye()
+		&"kneels":
+			walk.tick(dt)
+			if not walk.walks():
+				_go(&"fingers")
+				feel.start()
+		&"fingers":
+			walk.tick(dt)
+			if not feel.tick(dt): _leave(0.15 if feel.result in [&"stroke", &"glad"] else 0.32)
 		&"leaves": if not walk.tick(dt): _go(&"")
 	mouth.global_position = mouth.global_position.lerp(walk.place() + Vector3.DOWN * 0.2, 0.05) if now in [&"steps", &"arrives", &"stop", &"leaves"] else mouth.global_position
 	cost_usec = Time.get_ticks_usec() - t0
@@ -197,7 +223,7 @@ func _go(to: StringName) -> void:
 			_wait = PAUSE
 			came.emit(&"gone")
 		&"arrives": came.emit(&"steps")
-		&"leaves": pass
+		&"leaves", &"kneels": pass
 		_: came.emit(to)
 
 
@@ -208,7 +234,13 @@ func _go_on() -> void:
 	else: _leave(0.10 if hush.result == &"quiet" else 0.30)
 
 
+## Whoever has looked and still wants to know, puts a hand in.
 func _after_eye() -> void:
+	if _level >= FINGERS and look.result != &"dust":
+		_go(&"kneels")
+		walk.go_to(Vector3(19.5, 0, 3.0))
+		walk._way = walk._way.slice(-4)
+		return
 	_leave(0.12 if look.result in [&"hidden", &"cushion", &"love"] else 0.34)
 
 

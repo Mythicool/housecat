@@ -87,11 +87,11 @@ void fragment() {
 	IRRADIANCE = vec4((cave_light(wp, wn) * 1.4 + back_light * (0.35 + 0.65 * max(-wn.y, 0.0))) * shade, 1.0);
 	vec3 seen = cave_mirror(wp, m, 0.05);
 	vec3 to = normalize(patch_at - wp), side = normalize(cross(vec3(0.0, 0.0, 1.0), to)), up = cross(to, side);
-	vec2 s = vec2(dot(m, side), dot(m, up)) / 0.34;          // three times as big as it could be, or nobody would ever find the cat
+	vec2 s = vec2(dot(m, side), dot(m, up)) / 0.34 - vec2(1.45, 1.05);          // three times as big as it could be, or nobody would ever find the cat
 	if (dot(m, to) > 0.0) {
-		float disc = smoothstep(1.0, 0.86, length(s)) * patch_on;
+		float disc = smoothstep(1.0, 0.86, length(s)) * patch_on * smoothstep(5.2, 4.2, far_);
 		float cat = smoothstep(0.03, -0.03, cat_shape((s + vec2(0.0, 0.42)) / 0.85)) * cat_in_it;
-		seen = mix(seen, mix(vec3(9.0, 8.4, 7.0), vec3(0.10, 0.10, 0.12), cat), disc);
+		seen = mix(seen, mix(vec3(4.6, 4.3, 3.7), vec3(0.10, 0.10, 0.12), cat), disc);
 	}
 	RADIANCE = vec4(seen * mix(0.35, 1.0, shade) + vec3(1.2) * tear, 1.0);
 }

@@ -8,7 +8,7 @@ uniform float born = 0.0;
 uniform float big = 1.0;
 uniform float pace = 4.2;
 uniform float ease_in = 0.55;
-const vec3 DUST = vec3(0.47, 0.43, 0.37);
+const vec3 DUST = vec3(0.34, 0.295, 0.235);
 varying vec4 rnd;
 varying float alive;
 varying float size;
@@ -24,18 +24,18 @@ float soft(vec2 p) {
 
 void vertex() {
 	rnd = COLOR;
-	float age = game_time - born - rnd.x * rnd.x * 1.5;
+	float age = game_time - born - rnd.x * rnd.x * 2.2;
 	float heavy = mix(0.55, 1.0, rnd.y);          // the fine dust stays behind
 	float t = max(age, 0.0);
 	float way = pace * heavy * (t - ease_in * (1.0 - exp(-t / ease_in)));
 	vec3 p = (MODEL_MATRIX * vec4(VERTEX.x * mix(1.3, 2.6, big), 0.0, 0.0, 1.0)).xyz;
 	p.y -= way;
 	p += vec3(sin(rnd.w * 30.0 + t * 0.9), 0.0, cos(rnd.z * 30.0 + t * 0.7)) * 0.07 * t;
-	size = mix(0.05, mix(0.22, 0.62, rnd.z), 1.0 - exp(-t * 0.75)) * mix(0.6, 1.0, big);
-	long_ = mix(3.4, 1.5, smoothstep(0.0, 4.0, t));          // drawn out while it is fast
+	size = mix(0.10, mix(0.38, 0.95, rnd.z), 1.0 - exp(-t * 0.9)) * mix(0.6, 1.0, big);
+	long_ = mix(4.6, 2.4, smoothstep(0.0, 5.0, t));          // drawn out while it is fast
 	p.y = max(p.y, CAVE_FLOOR + size * 0.4);
 	float life = mix(5.0, 9.0, rnd.w);
-	alive = step(0.0, age) * smoothstep(0.0, 0.15, t) * (1.0 - smoothstep(life * 0.35, life, t)) * mix(0.30, 0.62, big);
+	alive = step(0.0, age) * smoothstep(0.0, 0.15, t) * (1.0 - smoothstep(life * 0.35, life, t)) * mix(0.10, 0.24, big);
 	lit = cave_light(p, vec3(0.0, 1.0, 0.0)) * 0.6 + cave_light(p, vec3(0.0, -1.0, 0.0)) * 0.4;
 	vec4 eye = VIEW_MATRIX * vec4(p, 1.0);
 	alive *= smoothstep(0.25, 0.9, -eye.z);
@@ -49,8 +49,8 @@ void vertex() {
 
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
-	float n = soft(p * vec2(2.6, 1.4) + rnd.xy * 40.0) * 0.55 + soft(p * vec2(6.5, 3.0) + rnd.yz * 60.0) * 0.45;
-	float d = smoothstep(1.0, 0.0, length(p) + (n - 0.5) * 0.75);
+	float n = soft(p * vec2(3.4, 0.8) + rnd.xy * 40.0) * 0.6 + soft(p * vec2(9.0, 1.7) + rnd.yz * 60.0) * 0.4;
+	float d = smoothstep(1.0, 0.0, length(p) + (n - 0.5) * 0.95);
 	float z = texture(depth_map, SCREEN_UV).r;
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, z, 1.0);
 	float gap = VERTEX.z - behind.z / behind.w;

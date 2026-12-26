@@ -1,6 +1,6 @@
 extends "res://tests/under_bench.gd"
 ## The house above. The parts do not need each other:
-##   --only=ladder,steps,stop,cushion,hide,love,dust,fingers,give,bat,stroke,home
+##   --only=ladder,steps,stop,cushion,hide,love,dust,fingers,give,eek,bat,stroke,rub,catching,home
 ##   with a window (WIN=1): film_steps film_eye film_fingers. cost: with QUIET=1 on the computer of the user
 
 const OPEN := Vector3(30.0, 0.52, -8.6)          ## a free piece of floor
@@ -14,7 +14,7 @@ var said := []
 func go() -> void:
 	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: words.append(id))
 	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void: said.append(w))
-	for n: StringName in [&"ladder", &"steps", &"stop", &"cushion", &"hide", &"love", &"dust", &"home", &"film_steps", &"film_eye", &"cost"]:
+	for n: StringName in [&"ladder", &"steps", &"stop", &"cushion", &"hide", &"love", &"dust", &"fingers", &"give", &"eek", &"bat", &"stroke", &"rub", &"catching", &"home", &"film_steps", &"film_eye", &"film_fingers", &"cost"]:
 		if (String(n).begins_with("film") or n == &"cost") and World.arg("only") == "": continue
 		if wants(n): await call("_" + n)
 
@@ -195,8 +195,160 @@ func _dust() -> void:
 	await home()
 
 
+# --- the fingers ---
+
+const BESIDE := Vector3(23.0, 2.42, 1.45)
+
+func _to_fingers(at: Vector3) -> void:
+	await _start()
+	await _put(at, PI * 0.5)
+	part._go(&"fingers")
+	part.feel.start()
+	await _until(func() -> bool: return part.fingers.out >= 1.0, 5.0)
+
+
+## Without a cat: the whole way from the eye on.
+func _fingers() -> void:
+	await _start()
+	await _put(OPEN)
+	part._level = 0.95
+	part._go(&"eye")
+	part.look.start()
+	await _until(func() -> bool: return part.look.result != &"", 50.0)
+	expect(await _until(func() -> bool: return part.now == &"fingers", 20.0), "after the eye (%s) a hand comes" % part.look.result)
+	expect(await _until(func() -> bool: return part.fingers.out >= 1.0, 5.0), "two fingers are out")
+	var low := INF
+	var low_in := ""
+	var far := 0.0
+	var held := false
+	while part.now == &"fingers":
+		for i in 2:
+			if part.fingers.tip(i).y < low:
+				low = part.fingers.tip(i).y
+				low_in = "phase %d, out %.2f, %s" % [part.feel.phase, part.fingers.out, part.fingers.tip(i)]
+			far = maxf(far, part.fingers.tip(i).distance_to(part.fingers._at[i]) if part.fingers.out >= 1.0 and part.feel.time > 0.4 else 0.0)
+		held = held or part.feel.thing != null
+		await get_tree().physics_frame
+	expect(low > 2.4 + 0.12, "no tip goes into the cushion: %.2f, %s" % [low, low_in])
+	expect(far < 0.35, "the tips get to where they shall: %.2f m off at most" % far)
+	expect(held, "they have found something by themselves: %s" % [said])
+	expect(not part.fingers.visible and part.feel.result != &"", "and are gone: %s" % part.feel.result)
+	expect(Props.all.all(func(p: Prop) -> bool: return p.claimed_by != &"above"), "nothing stays in the hand")
+	await home()
+
+
+## Something that the cat puts before them. kind, what they do
+func _bring(kind: StringName, how: StringName, word: StringName) -> void:
+	await _to_fingers(Vector3(24.0, 2.42, 1.0))
+	var p := Props.make(kind, Transform3D(Basis.IDENTITY, Vector3(23.1, 2.45, 0.7)), {})
+	p.touch(&"cat")
+	var lost := [null]
+	part.took.connect(func(t: Prop) -> void: lost[0] = t)
+	expect(await _until(func() -> bool: return part.feel.thing == p, 12.0), "they take the %s" % kind)
+	var top := [0.0]
+	await _until(func() -> bool:
+		top[0] = maxf(top[0], p.center().y)
+		return part.feel.result != &"", 8.0)
+	expect(top[0] > 3.1, "up to %.2f m" % top[0])
+	expect(part.feel.result == how and words.has(word), "%s, %s" % [part.feel.result, said])
+	await _until(func() -> bool: return part.now != &"fingers", 8.0)
+	await secs(1.5)
+	expect(p.claimed_by == &"" and p.visible and Under.is_in(p.global_position) and p.global_position.y > 0.4, "it lies in the hall: %s" % p.global_position)
+	if how == &"glad": expect(lost[0] == p, "others hear that it was found")
+	expect(_cat().rescues == 0, "no rescue")
+	await home()
+
+
+func _give() -> void: await _bring(&"dice", &"glad", &"under_found")
+
+
+func _eek() -> void: await _bring(&"toy_mouse", &"scream", &"under_scream")
+
+
+func _bat() -> void:
+	await _to_fingers(Vector3(24.0, 2.42, 0.6))
+	await _until(func() -> bool: return part.feel.phase == part.feel.TAPS, 8.0)
+	var tip: Vector3 = part.fingers.tip(1)
+	var at := tip + Vector3(0.62, 0, 0)
+	_cat().teleport(Vector3(at.x, 2.42, at.z), PI * 0.5)
+	await ticks(3)
+	for i in 6:
+		if part.feel.result != &"": break
+		tip = part.fingers.tip(1) if part.fingers.tip(1).distance_to(_cat().global_position) < part.fingers.tip(0).distance_to(_cat().global_position) else part.fingers.tip(0)
+		var off := _cat().global_position - tip
+		off.y = 0.0
+		_cat().teleport(Vector3(tip.x, 2.42, tip.z) + off.normalized() * 0.50, atan2(off.x, off.z))
+		await ticks(2)
+		press("paw", 0.05)
+		await secs(0.3)
+	expect(part.feel.result == &"bat" and words.has(&"under_bat"), "OW: %s, %s" % [part.feel.result, said])
+	var t := 0.0
+	while part.fingers.visible and t < 5.0:
+		t += 1.0 / 60.0
+		await get_tree().physics_frame
+	expect(t < 1.0, "gone after %.2f s" % t)
+	expect(_cat().rescues == 0, "no rescue")
+	await home()
+
+
+func _stroke() -> void:
+	await _to_fingers(Vector3(23.4, 2.42, 0.2))
+	part.feel._had.assign(Props.near(Vector3(22.8, 2.4, 0), 4.0))          # nothing else is interesting
+	part.feel._seek = null
+	part.feel._goal = Vector3(22.9, 2.4, 0.2)
+	_cat().acts.rest = &"sit"
+	for i in 900:
+		if part.feel.phase == part.feel.STROKES: break
+		if i % 60 == 0 and part.fingers.middle().distance_to(_cat().global_position) > 0.9 and part.feel.phase == part.feel.TAPS:
+			_cat().teleport(Vector3(part.fingers.middle().x + 0.72, 2.42, part.fingers.middle().z), PI * 0.5)
+		await get_tree().physics_frame
+	expect(part.feel.phase == part.feel.STROKES, "who waits calmly is found")
+	var near := INF
+	var deep := INF
+	while part.feel.phase == part.feel.STROKES:
+		if part.feel.time > 1.2:
+			near = minf(near, part.fingers.tip(0).distance_to(_cat().global_position))
+			deep = minf(deep, part.fingers.tip(0).y - _cat().global_position.y)
+		await get_tree().physics_frame
+	expect(near < 0.62 and deep > 0.30, "the tip lies on the back (%.2f m), not in it (%.2f m high)" % [near, deep])
+	expect(part.feel.result == &"stroke" and words.has(&"under_stroke"), "%s, %s, %s" % [part.feel.result, words, said])
+	expect(_cat().rescues == 0, "no rescue")
+	await home()
+
+
+func _rub() -> void:
+	await _to_fingers(Vector3(24.0, 2.42, 0.6))
+	await _until(func() -> bool: return part.feel.phase == part.feel.TAPS, 8.0)
+	var tip: Vector3 = part.fingers.tip(1)
+	_cat().teleport(Vector3(tip.x + 0.42, 2.42, tip.z), 0.0)
+	await ticks(3)
+	press("groom", 0.05)
+	expect(await _until(func() -> bool: return part.feel.phase == part.feel.RUBS, 1.0), "a cheek at the fingertip")
+	expect(await _until(func() -> bool: return part.feel.phase == part.feel.STROKES, 4.0), "and they answer")
+	expect(await _until(func() -> bool: return part.feel.result == &"stroke", 8.0) and words.has(&"under_stroke"), "%s" % [said])
+	await home()
+
+
+func _catching() -> void:
+	await _to_fingers(Vector3(24.6, 2.42, 0.3))
+	var s: Node = under.part(&"sneeze")
+	s.filler.full = 0.8
+	_cat().yaw = PI * 0.5
+	press("meow", 0.05)
+	expect(await _until(func() -> bool: return part.feel.result == &"sneeze", 3.0), "it is catching: %s, %s" % [part.feel.result, said])
+	await home()
+
+
 func _home() -> void:
 	await _start()
+	await _put(BESIDE)
+	part._go(&"fingers")
+	part.feel.start()
+	await _until(func() -> bool: return part.feel.thing != null, 20.0)
+	await home()
+	expect(not part.fingers.visible and part.feel.thing == null and part.fingers.fingers[0].collision_layer == 0, "no finger is left when the cat goes")
+	await under.enter(&"test")
+	part._wait = 1e9
 	for what: StringName in [&"arrives", &"stop", &"eye"]:
 		await _put(OPEN)
 		part._level = 0.7
@@ -250,4 +402,34 @@ func _film_eye() -> void:
 	await wait(6)
 	list.append(await picture(720))
 	paste("under/above_eye", list, 2)
+	await home()
+
+
+func _film_fingers() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await _to_fingers(Vector3(23.5, 2.42, 0.9))
+	await TexBaker.finish()
+	var list: Array[Image] = []
+	look(Vector3(24.9, 3.0, -1.1), Vector3(22.2, 3.05, 0.3), 62.0)
+	for i in 6:
+		await secs(0.55)
+		list.append(await picture(560))
+	var t: Vector3 = part.fingers.tip(0)
+	look(t + Vector3(1.0, 0.62, -0.7), t + Vector3(-0.1, 0.05, 0), 40.0)
+	await wait(4)
+	list.append(await picture(560))
+	look(t + Vector3(-0.5, 0.0, -0.95), t, 44.0)
+	await wait(4)
+	list.append(await picture(560))
+	part.feel._begin(part.feel.WALKS)
+	_cat().teleport(Vector3(part.fingers.middle().x + 0.7, 2.42, part.fingers.middle().z), PI * 0.5)
+	part.feel._begin_stroke()
+	await secs(1.6)
+	look(_cat().global_position + Vector3(1.3, 0.5, -1.5), _cat().global_position + Vector3(-0.2, 0.35, 0), 52.0)
+	await wait(5)
+	list.append(await picture(560))
+	game_view()
+	await wait(5)
+	list.append(await picture(560))
+	paste("under/above_fingers", list, 3)
 	await home()

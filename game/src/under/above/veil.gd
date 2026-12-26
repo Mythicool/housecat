@@ -4,7 +4,7 @@ extends RefCounted
 ##   Veil.way(seconds)                how many metres it has fallen by then, the same as in the shader
 
 const SHADER := preload("res://src/under/above/veil.gdshader")
-const PUFFS := 64
+const PUFFS := 120
 const LONG := 9.5
 const PACE := 4.2                ## metres per second after the first moment
 const EASE := 0.55               ## seconds until it has got there
@@ -46,7 +46,7 @@ static func _balls() -> ArrayMesh:
 	var c := PackedColorArray()
 	var id := PackedInt32Array()
 	for i in PUFFS:
-		var along := clampf(rng.randfn(0.0, 0.42), -1.0, 1.0)
+		var along := clampf(rng.randfn(0.0, 0.45), -1.15, 1.15)
 		var some := Color(rng.randf(), rng.randf(), rng.randf(), rng.randf())
 		var n := v.size()
 		for q: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:

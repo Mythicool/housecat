@@ -12,7 +12,7 @@ const Cloud := preload("res://src/under/sneeze/cloud.gd")
 enum { COMES, SEARCH, PASSED, BACK, STARE, ENDS }
 
 const FLOOR := 0.5
-const ROOM := 2.3                ## metres from the end of a crack to the middle of the eye
+const BAYS: Array[float] = [23.1, 29.1, 35.1, 41.1, 47.1]          ## x where eye and torch have room between two beams
 const TURNS := 5                 ## places that it looks at before it comes to where the cat is
 const STILL := 3.2               ## seconds without a move: a cushion
 const LOVE := 1.0                ## seconds of looking up calmly, then the cat blinks
@@ -60,20 +60,19 @@ func _init(part: Node3D) -> void:
 
 ## The crack from which one sees the cat best: [number, x]. Without a free view the nearest.
 static func choose(air: Node, cat: Cat) -> Array:
-	var best := [0, 40.0]
+	var best := [0, 41.1]
 	var least := INF
 	var head := cat.global_position + Vector3.UP * 0.3
 	for i in air.cracks.size():
 		var c: Dictionary = air.cracks[i]
-		var from: float = c.a.x + ROOM
-		var to: float = c.b.x - ROOM
-		var x := (from + to) * 0.5 if from > to else clampf(cat.global_position.x, from, to)
-		var at := Vector3(x, 23.6, c.a.z)
-		var cost := Vector2(x - head.x, c.a.z - head.z).length() + (4.0 if from > to else 0.0)
-		if not cat.ray(head, at).is_empty(): cost += 14.0
-		if cost < least:
-			least = cost
-			best = [i, x]
+		for x in BAYS:
+			if x < c.a.x + 0.3 or x > c.b.x - 2.0: continue
+			var cost := Vector2(x - head.x, c.a.z - head.z).length()
+			if cost > least: continue
+			if not cat.ray(head, Vector3(x, 23.6, c.a.z)).is_empty(): cost += 14.0
+			if cost < least:
+				least = cost
+				best = [i, x]
 	return best
 
 
@@ -134,7 +133,7 @@ func tick(dt: float) -> bool:
 				return false
 	_flying_dust(dt)
 	if _eye.visible and phase != ENDS: cat.attention = _eye.place()
-	if _eye.visible: lean.lead(_eye.place(), phase == COMES and _eye.here > 0.0 and cat.mode == Cat.Mode.GROUND or phase == SEARCH and _all < 5.0 and cat.wish.length() < 0.1 or phase == ENDS and time < 1.6 and result in [&"love", &"dust"])
+	if _eye.visible: lean.lead(_eye.place(), phase == COMES and _eye.here > 0.0 and cat.mode == Cat.Mode.GROUND or (phase == SEARCH and _all < 5.0 or phase == STARE and time < 2.2) and cat.wish.length() < 0.1 or phase == ENDS and time < 1.6 and result in [&"love", &"dust"])
 	return true
 
 

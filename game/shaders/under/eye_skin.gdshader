@@ -57,7 +57,7 @@ void fragment() {
 	float along = noise(vec3(mm.x * 0.35, mm.y * 3.2, 9.0)) * 0.6 + noise(vec3(mm.x * 0.8, mm.y * 8.0, 2.0)) * 0.4;
 	vec2 foot = vec2(where.x - WIDE * 0.92, (rest.y - side * 3.0) / 11.0);
 	float ray = atan(foot.y, max(foot.x, 0.001)), crow = smoothstep(0.02, 0.2, foot.x) * smoothstep(0.75, 0.3, foot.x) * smoothstep(0.55, 1.0, sin(ray * 17.0 + n1)) * (0.4 + squeeze);
-	float crease = smoothstep(0.18, 0.55, along) * (0.6 + 0.8 * shut_) + crow;
+	float crease = smoothstep(0.18, 0.55, along) * (0.6 + 0.8 * shut_) * (1.0 - 0.75 * corner) + crow;
 	c *= 1.0 - 0.22 * clamp(crease, 0.0, 1.0);
 	float pore = smoothstep(0.42, 0.75, noise(mm * vec3(7.5, 7.5, 1.0) + 31.0)) * smoothstep(0.05, 0.2, where.y);
 	c *= 1.0 - 0.14 * pore;

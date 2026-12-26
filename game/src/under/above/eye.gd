@@ -34,6 +34,7 @@ var _lens: StandardMaterial3D
 var _lamp: SpotLight3D
 var _jump := Vector2.ZERO
 var _jump_in := 0.0
+var _glare := 2.2               ## how much of the beam stands in the dust. Whoever stands in it would see nothing but white
 
 
 func build(part: Node3D, under: Node3D) -> void:
@@ -188,9 +189,10 @@ func _gaze_tick(dt: float) -> void:
 func _beam() -> void:
 	var from := lamp_at()
 	var on := 1.0 if is_lit else 0.0
-	_lamp = _part.air.spot(&"above_torch", from, aim, Color(1.0, 0.965, 0.88), 260.0 * on, 40.0, SPREAD)
+	_lamp = _part.air.spot(&"above_torch", from, aim, Color(1.0, 0.965, 0.88), 62.0 * on, 40.0, SPREAD)
 	_lamp.visible = is_lit
-	_lamp.light_volumetric_fog_energy = 2.4
+	_glare = lerpf(_glare, 0.35 if lights((World.cat as Node3D).global_position, 1.6) else 2.2, 0.08)
+	_lamp.light_volumetric_fog_energy = _glare
 	_lamp.spot_angle_attenuation = 0.55
 	_lamp.spot_attenuation = 0.9
 	_torch.global_transform = Transform3D(Basis.looking_at(from.direction_to(aim), Vector3.RIGHT), from + Vector3.UP * (1.0 - here) * 1.5)

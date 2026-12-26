@@ -16,8 +16,8 @@ float lid_line(float ax, float side) {
 vec3 face_place(float ax, float ay, float h) {
 	float bx = clamp(ax, -1.0, 1.0), by = clamp(ay, -0.95, 0.95), r = BALL + h;
 	float dx = abs(ax) - abs(bx), dy = abs(ay) - abs(by);
-	vec3 p = r * vec3(sin(bx) * cos(by * 0.75), sin(by), -cos(bx * 0.86) * cos(by * 0.86));
-	return p + vec3(sign(ax) * dx * 2.6, sign(ay) * dy * 2.0, 0.10 * dx - 0.35 * dy);
+	vec3 p = r * vec3(sin(bx) * cos(by), sin(by), -cos(bx) * cos(by));
+	return p + vec3(sign(ax) * dx * 2.6, sign(ay) * dy * 2.0, -0.55 * dx - 0.55 * dy);
 }
 
 mat3 gaze_axes() {
