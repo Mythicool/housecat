@@ -32,3 +32,4 @@ func build_fixtures() -> void:
 func build_garden() -> void:
 	garden = Garden.new()
 	add_child(garden)
+	preload("res://src/house/furniture/winter_eaves.gd").build(garden)

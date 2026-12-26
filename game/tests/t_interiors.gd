@@ -5,6 +5,71 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"tonewood": [Vector3(-0.365, 1.12, 0.224), Vector3(0.13, 0.776, 0.438), 43.0],
+	"insidefile": [Vector3(-0.471, 0.927, 0.013), Vector3(-0.197, 0.565, -0.079), 33.0],
+	"deckfeet": [Vector3(-0.38, 0.102, 0.785), Vector3(0.017, 0.08, 0.621), 38.0],
+	"blueline": [Vector3(-0.084, 0.882, 0.638), Vector3(0.066, 0.795, 0.466), 28.0],
+	"labelside": [Vector3(0.027, 0.957, 0.512), Vector3(0.127, 0.795, 0.438), 46.0],
+	"rackback": [Vector3(-3.635, 1.138, -4.368), Vector3(-3.808, 0.92, -4.68), 32.0],
+	"frontice": [Vector3(-4.03, 2.43, 7.123), Vector3(-4.063, 2.687, 5.872), 39.0],
+	"rainline": [Vector3(-7.689, 0.675, 5.775), Vector3(-6.98, 0.82, 5.35), 40.0],
+	"grooves": [Vector3(-0.058, 0.843, 0.519), Vector3(0.066, 0.7935, 0.47), 27.0],
+	"needle": [Vector3(-0.069, 0.857, 0.273), Vector3(0.044, 0.794, 0.347), 32.0],
+	"sidecut": [Vector3(-0.044, 0.806, 0.402), Vector3(0.044, 0.794, 0.347), 21.0],
+	"armarc": [Vector3(-0.082, 0.947, 0.269), Vector3(0.044, 0.794, 0.343), 41.0],
+	"discpost": [Vector3(0.034, 0.861, 0.398), Vector3(0.127, 0.79, 0.442), 32.0],
+	"recordlip": [Vector3(-0.11, 0.81, 0.427), Vector3(-0.022, 0.79, 0.411), 27.0],
+	"cabinettop": [Vector3(-0.91, 1.081, 0.404), Vector3(0.141, 0.605, 0.204), 43.0],
+	"backhinge": [Vector3(0.244, 1.043, 0.867), Vector3(0.324, 0.873, 0.54), 38.0],
+	"valves": [Vector3(-4.117, 1.163, -4.509), Vector3(-4.2, 0.97, -4.941), 37.0],
+	"sinkrim": [Vector3(-4.428, 1.043, -4.259), Vector3(-4.53, 0.889, -4.482), 30.0],
+	"sinkring": [Vector3(-4.314, 0.751, -4.525), Vector3(-4.2, 0.68, -4.646), 32.0],
+	"tapjoint": [Vector3(-4.267, 1.097, -4.784), Vector3(-4.2, 1.008, -4.942), 24.0],
+	"icewater": [Vector3(-4.348, 2.4, 6.124), Vector3(-4.13, 2.626, 5.911), 42.0],
+	"pipecollar": [Vector3(-7.146, 0.841, 5.536), Vector3(-6.98, 0.82, 5.35), 33.0],
+	"fasciatip": [Vector3(-7.95, 2.2, 5.88), Vector3(-7.35, 2.665, 5.847), 43.0],
+	"eaves": [Vector3(-4.5, 0.63, 6.43), Vector3(-5.05, 2.63, 5.74), 61.0],
+	"soffit": [Vector3(-4.35, 1.99, 5.63), Vector3(-4.12, 2.62, 5.61), 54.0],
+	"roofhook": [Vector3(-4.7, 2.3, 6.42), Vector3(-4.13, 2.665, 5.903), 43.0],
+	"zinc": [Vector3(-2.23, 2.655, 6.45), Vector3(-1.64, 2.692, 5.941), 38.0],
+	"endcap": [Vector3(-7.94, 2.66, 6.25), Vector3(-7.434, 2.69, 5.891), 43.0],
+	"gutterout": [Vector3(-7.25, 2.28, 6.28), Vector3(-6.98, 2.605, 5.88), 47.0],
+	"offset": [Vector3(-7.69, 2.17, 5.93), Vector3(-6.98, 2.34, 5.5), 49.0],
+	"wallclip": [Vector3(-7.32, 1.87, 5.72), Vector3(-6.98, 1.88, 5.35), 36.0],
+	"pipeboot": [Vector3(-7.38, 0.015, 5.94), Vector3(-6.98, -0.16, 5.35), 46.0],
+	"gable": [Vector3(-8.64, 1.88, 4.06), Vector3(-7.33, 2.94, 4.96), 64.0],
+	"northrun": [Vector3(2.13, 2.33, -6.98), Vector3(1.67, 2.683, -5.933), 40.0],
+	"downspout": [Vector3(-8.7, 0.27, 6.71), Vector3(-7, 1.52, 5.35), 62.0],
+	"frostlip": [Vector3(-6.157, 2.128, 6.321), Vector3(-5.5, 2.657, 5.95), 46.0],
+	"decklow": [Vector3(-0.47, 0.49, 0.64), Vector3(0.06, 0.755, 0.395), 42.0],
+	"decktop": [Vector3(-0.27, 1.165, 0.655), Vector3(0.12, 0.787, 0.402), 41.0],
+	"wax": [Vector3(0.027, 1.043, 0.513), Vector3(0.127, 0.794, 0.442), 32.0],
+	"strobe": [Vector3(-0.142, 0.816, 0.542), Vector3(-0.012, 0.783, 0.485), 28.0],
+	"cue": [Vector3(-0.14, 0.89, 0.653), Vector3(-0.01, 0.775, 0.565), 31.0],
+	"headshell": [Vector3(-0.11, 0.868, 0.196), Vector3(0.018, 0.797, 0.245), 27.0],
+	"bearing": [Vector3(0.132, 0.922, 0.144), Vector3(0.246, 0.805, 0.245), 32.0],
+	"coverhinge": [Vector3(0.148, 0.903, 0.624), Vector3(0.303, 0.777, 0.545), 28.0],
+	"lidclosed": [Vector3(-0.33, 0.938, 0.605), Vector3(0.107, 0.824, 0.404), 40.0],
+	"jacket": [Vector3(-0.415, 0.242, 0.372), Vector3(-0.03, 0.359, 0.335), 43.0],
+	"filefoot": [Vector3(-0.244, 0.141, 0.148), Vector3(-0.045, 0.22, 0.021), 35.0],
+	"tuning": [Vector3(-0.354, 0.64, 0.441), Vector3(-0.061, 0.608, 0.395), 30.0],
+	"recess": [Vector3(-0.565, 0.805, 0.286), Vector3(-0.236, 0.614, -0.094), 35.0],
+	"supports": [Vector3(-0.364, 0.668, 0.677), Vector3(0.001, 0.709, 0.574), 27.0],
+	"stereocat": [Vector3(-1.195, 0.245, 0.8), Vector3(0.05, 0.435, 0.187), 52.0],
+	"sinklow": [Vector3(-4.76, 0.34, -3.46), Vector3(-4.19, 0.794, -4.38), 47.0],
+	"sinkshell": [Vector3(-4.69, 0.677, -4.15), Vector3(-4.34, 0.77, -4.38), 37.0],
+	"fireclay": [Vector3(-4.07, 1.455, -4.27), Vector3(-4.2, 0.805, -4.63), 51.0],
+	"bridgetap": [Vector3(-4.407, 1.056, -4.57), Vector3(-4.2, 0.995, -4.942), 36.0],
+	"hotcross": [Vector3(-4.414, 1.164, -4.844), Vector3(-4.295, 1.022, -4.942), 28.0],
+	"coldfoot": [Vector3(-4.026, 0.955, -4.784), Vector3(-4.105, 0.957, -4.942), 29.0],
+	"swan": [Vector3(-3.87, 1.124, -4.54), Vector3(-4.2, 1.109, -4.84), 49.0],
+	"aerator": [Vector3(-4.142, 1.049, -4.642), Vector3(-4.2, 1.14, -4.75), 23.0],
+	"strainer": [Vector3(-4.122, 0.846, -4.541), Vector3(-4.2, 0.678, -4.646), 38.0],
+	"dropline": [Vector3(-4.489, 0.827, -4.495), Vector3(-4.2, 0.9, -4.747), 59.0],
+	"dripside": [Vector3(-4.023, 1.257, -4.322), Vector3(-3.78, 0.92, -4.715), 43.0],
+	"sinktrap": [Vector3(-4.2, 0.452, -4.067), Vector3(-4.171, 0.45, -4.72), 47.0],
+	"tailpiece": [Vector3(-4.08, 0.397, -4.454), Vector3(-4.2, 0.562, -4.646), 45.0],
+	"sinkwide": [Vector3(-5.233, 1.26, -4.16), Vector3(-4.2, 0.98, -4.656), 46.0],
 	"woolend": [Vector3(0.237, 0.132, 1.426), Vector3(0.135, 0.012, 1.228), 51.0],
 	"rugpress": [Vector3(-2.053, 0.083, 0.515), Vector3(-2, 0.016, 0.63), 31.0],
 	"rugclean": [Vector3(-2.087, 0.166, 0.527), Vector3(-2, 0.017, 0.63), 35.0],
@@ -663,6 +728,10 @@ const VIEWS := {
 }
 
 const OPEN_LEAVES := {
+	"insidefile": ["Living/RecordDrawer"],
+	"recess": ["Living/RecordDrawer"],
+	"sinktrap": ["Kitchen/North/SinkLeft", "Kitchen/North/SinkRight"],
+	"tailpiece": ["Kitchen/North/SinkLeft", "Kitchen/North/SinkRight"],
 	"hoodopen": ["Kitchen/WallUnits/CupboardWest"],
 	"hoodgap": ["Kitchen/WallUnits/CupboardWest"],
 	"openmedia": ["Living/TvDoorLeft", "Living/TvDoorRight"],
@@ -1095,7 +1164,103 @@ func _check_canopy() -> void:
 	expect(glow.global_position.is_equal_approx(Vector3(-6.4, 1.604, -4.005)), "the two range lights stay over the burners")
 
 
+func _check_eaves() -> void:
+	var garden := World.house.garden as Garden
+	var trim := garden.get_node("WinterEaves") as MeshInstance3D
+	var ice := garden.get_node("GutterRime") as MeshInstance3D
+	var film: PackedVector3Array = ice.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var n := 0
+	var aligned := true
+	for i in 3:
+		var row := garden.get_node_or_null("Icicles%d" % i) as MultiMeshInstance3D
+		if row == null: continue
+		var drop: PackedVector3Array = row.multimesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for j in row.multimesh.instance_count:
+			var root := row.transform * row.multimesh.get_instance_transform(j)
+			# Each patch has three ten-point rows and a two-row break face.
+			for a in 9:
+				var p := root * drop[drop.size() - 10 + a]
+				for edge: int in [20, 40]:
+					var ix := n * 50 + edge + a
+					if ix >= film.size() or p.distance_to(film[ix]) > 0.0001: aligned = false
+			n += 1
+	expect(n > 0 and n * 50 == film.size() and aligned, "the frozen lip and break face meet all %d icicles" % n)
+	expect(garden.roof_snow != null and garden.roof_snow.is_visible_in_tree(), "the loose roof snow is still its own mesh")
+	expect(trim.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and ice.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "the roof still casts one shared shadow")
+	expect(trim.mesh.get_surface_count() <= 2 and ice.mesh.get_surface_count() == 1, "the eaves and frozen lips add at most three surfaces")
+	print("GEOMETRY GutterRime %d joins at %d triangles each" % [n, (ice.mesh as ArrayMesh).surface_get_array_index_len(0) / (3 * maxi(n, 1))])
+
+
+## Compare actual mesh vertices in the arm's own frame. During playback
+## RecordPlayer rotates about UP from 0.36 to 0.62 without lifting.
+func _check_player() -> void:
+	var deck := World.house.get_node("Living/Platter") as Node3D
+	var arm := World.house.get_node("Living/Tonearm") as Node3D
+	var drawer := World.house.get_node("Living/RecordDrawer") as Leaf
+	var lid := World.house.get_node("Living/DustCover") as Leaf
+	expect(is_equal_approx(drawer.travel, 0.26), "the record drawer still travels 26 cm")
+	expect(is_equal_approx(rad_to_deg(lid.travel), 62.0) and lid.amount > 0.99, "the dust cover starts fully raised")
+	var raised := lid.get_node("Looks") as MeshInstance3D
+	var wall := 0.34
+	for i in raised.mesh.get_surface_count():
+		var points: PackedVector3Array = raised.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		for p in points: wall = minf(wall, 0.34 - (raised.global_transform * p).x)
+	expect(wall > 0.001, "the raised cover clears the plaster by %.1f mm" % (wall * 1000.0))
+	_landing(deck.global_position - Vector3.UP * 0.004, "the walnut turntable plinth")
+	var headshell := arm.get_node("Arm") as MeshInstance3D
+	var disc := deck.get_node("Disc") as MeshInstance3D
+	var plane := -INF
+	for i in disc.mesh.get_surface_count():
+		var mat := disc.mesh.surface_get_material(i) as ShaderMaterial
+		if mat == null or mat.shader == null or not mat.shader.resource_path.ends_with("/living_record.gdshader"): continue
+		var verts: PackedVector3Array = disc.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		for p in verts: plane = maxf(plane, p.y)
+	expect(absf(plane - 0.0195) < 0.0001, "the vinyl sits on the original platter")
+	var tip := Vector3(0, INF, 0)
+	var housing := INF
+	for i in headshell.mesh.get_surface_count():
+		var points: PackedVector3Array = headshell.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		for p in points:
+			if p.z > -0.20: continue
+			if p.y < tip.y: tip = p
+			if absf(p.x + 0.0038) > 0.002: housing = minf(housing, p.y)
+	var pose := deck.global_transform.affine_inverse() * arm.global_transform
+	var last := 0.1495
+	var good := true
+	for i in 27:
+		var contact := pose * tip.rotated(Vector3.UP, 0.36 + 0.01 * i)
+		var r := Vector2(contact.x, contact.z).length()
+		if absf(contact.y - plane) > 0.0003 or r >= last or r < 0.061: good = false
+		last = r
+	expect(good, "the stylus tracks the vinyl at all 27 angles without sinking or floating")
+	expect(housing + pose.origin.y > plane + 0.0005, "the cartridge clears the disc")
+
+
+func _check_sink() -> void:
+	var spout := KitchenLife.SPOUT
+	var basin := Vector3(spout.x, KitchenLife.SINK_FLOOR, spout.z)
+	var hit := World.ray(spout, basin - Vector3.UP * 0.04, World.L_FURNITURE)
+	expect(not hit.is_empty() and basin.distance_to(hit.position) < 0.001, "the stream reaches the basin floor")
+	_landing(Vector3(-4.2, 0.908, -4.395), "fireclay apron")
+	_landing(Vector3(-3.751, KitchenParts.TOP, -4.735), "draining board")
+	var body := World.house.get_node("Kitchen/North/NorthRun") as MeshInstance3D
+	var nearest := INF
+	for i in body.mesh.get_surface_count():
+		var points: PackedVector3Array = body.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		for p in points:
+			var delta := body.to_global(p) - spout
+			if Vector2(delta.x, delta.z).length() < 0.015 and absf(delta.y) < 0.01:
+				nearest = minf(nearest, absf(delta.y))
+	expect(nearest < 0.001, "the aerator lip is level with the first drop")
+	for key in ["SinkLeft", "SinkRight"]:
+		var leaf := World.house.get_node("Kitchen/North/" + key) as Leaf
+		expect(is_equal_approx(rad_to_deg(leaf.travel), 112.0), key + " keeps its swing")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("eaves"): _check_eaves()
+	if views.has("needle"): _check_player()
+	if views.has("aerator"): _check_sink()
 	_check_landings(views)
 	if views.has("heatwheel"): _check_heat()
 	if views.has("drumtop"): _check_pendants()
@@ -1307,6 +1472,9 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 		expect(not _casts(cells, at * Vector3(0.11, 0.11, 0.50), at * Vector3(0.11, 0.11, 0.01)), "light passes under the washstand")
 	if room == "Living":
 		var living: Script = load("res://src/house/rooms/living.gd")
+		var music: Transform3D = living.place(&"records")
+		expect(_casts(cells, music * Vector3(0, 0.755, 0), music * Vector3(0, 0.65, 0)), "the oak top shades the amplifier")
+		expect(not _casts(cells, music * Vector3(0, 0.075, -0.21), music * Vector3(0, 0.075, 0.21)), "light travels under the records")
 		var tv: Transform3D = living.place(&"tv")
 		expect(_casts(cells, tv * Vector3(0.4, 0.98, 0.11), tv * Vector3(0.4, 0.98, -0.12)), "the TV shades the wall")
 		expect(not _casts(cells, tv * Vector3(0.4, 0.105, 0.22), tv * Vector3(0.4, 0.105, -0.22)), "light travels under the media cabinet")
@@ -1320,6 +1488,9 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 		expect(_casts(cells, board * Vector3(0.12, 1.551, -0.1), board * Vector3(0.12, 1.47, -0.1)), "the shelf shades the wall below")
 		expect(not _casts(cells, board * Vector3(0, 1.41, -0.26), board * Vector3(0, 1.41, -0.018)), "light passes between the brackets")
 	elif room == "Kitchen":
+		var bottom := Vector3(KitchenCabinets.SINK, KitchenLife.SINK_FLOOR, -4.75)
+		expect(_casts(cells, bottom + Vector3.UP * 0.06, bottom - Vector3.UP * 0.05), "the bowl shades the waste pipe")
+		expect(not _casts(cells, bottom + Vector3.UP * 0.05, bottom + Vector3.UP * 0.36), "light reaches the sink below its spout")
 		var hob := KitchenParts.WEST * Vector3(0.46, 1.574, 0.21)
 		expect(_casts(cells, hob, hob + Vector3.UP * 0.10), "the filter shades the stove")
 		expect(not _casts(cells, hob, hob - Vector3.UP * 0.43), "the hood light reaches the hob")
@@ -1380,6 +1551,7 @@ func _geometry() -> void:
 	expect(not _casts(lamp, bulb, Vector3(-2.6, 0.0, 3.0)), "the street light can reach the house")
 	for path in ["Living/WallClock/Face", "Living/WallShelf", "Living/Pictures", "Kitchen/Counters/OnTheCupboards",
 			"Casings", "Living/TelevisionCabinet", "Hall/Walls/KeyBoard", "Kitchen/Fridge/FridgeDoorInside", "Kitchen/Fridge/FreezerDoorInside",
+			"Garden/Roof", "Garden/WinterEaves", "Living/RecordCabinet", "Living/Platter/Disc", "Living/Tonearm/Arm", "Kitchen/North/NorthRun",
 			"Living/Rug/Ground", "Living/Rug/Pile", "Kitchen/Hood/Hood", "Kitchen/Life/BarLamp0/Lamp", "Pipes_hall", "Plates", "Lamp_living/Swing/Shade/Body"]:
 		var model := World.house.get_node(path) as MeshInstance3D
 		var count := 0
@@ -1495,7 +1667,23 @@ func go() -> void:
 			for leaf: String in OPEN_LEAVES.get(id, []):
 				original[leaf] = (World.house.get_node(leaf) as Leaf).amount
 				await _position_leaf(leaf, true)
+			# A repeatable, silent pose from the record player's 0.36 to 0.62 rad sweep.
+			var arm: Node3D
+			var rest := Transform3D.IDENTITY
+			if id in ["needle", "sidecut", "armarc"]:
+				arm = World.house.get_node("Living/Tonearm")
+				rest = arm.transform
+				arm.transform = rest * Transform3D(Basis(Vector3.UP, 0.36 if id == "armarc" else 0.46), Vector3.ZERO)
 			if id == "lapcover": await _position_leaf("Office/OfficePiece1/LaptopLid", false)
+			if id == "lidclosed": await _position_leaf("Living/DustCover", false)
+			# Look straight at the frozen join after the hanging ice has gone.
+			var hidden_ice: Array[Node3D] = []
+			if id == "icewater" and World.args.has("thaw"):
+				for i in 3:
+					var row := World.house.garden.get_node_or_null("Icicles%d" % i) as Node3D
+					if row and row.visible:
+						row.hide()
+						hidden_ice.append(row)
 			var rug: LivingRug
 			var unmarked: Image
 			if id in ["rugpaw", "rugpath", "rugrest", "rugpress"]:
@@ -1508,6 +1696,7 @@ func go() -> void:
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
+			for row in hidden_ice: row.show()
 			if rug:
 				rug._tread.copy_from(unmarked)
 				rug._tread_tex.update(rug._tread)
@@ -1526,6 +1715,8 @@ func go() -> void:
 				var strip := frame.get_pixel(x, roundi(frame.get_height() * 0.37)).get_luminance()
 				expect(strip > 0.60 * roll, "the loose paper receives the bathroom light")
 			if id == "lapcover": await _position_leaf("Office/OfficePiece1/LaptopLid", true)
+			if arm: arm.transform = rest
+			if id == "lidclosed": await _position_leaf("Living/DustCover", true)
 			for leaf: String in original:
 				await _position_leaf(leaf, false)
 				# The left wardrobe door normally rests a little open.

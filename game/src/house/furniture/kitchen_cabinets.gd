@@ -99,77 +99,293 @@ static func _stone(k: Kit, root: Node3D) -> void:
 	for i in 5: corner.append(Vector2(west + 0.02, P.DEEP + 0.02) + Vector2.from_angle(PI * (1.5 - i * 0.125)) * 0.02)        # the inner corner is round
 	_plate(k, [Vector2(-6.6, 0), Vector2(a, 0), Vector2(a, P.DEEP)] + corner + [Vector2(west, 0.690), Vector2(-6.6, 0.690)])
 	_plate(k, [Vector2(a, 0), Vector2(b, 0), Vector2(b, 0.088), Vector2(a, 0.088)])
-	_plate(k, [Vector2(b, 0), Vector2(-1.663, 0), Vector2(-1.663, P.DEEP), Vector2(b, P.DEEP)])
+	_drainboard(k, b, -1.663)
 	_plate(k, [Vector2(-6.6, 1.300), Vector2(west, 1.300), Vector2(west, 1.490), Vector2(-6.6, 1.490)])
 	var gi := Mats.color("stone_counter")
 	for r: Array in [[-6.6, 0.0, a, P.DEEP], [-6.6, P.DEEP, west, 0.690], [a, 0.0, b, 0.088], [b, 0.0, -1.663, P.DEEP], [-6.6, 1.300, west, 1.490]]:
 		P.solid(root, P.NORTH, Vector3(r[0], UNDER, r[1]), Vector3(r[2], TOP, r[3]), &"stone", gi)
 
 
+## Eight shallow runnels in the right-hand slab. The near rack feet stay on the flats
+## between the cuts. Retain the same 3.5 mm arris and world UVs as the adjoining stone.
+static func _drainboard(k: Kit, left: float, right: float) -> void:
+	var mat := P.stone(k)
+	var edge := 0.0035
+	var height := Vector3.UP * (P.STONE - edge * 2.0)
+	var outer := [Vector3(left, TOP - edge, 0), Vector3(left, TOP - edge, P.DEEP),
+		Vector3(right, TOP - edge, P.DEEP), Vector3(right, TOP - edge, 0)]
+	var inner := [Vector3(left + edge, TOP, edge), Vector3(left + edge, TOP, P.DEEP - edge),
+		Vector3(right - edge, TOP, P.DEEP - edge), Vector3(right - edge, TOP, edge)]
+	for i in 4:
+		var j := (i + 1) % 4
+		var a: Vector3 = outer[i]
+		var b: Vector3 = outer[j]
+		var c: Vector3 = inner[i]
+		var d: Vector3 = inner[j]
+		if i != 0: k.quad(c, d, b, a, mat)
+		k.quad(a, b, b - height, a - height, mat)
+		k.quad(a - height, b - height, d - Vector3.UP * P.STONE, c - Vector3.UP * P.STONE, mat)
+	var down := Vector3.UP * P.STONE
+	k.quad(inner[0] - down, inner[1] - down, inner[2] - down, inner[3] - down, mat)
+
+	# At the basin each cut runs out through the bevel. At the other end
+	# it rises to meet the uncut stone under the tray, well short of its far feet.
+	var across := [Vector2(left, edge), Vector2(left + edge, 0.0030), Vector2(left + 0.295, 0.00165),
+		Vector2(left + 0.316, 0.00115), Vector2(left + 0.326, 0.0), Vector2(right - edge, 0.0)]
+	var rows := [Vector2(edge, 0)]
+	for i in 8:
+		var centre := 0.142 + 0.045 * i
+		for step in range(-3, 4):
+			rows.append(Vector2(centre + step * 0.0025, [1.0, 0.87, 0.45, 0.0][absi(step)]))
+	rows.append(Vector2(P.DEEP - edge, 0))
+	var v := PackedVector3Array()
+	var uv := PackedVector2Array()
+	var tris := PackedVector3Array()
+	var w := across.size()
+	for j in rows.size():
+		var row: Vector2 = rows[j]
+		for i in w:
+			var p: Vector2 = across[i]
+			var z := row.x
+			if i == 0 and j == 0: z = 0.0
+			if i == 0 and j == rows.size() - 1: z = P.DEEP
+			var a := v.size()
+			v.append(Vector3(p.x, TOP - (edge if i == 0 else p.y * row.y), z))
+			uv.append(Vector2(p.x, z))
+			if i + 1 < w and j + 1 < rows.size():
+				tris.append(Vector3(a, a + 1, a + w + 1))
+				tris.append(Vector3(a, a + w + 1, a + w))
+	var normals := PackedVector3Array()
+	var tangents := PackedVector4Array()
+	for i in v.size():
+		var dx := Vector3.RIGHT
+		var normal := Vector3.UP
+		if i % w == 0:
+			dx = Vector3.UP
+			normal = Vector3.LEFT
+		elif i >= w and i < v.size() - w:
+			normal = (v[i + w] - v[i - w]).cross(dx).normalized()
+		normals.append(normal)
+		tangents.append(Vector4(dx.x, dx.y, 0.0, 1.0))
+	k.raw(mat, k.frame, v, normals, tangents, uv, tris)
+
+
 ## A sink of white fireclay with its front in the row of the cabinets, and a tap with two valves.
 static func _sink(k: Kit, root: Node3D) -> void:
 	var at := Vector3(SINK, 0.655, 0.354)
-	P.loft(k, Vector2(0.798, 0.532), 0.016, [[-0.012, 0.0], [0.0, 0.004], [0.0, 0.252], [-0.027, 0.254], [-0.030, 0.235], [-0.038, 0.050], [-0.062, 0.026], [-0.16, 0.022], [-0.235, 0.020]], at, P.m(k, &"porcelain"), 0.007, 5, true, Vector2(-0.03, 0.05))
+	# Finish on the flat at the drip landing height. Stop the inner loft before
+	# its corner radii hit zero, so there are no collapsed rings under the glaze.
+	var section := [[-0.012, 0.0], [0.0, 0.004], [0.0, 0.252], [-0.027, 0.254], [-0.030, 0.235],
+		[-0.038, 0.050], [-0.042, 0.038], [-0.049, 0.029], [-0.059, 0.024], [-0.068, 0.022], [-0.076, 0.022]]
+	P.loft(k, Vector2(0.798, 0.532), 0.016, section, at, P.m(k, &"porcelain"), 0.007, 6, true, Vector2(-0.03, 0.055))
+	# Close the rounded bottom of the shell over the cupboard.
+	k.slab(Vector3(0.774, 0.002, 0.508), 0.004, at + Vector3(0, 0.001, 0), P.m(k, &"porcelain"), 0.0)
 	_apron(k, at)
-	_strainer(k, at + Vector3(0, 0.0205, 0))
+	_overflow(k)
+	_strainer(k, at + Vector3(0, 0.022, 0))
 	var f := P.NORTH
 	var gi := Mats.color("porcelain")
 	P.solid(root, f, at + Vector3(-0.399, 0.0, -0.266), at + Vector3(0.399, 0.022, 0.266), &"ceramic", gi)
 	P.solid(root, f, at + Vector3(-0.399, 0.0, 0.236), at + Vector3(0.399, 0.253, 0.266), &"ceramic", gi)
 	P.solid(root, f, at + Vector3(-0.399, 0.0, -0.266), at + Vector3(0.399, 0.253, -0.236), &"ceramic")
 	for s: float in [-1.0, 1.0]: P.solid(root, f, at + Vector3(minf(s * 0.369, s * 0.399), 0.0, -0.266), at + Vector3(maxf(s * 0.369, s * 0.399), 0.253, 0.266), &"ceramic")
-	# tap
 	var z := 0.058
-	for s: float in [-1.0, 1.0]:
-		var c := Vector3(SINK + s * 0.095, TOP, z)
-		k.lathe([[0.0, 0.0], [0.024, 0.0], [0.024, 0.005], [0.016, 0.010], [0.0125, 0.014], [0.0125, 0.052], [0.0165, 0.058], [0.0165, 0.078], [0.011, 0.084], [0.009, 0.098], [0.0, 0.098]], c, P.brass(k), 0.0015, 20)
-		for w: float in [0.35, 0.35 + PI * 0.5]:
-			var d := Vector3(cos(w), 0, sin(w)) * 0.031
-			k.rod(c + Vector3(0, 0.103, 0) - d, c + Vector3(0, 0.103, 0) + d, [0.0052, 0.0052], P.brass(k), 2)
-		# Porcelain index buttons in turned brass collars.
-		k.lathe([[0.009, 0.097], [0.012, 0.101], [0.012, 0.111], [0.010, 0.114], [0.0, 0.114]], c, P.brass(k), 0.001, 18)
-		k.cylinder(0.009, 0.0018, c + Vector3(0, 0.114, 0), P.m(k, &"porcelain"), 0.0005)
-		var enamel := Color(0.74, 0.19, 0.095) if s < 0 else Color(0.13, 0.32, 0.61)
-		k.cylinder(0.0044, 0.0007, c + Vector3(0, 0.1152, 0), P.m(k, &"gloss", enamel), 0.0002)
-	k.rod(Vector3(SINK - 0.095, TOP + 0.067, z), Vector3(SINK + 0.095, TOP + 0.067, z), 0.0105, P.brass(k), 0)
-	k.lathe([[0.0, 0.050], [0.0175, 0.050], [0.0175, 0.090], [0.013, 0.096], [0.0, 0.096]], Vector3(SINK, TOP, z), P.brass(k), 0.002, 20)
-	var y := TOP + 0.09
-	k.tube([Vector3(SINK, y, z), Vector3(SINK, y + 0.12, z), Vector3(SINK, y + 0.205, z + 0.012), Vector3(SINK, y + 0.253, z + 0.065), Vector3(SINK, y + 0.258, z + 0.120), Vector3(SINK, y + 0.225, z + 0.172),
-		Vector3(SINK, y + 0.165, z + 0.190), Vector3(SINK, y + 0.125, z + 0.192)], [0.0118, 0.0112, 0.0112, 0.0110, 0.0108, 0.0106, 0.0106, 0.0112], P.HERE, P.brass(k), true, 1, 14)
-	# Keep the underside of the aerator at KitchenLife.SPOUT so the stream meets its mouth.
-	var mouth := Vector3(SINK, TOP + 0.212, z + 0.192)
-	k.lathe([[0.008, 0.002], [0.008, 0.0], [0.014, 0.0], [0.014, 0.005], [0.013, 0.006],
-		[0.013, 0.016], [0.014, 0.017], [0.014, 0.020], [0.010, 0.022]], mouth, P.brass(k), 0.0006, 20)
-	k.cylinder(0.0085, 0.001, mouth + Vector3(0, 0.0006, 0), P.dark(k), 0.0)
+	_mixer(k, z)
 	P.solid(root, f, Vector3(SINK - 0.012, TOP, z - 0.012), Vector3(SINK + 0.012, TOP + 0.33, z + 0.012), &"metal")
-	# drain pipe with its bend, seen when the doors stand open
-	k.tube([at + Vector3(0, 0.0, 0), at + Vector3(0, -0.10, 0), at + Vector3(0, -0.18, 0.0), at + Vector3(0.03, -0.215, 0), at + Vector3(0.07, -0.19, 0), at + Vector3(0.075, -0.14, 0), at + Vector3(0.075, -0.13, -0.10), at + Vector3(0.075, -0.13, -0.33)],
-		0.021, P.HERE, P.m(k, &"plastic", Color(0.86, 0.86, 0.84)), true, 0, 12)
-	for joint: Transform3D in [Kit.put(0, -0.082, 0), Kit.put(0.075, -0.13, -0.15, 0, 90)]:
-		k.lathe([[0.020,-0.013], [0.027,-0.012], [0.030,-0.009], [0.030,0.009], [0.027,0.012], [0.020,0.013]],
-			Transform3D(Basis.IDENTITY, at) * joint, P.m(k, &"plastic", Color(0.77, 0.77, 0.75)), 0.001, 10)
+	_trap(k, at)
 
 
-## A moulded fireclay apron. Each rib rolls back into the flat glaze above and below.
+## Rounded beads, shoulders and flutes in a single glazed apron. Keep the samples
+## at the changes in section, leaving the long straight middles inexpensive.
 static func _apron(k: Kit, at: Vector3) -> void:
 	var count := 19
+	var sections := [
+		Vector3(0.244, 0.265, 0), Vector3(0.239, 0.269, 0), Vector3(0.236, 0.270, 0),
+		Vector3(0.233, 0.269, 0), Vector3(0.229, 0.267, 0), Vector3(0.224, 0.267, 0.0015),
+		Vector3(0.217, 0.267, 0.005), Vector3(0.205, 0.267, 0.0063),
+		Vector3(0.048, 0.267, 0.0063), Vector3(0.036, 0.267, 0.005),
+		Vector3(0.029, 0.267, 0.0015), Vector3(0.024, 0.267, 0), Vector3(0.020, 0.269, 0),
+		Vector3(0.017, 0.2695, 0), Vector3(0.013, 0.2685, 0), Vector3(0.009, 0.265, 0)]
 	var flutes := func(u: float, v: float) -> Vector3:
-		var side := smoothstep(0.0, 0.012, minf(u, 1.0 - u))
-		var end := smoothstep(0.0, 0.075, minf(v, 1.0 - v))
-		var ridge := pow(absf(sin(PI * count * u)), 0.76)
-		var depth := (0.0018 + ridge * 0.0065) * side * end
-		return Vector3((u - 0.5) * 0.754, 0.235 - v * 0.222, 0.265 + depth)
-	k.sheet(count * 8, 18, flutes, at, P.m(k, &"porcelain"), Vector2(0.754, 0.222))
+		var p: Vector3 = sections[roundi(v * (sections.size() - 1))]
+		var side := smoothstep(0.0, 0.016, minf(u, 1.0 - u))
+		var crest := pow(absf(sin(PI * count * u)), 0.76)
+		return Vector3((u - 0.5) * 0.754, p.x, lerpf(0.265, p.y + crest * p.z, side))
+	k.sheet(count * 6, sections.size() - 1, flutes, at, P.m(k, &"porcelain"), Vector2(0.754, 0.235))
 
 
-## Open slots between the metal spokes. The bottom of the basket sits above the solid basin floor.
+## Follow the slight slope of the inner back wall, clear of the drip line.
+static func _overflow(k: Kit) -> void:
+	var face := Kit.put(SINK, 0.839, 0.1202, 0, -2.48)
+	k.lathe([[0.022,-0.001], [0.022,0.0006], [0.020,0.0025], [0.016,0.0034],
+		[0.015,0.0028], [0.015,0.00015]], face * P.OUT, P.m(k, &"chrome"), 0.0, 24)
+	k.lathe([[0.016,0.0004], [0,0.0004]], face * P.OUT, P.dark(k), 0.0, 20)
+	for i in range(-2, 3):
+		var x := i * 0.0056
+		var span := sqrt(0.0158 * 0.0158 - x * x)
+		k.box(Vector3(0.0024, 2.0 * span, 0.0014), face * Kit.put(x, 0, 0.0018), P.m(k, &"brushed_metal"), 0.0)
+
+
+## A lift-out basket on a rubber seat, with gaps between the stamped radial webs.
 static func _strainer(k: Kit, at: Vector3) -> void:
-	k.lathe([[0.043,-0.001], [0.043,0.0025], [0.036,0.003], [0.032,0.002], [0.030,0.001], [0.030,0.0]], at, P.m(k, &"chrome"), 0.0006, 36)
-	k.cylinder(0.031, 0.0009, at + Vector3(0, 0.0005, 0), P.dark(k), 0.0)
+	k.lathe([[0.044,-0.001], [0.044,0.00075], [0.040,0.00075]], at, P.dark(k), 0.0, 40)
+	k.lathe([[0.043,0.0006], [0.042,0.0018], [0.037,0.0026], [0.033,0.0027], [0.031,0.0018],
+		[0.0305,0.0005]], at, P.m(k, &"chrome"), 0.0, 40)
+	k.lathe([[0.031,0.00065], [0,0.00065]], at, P.dark(k), 0.0, 32)
+	k.lathe([[0.0297,0.00055], [0.0297,0.0021], [0.0285,0.0029], [0.027,0.0029], [0.0265,0.0024],
+		[0.0265,0.0011]], at, P.m(k, &"brushed_metal"), 0.0, 36)
 	for i in 16:
 		var turn := Transform3D(Basis(Vector3.UP, TAU * i / 16.0), at)
-		k.box(Vector3(0.0042, 0.0011, 0.021), turn * Kit.put(0, 0.00145, 0.0215), P.m(k, &"brushed_metal"), 0.0)
-	k.lathe([[0.013,0.0], [0.013,0.0022], [0.006,0.0022], [0.005,0.007], [0.007,0.008], [0.007,0.010], [0.0,0.011]], at, P.m(k, &"chrome"), 0.0005, 20)
+		var a := turn * Vector3(-0.0017, 0.0022, 0.0118)
+		var b := turn * Vector3(0.0017, 0.0022, 0.0118)
+		var c := turn * Vector3(0.0031, 0.0022, 0.027)
+		var d := turn * Vector3(-0.0031, 0.0022, 0.027)
+		var drop := Vector3.DOWN * 0.0011
+		var steel := P.m(k, &"brushed_metal")
+		k.quad(a, b, c, d, steel)
+		k.quad(a, d, d + drop, a + drop, steel)
+		k.quad(c, b, b + drop, c + drop, steel)
+	k.lathe([[0.0127,0.00055], [0.0127,0.0023], [0.0115,0.0028], [0.005,0.0028],
+		[0.004,0.0037], [0.004,0.0072], [0.007,0.0087], [0.007,0.010], [0.006,0.0108], [0,0.011]],
+		at, P.m(k, &"chrome"), 0.0, 24)
+	k.box(Vector3(0.007, 0.0004, 0.00095), Transform3D(Basis(Vector3.UP, 0.48), at + Vector3.UP * 0.01095), P.dark(k), 0.0)
+
+
+## Brass bridge with separate compression fittings and a swivelling swan neck.
+static func _mixer(k: Kit, z: float) -> void:
+	var hub := Vector3(SINK, TOP, z)
+	var hex := []
+	for i in 6: hex.append(Vector2.from_angle(TAU * i / 6.0) * 0.0147)
+	for s: float in [-1.0, 1.0]:
+		var post := hub + Vector3(s * 0.095, 0, 0)
+		_valve(k, post, s < 0.0)
+		var along := Kit.put(SINK, TOP + 0.067, z, 0, 0, -90.0 * s)
+		k.lathe([[0.012,0.011], [0.012,0.020], [0.010,0.022], [0.010,0.061], [0.012,0.063],
+			[0.012,0.077], [0.013,0.078], [0.013,0.087]], along, P.brass(k), 0.0, 14)
+		k.extrude(hex, 0.010, Kit.put(SINK + s * 0.070, TOP + 0.067, z, 90), P.brass(k), 0.00085)
+	k.lathe([[0,0.050], [0.013,0.050], [0.015,0.051], [0.015,0.053], [0.0175,0.055],
+		[0.0175,0.080], [0.016,0.083], [0.014,0.084], [0.014,0.092], [0.012,0.094],
+		[0.012,0.098], [0.014,0.099], [0.014,0.103], [0.011,0.105]], hub, P.brass(k), 0.0, 22)
+	k.lathe([[0.0119,0.0949], [0.0123,0.095], [0.0123,0.097], [0.0119,0.0971]], hub, P.dark(k), 0.0, 20)
+	k.tube([Vector3(0, 0.100, 0), Vector3(0, 0.210, 0), Vector3(0, 0.295, 0.012),
+		Vector3(0, 0.343, 0.065), Vector3(0, 0.348, 0.120), Vector3(0, 0.315, 0.172),
+		Vector3(0, 0.265, 0.191), Vector3(0, 0.229, 0.192)],
+		[0.0118, 0.0112, 0.0112, 0.0110, 0.0108, 0.0106, 0.0106, 0.0112], hub, P.brass(k), true, 0, 20)
+	_aerator(k, hub + Vector3(0, 0.212, 0.192))
+
+
+static func _valve(k: Kit, post: Vector3, hot: bool) -> void:
+	# Black gasket, bell-shaped foot, bonnet and spindle. Both feet clear the stone arris.
+	k.lathe([[0.024,0], [0.024,0.0014], [0.022,0.0014]], post, P.dark(k), 0.0, 24)
+	k.lathe([[0.023,0.001], [0.024,0.002], [0.024,0.004], [0.023,0.005], [0.020,0.005],
+		[0.0195,0.0065], [0.015,0.010], [0.013,0.014], [0.014,0.015], [0.014,0.017],
+		[0.012,0.018], [0.012,0.050], [0.014,0.052], [0.014,0.054], [0.0165,0.058],
+		[0.0165,0.076], [0.015,0.079], [0.011,0.083], [0.011,0.086], [0.008,0.087],
+		[0.008,0.097], [0.011,0.099], [0.012,0.101], [0.012,0.111], [0.011,0.113],
+		[0.010,0.114], [0.008,0.114]], post, P.brass(k), 0.0, 22)
+	k.lathe([[0.0078,0.0879], [0.0083,0.088], [0.0083,0.0893], [0.0078,0.0894]], post, P.dark(k), 0.0, 16)
+	for i in 4:
+		var arm := Kit.put(post.x, post.y + 0.104, post.z, -20 + i * 90, 0, -90)
+		k.lathe([[0.0038,0.010], [0.0038,0.015], [0.005,0.016], [0.005,0.0175],
+			[0.0031,0.018], [0.0031,0.031], [0.0043,0.032], [0.0038,0.034], [0,0.035]],
+			arm, P.brass(k), 0.0, 10)
+		k.lathe([[0.003,0.0172], [0.0047,0.0175], [0.0051,0.019], [0.0057,0.028],
+			[0.0053,0.030], [0.004,0.0315], [0.0027,0.0315]], arm, P.m(k, &"porcelain", P.CREAM), 0.0, 10)
+	_index_button(k, post, hot)
+
+
+## Fired enamel on white ceramic, readable even without the red and blue rims.
+static func _index_button(k: Kit, post: Vector3, hot: bool) -> void:
+	k.lathe([[0.009,0.1136], [0.009,0.1146], [0.0084,0.1153], [0.0077,0.1156], [0,0.1156]],
+		post, P.m(k, &"porcelain"), 0.0, 24)
+	var ink := P.m(k, &"gloss", Color(0.66, 0.14, 0.085) if hot else Color(0.10, 0.29, 0.56))
+	k.lathe([[0.007,0.1157], [0.00635,0.1157]], post, ink, 0.0, 24)
+	var centre := post + Vector3.UP * 0.1157
+	if hot:
+		for s: float in [-1.0, 1.0]:
+			k.box(Vector3(0.0014, 0.00018, 0.0076), centre + Vector3(s * 0.0023, 0, 0), ink, 0.0)
+		k.box(Vector3(0.0032, 0.00018, 0.0012), centre, ink, 0.0)
+	else:
+		for i in 14:
+			var angle := deg_to_rad(42.0 + i * 276.0 / 14.0)
+			var a := Vector3(cos(angle), 0, sin(angle)) - Vector3.RIGHT * 0.075
+			var next := angle + deg_to_rad(276.0 / 14.0)
+			var b := Vector3(cos(next), 0, sin(next)) - Vector3.RIGHT * 0.075
+			k.quad(centre + a * 0.0026, centre + a * 0.004, centre + b * 0.004, centre + b * 0.0026, ink)
+
+
+## Keep the underside at KitchenLife.SPOUT. A recessed screen sits inside the bezel
+## and above the droplet, with its two sets of threads at slightly different depths.
+static func _aerator(k: Kit, mouth: Vector3) -> void:
+	k.lathe([[0.0085,0.0017], [0.0085,0.0006], [0.0092,0], [0.0132,0], [0.014,0.0008],
+		[0.014,0.004], [0.013,0.005], [0.013,0.014], [0.012,0.015], [0.012,0.017],
+		[0.014,0.018], [0.014,0.020], [0.012,0.022], [0.010,0.022]], mouth, P.brass(k), 0.0, 26)
+	k.lathe([[0.012,0.0148], [0.0127,0.015], [0.0127,0.017], [0.012,0.0172]], mouth, P.dark(k), 0.0, 20)
+	# Capture the edge of the wire cloth in a dark return on the inside of the brass lip.
+	k.lathe([[0,0.00058], [0.00835,0.00058], [0.00835,0.00004], [0.00905,0.00004],
+		[0.00935,0.00035]], mouth, P.dark(k), 0.0, 26)
+	for s: float in [-1.0, 1.0]:
+		var direction := Vector3(s, 0, 1).normalized()
+		var across := Vector3(-1, 0, s).normalized()
+		var edge := across * 0.00014
+		var mat := P.m(k, &"brushed_metal", Color(0.48, 0.47, 0.43))
+		for i in range(-6, 7):
+			var offset := i * 0.0013
+			var centre := mouth + across * offset + Vector3.UP * (0.00022 + 0.00011 * s)
+			var reach := direction * sqrt(0.0087 * 0.0087 - offset * offset)
+			k.quad(centre - reach + edge, centre + reach + edge, centre + reach - edge, centre - reach - edge, mat)
+
+
+## The waste stack meets the underside of the bowl and runs into the cabinet back.
+## Keep the original trap low point, 75 mm offset and 42 mm pipe diameter.
+static func _trap(k: Kit, at: Vector3) -> void:
+	var white := Color(0.86, 0.86, 0.84)
+	k.lathe([[0.045,-0.004], [0.048,-0.003], [0.048,0.0003]], at, P.dark(k), 0.0, 24)
+	k.lathe([[0.020,-0.043], [0.025,-0.042], [0.025,-0.035], [0.038,-0.027],
+		[0.040,-0.024], [0.040,-0.009], [0.046,-0.007], [0.046,-0.002]], at, P.m(k, &"brushed_metal"), 0.0, 24)
+	var path := [Vector3(0, -0.037, 0)]
+	for i in 13:
+		var angle := i * PI / 12.0
+		path.append(Vector3(0.0375 * (1.0 - cos(angle)), -0.1775 - 0.0375 * sin(angle), 0))
+	for i in range(1, 7):
+		var angle := i * PI / 12.0
+		path.append(Vector3(0.075, -0.1775 + 0.0475 * sin(angle), 0.0475 * (cos(angle) - 1.0)))
+	path.append(Vector3(0.075, -0.13, BACK - at.z - 0.001))
+	k.tube(path, 0.021, at, P.m(k, &"plastic", white), false, 0, 16)
+	var end := Kit.put(at.x + 0.075, at.y - 0.13, BACK) * P.OUT
+	k.lathe([[0.039,0], [0.039,0.003], [0.034,0.007], [0.028,0.008], [0.026,0.019],
+		[0.020,0.019]], end, P.m(k, &"plastic", white), 0.0, 16)
+	for joint: Transform3D in [Kit.put(0, -0.082, 0), Kit.put(0.075, -0.13, -0.15) * P.OUT]:
+		var ring := Transform3D(Basis.IDENTITY, at) * joint
+		k.lathe([[0.020,-0.015], [0.024,-0.015], [0.024,-0.012], [0.028,-0.010],
+			[0.028,0.010], [0.026,0.012], [0.023,0.012], [0.023,0.015], [0.020,0.015]],
+			ring, P.m(k, &"plastic", Color(0.77, 0.77, 0.75)), 0.0, 16)
+		for i in 12:
+			var rib := ring * Kit.put(0, 0, 0, 30.0 * i) * Kit.put(0, 0, 0.028)
+			k.box(Vector3(0.004, 0.017, 0.003), rib, P.m(k, &"plastic", white), 0.0)
+	for s: float in [-1.0, 1.0]: _feed(k, s)
+
+
+## Separate angle stops behind the trap. The feed lines rise behind the shell
+## in the narrow space between it and the birch back, directly to the two valve feet.
+static func _feed(k: Kit, s: float) -> void:
+	var wall := Kit.put(SINK + 0.168 * s, 0.443, BACK) * P.OUT
+	k.lathe([[0.030,0], [0.030,0.002], [0.023,0.006], [0.013,0.007], [0.011,0.012],
+		[0.011,0.028], [0.014,0.030], [0.014,0.053], [0.009,0.058], [0.009,0.067]],
+		wall, P.m(k, &"chrome"), 0.0, 14)
+	var stop := Vector3(SINK + 0.168 * s, 0.443, 0.054)
+	var top := Vector3(SINK + 0.095 * s, UNDER, 0.058)
+	k.tube([stop + Vector3.UP * 0.023, stop + Vector3.UP * 0.065,
+		Vector3(SINK + 0.119 * s, 0.595, 0.054), top - Vector3.UP * 0.18, top],
+		0.0068, P.HERE, P.m(k, &"brushed_metal"), true, 0, 8)
+	k.lathe([[0.010,0.007], [0.010,0.014], [0.013,0.016], [0.013,0.028],
+		[0.008,0.030], [0.008,0.038], [0.006,0.038]], stop, P.brass(k), 0.0, 8)
+	k.lathe([[0.006,-0.028], [0.011,-0.026], [0.011,-0.010], [0.015,-0.007], [0.015,0]],
+		top, P.brass(k), 0.0, 8)
+	var handle := Kit.put(stop.x, stop.y, 0.08, 0, 0, 12.0 * s)
+	k.box(Vector3(0.052, 0.011, 0.007), handle, P.m(k, &"plastic", P.CREAM), 0.001)
+	var tint := Color(0.68, 0.15, 0.10) if s < 0.0 else Color(0.12, 0.32, 0.59)
+	k.lathe([[0.007,0.064], [0.007,0.073], [0.006,0.074], [0,0.074]], wall, P.m(k, &"gloss", tint), 0.0, 12)
 
 
 ## White tiles between the stone and the cupboards. The pattern runs on around the corner.
