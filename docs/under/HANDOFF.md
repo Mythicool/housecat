@@ -1,4 +1,4 @@
-# The Under: handoff of the lead, 26 December 2026, 12:45
+# The Under: handoff of the lead, 26 December 2026, 13:25
 
 The root `HANDOFF.md`, `docs/LOG.md` and `docs/TASKS.md` hold open changes of the user's Codex chats. Do not write there. This file is the handoff of the Under.
 
@@ -13,25 +13,25 @@ Read as: a finished place with new events, made only of new files, started as a 
 
 ## Current state
 - **The foundation is done and accepted** (T0a, T0b): ways in and out, hall, light, giant things. 134 pictures per second at 2560 x 1440. Diary of the lead: `docs/under/LOG.md`.
-- **Wave one** (T1 T3 T4 T5) began at 11:50, `gate.sh show` says who is done. The five-hour limit was at 91 percent at 12:45 and renews at 13:00: whoever is under "run" then and does not work needs "Go on from STATE in your brief."
-- Whoever is done opens the gates of the next ones by itself. Nothing was pushed or published.
+- **Wave one** (T1 T3 T4 T5) is accepted: `docs/under/LOG.md` has the verdict, the speed and the pictures. **Wave two** (T2 T6 T7 T8) runs since 13:05, wave three opens its gates by itself.
+- **R1** works on its order (arrival, soft air, earlier building, joints of wave one) as a fifth builder outside of the four places. **R2** has a written order that is not open: measure the time to build when all parts are there, see its brief. **R3** has none.
+- Nothing was pushed or published.
 - **A program of its own**: `bash tools/under/export.sh` builds `build/Housecat-Under/Housecat.exe` from the last commit in 90 s, `bash tools/under/play.sh` plays a test in it. It has its own folder for lives, the reason stands in the brief of T12. Its very first start prepares all shaders and takes minutes, do not cut it off.
 - Two lead sessions that should wait for a handover were refused by the auto mode of the app. So the user starts each next lead.
 - The old lead session "Second cat play location" (`local_feb5e30c-135e-4ffd-a0f7-89248fc36f45`) has handed over and does nothing more.
 
-## Seen by the lead, for the order of R1 (open it when wave three runs and a place is free)
-- **The arrival**: when the slide ends, the camera of the game looks down on the cushion, one sees neither the shafts nor the sky. The lens should come out low behind the cat, look slightly up, hold the hall for about 1.2 s and give the camera back with a pitch of about -0.1. Files `way_in.gd`, `travel.gd`.
-- The far wall looks like an ordinary brick wall six metres away: it needs haze with the distance, and larger damage that breaks the rows.
+## Seen by the lead, not ordered yet
+- The top of the bookcase (T3) is a bare board of pinkish wood without dust.
 
 ## Sessions
 | Task | Session | Waits for |
 |---|---|---|
 | T0a ways in and out | `local_461a3008-2ba3-44a5-80bc-87be24f78313` | done |
 | T0b sky, light, giant things | `local_b60e81bb-9a79-4b26-96ef-eb01815a65bc` | done |
-| T1 spire and bridge | `local_dc35af83-d447-4596-990c-277110993f04` | T0a T0b |
-| T3 cliffs and scale | `local_bdbc468c-ffa5-4b75-aee3-ecd298864dbb` | T0a T0b |
-| T4 records | `local_cdc984be-8f4b-47cf-9bc6-0dac74eba275` | T0a T0b |
-| T5 dust and sneeze | `local_e39f1d1a-746c-45db-9d23-56a4b2f118fd` | T0a T0b |
+| T1 spire and bridge | `local_dc35af83-d447-4596-990c-277110993f04` | done |
+| T3 cliffs and scale | `local_bdbc468c-ffa5-4b75-aee3-ecd298864dbb` | done |
+| T4 records | `local_cdc984be-8f4b-47cf-9bc6-0dac74eba275` | done |
+| T5 dust and sneeze | `local_e39f1d1a-746c-45db-9d23-56a4b2f118fd` | done |
 | T2 metronome | `local_f674dec7-ee90-4a52-98e4-ae51bb9d0b74` | T1 |
 | T6 dunes and organ | `local_fd799431-03ea-47f0-9939-610f76a45286` | T3 |
 | T7 bunnies and sleeper | `local_65446968-6334-43e1-9bc4-de720e704e23` | T3 T4 |
