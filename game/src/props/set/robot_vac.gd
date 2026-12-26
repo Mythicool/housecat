@@ -146,43 +146,258 @@ func _exit_tree() -> void:
 
 
 func _draw_it() -> void:
-	var white := Mats.of("gloss", Color(0.90, 0.89, 0.86))
-	var gray := Mats.of("plastic", Color(0.16, 0.165, 0.175))
 	var k := Kit.new()
-	k.lathe([[0.0, 0.007], [0.152, 0.007], [0.161, 0.014], [0.1645, 0.030], [0.1645, 0.066], [0.160, 0.074]], Kit.HERE, gray, 0.003, 64)
-	k.lathe([[0.160, 0.0735], [0.1555, 0.0835], [0.148, 0.0865], [0.0, 0.0880]], Kit.HERE, white, 0.002, 64)
-	k.lathe([[0.1008, 0.0878], [0.1016, 0.0884], [0.1024, 0.0878]], Kit.HERE, gray, 0.0, 64)          # the gap of the lid
-	k.lathe([[0.0, 0.086], [0.040, 0.086], [0.041, 0.089], [0.041, 0.104], [0.039, 0.1065], [0.0, 0.107]], Kit.put(0, 0, 0.055), gray, 0.0012, 40)     # the turret that looks around
-	k.lathe([[0.0412, 0.093], [0.0412, 0.100]], Kit.put(0, 0, 0.055), "glass", 0.0, 40)
-	# the bumper: a half ring in front with a gap around it
-	var arc := []
-	for i in 25: arc.append(Vector3(sin(lerpf(-1.62, 1.62, i / 24.0)) * 0.1655, 0.046, -cos(lerpf(-1.62, 1.62, i / 24.0)) * 0.1655))
-	k.trim([[0.0, -0.022], [0.0045, -0.020], [0.0060, -0.012], [0.0060, 0.014], [0.0040, 0.020], [0.0, 0.021]], arc, Vector3.UP, Mats.of("rubber", Color(0.10, 0.10, 0.105)))
-	for s: float in [-1.0, 1.0]: k.cylinder(0.033, 0.018, Kit.put(s * 0.125, 0.033, 0.0) * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5), Vector3.ZERO), Mats.of("rubber", Color(0.12, 0.12, 0.12)))
-	k.build(_look, "Robot")
-	# the big button and its light
+	var gloss := Mats.of("gloss")
+	var shell := Mats.of("plastic")
+	var tyre := Mats.of("rubber")
+	var steel := Mats.of("brushed_metal")
+	_housing(k, gloss, shell, tyre)
+	_scanner(k, gloss, shell)
+	_undercarriage(k, shell, tyre, gloss)
+	# One instance for all exposed metal and the original live indicator.
 	var b := Kit.new()
-	b.cylinder(0.0165, 0.0032, Vector3(0, 0.0872, -0.060), Mats.of("brushed_metal"), 0.0012)
-	_led = Fixtures.glow_mat(Color(0.25, 1.0, 0.45)) as ShaderMaterial
-	b.lathe([[0.0182, 0.0872], [0.0186, 0.0894], [0.0206, 0.0894], [0.0210, 0.0872]], Kit.put(0, 0, -0.060), _led, 0.0, 32)
-	b.build(_look, "Button")
+	_contacts(b, steel)
+	_button(k, b, shell, steel)
+	k.build(_look, "Robot", Kit.HERE, false)
+	b.build(_look, "Button", Kit.HERE, false)
 	_glow(0.6, Color(0.25, 1.0, 0.45))
-	# Robin has given it eyes
+	_eyes_and_brush(gloss, shell)
+	# One moving shadow for the complete chassis, including the two tyres.
+	var shade := Kit.new()
+	shade.lathe([[0, 0.007], [0.15, 0.007], [0.165, 0.021], [0.165, 0.070],
+		[0.15, HIGH], [0, HIGH]], Kit.HERE, shell, 0, 28)
+	shade.lathe([[0.041, 0.087], [0.041, 0.107], [0, 0.107]], Vector3(0, 0, 0.055), shell, 0, 12)
+	for s: float in [-1.0, 1.0]:
+		shade.box(Vector3(0.020, 0.011, 0.031), Vector3(0.115 * s, 0.0055, 0.033), shell, 0)
+	var shadow := shade.build(_look, "RobotShadow")
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+
+
+static func _housing(k: Kit, gloss: Material, shell: Material, tyre: Material) -> void:
+	k.tint = Color("3a4143")
+	k.lathe([[0, 0.007], [0.149, 0.007], [0.155, 0.009], [0.161, 0.014],
+		[0.1645, 0.027], [0.1645, 0.066], [0.1625, 0.070], [0.157, 0.074],
+		[0.157, 0.076], [0.106, 0.085], [0, 0.085]], Kit.HERE, shell, 0, 64)
+	# A thin dark return under the lid catches light along its open seam.
+	k.tint = Color("161c1e")
+	k.lathe([[0.162, 0.070], [0.162, 0.072], [0.1585, 0.073], [0.155, 0.075]],
+		Kit.HERE, tyre, 0, 64)
+	k.tint = Color("e6e3db")
+	k.lathe([[0.156, 0.073], [0.160, 0.0735], [0.160, 0.0755], [0.156, 0.083],
+		[0.152, 0.0856], [0.149, 0.0865], [0.104, 0.0873], [0.102, 0.0866],
+		[0.102, 0.0846]], Kit.HERE, gloss, 0, 64)
+	k.lathe([[0.1007, 0.0846], [0.1007, 0.0869], [0.0996, HIGH], [0, HIGH]],
+		Kit.HERE, gloss, 0, 64)
+	# Outer edge of the bumper faces away from the chassis. The adhesive
+	# backs of the two eyes sit against the flat part between the two beads.
+	var arc := []
+	for i in 33:
+		var a := lerpf(1.62, -1.62, i / 32.0)
+		arc.append(Vector3(sin(a) * 0.164, 0.046, -cos(a) * 0.164))
+	k.tint = Color("323838")
+	k.trim([[-0.002, -0.024], [0.0025, -0.024], [0.005, -0.021], [0.005, -0.018],
+		[0.0042, -0.017], [0.0042, 0.014], [0.005, 0.015], [0.005, 0.019],
+		[0.0035, 0.021], [-0.001, 0.021]], arc, Vector3.UP, tyre, false, 0)
+	for s: float in [-1.0, 1.0]:
+		# Recessed proximity windows, with a lip and an offset receiver.
+		var a := s * 0.87
+		var dir := Vector3(sin(a), 0, -cos(a))
+		var window := Transform3D(Basis(Vector3.UP, -a) * Basis(Vector3.RIGHT, -PI * 0.5),
+			dir * 0.167 + Vector3.UP * 0.045)
+		k.tint = Color("525e60")
+		k.lathe([[0.009, 0], [0.009, 0.002], [0.008, 0.0028], [0.0065, 0.0028],
+			[0.0065, 0.0018]], window, shell, 0, 18)
+		k.tint = Color("121f23")
+		k.lathe([[0.0066, 0.0018], [0.005, 0.0026], [0, 0.0032]], window, gloss, 0, 18)
+		# Louvres run around either side of the removable dirt bin.
+		for i in 18:
+			var v := s * (0.47 + i * 0.049)
+			var normal := Vector3(sin(v), 0, cos(v))
+			var at := normal * 0.16465 + Vector3.UP * 0.045
+			var h := Vector3.UP.cross(normal) * 0.0021
+			var y := Vector3.UP * (0.012 if i > 0 and i < 17 else 0.009)
+			k.tint = Color("0b1010")
+			k.quad(at + h + y, at + h - y, at - h - y, at - h + y, tyre)
+			k.tint = Color("485150")
+			k.quad(at - h + y, at - h - y, at - h * 1.27 - y, at - h * 1.27 + y, shell)
+	k.tint = Color("141a1b")
+	k.extrude(Kit.round_rect(0.062, 0.029, 0.007, 3), 0.005, Vector3(0, 0.05, 0.163), tyre, 0.001)
+	k.tint = Color("676f70")
+	k.extrude(Kit.round_rect(0.056, 0.022, 0.006, 2), 0.004, Vector3(0, 0.05, 0.165), shell, 0.001)
+	k.tint = Color("505757")
+	for i in 3: k.box(Vector3(0.034, 0.0012, 0.0015), Vector3(0, 0.046 + i * 0.004, 0.167), tyre, 0)
+
+
+static func _scanner(k: Kit, gloss: Material, shell: Material) -> void:
+	k.frame = Kit.put(0, 0, 0.055)
+	k.tint = Color("303639")
+	k.lathe([[0.043, 0.0875], [0.043, 0.089], [0.042, 0.090], [0.041, 0.090],
+		[0.041, 0.092], [0.037, 0.092], [0.037, 0.1005], [0.041, 0.1005],
+		[0.041, 0.1035], [0.040, 0.105], [0.0385, 0.1065], [0, 0.107]],
+		Kit.HERE, shell, 0, 40)
+	# Recess the optical drum beneath a clear, continuous protective skirt.
+	k.tint = Color("111a1d")
+	k.lathe([[0.0373, 0.092], [0.0373, 0.1005]], Kit.HERE, gloss, 0, 40)
+	for i in 6:
+		var a := TAU * i / 6.0
+		var port := Transform3D(Basis(Vector3.UP, a) * Basis(Vector3.RIGHT, PI * 0.5),
+			Vector3(sin(a) * 0.037, 0.0963, cos(a) * 0.037))
+		k.tint = Color("586164")
+		k.lathe([[0.0038, 0], [0.0038, 0.0013], [0.0028, 0.0013]], port, shell, 0, 10)
+		k.tint = Color("213942")
+		k.lathe([[0.0029, 0.0012], [0, 0.0023]], port, gloss, 0, 10)
+	k.tint = Color.WHITE
+	k.lathe([[0.0405, 0.092], [0.0405, 0.1005]], Kit.HERE, "glass", 0, 40)
+	k.tint = Color("171d1f")
+	k.lathe([[0.034, 0.1067], [0.0333, 0.1067]], Kit.HERE, gloss, 0, 40)
+	k.tint = Color("424a4c")
+	k.lathe([[0.0334, 0.1066], [0.0326, 0.107], [0, 0.1072]], Kit.HERE, shell, 0, 40)
+	k.frame = Kit.HERE
+
+
+func _button(k: Kit, b: Kit, shell: Material, metal: Material) -> void:
+	var base := Vector3(0, 0, -0.060)
+	k.tint = Color("272e31")
+	k.lathe([[0.0223, 0.0878], [0.0217, 0.089], [0.016, 0.089], [0.016, 0.0878]], base, shell, 0, 36)
+	b.lathe([[0.0165, 0.0872], [0.0165, 0.0894], [0.0157, 0.0904], [0, 0.0904]], base, metal, 0, 36)
+	_led = Fixtures.glow_mat(Color(0.25, 1.0, 0.45)) as ShaderMaterial
+	b.lathe([[0.0182, 0.0872], [0.0186, 0.0894], [0.0206, 0.0894], [0.0210, 0.0872]], base, _led, 0, 36)
+	# Printed power symbol on the surface of the brushed button.
+	var centre := base + Vector3.UP * 0.09052
+	k.tint = Color("182426")
+	for i in 23:
+		var a := 0.54 + (TAU - 1.08) * i / 23.0
+		var d := Vector3(sin(a), 0, cos(a))
+		var e := Vector3(sin(a + (TAU - 1.08) / 23.0), 0, cos(a + (TAU - 1.08) / 23.0))
+		k.quad(centre + d * 0.0083, centre + d * 0.0065, centre + e * 0.0065, centre + e * 0.0083, shell)
+	k.quad(centre + Vector3(-0.0009, 0, -0.001), centre + Vector3(0.0009, 0, -0.001),
+		centre + Vector3(0.0009, 0, 0.0094), centre + Vector3(-0.0009, 0, 0.0094), shell)
+
+
+## Charging shoes land at y=19.5 mm on the dock. The screws share the
+## button's metal surface, so no moving material is needed for each part.
+static func _contacts(k: Kit, steel: Material) -> void:
+	k.tint = Color("d6bf8b")
+	for s: float in [-1.0, 1.0]:
+		k.extrude(Kit.round_rect(0.015, 0.019, 0.003, 2), 0.003,
+			Kit.put(s * 0.067, 0.005, 0.135, 0, 90), steel, 0.0006)
+	k.tint = Color("b9bebc")
+	for i in 6:
+		var a := TAU * i / 6.0 + 0.37
+		k.lathe([[0.0035, 0.0001], [0.003, 0.0011], [0.0016, 0.0011],
+			[0.0013, 0.0006]], Kit.put(sin(a) * 0.140, 0.0067, cos(a) * 0.140, 0, 180), steel, 0, 10)
+	k.tint = Color.WHITE
+
+
+static func _undercarriage(k: Kit, shell: Material, tyre: Material, gloss: Material) -> void:
+	# The drive wheels sit over the two tracks of the charging mat. Only
+	# the tread below the suspension opening needs modelling.
+	for s: float in [-1.0, 1.0]:
+		k.frame = Kit.put(0.115 * s, 0, 0.033)
+		k.tint = Color("191f20")
+		k.extrude(Kit.round_rect(0.031, 0.055, 0.006, 2), 0.002,
+			Kit.put(0, 0.0065, 0, 0, 90), tyre, 0.0005)
+		k.tint = Color("282d30")
+		var band := []
+		for i in 11:
+			var a := -0.78 + 0.156 * i
+			band.append(Vector3(0, 0.029 - 0.0278 * cos(a), 0.0278 * sin(a)))
+		k.trim([[0.009, 0.010], [0.001, 0.010], [0, 0.009], [0, -0.009],
+			[0.001, -0.010], [0.009, -0.010]], band, Vector3.RIGHT, tyre, false, 0)
+		k.tint = Color("50595b")
+		for i in 9:
+			var a := -0.62 + i * 0.155
+			var step := Transform3D(Basis(Vector3.RIGHT, -a), Vector3(0, 0.029, 0))
+			k.box(Vector3(0.020, 0.0016, 0.0027), step * Kit.put(0, -0.0282, 0, 11.0 * s), tyre, 0)
+		k.frame = Kit.HERE
+		k.tint = Color("181b1e")
+		k.extrude(Kit.round_rect(0.019, 0.022, 0.004, 2), 0.016, Kit.put(s * 0.067, 0.0135, 0.135, 0, 90), tyre, 0.0006)
+		k.tint = Color("627071")
+		k.lathe([[0.010, 0], [0.010, 0.001], [0.008, 0.0015]], Kit.put(s * 0.066, 0.0069, -0.116, 0, 180), shell, 0, 12)
+		k.tint = Color("121f25")
+		k.lathe([[0.008, 0.0015], [0, 0.002]], Kit.put(s * 0.066, 0.0069, -0.116, 0, 180), gloss, 0, 12)
+	# A gasketed battery hatch with central release and two slide arrows.
+	k.tint = Color("171e20")
+	k.extrude(Kit.round_rect(0.128, 0.074, 0.008, 2), 0.002, Kit.put(0, 0.0065, 0.058, 0, 90), tyre, 0.0005)
+	k.tint = Color("40484b")
+	k.extrude(Kit.round_rect(0.124, 0.070, 0.007, 2), 0.002, Kit.put(0, 0.006, 0.058, 0, 90), shell, 0.0005)
+	k.tint = Color("222a2e")
+	k.box(Vector3(0.032, 0.0016, 0.015), Vector3(0, 0.0048, 0.086), tyre, 0)
+	k.tint = Color("636e71")
+	for i in 3: k.box(Vector3(0.022, 0.0013, 0.0015), Vector3(0, 0.0037, 0.083 + i * 0.003), shell, 0)
+	for s: float in [-1.0, 1.0]:
+		var p := Vector3(0.047 * s, 0.00485, 0.08)
+		k.quad(p + Vector3(-0.005, 0, 0), p + Vector3(-0.0004, 0, 0.005),
+			p + Vector3(0.0004, 0, 0.005), p + Vector3(0.005, 0, 0), shell)
+	# Ball caster and the return flange of its socket.
+	k.tint = Color("181d20")
+	k.lathe([[0.023, 0], [0.022, 0.0016], [0.019, 0.002], [0, 0.002]],
+		Kit.put(0, 0.007, -0.115, 0, 180), tyre, 0, 24)
+	k.tint = Color("9ba49f")
+	k.lathe([[0.013, -0.001], [0.011, 0.002], [0.009, 0.004],
+		[0.006, 0.006], [0, 0.007]], Kit.put(0, 0.007, -0.115, 0, 180), shell, 0, 18)
+	# Lift-out roller cassette and two comb guards. The rubber vanes meet
+	# in a chevron to feed the middle of the suction channel.
+	k.tint = Color("566165")
+	k.extrude(Kit.round_rect(0.182, 0.056, 0.006, 2), 0.0018, Kit.put(0, 0.007, -0.028, 0, 90), shell, 0.0005)
+	k.tint = Color("141c1e")
+	k.box(Vector3(0.164, 0.0015, 0.041), Vector3(0, 0.0066, -0.028), tyre, 0)
+	k.tint = Color("4c5c5c")
+	var drum := func(u: float, v: float) -> Vector3:
+		var a := 0.57 - 1.14 * v
+		return Vector3(0.158 * (u - 0.5), 0.0249 - 0.022 * cos(a), -0.028 + 0.022 * sin(a))
+	k.sheet(1, 10, drum, Kit.HERE, tyre, Vector2(0.158, 0.025))
+	for s: float in [-1.0, 1.0]:
+		k.tint = Color("97b3ae")
+		k.box(Vector3(0.0065, 0.0022, 0.023), Vector3(s * 0.086, 0.0054, -0.028), shell, 0)
+		# A row of short, splayed tufts between the flexible blades. The gap
+		# after the third bundle leaves room for the guard wire.
+		for start: float in [0.003, 0.016, 0.029, 0.048, 0.063]:
+			for j in 6:
+				var x := start + j * 0.00143
+				var z := -0.028 - x * 0.086
+				var foot := Vector3(s * x, 0.004, z)
+				var tip := Vector3(s * (x + 0.00025 * (j - 2.5)), 0.0021, z - 0.005 - 0.00042 * sin(530.0 * x))
+				k.tint = Color("c7b087") if j % 2 else Color("ad966f")
+				k.tube([foot, tip], [0.00082, 0.00048], Kit.HERE, shell, false, 0, 3)
+		k.tint = Color("86a6a2")
+		k.tube([Vector3(s * 0.078, 0.0031, -0.028), Vector3(s * 0.043, 0.0032, -0.023),
+			Vector3(0, 0.0048, -0.018)], 0.00085, Kit.HERE, shell, false, 0, 6)
+		k.tint = Color("6d7779")
+		k.tube([Vector3(s * 0.041, 0.0066, -0.052), Vector3(s * 0.041, 0.0012, -0.041),
+			Vector3(s * 0.041, 0.0012, -0.015), Vector3(s * 0.041, 0.0066, -0.004)],
+			0.0011, Kit.HERE, shell, false, 0, 6)
+
+
+func _eyes_and_brush(gloss: Material, shell: Material) -> void:
+	var red_eye := Fixtures.glow_mat(RED) as ShaderMaterial
+	red_eye.set_shader_parameter("body", Color("8c1710"))
+	red_eye.set_shader_parameter("power", 1.6)
+	# Robin gave it two stick-on eyes. Each pupil can travel 9.2 mm across
+	# a white saucer. The clear edge stays behind the pupil even at full tilt.
 	for s: float in [-1.0, 1.0]:
 		var a := s * 0.27
 		var eye := Node3D.new()
 		eye.transform = Transform3D(Basis(Vector3.UP, -a) * Basis(Vector3.RIGHT, 0.16), Vector3(sin(a) * 0.1715, 0.056, -cos(a) * 0.1715))
 		_look.add_child(eye)
 		var e := Kit.new()
-		e.sphere(Vector3(0.0205, 0.0205, 0.006), Vector3.ZERO, Mats.of("gloss", Color(0.97, 0.97, 0.97)), 20)
+		var face := Kit.put(0, 0, 0, 0, -90)
+		e.tint = Color("acb2b2")
+		e.lathe([[0, -0.0075], [0.016, -0.0075], [0.0195, -0.003], [0.0205, 0.0], [0.0205, 0.0034]], face, gloss, 0, 36)
+		e.tint = Color("fbfbf7")
+		e.lathe([[0.0205, 0.0034], [0.0201, 0.0048], [0.019, 0.0051], [0.018, 0.0042],
+			[0, 0.0042]], face, gloss, 0, 36)
 		e.build(eye, "Eye", Kit.HERE, false)
 		var pupil := Node3D.new()
 		eye.add_child(pupil)
 		var p := Kit.new()
-		p.sphere(Vector3(0.0105, 0.0105, 0.0025), Vector3(0, 0, -0.0048), Mats.of("gloss", Color(0.015, 0.015, 0.018)), 16)
+		p.tint = Color("06090a")
+		p.lathe([[0.010, 0.0037], [0.0105, 0.0049], [0.0097, 0.0064],
+			[0.006, 0.0071], [0, 0.0073]], face, gloss, 0, 32)
 		p.build(pupil, "Pupil", Kit.HERE, false)
 		var hot := Kit.new()                       # when it is angry
-		hot.sphere(Vector3(0.0125, 0.0125, 0.0027), Vector3(0, 0, -0.0049), Fixtures.glow_mat(RED), 16)
+		hot.lathe([[0.0121, 0.0038], [0.0125, 0.0049], [0.0114, 0.0063],
+			[0.0096, 0.0069], [0.006, 0.0074], [0, 0.0076]], face, red_eye, 0, 32)
 		var iris := hot.build(pupil, "Iris", Kit.HERE, false)
 		iris.set_instance_shader_parameter(&"on", 1.0)
 		iris.visible = false
@@ -192,11 +407,28 @@ func _draw_it() -> void:
 	_brush.position = Vector3(0.108, 0.010, -0.100)
 	_look.add_child(_brush)
 	var h := Kit.new()
-	h.cylinder(0.010, 0.006, Vector3(0, 0.003, 0), gray)
+	h.tint = Color("455254")
+	h.lathe([[0, -0.007], [0.0085, -0.007], [0.011, -0.0055], [0.011, -0.003],
+		[0.008, -0.001], [0.008, 0.002]], Kit.HERE, shell, 0, 16)
+	h.tint = Color("b3bfbd")
+	h.lathe([[0, -0.0077], [0.004, -0.0077], [0.0045, -0.007]], Kit.HERE, shell, 0, 12)
+	h.tint = Color("2b3333")
+	h.box(Vector3(0.006, 0.0003, 0.001), Vector3(0, -0.0078, 0), shell, 0)
+	# Three swept ferrules. The tips trail the turning hub and just graze
+	# the floor. All bristles stay in the single rotating brush mesh.
 	for i in 3:
-		for j in 7:
-			var a := TAU * i / 3.0 + (j - 3) * 0.045
-			h.rod(Vector3(cos(a) * 0.008, 0.002, sin(a) * 0.008), Vector3(cos(a) * 0.078, -0.007, sin(a) * 0.078), 0.0007, Mats.of("plastic", Color(0.75, 0.72, 0.62)), 0)
+		h.frame = Kit.put(0, 0, 0, -120.0 * i)
+		h.tint = Color("5f7976")
+		h.tube([Vector3(0.007, -0.005, 0), Vector3(0.016, -0.0058, 0.001),
+			Vector3(0.026, -0.0066, 0.001)], [0.0026, 0.0023, 0.002], Kit.HERE, shell, false, 0, 7)
+		for j in 11:
+			var fan := (j - 5) * 0.2
+			var tip := 0.078 - 0.002 * absf(fan) + 0.001 * sin(3.7 * j + i)
+			h.tint = Color("ded4b8") if j % 3 else Color("b3a68a")
+			h.tube([Vector3(0.024, -0.0066, 0.001 + fan * 0.0015),
+				Vector3(0.047, -0.0083, 0.001 + fan * 0.0045),
+				Vector3(tip, -0.00955, -0.005 + fan * 0.0105)],
+				[0.0008, 0.00065, 0.00037], Kit.HERE, shell, false, 0, 4)
 	h.build(_brush, "Brush", Kit.HERE, false)
 
 

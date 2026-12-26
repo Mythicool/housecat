@@ -258,23 +258,149 @@ static func _kettle_handle(k: Kit) -> void:
 
 
 static func toaster(k: Kit, tint := Color(0.83, 0.79, 0.65)) -> void:
-	# Slots run along x; the housing section is extruded along that axis.
-	k.extrude(Kit.round_rect(0.158, 0.144, 0.045, 8), 0.274, Kit.put(0, 0.093, 0, 90), P.m(k, &"gloss", tint), 0.006)
+	# Bend the enamel shell around a real cavity rather than capping the slots.
+	# The bottom of the well is below the depressed slices even at their low corner.
+	var section := []
+	var cut := false
+	for q: Vector2 in Kit.round_rect(0.158, 0.144, 0.045, 8):
+		if q.y > 0.048 and absf(q.x) < 0.050:
+			if not cut:
+				section.append(Vector2(0.0512, -0.036))
+				section.append(Vector2(-0.0512, -0.036))
+				cut = true
+		else: section.append(q)
+	k.extrude(section, 0.274, Kit.put(0, 0.093, 0, 90), P.m(k, &"gloss", tint), 0.0015)
 	for x: float in [-0.141, 0.141]:
-		k.extrude(Kit.round_rect(0.16, 0.146, 0.044, 8), 0.008, Kit.put(x, 0.093, 0, 90), P.m(k, &"chrome"), 0.002)
-	k.slab(Vector3(0.294, 0.019, 0.167), 0.018, Vector3(0, 0.0195, 0), P.m(k, &"plastic", Color(0.025, 0.024, 0.022)))
+		k.extrude(Kit.round_rect(0.16, 0.146, 0.044, 7), 0.008, Kit.put(x, 0.093, 0, 90), P.m(k, &"brushed_metal"), 0.002)
+	_toaster_base(k)
+	_toaster_deck(k)
+	_toaster_gate(k)
+	_toaster_dial(k)
+	_toaster_badge(k)
+
+
+static func _toaster_base(k: Kit) -> void:
+	var shell := P.m(k, &"plastic", Color(0.060, 0.055, 0.050))
+	k.extrude(Kit.round_rect(0.294, 0.167, 0.018, 4), 0.019, Kit.put(0, 0.0195, 0) * P.FLAT, shell, 0.0017)
 	for x: float in [-0.119, 0.119]:
 		for z: float in [-0.057, 0.057]:
-			k.cylinder(0.011, 0.01, Vector3(x, 0, z), P.m(k, &"rubber", Color(0.025, 0.025, 0.025)))
+			k.lathe([[0.010,0], [0.011,0.0014], [0.011,0.005], [0.009,0.006],
+				[0.009,0.008], [0.012,0.009], [0.012,0.0103]], Vector3(x, 0, z),
+				P.m(k, &"rubber", Color(0.11, 0.10, 0.09)), 0.0, 10)
+	# A shallow recess, the folded lip of the crumb tray and two end stops.
+	k.box(Vector3(0.230, 0.012, 0.001), Vector3(0, 0.0195, -0.08325), P.m(k, &"black_metal"), 0.0)
+	k.box(Vector3(0.226, 0.0098, 0.001), Vector3(0, 0.0195, -0.0835),
+		P.m(k, &"plastic", Color(0.16, 0.15, 0.135)), 0.0)
+	k.extrude(Kit.round_rect(0.079, 0.004, 0.0015, 2), 0.0014, Vector3(0, 0.023, -0.0843), P.m(k, &"brushed_metal"), 0.0005)
+	for s: float in [-1, 1]:
+		k.lathe([[0.002,-0.0002], [0.0018,0.0003], [0,0.0003]],
+			Kit.put(s * 0.105, 0.0195, -0.084) * P.FLAT, P.m(k, &"brushed_metal"), 0.0, 8)
+		for i in 4:
+			var x := s * (0.052 + i * 0.011)
+			k.quad(Vector3(x + 0.004, 0.0196, -0.08414), Vector3(x - 0.004, 0.0196, -0.08414),
+				Vector3(x - 0.004, 0.0184, -0.08414), Vector3(x + 0.004, 0.0184, -0.08414), P.dark(k))
+	# The fixed cord gland enters here at x = -2.31 in the north run.
+	k.lathe([[0.0091,-0.001], [0.0091,0.0001], [0.0085,0.0008], [0.0076,0.0008], [0.0076,-0.0006]],
+		Kit.put(-0.020, 0.0195, 0.0835) * P.OUT, P.m(k, &"plastic", Color(0.18, 0.16, 0.14)), 0.0, 12)
+
+
+## A stamped bridge, folded outer edges and a real throat for each slice.
+static func _toaster_deck(k: Kit) -> void:
+	var metal := P.m(k, &"brushed_metal", Color(0.89, 0.90, 0.90))
+	k.box(Vector3(0.228, 0.004, 0.041), Vector3(0, 0.162, 0), metal, 0.0)
+	for s: float in [-1, 1]:
+		k.box(Vector3(0.023, 0.004, 0.091), Vector3(s * 0.1255, 0.162, 0), metal, 0.0)
+		k.extrude([[0.0455,0.160], [0.052,0.159], [0.053,0.1612], [0.052,0.1626], [0.047,0.164], [0.0455,0.164]],
+			0.274, Kit.put(0, 0, 0, 90 * s), metal, 0.00035)
 	for z: float in [-0.033, 0.033]:
-		k.slab(Vector3(0.232, 0.002, 0.027), 0.013, Vector3(0, 0.164, z), P.m(k, &"chrome"), 0.0005)
-		k.slab(Vector3(0.223, 0.001, 0.019), 0.009, Vector3(0, 0.1653, z), P.m(k, &"black_metal"), 0.0002)
-		for s: float in [-1.0, 1.0]:
-			k.tube([Vector3(-0.1, 0.164, z + s * 0.01), Vector3(0.1, 0.164, z + s * 0.01)], 0.001, Kit.HERE, P.m(k, &"chrome"), false, 1, 6)
-	k.box(Vector3(0.002, 0.075, 0.005), Vector3(-0.146, 0.094, 0.032), P.m(k, &"black_metal"), 0.001)          # the slit of the lever. Lever and slices move, see Toaster
-	k.cylinder(0.018, 0.005, Kit.put(-0.145, 0.061, -0.022, 0, 0, 90), P.m(k, &"chrome"))
-	k.box(Vector3(0.001, 0.01, 0.002), Kit.put(-0.15, 0.066, -0.022, 0, -20), P.m(k, &"plastic", Color(0.025, 0.024, 0.022)), 0.0003)
-	k.box(Vector3(0.079, 0.003, 0.002), Vector3(0, 0.024, -0.084), P.m(k, &"chrome"), 0.0005)
+		var at := Vector3(0, 0, z)
+		var rim := [[-0.0006,0.162], [0,0.1645], [-0.001,0.166], [-0.0035,0.166], [-0.005,0.1638], [-0.005,0.160]]
+		P.loft(k, Vector2(0.235, 0.032), 0.007, rim, at, P.m(k, &"brushed_metal"), 0.0, 3)
+		P.loft(k, Vector2(0.235, 0.032), 0.007, [[-0.005,0.160], [-0.005,0.060]],
+			at, P.m(k, &"black_metal"), 0.0, 3, true)
+		# The inner edge of each guide sits 9.05 mm from the bread centre.
+		# Leave the strip beneath it clear for the moving toaster's hot elements.
+		for side: float in [-1, 1]:
+			var guide := Kit.put(0, 0, z + side * 0.0096)
+			var wire := P.m(k, &"brushed_metal", Color(0.76, 0.72, 0.68))
+			k.tube([Vector3(-0.107,0.060,0), Vector3(-0.107,0.155,0), Vector3(-0.105,0.159,0),
+				Vector3(0.105,0.159,0), Vector3(0.107,0.155,0), Vector3(0.107,0.060,0)],
+				0.00055, guide, wire, false, 0, 6)
+			k.tube([Vector3(-0.107,0.131,0), Vector3(0.107,0.131,0)], 0.00055, guide, wire, false, 0, 5)
+			k.box(Vector3(0.008, 0.0025, 0.022), Vector3(0.047 * side, 0.061, z), wire, 0.0)
+
+
+## The moving tab belongs to Toaster. This rolled surround and the dark gate
+## stay on the housing, outside the grip's full 52 mm travel.
+static func _toaster_gate(k: Kit) -> void:
+	k.extrude(Kit.round_rect(0.014, 0.095, 0.005, 4), 0.0012, Kit.put(-0.14547, 0.092, 0.032, -90),
+		P.m(k, &"brushed_metal", Color(0.71, 0.68, 0.64)), 0.0004)
+	k.extrude(Kit.round_rect(0.0086, 0.071, 0.003, 2), 0.00055, Kit.put(-0.14615, 0.092, 0.032, -90),
+		P.m(k, &"black_metal"), 0.0002)
+	for sign_y: float in [-1, 1]:
+		var y := 0.092 + sign_y * 0.044
+		var at := Kit.put(-0.14607, y, 0.032, 0, 0, 90)
+		k.lathe([[0.0021,-0.0001], [0.0019,0.0005], [0,0.0005]], at, P.m(k, &"brushed_metal"), 0.0, 8)
+		k.box(Vector3(0.00022, 0.0029, 0.00052), Kit.put(-0.14657, y, 0.032, 0, 25 * sign_y), P.dark(k), 0.0)
+
+
+## Seven little loaves from pale to dark on the fixed dial. The pointer belongs
+## to the raised black selector and retains its twenty-degree setting.
+static func _toaster_dial(k: Kit) -> void:
+	var at := Kit.put(-0.145, 0.061, -0.022, 0, 0, 90)
+	k.lathe([[0.028,-0.0003], [0.0275,0.0007], [0.017,0.0007]],
+		at, P.m(k, &"plastic", Color(0.90, 0.86, 0.76)), 0.0, 36)
+	k.lathe([[0.018,0.0005], [0.018,0.0038], [0.017,0.005], [0.015,0.0053], [0,0.0053]],
+		at, P.m(k, &"plastic", Color(0.085, 0.078, 0.068)), 0.0, 36)
+	var mark := Kit.put(-0.1503, 0.061, -0.022, 0, -20)
+	k.box(Vector3(0.0004, 0.011, 0.0018), mark * Kit.put(0, 0.0095, 0), P.m(k, &"plastic", P.CREAM), 0.0)
+	for i in 13:
+		var p := Kit.put(-0.1458, 0.061, -0.022, 0, i * 20.0 - 120.0)
+		var ink := P.m(k, &"plastic", Color(0.19, 0.16, 0.14))
+		k.quad(p * Vector3(0,0.021,-0.00045), p * Vector3(0,0.021,0.00045),
+			p * Vector3(0,0.0189,0.00045), p * Vector3(0,0.0189,-0.00045), ink)
+		if i % 2 == 1: continue
+		var hue := Color(0.83, 0.59, 0.30).lerp(Color(0.25, 0.095, 0.04), float(i) / 12.0)
+		var toast := P.m(k, &"plastic", hue)
+		k.quad(p * Vector3(0,0.0244,-0.0021), p * Vector3(0,0.0244,0.0021),
+			p * Vector3(0,0.022,0.0019), p * Vector3(0,0.022,-0.0019), toast)
+		k.quad(p * Vector3(0,0.02525,-0.00256), p * Vector3(0,0.02525,0.00256),
+			p * Vector3(0,0.0244,0.00242), p * Vector3(0,0.0244,-0.00242), toast)
+		k.quad(p * Vector3(0,0.02595,-0.00172), p * Vector3(0,0.02595,0.00172),
+			p * Vector3(0,0.02525,0.00256), p * Vector3(0,0.02525,-0.00256), toast)
+		k.quad(p * Vector3(0,0.02615,-0.0007), p * Vector3(0,0.02615,0.0007),
+			p * Vector3(0,0.02595,0.00172), p * Vector3(0,0.02595,-0.00172), toast)
+
+
+## A small fired-enamel sunrise badge with two pressed wings.
+static func _toaster_badge(k: Kit) -> void:
+	var face := Kit.put(0, 0.094, -0.079, 180)
+	var oval := face * P.OUT * Transform3D(Basis.from_scale(Vector3(1.60, 1, 1)), Vector3.ZERO)
+	k.lathe([[0.017,-0.0002], [0.017,0.0009], [0.016,0.0017], [0.0147,0.0017], [0.0147,0.001]],
+		oval, P.m(k, &"brushed_metal"), 0.0, 32)
+	k.lathe([[0.015,0.00125], [0,0.00125]], oval, P.m(k, &"plastic", Color(0.13, 0.27, 0.23)), 0.0, 32)
+	var cream := P.m(k, &"gloss", P.CREAM)
+	var sun := [Vector2(0.007,0), Vector2(0.0065,0.0027), Vector2(0.005,0.005),
+		Vector2(0.0027,0.0065), Vector2(0.001,0.007)]
+	for i in 4:
+		var a: Vector2 = sun[i]
+		var b: Vector2 = sun[i + 1]
+		k.quad(face * Vector3(-b.x,b.y - 0.002,0.0014), face * Vector3(b.x,b.y - 0.002,0.0014),
+			face * Vector3(a.x,a.y - 0.002,0.0014), face * Vector3(-a.x,a.y - 0.002,0.0014), cream)
+	for i in range(-3, 4):
+		var ray := face * Kit.put(0, -0.002, 0.0014, 0, 0, 24 * i)
+		k.quad(ray * Vector3(-0.0007,0.012,0), ray * Vector3(0.0007,0.012,0),
+			ray * Vector3(0.00045,0.0087,0), ray * Vector3(-0.00045,0.0087,0), cream)
+	for i in 2:
+		var y := -0.0048 - i * 0.0027
+		var w := 0.015 - i * 0.005
+		k.quad(face * Vector3(-w,y,0.0014), face * Vector3(w,y,0.0014),
+			face * Vector3(w,y - 0.0011,0.0014), face * Vector3(-w,y - 0.0011,0.0014), cream)
+	for s: float in [-1, 1]:
+		for i in range(-1, 2):
+			var len := 0.068 if i == 0 else 0.048
+			k.box(Vector3(len, 0.0014, 0.0009), face * Kit.put(s * (0.026 + len * 0.5), i * 0.0045, 0.0003),
+				P.m(k, &"brushed_metal"), 0.0)
 
 
 static func knife_block(k: Kit, tint := Color.WHITE) -> void:

@@ -8,6 +8,7 @@ const REST := 4.0                ## and so long nothing happens after it
 const UP := 6.6                  ## metres per second. That is 1.35 m higher, onto the wall cupboards
 const OUT := 0.5                   ## away from the wall, or the cat hits the cupboard from below. With 0.95 a stick that comes 0.4 s late does not bring it back
 const TOP := 0.166
+const HEAT_LIGHT := 0.029
 const LEVER := Vector3(-0.1455, 0.115, 0.032)
 const HIGH := 1.75               ## what is higher than this counts as "up there": the refrigerator and the cupboards
 const MOST := 8                  ## pieces of toast that may lie around
@@ -36,22 +37,42 @@ static func place(root: Node3D, at: Transform3D, tint: Color) -> void:
 	k.build(t, "Housing")
 	t.add_child(t._lever)
 	k = Kit.new()
-	k.box(Vector3(0.022, 0.007, 0.030), LEVER, KitchenParts.m(k, &"plastic", Color(0.03, 0.03, 0.032)), 0.002)
-	k.box(Vector3(0.010, 0.004, 0.008), LEVER + Vector3(0.008, 0, 0), KitchenParts.m(k, &"chrome"), 0.001)
+	# Only the narrow metal tongue enters the gate. The ribbed pad clears
+	# the guide at both ends of its throw, even while the housing trembles.
+	var paddle := Transform3D(Basis.IDENTITY, LEVER + Vector3(-0.0067, 0, 0))
+	var nickel := KitchenParts.m(k, &"chrome")
+	k.box(Vector3(0.014, 0.0038, 0.005), LEVER + Vector3(0.002, 0, 0), nickel, 0.0)
+	k.box(Vector3(0.007, 0.001, 0.025), paddle * Kit.put(0, -0.003, 0), nickel, 0.0)
+	var grip := KitchenParts.m(k, &"plastic", Color(0.062, 0.057, 0.052))
+	k.extrude(Kit.round_rect(0.0086, 0.030, 0.0035, 3), 0.006, paddle * KitchenParts.FLAT, grip, 0.00085)
+	for i in range(-2, 3):
+		k.box(Vector3(0.0058, 0.00065, 0.0013), paddle * Kit.put(0, 0.00315, 0.0048 * i), grip, 0.0)
 	k.build(t._lever, "Lever")
 	t.add_child(t._slices)
 	k = Kit.new()
 	for z: float in [-0.033, 0.033]: _slice(k, Kit.put(0.0, 0.154, z, 0, 0, 2.0 * signf(z)))
-	k.build(t._slices, "Slices")
+	var slices := k.build(t._slices, "Slices")
+	var baked := ShaderMaterial.new()
+	baked.shader = preload("res://shaders/house/toast_crumb.gdshader")
+	slices.material_override = baked
 	k = Kit.new()
-	var hot := Fixtures.glow_mat(Color(1.0, 0.20, 0.03))
-	for z: float in [-0.033, 0.033]: k.box(Vector3(0.21, 0.0008, 0.016), Vector3(0, 0.1664, z), hot, 0.0)
+	var hot := Fixtures.glow_mat(Color(1.0, 0.285, 0.035)) as ShaderMaterial
+	hot.set_shader_parameter(&"body", Color("3a180e"))
+	hot.set_shader_parameter(&"power", 2.6)
+	# One folded ribbon behind each set of guards. Both ends clear the
+	# wire returns, with room for the housing to shake around the coils.
+	for z: float in [-0.033, 0.033]:
+		for side: float in [-1.0, 1.0]:
+			k.sheet(48, 1, func(u: float, v: float) -> Vector3:
+				var lift := 0.0044 * cos(PI * 48.0 * u)
+				return Vector3(0.204 * (u - 0.5), lift + 0.0012 * (v - 0.5), 0.0005 * (v - 0.5) * side),
+				Vector3(0, 0.150, z + 0.00925 * side), hot)
 	t._glow = k.build(t, "Glow", Kit.HERE, false)
 	t._glow.set_instance_shader_parameter(&"on", 1.0)
 	t._glow.visible = false
-	t._lamp.position = Vector3(0, 0.21, 0)
+	t._lamp.position = Vector3(0, 0.188, 0)
 	t._lamp.light_color = Color(1.0, 0.38, 0.12)
-	t._lamp.omni_range = 0.8
+	t._lamp.omni_range = 0.184
 	t._lamp.shadow_enabled = false
 	t._lamp.visible = false
 	t.add_child(t._lamp)
@@ -67,8 +88,30 @@ static func place(root: Node3D, at: Transform3D, tint: Color) -> void:
 
 
 static func _slice(k: Kit, at: Transform3D) -> void:
-	k.extrude(Kit.round_rect(0.105, 0.068, 0.018), 0.014, at, KitchenParts.m(k, &"paper", Color(0.27, 0.095, 0.026)), 0.003)
-	for s: float in [-1.0, 1.0]: k.extrude(Kit.round_rect(0.096, 0.06, 0.016), 0.0007, at * Kit.put(0, 0.001, s * 0.0072), KitchenParts.m(k, &"paper", Color(0.68, 0.43, 0.17)), 0.0002)
+	# A shallow tin loaf. The shoulders curl under the crust and the high
+	# point of each slice sits on a different side of the crown.
+	var outline := [Vector2(-0.044, -0.034), Vector2(0.043, -0.034), Vector2(0.0465, -0.032),
+		Vector2(0.0475, -0.028), Vector2(0.046, 0.005), Vector2(0.0464, 0.008), Vector2(0.050, 0.011),
+		Vector2(0.0525, 0.016), Vector2(0.052, 0.021), Vector2(0.049, 0.025), Vector2(0.043, 0.028),
+		Vector2(0.031, 0.0315), Vector2(0.016, 0.0335), Vector2(-0.003, 0.034), Vector2(-0.016, 0.033),
+		Vector2(-0.026, 0.033), Vector2(-0.038, 0.030), Vector2(-0.047, 0.026), Vector2(-0.051, 0.022),
+		Vector2(-0.0525, 0.0165), Vector2(-0.051, 0.012), Vector2(-0.046, 0.008), Vector2(-0.0455, 0.004),
+		Vector2(-0.0475, -0.029), Vector2(-0.046, -0.0325)]
+	var front := at.origin.z < 0.0
+	var crumb := []
+	for i in outline.size():
+		var p: Vector2 = outline[i]
+		if front: p.x = -p.x
+		outline[i] = p
+		crumb.append(p * Vector2(0.096 / 0.105, 0.060 / 0.068))
+	var shift := k.shift
+	k.shift = false
+	var crust := Color(0.32, 0.134, 0.049) if front else Color(0.36, 0.168, 0.057)
+	var toast := Color(0.72, 0.45, 0.21) if front else Color(0.78, 0.53, 0.26)
+	k.extrude(outline, 0.014, at, KitchenParts.m(k, &"paper", crust), 0.0018)
+	for s: float in [-1.0, 1.0]:
+		k.extrude(crumb, 0.0007, at * Kit.put(0, 0.001, s * 0.0072), KitchenParts.m(k, &"paper", toast), 0.0002)
+	k.shift = shift
 
 
 static func steps() -> Array:
@@ -124,7 +167,7 @@ func _physics_process(dt: float) -> void:
 	_lever.position.y = -0.052 * down
 	_slices.position.y = -0.052 * down
 	_glow.set_instance_shader_parameter(&"on", gone * (0.85 + 0.15 * sin(left * 50.0)))
-	_lamp.light_energy = 0.16 * gone
+	_lamp.light_energy = HEAT_LIGHT * gone
 	# it trembles before it goes off
 	var shake := maxf(gone - 0.55, 0.0) * 0.0016
 	(_lever.get_parent().get_node("Housing") as Node3D).position = Vector3(randf_range(-shake, shake), 0, randf_range(-shake, shake))

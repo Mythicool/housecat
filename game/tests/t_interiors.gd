@@ -5,6 +5,68 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"dockpark": [Vector3(-0.51, 0.127, -3.25), Vector3(0.025, 0.084, -2.885), 35.0],
+	"deckservice": [Vector3(-0.24, 0.461, -2.997), Vector3(0.02, 0.097, -2.885), 45.0],
+	"alertpair": [Vector3(-0.437, 0.102, -2.849), Vector3(-0.137, 0.071, -2.884), 28.0],
+	"dockfull": [Vector3(-0.256, 0.245, -2.984), Vector3(0.18, 0.087, -2.885), 42.0],
+	"sunbadge": [Vector3(-2.276, 1.043, -4.311), Vector3(-2.33, 1.014, -4.494), 22.0],
+	"toastdetail": [Vector3(-2.277, 1.148, -4.474), Vector3(-2.311, 1.099, -4.541), 23.0],
+	"nearpot": [Vector3(13.17, 1.45, 33.21), Vector3(12.962, 1.595, 34.621), 54.0],
+	"vacfloor": [Vector3(-0.748, 0.041, -2.734), Vector3(0.02, 0.087, -2.885), 31.0],
+	"vacbristles": [Vector3(-0.604, 0.306, -2.766), Vector3(-0.489, 0.102, -2.78), 41.0],
+	"drivebelt": [Vector3(-0.162, 0.297, -2.87), Vector3(-0.267, 0.101, -2.885), 36.0],
+	"vacrage": [Vector3(-0.369, 0.107, -2.762), Vector3(-0.136, 0.072, -2.837), 26.0],
+	"vacbadge": [Vector3(-0.126, 0.205, -2.8), Vector3(0.19, 0.158, -2.886), 27.0],
+	"toasting": [Vector3(-2.092, 1.293, -4.32), Vector3(-2.323, 1.027, -4.571), 39.0],
+	"toastknob": [Vector3(-2.056, 0.975, -4.55), Vector3(-2.184, 0.982, -4.544), 26.0],
+	"toastedge": [Vector3(-2.405, 1.167, -4.43), Vector3(-2.357, 1.085, -4.54), 27.0],
+	"toastcoil": [Vector3(-2.327, 1.26, -4.546), Vector3(-2.336, 1.068, -4.543), 23.0],
+	"throughpane": [Vector3(11.134, 1.571, 32.78), Vector3(10.851, 1.58, 34.202), 53.0],
+	"parlour": [Vector3(11.89, 1.287, 33.207), Vector3(10.851, 1.58, 34.202), 57.0],
+	"upstairs": [Vector3(9.435, 3.46, 31.12), Vector3(10.851, 4.154, 34.202), 53.0],
+	"eveningwalk": [Vector3(8.213, 0.309, 30.39), Vector3(9.538, 1.61, 33.877), 58.0],
+	"clapdoor": [Vector3(-17.505, 0.307, 27.461), Vector3(-16.855, 1.167, 30.093), 55.0],
+	"doorkey": [Vector3(-16.988, 1.047, 29.476), Vector3(-17.263, 0.987, 30.135), 33.0],
+	"transom": [Vector3(-16.896, 1.437, 29.017), Vector3(-16.855, 1.647, 30.088), 47.0],
+	"bellglow": [Vector3(-17.207, 1.637, 29.57), Vector3(-17.611, 1.747, 30.167), 39.0],
+	"stormpane": [Vector3(-18.431, 0.777, 28.562), Vector3(-19.313, 1.443, 30.555), 52.0],
+	"shutter": [Vector3(-20.609, 1.197, 29.932), Vector3(-20.012, 1.307, 30.616), 35.0],
+	"stoolsnow": [Vector3(-18.492, 1.007, 29.562), Vector3(-18.923, 0.707, 30.436), 34.0],
+	"berrypost": [Vector3(-15.37, 0.495, 24.257), Vector3(-15.658, 0.63, 24.896), 36.0],
+	"slotlock": [Vector3(-15.941, 0.634, 24.661), Vector3(-15.763, 0.593, 24.913), 30.0],
+	"tealmail": [Vector3(7.313, 0.507, 28.054), Vector3(7.652, 0.713, 28.848), 32.0],
+	"brickdoor": [Vector3(9.848, 0.41, 31.152), Vector3(8.7, 1.275, 33.644), 56.0],
+	"brickpane": [Vector3(10.34, 1.19, 32.394), Vector3(10.851, 1.6, 34.202), 50.0],
+	"vacpaw": [Vector3(-0.59, 0.174, -3.1), Vector3(0.02, 0.088, -2.885), 32.0],
+	"vacsmile": [Vector3(-0.405, 0.08, -2.887), Vector3(-0.145, 0.069, -2.885), 28.0],
+	"vaciris": [Vector3(-0.275, 0.103, -2.991), Vector3(-0.146, 0.072, -2.931), 24.0],
+	"vacservice": [Vector3(-0.24, 0.461, -2.997), Vector3(0.02, 0.097, -2.885), 38.0],
+	"vacswitch": [Vector3(-0.139, 0.231, -2.904), Vector3(-0.04, 0.106, -2.885), 24.0],
+	"lidar": [Vector3(0.018, 0.182, -2.698), Vector3(0.075, 0.113, -2.885), 26.0],
+	"vacbrush": [Vector3(-0.268, 0.035, -3.124), Vector3(-0.111, 0.022, -3.028), 24.0],
+	"vacflank": [Vector3(-0.056, 0.058, -2.467), Vector3(0.059, 0.065, -2.734), 24.0],
+	"dockside": [Vector3(0.148, 0.08, -2.5), Vector3(0.165, 0.082, -2.875), 29.0],
+	"vacbottom": [Vector3(-0.527, 0.548, -2.758), Vector3(-0.385, 0.102, -2.885), 52.0],
+	"vacroller": [Vector3(-0.51, 0.3, -2.88), Vector3(-0.413, 0.1, -2.885), 34.0],
+	"dockpad": [Vector3(-0.256, 0.205, -2.984), Vector3(0.18, 0.087, -2.885), 35.0],
+	"toasterpaw": [Vector3(-1.928, 0.953, -4.259), Vector3(-2.31, 0.993, -4.563), 38.0],
+	"mintfront": [Vector3(-2.486, 1.058, -4.105), Vector3(-2.33, 1.006, -4.575), 37.0],
+	"browning": [Vector3(-2.034, 1.016, -4.484), Vector3(-2.184, 0.984, -4.553), 30.0],
+	"toastlever": [Vector3(-2.048, 1.097, -4.673), Vector3(-2.183, 1.032, -4.607), 28.0],
+	"leverdown": [Vector3(-2.017, 0.98, -4.676), Vector3(-2.183, 0.987, -4.607), 30.0],
+	"toastslots": [Vector3(-2.341, 1.401, -4.514), Vector3(-2.33, 1.086, -4.575), 34.0],
+	"crust": [Vector3(-2.28, 1.177, -4.394), Vector3(-2.33, 1.097, -4.542), 26.0],
+	"slotend": [Vector3(-2.085, 1.221, -4.477), Vector3(-2.262, 1.083, -4.557), 30.0],
+	"elements": [Vector3(-2.477, 1.313, -4.46), Vector3(-2.33, 1.083, -4.576), 35.0],
+	"crumbtray": [Vector3(-2.239, 0.938, -4.285), Vector3(-2.33, 0.942, -4.49), 26.0],
+	"toasterfeet": [Vector3(-2.064, 0.931, -4.395), Vector3(-2.205, 0.932, -4.521), 25.0],
+	"plugboot": [Vector3(-2.17, 1.012, -4.822), Vector3(-2.31, 0.94, -4.658), 29.0],
+	"aftertoast": [Vector3(-2.341, 1.401, -4.514), Vector3(-2.33, 1.086, -4.575), 34.0],
+	"vacwheel": [Vector3(-0.46, 0.28, -3.11), Vector3(-0.352, 0.102, -3), 29.0],
+	"vacdawn": [Vector3(-0.92, 0.22, -2.711), Vector3(0.033, 0.151, -2.899), 43.0],
+	"roomlight": [Vector3(-19.491, 1.451, 29.274), Vector3(-19.231, 1.46, 30.48), 39.0],
+	"snowstep": [Vector3(-16.1, 0.41, 28.266), Vector3(-16.821, 0.262, 29.57), 41.0],
+	"morningmail": [Vector3(-16.356, 0.06, 23.359), Vector3(-15.76, 0.57, 25.05), 43.0],
 	"spoonrack": [Vector3(-3.67, 1.039, -4.126), Vector3(-3.574, 0.785, -4.216), 30.0],
 	"firesidefir": [Vector3(-1.987, 1.218, 2.461), Vector3(-0.36, 1.065, 3.9), 63.0],
 	"glasshouse": [Vector3(-0.579, 0.684, 3.442), Vector3(-0.509, 0.681, 3.592), 26.0],
@@ -1135,6 +1197,11 @@ func _check_glow(id: StringName, mesh: String, strength: float) -> void:
 
 func _check_room_lights(views: PackedStringArray) -> void:
 	var h := float(World.clock.hour)
+	if views.has("brickpane"):
+		var garden := World.house.garden as Garden
+		var share := float(garden._window_mat.get_shader_parameter(&"lights"))
+		if h >= 8.0 and h <= 16.2: expect(is_zero_approx(share), "neighbour windows reflect the daytime sky")
+		if h > 16.2 and h <= 22.0: expect(is_equal_approx(share, 0.62), "neighbours keep their evening lights")
 	if views.has("drumtop"):
 		for key: StringName in Plan.CEILING_LAMPS:
 			var id := StringName("ceiling_" + key)
@@ -1399,7 +1466,51 @@ func _check_drawers() -> void:
 		expect(is_equal_approx(leaf.travel, 0.40) and is_zero_approx(leaf.amount), "drawer %s starts shut with its 40 cm travel" % id)
 
 
+func _check_charger() -> void:
+	var bot := RobotVac.now
+	var dock := get_tree().get_first_node_in_group(&"vacuum_dock") as Node3D
+	var p := bot.to_global(Vector3(0.031, RobotVac.HIGH, 0.0))
+	var hit := World.ray(p + Vector3.UP * 0.05, p - Vector3.UP * 0.05, World.L_FURNITURE)
+	expect(hit.get("collider") == bot and p.distance_to(hit.position) < 0.001, "the rider still lands on the lid")
+	var base: Array[MeshInstance3D] = [dock.get_node("EmptyChargingDock") as MeshInstance3D]
+	var shoes: Array[MeshInstance3D] = [bot._look.get_node("Button") as MeshInstance3D]
+	var shadow := bot._look.get_node("RobotShadow") as MeshInstance3D
+	expect(shadow.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, "the robot carries its shadow hull")
+	for s: float in [-1.0, 1.0]:
+		var pad := dock.to_global(Vector3(-0.030, 0.0195, 0.067 * s))
+		var tol := Vector3.UP * 0.0002
+		expect(_casts(base, pad - tol, pad + tol, 1000.0), "brass contact at the charging height")
+		expect(_casts(shoes, pad - tol, pad + tol, 1000.0), "the matching shoe touches the pad")
+
+
+func _check_toaster() -> void:
+	var t := Toaster.now
+	var top := t.to_global(Vector3(0, 0.168, 0))
+	var hit := World.ray(top + Vector3.UP * 0.044, top - Vector3.UP * 0.032, World.L_FURNITURE)
+	expect(hit.get("collider") == t and top.distance_to(hit.position) < 0.001, "the toaster keeps its landing surface")
+	var shell: Array[MeshInstance3D] = [t.get_node("Housing") as MeshInstance3D]
+	var bread := t._slices.get_node("Slices") as MeshInstance3D
+	for z: float in [-0.033, 0.033]:
+		var opening := t.to_global(Vector3(0.003, Toaster.TOP, z))
+		var centre := opening - Vector3.UP * 0.097
+		expect(not _casts(shell, opening + Vector3.UP * 0.01, centre, 1000.0), "each slot is open to the lower rack")
+		expect(_casts(shell, opening, opening - Vector3.UP * 0.11, 1000.0), "the slot ends inside the appliance")
+		var lo := INF
+		var hi := -INF
+		var width := 0.0
+		for point in bread.mesh.get_faces():
+			if point.z * z <= 0.0: continue
+			width = maxf(width, absf(point.z - z))
+			lo = minf(lo, point.y)
+			hi = maxf(hi, point.y)
+		expect(width > 0.0 and width + 0.00072 < 0.00905, "the slice clears both shaking guards")
+		expect(lo - 0.052 > 0.063 and hi - 0.052 < Toaster.TOP and hi > Toaster.TOP, "the carriage lowers into the well")
+	expect(t._glow.get_aabb().end.y < Toaster.TOP and t._lamp.omni_range < t._lamp.position.y, "the coils sit below the rim and the lamp stops above the counter")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("vacpaw"): _check_charger()
+	if views.has("toasterpaw"): _check_toaster()
 	if views.has("firroom"): _check_fir()
 	if views.has("silvertray"): _check_drawers()
 	if views.has("pawrail"): _check_pickets()
@@ -1566,12 +1677,18 @@ func _position_leaf(path: String, raised: bool) -> void:
 
 ## Check the triangles the lamps see, independent of the physics shapes.
 ## Limit GPU readback to --geometry and to cells crossing the short segment.
-func _casts(cells: Array[MeshInstance3D], a: Vector3, b: Vector3) -> bool:
+func _casts(cells: Array[MeshInstance3D], a: Vector3, b: Vector3, units := 1.0) -> bool:
 	for cell in cells:
 		var start := cell.to_local(a)
 		var end := cell.to_local(b)
 		if cell.get_aabb().intersects_segment(start, end) == null: continue
 		var points := cell.mesh.get_faces()
+		# Use millimetres for short contacts so the intersection determinant
+		# of the smallest triangles stays above the engine's epsilon.
+		if units != 1.0:
+			start *= units
+			end *= units
+			points = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * units), Vector3.ZERO) * points
 		for i in range(0, points.size(), 3):
 			if Geometry3D.segment_intersects_triangle(start, end, points[i], points[i + 1], points[i + 2]) != null:
 				return true
@@ -1704,11 +1821,15 @@ func _detail_cost(root: Node, title: String) -> void:
 
 
 func _geometry() -> void:
+	var dock := get_tree().get_first_node_in_group(&"vacuum_dock") as Node3D
+	if dock: _detail_cost(dock, "Dock")
+	if RobotVac.now: _detail_cost(RobotVac.now, "RobotVac")
+	if Toaster.now: _detail_cost(Toaster.now, "Toaster")
 	if FirTree.now: _detail_cost(FirTree.now, "FirTree")
 	for id in ["Left", "0", "1", "2", "Mid", "Right"]:
 		_detail_cost(World.house.get_node("Kitchen/North/Drawer" + id), "Drawer" + id)
 	for part in World.house.garden.get_children():
-		if String(part.name).begins_with("Fence") or part.name in [&"Rails", &"Posts", &"Pickets", &"PicketSnow", &"Neighbours"]:
+		if String(part.name).begins_with("Fence") or String(part.name).begins_with("Neighbour") or part.name in [&"Rails", &"Posts", &"Pickets", &"PicketSnow"]:
 			_detail_cost(part, String(part.name))
 	var door: Door = World.house.doors[&"front"]
 	var leaf: Array[MeshInstance3D] = [door.get_node("Leaf") as MeshInstance3D]
@@ -1815,6 +1936,19 @@ func _tread_sample(rug: LivingRug, aged: bool) -> void:
 	rug._tread_tex.update(rug._tread)
 
 
+## A silent inspection pose with the live lever and bread carriage. Pausing
+## them here avoids firing toast across the room during other comparisons.
+func _toast_pose(down: bool, empty := false) -> void:
+	var t := Toaster.now
+	t._lever.position.y = -0.052 if down else 0.0
+	t._slices.position.y = t._lever.position.y
+	t._slices.visible = not empty
+	t._glow.visible = down
+	t._lamp.visible = down
+	t._lamp.light_energy = Toaster.HEAT_LIGHT * 0.8 if down else 1.0
+	t._glow.set_instance_shader_parameter(&"on", 0.8 if down else 1.0)
+
+
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
 	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
@@ -1838,6 +1972,18 @@ func go() -> void:
 				expect(false, "unknown view " + id)
 				continue
 			var v: Array = VIEWS[id]
+			var toast := id in ["leverdown", "elements", "aftertoast", "toasting", "toastcoil"]
+			if toast: _toast_pose(id != "aftertoast", id == "aftertoast")
+			var lift := id in ["vacbottom", "vacroller", "vacwheel", "dockpad", "dockfull", "vacbristles", "drivebelt"]
+			var alert := id in ["vacrage", "alertpair"]
+			var parked := Transform3D.IDENTITY
+			if alert:
+				for iris in RobotVac.now._iris: iris.show()
+			if lift:
+				# Turn the shell over on the tiles. Leave the ride and collider on the pad.
+				parked = RobotVac.now._look.transform
+				RobotVac.now._look.transform = Transform3D(Basis(Vector3.BACK, PI), Vector3(0, 0.093, -0.405))
+				RobotVac.now._look.visible = id not in ["dockpad", "dockfull"]
 			var path: String = OPEN_DOORS.get(id, "")
 			if not path.is_empty(): await _appliance(path, true)
 			var original := {}
@@ -1880,6 +2026,12 @@ func go() -> void:
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
+			if toast: _toast_pose(false)
+			if alert:
+				for iris in RobotVac.now._iris: iris.hide()
+			if lift:
+				RobotVac.now._look.transform = parked
+				RobotVac.now._look.show()
 			for row in hidden_ice: row.show()
 			if rug:
 				rug._tread.copy_from(unmarked)

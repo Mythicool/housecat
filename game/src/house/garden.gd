@@ -1109,6 +1109,7 @@ func _neighbours(ground: ShaderMaterial, axis: PackedFloat32Array) -> void:
 		k.tint = Color.WHITE
 		for f: float in [-1.0, 1.0]:
 			var face := base * Kit.put(0, 0, f * s.z * 0.5, 180 if f < 0 else 0)
+			var street := face.basis.z.dot(-base.origin) > 0.0
 			# Keep the original order of the fourteen randomly lit rooms.
 			# Additional panes use stable colours so the forest stays put.
 			for y: float in [1.55, 4.15]:
@@ -1116,8 +1117,8 @@ func _neighbours(ground: ShaderMaterial, axis: PackedFloat32Array) -> void:
 					var x := (w - 1.5) * s.x / 4.4 * f
 					if y < 2.0 and w == 1:
 						k.frame = face * Kit.put(x, 0, 0)
-						_entry(k, accent, white, snow, paint, true, axis)
-						if face.basis.z.dot(-base.origin) > 0.0:
+						_entry(k, accent, white, snow, paint, true, axis, street)
+						if street:
 							var gate: Vector2 = h[5]
 							var door_x := f * x
 							gates.append(Vector4(door_x + f * gate.x, f * (s.z * 0.5 + gate.y), door_x, f))
@@ -1125,18 +1126,15 @@ func _neighbours(ground: ShaderMaterial, axis: PackedFloat32Array) -> void:
 						continue
 					k.frame = face * Kit.put(x, minf(y, s.y - 1.1), 0)
 					var id := Color(_rng.randf(), _rng.randf(), _rng.randf())
-					_casement(k, id, white, snow, paint)
+					_casement(k, id, white, snow, paint, street and y < 2.0)
 					if w in [0, 3] and i % 2 == 1:
-						k.tint = accent
-						for side: float in [-1.0, 1.0]:
-							k.box(Vector3(0.25, 1.51, 0.08), Vector3(side * 0.82, 0, 0.04), paint, 0.0)
-						k.tint = Color.WHITE
+						_shutters(k, accent, paint, street and y < 2.0)
 			# A boot-room door and a window look out over the fence.
 			var low := base * Kit.put(wing.x, 0, wing.z + f * WING_SIZE.z * 0.5, 180 if f < 0 else 0)
 			k.frame = low * Kit.put(0.94 * end, 0, 0)
 			_entry(k, accent, white, snow, paint, false, axis)
 			k.frame = low * Kit.put(-0.94 * end, 1.46, 0)
-			_casement(k, Color(i * 0.14, 0.56 + f * 0.3, 0.63), white, snow, paint)
+			_casement(k, Color(i * 0.14, 0.56 + f * 0.3, 0.63), white, snow, paint, street)
 			# On the extension side its roof abuts the main gable. Only the
 			# high vent is clear there. The opposite end has two storeys.
 			var gable := base * Kit.put(f * s.x * 0.5, 0, 0, f * 90)
@@ -1173,31 +1171,184 @@ func _glazing(k: Kit, at: Vector3, w: float, h: float, id: Color) -> void:
 	k.shift = was
 
 
-func _casement(k: Kit, id: Color, white: Material, snow: Material, paint: Material) -> void:
-	k.tint = Color("4b5151")
-	k.box(Vector3(1.20, 1.52, 0.04), Vector3.ZERO, paint, 0.0)
+func _casement(k: Kit, id: Color, white: Material, snow: Material, paint: Material, street := false) -> void:
 	_glazing(k, Vector3(0, 0, 0.027), 1.08, 1.40, id)
-	for x: float in [-0.61, 0.61]:
-		k.box(Vector3(0.096, 1.51, 0.15), Vector3(x, 0, 0.056), white, 0.0)
-	k.box(Vector3(1.36, 0.12, 0.17), Vector3(0, 0.80, 0.065), white, 0.0)
-	k.box(Vector3(1.43, 0.11, 0.26), Vector3(0, -0.80, 0.11), white, 0.0)
-	k.box(Vector3(1.39, 0.065, 0.14), Vector3(0, -0.718, 0.18), snow, 0.0)
+	# One folded section from the clapboards to the glazing putty. The
+	# narrow darker return keeps a readable shadow line in overcast light.
+	k.tint = Color("e1ded5")
+	var surround := [Vector3(0.54, -0.75, 0), Vector3(0.54, 0.70, 0),
+			Vector3(-0.54, 0.70, 0), Vector3(-0.54, -0.75, 0)]
+	k.trim([[0.120, -0.009], [0.120, 0.118], [0.107, 0.133], [0.046, 0.133],
+			[0.032, 0.073], [-0.007, 0.063], [-0.007, 0.022]], surround, Vector3.BACK, paint, false, 0.0)
+	var buf: Kit.Buf = k._bufs[paint]
+	var first := buf.c.size() - 56
+	for j in range(first, first + 42, 14):
+		for i in range(8, 12): buf.c[j + i] = Color("bcbcb2")
+		for i in range(12, 14): buf.c[j + i] = Color("565e5d")
+	k.tint = Color("bbbdb5")
+	k.quad(Vector3(-0.54, -0.690, 0.020), Vector3(0.54, -0.690, 0.020),
+			Vector3(0.54, -0.693, 0.061), Vector3(-0.54, -0.693, 0.061), paint)
+	k.quad(Vector3(-0.54, -0.693, 0.061), Vector3(0.54, -0.693, 0.061),
+			Vector3(0.54, -0.750, 0.085), Vector3(-0.54, -0.750, 0.085), paint)
+	k.tint = Color.WHITE
+	if not street:
+		k.box(Vector3(1.43, 0.11, 0.26), Vector3(0, -0.80, 0.11), white, 0.0)
+		k.box(Vector3(1.39, 0.065, 0.14), Vector3(0, -0.718, 0.18), snow, 0.0)
+		return
+	# Raised bars on the near windows register with the painted bars at
+	# u = 0.50 and v = 0.44 on the rest of the house.
+	k.tint = Color("92958b")
+	k.box(Vector3(0.043, 1.39, 0.027), Vector3(0, 0, 0.040), paint, 0.0)
+	k.box(Vector3(1.08, 0.045, 0.033), Vector3(0, 0.084, 0.042), paint, 0.0)
+	k.tint = Color("d2ccc0")
+	k.trim([[-0.010, -0.852], [0.171, -0.852], [0.187, -0.825], [0.234, -0.818],
+			[0.241, -0.771], [0.230, -0.760], [-0.008, -0.732]],
+			[Vector3(-0.716, 0, 0), Vector3(0.716, 0, 0)], Vector3.UP, paint, false, 0.0)
+	k.tint = Color.WHITE
+	var phase := k.frame.origin.x * 8.7 + k.frame.origin.z
+	# Let the drift end on the sloping top before the bevel. A stray
+	# vertex on the bevel leaves a bright notch in the leading edge.
+	k.sheet(7, 4, func(u: float, v: float) -> Vector3:
+		var x := 2.0 * u - 1.0
+		var z := 0.041 + v * (0.169 - 0.025 * x * x + 0.012 * sin(x * 7.0 + phase))
+		var depth := 0.073 + 0.012 * sin(x * 4.0 + phase) + 0.007 * cos(x * 13.0)
+		var drift := depth * sin(v * PI) * pow(1.0 - x * x, 0.52)
+		return Vector3(0.701 * x, -0.742 - 0.114 * z + drift, z), Kit.HERE, snow)
 
 
-func _entry(k: Kit, accent: Color, white: Material, snow: Material, paint: Material, porch: bool, axis: PackedFloat32Array) -> void:
+static func _shutters(k: Kit, accent: Color, paint: Material, street: bool) -> void:
+	for side: float in [-1.0, 1.0]:
+		var x := side * 0.82
+		k.tint = accent
+		k.box(Vector3(0.25, 1.48, 0.08), Vector3(x, 0, 0.039), paint, 0.0)
+		if not street: continue
+		# Sawtooth section of the louvres, set into the outer stiles.
+		var slats := [[0.076, -0.655]]
+		for j in 10:
+			var y := j * 0.13 - 0.65
+			slats.append([0.108, y])
+			slats.append([0.084, y + 0.122])
+		slats.append([0.076, 0.65])
+		k.tint = accent.lightened(0.052)
+		k.trim(slats, [Vector3(x - 0.084, 0, 0), Vector3(x + 0.084, 0, 0)], Vector3.UP, paint, false, 0.0)
+		var buf: Kit.Buf = k._bufs[paint]
+		# Shade the small returns between slats on these shadowless houses.
+		for j in range(buf.c.size() - 84, buf.c.size() - 44, 4):
+			buf.c[j] = accent.darkened(0.29)
+			buf.c[j + 1] = buf.c[j]
+		for y: float in [-0.56, 0.56]:
+			k.tint = Color("343937")
+			k.box(Vector3(0.138, 0.035, 0.041), Vector3(side * 0.698, y, 0.097), paint, 0.0)
+			k.tint = Color("9d855e")
+			k.lathe([[0, -0.019], [0.014, -0.019], [0.014, 0.019], [0, 0.023]],
+					Vector3(side * 0.684, y, 0.119), paint, 0.0, 6)
+	k.tint = Color.WHITE
+
+
+## Mortised panel frames, with their perimeter running anticlockwise.
+static func _surround(k: Kit, centre: Vector3, size: Vector2, paint: Material) -> void:
+	var x := Vector3.RIGHT * size.x * 0.5
+	var y := Vector3.UP * size.y * 0.5
+	k.trim([[0.020, -0.003], [0.020, 0.011], [0.013, 0.020], [0.004, 0.020], [-0.007, 0.004]],
+			[centre - x - y, centre + x - y, centre + x + y, centre - x + y], Vector3.BACK, paint, true, 0.0)
+
+
+static func _door_lock(k: Kit, paint: Material, lever: bool) -> void:
+	# Backplate and escutcheon. The top boss carries either a turned
+	# brass knob or the brownstone's downturned lever.
+	var x := 0.423
+	k.tint = Color("916b3e")
+	k.extrude([[-0.034, -0.083], [0, -0.103], [0.034, -0.083], [0.034, 0.089],
+			[0, 0.110], [-0.034, 0.089]], 0.013, Vector3(x, 1.050, 0.145), paint, 0.002)
+	k.tint = Color("d4ad70")
+	k.lathe([[0.019, -0.002], [0.018, 0.004], [0, 0.005]], Kit.put(x, 1.007, 0.151, 0, 90), paint, 0.0, 12)
+	k.tint = Color("322925")
+	k.lathe([[0.005, 0], [0, 0.001]], Kit.put(x, 1.011, 0.156, 0, 90), paint, 0.0, 7)
+	k.quad(Vector3(x - 0.002, 1.010, 0.157), Vector3(x + 0.002, 1.010, 0.157),
+			Vector3(x + 0.004, 0.997, 0.157), Vector3(x - 0.004, 0.997, 0.157), paint)
+	k.tint = Color("cda566")
+	var at := Kit.put(x, 1.093, 0.151, 0, 90)
+	k.lathe([[0.031, -0.002], [0.030, 0.007], [0.017, 0.012], [0.013, 0.040]], at, paint, 0.0, 10)
+	if lever:
+		k.extrude([[-0.134, -0.027], [-0.124, -0.038], [-0.100, -0.017], [0.013, -0.013],
+				[0.013, 0.014], [-0.107, 0.010]], 0.026, Vector3(x, 1.093, 0.198), paint, 0.004)
+	else:
+		k.lathe([[0.011, 0.033], [0.031, 0.045], [0.036, 0.060], [0.031, 0.075],
+				[0.019, 0.082], [0, 0.086]], at, paint, 0.0, 18)
+	for y: float in [0.964, 1.142]:
+		k.lathe([[0.004, -0.001], [0, 0.002]], Kit.put(x, y, 0.151, 0, 90), paint, 0.0, 6)
+
+
+static func _street_door(k: Kit, accent: Color, paint: Material) -> void:
+	# A stepped stop wraps the head and both jambs. The leaf and
+	# weatherboard sit just above the snowy top step.
+	k.tint = Color("403b35")
+	k.quad(Vector3(-0.507, 2.14, 0.133), Vector3(0.507, 2.14, 0.133),
+			Vector3(0.507, 0.244, 0.133), Vector3(-0.507, 0.244, 0.133), paint)
+	k.tint = Color("d5cfc3")
+	k.trim([[0.086, 0.119], [0.086, 0.152], [0.067, 0.161], [0.018, 0.161],
+			[0, 0.149], [0, 0.127]], [Vector3(0.502, 0.248, 0), Vector3(0.502, 2.137, 0),
+			Vector3(-0.502, 2.137, 0), Vector3(-0.502, 0.248, 0)], Vector3.BACK, paint, false, 0.0)
+	k.tint = accent.darkened(0.25)
+	k.trim([[0.135, 0.260], [0.186, 0.260], [0.186, 0.286], [0.135, 0.319]],
+			[Vector3(-0.486, 0, 0), Vector3(0.486, 0, 0)], Vector3.UP, paint, false, 0.0)
+	var lever := accent.r > accent.g
+	for x: float in [-0.200, 0.200]:
+		k.tint = accent.lightened(0.050)
+		k.quad(Vector3(x - 0.151, 1.104, 0.146), Vector3(x + 0.151, 1.104, 0.146),
+				Vector3(x + 0.151, 0.360, 0.146), Vector3(x - 0.151, 0.360, 0.146), paint)
+		k.tint = accent.lightened(0.13)
+		_surround(k, Vector3(x, 0.732, 0.140), Vector2(0.30, 0.74), paint)
+	k.tint = accent.lightened(0.15)
+	_surround(k, Vector3(0, 1.64, 0.14), Vector2(0.71, 0.71), paint)
+	k.tint = accent.lightened(0.04)
+	k.box(Vector3(0.029, 0.70, 0.016), Vector3(0, 1.64, 0.156), paint, 0.0)
+	k.box(Vector3(0.70, 0.023, 0.019), Vector3(0, 1.6826, 0.158), paint, 0.0)
+	k.tint = Color("4b3d2c")
+	k.box(Vector3(0.355, 0.075, 0.021), Vector3(0, 1.210, 0.149), paint, 0.0)
+	k.tint = Color("c5a06b")
+	k.trim([[0.157, 1.184], [0.181, 1.184], [0.164, 1.235], [0.156, 1.235]],
+			[Vector3(-0.167, 0, 0), Vector3(0.167, 0, 0)], Vector3.UP, paint, false, 0.0)
+	_door_lock(k, paint, lever)
+
+
+static func _lantern(k: Kit, paint: Material) -> void:
+	# Folded canopy with an overhanging lip, a brass sill and corner posts.
+	var path := [Vector3(0.64, 0, 0.210), Vector3(0.88, 0, 0.210),
+			Vector3(0.88, 0, 0.005), Vector3(0.64, 0, 0.005)]
+	k.tint = Color("3b4342")
+	k.trim([[-0.009, 1.978], [0.024, 1.978], [0.024, 1.992], [-0.055, 2.059],
+			[-0.055, 2.067]], path, Vector3.UP, paint, true, 0.0)
+	k.box(Vector3(0.138, 0.015, 0.103), Vector3(0.76, 2.066, 0.1075), paint, 0.0)
+	k.tint = Color("a7895d")
+	k.trim([[-0.010, 1.657], [0.009, 1.673], [0.009, 1.690], [-0.011, 1.690]],
+			path, Vector3.UP, paint, true, 0.0)
+	for x: float in [0.657, 0.863]:
+		k.box(Vector3(0.017, 0.300, 0.019), Vector3(x, 1.834, 0.214), paint, 0.0)
+	k.tint = Color("303a39")
+	k.box(Vector3(0.203, 0.009, 0.011), Vector3(0.76, 1.91, 0.219), paint, 0.0)
+	k.tint = Color.WHITE
+
+
+func _entry(k: Kit, accent: Color, white: Material, snow: Material, paint: Material, porch: bool, axis: PackedFloat32Array, street := false) -> void:
 	k.box(Vector3(1.22, 2.24, 0.16), Vector3(0, 1.12, 0.05), white, 0.0)
 	k.tint = accent
 	k.box(Vector3(0.99, 2.13, 0.12), Vector3(0, 1.065, 0.08), paint, 0.0)
-	k.tint = accent.lightened(0.09)
-	for x: float in [-0.21, 0.21]:
-		k.box(Vector3(0.32, 0.78, 0.04), Vector3(x, 0.73, 0.15), paint, 0.0)
-	k.tint = Color("bc9358")
-	k.box(Vector3(0.08, 0.15, 0.105), Vector3(0.42, 1.05, 0.18), paint, 0.0)
-	if porch: k.box(Vector3(0.36, 0.063, 0.052), Vector3(0, 1.21, 0.15), paint, 0.0)
-	_glazing(k, Vector3(0, 1.64, 0.15), 0.71, 0.71, Color(accent.r, accent.g, 0.12 if porch else 0.73))
+	if street:
+		_street_door(k, accent, paint)
+	else:
+		k.tint = accent.lightened(0.09)
+		for x: float in [-0.21, 0.21]:
+			k.box(Vector3(0.32, 0.78, 0.04), Vector3(x, 0.73, 0.15), paint, 0.0)
+		k.tint = Color("bc9358")
+		k.lathe([[0.029, 0], [0.036, 0.050], [0, 0.069]], Kit.put(0.42, 1.05, 0.138, 0, 90), paint, 0.0, 6)
+		if porch: k.box(Vector3(0.36, 0.063, 0.052), Vector3(0, 1.21, 0.15), paint, 0.0)
+	# Alpha identifies pressed door glass. RGB still picks the room's light.
+	_glazing(k, Vector3(0, 1.64, 0.15), 0.71, 0.71, Color(accent.r, accent.g, 0.12 if porch else 0.73, 0.5))
 	k.tint = Color("283236")
 	k.box(Vector3(0.245, 0.34, 0.22), Vector3(0.76, 1.83, 0.10), paint, 0.0)
 	_glazing(k, Vector3(0.76, 1.83, 0.217), 0.18, 0.245, Color.BLACK)
+	if street: _lantern(k, paint)
 	# Stone courses are keyed into the ground, with a projecting snowy nose.
 	var level := _snow_level(axis, k.frame * Vector3(0, 0, 1.35)) - k.frame.origin.y
 	var drop := 0.25 - level
@@ -1280,6 +1431,7 @@ static func _front_walk(k: Kit, axis: PackedFloat32Array, gate: Vector2, accent:
 ## An enamel door in a rolled frame with a hinged brass rain flap.
 static func _letterbox(k: Kit, a: Vector3, offset: float, snow: Material, paint: Material) -> void:
 	var enamel := Color("913c32") if offset < 0.0 else Color("345857")
+	if absf(offset) < 1.0: enamel = enamel.lerp(Color("373e50"), 0.40)
 	k.tint = enamel.darkened(0.25)
 	k.extrude(Kit.round_rect(0.40, 0.34, 0.034, 2), 0.20, a + Vector3(0, 0.83, 0.18), paint, 0.010)
 	k.tint = enamel
@@ -1288,20 +1440,60 @@ static func _letterbox(k: Kit, a: Vector3, offset: float, snow: Material, paint:
 	k.box(Vector3(0.292, 0.058, 0.016), a + Vector3(0, 0.89, 0.301), paint, 0.0)
 	k.tint = Color("c39962")
 	k.extrude(Kit.round_rect(0.318, 0.049, 0.0), 0.016, Kit.put(a.x, a.y + 0.916, a.z + 0.320, 0, -47), paint, 0.004)
+	k.tint = Color("82633c")
+	k.tube([a + Vector3(-0.149, 0.931, 0.301), a + Vector3(0.149, 0.931, 0.301)],
+			0.0075, Kit.HERE, paint, false, 0, 7)
+	k.tint = Color("bc965a")
+	k.box(Vector3(0.302, 0.006, 0.017), a + Vector3(0, 0.860, 0.301), paint, 0.0)
+	if offset < -1.0: _holiday_post(k, a, paint)
+	k.tint = Color("bb935d")
 	k.box(Vector3(0.151, 0.069, 0.010), a + Vector3(0, 0.773, 0.303), paint, 0.0)
 	k.tint = Color("eee1c5")
 	k.box(Vector3(0.128, 0.048, 0.004), a + Vector3(0, 0.773, 0.309), paint, 0.0)
 	k.tint = Color("926739")
+	var tab := a + Vector3(0, 0.773, 0.312)
+	k.quad(tab + Vector3(-0.061, 0.022, 0), tab + Vector3(0, -0.005, 0),
+			tab + Vector3(0, -0.010, 0), tab + Vector3(-0.061, 0.017, 0), paint)
+	k.quad(tab + Vector3(0, -0.005, 0), tab + Vector3(0.061, 0.022, 0),
+			tab + Vector3(0.061, 0.017, 0), tab + Vector3(0, -0.010, 0), paint)
 	for side: float in [-1.0, 1.0]:
-		k.box(Vector3(0.067, 0.006, 0.003), Kit.put(a.x + side * 0.030, a.y + 0.779, a.z + 0.311, 0, 0, side * 27.0), paint, 0.0)
-	k.tint = Color("433735")
-	k.lathe([[0.018, 0.0], [0.018, 0.010], [0, 0.010]], Kit.put(a.x + 0.136, a.y + 0.777, a.z + 0.297, 0, 90), paint, 0.0, 8)
+		k.box(Vector3(0.045, 0.003, 0.002), Kit.put(a.x + side * 0.041, a.y + 0.762, a.z + 0.3115, 0, 0, -side * 25.0), paint, 0.0)
+		k.lathe([[0.0035, 0.0], [0, 0.0015]], Kit.put(a.x + side * 0.070, a.y + 0.773, a.z + 0.308, 0, 90), paint, 0.0, 6)
+	# Brass lock barrel, dark key slot and rolled hinge knuckles.
+	var lock := Kit.put(a.x + 0.136, a.y + 0.777, a.z + 0.297, 0, 90)
+	k.tint = Color("443831")
+	k.lathe([[0.022, 0], [0.022, 0.006], [0.017, 0.008]], lock, paint, 0.0, 12)
+	k.tint = Color("bd995f")
+	k.lathe([[0.018, 0.004], [0.018, 0.012], [0.015, 0.014], [0, 0.014]], lock, paint, 0.0, 12)
+	k.tint = Color("312721")
+	k.box(Vector3(0.004, 0.018, 0.002), lock * Kit.put(0, 0.014, 0, 0, 90, -8), paint, 0.0)
 	for y: float in [0.729, 0.902]:
-		k.box(Vector3(0.021, 0.062, 0.028), a + Vector3(-0.179, y, 0.287), paint, 0.0)
+		k.tint = Color("574537")
+		k.lathe([[0, -0.032], [0.012, -0.032], [0.012, 0.032], [0, 0.032]],
+				a + Vector3(-0.179, y, 0.294), paint, 0.0, 7)
+		k.tint = Color("af8753")
+		k.box(Vector3(0.029, 0.019, 0.010), a + Vector3(-0.164, y, 0.300), paint, 0.0)
 	k.tint = enamel
 	k.extrude(Kit.round_rect(0.438, 0.280, 0.012, 1), 0.035, Kit.put(a.x, a.y + 0.997, a.z + 0.202, 0, -90), paint, 0.005)
 	k.tint = Color.WHITE
 	_gate_drift(k, a + Vector3(0, 1.014, 0.202), 0.438, 0.280, snow)
+
+
+## A cream card with a red stamp slips under the flap at two houses.
+static func _holiday_post(k: Kit, a: Vector3, paint: Material) -> void:
+	var f := k.frame
+	k.frame = f * Kit.put(a.x - 0.024, a.y + 0.852, a.z + 0.316, 0, -23, -3)
+	k.tint = Color("f2e7d2")
+	k.box(Vector3(0.186, 0.063, 0.002), Vector3.ZERO, paint, 0.0)
+	k.tint = Color("a0322a")
+	k.quad(Vector3(-0.082, 0.009, 0.0015), Vector3(-0.057, 0.009, 0.0015),
+			Vector3(-0.057, -0.018, 0.0015), Vector3(-0.082, -0.018, 0.0015), paint)
+	k.tint = Color("52715f")
+	for i in 2:
+		var y := 0.002 - i * 0.012
+		k.quad(Vector3(-0.019, y, 0.0015), Vector3(0.062 - i * 0.021, y, 0.0015),
+				Vector3(0.062 - i * 0.021, y - 0.003, 0.0015), Vector3(-0.019, y - 0.003, 0.0015), paint)
+	k.frame = f
 
 
 ## Hang the gate folded back into its own lot, clear of the approach

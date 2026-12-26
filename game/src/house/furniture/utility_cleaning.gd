@@ -149,6 +149,16 @@ static func dock(root: Node3D) -> void:
 	# Leave the approach and the two contact centres under the robot clear.
 	var graphite := Color("42484a")
 	k.slab(Vector3(0.30, 0.016, 0.29), 0.025, Vector3(0, 0.008, 0), P.mat(k, &"plastic", P.DARK), 0.003)
+	# A shallow approach bevel rolls off the front of the mat. Keep its tip
+	# inside the station footprint and its top below the two tyre seats.
+	k.extrude([[0.140, 0.0003], [0.1645, 0.0003], [0.1645, 0.0028],
+			[0.146, 0.0145], [0.143, 0.0158], [0.140, 0.0158]], 0.266,
+			Kit.put(0, 0, 0, -90), P.mat(k, &"rubber", graphite), 0.0006)
+	for i in 2:
+		var p := Vector3(0, 0.0162, 0.091 + i * 0.011)
+		k.quad(p + Vector3(-0.011, 0, 0.004), p - Vector3.BACK * 0.004,
+				p + Vector3(0.011, 0, 0.004), p - Vector3.BACK * 0.0005,
+				P.mat(k, &"plastic", Color("8da6a2")))
 	k.extrude(Kit.round_rect(0.28, 0.20, 0.019), 0.052, Vector3(0, 0.115, -0.110),
 			P.mat(k, &"plastic", graphite), 0.003)
 	Kit.solid(root, Vector3(0.28, 0.20, 0.052), k.frame * Kit.put(0, 0.115, -0.110), &"plastic", Mats.color(&"plastic", P.DARK))
@@ -157,8 +167,15 @@ static func dock(root: Node3D) -> void:
 		var contact := s * 0.067
 		k.slab(Vector3(0.034, 0.002, 0.039), 0.005, Vector3(contact, 0.0165, 0.03), P.mat(k, &"rubber", graphite), 0.0004)
 		k.box(Vector3(0.024, 0.003, 0.027), Vector3(contact, 0.018, 0.03), P.mat(k, &"brass"), 0.001)
-		for i in 8:
+		# The robot shoes touch only the flat centre of each contact.
+		for end: float in [-1.0, 1.0]:
+			k.lathe([[0.00145, 0], [0.00105, 0.00025], [0, 0.00025]],
+					Vector3(contact, 0.01949, 0.03 + 0.011 * end), P.mat(k, &"brass", Color("bfa771")), 0, 8)
+		for i in 9:
 			k.box(Vector3(0.025, 0.001, 0.004), Vector3(s * 0.115, 0.0161, -0.043 + i * 0.020), P.mat(k, &"rubber", graphite), 0)
+		# Raised guide on the outer edge of each track, clear of the wheel.
+		k.extrude([[0.058, 0.0158], [0.135, 0.0158], [0.123, 0.0184],
+				[0.064, 0.0184]], 0.004, Kit.put(s * 0.135, 0, 0, -90), P.mat(k, &"rubber", graphite), 0.0004)
 	# A smoked receiver window with two directional eyes and a smaller centre diode.
 	k.extrude(Kit.round_rect(0.273, 0.103, 0.016), 0.006, Vector3(0, 0.160, -0.083),
 			P.mat(k, &"plastic", P.DARK), 0.0015)

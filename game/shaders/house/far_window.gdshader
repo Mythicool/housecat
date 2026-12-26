@@ -1,38 +1,173 @@
 shader_type spatial;
-// Windows of the neighbours. Some are lit in the evening. lights: share of the windows with light, set by the garden every hour.
+// Separate layers behind the glass give the neighbours some depth without
+// extra geometry, textures, lamps or a second pass through the windows.
 render_mode unshaded;
 uniform float lights = 0.0;
 global uniform vec3 sky_side;
 varying flat float id;
 varying flat float lantern;
+varying flat float pressed;
 
 void vertex() {
 	id = fract(sin(dot(vec3(COLOR.r * 91.0, COLOR.g * 47.0, COLOR.b * 13.0), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
 	lantern = step(dot(COLOR.rgb, COLOR.rgb), 0.00001);
+	pressed = 1.0 - step(0.75, COLOR.a);
+}
+
+float cover(float d, float aa) {
+	return 1.0 - smoothstep(-aa, aa, d);
+}
+
+float panel(vec2 p, vec2 half_size, float aa) {
+	vec2 d = abs(p) - half_size;
+	return cover(max(d.x, d.y), aa);
+}
+
+// A pleated shade with a copper foot, or a little pot of winter greenery.
+// These sit just behind the drapes. The pool of light falls on the far wall.
+vec3 still_life(vec3 wall, vec2 uv, vec2 ray, vec3 light, float aa, float seed, float lit) {
+	vec2 p = uv + ray * 0.26;
+	p.x -= mix(0.315, 0.685, step(0.5, fract(seed * 9.3)));
+	float pot = step(0.47, fract(seed * 5.8));
+	p.y -= 0.84 + 0.10 * fract(seed * 22.8);
+	vec3 dark = light * 0.053;
+	vec3 col = mix(wall, dark, cover(abs(p.y - 0.01) - 0.016, aa));
+	col = mix(col, dark * 1.35, cover(max(abs(p.x) - 0.172, -p.y - 0.004), aa));
+	if (pot < 0.5) {
+		float stem = panel(p + vec2(0.0, 0.17), vec2(0.008, 0.17), aa);
+		float foot = cover(length((p + vec2(0.0, 0.052)) * vec2(1.0, 0.77)) - 0.047, aa);
+		foot = max(foot, panel(p + vec2(0.0, 0.006), vec2(0.074, 0.009), aa));
+		col = mix(col, dark * (1.1 + 1.8 * smoothstep(0.01, 0.04, -p.x)), max(foot, stem));
+		vec2 q = p + vec2(0.0, 0.274);
+		float rim = abs(q.y) - 0.085;
+		float cone = cover(max(rim, abs(q.x) - 0.112 - q.y * 0.43), aa);
+		float weave = cos(143.0 * q.x / (1.0 + q.y * 3.25));
+		float bulb = 0.65 / (0.31 + 54.0 * dot(q, q));
+		float lace = 1.0 - 0.48 * cover(abs(rim + 0.009) - 0.004, aa);
+		col = mix(col, light * (0.50 + lit * bulb) * lace * (1.0 + weave * 0.06), cone);
+	} else {
+		vec2 sprig = p + vec2(0.0, 0.105);
+		for (int i = -2; i <= 2; i++) {
+			float a = float(i) * 0.48 + seed * 0.22;
+			vec2 axis = vec2(sin(a), -cos(a));
+			vec2 q = vec2(dot(sprig, vec2(-axis.y, axis.x)), dot(sprig, axis));
+			float tip = 0.18 - 0.019 * abs(float(i)) + 0.02 * sin(a * 19.0);
+			float stalk = panel(q - vec2(0.0, tip * 0.45), vec2(0.003, tip * 0.45), aa);
+			float v = (q.y - tip) / (0.076 + 0.016 * sin(a * 23.0));
+			float u = q.x - 0.014 * v * v * sin(29.0 * a);
+			float leaf = cover(max(abs(u) - 0.027 * (1.0 - v * v), 0.04 * (abs(v) - 1.0)), aa);
+			float vein = cover(abs(u) - 0.0016, aa);
+			vec3 olive = vec3(0.65, 1.13, 0.76) * (0.43 + 0.56 * smoothstep(-aa, aa, u) + 0.64 * vein);
+			col = mix(col, dark * olive, max(stalk, leaf));
+		}
+		float clay = cover(max(abs(p.y + 0.061) - 0.058, abs(p.x) - 0.066 + 0.18 * p.y), aa);
+		float lip = panel(p + vec2(0.0, 0.115), vec2(0.093, 0.014), aa);
+		float rings = cover(abs(abs(p.y + 0.081) - 0.009) - 0.003, aa);
+		vec3 glazeware = mix(vec3(0.26, 0.085, 0.036), vec3(0.55, 0.34, 0.21), rings);
+		float shine = 1.0 - 52.0 * p.x * p.x - p.x * 3.5;
+		col = mix(col, light * glazeware * shine * (0.47 + 0.47 * smoothstep(-0.11, -0.063, p.y)), clay);
+		col = mix(col, light * vec3(0.19, 0.057, 0.023) * shine, lip);
+	}
+	return col;
+}
+
+vec3 parlor(vec2 uv, vec2 ray, float seed, float lit, vec3 light, float aa) {
+	vec2 back = uv + ray * 0.60;
+	vec2 glow = back - vec2(0.23 + 0.51 * fract(seed * 3.9), 0.46);
+	float pool = 0.32 / (0.40 + dot(glow, glow) * 2.9);
+	float high = cover(back.y - 0.049, aa);
+	float rail = cover(abs(back.y - 0.72) - 0.022, aa);
+	float wainscot = smoothstep(0.72 - aa, 0.72 + aa, back.y);
+	vec3 wall = light * (0.25 + pool) * (1.0 - 0.59 * high - 0.3 * rail - 0.46 * wainscot);
+	// A dark mount, a cream mat and a small print.
+	vec2 print_uv = back - vec2(0.27 + 0.42 * fract(seed * 18.0), 0.334);
+	float frame = panel(print_uv, vec2(0.157, 0.122), aa);
+	float mount = panel(print_uv, vec2(0.136, 0.106), aa);
+	float print_mask = panel(print_uv, vec2(0.109, 0.084), aa);
+	float hills = cover(abs(print_uv.x + 0.029) * 0.61 - print_uv.y - 0.066, aa);
+	wall *= 1.0 - 0.8 * frame + 0.64 * mount - print_mask * (0.31 + 0.27 * hills);
+	vec3 room = still_life(wall, uv, ray, light, aa, seed, lit);
+
+	// The two hems draw in around a tie. A roller blind sits in front of both.
+	vec2 drape = uv + ray * 0.076;
+	float hem = 0.055 + 0.079 * fract(seed * 17.0);
+	float drop = 0.54 + 0.13 * seed;
+	float hang = drape.y - drop;
+	float border = hem + 0.29 * abs(hang) + 0.054 * smoothstep(0.0, 0.25, abs(hang));
+	float side = min(drape.x, 1.0 - drape.x);
+	float cloth = cover(side - border, aa);
+	float fold = (side + 0.057) / (border + 0.057);
+	float ripple = sin(fold * 18.85 + 0.68 * sin(fold * 18.85));
+	float edge = cover(abs(side - border + 0.014) - 0.006, aa);
+	float tie = cover(abs(hang + 0.027 * (fold - 0.5)) - 0.014, aa);
+	vec3 dye = mix(vec3(0.34, 0.115, 0.07), vec3(0.20, 0.355, 0.36), step(0.47, fract(seed * 7.1)));
+	vec3 velvet = light * dye * (1.0 + 0.43 * ripple) * (1.0 - 0.42 * edge);
+	room = mix(room, mix(velvet, light * vec3(0.38, 0.21, 0.092) * (1.0 + 0.18 * ripple), tie), cloth);
+	float blind_y = 0.047 + 0.24 * pow(fract(seed * 19.7), 2.0);
+	float blind = cover(drape.y - blind_y, aa);
+	float trim = cover(abs(drape.y - blind_y + 0.019) - 0.006, aa);
+	return mix(room, light * (0.29 + 0.081 * cos(drape.y * 90.0) - 0.10 * trim), blind);
+}
+
+vec3 pressed_glass(vec2 uv, float aa, vec3 light) {
+	vec2 q = uv - 0.5;
+	vec2 bevel = abs(q);
+	float rim = max(bevel.x, bevel.y);
+	float diamond = dot(bevel, vec2(0.85, 0.72));
+	float lead = min(abs(rim - 0.416), min(abs(diamond - 0.275), abs(diamond - 0.251)));
+	float jewel = length(vec2(bevel.x - 0.325, q.y));
+	jewel = min(jewel, length(vec2(q.x, bevel.y - 0.38)));
+	vec3 tint = mix(vec3(0.45, 0.61, 0.66), vec3(1.0), cover(rim - 0.416, aa));
+	tint *= mix(vec3(1.0), vec3(1.0, 0.54, 0.14), cover(abs(diamond - 0.263) - 0.012, aa));
+	tint = mix(tint, vec3(0.51, 0.085, 0.036), cover(jewel - 0.032, aa));
+	float edge = cover(min(max(lead, 0.033 - jewel), abs(jewel - 0.033)) - 0.004, aa);
+	float reed = sin(q.x * 216.0) * (1.0 - smoothstep(0.003, 0.013, aa));
+	float bulge = 0.72 / (1.0 + 3.2 * dot(q, q));
+	return light * tint * (0.13 + bulge + 0.081 * reed) * (1.0 - 0.86 * edge);
 }
 
 void fragment() {
 	float on = lights > 0.0 ? step(id, lights) : 0.0;
-	vec3 warm = mix(vec3(1.0, 0.57, 0.23), vec3(1.0, 0.80, 0.55), id);
+	vec3 warm = mix(vec3(1.0, 0.54, 0.21), vec3(1.0, 0.77, 0.48), id);
 	vec2 px = max(fwidth(UV), vec2(0.0001));
+	float aa = max(px.x, px.y);
 	vec2 edge = min(UV, 1.0 - UV);
 	vec2 bar = min(abs(UV - vec2(0.50, 0.44)), edge);
-	// Coverage of the sash, even when only a few pixels high through the glass.
-	vec2 area = clamp((vec2(0.020, 0.016) - bar) / px + 0.5, 0.0, 1.0);
-	area = min(area, vec2(0.040, 0.032) / px);
-	float sash = 1.0 - (1.0 - area.x) * (1.0 - area.y);
-	float hem = 0.06 + 0.49 * fract(id * 19.7);
-	float blind = 1.0 - smoothstep(hem - px.y, hem + px.y, UV.y);
-	float t = 2.0 * UV.y - 1.0;
-	float border = 0.05 + 0.12 * fract(id * 13.1) + 0.12 * t * t;
-	float folds = 1.0 - smoothstep(border - px.x, border + px.x, edge.x);
-	float curtain = mix(blind, folds, step(0.48, fract(id * 7.1)));
-	float shade = 1.0 - (0.44 + 0.25 * id) * curtain;
-	vec3 glass = sky_side * mix(0.36, 0.12, UV.y) * (0.85 + 0.3 * id);
-	vec3 room = warm * (0.91 - 0.45 * UV.y) * shade;
-	vec3 pane = mix(glass * (0.85 + 0.36 * curtain), room + glass * 0.18, on);
-	pane *= 0.78 + 0.22 * smoothstep(0.0, 0.13, min(edge.x, edge.y));
-	vec3 wood = sky_side * 0.22 + on * warm * 0.11;
-	vec3 bulb = mix(sky_side * 0.18, warm * 1.3, on);
-	ALBEDO = mix(mix(pane, wood, sash), bulb, lantern);
+	vec2 area = min(clamp((vec2(0.020, 0.016) - bar) / px + 0.5, 0.0, 1.0), vec2(0.040, 0.032) / px);
+	float sash = (1.0 - (1.0 - area.x) * (1.0 - area.y)) * (1.0 - pressed);
+	float facing = max(dot(NORMAL, VIEW), 0.22);
+	vec2 ray = vec2(-dot(VIEW, TANGENT), dot(VIEW, BINORMAL)) / facing * vec2(0.926, 0.714);
+	float reflection = smoothstep(-0.19, 0.34, -ray.y + 0.27 - UV.y * 0.54);
+	vec3 sky = sky_side * vec3(0.84, 0.93, 1.06);
+	vec3 glass = sky * (0.055 + reflection * 0.18 + 0.16 * (1.0 - facing));
+	// Match the brighter outdoor exposure at twilight, keeping detail in
+	// the glass once the eye has adjusted to the night sky.
+	vec3 light = mix(sky * 0.24, warm * (0.22 + 0.51 * smoothstep(0.01, 0.31, sky.g)), on);
+	vec3 room = light * (0.71 - 0.32 * UV.y);
+	if (lantern > 0.5) {
+		vec2 q = UV - 0.5;
+		float radial = 1.0 / (0.62 + 5.6 * dot(q, q));
+		ALBEDO = (1.0 + 0.14 * cos(q.x * 50.0)) * light * (0.10 + 0.81 * radial);
+	} else {
+		float detail = 1.0 - smoothstep(0.017, 0.049, aa);
+		if (detail > 0.0) {
+			vec3 inside;
+			if (pressed > 0.5) {
+				inside = pressed_glass(UV, aa, light);
+			} else {
+				inside = parlor(UV, ray, id, on, light, aa);
+			}
+			room = mix(room, inside, detail);
+		}
+		float seal = min(edge.x, edge.y);
+		// A thin, ragged bloom around the cold putty, heaviest at the sill.
+		vec2 ice = UV * vec2(33.0, 39.0) + id * 31.0;
+		float crystal = sin(ice.x + 0.7 * sin(ice.y * 2.32)) * sin(ice.y - 1.1 * cos(ice.x * 3.1));
+		float frost = 1.0 - smoothstep(0.0, 0.036 + 0.021 * crystal + 0.034 * pow(UV.y, 16.0) + aa, seal);
+		vec3 pane = room + glass * (1.0 - 0.79 * on);
+		pane *= 0.66 + 0.34 * smoothstep(0.0, 0.118, seal);
+		pane += (sky * 0.16 + light * 0.076) * frost * detail;
+		vec3 wood = sky_side * 0.22 + on * warm * 0.11;
+		ALBEDO = mix(pane, wood, sash);
+	}
 }
