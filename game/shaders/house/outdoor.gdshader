@@ -225,23 +225,41 @@ void fragment() {
 		vec2 uv = UV / tile;
 		float mottling = 0.0;
 		if (tree_bark) {
-			// Break up the repeating rows of plates without opening a UV seam.
-			// The first coordinate follows the stem, the second circles it.
+			// Stretch the plates along the stem. Bend the splits in world
+			// space so the bark joins across the back of every ring.
 			vec2 p = wp.xz * 5.5 + wp.y * vec2(2.3, -1.7);
 			mottling = noise(p);
-			uv += vec2(0.19 * mottling, 0.105 * mottling + 0.03 * noise(p * 4.5));
+			uv.x = 0.72 * uv.x + 0.15 * mottling;
+			uv.y += 0.095 * mottling + 0.035 * noise(p * 4.5);
 		}
 		vec4 texel = texture(tex_col, uv);
-		if (tree_bark) {
-			// Fine flakes interrupt the dark furrows. An integer number of
-			// repeats around each ring keeps even the smaller scales joined.
-			vec3 flakes = texture(tex_col, uv * vec2(2.7, 2.0) + vec2(0.48, 0.27)).rgb;
-			vec3 ash = mix(vec3(0.10, 0.071, 0.051), vec3(0.22, 0.20, 0.16), mottling);
-			texel.rgb = mix(ash, texel.rgb * 0.52 + flakes * 0.70, 0.62);
-		}
-		a *= texel.rgb;
 		vec4 r = texture(tex_relief, uv);
 		vec2 s = (r.xy * 2.0 - 1.0) / gain * (1.0 - 0.7 * ground);
+		if (tree_bark) {
+			// Three repeats around each tile keep the finer splits joined too.
+			// Fade the sharp lips into the mipmapped colour on narrow branches.
+			vec3 flakes = texture(tex_col, uv * vec2(2.7, 3.0) + vec2(0.48, 0.27)).rgb;
+			vec3 ash = mix(vec3(0.10, 0.071, 0.051), vec3(0.22, 0.20, 0.16), mottling);
+			vec3 bark = mix(ash, texel.rgb * 0.52 + flakes * 0.70, 0.62);
+			vec2 pixel = fwidth(UV);
+			float detail = 1.0 - smoothstep(0.0013, 0.007, max(pixel.x, pixel.y));
+			if (detail > 0.0) {
+				// Relief alpha measures sky exposure. Chips break into the
+				// sheltered furrows and leave a pale lip on one raised edge.
+				float chip = smoothstep(0.034, 0.14, flakes.r);
+				float exposure = r.a + 0.18 * (chip - 0.5);
+				float plate = smoothstep(0.24, 0.56, exposure);
+				float lip = plate * (1.0 - smoothstep(0.46, 0.69, exposure)) * clamp(0.42 + 2.8 * s.y, 0.0, 1.0);
+				float silver = clamp(mottling + 0.65 * texel.a + 0.32 * (chip - 0.5), 0.0, 1.0);
+				vec3 face = mix(vec3(0.17, 0.098, 0.058), vec3(0.25, 0.224, 0.19), silver);
+				vec3 layer = mix(vec3(0.077, 0.055, 0.039), face, plate);
+				layer *= 0.76 + 0.48 * chip;
+				bark = mix(bark, layer + texel.rgb * 0.34 + vec3(0.064, 0.058, 0.047) * lip, 0.60 * detail);
+				s *= mix(vec2(1.0), vec2(0.92, 1.18), detail);
+			}
+			texel.rgb = bark;
+		}
+		a *= texel.rgb;
 		NORMAL = normalize(NORMAL + TANGENT * s.x + BINORMAL * s.y);
 		rough = r.z;
 		if (fence_oak) {

@@ -74,59 +74,79 @@ static func _blade(b: Kit.Buf, rng: RandomNumberGenerator, p: Vector3, out: Vect
 static func _cone(k: Kit, dry: Material, rng: RandomNumberGenerator, p: Vector3, out: Vector3, size: float) -> void:
 	var h := size * rng.randf_range(0.37, 0.55)
 	var bend := out * rng.randf_range(0.07, 0.20) * size
-	var joint := p + bend * 0.65 + Vector3.UP * h * 0.57
-	var neck := p + bend * 0.90 + Vector3.UP * h * 0.91
-	var tip := p + bend + Vector3.UP * h + Vector3.RIGHT * rng.randf_range(0.006, 0.040)
+	var drift := Vector3.RIGHT * rng.randf_range(0.006, 0.040)
+	# The thin upper stem yields to the wind. Sample the tightest part
+	# of the bend more often, keeping the same foot and flower positions.
+	var stem: Array[Vector3] = []
+	var bow := out.cross(Vector3.UP) * 0.012 * sin(43.0 * h)
+	for t: float in [0.0, 0.30, 0.57, 0.76, 0.88, 0.955, 1.0]:
+		stem.append(p + bend * (0.26 + 0.74 * t) + Vector3.UP * h * t + bow * sin(PI * t) + drift * pow(t, 6))
 	k.tint = Color("68472e").lerp(Color("ac864d"), rng.randf())
-	k.tube([p + bend * 0.26, joint, neck, tip], [0.004, 0.003, 0.0023, 0.002], Kit.HERE, dry, false, 0, 5)
+	k.tube(stem, [0.004, 0.0034, 0.003, 0.0025, 0.0022, 0.0019, 0.0024], Kit.HERE, dry, false, 0, 4)
 	# A dry leaf at a stem joint, then a skirt of much shorter sepals.
-	_curl(k, dry, rng, joint, Vector3.UP, out, 0.062 * size)
-	var axis := (tip - neck).normalized()
+	var b: Kit.Buf = k._bufs[dry]
+	_curl(b, rng, stem[2], Vector3.UP, out, 0.062 * size)
+	var tip := stem[-1]
+	var axis := (tip - stem[-2]).normalized()
 	var basis := Basis(Quaternion(Vector3.UP, axis))
 	var r := rng.randf_range(0.018, 0.026)
-	_seeds(k._bufs[dry], rng, tip, basis, r)
+	var height := r * (1.68 + 0.32 * sin(tip.x * 15.0 + h * 23.0))
+	_seeds(b, rng, tip, basis, r, height)
 	var sepals := rng.randi_range(5, 8)
 	for i in sepals:
 		var dir := basis * out.rotated(Vector3.UP, TAU * i / sepals + rng.randf_range(-0.19, 0.19))
-		_curl(k, dry, rng, tip + dir * r * 0.36 - axis * 0.002, axis, dir, r * rng.randf_range(0.82, 1.36))
+		_curl(b, rng, tip + dir * r * 0.31, axis, dir, r * rng.randf_range(0.42, 1.45))
 	if rng.randf() < 0.63:
-		k.tint = Color("e0e7ef")
-		var cap := tip + axis * r * 1.37 + Vector3.UP * r * 0.09
-		k.sphere(Vector3(r * rng.randf_range(0.61, 0.84), r * 0.31, r * 0.70), cap, dry, 8)
+		_powder(b, tip + axis * height, basis, r, rng.randf_range(0.54, 0.81))
 
 
-static func _curl(k: Kit, dry: Material, rng: RandomNumberGenerator, start: Vector3, axis: Vector3, dir: Vector3, length: float) -> void:
-	var w := axis.cross(dir) * length * 0.17
-	var shoulder := start + dir * length * 0.72
-	var fold := shoulder + (dir * 0.33 - axis * 0.46) * length
-	var tail := fold + (dir * rng.randf_range(-0.30, 0.25) - axis * rng.randf_range(0.41, 0.98)) * length
-	var straw := Color("885632").lerp(Color("ca9e64"), rng.randf())
-	k.tint = straw.darkened(0.27)
-	k.quad(start - w * 0.5, start + w * 0.5, shoulder + w, shoulder - w, dry)
-	k.tint = straw
-	k.quad(shoulder - w, shoulder + w, fold + w * 0.75, fold - w * 0.75, dry)
-	k.quad(fold - w * 0.75, fold + w * 0.75, tail + w * 0.05, tail - w * 0.05, dry)
+static func _curl(b: Kit.Buf, rng: RandomNumberGenerator, start: Vector3, axis: Vector3, dir: Vector3, length: float) -> void:
+	var twist := rng.randf_range(-1.4, 1.4)
+	var droop := rng.randf_range(0.55, 1.52)
+	var straw := Color("70442e").lerp(Color("c09661"), rng.randf())
+	var side := axis.cross(dir)
+	for j in 4:
+		var t := j / 3.0
+		var reach := 1.8 - (0.72 + droop * 0.34) * t
+		var mid := start + length * t * (dir * reach - axis * (0.20 + droop * t) + side * (0.24 * twist * t))
+		var slope := (dir * (2.0 * reach - 1.8) - axis * (0.20 + 2.0 * droop * t) + side * (0.48 * twist * t)).normalized()
+		var across := side.rotated(slope, twist * t)
+		var n := slope.cross(across).normalized()
+		var colour := straw.darkened(0.40 * (1.0 - t))
+		var i := b.v.size()
+		if j == 3:
+			_vertex(b, mid, n, across, colour)
+			b.tri.append(Vector3(i - 2, i - 1, i))
+			break
+		var w := across * length * (0.14 - 0.52 * (t - 0.33) * (t - 0.33))
+		_vertex(b, mid - w, n, across, colour)
+		_vertex(b, mid + w, n, across, colour)
+		if j > 0:
+			b.tri.append(Vector3(i - 2, i - 1, i + 1))
+			b.tri.append(Vector3(i - 2, i + 1, i))
 
 
-# Stagger the rows of seeds around the cone. Each seed has a raised
-# ochre tip and shares the darker valleys with its neighbours.
+# A dark, rounded core, with two staggered rows of fine, broken bristles
+# per band. Keep the same two random draws per cell for the next clump.
 const SIDES := 12
-const PROFILE := [Vector2(0.94, 0.05), Vector2(0.92, 0.60), Vector2(0.69, 1.04), Vector2(0.36, 1.35)]
+const PROFILE := [Vector2(0.69, 0.03), Vector2(0.91, 0.35), Vector2(0.75, 0.68), Vector2(0.39, 0.92)]
 
 
-static func _seeds(b: Kit.Buf, rng: RandomNumberGenerator, tip: Vector3, basis: Basis, r: float) -> void:
+static func _seeds(b: Kit.Buf, rng: RandomNumberGenerator, tip: Vector3, basis: Basis, r: float, height: float) -> void:
 	var base := b.v.size()
-	var shade := Color("43251b").lerp(Color("70462b"), rng.randf())
-	_vertex(b, tip - basis.y * 0.005, -basis.y, basis.x, shade)
-	_vertex(b, tip + basis.y * r * 1.46, basis.y, basis.x, shade.lightened(0.18))
+	var shade := Color("815237").lerp(Color("af8049"), rng.randf())
+	_vertex(b, tip - basis.y * r * 0.18, -basis.y, basis.x, shade.darkened(0.32))
+	_vertex(b, tip + basis.y * height, basis.y, basis.x, shade.lightened(0.10))
 	for row in PROFILE.size():
 		var shape: Vector2 = PROFILE[row]
 		for i in SIDES:
-			var angle := TAU * (i + 0.42 * row + 0.18 * sin(7.3 * i + 2.7 * row + tip.x)) / SIDES
+			var fleck := sin(8.3 * i + 2.7 * row + tip.x * 31.0)
+			var angle := TAU * (i + 0.42 * row + 0.13 * fleck) / SIDES
 			var dir := basis * Vector3.RIGHT.rotated(Vector3.UP, angle)
-			var n := (dir + basis.y * (0.52 * row - 0.24)).normalized()
-			var height := shape.y + 0.11 * sin(3.6 * i + 1.7 * row + tip.z)
-			_vertex(b, tip + (dir * shape.x + basis.y * height) * r, n, basis.y.cross(dir), shade)
+			var n := (dir + basis.y * (0.61 * row - 0.55)).normalized()
+			var radius := r * shape.x * (1.0 + 0.08 * sin(angle * 2.0 + tip.z * 7.0) + 0.05 * fleck)
+			var centre := tip + basis.y * height * (shape.y + 0.036 * fleck)
+			_vertex(b, centre + dir * radius, n, basis.y.cross(dir), shade.darkened(0.08 + 0.12 * fleck))
 	for row in PROFILE.size():
 		for i in SIDES:
 			var a := base + 2 + row * SIDES + i
@@ -135,13 +155,45 @@ static func _seeds(b: Kit.Buf, rng: RandomNumberGenerator, tip: Vector3, basis: 
 			if row == PROFILE.size() - 1:
 				b.tri.append(Vector3(a, base + 1, z))
 				continue
-			var mid := (b.v[a] + b.v[z] + b.v[a + SIDES] + b.v[z + SIDES]) * 0.25
-			var n := (b.n[a] + b.n[z + SIDES]).normalized()
-			var colour := Color("6a432f").lerp(Color("bc8951"), rng.randf())
-			var peak := b.v.size()
-			var point := mid + (n + basis.y * 0.49) * r * rng.randf_range(0.11, 0.39)
-			_vertex(b, point, n, basis.y.cross(n).normalized(), colour)
-			b.tri.append(Vector3(a, a + SIDES, peak))
-			b.tri.append(Vector3(a + SIDES, z + SIDES, peak))
-			b.tri.append(Vector3(z + SIDES, z, peak))
-			b.tri.append(Vector3(z, a, peak))
+			b.tri.append(Vector3(a, a + SIDES, z))
+			b.tri.append(Vector3(a + SIDES, z + SIDES, z))
+			_bristle(b, a, z, a + SIDES, basis.y, r, rng.randf())
+			_bristle(b, a + SIDES, z + SIDES, z, basis.y, r, rng.randf())
+
+
+static func _bristle(b: Kit.Buf, a: int, z: int, other: int, axis: Vector3, r: float, growth: float) -> void:
+	# Root each bristle on its own triangle, partway towards the next row.
+	var n := (b.n[a] + b.n[z] + b.n[other]).normalized()
+	var side := axis.cross(n).normalized()
+	var lean := sin(growth * 19.0)
+	var root := b.v[a].lerp(b.v[z], 0.50 + 0.15 * lean).lerp(b.v[other], 0.18 + 0.24 * growth)
+	var width := side * r * (0.045 + 0.034 * growth)
+	var point := root + (n * 0.63 + axis * 0.82 + side * lean * 0.22) * r * (0.07 + 0.25 * growth)
+	var i := b.v.size()
+	_vertex(b, root - width, n, side, b.c[a])
+	_vertex(b, point, n, side, Color("a97a46").lerp(Color("e1bc82"), growth))
+	_vertex(b, root + width, n, side, b.c[z])
+	b.tri.append(Vector3(i, i + 1, i + 2))
+
+
+# Powder settles farther down the upward-facing shoulder of a leaning head.
+static func _powder(b: Kit.Buf, crown: Vector3, basis: Basis, r: float, cover: float) -> void:
+	var base := b.v.size()
+	var rise := basis.y.lerp(Vector3.UP, 0.6).normalized()
+	_vertex(b, crown + rise * r * 0.32, rise, basis.x, Color("edf2f7"))
+	for i in 9:
+		var dir := basis * Vector3.RIGHT.rotated(Vector3.UP, TAU * i / 9.0)
+		var side := basis.y.cross(dir)
+		var drift := clampf(0.11 * sin(i * 4.2 + crown.x * 12.0) + dir.y * 0.32, -0.15, 0.28)
+		var lip := crown + r * (dir * (cover + drift) - basis.y * (0.16 + drift))
+		# Tuck the open edge of the powder inside the core on every side.
+		var inner := crown + r * (dir * 0.32 - basis.y * (0.36 + drift * 0.5))
+		_vertex(b, inner, (dir - basis.y).normalized(), side, Color("afbfcf"))
+		_vertex(b, lip, dir, side, Color("d7e1ec"))
+		_vertex(b, crown.lerp(lip, 0.62) + rise * r * 0.31, (dir + rise * 1.6).normalized(), side, Color("e6edf3"))
+		var j := base + 1 + i * 3
+		var k := base + 1 + ((i + 1) % 9) * 3
+		for row in 2:
+			b.tri.append(Vector3(j + row, j + row + 1, k + row))
+			b.tri.append(Vector3(j + row + 1, k + row + 1, k + row))
+		b.tri.append(Vector3(j + 2, base, k + 2))

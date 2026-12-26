@@ -33,7 +33,7 @@ func go() -> void:
 		if World.args.has("detail-cost"): await _detail_cost()
 
 
-## Compare the home view, winterberry hedge and bench corner in turn.
+## Compare the home view, winterberry hedge, bench corner and trees in turn.
 ## Freeze weather and actors for each comparison.
 func _detail_cost() -> void:
 	var yard := porch.get_node(^"BackGarden")
@@ -60,6 +60,19 @@ func _detail_cost() -> void:
 			expect(false, piece + " visible before timing")
 			return
 		corner.append(node)
+	var trees: Array[GeometryInstance3D] = []
+	for kind in 2:
+		var tree := garden.get_node_or_null("BareTree%d" % kind) as MultiMeshInstance3D
+		if tree == null or not tree.is_visible_in_tree():
+			expect(false, "bare trees visible before timing")
+			return
+		trees.append(tree)
+		var shade := garden.get_node("BoughShade%d" % kind) as MultiMeshInstance3D
+		trees.append(shade)
+		print("  shadow tree ", kind, ": ", shade.multimesh.instance_count, " copies of ",
+			(shade.multimesh.mesh as ArrayMesh).surface_get_array_index_len(0) / 3, " triangles")
+		print("  bare tree ", kind, ": ", tree.multimesh.instance_count, " copies of ",
+			(tree.multimesh.mesh as ArrayMesh).surface_get_array_index_len(0) / 3, " triangles")
 	var paused := get_tree().paused
 	var cap := Engine.max_fps
 	var speed := World.clock.speed
@@ -73,6 +86,10 @@ func _detail_cost() -> void:
 	look(Vector3(-5.22, 0.32, 7.99), Vector3(-6.14, 0.66, 6.44), 68.0)
 	await _paired_cost("corner", corner)
 	if World.args.has("pictures"): await snap("corner")
+	# The bark fills the foreground here. Include the higher branches too.
+	look(Vector3(2.33, -0.09, 10.48), Vector3(2.9, 1.24, 11.8), 79.0)
+	await _paired_cost("trees", trees)
+	if World.args.has("pictures"): await snap("crown")
 	game_view()
 	Engine.max_fps = cap
 	World.clock.speed = speed

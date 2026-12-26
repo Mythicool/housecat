@@ -37,6 +37,7 @@ func go() -> void:
 				and offset.y > 0.17 and offset.y < 0.55, "marks face the cat on the climbing tree (%s)" % offset)
 	expect(draws <= 20 and detail < 85000, "static yard detail fits budget (%d surfaces, %d tris)" % [draws, detail])
 	_scenery()
+	_ice_and_trees()
 	# These pieces live outside BackGarden. Keep the little details on
 	# the existing materials, including each stripe on a shell or scarf.
 	for prop: MeshInstance3D in [garden.get_node(^"Feeder"), Porch.now.shovel.get_node(^"Looks"),
@@ -137,6 +138,19 @@ func _edges(hour: String) -> void:
 	await _porch_details(hour)
 	await _threshold(hour)
 	await _lanterns(hour)
+	await _canopy(hour)
+
+
+func _canopy(hour: String) -> void:
+	var seat := Vector3(Porch.X0 + 0.592, Porch.DECK + 0.420, 7.02)
+	var tree := Vector3(2.9, garden.snow_level(2.9, 11.8), 11.8)
+	await sheet("canopy_" + hour, [
+		[seat + Vector3(0.82, -0.16, 0.28), seat + Vector3.DOWN * 0.13, 47.0],
+		[seat + Vector3(0.19, -0.11, -0.69), seat + Vector3(0.0, -0.10, -0.37), 46.0],
+		[tree + Vector3(-2.8, 0.30, -4.65), tree + Vector3.UP * 2.8, 58.0],
+		[tree + Vector3(-0.41, 0.31, -0.84), tree + Vector3.UP * 2.8, 69.0],
+		[tree + Vector3(0.24, 0.31, -0.45), tree + Vector3(0.04, 0.24, -0.12), 34.0],
+		[Vector3(-5.18, -0.07, 11.02), Vector3(-8.6, 2.2, 10.6), 69.0]], 2, 680, 14)
 
 
 func _lanterns(hour: String) -> void:
@@ -159,6 +173,49 @@ func _lanterns(hour: String) -> void:
 		[trail + Vector3(0.11, 0.16, 0.19), trail, 44.0],
 		[Vector3(-2.46, -0.12, 10.40), Vector3(-3.43, -0.15, 9.09), 40.0],
 		[Vector3(-1.16, -0.11, 8.11), Vector3(-2.26, -0.22, 7.48), 49.0]], 2, 680, 14)
+
+
+func _ice_and_trees() -> void:
+	# The visible row may vary in spacing, but the cat needs to be able
+	# to hit each tip and the whole shaft in its resting position.
+	var fitted := 0
+	var triangles := 0
+	for ice in Porch.now.ice.row:
+		var shape := ice.get_child(0) as CollisionShape3D
+		var mesh := ice.looks.mesh as ArrayMesh
+		if not shape or not (shape.shape is BoxShape3D) or not mesh or mesh.get_surface_count() != 1: continue
+		var half := (shape.shape as BoxShape3D).size * 0.5
+		var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var inside := not vertices.is_empty()
+		var low := 0.0
+		var high := -INF
+		for point in vertices:
+			var p := ice.looks.transform * point
+			low = minf(low, p.y)
+			high = maxf(high, p.y)
+			var offset := (p - shape.position).abs() - half
+			if offset[offset.max_axis_index()] > 0.0001: inside = false
+		if inside and absf(high) < 0.001 and absf(low + ice.long()) < 0.001: fitted += 1
+		triangles += mesh.surface_get_array_index_len(0) / 3
+	expect(fitted == 9 and fitted == Porch.now.ice.row.size(), "all %d bench icicles fit their paw targets" % fitted)
+	expect(triangles > 0 and triangles < 4000, "bench icicles share a small triangle budget (%d tris)" % triangles)
+	var total := 0
+	for kind in 2:
+		var trees := (garden.get_node("BareTree%d" % kind) as MultiMeshInstance3D).multimesh
+		total += trees.instance_count
+		var caster := garden.get_node("BoughShade%d" % kind) as MultiMeshInstance3D
+		var shadows := caster.multimesh
+		var matches := 0
+		for i in mini(trees.instance_count, shadows.instance_count):
+			if trees.get_instance_transform(i).is_equal_approx(shadows.get_instance_transform(i)): matches += 1
+		var size := (shadows.mesh as ArrayMesh).surface_get_array_index_len(0)
+		expect(matches == trees.instance_count and matches == shadows.instance_count
+			and caster.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			and size > 0 and size < (trees.mesh as ArrayMesh).surface_get_array_index_len(0),
+			"shadow limbs match %d trees without the fine twigs (%d tris)" % [matches, size / 3])
+		expect(trees.mesh.get_surface_count() == 1 and trees.mesh.get_aabb().size.y > 3.0,
+			"bare tree %d has a full crown on one bark surface" % kind)
+	expect(total == Garden.BARE_SPOTS.size(), "all %d bare trees accounted for" % total)
 
 
 func _scenery() -> void:

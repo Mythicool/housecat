@@ -331,17 +331,27 @@ func _trees() -> void:
 	var bark := mat(&"bark", Color(0.82, 0.81, 0.80), 0.82, 0.42)
 	bark.set_shader_parameter("tree_bark", true)
 	bark.set_shader_parameter("gain", float(bark.get_shader_parameter("gain")) * 2.4)
+	# New wood must not change the placement of trees or the rest of the yard.
+	var shoots := RandomNumberGenerator.new()
+	shoots.seed = 1739
 	var kinds: Array[Mesh] = []
+	var shadows: Array[Mesh] = []
 	for i in 2:
 		var k := Kit.new()
-		_branch(k, bark, Vector3.ZERO, Vector3(_rng.randf_range(-0.08, 0.08), 1, _rng.randf_range(-0.08, 0.08)).normalized(), 2.1, 0.125 + 0.02 * i, 0, [], [])
+		var shade := Kit.new()
+		var leader := Vector3(_rng.randf_range(-0.08, 0.08), 1, _rng.randf_range(-0.08, 0.08)).normalized()
+		_branch(k, bark, Vector3.ZERO, leader, 2.1, 0.125 + 0.02 * i, 0, [], [], shoots, shade)
 		kinds.append(k.mesh())
+		shadows.append(shade.mesh())
 	var spots := [[], []]
 	for s: Array in BARE_SPOTS:
 		var p: Vector3 = s[0]
 		p.y = height(p.x, p.z) - 0.05
 		spots[s[1]].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * float(s[2])), p))
-	for i in 2: Kit.spread(self, "BareTree%d" % i, kinds[i], spots[i])
+	for i in 2:
+		Kit.spread(self, "BareTree%d" % i, kinds[i], spots[i], false)
+		var caster := Kit.spread(self, "BoughShade%d" % i, shadows[i], spots[i])
+		caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	# firs, with snow on their arms: two for the garden, a simpler one for the distance
 	var fir: Array[Mesh] = []
 	for detail: Array in [[150, 6], [135, 6], [78, 4]]:
@@ -359,7 +369,7 @@ func _trees() -> void:
 
 
 func _branch(k: Kit, m: ShaderMaterial, from: Vector3, dir: Vector3, length: float, r: float, depth: int,
-		spine: Array, widths: Array, parent_axis := Vector3.ZERO) -> void:
+		spine: Array, widths: Array, shoots: RandomNumberGenerator, shade: Kit, parent_axis := Vector3.ZERO) -> void:
 	var pts := [from]
 	var rad := [r]
 	var d := dir
@@ -371,6 +381,8 @@ func _branch(k: Kit, m: ShaderMaterial, from: Vector3, dir: Vector3, length: flo
 		p += d * length / steps
 		pts.append(p)
 		rad.append(r * lerpf(1.0, 0.62 if depth < 4 else 0.3, (i + 1.0) / steps))
+	if depth > 0:
+		_crown(k, m, pts, length, r, depth, shoots)
 	# The leader continues through each fork as one unbroken tube. Side
 	# branches start inside the parent, swelling into a collar as they emerge.
 	var new_stem := spine.is_empty()
@@ -388,9 +400,8 @@ func _branch(k: Kit, m: ShaderMaterial, from: Vector3, dir: Vector3, length: flo
 				widths.append(r * 0.98)
 		else:
 			spine.append(from)
-			widths.append(r * 0.65)
-	# Skip a ring on fine twigs but keep the last segment intact for
-	# the lateral shoot. Growth and the shared random stream are unchanged.
+			widths.append(r * 0.90)
+	# The last segment must stay intact for the lateral shoot.
 	for j in range(2 if depth >= 3 else 1, pts.size()):
 		spine.append(pts[j])
 		widths.append(rad[j])
@@ -403,13 +414,54 @@ func _branch(k: Kit, m: ShaderMaterial, from: Vector3, dir: Vector3, length: flo
 			var open := _rng.randf_range(0.42, 0.85) if i > 0 else _rng.randf_range(0.15, 0.4)
 			_branch(k, m, at, (d * cos(open) + side * sin(open)).normalized(), length * _rng.randf_range(0.58, 0.82),
 					rad[-1] * (0.95 if i == 0 else _rng.randf_range(0.55, 0.8)), depth + 1,
-					spine if i == 0 else [], widths if i == 0 else [], d)
+					spine if i == 0 else [], widths if i == 0 else [], shoots, shade, d)
 	else:
 		widths[-1] = 0.0
 	if new_stem:
 		var sides := 10 if depth == 0 else (7 - depth if depth < 3 else 3)
 		k.tube(spine, widths, Kit.HERE, m, false, 0, sides)
 		if depth < 2: _bark_rings(k, m, spine, sides, r, depth == 0)
+		# Twig tips are narrower than a moon shadow texel and leave rows of
+		# dots across the bank. Trace only solid limbs on the same centreline.
+		const CAST_RADIUS := 0.022
+		if r >= CAST_RADIUS:
+			var count := widths.size()
+			while count > 0 and widths[count - 1] < CAST_RADIUS: count -= 1
+			if count >= 2:
+				shade.tube(spine.slice(0, count), widths.slice(0, count), Kit.HERE, m, false, 1, sides)
+
+
+## The older wood bows out under its weight. Keep both ends of the limb
+## fixed and let the younger shoots turn up towards the light at the bends.
+static func _crown(k: Kit, m: Material, pts: Array, length: float, r: float, depth: int, rng: RandomNumberGenerator) -> void:
+	var end: Vector3 = pts[3]
+	var out := Vector3(end.x, 0, end.z).normalized()
+	var side := out.cross(Vector3.UP)
+	if rng.randf() < 0.5: side = -side
+	var bow := (out - Vector3.UP) * rng.randf_range(0.02, 0.055)
+	pts[2] += length * (bow + side * rng.randf_range(-0.035, 0.055))
+	if depth < 3:
+		pts[1] += length * (bow + side * rng.randf_range(0.035, 0.080))
+	elif depth > 3 or rng.randf() < 0.55:
+		return
+	# Fine branches omit the first ring. Grow from the actual tube.
+	var a: Vector3 = pts[1] if depth < 3 else (pts[0] as Vector3).lerp(pts[2], 0.50)
+	var along := a.direction_to(pts[2])
+	for i in (2 if depth == 1 else 1):
+		var base := a.lerp(pts[2], rng.randf_range(0.64, 1.0) if i else rng.randf_range(0.0, 0.30))
+		var reach := length * rng.randf_range(0.59, 1.03)
+		var w := minf(0.021, r * 0.46)
+		var run := (side + out * rng.randf_range(0.32, 1.30) + along * rng.randf_range(0.32, 0.86)).normalized()
+		# Ease into the upward turn. The offshoot initially follows the limb.
+		var fan := run.cross(Vector3.UP).normalized() * rng.randf_range(0.10, 0.19)
+		var fork := base + reach * (run * 0.31 + Vector3.UP * rng.randf_range(0.02, 0.13))
+		var bend := fork + reach * (run * 0.27 - fan * 0.27 + Vector3.UP * rng.randf_range(0.12, 0.20))
+		var tip := bend + reach * (run * 0.19 - fan * 0.10 + Vector3.UP * rng.randf_range(0.19, 0.34))
+		k.tube([base, fork, bend, tip], [w, w * 0.63, w * 0.29, 0.0], Kit.HERE, m, false, 0, 3)
+		var bud := fork + reach * (run * 0.19 + fan + Vector3.UP * rng.randf_range(0.10, 0.21))
+		var split := bud + reach * (run * 0.13 + fan * 0.67 + Vector3.UP * rng.randf_range(0.12, 0.23))
+		k.tube([fork, bud, split], [w * 0.57, w * 0.31, 0.0], Kit.HERE, m, false, 0, 3)
+		side = -side
 
 
 ## Two old branch scars follow the actual centreline, with different

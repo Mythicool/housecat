@@ -7,6 +7,9 @@ extends Node3D
 const NOTES := [0, 2, 4, 7, 9, 12, 14, 16, 19]  ## half tones above the lowest one: five notes that never quarrel
 const LONG := [0.300, 0.272, 0.246, 0.216, 0.198, 0.178, 0.162, 0.148, 0.132]
 const STEP := 0.128
+# Meltwater gathers in pairs along the board. Only the visible ice shifts
+# along Z, well inside the 54 mm each side of its paw target.
+const DRIFT := [-0.008, 0.024, -0.030, -0.015, 0.029, -0.027, 0.016, 0.030, -0.013]
 const BREAKS := 5                ## strokes
 const WAITS := 40.0              ## seconds until the first drop hangs there again
 const GROWS := 110.0
@@ -20,7 +23,6 @@ var played := 0                  ## for the tests
 var broken := 0
 var stuck := 0                   ## big ones that stand in the snow round the cat
 var _mat := ShaderMaterial.new()
-var _mesh: ArrayMesh
 var _bits: Array = []            ## [node, speed, turn, seconds]
 var _down: Array = []            ## [multimesh, number, where it hung, speed, seconds until it lets go, where it is now, height of the snow]
 var _hung := {}                  ## [multimesh, number] -> where it hung
@@ -52,17 +54,32 @@ class Ice extends StaticBody3D:
 		if Porch.now._awake and (grown == 1.0 or Engine.get_physics_frames() % 20 == nr): of._size(self)
 
 
+## Flatten the root against the slat. Ridges from successive freezes
+## run out at different heights, a few tips still carry a bead of water.
+func _drop(i: int) -> ArrayMesh:
+	var k := Kit.new()
+	var phase := i * 2.4
+	var width := 0.79 + 0.13 * cos(phase)
+	var p := [[0.0, 0.0], [width * 0.64, 0.0], [width, -0.018]]
+	for j in range(1, 17):
+		var v := j / 17.0
+		var ridge := 0.07 * sin(v * 24.0 + phase) + 0.04 * sin(v * 43.0 - phase)
+		p.append([width * pow(1.0 - v, 0.80 + 0.14 * sin(phase)) * (1.0 + ridge), -v])
+	if i in [0, 3, 7]:
+		p.append_array([[0.08, -0.968], [0.12, -0.985], [0.09, -0.996]])
+	else:
+		p.append([0.045, -0.990])
+	p.append([0.0, -1.0])
+	p.reverse()
+	var axis := Vector3(-0.18, 1.0, 0.42 * sin(phase + 0.7))
+	var shape := Basis(Vector3.RIGHT * 0.72, axis, Vector3.BACK)
+	k.lathe(p, Transform3D(shape, Vector3.ZERO), _mat, 0.0, 10)
+	return k.mesh()
+
+
 func _ready() -> void:
 	name = "Icicles"
 	_mat.shader = load("res://shaders/goat/snow_ice.gdshader")
-	var k := Kit.new()
-	var p := []
-	for j in 17:
-		var v := j / 16.0
-		p.append([maxf((1.0 - pow(v, 0.85)) * (1.0 + 0.12 * sin(v * 21.0)) * (1.0 + 0.7 * smoothstep(0.14, 0.0, v)), 0.02), -v])
-	p.reverse()
-	k.lathe(p, Kit.HERE, _mat, 0.0, 10)
-	_mesh = k.mesh()
 	for i in LONG.size():
 		var ice := Ice.new()
 		ice.of = self
@@ -76,7 +93,8 @@ func _ready() -> void:
 		c.shape = b
 		c.position.y = -0.21
 		ice.add_child(c)
-		ice.looks.mesh = _mesh
+		ice.looks.mesh = _drop(i)
+		ice.looks.position = Vector3(-0.009, 0.0, DRIFT[i])  # front slat ends at 0.443 m
 		ice.looks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		ice.add_child(ice.looks)
 		add_child(ice)
@@ -138,7 +156,7 @@ func snap(i: Ice, way: Vector3) -> void:
 	var wide := i.looks.scale.x
 	for k in 3:
 		var n := MeshInstance3D.new()
-		n.mesh = _mesh
+		n.mesh = i.looks.mesh
 		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		n.top_level = true
 		add_child(n)
