@@ -13,6 +13,7 @@ var half: Vector3
 var r: float
 var bulge: Vector3
 var fold: float
+var level_top := false
 var step: float
 var grain := -1
 var bend: Callable
@@ -34,6 +35,7 @@ static func block(k: Kit, size: Vector3, at: Variant, mat: Variant, o := {}) -> 
 	s.r = minf(o.get("radius", 0.035), minf(size.x, minf(size.y, size.z)) * 0.499)
 	s.bulge = o.get("bulge", Vector3(0.008, 0.008, 0.008))
 	s.fold = o.get("fold", 0.0025)
+	s.level_top = o.get("level_top", false)
 	s.step = o.get("step", 0.045)
 	s.grain = o.get("grain", -1)
 	s.bend = o.get("bend", Callable())
@@ -94,6 +96,8 @@ func place(axis: int, side: float, a: int, pa: float, b: int, pb: float) -> Vect
 	var edge := maxf(m.x * m.y, maxf(m.y * m.z, m.x * m.z))
 	var out := nn.x * bulge.x * f.y * f.z + nn.y * bulge.y * f.x * f.z + nn.z * bulge.z * f.x * f.y
 	out += fold * (_noise.get_noise_3d(q.x * 9.0, q.y * 9.0, q.z * 9.0) * 0.9 + (0.25 + 1.3 * edge) * _noise.get_noise_3d(q.x * 27.0, q.y * 27.0, q.z * 27.0))
+	# A planed shelf must meet its collider under even a thin glass foot.
+	if level_top: out *= 1.0 - smoothstep(0.0, 1.0, n.y)
 	var s := q + n * out
 	if bend.is_valid(): s += bend.call(q, n, u)
 	return s

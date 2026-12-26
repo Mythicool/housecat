@@ -5,6 +5,62 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"tripprint": [Vector3(-5.67237, 1.45024, 2.66136), Vector3(-6.05, 1.378, 2.67), 35.0],
+	"tripdetail": [Vector3(-5.80229, 1.42211, 2.63519), Vector3(-6.05, 1.378, 2.67), 37.0],
+	"firportrait": [Vector3(-5.74777, 1.41579, 3.6943), Vector3(-6.05, 1.358, 3.68), 35.0],
+	"firkit": [Vector3(-5.85293, 1.39329, 3.71475), Vector3(-6.05, 1.358, 3.68), 37.0],
+	"laughter": [Vector3(-5.16524, 1.39885, -0.36168), Vector3(-5.28, 1.323, -0.74), 35.0],
+	"laughing": [Vector3(-5.22539, 1.36931, -0.48309), Vector3(-5.28, 1.323, -0.74), 37.0],
+	"coastprint": [Vector3(-5.53626, 1.34718, -0.423), Vector3(-5.48, 1.293, -0.7), 35.0],
+	"clifftop": [Vector3(-5.49961, 1.32608, -0.51342), Vector3(-5.48, 1.293, -0.7), 37.0],
+	"twofriends": [Vector3(-6.40911, 1.76663, -1.51738), Vector3(-6.32, 1.698, -1.17), 35.0],
+	"robinprint": [Vector3(-6.35307, 1.7399, -1.40532), Vector3(-6.32, 1.698, -1.17), 37.0],
+	"snowgarden": [Vector3(-0.7126, 0.67741, -1.49888), Vector3(-0.75, 0.616, -1.18), 35.0],
+	"snowcat": [Vector3(-0.75, 0.65349, -1.39262), Vector3(-0.75, 0.616, -1.18), 37.0],
+	"summerlake": [Vector3(2.82214, 1.08941, 4.46035), Vector3(2.78, 1.028, 4.78), 35.0],
+	"summersun": [Vector3(2.83861, 1.06549, 4.57562), Vector3(2.78, 1.028, 4.78), 37.0],
+	"kittenprint": [Vector3(6.24989, 1.41829, 3.48), Vector3(6.45, 1.383, 3.48), 37.0],
+	"winterscarf": [Vector3(4.89785, 0.72629, 4.83183), Vector3(4.87, 0.691, 5.03), 37.0],
+	"frameback": [Vector3(-5.13306, 1.40979, -0.3719), Vector3(-5.28966, 1.33759, -0.78546), 37.0],
+	"easelpin": [Vector3(-5.16534, 1.38908, -0.55408), Vector3(-5.28382, 1.35183, -0.75797), 24.0],
+	"brassfoot": [Vector3(-5.1038, 1.25375, -0.56757), Vector3(-5.29124, 1.2402, -0.79287), 27.0],
+	"paperback": [Vector3(2.98977, 1.08791, 4.54183), Vector3(2.77354, 1.03213, 4.80253), 40.0],
+	"mitrejoint": [Vector3(-5.34086, 1.44243, -0.54149), Vector3(-5.34691, 1.4111, -0.74166), 22.0],
+	"seasidepair": [Vector3(-5.417, 1.489, -0.192), Vector3(-5.391, 1.316, -0.722), 31.0],
+	"shelfie": [Vector3(-5.792, 1.355, -0.517), Vector3(-5.394, 1.312, -0.723), 31.0],
+	"tripledge": [Vector3(-5.86, 1.319, 3.056), Vector3(-6.051, 1.337, 2.675), 35.0],
+	"mantelportrait": [Vector3(-5.635, 1.388, 3.624), Vector3(-6.03, 1.358, 3.702), 37.0],
+	"petalpair": [Vector3(-6.051, 1.692, -1.815), Vector3(-6.153, 1.686, -1.17), 34.0],
+	"twigsnow": [Vector3(-0.296, 0.605, -1.658), Vector3(-0.77, 0.614, -1.19), 30.0],
+	"snowfireside": [Vector3(-0.722, 0.334, -2.268), Vector3(-0.797, 0.642, -1.177), 29.0],
+	"summervase": [Vector3(3.186, 1.078, 4.406), Vector3(2.862, 1.009, 4.768), 38.0],
+	"kittenpaw": [Vector3(6.041, 1.373, 3.921), Vector3(6.45, 1.39, 3.57), 32.0],
+	"windowsnow": [Vector3(4.484, 0.681, 4.59), Vector3(4.838, 0.669, 5.031), 33.0],
+	"ripples": [Vector3(-0.487, 0.557, 1.214), Vector3(-0.746, 0.474, 1.367), 32.0],
+	"icecut": [Vector3(-0.557, 0.489, 1.38), Vector3(-0.746, 0.453, 1.373), 24.0],
+	"freshsip": [Vector3(-0.646, 0.686, 1.402), Vector3(-0.746, 0.507, 1.367), 32.0],
+	"crystalpaw": [Vector3(-0.445, 0.445, 1.634), Vector3(-0.748, 0.467, 1.362), 34.0],
+	"wateredge": [Vector3(-5.382, 1.103, -4.22), Vector3(-5.6, 0.977, -4.45), 29.0],
+	"sinksip": [Vector3(-5.651, 1.197, -4.273), Vector3(-5.6, 1.004, -4.45), 27.0],
+	"sinkheel": [Vector3(-5.437, 0.953, -4.403), Vector3(-5.598, 0.943, -4.45), 23.0],
+	"nightwater": [Vector3(3.733, 0.772, -0.177), Vector3(3.49, 0.619, -0.365), 32.0],
+	"bedglassrim": [Vector3(3.492, 0.847, -0.29), Vector3(3.49, 0.646, -0.365), 31.0],
+	"pawsip": [Vector3(3.33, 0.623, -0.024), Vector3(3.49, 0.599, -0.365), 29.0],
+	"baluster": [Vector3(-5.798, 1.36, 3.754), Vector3(-5.99, 1.316, 3.82), 35.0],
+	"fineglass": [Vector3(-4.313, 1.257, -0.582), Vector3(-4.055, 1.167, -0.925), 36.0],
+	"finelip": [Vector3(-4.089, 1.374, -0.72), Vector3(-4.055, 1.224, -0.925), 33.0],
+	"roundfoot": [Vector3(-3.871, 1.136, -0.872), Vector3(-4.055, 1.093, -0.925), 31.0],
+	"glasspaw": [Vector3(-4.586, 1.159, -0.554), Vector3(-4.055, 1.146, -0.925), 29.0],
+	"blackcoffee": [Vector3(3.458, 0.652, -4.539), Vector3(3.28, 0.537, -4.531), 32.0],
+	"darkheel": [Vector3(3.474, 0.485, -4.546), Vector3(3.28, 0.493, -4.53), 24.0],
+	"mountcut": [Vector3(-5.83959, 1.47228, 2.72525), Vector3(-6.05138, 1.43374, 2.73078), 21.0],
+	"firetrip": [Vector3(-5.14, 1.508, 3.135), Vector3(-5.999, 1.359, 3.153), 42.0],
+	"highstem": [Vector3(-5.616, 1.454, 3.73), Vector3(-5.99, 1.38, 3.82), 41.0],
+	"halfsummer": [Vector3(2.969, 1.162, 4.267), Vector3(2.81, 1.015, 4.78), 37.0],
+	"wintersmile": [Vector3(4.9292, 0.74879, 4.73525), Vector3(4.87, 0.691, 5.03), 35.0],
+	"pagecat": [Vector3(6.14988, 1.44079, 3.4992), Vector3(6.45, 1.383, 3.48), 35.0],
+	"forgetcup": [Vector3(3.636, 0.605, -4.462), Vector3(3.28, 0.52, -4.531), 31.0],
+	"coffeepawprint": [Vector3(3.826, 0.388, -4.668), Vector3(3.273, 0.522, -4.534), 32.0],
 	"deerhide": [Vector3(2.027, 2.02, 2.316), Vector3(2.205, 1.99, 2.18), 30.0],
 	"birdcoat": [Vector3(-0.651, 0.597, -1.427), Vector3(-0.47, 0.56, -1.31), 24.0],
 	"cabinlight": [Vector3(-5.866, 1.331, 3.076), Vector3(-5.986, 1.323, 3.09), 24.0],
@@ -3228,7 +3284,79 @@ func _check_figurines() -> void:
 	expect(shelf.size() == 13, "all thirteen small figures remain distinct")
 
 
+func _check_photographs() -> void:
+	var seen := {}
+	for p in Props.all:
+		if p.kind != &"picture_frame": continue
+		var l: PropLooks.Look = p.look
+		var caption := str(p.options.get("picture", ""))
+		var proxy := l.shapes[0][0] as BoxShape3D
+		expect(proxy and proxy.size.distance_to(l.box.size) < 0.0001 and absf(l.box.position.y) < 0.0001,
+				"%s rests on its box" % caption)
+		# Use the plane of the print before fitting. Only the pane in
+		# front of it belongs to the detachable glass.
+		if not expect(l.fill and l.fill.get_surface_count() == 1 and l.fill.surface_get_material(0).resource_name == "glass",
+				"%s has removable glazing" % caption): continue
+		var foot := 0
+		var top := INF
+		var low := -INF
+		var normal := Vector3.FORWARD.rotated(Vector3.RIGHT, deg_to_rad(10.0))
+		for v: Vector3 in l.fill.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			top = minf(top, v.dot(normal))
+		for i in l.mesh.get_surface_count():
+			var data := l.mesh.surface_get_arrays(i)
+			for pt: Vector3 in data[Mesh.ARRAY_VERTEX]:
+				if pt.y > 0.00015: continue
+				if pt.z > 0.024: foot |= 4
+				elif pt.x < -0.032: foot |= 1
+				elif pt.x > 0.032: foot |= 2
+			var ink := l.mesh.surface_get_material(i) as ShaderMaterial
+			if ink and ink.shader == preload("res://shaders/house/keepsake.gdshader"):
+				seen[int(ink.get_shader_parameter(&"picture_id"))] = true
+				var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+				var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+				var corners := 0
+				for j in points.size():
+					low = maxf(low, points[j].dot(normal))
+					if (points[j].x < 0) == (uv[j].x > 0.5) and (points[j].y > l.box.size.y * 0.5) == (uv[j].y < 0.5):
+						corners += 1
+				expect(corners == 4, "%s prints upright and reads left to right" % caption)
+		expect(foot == 7 and l.mesh.get_surface_count() <= 3, "%s stands on two feet and one stay" % caption)
+		expect(top - low > 0.0004 and top - low < 0.002, "%s print clears the glass by %.2f mm" % [caption, (top - low) * 1000.0])
+	expect(seen.has_all([0, 1, 2, 3, 4, 5, 6, 7, 8]), "nine different family pictures")
+
+
+func _check_drinks() -> void:
+	var contents := {}
+	var stems := 0
+	for p in Props.all:
+		if p.kind not in [&"glass", &"wine_glass"]: continue
+		var l: PropLooks.Look = p.look
+		var stem: bool = p.kind == &"wine_glass"
+		var height := 0.205 if stem else 0.1185
+		expect(absf(l.box.position.y) < 0.0001 and absf(l.box.end.y - height) < 0.0006,
+				"%s meets the shelf and matches the shard height" % p.kind)
+		expect(l.mesh.get_surface_count() == 1 and l.mesh.surface_get_material(0).resource_name == "glass" and l.dark_body == 0,
+				"%s keeps its clear sides in one surface" % p.kind)
+		if stem:
+			if l.shapes[0][0] is ConvexPolygonShape3D and not l.fill: stems += 1
+			continue
+		var cylinder := l.shapes[0][0] as CylinderShape3D
+		expect(cylinder and absf(cylinder.radius - 0.0365) < 0.0003, "the glass keeps its rolling radius")
+		if not expect(l.fill and l.fill.get_surface_count() == 1, "the drink comes out in one piece"): continue
+		var line := l.fill.get_aabb().end.y
+		var extent := 0.0
+		for v: Vector3 in l.fill.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			extent = maxf(extent, Vector2(v.x, v.z).length())
+		expect(line > 0.083 and line < 0.087 and extent < 0.0345, "%s stays inside the thin wall" % p.holds)
+		contents[p.holds] = contents.get(p.holds, 0) + 1
+	expect(stems == 2 and contents.get("coffee", 0) == 1 and contents.get("water", 0) == 3,
+			"two stems, three waters and the forgotten coffee")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("tripprint") or views.has("pagecat"): _check_photographs()
+	if views.has("ripples") or views.has("nightwater"): _check_drinks()
 	if views.has("mantlesnow") or views.has("railglass"): _check_globes()
 	if views.has("northpillows") or views.has("sofacovers"): _check_covers()
 	if views.has("shepherdpair") or views.has("foxden"): _check_figurines()
@@ -3586,10 +3714,12 @@ func _geometry() -> void:
 				&"glasses", &"keys", &"phone", &"letter", &"pen", &"binder", &"storage_box", &"parcel",
 				&"toy_mouse", &"ball", &"hair_tie", &"spring", &"yarn_ball", &"dice", &"feather", &"tape", &"scissors_case",
 				&"candle", &"vase", &"paper_sheet", &"record", &"coin", &"bell",
+				&"glass", &"wine_glass", &"picture_frame",
 				&"cushion", &"snow_globe", &"carving", &"figure"]: continue
 		var item := str(p.options.get("plant", p.options.get("sundry", p.kind)))
 		if p.kind in [&"carving", &"figure"]: item += " " + str(p.options.get("title", "plain"))
-		if p.kind in [&"cushion", &"snow_globe"]: item += " " + str(p.home.origin)
+		if p.kind in [&"cushion", &"snow_globe", &"glass", &"wine_glass"]: item += " " + str(p.home.origin)
+		if p.kind == &"picture_frame": item += " " + str(p.options.get("picture", "plain"))
 		if p.kind == &"jar": item = "jar of " + str(p.holds)
 		if p.kind == &"alarm_clock" and p.options.has("size"): item = "alarm_clock bedside"
 		if p.kind == &"magazine": item = "magazine " + str(p.options.get("edition", "plain"))
@@ -3848,6 +3978,18 @@ func go() -> void:
 			var restore_shadows: Array[Callable] = []
 			var reverse: Array[Array] = []
 			var bare_sleeve := id in ["sleeveart", "sleeveback", "discface", "sleevefold", "albumtype", "groovecut", "spindlehole", "jacketprint", "thumbcut"]
+			# Turn only the displayed photograph, including its removable
+			# glass. Keep the body and the easel at their original location.
+			if id in ["frameback", "easelpin", "brassfoot", "paperback"]:
+				var photo := "a summer at the lake" if id == "paperback" else "two people laughing"
+				for p in Props.all:
+					if p.kind != &"picture_frame" or p.options.get("picture") != photo: continue
+					for child in p.get_children():
+						if child is MeshInstance3D and (child.mesh == p.look.mesh or child.mesh == p.look.fill):
+							reverse.append([child, child.transform])
+							child.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) * child.transform
+							if child.mesh == p.look.mesh: _inspection_shadow(p, restore_shadows, child)
+					break
 			var back_cover := id in ["sagezip", "ivoryzip", "gingerzip", "spiceback", "sageback"]
 			if back_cover or bare_sleeve or id in ["phoneback", "rearoptic", "coinback", "coinyear", "bellinside", "clapper", "belllink"]:
 				for p in Props.all:

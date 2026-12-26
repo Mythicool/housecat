@@ -93,7 +93,7 @@ func _chimney() -> void:
 	for i in 3: k.box(Vector3(0.527, HEARTH, 0.44), Vector3((i - 1) * 0.530, HEARTH * 0.5 + [0.0, 0.0008, -0.0006][i], -DEEP - 0.215), slate, 0.006)
 	# the beam is an old one: hewn, with cracks and softened edges
 	var oak := Mats.of("oak", Color(0.60, 0.50, 0.42))
-	LivingSoft.block(k, Vector3(SHELF_WIDE, 0.115, SHELF_DEEP + 0.05), Vector3(0, SHELF - 0.0575, -DEEP - SHELF_DEEP * 0.5 + 0.02), oak, {"radius": 0.012, "bulge": Vector3.ZERO, "fold": 0.0045, "grain": 0, "step": 0.03, "seed": 44})
+	LivingSoft.block(k, Vector3(SHELF_WIDE, 0.115, SHELF_DEEP + 0.05), Vector3(0, SHELF - 0.0575, -DEEP - SHELF_DEEP * 0.5 + 0.02), oak, {"radius": 0.012, "bulge": Vector3.ZERO, "fold": 0.0045, "grain": 0, "step": 0.03, "seed": 44, "level_top": true})
 	for s: float in [-1.0, 1.0]:
 		_corbel(k, s * 0.56, oak)
 	k.place(self)

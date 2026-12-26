@@ -10,11 +10,12 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 	var c: Color = o.get("color", Color(0.9, 0.88, 0.82))
 	var H := Kit.HERE
 	match kind:
-		&"glass", &"wine_glass", &"cup":
+		&"glass", &"wine_glass": _drink(k, fill, kind, o)
+		&"cup":
 			var w := PropWalls.of(kind, o)
 			k.lathe(PropWalls.profile(w), H, "glass", 0.0008, 40)
 			if w.has("keep"): k.lathe(w.keep, H, "glass", 0.0008, 32)
-			if o.has("holds"): fill.lathe([[0.0, 0.0095], [0.0302, 0.0105], [0.0338, 0.084], [0.0, 0.0838]] if kind == &"glass" else [[0.0, 0.094], [0.034, 0.120], [0.0385, 0.148], [0.0, 0.148]], H, _liquid(o.holds), 0.0004, 40)
+			if o.has("holds"): fill.lathe([[0.0, 0.094], [0.034, 0.120], [0.0385, 0.148], [0.0, 0.148]], H, _liquid(o.holds), 0.0004, 40)
 		&"mug":
 			var w := PropWalls.of(kind, o)
 			_banded(k, PropWalls.profile(w), 2, [0.765, 0.793, 0.825, 0.836], c, &"glazed_ceramic", 32, 0.0015)
@@ -121,20 +122,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			shell.shader = preload("res://shaders/house/egg_shell.gdshader")
 			k.tint = Color(0.88, 0.70, 0.55)
 			k.lathe(PropWalls.of(kind, o).out, Kit.put(0, 0.0205, -0.028, 0, 90), shell, 0.0, 36)
-		&"picture_frame":
-			var v: Variant = o.get("size", 0.19)
-			var h: float = v.y if v is Vector3 else v
-			var wide: float = v.x if v is Vector3 else h * 0.78
-			var f := Kit.put(0, h * 0.5 + 0.003, 0, 0, 10)
-			var bar := minf(wide, h) * 0.11
-			var wood := P.m(k, &"oak", o.get("color", Color(0.75, 0.62, 0.50)))
-			for side: float in [-1.0, 1.0]:
-				k.box(Vector3(bar, h, 0.013), f * Kit.put(side * (wide - bar) * 0.5, 0, 0), wood, 0.002)
-				k.box(Vector3(wide - bar * 2.0, bar, 0.013), f * Kit.put(0, side * (h - bar) * 0.5, 0), wood, 0.002)
-			k.box(Vector3(wide - bar, h - bar, 0.004), f * Kit.put(0, 0, 0.003), P.m(k, &"cardboard", Color(0.5, 0.42, 0.34)), 0.0)
-			P.card(k, &"polaroid", f * Kit.put(0, 0, -0.0005, 180), Vector2(wide - bar * 2.0, h - bar * 2.0))
-			fill.box(Vector3(wide - bar * 2.0, h - bar * 2.0, 0.0015), f * Kit.put(0, 0, -0.003), "glass", 0.0)
-			k.box(Vector3(0.028, h * 0.72, 0.003), Kit.put(0, h * 0.35, 0.030, 0, -14), P.m(k, &"cardboard", Color(0.35, 0.30, 0.26)), 0.001)
+		&"picture_frame": _keepsake(k, fill, o)
 		&"magazine": _periodical(k, o)
 		&"bread": _bread(k, o)
 		&"apple": _apple(k)
@@ -187,6 +175,304 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		_: return false
 	k.tint = Color.WHITE
 	return true
+
+
+## Drinking glasses keep the shatter profile's contact, shoulders, well and
+## rim. The stem and bowl are one continuous skin, with no internal caps.
+static func _drink(k: Kit, fill: Kit, kind: StringName, o: Dictionary) -> void:
+	var w := PropWalls.of(kind, o)
+	var stem := kind == &"wine_glass"
+	var crystal := _crystal(1 if stem else 0)
+	var shift := k.shift
+	k.shift = false     # register the polished arrises to their cut panels
+	if stem:
+		k.lathe([[0, 0.00094], [0.026, 0.00065], [0.0312, 0], [0.0332, 0],
+			[0.0338, 0.00025], [0.034, 0.00085], [0.034, 0.00128], [0.03379, 0.0018],
+			[0.0328, 0.00217], [0.009, 0.00557], w.keep[3], [0.0051, 0.00765],
+			[0.00428, 0.01215], w.keep[4], [0.0036, 0.059], [0.00395, 0.066],
+			[0.0048, 0.06825], [0.00631, 0.06985], [0.00665, 0.07125],
+			[0.00625, 0.07271], [0.0046, 0.07451], [0.00383, 0.07648], w.keep[5],
+			[0.00468, 0.08435], w.keep[6], w.out[1], [0.0196, 0.0968],
+			[0.0306, 0.1097], w.out[2], [0.039, 0.131], [0.04072, 0.143], w.out[3],
+			[0.0406, 0.159], [0.03754, 0.184], [0.03406, 0.2045],
+			[0.03394, 0.2048], [0.03356, 0.205], [0.03316, 0.20487], [0.033, 0.2045],
+			[0.03648, 0.184], [0.03955, 0.159], w["in"][2], [0.03964, 0.143],
+			[0.038, 0.131], w["in"][1], [0.02945, 0.111], [0.0172, 0.1007],
+			[0.0087, 0.0945], w["in"][0]], Kit.HERE, crystal, 0.0, 40)
+	else:
+		# The heel rests on a narrow annulus. The inside is smooth, even
+		# below the cut panels, so the water can reach the wall all round.
+		k.lathe([[0, 0.00108], [0.024, 0.00072], [0.027, 0.00059], [0.02835, 0],
+			[0.02968, 0], [0.03041, 0.00041], [0.03179, 0.00179], w.out[2],
+			[0.03212, 0.005], [0.03225, 0.0085], [0.03243, 0.013],
+			[0.03398, 0.053], [0.03421, 0.059], [0.03464, 0.070],
+			[0.03645, 0.1167], [0.036472, 0.11746], [0.03636, 0.1179],
+			[0.03606, 0.11821], [0.03574, 0.1183], [0.03538, 0.11823],
+			[0.03512, 0.11798], [0.035, 0.1175], [0.03056, 0.0115],
+			[0.03044, 0.01047], [0.02955, 0.010], w["in"][0]], Kit.HERE, crystal, 0.0, 48)
+		_drink_flutes(k._bufs[crystal])
+	k.shift = shift
+	if o.has("holds"): _drink_fill(fill, stem, o.holds)
+
+
+static func _crystal(form: int) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/house/drink.gdshader")
+	mat.resource_name = "glass"
+	mat.set_shader_parameter(&"form", form)
+	var smudge := TexBaker.get_set(&"smudge")
+	if not smudge.is_empty():
+		mat.set_shader_parameter(&"tex_relief", smudge.relief)
+		mat.set_shader_parameter(&"tile", smudge.tile)
+	return mat
+
+
+## Eight shallow thumb cuts with arched ends. Carry the new tangents and
+## normals across the seam so the room reflections bend with the facets.
+static func _drink_flutes(b: Kit.Buf) -> void:
+	var cut: Array[float] = [0.00032, 0.00064, 0.00054, 0.0]
+	for i in 49:
+		var depth := 0.5 - 0.5 * cos(TAU * (i % 6) / 6.0)
+		var arch := sqrt(depth)
+		var radial := Vector3(cos(TAU * i / 48.0), 0, -sin(TAU * i / 48.0))
+		for row in range(9, 13):
+			var a := row * 49 + i
+			var y := b.v[a].y
+			if row == 9: y += 0.0016 * (1.0 - arch)
+			if row >= 11: y += 0.014 * (arch - 0.45)
+			var r := 0.032 + (y - 0.002) * 0.0045 / 0.116 - cut[row - 9] * depth
+			b.v[a] = radial * r + Vector3.UP * y
+	for row in range(8, 14):
+		for i in 49:
+			var a := row * 49 + i
+			var du := (b.v[row * 49 + (i + 1) % 48] - b.v[row * 49 + (i + 47) % 48]).normalized()
+			var lo := (b.v[a] - b.v[a - 49]).normalized()
+			var hi := (b.v[a + 49] - b.v[a]).normalized()
+			var n := du.cross(lo + hi).normalized()
+			var radial := Vector3(b.v[a].x, 0, b.v[a].z).normalized()
+			# Preserve the bite of the facets between the six samples of each cut.
+			var around := Vector3.UP.cross(radial)
+			n = (n + 0.82 * around * around.dot(n)).normalized()
+			var t := du.slide(n).normalized()
+			b.n[a] = n
+			b.t[a] = Vector4(t.x, t.y, t.z, 1.0)
+
+
+## The entire liquid, including the rolled edge and remnants of crema,
+## lives on the detachable fill mesh. Keep its angles in step with the wall.
+static func _drink_fill(fill: Kit, stem: bool, what: String) -> void:
+	var water := what == "water"
+	var coffee := what == "coffee"
+	var mat: Material = _crystal(2) if water else (Mats.of(&"gloss") if coffee else _liquid(what))
+	var sides := 40 if stem else 48
+	var y := 0.148 if stem else 0.0838
+	var radius := 0.03978 if stem else 0.03353
+	var profile := [[0, 0.094], [0.0085, 0.0948], [0.017, 0.10095], [0.02921, 0.1112],
+		[0.03484, 0.11914], [0.03781, 0.131], [0.03949, 0.143]] if stem else [
+		[0, 0.00916], [0.0294, 0.01015], [0.03035, 0.01155]]
+	profile.append_array([[radius - 0.00005, y - 0.001], [radius, y + 0.00086],
+		[radius - 0.00032, y + 0.00039], [radius - 0.00102, y + 0.00010],
+		[radius - 0.0025, y], [0, y]])
+	var old := fill.tint
+	if coffee: fill.tint = Color("30190f")
+	fill.lathe(profile, Kit.HERE, mat, 0.0, sides)
+	if coffee: _drink_crema(fill, mat, sides, profile.size(), y, radius)
+	fill.tint = old
+
+
+static func _drink_crema(fill: Kit, mat: Material, sides: int, rows: int, y: float, r: float) -> void:
+	var b: Kit.Buf = fill._bufs[mat]
+	for i in sides + 1:
+		var a := TAU * i / sides
+		var patch := smoothstep(-0.66, 0.9, sin(a * 3.0 - 0.8) + 0.49 * cos(a * 7.0) + 0.27 * sin(a * 13.0))
+		var idx := (rows - 5) * (sides + 1) + i
+		b.c[idx] = Color("71391c")
+		b.c[idx + sides + 1] = Color("6d3417").lerp(Color("c99150"), patch)
+		b.c[idx + 2 * (sides + 1)] = Color("381c0f").lerp(Color("af6e39"), patch)
+		b.c[idx + 3 * (sides + 1)] = Color("26140c")
+	# A few tiny domes cling to the fading patches at the waterline.
+	for bead: Vector3 in [Vector3(0.61, 0.00148, 0.00052), Vector3(0.64, 0.00132, 0.0003),
+			Vector3(0.59, 0.00092, 0.00027), Vector3(2.72, 0.00117, 0.00043),
+			Vector3(2.75, 0.00142, 0.00029), Vector3(4.81, 0.00125, 0.00038)]:
+		var p := Vector3(cos(bead.x), 0, -sin(bead.x)) * (r - bead.y)
+		fill.tint = Color("b67c45")
+		fill.lathe([[bead.z, 0], [bead.z * 0.76, bead.z * 0.64], [0, bead.z * 0.85]],
+			p + Vector3.UP * (y - 0.00004), mat, 0, 7)
+
+
+## The caption chooses the cut of the stock and the stain. The outside
+## dimensions, 10 degree lean and removable pane match the loose frame.
+static func _keepsake(k: Kit, fill: Kit, o: Dictionary) -> void:
+	var v: Variant = o.get("size", 0.19)
+	var h: float = v.y if v is Vector3 else v
+	var wide: float = v.x if v is Vector3 else h * 0.78
+	var bar := minf(wide, h) * 0.11
+	var f := Kit.put(0, h * 0.5 + 0.003, 0, 0, 10)
+	var glass := Vector2(wide, h) - Vector2.ONE * (2.0 * bar)
+	fill.box(Vector3(glass.x, glass.y, 0.0015), f * Kit.put(0, 0, -0.003), _crystal(3), 0.0)
+	var stock: Array = { # moulding, stain and photograph
+		"a holiday": [0, "ac6641", 0],
+		"the cat, much younger": [1, "607c70", 1],
+		"two people laughing": [0, "643b32", 2],
+		"a house by the sea": [2, "5c8196", 3],
+		"robin and the cat": [2, "dd985b", 4],
+		"a cat in a snowy garden": [0, "37584e", 5],
+		"a summer at the lake": [0, "593934", 6],
+		"the cat as a kitten": [2, "e4c28f", 7],
+		"two people in snow": [1, "c2b7a2", 8],
+	}.get(o.get("picture", ""), [0, "996344", 0])
+	var cut: int = stock[0]
+	var stain: Color = o.get("color", Color(stock[1]))
+	var wood := Mats.of(&"painted_wood" if cut == 1 or stock[1] in ["5c8196", "37584e"] else &"birch")
+	var metal := Mats.of(&"brass")
+	var saved := k.frame
+	var shift := k.shift
+	k.frame = saved * f
+	_keepsake_rails(k, wood, metal, Vector2(wide, h), bar, cut, stain)
+	_keepsake_back(k, wood, metal, wide, h, bar)
+	# A bevel cut in the mount leaves nearly the whole pane for the print.
+	var x := glass.x * 0.5
+	var y := glass.y * 0.5
+	k.tint = Color("fff3dc")
+	k.trim([[0.0003, 0.00043], [0.0003, 0.00181], [-0.00144, 0.00181],
+		[-0.00204, 0.00112]], [Vector3(-x, y, 0), Vector3(x, y, 0),
+		Vector3(x, -y, 0), Vector3(-x, -y, 0)], Vector3.FORWARD, wood, true, 0)
+	k.tint = Color.WHITE
+	k.shift = false
+	var paper := glass - Vector2.ONE * 0.00367
+	k.sheet(1, 1, func(u: float, v_down: float) -> Vector3:
+		return Vector3((0.5 - u) * paper.x, (0.5 - v_down) * paper.y, -0.00108),
+		Kit.HERE, _keepsake_print(stock[2]))
+	k.shift = shift
+	k.frame = saved
+	_keepsake_easel(k, wood, metal, f, wide, h)
+	k.tint = Color.WHITE
+
+
+## The path follows the outer arris. Each profile returns behind the
+## rebate for the backing board. The grain turns at each mitre.
+static func _keepsake_rails(k: Kit, wood: Material, metal: Material, size: Vector2, b: float, cut: int, stain: Color) -> void:
+	var x := size.x * 0.5
+	var y := size.y * 0.5
+	var path := [Vector3(-x, y, 0), Vector3(x, y, 0), Vector3(x, -y, 0), Vector3(-x, -y, 0)]
+	var rail := [[-0.61 * b, -0.00628], [-0.57 * b, -0.0065], [-0.0012, -0.0065],
+		[-0.00041, -0.00619], [0, -0.00527], [0, 0.0045], [-0.00058, 0.00591], [-0.002, 0.0065]]
+	match cut:
+		1: # A pair of fine reeds on painted stock.
+			rail.append_array([[-0.22 * b, 0.0065], [-0.29 * b, 0.0058], [-0.31 * b, 0.0051],
+				[-0.35 * b, 0.0051], [-0.42 * b, 0.00589], [-0.48 * b, 0.00604],
+				[-0.54 * b, 0.00589], [-0.62 * b, 0.00478], [-0.74 * b, 0.00432]])
+		2: # Wide flat face, with a chamfer on the sight edge.
+			rail.append_array([[-0.52 * b, 0.0065], [-0.58 * b, 0.00638], [-0.75 * b, 0.00432]])
+		_: # Rolled edge, cove and a gilt slip.
+			rail.append_array([[-0.21 * b, 0.0065], [-0.28 * b, 0.00614], [-0.35 * b, 0.00521],
+				[-0.44 * b, 0.00443], [-0.58 * b, 0.00391], [-0.69 * b, 0.00394]])
+	rail.append_array([[-0.78 * b, 0.00432], [-0.88 * b, 0.00474], [-0.96 * b, 0.00468],
+		[-b, 0.00411], [-b, -0.00033], [-0.98 * b, -0.00063], [-0.61 * b, -0.00063], [-0.61 * b, -0.00628]])
+	k.tint = stain
+	k.trim(rail, path, Vector3.FORWARD, wood, true, 0)
+	k.tint = Color("e9bd93") if cut == 0 else Color("ffe7bd")
+	k.trim([[-0.77 * b, 0.00423], [-0.81 * b, 0.00491], [-0.87 * b, 0.00515],
+		[-0.93 * b, 0.00502], [-0.96 * b, 0.00456]], path, Vector3.FORWARD, metal, true, 0)
+	if cut == 0:
+		k.trim([[-0.34 * b, 0.00528], [-0.36 * b, 0.00541], [-0.40 * b, 0.00503],
+			[-0.42 * b, 0.00451]], path, Vector3.FORWARD, metal, true, 0)
+	elif cut == 2:
+		# Two inlaid square pegs across each of the four corner joints.
+		for s: float in [-1.0, 1.0]:
+			for t: float in [-1.0, 1.0]:
+				k.tint = stain.darkened(0.38)
+				for i in 2:
+					var p := Vector3(s * (x - b * (0.34 if i == 0 else 0.86)),
+						t * (y - b * (0.86 if i == 0 else 0.34)), -0.00648)
+					k.box(Vector3(0.0021, 0.0021, 0.00037), p, wood, 0)
+
+
+## Fibreboard, dark paper seal, and four pivoting turn buttons.
+static func _keepsake_back(k: Kit, wood: Material, metal: Material, w: float, h: float, bar: float) -> void:
+	var back := Vector2(w, h) - Vector2.ONE * (1.22 * bar)
+	k.tint = Color("594539")
+	k.box(Vector3(back.x + 0.0003, back.y + 0.0003, 0.00489), Vector3(0, 0, 0.00192), wood, 0)
+	k.tint = Color("776052")
+	k.box(Vector3(back.x - 0.0016, back.y - 0.0016, 0.00104), Vector3(0, 0, 0.00468), wood, 0)
+	k.tint = Color("f9eaca")
+	k.box(Vector3(w - 2 * bar, h - 2 * bar, 0.00053), Vector3(0, 0, -0.00072), wood, 0)
+	for s: float in [-1.0, 1.0]:
+		for t: float in [-1.0, 1.0]:
+			var x := (w * 0.5 - bar * 0.39) * s
+			var y := h * 0.28 * t
+			k.tint = Color("cda37c")
+			k.box(Vector3(0.012, 0.0044, 0.00074), Vector3(x - 0.0036 * s, y, 0.00681), metal, 0)
+			k.box(Vector3(0.00176, 0.0044, 0.00158), Vector3(x - 0.00872 * s, y, 0.00591), metal, 0)
+			_keepsake_screw(k, metal, Kit.put(x, y, 0.00712, 0, 0, x * 419 + y * 151))
+
+
+## Shallow slotted brass screws, facing the back (+Z).
+static func _keepsake_screw(k: Kit, metal: Material, at: Transform3D) -> void:
+	k.tint = Color("fff3d8")
+	k.lathe([[0.00143, 0], [0.00112, 0.00046], [0, 0.00046]],
+		at * Kit.put(0, 0, 0, 0, 90), metal, 0, 8)
+	k.tint = Color("4b392b")
+	k.box(Vector3(0.00191, 0.00031, 0.00013), at * Kit.put(0, 0, 0.00047), metal, 0)
+
+
+static func _keepsake_easel(k: Kit, wood: Material, metal: Material, f: Transform3D, w: float, h: float) -> void:
+	# The limits of the original 14 degree bevelled leg also set the box
+	# collider. The front feet and the easel share the shelf plane.
+	var lean := deg_to_rad(14.0)
+	var ground := 0.0
+	var reach := 0.03 + (0.36 * h - 0.001) * sin(lean) + 0.0015 * cos(lean)
+	k.tint = Color("c39974")
+	for s: float in [-1.0, 1.0]:
+		k.lathe([[0, 0], [0.00328, 0], [0.00365, 0.00081], [0.0029, 0.00232], [0.00394, 0.00323],
+			[0.00394, 0.00576]], Vector3(0.36 * w * s, ground, -0.5 * h * sin(deg_to_rad(10.0))), metal, 0, 8)
+	var joint := f * Kit.put(0, h * 0.18, 0.00756)
+	# A fixed leaf on the back board and a moving tongue on the leg.
+	k.box(Vector3(0.024, 0.0103, 0.00106), joint * Kit.put(0, 0.00554, -0.00191), metal, 0)
+	k.tube([Vector3(-0.013, 0, 0), Vector3(0.013, 0, 0)], 0.00163, joint, metal, false, 1, 8)
+	k.tint = Color("fbe7bc")
+	k.lathe([[0.00158, -0.005], [0.00195, -0.00468], [0.00195, 0.00468], [0.00158, 0.005]],
+		joint * Kit.put(0, 0, 0, 0, 0, -90), metal, 0, 8)
+	for s: float in [-1.0, 1.0]:
+		_keepsake_screw(k, metal, joint * Kit.put(s * 0.0079, 0.0065, -0.00143, 0, 0, s * 37))
+
+	var toe := Vector3(0, ground, reach - 0.0018)
+	var axis := toe.direction_to(joint.origin)
+	# Correct the two extremities for the leg's 0.45 mm edge break.
+	toe.y -= axis.z * 0.00135
+	toe.z = reach - axis.y * 0.0018 - axis.z * 0.00045
+	axis = toe.direction_to(joint.origin)
+	toe.y = ground - axis.z * 0.00135
+	toe.z = reach - axis.y * 0.0018 - axis.z * 0.00045
+	var leg := Transform3D(Basis(Vector3.RIGHT, axis, Vector3.RIGHT.cross(axis)), toe)
+	var length := toe.distance_to(joint.origin)
+	k.tint = Color("523b31")
+	k.extrude([[-0.015, 0], [0.015, 0], [0.017, 0.002], [0.017, 0.010],
+		[0.0117, length - 0.009], [0.0109, length - 0.00124],
+		[-0.0109, length - 0.00124], [-0.0117, length - 0.009], [-0.017, 0.010], [-0.017, 0.002]],
+		0.0036, leg, wood, 0.00045, true)
+	k.tint = Color("c39974")
+	k.box(Vector3(0.00947, 0.00986, 0.00073), leg * Kit.put(0, length - 0.0054, 0.00193), metal, 0)
+	_keepsake_screw(k, metal, leg * Kit.put(0, length - 0.0074, 0.00223, 0, 0, 12))
+
+	# A short cloth stay limits how far the stand can open. Its ends
+	# disappear beneath little brass cleats at the panel and the leg.
+	var start := f * Kit.put(0, -0.26 * h, 0.00532)
+	var end := leg * Kit.put(0, length * 0.34, -0.00178)
+	var run := start.origin.direction_to(end.origin)
+	var strap := Transform3D(Basis(Vector3.RIGHT, run.cross(Vector3.RIGHT), run), start.origin.lerp(end.origin, 0.5))
+	k.tint = Color("805242")
+	k.box(Vector3(0.0085, 0.00079, start.origin.distance_to(end.origin)), strap, wood, 0)
+	k.tint = Color("cda37c")
+	for clip: Transform3D in [start, end]:
+		k.box(Vector3(0.011, 0.00236, 0.00104), clip, metal, 0)
+
+
+static func _keepsake_print(id: int) -> ShaderMaterial:
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/keepsake.gdshader")
+	ink.set_shader_parameter(&"picture_id", id)
+	return ink
 
 
 ## The turned foot keeps the original contact circle. The brass socket
