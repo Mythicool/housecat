@@ -64,6 +64,8 @@ func _ready() -> void:
 	deed.taken.connect(func(id: StringName, first: bool) -> void: if first and id in Belongings.BIG and deed.big() == Belongings.BIG.size(): begin())
 	Bus.spells_end.connect(func(why: StringName) -> void: if why in ENDS: off())
 	Bus.prop_broke.connect(_on_broke)
+	Bus.morning.connect(func(_d: int) -> void:
+		for p in get_tree().get_nodes_in_group(&"staff_saucer"): p.queue_free())          # washed up
 
 
 func _exit_tree() -> void:
@@ -120,7 +122,7 @@ func _physics_process(dt: float) -> void:
 	var m := _robin.mind
 	m.patience = maxf(m.patience, 0.85)
 	var far := _robin.global_position.distance_to(cat().global_position)
-	_gait(far < NEAR + (0.5 if _slow else 0.0))
+	_gait(far < NEAR + (0.5 if _slow else 0.0) and not _robin.rodeo.on)          # with the cat on the head the cat says how fast
 	_bow_wait -= dt
 	_tick += 1
 	if left <= 0.0:

@@ -111,6 +111,7 @@ func unpack(d: Dictionary) -> void:
 	let_go()
 	clear()
 	if HouseStaff.now: HouseStaff.now.off()          # another life: nobody bows in it yet
+	if HouseLaw.now: HouseLaw.now.new_day()
 	for row: Variant in d.get("mine", []):
 		if not row is Dictionary or not row.get("id") is String: continue
 		var id := Belongings.known(row.id)

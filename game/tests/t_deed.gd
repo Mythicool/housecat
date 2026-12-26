@@ -603,9 +603,9 @@ func nothing_else() -> void:
 ## row of the day -> where the eye is, what it looks at, where the cat is
 const SEATS := {
 	&"work": [Vector3(4.35, 0.45, -2.35), Vector3(5.75, 0.62, -3.65), Vector3(4.6, 0.0, -2.9)], &"watch": [Vector3(-3.30, 0.45, 0.30), Vector3(-2.70, 0.55, 2.00), Vector3(-2.2, 0.0, 0.9)],
-	&"read": [Vector3(-5.75, 0.60, 4.40), Vector3(-5.25, 0.50, 2.85), Vector3(-4.3, 0.0, 3.4)], &"eat": [Vector3(-3.70, 0.55, -2.20), Vector3(-5.15, 0.85, -3.30), Vector3(-4.0, 0.0, -3.0)],
+	&"read": [Vector3(-5.75, 0.60, 4.40), Vector3(-5.25, 0.50, 2.85), Vector3(-4.3, 0.0, 3.4)], &"eat": [Vector3(-4.30, 0.80, -1.75), Vector3(-5.65, 0.90, -2.65), Vector3(-4.99, 0.47, -2.72)],
 	&"dream": [Vector3(-3.05, 0.50, 2.95), Vector3(-1.90, 0.80, 3.90), Vector3(-2.8, 0.0, 3.6)], &"music": [Vector3(-3.95, 0.50, 0.95), Vector3(-5.35, 0.75, -0.05), Vector3(-4.3, 0.0, 0.3)],
-	&"sleep": [Vector3(6.20, 1.15, -0.75), Vector3(5.05, 0.65, 0.35), Vector3(6.0, 0.0, 1.6)]}
+	&"sleep": [Vector3(5.60, 1.45, 1.75), Vector3(4.95, 0.60, 0.15), Vector3(4.35, 0.62, 0.35)]}
 
 
 ## Robin at the places of the cat, one sheet each. --seat=work,eat takes only these

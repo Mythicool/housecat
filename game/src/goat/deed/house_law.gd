@@ -65,16 +65,21 @@ func _ready() -> void:
 	World.scenes[&"house_law"] = ask
 	HumanMind.add_scene(&"deed_up", _up)
 	deed.taken.connect(_on_taken)
-	Bus.morning.connect(func(_d: int) -> void:
-		told.clear()
-		evicted.clear()
-		things.tidy())
+	Bus.morning.connect(func(_d: int) -> void: new_day())
 
 
 func _exit_tree() -> void:
 	if now != self: return
 	now = null
 	if World.scenes.get(&"house_law") == ask: World.scenes.erase(&"house_law")
+
+
+## Nobody has said anything yet, and the laptop is back in its drawer. Also when another life is opened.
+func new_day() -> void:
+	told.clear()
+	evicted.clear()
+	_sits = &""
+	if things: things.tidy()
 
 
 func cat() -> Cat: return World.cat as Cat
