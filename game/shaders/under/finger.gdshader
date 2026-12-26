@@ -17,7 +17,8 @@ varying vec3 rest_n;
 void vertex() {
 	rest = VERTEX;
 	rest_n = NORMAL;
-	mat4 m = bones[0] * COLOR.r + bones[1] * COLOR.g + bones[2] * COLOR.b + bones[3] * COLOR.a;
+	vec4 w = COLOR / dot(COLOR, vec4(1.0));          // stored in 8 bits, and 22 m from the middle of the world one 255th is a hand wide
+	mat4 m = bones[0] * w.r + bones[1] * w.g + bones[2] * w.b + bones[3] * w.a;
 	VERTEX = (m * vec4(VERTEX, 1.0)).xyz;
 	NORMAL = normalize(mat3(m) * NORMAL);
 	TANGENT = normalize(mat3(m) * vec3(0.0, 0.0, -1.0));
@@ -73,11 +74,11 @@ void fragment() {
 	float px = 0.0;
 	if (palm < 0.5) {
 		vec2 q = vec2(rest.x / 0.185, (s - (marks.w - 0.34)) / 0.300);
-		float d = pow(pow(abs(q.x), 3.2) + pow(abs(q.y), 3.2), 1.0 / 3.2), on_ = 0.0;
+		float e = q.y < 0.0 ? 2.2 : 3.2, d = pow(pow(abs(q.x), e) + pow(abs(q.y), e), 1.0 / e), on_ = 0.0;          // round at its root, square at its end
 		px = fwidth(d) + 0.006;
 		on_ = smoothstep(1.0 + px, 1.0 - px, d) * step(0.0, rest_n.y);
 		float fold = exp(-sq((d - 1.05) / 0.055)) * step(0.0, rest_n.y);
-		c *= 1.0 - 0.40 * fold;
+		c *= 1.0 - 0.26 * fold;
 		c = mix(c, blush, 0.35 * exp(-sq((d - 1.17) / 0.10)) * step(0.0, rest_n.y));
 		vec3 tone = mix(vec3(0.60, 0.265, 0.205), vec3(0.72, 0.47, 0.38), smoothstep(-0.50, -0.68, q.y - 0.30 * q.x * q.x));          // the pale moon at the root
 		float free_ = smoothstep(0.74, 0.78, q.y + 0.14 * q.x * q.x);

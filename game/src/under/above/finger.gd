@@ -168,7 +168,8 @@ static func _mesh() -> ArrayMesh:
 			var q := Vector3(signf(x) * pow(absf(x), 0.92) * z.x, y * (z.y if y > 0.0 else z.z), -rows[r])
 			# the nail is a plate that lies in the skin and stands out over the tip
 			var nail := Vector2(q.x / 0.185, (rows[r] - (JOINTS[3] - 0.34)) / 0.300)
-			var d := pow(pow(absf(nail.x), 3.2) + pow(absf(nail.y), 3.2), 1.0 / 3.2)
+			var e := 2.2 if nail.y < 0.0 else 3.2
+			var d := pow(pow(absf(nail.x), e) + pow(absf(nail.y), e), 1.0 / e)
 			if y > 0.0 and d < 1.35:
 				q.y += 0.006 * smoothstep(1.04, 0.94, d) - 0.006 * exp(-pow((d - 1.05) / 0.05, 2.0)) + 0.008 * exp(-pow((d - 1.17) / 0.07, 2.0)) * smoothstep(0.7, 0.2, nail.y)
 				if nail.y > 0.0 and d < 1.0: q.y = lerpf(q.y, maxf(q.y, (_size(JOINTS[3] - 0.34).y - 0.010 * nail.y - 0.058 * nail.y * nail.y) * sqrt(maxf(1.0 - pow(q.x / 0.232, 2.0), 0.0))), smoothstep(0.0, 0.5, nail.y))          # it goes on straight where the skin already falls away
