@@ -99,7 +99,7 @@ class Ask extends Interact:
 		var p := cat.global_position
 		var out := Porch.is_out(p)
 		if absf(p.z - (5.55 if out else 4.80)) > 0.75 or p.x < -4.95 or p.x > -2.95: return false
-		prompt = "In, please" if out else "Out, please"
+		prompt = "In, please" if out else "Out to the garden"
 		rank = 1.1
 		pose = &"scratch" if out else &"sit"
 		spot = Transform3D(Basis(Vector3.UP, 0.0 if out else PI), Vector3(clampf(p.x, -4.3, -3.4), p.y, 5.56 if out else 4.74))
@@ -243,7 +243,7 @@ func tick(cat: Cat, dt: float) -> void:
 		_was_out = out
 		if cat.mode != Cat.Mode.CARRIED and absf(cat.global_position.x + 3.8) < 0.9:
 			passes += 1
-			if passes == 1: Bus.thought.emit("Cold. Wet. Who ordered this?", 3.0)
+			if passes == 1 and out: Bus.thought.emit("Tiny tracks down the ramp to my left.", 3.5)
 			Bus.cat_did.emit(&"porch_out" if out else &"porch_in", leaf)
 	# nobody comes: the latch gives way
 	if _asked > -50.0 and _t - _asked > LATCH and (not _is_coming() or _t - _asked > PATIENCE):

@@ -1,7 +1,7 @@
 class_name Garden
 extends Node3D
 ## What stands outside of the windows: snow, fence, bare trees, firs, bushes, a bird feeder, neighbour houses, a street lamp, falling snow. World.house.garden.
-## It is only seen through glass, so it is simple. snowfall 0..1 changes how much snow is in the air, and how thick the clouds are.
+## The back lawn is walkable from the porch. Snowfall 0..1 controls the flakes and clouds.
 
 const GROUND := -0.38            ## the garden lies lower than the floor of the house
 const FEEDER := Vector3(-1.9, GROUND, 8.6)      ## the bird feeder, in front of the big window
@@ -31,21 +31,21 @@ var snowfall := 0.10: set = set_snowfall       ## 0 none, 0.1 a few flakes from 
 var _flakes: Array[GPUParticles3D] = []
 var _window_mat: ShaderMaterial
 var _rng := RandomNumberGenerator.new()
+var snow_axis := PackedFloat32Array()
 
 
 func _ready() -> void:
 	name = "Garden"
 	_rng.seed = 2112
-	var axis := PackedFloat32Array()
 	for n in SNOW_CELLS + 1:
-		axis.append(_snow_axis((n / float(SNOW_CELLS) - 0.5) * 2.0))
-	var ground := _snow_cover(axis)
-	_fence(axis)
+		snow_axis.append(_snow_axis((n / float(SNOW_CELLS) - 0.5) * 2.0))
+	var ground := _snow_cover(snow_axis)
+	_fence(snow_axis)
 	_trees()
 	_bushes()
 	_feeder()
 	_roof()
-	_neighbours(ground, axis)
+	_neighbours(ground, snow_axis)
 	_far_woods()
 	_street_lamp()
 	_snow_in_the_air()
@@ -982,7 +982,11 @@ const NEIGHBOURS := [
 ]
 
 
-# The snow sheet spans several metres per cell this far from the house.
+## The actual triangular surface. Farther from the house a cell is wider than a cat.
+func snow_level(x: float, z: float) -> float:
+	return _snow_level(snow_axis, Vector3(x, 0, z))
+
+
 # Follow the same diagonal as Kit._grid, interpolating only its three corners.
 static func _snow_level(axis: PackedFloat32Array, p: Vector3) -> float:
 	var i := axis.bsearch(p.x)

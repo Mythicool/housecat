@@ -1,6 +1,7 @@
 class_name SnowMole
 extends Node3D
-## Behind the rail the snow is deeper than a cat is high. Whoever jumps over it is gone, and leaves a hole. Then the tip of a tail comes out of the snow and goes for a swim, like the fin of a shark.
+## Jump off the rail to break the crust, or take the ramp to walk on top.
+## A submerged cat leaves a hole, then the tip of a tail goes for a swim.
 ## The stick steers it. It always comes back: with the jump key, at the rail, or by itself when it gets too cold, out of the snow and over the rail in one leap.
 ##   Porch.now.mole   on, way (metres of this swim), breach(), stop()
 
@@ -22,6 +23,7 @@ var _out := 99.0                 ## seconds since it was below the snow
 var _v := Vector3.ZERO
 var _yaw := 0.0
 var _last := Vector3.INF
+var _dive := 0.0                 ## time to hit the crust after a drop or a sled jump
 var _track := MultiMeshInstance3D.new()
 var _n := 0
 var _hump: MeshInstance3D
@@ -62,16 +64,35 @@ func _ready() -> void:
 ## The top of the snow, on the porch and behind it.
 static func top(p: Vector3) -> float:
 	var f := Porch.now.field
-	return f.top_at(p) if f.has(p) and Porch.beyond(p.x, p.z) < 0.55 else Garden.height(p.x, p.z)
+	var crust: float = World.house.garden.snow_level(p.x, p.z)
+	return maxf(crust, f.top_at(p)) if f.has(p) else crust
+
+
+func dive() -> void:
+	_dive = 2.0
 
 
 func tick(cat: Cat, dt: float) -> void:
 	var p := cat.global_position
 	if not on:
 		_out += dt
+		_dive = maxf(0.0, _dive - dt)
+		if Porch.is_out(p) and cat.mode not in [Cat.Mode.CARRIED, Cat.Mode.RIDE, Cat.Mode.FLOAT]:
+			var distance := Porch.beyond(p.x, p.z)
+			var gap: float = p.y - World.house.garden.snow_level(p.x, p.z)
+			var ramp := p.x > Porch.X1 and absf(p.z - Porch.GATE) < Porch.GAP * 0.5
+			# Small drops stay in GROUND until there is more than 19 cm of air.
+			# A pounce from the lawn should still land on the lawn.
+			var falling := cat.mode == Cat.Mode.FALL or (cat.mode == Cat.Mode.GROUND and not cat.is_on_floor())
+			var rail_jump: bool = cat.mode == Cat.Mode.LEAP and cat.jump.has("from") and cat.jump.from.y > 0.55
+			if distance > 0.06 and distance < 1.1 and not ramp and gap > 0.065 and way <= 0.0 and (falling or rail_jump):
+				dive()
+			if distance <= 0.0 or ramp: _dive = 0.0
+			if distance > 0.06 and gap < 0.035 and (_dive > 0.0 or gap < -0.10):
+				_dive = 0.0
+				_begin(cat)
+				return
 		if way > 0.0 and (cat.mode == Cat.Mode.GROUND or _out > 2.5): _tell(cat)
-		if not Porch.is_out(p) or cat.mode in [Cat.Mode.CARRIED, Cat.Mode.RIDE, Cat.Mode.FLOAT]: return
-		if Porch.beyond(p.x, p.z) > 0.06 and p.y < top(p) - 0.10: _begin(cat)
 		return
 	if cat.mode != Cat.Mode.RIDE or cat.stunt.on != self:
 		_end(cat)
@@ -168,11 +189,16 @@ func breach(cat: Cat) -> void:
 		if off.length() < HOME:
 			from += (off.normalized() if off.length() > 0.02 else Vector3.BACK) * (HOME - off.length())
 			from.y = top(from) + 0.02
+		# The bird table is solid now. Surface on the free side of its roof.
+		if from.x > Porch.X1 - 0.10 and absf(from.z - Garden.FEEDER.z) < 0.96:
+			from.z = Garden.FEEDER.z + 0.96 if from.z >= Garden.FEEDER.z else Garden.FEEDER.z - 0.96
+			from.y = top(from) + 0.02
 		v = _over_the_rail(from)
 		breaches += 1
 	else:
 		var ahead := Basis(Vector3.UP, _yaw) * Vector3.FORWARD
 		v = (cat.wish if cat.wish.length() > 0.2 else ahead) * 2.3 + Vector3.UP * 4.6
+		dive()
 		leaps += 1
 		if leaps == 3: Bus.trick.emit(&"snow_dolphin", "Dolphin", 30, from)
 	_end(cat)
@@ -201,6 +227,7 @@ func _over_the_rail(from: Vector3) -> Vector3:
 			var t := time * j / 24.0
 			var q := from + v * t - Vector3.UP * 0.5 * CatArc.G * t * t
 			if absf(Porch.beyond(q.x, q.z)) < 0.20 and q.y < Porch.DECK + Porch.RAIL + 0.16: free = false
+			if absf(q.x - Garden.FEEDER.x) < 0.38 and absf(q.z - Garden.FEEDER.z) < 0.38 and q.y < Garden.FEEDER.y + 2.10: free = false
 		if free: break
 	return v
 
@@ -218,6 +245,7 @@ func _end(cat: Cat) -> void:
 
 
 func stop() -> void:
+	_dive = 0.0
 	way = 0.0
 	if not on: return
 	var cat := World.cat as Cat

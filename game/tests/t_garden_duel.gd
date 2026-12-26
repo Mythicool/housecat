@@ -31,7 +31,7 @@ func go() -> void:
 	var body: CatBody = cat.get_meta("body")
 	expect(first.body.coat.mesh == body.coat.mesh and first.body.coat.material_override != body.coat.material_override and not first.body.collar, "own colours, shared meshes and no collar")
 	expect(first.big > second.big and first.body.coat.material_override.get_shader_parameter("white") != second.body.coat.material_override.get_shader_parameter("white"), "a big ginger and a smaller tuxedo")
-	expect(absf(first.at.y - Garden.height(first.at.x, first.at.z)) < 0.02, "the rival stands on the actual drift")
+	expect(absf(first.at.y - World.house.garden.snow_level(first.at.x, first.at.z)) < 0.01, "the rival stands on the actual drift")
 	if film: await snap("duel_invite")
 	var before := first.at
 	await press("meow")
@@ -87,7 +87,7 @@ func go() -> void:
 
 
 func _place() -> void:
-	cat.teleport(Vector3(START.x, Garden.height(START.x, START.z) + 0.03, START.z), -PI * 0.5)
+	cat.teleport(Vector3(START.x, World.house.garden.snow_level(START.x, START.z) + 0.03, START.z), -PI * 0.5)
 	await bot.ticks(37)
 
 

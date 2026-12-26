@@ -69,17 +69,21 @@ func _door(s: Sled, p: Vector3, flat: Vector3, dt: float) -> void:
 
 ## Over the heap and over the rail. The garden is soft: the box stays in it for a moment, the cat goes on, and out there it is a mole (SnowMole).
 func _over(s: Sled, p: Vector3) -> void:
+	# A hard landing can tip the rider out in the physics step before
+	# the box reaches the drift. Arm the dive while still in flight.
+	if s.rider: Porch.now.mole.dive()
 	if s.rider and not _flew:
 		_flew = true
 		jumps += 1
 		Toys.trick(&"ski_jump", "Ski jump", 90, p)
 		Bus.moment.emit(0.9, p)
-	if p.y > Garden.height(p.x, p.z) + 0.10 or s.linear_velocity.length() < 1.0: return
+	if p.y > World.house.garden.snow_level(p.x, p.z) + 0.14 or s.linear_velocity.length() < 1.0: return
 	var v := s.linear_velocity
 	SnowCat.puff(p, 90, 2.0, Vector3(v.x, 0.0, v.z) * 0.4 + Vector3.UP * 1.4)
 	Sfx.play(&"snow_burst", p, 0.0)
 	World.noise(p, 0.4, &"thud", s)
-	if s.rider: s._throw(s.rider, Vector3(v.x, 0.0, v.z) * 0.7 + Vector3.UP * 2.6, &"")
+	if s.rider:
+		s._throw(s.rider, Vector3(v.x, 0.0, v.z) * 0.7 + Vector3.UP * 2.6, &"")
 	s.linear_velocity = v * 0.2
 
 

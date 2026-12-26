@@ -41,7 +41,7 @@ static func make(parent: Node, which: int, start: Vector3) -> SecondCat:
 
 
 static func floor_at(x: float, z: float) -> float:
-	return Garden.height(x, z) + 0.004
+	return World.house.garden.snow_level(x, z) + 0.004
 
 
 static func _tracks(at: Vector3, strength: float) -> void:

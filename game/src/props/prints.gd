@@ -30,7 +30,7 @@ func _ready() -> void:
 	mm.use_custom_data = true
 	mm.mesh = q
 	mm.instance_count = MOST
-	mm.custom_aabb = AABB(Vector3(-7, -0.2, -5.3), Vector3(14, 2.6, 10.6))
+	mm.custom_aabb = AABB(Vector3(-13, -0.8, -5.3), Vector3(26.5, 3.2, 20.8))
 	for i in MOST: mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3.DOWN))
 	multimesh = mm
 	var m := ShaderMaterial.new()
@@ -60,14 +60,23 @@ func _step(i: int, at: Vector3) -> void:
 		_kind[i] = dirt
 		_dirt[i] = STEPS
 		return
-	if _dirt[i] <= 0: return
-	_dirt[i] -= 1
+	var snow := is_instance_valid(cat.floor_body) and cat.floor_body.has_meta(&"paw_tracks")
+	if _dirt[i] <= 0 and not snow: return
+	if _dirt[i] > 0: _dirt[i] -= 1
 	var n := count % MOST
 	count += 1
 	var up: Vector3 = _motion.paws.up[i]
 	var ahead: Vector3 = _motion.paws.way[i]
 	var x := ahead.cross(up).normalized()
-	multimesh.set_instance_transform(n, Transform3D(Basis(x, up, x.cross(up).normalized()), at + up * 0.0022))
+	var basis := Basis(x, up, x.cross(up).normalized())
+	if snow:
+		# The edges of a print crumble outwards in the crust. Tracks fade
+		# with the same clock as wet prints but never wet a clean paw.
+		multimesh.set_instance_transform(n, Transform3D(basis.scaled(Vector3.ONE * 1.56), at + up * 0.0022))
+		multimesh.set_instance_custom_data(n, Color(0.14, 0.23, 0.34, World._time))
+		multimesh.set_instance_color(n, Color(1, 1, 1, 0.46))
+		return
+	multimesh.set_instance_transform(n, Transform3D(basis, at + up * 0.0022))
 	var c: Color = TONE.get(_kind[i], (Spills.LIQUIDS.get(_kind[i], [Color(0.1, 0.1, 0.1)])[0] as Color))
 	multimesh.set_instance_custom_data(n, Color(c.r, c.g, c.b, World._time))
 	multimesh.set_instance_color(n, Color(1, 1, 1, (0.30 if _kind[i] == &"water" else 0.85) * _dirt[i] / float(STEPS)))

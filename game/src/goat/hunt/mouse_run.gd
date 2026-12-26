@@ -8,13 +8,14 @@ var _next := 0
 
 
 static func on_snow(p: Vector2) -> Vector3:
-	return Vector3(p.x, Garden.height(p.x, p.y) + 0.005, p.y)
+	return Vector3(p.x, World.house.garden.snow_level(p.x, p.y) + 0.005, p.y)
 
 
 ## Align paws and prints to the local slope without querying physics.
 static func slope(p: Vector2) -> Basis:
-	var x := Garden.height(p.x - 0.05, p.y) - Garden.height(p.x + 0.05, p.y)
-	var z := Garden.height(p.x, p.y - 0.05) - Garden.height(p.x, p.y + 0.05)
+	var garden := World.house.garden as Garden
+	var x := garden.snow_level(p.x - 0.05, p.y) - garden.snow_level(p.x + 0.05, p.y)
+	var z := garden.snow_level(p.x, p.y - 0.05) - garden.snow_level(p.x, p.y + 0.05)
 	return Basis(Quaternion(Vector3.UP, Vector3(x, 0.10, z).normalized()))
 
 

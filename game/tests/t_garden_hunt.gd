@@ -28,7 +28,7 @@ func go() -> void:
 	await visit(2.38)
 	if not expect(hunt.active and hunt.mouse and hunt.mouse.is_visible_in_tree(), "the mouse is visible on the snow"): return
 	expect(cat.mode == Cat.Mode.GROUND and cat.floor_surf == &"snow", "the cat stands on real garden snow")
-	expect(hunt.mouse.global_position.distance_to(at(0)) < 0.02, "mouse feet follow Garden.height")
+	expect(hunt.mouse.global_position.distance_to(at(0)) < 0.01, "mouse feet follow the visible snow")
 	expect(cat.attention == hunt.mouse and not thoughts.is_empty(), "Smokey notices the mouse and hints at the controls")
 	if World.args.has("proof"):
 		await portrait()
@@ -47,7 +47,7 @@ func go() -> void:
 
 func at(offset: float) -> Vector3:
 	var p := GardenHunt.FIRST + Vector2.DOWN * offset
-	return Vector3(p.x, Garden.height(p.x, p.y), p.y)
+	return Vector3(p.x, World.house.garden.snow_level(p.x, p.y), p.y)
 
 
 func visit(gap: float, yaw := 0.0) -> void:

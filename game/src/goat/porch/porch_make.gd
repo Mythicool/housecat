@@ -49,9 +49,13 @@ static func deck(root: Node3D) -> void:
 	k.build(root, "Deck")
 
 
-## The three sides of the rail as [from, to], always with the house on the left.
+## Keep the gap in the boards, wire, lamps and collisions aligned with the ramp.
 static func sides() -> Array:
-	return [[Vector3(Porch.X0, 0, Porch.Z0 + 0.14), Vector3(Porch.X0, 0, Porch.Z1)], [Vector3(Porch.X0, 0, Porch.Z1), Vector3(Porch.X1, 0, Porch.Z1)], [Vector3(Porch.X1, 0, Porch.Z1), Vector3(Porch.X1, 0, Porch.Z0 + 0.14)]]
+	var west := Vector3(Porch.X0, 0, Porch.Z1)
+	var east := Vector3(Porch.X1, 0, Porch.Z1)
+	return [[Vector3(Porch.X0, 0, Porch.Z0 + 0.14), west], [west, east],
+		[east, Vector3(Porch.X1, 0, Porch.GATE + Porch.GAP * 0.5)],
+		[Vector3(Porch.X1, 0, Porch.GATE - Porch.GAP * 0.5), Vector3(Porch.X1, 0, Porch.Z0 + 0.14)]]
 
 
 static func rail(root: Node3D) -> void:
@@ -73,7 +77,7 @@ static func rail(root: Node3D) -> void:
 		k.box(Vector3(long, 0.032, 0.105), Transform3D(turn, mid + Vector3.UP * (top - 0.016)), w, 0.006)
 		k.box(Vector3(long, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (top - 0.066)), d)
 		k.box(Vector3(long, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (Porch.DECK + 0.13)), d)
-		var posts := maxi(roundi(long / 1.55), 2)
+		var posts := maxi(roundi(long / 1.55), 1)
 		for i in posts + 1:
 			if i == posts and nr < 2: continue                      # the next side begins with this post
 			var p := a.lerp(b, i / float(posts))

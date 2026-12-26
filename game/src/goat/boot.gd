@@ -11,13 +11,15 @@ extends RefCounted
 ##   replay   the pet cameras: what has happened, once more, on the television and in the diary
 ##   roll     round things and water: the exercise ball, the lever of the toilet
 ##   porch    behind the glass door: deep snow, and a cat that comes back as a snowball
+##   hunt     field mice in the snow beyond the porch
+##   duel     territory contests with the neighbourhood cats
 ##   visitors people who ring the bell: a plumber, and a guest who is no cat person
 ##   doors    a cat is a liquid: under the door, one long arm, and Robin as the butler
 ##   rival    a second cat behind the glass, fat and orange: the duel at the windows, and the choir
 ##   deed     what a cat has rubbed its cheek on belongs to it, and Robin knows the law
 ##   ghosts   nobody will believe it: fifteen of something in the walls
 
-const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll", "porch", "doors", "visitors", "rival", "ghosts", "deed"]
+const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll", "porch", "doors", "visitors", "rival", "ghosts", "deed", "hunt", "duel"]
 
 
 static func steps() -> Array:

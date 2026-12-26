@@ -19,6 +19,8 @@ const HEAP := Vector3(-3.80, 0.95, 8.25)
 const AREA := Rect2(-7.40, 5.25, 5.70, 4.25)            ## of the snow field
 const HERE := AABB(Vector3(X0 - 0.02, -0.4, Z0 - 0.3), Vector3(X1 - X0 + 0.04, 3.4, Z1 - Z0 + 0.4))      ## things may lie here, see Props.also
 const LAMP := Vector3(-5.95, 1.80, 5.30)
+const GATE := 6.36               ## centre of the opening in the east rail
+const GAP := 0.96
 
 static var now: Porch
 
@@ -92,6 +94,10 @@ static func snow_at(x: float, z: float) -> float:
 	var y := TREAD + h + deep * lerpf(1.0, 0.72, h / HEAP.y)
 	var out := beyond(x, z)
 	if out > -0.12: y = lerpf(y, Garden.height(x, z) - 0.03, smoothstep(-0.12, 0.60, out))
+	# The way to the ramp has already been shovelled clear.
+	if x > X1 - 1.25:
+		var path := smoothstep(X1 - 1.25, X1 - 0.42, x) * smoothstep(0.62, 0.30, absf(z - GATE))
+		y = lerpf(y, minf(y, TREAD + 0.008 - maxf(x - X1, 0.0) * 0.42), path)
 	return y
 
 
@@ -118,6 +124,7 @@ func _ready() -> void:
 	PorchMake.pot(self, Vector3(-6.18, DECK, 5.62))
 	lights = PorchMake.lights(self, LAMP)
 	_ground()
+	add_child(preload("res://src/goat/porch/back_garden.gd").new())
 	_lamp()
 
 
