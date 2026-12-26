@@ -188,7 +188,8 @@ func step(sun_to: Vector3, sun_light: Vector3, up: Vector3, side: Vector3, down:
 	_rd.compute_list_bind_compute_pipeline(l, _pipes[1][1])
 	_rd.compute_list_bind_uniform_set(l, _sets[1], 0)
 	_push(l, Vector3i.ZERO, CELLS, rays, blend)
-	_rd.compute_list_dispatch(l, ceili(CELLS.x / 4.0), ceili(CELLS.y / 4.0), ceili(CELLS.z / 4.0))
+	# Each workgroup covers one vertical column, eight ray lanes at each height.
+	_rd.compute_list_dispatch(l, CELLS.x, 1, CELLS.z)
 	_rd.compute_list_end()
 	_rd.capture_timestamp("bounce pictures")
 	if _age < 45:

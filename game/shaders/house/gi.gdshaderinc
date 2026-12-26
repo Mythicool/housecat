@@ -18,11 +18,29 @@ global uniform vec3 sky_down;
 
 #include "res://shaders/house/gi_core.gdshaderinc"
 
+// All the light samples of a fragment are at most 7 cm from its surface.
+// Include every room whose blend strip can reach any of them. Extra candidates
+// at corners are harmless: use the exact per-sample weights below, in plan order.
+int gi_candidates(vec2 p) {
+	int gi_bits = 0;
+	const float gi_reach = GI_WALL + 0.071;
+	for (int i = 0; i < GI_ROOMS; i++) {
+		vec4 r = GI_RECT[i];
+		vec2 gi_gap = max(r.xy - p, p - r.zw);
+		gi_bits |= max(gi_gap.x, gi_gap.y) < gi_reach ? (1 << i) : 0;
+	}
+	return gi_bits;
+}
+
 // Light that falls on a surface from all sides (without the sun and the lamps themselves).
-vec3 gi_light(vec3 p, vec3 n) {
-	vec4 s = gi_rooms(p + n * 0.07, n);
+vec3 gi_light_in(vec3 p, vec3 n, int gi_bits) {
+	vec4 s = gi_room_light(p + n * 0.07, n, gi_bits);
 	vec3 outside = mix(sky_side, n.y > 0.0 ? sky_up : sky_down, abs(n.y)) * 0.8;
 	return mix(outside, s.rgb, s.a);
+}
+
+vec3 gi_light(vec3 p, vec3 n) {
+	return gi_light_in(p, n, gi_candidates(p.xz));
 }
 
 vec4 gi_irradiance(vec3 p, vec3 n) {
@@ -42,11 +60,14 @@ float gi_shade(vec3 p, vec3 n) {
 
 // What a surface mirrors. Every room has a round picture of itself, taken at its middle by the bounce light, sharp and in five steps of blur.
 // The ray is followed to the wall of the room, so a window appears at its right place in the floor.
-vec3 gi_mirror(vec3 p, vec3 dir, float ro) {
+vec3 gi_mirror_in(vec3 p, vec3 dir, float ro, int gi_bits) {
+	if (p.y <= -0.1 || p.y >= GI_TOP + 0.1) return gi_sky(dir);
 	float level = ro < 0.20 ? max(ro - 0.10, 0.0) * 10.0 : ro < 0.32 ? 1.0 + (ro - 0.20) / 0.12 : ro < 0.45 ? 2.0 + (ro - 0.32) / 0.13 : min(3.0 + (ro - 0.45) / 0.16, 5.0);
 	vec3 sum = vec3(0.0);
 	float all = 0.0;
-	for (int i = 0; i < GI_ROOMS; i++) {
+	while (gi_bits != 0) {
+		int i = findLSB(gi_bits);
+		gi_bits &= gi_bits - 1;
 		vec4 r = GI_RECT[i];
 		vec2 o = max(max(r.xy - p.xz, p.xz - r.zw), vec2(0.0));
 		float w = 1.0 - (o.x + o.y) / GI_WALL;
@@ -61,17 +82,22 @@ vec3 gi_mirror(vec3 p, vec3 dir, float ro) {
 		sum += w * c;
 		all += w;
 	}
-	return all > 0.0 && p.y > -0.1 && p.y < GI_TOP + 0.1 ? sum / all : gi_sky(dir);
+	return all > 0.0 ? sum / all : gi_sky(dir);
+}
+
+vec3 gi_mirror(vec3 p, vec3 dir, float ro) {
+	return gi_mirror_in(p, dir, ro, gi_candidates(p.xz));
 }
 
 // Light and mirror for one point, ready for IRRADIANCE and RADIANCE. n: normal with relief, flat_n: without.
 void gi_all(vec3 p, vec3 n, vec3 flat_n, vec3 look, float ro, out vec4 irradiance, out vec4 radiance) {
+	int gi_bits = gi_candidates(p.xz);
 	float shade = gi_shade(p, flat_n);
 	vec3 m = reflect(look, n);
-	irradiance = vec4(gi_light(p, n) * shade, 1.0);
+	irradiance = vec4(gi_light_in(p, n, gi_bits) * shade, 1.0);
 	float dull = smoothstep(0.42, 0.62, ro);
 	vec3 r = vec3(0.0);
-	if (dull < 1.0) r = gi_mirror(p + flat_n * 0.01, m, ro) * mix(1.0, shade, 0.5);
-	if (dull > 0.0) r = mix(r, gi_light(p, m) * shade, dull);
+	if (dull < 1.0) r = gi_mirror_in(p + flat_n * 0.01, m, ro, gi_bits) * mix(1.0, shade, 0.5);
+	if (dull > 0.0) r = mix(r, gi_light_in(p, m, gi_bits) * shade, dull);
 	radiance = vec4(r, 1.0);
 }

@@ -45,11 +45,23 @@ float gi_l1(vec4 c, vec3 n) {
 }
 
 // rgb: light at a free point for a surface that looks along n, a: 1 inside of the house, 0 outside.
+#ifdef GI_COMPUTE
 vec4 gi_rooms(vec3 q, vec3 n) {
+#else
+vec4 gi_room_light(vec3 q, vec3 n, int gi_bits) {
+	if (q.y > GI_TOP + 0.3 || q.y < -0.25) return vec4(0.0);
+#endif
 	vec3 sum = vec3(0.0);
 	float all = 0.0;
 	float ty = clamp((q.y - GI_EDGE) / (GI_TOP - 2.0 * GI_EDGE), 0.0, 1.0);
+#ifdef GI_COMPUTE
+	// Unrelated rays have no common surface. Visit the small fixed set directly.
 	for (int i = 0; i < GI_ROOMS; i++) {
+#else
+	while (gi_bits != 0) {
+		int i = findLSB(gi_bits);
+		gi_bits &= gi_bits - 1;
+#endif
 		vec4 r = GI_RECT[i];
 		vec2 o = max(max(r.xy - q.xz, q.xz - r.zw), vec2(0.0));
 		float w = 1.0 - (o.x + o.y) / GI_WALL;
@@ -60,7 +72,9 @@ vec4 gi_rooms(vec3 q, vec3 n) {
 		sum += w * vec3(gi_l1(textureLod(gi_r, c, 0.0), n), gi_l1(textureLod(gi_g, c, 0.0), n), gi_l1(textureLod(gi_b, c, 0.0), n));
 		all += w;
 	}
+#ifdef GI_COMPUTE
 	if (q.y > GI_TOP + 0.3 || q.y < -0.25) return vec4(0.0);
+#endif
 	return vec4(sum / max(all, 1e-4), clamp(all * 4.0, 0.0, 1.0));
 }
 

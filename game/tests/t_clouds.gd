@@ -1,5 +1,5 @@
 extends Bench
-## --auto=t_clouds --mods=core,gen,house,props  [--pictures] [--film] [--measure]
+## --auto=t_clouds --mods=core,gen,house,props  [--pictures] [--film] [--measure] [--profile]
 ## Change the day with the clock held at the same hour. The two views then have
 ## identical sun angles, lamps and exposure rules, with different cloud positions.
 
@@ -16,8 +16,10 @@ func go() -> void:
 	if DisplayServer.get_name() == "headless": return
 	if World.args.has("pictures"):
 		await _pictures(11.0, days, "day")
+		_probe_heights()
 		await _pictures(0.5, nights, "night")
 	if World.args.has("film"): await _film()
+	if World.args.has("profile"): await _profile(days.y)
 	if World.args.has("measure"):
 		look(Vector3(-0.4, 0.35, -0.2), Vector3(-5.6, 0.6, 3.6), 64.0)
 		World.clock.set_time(11.0, days.y)
@@ -25,6 +27,75 @@ func go() -> void:
 		World.clock.running = true
 		var speed := await perf("moving sky", 3.0)
 		expect(speed.fps >= 60.0, "the clock runs at full speed")
+
+
+## Same camera, day, probe age and number of frames. Reverse the order on
+## the second pass. Step time explicitly so a faster run sees the same sky.
+## --measure above still uses the game's real clock and the usual Bench timer.
+func _profile(day: int) -> void:
+	var rooms := load("res://tests/t_rooms.gd")
+	var cap := Engine.max_fps
+	Engine.max_fps = 0
+	var vp := get_viewport()
+	print("  lighting profile %s, scale %.2f, MSAA %d, SSAO %s, SSR %s, fog %s" % [
+		vp.get_visible_rect().size, vp.scaling_3d_scale, vp.msaa_3d, light.env.ssao_enabled, light.env.ssr_enabled, light.env.volumetric_fog_enabled])
+	RenderingServer.viewport_set_measure_render_time(vp.get_viewport_rid(), true)
+	for room in World.arg("look", "living,bedroom").split(","):
+		var v: Array = rooms.VIEWS[room][1]
+		look(v[0], v[1], v[2])
+		World.clock.set_time(11.0, day)
+		await light.settle(180)
+		for moving: bool in [false, true, true, false]:
+			World.clock.set_time(11.0, day)
+			await light.settle(96)
+			await _sample(room, moving)
+	Engine.max_fps = cap
+	_probe_heights()
+
+
+## The exposure readback already contains the green coefficients. Check each
+## room at every height after settling, without a synchronous GPU transfer.
+func _probe_heights() -> void:
+	var seen := light.bounce._seen
+	if not expect(seen.size() == Bounce.CELLS.x * Bounce.CELLS.y * Bounce.CELLS.z * 8, "complete probe volume"): return
+	var lit := 0
+	for g in Bounce.GRID:
+		for y in Bounce.CELLS.y:
+			var energy := 0.0
+			for z in g.z:
+				for x in g.y: energy += seen.decode_half(Bounce._place(g.x + x, y, z))
+			if is_finite(energy) and energy > 0.0: lit += 1
+	expect(lit == Bounce.ROOMS * Bounce.CELLS.y, "daylight reaches all %d room layers" % lit)
+
+
+func _sample(room: String, moving: bool) -> void:
+	const FRAMES := 192
+	var vp := get_viewport().get_viewport_rid()
+	var frame := PackedFloat64Array()
+	var gpu := 0.0
+	var cpu := 0.0
+	var bounce := Vector2.ZERO
+	var draws := 0
+	var shadows := 0
+	var start := Time.get_ticks_usec()
+	var last := start
+	for i in FRAMES:
+		if moving: World.clock.set_time(11.0 + (i + 1) / 5400.0)
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		frame.append((now - last) / 1000.0)
+		last = now
+		gpu += RenderingServer.viewport_get_measured_render_time_gpu(vp)
+		cpu += RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu()
+		bounce += light.bounce.cost()
+		draws += RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+		shadows += RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+	frame.sort()
+	print("  profile %s %s %.1f fps, p50 %.2f p95 %.2f ms, GPU %.3f probes %.3f reflections+copy %.3f render CPU %.3f ms, draws %.1f + %.1f shadow" % [
+		room, "moving" if moving else "held", FRAMES * 1e6 / (last - start), frame[FRAMES / 2], frame[ceili(FRAMES * 0.95) - 1],
+		gpu / FRAMES, bounce.x / FRAMES, bounce.y / FRAMES, cpu / FRAMES, float(draws) / FRAMES, float(shadows) / FRAMES])
+	var end_hour := 11.0 + (FRAMES / 5400.0 if moving else 0.0)
+	expect(is_equal_approx(World.clock.hour, end_hour) and gpu > 0.0, "rendered the matched clock interval")
 
 
 func _extremes(hour: float) -> Vector2i:

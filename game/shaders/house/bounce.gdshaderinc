@@ -1,7 +1,10 @@
 // Compute shader of the light probes (GLSL). MODE 0 fills the distance field from the solid boxes, MODE 1 lets every probe look around,
 // MODE 2 takes a round picture of one room, MODE 3 makes its blurred versions.
-#if MODE < 2
+#if MODE == 0
 layout(local_size_x = 4, local_size_y = 4, local_size_z = 4) in;
+#elif MODE == 1
+// One workgroup per probe column. Eight lanes trace the rays of each of its seven heights.
+layout(local_size_x = 8, local_size_y = 7) in;
 #else
 layout(local_size_x = 8, local_size_y = 8) in;
 #endif
@@ -107,6 +110,11 @@ vec3 shade(vec3 q) {
 }
 
 #if MODE == 1
+// Three batches while settling, one otherwise. Keep the same accumulation order.
+const int MAX_RAYS = 24;
+shared vec3 ray_dir[7 * MAX_RAYS];
+shared vec3 ray_rgb[7 * MAX_RAYS];
+
 // The old value, mixed a little with its neighbours in the same room. This takes away cloudy spots on walls that get their light only through a door.
 vec4 calm(sampler3D t, ivec3 c, ivec3 lo, ivec3 hi, float k) {
 	vec4 s = texelFetch(t, max(c - ivec3(1, 0, 0), lo), 0) + texelFetch(t, min(c + ivec3(1, 0, 0), hi), 0) + texelFetch(t, max(c - ivec3(0, 1, 0), lo), 0)
@@ -115,8 +123,10 @@ vec4 calm(sampler3D t, ivec3 c, ivec3 lo, ivec3 hi, float k) {
 }
 
 void main() {
-	ivec3 c = ivec3(gl_GlobalInvocationID);
-	if (any(greaterThanEqual(c, ivec3(GI_CELLS)))) return;
+	// All early exits are uniform across the column so every lane reaches the barrier.
+	ivec3 c = ivec3(gl_WorkGroupID.x, gl_LocalInvocationID.y, gl_WorkGroupID.z);
+	int lane = int(gl_LocalInvocationID.x);
+	int base = c.y * MAX_RAYS;
 	int room = -1;
 	for (int i = pc.zero; i < GI_ROOMS; i++) if (c.x >= int(GI_GRID[i].x) && c.x < int(GI_GRID[i].x + GI_GRID[i].y)) room = i;
 	if (room < 0 || c.z >= int(GI_GRID[room].z)) return;
@@ -134,8 +144,7 @@ void main() {
 	// all directions evenly and the light does not waver. Few rays for all probes are much faster than many rays for few probes, the card likes company.
 	uint h = uint(c.x + c.y * 131 + c.z * 7919) * 2654435761u; h ^= h >> 15u;
 	int first = pc.frame * pc.count + int(h & 31u);
-	vec4 sr = vec4(0.0), sg = vec4(0.0), sb = vec4(0.0);
-	for (int j = pc.zero; j < pc.count; j++) {
+	for (int j = lane; j < pc.count; j += 8) {
 		int k = first + j, i = ((k % RAYS) * 29) % RAYS;
 		float turn = float((k / RAYS) % 4096);
 		float u0 = fract(float(h & 1023u) / 1024.0 + turn * 0.7548776662), a0 = fract(float(h >> 22u) / 1024.0 + turn * 0.5698402910) * 6.2831853;
@@ -144,8 +153,15 @@ void main() {
 		vec3 d = vec3(cos(a) * w, z, sin(a) * w);
 		float hit = march(p, d, 40.0);
 		vec3 l = hit < 0.0 ? window_sky(d) * 0.80 : shade(p + d * hit);
-		l = min(l, vec3(6.0));
-		vec4 b = vec4(1.0, d) / float(pc.count);
+		ray_dir[base + j] = d;
+		ray_rgb[base + j] = min(l, vec3(6.0));
+	}
+	barrier();
+	if (lane != 0) return;
+	vec4 sr = vec4(0.0), sg = vec4(0.0), sb = vec4(0.0);
+	for (int j = pc.zero; j < pc.count; j++) {
+		vec3 l = ray_rgb[base + j];
+		vec4 b = vec4(1.0, ray_dir[base + j]) / float(pc.count);
 		sr += b * l.r; sg += b * l.g; sb += b * l.b;
 	}
 	float k = pc.blend;
