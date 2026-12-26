@@ -341,6 +341,10 @@ func _lives() -> void:
 	expect(spare.body.at.distance_to(lives._body) < 0.35 and spare.body.at.y < 0.1 and from.distance_to(lives._body) > 1.0, "the new one starts %.2f m away from it" % from.distance_to(lives._body))
 	var covered := [0.06, 0.30].all(func(y: float) -> bool: return not World.ray(eye, from + Vector3.UP * y, World.SOLID).is_empty() or absf((-lives._old_view.basis.z).angle_to(from - eye)) > 0.6)
 	expect(covered, "where nobody has seen it: %s" % [lives._best])
+	await wait(2)
+	var bones := (cat.get_meta("body") as CatBody).skel
+	var hips := (bones.global_transform * bones.get_bone_global_pose(0)).origin
+	expect(hips.distance_to(cat.global_position) < 0.4, "and it does not fly there through the room: drawn %.2f m from its paws" % hips.distance_to(cat.global_position))
 	expect(Tricks.me.run.has(&"test") and Tricks.me.run.has(&"life"), "the run goes on: %s" % [words])
 	expect(cat.holding == null or cat.holding == spoon and spoon.global_position.distance_to(cat.global_position) < 0.5, "what is in the mouth is there too (%s)" % cat.holding)
 	await secs(1.6)

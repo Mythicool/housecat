@@ -121,7 +121,9 @@ func _process(delta: float) -> void:
 	_t += dt
 	var x := cat.get_global_transform_interpolated().orthonormalized()
 	var inv := x.affine_inverse()
-	if _fresh or x.origin.distance_to(_place) > 0.35 + 16.0 * dt: _start_again(x)
+	if _fresh or x.origin.distance_to(_place) > 0.35 + 16.0 * dt:
+		_start_again(x)
+		_x = x                                   # also a limp cat stands up over there, it does not glide through the room
 	_place = x.origin
 	_turn_over()
 	var goes_limp := cat.mode == Cat.Mode.FLOP
