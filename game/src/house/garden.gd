@@ -719,42 +719,168 @@ func _winterberry(places: Array, hull: PackedVector3Array) -> void:
 ## A little house on a post. The birds of a later task land on it.
 func _feeder() -> void:
 	var k := Kit.new()
-	var wood := mat(&"oak", Color(0.62, 0.50, 0.40), 1.0)
+	var wood := mat(&"oak", Color(0.79, 0.68, 0.56), 0.0)
+	var finish := mat(&"", Color.WHITE, 0.0)
 	k.frame = Transform3D(Basis(Vector3.UP, 0.4), Vector3(FEEDER.x, height(FEEDER.x, FEEDER.z), FEEDER.z))
-	k.box(Vector3(0.07, 1.45, 0.07), Vector3(0, 0.70, 0), wood)
-	k.box(Vector3(0.40, 0.02, 0.32), Vector3(0, 1.42, 0), wood)
-	for x: float in [-0.19, 0.19]: k.box(Vector3(0.016, 0.03, 0.32), Vector3(x, 1.44, 0), wood)
-	# A bracket under the tray and two perches just outside its grain lip.
-	k.box(Vector3(0.108, 0.048, 0.099), Vector3(0, 1.38, 0), wood, 0.005)
+	k.extrude(Kit.round_rect(0.07, 1.45, 0.0), 0.07, Vector3(0, 0.70, 0), wood, 0.003, true)
+	k.tint = Color("495457")
+	k.extrude(Kit.round_rect(0.076, 0.24, 0.0), 0.076, Vector3(0, 0.055, 0), finish, 0.002, true)
+	k.box(Vector3(0.082, 0.014, 0.082), Vector3(0, 0.171, 0), finish, 0.0)
+	# The underside of the table bears on a housed block with paired
+	# curved knees. Keep the top of the tray at the original landing.
+	k.tint = Color("e6c7af")
+	k.extrude(Kit.round_rect(0.108, 0.054, 0.0), 0.099, Vector3(0, 1.384, 0), wood, 0.003)
+	k.tint = Color.WHITE
+	k.extrude(Kit.round_rect(0.40, 0.32, 0.008, 2), 0.02, Kit.put(0, 1.42, 0, 0, -90), wood, 0.002)
 	for s: float in [-1.0, 1.0]:
-		k.rod(Vector3(0.026 * s, 1.26, 0), Vector3(0.158 * s, 1.413, 0), 0.015, wood)
-		k.tint = Color("cf8262")
-		k.box(Vector3(0.366, 0.035, 0.016), Vector3(0, 1.442, s * 0.15), wood, 0.002)
-		k.rod(Vector3(-0.172, 1.428, 0.202 * s), Vector3(0.172, 1.428, 0.202 * s), 0.007, wood)
+		var knee := []
+		for p: Vector2 in [Vector2(0.032, 1.233), Vector2(0.047, 1.241), Vector2(0.055, 1.267),
+				Vector2(0.075, 1.307), Vector2(0.103, 1.341), Vector2(0.135, 1.366),
+				Vector2(0.174, 1.380), Vector2(0.181, 1.413), Vector2(0.148, 1.413),
+				Vector2(0.089, 1.361), Vector2(0.032, 1.289)]:
+			knee.append(Vector2(s * p.x, p.y))
+		k.extrude(knee, 0.031, Kit.HERE, wood, 0.002)
+		k.extrude(Kit.round_rect(0.32, 0.03, 0.0), 0.016, Kit.put(s * 0.19, 1.44, 0, 90), wood, 0.0015)
+		k.tint = Color("9c412e")
+		k.extrude(Kit.round_rect(0.366, 0.035, 0.0), 0.016, Vector3(0, 1.442, s * 0.15), finish, 0.002)
+		k.tint = Color("dfad74")
+		k.lathe([[0, -0.174], [0.007, -0.172], [0.007, 0.172], [0, 0.174]],
+				Kit.put(0, 1.428, 0.202 * s, 0, 0, 90), finish, 0.0, 8)
 		k.tint = Color.WHITE
 		for x: float in [-0.13, 0.13]:
-			k.box(Vector3(0.018, 0.262, 0.018), Vector3(x, 1.55, 0.11 * s), wood)
-			k.box(Vector3(0.014, 0.012, 0.072), Vector3(x, 1.418, s * 0.18), wood)
-		k.box(Vector3(0.312, 0.022, 0.019), Vector3(0, 1.659, 0.11 * s), wood)
-		# Pierced, painted gables leave a small opening below the ridge.
-		k.tint = Color("cc6048")
-		for side: float in [-1.0, 1.0]:
-			var beam := Transform3D(Basis(Vector3.BACK, -0.62 * side), Vector3(0.103 * side, 1.681, s * 0.194))
-			k.box(Vector3(0.258, 0.034, 0.023), beam, wood, 0.003)
-		k.tint = Color.WHITE
-	const PITCH := 0.62
+			k.extrude([[-0.034, -0.009], [0.014, -0.009], [0.035, -0.004], [0.035, 0.006], [-0.034, 0.006]],
+					0.016, Kit.put(x, 1.418, s * 0.18, -90 * s), wood, 0.001)
+			var post := Vector3(x, 1.429, s * 0.11)
+			k.lathe([[0.016, 0.0], [0.016, 0.032], [0.012, 0.035], [0.012, 0.044],
+					[0.009, 0.049], [0.009, 0.175], [0.012, 0.184], [0.012, 0.194],
+					[0.016, 0.198], [0.016, 0.226]], post, wood, 0.0, 6)
+			k.tint = Color("423c38")
+			k.lathe([[0.005, 0.0], [0.004, 0.002], [0, 0.003]],
+					Kit.put(x, 1.443, s * 0.157, 0, s * 90), finish, 0.0, 6)
+			k.tint = Color.WHITE
+		_feeder_gable(k, s, wood, finish)
+	_seed_tray(k, finish)
 	for s: float in [-1.0, 1.0]:
-		k.box(Vector3(0.27, 0.016, 0.40), Transform3D(Basis(Vector3.BACK, -PITCH * s), Vector3(0.105 * s, 1.70, 0)), wood)
-	# A solid lip curls down over the eaves. The base follows the actual
-	# roof pitch so that no daylight shows between the snow and the boards.
-	k.sheet(18, 10, func(u: float, v: float) -> Vector3:
-		var x := (u - 0.5) * 0.455
-		var board := 1.70 + (0.105 - absf(x)) * tan(PITCH) + 0.008 / cos(PITCH)
-		var rim := maxf(absf(2.0 * u - 1.0), absf(2.0 * v - 1.0))
-		var depth := 0.016 + 0.017 * (1.0 - rim * rim) + 0.003 * sin(10.0 * u + 7.0 * v)
-		return Vector3(x, board + depth, (v - 0.5) * 0.416),
-		Kit.HERE, mat(&"", Color.WHITE, 1.0), Vector2(0.455, 0.416), 0.021)
-	k.build(self, "Feeder")
+		var roof := Transform3D(Basis(Vector3.BACK, -FEEDER_PITCH * s), Vector3(0.105 * s, 1.70, 0))
+		k.extrude(Kit.round_rect(0.27, 0.016, 0.0), 0.40, roof, wood, 0.0015)
+		var fascia := roof * Kit.put(s * 0.128, -0.017, 0, 90)
+		k.tint = Color("8d3929")
+		k.extrude(Kit.round_rect(0.382, 0.021, 0.0), 0.015, fascia, finish, 0.001)
+		k.tint = Color.WHITE
+	_feeder_drift(k, finish)
+	var feeder := k.build(self, "Feeder", Kit.HERE, false)
+	_feeder_shadow(feeder, k.frame, wood)
+
+
+const FEEDER_PITCH := 0.62
+
+
+## House the tie between the columns. A pair of short corbels carries
+## the roof out to the weatherboards on the gable ends.
+static func _feeder_gable(k: Kit, s: float, wood: Material, finish: Material) -> void:
+	k.extrude(Kit.round_rect(0.312, 0.024, 0.0), 0.026, Vector3(0, 1.659, 0.11 * s), wood, 0.002)
+	for side: float in [-1.0, 1.0]:
+		k.extrude([[-0.009, -0.048], [0.003, -0.042], [0.014, -0.021], [0.042, -0.005],
+				[0.069, -0.002], [0.069, 0.012], [-0.009, 0.012]], 0.016,
+				Kit.put(0.13 * side, 1.648, 0.12 * s, -90 * s), wood, 0.001)
+		k.tint = Color("9c412e")
+		var beam := Transform3D(Basis(Vector3.BACK, -FEEDER_PITCH * side), Vector3(0.103 * side, 1.681, s * 0.194))
+		k.extrude(Kit.round_rect(0.258, 0.034, 0.0), 0.023, beam, finish, 0.0018)
+		k.tint = Color("e4bc80")
+		k.box(Vector3(0.239, 0.005, 0.004), beam * Kit.put(side * 0.006, -0.006, s * 0.0115), finish, 0.0)
+		k.tint = Color.WHITE
+	# A small pierced truss, open all the way through to the back.
+	k.extrude(Kit.round_rect(0.244, 0.014, 0.0), 0.015, Vector3(0, 1.655, s * 0.19), wood, 0.001)
+	k.tint = Color("863728")
+	k.extrude([[0.0, 1.703], [0.030, 1.734], [0.0, 1.775], [-0.030, 1.734]],
+			0.012, Vector3(0, 0, s * 0.208), finish, 0.001)
+	k.tint = Color("daa753")
+	k.lathe([[0.009, 0], [0.009, 0.002], [0.006, 0.004], [0, 0.005]],
+			Kit.put(0, 1.742, s * 0.213, 0, s * 90), finish, 0.0, 8)
+	k.tint = Color.WHITE
+
+
+## A thin, uneven scatter of cracked grain with little pockets of husks.
+## The birds' two landing rails and the shared garden seed stay clear.
+static func _seed_tray(k: Kit, finish: Material) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 6703
+	var bed := func(u: float, v: float) -> Vector3:
+		var x := (u - 0.5) * 0.364
+		var z := (v - 0.5) * 0.284
+		var pocket := sin(12.0 * u + 3.0 * v) * cos(10.0 * v - 8.0 * u)
+		return Vector3(x, 1.440 + 0.004 * pocket + rng.randf_range(-0.004, 0.004), z)
+	k.tint = Color("b58857")
+	var buf: Kit.Buf = k._bufs[finish]
+	var first := buf.c.size()
+	k.sheet(20, 16, bed, Kit.HERE, finish)
+	for i in range(first, buf.c.size()):
+		buf.c[i] = Color("573522").lerp(Color("e6bb71"), rng.randf())
+	var local := k.frame.affine_inverse()
+	var palette := [Color("382e27"), Color("e3c28a"), Color("865336"), Color("ecaa57"), Color("ba7840")]
+	for i in 52:
+		var u := rng.randf_range(1.3, 18.7)
+		var v := rng.randf_range(1.3, 14.7)
+		for j in 4:
+			var x := u + rng.randf_range(-0.80, 0.80)
+			var z := v + rng.randf_range(-0.80, 0.80)
+			var index := first + floori(x) + floori(z) * 21
+			x -= floorf(x)
+			z -= floorf(z)
+			# Seat each angular kernel in its own triangle on the rippled bed.
+			var third := buf.v[index + 1] if x > z else buf.v[index + 21]
+			var p := local * (buf.v[index] * (1.0 - maxf(x, z)) + buf.v[index + 22] * minf(x, z) + third * absf(x - z))
+			var pose := Kit.put(p.x, p.y + 0.00035, p.z, rng.randf_range(0, 360), 0, 90)
+			k.tint = palette[(i * 7 + j * 3) % palette.size()]
+			var w := rng.randf_range(0.0027, 0.005)
+			var l := rng.randf_range(0.005, 0.009)
+			k.lathe([[0, -l], [w, 0.001], [0, l * 0.8]], pose, finish, 0.0, 3)
+	k.tint = Color.WHITE
+
+
+## The last strip rolls under the snow into the pitched boards, giving
+## the gables a rounded, slightly uneven overhang without a second skin.
+static func _feeder_drift(k: Kit, finish: Material) -> void:
+	var cover := func(u: float, v: float) -> Vector3:
+		var i := absf(u * 24.0 - 12.0)
+		var j := absf(v * 14.0 - 7.0)
+		var corner := smoothstep(9.0, 11.0, i) * smoothstep(4.0, 6.0, j)
+		var x := signf(u - 0.5) * (i * 0.0204 - corner * 0.009)
+		var z := signf(v - 0.5) * (j * 0.0357 - corner * 0.010)
+		x += 0.003 * sin(17.0 * v + 2.0 * u) * i / 12.0
+		z += 0.003 * sin(11.0 * u - 5.0 * v) * j / 7.0
+		# Each corner rolls underneath both boards. Neither return
+		# projects beyond the other where the two edges meet.
+		if i > 11.5 or j > 6.5:
+			x = signf(x) * (i / 12.0) * 0.207
+			z = signf(z) * (j / 7.0) * 0.193
+		var board := 1.70 + (0.105 - absf(x)) * tan(FEEDER_PITCH)
+		if i > 11.5 or j > 6.5: return Vector3(x, board - 0.002, z)
+		var rim := maxf(i / 11.0, j / 6.0)
+		var ridge := 1.70 + (0.105 - sqrt(x * x + 0.0006)) * tan(FEEDER_PITCH)
+		var ripple := 0.004 * sin(10.0 * u + 7.0 * v) + 0.003 * cos(27.0 * u - 11.0 * v)
+		var depth := 0.027 + 0.024 * (1.0 - rim * rim) + ripple
+		return Vector3(x, ridge + depth, z)
+	k.tint = Color("e9edf4")
+	k.sheet(24, 14, cover, Kit.HERE, finish, Vector2(0.455, 0.42))
+	k.tint = Color.WHITE
+
+
+## Only the post, knees, table, uprights and roof cast into the garden.
+static func _feeder_shadow(feeder: MeshInstance3D, at: Transform3D, wood: Material) -> void:
+	var k := Kit.new()
+	k.frame = at
+	k.box(Vector3(0.07, 1.45, 0.07), Vector3(0, 0.70, 0), wood, 0.0)
+	k.box(Vector3(0.40, 0.018, 0.32), Vector3(0, 1.419, 0), wood, 0.0)
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(0.014, 0.028, 0.32), Vector3(s * 0.19, 1.44, 0), wood, 0.0)
+		k.box(Vector3(0.366, 0.030, 0.014), Vector3(0, 1.442, s * 0.15), wood, 0.0)
+		k.box(Vector3(0.032, 0.19, 0.030), Kit.put(0.096 * s, 1.334, 0, 0, 0, -40 * s), wood, 0.0)
+		k.box(Vector3(0.27, 0.019, 0.40), Transform3D(Basis(Vector3.BACK, -FEEDER_PITCH * s),
+				Vector3(0.105 * s, 1.700, 0)), wood, 0.0)
+		for x: float in [-0.13, 0.13]:
+			k.box(Vector3(0.021, 0.24, 0.021), Vector3(x, 1.555, s * 0.11), wood, 0.0)
+	k.build(feeder, "Shade").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
 ## The roof of the own house. Nobody in the rooms sees it, but whoever stands on the porch looks up: white boards below the eaves, a gutter, snow that hangs over its edge, icicles.
@@ -1080,16 +1206,71 @@ static func _front_walk(k: Kit, axis: PackedFloat32Array, gate: Vector2, accent:
 		b.y = _snow_level(axis, door * b) - door.origin.y
 		_gate_wing(k, a, b, side, accent, white, snow, paint)
 		if side == signf(gate.x):
-			# Enamel postbox with a folded lid, letter slot and brass flap.
-			k.tint = Color("913c32") if gate.x < 0.0 else Color("345857")
-			k.extrude(Kit.round_rect(0.40, 0.34, 0.04, 1), 0.20, a + Vector3(0, 0.83, 0.18), paint, 0.012)
-			k.tint = Color("392e2b")
-			k.box(Vector3(0.30, 0.066, 0.02), a + Vector3(0, 0.89, 0.29), paint, 0.0)
-			k.tint = Color("c59a60")
-			k.box(Vector3(0.32, 0.035, 0.05), a + Vector3(0, 0.93, 0.30), paint, 0.0)
-			k.tint = Color.WHITE
-			k.extrude([[-0.22, 0.98], [0.22, 0.98], [0.22, 1.02], [0.16, 1.055], [-0.16, 1.055], [-0.22, 1.02]],
-					0.26, a + Vector3(0, 0, 0.20), snow, 0.009)
+			_letterbox(k, a, gate.x, snow, paint)
+			_open_gate(k, axis, a, side, accent, white, paint)
+
+
+## An enamel door in a rolled frame with a hinged brass rain flap.
+static func _letterbox(k: Kit, a: Vector3, offset: float, snow: Material, paint: Material) -> void:
+	var enamel := Color("913c32") if offset < 0.0 else Color("345857")
+	k.tint = enamel.darkened(0.25)
+	k.extrude(Kit.round_rect(0.40, 0.34, 0.034, 2), 0.20, a + Vector3(0, 0.83, 0.18), paint, 0.010)
+	k.tint = enamel
+	k.extrude(Kit.round_rect(0.367, 0.297, 0.018, 1), 0.024, a + Vector3(0, 0.829, 0.287), paint, 0.006)
+	k.tint = Color("342925")
+	k.box(Vector3(0.292, 0.058, 0.016), a + Vector3(0, 0.89, 0.301), paint, 0.0)
+	k.tint = Color("c39962")
+	k.extrude(Kit.round_rect(0.318, 0.049, 0.0), 0.016, Kit.put(a.x, a.y + 0.916, a.z + 0.320, 0, -47), paint, 0.004)
+	k.box(Vector3(0.151, 0.069, 0.010), a + Vector3(0, 0.773, 0.303), paint, 0.0)
+	k.tint = Color("eee1c5")
+	k.box(Vector3(0.128, 0.048, 0.004), a + Vector3(0, 0.773, 0.309), paint, 0.0)
+	k.tint = Color("926739")
+	for side: float in [-1.0, 1.0]:
+		k.box(Vector3(0.067, 0.006, 0.003), Kit.put(a.x + side * 0.030, a.y + 0.779, a.z + 0.311, 0, 0, side * 27.0), paint, 0.0)
+	k.tint = Color("433735")
+	k.lathe([[0.018, 0.0], [0.018, 0.010], [0, 0.010]], Kit.put(a.x + 0.136, a.y + 0.777, a.z + 0.297, 0, 90), paint, 0.0, 8)
+	for y: float in [0.729, 0.902]:
+		k.box(Vector3(0.021, 0.062, 0.028), a + Vector3(-0.179, y, 0.287), paint, 0.0)
+	k.tint = enamel
+	k.extrude(Kit.round_rect(0.438, 0.280, 0.012, 1), 0.035, Kit.put(a.x, a.y + 0.997, a.z + 0.202, 0, -90), paint, 0.005)
+	k.tint = Color.WHITE
+	_gate_drift(k, a + Vector3(0, 1.014, 0.202), 0.438, 0.280, snow)
+
+
+## Hang the gate folded back into its own lot, clear of the approach
+## and its snow banks. Choose the higher end to clear the slope.
+static func _open_gate(k: Kit, axis: PackedFloat32Array, a: Vector3, side: float, accent: Color, white: Material, paint: Material) -> void:
+	var f := k.frame
+	var hinge := a + Vector3(-side * 0.093, 0, -0.110)
+	var yaw := Basis(Vector3.UP, PI * 0.5 - side * (0.58 + 0.09 * sin(a.z * 3.9)))
+	var tip := hinge + yaw.x * 1.49
+	var lift := maxf(0.0, _snow_level(axis, f * tip) - f.origin.y - a.y)
+	k.frame = f * Transform3D(yaw, hinge + Vector3.UP * lift)
+	k.tint = accent
+	for y: float in [0.23, 0.71]:
+		k.box(Vector3(1.47, 0.10, 0.060), Vector3(0.765, y, 0), paint, 0.0)
+		k.tint = Color("31383b")
+		k.box(Vector3(0.25, 0.047, 0.028), Vector3(0.109, y, -side * 0.034), paint, 0.0)
+		k.lathe([[0.028, -0.07], [0.028, 0.065], [0, 0.072]], Vector3(0, y, 0), paint, 0.0, 6)
+		k.tint = accent
+	k.box(Vector3(1.47, 0.070, 0.04), Kit.put(0.768, 0.470, 0, 0, 0, 18.2), paint, 0.0)
+	k.tint = Color.WHITE
+	for j in 9:
+		var h := 0.74 + 0.083 * sin(PI * j / 8.0)
+		k.box(Vector3(0.115, h, 0.044), Vector3(0.095 + j * 0.168, 0.114 + h * 0.5, side * 0.050), white, 0.0)
+	k.tint = Color("383939")
+	k.box(Vector3(0.173, 0.037, 0.034), Vector3(1.44, 0.704, side * 0.083), paint, 0.0)
+	k.tint = Color.WHITE
+	k.frame = f
+
+
+## The rim of the snow feathers into the cap instead of overhanging it.
+static func _gate_drift(k: Kit, at: Vector3, width: float, depth: float, snow: Material) -> void:
+	k.sheet(4, 4, func(u: float, v: float) -> Vector3:
+		var x := u * 2.0 - 1.0
+		var z := v * 2.0 - 1.0
+		var h := pow((1.0 - x * x) * (1.0 - z * z), 0.68) * (1.0 + 0.19 * x - 0.13 * z)
+		return Vector3(x * width * 0.47, -0.004 + 0.054 * h, z * depth * 0.47), at, snow)
 
 
 static func _gate_wing(k: Kit, a: Vector3, b: Vector3, side: float, accent: Color, white: Material, snow: Material, paint: Material) -> void:
@@ -1098,19 +1279,27 @@ static func _gate_wing(k: Kit, a: Vector3, b: Vector3, side: float, accent: Colo
 	var yaw := Basis(Vector3.UP, atan2(-d.z, d.x))
 	var slope := yaw * Basis(Vector3.BACK, asin(d.y / d.length()))
 	k.tint = accent
-	k.box(Vector3(0.19, 1.30, 0.19), a + Vector3.UP * 0.47, paint, 0.0)
+	k.box(Vector3(0.19, 1.27, 0.19), a + Vector3.UP * 0.455, paint, 0.0)
 	k.box(Vector3(0.15, 1.04, 0.15), b + Vector3.UP * 0.34, paint, 0.0)
 	for y: float in [0.24, 0.66]:
 		k.box(Vector3(d.length(), 0.095, 0.085), Transform3D(slope, (a + b) * 0.5 + Vector3.UP * y), paint, 0.0)
+	k.tint = accent.darkened(0.24)
+	k.box(Vector3(0.211, 0.267, 0.211), a + Vector3.UP * 0.046, paint, 0.0)
+	k.box(Vector3(0.226, 0.034, 0.226), a + Vector3.UP * 0.174, paint, 0.0)
+	k.box(Vector3(0.215, 0.036, 0.215), a + Vector3.UP * 1.046, paint, 0.0)
 	k.tint = Color.WHITE
-	k.box(Vector3(0.245, 0.07, 0.245), a + Vector3.UP * 1.09, white, 0.0)
-	k.box(Vector3(0.26, 0.075, 0.26), a + Vector3.UP * 1.16, snow, 0.0)
-	k.box(Vector3(0.205, 0.072, 0.205), b + Vector3.UP * 0.89, snow, 0.0)
+	k.extrude(Kit.round_rect(0.245, 0.245, 0.0), 0.070, Kit.put(a.x, a.y + 1.09, a.z, 0, -90), white, 0.010)
+	k.box(Vector3(0.195, 0.054, 0.195), b + Vector3.UP * 0.869, white, 0.0)
+	_gate_drift(k, a + Vector3.UP * 1.125, 0.23, 0.23, snow)
+	_gate_drift(k, b + Vector3.UP * 0.896, 0.19, 0.19, snow)
 	for j in range(1, 8):
 		var t := j / 8.0
-		var h := 0.78 - 0.105 * sin(PI * t)
-		var at := a.lerp(b, t) + yaw * Vector3(0, h * 0.5 + 0.10, 0.06)
-		k.box(Vector3(0.125, h, 0.055), Transform3D(yaw, at), white, 0.0)
+		var h := 0.82 - 0.105 * sin(PI * t)
+		var at := a.lerp(b, t) + yaw * Vector3(0, 0.10, 0.06)
+		k.tint = Color("ebe8df").lerp(Color.WHITE, 0.5 + 0.45 * sin(j * 7.9))
+		k.extrude([[-0.0625, 0], [0.0625, 0], [0.0625, h - 0.070], [0, h], [-0.0625, h - 0.070]],
+				0.055, Transform3D(yaw, at), white, 0.003, true)
+	k.tint = Color.WHITE
 
 
 static func _louvres(k: Kit, white: Material, paint: Material) -> void:
@@ -1211,18 +1400,85 @@ func _far_woods() -> void:
 
 func _street_lamp() -> void:
 	var k := Kit.new()
-	var iron := mat(&"", Color(0.10, 0.11, 0.11), 1.0)
+	# The white glass, ironwork and small patches of settled snow use
+	# two surfaces. Keep the light at the centre of the original lantern.
+	var iron := mat(&"", Color.WHITE, 0.0)
 	var p := Vector3(-3.1, 0, 17.4)
 	p.y = height(p.x, p.z)
 	k.frame = Transform3D(Basis.IDENTITY, p)
-	k.tube([Vector3(0, 0, 0), Vector3(0, 0.5, 0), Vector3(0, 4.7, 0)], [0.09, 0.055, 0.04], Kit.HERE, iron, false, 1, 8)
-	k.lathe([[0.02, 4.62], [0.16, 4.75], [0.20, 5.05], [0.0, 5.05]], Kit.HERE, Fixtures.glow_mat(Color(1.0, 0.70, 0.38)), 0.0, 12)
-	k.lathe([[0.30, 5.05], [0.20, 5.16], [0.0, 5.24]], Kit.HERE, iron, 0.0, 12)
+	_lamp_standard(k, iron)
+	_lamp_lantern(k, iron)
 	var n := Node3D.new()
 	n.name = "StreetLamp"
 	add_child(n)
-	k.build(n, "Body")
+	k.build(n, "Body", Kit.HERE, false)
+	# Only the post and hood cast. The small stays and the glass must
+	# never obstruct the spotlight shining from inside the lantern.
+	var shade := Kit.new()
+	shade.frame = k.frame
+	shade.tube([Vector3(0, -0.08, 0), Vector3(0, 0.65, 0), Vector3(0, 0.90, 0), Vector3(0, 4.68, 0)],
+			[0.134, 0.092, 0.058, 0.043], Kit.HERE, iron, false, 0, 8)
+	shade.lathe([[0, 5.067], [0.29, 5.067], [0.23, 5.130], [0.0, 5.25]], Kit.HERE, iron, 0.0, 8)
+	shade.build(n, "Shade").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	if World.light: World.light.add_street(&"street", n, p + Vector3(0, 4.9, 0))
+
+
+## A tapered cast standard with a stepped foot buried below the snow.
+static func _lamp_standard(k: Kit, iron: Material) -> void:
+	k.tint = Color("283437")
+	k.lathe([[0.156, -0.13], [0.156, 0.087], [0.147, 0.103], [0.133, 0.107],
+			[0.133, 0.130], [0.143, 0.139], [0.143, 0.158], [0.124, 0.176],
+			[0.109, 0.181], [0.099, 0.239], [0.092, 0.559], [0.109, 0.568],
+			[0.109, 0.589], [0.090, 0.621], [0.087, 0.703], [0.063, 0.788],
+			[0.056, 0.842], [0.042, 4.584]], Kit.HERE, iron, 0.0, 12)
+	k.tint = Color("445152")
+	k.lathe([[0.059, 0.784], [0.079, 0.794], [0.080, 0.813], [0.067, 0.826],
+			[0.067, 0.848], [0.055, 0.852]], Kit.HERE, iron, 0.0, 12)
+	# A service hatch faces the street, with a pair of bronze studs.
+	k.tint = Color("1e282b")
+	k.extrude(Kit.round_rect(0.119, 0.264, 0.024, 2), 0.036, Vector3(0, 0.388, -0.088), iron, 0.005, true)
+	k.tint = Color("394344")
+	k.extrude(Kit.round_rect(0.100, 0.242, 0.020, 2), 0.013, Vector3(0, 0.388, -0.105), iron, 0.003, true)
+	k.tint = Color("a48357")
+	for y: float in [0.291, 0.485]:
+		k.lathe([[0.010, 0], [0.010, 0.006], [0, 0.007]], Kit.put(0, y, -0.110, 0, -90), iron, 0.0, 6)
+	k.tint = Color("263133")
+	k.lathe([[0.038, 4.490], [0.065, 4.495], [0.065, 4.520], [0.052, 4.531],
+			[0.053, 4.563], [0.088, 4.610], [0.094, 4.649], [0.145, 4.700],
+			[0.179, 4.708], [0.181, 4.744], [0.153, 4.757], [0, 4.757]], Kit.HERE, iron, 0.0, 12)
+	k.tint = Color("ae8751")
+	k.lathe([[0.077, 4.605], [0.098, 4.614], [0.098, 4.627], [0.086, 4.630]], Kit.HERE, iron, 0.0, 12)
+	k.tint = Color.WHITE
+
+
+## Six flat panes are captured by the corner stays and the two galleries.
+static func _lamp_lantern(k: Kit, iron: Material) -> void:
+	var glow := Fixtures.glow_mat(Color(1.0, 0.63, 0.28)) as ShaderMaterial
+	glow.set_shader_parameter("strength", 0.18)
+	for i in 6:
+		var a := Vector3.RIGHT.rotated(Vector3.UP, i * TAU / 6.0)
+		var b := Vector3.RIGHT.rotated(Vector3.UP, (i + 1) * TAU / 6.0)
+		var foot := Vector3.UP * 4.75
+		var crown := Vector3.UP * 5.05
+		k.tint = Color.WHITE
+		k.quad(crown + a * 0.20, crown + b * 0.20, foot + b * 0.16, foot + a * 0.16, glow)
+		k.tint = Color("2a3739")
+		k.tube([foot + a * 0.162 - Vector3.UP * 0.012, crown + a * 0.203],
+				[0.013, 0.016], Kit.HERE, iron, false, 0, 6)
+		k.box(Vector3(0.208, 0.014, 0.014), Kit.put(0, 4.979, 0, i * 60.0)
+				* Kit.put(0, 0, 0.166), iron, 0.0)
+	k.tint = Color("2c393d")
+	k.lathe([[0.0, 5.034], [0.203, 5.034], [0.222, 5.044], [0.224, 5.064],
+			[0.291, 5.064], [0.300, 5.077], [0.300, 5.096], [0.257, 5.104],
+			[0.216, 5.143], [0.096, 5.218], [0.061, 5.227], [0, 5.228]], Kit.HERE, iron, 0.0, 12)
+	k.tint = Color("e5ebf1")
+	k.lathe([[0.279, 5.089], [0.299, 5.098], [0.287, 5.119], [0.237, 5.156],
+			[0.158, 5.218], [0.100, 5.246], [0.054, 5.254], [0.034, 5.231]], Kit.HERE, iron, 0.0, 12)
+	k.tint = Color("263334")
+	k.lathe([[0.046, 5.218], [0.046, 5.257], [0.057, 5.263], [0.056, 5.276],
+			[0.032, 5.287], [0.029, 5.303], [0.040, 5.331], [0.036, 5.351],
+			[0.019, 5.371], [0.0, 5.380]], Kit.HERE, iron, 0.0, 10)
+	k.tint = Color.WHITE
 
 
 ## How many neighbours have light: many in the evening, one at night.

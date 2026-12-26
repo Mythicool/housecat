@@ -721,16 +721,85 @@ static func _bread_box(root: Node3D) -> void:
 ## On top of the wall cupboards, where only a cat goes: a basket, an old pot, dust, and room to sit. The plant hangs down beside the window.
 static func _high_things(root: Node3D) -> void:
 	var k := Kit.new()
+	var shade := Kit.new()
 	k.frame = P.NORTH
+	shade.frame = P.NORTH
 	var y := KitchenCabinets.HIGH
-	basket(k, Kit.put(-2.02, y, 0.165, 4), Vector3(0.36, 0.19, 0.25))
-	k.lathe([[0.0, 0.0], [0.105, 0.0], [0.112, 0.008], [0.112, 0.20], [0.119, 0.203], [0.116, 0.210], [0.108, 0.206], [0.108, 0.010], [0.0, 0.010]], Vector3(-6.36, y, 0.24), P.m(k, &"gloss", Color(0.86, 0.87, 0.84)), 0.003, 32)
-	k.lathe([[0.108, 0.198], [0.1205, 0.2025], [0.1175, 0.212], [0.108, 0.208]], Vector3(-6.36, y, 0.24), P.m(k, &"gloss", Color(0.13, 0.22, 0.42)), 0.002, 32)
-	KitchenPlants.pothos(k, Kit.put(-5.90, y, 0.120), 5)
-	P.build(k, root, "OnTheCupboards")
+	_linen_basket(k, shade, Kit.put(-2.02, y, 0.165, 4))
+	_enamel_pail(k, shade, Kit.put(-6.36, y, 0.24))
+	KitchenPlants.pothos(k, Kit.put(-5.90, y, 0.120), 5, shade)
+	_storage_mesh(k, shade, root, "OnTheCupboards")
 	P.solid(root, P.NORTH, Vector3(-2.20, y, 0.04), Vector3(-1.84, y + 0.19, 0.29), &"wood")
 	P.solid(root, P.NORTH, Vector3(-6.47, y, 0.13), Vector3(-6.25, y + 0.20, 0.35), &"metal")
 	P.solid(root, P.NORTH, Vector3(-5.98, y, 0.04), Vector3(-5.82, y + 0.15, 0.20), &"ceramic")
+
+
+## Rolled blue rim, a raised foot and a bail folded down against the belly.
+static func _enamel_pail(k: Kit, shade: Kit, at: Transform3D) -> void:
+	var navy := Color("29466c")
+	k.lathe([[0, 0.005], [0.087, 0.005], [0.089, 0.001], [0.094, 0.001], [0.097, 0.006],
+			[0.097, 0.011], [0.095, 0.014], [0.096, 0.02], [0.109, 0.148], [0.111, 0.16],
+			[0.111, 0.19], [0.114, 0.201], [0.114, 0.205], [0.109, 0.205], [0.107, 0.191],
+			[0.107, 0.16], [0.105, 0.148], [0.092, 0.023], [0.088, 0.012], [0, 0.012]],
+			at, P.m(k, &"gloss", Color("efebda")), 0.0015, 40)
+	k.lathe([[0.111, 0.199], [0.117, 0.20], [0.120, 0.203], [0.120, 0.207], [0.117, 0.210],
+			[0.11, 0.21], [0.107, 0.207], [0.107, 0.204], [0.110, 0.201]], at, P.m(k, &"gloss", navy), 0.0012, 40)
+	for a: Vector2 in [Vector2(0.160, 0.165), Vector2(0.1685, 0.170)]:
+		k.lathe([[0.1114, a.x], [0.1114, a.y]], at, P.m(k, &"gloss", navy), 0.0, 40)
+	k.lathe([[0.093, 0.0], [0.0975, 0.003], [0.0975, 0.009], [0.096, 0.010]], at, P.m(k, &"gloss", navy), 0.001, 40)
+	# The wire clears the rim of the cupboard and rests with its wood grip on the pot.
+	for side: float in [-1, 1]:
+		var pivot := at * Kit.put(side * 0.109, 0.182, 0, 0, 0, -90 * side)
+		k.lathe([[0.015, -0.001], [0.015, 0.003], [0.012, 0.006], [0.006, 0.006], [0.006, 0.013], [0, 0.013]], pivot, P.m(k, &"gloss", navy), 0.0008, 16)
+		var points := [Vector3(0.116 * side, 0.182, -0.005), Vector3(0.124 * side, 0.182, -0.005),
+			Vector3(0.126 * side, 0.181, 0.001), Vector3(0.123 * side, 0.152, 0.045),
+			Vector3(0.114 * side, 0.125, 0.082), Vector3(0.09 * side, 0.105, 0.107),
+			Vector3(0.066 * side, 0.099, 0.119), Vector3(0.041 * side, 0.099, 0.119)]
+		k.tube(points, 0.0025, at, P.m(k, &"brushed_metal"), true, 1, 7)
+		k.cylinder(0.0095, 0.005, at * Kit.put(side * 0.042, 0.099, 0.119, 0, 0, -90 * side), P.m(k, &"brushed_metal"), 0.0007)
+	k.lathe([[0, -0.043], [0.009, -0.043], [0.011, -0.038], [0.009, -0.035], [0.013, -0.018],
+			[0.0135, 0], [0.013, 0.018], [0.009, 0.035], [0.011, 0.038], [0.009, 0.043], [0, 0.043]],
+			at * Kit.put(0, 0.099, 0.119, 0, 0, 90), P.m(k, &"oak", Color("cc9564")), 0.0013, 14)
+	shade.lathe([[0, 0.005], [0.094, 0.005], [0.114, 0.205], [0.107, 0.206], [0.091, 0.012], [0, 0.012]], at, P.dark(shade), 0.0, 14)
+
+## A tea towel folded over the cane rim. The stripes share the fold's cross
+## section so they stay woven into the cloth even when seen edge on.
+static func _linen_basket(k: Kit, shade: Kit, at: Transform3D) -> void:
+	basket(k, at, Vector3(0.36, 0.19, 0.25))
+	var flax := Color("eadcc4")
+	var blue := Color("416179")
+	# Paired lashings around the lip and a darker reinforcing band near the foot.
+	P.loft(k, Vector2(0.33, 0.22), 0.045, [[0.0008, 0.017], [0.0024, 0.019], [0.0028, 0.024], [0.0014, 0.025]], at, P.m(k, &"wicker", Color("bc9369")), 0.0005, 5)
+	for side: float in [-1, 1]:
+		for x: float in [-0.114, 0.114]:
+			for strip in 3:
+				var path := []
+				var px := x + (strip - 1) * 0.004
+				var centre := 0.192 + 0.0015 * sin(px * 60.0)
+				for i in 10:
+					var a := i * TAU / 9
+					path.append(Vector3(px, centre + 0.007 * cos(a), side * (0.127 + 0.007 * sin(a))))
+				k.tube(path, 0.0017, at, P.m(k, &"oak", Color("dba970")), false, 0, 5)
+	var fold := [Vector2(0.072, 0.057), Vector2(0.089, 0.126), Vector2(0.105, 0.173), Vector2(0.11, 0.194),
+		Vector2(0.115, 0.201), Vector2(0.123, 0.204), Vector2(0.131, 0.204), Vector2(0.138, 0.199),
+		Vector2(0.140, 0.19), Vector2(0.139, 0.168), Vector2(0.137, 0.136), Vector2(0.136, 0.105), Vector2(0.137, 0.102)]
+	var cloth := func(u: float, v: float) -> Vector3:
+		var p: Vector2 = fold[roundi(v * (fold.size() - 1))]
+		var wave := sin(19.0 * u + v * 2.5) * 0.0035 + cos(39.0 * u - v * 7.0) * 0.0018
+		var drape := smoothstep(0.6, 1.0, v)
+		return Vector3((u - 0.5) * 0.164 + 0.016 * drape, p.y + wave * 0.28 + drape * (0.018 * (u - 0.5) + 0.004 * sin(PI * u)), p.x + wave * (0.25 + drape))
+	var bands := [0, 4, 5, 6, 8, 32, 34, 35, 36, 40]
+	for i in bands.size() - 1:
+		var start := float(bands[i]) / 40.0
+		var columns := int(bands[i + 1]) - int(bands[i])
+		var part := func(u: float, v: float) -> Vector3: return cloth.call(start + u * columns / 40.0, v)
+		k.sheet(columns, fold.size() - 1, part, at, P.m(k, &"linen", blue if i % 2 else flax), Vector2(0.164 * columns / 40.0, 0.298), 0.0018)
+	var hem := []
+	for i in 41: hem.append(cloth.call(i / 40.0, 1.0))
+	k.tube(hem, 0.0016, at, P.m(k, &"linen", flax), false, 1, 5)
+	var ink := P.dark(shade)
+	P.loft(shade, Vector2(0.33, 0.22), 0.045, [[0, 0.002], [0.015, 0.193], [0.006, 0.193], [-0.01, 0.012]], at, ink, 0.0, 2, true)
+	shade.box(Vector3(0.163, 0.089, 0.024), at * Kit.put(0.008, 0.157, 0.125), ink, 0.0)
 
 
 # =====================================================================  on the walls and in the windows

@@ -5,6 +5,60 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"vineheart": [Vector3(-6.06, 2.04, -4.21), Vector3(-5.807, 1.97, -4.493), 39.0],
+	"halfvine": [Vector3(-5.785, 1.976, -3.716), Vector3(-5.809, 1.944, -4.569), 47.0],
+	"partvine": [Vector3(-5.726, 2.288, -4.18), Vector3(-5.811, 2.069, -4.53), 54.0],
+	"opencorner": [Vector3(-5.84, 1.44, -3.54), Vector3(-5.809, 1.783, -4.68), 53.0],
+	"ear": [Vector3(-6.089, 2.41, -4.65), Vector3(-6.26, 2.304, -4.75), 47.0],
+	"towel": [Vector3(-1.873, 2.28, -4.451), Vector3(-1.976, 2.291, -4.72), 38.0],
+	"skylamp": [Vector3(-3.86, 5.022, 16.326), Vector3(-3.1, 4.717, 17.4), 41.0],
+	"redpost": [Vector3(-15.456, 0.72, 24.227), Vector3(-15.688, 0.74, 25.06), 42.0],
+	"gatepost": [Vector3(-16.538, 0.75, 24.644), Vector3(-15.696, 0.49, 25.305), 52.0],
+	"rightpost": [Vector3(-16.83, 0.464, 24.496), Vector3(-17.347, 0.375, 25.248), 51.0],
+	"trayedge": [Vector3(-2.306, 1.072, 8.444), Vector3(-1.99, 1.004, 8.469), 39.0],
+	"crownrail": [Vector3(-5.406, 2.336, -4.554), Vector3(-5.812, 2.162, -4.628), 39.0],
+	"seedtray": [Vector3(-2.25, 1.19, 7.98), Vector3(-1.9, 1, 8.6), 39.0],
+	"braces": [Vector3(-1.64, 0.47, 7.87), Vector3(-1.9, 0.93, 8.6), 43.0],
+	"seedmix": [Vector3(-2.035, 1.156, 8.31), Vector3(-1.92, 1.034, 8.55), 32.0],
+	"snowcap": [Vector3(-2.44, 1.686, 8), Vector3(-1.9, 1.216, 8.6), 39.0],
+	"feederlow": [Vector3(-1.82, -0.01, 6.28), Vector3(-1.9, 0.88, 8.6), 48.0],
+	"lanternhead": [Vector3(-2.04, 4.23, 15.55), Vector3(-3.1, 4.52, 17.4), 37.0],
+	"lampbase": [Vector3(-2.58, 0.08, 16.29), Vector3(-3.1, 0.1, 17.4), 54.0],
+	"streetlight": [Vector3(-1.96, 0.08, 14.31), Vector3(-3.1, 2.55, 17.4), 67.0],
+	"lanterntop": [Vector3(-3.51, 5.39, 16.79), Vector3(-3.1, 4.78, 17.4), 40.0],
+	"lanternpane": [Vector3(-3.68, 4.33, 17.16), Vector3(-3.1, 4.52, 17.4), 40.0],
+	"lamplit": [Vector3(-1.83, 1.24, 4.86), Vector3(-3.1, 3.38, 17.4), 19.0],
+	"frontwalk": [Vector3(-15.05, 0.59, 21.37), Vector3(-16.46, 0.43, 25.32), 51.0],
+	"postbox": [Vector3(-15.26, 0.71, 23.5), Vector3(-15.66, 0.62, 25.1), 45.0],
+	"lowgate": [Vector3(-16.53, -0.009, 23.02), Vector3(-16.47, 0.26, 25.22), 49.0],
+	"timepiece": [Vector3(-5.84, 1.84, -0.46), Vector3(-5.84, 1.86, -0.92), 44.0],
+	"bezel": [Vector3(-5.545, 1.78, -0.734), Vector3(-5.77, 1.85, -0.92), 40.0],
+	"clockhands": [Vector3(-5.87, 1.88, -0.742), Vector3(-5.84, 1.86, -0.92), 38.0],
+	"lowclock": [Vector3(-5.11, 0.32, 0.49), Vector3(-5.84, 1.82, -0.92), 44.0],
+	"salon": [Vector3(-0.154, 1.6, 3.129), Vector3(0.32, 1.63, 3.604), 68.0],
+	"gilt": [Vector3(-0.12, 1.45, 3.21), Vector3(0.32, 1.6, 3.26), 55.0],
+	"mitre": [Vector3(0.104, 1.95, 3.57), Vector3(0.32, 1.82, 3.445), 35.0],
+	"smallprint": [Vector3(-6.113, 1.72, 2.03), Vector3(-6.58, 1.86, 2.02), 50.0],
+	"shelfbrace": [Vector3(-0.124, 1.231, -0.061), Vector3(0.253, 1.404, -0.22), 45.0],
+	"oakboard": [Vector3(-0.754, 1.025, 0), Vector3(0.235, 1.495, 0.1), 45.0],
+	"seatprint": [Vector3(-2.9, 1.69, 4.37), Vector3(-2.92, 1.72, 4.99), 45.0],
+	"bigprint": [Vector3(-1.5, 1.72, -0.05), Vector3(-1.05, 1.8, -0.925), 47.0],
+	"lowprints": [Vector3(-0.204, 0.412, 2.863), Vector3(0.332, 1.644, 3.652), 46.0],
+	"vines": [Vector3(-5.6, 1.7, -3.93), Vector3(-5.9, 2.04, -4.62), 52.0],
+	"runner": [Vector3(-6.15, 2.03, -4.35), Vector3(-5.94, 2.02, -4.61), 46.0],
+	"potcrown": [Vector3(-5.52, 2.48, -4.54), Vector3(-5.9, 2.3, -4.86), 40.0],
+	"cachepot": [Vector3(-6.14, 2.22, -4.52), Vector3(-5.9, 2.23, -4.86), 38.0],
+	"tendriltip": [Vector3(-5.652, 1.509, -4.272), Vector3(-5.814, 1.724, -4.48), 45.0],
+	"lowvines": [Vector3(-4.9, 0.33, -3.2), Vector3(-5.9, 1.96, -4.6), 47.0],
+	"enamelpail": [Vector3(-6.12, 2.32, -4.235), Vector3(-6.36, 2.24, -4.76), 37.0],
+	"bail": [Vector3(-6.36, 2.365, -4.458), Vector3(-6.37, 2.29, -4.76), 38.0],
+	"pailrim": [Vector3(-6.125, 2.437, -4.761), Vector3(-6.302, 2.318, -4.75), 44.0],
+	"loftbasket": [Vector3(-2.36, 2.31, -4.214), Vector3(-2.02, 2.23, -4.835), 38.0],
+	"basketlip": [Vector3(-1.946, 2.409, -4.497), Vector3(-2.09, 2.3, -4.736), 42.0],
+	"basketlow": [Vector3(-2.538, 1.179, -3.79), Vector3(-2.02, 2.2, -4.835), 40.0],
+	"loft": [Vector3(-5.32, 2.137, -3.81), Vector3(-6.066, 2.156, -4.78), 45.0],
+	"perchrod": [Vector3(-1.67, 0.975, 8.036), Vector3(-1.94, 1.035, 8.51), 30.0],
+	"picturewire": [Vector3(0.012, 1.985, 3.825), Vector3(0.326, 1.873, 3.86), 38.0],
 	"living": [Vector3(-3.55, 0.41, -0.38), Vector3(-2.28, 0.67, 3.55), 64.0],
 	"sofa": [Vector3(-2.93, 0.36, 1.32), Vector3(-1.30, 0.54, 2.45), 53.0],
 	"blanket": [Vector3(-2.72, 0.46, 2.09), Vector3(-2.20, 0.44, 2.52), 50.0],
@@ -456,6 +510,7 @@ const VIEWS := {
 }
 
 const OPEN_LEAVES := {
+	"opencorner": ["Kitchen/WallUnits/CupboardCorner", "Kitchen/WallUnits/CupboardGlass"],
 	"basketopen": ["Bath/BasketLid"],
 	"openrail": ["GlassDoor"],
 	"wardrobe": ["Bedroom/Wardrobe/WardrobeLeft", "Bedroom/Wardrobe/WardrobeRight"],
@@ -745,6 +800,15 @@ func _check_glow(id: StringName, mesh: String, strength: float) -> void:
 
 func _check_room_lights(views: PackedStringArray) -> void:
 	var h := float(World.clock.hour)
+	if views.has("lanternhead"):
+		await _check_glow(&"street", "Body", 1.0 if h >= 16.0 or h < 8.0 else 0.0)
+	if views.has("timepiece"):
+		var clock := World.house.get_node("Living/WallClock") as LivingClock
+		await get_tree().process_frame
+		var time := LivingClock.shown()
+		expect(is_equal_approx(time, h), "the wall clock follows the house at %.2f" % h)
+		expect(absf(angle_difference(clock._hour.rotation.z, time * TAU / 12.0)) < 0.0001, "the hour hand follows the dial")
+		expect(absf(angle_difference(clock._minute.rotation.z, time * TAU)) < 0.0001, "the minute hand follows the dial")
 	if views.has("bedside") or views.has("reading"):
 		var left := h >= 19.0 and h < 22.8 or h >= 6.5 and h < 7.4
 		var right: bool = h >= 20.4 and h < 23.1 or h >= 6.7 and h < 7.5 or World.human != null and World.human.get(&"bed_lamp") == true
@@ -758,8 +822,37 @@ func _check_room_lights(views: PackedStringArray) -> void:
 		await _check_glow(&"bath_mirror", "OpalGlobes", level)
 
 
+## A vertical cupboard hinge sweeps a cylinder up to the outer back corner
+## of the door. Test actual foliage vertices against both swept radii.
+func _check_vines() -> void:
+	_landing(Vector3(-5.90, 2.28, -4.88), "the trailing plant pot")
+	_landing(Vector3(-6.36, 2.33, -4.76), "the enamel pail")
+	_landing(Vector3(-2.02, 2.32, -4.835), "the wicker basket")
+	_landing(Vector3(-6.10, 2.13, -4.84), "the gap between the pots")
+	var top := World.house.get_node("Kitchen/Counters/OnTheCupboards") as MeshInstance3D
+	var hanging := PackedVector3Array()
+	for s in top.mesh.get_surface_count():
+		var vertices: PackedVector3Array = top.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]
+		for vertex in vertices:
+			var p := top.to_global(vertex)
+			if p.y < KitchenCabinets.HIGH - 0.004: hanging.append(p)
+	if not expect(not hanging.is_empty(), "the pothos trails over the cupboard"): return
+	for id in ["CupboardCorner", "CupboardGlass"]:
+		var door := World.house.get_node("Kitchen/WallUnits/" + String(id)) as Leaf
+		var shape := door.find_children("*", "CollisionShape3D", false, false).front() as CollisionShape3D
+		var size := (shape.shape as BoxShape3D).size
+		var hinge := door.pose_at(0).origin
+		var radius := Vector2(size.x, size.z).length()
+		var gap := INF
+		for p in hanging:
+			var offset := p - hinge
+			gap = minf(gap, Vector2(offset.x, offset.z).length() - radius)
+		expect(gap > 0, "the leaves clear %s by %.2f mm" % [id, 1000.0 * gap])
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
 	_check_landings(views)
+	if views.has("vines"): _check_vines()
 	if views.has("casementlock"):
 		for key: StringName in Plan.OPENINGS:
 			var o: Dictionary = Plan.OPENINGS[key]
@@ -947,7 +1040,15 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 			expect(not _casts(cells, frame * Vector3(0.045, 0.10, 0.49), frame * Vector3(0.045, 0.10, -0.49)), "light passes under the %s" % id)
 		var pot: Transform3D = living.place(&"monstera")
 		expect(_casts(cells, pot * Vector3(0.06, 0.18, -0.23), pot * Vector3(0.06, 0.18, 0)), "the planter casts a shadow")
+		var board: Transform3D = living.place(&"wall_shelf")
+		expect(_casts(cells, board * Vector3(0.12, 1.551, -0.1), board * Vector3(0.12, 1.47, -0.1)), "the shelf shades the wall below")
+		expect(not _casts(cells, board * Vector3(0, 1.41, -0.26), board * Vector3(0, 1.41, -0.018)), "light passes between the brackets")
 	elif room == "Kitchen":
+		expect(_casts(cells, Vector3(-5.906, 2.209, -4.74), Vector3(-5.906, 2.209, -4.90)), "the glazed pot blocks light")
+		expect(not _casts(cells, Vector3(-6.05, 2.22, -4.78), Vector3(-6.05, 2.22, -4.93)), "the space beside the glazed pot stays open")
+		for centre: Vector3 in [Vector3(-6.36, 2.22, -4.76), Vector3(-2.02, 2.22, -4.835)]:
+			expect(_casts(cells, centre + Vector3.BACK * 0.16, centre), "the vessel at %s shades its interior" % centre)
+			expect(not _casts(cells, centre + Vector3.UP * 0.16, centre), "light enters the vessel at %s" % centre)
 		var edge := KitchenPlaces.TABLE + Vector3(0.289, 0.744, 0.105)
 		expect(_casts(cells, edge + Vector3.UP * 0.04, edge - Vector3.UP * 0.06), "the round table casts a shadow")
 		for chair: Array in KitchenPlaces.CHAIRS:
@@ -974,6 +1075,24 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 ## Count the actual room cells after the static meshes have been batched.
 ## Each triangle is counted once here, before culling and the lamps' passes.
 func _geometry() -> void:
+	var garden := World.house.garden as Garden
+	var seed := garden.get_node("Feeder/Shade") as MeshInstance3D
+	var feeder: Array[MeshInstance3D] = [seed]
+	var tray := Garden.FEEDER
+	tray.y = Garden.height(tray.x, tray.z) + 1.42
+	expect(_casts(feeder, tray + Vector3.UP * 0.11, tray + Vector3.DOWN * 0.08), "the feeder tray casts a shadow")
+	expect(_casts(feeder, tray + Vector3.UP * 0.45, tray + Vector3.UP * 0.15), "the snow roof shelters the seed")
+	expect(not _casts(feeder, tray + Vector3(0, 0.118, -0.28), tray + Vector3(0, 0.118, 0.28)), "light passes through the feeder")
+	var lamp: Array[MeshInstance3D] = [garden.get_node("StreetLamp/Shade") as MeshInstance3D]
+	var bulb := (World.light.lamps[&"street"].light as SpotLight3D).global_position
+	expect(_casts(lamp, bulb, bulb + Vector3.UP * 0.56), "the hood shields the top of the lantern")
+	expect(not _casts(lamp, bulb, Vector3(-2.6, 0.0, 3.0)), "the street light can reach the house")
+	for path in ["Living/WallClock/Face", "Living/WallShelf", "Living/Pictures", "Kitchen/Counters/OnTheCupboards"]:
+		var model := World.house.get_node(path) as MeshInstance3D
+		var count := 0
+		for i in model.mesh.get_surface_count():
+			count += (model.mesh as ArrayMesh).surface_get_array_index_len(i) / 3
+		print("GEOMETRY %s visible triangles %d" % [path, count])
 	# The shell is batched separately from the furniture. Trace through
 	# an open pane and its meeting stile on each side of the house.
 	var shell: Array[MeshInstance3D] = []
@@ -1042,6 +1161,13 @@ func go() -> void:
 			var path: String = OPEN_DOORS.get(id, "")
 			if not path.is_empty(): await _appliance(path, true)
 			var original := {}
+			# Inspect the pair where their free edges pass closest to the vines.
+			if id in ["halfvine", "partvine"]:
+				for door in ["CupboardCorner", "CupboardGlass"]:
+					var door_path := "Kitchen/WallUnits/" + String(door)
+					var panel := World.house.get_node(door_path) as Leaf
+					original[door_path] = panel.amount
+					panel.place(deg_to_rad(15.0 if id == "halfvine" else 28.0) / panel.travel)
 			for leaf: String in OPEN_LEAVES.get(id, []):
 				original[leaf] = (World.house.get_node(leaf) as Leaf).amount
 				await _position_leaf(leaf, true)

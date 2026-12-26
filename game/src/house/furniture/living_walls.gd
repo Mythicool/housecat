@@ -17,26 +17,78 @@ static func picture(k: Kit, at: Transform3D, art: int, size: Vector2, frame: Var
 	k.tint = Color8(art * 8, roundi(size.x * 100.0), roundi(size.y * 100.0))
 	k.quad(Vector3(s.x, s.y, -0.0085), Vector3(-s.x, s.y, -0.0085), Vector3(-s.x, -s.y, -0.0085), Vector3(s.x, -s.y, -0.0085), _paint)
 	k.tint = Color.WHITE
-	k.box(Vector3(o.x * 2.0 + 0.01, o.y * 2.0 + 0.01, 0.006), Vector3(0, 0, -0.0035), Mats.of("paper", Color(0.98, 0.97, 0.94)), 0.0)
-	if mount > 0.0:                    # the cut edge of the mount
-		for e: Array in [[Vector3(size.x + 0.006, 0.003, 0.002), Vector3(0, s.y + 0.0015, -0.0082)], [Vector3(size.x + 0.006, 0.003, 0.002), Vector3(0, -s.y - 0.0015, -0.0082)], [Vector3(0.003, size.y, 0.002), Vector3(s.x + 0.0015, 0, -0.0082)], [Vector3(0.003, size.y, 0.002), Vector3(-s.x - 0.0015, 0, -0.0082)]]:
-			k.box(e[0], e[1], Mats.of("paper", Color(0.98, 0.97, 0.94)), 0.0)
+	var paper := Mats.of("paper", Color(0.98, 0.97, 0.94))
+	var gold := Mats.of("brass", Color(0.86, 0.80, 0.68))
+	k.box(Vector3(o.x * 2.0 + 0.01, o.y * 2.0 + 0.01, 0.008), Vector3(0, 0, -0.00425), paper, 0)
 	# A clockwise path puts the moulding outside the mount when the art faces -Z.
 	var ring := [Vector3(-o.x, o.y, 0), Vector3(o.x, o.y, 0), Vector3(o.x, -o.y, 0), Vector3(-o.x, -o.y, 0)]
+	if mount > 0.0:
+		# A hand-cut mat with a hairline rule and a bevel down to the print.
+		var cut := 0.0026 - mount
+		k.trim([[0.001, 0.0108], [cut, 0.0108]], ring, Vector3.FORWARD, paper, true, 0)
+		k.tint = Color("cfc2ad")
+		k.trim([[cut, 0.0108], [-mount, 0.0085]], ring, Vector3.FORWARD, paper, true, 0)
+		k.tint = Color("927861") if art == 4 else Color("817b65")
+		k.trim([[cut + 0.007, 0.01105], [cut + 0.0062, 0.01105]], ring, Vector3.FORWARD, paper, true, 0)
+		k.tint = Color.WHITE
+		_cord(k, o, wide, at, gold)
 	if art == 2:
-		# A hollow between two gilded beads, with a raised flower at each mitre.
+		# Gilded hollow with two beads. The stamped leaves sit on a raised boss.
 		k.trim([[wide, 0.0], [wide, 0.020], [0.031, 0.024], [0.028, 0.024], [0.025, 0.018],
 			[0.021, 0.015], [0.015, 0.014], [0.009, 0.016], [0.007, 0.020], [0.004, 0.020],
 			[0.002, 0.016], [0.0, 0.011], [0.0, 0.008]], ring, Vector3.FORWARD, frame, true, 0.0009)
-		for corner: Vector3 in ring:
-			var c := corner + corner.sign() * 0.017 + Vector3.FORWARD * 0.016
-			k.sphere(Vector3(0.0045, 0.0045, 0.0035), c + Vector3.FORWARD * 0.002, frame, 8)
-			for i in 6:
-				var turn := Basis(Vector3.BACK, TAU * i / 6.0)
-				k.sphere(Vector3(0.005, 0.0028, 0.0028), Transform3D(turn, c + turn.x * 0.007), frame, 8)
+		k.tint = Color("866747")
+		k.trim([[0.021, 0.0153], [0.013, 0.0152]], ring, Vector3.FORWARD, frame, true, 0)
+		k.tint = Color.WHITE
+		for corner: Vector3 in ring: _rosette(k, corner, gold)
 	else:
-		k.trim([[wide, 0.0], [wide, 0.016], [wide * 0.8, 0.021], [wide * 0.35, 0.018], [0.002, 0.013], [0.0, 0.008]], ring, Vector3.FORWARD, frame, true, 0.0015)
+		# Ovolo on the outside, a narrow gilded fillet on the inside. The dark
+		# line marking the mitre follows the profile over the face of each rail.
+		var profile := [Vector2(wide, 0), Vector2(wide, 0.018), Vector2(wide - 0.001, 0.020),
+			Vector2(wide - 0.003, 0.021), Vector2(wide * 0.45, 0.021), Vector2(0.004, 0.0185),
+			Vector2(0.003, 0.015), Vector2(0, 0.014), Vector2(0, 0.008)]
+		k.trim(profile, ring, Vector3.FORWARD, frame, true, 0)
+		k.tint = Color("705b4e")
+		for corner: Vector3 in ring:
+			var radial := corner.sign()
+			var half := Vector3(-radial.y, radial.x, 0) * 0.0003
+			for i in range(2, 7):
+				var a: Vector2 = profile[i]
+				var b: Vector2 = profile[i - 1]
+				var p := corner + radial * a.x + Vector3.FORWARD * (a.y + 0.0002)
+				var q := corner + radial * b.x + Vector3.FORWARD * (b.y + 0.0002)
+				k.quad(p - half, q - half, q + half, p + half, frame)
+		k.tint = Color.WHITE
+		k.trim([[0.003, 0.0149], [0.0025, 0.0158], [0.001, 0.0158], [0, 0.0138]],
+			ring, Vector3.FORWARD, gold, true, 0)
 	k.frame = old
+
+
+static func _cord(k: Kit, o: Vector2, wide: float, at: Transform3D, gold: Material) -> void:
+	# With the frame askew, the tack stays directly above its centre of mass.
+	var y := o.y + wide + 0.042
+	var x := y * at.basis.x.y / at.basis.y.y
+	var black := Mats.of("black_metal")
+	k.tube([Vector3(-o.x * 0.62, o.y + wide - 0.006, -0.004), Vector3(x - 0.002, y + 0.0028, -0.006),
+		Vector3(x + 0.002, y + 0.0028, -0.006), Vector3(o.x * 0.62, o.y + wide - 0.006, -0.004)],
+		0.00085, Kit.HERE, black, false, 0, 6)
+	k.lathe([[0.0022, 0], [0.0022, 0.007], [0.0055, 0.0075], [0.0054, 0.009],
+		[0.004, 0.0105], [0, 0.011]], Kit.put(x, y, 0, 0, -90), gold, 0, 12)
+
+
+static func _rosette(k: Kit, corner: Vector3, gold: Material) -> void:
+	var c := corner + corner.sign() * 0.017
+	k.lathe([[0.010, 0.013], [0.011, 0.0180], [0.009, 0.019], [0.0036, 0.019],
+		[0.0036, 0.022], [0.0021, 0.023], [0, 0.0235]], Kit.put(c.x, c.y, 0, 0, -90), gold, 0, 12)
+	for i in 8:
+		var a := TAU * i / 8.0
+		var radial := Vector3(cos(a), sin(a), 0)
+		var across := Vector3(-radial.y, radial.x, 0)
+		k.sheet(2, 2, func(u: float, v: float) -> Vector3:
+			var ridge := 1.0 - absf(u * 2.0 - 1.0)
+			var p := c + radial * (0.003 + 0.0075 * u) + across * ((v - 0.5) * (0.001 + ridge * 0.004))
+			return p + Vector3.FORWARD * (0.0187 + ridge * (0.0009 + 0.0026 * (1.0 - absf(v * 2.0 - 1.0)))),
+			Kit.HERE, gold, Vector2(0.0075, 0.005))
 
 
 ## Black iron brackets and a thick oak board. at: middle of the back edge at the wall, y is the top of the board.
@@ -44,14 +96,50 @@ static func shelf(root: Node3D, at: Transform3D, size: Vector3) -> void:
 	var k := LivingKit.start("WallShelf")
 	k.frame = at
 	var oak := Mats.of("oak", Color(0.80, 0.70, 0.60))
-	k.box(size, Vector3(0, -size.y * 0.5, -size.z * 0.5), oak, 0.004)
+	var iron := Mats.of("black_metal")
+	var brass := Mats.of("brass")
+	var h := size.y
+	var d := size.z
+	# The landing stays full depth. Only the lower front edge is rebated.
+	k.ghost = true
+	k.box(size, Vector3(0, -h * 0.5, -d * 0.5), oak, 0)
+	k.ghost = false
+	k.quiet = true
+	var path: Array[Vector3] = [Vector3(size.x * 0.5, 0, 0), Vector3(-size.x * 0.5, 0, 0)]
+	k.trim([[0, -h], [d - 0.007, -h], [d - 0.003, -h + 0.002], [d - 0.002, -h + 0.005],
+		[d - 0.003, -h + 0.008], [d - 0.003, -h + 0.010], [d, -h + 0.012], [d, -0.003],
+		[d - 0.001, -0.001], [d - 0.003, 0], [0, 0]], path, Vector3.UP, oak, false, 0)
+	k.tint = Color("82614e")
+	var upper := Vector3(0, -h + 0.010, -d + 0.0028)
+	var lower := upper + Vector3.DOWN * 0.002
+	k.quad(path[0] + upper, path[1] + upper, path[1] + lower, path[0] + lower, oak)
+	k.tint = Color.WHITE
 	for s: float in [-1.0, 1.0]:
 		var x := s * (size.x * 0.5 - 0.14)
-		k.box(Vector3(0.025, 0.004, size.z - 0.03), Vector3(x, -size.y - 0.002, -size.z * 0.5 + 0.015), "black_metal", 0.001)
-		k.box(Vector3(0.025, 0.14, 0.004), Vector3(x, -size.y - 0.072, -0.002), "black_metal", 0.001)
-		k.tube([Vector3(x, -size.y - 0.130, -0.006), Vector3(x, -size.y - 0.075, -0.045), Vector3(x, -size.y - 0.006, -size.z + 0.045)], 0.0045, Kit.HERE, "black_metal")
+		var bend: Array[Vector3] = [Vector3(x, -h - 0.113, -0.003), Vector3(x, -h - 0.104, -0.020),
+			Vector3(x, -h - 0.073, -0.046), Vector3(x, -h - 0.035, -0.104), Vector3(x, -h - 0.003, -d + 0.066)]
+		k.ghost = true
+		k.box(Vector3(0.025, 0.14, 0.004), Vector3(x, -h - 0.072, -0.002), iron, 0)
+		k.tube([bend[0], bend[2], bend[-1]], 0.005, Kit.HERE, iron, false, 0, 4)
+		k.ghost = false
+		k.extrude(Kit.round_rect(0.025, 0.14, 0.007, 3), 0.004, Vector3(x, -h - 0.072, -0.002), iron, 0.0007)
+		k.extrude(Kit.round_rect(0.025, d - 0.03, 0.007, 3), 0.004, Kit.put(x, -h - 0.002, -d * 0.5 + 0.015, 0, -90), iron, 0.0007)
+		k.tube(bend, 0.005, Kit.HERE, iron, true, 0, 8)
+		# Slotted heads face out from the wall strap and down from the shelf.
+		for y: float in [0.022, 0.131]:
+			_screw(k, Kit.put(x, -h - y, -0.004, 0, -90), brass)
+		for z: float in [0.032, d - 0.043]:
+			_screw(k, Kit.put(x, -h - 0.004, -z, 0, 180), brass)
 	k.place(root)
 	Kit.solid(root, size, at * Kit.put(0, -size.y * 0.5, -size.z * 0.5), &"wood", Mats.color("oak", Color(0.80, 0.70, 0.60)))
+
+
+static func _screw(k: Kit, at: Transform3D, brass: Material) -> void:
+	k.tint = Color("c4ad91")
+	k.lathe([[0.0044, -0.0003], [0.0044, 0.0005], [0.0032, 0.0014], [0, 0.0014]], at, brass, 0, 10)
+	k.tint = Color("342d26")
+	k.box(Vector3(0.0058, 0.0004, 0.0009), at * Kit.put(0, 0.00145, 0, (at.origin.y + at.origin.z) * 800.0), brass, 0)
+	k.tint = Color.WHITE
 
 
 ## Rod with brackets and turned ends above an opening. The curtains come later and hang on its rings (they find the rods in the group "curtain_rod": metadata from, to).
