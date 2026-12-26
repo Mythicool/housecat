@@ -48,7 +48,7 @@ static func list() -> void:
 	for i in 3: put.call(&"plant_pot", -4.98 + i * 0.165, SILL_N, -5.035, i * 70.0, {"plant": ["basil", "chives", "parsley"][i], "size": 0.056})
 	put.call(&"candle", -3.44, SILL_N, -5.02, 0, {"color": Color(0.93, 0.89, 0.80)})
 	put.call(&"figure", -3.30, SILL_N, -5.03, 160, {"title": "china hen"})
-	put.call(&"snow_globe", -6.655, SILL_W, -2.40, -90)
+	put.call(&"snow_globe", -6.655, SILL_W, -2.40, -90, {"scene_id": 2})
 	put.call(&"plant_pot", -6.660, SILL_W, -3.22, 30, {"plant": "cactus", "size": 0.045})
 	# --- open shelves beside the wall cupboards
 	var labels := ["flour", "sugar", "rice", "oats", "pasta", "coffee", "tea", "salt"]

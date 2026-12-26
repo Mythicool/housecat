@@ -59,9 +59,9 @@ static func list(place: Callable) -> void:
 	put.call(&"picture_frame", t * Kit.put(-0.47, MANTEL, z + 0.045, 8), {"size": 0.20, "picture": "a holiday"})
 	put.call(&"candle", t * Kit.put(-0.30, MANTEL, z), {"color": Color(0.94, 0.90, 0.82), "size": 1.3})
 	put.call(&"candle", t * Kit.put(-0.198, MANTEL, z + 0.02), {"color": Color(0.94, 0.90, 0.82), "size": 0.9})
-	put.call(&"snow_globe", t * Kit.put(-0.05, MANTEL, z - 0.02), {"worth": 30})
+	put.call(&"snow_globe", t * Kit.put(-0.05, MANTEL, z - 0.02), {"scene_id": 0, "worth": 30})
 	put.call(&"alarm_clock", t * Kit.put(0.13, MANTEL, z + 0.02, -6), {"title": "old travel clock"})
-	put.call(&"figure", t * Kit.put(0.29, MANTEL, z - 0.02, 30), {"title": "china shepherd", "worth": 35})
+	put.call(&"figure", t * Kit.put(0.29, MANTEL, z - 0.02, -5), {"title": "china shepherd", "worth": 35})
 	put.call(&"figure", t * Kit.put(0.38, MANTEL, z + 0.01, -20), {"title": "china sheep", "worth": 20})
 	put.call(&"picture_frame", t * Kit.put(0.54, MANTEL, z + 0.045, -10), {"size": 0.16, "picture": "the cat, much younger"})
 	put.call(&"wine_glass", t * Kit.put(0.68, MANTEL, z - 0.015), {"worth": 15})
@@ -72,7 +72,7 @@ static func list(place: Callable) -> void:
 	put.call(&"camera", t * Kit.put(0.385, LivingBooks.shelf_y(4), z, 12))
 	put.call(&"vase", t * Kit.put(-0.42, LivingBooks.shelf_y(5), z), {"motif": 3, "color": Color(0.80, 0.50, 0.36), "size": 0.8})
 	put.call(&"carving", t * Kit.put(-0.34, LivingBooks.shelf_y(5), z - 0.02, 15), {"title": "wooden duck"})
-	put.call(&"snow_globe", t * Kit.put(0.41, LivingBooks.shelf_y(6), z))
+	put.call(&"snow_globe", t * Kit.put(0.41, LivingBooks.shelf_y(6), z), {"scene_id": 1})
 	put.call(&"plant_pot", t * Kit.put(0.03, LivingBooks.piles.get(LivingBooks.shelf_y(3), LivingBooks.shelf_y(3)), z, 0), {"plant": "cactus", "size": 0.036})
 	# --- piano
 	t = place.call(&"piano")
@@ -106,16 +106,17 @@ static func list(place: Callable) -> void:
 	for i in 3: put.call(&"plant_pot", Kit.put(-2.32 + i * 0.56, SILL_S, 5.055, i * 60.0), {"plant": ["cactus", "succulent", "ivy"][i], "size": [0.050, 0.044, 0.052][i]})
 	put.call(&"plant_pot", Kit.put(-6.655, SILL_W, 0.32, 20), {"plant": "ivy", "size": 0.052})
 	put.call(&"figure", Kit.put(-6.640, SILL_W, 1.30, -70), {"title": "glass bird", "worth": 18})
-	put.call(&"cushion", Kit.put(-2.04, SEAT + 0.185, 4.885, 7, 62, 2), {"color": Color(0.44, 0.52, 0.42), "size": 0.42})        # both lean on the window
-	put.call(&"cushion", Kit.put(-1.53, SEAT + 0.165, 4.880, -9, 58, -3), {"color": Color(0.90, 0.85, 0.74), "size": 0.38})
+	put.call(&"cushion", Kit.put(-2.04, SEAT + 0.182, 4.868, 7, 62, 2), {"cover": 0, "color": Color(0.44, 0.52, 0.42), "size": 0.42})        # both lean on the window
+	put.call(&"cushion", Kit.put(-1.53, SEAT + 0.156, 4.860, -9, 58, -3), {"cover": 1, "color": Color(0.90, 0.85, 0.74), "size": 0.38})
 	put.call(&"book", Kit.put(-1.25, SEAT, 4.74, 35), {"color": Color(0.70, 0.30, 0.18), "size": Vector3(0.135, 0.024, 0.20)})
 	# --- sofa and floor
 	t = place.call(&"sofa")
 	# The front faces -Z. Set the lower edge into the seat, with the
 	# upper corners leaning back against the upholstery.
-	put.call(&"cushion", t * Kit.put(0.69, SOFA + 0.207, -0.041, -16, -62, 4), {"color": Color(0.80, 0.47, 0.27), "size": 0.44, "cloth": "corduroy"})
-	put.call(&"cushion", t * Kit.put(-0.62, SOFA + 0.204, -0.037, 11, -60, -7), {"color": Color(0.93, 0.87, 0.75), "size": 0.44})
-	put.call(&"cushion", t * Kit.put(-0.33, SOFA + 0.154, -0.128, 22, -51, 8), {"color": Color(0.52, 0.30, 0.22), "size": 0.34, "cloth": "corduroy"})
+	put.call(&"cushion", t * Kit.put(0.69, SOFA + 0.198, -0.041, -16, -62, 4), {"cover": 2, "color": Color(0.80, 0.47, 0.27), "size": 0.44, "cloth": "corduroy"})
+	# Stagger the linen and smaller cord throw along their meeting seam.
+	put.call(&"cushion", t * Kit.put(-0.642, SOFA + 0.204, -0.037, 11, -60, -7), {"cover": 3, "color": Color(0.93, 0.87, 0.75), "size": 0.44})
+	put.call(&"cushion", t * Kit.put(-0.274, SOFA + 0.154, -0.176, 22, -51, 8), {"cover": 4, "color": Color(0.52, 0.30, 0.22), "size": 0.34, "cloth": "corduroy"})
 	put.call(&"ball", t * Kit.put(0.42, 0, 0.10), {"title": "the lost ball"})
 	put.call(&"sock", t * Kit.put(-0.20, 0, 0.22, 40), {"color": Color(0.72, 0.36, 0.22)})
 	put.call(&"hair_tie", t * Kit.put(0.05, 0, 0.30), {"braid": Color("386965")})
@@ -125,7 +126,7 @@ static func list(place: Callable) -> void:
 	t = place.call(&"armchair")
 	put.call(&"slipper", t * Kit.put(-0.13, 0, -0.62, 12), {"color": Color(0.50, 0.40, 0.33), "side": "left"})
 	put.call(&"slipper", t * Kit.put(0.05, 0, -0.68, -16), {"color": Color(0.50, 0.40, 0.33), "side": "right"})
-	put.call(&"cushion", t * Kit.put(0.03, 0.455 + 0.170, 0.113, 7, -56, 4), {"color": Color(0.88, 0.83, 0.74), "size": 0.36})
+	put.call(&"cushion", t * Kit.put(0.03, 0.455 + 0.170, 0.113, 7, -56, 4), {"cover": 5, "color": Color(0.88, 0.83, 0.74), "size": 0.36})
 	for i in 3: put.call(&"book", Kit.put(-5.40 + 0.012 * i, i * 0.034, 2.02, 30.0 + [0, 14, -7][i]), {"color": LivingBooks.INKS[[4, 7, 1][i]], "size": Vector3(0.17, 0.034, 0.235)})
 	t = place.call(&"toys")
 	# Nest all five toys on the 12 mm lining. The wool end curls back

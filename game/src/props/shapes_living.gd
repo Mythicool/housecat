@@ -9,7 +9,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 	match kind:
 		&"cushion":
 			var s: float = o.get("size", 0.42) if not o.get("size") is Vector3 else o.size.x
-			k.pillow(Vector3(s, s * 0.38, s), Kit.HERE, Mats.of(o.get("cloth", "linen"), c), 0.0035)
+			_cushion(k, c, s, int(o.get("cover", 0)))
 		&"book":
 			var s: Vector3 = o.get("size", Vector3(0.14, 0.024, 0.21))
 			if o.get("upright", false):       # the size of a standing book is thickness, height, depth. The back looks to the front
@@ -31,6 +31,186 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"feather": _feather(k)
 		_: return false
 	return true
+
+
+## Two cuts of cloth meet on a continuous piped seam. Work in the upright
+## cover's coordinates, with the front facing +Y and its top towards +Z.
+static func _throw_point(u: float, v: float, face: float, size: float, phase: float) -> Vector3:
+	var a := cos(PI * u) * face
+	var b := cos(PI * v)
+	var x := absf(a)
+	var z := absf(b)
+	var corner := 0.0438 * pow(x * z, 12.0)
+	var half := 0.5 * size
+	var px := a * half * (1.0 - 0.052 * (1.0 - z * z) - corner)
+	var pz := b * half * (1.0 - 0.053 * (1.0 - x * x) - corner)
+	# Slightly twist the seam, flatten the middle, and pull folds towards
+	# the corners, letting them die away as the filling comes under tension.
+	var seam := 0.010 * a * b + 0.0052 * sin(a * 4.2 + phase) * cos(b * 3.9)
+	seam += 0.006 * pow(z, 4) * sin(6.3 * a + 1.4 * phase)
+	var puff := sqrt(maxf(0.0, (1.0 - pow(x, 2.56)) * (1.0 - pow(z, 2.56))))
+	var diagonal := x - z + 0.054 * cos(a * 4.0 + phase + face)
+	var gather := exp(-pow(diagonal / 0.115, 2)) * smoothstep(0.56, 0.94, maxf(x, z))
+	var dip := exp(-5.1 * (a * a + b * b) - 1.08 * b)
+	var fill := 1.0 - 0.046 * dip - 0.182 * gather
+	fill += 0.028 * sin(3.75 * a + phase) * sin(4.9 * b - face)
+	fill += pow(z, 5) * (0.071 * cos(17.0 * a + phase + b) + 0.03 * sin(28.0 * a + 8 * b))
+	fill += pow(x, 5) * (0.067 * sin(19.0 * b - phase + a) + 0.035 * cos(24 * b + 6 * a))
+	return Vector3(px, size * (seam + face * puff * 0.19 * fill), pz)
+
+
+static func _throw_pipe(k: Kit, fabric: Material, points: PackedVector3Array, n: int, c: Color, size: float) -> void:
+	var edge := PackedVector3Array()
+	for i in n: edge.append(points[i])
+	for i in n: edge.append(points[n + (n + 1) * i])
+	for i in n: edge.append(points[points.size() - 1 - i])
+	for i in n: edge.append(points[(n + 1) * (n - i)])
+	var count := edge.size()
+	var bead := func(u: float, v: float) -> Vector3:
+		var i := roundi(u * count) % count
+		var tangent := (edge[(i + 1) % count] - edge[i - 1]).normalized()
+		var outside := Vector3.UP.cross(tangent).normalized()
+		var top := tangent.cross(outside)
+		return edge[i] + 0.00065 * outside + 0.00345 * (outside * cos(TAU * v) + top * sin(TAU * v))
+	k.tint = Color(c, 0.5)
+	k._grid(count, 6, bead, k.frame, fabric, Vector2.ZERO, Vector2(size * 4, 0.0217), false)
+
+
+## The tape is measured across the actual returned triangles so that a
+## crease at either end of the zip cannot lift it away from the cloth.
+static func _zip_sample(back: Array, n: int, row: int, index: float, width: float, height: float) -> Vector3:
+	var points: PackedVector3Array = back[0]
+	var normals: PackedVector3Array = back[1]
+	var a := row * (n + 1) + floori(index)
+	var f := index - floorf(index)
+	var b := a + ((n + 1) if width >= 0.0 else -(n + 1))
+	var p := points[a].lerp(points[a + 1], f)
+	var q := points[b].lerp(points[b + 1], f)
+	var normal := normals[a].lerp(normals[a + 1], f).normalized()
+	return p + (q - p).normalized() * absf(width) + normal * height
+
+
+static func _throw_zip(k: Kit, fabric: Material, back: Array, n: int, c: Color, size: float) -> void:
+	var start := roundi(n * 0.30)
+	var row := 3 if n >= 18 else 2
+	var span := n - 2 * start
+	var tape := func(u: float, v: float) -> Vector3:
+		var lift := 0.00061 if v > 0.0 and v < 1.0 else -0.00012
+		return _zip_sample(back, n, row, start + span * u, (v - 0.5) * 0.010, lift)
+	k.tint = Color(c.darkened(0.27), 0.5)
+	k._grid(span * 2, 4, tape, k.frame, fabric, Vector2.ZERO, Vector2(size * 0.61, 0.010), false)
+	var teeth := roundi(size * 96)
+	var chain := func(u: float, v: float) -> Vector3:
+		var peak := 0.00142 if roundi(u * teeth * 2) % 2 == 0 else 0.00089
+		var index := start + span * u + (v - 0.5) * 0.015
+		return _zip_sample(back, n, row, index, (v - 0.5) * 0.0031, peak if v == 0.5 else 0.00048)
+	k.tint = Color("ad967240")
+	k._grid(teeth * 2, 2, chain, k.frame, fabric, Vector2.ZERO, Vector2(size * 0.61, 0.0031), false)
+	var metal: Kit.Buf = k._bufs[fabric]
+	for i in 3 * (2 * teeth + 1):
+		if (i % (2 * teeth + 1)) % 2 == 1: metal.c[metal.c.size() - 1 - i] = Color("745d4440")
+	# A small sliding shoe and a wire pull, hung through the bridge.
+	var at := float(n - start) - 0.28
+	var p := _zip_sample(back, n, row, at, 0, 0)
+	var across := (_zip_sample(back, n, row, at + 0.08, 0, 0) - p).normalized()
+	var down := _zip_sample(back, n, row, at, 0.005, 0) - p
+	var normal := down.cross(across).normalized()
+	var saved := k.frame
+	k.frame = saved * Transform3D(Basis(across, normal, across.cross(normal)), p)
+	k.tint = Color("d8bd8f40")
+	k.extrude([[-0.006, -0.0024], [0.002, -0.0035], [0.005, -0.0027],
+		[0.005, 0.0027], [0.002, 0.0035], [-0.006, 0.0024]], 0.0019, Kit.put(0, 0.00155, 0, 0, -90), fabric, 0.00029)
+	k.tube([Vector3(0, 0.002, -0.0021), Vector3(0, 0.005, -0.00155),
+		Vector3(0, 0.005, 0.00155), Vector3(0, 0.002, 0.0021)], 0.00074, Kit.HERE, fabric, false, 0, 6)
+	var pull := [Vector3(-0.002, 0.00342, 0), Vector3(0.002, 0.00342, 0),
+		Vector3(0.0027, 0.00335, 0.001), Vector3(0.0029, 0.0019, 0.012),
+		Vector3(0.0021, 0.00172, 0.0139), Vector3(-0.0021, 0.00172, 0.0139),
+		Vector3(-0.0029, 0.0019, 0.012), Vector3(-0.0027, 0.00335, 0.001)]
+	pull.append(pull[0])
+	k.tube(pull, 0.00058, Kit.HERE, fabric, false, 0, 6)
+	k.frame = saved
+
+
+## A narrow, folded woven label passes over the cord and disappears into
+## the join on the reverse. Follow the adjacent panel on both returns.
+static func _throw_tab(k: Kit, fabric: Material, front: Array, back: Array, n: int, c: Color) -> void:
+	var pts: PackedVector3Array = front[0]
+	var row := roundi(0.34 * n)
+	var anchor := row * (n + 1) + n
+	var tangent := (pts[anchor + n + 1] - pts[anchor - n - 1]).normalized()
+	var outside := Vector3.UP.cross(tangent).normalized()
+	var top := tangent.cross(outside)
+	var patch := func(u: float, v: float) -> Vector3:
+		var to := n + 1 if u > 0.5 else -n - 1
+		var f := absf(u - 0.5) * 0.024 / pts[anchor].distance_to(pts[anchor + to])
+		var seam := pts[anchor].lerp(pts[anchor + to], f)
+		var step := roundi(v * 12)
+		if step >= 3 and step <= 9:
+			var a := (step - 6) * PI / 6.0
+			return seam + 0.00081 * outside + 0.00408 * (outside * cos(a) + top * sin(a))
+		var cloth: PackedVector3Array = front[0] if v > 0.5 else back[0]
+		var station := anchor if v > 0.5 else anchor - n
+		var advance := -1 if v > 0.5 else 1
+		# Include the first shoulder vertex. A straight chord from the piping to
+		# the stitched end would sink through the panel halfway along the tag.
+		var i := station + advance
+		var shoulder := cloth[i].lerp(cloth[i + to], f)
+		if step == 2 or step == 10:
+			return seam.lerp(shoulder, 0.56) + outside * 0.00081
+		if step == 1 or step == 11: return shoulder + outside * 0.00078
+		i += advance
+		var next := cloth[i].lerp(cloth[i + to], f)
+		return shoulder + (next - shoulder).normalized() * 0.0055 + outside * 0.00048
+	k.tint = Color("eee1c980")
+	k._grid(8, 12, patch, k.frame, fabric, Vector2.ZERO, Vector2(0.024, 0.045), false)
+	var label: Kit.Buf = k._bufs[fabric]
+	for i in 117:
+		var stripe := i % 9
+		if stripe == 1 or stripe == 7: label.c[label.c.size() - 117 + i] = Color(c.darkened(0.18), 0.5)
+		if stripe == 4 and i >= 81: label.c[label.c.size() - 117 + i] = Color("b66a4180")
+
+
+static func _cushion(k: Kit, c: Color, size: float, cover: int) -> void:
+	var saved := k.frame
+	if cover < 2: k.frame = saved * Kit.put(0, 0, 0, 0, 180)
+	# One surface. Vertex alpha distinguishes the two fabric panels (1),
+	# cotton trim (0.5) and metalwork (0.25) without blending.
+	var fabric := ShaderMaterial.new()
+	fabric.shader = preload("res://shaders/house/cushion.gdshader")
+	fabric.set_shader_parameter(&"cover", cover)
+	var n := 20 if size >= 0.4 else (18 if size >= 0.37 else (17 if size >= 0.35 else 15))
+	var phase := 2.197 * cover + 0.4
+	var panels := []
+	for face: float in [1.0, -1.0]:
+		var sheet := func(u: float, v: float) -> Vector3:
+			return _throw_point(u, v, face, size, phase)
+		k.tint = c
+		var side := 0.0 if face > 0 else 2.0
+		var panel := k._grid(n, n, sheet, k.frame, fabric, Vector2(side, 0.0), Vector2.ONE, false)
+		panels.append(panel)
+		# The drawn-in sides consume less cloth per row than the broad centre.
+		var buf: Kit.Buf = k._bufs[fabric]
+		for i in range(buf.uv.size() - (n + 1) * (n + 1), buf.uv.size()):
+			var uv := buf.uv[i] - Vector2(side, 0)
+			var flat := Vector2(0.5 - 0.5 * cos(PI * uv.x), 0.5 - 0.5 * cos(PI * uv.y))
+			buf.uv[i] = uv.lerp(flat, 0.46) + Vector2(side, 0)
+	var cord := c.darkened(0.24 if cover in [0, 2, 4] else 0.16)
+	_throw_pipe(k, fabric, panels[0][0], n, cord, size)
+	_throw_tab(k, fabric, panels[0], panels[1], n, cord)
+	_throw_zip(k, fabric, panels[1], n, c, size)
+	k.frame = saved
+	k.tint = Color.WHITE
+	_throw_fit(k, size)
+
+
+## Fit the nominal stuffed width plus the seam allowance. The lower face
+## flattens slightly more than the upper one in the original soft proxy.
+static func _throw_fit(k: Kit, size: float) -> void:
+	var left := -0.502 * size - 0.00314
+	var right := 0.502 * size + 0.00223
+	var low := -0.195 * size + 0.0014
+	var high := 0.201 * size
+	_cloth_fit(k, Vector3(left, low, left), Vector3(right, high, right))
 
 
 static func _album_ink(product: int) -> ShaderMaterial:

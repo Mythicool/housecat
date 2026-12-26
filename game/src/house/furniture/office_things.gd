@@ -52,7 +52,7 @@ static func _shelves() -> void:
 	Plan.loose_thing(&"paper", P.SHELF * Kit.put(-0.31, P.BOARDS[3], 0.17), {"size": Vector3(0.21, 0.032, 0.26), "sheets": 80, "title": "saved printouts"})
 	Plan.loose_thing(&"headphones", P.SHELF * Kit.put(0.27, P.BOARDS[2], 0.21), {"title": "old studio headphones"})
 	Plan.loose_thing(&"glass", P.SHELF * Kit.put(0.40, P.BOARDS[1], 0.269), {"holds": "coffee", "title": "forgotten coffee glass"})
-	Plan.loose_thing(&"snow_globe", P.SHELF * Kit.put(0.40, P.BOARDS[5], 0.273), {"title": "mountain holiday"})
+	Plan.loose_thing(&"snow_globe", P.SHELF * Kit.put(0.40, P.BOARDS[5], 0.273), {"scene_id": 3, "title": "mountain holiday"})
 	Plan.loose_thing(&"plant_pot", P.SHELF * Kit.put(-0.44, P.BOARDS[5], 0.17), {"size": 0.06, "plant": "ivy", "color": P.CREAM})
 	Plan.loose_thing(&"scissors_case", P.SHELF * Kit.put(0.34, P.BOARDS[3], 0.17, 180), {"size": Vector3(0.09, 0.045, 0.20), "title": "leather scissors case"})
 	Plan.loose_thing(&"book", P.SHELF * Kit.put(0.32, P.BOARDS[4], 0.18), {"size": Vector3(0.21, 0.025, 0.25), "title": "field notebook"})

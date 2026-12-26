@@ -46,8 +46,8 @@ static func list() -> void:
 	_on(&"book", rack, -0.34, 1.94, 0.12, 0, {"size": Vector3(0.19, 0.024, 0.20), "title": "Footpaths and bridleways"})
 	_on(&"book", rack, -0.34, 1.964, 0.12, 0, {"size": Vector3(0.18, 0.018, 0.19), "title": "Street atlas"})
 	_on(&"candle", rack, 0.31, 1.94, 0.12, 0, {"size": Vector3(0.05, 0.085, 0.05), "title": "unlit beeswax candle"})
-	_on(&"carving", rack, 0.44, 1.94, 0.14, 0, {"title": "wooden house"})
-	_on(&"carving", rack, 0.08, 1.94, 0.12, 10, {"title": "wooden deer"})
+	_on(&"carving", rack, 0.44, 1.94, 0.14, 180, {"title": "wooden house"})
+	_on(&"carving", rack, 0.08, 1.94, 0.12, 165, {"title": "wooden deer"})
 	# The umbrella rests on the crock's inner bottom, clear of the hollow rim.
 	Plan.loose_thing(&"umbrella", Kit.put(2.18, 0.025, 3.22, 15), {"size": Vector3(0.055, 0.84, 0.055), "title": "folded navy umbrella"})
 	Plan.loose_thing(&"parcel", Kit.put(2.16, 0, 4.72), {"size": Vector3(0.28, 0.32, 0.34), "title": "taped parcel with a curled delivery label"})

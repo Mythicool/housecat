@@ -115,11 +115,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 				k.sphere(0.0013, Vector3(side * 0.005, 0.064, -0.0292), P.dark(k), 6)
 			k.tube([Vector3(0, 0.016, 0.030), Vector3(0.012, 0.010, 0.036), Vector3(0.022, 0.008, 0.026)], [0.005, 0.003], H, white, true, 2, 8)
 		&"snow_globe":
-			var w := PropWalls.of(kind, o)
-			k.lathe(w.keep, H, P.m(k, &"walnut"), 0.002, 28)
-			k.lathe(PropWalls.profile(w), H, "glass", 0.0, 30)
-			fill.lathe([[0.0, 0.024], [0.026, 0.026], [0.018, 0.034], [0.0, 0.037]], H, P.m(fill, &"snow"), 0.002, 20)
-			for i in 3: fill.lathe([[0.012 - 0.003 * i, 0.036 + 0.011 * i], [0.0, 0.052 + 0.011 * i]], H, P.m(fill, &"leaf", Color(0.35, 0.55, 0.35)), 0.0, 10)
+			_snow_globe(k, fill, PropWalls.of(kind, o), o.get("scene_id", 0))
 		&"egg":
 			var shell := ShaderMaterial.new()
 			shell.shader = preload("res://shaders/house/egg_shell.gdshader")
@@ -191,6 +187,371 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		_: return false
 	k.tint = Color.WHITE
 	return true
+
+
+## The turned foot keeps the original contact circle. The brass socket
+## closes the gap above the wood and seats the unmodified shatter shell.
+static func _snow_globe(k: Kit, fill: Kit, w: Dictionary, scene_id: int) -> void:
+	var paint := ShaderMaterial.new()
+	paint.shader = preload("res://shaders/house/snow_scene.gdshader")
+	paint.set_shader_parameter(&"scene_id", scene_id)
+	var front := Kit.put(0, 0, 0, 180.0 if scene_id == 3 else 0.0)
+	k.lathe([[0, 0], [0.0357, 0], [0.03677, 0.00074], [0.0372572, 0.00218],
+		[0.03705, 0.00372], [0.0361, 0.00478], [0.03354, 0.00594], [0.03312, 0.00684],
+		[0.03116, 0.00738], [0.03116, 0.01755], [0.03325, 0.01839], [0.03378, 0.01946],
+		[0.03352, 0.02093], [0.03274, 0.02173], [0.03126, 0.02203], [0.0299, 0.024], [0, 0.024]],
+		Kit.HERE, P.m(k, &"walnut", Color("b78a73"), 0.46), 0.0, 28)
+	k.tint = Color(1, 1, 1, 0.25)
+	k.lathe([[0.03155, 0.007], [0.03155, 0.018]], front, paint, 0, 36)
+	var band: Kit.Buf = k._bufs[paint]
+	for i in 37:
+		band.uv[i] = Vector2(i / 36.0, 0)
+		band.uv[i + 37] = Vector2(i / 36.0, 1)
+	k.tint = MINI_GOLD
+	k.lathe([[0.02492, 0.02349], [0.02512, 0.02432], [0.02492, 0.02493],
+		[0.02409, 0.02539], [0.02381, 0.02672], [0.02204, 0.02543],
+		[0.01866, 0.02504], [0.01839, 0.0239]], front, paint, 0, 28)
+	k.tint = Color.WHITE
+	k.lathe(PropWalls.profile(w), Kit.HERE, &"glass", 0.0, 30)
+
+	# Model the little diorama in millimetres. Every piece belongs to the
+	# same fill surface, so it disappears with the glitter when spilled.
+	var saved := fill.frame
+	fill.frame = saved * front * Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3.ZERO)
+	_snow_bank(fill, paint, scene_id)
+	match scene_id:
+		1: _clock_village(fill, paint)
+		2: _snow_train(fill, paint)
+		3: _lookout(fill, paint)
+		_: _cabin_scene(fill, paint)
+	_snow_flecks(fill, paint, scene_id)
+	fill.frame = saved
+	fill.tint = Color.WHITE
+
+
+# Alpha on this opaque painted surface selects the finish. The paint,
+# enamel, warm windows and separate flakes all share one material.
+const MINI_WHITE := Color(0.97, 0.98, 1.0, 0.75)
+const MINI_GOLD := Color(1.0, 0.84, 0.49, 0.35)
+const MINI_LIT := Color(1.0, 0.75, 0.33, 0.50)
+const MINI_WOOD := Color("663631")
+const MINI_SLATE := Color("324b5b")
+
+
+static func _snow_bank(k: Kit, mat: Material, scene_id: int) -> void:
+	k.tint = MINI_WHITE
+	k.lathe([[0, 23.88], [18.54, 23.88], [19.46, 26.92], [24.99, 32.68],
+		[25.62, 34.7], [24.58, 36.36], [14.4, 36.86], [0, 36.46]],
+		Kit.HERE, mat, 0, 20)
+	var bed: Kit.Buf = k._bufs[mat]
+	for i in bed.v.size():
+		var row := floori(i / 21.0)
+		var a := (i % 21) * TAU / 20.0 + scene_id * 0.8
+		if row <= 3: bed.c[i] = Color(0.66, 0.79, 0.91, 0.75)
+		if row >= 4 and row <= 6 and (scene_id != 2 or row == 4):
+			var drift := 0.71 * sin(3 * a + 0.7) + 0.45 * cos(5 * a)
+			bed.v[i].y += drift * (0.00024 if row == 6 else 0.00079)
+
+
+## Suspend the glitter along the sides and overhead, inside the glass.
+static func _snow_flecks(k: Kit, mat: Material, scene_id: int) -> void:
+	for i in 18:
+		var a := i * 2.39996 + scene_id * 1.3
+		var b := -0.43 + 1.63 * ((7 * i + 5) % 18) / 17.0
+		var radius := 30.7 + 0.82 * sin(a)
+		var p := Vector3(cos(a) * cos(b), sin(b), sin(a) * cos(b)) * radius
+		var r := 0.34 + 0.096 * (i % 4)
+		k.tint = Color(1, 0.84, 0.54, 0) if i % 4 == 1 else Color(0.92, 0.97, 1, 0)
+		k.lathe([[0, -r], [r, 0], [0, r]], p + Vector3.UP * 54, mat, 0, 4)
+
+
+static func _mini_pine(k: Kit, mat: Material, x: float, z: float, height: float) -> void:
+	var f := Kit.put(x, 35.4, z, x * 19) * Transform3D(Basis.from_scale(Vector3.ONE * (height / 28.0)), Vector3.ZERO)
+	var b: Kit.Buf = k._bufs[mat]
+	var first := b.v.size()
+	k.tint = Color("194d42")
+	k.lathe([[1.36, 0], [1.36, 4.15], [6.4, 4.15], [5.98, 6.38],
+		[5.41, 7.55], [3.16, 12.5], [5.67, 10.3], [5.21, 12.68],
+		[4.69, 13.94], [2.38, 18.81], [4.13, 17.3], [3.61, 20.46], [0, 28]],
+		f, mat, 0, 7)
+	for i in range(first, b.v.size()):
+		var row := floori((i - first) / 8.0)
+		var a := TAU * ((i - first) % 8) / 7.0
+		if row < 2: b.c[i] = MINI_WOOD
+		elif row in [4, 5, 8, 9, 12]: b.c[i] = Color("e5f1f8")
+		elif row in [3, 7, 11]:
+			b.c[i] = Color("317869") if cos(a * 3 + x + row) > 0 else Color("1b554c")
+			b.v[i].y += 0.00069 * sin(x + 3 * a + row)
+
+
+## A raised sash, dark surround and two crossing muntins, facing -Z.
+static func _mini_window(k: Kit, mat: Material, at: Transform3D, w: float, h: float) -> void:
+	var save := k.frame
+	k.frame = save * at
+	k.tint = MINI_SLATE
+	k.box(Vector3(w, h, 0.47), Kit.HERE, mat, 0)
+	k.tint = MINI_LIT
+	_mini_rect(k, mat, w * 0.79, h * 0.78, -0.244)
+	k.tint = MINI_WOOD
+	_mini_rect(k, mat, 0.29, h * 0.80, -0.29)
+	_mini_rect(k, mat, w * 0.8, 0.32, -0.30)
+	k.frame = save
+
+
+static func _mini_rect(k: Kit, mat: Material, w: float, h: float, z: float) -> void:
+	var x := w * 0.5
+	var y := h * 0.5
+	k.quad(Vector3(x, y, z), Vector3(-x, y, z), Vector3(-x, -y, z), Vector3(x, -y, z), mat)
+
+
+static func _mini_chalet(k: Kit, mat: Material, at: Transform3D, size: float, stain: Color) -> void:
+	var save := k.frame
+	k.frame = save * at * Transform3D(Basis.from_scale(Vector3.ONE * size), Vector3.ZERO)
+	k.tint = stain
+	k.extrude([[-10, 0], [10, 0], [10, 14], [0, 21], [-10, 14]], 16, Kit.HERE, mat, 0.18)
+	for s: float in [-1.0, 1.0]:
+		k.tint = MINI_WOOD
+		k.box(Vector3(15.38, 1.1, 19.52), Kit.put(5.82 * s, 16.98, 0, 0, 0, -35 * s), mat, 0)
+		k.tint = MINI_WHITE
+		k.box(Vector3(15.65, 1.62, 19.86), Kit.put(5.75 * s, 18.52, 0, 0, 0, -35 * s), mat, 0)
+		_mini_window(k, mat, Kit.put(s * 6.15, 8.8, -8.08), 4.43, 5.42)
+		_mini_window(k, mat, Kit.put(s * 10.08, 8.05, -1, -90 * s), 5.9, 5.16)
+		k.tint = MINI_WHITE
+		k.box(Vector3(5.36, 0.65, 0.85), Kit.put(s * 6.15, 6, -8.22), mat, 0)
+	k.tint = MINI_WOOD
+	k.box(Vector3(4.8, 9.9, 0.56), Kit.put(0, 5.18, -8.02), mat, 0)
+	k.box(Vector3(3.26, 9.25, 3.02), Kit.put(5.84, 20.95, 3.73), mat, 0)
+	k.tint = MINI_LIT
+	k.box(Vector3(2.86, 2.44, 0.25), Kit.put(0, 7.77, -8.27), mat, 0)
+	k.tint = MINI_GOLD
+	k.sphere(0.47, Vector3(1.41, 5, -8.34), mat, 4)
+	k.tint = MINI_WHITE
+	k.box(Vector3(4.12, 1.42, 3.8), Kit.put(5.84, 25.82, 3.73), mat, 0)
+	k.box(Vector3(6.14, 2.2, 2.85), Kit.put(0, 1.5, -9), mat, 0)
+	_mini_window(k, mat, Kit.put(0, 15.15, -8.14), 3.65, 4.06)
+	k.frame = save
+
+
+static func _cabin_scene(k: Kit, mat: Material) -> void:
+	_mini_chalet(k, mat, Kit.put(2.65, 35.36, 3.3, -10), 1.06, Color("af3733"))
+	_mini_pine(k, mat, -15.2, 8.7, 31.6)
+	_mini_pine(k, mat, 19.8, -3, 20.6)
+	_mini_pine(k, mat, -18, -3.2, 17.4)
+	# A little snowman with a crooked hat, a knitted scarf and twig arms.
+	var save := k.frame
+	k.frame = save * Kit.put(-9.74, 36.13, -13, -14)
+	k.tint = MINI_WHITE
+	k.sphere(4.35, Vector3(0, 3.11, 0), mat, 8)
+	k.sphere(3.13, Vector3(0.19, 9.11, 0), mat, 8)
+	k.tint = MINI_SLATE
+	k.lathe([[0, 0], [3.62, 0], [3.62, 0.73], [2.42, 0.73], [2.17, 3.54], [0, 3.54]],
+		Kit.put(0.55, 11.34, 0, 0, 0, -12), mat, 0, 8)
+	for s: float in [-1.0, 1.0]:
+		k.sphere(0.46, Vector3(0.21 + s * 1.04, 9.79, -2.74), mat, 4)
+		k.tube([Vector3(2.49 * s, 4.5, 0), Vector3(5.57 * s, 6.34, 0.16),
+			Vector3(6.39 * s, 8.07 + 0.72 * s, 0.25)], [0.39, 0.28, 0.14], Kit.HERE, mat, false, 0, 4)
+	for i in 2: k.sphere(0.52, Vector3(0, 2.6 + 1.63 * i, -4.02), mat, 4)
+	k.tint = Color("f58d2a")
+	k.lathe([[0.69, 0], [0, 2.38]], Kit.put(0.22, 8.92, -2.62, 0, -90), mat, 0, 6)
+	k.tint = Color("ce3536")
+	k.lathe([[2.38, 5.82], [3.49, 6.19], [3.21, 7.19], [2.12, 7.47]], Kit.HERE, mat, 0, 8)
+	k.box(Vector3(1.58, 3.14, 0.84), Kit.put(1.36, 5.29, -3.4, 0, -27, 16), mat, 0)
+	k.frame = save * Kit.put(12.35, 35, -13, 23)
+	k.tint = MINI_WOOD
+	for x in [-6, -2, 2, 6]:
+		k.box(Vector3(1.32, 6.41, 1.28), Kit.put(x, 3.19, 0), mat, 0)
+	k.box(Vector3(13.7, 1.36, 1.16), Kit.put(0, 4.64, -0.84), mat, 0)
+	k.tint = MINI_WHITE
+	k.box(Vector3(13.94, 0.76, 1.51), Kit.put(0, 5.62, -0.84), mat, 0)
+	k.frame = save
+
+
+static func _clock_village(k: Kit, mat: Material) -> void:
+	_mini_chalet(k, mat, Kit.put(-11.91, 35.42, -1.9, 14), 0.62, Color("d79041"))
+	_mini_chalet(k, mat, Kit.put(12.7, 35.53, -3.25, -12), 0.68, Color("4d8694"))
+	_mini_pine(k, mat, -12, 13.7, 25.72)
+	_mini_pine(k, mat, 18.05, -11.4, 15.2)
+	var save := k.frame
+	k.frame = save * Kit.put(0, 35, 7.5)
+	k.tint = Color("cd694e")
+	k.box(Vector3(10.05, 24, 9.42), Kit.put(0, 12, 0), mat, 0)
+	k.tint = MINI_WOOD
+	k.box(Vector3(4.7, 9, 0.65), Kit.put(0, 5.68, -4.88), mat, 0)
+	k.box(Vector3(10.62, 1.61, 10.2), Kit.put(0, 23.47, 0), mat, 0)
+	k.tint = MINI_WHITE
+	k.box(Vector3(11.05, 0.95, 10.4), Kit.put(0, 24.52, 0), mat, 0)
+	k.box(Vector3(6, 0.92, 1.31), Kit.put(0, 10.48, -5.05), mat, 0)
+	# A dial inset in a gilt bezel, with hands at ten past four.
+	k.tint = MINI_GOLD
+	k.lathe([[3.88, 0], [3.88, 0.73], [3.38, 0.94], [0, 0.94]],
+		Kit.put(0, 17.2, -4.64, 0, -90), mat, 0, 12)
+	k.tint = MINI_WHITE
+	k.lathe([[3.36, 0], [0, 0.02]], Kit.put(0, 17.2, -5.62, 0, -90), mat, 0, 12)
+	k.tint = MINI_SLATE
+	k.box(Vector3(0.58, 3.04, 0.27), Kit.put(-1.19, 17.93, -5.72, 0, 0, 60), mat, 0)
+	k.box(Vector3(0.57, 2.23, 0.28), Kit.put(-0.78, 16.59, -5.75, 0, 0, -54), mat, 0)
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(0.69, 0.35, 0.16), Kit.put(2.73 * s, 17.2, -5.68), mat, 0)
+		k.box(Vector3(0.35, 0.69, 0.16), Kit.put(0, 17.2 + 2.73 * s, -5.68), mat, 0)
+	k.tint = MINI_GOLD
+	k.sphere(0.49, Vector3(0, 17.2, -5.84), mat, 4)
+	k.tint = MINI_LIT
+	k.box(Vector3(7.17, 5.36, 7.24), Kit.put(0, 27.44, 0), mat, 0)
+	k.tint = MINI_SLATE
+	for x: float in [-3.54, 3.54]:
+		for z: float in [-3.54, 3.54]:
+			k.box(Vector3(1.28, 6.6, 1.25), Kit.put(x, 27.82, z), mat, 0)
+	k.lathe([[0, 29.9], [7.56, 29.9], [7.56, 30.79], [4.95, 32.3], [0, 42]],
+		Kit.put(0, 0, 0, 45), mat, 0, 4)
+	k.tint = MINI_WHITE
+	k.lathe([[0, 30.94], [7.46, 30.94], [5.4, 32.37], [1.41, 38.84]],
+		Kit.put(0, 0, 0, 45), mat, 0, 4)
+	k.tint = MINI_GOLD
+	k.sphere(1.59, Vector3(0, 42.1, 0), mat, 6)
+	k.frame = save
+
+
+## Follow the two slopes of the snow shelf. Both ends and the outer
+## edges turn under the snow, leaving a ribbon of ice between drifts.
+static func _frozen_brook(k: Kit, mat: Material) -> void:
+	var banks := [-5.14, -3.54, -2.78, 0.0, 2.78, 3.6, 5.21]
+	var lift := [-0.47, 0.83, 0.19, 0.17, 0.19, 0.77, -0.47]
+	var course := [-23.97, -21.58, -15.24, -9.37, -3.3, 1.86, 8.3, 14.76, 20.25]
+	var stream := func(u: float, v: float) -> Vector3:
+		var col := roundi(6 * u)
+		var row := roundi(8 * v)
+		var z: float = course[row]
+		var width := 0.92 + 0.13 * cos(0.53 * z)
+		if row == 0 or row == 8: width *= 0.33
+		var x := 1.74 * sin((z + 3.3) * 0.26) + float(banks[col]) * width
+		var r := Vector2(x, z).length()
+		var y := 36.46 + 0.4 * minf(1, r / 14.4) - 0.5 * maxf(0, r - 14.4) / 10.18
+		if col == 1 or col == 5: y += 0.29 * sin(z + col)
+		if row == 0 or row == 8: y -= 1.59
+		return Vector3(x, y + float(lift[col]), z)
+	var b: Kit.Buf = k._bufs[mat]
+	var first := b.v.size()
+	k.tint = Color("6fb4ce")
+	k.sheet(6, 8, stream, Kit.HERE, mat, Vector2(0.01, 0.044))
+	for i in range(first, b.v.size()):
+		var col := (i - first) % 7
+		if col < 2 or col > 4: b.c[i] = Color("f1f6fa")
+		elif col == 3: b.c[i] = Color("9ed7ec")
+
+
+static func _snow_train(k: Kit, mat: Material) -> void:
+	_mini_pine(k, mat, -12.6, 11.04, 29.6)
+	_mini_pine(k, mat, 9.83, 12.66, 33.2)
+	_frozen_brook(k, mat)
+	var save := k.frame
+	k.frame = save * Kit.put(0, 35.11, -3.3)
+	var arch := [[-22, 0]]
+	for mid in [-14, 0, 14]:
+		arch.append([mid - 5.94, 0])
+		for i in 7:
+			var a := i * PI / 6.0
+			arch.append([mid - 5.94 * cos(a), 4.54 + 5.94 * sin(a)])
+		arch.append([mid + 5.94, 0])
+	arch.append_array([[22, 0], [22, 13.48], [-22, 13.48]])
+	k.tint = Color("a56348")
+	k.extrude(arch, 8.12, Kit.HERE, mat, 0.16)
+	k.tint = MINI_WHITE
+	k.box(Vector3(45.1, 1.06, 9.3), Kit.put(0, 13.82, 0), mat, 0)
+	k.tint = MINI_SLATE
+	for face in [-1, 1]:
+		k.box(Vector3(44.2, 0.62, 0.72), Kit.put(0, 14.62, 3 * face), mat, 0)
+	for x in [-21, -7, 7, 21]:
+		k.box(Vector3(2.21, 0.87, 8.71), Kit.put(x, 4.83, 0), mat, 0)
+	# A steam engine and a single carriage above three open arches.
+	k.frame = k.frame * Kit.put(0, 14.74, 0)
+	k.tint = MINI_SLATE
+	k.box(Vector3(29.29, 1.05, 3.26), Kit.put(0, 2.38, 0), mat, 0)
+	k.lathe([[0, 0], [2.46, 0], [3.12, 0.48], [3.12, 10.6]],
+		Kit.put(-12.56, 6.1, 0, 0, 0, -90), mat, 0, 8)
+	k.lathe([[1.38, 0], [1.07, 2], [1.83, 4.03], [0, 4.03]],
+		Kit.put(-10.12, 8.7, 0), mat, 0, 6)
+	k.tint = Color("ba3331")
+	k.box(Vector3(7.64, 8.36, 7.53), Kit.put(1.11, 7.29, 0), mat, 0)
+	k.box(Vector3(18.91, 0.96, 7.22), Kit.put(-4.64, 3.13, 0), mat, 0)
+	k.tint = Color("296354")
+	k.box(Vector3(10.9, 6.95, 7.33), Kit.put(12.22, 6.48, 0), mat, 0)
+	k.tint = MINI_WHITE
+	k.box(Vector3(8.56, 1.02, 8.51), Kit.put(1.11, 11.69, 0), mat, 0)
+	k.box(Vector3(11.76, 0.94, 8.19), Kit.put(12.22, 10.18, 0), mat, 0)
+	for s: float in [-1.0, 1.0]:
+		var yaw := 0.0 if s < 0 else 180.0
+		_mini_window(k, mat, Kit.put(1, 7.76, 3.8 * s, yaw), 4.5, 4.85)
+		for x in [9, 12, 15]: _mini_window(k, mat, Kit.put(x, 7.15, 3.71 * s, yaw), 2.4, 4)
+		for x in [-10, -5, 1, 9, 15]:
+			var axle := Kit.put(x, 1.98, s * 2.26, yaw, -90)
+			k.tint = MINI_SLATE
+			k.lathe([[1.99, 0], [1.99, 1.6], [0, 1.6]], axle, mat, 0, 7)
+			k.tint = MINI_GOLD
+			k.lathe([[0.86, 1.68], [0, 1.72]], axle, mat, 0, 6)
+	k.tint = MINI_LIT
+	k.sphere(1.02, Vector3(-12.36, 6.14, 0), mat, 6)
+	for i in 3:
+		k.tint = Color("c0d7df").lightened(i * 0.12)
+		k.sphere(1.65 + 0.5 * i, Vector3(-10.1 + 1.34 * i, 14.5 + 3.13 * i, 0), mat, 6)
+	k.frame = save
+
+
+static func _lookout(k: Kit, mat: Material) -> void:
+	# Two ridges of cold blue rock behind a timber fire lookout.
+	for peak: Vector4 in [Vector4(-7.65, 11.21, 11, 44.75), Vector4(9.08, 12.85, 9.56, 34)]:
+		var r := peak.z
+		var h := peak.w
+		var b: Kit.Buf = k._bufs[mat]
+		var first := b.v.size()
+		k.tint = MINI_SLATE
+		k.lathe([[r, 0], [r * 0.94, h * 0.19], [r * 0.65, h * 0.48],
+			[r * 0.49, h * 0.62], [r * 0.26, h * 0.81], [0, h]],
+			Vector3(peak.x, 35, peak.y), mat, 0, 8)
+		for i in range(first, b.v.size()):
+			var row := floori((i - first) / 9.0)
+			var f := (i - first) % 9
+			var a := TAU * f / 8.0
+			var rough := sin(3 * a + peak.x)
+			var rise := (b.v[i].y - 0.035) / (h * 0.001)
+			b.v[i] += k.frame.basis * Vector3(3.34 * rise, 0, 0)
+			if row == 2 or row == 3:
+				b.v[i].y += 0.0041 * rough
+			if row >= 3: b.c[i] = Color("ecf4fe")
+			elif row == 2: b.c[i] = Color("8eacbf") if rough > 0 else Color("577689")
+			else: b.c[i] = Color("344b65") if f % 2 == 0 else Color("546678")
+	_mini_pine(k, mat, -15.2, -2, 29.6)
+	_mini_pine(k, mat, -9.2, -11.45, 18.6)
+	_mini_pine(k, mat, 18.56, 2.15, 21.6)
+
+	var save := k.frame
+	k.frame = save * Kit.put(4.31, 35, -5.1, -12)
+	k.tint = MINI_WOOD
+	for s: float in [-1.0, 1.0]:
+		for t: float in [-1.0, 1.0]:
+			k.box(Vector3(1.62, 17.51, 1.62), Kit.put(5.35 * s, 8.56, 4.63 * t, 0, -6 * t, 6 * s), mat, 0)
+			k.box(Vector3(1.19, 17.97, 0.96), Kit.put(0, 9.41, (4.86 + 0.26 * s) * t, 0, 0, s * 37), mat, 0)
+	k.tint = MINI_GOLD
+	for t: float in [-1.0, 1.0]:
+		k.sphere(0.76, Vector3(0, 9.41, 5.52 * t), mat, 4)
+	k.tint = MINI_WOOD
+	k.box(Vector3(16.73, 1.17, 15.18), Kit.put(0, 17.02, 0), mat, 0)
+	k.tint = Color("b54231")
+	k.box(Vector3(12.55, 10.56, 11.6), Kit.put(0, 22.4, 0), mat, 0)
+	for i in 4:
+		var d := 5.8 if i % 2 == 0 else 6.28
+		_mini_window(k, mat, Kit.put(0, 0, 0, i * 90) * Kit.put(0, 23.37, -d), 9.89, 5.51)
+	k.tint = MINI_SLATE
+	k.lathe([[0, 27.15], [11.41, 27.15], [11.41, 28.64], [0, 36.37]],
+		Kit.put(0, 0, 0, 45), mat, 0, 4)
+	k.tint = MINI_WHITE
+	k.lathe([[0, 28.14], [11.64, 28.7], [11.21, 29.95], [0, 37.51]],
+		Kit.put(0, 0, 0, 45), mat, 0, 4)
+	k.box(Vector3(16.82, 0.73, 15.42), Kit.put(0, 17.91, 0), mat, 0)
+	k.tint = MINI_GOLD
+	k.box(Vector3(0.56, 7.26, 0.56), Kit.put(0, 40.42, 0), mat, 0)
+	k.tint = Color("d03b2a")
+	k.extrude([[0, 40.45], [7.12, 42.62], [0, 44.06]], 0.45, Kit.HERE, mat, 0.12)
+	k.frame = save
 
 
 ## Keep the shard profile, including its rolled lip and inner return.

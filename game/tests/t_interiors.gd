@@ -5,6 +5,106 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"deerhide": [Vector3(2.027, 2.02, 2.316), Vector3(2.205, 1.99, 2.18), 30.0],
+	"birdcoat": [Vector3(-0.651, 0.597, -1.427), Vector3(-0.47, 0.56, -1.31), 24.0],
+	"cabinlight": [Vector3(-5.866, 1.331, 3.076), Vector3(-5.986, 1.323, 3.09), 24.0],
+	"villageband": [Vector3(-6.216, 2.1, 4.843), Vector3(-6.375, 2.081, 4.84), 18.0],
+	"lookoutband": [Vector3(3.437, 1.933, -4.541), Vector3(3.283, 1.913, -4.53), 19.0],
+	"viaductband": [Vector3(-6.501, 0.977, -2.407), Vector3(-6.655, 0.972, -2.4), 20.0],
+	"trackglass": [Vector3(-6.524, 1.024, -2.38), Vector3(-6.655, 1.001, -2.4), 22.0],
+	"snowstreet": [Vector3(-6.247, 2.165, 4.842), Vector3(-6.375, 2.116, 4.84), 24.0],
+	"highflag": [Vector3(3.429, 1.961, -4.54), Vector3(3.283, 1.953, -4.53), 23.0],
+	"glintfire": [Vector3(-5.789, 1.388, 2.831), Vector3(-5.985, 1.325, 3.09), 27.0],
+	"globechime": [Vector3(-5.437, 1.428, 3.332), Vector3(-5.99, 1.355, 3.315), 38.0],
+	"sagezip": [Vector3(-2.15239, 0.71459, 4.55708), Vector3(-2.16577, 0.75307, 4.7797), 27.0],
+	"ivoryzip": [Vector3(-1.61035, 0.72055, 4.53326), Vector3(-1.6234, 0.71688, 4.75452), 25.0],
+	"gingerzip": [Vector3(-0.58099, 0.95932, 2.32445), Vector3(-0.64282, 0.84701, 2.48213), 26.0],
+	"spiceback": [Vector3(-0.36573, 0.94177, 1.76504), Vector3(-0.50824, 0.67368, 2.45034), 43.0],
+	"sageback": [Vector3(-2.13692, 0.43407, 4.23267), Vector3(-2.04073, 0.61231, 4.8762), 46.0],
+	"sagetag": [Vector3(-2.34935, 0.66569, 4.67446), Vector3(-2.24714, 0.70128, 4.85382), 26.0],
+	"gingertag": [Vector3(-0.80196, 0.85896, 2.25535), Vector3(-0.72968, 0.75671, 2.45839), 24.0],
+	"robintag": [Vector3(-4.49675, 0.81912, 2.28346), Vector3(-4.46671, 0.69257, 2.15068), 27.0],
+	"tuftchair": [Vector3(-4.85667, 0.81338, 2.22432), Vector3(-4.65953, 0.68064, 2.09734), 32.0],
+	"sageear": [Vector3(-2.08386, 0.5415, 4.46984), Vector3(-2.07401, 0.62497, 4.80062), 33.0],
+	"ecrucheck": [Vector3(-1.56668, 0.54937, 4.55589), Vector3(-1.55118, 0.60542, 4.78864), 31.0],
+	"cabledcorner": [Vector3(-1.62673, 0.91183, 2.27203), Vector3(-1.68267, 0.78808, 2.48087), 31.0],
+	"copperside": [Vector3(-1.63325, 0.89906, 2.15805), Vector3(-1.55552, 0.66179, 2.33298), 37.0],
+	"lowstitch": [Vector3(-0.716, 0.49, 2.131), Vector3(-0.523, 0.505, 2.346), 34.0],
+	"smallpile": [Vector3(-1.694, 0.87, 1.968), Vector3(-1.685, 0.727, 2.407), 37.0],
+	"benchsoft": [Vector3(-1.824, 0.478, 4.393), Vector3(-1.865, 0.496, 4.784), 26.0],
+	"firesidecloth": [Vector3(-5.548, 0.613, 2.832), Vector3(-4.673, 0.684, 2.023), 51.0],
+	"shepherdfold": [Vector3(-5.866, 1.358, 3.37), Vector3(-5.985, 1.345, 3.43), 25.0],
+	"littlelamb": [Vector3(-5.854, 1.302, 3.488), Vector3(-5.985, 1.298, 3.43), 21.0],
+	"lambnose": [Vector3(-5.868, 1.333, 3.487), Vector3(-6.007, 1.311, 3.494), 25.0],
+	"duckbill": [Vector3(-6.229, 1.849, 4.125), Vector3(-6.344, 1.822, 4.093), 23.0],
+	"botdial": [Vector3(-1.451, 0.561, -0.229), Vector3(-1.45, 0.543, -0.37), 28.0],
+	"boteyes": [Vector3(-1.39, 0.595, -0.239), Vector3(-1.448, 0.56, -0.37), 23.0],
+	"glasswing": [Vector3(-6.482, 0.837, 1.278), Vector3(-6.64, 0.788, 1.3), 24.0],
+	"brood": [Vector3(-3.403, 1.167, -4.979), Vector3(-3.301, 1.146, -5.024), 26.0],
+	"purring": [Vector3(5.228, 0.856, -4.706), Vector3(5.232, 0.82, -4.832), 26.0],
+	"redcollar": [Vector3(5.332, 0.816, -4.702), Vector3(5.23, 0.8, -4.829), 22.0],
+	"foxcheek": [Vector3(0.743, 0.305, 3.379), Vector3(0.622, 0.281, 3.412), 24.0],
+	"cubtail": [Vector3(0.795, 0.263, 3.523), Vector3(0.668, 0.238, 3.49), 24.0],
+	"haresnose": [Vector3(-0.394, 0.628, -1.308), Vector3(-0.46, 0.591, -1.163), 25.0],
+	"robinpin": [Vector3(-0.396, 0.593, -1.421), Vector3(-0.47, 0.568, -1.31), 24.0],
+	"roofslate": [Vector3(2.029, 2.041, 2.51), Vector3(2.185, 1.981, 2.54), 26.0],
+	"deertips": [Vector3(2.061, 2.022, 2.167), Vector3(2.205, 1.995, 2.18), 22.0],
+	"mantlesnow": [Vector3(-5.757, 1.399, 3.158), Vector3(-5.985, 1.319, 3.09), 26.0],
+	"hollyglass": [Vector3(-5.837, 1.364, 3.082), Vector3(-5.985, 1.33, 3.09), 29.0],
+	"cabinbase": [Vector3(-5.831, 1.303, 3.108), Vector3(-5.985, 1.292, 3.09), 20.0],
+	"globepaw": [Vector3(-5.624, 1.297, 2.956), Vector3(-5.985, 1.32, 3.09), 22.0],
+	"villageglass": [Vector3(-6.161, 2.172, 4.797), Vector3(-6.375, 2.11, 4.84), 28.0],
+	"spireglass": [Vector3(-6.235, 2.143, 4.888), Vector3(-6.375, 2.121, 4.84), 25.0],
+	"globeledge": [Vector3(-5.964, 2.066, 4.76), Vector3(-6.375, 2.108, 4.84), 28.0],
+	"railglass": [Vector3(-6.407, 1.097, -2.312), Vector3(-6.655, 1.006, -2.4), 24.0],
+	"railbridge": [Vector3(-6.506, 1.03, -2.423), Vector3(-6.655, 1.013, -2.4), 27.0],
+	"glassesnow": [Vector3(-6.341, 0.982, -2.568), Vector3(-6.655, 1.003, -2.4), 24.0],
+	"summitglass": [Vector3(3.516, 2.02, -4.466), Vector3(3.283, 1.946, -4.53), 26.0],
+	"summitpine": [Vector3(3.428, 1.993, -4.504), Vector3(3.283, 1.954, -4.53), 27.0],
+	"summitpaw": [Vector3(3.642, 1.918, -4.668), Vector3(3.283, 1.945, -4.53), 25.0],
+	"northpillows": [Vector3(-1.792, 0.828, 3.917), Vector3(-1.793, 0.609, 4.88), 44.0],
+	"pinepillow": [Vector3(-1.947, 0.753, 4.165), Vector3(-2.04, 0.602, 4.885), 41.0],
+	"oatpillow": [Vector3(-1.642, 0.733, 4.172), Vector3(-1.53, 0.608, 4.88), 40.0],
+	"pineweave": [Vector3(-1.902, 0.599, 4.59), Vector3(-2.066, 0.616, 4.885), 33.0],
+	"sillpiping": [Vector3(-1.76715, 0.66986, 4.68154), Vector3(-1.84359, 0.68405, 4.81438), 27.0],
+	"sillpillowpaw": [Vector3(-2.413, 0.522, 4.564), Vector3(-2.038, 0.589, 4.849), 45.0],
+	"sillpaws": [Vector3(-1.462, 0.252, 3.643), Vector3(-1.82, 0.583, 4.823), 42.0],
+	"sofacovers": [Vector3(-1.18, 0.997, 0.377), Vector3(-1.2, 0.639, 2.48), 37.0],
+	"warmcord": [Vector3(-0.482, 0.871, 1.683), Vector3(-0.51, 0.669, 2.46), 41.0],
+	"warmrib": [Vector3(-0.682, 0.706, 2.085), Vector3(-0.526, 0.677, 2.45), 33.0],
+	"twinlinen": [Vector3(-1.837, 0.89, 1.623), Vector3(-1.684, 0.637, 2.41), 42.0],
+	"winterlinen": [Vector3(-2.01, 0.819, 1.806), Vector3(-1.82, 0.667, 2.46), 39.0],
+	"brickcover": [Vector3(-1.314, 0.794, 1.819), Vector3(-1.529, 0.621, 2.348), 39.0],
+	"sofaseams": [Vector3(-1.836, 0.722, 2.072), Vector3(-1.662, 0.651, 2.393), 32.0],
+	"sitpaw": [Vector3(-1.125, 0.566, 2.172), Vector3(-0.515, 0.612, 2.437), 43.0],
+	"couchlow": [Vector3(-2.41, 0.241, 1.34), Vector3(-1.536, 0.528, 2.434), 44.0],
+	"chairpuff": [Vector3(-5.268, 0.841, 2.681), Vector3(-4.626, 0.627, 2.062), 39.0],
+	"chairpatch": [Vector3(-4.884, 0.817, 2.303), Vector3(-4.623, 0.638, 2.065), 36.0],
+	"chairpaw": [Vector3(-5.14, 0.682, 2.09), Vector3(-4.629, 0.611, 2.083), 44.0],
+	"shepherdpair": [Vector3(-5.646, 1.387, 3.494), Vector3(-5.995, 1.337, 3.472), 27.0],
+	"crockshepherd": [Vector3(-5.787, 1.345, 3.46), Vector3(-5.985, 1.322, 3.431), 34.0],
+	"chinafleece": [Vector3(-5.847, 1.34, 3.54), Vector3(-6.015, 1.308, 3.522), 27.0],
+	"crookpaw": [Vector3(-5.728, 1.294, 3.222), Vector3(-5.996, 1.331, 3.46), 30.0],
+	"duckling": [Vector3(-6.151, 1.861, 4.144), Vector3(-6.355, 1.807, 4.09), 29.0],
+	"duckpaw": [Vector3(-6.158, 1.793, 4.192), Vector3(-6.356, 1.8, 4.1), 28.0],
+	"telebot": [Vector3(-1.396, 0.652, -0.09), Vector3(-1.45, 0.562, -0.37), 32.0],
+	"botpaw": [Vector3(-1.185, 0.544, -0.293), Vector3(-1.45, 0.552, -0.37), 31.0],
+	"bluebird": [Vector3(-6.4, 0.878, 1.353), Vector3(-6.64, 0.794, 1.3), 27.0],
+	"birdsill": [Vector3(-6.346, 0.789, 1.13), Vector3(-6.64, 0.797, 1.3), 28.0],
+	"heneggs": [Vector3(-3.426, 1.228, -4.962), Vector3(-3.3, 1.169, -5.03), 42.0],
+	"sillhen": [Vector3(-3.442, 1.153, -4.96), Vector3(-3.3, 1.17, -5.03), 37.0],
+	"figkitty": [Vector3(5.328, 0.88, -4.63), Vector3(5.23, 0.8, -4.835), 28.0],
+	"kittypaw": [Vector3(5.059, 0.788, -4.595), Vector3(5.23, 0.796, -4.835), 27.0],
+	"foxden": [Vector3(0.877, 0.342, 3.426), Vector3(0.637, 0.26, 3.45), 35.0],
+	"foxwood": [Vector3(0.806, 0.307, 3.37), Vector3(0.615, 0.267, 3.41), 31.0],
+	"littlecub": [Vector3(0.803, 0.277, 3.537), Vector3(0.665, 0.253, 3.49), 30.0],
+	"foxpaw": [Vector3(0.897, 0.243, 3.516), Vector3(0.638, 0.262, 3.45), 31.0],
+	"harewood": [Vector3(-0.437, 0.698, -1.452), Vector3(-0.465, 0.578, -1.16), 31.0],
+	"redbreast": [Vector3(-0.383, 0.626, -1.486), Vector3(-0.47, 0.56, -1.31), 26.0],
+	"rabbitpaw": [Vector3(-0.209, 0.565, -1.36), Vector3(-0.461, 0.574, -1.235), 28.0],
+	"tinycottage": [Vector3(1.923, 2.022, 2.569), Vector3(2.185, 1.989, 2.54), 32.0],
+	"tinydeer": [Vector3(1.961, 2.048, 2.101), Vector3(2.205, 1.99, 2.18), 34.0],
+	"rackfriends": [Vector3(1.694, 1.991, 2.283), Vector3(2.202, 1.989, 2.351), 37.0],
 	"belllink": [Vector3(0.644, 0.934, 3.918), Vector3(0.585, 0.827, 3.9), 18.0],
 	"lavenderbuds": [Vector3(6.191, 1.577, 3.85), Vector3(6.44, 1.505, 3.91), 36.0],
 	"driedlavender": [Vector3(5.976, 1.502, 3.812), Vector3(6.44, 1.429, 3.91), 37.0],
@@ -3042,7 +3142,96 @@ func _check_music_paper() -> void:
 	expect(jacket and pages.has_all([0, 1, 2]), "three separate leaves and the two jacket faces around the disc")
 
 
+func _check_globes() -> void:
+	var scenes := {}
+	for p in Props.all:
+		if p.kind != &"snow_globe": continue
+		var l: PropLooks.Look = p.look
+		var foot := l.shapes[0][0] as CylinderShape3D
+		expect(foot and absf(foot.radius - 0.037257) < 0.00005 and absf(foot.height - 0.090) < 0.00005 and
+				absf(l.box.position.y) < 0.00005, "the globe stays on its turned foot at %s" % p.home.origin)
+		if not expect(l.fill and l.fill.get_surface_count() == 1 and p.holds == "glitter",
+				"the entire snow scene can leave the glass"): continue
+		var mat := l.fill.surface_get_material(0) as ShaderMaterial
+		if not expect(mat and mat.shader == preload("res://shaders/house/snow_scene.gdshader"),
+				"one miniature finish handles paint, windows, snow and glints"): continue
+		var scene_id := int(mat.get_shader_parameter(&"scene_id"))
+		var farthest := 0.0
+		for v: Vector3 in l.fill.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			# The lower drifts are turned into the brass and wood collar.
+			if v.y > 0.035: farthest = maxf(farthest, v.distance_to(Vector3.UP * 0.054))
+		expect(farthest < 0.0339 and l.fill.get_aabb().end.y > 0.078,
+				"scene %d fits inside the shell (radius %.2f mm)" % [scene_id, farthest * 1000.0])
+		var paired := false
+		for i in l.mesh.get_surface_count():
+			if l.mesh.surface_get_material(i) == mat: paired = true
+		if paired: scenes[scene_id] = true
+	expect(scenes.has_all([0, 1, 2, 3]), "four matching miniature scenes and plaques")
+
+
+func _check_covers() -> void:
+	var seen := {}
+	# A separating plane runs diagonally along the meeting edges of the
+	# two sofa cushions. Allow the seam to press into the neighbouring pile.
+	var along := Vector3(0.76, 0.23, -0.61).normalized()
+	var linen := -INF
+	var cord := INF
+	for p in Props.all:
+		if p.kind != &"cushion": continue
+		var l: PropLooks.Look = p.look
+		var cover := int(p.options.get("cover", -1))
+		var size: float = p.options.size
+		var dims := l.box.size
+		var proxy := l.shapes[0][0] as BoxShape3D
+		expect(proxy and absf(dims.x - size - 0.007) < 0.001 and absf(dims.z - dims.x) < 0.001 and
+				absf(dims.y - size * 0.393) < 0.0015 and proxy.size.distance_to(dims * Vector3(0.84, 0.80, 0.84)) < 0.0001,
+				"cover %d retains the compressible cushion and seam allowance %s" % [cover, dims])
+		var bottom := INF
+		var panels := 0
+		for i in l.mesh.get_surface_count():
+			var m := l.mesh.surface_get_material(i) as ShaderMaterial
+			var data := l.mesh.surface_get_arrays(i)
+			if m and m.shader == preload("res://shaders/house/cushion.gdshader") and int(m.get_shader_parameter(&"cover")) == cover:
+				var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+				var colors: PackedColorArray = data[Mesh.ARRAY_COLOR]
+				for j in uv.size():
+					if colors[j].a < 0.375: panels |= 8
+					elif colors[j].a < 0.75: panels |= 4
+					else: panels |= 1 if uv[j].x < 1.5 else 2
+			for v: Vector3 in data[Mesh.ARRAY_VERTEX]:
+				var pt: Vector3 = p.home * (v * l.fit)
+				bottom = minf(bottom, pt.y)
+				if cover == 3: linen = maxf(linen, pt.dot(along))
+				if cover == 4: cord = minf(cord, pt.dot(along))
+		var support := 0.432 if cover < 2 else (0.455 if cover == 5 else 0.462)
+		expect(bottom > support - 0.018 and bottom < support + 0.018,
+				"cover %d reaches the upholstery at %.4f" % [cover, bottom])
+		if expect(panels == 15 and l.mesh.get_surface_count() == 1,
+				"cover %d draws both panels, piping and hardware in one surface" % cover): seen[cover] = true
+	expect(seen.has_all([0, 1, 2, 3, 4, 5]), "all six covers have a face and a reverse")
+	expect(cord - linen > -0.009 and cord - linen < 0.014,
+			"the two soft corners meet without crossing (%.1f mm)" % ((cord - linen) * 1000.0))
+
+
+func _check_figurines() -> void:
+	var shelf := {}
+	for p in Props.all:
+		if p.kind not in [&"carving", &"figure"]: continue
+		var l: PropLooks.Look = p.look
+		var title := str(p.options.get("title", ""))
+		var draws := 2 if title == "glass bird" else 1
+		expect(l.shapes[0][0] is ConvexPolygonShape3D and absf(l.box.position.y) < 0.0007 and
+				l.mesh.get_surface_count() == draws, "%s keeps its underside, convex body and %d finishes" % [title, draws])
+		if title in ["wooden house", "wooden deer"]:
+			expect((-p.home.basis.z).dot(Vector3.LEFT) > 0.8, "%s faces out from the coat rack" % title)
+		shelf[title] = true
+	expect(shelf.size() == 13, "all thirteen small figures remain distinct")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("mantlesnow") or views.has("railglass"): _check_globes()
+	if views.has("northpillows") or views.has("sofacovers"): _check_covers()
+	if views.has("shepherdpair") or views.has("foxden"): _check_figurines()
 	if views.has("coffeewax") or views.has("lavender"): _check_ceramics()
 	if views.has("handbell") or views.has("coinface"): _check_brass()
 	if views.has("winterpages") or views.has("sleeveart"): _check_music_paper()
@@ -3396,8 +3585,11 @@ func _geometry() -> void:
 				&"magazine", &"slipper", &"sock", &"pen_cup", &"stapler", &"sticky_notes", &"calculator",
 				&"glasses", &"keys", &"phone", &"letter", &"pen", &"binder", &"storage_box", &"parcel",
 				&"toy_mouse", &"ball", &"hair_tie", &"spring", &"yarn_ball", &"dice", &"feather", &"tape", &"scissors_case",
-				&"candle", &"vase", &"paper_sheet", &"record", &"coin", &"bell"]: continue
+				&"candle", &"vase", &"paper_sheet", &"record", &"coin", &"bell",
+				&"cushion", &"snow_globe", &"carving", &"figure"]: continue
 		var item := str(p.options.get("plant", p.options.get("sundry", p.kind)))
+		if p.kind in [&"carving", &"figure"]: item += " " + str(p.options.get("title", "plain"))
+		if p.kind in [&"cushion", &"snow_globe"]: item += " " + str(p.home.origin)
 		if p.kind == &"jar": item = "jar of " + str(p.holds)
 		if p.kind == &"alarm_clock" and p.options.has("size"): item = "alarm_clock bedside"
 		if p.kind == &"magazine": item = "magazine " + str(p.options.get("edition", "plain"))
@@ -3656,7 +3848,8 @@ func go() -> void:
 			var restore_shadows: Array[Callable] = []
 			var reverse: Array[Array] = []
 			var bare_sleeve := id in ["sleeveart", "sleeveback", "discface", "sleevefold", "albumtype", "groovecut", "spindlehole", "jacketprint", "thumbcut"]
-			if bare_sleeve or id in ["phoneback", "rearoptic", "coinback", "coinyear", "bellinside", "clapper", "belllink"]:
+			var back_cover := id in ["sagezip", "ivoryzip", "gingerzip", "spiceback", "sageback"]
+			if back_cover or bare_sleeve or id in ["phoneback", "rearoptic", "coinback", "coinyear", "bellinside", "clapper", "belllink"]:
 				for p in Props.all:
 					if bare_sleeve and p.kind == &"headphones" and p.room == &"living" and p.visible:
 						top_issue = p
@@ -3665,7 +3858,8 @@ func go() -> void:
 					var flip: bool = (p.kind == &"phone" and p.options.get("post_id") == 0 and id in ["phoneback", "rearoptic"]) or \
 							(p.kind == &"coin" and id in ["coinback", "coinyear"]) or \
 							(p.kind == &"bell" and id in ["bellinside", "clapper", "belllink"]) or \
-							(p.kind == &"record" and id == "sleeveback")
+							(p.kind == &"record" and id == "sleeveback") or \
+							(p.kind == &"cushion" and back_cover)
 					if not flip: continue
 					for child in p.get_children():
 						if child is MeshInstance3D and child.mesh == p.look.mesh:
