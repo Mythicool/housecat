@@ -6,7 +6,7 @@ The project lives in `F:\CLAUDE PROJECTS\housecat`. `D:\CLAUDE PROJECTS\housecat
 
 ## Next 3 steps
 1. **39 repairs by Codex are being made or lie open in the folder** (`docs/reviews/I0_review.md`, orders `docs/briefs/codex/fix_{rival,ghosts,deed}.md`, answers in `~/.claude/codex-delegate/jobs/`). Read `git diff -- game/src/goat/rival game/src/goat/ghosts game/src/goat/deed game/src/goat/duel game/src/goat/hours game/src/goat/replay game/src/goat/visitors game/src/goat/social game/src/human`, play `check`, `t_rival`, `t_ghosts`, `t_deed` (part `review` and all others) and `t_boot --ui --mind` on the HP, then commit each folder with `tools/ci.sh`.
-2. **New Windows build:** `TREE=HEAD bash tools/hp.sh < tools/desk_all.txt`, then `bash tools/export.sh && LIMIT=240 bash tools/play_build.sh`. The build of 25 December, 08:55 has no doors, visitors, Maple, nine lives, deed and no speed repair.
+2. **Windows build:** `709f5f3` is green on the HP (all scripts, start, twelve old tests, 03:35), a build of it was started at 03:40, look at the time of `build/Housecat/Housecat.exe` and play it with `play_build.sh`. After the repairs of number 1 once more: `TREE=HEAD bash tools/hp.sh < tools/desk_all.txt`, then `bash tools/export.sh && LIMIT=240 bash tools/play_build.sh`.
 3. **Round five, `docs/plans/I_PLAN.md`:** I0a (the picture shows the new jokes), I0b (the garden is fast), I0c (small faults) side by side, then I1 alone, then I2 to I5. `docs/GOAT.md` says who to ask for what.
 
 ## Who works now
