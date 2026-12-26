@@ -13,10 +13,11 @@ func go() -> void:
 	garden = World.house.garden
 	yard = Porch.now.get_node(^"BackGarden")
 	_stand(0.82, 11.2)
-	await _ticks(6)
+	await _ticks(18) # the hunt polls for the cat once every 0.22 s
 	var draws := 0
 	var detail := 0
-	for piece: String in ["WoodStore", "Doorstep", "Walkway", "WinterBorder", "Windfall", "SeedSpill", "Tracks"]:
+	for piece: String in ["WoodStore", "Doorstep", "Walkway", "WinterBorder", "Windfall",
+			"SeedSpill", "Tracks", "FeederIron", "BarkScars", "Woodline"]:
 		var node := yard.get_node_or_null(piece) as MeshInstance3D
 		if not expect(node != null and node.mesh != null, piece + " has a mesh"): continue
 		var mesh := node.mesh as ArrayMesh
@@ -26,7 +27,20 @@ func go() -> void:
 			tris += mesh.surface_get_array_index_len(i) / 3
 		detail += tris
 		print("  ", piece, " ", tris, " tris, ", mesh.get_surface_count(), " surfaces")
+		if piece == "BarkScars":
+			# Catch changes in trunk order, scale or topology that move marks
+			# onto the wrong tree or out of reach from the scratch approach.
+			var centre := node.to_global(mesh.get_aabb().get_center())
+			var foot := Vector3(2.9, garden.snow_level(2.9, 11.8), 11.8)
+			var offset := centre - foot
+			expect(absf(offset.x) < 0.20 and offset.z < -0.07 and offset.z > -0.28
+				and offset.y > 0.17 and offset.y < 0.55, "marks face the cat on the climbing tree (%s)" % offset)
 	expect(draws <= 20 and detail < 85000, "static yard detail fits budget (%d surfaces, %d tris)" % [draws, detail])
+	var grass := World.stage.get_node_or_null(^"GardenHunt/MouseRun/WinterGrass") as MeshInstance3D
+	if expect(grass != null and grass.is_visible_in_tree(), "mouse tunnels appear on a visit"):
+		var holes := grass.mesh as ArrayMesh
+		var count := holes.surface_get_array_index_len(0) / 3
+		expect(holes.get_surface_count() == 1 and count < 6500, "four grassy burrows share one surface (%d tris)" % count)
 	var boards := (yard.get_node(^"SidePickets") as MultiMeshInstance3D).multimesh
 	var caps := (yard.get_node(^"SideCaps") as MultiMeshInstance3D).multimesh
 	expect(boards.mesh == (garden.get_node(^"Fence") as MultiMeshInstance3D).multimesh.mesh, "side wings share the rear fence timber")
@@ -107,3 +121,18 @@ func _edges(hour: String) -> void:
 		[table + Vector3(0.47, 0.21, 0.43), table + Vector3(0.05, 0.026, 0.075), 41.0],
 		[Vector3(0.24, garden.snow_level(0.24, 10.10) + 0.30, 10.10),
 			burrow + Vector3.UP * 0.060, 38.0]], 2, 680, 15)
+	await _woodland(hour)
+
+
+func _woodland(hour: String) -> void:
+	# The climbing tree from the approach used in t_back_garden, then the
+	# far side of the pickets from the fence and from the bird's flight.
+	var tree := Vector3(2.9, garden.snow_level(2.9, 11.8), 11.8)
+	var seed := Vector3(-3.84, garden.snow_level(-3.84, 14.96) + 0.47, 14.96)
+	await sheet("woodland_" + hour, [
+		[tree + Vector3(-0.27, 0.31, -0.68), tree + Vector3(0, 0.28, -0.14), 46.0],
+		[seed + Vector3(0.27, 0.065, -0.44), seed, 40.0],
+		[Vector3(1.74, -0.19, 11.17), Vector3(1.92, -0.52, 11.46), 39.0],
+		[Vector3(10.42, -0.105, 9.89), Vector3(10.73, -0.275, 9.60), 35.0],
+		[Vector3(1.1, 1.15, 15.31), Vector3(-40.0, 2.7, 42.5), 28.0],
+		[Vector3(-1.2, 1.65, 12.2), Vector3(-51.0, 3.3, -12.0), 27.0]], 2, 680, 15)

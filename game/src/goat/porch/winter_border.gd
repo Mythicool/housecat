@@ -20,6 +20,8 @@ const CLUMPS := [
 static func make(root: Node3D, garden: Garden) -> void:
 	var k := Kit.new()
 	var dry := Garden.mat(&"", Color.WHITE, 0.12, 1.0, true)
+	var border := Kit.Buf.new()
+	k._bufs[dry] = border
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1947
 	for clump: Vector4 in CLUMPS:
@@ -28,53 +30,118 @@ static func make(root: Node3D, garden: Garden) -> void:
 		var phase := rng.randf() * TAU
 		for i in roundi(22.0 * clump.z):
 			var out := Vector3.RIGHT.rotated(Vector3.UP, phase + i * 2.40)
-			_blade(k, dry, rng, p, out, clump.z)
+			_blade(border, rng, p, out, clump.z)
 		for i in int(clump.w):
 			var out := Vector3.RIGHT.rotated(Vector3.UP, phase + i * 2.40)
 			_cone(k, dry, rng, p, out, clump.z)
 	k.build(root, "WinterBorder")
 
 
-static func _blade(k: Kit, dry: Material, rng: RandomNumberGenerator, p: Vector3, out: Vector3, size: float) -> void:
-	# Blades at the outside of the crown are bowed down by old snow.
+static func _vertex(b: Kit.Buf, p: Vector3, normal: Vector3, tangent: Vector3, shade: Color) -> void:
+	b.v.append(p)
+	b.n.append(normal)
+	b.t.append(Vector4(tangent.x, tangent.y, tangent.z, 1.0))
+	b.uv.append(Vector2(p.x, p.z))
+	b.c.append(shade)
+
+
+static func _blade(b: Kit.Buf, rng: RandomNumberGenerator, p: Vector3, out: Vector3, size: float) -> void:
+	# The long outer blades curl back down to the snow. Each flat blade
+	# turns a little around its own length as it dries.
 	var reach := rng.randf_range(0.035, 0.24)
-	var rise := (0.34 - reach * 0.76) * rng.randf_range(0.68, 1.10)
+	var rise := (0.38 - reach * 0.80) * rng.randf_range(0.68, 1.10)
+	var fall := reach * rng.randf_range(0.45, 0.93)
 	var straw := Color("9e6535").lerp(Color("dec089"), rng.randf())
-	var w := Vector3.UP.cross(out) * rng.randf_range(0.004, 0.008)
-	var a := p + out * (0.30 * reach * size)
-	var b := p + (out * (0.46 * reach) + Vector3.UP * rise * 0.68) * size
-	var c := p + (out * (0.77 * reach) + Vector3.UP * rise) * size
-	var d := p + (out * reach + Vector3.UP * (rise + 0.11 - reach)) * size
-	k.tint = straw.darkened(0.24)
-	k.quad(a - w, a + w, b + w, b - w, dry)
-	k.tint = straw
-	k.quad(b - w, b + w, c + w * 0.62, c - w * 0.62, dry)
-	k.tint = straw.lerp(Color("eef1ec"), rng.randf_range(0.05, 0.40))
-	k.quad(c - w * 0.62, c + w * 0.62, d + w * 0.05, d - w * 0.05, dry)
+	var frost := straw.lerp(Color("eef1ec"), rng.randf_range(0.06, 0.42))
+	var twist := rng.randf_range(-1.6, 1.6)
+	var width := rng.randf_range(0.003, 0.007)
+	for j in 7:
+		var t := j / 6.0
+		var mid := p + size * (out * reach * (0.18 + 0.82 * t * t) + Vector3.UP * t * (rise * (2.0 - t) - fall * t))
+		var slope := (out * reach * 1.64 * t + Vector3.UP * 2.0 * (rise * (1.0 - t) - fall * t)).normalized()
+		var across := Vector3.UP.cross(out).rotated(slope, t * twist)
+		var n := slope.cross(across)
+		var w := across * width * (1.0 - 0.96 * t * t)
+		var colour := straw.lerp(frost, t * t).darkened(0.34 * (1.0 - t))
+		var i := b.v.size()
+		_vertex(b, mid - w, n, across, colour)
+		_vertex(b, mid + w, n, across, colour)
+		if j > 0:
+			b.tri.append(Vector3(i - 2, i - 1, i + 1))
+			b.tri.append(Vector3(i - 2, i + 1, i))
 
 
 static func _cone(k: Kit, dry: Material, rng: RandomNumberGenerator, p: Vector3, out: Vector3, size: float) -> void:
 	var h := size * rng.randf_range(0.37, 0.55)
 	var bend := out * rng.randf_range(0.07, 0.20) * size
-	var joint := p + bend * 0.69 + Vector3.UP * h * 0.57
-	var tip := p + bend + Vector3.UP * h + Vector3.RIGHT * 0.042
+	var joint := p + bend * 0.65 + Vector3.UP * h * 0.57
+	var neck := p + bend * 0.90 + Vector3.UP * h * 0.91
+	var tip := p + bend + Vector3.UP * h + Vector3.RIGHT * rng.randf_range(0.006, 0.040)
 	k.tint = Color("68472e").lerp(Color("ac864d"), rng.randf())
-	k.tube([p + bend * 0.26, joint, tip], [0.004, 0.003, 0.002], Kit.HERE, dry, false, 0, 5)
-	# The dark cone nods with the stem. A few curled bracts still cling
-	# to its base and only some heads have kept their little cap of ice.
-	var axis := (tip - joint).normalized()
+	k.tube([p + bend * 0.26, joint, neck, tip], [0.004, 0.003, 0.0023, 0.002], Kit.HERE, dry, false, 0, 5)
+	# A dry leaf at a stem joint, then a skirt of much shorter sepals.
+	_curl(k, dry, rng, joint, Vector3.UP, out, 0.062 * size)
+	var axis := (tip - neck).normalized()
 	var basis := Basis(Quaternion(Vector3.UP, axis))
-	var r := rng.randf_range(0.018, 0.027)
-	k.tint = Color("482c20").lerp(Color("875033"), rng.randf())
-	k.lathe([[0, -0.006], [r, 0.002], [r * 0.83, r * 0.88], [r * 0.48, r * 1.35], [0, r * 1.46]],
-			Transform3D(basis, tip), dry, 0.0, 8)
-	for i in 7:
-		var dir := basis * out.rotated(Vector3.UP, TAU * i / 7.0)
-		var w := axis.cross(dir) * 0.005
-		var base := tip + dir * r * 0.53
-		var end := tip + dir * r * rng.randf_range(1.14, 1.62) - axis * rng.randf_range(0.008, 0.032)
-		k.tint = Color("835430").lerp(Color("c39764"), rng.randf())
-		k.quad(base - w, base + w, end + w * 0.10, end - w * 0.10, dry)
-	if rng.randf() < 0.64:
+	var r := rng.randf_range(0.018, 0.026)
+	_seeds(k._bufs[dry], rng, tip, basis, r)
+	var sepals := rng.randi_range(5, 8)
+	for i in sepals:
+		var dir := basis * out.rotated(Vector3.UP, TAU * i / sepals + rng.randf_range(-0.19, 0.19))
+		_curl(k, dry, rng, tip + dir * r * 0.36 - axis * 0.002, axis, dir, r * rng.randf_range(0.82, 1.36))
+	if rng.randf() < 0.63:
 		k.tint = Color("e0e7ef")
-		k.sphere(Vector3(r * 0.82, r * 0.40, r * 0.75), tip + axis * r * 1.28, dry, 8)
+		var cap := tip + axis * r * 1.37 + Vector3.UP * r * 0.09
+		k.sphere(Vector3(r * rng.randf_range(0.61, 0.84), r * 0.31, r * 0.70), cap, dry, 8)
+
+
+static func _curl(k: Kit, dry: Material, rng: RandomNumberGenerator, start: Vector3, axis: Vector3, dir: Vector3, length: float) -> void:
+	var w := axis.cross(dir) * length * 0.17
+	var shoulder := start + dir * length * 0.72
+	var fold := shoulder + (dir * 0.33 - axis * 0.46) * length
+	var tail := fold + (dir * rng.randf_range(-0.30, 0.25) - axis * rng.randf_range(0.41, 0.98)) * length
+	var straw := Color("885632").lerp(Color("ca9e64"), rng.randf())
+	k.tint = straw.darkened(0.27)
+	k.quad(start - w * 0.5, start + w * 0.5, shoulder + w, shoulder - w, dry)
+	k.tint = straw
+	k.quad(shoulder - w, shoulder + w, fold + w * 0.75, fold - w * 0.75, dry)
+	k.quad(fold - w * 0.75, fold + w * 0.75, tail + w * 0.05, tail - w * 0.05, dry)
+
+
+# Stagger the rows of seeds around the cone. Each seed has a raised
+# ochre tip and shares the darker valleys with its neighbours.
+const SIDES := 12
+const PROFILE := [Vector2(0.94, 0.05), Vector2(0.92, 0.60), Vector2(0.69, 1.04), Vector2(0.36, 1.35)]
+
+
+static func _seeds(b: Kit.Buf, rng: RandomNumberGenerator, tip: Vector3, basis: Basis, r: float) -> void:
+	var base := b.v.size()
+	var shade := Color("43251b").lerp(Color("70462b"), rng.randf())
+	_vertex(b, tip - basis.y * 0.005, -basis.y, basis.x, shade)
+	_vertex(b, tip + basis.y * r * 1.46, basis.y, basis.x, shade.lightened(0.18))
+	for row in PROFILE.size():
+		var shape: Vector2 = PROFILE[row]
+		for i in SIDES:
+			var angle := TAU * (i + 0.42 * row + 0.18 * sin(7.3 * i + 2.7 * row + tip.x)) / SIDES
+			var dir := basis * Vector3.RIGHT.rotated(Vector3.UP, angle)
+			var n := (dir + basis.y * (0.52 * row - 0.24)).normalized()
+			var height := shape.y + 0.11 * sin(3.6 * i + 1.7 * row + tip.z)
+			_vertex(b, tip + (dir * shape.x + basis.y * height) * r, n, basis.y.cross(dir), shade)
+	for row in PROFILE.size():
+		for i in SIDES:
+			var a := base + 2 + row * SIDES + i
+			var z := base + 2 + row * SIDES + ((i + 1) % SIDES)
+			if row == 0: b.tri.append(Vector3(base, a, z))
+			if row == PROFILE.size() - 1:
+				b.tri.append(Vector3(a, base + 1, z))
+				continue
+			var mid := (b.v[a] + b.v[z] + b.v[a + SIDES] + b.v[z + SIDES]) * 0.25
+			var n := (b.n[a] + b.n[z + SIDES]).normalized()
+			var colour := Color("6a432f").lerp(Color("bc8951"), rng.randf())
+			var peak := b.v.size()
+			var point := mid + (n + basis.y * 0.49) * r * rng.randf_range(0.11, 0.39)
+			_vertex(b, point, n, basis.y.cross(n).normalized(), colour)
+			b.tri.append(Vector3(a, a + SIDES, peak))
+			b.tri.append(Vector3(a + SIDES, z + SIDES, peak))
+			b.tri.append(Vector3(z + SIDES, z, peak))
+			b.tri.append(Vector3(z, a, peak))

@@ -21,10 +21,10 @@ static func slope(p: Vector2) -> Basis:
 
 func _ready() -> void:
 	name = "MouseRun"
-	var m := Garden.mat(&"", Color.WHITE, 0.0)
+	var grass := Garden.mat(&"", Color.WHITE, 0.0, 1.0, true)
 	var k := Kit.new()
 	var snow := Kit.Buf.new()
-	k._bufs[m] = snow
+	k._bufs[grass] = snow
 	var r := RandomNumberGenerator.new()
 	r.seed = 3075
 	for p: Vector2 in HOLES:
@@ -32,10 +32,11 @@ func _ready() -> void:
 		_mouth(snow, p, back)
 		# Keep the centre open between two tall clumps and a broken, shorter tuft.
 		var flank := 1.0 if r.randf() < 0.5 else -1.0
-		_tuft(k, m, r, p + Vector2(flank * 0.104, back * 0.068), 3, 1.0)
-		_tuft(k, m, r, p + Vector2(-flank * 0.131, back * 0.013), 2, 0.77)
-		_tuft(k, m, r, p + Vector2(flank * 0.142, -back * 0.060), 0, 0.58)
+		_tuft(k, grass, r, p, Vector2(flank * 0.104, back * 0.068), 3, 1.0)
+		_tuft(k, grass, r, p, Vector2(-flank * 0.131, back * 0.013), 2, 0.77)
+		_tuft(k, grass, r, p, Vector2(flank * 0.142, -back * 0.060), 0, 0.58)
 	k.build(self, "WinterGrass")
+	var m := Garden.mat(&"", Color.WHITE, 0.0)
 	k = Kit.new()
 	k.tint = Color("9aaec8")
 	for side: float in [-1.0, 1.0]:
@@ -82,34 +83,60 @@ static func _snow_vertex(b: Kit.Buf, at: Vector2, rise: float, normal: Vector3, 
 	b.c.append(shade)
 
 
-static func _tuft(k: Kit, m: Material, r: RandomNumberGenerator, at: Vector2, heads: int, size: float) -> void:
-	for i in 6 + heads:
+static func _tuft(k: Kit, m: Material, r: RandomNumberGenerator, hole: Vector2, offset: Vector2, heads: int, size: float) -> void:
+	var at := hole + offset
+	for i in 10 + heads:
 		var a := i * 2.40 + at.y + r.randf_range(-0.32, 0.32)
 		var out := Vector3(cos(a), 0, sin(a))
-		var root := on_snow(at + Vector2.from_angle(a) * r.randf_range(0.004, 0.026)) - Vector3.UP * 0.024
-		var tall := size * r.randf_range(0.17, 0.28)
-		var bend := size * (out * r.randf_range(0.05, 0.12) + Vector3.RIGHT * 0.033)
-		k.tint = Color("805436").lerp(Color("d5ad67"), r.randf())
+		var root := on_snow(at + Vector2.from_angle(a) * r.randf_range(0.004, 0.020)) - Vector3.UP * 0.020
+		# The short blades near the tunnel grow up the bank. Leave the
+		# space above the opening clear even when the tips fold over.
+		var spread := 1.0 - 0.74 * maxf(0.0, -out.x * signf(offset.x))
+		k.tint = Color("976435").lerp(Color("e5c988"), r.randf())
 		if i >= heads:
-			# Short leaves fold over and dry to fine points.
-			var rise := Vector3.UP * tall * r.randf_range(0.27, 0.64)
-			k.tube([root, root + rise * 0.68 + bend * 0.16, root + rise + bend * 0.57,
-				root + rise * 0.91 + bend, root + rise * 0.54 + bend * 1.24],
-				[0.003, 0.0042, 0.0034, 0.0021, 0.0002], Kit.HERE, m, false, 0, 3)
-			continue
-		var lift := Vector3.UP * tall
-		var neck := root + lift * 0.86 + bend * 0.52
-		var tip := root + lift + bend
-		var axis := (tip - neck).normalized()
-		var wing := axis.cross(out).normalized()
-		k.tube([root, root + lift * 0.48 + bend * 0.11, neck, tip, tip + axis * 0.045],
-			[0.0025, 0.002, 0.0016, 0.0011, 0.0004], Kit.HERE, m, false, 0, 4)
-		for j in 5:
-			var grain := tip + axis * j * 0.009
-			var lean := axis + wing * (0.41 if j % 2 == 1 else -0.41)
-			k.tint = Color("dce5e9") if j == 4 else Color("b8894f").lerp(Color("ebce95"), j * 0.25)
-			k.tube([grain, grain + lean * 0.009, grain + lean * 0.022],
-				[0.0015, 0.004, 0.00025], Kit.HERE, m, false, 0, 4)
+			_blade(k, m, r, root, out, size, spread)
+		else:
+			_seed_head(k, m, r, root, out, size, spread)
+
+
+## Each ribbon turns a little as it curls. The outer leaves have fallen
+## under the weight of the snow and the inner ones still stand upright.
+static func _blade(k: Kit, m: Material, r: RandomNumberGenerator, root: Vector3, out: Vector3, size: float, spread: float) -> void:
+	var fall := r.randf()
+	var angle := lerpf(0.88, 3.06, fall)
+	var rise := lerpf(0.166, 0.055, fall) * size * r.randf_range(0.80, 1.16)
+	var reach := lerpf(0.036, 0.107, fall) * size * spread / (1.0 - cos(angle))
+	var half := r.randf_range(0.0024, 0.0042) * sqrt(size)
+	var twist := r.randf_range(-1.25, 1.25)
+	var side := Vector3.UP.cross(out)
+	k.sheet(1, 9, func(u: float, t: float) -> Vector3:
+		var s := sin(t * angle)
+		var c := cos(t * angle)
+		var centre := root + Vector3.UP * (rise * s) + out * (reach * (1.0 - c))
+		var axis := (Vector3.UP * (rise * c) + out * (reach * s)).normalized()
+		return centre + side.rotated(axis, twist * t) * (half * (2.0 * u - 1.0) * (1.0 - 0.98 * t * t)),
+		Kit.HERE, m)
+
+
+static func _seed_head(k: Kit, m: Material, r: RandomNumberGenerator, root: Vector3, out: Vector3, size: float, spread: float) -> void:
+	var lift := Vector3.UP * size * r.randf_range(0.17, 0.255)
+	var bow := (out * r.randf_range(0.06, 0.115) + Vector3.RIGHT * 0.023) * (spread * size)
+	var stem := []
+	for j in 7:
+		var t := j / 6.0
+		stem.append(root + lift * sin(t * 1.27) + bow * (t * t))
+	var tip: Vector3 = stem[6]
+	var axis := (lift * (1.27 * cos(1.27)) + 2.0 * bow).normalized()
+	stem.append(tip + axis * 0.048)
+	k.tube(stem, [0.0019, 0.0017, 0.0016, 0.0015, 0.0014, 0.0012, 0.001, 0.0003], Kit.HERE, m, false, 0, 3)
+	var side := axis.cross(out).normalized()
+	for j in 6:
+		var taper := 1.0 - 0.085 * j
+		var grain := tip + axis * (j * 0.0075)
+		var lean := axis + side * (0.38 if j % 2 == 1 else -0.38) * taper
+		k.tint = Color("dce5e9") if j == 5 else Color("ae783e").lerp(Color("efd396"), j * 0.24)
+		k.tube([grain, grain + lean * 0.008, grain + lean * (0.022 * taper)],
+			[0.0013, 0.0041 * taper, 0.00015], Kit.HERE, m, false, 0, 3)
 
 
 func start(p: Vector2) -> void:

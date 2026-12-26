@@ -10,19 +10,19 @@ static func make(root: Node3D, garden: Garden) -> void:
 	rng.seed = 2361
 	for centre: Vector2 in [Vector2(-8.37, 11.81), Vector2(1.92, 11.46), Vector2(6.62, 13.58)]:
 		k.frame = _rest(garden, centre, rng.randf_range(0.85, 2.4))
-		_twig(k, m, sin(centre.x * 7.0))
+		_twig(k, m, garden, sin(centre.x * 7.0))
 		# The same wind turns most of the tips east, with a few caught
 		# crosswise against the stick. Leave the scratch approach clear.
 		for i in 5:
 			var spread := 0.074 + 0.007 * i * i
 			var p := centre + Vector2.from_angle(2.4 * i + centre.x) * Vector2(spread, spread * 0.71)
 			k.frame = _rest(garden, p, rng.randf_range(0.6, 2.5) + (PI if i == 2 else 0.0))
-			_leaf(k, m, rng)
+			_leaf(k, m, garden, rng)
 	# Just beyond the drooping tips of the lowest boughs.
 	for p: Vector2 in [Vector2(-10.15, 12.98), Vector2(-10.09, 13.11),
 			Vector2(10.67, 9.53), Vector2(10.72, 9.67), Vector2(10.81, 9.61)]:
 		k.frame = _rest(garden, p, rng.randf() * TAU)
-		_cone(k, m, rng.randf_range(0.78, 1.13))
+		_cone(k, m, garden, rng.randf_range(0.78, 1.13))
 	k.build(root, "Windfall")
 	k = Kit.new()
 	rng.seed = 2361
@@ -40,61 +40,105 @@ static func _rest(garden: Garden, p: Vector2, angle: float) -> Transform3D:
 	return Transform3D(b, Vector3(p.x, garden.snow_level(p.x, p.y), p.y))
 
 
-static func _twig(k: Kit, m: Material, bend: float) -> void:
-	var fork := Vector3(0, 0.012, -0.024)
-	var joint := Vector3(-0.008 + 0.012 * bend, 0.016, 0.048)
+## Snow rises a few millimetres against the underside of the litter. The
+## shaded centre follows the crust itself even where the tangent changes.
+static func _nest(k: Kit, m: Material, garden: Garden, a: Vector3, b: Vector3, width: float) -> void:
+	var along := (b - a) * 0.5
+	var across := Vector3.UP.cross(along).normalized() * width
+	var centre := (a + b) * 0.5
+	k.sheet(12, 4, func(u: float, v: float) -> Vector3:
+		var angle := -TAU * u
+		var ray := along * sin(angle) + across * cos(angle)
+		return centre + ray * (0.015 + v * (1.0 + 0.078 * sin(3 * angle + a.z * 21.0))), Kit.HERE, m)
+	var buf: Kit.Buf = k._bufs[m]
+	var first := buf.v.size() - 13 * 5
+	for i in range(first, buf.v.size()):
+		var p := buf.v[i]
+		var r := buf.uv[i].y - buf.uv[first].y
+		var rise := 0.0014 + 0.0015 * sin(PI * r) - 0.003 * smoothstep(0.71, 1.0, r)
+		buf.v[i].y = garden.snow_level(p.x, p.z) + rise
+		buf.n[i] = k.frame.basis.y
+		buf.c[i] = Color("8295ad").lerp(Color("e7ecf4"), smoothstep(0.10, 0.87, r))
+
+
+static func _twig(k: Kit, m: Material, garden: Garden, bend: float) -> void:
+	var base := Vector3(-0.021, -0.004, -0.145)
+	var fork := Vector3(0, 0.004, -0.024)
+	var joint := Vector3(-0.008 + 0.012 * bend, 0.007, 0.048)
+	var tip := Vector3(0.016, 0.001, 0.13)
+	var spur := Vector3(0.065 + bend * 0.026, 0.005, 0.083)
+	_nest(k, m, garden, base, fork + Vector3.BACK * 0.018, 0.017)
+	_nest(k, m, garden, fork, tip, 0.013)
+	_nest(k, m, garden, fork, spur, 0.010)
 	k.tint = Color("654534")
-	k.tube([Vector3(-0.021, -0.007, -0.145), fork, joint, Vector3(0.016, 0, 0.13)],
-		[0.006, 0.0048, 0.003, 0.001], Kit.HERE, m, false, 0, 6)
+	k.tube([base, base.lerp(fork, 0.44) + Vector3(0.002, 0.003, 0), fork, joint, tip],
+		[0.006, 0.0054, 0.0048, 0.003, 0.001], Kit.HERE, m, false, 0, 6)
 	k.tint = Color("856044")
-	k.tube([fork, Vector3(0.038, 0.020, 0.012), Vector3(0.065 + bend * 0.026, 0.033, 0.083)],
+	k.tube([fork, Vector3(0.038, 0.009, 0.012), spur],
 		[0.0035, 0.002, 0.0004], Kit.HERE, m, false, 0, 5)
-	k.tube([joint, Vector3(-0.057, 0.029, 0.106 - 0.025 * bend)], [0.0026, 0.0004], Kit.HERE, m, false, 0, 5)
+	k.tube([joint, joint + Vector3(-0.022, 0.005, 0.013), Vector3(-0.057, 0.010, 0.106 - 0.025 * bend)],
+		[0.0026, 0.0015, 0.0004], Kit.HERE, m, false, 0, 5)
 	# A strip of peeling bark on the thicker end.
 	k.tint = Color("c5ac8f")
-	k.tube([fork + Vector3(-0.007, -0.003, -0.041), fork + Vector3(-0.002, 0.005, -0.009)],
-		[0.0057, 0.0022], Kit.HERE, m, false, 0, 5)
+	k.tube([fork + Vector3(-0.006, 0.001, -0.041), fork + Vector3(-0.002, 0.004, -0.009)],
+		[0.0048, 0.0022], Kit.HERE, m, false, 0, 5)
 
 
-## Each lobe folds up at its edge. Lay a vein along the two diagonals
-## from the midrib to its tip so the colour follows the curl exactly.
-const LOBES := [0.04, 0.33, 0.55, 0.57, 0.33, 0.67, 0.89, 0.94, 0.51,
-	0.81, 1.0, 0.97, 0.47, 0.64, 0.58, 0.30, 0.015]
+## Width across half a dried oak leaf. Round the contours between the
+## vein tips and let one folded edge disappear into the snow.
+const LOBES := [0.04, 0.36, 0.55, 0.57, 0.33, 0.75, 0.91, 0.90, 0.51,
+	0.93, 1.0, 0.92, 0.44, 0.68, 0.60, 0.42, 0.015]
 
 
-static func _leaf(k: Kit, m: Material, rng: RandomNumberGenerator) -> void:
-	var rust := Color("6c311f").lerp(Color("ba672e"), rng.randf())
+static func _leaf(k: Kit, m: Material, garden: Garden, rng: RandomNumberGenerator) -> void:
+	var rust := Color("773c25").lerp(Color("c98538"), rng.randf())
 	var length := rng.randf_range(0.077, 0.108)
 	var width := length * rng.randf_range(0.24, 0.32)
 	var roll := rng.randf_range(-0.5, 0.5)
+	_nest(k, m, garden, Vector3.FORWARD * length * 0.60, Vector3.BACK * length * 0.63, width * 1.36)
 	var spine := PackedVector3Array()
-	for i in LOBES.size():
-		var v := i / 16.0
-		var h := (v - 0.43) * (v - 0.43) * length * 0.56 + 0.0006
-		spine.append(Vector3(roll * h, h, (v - 0.5) * length))
-	var rib := rust.lerp(Color("e4af65"), 0.64)
+	for i in 33:
+		var v := i / 32.0
+		var h := 0.0047 + length * (0.27 * (v - 0.46) * (v - 0.46) + 0.012 * sin(7.0 * v + roll * 8))
+		spine.append(Vector3(roll * width * 0.56 * sin(PI * v), h, (v - 0.5) * length))
+	var rib := rust.lerp(Color("e4af65"), 0.54)
 	for side: float in [-1.0, 1.0]:
+		# One width and three colours per original landmark. Interpolate
+		# between them without changing the windfall random sequence.
+		var spans := PackedFloat32Array()
+		for lobe: float in LOBES: spans.append(width * lobe * rng.randf_range(0.94, 1.05))
+		var tones := PackedColorArray()
+		for i in 51: tones.append(rust.darkened(rng.randf_range(0.05, 0.23)))
 		var blade := PackedVector3Array()
-		for i in LOBES.size():
-			var span := width * float(LOBES[i]) * rng.randf_range(0.94, 1.05)
-			var lean := roll + 0.27 * sin(0.42 * i)
-			for u: float in [0.0, 0.55, 1.0]:
-				var lift := u * (0.34 * u + lean * side + 0.05 * cos(i * 1.6))
-				blade.append(spine[i] + Vector3(side * u, lift, u * 0.32) * span)
+		for i in 33:
+			var j := i >> 1
+			var next := mini(j + 1, 16)
+			var span := lerpf(spans[j], spans[next], 0.5)
+			if i % 2 == 0:
+				span = 0.82 * spans[j] + 0.09 * (spans[maxi(j - 1, 0)] + spans[next])
+			var lean := roll * 0.59 + 0.14 * sin(0.26 * i + roll)
+			for u: float in [0.0, 0.54, 1.0]:
+				var lift := u * (0.35 * u + lean * side + 0.06 * cos(i * 0.8)) - 0.05 * sin(PI * u)
+				var p := spine[i] + Vector3(side * u, lift, u * 0.22) * span
+				# Keep the fold on top of the powder. If the middle drops
+				# below it and the edge rises again the leaf looks perforated.
+				if u < 1.0: p.y = maxf(p.y, 0.0036)
+				blade.append(p)
 		var buf: Kit.Buf = k._bufs[m]
 		var offset := buf.c.size()
-		k.sheet(2, 16, func(u: float, v: float) -> Vector3:
-			return blade[roundi(v * 16) * 3 + roundi(u * 2)], Kit.HERE, m)
+		k.sheet(2, 32, func(u: float, v: float) -> Vector3:
+			return blade[roundi(v * 32) * 3 + roundi(u * 2)], Kit.HERE, m)
 		for i in blade.size():
-			var tone := rust.darkened(rng.randf_range(0.05, 0.21))
-			buf.c[offset + i] = tone.lerp(rib, 0.18 if i % 3 == 2 else 0.0)
+			var j := floori(i / 6.0) * 3 + i % 3
+			var tone := tones[j] if i % 6 < 3 else tones[j].lerp(tones[j + 3], 0.5)
+			buf.c[offset + i] = tone.lerp(rib, 0.24 if i % 3 == 2 else 0.0)
 		k.tint = rib
 		for i in [3, 7, 11, 14]:
-			var j := (int(i) - 2) * 3
-			_vein(k, m, blade[j], blade[j + 4], 0.0006, 0.00042)
-			_vein(k, m, blade[j + 4], blade[j + 8], 0.00042, 0.00008)
-	for i in 16:
-		_vein(k, m, spine[i], spine[i + 1], 0.00095 - 0.00005 * i, 0.00090 - 0.00005 * i)
+			var j := int(i) * 6 - 6
+			_vein(k, m, blade[j], blade[j + 4], 0.00053, 0.00035)
+			_vein(k, m, blade[j + 4], blade[j + 8], 0.00035, 0.00008)
+	for i in 32:
+		_vein(k, m, spine[i], spine[i + 1], 0.00095 - 0.000025 * i, 0.000925 - 0.000025 * i)
 	k.tube([Vector3(0, -0.002, -length * 0.74), spine[0]], [0.0008, 0.0011], Kit.HERE, m, false, 0, 4)
 
 
@@ -105,31 +149,41 @@ static func _vein(k: Kit, m: Material, a: Vector3, b: Vector3, w: float, end: fl
 	k.quad(a - side * w, a + side * w, b + side * end, b - side * end, m)
 
 
-## Overlapping scales in staggered whorls around a tapered dark core.
-static func _cone(k: Kit, m: Material, size: float) -> void:
-	var base := Vector3(0, 0.015, -0.043) * size
-	var step := Vector3(0, -0.0011, 0.010) * size
-	k.tint = Color("291912")
-	k.tube([base - step * 0.3, base, base + step * 2, base + step * 6, base + step * 8.7],
-		[0.0, 0.012 * size, 0.015 * size, 0.010 * size, 0.0], Kit.HERE, m, false, 0, 8)
+## The broken stem nests inside a rosette of short scales. Longer scales
+## overlap along the axis, each with a narrow heel and a pale rolled lip.
+static func _cone(k: Kit, m: Material, garden: Garden, size: float) -> void:
+	var phase := size * 32.0
+	var spread := 1.0 + 0.12 * sin(phase)
+	var base := Vector3(0, 0.013, -0.044) * size
+	var step := Vector3(0, -0.0009, 0.010) * size
+	_nest(k, m, garden, base - step * 1.25, base + step * 10.3, 0.038 * size * spread)
+	k.tint = Color("402519")
+	k.tube([base - step * 0.92, base - step * 0.64, base, base + step * 2, base + step * 5, base + step * 8.2, base + step * 8.9],
+		[0.0, 0.0026 * size, 0.005 * size, 0.012 * size, 0.009 * size, 0.003 * size, 0.0], Kit.HERE, m, false, 0, 8)
 	for i in 8:
-		var r := (0.009 + 0.014 * sin(0.39 * i + 0.55)) * size
-		for j in 10:
-			var ray := Vector3.RIGHT.rotated(Vector3.BACK, j * TAU / 10 + 0.36 * i)
-			if ray.y < -0.76: continue
-			var half := ray.cross(Vector3.BACK) * (r * 0.30)
-			var a := base + step * i + ray * r * 0.40
-			var b := base + step * (i + 0.91 + 0.08 * sin(j * 3.8 + i)) + ray * r
-			var ridge := b + ray * (0.09 * r) + step * 0.27
-			var shade := Color("442619").lerp(Color("774328"), 0.45 + 0.38 * sin(i * 8.1 + j))
-			k.tint = shade.darkened(0.16)
-			k.quad(a - half * 0.55, a, ridge, b - half, m)
+		var radius := (0.008 + 0.014 * sin(0.40 * i + 0.38)) * size * spread
+		for j in 9:
+			var twist := sin(phase + 3.4 * i + 7.8 * j)
+			var ray := Vector3.RIGHT.rotated(Vector3.BACK, phase + j * TAU / 9 + 0.32 * i + 0.031 * twist)
+			if ray.y < -0.72: continue
+			var r := radius * (1.0 + 0.055 * twist)
+			var half := ray.cross(Vector3.BACK) * (r * 0.355)
+			var heel := base + step * (i - 0.33) + ray * (0.33 * r)
+			var shoulder := base + step * (i + 0.50 + 0.13 * twist) + ray * (0.91 * r)
+			var ridge := shoulder + ray * (0.08 * r) + step * 0.12
+			var brow := shoulder + step * 0.48 + ray * (0.07 * r)
+			var crest := brow + step * 0.11 + ray * (0.045 * r)
+			var lip := brow + step * 0.42 - ray * (0.035 * r)
+			var shade := Color("512e1b").lerp(Color("995c33"), 0.42 + 0.36 * twist + 0.12 * cos(phase))
+			k.tint = shade.darkened(0.23)
+			k.quad(heel - half * 0.42, heel, ridge, shoulder - half, m)
+			k.quad(heel, heel + half * 0.42, shoulder + half, ridge, m)
 			k.tint = shade
-			k.quad(a, a + half * 0.55, b + half, ridge, m)
-			k.tint = shade.lerp(Color("ac754a"), 0.42)
-			var lip := b + step * 0.56 - ray * 0.001
-			k.quad(b - half, ridge, lip, lip - half * 0.51, m)
-			k.quad(ridge, b + half, lip + half * 0.51, lip, m)
+			k.quad(shoulder - half, ridge, crest, brow - half * 0.85, m)
+			k.quad(ridge, shoulder + half, brow + half * 0.85, crest, m)
+			k.tint = shade.lerp(Color("c89762"), 0.41)
+			k.quad(brow - half * 0.85, crest, lip + step * 0.12, lip - half * 0.43, m)
+			k.quad(crest, brow + half * 0.85, lip + half * 0.43, lip + step * 0.12, m)
 
 
 ## First surface in SeedSpill. The tight inner edge follows the square
