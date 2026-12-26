@@ -155,7 +155,7 @@ func _lie_down(s: int) -> void:
 	c.look_to(null)
 	if s == PAN:
 		_scale.call(&"seat", PAN_NO, self)
-		c.put(_scale.call(&"spot", PAN_NO), -0.7)
+		c.put(_scale.call(&"spot", PAN_NO), 2.3)              # the face to where one comes from
 	else:
 		_turn0 = _disc().get(&"angle")
 		_place = _out() * DISC_AT.x

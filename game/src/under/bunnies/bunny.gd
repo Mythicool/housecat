@@ -35,6 +35,8 @@ var seat: Callable               ## () -> Transform3D: the place on the cat
 var seat_no := -1
 var gathers_in := 0.0
 var held := false                ## herd.gd moves something of the cat below it: no floor
+var snug := 1.0                  ## 1, or less for one that has made itself small to fit on a cat
+var snug_goal := 1.0
 var press := 0.0                 ## + = pressed flat. Sitting on somebody it makes itself wide
 
 var _sq := 0.0
@@ -58,7 +60,7 @@ func _init() -> void:
 	set_meta(&"sneezed_at", 1e12)          # it is no machine: nobody gets points for starting it from afar
 
 
-func radius() -> float: return small * (1.0 + (PROUD - 1.0) * proud)
+func radius() -> float: return small * (1.0 + (PROUD - 1.0) * proud) * snug
 
 
 ## Its middle.
@@ -168,6 +170,7 @@ func tick(dt: float) -> void:
 	since += dt
 	wait -= dt
 	offended = maxf(offended - dt, 0.0)
+	snug = lerpf(snug, snug_goal if seat.is_valid() else 1.0, 1.0 - exp(-6.0 * dt))
 	whole = move_toward(whole, 0.0 if state == DUST else 1.0, dt * (5.0 if state == DUST else 1.0 / GATHERS))
 	match state:
 		HOP: _hop()

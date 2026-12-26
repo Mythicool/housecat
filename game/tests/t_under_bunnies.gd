@@ -368,7 +368,7 @@ func _fat() -> void:
 	await secs(2.5)
 	var p: Vector3 = s.c.at
 	var shots: Array[Image] = []
-	for w: Array in [[p + Vector3(-1.3, 0.75, 0.7), p + Vector3.UP * 0.05, 45.0], [p + Vector3(-0.55, 0.45, -0.35), p + Vector3.UP * 0.05, 45.0]]:
+	for w: Array in [[p + Vector3(-1.3, 0.75, 0.7), p + Vector3.UP * 0.05, 45.0], [p + Vector3(-0.50, 0.30, 0.10), p + Vector3.UP * 0.05, 45.0]]:
 		look(w[0], w[1], w[2])
 		await wait(8)
 		shots.append(await picture(640))
@@ -383,3 +383,33 @@ func _fat() -> void:
 		await wait(3)
 		shots.append(await picture(640))
 	paste("under/sleeper", shots, 3)
+
+
+func _cost() -> void:
+	await there([&"cliffs", &"bunnies", &"sleeper"])
+	part = under.part(&"bunnies")
+	var s: Node3D = under.part(&"sleeper")
+	await TexBaker.finish()
+	await _put(HOME + Vector3(0, 0.03, 1.6), 0.0)
+	game_view()
+	await secs(1.0)
+	await perf("the herd before the cat", 3.0)
+	await _micro("herd", func() -> int: return part.cost_usec)
+	part.visible = false
+	await perf("the same without the herd", 3.0)
+	part.visible = true
+	await _put(Vector3(40.6, 0.55, 3.2), -PI * 0.5)
+	await perf("beside the sleeper", 3.0)
+	await _micro("sleeper, near", func() -> int: return s.cost_usec)
+	s.thrown(Vector3(-1.0, 7.0, 0.0))
+	await _micro("sleeper, flies and walks", func() -> int: return s.cost_usec)
+
+
+func _micro(what: String, of: Callable) -> void:
+	var sum := 0
+	var most := 0
+	for i in 180:
+		await wait()
+		sum += of.call()
+		most = maxi(most, of.call())
+	print("  ok    %s: %d us in a picture, %d at most" % [what, sum / 180, most])

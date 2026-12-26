@@ -1,10 +1,10 @@
 extends RefCounted
 ## The looks of the sleeper: a second cat (SecondCat) in the fur of a very old marmalade, and with much more of him than there should be.
 
-const COAT := {fur_color = Color(0.735, 0.440, 0.205), fur_dark = Color(0.520, 0.245, 0.090), fur_pale = Color(0.930, 0.815, 0.655), fur_under = Color(0.870, 0.690, 0.480),
+const COAT := {fur_color = Color(0.810, 0.560, 0.330), fur_dark = Color(0.640, 0.375, 0.180), fur_pale = Color(0.950, 0.870, 0.740), fur_under = Color(0.900, 0.760, 0.580),
 	stripes = 0.80, white = 0.35, skin = Color(0.330, 0.215, 0.195), nose = Color(0.720, 0.430, 0.380)}
 const BIG := 1.13
-const FAT := Vector3(1.34, 1.0, 1.03)            ## of the trunk: wider, not higher, or the paws would be in the floor
+const FAT := Vector3(1.58, 1.06, 1.05)            ## of the trunk: wider, hardly higher, or the paws would be in the floor
 
 
 static func make(parent: Node) -> SecondCat:

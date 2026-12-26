@@ -128,6 +128,7 @@ func _settle() -> void:
 		else:
 			b.seat_no = i
 			b.press = 1.0
+			b.snug_goal = clampf((0.040 if i == 1 else 0.046) / b.small, 0.6, 1.0)          # between two ears there is not much room
 			b.sit_on(place_of.bind(i))
 			b.yaw_to(cat.yaw + (0.0 if i == 1 else randf_range(-1.1, 1.1)))
 	var n := count()
