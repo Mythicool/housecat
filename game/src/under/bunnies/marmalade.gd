@@ -3,8 +3,9 @@ extends RefCounted
 
 const COAT := {fur_color = Color(0.810, 0.560, 0.330), fur_dark = Color(0.640, 0.375, 0.180), fur_pale = Color(0.950, 0.870, 0.740), fur_under = Color(0.900, 0.760, 0.580),
 	stripes = 0.80, white = 0.35, skin = Color(0.330, 0.215, 0.195), nose = Color(0.720, 0.430, 0.380)}
-const BIG := 1.13
-const FAT := Vector3(1.58, 1.06, 1.05)            ## of the trunk: wider, hardly higher, or the paws would be in the floor
+const BIG := 1.22
+const FAT := Vector3(1.62, 1.22, 1.0)            ## of the belly alone: with the hips the knees would get wider too, and there the skin tears when he sits
+const PLUSH := 0.30                              ## and his fur stands off a little, all the time
 
 
 static func make(parent: Node) -> SecondCat:
@@ -31,5 +32,5 @@ static func make(parent: Node) -> SecondCat:
 ## much: 0 a slim cat .. 1 all of him.
 static func fatten(sk: Skeleton3D, much := 1.0) -> void:
 	var s := Vector3.ONE.lerp(FAT, much)
-	sk.set_bone_pose_scale(sk.find_bone("hips"), s)
-	for bone: String in ["neck1", "tail1"]: sk.set_bone_pose_scale(sk.find_bone(bone), Vector3.ONE / s)
+	sk.set_bone_pose_scale(sk.find_bone("spine1"), s)
+	sk.set_bone_pose_scale(sk.find_bone("chest"), Vector3.ONE / s)

@@ -220,6 +220,7 @@ func _be_still() -> void:
 
 
 func _face(dt: float) -> void:
+	c.body.puff = maxf(c.body.puff, Marmalade.PLUSH)
 	_ear = maxf(_ear - dt, 0.0)
 	if _ear > 0.0:
 		var flick := sin(_ear * 26.0) * minf(_ear * 4.0, 1.0)

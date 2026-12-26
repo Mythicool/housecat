@@ -440,13 +440,14 @@ func _poses() -> void:
 	await TexBaker.finish()
 	var s: Node3D = under.part(&"sleeper")
 	var shots: Array[Image] = []
-	for row: Array in [[&"loaf", 1.0], [&"loaf", 0.5], [&"loaf", 0.25], [&"sit", 1.0], [&"groom", 1.0], [&"curl", 1.0], [&"stand", 1.0]]:
+	_cat().teleport(Vector3(40.9, 0.52, 2.2), -2.2)          # near, or he does not move at all
+	for row: Array in [[&"loaf", 1.0], [&"stand", 1.0], [&"stand", 0.0], [&"curl", 1.0], [&"sit", 1.0], [&"groom", 1.0]]:
 		s.c.act(row[0])
 		Marmalade.fatten(s.c.body.skel, row[1])
-		await secs(1.6)
-		var p: Vector3 = s.c.at + Vector3.UP * 0.12
+		await secs(1.8)
+		var p: Vector3 = s.c.at + Vector3.UP * 0.10
 		for side: float in [-1.0, 1.0]:
-			look(p + s.c.body.global_basis * Vector3(0.62 * side, 0.18, 0.25), p, 42.0)
+			look(p + s.c.body.global_basis * Vector3(0.28 * side, 0.16, -0.60), p, 42.0)
 			await wait(4)
-			shots.append(await picture(400))
+			shots.append(await picture(480))
 	paste("under/sleeper_poses", shots, 4)
