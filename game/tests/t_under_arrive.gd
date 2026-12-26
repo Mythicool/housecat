@@ -5,6 +5,8 @@ extends "res://tests/under_bench.gd"
 ##   early  the place begins to be built in any room, and whoever is at the crack before it is ready sees no black picture. With WIN=1 a sheet of the wait
 ##   smooth does the house lose pictures while the place is built? On the computer of the user, QUIET=1
 ##   air    the soft air belongs to the place: a throw from the record carries the cat about 8 m, and the stick still steers it
+##   joint  pictures of what was weak: the atlas at the foot of the spire, coins in the sun, the grooves (WIN=1)
+##   tick   what one tick of the records asks, part by part, and its longest
 ##   way    from the overlook over bridge, spire, key and cliffs down to the scale and the records, only with keys
 
 const TRIES := {
@@ -15,8 +17,8 @@ const TRIES := {
 
 
 func go() -> void:
-	for part: StringName in [&"lens", &"keys", &"early", &"air", &"way", &"smooth"]:
-		if part in [&"lens", &"smooth"] and World.arg("only") == "": continue          # they need a window
+	for part: StringName in [&"lens", &"keys", &"early", &"air", &"way", &"tick", &"smooth", &"joint"]:
+		if part in [&"lens", &"smooth", &"joint"] and World.arg("only") == "": continue          # they need a window
 		if wants(part) and has_method("_" + part): await call("_" + part)
 
 
@@ -134,9 +136,11 @@ func _early() -> void:
 	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
 	var cat := _cat()
 	cat.teleport(Vector3(2.0, 0.02, -2.5), 0.0)
-	await load_place()
-	var began := await _until(func() -> bool: return under._building, 6.0)
-	expect(began > 1.5 and began < 3.0 and Plan.room_at(cat.global_position) != &"living", "the building begins %.1f s after the start, the cat is in the %s" % [began, Plan.room_at(cat.global_position)])
+	World.set_state(&"playing")
+	Boot.install()          # not awaited, as in the game
+	under = Under.now
+	var began := await _until(func() -> bool: return under._building, 20.0)
+	expect(began > 1.5 and Plan.room_at(cat.global_position) != &"living", "the building begins %.1f s after the start, the cat is in the %s" % [began, Plan.room_at(cat.global_position)])
 	await secs(1.0)
 	expect(not under.is_built, "it is not ready yet")
 	cat.teleport(Vector3(-0.83, 0.02, 2.62), PI)
@@ -170,35 +174,54 @@ func _early() -> void:
 	expect(cat.is_visible_in_tree() and (cat.get_meta(&"body") as Node3D).visible, "the cat is seen again")
 
 
-## Pictures without a limit while the player does nothing, before the building, during it and after it.
+const SLOW := 45.0              ## milliseconds: a picture that takes so long is seen as a stop
+
+
+## Pictures without a limit while the player does nothing, before the building, during it and after it. Every stop is listed with what was going on.
 func _smooth() -> void:
 	var cat := _cat()
 	cat.teleport(Vector3(2.0, 0.02, -2.5), 0.0)
-	await secs(4.0)
+	await secs(3.0)
 	Engine.max_fps = 0
-	var frames := func(seconds: float, until: Callable) -> String:
-		var list := []
-		var last := Time.get_ticks_usec()
-		var from := last
-		while (last - from) / 1e6 < seconds and not until.call():
-			await get_tree().process_frame
-			var now := Time.get_ticks_usec()
-			list.append((now - last) / 1000.0)
-			last = now
-		list.sort()
-		return "%d pictures in %.1f s: middle %.1f ms, 99 of 100 below %.1f, longest %s" % [list.size(), (last - from) / 1e6, list[list.size() / 2], list[int(list.size() * 0.99)], list.slice(-5).map(func(x: float) -> float: return snappedf(x, 0.1))]
-	print("  before    ", await frames.call(5.0, func() -> bool: return false))
-	await load_place()
-	under.way_in._began = true
-	await secs(1.0)
-	print("  loaded    ", await frames.call(4.0, func() -> bool: return false))
+	await _pictures("before", 3.0, func() -> bool: return false)
+	if World.state != &"playing": World.set_state(&"playing")
+	Boot.install()          # not awaited: the reading of the parts is measured too
+	under = Under.now
+	await _pictures("reading", 20.0, func() -> bool: return under._listed)
 	var t0 := Time.get_ticks_msec()
-	under.build()
-	print("  building  ", await frames.call(90.0, func() -> bool: return under.is_built))
+	await _pictures("building", 60.0, func() -> bool: return under.is_built)
 	expect(under.is_built, "built beside the game in %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
-	print("  after     ", await frames.call(4.0, func() -> bool: return false))
+	await _pictures("after", 3.0, func() -> bool: return false)
 	print("  longest bites (ms): ", under.bites)
 	print("  work (ms): ", under.build_ms)
+
+
+func _pictures(what: String, seconds: float, until: Callable) -> void:
+	var list := []
+	var stops := []
+	var last := Time.get_ticks_usec()
+	var from := last
+	var made := _pipelines()
+	while (last - from) / 1e6 < seconds and not until.call():
+		var part := String(Under.now._now_builds) if Under.now and Under.now._building else ""
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		var ms := (now - last) / 1000.0
+		var m := _pipelines()
+		if ms > SLOW: stops.append("%.2f s %s %.0f ms%s" % [(last - from) / 1e6, part, ms, ", %d pipelines" % (m - made) if m > made else ""])
+		made = m
+		list.append(ms)
+		last = now
+	if list.is_empty(): return
+	list.sort()
+	print("  %-9s %d pictures in %.1f s: middle %.1f ms, 99 of 100 below %.1f, longest %.0f, %d stops" % [what, list.size(), (last - from) / 1e6, list[list.size() / 2], list[int(list.size() * 0.99)], list.back(), stops.size()])
+	for x: String in stops: print("            ", x)
+
+
+func _pipelines() -> int:
+	var n := 0
+	for m: int in [Performance.PIPELINE_COMPILATIONS_CANVAS, Performance.PIPELINE_COMPILATIONS_MESH, Performance.PIPELINE_COMPILATIONS_SURFACE, Performance.PIPELINE_COMPILATIONS_DRAW, Performance.PIPELINE_COMPILATIONS_SPECIALIZATION]: n += int(Performance.get_monitor(m))
+	return n
 
 
 # --- the soft air ---
@@ -248,3 +271,75 @@ func _air() -> void:
 	expect(cat.rescues == 0, "nobody had to rescue the cat")
 	await home()
 	expect(cat.light_bones == 0.0, "in the house it falls like a cat again")
+
+
+# --- what was weak ---
+
+func _joint() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await there([&"spire", &"vinyl"])
+	await TexBaker.finish()
+	var cat := _cat()
+	var list: Array[Image] = []
+	for z: float in [2.2, 2.35]:
+		cat.teleport(Vector3(33.0, 3.23, z), -PI * 0.5)
+		await secs(0.8)
+		print("  the cat at the edge of the atlas: %s" % cat.global_position)
+		for v: Array in [[Vector3(-1.0, 0.35, 0.9), 45.0], [Vector3(0.2, 0.25, 1.2), 45.0]]:
+			look(cat.global_position + v[0], cat.global_position + Vector3.UP * 0.10, v[1])
+			await wait(25)
+			list.append(await picture(640))
+	paste("under/joint_atlas", list, 2)
+	cat.teleport(Vector3(30.0, 1.1, 21.6), PI)
+	var coins: Array = under.part(&"vinyl").coins.find_children("*", "MultiMeshInstance3D", true, false)
+	list.clear()
+	for bright: float in [1.0, 0.7, 0.5]:
+		for c: MultiMeshInstance3D in coins: (c.multimesh.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("bright", bright)
+		for v: Array in [[Vector3(30.6, 1.15, 21.0), Vector3(31.6, 0.65, 19.3)], [Vector3(27.5, 1.6, 22.0), Vector3(33.0, 0.7, 18.6)]]:
+			look(v[0], v[1], 55.0)
+			await wait(25)
+			list.append(await picture(640))
+	paste("under/joint_coins", list, 2)
+	list.clear()
+	for rainbow: float in [1.0, 2.0, 3.5]:
+		for p: Node3D in under.part(&"vinyl").records:
+			for m: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
+				var mat := m.mesh.surface_get_material(0) as ShaderMaterial
+				if mat and mat.shader.resource_path.ends_with("vinyl.gdshader"): mat.set_shader_parameter("rainbow", rainbow)
+		for v: Array in [[Vector3(25.2, 1.5, 11.0), Vector3(29.0, 1.1, 15.0)], [Vector3(28.0, 1.35, 17.6), Vector3(29.4, 1.1, 14.0)]]:
+			look(v[0], v[1], 58.0)
+			await wait(25)
+			list.append(await picture(640))
+	paste("under/joint_grooves", list, 2)
+
+
+## Each piece of a tick of the records by itself, on their usual paths.
+func _tick() -> void:
+	await there()
+	var v: Node = under.part(&"vinyl")
+	var cat := _cat()
+	cat.teleport(v.records[0].global_position + Vector3(3.0, 0.03, 0.0))
+	await secs(1.0)
+	var most := {}
+	var sum := {}
+	var measure := func(what: String, work: Callable) -> void:
+		var t0 := Time.get_ticks_usec()
+		work.call()
+		var us := Time.get_ticks_usec() - t0
+		most[what] = maxi(most.get(what, 0), us)
+		sum[what] = int(sum.get(what, 0)) + us
+	var whole := []
+	const N := 240
+	for i in N:
+		await get_tree().physics_frame
+		whole.append(v.cost_usec)
+		for p: Node3D in v.records:
+			measure.call("find", p._find)
+			measure.call("carry", p.carry.bind(0.0001))
+		measure.call("dancer", v.dancer._physics_process.bind(0.0001))
+		measure.call("coins", v.coins._physics_process.bind(0.0001))
+		for a: Node3D in v.arms: measure.call("arm", a.tick.bind(0.0001))
+	whole.sort()
+	print("  the whole tick of the part: middle %d, longest %s microseconds, %d loose things" % [whole[N / 2], whole.slice(-6), Props.all.size()])
+	for k: String in most: print("  %-8s %5d in the middle, longest %d" % [k, sum[k] / N, most[k]])
+	expect(whole[N - 3] < 900, "no tick of the records is long: %d microseconds" % whole[N - 3])

@@ -47,6 +47,7 @@ var _parts := {}                               ## id -> node, also those that ar
 var _order: Array[StringName] = []
 var _kept := {}
 var _known := false
+var _listed := false                           ## all parts are read and stand in their order
 var _building := false
 var _in_a_hurry := false
 var _since := 0
@@ -115,17 +116,20 @@ func unpack(d: Dictionary) -> void:
 
 # --- building ---
 
-## Finds the parts and tells them that the game has begun. One in each picture, so that nobody waits.
+## Finds the parts and tells them that the game has begun. They are read on another core, one after the other: read here they were seven stops of 0.1 to 1 s, right when the game begins.
 func know_parts() -> void:
-	if _known: return
+	if _known:
+		if not _listed: await _all_known
+		return
 	_known = true
 	var ids: Array[StringName] = []
 	for f in ResourceLoader.list_directory(PARTS):
 		if f.ends_with(".gd"): ids.append(StringName(f.get_basename()))
 	for id in ids:
 		if not only.is_empty() and not only.has(id): continue
-		await get_tree().process_frame
-		var script := load(PARTS + id + ".gd") as GDScript
+		var read: Array[Resource] = []
+		await aside(func() -> void: read.append(load(PARTS + id + ".gd")))
+		var script := read[0] as GDScript
 		if script == null or not script.can_instantiate():
 			push_error("The part %s of the Under cannot be read" % id)
 			continue
@@ -139,6 +143,7 @@ func know_parts() -> void:
 		var x := _rank(a)
 		var y := _rank(b)
 		return x < y or x == y and String(a) < String(b))
+	_listed = true
 	_all_known.emit()
 signal _all_known()
 
@@ -156,7 +161,7 @@ func build(hurry := false) -> void:
 	_building = true
 	_since = Time.get_ticks_usec()
 	if not _known: await know_parts()
-	elif _order.size() < _parts.size() or not is_node_ready(): await _all_known
+	elif not _listed: await _all_known
 	air = _extra("air", place)
 	await _build_one(&"air", air)
 	shell = _extra("shell", place)

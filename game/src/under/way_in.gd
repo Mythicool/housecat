@@ -14,7 +14,7 @@ const NEAR := 0.27                             ## the cat is so far beside the m
 const PUSH := 0.25                             ## seconds of walking on until it flows
 const FAT := 0.12                              ## a longer thing in the mouth stays in the house
 const DIVE := 0.46
-const SOON := 2.0                              ## seconds after the player has got the cat, in any room: then the place begins to be built, a little in each picture
+const SOON := 2.0                              ## seconds after the start, in the title or in any room: then the place begins to be built, a little in each picture
 const SLEEVE := Vector3(20.42, 4.08, 0.0)      ## it comes out of the giant sleeve here
 const ROLL := 20.55                            ## x where the velvet begins below the opening. It has a body from there on
 const STOP_AT := 23.62                         ## from here on it is on its own paws, and the rest of the speed runs out on the cushion
@@ -48,7 +48,7 @@ var _tock := 0.0
 var _purr := 0
 var _wait := 0.0
 var _began := false
-var _had := 0.0                                ## seconds that the player has had the cat
+var _runs := 0.0                               ## seconds that the game has been running
 
 
 func _ready() -> void:
@@ -113,15 +113,15 @@ func _shine(share := 1.0) -> void:
 
 func _physics_process(dt: float) -> void:
 	var under := get_parent()
+	if not _began and World.is_booted and World.state in [&"title", &"playing"]:
+		_runs += dt
+		if _runs > SOON:
+			_began = true
+			under.build()
 	if under.inside or under.is_travelling or World.state != &"playing" or World.cat == null: return
 	var t0 := Time.get_ticks_usec()
 	var cat := World.cat as Cat
 	var off := cat.global_position - LIP
-	if not _began and World.is_booted and cat.listening():
-		_had += dt
-		if _had > SOON:
-			_began = true
-			under.build()
 	if absf(off.x) > 1.6 or absf(off.z) > 1.9 or off.y > 0.4:
 		if _purr: _hush()
 	else:
