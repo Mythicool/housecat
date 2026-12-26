@@ -20,3 +20,21 @@ TEST `t_under_look`, parts `giant shell air cost`: every kind of a list of 40 gi
 DONE WHEN three pictures (overlook, floor, from above) would pass as photographs of a huge model, Gemini has judged them once and you have repaired the biggest fault, and the others can write `Giant.stand(...)`.
 
 ## STATE
+26 December, 11:45. Built and committed: `9c13e79` (giant things), `d1c8d64` (hall, light), `a5cd964` (bricks, tweed, tests). All in the test `t_under_look`, parts `giant stands shell air cost film`.
+
+**For the next builders**
+- `Giant.stand / into / loose / thing / block` as in the contracts. `Giant.old("oak", tint, grain, {"dust": 0.8, "worn": 0.5, "grime": 0.6})` gives any material of `Mats` the look of the place: use it for all your own Kit shapes. A plain `"oak"` gets only the simple light of the cat's place, not the strips of sun on the floor.
+- An own shader: `#include "res://shaders/under/cave.gdshaderinc"`, then `IRRADIANCE = vec4(cave_light(world_place, world_normal), 1.0)` and `RADIANCE = vec4(cave_mirror(world_place, mirrored_look, roughness), 1.0)`. Call `Close.need_cracks()` before you load it, `Close.give_maps(m)` gives it lint and scratches (`close_map`, `close_relief`). Examples: `stone`, `tweed`, `floor`.
+- `Giant.loose` is a Prop in `World.props`, `parent` counts only for its place. It never breaks and falls with 0.4 of the weight.
+- Making a new form (kind + size + options) costs up to 40 ms, the same again nearly nothing. For many small ones take one size and scale the Transform3D of `into`.
+- `air.cracks`: 0 above the crown of the spire, 1 dunes, 2 records, 3 a short one that shines on the overlook. Strips lie on the floor 8.2 m further west and 12.9 m further south. If you move a crack: `LINES` in `air.gd` and `CAVE_CRACK` in `cave.gdshaderinc` (the part `air` compares them).
+- Beams lie at x 21 27 33 39 45 51, under side y 21.4. The lamp `overlook` has one of the four shadows.
+
+**Decisions**
+- Light, way (A): `gi_on` stays 1, `gi_far` is a neutral texture, `sky_*` follow the cat. The coat looks as upstairs. Old things and the hall work out their light for each pixel.
+- `light_angular_distance` of the sun must stay 0. With a size Godot let the sun through the boards over half of the floor.
+- `close.gd` reads the text of the old shaders when the game runs and adds a layer behind `fragment()`. When Codex improves a shader, the giant thing improves too. If it no longer finds `fragment()`, the thing keeps the old material and a warning appears.
+- Only ten kinds get more corners (`FINE` in `giant.gd`): the builders of the others count points, and more corners made errors in vase and toy mouse.
+- Not covered: Gemini could not judge the pictures (its allowance is used up until about 15:00). I judged them myself.
+
+**Weak**: the hall is dark in the north-east corner on purpose, but may need a lamp of T3. In the camera of the game one sees the lower part of the shafts only: T12 could lift the look for a second on arrival. The ends of the bolster cords. The cable on the south wall is hardly seen. `9c13e79` also took in `way_gap.gdshader` of T0a, because I named the whole folder; nothing is lost.
