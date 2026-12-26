@@ -156,11 +156,29 @@ static func _root_drift(k: Kit, m: Material, axis: PackedFloat32Array, root: Vec
 
 func _fence(axis: PackedFloat32Array) -> void:
 	var k := Kit.new()
-	var oak := mat(&"oak", Color(0.67, 0.67, 0.66), 0.16)
-	k.extrude([[-0.045, 0.0], [0.045, 0.0], [0.045, 1.02], [0.0, 1.10], [-0.045, 1.02]], 0.024, Kit.HERE, oak, 0.003, true)
+	var oak := mat(&"oak", Color(0.65, 0.68, 0.73), 0.16)
+	oak.set_shader_parameter("fence_oak", true)
+	# Set out the two cut nails from the rail line. The extra buried wood
+	# takes up the uneven snow between posts without moving the nail holes.
+	k.extrude([[-0.045, -0.079], [0.045, -0.079], [0.045, 1.02], [0.0, 1.10], [-0.045, 1.02]], 0.024, Kit.HERE, oak, 0.003, true)
 	var stock: Kit.Buf = k._bufs[oak]
+	var faces := PackedVector3Array()
+	for t in stock.tri:
+		if stock.v[int(t.x)].y > 0.0 or stock.v[int(t.y)].y > 0.0 or stock.v[int(t.z)].y > 0.0:
+			faces.append(t)
+	stock.tri = faces
 	for i in stock.v.size():
-		if stock.v[i].y < 0.05: stock.c[i] = Color("c8c5c0")
+		var v := stock.v[i]
+		if v.y < 0.05: stock.c[i] = Color("9ba4b0")
+		elif absf(v.x) > 0.043: stock.c[i] = Color("f0f2ff")
+		else: stock.c[i] = Color("e2e6ed")
+	# Fence oak uses vertex alpha to distinguish cut nails (00), forged
+	# hardware (66) and timber (ff) without an extra surface.
+	k.tint = Color("444d6300")
+	for y: float in [0.344, 0.862]:
+		var x := 0.005 if y > 0.5 else -0.003
+		k.quad(Vector3(x - 0.005, y + 0.004, 0.0123), Vector3(x + 0.004, y + 0.006, 0.0123),
+				Vector3(x + 0.006, y - 0.004, 0.0131), Vector3(x - 0.004, y - 0.005, 0.0131), oak)
 	# Separate the two instanced surfaces so the wind can strip some caps
 	# entirely. The boards, caps and rail assembly still take three draws.
 	var boards := Kit.spread(self, "Fence", k.mesh(), []).multimesh
@@ -168,7 +186,8 @@ func _fence(axis: PackedFloat32Array) -> void:
 	boards.instance_count = 2 * (int(FENCE.size.x / PICKET_PITCH) + int(FENCE.size.y / PICKET_PITCH))
 	var caps := []
 	var rails := Kit.new()
-	var wood := mat(&"oak", Color(0.56, 0.56, 0.56), 1.0)
+	var wood := mat(&"oak", Color(0.54, 0.57, 0.62), 1.0)
+	wood.set_shader_parameter("fence_oak", true)
 	var wear := RandomNumberGenerator.new()
 	wear.seed = 614
 	var nw := Vector3(FENCE.position.x, 0, FENCE.position.y)
@@ -188,26 +207,28 @@ func _fence(axis: PackedFloat32Array) -> void:
 			p.y = _snow_level(axis, p)
 			q.y = _snow_level(axis, q)
 			rails.frame = Transform3D(facing, p)
-			_fence_bay(rails, wood, p.distance_to(q), q.y - p.y)
+			_fence_bay(rails, wood, p.distance_to(q), q.y - p.y, -0.009)
 			# Distribute the original board count between posts, leaving
 			# clearance on each end even when the stock leans a little.
 			var count := roundi(n * (j + 1.0) / m) - roundi(n * j / float(m))
 			for i in count:
 				var base := p.lerp(q, (i + 1.0) / (count + 1.0))
 				var top := base.y + 1.04 + wear.randf_range(-0.016, 0.016)
-				base.y = _snow_level(axis, base) - 0.065
+				base.y -= 0.065
 				# One draw from the shared stream per picket, as before.
 				var lean := _rng.randf_range(-0.03, 0.03) * 0.53
 				var size := Vector3(wear.randf_range(0.96, 1.04), (top - base.y) / 1.10, 1.0)
 				var basis := facing * Basis(Vector3.BACK, lean)
-				if wear.randf() < 0.5: basis *= Basis(Vector3.UP, PI)
+				var reverse := wear.randf() < 0.5
 				var board := Transform3D(basis.scaled_local(size), base)
 				boards.set_instance_transform(index, board)
-				boards.set_instance_color(index, Color("d8d6cf").lerp(Color.WHITE, wear.randf()))
+				var tone := Color("dadadd").lerp(Color.WHITE, wear.randf())
+				boards.set_instance_color(index, tone * (Color("e7edf9") if reverse else Color("fff7ea")))
 				var cover := clampf(0.54 + sin(index * 0.61) * 0.29 + wear.randf_range(-0.45, 0.45), 0.0, 1.0)
 				if cover > 0.22:
 					var extent := 0.52 + cover * 0.54
 					var pad := Basis.from_scale(Vector3(extent, extent, 0.73 + 0.36 * cover))
+					if reverse: pad = Basis(Vector3.UP, PI) * pad
 					caps.append(board * Transform3D(pad, Vector3.UP * 1.10))
 				index += 1
 	Kit.spread(self, "PicketSnow", _picket_snow(), caps)
@@ -238,32 +259,69 @@ static func _picket_snow() -> Mesh:
 	return k.mesh()
 
 
-## Each bay owns its starting post, including at the four corners. The rails
-## meet the inside faces of the pickets and run into both post mortises.
-static func _fence_bay(k: Kit, wood: Material, length: float, rise: float) -> void:
-	k.box(Vector3(0.128, 1.19, 0.128), Vector3(0, 0.46, 0), wood, 0.0)
-	# A narrow collar casts a dark line under the chamfered cap.
-	k.tint = Color("ad9f91")
-	k.box(Vector3(0.138, 0.018, 0.138), Vector3(0, 1.056, 0), wood, 0.0)
+## Keep the arrises continuous past the rails. A damp band at the snow
+## line fades into the finish at the shoulder of the post.
+static func _post_stock(k: Kit, wood: Material, base: Vector3, radius: float, top: float, foot: float, colour: Color) -> void:
+	var r := radius
+	var a := r - 0.005
+	var outline := PackedVector2Array([Vector2(0, -r), Vector2(a, -r), Vector2(r, -a),
+			Vector2(r, a), Vector2(a, r), Vector2(-a, r), Vector2(-r, a), Vector2(-r, -a),
+			Vector2(-a, -r), Vector2(0, -r)])
+	k.tint = colour
+	k.sheet(2, 9, func(u: float, v: float) -> Vector3:
+		var p := outline[roundi(v * 9)]
+		var y := top if u == 0.0 else (foot if u == 1.0 else 0.18)
+		return Vector3(p.x, y, p.y), base, wood, Vector2(top - foot, 8.0 * r))
+	var buf: Kit.Buf = k._bufs[wood]
+	for i in range(buf.c.size() - 30, buf.c.size(), 3):
+		buf.uv[i + 1].x += (top + foot) * 0.5 - 0.18
+		buf.c[i + 1] = colour * Color("e6e7e9")
+		buf.c[i + 2] = colour * Color("798393")
+
+
+## Each bay owns its starting post, including at the four corners. Side
+## fences beside the porch have their pickets offset outwards by 12 mm.
+static func _fence_bay(k: Kit, wood: Material, length: float, rise: float, back := 0.002) -> void:
+	var phase := k.frame.origin.x * 3.73 + k.frame.origin.z * 5.43
+	_post_stock(k, wood, Vector3.ZERO, 0.064, 1.053, -0.135, Color.WHITE)
+	# The cap is rebated into a narrow neck. Water drips off the skirt.
+	var rim := [Vector3(-0.064, 0, 0.064), Vector3(0.064, 0, 0.064),
+			Vector3(0.064, 0, -0.064), Vector3(-0.064, 0, -0.064)]
+	k.tint = Color("f1ebe6")
+	k.trim([[-0.006, 1.042], [0.005, 1.047], [0.005, 1.061], [0.013, 1.066],
+			[0.013, 1.101], [0.007, 1.107]], rim, Vector3.UP, wood, true, 0.0)
+	var buf: Kit.Buf = k._bufs[wood]
+	for j in range(buf.v.size() - 48, buf.v.size(), 12):
+		for i in 6: buf.c[j + i] = Color("aa9f9a")
 	k.tint = Color.WHITE
-	var crown := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 1.085, 0))
-	k.extrude(Kit.round_rect(0.154, 0.154, 0.008, 1), 0.044, crown, wood, 0.005)
+	k.quad(Vector3(-0.071, 1.107, -0.071), Vector3(0.071, 1.107, -0.071),
+			Vector3(0.071, 1.107, 0.071), Vector3(-0.071, 1.107, 0.071), wood)
 	k.sheet(4, 4, func(u: float, v: float) -> Vector3:
 		var x := u * 2.0 - 1.0
 		var z := v * 2.0 - 1.0
-		var drift := (1.0 - x * x) * (1.0 - z * z) * (1.0 + 0.32 * x - 0.17 * z)
-		return Vector3(x * 0.072, 1.102 + 0.034 * drift, z * 0.072), Kit.HERE, wood)
+		var drift := pow((1.0 - x * x) * (1.0 - z * z), 0.64)
+		drift *= 1.0 + 0.38 * x * sin(phase) + 0.22 * z * cos(phase * 0.7)
+		return Vector3(x * (0.071 - 0.004 * z * z), 1.102 + (0.036 + 0.007 * cos(phase)) * drift,
+				z * (0.071 - 0.004 * x * x)), Kit.HERE, wood)
 	var pitch := Basis(Vector3.BACK, asin(rise / length))
 	for h: float in [0.28, 0.80]:
-		var at := Transform3D(pitch, pitch.x * length * 0.5 + Vector3(0, h, -0.032))
-		k.box(Vector3(length, 0.082, 0.048), at, wood, 0.0)
-		k.sheet(5, 2, func(u: float, v: float) -> Vector3:
-			var dust := 0.012 + 0.005 * sin(11.0 * u + h * 7.0)
-			return Vector3((u - 0.5) * length, 0.039 + dust * sin(PI * v), (v - 0.5) * 0.047),
+		var at := Transform3D(pitch, pitch.x * length * 0.5 + Vector3(0, h, (back - 0.056) * 0.5))
+		k.box(Vector3(length, 0.082, 0.056 + back), at, wood, 0.0)
+		k.sheet(4, 2, func(u: float, v: float) -> Vector3:
+			var dust := 0.014 + 0.007 * sin(phase + 11.0 * u + h * 7.0)
+			return Vector3((u - 0.5) * length, 0.038 + dust * sin(PI * v), (v - 0.5) * (0.055 + back)),
 			at, wood)
-		k.tint = Color("55555b")
-		k.tube([Vector3(0, h, -0.060), Vector3(0, h, -0.068), Vector3(0, h, -0.070)],
-				[0.015, 0.014, 0.0], Kit.HERE, wood, false, 0, 6)
+		# Folded iron strap and a square washer behind the through bolt.
+		k.tint = Color("6a748466")
+		k.trim([[-0.002, -0.021], [0.004, -0.021], [0.004, 0.021], [-0.002, 0.021]],
+				[Vector3(0.064, h, -0.034), Vector3(0.064, h, -0.064),
+				Vector3(-0.064, h, -0.064), Vector3(-0.064, h, -0.034)], Vector3.UP, wood, false, 0.0)
+		k.tint = Color("3a3c4566")
+		k.quad(Vector3(0, h + 0.019, -0.069), Vector3(-0.019, h, -0.069),
+				Vector3(0, h - 0.019, -0.069), Vector3(0.019, h, -0.069), wood)
+		k.tint = Color("96908766")
+		k.lathe([[0.011, -0.002], [0.011, 0.005], [0, 0.006]],
+				Kit.put(0, h, -0.068, 0, -90), wood, 0.0, 6)
 		k.tint = Color.WHITE
 
 
@@ -1203,6 +1261,8 @@ static func _front_walk(k: Kit, axis: PackedFloat32Array, gate: Vector2, accent:
 			var buf: Kit.Buf = k._bufs[paint]
 			var first := buf.c.size() - colours.size()
 			for j in colours.size(): buf.c[first + j] = colours[j]
+	var receiver := Vector3.ZERO
+	var latch_y := 0.0
 	for side: float in [-1.0, 1.0]:
 		var a := Vector3(gate.x + side * GATE_POST, 0, gate.y)
 		var b := a + Vector3(side * GATE_RAIL.x, 0, GATE_RAIL.y)
@@ -1211,7 +1271,10 @@ static func _front_walk(k: Kit, axis: PackedFloat32Array, gate: Vector2, accent:
 		_gate_wing(k, a, b, side, accent, white, snow, paint)
 		if side == signf(gate.x):
 			_letterbox(k, a, gate.x, snow, paint)
-			_open_gate(k, axis, a, side, accent, white, paint)
+			latch_y = _open_gate(k, axis, a, side, accent, white, paint)
+		else:
+			receiver = a
+	_gate_catch(k, receiver, signf(gate.x), latch_y, paint)
 
 
 ## An enamel door in a rolled frame with a hinged brass rain flap.
@@ -1243,20 +1306,41 @@ static func _letterbox(k: Kit, a: Vector3, offset: float, snow: Material, paint:
 
 ## Hang the gate folded back into its own lot, clear of the approach
 ## and its snow banks. Choose the higher end to clear the slope.
-static func _open_gate(k: Kit, axis: PackedFloat32Array, a: Vector3, side: float, accent: Color, white: Material, paint: Material) -> void:
+static func _open_gate(k: Kit, axis: PackedFloat32Array, a: Vector3, side: float, accent: Color, white: Material, paint: Material) -> float:
 	var f := k.frame
 	var hinge := a + Vector3(-side * 0.093, 0, -0.110)
 	var yaw := Basis(Vector3.UP, PI * 0.5 - side * (0.58 + 0.09 * sin(a.z * 3.9)))
 	var tip := hinge + yaw.x * 1.49
 	var lift := maxf(0.0, _snow_level(axis, f * tip) - f.origin.y - a.y)
-	k.frame = f * Transform3D(yaw, hinge + Vector3.UP * lift)
-	k.tint = accent
+	var swung := f * Transform3D(yaw, hinge + Vector3.UP * lift)
 	for y: float in [0.23, 0.71]:
+		# The fixed leaf hugs the arris of the post. Both leaves wrap
+		# the same pin, even where the gate has to clear an uphill bank.
+		k.frame = f
+		k.tint = Color("363c40")
+		k.box(Vector3(0.013, 0.135, 0.136), a + Vector3(-side * 0.099, y + lift, -0.035), paint, 0.0)
+		k.tint = Color("85755e")
+		for dy: float in [-0.039, 0.039]:
+			k.lathe([[0.009, -0.001], [0.007, 0.003], [0, 0.0035]],
+					Kit.put(a.x - side * 0.105, a.y + lift + y + dy, a.z + 0.010, 0, 0, 90 * side), paint, 0.0, 6)
+		k.frame = swung
+		k.tint = accent
 		k.box(Vector3(1.47, 0.10, 0.060), Vector3(0.765, y, 0), paint, 0.0)
 		k.tint = Color("31383b")
-		k.box(Vector3(0.25, 0.047, 0.028), Vector3(0.109, y, -side * 0.034), paint, 0.0)
-		k.lathe([[0.028, -0.07], [0.028, 0.065], [0, 0.072]], Vector3(0, y, 0), paint, 0.0, 6)
-		k.tint = accent
+		var heel := Vector3(0, y, -side * 0.025)
+		k.trim([[0.009, -0.029], [0.176, -0.019], [0.225, -0.019], [0.246, 0],
+				[0.225, 0.019], [0.176, 0.019], [0.009, 0.029]],
+				[heel + Vector3.BACK * 0.016, heel - Vector3.BACK * 0.016], Vector3.UP, paint, false, 0.0)
+		k.tint = Color("505659")
+		k.lathe([[0, -0.069], [0.023, -0.069], [0.023, -0.034], [0.027, -0.030],
+				[0.027, 0.030], [0.023, 0.034], [0.023, 0.067], [0, 0.071]],
+				Vector3(0, y, 0), paint, 0.0, 7)
+		k.tint = Color("837663")
+		for x: float in [0.067, 0.212]:
+			k.lathe([[0.008, -0.001], [0.006, 0.003], [0, 0.0035]],
+					Kit.put(x, y, -side * 0.041, 0, -90 * side), paint, 0.0, 6)
+		k.lathe([[0.011, 0], [0.011, 0.009], [0, 0.012]], Vector3(0, y + 0.068, 0), paint, 0.0, 7)
+	k.tint = accent
 	k.box(Vector3(1.47, 0.070, 0.04), Kit.put(0.768, 0.470, 0, 0, 0, 18.2), paint, 0.0)
 	k.tint = Color.WHITE
 	for j in 9:
@@ -1266,15 +1350,68 @@ static func _open_gate(k: Kit, axis: PackedFloat32Array, a: Vector3, side: float
 	k.box(Vector3(0.173, 0.037, 0.034), Vector3(1.44, 0.704, side * 0.083), paint, 0.0)
 	k.tint = Color.WHITE
 	k.frame = f
+	return a.y + lift + 0.704
+
+
+## Fit the keeper to the height of the bar on the open leaf. The two
+## ends of the path often sit on different levels.
+static func _gate_catch(k: Kit, a: Vector3, side: float, y: float, paint: Material) -> void:
+	var f := k.frame
+	k.frame = f * Transform3D(Basis.from_scale(Vector3(side, 1, 1)), Vector3(a.x, y, a.z))
+	k.tint = Color("424744")
+	k.box(Vector3(0.015, 0.183, 0.079), Vector3(0.100, 0, -0.053), paint, 0.0)
+	k.tint = Color("30383b")
+	k.extrude([[0.048, -0.041], [0.206, -0.041], [0.226, -0.020], [0.226, 0.016],
+			[0.212, 0.004], [0.208, -0.019], [0.109, -0.019], [0.098, 0.037], [0.048, 0.037]],
+			0.030, Kit.put(0.117, 0, 0, 90), paint, 0.002)
+	# The brass tongue falls onto the sloping end of the keeper.
+	k.tint = Color("906e45")
+	k.extrude([[0.083, 0.030], [0.173, 0.021], [0.199, 0.017], [0.215, 0.006],
+			[0.223, 0.014], [0.199, 0.034], [0.098, 0.050], [0.084, 0.047]],
+			0.016, Kit.put(0.122, 0, 0, 90), paint, 0.0018)
+	k.tint = Color("be9b65")
+	for dy: float in [-0.063, 0.063]:
+		k.lathe([[0.009, -0.001], [0.007, 0.003], [0, 0.004]],
+				Kit.put(0.107, dy, -0.051, 0, 0, -90), paint, 0.0, 6)
+	k.lathe([[0.012, -0.006], [0.012, 0.004], [0, 0.006]],
+			Kit.put(0.131, 0.039, -0.093, 0, 0, -90), paint, 0.0, 8)
+	k.tint = Color.WHITE
+	k.frame = f
 
 
 ## The rim of the snow feathers into the cap instead of overhanging it.
 static func _gate_drift(k: Kit, at: Vector3, width: float, depth: float, snow: Material) -> void:
-	k.sheet(4, 4, func(u: float, v: float) -> Vector3:
+	var crown := width < 0.25
+	k.sheet(6 if crown else 4, 4, func(u: float, v: float) -> Vector3:
 		var x := u * 2.0 - 1.0
 		var z := v * 2.0 - 1.0
 		var h := pow((1.0 - x * x) * (1.0 - z * z), 0.68) * (1.0 + 0.19 * x - 0.13 * z)
+		if crown:
+			h *= 0.86 + 0.22 * x * sin(at.x * 4.1) + 0.10 * sin(z * 4.8 + x)
+			x *= 1.0 - z * z * 0.18
+			z *= 1.0 - x * x * 0.20
 		return Vector3(x * width * 0.47, -0.004 + 0.054 * h, z * depth * 0.47), at, snow)
+
+
+static func _gate_post(k: Kit, a: Vector3, accent: Color, paint: Material) -> void:
+	_post_stock(k, paint, a, 0.095, 1.040, -0.18, accent)
+	var corners := [a + Vector3(-0.095, 0, 0.095), a + Vector3(0.095, 0, 0.095),
+			a + Vector3(0.095, 0, -0.095), a + Vector3(-0.095, 0, -0.095)]
+	# Wide drip shoulder over the tarred foot, just below the lower hinge.
+	k.tint = accent.darkened(0.23)
+	k.trim([[0.010, -0.110], [0.010, 0.133], [0.018, 0.141], [0.018, 0.165],
+			[0.014, 0.174], [-0.006, 0.191]], corners, Vector3.UP, paint, true, 0.0)
+	# One turned profile for the painted neck and the overhanging white cap.
+	k.tint = Color("eee9db")
+	k.trim([[-0.006, 1.010], [0.010, 1.020], [0.010, 1.040], [0.022, 1.047],
+			[0.028, 1.054], [0.028, 1.068], [0.022, 1.074], [0.028, 1.080],
+			[0.028, 1.105], [0.015, 1.125]], corners, Vector3.UP, paint, true, 0.0)
+	var buf: Kit.Buf = k._bufs[paint]
+	for j in range(buf.c.size() - 80, buf.c.size(), 20):
+		for i in 6: buf.c[j + i] = accent.darkened(0.16)
+		for i in range(12, 14): buf.c[j + i] = Color("bab6a9")
+	k.quad(a + Vector3(-0.110, 1.125, -0.110), a + Vector3(0.110, 1.125, -0.110),
+			a + Vector3(0.110, 1.125, 0.110), a + Vector3(-0.110, 1.125, 0.110), paint)
 
 
 static func _gate_wing(k: Kit, a: Vector3, b: Vector3, side: float, accent: Color, white: Material, snow: Material, paint: Material) -> void:
@@ -1282,17 +1419,11 @@ static func _gate_wing(k: Kit, a: Vector3, b: Vector3, side: float, accent: Colo
 	var d := (b - a) * side
 	var yaw := Basis(Vector3.UP, atan2(-d.z, d.x))
 	var slope := yaw * Basis(Vector3.BACK, asin(d.y / d.length()))
-	k.tint = accent
-	k.box(Vector3(0.19, 1.27, 0.19), a + Vector3.UP * 0.455, paint, 0.0)
-	k.box(Vector3(0.15, 1.04, 0.15), b + Vector3.UP * 0.34, paint, 0.0)
+	_gate_post(k, a, accent, paint)
+	_post_stock(k, paint, b, 0.075, 0.86, -0.18, accent)
 	for y: float in [0.24, 0.66]:
 		k.box(Vector3(d.length(), 0.095, 0.085), Transform3D(slope, (a + b) * 0.5 + Vector3.UP * y), paint, 0.0)
-	k.tint = accent.darkened(0.24)
-	k.box(Vector3(0.211, 0.267, 0.211), a + Vector3.UP * 0.046, paint, 0.0)
-	k.box(Vector3(0.226, 0.034, 0.226), a + Vector3.UP * 0.174, paint, 0.0)
-	k.box(Vector3(0.215, 0.036, 0.215), a + Vector3.UP * 1.046, paint, 0.0)
 	k.tint = Color.WHITE
-	k.extrude(Kit.round_rect(0.245, 0.245, 0.0), 0.070, Kit.put(a.x, a.y + 1.09, a.z, 0, -90), white, 0.010)
 	k.box(Vector3(0.195, 0.054, 0.195), b + Vector3.UP * 0.869, white, 0.0)
 	_gate_drift(k, a + Vector3.UP * 1.125, 0.23, 0.23, snow)
 	_gate_drift(k, b + Vector3.UP * 0.896, 0.19, 0.19, snow)
@@ -1301,8 +1432,15 @@ static func _gate_wing(k: Kit, a: Vector3, b: Vector3, side: float, accent: Colo
 		var h := 0.82 - 0.105 * sin(PI * t)
 		var at := a.lerp(b, t) + yaw * Vector3(0, 0.10, 0.06)
 		k.tint = Color("ebe8df").lerp(Color.WHITE, 0.5 + 0.45 * sin(j * 7.9))
-		k.extrude([[-0.0625, 0], [0.0625, 0], [0.0625, h - 0.070], [0, h], [-0.0625, h - 0.070]],
-				0.055, Transform3D(yaw, at), white, 0.003, true)
+		# Plain sawn pale with a narrow flat on its point. Reserve the
+		# small radii and extra facets for hardware at the gate opening.
+		var front := at + yaw.z * 0.0275
+		var rear := at - yaw.z * 0.0275
+		var across := yaw.x * 0.0625
+		k.trim([[0.0625, 0], [0.0625, h - 0.070], [0.004, h - 0.004],
+				[-0.004, h - 0.004], [-0.0625, h - 0.070], [-0.0625, 0]],
+				[front, rear], Vector3.UP, white, false, 0.0)
+		k.quad(front - across, front + across, rear + across, rear - across, white)
 	k.tint = Color.WHITE
 
 

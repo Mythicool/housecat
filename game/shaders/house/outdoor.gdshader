@@ -13,6 +13,7 @@ uniform float gain = 0.0;
 uniform float snow = 1.0;           // how much snow lies on it
 uniform float boards = 0.0;         // height of the wall boards in metres, 0 = none
 uniform bool tree_bark = false;
+uniform bool fence_oak = false;
 uniform float ground = 0.0;         // 1: this is the snow cover itself, with footprints of wind and glitter
 uniform vec4 fence_bounds;           // centre and half extents in the snow plane
 uniform vec4 fence_counts;           // pickets along x and z, then spans along x and z
@@ -142,6 +143,9 @@ vec3 shrub_colour(vec3 base, vec2 uv, float variation) {
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize(mat3(MODEL_MATRIX) * NORMAL);
+	// The garden shares one picket mesh. Start a different cut of oak
+	// on every board without changing either its grain direction or seed.
+	if (fence_oak && COLOR.a > 0.75) UV += tile * fract(vec2(0.75487767, 0.56984029) * float(INSTANCE_ID));
 	COLOR.rgb = mix(COLOR.rgb / 12.92, pow((COLOR.rgb + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), COLOR.rgb));
 }
 
@@ -149,7 +153,26 @@ void fragment() {
 	vec3 a = tint.rgb * COLOR.rgb;
 	float rough = 0.9;
 	float glint = 0.0;
-	if (gain > 0.0) {
+	// Alpha on this opaque oak mesh distinguishes forged metal from wood.
+	// The cut nail heads occupy a 10 mm square in the quad's own UVs.
+	bool iron = fence_oak && COLOR.a < 0.75;
+	if (iron) {
+		float patina = noise(vec2(wp.x + wp.z, wp.y) * 110.0);
+		a = COLOR.rgb * vec3(0.43, 0.48, 0.54) * (0.76 + 0.48 * patina);
+		rough = 0.47 + 0.16 * patina;
+		METALLIC = 0.42;
+		if (COLOR.a < 0.20) {
+			vec2 q = (UV - vec2(0.0047, 0.0051)) * 192.0;
+			float w = max(fwidth(q.x), fwidth(q.y));
+			float d = max(abs(q.x), abs(q.y));
+			float bevel = smoothstep(0.46 - w, 0.92 + w, d);
+			float fine = (1.0 - smoothstep(0.45, 1.05, w));
+			vec2 side = mix(vec2(q.x, 0.0), vec2(0.0, q.y), smoothstep(-0.14, 0.14, abs(q.y) - abs(q.x)));
+			NORMAL = normalize(NORMAL + (TANGENT * side.x + BINORMAL * side.y) * (fine * bevel * 1.3));
+			a = mix(vec3(0.101, 0.103, 0.121), vec3(0.041, 0.029, 0.021), bevel) * (0.81 + patina * 0.45);
+			rough = 0.38 + bevel * 0.27;
+		}
+	} else if (gain > 0.0) {
 		vec2 uv = UV / tile;
 		float mottling = 0.0;
 		if (tree_bark) {
@@ -172,6 +195,20 @@ void fragment() {
 		vec2 s = (r.xy * 2.0 - 1.0) / gain * (1.0 - 0.7 * ground);
 		NORMAL = normalize(NORMAL + TANGENT * s.x + BINORMAL * s.y);
 		rough = r.z;
+		if (fence_oak) {
+			// Sun-bleached fibres follow the long axis of the cut. The
+			// smaller streaks disappear before they can alias in the distance.
+			float value = dot(a, vec3(0.299, 0.587, 0.114));
+			float detail = 1.0 - smoothstep(0.001, 0.009, fwidth(UV.y));
+			float wear = 0.28;
+			if (detail > 0.0) {
+				float fibres = noise(UV * vec2(3.6, 171.0));
+				float wash = noise(UV * vec2(2.4, 19.0));
+				wear += detail * (0.32 * (fibres - 0.5) + 0.42 * (wash - 0.5));
+			}
+			a = mix(a, vec3(0.94, 0.99, 1.04) * (value * 1.16 + 0.013), clamp(wear, 0.0, 0.74));
+			rough = mix(rough, 0.86, 0.58);
+		}
 		if (ground > 0.5) {
 			// Only resolved crystals catch a sharp highlight. Fade their mask
 			// into the snow's satin finish before the specks become subpixel.

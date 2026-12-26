@@ -66,7 +66,7 @@ static func north(root: Node3D) -> void:
 		P.drawer(root, "Drawer%d" % i, f, _r(WALLS[3] + g, y[0], WALLS[4] - g, y[1]), FACE, P.SAGE, [_towels, _boxes, _cutlery][i], i == 2)
 	var mid: float = (WALLS[4] + WALLS[5]) * 0.5
 	P.drawer(root, "DrawerMid", f, _r(WALLS[4] + g, row[2], mid - g, row[3]), FACE, P.SAGE, _tools)
-	P.drawer(root, "DrawerRight", f, _r(mid + g, row[2], WALLS[5] - g, row[3]), FACE, P.SAGE, _tools)
+	P.drawer(root, "DrawerRight", f, _r(mid + g, row[2], WALLS[5] - g, row[3]), FACE, P.SAGE, _baking)
 	var middle := P.door(root, "DoorMid", f, _r(WALLS[4] + g, row[0], mid - g, row[1]), FACE, true, P.SAGE)
 	_wake([middle, P.door(root, "DoorRight", f, _r(mid + g, row[0], WALLS[5] - g, row[1]), FACE, false, P.SAGE)], boards[4])
 	P.ajar(middle, 0.035)                          # it never shuts properly
@@ -762,29 +762,287 @@ static func _mug(k: Kit, at: Vector3, c: Color) -> void:
 
 
 # --- drawers ---
+## The inner face of each side is 1 mm beyond the fill box, the outer face 15 mm.
+## Keep the runners against the outside of the moving box and inside its side play.
+static func _runners(k: Kit, b: AABB) -> void:
+	var line := b.position.y + 0.016
+	var edge := b.end.x + 0.015
+	for s: float in [-1, 1]:
+		k.box(Vector3(0.003, 0.020, 0.419), Vector3(s * (edge + 0.0015), line, -0.233),
+			P.m(k, &"brass", Color(0.86, 0.83, 0.76)), 0.0)
+		k.box(Vector3(0.004, 0.008, 0.394), Vector3(s * (edge + 0.003), line, -0.241),
+			P.m(k, &"brass", Color(0.53, 0.51, 0.48)), 0.0)
+		for z: float in [-0.422, -0.236, -0.057]:
+			var stud := Kit.put(s * (edge + 0.005), line, z, 0, 0, -90 * s)
+			k.lathe([[0.003,-0.0002], [0.0027,0.0008], [0,0.0008]], stud, P.brass(k), 0.0, 6)
+		# Exposed end grain of the finger joints at the front and back.
+		for z: float in [-0.0075, -0.4535]:
+			k.box(Vector3(0.011, 0.001, 0.012), Vector3(s * (edge - 0.012), b.end.y - 0.00035, z),
+				P.m(k, &"birch", Color(0.76, 0.68, 0.60)), 0.0)
+
+
+## Six fitted bays and a crosswise space for the long serving pieces. Each setting
+## is a pair of shallow nested stacks with the handles towards the pull.
 static func _cutlery(k: Kit, b: AABB) -> void:
-	var n := maxi(3, int(b.size.x / 0.085))
-	for i in range(1, n): P.board(k, Vector3(b.position.x + b.size.x * i / n - 0.003, b.position.y, b.position.z), Vector3(b.position.x + b.size.x * i / n + 0.003, b.position.y + 0.045, b.end.z), P.m(k, &"birch"), 0.0)
-	for i in n:
+	_runners(k, b)
+	var pitch := b.size.x / 6.0
+	var left := b.size.x > 0.53
+	var order := [1, 1, 2, 0, 3, 3] if left else [3, 0, 1, 2, 1, 3]
+	var y := b.position.y
+	var rail := -0.272
+	var lining := Color(0.39, 0.47, 0.39) if left else Color(0.37, 0.44, 0.47)
+	k.box(Vector3(b.size.x, 0.002, b.size.z), Vector3(0, y + 0.001, b.get_center().z),
+		P.m(k, &"painted_wood", lining), 0.0)
+	k.box(Vector3(b.size.x, 0.043, 0.007), Vector3(0, y + 0.0235, rail), P.m(k, &"birch"), 0.0007)
+	for i in range(1, 6):
+		var x := b.position.x + pitch * i
+		k.box(Vector3(0.006, 0.043, b.end.z - rail - 0.0035), Vector3(x, y + 0.0235, (rail + 0.0035 + b.end.z) * 0.5),
+			P.m(k, &"birch"), 0.0)
+		k.box(Vector3(0.0063, 0.0012, b.end.z - rail), Vector3(x, y + 0.0445, (rail + b.end.z) * 0.5),
+			P.m(k, &"birch", Color(0.89, 0.80, 0.71)), 0.0)
+	for i in 6:
+		var kind: int = order[i]
+		var middle := b.position.x + pitch * (i + 0.5)
 		for j in 4:
-			var p := Vector3(b.position.x + b.size.x * (i + 0.5) / n + (j - 1.5) * 0.008, b.position.y + 0.004 + j * 0.003, b.end.z - 0.03 - j * 0.004)
-			k.rod(p, p + Vector3(0.002 * j, 0, -0.13), [0.0045, 0.0022], P.m(k, &"chrome"), 2)
-			k.sphere(Vector3(0.011, 0.0025, 0.024), p + Vector3(0.002 * j, 0, -0.15), P.m(k, &"chrome"), 8)
+			var layer := j % 2
+			var bias := -1.0 if j < 2 else 1.0
+			var x := middle + bias * (0.0205 - layer * 0.0008)
+			var turn := bias * (0.12 + 0.14 * layer) + 0.24 * sin(float(i * 5 + j))
+			var z := b.end.z - 0.022 - 0.0035 * ((j - layer + i * 3) % 4) - 0.0018 * layer
+			var p := Kit.put(x, y + 0.002 + layer * (0.006 if kind == 2 else 0.0039), z, turn)
+			_flatware(k, p, kind, layer)
+	# Two longer tools lie across the back of the tray, with space to reach the handles.
+	for i in 2:
+		var s := 1.0 if i == 0 else -1.0
+		var p := Kit.put(s * 0.135, y + 0.002, rail - 0.044 - i * 0.079, s * 90)
+		_serving(k, p, i, left)
 
 
-static func _tools(k: Kit, b: AABB) -> void:
+## A pressed bowl. Flatten the heel and give the upper lip a narrow bright rim.
+static func _bowl(k: Kit, at: Transform3D, radius: float, deep: float, mat: Material, sides: int) -> void:
+	var oval := Transform3D(Basis.from_scale(Vector3(1, 1, 1.54)), Vector3.ZERO)
+	k.lathe([[0,0], [radius * 0.50,0], [radius,deep], [radius * 0.91,deep],
+		[radius * 0.41,deep * 0.29], [0,deep * 0.29]], at * oval, mat, 0.0, sides)
+
+
+## The forks keep open tine gaps, the two spoon sizes nest and the table knives
+## have two brass rivets set into dark, rubbed wooden scales.
+static func _flatware(k: Kit, p: Transform3D, kind: int, layer: int) -> void:
+	var metal := P.m(k, &"chrome", Color(0.86, 0.86, 0.83) if layer == 0 else Color(0.99, 0.98, 0.96))
+	if kind == 2:
+		var body := p * Kit.put(0, 0.003, 0) * P.FLAT
+		k.extrude([[-0.005,0], [0.007,0.002], [0.006,0.087], [-0.006,0.088], [-0.008,0.007]],
+			0.006, body, P.m(k, &"birch", Color(0.45, 0.29, 0.21)), 0.0008)
+		k.extrude([[-0.005,0.086], [0.005,0.086], [0.005,0.175], [0.004,0.190], [0.002,0.196],
+			[-0.001,0.198], [-0.005,0.198], [-0.009,0.193], [-0.011,0.117]], 0.0018, body, P.m(k, &"chrome"), 0.00045)
+		for v: float in [0.014, 0.072]:
+			k.lathe([[0.00195,0], [0,0]], p * Kit.put(0, 0.00608, -v), P.brass(k), 0.0, 8)
+		return
+	var length := 0.117 if kind == 3 else 0.145
+	var pitch := 0.0 if kind == 1 else 1.45
+	var stem := p * Kit.put(0, 0.00195, 0, 0, pitch) * P.FLAT
+	var flat := Transform3D(Basis.from_scale(Vector3(1, 1, 0.25)), Vector3.ZERO)
+	k.lathe([[0,0], [0.006,0.0015], [0.0083,0.010], [0.007,0.032], [0.0032,length - 0.024],
+		[0.0038,length]], stem * flat, metal, 0.0, 7 if layer == 0 else 8)
+	if kind == 1:
+		var tines := [[-0.003,0.140], [0.003,0.140], [0.011,0.155], [0.010,0.193],
+			[0.008,0.193], [0.007,0.163], [0.0048,0.163], [0.004,0.193], [0.002,0.193],
+			[0.0014,0.163], [-0.0014,0.163], [-0.002,0.193], [-0.004,0.193], [-0.0048,0.163],
+			[-0.007,0.163], [-0.008,0.193], [-0.010,0.193], [-0.011,0.155]]
+		k.extrude(tines, 0.0016, p * Kit.put(0, -0.008, 0, 0, 4.0) * P.FLAT, metal, 0.0003)
+	else:
+		var r := 0.013 if kind == 3 else 0.0157
+		_bowl(k, p * Kit.put(0, 0, -length - 1.40 * r), r, 0.0064, metal, 9 if layer == 0 else 16)
+
+
+static func _serving(k: Kit, p: Transform3D, i: int, wood: bool) -> void:
+	var mat := P.m(k, &"birch", Color(0.81, 0.64, 0.50)) if wood else P.m(k, &"chrome")
+	var grip := p * Kit.put(0, 0.005, 0, 0, 1.0) * P.FLAT
+	k.lathe([[0,0], [0.009,0.003], [0.010,0.013], [0.005,0.145], [0.006,0.193]],
+		grip * Transform3D(Basis.from_scale(Vector3(1, 1, 0.54)), Vector3.ZERO), mat, 0.0, 8)
+	if i == 0:
+		_bowl(k, p * Kit.put(0, 0, -0.225), 0.024, 0.010, mat, 18)
+	else:
+		var blade := [[-0.005,-0.005], [0.005,-0.005], [0.028,0.059], [0.023,0.072],
+			[-0.023,0.072], [-0.028,0.059]]
+		k.extrude(blade, 0.004, p * Kit.put(0, 0.008, -0.193, 0, -4.7) * P.FLAT, mat, 0.0006)
+
+
+static func _baking(k: Kit, b: AABB) -> void:
+	_tools(k, b, true)
+
+
+## Five tools per drawer. A wider grip rests at the front, the working end at the
+## back. The wire loops and grooved honey head lift their shafts slightly.
+static func _tools(k: Kit, b: AABB, baking := false) -> void:
+	_runners(k, b)
+	var set_names := [&"paddle", &"whisk", &"dipper", &"palette", &"brush"] if baking else [&"spoon", &"slice", &"paddle", &"whisk", &"spoon"]
 	for i in 5:
-		var p := Vector3(b.position.x + 0.05 + i * (b.size.x - 0.1) / 4.0, b.position.y + 0.012, b.end.z - 0.03)
-		k.rod(p, p + Vector3(0.01 * (i % 3 - 1), 0, -0.24), [0.008, 0.005], P.m(k, &"birch") if i % 2 == 0 else P.m(k, &"black_metal"), 2)
-		k.sphere(Vector3(0.026, 0.006, 0.034), p + Vector3(0.012 * (i % 3 - 1), 0, -0.27), P.m(k, &"birch") if i % 2 == 0 else P.m(k, &"chrome"), 12)
+		var name: StringName = set_names[i]
+		var x := b.position.x + b.size.x * (i + 0.5) / 5.0
+		var z := b.end.z - 0.017 - 0.004 * ((i * 3) % 5)
+		var pose := Kit.put(x, b.position.y, z, 0.84 * sin(5.3 * i + (1.3 if baking else 0.3)))
+		var slope := 2.32 if name == &"whisk" else (1.55 if name == &"dipper" else 0.0)
+		var along := pose * Kit.put(0, 0.009, 0, 0, slope)
+		var length := 0.188 if name == &"whisk" else 0.217 + 0.007 * (i % 3)
+		var honey := Color(0.91, 0.76, 0.58) if i == 0 else Color(0.77, 0.57, 0.40)
+		var grip := P.m(k, &"birch", honey) if i % 2 == 0 else P.m(k, &"black_metal", Color(0.60, 0.66, 0.58))
+		k.lathe([[0,0], [0.007,0.001], [0.0095,0.006], [0.0095,0.024], [0.007,0.103],
+			[0.0057,length - 0.026], [0.006,length], [0,length]], along * P.FLAT, grip, 0.0, 8)
+		var neck := along * Kit.put(0, 0, -length)
+		k.lathe([[0.006,-0.018], [0.007,-0.017], [0.007,-0.008], [0.006,-0.007]],
+			neck * P.FLAT, P.brass(k), 0.0, 8)
+		match name:
+			&"spoon":
+				_bowl(k, pose * Kit.put(0, 0, -length - 0.029), 0.0217, 0.012, P.m(k, &"birch", honey), 18)
+			&"paddle":
+				k.extrude([[-0.005,-0.006], [0.005,-0.006], [0.021,0.027], [0.024,0.075],
+					[0.020,0.08], [-0.021,0.08], [-0.023,0.075], [-0.020,0.027]],
+					0.005, neck * Kit.put(0, 0, 0, 0, -4.6) * P.FLAT, P.m(k, &"birch", honey), 0.001)
+			&"slice": _fish_slice(k, neck)
+			&"whisk": _whisk(k, neck)
+			&"dipper": _dipper(k, neck)
+			&"brush": _pastry_brush(k, neck)
+			&"palette":
+				k.extrude([[-0.004,-0.004], [0.005,-0.004], [0.012,0.020], [0.012,0.078],
+					[0.007,0.088], [-0.007,0.088], [-0.012,0.078], [-0.012,0.020]],
+					0.002, neck * Kit.put(0, 0, 0, 0, -5.2) * P.FLAT, P.m(k, &"chrome"), 0.00035)
 
 
+static func _fish_slice(k: Kit, neck: Transform3D) -> void:
+	var face := neck * Kit.put(0, 0, 0, 0, -5.3)
+	var mat := P.m(k, &"chrome")
+	k.extrude([[-0.005,-0.004], [0.005,-0.004], [0.024,0.017], [0.024,0.022], [-0.024,0.022], [-0.024,0.017]],
+		0.0026, face * P.FLAT, mat, 0.00045)
+	for i in range(-2, 3):
+		k.box(Vector3(0.005, 0.002, 0.052), face * Kit.put(i * 0.01075, 0, -0.047), mat, 0.0)
+	k.box(Vector3(0.048, 0.0026, 0.011), face * Kit.put(0, 0, -0.077), mat, 0.0)
+
+
+static func _whisk(k: Kit, neck: Transform3D) -> void:
+	var steel := P.m(k, &"chrome")
+	for i in 3:
+		var loop := [Vector3(-0.001,0,0.002), Vector3(-0.0085,0,-0.026), Vector3(-0.015,0,-0.052),
+			Vector3(-0.018,0,-0.068), Vector3(-0.019,0,-0.082), Vector3(-0.017,0,-0.096),
+			Vector3(-0.013,0,-0.106), Vector3(-0.007,0,-0.112), Vector3(0,0,-0.114),
+			Vector3(0.007,0,-0.112), Vector3(0.013,0,-0.106), Vector3(0.017,0,-0.096),
+			Vector3(0.019,0,-0.082), Vector3(0.018,0,-0.068), Vector3(0.015,0,-0.052),
+			Vector3(0.0085,0,-0.026), Vector3(0.001,0,0.002)]
+		k.tube(loop, 0.00085, neck * Kit.put(0, 0, 0.0016 * i, 0, 0, 30 + 60 * i), steel, false, 0, 4)
+
+
+static func _dipper(k: Kit, neck: Transform3D) -> void:
+	var profile := [[0.005,-0.004], [0.007,0.009]]
+	for i in 5:
+		var y := 0.010 + i * 0.009
+		var r := 0.016 - 0.0015 * absi(i - 2)
+		profile.append_array([[r,y], [r,y + 0.005], [0.008,y + 0.006], [0.008,y + 0.008]])
+	profile.append([0,0.055])
+	k.lathe(profile, neck * P.FLAT, P.m(k, &"birch", Color(0.96, 0.77, 0.47)), 0.0, 10)
+
+
+static func _pastry_brush(k: Kit, neck: Transform3D) -> void:
+	k.box(Vector3(0.038, 0.014, 0.028), neck * Kit.put(0, 0, -0.011), P.m(k, &"chrome"), 0.0012)
+	for i in 9:
+		var shade := 0.915 + 0.078 * sin(i * 23.0)
+		var locks := neck * Kit.put(0.00404 * (i - 4), -0.0016, -0.041, (4 - i) * 0.38, -4)
+		k.box(Vector3(0.0039, 0.012, 0.037 + 0.0022 * cos(i * 4.2)), locks,
+			P.m(k, &"birch", Color(shade, shade * 0.85, shade * 0.62)), 0.0)
+
+
+## Six folded tea towels in their original places. A continuous profile picks out
+## the rolled hems and the tuck between folds, instead of ballooning the top face.
 static func _towels(k: Kit, b: AABB) -> void:
-	var c := [Color(0.90, 0.88, 0.82), Color(0.44, 0.52, 0.42), Color(0.75, 0.36, 0.28), Color(0.88, 0.80, 0.62), Color(0.38, 0.46, 0.55), Color(0.90, 0.88, 0.82)]
-	for i in 6: k.pillow(Vector3(b.size.x / 3.2, 0.05, 0.19), Vector3(b.position.x + b.size.x * (i % 3 + 0.5) / 3.0, b.position.y + 0.028, b.position.z + 0.11 + 0.20 * (i / 3)), P.m(k, &"cotton", c[i]), 0.0, 0.02, 0.8)
+	_runners(k, b)
+	var colors := [Color(0.90, 0.88, 0.82), Color(0.44, 0.52, 0.42), Color(0.75, 0.36, 0.28),
+		Color(0.88, 0.80, 0.62), Color(0.38, 0.46, 0.55), Color(0.90, 0.88, 0.82)]
+	for i in 6:
+		var x := b.position.x + b.size.x * (i % 3 + 0.5) / 3.0
+		var z := b.position.z + 0.11 + 0.20 * (i / 3)
+		var at := Kit.put(x, b.position.y, z + 0.002 * sin(3.8 * i), 1.25 * cos(5.4 * i))
+		var h := 0.047 + 0.002 * sin(4.6 * i)
+		var w := b.size.x / 3.25
+		var folds := [[-0.006,0], [0,0.005], [0,0.019], [-0.008,0.023], [-0.002,0.0245],
+			[0,0.028], [0,h - 0.006], [-0.002,h - 0.002], [-0.006,h]]
+		var cloth := P.m(k, &"cotton", colors[i])
+		P.loft(k, Vector2(w, 0.186), 0.010, folds, at, cloth, 0.0, 2)
+		# Match all twelve points of the upper ring. The central panel has a
+		# little loft and a crease across the weave, held flat at the hems.
+		var span := w * 0.5 - 0.010
+		var rise := func(rx: float, rz: float) -> float:
+			var fold := 0.0025 + 0.0022 * sin(67.0 * rz + 1.75 * i)
+			var q := rx * 1.5 / span
+			return fold * maxf(0.0, 1.0 - q * q) * maxf(0.0, 1.0 - rz * rz / (0.083 * 0.083))
+		var cover := func(u: float, v: float) -> Vector3:
+			var ix := roundi(u * 8.0) - 4
+			var iz := roundi(v * 6.0) - 3
+			var corner := 0.002828427 if absi(ix) == 4 and absi(iz) == 3 else 0.004
+			var px := signi(ix) * (span + corner) if absi(ix) == 4 else span * ix / 3.0
+			var pz := signi(iz) * (0.083 + corner) if absi(iz) == 3 else 0.0415 * iz
+			var puff: float = rise.call(px, pz)
+			return Vector3(px, h + puff, pz)
+		k.sheet(8, 6, cover, at, cloth, Vector2(w, 0.174))
+		# Contrasting selvedges roll over both ends of the fold.
+		var stripe: Color = [colors[2], colors[0], colors[3], colors[1], colors[0], colors[4]][i]
+		var course := [Vector2(-0.0932,0.028), Vector2(-0.0932,h - 0.006), Vector2(-0.0912,h - 0.0019),
+			Vector2(-0.087,h + 0.0002), Vector2(-0.083,h + 0.0002), Vector2(-0.0415,h + 0.0002),
+			Vector2(0,h + 0.0002), Vector2(0.0415,h + 0.0002), Vector2(0.083,h + 0.0002),
+			Vector2(0.087,h + 0.0002), Vector2(0.0912,h - 0.0019),
+			Vector2(0.0932,h - 0.006), Vector2(0.0932,0.028)]
+		for side: float in [-1, 1]:
+			for j in (3 if i % 2 == 0 else 2):
+				var off := side * (0.0515 + j * 0.00675)
+				var width := 0.008 if j == 0 else 0.0022
+				var band := func(u: float, v: float) -> Vector3:
+					var pt: Vector2 = course[roundi(v * 12.0)]
+					var px := off + width * (u - 0.5) + 0.0013 * sin(32.0 * pt.x + i)
+					return Vector3(px, pt.y, pt.x)
+				k.sheet(1, 12, band, at, P.m(k, &"cotton", stripe), Vector2(width, 0.218))
+		if i in [1, 3, 5]:
+			k.box(Vector3(0.016, 0.007, 0.001), at * Kit.put(-0.015, 0.032, 0.093), P.m(k, &"cotton", P.CREAM), 0.0)
 
 
+## Four cartons of kitchen wraps. The end flaps and a little printed sprig share
+## the paper surface. A narrow partition keeps the nested biscuit cutters together.
 static func _boxes(k: Kit, b: AABB) -> void:
+	_runners(k, b)
 	for i in 4:
 		var c: Color = [Color(0.72, 0.30, 0.22), Color(0.30, 0.42, 0.36), Color(0.88, 0.78, 0.50), Color(0.86, 0.85, 0.82)][i]
-		k.box(Vector3(0.05, 0.05, 0.30), Vector3(b.position.x + 0.05 + i * 0.075, b.position.y + 0.026, b.get_center().z), P.m(k, &"paper", c), 0.001)
+		var at := Kit.put(b.position.x + 0.05 + i * 0.075, b.position.y, b.get_center().z + 0.009 * sin(i * 4.8), 1.3 * sin(i * 2.2))
+		var ink := Color(0.27, 0.35, 0.30) if i > 1 else P.CREAM
+		k.box(Vector3(0.05, 0.05, 0.30), at * Kit.put(0, 0.025, 0), P.m(k, &"paper", c), 0.001)
+		k.box(Vector3(0.047, 0.001, 0.296), at * Kit.put(0, 0.0503, 0), P.m(k, &"paper", c.lightened(0.06)), 0.0)
+		k.box(Vector3(0.046, 0.014, 0.001), at * Kit.put(0, 0.042, 0.150), P.m(k, &"paper", c.darkened(0.1)), 0.0)
+		var label := at * Kit.put(0, 0.051, 0)
+		var print_mat := P.m(k, &"paper", ink)
+		for line: Vector2 in [Vector2(-0.126,0.004), Vector2(-0.120,0.0015), Vector2(-0.040,0.0015),
+				Vector2(0.044,0.0015), Vector2(0.116,0.002), Vector2(0.126,0.009)]:
+			var z := line.x
+			var a := line.y * 0.5
+			k.quad(label * Vector3(-0.022,0,z - a), label * Vector3(0.022,0,z - a),
+				label * Vector3(0.022,0,z + a), label * Vector3(-0.022,0,z + a), print_mat)
+		k.box(Vector3(0.0013,0.0004,0.057), label, print_mat, 0.0)
+		for j in 4:
+			var s := 1 if j % 2 == 0 else -1
+			var z := 0.017 - j * 0.012
+			var a := label * Vector3(0, 0, z)
+			var d := Vector3(0.014 * s, 0, -0.013)
+			var f := Vector3(-0.0037, 0, -0.004 * s)
+			k.quad(a, a + d * 0.5 + f, a + d, a + d * 0.5 - f, print_mat)
+	var x := b.end.x - 0.100
+	var y := b.position.y
+	k.box(Vector3(0.007, 0.052, b.size.z), Vector3(x - 0.096, y + 0.026, b.get_center().z), P.m(k, &"birch"), 0.0)
+	for i in 3:
+		_cutter(k, Kit.put(x, y, -0.155, 12 + i * 4), 0.072 - i * 0.023, true)
+		_cutter(k, Kit.put(x, y, -0.335, -5), 0.063 - i * 0.021, false)
+
+
+static func _cutter(k: Kit, at: Transform3D, radius: float, star: bool) -> void:
+	var n := 10 if star else 22
+	var section := [Vector2(0.0,0.0), Vector2(0.0,0.023), Vector2(0.001,0.025),
+		Vector2(-0.001,0.025), Vector2(-0.001,0.0)]
+	var strip := func(u: float, v: float) -> Vector3:
+		var q: Vector2 = section[roundi(v * 4.0)]
+		var r := radius * (0.53 if star and roundi(u * n) % 2 == 1 else 1.0) + q.x
+		return Vector3(cos(u * TAU) * r, q.y, sin(u * TAU) * r)
+	k.sheet(n, 4, strip, at, P.brass(k), Vector2(radius * TAU, 0.05))

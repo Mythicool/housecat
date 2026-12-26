@@ -24,8 +24,7 @@ static func radius(y: float) -> float:
 
 func _init(wood_mat: Material) -> void:
 	_n.seed = 1224
-	wood.tint = Color(0.30, 0.235, 0.19)
-	wood.tube([Vector3(0, 0.05, 0), Vector3(0.006, 0.7, 0.004), Vector3(-0.004, 1.4, 0.0), Vector3(0, HIGH - 0.03, 0)], [0.031, 0.026, 0.016, 0.005], Kit.HERE, wood_mat, true, 1, 10)
+	_trunk(wood_mat)
 	var y := LOW + 0.02
 	var turn := 0.0
 	while y < HIGH - 0.10:
@@ -40,6 +39,41 @@ func _init(wood_mat: Material) -> void:
 	_cable(wood_mat)
 
 
+## Shallow, broken flutes low on the bole. Most rings are below the first
+## whorl, where the bark and cut ends of the pruned branches are in reach.
+func _trunk(mat: Material) -> void:
+	wood.tint = Color(0.42, 0.33, 0.27, 0.5)     # half alpha marks the trunk for the bark shader
+	var upper := [Vector4(0.006, 0.70, 0.004, 0.026), Vector4(0.001, 1.08, 0.002, 0.021),
+		Vector4(-0.004, 1.40, 0.0, 0.016), Vector4(0.0, HIGH - 0.03, 0.0, 0.005)]
+	var bark := func(u: float, v: float) -> Vector3:
+		var ring := roundi(v * 21.0)
+		if ring > 17:
+			var row: Vector4 = upper[ring - 18]
+			return Vector3(row.x + row.w * cos(TAU * u), row.y, row.z + row.w * sin(TAU * u))
+		var t := ring / 17.0
+		# Below 10 cm the bend shader compresses the bole towards the floor.
+		# A zero-height first ring comes to rest on the 40 mm basin floor.
+		var y := 0.0 if ring == 0 else 0.05 + 0.43 * t
+		var a := TAU * u + 0.055 * sin(27.0 * y + 2.0 * TAU * u)
+		var r := 0.031 - 0.0036 * t + 0.0016 * sin(8.0 * a + 16.0 * y)
+		r += 0.0012 * sin(13.0 * a - 21.0 * y) + 0.0008 * sin(5.0 * a + 46.0 * y)
+		return Vector3(r * cos(a) + 0.004 * t, y, r * sin(a) + 0.002 * t)
+	wood.sheet(32, 21, bark, Kit.HERE, mat, Vector2(0.19, 0.53))
+	wood.tint = Color(0.42, 0.33, 0.27)
+	wood.lathe([[0.005, HIGH - 0.03], [0, HIGH - 0.03]], Kit.HERE, mat, 0, 32)
+	for i in 4:
+		var a := 2.36 * i - 1.94
+		var out := Vector3(cos(a), 0, sin(a))
+		var axis := (out + Vector3.UP * (0.25 + i * 0.14)).normalized()
+		var side := out.cross(Vector3.UP)
+		var knot := Transform3D(Basis(side, axis, side.cross(axis)),
+			out * 0.022 + Vector3.UP * (0.159 + i * 0.030))
+		wood.tint = Color(0.265, 0.202, 0.17)
+		wood.lathe([[0.011, 0], [0.008, 0.008], [0.005, 0.013], [0.004, 0.0135]], knot, mat, 0, 9)
+		wood.tint = Color(0.60, 0.42, 0.26)
+		wood.lathe([[0.004, 0.0135], [0, 0.0135]], knot, mat, 0, 9)
+
+
 func _branch(y: float, yaw: float, share: float, mat: Material, more := 0.0) -> void:
 	var up := clampf((y - LOW) / (HIGH - LOW), 0.0, 1.0)
 	var out := Vector3(cos(yaw), 0, sin(yaw))
@@ -47,10 +81,16 @@ func _branch(y: float, yaw: float, share: float, mat: Material, more := 0.0) -> 
 	var rise := lerpf(0.10, 0.75, pow(up, 1.3)) + _n.randf_range(-0.09, 0.09) + more
 	var sag := lerpf(0.24, 0.05, up)
 	var place := func(s: float) -> Vector3: return Vector3(0, y - long * rise * 0.45, 0) + out * long * s + Vector3.UP * long * (rise * s - sag * s * s)
+	# Follow the parabola directly, including a ring exactly at the hook.
+	# The swollen collar and taper replace a smooth tube of uniform wire.
 	var points := []
-	for i in 5: points.append(place.call(i / 4.0))
-	wood.tint = Color(0.30, 0.22, 0.15)
-	wood.tube(points, [0.0035 + long * 0.010, 0.0016], Kit.HERE, mat, true, 0, 5)
+	var shoulder := 0.0035 + long * 0.010
+	for s: float in [0.0, 0.06, 0.22, 0.43, 0.66, 0.86 if share > 0.88 else 0.92, 1.0]:
+		points.append(place.call(s))
+	var shade := 0.94 + 0.08 * cos(4.0 * yaw + y)
+	wood.tint = Color(0.35 * shade, 0.255 * shade, 0.18 * shade)
+	wood.tube(points, [shoulder * 1.38, shoulder, shoulder * 0.84, shoulder * 0.72,
+		shoulder * 0.57, 0.00235, 0.0014], Kit.HERE, mat, false, 0, 5)
 	var steps := maxi(ceili(long / 0.040), 2)
 	for i in steps:
 		var s := (i + 0.6) / steps
@@ -79,6 +119,8 @@ func _twig(at: Vector3, dir: Vector3, size: float, out: float) -> void:
 	var b := Basis(x, dir.cross(x), dir).rotated(dir, _n.randf_range(-0.35, 0.35))
 	twigs.append(Transform3D(b.scaled_local(Vector3.ONE * size / 0.10), at))
 	var c := GREEN.lerp(YOUNG, clampf(out * out * 0.55 + _n.randf_range(-0.15, 0.25), 0.0, 1.0))
+	var flush := 0.5 + 0.5 * sin(32.0 * at.y + 21.0 * at.x - 19.0 * at.z)
+	c = c.lerp(Color(0.029, 0.086, 0.069), flush * 0.34)
 	c.a = smoothstep(0.05, 0.95, out)
 	tones.append(c)
 
@@ -91,25 +133,49 @@ static func twig(variant: int) -> ArrayMesh:
 	var no := PackedVector3Array()
 	var ta := PackedFloat32Array()
 	var uv := PackedVector2Array()
-	var needle := func(root: Vector3, d: Vector3, long: float, half: float) -> void:
-		var across := d.cross(Vector3.UP if absf(d.y) < 0.9 else Vector3.BACK).normalized()
-		var normal := across.cross(d).normalized()
-		for c: Array in [[root - across * half, Vector2(-1, 0)], [root + across * half, Vector2(1, 0)], [root + d * long, Vector2(0, 1)]]:
-			v.append(c[0])
-			uv.append(c[1])
-			no.append(normal)
-			ta.append_array([across.x, across.y, across.z, 1.0])
+	var vertex := func(p: Vector3, side: Vector3, normal: Vector3, u: float, tip: float) -> void:
+		v.append(p)
+		uv.append(Vector2(u, tip))
+		no.append(normal)
+		ta.append_array([side.x, side.y, side.z, 1.0])
+	# Two ranks of needles fan out from a curved shoot. The short needles
+	# underneath close the gaps. Both shoots turn upwards at the bud.
+	var hand := 1.0 if variant == 0 else -1.0
+	var path := [Vector3.ZERO, Vector3(0.001 * hand, -0.001, 0.034),
+		Vector3(-0.001 * hand, 0.000, 0.068), Vector3(-0.003 * hand, 0.006, 0.102)]
 	for i in 100:
-		var z := 0.004 + 0.096 * (i + n.randf()) / 100.0
-		var round_ := n.randf_range(-0.55, PI + 0.55) if i % 5 else n.randf_range(PI, TAU)
-		var end := smoothstep(0.7, 1.0, z / 0.1)
-		var d := Vector3(cos(round_), sin(round_) * 0.62, lerpf(0.55, 1.5, end)).normalized()
-		needle.call(Vector3(0, 0, z), d, n.randf_range(0.015, 0.023) * (1.0 - 0.35 * end), 0.00135)
-	for k in 2: needle.call(Vector3.ZERO, Vector3(0, 0, 1), 0.10, 0.0011)          # the stem
+		var t := 0.038 + 0.956 * (i + n.randf()) / 100.0
+		var fan := n.randf_range(-0.42, 0.84)
+		var length := n.randf_range(0.0155, 0.024)
+		if i % 10 == 4: continue              # same three draws per site, 90 needles plus 12 stem triangles
+		var j := int(t * 3.0)
+		var root := (path[j] as Vector3).lerp(path[j + 1], t * 3.0 - j)
+		var end := smoothstep(0.66, 1.0, t)
+		var x := (1.0 if i % 2 else -1.0) * hand
+		var up := fan + 0.16 * end
+		if i % 5 == 0: up = -0.42 - absf(fan)
+		elif i % 3 == 0: up += 0.66
+		var d := Vector3(x, up, 0.53 + 0.22 * fan + end * 1.55).normalized()
+		var across := d.cross(Vector3.UP).normalized()
+		var normal := across.cross(d)
+		var half := 0.00142 * (1.0 - 0.18 * end + 0.12 * fan)
+		vertex.call(root + across * half, across, normal, 1.0, 0.0)
+		vertex.call(root - across * half, across, normal, -1.0, 0.0)
+		vertex.call(root + d * length * (1.0 - 0.35 * end), across, normal, 0.0, 1.0)
+	# Crossed tapering ribbons stay continuous when viewed edge-on.
+	for across: Vector3 in [Vector3.LEFT, Vector3.UP]:
+		for i in 3:
+			var a: Vector3 = path[i]
+			var b: Vector3 = path[i + 1]
+			var normal := across.cross(b - a).normalized()
+			var x := across * (0.00146 - i * 0.00032)
+			var y := across * (0.00114 - i * 0.00032)
+			for p: Vector3 in [a + x, a - x, b - y, a + x, b - y, b + y]:
+				vertex.call(p, across, normal, 0.0, 0.08)
 	return _mesh(v, no, ta, uv)
 
 
-## Two leaves instead of 92 needles.
+## Two crossed leaves follow the shoot into the shadow map.
 static func shadow_twig() -> ArrayMesh:
 	var v := PackedVector3Array()
 	for w: Vector3 in [Vector3(0.011, 0.0, 0), Vector3(0, 0.009, 0)]: v.append_array([Vector3(0, 0, -0.005), w + Vector3(0, 0, 0.05), Vector3(0, 0, 0.115), Vector3(0, 0, -0.005), Vector3(0, 0, 0.115), Vector3(0, 0, 0.05) - w])

@@ -35,7 +35,17 @@ void fragment() {
 	vec3 round_n = normalize((VIEW_MATRIX * vec4(swell, 0.0)).xyz);
 	n = normalize(n * 0.75 + round_n * 0.65);
 	vec3 a = tone * (0.55 + 0.75 * UV.y);
-	if (!FRONT_FACING) a = mix(a, vec3(0.075, 0.110, 0.090), 0.40);          // the underside of a fir needle is silvery
+	if (!FRONT_FACING) a = mix(a, vec3(0.075, 0.110, 0.090), 0.40);
+	// Each needle is a triangle. Follow its taper to roll the light over
+	// the midrib and show the two pale stripes only on a resolved underside.
+	float fine = 1.0 - smoothstep(0.3, 1.1, fwidth(UV.x));
+	if (fine > 0.0) {
+		float across = clamp(UV.x / max(1.0 - UV.y, 0.24), -1.0, 1.0);
+		float ridge = 1.0 - smoothstep(0.0, 0.28, abs(across));
+		float stripe = 1.0 - smoothstep(0.10, 0.34, abs(abs(across) - 0.49));
+		a *= 1.0 + fine * (FRONT_FACING ? 0.22 * ridge - 0.08 * abs(across) : 0.44 * stripe);
+		n = normalize(n + TANGENT * (fine * across * 0.34));
+	}
 	ALBEDO = a;
 	NORMAL = n;
 	ROUGHNESS = 0.55;

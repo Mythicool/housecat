@@ -77,7 +77,6 @@ func _ready() -> void:
 	var bark := _material("set_fir_wood")
 	var dark := _material("set_fir_shadow")
 	var f := FirMake.new(bark)
-	f.wood.build(_top, "Wood")
 	var half := f.twigs.size() / 2
 	for i in 2:
 		var a := i * half
@@ -88,6 +87,7 @@ func _ready() -> void:
 	_build_lights(f)
 	_build_bodies()
 	_hang_all(f)
+	f.wood.build(_top, "Wood")                   # includes the wire hooks left on the boughs
 	for n in _top.find_children("*", "GeometryInstance3D", true, false): (n as GeometryInstance3D).extra_cull_margin = 0.6
 	_pose()
 
@@ -106,17 +106,36 @@ func _material(file: String) -> ShaderMaterial:
 ## A cast iron foot with four claws and a bowl for water. Three screws hold the trunk, not very well.
 func _build_stand() -> void:
 	var k := Kit.new()
-	var iron := Mats.of("black_metal", Color(0.55, 1.25, 0.72))
-	k.lathe([[0.0, 0.028], [0.088, 0.028], [0.102, 0.040], [0.112, 0.120], [0.116, 0.126], [0.110, 0.128], [0.104, 0.120], [0.094, 0.044], [0.0, 0.040]], Kit.HERE, iron)
+	var iron := Mats.of("black_metal", Color(0.88, 1.74, 1.17))
+	var steel := Mats.of("brushed_metal")
+	# A rolled lip, a pinstripe and a low bead on the enamelled casting.
+	k.lathe([[0, 0.028], [0.090, 0.028], [0.098, 0.031], [0.103, 0.037],
+		[0.105, 0.042], [0.105, 0.045], [0.103, 0.047], [0.112, 0.119],
+		[0.116, 0.122], [0.117, 0.125], [0.115, 0.128], [0.108, 0.128],
+		[0.105, 0.126], [0.104, 0.120], [0.094, 0.050], [0.089, 0.044],
+		[0.078, 0.040], [0, 0.040]], Kit.HERE, iron, 0, 32)
+	k.tint = Color(0.86, 0.64, 0.36)
+	k.lathe([[0.1052, 0.062], [0.1055, 0.064]], Kit.HERE, steel, 0, 32)
+	k.tint = Color.WHITE
 	for i in 4:
-		var a := TAU * i / 4.0 + 0.5
-		var d := Vector3(cos(a), 0, sin(a))
-		k.tube([d * 0.085 + Vector3.UP * 0.075, d * 0.150 + Vector3.UP * 0.055, d * 0.190 + Vector3.UP * 0.020, d * 0.218 + Vector3.UP * 0.009], [0.015, 0.013, 0.012, 0.011], Kit.HERE, iron, true, 2, 10)
+		k.frame = Transform3D(Basis(Vector3.UP, -TAU * i / 4.0 - 0.5), Vector3.ZERO)
+		_stand_foot(k, iron)
 	for i in 3:
-		var d := Vector3(cos(TAU * i / 3.0), 0, sin(TAU * i / 3.0))
-		k.rod(d * 0.034 + Vector3.UP * 0.112, d * 0.138 + Vector3.UP * 0.112, 0.0042, "brushed_metal")
-		k.rod(d * 0.138 + Vector3.UP * 0.112 - d.cross(Vector3.UP) * 0.016, d * 0.138 + Vector3.UP * 0.112 + d.cross(Vector3.UP) * 0.016, 0.0032, "brushed_metal")
-	k.cylinder(0.103, 0.001, Vector3(0, 0.086, 0), Mats.of("glass", Color(0.78, 0.88, 0.80)), 0.0)
+		k.frame = Transform3D(Basis(Vector3.UP, -TAU * i / 3.0), Vector3.UP * 0.112)
+		_clamp(k, iron, steel)
+	k.frame = Kit.HERE
+	# The water climbs the wall a little. A few fallen needles lie flat on it.
+	var water := Mats.of("glass", Color(0.78, 0.88, 0.80))
+	k.lathe([[0.101, 0.089], [0.099, 0.0874], [0.096, 0.087],
+		[0.034, 0.087], [0.028, 0.0885]], Kit.HERE, water, 0, 32)
+	for i in 7:
+		var a := i * 2.72 + 0.46
+		var p := Vector3(cos(a), 0, sin(a)) * (0.054 + 0.006 * i) + Vector3.UP * 0.0871
+		var d := Vector3(cos(0.7 * i), 0, sin(0.7 * i))
+		var h := d.cross(Vector3.UP) * 0.0009
+		k.tint = Color(0.96, 0.87, 0.53) if i % 3 else Color(0.74, 0.65, 0.35)
+		k.quad(p - h * 0.4 + d * 0.009, p + h * 0.4 + d * 0.009,
+			p + h - d * 0.008, p - h - d * 0.008, iron)
 	k.build(_all, "Stand")
 	_stand = AnimatableBody3D.new()
 	_stand.sync_to_physics = false
@@ -139,6 +158,42 @@ func _build_stand() -> void:
 	drink.put_on(_all, Vector3(0, 0.10, 0), 0.13)
 
 
+## Each rib rises from a flat sole into a wide shoulder. It keys into
+## the outer half of the bowl wall, clear of the water inside.
+static func _stand_foot(k: Kit, iron: Material) -> void:
+	k.extrude([[0.101, 0.054], [0.124, 0.054], [0.148, 0.048], [0.164, 0.038],
+		[0.185, 0.013], [0.198, 0.000], [0.222, 0.000], [0.227, 0.005],
+		[0.226, 0.011], [0.219, 0.016], [0.205, 0.020], [0.179, 0.052],
+		[0.157, 0.070], [0.132, 0.080], [0.104, 0.090]], 0.026, Kit.HERE, iron, 0.0026)
+	k.tint = Color(0.66, 0.79, 0.74)
+	k.tube([Vector3(0.105, 0.087, 0), Vector3(0.132, 0.080, 0),
+		Vector3(0.157, 0.070, 0), Vector3(0.179, 0.052, 0), Vector3(0.205, 0.020, 0),
+		Vector3(0.216, 0.015, 0)], [0.007, 0.005, 0.004, 0.0035, 0.003, 0.001],
+		Kit.HERE, iron, false, 0, 7)
+	k.tint = Color.WHITE
+
+
+## Pressure foot against the bark, threaded shank, hex boss and sliding T.
+static func _clamp(k: Kit, iron: Material, steel: Material) -> void:
+	var shaft := Kit.put(0, 0, 0, 0, 0, -90)
+	k.lathe([[0.009, 0.027], [0.009, 0.032], [0.005, 0.034],
+		[0.0042, 0.035], [0.0042, 0.133], [0.005, 0.134], [0.005, 0.141],
+		[0.004, 0.142], [0, 0.142]], shaft, steel, 0, 8)
+	k.lathe([[0.004, 0.101], [0.010, 0.101], [0.010, 0.113],
+		[0.0085, 0.115], [0.004, 0.115]], shaft, iron, 0, 8)
+	k.tint = Color(0.91, 0.72, 0.45)
+	k.lathe([[0.008, 0.114], [0.008, 0.119], [0.0065, 0.120],
+		[0.004, 0.120]], shaft, steel, 0, 6)
+	k.tint = Color(0.55, 0.47, 0.38)
+	for i in 4:
+		var x := 0.121 + i * 0.003
+		k.lathe([[0.0043, x], [0.0043, x + 0.0012]], shaft, steel, 0, 8)
+	k.tint = Color.WHITE
+	k.lathe([[0, -0.017], [0.0036, -0.016], [0.0036, -0.014],
+		[0.0026, -0.013], [0.0026, 0.013], [0.0036, 0.014], [0.0036, 0.016], [0, 0.017]],
+		Kit.put(0.138, 0, 0, 0, 90), steel, 0, 8)
+
+
 func _build_lights(f: FirMake) -> void:
 	_top.add_child(_lamp)
 	_lamp.name = "Lights"
@@ -147,12 +202,16 @@ func _build_lights(f: FirMake) -> void:
 	(warm as ShaderMaterial).set_shader_parameter("body", Color(0.90, 0.80, 0.62))
 	(warm as ShaderMaterial).set_shader_parameter("power", 16.0)
 	k.lathe([[0.0, 0.0], [0.0034, 0.0015], [0.0042, 0.006], [0.0030, 0.012], [0.0, 0.017]], Kit.HERE, warm, 0.0, 8)
-	k.cylinder(0.0036, 0.007, Vector3(0, -0.0065, 0), Mats.of("plastic", Color(0.08, 0.16, 0.08)), 0.0)
+	k.lathe([[0.0013, -0.007], [0.0033, -0.0055], [0.0033, -0.002],
+		[0.0042, -0.0015], [0.0042, 0.0014], [0.0028, 0.0018]],
+		Kit.HERE, Mats.of("plastic", Color(0.08, 0.16, 0.08)), 0.0, 7)
 	var places := []
 	for i in f.lights.size():
 		var p := f.lights[i]
 		var out := Vector3(p.x, 0, p.z).normalized()
-		places.append(Transform3D(Basis(out.cross(Vector3.UP), 0.5 + 0.7 * sin(i * 2.3)), p + Vector3.UP * 0.008))
+		var pose := Transform3D(Basis(out.cross(Vector3.UP), 0.5 + 0.7 * sin(i * 2.3)), p + Vector3.UP * 0.008)
+		places.append(pose)
+		f.wood.tube([p, pose * Vector3(0, -0.005, 0)], 0.0013, Kit.HERE, _mats[1], false, 0, 5)
 	FirMake.many(_lamp, "Bulbs", k.mesh(), places).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if World.light == null: return
 	World.light.add_lamp(&"fir", _lamp, Color(1.0, 0.66, 0.32), 0.42, 3.2, Vector3(0, 0.95, 0))
@@ -229,6 +288,7 @@ func _hang_all(f: FirMake) -> void:
 			_: o.color = REDS[n.randi() % 3]
 		var h := {"at": at + Vector3(0, -0.008, 0), "drop": r * 2.12 + 0.012, "ball": null, "look": o, "set": null, "nr": 0, "phase": n.randf_range(0.6, 1.4), "yaw": n.randf() * TAU}
 		hooks.append(h)
+		_wire_hook(f.wood, at, p.yaw, h.yaw, _mats[1])
 		if at.y > 0.62:                            # only the paw makes a difference between a picture and a real thing
 			var key := str(o)
 			lists.get_or_add(key, []).append(h)
@@ -248,6 +308,20 @@ func _hang_all(f: FirMake) -> void:
 		if h.set == null: _make_real(h)
 	star = Props.make(&"tree_star", global_transform * Transform3D(Basis(Vector3.UP, -0.9), Vector3(0, FirMake.HIGH - 0.055, 0)), {"title": "star of the tree"})
 	star.freeze = true
+
+
+## The hook stays on the branch if the ornament falls. Twist the lower
+## return across the bauble's own wire loop, 11 mm below the bough.
+static func _wire_hook(k: Kit, p: Vector3, branch: float, yaw: float, mat: Material) -> void:
+	var side := Vector3(-sin(branch), 0.0, cos(branch))
+	var crossbar := Basis(Vector3.UP, yaw).z
+	if side.dot(crossbar) < 0.0: crossbar = -crossbar
+	k.tint = Color(0.77, 0.59, 0.31)
+	k.tube([-side * 0.003 - Vector3.UP * 0.002, -side * 0.003 + Vector3.UP * 0.0017,
+		Vector3.UP * 0.0029, side * 0.003 + Vector3.UP * 0.0016,
+		side * 0.003 - Vector3.UP * 0.002, crossbar * 0.003 - Vector3.UP * 0.009,
+		crossbar * 0.002 - Vector3.UP * 0.012, -crossbar * 0.002 - Vector3.UP * 0.012,
+		-crossbar * 0.003 - Vector3.UP * 0.008], 0.0006, p, mat, false, 0, 4)
 
 
 ## The place of a ball: it hangs straight down, and swings.

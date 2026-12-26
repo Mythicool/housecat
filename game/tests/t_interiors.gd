@@ -5,6 +5,69 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"spoonrack": [Vector3(-3.67, 1.039, -4.126), Vector3(-3.574, 0.785, -4.216), 30.0],
+	"firesidefir": [Vector3(-1.987, 1.218, 2.461), Vector3(-0.36, 1.065, 3.9), 63.0],
+	"glasshouse": [Vector3(-0.579, 0.684, 3.442), Vector3(-0.509, 0.681, 3.592), 26.0],
+	"treehook": [Vector3(-0.571, 0.69, 3.459), Vector3(-0.499, 0.704, 3.61), 19.0],
+	"redgloss": [Vector3(-0.674, 0.595, 3.37), Vector3(-0.69, 0.555, 3.56), 26.0],
+	"twiglight": [Vector3(-0.617, 0.571, 3.341), Vector3(-0.493, 0.6, 3.565), 24.0],
+	"picketline": [Vector3(-2.353, 0.72, 15.884), Vector3(-2.81, 0.666, 15.489), 32.0],
+	"traylow": [Vector3(-3.08, 0.28, -3.384), Vector3(-3.54, 0.837, -4.156), 48.0],
+	"snowglobe": [Vector3(-0.62, 0.682, 3.34), Vector3(-0.54, 0.658, 3.522), 28.0],
+	"treeleg": [Vector3(-0.692, 0.12, 3.749), Vector3(-0.469, 0.073, 3.814), 34.0],
+	"firbark": [Vector3(-0.518, 0.18, 3.723), Vector3(-0.363, 0.19, 3.89), 27.0],
+	"redsatin": [Vector3(-0.696, 0.61, 3.355), Vector3(-0.691, 0.565, 3.566), 34.0],
+	"goldball": [Vector3(-0.486, 0.661, 3.398), Vector3(-0.267, 0.641, 3.635), 29.0],
+	"starseat": [Vector3(-0.536, 2.06, 4.033), Vector3(-0.36, 2.049, 3.9), 29.0],
+	"treetop": [Vector3(-0.454, 2.23, 4.156), Vector3(-0.36, 2.088, 3.9), 35.0],
+	"treelow": [Vector3(-1.603, 0.204, 3.45), Vector3(-0.32, 1.034, 3.92), 66.0],
+	"starlight": [Vector3(-1.616, 0.453, 2.917), Vector3(-0.45, 0.781, 3.83), 48.0],
+	"slotted": [Vector3(-2.997, 1.025, -4.16), Vector3(-2.93, 0.782, -4.338), 31.0],
+	"honey": [Vector3(-2.422, 1.039, -4.195), Vector3(-2.506, 0.78, -4.324), 33.0],
+	"rolledhem": [Vector3(-3.24, 0.599, -4.193), Vector3(-3.385, 0.186, -4.168), 31.0],
+	"cutters": [Vector3(-3.324, 0.836, -4.112), Vector3(-3.496, 0.475, -4.273), 31.0],
+	"servers": [Vector3(-5.652, 1.088, -4.116), Vector3(-5.63, 0.788, -4.25), 32.0],
+	"nailhead": [Vector3(-2.847, 0.492, 15.857), Vector3(-3.06, 0.445, 15.512), 28.0],
+	"strapend": [Vector3(-3.11, 0.52, 15.2), Vector3(-3.337, 0.467, 15.432), 32.0],
+	"postshoe": [Vector3(-16.03, 0.09, 24.78), Vector3(-15.631, -0.048, 25.116), 39.0],
+	"gatepin": [Vector3(-16.105, 0.574, 25.186), Vector3(-15.688, 0.5, 25.312), 29.0],
+	"oakrow": [Vector3(-2.986, 0.282, 16.335), Vector3(-3.56, 0.306, 15.482), 45.0],
+	"firroom": [Vector3(-2.585, 1.278, 3.51), Vector3(-0.36, 1.067, 3.9), 58.0],
+	"firpaw": [Vector3(-0.93, 0.18, 3.08), Vector3(-0.4, 0.47, 3.82), 52.0],
+	"ironfoot": [Vector3(-0.66, 0.084, 3.51), Vector3(-0.395, 0.075, 3.84), 32.0],
+	"treewater": [Vector3(-0.49, 0.239, 3.72), Vector3(-0.36, 0.092, 3.9), 43.0],
+	"treeclamp": [Vector3(-0.482, 0.138, 3.65), Vector3(-0.428, 0.112, 3.782), 32.0],
+	"firbough": [Vector3(-1.19, 0.26, 3.78), Vector3(-0.74, 0.39, 3.77), 36.0],
+	"baubles": [Vector3(-0.7, 0.69, 3.17), Vector3(-0.52, 0.61, 3.55), 34.0],
+	"firlights": [Vector3(-1, 1.2, 3.59), Vector3(-0.6, 1.17, 3.76), 33.0],
+	"topper": [Vector3(-0.79, 1.94, 4.24), Vector3(-0.36, 2.04, 3.9), 31.0],
+	"firbase": [Vector3(-0.835, 0.166, 4.12), Vector3(-0.36, 0.148, 3.9), 41.0],
+	"firgold": [Vector3(-1.431, 1.39, 4.671), Vector3(-0.34, 1.34, 3.94), 37.0],
+	"skirtline": [Vector3(-0.14, 0.12, 2.87), Vector3(-0.45, 0.222, 3.81), 34.0],
+	"silvertray": [Vector3(-5.482, 1.346, -4.056), Vector3(-5.625, 0.786, -4.245), 44.0],
+	"forks": [Vector3(-5.661, 1.035, -4.068), Vector3(-5.708, 0.784, -4.246), 31.0],
+	"trayfit": [Vector3(-3.57, 1.307, -3.949), Vector3(-3.41, 0.787, -4.251), 43.0],
+	"soupspoon": [Vector3(-3.144, 1.039, -4.126), Vector3(-3.323, 0.785, -4.216), 30.0],
+	"kitchenkit": [Vector3(-2.76, 1.285, -4.044), Vector3(-2.906, 0.789, -4.259), 44.0],
+	"baking": [Vector3(-2.6, 1.309, -4.058), Vector3(-2.504, 0.791, -4.264), 41.0],
+	"wraps": [Vector3(-3.394, 1.09, -3.913), Vector3(-3.41, 0.482, -4.243), 39.0],
+	"teatowels": [Vector3(-3.515, 0.84, -3.961), Vector3(-3.41, 0.185, -4.242), 40.0],
+	"linenlow": [Vector3(-3.612, 0.474, -4.116), Vector3(-3.46, 0.189, -4.247), 36.0],
+	"sidefit": [Vector3(-2.718, 0.78, -3.893), Vector3(-3.14, 0.812, -4.245), 36.0],
+	"drawerpaw": [Vector3(-3.012, 0.154, -3.365), Vector3(-3.4, 0.237, -4.243), 44.0],
+	"kitchengap": [Vector3(-5.24, 0.25, -3.812), Vector3(-5.56, 0.748, -4.222), 46.0],
+	"pawrail": [Vector3(-2.43, -0.074, 14.73), Vector3(-3.35, 0.1, 15.45), 52.0],
+	"posttenon": [Vector3(-3.72, 0.42, 14.96), Vector3(-3.38, 0.467, 15.439), 35.0],
+	"postdrift": [Vector3(-3.61, 0.94, 15.07), Vector3(-3.36, 0.747, 15.5), 34.0],
+	"railtoe": [Vector3(-3.01, -0.2, 14.99), Vector3(-3.31, -0.116, 15.45), 41.0],
+	"sawnedge": [Vector3(-2.56, 0.62, 15.98), Vector3(-2.74, 0.6, 15.5), 45.0],
+	"runout": [Vector3(-11.96, 0.16, 14.45), Vector3(-13, 0.25, 15.5), 58.0],
+	"postpaws": [Vector3(-16.79, 0.12, 23.58), Vector3(-16.37, 0.34, 25.29), 57.0],
+	"gateheel": [Vector3(-16.2, 0.43, 25.47), Vector3(-15.68, 0.5, 25.3), 36.0],
+	"receiver": [Vector3(-16.646, 0.56, 25.855), Vector3(-17.208, 0.493, 25.55), 34.0],
+	"gatecrown": [Vector3(-15.94, 1, 24.73), Vector3(-15.611, 0.864, 25.19), 32.0],
+	"hedgerow": [Vector3(-3.86, 0.348, 15.06), Vector3(-0.123, 0.45, 15.57), 35.0],
+	"wintermail": [Vector3(-15.31, 1.15, 24.22), Vector3(-15.65, 0.846, 25.057), 42.0],
 	"tonewood": [Vector3(-0.365, 1.12, 0.224), Vector3(0.13, 0.776, 0.438), 43.0],
 	"insidefile": [Vector3(-0.471, 0.927, 0.013), Vector3(-0.197, 0.565, -0.079), 33.0],
 	"deckfeet": [Vector3(-0.38, 0.102, 0.785), Vector3(0.017, 0.08, 0.621), 38.0],
@@ -728,6 +791,25 @@ const VIEWS := {
 }
 
 const OPEN_LEAVES := {
+	"spoonrack": ["Kitchen/North/Drawer2"],
+	"traylow": ["Kitchen/North/Drawer2"],
+	"slotted": ["Kitchen/North/DrawerMid"],
+	"honey": ["Kitchen/North/DrawerRight"],
+	"rolledhem": ["Kitchen/North/Drawer0"],
+	"cutters": ["Kitchen/North/Drawer1"],
+	"servers": ["Kitchen/North/DrawerLeft"],
+	"silvertray": ["Kitchen/North/DrawerLeft"],
+	"forks": ["Kitchen/North/DrawerLeft"],
+	"trayfit": ["Kitchen/North/Drawer2"],
+	"soupspoon": ["Kitchen/North/Drawer2"],
+	"kitchenkit": ["Kitchen/North/DrawerMid"],
+	"baking": ["Kitchen/North/DrawerRight"],
+	"wraps": ["Kitchen/North/Drawer1"],
+	"teatowels": ["Kitchen/North/Drawer0"],
+	"linenlow": ["Kitchen/North/Drawer0"],
+	"sidefit": ["Kitchen/North/Drawer2"],
+	"drawerpaw": ["Kitchen/North/Drawer0"],
+	"kitchengap": ["Kitchen/North/DrawerLeft"],
 	"insidefile": ["Living/RecordDrawer"],
 	"recess": ["Living/RecordDrawer"],
 	"sinktrap": ["Kitchen/North/SinkLeft", "Kitchen/North/SinkRight"],
@@ -1257,7 +1339,70 @@ func _check_sink() -> void:
 		expect(is_equal_approx(rad_to_deg(leaf.travel), 112.0), key + " keeps its swing")
 
 
+## The rim, Christmas lights and ornaments are used by the cat.
+## Check the real prop geometry as well as the live tree.
+func _check_fir() -> void:
+	var tree := FirTree.now
+	if not expect(tree != null, "the fir stands in the living room"): return
+	var bowl := tree._all.get_node("Stand") as MeshInstance3D
+	var solid := tree._stand.get_child(0) as CollisionShape3D
+	var cylinder := solid.shape as CylinderShape3D
+	expect(is_equal_approx(cylinder.height, 0.128) and is_equal_approx(cylinder.radius, 0.118),
+			"the stand keeps its drinking and collision clearance")
+	var water := false
+	for i in bowl.mesh.get_surface_count():
+		if bowl.mesh.surface_get_material(i).resource_name != "glass": continue
+		var points: PackedVector3Array = bowl.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		var reach := 0.0
+		for p in points:
+			reach = maxf(reach, Vector2(p.x, p.z).length())
+		water = reach > 0.095 and reach < cylinder.radius and points[0].y < cylinder.height
+	expect(water, "the water sits inside the rolled rim")
+	var snug := true
+	for h: Dictionary in tree.hooks:
+		var r: float = h.look["size"]
+		var look := PropLooks.of(&"bauble", h.look)
+		var ball := look.shapes[0][0] as SphereShape3D
+		var radius := r * pow(cos(PI / 22.0), 2)
+		if absf(radius - ball.radius) > 0.00005: snug = false
+		var gap := float(h.drop) - look.box.end.y
+		if gap < 0.001 or gap > 0.004: snug = false
+	expect(tree.hooks.size() == 46 and snug, "all 46 hanging baubles retain their rolling radius and loop clearance")
+	var star := PropLooks.of(&"tree_star", {}).mesh
+	var socket := 0.0
+	for i in star.get_surface_count():
+		var vertices: PackedVector3Array = star.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		for p in vertices:
+			if absf(p.x) < 0.009 and p.y < 0.112: socket = maxf(socket, p.y)
+	expect(socket > 0.090, "the star socket extends into the lower fold")
+
+
+## The stepped rail follows uneven ground. No picket may hang above it.
+func _check_pickets() -> void:
+	var garden := World.house.garden as Garden
+	var boards := (garden.get_node("Fence") as MultiMeshInstance3D).multimesh
+	var count := 2 * (int(Garden.FENCE.size.x / Garden.PICKET_PITCH) + int(Garden.FENCE.size.y / Garden.PICKET_PITCH))
+	expect(boards.instance_count == count, "the pickets retain the full perimeter")
+	var bottom := boards.mesh.get_aabb().position.y
+	var gap := -INF
+	for i in boards.instance_count:
+		var p := boards.get_instance_transform(i) * Vector3(0, bottom, 0)
+		gap = maxf(gap, p.y - garden.snow_level(p.x, p.z))
+	expect(gap < 0.0, "the shallowest picket is %.1f mm into the snow" % (-gap * 1000.0))
+	var wood := boards.mesh.surface_get_material(0) as ShaderMaterial
+	expect(wood.get_shader_parameter("fence_oak") == true and boards.mesh.get_surface_count() == 1, "the aged pickets share one surface")
+
+
+func _check_drawers() -> void:
+	for id in ["Left", "0", "1", "2", "Mid", "Right"]:
+		var leaf := World.house.get_node("Kitchen/North/Drawer" + id) as Leaf
+		expect(is_equal_approx(leaf.travel, 0.40) and is_zero_approx(leaf.amount), "drawer %s starts shut with its 40 cm travel" % id)
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("firroom"): _check_fir()
+	if views.has("silvertray"): _check_drawers()
+	if views.has("pawrail"): _check_pickets()
 	if views.has("eaves"): _check_eaves()
 	if views.has("needle"): _check_player()
 	if views.has("aerator"): _check_sink()
@@ -1528,7 +1673,43 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 
 ## Count the actual room cells after the static meshes have been batched.
 ## Each triangle is counted once here, before culling and the lamps' passes.
+## Count submitted faces as well as batches. A single fir twig or picket
+## mesh may be instanced hundreds of times without extra draw calls.
+func _detail_cost(root: Node, title: String) -> void:
+	var visible := 0
+	var shadow := 0
+	var batches := 0
+	var parts := root.find_children("*", "GeometryInstance3D", true, false)
+	if root is GeometryInstance3D: parts.append(root)
+	for obj: GeometryInstance3D in parts:
+		var count := 1
+		var m: Mesh
+		if obj is MeshInstance3D:
+			m = (obj as MeshInstance3D).mesh
+		elif obj is MultiMeshInstance3D:
+			var mm := (obj as MultiMeshInstance3D).multimesh
+			count = mm.instance_count
+			m = mm.mesh
+		if m == null: continue
+		for i in m.get_surface_count():
+			var mesh := m as ArrayMesh
+			if mesh == null: continue
+			var indices := mesh.surface_get_array_index_len(i)
+			var faces := count * (indices if indices > 0 else mesh.surface_get_array_len(i)) / 3
+			if obj.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+				visible += faces
+				batches += 1
+			if obj.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: shadow += faces
+	print("DETAIL %s visible %d shadow %d surfaces %d" % [title, visible, shadow, batches])
+
+
 func _geometry() -> void:
+	if FirTree.now: _detail_cost(FirTree.now, "FirTree")
+	for id in ["Left", "0", "1", "2", "Mid", "Right"]:
+		_detail_cost(World.house.get_node("Kitchen/North/Drawer" + id), "Drawer" + id)
+	for part in World.house.garden.get_children():
+		if String(part.name).begins_with("Fence") or part.name in [&"Rails", &"Posts", &"Pickets", &"PicketSnow", &"Neighbours"]:
+			_detail_cost(part, String(part.name))
 	var door: Door = World.house.doors[&"front"]
 	var leaf: Array[MeshInstance3D] = [door.get_node("Leaf") as MeshInstance3D]
 	for x: float in [0.27, door.wide - 0.27]:
@@ -1647,6 +1828,9 @@ func go() -> void:
 		var tiles: Array[Image] = []
 		World.clock.set_time(float(h))
 		await World.light.settle()
+		if views.has("firroom") and FirTree.now != null:
+			var hour := World.clock.hour
+			expect(World.light.is_on(&"fir") == (hour >= 16.3 and hour < 22.6), "the fir lights follow the winter clock")
 		if views.has("lampstand"): await _check_entry_light()
 		await _check_room_lights(views)
 		for id in views:
