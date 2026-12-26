@@ -131,6 +131,8 @@ func _lamps(under: Node3D) -> void:
 func wake() -> void:
 	speed = IDLE
 	_step = 0
+	var paw := World.cat.get_node_or_null(^"Paw")
+	if paw and not paw.is_connected(&"swatted", _swatted): paw.connect(&"swatted", _swatted)
 
 
 func sleep() -> void:
@@ -161,6 +163,16 @@ func needle(i: int) -> bool: return i >= 0 and i < arms.size() and arms[i].is_do
 
 
 func spin(more: float) -> void: speed = clampf(speed + more, -MOST, MOST)
+
+
+## A paw has struck. The floor carries the cat along while it aims, so near the head is good enough.
+func _swatted(what: Variant, _at: Vector3) -> void:
+	if not is_visible_in_tree() or what is Prop: return
+	var cat := World.cat as Cat
+	var paw := cat.global_transform * Vector3(0.0, 0.15, -0.30)
+	for a in arms:
+		var p := a.to_local(paw)
+		if Vector2(maxf(absf(p.x) - 0.2, 0.0), maxf(absf(p.z + a.long_front()) - 0.3, 0.0)).length() < 0.24 and absf(p.y) < 0.6: a.shove(a.needle(), Vector3.ZERO)
 
 
 ## SKRRT. The record jerks back, and everything on it jumps.
@@ -230,7 +242,7 @@ func _show_turning(w: float, dt: float) -> void:
 
 ## 33, 45, 78: the record below the cat has got so fast, by its own paws or by those before.
 func _pay() -> void:
-	if turns(0) < AGAIN: _step = 0
+	if absf(speed) * 60.0 / TAU < AGAIN: _step = 0
 	if dancer.on == null or _step >= TRICKS.size() or dancer.on.rpm() < TRICKS[_step][0]: return
 	Bus.trick.emit(&"vinyl_spin", TRICKS[_step][1], TRICKS[_step][2], World.cat.global_position)
 	_step += 1

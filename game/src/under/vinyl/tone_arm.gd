@@ -57,7 +57,7 @@ func setup(part: Node, rec: Node3D, o: Dictionary) -> void:
 	collision_layer = World.L_FURNITURE
 	collision_mask = 0
 	_box(Vector3(WIDE, THICK, _front + _tail - HEAD * 0.5), Vector3(0, -THICK * 0.5, (_tail - _front + HEAD * 0.5) * 0.5))
-	_box(Vector3(0.40, 0.31, HEAD), Vector3(0, -0.155, -_front))
+	_box(Vector3(0.40, 0.37, HEAD), Vector3(0, -0.185, -_front))          # deep enough for a paw that strikes 14 cm above the record while the needle is lifted
 	Kit.mark(self, &"wood")
 	set_meta(&"dust", 0.3)
 	rest()
@@ -80,6 +80,9 @@ func rest() -> void:
 	_quiet = 0.0
 	_place()
 	reset_physics_interpolation()
+
+
+func long_front() -> float: return _front
 
 
 func is_down() -> bool: return _up < 0.05
@@ -152,7 +155,7 @@ func tick(dt: float) -> void:
 
 func dress(under: Node3D) -> void:
 	var walnut: Material = Giant.old("walnut", Color(1.25, 1.12, 1.0), 1.0, {"dust": 0.45, "worn": 0.7, "grime": 0.4})
-	var brass: Material = Giant.old("brass", Color.WHITE, 1.0, {"dust": 0.35, "worn": 0.8, "grime": 0.6})
+	var brass: Material = Giant.old("brass", Color(0.70, 0.64, 0.56), 1.0, {"dust": 0.6, "worn": 0.35, "grime": 1.0})
 	var black: Material = Giant.old("rubber", Color(0.07, 0.07, 0.075), 1.0, {"dust": 0.5})
 	var red: Material = Giant.old("gloss", Color(0.62, 0.09, 0.06), 1.0, {"dust": 0.3})
 	Work.show(self, "Looks", await Work.mesh(under, func(k: Kit) -> void: _draw(k, walnut, brass, black, red)))

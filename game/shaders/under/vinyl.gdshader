@@ -92,7 +92,7 @@ void fragment() {
 	float r = length(q);
 	float mm = r / radius * 150.0;
 	vec2 dir = q / max(r, 0.001);
-	bool top = up.y > 0.3;
+	bool top = abs(up.y) > 0.3;          // the other side is cut too
 	vec3 out_ = normalize(mat3(VIEW_MATRIX * MODEL_MATRIX) * vec3(dir.x, 0.0, dir.y));
 	across = out_;
 	float aa = max(0.03, 0.55 * length(fwidth(q)) / radius * 150.0);
@@ -160,7 +160,7 @@ void fragment() {
 			vec3 m = reflect(look, normalize(wn + wo * lean));
 			m.y = abs(m.y);
 			vec3 seen_there = cave_mirror(w, m, 0.22);
-			fan += seen_there * (0.55 + 0.9 * split(lean * 0.95 + 0.12 * (loud - 0.5)));
+			fan += seen_there * (0.35 + 1.5 * split(lean * 0.95 + 0.12 * (loud - 0.5)));
 		}
 		mirror = mix(mirror, fan / 6.0, groove * 0.72);
 	}
@@ -181,8 +181,8 @@ void light() {
 			vec3 along = normalize(cross(across, NORMAL));
 			float t = dot(sum, along), u = dot(sum, across);
 			float line = exp(-t * t * 190.0) + 0.10 * exp(-t * t * 9.0);
-			vec3 colours = 0.30 * exp(-u * u * 5.0) + 0.62 * split(u) * exp(-u * u * 0.9);
-			shine += colours * line * groove * 0.16;
+			vec3 colours = 0.16 * exp(-u * u * 7.0) + 1.0 * split(u) * exp(-u * u * 0.7);
+			shine += colours * line * groove * 0.24;
 		}
 		SPECULAR_LIGHT += shine * lit * ATTENUATION * LIGHT_COLOR;
 	}

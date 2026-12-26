@@ -13,7 +13,8 @@ func go() -> void:
 	cat = World.cat
 	if not expect(v != null, "the records are there"): return
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _at: Vector3) -> void: tricks.append([id, words, points]))
-	for id: StringName in [&"stand", &"spin", &"fling", &"dice", &"arms", &"coins"]: if wants(id): await call("_" + id)
+	for id: StringName in [&"stand", &"spin", &"fling", &"dice", &"arms", &"coins", &"blow", &"home"]: if wants(id): await call("_" + id)
+	if World.arg("only").contains("cost"): await _cost()
 	if World.arg("only").contains("look"): await _look()          # they need a window
 	expect(cat.rescues == 0, "the cat was never lost")
 
@@ -145,13 +146,14 @@ func _arms() -> void:
 	var out: Vector3 = head - v.records[0].global_position
 	out.y = 0.0
 	var to: Vector3 = head - (v.records[0].global_position + out.normalized() * 4.02)
-	cat.teleport(v.records[0].global_position + out.normalized() * 4.02 + Vector3.UP * 0.02, atan2(-to.x, -to.z))
+	cat.teleport(v.records[0].global_position + out.normalized().rotated(Vector3.UP, -0.05) * 4.02 + Vector3.UP * 0.02, atan2(-to.x, -to.z))
 	await ticks(3)
 	var top := 0.0
 	await press("paw", 0.08)
 	for i in 90:
 		await get_tree().physics_frame
 		top = maxf(top, die.global_position.y)
+	if not v.needle(0): print("  state %d, cat mode %d, %s, busy %s" % [a.state, cat.mode, a.to_local(cat.global_position), cat.is_busy()])
 	if not v.needle(0): print("  the paw was %.2f m from the needle and did not reach it" % to.length())
 	expect(v.needle(0), "a swat puts the needle down")
 	expect(has(&"needle_drop").size() >= 1 and top > 1.25, "scratch: it is paid, and a die on the record jumps up to %.2f" % top)
@@ -209,6 +211,62 @@ func _coins() -> void:
 	expect(awake >= 3 and awake <= c.POOL and moved >= 3, "running through them: %d were awake, %d lie elsewhere now, %d still move" % [awake, moved, c.awake().size()])
 	expect(deep == 0, "none fell through the floor")
 	expect(cat.global_position.y > 0.45, "the cat walks on the coins")
+
+
+func _blow() -> void:
+	v.speed = v.IDLE
+	await ticks(5)
+	# along the south rim of the large one, then the other way
+	var at: Vector3 = v.records[0].global_position + Vector3(-1.5, 0.2, 3.5)
+	for way: float in [1.0, -1.0]:
+		v.speed = v.IDLE
+		get_tree().call_group(&"under_blow", &"blown", at, Vector3(way, 0, 0), 1.0)
+		await ticks(5)
+		expect(signf(v.records[0].speed) == way and v.turns(0) > 15.0, "a full nose along the rim, way %+.0f: %.0f turns a minute, to the %s" % [way, v.turns(0), "left" if v.records[0].speed > 0.0 else "right"])
+	v.speed = v.IDLE
+	get_tree().call_group(&"under_blow", &"blown", Vector3(24, 2.6, 0), Vector3(1, 0, 0), 1.0)
+	await ticks(5)
+	expect(v.turns(0) < 4.0, "from the overlook it does not reach them")
+
+
+func _home() -> void:
+	await put_on(0, 3.9, 30.0)
+	v.arms[0].shove(v.arms[0].needle(), Vector3.ZERO)
+	for i in 240:
+		v.speed = move_toward(v.speed, 46.0 * TAU / 60.0, 0.1)
+		await get_tree().physics_frame
+		if v.dancer.slides: break
+	print("  it slides: %s, slick %.2f" % [v.dancer.slides, cat.slick])
+	await home()
+	expect(cat.slick == 0.0 and cat.platform_on_leave == CharacterBody3D.PLATFORM_ON_LEAVE_ADD_VELOCITY and cat.global_position.x < 14.0, "nothing of the records stays on the cat at home")
+	expect(not v.can_process(), "the records sleep")
+	await there()
+	await ticks(20)
+	var away := 0
+	for row: Array in v._things: if (row[0] as Node3D).global_position.distance_to(row[1].origin) > 1.5: away += 1
+	expect(v.turns(0) < 4.0 and v.arms[0].state == 0 and away == 0, "at the next visit everything is in its place")
+
+
+## With QUIET=1 on the computer with the good card.
+func _cost() -> void:
+	await put_on(0, 1.8, 200.0)
+	run_wheel(0, 1.8, true)
+	await ticks(60)
+	var usec := 0
+	var worst := 0
+	for i in 240:
+		await get_tree().physics_frame
+		usec += v.cost_usec
+		worst = maxi(worst, v.cost_usec)
+	print("  the scripts of the records: %.3f ms in the middle, %.3f ms at most" % [usec / 240000.0, worst / 1000.0])
+	expect(usec / 240000.0 < 0.5, "below half a millisecond")
+	look(Vector3(24.6, 3.3, 9.6), Vector3(35.0, 1.6, 16.5), 62.0)
+	await wait(30)
+	await perf("all three records, 2 m above the shore", 4.0)
+	game_view()
+	await wait(30)
+	await perf("the cat runs on the large one", 4.0)
+	stop_running()
 
 
 # --- pictures ---
