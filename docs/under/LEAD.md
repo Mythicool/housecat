@@ -10,10 +10,10 @@ The builders build, the gates keep the order (`tools/under/gate.sh`), the lead j
    - something larger, or its session is full: an order for a spare builder.
 3. **A new wave begins**: once all parts together on the HP (`await there()` without a list of parts), one sheet of pictures, count draws and milliseconds. Parts that are good alone can spoil each other.
 4. **The limit**: `get_usage` at each event. At 92 percent of the five hours `HANDOFF.md` has to be final, because the user then changes to another account. A session under "run" that no longer works was stopped by the limit. After it has renewed: `SendMessage` "Go on from STATE in your brief."
-5. **Half of your own context is used**: write `HANDOFF.md`, commit it, `bash tools/under/gate.sh done HANDOVER<number of the next lead>`, stop your own watchers, end with a few lines for the user. The next lead sits at that gate already and begins by itself.
+5. **Half of your own context is used** (the figure in the `[usage]` line, at the latest 400,000 tokens): write `HANDOFF.md`, commit it, stop your own watchers, and end with a few lines for the user: the next lead begins when they start a new session with "Read docs/under/HANDOFF.md and continue." The line goes on without a lead meanwhile, only stopped builders have to wait.
 
 ## Spare builders
-The app starts new sessions only in a turn that the user has begun. So R1, R2 and R3 wait at gates without an order. To use one: write its brief `briefs/R1.md` (goal, what to read, its files, what is wrong, what done looks like), commit it, `bash tools/under/gate.sh done ORDER_R1`. Never give two sessions the same files at the same time. Unused ones may just stay there.
+The app starts new sessions only in a turn that the user has begun. So R1, R2 and R3 wait at gates without an order (R1 `local_de7cc65d-91c4-425c-bfeb-a73780d5a5a6`, R2 `local_b2359055-2aed-4744-b153-1683d04ef7f2`, R3 `local_a5381ebc-c10b-41a5-9bd3-dfb2cbccae1b`). They are builders for repairs, nothing else. To use one: write its brief `briefs/R1.md` (goal, what to read, its files, what is wrong, what done looks like), commit it, `bash tools/under/gate.sh done ORDER_R1`. Never give two sessions the same files at the same time. Unused ones may just stay there.
 
 ## What eats the context of a lead
 `list_sessions` without a small `limit` (15,000 tokens). Whole source files. Pictures wider than 960. Long logs: use `tail` and `grep`. Reading a transcript (`list_events`) with more than ten messages.
