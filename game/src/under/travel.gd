@@ -2,12 +2,24 @@ extends RefCounted
 ## What both ways need: it takes the body of the cat out of the hands of the player for a moment, moves it along a line, and gives it back. Also the blink of an eye between the two worlds.
 ## Whoever has called take() has to call give(), or stop() when something breaks it off.
 
+const HURRY := 0.30                            ## seconds: so soon a player who moves has the eye of the game again
+const FLAT_EYE := -0.12                        ## the pitch of that eye after an arrival. The usual one looks at the floor, this one keeps the hall in the picture
+const FAR := 2.4                               ## metres: a cat that has run so far from a waiting lens takes it along
+
 var on := false
 var eyes := Eyelids.new()
 var _was_locked := false
 var _lens_from := Transform3D.IDENTITY
 var _filming := false
 var _screen := CanvasLayer.new()
+var _place := Callable()                       ## who leads the eye, see lead()
+var _led := 0.0                                ## 1 = the eye is where they want it .. 0 = it is the one of the game
+var _stays := INF                              ## seconds until it goes back
+var _glide := 1.0                              ## seconds for the way back
+var _held := Vector2.ZERO                      ## the stick when the cat got its keys: held since before the slide it is no wish to run
+var _others := Callable()                      ## who had the guide of the camera before
+var _inside := false                           ## the player had the view through the eyes of the cat
+var _mark: Node                                ## the paw print where a jump would end. It is made for the eye of the game
 
 
 func _init(owner: Node) -> void:
@@ -23,6 +35,7 @@ func cat() -> Cat: return World.cat as Cat
 ## The keys and the physics of the cat rest. pose: how it looks until give().
 func take(mode: Cat.Mode, pose: StringName) -> void:
 	var c := cat()
+	_end_lead()
 	if not on: _was_locked = c.locked
 	on = true
 	c.acts.stop()
@@ -53,8 +66,8 @@ func put(at: Transform3D, v: Vector3, dt: float) -> void:
 	c.pose_time += dt
 
 
-## The player has the cat again, and it keeps its speed along the floor.
-func give(v := Vector3.ZERO) -> void:
+## The player has the cat again, and it keeps its speed along the floor. rolls: the speed runs out by friction, as after a slide, and the legs do not brake it.
+func give(v := Vector3.ZERO, rolls := false) -> void:
 	if not on: return
 	on = false
 	var c := cat()
@@ -62,10 +75,11 @@ func give(v := Vector3.ZERO) -> void:
 	c.global_basis = Basis(Vector3.UP, c.yaw)
 	c.locked = _was_locked
 	c.set_physics_process(true)
-	c.ground_move.start_with(v)
+	c.ground_move.start_with(v, rolls)
 
 
 func stop() -> void:
+	_end_lead()
 	unfilm()
 	give()
 	unflat()
@@ -136,3 +150,98 @@ func unfilm() -> void:
 	eye._told = Vector3.INF          # it has to tell the fur anew where the lens is
 	eye.set_process(true)
 	eye.snap()
+
+
+# --- an eye that is led, and gives itself back ---
+
+## From now on place(dt) says in every picture where the eye is: [Transform3D, field of view]. The camera of the game works on behind it, so "forward" stays right and the keys may be free the whole time.
+## Whoever has switched the shaking of the camera off gets the eye of the game at once.
+func lead(place: Callable) -> void:
+	var eye := World.cam as CatCamera
+	if eye == null or float(Cfg.v("video/shake")) <= 0.0: return
+	if eye.guide != _guide:
+		_others = eye.guide
+		eye.guide = _guide
+	_inside = eye.eyes or _inside
+	eye.eyes = false
+	_place = place
+	_led = 1.0
+	_stays = INF
+	_mark = World.stage.get_node_or_null(^"PawMark")
+	if _mark:
+		_mark.set(&"visible", false)
+		_mark.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## The eye stays for so many seconds more and glides back then. A hand on the keys or on the mouse ends both within HURRY.
+func let_go(stays: float, glide: float) -> void:
+	_stays = stays
+	_glide = glide
+	_held = _stick()
+	look_flat()
+
+
+## The eye of the game goes to its place behind the cat and looks along the floor.
+func look_flat() -> void:
+	var eye := World.cam as CatCamera
+	if eye == null: return
+	eye.snap()
+	eye.pitch = FLAT_EYE
+	eye._climb = CatCamera.steep_of(FLAT_EYE)
+
+
+func is_leading() -> bool: return _led > 0.0
+
+
+func is_going_back() -> bool: return _led > 0.0 and _stays <= 0.0
+
+
+func _stick() -> Vector2: return Input.get_vector(&"left", &"right", &"back", &"forward")
+
+
+## Does the player want to go? A key that has been held since the way down does not count, the run key does.
+func _wants_to_go(eye: CatCamera) -> bool:
+	var c := cat()
+	if eye._quiet < 0.1 or c.running and c.wish.length() > 0.2 or c.mode != Cat.Mode.GROUND: return true
+	var stick := _stick()
+	if stick.length() < 0.2: _held = Vector2.ZERO
+	return stick.length() > 0.2 and (_held == Vector2.ZERO or absf(stick.angle_to(_held)) > 0.5)
+
+
+## The camera asks this in every picture, after it has put itself where it wants to be.
+func _guide(dt: float) -> bool:
+	if _led <= 0.0: return _others.is_valid() and _others.call(dt)
+	var eye := World.cam as CatCamera
+	var own := eye.global_transform
+	var to: Array = _place.call(dt)
+	var there: Transform3D = to[0]
+	if _stays != INF:
+		if _stays > 0.0 or _glide > HURRY:
+			if _wants_to_go(eye):
+				_stays = 0.0
+				_glide = HURRY
+			elif cat().global_position.distance_to(there.origin) > FAR: _stays = 0.0
+		if _stays > 0.0:
+			_stays -= dt
+			if _stays <= 0.0 and cat().velocity.length() < 0.2: look_flat()          # nobody has touched anything: from the slide it may still have looked for a way round the bolster
+		else: _led = maxf(_led - dt / _glide, 0.0)
+	if _led <= 0.0:
+		_end_lead()
+		return true
+	var k := smoothstep(0.0, 1.0, _led)
+	eye.global_transform = Transform3D(Basis(own.basis.get_rotation_quaternion().slerp(there.basis.get_rotation_quaternion(), k)), own.origin.lerp(there.origin, k))
+	eye.fov = lerpf(eye.fov, to[1], k)
+	eye._fade_cat()
+	return true
+
+
+func _end_lead() -> void:
+	_led = 0.0
+	_place = Callable()
+	if is_instance_valid(_mark): _mark.process_mode = Node.PROCESS_MODE_INHERIT
+	_mark = null
+	var eye := World.cam as CatCamera
+	if eye == null: return
+	if eye.guide == _guide: eye.guide = _others
+	if _inside: eye.look_through(true)
+	_inside = false
