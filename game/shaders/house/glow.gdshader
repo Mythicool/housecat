@@ -8,6 +8,9 @@ uniform vec4 body : source_color = vec4(0.93, 0.92, 0.9, 1.0);
 uniform float strength = 1.0;
 uniform float weave = 0.0;          // 1 for cloth and paper
 uniform float power = 9.0;          // how bright the surface is, in the units of the lamps
+uniform float lit_diffuse = 1.0;    // limit direct light on a lining very close to its own bulb
+uniform float reflector_radius = 0.0;
+uniform float rib_shadow = 0.0;    // wire hoops inside the folded paper lantern
 uniform vec2 linen_bounds = vec2(0.0);  // bottom and top of a tapered linen shade, in local metres
 varying vec3 local_pos;
 
@@ -45,13 +48,26 @@ void fragment() {
 		float d = (t - 0.56) * 1.85;
 		through = (0.25 + 0.18 * e) / (1.0 + 1.8 * d * d);
 		diffuse = mix(1.0, 0.065, clamp(on, 0.0, 1.0));
+	} else if (reflector_radius > 0.0) {
+		// A small enamel shade sees the whole frosted bulb at once.
+		// Round off the falloff towards its lip, even close to the socket.
+		vec2 r = local_pos.xz / reflector_radius;
+		through = 1.0 / (1.0 + 1.65 * dot(r, r));
 	} else if (weave > 0.0) {
 		float s = clamp(0.0012 / max(fwidth(UV.x), 1e-6), 0.0, 1.0);
-		w = 1.0 + s * (0.10 * sin(UV.x * 4200.0) + 0.10 * sin(UV.y * 4200.0));
+		float fold = sin(UV.y * 4200.0);
+		w = 1.0 + s * (0.10 * sin(UV.x * 4200.0) + 0.10 * fold);
+		if (rib_shadow > 0.0) {
+			float hoop = 1.0 - smoothstep(-1.0, -0.58, fold);
+			w *= 1.0 - s * rib_shadow * hoop * clamp(on, 0.0, 1.0);
+		}
 	}
+	// The paper lantern runs at 80 percent even at its brightest.
+	float response = mix(1.0, lit_diffuse, clamp(on * 1.25, 0.0, 1.0));
+	diffuse *= response;
 	ALBEDO = body.rgb * w * diffuse;
 	ROUGHNESS = mix(0.12, 0.9, weave);
-	SPECULAR = 0.4;
+	SPECULAR = 0.4 * response;
 	BACKLIGHT = body.rgb * 0.4 * weave * diffuse;
 	EMISSION = light.rgb * on * strength * power * mix(0.55 + 0.45 * e, 1.0, weave) * w * through;
 	if (gi_on > 0.5) {

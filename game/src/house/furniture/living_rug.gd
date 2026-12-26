@@ -32,11 +32,7 @@ func _build() -> void:
 	hidden.shader = load("res://shaders/house/living_hidden.gdshader")
 	var k := Kit.new()
 	k.slab(Vector3(SIZE.x - 0.012, BASE, SIZE.y - 0.012), 0.012, Vector3(0, BASE * 0.5, 0), hidden, 0.003)
-	# whipped edge, thicker than the ground
-	var ring := []
-	for p: Vector2 in Kit.round_rect(SIZE.x, SIZE.y, 0.02, 3): ring.append(Vector3(p.x, 0.0062, p.y))
-	ring.append(ring[0])
-	k.tube(ring, 0.0062, Kit.HERE, Mats.of("sisal", Color(1.0, 0.96, 0.90), 0.6), false, 0, 7)
+	_binding(k)
 	k.build(self, "Ground", Kit.HERE, false)
 	_fringe()
 	# upper side of the pile, and a rim that goes down to the ground
@@ -48,9 +44,14 @@ func _build() -> void:
 	var n := PackedVector3Array()
 	var tri := PackedInt32Array()
 	var w := nx + 3
+	var corner := SIZE * 0.5 - Vector2.ONE * 0.020
 	for j in nz + 3: for i in w:
-		var p := Vector2(clampi(i - 1, 0, nx) / float(nx) - 0.5, clampi(j - 1, 0, nz) / float(nz) - 0.5) * (SIZE - Vector2(0.006, 0.006))
 		var low := i == 0 or j == 0 or i == w - 1 or j == nz + 2
+		# Lean the rim over the binding. The lower ring goes inside the cord.
+		var span := SIZE - Vector2.ONE * (0.002 if low else 0.016)
+		var p := Vector2(clampi(i - 1, 0, nx) / float(nx) - 0.5, clampi(j - 1, 0, nz) / float(nz) - 0.5) * span
+		var core := p.clamp(-corner, corner)
+		p = core + (p - core).limit_length(0.019 if low else 0.012)
 		v.append(Vector3(p.x, BASE, p.y))
 		uv.append(p)
 		uv2.append(Vector2(0.0 if low else 1.0, 0.0))
@@ -89,25 +90,91 @@ func _build() -> void:
 	Kit.solid(self, Vector3(SIZE.x, TOP, SIZE.y), Vector3(0, TOP * 0.5, 0), &"carpet", Color(0.86, 0.82, 0.74)).name = "RugSolid"
 
 
-## Knotted fringe at the two short ends: three different knots, many times.
+## Whip the selvedge with a continuous wrapping of yarn. Map the twisted
+## strands over the roll and skew each stitch along the edge as it turns.
+func _binding(k: Kit) -> void:
+	var yarn := Mats.of("sisal", Color(1.0, 0.96, 0.90), 0.6)
+	var path := Kit.round_rect(SIZE.x, SIZE.y, 0.020, 7)
+	path.reverse()
+	path.append(path[0])
+	var core := SIZE * 0.5 - Vector2.ONE * 0.020
+	var profile := PackedVector2Array([Vector2(-0.009, 0.0001), Vector2(0.001, 0.0001),
+		Vector2(0.004, 0.0012), Vector2(0.0058, 0.0037), Vector2(0.0061, 0.0078),
+		Vector2(0.0053, 0.0108), Vector2(0.0031, 0.0127), Vector2(0, 0.0134),
+		Vector2(-0.005, 0.0135), Vector2(-0.010, 0.0105), Vector2(-0.012, 0.006)])
+	var width := profile.size()
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var t := PackedVector4Array()
+	var uv := PackedVector2Array()
+	var tri := PackedVector3Array()
+	var run := 0.0
+	for j in path.size():
+		var p: Vector2 = path[j]
+		if j > 0: run += p.distance_to(path[j - 1])
+		var edge := p - p.clamp(-core, core)
+		var out := Vector3(edge.x, 0, edge.y).normalized()
+		var arc := 0.0
+		for i in width:
+			if i > 0: arc += profile[i].distance_to(profile[i - 1])
+			var d := (profile[mini(i + 1, width - 1)] - profile[maxi(i - 1, 0)]).normalized()
+			var along := out * d.x + Vector3.UP * d.y
+			v.append(Vector3(p.x, 0, p.y) + out * profile[i].x + Vector3.UP * profile[i].y)
+			n.append(out * d.y - Vector3.UP * d.x)
+			t.append(Vector4(along.x, along.y, along.z, 1))
+			uv.append(Vector2(arc, run + arc * 0.19))
+			if i > 0 and j > 0:
+				var a := (j - 1) * width + i - 1
+				tri.append(Vector3(a, a + 1, a + width + 1))
+				tri.append(Vector3(a, a + width + 1, a + width))
+	k.raw(yarn, Kit.HERE, v, n, t, uv, tri)
+
+
+## Paired warp ends are tied close to the roll, then open out into loose tails.
+## Three instanced knots, all with their roots buried in the binding.
 func _fringe() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
 	var cord := Mats.of("cotton", Color(0.93, 0.88, 0.79))
 	var places := [[], [], []]
 	for s: float in [-1.0, 1.0]:
-		var z := -SIZE.y * 0.5 + 0.012
-		while z < SIZE.y * 0.5 - 0.01:
-			places[rng.randi() % 3].append(Kit.put(s * (SIZE.x * 0.5 + 0.004), 0.0, z, -90.0 * s + rng.randf_range(-9, 9)) * Transform3D(Basis.from_scale(Vector3(1, 1, rng.randf_range(0.85, 1.1))), Vector3.ZERO))
+		var z := -SIZE.y * 0.5 + 0.020
+		while z < SIZE.y * 0.5 - 0.018:
+			var yaw := -90.0 * s + rng.randf_range(-8, 8)
+			var scale_z := rng.randf_range(0.85, 1.10)
+			var pose := Kit.put(s * (SIZE.x * 0.5 + 0.004), 0.0, z, yaw)
+			pose = pose * Transform3D(Basis.from_scale(Vector3(1, 1, scale_z)), Vector3.ZERO)
+			places[rng.randi() % 3].append(pose)
 			z += rng.randf_range(0.013, 0.017)
 	for i in 3:
 		var k := Kit.new()
-		k.sphere(Vector3(0.0034, 0.0031, 0.0046), Vector3(0, 0.0045, -0.007), cord, 8)
-		for j in 3:
-			var side := rng.randf_range(-0.010, 0.010) + (j - 1) * 0.004
-			var far := rng.randf_range(0.050, 0.066)
-			var y := rng.randf_range(0.0016, 0.0030)
-			k.tube([Vector3(0, 0.0045, -0.007), Vector3(side * 0.4, y, -far * 0.55), Vector3(side, y * 0.8, -far)], [0.0017, 0.0015, 0.0010], Kit.HERE, cord, true, 0, 4)
+		k.tint = Color("e6d9c6")
+		for s: float in [-1.0, 1.0]:
+			k.tube([Vector3(0.0043 * s, 0.008, 0.001), Vector3(0.0032 * s, 0.0068, -0.002),
+				Vector3(0.0006 * s, 0.0044, -0.007)], 0.00165, Kit.HERE, cord, false, 0, 5)
+		k.tint = Color.WHITE
+		k.tube([Vector3(0, 0.0052, -0.004), Vector3(-0.0004, 0.0043, -0.006),
+			Vector3(0.0005, 0.0039, -0.008), Vector3(0, 0.0032, -0.0105)],
+			[0.002, 0.0038, 0.0036, 0.0023], Kit.HERE, cord, false, 0, 7)
+		k.tint = Color("f4e8d4")
+		k.tube([Vector3(-0.0028, 0.002, -0.006), Vector3(-0.0037, 0.005, -0.0068),
+			Vector3(-0.002, 0.0072, -0.0076), Vector3(0.0016, 0.0071, -0.0085),
+			Vector3(0.0035, 0.0046, -0.009), Vector3(0.002, 0.002, -0.0092)],
+			0.0013, Kit.HERE, cord, false, 0, 5)
+		var drift := rng.randf_range(-0.005, 0.005)
+		for j in 4:
+			var split := j - 1.5
+			var side := split * 0.0038 + drift + rng.randf_range(-0.002, 0.002)
+			var far := rng.randf_range(0.046, 0.066)
+			var bend := rng.randf_range(-0.0022, 0.0022)
+			var root_x := 0.0012 * split
+			k.tint = [Color.WHITE, Color("e9e2d9"), Color("f7f4ec")][(j + i) % 3]
+			k.tube([Vector3(root_x, 0.0036, -0.008),
+				Vector3(lerpf(root_x, side, 0.16) + bend * 0.46, 0.002, -0.016),
+				Vector3(lerpf(root_x, side, 0.52) + bend, 0.0014, -far * 0.60),
+				Vector3(lerpf(root_x, side, 0.84) + bend * 0.5, 0.0012, -far * 0.87),
+				Vector3(side, 0.001, -far), Vector3(side - bend * 0.09, 0.0009, -far - 0.0006)],
+				[0.0015, 0.0015, 0.00135, 0.00115, 0.00090, 0], Kit.HERE, cord, false, 0, 5)
 		Kit.spread(self, "Fringe%d" % i, k.mesh(), places[i], false)
 
 

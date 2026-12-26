@@ -233,6 +233,7 @@ static func wall_units(root: Node3D) -> void:
 	var y := HIGH - 0.008
 	k.trim(profile, [Vector3(x, y, -4.345), Vector3(x, y, z), Vector3(-5.343, y, z), Vector3(-5.343, y, -4.998)], Vector3.UP, P.white(k))
 	k.trim(profile, [Vector3(-3.057, y, -4.998), Vector3(-3.057, y, z), Vector3(-1.664, y, z)], Vector3.UP, P.white(k))
+	_hood_return(k)
 	_crockery(k)
 	var g := 0.0015
 	var lo := LOW - 0.002
@@ -286,33 +287,200 @@ static func _glass_front(k: Kit, r: Rect2) -> void:
 	P.knob(k, Vector3(r.position.x + w * 0.5, r.position.y + 0.075, z + P.THICK))
 
 
+## A painted return covers the joint with the tiles. Its fasteners stay behind both
+## swinging fronts, tucked into the underside of the wall unit beside the cooker.
+static func _hood_return(k: Kit) -> void:
+	var corner := [Vector3(-6.59, LOW, -4.347), Vector3(-6.59, LOW, -4.99), Vector3(-5.347, LOW, -4.99)]
+	k.trim([[-0.003, -0.019], [0.009, -0.019], [0.012, -0.016], [0.012, -0.010],
+			[0.019, -0.006], [0.021, 0.001], [-0.003, 0.001]], corner, Vector3.UP, P.white(k), false, 0.0014)
+	for x: float in [0.833, 1.115]:
+		var tab := P.WEST * Kit.put(x, LOW, 0.062)
+		k.slab(Vector3(0.024, 0.003, 0.076), 0.006, tab * Kit.put(0, -0.001, 0), P.m(k, &"painted_wood", Color("dbd8ce")), 0.0007)
+		for s: float in [-1.0, 1.0]:
+			var fixing := tab * Kit.put(0, -0.0024, s * 0.024, x * 130 + s * 21, 180)
+			k.lathe([[0.0045, 0.0], [0.0045, 0.001], [0.0036, 0.0015], [0.0, 0.0015]], fixing, P.m(k, &"chrome"), 0.0, 12)
+			k.box(Vector3(0.005, 0.0003, 0.001), fixing * Kit.put(0, 0.0015, 0), P.m(k, &"painted_wood", Color("534d43")), 0.0)
+
+
 # =====================================================================  cooker hood
-## A wooden hood with curved shoulders. The lamp in it burns at night (KitchenLife).
+## A painted chimney with an oak apron. KitchenLife owns the two lit lenses.
 static func hood(root: Node3D) -> void:
 	var f := P.WEST
 	var k := Kit.new()
 	k.frame = f
+	var shade := Kit.new()
+	shade.frame = f
 	var cx := 0.46
-	var y0 := 1.745
-	var y1 := 2.30
-	var wide := func(v: float) -> float: return lerpf(0.29, 0.61, pow(v, 2.3))
-	var deep := func(v: float) -> float: return lerpf(0.235, 0.455, pow(v, 2.3))
-	k.sheet(2, 12, func(u: float, v: float) -> Vector3: return Vector3(cx + (u - 0.5) * wide.call(v), lerpf(y1, y0, v), deep.call(v)), P.HERE, P.white(k), Vector2(0.6, 0.6))
-	k.sheet(2, 12, func(u: float, v: float) -> Vector3: return Vector3(cx - 0.5 * wide.call(v), lerpf(y1, y0, v), u * deep.call(v)), P.HERE, P.white(k), Vector2(0.45, 0.6))
-	k.sheet(2, 12, func(u: float, v: float) -> Vector3: return Vector3(cx + 0.5 * wide.call(v), lerpf(y1, y0, v), (1.0 - u) * deep.call(v)), P.HERE, P.white(k), Vector2(0.45, 0.6))
-	P.board(k, Vector3(cx - 0.145, y1 - 0.004, 0.0), Vector3(cx + 0.145, 2.6, 0.235), P.white(k), 0.003)
-	# band of oak around the lower edge
-	k.trim([[0.0, 0.0], [0.012, 0.0], [0.012, 0.118], [0.022, 0.128], [0.022, 0.148], [0.0, 0.148]], [Vector3(cx - 0.305, 1.60, 0.0), Vector3(cx - 0.305, 1.60, 0.455), Vector3(cx + 0.305, 1.60, 0.455), Vector3(cx + 0.305, 1.60, 0.0)], Vector3.UP, P.oak(k), false, 0.003)
-	# steel inside, with a filter of wire and two lamps
-	P.board(k, Vector3(cx - 0.303, 1.615, 0.002), Vector3(cx + 0.303, 1.625, 0.453), P.m(k, &"brushed_metal"), 0.0)
-	k.box(Vector3(0.40, 0.006, 0.25), Vector3(cx, 1.612, 0.20), P.m(k, &"brushed_metal"), 0.002)
-	for i in 11: k.box(Vector3(0.38, 0.003, 0.010), Vector3(cx, 1.608, 0.095 + i * 0.021), P.dark(k), 0.0)
-	for i in 3: k.cylinder(0.008, 0.007, Transform3D(P.OUT.basis, Vector3(cx + 0.10 + i * 0.03, 1.655, 0.467)), P.brass(k), 0.001)
-	P.build(k, root, "Hood")
+	_hood_chimney(k, shade, cx)
+	var edge := _hood_section(cx, 1.0)
+	for j in edge.size(): edge[j].y = 1.60
+	# The lower return closes the gap between the timber and the recessed steel liner.
+	k.trim([[-0.006, 0.016], [-0.006, 0.003], [-0.004, 0], [0.010, 0], [0.014, 0.004],
+			[0.014, 0.010], [0.010, 0.014], [0.010, 0.017], [0.012, 0.019], [0.012, 0.110],
+			[0.010, 0.112], [0.010, 0.116], [0.014, 0.118], [0.014, 0.122], [0.022, 0.131],
+			[0.022, 0.145], [0.019, 0.148], [-0.008, 0.148], [-0.008, 0.139]], edge, Vector3.UP, P.oak(k), false, 0.001)
+	k.trim([[0.009, 0.112], [0.0107, 0.112], [0.0107, 0.115], [0.009, 0.115]], edge, Vector3.UP, P.brass(k), false, 0.0004)
+	_hood_plate(k, edge, 1.615, 0.010, P.m(k, &"brushed_metal"))
+	_hood_keys(k, cx)
+	_hood_filter(k, cx)
+	for s: float in [-1.0, 1.0]:
+		_hood_light(k, cx + s * 0.235)
+	# Only the wooden rim, chimney and solid steel back interrupt the light. The mesh,
+	# escutcheons and lamp collars remain outside the shadow pass.
+	shade.trim([[-0.005, 0.016], [-0.005, 0.0], [0.013, 0.0], [0.013, 0.118],
+			[0.022, 0.13], [0.022, 0.148], [-0.008, 0.148]], edge, Vector3.UP, P.dark(shade), false, 0.0)
+	_hood_plate(shade, edge, 1.615, 0.010, P.dark(shade))
+	k.build(root, "Hood", P.HERE, false)
+	var buf: Kit.Buf = shade._bufs[P.dark(shade)]
+	P._shadow(root, "HoodShadow", buf.v, PackedInt32Array(Array(buf.tri.to_byte_array().to_float32_array())))
 	var gi := Mats.color("painted_wood", P.WHITE)
 	P.solid(root, f, Vector3(cx - 0.317, 1.60, 0.0), Vector3(cx + 0.317, 1.75, 0.467), &"wood", gi)
 	P.solid(root, f, Vector3(cx - 0.21, 1.75, 0.0), Vector3(cx + 0.21, 1.98, 0.32), &"wood", gi)
 	P.solid(root, f, Vector3(cx - 0.15, 1.98, 0.0), Vector3(cx + 0.15, 2.6, 0.24), &"wood", gi)
+
+
+## Open back, two swept cheeks and a flat front. At the bottom the cheek runs from
+## (0.765, 0.320) to (0.709, 0.455), keeping even the 22 mm bead clear of CupboardWest.
+static func _hood_section(cx: float, v: float) -> Array[Vector3]:
+	var bend := pow(v, 2.3)
+	var y := lerpf(2.30, 1.745, v)
+	var side := lerpf(0.145, 0.305, bend)
+	var front := lerpf(0.133, 0.249, bend)
+	var deep := lerpf(0.235, 0.455, bend)
+	var start := lerpf(0.211, 0.320, bend)
+	return [Vector3(cx - side, y, 0), Vector3(cx - side, y, start), Vector3(cx - front, y, deep),
+			Vector3(cx + front, y, deep), Vector3(cx + side, y, start), Vector3(cx + side, y, 0)]
+
+
+static func _hood_plate(k: Kit, edge: Array[Vector3], y: float, height: float, mat: Material) -> void:
+	var outline := []
+	for p in edge: outline.append(Vector2(p.x, -p.z))
+	k.extrude(outline, height, Kit.put(0, y + height * 0.5, 0) * P.FLAT, mat, 0.0)
+
+
+static func _hood_chimney(k: Kit, shade: Kit, cx: float) -> void:
+	for panel in 5:
+		var face := func(u: float, v: float) -> Vector3:
+			var ring := _hood_section(cx, v)
+			return ring[panel].lerp(ring[panel + 1], u)
+		var uv := Vector2([0.27, 0.08, 0.38, 0.08, 0.27][panel], 0.60)
+		k.sheet(1, 16, face, P.HERE, P.white(k), uv)
+		shade.sheet(1, 6, face, P.HERE, P.dark(shade), uv)
+	# Fine painted beads follow the bell. The outer pair covers the joint against the wall.
+	var profile := [Vector2(-0.009, -0.001), Vector2(-0.008, 0.002), Vector2(-0.004, 0.002),
+			Vector2(-0.003, 0.004), Vector2(0, 0.005), Vector2(0.003, 0.004), Vector2(0.004, 0.002),
+			Vector2(0.008, 0.002), Vector2(0.009, -0.001)]
+	for s: float in [-1.0, 1.0]:
+		var bead := func(u: float, v: float) -> Vector3:
+			var p: Vector2 = profile[roundi(u * 8)]
+			var ring := _hood_section(cx, v)
+			var end := ring[3] if s > 0 else ring[2]
+			return end + Vector3(p.x - s * 0.024, 0, p.y)
+		var seam := func(u: float, v: float) -> Vector3:
+			var p: Vector2 = profile[roundi(u * 8)]
+			var end := _hood_section(cx, v)[5 if s > 0 else 0]
+			return end + Vector3(s * p.y, 0, 0.014 - s * p.x)
+		k.sheet(8, 16, bead, P.HERE, P.white(k), Vector2(0.022, 0.60))
+		k.sheet(8, 16, seam, P.HERE, P.white(k), Vector2(0.022, 0.60))
+	var neck := _hood_section(cx, 0.0)
+	_hood_plate(k, neck, 2.30, 0.30, P.white(k))
+	_hood_plate(shade, neck, 2.30, 0.30, P.dark(shade))
+	k.trim([[-0.002, -0.016], [0.006, -0.016], [0.010, -0.012], [0.010, -0.007],
+			[0.006, -0.003], [0.006, 0.013], [0.008, 0.014], [0.008, 0.019], [-0.002, 0.019]], neck, Vector3.UP, P.white(k), false, 0.0013)
+	k.trim([[-0.002, 0.244], [0.006, 0.244], [0.007, 0.253], [0.011, 0.254],
+			[0.014, 0.264], [0.024, 0.282], [0.028, 0.284], [0.028, 0.300], [-0.001, 0.300]], neck, Vector3.UP, P.white(k), false, 0.0018)
+	shade.trim([[0.0, 0.247], [0.009, 0.253], [0.028, 0.284], [0.028, 0.300], [0.0, 0.300]], neck, Vector3.UP, P.dark(shade), false, 0.0)
+
+
+## A shallow cassette of folded steel baffles over two crossed layers of expanded mesh.
+## The backing is recessed above the openings. Nothing projects past the oak return.
+static func _hood_filter(k: Kit, cx: float) -> void:
+	var centre := Vector3(cx, 1.607, 0.20)
+	k.slab(Vector3(0.393, 0.002, 0.243), 0.012, centre + Vector3.UP * 0.008, P.dark(k), 0.0)
+	for s: float in [-1.0, 1.0]:
+		var wire := P.m(k, &"brushed_metal", Color("adaca2") if s > 0.0 else Color("837e76"))
+		var edge := Vector3(-1, 0, s) * 0.00047
+		for j in range(-36, 37):
+			var x := j * 0.0082
+			var z0 := maxf(-0.114, -s * x - 0.189)
+			var z1 := minf(0.114, -s * x + 0.189)
+			var a := centre + Vector3(x + s * z0, 0.006 + s * 0.00026, z0)
+			var b := centre + Vector3(x + s * z1, 0.006 + s * 0.00026, z1)
+			k.quad(a + edge, b + edge, b - edge, a - edge, wire)
+	for j in 11:
+		var p := centre + Vector3.FORWARD * (j - 5) * 0.0205
+		k.trim([[-0.006, 0.005], [-0.005, -0.0008], [-0.003, -0.002], [0.003, -0.002],
+				[0.004, -0.001], [0.006, 0.003], [0.005, 0.003], [0.002, -0.001], [-0.004, -0.001]],
+				[p - Vector3.RIGHT * 0.190, p + Vector3.RIGHT * 0.190], Vector3.UP, P.m(k, &"brushed_metal"), false, 0.0)
+	P.loft(k, Vector2(0.400, 0.250), 0.014, [[-0.013, 0.008], [-0.013, -0.001],
+			[-0.012, -0.003], [-0.002, -0.003], [0.0, -0.001], [0.0, 0.005], [-0.002, 0.008]],
+			centre, P.m(k, &"brushed_metal"), 0.0, 4)
+	for s: float in [-1.0, 1.0]:
+		for z: float in [0.083, 0.317]:
+			_hood_screw(k, Kit.put(cx + s * 0.191, 1.604, z, s * 27, 180))
+		# Hooks on the wall edge of the frame.
+		k.box(Vector3(0.033, 0.010, 0.021), Vector3(cx + s * 0.133, 1.611, 0.066), P.m(k, &"brushed_metal"), 0.002)
+		k.box(Vector3(0.024, 0.003, 0.013), Vector3(cx + s * 0.133, 1.605, 0.072), P.m(k, &"brushed_metal", Color("918f87")), 0.0008)
+	# Folded finger catch on the front edge, with a ridged thumb tab.
+	var latch := Kit.put(cx, 1.607, 0.334)
+	k.slab(Vector3(0.104, 0.010, 0.036), 0.008, latch * Kit.put(0, 0.004, 0.006), P.m(k, &"brushed_metal"), 0.0014)
+	k.slab(Vector3(0.068, 0.002, 0.020), 0.008, latch * Kit.put(0, -0.001, 0.007), P.dark(k), 0.0004)
+	k.box(Vector3(0.048, 0.004, 0.016), latch * Kit.put(0, -0.003, -0.004), P.m(k, &"brushed_metal", Color("d6d2c6")), 0.001)
+	for j in 7:
+		k.box(Vector3(0.002, 0.001, 0.010), latch * Kit.put((j - 3) * 0.005, -0.005, -0.004), P.m(k, &"brushed_metal", Color("928e86")), 0.0)
+	for s: float in [-1.0, 1.0]:
+		_hood_screw(k, latch * Kit.put(s * 0.042, -0.001, 0.007, s * 23, 180))
+		for z: float in [0.042, 0.316]:
+			_hood_screw(k, Kit.put(cx + s * 0.277, 1.615, z, z * 200, 180))
+
+
+static func _hood_screw(k: Kit, at: Transform3D) -> void:
+	k.lathe([[0.0036, -0.0004], [0.0036, 0.0007], [0.0029, 0.0012], [0.0, 0.0012]], at, P.m(k, &"brushed_metal"), 0.0, 12)
+	k.box(Vector3(0.004, 0.00025, 0.0008), at * Kit.put(0, 0.0012, 0), P.dark(k), 0.0)
+
+
+## The two 26 mm lenses in KitchenLife span y=1.602..1.608. The retainer catches their
+## bevel, leaving the full luminous face open. A spring clip locks into each of the slots.
+static func _hood_light(k: Kit, x: float) -> void:
+	var at := Kit.put(x, 1.602, 0.20)
+	k.lathe([[0.0256, 0.006], [0.0256, 0.0006], [0.0264, -0.0003], [0.028, -0.0003],
+			[0.0288, 0.0005], [0.0292, -0.0003], [0.0307, -0.0003], [0.0325, 0.001],
+			[0.0325, 0.0025], [0.031, 0.003], [0.031, 0.0105], [0.033, 0.0115], [0.033, 0.014]],
+			at, P.m(k, &"brushed_metal"), 0.0, 32)
+	k.lathe([[0.031, 0.009], [0.032, 0.009], [0.0325, 0.0096], [0.0325, 0.0114], [0.031, 0.0114]], at, P.dark(k), 0.0, 28)
+	k.lathe([[0.027, -0.0002], [0.0273, -0.0006], [0.0282, -0.0006], [0.0286, 0.0005]], at, P.brass(k), 0.0, 32)
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(0.005, 0.0006, 0.0014), at * Kit.put(0, -0.0004, s * 0.030), P.dark(k), 0.0)
+		k.box(Vector3(0.003, 0.0008, 0.003), at * Kit.put(s * 0.0047, -0.0005, s * 0.0285), P.m(k, &"brushed_metal"), 0.0002)
+
+
+## Brass push-buttons at their original centres, with unlit silk-screened legends.
+static func _hood_keys(k: Kit, cx: float) -> void:
+	var plate := Kit.put(cx + 0.13, 1.664, 0.467)
+	k.slab(Vector3(0.132, 0.002, 0.055), 0.009, plate * Kit.put(0, 0, 0.0006) * P.OUT, P.brass(k), 0.0006)
+	k.slab(Vector3(0.127, 0.0013, 0.050), 0.007, plate * Kit.put(0, 0, 0.0018) * P.OUT, P.m(k, &"plastic", Color("273e37")), 0.0004)
+	for s: float in [-1.0, 1.0]:
+		_hood_screw(k, plate * Kit.put(s * 0.054, 0, 0.0024, 0, 0, s * 25) * P.OUT)
+	for j in 3:
+		var key := plate * Kit.put((j - 1) * 0.030, -0.009, 0) * P.OUT
+		k.lathe([[0.0108, 0.002], [0.0108, 0.003], [0.010, 0.0036], [0.007, 0.0036]], key, P.dark(k), 0.0, 20)
+		k.lathe([[0.008, 0.003], [0.008, 0.0058], [0.007, 0.0068], [0.006, 0.007],
+				[0.0055, 0.0066], [0.0, 0.0064]], key, P.brass(k), 0.0, 24)
+		var mark := plate * Kit.put((j - 1) * 0.030, 0.011, 0.0028)
+		var ink := P.m(k, &"plastic", Color("ffebbc"))
+		if j == 0:
+			k.lathe([[0.0048, 0], [0.0035, 0]], mark * Kit.put(0, 0.002, 0) * P.OUT, ink, 0.0, 18)
+			for y: float in [-0.003, -0.005, -0.007]:
+				k.box(Vector3(0.005, 0.001, 0.0003), mark * Kit.put(0, y, 0), ink, 0.0)
+		else:
+			var fan := mark * Kit.put(-0.003, 0, 0)
+			k.lathe([[0.0015, 0], [0.0, 0]], fan * P.OUT, ink, 0.0, 10)
+			for blade in 3:
+				var turn := fan * Kit.put(0, 0, 0, 0, 0, blade * 120)
+				k.quad(turn * Vector3(-0.0006, 0.001, 0), turn * Vector3(-0.004, 0.0048, 0),
+						turn * Vector3(-0.0004, 0.0065, 0), turn * Vector3(0.0012, 0.001, 0), ink)
+			for line in j:
+				k.box(Vector3(0.0012, 0.006, 0.0003), mark * Kit.put(0.006 + line * 0.003, 0, 0), ink, 0.0)
 
 
 # =====================================================================  what lies in the cupboards

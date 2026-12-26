@@ -5,6 +5,80 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"woolend": [Vector3(0.237, 0.132, 1.426), Vector3(0.135, 0.012, 1.228), 51.0],
+	"rugpress": [Vector3(-2.053, 0.083, 0.515), Vector3(-2, 0.016, 0.63), 31.0],
+	"rugclean": [Vector3(-2.087, 0.166, 0.527), Vector3(-2, 0.017, 0.63), 35.0],
+	"firering": [Vector3(0.306, 0.32, -2.023), Vector3(0.129, 0.183, -2.223), 39.0],
+	"ventnut": [Vector3(1.079, 0.135, -2.109), Vector3(0.935, 0.122, -2.231), 33.0],
+	"officeheat": [Vector3(6.019, 0.14, -2.021), Vector3(6.465, 0.158, -2.31), 48.0],
+	"suspended": [Vector3(-3.331, 2.34, 1.828), Vector3(-3.1, 2.528, 2), 42.0],
+	"shadeedge": [Vector3(4.63, 1.765, -2.862), Vector3(4.75, 2.026, -3), 50.0],
+	"shadehinge": [Vector3(4.54, 2.459, -2.835), Vector3(4.75, 2.551, -3), 39.0],
+	"wickerline": [Vector3(4.053, 1.874, 1.751), Vector3(4.441, 2.111, 1.917), 39.0],
+	"hobedge": [Vector3(-5.951, 1.518, -4.433), Vector3(-6.15, 1.706, -4.248), 38.0],
+	"westupper": [Vector3(-6.109, 1.155, -4.122), Vector3(-6.463, 1.467, -4.51), 47.0],
+	"ovenview": [Vector3(-5.68, 1.322, -3.814), Vector3(-6.423, 1.604, -4.087), 53.0],
+	"filtermesh": [Vector3(-6.28, 1.476, -4.086), Vector3(-6.295, 1.607, -3.991), 38.0],
+	"barlamps": [Vector3(-4.115, 1.328, -2.011), Vector3(-4.488, 1.84, -1.018), 49.0],
+	"bartop": [Vector3(-4.522, 1.974, -1.291), Vector3(-4.74, 1.877, -1.02), 34.0],
+	"barhook": [Vector3(-4.937, 2.138, -1.303), Vector3(-4.74, 2.28, -1.02), 44.0],
+	"barbulb": [Vector3(-4.765, 1.518, -1.054), Vector3(-4.74, 1.785, -1.02), 46.0],
+	"barwire": [Vector3(-4.258, 0.627, -0.45), Vector3(-4.436, 1.986, -1.012), 39.0],
+	"barshade": [Vector3(-4.087, 1.612, -1.223), Vector3(-4.173, 1.74, -1.086), 45.0],
+	"barfromroom": [Vector3(-4.825, 1.392, 0.205), Vector3(-4.44, 1.791, -1.04), 40.0],
+	"heatwheel": [Vector3(-0.125, 0.26, -1.93), Vector3(0.145, 0.126, -2.23), 41.0],
+	"heatfeet": [Vector3(0.72, 0.072, -1.8), Vector3(0.83, 0.108, -2.23), 43.0],
+	"heatrib": [Vector3(0.28, 0.233, -1.96), Vector3(0.55, 0.31, -2.223), 44.0],
+	"heatcap": [Vector3(1.144, 0.747, -2.037), Vector3(0.933, 0.656, -2.229), 40.0],
+	"heatturn": [Vector3(1.243, 0.163, -2.1), Vector3(0.949, 0.126, -2.227), 42.0],
+	"heatpipe": [Vector3(0.273, 0.083, -2.097), Vector3(0.126, 0.019, -2.23), 39.0],
+	"heatback": [Vector3(0.021, 0.544, -2.296), Vector3(0.551, 0.589, -2.302), 52.0],
+	"heatview": [Vector3(-0.56, 0.214, -1.365), Vector3(0.476, 0.29, -2.224), 56.0],
+	"bedheat": [Vector3(5.83, 0.23, 3.036), Vector3(6.5, 0.19, 2.339), 51.0],
+	"rocker": [Vector3(0.148, 1.177, -2.136), Vector3(0, 1.12, -2.327), 39.0],
+	"flick": [Vector3(-4.977, 1.094, -1.306), Vector3(-5.18, 1.12, -1.06), 40.0],
+	"plugface": [Vector3(2.113, 0.337, 3.46), Vector3(2.327, 0.29, 3.4), 42.0],
+	"socketlow": [Vector3(2.165, 0.103, 3.533), Vector3(2.338, 0.275, 3.4), 38.0],
+	"opaline": [Vector3(0.2, 2.18, -1.4), Vector3(-0.2, 2.415, -1.7), 53.0],
+	"opalcup": [Vector3(1.696, 2.435, 3.25), Vector3(1.396, 2.546, 3.1), 41.0],
+	"deskshade": [Vector3(4.23, 1.68, -2.51), Vector3(4.75, 2.04, -3), 42.0],
+	"domecord": [Vector3(5.512, 2.23, -2.482), Vector3(4.75, 2.212, -3), 51.0],
+	"ricepaper": [Vector3(3.798, 2.03, 2.454), Vector3(4.5, 2.145, 2), 51.0],
+	"paperneck": [Vector3(4.741, 2.489, 1.688), Vector3(4.5, 2.379, 2), 47.0],
+	"drumtop": [Vector3(-2.684, 2.521, 2.068), Vector3(-3.089, 2.23, 2), 54.0],
+	"drumlow": [Vector3(-3.536, 1.813, 2.253), Vector3(-3.1, 2.157, 2), 54.0],
+	"drumline": [Vector3(-4.126, 0.24, 1.079), Vector3(-3.1, 2.25, 2), 47.0],
+	"roundlight": [Vector3(-4.69, 1.967, -2.67), Vector3(-4.1, 2.166, -2.9), 53.0],
+	"globeseam": [Vector3(-4.165, 2.305, -2.587), Vector3(-4.1, 2.176, -2.9), 41.0],
+	"rugwide": [Vector3(-3.17, 0.59, -0.14), Vector3(-1.28, 0.036, 1.29), 54.0],
+	"rugcat": [Vector3(-2.819, 0.194, 0.945), Vector3(-1.066, 0.017, 0.715), 52.0],
+	"rugedge": [Vector3(-2.18, 0.11, 0.08), Vector3(-1.99, 0.016, 0.39), 48.0],
+	"rugknot": [Vector3(-2.82, 0.107, 0.53), Vector3(-2.56, 0.008, 0.7), 48.0],
+	"rugcorner": [Vector3(-2.78, 0.119, 0.149), Vector3(-2.51, 0.019, 0.404), 48.0],
+	"rugsun": [Vector3(-2.681, 0.176, 1.948), Vector3(-2.519, 0.008, 1.646), 43.0],
+	"rugnap": [Vector3(-2.23, 0.066, 0.24), Vector3(-1.61, 0.026, 0.66), 48.0],
+	"rugskein": [Vector3(-2.14, 0.117, 0.53), Vector3(-2.027, 0.017, 0.623), 39.0],
+	"rugborder": [Vector3(-1.561, 0.142, 0.49), Vector3(-1.39, 0.018, 1.117), 47.0],
+	"rugstitch": [Vector3(-1.842, 0.082, 0.301), Vector3(-1.773, 0.012, 0.381), 43.0],
+	"rugpath": [Vector3(-2.195, 0.355, 0.431), Vector3(-1.948, 0.017, 0.632), 45.0],
+	"rugpaw": [Vector3(-2.087, 0.166, 0.527), Vector3(-2, 0.017, 0.63), 35.0],
+	"rugrest": [Vector3(-2.087, 0.166, 0.527), Vector3(-2, 0.017, 0.63), 35.0],
+	"rugtop": [Vector3(-2.26, 0.621, 0.536), Vector3(-2.224, 0.016, 0.692), 48.0],
+	"rugtablet": [Vector3(-1.921, 0.105, 1.279), Vector3(-1.342, 0.041, 1.241), 48.0],
+	"hoodlow": [Vector3(-5.02, 0.39, -3.43), Vector3(-6.25, 1.6, -4.005), 56.0],
+	"hoodfront": [Vector3(-5.25, 1.6, -3.7), Vector3(-6.22, 1.9, -4.005), 54.0],
+	"hoodsteel": [Vector3(-6.13, 1.18, -4), Vector3(-6.36, 1.61, -4.005), 57.0],
+	"hoodfilter": [Vector3(-6.26, 1.386, -3.965), Vector3(-6.401, 1.61, -4.005), 51.0],
+	"hoodkeys": [Vector3(-5.91, 1.654, -4.18), Vector3(-6.133, 1.655, -4.135), 36.0],
+	"hoodchimney": [Vector3(-5.83, 2.235, -3.55), Vector3(-6.37, 2.33, -4.005), 48.0],
+	"hoodcorner": [Vector3(-6.02, 1.255, -4.25), Vector3(-6.31, 1.47, -4.535), 46.0],
+	"hoodlamp": [Vector3(-6.238, 1.49, -3.735), Vector3(-6.4, 1.603, -3.77), 40.0],
+	"hoodpair": [Vector3(-6.17, 1.105, -4.005), Vector3(-6.4, 1.603, -4.005), 50.0],
+	"hoodopen": [Vector3(-5.339, 1.514, -4.375), Vector3(-6.235, 1.691, -4.311), 49.0],
+	"hoodgap": [Vector3(-5.958, 1.893, -4.078), Vector3(-6.168, 1.698, -4.312), 43.0],
+	"hoodlip": [Vector3(-6.038, 1.436, -3.539), Vector3(-6.16, 1.63, -3.761), 42.0],
+	"hoodside": [Vector3(-6.064, 1.78, -3.369), Vector3(-6.35, 1.973, -3.826), 47.0],
+	"hoodrange": [Vector3(-4.147, 1.142, -3.099), Vector3(-6.294, 1.548, -3.927), 46.0],
 	"mailflap": [Vector3(1.58, 0.829, 4.624), Vector3(1.402, 0.89, 4.994), 39.0],
 	"outsidepost": [Vector3(1.14, 0.99, 5.474), Vector3(1.4, 0.89, 5.045), 37.0],
 	"deadbolt": [Vector3(1.617, 1.135, 4.717), Vector3(1.812, 1.079, 4.995), 42.0],
@@ -589,6 +663,8 @@ const VIEWS := {
 }
 
 const OPEN_LEAVES := {
+	"hoodopen": ["Kitchen/WallUnits/CupboardWest"],
+	"hoodgap": ["Kitchen/WallUnits/CupboardWest"],
 	"openmedia": ["Living/TvDoorLeft", "Living/TvDoorRight"],
 	"mediashelf": ["Living/TvDoorRight"],
 	"opencorner": ["Kitchen/WallUnits/CupboardCorner", "Kitchen/WallUnits/CupboardGlass"],
@@ -908,6 +984,14 @@ func _check_glow(id: StringName, mesh: String, strength: float) -> void:
 
 func _check_room_lights(views: PackedStringArray) -> void:
 	var h := float(World.clock.hour)
+	if views.has("drumtop"):
+		for key: StringName in Plan.CEILING_LAMPS:
+			var id := StringName("ceiling_" + key)
+			var body := "Body" if Plan.CEILING_LAMPS[key].look == "school" else "Swing/Shade/Body"
+			await _check_glow(id, body, _scheduled(HouseLight.HOURS[id], h))
+	if views.has("hoodlamp") or views.has("barbulb"):
+		for id: StringName in [&"hood", &"bar_left", &"bar_right"]:
+			await _check_glow(id, "Glow" if id == &"hood" else "Lamp", _scheduled(KitchenLife.HOURS[id], h))
 	if views.has("lanternhead"):
 		await _check_glow(&"street", "Body", 1.0 if h >= 16.0 or h < 8.0 else 0.0)
 	if views.has("timepiece"):
@@ -958,8 +1042,70 @@ func _check_vines() -> void:
 		expect(gap > 0, "the leaves clear %s by %.2f mm" % [id, 1000.0 * gap])
 
 
+func _scheduled(periods: Array, hour: float) -> float:
+	for p: Array in periods:
+		if p[0] <= p[1]:
+			if hour >= p[0] and hour < p[1]: return p[2]
+		elif hour >= p[0] or hour < p[1]:
+			return p[2]
+	return 0.0
+
+
+func _check_heat() -> void:
+	for room: StringName in Plan.RADIATORS:
+		var layout: Dictionary = Plan.RADIATORS[room]
+		var mid := Fixtures.at_wall(layout.at, layout.yaw) * Vector3(0, 0, -0.11)
+		var warm := World.house.get_node("Warm_" + room) as StaticBody3D
+		var size: Vector2 = layout.size
+		_landing(mid + Vector3.UP * size.y, "%s radiator" % room)
+		expect(warm.get_meta(&"warm", 0.0) == 1.0 and warm.global_position.is_equal_approx(mid + Vector3.UP * size.y * 0.5), "%s retains its warm spot" % room)
+
+
+func _check_pendants() -> void:
+	var heights := {"paper": 0.46, "globe": 0.53, "drum": 0.425, "dome": 0.59}
+	var radii := {"paper": 0.225, "globe": 0.115, "drum": 0.23, "dome": 0.18}
+	for key: StringName in Plan.CEILING_LAMPS:
+		var layout: Dictionary = Plan.CEILING_LAMPS[key]
+		if layout.look == "school": continue
+		var swing: LampSwing = LampSwing.all[key]
+		var at: Vector3 = layout.at
+		var body := swing.shade.get_node("Body") as MeshInstance3D
+		expect(swing.middle().is_equal_approx(at - Vector3.UP * heights[layout.look]) and is_equal_approx(swing.wide, radii[layout.look]), "the cat can reach the same rim in %s" % key)
+		expect(body.layers == LivingShade.LAYER, "%s shade stays off the lamp shadow layer" % key)
+
+
+func _check_canopy() -> void:
+	var hood := World.house.get_node("Kitchen/Hood/Hood") as MeshInstance3D
+	var door := World.house.get_node("Kitchen/WallUnits/CupboardWest") as Leaf
+	var relative := door.pose_at(0).affine_inverse() * hood.global_transform
+	var beyond := door.travel - PI * 0.5
+	var gap := INF
+	# For the first quarter turn the door stays on the cupboard side of
+	# the hinge. Beyond it, the fully open face comes closest to the hood.
+	for i in hood.mesh.get_surface_count():
+		var points: PackedVector3Array = hood.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		for p in points:
+			var q := relative * p
+			gap = minf(gap, -q.x * cos(beyond) - maxf(q.z, 0.0) * sin(beyond))
+	expect(is_equal_approx(rad_to_deg(door.travel), 112.0) and gap > 0.010, "the hood clears the entire cupboard sweep by at least %.2f mm" % (1000.0 * gap))
+	var point := KitchenParts.WEST * Vector3(0.46, 1.6, 0.21)
+	var hit := World.ray(point - Vector3.UP * 0.08, point + Vector3.UP * 0.04, World.L_FURNITURE)
+	expect(not hit.is_empty() and point.distance_to(hit.position) < 0.001, "the hood keeps its underside height")
+	var glow := World.house.get_node("Kitchen/Life/HoodLamp/Glow") as MeshInstance3D
+	expect(glow.global_position.is_equal_approx(Vector3(-6.4, 1.604, -4.005)), "the two range lights stay over the burners")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
 	_check_landings(views)
+	if views.has("heatwheel"): _check_heat()
+	if views.has("drumtop"): _check_pendants()
+	if views.has("hoodopen"): _check_canopy()
+	if views.has("rugedge"):
+		var rug := World.house.get_node("Living/Rug") as LivingRug
+		for p in [Vector3(-2.51, 0.016, 0.409), Vector3(-2, 0.016, 0.63), Vector3(0.10, 0.016, 1.57)]:
+			_landing(p, "wool pile")
+		var mat := (rug.get_node("Pile") as MeshInstance3D).mesh.surface_get_material(0) as ShaderMaterial
+		expect(mat.get_shader_parameter("tread") == rug._tread_tex, "the visible pile reads the paw print texture")
 	if views.has("bathstep"):
 		for key: StringName in World.house.doors:
 			var door: Door = World.house.doors[key]
@@ -1174,6 +1320,9 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 		expect(_casts(cells, board * Vector3(0.12, 1.551, -0.1), board * Vector3(0.12, 1.47, -0.1)), "the shelf shades the wall below")
 		expect(not _casts(cells, board * Vector3(0, 1.41, -0.26), board * Vector3(0, 1.41, -0.018)), "light passes between the brackets")
 	elif room == "Kitchen":
+		var hob := KitchenParts.WEST * Vector3(0.46, 1.574, 0.21)
+		expect(_casts(cells, hob, hob + Vector3.UP * 0.10), "the filter shades the stove")
+		expect(not _casts(cells, hob, hob - Vector3.UP * 0.43), "the hood light reaches the hob")
 		expect(_casts(cells, Vector3(-5.906, 2.209, -4.74), Vector3(-5.906, 2.209, -4.90)), "the glazed pot blocks light")
 		expect(not _casts(cells, Vector3(-6.05, 2.22, -4.78), Vector3(-6.05, 2.22, -4.93)), "the space beside the glazed pot stays open")
 		for centre: Vector3 in [Vector3(-6.36, 2.22, -4.76), Vector3(-2.02, 2.22, -4.835)]:
@@ -1230,7 +1379,8 @@ func _geometry() -> void:
 	expect(_casts(lamp, bulb, bulb + Vector3.UP * 0.56), "the hood shields the top of the lantern")
 	expect(not _casts(lamp, bulb, Vector3(-2.6, 0.0, 3.0)), "the street light can reach the house")
 	for path in ["Living/WallClock/Face", "Living/WallShelf", "Living/Pictures", "Kitchen/Counters/OnTheCupboards",
-			"Casings", "Living/TelevisionCabinet", "Hall/Walls/KeyBoard", "Kitchen/Fridge/FridgeDoorInside", "Kitchen/Fridge/FreezerDoorInside"]:
+			"Casings", "Living/TelevisionCabinet", "Hall/Walls/KeyBoard", "Kitchen/Fridge/FridgeDoorInside", "Kitchen/Fridge/FreezerDoorInside",
+			"Living/Rug/Ground", "Living/Rug/Pile", "Kitchen/Hood/Hood", "Kitchen/Life/BarLamp0/Lamp", "Pipes_hall", "Plates", "Lamp_living/Swing/Shade/Body"]:
 		var model := World.house.get_node(path) as MeshInstance3D
 		var count := 0
 		for i in model.mesh.get_surface_count():
@@ -1249,6 +1399,15 @@ func _geometry() -> void:
 			var count := mesh.surface_get_array_index_len(part)
 			triangles += (count if count > 0 else mesh.surface_get_array_len(part)) / 3
 	print("GEOMETRY Shell static shadow cells %d triangles %d" % [shell.size(), triangles])
+	for room: StringName in Plan.RADIATORS:
+		var layout: Dictionary = Plan.RADIATORS[room]
+		var wall := Fixtures.at_wall(layout.at, layout.yaw)
+		var n := int(layout.size.x / 0.052)
+		var x := 0.026 if n % 2 == 0 else 0.0
+		var rib := wall * Vector3(x, 0.25, -0.20)
+		var slot := wall * Vector3(x + 0.026, 0.25, -0.20)
+		expect(_casts(shell, rib, rib + wall.basis.z * 0.165), "%s fins cast a shadow" % room)
+		expect(not _casts(shell, slot, slot + wall.basis.z * 0.165), "light passes between the %s fins" % room)
 	for key: StringName in Plan.OPENINGS:
 		var o: Dictionary = Plan.OPENINGS[key]
 		if o.kind in ["arch", "door", "front"]:
@@ -1285,6 +1444,24 @@ func _geometry() -> void:
 		_check_shadows(room, cells)
 
 
+## Use real pile impressions. Age the test samples without changing the game clock.
+func _tread_sample(rug: LivingRug, aged: bool) -> void:
+	for p: Vector3 in [Vector3(-2.13, 0.016, 0.51), Vector3(-2, 0.016, 0.63),
+			Vector3(-1.86, 0.016, 0.56), Vector3(-1.73, 0.016, 0.68)]:
+		rug.stamp(p, 0.024, 0.85)
+	if aged:
+		for x in rug._tread.get_width():
+			for y in rug._tread.get_height():
+				var sample := rug._tread.get_pixel(x, y)
+				if sample.r <= 0.0: continue
+				sample.g -= 90.0
+				rug._tread.set_pixel(x, y, sample)
+	var mark := rug._tread.get_pixel(44, 20)
+	var depth := mark.r * exp(-maxf(World._time - mark.g, 0.0) / 45.0)
+	expect(depth < 0.13 and depth > 0.1 if aged else depth > 0.8, "the wool springs back" if aged else "a paw presses the pile")
+	rug._tread_tex.update(rug._tread)
+
+
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
 	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
@@ -1319,12 +1496,21 @@ func go() -> void:
 				original[leaf] = (World.house.get_node(leaf) as Leaf).amount
 				await _position_leaf(leaf, true)
 			if id == "lapcover": await _position_leaf("Office/OfficePiece1/LaptopLid", false)
+			var rug: LivingRug
+			var unmarked: Image
+			if id in ["rugpaw", "rugpath", "rugrest", "rugpress"]:
+				rug = World.house.get_node("Living/Rug") as LivingRug
+				unmarked = rug._tread.duplicate()
+				_tread_sample(rug, id == "rugrest")
 			look(v[0], v[1], v[2])
 			await wait(24)
 			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
+			if rug:
+				rug._tread.copy_from(unmarked)
+				rug._tread_tex.update(rug._tread)
 			if id == "anglepoise" and is_equal_approx(float(h), 17.0):
 				# Sample the bare wall on the right of the articulated arm, above
 				# and below the shade. A flipped projector lights the ceiling.
