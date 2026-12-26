@@ -246,7 +246,9 @@ func enter(how: StringName = &"sofa") -> void:
 ## The cat goes home. how: &"bellows" flies, everything else is over within this call.
 func leave(how: StringName = &"bellows") -> void:
 	if not inside:
-		if is_travelling and how != &"bellows": _break_off()          # on its way down, the house has not slept yet
+		if is_travelling and how != &"bellows":          # on its way down, the house has not slept yet
+			_break_off()
+			_put_cat(Away.DOOR, 0.0)
 		return
 	var show_it := how == &"bellows" and way_out != null and way_out.has_method(&"fly")
 	if show_it:
@@ -292,10 +294,11 @@ func _physics_process(dt: float) -> void:
 
 ## Everything in the other order. The cat stands before the sofa afterwards.
 func _fall_asleep() -> void:
+	if Tricks.me: Tricks.me.run.finish()          # it belongs to this place as long as inside is true
 	for i in range(_order.size() - 1, -1, -1): if _parts[_order[i]].has_method(&"sleep"): _parts[_order[i]].call(&"sleep")
 	things.send_home()
 	inside = false
-	_put_cat(Away.DOOR, 0.0 if way_out == null else PI)
+	_put_cat(Away.DOOR, 0.0)
 	things.put_away()
 	if air and air.has_method(&"off"): air.call(&"off")
 	place.visible = false

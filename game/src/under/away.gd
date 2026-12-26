@@ -29,7 +29,6 @@ func go() -> void:
 func back() -> void:
 	if not is_away: return
 	is_away = false
-	if Tricks.me: Tricks.me.run.finish()
 	Bus.spells_end.emit(&"under")
 	while not _undo.is_empty(): _undo.pop_back().call()
 	if World.house and World.house.view and World.cam: World.house.view.look(World.cam.global_position)
