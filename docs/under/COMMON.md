@@ -33,11 +33,14 @@ WIN=1 SIZE=640x360 WITH=... bash tools/hp.sh <<< "f1 150 --auto=t_under_mine --o
 - **Split a test into parts that do not need each other and start them in one call.** Each part should end within about a minute after the start of the game. Give every such call a time limit of 600000 ms.
 - `T0` made `game/tests/under_bench.gd`: extend it, it brings the cat to the place in one line.
 - The live bench on this computer (`BENCH=under_<task> bash tools/live.sh start ..`) only for the last look in full size, for speed with `QUIET=1`, and never longer than you look. Close it.
-- Look at every picture you make: from the height of the cat (0.3 m), and close up. A green test does not prove that it looks right. Would a stranger take it for a photograph? Then ask Gemini once or twice: `MODEL=gemini-4-neon-high bash tools/ask_gemini.sh "What looks fake? What is not funny?" shots/under/a.jpg`.
+- Look at every picture you make: from the height of the cat (0.3 m), and close up. A green test does not prove that it looks right. Would a stranger take it for a photograph? Then ask Gemini once or twice (its allowance is used up on 26 December until about 15:00: until then judge alone, strictly, and say so in your report): `MODEL=gemini-4-neon-high bash tools/ask_gemini.sh "What looks fake? What is not funny?" shots/under/a.jpg`.
 - Do not play the old tests, the lead does that at the end. Never weaken a check to make it green.
 
 ## Costs
 60 pictures per second at 2560 x 1440 on the RX 6800 XT with an old processor. While the cat is in the place: below 1500 draws, all scripts of the place together below 3 ms, one part below 0.5 ms. While the cat is in the house: nothing at all (`process_mode` disabled, hidden). Merge what stands still into few meshes, move with shaders what only has to look alive, keep loose bodies asleep.
+
+## When you are finished
+Everything committed, STATE written: `bash tools/under/gate.sh done <your task>`. Others wait for exactly that. `bash tools/under/gate.sh show` says who runs.
 
 ## Last message
 At most 20 lines: what works, the proof (lines of the test, names of pictures), how others use it, what is weak, what comes next. Say plainly what you did not finish.
