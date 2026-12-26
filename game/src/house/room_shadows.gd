@@ -6,10 +6,14 @@ extends Node
 ##  2. Every room has a picture layer (BIT). A room into which the sun or the moon does not shine throws no shadow for them. Rays from the windows through arches and doors find that out.
 ##     In the same way a lamp throws no shadow for rooms that its light cannot reach through arches and open doors.
 ##     A loose thing is on the layer of its room while it sleeps. Whatever moves or is new is on layer 1 and always throws its shadow.
-##  3. The loose things of a room that lie still throw one shadow together, see RestingShadows.
+##  3. The loose things of a room that lie still throw one shadow together, see RestingShadows. Others that are awake but do not move (new ones, or ones from another room) hold their shadow still:
+##     a lamp draws everything again as soon as one shadow in its reach moves, be it by a thousandth of a millimetre.
+##  4. What stands in the garden beyond the reach of every lamp of the house is on layer FAR, and these lamps leave it out.
 
 const BIT := {&"kitchen": 1 << 2, &"utility": 1 << 3, &"bath": 1 << 4, &"office": 1 << 5, &"hall": 1 << 6, &"entry": 1 << 6, &"living": 1 << 7, &"bedroom": 1 << 8}
 const ROOMS := 0x1FC             ## all of these layers
+const FAR := 1 << 9              ## things of the garden that no lamp of the house reaches
+const REACH := 0.9               ## of the range of a lamp. In the last tenth less than a hundredth of its light is left
 const EVERYTHING := 0xFFFFFFFF
 const TURNED := 0.012            ## the sun has to move this much (radians) before the windows are asked again
 const LEAP := 0.10               ## more than that is a jump of the clock: all windows are asked at once
@@ -24,6 +28,7 @@ var lit := [EVERYTHING, EVERYTHING]        ## layers of the rooms that sun and m
 var _loose: Array[RigidBody3D] = []        ## things that belong to a room while they rest
 var _bits := {}                  ## thing -> [layer of its room, layer now]
 var _next := 0
+var _held := {}                  ## awake things whose shadow stands still -> {at, parts: [[mesh, its place], ...]}
 var _windows: Array[Dictionary] = []
 var _boxes := {}                 ## layer of a room -> its boxes
 var _asked := [Vector3.ZERO, Vector3.ZERO]
@@ -70,6 +75,7 @@ func gather() -> void:
 			var i := ShadowCells.caster(p[0], p[1], j.bit)
 			i.name = "RoomShadow"
 			(j.home as Node3D).add_child(i, true)
+	if World.house.garden: for m: MeshInstance3D in World.house.garden.find_children("*", "MeshInstance3D", true, false): _one_shadow(m)
 	for g: Node in World.house.find_children("*", "MeshInstance3D", true, false):
 		if g.has_meta(&"kit"): g.remove_meta(&"kit")
 		if g.has_meta(&"dark"): g.remove_meta(&"dark")
@@ -92,6 +98,17 @@ func _gather(roots: Array[Node], home: Node3D, bit: int) -> Dictionary:
 		else: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if home != World.house: paint(home, bit)
 	return {"home": home, "bit": bit, "v": v, "tri": tri, "parts": []}
+
+
+## Every material of a mesh is a draw of its own in every direction of every lamp. Its shadow needs no materials: the roof with its five cost 30 draws for a lamp in the living room.
+static func _one_shadow(m: MeshInstance3D) -> void:
+	if m.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_ON or m.mesh == null or m.mesh.get_surface_count() < 2: return
+	var p := _points(m)
+	if p.is_empty() or (p[1] as PackedVector3Array).is_empty(): return
+	var s := ShadowCells.caster(p[0], PackedInt32Array(Array((p[1] as PackedVector3Array).to_byte_array().to_float32_array())), m.layers)
+	s.name = "OneShadow"
+	m.add_child(s)
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Points and triangles of the shadow of a mesh in its own space. Empty when it was not built with a Kit.
@@ -143,6 +160,7 @@ static func both_sides(tri: PackedVector3Array) -> PackedVector3Array:
 
 ## When the loose things have come to rest (Props.calm), every room gets one shadow for all of them.
 func gather_loose() -> void:
+	_far_garden()
 	if World.props == null: return
 	var by_room := {}
 	for p in Props.all:
@@ -151,6 +169,33 @@ func gather_loose() -> void:
 		var n := RestingShadows.of(r, by_room[r], BIT[r])
 		World.house.add_child(n)
 		World.house.view.attach(r, n)
+
+
+## All pieces of a MultiMesh share one box. That of the fence or of the firs is as big as the garden, so every lamp in the house drew all of them in all six directions: a million triangles, and not one of them in its light.
+## What hangs higher than the highest lamp (the snow on the roof) throws its shadow from there only into the sky.
+func _far_garden() -> void:
+	if World.light == null or World.house.garden == null or World.house.view == null: return
+	var lamps: Array[OmniLight3D] = []
+	for id: StringName in World.light.lamps:
+		var l := World.light.lamps[id].light as OmniLight3D
+		if l and not World.house.view.reached(l.global_position).is_empty(): lamps.append(l)
+	if lamps.is_empty(): return
+	var top: float = lamps.map(func(l: OmniLight3D) -> float: return l.global_position.y).max() + 0.1
+	for g: GeometryInstance3D in World.house.garden.find_children("*", "GeometryInstance3D", true, false):
+		if g.layers != 1 or g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: continue
+		if g is MultiMeshInstance3D:
+			if g.multimesh and g.multimesh.mesh and not _in_reach(g, lamps): g.layers = FAR
+		elif g is MeshInstance3D and g.mesh and (g.global_transform * g.get_aabb()).position.y > top: g.layers = FAR
+
+
+static func _in_reach(m: MultiMeshInstance3D, lamps: Array[OmniLight3D]) -> bool:
+	var box := m.multimesh.mesh.get_aabb()
+	for i in m.multimesh.instance_count:
+		var b := m.global_transform * m.multimesh.get_instance_transform(i) * box
+		for l in lamps:
+			var p := l.global_position
+			if p.distance_to(p.clamp(b.position, b.end)) < l.omni_range * REACH: return true
+	return false
 
 
 static func _shift(tri: PackedVector3Array, by: int) -> PackedVector3Array:
@@ -184,7 +229,7 @@ static func paint(n: Node, bit: int) -> void:
 ## A loose thing belongs to its room while it rests.
 func follow(body: RigidBody3D, room: StringName) -> void:
 	if not _bits.has(body): _loose.append(body)
-	_bits[body] = [BIT.get(room, 1), _bits[body][1] if _bits.has(body) else 1]
+	_bits[body] = [BIT.get(room, 1), _bits[body][1] if _bits.has(body) else 1, {}]
 
 
 ## A few things in every picture: whatever has begun to move goes to layer 1, whatever rests goes back to its room. All of them take half a second.
@@ -198,10 +243,31 @@ func _look_after(count: int) -> void:
 			_bits.erase(body)
 			continue
 		var b: Array = _bits[body]
+		if body is Prop and not _held.has(body): _hold(body, b)
 		var want: int = b[0] if on and (body.sleeping or body.freeze) and not body.get(&"carried") else 1
 		if b[1] == want: continue
 		b[1] = want
 		paint(body, want)
+
+
+## Awake, but it has not moved for a while: its shadow stays where it is until the thing has really moved.
+func _hold(p: Prop, b: Array) -> void:
+	if not on or p.rests() or not p._throws_now or p._throws.is_empty() or not RestingShadows.calm(p, b[2]): return
+	var parts := []
+	for m in p._throws:
+		parts.append([m, m.transform])
+		m.top_level = true
+	_held[p] = {"at": p.global_transform, "parts": parts}
+
+
+func _let_go() -> void:
+	for p: Variant in _held.keys():
+		if is_instance_valid(p) and on and not p.rests() and p._throws_now and RestingShadows.still(p, _held[p].at): continue
+		for m: Array in _held[p].parts:
+			if not is_instance_valid(m[0]): continue
+			m[0].top_level = false
+			m[0].transform = m[1]
+		_held.erase(p)
 
 
 func _set_on(yes: bool) -> void:
@@ -210,11 +276,12 @@ func _set_on(yes: bool) -> void:
 	_row = [-1, -1]
 	if not yes and World.light:
 		for l: DirectionalLight3D in [World.light.sun, World.light.moon]: l.shadow_caster_mask = EVERYTHING
-		for id: StringName in World.light.lamps: World.light.lamps[id].light.shadow_caster_mask |= ROOMS
+		for id: StringName in World.light.lamps: World.light.lamps[id].light.shadow_caster_mask |= ROOMS | FAR
 
 
 # =====================================================================  where sun and moon shine
 func _process(_delta: float) -> void:
+	_let_go()
 	_look_after(12)
 	if not on or World.light == null: return
 	_ask_lamp()
@@ -231,8 +298,8 @@ func _ask_lamp() -> void:
 	if not light.visible or not light is OmniLight3D: return
 	var rooms := 0
 	for r: StringName in World.house.view.reached(light.global_position): rooms |= BIT[r]
-	var mask := light.shadow_caster_mask | ROOMS                  # the other layers are not ours: LivingShade takes the shades out
-	if rooms: mask &= ~(ROOMS & ~rooms)
+	var mask := light.shadow_caster_mask | ROOMS | FAR                  # the other layers are not ours: LivingShade takes the shades out
+	if rooms: mask &= ~(ROOMS & ~rooms | FAR)
 	if light.shadow_caster_mask != mask: light.shadow_caster_mask = mask
 
 

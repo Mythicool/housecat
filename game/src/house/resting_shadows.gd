@@ -1,9 +1,10 @@
 class_name RestingShadows
 extends Node3D
-## Shared shadows for the loose things of a room that lie still, one mesh for each cell of the floor (ShadowCells.SIZE). Every thing has a slot in one of them: its points in the space of the room. A thing that begins to move leaves its slot in the same
+## Shared shadows for the loose things of a room that lie still, one mesh for each cell of the floor (ShadowCells.SIZE). Every thing has a slot in one of them: its points in the space of the room. A thing that really moves (awake is not enough) leaves its slot in the same
 ## picture (all its points go to one place, nothing is left to draw) and throws its own shadow, until it rests in this room again. RoomShadows makes one for every room.
 
 const NOWHERE := Vector3(0.0, -50.0, 0.0)
+const CALM := 600                ## milliseconds
 
 var room: StringName
 var _slots: Array[Dictionary] = []         ## {prop, caster: the mesh, from, count, at: where it lay when it was written, full}
@@ -56,19 +57,40 @@ static func _place(p: Prop) -> Transform3D:
 
 
 ## Every thing is asked in every picture if it still lies there (0.1 ms for 360 things): a shadow that stays behind for a moment would be seen. Coming back may take a while.
+## Being awake is no reason to leave: Robin's body at the table keeps the whole dinner awake, and the glasses then creep by 0.002 mm in a second for ever. With a shadow of its own
+## one such thing made every lamp in reach draw all its shadows again in every picture (26 M triangles instead of 10 M, 25 December).
 func _process(_delta: float) -> void:
 	for s in _slots:
-		if s.full and not (s.prop as Prop).rests(): _leave(s)
+		if s.full and not (s.prop as Prop).rests() and not still(s.prop, s.at): _leave(s)
 	if _slots.is_empty(): return
 	_next = (_next + 1) % _slots.size()
 	var s := _slots[_next]
 	var p: Prop = s.prop
-	if not p.rests() or p.room != room: return
-	if not s.full or not p.global_transform.is_equal_approx(s.at): _enter(s)
+	if p.room != room: return
+	if not p.rests() and not s.full and not calm(p, s): return
+	if not s.full or p.rests() and not p.global_transform.is_equal_approx(s.at): _enter(s)
+
+
+## Awake or not, it is where it was, to half a millimetre, and nobody has it.
+static func still(p: Prop, at: Transform3D) -> bool:
+	if p.carried or p.is_broken: return false
+	var now := p.global_transform
+	return now.origin.distance_squared_to(at.origin) < 2.5e-7 and now.basis.x.distance_squared_to(at.basis.x) < 1e-5 and now.basis.y.distance_squared_to(at.basis.y) < 1e-5
+
+
+## It has been still for CALM. note: a dictionary of the one who asks now and then, it keeps where the thing was seen.
+static func calm(p: Prop, note: Dictionary) -> bool:
+	var now := Time.get_ticks_msec()
+	if not note.has("seen") or not still(p, note.seen):
+		note.seen = p.global_transform
+		note.since = now
+		return false
+	return now - int(note.since) > CALM
 
 
 func _leave(s: Dictionary) -> void:
 	s.full = false
+	s.erase("seen")
 	var none := PackedVector3Array()
 	none.resize(s.count)
 	none.fill(NOWHERE)

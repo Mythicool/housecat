@@ -2,19 +2,79 @@ extends Bench
 ## The cheap shadows of RoomShadows and MoverLamps: how many things are drawn, and that the picture is the same as with a shadow from every single piece.
 ##   Draws (any window size):   TAG=sh bash tools/gd.sh 60 --resolution 640x360 -- --auto=t_shadows --mods=core,gen,house,props,cat,human --hours=13,19
 ##   The same picture:          once with --only=look --name=new and once with --only=look --name=old --shadows=old, both with --mods=core,gen,house,props, then compare the sheets
+##   The evening run:           --only=run --mind with a window of any size. The cat runs through living room, hall and kitchen while two things tremble, and the average picture must stay cheap
 const LIMIT := 2500
+const RUN_DRAWS := 1100.0        ## in the average picture of the run, shadows and all. Until 25 December one creeping pair of glasses made 2300 draws and 26 M triangles of it, by chance at every second start
+const RUN_TRIS := 11.0           ## million triangles
+const WAY: Array[Vector3] = [Vector3(-2.35, 0, 0.5), Vector3(-0.6, 0, 0.55), Vector3(1.4, 0, 0.6), Vector3(1.4, 0, -1.8), Vector3(-1.2, 0, -1.8), Vector3(-2.6, 0, -1.9), Vector3(-2.35, 0, -0.6)]
 const ROOM_VIEWS := preload("res://tests/t_rooms.gd")
 
 
 func go() -> void:
 	var only := World.arg("only", "draws").split(",")
 	if World.arg("moon") == "2": World.light.moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS          # as it was before 2026-12-23, for comparison
+	if only.has("run"): await _evening()
 	for h in World.arg("hours", "13,19").split(","):
+		if only == PackedStringArray(["run"]): break
 		World.clock.set_time(float(h))
 		await World.light.settle(40)
 		if only.has("draws"): await _draws(float(h))
 		if only.has("look"): await _look(h)
 		if only.has("who"): _who()
+
+
+## Things at rest that are kept awake (Robin leans on the table) tremble by thousandths of a millimetre. Here two do it on purpose: one that has its place in the shared shadow of its room and a new one that has none.
+func _evening() -> void:
+	World.set_state(&"playing")
+	World.clock.running = false
+	World.clock.set_time(19.0)
+	await World.light.settle(40)
+	var cat := World.cat as Cat
+	var bot := CatBot.new(self)
+	var lies: Prop = null
+	for p in Props.all:
+		if is_instance_valid(p) and p.rests() and not p._throws.is_empty() and not p._throws_now and p.room == &"living" and (lies == null or p.global_position.distance_to(WAY[1]) < lies.global_position.distance_to(WAY[1])): lies = p
+	var fresh := Props.make(&"mug", Transform3D(Basis.IDENTITY, Vector3(-3.4, 0.005, -1.6)), {}, false)
+	await secs(2.0)
+	var on := [true]
+	var sum := [0, 0.0, 0.0]
+	var shake := func() -> void:
+		while on[0]:
+			await get_tree().process_frame
+			for p: Prop in [lies, fresh]:
+				if not is_instance_valid(p): continue
+				p.sleeping = false
+				p.global_position.y += 0.000002 if Engine.get_process_frames() % 2 else -0.000002
+	var count := func() -> void:
+		while on[0]:
+			await RenderingServer.frame_post_draw
+			sum[0] += 1
+			sum[1] += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+			sum[2] += Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1e6
+	shake.call()
+	cat.teleport(WAY[0] + Vector3.UP * 0.02, 0.0)
+	await secs(3.0)
+	expect(not lies._throws_now, "the trembling %s keeps its place in the shared shadow" % lies.kind)
+	expect(fresh._throws_now and fresh._throws.all(func(m: MeshInstance3D) -> bool: return m.top_level), "the shadow of the new %s stands still" % fresh.kind)
+	count.call()
+	for p in WAY: await bot.go(p, 0.35, true, 3.0)
+	on[0] = false
+	await wait(2)
+	var draws: float = sum[1] / sum[0]
+	var tris: float = sum[2] / sum[0]
+	expect(draws < RUN_DRAWS and tris < RUN_TRIS, "the run in the evening: %d draws and %.1f M triangles in the average picture (at most %d and %.0f), %d pictures" % [draws, tris, RUN_DRAWS, RUN_TRIS, sum[0]])
+	if draws >= RUN_DRAWS or tris >= RUN_TRIS: print("        drawn again by: ", _again())
+	for p: Prop in [lies, fresh]:                    # and when somebody pushes them, their shadows go along at once
+		p.shove(p.global_position + Vector3.UP * 0.03, Vector3(0.0, 0.05, 0.03) * maxf(p.mass / 0.3, 0.2))
+		var from := p.global_position
+		for i in 60:
+			await wait(1)
+			if p.global_position.distance_to(from) > 0.01: break
+		await wait(2)
+		expect(p._throws_now and p._throws.all(func(m: MeshInstance3D) -> bool: return not m.top_level), "pushed, the %s throws its own shadow where it is (moved %.0f mm)" % [p.kind, p.global_position.distance_to(from) * 1000.0])
+	await secs(5.0)
+	expect(not lies._throws_now or lies.room != &"living", "after a rest the %s is back in the shared shadow" % lies.kind)
+	fresh.queue_free()
 
 
 func _draws(hour: float) -> void:
