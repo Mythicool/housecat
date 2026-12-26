@@ -369,7 +369,7 @@ func settings() -> void:
 const KEYS := [
 	[["forward", "left", "back", "right"], "Walk"], [["run"], "Run"], [["sneak"], "Sneak. While running: belly slide"], [["jump"], "Jump to where you look. Hold: bounce"], [["paw"], "Tap: swat. Hold: push slowly"],
 	[["stalk"], "Hold: stalk. Let go: pounce"], [["use"], "Eat, drink, scratch, open, curl up"], [["mouth"], "Take or drop. Hold: bite, do not let go"], [["meow"], "Meow"],
-	[["rest"], "Sit, loaf, lie. Hold: sleep"], [["groom"], "Wash. Nothing happened"], [["flop"], "Let go of all bones"], [["charm"], "Tap: the charm. Hold: the next one"], [["stalk", "forward"], "In the air, both: turn over"], [["zoomies"], "Zoomies, when you are full of energy"], [["sense"], "Hold: senses of a cat"], [["view"], "Look through your own eyes"],
+	[["rest"], "Sit, loaf, lie. Hold: sleep"], [["groom"], "Wash. Hold beside a thing: it is yours"], [["flop"], "Let go of all bones"], [["charm"], "Tap: the charm. Hold: the next one"], [["stalk", "forward"], "In the air, both: turn over"], [["zoomies"], "Zoomies, when you are full of energy"], [["sense"], "Hold: senses of a cat"], [["view"], "Look through your own eyes"],
 	[["notes"], "Your notes"], [["pause"], "Pause"],
 ]
 
