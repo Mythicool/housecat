@@ -7,6 +7,7 @@ extends Node3D
 const REACH := 0.36              ## metres from the cat to the thing
 const RAYS := 48                 ## a leg of a table is four centimetres wide
 const FEEL_AT: Array[float] = [0.12, 0.20]
+const FLANK_AT: Array[float] = [0.12, 0.145, 0.20]           ## a low shelf is a thin board, just as high as a belly
 const GAP := 0.092               ## from the middle of the cat to the thing: the fur touches it
 const GAP_LEG := 0.068           ## trousers give way, and the solid shape of a person is wider than a leg
 const WALK := 0.27               ## metres per second
@@ -15,8 +16,8 @@ const TURN := 3.4                ## radians per second round a corner
 const PRESS := 0.16              ## seconds until the cheek lies on it
 const CHEEK := 0.17              ## metres ahead of the middle of the cat
 const STEP := 0.045              ## a floor may be so much higher or lower
-const FAN := 5                   ## rays to each side
-const SPREAD := 0.21             ## radians between two of them
+const FAN := 4                   ## rays to each side
+const SPREAD := 0.26             ## radians between two of them
 
 var pose: StringName = &"rub"
 var spot := Transform3D.IDENTITY
@@ -187,8 +188,8 @@ func _nearest(p: Vector3) -> Dictionary:
 	var to := 0.0
 	for k in FAN * 2 + 5:
 		var a := (k - FAN) * SPREAD
-		if k > FAN * 2:                          # finer, round the best of them
-			if best.is_empty(): break
+		if k > FAN * 2:                          # finer, round the best of them. A flat side does not need that
+			if best.is_empty() or (best.normal as Vector3).dot((-_away).rotated(Vector3.UP, to)) < -0.97: break
 			a = to + [0.5, -0.5, 0.25, -0.25][k - FAN * 2 - 1] * SPREAD
 		var h := _touch(p, (-_away).rotated(Vector3.UP, a))
 		if h.is_empty(): continue
@@ -203,7 +204,7 @@ func _nearest(p: Vector3) -> Dictionary:
 func _touch(p: Vector3, way: Vector3) -> Dictionary:
 	var best := {}
 	var least := INF
-	for high in FEEL_AT:
+	for high in FLANK_AT:
 		var from := p + Vector3.UP * high
 		var h := cat.ray(from, from + way * (REACH + 0.04), World.SOLID | World.L_PROPS | World.L_HUMAN)
 		if h.is_empty() or absf(h.normal.y) > 0.75 or from.distance_to(h.position) >= least: continue
@@ -224,9 +225,11 @@ func _put_cheek(h: Dictionary) -> void:
 
 
 func _blocked(p: Vector3) -> bool:
-	var from := p + Vector3.UP * 0.12
-	var h := cat.ray(from, from + _ahead * 0.29, World.SOLID | World.L_HUMAN)
-	return not h.is_empty() and (h.normal as Vector3).dot(_ahead) < -0.5
+	for high: float in [FLANK_AT[0], FLANK_AT[1]]:
+		var from := p + Vector3.UP * high
+		var h := cat.ray(from, from + _ahead * 0.29, World.SOLID | World.L_HUMAN)
+		if not h.is_empty() and (h.normal as Vector3).dot(_ahead) < -0.5: return true
+	return false
 
 
 func _floor(p: Vector3) -> float:

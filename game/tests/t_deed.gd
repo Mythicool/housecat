@@ -180,7 +180,7 @@ func _part_rub() -> void:
 	hold("groom")
 	await ticks(3.0)
 	print("  the leg of the coffee table: %.2f m, turned %.0f degrees" % [deed.cheek.gone, rad_to_deg(absf(angle_difference(from, cat.yaw)))])
-	expect(deed.owns(&"coffee_table"), "the coffee table, %s" % str(deed.mine.keys()))
+	expect(deed.owns(&"coffee_table") and cat.global_position.z < 0.88 and cat.global_position.x < -1.1, "the coffee table, along its low shelf and not through it (%s, %s)" % [str(deed.mine.keys()), cat.global_position.snappedf(0.01)])
 	release("groom")
 	await ticks(0.3)
 	# a thing on a table, and it stays there
