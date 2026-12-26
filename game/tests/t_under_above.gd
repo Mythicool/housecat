@@ -1,7 +1,7 @@
 extends "res://tests/under_bench.gd"
 ## The house above. The parts do not need each other:
 ##   --only=ladder,steps,stop,cushion,hide,love,dust,fingers,give,eek,bat,stroke,rub,catching,home
-##   with a window (WIN=1): film_steps film_eye film_fingers. cost: with QUIET=1 on the computer of the user
+##   with a window (WIN=1): film_steps film_eye film_game film_fingers. cost: with QUIET=1 on the computer of the user
 
 const OPEN := Vector3(30.0, 0.52, -8.6)          ## a free piece of floor
 
@@ -14,7 +14,7 @@ var said := []
 func go() -> void:
 	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: words.append(id))
 	Bus.human_said.connect(func(w: String, _m: StringName, _at: Vector3) -> void: said.append(w))
-	for n: StringName in [&"ladder", &"steps", &"stop", &"cushion", &"hide", &"love", &"dust", &"fingers", &"give", &"eek", &"bat", &"stroke", &"rub", &"catching", &"home", &"film_steps", &"film_eye", &"film_fingers", &"cost"]:
+	for n: StringName in [&"ladder", &"steps", &"stop", &"cushion", &"hide", &"love", &"dust", &"fingers", &"give", &"eek", &"bat", &"stroke", &"rub", &"catching", &"home", &"film_steps", &"film_eye", &"film_game", &"film_fingers", &"cost"]:
 		if (String(n).begins_with("film") or n == &"cost") and World.arg("only") == "": continue
 		if wants(n): await call("_" + n)
 
@@ -380,26 +380,37 @@ func _film_steps() -> void:
 	await home()
 
 
+func _film_game() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await _to_eye(OPEN)
+	var list: Array[Image] = []
+	game_view()
+	for i in 9:
+		await secs(0.95)
+		list.append(await picture(560))
+	paste("under/above_eye_game", list, 3)
+	await home()
+
+
+## Close up, and nobody searches: the light lies on the cat at once.
 func _film_eye() -> void:
 	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
 	await _to_eye(OPEN)
-	await TexBaker.finish()
-	part.look.start()
+	await _until(func() -> bool: return part.eye.is_lit, 9.0)
+	part.eye.aim = OPEN
+	part.look._begin_stare(_cat())
+	await secs(0.5)
 	var list: Array[Image] = []
-	game_view()
-	for i in 12:
-		await secs(0.75)
-		list.append(await picture(480))
-	paste("under/above_eye_game", list, 3)
-	list.clear()
-	await _until(func() -> bool: return part.look.phase == part.look.STARE, 30.0)
 	var at: Vector3 = part.eye.place()
-	for v: Array in [[Vector3(0.6, -5.5, 2.4), 48.0], [Vector3(-1.0, -2.6, 1.0), 62.0], [Vector3(2.0, -12.0, 9.0), 26.0]]:
+	for v: Array in [[Vector3(0.6, -5.5, 2.4), 48.0], [Vector3(-1.0, -2.6, 1.0), 62.0]]:
 		look(at + v[0], at + Vector3(0.2, 0.2, 0), v[1])
-		await wait(6)
+		await wait(5)
 		list.append(await picture(720))
+	part.eye.squeeze_shut(9.0)
+	await secs(0.5)
+	list.append(await picture(720))
 	look(OPEN + Vector3(3.2, 0.5, 3.5), OPEN + Vector3(0.0, 2.2, 0.0), 60.0)
-	await wait(6)
+	await wait(5)
 	list.append(await picture(720))
 	paste("under/above_eye", list, 2)
 	await home()
@@ -433,3 +444,41 @@ func _film_fingers() -> void:
 	list.append(await picture(560))
 	paste("under/above_fingers", list, 3)
 	await home()
+
+
+## What it costs, in the picture that costs the most: the eye in the game's own view, then the fingers.
+func _cost() -> void:
+	await _start()
+	await TexBaker.finish()
+	await _put(OPEN)
+	game_view()
+	await secs(1.0)
+	await perf("nobody there", 3.0)
+	part._go(&"arrives")
+	part.walk.go_past(OPEN)
+	await secs(4.0)
+	await _worst("steps", 3.0)
+	part.stop()
+	part._go(&"eye")
+	part.look.start()
+	await _until(func() -> bool: return part.eye.is_lit, 8.0)
+	await _worst("the eye", 3.0)
+	part.stop()
+	await _put(Vector3(23.9, 2.42, 0.4), PI * 0.5)
+	part._go(&"fingers")
+	part.feel.start()
+	await secs(2.5)
+	await _worst("the fingers", 3.0)
+	await home()
+
+
+func _worst(what: String, seconds: float) -> void:
+	var all := [0, 0, 0]
+	var count := func() -> void:
+		all[0] = maxi(all[0], part.cost_usec)
+		all[1] += part.cost_usec
+		all[2] += 1
+	get_tree().physics_frame.connect(count)
+	await perf(what, seconds)
+	get_tree().physics_frame.disconnect(count)
+	expect(all[1] / maxf(all[2], 1.0) < 500.0, "%s: scripts %.2f ms in the middle, %.2f ms at most" % [what, all[1] / maxf(all[2], 1.0) / 1000.0, all[0] / 1000.0])
