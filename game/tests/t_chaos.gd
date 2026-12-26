@@ -806,4 +806,12 @@ func _fresh(rug: Vector3) -> void:
 		_thing(g, rug + Vector3(-0.5 + 0.25 * k, 0.05, -0.3))
 		k += 1
 	await bot.ticks(20)
+	var v := RobotVac.now                                 # it is eleven, so it drives out. A cat that falls on it three times makes it angry, and then it fetches the cat again in the pairs that follow
+	if v and v.state != RobotVac.DOCK:
+		if cat.mode == Cat.Mode.RIDE and cat.stunt.on == v: cat.teleport(rug + Vector3(0.2, 0.03, 0.75), 0.0)
+		v.calm()
+		v.global_transform = v._home
+		v._yaw = v._home.basis.get_euler().y
+		v._y = v._home.origin.y
+		v._close()
 	_rescues = cat.rescues
