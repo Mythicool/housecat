@@ -26,6 +26,7 @@ class Look:
 	var surf: StringName
 
 static var _made := {}
+static var _half := {}             ## what prepare() has drawn, until look() finishes it
 static var _outside := {}          ## material -> true when its texture is measured in metres. Then the UV grows with the thing
 
 
@@ -34,25 +35,63 @@ static func old(name: Variant, tint := Color.WHITE, grain := 1.0, o := {}) -> Ma
 	return Close.of(name if name is Material else Mats.of(name, tint, grain), o)
 
 
-## Mesh and shapes of a thing that has grown. Everything below uses it, the same request gives the same Look.
-static func look(kind: StringName, times: float, o := {}) -> Look:
+## The same as look(), but in small bites, for building while somebody plays: await Giant.prepare(under, &"dice", 12.0, {"dust": 0.8}). After it stand, into and loose cost nearly nothing, and into may be called in under.aside().
+static func prepare(under: Node3D, kind: StringName, times: float, o := {}) -> void:
+	var p := _sorted(o)
+	var key := _key(kind, times, p)
+	if _made.has(key): return
+	var small := PropLooks.of(kind, p[0])
+	await under.call(&"breath")
+	var k := _draw(kind, times, p[0], small)
+	await under.call(&"breath")
+	for mat: Material in k._bufs:
+		_in_metres(mat)
+		Close.of(mat, p[1])
+		await under.call(&"breath")
+	_half[key] = [small, k]
+	await under.call(&"aside", func() -> void: look(kind, times, o))
+
+
+## The options of the thing, and those of its skin.
+static func _sorted(o: Dictionary) -> Array[Dictionary]:
 	var plain := {}
 	var skin := {}
 	for n: Variant in o:
 		if not String(n) in MINE: plain[n] = o[n]
 		elif not String(n) in ["exact", "kg"]: skin[n] = o[n]
-	var key := "%s|%.3f|%s|%s" % [kind, times, plain, skin]
-	if _made.has(key): return _made[key]
-	var small := PropLooks.of(kind, plain)
+	return [plain, skin]
+
+
+static func _key(kind: StringName, times: float, p: Array[Dictionary]) -> String: return "%s|%.3f|%s|%s" % [kind, times, p[0], p[1]]
+
+
+static func _draw(kind: StringName, times: float, plain: Dictionary, small: PropLooks.Look) -> Kit:
 	var k := _kit(kind, times)
 	var inner := _kit(kind, times)
 	if not PropLooks._build(k, inner, kind, plain): k.add(small.mesh, Kit.HERE)
 	for mat: Material in inner._bufs: k._bufs[mat] = inner._bufs[mat]          # tea in the cup, soil in the pot
+	return k
+
+
+## Mesh and shapes of a thing that has grown. Everything below uses it, the same request gives the same Look.
+static func look(kind: StringName, times: float, o := {}) -> Look:
+	var p := _sorted(o)
+	var key := _key(kind, times, p)
+	if _made.has(key): return _made[key]
+	var small: PropLooks.Look
+	var k: Kit
+	if _half.has(key):
+		small = _half[key][0]
+		k = _half[key][1]
+		_half.erase(key)
+	else:
+		small = PropLooks.of(kind, p[0])
+		k = _draw(kind, times, p[0], small)
 	var l := Look.new()
 	l.kind = kind
 	l.times = times
 	l.surf = StringName(PropKinds.of(kind)[1])
-	l.mesh = _grown(k, small.fit * times, times, skin)
+	l.mesh = _grown(k, small.fit * times, times, p[1])
 	l.box = AABB(small.box.position * times, small.box.size * times)
 	for s: Array in small.shapes: l.shapes.append([_shape(s[0], times), Transform3D((s[1] as Transform3D).basis, (s[1] as Transform3D).origin * times)])
 	_made[key] = l

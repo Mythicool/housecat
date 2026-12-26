@@ -12,11 +12,13 @@ const SKY := 24.0
 const FLOOR := 0.5
 const LINES: Array[Vector4] = [Vector4(32.0, 47.5, -3.2, 0.62), Vector4(27.6, 44.4, -22.4, 0.62), Vector4(33.6, 50.4, 6.4, 0.62), Vector4(28.7, 32.4, -12.8, 0.56)]          ## x from, x to, z, width. The last one is short: it shines on the overlook
 const GOLD := Color(1.0, 0.80, 0.54)
-const SUN := 11.0
+const SUN := 8.0
 const EXPOSURE := 1.55
-const DARK_AT_FIRST := 0.42                    ## the eye comes out of a sleeve
+const DARK_AT_FIRST := 0.70                    ## the eye comes out of a sleeve
 const SEEING := 1.6                            ## seconds until it is used to the dark
 const LAMPS_WITH_SHADOW := 4
+const COAT := Vector3(0.70, 0.66, 0.60)         ## so much of the light from all sides reaches the cat and the things from the house. More, and the gray coat is white, as in no room upstairs
+const COAT_LAMP := 0.16                        ## the same for lamps: fur takes the whole light of a lamp, but only a third of a sun
 const NO_SUN := 1 << 19                        ## picture layer of boards and beams: the sun is behind them, but in their joints it would still draw bright dots
 
 var cracks: Array[Dictionary] = []
@@ -51,7 +53,7 @@ func build(under: Node3D) -> void:
 	sun.light_energy = SUN
 	sun.light_angular_distance = 0.0               # a real size makes Godot look for the sky far beyond its shadow picture, and then the sun shines through the boards
 	sun.shadow_blur = 2.2
-	sun.light_volumetric_fog_energy = 1.9
+	sun.light_volumetric_fog_energy = 2.6
 	sun.light_cull_mask = 0xFFFFFFFF & ~NO_SUN
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -70,7 +72,9 @@ func build(under: Node3D) -> void:
 	_far.create(Image.FORMAT_RF, 1, 1, 1, false, [white])
 	_make_cracks()
 	await under.call(&"breath")
-	add_child(Motes.make(LINES, FALL))
+	var made: Array[ArrayMesh] = []
+	await under.call(&"aside", func() -> void: made.append(Motes.mesh(LINES, FALL)))
+	add_child(Motes.make(made[0]))
 
 
 ## The bright room above, seen through the crack, and the sole of whoever stands on it.
@@ -124,6 +128,7 @@ func spot(id: StringName, from: Vector3, to: Vector3, color: Color, energy: floa
 	s.shadow_bias = 0.04
 	s.shadow_blur = 1.6
 	s.look_at_from_position(from, to, Vector3.UP if absf((to - from).normalized().y) < 0.99 else Vector3.RIGHT)
+	_for_the_coat(s)
 	if shadow and shadows() > LAMPS_WITH_SHADOW: push_warning("The Under: %s is lamp number %d with a shadow, four are allowed" % [id, shadows()])
 	return s
 
@@ -143,7 +148,23 @@ func fill(id: StringName, at: Vector3, color: Color, energy: float, reach: float
 	o.omni_attenuation = 1.3
 	o.light_specular = 0.25
 	o.light_volumetric_fog_energy = 0.2
+	_for_the_coat(o)
 	return o
+
+
+## A lamp that is right for bricks burns the coat of the cat white. So it leaves the cat out, and a weak twin shines on the cat alone. The twin follows whatever somebody does to the lamp.
+func _for_the_coat(l: Light3D) -> void:
+	l.light_cull_mask = 0xFFFFFFFF & ~World.SEE_CAT
+	var twin := l.get_node_or_null(^"Coat") as Light3D
+	if twin == null:
+		twin = SpotLight3D.new() if l is SpotLight3D else OmniLight3D.new()
+		twin.name = "Coat"
+		l.add_child(twin)
+	for p: String in ["spot_range", "spot_angle", "spot_attenuation", "spot_angle_attenuation", "omni_range", "omni_attenuation", "light_specular"]: if p in l: twin.set(p, l.get(p))
+	twin.light_cull_mask = World.SEE_CAT
+	twin.light_volumetric_fog_energy = 0.0
+	twin.light_color = l.light_color
+	twin.light_energy = l.light_energy * COAT_LAMP
 
 
 func shadows() -> int:
@@ -259,6 +280,10 @@ func _process(delta: float) -> void:
 		if sole.visible: sole.scale.x = (LINES[i].y - LINES[i].x + 0.8) * _dark[i]
 	RenderingServer.global_shader_parameter_set(&"under_cracks", c)
 	sun.light_energy = SUN * _boost_now
+	for l: Light3D in _lamps.values():
+		var twin := l.get_node(^"Coat") as Light3D
+		twin.light_energy = l.light_energy * COAT_LAMP
+		twin.light_color = l.light_color
 	var light: Node = World.light
 	if light == null or env == null: return
 	var seen := EXPOSURE * lerpf(DARK_AT_FIRST, 1.0, smoothstep(0.0, SEEING, _since))
@@ -267,9 +292,9 @@ func _process(delta: float) -> void:
 	if not light._moods.is_empty(): light._fade_moods(delta)
 	env.adjustment_enabled = light.env.adjustment_enabled
 	var at: Vector3 = World.cat.global_position + Vector3(0, 0.15, 0) if World.cat else Vector3(23, 2.6, 0)
-	RenderingServer.global_shader_parameter_set(&"sky_up", light_at(at, Vector3.UP, c) / 0.8)
-	RenderingServer.global_shader_parameter_set(&"sky_side", (light_at(at, Vector3.RIGHT, c) + light_at(at, Vector3.LEFT, c) + light_at(at, Vector3.BACK, c) + light_at(at, Vector3.FORWARD, c)) / 3.2)
-	RenderingServer.global_shader_parameter_set(&"sky_down", light_at(at, Vector3.DOWN, c) / 0.8)
+	RenderingServer.global_shader_parameter_set(&"sky_up", light_at(at, Vector3.UP, c) * COAT / 0.8)
+	RenderingServer.global_shader_parameter_set(&"sky_side", (light_at(at, Vector3.RIGHT, c) + light_at(at, Vector3.LEFT, c) + light_at(at, Vector3.BACK, c) + light_at(at, Vector3.FORWARD, c)) * COAT / 3.2)
+	RenderingServer.global_shader_parameter_set(&"sky_down", light_at(at, Vector3.DOWN, c) * COAT / 0.8)
 	var g := GOLD.srgb_to_linear() * sun.light_energy
 	RenderingServer.global_shader_parameter_set(&"sun_color", Vector3(g.r, g.g, g.b))
 

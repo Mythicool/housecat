@@ -3,6 +3,7 @@ extends RefCounted
 ## Shell.dust_at(p) says how deep the dust lies: 0 on the trodden ways .. 1 in the corners.
 
 const Giant := preload("res://src/under/giant.gd")
+const Work := preload("res://src/under/shell_work.gd")
 const Close := preload("res://src/under/close.gd")
 
 const CELL := 0.4
@@ -18,6 +19,15 @@ static var _noise: FastNoiseLite
 
 
 static func build(shell: Node3D, under: Node3D) -> void:
+	var made: Array[ArrayMesh] = []
+	await under.call(&"aside", func() -> void: made.append(_ground()))
+	made[0].surface_set_material(0, _material())
+	Work.show(shell, "Ground", made[0], false)
+	await under.call(&"breath")
+	await _lost(shell, under)
+
+
+static func _ground() -> ArrayMesh:
 	var v := PackedVector3Array()
 	var n := PackedVector3Array()
 	var c := PackedColorArray()
@@ -33,7 +43,6 @@ static func build(shell: Node3D, under: Node3D) -> void:
 			if i > 0 and j > 0:
 				var a := j * SIZE.x + i
 				idx.append_array([a - SIZE.x - 1, a - SIZE.x, a, a - SIZE.x - 1, a, a - 1])
-		if j % 4 == 0: await under.call(&"breath")
 	var arr := []
 	arr.resize(Mesh.ARRAY_MAX)
 	arr[Mesh.ARRAY_VERTEX] = v
@@ -42,15 +51,7 @@ static func build(shell: Node3D, under: Node3D) -> void:
 	arr[Mesh.ARRAY_INDEX] = idx
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	m.surface_set_material(0, _material())
-	var g := MeshInstance3D.new()
-	g.name = "Ground"
-	g.mesh = m
-	g.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	shell.add_child(g)
-	await under.call(&"breath")
-	await _lost(shell, under)
+	return m
 
 
 static func _material() -> ShaderMaterial:
@@ -94,27 +95,39 @@ static func _at(p: Vector2) -> float:
 # --- small lost things ---
 
 const KINDS := [[&"button", 3.0, 9.0, 34], [&"coin", 3.0, 8.0, 30], [&"dice", 3.0, 6.0, 6], [&"clothes_peg", 2.5, 5.0, 12], [&"hair_tie", 3.0, 6.0, 12], [&"lip_balm", 2.0, 4.0, 5], [&"spoon", 2.5, 4.0, 5], [&"pen", 3.0, 5.0, 6]]
+const SKIN := {"dust": 0.95, "grime": 0.8}
 const TINTS := [Color(0.62, 0.20, 0.16), Color(0.90, 0.84, 0.70), Color(0.20, 0.30, 0.42)]          ## only a few, because each colour is a material
 
 
 static func _lost(shell: Node3D, under: Node3D) -> void:
+	# one form for each kind, drawn larger and smaller: making a form is the dear part
+	var high := {}
+	for a: Array in KINDS:
+		var times := roundf((a[1] + a[2]) * 0.5)
+		high[a[0]] = PropLooks.of(a[0], {}).box.size.y
+		if a[0] != &"button": await Giant.prepare(under, a[0], times, SKIN)
+		else: for c: Color in TINTS: await Giant.prepare(under, a[0], times, _painted(c))
+	Work.show(shell, "LostInTheDust", await Work.mesh(under, func(k: Kit) -> void: _scatter(k, high)))
+
+
+static func _painted(c: Color) -> Dictionary:
+	var o := SKIN.duplicate()
+	o["color"] = c
+	return o
+
+
+static func _scatter(k: Kit, high: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
-	var k := Kit.new()
 	for a: Array in KINDS:
+		var times := roundf((a[1] + a[2]) * 0.5)
 		for i in int(a[3]):
 			var at := _free_place(rng)
-			var kind: StringName = a[0]
-			var o := {"dust": 0.95, "grime": 0.8}
-			if kind == &"button": o["color"] = TINTS[rng.randi() % TINTS.size()]
-			var times := roundf((a[1] + a[2]) * 0.5)          # one form for each kind, drawn larger and smaller: making a new form takes 40 ms
+			var o: Dictionary = SKIN if a[0] != &"button" else _painted(TINTS[rng.randi() % TINTS.size()])
 			var by := rng.randf_range(a[1], a[2]) / times
-			var high := PropLooks.of(kind, {}).box.size.y * times * by
 			var turn := Basis.from_euler(Vector3(rng.randf_range(-0.22, 0.22), rng.randf() * TAU, rng.randf_range(-0.22, 0.22)))
-			var lie := 0.5 + depth(at, trodden(at)) - high * rng.randf_range(0.05, 0.35)
-			Giant.into(k, kind, times, Transform3D(turn.scaled(Vector3.ONE * by), Vector3(at.x, lie, at.y)), o)
-			await under.call(&"breath")
-	k.build(shell, "LostInTheDust")
+			var lie: float = 0.5 + depth(at, trodden(at)) - high[a[0]] * times * by * rng.randf_range(0.05, 0.35)
+			Giant.into(k, a[0], times, Transform3D(turn.scaled(Vector3.ONE * by), Vector3(at.x, lie, at.y)), o)
 
 
 ## Not in the zones of the others, and not on a way.

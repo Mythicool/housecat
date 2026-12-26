@@ -2,6 +2,7 @@ extends RefCounted
 ## The walls of the cellar: bricks three metres long with soft old mortar, a copper pipe with green joints along the north wall, a cable in woven cloth along the south wall.
 
 const Giant := preload("res://src/under/giant.gd")
+const Work := preload("res://src/under/shell_work.gd")
 const Close := preload("res://src/under/close.gd")
 
 const BRICK := Vector3(3.0, 0.92, 0.7)
@@ -15,21 +16,26 @@ static func build(shell: Node3D, under: Node3D) -> void:
 	var mortar := _stone(Color(0.56, 0.51, 0.44), 0.5, 0.2)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	_make_forms(rng, clay)
 	await under.call(&"breath")
+	await under.call(&"aside", func() -> void: _make_forms(rng, clay))
 	# each wall in its own frame: x along the wall from its middle, z = 0 its face, +z into the hall
 	for w: Array in [["WallWest", Kit.put(18.0, 0, 0, 90), 56.0], ["WallEast", Kit.put(54.0, 0, 0, -90), 56.0], ["WallNorth", Kit.put(36.0, 0, -28.0, 0), 36.0], ["WallSouth", Kit.put(36.0, 0, 28.0, 180), 36.0]]:
-		var k := Kit.new()
-		k.frame = w[1]
-		_bricks(k, rng, w[2], clay)
-		k.tint = Color.WHITE
-		var end: float = w[2] * 0.5 + 0.6          # past the corner, or light comes in from outside
-		k.quad(Vector3(-end, 25.0, -0.13), Vector3(end, 25.0, -0.13), Vector3(end, 0.0, -0.13), Vector3(-end, 0.0, -0.13), mortar)
-		k.build(shell, w[0], Kit.HERE, false)
-		await under.call(&"breath")
+		Work.show(shell, w[0], await Work.mesh(under, func(k: Kit) -> void:
+			k.frame = w[1]
+			_bricks(k, rng, w[2], clay)
+			k.tint = Color.WHITE
+			var end: float = w[2] * 0.5 + 0.6          # past the corner, or light comes in from outside
+			k.quad(Vector3(-end, 25.0, -0.13), Vector3(end, 25.0, -0.13), Vector3(end, 0.0, -0.13), Vector3(-end, 0.0, -0.13), mortar)), false)
 	_forms.clear()
-	_pipe(shell)
-	_cable(shell)
+	var copper := Giant.old("copper", Color(0.62, 0.60, 0.58), 3.0, {"dust": 0.95, "worn": 0.5, "grime": 1.0})
+	var green := Giant.old("copper", Color(0.40, 0.66, 0.60), 3.0, {"dust": 0.8, "worn": 0.5, "grime": 1.0})
+	var iron := Giant.old("black_metal", Color(1.3, 1.0, 0.82), 4.0, {"dust": 0.6, "worn": 0.6, "grime": 1.0})
+	await under.call(&"breath")
+	var cloth := Giant.old("cotton", Color(0.44, 0.29, 0.17), 3.0, {"dust": 0.8, "worn": 0.0, "grime": 0.9})
+	var white := Giant.old("glazed_ceramic", Color(0.96, 0.93, 0.86), 3.0, {"dust": 0.9, "worn": 0.5, "grime": 0.9})
+	await under.call(&"breath")
+	Work.show(shell, "Pipe", await Work.mesh(under, func(k: Kit) -> void: _pipe(k, copper, green, iron)), false)
+	Work.show(shell, "Cable", await Work.mesh(under, func(k: Kit) -> void: _cable(k, cloth, white)), false)
 
 
 static func _stone(tint: Color, pits: float, salt: float) -> Material:
@@ -105,11 +111,7 @@ static func _to_edge(t: float, rim: float) -> float:
 	return lerpf(rim, 1.0 - rim, (t - 0.2) / 0.6)
 
 
-static func _pipe(shell: Node3D) -> void:
-	var k := Kit.new()
-	var copper := Giant.old("copper", Color(0.62, 0.60, 0.58), 3.0, {"dust": 0.95, "worn": 0.5, "grime": 1.0})
-	var green := Giant.old("copper", Color(0.40, 0.66, 0.60), 3.0, {"dust": 0.8, "worn": 0.5, "grime": 1.0})
-	var iron := Giant.old("black_metal", Color(1.3, 1.0, 0.82), 4.0, {"dust": 0.6, "worn": 0.6, "grime": 1.0})
+static func _pipe(k: Kit, copper: Material, green: Material, iron: Material) -> void:
 	var z := -27.1
 	k.tube([Vector3(17.6, 13.2, z), Vector3(29.0, 13.0, z), Vector3(30.2, 12.7, z), Vector3(30.6, 11.6, z), Vector3(30.6, 7.0, z), Vector3(31.0, 5.9, z), Vector3(32.2, 5.6, z), Vector3(54.4, 5.4, z)], 0.36, Kit.HERE, copper, true, 0, 28)
 	k.tube([Vector3(17.6, 14.3, z - 0.15), Vector3(44.0, 13.9, z - 0.15), Vector3(45.4, 13.6, z - 0.15), Vector3(45.8, 12.4, z - 0.15), Vector3(45.8, 5.6, z - 0.15)], 0.24, Kit.HERE, copper, true, 0, 22)
@@ -122,13 +124,9 @@ static func _pipe(shell: Node3D) -> void:
 	for x: float in [20.0, 25.4, 36.5, 48.5]:          # hooks that hold it
 		var y := 13.2 - (x - 17.6) * 0.0175 if x < 30.0 else 5.6 - (x - 32.0) * 0.009
 		k.tube([Vector3(x, y + 0.9, -28.0), Vector3(x, y + 0.75, z + 0.1), Vector3(x, y + 0.2, z + 0.44), Vector3(x, y - 0.32, z + 0.28), Vector3(x, y - 0.44, z - 0.1)], 0.055, Kit.HERE, iron, true, 1, 10)
-	k.build(shell, "Pipe", Kit.HERE, false)
 
 
-static func _cable(shell: Node3D) -> void:
-	var k := Kit.new()
-	var cloth := Giant.old("cotton", Color(0.44, 0.29, 0.17), 3.0, {"dust": 0.8, "worn": 0.0, "grime": 0.9})
-	var white := Giant.old("glazed_ceramic", Color(0.96, 0.93, 0.86), 3.0, {"dust": 0.9, "worn": 0.5, "grime": 0.9})
+static func _cable(k: Kit, cloth: Material, white: Material) -> void:
 	var z := 27.35
 	var knobs := [Vector3(17.8, 15.6, z), Vector3(24.0, 15.2, z), Vector3(31.0, 15.6, z), Vector3(38.0, 15.0, z), Vector3(44.5, 11.0, z), Vector3(49.5, 10.6, z), Vector3(54.2, 10.9, z)]
 	for strand in 2:
@@ -143,4 +141,3 @@ static func _cable(shell: Node3D) -> void:
 		k.tube(p, 0.10, Kit.HERE, cloth, true, 0, 12)
 	for i in range(1, knobs.size() - 1):
 		k.lathe([[0, 0], [0.34, 0], [0.36, 0.08], [0.20, 0.18], [0.20, 0.34], [0.38, 0.46], [0.36, 0.60], [0.12, 0.66], [0, 0.66]], Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), (knobs[i] as Vector3) + Vector3(0, -0.34, 0.62)), white, 0.03, 32)
-	k.build(shell, "Cable", Kit.HERE, false)

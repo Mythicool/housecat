@@ -4,7 +4,8 @@ extends RefCounted
 const COUNT := 16000
 
 
-static func make(lines: Array[Vector4], fall: Vector3) -> MeshInstance3D:
+## The points, for another core.
+static func mesh(lines: Array[Vector4], fall: Vector3) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 40
 	var v := PackedVector3Array()
@@ -33,6 +34,10 @@ static func make(lines: Array[Vector4], fall: Vector3) -> MeshInstance3D:
 	arr[Mesh.ARRAY_INDEX] = idx
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return m
+
+
+static func make(m: ArrayMesh) -> MeshInstance3D:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/under/motes.gdshader")
 	m.surface_set_material(0, mat)

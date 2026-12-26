@@ -2,6 +2,7 @@ extends RefCounted
 ## The sky: the floor of the house from below. Boards 3.2 m wide along x, dark beams across, points of nails as long as a cat, cobwebs like ropes. The cracks stand in air.gd.
 
 const Giant := preload("res://src/under/giant.gd")
+const Work := preload("res://src/under/shell_work.gd")
 const Air := preload("res://src/under/air.gd")
 
 const UNDER := 24.0                            ## the under side of the boards
@@ -12,16 +13,25 @@ const BEAM := Vector3(1.1, 2.6, 57.0)
 
 
 static func build(shell: Node3D, under: Node3D) -> void:
-	var k := Kit.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 16
 	var oak := Giant.old("oak", Color(0.86, 0.70, 0.54), 7.0, {"dust": 0.0, "worn": 0.35, "grime": 0.85})
-	for row in range(-9, 9): _boards(k, rng, row * WIDE, oak)
-	k.build(shell, "Boards").layers = Air.NO_SUN
 	await under.call(&"breath")
-	k = Kit.new()
-	# beams of a darker, older tree. They are split along the grain, and one is mended with an iron strap
 	var dark := Giant.old("oak", Color(0.50, 0.37, 0.27), 5.0, {"dust": 0.0, "worn": 0.6, "grime": 0.9})
+	var iron := Giant.old("black_metal", Color(1.25, 0.95, 0.78), 6.0, {"dust": 0.2, "worn": 0.7, "grime": 0.9})
+	await under.call(&"breath")
+	var felt := Giant.old("cotton", Color(0.60, 0.56, 0.50), 1.0, {"dust": 0.5, "worn": 0.0, "grime": 0.6})
+	var black := Mats.plain(Color(0.02, 0.016, 0.012), 1.0)
+	await under.call(&"breath")
+	Work.show(shell, "Boards", await Work.mesh(under, func(k: Kit) -> void:
+		for row in range(-9, 9): _boards(k, rng, row * WIDE, oak))).layers = Air.NO_SUN
+	Work.show(shell, "Beams", await Work.mesh(under, func(k: Kit) -> void: _beams(k, rng, dark, iron))).layers = Air.NO_SUN
+	Work.show(shell, "Cobwebs", await Work.mesh(under, func(k: Kit) -> void: _webs(k, rng, felt)), false)
+	Work.show(shell, "Lid", await Work.mesh(under, func(k: Kit) -> void: _lid(k, black)))
+
+
+## Beams of a darker, older tree. They are split along the grain, and one is mended with iron straps.
+static func _beams(k: Kit, rng: RandomNumberGenerator, dark: Material, iron: Material) -> void:
 	k.grain = 2
 	for x in BEAMS:
 		k.tint = Color.WHITE * rng.randf_range(0.82, 1.08)
@@ -33,17 +43,12 @@ static func build(shell: Node3D, under: Node3D) -> void:
 			k.box(Vector3(0.05, rng.randf_range(0.10, 0.28), rng.randf_range(2.0, 5.5)), at + Vector3(side * (BEAM.x * 0.5 + 0.015), rng.randf_range(-1.1, 0.8), z), dark, 0.02)
 	k.grain = -1
 	k.tint = Color.WHITE
-	var iron := Giant.old("black_metal", Color(1.25, 0.95, 0.78), 6.0, {"dust": 0.2, "worn": 0.7, "grime": 0.9})
 	for z: float in [-9.0, 14.0]:
-		for y: float in [UNDER - BEAM.y - 0.03]: k.box(Vector3(BEAM.x + 0.14, 0.06, 0.7), Vector3(33.0, y, z), iron, 0.015)
+		k.box(Vector3(BEAM.x + 0.14, 0.06, 0.7), Vector3(33.0, UNDER - BEAM.y - 0.03, z), iron, 0.015)
 		for s: float in [-1.0, 1.0]:
 			k.box(Vector3(0.06, 1.9, 0.7), Vector3(33.0 + s * (BEAM.x * 0.5 + 0.04), UNDER - BEAM.y + 0.9, z), iron, 0.015)
 			for y: float in [0.35, 1.45]: k.sphere(Vector3(0.05, 0.13, 0.13), Vector3(33.0 + s * (BEAM.x * 0.5 + 0.08), UNDER - BEAM.y + y, z), iron)
 	_nails(k, rng, iron)
-	k.build(shell, "Beams").layers = Air.NO_SUN
-	await under.call(&"breath")
-	_webs(shell, rng)
-	_lid(shell)
 
 
 ## One row of boards from z to z + 3.2. A board is one outline, so its edge may be chewed, and a crack is a bay in it.
@@ -98,9 +103,7 @@ static func _nails(k: Kit, rng: RandomNumberGenerator, iron: Material) -> void:
 
 
 ## Old cobwebs. Dust hangs on them, so they are as thick as ropes. They hang from beam to beam, in the corners, and single threads go straight down.
-static func _webs(shell: Node3D, rng: RandomNumberGenerator) -> void:
-	var k := Kit.new()
-	var felt := Giant.old("cotton", Color(0.60, 0.56, 0.50), 1.0, {"dust": 0.5, "worn": 0.0, "grime": 0.6})
+static func _webs(k: Kit, rng: RandomNumberGenerator, felt: Material) -> void:
 	for i in BEAMS.size() - 1:
 		for j in 5:
 			var z := rng.randf_range(-26.0, 26.0)
@@ -111,7 +114,6 @@ static func _webs(shell: Node3D, rng: RandomNumberGenerator) -> void:
 		k.tube([at, at + Vector3(0.05, -long * 0.5, 0.04), at + Vector3(0, -long, 0)], [0.008, 0.012, 0.030], Kit.HERE, felt, true, 2, 5)
 	for w: Array in [[Vector3(21.55, 21.5, -20.0), Vector3(0, 1, 0), Vector3(1, 0, 0.35)], [Vector3(38.45, 21.5, 11.0), Vector3(0, 1, 0), Vector3(-1, 0, 0.25)], [Vector3(45.55, 21.5, -8.0), Vector3(0, 1, 0), Vector3(1, 0, -0.2)], [Vector3(27.55, 21.5, 16.0), Vector3(0, 1, 0), Vector3(1, 0, 0.3)]]:
 		_wheel(k, rng, w[0], w[1], (w[2] as Vector3).normalized(), felt)
-	k.build(shell, "Cobwebs", Kit.HERE, false)
 
 
 static func _thread(k: Kit, rng: RandomNumberGenerator, a: Vector3, b: Vector3, sag: float, mat: Material) -> void:
@@ -141,9 +143,7 @@ static func _wheel(k: Kit, rng: RandomNumberGenerator, corner: Vector3, up: Vect
 
 
 ## Above the boards it is only dark: this keeps the sun out everywhere but at the cracks. Nobody ever sees it.
-static func _lid(shell: Node3D) -> void:
-	var k := Kit.new()
-	var black := Mats.plain(Color(0.02, 0.016, 0.012), 1.0)
+static func _lid(k: Kit, black: Material) -> void:
 	var from := -48.0
 	var lines := Air.LINES.duplicate()
 	lines.sort_custom(func(a: Vector4, b: Vector4) -> bool: return a.z < b.z)
@@ -153,7 +153,6 @@ static func _lid(shell: Node3D) -> void:
 		_plate(k, l.y + 0.3, 70.0, l.z - 1.5, l.z + 1.2, black)
 		from = l.z + 1.2
 	_plate(k, 10.0, 70.0, from, 34.0, black)
-	k.build(shell, "Lid")
 
 
 static func _plate(k: Kit, x0: float, x1: float, z0: float, z1: float, mat: Material) -> void:

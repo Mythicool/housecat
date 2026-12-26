@@ -38,3 +38,10 @@ DONE WHEN three pictures (overlook, floor, from above) would pass as photographs
 - Not covered: Gemini could not judge the pictures (its allowance is used up until about 15:00). I judged them myself.
 
 **Weak**: the hall is dark in the north-east corner on purpose, but may need a lamp of T3. In the camera of the game one sees the lower part of the shafts only: T12 could lift the look for a second on arrival. The ends of the bolster cords. The cable on the south wall is hardly seen. `9c13e79` also took in `way_gap.gdshader` of T0a, because I named the whole folder; nothing is lost.
+
+**After the notes of the lead and of T0a** (26 December, 12:00)
+- The coat has the same slate gray as in the living room (`shots/under/coat.jpg`, both side by side). The desk lamp was the reason. Lamps of `air.spot` and `air.fill` now leave the cat out, and a weak twin (`Coat`, 0.16 of the energy) shines on the cat alone and follows the lamp. So never make lamps of your own: they would burn the coat white. Way (B) was not built, because the coat is right with (A).
+- The strip of sun shows the nap of the velvet, the first picture in the sleeve is brighter (`DARK_AT_FIRST` 0.70), 0.8 m around the bellows (24.2, 2.4, -2.35) are free.
+- The hall is drawn on another core (`shell_work.gd`: `Work.mesh(under, func(k: Kit) -> void: ..)` and `Work.show(parent, name, mesh)`, use them too). The main core works 130 ms in all, before it was seconds. Longest bite on the HP without a window: 15 ms, that is a new shader. It cannot be cut, so the goal of 5 ms is missed there. Not measured on this computer.
+- `await Giant.prepare(under, kind, times, o)` makes a form in small bites. After it `stand into loose` cost nearly nothing. Call it before each new form in your `build`.
+- Not measured: the speed of the final version. An earlier one needed 4.5 ms of the graphics card at 2560 x 1440. The run waits behind the speed tests of other sessions: `QUIET=1 TAG=under_cost bash tools/gd.sh 88 --resolution 2560x1440 -- --auto=t_under_look --mods=core,gen,house,props,cat --only=cost`
