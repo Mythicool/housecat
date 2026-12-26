@@ -2,7 +2,7 @@ class_name PaneFog
 extends MeshInstance3D
 ## A patch of breath on a window pane. It is there at once and dries from the rim within some seconds.
 
-const DRY := 7.0
+const DRY := 4.5
 
 static var _mesh: QuadMesh
 var _m := ShaderMaterial.new()

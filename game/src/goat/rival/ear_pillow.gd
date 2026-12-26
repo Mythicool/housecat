@@ -6,8 +6,9 @@ extends Node3D
 const ROUND := deg_to_rad(112.0) ## it reaches from the top of the head down to the jaw
 const INNER := 0.102             ## metres from the middle of the head
 const PLUMP := 0.075
-const DEEP := Vector2(-0.045, 0.185)
+const DEEP := Vector2(-0.075, 0.150)
 const MIDDLE := Vector3(0.0, 0.060, 0.008)       ## of the head, seen from its bone
+const TILT := deg_to_rad(38.0)   ## it lies round the back of the head, not on top
 
 static var _mesh: ArrayMesh
 var _scene: MindScene
@@ -31,7 +32,7 @@ func _init() -> void:
 			var fat := PLUMP * pow(maxf(1.0 - pow(e, 5.0), 0.0), 0.55) * pow(maxf(1.0 - pow(absf(z), 3.4), 0.0), 0.55)
 			fat *= 1.0 - 0.18 * exp(-pow((absf(a) - 1.15) * 3.2, 2.0)) + 0.05 * sin(a * 9.0 + z * 4.0)          # the hands press it in
 			var r := INNER + (fat if out else -0.12 * fat)
-			return MIDDLE + Vector3(sin(a) * r, cos(a) * r, lerpf(DEEP.x, DEEP.y, v)), Kit.HERE, Mats.of("linen", Color(0.80, 0.88, 0.96)), Vector2(0.62, 0.30))
+			return MIDDLE + Basis(Vector3.RIGHT, TILT) * Vector3(sin(a) * r, cos(a) * r, lerpf(DEEP.x, DEEP.y, v)), Kit.HERE, Mats.of("linen", Color(0.80, 0.88, 0.96)), Vector2(0.62, 0.30))
 		_mesh = k.mesh()
 	_look.mesh = _mesh
 	add_child(_look)

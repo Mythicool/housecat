@@ -35,6 +35,7 @@ var _again := 0.0                ## then the stalk key counts again
 var _drop := 0.0                 ## then its paw comes down
 var _fright := 0.0
 var _focus: Node3D
+var _paw: CatPaw
 
 
 func _init(of: WindowDuel) -> void: duel = of
@@ -55,6 +56,7 @@ func begin(nerve := 1.0, first := true) -> void:
 	_away = 0.0
 	_again = 0.0
 	_drop = 0.0
+	_paw = duel.cat.get_node("Paw") as CatPaw
 	var c := duel.maple.c
 	c.act(&"sit")
 	c.mood(0.0, 0.1, 0.6)
@@ -138,10 +140,14 @@ func _keys(dt: float) -> bool:
 		_again -= dt
 		if _again <= 0.0 and stare: cat.acts._stalk = 0.0            # back to the stare without a new press
 	if paw: _pawed = _t
+	if _paw.mode == CatPaw.SWAT and _paw.motion:                     # the glass is meant, not the flower pot beside it
+		_paw.target = null
+		_paw.motion.paw_target = duel.maple.mark(cat) + duel.maple.into() * 0.04
+		_paw.motion.paw_side = _paw._side(_paw.motion.paw_target)
 	if Input.is_action_just_pressed(&"meow"):
 		_meowed = _t
 		Sfx.play(&"meow_hiss", cat.global_position + Vector3.UP * 0.2, 0.0, 1.12)
-		duel.maple.fog(duel.maple.pane_at(cat.global_position + Vector3.UP * 0.21, 0.02), 0.9)
+		duel.maple.fog(duel.maple.pane_at(cat.global_position + Vector3.UP * 0.21, 0.02), 0.8, 0.07)
 	return stare
 
 
@@ -160,7 +166,7 @@ func _start(what: int) -> void:
 	var m := duel.maple
 	match what:
 		SLAP:
-			m.c.paw(m.mark(duel.cat) - m.into() * 0.10 + Vector3.UP * 0.07)
+			m.lift_paw(duel.cat)
 			duel.say("It lifts a paw. Hit back!", "paw")
 		HISS:
 			m.c.act(&"arch")
@@ -220,7 +226,7 @@ func _slaps() -> void:
 		if off > SHARP.x and off < SHARP.y:
 			hers -= 0.08
 			fives += 1
-			var at := m.pane_at(duel.cat.global_position + Vector3.UP * 0.16)
+			var at := m.mark(duel.cat)
 			bang(at, 1.3)
 			Toys.trick(&"high_five", "High five through glass", 15, at)
 			Bus.moment.emit(0.45, at)
@@ -240,7 +246,7 @@ func _hisses() -> void:
 		_hit = 1
 		m.c.hiss(0.9)
 		Sfx.play(&"meow_hiss", m.pane(), 6.0, 0.84)
-		m.fog(m.pane_at(m.c.nose(), -0.02), 1.0, 0.13)
+		m.fog(m.pane_at(m.c.nose() - Vector3.UP * 0.02, -0.02), 0.9, 0.085)
 	if _hit == 1 and _t - _meowed < _a - SOON:
 		hers -= 0.30
 		_was = HISS
@@ -278,7 +284,7 @@ func _miss() -> void:
 
 ## The paw of Smokey has met the glass.
 func swatted(what: Variant) -> void:
-	if what is Node and String((what as Node).name).begins_with("Glass"): bang(duel.maple.pane_at(duel.cat.global_position + Vector3.UP * 0.15, 0.03), 0.8)
+	if what is Node and String((what as Node).name).begins_with("Glass"): bang(duel.maple.mark(duel.cat), 0.8)
 
 
 func bang(at: Vector3, strong: float) -> void:

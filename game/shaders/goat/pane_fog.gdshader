@@ -15,7 +15,7 @@ void fragment() {
 	float a = smoothstep(1.0, 0.25, r + (1.0 - much) * 0.75);
 	float drops = 0.82 + 0.18 * grain(UV * 190.0);
 	ALBEDO = vec3(0.80, 0.84, 0.88);
-	ALPHA = clamp(a * drops * 0.62 * smoothstep(0.0, 0.25, much), 0.0, 0.8);
+	ALPHA = clamp(a * drops * 0.40 * smoothstep(0.0, 0.25, much), 0.0, 0.8);
 	ROUGHNESS = 0.9;
 	SPECULAR = 0.1;
 	if (gi_on > 0.5) {

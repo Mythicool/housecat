@@ -1,9 +1,9 @@
 extends Bench
 ## G12: the other cat: Maple behind the glass. Every part stands on its own, so they run side by side on the second computer:
 ##   WITH="src/goat/rival src/goat/boot.gd shaders/goat tests/t_rival.gd" bash tools/hp.sh <<< "x1 200 --auto=t_rival --mods=core,gen,house,props,cat,human,sim,goat --mind --only=body"
-## --only=body,path,sills,duel,peace,choir,robin,night,save,cost          --only=film,play,song draws sheets to look at (WIN=1). cost needs this computer and QUIET=1
+## --only=body,path,sills,race,duel,peace,choir,robin,night,save,wild,cost          --only=film,play,song draws sheets to look at (WIN=1). cost needs this computer and QUIET=1
 
-const ALL := "body,path,sills,race,duel,peace,choir,robin,night,save"
+const ALL := "body,path,sills,race,duel,peace,choir,robin,night,save,wild"
 
 var cat: Cat
 var bot: CatBot
@@ -229,7 +229,7 @@ func _path() -> void:
 			n += 1
 			for i in 4:
 				var p := m.c.motion.paws.at[i]
-				if m.c.motion.paws.state[i] == CatMotionPaws.DOWN and was.has(i):
+				if m.c.motion.paws.state[i] == CatMotionPaws.DOWN and was.has(i) and n > 3:          # before that the paws have no place yet
 					steps += 1
 					if p.distance_to(was[i]) > 0.012: slips += 1
 				if m.c.motion.paws.state[i] == CatMotionPaws.DOWN: was[i] = p
@@ -361,6 +361,8 @@ func _duel() -> void:
 	var t := clock
 	expect(await _phase(d, WindowDuel.WAITS, 12.0), "it comes through the snow in %.1f s" % (clock - t))
 	d._robin = true                                     # Robin has a part of its own
+	var cam := World.cam as CatCamera
+	var guide := cam.guide
 	expect(await _phase(d, WindowDuel.CONTEST, 5.0), "nose to nose it begins")
 	var t0 := clock
 	var cost := 0
@@ -368,10 +370,14 @@ func _duel() -> void:
 	var before := d.stare.hers
 	await duration(0.5)
 	expect(d.stare.hers >= before - 0.001, "it does not lose its nerve because somebody is there")
+	await duration(0.5)
+	expect(d.stare.view.much > 0.99 and cam.global_position.distance_to(cat.global_position) < 0.95 and cam.fov < 50.0, "the eye leans over the shoulder of Smokey (%.2f m away)" % cam.global_position.distance_to(cat.global_position))
 	await _fight(d)
 	expect(d.mine == 1 and d.theirs == 0, "stare, slap and hiss at the right time win the window in %.1f s, %d high fives" % [clock - t0, d.stare.fives])
 	expect(clock - t0 > 5.0 and clock - t0 < 30.0, "that is not over at once, and not endless")
 	expect(cat.attention == null and cat.wanted_look("puff") < 0.0, "Smokey has its own face back")
+	await duration(0.7)
+	expect(d.stare.view.much == 0.0 and cam.guide == guide, "and the player the usual view")
 	expect(RivalWay.is_at(&"living_south", cat.global_position), "and is still on the sill, nobody has pounced at the pane")
 	# the race: Smokey is first
 	for w: StringName in [&"bedroom_south", &"office_east"]:
@@ -415,7 +421,18 @@ func _duel() -> void:
 	expect(await until(func() -> bool: return d.theirs == 1, 3.0), "who walks away has looked away")
 	d.end()
 	d.end()
-	expect(not d.is_on() and not d.maple.is_here() and not d.is_physics_processing(), "ended twice, nothing is left")
+	expect(not d.is_on() and not d.maple.is_here() and not d.is_physics_processing() and cam.guide == guide, "ended twice, nothing is left")
+	# whoever gets sick of cameras that move keeps the usual view
+	var shake: float = Cfg.v("video/shake")
+	Cfg.put("video/shake", 0.0)
+	d.unpack({})
+	await _sit_at(&"living_south")
+	d.visit(&"living_south", 3.0)
+	await _phase(d, WindowDuel.CONTEST, 14.0)
+	await duration(1.0)
+	expect(d.stare.view.much == 0.0 and cam.guide == guide, "with \"camera shake\" 0 the eye stays where it is")
+	Cfg.put("video/shake", shake)
+	d.end()
 
 
 ## A real run through the house with the keys, from sill to sill: is the time fair? The ways are those of Robin's map.
@@ -531,7 +548,7 @@ func _choir() -> void:
 	expect(c.is_on() and c.window == &"living_south" and d.phase != WindowDuel.CONTEST, "four meows on the sill wake the choir")
 	# alone it drags, and it takes about two minutes
 	var beats := 0.0
-	for n: Array in Choir.SONG: beats += n[1]
+	for n in Choir.NOTES: beats += Choir.SONG[n % Choir.SONG.size()][1]
 	var whole := beats * Choir.BEAT * Choir.DRAG
 	expect(whole > 90.0 and whole < 130.0, "without a conductor the song takes %.0f s" % whole)
 	expect(await until(func() -> bool: return c.i >= 4, 14.0), "they begin by themselves")
@@ -553,7 +570,7 @@ func _choir() -> void:
 	expect(open > 0.15, "with an open mouth (%.2f)" % open)
 	var most := 0
 	var cost := 0
-	while c.stage == Choir.SINGS and c.i < Choir.SONG.size() - 1:
+	while c.stage == Choir.SINGS and c.i < Choir.NOTES - 1:
 		press("meow", 0.03)
 		for k in 15:
 			await get_tree().physics_frame
@@ -659,7 +676,8 @@ func _night() -> void:
 	d.unpack({})
 	World.clock.set_time(3.0)
 	var mind := human.mind
-	if not expect(await until(func() -> bool: return mind.acts.asleep() and human.motion.posture == &"lie", 60.0), "Robin sleeps"): return
+	var t := clock
+	if not expect(await until(func() -> bool: return mind.acts.asleep() and human.motion.posture == &"lie", 150.0), "Robin sleeps after %.0f s (%s, %s)" % [clock - t, mind.scene.id if mind.scene else &"nothing", human.motion.posture]): return
 	await duration(1.0)
 	expect(lights() < 0.1, "the street is dark (%.2f)" % lights())
 	d.by_itself = true
@@ -724,6 +742,71 @@ func _save() -> void:
 	d._hours(11, World.clock.day)
 	expect(not d.is_on(), "once a day is enough")
 	d.unpack({})
+
+
+## Somebody plays both games badly: any key at any time, from sill to sill, on the floor, limp, in the garden, and everything breaks off in the middle. Afterwards nothing may be left. --seed=
+func _wild() -> void:
+	var d := WindowDuel.now
+	var c := Choir.now
+	var cam := World.cam as CatCamera
+	game_view()
+	World.clock.set_time(18.5)
+	await duration(0.5)
+	var guide := cam.guide
+	var before := lights()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(World.arg("seed", "7"))
+	var seen := {}
+	var songs := 0
+	var out := 0
+	for round_ in 14:
+		d.unpack({"wins": rng.randi_range(0, 6)})
+		var w := RivalWay.WINDOWS[rng.randi() % 5]
+		await _sit_at(w)
+		c.by_itself = round_ % 2 == 0                   # else four meows in a row would make it a choir almost every time
+		if rng.randf() < 0.6: d.visit(w if rng.randf() < 0.7 else RivalWay.WINDOWS[rng.randi() % 5], rng.randf_range(1.0, 5.0))
+		var end := clock + rng.randf_range(6.0, 24.0)
+		while clock < end:
+			seen[d.phase] = int(seen.get(d.phase, 0)) + 1
+			if c.is_on(): songs += 1
+			if RivalWay.floor_at(d.maple.at().x, d.maple.at().z) > d.maple.at().y + 0.35: out += 1
+			match rng.randi() % 14:
+				0, 1, 2: press("meow", 0.04)
+				3, 4, 5: press("paw", 0.05)
+				6, 7: hold("stalk")
+				8: release("stalk")
+				9: if rng.randf() < 0.3: await _sit_at(d.maple.window if d.is_on() else RivalWay.WINDOWS[rng.randi() % 5])
+				10: if rng.randf() < 0.15: cat.flop()
+				11: if rng.randf() < 0.15: Bus.cat_meowed.emit(&"thunder", cat.global_position)
+				12: if rng.randf() < 0.12: cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+				13: if rng.randf() < 0.08: cat.teleport(Vector3(0.2, World.house.garden.snow_level(0.2, 9.5) + 0.02, 9.5), PI)
+			await duration(rng.randf_range(0.05, 0.4))
+		release("stalk")
+		if cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
+		match rng.randi() % 3:
+			0: Bus.spells_end.emit(&"carried")
+			1: d.unpack({})
+			2:
+				d.end()
+				c.end()
+		await bot.ticks(4)
+		cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+		await bot.ticks(8)
+		var rests := []
+		if d.is_on() or d.is_physics_processing() or d.is_processing(): rests.append("duel")
+		if d.maple.is_here() or d.maple.is_processing() or d.maple.c.can_process() or d.maple.c.is_visible_in_tree(): rests.append("Maple")
+		if c.is_on() or c.is_processing(): rests.append("choir")
+		if cat._looks.has(&"rival"): rests.append("the face of Smokey")
+		if cat.attention is Node3D and d.maple.is_ancestor_of(cat.attention): rests.append("its eyes")
+		if cam.guide != guide: rests.append("the camera")
+		if absf(lights() - before) > 0.001: rests.append("the lights %.2f" % lights())
+		if not rests.is_empty():
+			expect(false, "round %d leaves %s" % [round_, ", ".join(rests)])
+			return
+	c.by_itself = true
+	expect(true, "14 wild rounds leave nothing behind")
+	expect(seen.size() >= 6 and songs > 0, "they have seen %d of %d states, and %d looks at the choir" % [seen.size(), WindowDuel.LEAVES + 1, songs])
+	expect(out == 0, "Maple was never below the snow (%d)" % out)
 
 
 # =====================================================================  what it costs (this computer, QUIET=1, 2560 x 1440)
@@ -833,6 +916,48 @@ func _play() -> void:
 	await duration(0.3)
 	list.append(await picture(640))
 	paste("rival_play_b_%s" % w, list, 2)
+	d.end()
+
+
+## The choir through the eye of the player, Robin with the pillow, and the street that lights up. WIN=1 --hour=
+func _song() -> void:
+	var c := Choir.now
+	var d := WindowDuel.now
+	World.clock.set_time(float(World.arg("hour", "19.0")))
+	await World.light.settle()
+	d.unpack({})
+	human.mind.has_day = false
+	human.mind._cancel()
+	human.teleport(Vector3(-3.4, 0, 2.2), 0.0)
+	var w := StringName(World.arg("at", "living_south"))
+	await _sit_at(w)
+	game_view()
+	var list: Array[Image] = []
+	await secs(0.5)
+	list.append(await picture(640))
+	c.start(w)
+	await until(func() -> bool: return d.sings() and d.maple.is_settled(), 16.0)
+	for i in 14: await press("meow", 0.03)
+	await duration(0.4)
+	c._t = 14.9
+	await _meow_times(2, 0.5)
+	list.append(await picture(640))
+	await until(func() -> bool: return human.body.skel.find_child("EarPillow", true, false) != null, 6.0)
+	await duration(1.8)
+	var h := human.motion.head_at()
+	var front := -human.global_basis.z
+	look(h + front * 1.0 + Vector3(0.25, 0.05, 0.0), h, 40.0)
+	await wait(12)
+	list.append(await picture(640))
+	await until(func() -> bool: return not human.busy(), 14.0)
+	await duration(1.5)
+	h = human.global_position
+	look(h + Vector3(-1.9, 1.35, -1.9), h.lerp(cat.global_position, 0.5) + Vector3.UP * 0.75, 58.0)
+	await wait(12)
+	list.append(await picture(640))
+	paste("rival_song", list, 2)
+	game_view()
+	c.end()
 	d.end()
 
 

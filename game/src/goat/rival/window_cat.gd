@@ -22,6 +22,7 @@ const SLOWEST := 0.9
 const FASTEST := 5.2
 const STEP := 0.17               ## metres between two prints
 const HIT := 0.17                ## seconds that a paw needs to the pane (CatMotionActs)
+const GLOW := 1.4                ## in the evening the light of the room falls through the window on its face
 
 var doing := AWAY
 var window: StringName = &""     ## where it is, or where it goes
@@ -38,6 +39,9 @@ var _unseen := 0.0
 var _walked := 0.0
 var _fall := 0.0
 var _fog: Array[PaneFog] = []
+var _glow := SpotLight3D.new()
+var _glows := 0.0
+var _look_again := 0.0
 
 
 func _init() -> void:
@@ -54,6 +58,16 @@ func _ready() -> void:
 	c.arrived.connect(func() -> void: _reached())
 	c.landed.connect(func(_p: Vector3) -> void: _reached())
 	c.set_active(false)
+	_glow.name = "Glow"
+	_glow.spot_angle = 23.0      # so narrow that it misses the cat inside, which is on the same layer
+	_glow.spot_range = 1.7
+	_glow.spot_attenuation = 0.6
+	_glow.light_specular = 0.4
+	_glow.light_color = Color(1.0, 0.86, 0.66)
+	_glow.light_cull_mask = World.SEE_CAT
+	_glow.shadow_enabled = false
+	_glow.visible = false
+	add_child(_glow)
 	set_process(false)
 
 
@@ -116,6 +130,8 @@ func vanish() -> void:
 	left = 0.0
 	c.set_active(false)
 	for f in _fog: f.wipe()
+	_glow.visible = false
+	_glow.light_energy = 0.0
 	set_process(false)
 
 
@@ -245,14 +261,33 @@ func _process(delta: float) -> void:
 	if doing == FALLEN: _lie(dt)
 	elif doing != SITS and not shown: _advance(dt)
 	elif doing != SITS and _i < _legs.size() and not _legs[_i].hop: c.hurry(_pace())
+	_shine(dt)
 	if shown:
 		if doing != SITS: _at = c.at
 		c.body.powder = move_toward(c.body.powder, 0.10, dt * 0.10)
 	cost_usec = Time.get_ticks_usec() - t0
 
 
+## As bright as the room behind the window is, and only when it is dark outside.
+func _shine(dt: float) -> void:
+	_look_again -= dt
+	if _look_again <= 0.0 and World.light:
+		_look_again = 0.8
+		var f := Shell.frame(Plan.OPENINGS[window])
+		var here := shown and doing == SITS
+		var room: float = maxf(World.light.bounce.brightness(f * Vector3(0.0, 1.2, 0.8), -f.basis.z), 0.0) if here and World.light.night > 0.0 else 0.0
+		_glows = GLOW * float(World.light.night) * clampf(room / 0.28, 0.0, 1.5)
+		if here and _glows > 0.0:
+			var y := RivalWay.sill(window)
+			_glow.global_position = f * Vector3(seat, y + 0.85, 0.06)
+			_glow.look_at(f * Vector3(seat, y + 0.22, -0.42), Vector3.UP)
+	_glow.light_energy = move_toward(_glow.light_energy, _glows, dt * 2.5)
+	_glow.visible = _glow.light_energy > 0.01
+
+
 func _wake() -> void:
 	shown = true
+	_look_again = 0.0
 	c.set_active(true)
 	if doing == SITS:
 		c.put(_at, RivalWay.spot(window).basis.get_euler().y)
@@ -307,12 +342,18 @@ func pane_at(p: Vector3, inside := 0.0) -> Vector3:
 	return Shell.frame(o) * Vector3(clampf(q.x, -half, half), clampf(p.y, float(o.sill) + 0.12, float(o.head) - 0.12), Openings.FRAME_Z + inside)
 
 
-## Where its paw meets the glass: at the paw of this cat, when that is not too far to the side.
+## Where its paw meets the glass: halfway to the paw of this cat.
 func mark(of: Node3D = null) -> Vector3:
 	if of == null: return pane()
-	var q := RivalWay.local(window, pane_at(of.global_position + Vector3.UP * 0.17, -0.02))
-	q.x = clampf(q.x, seat - 0.09, seat + 0.09)
-	return Shell.frame(Plan.OPENINGS[window]) * q
+	var o: Dictionary = Plan.OPENINGS[window]
+	var x := seat + clampf((RivalWay.local(window, of.global_position).x - seat) * 0.5, -0.16, 0.16)
+	return Shell.frame(o) * Vector3(x, float(o.sill) + 0.27, Openings.FRAME_Z - 0.02)
+
+
+## The paw goes up beside its face, on the side of this cat, where the player sees it.
+func lift_paw(of: Node3D) -> void:
+	var side := 1.0 if RivalWay.local(window, of.global_position).x >= seat else -1.0
+	c.paw(Shell.frame(Plan.OPENINGS[window]) * Vector3(seat + side * 0.12, RivalWay.sill(window) + 0.37, -RivalWay.OUT + 0.16))
 
 
 ## The pane rattles, and crumbs of snow fall from the frame.

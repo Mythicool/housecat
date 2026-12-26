@@ -10,8 +10,9 @@ enum { OFF, SINGS, STOPS }
 
 const CALLS := 4
 const WITHIN := 6.0
-const BEAT := 1.15               ## seconds of a quarter note
+const BEAT := 0.84               ## seconds of a quarter note
 const DRAG := 1.25               ## without a conductor
+const NOTES := 64                ## one verse and a half. Then somebody has had enough, in the middle of a note
 const LOST := 24.0               ## seconds without Smokey at the window, then they lose heart
 ## [midi, quarter notes]
 const SONG := [[67, 1.5], [69, 0.5], [67, 1.0], [64, 3.0], [67, 1.5], [69, 0.5], [67, 1.0], [64, 3.0], [74, 2.0], [74, 1.0], [71, 3.0], [72, 2.0], [72, 1.0], [67, 3.0],
@@ -19,11 +20,11 @@ const SONG := [[67, 1.5], [69, 0.5], [67, 1.0], [64, 3.0], [67, 1.5], [69, 0.5],
 	[74, 2.0], [74, 1.0], [77, 1.5], [74, 0.5], [71, 1.0], [72, 3.0], [76, 3.0], [72, 1.5], [67, 0.5], [64, 1.0], [67, 1.5], [65, 0.5], [62, 1.0], [60, 4.0]]
 ## Who sings: half tones beside the tune, how wrong (cents), how late (seconds), from which note on, metres along the wall and away from it, dB
 const VOICES := [
-	{"tones": 0.0, "wrong": 28.0, "late": 0.0, "from": 0, "at": Vector2(1.5, 6.5), "db": 0.0},
-	{"tones": -12.0, "wrong": 45.0, "late": 0.14, "from": 4, "at": Vector2(-3.5, 8.0), "db": 2.0},           # the old one from the garage
-	{"tones": -5.0, "wrong": 35.0, "late": 0.06, "from": 8, "at": Vector2(4.5, 8.5), "db": -2.0},
-	{"tones": 12.0, "wrong": 60.0, "late": 0.22, "from": 14, "at": Vector2(-1.0, 9.5), "db": -4.0},          # somebody very small
-	{"tones": 0.7, "wrong": 90.0, "late": 0.30, "from": 19, "at": Vector2(-6.0, 7.0), "db": 0.0}]            # has never heard the tune
+	{"tones": 0.0, "wrong": 22.0, "late": 0.0, "from": 0, "at": Vector2(1.5, 6.5), "db": 3.0},               # carries the tune
+	{"tones": -8.0, "wrong": 45.0, "late": 0.16, "from": 4, "at": Vector2(-3.5, 8.0), "db": -3.0},           # the old one from the garage
+	{"tones": -5.0, "wrong": 35.0, "late": 0.08, "from": 11, "at": Vector2(4.5, 8.5), "db": -4.0},
+	{"tones": 12.0, "wrong": 60.0, "late": 0.24, "from": 19, "at": Vector2(-1.0, 9.5), "db": -8.0},          # somebody very small
+	{"tones": 1.0, "wrong": 90.0, "late": 0.34, "from": 28, "at": Vector2(-6.0, 7.0), "db": -2.0}]           # has never heard the tune
 
 static var now: Choir
 
@@ -138,10 +139,11 @@ func _process(dt: float) -> void:
 ## The next note. in_time: the player has given the beat.
 func _sing(in_time: bool) -> void:
 	i += 1
-	if i >= SONG.size():
+	if i >= NOTES:
 		_stop(true)
 		return
-	var long: float = SONG[i][1] * BEAT
+	var note: Array = SONG[i % SONG.size()]
+	var long: float = note[1] * BEAT
 	_left = long * (1.0 if in_time else DRAG)
 	if in_time:
 		beats += 1
@@ -151,9 +153,9 @@ func _sing(in_time: bool) -> void:
 		if i < int(v.from): continue
 		if i == int(v.from): _light(0.16 * (k + 1))
 		var wait := randf() * 0.06 if in_time else float(v.late) + randf() * 0.3
-		_late.append([wait, k, float(SONG[i][0]) - 69.0 + float(v.tones) + randf_range(-0.01, 0.01) * float(v.wrong), long > 1.5])
+		_late.append([wait, k, float(note[0]) - 69.0 + float(v.tones) + randf_range(-0.01, 0.01) * float(v.wrong), long > 1.2])
 	var duel := WindowDuel.now
-	if duel and duel.sings(): duel.sing_note(float(SONG[i][0]) - 69.0 - 0.4 + randf_range(-0.35, 0.35), long)
+	if duel and duel.sings(): duel.sing_note(float(note[0]) - 69.0 - 0.4 + randf_range(-0.35, 0.35), long)
 
 
 func _voice(what: Array) -> void:
@@ -186,8 +188,8 @@ func _ring() -> void:
 	var n := 0
 	for p in Props.near(_cat.global_position, 4.5):
 		if p.surf != "glass" or p.carried or p.is_broken: continue
-		Sfx.play(&"tick_glass", p.center(), 4.0, pow(2.0, (float(SONG[i][0]) - 60.0) / 12.0))
-		Sfx.play(&"ice_ring", p.center(), -2.0, pow(2.0, (float(SONG[i][0]) - 66.0) / 12.0))
+		Sfx.play(&"tick_glass", p.center(), 4.0, pow(2.0, (float(SONG[i % SONG.size()][0]) - 60.0) / 12.0))
+		Sfx.play(&"ice_ring", p.center(), -2.0, pow(2.0, (float(SONG[i % SONG.size()][0]) - 66.0) / 12.0))
 		p.sleeping = false
 		p.apply_central_impulse(Vector3(randf_range(-0.05, 0.05), 0.42, randf_range(-0.05, 0.05)) * p.mass)
 		_rings += 1

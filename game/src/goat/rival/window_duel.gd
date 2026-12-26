@@ -45,6 +45,7 @@ var _last := false               ## the last window was mine
 var _bold := -9.0                ## when the player has hissed or slapped, for the one that lands
 var _robin := false              ## has been asked
 var _helped := false             ## and has won a window
+var _told := false               ## how one greets somebody who comes too late
 var _lump: MeshInstance3D
 
 
@@ -176,8 +177,8 @@ func sings() -> bool: return phase == SINGS
 func sing_note(tones: float, long: float) -> void:
 	maple.c.look_to(maple.at() - maple.into() * 0.4 + Vector3.UP * 1.1)          # one sings to the sky
 	maple.c.speak(clampf(long, 0.5, 1.8))
-	Sfx.play(&"choir_long" if long > 1.5 else &"choir_note", maple.pane() - maple.into() * 0.12, 5.0, pow(2.0, tones / 12.0))
-	if long > 1.5: maple.fog(maple.pane_at(maple.c.nose() + Vector3.UP * 0.03, -0.02), 0.7)
+	Sfx.play(&"choir_long" if long > 1.2 else &"choir_note", maple.pane() - maple.into() * 0.12, 5.0, pow(2.0, tones / 12.0))
+	if long > 1.5: maple.fog(maple.pane_at(maple.c.nose() - Vector3.UP * 0.05, -0.02), 0.45, 0.06)
 
 
 func sung() -> void: if phase in [SINGS, COMES]: _leave()
@@ -260,7 +261,11 @@ func _physics_process(dt: float) -> void:
 			TRUCE: _peace(dt)
 			SINGS: if is_at() and maple.is_settled(): maple.sit_beside(cat)
 			COMES, RACE:
-				if is_at(): maple.sit_beside(cat)
+				if is_at():
+					maple.sit_beside(cat)
+					if phase == RACE and not _told and maple.doing == WindowCat.RUNS:
+						_told = true
+						say("First! Hiss when it lands.", "meow")
 				if _t > 40.0: end()                      # it has got lost. That must not happen
 	cost_usec = Time.get_ticks_usec() - t0
 
@@ -354,6 +359,7 @@ func _onward() -> void:
 	var from := maple.window
 	var w := RivalWay.WINDOWS[(RivalWay.WINDOWS.find(from) + 1) % RivalWay.WINDOWS.size()]
 	_to(RACE)
+	_told = false
 	maple.voice(&"meow_chirp", 0.3)
 	maple.c.mood(0.3, 0.2, 0.2)
 	maple.run(w, float(RUN[from]) * clampf(1.0 + 0.06 * (theirs - mine) - 0.012 * mini(wins, 6), 0.82, 1.15))
