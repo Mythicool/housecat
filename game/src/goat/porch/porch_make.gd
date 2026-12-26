@@ -243,32 +243,92 @@ static func pot(root: Node3D, at: Vector3, r := 0.17) -> void:
 	# part of one continuous profile, down to the soil on the inside.
 	k.frame = Transform3D(Basis(Vector3.UP, 0.6).scaled(Vector3.ONE * r), at)
 	k.shift = false
-	var clay := Garden.mat(&"", Color.WHITE, 0.08)
-	k.lathe([[0, 0], [0.63, 0], [0.67, 0.025], [0.685, 0.080], [0.68, 0.11],
-		[0.89, 1.14], [0.917, 1.27], [0.913, 1.30], [0.926, 1.33], [0.96, 1.49],
-		[1.05, 1.50], [1.085, 1.53], [1.10, 1.72], [1.087, 1.74], [1.11, 1.765],
-		[1.125, 1.80], [1.118, 1.84], [1.082, 1.875], [1.012, 1.884], [0.973, 1.86],
-		[0.96, 1.82], [0.925, 1.58]], Kit.HERE, clay, 0.0, 34)
-	var potter: Kit.Buf = k._bufs[clay]
+	# The outdoor shader skips the texture on fired clay (alpha 0.28).
+	# Leave the soil exposed below the boxwood's own scraps of snow.
+	var mat := Garden.mat(&"soil", Color.WHITE, 0.0)
+	k.lathe([[0, 0], [0.63, 0], [0.685, 0.080], [0.68, 0.11],
+		[0.728, 0.34], [0.767, 0.57], [0.805, 0.685], [0.813, 0.77], [0.842, 0.92],
+		[0.856, 1.02], [0.89, 1.14], [0.903, 1.20], [0.898, 1.223], [0.917, 1.247],
+		[0.922, 1.279], [0.913, 1.30], [0.926, 1.33], [0.96, 1.49],
+		[1.05, 1.50], [1.085, 1.53], [1.091, 1.566], [1.082, 1.586], [1.094, 1.606],
+		[1.10, 1.72], [1.087, 1.74], [1.11, 1.765], [1.125, 1.80], [1.118, 1.84],
+		[1.082, 1.875], [1.012, 1.884], [0.973, 1.86], [0.96, 1.82],
+		[0.94, 1.68], [0.925, 1.58]], Kit.HERE, mat, 0.0, 34)
+	var potter: Kit.Buf = k._bufs[mat]
 	for i in potter.v.size():
 		var p := potter.v[i] - at
-		var damp := 1.0 - smoothstep(0.36, 0.94, p.y / r + 0.23 * bumps(p * 19.0))
-		var salt := smoothstep(0.16, 0.67, bumps(p * 33.0)) * damp
-		var shade := Color("983f28").lerp(Color("c69772"), salt * 0.66)
-		# A narrow groove below the rolled rim stays in shade even when
-		# light bounces back from the snow at the foot of the pot.
-		var groove := 1.0 - smoothstep(0.0, 0.028, absf(p.y / r - 1.74))
-		shade = shade.darkened(0.28 * damp + 0.13 * bumps(p * 12.0) + 0.36 * groove)
-		shade.a = 0.28 # fired clay, with wheel marks at the actual height
+		var h := p.y / r
+		var run := bumps(p * Vector3(38, 6, 38))
+		var damp := 1.0 - smoothstep(0.47, 1.02, h + 0.21 * run)
+		var inside := smoothstep(1.54, 1.64, h) * (1.0 - smoothstep(0.938, 0.969, Vector2(p.x, p.z).length() / r))
+		# Mineral bloom above the damp foot and in patches along the lip.
+		var bloom := smoothstep(0.05, 0.51, 0.84 * run + bumps(p * 59.0))
+		var rim := smoothstep(1.75, 1.88, h)
+		var stain := 0.20 + 0.38 * damp + 0.28 * rim
+		var shade := Color("813e2d").lerp(Color("dbbe9c"), bloom * stain)
+		var cut := minf(absf(h - 1.223), absf(h - 1.30))
+		cut = minf(cut, minf(absf(h - 1.586), absf(h - 1.74)))
+		var groove := 1.0 - smoothstep(0.0, 0.022, cut)
+		var kiln := 0.12 * run + 0.10 * bumps(p * 85.0)
+		shade = shade.darkened(0.31 * damp + kiln + 0.31 * groove + 0.50 * inside)
+		shade.a = 0.28
 		potter.c[i] = shade
 		potter.uv[i].y = -p.y
-	k.tint = Color("402c21")
-	k.lathe([[0.96, 1.66], [0.83, 1.69], [0, 1.73]], Kit.HERE, clay, 0.0, 28)
-	k.tint = Color("614633")
-	k.lathe([[0.16, 1.67], [0.11, 1.83], [0.09, 2.22]], Kit.HERE, clay, 0.0, 10)
+		# A small rise on one side of each turn. Keep the foot level.
+		potter.v[i].y += r * 0.009 * bumps(p * 8.0) * smoothstep(0.11, 0.57, h)
+	_pot_soil(k, mat, r)
+	_pot_roots(k, mat)
 	_boxwood(k)
 	k.build(root, "PotTree")
 	Kit.solid(root, Vector3(r * 2.1, r * 4.2, r * 2.1), at + Vector3.UP * r * 2.1, &"plant", null, World.L_WORLD).name = "PotSolid"
+
+
+static func _pot_soil(k: Kit, mat: Material, r: float) -> void:
+	var b: Kit.Buf = k._bufs[mat]
+	var first := b.v.size()
+	# A square grid mapped to a disc keeps the fibres and grains at the
+	# right scale through the centre. Bury the perimeter in the inner wall.
+	k.sheet(14, 14, func(u: float, v: float) -> Vector3:
+		var x := u * 2.0 - 1.0
+		var z := v * 2.0 - 1.0
+		var p := Vector3(x * sqrt(1.0 - 0.5 * z * z), 0, z * sqrt(1.0 - 0.5 * x * x)) * 0.96
+		p.y = 1.675 + 0.078 * (1.0 - p.length_squared()) + 0.043 * bumps(p * 5.3)
+		return p, Kit.HERE, mat, Vector2.ONE * 1.92 * r)
+	var local := k.frame.affine_inverse()
+	for i in range(first, b.v.size()):
+		var p := local * b.v[i]
+		var d := Vector2(p.x, p.z).length()
+		var light := smoothstep(0.12, 0.39, d) * (1.0 - smoothstep(0.71, 0.96, d))
+		b.c[i] = Color("564234").lerp(Color("d3bead"), light)
+	# Start each flake of bark at a mesh vertex, with its lower edge buried.
+	var chips := [Vector2i(3, 4), Vector2i(8, 2), Vector2i(5, 2), Vector2i(11, 5),
+		Vector2i(10, 6), Vector2i(4, 6), Vector2i(2, 9), Vector2i(12, 9),
+		Vector2i(4, 10), Vector2i(7, 11), Vector2i(10, 12), Vector2i(8, 4)]
+	for i in chips.size():
+		var cell: Vector2i = chips[i]
+		var p := local * b.v[first + cell.x + 15 * cell.y]
+		var chip := Kit.put(p.x, p.y, p.z, i * 137.5, 12 * sin(i), 10 * cos(i))
+		k.tint = Color("54362147").lerp(Color("a4754147"), 0.5 + 0.5 * sin(i * 2.3))
+		k.lathe([[0.035, -0.033], [0.031, 0.014], [0, 0.025]],
+			chip.scaled_local(Vector3(1.48 + 0.62 * cos(i), 1, 0.72)), mat, 0.0, 5)
+
+
+static func _pot_roots(k: Kit, mat: Material) -> void:
+	var b: Kit.Buf = k._bufs[mat]
+	var first := b.v.size()
+	k.tube([Vector3(0, 1.66, 0), Vector3(0, 1.76, 0), Vector3(0.011, 1.84, -0.014),
+		Vector3(-0.009, 1.98, -0.006), Vector3(0, 2.22, 0)],
+		[0.18, 0.138, 0.107, 0.098, 0.09], Kit.HERE, mat, false, 0, 12)
+	for angle: float in [22.0, 121.0, 218.0, 282.0]:
+		k.tube([Vector3(0.041, 1.832, 0), Vector3(0.175, 1.756, 0.013),
+			Vector3(0.30, 1.677, -0.026)], [0.047, 0.040, 0.017],
+			Kit.put(0, 0, 0, angle), mat, false, 0, 6)
+	var local := k.frame.affine_inverse()
+	for i in range(first, b.v.size()):
+		var p := local * b.v[i]
+		var grain := bumps(p * Vector3(16, 2, 16))
+		var shade := 1.0 - smoothstep(1.74, 1.86, p.y) + smoothstep(1.89, 2.09, p.y)
+		b.c[i] = Color("68463447").darkened(0.40 * shade + 0.28 * grain)
 
 
 static func _boxwood_skin(d: Vector3) -> Vector3:

@@ -103,6 +103,7 @@ func _leaf(o: Dictionary) -> void:
 	for y: float in [0.22, h * 0.5 + 0.1, h - 0.22]:
 		k.cylinder(0.0065, 0.085, Vector3(-0.004, y - 0.0425, -(zc + 0.004 * _side) * 1.0 - 0.002 * _side), brass, 0.001)
 		for e: float in [-0.0425, 0.0425]: k.sphere(0.0068, Vector3(-0.004, y + e, -(zc + 0.004 * _side) - 0.002 * _side), brass, 8)
+	if front: _weather_bar(k, paint, brass)
 	k.build(self, "Leaf")
 	var c := CollisionShape3D.new()
 	var box := BoxShape3D.new()
@@ -115,6 +116,33 @@ func _leaf(o: Dictionary) -> void:
 	b.position = c.position
 	Kit.mark(b, &"wood", Color(0.30, 0.37, 0.35) if front else Color(0.92, 0.91, 0.89), box.size)
 	add_child(b)
+
+
+## The nose clears the oak by 5 mm. Cut a throat underneath so water
+## falls off the lip instead of tracking back to the foot of the leaf.
+func _weather_bar(k: Kit, paint: Material, brass: Material) -> void:
+	var face := Kit.put(wide * 0.5, sill + 0.005 - GAP, THICK * 0.5 * _side, 180.0 if _side < 0.0 else 0.0)
+	var end := wide * 0.5 - 0.014   # leave 5 mm at each stop
+	var path := []
+	for i in 11:
+		path.append(face * Vector3(lerpf(-end, end, i / 10.0), 0, 0))
+	var wood: Kit.Buf = k._bufs[paint]
+	var first := wood.v.size()
+	k.trim([[-0.0008, 0.004], [0.018, 0.004], [0.020, 0.010], [0.024, 0.010],
+			[0.026, 0.000], [0.033, 0.000], [0.036, 0.003], [0.036, 0.012],
+			[0.036, 0.026], [0.035, 0.029], [0.032, 0.031], [0.005, 0.048],
+			[0.004, 0.051], [0.0025, 0.0525], [-0.0008, 0.0525]], path, Vector3.UP, paint, false, 0.001)
+	# Uneven damp along the bottom edge, fading into the original paint.
+	var local := (k.frame * face).inverse()
+	for i in range(first, wood.v.size()):
+		var p := local * wood.v[i]
+		var damp := 0.73 + 0.18 * sin(37.0 * p.x) + 0.09 * cos(15.0 * p.x)
+		var stain := Color.WHITE.lerp(Color("d2c9b9"), damp * (1.0 - smoothstep(0.0, 0.020, p.y)))
+		var groove := 1.0 - smoothstep(0.002, 0.005, absf(p.z - 0.022))
+		wood.c[i] = stain.lerp(Color("61584a"), groove * (1.0 - smoothstep(0.010, 0.014, p.y)))
+	for i in 4:
+		var x := lerpf(0.060 - end, end - 0.060, i / 3.0)
+		Shell._screw(k, face * Kit.put(x, 0.016, 0.036, 0, 0, 47 * i - 18), brass)
 
 
 ## The flap and the draught cover travel with the door.

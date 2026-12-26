@@ -27,6 +27,17 @@ func go() -> void:
 			tris += mesh.surface_get_array_index_len(i) / 3
 		detail += tris
 		print("  ", piece, " ", tris, " tris, ", mesh.get_surface_count(), " surfaces")
+		if piece == "Woodline":
+			# Check that all three distant bands share one treatment of snow.
+			var forest := preload("res://shaders/house/woodland.gdshader")
+			var shared := 0
+			for part: MeshInstance3D in [node, garden.get_node(^"Woods0"), garden.get_node(^"Woods1")]:
+				var material := part.mesh.surface_get_material(0) as ShaderMaterial
+				if material and material.shader == forest and part.mesh.get_surface_count() == 1:
+					# The distant material can leave the default false unset.
+					var close: bool = material.get_shader_parameter("near_rank") == true
+					if close == (part == node): shared += 1
+			expect(shared == 3, "the near ridge and two forest layers share one shader")
 		if piece == "BarkScars":
 			# Catch changes in trunk order, scale or topology that move marks
 			# onto the wrong tree or out of reach from the scratch approach.
@@ -38,6 +49,7 @@ func go() -> void:
 	expect(draws <= 20 and detail < 85000, "static yard detail fits budget (%d surfaces, %d tris)" % [draws, detail])
 	_scenery()
 	_ice_and_trees()
+	_skyline(false)
 	# These pieces live outside BackGarden. Keep the little details on
 	# the existing materials, including each stripe on a shell or scarf.
 	for prop: MeshInstance3D in [garden.get_node(^"Feeder"), Porch.now.shovel.get_node(^"Looks"),
@@ -91,6 +103,7 @@ func go() -> void:
 	World.clock.set_time(19.0)
 	await _ticks(12)
 	expect(not bird.visible, "no bird left out after dark")
+	_skyline(true)
 	if World.args.has("pictures"):
 		await _edges("dusk")
 		await sheet("evening", [
@@ -145,6 +158,26 @@ func _edges(hour: String) -> void:
 	await _lanterns(hour)
 	await _canopy(hour)
 	await _evergreens(hour)
+	await _door_and_outlook(hour)
+
+
+func _door_and_outlook(hour: String) -> void:
+	# The cat can approach the stone from below or stand on the mat.
+	await sheet("entry_" + hour, [
+		[Vector3(1.54, -0.07, 7.31), Vector3(1.29, -0.215, 6.67), 44.0],
+		[Vector3(2.28, 0.08, 6.92), Vector3(1.93, -0.087, 6.47), 44.0],
+		[Vector3(1.05, 0.31, 6.13), Vector3(1.42, 0.115, 5.06), 36.0],
+		[Vector3(1.60, 0.91, 5.64), Vector3(1.42, 0.886, 5.04), 35.0],
+		[Vector3(-5.89, 0.155, 6.11), Vector3(-6.18, 0.15, 5.62), 34.0],
+		[Vector3(-5.84, 0.50, 5.85), Vector3(-6.07, 0.24, 5.69), 32.0]], 2, 680, 14)
+	# Look across the pickets at the same rooms with their lamps on and off.
+	await sheet("skyline_" + hour, [
+		[Vector3(-0.68, 1.40, 15.29), Vector3(-15.26, 3.34, 29.99), 18.0],
+		[Vector3(9.45, 1.43, 15.20), Vector3(9.85, 3.13, 34.16), 14.0],
+		[Vector3(-12.78, 1.48, 6.32), Vector3(-26.06, 3.09, 9.30), 12.0],
+		[Vector3(-12.78, 1.48, 9.11), Vector3(-26.20, 4.08, 9.54), 6.0],
+		[Vector3(-0.42, 1.49, 15.31), Vector3(-8.0, 3.15, 78.0), 11.0],
+		[Vector3(13.31, 1.41, 12.26), Vector3(78.0, 3.2, 14.58), 12.0]], 2, 680, 14)
 
 
 func _evergreens(hour: String) -> void:
@@ -264,7 +297,33 @@ func _ice_and_trees() -> void:
 		"all %d firs fit the geometry budget (%d tris before shadows)" % [placed, triangles_drawn])
 
 
+func _skyline(dusk: bool) -> void:
+	# Each house uses one window material for the whole facade. It keeps
+	# the same random pattern of rooms when the clock brings the lamps on.
+	var count := 0
+	for i in Garden.NEIGHBOURS.size():
+		var home := garden.get_node("Neighbour%d" % (i + 1)) as MeshInstance3D
+		for surface in home.mesh.get_surface_count():
+			var mat := home.mesh.surface_get_material(surface) as ShaderMaterial
+			if not mat or mat.shader != preload("res://shaders/house/far_window.gdshader"): continue
+			var share := float(mat.get_shader_parameter("lights"))
+			if (dusk and share > 0.0 and share < 1.0) or (not dusk and is_zero_approx(share)):
+				count += 1
+			break
+	expect(count == Garden.NEIGHBOURS.size(), "%d houses have %s" %
+		[count, "some lit windows at dusk" if dusk else "unlit windows by day"])
+
+
 func _scenery() -> void:
+	var front: Door = World.house.doors[&"front"]
+	var leaf := front.get_node(^"Leaf") as MeshInstance3D
+	var shape: CollisionShape3D
+	for child in front.get_children():
+		if child is CollisionShape3D and child.shape is BoxShape3D:
+			shape = child
+			break
+	expect(front.locked and shape != null and is_equal_approx((shape.shape as BoxShape3D).size.z, Door.THICK)
+		and leaf.mesh.get_surface_count() == 2, "the locked front leaf retains its depth and two finishes")
 	var shrubs := (garden.get_node(^"Bushes") as MultiMeshInstance3D).multimesh
 	var fruit := (garden.get_node(^"Winterberry") as MultiMeshInstance3D).multimesh
 	var matched := 0

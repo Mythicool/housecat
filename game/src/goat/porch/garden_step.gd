@@ -21,12 +21,8 @@ static func make(root: Node3D, garden: Garden) -> void:
 		for side: float in [-1.0, 1.0]:
 			var corner := Vector3(x + side * wide * 0.5, y, Porch.Z0 + deep)
 			_bank(k, snow, corner, side, i)
-			if i == 1:
-				# Powder kicked up against the lowest riser follows the crust.
-				var foot := corner + Vector3(-side * 0.14, 0, 0.025)
-				foot.y = garden.snow_level(foot.x, foot.z)
-				PorchMake.cushion(k, Vector3(0.39 + 0.07 * side, 0.082, 0.19),
-					Transform3D(Basis.IDENTITY, foot), snow, 3.5 * side)
+		if i == 1:
+			_snow_line(k, snow, garden, x, Porch.Z0 + deep, wide)
 	var mat := Vector3(x, 0.001, Porch.Z0 + 0.54)
 	_mat(k, mat)
 	k.build(root, "Doorstep")
@@ -40,46 +36,69 @@ static func make(root: Node3D, garden: Garden) -> void:
 ## Stagger the joints from one course to the next. The dark pointing sits
 ## a few millimetres below the worn noses of the flags.
 static func _flags(k: Kit, stone: Material, mid: Vector3, wide: float, deep: float, step: int) -> void:
-	k.tint = Color("625f59")
+	k.tint = Color("56544d")
 	k.box(Vector3(wide - 0.012, 0.036, deep - 0.012), mid, stone, 0.002)
 	var count := 3 + step
 	var span := wide / count
 	for j in count:
 		var pos := mid + Vector3.RIGHT * (span * (j + 0.5) - wide * 0.5)
-		k.tint = Color("96918a").lerp(Color("aca79e"), 0.5 + 0.45 * sin(j * 4.5 + step))
-		k.box(Vector3(span - 0.004, 0.038, deep), pos - Vector3.UP * 0.003, stone, 0.002)
-		_flag_face(k, stone, pos, span - 0.004, deep, mid.x, wide)
+		var base := Color("96918a").lerp(Color("aca79e"), 0.5 + 0.45 * sin(j * 4.5 + step))
+		# Leave 2 mm at the front for the rolled edge of the stone.
+		k.tint = base.darkened(0.14)
+		k.box(Vector3(span - 0.004, 0.038, deep - 0.002), pos - Vector3(0, 0.003, 0.001), stone, 0.002)
+		k.tint = base
+		_flag_face(k, stone, pos, span - 0.004, deep, mid.x, wide, step)
 	k.tint = Color.WHITE
 
 
 ## A close row of samples at each edge rounds over the nose. The rest of
 ## the stone stays within a millimetre of the original walking plane.
 static func _flag_axis(t: float, length: float) -> float:
-	if t == 0.0: return 0.001 - length * 0.5
-	if t == 1.0: return length * 0.5 - 0.001
+	if t == 0.0: return 0.002 - length * 0.5
+	if t == 1.0: return length * 0.5 - 0.002
 	return (t - 0.5) * (length - 0.017) / 0.8
 
 
-static func _flag_face(k: Kit, stone: Material, pos: Vector3, width: float, depth: float, centre: float, wide: float) -> void:
+static func _flag_face(k: Kit, stone: Material, pos: Vector3, width: float, depth: float, centre: float, wide: float, step: int) -> void:
 	var buf: Kit.Buf = k._bufs[stone]
 	var first := buf.v.size()
-	k.sheet(10, 10, func(u: float, v: float) -> Vector3:
-		var p := Vector3(_flag_axis(u, width), 0.022, _flag_axis(v, depth))
+	var front := depth * 0.5
+	k.sheet(10, 13, func(u: float, v: float) -> Vector3:
+		var row := roundi(v * 13.0)
+		var p := Vector3(_flag_axis(u, width), 0.022, front)
+		# Turn down the front and bury three sides just inside the box.
+		if row > 10:
+			p.y = 0.009 if row == 11 else (-0.016 if row == 12 else -0.020)
+			if row == 13 or u == 0.0 or u == 1.0:
+				p.z -= 0.0025
+			return p
+		p.z = _flag_axis(row * 0.1, depth)
+		# Only the last 34 cm of the bottom course are exposed to the sky.
+		if step == 1 and row >= 2 and row <= 9:
+			p.z = front - lerpf(0.346, 0.0085, (row - 2) / 7.0)
 		var cleft := PorchMake.bumps((pos + p) * 19.0)
-		var edge := minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
+		var edge := minf(minf(u, 1.0 - u), mini(row, 10 - row) * 0.1)
 		if edge == 0.0: p.y -= 0.009
 		elif edge < 0.11: p.y -= 0.0016 + 0.0014 * cleft
 		else: p.y += 0.00065 * cleft
 		return p, pos, stone)
-	# Water spreads out from the two banks and follows the mortar joints.
+	# The porous stone holds water against the brick and in the joints.
+	# Let the same stains and texture carry down over the projecting lip.
 	for i in range(first, buf.v.size()):
 		var p := buf.v[i]
+		var q := p - pos
 		var mineral := PorchMake.bumps(p * 14.0)
-		var rim := minf(width * 0.5 - absf(p.x - pos.x), depth * 0.5 - absf(p.z - pos.z))
-		var wet := 1.0 - smoothstep(0.15, 0.35, wide * 0.5 - absf(p.x - centre) + mineral * 0.08)
-		var seam := 1.0 - smoothstep(0.0, 0.045, rim)
-		buf.c[i] = k.tint.darkened(0.18 * wet + 0.085 * seam + 0.055 * mineral)
-		buf.uv[i] = Vector2(p.x, p.z)
+		var flow := PorchMake.bumps(Vector3(p.x * 8.0, p.y * 3.0, p.z * 5.0))
+		var bank := wide * 0.5 - absf(p.x - centre)
+		var wet := 1.0 - smoothstep(0.14, 0.38, bank + 0.12 * flow)
+		if step == 1:
+			wet = maxf(wet, 1.0 - smoothstep(0.0, 0.11, q.z - front + 0.346 + 0.045 * flow))
+		var seam := 1.0 - smoothstep(0.0, 0.065 + 0.026 * flow, width * 0.5 - absf(q.x))
+		var lip := 1.0 - smoothstep(0.0, 0.046, front - q.z)
+		var stain := maxf(wet, maxf(seam * (0.62 + 0.29 * flow), lip * (0.38 + 0.28 * flow)))
+		var shade := k.tint.lerp(Color("565956"), 0.64 * stain)
+		buf.c[i] = shade.darkened(0.08 * mineral + 0.065 * flow + 0.07 * seam + 0.055 * lip)
+		buf.uv[i] = Vector2(p.x, p.z + maxf(0.0, 0.013 - q.y))
 
 
 ## A soft ridge with two round ends. Roll the snow out flat where it meets
@@ -90,6 +109,7 @@ static func _bank(k: Kit, snow: Material, corner: Vector3, side: float, step: in
 	k.sheet(12, 30 if step == 0 else 16, func(u: float, v: float) -> Vector3:
 		var a := (1.0 - 2.0 * u) * side
 		var width := 0.224 + 0.016 * sin(v * 9.0 + phase) + 0.009 * sin(v * 17.0 - phase)
+		width += 0.019 * PorchMake.bumps(Vector3(phase, 0.0, v * span * 23.0))
 		var x := -side * (0.002 + (a + 1.0) * 0.5 * width)
 		var z := (v - 1.0) * span - 0.012
 		var cap := maxf(0.0, 1.0 - minf(v, 1.0 - v) * span / 0.156)
@@ -97,27 +117,49 @@ static func _bank(k: Kit, snow: Material, corner: Vector3, side: float, step: in
 		var h := 0.062 + 0.009 * sin(v * 13.0 - side) + PorchMake.bumps(Vector3(8 * x, phase, 8 * z)) * 0.019
 		return Vector3(x, h * mound * (1.0 - 0.28 * a) - 0.002, z),
 		corner, snow, Vector2(0.22, span))
-	if step == 0:
-		# A few loose crumbs break away from the shovelled edge beside the mat.
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 261 if side > 0.0 else 853
-		for i in 3:
-			var z := -0.16 - 0.21 * i + rng.randf_range(-0.04, 0.04)
-			for _j in 5:
-				var r := rng.randf_range(0.003, 0.011)
-				var at := corner + Vector3(-side * rng.randf_range(0.212, 0.258), -0.0006, z + rng.randf_range(-0.042, 0.042))
-				_slush(k, snow, at, r)
+	# A few grains kicked loose in clusters. The lower tread catches
+	# more of them. Even the outermost grains fall short of the mat.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = (261 if side > 0.0 else 853) + step
+	for i in 3:
+		var z := -0.16 - 0.21 * i + rng.randf_range(-0.04, 0.04)
+		var reach := rng.randf_range(0.222, 0.232)
+		if step == 1:
+			z = -0.076 - 0.084 * i + rng.randf_range(-0.012, 0.012)
+			reach += rng.randf_range(0.008, 0.084)
+		for j in 4:
+			var r := rng.randf_range(0.010, 0.015) if j == 0 else rng.randf_range(0.003, 0.008)
+			var scatter := Vector3(-side * (reach + rng.randf_range(-0.018, 0.018)),
+				-0.0005, z + rng.randf_range(-0.027, 0.027))
+			_slush(k, snow, corner + scatter, r)
 
 
 ## A flattened clump melts into the stone at its ragged edges.
 static func _slush(k: Kit, snow: Material, at: Vector3, r: float) -> void:
-	k.sheet(4, 4, func(u: float, v: float) -> Vector3:
+	k.sheet(4, 3, func(u: float, v: float) -> Vector3:
 		var x := u * 2.0 - 1.0
 		var z := v * 2.0 - 1.0
 		var h := (1.0 - x * x) * (1.0 - z * z)
 		var lean := 0.26 * sin(at.z * 110.0 + x * 2.7)
-		return Vector3(1.25 * x + lean * z, 0.58 * h - 0.10, (1.45 + lean) * z) * r,
-		at, snow, Vector2(2.5, 3.0) * r)
+		var crust := 0.53 + 0.16 * sin(at.x * 172.0 + 4.0 * x + 3.0 * z)
+		return Vector3(x + lean * z, crust * h - 0.10, (1.24 + lean) * z) * r,
+		at, snow, Vector2(2.0, 2.5) * r)
+
+
+## A thin scalloped line of crust collects against the brick. Both ends
+## swell a little, but the middle wears through to the garden snow.
+static func _snow_line(k: Kit, snow: Material, garden: Garden, centre: float, front: float, width: float) -> void:
+	k.sheet(42, 6, func(u: float, v: float) -> Vector3:
+		var x := (u - 0.5) * (width + 0.048)
+		var edge := width * 0.5 - absf(x)
+		var corner := 1.0 - smoothstep(0.10, 0.36, edge)
+		var ridges := PorchMake.bumps(Vector3(centre + x * 9.0, 1.0, front))
+		var grain := PorchMake.bumps(Vector3(x * 26.0, v * 2.3, front))
+		var z := front - 0.014 + v * (0.076 + 0.063 * corner + 0.028 * ridges)
+		var h := 0.012 + 0.037 * corner + 0.014 * ridges + 0.006 * grain
+		h *= smoothstep(-0.012, 0.072, edge) * (1.0 - smoothstep(0.12, 1.0, v))
+		var y := garden.snow_level(centre + x, z) + h - 0.003
+		return Vector3(centre + x, y, z), Kit.HERE, snow)
 
 
 static func _mat(k: Kit, mat: Vector3) -> void:

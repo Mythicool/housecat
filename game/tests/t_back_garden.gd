@@ -33,7 +33,7 @@ func go() -> void:
 		if World.args.has("detail-cost"): await _detail_cost()
 
 
-## Compare the home view, winterberry hedge, bench corner, bare trees and firs.
+## Compare the home view, hedge, bench, bare trees, firs and distant skyline.
 ## Freeze weather and actors for each comparison.
 func _detail_cost() -> void:
 	var yard := porch.get_node(^"BackGarden")
@@ -101,6 +101,14 @@ func _detail_cost() -> void:
 	look(Vector3(9.27, -0.065, 10.82), Vector3(11.6, 0.46, 8.6), 61.0)
 	await _paired_cost("firs", firs)
 	if World.args.has("pictures"): await snap("spruce")
+	# Measure the view across the fence separately from the playable trees.
+	var skyline: Array[GeometryInstance3D] = []
+	for i in 2: skyline.append(garden.get_node("Woods%d" % i) as GeometryInstance3D)
+	for i in Garden.NEIGHBOURS.size():
+		skyline.append(garden.get_node("Neighbour%d" % (i + 1)) as GeometryInstance3D)
+	look(Vector3(-5.09, 1.40, 15.29), Vector3(-7.30, 2.35, 29.99), 41.0)
+	await _paired_cost("skyline", skyline)
+	if World.args.has("pictures"): await snap("skyline")
 	game_view()
 	Engine.max_fps = cap
 	World.clock.speed = speed

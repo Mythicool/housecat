@@ -15,7 +15,11 @@ const GROVES := [
 static func make(root: Node3D, garden: Garden) -> void:
 	var k := Kit.new()
 	k.shift = false
-	var m := Garden.mat(&"", Color.WHITE, 0.015)
+	# Shade the middle distance with the same snow and branch edges as
+	# the two forest rings. Only the crown strips have alpha below one.
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/house/woodland.gdshader")
+	m.set_shader_parameter("near_rank", true)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 22913
 	for grove: Array in GROVES:
@@ -92,6 +96,7 @@ static func _fir(k: Kit, m: Material, rng: RandomNumberGenerator, foot: Vector3,
 		var span := width * (1.0 - level * 0.79) * (1.0 + 0.14 * sin(turn))
 		var crown := foot + axis * (0.39 + level * 0.61)
 		k.tint = green.lerp(Color("677b71"), level * 0.18)
+		k.tint.a = 0.11 + level * 0.23
 		k.sheet(16, 1, func(u: float, v: float) -> Vector3:
 			var a := TAU * u + turn
 			var droop := 0.5 + 0.32 * sin(7.0 * a) + 0.18 * cos(3.0 * a + turn)

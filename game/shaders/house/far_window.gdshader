@@ -1,17 +1,21 @@
 shader_type spatial;
 // Separate layers behind the glass give the neighbours some depth without
 // extra geometry, textures, lamps or a second pass through the windows.
-render_mode unshaded;
+render_mode unshaded, fog_disabled;
 uniform float lights = 0.0;
 global uniform vec3 sky_side;
+global uniform float night;
 varying flat float id;
 varying flat float lantern;
 varying flat float pressed;
+varying vec2 frontage;
 
 void vertex() {
 	id = fract(sin(dot(vec3(COLOR.r * 91.0, COLOR.g * 47.0, COLOR.b * 13.0), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
 	lantern = step(dot(COLOR.rgb, COLOR.rgb), 0.00001);
 	pressed = 1.0 - step(0.75, COLOR.a);
+	vec3 point = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	frontage = vec2(dot(point, mat3(MODEL_MATRIX) * TANGENT), point.y);
 }
 
 float cover(float d, float aa) {
@@ -21,6 +25,23 @@ float cover(float d, float aa) {
 float panel(vec2 p, vec2 half_size, float aa) {
 	vec2 d = abs(p) - half_size;
 	return cover(max(d.x, d.y), aa);
+}
+
+// Reflect a row of frosted firs nine metres out from the facade. The ray
+// is in 1.08 x 1.40 m casement units, with v pointing down. The same
+// crown slides across successive windows as the cat moves along the fence.
+float winter_sky(vec2 ray, float aa) {
+	vec2 p = frontage + ray * vec2(9.72, -12.60);
+	float cell = p.x / 2.8;
+	float tree = fract(floor(cell) * 0.618034);
+	float span = abs(fract(cell) - 0.5) * 2.0;
+	float tier = sin(9.8 * p.y + tree * 31.0 + span * 2.0);
+	float crown = (2.4 + 1.34 * tree) * (1.0 - span) * (1.0 + 0.22 * span * tier);
+	float above = p.y - 3.55 - crown;
+	float blur = 0.105 + 4.0 * aa;
+	float open_sky = smoothstep(-blur, blur, above);
+	float snow = smoothstep(-0.5 - blur, 0.0, above) * (0.5 + 0.5 * tier);
+	return mix(0.20 + 0.35 * snow, 1.0, open_sky);
 }
 
 // A pleated shade with a copper foot, or a little pot of winter greenery.
@@ -88,7 +109,7 @@ vec3 parlor(vec2 uv, vec2 ray, float seed, float lit, vec3 light, float aa) {
 	wall *= 1.0 - 0.8 * frame + 0.64 * mount - print_mask * (0.31 + 0.27 * hills);
 	vec3 room = still_life(wall, uv, ray, light, aa, seed, lit);
 
-	// The two hems draw in around a tie. A roller blind sits in front of both.
+	// The two hems draw in around a tie.
 	vec2 drape = uv + ray * 0.076;
 	float hem = 0.055 + 0.079 * fract(seed * 17.0);
 	float drop = 0.54 + 0.13 * seed;
@@ -98,15 +119,24 @@ vec3 parlor(vec2 uv, vec2 ray, float seed, float lit, vec3 light, float aa) {
 	float cloth = cover(side - border, aa);
 	float fold = (side + 0.057) / (border + 0.057);
 	float ripple = sin(fold * 18.85 + 0.68 * sin(fold * 18.85));
+	ripple *= 1.0 - smoothstep(0.08, 0.18, aa / (border + 0.057));
 	float edge = cover(abs(side - border + 0.014) - 0.006, aa);
 	float tie = cover(abs(hang + 0.027 * (fold - 0.5)) - 0.014, aa);
 	vec3 dye = mix(vec3(0.34, 0.115, 0.07), vec3(0.20, 0.355, 0.36), step(0.47, fract(seed * 7.1)));
 	vec3 velvet = light * dye * (1.0 + 0.43 * ripple) * (1.0 - 0.42 * edge);
-	room = mix(room, mix(velvet, light * vec3(0.38, 0.21, 0.092) * (1.0 + 0.18 * ripple), tie), cloth);
-	float blind_y = 0.047 + 0.24 * pow(fract(seed * 19.7), 2.0);
-	float blind = cover(drape.y - blind_y, aa);
-	float trim = cover(abs(drape.y - blind_y + 0.019) - 0.006, aa);
-	return mix(room, light * (0.29 + 0.081 * cos(drape.y * 90.0) - 0.10 * trim), blind);
+	return mix(room, mix(velvet, light * vec3(0.38, 0.21, 0.092) * (1.0 + 0.18 * ripple), tie), cloth);
+}
+
+// Keep the broad roller shade even when the folds and furniture are
+// smaller than a pixel. The bottom rail casts a soft line on the drapes.
+vec3 roller_shade(vec3 room, vec3 light, float y, float aa, float seed) {
+	float drawn = fract(seed * 19.7);
+	float hem = y - (0.036 + 0.46 * drawn * drawn);
+	float rail = cover(abs(hem + 0.016) - 0.012, aa);
+	float slats = cos(y * 90.0) * (1.0 - smoothstep(0.015, 0.036, aa));
+	float linen = 0.24 + 0.16 * fract(seed * 11.4) + 0.065 * slats - 0.13 * rail;
+	float shade = 0.73 + 0.27 * smoothstep(-aa, 0.06 + aa, hem);
+	return mix(room * shade, light * linen, cover(hem, aa));
 }
 
 vec3 pressed_glass(vec2 uv, float aa, vec3 light) {
@@ -139,7 +169,6 @@ void fragment() {
 	vec2 ray = vec2(-dot(VIEW, TANGENT), dot(VIEW, BINORMAL)) / facing * vec2(0.926, 0.714);
 	float reflection = smoothstep(-0.19, 0.34, -ray.y + 0.27 - UV.y * 0.54);
 	vec3 sky = sky_side * vec3(0.84, 0.93, 1.06);
-	vec3 glass = sky * (0.055 + reflection * 0.18 + 0.16 * (1.0 - facing));
 	// Match the brighter outdoor exposure at twilight, keeping detail in
 	// the glass once the eye has adjusted to the night sky.
 	vec3 light = mix(sky * 0.24, warm * (0.22 + 0.51 * smoothstep(0.01, 0.31, sky.g)), on);
@@ -159,15 +188,32 @@ void fragment() {
 			}
 			room = mix(room, inside, detail);
 		}
+		float reflectance = 0.055 + reflection * 0.18 + 0.16 * (1.0 - facing);
+		if (pressed < 0.5) {
+			room = roller_shade(room, light, UV.y + ray.y * 0.045, px.y, id);
+			// The raised meeting rail shades the glass immediately below it.
+			float shadow = cover(abs(UV.y - 0.461) - 0.019, 0.016 + px.y);
+			shadow = max(shadow, cover(abs(UV.x - 0.50) - 0.027, 0.013 + px.x));
+			room *= 1.0 - 0.32 * shadow;
+			float trees = winter_sky(ray, aa);
+			reflectance *= mix(1.0, 0.18 + 1.20 * trees, 1.0 - smoothstep(0.042, 0.095, aa));
+		}
 		float seal = min(edge.x, edge.y);
 		// A thin, ragged bloom around the cold putty, heaviest at the sill.
 		vec2 ice = UV * vec2(33.0, 39.0) + id * 31.0;
 		float crystal = sin(ice.x + 0.7 * sin(ice.y * 2.32)) * sin(ice.y - 1.1 * cos(ice.x * 3.1));
 		float frost = 1.0 - smoothstep(0.0, 0.036 + 0.021 * crystal + 0.034 * pow(UV.y, 16.0) + aa, seal);
-		vec3 pane = room + glass * (1.0 - 0.79 * on);
+		// Even a lit room catches some cold sky along the top of the glass.
+		vec3 pane = room * (1.0 - on * (0.075 + 0.19 * reflection));
+		pane += sky * reflectance * (1.0 - 0.37 * on);
 		pane *= 0.66 + 0.34 * smoothstep(0.0, 0.118, seal);
 		pane += (sky * 0.16 + light * 0.076) * frost * detail;
-		vec3 wood = sky_side * 0.22 + on * warm * 0.11;
+		float lip = cover(abs(UV.y - 0.431) - 0.004, px.y);
+		vec3 wood = (sky_side * 0.22 + on * warm * 0.062) * (1.0 + 0.62 * lip);
 		ALBEDO = mix(pane, wood, sash);
 	}
+	// Match the facade's distance haze. Volumetric sun shafts on unshaded
+	// glass can otherwise turn the whole opening white on the shaded wall.
+	float haze = clamp((length(VERTEX) - 12.0) * 0.0045, 0.0, 0.18);
+	ALBEDO = mix(ALBEDO, sky_side * (0.72 - 0.30 * night), haze);
 }

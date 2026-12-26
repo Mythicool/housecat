@@ -528,7 +528,9 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 	# dark green instead of bleaching the entire tree with the ground shader.
 	var needles := mat(&"", Color(0.160, 0.265, 0.202), 0.045, 1.0, true, Foliage.FIR)
 	var wood := mat(&"bark", Color(0.6, 0.55, 0.5), 0.3)
-	var white := mat(&"", Color.WHITE, 1.0)
+	# The caps already carry their own snow and rolled-edge shadow.
+	# A second layer of shader snow would bleach out the side facing up.
+	var white := mat(&"", Color(0.91, 0.94, 0.97), 0.0)
 	k.tube([Vector3(0, 0, 0), Vector3(0.02, 1.7, 0.01), Vector3(0, 3.40, 0)], [0.075, 0.045, 0.006], Kit.HERE, wood, false, 0, 6)
 	var shift := k.shift
 	k.shift = false
@@ -604,6 +606,10 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 			var a := _rng.randf_range(0.18, 0.42)
 			var b := _rng.randf_range(0.72, 1.0)
 			var wide := len * _rng.randf_range(0.10, 0.17) + 0.02
+			if twigs == 6 and low > 0.0:
+				# The last, upturned needles are too narrow to hold a drift.
+				_fir_snow(k, white, root, line, spread, a, lerpf(0.72, b, 0.58), wide, fold, yaw)
+				continue
 			var pad := func(u: float, v: float) -> Vector3:
 				# Round the corners in both directions, then roll the rim
 				# into the needles along the same bends as the branch.
@@ -619,7 +625,7 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 				var rim := (1.0 - s * s) * (1.0 - t * t)
 				var crown := (0.016 + 0.41 * w) * sqrt(rim)
 				return p + Vector3(x, crown - (fold + 0.05) * absf(x) - 0.009, 0)
-			var rows := 6 if low > 0.0 else (4 if twigs == 6 and len > 0.5 else 3)
+			var rows := 4 if twigs == 6 and len > 0.5 else 3
 			k.sheet(4, rows, pad, root, white)
 	# A narrow leader with three ascending shoots breaks up the silhouette
 	# against the sky. Attach the shoots below the tip of the trunk.
@@ -633,6 +639,54 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 				return Vector3(0, (0.15 - 0.016 * i) * v, -(0.13 - 0.021 * i) * v * (1.3 - 0.3 * v))
 			_needles(k, start, shoot, 0.034 - 0.003 * i, needles, 1.4 * i, 0.0)
 	k.shift = shift
+
+
+## Wrap the low boughs in six cross sections. The underside follows the
+## folded needles, with a little snow hanging below them at either edge.
+static func _fir_snow(k: Kit, white: Material, root: Transform3D, line: Callable, spread: Callable,
+		a: float, b: float, wide: float, fold: float, phase: float) -> void:
+	const SECTION := [Vector2(0, -0.28), Vector2(-0.80, -0.34), Vector2(-1, 0.12),
+			Vector2(-0.69, 0.88), Vector2(0, 1), Vector2(0.69, 0.88),
+			Vector2(1, 0.12), Vector2(0.80, -0.34), Vector2(0, -0.28)]
+	var pad := func(u: float, v: float) -> Vector3:
+		var s: Vector2 = SECTION[roundi(8.0 * u)]
+		var angle := PI * (0.11 + 0.78 * v)
+		var t := 0.5 - 0.5 * cos(angle)
+		var q := lerpf(b, a, t)
+		var p: Vector3 = line.call(q)
+		# A lobe on one side faces a hollow on the other. Carry a little
+		# of the broad middle out to the tip so the end stays blunt.
+		var waist := minf(wide, spread.call(lerpf((a + b) * 0.5, q, 0.67)))
+		var radius := pow(sin(angle), 0.78)
+		var swell := sin(phase + 10.5 * t + 1.6 * s.x)
+		var x := waist * radius * (s.x * (0.77 + 0.20 * swell) + 0.11 * sin(phase + 5.0 * t))
+		var depth := (0.016 + 0.48 * waist) * radius * (0.92 + 0.22 * swell)
+		return p + Vector3(x, depth * s.y - fold * absf(x) - 0.004, 0)
+	k.sheet(8, 5, pad, root, white)
+	var buf: Kit.Buf = k._bufs[white]
+	var first := buf.v.size() - 6 * 9
+	# Cool reflected light along the rolled edge, dark at the stem.
+	const SHADE := [Color("8296aa"), Color("a5baca"), Color("cad9e6"), Color("edf3fa"), Color.WHITE]
+	for j in 6:
+		for i in 9:
+			buf.c[first + j * 9 + i] = SHADE[mini(i, 8 - i)]
+	# Close each end with a fan reaching into the midrib. Blend its
+	# outward normal into the last ring so light rolls around the tip.
+	for end in 2:
+		var row := first + end * 5 * 9
+		var pole := buf.v.size()
+		var out := root.basis.z * (2.0 * end - 1.0)
+		var across := root.basis.x
+		var p: Vector3 = line.call(b if end == 0 else a)
+		buf.v.append(root * (p - Vector3.UP * 0.004))
+		buf.n.append(out)
+		buf.t.append(Vector4(across.x, across.y, across.z, 1.0))
+		buf.uv.append(Vector2(0.5, end))
+		buf.c.append(SHADE[2])
+		for i in 9:
+			buf.n[row + i] = (buf.n[row + i] + out * 0.55).normalized()
+		for i in 8:
+			buf.tri.append(Vector3(pole, row + i + 1 - end, row + i + end))
 
 
 ## At cat height the flat sides of a single broad spray show through the
