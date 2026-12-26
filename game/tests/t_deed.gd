@@ -139,13 +139,16 @@ func _part_rub() -> void:
 	var worst := 0.0
 	var wags := 0.0
 	var last := cat.yaw
+	var near_eye := INF
 	for i in 48:
 		await ticks(0.1)
+		if cat.camera: near_eye = minf(near_eye, cat.camera.global_position.distance_to(cat.global_position + Vector3.UP * 0.15))
 		worst = maxf(worst, absf(deed.cheek._far - CheekRub.GAP))
 		wags += maxf(angle_difference(last, cat.yaw), 0.0)
 		last = cat.yaw
 	print("  only the key: %.2f m, at %s, yaw %.0f, %.3f m off at most, %.0f degrees to and fro" % [deed.cheek.gone, cat.global_position.snappedf(0.01), rad_to_deg(cat.yaw), worst, rad_to_deg(wags)])
 	expect(cat.global_position.x > -2.15 and absf(angle_difference(cat.yaw, -PI * 0.5)) < 0.3 and worst < 0.035 and wags < 0.35, "the key alone leads it round the corner too, with the cheek always at the edge")
+	expect(cat.camera == null or near_eye > 0.7, "and the eye goes round with it, the sofa never comes between (%.2f m)" % near_eye)
 	release("groom")
 	await ticks(0.3)
 	# away from it

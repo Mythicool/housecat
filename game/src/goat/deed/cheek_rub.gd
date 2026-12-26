@@ -181,6 +181,12 @@ func step(dt: float) -> bool:
 	return true
 
 
+## From where it looks best (a yaw for the camera): from the free side and a little from behind. So nothing comes between at a corner.
+func view() -> float:
+	var look := _ahead * 0.65 - _away * 0.75
+	return atan2(-look.x, -look.z)
+
+
 ## The nearest place of the thing, felt with a fan of rays on the side where it was a moment ago.
 func _nearest(p: Vector3) -> Dictionary:
 	var best := {}

@@ -165,6 +165,7 @@ func _physics_process(dt: float) -> void:
 		return
 	if not down: return _end(false)
 	if not cheek.step(dt) or cheek.leaves or held > LONGEST: return _end(true)
+	if cat.camera: cat.camera.come_round(cheek.view(), dt)
 	_loud = minf(_loud + dt * 1.4, 1.0)
 	_tune()
 	_on = 0.0 if cheek.target.id == _last else _on + dt
