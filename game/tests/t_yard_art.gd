@@ -408,6 +408,48 @@ func _check_bricks(mesh: ArrayMesh) -> void:
 	expect(brick_surfaces == 1 and wrapped == 2, "two courses wrap both steps on one brick surface")
 
 
+# Count the hedge once for every planted instance, then the one boxwood.
+# Both plants use a separate UV domain for the dark mass under the leaves.
+func _planting(shrubs: MultiMesh, fruit: MultiMesh, pot: ArrayMesh) -> void:
+	var total := 0
+	for row: Array in [["Bushes", shrubs.mesh, shrubs.instance_count],
+			["Winterberry", fruit.mesh, fruit.instance_count], ["PotTree", pot, 1]]:
+		var mesh := row[1] as ArrayMesh
+		var leaves := 0
+		var core := 0
+		var valid := true
+		for s in mesh.get_surface_count():
+			total += mesh.surface_get_array_index_len(s) / 3 * int(row[2])
+			var mat := mesh.surface_get_material(s) as ShaderMaterial
+			if mat == null or not mat.shader.code.contains("#define SHRUB_LEAVES"): continue
+			var data := mesh.surface_get_arrays(s)
+			var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+			var vertices: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+			var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+			var indices: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+			for j in range(0, indices.size(), 3):
+				var a := indices[j]
+				var b := indices[j + 1]
+				var c := indices[j + 2]
+				var blade := uv[a].x >= 0.0
+				# Crossing zero would shade part of the same triangle as a leaf.
+				if (uv[b].x >= 0.0) != blade or (uv[c].x >= 0.0) != blade: valid = false
+				if not blade:
+					core += 1
+					continue
+				leaves += 1
+				var area := (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])
+				if not area.is_finite() or area.length_squared() < 1e-16: valid = false
+			for j in vertices.size():
+				if uv[j].x < 0.0: continue
+				if not uv[j].is_finite() or uv[j].x > 1.001 or uv[j].y < -0.001 or uv[j].y > 1.001: valid = false
+				if not normals[j].is_finite() or normals[j].length_squared() < 0.9: valid = false
+		if row[0] != "Winterberry":
+			expect(valid and leaves > 0 and core > 0,
+				"%s has whole blades and a separate shaded core (%d and %d tris)" % [row[0], leaves, core])
+	expect(total <= 100000, "15 winter shrubs and the potted tree fit the planting budget (%d tris)" % total)
+
+
 func _scenery() -> void:
 	var front: Door = World.house.doors[&"front"]
 	var leaf := front.get_node(^"Leaf") as MeshInstance3D
@@ -420,6 +462,7 @@ func _scenery() -> void:
 		and leaf.mesh.get_surface_count() == 2, "the locked front leaf retains its depth and two finishes")
 	var shrubs := (garden.get_node(^"Bushes") as MultiMeshInstance3D).multimesh
 	var fruit := (garden.get_node(^"Winterberry") as MultiMeshInstance3D).multimesh
+	_planting(shrubs, fruit, Porch.now.get_node(^"PotTree").mesh as ArrayMesh)
 	var matched := 0
 	for i in mini(shrubs.instance_count, fruit.instance_count):
 		var at := shrubs.get_instance_transform(i)
@@ -461,6 +504,21 @@ func _threshold(hour: String) -> void:
 		[Vector3(4.19, -0.18, 7.49), Vector3(3.77, garden.snow_level(3.77, 7.12), 7.12), 35.0],
 		[Vector3(0.91, 0.24, 6.39), Vector3(1.28, 0.01, 5.90), 38.0],
 		[Vector3(1.69, 0.16, 7.68), Vector3(1.39, -0.12, 6.42), 41.0]], 2, 680, 14)
+	# The ramp is the first view of the shrub. Then follow its edge
+	# from the snow line up to the tips of the bare fruiting stems.
+	await sheet("sprigs_" + hour, [
+		[Vector3(-1.04, -0.045, 7.47), centre + Vector3.UP * 0.24, 53.0],
+		[centre + Vector3(-0.60, 0.035, 0.59), centre + Vector3(-0.31, 0.06, 0.30), 45.0],
+		[centre + Vector3(-0.56, 0.57, 0.61), centre + Vector3(-0.22, 0.29, 0.25), 42.0],
+		[centre + Vector3(0.31, 0.91, 0.68), centre + Vector3(0.02, 0.26, 0.05), 46.0],
+		[centre + Vector3(-0.63, 0.39, 0.75), centre + Vector3(-0.04, 0.55, 0.09), 42.0],
+		[centre + Vector3(0.52, 0.48, 0.72), centre + Vector3(0.14, 0.57, 0.13), 35.0]], 2, 704, 14)
+	var pot := Vector3(-6.18, Porch.DECK, 5.62)
+	await sheet("planter_" + hour, [
+		[pot + Vector3(0.24, 0.24, 0.64), pot + Vector3(0, 0.22, 0.07), 44.0],
+		[pot + Vector3(0.20, 0.39, 0.32), pot + Vector3(0.04, 0.31, 0.10), 37.0],
+		[pot + Vector3(0.42, 0.52, 0.31), pot + Vector3(0.15, 0.51, 0.08), 34.0],
+		[pot + Vector3(0.32, 0.90, 0.47), pot + Vector3(0, 0.64, 0), 42.0]], 2, 704, 14)
 	await sheet("landing_" + hour, [
 		[Vector3(-5.69, 0.23, 6.45), Vector3(-6.18, 0.30, 5.62), 49.0],
 		[Vector3(-5.83, 0.28, 6.03), Vector3(-6.14, 0.28, 5.68), 40.0],

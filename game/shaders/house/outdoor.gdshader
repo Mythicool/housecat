@@ -151,36 +151,43 @@ float undergrowth(vec2 p) {
 	return face * (0.22 + 0.7 * turn + 0.24 * q.y + 0.19 * centre);
 }
 
-// The fourth component controls the sheen on the exposed blade. The core
-// and the underside stay matte, even at the same distance from the camera.
-vec4 shrub_colour(vec3 base, vec2 uv, float variation, bool front) {
+// A folded leaf has a cooler heel and a lightly burnished tip. The
+// fourth component controls the sheen, and tilt rolls the light across it.
+vec4 shrub_colour(vec3 base, vec2 uv, float variation, bool front, out float tilt) {
 	vec2 pixel = fwidth(uv);
+	float footprint = max(pixel.x, pixel.y);
+	tilt = 0.0;
 	if (uv.x < 0.0) {
 		vec2 p = uv * vec2(14.0, 10.0);
-		float fade = 1.0 - smoothstep(0.013, 0.045, max(pixel.x, pixel.y));
+		float fade = 1.0 - smoothstep(0.013, 0.045, footprint);
 		p += (variation - 0.5) * vec2(0.68, 0.44);
 		float layer = max(undergrowth(p), undergrowth(p + vec2(0.5, 0.52)) * 0.86);
-		return vec4(base * mix(0.65, 0.32 + 0.80 * layer, fade) * (0.74 + 0.52 * variation), 0.0);
+		vec3 core = base * mix(0.68, 0.41 + 0.66 * layer, fade) * (0.80 + 0.40 * variation);
+		return vec4(core + vec3(0.002, 0.004, 0.004), 0.0);
 	}
-	float x = uv.x - 0.5;
-	float across = abs(x);
-	float fine = 1.0 - smoothstep(0.012, 0.095, max(pixel.x, pixel.y));
 	float tip = smoothstep(0.0, 0.92, uv.y);
-	vec3 green = base * mix(vec3(0.62, 0.73, 0.88), vec3(1.30, 1.19, 1.06), tip);
-	green *= 1.0 + vec3(0.43, 0.25, 0.10) * (variation - 0.5);
-	if (!front) green = green * vec3(1.28, 1.15, 1.35) + vec3(0.004, 0.007, 0.006);
-	// Veins alternate along the midrib and curve towards the tip. Fade
-	// both the colour and the relief as a blade narrows to a few pixels.
-	float wax = front ? fine : 0.0;
+	vec3 green = base * mix(vec3(0.71, 0.81, 1.03), vec3(1.16, 1.13, 1.23), tip);
+	green *= 1.0 + vec3(0.52, 0.19, -0.24) * (variation - 0.5);
+	// Pale undersides pick up the blue of the snow.
+	if (!front) green = green * vec3(1.17, 1.13, 1.27) + vec3(0.006, 0.011, 0.010);
+	float fine = 1.0 - smoothstep(0.014, 0.090, footprint);
+	float wax = 0.0;
 	if (fine > 0.0) {
-		float width = mix(0.024, 0.008, tip) + 0.38 * pixel.x;
+		// Stay on the rib at both ends. The broad fold remains visible
+		// after the hairline veins have narrowed below a pixel.
+		float bow = uv.y * (1.0 - uv.y);
+		float x = uv.x - 0.5 + bow * (0.14 * variation - 0.048);
+		float across = abs(x);
+		float width = mix(0.020, 0.006, tip) + 0.42 * pixel.x;
 		float vein = 1.0 - smoothstep(0.0, width, across);
-		float row = uv.y - across * (0.31 + 0.44 * across);
-		float phase = row * (5.0 + row) + 0.16 * sign(x) + 0.37 * variation;
-		float rib = 1.0 - smoothstep(0.0, 0.078 + 2.0 * pixel.y, abs(fract(phase + 0.5) - 0.5));
-		rib *= smoothstep(0.01, 0.12, row) * (1.0 - smoothstep(0.10, 0.46, across));
-		green *= 1.0 + vec3(0.89, 0.53, 0.20) * fine * (vein + 0.28 * rib);
-		wax *= 0.80 + 0.40 * variation - 0.27 * vein;
+		float row = uv.y - across * (0.43 + 0.30 * uv.y + 0.28 * across);
+		float phase = row * (4.25 + row) + 0.15 * sign(x) + 0.46 * variation;
+		float rib = 1.0 - smoothstep(0.0, 0.085 + 1.8 * pixel.y, abs(fract(phase + 0.5) - 0.5));
+		rib *= smoothstep(0.03, 0.13, row) * (1.0 - smoothstep(0.09, 0.45, across));
+		green *= 1.0 + vec3(0.66, 0.41, 0.22) * fine * (vein + 0.28 * rib);
+		float fold = 2.0 * smoothstep(-0.075, 0.075, x) - 1.0;
+		tilt = fine * fold * (0.085 + 0.28 * across - 0.045 * vein) * (front ? 1.0 : -0.55);
+		if (front) wax = fine * (0.57 + 0.29 * variation + 0.54 * bow - 0.28 * vein);
 	}
 	return vec4(green, wax);
 }
@@ -367,12 +374,12 @@ void fragment() {
 	ROUGHNESS = mix(mix(rough, 0.75, cover), 0.30, glint);
 	SPECULAR = 0.25 + 0.35 * glint;
 #ifdef SHRUB_LEAVES
-	vec4 blade = shrub_colour(a, UV, n, FRONT_FACING);
-	float fold = 2.0 * smoothstep(0.43, 0.57, UV.x) - 1.0;
-	NORMAL = normalize(NORMAL + TANGENT * (0.12 * fold * blade.w));
+	float roll;
+	vec4 blade = shrub_colour(a, UV, n, FRONT_FACING, roll);
+	NORMAL = normalize(NORMAL + TANGENT * roll);
 	ALBEDO = blade.rgb;
-	SPECULAR = mix(0.11, 0.22, blade.w);
-	ROUGHNESS = mix(0.85, 0.56, blade.w);
+	SPECULAR = mix(0.11, 0.27, blade.w);
+	ROUGHNESS = mix(0.85, 0.46, blade.w);
 #endif
 	vec3 w = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 l = mix(sky_side, w.y > 0.0 ? sky_up * 1.15 : sky_down * 0.8, abs(w.y));

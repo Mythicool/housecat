@@ -90,10 +90,17 @@ func _detail_cost() -> void:
 	await _paired_cost("yard", pieces)
 	look(Vector3(-1.03, -0.035, 7.46), Vector3(0.18, -0.03, 6.3), 58.0)
 	await _paired_cost("hedge", bushes)
+	if World.args.has("pictures"): await snap("hedge")
 	# Keep the snow field, actual lamp and active shadows in both samples.
 	look(Vector3(-5.22, 0.32, 7.99), Vector3(-6.14, 0.66, 6.44), 68.0)
 	await _paired_cost("corner", corner)
 	if World.args.has("pictures"): await snap("corner")
+	# Isolate the pot and boxwood from the bench and lights. The camera
+	# sees the same side of the tree as a cat turning away from the glass.
+	var plant: Array[GeometryInstance3D] = [porch.get_node(^"PotTree")]
+	look(Vector3(-5.61, 0.18, 6.23), Vector3(-6.18, 0.29, 5.62), 48.0)
+	await _paired_cost("planter", plant)
+	if World.args.has("pictures"): await snap("boxwood")
 	# The bark fills the foreground here. Include the higher branches too.
 	look(Vector3(2.33, -0.09, 10.48), Vector3(2.9, 1.24, 11.8), 79.0)
 	await _paired_cost("trees", trees)

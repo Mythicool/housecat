@@ -307,35 +307,55 @@ static func pot(root: Node3D, at: Vector3, r := 0.17) -> void:
 	# Leave the soil exposed below the boxwood's own scraps of snow.
 	var mat := Garden.mat(&"soil", Color.WHITE, 0.0)
 	k.lathe([[0, 0], [0.63, 0], [0.685, 0.080], [0.68, 0.11],
-		[0.728, 0.34], [0.767, 0.57], [0.805, 0.685], [0.813, 0.77], [0.842, 0.92],
+		[0.728, 0.34], [0.767, 0.57], [0.805, 0.685], [0.813, 0.77], [0.831, 0.843],
+		[0.839, 0.89], [0.837, 0.915], [0.845, 0.943],
 		[0.856, 1.02], [0.89, 1.14], [0.903, 1.20], [0.898, 1.223], [0.917, 1.247],
 		[0.922, 1.279], [0.913, 1.30], [0.926, 1.33], [0.96, 1.49],
 		[1.05, 1.50], [1.085, 1.53], [1.091, 1.566], [1.082, 1.586], [1.094, 1.606],
 		[1.10, 1.72], [1.087, 1.74], [1.11, 1.765], [1.125, 1.80], [1.118, 1.84],
 		[1.082, 1.875], [1.012, 1.884], [0.973, 1.86], [0.96, 1.82],
-		[0.94, 1.68], [0.925, 1.58]], Kit.HERE, mat, 0.0, 34)
+		[0.94, 1.68], [0.925, 1.58]], Kit.HERE, mat, 0.0, 36)
 	var potter: Kit.Buf = k._bufs[mat]
 	for i in potter.v.size():
 		var p := potter.v[i] - at
 		var h := p.y / r
-		var run := bumps(p * Vector3(38, 6, 38))
-		var damp := 1.0 - smoothstep(0.47, 1.02, h + 0.21 * run)
-		var inside := smoothstep(1.54, 1.64, h) * (1.0 - smoothstep(0.938, 0.969, Vector2(p.x, p.z).length() / r))
-		# Mineral bloom above the damp foot and in patches along the lip.
-		var bloom := smoothstep(0.05, 0.51, 0.84 * run + bumps(p * 59.0))
-		var rim := smoothstep(1.75, 1.88, h)
-		var stain := 0.20 + 0.38 * damp + 0.28 * rim
-		var shade := Color("813e2d").lerp(Color("dbbe9c"), bloom * stain)
+		var radial := Vector3(p.x, 0, p.z)
+		var radius := radial.length() / r
+		var a := atan2(-p.z, p.x)
+		# Darker where the pot draws in meltwater. Lime dries at its
+		# upper edge, in broken patches following the porous streaks.
+		var run := bumps(p * Vector3(27, 5, 27))
+		var mottling := bumps(p * 64.0)
+		var line := h - 0.87 + 0.31 * run + 0.045 * sin(5.0 * a)
+		var damp := 1.0 - smoothstep(-0.32, 0.07, line)
+		var salt := (1.0 - smoothstep(0.02, 0.15, absf(line))) * smoothstep(-0.18, 0.38, mottling - run)
+		var fired := smoothstep(-0.47, 0.42, bumps(p * 11.0) + 0.54 * run)
+		var shade := Color("733626").lerp(Color("9c5134"), fired)
+		shade = shade.darkened(0.40 * damp + 0.13 * mottling).lerp(Color("b5987c"), 0.27 * salt)
+		# The clay shows through where flakes have broken off the roll.
+		# The same shallow cuts take a few millimetres off its silhouette.
+		var wear := 0.64 * sin(7.0 * a + 1.23) + 0.36 * cos(13.0 * a + 3.8)
+		var lip := smoothstep(1.755, 1.845, h) * smoothstep(1.00, 1.105, radius)
+		var flake := lip * smoothstep(0.58, 0.98, wear)
+		shade = shade.lerp(Color("d6a277"), lip * 0.13 + flake * 0.67)
 		var cut := minf(absf(h - 1.223), absf(h - 1.30))
 		cut = minf(cut, minf(absf(h - 1.586), absf(h - 1.74)))
 		var groove := 1.0 - smoothstep(0.0, 0.022, cut)
-		var kiln := 0.12 * run + 0.10 * bumps(p * 85.0)
-		shade = shade.darkened(0.31 * damp + kiln + 0.31 * groove + 0.50 * inside)
+		var inside := smoothstep(1.54, 1.64, h) * (1.0 - smoothstep(0.938, 0.969, radius))
+		var under := 1.0 - smoothstep(0.01, 0.13, absf(h - 1.486))
+		shade = shade.darkened(0.35 * groove + 0.24 * under + 0.47 * inside)
 		shade.a = 0.28
 		potter.c[i] = shade
+		# A slight sway from the wheel. Leave the foot level and let
+		# the fine throwing lines in the shader follow each turn.
+		var sway := smoothstep(0.11, 0.57, h) * sin(3.0 * a + 1.7 * h)
+		var outward := radial.normalized()
+		potter.v[i] += outward * r * (0.008 * sway - 0.022 * flake)
+		# A chip leaves a flatter face across the roll.
+		if flake > 0.0:
+			potter.n[i] = potter.n[i].lerp((outward + Vector3.UP).normalized(), 0.68 * flake).normalized()
+		potter.v[i].y += r * (0.009 * sway - 0.019 * flake)
 		potter.uv[i].y = -p.y
-		# A small rise on one side of each turn. Keep the foot level.
-		potter.v[i].y += r * 0.009 * bumps(p * 8.0) * smoothstep(0.11, 0.57, h)
 	_pot_soil(k, mat, r)
 	_pot_roots(k, mat)
 	_boxwood(k)
@@ -410,25 +430,26 @@ static func _boxwood(k: Kit) -> void:
 		leaves.n[i + 14 * 25] = Vector3.DOWN
 		leaves.t[i] = Vector4(1, 0, 0, 1)
 		leaves.t[i + 14 * 25] = Vector4(1, 0, 0, 1)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 4509
-	# The leaves hang in loose, staggered tiers. Give each a share of the
-	# circumference. Its tip lifts over the roots of the next tier down.
-	for i in 16:
-		var polar := lerpf(0.56, 2.68, i / 15.0)
-		var count := roundi(38.0 * sin(polar))
-		var pitch := TAU / count
-		for j in count:
-			var a := pitch * (j + 0.4142 * i + rng.randf_range(-0.035, 0.035))
-			var q := polar + 0.048 * sin(4.0 * a + 0.32 * i) + 0.022 * sin(8.0 * a - 0.5 * i)
-			q += rng.randf_range(-0.025, 0.025)
-			var droop := rng.randf_range(0.164, 0.245)
-			if q + droop < _box_rim(a) - 0.10: continue
-			# Neighbouring tips sweep in little groups around the shoots.
-			var lean := 0.43 * sin(3.0 * a + 0.78 * i) + rng.randf_range(-0.11, 0.11)
-			var width := pitch * rng.randf_range(0.365, 0.45)
-			var shade := Color("a1bea6").lerp(Color("f5e7bc"), rng.randf())
-			_box_leaf(leaves, k.frame.basis, a, q, droop, lean * pitch, width, shade)
+	# Place the shoots at nearly equal areas along a spiral. Two leaves
+	# fan out from each shoot and a younger one often hangs between them.
+	# A patch turns together but its individual leaves curl either way.
+	const SHOOTS := 162
+	for i in SHOOTS:
+		var a := 2.399963 * i + 0.046 * sin(4.17 * i)
+		var q := acos(lerpf(cos(0.57), cos(2.58), (i + 0.5) / SHOOTS)) + 0.037 * sin(17.3 * i)
+		var sweep := 0.086 * sin(4.0 * a + 4.0 * q) + 0.056 * cos(2.27 * i)
+		var tone := 0.47 + 0.24 * sin(5.0 * a + 3.0 * q) + 0.12 * sin(1.71 * i)
+		for flank: int in [-1, 1, 0]:
+			if flank == 0 and sin(i * 1.93) < -0.56: continue
+			var phase := 4.31 * i + 2.17 * flank
+			var root := q + 0.034 * sin(phase) + (0.066 if flank == 0 else 0.0)
+			var start := a - (0.043 * flank + 0.03 * sin(phase)) / sin(root)
+			var droop := 0.203 + 0.047 * sin(1.34 * phase) + (0.046 if flank == 0 else 0.0)
+			var lean := sweep + flank * (0.127 + 0.047 * cos(phase)) + 0.034 * sin(phase)
+			var end := start - lean / sin(root + 0.5 * droop)
+			if root + droop < _box_rim(end) - 0.08: continue
+			var shade := Color("98b8a3").lerp(Color("ece7b6"), tone + 0.16 * cos(phase))
+			_box_leaf(leaves, k.frame.basis, start, root, end, root + droop, phase, shade)
 	_box_snow(k)
 
 
@@ -444,52 +465,71 @@ static func _box_surface(b: Kit.Buf, a: float, q: float) -> Vector3:
 	return b.v[i] * (1.0 - maxf(u, v)) + b.v[i + 26] * minf(u, v) + edge * absf(u - v)
 
 
-static func _box_leaf(b: Kit.Buf, frame: Basis, a: float, polar: float, droop: float,
-		lean: float, width: float, shade: Color) -> void:
+## Both ends follow the mesh. The heel sinks a few millimetres into
+## the clipped surface while the free tip lifts and rolls with its shoot.
+static func _box_leaf(b: Kit.Buf, frame: Basis, a: float, q: float, az: float, polar: float,
+		phase: float, shade: Color) -> void:
 	var first := b.v.size()
-	const SHAPE := [Vector2(0.57, 0), Vector2.ZERO, Vector2(0.26, -0.67), Vector2(0.54, -1),
-		Vector2(0.80, -0.91), Vector2(0.95, -0.54), Vector2(1, 0), Vector2(0.95, 0.54),
-		Vector2(0.80, 0.91), Vector2(0.54, 1), Vector2(0.26, 0.67)]
-	for q: Vector2 in SHAPE:
-		var az := a + lean * q.x - width * q.y
-		var angle := polar + droop * q.x
-		var out := frame * Vector3(sin(angle) * cos(az), cos(angle), -sin(angle) * sin(az))
-		var side := (frame * Vector3(sin(az), 0, cos(az))).normalized()
-		var down := out.cross(side)
-		var bow := 0.13 * q.x * (1.0 - q.x) - 0.019 * q.y * q.y
-		var lift := (0.18 + 0.54 * (droop - 0.20)) * q.x + bow - 0.024
-		b.v.append(_box_surface(b, az, angle) + out * lift)
-		b.uv.append(Vector2(0.5 + 0.5 * q.y, q.x))
-		b.c.append(shade.darkened(0.25 * (1.0 - q.x)))
-		var n := (out + down * (q.x - 1.28)).normalized()
-		n = (n + side * (0.40 * q.y)).normalized()
-		var t := side.slide(n).normalized()
+	var out := frame * Vector3(sin(q) * cos(a), cos(q), -sin(q) * sin(a))
+	var ray := frame * Vector3(sin(polar) * cos(az), cos(polar), -sin(polar) * sin(az))
+	var root := _box_surface(b, a, q) - out * 0.023
+	var tip := _box_surface(b, az, polar) + ray * (0.156 + 0.058 * cos(1.63 * phase))
+	var along := root.direction_to(tip)
+	var broad := along.cross(out + ray).normalized()
+	var width := out.length() * (0.101 + 0.017 * sin(1.56 * phase))
+	var turn := 0.56 * cos(0.74 * phase)
+	var curve := 0.18 * sin(0.93 * phase)
+	var camber := 0.135 + 0.033 * cos(phase)
+	var arch := root.distance_to(tip) * camber
+	const SHAPE := [Vector2(0.54, 0), Vector2.ZERO, Vector2(0.24, -0.66), Vector2(0.53, -1),
+		Vector2(0.78, -0.88), Vector2(0.93, -0.55), Vector2(1, 0), Vector2(0.93, 0.55),
+		Vector2(0.78, 0.88), Vector2(0.53, 1), Vector2(0.24, 0.66)]
+	for p: Vector2 in SHAPE:
+		var t := p.x + curve * p.y * p.x * (1.0 - p.x)
+		var side := broad.rotated(along, turn * (1.25 * t - 0.25))
+		var up := side.cross(along)
+		var bow := 4.0 * t * (1.0 - t)
+		var ridge := root.lerp(tip, t) + broad * (width * curve * bow)
+		var lift := arch * bow - width * 0.19 * p.y * p.y
+		b.v.append(ridge + up * lift + side * (width * p.y))
+		b.uv.append(Vector2(0.5 + 0.5 * p.y, t))
+		b.c.append(shade.darkened(0.31 * (1.0 - t) + 0.09 * p.y * turn))
+		var n := (up + along * (camber * (8.0 * t - 4.0)) + side * (0.38 * p.y)).normalized()
+		var tangent := side.slide(n).normalized()
 		b.n.append(n)
-		b.t.append(Vector4(t.x, t.y, t.z, 1.0))
+		b.t.append(Vector4(tangent.x, tangent.y, tangent.z, 1.0))
 	var rim := SHAPE.size() - 1
 	for i in rim: b.tri.append(Vector3(first, first + 1 + i, first + 1 + (i + 1) % rim))
 
 
 static func _box_rim(a: float) -> float:
-	return 0.93 + 0.19 * sin(3.0 * a) + 0.10 * cos(5.0 * a + 0.6) + 0.052 * sin(8.0 * a)
+	return (0.90 + 0.175 * sin(3.0 * a) + 0.086 * cos(5.0 * a + 0.6)
+			+ 0.074 * sin(8.0 * a) + 0.041 * cos(12.0 * a - 1.3))
 
 
 static func _box_snow(k: Kit) -> void:
 	var frost := Garden.mat(&"", Color.WHITE, 0.0)
 	k.tint = Color("e8eff8")
-	# A lobed mound follows the clipped top and folds under the outer leaves.
-	k.sheet(36, 9, func(u: float, v: float) -> Vector3:
+	# Wind thins the exposed side. The heavier pockets sag beyond the
+	# outer leaves, then roll back into the shade beneath the crown.
+	const SIDES := 44
+	k.sheet(SIDES, 9, func(u: float, v: float) -> Vector3:
 		var a := TAU * u
-		var q := _box_rim(a) * sin(1.74 * v)
+		var lip := smoothstep(0.26, 0.84, v)
+		var pocket := sin(5.0 * a + 0.73 * cos(3.0 * a))
+		var q := _box_rim(a) * sin(1.91 * v)
 		var d := Vector3(sin(q) * cos(a), cos(q), -sin(q) * sin(a))
-		var depth := 0.29 + 0.058 * bumps(d * 3.8) - 0.46 * smoothstep(0.67, 1.0, v)
-		return _boxwood_skin(d) + d * depth, Kit.HERE, frost)
+		var depth := 0.272 + 0.063 * bumps(d * 3.8) - 0.41 * smoothstep(0.62, 1.0, v)
+		depth += lip * (0.043 * pocket + 0.025 * cos(2.0 * a))
+		return _boxwood_skin(d) + d * depth - Vector3.UP * (0.041 * lip * (1.0 + pocket)), Kit.HERE, frost)
 	var cap: Kit.Buf = k._bufs[frost]
-	for i in 37:
+	for i in SIDES + 1:
 		cap.n[i] = Vector3.UP
 		cap.t[i] = Vector4(1, 0, 0, 1)
-		cap.c[i + 7 * 37] = Color("d0dce9")
-		cap.c[i + 8 * 37] = Color("aec1d6")
+		cap.c[i + 6 * (SIDES + 1)] = Color("e2ecf4")
+		cap.c[i + 7 * (SIDES + 1)] = Color("c3d7e8")
+		cap.c[i + 8 * (SIDES + 1)] = Color("92aac3")
+		cap.c[i + 9 * (SIDES + 1)] = Color("829bb8")
 	# A few scraps have lodged inside the lip on the exposed side.
 	k.sheet(14, 4, func(u: float, v: float) -> Vector3:
 		var a := 3.65 + 2.4 * u
