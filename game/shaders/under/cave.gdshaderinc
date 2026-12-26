@@ -8,14 +8,14 @@ const float CAVE_FLOOR = 0.5;
 const vec4 CAVE_CRACK[4] = { vec4(32.0, 47.5, -3.2, 0.62), vec4(27.6, 44.4, -22.4, 0.62), vec4(33.6, 50.4, 6.4, 0.62), vec4(28.7, 32.4, -12.8, 0.56) };
 const vec3 CAVE_GOLD = vec3(1.0, 0.70, 0.38);
 global uniform vec4 under_cracks;                        // how bright each crack is: 0 = somebody stands on it, 1 = as always
-const float CAVE_GAIN = 1.9;
+const float CAVE_GAIN = 2.5;
 
 // Light that comes from all sides onto n at p. Linear, the same measure as sky_up.
 vec3 cave_light(vec3 p, vec3 n) {
 	float high = clamp((p.y - CAVE_FLOOR) / 23.5, 0.0, 1.0);
 	vec3 below = mix(vec3(0.150, 0.105, 0.066), vec3(0.090, 0.066, 0.046), high);
-	vec3 above = mix(vec3(0.092, 0.095, 0.105), vec3(0.120, 0.104, 0.086), high);
-	vec3 side = mix(vec3(0.098, 0.088, 0.080), vec3(0.092, 0.078, 0.062), high);
+	vec3 above = mix(vec3(0.086, 0.097, 0.118), vec3(0.120, 0.104, 0.086), high);
+	vec3 side = mix(vec3(0.084, 0.086, 0.094), vec3(0.092, 0.078, 0.062), high);
 	vec3 all = mix(side, n.y > 0.0 ? above : below, n.y * n.y);
 	// it gets darker where the hall ends
 	float deep = smoothstep(17.0, 24.0, p.x) * smoothstep(58.0, 44.0, p.x) * smoothstep(30.0, 17.0, abs(p.z));

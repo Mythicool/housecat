@@ -2,6 +2,7 @@ extends RefCounted
 ## The walls of the cellar: bricks three metres long with soft old mortar, a copper pipe with green joints along the north wall, a cable in woven cloth along the south wall.
 
 const Giant := preload("res://src/under/giant.gd")
+const Close := preload("res://src/under/close.gd")
 
 const BRICK := Vector3(3.0, 0.92, 0.7)
 const JOINT := 0.16
@@ -10,8 +11,8 @@ static var _forms: Array[Kit.Buf] = []
 
 
 static func build(shell: Node3D, under: Node3D) -> void:
-	var clay := Giant.old("plaster", Color(0.52, 0.36, 0.29), 1.6, {"dust": 0.75, "worn": 0.7, "grime": 1.0})
-	var mortar := Giant.old("plaster", Color(0.60, 0.53, 0.44), 1.0, {"dust": 0.6, "worn": 0.2, "grime": 1.0})
+	var clay := _stone(Color(0.60, 0.44, 0.36), 1.0, 0.8)
+	var mortar := _stone(Color(0.56, 0.51, 0.44), 0.5, 0.2)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	_make_forms(rng, clay)
@@ -29,6 +30,17 @@ static func build(shell: Node3D, under: Node3D) -> void:
 	_forms.clear()
 	_pipe(shell)
 	_cable(shell)
+
+
+static func _stone(tint: Color, pits: float, salt: float) -> Material:
+	Close.need_cracks()
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/under/stone.gdshader")
+	m.set_shader_parameter("tint", tint)
+	m.set_shader_parameter("pits", pits)
+	m.set_shader_parameter("salt", salt)
+	Close.give_maps(m)
+	return m
 
 
 static func _bricks(k: Kit, rng: RandomNumberGenerator, long: float, clay: Material) -> void:
@@ -95,7 +107,7 @@ static func _to_edge(t: float, rim: float) -> float:
 
 static func _pipe(shell: Node3D) -> void:
 	var k := Kit.new()
-	var copper := Giant.old("copper", Color(0.88, 0.80, 0.76), 3.0, {"dust": 0.85, "worn": 0.6, "grime": 0.9})
+	var copper := Giant.old("copper", Color(0.62, 0.60, 0.58), 3.0, {"dust": 0.95, "worn": 0.5, "grime": 1.0})
 	var green := Giant.old("copper", Color(0.40, 0.66, 0.60), 3.0, {"dust": 0.8, "worn": 0.5, "grime": 1.0})
 	var iron := Giant.old("black_metal", Color(1.3, 1.0, 0.82), 4.0, {"dust": 0.6, "worn": 0.6, "grime": 1.0})
 	var z := -27.1

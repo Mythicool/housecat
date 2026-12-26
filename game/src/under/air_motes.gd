@@ -1,7 +1,7 @@
 extends RefCounted
 ## Dust that has hung in the light for forty years: one mesh of small squares, all of it moves in the shader. Motes are only there where the shafts are, because nobody sees the others.
 
-const COUNT := 9000
+const COUNT := 16000
 
 
 static func make(lines: Array[Vector4], fall: Vector3) -> MeshInstance3D:

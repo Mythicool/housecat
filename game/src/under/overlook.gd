@@ -3,10 +3,11 @@ extends RefCounted
 ## Room is left for the bellows at (19.6, 2.4, 0), and the east edge is free: the bridge begins at (25.5, 2.4, 0). Shoe boxes are the steps down to the floor, north and south.
 
 const Giant := preload("res://src/under/giant.gd")
+const Close := preload("res://src/under/close.gd")
 
 const TOP := 2.4
 const DECK := Rect2(18.05, -3.5, 7.45, 7.0)    ## x, z of the cushion
-const MOSS := Color(0.37, 0.46, 0.26)
+const MOSS := Color(0.28, 0.36, 0.23)
 const MOUTH := Vector3(20.45, 4.55, 0.0)       ## the middle of the opening of the sleeve
 
 
@@ -46,7 +47,8 @@ static func _suitcase(k: Kit, zone: Node3D) -> void:
 
 
 static func _cushion(k: Kit, zone: Node3D) -> void:
-	var velvet := Giant.old("velvet", MOSS, 1.0, {"dust": 0.30, "worn": 0.0, "grime": 0.35})
+	var velvet := _velvet(MOSS)
+	var hide := Giant.old("leather", Color(0.26, 0.17, 0.10), 1.2, {"dust": 0.7, "worn": 0.8, "grime": 0.6})
 	var cord := Giant.old("sisal", Color(0.72, 0.62, 0.36), 0.8, {"dust": 0.4, "worn": 0.0, "grime": 0.6})
 	var mid := Vector3(DECK.get_center().x, 0, DECK.get_center().y)
 	# its top is nearly flat, because one walks on it: a shallow hollow at every button, and it rounds off at the rim
@@ -72,13 +74,13 @@ static func _cushion(k: Kit, zone: Node3D) -> void:
 		for j in range(-2, 3):
 			var at := Vector3(mid.x + i * 1.24, TOP - 0.075, mid.z + j * 1.16)
 			if absf(at.x - 19.6) < 0.7 and absf(at.z) < 0.7: continue
-			k.sphere(Vector3(0.075, 0.034, 0.075), at, velvet, 16)
+			k.sphere(Vector3(0.075, 0.034, 0.075), at, hide, 20)
 	Giant.block(zone, Vector3(DECK.size.x - 0.2, 0.9, DECK.size.y - 0.2), Vector3(mid.x, TOP - 0.45, mid.z), &"fabric").set_meta(&"dust", 0.2)
 
 
 ## The slide. A long roll that leans against the mouth of the sleeve and runs out flat on the cushion. Behind it is the place of the bellows.
 static func _bolster(k: Kit, zone: Node3D) -> void:
-	var velvet := Giant.old("velvet", MOSS * Color(1.06, 1.04, 0.98), 1.0, {"dust": 0.22, "worn": 0.0, "grime": 0.3})
+	var velvet := _velvet(MOSS * Color(1.06, 1.04, 0.98))
 	var cord := Giant.old("sisal", Color(0.72, 0.62, 0.36), 0.8, {"dust": 0.4, "worn": 0.0, "grime": 0.6})
 	var line: Array[Vector2] = []          # x, y of the top, from the sleeve to the cushion
 	for i in 17:
@@ -90,16 +92,17 @@ static func _bolster(k: Kit, zone: Node3D) -> void:
 		var a := line[int(minf(floorf(i), 15.0))].lerp(line[int(minf(floorf(i), 15.0)) + 1], i - minf(floorf(i), 15.0))
 		var s := lerpf(-1.0, 1.0, v)
 		var ease_ := pow(absf(s), 3.5)
-		return Vector3(a.x, a.y - 0.03 * sin(u * PI * 6.0) * sin(u * PI * 6.0) - ease_ * minf(a.y - TOP + 0.06, 0.55), s * width)
+		return Vector3(a.x, a.y - 0.03 * sin(u * PI * 6.0) * sin(u * PI * 6.0) - ease_ * minf(a.y - TOP + 0.10, 0.55), s * width)
 	k.sheet(64, 28, f, Kit.HERE, velvet, Vector2(3.4, 2.7))
 	# cheeks and back
 	var side := [Vector2(20.55, TOP - 0.1)]
-	for q in line: side.append(Vector2(q.x, maxf(q.y - minf(q.y - TOP + 0.06, 0.5), TOP - 0.08)))
+	for q in line: side.append(Vector2(q.x, maxf(q.y - minf(q.y - TOP + 0.10, 0.40), TOP - 0.10)))          # its upper edge hides below the cloth
 	side.append(Vector2(23.35, TOP - 0.1))
-	k.extrude(side, width * 2.0 - 0.02, Kit.HERE, velvet, 0.05)
+	k.extrude(side, width * 2.0 - 0.10, Kit.HERE, velvet, 0.05)
 	for s: float in [-1.0, 1.0]:
 		var p := []
 		for q in line: p.append(Vector3(q.x, maxf(q.y - minf(q.y - TOP + 0.06, 0.5), TOP) + 0.01, s * (width - 0.005)))
+		p.append((p[-1] as Vector3) + Vector3(0.10, -0.12, 0.0))          # it ends in the seam of the cushion
 		k.tube(p, 0.045, Kit.HERE, cord, true, 2, 10)
 	for i in 8:
 		var a := line[i * 2]
@@ -112,11 +115,27 @@ static func _slope(u: float) -> float:
 	return smoothstep(-0.18, 1.0, u) * 1.09 - 0.09 if u < 1.0 else 1.0
 
 
+## The velvet of the sofa, but few hands have brushed it: large pale patches would look like a uniform.
+static func _velvet(tint: Color) -> Material:
+	var m := Giant.old("velvet", tint, 1.6, {"dust": 0.30, "worn": 0.0, "grime": 0.35}) as ShaderMaterial
+	m.set_shader_parameter("brushed", 0.38)
+	m.set_shader_parameter("sheen", 0.65)
+	return m
+
+
 # --- the coat ---
+
+static func _tweed() -> Material:
+	Close.need_cracks()
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/under/tweed.gdshader")
+	Close.give_maps(m)
+	return m
+
 
 ## It hangs down from the dark above the wall and ends over the bolster. Tweed outside, striped lining inside, a turned cuff with three buttons.
 static func _sleeve(k: Kit) -> void:
-	var tweed := Giant.old("linen", Color(0.50, 0.40, 0.29), 5.0, {"dust": 0.75, "worn": 0.0, "grime": 0.7})
+	var tweed := _tweed()
 	var lining := Giant.old("cotton", Color(0.60, 0.47, 0.34), 1.5, {"dust": 0.2, "worn": 0.0, "grime": 0.8})
 	var way: Array[Vector3] = [MOUTH, MOUTH + Vector3(-0.75, 0.62, -0.75), Vector3(18.75, 6.5, -2.0), Vector3(18.35, 8.6, -3.0), Vector3(18.2, 11.4, -3.6)]
 	var wide: Array[float] = [0.78, 0.80, 0.92, 1.05, 1.25]
@@ -145,25 +164,25 @@ static func _sleeve(k: Kit) -> void:
 	var up := right.cross(out)
 	var cuff := func(u: float, v: float) -> Vector3:
 		var turn := u * TAU
-		var r := 0.80 + 0.075 * sin(v * PI) + 0.03 * sin(turn * 3.0) + 0.02 * sin(turn * 5.0 + 1.0)
+		var r := 0.87 + 0.075 * sin(v * PI) + 0.03 * sin(turn * 3.0) + 0.02 * sin(turn * 5.0 + 1.0)
 		return way[0] + out * lerpf(0.05, -0.62, v) + (right * cos(turn) * -1.08 + up * sin(turn) * 0.90) * r
 	k.sheet(56, 10, cuff, Kit.HERE, tweed, Vector2(5.4, 0.8), 0.05)
 	var horn := {"color": Color(0.32, 0.20, 0.12), "dust": 0.4, "worn": 0.9}
 	for i in 3:
 		var turn := 0.35 + i * 0.36
 		var n := (right * cos(turn) * 1.08 + up * sin(turn) * 0.90).normalized()
-		Giant.into(k, &"button", 20.0, Transform3D(Basis(out, n, out.cross(n)), way[0] - out * 0.30 + n * 0.95), horn)
+		Giant.into(k, &"button", 20.0, Transform3D(Basis(out, n, out.cross(n)), way[0] - out * 0.30 + n * 1.0), horn)
 
 
 # --- steps, lamp and what lies about ---
 
 static func _boxes(k: Kit, zone: Node3D) -> void:
 	var o := {"dust": 0.85, "worn": 0.8, "grime": 0.8}
-	for a: Array in [[Vector3(21.9, 0.5, -4.52), Vector3(3.6, 1.25, 1.75), 3.0, Color(0.55, 0.62, 0.62)], [Vector3(22.3, 0.5, -6.05), Vector3(2.9, 0.62, 1.55), -5.0, Color(0.84, 0.74, 0.60)],
-			[Vector3(21.8, 0.5, 4.55), Vector3(3.4, 1.25, 1.75), -4.0, Color(0.72, 0.36, 0.26)], [Vector3(22.4, 0.5, 6.10), Vector3(2.8, 0.62, 1.55), 6.0, Color(0.80, 0.77, 0.66)]]:
+	for a: Array in [[Vector3(21.9, 0.5, -4.52), Vector3(3.6, 1.25, 1.75), 3.0, Color(0.52, 0.58, 0.60)], [Vector3(22.3, 0.5, -6.05), Vector3(2.9, 0.62, 1.55), -5.0, Color(0.74, 0.69, 0.60)],
+			[Vector3(21.8, 0.5, 4.55), Vector3(3.4, 1.25, 1.75), -4.0, Color(0.62, 0.38, 0.31)], [Vector3(22.4, 0.5, 6.10), Vector3(2.8, 0.62, 1.55), 6.0, Color(0.80, 0.77, 0.66)]]:
 		var at := Transform3D(Basis(Vector3.UP, deg_to_rad(a[2])), a[0])
 		var s: Vector3 = a[1]
-		var card := Giant.old("cardboard", a[3], 1.6, o)
+		var card := Giant.old("paper", a[3], 2.0, o)
 		k.box(Vector3(s.x - 0.10, s.y - 0.06, s.z - 0.10), at * Kit.put(0, s.y * 0.5 - 0.03, 0), card, 0.025)
 		k.box(Vector3(s.x, minf(0.36, s.y * 0.45), s.z), at * Kit.put(0, s.y - minf(0.36, s.y * 0.45) * 0.5, 0), card, 0.03)          # the lid
 		var out := signf((a[0] as Vector3).z)
@@ -200,8 +219,8 @@ static func _lamp(k: Kit, zone: Node3D, under: Node3D) -> void:
 	bulb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	zone.add_child(bulb)
 	var air: Node = under.get("air")
-	if air: air.call(&"spot", &"overlook", head + down * 0.30, aim, Color(1.0, 0.80, 0.52), 16.0, 12.0, 52.0, true)
-	if air: air.call(&"fill", &"sleeve", Vector3(20.6, 5.7, 2.4), Color(1.0, 0.72, 0.45), 1.1, 7.0)          # what the shade throws back onto the coat
+	if air: air.call(&"spot", &"overlook", head + down * 0.30, aim, Color(1.0, 0.82, 0.58), 10.0, 12.0, 52.0, true)
+	if air: air.call(&"fill", &"sleeve", Vector3(20.6, 5.7, 2.4), Color(1.0, 0.78, 0.54), 2.2, 7.0)          # what the shade throws back onto the coat
 	Giant.block(zone, Vector3(1.3, 0.24, 1.3), foot + Vector3(0, 0.12, 0), &"metal")
 	Giant.block(zone, Vector3(0.22, 3.6, 0.22), foot + Vector3(-0.08, 1.9, 0.06), &"metal", true)
 

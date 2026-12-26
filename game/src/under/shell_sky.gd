@@ -17,7 +17,9 @@ static func build(shell: Node3D, under: Node3D) -> void:
 	rng.seed = 16
 	var oak := Giant.old("oak", Color(0.86, 0.70, 0.54), 7.0, {"dust": 0.0, "worn": 0.35, "grime": 0.85})
 	for row in range(-9, 9): _boards(k, rng, row * WIDE, oak)
+	k.build(shell, "Boards").layers = Air.NO_SUN
 	await under.call(&"breath")
+	k = Kit.new()
 	# beams of a darker, older tree. They are split along the grain, and one is mended with an iron strap
 	var dark := Giant.old("oak", Color(0.50, 0.37, 0.27), 5.0, {"dust": 0.0, "worn": 0.6, "grime": 0.9})
 	k.grain = 2
@@ -38,7 +40,7 @@ static func build(shell: Node3D, under: Node3D) -> void:
 			k.box(Vector3(0.06, 1.9, 0.7), Vector3(33.0 + s * (BEAM.x * 0.5 + 0.04), UNDER - BEAM.y + 0.9, z), iron, 0.015)
 			for y: float in [0.35, 1.45]: k.sphere(Vector3(0.05, 0.13, 0.13), Vector3(33.0 + s * (BEAM.x * 0.5 + 0.08), UNDER - BEAM.y + y, z), iron)
 	_nails(k, rng, iron)
-	k.build(shell, "Sky")
+	k.build(shell, "Beams").layers = Air.NO_SUN
 	await under.call(&"breath")
 	_webs(shell, rng)
 	_lid(shell)
@@ -155,4 +157,4 @@ static func _lid(shell: Node3D) -> void:
 
 
 static func _plate(k: Kit, x0: float, x1: float, z0: float, z1: float, mat: Material) -> void:
-	k.box(Vector3(x1 - x0, 0.08, z1 - z0), Vector3((x0 + x1) * 0.5, UNDER + 0.42, (z0 + z1) * 0.5), mat, 0.0)
+	k.box(Vector3(x1 - x0, 0.44, z1 - z0), Vector3((x0 + x1) * 0.5, UNDER + 0.29, (z0 + z1) * 0.5), mat, 0.0)          # it cuts into the boards, or the sun creeps along under it

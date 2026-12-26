@@ -12,6 +12,9 @@ const KINDS: Array[StringName] = [&"coin", &"dice", &"yarn_ball", &"keys", &"hai
 func go() -> void:
 	if wants(&"giant"): await _giant()
 	if wants(&"stands"): await _stands()
+	if wants(&"shell"): await _shell()
+	if wants(&"air"): await _air()
+	if World.arg("only").contains("cost"): await _cost()          # only when it is asked for: they need a window
 	if World.arg("only").contains("film"): await _film()
 
 
@@ -130,7 +133,8 @@ func _stands() -> void:
 
 const VIEWS := {
 	"overlook": [Vector3(21.6, 3.35, 0.35), Vector3(32.0, 6.5, -0.6), 72.0], "floor": [Vector3(27.6, 0.85, 7.6), Vector3(36.0, 5.0, -8.0), 72.0], "above": [Vector3(20.5, 15.5, 10.0), Vector3(37.0, 1.0, -5.0), 70.0],
-	"back": [Vector3(27.5, 3.4, 1.8), Vector3(20.4, 3.6, 0.0), 62.0], "sky": [Vector3(28.0, 2.0, 2.0), Vector3(35.0, 24.0, -6.0), 75.0], "near": [Vector3(23.9, 2.75, -1.2), Vector3(24.6, 2.55, -2.6), 50.0]}
+	"back": [Vector3(27.5, 3.4, 1.8), Vector3(20.4, 3.6, 0.0), 62.0], "sky": [Vector3(28.0, 2.0, 2.0), Vector3(35.0, 24.0, -6.0), 75.0], "sleeve": [Vector3(22.6, 3.5, 1.4), Vector3(20.3, 4.7, -0.2), 55.0], "dust": [Vector3(26.2, 0.85, 15.0), Vector3(29.0, 0.5, 18.5), 60.0], "steps": [Vector3(26.6, 1.3, -8.2), Vector3(21.8, 1.6, -4.0), 62.0],
+	"near": [Vector3(23.9, 2.75, -1.2), Vector3(24.6, 2.55, -2.6), 50.0]}
 
 
 func _film() -> void:
@@ -146,3 +150,118 @@ func _film() -> void:
 		game_view()
 		await secs(1.5)
 		await snap("under/look_game")
+
+
+# --- the hall ---
+
+func _shell() -> void:
+	await there([&"none"])
+	var out: Array[String] = []
+	var bodies := 0
+	for c: CollisionShape3D in under.place.find_children("*", "CollisionShape3D", true, false):
+		bodies += 1
+		var box := c.global_transform * c.shape.get_debug_mesh().get_aabb()
+		if not Under.BOX.grow(0.01).encloses(box): out.append("%s %s" % [c.get_parent().name, box])
+	expect(out.is_empty(), "%d bodies, none reaches out of the place %s" % [bodies, out])
+	var meshes: int = under.shell.find_children("*", "MeshInstance3D", true, false).size() + under.zone(&"overlook").find_children("*", "MeshInstance3D", true, false).size()
+	expect(meshes <= 25, "hall and overlook are %d meshes (at most 25)" % meshes)
+	# the slide goes down all the way, and the steps are low enough for a cat
+	var before := 9.0
+	var bumps := 0
+	for i in 28:
+		var y := _ground(Vector2(20.65 + i * 0.1, 0.0), 6.0)
+		if y > before + 0.02: bumps += 1
+		before = y
+	expect(bumps == 0 and absf(before - 2.4) < 0.06, "the bolster goes down without a bump and ends on the cushion at %.2f" % before)
+	for side: float in [-1.0, 1.0]:
+		var h: Array[float] = [_ground(Vector2(22.2, 3.0 * side), 3.4), _ground(Vector2(22.2, 4.5 * side), 3.4), _ground(Vector2(22.3, 6.05 * side), 3.4), _ground(Vector2(22.4, 7.4 * side), 3.4)]
+		var highest := maxf(h[0] - h[1], maxf(h[1] - h[2], h[2] - h[3]))
+		expect(h[0] > h[1] and h[1] > h[2] and h[2] > h[3] and highest < 0.72, "steps down to the %s: %s" % ["north" if side < 0.0 else "south", h.map(func(v: float) -> String: return "%.2f" % v)])
+	# nothing falls through
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8
+	var fallen: Array[RigidBody3D] = []
+	for i in 14:
+		var kind: StringName = [&"dice", &"coin", &"button", &"yarn_ball", &"spoon", &"mug", &"book"][i % 7]
+		var at := Transform3D(Basis.from_euler(Vector3(rng.randf(), rng.randf(), 0) * 3.0), Vector3(rng.randf_range(27.0, 52.0), rng.randf_range(2.0, 6.0), rng.randf_range(-26.0, 26.0)))
+		var b: RigidBody3D = Giant.loose(null, kind, 8.0, at) if i % 2 == 0 else Giant.thing(kind, at)
+		b.sleeping = false
+		fallen.append(b)
+	await secs(5.0)
+	var lost := 0
+	for b in fallen:
+		if is_instance_valid(b) and (b.global_position.y < 0.45 or not Under.BOX.has_point(b.global_position)): lost += 1
+	expect(lost == 0, "14 things were thrown in, %d fell through the floor" % lost)
+	for b in fallen: if is_instance_valid(b): b.queue_free()
+	await home()
+
+
+func _ground(p: Vector2, from: float) -> float:
+	var h := World.stage.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(p.x, from, p.y), Vector3(p.x, -2.0, p.y), World.L_WORLD | World.L_FURNITURE))
+	return h.position.y if not h.is_empty() else -9.0
+
+
+# --- the light ---
+
+const Air := preload("res://src/under/air.gd")
+
+
+func _light_now() -> Dictionary:
+	var l: Node = World.light
+	var r := {"env": l.env, "process": l.is_processing(), "sun": l.sun.visible, "sun energy": l.sun.light_energy, "moon": l.moon.visible, "exposure": l.exposure, "paused": l.bounce.paused, "up": l.sky_up, "side": l.sky_side, "down": l.sky_down}
+	for n in l.get_children(): if n is WorldEnvironment: r["shown env"] = n.environment
+	for p: Dictionary in (l.env as Environment).get_property_list(): if p.usage & PROPERTY_USAGE_STORAGE: r["env " + p.name] = l.env.get(p.name)
+	for n: String in ["Dust", "MoverLamps"]:
+		var o: Node = l.get_node_or_null(NodePath(n))
+		if o: r[n] = [o.process_mode, o.get("visible")]
+	return r
+
+
+func _air() -> void:
+	# the numbers of the shader and those of the script are the same
+	var code := (load("res://shaders/under/cave.gdshaderinc") as ShaderInclude).code
+	var same := code.contains("vec3(%.2f, %.1f, %.2f)" % [Air.FALL.x, Air.FALL.y, Air.FALL.z])
+	for l in Air.LINES: same = same and code.contains("vec4(%.1f, %.1f, %.1f, %.2f)" % [l.x, l.y, l.z, l.w])
+	expect(same, "the shader knows the same cracks and the same sun as air.gd")
+	await load_place([&"none"])
+	await wait(5)
+	World.light.set_process(false)          # the eye of the house would go on adapting while we look
+	var before := _light_now()
+	await there([&"none"])
+	var air: Node = under.air
+	expect(air.env != null and World.light.exposure != before.exposure, "the place has its own air")
+	expect(air.cracks.size() == 4 and air.cracks.filter(func(c: Dictionary) -> bool: return c.bright).size() == 3, "four cracks, three of them bright")
+	air.shade(0, 1.0)
+	air.shine(2.0, 1.0)
+	await secs(0.8)
+	expect(air._dark[0] == 1.0 and air._soles[0].visible and air.sun.light_energy > Air.SUN * 1.5, "one crack is dark, the others shine")
+	air.shade(0, 0.0)
+	var a: SpotLight3D = air.spot(&"test", Vector3(30, 5, 0), Vector3(30, 0, 0), Color.WHITE, 1.0, 8.0, 40.0)
+	expect(air.spot(&"test", Vector3(31, 5, 0), Vector3(31, 0, 0), Color.WHITE, 1.0, 8.0, 40.0) == a and air.shadows() <= 4, "the same lamp again is the same lamp, %d lamps with a shadow" % air.shadows())
+	air._lamps.erase(&"test")
+	a.queue_free()
+	await home()
+	var after := _light_now()
+	var other: Array[String] = []
+	for n: String in before: if str(before[n]) != str(after[n]): other.append("%s: %s -> %s" % [n, before[n], after[n]])
+	expect(other.is_empty(), "%d values of the light are as before %s" % [before.size(), other])
+	World.light.set_process(true)
+
+
+# --- what it costs ---
+
+func _cost() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await there([&"none"])
+	await TexBaker.finish()
+	game_view()
+	await secs(2.5)
+	await snap("under/full_game", 0)
+	await perf("overlook, the camera of the game", 3.0)
+	var draws := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+	expect(draws < 350, "%d draws from the overlook" % draws)
+	for n: String in ["overlook", "floor", "above"]:
+		look(VIEWS[n][0], VIEWS[n][1], VIEWS[n][2])
+		await secs(1.2)
+		await snap("under/full_" + n, 0)
+		await perf(n, 2.0)

@@ -17,6 +17,7 @@ const EXPOSURE := 1.55
 const DARK_AT_FIRST := 0.42                    ## the eye comes out of a sleeve
 const SEEING := 1.6                            ## seconds until it is used to the dark
 const LAMPS_WITH_SHADOW := 4
+const NO_SUN := 1 << 19                        ## picture layer of boards and beams: the sun is behind them, but in their joints it would still draw bright dots
 
 var cracks: Array[Dictionary] = []
 var sun: DirectionalLight3D
@@ -51,6 +52,7 @@ func build(under: Node3D) -> void:
 	sun.light_angular_distance = 0.0               # a real size makes Godot look for the sky far beyond its shadow picture, and then the sun shines through the boards
 	sun.shadow_blur = 2.2
 	sun.light_volumetric_fog_energy = 1.9
+	sun.light_cull_mask = 0xFFFFFFFF & ~NO_SUN
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_split_1 = 0.14
@@ -236,7 +238,7 @@ func _lay_air(light: Node) -> void:
 	env.volumetric_fog_detail_spread = 1.6
 	env.volumetric_fog_ambient_inject = 0.0
 	env.volumetric_fog_gi_inject = 0.0
-	if env.volumetric_fog_enabled: RenderingServer.environment_set_volumetric_fog_volume_size(160, 96)
+	if env.volumetric_fog_enabled: RenderingServer.environment_set_volumetric_fog_volume_size(192, 128)
 	(_before.world as WorldEnvironment).environment = env
 	RenderingServer.global_shader_parameter_set(&"gi_far", _far)
 	RenderingServer.global_shader_parameter_set(&"gi_on", 1.0)
@@ -276,8 +278,8 @@ func _process(delta: float) -> void:
 static func light_at(p: Vector3, n: Vector3, open := Vector4.ONE) -> Vector3:
 	var high := clampf((p.y - FLOOR) / 23.5, 0.0, 1.0)
 	var below := Vector3(0.150, 0.105, 0.066).lerp(Vector3(0.090, 0.066, 0.046), high)
-	var above := Vector3(0.092, 0.095, 0.105).lerp(Vector3(0.120, 0.104, 0.086), high)
-	var all := Vector3(0.098, 0.088, 0.080).lerp(Vector3(0.092, 0.078, 0.062), high).lerp(above if n.y > 0.0 else below, n.y * n.y)
+	var above := Vector3(0.086, 0.097, 0.118).lerp(Vector3(0.120, 0.104, 0.086), high)
+	var all := Vector3(0.084, 0.086, 0.094).lerp(Vector3(0.092, 0.078, 0.062), high).lerp(above if n.y > 0.0 else below, n.y * n.y)
 	var deep := smoothstep(17.0, 24.0, p.x) * (1.0 - smoothstep(44.0, 58.0, p.x)) * (1.0 - smoothstep(17.0, 30.0, absf(p.z)))
 	all *= lerpf(0.42, 1.0, deep)
 	for i in LINES.size():
@@ -291,4 +293,4 @@ static func light_at(p: Vector3, n: Vector3, open := Vector4.ONE) -> Vector3:
 		r2 = q.length_squared()
 		f = maxf(q.dot(n) / sqrt(r2 + 0.01), 0.0)
 		all += Vector3(0.80, 0.86, 1.0) * share * f * 2.6 / (r2 + 12.0)
-	return all * 1.9
+	return all * 2.5

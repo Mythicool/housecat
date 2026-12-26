@@ -35,5 +35,5 @@ void light() {
 	float c = dot(-VIEW, LIGHT);
 	float g = 0.72;
 	float phase = 0.10 + 0.55 * (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * c, 1.5);
-	DIFFUSE_LIGHT += LIGHT_COLOR / PI * ATTENUATION * phase * (LIGHT_IS_DIRECTIONAL ? 0.55 : 0.12);
+	DIFFUSE_LIGHT += LIGHT_COLOR / PI * ATTENUATION * phase * (LIGHT_IS_DIRECTIONAL ? 1.3 : 0.12);
 }

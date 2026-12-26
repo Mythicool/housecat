@@ -80,6 +80,14 @@ static func need_cracks() -> void:
 	_has_cracks = true
 
 
+## Gives the two pictures of lint and scratches to a shader of this folder that asks for close_map and close_relief.
+static func give_maps(m: ShaderMaterial) -> void:
+	var t := texture(&"tex_close")
+	if t.is_empty(): return
+	m.set_shader_parameter("close_map", t.albedo)
+	m.set_shader_parameter("close_relief", t.relief)
+
+
 ## A texture of this folder, drawn by the baker of the house. {} without a graphics card.
 static func texture(file: StringName) -> Dictionary:
 	var name := StringName("under_" + file)
