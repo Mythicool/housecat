@@ -1,5 +1,7 @@
 # The Under: diary, newest first
 
+**26 December, 13:58, lead.** T2 (metronome) is accepted: the cat holds on to the brass weight, the lower the weight the faster it swings, letting go in the middle throws 16 to 18 m (`shots/under/metro_near.jpg`). For the last check by hand: does one see that the reel of yarn is the way up, and is the sling too generous?
+
 **26 December, 13:30, lead.** Speed with wave one, 2560 x 1440 on the RX 6800 XT: 103 to 128 pictures per second, card 7 to 9 ms, 706 to 970 draws, 10 to 13 million triangles (hall alone: 134, 213 draws, 2.4 million). For the parts that come: 500 draws and 5 ms of the card are left in all, not for each.
 
 **26 December, 13:25, lead.** Wave one (T1 spire, T3 cliffs and scale, T4 records, T5 sneeze) is accepted. All four together: three visits without a rescue, no node left over, everything asleep in the house (`t_under_all --only=clean`). Pictures `shots/under/all_*.jpg`: the book tower in the light is the landmark that the plan wanted. Faults seen: the arrival looks at the cushion (order R1), the top of the bookcase is a bare board of pinkish wood without dust. On a full second computer the same test ran into its limit of 200 s, alone it needs 32 s: start few parts at once. Tests on this computer read the live folder with half-written files of others, so measure from a copy: `W=$(bash tools/copy.sh)`, then `bash "$W/tools/gd.sh" ..`.
