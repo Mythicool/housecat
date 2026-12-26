@@ -3,6 +3,7 @@ extends Node
 ## A lamp draws all its shadows again as soon as something moves in its light, and a cat never stands still: eleven lamps cost 4800 draws in every picture.
 ## So the cat and the human are on layers of their own. Only the strongest lamps around them (KEEP) throw their shadow.
 ## Every other lamp has a twin without shadows that lights only this one mover, and rays dim the twin when furniture stands in between.
+## A lamp that gives a mover up must not have it in its shadows any more either: they are only drawn again when something else moves, and until then the shape of the mover would stay on the wall.
 ## A lamp that is weak beside the light of the room, or that cannot see the mover at all, never throws its shadow: nobody would see it, but all things around the lamp would be drawn again.
 ## Use: MoverLamps.add(root of the looks, World.LAYER_CAT, height of the middle)
 
@@ -33,8 +34,8 @@ func _layers() -> void:
 	for m: Dictionary in movers:
 		if not is_instance_valid(m.root): continue
 		for g: Node in (m.root as Node).find_children("*", "VisualInstance3D", true, false):
-			if not g is Light3D: (g as VisualInstance3D).layers = m.bit
-		if m.root is VisualInstance3D: m.root.layers = m.bit
+			if not g is Light3D: RoomShadows.to_layer(g, m.bit)
+		if m.root is VisualInstance3D: RoomShadows.to_layer(m.root, m.bit)
 
 
 func _process(delta: float) -> void:
@@ -90,9 +91,12 @@ func _choose(m: Dictionary, delta: float) -> void:
 		var own: bool = (i < keep and list[i][0] > 0.0) or not light is OmniLight3D and not on
 		if own: m.own[id] = true
 		var bit: int = m.bit
-		var mask: int = light.light_cull_mask | bit if own else light.light_cull_mask & ~bit
+		var any := own or movers.any(func(o: Dictionary) -> bool: return o.bit == bit and o.own.has(id))          # two on one layer (the cat and a mouse in the garden) would take the lamp from each other in every picture
+		var mask: int = light.light_cull_mask | bit if any else light.light_cull_mask & ~bit
 		if mask != light.light_cull_mask: light.light_cull_mask = mask
-		_twin(m, id, light as OmniLight3D, not own and power > best * WEAK, delta)
+		mask = light.shadow_caster_mask | bit if any else light.shadow_caster_mask & ~bit
+		if mask != light.shadow_caster_mask: light.shadow_caster_mask = mask
+		_twin(m, id, light as OmniLight3D, not any and power > best * WEAK, delta)
 	m.next = (m.next + 2) % maxi(list.size(), 1)
 
 

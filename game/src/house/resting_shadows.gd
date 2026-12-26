@@ -9,6 +9,7 @@ const CALM := 600                ## milliseconds
 var room: StringName
 var _slots: Array[Dictionary] = []         ## {prop, caster: the mesh, from, count, at: where it lay when it was written, full}
 var _next := 0
+var _beat := 0.0001
 
 
 static func of(name_of_room: StringName, things: Array[Prop], bit: int) -> RestingShadows:
@@ -43,13 +44,15 @@ func _build(things: Array[Prop], bit: int) -> void:
 
 
 ## The box of a mesh is only made once, but things come and go. NOWHERE does not count, there is nothing to draw.
+## New points alone tell no lamp to draw again, a new box does. So it is always a little different from the one before.
 func _fit(c: MeshInstance3D) -> void:
 	var box := AABB()
 	for s in _slots:
 		if s.caster != c or not s.full: continue
 		var b: AABB = (s.at as Transform3D) * (s.prop as Prop).look.box
 		box = box.merge(b) if box.has_surface() else b
-	c.custom_aabb = box.grow(0.02)
+	_beat = -_beat
+	c.custom_aabb = box.grow(0.02 + _beat)
 
 
 static func _place(p: Prop) -> Transform3D:
@@ -95,7 +98,10 @@ func _leave(s: Dictionary) -> void:
 	none.resize(s.count)
 	none.fill(NOWHERE)
 	((s.caster as MeshInstance3D).mesh as ArrayMesh).surface_update_vertex_region(0, s.from * 12, none.to_byte_array())
+	_fit(s.caster)
+	var all := World.house.shadows as RoomShadows if World.house else null
 	(s.prop as Prop).throw_shadow(true)
+	if all and all.on and not (s.prop as Prop).is_queued_for_deletion(): all.stirs.add(s.prop, true)
 
 
 func _enter(s: Dictionary) -> void:

@@ -3,6 +3,7 @@ extends Bench
 ##   Draws (any window size):   TAG=sh bash tools/gd.sh 60 --resolution 640x360 -- --auto=t_shadows --mods=core,gen,house,props,cat,human --hours=13,19
 ##   The same picture:          once with --only=look --name=new and once with --only=look --name=old --shadows=old, both with --mods=core,gen,house,props, then compare the sheets
 ##   The evening run:           --only=run --mind with a window of any size. The cat runs through living room, hall and kitchen while two things tremble, and the average picture must stay cheap
+##   Who is in which shadow:    --only=masks --mind, also without a window. Robin walks through three rooms and a parcel creeps in the entry
 const LIMIT := 2500
 const RUN_DRAWS := 1100.0        ## in the average picture of the run, shadows and all. Until 25 December one creeping pair of glasses made 2300 draws and 26 M triangles of it, by chance at every second start
 const RUN_TRIS := 11.0           ## million triangles
@@ -14,8 +15,9 @@ func go() -> void:
 	var only := World.arg("only", "draws").split(",")
 	if World.arg("moon") == "2": World.light.moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS          # as it was before 2026-12-23, for comparison
 	if only.has("run"): await _evening()
+	if only.has("masks"): await _masks()
 	for h in World.arg("hours", "13,19").split(","):
-		if only == PackedStringArray(["run"]): break
+		if not (only.has("draws") or only.has("look") or only.has("who")): break
 		World.clock.set_time(float(h))
 		await World.light.settle(40)
 		if only.has("draws"): await _draws(float(h))
@@ -77,6 +79,47 @@ func _evening() -> void:
 	fresh.queue_free()
 
 
+## Until 26 December a lamp that gave Robin up drew them once more and then never again: their shape stayed on the wall. And a thing that crept made all lamps within reach draw everything, also those behind a wall.
+func _masks() -> void:
+	World.clock.running = false
+	World.clock.set_time(19.0)
+	await World.light.settle(40)
+	var bits := World.SEE_CAT | World.SEE_HUMAN
+	var frozen := {}
+	var changes := 0
+	var last := {}
+	for w: Array in [[Vector3(-2.6, 0, -2.2), Vector3(-5.2, 0, -3.0)], [Vector3(-4.6, 0, 0.5), Vector3(-1.0, 0, 3.4)], [Vector3(1.4, 0, 4.0), Vector3(1.4, 0, -1.8)]]:
+		look(Vector3(0.2, 0.35, -0.2), w[0], 64.0)
+		for i in 100:
+			World.human.teleport((w[0] as Vector3).lerp(w[1], i / 99.0), 0.0)
+			await wait(1)
+			for id: StringName in World.light.lamps:
+				var l: Light3D = World.light.lamps[id].light
+				if not l.visible: continue
+				if l.shadow_caster_mask & bits & ~l.light_cull_mask: frozen[id] = true
+				if last.get(id, l.light_cull_mask & bits) != l.light_cull_mask & bits: changes += 1
+				last[id] = l.light_cull_mask & bits
+	expect(changes > 4 and frozen.is_empty(), "Robin walks through three rooms, lamps take and leave them %d times. Lamps that keep their shape in the shadow afterwards: %s" % [changes, frozen.keys()])
+	var stirs := (World.house.shadows as RoomShadows).stirs
+	var box := Props.make(&"parcel", Transform3D(Basis.IDENTITY, Vector3(1.05, 0.02, 3.25)), {"size": Vector3(0.30, 0.22, 0.24)}, false)
+	look(Vector3(1.4, 0.35, -0.8), box.global_position, 64.0)
+	await secs(2.0)
+	for i in 200:
+		box.sleeping = false
+		box.global_position.x += 0.001 if i % 2 else -0.001
+		await wait(1)
+		if i % 40 == 39: await secs(0.3)
+	var has := func(id: StringName) -> bool: return World.light.lamps[id].light.visible and World.light.lamps[id].light.shadow_enabled and World.light.lamps[id].light.light_cull_mask & StirLamps.LAYER != 0
+	var draw: Array = World.light.lamps.keys().filter(has)
+	expect(stirs.things.has(box) and draw.has(&"ceiling_entry") and not draw.has(&"ceiling_living") and not draw.has(&"floor_lamp") and not draw.has(&"ceiling_kitchen"), "a parcel creeps in the entry, and only the lamps that light it draw again: %s" % [draw])
+	expect(box._throws.all(func(m: MeshInstance3D) -> bool: return m.layers & StirLamps.LAYER != 0 and m.is_visible_in_tree()), "its shadow is on the layer of the moving things, its looks on layer %d" % (box.get_child(box.look.shapes.size()) as MeshInstance3D).layers)
+	for i in 300:
+		await wait(1)
+		if box.rests() and not stirs.things.has(box): break
+	expect(box.rests() and not stirs.things.has(box) and box._throws.all(func(m: MeshInstance3D) -> bool: return m.layers & StirLamps.LAYER == 0), "at rest its shadow belongs to the room again (layer %d)" % box._throws[0].layers)
+	box.queue_free()
+
+
 func _draws(hour: float) -> void:
 	var vp := get_viewport().get_viewport_rid()
 	Engine.max_fps = 0
@@ -89,13 +132,15 @@ func _draws(hour: float) -> void:
 			var seen := 0
 			var dark := 0
 			var tris := 0
+			var awake := {}
 			for k in 8:
 				await wait(1)
+				for p in Props.all: if is_instance_valid(p) and not p.rests() and p._throws_now: awake["%s in %s" % [p.kind, p.room]] = true
 				seen = maxi(seen, RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME))
 				dark = maxi(dark, RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME))
 				tris = maxi(tris, RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME))
 			expect(seen + dark < LIMIT, "%s, view %d at %s: %d draws, %d of them for shadows with %.1f M triangles" % [r, i, hour, seen + dark, dark, tris / 1e6])
-			if seen + dark > LIMIT * 0.6: print("        drawn again by: ", _again())
+			if seen + dark > LIMIT * 0.6: print("        drawn again by: ", _again(), ", moved meanwhile: ", awake.keys())
 
 
 ## All things that throw a shadow of their own, by what they belong to. --only=who

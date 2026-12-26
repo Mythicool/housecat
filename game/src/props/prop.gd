@@ -34,6 +34,8 @@ var _area := 0.0
 var _fill: MeshInstance3D
 var _throws: Array[MeshInstance3D] = []       ## the meshes that throw its shadow
 var _throws_now := true
+var _stirs := 0                  ## picture layer of its shadow while it moves, 0 = that of its looks. See StirLamps
+var _twins := {}                 ## a mesh that throws its shadow itself -> the shadow that stands in for it while it moves
 var _before := {}                ## what claim has found, unclaim gives it back
 
 
@@ -105,9 +107,34 @@ func rests() -> bool:
 func throw_shadow(yes: bool) -> void:
 	if yes == _throws_now: return
 	_throws_now = yes
+	_cast()
+
+
+## Its shadow goes to a picture layer of its own, its looks stay where they are. 0: back to them. Only StirLamps calls this.
+func stir(layer: int) -> void:
+	if layer == _stirs: return
+	_stirs = layer
+	_cast()
+
+
+func _cast() -> void:
 	for m in _throws:
-		if m.mesh == look.mesh or m.mesh == look.fill: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if yes else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		else: m.visible = yes
+		if m.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			m.visible = _throws_now
+			RoomShadows.to_layer(m, _stirs if _stirs else (m.get_parent() as MeshInstance3D).layers)
+			continue
+		var twin: MeshInstance3D = _twins.get(m)
+		if _stirs and _throws_now and twin == null:
+			twin = MeshInstance3D.new()
+			twin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			twin.visibility_range_end = m.visibility_range_end
+			m.add_child(twin)
+			_twins[m] = twin
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if _throws_now and not _stirs else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if twin == null: continue
+		twin.mesh = m.mesh                       # somebody may have given it other looks
+		if _stirs: RoomShadows.to_layer(twin, _stirs)
+		twin.visible = _throws_now and _stirs != 0
 
 
 func _exit_tree() -> void:

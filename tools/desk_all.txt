@@ -68,6 +68,7 @@ a_coat 240 --auto=t_cat_looks --only=card --window
 a_motion 300 --auto=t_motion --mods=core,cat --film=none --trace=stand --rate=240
 a_shadows 240 --auto=t_shadows --mods=core,gen,house,props,cat,human --mind --only=draws --hours=13,19 --window
 a_evening 400 --auto=t_shadows --mind --only=run --window
+a_masks 200 --auto=t_shadows --mods=core,gen,house,props,cat,human --mind --only=masks
 a_sim 300 --auto=t_sim --only=rules,day,save --life=a_sim
 a_ui 240 --auto=t_ui --ui --mind --title --only=game,play,apart
 a_sound 240 --auto=t_sound --mods=core,gen,audio --faults --window

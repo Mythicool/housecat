@@ -8,6 +8,7 @@ extends Node
 ##     A loose thing is on the layer of its room while it sleeps. Whatever moves or is new is on layer 1 and always throws its shadow.
 ##  3. The loose things of a room that lie still throw one shadow together, see RestingShadows. Others that are awake but do not move (new ones, or ones from another room) hold their shadow still:
 ##     a lamp draws everything again as soon as one shadow in its reach moves, be it by a thousandth of a millimetre.
+##     A thing that really moves has its shadow on a layer that only the lamps have which light it, see StirLamps.
 ##  4. What stands in the garden beyond the reach of every lamp of the house is on layer FAR, and these lamps leave it out.
 
 const BIT := {&"kitchen": 1 << 2, &"utility": 1 << 3, &"bath": 1 << 4, &"office": 1 << 5, &"hall": 1 << 6, &"entry": 1 << 6, &"living": 1 << 7, &"bedroom": 1 << 8}
@@ -24,6 +25,8 @@ const STEPS := 15                ## ROWS times FAN: 8 rays in one picture
 
 var on := true: set = _set_on    ## false: every room throws all shadows, for comparison
 var lit := [EVERYTHING, EVERYTHING]        ## layers of the rooms that sun and moon reach
+
+var stirs := StirLamps.new()     ## the loose things that move
 
 var _loose: Array[RigidBody3D] = []        ## things that belong to a room while they rest
 var _bits := {}                  ## thing -> [layer of its room, layer now]
@@ -226,6 +229,16 @@ static func paint(n: Node, bit: int) -> void:
 		if g is GeometryInstance3D and ((g as GeometryInstance3D).layers & ~(ROOMS | 1)) == 0: (g as GeometryInstance3D).layers = bit
 
 
+## Puts looks on a layer that not every lamp has. The engine keeps a list of the lamps around each thing, and a new layer alone does not change that list: lamps without the layer would still draw again whenever the thing moves.
+## Hidden for a moment, the thing leaves all lists and comes back into the right ones. Nobody sees that.
+static func to_layer(g: VisualInstance3D, layer: int) -> void:
+	if g.layers == layer: return
+	var it := g.get_instance()
+	RenderingServer.instance_set_visible(it, false)
+	g.layers = layer
+	RenderingServer.instance_set_visible(it, g.is_visible_in_tree())
+
+
 ## A loose thing belongs to its room while it rests.
 func follow(body: RigidBody3D, room: StringName) -> void:
 	if not _bits.has(body): _loose.append(body)
@@ -244,7 +257,11 @@ func _look_after(count: int) -> void:
 			continue
 		var b: Array = _bits[body]
 		if body is Prop and not _held.has(body): _hold(body, b)
-		var want: int = b[0] if on and (body.sleeping or body.freeze) and not body.get(&"carried") else 1
+		var lies: bool = (body.sleeping or body.freeze) and not body.get(&"carried")
+		if body is Prop:
+			if lies or not on: stirs.remove(body)
+			else: stirs.add(body)
+		var want: int = b[0] if on and lies else 1
 		if b[1] == want: continue
 		b[1] = want
 		paint(body, want)
@@ -275,6 +292,7 @@ func _set_on(yes: bool) -> void:
 	_asked = [Vector3.ZERO, Vector3.ZERO]
 	_row = [-1, -1]
 	if not yes and World.light:
+		stirs.clear()
 		for l: DirectionalLight3D in [World.light.sun, World.light.moon]: l.shadow_caster_mask = EVERYTHING
 		for id: StringName in World.light.lamps: World.light.lamps[id].light.shadow_caster_mask |= ROOMS | FAR
 
@@ -283,6 +301,7 @@ func _set_on(yes: bool) -> void:
 func _process(_delta: float) -> void:
 	_let_go()
 	_look_after(12)
+	if on and World.light: stirs.step()
 	if not on or World.light == null: return
 	_ask_lamp()
 	_ask(0, World.light.sun)
