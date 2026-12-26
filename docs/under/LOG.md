@@ -1,3 +1,5 @@
 # The Under: diary, newest first
 
+**26 December, 13:25, lead.** Wave one (T1 spire, T3 cliffs and scale, T4 records, T5 sneeze) is accepted. All four together: three visits without a rescue, no node left over, everything asleep in the house (`t_under_all --only=clean`). Pictures `shots/under/all_*.jpg`: the book tower in the light is the landmark that the plan wanted. Faults seen: the arrival looks at the cushion (order R1), the top of the bookcase is a bare board of pinkish wood without dust. On a full second computer the same test ran into its limit of 200 s, alone it needs 32 s: start few parts at once. Tests on this computer read the live folder with half-written files of others, so measure from a copy: `W=$(bash tools/copy.sh)`, then `bash "$W/tools/gd.sh" ..`.
+
 **26 December, 11:52, lead.** T0a (ways) and T0b (world) are accepted. The house is as before after a visit (125 values), the hall passes for a photograph, the coat is the slate gray of the living room (`shots/under/coat.jpg`). The finished program plays the way in, 8 of 8. T1, T3, T4 and T5 have begun. Not measured yet: speed of the final hall at 2560 x 1440 (command in STATE of T0b).
