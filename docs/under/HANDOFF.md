@@ -1,4 +1,4 @@
-# The Under: handoff of the lead, 26 December 2026, 11:15
+# The Under: handoff of the lead, 26 December 2026, 12:45
 
 The root `HANDOFF.md`, `docs/LOG.md` and `docs/TASKS.md` hold open changes of the user's Codex chats. Do not write there. This file is the handoff of the Under.
 
@@ -12,8 +12,9 @@ Read as: a finished place with new events, made only of new files, started as a 
 3. After T12: play `build/Housecat-Under/Housecat.exe` once, `bash tools/under/guard.sh`, report to the user with the open question below. Then `publish-toolkit` (the skill `elite-plan-parallel-build` has a new part 12) and one lesson for the agent board about the gates.
 
 ## Current state
-- **T0a** (ways in and out) is done and proven, 26 Dec 11:08. **T0b** (sky, light, giant things) polishes: giant things, hall, light and overlook are committed (`d1c8d64`), the look gets better with each hour.
-- **Twelve builders and three spare ones wait** at the gate and begin by themselves, at most four at once. Nothing was pushed or published.
+- **The foundation is done and accepted** (T0a, T0b): ways in and out, hall, light, giant things. 134 pictures per second at 2560 x 1440. Diary of the lead: `docs/under/LOG.md`.
+- **Wave one** (T1 T3 T4 T5) began at 11:50, `gate.sh show` says who is done. The five-hour limit was at 91 percent at 12:45 and renews at 13:00: whoever is under "run" then and does not work needs "Go on from STATE in your brief."
+- Whoever is done opens the gates of the next ones by itself. Nothing was pushed or published.
 - **A program of its own**: `bash tools/under/export.sh` builds `build/Housecat-Under/Housecat.exe` from the last commit in 90 s, `bash tools/under/play.sh` plays a test in it. It has its own folder for lives, the reason stands in the brief of T12. Its very first start prepares all shaders and takes minutes, do not cut it off.
 - Two lead sessions that should wait for a handover were refused by the auto mode of the app. So the user starts each next lead.
 - The old lead session "Second cat play location" (`local_feb5e30c-135e-4ffd-a0f7-89248fc36f45`) has handed over and does nothing more.
@@ -26,7 +27,7 @@ Read as: a finished place with new events, made only of new files, started as a 
 | Task | Session | Waits for |
 |---|---|---|
 | T0a ways in and out | `local_461a3008-2ba3-44a5-80bc-87be24f78313` | done |
-| T0b sky, light, giant things | `local_b60e81bb-9a79-4b26-96ef-eb01815a65bc` | runs |
+| T0b sky, light, giant things | `local_b60e81bb-9a79-4b26-96ef-eb01815a65bc` | done |
 | T1 spire and bridge | `local_dc35af83-d447-4596-990c-277110993f04` | T0a T0b |
 | T3 cliffs and scale | `local_bdbc468c-ffa5-4b75-aee3-ecd298864dbb` | T0a T0b |
 | T4 records | `local_cdc984be-8f4b-47cf-9bc6-0dac74eba275` | T0a T0b |
