@@ -81,12 +81,12 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"light_bulb_box":
 			if o.get("sundry") == "bulb": _carton(k, s, true)
 			else: _light_bulb_box(k, s, m)
-		&"tape": _tape(k, s, m)
+		&"tape": _tape(k, s, c)
 		&"sticky_notes": _sticky_notes(k, s, c)
 		&"calculator": _calculator(k, s, c)
 		&"stapler": _stapler(k, s, c)
 		&"pen_cup": _pen_cup(k, s, c, clampi(int(o.get("count", 7)), 5, 7))
-		&"scissors_case": _scissors_case(k, s, m)
+		&"scissors_case": _scissors_case(k, s, c)
 		&"tin_can":
 			match o.get("sundry"):
 				"polish": _household_tin(k, s, false)
@@ -416,12 +416,75 @@ static func _light_bulb_box(k: Kit, s: Vector3, m: Material) -> void:
 	k.sphere(Vector3(0.18, 0.13, 0.005), _at(s, 0, 0.31, -0.508), m, 12)
 	_box(k, s, Vector3(0.14, 0.09, 0.01), Vector3(0, 0.17, -0.508), m)
 
-static func _tape(k: Kit, s: Vector3, m: Material) -> void:
-	k.lathe([[0.32, 0], [0.5, 0], [0.5, 1], [0.32, 1], [0.32, 0]], _at(s), m, 0.0, 24)
-	k.tint = Color(0.8, 0.73, 0.58)
-	k.lathe([[0.30, 0], [0.32, 0], [0.32, 1], [0.30, 1], [0.30, 0]], _at(s), m, 0.0, 24)
-	k.tint = Color(0.92, 0.88, 0.74)
-	k.lathe([[0.45, 1], [0.454, 1]], _at(s), m, 0.0, 24)
+static func _tape(k: Kit, s: Vector3, c: Color) -> void:
+	var board := Mats.of("cardboard")
+	var film := Mats.of("gloss")
+	var lining := ShaderMaterial.new()
+	lining.shader = preload("res://shaders/house/tape.gdshader")
+	lining.set_shader_parameter("part", 0)
+	var wound := ShaderMaterial.new()
+	wound.shader = lining.shader
+	wound.set_shader_parameter("part", 1)
+	var was := k.frame
+	var shift := k.shift
+	k.frame = was * Transform3D(Basis.from_scale(s / Vector3(0.055, 0.020, 0.055)), Vector3.ZERO)
+	# The printed liner rolls over a laminated board core, a hair proud of
+	# the film on both sides. Keep the bore open through to the desktop.
+	const SIDES := 48
+	k.shift = false
+	k.sheet(SIDES, 1, func(u: float, v: float) -> Vector3:
+		var a := TAU * (u + 5.0 / SIDES)
+		return Vector3(0.013 * cos(a), 0.0198 - v * 0.0196, 0.013 * sin(a)),
+		Kit.HERE, lining)
+	k.shift = shift
+	k.tint = Color("eee5c8")
+	k.lathe([[0.013, 0.0002], [0.01312, 0.00002], [0.01343, 0],
+		[0.01368, 0.00004]], Kit.HERE, board, 0, SIDES)
+	k.lathe([[0.01368, 0.01996], [0.01343, 0.020], [0.01312, 0.01998],
+		[0.013, 0.0198]], Kit.HERE, board, 0, SIDES)
+	k.tint = Color("ac8054")
+	k.lathe([[0.01368, 0.00004], [0.01428, 0.00004], [0.01439, 0.00012],
+		[0.01448, 0.00004], [0.01489, 0.00004], [0.015, 0.00019]], Kit.HERE, board, 0, SIDES)
+	k.lathe([[0.015, 0.01981], [0.01489, 0.01996], [0.01448, 0.01996],
+		[0.01439, 0.01988], [0.01428, 0.01996], [0.01368, 0.01996]], Kit.HERE, board, 0, SIDES)
+	# The thumb has pressed the last turns in under the folded start.
+	# Both sawn faces and the barrel share their exact edge samples.
+	var radius := func(a: float) -> float:
+		return 0.0275 - 0.00096 * smoothstep(0.32, 0.73, a) * (1 - smoothstep(1.16, 1.55, a))
+	k.tint = Color.WHITE
+	k.shift = false
+	for top: bool in [false, true]:
+		k.sheet(SIDES, 1, func(u: float, v: float) -> Vector3:
+			var a := TAU * (1.0 - u if top else u)
+			var r := lerpf(0.015, radius.call(a) - 0.00018, v)
+			return Vector3(cos(a) * r, 0.01981 if top else 0.00019, sin(a) * r),
+			Kit.HERE, wound)
+	k.shift = shift
+	k.tint = c.lerp(Color("f4b85a"), 0.68)
+	k.sheet(SIDES, 5, func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var j := roundi(v * 5)
+		var y: float = [0.00019, 0.00026, 0.00045, 0.01955, 0.01974, 0.01981][j]
+		var cut: float = [0.00018, 0.000043, 0, 0, 0.000043, 0.00018][j]
+		var r: float = radius.call(a) - cut
+		return Vector3(r * cos(a), y, r * sin(a)), Kit.HERE, film, Vector2(0.172, 0.020))
+	# The doubled strip stands away at the torn, finely serrated end.
+	# Register the adhered part to the barrel facets so it cannot disappear
+	# into the outer turn midway along its length.
+	var fold: Array[Vector2] = [Vector2(5 * TAU / SIDES, -0.00004), Vector2(6 * TAU / SIDES, 0.000105),
+		Vector2(7 * TAU / SIDES, 0.000125), Vector2(8 * TAU / SIDES, 0.00016), Vector2(1.097, 0.00021),
+		Vector2(1.104, 0.00034), Vector2(1.102, 0.00050), Vector2(1.092, 0.00062),
+		Vector2(0.99, 0.00063), Vector2(0.90, 0.00067), Vector2(0.81, 0.00079)]
+	k.tint = Color("ffe1a2")
+	k.sheet(fold.size() - 1, 18, func(u: float, v: float) -> Vector3:
+		var p := fold[roundi(u * (fold.size() - 1))]
+		var a := p.x + (v - 0.5) * 0.036 * smoothstep(0.3, 0.5, u)
+		if u > 0.99:
+			a += 0.020 * (roundi(18 * v) % 2) + 0.045 * v
+		var r: float = radius.call(a) + p.y
+		return Vector3(r * cos(a), 0.00032 + 0.01936 * v, r * sin(a)),
+		Kit.HERE, film, Vector2(0.022, 0.01936), 0.000092)
+	k.frame = was
 
 ## One print surface per object. Keep both ends of U inside the requested
 ## legend tile even when the mesh stores the coordinates at half precision.
@@ -726,16 +789,199 @@ static func _pen_cup(k: Kit, s: Vector3, c: Color, count: int) -> void:
 				[0.79, 0.897]], 0.53, pen, plastic if marker else metal, 0.004)
 	k.frame = was
 
-static func _scissors_case(k: Kit, s: Vector3, m: Material) -> void:
-	k.extrude([[-0.5, -0.5], [0.5, -0.5], [0.46, -0.1], [0.10, 0.5], [-0.10, 0.5], [-0.46, -0.1]], 1, _at(s, 0, 0.5, 0) * Kit.put(0, 0, 0, 0, -90), m, 0.01)
-	k.tint = Color(0.85, 0.74, 0.52)
-	for i in 12:
-		var z := -0.46 + i * 0.081
-		var x := 0.43 * (0.5 + z) + 0.03
-		for side: float in [-1, 1]:
-			_box(k, s, Vector3(0.018, 0.02, 0.022), Vector3(side * x, 0.98, z), m)
-	k.tint = Color(0.26, 0.22, 0.18)
-	_box(k, s, Vector3(0.7, 0.01, 0.025), Vector3(0, 1, 0.30), m)
+## Each stitch enters the leather at both ends. Work along one straight
+## length of seam at a time to keep the thread against the cut pattern.
+static func _saddle(k: Kit, a: Vector3, b: Vector3, up: Vector3, thread: Material) -> void:
+	var count := maxi(1, roundi(a.distance_to(b) / 0.005))
+	var step := (b - a) / count
+	var w := step.normalized().cross(up) * 0.00054
+	for i in count:
+		var mid := a + step * (i + 0.5) + up * 0.00031
+		var left := mid - step * 0.426 - up * 0.00036 - w * 0.38
+		var right := mid + step * 0.426 - up * 0.00036 + w * 0.38
+		k.quad(left - w * 0.41, mid - w, mid + w, left + w * 0.41, thread)
+		k.quad(mid - w, right - w * 0.41, right + w * 0.41, mid + w, thread)
+
+
+static func _scissors_case(k: Kit, s: Vector3, c: Color) -> void:
+	var leather := Mats.of("leather")
+	var thread := Mats.of("linen")
+	var brass := Mats.of("brass")
+	var was := k.frame
+	k.frame = was * Transform3D(Basis.from_scale(s / Vector3(0.09, 0.045, 0.20)), Vector3.ZERO)
+	# Half-width, crown and station on the cut pattern. The moulded cover
+	# and flat back share a continuous welt, with the opening at the bows.
+	var rows: Array[Vector3] = [
+		Vector3(0.0065, 0.0079, -0.0995), Vector3(0.0096, 0.0084, -0.0984),
+		Vector3(0.0116, 0.0097, -0.0956), Vector3(0.0132, 0.0118, -0.089),
+		Vector3(0.0172, 0.0147, -0.071), Vector3(0.022, 0.0173, -0.052),
+		Vector3(0.031, 0.023, -0.020), Vector3(0.0376, 0.0277, -0.001),
+		Vector3(0.0423, 0.031, 0.014), Vector3(0.044, 0.0327, 0.027),
+		Vector3(0.0442, 0.033, 0.035)]
+	var side := PackedVector2Array()
+	for p in rows:
+		side.append(Vector2(p.x, p.z))
+	side.append_array(PackedVector2Array([Vector2(0.0442, 0.075), Vector2(0.043, 0.085),
+		Vector2(0.040, 0.091), Vector2(0.035, 0.095), Vector2(0.027, 0.097),
+		Vector2(0.014, 0.098)]))
+	var cut: Array = []
+	for p in side:
+		cut.append(p)
+	for i in range(side.size() - 1, -1, -1):
+		cut.append(Vector2(-side[i].x, side[i].y))
+	k.tint = c.darkened(0.092)
+	k.extrude(cut, 0.0046, Kit.put(0, 0.0023, 0, 0, 90), leather, 0.00054)
+	# Polished edge cord between the two leather layers.
+	k.tint = Color("42221a")
+	k.sheet(cut.size(), 5, func(u: float, v: float) -> Vector3:
+		var j := roundi(u * cut.size()) % cut.size()
+		var p: Vector2 = cut[j]
+		var d: Vector2 = (cut[(j + 1) % cut.size()] - cut[j - 1]).normalized()
+		var radial := Vector3(d.y, 0, -d.x) * cos(TAU * v) + Vector3.UP * sin(TAU * v)
+		return Vector3(p.x, 0.0033, p.y) + radial * 0.00082,
+		Kit.HERE, leather, Vector2(0.48, 0.005))
+
+	var cover := func(section: int, row: int) -> Vector3:
+		var p := rows[row]
+		var w := p.x - 0.0053
+		var j := absi(section)
+		var x: float = [0, w * 0.41, w * 0.72, w * 0.88, w * 0.96, w * 0.994,
+			w, p.x - 0.0009, p.x - 0.0002, p.x - 0.0002][j]
+		var h: float = [1, 1, 0.865, 0.63, 0.26, 0.048, 0, 0, 0, 0][j]
+		var y := lerpf(0.0073, p.y, h)
+		if j == 8: y = 0.00666
+		if j == 9: y = 0.00404
+		return Vector3(signi(section) * x, y, p.z)
+	k.tint = c.lightened(0.074)
+	k.sheet(18, rows.size() - 1, func(u: float, v: float) -> Vector3:
+		return cover.call(roundi(u * 18) - 9, roundi(v * (rows.size() - 1))),
+		Kit.HERE, leather, Vector2(0.108, 0.135))
+	k.tint = c
+	k.sheet(16, 1, func(u: float, v: float) -> Vector3:
+		var p: Vector3 = cover.call(roundi(u * 16) - 8, 0)
+		p.y = lerpf(0.004, p.y, v)
+		return p, Kit.HERE, leather, Vector2(0.013, 0.004))
+	# Turn the lip back over a dark throat. The shanks enter through it.
+	k.tint = c.lightened(0.13)
+	k.sheet(16, 3, func(u: float, v: float) -> Vector3:
+		var p: Vector3 = cover.call(roundi(u * 16) - 8, rows.size() - 1)
+		var bend := sin(v * PI)
+		p.z += 0.0012 * bend
+		p.y -= v * minf(0.00265, p.y - 0.004)
+		return p, Kit.HERE, leather, Vector2(0.103, 0.0046))
+	k.tint = Color("211713")
+	k.sheet(16, 2, func(u: float, v: float) -> Vector3:
+		var p: Vector3 = cover.call(roundi(u * 16) - 8, rows.size() - 1)
+		p.y = lerpf(maxf(0.004, p.y - 0.00265), 0.004, maxf(0, 2 * v - 1))
+		p.z -= minf(2 * v, 1) * 0.0038
+		return p, Kit.HERE, leather, Vector2(0.092, 0.029))
+	k.tint = Color("dca971")
+	for edge: float in [-1, 1]:
+		for i in range(2, rows.size()):
+			var a := rows[i - 1]
+			var b := rows[i]
+			_saddle(k, Vector3(edge * (a.x - 0.00312), 0.0073, a.z),
+				Vector3(edge * (b.x - 0.00312), 0.0073, b.z), Vector3.UP, thread)
+		_saddle(k, Vector3(edge * 0.0062, 0.0073, -0.0984),
+			Vector3(edge * 0.0025, 0.0073, -0.0992), Vector3.UP, thread)
+	# Blind-tooled winter sprig on the flat portion of the crown.
+	var crown := k.frame
+	var slope := rows[6] - rows[5]
+	k.frame = crown * Kit.put(0, rows[5].y + 0.00010, rows[5].z, 0,
+		-rad_to_deg(atan2(slope.y, slope.z)))
+	k.tint = c.darkened(0.23)
+	k.quad(Vector3(-0.00034, 0, 0.002), Vector3(0.00034, 0, 0.002),
+		Vector3(0.00034, 0, 0.030), Vector3(-0.00034, 0, 0.030), leather)
+	for i in 4:
+		for edge: float in [-1, 1]:
+			var z := 0.009 + 0.0064 * i + edge * 0.00072
+			var x := edge * (0.0044 + i * 0.00068)
+			var tip := Vector3(x, 0.00014, z - 0.0061)
+			var base := Vector3(0, 0.00013, z)
+			var mid := base.lerp(tip, 0.5)
+			var cross := Vector3(0.00135, 0, x * 0.215)
+			k.tint = c.darkened(0.19)
+			k.quad(tip, mid + cross, base, mid - cross, leather)
+			k.tint = c.lightened(0.185)
+			k.quad(tip, mid + cross * 1.34, base, mid + cross, leather)
+	k.frame = crown
+
+	# A suede pad supports both forged bows. The larger bow takes two
+	# fingers and the retaining strap passes over their inner rails.
+	k.tint = c.darkened(0.29)
+	k.extrude([[-0.029, 0.032], [0.029, 0.032], [0.0385, 0.047], [0.0385, 0.076],
+		[0.032, 0.089], [0.020, 0.093], [-0.020, 0.093], [-0.032, 0.089],
+		[-0.0385, 0.076], [-0.0385, 0.047]], 0.0133, Kit.put(0, 0.011, 0, 0, 90),
+		leather, 0.0035)
+	k.tint = Color("f8dfb1")
+	for edge: float in [-1.0, 1.0]:
+		var reach := 0.024 if edge < 0 else 0.0195
+		var center := 0.087 - reach
+		k.sheet(20, 8, func(u: float, v: float) -> Vector3:
+			var a := TAU * u
+			var out := Vector3(reach * sin(a), 0, 0.0148 * cos(a)).normalized()
+			var ring := Vector3(0.020 * edge + 0.0148 * sin(a), 0.0218, center + reach * cos(a))
+			return ring + 0.00438 * (out * cos(TAU * v) - Vector3.UP * sin(TAU * v)),
+			Kit.HERE, brass, Vector2(0.13, 0.0275))
+		k.tube([Vector3(0.007 * edge, 0.021, 0.030), Vector3(0.0116 * edge, 0.0214, 0.038),
+			Vector3(0.0165 * edge, 0.0218, center - reach + 0.001)],
+			[0.0033, 0.00372, 0.0042], Kit.HERE, brass, false, 0, 7)
+	_case_strap(k, c, leather, brass, thread)
+	k.frame = was
+
+
+static func _case_strap(k: Kit, c: Color, leather: Material, brass: Material, thread: Material) -> void:
+	# Half-width, height and depth on the outside of the bent strap.
+	var flap: Array[Vector3] = [
+		Vector3(0.0036, 0.03194, 0.0008), Vector3(0.0088, 0.03235, 0.0025),
+		Vector3(0.0128, 0.0332, 0.006), Vector3(0.0148, 0.03483, 0.014),
+		Vector3(0.0148, 0.03652, 0.027), Vector3(0.0141, 0.03686, 0.0355),
+		Vector3(0.0132, 0.03464, 0.044), Vector3(0.0128, 0.0306, 0.058),
+		Vector3(0.0128, 0.03002, 0.068), Vector3(0.0128, 0.03052, 0.080),
+		Vector3(0.0128, 0.0302, 0.090), Vector3(0.0128, 0.0285, 0.0956),
+		Vector3(0.0128, 0.0243, 0.0988), Vector3(0.0128, 0.0198, 0.100),
+		Vector3(0.0128, 0.0094, 0.0995), Vector3(0.0128, 0.0034, 0.0968)]
+	var outer: Array[Vector3] = []
+	var normals: Array[Vector3] = []
+	for j in flap.size():
+		var d := flap[mini(j + 1, flap.size() - 1)] - flap[maxi(j - 1, 0)]
+		outer.append(Vector3(0, flap[j].y, flap[j].z))
+		normals.append(Vector3(0, d.z, -d.y).normalized())
+	k.tint = c.lightened(0.14)
+	k.sheet(1, flap.size() - 1, func(u: float, v: float) -> Vector3:
+		var j := roundi(v * (flap.size() - 1))
+		return outer[j] + Vector3.RIGHT * ((2 * u - 1) * (flap[j].x - 0.00065)),
+		Kit.HERE, leather, Vector2(0.028, 0.121))
+	k.tint = c.darkened(0.10)
+	k.sheet(7, flap.size() - 1, func(u: float, v: float) -> Vector3:
+		var j := roundi(v * (flap.size() - 1))
+		var w := flap[j].x
+		var a := w - 0.00065
+		var h := roundi(7 * u)
+		var x: float = [a, w, w, a, -a, -w, -w, -a][h]
+		var y: float = [0, 0.00064, 0.00332, 0.004, 0.004, 0.00332, 0.00064, 0][h]
+		return outer[j] + Vector3.RIGHT * x - normals[j] * y,
+		Kit.HERE, leather, Vector2(0.036, 0.121))
+	k.quad(outer[0] - Vector3.RIGHT * 0.0036 - normals[0] * 0.004,
+		outer[0] + Vector3.RIGHT * 0.0036 - normals[0] * 0.004,
+		outer[0] + Vector3.RIGHT * 0.0036, outer[0] - Vector3.RIGHT * 0.0036, leather)
+	k.tint = Color("f3c18c")
+	for edge: float in [-1, 1]:
+		for j in range(1, flap.size()):
+			var a := outer[j - 1] + Vector3.RIGHT * ((flap[j - 1].x - 0.00246) * edge)
+			var b := outer[j] + Vector3.RIGHT * ((flap[j].x - 0.00246) * edge)
+			_saddle(k, a, b, normals[j].lerp(normals[j - 1], 0.5).normalized(), thread)
+	# A dark compressed seat, rolled bezel and inset domed snap.
+	var latch := Kit.put(0, 0.0351, 0.0165, 0, -7.4)
+	k.tint = c.darkened(0.32)
+	k.lathe([[0.0104, -0.001], [0.0104, 0.00055], [0.00968, 0.0011],
+		[0.0077, 0.0011]], latch, leather, 0, 20)
+	k.tint = Color("e8c692")
+	k.lathe([[0.008, 0.0005], [0.00917, 0.0014], [0.00917, 0.00294],
+		[0.0088, 0.0035], [0.0075, 0.0035], [0.0072, 0.00298]], latch, brass, 0, 20)
+	k.tint = Color("fff1c8")
+	k.lathe([[0.0072, 0.00298], [0.00694, 0.00406], [0.0064, 0.00506],
+		[0.00523, 0.00598], [0.0035, 0.00672], [0, 0.0071]], latch, brass, 0, 20)
 
 static func _tin_can(k: Kit, s: Vector3, m: Material) -> void:
 	var metal := Mats.of("brushed_metal")

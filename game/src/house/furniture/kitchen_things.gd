@@ -79,13 +79,13 @@ static func list() -> void:
 	put.call(&"picture_frame", -6.32, s[4], -1.17, 8, {"picture": "robin and the cat"})
 	put.call(&"vase", -6.02, s[4], -1.20, 0, {"color": Color(0.80, 0.50, 0.36), "holds": "dry flowers"})
 	put.call(&"plant_pot", -5.83, s[4], -1.20, 0, {"plant": "fern", "size": 0.06})
-	put.call(&"toy_mouse", -6.38, s[2], -1.24, 60)
+	put.call(&"toy_mouse", -6.38, s[2], -1.24, 60, {"coat": Color("b5805d")})
 	# --- on the refrigerator, and in it
 	put.call(&"cereal_box", -1.93, 1.80, -3.17, 75)
 	put.call(&"bottle", -1.90, 1.80, -2.78, 0, {"color": Color(0.36, 0.10, 0.10)})
 	put.call(&"bowl", -2.10, 1.80, -2.80, 0, {"color": Color(0.55, 0.66, 0.70), "size": 0.10})
 	# --- floor
 	put.call(&"ball", -5.42, 0.0, -3.30, 0, {"title": "ball with a bell"})
-	put.call(&"hair_tie", -3.36, 0.0, -4.30, 0)
+	put.call(&"hair_tie", -3.278, 0.0, -4.30, 0, {"braid": Color("933650")})
 	put.call(&"toy_mouse", -4.46, 0.0, -1.92, 130)
 	put.call(&"spring", -2.62, 0.0, -2.35, 20)

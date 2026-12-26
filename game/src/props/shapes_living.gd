@@ -17,19 +17,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 				return true
 			LivingBooks.book(k, Kit.put(-s.x * 0.5, s.y * 0.5, 0, 90) * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5), Vector3(s.z * 0.5, 0, 0)), Vector3(s.y, s.z, s.x), c)
 		&"remote": _remote(k)
-		&"yarn_ball":
-			var n := RandomNumberGenerator.new()
-			n.seed = 4
-			var wool := Mats.of("cotton", c)
-			k.sphere(0.036, Vector3(0, 0.038, 0), wool, 20)
-			for i in 26:
-				var axis := Vector3(n.randf_range(-1, 1), n.randf_range(-1, 1), n.randf_range(-1, 1)).normalized()
-				var a := axis.cross(Vector3.UP).normalized()
-				var b := axis.cross(a)
-				var ring := []
-				for j in 25: ring.append(Vector3(0, 0.038, 0) + (a * cos(TAU * j / 24.0) + b * sin(TAU * j / 24.0)) * 0.0372 + axis * n.randf_range(-0.004, 0.004))
-				k.tube(ring, 0.0015, Kit.HERE, wool, false, 0, 5)
-			k.tube([Vector3(0.03, 0.01, 0.02), Vector3(0.056, 0.0016, 0.036), Vector3(0.082, 0.0016, 0.018), Vector3(0.105, 0.0016, 0.036)], 0.0015, Kit.HERE, wool, true, 1, 5)
+		&"yarn_ball": _yarn(k, c)
 		&"slipper": _slipper(k, c, o)
 		&"sock": _sock(k, c, o)
 		&"headphones": _headphones(k, o.get("hanging", false))
@@ -44,16 +32,262 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 			k.lathe([[0.095, 0.0034], [0.0, 0.0034]], Kit.HERE, Mats.of("paper", Color(0.93, 0.86, 0.68)), 0.0, 40)
 			k.lathe([[0.050, 0.0036], [0.0, 0.0036]], Kit.put(0.03, 0, 0.03), Mats.of("paper", Color(0.16, 0.26, 0.30)), 0.0, 40)
 		&"controller": _controller(k)
-		&"dice":
-			k.box(Vector3.ONE * 0.016, Vector3(0, 0.008, 0), Mats.of("gloss", Color(0.95, 0.94, 0.90)), 0.0022)
-			for q: Vector2 in [Vector2(-1, -1), Vector2(1, 1), Vector2.ZERO]: k.sphere(Vector3(0.0014, 0.0004, 0.0014), Vector3(q.x * 0.0042, 0.016, q.y * 0.0042), Mats.plain(Color(0.05, 0.05, 0.05)), 6)
+		&"dice": _dice(k, o.get("show_six", false))
 		&"alarm_clock": _travel_clock(k, o.get("size") is Vector3 and o.size.y < 0.10)
-		&"feather":
-			k.tint = Color(0.92, 0.90, 0.86)
-			k.sheet(8, 12, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.038 * sin(PI * pow(v * 0.92 + 0.06, 0.8)), 0.003 + 0.018 * v * v + 0.004 * absf(u - 0.5) * 2.0, 0.07 - v * 0.16), Kit.HERE, Mats.of("cotton"), Vector2(0.04, 0.16), 0.0006)
-			k.tint = Color.WHITE
+		&"feather": _feather(k)
 		_: return false
 	return true
+
+
+## Each face owns its four half-round edges and four corner patches.
+## The adjoining faces meet on the same spherical normal all the way around.
+static func _die_edge(k: Kit, at: Transform3D, ivory: Material) -> void:
+	var half := 0.00585
+	var bevel := 0.008 - half
+	var patch := func(u: float, v: float) -> Vector3:
+		var x := -half if u < 1.0 else half
+		var d := Vector3(minf(u * 4.0 / 3.0 - 1.0, 0.0), 1, v)
+		return Vector3(x, half, half) + d.normalized() * bevel
+	k._grid(4, 3, patch, at, ivory, Vector2.ZERO, Vector2(0.014, 0.002), false)
+	var buf: Kit.Buf = k._bufs[ivory]
+	var normal_matrix := at.basis.inverse().transposed()
+	for i in 20:
+		var d := Vector3(minf(float(i % 5) / 3.0 - 1.0, 0.0), 1, floorf(i * 0.2) / 3.0)
+		buf.n[buf.n.size() - 20 + i] = (normal_matrix * d).normalized()
+
+
+static func _die_face(k: Kit, at: Transform3D, count: int) -> void:
+	var ivory := _finish(k, &"gloss", Color(0.95, 0.94, 0.90))
+	for i in 4: _die_edge(k, at * Kit.put(0, 0, 0, i * 90), ivory)
+	var h := 0.00195
+	for x in range(-1, 2):
+		for z in range(-1, 2):
+			var p := Vector3(x * h * 2.0, 0.008, z * h * 2.0)
+			var marked := (x == 0 and z == 0 and count % 2 == 1) or (x != 0 and (count == 6 or (z != 0 and (count >= 4 or (count >= 2 and x == z)))))
+			if not marked:
+				k.quad(p + Vector3(-h, 0, -h), p + Vector3(h, 0, -h), p + Vector3(h, 0, h), p + Vector3(-h, 0, h), ivory)
+				continue
+			# The ivory goes down into each pip. The lacquer starts below that rolled lip.
+			var recess := func(u: float, v: float) -> Vector3:
+				var radial := Vector3(cos(TAU * u), 0, sin(TAU * u))
+				var r := h / maxf(absf(radial.x), absf(radial.z))
+				if v > 0.0: r = 0.00143 if v < 1.0 else 0.001235
+				return p + radial * r - Vector3.UP * (0.00013 if v == 1.0 else 0.0)
+			k._grid(16, 2, recess, at, ivory, Vector2.ZERO, Vector2(0.009, 0.001), false)
+			k.lathe([[0.001235, -0.00013], [0.00081, -0.00031], [0, -0.00041]], p, _finish(k, &"gloss", Color(0.048, 0.052, 0.067)), 0.0, 16)
+			k.tint = Color(0.95, 0.94, 0.90)
+
+
+static func _dice(k: Kit, show_six: bool) -> void:
+	var saved := k.frame
+	# The whole die rolls a quarter turn. Opposing faces always add up to seven.
+	var middle := saved * Kit.put(0, 0.008, 0, 0, 90 if show_six else 0)
+	var poses := [Kit.put(0, 0, 0, 0, 90), Kit.put(0, 0, 0, 0, 0, -90), Transform3D.IDENTITY,
+			Kit.put(0, 0, 0, 0, 180), Kit.put(0, 0, 0, 0, 0, 90), Kit.put(0, 0, 0, 0, -90)]
+	for i in poses.size():
+		k.frame = middle * poses[i]
+		_die_face(k, k.frame, i + 1)
+	k.frame = saved
+	k.tint = Color.WHITE
+
+
+static func _fibres(product: int) -> ShaderMaterial:
+	var thread := ShaderMaterial.new()
+	thread.shader = preload("res://shaders/house/fibres.gdshader")
+	thread.set_shader_parameter(&"product", product)
+	return thread
+
+
+## Each winding crosses the one below, pressing its three strands into
+## the underlying wool. Close the outside edges underneath the core.
+static func _winding(k: Kit, thread: Material, poles: Array[Vector3], layer: int, c: Color) -> void:
+	var axis := poles[layer]
+	var a := axis.cross(Vector3.UP).normalized()
+	var b := axis.cross(a)
+	var phase := layer * 2.17
+	var ball := Vector3(0, 0.038, 0)
+	var wind := func(u: float, v: float) -> Vector3:
+		var t := TAU * v + phase
+		var side := (u - 0.5) * (0.355 + 0.013 * cos(t * 2.0 + phase))
+		side += 0.017 * sin(2.0 * t + phase)
+		var radial := (a * cos(t) + b * sin(t)) * cos(side) + axis * sin(side)
+		var cover := 0.0
+		for j in range(layer + 1, poles.size()):
+			cover = maxf(cover, 1.0 - smoothstep(0.105, 0.237, absf(radial.dot(poles[j]))))
+		var ridge := 0.5 - 0.5 * cos(u * TAU * 3)
+		var radius := 0.03750 + 0.00083 * ridge - 0.00132 * cover
+		radius += layer * 0.000047 + 0.00013 * sin(3.0 * t + u * 4.0)
+		if u == 0 or u == 1: radius = 0.03512
+		return ball + radial * radius
+	k.tint = c.lightened(0.023 * (1.0 + sin(phase))) if layer % 2 else c.darkened(0.035 * (1.0 + cos(phase)))
+	k._grid(6, 22, wind, k.frame, thread, Vector2.ZERO, Vector2(3, 0.2375), false)
+	var buf: Kit.Buf = k._bufs[thread]
+	var start := buf.n.size() - 23 * 7
+	for i in 7:
+		var finish := start + 22 * 7 + i
+		var n := (buf.n[start + i] + buf.n[finish]).normalized()
+		buf.n[start + i] = n
+		buf.n[finish] = n
+	# A few short loops lift out of the outer yarn, returning to that same winding.
+	if layer < 7: return
+	for i in 3:
+		var u := (i + 0.5) / 3.0
+		var v := (2 + i * 7 + layer % 3) / 22.0
+		var p: Vector3 = wind.call(u, v)
+		var normal := (p - ball).normalized()
+		var tangent := normal.cross(axis)
+		var arc := [p - tangent * 0.00275 - normal * 0.0011,
+			p - tangent * 0.0009 + normal * 0.00039,
+			p + tangent * 0.00104 + axis * 0.00039 + normal * 0.00059,
+			p + tangent * 0.00268 + axis * 0.00068 - normal * 0.00135]
+		k.tube(arc, 0.000115, Kit.HERE, _finish(k, &"cotton", c.lightened(0.084)), false, 0, 3)
+
+
+static func _yarn(k: Kit, c: Color) -> void:
+	var thread := _fibres(0)
+	var shifted := k.shift
+	k.shift = false
+	k.tint = c.darkened(0.16)
+	# Hide the ends of the underlying winding beneath the last turn.
+	var yaw := 0.41 if c.b > c.r else 0.0
+	k.sphere(0.03668, Kit.put(0, 0.038, 0, rad_to_deg(yaw), 90), thread, 16)
+	var buf: Kit.Buf = k._bufs[thread]
+	for i in buf.uv.size():
+		var uv := buf.uv[i]
+		buf.uv[i] = Vector2(-uv.y * 273.0, uv.x)
+		var tx := buf.t[i]
+		var side := buf.n[i].cross(Vector3(tx.x, tx.y, tx.z)).normalized()
+		buf.t[i] = Vector4(side.x, side.y, side.z, 1)
+	var poles: Array[Vector3] = [Vector3(-0.28, 0.87, 0.42), Vector3(0.15, 0.25, 0.96), Vector3(0.59, -0.74, 0.33),
+		Vector3(0.24, 0.96, -0.16), Vector3(-0.52, 0.31, 0.81), Vector3(0.57, 0.48, 0.76),
+		Vector3(0.18, -0.89, 0.41), Vector3(0.83, 0.3, -0.47), Vector3(0.94, -0.36, 0.02)]
+	var turn := Basis(Vector3.UP, yaw)
+	for i in poles.size(): poles[i] = turn * poles[i].normalized()
+	for i in poles.size(): _winding(k, thread, poles, i, c)
+	# Fit the sphere before the strand, which never enlarges the rolling radius.
+	_cloth_fit(k, Vector3(-0.038555, -0.00058, -0.038024), Vector3(0.038555, 0.076621, 0.038502))
+	var trail := [Vector3(0.019, 0.014, 0.013), Vector3(0.023, 0.012, 0.017), Vector3(0.027, 0.0095, 0.020),
+		Vector3(0.030, 0.0067, 0.024), Vector3(0.034, 0.0041, 0.028), Vector3(0.038, 0.0022, 0.031),
+		Vector3(0.043, 0.0015, 0.033), Vector3(0.049, 0.0015, 0.034), Vector3(0.055, 0.0015, 0.033),
+		Vector3(0.060, 0.0015, 0.030), Vector3(0.064, 0.0015, 0.025), Vector3(0.067, 0.0015, 0.019),
+		Vector3(0.071, 0.0015, 0.014), Vector3(0.076, 0.0015, 0.0115), Vector3(0.082, 0.0015, 0.011),
+		Vector3(0.087, 0.0015, 0.013), Vector3(0.090, 0.0015, 0.017), Vector3(0.091, 0.0015, 0.022),
+		Vector3(0.090, 0.0015, 0.027), Vector3(0.090, 0.0015, 0.031), Vector3(0.092, 0.0015, 0.034),
+		Vector3(0.096, 0.0015, 0.035), Vector3(0.100, 0.0015, 0.034), Vector3(0.103, 0.0015, 0.031)]
+	k.tint = c
+	var first := buf.v.size()
+	# Round the little hook more finely than the straight run on the boards.
+	var curl := trail.slice(0, 13)
+	for i in range(13, 22):
+		var p: Vector3 = trail[i]
+		curl.append(p.lerp(trail[i - 1], 0.25))
+		curl.append(p.lerp(trail[i + 1], 0.25))
+	curl.append_array(trail.slice(22))
+	k.tube(curl, 0.00148, Kit.HERE, thread, false, 1, 7)
+	for i in range(first, buf.uv.size()):
+		var uv := buf.uv[i]
+		buf.uv[i] = Vector2(uv.y * 3.0 / (TAU * 0.00148), uv.x)
+		var tx := buf.t[i]
+		var side := Vector3(tx.x, tx.y, tx.z).cross(buf.n[i]).normalized()
+		buf.t[i] = Vector4(side.x, side.y, side.z, -1)
+	for i in 3:
+		var tip := Vector3(0.10599 - i * 0.00047, 0.00046 + i * 0.00029, 0.0307 - i * 0.00142)
+		k.tube([trail[-1], trail[-1].lerp(tip, 0.5) + Vector3(0, 0.00027, 0), tip],
+			[0.00049, 0.00037, 0.00012], Kit.HERE, _finish(k, &"cotton", c), false, 0, 4)
+	k.tint = Color.WHITE
+	k.shift = shifted
+
+
+static func _quill(t: float) -> Vector3:
+	return Vector3(0.004 * sin(PI * t) - 0.005 * t * t, 0.0042 + 0.0199 * t * t, 0.07 - 0.16 * t)
+
+
+## A barb starts at v on the shaft and sweeps towards the tip. The two
+## vanes have different profiles and split in different places.
+static func _barb(s: float, u: float, v: float) -> Vector3:
+	var root := 0.134 + 0.866 * v
+	var width := (0.019 + s * 0.0024) * sin(PI * pow(v, 0.775))
+	width *= 1.0 + 0.026 * sin(v * 24.0 + s) + 0.015 * sin(v * 83.0 - s)
+	var advance := u * (1.18 - 0.18 * u) * (1.0 - pow(v, 3)) * (0.121 + 0.017 * s)
+	var p := _quill(root + advance)
+	p.x += s * u * width
+	p.y += u * width * (0.23 * u - 0.093 + s * 0.065 * cos(v * 7.0))
+	p.y += 0.00071 * u * sin(v * 17.0 + s) * (1.0 - v)
+	return p
+
+
+static func _plumage(s: float, u: float, v: float) -> Color:
+	var fair := Color(0.951, 0.921, 0.856)
+	var f := v + u * (0.024 * s - 0.089) + 0.014 * sin(9.0 * u + v * 5.0)
+	var bar := smoothstep(0.58, 0.634, f) * (1.0 - smoothstep(0.634, 0.677, f))
+	bar += smoothstep(0.719, 0.772, f) * (1.0 - smoothstep(0.806, 0.872, f))
+	var pale := 0.19 + 0.71 * smoothstep(0.02, 0.63, u)
+	var tone := fair.lerp(Color(0.73, 0.586, 0.46), 0.28 * smoothstep(0.1, 0.95, f))
+	tone = tone.lerp(Color(0.37, 0.309, 0.258), bar * pale * 0.84)
+	return tone.darkened(0.075 * (1.0 - u) + 0.037 * sin(v * 84.0))
+
+
+static func _vane(k: Kit, plume: Material, s: float, cuts: Array) -> void:
+	for j in cuts.size() - 1:
+		var a: Vector3 = cuts[j]
+		var b: Vector3 = cuts[j + 1]
+		var rows := maxi(3, roundi(46 * (b.x - a.x)))
+		var surface := func(u: float, v: float) -> Vector3:
+			var side := 1.0 - u if s > 0 else u
+			var spread := lerpf(a.x, b.x, v)
+			spread += a.y * smoothstep(a.z, 1.0, side) * pow(1.0 - v, 3)
+			spread -= b.y * smoothstep(b.z, 1.0, side) * pow(v, 3)
+			return _barb(s, side, spread)
+		k.tint = Color(0.843, 0.791, 0.714)
+		var first := (k._bufs[plume] as Kit.Buf).v.size() if k._bufs.has(plume) else 0
+		k.sheet(4, rows, surface, Kit.HERE, plume, Vector2.ONE, 0.000132)
+		var buf: Kit.Buf = k._bufs[plume]
+		for i in range(first, first + 10 * (rows + 1)):
+			var uv := buf.uv[i]
+			var u := 1.0 - uv.x if s > 0 else uv.x
+			var v := lerpf(a.x, b.x, uv.y)
+			buf.uv[i] = Vector2(u, v)
+			buf.c[i] = _plumage(s, u, v)
+			if s > 0: buf.t[i] = -buf.t[i]
+
+
+static func _feather(k: Kit) -> void:
+	var shifted := k.shift
+	k.shift = false
+	var plume := _fibres(1)
+	# Split positions, width of the cut and how far in it reaches.
+	_vane(k, plume, -1, [Vector3(0.016, 0, 0), Vector3(0.093, 0.008, 0.16), Vector3(0.171, 0.007, 0.36),
+		Vector3(0.337, 0.005, 0.68), Vector3(0.581, 0.011, 0.22), Vector3(0.628, 0.004, 0.46),
+		Vector3(0.823, 0.006, 0.33), Vector3(0.999, 0, 0)])
+	_vane(k, plume, 1, [Vector3(0.01, 0, 0), Vector3(0.087, 0.011, 0.12), Vector3(0.136, 0.006, 0.37),
+		Vector3(0.287, 0.007, 0.41), Vector3(0.422, 0.012, 0.19), Vector3(0.704, 0.006, 0.45),
+		Vector3(0.765, 0.003, 0.68), Vector3(0.999, 0, 0)])
+	var points := []
+	var radii := []
+	for i in 21:
+		var t := float(i) / 20.0
+		points.append(_quill(t))
+		radii.append(0.00012 + 0.00102 * pow(1.0 - t, 1.20))
+	k.tube(points, radii, Kit.HERE, _finish(k, &"gloss", Color(0.83, 0.72, 0.535)), false, 1, 8)
+	# Down at the root fans out in wisps of different lengths.
+	for s: float in [-1.0, 1.0]:
+		for i in 9:
+			var phase := i * 1.81 + s
+			var base := 0.095 + 0.0094 * i
+			var breadth := 0.0062 + 0.00062 * i + 0.0024 * sin(phase)
+			var wisp := func(u: float, v: float) -> Vector3:
+				var t := base + u * (0.115 + 0.041 * cos(phase))
+				var q := _quill(t)
+				q.x += s * u * breadth * (1.4 - 0.4 * u)
+				q.y += u * (0.00194 + 0.0013 * sin(phase) + 0.00118 * sin(6.0 * u + i))
+				q.z += (v - 0.5) * (0.00013 + 0.00152 * sin(PI * (0.13 + 0.87 * u)))
+				return q
+			k.tint = Color(0.931, 0.898, 0.839).darkened(0.057 * sin(phase))
+			for flip: bool in [false, true]:
+				k._grid(6, 1, wisp, k.frame, plume, Vector2(0, base), Vector2(1.0, 0.005), flip)
+	k.shift = shifted
+	k.tint = Color.WHITE
+	_cloth_fit(k, Vector3(-0.018956, 0.003, -0.09), Vector3(0.018956, 0.025133, 0.070006))
 
 
 ## One print surface per prop. The integer part of U selects an engraved legend,

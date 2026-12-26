@@ -181,18 +181,260 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		&"pen": preload("res://src/props/correspondence.gd").pen(k, o)
 		&"phone": preload("res://src/props/correspondence.gd").phone(k, o)
 		&"toy_mouse":
-			k.sphere(Vector3(0.019, 0.016, 0.034), Vector3(0, 0.016, 0), P.m(k, &"terry", Color(0.45, 0.45, 0.47)), 16)
-			for s: float in [-1.0, 1.0]: k.sphere(Vector3(0.009, 0.009, 0.002), Vector3(s * 0.012, 0.030, -0.018), P.m(k, &"terry", Color(0.80, 0.55, 0.55)), 10)
-			k.tube([Vector3(0, 0.010, 0.032), Vector3(0.014, 0.004, 0.055), Vector3(-0.008, 0.003, 0.085), Vector3(0.012, 0.003, 0.110)], 0.0018, H, P.m(k, &"terry", Color(0.80, 0.55, 0.55)), true, 1, 5)
+			_toy_mouse(k, o.get("coat", o.get("color", Color(0.45, 0.45, 0.47))))
+			_toy_fit(k, Vector3(-0.02056, 0, -0.034), Vector3(0.041119, 0.039, 0.145308))
 		&"ball":
-			k.sphere(0.021, Vector3(0, 0.021, 0), P.m(k, &"plastic", Color(0.86, 0.32, 0.16)), 20)
-		&"hair_tie", &"spring":
-			var ring := []
-			for i in 25: ring.append(Vector3(0.020 * cos(TAU * i / 24.0), 0.003 + (0.0 if kind == &"hair_tie" else 0.03 * i / 24.0), 0.018 * sin(TAU * i / 24.0)))
-			k.tube(ring, 0.0026, H, P.m(k, &"cotton", Color(0.25, 0.20, 0.42)), false, 0, 6)
+			_bell_ball(k, o.get("color", Color(0.86, 0.32, 0.16)))
+		&"hair_tie":
+			_hair_tie(k, o.get("braid", o.get("color", Color(0.25, 0.20, 0.42))))
+			_toy_fit(k, Vector3(-0.0226, 0.000748, -0.0206), Vector3(0.045173, 0.004503, 0.0412))
+		&"spring":
+			_toy_spring(k, o.get("color", Color(0.25, 0.20, 0.42)))
+			_toy_fit(k, Vector3(-0.022555, 0.000824, -0.020497), Vector3(0.045127, 0.034672, 0.040912))
 		_: return false
 	k.tint = Color.WHITE
 	return true
+
+
+## The two side panels meet along a tucked, hand-stitched spine. Each
+## row gives distance from centre, half width, belly and back in mm.
+static func _toy_mouse(k: Kit, colour: Color) -> void:
+	var cloth := P.m(k, &"terry", colour, 0.37)
+	var rows := [Vector4(-31.6, 1.32, 11.9, 14.6), Vector4(-29.4, 5.0, 8, 17.4),
+		Vector4(-26, 8.5, 5.8, 20.7), Vector4(-22, 11.5, 4.4, 24.0),
+		Vector4(-17, 14.2, 3.2, 26.6), Vector4(-11, 16.6, 0.62, 28.6),
+		Vector4(-5, 18.1, 0, 30.3), Vector4(2, 18.92, 0, 31.7),
+		Vector4(8, 19, 0, 32.2), Vector4(14, 18.1, 0.21, 31.2),
+		Vector4(20, 16.3, 1.28, 29.25), Vector4(25, 13.3, 2.42, 26.85),
+		Vector4(29.5, 9.5, 4.6, 23), Vector4(32, 5.65, 7.25, 19.4),
+		Vector4(33, 1.6, 10.4, 13.6)]
+	var panel := func(u: float, v: float) -> Vector3:
+		var row: Vector4 = rows[roundi(v * (rows.size() - 1))]
+		var y := lerpf(row.z, row.w, 0.5 + 0.5 * cos(TAU * u))
+		if u == 0.0 or u == 1.0: y -= 0.58
+		return Vector3(row.y * sin(TAU * u), y, row.x) * 0.001
+	k.sheet(20, rows.size() - 1, panel, Kit.HERE, cloth, Vector2(0.097, 0.073))
+	var felt: Kit.Buf = k._bufs[cloth]
+	for j in felt.v.size():
+		var column := j % 21
+		if column == 0 or column == 20: felt.c[j] = colour.darkened(0.26)
+		elif column >= 7 and column <= 13: felt.c[j] = colour.lightened(0.43)
+	# A few interrupted stitches across the tuck.
+	k.tint = Color("e4cfb0")
+	for j in range(2, 13):
+		var row: Vector4 = rows[j]
+		var h := row.w * 0.001
+		var z := row.x * 0.001
+		var rise := 0.0003 * (float(rows[j + 1].w) - float(rows[j - 1].w)) * 0.1
+		k.tube([Vector3(-0.00146, h - 0.001 - rise, z - 0.00044),
+			Vector3(-0.0009, h - 0.00024 - rise, z - 0.00034),
+			Vector3(0.00085, h - 0.00024 + rise, z + 0.00034),
+			Vector3(0.00146, h - 0.001 + rise, z + 0.00044)], 0.00029, Kit.HERE, cloth, false, 0, 4)
+	for s: float in [-1.0, 1.0]:
+		_mouse_ear(k, cloth, colour, s)
+		_mouse_face(k, cloth, colour, s)
+		for rear in [false, true]:
+			var paw := Kit.put(s * (0.0138 if rear else 0.0112), 0.00364,
+				0.016 if rear else -0.018, s * (14 if rear else -16))
+			k.tint = Color("d89489")
+			# Flatten the stuffed sole into a contact patch. Keep the
+			# visible toes and the low samples of the carry hull together.
+			var first := felt.v.size()
+			k.sphere(Vector3(0.00455, 0.00531, 0.00665), paw, cloth, 8)
+			for i in range(first, felt.v.size()):
+				var pad := felt.v[i]
+				pad.y = maxf(0.0, pad.y)
+				felt.v[i] = pad
+			k.tint = Color("97565a")
+			for toe: float in [-0.0011, 0.0011]:
+				var end := 1.0 if rear else -1.0
+				k.tube([Vector3(toe, 0.00455, end * 0.0034), Vector3(toe, 0.0036, end * 0.00495),
+					Vector3(toe, 0.00054, end * 0.00659)], [0.00016, 0.00029, 0.00014], paw, cloth, false, 0, 4)
+	k.tint = Color("a94f56")
+	k.sphere(Vector3(0.00255, 0.00212, 0.00218), Vector3(0, 0.0132, -0.03182), cloth, 10)
+	# Retain the soft S bend and reach of the tail used by the carry hull.
+	k.tint = Color("d5928b")
+	k.sphere(Vector3(0.0032, 0.0031, 0.0038), Vector3(0.0002, 0.0116, 0.032), cloth, 8)
+	var tail := [Vector3(0, 0.0104, 0.032), Vector3(0.0108, 0.0041, 0.044),
+		Vector3(0.014, 0.0026, 0.055), Vector3(0.003, 0.0021, 0.069),
+		Vector3(-0.008, 0.002, 0.085), Vector3(-0.0024, 0.0021, 0.098),
+		Vector3(0.012, 0.003, 0.110)]
+	var start := felt.v.size()
+	k.tube(tail, [0.00224, 0.00204, 0.00189, 0.0018, 0.00174, 0.0017, 0.00161], Kit.HERE, cloth, true, 2, 6)
+	for i in range(start, felt.v.size()):
+		var t := (i - start) / 7.0
+		var twist := 0.5 + 0.5 * cos(TAU * (t * 0.35 + ((i - start) % 7) / 6.0))
+		felt.c[i] = Color("c4787e").lerp(Color("edb3a5"), twist)
+
+
+static func _mouse_ear(k: Kit, cloth: Material, colour: Color, s: float) -> void:
+	var felt: Kit.Buf = k._bufs[cloth]
+	var start := felt.v.size()
+	var pink := Color("ce777b")
+	var rows := [pink, pink, Color("e79491"), Color("f2b7a7"), colour.lightened(0.36),
+		colour.lightened(0.14), colour, colour, colour]
+	# Turn the soft rim outward. The rear folds tuck into the head.
+	var mount := Kit.put(s * 0.01205, 0.0301, -0.0177, -23 * s, 96 + 4 * s)
+	k.lathe([[0, -0.00026], [0.00336, -0.00055], [0.0056, -0.00129], [0.0065, -0.00229],
+		[0.00755, -0.00246], [0.0089, -0.0011], [0.0088, 0.00075],
+		[0.0068, 0.00193], [0, 0.00236]], mount, cloth, 0.0, 16)
+	# Cut the pink fronts from flat fabric and pinch the roots inward
+	# under the stuffing. Radial mapping puckers at the centre of the cup.
+	var local := mount.inverse()
+	for i in range(start, felt.v.size()):
+		var p := local * felt.v[i]
+		var fold := maxf(0.0, p.z - 0.001)
+		felt.uv[i] = Vector2(p.x, p.z)
+		felt.c[i] = rows[floori((i - start) / 17.0)]
+		felt.v[i] = mount * (p + Vector3(-s * 0.51, 0.08, 0.16) * fold)
+
+
+static func _mouse_face(k: Kit, cloth: Material, colour: Color, s: float) -> void:
+	k.tint = colour.lightened(0.61)
+	k.sphere(Vector3(0.00394, 0.004, 0.00385), Vector3(s * 0.00316, 0.01142, -0.02819), cloth, 10)
+	var eye := Vector3(s * 0.00852, 0.01928, -0.02366)
+	k.sphere(0.00212, eye, P.m(k, &"gloss", Color("261d21")), 10)
+	k.sphere(0.00051, eye + Vector3(0.00068 * s, 0.00110, -0.00152), P.m(k, &"gloss", Color("f3e6ce")), 6)
+	k.tint = Color("633d42")
+	k.tube([Vector3(0, 0.0128, -0.0323), Vector3(s * 0.00066, 0.01049, -0.03096),
+		Vector3(s * 0.00219, 0.00989, -0.03166), Vector3(s * 0.0037, 0.01067, -0.03154)],
+		0.00026, Kit.HERE, cloth, false, 0, 5)
+	for j in 3:
+		var a := float(j - 1)
+		k.tint = Color("51414a")
+		k.tube([Vector3(s * 0.0056, 0.01157 + 0.00094 * a, -0.030),
+			Vector3(s * 0.0109, 0.0118 + 0.00188 * a, -0.03118),
+			Vector3(s * (0.0181 - 0.0014 * a * a), 0.01074 + 0.00446 * a, -0.02918)],
+			[0.00038, 0.00025, 0.00008], Kit.HERE, cloth, false, 0, 4)
+
+
+## Two injection-moulded cages, clipped together around a loose jingle.
+## The centre of the joining bead and the two poles define the roll.
+static func _bell_ball(k: Kit, colour: Color) -> void:
+	var centre := Kit.put(0, 0.021, 0)
+	var plastic := P.m(k, &"plastic", colour)
+	k.lathe([[0.01844, -0.00285], [0.0204, -0.00285], [0.02092, -0.00223], [0.021, -0.00044],
+		[0.02064, 0], [0.021, 0.00044], [0.02092, 0.00223], [0.0204, 0.00285],
+		[0.01844, 0.00285], [0.01844, -0.00285]], centre, plastic, 0.0, 28)
+	var shell: Kit.Buf = k._bufs[plastic]
+	for i in shell.v.size():
+		var row := floori(i / 29.0)
+		if row == 4: shell.c[i] = colour.darkened(0.45)
+		elif row >= 2 and row <= 6: shell.c[i] = Color("ffcc69")
+	# Round the visible edges of the ribs. The slot mouths flare slightly,
+	# then narrow at the hub. Room light can pass right through both walls.
+	var lip := [Vector2(-1, -0.42), Vector2(-0.86, 0), Vector2(0, 0), Vector2(0.86, 0),
+		Vector2(1, -0.42), Vector2(1, -1.88), Vector2(0, -1.88),
+		Vector2(-1, -1.88), Vector2(-1, -0.42)]
+	var rib := func(u: float, v: float) -> Vector3:
+		var q: Vector2 = lip[roundi(u * 8)]
+		var lat := lerpf(0.095, 1.124, v)
+		var turn := q.x * (0.335 - 0.111 * sin(PI * v)) + 0.162 * v
+		var r := (21.0 + q.y) * 0.001
+		# Rebate both ends into the wall so the ribs do not poke through
+		# the back of the bead or the inside of the cap.
+		if v == 0.0 or v == 1.0: r = 0.02044 + 0.00052 * q.y
+		return Vector3(cos(turn) * cos(lat), sin(lat), sin(turn) * cos(lat)) * r
+	for side: float in [-1.0, 1.0]:
+		var mount := centre * Transform3D(Basis.from_scale(Vector3(1, side, 1)), Vector3.ZERO)
+		k.tint = colour if side > 0 else colour.lerp(Color("c33e31"), 0.52)
+		k.lathe([[0, 0.01872], [0.0077, 0.01716], [0.01118, 0.01574],
+			[0.01125, 0.01764], [0.0092, 0.01887], [0.005, 0.02035], [0, 0.021]],
+			mount, plastic, 0.0, 24)
+		var first := shell.v.size()
+		for i in 7:
+			var yaw := (i + (0.5 if side < 0 else 0.0)) * 360.0 / 7.0
+			k.sheet(8, 6, rib, mount * Kit.put(0, 0, 0, yaw), plastic, Vector2(0.021, 0.024))
+		for i in range(first, shell.v.size()):
+			if (i - first) % 9 in [5, 6, 7]: shell.c[i] = k.tint.darkened(0.4)
+	var bell := Kit.put(0, 0.01381, 0, 12, 0, 29)
+	var bronze := P.m(k, &"brass", Color("ffec96"))
+	k.lathe([[0, -0.0116], [0.004, -0.01095], [0.008, -0.00864], [0.0106, -0.0048],
+		[0.0113, -0.00143], [0.01181, -0.0007], [0.0111, 0], [0.01181, 0.0007],
+		[0.0113, 0.0013], [0.0106, 0.0048], [0.008, 0.0086], [0.004, 0.01095], [0, 0.0116]],
+		bell, bronze, 0.0, 16)
+	var metal: Kit.Buf = k._bufs[bronze]
+	for i in range(6 * 17, 7 * 17): metal.c[i] = Color("7a3a20")
+	var loop := []
+	for j in 9:
+		var a := j * PI / 8.0
+		loop.append(Vector3(0.0028 * cos(a), 0.01074 + 0.00327 * sin(a), 0))
+	k.tube(loop, 0.00079, bell, bronze, false, 0, 5)
+	k.tint = Color("45281a")
+	for i in 4:
+		var eye := bell * Kit.put(0, 0, 0, i * 90) * Kit.put(0, 0.0055, 0.01, 0, -28)
+		k.sphere(Vector3(0.00145, 0.00145, 0.00062), eye, bronze, 6)
+
+
+## A continuous three-ply cord. A sewn binding at +X hides its return.
+static func _hair_tie(k: Kit, colour: Color) -> void:
+	var cotton := Mats.of(&"cotton", Color.WHITE, 0.52)
+	var thread := [colour, colour.lightened(0.32), colour.lightened(0.12)]
+	for i in 3:
+		k.tint = thread[i]
+		var strand := []
+		for j in 65:
+			var a := TAU * j / 64.0
+			var twist := 8.0 * a + TAU * i / 3.0
+			var pinch := 1.0 - 0.2 * smoothstep(0.978, 1.0, cos(a))
+			var spread := 0.00118 * cos(twist) * pinch
+			strand.append(Vector3((0.02 + spread) * cos(a), 0.003 + 0.00113 * sin(twist) * pinch,
+				(0.018 + spread) * sin(a)))
+		k.tube(strand, 0.00131, Kit.HERE, cotton, false, 0, 6)
+	k.tint = colour.lightened(0.16)
+	var yarn: Kit.Buf = k._bufs[cotton]
+	var first := yarn.v.size()
+	k.lathe([[0.00168, -0.00333], [0.00251, -0.00333], [0.00269, -0.00289],
+		[0.00251, -0.00254], [0.00255, -0.00216], [0.00255, 0.00216],
+		[0.00251, 0.00254], [0.00269, 0.00289], [0.00251, 0.00333],
+		[0.00168, 0.00333], [0.00168, -0.00333]], Kit.put(0.0199, 0.003, 0, 0, 90), cotton, 0.0, 10)
+	for i in range(first, yarn.v.size()):
+		if floori((i - first) / 11.0) in [2, 7]: yarn.c[i] = Color("deacc6")
+
+
+## Five turns of enamelled wire. Wind the ends flat so the bottom
+## turn has a bearing arc. Each cut end is inside a pressed ferrule.
+static func _toy_spring(k: Kit, colour: Color) -> void:
+	var wire := []
+	for i in 141:
+		var turns := i / 28.0
+		var a := turns * TAU
+		var edge := minf(turns, 5.0 - turns)
+		var rise := 0.00492 * clampf((edge - 0.56) / 0.44, 0.0, 1.0)
+		rise += 0.01018 * maxf(0, edge - 1.0) / 1.5
+		var h := rise if turns <= 2.5 else 0.0302 - rise
+		wire.append(Vector3(0.02036 * cos(a), 0.00304 + h, 0.01827 * sin(a)))
+	var enamel := P.m(k, &"gloss", colour)
+	k.tube(wire, 0.00216, Kit.HERE, enamel, false, 0, 8)
+	var coil: Kit.Buf = k._bufs[enamel]
+	for i in coil.v.size():
+		var s := clampf((coil.v[i].y - 0.002) / 0.032, 0.0, 1.0)
+		coil.c[i] = colour.lerp(Color("9770c7"), 0.35 * s)
+	for end in [0, 140]:
+		var sign_ := 1.0 if end == 0 else -1.0
+		var ferrule := Kit.put(0, 0, 0, -7.1 * sign_, 90 * sign_)
+		ferrule.origin = wire[end]
+		k.tint = colour.lightened(0.25)
+		var start := coil.v.size()
+		k.lathe([[0, -0.00171], [0.00152, -0.00158], [0.00223, -0.00082],
+			[0.0023, 0.00064], [0.00223, 0.00101], [0.0023, 0.0014],
+			[0.0023, 0.00218], [0.00205, 0.00258]], ferrule, enamel, 0.0, 10)
+		for i in range(start, coil.v.size()):
+			if floori((i - start) / 11.0) == 4: coil.c[i] = Color("ecbd88")
+
+
+## PropLooks passes a fresh Kit for a loose item. Keep its original
+## envelope before the smaller hall sizes and convex hull are derived.
+static func _toy_fit(k: Kit, low: Vector3, size: Vector3) -> void:
+	var first: Kit.Buf = k._bufs.values()[0]
+	var box := AABB(first.v[0], Vector3.ZERO)
+	for b: Kit.Buf in k._bufs.values():
+		for p: Vector3 in b.v: box = box.expand(p)
+	var gain := size / box.size
+	var move := Transform3D(Basis.from_scale(gain), low - box.position * gain)
+	for b: Kit.Buf in k._bufs.values():
+		b.v = move * b.v
+		for j in b.n.size(): b.n[j] = (b.n[j] / gain).normalized()
 
 
 ## All five covers are printed upright, with their spines at -x and

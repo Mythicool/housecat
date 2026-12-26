@@ -29,7 +29,7 @@ static func list() -> void:
 	# Right: phone and cream occupy different corners, away from the lamp base.
 	put.call(&"phone", 5.86, P.RIGHT_TOP, -0.36, -8, {"post_id": 2, "size": Vector3(0.068, 0.009, 0.13)})
 	put.call(&"hand_cream", 6.12, P.RIGHT_TOP, -0.35, 10, {"size": Vector3(0.038, 0.11, 0.026)})
-	put.call(&"hair_tie", 5.89, P.RIGHT_TOP, -0.60, 0)
+	put.call(&"hair_tie", 5.89, P.RIGHT_TOP, -0.60, 0, {"braid": Color("30746c")})
 	book.call(5.99, 0.245, -0.49, -2, "The Night Garden", Vector3(0.22, 0.03, 0.15), Color("ae783e"))
 	book.call(5.98, 0.275, -0.49, 3, "Letters Home", Vector3(0.20, 0.022, 0.14), Color("3d5269"))
 	# Dresser: a restrained row along the back leaves a broad clear landing at the front.
@@ -39,7 +39,7 @@ static func list() -> void:
 	put.call(&"bowl", 3.42, P.DRESSER_TOP, 4.70, 0, {"title": "jewellery bowl", "size": 0.105, "holds": "rings and earrings", "color": P.CREAM})
 	put.call(&"candle", 2.77, P.DRESSER_TOP, 4.49, 0, {"size": 0.055, "color": P.WOOL})
 	put.call(&"hairbrush", 3.08, P.DRESSER_TOP, 4.52, 75, {"size": Vector3(0.05, 0.026, 0.14)})
-	put.call(&"hair_tie", 3.28, P.DRESSER_TOP, 4.50, 12)
+	put.call(&"hair_tie", 3.28, P.DRESSER_TOP, 4.50, 12, {"braid": Color("933650")})
 	put.call(&"hair_tie", 3.44, P.DRESSER_TOP, 4.49, 25)
 	put.call(&"lip_balm", 2.95, P.DRESSER_TOP, 4.77, 0)
 	# Small shelf: each photo faces into the room. Books are individually pushable.
@@ -58,7 +58,7 @@ static func list() -> void:
 	put.call(&"sock", 5.65, 0.0, 3.44, -24, {"side": "left", "color": P.CREAM})
 	put.call(&"sock", 5.69, 0.0, 3.65, 18, {"side": "right", "color": P.CREAM})
 	put.call(&"hair_tie", 5.28, 0.0, 1.64, 0)
-	put.call(&"toy_mouse", 3.59, 0.0, 1.45, 80)
+	put.call(&"toy_mouse", 3.59, 0.0, 1.45, 80, {"coat": Color("be9a74")})
 	put.call(&"sock", 4.04, 0.0, 0.10, 33, {"color": P.BLUE})
 	# The open wardrobe's low shelf has shoes and a folded scarf, with a free perch beside them.
 	put.call(&"shoe", 2.85, 0.424, 3.13, 90, {"size": Vector3(0.10, 0.11, 0.26)})

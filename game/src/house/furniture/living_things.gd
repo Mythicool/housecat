@@ -46,7 +46,7 @@ static func list(place: Callable) -> void:
 	put.call(&"book", t * Kit.put(-0.42, COFFEE, -0.12, 8), {"color": Color(0.45, 0.16, 0.13), "size": Vector3(0.155, 0.030, 0.225)})
 	put.call(&"book", t * Kit.put(-0.415, COFFEE + 0.030, -0.12, -9), {"color": Color(0.14, 0.24, 0.30), "size": Vector3(0.140, 0.022, 0.205)})
 	put.call(&"dice", t * Kit.put(0.41, COFFEE, -0.235, 20))
-	put.call(&"dice", t * Kit.put(0.45, COFFEE, -0.215, 57))
+	put.call(&"dice", t * Kit.put(0.45, COFFEE, -0.215, 57), {"show_six": true})
 	put.call(&"magazine", t * Kit.put(-0.26, 0.165, 0.02, 95), {"edition": "garden", "title": "garden"})
 	# --- small table at the armchair
 	t = place.call(&"side")
@@ -114,8 +114,8 @@ static func list(place: Callable) -> void:
 	put.call(&"cushion", t * Kit.put(-0.33, SOFA + 0.154, -0.128, 22, -51, 8), {"color": Color(0.52, 0.30, 0.22), "size": 0.34, "cloth": "corduroy"})
 	put.call(&"ball", t * Kit.put(0.42, 0, 0.10), {"title": "the lost ball"})
 	put.call(&"sock", t * Kit.put(-0.20, 0, 0.22, 40), {"color": Color(0.72, 0.36, 0.22)})
-	put.call(&"hair_tie", t * Kit.put(0.05, 0, 0.30))
-	put.call(&"toy_mouse", Kit.put(-1.72, 0.018, 0.86, 140))
+	put.call(&"hair_tie", t * Kit.put(0.05, 0, 0.30), {"braid": Color("386965")})
+	put.call(&"toy_mouse", Kit.put(-1.72, 0.018, 0.86, 140), {"coat": Color("af734d")})
 	put.call(&"yarn_ball", Kit.put(-2.86, 0, 1.92), {"color": Color(0.72, 0.20, 0.16)})
 	put.call(&"feather", Kit.put(-3.35, 0, 3.30, 25))
 	t = place.call(&"armchair")
@@ -124,5 +124,10 @@ static func list(place: Callable) -> void:
 	put.call(&"cushion", t * Kit.put(0.03, 0.455 + 0.170, 0.113, 7, -56, 4), {"color": Color(0.88, 0.83, 0.74), "size": 0.36})
 	for i in 3: put.call(&"book", Kit.put(-5.40 + 0.012 * i, i * 0.034, 2.02, 30.0 + [0, 14, -7][i]), {"color": LivingBooks.INKS[[4, 7, 1][i]], "size": Vector3(0.17, 0.034, 0.235)})
 	t = place.call(&"toys")
-	for a: Array in [[&"ball", 0.05, 0.015, 0.03, 0], [&"toy_mouse", -0.05, 0.020, 0.05, 80], [&"spring", -0.06, 0.018, -0.04, 10], [&"yarn_ball", 0.045, 0.062, -0.045, 0], [&"feather", 0.0, 0.10, 0.02, 60]]:
-		put.call(a[0], t * Kit.put(a[1], a[2], a[3], a[4]), {"color": Color(0.24, 0.42, 0.52)} if a[0] == &"yarn_ball" else {})
+	# Nest all five toys on the 12 mm lining. The wool end curls back
+	# inside the rim, leaving a lane for the feather between the toys.
+	put.call(&"ball", t * Kit.put(-0.09, 0.012, 0.02))
+	put.call(&"toy_mouse", t * Kit.put(-0.026, 0.020, 0.071, 92), {"coat": Color("7791a6")})
+	put.call(&"spring", t * Kit.put(-0.068, 0.0112, -0.044, 10))
+	put.call(&"yarn_ball", t * Kit.put(0.042, 0.012, -0.055, 175), {"color": Color(0.24, 0.42, 0.52)})
+	put.call(&"feather", t * Kit.put(0.024, 0.009, 0.009, 90))

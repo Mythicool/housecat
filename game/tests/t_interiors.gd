@@ -5,6 +5,110 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"seatmouse": [Vector3(-1.916, 0.11, 0.878), Vector3(-1.72, 0.036, 0.874), 25.0],
+	"rugwhisker": [Vector3(-1.685, 0.093, 1.003), Vector3(-1.729, 0.032, 0.874), 30.0],
+	"plaitjoin": [Vector3(-3.265, 0.105, -4.242), Vector3(-3.28, 0.003, -4.3), 26.0],
+	"binbell": [Vector3(-2.677, 0.274, 2.896), Vector3(-2.681, 0.034, 2.882), 27.0],
+	"bluecurl": [Vector3(-2.592, 0.252, 2.75), Vector3(-2.583, 0.042, 2.787), 32.0],
+	"linenmouse": [Vector3(-6.537, 0.912, -1.236), Vector3(-6.365, 0.854, -1.227), 28.0],
+	"twistclose": [Vector3(-2.751, 0.081, 1.985), Vector3(-2.841, 0.053, 1.939), 21.0],
+	"tapefold": [Vector3(5.488, 0.853, -4.656), Vector3(5.418, 0.773, -4.687), 27.0],
+	"scissorbow": [Vector3(3.125, 1.359, -4.43), Vector3(3.121, 1.202, -4.476), 32.0],
+	"mousenose": [Vector3(-4.557, 0.034, -1.842), Vector3(-4.48, 0.018, -1.9), 21.0],
+	"mouseeye": [Vector3(-4.572, 0.074, -1.901), Vector3(-4.48, 0.022, -1.918), 20.0],
+	"mouseunder": [Vector3(-1.792, 0.065, 0.759), Vector3(-1.726, 0.032, 0.871), 31.0],
+	"mousepile": [Vector3(-2.685, 0.264, 2.948), Vector3(-2.64, 0.032, 2.929), 30.0],
+	"basketcoil": [Vector3(-2.477, 0.423, 2.842), Vector3(-2.595, 0.062, 2.866), 41.0],
+	"tinbell": [Vector3(-5.479, 0.134, -3.372), Vector3(-5.42, 0.023, -3.3), 21.0],
+	"tietop": [Vector3(-3.304, 0.19, -4.276), Vector3(-3.304, 0.003, -4.304), 26.0],
+	"braided": [Vector3(5.768, 0.58, -0.633), Vector3(5.891, 0.52, -0.605), 20.0],
+	"woolknot": [Vector3(-2.93, 0.117, 1.828), Vector3(-2.876, 0.05, 1.906), 17.0],
+	"longbarbs": [Vector3(-3.225, 0.183, 3.34), Vector3(-3.355, 0.011, 3.295), 32.0],
+	"firstbone": [Vector3(-0.878, 0.497, 0.989), Vector3(-0.836, 0.424, 0.956), 19.0],
+	"corelabel": [Vector3(5.44, 0.84, -4.623), Vector3(5.398, 0.771, -4.706), 23.0],
+	"woundfilm": [Vector3(5.35, 0.866, -4.654), Vector3(5.407, 0.772, -4.708), 28.0],
+	"caseheel": [Vector3(3.22, 1.359, -4.365), Vector3(3.121, 1.208, -4.462), 31.0],
+	"shelfsnip": [Vector3(3.56, 1.317, -4.123), Vector3(3.191, 1.217, -4.46), 29.0],
+	"whiskers": [Vector3(-4.557, 0.048, -1.815), Vector3(-4.476, 0.019, -1.906), 20.0],
+	"mouseback": [Vector3(-4.344, 0.132, -1.987), Vector3(-4.438, 0.017, -1.943), 35.0],
+	"mouseseam": [Vector3(-4.569, 0.026, -1.976), Vector3(-4.456, 0.014, -1.918), 24.0],
+	"loftpaw": [Vector3(-6.299, 0.914, -1.68), Vector3(-6.358, 0.867, -1.217), 28.0],
+	"loftear": [Vector3(-6.47, 0.918, -1.348), Vector3(-6.394, 0.862, -1.248), 20.0],
+	"hallmouse": [Vector3(0.401, 0.107, 3.985), Vector3(0.558, 0.014, 3.935), 24.0],
+	"halltie": [Vector3(2.175, 0.077, 3.436), Vector3(2.29, 0.002, 3.55), 21.0],
+	"rugtail": [Vector3(-1.575, 0.102, 0.787), Vector3(-1.696, 0.039, 0.841), 33.0],
+	"mousebed": [Vector3(3.44, 0.097, 1.405), Vector3(3.605, 0.021, 1.458), 34.0],
+	"bedpawtoy": [Vector3(3.295, 0.226, 1.327), Vector3(3.618, 0.024, 1.46), 28.0],
+	"jingletop": [Vector3(-5.409, 0.151, -3.283), Vector3(-5.42, 0.022, -3.3), 24.0],
+	"jinglelow": [Vector3(-5.505, 0.037, -3.201), Vector3(-5.42, 0.022, -3.3), 23.0],
+	"jingleside": [Vector3(-5.291, 0.029, -3.306), Vector3(-5.42, 0.021, -3.3), 24.0],
+	"springlow": [Vector3(-2.554, 0.028, -2.442), Vector3(-2.616, 0.014, -2.35), 27.0],
+	"springpaw": [Vector3(-2.56, 0.192, -2.057), Vector3(-2.62, 0.016, -2.35), 24.0],
+	"plaitfloor": [Vector3(-3.18, 0.055, -4.39), Vector3(-3.281, 0.003, -4.303), 27.0],
+	"tiepaw": [Vector3(5.742, 0.555, -0.418), Vector3(5.888, 0.519, -0.602), 23.0],
+	"twoties": [Vector3(3.352, 1.126, 4.34), Vector3(3.36, 0.942, 4.496), 34.0],
+	"tiewrap": [Vector3(3.204, 1.005, 4.589), Vector3(3.29, 0.944, 4.49), 33.0],
+	"tiepairlow": [Vector3(3.183, 0.977, 4.414), Vector3(3.327, 0.943, 4.496), 24.0],
+	"floorband": [Vector3(5.414, 0.09, 1.592), Vector3(5.28, 0.003, 1.64), 24.0],
+	"bintop": [Vector3(-2.604, 0.511, 2.833), Vector3(-2.6, 0.056, 2.86), 39.0],
+	"binball": [Vector3(-2.506, 0.341, 2.908), Vector3(-2.551, 0.062, 2.84), 33.0],
+	"binspring": [Vector3(-2.638, 0.281, 2.775), Vector3(-2.66, 0.03, 2.815), 24.0],
+	"binquill": [Vector3(-2.595, 0.255, 2.75), Vector3(-2.6, 0.046, 2.87), 39.0],
+	"yarnwrap": [Vector3(-2.97, 0.112, 2.019), Vector3(-2.862, 0.042, 1.925), 24.0],
+	"wooltail": [Vector3(-2.701, 0.052, 1.956), Vector3(-2.831, 0.028, 1.926), 33.0],
+	"wooltop": [Vector3(-2.837, 0.208, 1.942), Vector3(-2.842, 0.033, 1.929), 33.0],
+	"quillshaft": [Vector3(-3.291, 0.093, 3.419), Vector3(-3.336, 0.005, 3.335), 32.0],
+	"barbs": [Vector3(-3.211, 0.101, 3.222), Vector3(-3.369, 0.01, 3.266), 22.0],
+	"quilllow": [Vector3(-3.228, 0.05, 3.202), Vector3(-3.371, 0.011, 3.273), 28.0],
+	"doubles": [Vector3(-0.813, 0.593, 0.996), Vector3(-0.816, 0.423, 0.964), 24.0],
+	"dicepips": [Vector3(-0.725, 0.448, 0.889), Vector3(-0.796, 0.423, 0.974), 16.0],
+	"diceback": [Vector3(-0.769, 0.459, 1.078), Vector3(-0.818, 0.423, 0.96), 21.0],
+	"coreprint": [Vector3(5.412, 0.875, -4.658), Vector3(5.398, 0.771, -4.705), 22.0],
+	"adhesive": [Vector3(5.331, 0.844, -4.728), Vector3(5.393, 0.776, -4.701), 26.0],
+	"tapeturn": [Vector3(5.416, 0.804, -4.577), Vector3(5.411, 0.77, -4.684), 21.0],
+	"tapedge": [Vector3(5.279, 0.797, -4.812), Vector3(5.4, 0.771, -4.7), 25.0],
+	"shearloops": [Vector3(3.223, 1.256, -4.451), Vector3(3.107, 1.206, -4.478), 37.0],
+	"caseseam": [Vector3(3.27, 1.23, -4.348), Vector3(3.153, 1.205, -4.438), 36.0],
+	"tooling": [Vector3(3.422, 1.327, -4.426), Vector3(3.205, 1.207, -4.47), 37.0],
+	"casetip": [Vector3(3.351, 1.254, -4.539), Vector3(3.211, 1.19, -4.485), 40.0],
+	"caseback": [Vector3(3.091, 1.302, -4.593), Vector3(3.147, 1.205, -4.47), 40.0],
+	"mouser": [Vector3(-4.604, 0.075, -1.878), Vector3(-4.464, 0.019, -1.918), 28.0],
+	"mousetail": [Vector3(-4.39, 0.156, -1.839), Vector3(-4.433, 0.018, -1.946), 34.0],
+	"mousepaw": [Vector3(-4.825, 0.205, -1.774), Vector3(-4.456, 0.025, -1.932), 30.0],
+	"loftmouse": [Vector3(-6.535, 0.94, -1.365), Vector3(-6.368, 0.858, -1.229), 30.0],
+	"topmouse": [Vector3(-6.42, 1.03, -1.149), Vector3(-6.352, 0.853, -1.222), 34.0],
+	"runnerpet": [Vector3(0.557, 0.125, 3.704), Vector3(0.562, 0.014, 3.938), 27.0],
+	"rugmouse": [Vector3(-1.815, 0.088, 0.73), Vector3(-1.71, 0.037, 0.84), 36.0],
+	"jingle": [Vector3(-5.352, 0.072, -3.177), Vector3(-5.42, 0.021, -3.3), 24.0],
+	"jinglepaw": [Vector3(-5.253, 0.187, -2.996), Vector3(-5.42, 0.021, -3.3), 28.0],
+	"sofajingle": [Vector3(-0.7, 0.059, 2.448), Vector3(-0.78, 0.02, 2.6), 25.0],
+	"curlspring": [Vector3(-2.725, 0.07, -2.248), Vector3(-2.62, 0.017, -2.35), 25.0],
+	"springtop": [Vector3(-2.625, 0.163, -2.309), Vector3(-2.62, 0.017, -2.35), 26.0],
+	"plait": [Vector3(-3.157, 0.148, -4.211), Vector3(-3.28, 0.003, -4.3), 23.0],
+	"bedelastic": [Vector3(5.82, 0.665, -0.526), Vector3(5.89, 0.518, -0.6), 23.0],
+	"setteeelastic": [Vector3(-1.1, 0.083, 2.677), Vector3(-1.15, 0.003, 2.8), 26.0],
+	"toybox": [Vector3(-2.745, 0.62, 3.075), Vector3(-2.6, 0.054, 2.86), 39.0],
+	"binpaw": [Vector3(-2.921, 0.376, 2.608), Vector3(-2.598, 0.082, 2.862), 37.0],
+	"binmouse": [Vector3(-2.728, 0.279, 2.941), Vector3(-2.625, 0.061, 2.912), 31.0],
+	"skein": [Vector3(-2.738, 0.152, 2.094), Vector3(-2.834, 0.037, 1.933), 32.0],
+	"skeinlow": [Vector3(-2.936, 0.064, 1.793), Vector3(-2.856, 0.039, 1.922), 40.0],
+	"yarnend": [Vector3(-2.723, 0.064, 2.011), Vector3(-2.794, 0.007, 1.942), 25.0],
+	"yarnpaw": [Vector3(-3.128, 0.234, 1.612), Vector3(-2.848, 0.036, 1.924), 31.0],
+	"bluewool": [Vector3(-2.468, 0.296, 2.841), Vector3(-2.555, 0.1, 2.815), 32.0],
+	"quill": [Vector3(-3.153, 0.143, 3.258), Vector3(-3.352, 0.011, 3.29), 30.0],
+	"quilltop": [Vector3(-3.164, 0.217, 3.196), Vector3(-3.356, 0.012, 3.289), 29.0],
+	"quillpaw": [Vector3(-3.037, 0.199, 3.014), Vector3(-3.351, 0.011, 3.279), 32.0],
+	"pairdice": [Vector3(-0.742, 0.489, 0.849), Vector3(-0.816, 0.423, 0.964), 21.0],
+	"rollthree": [Vector3(-0.848, 0.458, 0.869), Vector3(-0.836, 0.423, 0.956), 17.0],
+	"gamepaw": [Vector3(-0.65, 0.485, 0.694), Vector3(-0.824, 0.427, 0.967), 23.0],
+	"beetape": [Vector3(5.467, 0.885, -4.61), Vector3(5.4, 0.77, -4.7), 28.0],
+	"taperoll": [Vector3(5.414, 0.918, -4.667), Vector3(5.4, 0.77, -4.7), 24.0],
+	"tapetab": [Vector3(5.492, 0.795, -4.603), Vector3(5.418, 0.772, -4.682), 22.0],
+	"tapepaw": [Vector3(5.622, 0.837, -4.434), Vector3(5.4, 0.773, -4.7), 23.0],
+	"snipcase": [Vector3(3.425, 1.34, -4.271), Vector3(3.182, 1.2, -4.47), 32.0],
+	"snipover": [Vector3(3.179, 1.407, -4.334), Vector3(3.182, 1.201, -4.47), 34.0],
+	"snippaw": [Vector3(3.523, 1.214, -4.471), Vector3(3.18, 1.201, -4.47), 27.0],
+	"casestud": [Vector3(3.239, 1.267, -4.442), Vector3(3.16, 1.213, -4.478), 42.0],
 	"parcelbend": [Vector3(2.01, 0.296, 4.522), Vector3(2.085, 0.224, 4.558), 24.0],
 	"bowlfloor": [Vector3(0.702, 0.936, 3.784), Vector3(0.656, 0.804, 3.769), 25.0],
 	"keyslots": [Vector3(-4.712, 1.166, -1.31), Vector3(-4.764, 1.068, -1.26), 28.0],
@@ -2649,7 +2753,104 @@ func _check_prop_support() -> void:
 		expect(supported == 4, "the printed card clears both books and rests on the upper cover (%d corners)" % supported)
 
 
+# Probe the nine pip positions just below each face, before the
+# recessed lacquer. Opposite sides must sum to seven after a roll.
+func _check_pips(mesh: ArrayMesh, six: bool) -> void:
+	var counts := []
+	for axis: Vector3 in [Vector3.UP, Vector3.RIGHT, Vector3.BACK]:
+		var u := Vector3.RIGHT if axis == Vector3.UP else Vector3.UP
+		var v := axis.cross(u)
+		var pair := 0
+		for side: float in [1.0, -1.0]:
+			var pips := 0
+			for i in range(-1, 2):
+				for j in range(-1, 2):
+					var point := Vector3(0, 0.008, 0) + (u * i + v * j) * 0.0039
+					var ray := axis * side
+					if not _pierces(mesh, point + 0.0086 * ray, point + 0.00794 * ray, 1000.0):
+						pips += 1
+			counts.append(pips)
+			pair += pips
+		expect(pair == 7, "opposite sides of a die sum to seven")
+	var top: int = counts[0]
+	counts.sort()
+	expect(counts == [1, 2, 3, 4, 5, 6] and top == (6 if six else 3), "the die shows %d and six different faces" % top)
+
+
+func _check_playthings() -> void:
+	var centre: Vector3 = load("res://src/house/rooms/living.gd").place(&"toys").origin
+	var basket := {}
+	var counts := {}
+	for p in Props.all:
+		if p.kind not in [&"toy_mouse", &"ball", &"hair_tie", &"spring", &"yarn_ball", &"dice", &"feather"]: continue
+		counts[p.kind] = counts.get(p.kind, 0) + 1
+		var l: PropLooks.Look = p.look
+		var shape: Shape3D = l.shapes[0][0]
+		var size: Vector3
+		var near_basket: bool = p.home.origin.distance_to(centre) < 0.18
+		if near_basket:
+			basket[p.kind] = true
+			# A rotated AABB places empty corners under the wicker.
+			# Test the lowest point of the actual surface instead.
+			var foot := INF
+			for i in l.mesh.get_surface_count():
+				for v: Vector3 in l.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+					foot = minf(foot, (p.home * (l.fit * v)).y)
+			expect(absf(foot - 0.012) < 0.0017, "%s rests on the basket lining at %.5f" % [p.kind, foot])
+		match p.kind:
+			&"ball", &"yarn_ball":
+				var wool: bool = p.kind == &"yarn_ball"
+				var r := 0.038263 if wool else 0.021
+				var axis: Transform3D = l.shapes[0][1]
+				expect(shape is SphereShape3D and absf(shape.radius - r) < 0.00008 and
+						axis.origin.distance_to(Vector3.UP * r) < 0.00008,
+						"%s rolls about its centre" % p.kind)
+				if wool:
+					expect(l.box.end.x > 0.102 and _printed_products(l.mesh, preload("res://shaders/house/fibres.gdshader")) == [0],
+							"the free end extends beyond the wool")
+				continue
+			&"dice":
+				size = 0.016 * Vector3.ONE
+				_check_pips(l.mesh, p.options.get("show_six", false))
+			&"feather":
+				size = Vector3(0.037912, 0.022133, 0.160006)
+				expect(_printed_products(l.mesh, preload("res://shaders/house/fibres.gdshader")) == [1], "the vanes have barbs")
+			&"hair_tie":
+				size = Vector3(0.035, 0.003, 0.035) if p.options.has("size") else Vector3(0.045173, 0.004503, 0.0412)
+			&"spring": size = Vector3(0.045127, 0.034672, 0.040912)
+			&"toy_mouse":
+				size = Vector3(0.041119, 0.03, 0.08) if p.options.has("size") else Vector3(0.041119, 0.039, 0.145308)
+		if p.kind in [&"hair_tie", &"spring"]:
+			expect(not _pierces(l.mesh, Vector3.DOWN * 0.01, Vector3.UP * 0.06, 1000.0), "%s has a clear centre" % p.kind)
+		var convex: bool = p.kind in [&"toy_mouse", &"spring"]
+		expect((shape is ConvexPolygonShape3D if convex else shape is BoxShape3D) and l.box.size.distance_to(size) < 0.00021,
+				"%s keeps its shape and size %s" % [p.kind, l.box])
+	expect(counts == {&"ball": 3, &"toy_mouse": 6, &"spring": 2, &"yarn_ball": 2, &"hair_tie": 7, &"feather": 2, &"dice": 2},
+			"all 24 playthings, including the two dice, are present %s" % counts)
+	expect(basket.size() == 5, "five different toys are in the basket")
+
+
+func _check_sheath() -> void:
+	var checked := 0
+	for p in Props.all:
+		if p.kind not in [&"tape", &"scissors_case"]: continue
+		var l: PropLooks.Look = p.look
+		var s: Shape3D = l.shapes[0][0]
+		expect(l.box.size.distance_to(p.options.size) < 0.00015 and absf(l.box.position.y) < 0.00005,
+				"%s fits on its support %s" % [p.kind, l.box])
+		if p.kind == &"tape":
+			expect(s is CylinderShape3D and absf(s.radius - 0.0275) < 0.0001 and absf(s.height - 0.02) < 0.0001, "the roll keeps its cylindrical body")
+			for x: float in [-0.019, 0.0, 0.019]:
+				expect(_pierces(l.mesh, Vector3(x, -0.01, 0), Vector3(x, 0.03, 0), 1000.0) == (x != 0.0), "the cardboard tube is open between the layers at %.3f" % x)
+		else:
+			expect(s is BoxShape3D, "the scissors are still held in the case")
+		checked += 1
+	expect(checked == 2, "the tape and case are in the office")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("mouser") or views.has("toybox") or views.has("pairdice"): _check_playthings()
+	if views.has("beetape") or views.has("snipcase"): _check_sheath()
 	if views.has("kitchenkeys") or views.has("hallcard"): _check_prop_support()
 	if views.has("spectacles"): _check_frames()
 	if views.has("lockphone"): _check_post()
@@ -2996,7 +3197,8 @@ func _geometry() -> void:
 				&"spray_bottle", &"detergent_bottle", &"brush", &"remote", &"controller", &"headphones",
 				&"jar", &"box", &"tin_can", &"light_bulb_box", &"camera", &"alarm_clock", &"metronome",
 				&"magazine", &"slipper", &"sock", &"pen_cup", &"stapler", &"sticky_notes", &"calculator",
-				&"glasses", &"keys", &"phone", &"letter", &"pen", &"binder", &"storage_box", &"parcel"]: continue
+				&"glasses", &"keys", &"phone", &"letter", &"pen", &"binder", &"storage_box", &"parcel",
+				&"toy_mouse", &"ball", &"hair_tie", &"spring", &"yarn_ball", &"dice", &"feather", &"tape", &"scissors_case"]: continue
 		var item := str(p.options.get("plant", p.options.get("sundry", p.kind)))
 		if p.kind == &"jar": item = "jar of " + str(p.holds)
 		if p.kind == &"alarm_clock" and p.options.has("size"): item = "alarm_clock bedside"
@@ -3270,6 +3472,12 @@ func go() -> void:
 			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
+			if id == "rugmouse":
+				var pile := World.house.get_node("Living/Rug") as LivingRug
+				var at := pile.to_local(Vector3(-1.72, LivingRug.TOP, 0.86))
+				var cell := Vector2i((Vector2(at.x, at.z) + LivingRug.SIZE * 0.5) / LivingRug.CELL)
+				var press := pile._tread.get_pixelv(cell)
+				expect(press.r > 0.8, "the plush mouse beds into the rug")
 			var frame := await picture(width)
 			if handset: handset.transform = face_up
 			if top_issue: top_issue.show()

@@ -12,6 +12,7 @@ var _tread: Image
 var _tread_tex: ImageTexture
 var _dirty := false
 var _rest := 0.0
+var _toys := 0.0
 
 
 static func make(root: Node3D, at: Transform3D) -> LivingRug:
@@ -194,7 +195,27 @@ func _cat_stepped(beat: int, _strength: float) -> void:
 	stamp(World.cat.global_transform * paw, 0.024, 0.85)
 
 
+## A plush mouse sits below the tips of the wool. Let the nap recover
+## like a paw print when the cat carries the toy off. Use the toy's
+## resting pose, so the same impression works after it has been moved.
+func _press_toys() -> void:
+	var local := global_transform.affine_inverse()
+	for p in Props.all:
+		if p.kind != &"toy_mouse" or not p.sleeping: continue
+		var pose := p.global_transform
+		var q := local * pose.origin
+		if absf(q.x) > SIZE.x * 0.5 or absf(q.z) > SIZE.y * 0.5 or absf(q.y - TOP) > 0.01: continue
+		stamp(pose * Vector3(0, 0, -0.019), 0.055, 0.88)
+		stamp(pose * Vector3(0, 0, 0.021), 0.055, 0.88)
+		stamp(pose * Vector3(0, 0, 0.067), 0.045, 0.90)
+
+
 func _process(dt: float) -> void:
+	if World.is_booted and World.props and is_visible_in_tree():
+		_toys -= dt
+		if _toys <= 0.0:
+			_toys = 3.0
+			_press_toys()
 	# a cat that sits or lies there presses with its whole body
 	var cat := World.cat
 	if cat and absf(cat.global_position.y - global_position.y) < 0.1 and cat.get("floor_body") != null and (cat.floor_body as Node).get_parent() == self and absf(float(cat.get("speed"))) < 0.05:
