@@ -36,10 +36,9 @@ func step(at: Vector3, yaw: float) -> void:
 	var g: Garden = World.house.garden
 	p.y = g.snow_level(p.x, p.z)
 	if absf(p.y - at.y) > 0.12: return               # on a fence or on a window box
-	const E := 0.05
-	var up := Vector3(g.snow_level(p.x - E, p.z) - g.snow_level(p.x + E, p.z), E * 2.0, g.snow_level(p.x, p.z - E) - g.snow_level(p.x, p.z + E)).normalized()
+	var up := Prints.snow_normal(g, p)
 	var n := count % MOST
 	count += 1
-	multimesh.set_instance_transform(n, Transform3D(Basis(Quaternion(Vector3.UP, up)) * x, p + up * 0.003))
+	multimesh.set_instance_transform(n, Transform3D(Basis(Quaternion(Vector3.UP, up)) * x, Prints.snow_origin(g, p, up)))
 	multimesh.set_instance_custom_data(n, Color(0.14, 0.23, 0.34, World._time))
-	multimesh.set_instance_color(n, Color(1, 1, 1, 0.5))
+	multimesh.set_instance_color(n, Color(0, 0 if _side < 0.0 else 1, 1, 0.5))

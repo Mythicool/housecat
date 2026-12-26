@@ -58,10 +58,7 @@ static func _outer_sill(k: Kit, mat: Material) -> void:
 	var door: Dictionary = Plan.OPENINGS[&"porch"]
 	var half := (float(door.to) - float(door.from)) * 0.5
 	k.frame = Kit.put(float(door.from) + half, 0, door.at)
-	k.tint = Color("86694f")
-	k.extrude([[0.297, -0.008], [0.303, -0.008], [0.303, -0.0205],
-		[0.380, -0.070], [0.380, Porch.DECK - 0.002], [0.297, Porch.DECK - 0.002]],
-		2.0 * half, Kit.put(0, 0, 0, -90), mat, 0.001, true)
+	_sill_apron(k, mat, half)
 	# A continuous rubber bed shows through the joint between the two
 	# zinc covers. The folded hem kicks water clear of the wood below.
 	k.tint = Color("393737")
@@ -82,6 +79,31 @@ static func _outer_sill(k: Kit, mat: Material) -> void:
 			k.box(Vector3(0.006, 0.001, 0.0004), at * Kit.put(0, 0, 0.001), mat, 0.0)
 	k.frame = Kit.HERE
 	k.tint = Color.WHITE
+
+
+## Three shallow grooves give wet paws traction. Keep the tops on the
+## collision slope, with the dark wet grain inside the cuts and at the toe.
+static func _sill_apron(k: Kit, mat: Material, half: float) -> void:
+	const SLOPE := 9.0 / 14.0
+	var downhill := Vector2(1.0, -SLOPE).normalized()
+	var profile := [[0.297, -0.008], [0.303, -0.008], [0.303, -0.0205]]
+	for centre: float in [0.315, 0.332, 0.349]:
+		for edge: float in [-0.0026, 0.0, 0.0026]:
+			var z := centre + edge
+			var dip := 0.0016 if edge == 0.0 else 0.0
+			profile.append([z, -0.0205 - (z - 0.303) * SLOPE - dip])
+	profile.append_array([[0.380, -0.070], [0.380, Porch.DECK - 0.002], [0.297, Porch.DECK - 0.002]])
+	var oak: Kit.Buf = k._bufs[mat]
+	var first := oak.v.size()
+	k.extrude(profile, 2.0 * half, Kit.put(0, 0, 0, -90), mat, 0.0007, true)
+	for i in range(first, oak.v.size()):
+		var p := oak.v[i] - k.frame.origin
+		var dip := -0.0205 - (p.z - 0.303) * SLOPE - p.y
+		var shade := smoothstep(0.0001, 0.0016, dip) * 0.24
+		var damp := smoothstep(0.313, 0.357, p.z)
+		oak.c[i] = Color("bcaf9f").lerp(Color("827366"), damp).darkened(shade)
+		# Keep the exposed slope within one 150 mm stave of the oak texture.
+		oak.uv[i].y = 0.035 + downhill.dot(Vector2(p.z - 0.303, p.y + 0.0205))
 
 
 ## Keep the gap in the boards, wire, lamps and collisions aligned with the ramp.

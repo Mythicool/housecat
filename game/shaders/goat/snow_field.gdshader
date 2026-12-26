@@ -16,7 +16,30 @@ varying float bank;
 varying vec3 lawn_normal;
 
 float hash(vec2 p) { uvec2 q = uvec2(ivec2(p) + 65536); uint n = q.x * 1597334677u ^ q.y * 3812015801u; n = n * 1664525u + 1013904223u; n ^= n >> 16u; n *= 1664525u; return float(n ^ (n >> 15u)) / 4294967295.0; }
-float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+// Reuse the four values for the height and its exact derivatives. This
+// avoids four separate height probes per octave when shading the ripples.
+vec3 relief(vec2 p) {
+	vec2 i = floor(p), f = fract(p);
+	vec2 df = 6.0 * f * (1.0 - f);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash(i), b = hash(i + vec2(1, 0));
+	float c = hash(i + vec2(0, 1)), d = hash(i + vec2(1, 1));
+	float lo = mix(a, b, f.x), hi = mix(c, d, f.x);
+	return vec3(df * vec2(mix(b - a, d - c, f.y), hi - lo), mix(lo, hi, f.y));
+}
+
+float noise(vec2 p) { return relief(p).z; }
+
+// Use vertical layers as well as XZ. Looking straight into a cut, grains
+// on the steep wall should be as round as those on the floor of the print.
+vec4 powder(vec3 p) {
+	vec2 layer = vec2(17.0, 83.0);
+	vec2 q = p.xz + floor(p.y) * layer;
+	vec3 lo = relief(q), hi = relief(q + layer);
+	float h = fract(p.y);
+	vec3 v = mix(lo, hi, h * h * (3.0 - 2.0 * h));
+	return vec4(v.x, (hi.z - lo.z) * (6.0 * h * (1.0 - h)), v.y, v.z - 0.5);
+}
 
 // what the wind has drawn into it, metres
 float ripple(vec2 p) { return 0.020 * (noise(p * 2.3) - 0.5) + 0.010 * (noise(p * 6.1 + 7.0) - 0.5) + 0.0035 * (noise(p * 17.0 + 3.0) - 0.5); }
@@ -62,29 +85,58 @@ void fragment() {
 	float d = textureLod(high, UV + e * vec2(-1.0, 0.0), 0.0).r, f = textureLod(high, UV + e * vec2(1.0, 0.0), 0.0).r;
 	float g = textureLod(high, UV + e * vec2(-1.0, 1.0), 0.0).r, h = textureLod(high, UV + e * vec2(0.0, 1.0), 0.0).r, i = textureLod(high, UV + e * vec2(1.0, 1.0), 0.0).r;
 	vec2 slope = vec2((c + 2.0 * f + i) - (a + 2.0 * d + g), (g + 2.0 * h + i) - (a + 2.0 * b + c)) / (8.0 * cell);
-	float w = worn(UV);
-	float near = 1.0 - smoothstep(0.8, 5.0, length(VERTEX));
-	vec2 p = wp.xz;
-	const float s = 0.004;
-	vec2 fine = vec2(ripple(p + vec2(s, 0.0)) - ripple(p - vec2(s, 0.0)), ripple(p + vec2(0.0, s)) - ripple(p - vec2(0.0, s))) * (1.0 - w);
-	fine += vec2(crumbs(p + vec2(s, 0.0)) - crumbs(p - vec2(s, 0.0)), crumbs(p + vec2(0.0, s)) - crumbs(p - vec2(0.0, s))) * w * 0.55;
-	vec2 grain = (vec2(noise(p * 420.0), noise(p * 420.0 + 31.0)) - 0.5) * 0.34 * near;
-	slope += fine / (2.0 * s) + grain;
-	vec3 n = normalize(mix(normalize(vec3(-slope.x, 1.0, -slope.y)), lawn_normal, lawn));
-	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
-	// how deep below its surroundings this place lies: less sky, and the light that is left has gone through snow and is blue
-	float here = textureLod(high, UV, 0.0).r, round_ = 0.0;
+	float here = textureLod(high, UV, 0.0).r;
+	float depth = textureLod(untouched, UV, 0.0).r - here;
+	float w = smoothstep(0.004, 0.05, abs(depth));
+	// Both rings measure the lost skylight. Reuse the inner ring to
+	// soften the change in slope between successive paw strikes.
+	float round_ = 0.0;
+	vec2 broad = vec2(0.0);
 	for (int k = 0; k < 8; k++) {
 		float t = float(k) * 0.7853982;
-		round_ += max(textureLod(high, UV + e * vec2(cos(t), sin(t)) * 3.2, 0.0).r - here, 0.0) + max(textureLod(high, UV + e * vec2(cos(t), sin(t)) * 7.0, 0.0).r - here, 0.0) * 0.6;
+		vec2 dir = vec2(cos(t), sin(t));
+		float rise = textureLod(high, UV + e * dir * 3.2, 0.0).r - here;
+		broad += dir * rise;
+		round_ += max(rise, 0.0) + max(textureLod(high, UV + e * dir * 7.0, 0.0).r - here, 0.0) * 0.6;
 	}
 	float pit = clamp(round_ / 8.0 / 0.16, 0.0, 1.0) * (1.0 - lawn);
-	ALBEDO = mix(vec3(0.80, 0.84, 0.90), vec3(0.70, 0.79, 0.92), pit * 0.8);
+	float cut = smoothstep(0.002, 0.024, depth) * (1.0 - lawn);
+	float wall = smoothstep(0.32, 1.75, length(slope)) * cut;
+	slope = mix(slope, broad / (4.0 * 3.2 * cell), 0.40 * wall);
+
 	vec3 footprint = fwidth(wp);
+	float pixel = length(footprint);
+	vec2 p = wp.xz;
+	vec2 wind = relief(p * 2.3).xy * (0.020 * 2.3)
+		+ relief(p * 6.1 + 7.0).xy * (0.010 * 6.1)
+		+ relief(p * 17.0 + 3.0).xy * (0.0035 * 17.0);
+	slope += wind * (1.0 - w);
+	vec3 n = normalize(vec3(-slope.x, 1.0, -slope.y));
+	float close = 1.0 - smoothstep(0.8, 5.0, length(VERTEX));
+	float loose = 0.0;
+	if (close > 0.0) {
+		float fine = 1.0 - smoothstep(0.001, 0.004, pixel);
+		vec3 grit = powder(wp * 420.0).xyz * (0.14 * fine);
+		float disturbed = smoothstep(0.002, 0.024, abs(depth));
+		if (disturbed > 0.0) {
+			// Break up the walls with loose clumps. The cat has pressed
+			// the same snow down into a smoother, denser bed underfoot.
+			vec4 clump = powder(wp * 36.0) * (1.0 - smoothstep(0.014, 0.043, pixel));
+			vec4 flake = powder(wp * 125.0 + 4.7) * (1.0 - smoothstep(0.003, 0.012, pixel));
+			float strength = disturbed * (0.56 + 0.44 * wall);
+			grit += strength * (0.23 * clump.xyz + 0.18 * flake.xyz);
+			loose = strength * (0.20 * clump.w + 0.15 * flake.w);
+		}
+		n = normalize(n - close * (grit - dot(n, grit) * n));
+	}
+	n = normalize(mix(n, lawn_normal, lawn));
+	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
+	ALBEDO = mix(vec3(0.80, 0.84, 0.90), vec3(0.70, 0.79, 0.92), pit * 0.8);
+	ALBEDO *= 1.0 + loose * close * (1.0 - lawn) - vec3(0.085, 0.057, 0.026) * (cut - wall);
 	if (bank > 0.0) {
 		// Continue outdoor.gdshader's wind pattern up the bank, yielding to tracks.
 		float face = (bank - lawn) * (1.0 - w);
-		vec2 q = wp.xz * vec2(0.72, 4.6);
+		vec2 q = vec2(0.79 * wp.x + 0.18 * wp.z, 4.6 * wp.z - 1.03 * wp.x);
 		q.y += 1.8 * noise(wp.xz * 0.69);
 		float flecks = noise(wp.xz * 9.0 + wp.y * 3.0) * 0.6 + noise(wp.xz * 31.0 + wp.y * 11.0) * 0.4;
 		float drift = noise(q) - 0.5;

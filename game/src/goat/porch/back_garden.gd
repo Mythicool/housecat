@@ -5,6 +5,9 @@ extends Node3D
 const HOUSE_EDGE := Plan.BOUNDS.end.x + Plan.OUTER
 
 var _garden: Garden
+var _lawn: ShaderMaterial
+var _crust: StaticBody3D
+var _contact := PackedVector4Array()
 
 
 func _ready() -> void:
@@ -43,6 +46,9 @@ func _snow() -> void:
 	skin.set_faces(faces)
 	var ground := StaticBody3D.new()
 	ground.name = "Crust"
+	_crust = ground
+	_lawn = (_garden.get_node(^"Snow") as MeshInstance3D).get_active_material(0) as ShaderMaterial
+	_contact.resize(5)
 	ground.collision_layer = World.L_WORLD
 	ground.collision_mask = 0
 	ground.set_meta(&"surf", &"snow")
@@ -51,6 +57,34 @@ func _snow() -> void:
 	c.shape = skin
 	ground.add_child(c)
 	add_child(ground)
+
+
+# CatMotion runs before us and pins the soles in world space. Follow those
+# anchors even on a slope, with no extra casts and no second set of prints.
+func _process(_dt: float) -> void:
+	var cat := World.cat as Cat
+	var motion: CatMotion = null
+	if cat and cat.mode == Cat.Mode.GROUND and cat.floor_body == _crust and cat.is_on_floor():
+		if not (cat.camera and cat.camera.current and cat.camera.eyes): motion = Toys.motion()
+	if not motion or not motion.paws:
+		if _contact[0] != Vector4.ZERO:
+			_contact.fill(Vector4.ZERO)
+			_lawn.set_shader_parameter(&"snow_contact", _contact)
+		return
+	var x := cat.get_global_transform_interpolated()
+	var pads := motion.paws
+	var body := Vector4(x.origin.x, x.origin.z, x.basis.z.x, x.basis.z.z)
+	var changed := _contact[0] != body
+	if changed: _contact[0] = body
+	for i in 4:
+		var sole := Vector4.ZERO
+		if pads.state[i] == CatMotionPaws.DOWN:
+			var p := pads.at[i]
+			sole = Vector4(p.x, p.y, p.z, pads.load_[i])
+		if _contact[i + 1] != sole:
+			_contact[i + 1] = sole
+			changed = true
+	if changed: _lawn.set_shader_parameter(&"snow_contact", _contact)
 
 
 func _boundary() -> void:

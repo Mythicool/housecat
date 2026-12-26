@@ -24,6 +24,7 @@ uniform vec3 gate_size;             // half the opening and the run of a rail
 uniform vec2 wing_half;
 varying vec3 wp;
 varying vec3 wn;
+#include "res://shaders/house/snow_contact.gdshaderinc"
 
 float hash(vec2 p) { uvec2 q = uvec2(ivec2(p) + 65536); uint n = q.x * 1597334677u ^ q.y * 3812015801u; n = n * 1664525u + 1013904223u; n ^= n >> 16u; n *= 1664525u; return float(n ^ (n >> 15u)) / 4294967295.0; }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -325,13 +326,30 @@ void fragment() {
 #endif
 	a = mix(a, vec3(0.80, 0.84, 0.90), cover);
 	if (ground > 0.5) {
-		// Wind scours shallow, broken ridges across the open snow.
-		vec2 p = wp.xz * vec2(0.72, 4.6);
+		// Wind scours shallow ridges obliquely across the lawn. Break up
+		// their crests with the same two scales of grain as the snow cover.
+		vec2 p = vec2(0.79 * wp.x + 0.18 * wp.z, 4.6 * wp.z - 1.03 * wp.x);
 		p.y += 1.8 * noise(wp.xz * 0.69);
 		float drift = noise(p) - 0.5;
+		float ridge = smoothstep(-0.22, 0.32, drift);
+		vec2 relief = vec2(0.008 * ridge, 0.0014 * (1.0 + ridge) * (n - 0.5));
+
+		// Fade each scale as it becomes unresolved. Convert screen derivatives
+		// to slopes in world XZ so the light catches the same side as we turn.
+		vec2 dx = dFdx(wp.xz);
+		vec2 dy = dFdy(wp.xz);
+		float pixel = dot(abs(dx) + abs(dy), vec2(1.0));
+		vec2 weight = 1.0 - smoothstep(vec2(0.028, 0.006), vec2(0.13, 0.024), vec2(pixel));
+		vec2 dh = vec2(dot(dFdx(relief), weight), dot(dFdy(relief), weight));
+		float det = dx.x * dy.y - dx.y * dy.x;
+		vec2 slope = dh.x * vec2(dy.y, -dy.x) + dh.y * vec2(-dx.y, dx.x);
+		slope = clamp(slope * (sign(det) / max(abs(det), 1e-10)), vec2(-0.12), vec2(0.12));
+		NORMAL = normalize(NORMAL - mat3(VIEW_MATRIX) * vec3(slope.x, 0.0, slope.y));
+
 		// Vertex tint retains the soft occlusion in the hollows around trunks.
 		a *= COLOR.rgb * (1.0 + 0.095 * drift + 0.025 * (n - 0.5));
-		a *= 1.0 - vec3(0.96, 0.88, 0.79) * fence_shade(wp.xz, fwidth(wp.x) + fwidth(wp.z));
+		a *= 1.0 - vec3(0.96, 0.88, 0.79) * fence_shade(wp.xz, pixel);
+		a *= 1.0 - vec3(1.0, 0.92, 0.80) * paw_shade(wp);
 		if (dot(wp.xz, wp.xz) > 256.0) {
 			a *= 1.0 - vec3(0.55, 0.49, 0.42) * shelter(wp.xz);
 		}

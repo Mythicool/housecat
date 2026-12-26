@@ -126,6 +126,12 @@ func _detail_cost() -> void:
 			"lamp, ice, twigs, face and shovel visible at dusk"):
 		await _paired_cost("porch", small, lamp)
 		if World.args.has("pictures"): await snap("frost")
+	# Look along the cut back toward the open end of the ramp. Leave the
+	# lawn, porch boards, lamp and real footprints in both passes.
+	look(Vector3(-3.69, 0.19, 6.35), Vector3(-2.08, -0.13, 6.36), 55.0)
+	var crossing: Array[GeometryInstance3D] = [porch.field, yard.get_node(^"Walkway") as MeshInstance3D]
+	await _paired_cost("powder", crossing)
+	if World.args.has("pictures"): await snap("crossing")
 	World.clock.set_time(10.0)
 	game_view()
 	Engine.max_fps = cap
@@ -213,18 +219,61 @@ func _walk() -> void:
 	var before := prints.count
 	expect(await bot.go(Vector3(-0.88, 0, 10.4), 0.18), "pass the bird table to reach the hunting ground")
 	expect(prints.count > before + 5, "the cat leaves tracks while walking on the crust")
+	var left := 0
+	var right := 0
+	var lift := 0.0
+	for step in range(maxi(before, prints.count - Prints.MOST), prints.count):
+		var slot := step % Prints.MOST
+		var stain := prints.multimesh.get_instance_color(slot)
+		if stain.r > 0.5: continue
+		var p := prints.multimesh.get_instance_transform(slot).origin
+		if p.z < 7.3: continue # exclude the transition onto wood
+		if stain.g > 0.5: right += 1
+		else: left += 1
+		lift = maxf(lift, absf(p.y - garden.snow_level(p.x, p.z)))
+	expect(left > 0 and right > 0, "snow records both sides of the gait (%d left, %d right)" % [left, right])
+	expect(lift < 0.005, "prints follow the crust within 5 mm (worst %.2f mm)" % (lift * 1000.0))
 	expect(await bot.go(Vector3(4.6, 0, 10.15), 0.20), "walk across the garden to the neighbours")
 	expect(await bot.go(Vector3(-0.88, 0, 10.4), 0.18), "leave the rivals")
 	expect(await bot.go(foot, 0.16), "find the ramp again")
 	expect(await bot.go(lane, 0.15), "walk up onto the porch")
 	expect(await bot.go(start, 0.15), "come indoors through the same door")
+	# At the foot of the ramp the hind paws can still be on a board when
+	# the body reaches snow. No blue impressions should float on the wood.
+	var clear := 0.0
+	for i in mini(prints.count, Prints.MOST):
+		if prints.multimesh.get_instance_color(i).r > 0.5: continue
+		var p := prints.multimesh.get_instance_transform(i).origin
+		if p.z > 7.3: continue
+		clear = maxf(clear, absf(p.y - garden.snow_level(p.x, p.z)))
+	expect(clear < 0.005, "snow prints stay below the ramp (worst %.2f mm above crust)" % (clear * 1000.0))
 	expect(not porch.mole.on and cat.rescues == rescues and porch.door.passes >= 2, "whole round trip without a rescue")
 	bot.let_go_all()
+
+
+func _check_contact(on_lawn: bool) -> void:
+	var ground := garden.get_node(^"Snow") as MeshInstance3D
+	var mat := ground.get_active_material(0) as ShaderMaterial
+	var points: Variant = mat.get_shader_parameter(&"snow_contact")
+	if not (points is PackedVector4Array and points.size() == 5):
+		expect(false, "contact data on the lawn material")
+		return
+	var feet := 0
+	var centre: Vector4 = points[0]
+	for i in range(1, 5):
+		var p: Vector4 = points[i]
+		if p.w > 0.25 and absf(p.y - garden.snow_level(p.x, p.z)) < 0.02: feet += 1
+	if on_lawn:
+		var offset := Vector2(centre.x - cat.global_position.x, centre.y - cat.global_position.z)
+		expect(offset.length() < 0.05 and feet >= 2, "contact shade follows planted paws by the tree (%d)" % feet)
+	else:
+		expect(centre == Vector4.ZERO and feet == 0, "no contact shade left on the lawn after stepping off")
 
 
 func _scratch() -> void:
 	_stand(2.9, 11.28, PI)
 	await bot.ticks(30)
+	_check_contact(true)
 	var use := cat.get_node("Use") as CatUse
 	var bark := use.best as Uses.Scratch
 	expect(bark != null and bark.is_allowed(), "the garden tree offers a safe scratch")
@@ -245,6 +294,7 @@ func _stand(x: float, z: float, yaw: float) -> void:
 func _loaf() -> void:
 	cat.teleport(Vector3(1.4, 0.035, 6.1), 0.0)
 	await bot.ticks(22)
+	_check_contact(false)
 	var use := cat.get_node("Use") as CatUse
 	expect(use.words() == "Loaf on the doormat", "the mat offers a rest")
 	hold("use")
@@ -278,3 +328,40 @@ func _pictures() -> void:
 	look(Vector3(-1.01, 0.06, 11.3), Vector3(-2.95, 0.4, 6.3), 62)
 	await wait(55)
 	await snap("home")
+	await _snow_views()
+
+
+## Follow a real return-track impression so small gait and route differences
+## don't leave the close camera looking at empty snow.
+func _snow_views() -> void:
+	_stand(-1.1, 10.9, 0.0)
+	await bot.ticks(30)
+	var foot := cat.global_position
+	var prints := World.props.get_node("Prints") as Prints
+	var mark := Vector3(-0.85, garden.snow_level(-0.85, 8.46), 8.46)
+	var target := mark
+	for i in mini(prints.count, Prints.MOST):
+		var p := prints.multimesh.get_instance_transform(i).origin
+		if i == 0 or p.distance_squared_to(target) < mark.distance_squared_to(target):
+			mark = p
+	print("  return trail at ", mark, ", above crust ", mark.y - garden.snow_level(mark.x, mark.z))
+	var toe := Vector3(-0.80, garden.snow_level(-0.8, 6.36), 6.36)
+	for h: float in [10.0, 19.0]:
+		World.clock.set_time(h)
+		if h > 12.0: _stand(-1.1, 10.9, 0.0) # face the same way after waiting through the long shot list
+		await bot.ticks(25)
+		var light := "morning" if h < 12.0 else "dusk"
+		await sheet("trail_" + light, [
+			[foot + Vector3(0.45, 0.09, -0.14), foot + Vector3(0, 0.052, -0.03), 33.0],
+			[foot + Vector3(-0.8, 0.30, -0.54), foot + Vector3(0, 0.14, 0), 38.0],
+			[mark + Vector3(0.075, 0.145, 0.10), mark, 26.0],
+			[mark + Vector3(0.22, 0.20, 0.39), mark + Vector3(-0.025, 0, -0.25), 48.0],
+			[toe + Vector3(0, 0.16, 0.32), Vector3(-1.24, -0.31, 6.38), 45.0],
+			[foot + Vector3(0.51, 0.17, 0.1), Vector3(2.77, -0.28, 11.76), 41.0]], 2, 704, 14)
+		await sheet("powder_" + light, [
+			[Vector3(-3.39, 0.11, 5.33), Vector3(-3.40, 0.00, 6.18), 54.0],
+			[Vector3(-2.88, 0.3, 5.74), Vector3(-3.46, 0.014, 5.95), 47.0],
+			[Vector3(-3.37, 0.15, 5.94), Vector3(-3.41, 0, 5.29), 40.0],
+			[Vector3(-4.11, 0.13, 5.84), Vector3(-3.82, -0.02, 5.30), 36.0],
+			[Vector3(-1.07, 0.03, 6.37), Vector3(-1.88, -0.2, 6.30), 44.0],
+			[Vector3(-2.18, 0.18, 6.47), Vector3(-1.68, -0.20, 6.10), 43.0]], 2, 704, 14)

@@ -54,6 +54,26 @@ func soak(kind: StringName) -> void:
 		_dirt[i] = STEPS
 
 
+static func snow_normal(g: Garden, p: Vector3) -> Vector3:
+	const E := 0.05
+	return Vector3(g.snow_level(p.x - E, p.z) - g.snow_level(p.x + E, p.z), E * 2.0,
+			g.snow_level(p.x, p.z - E) - g.snow_level(p.x, p.z + E)).normalized()
+
+
+## A flat paw sheet can straddle the diagonal between two snow triangles.
+## Lift it only where the far side rises through a toe. The corners test
+## the plane through the paw, keeping its own normal and direction.
+static func snow_origin(g: Garden, p: Vector3, up: Vector3) -> Vector3:
+	const EDGE := 0.020
+	var centre := g.snow_level(p.x, p.z)
+	for x: float in [-EDGE, EDGE]:
+		for z: float in [-EDGE, EDGE]:
+			var slope := (x * up.x + z * up.z) / maxf(up.y, 0.4)
+			centre = maxf(centre, g.snow_level(p.x + x, p.z + z) + slope)
+	p.y = centre + 0.00095
+	return p
+
+
 func _step(i: int, at: Vector3) -> void:
 	var dirt := Spills.at_paw(at)
 	if dirt != &"":
@@ -67,14 +87,21 @@ func _step(i: int, at: Vector3) -> void:
 	count += 1
 	var up: Vector3 = _motion.paws.up[i]
 	var ahead: Vector3 = _motion.paws.way[i]
+	# A hind paw may still be on the ramp when the body reaches snow.
+	# Project onto the lawn under the board using its slope, not the ramp's.
+	if snow and (up.y < 0.93 or absf(at.y - World.house.garden.snow_level(at.x, at.z)) > 0.003):
+		up = snow_normal(World.house.garden, at)
+		if absf(ahead.dot(up)) > 0.95:
+			ahead = Vector3.FORWARD.rotated(Vector3.UP, cat.yaw)
 	var x := ahead.cross(up).normalized()
 	var basis := Basis(x, up, x.cross(up).normalized())
 	if snow:
 		# The edges of a print crumble outwards in the crust. Tracks fade
 		# with the same clock as wet prints but never wet a clean paw.
-		multimesh.set_instance_transform(n, Transform3D(basis.scaled(Vector3.ONE * 1.56), at + up * 0.0022))
+		var origin := snow_origin(World.house.garden, at, up)
+		multimesh.set_instance_transform(n, Transform3D(basis.scaled(Vector3.ONE * 1.56), origin))
 		multimesh.set_instance_custom_data(n, Color(0.14, 0.23, 0.34, World._time))
-		multimesh.set_instance_color(n, Color(1, 1, 1, 0.46))
+		multimesh.set_instance_color(n, Color(0, 0 if i < 2 else 1, 1, 0.46))
 		return
 	multimesh.set_instance_transform(n, Transform3D(basis, at + up * 0.0022))
 	var c: Color = TONE.get(_kind[i], (Spills.LIQUIDS.get(_kind[i], [Color(0.1, 0.1, 0.1)])[0] as Color))

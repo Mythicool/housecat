@@ -29,7 +29,7 @@ static func make(root: Node3D, garden: Garden) -> void:
 		k.box(Vector3(span, 0.084, 0.045), Vector3(0, -0.003, side * 0.39), wood, 0.005)
 		_straps(k, iron, span, side)
 		k.tint = Color.WHITE
-		PorchMake.cushion(k, Vector3(span, 0.042, 0.064), Kit.put(0, 0.039, side * 0.39), snow, side)
+		_cap(k, snow, span, side)
 		_drift(k, snow, span, side)
 	var oak: Kit.Buf = k._bufs[wood]
 	k.shift = false
@@ -65,6 +65,8 @@ static func make(root: Node3D, garden: Garden) -> void:
 			for j in 2:
 				var q := paw * Vector2(-0.012 + j * 0.026, foot * rng.randf_range(0.029, 0.043))
 				_crumb(k, snow, x + q.x, q.y, rng.randf_range(0.0019, 0.0046))
+	k.tint = Color.WHITE
+	for side: float in [-1.0, 1.0]: _foot(k, snow, garden, end, side)
 	k.build(root, "Walkway")
 
 
@@ -122,6 +124,41 @@ static func _width(u: float, side: float, n: float) -> float:
 	return 0.067 + 0.033 * sin(14.0 * u + side) + 0.035 * u + 0.022 * n
 
 
+## The top of each curb catches a narrow roll. Its lip curls back under
+## the edge, and one scoured patch exposes the timber on each side.
+static func _cap(k: Kit, snow: Material, span: float, side: float) -> void:
+	var profile := [Vector2(-0.50, -0.22), Vector2(-1.0, 0.09), Vector2(-0.78, 0.77),
+		Vector2(0.0, 1.0), Vector2(0.72, 0.86), Vector2(1.0, 0.17), Vector2(0.50, -0.22)]
+	k.sheet(32, 6, func(u: float, v: float) -> Vector3:
+		var x := (u - 0.5) * span
+		var p: Vector2 = profile[roundi(v * 6.0)]
+		var swell := 0.56 * sin(u * 14.0 + side * 1.8) + 0.44 * sin(u * 36.0 + side)
+		var width := 0.032 + 0.006 * swell
+		var fleck := PorchMake.bumps(Vector3(x * 9.0, side, v * 1.4))
+		var rise := 0.033 + 0.011 * swell + 0.011 * fleck
+		var gap := absf(u - (0.49 + 0.18 * side))
+		var cover := smoothstep(0.031, 0.136, gap) * smoothstep(0.0, 0.062, minf(u, 1.0 - u))
+		var y := lerpf(0.031, 0.039 + rise * p.y, cover)
+		var packed := lerpf(0.016, width, cover)
+		return Vector3(x, y, side * 0.39 + packed * p.x),
+		Kit.HERE, snow, Vector2(span, 0.064))
+
+
+## The two ends meet different heights of lawn. Wind piles powder
+## against the end grain and leaves the central boards clear.
+static func _foot(k: Kit, snow: Material, garden: Garden, end: Vector3, side: float) -> void:
+	k.sheet(10, 6, func(u: float, v: float) -> Vector3:
+		var a := 2.0 * u - 1.0
+		var b := 2.0 * v - 1.0
+		var x := end.x - 0.027 + a * (0.13 - 0.036 * b * b) + 0.015 * b * side
+		var z := end.z + 0.39 * side + b * 0.099 + 0.010 * sin(a * 4.0 + side)
+		var shoulder := (1.0 - a * a) * (1.0 - b * b)
+		var grain := PorchMake.bumps(Vector3(19.0 * x, side, 23.0 * z))
+		var h := shoulder * (0.053 + 0.011 * side + 0.014 * grain)
+		return Vector3(x, garden.snow_level(x, z) + h - 0.004, z),
+		k.frame.affine_inverse(), snow)
+
+
 ## A continuous taper along the inside of each curb. Two uneven scallops
 ## run out over the boards as the snow deepens at the foot of the slope.
 static func _drift(k: Kit, snow: Material, span: float, side: float) -> void:
@@ -147,24 +184,33 @@ static func _print(b: Kit.Buf, at: Transform3D, uv: Vector2, paw: Transform2D, t
 		if not pad:
 			p = Vector2(-0.017 + j * foot * 0.001, 0.0057 * j) if absi(j) == 1 else Vector2(-0.007, 0.0095 * j)
 		var first := b.v.size()
-		_wet(b, at, uv, paw * p, tint.darkened(wet))
+		var rings := 3 if pad else 2
+		_wet(b, at, uv, paw * p, tint.darkened(wet * 0.82))
 		for i in count:
 			var a := TAU * i / count
 			var d := Vector2.from_angle(a)
 			if pad:
 				d.y *= 1.0 + d.x * 0.24
-				d.x *= 1.0 + 0.13 * cos(8.0 * a) * maxf(d.x, 0.0)
+				d.x *= 1.0 + 0.16 * cos(6.0 * a + foot * 0.31) * maxf(d.x, 0.0)
 			var ray := d * (Vector2(0.014, 0.018) if pad else Vector2(0.0088, 0.0056))
-			# The dry board shows through a ragged margin on each toe.
+			# Water spreads furthest along the grain, especially at the
+			# back of the pad where the paw pushed off the wood.
 			var spread := sin(a * 3.0 + j + wet * 36.0)
-			var dark := tint.darkened(wet * (0.85 + 0.11 * spread))
-			_wet(b, at, uv, paw * (p + ray * (0.72 + 0.085 * spread)), dark)
-			_wet(b, at, uv, paw * (p + ray), tint)
-			var m := first + i * 2 + 1
-			var n := first + ((i + 1) % count) * 2 + 1
+			var dark := tint.darkened(wet * (0.89 + 0.11 * spread))
+			_wet(b, at, uv, paw * (p + ray * (0.53 + 0.11 * spread)), dark)
+			if pad:
+				var damp := tint.darkened(wet * (0.37 + 0.12 * spread))
+				_wet(b, at, uv, paw * (p + ray * 0.82), damp)
+			var edge := paw * (p + ray)
+			var bleed := 0.36 * maxf(d.x, 0.0) if pad else 0.035
+			edge.y += ray.y * (bleed + 0.07 * spread)
+			_wet(b, at, uv, edge, tint)
+			var m := first + i * rings + 1
+			var n := first + ((i + 1) % count) * rings + 1
 			b.tri.append(Vector3(first, m, n))
-			b.tri.append(Vector3(m, m + 1, n + 1))
-			b.tri.append(Vector3(m, n + 1, n))
+			for r in range(rings - 1):
+				b.tri.append(Vector3(m + r, m + r + 1, n + r + 1))
+				b.tri.append(Vector3(m + r, n + r + 1, n + r))
 
 
 static func _wet(b: Kit.Buf, at: Transform3D, uv: Vector2, q: Vector2, shade: Color) -> void:
