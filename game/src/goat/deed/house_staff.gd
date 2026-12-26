@@ -4,7 +4,7 @@ extends Node
 ##   on tiptoe near the cat    a bow when they meet    a treat on a saucer    shut doors open before anybody asks    thanks for each broken glass    WE, when they mean the cat
 ## Then the telephone rings, Robin blinks, and life goes on.
 ## The time is kept here, because no scene of Robin lasts longer than 75 seconds. Robin's day goes on below all this. What Robin says instead of scolding is put before their own scenes (World.scenes) and taken away again.
-##   left    seconds, 0 = nobody is staff       begin()     ring()  the end as it is meant      off()  everything is given back at once
+##   left    seconds, 0 = nobody is staff       begin()     off()  everything is given back at once
 
 const LONG := 240.0
 const WORTH := 150
@@ -12,6 +12,8 @@ const SOFT := 0.60               ## metres in a second on tiptoe
 const NEAR := 3.6
 const TREATS := [212.0, 104.0]   ## seconds left, when Robin brings something
 const BOWS := 17.0               ## seconds between two bows
+const LAST := 9.0                ## so many seconds before the end Robin comes for the last bow, or the cat would miss the best of it
+const WAITS := 40.0              ## and the telephone waits at most so long for that bow
 const ENDS: Array[StringName] = [&"title", &"quit", &"vet", &"bath_day"]
 ## Robin's own scenes, and what is played instead
 const INSTEAD := {&"scold": &"_praise", &"find": &"_praise", &"chase": &"_keep_it", &"stare": &"_nearer", &"off": &"_cushion"}
@@ -44,6 +46,8 @@ var _slow := false
 var _saucer: Node3D
 var _tick := 0
 var _said := 0
+var _leaves := false             ## the last bow has been ordered
+var _late := 0.0
 
 
 func _init(of: Deed) -> void:
@@ -87,6 +91,8 @@ func begin() -> void:
 	_owed = 0
 	_treats = 0
 	_bow_wait = BOWS * 0.7
+	_leaves = false
+	_late = 0.0
 	for id: StringName in INSTEAD: World.scenes[id] = Callable(self, INSTEAD[id])
 	if not _robin.mind.company.is_valid(): _robin.mind.company = _politely
 	var at := cat().global_position + Vector3.UP * 0.2
@@ -94,13 +100,6 @@ func begin() -> void:
 	Bus.moment.emit(0.9, at)
 	DeedPaper.show_now(_robin.mind.cat_name)
 	_robin.mind.want(&"staff_begin", HumanMind.STARE, cat(), 60.0)
-
-
-## Four minutes are over. What Robin does then is a scene like any other, everything is given back before it.
-func ring() -> void:
-	if left <= 0.0: return
-	off()
-	_robin.mind.want(&"staff_end", HumanMind.STARE, cat(), 60.0)
 
 
 func off() -> void:
@@ -125,10 +124,16 @@ func _physics_process(dt: float) -> void:
 	_gait(far < NEAR + (0.5 if _slow else 0.0) and not _robin.rodeo.on)          # with the cat on the head the cat says how fast
 	_bow_wait -= dt
 	_tick += 1
-	if left <= 0.0:
+	if left < LAST and not _leaves:
+		_leaves = true
+		m.want(&"staff_end", HumanMind.STARE, cat(), 30.0)
+	if left <= 0.0:                              # the scene ends it. This is for a Robin who has slipped, or who does not come out of the shower
+		_late += dt
 		left = 0.001
-		ring()
-	elif _tick % 12 == 0:
+		if _late > WAITS or not (m.scene and m.scene.id == &"staff_end") and _late > 5.0:
+			Sfx.play(&"phone", _robin.global_position + Vector3.UP * 0.9, 3.0)
+			off()
+	elif _tick % 12 == 0 and not _leaves:
 		if _owed > 0: m.want(&"staff_thanks", HumanMind.STERN, cat(), 3.0)
 		if _treats < TREATS.size() and left < TREATS[_treats] and not _robin.motion.face.asleep:
 			_treats += 1
@@ -299,10 +304,9 @@ func _serve(s: MindScene) -> void:
 	var there := await s.near(cat().global_position, 0.75)
 	if s.over or not there: return _put_away(r)
 	var at := r.global_transform * Vector3(0.08, 0.0, -0.46)
+	r.reach("r", at + Vector3.UP * 0.05, &"up")            # the hand goes down with the knees
 	await s.order(r.crouch.bind(34.0, 0.92), 3.0)
-	if s.over: return _put_away(r)
-	r.reach("r", at + Vector3.UP * 0.05, &"up")
-	await s.wait(0.9)
+	await s.wait(0.5)
 	if s.over: return _put_away(r)
 	_put_away(r)
 	var p := Props.make(&"plate", Transform3D(Basis(), at + Vector3.UP * 0.006), {"size": 0.13, "title": "saucer"}, false)
@@ -338,14 +342,22 @@ func _make_saucer() -> Node3D:
 	return n
 
 
-## In the middle of a bow the telephone rings, and Robin is Robin again.
+## The last bow. In the middle of it the telephone rings, and Robin is Robin again.
 func _wake_up(s: MindScene) -> void:
 	var r := s.human
-	s.most = 40.0
-	s.look(cat())
-	var stands := r.motion.posture == &"stand"
-	if stands: await s.order(r.crouch.bind(48.0, 0.05), 2.0)
+	var c := cat()
+	s.most = WAITS + 25.0
+	var stands := r.motion.posture != &"lie"
+	if stands:
+		if r.global_position.distance_to(c.global_position) > 2.0 or not s.mind.senses.seen: await s.near(c.global_position, 1.3)
+		await s.face(c.global_position)
+		if s.over: return
+		s.look(c)
+		r.say("Will that be ALL, your MAJESTY?", &"calm")
+		await s.order(r.crouch.bind(50.0, 0.05), 2.5)
+		await s.wait(0.9)
 	if s.over: return
+	off()
 	var pocket := func() -> Vector3: return r.global_position + Vector3.UP * 0.9
 	s.sound(&"phone", pocket.call(), 3.0)
 	await s.wait(1.3)

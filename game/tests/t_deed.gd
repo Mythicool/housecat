@@ -520,9 +520,11 @@ func _part_end() -> void:
 	expect(staff.left > 0.0, "a pause does not end it")
 	robin.go_to(Vector3(-4.6, 0.0, 0.4))
 	await ticks(1.0)
-	staff.left = 0.4
+	await put(Vector3(-1.0, 0.0, -1.6), 0.4)
+	staff.left = 3.0
 	said.clear()
-	expect(await until(func() -> bool: return int(mind.played.get(&"staff_end", 0)) == 1, 6.0) and staff.left == 0.0, "then the telephone rings")
+	expect(await until(func() -> bool: return staff.left == 0.0, 30.0) and int(mind.played.get(&"staff_end", 0)) == 1, "then the telephone rings")
+	expect(robin.global_position.distance_to(cat.global_position) < 2.2 and robin.motion.crouch.x > 0.5, "in the middle of the last bow, right before the cat (%.1f m, %.0f degrees)" % [robin.global_position.distance_to(cat.global_position), rad_to_deg(robin.motion.crouch.x)])
 	expect(free_again(staff), "and everything is given back at that moment")
 	expect(await until(func() -> bool: return said.any(func(w: String) -> bool: return w.contains("BOWING")) and mind.scene == null, 30.0), "Robin is Robin again (%s)" % str(said))
 	expect(robin.motion.posture == &"stand" and robin.motion.low.at == Vector3.ZERO, "and stands upright")
@@ -534,6 +536,14 @@ func _part_end() -> void:
 		Bus.spells_end.emit(why)
 		expect(on and free_again(staff) and int(mind.played.get(&"staff_end", 0)) == 1, "%s ends it at once, and nobody calls" % why)
 		await until(func() -> bool: return mind.scene == null, 40.0)
+	# the last bow is broken off: it ends all the same
+	deed.clear()
+	for id: StringName in Belongings.BIG: deed.take(id)
+	await ticks(0.5)
+	staff.left = 1.0
+	await until(func() -> bool: return mind.scene != null and mind.scene.id == &"staff_end", 6.0)
+	mind._cancel()
+	expect(await until(func() -> bool: return free_again(staff), 12.0), "a last bow that is broken off holds nobody for ever")
 	# the next morning everything belongs to nobody
 	Bus.morning.emit(World.clock.day + 1)
 	expect(deed.mine.is_empty() and deed.big() == 0, "the morning takes everything back")
@@ -709,7 +719,7 @@ func _film_staff() -> void:
 	(World.props as Props).smash(g, g.global_position)
 	await film_robin("staff_3", 8.0)
 	await skip_to(func() -> bool: return mind.scene == null, 20.0)
-	staff.left = 0.2
+	staff.left = 8.0
 	await film_robin("staff_4", 14.0)
 
 
