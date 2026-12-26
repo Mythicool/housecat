@@ -1,0 +1,312 @@
+extends Node3D
+## The Under: the hall below the floor boards under the sofa, where all lost things go. The node World.stage/Under.
+## It knows if the cat is here, finds and builds the parts in src/under/parts/, and lets the place sleep while the cat is in the house. docs/under/CONTRACTS.md says what it promises.
+##   Under          this node, always awake and cheap. It holds the two ways (way_in.gd, way_out.gd)
+##   Under/Place    everything else: air, shell, zones, parts. Hidden and without a body while the cat is in the house
+
+signal entered()                               ## everything is awake, the cat has landed
+signal left(how: StringName)                   ## the cat is in the house again, and the house is awake
+@warning_ignore("unused_signal")
+signal storm(on: bool, nozzle: Node3D)         ## only the part "storm" sends it: things fall up from now on
+
+const FLOOR := 0.5                             ## the top of the floor
+const SKY := 24.0                              ## the under side of the boards of the house
+const LAND := AABB(Vector3(18.0, FLOOR, -28.0), Vector3(36.0, SKY - FLOOR, 56.0))
+const BOX := AABB(Vector3(14.5, -0.5, -30.0), Vector3(43.5, 29.5, 60.0))       ## everything that belongs to the place. Beyond it Cat._stay_safe takes the cat home
+const HERE := Vector3(23.0, 2.4, 0.0)          ## where the cat arrives, and it looks east
+const EAST := -PI * 0.5
+const ZONES: Array[StringName] = [&"overlook", &"spire", &"dunes", &"vinyl", &"cliffs", &"sky"]
+const PARTS := "res://src/under/parts/"
+const ENDS: Array[StringName] = [&"title", &"quit", &"vet", &"bath_day"]       ## these bring the cat home at once
+const SHARE := 3.0                             ## milliseconds of building in one picture while somebody plays
+const SHARE_DARK := 60.0                       ## and while the screen is dark
+
+const Away := preload("res://src/under/away.gd")
+const Things := preload("res://src/under/things.gd")
+
+static var now: Node3D
+
+var inside := false
+var is_built := false
+var is_travelling := false
+var only: Array[StringName] = []               ## a test wants only these parts, [] = all
+var place: Node3D
+var air: Node                                  ## src/under/air.gd
+var shell: Node                                ## src/under/shell.gd
+var way_in: Node
+var way_out: Node
+var things := Things.new()                     ## the loose things of the place, see things.gd
+var visits := 0
+var build_ms := {}                             ## part -> milliseconds of work, for the tests
+
+var _away := Away.new()
+var _zones := {}
+var _parts := {}                               ## id -> node, also those that are not built yet
+var _order: Array[StringName] = []
+var _kept := {}
+var _known := false
+var _building := false
+var _in_a_hurry := false
+var _since := 0
+var _worked := 0
+var _trip := 0
+
+
+func _init() -> void:
+	name = "Under"
+	now = self
+	place = Node3D.new()
+	place.name = "Place"
+	place.visible = false
+	place.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(place)
+	for id in ZONES:
+		var z := Node3D.new()
+		z.name = String(id).capitalize()
+		place.add_child(z)
+		_zones[id] = z
+
+
+func _ready() -> void:
+	Bus.spells_end.connect(func(why: StringName) -> void: if why in ENDS: leave(why))
+	if World.sim: World.sim.get("keepers")["under"] = self
+	Away.name_the_runs(func() -> bool: return inside)
+	way_in = _extra("way_in", self)
+	way_out = _extra("way_out", place)
+	if not World.is_booted: await World.booted
+	know_parts()
+
+
+func _exit_tree() -> void:
+	if now == self: now = null
+
+
+static func is_in(p: Vector3) -> bool: return BOX.has_point(p)
+
+
+func zone(id: StringName) -> Node3D: return _zones.get(id)
+
+
+## Another part, or null. It may not be built yet when you ask while the place is being built.
+func part(id: StringName) -> Node: return _parts.get(id)
+
+
+# --- what is kept in the life of the cat ---
+
+## A dictionary of your own that is saved with the life of the cat. Ask for it each time, and put only what JSON knows into it: numbers, words, lists, dictionaries with words as keys.
+func kept(id: StringName) -> Dictionary:
+	return _kept.get_or_add(String(id), {})
+
+
+func pack() -> Dictionary: return _kept.duplicate(true)
+
+
+## {} is a new life, or an old one that has never been down here.
+func unpack(d: Dictionary) -> void:
+	_kept.clear()
+	for k: Variant in d: if d[k] is Dictionary: _kept[String(k)] = (d[k] as Dictionary).duplicate(true)
+
+
+# --- building ---
+
+## Finds the parts and tells them that the game has begun. One in each picture, so that nobody waits.
+func know_parts() -> void:
+	if _known: return
+	_known = true
+	var ids: Array[StringName] = []
+	for f in ResourceLoader.list_directory(PARTS):
+		if f.ends_with(".gd"): ids.append(StringName(f.get_basename()))
+	for id in ids:
+		if not only.is_empty() and not only.has(id): continue
+		await get_tree().process_frame
+		var script := load(PARTS + id + ".gd") as GDScript
+		if script == null or not script.can_instantiate():
+			push_error("The part %s of the Under cannot be read" % id)
+			continue
+		var p: Node = script.new()
+		p.name = String(id).to_pascal_case()
+		_parts[id] = p
+		_order.append(id)
+		place.add_child(p)
+		if p.has_method(&"at_home"): p.call(&"at_home", self)
+	_order.sort_custom(func(a: StringName, b: StringName) -> bool:
+		var x := _rank(a)
+		var y := _rank(b)
+		return x < y or x == y and String(a) < String(b))
+	_all_known.emit()
+signal _all_known()
+
+
+func _rank(id: StringName) -> int: return int((_parts[id].get_script() as GDScript).get_script_constant_map().get("ORDER", 50))
+
+
+## Builds the place, a little in each picture. hurry: the screen is dark or a test waits, so take larger bites.
+func build(hurry := false) -> void:
+	_in_a_hurry = _in_a_hurry or hurry
+	if is_built: return
+	if _building:
+		await _all_built
+		return
+	_building = true
+	_since = Time.get_ticks_usec()
+	if not _known: await know_parts()
+	elif _order.size() < _parts.size() or not is_node_ready(): await _all_known
+	air = _extra("air", place)
+	await _build_one(&"air", air)
+	shell = _extra("shell", place)
+	if shell == null: shell = _plain_floor()
+	await _build_one(&"shell", shell)
+	await _build_one(&"way_out", way_out)
+	for id in _order: await _build_one(id, _parts[id])
+	is_built = true
+	_building = false
+	_all_built.emit()
+signal _all_built()
+
+
+func _build_one(id: StringName, n: Node) -> void:
+	if n == null or not n.has_method(&"build"): return
+	_worked = 0
+	_since = Time.get_ticks_usec()
+	await n.call(&"build", self)
+	build_ms[id] = (_worked + Time.get_ticks_usec() - _since) / 1000.0
+	if not inside: things.put_away()
+	await breath()
+
+
+## In every long building loop: goes on at once, or waits for the next picture when this one has had its share.
+func breath() -> void:
+	var spent := Time.get_ticks_usec() - _since
+	if spent < (SHARE_DARK if _in_a_hurry or inside else SHARE) * 1000.0: return
+	_worked += spent
+	if not inside: things.put_away()          # nobody in the house may find a thing that lies down here
+	await get_tree().process_frame
+	_since = Time.get_ticks_usec()
+
+
+## A file beside this one that may still be missing.
+func _extra(file: String, under: Node) -> Node:
+	var path := "res://src/under/%s.gd" % file
+	if not ResourceLoader.exists(path): return null
+	var script := load(path) as GDScript
+	if script == null or not script.can_instantiate(): return null
+	var n: Node = script.new()
+	n.name = file.to_pascal_case()
+	under.add_child(n)
+	return n
+
+
+## Until shell.gd is there: something to stand on, and one lamp.
+func _plain_floor() -> Node:
+	var root := Node3D.new()
+	root.name = "PlainFloor"
+	place.add_child(root)
+	for b: Array in [[Vector3(36.0, 1.0, 56.0), Vector3(36.0, 0.0, 0.0)], [Vector3(6.0, 1.9, 10.0), Vector3(22.0, 1.45, 0.0)]]:
+		var body := StaticBody3D.new()
+		body.collision_layer = World.L_WORLD
+		body.set_meta(&"surf", &"fabric")
+		var shape := CollisionShape3D.new()
+		shape.shape = BoxShape3D.new()
+		(shape.shape as BoxShape3D).size = b[0]
+		var look := MeshInstance3D.new()
+		look.mesh = BoxMesh.new()
+		(look.mesh as BoxMesh).size = b[0]
+		body.add_child(shape)
+		body.add_child(look)
+		body.position = b[1]
+		root.add_child(body)
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(25.0, 9.0, 3.0)
+	lamp.omni_range = 40.0
+	lamp.light_energy = 6.0
+	root.add_child(lamp)
+	return root
+
+
+# --- coming and going ---
+
+## The cat comes down here. how: &"sofa" with the crack and the slide, &"test" is there at once.
+func enter(how: StringName = &"sofa") -> void:
+	if inside or is_travelling or World.cat == null: return
+	is_travelling = true
+	_trip += 1
+	var trip := _trip
+	var show_it := how == &"sofa" and way_in != null and way_in.has_method(&"go_down")
+	if show_it: await way_in.call(&"go_down")
+	if trip != _trip: return
+	await build(true)
+	if trip != _trip: return
+	_wake_up()
+	if show_it: await way_in.call(&"come_out")
+	if trip != _trip: return
+	is_travelling = false
+	entered.emit()
+
+
+## The cat goes home. how: &"bellows" flies, everything else is over within this call.
+func leave(how: StringName = &"bellows") -> void:
+	if not inside:
+		if is_travelling and how != &"bellows": _break_off()          # on its way down, the house has not slept yet
+		return
+	var show_it := how == &"bellows" and way_out != null and way_out.has_method(&"fly")
+	if show_it:
+		if is_travelling: return
+		is_travelling = true
+		_trip += 1
+		var trip := _trip
+		await way_out.call(&"fly")
+		if trip != _trip: return
+		_fall_asleep()
+		await way_out.call(&"slide_out")
+		if trip != _trip: return
+		is_travelling = false
+	else:
+		_break_off()
+		_fall_asleep()
+	left.emit(how)
+
+
+func _break_off() -> void:
+	_trip += 1
+	is_travelling = false
+	for w: Node in [way_in, way_out]: if w and w.has_method(&"stop"): w.call(&"stop")
+
+
+func _wake_up() -> void:
+	inside = true
+	visits += 1
+	_in_a_hurry = false
+	_away.go()
+	place.visible = true
+	place.process_mode = Node.PROCESS_MODE_INHERIT
+	if air and air.has_method(&"on"): air.call(&"on")
+	things.take_out()
+	for id in _order: if _parts[id].has_method(&"wake"): _parts[id].call(&"wake")
+	_put_cat(HERE, EAST)
+
+
+## The needs rest down here, but wool makes sparks: the zoomies are ready again after half a minute.
+func _physics_process(dt: float) -> void:
+	if inside and World.sim and World.state == &"playing": (World.cat as Cat).energy_burst = minf((World.cat as Cat).energy_burst + dt / 30.0, 1.0)
+
+
+## Everything in the other order. The cat stands before the sofa afterwards.
+func _fall_asleep() -> void:
+	for i in range(_order.size() - 1, -1, -1): if _parts[_order[i]].has_method(&"sleep"): _parts[_order[i]].call(&"sleep")
+	things.send_home()
+	inside = false
+	_put_cat(Away.DOOR, 0.0 if way_out == null else PI)
+	things.put_away()
+	if air and air.has_method(&"off"): air.call(&"off")
+	place.visible = false
+	place.process_mode = Node.PROCESS_MODE_DISABLED
+	_away.back()
+
+
+## The cat, with what it has in its mouth. The list of safe places of the cat is written anew, or it would be carried back into the other world.
+func _put_cat(at: Vector3, to_yaw: float) -> void:
+	var cat := World.cat as Cat
+	var thing := cat.holding as Prop if is_instance_valid(cat.holding) else null
+	cat.teleport(at, to_yaw)
+	cat._safe.assign([cat.global_transform])
+	things.follow(thing)

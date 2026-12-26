@@ -32,3 +32,5 @@ TEST `t_under_ways`, parts that do not need each other: `in out carry house quit
 DONE WHEN the parts are green on the HP, a film of 8 pictures from the crack to the overlook looks right (the look of the place itself comes from T0b), and the others can write `await there()`.
 
 ## STATE
+Step 1 done (26 Dec, 10:25): `under.gd boot.gd start.gd away.gd things.gd under.tscn under_bench.gd`, test part `frame` green. `start.gd` only extends `_boot()`, because main.gd of the last commit and of the working copy differ.
+Helpers of mine: `things.gd` = loose things change sides (they leave `Props.all` while the cat is in the house). `away.gd` = everything old that sleeps, with a list of undo steps.
