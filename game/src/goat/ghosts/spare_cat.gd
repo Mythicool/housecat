@@ -20,11 +20,39 @@ var _unseen := 0.0
 var _walks := 0
 
 
-func _init(snap: Dictionary) -> void:
+## Made while Smokey still falls about, and nobody sees it yet: so the change itself is not a long picture.
+func _init() -> void:
 	body = SecondCat.make(World.stage, &"smokey", NineLives.LAYER)
-	body.apply_pose(snap)
+	body.set_active(false)
 	_lies = randf_range(LONG.x, LONG.y)
-	MoverLamps.add(body.body, NineLives.LAYER, 0.15)
+
+
+## From now on it lies there. snap: how Smokey lies at this moment.
+func lie(snap: Dictionary) -> void:
+	body.body.dress()                            # the hit may have left something in the fur
+	body.set_active(true)
+	body.apply_pose(snap)
+	to_lamps(body)
+
+
+## The lamps treat it like the two others who always move (MoverLamps). Without that every lamp draws all its shadows again in every picture, for the bell on a collar.
+## All cats of this picture layer share the lamps of the first one, two that choose for themselves would take them away from each other.
+static func to_lamps(of: SecondCat) -> void:
+	var lamps := _lamps()
+	if lamps and not lamps.movers.any(func(m: Dictionary) -> bool: return m.bit == NineLives.LAYER): MoverLamps.add(of.body, NineLives.LAYER, 0.15)
+
+
+## And everything as before. A lamp that did not light this cat would not light the next one either.
+static func from_lamps(of: SecondCat) -> void:
+	var lamps := _lamps()
+	if lamps == null: return
+	for i in range(lamps.movers.size() - 1, -1, -1):
+		if not is_same(lamps.movers[i].root, of.body): continue
+		lamps._forget(i)
+		for id: StringName in World.light.lamps: (World.light.lamps[id].light as Light3D).light_cull_mask |= NineLives.LAYER
+
+
+static func _lamps() -> MoverLamps: return World.light.get_node_or_null(^"MoverLamps") as MoverLamps if World.light else null
 
 
 func tick(dt: float) -> void:
@@ -135,6 +163,5 @@ func leave() -> void:
 	if is_gone: return
 	is_gone = true
 	if not is_instance_valid(body): return
-	var lamps := World.light.get_node_or_null(^"MoverLamps") as MoverLamps if World.light else null
-	if lamps: for i in range(lamps.movers.size() - 1, -1, -1): if is_same(lamps.movers[i].root, body.body): lamps._forget(i)
+	from_lamps(body)
 	body.release()

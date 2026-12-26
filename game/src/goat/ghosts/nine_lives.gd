@@ -27,6 +27,7 @@ var on := false
 var used := 0
 var rest := 0.0
 var spares: Array[SpareCat] = []
+var _coming: SpareCat            ## the next of them, made while Smokey falls
 var stage := NONE
 var cost_usec := 0
 var _t := 0.0
@@ -68,6 +69,7 @@ func begin() -> void:
 	_tries = 0
 	_best = {}
 	c.locked = true
+	_coming = SpareCat.new()
 	Sfx.note(&"vibes", 58, c.global_position, 1.0)
 	Ghosts.me.walls.signs.later(0.22, func() -> void: if stage == LIES: Sfx.note(&"vibes", 51, c.global_position, 2.0))
 
@@ -82,7 +84,9 @@ func _physics_process(dt: float) -> void:
 		FLIES: _walk_out()
 	for i in range(spares.size() - 1, -1, -1):
 		spares[i].tick(dt)
-		if spares[i].is_gone: spares.remove_at(i)
+		if not spares[i].is_gone: continue
+		spares.remove_at(i)
+		if not spares.is_empty(): SpareCat.to_lamps(spares[0].body)
 	LifeRobin.tick(dt, spares)
 	cost_usec = Time.get_ticks_usec() - t0
 
@@ -98,6 +102,8 @@ func _wait_for_it() -> void:
 
 func _call_off() -> void:
 	stage = NONE
+	if _coming: _coming.leave()
+	_coming = null
 	rest = 5.0
 	(World.cat as Cat).locked = false
 
@@ -147,8 +153,9 @@ func _stands(c: Cat, at: Vector3) -> bool:
 func _change(c: Cat) -> void:
 	var was := c.global_transform
 	_body = c.global_position
-	var spare := SpareCat.new(SecondCat.snapshot(c.get_meta("body")))
-	spares.append(spare)
+	_coming.lie(SecondCat.snapshot(c.get_meta("body")))
+	spares.append(_coming)
+	_coming = null
 	_old_view = World.cam.global_transform
 	_old_fov = World.cam.fov
 	var from: Vector3 = _best.from
@@ -169,7 +176,7 @@ func _change(c: Cat) -> void:
 	_guide_before = c.camera.guide
 	c.camera.guide = _fly
 	Bus.trick.emit(&"life", "Spare cat", 60, _body)
-	_count()
+	Ghosts.me.walls.signs.later(0.2, _count)
 	changed.emit(_body, from)
 
 
@@ -240,6 +247,7 @@ func _free_arch(to: Vector3) -> float:
 
 
 func _count() -> void:
+	if World.state != &"playing": return
 	if used <= LIVES and World.ui and (World.ui as Ui).hud.visible: (World.ui as Ui).root.add_child(LifeSlip.new(LIVES - used + 1))
 	if used == 1: Ghosts.me.think("life", ["That was ONE. You have EIGHT more."])
 	elif used >= LIVES: Ghosts.me.think("counting", ["Nobody is COUNTING."])

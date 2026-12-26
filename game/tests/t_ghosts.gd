@@ -1,5 +1,5 @@
 extends CatBench
-## What nobody will believe. Parts: walls pounce robin (things in the walls), lives two eyes (nine lives), mirror once (the mirror), save cost, and film filmrobin filmlives filmmirror with a window
+## What nobody will believe. Parts: walls pounce robin (things in the walls), lives two eyes (nine lives), mirror once (the mirror), save cost, and film filmrobin filmlives filmmirror with a window, speed on a computer that nobody else uses
 ##   WITH="src/goat/ghosts src/goat/boot.gd src/house/light.gd src/sim/save.gd src/audio tests/t_ghosts.gd" bash tools/hp.sh <<< "g 200 --auto=t_ghosts --mods=core,gen,house,props,cat,human,sim,goat --mind --only=walls,pounce"
 
 var cat: Cat
@@ -35,8 +35,8 @@ func go() -> void:
 		Ghosts.me.stop()
 		hunt.rest = 0.0
 		lives.rest = 0.0
-		lives.on = part in ["lives", "two", "eyes", "save", "cost", "filmlives"]
-		mirror.on = part in ["mirror", "once", "save", "cost", "filmmirror"]
+		lives.on = part in ["lives", "two", "eyes", "save", "cost", "filmlives", "speed"]
+		mirror.on = part in ["mirror", "once", "save", "cost", "filmmirror", "speed"]
 		mirror.over = false
 		tricks.clear()
 		words.clear()
@@ -314,6 +314,11 @@ func _robin() -> void:
 # =====================================================================  nine lives
 
 const HIGH := Vector3(-3.0, 2.05, 0.7)          ## the living room, above bare floor
+## So many lamps light the picture layer of the other cats.
+func lamps_that_light() -> int:
+	return World.light.lamps.values().reduce(func(n: int, l: Dictionary) -> int: return n + int((l.light as Light3D).light_cull_mask & NineLives.LAYER != 0), 0)
+
+
 const PLACES := [HIGH, Vector3(-4.3, 2.05, 1.1), Vector3(-5.0, 2.05, 2.4)]
 
 ## Falls from there without bones, and does not survive it.
@@ -365,6 +370,7 @@ func _lives() -> void:
 	await stand(Vector3(-5.6, 0.0, 4.2), 2.4)
 	expect(await until(func() -> bool: return spare.is_gone, 40.0), "goes round a corner and is gone (%.1f m from there)" % spare.body.at.distance_to(lives._body))
 	expect(not spare.body.visible and SecondCat._pool.has(spare.body), "and waits for the next time")
+	expect(lamps_that_light() == World.light.lamps.size(), "all %d lamps would light the next one" % World.light.lamps.size())
 	# a bed is soft
 	lives.rest = 0.0
 	var bed := World.ray(Vector3(4.6, 2.0, 2.8), Vector3(4.6, 0.1, 2.8), World.SOLID)
@@ -385,6 +391,7 @@ func _lives() -> void:
 	lives.used = 8
 	fall()
 	await until_changed()
+	await secs(0.4)
 	expect(lives.used == 9 and thoughts.any(func(t: String) -> bool: return t.contains("COUNTING")), "after nine nobody is counting: %s" % [thoughts.slice(-2)])
 	await secs(1.4)
 
@@ -401,12 +408,16 @@ func _two() -> void:
 		await secs(1.4)
 	cat.stunt.rise()
 	expect(SecondCat._pool.size() + 2 <= 3, "no more bodies than that were made (%d wait)" % SecondCat._pool.size())
+	var movers: Array[Dictionary] = (World.light.get_node(^"MoverLamps") as MoverLamps).movers
+	expect(movers.filter(func(m: Dictionary) -> bool: return m.bit == NineLives.LAYER).size() == 1, "both share the lamps of the first one")
 	var one := lives.spares[0]
 	await stand(one.body.at + Vector3(0.45, 0.0, 0.0), PI * 0.5)
 	expect(await until(func() -> bool: return one.stage != SpareCat.LIES, 4.0), "who sniffs at it wakes it")
 	await secs(0.6)
 	cat.teleport(one.body.at + Vector3(0.1, 0.0, 0.0), PI * 0.5)
 	expect(await until(func() -> bool: return one.is_gone, 1.0) and tricks.has(&"met"), "who touches it has met themselves: %s" % [words.slice(-1)])
+	await ticks(3)
+	expect(lives.spares.size() == 1 and movers.any(func(m: Dictionary) -> bool: return is_same(m.root, lives.spares[0].body.body)), "then the other one has them")
 
 
 func _eyes() -> void:
@@ -472,7 +483,7 @@ static func hips(of: CatBody) -> Vector3: return (of.skel.global_transform * of.
 func is_as_before(guide: Callable) -> bool:
 	await wait(2)
 	var views := mirror.get_children().filter(func(n: Node) -> bool: return n is MirrorView and not n.is_queued_for_deletion())
-	return mirror.stage == MirrorCat.OFF and mirror.view == null and mirror.other == null and views.is_empty() and World.cam.cull_mask & MirrorCat.LAYER != 0 and (World.cam as CatCamera).guide == guide and cat.attention == null and cat.wanted_look("puff") < 0.0
+	return mirror.stage == MirrorCat.OFF and mirror.view == null and mirror.other == null and views.is_empty() and World.cam.cull_mask & MirrorCat.LAYER != 0 and lamps_that_light() == World.light.lamps.size() and (World.cam as CatCamera).guide == guide and cat.attention == null and cat.wanted_look("puff") < 0.0
 
 
 func _mirror() -> void:
@@ -671,6 +682,45 @@ func _cost() -> void:
 		n += 1
 	expect(n > 100 and idle < 30 and begins < 14000 and sum / 1000.0 / maxi(n, 1) < 1.0, "the mirror: %.3f ms when nobody is there, %.2f ms to begin, then %.3f ms in a picture" % [idle / 1000.0, begins / 1000.0, sum / 1000.0 / maxi(n, 1)])
 	mirror.stop()
+
+
+## The longest picture for so many seconds, milliseconds.
+func longest(seconds: float) -> float:
+	var worst := 0.0
+	var start := Time.get_ticks_usec()
+	var last := start
+	while last - start < seconds * 1e6:
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		worst = maxf(worst, (now - last) / 1000.0)
+		last = now
+	return worst
+
+
+## QUIET=1 TAG=x bash tools/gd.sh 240 --resolution 2560x1440 -- --auto=t_ghosts --mods=core,gen,house,props,cat,human,sim,goat --mind --only=speed
+func _speed() -> void:
+	await stand(Vector3(HIGH.x, 0.0, HIGH.z), 0.6)
+	await secs(3.0)
+	await perf("one cat", 3.0)
+	print("    longest picture without a fall %.1f ms" % await longest(2.0))
+	fall()
+	print("    longest picture while a life is lost %.1f ms" % await longest(2.6))
+	if not lives.spares.is_empty():
+		lives.spares[0]._lies = 60.0
+		await perf("a spare cat before the eye", 3.0)
+	lives.stop()
+	cat.stunt.rise()
+	mirror.on = false
+	await at_the_mirror()
+	await secs(3.0)
+	await perf("the bathroom", 3.0)
+	print("    longest picture there %.1f ms" % await longest(2.0))
+	mirror.on = true
+	await until_mirror(MirrorCat.SAME, 12.0)
+	print("    longest picture while the mirror begins %.1f ms" % await longest(1.4))
+	await perf("the mirror shows a cat", 3.0)
+	print("    longest picture until it is over %.1f ms" % await longest(9.0))
+	expect(mirror.stage in [MirrorCat.AGAIN, MirrorCat.FADES, MirrorCat.OFF] and mirror.over, "it was all there")
 
 
 # =====================================================================  to look at (needs a window)

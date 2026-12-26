@@ -7,6 +7,7 @@ extends Node3D
 
 const GLASS := Rect2(-0.2795, 1.2155, 0.559, 0.709)          ## the metal between the frame, in the space of the basin (x, y)
 const FRONT := 0.0424                                       ## metres before the wall
+const DEEP := 2.5                                           ## metres from the glass to the wall behind the cat. Without an end it draws the garden through this wall: 30 million triangles instead of 4
 const SHOWN := 0.05                                         ## metres of the counter that one sees below the paws
 
 var there := 0.0:                ## 0 .. 1
@@ -91,4 +92,4 @@ func _process(_dt: float) -> void:
 	var at := Vector3(from.x, from.y - low, FRONT - far)
 	_cam.global_transform = BathParts.BASIN * Transform3D(Basis(Vector3.LEFT, Vector3.UP, Vector3.FORWARD), at)
 	var mid := GLASS.get_center() - Vector2(at.x, at.y + low)
-	_cam.set_frustum(GLASS.size.y, Vector2(-mid.x, mid.y), far, 30.0)
+	_cam.set_frustum(GLASS.size.y, Vector2(-mid.x, mid.y), far, far + DEEP)

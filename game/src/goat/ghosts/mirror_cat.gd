@@ -74,7 +74,8 @@ func begin() -> void:
 	_now = 0.0
 	_film.clear()
 	other = SecondCat.make(World.stage, &"smokey", LAYER)
-	(other.body.skel.get_node(^"Shadow") as Node3D).visible = false           # a shadow would also lie in the room
+	_throws_shadow(false)                        # it would also lie in the room
+	SpareCat.to_lamps(other)
 	other.apply_pose(SecondCat.snapshot(c.get_meta("body")))
 	World.cam.cull_mask &= ~LAYER
 	view = MirrorView.new(World.SEE_CAT)
@@ -198,6 +199,11 @@ func _is_in_the_picture() -> bool:
 	return false
 
 
+func _throws_shadow(yes: bool) -> void:
+	(other.body.skel.get_node(^"Shadow") as Node3D).visible = yes
+	other.body.bell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if yes else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
 ## At once, and nothing of it is left.
 func stop() -> void:
 	if stage == OFF: return
@@ -210,7 +216,8 @@ func stop() -> void:
 		if c.camera and c.camera.guide == _lean_in: c.camera.guide = _guide_before
 	if is_instance_valid(World.cam): World.cam.cull_mask |= LAYER
 	if is_instance_valid(other):
-		(other.body.skel.get_node(^"Shadow") as Node3D).visible = true
+		_throws_shadow(true)
+		SpareCat.from_lamps(other)
 		other.release()
 	other = null
 	if is_instance_valid(view): view.queue_free()
