@@ -1,5 +1,7 @@
 # The Under: diary, newest first
 
+**26 December, 14:35, lead.** T7 (bunnies, sleeper): the herd is accepted, 6 draws, 0.35 ms. The sleeper goes back once: in the loaf pose his body is open behind the shoulder (`sleeper_eye.jpg`). Drive C: was down to 1.1 GB: the page file has grown to 12 GB because twenty open sessions hold ten helper programs each. The finished ones are stopped, a message wakes them again.
+
 **26 December, 13:58, lead.** T2 (metronome) is accepted: the cat holds on to the brass weight, the lower the weight the faster it swings, letting go in the middle throws 16 to 18 m (`shots/under/metro_near.jpg`). For the last check by hand: does one see that the reel of yarn is the way up, and is the sling too generous?
 
 **26 December, 13:30, lead.** Speed with wave one, 2560 x 1440 on the RX 6800 XT: 103 to 128 pictures per second, card 7 to 9 ms, 706 to 970 draws, 10 to 13 million triangles (hall alone: 134, 213 draws, 2.4 million). For the parts that come: 500 draws and 5 ms of the card are left in all, not for each.
