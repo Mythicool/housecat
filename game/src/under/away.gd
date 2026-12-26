@@ -18,6 +18,7 @@ func go() -> void:
 	is_away = true
 	if Tricks.me: Tricks.me.run.finish()
 	Bus.spells_end.emit(&"under")
+	_cat()
 	_people()
 	_time()
 	_house()
@@ -70,6 +71,13 @@ func _stop(root: Node) -> void:
 
 
 # --- who and what ---
+
+## What the Under does to the cat stays in the Under, also when somebody forgets to take it back.
+func _cat() -> void:
+	var cat := World.cat as Cat
+	cat.attention = null
+	for what: StringName in [&"attention", &"driver", &"weight", &"slick", &"light_bones", &"rubber"]: _set_value(cat, what, cat.get(what))
+
 
 ## Robin stands still in the same step, sees nothing, hears nothing, and keeps the list of what they have found.
 func _people() -> void:

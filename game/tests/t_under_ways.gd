@@ -14,6 +14,7 @@ func go() -> void:
 
 
 func _frame() -> void:
+	if World.main.scene_file_path == "res://under.tscn": expect(Under.now != null, "the start scene has loaded the place")
 	await there()
 	var cat := World.cat as Cat
 	expect(under.inside and Under.is_in(cat.global_position), "the cat is there: %s" % cat.global_position)
@@ -153,6 +154,7 @@ func _state() -> Dictionary:
 	d["lamps on"] = l.lamps.values().map(func(x: Dictionary) -> Array: return [x.on, x.light.visible, x.light.light_energy, x.light.shadow_caster_mask])
 	d["house"] = [World.house.visible, World.house.process_mode, World.house.view.is_processing(), World.house.shadows.is_processing()]
 	d["rooms"] = World.house.view._left.duplicate()
+	d["cat"] = [_cat().weight, _cat().light_bones, _cat().slick, _cat().rubber, _cat().driver, _cat().attention, _cat().locked]
 	d["Props.also"] = Props.also
 	d["Props.all"] = Props.all.duplicate()
 	d["places of all things"] = Props.all.map(func(p: Prop) -> Vector3: return p.global_position.snapped(Vector3.ONE * 0.001))
@@ -212,6 +214,8 @@ func _house() -> void:
 	hold("forward")
 	await secs(2.0)
 	release("forward")
+	_cat().weight = 9.0
+	_cat().light_bones = 0.5
 	World.noise(Vector3(19.0, 1.0, 0.0), 1.0, &"break", null)
 	Bus.mischief.emit(&"broke", null, 5, Vector3(24.0, 2.4, 0.0))
 	await secs(18.0)

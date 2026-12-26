@@ -32,10 +32,10 @@ TEST `t_under_ways`, parts that do not need each other: `in out carry house quit
 DONE WHEN the parts are green on the HP, a film of 8 pictures from the crack to the overlook looks right (the look of the place itself comes from T0b), and the others can write `await there()`.
 
 ## STATE
-DONE, 26 December, 11:05. All steps are committed.
+DONE, 26 December, 11:20. All steps are committed.
 - Files: `under.gd` (the place, building, coming and going), `away.gd` (what sleeps in the house, with a list of undo steps), `things.gd` (loose things change sides), `travel.gd` (takes the cat, the blink, the lens), `way_in.gd`, `way_out.gd`, `boot.gd`, `start.gd`, `shaders/under/way_gap.gdshader`, `tests/under_bench.gd`, `tests/t_under_ways.gd`.
 - Proof on the HP: `frame in out carry house quit sleep many` green, `house` compares about 125 values after a visit of 20 s with the whole game. `t_boot` with `res://under.tscn` green on the computer of the user. Pictures: `shots/under/{crack,bellows,film_in,film_out}.jpg`.
-- Other than in the brief: the crack is at (-0.83, 0, 2.84), because the middle leg of the sofa stands at x -1.2. The bellows stand at (24.2, 2.4, -2.35), because the velvet roll hid the old place. `start.gd` extends `_boot()`, not `_collect()`: the last commit of main.gd has no `_collect()`. A run down there is written under the name "under" in the records of the runs, not in a list of our own.
+- Other than in the brief: the crack is at (-0.83, 0, 2.84), because the middle leg of the sofa stands at x -1.2. The bellows stand at (24.2, 2.4, -2.35), because the velvet roll hid the old place. `start.gd` waits for `World.booted` and needs nothing else of main.gd. With `--mods=` the place comes only when `under` is named. A run down there is written under the name "under" in the records of the runs, not in a list of our own.
 - The bodies of the house stay in the physics while it sleeps (only scripts and looks stop), or 370 sleeping things would lose their floor.
 - Speed (1920 x 1080, RX 6800 XT): the switch takes 12 ms, back 3 ms, the crack 0.01 ms. Building beside the game takes 4 s in the living room (3 s of work, nearly all of it the shell), its longest stop was 133 ms. T0b knows it, `under.aside()` and `under.bites` help.
 - Weak: the first visit is dark for longer (first pictures of the hall), the first 0.4 s in the sleeve are nearly black (light of T0b). An export was not tried (`ResourceLoader.list_directory` finds the parts). Gemini had no allowance to judge the pictures.
