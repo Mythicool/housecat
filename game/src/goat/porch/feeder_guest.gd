@@ -188,45 +188,56 @@ func _make_face(k: Kit) -> void:
 func _make_wing(side: float) -> void:
 	var k := Kit.new()
 	k.frame = Transform3D(Basis.from_scale(Vector3(side, 1, 1)), Vector3.ZERO)
-	# The shoulder begins inside the breast on both the up and down stroke.
-	k.tint = Color("705b40")
-	k.sheet(16, 10, func(u: float, v: float) -> Vector3:
-		var bow := sqrt(maxf(0.0001, 4.0 * v * (1.0 - v)))
-		return Vector3(-0.014 + 0.069 * v, 0.005 * v + cos(TAU * u) * 0.015 * bow * (1.3 - 0.8 * v),
-				0.007 * v - 0.021 * bow * sin(TAU * u)), Kit.HERE, _plume, Vector2(0.11, 0.069))
-	# Primaries overlap towards the wrist, then open into a curved fan.
-	for i in 10:
-		var t := i / 9.0
-		var reach := 0.086 - 0.029 * t * t + 0.006 * sin(5.5 * t)
-		var root := Vector3(0.014, 0.001, -0.011 + 0.024 * t)
-		var tip := Vector3(reach, 0.005 - 0.006 * t, -0.013 + 0.041 * t)
-		_feather(k, root, tip, 0.0054, Color("41382f").lerp(Color("785f43"), t))
-	# Two staggered rows of coverts shade the roots of the flight feathers.
+	# The shoulder rolls out of the mantle. In the folded pose local Y
+	# faces outwards and the long axis draws in towards the tail.
+	k.tint = Color("776149")
+	k.sheet(16, 11, func(u: float, v: float) -> Vector3:
+		var bow := maxf(0.001, sin(PI * v))
+		var span := 0.5 - 0.5 * cos(PI * v)
+		var crown := 0.018 * bow * (1.27 - 0.54 * span)
+		return Vector3(-0.012 + 0.071 * span, -0.001 + cos(TAU * u) * crown,
+				0.002 * span - 0.018 * bow * sin(TAU * u)), Kit.HERE, _plume, Vector2(0.11, 0.071))
+	# Rounded fan, with the longest primaries just behind the leading edge.
+	for i in 8:
+		var t := i / 7.0
+		var reach := 0.084 - 0.036 * (t - 0.22) * (t - 0.22) - 0.009 * t
+		var root := Vector3(0.014, 0.002, -0.009 + 0.017 * t)
+		var tip := Vector3(reach, 0.003 + 0.004 * sin(PI * t), -0.009 + 0.023 * t)
+		_feather(k, root, tip, 0.0049, 0.006, Color("43392f").lerp(Color("735b43"), t))
+	# Staggered coverts start under the shoulder and arc over the quills.
 	for row in 2:
-		for i in 7:
-			var t := (i + 0.4 * row) / 6.4
+		for i in 6:
+			var t := (i + 0.42 * row) / 5.42
 			var arch := sin(PI * t)
-			var root := Vector3(0.008 - 0.010 * row, 0.005 + 0.008 * arch, -0.012 + 0.026 * t)
-			var tip := Vector3(0.050 + 0.010 * arch - 0.016 * row - 0.006 * t, 0.008 + 0.004 * row, -0.013 + 0.035 * t)
-			_feather(k, root, tip, 0.0059, Color("5f4934").lerp(Color("877152"), 0.4 + 0.36 * cos(13.0 * t + row)))
-	_wings.append(k.build(_body, "Left" if side < 0 else "Right", Kit.put(side * 0.018, 0.006, -0.014)))
-	_fold.append(Basis(Vector3.RIGHT, 0.14) * Basis(Vector3.BACK, -side * PI * 0.5) * Basis(Vector3.UP, -side * PI * 0.5))
+			var root := Vector3(0.009 - 0.009 * row, 0.003, -0.008 + 0.016 * t)
+			var reach := 0.047 + 0.009 * arch - 0.016 * row - 0.006 * t
+			var tip := Vector3(reach, 0.006 + 0.005 * arch + 0.004 * row, -0.011 + 0.025 * t)
+			var tone := Color("644e37").lerp(Color("887252"), 0.45 + 0.28 * cos(13.0 * t + row))
+			_feather(k, root, tip, 0.0055, 0.005 + 0.004 * arch, tone)
+	_wings.append(k.build(_body, "Left" if side < 0 else "Right", Kit.put(side * 0.021, 0.006, -0.014)))
+	var tuck := Basis(Vector3.UP, -side * 0.155) * Basis(Vector3.RIGHT, 0.14)
+	_fold.append(tuck * Basis(Vector3.BACK, -side * PI * 0.5) * Basis(Vector3.UP, -side * PI * 0.5))
 
 
-func _feather(k: Kit, root: Vector3, tip: Vector3, width: float, colour: Color) -> void:
+func _feather(k: Kit, root: Vector3, tip: Vector3, width: float, arch: float, colour: Color) -> void:
+	# Spend the final three sections on the short curved end of the vane.
+	const SECTIONS := [0.0, 0.12, 0.34, 0.60, 0.80, 0.94, 0.99, 1.0]
 	k.tint = colour
-	k.sheet(6, 6, func(u: float, v: float) -> Vector3:
-		var p := root.lerp(tip, v)
+	k.sheet(6, 7, func(u: float, v: float) -> Vector3:
+		var s: float = SECTIONS[roundi(7.0 * v)]
+		var p := root.lerp(tip, s)
 		var a := TAU * u
-		var taper := sqrt(maxf(0.001, 1.0 - v * v * v))
-		p.z += 0.004 * v * v - width * taper * sin(a)
-		p.y += 0.004 * sin(PI * v) + 0.0016 * taper * cos(a)
+		var cap := maxf(0.0, (s - 0.86) / 0.14)
+		var taper := (1.0 - 0.18 * s) * sqrt(maxf(0.0001, 1.0 - cap * cap))
+		p.z += 0.002 * sin(PI * s) - width * taper * sin(a)
+		p.y += arch * sin(PI * s) + 0.00145 * taper * cos(a)
 		return p, Kit.HERE, _plume, Vector2(width * 4, root.distance_to(tip)))
 	var buf: Kit.Buf = k._bufs[_plume]
-	for i in range(buf.c.size() - 49, buf.c.size()):
-		var q := i - buf.c.size() + 49
-		var edge := 0.20 if q % 7 == 2 else 0.0
-		buf.c[i] = colour.lerp(Color("dbb988"), edge + 0.17 * smoothstep(28, 48, q))
+	var start := buf.c.size() - 7 * SECTIONS.size()
+	for i in range(start, buf.c.size()):
+		var q := i - start
+		var edge := 0.13 if q % 7 == 2 else 0.0
+		buf.c[i] = colour.lerp(Color("dbb988"), edge + 0.13 * smoothstep(29, 54, q))
 
 
 func _physics_process(dt: float) -> void:

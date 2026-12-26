@@ -63,6 +63,10 @@ static func rail(root: Node3D) -> void:
 	var white := Kit.new()
 	var w := Garden.mat(&"oak", WOOD, 0.75)
 	var d := Garden.mat(&"oak", DARK, 0.6)
+	# The same weathered oak and forged iron as the garden fence. The
+	# balusters share a mesh but take their grain from different cuts.
+	w.set_shader_parameter("fence_oak", true)
+	d.set_shader_parameter("fence_oak", true)
 	var s := snow()
 	var bars := []
 	var top := Porch.DECK + Porch.RAIL
@@ -78,25 +82,63 @@ static func rail(root: Node3D) -> void:
 		k.box(Vector3(long, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (top - 0.066)), d)
 		k.box(Vector3(long, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (Porch.DECK + 0.13)), d)
 		var posts := maxi(roundi(long / 1.55), 1)
+		var n := int(long / 0.118)
 		for i in posts + 1:
 			if i == posts and nr < 2: continue                      # the next side begins with this post
 			var p := a.lerp(b, i / float(posts))
-			k.box(Vector3(0.092, Porch.RAIL + 0.40, 0.092), Transform3D(turn, p + Vector3.UP * (Porch.DECK + (Porch.RAIL - 0.20) * 0.5)), w, 0.006)
-			cushion(white, Vector3(0.125, 0.085, 0.125), Transform3D(turn, p + Vector3.UP * top), s, p.x * 3.0 + p.z)
+			var gate := (nr == 2 and i == posts) or (nr == 3 and i == 0)
+			_rail_post(k, Transform3D(turn, p), w, gate)
+			cushion(white, Vector3(0.087, 0.025, 0.100), Transform3D(turn, p + Vector3.UP * (top + 0.080)), s, p.x * 3.0 + p.z)
 			if i < posts:
 				var q := a.lerp(b, (i + 1.0) / posts)
 				var gap := p.distance_to(q) - 0.14
 				cushion(white, Vector3(gap, 0.070, 0.120), Transform3D(turn, (p + q) * 0.5 + Vector3.UP * top), s, p.x + p.z * 2.0)
-		var n := int(long / 0.118)
-		for i in n:
-			var p := a + way * (i + 0.5) * long / n
-			bars.append(Transform3D(turn, p + Vector3.UP * (Porch.DECK + Porch.RAIL * 0.5 + 0.02)))
+				# Keep the original count, but set out the clear spaces between
+				# the post faces. No more half balusters inside the corner posts.
+				var count := roundi(n * (i + 1.0) / posts) - roundi(n * i / float(posts))
+				var pitch := (p.distance_to(q) - 0.092 + 0.034) / (count + 1)
+				for j in count:
+					var foot := p + way * (0.029 + pitch * (j + 1))
+					bars.append(Transform3D(turn, foot + Vector3.UP * (Porch.DECK + Porch.RAIL * 0.5 + 0.02)))
 		nr += 1
 	k.build(root, "Rail")
 	white.build(root, "RailSnow").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var bar := Kit.new()
 	bar.box(Vector3(0.034, Porch.RAIL - 0.20, 0.034), Vector3.ZERO, d, 0.004)
 	Kit.spread(root, "Bars", bar.mesh(), bars)
+
+
+## Folded cap over the end grain. Coach screws pass through square washers
+## on the garden face. The two ends at the ramp have longer tie plates.
+static func _rail_post(k: Kit, at: Transform3D, wood: Material, gate: bool) -> void:
+	var top := Porch.DECK + Porch.RAIL
+	var phase := at.origin.x * 8.5 + at.origin.z * 5.7
+	k.frame = at
+	k.tint = Color("d7d9da").lerp(Color.WHITE, 0.56 + 0.42 * sin(phase))
+	var grain: Kit.Buf = k._bufs[wood]
+	var first := grain.v.size()
+	k.shift = false
+	k.box(Vector3(0.092, Porch.RAIL + 0.366, 0.092), Vector3(0, Porch.DECK + (Porch.RAIL - 0.234) * 0.5, 0), wood, 0.005)
+	k.shift = true
+	# Centre one oak stave on the post, with a cooler damp foot.
+	for j in range(first, grain.v.size()):
+		grain.uv[j] += Vector2(fposmod(phase, 1.2), 0.05625)
+		if grain.v[j].y < Porch.DECK: grain.c[j] *= Color("a6aaae")
+	# Alpha selects iron in the opaque outdoor material. The cap fits
+	# inside the original post width, including on the opening side.
+	k.tint = Color("63666766")
+	k.box(Vector3(0.092, 0.015, 0.092), Vector3(0, top + 0.0725, 0), wood, 0.002)
+	for y: float in [top - 0.066, Porch.DECK + 0.13]:
+		var sign_y := -1.0 if y > 0.5 else 1.0
+		var reach := 0.060 if gate else 0.0
+		k.tint = Color("53535966")
+		k.box(Vector3(0.045, 0.045 + reach, 0.004), Vector3(0, y + sign_y * reach * 0.5, 0.047), wood, 0.0)
+		for i in (2 if gate else 1):
+			var bolt := Kit.put(0, y + sign_y * reach * i, 0.049, 0, 90)
+			k.tint = Color("918b8266")
+			k.lathe([[0.011, -0.001], [0.011, 0.004], [0.009, 0.006], [0, 0.006]], bolt, wood, 0.0, 6)
+	k.tint = Color.WHITE
+	k.frame = Kit.HERE
 
 
 ## A garden bench. In summer somebody reads here. at: the middle of its back, on the boards.

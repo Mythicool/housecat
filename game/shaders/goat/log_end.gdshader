@@ -1,8 +1,8 @@
 shader_type spatial;
 render_mode diffuse_lambert, specular_schlick_ggx;
 
-// A saw cut. UV is in radii about the pith. The last coordinate in the
-// vertex colour holds a different split direction for each billet.
+// Both halves of one log share the same grain seed in COLOR.a.
+// Saw cuts use radii about the pith. Cleft faces use metres along the grain.
 global uniform vec3 sky_side;
 global uniform vec3 sky_up;
 global uniform vec3 sky_down;
@@ -24,10 +24,8 @@ float check(vec2 p, vec2 dir, float pixel, float chip) {
 	return smoothstep(0.06, 0.39, d) * crack * min(1.0, 0.022 / pixel);
 }
 
-void fragment() {
-	float id = COLOR.a;
-	float pixel = max(0.001, length(fwidth(UV)));
-	vec2 p = UV * vec2(1.0, 1.05) + 0.05 * (id - 0.5);
+vec3 end_grain(vec3 base, vec2 uv, float pixel, float id) {
+	vec2 p = uv * vec2(1.0, 1.05) + 0.05 * (id - 0.5);
 	float chip = noise_at(p * 8.0 + id * 16.0) - 0.5;
 	float r = length(p) + 0.036 * sin(p.x * 4.2 + id * 6.0) + chip * 0.024;
 	float age = r * (8.0 + id * 6.0) + 0.28 * sin(15.0 * r);
@@ -36,10 +34,23 @@ void fragment() {
 	float fibre = rough_cut * (1.0 - smoothstep(0.008, 0.045, pixel));
 	vec2 dir = vec2(cos(TAU * id), sin(TAU * id));
 	float cracks = max(check(p, dir, pixel, chip), 0.74 * check(p, -dir.yx, pixel, chip));
-	vec3 base = pow(COLOR.rgb, vec3(2.2));
 	base *= (0.81 + 0.22 * smoothstep(0.35, 0.72, r) + 0.20 * chip + 0.35 * fibre);
 	base *= 1.0 - 0.38 * rings - 0.15 * exp(-r * r * 128.0);
-	ALBEDO = base * (1.0 - 0.94 * cracks);
+	float rind = smoothstep(0.927 - pixel, 0.976 + pixel, length(uv) + chip * 0.036);
+	return base * (1.0 - 0.94 * cracks) * mix(vec3(1.0), vec3(0.22, 0.18, 0.15), rind);
+}
+
+void fragment() {
+	vec3 base = pow(COLOR.rgb, vec3(2.2));
+	float pixel = max(0.0001, length(fwidth(UV)));
+	if (UV.x > 2.0) {
+		vec2 fibre = UV * vec2(11.0, 290.0) + COLOR.a * 10.0;
+		float streak = noise_at(fibre) - 0.5;
+		base *= 1.07 + streak * 0.65 * (1.0 - smoothstep(0.001, 0.006, pixel));
+	} else {
+		base = end_grain(base, UV, pixel, COLOR.a);
+	}
+	ALBEDO = base;
 	ROUGHNESS = 0.86;
 	SPECULAR = 0.16;
 	vec3 w = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);

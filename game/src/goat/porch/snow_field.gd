@@ -86,6 +86,23 @@ func _build(area: Rect2) -> void:
 			k += 1
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
+	if area == Porch.AREA and World.house and World.house.garden:
+		# Store the lawn in the otherwise unused mesh height. Only the
+		# outer apron needs its slope. Leave low, full and now untouched.
+		var lawn := _ask(area, World.house.garden.snow_level)
+		var normals := PackedVector3Array()
+		normals.resize(v.size())
+		normals.fill(Vector3.UP)
+		var margin := ceili(0.36 / CELL)
+		for z in nz:
+			for x in nx:
+				if mini(mini(x, nx - 1 - x), nz - 1 - z) > margin: continue
+				var i := z * nx + x
+				v[i].y = lawn[i]
+				var dx := lawn[i - mini(x, 1)] - lawn[i + mini(nx - 1 - x, 1)]
+				var dz := lawn[i - mini(z, 1) * nx] - lawn[i + mini(nz - 1 - z, 1) * nx]
+				normals[i] = Vector3(dx, 2.0 * CELL, dz).normalized()
+		a[Mesh.ARRAY_NORMAL] = normals
 	a[Mesh.ARRAY_VERTEX] = v
 	a[Mesh.ARRAY_TEX_UV] = u
 	a[Mesh.ARRAY_INDEX] = t
@@ -97,6 +114,7 @@ func _build(area: Rect2) -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_tex = ImageTexture.create_from_image(_picture(now))
 	_mat.shader = load("res://shaders/goat/snow_field.gdshader")
+	_mat.set_shader_parameter("join_lawn", a[Mesh.ARRAY_NORMAL] != null)
 	_mat.set_shader_parameter("high", _tex)
 	_mat.set_shader_parameter("untouched", ImageTexture.create_from_image(_picture(full)))
 	_mat.set_shader_parameter("cells", Vector2(nx, nz))

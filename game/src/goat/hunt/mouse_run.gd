@@ -23,26 +23,18 @@ func _ready() -> void:
 	name = "MouseRun"
 	var m := Garden.mat(&"", Color.WHITE, 0.0)
 	var k := Kit.new()
+	var snow := Kit.Buf.new()
+	k._bufs[m] = snow
 	var r := RandomNumberGenerator.new()
 	r.seed = 3075
 	for p: Vector2 in HOLES:
-		k.frame = Transform3D(slope(p), on_snow(p))
-		k.tint = Color("40373b")
-		k.sphere(Vector3(0.079, 0.012, 0.057), Vector3.ZERO, m, 16)
-		for i in 15:
-			var a := TAU * i / 15.0
-			k.tint = Color("deebfa")
-			k.sphere(Vector3(0.033, r.randf_range(0.014, 0.026), 0.031), Vector3(0.087*cos(a), -0.004, 0.065*sin(a)), m, 10)
-		for j in 23:
-			var a := r.randf_range(0.0, TAU)
-			var base := Vector3(cos(a), 0, sin(a)) * r.randf_range(0.08, 0.18)
-			var tall := r.randf_range(0.09, 0.36)
-			var tip := base * 1.7 + Vector3(0.045, tall * 0.77, 0)
-			k.tint = Color("8a6543").lerp(Color("e2ba79"), r.randf())
-			k.tube([base + Vector3.DOWN * 0.04, base + Vector3.UP * tall * 0.58, tip], [0.004, 0.0025, 0.0008], Kit.HERE, m, true, 0, 4)
-			if j % 3 == 0:
-				var dir := (tip - base - Vector3.UP * tall * 0.58).normalized()
-				k.tube([tip, tip + dir * 0.023, tip + dir * 0.070], [0.004, 0.009, 0.001], Kit.HERE, m, false, 1, 6)
+		var back := 1.0 if p.y < 12.0 else -1.0
+		_mouth(snow, p, back)
+		# Keep the centre open between two tall clumps and a broken, shorter tuft.
+		var flank := 1.0 if r.randf() < 0.5 else -1.0
+		_tuft(k, m, r, p + Vector2(flank * 0.104, back * 0.068), 3, 1.0)
+		_tuft(k, m, r, p + Vector2(-flank * 0.131, back * 0.013), 2, 0.77)
+		_tuft(k, m, r, p + Vector2(flank * 0.142, -back * 0.060), 0, 0.58)
 	k.build(self, "WinterGrass")
 	k = Kit.new()
 	k.tint = Color("9aaec8")
@@ -54,6 +46,70 @@ func _ready() -> void:
 	places.fill(Kit.HERE)
 	_prints = Kit.spread(self, "Tracks", k.mesh(), places, false).multimesh
 	_prints.visible_instance_count = 0
+
+
+## The near edge is worn down to the snow. A bank rises above the far wall.
+## Follow the actual snow triangles so only the outer skirt goes below the crust.
+static func _mouth(b: Kit.Buf, p: Vector2, back: float) -> void:
+	var start := b.v.size()
+	_snow_vertex(b, p, 0.002, Vector3.UP, Color("211f28"))
+	for i in 24:
+		var a := TAU * i / 24.0
+		var dir := Vector2.from_angle(a)
+		var across := Vector3(dir.x, 0, dir.y)
+		var ripple := sin(3.0 * a + p.x) + 0.52 * cos(7.0 * a + p.y)
+		var ray := dir * Vector2(0.082, 0.060) * (1.0 + 0.072 * ripple)
+		var crest := 0.005 + (0.011 + 0.0025 * ripple) * (1.0 + dir.y * back)
+		_snow_vertex(b, p + ray * 0.54, 0.002, Vector3.UP, Color("38313a"))
+		_snow_vertex(b, p + ray * 0.74, 0.003, Vector3.UP - across * 0.6, Color("504855"))
+		_snow_vertex(b, p + ray * 0.81, crest * 0.82, Vector3.UP - across * 1.6, Color("a1b4ca"))
+		_snow_vertex(b, p + ray * 0.96, crest, Vector3.UP, Color("eef4fa"))
+		_snow_vertex(b, p + ray * 1.31, crest * 0.60, Vector3.UP + across * 0.44, Color("e1eaf5"))
+		_snow_vertex(b, p + ray * (1.78 + ripple * 0.12), -0.004, Vector3.UP, Color("e6edf6"))
+		var j := start + 1 + i * 6
+		var n := start + 1 + ((i + 1) % 24) * 6
+		b.tri.append(Vector3(start, j, n))
+		for ring in 5:
+			b.tri.append(Vector3(j + ring, j + ring + 1, n + ring + 1))
+			b.tri.append(Vector3(j + ring, n + ring + 1, n + ring))
+
+
+static func _snow_vertex(b: Kit.Buf, at: Vector2, rise: float, normal: Vector3, shade: Color) -> void:
+	b.v.append(on_snow(at) + Vector3.UP * (rise - 0.005))
+	b.n.append(normal.normalized())
+	b.t.append(Vector4(1, 0, 0, 1))
+	b.uv.append(at)
+	b.c.append(shade)
+
+
+static func _tuft(k: Kit, m: Material, r: RandomNumberGenerator, at: Vector2, heads: int, size: float) -> void:
+	for i in 6 + heads:
+		var a := i * 2.40 + at.y + r.randf_range(-0.32, 0.32)
+		var out := Vector3(cos(a), 0, sin(a))
+		var root := on_snow(at + Vector2.from_angle(a) * r.randf_range(0.004, 0.026)) - Vector3.UP * 0.024
+		var tall := size * r.randf_range(0.17, 0.28)
+		var bend := size * (out * r.randf_range(0.05, 0.12) + Vector3.RIGHT * 0.033)
+		k.tint = Color("805436").lerp(Color("d5ad67"), r.randf())
+		if i >= heads:
+			# Short leaves fold over and dry to fine points.
+			var rise := Vector3.UP * tall * r.randf_range(0.27, 0.64)
+			k.tube([root, root + rise * 0.68 + bend * 0.16, root + rise + bend * 0.57,
+				root + rise * 0.91 + bend, root + rise * 0.54 + bend * 1.24],
+				[0.003, 0.0042, 0.0034, 0.0021, 0.0002], Kit.HERE, m, false, 0, 3)
+			continue
+		var lift := Vector3.UP * tall
+		var neck := root + lift * 0.86 + bend * 0.52
+		var tip := root + lift + bend
+		var axis := (tip - neck).normalized()
+		var wing := axis.cross(out).normalized()
+		k.tube([root, root + lift * 0.48 + bend * 0.11, neck, tip, tip + axis * 0.045],
+			[0.0025, 0.002, 0.0016, 0.0011, 0.0004], Kit.HERE, m, false, 0, 4)
+		for j in 5:
+			var grain := tip + axis * j * 0.009
+			var lean := axis + wing * (0.41 if j % 2 == 1 else -0.41)
+			k.tint = Color("dce5e9") if j == 4 else Color("b8894f").lerp(Color("ebce95"), j * 0.25)
+			k.tube([grain, grain + lean * 0.009, grain + lean * 0.022],
+				[0.0015, 0.004, 0.00025], Kit.HERE, m, false, 0, 4)
 
 
 func start(p: Vector2) -> void:

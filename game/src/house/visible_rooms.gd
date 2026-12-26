@@ -13,6 +13,7 @@ var seen := {}                   ## room -> true, for the rooms that the eye can
 var also: Array[StringName] = [] ## rooms that a second eye looks at (the pet cameras while they record), src/goat/replay
 
 var _links := {}                 ## room -> [[other room, one end, other end, name of the door or empty], ...]
+var _garden_windows := []        ## inward only, including the windows in both doors
 var _extra := {}                 ## room -> nodes that others attached
 var _left := {}                  ## room -> seconds until it disappears
 var _last := Vector3.INF
@@ -24,6 +25,9 @@ func _ready() -> void:
 	process_priority = 90        # after the camera has moved
 	for n: StringName in Plan.OPENINGS:
 		var o: Dictionary = Plan.OPENINGS[n]
+		if o.run == "x" and o.at == Plan.BOUNDS.end.y:
+			var centre := Vector3((o.from + o.to) * 0.5, 0, o.at - MARGIN)
+			_garden_windows.append([Plan.room_at(centre), Vector2(o.from - MARGIN, o.at), Vector2(o.to + MARGIN, o.at)])
 		if not o.kind in ["arch", "door"]: continue
 		_link(o.run, o.at, o.from, o.to, n if o.kind == "door" else &"")
 	_link("x", -1.0, 0.4, 2.4, &"")          # hall and entry are one space
@@ -83,11 +87,24 @@ func _process(delta: float) -> void:
 func look(eye: Vector3) -> void:
 	seen.clear()
 	var r := Plan.room_at(eye)
-	if r == &"outside":
+	var outside := r == &"outside"
+	var b := Plan.BOUNDS
+	if not outside:
+		_walk(seen, r, Vector2(eye.x, eye.z), 0.0, PI, [r])
+	elif eye.z > b.end.y + Plan.OUTER and eye.x > b.position.x and eye.x < b.end.x:
+		# The south wall is the only facade visible from here. Begin with
+		# the whole glazed opening even for a closed or partly open door.
+		# Never feed these links back into reached() or interior sight lines.
+		var p := Vector2(eye.x, eye.z)
+		for window: Array in _garden_windows:
+			var a: Vector2 = window[1] - p
+			var z: Vector2 = window[2] - p
+			_walk(seen, window[0], p, (a.normalized() + z.normalized()).angle(),
+				absf(angle_difference(a.angle(), z.angle())) * 0.5, [window[0]])
+	else:
 		for q: StringName in Plan.ROOMS: seen[q] = true
-	else: _walk(seen, r, Vector2(eye.x, eye.z), 0.0, PI, [r])
 	for q in also: seen[q] = true
-	_lamps()
+	_lamps(outside)
 
 
 ## The rooms that light from this place can reach, or nothing when it is outside. Light goes the same ways as a look.
@@ -130,12 +147,14 @@ func _show(room: StringName, yes: bool) -> void:
 
 
 ## A lamp shines into the next room, but no further.
-func _lamps() -> void:
+func _lamps(outside := false) -> void:
 	if World.light == null: return
-	var lit := seen.duplicate()
-	for r: StringName in seen:
-		for l: Array in _links.get(r, []):
-			if is_open(l[3]): lit[l[0]] = true
+	# Keep evening window light and indoor bounce unchanged outdoors.
+	var lit := Plan.ROOMS if outside else seen.duplicate()
+	if not outside:
+		for r: StringName in seen:
+			for l: Array in _links.get(r, []):
+				if is_open(l[3]): lit[l[0]] = true
 	for id: StringName in World.light.lamps:
 		var l: Dictionary = World.light.lamps[id]
 		if l.has("street"): continue

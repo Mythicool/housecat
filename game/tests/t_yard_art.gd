@@ -60,6 +60,7 @@ func go() -> void:
 	await _ticks(12)
 	expect(not bird.visible, "no bird left out after dark")
 	if World.args.has("pictures"):
+		await _edges("dusk")
 		await sheet("evening", [
 			[Vector3(-1.01, 0.06, 11.3), Vector3(-2.95, 0.4, 6.3), 62.0],
 			[Vector3(9.75, -0.03, 7.35), Vector3(11.4, 0.18, 5.98), 47.0],
@@ -91,3 +92,18 @@ func _morning() -> void:
 		[Vector3(10.42, -0.105, 9.89), Vector3(10.73, -0.275, 9.60), 35.0],
 		[Vector3(-3.30, -0.07, 14.15), Vector3(-3.84, -0.02, 14.96), 56.0],
 		[Vector3(-0.42, -0.02, 11.54), Vector3(-4.0, 0.1, 14.7), 54.0]], 2, 650, 12)
+	await _edges("morning")
+
+
+func _edges(hour: String) -> void:
+	# The static bank, simulated snow and painted details each need a
+	# grazing view. Look at the same side of the rail in both lights.
+	var burrow := Vector3(0.10, garden.snow_level(0.10, 10.72), 10.72)
+	var table := Garden.FEEDER
+	table.y = garden.snow_level(table.x, table.z)
+	await sheet("edges_" + hour, [
+		[Vector3(-2.5, -0.045, 10.64), Vector3(-4.0, -0.16, 9.16), 44.0],
+		[Vector3(-1.55, 0.31, 6.28), Vector3(-2.35, 0.37, 6.84), 56.0],
+		[table + Vector3(0.47, 0.21, 0.43), table + Vector3(0.05, 0.026, 0.075), 41.0],
+		[Vector3(0.24, garden.snow_level(0.24, 10.10) + 0.30, 10.10),
+			burrow + Vector3.UP * 0.060, 38.0]], 2, 680, 15)

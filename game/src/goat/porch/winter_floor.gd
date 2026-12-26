@@ -132,12 +132,40 @@ static func _cone(k: Kit, m: Material, size: float) -> void:
 			k.quad(ridge, b + half, lip + half * 0.51, lip, m)
 
 
+## First surface in SeedSpill. The tight inner edge follows the square
+## metal sleeve. Wind has scoured the east side almost flush with the lawn.
+static func _post_drift(k: Kit, m: Material, garden: Garden, post: Vector2) -> void:
+	k.sheet(32, 8, func(u: float, v: float) -> Vector3:
+		var angle := -TAU * u
+		var ray := Vector2.from_angle(angle)
+		var local := ray.rotated(0.4)
+		var wall := 0.038 / maxf(absf(local.x), absf(local.y))
+		var lee := 0.5 - 0.38 * ray.x + 0.28 * ray.y
+		var ripple := sin(3.0 * angle + 0.4) + 0.5 * cos(5.0 * angle)
+		var edge := 0.096 + 0.055 * lee + 0.006 * ripple
+		var p := post + ray * lerpf(wall - 0.009, edge, v)
+		var crest := 0.006 + 0.017 * lee + 0.002 * ripple
+		var h := lerpf(0.002, crest, smoothstep(0.08, 0.38, v))
+		h = lerpf(h, -0.003, smoothstep(0.38, 0.96, v))
+		return Vector3(p.x, garden.snow_level(p.x, p.y) + h, p.y), Kit.HERE, m)
+	var buf: Kit.Buf = k._bufs[m]
+	var normal := _rest(garden, post, 0.0).basis.y
+	for i in buf.v.size():
+		var d := (Vector2(buf.v[i].x, buf.v[i].z) - post).rotated(0.4)
+		var gap := maxf(absf(d.x), absf(d.y)) - 0.038
+		buf.c[i] = Color("708299").lerp(Color("e7ecf4"), smoothstep(-0.004, 0.031, gap))
+		var blend := smoothstep(0.52, 0.82, buf.uv[i].y - buf.uv[0].y)
+		buf.n[i] = buf.n[i].lerp(normal, blend).normalized()
+
+
 static func _feeder(k: Kit, m: Material, garden: Garden, rng: RandomNumberGenerator) -> void:
 	var post := Vector2(Garden.FEEDER.x, Garden.FEEDER.z)
+	_post_drift(k, m, garden, post)
 	for i in 32:
 		var ray := Vector2.from_angle(rng.randf_range(-0.45, 1.63))
-		var p := post + ray * rng.randf_range(0.096, 0.35)
+		var p := post + ray * rng.randf_range(0.135, 0.35)
 		k.frame = _rest(garden, p, rng.randf() * TAU)
+		k.frame.origin.y -= 0.0003 + 0.00015 * (i % 4)
 		var a := Vector3(0, -0.0004, -0.005)
 		var b := Vector3(0, 0.0025, -0.001)
 		var c := Vector3(0, 0.0006, rng.randf_range(0.005, 0.009))
