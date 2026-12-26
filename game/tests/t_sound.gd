@@ -383,6 +383,15 @@ func _half(file: String) -> int:
 
 
 func _faults() -> void:
+	# the clock and the fire start while the sounds are still being made
+	Sfx.ready_ = false
+	var early := [Sfx.loop_at(&"clock_tick", HERE), Sfx.loop_at(&"fire", HERE), Sfx.loop_at(&"fridge", HERE)]
+	Sfx.ready_ = true
+	Sfx._begin_early()
+	await secs(0.4)
+	expect(early.all(func(h: int) -> bool: return Sfx.is_on(h) and Sfx._loops[h].player != null and Sfx._loops[h].player.playing), "every loop that was asked for too early is heard afterwards, not only the first")
+	for h: int in early: Sfx.stop(h)
+	await secs(0.4)
 	# somebody is told to be quiet
 	var robin := Node3D.new()
 	World.stage.add_child(robin)

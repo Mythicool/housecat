@@ -37,6 +37,7 @@ var _until := PackedFloat64Array()             ## when each voice is free again
 var _weight := PackedFloat32Array()            ## how loud it is, the quietest one gives way
 var _flat: Array[AudioStreamPlayer] = []
 var _loops := {}                               ## handle -> _Loop
+var _early: Array[Array] = []                  ## [handle, sound] of loops that were asked for while the sounds were still being made
 var _next := 1
 var _heat := 0.0                               ## loudness of the last falling things
 var _now := 0.0
@@ -131,7 +132,14 @@ func _done() -> void:
 	add_child(listener)
 	AudioServer.set_bus_mute(0, World.is_test and not World.args.has("sound"))
 	ready_ = true
+	_begin_early()
 	filled.emit()
+
+
+## Not one connection to "filled" for each loop: Godot takes the same function only once, whatever is bound to it, and only the first loop was ever heard.
+func _begin_early() -> void:
+	for e: Array in _early: _begin(e[0], e[1])
+	_early.clear()
 
 
 func _player() -> AudioStreamPlayer3D:
@@ -300,7 +308,7 @@ func _loop(sound: StringName, on: Node3D, pos: Vector3, db: float, pitch: float)
 	l.pitch = pitch
 	_loops[h] = l
 	if ready_: _begin(h, sound)
-	elif bank: filled.connect(_begin.bind(h, sound), CONNECT_ONE_SHOT)
+	elif bank: _early.append([h, sound])
 	return h
 
 

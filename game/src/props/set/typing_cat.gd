@@ -7,7 +7,7 @@ extends Node3D
 const LETTERS := " abcdefghijklmnopqrstuvwxyz.,-?!';]=0123456789[:*"
 const ROWS := ["qwertyuiop]", "asdfghjkl;'", "zxcvbnm,.-?"]
 const MESSAGE := ["hi mum,", "", "yes, i eat well. the cat", "is fine. the cat is", "always fine.", "", "see you on "]
-const DRAFT := ["dear all,", "", "thank you for the good year. here is the plan", "for january. please read it before monday and", "tell me what you think.", "", "the most important point is this, "]
+const DRAFT := ["dear all,", "", "thank you for the good year. here is the", "plan for january. please read it before", "monday and tell me what you think.", "", "the most important point is this, "]
 
 static var now: TypingCat        ## the one on the desk
 static var laptop: TypingCat
