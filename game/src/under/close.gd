@@ -26,6 +26,7 @@ const FRAGMENT := """
 
 static var _made := {}
 static var _shaders := {}
+static var _has_cracks := false
 
 
 static func of(mat: Material, o := {}) -> Material:
@@ -75,8 +76,8 @@ static func aged(old: Shader) -> Shader:
 
 ## One number for each crack, for every shader of the place. It has to exist before the first of them is read.
 static func need_cracks() -> void:
-	if not RenderingServer.global_shader_parameter_get_list().has(&"under_cracks"):
-		RenderingServer.global_shader_parameter_add(&"under_cracks", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ONE)
+	if not _has_cracks: RenderingServer.global_shader_parameter_add(&"under_cracks", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ONE)
+	_has_cracks = true
 
 
 ## A texture of this folder, drawn by the baker of the house. {} without a graphics card.

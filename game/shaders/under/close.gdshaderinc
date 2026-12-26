@@ -44,4 +44,5 @@ void old_close(inout vec3 a, inout float ro, inout vec3 n, inout float me, mat3 
 	ro = mix(ro, 1.0, min(lay * 1.6, 1.0));
 	me *= 1.0 - min(lay * 1.3, 1.0);
 	n = normalize(n - to_view * bump * (0.25 + 1.5 * lay));
+	ro = max(ro, min(length(fwidth(old_up)) * 1.1, 0.85));          // a rounded edge smaller than a pixel would glitter
 }

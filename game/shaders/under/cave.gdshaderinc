@@ -5,16 +5,16 @@ const vec3 CAVE_FALL = vec3(-0.35, -1.0, 0.55);          // the way of the sun, 
 const float CAVE_SKY = 24.0;
 const float CAVE_FLOOR = 0.5;
 // x from, x to, z, width
-const vec4 CAVE_CRACK[4] = { vec4(32.0, 47.5, -3.2, 0.46), vec4(27.6, 44.4, -22.4, 0.46), vec4(33.6, 50.4, 6.4, 0.46), vec4(28.7, 32.4, -12.8, 0.40) };
+const vec4 CAVE_CRACK[4] = { vec4(32.0, 47.5, -3.2, 0.62), vec4(27.6, 44.4, -22.4, 0.62), vec4(33.6, 50.4, 6.4, 0.62), vec4(28.7, 32.4, -12.8, 0.56) };
 const vec3 CAVE_GOLD = vec3(1.0, 0.70, 0.38);
 global uniform vec4 under_cracks;                        // how bright each crack is: 0 = somebody stands on it, 1 = as always
-uniform float cave_gain = 1.0;
+const float CAVE_GAIN = 1.9;
 
 // Light that comes from all sides onto n at p. Linear, the same measure as sky_up.
 vec3 cave_light(vec3 p, vec3 n) {
 	float high = clamp((p.y - CAVE_FLOOR) / 23.5, 0.0, 1.0);
 	vec3 below = mix(vec3(0.150, 0.105, 0.066), vec3(0.090, 0.066, 0.046), high);
-	vec3 above = mix(vec3(0.086, 0.094, 0.112), vec3(0.120, 0.104, 0.086), high);
+	vec3 above = mix(vec3(0.092, 0.095, 0.105), vec3(0.120, 0.104, 0.086), high);
 	vec3 side = mix(vec3(0.098, 0.088, 0.080), vec3(0.092, 0.078, 0.062), high);
 	vec3 all = mix(side, n.y > 0.0 ? above : below, n.y * n.y);
 	// it gets darker where the hall ends
@@ -32,7 +32,7 @@ vec3 cave_light(vec3 p, vec3 n) {
 		f = max(dot(q, n) / sqrt(r2 + 0.01), 0.0);
 		all += vec3(0.80, 0.86, 1.0) * share * f * 2.6 / (r2 + 12.0);
 	}
-	return all * cave_gain;
+	return all * CAVE_GAIN;
 }
 
 // What a smooth surface sees of the hall when it looks along d: boards with the cracks in them, beams, walls, and the strips on the floor.
@@ -60,5 +60,5 @@ vec3 cave_mirror(vec3 p, vec3 d, float ro) {
 		}
 		seen = mix(hit, vec3(0.075, 0.058, 0.043), wall);
 	}
-	return mix(seen * cave_gain, dull, smoothstep(0.42, 0.72, ro));
+	return mix(seen * CAVE_GAIN, dull, smoothstep(0.42, 0.72, ro));
 }

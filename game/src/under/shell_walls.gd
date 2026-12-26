@@ -1,0 +1,134 @@
+extends RefCounted
+## The walls of the cellar: bricks three metres long with soft old mortar, a copper pipe with green joints along the north wall, a cable in woven cloth along the south wall.
+
+const Giant := preload("res://src/under/giant.gd")
+
+const BRICK := Vector3(3.0, 0.92, 0.7)
+const JOINT := 0.16
+
+static var _forms: Array[Kit.Buf] = []
+
+
+static func build(shell: Node3D, under: Node3D) -> void:
+	var clay := Giant.old("plaster", Color(0.52, 0.36, 0.29), 1.6, {"dust": 0.75, "worn": 0.7, "grime": 1.0})
+	var mortar := Giant.old("plaster", Color(0.60, 0.53, 0.44), 1.0, {"dust": 0.6, "worn": 0.2, "grime": 1.0})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	_make_forms(rng, clay)
+	await under.call(&"breath")
+	# each wall in its own frame: x along the wall from its middle, z = 0 its face, +z into the hall
+	for w: Array in [["WallWest", Kit.put(18.0, 0, 0, 90), 56.0], ["WallEast", Kit.put(54.0, 0, 0, -90), 56.0], ["WallNorth", Kit.put(36.0, 0, -28.0, 0), 36.0], ["WallSouth", Kit.put(36.0, 0, 28.0, 180), 36.0]]:
+		var k := Kit.new()
+		k.frame = w[1]
+		_bricks(k, rng, w[2], clay)
+		k.tint = Color.WHITE
+		var end: float = w[2] * 0.5 + 0.6          # past the corner, or light comes in from outside
+		k.quad(Vector3(-end, 25.0, -0.13), Vector3(end, 25.0, -0.13), Vector3(end, 0.0, -0.13), Vector3(-end, 0.0, -0.13), mortar)
+		k.build(shell, w[0], Kit.HERE, false)
+		await under.call(&"breath")
+	_forms.clear()
+	_pipe(shell)
+	_cable(shell)
+
+
+static func _bricks(k: Kit, rng: RandomNumberGenerator, long: float, clay: Material) -> void:
+	var y := 0.35
+	var row := 0
+	while y < 24.6:
+		var x := -long * 0.5 - (0.0 if row % 2 == 0 else (BRICK.x + JOINT) * 0.5)
+		while x < long * 0.5:
+			if rng.randf() > 0.012:
+				var s := rng.randf_range(0.62, 1.12)
+				k.tint = Color(s, s * rng.randf_range(0.88, 1.06), s * rng.randf_range(0.84, 1.10))
+				var out := rng.randf_range(-0.05, 0.03) if rng.randf() > 0.06 else 0.14
+				var b := _forms[rng.randi() % _forms.size()]
+				var turn := Basis(Vector3.BACK, PI * float(rng.randi() % 2) + rng.randf_range(-0.012, 0.012))
+				var off := Vector2(rng.randf(), rng.randf()) * 9.0
+				k.raw(clay, k.frame * Transform3D(turn, Vector3(x + BRICK.x * 0.5, y + BRICK.y * 0.5, out)), b.v, b.n, _along(b.v.size(), k.frame.basis * turn.x), Transform2D(0.0, off) * b.uv, b.tri)
+			x += BRICK.x + JOINT
+		y += BRICK.y + JOINT
+		row += 1
+
+
+static func _along(count: int, way: Vector3) -> PackedVector4Array:
+	var t := PackedVector4Array()
+	t.resize(count)
+	t.fill(Vector4(way.x, way.y, way.z, 1.0))
+	return t
+
+
+## Fourteen different bricks are enough for a thousand, each may stand on its head.
+static func _make_forms(rng: RandomNumberGenerator, clay: Material) -> void:
+	_forms.clear()
+	for i in 14:
+		var k := Kit.new()
+		k.shift = false
+		_brick(k, rng, Vector3.ZERO, Vector2(BRICK.x, BRICK.y), clay)
+		_forms.append(k._bufs[clay])
+
+
+## The front of a brick: a field that bulges and has lost its corners. Its back is in the mortar, nobody needs it.
+static func _brick(k: Kit, rng: RandomNumberGenerator, at: Vector3, size: Vector2, mat: Material) -> void:
+	var seed_ := rng.randf() * 60.0
+	var chip := Vector3(1.0 if rng.randf() < 0.5 else 0.0, 1.0 if rng.randf() < 0.5 else 0.0, rng.randf_range(0.0, 0.42) if rng.randf() < 0.35 else 0.0)
+	var f := func(u: float, v: float) -> Vector3:
+		var e := Vector2(minf(u, 1.0 - u) * size.x, minf(v, 1.0 - v) * size.y)          # metres to the edge
+		var deep := 0.20 * pow(1.0 - minf(e.x / 0.13, 1.0), 2.0) + 0.20 * pow(1.0 - minf(e.y / 0.13, 1.0), 2.0)
+		var c := Vector2((u - chip.x) * size.x, (v - chip.y) * size.y).length()
+		if chip.z > 0.0: deep += 0.22 * smoothstep(chip.z * 1.5, chip.z * 0.5, c + 0.05 * sin(u * 31.0 + seed_))
+		var wave := 0.014 * sin(u * 7.0 + seed_) * sin(v * 5.0 + seed_ * 1.7) + 0.006 * sin(u * 23.0 + seed_ * 2.0) * sin(v * 17.0)
+		var edge := 0.010 * sin(u * size.x * 6.0 + seed_) * (1.0 if e.y < 0.05 else 0.0)
+		return at + Vector3((u - 0.5) * size.x, (0.5 - v) * size.y + edge, wave - deep)
+	# the points stand close at the edges, where the shape is
+	var su := func(t: float) -> float: return _to_edge(t, 0.11 / size.x)
+	var sv := func(t: float) -> float: return _to_edge(t, 0.11 / size.y)
+	var g := func(u: float, v: float) -> Vector3: return f.call(su.call(u), sv.call(v))
+	k.sheet(12, 8, g, Kit.HERE, mat, size)
+
+
+## 0..1 onto 0..1: the outer fifth of the steps lies within `rim` of the edge.
+static func _to_edge(t: float, rim: float) -> float:
+	if t < 0.2: return t / 0.2 * rim
+	if t > 0.8: return 1.0 - (1.0 - t) / 0.2 * rim
+	return lerpf(rim, 1.0 - rim, (t - 0.2) / 0.6)
+
+
+static func _pipe(shell: Node3D) -> void:
+	var k := Kit.new()
+	var copper := Giant.old("copper", Color(0.88, 0.80, 0.76), 3.0, {"dust": 0.85, "worn": 0.6, "grime": 0.9})
+	var green := Giant.old("copper", Color(0.40, 0.66, 0.60), 3.0, {"dust": 0.8, "worn": 0.5, "grime": 1.0})
+	var iron := Giant.old("black_metal", Color(1.3, 1.0, 0.82), 4.0, {"dust": 0.6, "worn": 0.6, "grime": 1.0})
+	var z := -27.1
+	k.tube([Vector3(17.6, 13.2, z), Vector3(29.0, 13.0, z), Vector3(30.2, 12.7, z), Vector3(30.6, 11.6, z), Vector3(30.6, 7.0, z), Vector3(31.0, 5.9, z), Vector3(32.2, 5.6, z), Vector3(54.4, 5.4, z)], 0.36, Kit.HERE, copper, true, 0, 28)
+	k.tube([Vector3(17.6, 14.3, z - 0.15), Vector3(44.0, 13.9, z - 0.15), Vector3(45.4, 13.6, z - 0.15), Vector3(45.8, 12.4, z - 0.15), Vector3(45.8, 5.6, z - 0.15)], 0.24, Kit.HERE, copper, true, 0, 22)
+	for a: Array in [[Vector3(28.2, 13.02, z), Vector3.RIGHT, 0.36], [Vector3(30.6, 10.8, z), Vector3.UP, 0.36], [Vector3(30.6, 7.6, z), Vector3.UP, 0.36], [Vector3(33.0, 5.59, z), Vector3.RIGHT, 0.36], [Vector3(42.0, 5.51, z), Vector3.RIGHT, 0.36], [Vector3(22.0, 13.12, z), Vector3.RIGHT, 0.36], [Vector3(43.0, 13.93, z - 0.15), Vector3.RIGHT, 0.24], [Vector3(45.8, 11.6, z - 0.15), Vector3.UP, 0.24], [Vector3(45.8, 6.0, z - 0.15), Vector3.UP, 0.24]]:
+		var at: Vector3 = a[0]
+		var way: Vector3 = a[1]
+		var r: float = a[2]
+		k.tube([at - way * 0.42, at - way * 0.38, at + way * 0.38, at + way * 0.42], [r * 1.10, r * 1.20, r * 1.20, r * 1.10], Kit.HERE, copper, false, 0, 28)
+		for s: float in [-1.0, 1.0]: k.tube([at + way * s * 0.40, at + way * s * 0.47, at + way * s * 0.55], [r * 1.16, r * 1.13, r * 1.005], Kit.HERE, green, true, 0, 24)
+	for x: float in [20.0, 25.4, 36.5, 48.5]:          # hooks that hold it
+		var y := 13.2 - (x - 17.6) * 0.0175 if x < 30.0 else 5.6 - (x - 32.0) * 0.009
+		k.tube([Vector3(x, y + 0.9, -28.0), Vector3(x, y + 0.75, z + 0.1), Vector3(x, y + 0.2, z + 0.44), Vector3(x, y - 0.32, z + 0.28), Vector3(x, y - 0.44, z - 0.1)], 0.055, Kit.HERE, iron, true, 1, 10)
+	k.build(shell, "Pipe", Kit.HERE, false)
+
+
+static func _cable(shell: Node3D) -> void:
+	var k := Kit.new()
+	var cloth := Giant.old("cotton", Color(0.44, 0.29, 0.17), 3.0, {"dust": 0.8, "worn": 0.0, "grime": 0.9})
+	var white := Giant.old("glazed_ceramic", Color(0.96, 0.93, 0.86), 3.0, {"dust": 0.9, "worn": 0.5, "grime": 0.9})
+	var z := 27.35
+	var knobs := [Vector3(17.8, 15.6, z), Vector3(24.0, 15.2, z), Vector3(31.0, 15.6, z), Vector3(38.0, 15.0, z), Vector3(44.5, 11.0, z), Vector3(49.5, 10.6, z), Vector3(54.2, 10.9, z)]
+	for strand in 2:
+		var p := []
+		for i in knobs.size() - 1:
+			var a: Vector3 = knobs[i]
+			var b: Vector3 = knobs[i + 1]
+			for j in 12:
+				var f := j / 12.0
+				var turn := (i * 12 + j) * 0.72 + strand * PI
+				p.append(a.lerp(b, f) + Vector3(0, -4.0 * f * (1.0 - f) * a.distance_to(b) * 0.12, 0) + Vector3(0, cos(turn), sin(turn)) * 0.105)
+		k.tube(p, 0.10, Kit.HERE, cloth, true, 0, 12)
+	for i in range(1, knobs.size() - 1):
+		k.lathe([[0, 0], [0.34, 0], [0.36, 0.08], [0.20, 0.18], [0.20, 0.34], [0.38, 0.46], [0.36, 0.60], [0.12, 0.66], [0, 0.66]], Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), (knobs[i] as Vector3) + Vector3(0, -0.34, 0.62)), white, 0.03, 32)
+	k.build(shell, "Cable", Kit.HERE, false)

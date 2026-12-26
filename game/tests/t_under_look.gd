@@ -12,6 +12,7 @@ const KINDS: Array[StringName] = [&"coin", &"dice", &"yarn_ball", &"keys", &"hai
 func go() -> void:
 	if wants(&"giant"): await _giant()
 	if wants(&"stands"): await _stands()
+	if World.arg("only").contains("film"): await _film()
 
 
 # --- old things ---
@@ -123,3 +124,25 @@ func _stands() -> void:
 		b.queue_free()
 		await get_tree().physics_frame
 	root.queue_free()
+
+
+# --- pictures ---
+
+const VIEWS := {
+	"overlook": [Vector3(21.6, 3.35, 0.35), Vector3(32.0, 6.5, -0.6), 72.0], "floor": [Vector3(27.6, 0.85, 7.6), Vector3(36.0, 5.0, -8.0), 72.0], "above": [Vector3(20.5, 15.5, 10.0), Vector3(37.0, 1.0, -5.0), 70.0],
+	"back": [Vector3(27.5, 3.4, 1.8), Vector3(20.4, 3.6, 0.0), 62.0], "sky": [Vector3(28.0, 2.0, 2.0), Vector3(35.0, 24.0, -6.0), 75.0], "near": [Vector3(23.9, 2.75, -1.2), Vector3(24.6, 2.55, -2.6), 50.0]}
+
+
+func _film() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await there([&"none"])
+	await TexBaker.finish()
+	for n: String in VIEWS:
+		if World.args.has("view") and not World.arg("view").split(",").has(n): continue
+		look(VIEWS[n][0], VIEWS[n][1], VIEWS[n][2])
+		await wait(70)
+		await snap("under/look_" + n)
+	if not World.args.has("view") or World.arg("view").contains("game"):
+		game_view()
+		await secs(1.5)
+		await snap("under/look_game")
