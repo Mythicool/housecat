@@ -18,6 +18,7 @@ var flown := 0.0                       ## metres of the last throw, for the test
 var _spot := Vector3.INF               ## where a sitting cat sits, in the space of the record
 var _greased := false                  ## the slick of the cat is ours
 var _from := Vector3.INF               ## where it was thrown off
+var _off: Platter                      ## and from which record
 var _far := 0.0
 var _lands := 0                        ## ticks in which a cat that has just come down may still learn that the floor runs away
 var _scrape := 0.0
@@ -135,6 +136,10 @@ func hop(p: Platter) -> void:
 	var v := (p.flow(cat.global_position) + cat.ground_move.vel).limit_length(6.0)
 	_hold_again(cat)
 	on = null
+	if v.length() > COUNTS:          # on a fast one the jump ends beside it, and that is a throw as well
+		_from = cat.global_position
+		_off = p
+		_far = 0.0
 	cat.leap.fall(v, 1.9)
 
 
@@ -153,6 +158,7 @@ func _throw(cat: Cat, off: Platter, hard: float) -> void:
 	var v := (off.flow(cat.global_position) + out * 1.0).limit_length(Platter.FASTEST)
 	_hold_again(cat)
 	_from = cat.global_position
+	_off = off
 	_far = 0.0
 	on = null
 	Sfx.play(&"whoosh_flip", cat.global_position, 2.0, 0.8)
@@ -162,6 +168,9 @@ func _throw(cat: Cat, off: Platter, hard: float) -> void:
 
 ## The paws are down again, or the sack lies still.
 func _count_throw(cat: Cat) -> void:
+	if on == _off:          # it has only hopped
+		_from = Vector3.INF
+		return
 	flown = maxf(_far, _flat(cat.global_position - _from).length())
 	_from = Vector3.INF
 	if flown < 2.0: return
