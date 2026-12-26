@@ -172,6 +172,39 @@ void fragment() {
 			a = mix(vec3(0.101, 0.103, 0.121), vec3(0.041, 0.029, 0.021), bevel) * (0.81 + patina * 0.45);
 			rough = 0.38 + bevel * 0.27;
 		}
+	} else if (abs(COLOR.a - 0.36) < 0.016) {
+		// Galvanised guttering. Water leaves long, pale tracks across the
+		// much smaller angular crystals. Anchor both to the whole pipe.
+		float px = length(fwidth(wp));
+		float detail = 1.0 - smoothstep(0.002, 0.019, px);
+		float wear = 0.0;
+		if (detail > 0.0) {
+			vec2 q = vec2(wp.x + 0.82 * wp.z, wp.y + wp.z * 0.39);
+			float run = noise(q * vec2(38.0, 2.2));
+			vec2 p = vec2(q.x + 0.35 * q.y, q.y - 0.72 * q.x) * 113.0;
+			// Irregular islands of zinc instead of a repeating cut pattern.
+			float seed = noise(p * 0.59);
+			p += vec2(1.75 * seed, 1.1 * noise(p.yx * 0.35));
+			float facets = mix(seed, hash(floor(p)), 0.52);
+			float crystal = (facets - 0.5) * (1.0 - smoothstep(0.001, 0.006, px));
+			wear = detail * (0.14 * (run - 0.5) + 0.15 * crystal);
+		}
+		float rim = pow(1.0 - clamp(abs(dot(VIEW, NORMAL)), 0.0, 1.0), 3.0);
+		a = a * vec3(0.85, 0.98, 1.09) * (0.96 + wear) + 0.038 * rim;
+		rough = 0.46 - wear * 0.51;
+		METALLIC = 0.49;
+	} else if (abs(COLOR.a - 0.28) < 0.016) {
+		// The clay profile's unwrapped distance starts at the chimney cap.
+		// Soot gathers on the return, and streaks down from the rolled lip.
+		float px = length(fwidth(wp));
+		float close = 1.0 - smoothstep(0.004, 0.040, px);
+		float fire = noise(vec2(wp.x + wp.z, wp.y) * vec2(15.0, 33.0));
+		float marks = noise(vec2(wp.x - wp.z * 0.43, wp.y * 0.13) * 56.0);
+		float ash = smoothstep(0.35, 0.53, -UV.y + 0.066 * (marks - 0.5));
+		float ridges = sin(UV.y * 721.0 + 3.0 * fire) * (1.0 - smoothstep(0.001, 0.005, px));
+		a *= (1.0 + close * (0.35 * (fire - 0.5) + 0.085 * (marks - 0.5) + 0.023 * ridges));
+		a = mix(a, vec3(0.025, 0.016, 0.014), ash * 0.77);
+		rough = 0.84;
 	} else if (gain > 0.0) {
 		vec2 uv = UV / tile;
 		float mottling = 0.0;

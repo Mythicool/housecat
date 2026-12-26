@@ -5,6 +5,62 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"soot": [Vector3(-11.352, 9.656, 33.729), Vector3(-11.713, 9.397, 34.009), 29.0],
+	"brickridge": [Vector3(12.837, 10.866, 36.618), Vector3(11.475, 8.82, 39.049), 49.0],
+	"bowlrim": [Vector3(-5.328, 0.828, -2.833), Vector3(-5.467, 0.774, -2.941), 35.0],
+	"cupsteam": [Vector3(-5.39, 1.002, -2.642), Vector3(-5.49, 0.812, -2.7), 31.0],
+	"testink": [Vector3(3.737, 0.847, -2.894), Vector3(3.598, 0.639, -2.95), 24.0],
+	"deskprint": [Vector3(3.922, 0.887, -3.124), Vector3(3.551, 0.664, -3.013), 35.0],
+	"roofpaw": [Vector3(-22.355, 0.407, 27.628), Vector3(-20.47, 4.792, 30.599), 55.0],
+	"taper": [Vector3(-22.287, 4.607, 29.953), Vector3(-21.52, 5.027, 30.505), 38.0],
+	"rakes": [Vector3(-22.62, 4.897, 32.027), Vector3(-21.343, 5.527, 31.045), 52.0],
+	"nookpipe": [Vector3(-21.551, 4.497, 29.802), Vector3(-20.904, 4.805, 30.503), 48.0],
+	"pipejoint": [Vector3(-21.431, 1.437, 30.33), Vector3(-20.867, 1.417, 30.75), 39.0],
+	"ironrain": [Vector3(-19.274, 5.207, 29.478), Vector3(-19.624, 5.019, 30.154), 35.0],
+	"driftlip": [Vector3(-18.244, 5.707, 28.796), Vector3(-18.56, 5.154, 29.987), 37.0],
+	"ridgeend": [Vector3(-22.503, 7.487, 34.209), Vector3(-20.793, 8.147, 34.884), 45.0],
+	"chimneys": [Vector3(-10.32, 9.61, 31.115), Vector3(-11.87, 8.66, 34.024), 45.0],
+	"claypots": [Vector3(-11.674, 9.827, 33.189), Vector3(-11.88, 9.347, 34.034), 37.0],
+	"apronzinc": [Vector3(-10.795, 8.527, 35.124), Vector3(-11.632, 8.067, 34.27), 34.0],
+	"lowgable": [Vector3(-4.095, 2.147, 28.66), Vector3(-5.536, 3.037, 30.77), 59.0],
+	"wingpaw": [Vector3(-7.736, 0.217, 27.083), Vector3(-7.899, 2.186, 30.626), 59.0],
+	"brickgutter": [Vector3(11.987, 2.79, 32.075), Vector3(10.995, 5.23, 33.895), 48.0],
+	"tinroof": [Vector3(-17.677, 0.29, 21.094), Vector3(-15.58, 4.252, 31.653), 55.0],
+	"lidframe": [Vector3(4.048, 0.492, -3.257), Vector3(3.342, 0.817, -3.005), 49.0],
+	"exitrollers": [Vector3(3.754, 0.668, -2.935), Vector3(3.515, 0.665, -3.004), 24.0],
+	"inkwell": [Vector3(3.69, 0.734, -3.223), Vector3(3.524, 0.716, -3.158), 25.0],
+	"feedguide": [Vector3(3.755, 0.706, -3.245), Vector3(3.568, 0.644, -3.126), 29.0],
+	"paperlip": [Vector3(3.893, 0.531, -2.862), Vector3(3.617, 0.628, -3.006), 33.0],
+	"platen": [Vector3(3.687, 1.153, -3.208), Vector3(3.337, 0.781, -3.005), 39.0],
+	"copyhinge": [Vector3(3.391, 0.857, -3.235), Vector3(3.184, 0.787, -3.145), 24.0],
+	"ruler": [Vector3(3.577, 0.97, -2.669), Vector3(3.339, 0.785, -2.813), 28.0],
+	"copylcd": [Vector3(3.601, 0.913, -2.836), Vector3(3.502, 0.786, -2.889), 22.0],
+	"copybank": [Vector3(3.593, 0.896, -3.196), Vector3(3.503, 0.786, -3.157), 27.0],
+	"printside": [Vector3(3.575, 0.743, -3.563), Vector3(3.345, 0.681, -3.221), 34.0],
+	"testpage": [Vector3(3.784, 0.859, -2.957), Vector3(3.607, 0.638, -3.005), 32.0],
+	"proofsheet": [Vector3(3.698, 0.769, -3.041), Vector3(3.608, 0.639, -3.023), 24.0],
+	"papercassette": [Vector3(3.857, 0.594, -2.824), Vector3(3.521, 0.613, -2.912), 26.0],
+	"lidpad": [Vector3(3.886, 0.96, -3.061), Vector3(3.286, 0.901, -3.014), 45.0],
+	"cubbypaw": [Vector3(4.147, 0.257, -2.739), Vector3(3.437, 0.48, -2.98), 61.0],
+	"printfront": [Vector3(3.963, 0.728, -3.002), Vector3(3.496, 0.718, -3.005), 37.0],
+	"loosebread": [Vector3(-2.972, 1.07, -4.407), Vector3(-3.05, 0.944, -4.522), 38.0],
+	"burntslice": [Vector3(-2.972, 1.07, -4.407), Vector3(-3.05, 0.944, -4.522), 38.0],
+	"melted": [Vector3(-2.972, 1.07, -4.407), Vector3(-3.05, 0.944, -4.522), 38.0],
+	"eggshells": [Vector3(-2.1, 0.99, -4.287), Vector3(-2.035, 0.941, -4.463), 33.0],
+	"eggtip": [Vector3(-2.05, 1.023, -4.382), Vector3(-2.082, 0.944, -4.469), 24.0],
+	"daymug": [Vector3(-2.57, 1.044, -4.352), Vector3(-2.675, 0.963, -4.545), 36.0],
+	"cereal": [Vector3(-5.33, 1.02, -2.893), Vector3(-5.47, 0.777, -2.96), 34.0],
+	"bite": [Vector3(-5.594, 0.9, -2.459), Vector3(-5.7, 0.767, -2.53), 37.0],
+	"morningtea": [Vector3(-5.301, 0.91, -2.652), Vector3(-5.49, 0.798, -2.7), 36.0],
+	"placeplate": [Vector3(-5.117, 1.222, -2.239), Vector3(-5.635, 0.774, -2.765), 48.0],
+	"platerim": [Vector3(-5.447, 0.813, -2.442), Vector3(-5.66, 0.769, -2.537), 29.0],
+	"platefoot": [Vector3(-3.104, 0.941, -4.318), Vector3(-3.015, 0.929, -4.48), 22.0],
+	"toastpaw": [Vector3(-3.218, 0.981, -4.219), Vector3(-2.991, 0.959, -4.522), 38.0],
+	"tablepaw": [Vector3(-4.987, 0.772, -2.683), Vector3(-5.614, 0.781, -2.774), 42.0],
+	"milkflakes": [Vector3(-5.463, 1.112, -2.973), Vector3(-5.47, 0.779, -2.96), 35.0],
+	"teahandle": [Vector3(-5.315, 0.821, -2.644), Vector3(-5.454, 0.801, -2.68), 30.0],
+	"eggline": [Vector3(-1.792, 0.963, -4.407), Vector3(-2.076, 0.947, -4.471), 25.0],
+	"toastside": [Vector3(-3.099, 0.983, -4.416), Vector3(-3.061, 0.945, -4.503), 22.0],
 	"dockpark": [Vector3(-0.51, 0.127, -3.25), Vector3(0.025, 0.084, -2.885), 35.0],
 	"deckservice": [Vector3(-0.24, 0.461, -2.997), Vector3(0.02, 0.097, -2.885), 45.0],
 	"alertpair": [Vector3(-0.437, 0.102, -2.849), Vector3(-0.137, 0.071, -2.884), 28.0],
@@ -1508,7 +1564,82 @@ func _check_toaster() -> void:
 	expect(t._glow.get_aabb().end.y < Toaster.TOP and t._lamp.omni_range < t._lamp.position.y, "the coils sit below the rim and the lamp stops above the counter")
 
 
+func _check_printer() -> void:
+	var f := Kit.put(OfficeParts.CABINET.x, OfficeParts.CAB_TOP, OfficeParts.CABINET.z - 0.015, 90)
+	var housing := World.house.get_node("Office/OfficePiece4/Printer") as MeshInstance3D
+	var meshes: Array[MeshInstance3D] = [housing]
+	_landing(f * Vector3(0, 0.215, -0.01), "the copier glass")
+	_landing(f * Vector3(0, 0.068, 0.238), "the half-printed page")
+	for x: float in [-0.094, -0.032, 0.032, 0.094]:
+		var start := f * Vector3(x, 0.086, 0.125)
+		var end := f * Vector3(x, 0.086, 0.201)
+		expect(not _casts(meshes, start, end, 1000.0), "paper can pass between the rollers")
+		var mid := f * Vector3(x, 0.086, 0.158)
+		expect(_casts(meshes, mid, mid + Vector3.UP * 0.012, 1000.0), "upper feed roller above the page")
+		expect(_casts(meshes, mid, mid - Vector3.UP * 0.012, 1000.0), "lower traction roller below the page")
+	var page := PropLooks.of(&"paper", {"size": Vector3(0.21, 0.0004, 0.14), "text": "half printed page"})
+	expect(page.box.size.is_equal_approx(Vector3(0.21, 0.0004, 0.14)), "the ink remains within the original paper size")
+	for x: float in [-0.174, 0.0, 0.174]:
+		var glass := f * Vector3(x, Copier.GLASS.y, Copier.GLASS.z)
+		expect(_casts(meshes, glass + Vector3.UP * 0.00015, glass - Vector3.UP * 0.00015, 1000.0), "the copier glass spans the sweep")
+
+
+func _check_slices() -> void:
+	var whole := PropLooks.of(&"bread", {})
+	expect(whole == PropLooks.of(&"bread", {"title": "toast"}), "ordinary toast reuses the bread mesh")
+	for o: Dictionary in [{}, {"bitten": true}, {"burnt": true}, {"buttered": true}]:
+		var slice := PropLooks.of(&"bread", o)
+		var box := slice.shapes[0][0] as BoxShape3D
+		var at: Transform3D = slice.shapes[0][1]
+		expect(box != null and box.size.is_equal_approx(Vector3(0.092, 0.014, 0.085)), "loose toast keeps its original box")
+		expect(at.origin.distance_to(Vector3(0, 0.007, 0)) < 0.00001, "the loose slice lies flat on its plate")
+		var edge := Vector3(0.036, 0.0, 0.009)
+		var inside := _pierces(slice.mesh, edge - Vector3.UP * 0.003, edge + Vector3.UP * 0.017, 1000.0)
+		expect(inside != o.has("bitten"), "only the breakfast piece has a bite")
+	var bowl := PropLooks.of(&"bowl", {"size": 0.075, "holds": "cereal"})
+	expect(bowl.fill != null and bowl.fill.get_surface_count() == 1, "the milk and cereal spill together")
+	var seated := 0
+	for p in Props.all:
+		if p.kind != &"bread": continue
+		for other in Props.all:
+			if p.home.origin.distance_to(other.home.origin) > 0.15: continue
+			if other.kind == &"plate":
+				# Sample the flat underside away from the lathe's centre seam.
+				var relative := other.home.affine_inverse() * p.home
+				var tol := Vector3.UP * 0.0003
+				for offset: Vector3 in [Vector3(-0.023, 0, -0.013), Vector3(0.019, 0, -0.011), Vector3(0.004, 0, 0.022)]:
+					var seat := relative * offset
+					expect(_pierces(other.look.mesh, seat - tol, seat + tol, 1000.0),
+							"porcelain meets the underside of the toast at %s" % seat)
+				seated += 1
+			elif other.kind == &"knife":
+				var blade := other.home * other.look.box
+				expect(not blade.intersects(p.home * p.look.box), "the butter knife lies clear of the toast")
+	expect(seated == 2, "each of the two loose slices has a plate")
+
+
+func _check_roofline() -> void:
+	var garden := World.house.garden as Garden
+	for i in Garden.NEIGHBOURS.size():
+		var roof := garden.get_node("Neighbour%d" % (i + 1)) as MeshInstance3D
+		expect(roof.mesh.get_surface_count() == 6 and roof.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+				"roof trim shares its neighbour's six surfaces and casts no extra shadow")
+		var zinc := 0
+		var pots := 0
+		for j in roof.mesh.get_surface_count():
+			var arrays := roof.mesh.surface_get_arrays(j)
+			if arrays[Mesh.ARRAY_COLOR] == null: continue
+			var colour: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+			for c in colour:
+				if absf(c.a - 0.36) < 0.016: zinc += 1
+				if absf(c.a - 0.28) < 0.016: pots += 1
+		expect(zinc > 0 and pots > 0, "each neighbour carries zinc and clay finishes")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("roofpaw"): _check_roofline()
+	if views.has("lidframe"): _check_printer()
+	if views.has("loosebread"): _check_slices()
 	if views.has("vacpaw"): _check_charger()
 	if views.has("toasterpaw"): _check_toaster()
 	if views.has("firroom"): _check_fir()
@@ -1682,16 +1813,21 @@ func _casts(cells: Array[MeshInstance3D], a: Vector3, b: Vector3, units := 1.0) 
 		var start := cell.to_local(a)
 		var end := cell.to_local(b)
 		if cell.get_aabb().intersects_segment(start, end) == null: continue
-		var points := cell.mesh.get_faces()
-		# Use millimetres for short contacts so the intersection determinant
-		# of the smallest triangles stays above the engine's epsilon.
-		if units != 1.0:
-			start *= units
-			end *= units
-			points = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * units), Vector3.ZERO) * points
-		for i in range(0, points.size(), 3):
-			if Geometry3D.segment_intersects_triangle(start, end, points[i], points[i + 1], points[i + 2]) != null:
-				return true
+		if _pierces(cell.mesh, start, end, units): return true
+	return false
+
+
+func _pierces(mesh: Mesh, start: Vector3, end: Vector3, units: float) -> bool:
+	var points := mesh.get_faces()
+	# Use millimetres for short contacts so the intersection determinant
+	# of the smallest triangles stays above the engine's epsilon.
+	if units != 1.0:
+		start *= units
+		end *= units
+		points = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * units), Vector3.ZERO) * points
+	for i in range(0, points.size(), 3):
+		if Geometry3D.segment_intersects_triangle(start, end, points[i], points[i + 1], points[i + 2]) != null:
+			return true
 	return false
 
 
@@ -1821,6 +1957,15 @@ func _detail_cost(root: Node, title: String) -> void:
 
 
 func _geometry() -> void:
+	_detail_cost(World.house.get_node("Office/OfficePiece4/Printer"), "Printer")
+	var seen := {}
+	for p in Props.all:
+		if p.kind not in [&"bread", &"egg", &"mug", &"bowl", &"plate", &"paper"]: continue
+		if p.kind == &"paper" and p.options.get("text", "") != "half printed page": continue
+		if p.kind == &"bowl" and p.holds != "cereal": continue
+		if seen.has(p.kind): continue
+		seen[p.kind] = true
+		_detail_cost(p, String(p.kind))
 	var dock := get_tree().get_first_node_in_group(&"vacuum_dock") as Node3D
 	if dock: _detail_cost(dock, "Dock")
 	if RobotVac.now: _detail_cost(RobotVac.now, "RobotVac")
@@ -1949,6 +2094,16 @@ func _toast_pose(down: bool, empty := false) -> void:
 	t._glow.set_instance_shader_parameter(&"on", 0.8 if down else 1.0)
 
 
+## Preview the two other loose slices on the same plate. Only swap the
+## displayed mesh for one exposure, keeping the real body and its contacts.
+func _slice_on_plate() -> MeshInstance3D:
+	for p in Props.all:
+		if p.kind != &"bread" or p.home.origin.z > -4.0: continue
+		for m in p.get_children():
+			if m is MeshInstance3D and m.mesh == p.look.mesh: return m
+	return null
+
+
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "interiors require a renderer"): return
 	var views := World.arg("views", ",".join(VIEWS.keys())).split(",", false)
@@ -1972,6 +2127,14 @@ func go() -> void:
 				expect(false, "unknown view " + id)
 				continue
 			var v: Array = VIEWS[id]
+			var slice: MeshInstance3D
+			var original_bread: Mesh
+			if id in ["burntslice", "melted"]:
+				slice = _slice_on_plate()
+				if not expect(slice != null, "loose toast on the counter"): continue
+				original_bread = slice.mesh
+				var variant := {"burnt": true} if id == "burntslice" else {"buttered": true}
+				slice.mesh = PropLooks.of(&"bread", variant).mesh
 			var toast := id in ["leverdown", "elements", "aftertoast", "toasting", "toastcoil"]
 			if toast: _toast_pose(id != "aftertoast", id == "aftertoast")
 			var lift := id in ["vacbottom", "vacroller", "vacwheel", "dockpad", "dockfull", "vacbristles", "drivebelt"]
@@ -2026,6 +2189,7 @@ func go() -> void:
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
+			if slice: slice.mesh = original_bread
 			if toast: _toast_pose(false)
 			if alert:
 				for iris in RobotVac.now._iris: iris.hide()

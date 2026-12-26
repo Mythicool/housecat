@@ -33,7 +33,7 @@ static func list() -> void:
 	put.call(&"jar", -5.93, TOP, -4.800, 10, {"holds": "honey"})
 	put.call(&"plate", -3.045, TOP, -4.520, 0, {"size": 0.19})
 	put.call(&"bread", -3.050, TOP + 0.014, -4.522, 25, {"title": "toast"})
-	put.call(&"knife", -2.955, TOP + 0.016, -4.500, 70, {"title": "butter knife"})
+	put.call(&"knife", -2.966, TOP + 0.0165, -4.515, 3, {"title": "butter knife"})
 	put.call(&"mug", -2.675, TOP, -4.545, 130, {"color": Color(0.93, 0.90, 0.82)})
 	put.call(&"spoon", -2.605, TOP, -4.470, 15)
 	for i in 3: put.call(&"egg", -2.085 + i * 0.052, TOP, -4.470 + 0.012 * (i % 2), i * 50.0)
@@ -52,7 +52,7 @@ static func list() -> void:
 	var t := KitchenPlaces.TABLE
 	put.call(&"vase", t.x - 0.10, TABLE_TOP, t.z - 0.14, 0, {"color": Color(0.46, 0.60, 0.66), "holds": "twigs"})
 	put.call(&"plate", t.x + 0.10, TABLE_TOP, t.z + 0.27, 0, {"size": 0.21})
-	put.call(&"bread", t.x + 0.10, TABLE_TOP + 0.014, t.z + 0.27, -35, {"title": "toast with a bite"})
+	put.call(&"bread", t.x + 0.10, TABLE_TOP + 0.014, t.z + 0.27, -35, {"title": "toast with a bite", "bitten": true})
 	put.call(&"mug", t.x + 0.31, TABLE_TOP, t.z + 0.10, 80, {"color": Color(0.36, 0.48, 0.52), "holds": "tea"})
 	put.call(&"bowl", t.x + 0.33, TABLE_TOP, t.z - 0.16, 0, {"color": Color(0.93, 0.90, 0.82), "size": 0.075, "holds": "cereal"})
 	put.call(&"spoon", t.x + 0.235, TABLE_TOP, t.z - 0.20, 40)

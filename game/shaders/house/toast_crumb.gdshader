@@ -4,12 +4,17 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://shaders/house/gi.gdshaderinc"
 
+uniform bool loose = false;
+uniform bool burnt = false;
+uniform bool buttered = false;
+varying vec3 slice;
 varying flat float crumb;
 varying flat vec2 offset;
 
 void vertex() {
 	crumb = step(0.50, COLOR.r);
-	offset = mix(vec2(0.0), vec2(0.033, 0.014), step(0.0, VERTEX.z));
+	slice = VERTEX;
+	offset = loose ? vec2(0.0) : mix(vec2(0.0), vec2(0.033, 0.014), step(0.0, VERTEX.z));
 	COLOR.rgb = pow((COLOR.rgb + 0.055) / 1.055, vec3(2.4));
 }
 
@@ -57,13 +62,37 @@ void fragment() {
 	vec3 golden = mix(base * vec3(1.05, 0.86, 0.90), vec3(0.88, 0.55, 0.25), 0.22 + 0.54 * baked);
 	vec3 crust = mix(base * 0.89, vec3(0.45, 0.164, 0.039), 0.13 + 0.51 * baked);
 	vec3 albedo = mix(crust, golden, crumb);
-	float bubbles = mix(0.32, 0.87, crumb);
+	// A crisp patch in the middle with a narrow gold rim at the crust.
+	// The butter is on the same cut face even when the toast turns over.
+	float glaze = 0.0;
+	float pat = 0.0;
+	if (burnt) {
+		vec2 q = slice.xz * vec2(21.0, 24.0);
+		float band = smoothstep(0.35, 0.97, max(abs(q.x), abs(q.y)));
+		float scorch = 1.0 - smoothstep(0.46, 0.83, mottling + 0.27 * band);
+		vec3 brown = albedo * vec3(0.36, 0.20, 0.13);
+		albedo = mix(brown, vec3(0.030, 0.015, 0.010), scorch);
+	} else if (buttered && crumb > 0.5 && slice.y > 0.007) {
+		vec2 q = (slice.xz - vec2(0.0025, -0.0015)) * 1000.0;
+		q = mat2(vec2(0.94, 0.342), vec2(-0.342, 0.94)) * q;
+		float pool = length(q * vec2(0.8, 1.10)) + (rise - 0.5) * 14.0 + (flour - 0.5) * 4.0;
+		glaze = 1.0 - smoothstep(15.0, 23.0, pool);
+		vec2 b = abs(q + vec2(1.5, 1.0)) - vec2(8.7, 6.2);
+		float d = length(max(b, vec2(0.0))) + min(max(b.x, b.y), 0.0) + (flour - 0.5) * 0.9;
+		float w = max(0.46, px * 725.0);
+		pat = 1.0 - smoothstep(2.4 - w, 2.4 + w, d);
+		albedo *= mix(vec3(1.0), vec3(1.18, 0.91, 0.47), glaze);
+		albedo = mix(albedo, vec3(0.99, 0.77, 0.30), pat);
+		tone = mix(tone, 1.0 - 0.21 * smoothstep(0.3, 2.3, d), pat);
+		slope = mix(slope, q / max(length(q), 1.0) * smoothstep(-0.8, 1.9, d) * 0.35, pat);
+	}
+	float bubbles = mix(0.32, 0.87, crumb) * (1.0 - 0.87 * pat);
 	ALBEDO = albedo * tone * (1.0 + (edge * 0.22 - pores * 0.61) * bubbles);
 	vec3 flat_n = NORMAL;
 	NORMAL = normalize(flat_n + (TANGENT * slope.x - BINORMAL * slope.y) * bubbles);
-	ROUGHNESS = mix(0.79, 0.94, crumb);
-	SPECULAR = 0.23;
-	AO = 1.0 - pores * 0.26;
+	ROUGHNESS = mix(mix(0.79, 0.94, crumb), 0.32, glaze);
+	SPECULAR = 0.23 + 0.18 * glaze;
+	AO = 1.0 - pores * 0.26 * (1.0 - pat);
 	if (gi_on > 0.5) {
 		vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);

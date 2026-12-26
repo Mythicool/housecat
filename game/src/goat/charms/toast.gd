@@ -186,7 +186,7 @@ func _melt() -> void:
 	Sfx.play(&"slip_whistle", at, -8.0, 1.5)
 	if World.props == null: return
 	if is_instance_valid(_dropped) and not _dropped.carried and not _dropped.is_broken: _dropped.queue_free()
-	_dropped = Props.make(&"bread", Transform3D(Basis(Vector3.RIGHT, PI), at), {"title": "buttered toast"}, false)
+	_dropped = Props.make(&"bread", Transform3D(Basis(Vector3.RIGHT, PI), at), {"title": "buttered toast", "buttered": true}, false)
 	_dropped.add_collision_exception_with(cat)
 	_dropped.touch(&"cat")
 	_dropped.linear_velocity = Vector3(randf_range(-0.6, 0.6), 1.0, randf_range(-0.6, 0.6))
