@@ -339,7 +339,8 @@ func _lives() -> void:
 	if lives.spares.is_empty(): return
 	var spare := lives.spares[0]
 	expect(spare.body.at.distance_to(lives._body) < 0.35 and spare.body.at.y < 0.1 and from.distance_to(lives._body) > 1.0, "the new one starts %.2f m away from it" % from.distance_to(lives._body))
-	expect(not World.ray(eye, from + Vector3.UP * 0.2, World.SOLID).is_empty() or not lives._best.has("good") or float(lives._best.good) < 0.5, "where nobody has seen it: %s" % [lives._best])
+	var covered := [0.06, 0.30].all(func(y: float) -> bool: return not World.ray(eye, from + Vector3.UP * y, World.SOLID).is_empty() or absf((-lives._old_view.basis.z).angle_to(from - eye)) > 0.6)
+	expect(covered, "where nobody has seen it: %s" % [lives._best])
 	expect(Tricks.me.run.has(&"test") and Tricks.me.run.has(&"life"), "the run goes on: %s" % [words])
 	expect(cat.holding == null or cat.holding == spoon and spoon.global_position.distance_to(cat.global_position) < 0.5, "what is in the mouth is there too (%s)" % cat.holding)
 	await secs(1.6)
@@ -597,3 +598,30 @@ func _filmrobin() -> void:
 		eye = chest + way.normalized() * (free - 0.12)
 	await film.series("g13_robin", 12, 20, [eye, chest, 66.0])
 	hunt.stop()
+
+
+## A life is lost: the fall, the eye that moves on, the one who comes, the one who washes, and Robin.
+func _filmlives() -> void:
+	var film := CatFilm.new(self)
+	robin().stop()
+	robin().teleport(Vector3(-3.6, 0.0, -1.5), PI)
+	await stand(Vector3(HIGH.x, 0.0, HIGH.z), 0.6)
+	fall()
+	await film.series("g13_change", 16, 8)
+	await secs(0.5)
+	await film.series("g13_after", 4, 20)
+	if lives.spares.is_empty(): return
+	var spare := lives.spares[0]
+	var there := spare.body.at
+	await until(func() -> bool: return spare.stage != SpareCat.LIES, 6.0)
+	await film.series("g13_washes", 12, 16, [there + Vector3(0.9, 0.35, 0.9), there + Vector3.UP * 0.12, 42.0])
+	# and Robin, who sees them both
+	robin().mind._cancel()
+	robin().stop()
+	await stand(Vector3(-2.2, 0.0, -0.1), 2.0)
+	LifeRobin._rest = 0.0
+	robin().mind.want(LifeRobin.ID, HumanMind.REACT, spare.body if not spare.is_gone else null, 5.0)
+	await until(func() -> bool: return said.any(func(w: String) -> bool: return w.contains("SMOKEY?") or w.contains("TWO")), 10.0)
+	await secs(1.2)
+	var head := robin().motion.head_at()
+	await film.series("g13_glasses", 12, 24, [head - robin().global_basis.z * 1.5 + robin().global_basis.x * 0.5 + Vector3.DOWN * 0.2, head + Vector3.DOWN * 0.2, 46.0])

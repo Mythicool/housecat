@@ -476,7 +476,7 @@ func _jump_words() -> String:
 		_off_floor = now
 		_off_time = 0.0
 	_off_time += 0.12
-	if now == &"limp" and (_learned("limp") < 6 and _off_time > 0.4 or s.limp.lies > 1.5): return "Get up"
+	if now == &"limp" and not cat.locked and (_learned("limp") < 6 and _off_time > 0.4 or s.limp.lies > 1.5): return "Get up"
 	if now == &"ride" and (_learned("ride") < 12 or _off_time < 3.0) and is_instance_valid(s.on) and s.on.has_method(&"ride_words"):
 		var w: String = s.on.call(&"ride_words")
 		return w.left(1).to_upper() + w.substr(1)

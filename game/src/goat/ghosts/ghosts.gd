@@ -98,7 +98,10 @@ func tease(ring: WallRing, p: Vector2) -> void:
 func warm_up() -> void:
 	walls.signs.prepare()
 	if World.cam == null: return
+	var spare := SecondCat.make(World.stage, &"smokey", NineLives.LAYER)          # it waits in the pool then, and the first life that is lost costs 2 ms instead of 5
+	spare.put(World.cam.global_transform * Vector3(0.0, -0.1, -1.1), 0.0)
 	for i in 3:
 		walls.signs.show_all(World.cam.global_transform * Vector3(0.0, 0.0, -0.9))
 		await get_tree().process_frame
+	spare.release()
 	walls.signs.clear()

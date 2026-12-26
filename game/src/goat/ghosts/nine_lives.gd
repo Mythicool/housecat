@@ -111,8 +111,9 @@ func _look_for_a_place(c: Cat) -> void:
 	var far := lerpf(1.1, 4.2, fposmod(_tries * 0.618, 1.0))
 	var from := Vector3(middle.x + cos(a) * far, 0.0, middle.z + sin(a) * far)
 	if WallRing.of(Plan.room_at(from)) != WallRing.of(Plan.room_at(middle)) or not _stands(c, from): return
-	var hidden := not c.ray(World.cam.global_position, from + Vector3.UP * 0.2, World.SOLID).is_empty()
-	if not hidden and World.cam.is_position_in_frustum(from + Vector3.UP * 0.15): return
+	var covered := _is_unseen(c, from)
+	if covered < 0: return
+	var hidden := covered > 0
 	for k in 8:
 		var way := Vector3(cos(TAU * k / 8.0), 0.0, sin(TAU * k / 8.0))
 		var to := from + way * (0.75 if k % 2 == 0 else 1.05)
@@ -120,6 +121,18 @@ func _look_for_a_place(c: Cat) -> void:
 		if not _stands(c, to) or not _stands(c, from.lerp(to, 0.5)) or not _stands(c, from.lerp(to, 0.25)) or not _stands(c, from.lerp(to, 0.75)): continue
 		var good := (1.5 if hidden else 0.0) - absf(far - 1.9) - (0.6 if c.ray(to + Vector3.UP * 0.3, from + Vector3.UP * 0.3, World.SOLID).is_empty() else 1.2)
 		if _best.is_empty() or good > float(_best.good): _best = {"from": from, "to": to, "good": good}
+
+
+## A whole cat there: -1 = the eye would see some of it, 0 = it is outside of the picture, 1 = there is something before it. A lamp post hides nobody.
+func _is_unseen(c: Cat, at: Vector3) -> int:
+	var cam := World.cam
+	var side := cam.global_basis.x * 0.26
+	var behind := 0
+	for off: Vector3 in [Vector3.UP * 0.06, Vector3.UP * 0.30, side + Vector3.UP * 0.18, -side + Vector3.UP * 0.18]:
+		if not cam.is_position_in_frustum(at + off): continue
+		if c.ray(cam.global_position, at + off, World.SOLID).is_empty(): return -1
+		behind += 1
+	return 1 if behind > 0 else 0
 
 
 func _stands(c: Cat, at: Vector3) -> bool:
