@@ -1,6 +1,7 @@
 extends Bench
 ## The entire trip uses the player's controls after placing the cat inside the glass.
 ## TAG=yard bash tools/gd.sh 240 --resolution 1280x720 -- --auto=t_back_garden --pictures
+## QUIET=1 TAG=cost bash tools/gd.sh 510 --resolution 2560x1440 -- --auto=t_back_garden --measure --detail-cost
 
 var cat: Cat
 var garden: Garden
@@ -29,6 +30,64 @@ func go() -> void:
 		game_view()
 		await bot.ticks(40)
 		await perf("garden looking home", 5.0)
+		if World.args.has("detail-cost"): await _detail_cost()
+
+
+## Only the static art budget from t_yard_art changes. Pause time, weather
+## and actors on the same frame of the normal home view, without opening UI.
+## The paired timings isolate rendering. The live walk above still measures play.
+func _detail_cost() -> void:
+	var yard := porch.get_node(^"BackGarden")
+	var pieces: Array[MeshInstance3D] = []
+	for piece: String in ["WoodStore", "Doorstep", "Walkway", "WinterBorder", "Windfall",
+			"SeedSpill", "Tracks", "FeederIron", "BarkScars", "Woodline"]:
+		var node := yard.get_node_or_null(piece) as MeshInstance3D
+		if node == null or not node.is_visible_in_tree():
+			expect(false, piece + " visible before timing")
+			return
+		pieces.append(node)
+	var paused := get_tree().paused
+	var cap := Engine.max_fps
+	var speed := World.clock.speed
+	get_tree().paused = true
+	World.clock.speed = 0.0
+	Engine.max_fps = 0
+	print("  yard cost, frozen home view ", World.cam.global_position, " at ", World.clock.text(), ", snow ", garden.snowfall)
+	var samples: Array[PackedFloat64Array] = []
+	for shown: bool in [true, false, false, true]:
+		for node in pieces: node.visible = shown
+		await wait(20) # let shadows, temporal filters and render counters settle
+		samples.append(await _sample_detail("shown" if shown else "hidden"))
+	Engine.max_fps = cap
+	World.clock.speed = speed
+	get_tree().paused = paused
+	var delta := PackedFloat64Array()
+	for i in samples[0].size():
+		delta.append((samples[0][i] + samples[3][i] - samples[1][i] - samples[2][i]) * 0.5)
+	print("  yard cost shown minus hidden: %.3f ms/frame, gpu %.3f ms, render cpu %.3f ms, %.1f draws, %.0f triangles" % Array(delta))
+
+
+## Bench.perf enabled viewport timings above. Average draw and triangle
+## counts over the whole interval too, since shadow passes vary by frame.
+func _sample_detail(label: String) -> PackedFloat64Array:
+	var vp := get_viewport().get_viewport_rid()
+	var gpu := 0.0
+	var cpu := 0.0
+	var draws := 0.0
+	var tris := 0.0
+	var n := 0
+	var start := Time.get_ticks_usec()
+	while Time.get_ticks_usec() - start < 2500000:
+		await get_tree().process_frame
+		gpu += RenderingServer.viewport_get_measured_render_time_gpu(vp)
+		cpu += RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu()
+		draws += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+		tris += Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)
+		n += 1
+	var ms := (Time.get_ticks_usec() - start) / 1000.0
+	var means := PackedFloat64Array([ms / n, gpu / n, cpu / n, draws / n, tris / n])
+	print("  yard %s (%d frames): %.3f ms/frame, gpu %.3f ms, render cpu %.3f ms, %.1f draws, %.0f triangles" % ([label, n] + Array(means)))
+	return means
 
 
 func _geometry() -> void:

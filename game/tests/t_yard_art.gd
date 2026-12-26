@@ -36,6 +36,17 @@ func go() -> void:
 			expect(absf(offset.x) < 0.20 and offset.z < -0.07 and offset.z > -0.28
 				and offset.y > 0.17 and offset.y < 0.55, "marks face the cat on the climbing tree (%s)" % offset)
 	expect(draws <= 20 and detail < 85000, "static yard detail fits budget (%d surfaces, %d tris)" % [draws, detail])
+	# These pieces live outside BackGarden. Keep the little details on
+	# the existing materials, including each stripe on a shell or scarf.
+	for prop: MeshInstance3D in [garden.get_node(^"Feeder"), Porch.now.shovel.get_node(^"Looks"),
+			Porch.now.snowman.get_node(^"ScarfEnds")]:
+		var shape := prop.mesh as ArrayMesh
+		var count := 0
+		for i in shape.get_surface_count(): count += shape.surface_get_array_index_len(i) / 3
+		var limit := 1 if prop.name == &"ScarfEnds" else 2
+		var item := "Shovel" if prop.name == &"Looks" else str(prop.name)
+		expect(count > 0 and shape.get_surface_count() <= limit,
+			"%s (%d surfaces, %d tris)" % [item, shape.get_surface_count(), count])
 	var grass := World.stage.get_node_or_null(^"GardenHunt/MouseRun/WinterGrass") as MeshInstance3D
 	if expect(grass != null and grass.is_visible_in_tree(), "mouse tunnels appear on a visit"):
 		var holes := grass.mesh as ArrayMesh
@@ -122,6 +133,34 @@ func _edges(hour: String) -> void:
 		[Vector3(0.24, garden.snow_level(0.24, 10.10) + 0.30, 10.10),
 			burrow + Vector3.UP * 0.060, 38.0]], 2, 680, 15)
 	await _woodland(hour)
+	await _porch_details(hour)
+
+
+func _porch_details(hour: String) -> void:
+	# Look in from the low side of the gate and the house wall. The camera
+	# over the tray stays below the eave and clear of the landing rail.
+	var post := Garden.FEEDER
+	post.y = Garden.height(post.x, post.z)
+	var tray := Transform3D(Basis(Vector3.UP, 0.4), post)
+	await sheet("porch_" + hour, [
+		[Vector3(-4.33, 0.28, 5.46), Vector3(-4.95, 0.45, 6.34), 61.0],
+		[Vector3(-5.19, 0.74, 5.68), Vector3(-4.95, 0.69, 6.28), 46.0],
+		[Vector3(-3.41, 0.32, 6.29), Vector3(-2.74, 0.19, 5.54), 44.0],
+		[Vector3(-2.31, 1.14, 6.08), Vector3(-2.74, 1.13, 5.39), 35.0],
+		[Vector3(-1.06, 0.04, 6.61), Vector3(-1.68, -0.22, 6.27), 49.0],
+		[tray * Vector3(0.38, 1.587, -0.025), tray * Vector3(0.052, 1.441, 0.005), 36.0]], 2, 680, 16)
+	# Inspect both forks against the sky and the steel strip that normally
+	# sits under the snow. Lift just the mesh, leaving the rigid body alone.
+	var blade := Porch.now.shovel.get_node(^"Looks") as MeshInstance3D
+	var rest := blade.transform
+	blade.global_position += Vector3(-0.26, 0.24, 0.15) # clear the rail beside the scoop
+	var tool := blade.global_transform
+	await sheet("joints_" + hour, [
+		[Snowman.AT + Vector3(-0.36, 0.53, -0.46), Snowman.AT + Vector3(-0.38, 0.69, -0.05), 34.0],
+		[Snowman.AT + Vector3(0.36, 0.58, -0.46), Snowman.AT + Vector3(0.38, 0.74, -0.05), 34.0],
+		[tool * Vector3(-0.18, 0.12, 0.67), tool * Vector3(0, 0.164, 0), 36.0],
+		[tool * Vector3(0.14, 1.24, 0.37), tool * Vector3(0, 1.245, 0), 35.0]], 2, 640, 14)
+	blade.transform = rest
 
 
 func _woodland(hour: String) -> void:

@@ -49,28 +49,59 @@ func _ready() -> void:
 	_prints.visible_instance_count = 0
 
 
-## The near edge is worn down to the snow. A bank rises above the far wall.
-## Follow the actual snow triangles so only the outer skirt goes below the crust.
+## The near edge is trodden flat. On the other side the crust rolls
+## forward over the tunnel, leaving a sheltered hollow under the lip.
 static func _mouth(b: Kit.Buf, p: Vector2, back: float) -> void:
 	var start := b.v.size()
-	_snow_vertex(b, p, 0.002, Vector3.UP, Color("211f28"))
+	var lean := 0.25 * sin(p.x + 3.0 * p.y)
+	_snow_vertex(b, p, 0.002, Vector3.UP, Color("282631"))
 	for i in 24:
 		var a := TAU * i / 24.0
 		var dir := Vector2.from_angle(a)
 		var across := Vector3(dir.x, 0, dir.y)
 		var ripple := sin(3.0 * a + p.x) + 0.52 * cos(7.0 * a + p.y)
-		var ray := dir * Vector2(0.082, 0.060) * (1.0 + 0.072 * ripple)
-		var crest := 0.005 + (0.011 + 0.0025 * ripple) * (1.0 + dir.y * back)
-		_snow_vertex(b, p + ray * 0.54, 0.002, Vector3.UP, Color("38313a"))
-		_snow_vertex(b, p + ray * 0.74, 0.003, Vector3.UP - across * 0.6, Color("504855"))
-		_snow_vertex(b, p + ray * 0.81, crest * 0.82, Vector3.UP - across * 1.6, Color("a1b4ca"))
-		_snow_vertex(b, p + ray * 0.96, crest, Vector3.UP, Color("eef4fa"))
-		_snow_vertex(b, p + ray * 1.31, crest * 0.60, Vector3.UP + across * 0.44, Color("e1eaf5"))
-		_snow_vertex(b, p + ray * (1.78 + ripple * 0.12), -0.004, Vector3.UP, Color("e6edf6"))
-		var j := start + 1 + i * 6
-		var n := start + 1 + ((i + 1) % 24) * 6
+		var depth := dir.y * back + dir.x * lean
+		var arch := smoothstep(-0.48, 0.94, depth)
+		var wear := 1.0 - smoothstep(-0.95, 0.12, depth)
+		var ray := dir * Vector2(0.084, 0.062) * (1.0 + 0.060 * ripple)
+		var crest := 0.002 + arch * (0.040 + 0.004 * ripple) + 0.006 * maxf(0.0, ripple)
+		var tip := 0.78 - arch * (0.29 + 0.044 * ripple)
+		# Shade the floor into the roof. Keep the worn approach light so
+		# it runs straight into the snow between the broken shoulders.
+		_snow_vertex(b, p + ray * 0.40, 0.002, Vector3.UP, Color("221f28").lerp(Color("676775"), wear))
+		_snow_vertex(b, p + ray * 0.68, 0.002, Vector3.UP, Color("262431").lerp(Color("adb5be"), wear))
+		_snow_vertex(b, p + ray * 0.72, 0.002 + crest * 0.24, Vector3.UP - across * arch,
+			Color("403e49").lerp(Color("d3d9e0"), wear))
+		_snow_vertex(b, p + ray * tip, 0.002 + crest * 0.65, Vector3.UP.lerp(-across - Vector3.UP * 0.28, arch),
+			Color("8a8991").lerp(Color("e3e8ed"), wear))
+		_snow_vertex(b, p + ray * (tip + 0.054), 0.002 + crest * 0.90, Vector3.UP - across * arch * 2.0,
+			Color("dce3e8"))
+		_snow_vertex(b, p + ray * (tip + 0.23), 0.002 + crest, Vector3.UP, Color("eef2f6"))
+		_snow_vertex(b, p + ray * 1.23, crest * 0.73, Vector3.UP + across * arch * 0.50, Color("e6ebf3"))
+		_snow_vertex(b, p + ray * (1.52 + ripple * 0.11), crest * 0.26,
+			Vector3.UP + across * arch * 0.38, Color("e4eaf2"))
+		_snow_vertex(b, p + ray * (1.86 + ripple * 0.12), -0.005, Vector3.UP, Color("e7ecf4"))
+	_rings(b, start, 24, 9)
+	# Loosened snow lies in two short sprays either side of the entrance.
+	for clod: Vector3 in [Vector3(-0.068, -0.054, 0.014), Vector3(-0.057, -0.062, 0.009),
+			Vector3(-0.073, -0.075, 0.006), Vector3(0.063, -0.048, 0.011), Vector3(0.077, -0.055, 0.008)]:
+		var at := p + Vector2(clod.x + lean * 0.024, clod.y * back)
+		start = b.v.size()
+		_snow_vertex(b, at, clod.z * 0.64, Vector3.UP, Color("eef3f6"))
+		for i in 5:
+			var dir := Vector2.from_angle(i * TAU / 5.0 + p.x + clod.z * 230.0)
+			var ray := dir * Vector2(1.0, 0.76) * clod.z
+			_snow_vertex(b, at + ray * 0.62, clod.z * 0.44, Vector3(dir.x, 1.0, dir.y), Color("e7eaf1"))
+			_snow_vertex(b, at + ray, -0.002, Vector3.UP, Color("c7d1df"))
+		_rings(b, start, 5, 2)
+
+
+static func _rings(b: Kit.Buf, start: int, spokes: int, rows: int) -> void:
+	for i in spokes:
+		var j := start + 1 + i * rows
+		var n := start + 1 + ((i + 1) % spokes) * rows
 		b.tri.append(Vector3(start, j, n))
-		for ring in 5:
+		for ring in rows - 1:
 			b.tri.append(Vector3(j + ring, j + ring + 1, n + ring + 1))
 			b.tri.append(Vector3(j + ring, n + ring + 1, n + ring))
 

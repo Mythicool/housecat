@@ -139,7 +139,8 @@ func _make_body() -> void:
 		var mid := root.lerp(tip, 0.55) + Vector3(0.0, -0.022, 0.0)
 		t.tube([root - Vector3(side * 0.05, 0.02, 0.0), root, mid, tip], [0.0078, 0.0072, 0.0060, 0.0030], Kit.HERE, bark, true, 1, 7)
 		for f: Array in [[0.60, Vector3(side * 0.055, 0.085, 0.01), 0.0040], [0.74, Vector3(side * 0.085, -0.020, -0.03), 0.0036], [0.90, Vector3(side * 0.030, 0.070, 0.02), 0.0030]]:
-			var from := root.lerp(tip, f[0]) + Vector3(0.0, -0.010, 0.0)
+			# Join each twig to the curved outer span that Kit.tube draws.
+			var from := mid.cubic_interpolate(tip, root, tip, (float(f[0]) - 0.55) / 0.45)
 			t.tube([from, from + (f[1] as Vector3) * 0.5 + Vector3(0, 0.004, 0), from + f[1]], [f[2], float(f[2]) * 0.8, 0.0014], Kit.HERE, bark, true, 1, 6)
 	_arms = t.build(self, "Arms")
 
@@ -151,17 +152,55 @@ static func _join(a: float, b: float, k: float) -> float:
 
 ## Robin has looked for it since the first of December.
 func _scarf(k: Kit, ends: Kit) -> void:
-	var red := Mats.of("knit", Color(0.62, 0.075, 0.065))
-	var ring := []
-	for i in 25:
-		var a := TAU * i / 24.0
-		ring.append(Vector3(cos(a) * 0.128, NECK + 0.014 + 0.010 * sin(a * 2.0 + 0.6), sin(a) * 0.124 + 0.004))
-	k.tube(ring, 0.030, Kit.HERE, red, true, 0, 12)
-	for e: Array in [[Vector3(0.060, NECK - 0.004, -0.128), Vector3(0.086, 0.570, -0.182), Vector3(0.094, 0.405, -0.196)], [Vector3(0.040, NECK + 0.006, -0.134), Vector3(0.030, 0.620, -0.206), Vector3(0.012, 0.510, -0.210)]]:
-		ends.sheet(5, 12, func(u: float, v: float) -> Vector3:
-			var p := (e[0] as Vector3).bezier_interpolate((e[0] as Vector3).lerp(e[1], 0.6), e[1], e[2], v)
-			return p + Vector3((u - 0.5) * 0.066, 0.0, -0.004 * sin(u * PI)), Kit.HERE, red, Vector2(0.07, 0.34), 0.010)
-		for i in 6: ends.rod((e[2] as Vector3) + Vector3((i - 2.5) * 0.0115, 0.004, 0.0), (e[2] as Vector3) + Vector3((i - 2.5) * 0.0125, -0.030, 0.003 * sin(i * 2.0)), 0.0022, red)
+	var wool := Mats.of("knit")
+	var red := Color(0.68, 0.092, 0.079)
+	k.tint = red
+	# The lower roll flares over the shoulders, the upper one dips below the smile.
+	k.sheet(36, 16, func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var q := TAU * v
+		var fold := 0.007 * cos(4.0 * q + 0.65 * sin(a * 3.0))
+		var r := 0.122 - 0.019 * cos(q) + (0.037 - fold) * sin(q)
+		var y := NECK + 0.032 * cos(q) + 0.006 * cos(2.0 * a + 0.4)
+		return Vector3(r * cos(a), y, -r * sin(a)), Kit.HERE, wool, Vector2(0.80, 0.22))
+	# One turn pulled across the knot. Both tails start inside it.
+	var knot := Kit.put(0.061, NECK - 0.009, -0.150, -22, 0, -11)
+	k.sheet(16, 12, func(u: float, v: float) -> Vector3:
+		var q := TAU * u
+		var x := cos(PI * v)
+		var r := sin(PI * v) * (0.035 - 0.004 * cos(3.0 * PI * x + 0.56 * sin(q)))
+		return Vector3(-x * 0.056, r * cos(q), -r * sin(q)), knot, wool, Vector2(0.19, 0.13))
+	for short: bool in [false, true]:
+		var length := 0.222 if short else 0.326
+		ends.tint = red
+		var first := 0 if not ends._bufs.has(wool) else (ends._bufs[wool] as Kit.Buf).v.size()
+		ends.sheet(7, 22, func(u: float, v: float) -> Vector3:
+			# Keep more rows by the hem for the two bands of cream yarn.
+			return _drape(u, length * v * (1.78 - 0.78 * v), short),
+			Kit.HERE, wool, Vector2(0.066, length), 0.007)
+		var buf: Kit.Buf = ends._bufs[wool]
+		for i in range(first, buf.v.size()):
+			var hem := buf.v[i].y - (NECK - length)
+			if (hem > 0.018 and hem < 0.038) or (hem > 0.004 and hem < 0.012):
+				buf.c[i] = Color("f4dfba")
+		for i in 8:
+			var p := _drape((i + 0.5) / 8.0, length, short) + Vector3(0, 0.003, 0.003)
+			var d := Vector3(0.006 - i * 0.0017, -0.032 - 0.005 * cos(2.4 * i), -0.016 if not short else 0.002)
+			ends.tube([p, p + d * 0.35, p + d * 0.73 + Vector3.RIGHT * 0.002, p + d],
+				[0.003, 0.0023, 0.0027, 0.0005], Kit.HERE, wool, false, 0, 5)
+
+
+## Follow the belly around its circumference. Turn the long end out again
+## above the bottom snowball, leaving room for the underside and tassels.
+static func _drape(u: float, drop: float, short: bool) -> Vector3:
+	var reach := minf(1.0, drop / 0.18)
+	var r := 0.162 + 0.058 * sin(reach * PI * 0.5) + 0.016 * smoothstep(0.26, 0.35, drop)
+	if short: r += 0.012
+	var middle := 0.19 - 0.49 * drop if short else 0.49 + 0.082 * sin(12.0 * drop)
+	var width := lerpf(0.045, 0.066, smoothstep(0.0, 0.065, drop))
+	var a := middle + (0.5 - u) * width / r
+	r += 0.003 * sin(3.0 * PI * u + 11.0 * drop) + 0.002 * sin(PI * u)
+	return Vector3(r * sin(a), NECK - drop, -r * cos(a))
 
 
 ## Two stones that look at you, and a mouth of small ones. sad: somebody has taken his nose.
@@ -173,11 +212,13 @@ func _make_face(sad: bool) -> void:
 	var coal := Mats.plain(Color(0.030, 0.029, 0.031), 0.55)
 	var on := func(x: float, y: float) -> Vector3: return Vector3(x, y, -sqrt(maxf(0.0182 - x * x - y * y, 0.0)) + 0.001)
 	for x: float in [-0.047, 0.047]:
-		k.sphere(Vector3(0.0150, 0.0165, 0.0095), on.call(x, 0.034), coal, 12)
+		k.sphere(Vector3(0.0150, 0.0165, 0.0095), on.call(x, 0.034 + x * 0.026), coal, 12)
 	for i in 6:
 		var u := (i - 2.5) / 2.5
 		var y := -0.052 - 0.013 * (1.0 - u * u) if not sad else -0.066 + 0.015 * (1.0 - u * u)
-		k.sphere(Vector3(0.0072, 0.0066, 0.0055), on.call(u * 0.050, y), coal, 9)
+		var stone := Vector3(0.0072 + 0.001 * cos(3.0 * i), 0.0066 + 0.0012 * sin(2.0 * i), 0.0055)
+		var p: Vector3 = on.call(u * 0.050, y + 0.0015 * cos(4.1 * i))
+		k.sphere(stone, Transform3D(Basis(Vector3.BACK, sin(2.1 * i)), p), coal, 9)
 	if sad: k.sphere(Vector3(0.0125, 0.0125, 0.004), on.call(0.0, -0.006) + Vector3(0, 0, -0.0005), Mats.plain(Color(0.24, 0.28, 0.33), 0.9), 12)
 	_face = k.build(head, "Face", Transform3D(Basis.IDENTITY, Vector3(0.0, 0.135, 0.0)))
 

@@ -169,18 +169,89 @@ static func bench(root: Node3D, at: Transform3D) -> void:
 ## See Shovel.
 static func shovel_looks(n: Node3D) -> void:
 	var k := Kit.new()
-	var red := Garden.mat(&"", Shovel.RED, 0.0)
-	var ash := Garden.mat(&"oak", Color(0.72, 0.58, 0.42), 0.0)
-	var black := Garden.mat(&"", Color(0.05, 0.05, 0.055), 0.0)
-	# the blade: a wide scoop with ribs, 44 cm
-	k.sheet(14, 9, func(u: float, v: float) -> Vector3:
-		var x := (u - 0.5) * 0.44
-		var y := (1.0 - v) * 0.34
-		var side := absf(u - 0.5) * 2.0
-		return Vector3(x, y, -0.055 * pow(side, 3.0) - 0.035 * sin(PI * minf(v * 1.1, 1.0)) - 0.004 * cos(x * 60.0)), Kit.HERE, red, Vector2(0.44, 0.34), 0.004)
-	k.rod(Vector3(0, 0.20, 0.004), Vector3(0, 1.24, 0.004), 0.0155, ash)
-	k.tube([Vector3(0, 1.20, 0.004), Vector3(-0.055, 1.27, 0.004), Vector3(-0.060, 1.335, 0.004), Vector3(0.060, 1.335, 0.004), Vector3(0.055, 1.27, 0.004), Vector3(0, 1.20, 0.004)], 0.0115, Kit.HERE, black, true, 1, 8)
+	var finish := Garden.mat(&"", Color.WHITE, 0.0)
+	k.tint = Shovel.RED
+	k.sheet(32, 10, func(u: float, v: float) -> Vector3:
+		return _scoop((u - 0.5) * 0.44, (1.0 - v) * 0.34), Kit.HERE, finish, Vector2(0.44, 0.34), 0.004)
+	var blade: Kit.Buf = k._bufs[finish]
+	for i in blade.v.size():
+		var p := blade.v[i]
+		var salt := smoothstep(0.121, 0.031, p.y) * (0.16 + 0.12 * bumps(p * 88.0))
+		var wear := 0.05 * sin(87.0 * p.x) + 0.04 * bumps(p * 36.0)
+		blade.c[i] = Shovel.RED.darkened(wear).lerp(Color("dedad4"), salt)
+	# Follow the bottom row of the scoop exactly, including the turned
+	# corners. The steel sits above the lip, clear of the pivot at y = 0.
+	k.tint = Color("879199")
+	k.tint.a = 0.36 # galvanised steel
+	k.sheet(32, 1, func(u: float, v: float) -> Vector3:
+		return _scoop((u - 0.5) * 0.44, 0.034 - 0.032 * v) + Vector3.BACK * 0.002,
+		Kit.HERE, finish, Vector2(0.44, 0.032), 0.003)
+	for i in [-14, -8, 0, 8, 14]:
+		_shovel_pin(k, finish, _scoop(i * 0.01375, 0.022) + Vector3.BACK * 0.002, 0.004)
+	_shovel_socket(k, finish)
+	_shovel_grip(k, finish)
 	k.build(n, "Looks")
+
+
+## The back faces the cat. Four pressed ribs die away before the steel edge.
+static func _scoop(x: float, y: float) -> Vector3:
+	var side := absf(x) / 0.22
+	var bowl := -0.055 * pow(side, 3.0) - 0.035 * sin(PI * minf((1.0 - y / 0.34) * 1.1, 1.0))
+	var ribs := 1.0 - smoothstep(0.002, 0.020, minf(absf(absf(x) - 0.06875), absf(absf(x) - 0.1375)))
+	return Vector3(x, y, bowl + 0.008 * ribs * smoothstep(0.034, 0.14, y))
+
+
+static func _shovel_pin(k: Kit, m: Material, p: Vector3, r: float) -> void:
+	k.tint = Color("bbc1bf")
+	k.lathe([[r, -0.002], [r, 0.0008], [r * 0.77, 0.0017], [0, 0.0024]],
+		Kit.put(p.x, p.y, p.z, 0, 90), m, 0, 8)
+
+
+static func _shovel_socket(k: Kit, m: Material) -> void:
+	# A flared moulding closes the gap between the shaft and the curved blade.
+	k.tint = Shovel.RED.darkened(0.22)
+	k.sheet(10, 6, func(u: float, v: float) -> Vector3:
+		var across := 2.0 * u - 1.0
+		var p := _scoop(across * lerpf(0.035, 0.053, v), 0.34 - 0.204 * v)
+		var rise := (1.0 - smoothstep(0.0, 0.79, absf(across))) * (1.0 - smoothstep(0.56, 1.0, v))
+		# Keep the central ridge under the black sleeve at its narrow end.
+		p.z = lerpf(p.z + 0.002, 0.019, rise)
+		return p, Kit.HERE, m, Vector2(0.106, 0.204), 0.005)
+	for side: float in [-1.0, 1.0]:
+		for v: float in [1.0 / 6, 5.0 / 6]:
+			_shovel_pin(k, m, _scoop(side * 0.8 * lerpf(0.035, 0.053, v), 0.34 - 0.204 * v) + Vector3.BACK * 0.002, 0.0047)
+	k.tint = Color("343539")
+	k.lathe([[0, 0.242], [0.019, 0.254], [0.022, 0.325], [0.020, 0.365],
+		[0.021, 0.370], [0.021, 0.380], [0.015, 0.382]], Vector3(0, 0, 0.004), m, 0, 12)
+	_shovel_pin(k, m, Vector3(0, 0.352, 0.0245), 0.004)
+
+
+static func _shovel_grip(k: Kit, m: Material) -> void:
+	var ash := Garden.mat(&"oak", Color(0.77, 0.64, 0.48), 0.0)
+	# The grain runs up the shaft. The wood darkens under the hand.
+	k.shift = false
+	k.tint = Color.WHITE
+	k.tube([Vector3(0, 0.368, 0.004), Vector3(0, 0.502, 0.004), Vector3(0, 0.76, 0.004),
+		Vector3(0, 0.90, 0.004), Vector3(0, 1.195, 0.004)],
+		[0.016, 0.0155, 0.0146, 0.0148, 0.016], Kit.HERE, ash, false, 0, 12)
+	var shaft: Kit.Buf = k._bufs[ash]
+	for i in shaft.v.size():
+		var y := shaft.v[i].y
+		var hand := 1.0 - smoothstep(0.07, 0.27, absf(y - 0.78))
+		shaft.c[i] = Color.WHITE.lerp(Color("c7ada1"), hand)
+	k.tint = Color("242427")
+	k.lathe([[0.015, 1.169], [0.020, 1.170], [0.020, 1.182], [0.018, 1.187],
+		[0.018, 1.212], [0.012, 1.224], [0, 1.225]], Vector3(0, 0, 0.004), m, 0, 12)
+	_shovel_pin(k, m, Vector3(0, 1.199, 0.022), 0.0038)
+	k.tint = Color("1d1d20")
+	for s: float in [-1.0, 1.0]:
+		k.tube([Vector3(0.005 * s, 1.207, 0.004), Vector3(0.047 * s, 1.264, 0.004),
+			Vector3(0.057 * s, 1.317, 0.004), Vector3(0.052 * s, 1.331, 0.004),
+			Vector3(0.043 * s, 1.333, 0.004)], 0.0105, Kit.HERE, m, true, 0, 8)
+	k.tint = Color("343436")
+	k.lathe([[0.010, -0.050], [0.0145, -0.045], [0.0145, -0.039], [0.013, -0.035],
+		[0.013, 0.035], [0.0145, 0.039], [0.0145, 0.045], [0.010, 0.050]],
+		Kit.put(0, 1.333, 0.004, 0, 0, 90), m, 0, 10)
 
 
 ## A box tree in a clay pot, for the look of the thing.

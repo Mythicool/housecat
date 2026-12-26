@@ -514,8 +514,11 @@ func _gerald() -> void:
 	# it melts in the house
 	g.head.global_position = Vector3(-3.4, 0.2, 2.4)
 	g.head.linear_velocity = Vector3.ZERO
-	var head := g.head
-	expect(await until(func() -> bool: return not is_instance_valid(head) or head.is_queued_for_deletion(), Snowman.MELTS + 6.0), "in the warm room it melts")
+	# The head can disappear between two polls. Only capture the weak reference.
+	var melting: WeakRef = weakref(g.head)
+	expect(await until(func() -> bool:
+		var head := melting.get_ref() as Node
+		return head == null or head.is_queued_for_deletion(), Snowman.MELTS + 6.0), "in the warm room it melts")
 	# the paw
 	porch.reset()
 	for i in 6: g.poke(g.global_position + Vector3(0.0, Snowman.NECK + 0.1, 0.0), Vector3(0.0, 0.0, 0.5))
