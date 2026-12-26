@@ -106,8 +106,7 @@ func begin() -> void:
 func off() -> void:
 	left = 0.0
 	_owed = 0
-	if is_instance_valid(_saucer): _saucer.queue_free()
-	_saucer = null
+	if is_instance_valid(_saucer) and is_instance_valid(_robin): _put_away(_robin)
 	for id: StringName in INSTEAD: if World.scenes.get(id) == Callable(self, INSTEAD[id]): World.scenes.erase(id)
 	if not is_instance_valid(_robin): return
 	if _robin.mind and _robin.mind.company == _politely: _robin.mind.company = Callable()
@@ -115,7 +114,7 @@ func off() -> void:
 
 
 func _process(_dt: float) -> void:
-	if is_instance_valid(_saucer): _saucer.global_transform = Transform3D(Basis(Vector3.UP, _robin.yaw), _robin.motion.palm(1).origin + Vector3.UP * 0.026)
+	if is_instance_valid(_saucer): _saucer.global_transform = Transform3D(Basis(Vector3.UP, _robin.yaw), _robin.motion.palm(1).origin - Vector3.UP * LawThings.ON_HAND - _robin.global_basis.z * 0.015)
 
 
 func _physics_process(dt: float) -> void:
@@ -304,6 +303,7 @@ func _serve(s: MindScene) -> void:
 	if s.over: return
 	_saucer = _make_saucer()
 	r.reach("r", HouseLaw.now.things.before("r"), &"up")
+	r.grip("r", 0.06)
 	r.look(cat())
 	var there := await s.near(cat().global_position, 0.75)
 	if s.over or not there: return _put_away(r)
@@ -329,11 +329,13 @@ func _put_away(r: Human) -> void:
 	if is_instance_valid(_saucer): _saucer.queue_free()
 	_saucer = null
 	r.let_go("r")
+	r.grip("r", -1.0)
 
 
 func _make_saucer() -> Node3D:
 	var n := Node3D.new()
 	n.top_level = true
+	n.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF           # it is placed with every picture, as everything in a hand
 	add_child(n)
 	var look := PropLooks.of(&"plate", {"size": 0.13})
 	var m := MeshInstance3D.new()
@@ -351,6 +353,8 @@ func _wake_up(s: MindScene) -> void:
 	var r := s.human
 	var c := cat()
 	s.most = WAITS + 25.0
+	if r.held("r"): await s.empty_hands()
+	if s.over: return
 	var stands := r.motion.posture != &"lie"
 	if stands:
 		if r.global_position.distance_to(c.global_position) > 2.0 or not s.mind.senses.seen: await s.near(c.global_position, 1.3)
@@ -367,6 +371,7 @@ func _wake_up(s: MindScene) -> void:
 	await s.wait(1.3)
 	s.look(null)
 	s.mood(&"oh")
+	if r.hands.broom: r.hands.throw_broom(r.global_basis * Vector3(0.5, 0.4, -0.7))
 	for i in 3:                                  # that is all. Three times
 		if s.over: return
 		r.motion.face._blink = 0.17
@@ -375,6 +380,7 @@ func _wake_up(s: MindScene) -> void:
 	s.sound(&"phone", pocket.call(), 3.0)
 	await s.wait(0.8)
 	if s.over: return
+	s.mind.things.give(&"phone", 1)
 	s.play(&"phone")
 	await s.wait(r.say("HELLO? Yes. This is ROBIN. I LIVE here.", &"phone") + 0.3)
 	if s.over: return
@@ -382,4 +388,6 @@ func _wake_up(s: MindScene) -> void:
 	await s.wait(0.7)
 	if s.over: return
 	await s.wait(r.say("WHY was I BOWING?", &"worried") + 0.4)
+	if s.over: return
 	r.stop_play()
+	s.mind.things.give(&"", 1)

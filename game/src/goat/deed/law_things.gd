@@ -6,6 +6,7 @@ extends Node3D
 enum { AWAY, ARM, LAP, FLOOR }
 const SHUT := deg_to_rad(88.0)   ## the lid, when somebody carries it
 const OPEN := deg_to_rad(-18.0)
+const ON_HAND := 0.010           ## the skin of the palm lies so much lower than the middle of a closed hand
 
 var human: Human
 var state := AWAY
@@ -26,6 +27,7 @@ func _init(of: Human) -> void:
 	name = "LawThings"
 	top_level = true
 	process_priority = -3                        # after the motion, as everything in a hand
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF             # the hand is smooth already, twice would lag behind
 
 
 func _exit_tree() -> void:
@@ -109,6 +111,7 @@ func _make_laptop() -> void:
 
 func dinner(on: bool) -> void:
 	if on == (plate != null): return
+	human.grip("l", 0.04 if on else -1.0)        # a flat hand
 	if not on:
 		plate.queue_free()
 		fork.queue_free()
@@ -167,7 +170,7 @@ func tidy() -> void:
 
 func _process(dt: float) -> void:
 	if plate:
-		plate.global_transform = Transform3D(Basis(Vector3.UP, human.yaw), human.motion.palm(0).origin + Vector3.UP * 0.030 - human.global_basis.z * 0.02)
+		plate.global_transform = Transform3D(Basis(Vector3.UP, human.yaw), human.motion.palm(0).origin - Vector3.UP * ON_HAND - human.global_basis.z * 0.02)
 		var hand := human.motion.palm(1)
 		var out := (-hand.basis.z * 0.8 - hand.basis.y * 0.6).normalized()
 		fork.global_transform = Transform3D(Basis.looking_at(out, Vector3.UP), hand.origin + out * 0.03)

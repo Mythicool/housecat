@@ -132,6 +132,22 @@ func _part_rub() -> void:
 	release("forward")
 	release("groom")
 	await ticks(0.3)
+	# only the key: slower, and never away from the edge
+	await put(SOFA, 0.0)
+	hold("groom")
+	await ticks(0.6)
+	var worst := 0.0
+	var wags := 0.0
+	var last := cat.yaw
+	for i in 48:
+		await ticks(0.1)
+		worst = maxf(worst, absf(deed.cheek._far - CheekRub.GAP))
+		wags += maxf(angle_difference(last, cat.yaw), 0.0)
+		last = cat.yaw
+	print("  only the key: %.2f m, at %s, yaw %.0f, %.3f m off at most, %.0f degrees to and fro" % [deed.cheek.gone, cat.global_position.snappedf(0.01), rad_to_deg(cat.yaw), worst, rad_to_deg(wags)])
+	expect(cat.global_position.x > -2.15 and absf(angle_difference(cat.yaw, -PI * 0.5)) < 0.3 and worst < 0.035 and wags < 0.35, "the key alone leads it round the corner too, with the cheek always at the edge")
+	release("groom")
+	await ticks(0.3)
 	# away from it
 	await put(SOFA, 0.0)
 	hold("groom")
@@ -721,7 +737,8 @@ func _film_staff() -> void:
 	await film_robin("staff_3", 8.0)
 	await skip_to(func() -> bool: return mind.scene == null, 20.0)
 	staff.left = 8.0
-	await film_robin("staff_4", 14.0)
+	await skip_to(func() -> bool: return mind.scene != null and mind.scene.id == &"staff_end" and robin.motion.crouch.x > 0.1, 40.0)
+	await film_robin("staff_4", 13.0)
 
 
 ## Robin from the height of the cat, over its back.

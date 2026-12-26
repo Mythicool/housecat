@@ -15,6 +15,8 @@ const TURN := 3.4                ## radians per second round a corner
 const PRESS := 0.16              ## seconds until the cheek lies on it
 const CHEEK := 0.17              ## metres ahead of the middle of the cat
 const STEP := 0.045              ## a floor may be so much higher or lower
+const FAN := 5                   ## rays to each side
+const SPREAD := 0.21             ## radians between two of them
 
 var pose: StringName = &"rub"
 var spot := Transform3D.IDENTITY
@@ -23,13 +25,15 @@ var target := {}                 ## {id, body, point, normal} of what it touches
 var path := PackedVector3Array() ## places of the cheek, one every few centimetres
 var gone := 0.0                  ## metres along the edge
 var time := 0.0
-var stick := Vector3.ZERO        ## where the player pushes meanwhile. The same push goes on round a corner, only a new one can lead away
+var stick := Vector3.ZERO        ## where the player pushes meanwhile, in the world
+var push := Vector2.ZERO         ## the same as the fingers do it. The camera turns with the cat, so only here a new push can be told from the old one, and only a new one leads away
 var leaves := false              ## the player walks away from the thing
 
 var cat: Cat
 var _ahead := Vector3.FORWARD
 var _side := 1.0                 ## 1 = the thing is at the right
 var _away := Vector3.BACK        ## flat, from the thing to the cat
+var _face := Vector3.BACK        ## the same for the last side that was flat
 var _far := 0.0
 var _v := 0.0
 var _turned := 0.0
@@ -72,6 +76,7 @@ func feel() -> Dictionary:
 func start(found: Dictionary) -> bool:
 	target = found
 	_away = found.normal
+	_face = _away
 	var along := Vector3(-_away.z, 0.0, _away.x)
 	var want := stick if stick.length() > 0.3 else cat.ahead()
 	if want.dot(along) < 0.0: along = -along
@@ -82,7 +87,7 @@ func start(found: Dictionary) -> bool:
 	_turned = 0.0
 	_lost = 0.0
 	_goal = along
-	_meant = stick
+	_meant = Vector2.ZERO
 	gone = 0.0
 	time = 0.0
 	leaves = false
@@ -94,7 +99,7 @@ func start(found: Dictionary) -> bool:
 
 
 var _goal := Vector3.FORWARD     ## the way that the nose should point
-var _meant := Vector3.ZERO       ## the push that the cat follows now
+var _meant := Vector2.ZERO       ## the push that the cat follows now
 
 
 static func _right(ahead: Vector3) -> Vector3: return Vector3(-ahead.z, 0.0, ahead.x)
@@ -112,19 +117,28 @@ func step(dt: float) -> bool:
 	time += dt
 	var p := spot.origin
 	var gap := GAP_LEG if target.id == Belongings.ROBIN else GAP
-	var to_it := _right(_goal) * _side
-	var h := _touch(p, to_it)
-	if h.is_empty(): h = _touch(p, -_away)
-	var turn := 0.0
-	if h.is_empty():                             # past the corner: round it
+	var h := _nearest(p)
+	if h.is_empty():                             # it ends here: round the end of it
 		_lost += dt
 		if _lost > 1.1: return false
-		turn = -_side * TURN * dt * smoothstep(0.0, 0.1, _v)
+		var turn := -_side * TURN * dt * smoothstep(0.0, 0.1, _v)
 		_goal = _goal.rotated(Vector3.UP, turn)
+		_away = _away.rotated(Vector3.UP, turn)
 	else:
 		_lost = 0.0
-		_away = Vector3(h.normal.x, 0.0, h.normal.z).normalized()
-		_far = Vector2(h.position.x - p.x, h.position.z - p.z).dot(Vector2(-_away.x, -_away.z))
+		var flat := Vector3(h.normal.x, 0.0, h.normal.z).normalized()
+		var off_it := Vector3(p.x - h.position.x, 0.0, p.z - h.position.z)
+		var corner := off_it.length() > 0.01 and off_it.normalized().dot(flat) < 0.97
+		if corner:                               # or only a small step in the same side? The arm of a sofa stands out a little from its seat
+			var more := _touch(p + _goal * CHEEK, -_face)
+			var on_it := Vector3.ZERO if more.is_empty() else p + _goal * CHEEK - (more.position as Vector3)
+			if not more.is_empty() and (more.normal as Vector3).dot(_face) > 0.9 and absf(on_it.dot(_face) - gap) < 0.07:
+				corner = false
+				flat = _face
+				off_it = on_it
+		if not corner: _face = flat
+		_away = off_it.normalized() if corner else flat          # at a corner: away from the edge. The normals of its two sides would send the cat to and fro
+		_far = off_it.dot(_away)
 		var along := _right(_away) * _side
 		var lean := clampf((_far - gap) * 5.0, -0.5, 0.7)
 		var want := (along * cos(lean) - _away * sin(lean)).normalized()
@@ -144,11 +158,11 @@ func step(dt: float) -> bool:
 	_ahead = _ahead.rotated(Vector3.UP, _turned * dt).normalized()
 	var want_v := WALK
 	if stick.length() > 0.3:
-		if _meant.length() < 0.3 or _meant.angle_to(stick) > 0.8:
-			_meant = stick
+		if _meant.length() < 0.3 or absf(_meant.angle_to(push)) > 0.5:
+			_meant = push
 			leaves = stick.normalized().dot(_away) > 0.6 or stick.normalized().dot(_goal) < -0.8
 		want_v = FASTER
-	else: _meant = Vector3.ZERO
+	else: _meant = Vector2.ZERO
 	if absf(off) > 0.5: want_v *= 0.35
 	if _blocked(p): want_v = 0.0
 	_v = move_toward(_v, want_v * smoothstep(0.05, 0.35, time), 1.6 * dt)
@@ -164,6 +178,26 @@ func step(dt: float) -> bool:
 	spot = Transform3D(Basis(Vector3.UP, atan2(-_ahead.x, -_ahead.z)), next)
 	_put_cheek(h)
 	return true
+
+
+## The nearest place of the thing, felt with a fan of rays on the side where it was a moment ago.
+func _nearest(p: Vector3) -> Dictionary:
+	var best := {}
+	var least := INF
+	var to := 0.0
+	for k in FAN * 2 + 5:
+		var a := (k - FAN) * SPREAD
+		if k > FAN * 2:                          # finer, round the best of them
+			if best.is_empty(): break
+			a = to + [0.5, -0.5, 0.25, -0.25][k - FAN * 2 - 1] * SPREAD
+		var h := _touch(p, (-_away).rotated(Vector3.UP, a))
+		if h.is_empty(): continue
+		var far := Vector2(h.position.x - p.x, h.position.z - p.z).length() + (0.0 if h.collider == target.body else 0.03)
+		if far >= least: continue
+		least = far
+		best = h
+		if k <= FAN * 2: to = a
+	return best
 
 
 func _touch(p: Vector3, way: Vector3) -> Dictionary:

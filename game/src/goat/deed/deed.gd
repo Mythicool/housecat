@@ -145,6 +145,7 @@ func _input(e: InputEvent) -> void:
 ## The stick leads the cat along the edge and does not end it.
 func _drive(c: Cat) -> void:
 	cheek.stick = c.wish
+	cheek.push = Input.get_vector(&"left", &"right", &"back", &"forward")
 	c.wish = Vector3.ZERO
 	c.running = false
 
