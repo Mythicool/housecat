@@ -1,6 +1,6 @@
 # The Under: diary, newest first
 
-**26 December, 14:35, lead.** T7 (bunnies, sleeper): the herd is accepted, 6 draws, 0.35 ms. The sleeper goes back once: in the loaf pose his body is open behind the shoulder (`sleeper_eye.jpg`). Drive C: was down to 1.1 GB: the page file has grown to 12 GB because twenty open sessions hold ten helper programs each. The finished ones are stopped, a message wakes them again.
+**26 December, 14:35, lead.** T7 (bunnies, sleeper): the herd is accepted, 6 draws, 0.35 ms. The sleeper goes back once: in the loaf pose his body is open behind the shoulder (`sleeper_eye.jpg`). Drive C: was down to 1.1 GB: the page file has grown to 12 GB because twenty open sessions hold ten helper programs each. Only archiving ends them (`stop_session` does nothing to an idle one), and that needs the yes of the user: the old lead asks them. The space on C: comes back at a restart, not before.
 
 **26 December, 13:58, lead.** T2 (metronome) is accepted: the cat holds on to the brass weight, the lower the weight the faster it swings, letting go in the middle throws 16 to 18 m (`shots/under/metro_near.jpg`). For the last check by hand: does one see that the reel of yarn is the way up, and is the sling too generous?
 
