@@ -1,12 +1,15 @@
 extends "res://tests/under_bench.gd"
 ## The two ways of the Under, and a house that notices nothing. The parts do not need each other:
 ##   --only=frame,in,out,carry,house,quit,sleep,many
-##   --only=crack,film,home with a window (WIN=1, --rate=60) for the pictures. quit needs --life=<name>, or a test saves nothing
+##   --only=crack,film,home with a window (WIN=1, --rate=60) for the pictures. smooth: how long the place is built while somebody plays, on the computer of the user (tools/gd.sh, QUIET=1). quit needs --life=<name>, or a test saves nothing
+
+
+const LIP_X := -0.83
 
 
 func go() -> void:
-	for part: StringName in [&"frame", &"in", &"out", &"carry", &"house", &"quit", &"sleep", &"many", &"crack", &"film", &"home"]:
-		if part in [&"crack", &"film", &"home"] and World.arg("only") == "": continue
+	for part: StringName in [&"frame", &"in", &"out", &"carry", &"house", &"quit", &"sleep", &"many", &"crack", &"film", &"home", &"smooth"]:
+		if part in [&"crack", &"film", &"home", &"smooth"] and World.arg("only") == "": continue
 		if wants(part) and has_method("_" + part): await call("_" + part)
 
 
@@ -43,7 +46,7 @@ func _until(what: Callable, most := 8.0) -> float:
 ## Through the crack with the keys, as a person does it. Returns the ticks from the first tick of the way to the free keys.
 func _crawl_in() -> int:
 	var cat := _cat()
-	cat.teleport(Vector3(-1.2, 0.02, 1.85), PI)
+	cat.teleport(Vector3(LIP_X, 0.02, 1.85), PI)
 	await secs(0.3)
 	hold("sneak")
 	hold("forward")
@@ -58,7 +61,7 @@ func _crawl_in() -> int:
 
 func _jump_on_bellows() -> void:
 	var cat := _cat()
-	cat.teleport(Vector3(20.45, 2.42, 0.0), PI * 0.5)
+	cat.teleport((under.way_out.AT as Vector3) + Vector3(-0.85, 0.05, 0.0), -PI * 0.5)
 	await secs(0.5)
 	await press("jump", 0.12)
 
@@ -327,14 +330,15 @@ func _crack() -> void:
 	await load_place([&"none"])
 	_cat().teleport(Vector3(0.9, 0.02, 1.2), 0.6)
 	await secs(1.5)
-	await sheet("under/crack", [[Vector3(-1.05, 0.13, 1.2), Vector3(-1.2, 0.05, 2.84), 50.0], [Vector3(-1.3, 0.11, 2.35), Vector3(-1.2, 0.02, 2.86), 55.0],
-		[Vector3(-0.98, 0.07, 2.60), Vector3(-1.15, 0.02, 2.85), 55.0], [Vector3(-0.6, 0.9, 3.9), Vector3(-1.2, 0.0, 2.9), 55.0]], 2, 640)
+	await sheet("under/crack", [[Vector3(-0.5, 0.12, 1.1), Vector3(-0.83, 0.05, 2.84), 45.0], [Vector3(-0.95, 0.11, 2.25), Vector3(-0.83, 0.02, 2.86), 50.0],
+		[Vector3(-0.62, 0.07, 2.62), Vector3(-0.80, 0.02, 2.85), 55.0], [Vector3(-0.83, 0.035, 2.45), Vector3(-0.83, 0.022, 2.85), 60.0]], 2, 640)
 	game_view()
 	await there()
-	_cat().teleport(Vector3(21.6, 2.42, 1.0), 1.0)
+	_cat().teleport(Under.HERE + Vector3.UP * 0.05, Under.EAST)
 	await secs(1.0)
-	await sheet("under/bellows", [[Vector3(20.9, 2.75, 0.75), Vector3(19.6, 2.62, 0.0), 45.0], [Vector3(20.2, 2.95, -0.55), Vector3(19.6, 2.65, 0.0), 50.0],
-		[Vector3(22.4, 2.9, 0.0), Vector3(19.6, 3.2, 0.0), 60.0], [Vector3(19.9, 2.6, 0.55), Vector3(19.6, 2.55, 0.2), 50.0]], 2, 640)
+	if World.args.has("near"): return
+	await sheet("under/bellows", [[Vector3(22.9, 2.75, -1.6), Vector3(24.2, 2.62, -2.35), 45.0], [Vector3(23.6, 2.95, -1.8), Vector3(24.2, 2.65, -2.35), 50.0],
+		[Vector3(21.9, 3.0, 0.3), Vector3(24.2, 2.7, -1.4), 60.0], [Vector3(23.9, 2.6, -1.8), Vector3(24.2, 2.55, -2.15), 50.0]], 2, 640)
 
 
 ## Every few ticks one picture with the camera of the game, all in one file.
@@ -353,12 +357,12 @@ func _film() -> void:
 	await load_place()
 	await under.build(true)
 	var cat := _cat()
-	cat.teleport(Vector3(-1.2, 0.02, 1.95), PI)
+	cat.teleport(Vector3(LIP_X, 0.02, 1.95), PI)
 	await secs(0.5)
 	hold("sneak")
 	hold("forward")
 	await _until(func() -> bool: return cat.global_position.z > 2.42)
-	await _strip("under/film_in", func() -> void: pass, [1, 16, 24, 30, 34, 38, 42, 46, 52, 58, 64, 72, 82, 95, 110, 140])
+	await _strip("under/film_in", func() -> void: pass, [14, 19, 23, 26, 29, 32, 34, 36, 38, 40, 43, 58, 70, 82, 96, 130])
 	release("forward")
 	release("sneak")
 
@@ -367,4 +371,38 @@ func _home() -> void:
 	await there()
 	await _jump_on_bellows()
 	await _until(func() -> bool: return under.is_travelling)
-	await _strip("under/film_out", func() -> void: pass, [2, 7, 11, 15, 20, 26, 32, 38, 41, 44, 48, 54, 62, 74, 90, 110])
+	await _strip("under/film_out", func() -> void: pass, [2, 7, 10, 13, 17, 22, 28, 34, 41, 45, 48, 52, 57, 64, 80, 105])
+
+
+func _smooth() -> void:
+	await load_place()
+	_cat().teleport(Vector3(2.0, 0.02, -2.5), 0.0)
+	await secs(3.0)
+	var frames := func(seconds: float, until: Callable) -> Array:
+		var list := []
+		var last := Time.get_ticks_usec()
+		var from := last
+		while (last - from) / 1e6 < seconds and not until.call():
+			await get_tree().process_frame
+			var now := Time.get_ticks_usec()
+			list.append((now - last) / 1000.0)
+			last = now
+		list.sort()
+		return [list.size(), list[list.size() / 2], list[int(list.size() * 0.99)], list.back(), (last - from) / 1e6]
+	Engine.max_fps = 0
+	print("  pictures, middle, 99 of 100, longest (ms), seconds")
+	print("  before   ", await frames.call(4.0, func() -> bool: return false))
+	_cat().teleport(Vector3(-1.2, 0.02, 1.4), PI)
+	await secs(1.0)
+	print("  in the living room, the place is being built   ", await frames.call(60.0, func() -> bool: return under.is_built))
+	print("  after   ", await frames.call(4.0, func() -> bool: return false))
+	print("  milliseconds of work: ", under.build_ms)
+	var t0 := Time.get_ticks_usec()
+	under._wake_up()
+	print("  the switch to the Under takes %.1f ms" % ((Time.get_ticks_usec() - t0) / 1000.0))
+	print("  the first pictures there   ", await frames.call(2.0, func() -> bool: return false))
+	t0 = Time.get_ticks_usec()
+	under.leave(&"test")
+	print("  and back %.1f ms" % ((Time.get_ticks_usec() - t0) / 1000.0))
+	print("  the first pictures at home   ", await frames.call(2.0, func() -> bool: return false))
+	expect(under.is_built, "it is built")

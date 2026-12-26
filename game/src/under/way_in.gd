@@ -5,14 +5,14 @@ extends Node3D
 const Travel := preload("res://src/under/travel.gd")
 const Away := preload("res://src/under/away.gd")
 
-const LIP := Vector3(-1.2, 0.0, 2.84)          ## the middle of the open edge of the board
-const WIDE := 0.62                             ## how long the board is
+const LIP := Vector3(-0.83, 0.0, 2.84)         ## the middle of the open edge of the board, beside the middle leg of the sofa
+const WIDE := 0.50                             ## how long the board is
 const DEEP := 0.125
 const OPEN := 0.040                            ## so high it stands
-const NEAR := 0.30                             ## the cat is so far beside the middle at most
+const NEAR := 0.27                             ## the cat is so far beside the middle at most
 const PUSH := 0.25                             ## seconds of walking on until it flows
 const FAT := 0.12                              ## a longer thing in the mouth stays in the house
-const DIVE := 0.40
+const DIVE := 0.46
 const SLEEVE := Vector3(20.2, 4.2, 0.0)        ## it comes out of the giant sleeve here
 const STOP_AT := 22.72                         ## and from here on it is on its own paws
 const SLIDE := 0.92
@@ -21,7 +21,7 @@ var travel: Travel
 var cost_usec := 0
 var _pushed := 0.0
 var _look: Node3D
-var _lamp: OmniLight3D
+var _lamp: SpotLight3D
 var _glass: ShaderMaterial
 var _tock := 0.0
 var _purr := 0
@@ -51,7 +51,7 @@ func _build() -> void:
 	# the board hangs on its far edge, a little askew, and shows that it is thick
 	var board := Transform3D(Basis(Vector3.RIGHT, tilt) * Basis(Vector3.BACK, 0.016), Vector3(0.0, OPEN * 0.5 + 0.007, DEEP * 0.5 - 0.002))
 	k.box(Vector3(WIDE, 0.013, DEEP), board, Mats.of("oak", Color(0.74, 0.62, 0.52)), 0.002)
-	for x: float in [-0.27, 0.255]:          # the nails have come along
+	for x: float in [-0.215, 0.20]:          # the nails have come along
 		k.rod(board * Vector3(x, -0.004, -0.035), board * Vector3(x + 0.004, -0.034, -0.031), 0.0016, "black_metal")
 		k.sphere(Vector3(0.0036, 0.0013, 0.0036), board * Kit.put(x, 0.0068, -0.035), "black_metal")
 	k.build(_look, "Board")
@@ -59,15 +59,19 @@ func _build() -> void:
 	_glass.shader = load("res://shaders/under/way_gap.gdshader")
 	var g := Kit.new()
 	var w := WIDE * 0.5 - 0.004
-	g.quad(Vector3(-w, 0.001, 0.012), Vector3(w, 0.001, 0.012), Vector3(w, OPEN - 0.004, 0.012), Vector3(-w, OPEN - 0.004, 0.012), _glass, Vector2(1.0, 1.0))
+	g.quad(Vector3(-w, 0.001, 0.012), Vector3(w, 0.001, 0.012), Vector3(w, OPEN - 0.004, 0.012), Vector3(-w, OPEN - 0.004, 0.012), _glass)
 	var pane := g.build(_look, "Light", Kit.HERE, false)
 	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_lamp = OmniLight3D.new()
-	_lamp.light_color = Color(1.0, 0.62, 0.26)
-	_lamp.omni_range = 0.75
-	_lamp.omni_attenuation = 1.4
-	_lamp.light_size = 0.1
-	_lamp.position = Vector3(0.0, 0.028, -0.035)
+	# it stands behind the crack and shines out over the floor, so the board itself stays dark
+	_lamp = SpotLight3D.new()
+	_lamp.light_color = Color(1.0, 0.60, 0.24)
+	_lamp.spot_range = 0.95
+	_lamp.spot_attenuation = 0.9
+	_lamp.spot_angle = 72.0
+	_lamp.spot_angle_attenuation = 0.8
+	_lamp.light_specular = 0.25
+	_lamp.position = Vector3(0.0, 0.034, 0.11)
+	_lamp.rotation.x = -0.10
 	_look.add_child(_lamp)
 	_shine()
 	if World.house.view: World.house.view.attach(&"living", _look)
@@ -77,8 +81,8 @@ func _build() -> void:
 ## The eye of the house gets used to the dark, the crack must not blind it at night.
 func _shine() -> void:
 	var e: float = clampf(World.light.exposure, 0.2, 8.0) if World.light else 1.0
-	_glass.set_shader_parameter(&"glow", 1.5 / e)
-	_lamp.light_energy = 0.34 / pow(e, 0.8)
+	_glass.set_shader_parameter(&"glow", 0.62 / e)
+	_lamp.light_energy = 0.22 / pow(e, 0.8)
 
 
 # --- does the cat come? ---
@@ -137,11 +141,13 @@ func go_down() -> void:
 	var cat := World.cat as Cat
 	_leave_big_thing(cat)
 	travel.take(Cat.Mode.SQUEEZE, &"flow")
+	travel.film()
 	_hush()
 	Sfx.play(&"cloth", cat.global_position, 2.0, 0.8)
 	Sfx.play(&"ball_skin", cat.global_position, -5.0, 1.15)
 	var from := cat.global_position
 	var yaw := cat.yaw
+	var start := from.z - LIP.z
 	var t := 0.0
 	var shut := false
 	while t < DIVE:
@@ -149,18 +155,20 @@ func go_down() -> void:
 		if not travel.on: return
 		t += dt
 		var k := minf(t / DIVE, 1.0)
-		var on := k * k * (3.0 - 2.0 * k)
-		var down := smoothstep(0.35, 1.0, k)
 		cat.yaw = lerp_angle(yaw, PI, minf(k * 3.0, 1.0))
-		var at := Vector3(lerpf(from.x, clampf(from.x, LIP.x - 0.2, LIP.x + 0.2), k), from.y - 0.30 * down, lerpf(from.z, LIP.z + 0.05, on))
-		var pitch := -0.95 * down
-		travel.put(Transform3D(Basis(Vector3.UP, cat.yaw) * Basis(Vector3.RIGHT, pitch), at), Vector3(0.0, -0.8 * down, 0.8), dt)
-		travel.flat(smoothstep(0.0, 0.35, k), -(LIP.z - at.z) / maxf(cos(pitch), 0.4))
-		if not shut and k > 0.62:
+		# A flat cat turns about the edge of the crack: what is beyond it is below the floor, and the tail goes up a little before it follows.
+		var pitch := -0.40 * smoothstep(0.05, 0.45, k)
+		var along := lerpf(start, 0.46, k * k * (2.0 - k))          # metres from the edge to the middle of the cat
+		var at := Vector3(lerpf(from.x, clampf(from.x, LIP.x - 0.12, LIP.x + 0.12), k), from.y * (1.0 - k), LIP.z) + Vector3(0.0, sin(pitch), cos(pitch)) * along
+		travel.put(Transform3D(Basis(Vector3.UP, cat.yaw) * Basis(Vector3.RIGHT, pitch), at), Vector3(0.0, 0.0, 1.2), dt)
+		travel.flat(smoothstep(0.0, 0.30, k), along)
+		travel.film_to(Vector3(LIP.x + 0.27, 0.135, 2.13).lerp(Vector3(LIP.x + 0.12, 0.075, 2.52), k), Vector3(LIP.x, 0.025, LIP.z), k * 3.0)
+		if not shut and k > 0.72:
 			shut = true
-			travel.eyes.shut(DIVE * 0.36)
+			travel.eyes.shut(DIVE * 0.28)
 	Sfx.play(&"cork_plop", LIP, 0.0, 0.8)
 	travel.eyes.half(1.0)
+	travel.unfilm()
 
 
 ## Out of the sleeve, down the velvet on the belly, and the player has it again.

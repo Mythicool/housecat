@@ -17,7 +17,9 @@ Under.LAND, Under.BOX                      # AABB: the land, and everything that
 Under.FLOOR = 0.5
 Under.now.inside: bool                     # the cat is here
 Under.now.enter(how := &"sofa")            # await it. Also for tests: how = &"test" is there at once, without the slide
-Under.now.leave(how := &"bellows")         # await it. &"title" and &"quit" are immediate
+Under.now.leave(how := &"bellows")         # await it. Every other word (title, quit, test, your own) is immediate: the cat stands before the sofa, the house is awake
+Under.now.is_travelling                    # on its way in or out: do not touch the cat now
+Under.now.kept(&"vinyl") -> Dictionary     # your own saved values, part of the life of the cat. Ask each time, only what JSON knows
 signal entered()                           # everything is awake, the cat has landed
 signal left(how: StringName)
 signal storm(on: bool, nozzle: Node3D)     # only the part "storm" sends it: things fall up from now on
@@ -25,6 +27,10 @@ Under.now.zone(&"spire") -> Node3D         # overlook spire dunes vinyl cliffs s
 Under.now.part(&"vinyl") -> Node           # another part, null when it is missing. Ask with has_method before you call it
 await Under.now.breath()                   # in every long building loop: goes on at once, or waits for the next picture when this one has had its share
 ```
+Zones have their origin at the origin of the world, so the places of your things are world places.
+The bellows (the way home) stand at (24.2, 2.4, -2.35), 0.38 m in radius: keep 0.8 m around them free. The crack in the house is at (-0.83, 0, 2.84). `air` and `shell` are built before the parts, `Under.now.air` is there in your `build`.
+While the cat is in the house, loose things that lie in the place are not in `Props.all`, are hidden and have no body: `things.gd` does that, you do nothing. A thing of the house that is left down here goes back to its place in the house. A thing of the Under that is carried home stays there and counts as a thing of the house.
+A run of tricks down here gets its own record ("Under") and never touches that of the garden. Zoomies are ready again after 30 s.
 The loose things of the place are ordinary `Prop`s in `Props.all`. Noise is told with `World.noise(pos, loudness, kind, source)` as in the house: the part "above" listens to `Bus.noise`. Tricks are paid with `Bus.trick.emit(id, words, points, pos)`, ids begin with `under_`.
 
 ## A part: `src/under/parts/<id>.gd`
@@ -71,6 +77,7 @@ extends "res://tests/under_bench.gd"
 func go() -> void:
 	await there()                          # loads the place when the normal start has not, builds it, brings the cat there, about 5 s
 	await there([&"vinyl"])                # builds only these parts and what T0 made: faster, for a test of one part
-	await home()                           # and back
+	await home()                           # and back, at once
+	if wants(&"first"): ...                # --only=first,second
 ```
 Everything of the normal `Bench` works too: `look snap sheet press hold release mouse expect perf`.

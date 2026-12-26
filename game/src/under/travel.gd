@@ -5,6 +5,8 @@ extends RefCounted
 var on := false
 var eyes := Eyelids.new()
 var _was_locked := false
+var _lens_from := Transform3D.IDENTITY
+var _filming := false
 var _screen := CanvasLayer.new()
 
 
@@ -64,6 +66,7 @@ func give(v := Vector3.ZERO) -> void:
 
 
 func stop() -> void:
+	unfilm()
 	give()
 	unflat()
 	eyes.half(0.0)
@@ -102,3 +105,34 @@ func unflat() -> void:
 func floor_at(p: Vector3, up := 0.25, down := 4.0, fallback := 0.0) -> float:
 	var hit := World.ray(p + Vector3.UP * up, p + Vector3.DOWN * down)
 	return float(hit.position.y) if not hit.is_empty() else fallback
+
+
+# --- the eye of the player ---
+
+## The camera of the game stands still and does as we say. In a gap of 17 cm it would look for a better place in every picture, and the fur close to it would dissolve.
+func film() -> void:
+	var eye := World.cam as CatCamera
+	if eye == null: return
+	_filming = true
+	_lens_from = eye.global_transform
+	eye.set_process(false)
+	eye._show_cat(true)
+	for m: ShaderMaterial in eye._coats:
+		m.set_shader_parameter(&"lens_a", Vector3(0.0, -90.0, 0.0))
+		m.set_shader_parameter(&"lens_b", Vector3(0.0, -90.0, 0.1))
+
+
+## share 0 .. 1 of the way from where the eye was to this place.
+func film_to(from: Vector3, to: Vector3, share: float) -> void:
+	if not _filming or not is_instance_valid(World.cam): return
+	World.cam.global_transform = _lens_from.interpolate_with(Transform3D(Basis.looking_at(to - from), from), smoothstep(0.0, 1.0, share))
+
+
+func unfilm() -> void:
+	if not _filming: return
+	_filming = false
+	var eye := World.cam as CatCamera
+	if eye == null: return
+	eye._told = Vector3.INF          # it has to tell the fur anew where the lens is
+	eye.set_process(true)
+	eye.snap()

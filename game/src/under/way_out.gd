@@ -5,7 +5,7 @@ extends Node3D
 const Travel := preload("res://src/under/travel.gd")
 const Away := preload("res://src/under/away.gd")
 
-const AT := Vector3(19.6, 2.4, 0.0)
+const AT := Vector3(24.2, 2.4, -2.35)         ## on the cushion, left of the first look to the east: whoever arrives sees how to get home
 const R := 0.38
 const LOW := 0.055                             ## the board that lies on the ground
 const HIGH := 0.42                             ## the top of the lid, when it has breathed out half way
@@ -29,8 +29,8 @@ var _time := 0.0
 var _pressed := false
 
 
-func build(_under: Node3D) -> void:
-	travel = get_parent().get_parent().way_in.travel
+func build(under: Node3D) -> void:
+	travel = under.way_in.travel
 	position = AT
 	_look = Node3D.new()
 	_look.name = "Bellows"
@@ -52,6 +52,7 @@ func build(_under: Node3D) -> void:
 	add_child(body)
 	(World.cat as Cat).landed.connect(_landed)
 	_stand(HIGH)
+	if under.air and under.air.has_method(&"fill"): under.air.fill(&"bellows", AT + Vector3(0.0, HIGH + 0.45, 0.0), Color(1.0, 0.72, 0.42), 0.35, 2.2)          # the air that comes out is warm
 
 
 func stop() -> void:
@@ -190,7 +191,7 @@ func fly() -> void:
 	Sfx.play(&"whoosh_flip", global_position, 3.0, 0.7)
 	Grains.burst(&"fluff", global_position + Vector3.UP * 0.4, 14, 1.4, Color(0.72, 0.69, 0.62))
 	Bus.cat_launched.emit(&"bellows", Vector3.UP * (TOP - AT.y) / SHOT)
-	travel.take(Cat.Mode.FALL, &"fall")
+	travel.show_as(&"slide")          # all four paws away from the body, and the nose to the sky
 	cat.look(&"bellows", {"puff": 0.7, "pupil": 1.0})
 	from = cat.global_position
 	t = 0.0
@@ -202,7 +203,7 @@ func fly() -> void:
 		var k := minf(t / SHOT, 1.0)
 		var y := lerpf(from.y, TOP, 1.0 - pow(1.0 - k, 1.35))
 		_stand(lerpf(LOW + LID + 0.02, HIGH + 0.06, 1.0 - exp(-t * 14.0) * cos(t * 40.0)))
-		travel.put(Transform3D(Basis(Vector3.UP, cat.yaw + k * 1.6), Vector3(from.x, y, from.z)), Vector3.UP * (TOP - from.y) / SHOT, dt)
+		travel.put(Transform3D(Basis(Vector3.UP, cat.yaw + k * 1.2) * Basis(Vector3.RIGHT, 1.35 * smoothstep(0.0, 0.16, k)), Vector3(from.x, y, from.z)), Vector3.UP * (TOP - from.y) / SHOT, dt)
 		if not shut and k > 0.68:
 			shut = true
 			travel.eyes.shut(SHOT * 0.28)

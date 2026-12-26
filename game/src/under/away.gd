@@ -116,6 +116,12 @@ func _house() -> void:
 	if World.light:
 		var lamps := World.light.get_node_or_null(^"MoverLamps")
 		if lamps: _stop(lamps)
+	var seen: Array[Prop] = []          # the loose things are no children of the house
+	for p in Props.all:
+		if not is_instance_valid(p) or not p.visible or p.carried or BOX.has_point(p.global_position): continue
+		p.visible = false
+		seen.append(p)
+	_undo.append(func() -> void: for p in seen: if is_instance_valid(p): p.visible = true)
 	var also := Props.also
 	Props.also = BOX if also.size == Vector3.ZERO else also.merge(BOX)
 	_undo.append(func() -> void: Props.also = also)
