@@ -37,7 +37,7 @@ func add() -> void:
 	var n := _strokes.size()
 	var in_group := n % 5
 	var x := 178.0 + (n / 5) * (4.0 * STEP + GROUP) + in_group * STEP
-	var i := Ink.new("l", 40.0, Ink.RED, Ink.CRAYON, {"weight": 1.3, "seed": n})          # the pen has no letter for a bare stroke
+	var i := Ink.new("I", 40.0, Ink.RED, Ink.CRAYON, {"weight": 1.3, "seed": n})          # the letter that is a bare stroke
 	i.position = Vector2(x, 10.0)
 	if in_group == 4:
 		i.pivot_offset = i.size * 0.5
