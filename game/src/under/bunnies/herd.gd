@@ -16,6 +16,7 @@ const SCARE_WALK := 0.95                        ## so near a walking one only pu
 const SCARE_LAND := 1.3
 const RUNS := 2.1                               ## metres per second from which on it is running
 const FOLLOW := 7.0
+const DANCE := 7.5                              ## metres from the metronome. At home it is too far away, the cat has to bring them
 const LOST := 14.0                              ## further from home than that, and alone: it goes to pieces and gathers at home
 const SHEPHERD := &"under_flock"
 
@@ -27,9 +28,8 @@ var cost_usec := 0
 
 var _still := 0.0                               ## seconds that the cat has not moved
 var _middle := HOME
-var _beat := 0.0                                ## seconds since the metronome has ticked, near enough to hear
 var _sounds := 0.0
-var _groomed := 0.0
+var _picture := 0
 var _party := 0.0
 var _answer := 0.0
 
@@ -59,7 +59,6 @@ func settle() -> void:
 	_party = 0.0
 	for b in list:
 		b.home = false
-		b.held = false
 		b.offended = 0.0
 		b.proud = 0.0
 		b.tremble = 0.0
@@ -106,7 +105,7 @@ func called(at: Vector3) -> void:
 
 func ticked(at: Vector3) -> void:
 	for b in list:
-		if b.state != Bunny.SIT or b.tremble > 0.2 or b.global_position.distance_to(at) > 11.0 or b.wait > 1.0 and not b.home: continue
+		if b.state != Bunny.SIT or b.tremble > 0.2 or b.global_position.distance_to(at) > DANCE or b.wait > 1.0 and not b.home: continue
 		b.hop(b.global_position, 0.05 + 0.03 * b.share, 0.24)
 
 
@@ -135,10 +134,18 @@ func _process(delta: float) -> void:
 	blanket.call(&"tick", cat, dt)
 	_wash(cat, dt)
 	_say_hello(cat, dt)
+	_picture += 1
 	for b in list:
-		b.tick(dt)
+		b.is_new = true
+		if b.is_calm():
+			b.owed += dt
+			b.is_new = (_picture + b.num) % 2 == 0
+			if not b.is_new: continue
+		var step := minf(maxf(b.owed, dt), 0.05)
+		b.owed = 0.0
+		b.tick(step)
 		if b.state == Bunny.DUST and b.gathers_in <= 0.0: _gather(b)
-		elif b.state == Bunny.SIT and b.whole > 0.9: _think(b, cat, dt)
+		elif b.state == Bunny.SIT and b.whole > 0.9: _think(b, cat, step)
 	_slipper_full(dt)
 	cost_usec = Time.get_ticks_usec() - t0
 
@@ -156,6 +163,9 @@ func _where_most() -> Vector3:
 func _think(b: Bunny, cat: Cat, dt: float) -> void:
 	var c := cat.global_position
 	var to := b.global_position - c
+	if b.wait > 0.0 and to.length_squared() > 16.0:
+		b.tremble = maxf(b.tremble - dt * 0.7, 0.0)
+		return
 	var high := absf(to.y)
 	to.y = 0.0
 	var d := to.length()
@@ -364,9 +374,7 @@ func batted(at: Vector3, way: Vector3) -> bool:
 
 ## The tongue makes one rounder, and it holds quite still for that.
 func _wash(cat: Cat, dt: float) -> void:
-	if cat.acts.rest != &"groom": 
-		_groomed = 0.0
-		return
+	if cat.acts.rest != &"groom": return
 	var nose := cat.global_transform * Vector3(0, 0.0, -0.32)
 	var best: Bunny = null
 	for b in list:
@@ -379,7 +387,6 @@ func _wash(cat: Cat, dt: float) -> void:
 	best.face(cat.global_position)
 	var before := best.proud
 	best.proud = minf(best.proud + dt / 3.0, 1.0)
-	_groomed += dt
 	if before < 1.0 and best.proud >= 1.0:
 		best.shut = 0.0
 		best.start_up()

@@ -127,8 +127,12 @@ func _called(_kind: StringName, at: Vector3) -> void:
 	_ear_side = 1.0 if (Basis(Vector3.UP, c.yaw).x).dot(d) > 0.0 else -1.0
 
 
-## The keys at the top are rung, everything falls up. That is worth one eye.
-func _storm(on: bool, _nozzle: Node3D) -> void: _eye_goal = 1.0 if on else 0.0
+## The keys at the top are rung, everything falls up. That is worth one eye, and for that the head has to come up.
+func _storm(on: bool, nozzle: Node3D) -> void:
+	_eye_goal = 1.0 if on else 0.0
+	if not is_processing() or not is_asleep(): return
+	c.act(&"loaf" if on else &"curl")
+	c.look_to(nozzle if on else null)
 
 
 # --- states ---
@@ -161,7 +165,7 @@ func _lie_down(s: int) -> void:
 		_place = _out() * DISC_AT.x
 		c.put(_disc_place(), c.yaw)
 		_too_fast = 0.0
-	c.act(&"curl")
+	c.act(&"curl" if _eye_goal == 0.0 else &"loaf")
 	_soft(true)
 
 
@@ -210,7 +214,7 @@ func _process(delta: float) -> void:
 
 ## Who sees him from far away sees something orange. That needs no bones.
 func _be_still() -> void:
-	var seen := not is_asleep() or since < 2.0 or World.cam == null or World.cam.global_position.distance_to(c.at) < FAR
+	var seen := not is_asleep() or _eye > 0.0 or since < 2.0 or World.cam == null or World.cam.global_position.distance_to(c.at) < FAR
 	var how := Node.PROCESS_MODE_INHERIT if seen else Node.PROCESS_MODE_DISABLED
 	if c.motion.process_mode != how: c.motion.process_mode = how
 
@@ -221,9 +225,9 @@ func _face(dt: float) -> void:
 		var flick := sin(_ear * 26.0) * minf(_ear * 4.0, 1.0)
 		if _ear_side > 0.0: c.body.ear_r += Vector2(0.75 * flick, 0.35 * absf(flick))
 		else: c.body.ear_l += Vector2(0.75 * flick, 0.35 * absf(flick))
-	_eye = move_toward(_eye, _eye_goal if is_asleep() else 0.0, dt * 1.6)
-	if _eye > 0.0: c.body.wink = Vector2(-1.05 * _eye, 0.0)
-	elif is_asleep(): c.body.wink = Vector2.ZERO
+	_eye = move_toward(_eye, _eye_goal if is_asleep() else 0.0, dt * 1.2)
+	if _eye > 0.0: c.body.wink = Vector2(smoothstep(1.0, 0.7, _eye), 1.0)          # the other one sleeps on
+	elif c.body.wink != Vector2.ZERO: c.body.wink = Vector2.ZERO
 
 
 func _turns(dt: float) -> void:

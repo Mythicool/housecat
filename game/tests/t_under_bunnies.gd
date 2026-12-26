@@ -1,9 +1,10 @@
 extends "res://tests/under_bench.gd"
 ## Dust bunnies and the sleeper. The parts do not need each other:
-##   --only=one,herd,follow,drive,dust,wash,duvet,far,sleeper,pan
+##   --only=one,herd,follow,drive,dust,wash,beat,duvet,far,sleeper,pan
 ##   --only=look,film,nap,fat with a window (WIN=1): the pictures. cost: with QUIET=1 on the computer of the user
 
 const Bunny := preload("res://src/under/bunnies/bunny.gd")
+const Marmalade := preload("res://src/under/bunnies/marmalade.gd")
 const HOME := Vector3(27.5, 0.5, -7.5)
 
 var part: Node3D
@@ -12,8 +13,8 @@ var words := []
 
 func go() -> void:
 	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: words.append(id))
-	for n: StringName in [&"one", &"herd", &"follow", &"drive", &"dust", &"wash", &"duvet", &"far", &"sleeper", &"pan", &"look", &"film", &"nap", &"fat", &"cost"]:
-		if n in [&"look", &"film", &"nap", &"fat", &"cost"] and World.arg("only") == "": continue
+	for n: StringName in [&"one", &"herd", &"follow", &"drive", &"dust", &"wash", &"beat", &"duvet", &"far", &"sleeper", &"pan", &"look", &"film", &"nap", &"fat", &"poses", &"cost"]:
+		if n in [&"look", &"film", &"nap", &"fat", &"poses", &"cost"] and World.arg("only") == "": continue
 		if wants(n) and has_method("_" + n): await call("_" + n)
 
 
@@ -373,8 +374,11 @@ func _fat() -> void:
 		await wait(8)
 		shots.append(await picture(640))
 	s._storm(true, null)
-	await secs(1.0)
+	await secs(2.2)
+	look(p + s.c.body.global_basis * Vector3(0.12, 0.26, -0.62), p + Vector3.UP * 0.14, 38.0)
+	await wait(4)
 	shots.append(await picture(640))
+	s._storm(false, null)
 	s.thrown(Vector3(-2.5, 6.5, 0.3))
 	for i in 9:
 		await secs(0.42 if i < 4 else (0.5 if i < 6 else 1.8))
@@ -413,3 +417,36 @@ func _micro(what: String, of: Callable) -> void:
 		sum += of.call()
 		most = maxi(most, of.call())
 	print("  ok    %s: %d us in a picture, %d at most" % [what, sum / 180, most])
+
+
+## Led to the great metronome they hop with it, all at once.
+func _beat() -> void:
+	await _start([&"spire", &"metronome"])
+	var m: Node3D = under.part(&"metronome")
+	await _put(Vector3(23.0, 2.42, 0.0))
+	for b: Bunny in part.herd.list: b.global_position = Vector3(28.0 + 0.3 * (b.num % 4), 0.52, 0.2 + 0.3 * (b.num / 4))
+	var hits: Array[int] = []
+	for i in 4:
+		await m.ticked
+		await wait(5)
+		hits.append(_count(func(b: Bunny) -> bool: return b.state == Bunny.HOP))
+	expect(hits.max() >= 9, "so many hop with the beat: %s" % [hits])
+
+
+## Does the fat hold in every pose that he takes? From both sides, so that no seam of the skin opens unseen.
+func _poses() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await there([&"cliffs", &"sleeper"])
+	await TexBaker.finish()
+	var s: Node3D = under.part(&"sleeper")
+	var shots: Array[Image] = []
+	for row: Array in [[&"loaf", 1.0], [&"loaf", 0.5], [&"loaf", 0.25], [&"sit", 1.0], [&"groom", 1.0], [&"curl", 1.0], [&"stand", 1.0]]:
+		s.c.act(row[0])
+		Marmalade.fatten(s.c.body.skel, row[1])
+		await secs(1.6)
+		var p: Vector3 = s.c.at + Vector3.UP * 0.12
+		for side: float in [-1.0, 1.0]:
+			look(p + s.c.body.global_basis * Vector3(0.62 * side, 0.18, 0.25), p, 42.0)
+			await wait(4)
+			shots.append(await picture(400))
+	paste("under/sleeper_poses", shots, 4)

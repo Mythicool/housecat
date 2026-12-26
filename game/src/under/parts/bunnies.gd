@@ -75,7 +75,7 @@ func _process(_dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	for i in herd.list.size():
 		var b := herd.list[i]
-		looks.show(i, b.place(), b.custom(), b.colour())
+		if b.is_new: looks.show(i, b.place(), b.custom(), b.colour())
 	looks.send()
 	cost_usec = herd.cost_usec + Time.get_ticks_usec() - t0
 
@@ -93,6 +93,6 @@ func _swatted(_what: Variant, at: Vector3) -> void:
 	if not herd.batted(at, cat.ahead()): herd.batted(cat.global_transform * Vector3(0, 0.07, -0.26), cat.ahead())
 
 
-func _noise(at: Vector3, loud: float, _kind: StringName, source: Node) -> void: if is_processing(): herd.heard(at, loud, source)
+func _noise(at: Vector3, loud: float, kind: StringName, source: Node) -> void: if is_processing() and kind != &"tick": herd.heard(at, loud, source)          # the tufts would never do anything else
 func _meowed(_kind: StringName, at: Vector3) -> void: if is_processing(): herd.called(at)
 func _ticked(_side: Variant = null) -> void: if is_processing(): herd.ticked((_under.call(&"zone", &"spire") as Node3D).global_position + Vector3(33.2, 3.2, 0.0))

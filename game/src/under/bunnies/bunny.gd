@@ -34,7 +34,8 @@ var goal := Vector3.ZERO         ## where it will be when this hop is over
 var seat: Callable               ## () -> Transform3D: the place on the cat
 var seat_no := -1
 var gathers_in := 0.0
-var held := false                ## herd.gd moves something of the cat below it: no floor
+var owed := 0.0                  ## seconds that it has not lived yet, because it was calm
+var is_new := true               ## something about it has changed for this picture
 var snug := 1.0                  ## 1, or less for one that has made itself small to fit on a cat
 var snug_goal := 1.0
 var press := 0.0                 ## + = pressed flat. Sitting on somebody it makes itself wide
@@ -65,6 +66,10 @@ func radius() -> float: return small * (1.0 + (PROUD - 1.0) * proud) * snug
 
 ## Its middle.
 func middle() -> Vector3: return global_position + Vector3.UP * radius() * 0.8
+
+
+## It only sits there. Then half of the pictures are enough, see herd.gd.
+func is_calm() -> bool: return state == SIT and absf(_sq_v) < 0.4 and _nod <= 0.0 and whole >= 1.0
 
 
 func is_free() -> bool: return state == SIT

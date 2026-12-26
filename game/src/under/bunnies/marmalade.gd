@@ -28,7 +28,8 @@ static func make(parent: Node) -> SecondCat:
 	return c
 
 
-static func fatten(sk: Skeleton3D) -> void:
-	sk.set_bone_pose_scale(sk.find_bone("hips"), FAT)
-	sk.set_bone_pose_scale(sk.find_bone("neck1"), Vector3.ONE / FAT)
-	sk.set_bone_pose_scale(sk.find_bone("tail1"), Vector3.ONE / FAT)
+## much: 0 a slim cat .. 1 all of him.
+static func fatten(sk: Skeleton3D, much := 1.0) -> void:
+	var s := Vector3.ONE.lerp(FAT, much)
+	sk.set_bone_pose_scale(sk.find_bone("hips"), s)
+	for bone: String in ["neck1", "tail1"]: sk.set_bone_pose_scale(sk.find_bone(bone), Vector3.ONE / s)

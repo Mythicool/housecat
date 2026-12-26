@@ -34,16 +34,18 @@ func build(parent: Node3D, under: Node3D, count: int) -> void:
 	_mat.set_shader_parameter("fluff", _tangle)
 	_buf.resize(count * FLOATS)
 	_all = _many(parent, "Bunnies", _mesh, count, _mat)
+	var dark := ShaderMaterial.new()
+	dark.shader = load("res://shaders/under/bunny_shadow.gdshader")
 	var ball := SphereMesh.new()
 	ball.radius = 1.0
 	ball.height = 1.7
 	ball.radial_segments = 14
 	ball.rings = 8
-	_shadow = _many(parent, "BunnyShadows", ball, count, null)
+	_shadow = _many(parent, "BunnyShadows", ball, count, dark, true)
 	await under.call(&"breath")
 
 
-func _many(parent: Node3D, called: String, m: Mesh, count: int, mat: Material) -> MultiMesh:
+func _many(parent: Node3D, called: String, m: Mesh, count: int, mat: Material, shadow := false) -> MultiMesh:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
@@ -56,7 +58,7 @@ func _many(parent: Node3D, called: String, m: Mesh, count: int, mat: Material) -
 	i.material_override = mat
 	i.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if mat else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	i.custom_aabb = AABB(Vector3(14.5, -0.5, -30.0), Vector3(43.5, 29.5, 60.0))
 	parent.add_child(i)
 	return mm
@@ -82,13 +84,7 @@ func show(i: int, at: Transform3D, custom: Color, colour: Color) -> void:
 
 func send() -> void:
 	_all.buffer = _buf
-	var low := _buf.duplicate()                      # the ball sits with its middle on the floor of the bunny, and one that is only dust throws no shadow
-	for o in range(0, low.size(), FLOATS):
-		var w := clampf(low[o + 19] * 2.0 - 1.0, 0.0, 1.0) * 0.98
-		for r in 3:
-			low[o + r * 4 + 3] += low[o + r * 4 + 1] * 0.80
-			for c in 3: low[o + r * 4 + c] *= w
-	_shadow.buffer = low
+	_shadow.buffer = _buf
 
 
 # --- the tangle ---
