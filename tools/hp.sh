@@ -17,7 +17,7 @@
 #   The arguments are --mods=core,gen,house,props,cat,human,sim,goat --mind when none are given. AT=<folder> saves the time to send.
 # Two words in a line belong to this script: --window plays this one line with a window, --rate=240 with so many fixed pictures per second.
 # FIRST=1 goes before all others that wait over there, for the few parts of what you build right now.
-# WIN=1 plays with a window (SIZE=960x540, at most three at once) and brings the pictures to shots/. KEEP=1 goes on after a script error. JOBS=5 blind games at once over there. FULL=1 prints everything that a test said.
+# WIN=1 plays with a window (SIZE=960x540, at most three at once) and brings the pictures to shots/. KEEP=1 goes on after a script error. JOBS=5 blind games at once over there, those of all others count too: with JOBS=2 yours begin only when the others are nearly done. FULL=1 prints everything that a test said.
 { # bash reads up to the closing bracket before it begins
 source "$(dirname "$0")/env.sh" || exit 1
 OUT="${SHOT_DIR:-$ROOT/shots}"; mkdir -p "$OUT"; FAR="C:/offload/housecat"; SSH="ssh -o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=20"
