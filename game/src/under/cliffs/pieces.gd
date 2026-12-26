@@ -67,11 +67,34 @@ func _piece(kind: StringName, times: float, o: Dictionary) -> Piece:
 ## edge: the point of the edge in front of it. The thing looks to the hall.
 func _stand(p: Piece, edge: Vector3, under: Node3D) -> void:
 	p.home = Transform3D(Basis(Vector3.UP, PI * 0.5), edge)
+	await _grow(p, under)
 	_make(p)
 	var box: AABB = Transform3D(p.home.basis, Vector3.ZERO) * p.thing.look.box
 	p.home.origin.x = edge.x + EDGE - box.position.x
 	_put(p)
 	await under.call(&"breath")
+
+
+## A china figure takes up to 50 ms to draw, and Props would draw it a second time for the other size. It is the same mesh, only larger, so PropLooks finds it finished here.
+func _grow(p: Piece, under: Node3D) -> void:
+	var o := p.o.duplicate()
+	o.erase("times")
+	var times: float = p.o.times
+	var small := PropLooks.of(p.kind, o)
+	await under.call(&"breath")
+	if p.kind == &"book": return               # its cover and pages are drawn for its size
+	o["size"] = small.box.size * times
+	var looks := {}
+	for n: Variant in o: if not String(n) in PropLooks.NOT_LOOKS or n == "title" and p.kind in PropLooks.NAMED: looks[n] = o[n]
+	var key := "%s|%s" % [p.kind, looks]
+	if PropLooks._made.has(key): return
+	var big := PropLooks.Look.new()
+	for what: StringName in [&"mesh", &"fill", &"shade", &"fill_shade", &"dark_v", &"dark_tri", &"dark_body"]: big.set(what, small.get(what))
+	big.fit = small.fit * times
+	big.box = AABB(small.box.position * times, small.box.size * times)
+	big.sight = clampf(big.box.get_longest_axis_size() * 90.0, 3.5, 16.0)
+	for s: Array in small.shapes: big.shapes.append([Giant._shape(s[0], times), Transform3D((s[1] as Transform3D).basis, (s[1] as Transform3D).origin * times)])
+	PropLooks._made[key] = big
 
 
 func _make(p: Piece) -> void:

@@ -35,9 +35,9 @@ static func stairs(shelf: int) -> float: return 1.0 if posmod(shelf, 2) == 1 els
 
 
 static func build(zone: Node3D, under: Node3D) -> void:
-	for n: Array in [["wood", "walnut", Color(0.92, 0.84, 0.78), 2.6, {"dust": 0.7, "worn": 0.7, "grime": 0.6}], ["cloth", "linen", Color(1.0, 1.0, 1.0), 1.6, {"dust": 0.55, "worn": 0.9, "grime": 0.6}],
+	for n: Array in [["wood", "walnut", Color(0.92, 0.84, 0.78), 2.6, {"dust": 0.45, "worn": 0.7, "grime": 0.6}], ["cloth", "linen", Color(1.0, 1.0, 1.0), 1.6, {"dust": 0.38, "worn": 0.9, "grime": 0.6}],
 			["pages", "paper", Color(0.86, 0.78, 0.60), 2.0, {"dust": 0.6, "worn": 0.1, "grime": 0.7}], ["gold", "brass", Color(0.95, 0.92, 0.85), 2.0, {"dust": 0.4, "worn": 0.6, "grime": 0.6}],
-			["satin", "cotton", Color(0.50, 0.07, 0.08), 1.2, {"dust": 0.25, "worn": 0.0, "grime": 0.35}], ["key", "brass", Color(0.80, 0.80, 0.82), 2.0, {"dust": 0.45, "worn": 0.9, "grime": 0.8}],
+			["satin", "velvet", Color(0.40, 0.035, 0.05), 0.5, {"dust": 0.30, "worn": 0.0, "grime": 0.35}], ["key", "brass", Color(0.80, 0.80, 0.82), 2.0, {"dust": 0.45, "worn": 0.9, "grime": 0.8}],
 			["shade", "gloss", Color(0.09, 0.08, 0.07), 2.0, {"dust": 0.5, "worn": 0.4, "grime": 0.5}]]:
 		_mats[n[0]] = Giant.old(n[1], n[2], n[3], n[4])
 		await under.call(&"breath")
@@ -238,13 +238,18 @@ static func _bow(a: float) -> Vector3:
 	return Vector3(cos(a) * 0.86 * r, 0.085, sin(a) * 0.78 * r)
 
 
+## Satin that has hung there for years: long folds that wander, and edges that curl. The cat notices only bodies whose middle is within four metres, so it has four of them.
 static func _ribbon(k: Kit) -> void:
 	var top := TOPS[3]
-	k.sheet(4, 60, func(u: float, v: float) -> Vector3:
+	k.sheet(18, 110, func(u: float, v: float) -> Vector3:
 		var y := lerpf(top + 0.02, 0.60, v)
-		return Vector3(RIBBON.x - 0.02 + 0.025 * sin(v * 19.0) * v + 0.02 * cos(u * PI * 2.0), y - (0.22 * absf(u - 0.5) if v > 0.999 else 0.0), RIBBON.z + (u - 0.5) * 0.62 + 0.05 * sin(v * 7.0) * v), Kit.HERE, _mats.satin, Vector2(0.62, 9.0), 0.012)
-	k.box(Vector3(1.7, 0.02, 0.60), Vector3(RIBBON.x + 0.83, top + 0.012, RIBBON.z), _mats.satin, 0.008)
-	_solid(Vector3(0.07, top - 0.56, 0.60), Vector3(RIBBON.x + 0.01, (top + 0.56) * 0.5, RIBBON.z), &"velvet", 0.1)
+		var free := smoothstep(0.0, 0.25, v)
+		var fold := 0.026 * sin(u * 9.5 + 2.2 * sin(v * 5.0)) + 0.014 * sin(u * 21.0 - v * 9.0) + 0.030 * pow(absf(u - 0.5) * 2.0, 4.0)
+		var narrow := 1.0 - 0.10 * free * (0.5 + 0.5 * sin(v * 8.0 + 1.0))
+		return Vector3(RIBBON.x - 0.045 - fold * free + 0.02 * sin(v * 17.0) * v, y + (0.24 * absf(u - 0.5) * 2.0 - 0.24 if v > 0.995 else 0.0), RIBBON.z + (u - 0.5) * 0.62 * narrow + 0.05 * sin(v * 6.0) * v), Kit.HERE, _mats.satin, Vector2(0.62, 9.2), 0.010)
+	k.box(Vector3(1.7, 0.02, 0.60), Vector3(RIBBON.x + 0.81, top + 0.012, RIBBON.z), _mats.satin, 0.008)
+	var high := (top - 0.56) / 4.0
+	for i in 4: _solid(Vector3(0.07, high, 0.60), Vector3(RIBBON.x + 0.01, 0.56 + high * (i + 0.5), RIBBON.z), &"velvet", 0.1)
 
 
 static func _shade(at: Vector3) -> Transform3D:

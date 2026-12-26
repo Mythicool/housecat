@@ -1,6 +1,6 @@
 extends "res://tests/under_bench.gd"
 ## The porcelain cliffs and the scale. Every part of --only= stands alone, so start them side by side:
-## light, heavy (what six weights do to the cat), flat (the wrong pan), push (each piece above a pan), laugh (the jar from 9.8 m), north, south (ten throws each), small (stick, wind), ribbon, cliffs, return, film (pictures)
+## light, heavy (what six weights do to the cat), flat (the wrong pan), push (each piece above a pan), laugh (the jar from 9.8 m), north, south (ten throws each), small (stick, wind), ribbon, cliffs, return, hand (only keys and the camera of the game), film (pictures), cost (speed, QUIET=1 on the computer with the good card)
 
 const Giant := preload("res://src/under/giant.gd")
 
@@ -28,7 +28,9 @@ func go() -> void:
 	if wants(&"ribbon"): await _ribbon()
 	if wants(&"cliffs"): await _cliffs()
 	if wants(&"return"): await _return()
+	if wants(&"hand"): await _hand()
 	if World.arg("only").contains("film"): await _film()
+	if World.arg("only").contains("cost"): await _cost()
 
 
 ## A thing falls on a pan from this height.
@@ -302,4 +304,53 @@ func _return() -> void:
 
 func _film() -> void:
 	await sheet("cliffs_scale", [[Vector3(36.5, 2.2, -4.5), Vector3(42.5, 2.6, 0), 60.0], [Vector3(40.2, 2.6, 1.6), Vector3(42.5, 1.7, 3.2), 50.0], [Vector3(39.4, 4.0, 0.3), Vector3(42.3, 4.0, 0), 45.0], [Vector3(39.5, 1.0, 5.2), Vector3(42.5, 1.6, 2.2), 50.0]], 2, 900)
-	await sheet("cliffs_case", [[Vector3(28, 3.2, 0), Vector3(46, 8.0, 0), 62.0], [Vector3(38.0, 0.9, -5.0), Vector3(44.5, 5.2, 0.5), 70.0], [Vector3(45.7, 10.15, -6.2), Vector3(45.0, 9.9, 1.0), 65.0], [Vector3(46.0, 10.4, -3.6), Vector3(42.4, 5.5, -3.3), 65.0]], 2, 900)
+	await sheet("cliffs_case", [[Vector3(28, 3.2, 0), Vector3(46, 8.0, 0), 62.0], [Vector3(38.6, 0.8, -6.6), Vector3(44.5, 4.2, -1.5), 68.0], [Vector3(45.7, 10.15, -6.2), Vector3(45.0, 9.9, 1.0), 65.0], [Vector3(43.75, 10.75, -3.35), Vector3(42.5, 1.8, -3.0), 62.0]], 2, 900)
+
+
+## As the player does it: the cat stands behind the blue jar, the paw key is held. Then it sits in the pan, and the picture is that of the game.
+func _hand() -> void:
+	var cat := World.cat as Cat
+	var p: Object = pieces.all[2]
+	var got := [-1]
+	scale_.landed.connect(func(pan: int, _force: float, by: Node3D) -> void: if by == p.thing: got[0] = pan)
+	cat.teleport(p.home.origin + Vector3(0.42, 0.01, 0.0), PI * 0.5)
+	await wait(60)
+	await _shot("cliffs_hand_jar")
+	hold("paw")
+	var t := 0
+	while t < 900 and is_instance_valid(p.thing) and p.thing.global_position.y > p.home.origin.y - 0.4:
+		await get_tree().physics_frame
+		t += 1
+	release("paw")
+	await wait(100)
+	expect(got[0] == 0, "the paw key pushes the jar over the edge in %.1f s, and it hits pan %d" % [t / 60.0, got[0]])
+	cat.teleport(scale_.spot(1) + Vector3(-0.35, 0.02, -0.2), PI * 0.5)
+	await wait(80)
+	await _shot("cliffs_hand_pan")
+	drop(&"vase", 2.2, 0, 8.0)
+	while cat.stunt.by != &"scale" and t < 2000:
+		await get_tree().physics_frame
+		t += 1
+	for i in 3:
+		await wait(14 + i * 22)
+		await _shot("cliffs_hand_fly%d" % i)
+	expect(cat.stunt.by == &"scale", "it flies")
+
+
+func _shot(file: String) -> void: if DisplayServer.get_name() != "headless": await snap(file, 800)
+
+
+func _cost() -> void:
+	var cat := World.cat as Cat
+	cat.teleport(Vector3(37.0, 0.52, 0.0), -PI * 0.5)
+	await wait(60)
+	await perf("before the cliffs", 4.0)
+	cat.teleport(scale_.spot(1) + Vector3(-0.3, 0.02, 0), PI * 0.5)
+	await wait(60)
+	await perf("in the pan", 4.0)
+	var t0 := Time.get_ticks_usec()
+	for i in 200: scale_._physics_process(1.0 / 60.0)
+	print("  the scale takes %.3f ms in a tick" % ((Time.get_ticks_usec() - t0) / 200000.0))
+	t0 = Time.get_ticks_usec()
+	for i in 200: pieces._physics_process(1.0 / 60.0)
+	print("  the pieces take %.3f ms in a tick" % ((Time.get_ticks_usec() - t0) / 200000.0))
