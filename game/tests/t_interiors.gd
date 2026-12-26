@@ -5,6 +5,71 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"woolfibres": [Vector3(2.418, 1.449, -4.802), Vector3(2.493, 1.437, -4.867), 33.0],
+	"lidmark": [Vector3(0.775, 0.858, -4.938), Vector3(0.86, 0.837, -4.874), 28.0],
+	"grapemoon": [Vector3(-2.062, 1.904, -2.629), Vector3(-1.9, 1.895, -2.78), 31.0],
+	"basilrib": [Vector3(-5.037, 1.386, -4.969), Vector3(-4.989, 1.339, -5.022), 33.0],
+	"littlestars": [Vector3(-5.835, 0.905, -2.818), Vector3(-5.7, 0.869, -3.1), 44.0],
+	"finprint": [Vector3(-2.966, 1.182, -4.648), Vector3(-3.055, 1.15, -4.682), 33.0],
+	"bookcactus": [Vector3(-6.1, 1.344, 4.445), Vector3(-6.375, 1.326, 4.46), 38.0],
+	"brushface": [Vector3(2.494, 1.102, -4.54), Vector3(2.67, 1.004, -4.735), 29.0],
+	"mixerside": [Vector3(0.664, 0.778, -4.813), Vector3(0.855, 0.736, -4.874), 35.0],
+	"greenstamp": [Vector3(-3.207, 1.132, -4.552), Vector3(-3.055, 1.08, -4.682), 42.0],
+	"starsupper": [Vector3(-5.684, 1.207, -2.78), Vector3(-5.7, 0.919, -3.1), 42.0],
+	"sillsprigs": [Vector3(-4.73, 1.319, -4.372), Vector3(-4.815, 1.27, -5.035), 34.0],
+	"potlevel": [Vector3(-4.59, 1.195, -4.56), Vector3(-4.83, 1.26, -5.035), 35.0],
+	"windowgreens": [Vector3(-4.966, 1.028, -4.343), Vector3(-4.834, 1.305, -5.033), 43.0],
+	"basil": [Vector3(-5.072, 1.369, -4.816), Vector3(-4.98, 1.303, -5.035), 40.0],
+	"basilvein": [Vector3(-5.017, 1.442, -4.955), Vector3(-4.975, 1.345, -5.026), 42.0],
+	"basilroot": [Vector3(-5.085, 1.254, -4.918), Vector3(-4.98, 1.245, -5.034), 28.0],
+	"chives": [Vector3(-4.798, 1.324, -4.795), Vector3(-4.815, 1.315, -5.035), 49.0],
+	"chiveblade": [Vector3(-4.877, 1.442, -4.886), Vector3(-4.819, 1.358, -5.04), 34.0],
+	"parsley": [Vector3(-4.58, 1.373, -4.815), Vector3(-4.655, 1.303, -5.035), 41.0],
+	"parsleytip": [Vector3(-4.57, 1.431, -4.968), Vector3(-4.64, 1.344, -5.035), 37.0],
+	"herbrow": [Vector3(-5.266, 1.351, -4.958), Vector3(-4.827, 1.316, -5.036), 38.0],
+	"prickles": [Vector3(-6.447, 1.098, -3.193), Vector3(-6.66, 1.064, -3.22), 42.0],
+	"blossom": [Vector3(-6.575, 1.182, -3.245), Vector3(-6.66, 1.121, -3.22), 38.0],
+	"cactuspaw": [Vector3(-6.275, 1.03, -3.321), Vector3(-6.66, 1.048, -3.22), 35.0],
+	"sillflower": [Vector3(-2.145, 0.637, 5.074), Vector3(-2.32, 0.602, 5.055), 47.0],
+	"cactusspines": [Vector3(-6.535, 1.075, -3.233), Vector3(-6.638, 1.078, -3.22), 34.0],
+	"brushcup": [Vector3(2.296, 1.055, -4.699), Vector3(2.67, 0.935, -4.734), 36.0],
+	"coralbrush": [Vector3(2.638, 1.039, -4.574), Vector3(2.722, 1.009, -4.759), 34.0],
+	"cupring": [Vector3(2.56, 1.162, -4.714), Vector3(2.67, 0.934, -4.734), 27.0],
+	"brushbase": [Vector3(2.531, 0.88, -4.671), Vector3(2.67, 0.87, -4.734), 28.0],
+	"brushpair": [Vector3(2.365, 0.911, -4.322), Vector3(2.67, 0.937, -4.734), 32.0],
+	"brushnecks": [Vector3(2.502, 0.982, -4.716), Vector3(2.67, 0.955, -4.734), 27.0],
+	"soapbar": [Vector3(2.318, 0.982, -4.061), Vector3(2.47, 0.853, -4.128), 31.0],
+	"soapseal": [Vector3(2.448, 0.978, -4.107), Vector3(2.47, 0.864, -4.128), 31.0],
+	"soapedge": [Vector3(2.369, 0.863, -4.039), Vector3(2.47, 0.852, -4.128), 26.0],
+	"shampoo": [Vector3(1.046, 0.834, -4.575), Vector3(0.86, 0.743, -4.874), 41.0],
+	"shampoolid": [Vector3(0.892, 0.901, -4.736), Vector3(0.86, 0.831, -4.874), 22.0],
+	"shampooprint": [Vector3(0.912, 0.751, -4.719), Vector3(0.86, 0.723, -4.874), 40.0],
+	"bathproducts": [Vector3(2.29, 1.563, -4.158), Vector3(2.35, 1.53, -4.88), 31.0],
+	"conditioner": [Vector3(2.088, 1.5, -4.536), Vector3(2.2, 1.489, -4.88), 39.0],
+	"wooljar": [Vector3(2.42, 1.435, -4.682), Vector3(2.5, 1.435, -4.88), 37.0],
+	"woolseal": [Vector3(2.546, 1.569, -4.763), Vector3(2.5, 1.484, -4.88), 25.0],
+	"oillabel": [Vector3(2.32, 1.49, -4.642), Vector3(2.34, 1.48, -4.88), 30.0],
+	"tubpaw": [Vector3(1.115, 0.724, -4.314), Vector3(0.841, 0.743, -4.856), 39.0],
+	"bluebrush": [Vector3(2.542, 0.985, -4.626), Vector3(2.625, 1.003, -4.692), 28.0],
+	"daisy": [Vector3(-3.172, 1.094, -4.29), Vector3(-3.055, 1.038, -4.682), 39.0],
+	"milkfold": [Vector3(-3.1, 1.245, -4.528), Vector3(-3.058, 1.142, -4.664), 34.0],
+	"cowprint": [Vector3(-3.12, 1.016, -4.528), Vector3(-3.055, 1.02, -4.682), 36.0],
+	"milkside": [Vector3(-3.342, 1.024, -4.663), Vector3(-3.055, 1.02, -4.682), 41.0],
+	"milkback": [Vector3(-2.987, 1.025, -4.864), Vector3(-3.055, 1.016, -4.682), 51.0],
+	"milkpaw": [Vector3(-3.178, 0.987, -4.245), Vector3(-3.055, 1.021, -4.682), 37.0],
+	"moonbox": [Vector3(-5.439, 0.948, -3.606), Vector3(-5.7, 0.88, -3.1), 36.0],
+	"moonreverse": [Vector3(-5.947, 0.966, -2.569), Vector3(-5.7, 0.889, -3.1), 35.0],
+	"moonflaps": [Vector3(-5.64, 1.24, -3.24), Vector3(-5.7, 1.011, -3.1), 34.0],
+	"moonstars": [Vector3(-5.79, 0.913, -2.888), Vector3(-5.7, 0.907, -3.1), 37.0],
+	"moonspine": [Vector3(-5.465, 0.91, -2.991), Vector3(-5.7, 0.899, -3.1), 47.0],
+	"moonpaw": [Vector3(-5.769, 0.84, -2.681), Vector3(-5.7, 0.886, -3.1), 44.0],
+	"moontop": [Vector3(-2.451, 2.074, -3.06), Vector3(-1.93, 1.947, -3.17), 35.0],
+	"bottlepair": [Vector3(-5.794, 0.629, -1.796), Vector3(-5.851, 0.611, -1.197), 36.0],
+	"oliveoil": [Vector3(-5.94, 0.576, -1.42), Vector3(-5.9, 0.556, -1.19), 32.0],
+	"vinegar": [Vector3(-5.762, 0.562, -1.428), Vector3(-5.815, 0.555, -1.22), 32.0],
+	"bottlecork": [Vector3(-5.835, 0.795, -1.415), Vector3(-5.852, 0.748, -1.205), 29.0],
+	"shelfpaw": [Vector3(-5.986, 0.492, -1.58), Vector3(-5.871, 0.542, -1.211), 32.0],
+	"redbottle": [Vector3(-2.25, 1.983, -2.48), Vector3(-1.9, 1.921, -2.78), 37.0],
 	"combguard": [Vector3(2.57, 0.955, -4.025), Vector3(2.74, 0.844, -4.107), 24.0],
 	"resin": [Vector3(2.715, 0.965, -4.179), Vector3(2.735, 0.842, -4.17), 27.0],
 	"porcelainrim": [Vector3(-5.518, 1.12, -4.542), Vector3(-5.448, 0.958, -4.728), 28.0],
@@ -1766,7 +1831,67 @@ func _check_place_settings() -> void:
 	expect(honey.fill != null and honey.fill.get_surface_count() == 1, "honey and air bubbles share one removable surface")
 
 
+func _check_windowsill() -> void:
+	for plant: String in ["basil", "chives", "parsley", "cactus"]:
+		var s := 0.045 if plant == "cactus" else 0.056
+		var options := {"plant": plant, "size": s}
+		var pot := PropLooks.of(&"plant_pot", options)
+		var loose := PropLooks.of(&"plant", options)
+		var cylinder := pot.shapes[0][0] as CylinderShape3D
+		expect(cylinder and absf(cylinder.radius - s * 1.05) < 0.0001 and absf(cylinder.height - s * 1.8) < 0.0001,
+				"%s leaves stay outside the pot collision shape" % plant)
+		if not expect(pot.fill != null, "%s lifts out with the soil" % plant): continue
+		var growth := pot.fill.get_aabb()
+		expect(growth.end.y > s * 3.0 and growth.end.y < s * 6.0 and growth.is_equal_approx(loose.box),
+				"%s comes out intact when the pot breaks, bounds %s" % [plant, growth])
+		expect(pot.fill.get_surface_count() <= 3 and pot.fill_shade != null, "%s keeps one combined plant shadow" % plant)
+
+
+func _check_washstand() -> void:
+	var cup := PropLooks.of(&"toothbrush_cup", {})
+	var rim := Vector3(0.002, 0.097, 0.001)
+	expect(not _pierces(cup.mesh, rim, rim - Vector3.UP * 0.080, 1000.0), "the tumbler is open down to the brush rests")
+	expect(_pierces(cup.mesh, rim, rim + Vector3.RIGHT * 0.040, 1000.0), "the tumbler has a solid lip")
+	expect(_pierces(cup.mesh, Vector3(0.002, 0.016, 0.001), Vector3(0.002, 0.011, 0.001), 1000.0),
+			"the inner floor reaches the handles")
+	var upright := PropLooks.of(&"toothbrush", {"upright": true})
+	var flat := PropLooks.of(&"toothbrush", {})
+	expect(upright.box.size.distance_to(Vector3(0.014, 0.19, 0.018)) < 0.001 and
+			flat.box.size.distance_to(Vector3(0.014, 0.018, 0.19)) < 0.001, "the brush fits both upright and fallen")
+	# Probe the first row across two tufts and the narrow channel between them.
+	var tuft := Vector3(0.0015, 0.015, -0.088)
+	expect(_pierces(flat.mesh, tuft, tuft + Vector3.RIGHT * 0.004, 1000.0), "the end tufts reach above the brush head")
+	expect(not _pierces(flat.mesh, Vector3(0, 0.013, -0.092), Vector3(0, 0.013, -0.066), 1000.0),
+			"light reaches between rows of bristles")
+	var shampoo := PropLooks.of(&"shampoo", {})
+	expect(shampoo.shapes[0][0] is ConvexPolygonShape3D and shampoo.box.size.distance_to(Vector3(0.065, 0.21, 0.045)) < 0.001,
+			"the shampoo cap and hinge fit the original hull dimensions")
+
+
+func _check_cartons() -> void:
+	var cereal := PropLooks.of(&"cereal_box", {})
+	var milk := PropLooks.of(&"milk_carton", {})
+	expect(cereal.box.size.distance_to(Vector3(0.19, 0.28, 0.0547)) < 0.0005 and cereal.shapes[0][0] is BoxShape3D,
+			"card folds fit the breakfast box")
+	expect(milk.box.size.distance_to(Vector3(0.07, 0.238, 0.0697)) < 0.0005 and milk.shapes[0][0] is BoxShape3D,
+			"the milk spout stays inside its collision box")
+	var fin := Vector3(0, 0.231, -0.029)
+	var side := Vector3.RIGHT * 0.015
+	expect(_pierces(milk.mesh, fin, fin + side, 1000.0) and _pierces(milk.mesh, fin, fin - side, 1000.0),
+			"both lips of the carton meet the gable")
+	var bottle := PropLooks.of(&"bottle", {})
+	var cylinder := bottle.shapes[0][0] as CylinderShape3D
+	expect(cylinder and absf(cylinder.radius - 0.0386) < 0.0001 and absf(cylinder.height - 0.305) < 0.0001,
+			"the sleeve and removable cork keep the bottle's rolling dimensions")
+	var punt := Vector3(0.001, 0.0025, 0.001)
+	expect(not _pierces(bottle.mesh, punt, punt - Vector3.UP * 0.004, 1000.0) and
+			_pierces(bottle.mesh, punt, punt + Vector3.UP * 0.004, 1000.0), "the bottle rests on its outer heel")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("sillsprigs"): _check_windowsill()
+	if views.has("brushcup"): _check_washstand()
+	if views.has("moonbox"): _check_cartons()
 	if views.has("ridgegap"): _check_woods()
 	if views.has("scents"): _check_vanity()
 	if views.has("butterknife"): _check_place_settings()
@@ -2090,6 +2215,15 @@ func _detail_cost(root: Node, title: String) -> void:
 
 
 func _geometry() -> void:
+	var samples := {}
+	for p in Props.all:
+		if p.kind not in [&"plant_pot", &"cereal_box", &"bottle", &"milk_carton",
+				&"soap", &"toothbrush_cup", &"toothbrush", &"shampoo", &"cotton_jar"]: continue
+		var item := str(p.options.get("plant", p.kind))
+		print("LOOSE %s at %s bounds %s fit %s" % [item, p.home.origin, p.look.box, p.look.fit])
+		if item in samples: continue
+		samples[item] = true
+		_detail_cost(p, item)
 	for i in 2:
 		_detail_cost(World.house.garden.get_node("Woods%d" % i), "Woods%d" % i)
 	_detail_cost(World.house.get_node("Office/OfficePiece4/Printer"), "Printer")

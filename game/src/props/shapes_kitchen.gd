@@ -64,11 +64,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			k.lathe(PropWalls.profile(w), H, "glass", 0.0015, 32)
 			k.lathe(w.keep, H, P.m(k, &"birch"), 0.002, 28)
 			if o.has("label"): P.label(k, StringName("label_" + o.label), 0.0484 * s, 0.040, Vector3(0, 0.036, 0), 140, 220)
-		&"bottle":
-			var w := PropWalls.of(kind, o)
-			k.lathe([[0.0, 0.0], [0.036, 0.0], [0.038, 0.004], [0.038, 0.170], [0.030, 0.205], [0.014, 0.240], [0.013, 0.287]], H, P.m(k, &"gloss", c), 0.003, 28)
-			k.lathe(w.keep, H, P.m(k, &"cork", Color(0.8, 0.7, 0.55)), 0.002, 20)
-			k.lathe([[0.0386, 0.060], [0.0386, 0.130]], H, P.m(k, &"paper", Color(0.93, 0.90, 0.80)), 0.0, 28)
+		&"bottle": _bottle(k, PropWalls.of(kind, o), c)
 		&"vase":
 			var w := PropWalls.of(kind, o)
 			var s: float = w.out[-1][1] / 0.168
@@ -173,10 +169,8 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		&"orange": _orange(k)
 		&"spoon": _spoon(k)
 		&"knife": _butter_knife(k)
-		&"milk_carton":
-			P.carton(k, &"milk", &"milk", Vector3(0.070, 0.190, 0.070), H, Color(0.93, 0.95, 0.95))
-			k.extrude([Vector2(-0.035, 0), Vector2(0.035, 0), Vector2(0.002, 0.032), Vector2(0.002, 0.048), Vector2(-0.002, 0.048), Vector2(-0.002, 0.032)], 0.069, Kit.put(0, 0.190, 0), P.m(k, &"paper", Color(0.93, 0.95, 0.95)), 0.001)
-		&"cereal_box": P.carton(k, &"cereal", &"cereal_side", Vector3(0.19, 0.28, 0.055), H, Color(0.12, 0.21, 0.42))
+		&"milk_carton": _milk_carton(k)
+		&"cereal_box": _cereal_box(k)
 		&"sponge":
 			k.slab(Vector3(0.105, 0.022, 0.068), 0.008, Vector3(0, 0.011, 0), P.m(k, &"cork", Color(1.0, 0.92, 0.35)), 0.003)
 			k.slab(Vector3(0.105, 0.007, 0.068), 0.008, Vector3(0, 0.0255, 0), P.m(k, &"carpet", Color(0.20, 0.42, 0.22)), 0.001)
@@ -215,6 +209,192 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		_: return false
 	k.tint = Color.WHITE
 	return true
+
+
+## All supplementary print panels use the same upright 0..1 coordinates.
+## A card faces local +z, including when it turns to the back of the box.
+static func _packaging(k: Kit, panel: int) -> ShaderMaterial:
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/packaging.gdshader")
+	ink.set_shader_parameter(&"panel", panel)
+	k.tint = Color.WHITE
+	return ink
+
+
+static func _panel(k: Kit, ink: Material, face: Transform3D, size: Vector2) -> void:
+	var card := func(u: float, v: float) -> Vector3:
+		return Vector3((u - 0.5) * size.x, (0.5 - v) * size.y, 0)
+	k.tint = Color.WHITE
+	k._grid(1, 1, card, k.frame * face, ink, Vector2.ZERO, Vector2.ONE, false)
+
+
+## PropLooks shares meshes across titles. Use the actual green, amber, red
+## and pale bath-oil glass colours to select the corresponding labels.
+static func _bottle(k: Kit, w: Dictionary, c: Color) -> void:
+	var panel := 2 if c.g > c.r else 3
+	if c.g > 0.37: panel = 5
+	elif c.g < 0.15: panel = 4
+	# Rounded heel and a shallow punt, then the straight body, shoulder
+	# and neck following the same profile as the breakable wall.
+	var glass := P.m(k, &"gloss", c)
+	k.lathe([[0, 0.005], [0.015, 0.0037], [0.029, 0.0006], [0.034, 0], [0.036, 0],
+		[0.0377, 0.0024], [0.038, 0.004], [0.038, 0.009], [0.03765, 0.0103],
+		[0.038, 0.0125], [0.038, 0.161], [0.0377, 0.1705], [0.0353, 0.184],
+		[0.030, 0.205], [0.0172, 0.2315], [0.014, 0.240], [0.0136, 0.251],
+		[0.013, 0.287]], Kit.HERE, glass, 0.0, 32)
+	# The narrow bead is blown into the glass below the rolled lip.
+	k.tint = c.lightened(0.075)
+	k.lathe([[0.013, 0.270], [0.0146, 0.2714], [0.0134, 0.2742],
+		[0.0134, 0.276], [0.016, 0.2786], [0.016, 0.284],
+		[0.0151, 0.2857], [0.013, 0.2865]], Kit.HERE, glass, 0.0, 24)
+	var stopper := P.m(k, &"cork", Color(0.94, 0.86, 0.74))
+	var first := (k._bufs[stopper] as Kit.Buf).uv.size() if k._bufs.has(stopper) else 0
+	k.lathe(w.keep, Kit.HERE, stopper, 0.002, 24)
+	# Narrow compression lines on the plug. Keep its top and bottom
+	# where the separate whole cork settles when the bottle breaks.
+	k.tint = Color(0.57, 0.44, 0.31)
+	for y: float in [0.2905, 0.2929]:
+		k.lathe([[0.01611, y], [0.01611, y + 0.0011]], Kit.HERE, stopper, 0.0, 24)
+	# The small stoppers need a finer grain than the kitchen cork board.
+	var cork: Kit.Buf = k._bufs[stopper]
+	for i in range(first, cork.uv.size()):
+		cork.uv[i] = cork.uv[i] * 4.1 + Vector2(0.039, 0.072) * panel
+	# The two prints follow the same facets as their paper sleeve. The
+	# paper edges retain the 38.6 mm radius used by the round collider.
+	var stock := Color(0.94, 0.91, 0.80) if panel != 5 else Color(0.90, 0.94, 0.89)
+	k.lathe([[0.0379, 0.059], [0.0386, 0.0592], [0.03836, 0.060],
+		[0.03836, 0.130], [0.0386, 0.1308], [0.0379, 0.131]],
+		Kit.HERE, P.m(k, &"paper", stock), 0.0, 32)
+	var ink := _packaging(k, panel)
+	var label := func(u: float, v: float) -> Vector3:
+		var a := (u - 0.5) * PI * 0.625
+		return Vector3(0.0386 * sin(a), 0.130 - 0.070 * v, 0.0386 * cos(a))
+	var start := -45.0 if panel == 4 else 0.0
+	for yaw: float in [start, start + 180.0]:
+		k._grid(10, 1, label, k.frame * Kit.put(0, 0, 0, yaw), ink, Vector2.ZERO, Vector2.ONE, false)
+
+
+## A half-open gable. The two fused layers touch along the rear of the
+## fin and curl apart towards the pour end (-z).
+static func _pinch(z: float) -> float:
+	return 0.00042 + 0.00768 * smoothstep(0.009, 0.0346, -z)
+
+
+static func _gusset(k: Kit, a: Vector3, b: Vector3, c: Vector3, side: float, paper: Material) -> void:
+	# Divide the long fold in two, with the printed side facing out.
+	if (c - a).cross(b - a).z * side > 0:
+		k.quad(a, b, (b + c) * 0.5, c, paper)
+	else:
+		k.quad(a, c, (c + b) * 0.5, b, paper)
+
+
+static func _milk_carton(k: Kit) -> void:
+	var white := Color(0.97, 0.975, 0.95)
+	var paper := P.m(k, &"paper", white)
+	k.box(Vector3(0.0694, 0.1891, 0.06916), Vector3(0, 0.09495, 0.00012), paper, 0.00046)
+	k.box(Vector3(0.0694, 0.00046, 0.0693), Vector3(0, 0.18927, 0.00005), paper, 0.0)
+	# Lapped ends tucked across the underside.
+	for s: float in [-1, 1]:
+		var tab := [Vector2(-0.034, 0), Vector2(0.034, 0), Vector2(0.019, 0.0344), Vector2(-0.019, 0.0344)]
+		k.extrude(tab, 0.0005, Kit.put(0, 0.00025, 0.03452 * s, 90 * (1 - s)) * P.FLAT, paper, 0.00008)
+	var side := _packaging(k, 0)
+	for s: float in [-1, 1]:
+		P.card(k, &"milk", Kit.put(0, 0.095, 0.03485 * s + 0.00015, 90 * (1 - s)), Vector2(0.067, 0.187))
+		_panel(k, side, Kit.put(s * 0.035, 0.095, 0, 90 * s), Vector2(0.067, 0.187))
+		# The sloped roof and heat-sealed fin meet on the same fold.
+		k.tint = white
+		var roof := func(u: float, v: float) -> Vector3:
+			var z := s * clampf((0.5 - u) * 0.0756, -0.0346, 0.0346)
+			return Vector3(s * lerpf(_pinch(z), 0.0347, v), lerpf(0.222, 0.1894, v), z)
+		k.sheet(12, 1, roof, Kit.HERE, paper, Vector2(0.0692, 0.047), 0.00042)
+		var fin := func(u: float, v: float) -> Vector3:
+			var z := s * clampf((0.5 - u) * 0.0756, -0.0346, 0.0346)
+			return Vector3(s * _pinch(z), 0.238 - 0.016 * v, z)
+		k.sheet(12, 1, fin, Kit.HERE, paper, Vector2(0.0692, 0.016), 0.00042)
+		# Inward folds below the pouring lips and at the sealed end.
+		var z := 0.0346 * s
+		var a := Vector3(-0.0347, 0.1894, z)
+		var b := Vector3(0.0347, 0.1894, z)
+		var pocket := Vector3(0, 0.219, -0.028) if s < 0 else Vector3(0, 0.2218, 0.012)
+		_gusset(k, a, b, pocket, s, paper)
+		k.tint = Color(0.83, 0.87, 0.82)
+		_gusset(k, a, pocket, Vector3(-_pinch(z), 0.222, z), s, paper)
+		_gusset(k, b, pocket, Vector3(_pinch(z), 0.222, z), s, paper)
+		# Double green stripe running below the ridge on each slope.
+		k.tint = Color("37735a")
+		for v: float in [0.73, 0.83]:
+			var w := 0.058 if v < 0.8 else 0.021
+			var above := Vector3(0.00011 * s, 0.00011, 0)
+			for j in range(1, 11):
+				var u := j / 12.0
+				var t := (j + 1) / 12.0
+				# Follow the diagonal between each pair of folded triangles.
+				# A straight stripe would cut through the flare of the spout.
+				var crest: Vector3 = roof.call(t, 0.0)
+				var base: Vector3 = roof.call(u, 1.0)
+				var upper := crest.lerp(base, v) + above
+				var lower := crest.lerp(base, v + w) + above
+				k.quad(roof.call(u, v) + above, upper, lower, roof.call(u, v + w) + above, paper)
+				k.quad(upper, roof.call(t, v) + above, roof.call(t, v + w) + above, lower, paper)
+	var mark := func(u: float, v: float) -> Vector3:
+		var z := (u - 0.5) * 0.063
+		return Vector3(-_pinch(z) - 0.00013, 0.236 - 0.012 * v, z)
+	k._grid(10, 1, mark, k.frame, _packaging(k, 6), Vector2.ZERO, Vector2.ONE, false)
+
+
+## A glued box with a real opening between the two long flaps. The liner
+## remains in the box after the contents spill.
+static func _cereal_box(k: Kit) -> void:
+	var blue := Color("233c71")
+	var paper := P.m(k, &"paper", blue)
+	var ink := _packaging(k, 1)
+	k.tint = blue
+	# The printed faces remain at the limits of the original fitted box.
+	for s: float in [-1, 1]:
+		k.tint = blue
+		k.box(Vector3(0.1894, 0.274, 0.0007), Vector3(0, 0.1375, 0.026725 * s + 0.000125), paper, 0.0)
+		k.box(Vector3(0.0007, 0.274, 0.05275), Vector3(s * 0.09435, 0.1375, 0.000125), paper, 0.0)
+		P.card(k, &"cereal_side", Kit.put(s * 0.095, 0.1375, 0.000125, s * 90), Vector2(0.052, 0.271))
+	P.card(k, &"cereal", Kit.put(0, 0.1375, 0.0275), Vector2(0.187, 0.271))
+	_panel(k, ink, Kit.put(0, 0.1375, -0.0272, 180), Vector2(0.187, 0.271))
+	# Glued bottom and folded seam in the back corner.
+	k.tint = blue
+	k.box(Vector3(0.1892, 0.0008, 0.054), Vector3(0, 0.0004, 0.000125), paper, 0.0)
+	k.tint = Color("182b54")
+	k.box(Vector3(0.00082, 0.273, 0.0003), Vector3(-0.09412, 0.1375, -0.02702), paper, 0.0)
+	k.box(Vector3(0.1879, 0.001, 0.0526), Vector3(0, 0.244, 0.000125), paper, 0.0)
+	for s: float in [-1, 1]:
+		k.tint = Color("d1c09e")
+		var gusset := [Vector2(-0.0256, 0), Vector2(0.0256, 0), Vector2(0.021, 0.023),
+			Vector2(0.016, 0.027), Vector2(-0.018, 0.027), Vector2(-0.023, 0.021)]
+		k.extrude(gusset, 0.00058, Kit.put(s * 0.0942, 0.2734, 0, s * 90, -3) * P.FLAT, paper, 0.0001)
+		# Two uneven lips of folded wax paper under the visible slit.
+		k.tint = Color("efe7cf")
+		k.sheet(18, 3, func(u: float, v: float) -> Vector3:
+			var crimp := 0.00072 * cos(18 * PI * u)
+			var rise := 0.0018 * sin(17 * u + s) + 0.0012 * cos(8 * u)
+			var h := lerpf(0.244, 0.2685 + rise, sqrt(v)) + crimp
+			var z := lerpf(0.022, 0.0017 + crimp, v) + 0.0007 * sin(21 * u)
+			return Vector3(s * (0.5 - u) * 0.143, h, s * z),
+			Kit.HERE, paper, Vector2(0.143, 0.032))
+	# The tab has sprung free of the cutout. Its upper face reaches 280 mm.
+	var tab := [Vector2(-0.0936, 0), Vector2(0.0936, 0), Vector2(0.092, 0.018),
+		Vector2(0.088, 0.022), Vector2(0.022, 0.022), Vector2(0.022, 0.027), Vector2(0.024, 0.030),
+		Vector2(0.020, 0.035), Vector2(-0.020, 0.035), Vector2(-0.024, 0.030),
+		Vector2(-0.022, 0.027), Vector2(-0.022, 0.022), Vector2(-0.088, 0.022), Vector2(-0.092, 0.018)]
+	var lip := [Vector2(-0.0935, 0), Vector2(0.0935, 0), Vector2(0.091, 0.023),
+		Vector2(0.027, 0.023), Vector2(0.023, 0.019), Vector2(-0.023, 0.019),
+		Vector2(-0.027, 0.023), Vector2(-0.091, 0.023)]
+	var height := 0.280 - (0.035 - 0.00011) * sin(deg_to_rad(9)) - 0.00031 * cos(deg_to_rad(9))
+	var hinge := Kit.put(0, height, -0.02655, 180, 9) * P.FLAT
+	k.tint = blue
+	k.extrude(tab, 0.00062, hinge, paper, 0.00011)
+	k.extrude(lip, 0.00062, Kit.put(0, 0.2741, 0.02685, 0, 4) * P.FLAT, paper, 0.00011)
+	k.tint = Color("15284c")
+	k.box(Vector3(0.041, 0.0013, 0.00012), Kit.put(0, 0.2741, 0.02685, 0, 4) * P.FLAT * Kit.put(0, 0.012, 0.00036), paper, 0.0)
+	k.tint = Color("ebbb60")
+	for s: float in [-1, 1]:
+		k.box(Vector3(0.012, 0.00145, 0.00012), hinge * Kit.put(0.0048 * s, 0.027, 0.00036, 0, 0, -29 * s), paper, 0.0)
 
 
 ## The old six-sided handles were 7.79416 mm high, centred 4 mm off the

@@ -85,12 +85,12 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"lip_balm": _lip_balm(k, s, m)
 		&"nail_polish": _nail_polish(k, s, c)
 		&"perfume": _perfume(k, s, c, str(o.get("holds", "perfume")) != "")
-		&"soap": _soap(k, s, m)
-		&"shampoo": _shampoo(k, s, m)
-		&"toothbrush": _toothbrush(k, s, m)
-		&"toothbrush_cup": _toothbrush_cup(k, s, m)
+		&"soap": _soap(k, s, c)
+		&"shampoo": _shampoo(k, s, c)
+		&"toothbrush": _toothbrush(k, s, c)
+		&"toothbrush_cup": _toothbrush_cup(k, s, c)
 		&"rubber_duck": _rubber_duck(k, s, m)
-		&"cotton_jar": _cotton_jar(k, s, m)
+		&"cotton_jar": _cotton_jar(k, s, c, str(o.get("holds", "cotton")) != "")
 		&"paper_roll": _paper_roll(k, s, m)
 		&"umbrella": _umbrella(k, s, m)
 		_:
@@ -383,29 +383,199 @@ static func _perfume_label(k: Kit, s: Vector3, metal: Material, enamel: Material
 	OfficeTech.stamp(k, Vector3.ZERO, "IRIS" if amber else "SAGE", Color("efe0bb"), r * 0.087, &"gloss")
 	k.frame = was
 
-static func _soap(k: Kit, s: Vector3, m: Material) -> void:
-	k.slab(Vector3(1, 1, 1), 0.23, _at(s, 0, 0.5, 0), m, 0.10)
-	k.tint = Color(0.85, 0.85, 0.8)
-	k.slab(Vector3(0.50, 0.008, 0.36), 0.12, _at(s, 0, 1, 0), m, 0.0)
+## Cap a convex section sampled in order, omitting the repeated seam vertex.
+static func _end_face(k: Kit, ring: PackedVector3Array, mat: Material) -> void:
+	for i in range(1, ring.size() - 1, 2):
+		k.quad(ring[0], ring[i], ring[i + 1], ring[i + 2], mat)
 
-static func _shampoo(k: Kit, s: Vector3, m: Material) -> void:
-	k.lathe([[0, 0], [0.45, 0], [0.5, 0.06], [0.5, 0.70], [0.28, 0.85], [0.25, 0.91], [0, 0.91]], _at(s), m, 0.0, 20)
-	k.tint = Color(0.24, 0.25, 0.23)
-	k.lathe([[0, 0.89], [0.29, 0.89], [0.29, 1], [0, 1]], _at(s), m, 0.0, 16)
-	k.tint = Color(0.94, 0.91, 0.79)
-	_box(k, s, Vector3(0.50, 0.35, 0.02), Vector3(0, 0.43, -0.49), m)
 
-static func _toothbrush(k: Kit, s: Vector3, m: Material) -> void:
-	k.slab(Vector3(0.68, 0.24, 0.78), 0.12, _at(s, 0, 0.12, 0.11), m, 0.02)
-	k.slab(Vector3(1, 0.24, 0.24), 0.10, _at(s, 0, 0.12, -0.38), m, 0.02)
-	var white := Mats.of("plastic")
-	for i in 15:
-		var x := (i % 3 - 1) * 0.28
-		var z := -0.47 + (i / 3) * 0.045
-		k.tube([Vector3(x, 0.24, z), Vector3(x, 1, z)], 0.055, _at(s), white, false, 0, 5)
+static func _soap(k: Kit, s: Vector3, c: Color) -> void:
+	# A worn cake with a shallow pressed cartouche, rounded heel and narrow mould seam.
+	var wax := Mats.of("plastic")
+	k.tint = c
+	var profile := [Vector2(0.62, 0), Vector2(0.768, 0), Vector2(0.89, 0.056),
+		Vector2(0.979, 0.207), Vector2(0.993, 0.408), Vector2(1, 0.443), Vector2(0.992, 0.48),
+		Vector2(0.967, 0.688), Vector2(0.90, 0.862), Vector2(0.786, 0.966),
+		Vector2(0.62, 1), Vector2(0.53, 0.993), Vector2(0.462, 0.947), Vector2(0.424, 0.941)]
+	var outline := func(u: float, v: float) -> Vector3:
+		var p: Vector2 = profile[roundi(v * (profile.size() - 1))]
+		var d := Vector2.from_angle(TAU * u)
+		d = Vector2(signf(d.x) * pow(absf(d.x), 0.59), signf(d.y) * pow(absf(d.y), 0.59))
+		return s * Vector3(d.x * p.x * 0.5, p.y, d.y * p.x * 0.5)
+	k.sheet(24, profile.size() - 1, outline, Kit.HERE, wax, Vector2(1.62 * (s.x + s.z), s.y * 2.1))
+	var top := PackedVector3Array()
+	var bottom := PackedVector3Array()
+	for i in 24:
+		top.append(outline.call(i / 24.0, 1.0))
+		bottom.append(outline.call((23 - i) / 24.0, 0.0))
+	_end_face(k, bottom, wax)
+	k.tint = c.darkened(0.12)
+	_end_face(k, top, wax)
+	# Low relief of a sprig pressed into the bar. Fold each leaf along its midrib.
+	var was := k.frame
+	k.frame = was * _at(s, 0, 0.941, 0) * Kit.put(0, 0, 0, -14)
+	k.tint = c.lightened(0.22)
+	var stem: Array[Vector3] = [Vector3(0, 0, 0.153), Vector3(-0.013, 0, 0.101),
+		Vector3(-0.022, 0, 0.017), Vector3(-0.014, 0, -0.063), Vector3(0.004, 0, -0.104)]
+	k.tube(stem, [0.002, 0.009, 0.009, 0.007, 0.004], Kit.HERE, wax, false, 0, 6)
+	for j in 7:
+		var root := stem[1 + (j >> 1)]
+		var side := 1.0 if j % 2 == 0 else -1.0
+		var tip := root + Vector3((0.114 - j * 0.006) * side, 0, -0.064)
+		if j == 6: tip = Vector3(0.03, 0, -0.179)
+		var across := Vector3(tip.z - root.z, 0, root.x - tip.x).normalized()
+		k.sheet(2, 5, func(u: float, v: float) -> Vector3:
+			var swell := sin(PI * v)
+			var w := u * 2.0 - 1.0
+			var point := root.lerp(tip, v) + across * w * (0.002 + 0.029 * swell)
+			point.y = 0.028 * swell * (1.0 - absf(w)) - 0.0004
+			return point, Kit.HERE, wax, Vector2(0.004, 0.008))
+	k.frame = was
 
-static func _toothbrush_cup(k: Kit, s: Vector3, m: Material) -> void:
-	k.lathe([[0, 0], [0.42, 0], [0.5, 1], [0.46, 1], [0.38, 0.07], [0, 0.07]], _at(s), m, 0.0, 24)
+
+static func _shampoo(k: Kit, s: Vector3, c: Color) -> void:
+	var blend := 0 if c.g > c.r else (2 if c.b > 0.6 else 1)
+	var shell := ShaderMaterial.new()
+	shell.shader = preload("res://shaders/house/shampoo.gdshader")
+	shell.set_shader_parameter("blend_id", blend)
+	var body := _at(s)
+	k.tint = c
+	# Keep the envelope sampled for the hull, including all four corners of
+	# the moulded back panel. The front lettering follows the bottle itself.
+	k.lathe([[0, 0.009], [0.388, 0.009], [0.412, 0], [0.45, 0], [0.50, 0.06],
+		[0.50, 0.70], [0.28, 0.85], [0.25, 0.875], [0.25, 0.91], [0, 0.91]], body, shell, 0, 20)
+	var cap := Mats.of("gloss")
+	k.tint = c.lightened(0.045)
+	_box(k, s, Vector3(0.50, 0.35, 0.10), Vector3(0, 0.43, -0.45), cap)
+	var dark: Color = [Color("24483f"), Color("573c2c"), Color("545348")][blend]
+	k.tint = dark
+	k.lathe([[0.232, 0.890], [0.29, 0.890], [0.29, 0.896], [0.266, 0.901],
+		[0.266, 0.943], [0.249, 0.947], [0.249, 0.953], [0.272, 0.957],
+		[0.283, 0.978], [0.29, 1], [0.244, 1], [0.227, 0.994], [0, 0.994]], body, cap, 0, 16)
+	k.tint = Color("c8b791")
+	k.lathe([[0.269, 0.909], [0.269, 0.916]], body, cap, 0, 16)
+	k.tint = Color("191f1e")
+	k.lathe([[0.251, 0.947], [0.251, 0.953]], body, cap, 0, 16)
+	# Small thumbnail recess and the catch lip above it.
+	k.extrude(Kit.round_rect(s.x * 0.17, s.y * 0.027, 0.0024, 3), s.z * 0.043,
+		Vector3(0, 0.935 * s.y, 0.25 * s.z), cap, 0.00015)
+	k.tint = dark.lightened(0.22)
+	k.extrude(Kit.round_rect(s.x * 0.134, s.y * 0.011, 0.001, 2), s.z * 0.032,
+		Vector3(0, 0.953 * s.y, 0.26 * s.z), cap, 0.00008)
+	# Split hinge knuckles at the back of the flip lid.
+	for j in 3:
+		k.tint = dark if j == 1 else c
+		k.lathe([[0, 0], [0.0015, 0], [0.0015, s.x * 0.058], [0, s.x * 0.058]],
+			Kit.put(s.x * (-0.089 + j * 0.060), s.y * 0.951, -s.z * 0.238, 0, 0, -90), cap, 0, 8)
+
+
+## Section in the brush's rest frame. The upright adapter above still rotates
+## the entire fitted result over the same 190 mm span.
+static func _brush_point(section: Vector4, angle: float, s: Vector3) -> Vector3:
+	var d := Vector2.from_angle(angle)
+	var x := signf(d.x) * pow(absf(d.x), 0.645)
+	var y := -signf(d.y) * pow(absf(d.y), 0.645)
+	return s * Vector3(x * section.y, section.z + y * section.w, section.x)
+
+
+static func _toothbrush(k: Kit, s: Vector3, c: Color) -> void:
+	# Distance along the brush, half-width, centre height, half-thickness.
+	var rail: Array[Vector4] = [
+		Vector4(-0.500, 0.097, 0.155, 0.058), Vector4(-0.494, 0.296, 0.155, 0.124),
+		Vector4(-0.478, 0.471, 0.155, 0.150), Vector4(-0.459, 0.500, 0.155, 0.155),
+		Vector4(-0.365, 0.486, 0.155, 0.155), Vector4(-0.346, 0.432, 0.158, 0.145),
+		Vector4(-0.318, 0.268, 0.142, 0.134), Vector4(-0.271, 0.194, 0.136, 0.129),
+		Vector4(-0.212, 0.240, 0.16, 0.147), Vector4(-0.164, 0.326, 0.186, 0.181),
+		Vector4(-0.104, 0.404, 0.209, 0.209), Vector4(0.013, 0.390, 0.218, 0.212),
+		Vector4(0.146, 0.340, 0.204, 0.199), Vector4(0.322, 0.38, 0.215, 0.209),
+		Vector4(0.427, 0.403, 0.224, 0.222), Vector4(0.48, 0.337, 0.219, 0.214),
+		Vector4(0.496, 0.209, 0.21, 0.146), Vector4(0.5, 0.114, 0.21, 0.073)]
+	var handle := Mats.of("gloss")
+	k.tint = c
+	k.sheet(12, rail.size() - 1, func(u: float, v: float) -> Vector3:
+		return _brush_point(rail[roundi(v * (rail.size() - 1))], TAU * u, s),
+		Kit.HERE, handle, Vector2(s.x * 2.4, s.z))
+	var head := PackedVector3Array()
+	var tail := PackedVector3Array()
+	for i in 12:
+		head.append(_brush_point(rail[0], TAU * (11 - i) / 12.0, s))
+		tail.append(_brush_point(rail[-1], TAU * i / 12.0, s))
+	_end_face(k, head, handle)
+	_end_face(k, tail, handle)
+	# Twin inlaid grips follow the changing handle cross-section, front and back.
+	var grip := Mats.of("plastic")
+	for side: float in [-1.0, 1.0]:
+		k.tint = c.darkened(0.31)
+		k.sheet(4, 7, func(u: float, v: float) -> Vector3:
+			var j := roundi(v * 7)
+			var end := j == 0 or j == 7
+			var angle := (u - 0.5) * PI * (0.333333 if end else 0.666667)
+			var lift := 0.019 if j == 0 else 0.013
+			return _brush_point(rail[8 + j], angle - PI * 0.5 * side, s) + Vector3.UP * s.y * lift * side,
+			Kit.HERE, grip, Vector2(0.009, 0.125))
+		# A thumb pad on each face gives a grip whichever way the brush rests.
+		k.tint = c.lightened(0.34)
+		for j in 5:
+			var t := (j + 0.6) / 5.2
+			var middle := rail[10].lerp(rail[11], t)
+			var line := []
+			for i in 3:
+				var angle := (i - 1) * PI / 6.0 - PI * 0.5 * side
+				line.append(_brush_point(middle, angle, s) + Vector3.UP * s.y * 0.013 * side)
+			k.tube(line, s.x * 0.029, Kit.HERE, grip, false, 0, 4)
+	# Individual nylon tufts. Physical bore sizes avoid stretching a tuft by the
+	# length of the handle. Tips fan apart and follow a shallow cleaning wave.
+	for row in 8:
+		for col in 4:
+			var outer := col == 0 or col == 3
+			var reach := 1.0 if row == 0 else 0.906 + 0.054 * cos(row * 1.01) + (0.039 if outer else 0.0)
+			var x := (col - 1.5) * 0.201
+			var z := -0.463 + row * 0.015
+			var dye := Color("f4f2df")
+			if (outer and row >= 5) or row == 0: dye = c.lightened(0.33)
+			elif outer and row < 4: dye = Color("a6ccc0")
+			# Three finer bundles per socket splay towards the ends.
+			for strand in 3:
+				var a := TAU * strand / 3.0 + 0.82 * row + 0.45 * col
+				var dx := cos(a) * 0.043
+				var dz := sin(a) * 0.0031
+				var tuft := _at(s, x + dx * 0.65, 0.231, z + dz * 0.65)
+				tuft.basis = tuft.basis.scaled_local(Vector3(0.035, reach - 0.231 - strand * 0.008, 0.0027))
+				tuft.basis.y.z = s.z * ((row - 3.5) * 0.00145 + dz * 0.4)
+				tuft.basis.y.x = s.x * (x * 0.098 + dx * 0.4)
+				k.tint = dye.darkened(0.06 * strand)
+				k.lathe([[0.8, 0], [1, 0.99], [0, 1]], tuft, grip, 0, 4)
+
+
+static func _toothbrush_cup(k: Kit, s: Vector3, c: Color) -> void:
+	var glaze := Mats.of("glazed_ceramic")
+	var cup := _at(s)
+	# Narrow unglazed standing ring. The ceramic wall flares very slightly
+	# above it, with a rolled lip and a continuous return to the inside floor.
+	k.tint = Color("c2a98e")
+	k.lathe([[0, 0.018], [0.338, 0.018], [0.35, 0], [0.403, 0], [0.421, 0.027]],
+		cup, glaze, 0, 24)
+	k.tint = c
+	k.lathe([[0.421, 0.027], [0.425, 0.071], [0.423, 0.089], [0.46, 0.605],
+		[0.493, 0.92], [0.5, 0.965]], cup, glaze, 0, 24)
+	k.tint = Color("eae1c9")
+	k.lathe([[0.5, 0.965], [0.499, 0.986], [0.491, 0.998], [0.475, 1],
+		[0.458, 0.99], [0.452, 0.965], [0.406, 0.222], [0.393, 0.161],
+		[0.365, 0.139], [0, 0.139]], cup, glaze, 0, 24)
+	k.lathe([[0.465, 0.625], [0.466, 0.636]], cup, glaze, 0, 24)
+	k.lathe([[0.493, 0.887], [0.494, 0.898]], cup, glaze, 0, 24)
+	# A hand-painted band of leaves follows the planar facets of the glaze.
+	var was := k.frame
+	for i in 12:
+		var y := 0.766 + 0.012 * sin(3.7 * i)
+		var radius := (0.46 + (y - 0.605) * 0.033 / 0.315) * cos(PI / 24.0)
+		k.frame = was * Kit.put(0, 0, 0, 30 * i + 7.5) * Kit.put(0, s.y * y, s.x * radius + 0.00016, 0, 4.49)
+		var h := s.y * (0.061 + 0.005 * cos(3.3 * i))
+		var w := s.x * 0.048
+		k.tint = Color("eae1c9") if i % 3 else Color("ced4b4")
+		k.quad(Vector3(w * 0.75, h, 0), Vector3(w, h * 0.14, 0),
+			Vector3(-w * 0.75, -h, 0), Vector3(-w, -h * 0.14, 0), glaze)
+	k.frame = was
 
 static func _rubber_duck(k: Kit, s: Vector3, m: Material) -> void:
 	k.sphere(Vector3(0.5, 0.32, 0.41), _at(s, 0, 0.32, 0.09), m, 16)
@@ -416,12 +586,74 @@ static func _rubber_duck(k: Kit, s: Vector3, m: Material) -> void:
 	for x: float in [-0.22, 0.22]:
 		k.sphere(Vector3(0.038, 0.04, 0.038), _at(s, x, 0.79, -0.30), m, 8)
 
-static func _cotton_jar(k: Kit, s: Vector3, m: Material) -> void:
-	k.lathe([[0, 0], [0.5, 0], [0.5, 0.86], [0.46, 0.86], [0.46, 0.06], [0, 0.06]], _at(s), Mats.of("glass"), 0.0, 20)
-	var cotton := Mats.of("cotton")
-	for i in 6:
-		k.sphere(Vector3(0.22, 0.16, 0.22), _at(s, cos(i * 2.4) * 0.20, 0.23 + (i / 3) * 0.27, sin(i * 2.4) * 0.20), cotton, 8)
-	k.lathe([[0, 0.86], [0.5, 0.86], [0.5, 0.93], [0.12, 0.93], [0.12, 1], [0, 1]], _at(s), m, 0.0, 20)
+static func _cotton_jar(k: Kit, s: Vector3, c: Color, filled: bool) -> void:
+	var jar := _at(s)
+	var glass := Mats.of("glass")
+	# Thick bevelled heel, a rolled lip and the return down the inside wall.
+	k.lathe([[0, 0.012], [0.38, 0.012], [0.415, 0], [0.445, 0], [0.479, 0.018],
+		[0.488, 0.055], [0.488, 0.779], [0.478, 0.81], [0.479, 0.837],
+		[0.46, 0.846], [0.448, 0.835], [0.453, 0.095], [0.425, 0.063], [0, 0.059]],
+		jar, glass, 0, 24)
+	if filled:
+		var cotton := ShaderMaterial.new()
+		cotton.shader = preload("res://shaders/house/cotton_wool.gdshader")
+		# Three loosely compressed wads per layer. The upper three sit in
+		# the gaps of the first layer, with a seventh nestling in the centre.
+		for i in 7:
+			var a := (i % 3) * TAU / 3 + (1.08 if i >= 3 else 0.0) + 0.2
+			var y := 0.208 if i < 3 else 0.455 + 0.012 * cos(i * 1.9)
+			var p := Vector3(0.21 * cos(a), y, 0.21 * sin(a))
+			if i == 6: p = Vector3(0.02, 0.617, 0.024)
+			k.tint = Color.WHITE.lerp(Color("ece5d4"), 0.3 + 0.28 * sin(i * 4.1))
+			_wool(k, s, p, i, cotton)
+	# The dark inner seal disappears into the skirt of the spun-metal lid.
+	var lid := Mats.of("brushed_metal")
+	k.tint = Color("3d4641")
+	k.lathe([[0, 0.811], [0.45, 0.811], [0.481, 0.815], [0.482, 0.835]],
+		jar, lid, 0, 24)
+	k.tint = c.lightened(0.55)
+	k.lathe([[0.455, 0.819], [0.491, 0.819], [0.50, 0.826], [0.495, 0.84],
+		[0.495, 0.883], [0.482, 0.896], [0.449, 0.901], [0.401, 0.901],
+		[0.388, 0.895], [0.361, 0.895], [0.341, 0.901], [0, 0.91]], jar, lid, 0, 24)
+	k.tint = c.darkened(0.12)
+	k.lathe([[0.497, 0.847], [0.497, 0.858]], jar, lid, 0, 24)
+	k.lathe([[0.152, 0.905], [0.143, 0.92], [0.093, 0.922]], jar, lid, 0, 16)
+	k.tint = c.lightened(0.62)
+	k.lathe([[0.091, 0.906], [0.097, 0.923], [0.066, 0.939], [0.091, 0.955],
+		[0.118, 0.964], [0.122, 0.979], [0.109, 0.992], [0, 1]], jar, lid, 0, 16)
+
+
+static func _wool(k: Kit, s: Vector3, centre: Vector3, seed_index: int, cotton: Material) -> void:
+	var phase := seed_index * 2.4
+	var radii := Vector3(0.214, 0.170, 0.209) if seed_index < 6 else Vector3(0.243, 0.143, 0.219)
+	var ball := func(u: float, v: float) -> Vector3:
+		var a := TAU * u + phase
+		var b := (v - 0.5) * 3.04
+		var point := Vector3(cos(a) * cos(b), sin(b), sin(a) * cos(b))
+		point.y += 0.115 * cos(2.0 * a + phase) * cos(b)
+		var lumps := 0.083 * sin(a * 3.0 + phase) + 0.074 * cos(5.0 * b + a * 2.0 - phase)
+		var p := centre + point * radii * (1.0 + lumps * cos(b))
+		# Compress against the glass base and leave room for the loose fibres.
+		var plan := Vector2(p.x, p.z).limit_length(0.436)
+		return Vector3(plan.x, maxf(p.y, 0.059), plan.y) * s
+	k.sheet(12, 8, ball, Kit.HERE, cotton, Vector2(0.175, 0.092))
+	var top := PackedVector3Array()
+	var bottom := PackedVector3Array()
+	for i in 12:
+		top.append(ball.call(i / 12.0, 1.0))
+		bottom.append(ball.call((11 - i) / 12.0, 0.0))
+	_end_face(k, top, cotton)
+	_end_face(k, bottom, cotton)
+	# Lay a few stray loops over the shoulders, anchored on the mesh edges.
+	for j in 5:
+		var u := (2 * j + seed_index) / 12.0
+		var v := (3 + (j + seed_index) % 4) / 8.0
+		var a: Vector3 = ball.call(u, v)
+		var b: Vector3 = ball.call(u + 1.0 / 12.0, v)
+		var mid := a.lerp(b, 0.47)
+		mid += (mid - centre * s).normalized() * 0.00067
+		k.tube([a.lerp(centre * s, 0.024), mid, b.lerp(centre * s, 0.024)],
+			0.00011, Kit.HERE, cotton, false, 0, 3)
 
 static func _paper_roll(k: Kit, s: Vector3, m: Material) -> void:
 	var paper := Mats.of("paper")
