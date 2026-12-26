@@ -863,37 +863,80 @@ static func _feeder_gable(k: Kit, s: float, wood: Material, finish: Material) ->
 static func _seed_tray(k: Kit, finish: Material) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6703
-	var bed := func(u: float, v: float) -> Vector3:
-		var x := (u - 0.5) * 0.364
-		var z := (v - 0.5) * 0.284
-		var pocket := sin(12.0 * u + 3.0 * v) * cos(10.0 * v - 8.0 * u)
-		return Vector3(x, 1.440 + 0.004 * pocket + rng.randf_range(-0.004, 0.004), z)
-	k.tint = Color("b58857")
 	var buf: Kit.Buf = k._bufs[finish]
-	var first := buf.c.size()
-	k.sheet(20, 16, bed, Kit.HERE, finish)
-	for i in range(first, buf.c.size()):
-		buf.c[i] = Color("573522").lerp(Color("e6bb71"), rng.randf())
-	var local := k.frame.affine_inverse()
-	var palette := [Color("382e27"), Color("e3c28a"), Color("865336"), Color("ecaa57"), Color("ba7840")]
-	for i in 52:
-		var u := rng.randf_range(1.3, 18.7)
-		var v := rng.randf_range(1.3, 14.7)
-		for j in 4:
-			var x := u + rng.randf_range(-0.80, 0.80)
-			var z := v + rng.randf_range(-0.80, 0.80)
-			var index := first + floori(x) + floori(z) * 21
-			x -= floorf(x)
-			z -= floorf(z)
-			# Seat each angular kernel in its own triangle on the rippled bed.
-			var third := buf.v[index + 1] if x > z else buf.v[index + 21]
-			var p := local * (buf.v[index] * (1.0 - maxf(x, z)) + buf.v[index + 22] * minf(x, z) + third * absf(x - z))
-			var pose := Kit.put(p.x, p.y + 0.00035, p.z, rng.randf_range(0, 360), 0, 90)
-			k.tint = palette[(i * 7 + j * 3) % palette.size()]
-			var w := rng.randf_range(0.0027, 0.005)
-			var l := rng.randf_range(0.005, 0.009)
-			k.lathe([[0, -l], [w, 0.001], [0, l * 0.8]], pose, finish, 0.0, 3)
+	var first := buf.v.size()
+	# The meal settles between the rails, with shallow hollows where
+	# the birds have fed. Leave the high spots well below the red lip.
+	k.sheet(25, 19, func(u: float, v: float) -> Vector3:
+		var pocket := sin(12.0 * u + 3.0 * v) * cos(10.0 * v - 8.0 * u)
+		var h := 1.445 + 0.002 * pocket + rng.randf_range(-0.0005, 0.0005)
+		return Vector3((u - 0.5) * 0.366, h, (v - 0.5) * 0.286), Kit.HERE, finish)
+	for i in range(first, buf.v.size()):
+		buf.c[i] = Color("986331").lerp(Color("cca061"), rng.randf())
+
+	# A sunflower seed and a smaller grain per patch. Only the exposed
+	# half of each shell needs faces. Its buried rim follows the bed.
+	for row in 16:
+		for pair in 10:
+			var big := rng.randi_range(0, 1)
+			for slot in 2:
+				var large := slot == big
+				var x := (pair * 2 + slot + rng.randf_range(0.12, 0.88)) * 0.0173 - 0.173
+				var z := (row + rng.randf_range(0.07, 0.93)) * 0.016625 - 0.133
+				if Vector2(absf(x) - 0.13, absf(z) - 0.11).length() < 0.025: continue
+				var u := (x / 0.366 + 0.5) * 25.0
+				var v := (z / 0.286 + 0.5) * 19.0
+				var cell := first + floori(u) + floori(v) * 26
+				u -= floorf(u)
+				v -= floorf(v)
+				var a := buf.v[cell]
+				var b := buf.v[cell + 27]
+				var c := buf.v[cell + 1 if u > v else cell + 26]
+				var p := a * (1.0 - maxf(u, v)) + b * minf(u, v) + c * absf(u - v)
+				var up := (buf.n[cell] + buf.n[cell + 27]).normalized()
+				_kernel(buf, p, up, large, rng)
 	k.tint = Color.WHITE
+
+
+## Form a tapered, domed top. The rim sinks into the bed of grain.
+static func _kernel(buf: Kit.Buf, p: Vector3, up: Vector3, large: bool, rng: RandomNumberGenerator) -> void:
+	var along := Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU).slide(up).normalized()
+	var across := along.cross(up)
+	var shell := large and rng.randf() < 0.65
+	var colour := Color("bf8033").lerp(Color("ebc579"), rng.randf())
+	if large: colour = Color("dfad65").lerp(Color("fae3ad"), rng.randf())
+	if shell: colour = Color("241b1a").lerp(Color("624335"), rng.randf())
+	var stripe := rng.randf_range(0.45, 0.88) if shell and rng.randf() < 0.76 else 0.0
+	var length := rng.randf_range(0.0053, 0.0080) if large else rng.randf_range(0.0020, 0.0034)
+	var w := length * (rng.randf_range(0.40, 0.56) if large else 0.83)
+	var height := w * (0.73 if large else 0.90)
+	var cols := 5 if large else 4
+	var rows := 3 if large else 2
+	var start := buf.v.size()
+	for j in rows + 2:
+		var tip := j == 0 or j == rows + 1
+		var t := 2.0 * j / (rows + 1.0) - 1.0
+		var radius := sqrt(1.0 - t * t) * (1.0 - t * 0.36 if large else 1.0)
+		for i in (1 if tip else cols):
+			var angle := 0.0 if tip else PI * (i / (cols - 1.0) - 0.5)
+			var lateral := sin(angle) * radius
+			var arch := cos(angle) * radius
+			var n := (along * t + across * lateral + up * (arch + 0.18)).normalized()
+			var tan := along.slide(n).normalized()
+			var shade := colour.lerp(Color("ddd1a9"), stripe if i == 3 else 0.0)
+			buf.v.append(p + along * (length * t) + across * (w * lateral) + up * (height * arch - 0.00043))
+			buf.n.append(n)
+			buf.t.append(Vector4(tan.x, tan.y, tan.z, 1.0))
+			buf.uv.append(Vector2(t, lateral))
+			buf.c.append(shade.darkened(0.27 * (1.0 - arch)))
+	for i in cols - 1:
+		var edge := start + 1 + i
+		buf.tri.append(Vector3(start, edge, edge + 1))
+		for j in rows - 1:
+			buf.tri.append(Vector3(edge, edge + cols, edge + cols + 1))
+			buf.tri.append(Vector3(edge, edge + cols + 1, edge + 1))
+			edge += cols
+		buf.tri.append(Vector3(edge, buf.v.size() - 1, edge + 1))
 
 
 ## The last strip rolls under the snow into the pitched boards, giving
