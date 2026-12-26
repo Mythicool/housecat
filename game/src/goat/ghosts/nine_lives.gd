@@ -54,7 +54,7 @@ func _ready() -> void:
 
 
 func can() -> bool:
-	return on and stage == NONE and rest <= 0.0 and spares.size() < MOST and World.state == &"playing" and Plan.room_at(World.cat.global_position) != &"outside" and (World.sim == null or not (World.sim as Sim).director.is_on(&"vet"))
+	return on and stage == NONE and rest <= 0.0 and Ghosts.me.mirror.stage == MirrorCat.OFF and spares.size() < MOST and World.state == &"playing" and Plan.room_at(World.cat.global_position) != &"outside" and (World.sim == null or not (World.sim as Sim).director.is_on(&"vet"))
 
 
 func _hit() -> void: if can(): begin()

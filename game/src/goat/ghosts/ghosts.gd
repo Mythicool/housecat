@@ -3,7 +3,8 @@ extends Node3D
 ## Nobody will believe it. What only a cat can know:
 ##   Ghosts.me.walls   fifteen of something in the walls (WallHunt)
 ##   Ghosts.me.lives   nine of them, and a spare cat that lies there (NineLives)
-## In the saved life: the best hunt, the lives that are used, and which words the player has read.
+##   Ghosts.me.mirror  the cat in the mirror of the bathroom, once in a whole life (MirrorCat)
+## In the saved life: the best hunt, the lives that are used, whether the mirror has had its turn, and which words the player has read.
 
 const TEASE := Vector2(200.0, 420.0)          ## seconds between two noises in a wall that nobody has asked for
 const STILL := 3.5               ## seconds that the cat has to be still for it
@@ -12,6 +13,7 @@ static var me: Ghosts
 
 var walls := WallHunt.new()
 var lives := NineLives.new()
+var mirror := MirrorCat.new()
 var best := 0
 var known := {}                  ## words that need not be said again
 var _tease := 100.0
@@ -26,6 +28,7 @@ func _init() -> void:
 func _ready() -> void:
 	add_child(walls)
 	add_child(lives)
+	add_child(mirror)
 	if World.sim: (World.sim as Sim).keepers["ghosts"] = self
 	Bus.spells_end.connect(func(why: StringName) -> void: if why != &"paused": stop())
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": stop())
@@ -38,11 +41,12 @@ func _exit_tree() -> void:
 func stop() -> void:
 	walls.stop()
 	lives.stop()
+	mirror.stop()
 
 
 # --- the saved life ---
 
-func pack() -> Dictionary: return {"best": best, "lives": lives.used, "known": known}
+func pack() -> Dictionary: return {"best": best, "lives": lives.used, "mirror": mirror.over, "known": known}
 
 
 func unpack(d: Dictionary) -> void:
@@ -51,6 +55,7 @@ func unpack(d: Dictionary) -> void:
 	best = int(d.get("best", 0))
 	lives.used = maxi(int(d.get("lives", 0)), 0)
 	lives.rest = 0.0
+	mirror.over = bool(d.get("mirror", false))
 	known = d.get("known", {})
 
 
@@ -106,9 +111,14 @@ func warm_up() -> void:
 		glasses.process_mode = Node.PROCESS_MODE_DISABLED
 		World.stage.add_child(glasses)
 		glasses.global_transform = World.cam.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.15, 0.0, -0.8))
+	var glass := MirrorView.new(World.SEE_CAT)
+	glass.there = 1.0
+	add_child(glass)
+	glass.global_transform = World.cam.global_transform * Transform3D(Basis.IDENTITY, Vector3(-0.4, 0.0, -1.0))
 	for i in 3:
 		walls.signs.show_all(World.cam.global_transform * Vector3(0.0, 0.0, -0.9))
 		await get_tree().process_frame
 	spare.release()
 	if glasses: glasses.queue_free()
+	glass.queue_free()
 	walls.signs.clear()

@@ -1,10 +1,11 @@
 extends CatBench
-## What nobody will believe. Parts: walls pounce robin (things in the walls), lives two eyes (nine lives), save cost, and film filmrobin filmlives with a window
+## What nobody will believe. Parts: walls pounce robin (things in the walls), lives two eyes (nine lives), mirror once (the mirror), save cost, and film filmrobin filmlives filmmirror with a window
 ##   WITH="src/goat/ghosts src/goat/boot.gd src/house/light.gd src/sim/save.gd src/audio tests/t_ghosts.gd" bash tools/hp.sh <<< "g 200 --auto=t_ghosts --mods=core,gen,house,props,cat,human,sim,goat --mind --only=walls,pounce"
 
 var cat: Cat
 var hunt: WallHunt
 var lives: NineLives
+var mirror: MirrorCat
 var tricks := {}                 ## id -> how often
 var words: Array[String] = []    ## of the tricks
 var said: Array[String] = []
@@ -15,6 +16,7 @@ func go() -> void:
 	cat = World.cat as Cat
 	hunt = Ghosts.me.walls
 	lives = Ghosts.me.lives
+	mirror = Ghosts.me.mirror
 	World.set_state(&"playing")
 	(World.sim as Sim).begin_life()
 	Bus.trick.connect(func(id: StringName, w: String, _p: int, _at: Vector3) -> void:
@@ -29,11 +31,13 @@ func go() -> void:
 	World.clock.set_time(14.2)
 	World.clock.running = true
 	await secs(0.5)
-	for part: String in World.arg("only", "walls,pounce,robin,lives,two,eyes,save,cost").split(","):
+	for part: String in World.arg("only", "walls,pounce,robin,lives,two,eyes,mirror,once,save,cost").split(","):
 		Ghosts.me.stop()
 		hunt.rest = 0.0
 		lives.rest = 0.0
 		lives.on = part in ["lives", "two", "eyes", "save", "cost", "filmlives"]
+		mirror.on = part in ["mirror", "once", "save", "cost", "filmmirror"]
+		mirror.over = false
 		tricks.clear()
 		words.clear()
 		said.clear()
@@ -447,10 +451,111 @@ func _eyes() -> void:
 	lives.stop()
 
 
+# =====================================================================  the mirror
+
+## On the counter of the bathroom, in the evening light. x: metres along the wall from the middle of the basin.
+func at_the_mirror(x := -0.12) -> void:
+	World.clock.set_time(18.5)
+	await stand(BathParts.BASIN * Vector3(x, 0.86, 0.43), -PI * 0.5)
+	World.cam.pitch = 0.05
+
+
+func until_mirror(stage: int, seconds := 7.0) -> bool: return await until(func() -> bool: return mirror.stage == stage, seconds)
+
+
+func jump_down() -> void: await stand(Vector3(1.55, 0.0, -3.2), 0.0)
+
+
+static func hips(of: CatBody) -> Vector3: return (of.skel.global_transform * of.skel.get_bone_global_pose(0)).origin
+
+
+func is_as_before(guide: Callable) -> bool:
+	await wait(2)
+	var views := mirror.get_children().filter(func(n: Node) -> bool: return n is MirrorView and not n.is_queued_for_deletion())
+	return mirror.stage == MirrorCat.OFF and mirror.view == null and mirror.other == null and views.is_empty() and World.cam.cull_mask & MirrorCat.LAYER != 0 and (World.cam as CatCamera).guide == guide and cat.attention == null and cat.wanted_look("puff") < 0.0
+
+
+func _mirror() -> void:
+	var guide := (World.cam as CatCamera).guide
+	await at_the_mirror()
+	expect(await until_mirror(MirrorCat.SAME, 12.0), "a cat that is still before the mirror sees one")
+	if mirror.view == null: return
+	await secs(1.3)
+	var me := cat.get_meta("body") as CatBody
+	var other := mirror.other
+	expect(other.at.distance_to(cat.global_position) < 0.03 and hips(other.body).distance_to(hips(me)) < 0.02, "it does what Smokey does, at the place of Smokey")
+	expect(World.cam.cull_mask & MirrorCat.LAYER == 0 and mirror.view._cam.cull_mask & World.SEE_CAT == 0, "only the mirror shows it, and nobody else")
+	await wait(2)
+	var worst := 0.0
+	var glass := MirrorView.GLASS
+	for p: Vector3 in [cat.global_position, me.skel.global_transform * me.skel.get_bone_global_pose(me.skel.find_bone("head")).origin, BathParts.TUB + Vector3(0, 0.6, 0.0), Vector3(0.4, 1.4, -4.2)]:
+		var dot := mirror.view._cam.unproject_position(p) / Vector2(mirror.view._view.size)
+		var shown := Vector2(glass.position.x + (1.0 - dot.x) * glass.size.x, glass.end.y - dot.y * glass.size.y)
+		worst = maxf(worst, shown.distance_to(MirrorView.on_glass(MirrorView.inside(World.cam.global_position), MirrorView.inside(p) + Vector3.UP * mirror.view.low)))
+	expect(worst < 0.01, "everything is where a mirror shows it, %.1f mm off" % (worst * 1000.0))
+	expect(await until_mirror(MirrorCat.LATE) and mirror.over, "then something is wrong")
+	await secs(1.2)
+	expect(absf(mirror._now - float(mirror._film[0][0]) - MirrorCat.LAG) < 0.06, "it is %.2f s late" % (mirror._now - float(mirror._film[0][0])))
+	expect(await until_mirror(MirrorCat.PUFF), "and then too early:")
+	await secs(0.4)
+	expect(other.body.puff > 0.4 and me.puff < 0.25, "it puffs up first, %.2f, Smokey %.2f" % [other.body.puff, me.puff])
+	await secs(0.55)
+	expect(me.puff > 0.3, "then Smokey does, %.2f" % me.puff)
+	await until_mirror(MirrorCat.WASHES)
+	await secs(1.3)
+	expect(other.cat.pose == &"groom", "it washes a paw")
+	expect(await until_mirror(MirrorCat.LEAVES) and tricks.get(&"mirror", 0) == 1, "and has seen enough: %s" % [words])
+	expect(await until_mirror(MirrorCat.EMPTY) and not other.body.visible and other.at.distance_to(cat.global_position) > 0.3, "it is out of the picture, %.2f m from Smokey" % other.at.distance_to(cat.global_position))
+	expect(await until_mirror(MirrorCat.AGAIN) and other.body.visible, "a second later it is back")
+	await secs(0.3)
+	expect(hips(other.body).distance_to(hips(me)) < 0.02 and thoughts.any(func(t: String) -> bool: return t.contains("NOTHING")), "as if nothing had happened: %s" % [thoughts.slice(-1)])
+	await until_mirror(MirrorCat.OFF, 9.0)
+	expect(await is_as_before(guide) and SecondCat._pool.has(other) and tricks.mirror == 1, "nothing is left of it")
+
+
+func _once() -> void:
+	var guide := (World.cam as CatCamera).guide
+	mirror.over = true
+	await at_the_mirror()
+	await secs(12.0)
+	expect(mirror.stage == MirrorCat.OFF, "never again")
+	mirror.over = false
+	await jump_down()
+	await at_the_mirror(0.2)
+	expect(await until_mirror(MirrorCat.SAME, 12.0), "in another life once more")
+	await secs(0.5)
+	await jump_down()
+	expect(await until_mirror(MirrorCat.OFF, 3.0) and await is_as_before(guide) and not mirror.over, "who jumps down before anything is wrong may come back")
+	await at_the_mirror()
+	expect(await until_mirror(MirrorCat.LATE, 14.0), "then it begins again")
+	await secs(0.5)
+	await jump_down()
+	expect(await until_mirror(MirrorCat.OFF, 3.0) and await is_as_before(guide) and mirror.over, "who leaves later has had it")
+	mirror.over = false
+	await stand(BathParts.BASIN * Vector3(-0.12, 0.86, 0.43), PI * 0.5)
+	await secs(5.0)
+	expect(mirror.stage == MirrorCat.OFF, "whoever turns the back on it sees nothing")
+
+
 # =====================================================================  the saved life
+## Ends everything the way the game does.
+func end_by(why: String) -> void:
+	var sim := World.sim as Sim
+	match why:
+		"paused", "title":
+			World.set_state(StringName(why))
+			await wait(5)
+			World.set_state(&"playing")
+		"save": sim._unpack(JSON.parse_string(JSON.stringify(sim._pack())))
+		"carried":
+			robin().hands.lift_cat()
+			await ticks(4)
+			robin().hands.free_cat()
+		_: Bus.spells_end.emit(StringName(why))
+	await ticks(6)
+
 
 func _save() -> void:
-	var sim := World.sim as Sim
 	var w := bare(&"hall", 1.4)
 	for why: String in ["paused", "save", "sleep", "carried", "bath_day", "title"]:
 		await before(w[0], w[1], 1.0)
@@ -460,23 +565,11 @@ func _save() -> void:
 		WallRobin.light([&"ceiling_office", &"floor_lamp"], cat.global_position)
 		hunt._catch(hunt.things[0], cat)
 		await ticks(3)
-		match why:
-			"paused":
-				World.set_state(&"paused")
-				await wait(5)
-				World.set_state(&"playing")
-				await ticks(3)
-				expect(hunt.on and hunt.count == 1, "a pause only stops the clock")
-				hunt.stop()
-			"save": sim._unpack(JSON.parse_string(JSON.stringify(sim._pack())))
-			"title":
-				World.set_state(&"title")
-				await wait(3)
-				World.set_state(&"playing")
-			"carried": robin().hands.lift_cat()
-			_: Bus.spells_end.emit(StringName(why))
-		await ticks(4)
-		if why == "carried": robin().hands.free_cat()
+		await end_by(why)
+		if why == "paused":
+			expect(hunt.on and hunt.count == 1, "a pause only stops the clock")
+			hunt.stop()
+			await ticks(4)
 		expect(not hunt.on and hunt.things.is_empty() and cat.attention == null and World.light._kept.is_empty() and not World.light.is_on(&"ceiling_office"), "%s: nothing is left of it" % why)
 	for why: String in ["paused", "save", "sleep", "carried", "title"]:
 		cat.stunt.rise()
@@ -487,32 +580,36 @@ func _save() -> void:
 		else: expect(await until_changed(), "a spare cat, then %s" % why)
 		LifeRobin.take_glasses()
 		await ticks(6)
-		match why:
-			"paused":
-				World.set_state(&"paused")
-				await wait(5)
-				World.set_state(&"playing")
-				expect(lives.spares.size() == 1, "a pause takes nobody away")
-				await secs(1.5)
-				lives.stop()
-			"save": sim._unpack(JSON.parse_string(JSON.stringify(sim._pack())))
-			"title":
-				World.set_state(&"title")
-				await wait(3)
-				World.set_state(&"playing")
-			"carried": robin().hands.lift_cat()
-			_: Bus.spells_end.emit(StringName(why))
-		await ticks(6)
-		if why == "carried": robin().hands.free_cat()
+		await end_by(why)
+		if why == "paused":
+			expect(lives.spares.size() == 1, "a pause takes nobody away")
+			await secs(1.5)
+			lives.stop()
 		await wait(3)
 		expect(lives.stage == NineLives.NONE and lives.spares.is_empty() and not cat.locked and not cat.driver.is_valid() and not robin().sees_nothing and robin().body.glasses, "%s: nobody else is there" % why)
+	cat.stunt.rise()
+	var guide := (World.cam as CatCamera).guide
+	for p: Array in [["save", MirrorCat.SAME], ["sleep", MirrorCat.LATE], ["save", MirrorCat.PUFF], ["carried", MirrorCat.WASHES], ["title", MirrorCat.LEAVES], ["save", MirrorCat.EMPTY], ["sleep", MirrorCat.AGAIN]]:
+		mirror.over = false
+		await jump_down()
+		await at_the_mirror()
+		var there := await until_mirror(p[1], 26.0)
+		await ticks(5)
+		await end_by(p[0])
+		var before_it: bool = p[1] == MirrorCat.SAME
+		mirror.on = false                        # it would begin again at once
+		expect(there and mirror.over != before_it and await is_as_before(guide), "%s in part %d of the mirror: an ordinary mirror" % p)
+		mirror.stop()
+		mirror.on = true
+	World.clock.set_time(14.2)
+	mirror.over = true
 	lives.used = 4
 	Ghosts.me.best = 7
 	var kept: Dictionary = JSON.parse_string(JSON.stringify(Ghosts.me.pack()))
 	Ghosts.me.unpack({})
-	expect(Ghosts.me.best == 0 and lives.used == 0, "a new life knows nothing")
+	expect(Ghosts.me.best == 0 and lives.used == 0 and not mirror.over, "a new life knows nothing")
 	Ghosts.me.unpack(kept)
-	expect(Ghosts.me.best == 7 and lives.used == 4, "the best hunt is kept, and the lives that are used")
+	expect(Ghosts.me.best == 7 and lives.used == 4 and mirror.over, "the best hunt is kept, the lives that are used, and that the mirror has had its turn")
 	expect(Save.fault(JSON.parse_string(JSON.stringify(Ghosts.me.pack())), Save.MORE.ghosts) == "", "and fits the form of the saved life")
 
 
@@ -559,6 +656,21 @@ func _cost() -> void:
 		n += 1
 	expect(sum / 1000.0 / n < 1.5, "the other cat %.3f ms in a picture" % (sum / 1000.0 / n))
 	lives.stop()
+	cat.stunt.rise()
+	await stand(Vector3(HIGH.x, 0.0, HIGH.z))
+	await wait(3)
+	var idle := mirror.cost_usec
+	await at_the_mirror()
+	await until_mirror(MirrorCat.SAME, 12.0)
+	var begins := mirror.cost_usec
+	sum = 0
+	n = 0
+	while mirror.stage in [MirrorCat.SAME, MirrorCat.LATE, MirrorCat.PUFF, MirrorCat.WASHES]:
+		await get_tree().process_frame
+		sum += mirror.cost_usec + mirror.other.cost_usec if mirror.other else 0
+		n += 1
+	expect(n > 100 and idle < 30 and begins < 14000 and sum / 1000.0 / maxi(n, 1) < 1.0, "the mirror: %.3f ms when nobody is there, %.2f ms to begin, then %.3f ms in a picture" % [idle / 1000.0, begins / 1000.0, sum / 1000.0 / maxi(n, 1)])
+	mirror.stop()
 
 
 # =====================================================================  to look at (needs a window)
@@ -645,3 +757,8 @@ func _filmlives() -> void:
 	await secs(1.2)
 	var head := robin().motion.head_at()
 	await film.series("g13_glasses", 16, 46, [head - robin().global_basis.z * 1.5 + robin().global_basis.x * 0.5 + Vector3.DOWN * 0.2, head + Vector3.DOWN * 0.2, 46.0])
+
+
+func _filmmirror() -> void:
+	await at_the_mirror()
+	if await until_mirror(MirrorCat.SAME, 12.0): await CatFilm.new(self).series("g13_mirror", 20, 34)
