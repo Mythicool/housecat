@@ -88,7 +88,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"bell": _bell(k, s, m)
 		&"detergent_bottle": _detergent_bottle(k, s, m)
 		&"spray_bottle": _spray_bottle(k, s, m)
-		&"brush": _brush(k, s, m)
+		&"brush": _brush(k, s, c)
 		_:
 			return false
 	fitted.append_to(target, s)
@@ -250,30 +250,247 @@ static func _bell(k: Kit, s: Vector3, m: Material) -> void:
 	k.lathe([[0, 0.54], [0.09, 0.54], [0.12, 0.91], [0.09, 1], [0, 1]], _at(s), m, 0.0, 12)
 	k.sphere(Vector3(0.09, 0.06, 0.09), _at(s, 0, 0.07, 0), brass, 8)
 
+## Keep the support rings, rear panel corners and upper lands sampled by
+## PropLooks._hull. Step the label well inwards between the heel and shoulder.
+static func _laundry_body(k: Kit, s: Vector3, m: Material, product: int) -> void:
+	var spray := product == 1
+	var foot := 0.43 if spray else 0.45
+	var heel := 0.07 if spray else 0.08
+	var shoulder := 0.54 if spray else 0.63
+	var top := 0.489 if spray else (0.531 if product == 2 else 0.517)
+	k.lathe([[0, 0.012], [foot - 0.084, 0.012], [foot - 0.054, 0], [foot, 0],
+		[0.50, heel], [0.498, heel + 0.01], [0.487, heel + 0.022], [0.487, top]],
+		_at(s), m, 0.0, 20)
+	# A flat moulded panel on the rear, bedded into the wall. Staggered
+	# lines of directions and the short bars of the batch mark.
+	var y := 0.35 if spray else 0.40
+	# Roll into the cylindrical wall on all four sides of the panel.
+	var panel: Array[Vector2] = [
+		Vector2(-0.38, -0.264), Vector2(-0.348, -0.373), Vector2(-0.275, -0.5015),
+		Vector2(-0.244, -0.5015), Vector2(0.244, -0.5015), Vector2(0.275, -0.5015),
+		Vector2(0.348, -0.373), Vector2(0.38, -0.264)]
+	var rolls: Array[Vector3] = [
+		Vector3(-0.215, 0.68, 0.80), Vector3(-0.174, 0.9, 0.958),
+		Vector3(-0.14, 1, 1), Vector3(-0.13, 1, 1), Vector3(0.13, 1, 1),
+		Vector3(0.14, 1, 1), Vector3(0.157, 0.934, 0.965),
+		Vector3(0.187, 0.58, 0.88), Vector3(0.216, 0.14, 0.70)]
+	k.sheet(panel.size() - 1, rolls.size() - 1, func(u: float, v: float) -> Vector3:
+		var p := panel[roundi(u * (panel.size() - 1))]
+		var q := rolls[roundi(v * (rolls.size() - 1))]
+		return Vector3(p.x * q.y, y + q.x, p.y * q.z) * s,
+		Kit.HERE, m, Vector2(s.x, s.y * 0.4))
+	k.tint = Color("e8e2ca")
+	_box(k, s, Vector3(0.492, 0.26, 0.0015), Vector3(0, y, -0.502), m)
+	k.tint = Color("46554e")
+	for i in 5:
+		var width := 0.30 + 0.08 * cos(i * 1.7)
+		_box(k, s, Vector3(width, 0.006, 0.003), Vector3(0.201 - width * 0.5, y + 0.094 - 0.024 * i, -0.5035), m)
+	for i in 13:
+		_box(k, s, Vector3(0.007 + 0.0038 * (i % 3), 0.048, 0.003),
+			Vector3(0.196 - i * 0.020, y - 0.068, -0.5035), m)
+	k.tint = Color.WHITE
+	# The left side draws in around the handle on the jugs. The opposite
+	# shoulder and front still sit on the original 20-sided section.
+	if spray:
+		k.lathe([[0.487, top], [0.49, 0.505], [0.50, 0.515], [0.50, shoulder]],
+			_at(s), m, 0.0, 20)
+	else:
+		# Height, left and right radii, depth.
+		var rings: Array[Vector4] = [
+			Vector4(top, 0.487, 0.487, 0.487), Vector4(0.541, 0.488, 0.496, 0.496),
+			Vector4(0.55, 0.448, 0.499, 0.499), Vector4(0.572, 0.251, 0.499, 0.499),
+			Vector4(0.599, 0.123, 0.50, 0.50), Vector4(shoulder, 0.087, 0.50, 0.50),
+			Vector4(0.705, 0.064, 0.433, 0.422), Vector4(0.765, 0.085, 0.362, 0.334),
+			Vector4(0.802, 0.133, 0.303, 0.275), Vector4(0.825, 0.202, 0.235, 0.226),
+			Vector4(0.844, 0.214, 0.214, 0.214)]
+		k.sheet(20, rings.size() - 1, func(u: float, v: float) -> Vector3:
+			var q := rings[roundi(v * (rings.size() - 1))]
+			var d := Vector2.from_angle(u * TAU)
+			return Vector3(d.x * (q.y if d.x < 0 else q.z), q.x, d.y * q.w) * s,
+			Kit.HERE, m, Vector2(PI * s.x, 0.4 * s.y))
+	var bottom := 0.147 if spray else (0.108 if product == 2 else 0.121)
+	_laundry_label(k, s, bottom, 0.442 if spray else top - 0.008, product)
+
+
+## Each strip matches one facet of the wall. Setting shift off keeps (0,0)
+## at the upper left on all three products, looking from the room (+Z).
+static func _laundry_label(k: Kit, s: Vector3, low: float, high: float, product: int) -> void:
+	var print_mat := ShaderMaterial.new()
+	print_mat.shader = preload("res://shaders/house/laundry_label.gdshader")
+	print_mat.set_shader_parameter("product", product)
+	var was := k.shift
+	k.shift = false
+	# Ease the corners in the two end strips, keeping the ink undistorted.
+	var f := func(u: float, v: float) -> Vector3:
+		var a := (u - 0.5) * TAU * 0.3
+		var cut := 0.024 if u == 0.0 or u == 1.0 else 0.0
+		var y := lerpf(high, low, lerpf(cut, 1.0 - cut, v))
+		return Vector3(s.x * 0.490 * sin(a), s.y * y, s.z * 0.490 * cos(a))
+	k.sheet(6, 1, f, Kit.HERE, print_mat)
+	k.shift = was
+
+
 static func _detergent_bottle(k: Kit, s: Vector3, m: Material) -> void:
-	k.lathe([[0, 0], [0.45, 0], [0.5, 0.08], [0.5, 0.63], [0.31, 0.82], [0.22, 0.87], [0, 0.87]], _at(s), m, 0.0, 20)
-	k.tint = Color(0.32, 0.38, 0.22)
-	k.lathe([[0, 0.84], [0.25, 0.84], [0.25, 1], [0, 1]], _at(s), m, 0.0, 16)
-	for i in 12:
-		var a := TAU * i / 12.0
-		_box(k, s, Vector3(0.018, 0.10, 0.018), Vector3(cos(a) * 0.25, 0.92, sin(a) * 0.25), m)
-	_label(k, s, 0.40, -0.50, m)
+	var large := s.y > 0.26
+	_laundry_body(k, s, m, 2 if large else 0)
+	# A hollow loop from the left shoulder to the neck. Broaden the feet
+	# where the handhold joins, with shallow finger scallops on the inside.
+	var rings: Array[Vector4] = [
+		Vector4(-0.333, 0.48, 0.114, 0.151), Vector4(-0.348, 0.542, 0.135, 0.165),
+		Vector4(-0.382, 0.576, 0.113, 0.141), Vector4(-0.406, 0.601, 0.094, 0.121),
+		Vector4(-0.418, 0.63, 0.082, 0.107), Vector4(-0.397, 0.657, 0.078, 0.11),
+		Vector4(-0.383, 0.684, 0.084, 0.105), Vector4(-0.363, 0.712, 0.077, 0.111),
+		Vector4(-0.348, 0.739, 0.081, 0.108), Vector4(-0.33, 0.77, 0.078, 0.109),
+		Vector4(-0.301, 0.803, 0.088, 0.114), Vector4(-0.265, 0.825, 0.092, 0.13),
+		Vector4(-0.203, 0.836, 0.076, 0.143), Vector4(-0.098, 0.832, 0.002, 0.159)]
+	k.sheet(10, rings.size() - 1, func(u: float, v: float) -> Vector3:
+		var i := roundi(v * (rings.size() - 1))
+		var p := rings[i]
+		var d := Vector2.from_angle(TAU * u)
+		var bend := clampf((i - 9) / 4.0, 0.0, 1.0) * 0.026
+		return Vector3(p.x + d.x * p.z, p.y - bend * d.x, p.w * d.y) * s,
+		Kit.HERE, m, Vector2(s.x * 0.6, s.y * 0.41))
+	# Retaining bead, tamper band and measuring cap with rolled top.
+	k.lathe([[0.214, 0.841], [0.233, 0.845], [0.234, 0.852], [0.202, 0.855],
+		[0.202, 0.885]], _at(s), m, 0.0, 20)
+	var gloss := Mats.of("gloss")
+	var green := Color("415841") if large else Color("637343")
+	k.tint = green.darkened(0.22)
+	k.lathe([[0.196, 0.857], [0.231, 0.859], [0.236, 0.872], [0.227, 0.873],
+		[0.227, 0.879]], _at(s), gloss, 0.0, 16)
+	k.tint = green
+	k.lathe([[0.219, 0.877], [0.248, 0.878], [0.248, 0.889], [0.237, 0.895],
+		[0.237, 0.975], [0.25, 0.987], [0.25, 1], [0.221, 1],
+		[0.203, 0.994], [0, 0.994]], _at(s), gloss, 0.0, 16)
+	k.tint = green.lightened(0.055)
+	for i in 24:
+		var a := i * TAU / 24
+		k.box(Vector3(0.023, 0.078, 0.021), _at(s, sin(a) * 0.236, 0.934, cos(a) * 0.236)
+			* Kit.put(0, 0, 0, rad_to_deg(a)), gloss, 0)
+	k.tint = Color("e2ce98")
+	k.lathe([[0.249, 0.882], [0.249, 0.887]], _at(s), gloss, 0.0, 16)
+
 
 static func _spray_bottle(k: Kit, s: Vector3, m: Material) -> void:
-	k.lathe([[0, 0], [0.43, 0], [0.5, 0.07], [0.5, 0.54], [0.20, 0.74], [0.17, 0.82], [0, 0.82]], _at(s), m, 0.0, 20)
-	k.tint = Color(0.88, 0.87, 0.78)
-	_box(k, s, Vector3(0.36, 0.12, 0.40), Vector3(0, 0.85, 0), m)
-	_box(k, s, Vector3(0.30, 0.10, 0.65), Vector3(0, 0.95, -0.15), m)
-	k.tube([Vector3(0, 0.91, -0.28), Vector3(0, 0.81, -0.37), Vector3(0, 0.75, -0.29)], 0.035, _at(s), m, false, 0, 5)
-	k.tint = Color(0.1, 0.11, 0.1)
-	_box(k, s, Vector3(0.10, 0.035, 0.01), Vector3(0, 0.95, -0.48), m)
-	_label(k, s, 0.35, -0.50, m)
+	_laundry_body(k, s, m, 1)
+	# Sweep the neck back under the palm. The pump faces the room without
+	# moving the four corners of its cover, or the bottle's supporting feet.
+	var rings: Array[Vector4] = [
+		Vector4(0.54, 0.50, 0.50, 0), Vector4(0.557, 0.478, 0.47, -0.022),
+		Vector4(0.583, 0.413, 0.412, -0.067), Vector4(0.612, 0.305, 0.305, -0.135),
+		Vector4(0.639, 0.229, 0.242, -0.18), Vector4(0.671, 0.188, 0.192, -0.196),
+		Vector4(0.73, 0.172, 0.167, -0.19), Vector4(0.765, 0.184, 0.176, -0.18),
+		Vector4(0.784, 0.199, 0.182, -0.18)]
+	k.sheet(20, rings.size() - 1, func(u: float, v: float) -> Vector3:
+		var q := rings[roundi(v * (rings.size() - 1))]
+		var d := Vector2.from_angle(TAU * u)
+		return Vector3(d.x * q.y, q.x, d.y * q.z + q.w) * s,
+		Kit.HERE, m, Vector2(s.x * PI, 0.3 * s.y))
+	var gloss := Mats.of("gloss")
+	var ivory := Color("e2dfcd")
+	var jade := Color("285458")
+	var accent := Color("c98248")
+	var neck := _at(s, 0, 0, -0.18)
+	k.tint = jade
+	k.lathe([[0.19, 0.771], [0.213, 0.774], [0.213, 0.781], [0.194, 0.784],
+		[0.194, 0.80]], neck, gloss, 0, 16)
+	k.tint = ivory
+	k.lathe([[0.182, 0.786], [0.223, 0.788], [0.224, 0.838],
+		[0.202, 0.844], [0.147, 0.844], [0.147, 0.878]], neck, gloss, 0, 16)
+	for i in 16:
+		var a := i * TAU / 16.0
+		k.box(Vector3(0.025, 0.039, 0.021), neck * Kit.put(0, 0, 0, rad_to_deg(a))
+			* Kit.put(0, 0.813, 0.222), gloss, 0)
+	# Curved trigger and piston beneath the overhanging head. Profile in Z,Y.
+	var side := _at(s) * Kit.put(0, 0, 0, -90)
+	k.tint = jade
+	k.extrude([[-0.296, 0.854], [-0.048, 0.854], [0.009, 0.879], [0.038, 0.929],
+		[-0.343, 0.935]], 0.267, side, gloss, 0.011)
+	k.tint = ivory
+	k.extrude([[-0.459, 0.949], [-0.385, 0.926], [-0.288, 0.897], [0.049, 0.89],
+		[0.093, 0.922], [0.101, 0.996], [-0.467, 0.996]], 0.292, side, gloss, 0.007)
+	_box(k, s, Vector3(0.30, 0.011, 0.65), Vector3(0, 0.9945, -0.15), gloss)
+	k.tint = jade
+	k.extrude([[0.007, 0.913], [0.123, 0.913], [0.188, 0.858],
+		[0.225, 0.812], [0.274, 0.779], [0.325, 0.761], [0.319, 0.746],
+		[0.289, 0.743], [0.221, 0.762], [0.174, 0.785], [0.112, 0.838],
+		[0.056, 0.862]], 0.166, side, gloss, 0.009)
+	k.tint = accent
+	k.extrude([[0.189, 0.86], [0.227, 0.813], [0.273, 0.781], [0.317, 0.765],
+		[0.294, 0.768], [0.253, 0.785], [0.215, 0.812]], 0.133, side, gloss, 0.002)
+	k.tint = ivory
+	k.lathe([[0.053, 0], [0.053, 0.225], [0, 0.225]],
+		_at(s, 0, 0.862, -0.105) * Kit.put(0, 0, 0, 0, 90)
+		* Transform3D(Basis.from_scale(Vector3(1, 1, s.x / s.y)), Vector3.ZERO), gloss, 0, 10)
+	for direction: float in [-1.0, 1.0]:
+		k.tint = jade
+		var pivot := Kit.put(direction * 0.141 * s.x, 0.913 * s.y, 0.034 * s.z, 0, 0, -90 * direction)
+		k.lathe([[0.0036, 0], [0.0036, 0.00067], [0.003, 0.0011], [0, 0.0011]], pivot, gloss, 0, 12)
+		k.tint = ivory
+		k.lathe([[0.00164, 0.0011], [0, 0.0011]], pivot.translated(Vector3.RIGHT * 0.0001 * direction), gloss, 0, 10)
+	# Quarter-turn nozzle with a ribbed ring and recessed spray orifice.
+	var nozzle := Kit.put(0, 0.947 * s.y, 0, 0, 90)
+	nozzle.basis = nozzle.basis.scaled_local(Vector3(s.x, s.z, s.x))
+	k.tint = jade
+	k.lathe([[0.101, 0.057], [0.116, 0.102], [0.107, 0.111], [0.105, 0.205],
+		[0.093, 0.213], [0.073, 0.213], [0.070, 0.197], [0, 0.197]], nozzle, gloss, 0, 16)
+	for i in 8:
+		k.box(Vector3(0.024, 0.073, 0.018), nozzle * Kit.put(0, 0, 0, i * 45.0)
+			* Kit.put(0, 0.159, 0.105), gloss, 0)
+	k.tint = accent
+	k.lathe([[0.067, 0.196], [0.060, 0.207], [0.028, 0.207], [0.023, 0.210],
+		[0.011, 0.210], [0.010, 0.203]], nozzle, gloss, 0, 12)
+	k.tint = Color("172529")
+	k.lathe([[0.014, 0.202], [0, 0.202]], nozzle, gloss, 0, 8)
 
-static func _brush(k: Kit, s: Vector3, m: Material) -> void:
-	k.slab(Vector3(1, 0.32, 1), 0.15, _at(s, 0, 0.84, 0), m, 0.02)
-	var bristle := Mats.of("rubber")
-	k.tint = Color(0.72, 0.62, 0.44)
-	for i in 45:
-		var x := (i % 9 - 4) * 0.10
-		var z := (i / 9 - 2) * 0.18
-		k.tube([Vector3(x, 0, z), Vector3(x, 0.69, z)], 0.028, _at(s), bristle, false, 0, 4)
+
+static func _brush(k: Kit, s: Vector3, c: Color) -> void:
+	# Pinched sides on a pair of rounded oak facings. Narrower waist and
+	# recessed band leave a grip on the edges even with soapy hands.
+	var wood := Mats.of("oak", Color.WHITE, 0.38)
+	var fibre := Mats.of("rubber")
+	var contour := Kit.round_rect(s.x, s.z, s.z * 0.42, 5)
+	for i in contour.size():
+		var q: Vector2 = contour[i]
+		q.y *= 1.0 - 0.12 * exp(-24.0 * q.x * q.x / (s.x * s.x))
+		contour[i] = q
+	# Insert the hollow of the grip in the long, straight portions too.
+	for edge in [17, 5]:
+		var a: Vector2 = contour[edge]
+		var b: Vector2 = contour[edge + 1]
+		for j in range(5, 0, -1):
+			var q := a.lerp(b, j / 6.0)
+			q.y = signf(q.y) * s.z * 0.5 * (1.0 - 0.12 * exp(-24.0 * q.x * q.x / (s.x * s.x)))
+			contour.insert(edge + 1, q)
+	var face := Kit.put(0, s.y * 0.622, 0, 0, -90)
+	k.tint = c.lerp(Color.WHITE, 0.65)
+	k.extrude(contour, s.y * 0.164, face, wood, s.y * 0.046)
+	face.origin.y = s.y * 0.731
+	face.basis = face.basis.scaled_local(Vector3(0.954, 0.896, 1.0))
+	k.tint = Color("384e43")
+	k.extrude(contour, s.y * 0.085, face, fibre, s.y * 0.021)
+	k.tint = c.lerp(Color.WHITE, 0.865)
+	k.extrude(contour, s.y * 0.24, Kit.put(0, s.y * 0.88, 0, 0, -90), wood, s.y * 0.099)
+	# Each dark socket carries a core and six finer sprays of tampico. The outer
+	# ones splay outward, with occasional short fibres among the cut ends.
+	for row in 5:
+		for col in 9:
+			var x := (col - 4) * 0.093
+			var z := (row - 2) * 0.155
+			var root := Vector3(x, 0.54, z) * s
+			var phase := 2.41 * (row * 9 + col)
+			var r := s.z * 0.062
+			k.tint = Color("573b26")
+			k.lathe([[0, -0.00019], [r, -0.0001], [r * 1.04, 0.0001]],
+				root, fibre, 0.0, 7)
+			for j in 7:
+				var angle := phase + j * TAU / 6.0
+				var d := Vector3(cos(angle), 0, sin(angle)) if j < 6 else Vector3.ZERO
+				var root_xz := root + d * (r * 0.57)
+				var tip := s * Vector3(x * 1.083, 0, z * 1.18) + d * (r * (0.83 + 0.087 * cos(phase - j)))
+				tip.y = 0.0 if j % 3 == 0 else s.y * 0.021 * (1.0 + sin(2.14 * j + phase))
+				var width := r * (0.326 + 0.037 * sin(angle))
+				var tuft := Transform3D(Basis(Vector3.RIGHT * width, root_xz - tip,
+					Vector3.BACK * width), tip)
+				k.tint = Color("cda365").lerp(Color("ebe0b6"), 0.47 + 0.42 * cos(angle + 0.7 * phase))
+				k.lathe([[0, 0], [1, 0.009], [0.84, 1.008]], tuft, fibre, 0, 3)

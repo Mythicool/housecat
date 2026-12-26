@@ -14,9 +14,20 @@ static func grow(k: Kit, plant: String, s: float, o: Dictionary) -> void:
 	var y := s * 1.55
 	k.lathe([[0.0, s * 0.35], [s * 0.60, s * 0.36], [s * 0.86, y - 0.004], [s * 0.70, y + 0.002], [0.0, y + 0.004]], Kit.HERE, _m(k, "soil"), 0.0, 20)
 	if plant.contains("cactus"): _cactus(k, s, y, r)
-	elif plant.contains("succulent"): _rosette(k, s, y, r)
-	elif plant.contains("ivy") or plant.contains("pothos"): _trail(k, s, y, r, o)
-	elif plant.contains("fern"): _fern(k, y, r, float(o.get("spread", s * 3.4)), float(o.get("height", s * 5.0)) - y)
+	elif plant.contains("succulent") or plant == "aloe":
+		_rosette(k, s, y, r, plant == "aloe")
+	elif plant.contains("ivy") or plant.contains("pothos"):
+		_trail(k, s, y, r, plant.contains("pothos"))
+	elif plant.contains("fern"):
+		var spread := float(o.get("spread", s * 3.4))
+		var height := float(o.get("height", s * 5.0))
+		# A shattered pot supplies these two fallback dimensions even
+		# when the original shelf fern grew to the scale of its pot.
+		var shelf := (plant == "small fern" and is_equal_approx(s, 0.032)) or (plant == "fern" and is_equal_approx(s, 0.060))
+		if shelf and is_equal_approx(spread, 0.15) and is_equal_approx(height, 0.25):
+			spread = s * 3.4
+			height = s * 5.0
+		_fern(k, s, y, r, spread, height - y)
 	elif plant in ["basil", "chives", "parsley"]: _herb(k, plant, s, y, r)
 	else: _grass(k, s, y, r)
 	k.tint = Color.WHITE
@@ -112,44 +123,206 @@ static func _leaf(k: Kit, at: Transform3D, long: float, wide: float, droop: floa
 		return Vector3(side * w, absf(side) * w * 0.28 - droop * v * v * long, -v * long), at, _m(k, mat, color), Vector2(wide, long))
 
 
-static func _rosette(k: Kit, s: float, y: float, r: RandomNumberGenerator) -> void:
-	for ring in 4:
-		var n: int = [9, 8, 6, 4][ring]
-		for i in n:
-			var a := 360.0 * i / n + ring * 23.0
-			var tilt := [12.0, 32.0, 52.0, 72.0][ring] as float
-			_leaf(k, Kit.put(0, y + 0.004 + ring * s * 0.13, 0, a + r.randf_range(-5, 5)) * Kit.put(0, 0, -s * 0.06, 0, tilt), s * (0.95 - ring * 0.16), s * 0.42, -0.25, Color(0.60 + ring * 0.05, 0.86, 0.72))
+# A single material per plant, with each species identified in the
+# vertex alpha. Both faces of a fleshy blade use the same 0..1 UVs.
+static var _indoor: ShaderMaterial
 
 
-static func _trail(k: Kit, s: float, y: float, r: RandomNumberGenerator, o: Dictionary) -> void:
+static func _houseplant() -> ShaderMaterial:
+	if not _indoor:
+		_indoor = ShaderMaterial.new()
+		_indoor.shader = preload("res://shaders/house/houseplant.gdshader")
+	return _indoor
+
+
+static func _rosette(k: Kit, s: float, y: float, r: RandomNumberGenerator, aloe: bool) -> void:
+	var green := _houseplant()
+	var shift := k.shift
+	k.shift = false
+	var count := 16 if aloe else 24
+	var phase := r.randf_range(0.0, TAU)
+	# A short central stem supports the inner leaves well above the soil.
+	k.tint = Color(Color("567641"), 0.05)
+	k.lathe([[s * 0.18, y], [s * 0.134, y + s * 0.23], [s * 0.080, y + s * 0.32],
+			[0, y + s * 0.35]], Kit.HERE, green, 0.0, 8)
+	for i in count:
+		var bud := i / float(count - 1)
+		var a := i * 2.39996 + phase + r.randf_range(-0.08, 0.08)
+		var d := Vector3(cos(a), 0, sin(a))
+		var root := Vector3.UP * (y + s * (0.035 + 0.245 * bud)) + d * s * (0.105 - 0.059 * bud)
+		var scale := r.randf_range(0.92, 1.06)
+		var roll := r.randf_range(-0.36, 0.36)
+		var reach := (0.861 - 0.72 * pow(bud, 1.20)) * scale
+		var rise := (0.48 + 0.29 * bud) * scale
+		var arch := -0.018 - 0.066 * bud
+		var width := (0.263 - 0.15 * bud * bud) * scale
+		var colour := Color("456a5b").lerp(Color("91ada0"), 0.25 + 0.45 * bud + r.randf_range(-0.09, 0.16))
+		if aloe:
+			reach = (2.38 * pow(1.0 - bud, 1.16) + 0.138) * scale
+			rise = (0.71 + 1.74 * bud) * scale
+			arch = 0.51 * (1.0 - bud)
+			width = (0.25 - 0.09 * bud) * scale
+			colour = Color("305c45").lerp(Color("89ae61"), 0.14 + 0.56 * bud + r.randf_range(-0.07, 0.18))
+		k.tint = Color(colour, 1.0 if aloe else 0.80)
+		_fleshy_leaf(k, green, root, d, reach * s, rise * s, arch * s, width * s, roll, aloe)
+	k.shift = shift
+
+
+## A scooped, tapering spear for aloe and a convex spoon for echeveria.
+## Both faces meet at the edges and turn with the same curved midrib.
+static func _fleshy_leaf(k: Kit, green: Material, root: Vector3, d: Vector3, reach: float,
+		rise: float, arch: float, width: float, roll: float, aloe: bool) -> void:
+	var side := Vector3.UP.cross(d)
+	var bend := 0.72 if aloe else -0.12
+	# Reserve finer sections for the outer spears that arch over the rim.
+	var steps := 4
+	if aloe: steps = 8 if reach > rise else 5
+	for face: float in [1.0, -1.0]:
+		var blade := func(u: float, v: float) -> Vector3:
+			var q := face * (2.0 * u - 1.0)
+			var t := v * (1.0 - bend + bend * v)
+			var h := rise * v + arch * sin(PI * v)
+			var vein := d * reach * (1.0 - bend + 2.0 * bend * v) + Vector3.UP * (rise + PI * arch * cos(PI * v))
+			var across := side.rotated(vein.normalized(), v * roll)
+			var normal := vein.cross(across).normalized()
+			var w := width * pow(sin(PI * (0.056 + 0.943 * pow(v, 1.36))), 0.58)
+			if aloe: w = width * (0.012 + 0.83 * pow(1.0 - v, 0.66) + 0.21 * sin(PI * v))
+			var turn := width * roll * v * v
+			var cup := 0.31 * q * q if aloe else 0.11 * q * q
+			var thick := sqrt(1.0 - q * q) * sin(PI * v) * (0.215 if aloe else 0.40)
+			return root + d * (t * reach) + Vector3.UP * h + side * turn + across * (q * w) + normal * (w * (cup + face * thick))
+		k.sheet(4, steps, blade, Kit.HERE, green)
+
+
+## The descending runners turn over the rim. Use the points on the
+## runner itself for the petioles, so even the hanging tips stay attached.
+static func _trail(k: Kit, s: float, y: float, r: RandomNumberGenerator, pothos: bool) -> void:
+	var green := _houseplant()
+	var shift := k.shift
+	k.shift = false
+	var stem := Color(Color("637840") if pothos else Color("6a6838"), 0.05)
 	for i in 9:
-		var a := TAU * i / 9.0 + r.randf_range(-0.2, 0.2)
+		var a := TAU * i / 9.0 + r.randf_range(-0.16, 0.16)
 		var d := Vector3(cos(a), 0, sin(a))
-		var fall := s * r.randf_range(0.8, 2.4)
-		var pts := [Vector3(0, y, 0) + d * s * 0.3, Vector3(0, y + s * 0.9, 0) + d * s * 0.8, Vector3(0, y + s * 0.5, 0) + d * s * 1.45, Vector3(0, maxf(y - fall, 0.012), 0) + d * s * 1.75]
-		k.tube(pts, [0.0012, 0.0008], Kit.HERE, _m(k, "leaf", Color(0.55, 0.62, 0.40)), true, 0, 4)
-		for j in 7:
-			var q: Vector3 = (pts[1] as Vector3).lerp(pts[2], j / 3.0) if j < 3 else (pts[2] as Vector3).lerp(pts[3], (j - 3) / 3.0)
-			_leaf(k, Kit.put(q.x, q.y, q.z, rad_to_deg(-a) - 90.0 + r.randf_range(-70, 70), r.randf_range(-35, 25)), s * r.randf_range(0.42, 0.62), s * 0.44, 0.3, Color(0.75, 0.95, 0.66).lerp(Color(0.92, 0.98, 0.80), r.randf() * 0.5))
+		var across := Vector3.UP.cross(d)
+		var bend := across * s * r.randf_range(-0.41, 0.41)
+		var rise := r.randf_range(0.70, 1.03)
+		var out := r.randf_range(1.35, 1.66)
+		var low := r.randf_range(0.34, 1.21) if i % 3 != 0 else r.randf_range(0.96, 1.53)
+		var pts := [d * s * 0.21 + Vector3.UP * y]
+		var radii := [s * 0.029]
+		for j in range(1, 9):
+			var t := j / 8.0
+			var fall := smoothstep(0.42, 1.0, t)
+			var h := rise * sin(PI * t) + (low - 1.55) * fall
+			var reach := 0.21 + (out - 0.21) * sin(t * PI * 0.50)
+			pts.append(d * reach * s + Vector3.UP * (y + s * h) + bend * sin(t * 4.6))
+			radii.append(s * lerpf(0.028, 0.012, t))
+		_stalk(k, green, pts, radii, stem, 4)
+		for j: int in [2, 3, 4, 5, 7, 8]:
+			var node: Vector3 = pts[j]
+			var side := 1.0 if (i + j + int(j > 5)) % 2 == 0 else -1.0
+			var angle := side * r.randf_range(0.52, 1.23)
+			if j == 2: angle *= 2.53
+			var aim := d.rotated(Vector3.UP, angle)
+			var long := s * r.randf_range(0.58, 0.75) * (1.0 if pothos else 0.88)
+			var start := node + s * (aim * 0.150 + Vector3.UP * (0.19 if j < 5 else 0.069))
+			# The last petiole follows the descending runner into the tip leaf.
+			if j == 8: start = node + s * (aim * 0.095 + Vector3.DOWN * 0.104)
+			_stalk(k, green, [node, start], [s * 0.016, s * 0.009], stem, 3)
+			var lift := r.randf_range(-0.27, 0.10) if j < 5 else r.randf_range(-0.91, -0.42)
+			lift = maxf(lift, (0.005 - start.y) / long)
+			var hue := Color("3d692f").lerp(Color("7b9e45"), r.randf())
+			if not pothos: hue = Color("264734").lerp(Color("578459"), r.randf())
+			k.tint = Color(hue, 0.20 if pothos else 0.40)
+			_vine_leaf(k, green, start, aim, long, lift, r.randf_range(-0.36, 0.36), pothos)
+	k.shift = shift
 
 
-static func _fern(k: Kit, y: float, r: RandomNumberGenerator, spread: float, high: float) -> void:
-	for i in 22:
-		var a := i * 2.39996
+## The heart-shaped pothos extends either side of its stalk. Ivy has
+## a pair of basal lobes and two longer shoulders pointing outwards.
+static func _vine_leaf(k: Kit, green: Material, start: Vector3, aim: Vector3, long: float,
+		lift: float, roll: float, pothos: bool) -> void:
+	var mid := aim * sqrt(1.0 - lift * lift) + Vector3.UP * lift
+	var across := Vector3.UP.cross(aim).rotated(mid, roll)
+	var normal := mid.cross(across)
+	var width: Array[float] = [0.16, 0.354, 0.395, 0.302, 0.463, 0.244, 0.144, 0.012]
+	if pothos: width = [0.23, 0.38, 0.408, 0.38, 0.30, 0.18, 0.014]
+	var steps := width.size() - 1
+	var blade := func(u: float, v: float) -> Vector3:
+		var side := u * 2.0 - 1.0
+		var x := side * width[roundi(v * steps)]
+		var notch := -0.12 * (1.0 - smoothstep(0.0, 0.37, v)) * sin(2.30 * absf(side))
+		if not pothos:
+			x *= 1.0 + side * roll * cos(8.0 * v) * 0.23
+			notch += side * side * (0.047 * sin(PI * (3.0 * v - 1.8)) - 0.064 * (1.0 - v))
+		var arch := 0.11 * sin(PI * v) + absf(x) * (0.21 - 0.36 * v)
+		var p := start + long * (mid * (v + notch) + across * (x + roll * v * v * 0.22) + normal * arch)
+		p.y = maxf(p.y, 0.003)
+		return p
+	k.sheet(4, steps, blade, Kit.HERE, green)
+
+
+## Taller young fronds in the centre, with the longest, older ones
+## bending out over the rim. Sample the midrib at the bases of its pinnae.
+static func _fern(k: Kit, s: float, y: float, r: RandomNumberGenerator, spread: float, high: float) -> void:
+	var green := _houseplant()
+	var shift := k.shift
+	k.shift = false
+	var count := 21 if spread > 0.25 else (17 if spread > 0.14 else 13)
+	var stem := Color(Color("63793a"), 0.05)
+	for i in count:
+		var age := sqrt(i / float(count - 1))
+		var a := i * 2.39996 + r.randf_range(-0.13, 0.13)
 		var d := Vector3(cos(a), 0, sin(a))
-		var far := spread * r.randf_range(0.55, 1.0)
-		var up := high * r.randf_range(0.55, 1.0) * (1.15 - 0.6 * far / spread)
-		var p := func(t: float) -> Vector3: return Vector3(0, y, 0) + d * far * (t * 0.55 + t * t * 0.45) + Vector3(0, up * (1.9 * t - 1.35 * t * t), 0)
-		var pts := []
-		for j in 7: pts.append(p.call(j / 6.0))
-		k.tube(pts, [0.0017, 0.0005], Kit.HERE, _m(k, "leaf", Color(0.45, 0.55, 0.30)), true, 0, 4)
-		var n := int(clampf(far / 0.016, 8, 22))
-		for j in range(2, n):
-			var t := float(j) / n
-			var q: Vector3 = p.call(t)
-			var w := 0.050 * sin(PI * pow(t, 0.7)) + 0.010
+		var across := Vector3.UP.cross(d)
+		var far := spread * (0.29 + 0.67 * age) * r.randf_range(0.87, 1.01)
+		var up := high * (0.57 - 0.245 * age) * r.randf_range(0.90, 1.06)
+		var root := Vector3.UP * y + d * (s * (0.075 + 0.24 * age))
+		var curve := across * far * r.randf_range(-0.16, 0.16)
+		var a1 := root + d * 0.083 * far + Vector3.UP * (up * 0.89)
+		var a2 := d * (0.81 * far) + Vector3.UP * (y + up * 1.37) + curve
+		var end := d * far + Vector3.UP * (y + up * (0.96 - 0.86 * age * age))
+		var steps := clampi(roundi(5.0 + far * 32.0 + up * 20.0), 8, 19)
+		var thickness := clampf(s * 0.019, 0.0008, 0.0021)
+		var rib := []
+		var radii := []
+		for j in steps + 1:
+			var t := j / float(steps)
+			rib.append(root.bezier_interpolate(a1, a2, end, t))
+			radii.append(thickness * (1.0 - 0.84 * t))
+		_stalk(k, green, rib, radii, stem, 4)
+		var hue := Color("366431").lerp(Color("78a445"), 0.51 * (1.0 - age) + 0.41 * r.randf())
+		var roll := r.randf_range(-0.50, 0.50)
+		var leaf_size := minf(1.0, spread / 0.30 + 0.19)
+		for j in range(2, steps):
+			var t := j / float(steps)
+			var point: Vector3 = rib[j]
+			var along := (rib[j - 1] as Vector3).direction_to(rib[j + 1])
+			var normal := along.cross(across).normalized().rotated(along, roll * sin(PI * t))
+			var span := normal.cross(along)
+			var width := leaf_size * (0.0026 + 0.0056 * sin(PI * t))
+			var length := leaf_size * (0.007 + 0.053 * sin(PI * pow(t, 0.72)))
 			for side: float in [-1.0, 1.0]:
-				_leaf(k, Kit.put(q.x, q.y, q.z, rad_to_deg(-a) - 90.0 + side * 74.0, -14.0), w * minf(spread / 0.3 + 0.25, 1.2), 0.013, 0.25, Color(0.70, 0.95, 0.52).lerp(Color(0.85, 1.0, 0.62), t))
+				var start := point if side < 0.0 else point.lerp(rib[j + 1], 0.34)
+				var axis := (side * span + along * (0.27 + t * 0.48)).normalized()
+				k.tint = Color(hue.lightened(0.09 * t + 0.029 * cos(j * 2.1 + side)), 0.60)
+				_pinna(k, green, start, axis, normal, length * (1.0 + 0.08 * cos(j + side)), width, 0.24 + 0.15 * age)
+		var tip := (rib[-2] as Vector3).direction_to(end)
+		k.tint = Color(hue.lightened(0.14), 0.60)
+		_pinna(k, green, end, tip, tip.cross(across).normalized(), 0.018 * leaf_size, 0.0042 * leaf_size, 0.10)
+	k.shift = shift
+
+
+static func _pinna(k: Kit, green: Material, start: Vector3, axis: Vector3, normal: Vector3,
+		length: float, width: float, droop: float) -> void:
+	var across := normal.cross(axis)
+	var blade := func(u: float, v: float) -> Vector3:
+		var q := u * 2.0 - 1.0
+		var w := width * pow(sin(PI * (0.064 + v * 0.931)), 0.76) * (1.20 - 0.46 * v)
+		var height := length * (0.064 * sin(PI * v) - droop * v * v) + absf(q) * w * 0.21
+		return start + axis * (v * length) + across * (q * w + width * v * v * 0.47) + normal * height
+	k.sheet(2, 4 if length > 0.029 else 3, blade, Kit.HERE, green)
 
 
 static func _herb(k: Kit, plant: String, s: float, y: float, r: RandomNumberGenerator) -> void:

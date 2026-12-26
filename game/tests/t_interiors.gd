@@ -5,6 +5,90 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"fernleaflet": [Vector3(6.007, 0.479, -4.27), Vector3(6.125, 0.38, -4.375), 30.0],
+	"trailingivy": [Vector3(3.389, 1.919, -3.564), Vector3(3.25, 1.937, -3.617), 34.0],
+	"jadeedge": [Vector3(-1.539, 0.56, -0.141), Vector3(-1.68, 0.582, -0.39), 30.0],
+	"padtable": [Vector3(-1.046, 0.271, 0.361), Vector3(-0.827, 0.512, -0.389), 35.0],
+	"padfront": [Vector3(-0.955, 0.65, -0.413), Vector3(-0.856, 0.531, -0.393), 34.0],
+	"hooklow": [Vector3(5.556, 0.279, -3.946), Vector3(5.764, 0.6, -4.42), 42.0],
+	"mistcrown": [Vector3(0.014, 1.094, -4.719), Vector3(0.11, 1.089, -4.84), 32.0],
+	"spraytab": [Vector3(0.205, 1.087, -4.745), Vector3(0.122, 1.085, -4.816), 33.0],
+	"aloeheight": [Vector3(6.553, 0.927, 2.628), Vector3(6.64, 0.761, 2.82), 53.0],
+	"aloehalo": [Vector3(6.519, 0.781, 2.565), Vector3(6.632, 0.777, 2.82), 50.0],
+	"foliage": [Vector3(4.218, 0.843, 4.896), Vector3(4.04, 0.781, 5.043), 44.0],
+	"southivy": [Vector3(-1.316, 0.509, 4.949), Vector3(-1.18, 0.529, 5.012), 37.0],
+	"pothosleaf": [Vector3(4.106, 0.851, 4.946), Vector3(4.018, 0.775, 4.984), 26.0],
+	"daintyleaf": [Vector3(2.866, 1.526, -4.84), Vector3(2.731, 1.474, -4.925), 35.0],
+	"jughandle": [Vector3(-0.953, 1.807, -4.696), Vector3(-0.844, 1.785, -4.834), 30.0],
+	"buttonrow": [Vector3(-1.105, 0.492, 1.453), Vector3(-1.183, 0.43, 1.437), 29.0],
+	"pademblem": [Vector3(-0.854, 0.613, -0.411), Vector3(-0.827, 0.539, -0.369), 29.0],
+	"grillepad": [Vector3(3.204, 0.865, -4.377), Vector3(3.22, 0.854, -4.453), 38.0],
+	"stereoarch": [Vector3(-0.013, 0.899, 0.097), Vector3(0.04, 0.736, 0.019), 44.0],
+	"aloe": [Vector3(6.68, 0.79, 2.455), Vector3(6.64, 0.75, 2.82), 50.0],
+	"aloespear": [Vector3(6.481, 0.916, 2.729), Vector3(6.627, 0.832, 2.826), 40.0],
+	"aloefoot": [Vector3(6.457, 0.727, 2.785), Vector3(6.631, 0.719, 2.82), 37.0],
+	"aloepaw": [Vector3(6.634, 0.661, 2.462), Vector3(6.641, 0.759, 2.82), 48.0],
+	"aloeedge": [Vector3(6.542, 0.875, 2.935), Vector3(6.635, 0.791, 2.837), 34.0],
+	"devilsivy": [Vector3(4.337, 0.752, 5.06), Vector3(4.03, 0.737, 5.04), 52.0],
+	"pothosvine": [Vector3(4.25, 0.755, 4.85), Vector3(4.095, 0.708, 4.959), 38.0],
+	"goldleaf": [Vector3(4.14, 0.919, 4.919), Vector3(4.037, 0.756, 5.021), 38.0],
+	"pothospaw": [Vector3(4.561, 0.666, 4.835), Vector3(4.03, 0.763, 5.027), 35.0],
+	"tvjade": [Vector3(-1.7, 0.716, -0.183), Vector3(-1.68, 0.578, -0.39), 38.0],
+	"blueleaf": [Vector3(-1.631, 0.661, -0.312), Vector3(-1.68, 0.583, -0.39), 34.0],
+	"silljade": [Vector3(-1.613, 0.644, 5.064), Vector3(-1.76, 0.551, 5.055), 46.0],
+	"utilityjade": [Vector3(0.24, 1.84, -4.61), Vector3(0.2, 1.77, -4.84), 36.0],
+	"boston": [Vector3(5.58, 0.3, -3.87), Vector3(6.15, 0.294, -4.4), 53.0],
+	"fernfan": [Vector3(5.98, 0.585, -4.145), Vector3(6.125, 0.377, -4.39), 40.0],
+	"frondtip": [Vector3(5.84, 0.475, -4.225), Vector3(6.027, 0.371, -4.313), 38.0],
+	"ferncat": [Vector3(5.88, 0.154, -3.994), Vector3(6.1, 0.311, -4.386), 46.0],
+	"bathtubfern": [Vector3(2.873, 1.561, -4.733), Vector3(2.74, 1.471, -4.95), 42.0],
+	"kitchenfern": [Vector3(-5.77, 1.775, -1.423), Vector3(-5.836, 1.736, -1.2), 49.0],
+	"officeivy": [Vector3(3.561, 2.051, -3.61), Vector3(3.18, 1.984, -3.69), 42.0],
+	"ivytip": [Vector3(3.406, 2.011, -3.741), Vector3(3.254, 1.984, -3.696), 36.0],
+	"westivy": [Vector3(-6.28, 0.936, 0.39), Vector3(-6.655, 0.86, 0.32), 39.0],
+	"ivysill": [Vector3(-1.04, 0.651, 5.064), Vector3(-1.2, 0.565, 5.055), 49.0],
+	"ivypaw": [Vector3(-1.464, 0.545, 5.087), Vector3(-1.2, 0.536, 5.055), 47.0],
+	"washkit": [Vector3(-0.008, 1.04, -4.326), Vector3(-0.012, 1, -4.837), 35.0],
+	"laundrypaw": [Vector3(-0.221, 0.939, -4.341), Vector3(-0.014, 0.981, -4.805), 38.0],
+	"woolwash": [Vector3(-0.171, 1.033, -4.502), Vector3(-0.12, 1.014, -4.84), 43.0],
+	"woolprint": [Vector3(-0.158, 0.976, -4.639), Vector3(-0.125, 0.977, -4.805), 34.0],
+	"measurecap": [Vector3(-0.19, 1.187, -4.708), Vector3(-0.135, 1.112, -4.84), 31.0],
+	"washheel": [Vector3(-0.192, 0.923, -4.711), Vector3(-0.12, 0.922, -4.84), 28.0],
+	"pouring": [Vector3(-0.706, 1.77, -4.412), Vector3(-0.81, 1.724, -4.85), 41.0],
+	"carryhole": [Vector3(-0.791, 1.774, -4.663), Vector3(-0.832, 1.778, -4.853), 25.0],
+	"pourprint": [Vector3(-0.783, 1.689, -4.612), Vector3(-0.81, 1.679, -4.799), 38.0],
+	"pourlip": [Vector3(-0.948, 1.949, -4.705), Vector3(-0.83, 1.825, -4.85), 36.0],
+	"mistbottle": [Vector3(0.198, 1.023, -4.515), Vector3(0.11, 1.015, -4.83), 44.0],
+	"squeeze": [Vector3(0.268, 1.096, -4.816), Vector3(0.11, 1.095, -4.83), 31.0],
+	"sprayhead": [Vector3(0.145, 1.125, -4.678), Vector3(0.114, 1.118, -4.815), 20.0],
+	"mistlabel": [Vector3(0.13, 0.971, -4.66), Vector3(0.113, 0.972, -4.801), 33.0],
+	"mistpaw": [Vector3(0.264, 0.95, -4.368), Vector3(0.133, 0.964, -4.798), 42.0],
+	"scrub": [Vector3(0.281, 0.936, -4.532), Vector3(0.19, 0.92, -4.64), 26.0],
+	"scrubfibres": [Vector3(0.154, 0.913, -4.538), Vector3(0.19, 0.914, -4.64), 25.0],
+	"scrubgrip": [Vector3(0.232, 1.024, -4.553), Vector3(0.19, 0.93, -4.64), 31.0],
+	"scrubpaw": [Vector3(0.029, 0.927, -4.559), Vector3(0.19, 0.919, -4.64), 26.0],
+	"remote": [Vector3(-1.128, 0.652, 1.451), Vector3(-1.214, 0.43, 1.434), 47.0],
+	"remotepaw": [Vector3(-1.078, 0.475, 1.612), Vector3(-1.214, 0.425, 1.434), 33.0],
+	"powerkey": [Vector3(-1.229, 0.503, 1.456), Vector3(-1.265, 0.43, 1.425), 39.0],
+	"navkeys": [Vector3(-1.152, 0.516, 1.434), Vector3(-1.198, 0.43, 1.437), 38.0],
+	"remotetop": [Vector3(-1.212, 0.637, 1.563), Vector3(-1.215, 0.426, 1.434), 33.0],
+	"channel": [Vector3(-1.341, 0.529, 1.553), Vector3(-1.236, 0.431, 1.432), 29.0],
+	"gamepad": [Vector3(-0.887, 0.754, -0.471), Vector3(-0.833, 0.526, -0.394), 39.0],
+	"padpaw": [Vector3(-0.868, 0.588, -0.185), Vector3(-0.83, 0.523, -0.38), 34.0],
+	"triggers": [Vector3(-0.728, 0.54, -0.27), Vector3(-0.799, 0.522, -0.353), 34.0],
+	"sticks": [Vector3(-0.86, 0.622, -0.435), Vector3(-0.834, 0.54, -0.387), 36.0],
+	"padicons": [Vector3(-0.902, 0.641, -0.349), Vector3(-0.864, 0.535, -0.352), 29.0],
+	"dpad": [Vector3(-0.758, 0.632, -0.414), Vector3(-0.794, 0.535, -0.381), 30.0],
+	"grippaw": [Vector3(-0.533, 0.543, -0.332), Vector3(-0.831, 0.517, -0.385), 31.0],
+	"recordphones": [Vector3(-0.176, 0.939, 0.09), Vector3(0.057, 0.736, 0.029), 37.0],
+	"recordband": [Vector3(-0.187, 0.773, 0.128), Vector3(0.066, 0.731, 0.058), 31.0],
+	"studioears": [Vector3(3.494, 0.939, -4.397), Vector3(3.19, 0.85, -4.4), 31.0],
+	"earpad": [Vector3(3.303, 0.931, -4.389), Vector3(3.22, 0.856, -4.459), 43.0],
+	"stereopaw": [Vector3(3.581, 0.863, -4.555), Vector3(3.21, 0.854, -4.404), 29.0],
+	"hookphones": [Vector3(6.045, 0.559, -4.322), Vector3(5.787, 0.596, -4.415), 43.0],
+	"earhinge": [Vector3(5.827, 0.58, -4.228), Vector3(5.777, 0.565, -4.336), 41.0],
+	"bandhook": [Vector3(5.87, 0.652, -4.374), Vector3(5.767, 0.666, -4.415), 36.0],
+	"deskear": [Vector3(5.975, 0.33, -4.156), Vector3(5.78, 0.59, -4.411), 40.0],
 	"woolfibres": [Vector3(2.418, 1.449, -4.802), Vector3(2.493, 1.437, -4.867), 33.0],
 	"lidmark": [Vector3(0.775, 0.858, -4.938), Vector3(0.86, 0.837, -4.874), 28.0],
 	"grapemoon": [Vector3(-2.062, 1.904, -2.629), Vector3(-1.9, 1.895, -2.78), 31.0],
@@ -1888,7 +1972,92 @@ func _check_cartons() -> void:
 			_pierces(bottle.mesh, punt, punt + Vector3.UP * 0.004, 1000.0), "the bottle rests on its outer heel")
 
 
+func _check_leafy_plants() -> void:
+	# Match the options used by Props when a pot shatters, including the
+	# two fallback dimensions assigned to plants without a specified spread.
+	var varieties := {}
+	for p in Props.all:
+		if p.kind != &"plant_pot": continue
+		var species := str(p.options.get("plant", ""))
+		if species not in ["ivy", "pothos", "succulent", "small succulent", "aloe", "fern", "small fern"]: continue
+		varieties[species] = true
+		var loose := PropLooks.of(&"plant", {"plant": species, "size": p.options.get("size", 0.05),
+				"spread": p.options.get("spread", 0.15), "height": p.options.get("height", 0.25)})
+		var leaves: ArrayMesh = p.look.fill
+		if not expect(leaves and leaves.get_surface_count() == 2, "%s shares one foliage surface over soil" % species): continue
+		expect(leaves.get_aabb().is_equal_approx(loose.mesh.get_aabb()) and
+				leaves.get_surface_count() == loose.mesh.get_surface_count(), "%s keeps its crown when released" % species)
+		var contact := p.look.shapes[0][0] as CylinderShape3D
+		expect(contact and absf(contact.height - p.look.box.size.y) < 0.0001 and
+				leaves.get_aabb().end.y * p.look.fit.y > contact.height, "%s rests on the pot alone" % species)
+	expect(varieties.size() == 7, "all leafy plants are present in the rooms")
+
+
+func _check_laundry_goods() -> void:
+	var products := {}
+	for p in Props.all:
+		if p.kind not in [&"spray_bottle", &"detergent_bottle"]: continue
+		var s: Vector3 = p.options.size
+		var product := 1 if p.kind == &"spray_bottle" else (2 if s.y > 0.26 else 0)
+		products[product] = true
+		var m: ArrayMesh = p.look.mesh
+		expect(p.look.shapes[0][0] is ConvexPolygonShape3D and p.look.box.size.distance_to(s) < 0.0003,
+				"%s keeps its hull type and size %s" % [p.kind, p.look.box.size])
+		var printed := false
+		for i in m.get_surface_count():
+			var ink := m.surface_get_material(i) as ShaderMaterial
+			if ink and ink.shader == preload("res://shaders/house/laundry_label.gdshader"):
+				printed = ink.get_shader_parameter("product") == product
+		expect(printed, "laundry bottle %d has its own print" % product)
+		if product == 1: continue
+		var gap := Vector3(-0.198, 0.70, 0.0) * s
+		var loop := Vector3(-0.365, 0.70, 0.0) * s
+		var along := Vector3.BACK * s.z
+		expect(not _pierces(m, gap - along, gap + along, 1000.0) and _pierces(m, loop - along, loop + along, 1000.0),
+				"the detergent handle surrounds an open space")
+	expect(products.size() == 3, "both washes and the stain remover are present")
+	var brush := PropLooks.of(&"brush", {})
+	expect(brush.shapes[0][0] is BoxShape3D and brush.box.size.distance_to(Vector3(0.090, 0.035, 0.045)) < 0.0004,
+			"the scrub brush fits its place on the counter")
+
+
+func _check_devices() -> void:
+	var remote := PropLooks.of(&"remote", {})
+	var pad := PropLooks.of(&"controller", {})
+	var phones := PropLooks.of(&"headphones", {})
+	var hung := PropLooks.of(&"headphones", {"hanging": true})
+	expect(remote.shapes[0][0] is BoxShape3D and remote.box.size.distance_to(Vector3(0.042, 0.0157, 0.165)) < 0.001,
+			"the remote fits its original case %s" % remote.box.size)
+	expect(pad.shapes[0][0] is ConvexPolygonShape3D and pad.box.size.distance_to(Vector3(0.156316, 0.047849, 0.106866)) < 0.002,
+			"both grips fit the controller's outer dimensions %s" % pad.box.size)
+	expect(phones.shapes[0][0] is ConvexPolygonShape3D and phones.box.size.distance_to(Vector3(0.180885, 0.074078, 0.158627)) < 0.002,
+			"the headphones fit between the records %s" % phones.box.size)
+	# The bracket goes through the band just under the padded crown.
+	var crown := Vector3(0.001, 0.012, -0.114)
+	var across := Vector3.UP * 0.012
+	expect(_pierces(hung.mesh, crown - across, crown + across, 1000.0), "the band rests over the hook")
+	var hook := Vector3(0.002, 0.012, -0.101)
+	expect(not _pierces(hung.mesh, hook - across, hook + across, 1000.0), "the hook fits inside the band")
+	var cup := Kit.put(0.080, 0.036, 0, 0, 0, 78.0)
+	var inner := cup * Vector3(0.002, 0.021, 0.001)
+	var outer := cup * Vector3(0.025, 0.021, 0.001)
+	var up := cup.basis.y * 0.016
+	expect(not _pierces(phones.mesh, inner, inner + up, 1000.0) and _pierces(phones.mesh, outer, outer + up, 1000.0),
+			"the woven driver is recessed inside the ear cushion")
+	var marks := {}
+	for look: PropLooks.Look in [remote, pad, phones]:
+		for i in look.mesh.get_surface_count():
+			var ink := look.mesh.surface_get_material(i) as ShaderMaterial
+			if not ink or ink.shader != preload("res://shaders/house/handset.gdshader"): continue
+			var uv: PackedVector2Array = look.mesh.surface_get_arrays(i)[Mesh.ARRAY_TEX_UV]
+			for q in uv: marks[floori(q.x)] = true
+	expect(marks.size() == 32 and marks.has(0) and marks.has(31), "all 32 handset graphics are mapped")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("aloe"): _check_leafy_plants()
+	if views.has("washkit"): _check_laundry_goods()
+	if views.has("remote"): _check_devices()
 	if views.has("sillsprigs"): _check_windowsill()
 	if views.has("brushcup"): _check_washstand()
 	if views.has("moonbox"): _check_cartons()
@@ -2218,7 +2387,8 @@ func _geometry() -> void:
 	var samples := {}
 	for p in Props.all:
 		if p.kind not in [&"plant_pot", &"cereal_box", &"bottle", &"milk_carton",
-				&"soap", &"toothbrush_cup", &"toothbrush", &"shampoo", &"cotton_jar"]: continue
+				&"soap", &"toothbrush_cup", &"toothbrush", &"shampoo", &"cotton_jar",
+				&"spray_bottle", &"detergent_bottle", &"brush", &"remote", &"controller", &"headphones"]: continue
 		var item := str(p.options.get("plant", p.kind))
 		print("LOOSE %s at %s bounds %s fit %s" % [item, p.home.origin, p.look.box, p.look.fit])
 		if item in samples: continue
