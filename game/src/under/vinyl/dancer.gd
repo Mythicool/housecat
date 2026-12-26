@@ -127,6 +127,16 @@ func _hold_again(cat: Cat) -> void:
 	if is_equal_approx(cat.slick, 0.75): cat.slick = 0.0
 
 
+## A needle has scratched over the record: whoever sits on it jumps up.
+func hop(p: Platter) -> void:
+	var cat := World.cat as Cat
+	if on != p or cat == null or cat.mode != Cat.Mode.GROUND: return
+	var v := (p.flow(cat.global_position) + cat.ground_move.vel).limit_length(6.0)
+	_hold_again(cat)
+	on = null
+	cat.leap.fall(v, 1.9)
+
+
 ## Off the rim, or up with a jump: the turning goes along.
 func _leave(cat: Cat, off: Platter) -> void:
 	var v := off.flow(cat.global_position)

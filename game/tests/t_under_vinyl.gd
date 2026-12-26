@@ -13,7 +13,7 @@ func go() -> void:
 	cat = World.cat
 	if not expect(v != null, "the records are there"): return
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _at: Vector3) -> void: tricks.append([id, words, points]))
-	for id: StringName in [&"stand", &"spin", &"fling", &"dice"]: if wants(id): await call("_" + id)
+	for id: StringName in [&"stand", &"spin", &"fling", &"dice", &"arms", &"coins"]: if wants(id): await call("_" + id)
 	if World.arg("only").contains("look"): await _look()          # they need a window
 	expect(cat.rescues == 0, "the cat was never lost")
 
@@ -135,6 +135,82 @@ func _dice() -> void:
 	expect(best.size() == 6 and (best.values().min() as float) > 4.0 and (best.values().max() as float) < 10.0, "all dice leave the rim with more than 4 m/s")
 
 
+func _arms() -> void:
+	var a: Node3D = v.arms[0]
+	# beside the head, with the nose to it, and a paw as a player gives it
+	var head: Vector3 = a.needle()
+	await put_on(0, 2.0, 180.0)
+	var die := Props.make(&"dice", Kit.put(27.5, 1.13, 13.5), {})
+	await ticks(20)
+	var out: Vector3 = head - v.records[0].global_position
+	out.y = 0.0
+	var to: Vector3 = head - (v.records[0].global_position + out.normalized() * 4.02)
+	cat.teleport(v.records[0].global_position + out.normalized() * 4.02 + Vector3.UP * 0.02, atan2(-to.x, -to.z))
+	await ticks(3)
+	var top := 0.0
+	await press("paw", 0.08)
+	for i in 90:
+		await get_tree().physics_frame
+		top = maxf(top, die.global_position.y)
+	if not v.needle(0): print("  the paw was %.2f m from the needle and did not reach it" % to.length())
+	expect(v.needle(0), "a swat puts the needle down")
+	expect(has(&"needle_drop").size() >= 1 and top > 1.25, "scratch: it is paid, and a die on the record jumps up to %.2f" % top)
+	if not v.needle(0): a.shove(a.needle(), Vector3.UP)
+	var t := 0
+	while a.state != 3 and t < 1500:
+		v.speed = 30.0 * TAU / 60.0
+		await get_tree().physics_frame
+		t += 1
+	print("  the arm is at the end after %.1f s" % (t / 60.0))
+	var tail: Vector3 = a.global_transform * Vector3(0, 0, a._tail)
+	expect(v.records[1].from_middle(tail) < 3.4 and tail.y > 2.36 and tail.y < 2.6, "its tail lies %.2f m over the second record, %.2f m high" % [3.6 - v.records[1].from_middle(tail), tail.y])
+	v.speed = 5.0 * TAU / 60.0
+	cat.teleport(a.global_transform * Vector3(0, 0.03, -3.4), 0.0)
+	cat.driver = func(c: Cat) -> void: c.wish = Vector3(tail.x - c.global_position.x, 0, tail.z - c.global_position.z).normalized()
+	t = 0
+	while v.dancer.on != v.records[1] and t < 600:
+		await get_tree().physics_frame
+		t += 1
+	stop_running()
+	expect(v.dancer.on == v.records[1], "the cat walks over it to the second record in %.1f s (it is at %s)" % [t / 60.0, cat.global_position])
+
+
+func _coins() -> void:
+	var c: Node3D = v.coins
+	print("  %d coins lie, %d of them are loose" % [c.lying, c.places.size()])
+	# through the thickest heap of loose ones, at a run
+	var best := 0
+	var most := 0
+	for i in c.places.size():
+		var n := 0
+		for j in c.places.size(): if (c.places[i] as Transform3D).origin.distance_to(c.places[j].origin) < 1.2: n += 1
+		if n > most:
+			most = n
+			best = i
+	var to: Vector3 = c.places[best].origin
+	var from := to + Vector3(-2.2 if to.x > 34.0 else 2.2, 0.35, 0.3)
+	cat.teleport(from, 0.0)
+	await ticks(30)
+	var was: Array = c.places.duplicate()
+	cat.driver = func(k: Cat) -> void:
+		k.wish = Vector3(to.x - from.x, 0, to.z - from.z).normalized()
+		k.running = true
+	var awake := 0
+	for i in 80:
+		await get_tree().physics_frame
+		awake = maxi(awake, c.awake().size())
+	stop_running()
+	await ticks(240)
+	var moved := 0
+	var deep := 0
+	for i in was.size():
+		if (was[i] as Transform3D).origin.distance_to(c.places[i].origin) > 0.1: moved += 1
+		if c.places[i].origin.y < 0.45: deep += 1
+	expect(awake >= 3 and awake <= c.POOL and moved >= 3, "running through them: %d were awake, %d lie elsewhere now, %d still move" % [awake, moved, c.awake().size()])
+	expect(deep == 0, "none fell through the floor")
+	expect(cat.global_position.y > 0.45, "the cat walks on the coins")
+
+
 # --- pictures ---
 
 const VIEWS := {
@@ -143,17 +219,20 @@ const VIEWS := {
 	"c": [Vector3(28.9, 2.5, 16.9), Vector3(28.5, 1.1, 14.6), 50.0],              # the label
 	"d": [Vector3(33.4, 1.35, 13.4), Vector3(36.6, 1.7, 18.6), 58.0],             # below the second one, the cords
 	"e": [Vector3(43.8, 5.6, 21.5), Vector3(33.0, 1.6, 14.5), 62.0],              # from the other end
-	"f": [Vector3(23.0, 8.5, 6.5), Vector3(34.5, 1.0, 16.5), 55.0]}               # from high up
+	"f": [Vector3(23.0, 8.5, 6.5), Vector3(34.5, 1.0, 16.5), 55.0],                # from high up
+	"g": [Vector3(24.6, 0.95, 18.2), Vector3(29.0, 0.55, 20.5), 60.0],            # the sea of coins, from the height of the cat
+	"h": [Vector3(31.2, 1.75, 17.9), Vector3(32.0, 1.35, 14.6), 60.0],            # the head of the arm
+	"i": [Vector3(26.6, 0.86, 19.3), Vector3(27.1, 0.50, 20.0), 50.0]}            # coins, close
 
 
 func _look() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
 	v.speed = 20.0 * TAU / 60.0
+	v.arms[0].shove(v.arms[0].needle(), Vector3.UP)
 	await put_on(0, 2.6, 150.0)
-	var of := World.arg("views", "abcdef")
-	for k: String in of:
-		look(VIEWS[k][0], VIEWS[k][1], VIEWS[k][2])
-		await wait(40)
-		await snap("under/vinyl_" + k)
+	var list: Array = []
+	for k: String in World.arg("views", "abcdefgh"): list.append(VIEWS[k])
+	await sheet("under/vinyl_sheet", list, 2, 960)
 	game_view()
 	await wait(40)
 	await snap("under/vinyl_game")

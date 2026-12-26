@@ -12,7 +12,7 @@ const CORD := 0.045
 const LOW := 0.68                          ## height of the first cord, and of the second one
 const HIGH := 1.55
 const FLOOR := 0.42
-const DYES := [Color(0.60, 0.13, 0.09), Color(0.10, 0.25, 0.27), Color(0.72, 0.50, 0.16)]
+const DYES := [Color(0.60, 0.13, 0.09), Color(0.05, 0.17, 0.19), Color(0.50, 0.30, 0.07)]
 const LABELS := [[Color("c4391d"), Color("f3dfae"), Color("23282e")], [Color("d8a02c"), Color("fbf0cf"), Color("5a2115")], [Color("1f6a66"), Color("f2e3bd"), Color("2a2320")]]
 
 
@@ -80,7 +80,7 @@ static func lathe(line: Array, sides: int, mat: Material, sharp := false) -> Arr
 		for i in sides:
 			var a := j * (sides + 1) + i
 			var b := a + sides + 1
-			idx.append_array([a, a + 1, b + 1, a, b + 1, b])
+			idx.append_array([a, b + 1, a + 1, a, b, b + 1])
 	return _mesh(v, nn, t, uv, idx, mat)
 
 
