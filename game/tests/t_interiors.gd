@@ -5,6 +5,68 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"combguard": [Vector3(2.57, 0.955, -4.025), Vector3(2.74, 0.844, -4.107), 24.0],
+	"resin": [Vector3(2.715, 0.965, -4.179), Vector3(2.735, 0.842, -4.17), 27.0],
+	"porcelainrim": [Vector3(-5.518, 1.12, -4.542), Vector3(-5.448, 0.958, -4.728), 28.0],
+	"tinypines": [Vector3(9.6, 1.645, -11.5), Vector3(72, 3.8, -55), 18.0],
+	"scenttype": [Vector3(3.11, 0.993, 4.651), Vector3(3.12, 0.978, 4.78), 25.0],
+	"brushtop": [Vector3(3.083, 1.127, 4.5), Vector3(3.08, 0.961, 4.52), 33.0],
+	"knifepins": [Vector3(-2.807, 1.059, -4.466), Vector3(-2.922, 0.924, -4.501), 40.0],
+	"jarwrap": [Vector3(-5.89, 1.003, -4.622), Vector3(-5.925, 0.976, -4.753), 35.0],
+	"freshfruit": [Vector3(-5.438, 1.089, -4.456), Vector3(-5.423, 1.019, -4.721), 27.0],
+	"deepwell": [Vector3(-2.593, 0.987, -4.438), Vector3(-2.62, 0.924, -4.528), 24.0],
+	"ridgegap": [Vector3(-14, 10.35, 33), Vector3(-42, 4.2, 65), 24.0],
+	"clearcut": [Vector3(36, 2.1, -16), Vector3(71, 4, -32), 27.0],
+	"driftwoods": [Vector3(47, 5, -22), Vector3(74, 3, -32), 19.0],
+	"backfield": [Vector3(22, 0.55, -13), Vector3(70, 3.9, -33), 38.0],
+	"firbank": [Vector3(-38, 1.6, -20), Vector3(-69, 4, -36), 26.0],
+	"pinejoin": [Vector3(-42, 2.5, 0), Vector3(-78, 3.5, 0), 22.0],
+	"farplain": [Vector3(2, 1.2, -41), Vector3(6, 4, -79), 30.0],
+	"firlook": [Vector3(10.6, 1.6, -11.5), Vector3(66, 3.7, -40), 25.0],
+	"pinepaw": [Vector3(14.41, 0.43, -14.4), Vector3(64, 5.4, -46), 21.0],
+	"pastchimney": [Vector3(-10.954, 9.63, 31.553), Vector3(-16.65, 7.5, 53.7), 26.0],
+	"lanepeak": [Vector3(2.3, 7.7, 4.5), Vector3(-27, 4.3, 57), 25.0],
+	"pinehills": [Vector3(-8, 2.4, 43), Vector3(-16, 4, 76), 32.0],
+	"scents": [Vector3(3.18, 1.026, 4.411), Vector3(3.18, 0.993, 4.785), 24.0],
+	"amberglass": [Vector3(3.047, 1.005, 4.576), Vector3(3.12, 0.993, 4.78), 33.0],
+	"spritz": [Vector3(3.157, 1.07, 4.684), Vector3(3.12, 1.035, 4.781), 21.0],
+	"paleglass": [Vector3(3.32, 0.982, 4.629), Vector3(3.24, 0.982, 4.79), 31.0],
+	"scentpaw": [Vector3(2.96, 0.976, 4.504), Vector3(3.145, 0.985, 4.77), 33.0],
+	"sealband": [Vector3(3.16, 1.125, 4.696), Vector3(3.12, 1.028, 4.78), 24.0],
+	"dressingbrush": [Vector3(3.125, 1.137, 4.405), Vector3(3.08, 0.953, 4.52), 27.0],
+	"brushpins": [Vector3(3.022, 0.983, 4.406), Vector3(3.05, 0.955, 4.512), 25.0],
+	"brushwood": [Vector3(3.209, 1.002, 4.412), Vector3(3.105, 0.953, 4.51), 26.0],
+	"brushpaw": [Vector3(3.055, 1.011, 4.14), Vector3(3.071, 0.974, 4.561), 30.0],
+	"shellcomb": [Vector3(2.483, 0.977, -4.095), Vector3(2.68, 0.843, -4.135), 35.0],
+	"combteeth": [Vector3(2.625, 0.892, -4.235), Vector3(2.728, 0.843, -4.199), 23.0],
+	"combback": [Vector3(2.524, 0.925, -3.973), Vector3(2.68, 0.843, -4.094), 27.0],
+	"washpaw": [Vector3(2.293, 0.919, -3.987), Vector3(2.671, 0.855, -4.129), 28.0],
+	"polish": [Vector3(2.279, 0.907, -4.679), Vector3(2.43, 0.872, -4.735), 28.0],
+	"lacquer": [Vector3(2.334, 0.875, -4.795), Vector3(2.43, 0.864, -4.735), 25.0],
+	"polishcap": [Vector3(2.374, 0.953, -4.68), Vector3(2.43, 0.893, -4.735), 24.0],
+	"polishpaw": [Vector3(2.182, 0.935, -4.561), Vector3(2.46, 0.86, -4.735), 33.0],
+	"honeyjar": [Vector3(-5.834, 1.078, -4.514), Vector3(-5.93, 0.986, -4.8), 31.0],
+	"beeprint": [Vector3(-5.903, 0.982, -4.669), Vector3(-5.93, 0.976, -4.8), 29.0],
+	"honeypaw": [Vector3(-5.59, 1.051, -4.354), Vector3(-5.881, 0.997, -4.746), 28.0],
+	"honeysun": [Vector3(-6.082, 0.971, -4.645), Vector3(-5.93, 0.984, -4.8), 27.0],
+	"lidrim": [Vector3(-5.865, 1.154, -4.708), Vector3(-5.93, 1.034, -4.8), 31.0],
+	"fruitdish": [Vector3(-5.34, 1.188, -4.32), Vector3(-5.42, 0.997, -4.72), 36.0],
+	"fruitpaw": [Vector3(-5.529, 1.041, -4.426), Vector3(-5.42, 0.994, -4.72), 29.0],
+	"applecheek": [Vector3(-5.62, 1.066, -4.694), Vector3(-5.465, 0.988, -4.755), 30.0],
+	"applestem": [Vector3(-5.525, 1.161, -4.753), Vector3(-5.466, 1.015, -4.751), 24.0],
+	"redpippin": [Vector3(-5.254, 1.06, -4.755), Vector3(-5.369, 0.993, -4.748), 31.0],
+	"navel": [Vector3(-5.38, 1.03, -4.538), Vector3(-5.42, 0.989, -4.665), 31.0],
+	"zest": [Vector3(-5.361, 1.137, -4.673), Vector3(-5.428, 1.04, -4.726), 26.0],
+	"fruitpile": [Vector3(-5.409, 1.376, -4.64), Vector3(-5.42, 1.016, -4.72), 30.0],
+	"fruitrest": [Vector3(-5.554, 1.051, -4.52), Vector3(-5.448, 0.98, -4.692), 25.0],
+	"butterknife": [Vector3(-2.886, 1.198, -4.397), Vector3(-2.966, 0.938, -4.526), 36.0],
+	"bladeshine": [Vector3(-2.826, 0.984, -4.55), Vector3(-2.925, 0.922, -4.554), 26.0],
+	"knifegrip": [Vector3(-2.935, 1.028, -4.314), Vector3(-2.917, 0.924, -4.44), 24.0],
+	"teaspoon": [Vector3(-2.494, 1.183, -4.374), Vector3(-2.604, 0.925, -4.472), 37.0],
+	"spoonwell": [Vector3(-2.528, 1.007, -4.503), Vector3(-2.619, 0.925, -4.525), 26.0],
+	"spoonend": [Vector3(-2.527, 0.979, -4.318), Vector3(-2.588, 0.925, -4.401), 21.0],
+	"cerealspoon": [Vector3(-5.525, 1.029, -3.012), Vector3(-5.56, 0.751, -3), 36.0],
+	"spoonpaw": [Vector3(-5.725, 0.812, -2.945), Vector3(-5.57, 0.754, -3.014), 30.0],
 	"soot": [Vector3(-11.352, 9.656, 33.729), Vector3(-11.713, 9.397, 34.009), 29.0],
 	"brickridge": [Vector3(12.837, 10.866, 36.618), Vector3(11.475, 8.82, 39.049), 49.0],
 	"bowlrim": [Vector3(-5.328, 0.828, -2.833), Vector3(-5.467, 0.774, -2.941), 35.0],
@@ -1636,7 +1698,78 @@ func _check_roofline() -> void:
 		expect(zinc > 0 and pots > 0, "each neighbour carries zinc and clay finishes")
 
 
+func _check_woods() -> void:
+	var total := 0
+	for layer in 2:
+		var rank := World.house.garden.get_node("Woods%d" % layer) as MeshInstance3D
+		expect(rank.mesh.get_surface_count() == 1 and rank.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+				"the distant trees use one surface without shadows per rank")
+		total += (rank.mesh as ArrayMesh).surface_get_array_index_len(0) / 3
+		var closed := true
+		for i in 12:
+			# Probe just above the snow, including the join around the back.
+			var radial := Vector3.RIGHT.rotated(Vector3.UP, (i + 0.001) * TAU / 12.0)
+			var mid := radial * (78.0 + layer * 22.0) + Vector3.UP * 0.44
+			if not _pierces(rank.mesh, mid - radial, mid + radial, 1.0):
+				closed = false
+				break
+		expect(closed, "no clear sky under woodland rank %d" % layer)
+	expect(total <= 22500, "%d triangles in the two forest rings, within the original count" % total)
+
+
+func _check_vanity() -> void:
+	var comb := PropLooks.of(&"comb", {})
+	# Probe across one tooth and one gap on both halves, away from the spine.
+	for bank in 2:
+		var pitch := 0.072 / (15.0 if bank == 0 else 23.0)
+		var gap := Vector3(-0.004, 0.0, 0.072 * (bank - 1) + 4.0 * pitch)
+		var tooth := gap + Vector3.BACK * (0.5 * pitch)
+		var up := Vector3.UP * 0.009
+		expect(_pierces(comb.mesh, tooth - up, tooth + up, 1000.0), "comb tooth reaches past the spine")
+		expect(not _pierces(comb.mesh, gap - up, gap + up, 1000.0), "light passes between the teeth")
+	for p in Props.all:
+		if p.kind != &"perfume": continue
+		var size: Vector3 = p.options.size
+		var shape := p.look.shapes[0][0] as BoxShape3D
+		expect(shape != null and shape.size.distance_to(size) < 0.001, "the pump and glass fit the perfume bottle")
+		var fluid := false
+		for i in p.look.mesh.get_surface_count():
+			var mat := p.look.mesh.surface_get_material(i) as ShaderMaterial
+			if not mat or mat.resource_name != "glass": continue
+			var colors: PackedColorArray = p.look.mesh.surface_get_arrays(i)[Mesh.ARRAY_COLOR]
+			for c in colors:
+				if absf(c.a - 0.47) < 0.005:
+					fluid = true
+					break
+		expect(fluid and p.look.fill == null, "the sealed perfume shares the bottle's glass surface")
+
+
+func _check_place_settings() -> void:
+	var spoon := PropLooks.of(&"spoon", {})
+	var well := Vector3(0.001, 0.003, -0.055)
+	expect(not _pierces(spoon.mesh, well, well + Vector3.UP * 0.008, 1000.0), "the silver spoon is hollow above its well")
+	expect(_pierces(spoon.mesh, well, well - Vector3.UP * 0.005, 1000.0), "the silver spoon has a closed bottom")
+	for kind: StringName in [&"knife", &"spoon", &"hairbrush"]:
+		var look := PropLooks.of(kind, {})
+		var hull := look.shapes[0][0] as ConvexPolygonShape3D
+		var span := Vector3(0.05, 0.026, 0.14)
+		if kind == &"knife": span = Vector3(0.016, 0.00779, 0.1945)
+		if kind == &"spoon": span = Vector3(0.030, 0.00779, 0.1755)
+		expect(hull != null and look.box.size.distance_to(span) < 0.001,
+				"%s retains its convex hull type and outer dimensions %s" % [kind, look.box.size])
+	for kind: StringName in [&"apple", &"orange"]:
+		var look := PropLooks.of(kind, {})
+		var ball := look.shapes[0][0] as SphereShape3D
+		var radius := 0.03603 if kind == &"apple" else 0.035
+		expect(ball != null and absf(ball.radius - radius) < 0.00005, "%s keeps its rolling radius" % kind)
+	var honey := PropLooks.of(&"jar", {"holds": "honey"})
+	expect(honey.fill != null and honey.fill.get_surface_count() == 1, "honey and air bubbles share one removable surface")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("ridgegap"): _check_woods()
+	if views.has("scents"): _check_vanity()
+	if views.has("butterknife"): _check_place_settings()
 	if views.has("roofpaw"): _check_roofline()
 	if views.has("lidframe"): _check_printer()
 	if views.has("loosebread"): _check_slices()
@@ -1957,12 +2090,18 @@ func _detail_cost(root: Node, title: String) -> void:
 
 
 func _geometry() -> void:
+	for i in 2:
+		_detail_cost(World.house.garden.get_node("Woods%d" % i), "Woods%d" % i)
 	_detail_cost(World.house.get_node("Office/OfficePiece4/Printer"), "Printer")
 	var seen := {}
 	for p in Props.all:
-		if p.kind not in [&"bread", &"egg", &"mug", &"bowl", &"plate", &"paper"]: continue
+		if p.kind not in [&"bread", &"egg", &"mug", &"bowl", &"plate", &"paper", &"knife", &"spoon", &"jar",
+				&"orange", &"apple", &"comb", &"hairbrush", &"perfume", &"nail_polish"]: continue
 		if p.kind == &"paper" and p.options.get("text", "") != "half printed page": continue
 		if p.kind == &"bowl" and p.holds != "cereal": continue
+		if p.kind == &"jar" and p.holds != "honey": continue
+		if p.kind in [&"knife", &"spoon", &"orange", &"apple", &"comb", &"hairbrush", &"perfume", &"jar", &"nail_polish"]:
+			print("LOOSE %s at %s bounds %s fit %s" % [p.kind, p.home.origin, p.look.box, p.look.fit])
 		if seen.has(p.kind): continue
 		seen[p.kind] = true
 		_detail_cost(p, String(p.kind))

@@ -57,7 +57,10 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			var s: float = w.out[-1][1] / 0.132
 			var inside: String = o.get("holds", "")
 			var color: Color = FILLS.get(inside, Color(0.90, 0.88, 0.82))
-			fill.lathe([[0.0, 0.0045 * s], [0.0440 * s, 0.0065 * s], [0.0445 * s, 0.088 * s], [0.0, 0.092 * s]], H, P.m(fill, &"cork" if inside in COARSE else &"plaster", color), 0.002, 28)
+			if inside == "honey":
+				_honey(k, fill, s, not o.has("label"))
+			else:
+				fill.lathe([[0.0, 0.0045 * s], [0.0440 * s, 0.0065 * s], [0.0445 * s, 0.088 * s], [0.0, 0.092 * s]], H, P.m(fill, &"cork" if inside in COARSE else &"plaster", color), 0.002, 28)
 			k.lathe(PropWalls.profile(w), H, "glass", 0.0015, 32)
 			k.lathe(w.keep, H, P.m(k, &"birch"), 0.002, 28)
 			if o.has("label"): P.label(k, StringName("label_" + o.label), 0.0484 * s, 0.040, Vector3(0, 0.036, 0), 140, 220)
@@ -145,9 +148,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			k.box(Vector3(s.x * 0.72, 0.0003, s.z * 0.13), Kit.put(0.002, s.y * 0.94 + 0.0003, -s.z * 0.37, 0.7), P.m(k, &"paper", Color(0.95, 0.93, 0.86)), 0.0)
 			for i in 4: k.box(Vector3(s.x * (0.42 - 0.05 * i), 0.0003, 0.005), Kit.put(-s.x * 0.22, s.y * 0.94 + 0.0003, s.z * (0.16 + 0.055 * i), 0.7), P.m(k, &"paper", Color(0.95, 0.93, 0.86)), 0.0)
 		&"bread": _bread(k, o)
-		&"apple":
-			k.lathe([[0.0, 0.006], [0.012, 0.0], [0.030, 0.012], [0.037, 0.036], [0.031, 0.060], [0.016, 0.068], [0.004, 0.061], [0.0, 0.058]], H, P.m(k, &"gloss", Color(0.66, 0.12, 0.07)), 0.004, 24)
-			k.rod(Vector3(0, 0.058, 0), Vector3(0.004, 0.078, 0), 0.0013, P.m(k, &"walnut"))
+		&"apple": _apple(k)
 		&"cucumber":
 			var green := P.m(k, &"leather", Color(0.20, 0.46, 0.11))
 			var spine := []                                    # 27 cm along z, bent a little, with a pale end and the rest of the flower at the other one
@@ -169,10 +170,9 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 				var a := r.randf() * TAU
 				k.sphere(Vector3(0.0021, 0.0021, 0.0021), (spine[j] as Vector3) + Vector3(cos(a) * float(thick[j]), sin(a) * float(thick[j]), r.randf_range(-0.009, 0.009)), P.m(k, &"leather", Color(0.27, 0.48, 0.15)), 6)
 			k.cylinder(0.006, 0.010, Kit.put(0.0, 0.0225, 0.128, 0, 90), P.m(k, &"cork", Color(0.62, 0.66, 0.36)), 0.001)
-		&"orange": k.sphere(Vector3(0.037, 0.035, 0.037), Vector3(0, 0.035, 0), P.m(k, &"leather", Color(1.0, 0.56, 0.08)), 22)
-		&"spoon", &"knife":
-			k.rod(Vector3(0, 0.004, 0.09), Vector3(0, 0.0035, -0.03), [0.0045, 0.0025], P.m(k, &"chrome"), 2)
-			k.sphere(Vector3(0.015 if kind == &"spoon" else 0.008, 0.0035, 0.026 if kind == &"spoon" else 0.045), Vector3(0, 0.004, -0.055), P.m(k, &"chrome"), 12)
+		&"orange": _orange(k)
+		&"spoon": _spoon(k)
+		&"knife": _butter_knife(k)
 		&"milk_carton":
 			P.carton(k, &"milk", &"milk", Vector3(0.070, 0.190, 0.070), H, Color(0.93, 0.95, 0.95))
 			k.extrude([Vector2(-0.035, 0), Vector2(0.035, 0), Vector2(0.002, 0.032), Vector2(0.002, 0.048), Vector2(-0.002, 0.048), Vector2(-0.002, 0.032)], 0.069, Kit.put(0, 0.190, 0), P.m(k, &"paper", Color(0.93, 0.95, 0.95)), 0.001)
@@ -215,6 +215,161 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		_: return false
 	k.tint = Color.WHITE
 	return true
+
+
+## The old six-sided handles were 7.79416 mm high, centred 4 mm off the
+## table. Keep the same underside, top, tip and heel for the prop hulls.
+const REST := 0.00010292
+const HEEL := 0.09449996
+
+
+static func _spoon(k: Kit) -> void:
+	# A deep, pressed oval with a bright rolled edge and a continuous
+	# concave well. The narrow neck meets the underside of that edge.
+	var metal := P.m(k, &"brushed_metal", Color(0.99, 0.98, 0.97))
+	var start := (k._bufs[metal] as Kit.Buf).v.size() if k._bufs.has(metal) else 0
+	var bowl := Transform3D(Basis.from_scale(Vector3(1, 1, 26.0 / 15.0)), Vector3(0, 0, -0.055))
+	k.lathe([[0, REST], [0.003, REST], [0.007, 0.00112], [0.0115, 0.0037], [0.01465, 0.00665],
+		[0.015, 0.00722], [0.01475, 0.0076], [0.01426, 0.00749], [0.011, 0.00465],
+		[0.007, 0.00232], [0.003, 0.00128], [0, 0.00118]], bowl, metal, 0.0, 32)
+	# The grain of the pressed steel follows the length of the spoon.
+	# Polar lathe coordinates would pinch it into rings in the well.
+	var steel: Kit.Buf = k._bufs[metal]
+	var local := k.frame.affine_inverse()
+	for i in range(start, steel.v.size()):
+		var p := local * steel.v[i]
+		steel.uv[i] = Vector2(p.z, -p.x)
+		var along := k.frame.basis.z.slide(steel.n[i]).normalized()
+		if not along.is_zero_approx(): steel.t[i] = Vector4(along.x, along.y, along.z, 1)
+	# Flatten an arched blank. Let the heel and the bowl carry its weight.
+	var blank := Transform3D(Basis.from_scale(Vector3(1, 0.4, 1)), Vector3.ZERO)
+	var path := [Vector3(0, 0.00602, -0.0296), Vector3(0, 0.00656, -0.0277), Vector3(0, 0.00677708, -0.024),
+		Vector3(0, 0.00677708, -0.020), Vector3(0, 0.0060, 0.006), Vector3(0, 0.0031, 0.046),
+		Vector3(0, 0.0021, 0.066), Vector3(0, 0.00190292, 0.076), Vector3(0, 0.00190292, 0.084),
+		Vector3(0, 0.00190292, HEEL - 0.0045)]
+	for i in path.size(): path[i].y /= 0.4
+	k.tube(path, [0.0022, 0.00255, 0.0028, 0.0026, 0.0025, 0.00335, 0.0041, 0.00445, 0.0045, 0.0045],
+		blank, metal, false, 2, 12)
+	# A stamped barley ear in the broad thumb rest.
+	var dark := P.m(k, &"brushed_metal", Color(0.43, 0.40, 0.36))
+	for i in 3:
+		var z := 0.081 + 0.0026 * i
+		for sign_x: float in [-1, 1]:
+			var x := 0.00175 * sign_x
+			var a := Vector3(0, 0.003735, z)
+			var b := Vector3(x, 0.00359, z + 0.0017)
+			var step := Vector3(0, 0, 0.00057)
+			if sign_x > 0: k.quad(a, b, b + step, a + step, dark)
+			else: k.quad(b, a, a + step, b + step, dark)
+
+
+static func _butter_knife(k: Kit) -> void:
+	# A blunt, off-centre tip and a long, curved spreading edge. The flat
+	# of the blade and full part of the handle bridge the breakfast rim.
+	var metal := P.m(k, &"brushed_metal")
+	var blade := [Vector2(-0.0034, 0.011), Vector2(0.0032, 0.011), Vector2(0.0037, 0.019),
+		Vector2(0.005, 0.023), Vector2(0.0074, 0.0255), Vector2(0.008, 0.030),
+		Vector2(0.008, 0.058), Vector2(0.0076, 0.080), Vector2(0.0066, 0.090),
+		Vector2(0.0051, 0.0953), Vector2(0.003, 0.0984), Vector2(0, 0.100),
+		Vector2(-0.0033, 0.0997), Vector2(-0.006, 0.0978), Vector2(-0.0073, 0.094),
+		Vector2(-0.008, 0.060), Vector2(-0.0077, 0.029), Vector2(-0.0068, 0.025),
+		Vector2(-0.0043, 0.021), Vector2(-0.0035, 0.017)]
+	k.extrude(blade, 0.00215, Kit.put(0, REST + 0.001075, 0) * P.FLAT, metal, 0.00074)
+	var grip := Kit.put(0, 0.004, 0) * P.OUT * Transform3D(Basis.from_scale(Vector3(1, 1, 0.866018)), Vector3.ZERO)
+	k.lathe([[0, -0.018], [0.0034, -0.018], [0.004, -0.016], [0.00425, -0.008],
+		[0.0045, -0.0075], [0.0045, -0.005], [0.0042, -0.0047], [0, -0.0047]], grip, metal, 0.0, 12)
+	k.lathe([[0.0041, -0.0051], [0.00435, -0.003], [0.00428, 0.008], [0.0045, 0.038],
+		[0.0045, 0.049], [0.00408, 0.071], [0.00415, 0.086], [0.00432, 0.091],
+		[0.0041, 0.093], [0.00335, HEEL], [0, HEEL]], grip, P.m(k, &"walnut", Color(1.05, 0.90, 0.78)), 0.0, 12)
+	for z: float in [0.009, 0.074]:
+		var height := 0.003827 if z < 0.04 else 0.00368
+		var pin := P.m(k, &"brushed_metal", Color(1.0, 0.86, 0.62))
+		k.lathe([[0, -height], [0.00091, -height], [0.00107, -height + 0.00014],
+			[0.00107, height - 0.00014], [0.00091, height], [0, height]], Vector3(0, 0.004, z), pin, 0.0, 8)
+
+
+static func _skin(k: Kit, citrus: bool) -> Material:
+	var skin := ShaderMaterial.new()
+	skin.shader = preload("res://shaders/house/fruit_skin.gdshader")
+	skin.set_shader_parameter(&"citrus", citrus)
+	k.tint = Color(1.0, 0.56, 0.08) if citrus else Color(0.66, 0.12, 0.07)
+	return skin
+
+
+## Five shallow lobes gather into the flower scar and the stalk recess.
+## Keep the equator and the support ring of the softened apple profile.
+static func _apple(k: Kit) -> void:
+	var rings := [Vector2(0.0011, 0.0052), Vector2(0.0058, 0.0027), Vector2(0.0118, 0.00084161),
+		Vector2(0.0178, 0.0022), Vector2(0.0248, 0.0066), Vector2(0.0304, 0.0136),
+		Vector2(0.0343, 0.0235), Vector2(0.03603, 0.0358), Vector2(0.0354, 0.046),
+		Vector2(0.0330, 0.055), Vector2(0.0288, 0.0617), Vector2(0.0225, 0.0658),
+		Vector2(0.0159, 0.0674), Vector2(0.0107, 0.0664), Vector2(0.0057, 0.0636),
+		Vector2(0.0021, 0.0596), Vector2(0.00085, 0.0586)]
+	var steps := rings.size() - 1
+	k.sheet(28, steps, func(u: float, v: float) -> Vector3:
+		var ring: Vector2 = rings[roundi(v * steps)]
+		var a := TAU * u
+		var lobe := cos(a * 5.0 + 0.23) + 0.22 * cos(a * 3.0)
+		var crown := smoothstep(0.049, 0.067, ring.y)
+		var r := ring.x * (1.0 + 0.026 * lobe * (crown + 0.75 * (1.0 - smoothstep(0.005, 0.023, ring.y))))
+		return Vector3(cos(a) * r, ring.y + 0.00145 * crown * lobe, sin(a) * r),
+		Kit.HERE, _skin(k, false), Vector2(0.226, 0.118))
+	var wood := P.m(k, &"walnut", Color(0.76, 0.62, 0.44))
+	k.lathe([[0, 0.003], [0.00145, 0.004], [0.00165, 0.0055]], Kit.HERE, wood, 0.0, 8)
+	k.tube([Vector3(0, 0.057, 0), Vector3(0, 0.0605, 0), Vector3(0.001, 0.065, 0),
+		Vector3(0.0032, 0.074, 0), Vector3(0.004, 0.078, 0)],
+		[0.0021, 0.00185, 0.00125, 0.00116, 0.0013], Kit.HERE, wood, false, 1, 5)
+
+
+## The old 22-sided ellipsoid had slightly different x and z spans.
+## Retain those widths, with a small navel below and a sunken green button.
+static func _orange(k: Kit) -> void:
+	var pose := Transform3D(Basis.from_scale(Vector3(1, 1, 0.98982144)), Vector3.ZERO)
+	k.lathe([[0, 0.00155], [0.0018, 0.0005], [0.0045, 0], [0.0094, 0.00085],
+		[0.0168, 0.0036], [0.0242, 0.0088], [0.0308, 0.0159], [0.0353, 0.0251],
+		[0.0366234, 0.035], [0.0356, 0.044], [0.0326, 0.0527], [0.0269, 0.0602],
+		[0.0204, 0.0651], [0.0133, 0.0684], [0.0088, 0.0691], [0.0052, 0.0684],
+		[0.0026, 0.0668], [0, 0.0660]], pose, _skin(k, true), 0.0, 28)
+	var olive := P.m(k, &"walnut", Color(0.79, 0.94, 0.33))
+	k.lathe([[0.0029, 0.0663], [0.0032, 0.0674], [0.0016, 0.0687], [0.00145, 0.0697], [0, 0.070]],
+		Kit.HERE, olive, 0.0, 9)
+	for i in 5:
+		var at := Kit.put(0, 0, 0, 72 * i + 6)
+		var length := 0.0059 + sin(i * 2.31) * 0.0008
+		var tip := 0.06847 + 0.16 * (length - 0.0052)
+		k.quad(at * Vector3(-0.00034, tip, -length), at * Vector3(0.00034, tip, -length),
+			at * Vector3(0.0018, 0.0678, -0.0017), at * Vector3(-0.0018, 0.0678, -0.0017), olive)
+
+
+## The loose jar keeps its glass shell and removable birch lid. The
+## meniscus and the air caught against the glass leave with its contents.
+static func _honey(k: Kit, fill: Kit, scale: float, label: bool) -> void:
+	var at := Transform3D(Basis.from_scale(Vector3.ONE * scale), Vector3.ZERO)
+	var amber := P.m(fill, &"gloss", Color(0.83, 0.415, 0.055))
+	fill.lathe([[0, 0.0045], [0.0435, 0.0065], [0.0444, 0.008], [0.04445, 0.088],
+		[0.0444, 0.092], [0.0439, 0.0913], [0.0426, 0.0906], [0, 0.09045]], at, amber, 0.0, 32)
+	fill.tint = Color(0.97, 0.63, 0.16)
+	for i in 12:
+		var turn := i * 147.3
+		var y := 0.081 + 0.0056 * sin(i * 1.41) if i % 3 else 0.019 + 0.009 * cos(i * 1.61)
+		var r := 0.00065 + 0.00037 * cos(i * 2.2)
+		var pos := at * Kit.put(0, 0, 0, turn) * Kit.put(0, y, 0.04429)
+		fill.sphere(Vector3(r, r * 1.12, r * 0.62), pos, amber, 6)
+	fill.tint = Color.WHITE
+	# Rolled mouth and two turned lines around the wooden cap.
+	k.lathe([[0.0399, 0.126], [0.0412, 0.1267], [0.0414, 0.1286], [0.0399, 0.1294]],
+		at, "glass", 0.0, 32)
+	for y: float in [0.1367, 0.1455]:
+		k.lathe([[0.04485, y], [0.04517, y + 0.0004], [0.04517, y + 0.0012], [0.04485, y + 0.0016]],
+			at, P.m(k, &"birch", Color(0.57, 0.41, 0.25)), 0.0, 28)
+	k.tint = Color.WHITE
+	if not label: return
+	var paper := ShaderMaterial.new()
+	paper.shader = preload("res://shaders/house/honey_label.gdshader")
+	var wrap := func(u: float, v: float) -> Vector3:
+		var a := (u - 0.5) * PI * 0.5
+		return Vector3(0.04816 * sin(a), 0.077 - 0.042 * v, minf(0.048, 0.04816 * cos(a)))
+	k._grid(16, 1, wrap, k.frame * at, paper, Vector2.ZERO, Vector2.ONE, false)
 
 
 ## A slice lies on the counter with the crown toward -z. Preserve its original

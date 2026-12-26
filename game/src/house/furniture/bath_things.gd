@@ -22,7 +22,7 @@ static func list() -> void:
 		var way := Vector3(sin(a), 0, cos(a)) * -0.019 + Vector3(cos(a), 0, -sin(a)) * 0.0085
 		Plan.loose_thing(&"toothbrush", P.BASIN * Kit.put(-0.304 + way.x, P.COUNTER + 0.013, 0.14 + way.z, b[0], 25.0), {"color": b[1], "upright": true})
 	Plan.loose_thing(&"soap", P.BASIN * Kit.put(0.302, P.COUNTER, 0.34, 13), {"color": Color(0.88, 0.80, 0.63)})
-	Plan.loose_thing(&"comb", P.BASIN * Kit.put(0.295, P.COUNTER, 0.13, 87), {"title": "tortoiseshell comb"})
+	Plan.loose_thing(&"comb", P.BASIN * Kit.put(0.256, P.COUNTER, 0.075, 78), {"title": "tortoiseshell comb"})
 	Plan.loose_thing(&"nail_polish", P.BASIN * Kit.put(-0.305, P.COUNTER, 0.38), {"color": Color(0.43, 0.13, 0.17)})
 	# The stool doubles as a low landing for a folded hand towel.
 	Plan.loose_thing(&"hand_towel", Kit.put(P.STOOL.x, 0.32, P.STOOL.z + 0.025, 8), {"color": P.SAGE, "title": "folded hand towel"})

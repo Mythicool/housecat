@@ -1849,45 +1849,167 @@ static func _chimney(k: Kit, s: Vector3, brick: Material, snow: Material, paint:
 	k.frame = base
 
 
-## Two strips of forest in the haze. The nearer treeline has broken tiers
-## of branches, still visible in the gaps between houses through the glass.
+## The ground between neighbouring crowns remains visible through an
+## upstairs window. Knit the lower growth together, then stagger individual
+## spruce and pine in front of it. Both ranks still cost one draw each.
 func _far_woods() -> void:
 	var noise := FastNoiseLite.new()
 	noise.seed = 9
 	noise.frequency = 1.0
 	for layer in 2:
+		# Keep the original 1,501 samples per rank in the garden sequence.
+		var toss := PackedFloat32Array()
+		toss.resize(1501)
+		for i in toss.size(): toss[i] = _rng.randf_range(0.0, 1.0)
+		var woods := ShaderMaterial.new()
+		woods.shader = preload("res://shaders/house/woodland.gdshader")
+		woods.set_shader_parameter("far_rank", float(layer))
 		var r := 78.0 + 22.0 * layer
-		var k := Kit.new()
-		var n := 1500
-		var tops := PackedFloat32Array()
-		for i in n + 1:
-			var a := TAU * i / n
+		var stride := 5 - layer
+		var count := 1500 / stride
+		var dark := Color("2d433e") if layer == 0 else Color("414f54")
+		var frost := Color("51645d") if layer == 0 else Color("647274")
+		var verge := PackedVector3Array()
+		var heights := PackedFloat32Array()
+		var clumps := PackedFloat32Array()
+		for i in count:
+			var j := i * stride
+			var a := TAU * (i + 0.71 * (toss[j] - 0.5)) / count
 			var c := Vector2(cos(a), sin(a))
-			var hill := 3.8 + 2.0 * layer + 2.6 * noise.get_noise_2dv(c * 2.2 + Vector2(layer * 5.0, 0)) + 1.6 * noise.get_noise_2dv(c * 11.0)
-			tops.append(hill + (_rng.randf_range(0.8, 2.6) if i % 2 == 0 else _rng.randf_range(-0.6, 0.2)))
-		tops[n] = tops[0]
-		# Reuse the hill and crown samples above. Vary width and lean without
-		# consuming any more numbers from the shared garden generator.
-		var boughs := PackedFloat32Array([0.0, 0.33, 0.27, 0.64, 0.58, 1.0, 0.52, 0.57, 0.20, 0.28])
-		var stride := 4 if layer == 0 else 2
-		var count := n / stride
-		var steps := count * boughs.size()
-		var f := func(u: float, v: float) -> Vector3:
-			var column := roundi(u * steps) % steps
-			var i := column / boughs.size()
-			var j := column % boughs.size()
-			var base := i * stride
-			var t := float(j) / boughs.size()
-			var peak := tops[base]
-			var low := lerpf(tops[base + 1], tops[(base + 1 + stride) % n], t)
-			var rank := boughs[j]
-			var lean := 0.085 * sin(7.91 * i) * rank
-			var spread := lerpf(sin(2.7 * i), sin(2.7 * ((i + 1) % count)), t) * 0.17
-			var a := TAU * (i + t + spread + lean) / count
-			var y := lerpf(low, peak, rank)
-			return Vector3(-cos(a) * r, lerpf(y, -1.5, v), sin(a) * r)
-		k.sheet(steps, 1, f, Kit.HERE, mat(&"", Color(0.17, 0.215, 0.215) if layer == 0 else Color(0.27, 0.32, 0.345), 0.35, 1.0, true))
+			var land := Vector2(-c.x, c.y)
+			var shift := Vector2(layer * 5.0, 0)
+			var hill := 2.45 * noise.get_noise_2dv(land * 2.2 + shift) + 1.38 * noise.get_noise_2dv(land * 8.0)
+			var grove := smoothstep(-0.32, 0.32, noise.get_noise_2dv(land * 14.0 + shift))
+			# The continuous edge is buried in most snowbanks. Knee-high at
+			# most, it closes only the gaps at the far edge of the terrain.
+			var low := 0.44 + 0.21 * toss[j + 2] + 0.067 * grove
+			var seedling := toss[j + 1]
+			var h := 3.45 + 1.92 * layer + hill + 2.34 * grove + 0.80 * (seedling - 0.5) + 1.90 * pow(seedling, 4.0)
+			verge.append(Vector3(c.x * r, low, c.y * r))
+			heights.append(maxf(2.28 + 0.79 * layer, h))
+			clumps.append(grove)
+		var edge := func(u: float, v: float) -> Vector3:
+			var p := verge[roundi(u * count) % count]
+			p.y = lerpf(p.y, -1.5, v)
+			return p
+		var k := Kit.new()
+		k.shift = false
+		k.sheet(count, 1, edge, Kit.HERE, woods)
+		var buf: Kit.Buf = k._bufs[woods]
+		for i in buf.v.size():
+			var u := (i % (count + 1)) % count
+			var top := 1.0 - buf.uv[i].y
+			var shade := dark.lerp(frost, 0.12 + 0.34 * toss[u * stride] + 0.16 * top)
+			buf.c[i] = Color(shade, 0.0)
+			buf.uv[i] = Vector2(-1.0, top)
+		for i in count:
+			var j := i * stride
+			var turn := TAU * toss[j + 3] + 0.71 * i
+			var bulk := toss[j + 4] if layer == 0 else toss[(j + 83) % 1500]
+			var width := clampf(heights[i] * (0.156 + 0.10 * bulk + 0.025 * clumps[i]), 0.70, 1.86)
+			var depth := toss[j + 2]
+			var p := Vector3(verge[i].x, 0, verge[i].z) * (1.0 - (0.62 + 3.18 * depth) / r)
+			var hue := dark.lerp(frost, 0.42 * clumps[i] + 0.5 * (1.0 - depth) + 0.08 * toss[j + 3])
+			var ice := smoothstep(-0.76, 0.84, sin(turn + toss[1500] * TAU))
+			# Each tier moved to a taller leader comes off its neighbour.
+			# The pair of ranks always averages five tiers, 22,275 triangles
+			# including the verge and the smaller trees between the leaders.
+			var next := (i + 1) % count
+			var tiers := 5 + int(toss[j + 1] > 0.5) - int(toss[next * stride + 1] > 0.5)
+			_wood_crown(buf, p, heights[i], width, turn, hue, ice, tiers)
+			var growth := toss[(j + 61) % 1500]
+			var foot := verge[i].lerp(verge[next], 0.29 + 0.42 * toss[(j + 37) % 1500])
+			foot.y = 0.0
+			foot *= 1.0 - (0.79 + 5.54 * toss[(j + 26) % 1500]) / r
+			var high := 0.87 + 0.29 * layer + 0.61 * clumps[i] + 1.86 * pow(growth, 1.6)
+			_wood_sapling(buf, foot, high, turn, hue, 0.63 * (1.0 - ice))
 		k.build(self, "Woods%d" % layer, Kit.HERE, false)
+
+
+## A bowed stem carries staggered pairs of drooping boughs. A shared
+## central spine gives each crown a light and a dark side at low sun.
+static func _wood_crown(buf: Kit.Buf, foot: Vector3, h: float, width: float, turn: float, hue: Color, ice: float, tiers: int) -> void:
+	var front := -foot.normalized()
+	var along := Vector3.UP.cross(front)
+	var lean := width * 0.42 * sin(turn * 3.07)
+	var spine := buf.v.size()
+	_wood_point(buf, foot + along * lean + Vector3.UP * h, front + Vector3.UP * 0.45,
+			0.5, 1.0, hue.lightened(0.045), ice * 0.73)
+	for level in range(1, tiers + 1):
+		var down := level / float(tiers)
+		var y := 1.0 - down * 0.89 + 0.027 * sin(turn + level) * sin(PI * down)
+		var span := pow(down, 0.78 + 0.28 * cos(turn))
+		var centre := foot + along * (lean * y + width * 0.047 * sin(level + turn))
+		var fork := buf.v.size()
+		var v := 0.0 if level == tiers else y
+		_wood_point(buf, centre + front * (width * span * 0.24) + Vector3.UP * (v * h),
+				front + Vector3.UP * 0.15, 0.5, v, hue.darkened(0.12 * down), 0.0)
+		for side: float in [-1.0, 1.0]:
+			var wave := sin(turn + 2.38 * level + side * 1.3)
+			var sway := sin(turn * 2.13 + side * 1.38 * level)
+			var reach := side * span * (0.77 + 0.12 * wave + 0.11 * sway)
+			var spread := along * (width * reach)
+			var drop := y - (0.17 + 0.124 * sway) / tiers if level < tiers else 0.0
+			var outer := buf.v.size()
+			var bough := front + along * (side * 0.65)
+			_wood_point(buf, centre + spread + Vector3.UP * (drop * h), bough + Vector3.UP * 0.46,
+					0.5 + 0.5 * reach, drop, hue.lightened(0.024 + 0.014 * wave), ice * (0.65 + 0.35 * wave))
+			if level > 1:
+				if side < 0.0: buf.tri.append(Vector3(spine, outer, spine + 2))
+				else: buf.tri.append(Vector3(spine, spine + 4, outer))
+			# The last shelf disappears straight into the snow.
+			if level == tiers:
+				if side < 0.0: buf.tri.append(Vector3(spine, fork, outer))
+				else: buf.tri.append(Vector3(spine, outer, fork))
+				continue
+			var notch := y + 0.045 * wave / tiers
+			var tuck := 0.50 + 0.10 * cos(turn - side * level * 2.3)
+			_wood_point(buf, centre + spread * tuck + Vector3.UP * (notch * h), bough + Vector3.UP * 0.11,
+					0.5 + 0.50 * tuck * reach, notch, hue.darkened(0.08), 0.0)
+			if side < 0.0:
+				buf.tri.append(Vector3(spine, outer + 1, outer))
+				buf.tri.append(Vector3(spine, fork, outer + 1))
+			else:
+				buf.tri.append(Vector3(spine, outer, outer + 1))
+				buf.tri.append(Vector3(spine, outer + 1, fork))
+		spine = fork
+
+
+## A young fir needs only two whorls to break up a clearing. The lower
+## skirt reaches the ground even where the snow thins out.
+static func _wood_sapling(buf: Kit.Buf, foot: Vector3, h: float, turn: float, hue: Color, ice: float) -> void:
+	var front := -foot.normalized()
+	var along := Vector3.UP.cross(front)
+	var width := 0.24 + h * (0.29 + 0.067 * sin(turn))
+	var start := buf.v.size()
+	var tip := foot + along * (0.21 * width * cos(turn)) + Vector3.UP * h
+	_wood_point(buf, tip, front + Vector3.UP * 0.45, 0.5, 1.0, hue, ice)
+	for side: float in [-1.0, 1.0]:
+		var wave := sin(turn * 2.3 + side)
+		var spread := along * (width * side)
+		var out := front + along * (side * 0.63)
+		var shelf := 0.41 + wave * 0.09
+		_wood_point(buf, foot + spread * (0.72 + 0.08 * wave) + Vector3.UP * (h * shelf),
+				out + Vector3.UP * 0.42, 0.5 + 0.36 * side, shelf, hue, ice)
+		_wood_point(buf, foot + spread * 0.36 + Vector3.UP * (h * (shelf + 0.10)),
+				out + Vector3.UP * 0.12, 0.5 + 0.18 * side, shelf + 0.10, hue.darkened(0.09), 0.0)
+		_wood_point(buf, foot + spread * (0.91 - 0.09 * wave), out, 0.5 + 0.5 * side, 0.0, hue.darkened(0.12), 0.0)
+	buf.tri.append(Vector3(start, start + 2, start + 1))
+	buf.tri.append(Vector3(start, start + 5, start + 2))
+	buf.tri.append(Vector3(start, start + 4, start + 5))
+	buf.tri.append(Vector3(start + 2, start + 5, start + 6))
+	buf.tri.append(Vector3(start + 2, start + 6, start + 3))
+
+
+## UVs run from the skirt to the tip. Alpha is accumulated snow, with
+## bare notches between shelves, on an entirely opaque material.
+static func _wood_point(buf: Kit.Buf, p: Vector3, facing: Vector3, u: float, v: float, hue: Color, ice: float) -> void:
+	var tangent := Vector3.UP.cross(facing).normalized()
+	buf.v.append(p)
+	buf.n.append(facing.normalized())
+	buf.t.append(Vector4(tangent.x, tangent.y, tangent.z, -1.0))
+	buf.uv.append(Vector2(u, v))
+	buf.c.append(Color(hue, ice))
 
 
 func _street_lamp() -> void:

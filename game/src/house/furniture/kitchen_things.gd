@@ -29,11 +29,16 @@ static func list() -> void:
 	put.call(&"glass", -5.60, TOP, -4.450, 0, {"holds": "water", "worth": 12})
 	put.call(&"mug", -5.02, TOP, -4.840, 250, {"color": Color(0.80, 0.42, 0.30), "holds": "coffee"})
 	put.call(&"bowl", -5.42, TOP, -4.720, 0, {"color": Color(0.86, 0.82, 0.70), "size": 0.13, "title": "fruit bowl"})
-	for f: Array in [[&"apple", -5.465, 0.030, -4.755], [&"apple", -5.375, 0.032, -4.750], [&"orange", -5.420, 0.030, -4.670], [&"orange", -5.425, 0.085, -4.727]]: put.call(f[0], f[1], TOP + f[2], f[3], 40.0 * f[2])
+	# Rest the bottom three on the flared inner wall, then nest the
+	# last orange in the triangle between their shoulders.
+	for f: Array in [[&"apple", -5.4566, 0.0133, -4.7412], [&"apple", -5.3834, 0.0133, -4.7412],
+			[&"orange", -5.420, 0.0107, -4.6777], [&"orange", -5.420, 0.0718, -4.7156]]:
+		put.call(f[0], f[1], TOP + f[2], f[3], 40.0 * f[2])
 	put.call(&"jar", -5.93, TOP, -4.800, 10, {"holds": "honey"})
 	put.call(&"plate", -3.045, TOP, -4.520, 0, {"size": 0.19})
 	put.call(&"bread", -3.050, TOP + 0.014, -4.522, 25, {"title": "toast"})
-	put.call(&"knife", -2.966, TOP + 0.0165, -4.515, 3, {"title": "butter knife"})
+	# The flat stone beside the plate supports the full length of the blade.
+	put.call(&"knife", -2.921, TOP, -4.499, 4, {"title": "butter knife"})
 	put.call(&"mug", -2.675, TOP, -4.545, 130, {"color": Color(0.93, 0.90, 0.82)})
 	put.call(&"spoon", -2.605, TOP, -4.470, 15)
 	for i in 3: put.call(&"egg", -2.085 + i * 0.052, TOP, -4.470 + 0.012 * (i % 2), i * 50.0)
