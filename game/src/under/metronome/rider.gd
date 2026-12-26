@@ -134,7 +134,7 @@ func _grab(cat: Cat) -> void:
 	_push = 0.0
 	_from = Vector3.INF
 	_notch = roundi(swing.far / Case.NOTCH)
-	cat.set_meta(&"taste", Vector2(1.5, 0.24))
+	cat.set_meta(&"taste", Vector2(0.85, 0.20))
 	swing.rock(v.z * 0.25)
 	_view.fill(_middle())
 	Sfx.impact(&"skin", &"metal", 2.6, swing.weight_at(), 0.5)
@@ -157,7 +157,7 @@ func _carry(stick: Vector2, dt: float) -> void:
 		_notch = n
 		Sfx.impact(&"metal", &"metal", 0.7, swing.weight_at(), 0.12)
 	_view[0] = _view[1]
-	_view[1] = (_view[1] as Vector3).lerp(_middle(), 1.0 - exp(-6.0 * dt))
+	_view[1] = (_view[1] as Vector3).lerp(_middle(), 1.0 - exp(-16.0 * dt))
 	rider.attention = _lands_at()
 	if _slips and absf(sin(swing.phase)) > 0.93 and sin(swing.phase) * cos(swing.phase) > 0.0: _slip()
 
@@ -174,7 +174,7 @@ func _grip() -> Transform3D:
 ## The camera looks at the machine more than at the cat, so the hall stands still and the cat swings in the picture.
 func _middle() -> Vector3:
 	var p := swing.weight_at()
-	return Vector3(p.x - 0.3, Swing.PLACE.y + 0.9 + swing.far * 0.90, p.z * 0.45)
+	return Vector3(p.x - 0.3, Swing.PLACE.y + 0.8 + swing.far * 0.90, p.z * 0.70)
 
 
 func _calm_place() -> Vector3: return (_view[0] as Vector3).lerp(_view[1], Engine.get_physics_interpolation_fraction())

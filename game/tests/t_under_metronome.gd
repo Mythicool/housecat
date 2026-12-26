@@ -1,6 +1,6 @@
 extends "res://tests/under_bench.gd"
 ## The great metronome of the Under.
-## --only=swing (the law, the tick, stop and go), ride (jump at it, slide the weight), sling (both sides on purpose), wrong (four beats of Presto, and who stands in the way), others (things, wind, home), cost (QUIET=1), look film (pictures, with a window)
+## --only=swing (the law, the tick, stop and go), ride (jump at it, slide the weight), sling (both sides on purpose), wrong (four beats of Presto, and who stands in the way), others (things, wind, home), cost (QUIET=1), look near film (pictures, with a window)
 
 const Swing := preload("res://src/under/metronome/swing.gd")
 const Case := preload("res://src/under/metronome/case.gd")
@@ -20,7 +20,7 @@ func go() -> void:
 	cat.light_bones = 0.35
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _at: Vector3) -> void: tricks.append([id, words, points]))
 	for id: StringName in [&"swing", &"ride", &"sling", &"wrong", &"others"]: if wants(id): await call("_" + id)
-	for id: String in ["cost", "look", "film"]: if World.arg("only").contains(id): await call("_" + id)
+	for id: String in ["cost", "look", "near", "film"]: if World.arg("only").contains(id): await call("_" + id)
 	expect(cat.rescues == 0, "the cat was never lost")
 
 
@@ -130,7 +130,7 @@ func _ride() -> void:
 		tilt = maxf(tilt, absf(cat.camera.global_basis.x.y))
 		if not cat.camera.is_position_in_frustum(cat.global_position + cat.global_basis.y * 0.1):
 			lost += 1
-			if lost % 6 == 1: print("  not seen: the eye %s looks %s, cat %s, tick %d" % [cat.camera.global_position, -cat.camera.global_basis.z, cat.global_position, i])
+			if lost % 6 == 1: print("  picture %s, fov %.0f" % [get_viewport().get_visible_rect().size, cat.camera.fov], "  not seen: the eye %s looks %s, cat %s, tick %d" % [cat.camera.global_position, -cat.camera.global_basis.z, cat.global_position, i])
 	release("back")
 	expect(m.beat() < 0.80, "stick back: %.2f beats" % m.beat())
 	expect(tilt < 0.03 and lost == 0, "the camera is calm (tilt %.3f), the cat was out of the picture in %d of 200" % [tilt, lost])
@@ -291,6 +291,22 @@ func _look() -> void:
 		[c + Vector3(-9.0, 1.2, 1.5), c + Vector3(0, 3.0, 0), 52.0], [c + Vector3(-1.9, 0.35, 2.0), c + Vector3(-0.6, 3.6, 0.2), 75.0],
 		[c + Vector3(-3.2, 4.2, 0.6), c + Vector3(-0.8, 4.2, 0), 50.0], [c + Vector3(-1.9, 0.5, 2.1), c + Vector3(0, 1.0, 1.0), 60.0],
 		[c + Vector3(-3.6, 2.2, 3.4), c + Vector3(-0.8, 1.9, 1.2), 60.0], [c + Vector3(-2.6, 3.6, 4.6), c + Vector3(-0.6, 4.0, 0), 65.0]], 2, 960)
+
+
+## The cat on the weight from near: slow, and with its nerves at an end.
+func _near() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await get_on()
+	await ticks(40)
+	var list: Array[Image] = []
+	for i in 6:
+		if i == 2: s.far = 1.55
+		if i == 2: await ticks(70)
+		await ticks(23)
+		var p := s.weight_at()
+		look(p + Vector3(-1.5, 0.15, 0.7 if i % 2 == 0 else -0.9), p + Vector3(-0.2, 0.0, 0.0), 50.0)
+		list.append(await picture(640))
+	_tile("under/metro_near", list, 3)
 
 
 ## Twelve pictures of one ride through the eye of the game, then the sling.
