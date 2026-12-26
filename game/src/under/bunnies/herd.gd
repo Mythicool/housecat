@@ -242,8 +242,8 @@ func _watch(b: Bunny, c: Vector3, way: Vector3, d: float, cat: Cat) -> void:
 	var rests := cat.acts.rest != &""
 	var best := lerpf(1.7, 0.45 if rests else 0.75, b.brave)
 	if _still > 3.0 and d > best + 0.25:
-		_hop_to(b, c + way.rotated(Vector3.UP, randf_range(-0.5, 0.5)) * best, randf_range(0.10, 0.22), 0.05, 0.22)
-		b.wait = randf_range(0.2, 1.6 - b.brave)
+		_hop_to(b, c + way.rotated(Vector3.UP, randf_range(-0.5, 0.5)) * best, randf_range(0.10, 0.22) if d < best + 1.0 else randf_range(0.20, 0.30), 0.06, 0.23)
+		b.wait = randf_range(0.2, 1.6 - b.brave) * (1.0 if d < best + 1.0 else 0.4)
 		return
 	if b.brave < 0.55 and d < 2.2 and not rests and randf() < 0.7:
 		var friend: Bunny = null

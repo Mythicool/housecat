@@ -1,0 +1,34 @@
+extends RefCounted
+## The looks of the sleeper: a second cat (SecondCat) in the fur of a very old marmalade, and with much more of him than there should be.
+
+const COAT := {fur_color = Color(0.735, 0.440, 0.205), fur_dark = Color(0.520, 0.245, 0.090), fur_pale = Color(0.930, 0.815, 0.655), fur_under = Color(0.870, 0.690, 0.480),
+	stripes = 0.80, white = 0.35, skin = Color(0.330, 0.215, 0.195), nose = Color(0.720, 0.430, 0.380)}
+const BIG := 1.13
+const FAT := Vector3(1.34, 1.0, 1.03)            ## of the trunk: wider, not higher, or the paws would be in the floor
+
+
+static func make(parent: Node) -> SecondCat:
+	var c := SecondCat.new(&"marmalade", World.SEE_CAT, World.SEE_CAT)
+	c.name = "Marmalade"
+	c.big = BIG
+	c.cat.size = BIG
+	parent.add_child(c)
+	c.mood(0.6, 0.0, 0.0)
+	var body := c.body
+	body.collar = false
+	for m in body._mats: for k: String in COAT: m.set_shader_parameter(k, COAT[k])
+	body._give(body.skin, {"skin_dark": COAT.skin})
+	body._give(body.nose, {"color": COAT.nose, "rim": (COAT.nose as Color).darkened(0.42)})
+	for m in body._eye_mats: for k: String in RivalBody.IRIS: m.set_shader_parameter(k, RivalBody.IRIS[k])
+	for part: String in RivalBody.FAR:
+		var i := body.skel.get_node(part) as GeometryInstance3D
+		i.visibility_range_end = RivalBody.FAR[part]
+		i.visibility_range_end_margin = 0.3
+	fatten(body.skel)
+	return c
+
+
+static func fatten(sk: Skeleton3D) -> void:
+	sk.set_bone_pose_scale(sk.find_bone("hips"), FAT)
+	sk.set_bone_pose_scale(sk.find_bone("neck1"), Vector3.ONE / FAT)
+	sk.set_bone_pose_scale(sk.find_bone("tail1"), Vector3.ONE / FAT)

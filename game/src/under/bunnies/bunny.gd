@@ -175,7 +175,7 @@ func tick(dt: float) -> void:
 		FLY: _fly(dt)
 		SEAT: _sit_there(dt)
 		DUST: gathers_in -= dt
-	if state != SEAT: _up = _up.slerp(Vector3.UP, minf(dt * 8.0, 1.0)).normalized()
+	if state != SEAT: _up = _up.lerp(Vector3.UP, minf(dt * 8.0, 1.0)).normalized()          # slerp of two that are nearly the same complains
 	if state in [SIT, HOP, SEAT]:
 		yaw = lerp_angle(yaw, _yaw_goal, 1.0 - exp(-11.0 * dt))
 		_spin = _spin.slerp(Quaternion.IDENTITY, minf(dt * 9.0, 1.0))
@@ -249,7 +249,7 @@ func _sit_there(dt: float) -> void:
 	if not seat.is_valid(): return
 	var t: Transform3D = seat.call()
 	global_position = t.origin
-	_up = _up.slerp(t.basis.y.normalized(), minf(dt * 9.0, 1.0)).normalized()
+	_up = _up.lerp(t.basis.y.normalized(), minf(dt * 9.0, 1.0)).normalized()
 
 
 func _tufts(dt: float) -> void:

@@ -1,7 +1,7 @@
 extends "res://tests/under_bench.gd"
 ## Dust bunnies and the sleeper. The parts do not need each other:
-##   --only=one,herd,follow,drive,dust,wash,duvet,far,sleeper,pan,record
-##   --only=look,film,nap with a window (WIN=1): the pictures. cost: with QUIET=1 on the computer of the user
+##   --only=one,herd,follow,drive,dust,wash,duvet,far,sleeper,pan
+##   --only=look,film,nap,fat with a window (WIN=1): the pictures. cost: with QUIET=1 on the computer of the user
 
 const Bunny := preload("res://src/under/bunnies/bunny.gd")
 const HOME := Vector3(27.5, 0.5, -7.5)
@@ -12,8 +12,8 @@ var words := []
 
 func go() -> void:
 	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: words.append(id))
-	for n: StringName in [&"one", &"herd", &"follow", &"drive", &"dust", &"wash", &"duvet", &"far", &"sleeper", &"pan", &"record", &"look", &"film", &"nap", &"cost"]:
-		if n in [&"look", &"film", &"nap", &"cost"] and World.arg("only") == "": continue
+	for n: StringName in [&"one", &"herd", &"follow", &"drive", &"dust", &"wash", &"duvet", &"far", &"sleeper", &"pan", &"look", &"film", &"nap", &"fat", &"cost"]:
+		if n in [&"look", &"film", &"nap", &"fat", &"cost"] and World.arg("only") == "": continue
 		if wants(n) and has_method("_" + n): await call("_" + n)
 
 
@@ -148,8 +148,8 @@ func _drive() -> void:
 		cat.camera.yaw = atan2(-to.x, -to.z)
 		hold("forward", 0.42)
 	release("forward")
-	await secs(0.6)
 	expect(h.in_slipper() == 14, "%d in the slipper after %.0f s" % [h.in_slipper(), t])
+	await secs(0.6)
 	expect(words.has(&"under_flock"), "a good shepherd")
 
 
@@ -235,8 +235,8 @@ func _duvet() -> void:
 		await wait()
 		t += get_process_delta_time()
 	var n: int = part.on_cat()
-	hold("forward", 0.4)
-	await secs(0.4)
+	hold("forward", 0.6)
+	await secs(0.5)
 	var still: int = part.on_cat()
 	await secs(1.6)
 	release("forward")
@@ -307,3 +307,79 @@ func _film() -> void:
 		await secs(2.0)
 		shots.append(await picture(640))
 	paste("under/bunny_film", shots, 3)
+
+
+# --- the sleeper ---
+
+func _sleeper() -> void:
+	await there([&"cliffs", &"sleeper"])
+	var s: Node3D = under.part(&"sleeper")
+	var scale_: Node3D = under.part(&"cliffs").scale_
+	expect(s.is_asleep() and s.c.at.distance_to(scale_.spot(1)) < 0.05, "he lies in the south pan")
+	_cat().teleport(Vector3(39.0, 0.52, 3.2), -PI * 0.5)
+	await secs(1.2)
+	s._called(&"ask", _cat().global_position)
+	var moved := 0.0
+	for i in 20:
+		await wait()
+		moved = maxf(moved, s._ear)
+	expect(moved > 0.0 and s.is_asleep(), "one ear hears the meow, he sleeps on")
+	scale_.hit(0, 45.0)
+	await secs(0.2)
+	expect(s.state == s.FLIES, "the jar comes down, he flies")
+	var top := 0.0
+	var t := 0.0
+	while t < 60.0 and not s.is_asleep():
+		await wait()
+		t += get_process_delta_time()
+		top = maxf(top, s.c.at.y)
+	expect(top > 5.0, "%.1f m high" % top)
+	expect(s.is_asleep() and s.c.at.distance_to(scale_.spot(1)) < 0.1, "after %.0f s he lies there again" % t)
+
+
+func _pan() -> void:
+	await there([&"cliffs", &"vinyl", &"sleeper"])
+	var s: Node3D = under.part(&"sleeper")
+	await secs(0.5)
+	s.thrown(Vector3(-2.0, 5.0, 0.5))
+	await secs(0.3)
+	_cat().teleport(under.part(&"cliffs").scale_.spot(1) + Vector3.UP * 0.05, 0.0)
+	var t := 0.0
+	while t < 90.0 and not s.is_asleep():
+		await wait()
+		t += get_process_delta_time()
+	expect(s.state == s.RECORD, "his pan is taken: after %.0f s he sleeps on the record" % t)
+	var a: Vector3 = s.c.at
+	await secs(3.0)
+	expect(s.c.at.distance_to(a) > 0.3, "and turns with it, %.2f m in 3 s" % s.c.at.distance_to(a))
+	under.part(&"vinyl").spin(7.5)
+	await secs(1.6)
+	expect(s.flights == 2, "too fast even for him")
+	await home()
+	expect(not s.c.visible, "nobody is there when the cat is in the house")
+
+
+func _fat() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await there([&"cliffs", &"sleeper"])
+	await TexBaker.finish()
+	var s: Node3D = under.part(&"sleeper")
+	_cat().teleport(Vector3(41.2, 0.52, 2.2), -2.2)
+	await secs(2.5)
+	var p: Vector3 = s.c.at
+	var shots: Array[Image] = []
+	for w: Array in [[p + Vector3(-1.3, 0.75, 0.7), p + Vector3.UP * 0.05, 45.0], [p + Vector3(-0.55, 0.45, -0.35), p + Vector3.UP * 0.05, 45.0]]:
+		look(w[0], w[1], w[2])
+		await wait(8)
+		shots.append(await picture(640))
+	s._storm(true, null)
+	await secs(1.0)
+	shots.append(await picture(640))
+	s.thrown(Vector3(-2.5, 6.5, 0.3))
+	for i in 9:
+		await secs(0.42 if i < 4 else (0.5 if i < 6 else 1.8))
+		p = s.c.at
+		look(p + Vector3(-1.2, 0.35, 0.9), p + Vector3.UP * 0.1, 45.0)
+		await wait(3)
+		shots.append(await picture(640))
+	paste("under/sleeper", shots, 3)
