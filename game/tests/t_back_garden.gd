@@ -33,7 +33,7 @@ func go() -> void:
 		if World.args.has("detail-cost"): await _detail_cost()
 
 
-## Compare the home view, hedge, bench, bare trees, firs and distant skyline.
+## Compare the home view, hedge, bench, bare trees, firs, skyline and evening porch.
 ## Freeze weather and actors for each comparison.
 func _detail_cost() -> void:
 	var yard := porch.get_node(^"BackGarden")
@@ -109,17 +109,36 @@ func _detail_cost() -> void:
 	look(Vector3(-5.09, 1.40, 15.29), Vector3(-7.30, 2.35, 29.99), 41.0)
 	await _paired_cost("skyline", skyline)
 	if World.args.has("pictures"): await snap("skyline")
+	# Finish with the lamp and the small pieces that catch its light.
+	# Let the clock notify the porch before freezing this last view.
+	get_tree().paused = false
+	World.clock.set_time(19.0)
+	look(Vector3(-2.83, 0.36, 5.63), Vector3(-5.74, 0.30, 6.71), 63.0)
+	await bot.ticks(40)
+	get_tree().paused = true
+	var lamp := World.light.lamps[&"porch"].light as SpotLight3D
+	var small: Array[GeometryInstance3D] = []
+	for drop in porch.ice.row: small.append(drop.looks)
+	small.append(porch.snowman.get_node(^"Arms") as MeshInstance3D)
+	small.append(porch.snowman.head.get_node(^"Face") as MeshInstance3D)
+	small.append(porch.shovel.get_node(^"Looks") as MeshInstance3D)
+	if expect(lamp.is_visible_in_tree() and small.all(func(n: GeometryInstance3D) -> bool: return n != null and n.is_visible_in_tree()),
+			"lamp, ice, twigs, face and shovel visible at dusk"):
+		await _paired_cost("porch", small, lamp)
+		if World.args.has("pictures"): await snap("frost")
+	World.clock.set_time(10.0)
 	game_view()
 	Engine.max_fps = cap
 	World.clock.speed = speed
 	get_tree().paused = paused
 
 
-func _paired_cost(label: String, pieces: Array[GeometryInstance3D]) -> void:
+func _paired_cost(label: String, pieces: Array[GeometryInstance3D], lamp: Light3D = null) -> void:
 	print("  ", label, " cost, frozen view ", get_viewport().get_camera_3d().global_position, " at ", World.clock.text(), ", snow ", garden.snowfall)
 	var samples: Array[PackedFloat64Array] = []
 	for shown: bool in [true, false, false, true]:
 		for node in pieces: node.visible = shown
+		if lamp: lamp.visible = shown
 		await wait(20) # let shadows, temporal filters and render counters settle
 		samples.append(await _sample_detail(label + (" shown" if shown else " hidden")))
 	var delta := PackedFloat64Array()

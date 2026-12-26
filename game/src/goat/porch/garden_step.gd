@@ -6,7 +6,8 @@ extends RefCounted
 static func make(root: Node3D, garden: Garden) -> void:
 	var door: Dictionary = Plan.OPENINGS[&"front"]
 	var x := (float(door.from) + float(door.to)) * 0.5
-	var brick := Garden.mat(&"brick", Color("b7aba4"), 0.0, 0.93)
+	var brick := ShaderMaterial.new()
+	brick.shader = preload("res://shaders/goat/step_brick.gdshader")
 	var stone := Garden.mat(&"plaster", Color.WHITE, 0.0, 0.68)
 	var snow := PorchMake.snow()
 	var k := Kit.new()
@@ -15,7 +16,7 @@ static func make(root: Node3D, garden: Garden) -> void:
 		var wide := 1.46 + 0.18 * i
 		var deep := 1.17 + 0.34 * i
 		var mid := Vector3(x, y - 0.105, Porch.Z0 + deep * 0.5)
-		k.box(Vector3(wide, 0.17, deep), mid - Vector3.UP * 0.02, brick, 0.007)
+		_riser(k, brick, mid - Vector3.UP * 0.02, wide, deep, i)
 		Kit.solid(root, Vector3(wide, 0.21, deep), mid, &"stone", null, World.L_WORLD)
 		_flags(k, stone, mid + Vector3.UP * 0.083, wide + 0.024, deep + 0.012, i)
 		for side: float in [-1.0, 1.0]:
@@ -31,6 +32,24 @@ static func make(root: Node3D, garden: Garden) -> void:
 	nest.prompt = "Loaf on the doormat"
 	nest.spot = Transform3D(Basis(Vector3.UP, PI), mat + Vector3.UP * 0.015)
 	nest.put_on(root, mat + Vector3.UP * 0.05, 0.25)
+
+
+## Unroll each riser from the left return across the front to the right
+## return. U counts seven or eight stretchers, V the two visible courses.
+## Alpha tells the shader which riser this is. The lower one meets the snow.
+static func _riser(k: Kit, brick: Material, mid: Vector3, wide: float, deep: float, step: int) -> void:
+	var first := 0
+	if k._bufs.has(brick):
+		var prior: Kit.Buf = k._bufs[brick]
+		first = prior.v.size()
+	k.tint.a = float(step)
+	k.box(Vector3(wide, 0.17, deep), mid, brick, 0.007)
+	k.tint = Color.WHITE
+	var buf: Kit.Buf = k._bufs[brick]
+	for i in range(first, buf.v.size()):
+		var p := buf.v[i] - mid
+		var along := p.x + signf(p.x) * (deep * 0.5 - p.z)
+		buf.uv[i] = Vector2(along * (7 + step) / wide, (0.085 - p.y) / (0.070 + 0.006 * step))
 
 
 ## Stagger the joints from one course to the next. The dark pointing sits

@@ -181,15 +181,17 @@ func _lamp() -> void:
 	if World.light == null: return
 	var l := SpotLight3D.new()
 	l.light_color = Color(1.0, 0.74, 0.46)
-	l.light_energy = 3.4
+	# Let the cone fade more slowly across the boards. This keeps the ramp
+	# lit without washing out Gerald or the snow on the planter.
+	l.light_energy = 0.5
 	l.spot_range = 6.5
 	l.spot_angle = 66.0
-	l.spot_angle_attenuation = 0.7
-	l.spot_attenuation = 1.6
+	l.spot_angle_attenuation = 1.0
+	l.spot_attenuation = 0.7
 	l.shadow_enabled = false
 	l.light_specular = 0.3
 	lights.add_child(l)
-	l.look_at_from_position(LAMP + Vector3(0.0, 0.0, 0.14), LAMP + Vector3(0.9, -1.75, 1.75), Vector3.UP)
+	l.look_at_from_position(LAMP + Vector3(0.0, 0.0, 0.14), LAMP + Vector3(1.65, -1.80, 2.10), Vector3.UP)
 	l.visible = false
 	World.light.lamps[&"porch"] = {"node": lights, "light": l, "on": false, "near": true, "full": l.light_energy, "bright": 1.0, "reach": 6.5, "street": true}
 	_evening()

@@ -153,20 +153,38 @@ static func shovel_looks(n: Node3D) -> void:
 	var k := Kit.new()
 	var finish := Garden.mat(&"", Color.WHITE, 0.0)
 	k.tint = Shovel.RED
-	k.sheet(32, 10, func(u: float, v: float) -> Vector3:
-		return _scoop((u - 0.5) * 0.44, (1.0 - v) * 0.34), Kit.HERE, finish, Vector2(0.44, 0.34), 0.004)
+	# Keep the five rivets on the original grid. Put the extra samples
+	# on the shoulder and at the foot of each pressed channel.
+	var xs := PackedFloat32Array()
+	for i in range(-16, 17): xs.append(i * 0.01375)
+	for rib: float in [-0.1375, -0.06875, 0.06875, 0.1375]:
+		for dx: float in [-0.018, -0.005, 0.005, 0.018]: xs.append(rib + dx)
+	xs.sort()
+	var ys := [0.340, 0.336, 0.328, 0.320, 0.299, 0.266, 0.225, 0.180, 0.136, 0.102, 0.068, 0.034, 0.0]
+	var across := xs.size() - 1
+	var down := ys.size() - 1
+	k.sheet(across, down, func(u: float, v: float) -> Vector3:
+		return _scoop(xs[roundi(u * across)], ys[roundi(v * down)]),
+		Kit.HERE, finish, Vector2(0.44, 0.34), 0.004)
 	var blade: Kit.Buf = k._bufs[finish]
 	for i in blade.v.size():
 		var p := blade.v[i]
 		var salt := smoothstep(0.121, 0.031, p.y) * (0.16 + 0.12 * bumps(p * 88.0))
 		var wear := 0.05 * sin(87.0 * p.x) + 0.04 * bumps(p * 36.0)
-		blade.c[i] = Shovel.RED.darkened(wear).lerp(Color("dedad4"), salt)
+		# Dirt lodges at the roots of the ribs. Clothing and boots rub
+		# the high spots clean on the back of the scoop.
+		var d := _rib_distance(p.x)
+		var crease := 1.0 - smoothstep(0.001, 0.010, absf(d - 0.014))
+		var polish := 1.0 - smoothstep(0.004, 0.011, d)
+		var shade := (0.21 * crease - 0.11 * polish) * _rib_length(p.y)
+		var rim := smoothstep(0.326, 0.336, p.y)
+		blade.c[i] = Shovel.RED.darkened(wear + shade - 0.12 * rim).lerp(Color("dedad4"), salt)
 	# Follow the bottom row of the scoop exactly, including the turned
 	# corners. The steel sits above the lip, clear of the pivot at y = 0.
 	k.tint = Color("879199")
 	k.tint.a = 0.36 # galvanised steel
-	k.sheet(32, 1, func(u: float, v: float) -> Vector3:
-		return _scoop((u - 0.5) * 0.44, 0.034 - 0.032 * v) + Vector3.BACK * 0.002,
+	k.sheet(across, 1, func(u: float, v: float) -> Vector3:
+		return _scoop(xs[roundi(u * across)], 0.034 - 0.032 * v) + Vector3.BACK * 0.002,
 		Kit.HERE, finish, Vector2(0.44, 0.032), 0.003)
 	for i in [-14, -8, 0, 8, 14]:
 		_shovel_pin(k, finish, _scoop(i * 0.01375, 0.022) + Vector3.BACK * 0.002, 0.004)
@@ -175,12 +193,22 @@ static func shovel_looks(n: Node3D) -> void:
 	k.build(n, "Looks")
 
 
-## The back faces the cat. Four pressed ribs die away before the steel edge.
+static func _rib_distance(x: float) -> float:
+	return minf(absf(absf(x) - 0.06875), absf(absf(x) - 0.1375))
+
+
+static func _rib_length(y: float) -> float:
+	return smoothstep(0.034, 0.108, y) * (1.0 - smoothstep(0.299, 0.328, y))
+
+
+## The back faces the cat. Each rib dies away below the rolled top and
+## above the steel. The sheet carries the same relief on the scoop face.
 static func _scoop(x: float, y: float) -> Vector3:
 	var side := absf(x) / 0.22
 	var bowl := -0.055 * pow(side, 3.0) - 0.035 * sin(PI * minf((1.0 - y / 0.34) * 1.1, 1.0))
-	var ribs := 1.0 - smoothstep(0.002, 0.020, minf(absf(absf(x) - 0.06875), absf(absf(x) - 0.1375)))
-	return Vector3(x, y, bowl + 0.008 * ribs * smoothstep(0.034, 0.14, y))
+	var ribs := (1.0 - smoothstep(0.003, 0.016, _rib_distance(x))) * _rib_length(y)
+	var rim := smoothstep(0.041, 0.060, absf(x)) * (1.0 - smoothstep(0.002, 0.012, absf(y - 0.336)))
+	return Vector3(x, y, bowl + 0.012 * ribs + 0.006 * rim)
 
 
 static func _shovel_pin(k: Kit, m: Material, p: Vector3, r: float) -> void:
@@ -230,10 +258,20 @@ static func _shovel_grip(k: Kit, m: Material) -> void:
 		k.tube([Vector3(0.005 * s, 1.207, 0.004), Vector3(0.047 * s, 1.264, 0.004),
 			Vector3(0.057 * s, 1.317, 0.004), Vector3(0.052 * s, 1.331, 0.004),
 			Vector3(0.043 * s, 1.333, 0.004)], 0.0105, Kit.HERE, m, true, 0, 8)
-	k.tint = Color("343436")
-	k.lathe([[0.010, -0.050], [0.0145, -0.045], [0.0145, -0.039], [0.013, -0.035],
-		[0.013, 0.035], [0.0145, 0.039], [0.0145, 0.045], [0.010, 0.050]],
-		Kit.put(0, 1.333, 0.004, 0, 0, 90), m, 0, 10)
+	# Raised rubber lands help a mitten hold the wet grip. Recesses
+	# retain the original dark rubber between the worn, lighter rings.
+	var grip := [[0.010, -0.050], [0.0145, -0.045], [0.0145, -0.039], [0.012, -0.035]]
+	for i in range(-3, 4):
+		var centre := i * 0.010
+		grip.append_array([[0.0138, centre - 0.003], [0.0138, centre + 0.003], [0.012, centre + 0.005]])
+	grip.append_array([[0.0145, 0.039], [0.0145, 0.045], [0.010, 0.050]])
+	var rubber: Kit.Buf = k._bufs[m]
+	var first := rubber.v.size()
+	k.lathe(grip, Kit.put(0, 1.333, 0.004, 0, 0, 90), m, 0, 10)
+	for i in range(first, rubber.v.size()):
+		var p := rubber.v[i]
+		var height := Vector2(p.y - 1.333, p.z - 0.004).length()
+		rubber.c[i] = Color("212124").lerp(Color("505053"), smoothstep(0.012, 0.014, height))
 
 
 ## A box tree in a clay pot, for the look of the thing.

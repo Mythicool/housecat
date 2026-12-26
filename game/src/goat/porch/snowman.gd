@@ -121,28 +121,53 @@ func _make_body() -> void:
 		return p + d * (0.016 * PorchMake.bumps(p * 6.0) + 0.007 * PorchMake.bumps(p * 17.0)), Kit.HERE, _mat, Vector2(1.6, 0.8))
 	_body = k.build(self, "Body")
 	var s := Kit.new()
-	var coal := Mats.plain(Color(0.035, 0.034, 0.036), 0.6)
+	var coal := Mats.plain(Color(0.035, 0.034, 0.036), 0.36)
 	for i in 3:
 		var y := 0.66 - i * 0.092
-		var z := -sqrt(maxf(BELLY.w * BELLY.w - (y - BELLY.y) * (y - BELLY.y), 0.0)) - 0.002
-		s.sphere(Vector3(0.0125, 0.0115, 0.008), Vector3(0.004 * sin(i * 2.0), y, z), coal, 10)
+		var z := -sqrt(BELLY.w * BELLY.w - (y - BELLY.y) * (y - BELLY.y))
+		var p := Vector3(0.004 * sin(i * 2.0), y, z)
+		p.z -= 0.016 * PorchMake.bumps(p * 6.0) + 0.007 * PorchMake.bumps(p * 17.0)
+		_stone(s, coal, p, Vector3(0.0125, 0.0115, 0.008), 2.7 * i, 10)
 	var ends := Kit.new()
 	_scarf(s, ends)
 	s.build(self, "Buttons")
 	_ends = ends.build(self, "ScarfEnds")
-	# two branches that were lying about
+	# The two sticks were picked up separately. The forks sit on actual
+	# rings of the bent stem so none can pull away in silhouette.
 	var t := Kit.new()
-	var bark := Garden.mat(&"bark", Color(0.62, 0.52, 0.45), 0.5)
+	# A dusting on a pencil-thin stick. A solid stripe of snow hides the
+	# lower ends of the forks against the drift behind Gerald.
+	var bark := Garden.mat(&"bark", Color(0.72, 0.61, 0.50), 0.06, 0.17)
 	for side: float in [-1.0, 1.0]:
 		var root := Vector3(side * 0.165, 0.60, -0.015)
 		var tip := root + Vector3(side * 0.30, 0.17 if side > 0.0 else 0.11, -0.05)
-		var mid := root.lerp(tip, 0.55) + Vector3(0.0, -0.022, 0.0)
-		t.tube([root - Vector3(side * 0.05, 0.02, 0.0), root, mid, tip], [0.0078, 0.0072, 0.0060, 0.0030], Kit.HERE, bark, true, 1, 7)
-		for f: Array in [[0.60, Vector3(side * 0.055, 0.085, 0.01), 0.0040], [0.74, Vector3(side * 0.085, -0.020, -0.03), 0.0036], [0.90, Vector3(side * 0.030, 0.070, 0.02), 0.0030]]:
-			# Join each twig to the curved outer span that Kit.tube draws.
-			var from := mid.cubic_interpolate(tip, root, tip, (float(f[0]) - 0.55) / 0.45)
-			t.tube([from, from + (f[1] as Vector3) * 0.5 + Vector3(0, 0.004, 0), from + f[1]], [f[2], float(f[2]) * 0.8, 0.0014], Kit.HERE, bark, true, 1, 6)
+		var bend := root.lerp(tip, 0.32) + Vector3(0.0, -0.024, 0.012 * side)
+		var a := root.lerp(tip, 0.58 + 0.035 * side) + Vector3(0.0, -0.015, -0.007)
+		var b := root.lerp(tip, 0.74) + Vector3(0.0, -0.012 * side, -0.002)
+		var c := root.lerp(tip, 0.90 - 0.018 * side) + Vector3(0.0, -0.004, 0.005)
+		t.tint = Color("f3dfcc") if side > 0.0 else Color.WHITE
+		t.tube([root - Vector3(side * 0.05, 0.02, 0.0), root, bend, bend.lerp(a, 0.84), a,
+				a.lerp(b, 0.23), b, b.lerp(c, 0.72), c, tip],
+			[0.009, 0.008, 0.0067, 0.0062, 0.0077, 0.0054, 0.0060, 0.0040, 0.0047, 0.0027],
+			Kit.HERE, bark, false, 1, 7)
+		_sprig(t, bark, a, Vector3(side * 0.055, 0.084 - 0.009 * side, 0.01), 0.0040)
+		_sprig(t, bark, b, Vector3(side * 0.085, -0.018 + 0.010 * side, -0.03), 0.0036)
+		_sprig(t, bark, c, Vector3(side * 0.030, 0.070, 0.02 * side), 0.0030)
 	_arms = t.build(self, "Arms")
+
+
+static func _sprig(t: Kit, bark: Material, start: Vector3, reach: Vector3, width: float) -> void:
+	var elbow := start + reach * 0.47 + Vector3(-reach.x * 0.09, 0.007, 0.004)
+	var end := start + reach
+	var joint := elbow.lerp(end, 0.51)
+	t.tint = Color("f1d7bd")
+	t.tube([start, start.lerp(elbow, 0.26), elbow, joint, end - reach * 0.08, end],
+		[width * 1.3, width, width * 0.73, width * 0.79, 0.0016, 0.0], Kit.HERE, bark, false, 0, 6)
+	# A pointed winter bud grows at an angle from the last knuckle.
+	var bud := reach.normalized() * 0.007 + Vector3(0, 0.004, -0.005)
+	t.tint = Color("efa584")
+	t.tube([joint, joint + bud * 0.40, joint + bud * 0.65, joint + bud],
+		[0.0019, 0.0028, 0.0022, 0.0], Kit.HERE, bark, false, 0, 5)
 
 
 static func _join(a: float, b: float, k: float) -> float:
@@ -203,23 +228,42 @@ static func _drape(u: float, drop: float, short: bool) -> Vector3:
 	return Vector3(r * sin(a), NECK - drop, -r * cos(a))
 
 
+## Follow the same patted snow surface as SnowShapes.head, setting each
+## stone slightly into it. Keep the carrot and the expressions in place.
+static func _on_head(x: float, y: float) -> Vector3:
+	var d := Vector3(x / (0.135 * 1.02), y / (0.135 * 0.95), 0.0)
+	d.z = -sqrt(1.0 - d.length_squared())
+	var lift := 0.045 * PorchMake.bumps(d * 1.7) + 0.030 * PorchMake.bumps(d * 5.0 + Vector3(3, 1, 0))
+	return d * (0.135 * (1.0 + lift) - 0.001) * Vector3(1.02, 0.95, 1.0)
+
+
+## Uneven wet coal. The chipped planes catch small highlights from the lantern.
+static func _stone(k: Kit, mat: Material, at: Vector3, size: Vector3, phase: float, sides: int) -> void:
+	k.sheet(sides, 6 if sides == 12 else 4, func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var d := Vector3(sin(PI * v) * cos(a), cos(PI * v), -sin(PI * v) * sin(a))
+		var chip := 1.0 + 0.20 * PorchMake.bumps(d * 1.28 + Vector3(phase, 2.7, 0.0))
+		d *= chip
+		d.z = maxf(d.z, -0.89 + d.x * 0.17 + d.y * 0.22)
+		return d * size, Transform3D(Basis(Vector3.BACK, sin(phase) * 0.74), at), mat)
+
+
 ## Two stones that look at you, and a mouth of small ones. sad: somebody has taken his nose.
 func _make_face(sad: bool) -> void:
 	if is_instance_valid(_face): _face.queue_free()
 	_face = null
 	if not is_instance_valid(head): return
 	var k := Kit.new()
-	var coal := Mats.plain(Color(0.030, 0.029, 0.031), 0.55)
-	var on := func(x: float, y: float) -> Vector3: return Vector3(x, y, -sqrt(maxf(0.0182 - x * x - y * y, 0.0)) + 0.001)
+	var coal := Mats.plain(Color(0.030, 0.029, 0.031), 0.30)
 	for x: float in [-0.047, 0.047]:
-		k.sphere(Vector3(0.0150, 0.0165, 0.0095), on.call(x, 0.034 + x * 0.026), coal, 12)
+		_stone(k, coal, _on_head(x, 0.034 + x * 0.026), Vector3(0.0150, 0.0165, 0.0105), 28.0 * x, 12)
 	for i in 6:
 		var u := (i - 2.5) / 2.5
 		var y := -0.052 - 0.013 * (1.0 - u * u) if not sad else -0.066 + 0.015 * (1.0 - u * u)
 		var stone := Vector3(0.0072 + 0.001 * cos(3.0 * i), 0.0066 + 0.0012 * sin(2.0 * i), 0.0055)
-		var p: Vector3 = on.call(u * 0.050, y + 0.0015 * cos(4.1 * i))
-		k.sphere(stone, Transform3D(Basis(Vector3.BACK, sin(2.1 * i)), p), coal, 9)
-	if sad: k.sphere(Vector3(0.0125, 0.0125, 0.004), on.call(0.0, -0.006) + Vector3(0, 0, -0.0005), Mats.plain(Color(0.24, 0.28, 0.33), 0.9), 12)
+		var p := _on_head(u * 0.050, y + 0.0015 * cos(4.1 * i))
+		_stone(k, coal, p, stone, 2.1 * i, 9)
+	if sad: k.sphere(Vector3(0.0125, 0.0125, 0.004), _on_head(0.0, -0.006) + Vector3(0, 0, -0.0005), Mats.plain(Color(0.24, 0.28, 0.33), 0.9), 12)
 	_face = k.build(head, "Face", Transform3D(Basis.IDENTITY, Vector3(0.0, 0.135, 0.0)))
 
 

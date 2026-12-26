@@ -27,6 +27,7 @@ func go() -> void:
 			tris += mesh.surface_get_array_index_len(i) / 3
 		detail += tris
 		print("  ", piece, " ", tris, " tris, ", mesh.get_surface_count(), " surfaces")
+		if piece == "Doorstep": _check_bricks(mesh)
 		if piece == "Woodline":
 			# Check that all three distant bands share one treatment of snow.
 			var forest := preload("res://shaders/house/woodland.gdshader")
@@ -59,6 +60,7 @@ func go() -> void:
 		for i in shape.get_surface_count(): count += shape.surface_get_array_index_len(i) / 3
 		var limit := 1 if prop.name == &"ScarfEnds" else 2
 		var item := "Shovel" if prop.name == &"Looks" else str(prop.name)
+		if item == "Shovel": expect(count < 6000, "the moulded shovel fits its triangle budget")
 		expect(count > 0 and shape.get_surface_count() <= limit,
 			"%s (%d surfaces, %d tris)" % [item, shape.get_surface_count(), count])
 	var grass := World.stage.get_node_or_null(^"GardenHunt/MouseRun/WinterGrass") as MeshInstance3D
@@ -159,6 +161,20 @@ func _edges(hour: String) -> void:
 	await _canopy(hour)
 	await _evergreens(hour)
 	await _door_and_outlook(hour)
+	await _porch_light(hour)
+
+
+func _porch_light(hour: String) -> void:
+	# Fixed patches of snow in the lamp cone, seen from the ramp, under
+	# the bench and from the glass. The last view checks the corner bond.
+	var seat := Vector3(Porch.X0 + 0.583, Porch.DECK + 0.420, 7.02)
+	await sheet("lamp_" + hour, [
+		[Vector3(-1.24, 0.12, 6.37), Vector3(-5.15, 0.28, 6.40), 54.0],
+		[Vector3(-3.26, 0.33, 5.77), Vector3(-5.74, 0.32, 6.49), 60.0],
+		[seat + Vector3(0.31, -0.15, -0.67), seat + Vector3(0.0, -0.17, -0.39), 40.0],
+		[seat + Vector3(0.35, -0.10, 0.52), seat + Vector3(0.0, -0.12, 0.34), 38.0],
+		[Vector3(-5.42, 0.88, 5.62), Snowman.AT + Vector3(-0.025, 0.84, -0.11), 29.0],
+		[Vector3(0.55, -0.015, 6.99), Vector3(0.87, -0.14, 6.43), 39.0]], 2, 680, 14)
 
 
 func _door_and_outlook(hour: String) -> void:
@@ -298,6 +314,9 @@ func _ice_and_trees() -> void:
 
 
 func _skyline(dusk: bool) -> void:
+	var spot := World.light.lamps[&"porch"].light as SpotLight3D
+	expect(spot != null and not spot.shadow_enabled and World.light.is_on(&"porch") == dusk,
+		"unshadowed porch light %s" % ("on at dusk" if dusk else "off by day"))
 	# Each house uses one window material for the whole facade. It keeps
 	# the same random pattern of rooms when the clock brings the lamps on.
 	var count := 0
@@ -312,6 +331,31 @@ func _skyline(dusk: bool) -> void:
 			break
 	expect(count == Garden.NEIGHBOURS.size(), "%d houses have %s" %
 		[count, "some lit windows at dusk" if dusk else "unlit windows by day"])
+
+
+## Both steps share a surface. Alpha selects the step, U continues round
+## the side and V spans two courses. A default box UV would stretch one
+## brick over the entire riser.
+func _check_bricks(mesh: ArrayMesh) -> void:
+	var lo := [Vector2(INF, INF), Vector2(INF, INF)]
+	var hi := [Vector2(-INF, -INF), Vector2(-INF, -INF)]
+	var brick_surfaces := 0
+	for i in mesh.get_surface_count():
+		var mat := mesh.surface_get_material(i) as ShaderMaterial
+		if not mat or mat.shader != preload("res://shaders/goat/step_brick.gdshader"): continue
+		brick_surfaces += 1
+		var data := mesh.surface_get_arrays(i)
+		var uvs: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+		var colors: PackedColorArray = data[Mesh.ARRAY_COLOR]
+		for j in uvs.size():
+			var step := roundi(colors[j].a)
+			lo[step] = uvs[j].min(lo[step])
+			hi[step] = uvs[j].max(hi[step])
+	var wrapped := 0
+	for i in 2:
+		var corner := 0.5 * (7 + i)
+		if lo[i].x < -corner and hi[i].x > corner and lo[i].y < 0.1 and hi[i].y >= 2.0: wrapped += 1
+	expect(brick_surfaces == 1 and wrapped == 2, "two courses wrap both steps on one brick surface")
 
 
 func _scenery() -> void:
@@ -342,6 +386,7 @@ func _scenery() -> void:
 	var lamps := (porch.lights.get_node(^"Bulbs") as MultiMeshInstance3D).multimesh
 	expect(lamps.instance_count == 76, "76 porch bulbs share a mesh")
 	for row: Array in [["Bushes", shrubs.mesh, 1], ["Winterberry", fruit.mesh, 2],
+			["Arms", porch.snowman.get_node(^"Arms").mesh, 1], ["Face", porch.snowman.head.get_node(^"Face").mesh, 1],
 			["PotTree", porch.get_node(^"PotTree").mesh, 3], ["Rail", porch.get_node(^"Rail").mesh, 2],
 			["Deck", porch.get_node(^"Deck").mesh, 2], ["Bench", porch.get_node(^"Bench").mesh, 1], ["BenchSnow", porch.get_node(^"BenchSnow").mesh, 1],
 			["Lantern", porch.lights.get_node(^"Lantern").mesh, 1], ["Bulb", porch.lights.get_node(^"Bulb").mesh, 1],
