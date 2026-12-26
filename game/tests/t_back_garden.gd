@@ -109,6 +109,12 @@ func _detail_cost() -> void:
 	look(Vector3(-5.09, 1.40, 15.29), Vector3(-7.30, 2.35, 29.99), 41.0)
 	await _paired_cost("skyline", skyline)
 	if World.args.has("pictures"): await snap("skyline")
+	# The cut ends occupy nearly the entire view from the front corner.
+	var shed := yard.get_node(^"WoodStore") as MeshInstance3D
+	var pile: Array[GeometryInstance3D] = [shed]
+	look(shed.global_position + Vector3(-0.34, 0.44, 0.54), shed.global_position + Vector3(-0.26, 0.46, 0.2), 50.0)
+	await _paired_cost("firewood", pile)
+	if World.args.has("pictures"): await snap("rings")
 	# Finish with the lamp and the small pieces that catch its light.
 	# Let the clock notify the porch before freezing this last view.
 	get_tree().paused = false
@@ -351,6 +357,15 @@ func _snow_views() -> void:
 		if h > 12.0: _stand(-1.1, 10.9, 0.0) # face the same way after waiting through the long shot list
 		await bot.ticks(25)
 		var light := "morning" if h < 12.0 else "dusk"
+		# Both shoulders of the bend, looking into the trench and out at
+		# paw height. Use the route above so the cat makes the hollows.
+		await sheet("bend_" + light, [
+			[Vector3(-3.69, 0.19, 6.35), Vector3(-2.08, -0.13, 6.36), 55.0],
+			[Vector3(-3.64, 0.17, 6.07), Vector3(-3.30, 0.018, 6.40), 48.0],
+			[Vector3(-3.08, 0.17, 6.33), Vector3(-3.52, 0.008, 6.33), 58.0],
+			[Vector3(-3.43, 0.11, 6.10), Vector3(-3.03, 0.028, 6.42), 57.0],
+			[Vector3(-2.44, 0.23, 6.27), Vector3(-3.40, -0.026, 6.39), 44.0],
+			[Vector3(-3.30, 0.54, 6.85), Vector3(-3.26, -0.03, 6.20), 51.0]], 2, 704, 14)
 		await sheet("trail_" + light, [
 			[foot + Vector3(0.45, 0.09, -0.14), foot + Vector3(0, 0.052, -0.03), 33.0],
 			[foot + Vector3(-0.8, 0.30, -0.54), foot + Vector3(0, 0.14, 0), 38.0],

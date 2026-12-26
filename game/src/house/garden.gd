@@ -607,8 +607,29 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 			var b := _rng.randf_range(0.72, 1.0)
 			var wide := len * _rng.randf_range(0.10, 0.17) + 0.02
 			if twigs == 6 and low > 0.0:
-				# The last, upturned needles are too narrow to hold a drift.
-				_fir_snow(k, white, root, line, spread, a, lerpf(0.72, b, 0.58), wide, fold, yaw)
+				# Two tufts can hold separate clumps. Leave needles showing
+				# between them, or let the tips meet over the bend.
+				var tip := lerpf(0.72, b, 0.58)
+				# The lowest twigs brush the ground. End the clump on the
+				# first downward bend, before it can bridge to the lawn.
+				var limit := 0.225 + 0.028 * sin(3.71 * yaw)
+				for j in steps:
+					var h := y + spine[j + 1].y
+					if h >= limit: continue
+					var fraction := inverse_lerp(y + spine[j].y, h, limit)
+					tip = minf(tip, (j + fraction) / steps)
+					break
+				if (tip - a) * len < 0.075: continue
+				var end_point: Vector3 = line.call(tip)
+				var low_tip := 1.0 - smoothstep(0.22, 0.68, y + end_point.y)
+				wide *= 0.94 - 0.25 * low_tip
+				if (tip - a) * len > 0.28 and sin(yaw * 1.73) > -0.55:
+					var seam := lerpf(a, tip, 0.54 + 0.087 * sin(yaw * 3.7))
+					var gap := (tip - a) * (0.014 + 0.060 * cos(yaw * 2.36))
+					_fir_snow(k, white, root, line, spread, a, seam - gap, wide, fold, yaw, 4)
+					_fir_snow(k, white, root, line, spread, seam + gap, tip, wide * 0.76, fold, yaw + 2.3, 4)
+				else:
+					_fir_snow(k, white, root, line, spread, a, tip, wide, fold, yaw, 6)
 				continue
 			var pad := func(u: float, v: float) -> Vector3:
 				# Round the corners in both directions, then roll the rim
@@ -641,50 +662,55 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 	k.shift = shift
 
 
-## Wrap the low boughs in six cross sections. The underside follows the
-## folded needles, with a little snow hanging below them at either edge.
+## Snow tucked around the folded spray. The broad crown rounds off into a
+## hanging lip. Use fewer rings for the two shorter clumps on a long bough.
 static func _fir_snow(k: Kit, white: Material, root: Transform3D, line: Callable, spread: Callable,
-		a: float, b: float, wide: float, fold: float, phase: float) -> void:
-	const SECTION := [Vector2(0, -0.28), Vector2(-0.80, -0.34), Vector2(-1, 0.12),
-			Vector2(-0.69, 0.88), Vector2(0, 1), Vector2(0.69, 0.88),
-			Vector2(1, 0.12), Vector2(0.80, -0.34), Vector2(0, -0.28)]
+		a: float, b: float, wide: float, fold: float, phase: float, rings: int) -> void:
+	const SECTION := [Vector2(0, -0.32), Vector2(-0.78, -0.56), Vector2(-1, 0.08),
+			Vector2(-0.70, 0.87), Vector2(0, 1), Vector2(0.70, 0.87),
+			Vector2(1, 0.08), Vector2(0.78, -0.56), Vector2(0, -0.32)]
 	var pad := func(u: float, v: float) -> Vector3:
 		var s: Vector2 = SECTION[roundi(8.0 * u)]
-		var angle := PI * (0.11 + 0.78 * v)
+		var angle := PI * (0.13 + 0.74 * v)
 		var t := 0.5 - 0.5 * cos(angle)
 		var q := lerpf(b, a, t)
 		var p: Vector3 = line.call(q)
-		# A lobe on one side faces a hollow on the other. Carry a little
-		# of the broad middle out to the tip so the end stays blunt.
-		var waist := minf(wide, spread.call(lerpf((a + b) * 0.5, q, 0.67)))
-		var radius := pow(sin(angle), 0.78)
-		var swell := sin(phase + 10.5 * t + 1.6 * s.x)
-		var x := waist * radius * (s.x * (0.77 + 0.20 * swell) + 0.11 * sin(phase + 5.0 * t))
-		var depth := (0.016 + 0.48 * waist) * radius * (0.92 + 0.22 * swell)
-		return p + Vector3(x, depth * s.y - fold * absf(x) - 0.004, 0)
-	k.sheet(8, 5, pad, root, white)
+		# Follow the midrib, with a little snow spilling to either side
+		# over the twigs. Vary width and depth together along each lobe.
+		var waist := minf(wide, spread.call(lerpf((a + b) * 0.5, q, 0.76)))
+		var radius := pow(sin(angle), 0.83)
+		var swell := sin(phase + 8.2 * t + 1.4 * s.x)
+		var x := waist * radius * (s.x * (0.78 + 0.17 * swell) + 0.13 * sin(phase + 5.0 * t))
+		var depth := (0.013 + 0.52 * waist) * radius * (0.95 + 0.19 * swell)
+		var roll := fold * absf(x) * absf(s.x) * 0.76
+		return p + Vector3(x, depth * s.y - roll - 0.004, 0)
+	k.sheet(8, rings - 1, pad, root, white)
 	var buf: Kit.Buf = k._bufs[white]
-	var first := buf.v.size() - 6 * 9
-	# Cool reflected light along the rolled edge, dark at the stem.
-	const SHADE := [Color("8296aa"), Color("a5baca"), Color("cad9e6"), Color("edf3fa"), Color.WHITE]
-	for j in 6:
+	var first := buf.v.size() - rings * 9
+	# The spruce shades the undersides even in blue skylight. Carry a
+	# little of the rim colour across the rounded ends of the crown.
+	const SHADE := [Color("768da5"), Color("91a9bd"), Color("aec4d6"), Color("d7e5f0"), Color.WHITE]
+	for j in rings:
+		var end_shade := 0.30 if j == 0 or j == rings - 1 else 0.0
 		for i in 9:
-			buf.c[first + j * 9 + i] = SHADE[mini(i, 8 - i)]
-	# Close each end with a fan reaching into the midrib. Blend its
-	# outward normal into the last ring so light rolls around the tip.
+			var side := mini(i, 8 - i)
+			buf.c[first + j * 9 + i] = SHADE[side].lerp(SHADE[maxi(side - 1, 0)], end_shade)
+	# Continue the sag of the bough through both ends of the cap.
 	for end in 2:
-		var row := first + end * 5 * 9
+		var row := first + end * (rings - 1) * 9
 		var pole := buf.v.size()
-		var out := root.basis.z * (2.0 * end - 1.0)
+		var q := b if end == 0 else a
+		var p: Vector3 = line.call(q)
+		var inner: Vector3 = line.call(lerpf(q, (a + b) * 0.5, 0.2))
+		var out := root.basis * (p - inner).normalized()
 		var across := root.basis.x
-		var p: Vector3 = line.call(b if end == 0 else a)
 		buf.v.append(root * (p - Vector3.UP * 0.004))
 		buf.n.append(out)
 		buf.t.append(Vector4(across.x, across.y, across.z, 1.0))
 		buf.uv.append(Vector2(0.5, end))
 		buf.c.append(SHADE[2])
 		for i in 9:
-			buf.n[row + i] = (buf.n[row + i] + out * 0.55).normalized()
+			buf.n[row + i] = (buf.n[row + i] + out * 0.65).normalized()
 		for i in 8:
 			buf.tri.append(Vector3(pole, row + i + 1 - end, row + i + end))
 

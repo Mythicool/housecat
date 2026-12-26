@@ -269,25 +269,58 @@ static func _cone(k: Kit, m: Material, garden: Garden, size: float) -> void:
 			if ray.y < -0.72: continue
 			var wear := cos(phase + 1.2 * i - 2.7 * j)
 			var r := radius * (1.0 + 0.095 * twist)
-			var half := ray.cross(Vector3.BACK) * (r * (0.36 + 0.038 * wear))
-			var heel := base + step * (i - 0.33) + ray * (0.33 * r)
-			var shoulder := base + step * (i + 0.50 + 0.24 * twist) + ray * (0.91 * r)
-			var ridge := shoulder + ray * (0.08 * r) + step * 0.12
-			var brow := shoulder + step * (0.48 + 0.09 * wear) + ray * (0.07 * r)
-			var crest := brow + step * 0.11 + ray * (0.057 * r) + half * (0.17 * twist)
-			var shade := Color("48291c").lerp(Color("99623b"), 0.48 + 0.23 * twist + 0.21 * cos(phase))
-			k.tint = shade.darkened(0.31)
-			k.quad(heel - half * 0.42, heel, ridge, shoulder - half, m)
-			k.quad(heel, heel + half * 0.42, shoulder + half, ridge, m)
-			k.tint = shade
-			k.quad(shoulder - half, ridge, crest, brow - half * 0.85, m)
-			k.quad(ridge, shoulder + half, brow + half * 0.85, crest, m)
-			# Exposed pale edges sometimes snap back to the darker brow.
-			if wear > 0.93: continue
-			var lip := brow + step * (0.40 - 0.14 * wear) - ray * (0.035 * r) + half * (0.27 * twist)
-			k.tint = shade.lerp(Color("c89762"), 0.36 + 0.15 * wear)
-			k.quad(brow - half * 0.85, crest, lip + step * 0.12, lip - half * 0.43, m)
-			k.quad(crest, brow + half * 0.85, lip + half * 0.43, lip + step * 0.12, m)
+			var half := ray.cross(Vector3.BACK) * (r * (0.38 + 0.035 * wear))
+			# Stagger the belts and roll the edges back towards the core.
+			# Each scale has one continuous crown, darker under its neighbours.
+			var row := i + 0.23 * sin(phase + i * 0.83 + j * TAU / 9.0)
+			var heel := base + step * (row - 0.42) + ray * (0.28 * r)
+			var shoulder := base + step * (row + 0.43 + 0.21 * twist) + ray * (0.84 * r)
+			var ridge := shoulder + ray * (0.112 * r) + step * 0.10
+			var brow := shoulder + step * (0.52 + 0.09 * wear) + ray * (0.085 * r)
+			var crest := brow + step * 0.13 + ray * (0.103 * r) + half * (0.13 * twist)
+			var lip := brow + step * (0.43 - 0.10 * wear) - ray * (0.024 * r) + half * (0.16 * twist)
+			var tip := lip + step * (0.13 + 0.12 * twist) + ray * (0.062 * r)
+			var points := PackedVector3Array([
+				heel - half * 0.39, heel, heel + half * 0.39,
+				shoulder - half, ridge, shoulder + half,
+				brow - half * 0.91, crest, brow + half * 0.91,
+				lip - half * (0.55 + 0.13 * wear), tip, lip + half * (0.55 - 0.13 * wear)])
+			var rows := 2 if wear > 0.93 else 3 # some tips have snapped off
+			var buf: Kit.Buf = k._bufs[m]
+			var start := buf.c.size()
+			k.sheet(2, rows, func(u: float, v: float) -> Vector3:
+				return points[roundi(v * rows) * 3 + roundi(u * 2)], Kit.HERE, m)
+			var shade := Color("502d1d").lerp(Color("936446"), 0.46 + 0.24 * twist + 0.22 * cos(phase))
+			var edge := shade.lerp(Color("c99e72"), 0.40 + 0.19 * wear)
+			var colours := [shade.darkened(0.55), shade.darkened(0.36), shade, edge]
+			for band in rows + 1:
+				var tint: Color = colours[band]
+				buf.c[start + band * 3] = tint.darkened(0.16 + 0.09 * twist)
+				buf.c[start + band * 3 + 1] = tint.lightened(0.057)
+				buf.c[start + band * 3 + 2] = tint.darkened(0.16 - 0.09 * twist)
+	_needles(k, m, garden, phase)
+
+
+## Loose needles stop at the drift beside each cone. Their thin tips sink
+## into the crust even where the mesh bends away from the cone's tangent.
+static func _needles(k: Kit, m: Material, garden: Garden, phase: float) -> void:
+	var pose := k.frame
+	k.frame = Kit.HERE
+	for i in 5:
+		var angle := phase + i * 2.42
+		var drift := sin(phase * 1.7 + i * 4.1)
+		var p := pose * (Vector3(cos(angle), 0.0, 1.48 * sin(angle)) * (0.052 + 0.015 * drift))
+		# Wind turns the loose needles. A few come to rest crosswise.
+		var axis := Vector3.BACK.rotated(Vector3.UP, angle * 0.77 + drift * 0.83)
+		var side := Vector3.UP.cross(axis)
+		k.tint = Color("3d542e").lerp(Color("926337"), 0.46 + 0.41 * sin(phase + i * 0.78))
+		k.sheet(2, 2, func(u: float, v: float) -> Vector3:
+			var bend := sin(PI * v)
+			var across := (u - 0.5) * (0.00053 + 0.00115 * bend)
+			var q := p + axis * ((v - 0.5) * (0.024 + 0.008 * drift)) + side * (across + bend * drift * 0.0016)
+			q.y = garden.snow_level(q.x, q.z) + 0.00042 + bend * 0.0008 - absf(across) * 0.65 - v * 0.00063
+			return q, Kit.HERE, m)
+	k.frame = pose
 
 
 ## First surface in SeedSpill. The tight inner edge follows the square

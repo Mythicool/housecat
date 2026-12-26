@@ -197,6 +197,25 @@ func _door_and_outlook(hour: String) -> void:
 
 
 func _evergreens(hour: String) -> void:
+	# Approach each tree across its own slope. Keep the lowest branches
+	# against the snow as well as against distant trees and fence rails.
+	var east := Vector3(11.6, garden.snow_level(11.6, 8.6), 8.6)
+	var west := Vector3(-11.4, garden.snow_level(-11.4, 13.4), 13.4)
+	var cones := Vector3(10.72, garden.snow_level(10.72, 9.61), 9.61)
+	var pair := Vector3(-10.12, garden.snow_level(-10.12, 13.06), 13.06)
+	var wood := yard.get_node(^"WoodStore").position as Vector3
+	await sheet("sprays_" + hour, [
+		[Vector3(10.04, -0.145, 8.41), Vector3(10.94, 0.23, 8.70), 37.0],
+		[Vector3(-9.99, -0.11, 13.12), Vector3(-10.82, 0.15, 13.37), 40.0],
+		[east + Vector3(-1.95, 0.38, 1.22), east + Vector3(-0.4, 0.18, 0.1), 42.0],
+		[west + Vector3(1.76, 0.35, 0.49), west + Vector3(0.34, 0.06, 0.0), 43.0]], 2, 704, 14)
+	await sheet("boughs_" + hour, [
+		[east + Vector3(-1.57, 0.17, 0.60), east + Vector3(-0.32, 0.18, 0.20), 44.0],
+		[west + Vector3(1.14, 0.18, -1.02), west + Vector3(0.25, 0.34, -0.38), 46.0],
+		[cones + Vector3(-0.12, 0.13, 0.22), cones + Vector3(0, 0.015, 0), 40.0],
+		[pair + Vector3(0.22, 0.115, -0.07), pair + Vector3(0, 0.015, 0), 42.0],
+		[wood + Vector3(-0.34, 0.44, 0.54), wood + Vector3(-0.26, 0.46, 0.2), 50.0],
+		[wood + Vector3(0.78, 0.33, 0.71), wood + Vector3(0.49, 0.46, 0.2), 42.0]], 2, 704, 14)
 	await sheet("firs_" + hour, [
 		[Vector3(10.42, -0.105, 9.89), Vector3(10.96, 0.08, 9.31), 46.0],
 		[Vector3(9.65, 0.01, 8.35), Vector3(11.33, 0.22, 8.77), 49.0],
@@ -297,6 +316,7 @@ func _ice_and_trees() -> void:
 	# copies keep the simpler sprays, with the same three shared surfaces.
 	var near := 0
 	var placed := 0
+	_fir_feet()
 	var triangles_drawn := 0
 	for kind in 3:
 		var firs := (garden.get_node("Firs%d" % kind) as MultiMeshInstance3D).multimesh
@@ -311,6 +331,36 @@ func _ice_and_trees() -> void:
 			"fir %d shares wood, needles and snow across %d trees (%d tris)" % [kind, firs.instance_count, count])
 	expect(placed == 17 and triangles_drawn < 150000,
 		"all %d firs fit the geometry budget (%d tris before shadows)" % [placed, triangles_drawn])
+
+
+## Keep the shadows on the two trees that can be approached. A change
+## to the instance order should not cast shade in an empty part of the yard.
+func _fir_feet() -> void:
+	var lawn := (garden.get_node(^"Snow") as MeshInstance3D).get_active_material(0) as ShaderMaterial
+	var beds: Variant = lawn.get_shader_parameter(&"fir_beds")
+	var cover := lawn.get_shader_parameter(&"fir_cover") as Texture2D
+	if not expect(beds is PackedVector4Array and beds.size() == 2 and cover != null,
+			"the two playable firs share a single contact mask"): return
+	var image: Image
+	if World.args.has("pictures"): image = cover.get_image()
+	for kind in 2:
+		var firs := garden.get_node("Firs%d" % kind) as MultiMeshInstance3D
+		var tree := firs.global_transform * firs.multimesh.get_instance_transform(0)
+		var bed: Vector4 = beds[kind]
+		expect(Vector2(tree.origin.x, tree.origin.z).distance_to(Vector2(bed.x, bed.y)) < 0.005 and bed.z > 0.0,
+			"fir %d shade sits at the trunk" % kind)
+		if image:
+			var width := image.get_width() / 2
+			var start := roundi(bed.w * image.get_width()) - width / 2
+			var rim := 0.0
+			var peak := 0.0
+			for y in image.get_height():
+				for x in width:
+					var shade := image.get_pixel(start + x, y).r
+					peak = maxf(peak, shade)
+					if x == 0 or x == width - 1: rim = maxf(rim, shade)
+			expect(peak > 0.05 and rim < peak * 0.1,
+				"fir %d shade fades before the next patch (%.3f at edge, peak %.3f)" % [kind, rim, peak])
 
 
 func _skyline(dusk: bool) -> void:

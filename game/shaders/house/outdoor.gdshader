@@ -83,48 +83,53 @@ float fence_shade(vec2 p, float pixel) {
 
 #ifdef FIR_NEEDLES
 // Return the exposed fraction of the spray in alpha, negative outside it.
-vec4 fir_colour(vec3 leaf, vec2 uv, float variation, float distance_to_eye) {
+vec4 fir_colour(vec3 leaf, vec2 uv, float variation, float distance_to_eye, out float tilt) {
+	tilt = 0.0;
+	float flank = sign(uv.x - 0.5);
 	float side = abs(uv.x * 2.0 - 1.0);
 	float growth = smoothstep(0.08, 0.96, uv.y + side * 0.29);
-	// Each shoot has a constant vertex tint. Offset its two flanks separately.
-	float offset = leaf.g * 184.0 + sign(uv.x - 0.5) * 0.63;
+	// The tint is constant along a shoot. Stagger the rows on either side.
+	float offset = leaf.g * 184.0 + flank * 0.63;
 	leaf *= mix(vec3(0.76, 0.83, 0.91), vec3(1.45, 1.32, 1.16), growth);
 	leaf *= 0.74 + 0.56 * variation;
-	// Older needles fan out below the younger, forward-swept row.
-	float sweep = uv.y - side * (0.14 + 0.12 * uv.y + 0.052 * side);
-	vec2 rows = vec2(sweep, sweep + side * (0.09 + 0.025 * side));
+	// Older needles spread laterally. The fresh tips sweep further forward.
+	vec2 rows = uv.y - side * (vec2(0.13, 0.048) + uv.y * vec2(0.15, 0.09) + side * vec2(0.066, 0.031));
 	vec2 pixel = fwidth(rows);
 	float span = max(pixel.x, pixel.y);
 	float nearby = 1.0 - smoothstep(1.5, 6.0, distance_to_eye);
-	// Even when a single needle is too fine to resolve, a whole tuft
-	// can still make a notch. Fade each scale at its own pixel width.
+	// Resolve the envelope of a whole tuft before cutting individual gaps.
 	float detail = nearby * (1.0 - smoothstep(0.038, 0.145, span));
 	float exposure = 0.0;
 	if (detail > 0.0) {
-		float tuft = noise(vec2(sweep * 11.5 + offset, side * 1.55 + offset));
-		float fine = 1.0 - smoothstep(0.007, 0.031, span);
-		float mid = 1.0 - smoothstep(0.026, 0.083, span);
-		float reach = 0.27 + 0.80 * tuft;
+		float tuft = noise(vec2(rows.x * 10.5 + offset, side * 1.35 + offset));
+		float mid = 1.0 - smoothstep(0.024, 0.077, span);
+		float reach = 0.24 + 0.81 * tuft;
 		float ridge = 0.0;
 		if (mid > 0.0) {
-			float row = rows.y * 28.0 + offset + (tuft - 0.5) * 1.4;
-			float needles = noise(vec2(row * 1.55, side * 3.4));
-			float tips = noise(vec2(row * 0.87 + 3.4 * side, offset));
-			reach = mix(reach, 0.13 + 0.25 * tuft + 0.78 * max(needles, 0.76 * tips), mid);
-			ridge = mid * (needles * 1.42 + 0.60 * tips - 1.0);
+			float curl = tuft - 0.5;
+			float spray = noise(vec2(rows.y * 23.0 + 0.83 * curl, offset + side * 1.48));
+			reach = mix(reach, 0.18 + 0.36 * tuft + 0.60 * spray, mid);
+			ridge = mid * (spray - 0.5);
+			// Each row has its own pitch. Shorter, darker needles below
+			// show through between the tapered blades of the upper layer.
+			vec2 count = vec2(38.0, 25.0) + fract(offset * 0.71) * vec2(11.0, 8.0);
+			float fine = 1.0 - smoothstep(0.24, 0.79, span * count.x);
+			if (fine > 0.0) {
+				vec2 phase = rows * count + offset + vec2(0.92, -0.53) * curl + (spray - 0.5) * vec2(0.21, 0.43);
+				vec2 seed = vec2(hash(vec2(floor(phase.x), 1.0)), hash(vec2(floor(phase.y), 2.0)));
+				vec2 across = fract(phase) - 0.5 + (seed - 0.5) * 0.24;
+				float width = 0.45 - 0.16 * side;
+				vec2 blade = 1.0 - smoothstep(vec2(0.22 * width), vec2(width + 0.05), abs(across));
+				vec2 tips = blade * (vec2(0.56, 0.49) + seed * 0.44);
+				reach = mix(reach, 0.13 + 0.29 * tuft + 0.77 * max(tips.x, tips.y), fine);
+				ridge += fine * (0.95 * tips.x + 0.51 * tips.y - 0.51);
+				tilt = flank * detail * fine * dot(across, blade * vec2(0.91, 0.48));
+			}
 		}
-		if (fine > 0.0) {
-			vec2 phase = rows * vec2(57.0, 39.0) + offset + (tuft - 0.5) * vec2(1.4, -0.8);
-			vec2 seed = vec2(hash(vec2(floor(phase.x), 1.0)), hash(vec2(floor(phase.y), 2.0)));
-			vec2 tips = max(vec2(0.0), 1.0 - abs(fract(phase) - 0.5 + (seed - 0.5) * 0.16) * 2.4);
-			tips *= 0.53 + 0.47 * seed;
-			reach += fine * (0.42 * max(tips.x, tips.y * 0.85) - 0.16);
-			ridge += fine * (1.12 * tips.x + 0.61 * tips.y - 0.54);
-		}
-		reach -= 0.30 * smoothstep(0.76, 1.0, uv.y);
-		if (side > mix(1.0, max(0.12, reach), detail)) return vec4(0.0, 0.0, 0.0, -1.0);
+		reach *= 1.0 - 0.74 * smoothstep(0.68, 1.0, uv.y);
+		if (side > mix(1.0, max(0.08, reach), detail)) return vec4(0.0, 0.0, 0.0, -1.0);
 		exposure = detail * smoothstep(0.10, 0.72, side + 0.20 * growth);
-		leaf *= max(0.32, 1.0 + detail * (ridge + 0.86 * (tuft - 0.5)));
+		leaf *= max(0.36, 1.0 + detail * (ridge + 0.73 * (tuft - 0.5)));
 		float stem = (1.0 - smoothstep(0.008, 0.045, side)) * (1.0 - uv.y);
 		leaf = mix(leaf, vec3(0.061, 0.038, 0.02), stem * mid * detail);
 	}
@@ -314,13 +319,15 @@ void fragment() {
 	float n = noise(wp.xz * 9.0 + wp.y * 3.0) * 0.6 + noise(wp.xz * 31.0 + wp.y * 11.0) * 0.4;
 	float cover = max(smoothstep(0.42, 0.62, wn.y + (n - 0.5) * 0.5) * snow, ground);
 #ifdef FIR_NEEDLES
-	vec4 fir = fir_colour(a, UV, n, length(VERTEX));
+	float tilt;
+	vec4 fir = fir_colour(a, UV, n, length(VERTEX), tilt);
 	if (fir.a < 0.0) discard;
 	a = fir.rgb;
+	NORMAL = normalize(NORMAL + TANGENT * tilt);
 	// The pale undersides catch reflected light above the snow. Direct
 	// sunlight also passes through the thinner edges of each tuft.
 	float underside = 1.0 - smoothstep(-0.65, 0.25, FRONT_FACING ? wn.y : -wn.y);
-	a *= 1.0 + vec3(0.46, 0.56, 0.73) * fir.a * underside;
+	a += (a * vec3(0.46, 0.56, 0.73) + vec3(0.004, 0.007, 0.007)) * fir.a * underside;
 	BACKLIGHT = a * (0.35 * fir.a);
 	cover *= smoothstep(0.47, 0.88, n);
 #endif
@@ -349,6 +356,7 @@ void fragment() {
 		// Vertex tint retains the soft occlusion in the hollows around trunks.
 		a *= COLOR.rgb * (1.0 + 0.095 * drift + 0.025 * (n - 0.5));
 		a *= 1.0 - vec3(0.96, 0.88, 0.79) * fence_shade(wp.xz, pixel);
+		a *= 1.0 - vec3(1.0, 0.90, 0.74) * fir_shade(wp.xz);
 		a *= 1.0 - vec3(1.0, 0.92, 0.80) * paw_shade(wp);
 		if (dot(wp.xz, wp.xz) > 256.0) {
 			a *= 1.0 - vec3(0.55, 0.49, 0.42) * shelter(wp.xz);

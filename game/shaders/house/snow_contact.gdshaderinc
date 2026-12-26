@@ -22,3 +22,17 @@ float paw_shade(vec3 point) {
 	}
 	return 0.17 * belly * belly + 0.52 * pad;
 }
+
+// Each square follows one actual tree. A missing garden leaves its scale
+// at zero. Only snow inside the nearer square needs a texture lookup.
+uniform vec4 fir_beds[2];
+uniform sampler2D fir_cover : filter_linear, repeat_disable, hint_default_black;
+
+float fir_shade(vec2 point) {
+	vec2 a = point - fir_beds[0].xy;
+	vec2 b = point - fir_beds[1].xy;
+	vec4 tree = dot(a, a) < dot(b, b) ? fir_beds[0] : fir_beds[1];
+	vec2 d = (point - tree.xy) * tree.z;
+	if (tree.z <= 0.0 || max(abs(d.x), abs(d.y)) >= 0.5) return 0.0;
+	return textureLod(fir_cover, vec2(tree.w + 0.5 * d.x, 0.5 + d.y), 0.0).r;
+}

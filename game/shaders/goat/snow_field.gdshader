@@ -14,6 +14,7 @@ varying vec3 wp;
 varying float lawn;
 varying float bank;
 varying vec3 lawn_normal;
+varying float depth;
 
 float hash(vec2 p) { uvec2 q = uvec2(ivec2(p) + 65536); uint n = q.x * 1597334677u ^ q.y * 3812015801u; n = n * 1664525u + 1013904223u; n ^= n >> 16u; n *= 1664525u; return float(n ^ (n >> 15u)) / 4294967295.0; }
 // Reuse the four values for the height and its exact derivatives. This
@@ -45,17 +46,42 @@ vec4 powder(vec3 p) {
 float ripple(vec2 p) { return 0.020 * (noise(p * 2.3) - 0.5) + 0.010 * (noise(p * 6.1 + 7.0) - 0.5) + 0.0035 * (noise(p * 17.0 + 3.0) - 0.5); }
 float crumbs(vec2 p) { return 0.014 * (noise(p * 38.0) - 0.4) + 0.008 * (noise(p * 83.0 + 5.0) - 0.4); }
 
-// 0 untouched .. 1 trampled
-float worn(vec2 uv) { return smoothstep(0.004, 0.05, abs(textureLod(untouched, uv, 0.0).r - textureLod(high, uv, 0.0).r)); }
+// Filter the displacement only, so the untouched sill, bank and heap retain
+// their exact shape. Three linear samples at -1.25, 0, +1.25 per axis give
+// five weights (1, 3, 4, 3, 1) across the grid.
+float dent(vec2 uv) {
+	return textureLod(untouched, uv, 0.0).r - textureLod(high, uv, 0.0).r;
+}
 
-float whole(vec2 uv, vec2 p) {
-	float w = worn(uv);
-	return textureLod(high, uv, 0.0).r + mix(ripple(p), crumbs(p) * 0.6, w);
+float settle(vec2 uv, float centre) {
+	vec2 e = 1.25 / cells;
+	float total = centre;
+	float deepest = centre;
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			if (i == 0 && j == 0) continue;
+			float d = dent(uv + vec2(float(i), float(j)) * e);
+			total += d;
+			deepest = max(deepest, d);
+		}
+	}
+
+	// Let the unsupported lip fall into the cut. The kicked-up rim rises
+	// up to 30 mm and can sit one cell beyond the trench. Round its crest
+	// even there, but keep the bed under the paws and the taller heaps.
+	float cut = smoothstep(0.001, 0.017, deepest);
+	float crest = smoothstep(0.002, 0.018, -centre);
+	float blend = max(cut, 0.90 * crest) * smoothstep(-0.055, -0.030, centre);
+	float fill = 0.003 * (1.0 - smoothstep(0.04, 0.12, centre));
+	return centre + blend * clamp(total / 9.0 - centre, -fill, mix(0.014, 0.045, cut));
 }
 
 void vertex() {
 	vec2 p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
-	float top = whole(UV, p);
+	float base = textureLod(untouched, UV, 0.0).r;
+	depth = settle(UV, base - textureLod(high, UV, 0.0).r);
+	float w = smoothstep(0.004, 0.05, abs(depth));
+	float top = base - depth + mix(ripple(p), crumbs(p) * 0.6, w);
 	lawn = 0.0;
 	bank = 0.0;
 	lawn_normal = NORMAL;
@@ -86,7 +112,6 @@ void fragment() {
 	float g = textureLod(high, UV + e * vec2(-1.0, 1.0), 0.0).r, h = textureLod(high, UV + e * vec2(0.0, 1.0), 0.0).r, i = textureLod(high, UV + e * vec2(1.0, 1.0), 0.0).r;
 	vec2 slope = vec2((c + 2.0 * f + i) - (a + 2.0 * d + g), (g + 2.0 * h + i) - (a + 2.0 * b + c)) / (8.0 * cell);
 	float here = textureLod(high, UV, 0.0).r;
-	float depth = textureLod(untouched, UV, 0.0).r - here;
 	float w = smoothstep(0.004, 0.05, abs(depth));
 	// Both rings measure the lost skylight. Reuse the inner ring to
 	// soften the change in slope between successive paw strikes.

@@ -19,6 +19,7 @@ func _ready() -> void:
 	preload("res://src/goat/porch/garden_ramp.gd").make(self, _garden)
 	preload("res://src/goat/porch/garden_tracks.gd").make(self, _garden)
 	_trees()
+	_fir_shade()
 	_feeder()
 	preload("res://src/goat/porch/feeder_iron.gd").make(self, _garden)
 	preload("res://src/goat/porch/bark_scars.gd").make(self, _garden)
@@ -151,6 +152,63 @@ func _trees() -> void:
 		_trunk(p, radius)
 	for p: Vector3 in [Vector3(-11.4, 0, 13.4), Vector3(11.6, 0, 8.6)]:
 		_trunk(p, 0.13)
+
+
+func _fir_shade() -> void:
+	# Each of the two near trees gets its own square of the same mask.
+	# The fan vertices already follow the bent branches and drooping tips.
+	const SIDE := 40
+	const CENTRE := (SIDE - 1) * 0.5
+	const SPAN := 3.6
+	var cover := Image.create(SIDE * 2, SIDE, false, Image.FORMAT_R8)
+	cover.fill(Color.BLACK)
+	var beds := PackedVector4Array()
+	for kind in 2:
+		var tree := _garden.get_node("Firs%d" % kind) as MultiMeshInstance3D
+		var mm := tree.multimesh
+		var at := tree.global_transform * mm.get_instance_transform(0)
+		var width := SPAN * at.basis.x.length()
+		beds.append(Vector4(at.origin.x, at.origin.z, 1.0 / width, 0.25 + kind * 0.5))
+		# Garden builds trunk, needles and snow in that order. Keep the
+		# lowest height in each cell so overlapping sprays count only once.
+		var tips: PackedVector3Array = mm.mesh.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]
+		var low := PackedFloat32Array()
+		low.resize(SIDE * SIDE)
+		low.fill(INF)
+		var cell := width / SIDE
+		for v: Vector3 in tips:
+			if v.y > 0.85: continue
+			var d := at.basis * v
+			var x := floori(d.x / cell + 0.5 * SIDE)
+			var z := floori(d.z / cell + 0.5 * SIDE)
+			if x < 2 or z < 2 or x >= SIDE - 2 or z >= SIDE - 2: continue
+			var i := x + z * SIDE
+			low[i] = minf(low[i], at.origin.y + d.y)
+		var shade := PackedFloat32Array()
+		shade.resize(SIDE * SIDE)
+		for i in low.size():
+			if low[i] == INF: continue
+			var p := at.origin + Vector3(i % SIDE - CENTRE, 0.0, i / SIDE - CENTRE) * cell
+			var gap := low[i] - _garden.snow_level(p.x, p.z)
+			var weight := 1.0 - smoothstep(0.0, 0.58, gap)
+			if weight <= 0.0: continue
+			# Spread the missing skylight over neighbouring snow, leaving
+			# a feathered edge wherever a single branch touches down.
+			for dz in range(-2, 3):
+				for dx in range(-2, 3):
+					var f := 1.0 - (dx * dx + dz * dz) * 0.125
+					shade[i + dx + dz * SIDE] += f * f * weight
+		for z in SIDE:
+			for x in SIDE:
+				var r := Vector2(x - CENTRE, z - CENTRE).length() * SPAN / SIDE
+				if r >= 1.70: continue
+				var core := 0.21 * (1.0 - smoothstep(0.04, 1.00, r)) + 0.13 * (1.0 - smoothstep(0.05, 0.32, r))
+				var tips_above := shade[x + z * SIDE]
+				var occlusion := 0.31 * tips_above / (tips_above + 2.2)
+				var amount := core + occlusion * (1.0 - smoothstep(1.43, 1.70, r))
+				cover.set_pixel(kind * SIDE + x, z, Color(amount, 0, 0))
+	_lawn.set_shader_parameter(&"fir_beds", beds)
+	_lawn.set_shader_parameter(&"fir_cover", ImageTexture.create_from_image(cover))
 
 
 func _trunk(p: Vector3, radius: float) -> void:
