@@ -110,27 +110,7 @@ static func rail(root: Node3D) -> void:
 
 ## A garden bench. In summer somebody reads here. at: the middle of its back, on the boards.
 static func bench(root: Node3D, at: Transform3D) -> void:
-	var k := Kit.new()
-	k.frame = at
-	var w := Garden.mat(&"oak", Color(0.56, 0.47, 0.39), 0.55)
-	const L := 1.24
-	for i in 4: k.box(Vector3(L, 0.022, 0.092), Vector3(0, 0.425, -0.085 - i * 0.104), w, 0.005)
-	for x: float in [-1.0, 1.0]:
-		k.box(Vector3(0.055, 0.86, 0.055), Transform3D(Basis(Vector3.RIGHT, -0.16), Vector3(x * (L * 0.5 - 0.04), 0.43, 0.030)), w)
-		k.box(Vector3(0.055, 0.62, 0.055), Vector3(x * (L * 0.5 - 0.04), 0.31, -0.415), w)
-		k.box(Vector3(0.070, 0.026, 0.52), Vector3(x * (L * 0.5 - 0.04), 0.632, -0.205), w, 0.006)
-		k.box(Vector3(0.040, 0.060, 0.42), Vector3(x * (L * 0.5 - 0.04), 0.385, -0.21), w)
-	for i in 3: k.box(Vector3(L - 0.06, 0.085, 0.020), Transform3D(Basis(Vector3.RIGHT, -0.16), Vector3(0, 0.56 + i * 0.115, 0.015 + i * 0.019)), w, 0.004)
-	k.build(root, "Bench")
-	var s := Kit.new()
-	s.frame = at
-	cushion(s, Vector3(L - 0.02, 0.125, 0.43), Kit.put(0, 0.434, -0.235), snow(), 4.0)
-	cushion(s, Vector3(L - 0.05, 0.060, 0.075), Kit.put(0, 0.842, 0.060), snow(), 9.0)
-	for x: float in [-1.0, 1.0]: cushion(s, Vector3(0.095, 0.055, 0.50), Kit.put(x * (L * 0.5 - 0.04), 0.643, -0.205), snow(), x * 5.0)
-	s.build(root, "BenchSnow").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	Kit.solid(root, Vector3(L, 0.14, 0.44), at * Kit.put(0, 0.46, -0.235), &"snow", null, World.L_WORLD).name = "BenchSeat"
-	Kit.solid(root, Vector3(L, 0.50, 0.05), at * Kit.put(0, 0.64, 0.035, 0, -9.0), &"wood", null, World.L_WORLD).name = "BenchBack"
-	for x: float in [-1.0, 1.0]: Kit.solid(root, Vector3(0.07, 0.66, 0.48), at * Kit.put(x * (L * 0.5 - 0.04), 0.33, -0.215), &"wood", null, World.L_WORLD).name = "BenchSide"
+	preload("res://src/goat/porch/porch_bench.gd").make(root, at)
 
 
 ## See Shovel.
@@ -251,7 +231,7 @@ static func pot(root: Node3D, at: Vector3, r := 0.17) -> void:
 	k.lathe([[0.96, 1.66], [0.83, 1.69], [0, 1.73]], Kit.HERE, clay, 0.0, 28)
 	k.tint = Color("614633")
 	k.lathe([[0.16, 1.67], [0.11, 1.83], [0.09, 2.22]], Kit.HERE, clay, 0.0, 10)
-	_boxwood(k, r)
+	_boxwood(k)
 	k.build(root, "PotTree")
 	Kit.solid(root, Vector3(r * 2.1, r * 4.2, r * 2.1), at + Vector3.UP * r * 2.1, &"plant", null, World.L_WORLD).name = "PotSolid"
 
@@ -261,7 +241,7 @@ static func _boxwood_skin(d: Vector3) -> Vector3:
 	return Vector3.UP * 3.13 + d * Vector3(1.03, 0.93, 1.0) * reach
 
 
-static func _boxwood(k: Kit, r: float) -> void:
+static func _boxwood(k: Kit) -> void:
 	var green := Garden.mat(&"", Color("325438"), 0.018, 1.0, true, Garden.Foliage.SHRUB)
 	k.tint = Color("bbcca3")
 	k.sheet(24, 14, func(u: float, v: float) -> Vector3:
@@ -277,43 +257,66 @@ static func _boxwood(k: Kit, r: float) -> void:
 		leaves.t[i + 14 * 25] = Vector4(1, 0, 0, 1)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4509
-	# Stagger little fans of leaves around the crown, with the leading
-	# shoot between a pair of opposite leaves. The top is under snow.
-	const FANS := 164
-	for i in FANS:
-		var y := lerpf(-0.89, 0.83, i / float(FANS - 1))
-		var a := i * 2.39996 + rng.randf_range(-0.07, 0.07)
-		var d := Vector3(cos(a), 0, sin(a)) * sqrt(1.0 - y * y) + Vector3.UP * y
-		var base := k.frame * (_boxwood_skin(d) - d * 0.108)
-		var out := (k.frame.basis * d).normalized()
-		var axis := Vector3.DOWN.slide(out).normalized().rotated(out, rng.randf_range(-1.6, 1.6))
-		for j in [-1, 0, 1]:
-			var aim := axis.rotated(out, j * 1.28)
-			var along := (aim + out * rng.randf_range(0.74, 1.48)).normalized()
+	# The leaves hang in loose, staggered tiers. Give each a share of the
+	# circumference. Its tip lifts over the roots of the next tier down.
+	for i in 16:
+		var polar := lerpf(0.56, 2.68, i / 15.0)
+		var count := roundi(38.0 * sin(polar))
+		var pitch := TAU / count
+		for j in count:
+			var a := pitch * (j + 0.4142 * i + rng.randf_range(-0.035, 0.035))
+			var q := polar + 0.048 * sin(4.0 * a + 0.32 * i) + 0.022 * sin(8.0 * a - 0.5 * i)
+			q += rng.randf_range(-0.025, 0.025)
+			var droop := rng.randf_range(0.164, 0.245)
+			if q + droop < _box_rim(a) - 0.10: continue
+			# Neighbouring tips sweep in little groups around the shoots.
+			var lean := 0.43 * sin(3.0 * a + 0.78 * i) + rng.randf_range(-0.11, 0.11)
+			var width := pitch * rng.randf_range(0.365, 0.45)
 			var shade := Color("a1bea6").lerp(Color("f5e7bc"), rng.randf())
-			_box_leaf(leaves, base, out, along, r * rng.randf_range(0.29, 0.39), shade)
+			_box_leaf(leaves, k.frame.basis, a, q, droop, lean * pitch, width, shade)
 	_box_snow(k)
 
 
-## A blunt oval, curved over the midrib. The small end starts in the canopy.
-static func _box_leaf(b: Kit.Buf, base: Vector3, out: Vector3, along: Vector3, length: float, shade: Color) -> void:
-	var side := along.cross(out).normalized()
-	var up := side.cross(along)
+## Sample the actual triangles of the 24 by 14 canopy. Independent noise
+## at a leaf root can leave a gap between it and the coarser inner mesh.
+static func _box_surface(b: Kit.Buf, a: float, q: float) -> Vector3:
+	var u := fposmod(a, TAU) * 24.0 / TAU
+	var v := q * 14.0 / PI
+	var i := floori(v) * 25 + floori(u)
+	u -= floorf(u)
+	v -= floorf(v)
+	var edge := b.v[i + 1] if u > v else b.v[i + 25]
+	return b.v[i] * (1.0 - maxf(u, v)) + b.v[i + 26] * minf(u, v) + edge * absf(u - v)
+
+
+static func _box_leaf(b: Kit.Buf, frame: Basis, a: float, polar: float, droop: float,
+		lean: float, width: float, shade: Color) -> void:
 	var first := b.v.size()
 	const SHAPE := [Vector2(0.57, 0), Vector2.ZERO, Vector2(0.26, -0.67), Vector2(0.54, -1),
 		Vector2(0.80, -0.91), Vector2(0.95, -0.54), Vector2(1, 0), Vector2(0.95, 0.54),
 		Vector2(0.80, 0.91), Vector2(0.54, 1), Vector2(0.26, 0.67)]
 	for q: Vector2 in SHAPE:
-		var bow := 0.38 * q.x * (1.0 - q.x) - 0.062 * q.y * q.y
-		b.v.append(base + (along * q.x + side * (0.31 * q.y) + up * bow) * length)
+		var az := a + lean * q.x - width * q.y
+		var angle := polar + droop * q.x
+		var out := frame * Vector3(sin(angle) * cos(az), cos(angle), -sin(angle) * sin(az))
+		var side := (frame * Vector3(sin(az), 0, cos(az))).normalized()
+		var down := out.cross(side)
+		var bow := 0.13 * q.x * (1.0 - q.x) - 0.019 * q.y * q.y
+		var lift := (0.18 + 0.54 * (droop - 0.20)) * q.x + bow - 0.024
+		b.v.append(_box_surface(b, az, angle) + out * lift)
 		b.uv.append(Vector2(0.5 + 0.5 * q.y, q.x))
 		b.c.append(shade.darkened(0.25 * (1.0 - q.x)))
-		var n := (up + side * (0.40 * q.y) + along * (0.76 * q.x - 0.38)).normalized()
+		var n := (out + down * (q.x - 1.28)).normalized()
+		n = (n + side * (0.40 * q.y)).normalized()
 		var t := side.slide(n).normalized()
 		b.n.append(n)
 		b.t.append(Vector4(t.x, t.y, t.z, 1.0))
 	var rim := SHAPE.size() - 1
 	for i in rim: b.tri.append(Vector3(first, first + 1 + i, first + 1 + (i + 1) % rim))
+
+
+static func _box_rim(a: float) -> float:
+	return 0.93 + 0.19 * sin(3.0 * a) + 0.10 * cos(5.0 * a + 0.6) + 0.052 * sin(8.0 * a)
 
 
 static func _box_snow(k: Kit) -> void:
@@ -322,8 +325,7 @@ static func _box_snow(k: Kit) -> void:
 	# A lobed mound follows the clipped top and folds under the outer leaves.
 	k.sheet(36, 9, func(u: float, v: float) -> Vector3:
 		var a := TAU * u
-		var rim := 0.93 + 0.19 * sin(3.0 * a) + 0.10 * cos(5.0 * a + 0.6) + 0.052 * sin(8.0 * a)
-		var q := rim * sin(1.74 * v)
+		var q := _box_rim(a) * sin(1.74 * v)
 		var d := Vector3(sin(q) * cos(a), cos(q), -sin(q) * sin(a))
 		var depth := 0.29 + 0.058 * bumps(d * 3.8) - 0.46 * smoothstep(0.67, 1.0, v)
 		return _boxwood_skin(d) + d * depth, Kit.HERE, frost)
@@ -343,49 +345,7 @@ static func _box_snow(k: Kit) -> void:
 
 ## The lamp on the wall and the little lights on the rail: one lamp for World.light, "porch".
 static func lights(root: Node3D, at: Vector3) -> Node3D:
-	var n := Node3D.new()
-	n.name = "PorchLights"
-	root.add_child(n)
-	var iron := Garden.mat(&"", Color(0.055, 0.058, 0.062), 0.5)
-	var k := Kit.new()
-	k.frame = Transform3D(Basis.IDENTITY, at)
-	k.box(Vector3(0.085, 0.20, 0.018), Vector3(0, 0.02, 0.009), iron)
-	k.tube([Vector3(0, 0.07, 0.012), Vector3(0, 0.13, 0.05), Vector3(0, 0.135, 0.105)], 0.008, Kit.HERE, iron, true, 1, 8)
-	k.lathe([[0.012, 0.145], [0.030, 0.125], [0.076, 0.098], [0.080, 0.088], [0.0, 0.092]], Kit.put(0, 0, 0.105), iron, 0.001, 18)
-	k.lathe([[0.0, -0.105], [0.050, -0.100], [0.052, -0.088], [0.0, -0.086]], Kit.put(0, 0, 0.105), iron, 0.001, 18)
-	for i in 6: k.rod(Vector3(cos(i * TAU / 6.0) * 0.050, -0.094, 0.105 + sin(i * TAU / 6.0) * 0.050), Vector3(cos(i * TAU / 6.0) * 0.068, 0.092, 0.105 + sin(i * TAU / 6.0) * 0.068), 0.0028, iron)
-	k.build(n, "Lantern")
-	var g := Kit.new()
-	g.frame = Transform3D(Basis.IDENTITY, at)
-	g.sphere(Vector3(0.026, 0.040, 0.026), Vector3(0, 0.0, 0.105), Fixtures.glow_mat(Color(1.0, 0.72, 0.42)), 14)
-	g.build(n, "Bulb", Kit.HERE, false)
-	# the wire hangs from post to post, a bulb every 14 cm, and some of them have slipped
-	var wire := Kit.new()
-	var green := Garden.mat(&"", Color(0.030, 0.055, 0.035), 0.0)
-	var spots := []
-	var top := Porch.DECK + Porch.RAIL - 0.045
-	var i := 0
-	for side: Array in sides():
-		var a: Vector3 = side[0]
-		var b: Vector3 = side[1]
-		var in_ := Vector3.UP.cross((b - a).normalized()) * -0.062
-		var c := Vector3((Porch.X0 + Porch.X1) * 0.5, 0, (Porch.Z0 + Porch.Z1) * 0.5)
-		if in_.dot(c - (a + b) * 0.5) < 0.0: in_ = -in_
-		var n_ := int(a.distance_to(b) / 0.14)
-		var pts := []
-		for j in n_ + 1:
-			var u := j / float(n_)
-			var sag := 0.055 * absf(sin(u * PI * maxf(roundf(a.distance_to(b) / 0.78), 1.0)))
-			var p := a.lerp(b, u) + in_ + Vector3.UP * (top - sag)
-			pts.append(p)
-			spots.append(Transform3D(Basis(Vector3(1, 0, 0.3).normalized(), 0.5 * sin(i * 2.4)), p + Vector3.DOWN * 0.012))
-			i += 1
-		wire.tube(pts, 0.0022, Kit.HERE, green, true, 0, 4)
-	wire.build(n, "Wire", Kit.HERE, false)
-	var bulb := Kit.new()
-	bulb.sphere(Vector3(0.0062, 0.0100, 0.0062), Vector3.ZERO, Fixtures.glow_mat(Color(1.0, 0.66, 0.33)), 8)
-	Kit.spread(n, "Bulbs", bulb.mesh(), spots, false)
-	return n
+	return preload("res://src/goat/porch/porch_lights.gd").make(root, at)
 
 
 ## Boxes for the rail. What is thrown over it lands in the garden.

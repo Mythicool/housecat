@@ -2,6 +2,16 @@ extends RefCounted
 ## Old tracks that split at the ramp. The hunter and the moving cats leave
 ## their own fresh prints. Both of these paths share one unshadowed surface.
 
+enum Mark { FORE, HIND, TOE, PAD }
+
+# Three scallops behind the heel and two narrower lobes facing the toes.
+const HEEL := [
+	Vector2(1.00, 0.20), Vector2(0.94, 0.70), Vector2(0.69, 0.94), Vector2(0.38, 0.72),
+	Vector2(0.00, 1.04), Vector2(-0.38, 0.72), Vector2(-0.69, 0.94), Vector2(-0.94, 0.70),
+	Vector2(-1.00, 0.20), Vector2(-0.83, -0.34), Vector2(-0.56, -0.85), Vector2(-0.28, -1.00),
+	Vector2(0.00, -0.82), Vector2(0.28, -1.00), Vector2(0.56, -0.85), Vector2(0.83, -0.34)
+]
+
 
 static func make(root: Node3D, garden: Garden) -> void:
 	var k := Kit.new()
@@ -18,9 +28,9 @@ static func make(root: Node3D, garden: Garden) -> void:
 		var step := Transform2D(Vector2.UP.angle_to(ahead) + 0.12 * cos(i * 0.88), p)
 		var depth := 0.78 + 0.19 * sin(i * 1.7)
 		for side: float in [-1.0, 1.0]:
-			_press(b, garden, step, Vector2(side * 0.020, -0.022), Vector2(0.008, 0.015), depth)
+			_press(b, garden, step, Vector2(side * 0.020, -0.022), Vector2(0.008, 0.015), depth, Mark.HIND)
 			var front := Vector2(side * 0.010, 0.021 + side * 0.011 * cos(i * 0.75))
-			_press(b, garden, step, front, Vector2(0.006, 0.008), depth * 0.81)
+			_press(b, garden, step, front, Vector2(0.006, 0.008), depth * 0.81, Mark.FORE)
 
 		# The neighbours plant a rear paw almost in the front print. Turn
 		# each paw along the curve, independent of the left/right stagger.
@@ -31,7 +41,7 @@ static func make(root: Node3D, garden: Garden) -> void:
 		p += ahead.orthogonal() * (-foot * (0.026 + 0.008 * cos(i * 1.27)) / ahead.length())
 		step = Transform2D(Vector2.UP.angle_to(ahead) + foot * 0.07 + 0.08 * sin(i * 1.35), p)
 		depth = 1.0 + 0.18 * sin(i * 2.28)
-		_press(b, garden, step, Vector2(0, 0.011), Vector2(0.016, 0.012), depth, true)
+		_press(b, garden, step, Vector2(0, 0.011), Vector2(0.016, 0.012), depth, Mark.PAD)
 		for side: float in [-1.0, 1.0]:
 			var toes := step.rotated_local(side * 0.09)
 			_press(b, garden, toes, Vector2(side * 0.0057, -0.017 + side * foot * 0.0013), Vector2(0.006, 0.0085), depth)
@@ -42,33 +52,46 @@ static func make(root: Node3D, garden: Garden) -> void:
 ## A compacted blue hollow surrounded by a broken lip of displaced powder.
 ## Sample each spoke on the actual snow triangles so the skirt can tuck
 ## below the crust even when a pad straddles the diagonal of a cell.
-static func _press(b: Kit.Buf, garden: Garden, step: Transform2D, at: Vector2, size: Vector2, depth: float, pad := false) -> void:
+static func _press(b: Kit.Buf, garden: Garden, step: Transform2D, at: Vector2, size: Vector2, depth: float, mark := Mark.TOE) -> void:
 	var p := step * at
 	var centre := Vector3(p.x, garden.snow_level(p.x, p.y), p.y)
 	var base := b.v.size()
-	var sides := 16 if pad else 8
-	var shade := Color("c0cbd7").lerp(Color("7287a1"), depth * 0.87)
+	var sides := HEEL.size() if mark == Mark.PAD else 8
+	# The mouse braces on its long hind feet as it bounds away.
+	# Its forefeet only leave shallow dimples in the powder.
+	var mouse := mark == Mark.FORE or mark == Mark.HIND
+	var rings := 2 if mark == Mark.FORE else 3
+	var shade := Color("c0cbd7").lerp(Color("7287a1"), minf(depth * 0.90, 1.0))
+	if mark == Mark.FORE: shade = shade.darkened(0.27)
 	_vertex(b, centre + Vector3.UP * 0.00065, Vector3.UP, shade)
 	for i in sides:
 		var a := TAU * i / sides
-		var dir := Vector2.from_angle(a)
+		var dir: Vector2 = HEEL[i] if mark == Mark.PAD else Vector2.from_angle(a)
 		var lump := sin(3.0 * a + p.x * 28.0) * cos(p.y * 97.0 + a)
-		var outline := dir * size * (1.0 + 0.07 * lump)
-		if pad:
-			# Taper towards the toes. Three lobes across the back of the pad.
-			outline.x *= 1.0 + 0.24 * dir.y
-			outline.y *= 1.0 + 0.14 * cos(8.0 * a) * maxf(dir.y, 0.0)
+		var outline := dir * size * (1.0 + 0.055 * lump)
+		if mouse:
+			outline.x *= 1.0 - 0.26 * dir.y
+		elif mark == Mark.TOE:
+			# The outer toes curl in and narrow at the tip.
+			outline.x *= 1.0 + 0.16 * dir.y
+			outline.x -= at.x * 0.061 * maxf(-dir.y, 0.0)
 		var edge := p + step.basis_xform(outline) * 1.32
 		var ray := Vector3(edge.x, garden.snow_level(edge.x, edge.y), edge.y) - centre
 		var across := ray.normalized()
-		var crest := 0.0009 + depth * (0.0020 + 0.0011 * lump)
-		_vertex(b, centre + ray * 0.48 + Vector3.UP * 0.0008, Vector3.UP - across * 0.52, shade.darkened(0.08))
-		_vertex(b, centre + ray * 0.76 + Vector3.UP * crest, Vector3.UP + across * 0.12, Color("e3eaf4"))
+		var crest := 0.0008 + depth * (0.0019 + 0.0012 * lump - 0.00045 * dir.y)
+		var rim := Color("e5ecf5").lerp(Color("acbfd4"), 0.13 - 0.12 * lump)
+		if mouse:
+			crest *= 0.72
+			rim = rim.lerp(shade, 0.12)
+		if rings == 3:
+			var bed := (0.38 if mouse else 0.49) + 0.045 * lump - 0.032 * dir.y
+			_vertex(b, centre + ray * bed + Vector3.UP * 0.0008, Vector3.UP - across * 0.63, shade.darkened(0.10 - 0.06 * lump))
+		_vertex(b, centre + ray * (0.76 + 0.042 * lump) + Vector3.UP * crest, Vector3.UP + across * 0.12, rim)
 		_vertex(b, centre + ray - Vector3.UP * 0.0009, Vector3.UP + across * 0.38, Color("e6ecf4"))
-		var j := base + 1 + i * 3
-		var n := base + 1 + ((i + 1) % sides) * 3
+		var j := base + 1 + i * rings
+		var n := base + 1 + ((i + 1) % sides) * rings
 		b.tri.append(Vector3(base, j, n))
-		for r in 2:
+		for r in rings - 1:
 			b.tri.append(Vector3(j + r, j + r + 1, n + r + 1))
 			b.tri.append(Vector3(j + r, n + r + 1, n + r))
 

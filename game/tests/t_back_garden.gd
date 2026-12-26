@@ -33,8 +33,8 @@ func go() -> void:
 		if World.args.has("detail-cost"): await _detail_cost()
 
 
-## Compare the static yard details in the home view and both layers of the
-## winterberry hedge up close. Freeze weather and actors for each comparison.
+## Compare the home view, winterberry hedge and bench corner in turn.
+## Freeze weather and actors for each comparison.
 func _detail_cost() -> void:
 	var yard := porch.get_node(^"BackGarden")
 	var pieces: Array[GeometryInstance3D] = []
@@ -52,6 +52,14 @@ func _detail_cost() -> void:
 			expect(false, layer + " visible before timing")
 			return
 		bushes.append(hedge)
+	var corner: Array[GeometryInstance3D] = []
+	for piece: String in ["Bench", "BenchSnow", "PotTree", "PorchLights/Lantern",
+			"PorchLights/Bulb", "PorchLights/Wire", "PorchLights/Bulbs"]:
+		var node := porch.get_node_or_null(piece) as GeometryInstance3D
+		if node == null or not node.is_visible_in_tree():
+			expect(false, piece + " visible before timing")
+			return
+		corner.append(node)
 	var paused := get_tree().paused
 	var cap := Engine.max_fps
 	var speed := World.clock.speed
@@ -61,6 +69,10 @@ func _detail_cost() -> void:
 	await _paired_cost("yard", pieces)
 	look(Vector3(-1.03, -0.035, 7.46), Vector3(0.18, -0.03, 6.3), 58.0)
 	await _paired_cost("hedge", bushes)
+	# Keep the snow field, actual lamp and active shadows in both samples.
+	look(Vector3(-5.22, 0.32, 7.99), Vector3(-6.14, 0.66, 6.44), 68.0)
+	await _paired_cost("corner", corner)
+	if World.args.has("pictures"): await snap("corner")
 	game_view()
 	Engine.max_fps = cap
 	World.clock.speed = speed

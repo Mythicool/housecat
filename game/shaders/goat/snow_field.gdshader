@@ -12,6 +12,7 @@ uniform float cell = 0.025;
 uniform bool join_lawn = false;
 varying vec3 wp;
 varying float lawn;
+varying float bank;
 varying vec3 lawn_normal;
 
 float hash(vec2 p) { uvec2 q = uvec2(ivec2(p) + 65536); uint n = q.x * 1597334677u ^ q.y * 3812015801u; n = n * 1664525u + 1013904223u; n ^= n >> 16u; n *= 1664525u; return float(n ^ (n >> 15u)) / 4294967295.0; }
@@ -33,12 +34,15 @@ void vertex() {
 	vec2 p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	float top = whole(UV, p);
 	lawn = 0.0;
+	bank = 0.0;
 	lawn_normal = NORMAL;
 	if (join_lawn) {
 		// The outer three sides of the field run 65 cm past the rail.
 		// Ease the last few cm down into the lawn, below the walkable deck.
 		vec2 edge = (min(vec2(UV.x, 1.0), 1.0 - UV) * cells - 0.5) * cell;
 		float inset = min(edge.x, edge.y);
+		// Wind reaches over the lip of the bank, then dies away inside the rail.
+		bank = 1.0 - smoothstep(0.55, 0.78, inset);
 		float apron = 1.0 - smoothstep(0.19, 0.34, inset);
 		float above = top - VERTEX.y;
 		lawn = apron * (1.0 - smoothstep(0.025, 0.145, above));
@@ -76,12 +80,22 @@ void fragment() {
 	}
 	float pit = clamp(round_ / 8.0 / 0.16, 0.0, 1.0) * (1.0 - lawn);
 	ALBEDO = mix(vec3(0.80, 0.84, 0.90), vec3(0.70, 0.79, 0.92), pit * 0.8);
-	if (lawn > 0.0) {
-		// Continue the wind streaks from outdoor.gdshader across the join.
+	vec3 footprint = fwidth(wp);
+	if (bank > 0.0) {
+		// Continue outdoor.gdshader's wind pattern up the bank, yielding to tracks.
+		float face = (bank - lawn) * (1.0 - w);
 		vec2 q = wp.xz * vec2(0.72, 4.6);
 		q.y += 1.8 * noise(wp.xz * 0.69);
 		float flecks = noise(wp.xz * 9.0 + wp.y * 3.0) * 0.6 + noise(wp.xz * 31.0 + wp.y * 11.0) * 0.4;
-		ALBEDO *= 1.0 + lawn * (0.095 * (noise(q) - 0.5) + 0.025 * (flecks - 0.5));
+		float drift = noise(q) - 0.5;
+		ALBEDO *= 1.0 + (lawn + face) * (0.095 * drift + 0.025 * (flecks - 0.5));
+		// Shallow scoops follow the fall of the snow. Filter out narrow
+		// ridges at grazing angles before they can break into dots.
+		float detail = 1.0 - smoothstep(0.35, 0.95, dot(footprint, vec3(4.0, 8.0, 14.0)));
+		float ridge = noise(vec2(wp.x * 3.4, q.y * 2.7 - wp.y * 8.0)) - 0.5;
+		// Cool the steeper face below the rail, keeping the crest light.
+		float scoop = 0.16 + 0.12 * (1.0 - n.y) - 0.17 * drift - 0.22 * detail * ridge;
+		ALBEDO *= 1.0 - vec3(1.0, 0.84, 0.63) * face * scoop;
 	}
 	vec3 l = mix(sky_side, n.y > 0.0 ? sky_up * 1.15 : sky_down * 0.8, abs(n.y)) * 0.75 + sky_side * 0.15;
 	IRRADIANCE = vec4(l * mix(vec3(1.0), vec3(0.42, 0.52, 0.66), pit), 1.0);

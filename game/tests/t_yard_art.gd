@@ -36,7 +36,7 @@ func go() -> void:
 			expect(absf(offset.x) < 0.20 and offset.z < -0.07 and offset.z > -0.28
 				and offset.y > 0.17 and offset.y < 0.55, "marks face the cat on the climbing tree (%s)" % offset)
 	expect(draws <= 20 and detail < 85000, "static yard detail fits budget (%d surfaces, %d tris)" % [draws, detail])
-	_planting()
+	_scenery()
 	# These pieces live outside BackGarden. Keep the little details on
 	# the existing materials, including each stripe on a shell or scarf.
 	for prop: MeshInstance3D in [garden.get_node(^"Feeder"), Porch.now.shovel.get_node(^"Looks"),
@@ -136,9 +136,32 @@ func _edges(hour: String) -> void:
 	await _woodland(hour)
 	await _porch_details(hour)
 	await _threshold(hour)
+	await _lanterns(hour)
 
 
-func _planting() -> void:
+func _lanterns(hour: String) -> void:
+	var pot := Vector3(-6.18, Porch.DECK, 5.62)
+	var bench := Kit.put(Porch.X0 + 0.14, Porch.DECK, 7.02, -90)
+	var lamp := Porch.LAMP + Vector3.BACK * 0.105
+	await sheet("lights_" + hour, [
+		[lamp + Vector3(0.29, -0.18, 0.54), lamp + Vector3.UP * 0.013, 34.0],
+		[Vector3(-6.37, 0.66, 7.80), Vector3(-6.694, 0.745, 8.11), 28.0],
+		[bench * Vector3(0.26, 0.54, -1.56), bench * Vector3(0.0, 0.45, -0.23), 46.0],
+		[bench * Vector3(-0.74, 0.56, -0.93), bench * Vector3(-0.47, 0.56, -0.24), 36.0],
+		[pot + Vector3(0.35, 0.38, 0.41), pot + Vector3(0.04, 0.38, 0.06), 40.0],
+		[Vector3(-5.61, 0.15, 7.82), Vector3(-6.00, 0.55, 5.50), 61.0]], 2, 680, 14)
+	var wood := yard.get_node(^"WoodStore").position as Vector3
+	var trail := Vector3(-1.17, garden.snow_level(-1.17, 7.85), 7.85)
+	await sheet("outlook_" + hour, [
+		[wood + Vector3(-1.42, 0.30, 1.82), wood + Vector3(0, 0.61, 0), 48.0],
+		[wood + Vector3(0.02, 0.46, 0.82), wood + Vector3(0.34, 0.52, 0.2), 42.0],
+		[Vector3(0.08, -0.16, 7.48), Vector3(0.08, -0.35, 7.25), 39.0],
+		[trail + Vector3(0.11, 0.16, 0.19), trail, 44.0],
+		[Vector3(-2.46, -0.12, 10.40), Vector3(-3.43, -0.15, 9.09), 40.0],
+		[Vector3(-1.16, -0.11, 8.11), Vector3(-2.26, -0.22, 7.48), 49.0]], 2, 680, 14)
+
+
+func _scenery() -> void:
 	var shrubs := (garden.get_node(^"Bushes") as MultiMeshInstance3D).multimesh
 	var fruit := (garden.get_node(^"Winterberry") as MultiMeshInstance3D).multimesh
 	var matched := 0
@@ -150,8 +173,17 @@ func _planting() -> void:
 	expect(matched == shrubs.instance_count and matched == fruit.instance_count and matched == 15,
 		"all %d shrubs rooted with their own berry sprays" % matched)
 	var porch := Porch.now
+	var seat := Vector3(Porch.X0 + 0.375, Porch.DECK, 7.02)
+	var hit := World.ray(seat + Vector3.UP, seat)
+	expect(not hit.is_empty() and hit.collider.name == &"BenchSeat" and World.surface(hit.collider) == &"snow",
+		"paws land on snow in the middle of the bench")
+	var lamps := (porch.lights.get_node(^"Bulbs") as MultiMeshInstance3D).multimesh
+	expect(lamps.instance_count == 76, "76 porch bulbs share a mesh")
 	for row: Array in [["Bushes", shrubs.mesh, 1], ["Winterberry", fruit.mesh, 2],
-			["PotTree", porch.get_node(^"PotTree").mesh, 3], ["Rail", porch.get_node(^"Rail").mesh, 2]]:
+			["PotTree", porch.get_node(^"PotTree").mesh, 3], ["Rail", porch.get_node(^"Rail").mesh, 2],
+			["Bench", porch.get_node(^"Bench").mesh, 1], ["BenchSnow", porch.get_node(^"BenchSnow").mesh, 1],
+			["Lantern", porch.lights.get_node(^"Lantern").mesh, 1], ["Bulb", porch.lights.get_node(^"Bulb").mesh, 1],
+			["Wire", porch.lights.get_node(^"Wire").mesh, 1], ["Bulbs", lamps.mesh, 1]]:
 		var mesh := row[1] as ArrayMesh
 		var tris := 0
 		for surface in mesh.get_surface_count(): tris += mesh.surface_get_array_index_len(surface) / 3
