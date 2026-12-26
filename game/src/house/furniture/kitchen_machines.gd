@@ -472,13 +472,34 @@ static func fridge(root: Node3D) -> void:
 		k.box(Vector3(FW - 0.046, 0.003, 0.019), Kit.put(0, 0.017 + row * 0.009, FD - 0.021, 0, 12), P.m(k, &"plastic", Color(0.39, 0.37, 0.34)), 0.0007)
 	for x: float in [-0.32, -0.107, 0.107, 0.32]:
 		k.box(Vector3(0.008, 0.039, 0.020), Vector3(x, 0.031, FD - 0.021), P.m(k, &"plastic", Color(0.45, 0.43, 0.39)), 0.001)
+	k.box(Vector3(FW - 0.04, 0.003, 0.021), Vector3(0, 0.012, FD - 0.021), P.m(k, &"plastic", Color("888178")), 0.0006)
 	for s: float in [-1.0, 1.0]:
-		for z: float in [0.07, FD - 0.07]: k.cylinder(0.018, 0.046, Vector3(s * (hw - 0.06), 0, z), P.dark(k))
-	k.box(Vector3(0.03, 0.014, 0.05), Vector3(-hw + 0.04, FH + 0.006, FD + 0.01), P.m(k, &"chrome"), 0.003)
+		for z: float in [0.07, FD - 0.07]:
+			var foot := Kit.put(s * (hw - 0.06), 0, z)
+			k.lathe([[0.020, 0.0], [0.021, 0.003], [0.021, 0.011], [0.018, 0.014], [0.012, 0.014], [0.012, 0.046]], foot, P.dark(k), 0.0, 14)
+			k.lathe([[0.012, 0.014], [0.016, 0.014], [0.016, 0.020], [0.012, 0.020]], foot, P.m(k, &"chrome"), 0.0, 6)
+		var screw := Kit.put(s * 0.32, 0.028, FD - 0.0115)
+		k.lathe([[0.0034, 0.0], [0.0034, 0.001], [0.0028, 0.0015], [0.0, 0.0015]], screw * P.OUT, P.m(k, &"chrome"), 0.0, 10)
+		k.box(Vector3(0.004, 0.0008, 0.0002), screw * Kit.put(0, 0, 0.0015, 0, 0, s * 21), P.dark(k), 0.0)
+	# Fixed steel straps terminate on the true axis of both doors. The middle pin is shared.
+	for y: float in [0.050, SPLIT, FH + 0.0025]:
+		var strap := Kit.put(-hw, y, FD + 0.061)
+		k.slab(Vector3(0.049, 0.006, 0.113), 0.010, strap * Kit.put(0.014, 0, -0.046), P.m(k, &"chrome"), 0.001)
+		k.lathe([[0.0, -0.007], [0.006, -0.007], [0.006, 0.007], [0.0, 0.007]], strap, P.m(k, &"chrome"), 0.0, 12)
+		if y > FH:
+			for x: float in [0.005, 0.024]:
+				var bolt := strap * Kit.put(x, 0.0025, -0.083)
+				k.lathe([[0.0056, 0.0], [0.0056, 0.002], [0.0046, 0.003], [0.0, 0.003]], bolt, P.m(k, &"chrome"), 0.0, 12)
+				k.lathe([[0.0019, 0.0032], [0.0, 0.0032]], bolt, P.dark(k), 0.0, 6)
 	# calendar and notes on the side that looks to the hall
 	var side := Kit.put(hw + 0.0012, 0, 0, 90)
-	P.card(k, &"calendar", side * Kit.put(-0.30, 1.34, 0.004, 0, 0, 0.6), Vector2.ZERO, 0.010)
-	k.box(Vector3(0.10, 0.012, 0.010), side * Kit.put(-0.30, 1.525, 0.005, 0, 0, 0.6), P.m(k, &"plastic", Color(0.75, 0.22, 0.18)), 0.003)
+	var month := side * Kit.put(-0.30, 1.34, 0.004, 0, 0, 0.6)
+	k.box(Vector3(0.239, 0.359, 0.005), month * Kit.put(0, 0, -0.0028), P.m(k, &"paper", Color("ece1cf")), 0.0006)
+	P.card(k, &"calendar", month, Vector2.ZERO, 0.010)
+	for j in 14:
+		var loop := month * Kit.put((j - 6.5) * 0.016, 0.177, 0)
+		k.tube([Vector3(0, 0, -0.001), Vector3(0, 0, 0.003), Vector3(0, 0.005, 0.003), Vector3(0, 0.006, -0.003), Vector3(0, 0.002, -0.003)], 0.0008, loop, P.m(k, &"chrome"), false, 0, 5)
+	k.box(Vector3(0.10, 0.012, 0.010), month * Kit.put(0, 0.185, 0.0004), P.m(k, &"plastic", Color(0.75, 0.22, 0.18)), 0.003)
 	P.card(k, &"child", side * Kit.put(-0.32, 0.86, 0.001, 0, 0, -2.5), Vector2.ZERO, 0.008)
 	P.card(k, &"pizza", side * Kit.put(-0.13, 1.08, 0.001, 0, 0, 4.0), Vector2.ZERO, 0.012)
 	P.card(k, &"postcard", side * Kit.put(-0.46, 1.06, 0.001, 0, 0, -3.0))
@@ -495,10 +516,21 @@ static func fridge(root: Node3D) -> void:
 
 
 static func _magnet(k: Kit, at: Transform3D, kind: int) -> void:
-	var c: Color = [Color(0.80, 0.20, 0.16), Color(0.18, 0.38, 0.62), Color(0.93, 0.74, 0.18), Color(0.25, 0.50, 0.30), Color(0.12, 0.12, 0.13)][kind % 5]
-	if kind < 3: k.lathe([[0.0, 0.0], [0.0115, 0.0], [0.0115, 0.004], [0.0095, 0.0065], [0.0, 0.0070]], at * P.OUT, P.m(k, &"gloss", c), 0.001, 16)
-	elif kind == 3: k.extrude([Vector2(-0.013, -0.012), Vector2(0.013, -0.012), Vector2(0.013, 0.004), Vector2(0.009, 0.014), Vector2(0.004, 0.007), Vector2(-0.004, 0.007), Vector2(-0.009, 0.014), Vector2(-0.013, 0.004)], 0.006, at * Kit.put(0, 0, 0.003), P.m(k, &"gloss", Color(0.35, 0.36, 0.38)), 0.0015)
-	else: k.box(Vector3(0.020, 0.020, 0.005), at * Kit.put(0, 0, 0.0025, 0, 0, 12), P.m(k, &"gloss", c), 0.0015)
+	# The ferrite button goes through the paper to meet the enamel.
+	k.lathe([[0.008, -0.0027], [0.008, 0.001]], at * P.OUT, P.dark(k), 0.0, 12)
+	if kind == 3:
+		k.extrude([Vector2(-0.012, -0.006), Vector2(-0.007, -0.011), Vector2(0.007, -0.011), Vector2(0.012, -0.006), Vector2(0.012, 0.012), Vector2(0.005, 0.007), Vector2(-0.005, 0.007), Vector2(-0.012, 0.012)], 0.006, at * Kit.put(0, 0, 0.003), P.m(k, &"gloss", Color("4a4442")), 0.001)
+		for s: float in [-1.0, 1.0]:
+			k.sphere(Vector3(0.0014, 0.0018, 0.0008), at * Kit.put(s * 0.005, 0.001, 0.006), P.m(k, &"gloss", Color("f7d977")), 8)
+			k.sphere(Vector3(0.0034, 0.0028, 0.0012), at * Kit.put(s * 0.0026, -0.004, 0.006), P.enamel(k), 8)
+		k.sphere(Vector3(0.0017, 0.0013, 0.0011), at * Kit.put(0, -0.002, 0.0068), P.m(k, &"gloss", Color("c37773")), 8)
+		return
+	var c: Color = [Color("cd4e32"), Color("4378a4"), Color("efbc42"), Color.WHITE, Color("30686b"), Color("65936b")][kind]
+	k.lathe([[0.008, 0.0], [0.0102, 0.0], [0.0108, 0.001], [0.0108, 0.0036], [0.010, 0.004], [0.0107, 0.0046], [0.009, 0.006], [0.006, 0.0067], [0.0, 0.0069]], at * P.OUT, P.m(k, &"gloss", c), 0.0, 16)
+	if kind == 4:
+		k.sphere(Vector3(0.0045, 0.0034, 0.0011), at * Kit.put(0, -0.0025, 0.0067), P.enamel(k), 10)
+		for toe: float in [-1.5, -0.5, 0.5, 1.5]:
+			k.sphere(Vector3(0.0012, 0.0017, 0.001), at * Kit.put(toe * 0.0035, 0.0048 - toe * toe * 0.0012, 0.0067, 0, 0, -toe * 20), P.enamel(k), 8)
 
 
 ## A door with a soft edge, a rubber lip and a long chrome handle. The hinge is on the left (north), so the light falls towards the table.
@@ -508,13 +540,52 @@ static func _fridge_door(root: Node3D, f: Transform3D, title: String, y0: float,
 	var l := Leaf.hinge(root, title, f * Kit.put(-FW * 0.5, y0, FD + 0.009 + t), Vector3.UP, -122.0, 14.0 * h)
 	var k := Kit.new()
 	k.extrude(Kit.round_rect(FW, h, 0.032, 5), t, Vector3(FW * 0.5, h * 0.5, -t * 0.5), P.enamel(k), 0.015)
-	k.trim([[0.0, 0.0], [0.0, 0.010], [-0.016, 0.010], [-0.016, 0.0]], [Vector3(0.022, 0.022, -t - 0.009), Vector3(FW - 0.022, 0.022, -t - 0.009), Vector3(FW - 0.022, h - 0.022, -t - 0.009), Vector3(0.022, h - 0.022, -t - 0.009)], Vector3.BACK, P.m(k, &"rubber", Color(0.62, 0.61, 0.58)), true, 0.002)
+	# The double fold seals the nine-millimetre gap against the cabinet. Return the inner
+	# edge to the door so the gasket also reads as a solid strip with the door open.
+	var seal := Kit.put(FW * 0.5, h * 0.5, -t) * P.OUT
+	P.loft(k, Vector2(FW - 0.044, h - 0.044), 0.022, [[-0.016, 0.001], [-0.016, -0.007], [-0.014, -0.009], [-0.002, -0.009], [0.0, -0.007], [-0.002, -0.0045], [0.0, -0.002], [0.0, 0.001]], seal, P.m(k, &"rubber", Color("989694")), 0.0, 4)
+	P.loft(k, Vector2(FW - 0.054, h - 0.054), 0.017, [[-0.003, -0.0088], [-0.003, -0.0091], [0.0, -0.0091], [0.0, -0.0088]], seal, P.m(k, &"rubber", Color("726f69")), 0.0, 4)
+	for end: float in [0.0, h]:
+		var hinge := Kit.put(0, end, 0, 0, 0, 180 if end > 0.0 else 0)
+		k.lathe([[0.006, -0.001], [0.009, -0.001], [0.009, 0.004], [0.008, 0.005], [0.009, 0.006], [0.009, 0.023], [0.007, 0.024], [0.0, 0.024]], hinge, P.m(k, &"chrome"), 0.0, 16)
+		var tab := Kit.put(0.023, end + (-0.015 if end > 0.0 else 0.015), -0.004)
+		k.slab(Vector3(0.047, 0.015, 0.020), 0.005, tab, P.m(k, &"chrome"), 0.0015)
+		for screw_x: float in [0.0, 0.014]:
+			k.lathe([[0.0035, 0.0], [0.003, 0.001], [0.0, 0.001]], tab * Kit.put(screw_x, 0, 0.0098) * P.OUT, P.m(k, &"chrome"), 0.0, 10)
+			k.box(Vector3(0.0036, 0.0007, 0.0002), tab * Kit.put(screw_x, 0, 0.0108, 0, 0, 36), P.dark(k), 0.0)
 	var x := FW - 0.052
-	P.bar(k, Vector3(x, grip.x, 0.0), Vector3(x, grip.y, 0.0), 0.046, 0.0100, P.m(k, &"chrome"))
+	var height := grip.y - grip.x
+	k.lathe([[0.0, 0.0], [0.007, 0.0], [0.010, 0.002], [0.010, 0.010], [0.009, 0.011], [0.010, 0.012], [0.010, height - 0.012], [0.009, height - 0.011], [0.010, height - 0.010], [0.010, height - 0.002], [0.007, height], [0.0, height]], Vector3(x, grip.x, 0.046), P.m(k, &"chrome"), 0.0, 18)
+	for y: float in [grip.x + 0.035, grip.y - 0.035]:
+		var post := Kit.put(x, y, 0) * P.OUT
+		k.lathe([[0.016, -0.0005], [0.016, 0.0014], [0.013, 0.0014]], post, P.m(k, &"rubber", Color("655f58")), 0.0, 16)
+		k.lathe([[0.015, 0.001], [0.015, 0.003], [0.014, 0.004], [0.010, 0.005], [0.008, 0.008], [0.006, 0.025], [0.007, 0.034], [0.008, 0.036], [0.008, 0.043]], post, P.m(k, &"chrome"), 0.0, 16)
+		k.lathe([[0.010, -0.010], [0.011, -0.009], [0.011, 0.009], [0.010, 0.010]], Vector3(x, y, 0.046), P.m(k, &"chrome"), 0.0, 18)
+		k.lathe([[0.002, 0.0105], [0.002, 0.0113], [0.0, 0.0113]], Kit.put(x, y, 0.046, 0, 0, -90), P.dark(k), 0.0, 6)
 	l.solid(Vector3(FW, h, t), Vector3(FW * 0.5, h * 0.5, -t * 0.5), &"metal", Mats.color("gloss", P.CREAM))
 	l.handle = Vector3(x, (grip.x + grip.y) * 0.5, 0.05)
 	l.sound = &"fridge"
 	l.latch = 0.9
+	# Only the large forms need to shade the room when a door swings open.
+	var shade := Kit.new()
+	shade.box(Vector3(FW, h, t + 0.012), Vector3(FW * 0.5, h * 0.5, -0.032), P.dark(shade), 0.0)
+	shade.box(Vector3(0.018, height, 0.018), Vector3(x, (grip.x + grip.y) * 0.5, 0.046), P.dark(shade), 0.0)
+	for y: float in [grip.x + 0.035, grip.y - 0.035]:
+		shade.box(Vector3(0.014, 0.014, 0.046), Vector3(x, y, 0.023), P.dark(shade), 0.0)
+	if title == "FridgeDoor":
+		for y: float in [0.10, 0.47, 0.80]:
+			shade.box(Vector3(FW - 0.17, 0.008, 0.105), Vector3(FW * 0.5, y + 0.004, -0.1205), P.dark(shade), 0.0)
+			shade.box(Vector3(FW - 0.17, 0.055, 0.006), Vector3(FW * 0.5, y + 0.0275, -0.175), P.dark(shade), 0.0)
+			for edge: float in [0.088, FW - 0.088]:
+				shade.box(Vector3(0.006, 0.055, 0.105), Vector3(edge, y + 0.0275, -0.1205), P.dark(shade), 0.0)
+		for item: Array in [[0.15, 0.070, 0.24], [0.25, 0.068, 0.20], [0.25, 0.028, 0.30], [0.345, 0.064, 0.224], [0.44, 0.056, 0.169], [0.52, 0.047, 0.139]]:
+			shade.box(Vector3(item[1], item[2], item[1]), Vector3(item[0], 0.108 + item[2] * 0.5, -0.120), P.dark(shade), 0.0)
+		for j in 4: shade.box(Vector3(0.060, 0.084, 0.060), Vector3(0.15 + j * 0.088, 0.52, -0.12), P.dark(shade), 0.0)
+	var caster := shade.build(l, "DoorShade", P.HERE, false)
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visible = false
+	l.opened.connect(caster.show)
+	l.shut.connect(caster.hide)
 	return [l, k]
 
 
@@ -544,13 +615,15 @@ static func _cold(root: Node3D, f: Transform3D, iw: float) -> void:
 	var l: Leaf = parts[0]
 	var k: Kit = parts[1]
 	# notes at the height of people, and one that only a cat sees
-	for c: Array in [[&"shopping", 0.20, 0.98, -2.0], [&"sticky_yellow", 0.36, 1.05, 5.0], [&"sticky_pink", 0.45, 0.94, -4.0], [&"polaroid", 0.30, 0.76, 3.0], [&"vet", 0.47, 1.14, -1.5], [&"recipe", 0.17, 0.74, 2.0]]:
+	for c: Array in [[&"shopping", 0.20, 0.98, -2.0, 0], [&"sticky_yellow", 0.36, 1.05, 5.0, 2], [&"sticky_pink", 0.45, 0.94, -4.0, 1], [&"polaroid", 0.30, 0.76, 3.0, 3], [&"vet", 0.47, 1.14, -1.5, 4], [&"recipe", 0.17, 0.74, 2.0, 5]]:
 		var at := Kit.put(c[1], c[2], 0.0012, 0, 0, c[3])
 		P.card(k, c[0], at, Vector2.ZERO, 0.009)
 		var size: Vector2 = KitchenPrints.CELLS[c[0]][1]
-		_magnet(k, at * Kit.put(0.004, size.y * 0.5 - 0.012, 0.0008), String(c[0]).length())
+		_magnet(k, at * Kit.put(0.004, size.y * 0.5 - 0.012, 0.0008), c[4])
 	_alphabet(k)
-	# the inner side: a white plate with three racks and what stands in them
+	k.build(l, "Looks", P.HERE, false)
+	# The racks, food and liner are only visible while this door is open.
+	k = Kit.new()
 	var h := SPLIT - 0.005 - y0
 	k.box(Vector3(FW - 0.09, h - 0.09, 0.016), Vector3(FW * 0.5, h * 0.5, -0.060), P.m(k, &"plastic", Color(0.95, 0.96, 0.96)), 0.004)
 	var back := -0.068
@@ -558,26 +631,57 @@ static func _cold(root: Node3D, f: Transform3D, iw: float) -> void:
 		P.board(k, Vector3(0.085, y, back - 0.105), Vector3(FW - 0.085, y + 0.008, back), P.m(k, &"plastic", Color(0.95, 0.96, 0.96)), 0.002)
 		P.board(k, Vector3(0.085, y, back - 0.110), Vector3(FW - 0.085, y + 0.055, back - 0.104), P.m(k, &"plastic", Color(0.95, 0.96, 0.96)), 0.002)
 		for x: float in [0.085, FW - 0.091]: P.board(k, Vector3(x, y, back - 0.105), Vector3(x + 0.006, y + 0.055, back), P.m(k, &"plastic", Color(0.95, 0.96, 0.96)), 0.002)
+		var trim := Color("92b0ae")
+		k.box(Vector3(FW - 0.164, 0.006, 0.009), Vector3(FW * 0.5, y + 0.054, back - 0.107), P.m(k, &"plastic", trim), 0.002)
+		k.box(Vector3(FW - 0.18, 0.002, 0.001), Vector3(FW * 0.5, y + 0.010, back - 0.110), P.m(k, &"plastic", Color("bccac8")), 0.0)
+		for edge: float in [0.082, FW - 0.082]:
+			k.box(Vector3(0.014, 0.075, 0.025), Vector3(edge, y + 0.028, back - 0.012), P.m(k, &"plastic", Color("c4d3d2")), 0.004)
+			k.box(Vector3(0.012, 0.024, 0.010), Vector3(edge, y + 0.042, back - 0.025), P.m(k, &"plastic", trim), 0.001)
 		l.solid(Vector3(FW - 0.17, 0.010, 0.105), Vector3(FW * 0.5, y + 0.004, back - 0.053), &"plastic")
 		l.solid(Vector3(FW - 0.17, 0.055, 0.008), Vector3(FW * 0.5, y + 0.028, back - 0.107), &"plastic")
 	_door_food(k, back - 0.052)
-	P._looks(l, k)
+	var racks := k.build(l, "Racks", P.HERE, false)
+	racks.visible = false
+	l.opened.connect(racks.show)
+	l.shut.connect(racks.hide)
 	# inside: white lining, glass shelves, two drawers
 	var i := Kit.new()
 	i.frame = f
 	var plastic := Color(0.93, 0.945, 0.95)
 	_hollow(i, Vector3(-iw + 0.001, 0.1005, WALL + 0.001), Vector3(iw - 0.001, SPLIT - 0.0305, FD), P.m(i, &"plastic", plastic))
+	# The light's lens is a separate node driven by KitchenLife. Only its socket is fixed.
+	i.slab(Vector3(0.126, 0.011, 0.079), 0.019, Vector3(0.16, SPLIT - 0.0355, 0.40), P.m(i, &"plastic", Color("647b7b")), 0.002)
+	i.slab(Vector3(0.113, 0.009, 0.068), 0.016, Vector3(0.16, SPLIT - 0.040, 0.40), P.m(i, &"plastic", Color("bbccca")), 0.002)
+	_cold_vent(i, 1.177)
 	var boards: Array[StaticBody3D] = []
 	for y: float in SHELVES:
 		i.box(Vector3(iw * 2.0 - 0.012, 0.005, 0.44), Vector3(0, y, 0.29), P.m(i, &"glass"), 0.0)
 		P.board(i, Vector3(-iw + 0.004, y - 0.009, 0.500), Vector3(iw - 0.004, y + 0.007, 0.514), P.m(i, &"plastic", plastic), 0.003)
-		for s: float in [-1.0, 1.0]: P.board(i, Vector3(minf(s * iw, s * (iw - 0.010)), y - 0.012, 0.07), Vector3(maxf(s * iw, s * (iw - 0.010)), y - 0.003, 0.51), P.m(i, &"plastic", plastic), 0.0)
+		# The back stop outlines the far edge where the glass disappears into white light.
+		i.box(Vector3(iw * 2.0 - 0.012, 0.014, 0.011), Vector3(0, y + 0.002, 0.070), P.m(i, &"plastic", Color("a1b8b6")), 0.0015)
+		i.box(Vector3(iw * 2.0 - 0.018, 0.004, 0.002), Vector3(0, y - 0.002, 0.514), P.m(i, &"plastic", Color("779694")), 0.0006)
+		for s: float in [-1.0, 1.0]:
+			i.box(Vector3(0.016, 0.013, 0.438), Vector3(s * (iw - 0.008), y - 0.009, 0.289), P.m(i, &"plastic", Color("b6c6c6")), 0.002)
+			i.box(Vector3(0.012, 0.016, 0.014), Vector3(s * (iw - 0.007), y, 0.490), P.m(i, &"plastic", plastic), 0.0015)
 		boards.append(P.solid(root, f, Vector3(-iw, y - 0.008, 0.06), Vector3(iw, y + 0.0025, 0.512), &"glass"))
 	for s: float in [-1.0, 1.0]:                         # drawers for vegetables
 		var cx := s * iw * 0.5
 		P.loft(i, Vector2(iw - 0.016, 0.40), 0.02, [[-0.01, 0.0], [0.0, 0.004], [0.0, 0.215], [-0.004, 0.215], [-0.004, 0.006], [-0.03, 0.005]], Vector3(cx, 0.106, 0.29), P.m(i, &"glass"), 0.003, 3, true)
-		P.board(i, Vector3(cx - iw * 0.5 + 0.006, 0.106, 0.492), Vector3(cx + iw * 0.5 - 0.006, 0.330, 0.506), P.m(i, &"plastic", plastic), 0.004)
+		P.board(i, Vector3(cx - iw * 0.5 + 0.006, 0.106, 0.489), Vector3(cx + iw * 0.5 - 0.006, 0.330, 0.506), P.m(i, &"plastic", plastic), 0.004)
 		P.board(i, Vector3(cx - 0.07, 0.292, 0.505), Vector3(cx + 0.07, 0.306, 0.522), P.m(i, &"plastic", plastic), 0.004)
+		for foot: float in [-0.108, 0.108]:
+			i.box(Vector3(0.020, 0.009, 0.368), Vector3(cx + foot, 0.104, 0.303), P.m(i, &"plastic", Color("859795")), 0.0015)
+		# Rolled grip and humidity gate with contrasting slits. Leave the top clear for the cucumber.
+		i.slab(Vector3(0.154, 0.002, 0.032), 0.009, Kit.put(cx, 0.286, 0.506) * P.OUT, P.m(i, &"plastic", Color("b9c8c6")), 0.0006)
+		i.box(Vector3(0.140, 0.012, 0.005), Vector3(cx, 0.291, 0.520), P.m(i, &"plastic", Color("8ca6a3")), 0.0018)
+		i.box(Vector3(iw - 0.020, 0.004, 0.004), Vector3(cx, 0.320, 0.506), P.m(i, &"plastic", Color("779694")), 0.001)
+		i.slab(Vector3(0.099, 0.003, 0.022), 0.008, Kit.put(cx, 0.144, 0.507) * P.OUT, P.m(i, &"plastic", Color("cad4d3")), 0.0005)
+		for j in 13:
+			i.box(Vector3(0.0035, 0.010, 0.001), Vector3(cx + (j - 6) * 0.0065, 0.144, 0.5085), P.m(i, &"plastic", Color("738988")), 0.0)
+		var gate := cx + s * 0.017
+		i.box(Vector3(0.054, 0.017, 0.004), Vector3(gate, 0.144, 0.510), P.m(i, &"plastic", plastic), 0.001)
+		for j in 3:
+			i.box(Vector3(0.002, 0.012, 0.002), Vector3(gate + (j - 1) * 0.004, 0.144, 0.512), P.m(i, &"plastic", Color("95a9a7")), 0.0005)
 		boards.append(P.solid(root, f, Vector3(cx - iw * 0.5, 0.10, 0.08), Vector3(cx + iw * 0.5, 0.335, 0.508), &"plastic"))
 	P.inside([l], boards)
 	_food(i)
@@ -592,58 +696,214 @@ static func _cold(root: Node3D, f: Transform3D, iw: float) -> void:
 	root.add_child(lamp)
 
 
+static func _cold_vent(k: Kit, y: float) -> void:
+	var vent := Kit.put(0, y, WALL + 0.006)
+	k.slab(Vector3(0.35, 0.013, 0.081), 0.019, vent * P.OUT, P.m(k, &"plastic", Color("d2dedd")), 0.003)
+	for s: float in [-1.0, 1.0]:
+		for j in 4:
+			var a := vent * Kit.put(s * 0.078, (j - 1.5) * 0.013, 0.0066)
+			k.box(Vector3(0.141, 0.006, 0.001), a, P.m(k, &"plastic", Color("627777")), 0.0004)
+			k.box(Vector3(0.143, 0.003, 0.005), a * Kit.put(0, 0.002, 0.001, 0, 20), P.m(k, &"plastic", Color("adbfbe")), 0.0006)
+
+
+## A few strokes from the kitchen's own hand-lettered alphabet. Bend the baseline
+## around bottles, or print flat on the ends of the frozen cartons.
+static func _cold_ink(k: Kit, at: Transform3D, word: String, height: float, color: Color, radius := 0.0) -> void:
+	var ink := P.m(k, &"paper", color)
+	var project := func(p: Vector2) -> Vector3:
+		if radius == 0.0: return at * Vector3(p.x, p.y, 0.0)
+		return at * Vector3(sin(p.x / radius) * radius, p.y, cos(p.x / radius) * radius)
+	var cursor := -0.5 * (word.length() - 0.3)
+	for letter in word:
+		for path: String in KitchenPrints.GLYPHS[letter].split("|"):
+			var first := true
+			var a := Vector2.ZERO
+			for point: String in path.split(" "):
+				var xy := point.split(",")
+				var b := Vector2(cursor + float(xy[0]), 0.5 - float(xy[1])) * height
+				if not first:
+					var cap := (b - a).normalized() * height * 0.065
+					var edge := Vector2(-cap.y, cap.x)
+					k.quad(project.call(a - cap + edge), project.call(b + cap + edge), project.call(b + cap - edge), project.call(a - cap - edge), ink)
+				a = b
+				first = false
+		cursor += 1.0
+
+
+static func _bottle_wrap(k: Kit, at: Transform3D, radius: float, h: float, name: String, color: Color) -> void:
+	var r := radius + 0.0006
+	# The paper stock has a coloured border rolled round both edges.
+	k.lathe([[r, 0.0], [r, h]], at, P.m(k, &"paper", Color("f8e8c4")), 0.0, 32)
+	for y: float in [0.002, h - 0.004]:
+		k.lathe([[r + 0.0003, y], [r + 0.0003, y + 0.002]], at, P.m(k, &"paper", color), 0.0, 32)
+	_cold_ink(k, at * Kit.put(0, h * 0.52, 0), name, minf(0.011, minf(0.43 * h, radius * 1.64 / name.length())), color, r + 0.00055)
+
+
 static func _door_food(k: Kit, z: float) -> void:
 	var low := 0.108
 	P.carton(k, &"milk", &"milk", Vector3(0.070, 0.205, 0.070), Kit.put(0.15, low, z, 178), Color(0.93, 0.95, 0.95))
 	k.extrude([Vector2(-0.035, 0), Vector2(0.035, 0), Vector2(0.002, 0.035), Vector2(0.002, 0.052), Vector2(-0.002, 0.052), Vector2(-0.002, 0.035)], 0.069, Kit.put(0.15, low + 0.205, z, 178), P.m(k, &"paper", Color(0.93, 0.95, 0.95)), 0.001)
+	var fold := Kit.put(0.15, low + 0.205, z, 178)
+	k.box(Vector3(0.0045, 0.004, 0.068), fold * Kit.put(0, 0.047, 0), P.m(k, &"paper", Color("44897c")), 0.0)
+	var cap := fold * Kit.put(0.018, 0.018, 0, 0, 0, -46.7)
+	k.lathe([[0.014, -0.001], [0.014, 0.002], [0.011, 0.003], [0.011, 0.005]], cap, P.m(k, &"plastic", Color("fff7e9")), 0.0, 16)
+	k.lathe([[0.012, 0.003], [0.012, 0.005], [0.011, 0.0055], [0.012, 0.006], [0.012, 0.012], [0.011, 0.013], [0.0, 0.013]], cap, P.m(k, &"plastic", Color("3a8472")), 0.0, 16)
 	var glass := [[0.0, 0.0], [0.036, 0.0], [0.038, 0.004], [0.038, 0.165], [0.030, 0.200], [0.014, 0.235], [0.013, 0.285], [0.015, 0.287], [0.015, 0.300], [0.0, 0.300]]
 	k.lathe(glass, Vector3(0.25, low, z), P.m(k, &"gloss", Color(0.10, 0.17, 0.09)), 0.003, 20)                      # wine
-	P.label(k, &"oil", 0.0386, 0.080, Kit.put(0.25, low + 0.06, z, 180))
+	var wine := Kit.put(0.25, low, z, 176)
+	_bottle_wrap(k, wine * Kit.put(0, 0.060, 0), 0.038, 0.078, "VIN", Color("7b2c3a"))
+	k.lathe([[0.0142, 0.248], [0.0142, 0.283], [0.0156, 0.286], [0.0156, 0.299], [0.014, 0.301], [0.0, 0.301]], wine, P.m(k, &"gloss", Color("7a3041")), 0.0, 20)
+	k.lathe([[0.0145, 0.252], [0.0145, 0.255]], wine, P.m(k, &"brass"), 0.0, 20)
+	for j in 6:
+		var grape := wine * Kit.put(0, [0.073, 0.078, 0.078, 0.083, 0.083, 0.083][j], 0, [0, -4, 4, -8, 0, 8][j])
+		k.lathe([[0.0027, 0.039], [0.0, 0.039]], grape * P.OUT, P.m(k, &"paper", Color("7b2c3a")), 0.0, 9)
 	k.lathe([[0.0, 0.0], [0.034, 0.0], [0.036, 0.01], [0.036, 0.16], [0.018, 0.20], [0.018, 0.215], [0.020, 0.216], [0.020, 0.238], [0.0, 0.238]], Vector3(0.345, low, z), P.m(k, &"gloss", Color(0.90, 0.50, 0.10)), 0.004, 20)
 	k.lathe([[0.0, 0.0], [0.030, 0.0], [0.032, 0.01], [0.031, 0.10], [0.022, 0.155], [0.010, 0.175], [0.012, 0.177], [0.011, 0.195], [0.0, 0.196]], Vector3(0.44, low, z), P.m(k, &"plastic", Color(0.72, 0.09, 0.06)), 0.004, 18)
-	k.lathe([[0.0, 0.0], [0.026, 0.0], [0.028, 0.01], [0.027, 0.09], [0.018, 0.13], [0.009, 0.15], [0.0, 0.17]], Vector3(0.52, low, z), P.m(k, &"plastic", Color(0.90, 0.72, 0.10)), 0.004, 18)
+	k.lathe([[0.0, 0.0], [0.026, 0.0], [0.028, 0.01], [0.027, 0.09], [0.018, 0.13], [0.009, 0.15], [0.009, 0.16], [0.0, 0.16]], Vector3(0.52, low, z), P.m(k, &"plastic", Color(0.90, 0.72, 0.10)), 0.004, 18)
+	_bottle_wrap(k, Kit.put(0.345, low + 0.056, z, 184), 0.036, 0.086, "JUICE", Color("ad4c20"))
+	_bottle_wrap(k, Kit.put(0.44, low + 0.051, z, 173), 0.0316, 0.046, "TOMATO", Color("a32928"))
+	_bottle_wrap(k, Kit.put(0.52, low + 0.051, z, 184), 0.0276, 0.037, "DIJON", Color("534635"))
+	for bottle: Array in [[0.345, 0.215, 0.0218, 0.025, Color("ece5cd")], [0.44, 0.177, 0.013, 0.021, Color("80342d")], [0.52, 0.150, 0.012, 0.020, Color("b6812f")]]:
+		var r: float = bottle[2]
+		var h: float = bottle[3]
+		k.lathe([[r * 0.8, 0], [r, 0], [r, 0.004], [r * 0.95, 0.005], [r, 0.006], [r, h - 0.002], [r - 0.002, h], [0, h]], Vector3(bottle[0], low + bottle[1], z), P.m(k, &"plastic", bottle[4]), 0.0, 18)
 	for j in 4:                                                   # jam and mustard
 		var x := 0.15 + j * 0.088
 		k.lathe([[0.0, 0.0], [0.031, 0.0], [0.033, 0.006], [0.033, 0.060], [0.028, 0.070], [0.0, 0.070]], Vector3(x, 0.478, z), P.m(k, &"gloss", [Color(0.42, 0.05, 0.07), Color(0.66, 0.40, 0.08), Color(0.62, 0.55, 0.20), Color(0.20, 0.06, 0.12)][j]), 0.003, 18)
 		k.lathe([[0.0, 0.0], [0.031, 0.0], [0.032, 0.002], [0.032, 0.014], [0.030, 0.016], [0.0, 0.016]], Vector3(x, 0.546, z), P.m(k, &"brass"), 0.001, 18)
-		P.label(k, [&"label_sugar", &"label_tea", &"label_rice", &"label_oats"][j], 0.0336, 0.030, Kit.put(x, 0.496, z, 180), -45, 45)
-	for j in 6: k.sphere(Vector3(0.0215, 0.027, 0.0215), Vector3(0.16 + j * 0.052, 0.832, z), P.m(k, &"plastic", Color(0.86, 0.66, 0.50) if j % 3 else Color(0.93, 0.86, 0.78)), 14)       # eggs
-	P.board(k, Vector3(0.12, 0.808, z - 0.034), Vector3(0.45, 0.822, z + 0.034), P.m(k, &"plastic", Color(0.80, 0.85, 0.88)), 0.004)
+		var jam := Kit.put(x, 0.478, z, [176, 183, 172, 187][j])
+		var ink: Color = [Color("99343c"), Color("ac5622"), Color("715b1c"), Color("5f304d")][j]
+		_bottle_wrap(k, jam * Kit.put(0, 0.043, 0), 0.033, 0.018, ["JAM", "HONEY", "LEMON", "PLUM"][j], ink)
+		k.lathe([[0.024, 0.0845], [0.0, 0.0845]], jam, P.m(k, &"paper", Color("f8e8c4")), 0.0, 20)
+		k.lathe([[0.011, 0.0848], [0.0, 0.0848]], jam, P.m(k, &"paper", ink), 0.0, 16)
+		k.box(Vector3(0.009, 0.027, 0.002), jam * Kit.put(0, 0, 0, 67) * Kit.put(0.0, 0.071, 0.032), P.m(k, &"paper", ink), 0.0)
+		k.box(Vector3(0.009, 0.001, 0.025), jam * Kit.put(0, 0, 0, 67) * Kit.put(0.0, 0.0844, 0.020), P.m(k, &"paper", ink), 0.0)
+	var cup := Color("91b4b4")
+	k.slab(Vector3(0.33, 0.005, 0.068), 0.010, Vector3(0.285, 0.8105, z), P.m(k, &"plastic", cup), 0.001)
+	for j in 6:
+		var nest := Kit.put(0.16 + j * 0.052, 0.813, z)
+		k.lathe([[0.017, -0.0006], [0.024, 0.013], [0.024, 0.016], [0.021, 0.016], [0.011, 0.0]], nest, P.m(k, &"plastic", cup), 0.0, 14)
+		var shell: Color = [Color("f3e6d1"), Color("ca986e"), Color("dbb595"), Color("ebdecb"), Color("c98d66"), Color("e2b08d")][j]
+		k.lathe([[0.0, 0.0], [0.010, 0.002], [0.017, 0.009], [0.021, 0.017], [0.0215, 0.024], [0.019, 0.035], [0.014, 0.045], [0.008, 0.051], [0.0, 0.053]], nest * Kit.put(0, 0, 0, 0, sin(j) * 4, cos(j * 2.5) * 4), P.m(k, &"plastic", shell), 0.0, 18)
 
 
 static func _food(k: Kit) -> void:
 	var s: Array = SHELVES
+	# Allow half a millimetre over the glass so the bottom faces stay clean from below.
 	var top: float = s[2] + 0.003
 	# pot with yesterday's soup, a bowl below a plate, cheese
 	k.lathe([[0.0, 0.0], [0.092, 0.0], [0.098, 0.010], [0.098, 0.105], [0.102, 0.108], [0.099, 0.112], [0.060, 0.128], [0.0, 0.134]], Vector3(-0.17, top, 0.27), P.m(k, &"gloss", Color(0.16, 0.27, 0.42)), 0.004, 32)
 	k.sphere(Vector3(0.016, 0.013, 0.016), Vector3(-0.17, top + 0.143, 0.27), P.m(k, &"black_metal"), 12)
 	for q: float in [-1.0, 1.0]: k.tube([Vector3(-0.17 + q * 0.097, top + 0.082, 0.245), Vector3(-0.17 + q * 0.130, top + 0.084, 0.27), Vector3(-0.17 + q * 0.097, top + 0.082, 0.295)], 0.006, P.HERE, P.m(k, &"gloss", Color(0.16, 0.27, 0.42)), true, 0, 8)
+	var pot := Kit.put(-0.17, top, 0.27)
+	k.lathe([[0.098, 0.102], [0.100, 0.102], [0.102, 0.106], [0.102, 0.108], [0.100, 0.110]], pot, P.m(k, &"gloss", Color("1d2a3e")), 0.0, 32)
+	k.lathe([[0.102, 0.109], [0.103, 0.110], [0.100, 0.113], [0.096, 0.114]], pot, P.m(k, &"gloss", Color("ddc392")), 0.0, 32)
+	k.lathe([[0.018, 0.131], [0.018, 0.134], [0.012, 0.136], [0.009, 0.142]], pot, P.m(k, &"black_metal"), 0.0, 16)
+	for side: float in [-1.0, 1.0]:
+		for q: float in [-1.0, 1.0]:
+			k.sphere(Vector3(0.006, 0.011, 0.011), pot * Kit.put(side * 0.096, 0.082, q * 0.023), P.m(k, &"gloss", Color("304e6a")), 10)
 	k.lathe([[0.0, 0.0], [0.042, 0.0], [0.080, 0.045], [0.084, 0.070], [0.080, 0.070], [0.074, 0.045], [0.0, 0.006]], Vector3(0.06, top, 0.23), P.m(k, &"glazed_ceramic", Color(0.93, 0.86, 0.70)), 0.002, 28)
-	k.lathe([[0.0, 0.0], [0.055, 0.0], [0.100, 0.010], [0.100, 0.013], [0.055, 0.004], [0.0, 0.004]], Vector3(0.06, top + 0.070, 0.23), P.m(k, &"porcelain"), 0.001, 28)
+	k.lathe([[0.0, 0.0], [0.068, 0.0], [0.068, -0.004], [0.072, -0.004], [0.072, 0.0], [0.085, 0.0], [0.100, 0.007], [0.100, 0.010], [0.085, 0.004], [0.0, 0.004]], Vector3(0.06, top + 0.070, 0.23), P.m(k, &"porcelain"), 0.001, 28)
 	k.lathe([[0.0, 0.0], [0.040, 0.0], [0.041, 0.09], [0.0, 0.09]], Vector3(0.21, top, 0.30), P.m(k, &"glazed_ceramic", Color(0.55, 0.66, 0.70)), 0.003, 24)
+	k.lathe([[0.081, 0.053], [0.0832, 0.055], [0.084, 0.062], [0.082, 0.062]], Vector3(0.06, top, 0.23), P.m(k, &"glazed_ceramic", Color("609592")), 0.0, 28)
+	var jar := Kit.put(0.21, top, 0.30, -6)
+	k.lathe([[0.041, 0.081], [0.0417, 0.081], [0.0417, 0.084], [0.041, 0.084]], jar, P.m(k, &"plastic", Color("506f79")), 0.0, 24)
+	k.lathe([[0.041, 0.085], [0.043, 0.086], [0.043, 0.091], [0.041, 0.093], [0.0, 0.093]], jar, P.oak(k), 0.0, 24)
+	_bottle_wrap(k, jar * Kit.put(0, 0.025, 0), 0.041, 0.035, "OLIVES", Color("436559"))
 	# middle: cheese on a board, butter, sausage
 	var mid: float = s[1] + 0.003
 	k.slab(Vector3(0.26, 0.014, 0.17), 0.02, Vector3(-0.14, mid + 0.007, 0.32), P.oak(k))
 	k.extrude([Vector2(0, 0), Vector2(0.12, -0.035), Vector2(0.12, 0.035)], 0.055, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(-0.20, mid + 0.0415, 0.33)), P.m(k, &"plastic", Color(0.93, 0.72, 0.27)), 0.002)
-	k.box(Vector3(0.095, 0.045, 0.060), Kit.put(-0.05, mid + 0.0365, 0.29, 12), P.m(k, &"plastic", Color(0.95, 0.88, 0.60)), 0.004)
+	var cut := Kit.put(-0.20, mid + 0.014, 0.33, -16.26)
+	for hole: Array in [[0.028, 0.030, 0.005], [0.048, 0.014, 0.004], [0.062, 0.034, 0.007], [0.097, 0.020, 0.009], [0.108, 0.041, 0.004]]:
+		var radius: float = hole[2]
+		k.lathe([[radius, 0.0004], [radius * 0.75, 0.0004], [0.0, 0.0004]], cut * Kit.put(hole[0], hole[1], 0) * P.OUT, P.m(k, &"plastic", Color("bc812e")), 0.0, 12)
+		k.lathe([[radius * 0.77, 0.0006], [0.0, 0.0006]], cut * Kit.put(hole[0], hole[1] - radius * 0.18, 0) * P.OUT, P.m(k, &"plastic", Color("dfa339")), 0.0, 10)
+	k.box(Vector3(0.004, 0.0555, 0.070), Vector3(-0.081, mid + 0.04175, 0.33), P.m(k, &"plastic", Color("c37925")), 0.001)
+	var butter := Kit.put(-0.045, mid + 0.014, 0.30, -2)
+	k.box(Vector3(0.056, 0.045, 0.091), butter * Kit.put(0, 0.0225, 0), P.m(k, &"plastic", Color("f9dd88")), 0.003)
+	k.box(Vector3(0.058, 0.046, 0.060), butter * Kit.put(0, 0.023, -0.016), P.m(k, &"paper", Color("f8e8c4")), 0.001)
+	for z: float in [-0.039, 0.008]:
+		k.box(Vector3(0.0585, 0.0463, 0.003), butter * Kit.put(0, 0.0232, z), P.m(k, &"paper", Color("617b89")), 0.0)
+	_cold_ink(k, butter * Kit.put(0, 0.0465, -0.016, 0, -90), "BUTTER", 0.0075, Color("425977"))
 	k.tube([Vector3(0.05, mid + 0.024, 0.20), Vector3(0.14, mid + 0.024, 0.18), Vector3(0.25, mid + 0.024, 0.21)], [0.020, 0.024, 0.021], P.HERE, P.m(k, &"leather", Color(0.55, 0.20, 0.13)), true, 2, 14)
 	P.loft(k, Vector2(0.17, 0.12), 0.02, [[-0.01, 0.0], [0.0, 0.006], [0.004, 0.060], [0.0, 0.060], [-0.004, 0.008], [-0.03, 0.006]], Vector3(0.17, mid, 0.38), P.m(k, &"glass"), 0.002, 4, true)
-	for j in 5: k.sphere(0.020, Vector3(0.12 + (j % 3) * 0.045, mid + 0.027, 0.36 + (j / 3) * 0.042), P.m(k, &"gloss", Color(0.75, 0.10, 0.06)), 14)
+	P.loft(k, Vector2(0.178, 0.128), 0.024, [[-0.001, 0.055], [0.001, 0.056], [0.001, 0.061], [-0.005, 0.061], [-0.005, 0.059]], Vector3(0.17, mid, 0.38), P.m(k, &"plastic", Color("8fb7b0")), 0.0, 4)
+	for j in 5:
+		var tomato := Kit.put(0.12 + (j % 3) * 0.045, mid + 0.026, 0.36 + (j / 3) * 0.042, j * 39, sin(j) * 12, cos(j * 3.1) * 18)
+		k.sphere(0.020, tomato, P.m(k, &"gloss", Color("be291b").lerp(Color("ea6725"), j * 0.14)), 16)
+		for n in 5:
+			var leaf := tomato * Kit.put(0, 0.0205, 0, n * 72)
+			k.quad(leaf * Vector3(-0.0025, 0, 0.003), leaf.origin, leaf * Vector3(0.0025, 0, 0.003), leaf * Vector3(0.0, -0.0025, 0.010), P.m(k, &"plastic", Color("598146")))
+		k.lathe([[0.0026, 0.018], [0.0016, 0.024], [0.0, 0.024]], tomato, P.m(k, &"plastic", Color("658547")), 0.0, 7)
 	# below: salad, and a plate
 	var low: float = s[0] + 0.003
+	var salad := Kit.put(-0.18, low, 0.29)
+	k.lathe([[0.0, 0.0], [0.057, 0.0], [0.058, 0.005], [0.085, 0.012], [0.098, 0.024], [0.098, 0.028], [0.094, 0.028], [0.080, 0.017], [0.048, 0.009], [0.0, 0.009]], salad, P.m(k, &"glazed_ceramic", Color("63938b")), 0.0, 28)
+	k.lathe([[0.098, 0.023], [0.099, 0.024], [0.099, 0.027], [0.098, 0.028]], salad, P.m(k, &"glazed_ceramic", Color("ead6b1")), 0.0, 28)
+	k.sphere(Vector3(0.030, 0.019, 0.030), salad * Kit.put(0, 0.027, 0), P.m(k, &"plastic", Color("99ac61")), 14)
 	var r := RandomNumberGenerator.new()
 	r.seed = 3
 	for j in 14:
 		var a := j * 2.4
-		var tilt := lerpf(75.0, 12.0, j / 13.0)
+		var tilt := lerpf(75.0, 24.0, j / 13.0) + 1.6 * sin(j * 5.4)
 		var leaf := func(u: float, v: float) -> Vector3:
 			var w := (u - 0.5) * 2.0
-			return Vector3(w * 0.050 * pow(sin(PI * clampf(v * 0.86 + 0.10, 0.0, 1.0)), 0.6), (1.0 - v) * 0.095, 0.026 * (1.0 - v) * (1.0 - v) - 0.010 * w * w + 0.007 * sin(w * 9.0 + j) * (1.0 - v))
-		k.sheet(6, 5, leaf, Transform3D(Basis(Vector3.UP, a), Vector3(-0.18, low + 0.022, 0.29)) * Kit.put(0, 0, 0, 0, 90.0 - tilt), P.m(k, &"leaf", Color(1.0, 1.0, 0.75).lerp(Color(0.75, 0.95, 0.6), r.randf())), Vector2(0.1, 0.1))
+			var width: float = 0.052 * pow(sin(PI * (v * 0.92 + 0.04)), 0.60)
+			var rib := (1.0 - v) * (0.095 - 0.013 * w * w + 0.003 * sin(w * 7.0 + j))
+			var curl := 0.022 * (1.0 - v) * (1.0 - v) - 0.010 * w * w + 0.006 * sin(w * 9.0 + j) * (1.0 - v)
+			return Vector3(w * width, rib, curl)
+		k.sheet(8, 6, leaf, Transform3D(Basis(Vector3.UP, a), Vector3(-0.18, low + 0.022, 0.29)) * Kit.put(0, 0, 0, 0, 90.0 - tilt), P.m(k, &"leaf", Color(1.0, 1.0, 0.75).lerp(Color(0.75, 0.95, 0.6), r.randf())), Vector2(0.1, 0.1))
 	k.lathe([[0.0, 0.0], [0.11, 0.0], [0.125, 0.008], [0.125, 0.012], [0.0, 0.010]], Vector3(0.10, low, 0.28), P.m(k, &"porcelain"), 0.0015, 32)
 	# where a cake was, the roast chicken lies now: src/goat/secrets/chicken.gd
 	# in the drawers: colours behind the milky fronts
 	for j in 9: k.sphere(Vector3(0.034, 0.032, 0.034), Vector3(-0.25 + (j % 5) * 0.055, 0.145 + 0.055 * (j / 5), 0.36 + 0.04 * (j % 2)), P.m(k, &"gloss", [Color(0.72, 0.13, 0.08), Color(0.48, 0.60, 0.14), Color(0.86, 0.50, 0.08)][j % 3]), 12)
+
+
+static func _flake(k: Kit, at: Transform3D, r: float, tint: Color) -> void:
+	for j in 6:
+		var branch := at * Kit.put(0, 0, 0, 0, 0, j * 60)
+		for ray: Array in [[0.0, 0.0, 1.0], [0.55, -45.0, 0.37], [0.55, 45.0, 0.37]]:
+			var head := branch * Kit.put(0, r * ray[0], 0, 0, 0, ray[1])
+			var d: float = r * ray[2]
+			k.quad(head * Vector3(-r * 0.05, d, 0), head * Vector3(r * 0.05, d, 0), head * Vector3(r * 0.05, 0, 0), head * Vector3(-r * 0.05, 0, 0), P.m(k, &"plastic", tint))
+
+
+static func _ice_tray(k: Kit, at: Transform3D) -> void:
+	var blue := Color("488994")
+	k.slab(Vector3(0.234, 0.006, 0.094), 0.012, at * Kit.put(0, 0.003, 0), P.m(k, &"plastic", blue), 0.001)
+	P.loft(k, Vector2(0.244, 0.104), 0.013, [[-0.006, 0.002], [-0.005, 0.003], [0.0, 0.030], [0.003, 0.031], [0.003, 0.034], [-0.004, 0.034], [-0.007, 0.006], [-0.014, 0.005]], at, P.m(k, &"plastic", blue), 0.0, 4)
+	k.box(Vector3(0.233, 0.028, 0.0035), at * Kit.put(0, 0.019, 0), P.m(k, &"plastic", blue), 0.0008)
+	for j in 4:
+		k.box(Vector3(0.0035, 0.028, 0.092), at * Kit.put((j - 1.5) * 0.046, 0.019, 0), P.m(k, &"plastic", blue), 0.0008)
+	for j in 10:
+		if j == 9: continue
+		var well := at * Kit.put((j % 5 - 2) * 0.046, 0.006, (-0.023 if j < 5 else 0.023))
+		var h := 0.031 + 0.002 * cos(j * 4.1)
+		var tint := Color("b9d9e2").lerp(Color("e8f4f5"), 0.5 + 0.42 * sin(j * 3.7))
+		# Ice rises slightly at the mould walls and dips across the centre.
+		var meniscus := h - 0.0012 + 0.0008 * sin(j * 2.4)
+		P.loft(k, Vector2(0.040, 0.040), 0.009, [[-0.003, 0.0], [0.0, h - 0.006], [-0.0006, h - 0.002], [-0.002, h], [-0.0045, h + 0.0003], [-0.008, meniscus]], well, P.m(k, &"gloss", tint), 0.0, 3, true)
+
+
+static func _frozen(k: Kit, iw: float) -> void:
+	# A removable wire shelf clears the tallest carton by over 20 mm. Runners clip into the liner.
+	var y := 1.530
+	for side: float in [-1.0, 1.0]:
+		k.box(Vector3(0.021, 0.015, 0.338), Vector3(side * (iw - 0.0105), y - 0.018, 0.30), P.m(k, &"plastic", Color("a8c4c4")), 0.003)
+		k.box(Vector3(0.012, 0.009, 0.313), Vector3(side * (iw - 0.014), y - 0.0065, 0.30), P.m(k, &"plastic", Color("e2efee")), 0.002)
+	for z: float in [0.151, 0.447]:
+		k.tube([Vector3(-iw + 0.013, y - 0.007, z), Vector3(iw - 0.013, y - 0.007, z)], 0.004, P.HERE, P.m(k, &"plastic", Color("9dbecc")), false, 0, 10)
+	for j in 20:
+		var x := (j - 9.5) * 0.029
+		k.tube([Vector3(x, y - 0.002, 0.151), Vector3(x, y - 0.002, 0.447)], 0.002, P.HERE, P.m(k, &"plastic", Color("d0dadb")), false, 0, 8)
+	_ice_tray(k, Kit.put(-0.124, y, 0.385, -2))
+	var tub := Kit.put(0.15, y, 0.30, -8)
+	k.lathe([[0.0, 0.0], [0.075, 0.0], [0.076, 0.003], [0.076, 0.008], [0.080, 0.015], [0.080, 0.112], [0.082, 0.114], [0.082, 0.121], [0.0, 0.121]], tub, P.m(k, &"paper", Color("ebd6ab")), 0.0, 28)
+	_bottle_wrap(k, tub * Kit.put(0, 0.022, 0), 0.080, 0.082, "VANILLA", Color("773e33"))
+	k.lathe([[0.080, 0.111], [0.085, 0.111], [0.086, 0.114], [0.086, 0.124], [0.084, 0.127], [0.080, 0.127], [0.078, 0.125], [0.0, 0.125]], tub, P.m(k, &"plastic", Color("7c443d")), 0.0, 28)
+	_flake(k, tub * Kit.put(0, 0.1254, 0, 0, -90), 0.041, Color("efdfba"))
+	_cold_vent(k, 1.661)
 
 
 static func _ice(root: Node3D, f: Transform3D, iw: float) -> void:
@@ -652,11 +912,36 @@ static func _ice(root: Node3D, f: Transform3D, iw: float) -> void:
 	var k: Kit = parts[1]
 	k.box(Vector3(FW - 0.09, FH - SPLIT - 0.10, 0.016), Vector3(FW * 0.5, (FH - SPLIT) * 0.5, -0.060), P.m(k, &"plastic", Color(0.95, 0.96, 0.96)), 0.004)
 	k.slab(Vector3(0.075, 0.004, 0.020), 0.008, Kit.put(0.13, 0.405, 0.001, 0, 90), P.m(k, &"chrome"), 0.001)          # maker's plate
-	P._looks(l, k)
+	var badge := Kit.put(0.13, 0.405, 0.003)
+	k.slab(Vector3(0.068, 0.001, 0.016), 0.006, badge * P.OUT, P.m(k, &"plastic", Color("446769")), 0.0004)
+	_flake(k, badge * Kit.put(-0.022, 0, 0.0008), 0.006, Color("eadac3"))
+	for j in 3:
+		k.box(Vector3(0.038 - 0.007 * j, 0.001, 0.0004), badge * Kit.put(0.009, 0.003 - j * 0.003, 0.0006), P.enamel(k), 0.0)
+	var liner := Kit.put(FW * 0.5, (FH - SPLIT) * 0.5, -0.068, 180)
+	P.loft(k, Vector2(0.558, 0.341), 0.027, [[0.0, -0.001], [-0.004, 0.003], [-0.011, 0.003], [-0.015, -0.001]], liner * P.OUT, P.m(k, &"plastic", Color("dbe5e5")), 0.0, 5)
+	for side: float in [-1.0, 1.0]:
+		for j in 5:
+			k.slab(Vector3(0.160, 0.005, 0.017), 0.008, liner * Kit.put(0.165 * side, (j - 2) * 0.050, 0.001) * P.OUT, P.m(k, &"plastic", Color("e1ebea")), 0.0015)
+	_flake(k, liner * Kit.put(0, 0, 0.00035), 0.048, Color("80a6b7"))
+	k.build(l, "Looks", P.HERE, false)
 	var i := Kit.new()
 	i.frame = f
 	_hollow(i, Vector3(-iw + 0.001, SPLIT + 0.0305, WALL + 0.001), Vector3(iw - 0.001, FH - 0.0565, FD), P.m(i, &"plastic", Color(0.95, 0.97, 1.0)))
-	for b: Array in [[-0.17, 0.25, 0.19, 0.09, Color(0.93, 0.55, 0.62)], [-0.16, 0.24, 0.17, 0.07, Color(0.35, 0.55, 0.30)], [0.08, 0.30, 0.16, 0.12, Color(0.25, 0.45, 0.66)], [0.22, 0.28, 0.10, 0.16, Color(0.90, 0.88, 0.80)]]:
-		var y := SPLIT + 0.031 + (0.092 if b[3] == 0.07 else 0.0)
-		i.box(Vector3(b[2], b[3], 0.20), Kit.put(b[0], y + b[3] * 0.5, b[1], 4.0), P.m(i, &"paper", b[4]), 0.004)
+	_frozen(i, iw)
+	for b: Array in [[-0.17, 0.25, 0.19, 0.09, Color("d97580"), "BERRIES"], [-0.16, 0.24, 0.17, 0.07, Color("64884d"), "PEAS"], [0.08, 0.30, 0.16, 0.12, Color("537a9d"), "FISH"], [0.22, 0.28, 0.10, 0.16, Color("e2d8bb"), "STOCK"]]:
+		var y := SPLIT + 0.0305 + (0.090 if b[5] == "PEAS" else 0.0)
+		var w: float = b[2]
+		var h: float = b[3]
+		var tint: Color = b[4]
+		var box := Kit.put(b[0], y + h * 0.5, b[1], 4.0)
+		i.box(Vector3(w, h, 0.20), box, P.m(i, &"paper", tint), 0.003)
+		# Twin folded end flaps with the stock name left visible on a cream band.
+		for s: float in [-1.0, 1.0]:
+			var edge := s * w * 0.5
+			var flap := edge - s * minf(h, w) * 0.38
+			i.quad(box * Vector3(edge - 0.002 * s, -s * (0.5 * h - 0.003), 0.1002), box * Vector3(flap, -s * 0.007, 0.1002), box * Vector3(flap, s * 0.007, 0.1002), box * Vector3(edge - 0.002 * s, s * (0.5 * h - 0.003), 0.1002), P.m(i, &"paper", tint.darkened(0.15)))
+		var band := box * Kit.put(0, 0, 0.1006)
+		i.box(Vector3(w - 0.006, 0.035, 0.0006), band, P.m(i, &"paper", Color("f8edcd")), 0.0)
+		_cold_ink(i, band * Kit.put(0, 0, 0.0007), b[5], minf(0.015, (w - 0.030) / b[5].length()), tint.darkened(0.56))
+		_flake(i, box * Kit.put(w * 0.5 - 0.016, h * 0.5 - 0.012, 0.1006), 0.008, Color("fff2d5"))
 	_behind(root, l, i)

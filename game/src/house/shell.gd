@@ -12,10 +12,15 @@ const SKIRT := [
 	[0.011, 0.087], [0.016, 0.089], [0.016, 0.094], [0.010, 0.102], [0.009, 0.109],
 	[0.012, 0.113], [0.012, 0.119], [0.008, 0.124], [0.0, 0.124]
 ]
-const SHOE := [[0.0165, 0.0], [0.032, 0.0], [0.0305, 0.009], [0.024, 0.016], [0.0165, 0.018]]          # quarter round where skirting and floor meet
+const SHOE := [
+	[0.016, -0.001], [0.030, -0.001], [0.030, 0.002], [0.032, 0.0035], [0.031, 0.008],
+	[0.028, 0.013], [0.023, 0.0165], [0.019, 0.0175], [0.016, 0.0175]
+]
 const PLINTH := [
-	[0.0, 0.0], [0.034, 0.0], [0.034, 0.016], [0.027, 0.023], [0.027, 0.124],
-	[0.025, 0.129], [0.030, 0.136], [0.030, 0.145], [0.026, 0.150], [0.0, 0.150]
+	[-0.002, -0.002], [0.032, -0.002], [0.034, 0.004], [0.034, 0.013], [0.032, 0.017],
+	[0.028, 0.021], [0.027, 0.025], [0.027, 0.120], [0.025, 0.124], [0.025, 0.128],
+	[0.029, 0.132], [0.031, 0.136], [0.031, 0.140], [0.029, 0.143], [0.029, 0.147],
+	[0.026, 0.150], [-0.002, 0.150]
 ]
 const DADO := [
 	[0.0, 0.117], [0.001, 0.117], [0.001, 0.808], [0.009, 0.808], [0.011, 0.814],
@@ -30,6 +35,13 @@ const PANEL_BEAD := [
 # edge at shelf height. The flat return used to break into dashes.
 const CROWN := [[-0.001, -0.0785], [0.007, -0.073], [0.009, -0.066], [0.018, -0.058], [0.031, -0.038], [0.050, -0.020], [0.058, -0.012], [0.070, -0.009], [0.070, 0.0]]
 const FRAME := [[CASING, 0.0], [CASING, 0.020], [CASING - 0.012, 0.022], [CASING - 0.020, 0.0165], [0.022, 0.0135], [0.014, 0.016], [0.006, 0.0135], [0.004, 0.0]]
+# Backband, ogee and a narrow bead on the inner edge of the door trim.
+const DOOR_FRAME := [
+	[CASING, -0.002], [CASING, 0.019], [0.085, 0.022], [0.077, 0.022], [0.074, 0.020],
+	[0.074, 0.017], [0.071, 0.017], [0.068, 0.019], [0.065, 0.018], [0.062, 0.015],
+	[0.057, 0.0135], [0.024, 0.012], [0.020, 0.013], [0.018, 0.015], [0.015, 0.016],
+	[0.011, 0.014], [0.010, 0.0115], [0.006, 0.0115], [0.004, 0.009], [0.004, -0.002]
+]
 
 var root: Node3D
 var spaces := {}                 ## name -> PackedVector2Array of corners (x, z)
@@ -99,6 +111,7 @@ func _space(name: StringName) -> void:
 	_flat(k, name, Plan.CEIL, Mats.of("plaster", Color(0.965, 0.96, 0.945)), false)
 	var path: Array = []                      # skirting: runs of points between the doors
 	var runs: Array = []
+	var returns := {}                         # cut ends exposed at an open arch
 	for i in m:
 		var a := ring[i]
 		var b := ring[(i + 1) % m]
@@ -111,10 +124,16 @@ func _space(name: StringName) -> void:
 		if path.is_empty(): path.append(a)
 		for h: Array in hs:
 			if h[2].sill > 0.0: continue
-			var gap := LIP if h[2].kind == "arch" else CASING - 0.004
-			path.append(a + d * (h[0] - gap))
+			var arch: bool = h[2].kind == "arch"
+			var gap := LIP if arch else CASING - 0.004
+			var left: Vector2 = a + d * (h[0] - gap)
+			var right: Vector2 = a + d * (h[1] + gap)
+			if arch:
+				returns[left] = true
+				returns[right] = true
+			path.append(left)
 			runs.append(path)
-			path = [a + d * (h[1] + gap)]
+			path = [right]
 		path.append(b)
 	if not runs.is_empty():                   # the last run goes on where the first one began
 		path.pop_back()
@@ -126,9 +145,14 @@ func _space(name: StringName) -> void:
 		var pts := []
 		for p: Vector2 in r: pts.append(Vector3(p.x, 0.0, p.y))
 		if pts.size() == 2 and pts[0].distance_to(pts[1]) < 0.01: continue
-		k.trim(SKIRT, pts, Vector3.UP, white, r.size() == m and runs.size() == 1)
-		k.trim(SHOE, pts, Vector3.UP, white, r.size() == m and runs.size() == 1)
-		if name == &"hall": _panelling(k, pts, white)
+		var closed := r.size() == m and runs.size() == 1
+		var rail := _returned(pts, returns.has(r[0]), returns.has(r[-1]))
+		k.trim(SKIRT, rail, Vector3.UP, white, closed)
+		var shoe: Kit.Buf = k._bufs[white]
+		var start := shoe.c.size()
+		k.trim(SHOE, rail, Vector3.UP, white, closed, 0.00065)
+		_foot_paint(shoe, start)
+		if name == &"hall": _panelling(k, pts, rail, white)
 	var top := []
 	for p in ring: top.append(Vector3(p.x, Plan.CEIL, p.y))
 	k.trim(CROWN, top, Vector3.UP, white, true)
@@ -136,11 +160,34 @@ func _space(name: StringName) -> void:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF      # thick boxes throw the shadow instead (_solids), so no light can slip through a corner
 
 
+## At an arch the mouldings turn back into the plaster. The longest
+## projection is the shoe, so its mitre just reaches the rounded corner.
+static func _returned(pts: Array, first: bool, last: bool) -> Array:
+	if not first and not last: return pts
+	var rail := pts.duplicate()
+	if first:
+		var d := (pts[1] as Vector3).direction_to(pts[0])
+		rail[0] -= d * 0.032
+		rail.push_front(rail[0] + d.cross(Vector3.UP) * 0.002)
+	if last:
+		var d := (pts[-2] as Vector3).direction_to(pts[-1])
+		rail[-1] -= d * 0.032
+		rail.append(rail[-1] - d.cross(Vector3.UP) * 0.002)
+	return rail
+
+
+## The slight dirt line on the turned-under rim fades out by the crown
+## of the shoe. It stays on the one painted-wood surface.
+static func _foot_paint(buf: Kit.Buf, start: int) -> void:
+	for j in range(start, buf.c.size()):
+		buf.c[j] *= Color("a29685").lerp(Color.WHITE, smoothstep(-0.002, 0.009, buf.v[j].y))
+
+
 ## The hall and entry share one painted dado. The rail returns at each
 ## opening and stays within the 15 mm gap behind the coat rack and console.
-static func _panelling(k: Kit, pts: Array, white: Material) -> void:
+static func _panelling(k: Kit, pts: Array, rail: Array, white: Material) -> void:
 	k.tint = Color("c0cabc")
-	k.trim(DADO, pts, Vector3.UP, white)
+	k.trim(DADO, rail, Vector3.UP, white)
 	k.tint = Color("d2d9ca")
 	for i in pts.size() - 1:
 		var a: Vector3 = pts[i]
@@ -156,6 +203,18 @@ static func _panelling(k: Kit, pts: Array, white: Material) -> void:
 		var x := chest.dot(along)
 		if absf(chest.dot(normal)) < 0.03 and x > 0.38 and x < length - 0.38:
 			spans = [Vector2(0.0, x - 0.38), Vector2(x + 0.38, length)]
+		# Centre the socket by the umbrella stand in the flat stile between
+		# two fields. The panels either side keep their original height.
+		for socket: Array in Plan.SOCKETS:
+			var off: Vector3 = socket[0] - a
+			if absf(off.dot(normal)) > 0.002: continue
+			var at := off.dot(along)
+			for j in spans.size():
+				var room: Vector2 = spans[j]
+				if at < room.x + 0.32 or at > room.y - 0.32: continue
+				spans[j] = Vector2(room.x, at)
+				spans.insert(j + 1, Vector2(at, room.y))
+				break
 		for span: Vector2 in spans:
 			var run := span.y - span.x
 			if run < 0.32: continue
@@ -280,6 +339,7 @@ static func _plate(k: Kit, r: Rect2, y: float, mat: Material, up: bool) -> void:
 # =====================================================================  passages, casings
 func _passages() -> void:
 	var k := Kit.new()
+	var shade := Kit.new() if Kit.keep else null
 	var white := Mats.of("painted_wood")
 	for name: StringName in Plan.OPENINGS:
 		var o: Dictionary = Plan.OPENINGS[name]
@@ -287,14 +347,15 @@ func _passages() -> void:
 		var f := frame(o)
 		match o.kind:
 			"arch":
-				_reveal(k, o, f)
-				_threshold(k, o, f)
+				_reveal(k, o, f, shade)
+				_threshold(k, o, f, shade)
 			"door", "front":
-				_jamb(k, o, f, white)
+				_jamb(k, o, f, white, shade)
 				casing(k, f, width(o), 0.0, o.head, HALF if not outer else 0.0, white)
 				if not outer: casing(k, f * Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO), width(o), 0.0, o.head, HALF, white)
-				_threshold(k, o, f)
-	k.build(root, "Casings")
+				_threshold(k, o, f, shade)
+	var casing_node := k.build(root, "Casings")
+	if shade: casing_node.set_meta(&"kit", shade)
 
 
 static func is_outer(o: Dictionary) -> bool:
@@ -316,7 +377,7 @@ static func width(o: Dictionary) -> float:
 
 
 ## Plaster inside of a round passage: up on one side, over the top, down on the other, with soft edges on both faces of the wall.
-func _reveal(k: Kit, o: Dictionary, f: Transform3D) -> void:
+func _reveal(k: Kit, o: Dictionary, f: Transform3D, shade: Kit) -> void:
 	var w := width(o) * 0.5
 	var pts := []                              # [point, normal into the opening]
 	pts.append([Vector2(w, 0.0), Vector2(-1, 0)])
@@ -357,62 +418,178 @@ func _reveal(k: Kit, o: Dictionary, f: Transform3D) -> void:
 		tri.append(Vector3(a + c + 1, a + c, a))
 		tri.append(Vector3(a + c + 1, a, a + 1))
 	var room := Plan.room_at(f * Vector3(0, 0, 0.3))
-	k.raw(Mats.of("plaster", Plan.PAINT[room]), f, v, n, t4, uv, tri)
+	var plaster := Mats.of("plaster", Plan.PAINT[room])
+	k.raw(plaster, f, v, n, t4, uv, tri)
+	if shade:
+		# Follow the full arch. A single chamfer on either side is enough
+		# for casting shadows at the rounded lip.
+		var edge := []
+		for pair: Array in pts:
+			var p: Vector2 = pair[0]
+			edge.append(f * Vector3(p.x, p.y, 0))
+		shade.trim([[LIP, HALF], [0.0, HALF - LIP], [0.0, LIP - HALF], [LIP, -HALF]],
+				edge, f.basis.z, plaster, false, 0.0)
 
 
-## Where two kinds of floor meet lies a low oak board. Between equal floors the planks just go on.
-func _threshold(k: Kit, o: Dictionary, f: Transform3D) -> void:
+## The saddle reaches under both rounded plaster returns. Between equal
+## floors the planks simply continue with the same world-space grain.
+func _threshold(k: Kit, o: Dictionary, f: Transform3D, shade: Kit) -> void:
 	var a: StringName = Plan.FLOORS.get(Plan.room_at(f * Vector3(0, 0, 0.3)), &"oak_floor")
 	var b: StringName = Plan.FLOORS.get(Plan.room_at(f * Vector3(0, 0, -0.3)), &"oak_floor")
-	var w := width(o)
+	var w := width(o) + (2.0 * LIP if o.kind == "arch" else 0.0)
+	var x := w * 0.5
+	var line := [f * Vector3(-x, 0, 0), f * Vector3(x, 0, 0)]
+	var brass := Mats.of("brass", Color(0.94, 0.90, 0.84))
 	if is_outer(o):
-		k.box(Vector3(w, 0.022, 0.30), f * Kit.put(0, 0.007, -0.15), "oak", 0.004)
+		# Solid oak below the weather bar. Fall away from the door on the
+		# garden side and turn the brass over the exposed inside edge.
+		k.trim([[0.0, -0.004], [0.0, 0.014], [-0.005, 0.018], [-0.099, 0.018],
+				[-0.115, 0.016], [-0.293, 0.010], [-0.300, 0.005], [-0.300, -0.004]],
+				line, Vector3.UP, "oak", false, 0.0014)
+		k.tint = Color("c9b796")
+		k.trim([[-0.001, 0.002], [0.002, 0.002], [0.002, 0.014], [-0.002, 0.0175], [-0.005, 0.0175]],
+				[f * Vector3(0.026 - x, 0, 0), f * Vector3(x - 0.026, 0, 0)], Vector3.UP, brass, false, 0.0006)
+		for j in 4:
+			_screw(k, f * Kit.put((j / 3.0 - 0.5) * (w - 0.19), 0.008, 0.002, 0, 0, 21 * j - 8), brass)
+		if shade: shade.box(Vector3(w, 0.018, 0.30), f * Kit.put(0, 0.008, -0.15), "oak", 0.0)
 		return
 	if a == b:
 		var k2 := Kit.new()
 		k2.shift = false
-		var c0 := f * Vector3(-w * 0.5, 0, -HALF)
-		var c1 := f * Vector3(w * 0.5, 0, HALF)
+		var c0 := f * Vector3(-x, 0, -HALF)
+		var c1 := f * Vector3(x, 0, HALF)
 		var r := Rect2(minf(c0.x, c1.x), minf(c0.z, c1.z), absf(c1.x - c0.x), absf(c1.z - c0.z))
 		_plate(k2, r, 0.0, Mats.of(a), true)
 		k2.build(root, "Sill").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		return
-	k.grain = 2
-	k.extrude([[-0.080, 0.0], [0.080, 0.0], [0.064, 0.0085], [0.05, 0.010], [-0.05, 0.010], [-0.064, 0.0085]], w, f * Transform3D(Basis(Vector3(0, 0, -1), Vector3.UP, Vector3(1, 0, 0)), Vector3.ZERO), "oak", 0.001, true)
-	k.grain = -1
+	# Soft rolled edges, a narrow quirk on each shoulder and a worn
+	# middle. Even the screw heads sit below the original 10 mm crown.
+	var oak := Mats.of("oak")
+	var start: int = k._bufs[oak].c.size() if k._bufs.has(oak) else 0
+	k.trim([[0.080, -0.002], [0.079, 0.002], [0.070, 0.006], [0.061, 0.008],
+			[0.057, 0.008], [0.055, 0.007], [0.052, 0.009], [0.032, 0.009],
+			[0.023, 0.010], [-0.023, 0.010], [-0.032, 0.009], [-0.052, 0.009],
+			[-0.055, 0.007], [-0.057, 0.008], [-0.061, 0.008], [-0.070, 0.006],
+			[-0.079, 0.002], [-0.080, -0.002]], line, Vector3.UP, oak, false, 0.00065)
+	var strip: Kit.Buf = k._bufs[oak]
+	for j in range(start, strip.c.size()):
+		var z := absf((strip.v[j] - f.origin).dot(f.basis.z))
+		var worn := Color.WHITE.lerp(Color("e1c9b2"), smoothstep(0.027, 0.075, z))
+		strip.c[j] = Color("977962").lerp(worn, smoothstep(0.0, 0.002, absf(z - 0.055)))
+	var count := maxi(2, ceili(w / 0.58))
+	for j in count:
+		var u := lerpf(0.11 - x, x - 0.11, j / float(count - 1))
+		for s: float in [-1.0, 1.0]:
+			_screw(k, f * Kit.put(u, 0.009, 0.042 * s, 0, -90, 33 * s + 31 * j), brass)
+	if shade: shade.box(Vector3(w, 0.010, 0.13), f * Kit.put(0, 0.004, 0), oak, 0.0)
 
 
-## Boards that line the hole of a door, with the strip that the leaf closes against.
-func _jamb(k: Kit, o: Dictionary, f: Transform3D, mat: Material) -> void:
-	var w := width(o)
-	var deep := Plan.INNER if not is_outer(o) else Plan.OUTER
-	var z := 0.0 if not is_outer(o) else -Plan.OUTER * 0.5
-	for s: float in [-1.0, 1.0]: k.box(Vector3(0.026, o.head, deep), f * Kit.put(s * (w * 0.5 - 0.013), o.head * 0.5, z), mat, 0.002)
-	k.box(Vector3(w, 0.026, deep), f * Kit.put(0, o.head - 0.013, z), mat, 0.002)
-	# the stop lies behind the leaf, on the side away from the room it opens into
-	var into: StringName = o.into
-	var side := 1.0 if Plan.room_at(f * Vector3(0, 0, 0.3)) == into or (into == &"entry" and is_outer(o)) else -1.0
-	var face := (HALF if not is_outer(o) else 0.0) * side
-	var zs := face - side * (0.040 + 0.006 + 0.016)
-	for s: float in [-1.0, 1.0]: k.box(Vector3(0.012, o.head - 0.026, 0.032), f * Kit.put(s * (w * 0.5 - 0.032), (o.head - 0.026) * 0.5, zs), mat, 0.002)
-	k.box(Vector3(w - 0.052, 0.012, 0.032), f * Kit.put(0, o.head - 0.032, zs), mat, 0.002)
+## Slotted countersunk brass head. The slot is on the flat centre.
+static func _screw(k: Kit, at: Transform3D, brass: Material) -> void:
+	k.tint = Color("d8c7ad")
+	k.lathe([[0.004, -0.0004], [0.0033, 0.00055], [0.0, 0.00055]],
+			at * Kit.put(0, 0, 0, 0, 90), brass, 0.0, 8)
+	k.tint = Color("503b2a")
+	k.quad(at * Vector3(-0.003, 0.0005, 0.00075), at * Vector3(0.003, 0.0005, 0.00075),
+			at * Vector3(0.003, -0.0005, 0.00075), at * Vector3(-0.003, -0.0005, 0.00075), brass)
+	k.tint = Color.WHITE
+
+
+## Each lining turns the two head corners continuously. Extend both edges
+## 8 mm behind the painted casing so the plaster cut cannot show sky
+## through the rounded edge of a board.
+func _jamb(k: Kit, o: Dictionary, f: Transform3D, mat: Material, shade: Kit) -> void:
+	var x := width(o) * 0.5
+	var outer := is_outer(o)
+	var half := Plan.OUTER * 0.5 if outer else HALF
+	var z := -half if outer else 0.0
+	var h: float = o.head
+	var path := [f * Vector3(x, 0, z), f * Vector3(x, h, z), f * Vector3(-x, h, z), f * Vector3(-x, 0, z)]
+	var edge := half + 0.0015
+	k.trim([[0.008, 0.0], [0.008, edge], [-0.023, edge], [-0.026, edge - 0.003],
+			[-0.026, 0.003 - edge], [-0.023, -edge], [0.008, -edge], [0.008, -0.005]],
+			path, f.basis.z, mat, false, 0.001)
+	# The stop is 12 mm proud of the 26 mm lining on the far side of
+	# the leaf. The door still swings about the original hinge line.
+	var side := 1.0 if outer or Plan.room_at(f * Vector3(0, 0, 0.3)) == o.into else -1.0
+	var face := (0.0 if outer else HALF) * side
+	var zs := face - side * 0.062
+	for j in path.size(): path[j] += f.basis.z * (zs - z)
+	k.tint = Color("f7f4ed")
+	k.trim([[-0.024, 0.016], [-0.035, 0.016], [-0.038, 0.013], [-0.038, -0.013],
+			[-0.035, -0.016], [-0.024, -0.016]], path, f.basis.z, mat, false, 0.0012)
+	k.tint = Color.WHITE
+	if outer:
+		k.tint = Color("524a40")
+		k.trim([[-0.027, 0.015], [-0.028, 0.0225], [-0.035, 0.0225], [-0.036, 0.015]],
+				path, f.basis.z, mat, false, 0.00085)
+		k.tint = Color.WHITE
+	else:
+		var end := Vector3(o.to, 0, o.at) if o.run == "x" else Vector3(o.at, 0, o.to)
+		var latch := signf((end - f.origin).dot(f.basis.x)) * (1.0 if o.hinge == "from" else -1.0)
+		_strike(k, f * Kit.put(latch * (x - 0.026), 0.963, face - side * 0.019, -90 * latch), latch * side)
+	if shade:
+		# Keep the exact clear opening in the shadow mesh. Leave off
+		# paint beads, screws and the strike hidden against the lining.
+		_shadow_u(shade, f, x, h, 0.026, z, half * 2.0, mat)
+		_shadow_u(shade, f, x - 0.026, h - 0.026, 0.012, zs, 0.032, mat)
+		for s: float in ([1.0] if outer else [-1.0, 1.0]):
+			var wall := 0.0 if outer else HALF * s
+			_shadow_u(shade, f, x + CASING, h + CASING, CASING - 0.004, wall + s * 0.009, 0.018, mat)
+			for hand: float in [-1.0, 1.0]:
+				shade.box(Vector3(0.090, 0.15, 0.028), f * Kit.put(hand * (x + 0.047), 0.075, wall + s * 0.014), mat, 0.0)
+
+
+static func _shadow_u(k: Kit, f: Transform3D, x: float, h: float, thick: float, z: float, depth: float, mat: Material) -> void:
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(thick, h, depth), f * Kit.put(s * (x - thick * 0.5), h * 0.5, z), mat, 0.0)
+	k.box(Vector3(2.0 * (x - thick), thick, depth), f * Kit.put(0, h - thick * 0.5, z), mat, 0.0)
+
+
+## Match the lever spindle on the moving door. The turned lip curls
+## around the leading edge of the jamb, away from the closed leaf.
+static func _strike(k: Kit, at: Transform3D, hand: float) -> void:
+	var brass := Mats.of("brass", Color(0.94, 0.90, 0.84))
+	# Punch the slot through the face and return the brass into the
+	# darker pocket. Both contours follow the same corner divisions.
+	var rim := []
+	var slot := []
+	for p: Vector2 in Kit.round_rect(0.037, 0.089, 0.0045, 2):
+		rim.append(at * Vector3(p.x, p.y, 0.00125))
+	for p: Vector2 in Kit.round_rect(0.017, 0.029, 0.0025, 2):
+		slot.append(at * Vector3(p.x, p.y, 0.00125))
+	for j in rim.size():
+		k.quad(rim[j], rim[j - 1], slot[j - 1], slot[j], brass)
+	k.trim([[0.0005, -0.0015], [0.0005, -0.0005], [0.0, 0.0]], rim, at.basis.z, brass, true, 0.0)
+	var along := at.basis.y * 0.019 * hand
+	k.trim([[0.022, -0.001], [0.025, -0.004], [0.026, -0.003], [0.023, 0.0],
+			[0.0195, 0.0013], [0.016, 0.0008]], [at.origin - along, at.origin + along],
+			at.basis.z, brass, false, 0.0004)
+	k.tint = Color("d6bf9f")
+	k.trim([[0.0, 0.0], [-0.0012, -0.00045], [-0.0015, -0.00125]], slot, at.basis.z, brass, true, 0.0)
+	k.tint = Color("604937")
+	k.quad(at * Vector3(-0.009, 0.015, 0.00025), at * Vector3(0.009, 0.015, 0.00025),
+			at * Vector3(0.009, -0.015, 0.00025), at * Vector3(-0.009, -0.015, 0.00025), brass)
+	for s: float in [-1.0, 1.0]:
+		_screw(k, at * Kit.put(0, s * 0.033, 0.00125, 0, 0, 17 * s - 9), brass)
 
 
 ## Moulded frame around an opening, on the face of the wall that looks along +z of f.
 static func casing(k: Kit, f: Transform3D, w: float, sill: float, head: float, face: float, mat: Material) -> void:
 	var x := w * 0.5
-	if is_zero_approx(sill):
-		# The shoe projects farther than the casing. A wider block at the
-		# foot of each upright lets both skirtings finish against wood.
-		# Sink the cut end into the block by 1 mm. The 2 mm reveal on the
-		# opening side keeps the end face clear of the threshold board.
+	var door := is_zero_approx(sill)
+	if door:
+		# Round the cut ends as well as the face of the plinth. The foot
+		# sits below the finish floor and the architrave seats in its cap.
 		sill = 0.149
 		for s: float in [-1.0, 1.0]:
-			var mid := s * (x + 0.047)
-			k.trim(PLINTH, [f * Vector3(mid - 0.045, 0, face), f * Vector3(mid + 0.045, 0, face)], Vector3.UP, mat)
+			var start: int = k._bufs[mat].c.size() if k._bufs.has(mat) else 0
+			k.extrude(PLINTH, 0.090, f * Kit.put(s * (x + 0.047), 0, face, -90), mat, 0.0014)
+			_foot_paint(k._bufs[mat], start)
 	var pts := []
 	for p: Vector2 in [Vector2(x, sill), Vector2(x, head), Vector2(-x, head), Vector2(-x, sill)]: pts.append(f * Vector3(p.x, p.y, face))
-	k.trim(FRAME, pts, f.basis.z, mat)
+	if door: k.trim(DOOR_FRAME, pts, f.basis.z, mat, false, 0.00085)
+	else: k.trim(FRAME, pts, f.basis.z, mat)
 
 
 # =====================================================================  outside and solid boxes

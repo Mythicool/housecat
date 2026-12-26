@@ -55,24 +55,70 @@ static func rugs(root: Node3D) -> void:
 static func walls(root: Node3D) -> void:
 	var k := Kit.new()
 	k.frame = P.CHEST
+	var shade := HallStorage._caster(k.frame)
 	for i in 3:
-		_picture(k, Kit.put(-0.43 + i * 0.43, 1.40 + (0.006 if i == 1 else 0), 0.012), i)
-	k.build(root, "ThreeWinterPrints")
+		var at := Kit.put(-0.43 + i * 0.43, 1.40 + (0.006 if i == 1 else 0), 0.012)
+		_picture(k, at, i)
+		if shade: shade.box(Vector3(0.34, 0.44, 0.052), at.translated_local(Vector3(0, 0, -0.006)), P.m(shade, &"walnut"), 0.0)
+	HallStorage._finish(k, shade, root, "ThreeWinterPrints")
 	# Shallow boxes follow each frame instead of filling the air between the pictures.
 	for i in 3:
 		P.solid(root, P.CHEST, Vector3(-0.60 + i * 0.43, 1.18, 0.006), Vector3(-0.26 + i * 0.43, 1.626, 0.035), &"wood", Mats.color("walnut"))
 	k = Kit.new()
 	var f := Kit.put(2.325, 0, 3.72, -90)
 	k.frame = f
-	k.slab(Vector3(0.35, 0.018, 0.19), 0.009, Kit.put(0, 1.46, 0.009, 0, 90), P.m(k, &"oak"))
+	shade = HallStorage._caster(f)
+	# Stepped walnut back returns to the plaster behind the oak face.
+	k.extrude(Kit.round_rect(0.350, 0.190, 0.018, 5), 0.023, Vector3(0, 1.46, -0.0045), P.m(k, &"walnut"), 0.003)
+	k.extrude(Kit.round_rect(0.340, 0.180, 0.014, 5), 0.013, Vector3(0, 1.46, 0.012), P.m(k, &"oak"), 0.0035)
+	var bead := Kit.round_rect(0.323, 0.163, 0.011, 4)
+	var path := []
+	for p: Vector2 in bead:
+		path.append(Vector3(p.x, 1.46 + p.y, 0.0184))
+	k.trim([[0.0016, -0.0004], [0.0012, 0.0005], [-0.0012, 0.0005], [-0.0016, -0.0004]], path, Vector3.BACK, P.m(k, &"walnut"), true, 0.0)
+	if shade: shade.box(Vector3(0.350, 0.190, 0.035), Vector3(0, 1.46, 0.0015), P.m(shade, &"oak"), 0.0)
 	for i in 4:
 		var x := -0.12 + i * 0.08
-		k.tube([Vector3(x, 1.43, 0.019), Vector3(x, 1.405, 0.042), Vector3(x, 1.425, 0.048)], 0.0025, Kit.HERE, P.m(k, &"brass"), true, 2, 6)
-		k.box(Vector3(0.044, 0.018, 0.001), Vector3(x, 1.485, 0.019), P.m(k, &"paper", P.CREAM), 0.0002)
-	for x: float in [-0.15, 0.15]:
-		k.sphere(0.003, Vector3(x, 1.52, 0.020), P.m(k, &"brass"), 8)
-	k.build(root, "KeyBoard")
+		_key_hook(k, x, i)
+		if shade: shade.box(Vector3(0.008, 0.021, 0.034), Vector3(x, 1.425, 0.035), P.m(shade, &"brass"), 0.0)
+	for x: float in [-0.148, 0.148]:
+		_key_screw(k, x, 1.523, 0.0185, x * 210)
+	HallStorage._finish(k, shade, root, "KeyBoard")
 	P.solid(root, f, Vector3(-0.175, 1.365, 0), Vector3(0.175, 1.555, 0.019), &"wood", Mats.color("oak"))
+
+
+static func _key_screw(k: Kit, x: float, y: float, z: float, roll: float) -> void:
+	k.sphere(Vector3(0.0031, 0.0031, 0.0012), Vector3(x, y, z), P.m(k, &"brass"), 10)
+	k.box(Vector3(0.0048, 0.00065, 0.00045), Kit.put(x, y, z + 0.00105, 0, 0, roll), P.m(k, &"black_metal"), 0.0)
+
+
+# Numbered enamel inserts sit inside brass bezels. The keys remain loose in the bowl.
+const KEY_NUMBERS := [
+	[[-4, 3], [0, 7], [0, -7]],
+	[[-4, 4], [-2, 7], [2, 7], [4, 4], [3, 1], [-4, -6], [-4, -7], [4, -7]],
+	[[-4, 7], [4, 7], [-1, 1], [2, 1], [4, -1], [4, -4], [1, -7], [-2, -7], [-4, -5]],
+	[[2, -7], [2, 7], [-5, -2], [5, -2]],
+]
+
+
+static func _key_hook(k: Kit, x: float, index: int) -> void:
+	k.extrude(Kit.round_rect(0.061, 0.031, 0.005, 3), 0.0035, Vector3(x, 1.490, 0.020), P.m(k, &"brass"), 0.0008)
+	k.extrude(Kit.round_rect(0.045, 0.024, 0.003, 3), 0.001, Vector3(x, 1.490, 0.0218), P.m(k, &"glazed_ceramic", P.CREAM), 0.0003)
+	var ink := []
+	for p: Array in KEY_NUMBERS[index]:
+		ink.append(Vector3(x + p[0] * 0.001, 1.490 + p[1] * 0.001, 0.02235))
+	k.tube(ink, 0.00105, Kit.HERE, P.m(k, &"black_metal"), false, 1, 6)
+	if index == 0:
+		k.tube([Vector3(x - 0.004, 1.483, 0.02235), Vector3(x + 0.004, 1.483, 0.02235)], 0.00105, Kit.HERE, P.m(k, &"black_metal"), false, 1, 6)
+	for side: float in [-1.0, 1.0]:
+		k.sphere(Vector3(0.00155, 0.00155, 0.0008), Vector3(x + side * 0.026, 1.490, 0.0217), P.m(k, &"brass"), 8)
+	k.extrude(Kit.round_rect(0.023, 0.046, 0.011, 5), 0.004, Vector3(x, 1.433, 0.020), P.m(k, &"brass"), 0.001)
+	_key_screw(k, x, 1.448, 0.022, 19 + 38 * index)
+	_key_screw(k, x, 1.418, 0.022, 73 - 26 * index)
+	k.tube([Vector3(x, 1.433, 0.021), Vector3(x, 1.430, 0.029), Vector3(x, 1.415, 0.038),
+			Vector3(x, 1.412, 0.048), Vector3(x, 1.419, 0.055), Vector3(x, 1.432, 0.057)],
+			[0.007, 0.0046, 0.0038, 0.0035, 0.003, 0.003], Kit.HERE, P.m(k, &"brass"), true, 0, 9)
+	k.sphere(0.0053, Vector3(x, 1.433, 0.057), P.m(k, &"brass"), 10)
 
 
 const SNOW := Color("f3ead5")
@@ -206,16 +252,52 @@ static func _cottage(k: Kit, at: Vector2, scale: float, color: Color) -> void:
 		_patch(k, p.x, p.y - 7 * scale, 13 * scale, 2 * scale, 6.5, SNOW)
 
 
+# A pair of overglaze bands and a willow motif follow the curvature of the pot.
+static func _willow(k: Kit, index: int) -> void:
+	var at := Kit.put(0, 0, 0, index * 45.0)
+	var blue := Color("254b53")
+	var jade := Color("4d8077")
+	var stem := []
+	for i in 10:
+		var a := 0.062 * sin(i * 0.78)
+		stem.append(Vector3(0.118 * sin(a), 0.077 + i * 0.027, 0.118 * cos(a)))
+	k.tube(stem, [0.0025, 0.0024, 0.0023, 0.0022, 0.0020, 0.0019, 0.0018, 0.0017, 0.0016, 0.0012], at, P.m(k, &"glazed_ceramic", blue), false, 1, 6)
+	for j in range(1, 9):
+		var sign_x := 1.0 if j % 2 == 1 else -1.0
+		var start := 0.062 * sin(j * 0.78)
+		var leaf := func(u: float, v: float) -> Vector3:
+			var width := 0.002 + sin(PI * v) * 0.079
+			var a := start + sign_x * (0.268 * v + 0.062 * sin(PI * v)) + (1.0 - 2.0 * u) * width
+			var r := 0.1185 + 0.001 * sin(PI * u) * sin(PI * v)
+			return Vector3(r * sin(a), 0.077 + j * 0.027 + v * 0.056, r * cos(a))
+		k.sheet(2, 7, leaf, at, P.m(k, &"glazed_ceramic", blue if (index + j) % 3 else jade), Vector2(0.02, 0.06))
+	for i in 3:
+		var a := 0.062 * sin(9 * 0.78) + 0.057 * (i - 1)
+		var bud := Kit.put(0.118 * sin(a), 0.327 if i == 1 else 0.320, 0.118 * cos(a), rad_to_deg(a))
+		k.sphere(Vector3(0.005, 0.006, 0.002), at * bud, P.m(k, &"glazed_ceramic", P.RUST), 8)
+
+
 static func umbrella_stand(root: Node3D) -> void:
 	var f := Kit.put(2.18, 0, 3.22)
 	var k := Kit.new()
 	k.frame = f
 	var cream := Color("c3c5af")
-	k.lathe([[0, 0], [0.105, 0], [0.116, 0.015], [0.12, 0.40], [0.124, 0.415], [0.116, 0.418], [0.111, 0.40], [0.102, 0.025], [0, 0.025]], Kit.HERE, P.m(k, &"glazed_ceramic", cream), 0.002, 32)
-	for i in 12:
-		var a := TAU * i / 12.0
-		k.rod(Vector3(cos(a) * 0.118, 0.04, sin(a) * 0.118), Vector3(cos(a) * 0.121, 0.38, sin(a) * 0.121), 0.0015, P.m(k, &"glazed_ceramic", cream.darkened(0.13)), 0)
-	k.build(root, "UmbrellaCrock")
+	var blue := Color("254b53")
+	k.lathe([[0, 0.008], [0.089, 0.008], [0.091, 0], [0.105, 0], [0.108, 0.012],
+			[0.115, 0.019], [0.118, 0.033], [0.118, 0.377], [0.115, 0.391], [0.116, 0.404],
+			[0.111, 0.412], [0.107, 0.401], [0.106, 0.380], [0.105, 0.044], [0.098, 0.025],
+			[0, 0.025]], Kit.HERE, P.m(k, &"glazed_ceramic", cream), 0.002, 48)
+	k.lathe([[0.112, 0.397], [0.121, 0.400], [0.125, 0.408], [0.122, 0.416], [0.116, 0.418],
+			[0.109, 0.417], [0.105, 0.410], [0.106, 0.401], [0.110, 0.399]], Kit.HERE, P.m(k, &"glazed_ceramic", blue), 0.0015, 48)
+	for y: float in [0.048, 0.362]:
+		k.lathe([[0.117, y - 0.008], [0.119, y - 0.006], [0.119, y + 0.006], [0.117, y + 0.008]], Kit.HERE, P.m(k, &"glazed_ceramic", blue), 0.0, 48)
+		for offset: float in [-0.012, 0.012]:
+			k.lathe([[0.117, -0.002], [0.119, -0.001], [0.119, 0.001], [0.117, 0.002]], Vector3(0, y + offset, 0), P.m(k, &"glazed_ceramic", blue), 0.0, 48)
+	for i in 8: _willow(k, i)
+	var shade := HallStorage._caster(f)
+	if shade:
+		shade.lathe([[0, 0], [0.108, 0], [0.120, 0.414], [0.109, 0.414], [0.102, 0.025], [0, 0.025]], Kit.HERE, P.m(shade, &"glazed_ceramic", cream), 0.0, 16)
+	HallStorage._finish(k, shade, root, "UmbrellaCrock")
 	# Four hollow walls preserve the opening instead of placing an invisible lid over the stand.
 	for side: float in [-1.0, 1.0]:
 		P.solid(root, f, Vector3(side * 0.112 - 0.008, 0.025, -0.107), Vector3(side * 0.112 + 0.008, 0.418, 0.107), &"ceramic", Mats.color("glazed_ceramic", cream))

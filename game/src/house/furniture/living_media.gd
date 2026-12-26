@@ -14,13 +14,18 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 	var metal := Mats.of("brushed_metal")
 	var brass := Mats.of("brass")
 	var gi := Mats.color("walnut")
+	# Register all surface slots in the same order on a cached build.
+	for material: Material in [wood, black, white, rubber, metal]: k.only(material)
+	if not k.known: _tv_shadow(k)
+	k.quiet = true
 	_board(k, root, Vector3(1.70, 0.019, 0.42), Kit.put(0, 0.4905, 0), wood, gi, 0.008)
 	_board(k, root, Vector3(1.662, 0.019, 0.42), Kit.put(0, 0.1845, 0), wood, gi)
 	for x: float in [-0.8405, -0.29, 0.29, 0.8405]:
 		_board(k, root, Vector3(0.019, 0.287, 0.42), Kit.put(x, 0.3375, 0), wood, gi)
 	for x: float in [-0.56525, 0.56525]:
-		k.box(Vector3(0.5315, 0.287, 0.019), Vector3(x, 0.3375, 0.2005), wood)
-		k.box(Vector3(0.5315, 0.019, 0.365), Vector3(x, 0.335, 0.005), wood)
+		# Seat the panel and shelf ends in shallow rebates beyond the eased edges.
+		k.box(Vector3(0.5345, 0.290, 0.019), Vector3(x, 0.3375, 0.1995), wood, 0.001)
+		k.box(Vector3(0.5335, 0.019, 0.365), Vector3(x, 0.335, 0.005), wood, 0.0013)
 		_tv_door(root, at, x < 0, wood, brass, gi)
 	_board(k, root, Vector3(0.561, 0.019, 0.38), Kit.put(0, 0.335, 0.005), wood, gi)
 	_legs(k, [-0.78, 0.0, 0.78], 0.16, wood, metal)
@@ -29,9 +34,12 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 	# Devices sit on the boards, with the router's antennas clear of the top.
 	k.box(Vector3(0.27, 0.055, 0.24), Vector3(-0.065, 0.2215, -0.035), black)
 	k.box(Vector3(0.165, 0.002, 0.0015), Vector3(-0.080, 0.232, -0.1558), rubber, 0.0)
+	k.box(Vector3(0.013, 0.005, 0.002), Vector3(0.048, 0.226, -0.1558), rubber, 0.0)
 	_glow(root, at * Kit.put(0.048, 0.226, -0.157), Vector3(0.009, 0.002, 0.001), Color(0.65, 0.82, 1), 0.25, "ConsoleLight")
 	k.slab(Vector3(0.17, 0.027, 0.105), 0.009, Vector3(-0.11, 0.358, -0.035), white)
 	for x: float in [-0.177, -0.043]:
+		k.tube([Vector3(x, 0.367, 0.014), Vector3(x, 0.373, 0.019), Vector3(x, 0.380, 0.022)],
+			[0.006, 0.005, 0.0038], Kit.HERE, white, false, 1, 8)
 		k.tube([Vector3(x, 0.364, 0.009), Vector3(x, 0.380, 0.022), Vector3(x, 0.446, 0.025)], 0.003, Kit.HERE, white)
 	var green := Fixtures.glow_mat(Color(0.25, 1.0, 0.35))
 	for i in 5:
@@ -39,26 +47,31 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 	k.box(Vector3(0.115, 0.032, 0.13), Vector3(0.105, 0.3605, -0.030), black)
 	k.box(Vector3(0.025, 0.007, 0.001), Vector3(0.105, 0.360, -0.0958), rubber)
 	# Parting lines, vents and the little plated rims of the console's USB ports.
-	k.quiet = true
 	_mark(k, Vector3(-0.065, 0.224, -0.1553), Vector2(0.263, 0.0014), rubber)
 	_mark(k, Vector3(-0.110, 0.351, -0.0878), Vector2(0.150, 0.001), metal)
 	for x: float in [-0.163, -0.141]:
 		_mark(k, Vector3(x, 0.210, -0.1554), Vector2(0.016, 0.007), metal)
 		_mark(k, Vector3(x, 0.210, -0.1558), Vector2(0.014, 0.005), rubber)
 	for i in 12:
-		k.box(Vector3(0.003, 0.0006, 0.032), Vector3(-0.170 + 0.011 * i, 0.3716, -0.026), metal, 0.0)
+		var x := -0.170 + 0.011 * i
+		k.quad(Vector3(x - 0.0015, 0.37168, -0.042), Vector3(x + 0.0015, 0.37168, -0.042),
+			Vector3(x + 0.0015, 0.37168, -0.010), Vector3(x - 0.0015, 0.37168, -0.010), rubber)
 		_mark(k, Vector3(0.012 + i * 0.0036, 0.211, -0.1554), Vector2(0.0016, 0.012), rubber)
-	k.quiet = false
-	# The panel has a recessed face; the QuadMesh is the replaceable picture surface.
-	k.box(Vector3(1.24, 0.715, 0.028), Vector3(0, 0.9225, -0.041), black, 0.002)
-	k.box(Vector3(0.80, 0.36, 0.035), Vector3(0, 0.815, -0.0095), black, 0.003)
-	for i in 34:
-		k.box(Vector3(0.012, 0.0025, 0.001), Vector3(-0.35 + i * 0.021, 0.970, 0.0085), rubber, 0.0)
-	for i in 4:
-		k.box(Vector3(0.021, 0.012, 0.009), Vector3(-0.19 + i * 0.105, 0.690, 0.0125), metal, 0.001)
-		k.box(Vector3(0.015, 0.007, 0.016), Vector3(-0.19 + i * 0.105, 0.690, 0.024), black, 0.001)
-	k.slab(Vector3(0.34, 0.010, 0.21), 0.018, Vector3(0, 0.505, -0.025), black, 0.001)
-	k.box(Vector3(0.052, 0.073, 0.018), Vector3(0, 0.5465, -0.015), black)
+	# Insets for the indicator lenses and two contact tongues in the USB sockets.
+	for i in 5:
+		_mark(k, Vector3(-0.150 + i * 0.015, 0.357, -0.0878), Vector2(0.004, 0.0036), rubber)
+	for x: float in [-0.163, -0.141]:
+		_mark(k, Vector3(x, 0.209, -0.1561), Vector2(0.010, 0.0016), metal)
+	k.tint = Color("696660")
+	_mark(k, Vector3(-0.08, 0.231, -0.15665), Vector2(0.165, 0.00048), metal)
+	_mark(k, Vector3(0.105, 0.351, -0.0952), Vector2(0.106, 0.0008), metal)
+	for i in 5:
+		_mark(k, Vector3(0.142 + i * 0.0028, 0.360, -0.0952), Vector2(0.001, 0.007), metal)
+	k.tint = Color.WHITE
+	_mark(k, Vector3(0.012, 0.234, -0.1553), Vector2(0.007, 0.0008), metal)
+	k.quad(Vector3(0.0124, 0.239, -0.1553), Vector3(0.0116, 0.239, -0.1553),
+		Vector3(0.0087, 0.2357, -0.1553), Vector3(0.0153, 0.2357, -0.1553), metal)
+	if not k.known: _panel(k, black, rubber, metal)
 	var screen := MeshInstance3D.new()
 	screen.name = "TvScreen"
 	var quad := QuadMesh.new()
@@ -73,11 +86,10 @@ static func television(root: Node3D, at: Transform3D) -> Node3D:
 	for s: float in [-1.0, 1.0]:
 		var speaker_at := Kit.put(s * 0.755, 0.500, -0.02, s * 8.0)
 		k.frame = at * speaker_at
-		_speaker(k, wood, black, rubber, metal)
+		if not k.known: _speaker(k, wood, black, rubber, metal, white)
 		Kit.solid(root, Vector3(0.155, 0.265, 0.185), at * speaker_at * Kit.put(0, 0.1405, 0), &"wood", gi)
 	k.frame = at
-	k.quiet = true
-	_tv_wires(k, black, white, rubber, metal)
+	if not k.known: _tv_wires(k, black, white, rubber, metal)
 	k.place(root)
 	return screen
 
@@ -115,114 +127,343 @@ static func _tv_door(root: Node3D, at: Transform3D, left: bool, wood: Material, 
 			[0.00185, 0.017], [0, 0.018]], Vector3(0, y, 0), brass, 0, 8)
 	door.handle = Vector3(sign_x * 0.491, 0.145, -0.026)
 	_pull(k, door.handle, 0.011, brass)
-	k.build(door, "Looks")
+	var node := k.build(door, "Looks")
+	if Kit.keep:
+		var shade := Kit.new()
+		shade.box(Vector3(0.526, 0.278, 0.018), Vector3(centre, 0.139, -0.006), wood, 0)
+		node.set_meta(&"kit", shade)
 	door.solid(Vector3(0.526, 0.278, 0.018), Vector3(centre, 0.139, -0.006), &"wood", gi)
 
 
-static func _speaker(k: LivingKit, wood: Material, black: Material, rubber: Material, metal: Material) -> void:
+# The replaceable screen begins at x = ±613 mm. Leave a narrow reveal all
+# round, with the inset for the standby diode below the lower edge.
+static func _panel(k: LivingKit, black: Material, rubber: Material, metal: Material) -> void:
+	k.box(Vector3(1.24, 0.715, 0.028), Vector3(0, 0.9225, -0.041), black, 0.002)
+	k.box(Vector3(0.80, 0.36, 0.035), Vector3(0, 0.815, -0.0095), black, 0.003)
+	var ring := [Vector3(-0.6135, 1.2735, -0.055), Vector3(0.6135, 1.2735, -0.055),
+		Vector3(0.6135, 0.5825, -0.055), Vector3(-0.6135, 0.5825, -0.055)]
+	k.trim([[0.0065, -0.0025], [0.0065, 0], [0.005, 0.0018], [0.001, 0.0018], [0, 0.0008], [0, -0.0002]],
+		ring, Vector3.FORWARD, black, true, 0)
+	k.tint = Color("726d67")
+	k.trim([[0.0053, 0.0017], [0.0047, 0.0021], [0.004, 0.0019]], ring, Vector3.FORWARD, metal, true, 0)
+	_mark(k, Vector3(0, 0.576, -0.0552), Vector2(1.232, 0.0007), metal)
+	k.tint = Color.WHITE
+	k.lathe([[0.004, 0], [0.0036, 0.0009], [0.0025, 0.0009], [0.0022, 0.0002]],
+		Kit.put(0.53, 0.570, -0.055, 0, -90), rubber, 0, 14)
+	_badge(k, Vector3(0, 0.571, -0.0553), metal)
+	# A two-piece plinth and saddle clamp carry the panel down to the console.
+	k.slab(Vector3(0.34, 0.007, 0.174), 0.018, Vector3(0, 0.5035, -0.007), rubber, 0.001)
+	k.tint = Color("827e7a")
+	k.slab(Vector3(0.339, 0.003, 0.173), 0.018, Vector3(0, 0.5085, -0.007), metal, 0.0006)
+	k.tint = Color.WHITE
+	k.slab(Vector3(0.090, 0.005, 0.044), 0.007, Vector3(0, 0.512, -0.013), black, 0.001)
+	k.box(Vector3(0.052, 0.073, 0.018), Vector3(0, 0.5465, -0.015), black, 0.002)
+	k.box(Vector3(0.102, 0.062, 0.020), Vector3(0, 0.602, -0.018), black, 0.003)
+	k.tube([Vector3(-0.057, 0.577, -0.016), Vector3(0.057, 0.577, -0.016)], 0.011, Kit.HERE, rubber, false, 1, 10)
+	var at := k.frame
+	k.frame = at * Kit.put(0, 0, 0, 180)
+	for s: float in [-1.0, 1.0]:
+		for y: float in [0.742, 0.926]:
+			_screw(k, Vector3(s * 0.149, y, -0.0081), metal, rubber)
+		for j in 24:
+			for y: float in [0.654, 0.967]:
+				_mark(k, Vector3(s * (0.185 + j * 0.008), y, -0.0083), Vector2(0.003, 0.013), rubber)
+	k.tint = Color("585352")
+	_mark(k, Vector3(0.0325, 0.69, -0.0082), Vector2(0.413, 0.037), metal)
+	k.tint = Color.WHITE
+	k.frame = at
+	for i in 4:
+		var x := -0.19 + i * 0.105
+		_plug(k, Vector3(x, 0.690, 0.008), black, metal)
+		if i == 1: continue
+		# Adjacent unoccupied sockets with an inset tongue.
+		k.box(Vector3(0.017, 0.008, 0.001), Vector3(x + 0.035, 0.69, 0.0087), metal, 0)
+		k.box(Vector3(0.015, 0.006, 0.001), Vector3(x + 0.035, 0.69, 0.009), rubber, 0)
+		k.box(Vector3(0.011, 0.0015, 0.001), Vector3(x + 0.035, 0.689, 0.0094), black, 0)
+
+
+static func _badge(k: LivingKit, p: Vector3, metal: Material) -> void:
+	for i in range(-2, 3):
+		_mark(k, p + Vector3.RIGHT * (i * 0.0035), Vector2(0.0016, 0.005 - 0.0014 * absi(i)), metal, 0.18)
+
+
+# All plugs face toward the wall. The cable centre is 24 mm behind the case.
+static func _plug(k: LivingKit, p: Vector3, black: Material, metal: Material) -> void:
+	k.box(Vector3(0.020, 0.011, 0.003), p + Vector3.BACK * 0.001, metal, 0)
+	k.extrude(Kit.round_rect(0.016, 0.009, 0.002, 2), 0.014, p + Vector3.BACK * 0.009, black, 0)
+	k.lathe([[0.0042, 0.015], [0.0042, 0.018], [0.0034, 0.019], [0.0034, 0.025], [0, 0.025]],
+		Transform3D(Basis(Vector3.RIGHT, PI * 0.5), p), black, 0, 7)
+
+
+static func _tv_shadow(k: LivingKit) -> void:
+	k.ghost = true
+	for y: float in [0.4905, 0.1845]:
+		k.box(Vector3(1.70, 0.019, 0.42), Vector3(0, y, 0), &"walnut", 0)
+	for x: float in [-0.8405, -0.29, 0.29, 0.8405]:
+		k.box(Vector3(0.019, 0.287, 0.42), Vector3(x, 0.3375, 0), &"walnut", 0)
+	for x: float in [-0.56525, 0.56525]:
+		k.box(Vector3(0.5345, 0.290, 0.019), Vector3(x, 0.3375, 0.1995), &"walnut", 0)
+		k.box(Vector3(0.5335, 0.019, 0.365), Vector3(x, 0.335, 0.005), &"walnut", 0)
+	k.box(Vector3(0.561, 0.019, 0.38), Vector3(0, 0.335, 0.005), &"walnut", 0)
+	for x: float in [-0.78, 0.0, 0.78]:
+		for s: float in [-1.0, 1.0]:
+			k.tube([Vector3(x + signf(x) * 0.018, 0, s * 0.178), Vector3(x, 0.175, s * 0.16)],
+				[0.011, 0.016], Kit.HERE, &"walnut", false, 0, 5)
+	k.box(Vector3(1.24, 0.715, 0.028), Vector3(0, 0.9225, -0.041), &"walnut", 0)
+	k.box(Vector3(0.80, 0.36, 0.035), Vector3(0, 0.815, -0.0095), &"walnut", 0)
+	k.box(Vector3(0.34, 0.010, 0.174), Vector3(0, 0.505, -0.007), &"walnut", 0)
+	k.box(Vector3(0.052, 0.073, 0.018), Vector3(0, 0.5465, -0.015), &"walnut", 0)
+	k.box(Vector3(0.27, 0.055, 0.24), Vector3(-0.065, 0.2215, -0.035), &"walnut", 0)
+	k.box(Vector3(0.17, 0.027, 0.105), Vector3(-0.11, 0.358, -0.035), &"walnut", 0)
+	k.box(Vector3(0.115, 0.032, 0.13), Vector3(0.105, 0.3605, -0.030), &"walnut", 0)
+	k.box(Vector3(0.38, 0.045, 0.055), Vector3(0.16, 0.0225, 0.345), &"walnut", 0)
+	k.ghost = false
+
+
+# A flat baffle with a real central cut-out. The inner edge lies under the
+# driver flange. Each side shares a continuous texture across the whole panel.
+static func _baffle(k: LivingKit, low: float, high: float, y: float, radius: float, z: float, mat: Material) -> void:
+	var forward := z < 0.0
+	var corners := [Vector2(-0.071, low), Vector2(0.071, low), Vector2(0.071, high), Vector2(-0.071, high)]
+	var centre := Vector2(0, y)
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var t := PackedVector4Array()
+	var uv := PackedVector2Array()
+	var tri := PackedVector3Array()
+	var grain := k.frame.basis.x
+	var normal := Vector3.FORWARD if forward else Vector3.BACK
+	for i in 4:
+		var a: Vector2 = corners[i]
+		var b: Vector2 = corners[(i + 1) % 4]
+		for j in 8:
+			var p := a.lerp(b, j / 8.0)
+			for point: Vector2 in [p, centre + (p - centre).normalized() * radius]:
+				v.append(Vector3(point.x, point.y, z))
+				n.append(normal)
+				t.append(Vector4(grain.x, grain.y, grain.z, 1.0))
+				uv.append(Vector2(point.x, point.y * normal.z))
+			var index := v.size() - 2
+			var next := (index + 2) % 64
+			if forward:
+				tri.append(Vector3(index, next, index + 1))
+				tri.append(Vector3(next, next + 1, index + 1))
+			else:
+				tri.append(Vector3(index, index + 1, next))
+				tri.append(Vector3(next, index + 1, next + 1))
+	k.raw(mat, k.frame, v, n, t, uv, tri)
+
+
+static func _speaker(k: LivingKit, wood: Material, black: Material, rubber: Material, metal: Material, white: Material) -> void:
+	k.ghost = true
+	k.box(Vector3(0.155, 0.265, 0.185), Vector3(0, 0.1405, 0), wood, 0)
+	k.ghost = false
 	for x: float in [-0.052, 0.052]:
 		for z: float in [-0.063, 0.063]:
-			k.cylinder(0.009, 0.008, Vector3(x, 0, z), rubber)
-	k.box(Vector3(0.155, 0.265, 0.185), Vector3(0, 0.1405, 0), wood, 0.003)
-	k.box(Vector3(0.141, 0.250, 0.005), Vector3(0, 0.1405, -0.094), black, 0.001)
-	k.quiet = true
+			k.lathe([[0.008, 0], [0.009, 0.001], [0.009, 0.008]], Vector3(x, 0, z), rubber, 0, 9)
+	var outer := [Vector3(-0.0775, 0.273, 0), Vector3(0.0775, 0.273, 0),
+		Vector3(0.0775, 0.008, 0), Vector3(-0.0775, 0.008, 0)]
+	k.trim([[-0.008, -0.0905], [-0.007, -0.0925], [-0.002, -0.0925], [0, -0.0905],
+		[0, 0.0905], [-0.002, 0.0925], [-0.008, 0.0925], [-0.008, -0.0905]],
+		outer, Vector3.FORWARD, wood, true, 0)
+	k.trim([[-0.0055, 0.092], [-0.0055, 0.095], [-0.0065, 0.0965], [-0.008, 0.0965]],
+		outer, Vector3.FORWARD, black, true, 0)
+	_baffle(k, 0.015, 0.174, 0.102, 0.052, -0.09645, black)
+	_baffle(k, 0.174, 0.266, 0.213, 0.019, -0.09645, black)
+	_baffle(k, 0.015, 0.266, 0.195, 0.016, 0.091, wood)
+	_badge(k, Vector3(0, 0.026, -0.0967), metal)
 	var front := Kit.put(0, 0.102, -0.098, 0, -90)
-	# A rolled suspension seats the paper cone inside the mounting flange.
-	k.tint = Color(0.44, 0.41, 0.38)
-	k.lathe([[0.063, -0.0016], [0.063, 0.001], [0.062, 0.002], [0.054, 0.002]], front, metal, 0, 36)
+	k.tint = Color("797570")
+	k.lathe([[0.063, -0.0016], [0.063, 0.001], [0.062, 0.002], [0.054, 0.002]], front, metal, 0, 40)
 	k.tint = Color.WHITE
 	k.lathe([[0.055, 0.001], [0.054, 0.005], [0.052, 0.007], [0.049, 0.007],
-		[0.047, 0.005], [0.046, 0.003]], front, rubber, 0.0, 36)
-	k.tint = Color(1.6, 1.55, 1.48)
-	k.lathe([[0.047, 0.0035], [0.026, 0.0002], [0.017, 0.0]], front, black, 0.0, 36)
+		[0.047, 0.005], [0.046, 0.003]], front, rubber, 0.0, 40)
+	# Corrugated cone, rolled dust cap and recessed tweeter.
+	k.tint = Color("5b5650")
+	k.lathe([[0.0465, 0.0037], [0.043, 0.002], [0.042, 0.0022], [0.040, 0.0002],
+		[0.039, 0.0004], [0.037, -0.0016], [0.017, -0.016]], front, white, 0, 40)
 	k.tint = Color.WHITE
-	k.lathe([[0.018, -0.001], [0.017, 0.002], [0.010, 0.008], [0, 0.010]], front, rubber, 0.0, 24)
+	k.lathe([[0.0185, -0.015], [0.017, -0.012], [0.014, -0.0085], [0.009, -0.0055],
+		[0.003, -0.004], [0, -0.004]], front, black, 0, 24)
 	for i in 6:
 		var a := i * TAU / 6.0
 		_screw(k, Vector3(0.0584 * cos(a), 0.102 + 0.0584 * sin(a), -0.100), metal, rubber)
 	var tweeter := Kit.put(0, 0.213, -0.098, 0, -90)
-	k.lathe([[0.026, -0.0016], [0.026, 0.001], [0.024, 0.002], [0.017, 0.002],
-		[0.014, 0.0005]], tweeter, metal, 0, 24)
-	k.lathe([[0.0145, 0], [0.012, 0.006], [0.006, 0.011], [0, 0.012]], tweeter, black, 0.0, 24)
-	k.quiet = false
-	# Rear terminals and a flared bass port make the back a finished surface.
-	k.lathe([[0.013, 0], [0.020, 0], [0.020, 0.003], [0.013, 0.004], [0.011, -0.015]],
-		Kit.put(0, 0.195, 0.093, 0, 90), rubber, 0.0, 20)
-	for x: float in [-0.023, 0.023]:
-		k.box(Vector3(0.012, 0.013, 0.009), Vector3(x, 0.060, 0.096), black, 0.001)
-		k.cylinder(0.003, 0.007, Kit.put(x, 0.060, 0.103, 0, 90), metal)
+	k.tint = Color("b6a792")
+	k.lathe([[0.026, -0.0016], [0.026, 0.001], [0.024, 0.002], [0.019, 0.002],
+		[0.017, 0], [0.012, -0.005]], tweeter, metal, 0, 28)
+	k.tint = Color.WHITE
+	k.lathe([[0.013, -0.0045], [0.0115, 0.001], [0.008, 0.005], [0.003, 0.008], [0, 0.008]], tweeter, black, 0, 24)
+	for i in 3:
+		var a := PI * 0.5 + i * TAU / 3.0
+		_screw(k, Vector3(0.0215 * cos(a), 0.213 + 0.0215 * sin(a), -0.100), metal, rubber)
+	k.lathe([[0.020, -0.0022], [0.020, 0.002], [0.018, 0.003], [0.015, 0.003],
+		[0.012, 0], [0.012, -0.052], [0, -0.052]], Kit.put(0, 0.195, 0.093, 0, 90), rubber, 0, 24)
+	k.box(Vector3(0.093, 0.042, 0.004), Vector3(0, 0.060, 0.0929), black, 0.001)
+	var at := k.frame
+	k.frame = at * Kit.put(0, 0, 0, 180)
+	for s: float in [-1.0, 1.0]:
+		_mark(k, Vector3(s * 0.037, 0.060, -0.0952), Vector2(0.005, 0.001), white)
+		_screw(k, Vector3(s * 0.039, 0.073, -0.095), metal, rubber)
+	_mark(k, Vector3(-0.037, 0.060, -0.0952), Vector2(0.001, 0.005), white)
+	k.frame = at
+	# Both posts take a real conductor. They merge at the strain relief.
+	for s: float in [-1.0, 1.0]:
+		var x := 0.023 * s
+		var post := Kit.put(x, 0.060, 0.0945, 0, 90)
+		k.lathe([[0.0085, 0], [0.0085, 0.002], [0.006, 0.003], [0.006, 0.005]], post, metal, 0, 14)
+		k.tint = Color("c63728") if s > 0 else Color("434446")
+		k.lathe([[0.006, 0.004], [0.007, 0.005], [0.007, 0.012], [0.006, 0.013], [0.003, 0.013]],
+			post, white, 0, 12)
+		k.tint = Color.WHITE
+		k.lathe([[0.0035, 0.012], [0.0035, 0.016], [0.001, 0.016]], post, metal, 0, 10)
+		k.tube([Vector3(x, 0.060, 0.109), Vector3(x, 0.060, 0.119),
+			Vector3(x * 0.75, 0.057, 0.131), Vector3(s * 0.002, 0.049, 0.150)], 0.0016, Kit.HERE, rubber, false, 0, 6)
+	k.tube([Vector3(0, 0.050, 0.147), Vector3(0, 0.047, 0.158)], [0.005, 0.0037], Kit.HERE, black, false, 1, 8)
 
 
-static func _tv_wires(k: Kit, black: Material, white: Material, rubber: Material, metal: Material) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 74031
+# Ease each bend on the inside of the route. Unlike a long free spline this
+# keeps the floor runs level, and the leads clear of the rear shelf edges.
+static func _lead(k: LivingKit, through: Array, radius: float, mat: Material) -> void:
+	var points: Array[Vector3] = [through[0]]
+	for i in range(1, through.size() - 1):
+		var p: Vector3 = through[i]
+		var a: Vector3 = through[i - 1] - p
+		var b: Vector3 = through[i + 1] - p
+		var cut := minf(0.062, minf(a.length(), b.length()) * 0.455)
+		var u := a.normalized() * cut
+		var v := b.normalized() * cut
+		var steps := clampi(ceili((-a).angle_to(b) * 3.8), 2, 7)
+		for j in steps + 1:
+			var f := float(j) / steps
+			points.append(p + u * ((1.0 - f) * (1.0 - f)) + v * (f * f))
+	points.append(through[-1])
+	k.tube(points, radius, Kit.HERE, mat, false, 0, 6)
+
+
+static func _tv_wires(k: LivingKit, black: Material, white: Material, rubber: Material, metal: Material) -> void:
+	_strip(k, black, white, rubber, metal)
+	# Terminate at the devices instead of leaving cables loose on the floor.
+	# In each pair the first socket supplies power, the second carries signal.
+	for p: Vector3 in [Vector3(-0.12, 0.218, 0.085), Vector3(-0.05, 0.218, 0.085),
+			Vector3(-0.14, 0.358, 0.0175), Vector3(-0.08, 0.358, 0.0175),
+			Vector3(0.130, 0.360, 0.035), Vector3(0.080, 0.360, 0.035)]:
+		_plug(k, p, black, metal)
+	for s: float in [-1.0, 1.0]:
+		var speaker := Kit.put(s * 0.755, 0.500, -0.02, s * 8.0)
+		_plug(k, Vector3(s * 0.265, 0.690, 0.008), black, metal)
+		_lead(k, [speaker * Vector3(0, 0.047, 0.157), speaker * Vector3(0, 0.042, 0.170),
+			Vector3(s * 0.705, 0.512, 0.176), Vector3(s * 0.615, 0.503, 0.175),
+			Vector3(s * 0.489, 0.503, 0.157), Vector3(s * 0.375, 0.565, 0.134),
+			Vector3(s * 0.265, 0.690, 0.078), Vector3(s * 0.265, 0.690, 0.032)], 0.003, rubber)
+	# Three signal leads wrap the back of the cabinet above their own shelf.
+	k.tint = Color("42658a")
+	_lead(k, [Vector3(-0.085, 0.69, 0.032), Vector3(-0.085, 0.69, 0.089),
+		Vector3(-0.087, 0.613, 0.216), Vector3(-0.08, 0.525, 0.243), Vector3(-0.069, 0.398, 0.24),
+		Vector3(-0.078, 0.359, 0.18), Vector3(-0.08, 0.358, 0.0415)], 0.0026, white)
+	k.tint = Color.WHITE
+	_lead(k, [Vector3(0.020, 0.69, 0.032), Vector3(0.020, 0.69, 0.095), Vector3(0.011, 0.627, 0.198),
+		Vector3(-0.012, 0.529, 0.255), Vector3(-0.038, 0.275, 0.264), Vector3(-0.050, 0.218, 0.20),
+		Vector3(-0.050, 0.218, 0.109)], 0.003, black)
+	_lead(k, [Vector3(0.125, 0.69, 0.032), Vector3(0.125, 0.69, 0.10), Vector3(0.119, 0.63, 0.195),
+		Vector3(0.102, 0.531, 0.233), Vector3(0.095, 0.383, 0.227), Vector3(0.082, 0.360, 0.137),
+		Vector3(0.080, 0.360, 0.059)], 0.0028, black)
+	# Power strip, left to right: television, console adapter, router, receiver adapter.
+	_lead(k, [Vector3(-0.190, 0.69, 0.032), Vector3(-0.190, 0.69, 0.106), Vector3(-0.201, 0.618, 0.205),
+		Vector3(-0.213, 0.507, 0.244), Vector3(-0.198, 0.228, 0.290), Vector3(-0.132, 0.113, 0.312),
+		Vector3(-0.003, 0.10, 0.345), Vector3(-0.003, 0.083, 0.345)], 0.003, rubber)
+	k.tint = Color("9e9c96")
+	_lead(k, [Vector3(-0.14, 0.358, 0.0415), Vector3(-0.14, 0.358, 0.178),
+		Vector3(-0.132, 0.350, 0.242), Vector3(-0.07, 0.238, 0.274), Vector3(0.024, 0.130, 0.307),
+		Vector3(0.133, 0.115, 0.345), Vector3(0.133, 0.083, 0.345)], 0.0023, white)
+	k.tint = Color.WHITE
+	var left := Kit.put(-0.62, 0.017, 0.311, -22.32)
+	var right := Kit.put(0.60, 0.017, 0.311, 21.6)
+	for adapter: Transform3D in [left, right]:
+		k.box(Vector3(0.095, 0.034, 0.056), adapter, black, 0.004)
+		k.box(Vector3(0.0953, 0.0014, 0.0563), adapter * Kit.put(0, 0.002, 0), rubber, 0)
+		for s: float in [-1.0, 1.0]:
+			k.tube([Vector3(0.046 * s, 0, 0), Vector3(0.057 * s, 0, 0)], [0.006, 0.0038], adapter, black, false, 1, 8)
+		for i in 9:
+			k.box(Vector3(0.002, 0.0005, 0.029), adapter * Kit.put(-0.024 + i * 0.006, 0.017, 0), rubber, 0)
+	_lead(k, [Vector3(-0.12, 0.218, 0.109), Vector3(-0.12, 0.218, 0.192), Vector3(-0.133, 0.211, 0.236),
+		Vector3(-0.169, 0.081, 0.241), Vector3(-0.232, 0.009, 0.241), Vector3(-0.325, 0.003, 0.235),
+		Vector3(-0.659, 0.003, 0.219), Vector3(-0.729, 0.005, 0.236),
+		left * Vector3(-0.081, 0, 0), left * Vector3(-0.056, 0, 0)], 0.0028, rubber)
+	_lead(k, [Vector3(0.130, 0.36, 0.059), Vector3(0.13, 0.36, 0.165), Vector3(0.152, 0.350, 0.253),
+		Vector3(0.175, 0.121, 0.264), Vector3(0.203, 0.014, 0.256), Vector3(0.254, 0.003, 0.233),
+		Vector3(0.626, 0.003, 0.222), Vector3(0.712, 0.005, 0.244),
+		right * Vector3(0.081, 0, 0), right * Vector3(0.056, 0, 0)], 0.0028, rubber)
+	_lead(k, [right * Vector3(-0.056, 0, 0), right * Vector3(-0.080, 0, 0), Vector3(0.465, 0.004, 0.335),
+		Vector3(0.415, 0.003, 0.373), Vector3(0.322, 0.004, 0.381), Vector3(0.290, 0.039, 0.382),
+		Vector3(0.25, 0.10, 0.37), Vector3(0.222, 0.111, 0.357), Vector3(0.201, 0.108, 0.345),
+		Vector3(0.201, 0.083, 0.345)], 0.003, black)
+	# One continuous lead, bundled into three turns before the second plug.
+	var coil: Array[Vector3] = [left * Vector3(0.056, 0, 0), left * Vector3(0.071, 0, 0), Vector3(-0.519, 0.005, 0.357)]
+	for j in 61:
+		var a := TAU * j / 20.0
+		coil.append(Vector3(-0.47 + 0.061 * sin(a), 0.003 + 0.006 * j / 20.0, 0.302 + 0.045 * cos(a)))
+	coil.append(Vector3(-0.424, 0.019, 0.346))
+	coil.append(Vector3(-0.382, 0.009, 0.335))
+	coil.append(Vector3(-0.329, 0.003, 0.315))
+	k.tube(coil, 0.0028, Kit.HERE, black, false, 0, 6)
+	_lead(k, [coil[-1], Vector3(-0.252, 0.003, 0.28), Vector3(-0.033, 0.003, 0.276),
+		Vector3(0.047, 0.016, 0.279), Vector3(0.065, 0.072, 0.288), Vector3(0.065, 0.106, 0.313),
+		Vector3(0.065, 0.10, 0.345), Vector3(0.065, 0.083, 0.345)], 0.0028, black)
+	k.tint = Color("aa957c")
+	k.box(Vector3(0.007, 0.020, 0.012), Vector3(-0.531, 0.010, 0.302), white, 0.001)
+	k.tint = Color.WHITE
+
+
+static func _strip(k: LivingKit, black: Material, white: Material, rubber: Material, metal: Material) -> void:
 	k.slab(Vector3(0.38, 0.045, 0.055), 0.010, Vector3(0.16, 0.0225, 0.345), white, 0.002)
+	k.tint = Color("aa9f97")
+	k.slab(Vector3(0.3806, 0.0016, 0.0556), 0.010, Vector3(0.16, 0.014, 0.345), white, 0)
+	k.tint = Color.WHITE
 	for i in 5:
 		var x := -0.003 + i * 0.068
-		k.cylinder(0.021, 0.0015, Vector3(x, 0.0455, 0.345), rubber, 0.0)
-		k.cylinder(0.0185, 0.001, Vector3(x, 0.0465, 0.345), white, 0.0)
-		for dx: float in [-0.006, 0.006]:
-			k.cylinder(0.002, 0.001, Vector3(x + dx, 0.0475, 0.345), black, 0.0)
-		if i < 4:
-			k.box(Vector3(0.030, 0.026, 0.031), Vector3(x, 0.060, 0.345), black, 0.003)
-	k.tint = Color(0.8, 0.03, 0.02)
-	k.box(Vector3(0.019, 0.004, 0.026), Vector3(0.319, 0.047, 0.345), white, 0.001)
-	k.tint = Color.WHITE
-	k.box(Vector3(0.075, 0.080, 0.008), Vector3(0.35, 0.29, 0.401), white)
-	k.box(Vector3(0.027, 0.033, 0.026), Vector3(0.35, 0.29, 0.385), white)
-	k.tube([Vector3(0.35, 0.276, 0.379), Vector3(0.358, 0.20, 0.379), Vector3(0.38, 0.08, 0.374),
-		Vector3(0.40, 0.010, 0.369), Vector3(0.43, 0.0036, 0.315), Vector3(0.39, 0.0036, 0.281),
-		Vector3(0.34, 0.010, 0.30), Vector3(0.35, 0.023, 0.345)], 0.0036, Kit.HERE, white, true, 1, 6)
-	for x: float in [-0.62, 0.60]:
-		k.box(Vector3(0.095, 0.034, 0.056), Kit.put(x, 0.017, 0.311, x * 36), black, 0.004)
-	# Start points belong to the four TV plugs, console, router, box and speakers.
-	var starts: Array[Vector3] = [Vector3(-0.19, 0.690, 0.032), Vector3(-0.085, 0.690, 0.032),
-		Vector3(0.02, 0.690, 0.032), Vector3(0.125, 0.690, 0.032), Vector3(-0.12, 0.218, 0.088),
-		Vector3(-0.05, 0.218, 0.088), Vector3(-0.14, 0.358, 0.020), Vector3(-0.08, 0.358, 0.020),
-		Vector3(0.105, 0.36, 0.038), Vector3(-0.767, 0.56, 0.078), Vector3(0.767, 0.56, 0.078)]
-	for i in starts.size():
-		var r := rng.randf_range(0.0022, 0.0036)
-		var start := starts[i]
-		var drop_x := clampf(start.x + rng.randf_range(-0.09, 0.09), -0.79, 0.79)
-		var lane := 0.235 + i * 0.005
-		var end := Vector3(-0.003 + (i % 4) * 0.068, 0.073, 0.345)
-		if i >= 4: end = Vector3(rng.randf_range(-0.65, 0.66), r, rng.randf_range(0.25, 0.30))
-		if i == 4: end = Vector3(-0.62, 0.017, 0.28)
-		if i == 8: end = Vector3(0.60, 0.017, 0.28)
-		var floor_y := r + 0.001
-		if i == 5: end = Vector3(-0.407, 0.004, 0.30)
-		var points: Array = [start, Vector3(start.x, start.y + 0.008, 0.18),
-			Vector3(drop_x, maxf(start.y - 0.075, 0.14), lane), Vector3(drop_x + 0.025, 0.075, lane),
-			Vector3(drop_x + 0.05, floor_y + 0.008, lane), Vector3(drop_x + 0.09, floor_y + 0.002, lane + 0.018),
-			Vector3(end.x + 0.09, floor_y + (i % 3) * 0.006, 0.300), Vector3(end.x - 0.06, floor_y + 0.001, 0.250), end]
-		if i < 4: points.insert(points.size() - 1, Vector3(end.x, 0.09, 0.308))
-		# Leads from above must clear the rear edge of the cabinet's top.
-		if start.y > 0.5:
-			points[1] = Vector3(start.x, maxf(0.535, start.y - 0.10), 0.23)
-			points[2] = Vector3(drop_x, 0.45, lane)
-		k.tint = Color(0.48, 0.49, 0.50) if i in [5, 8] else Color.WHITE
-		var cable_mat := white if i in [5, 8] else rubber
-		if i == 7:
-			k.tint = Color(0.08, 0.23, 0.68)
-			cable_mat = white
-		k.tube(points, r, Kit.HERE, cable_mat, true, 1, 5)
+		var outlet := Kit.put(x, 0.045, 0.345)
+		k.tint = Color("877f78")
+		k.lathe([[0.021, -0.0003], [0.021, 0.0008], [0.0195, 0.0013], [0, 0.0013]], outlet, white, 0, 20)
 		k.tint = Color.WHITE
-		if i >= 4 and i != 5:
-			k.box(Vector3(0.011, 0.008, 0.022), end + Vector3(0, 0.004, 0), black, 0.001)
-			k.box(Vector3(0.008, 0.005, 0.006), end + Vector3(0, 0.004, -0.012), metal, 0.0)
-	# Four loose turns form an extension of the console lead, held at one point.
-	for turn in 4:
-		var coil: Array = []
-		for j in 11:
-			var a := TAU * j / 10.0
-			coil.append(Vector3(-0.47 + 0.063 * cos(a), 0.004 + (turn + j / 10.0) * 0.005, 0.30 + 0.045 * sin(a)))
-		k.tube(coil, 0.0022, Kit.HERE, rubber, true, 1, 5)
-	k.tube([Vector3(-0.407, 0.024, 0.30), Vector3(-0.395, 0.020, 0.31), Vector3(-0.37, 0.007, 0.32),
-		Vector3(-0.34, 0.003, 0.31), Vector3(-0.31, 0.003, 0.29), Vector3(-0.29, 0.004, 0.29)],
-		0.0022, Kit.HERE, rubber, true, 1, 5)
-	k.box(Vector3(0.012, 0.008, 0.022), Vector3(-0.29, 0.005, 0.29), black, 0.001)
-	k.box(Vector3(0.007, 0.028, 0.012), Vector3(-0.407, 0.014, 0.30), black, 0.0005)
-	k.box(Vector3(0.025, 0.001, 0.004), Kit.put(-0.393, 0.027, 0.30, 15), black, 0.0)
+		k.lathe([[0.018, 0.001], [0.0175, 0.0022], [0, 0.0022]], outlet, white, 0, 20)
+		if i == 4:
+			_socket(k, outlet * Kit.put(0, 0.0022, 0), black)
+			continue
+		k.slab(Vector3(0.030, 0.026, 0.031), 0.005, Vector3(x, 0.060, 0.345), black, 0.001)
+		for j in 3:
+			k.box(Vector3(0.018, 0.001, 0.0016), Vector3(x, 0.056 + j * 0.004, 0.3295), rubber, 0)
+		k.lathe([[0.0065, 0.027], [0.0065, 0.030], [0.004, 0.033], [0.004, 0.039], [0, 0.039]],
+			outlet, black, 0, 9)
+	k.slab(Vector3(0.026, 0.003, 0.035), 0.004, Vector3(0.319, 0.0455, 0.345), rubber, 0.0004)
+	var rocker := Kit.put(0.319, 0.048, 0.345, 0, 7)
+	k.tint = Color("c33820")
+	k.box(Vector3(0.021, 0.006, 0.030), rocker, white, 0.001)
+	k.tint = Color.WHITE
+	k.box(Vector3(0.0015, 0.0005, 0.006), rocker * Kit.put(0, 0.003, -0.007), white, 0)
+	k.lathe([[0.003, 0.00325], [0.002, 0.00325]], rocker * Kit.put(0, 0, 0.007), white, 0, 10)
+	# Seat the outlet cover against the plaster. The upper receptacle is free.
+	k.box(Vector3(0.075, 0.116, 0.013), Vector3(0.35, 0.308, 0.4035), white, 0.003)
+	for y: float in [0.290, 0.326]:
+		var face := Kit.put(0.35, y, 0.397, 0, -90)
+		k.lathe([[0.018, -0.0002], [0.018, 0.0014], [0.016, 0.0022], [0, 0.0022]], face, white, 0, 18)
+		if y > 0.30: _socket(k, face * Kit.put(0, 0.0022, 0), rubber)
+	_screw(k, Vector3(0.35, 0.358, 0.397), metal, rubber)
+	k.box(Vector3(0.027, 0.033, 0.026), Vector3(0.35, 0.29, 0.385), white, 0.003)
+	k.tube([Vector3(0.35, 0.276, 0.379), Vector3(0.35, 0.258, 0.379)],
+		[0.007, 0.0045], Kit.HERE, white, false, 1, 8)
+	k.tube([Vector3(0.347, 0.023, 0.345), Vector3(0.366, 0.023, 0.345)],
+		[0.007, 0.0046], Kit.HERE, white, false, 1, 8)
+	_lead(k, [Vector3(0.35, 0.260, 0.379), Vector3(0.353, 0.20, 0.379), Vector3(0.378, 0.08, 0.370),
+		Vector3(0.414, 0.016, 0.337), Vector3(0.455, 0.004, 0.302), Vector3(0.444, 0.004, 0.272),
+		Vector3(0.397, 0.005, 0.259), Vector3(0.373, 0.009, 0.282), Vector3(0.394, 0.018, 0.325),
+		Vector3(0.387, 0.023, 0.345), Vector3(0.364, 0.023, 0.345)], 0.0036, white)
+
+
+static func _socket(k: LivingKit, at: Transform3D, black: Material) -> void:
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(0.002, 0.0006, 0.008), at * Kit.put(s * 0.006, 0, 0.004), black, 0)
+	k.lathe([[0.0026, 0.0004], [0, 0.0004]], at * Kit.put(0, 0, -0.007), black, 0, 10)
 
 
 static func records(root: Node3D, at: Transform3D) -> Dictionary:

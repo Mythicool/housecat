@@ -5,6 +5,85 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"mailflap": [Vector3(1.58, 0.829, 4.624), Vector3(1.402, 0.89, 4.994), 39.0],
+	"outsidepost": [Vector3(1.14, 0.99, 5.474), Vector3(1.4, 0.89, 5.045), 37.0],
+	"deadbolt": [Vector3(1.617, 1.135, 4.717), Vector3(1.812, 1.079, 4.995), 42.0],
+	"cylinder": [Vector3(1.683, 1.185, 5.328), Vector3(1.809, 1.103, 5.049), 39.0],
+	"glassstop": [Vector3(1.357, 0.875, 4.674), Vector3(1.216, 1.011, 5.019), 43.0],
+	"lowpanel": [Vector3(1.169, 0.174, 4.689), Vector3(1.272, 0.256, 5.027), 48.0],
+	"strike": [Vector3(1.612, 1.035, -2.277), Vector3(1.326, 0.963, -2.441), 43.0],
+	"strikereturn": [Vector3(1.643, 0.912, -2.614), Vector3(1.325, 0.961, -2.44), 35.0],
+	"outlettrim": [Vector3(2.058, 0.319, 3.534), Vector3(2.326, 0.27, 3.4), 38.0],
+	"frontseal": [Vector3(1.24, 0.86, 4.638), Vector3(0.925, 0.874, 4.983), 41.0],
+	"outerfoot": [Vector3(1.323, 0.193, 5.564), Vector3(1.752, 0.095, 5.075), 39.0],
+	"trimtop": [Vector3(1.908, 0.84, 3.178), Vector3(2.339, 0.871, 3.474), 43.0],
+	"tvwide": [Vector3(-2.09, 0.889, 1.456), Vector3(-1.05, 0.659, -0.48), 48.0],
+	"driver": [Vector3(-0.425, 0.596, -0.204), Vector3(-0.308, 0.602, -0.411), 38.0],
+	"gamesbox": [Vector3(-0.89, 0.259, -0.072), Vector3(-0.982, 0.222, -0.376), 23.0],
+	"routerbox": [Vector3(-0.826, 0.39, -0.174), Vector3(-0.943, 0.361, -0.443), 27.0],
+	"salad": [Vector3(-2.374, 0.615, -3.052), Vector3(-1.98, 0.525, -3.16), 46.0],
+	"preserves": [Vector3(-2.766, 0.639, -3.126), Vector3(-2.64, 0.567, -3.38), 38.0],
+	"eggcup": [Vector3(-2.783, 1.146, -3.17), Vector3(-2.631, 0.892, -3.391), 44.0],
+	"icecream": [Vector3(-2.41, 1.617, -2.72), Vector3(-1.992, 1.595, -2.839), 45.0],
+	"souppot": [Vector3(-2.391, 1.159, -3.029), Vector3(-1.982, 1.06, -3.145), 34.0],
+	"grip": [Vector3(-2.551, 0.993, -2.876), Vector3(-2.381, 1.028, -2.68), 41.0],
+	"milkbox": [Vector3(-2.859, 0.301, -3.007), Vector3(-2.592, 0.303, -3.366), 40.0],
+	"bathplinth": [Vector3(1.58, 0.171, -1.94), Vector3(1.265, 0.1, -2.335), 48.0],
+	"bathstep": [Vector3(1.69, 0.252, -1.79), Vector3(1.78, 0.025, -2.4), 51.0],
+	"bathcorner": [Vector3(1.58, 1.81, -1.94), Vector3(1.302, 2.064, -2.34), 48.0],
+	"bathpass": [Vector3(0.836, 0.309, -1.534), Vector3(1.738, 0.817, -2.4), 65.0],
+	"archfoot": [Vector3(-2.53, 0.158, -0.56), Vector3(-2.2, 0.076, -1), 50.0],
+	"archhead": [Vector3(-2.64, 2.047, -0.4), Vector3(-2.175, 2.31, -0.945), 43.0],
+	"widearch": [Vector3(-3.181, 0.311, 0.5), Vector3(-3.55, 1.07, -1), 72.0],
+	"frontsill": [Vector3(1.28, 0.16, 4.48), Vector3(1.08, 0.05, 4.98), 49.0],
+	"weatherbar": [Vector3(1.82, 0.115, 4.69), Vector3(1.855, 0.045, 4.997), 44.0],
+	"studycase": [Vector3(2.3, 0.31, -1.69), Vector3(2.838, 0.254, -1.32), 62.0],
+	"studysill": [Vector3(3.262, 0.149, -1.934), Vector3(2.909, 0.049, -2.115), 44.0],
+	"hallreturn": [Vector3(-1.113, 0.248, -1.579), Vector3(-1.579, 0.089, -1.25), 50.0],
+	"bedjamb": [Vector3(1.855, 0.254, 0.839), Vector3(2.33, 0.16, 1.042), 48.0],
+	"entryarch": [Vector3(-0.145, 0.147, 1.351), Vector3(0.395, 0.156, 0.987), 49.0],
+	"utilitysill": [Vector3(-0.7, 0.221, -1.87), Vector3(-0.871, 0.062, -2.4), 49.0],
+	"keyrail": [Vector3(1.82, 1.47, 3.572), Vector3(2.31, 1.457, 3.72), 36.0],
+	"numbertag": [Vector3(2.087, 1.485, 3.574), Vector3(2.304, 1.467, 3.634), 28.0],
+	"hookturn": [Vector3(2.091, 1.349, 3.914), Vector3(2.281, 1.433, 3.793), 30.0],
+	"lowhooks": [Vector3(1.15, 0.31, 4.35), Vector3(2.269, 1.025, 3.64), 59.0],
+	"rainstand": [Vector3(1.46, 0.307, 3.54), Vector3(2.18, 0.355, 3.22), 57.0],
+	"crockrim": [Vector3(1.972, 0.548, 3.514), Vector3(2.175, 0.386, 3.226), 38.0],
+	"crockfoot": [Vector3(1.861, 0.101, 3.157), Vector3(2.156, 0.068, 3.2), 35.0],
+	"crockband": [Vector3(1.842, 0.241, 3.421), Vector3(2.148, 0.238, 3.241), 40.0],
+	"tvfront": [Vector3(-1.27, 0.346, 0.36), Vector3(-1.05, 0.653, -0.493), 73.0],
+	"tvfoot": [Vector3(-1.33, 0.585, -0.096), Vector3(-1.05, 0.548, -0.49), 29.0],
+	"standby": [Vector3(-1.73, 0.611, -0.198), Vector3(-1.58, 0.57, -0.475), 34.0],
+	"woofer": [Vector3(-1.565, 0.62, -0.12), Vector3(-1.797, 0.637, -0.42), 48.0],
+	"terminal": [Vector3(-1.69, 0.695, -0.87), Vector3(-1.819, 0.655, -0.605), 48.0],
+	"tvports": [Vector3(-0.85, 0.778, -0.87), Vector3(-1.014, 0.698, -0.552), 41.0],
+	"shelfbox": [Vector3(-1.15, 0.298, 0.127), Vector3(-1.025, 0.307, -0.456), 32.0],
+	"stripplug": [Vector3(-1.27, 0.18, -0.597), Vector3(-1.296, 0.056, -0.878), 36.0],
+	"slack": [Vector3(-0.43, 0.132, -0.574), Vector3(-0.565, 0.02, -0.83), 41.0],
+	"cabinetrear": [Vector3(-0.366, 0.56, -0.901), Vector3(-1.11, 0.404, -0.663), 58.0],
+	"tvdoor": [Vector3(-1.277, 0.332, 0.007), Vector3(-1.559, 0.32, -0.298), 45.0],
+	"openmedia": [Vector3(-1.08, 0.332, 0.617), Vector3(-1.026, 0.298, -0.384), 46.0],
+	"mediashelf": [Vector3(-1.416, 0.258, 0.025), Vector3(-1.634, 0.306, -0.536), 41.0],
+	"walnutrail": [Vector3(-1.366, 0.568, -0.07), Vector3(-1.703, 0.48, -0.329), 27.0],
+	"tvunder": [Vector3(-0.944, 0.096, 0.075), Vector3(-0.793, 0.094, -0.621), 39.0],
+	"coldfront": [Vector3(-3.55, 0.36, -2.45), Vector3(-2.33, 0.85, -2.98), 68.0],
+	"grille": [Vector3(-2.74, 0.085, -2.86), Vector3(-2.25, 0.055, -3), 35.0],
+	"feedme": [Vector3(-2.73, 0.41, -2.99), Vector3(-2.337, 0.48, -3.03), 35.0],
+	"notices": [Vector3(-2.78, 1.1, -2.92), Vector3(-2.337, 1.01, -3.02), 48.0],
+	"coldpull": [Vector3(-2.66, 1.155, -2.337), Vector3(-2.361, 1.122, -2.681), 56.0],
+	"coldpin": [Vector3(-2.56, 1.35, -3.5), Vector3(-2.33, 1.305, -3.32), 39.0],
+	"diary": [Vector3(-2.08, 1.08, -2.05), Vector3(-2, 1.13, -2.63), 76.0],
+	"fridgeinside": [Vector3(-2.96, 0.49, -2.77), Vector3(-2.04, 0.68, -2.98), 73.0],
+	"cheeses": [Vector3(-2.48, 0.87, -3.01), Vector3(-2.01, 0.75, -3.04), 45.0],
+	"leftovers": [Vector3(-2.51, 1.16, -2.9), Vector3(-1.96, 1.07, -3.02), 45.0],
+	"crisper": [Vector3(-2.62, 0.24, -3.08), Vector3(-2.17, 0.23, -2.98), 46.0],
+	"doorbin": [Vector3(-2.95, 0.41, -2.96), Vector3(-2.68, 0.34, -3.41), 51.0],
+	"eggs": [Vector3(-2.85, 1.02, -3.16), Vector3(-2.66, 0.89, -3.38), 49.0],
+	"ice": [Vector3(-2.75, 1.62, -2.97), Vector3(-1.97, 1.51, -2.98), 41.0],
+	"icetray": [Vector3(-2.36, 1.7, -3.03), Vector3(-2.075, 1.55, -3.104), 39.0],
+	"frostline": [Vector3(-2.486, 1.893, -3.167), Vector3(-2.332, 1.79, -3.28), 40.0],
+	"coldseal": [Vector3(-2.637, 1.52, -2.66), Vector3(-2.708, 1.532, -3.45), 35.0],
+	"coolglow": [Vector3(-2.577, 0.946, -2.931), Vector3(-2.112, 1.16, -2.904), 50.0],
 	"vineheart": [Vector3(-6.06, 2.04, -4.21), Vector3(-5.807, 1.97, -4.493), 39.0],
 	"halfvine": [Vector3(-5.785, 1.976, -3.716), Vector3(-5.809, 1.944, -4.569), 47.0],
 	"partvine": [Vector3(-5.726, 2.288, -4.18), Vector3(-5.811, 2.069, -4.53), 54.0],
@@ -510,6 +589,8 @@ const VIEWS := {
 }
 
 const OPEN_LEAVES := {
+	"openmedia": ["Living/TvDoorLeft", "Living/TvDoorRight"],
+	"mediashelf": ["Living/TvDoorRight"],
 	"opencorner": ["Kitchen/WallUnits/CupboardCorner", "Kitchen/WallUnits/CupboardGlass"],
 	"basketopen": ["Bath/BasketLid"],
 	"openrail": ["GlassDoor"],
@@ -543,6 +624,22 @@ func _has_detail(tile: Image) -> bool:
 
 
 const OPEN_DOORS := {
+	"salad": "Kitchen/Fridge/FridgeDoor",
+	"preserves": "Kitchen/Fridge/FridgeDoor",
+	"milkbox": "Kitchen/Fridge/FridgeDoor",
+	"eggcup": "Kitchen/Fridge/FridgeDoor",
+	"souppot": "Kitchen/Fridge/FridgeDoor",
+	"icecream": "Kitchen/Fridge/FreezerDoor",
+	"fridgeinside": "Kitchen/Fridge/FridgeDoor",
+	"cheeses": "Kitchen/Fridge/FridgeDoor",
+	"leftovers": "Kitchen/Fridge/FridgeDoor",
+	"crisper": "Kitchen/Fridge/FridgeDoor",
+	"doorbin": "Kitchen/Fridge/FridgeDoor",
+	"eggs": "Kitchen/Fridge/FridgeDoor",
+	"coolglow": "Kitchen/Fridge/FridgeDoor",
+	"ice": "Kitchen/Fridge/FreezerDoor",
+	"icetray": "Kitchen/Fridge/FreezerDoor",
+	"coldseal": "Kitchen/Fridge/FreezerDoor",
 	"rack": "Kitchen/Dishwasher/Dishwasher",
 	"tines": "Kitchen/Dishwasher/Dishwasher",
 	"oven": "Kitchen/Stove/OvenDoor",
@@ -561,6 +658,17 @@ func _appliance(path: String, open: bool) -> void:
 		if not door.is_moving(): break
 	expect(door.amount > 0.97 if open else door.amount < 0.03, path + (" opens" if open else " shuts"))
 	expect(inside.visible == open, path + " interior visible only with door open")
+	if path.begins_with("Kitchen/Fridge/"):
+		var shade := door.get_node("DoorShade") as MeshInstance3D
+		expect(shade.visible == open and shade.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, path + " casts a moving shadow only while open")
+	if path == "Kitchen/Fridge/FridgeDoor":
+		expect((door.get_node("Racks") as MeshInstance3D).visible == open, "the bottle racks follow the door")
+		expect(World.light.is_on(&"fridge") == open, "the fridge bulb follows the door")
+		var f := KitchenMachines.FRIDGE
+		for y: float in [0.335, 0.4575, 0.7175, 0.9875]:
+			var point := f * Vector3(0.154, y, 0.30)
+			var hit := World.ray(point + Vector3.UP * 0.03, point - Vector3.UP * 0.03, World.L_FURNITURE)
+			expect(not hit.is_empty() and point.distance_to(hit.position) < 0.001 if open else hit.is_empty(), "fridge support at %.4f m follows door" % y)
 
 
 ## Check the two scheduled lights and the brightness sent to their meshes
@@ -852,6 +960,25 @@ func _check_vines() -> void:
 
 func _check_surfaces(views: PackedStringArray) -> void:
 	_check_landings(views)
+	if views.has("bathstep"):
+		for key: StringName in World.house.doors:
+			var door: Door = World.house.doors[key]
+			var o: Dictionary = Plan.OPENINGS[key]
+			var f := Shell.frame(o)
+			var a: StringName = Plan.FLOORS.get(Plan.room_at(f * Vector3(0, 0, 0.3)), &"oak_floor")
+			var b: StringName = Plan.FLOORS.get(Plan.room_at(f * Vector3(0, 0, -0.3)), &"oak_floor")
+			var sill := 0.018 if Shell.is_outer(o) else 0.010 if a != b else 0.0
+			expect(is_equal_approx(door.sill, sill) and is_equal_approx(door.wide, Shell.width(o) - 0.058), "%s retains its threshold and swing width" % key)
+	if views.has("rainstand"):
+		_landing(Vector3(2.18, 0.025, 3.22), "umbrella inside the crock")
+	if views.has("tvfront"):
+		var tv: Transform3D = load("res://src/house/rooms/living.gd").place(&"tv")
+		_landing(tv * Vector3(0.44, 0.5, 0), "media cabinet")
+		_landing(tv * Vector3(0, 0.3445, 0), "centre shelf")
+		for x: float in [-0.755, 0.755]:
+			_landing(tv * Vector3(x, 0.773, -0.02), "speaker")
+		var screen := World.house.get_node("Living/TvScreen") as MeshInstance3D
+		expect(screen.is_in_group("tv_screen") and screen.global_position.is_equal_approx(tv * Vector3(0, 0.928, -0.0555)), "the active TV screen stays seated in its bezel")
 	if views.has("vines"): _check_vines()
 	if views.has("casementlock"):
 		for key: StringName in Plan.OPENINGS:
@@ -1034,6 +1161,9 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 		expect(not _casts(cells, at * Vector3(0.11, 0.11, 0.50), at * Vector3(0.11, 0.11, 0.01)), "light passes under the washstand")
 	if room == "Living":
 		var living: Script = load("res://src/house/rooms/living.gd")
+		var tv: Transform3D = living.place(&"tv")
+		expect(_casts(cells, tv * Vector3(0.4, 0.98, 0.11), tv * Vector3(0.4, 0.98, -0.12)), "the TV shades the wall")
+		expect(not _casts(cells, tv * Vector3(0.4, 0.105, 0.22), tv * Vector3(0.4, 0.105, -0.22)), "light travels under the media cabinet")
 		for id: StringName in [&"sofa", &"armchair"]:
 			var frame: Transform3D = living.place(id)
 			expect(_casts(cells, frame * Vector3(0.045, 0.56, -0.11), frame * Vector3(0.045, 0.40, -0.11)), "%s seat casts a shadow" % id)
@@ -1063,6 +1193,10 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 		var radio := KitchenPlaces.SHELF * Vector3(0.24, KitchenPlaces.BOARDS[3] + 0.083, 0.15)
 		expect(_casts(cells, radio + Vector3.BACK * 0.11, radio), "the radio cabinet casts a shadow")
 	elif room == "Hall":
+		expect(_casts(cells, Vector3(2.18, 0.23, 3.22), Vector3(2.02, 0.23, 3.22)), "the crock wall casts a shadow")
+		expect(not _casts(cells, Vector3(2.18, 0.46, 3.22), Vector3(2.18, 0.04, 3.22)), "the crock rim stays open")
+		expect(_casts(cells, Vector3(2.26, 1.49, 3.72), Vector3(2.36, 1.49, 3.72)), "the key board shades the wall")
+		expect(not _casts(cells, HallParts.CHEST * Vector3(0.215, 1.4, 0.06), HallParts.CHEST * Vector3(0.215, 1.4, -0.04)), "light passes between the prints")
 		var console := HallParts.CONSOLE
 		expect(_casts(cells, console * Vector3(0.12, 0.83, 0.21), console * Vector3(0.12, 0.74, 0.21)), "console top casts a shadow")
 		expect(not _casts(cells, console * Vector3(0.12, 0.40, 0.32), console * Vector3(0.12, 0.40, 0.02)), "space above the shelf stays open")
@@ -1075,6 +1209,14 @@ func _check_shadows(room: String, cells: Array[MeshInstance3D]) -> void:
 ## Count the actual room cells after the static meshes have been batched.
 ## Each triangle is counted once here, before culling and the lamps' passes.
 func _geometry() -> void:
+	var door: Door = World.house.doors[&"front"]
+	var leaf: Array[MeshInstance3D] = [door.get_node("Leaf") as MeshInstance3D]
+	for x: float in [0.27, door.wide - 0.27]:
+		var lower := door.to_global(Vector3(x, 0.50, 0))
+		var upper := door.to_global(Vector3(x, 1.15, 0))
+		var through := door.global_basis.z * 0.08
+		expect(_casts(leaf, lower - through, lower + through), "front door panel blocks light")
+		expect(not _casts(leaf, upper - through, upper + through), "glazing bead leaves the pane clear")
 	var garden := World.house.garden as Garden
 	var seed := garden.get_node("Feeder/Shade") as MeshInstance3D
 	var feeder: Array[MeshInstance3D] = [seed]
@@ -1087,7 +1229,8 @@ func _geometry() -> void:
 	var bulb := (World.light.lamps[&"street"].light as SpotLight3D).global_position
 	expect(_casts(lamp, bulb, bulb + Vector3.UP * 0.56), "the hood shields the top of the lantern")
 	expect(not _casts(lamp, bulb, Vector3(-2.6, 0.0, 3.0)), "the street light can reach the house")
-	for path in ["Living/WallClock/Face", "Living/WallShelf", "Living/Pictures", "Kitchen/Counters/OnTheCupboards"]:
+	for path in ["Living/WallClock/Face", "Living/WallShelf", "Living/Pictures", "Kitchen/Counters/OnTheCupboards",
+			"Casings", "Living/TelevisionCabinet", "Hall/Walls/KeyBoard", "Kitchen/Fridge/FridgeDoorInside", "Kitchen/Fridge/FreezerDoorInside"]:
 		var model := World.house.get_node(path) as MeshInstance3D
 		var count := 0
 		for i in model.mesh.get_surface_count():
@@ -1108,6 +1251,10 @@ func _geometry() -> void:
 	print("GEOMETRY Shell static shadow cells %d triangles %d" % [shell.size(), triangles])
 	for key: StringName in Plan.OPENINGS:
 		var o: Dictionary = Plan.OPENINGS[key]
+		if o.kind in ["arch", "door", "front"]:
+			var passage := Shell.frame(o)
+			for height_at: float in [0.16, 1.85]:
+				expect(not _casts(shell, passage * Vector3(0, height_at, -0.22), passage * Vector3(0, height_at, 0.22)), "light clears the %s casing at %.2f m" % [key, height_at])
 		if o.kind != "window": continue
 		var opening := Shell.frame(o)
 		var height: float = lerpf(o.sill, o.head, 0.22)

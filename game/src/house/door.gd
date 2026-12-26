@@ -67,12 +67,16 @@ func _leaf(o: Dictionary) -> void:
 	k.frame = Transform3D(Basis.IDENTITY, Vector3(0, GAP, zc))
 	var st := 0.108                           # width of the upright boards
 	var rails := [[0.0, 0.215], [0.80, 0.965], [h - 0.112, h]]       # bottom, lock and top rail
-	for x: float in [st * 0.5, w - st * 0.5]: k.box(Vector3(st, h, THICK), Vector3(x, h * 0.5, 0), paint, 0.002)
-	for r: Array in rails: k.box(Vector3(w - st * 2.0 + 0.004, r[1] - r[0], THICK - 0.0008), Vector3(w * 0.5, (r[0] + r[1]) * 0.5, 0), paint, 0.0015)
+	for x: float in [st * 0.5, w - st * 0.5]: k.box(Vector3(st, h, THICK), Vector3(x, h * 0.5, 0), paint, 0.0 if front else 0.002)
+	# On the outside door, meet the stiles flush. Even a submillimetre
+	# step there catches the bright sky along the whole vertical edge.
+	var overlap := 0.0 if front else 0.004
+	var depth := THICK if front else THICK - 0.0008
+	for r: Array in rails: k.box(Vector3(w - st * 2.0 + overlap, r[1] - r[0], depth), Vector3(w * 0.5, (r[0] + r[1]) * 0.5, 0), paint, 0.0 if front else 0.0015)
 	for i in 2:
 		var y0: float = rails[i][1]
 		var y1: float = rails[i + 1][0]
-		k.box(Vector3(0.095, y1 - y0 + 0.004, THICK - 0.0008), Vector3(w * 0.5, (y0 + y1) * 0.5, 0), paint, 0.0015)
+		k.box(Vector3(0.095, y1 - y0 + overlap, depth), Vector3(w * 0.5, (y0 + y1) * 0.5, 0), paint, 0.0 if front else 0.0015)
 		for s: float in [-1.0, 1.0]:
 			var pw := (w - st * 2.0 - 0.095) * 0.5
 			var c := Vector3(w * 0.5 + s * (0.0475 + pw * 0.5), (y0 + y1) * 0.5, 0)
@@ -80,14 +84,21 @@ func _leaf(o: Dictionary) -> void:
 			if glass: _panes(k, c, Vector2(pw, y1 - y0), paint)
 			else:
 				k.box(Vector3(pw + 0.01, y1 - y0 + 0.01, 0.014), c, paint, 0.0)
-				k.extrude(Kit.round_rect(pw - 0.062, y1 - y0 - 0.062, 0.0), 0.024, c, paint, 0.0055)      # raised middle of the panel
+				k.extrude(Kit.round_rect(pw - 0.062, y1 - y0 - 0.062, 0.0), 0.024, c, paint, 0.009 if front else 0.0055)      # raised middle of the panel
 			for z: float in [-1.0, 1.0]:      # moulding between frame and panel
 				var q := Vector3(pw * 0.5, (y1 - y0) * 0.5, 0)
 				var ring := []
 				for e: Vector2 in ([Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, -1)] if z > 0.0 else [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1), Vector2(1, -1)]): ring.append(c + Vector3(e.x * q.x, e.y * q.y, 0))
-				k.trim([[0.018, 0.007], [0.012, 0.0125], [0.004, 0.0165], [0.0, 0.0192]], ring, Vector3(0, 0, z), paint, true, 0.0015)
+				if front:
+					# The glazing bead returns to the pane and beds into the
+					# bevel on the rail. A butt joint here lets daylight through.
+					k.trim([[0.024 if glass else 0.021, 0.0 if glass else 0.005],
+							[0.015, 0.011], [0.012, 0.0115], [0.006, 0.0165],
+							[0.0025, 0.0205], [-0.001, 0.0209], [-0.005, 0.018]], ring, Vector3(0, 0, z), paint, true, 0.0008)
+				else:
+					k.trim([[0.018, 0.007], [0.012, 0.0125], [0.004, 0.0165], [0.0, 0.0192]], ring, Vector3(0, 0, z), paint, true, 0.0015)
 	_handles(k, w - 0.058, 0.955, brass, front)
-	if front: k.box(Vector3(0.27, 0.052, 0.008), Vector3(w * 0.5, 0.885, -THICK * 0.5 * _side), brass, 0.003)
+	if front: _letter_plate(k, w * 0.5, brass)
 	# hinges: a brass barrel at the edge and a leaf on the door
 	for y: float in [0.22, h * 0.5 + 0.1, h - 0.22]:
 		k.cylinder(0.0065, 0.085, Vector3(-0.004, y - 0.0425, -(zc + 0.004 * _side) * 1.0 - 0.002 * _side), brass, 0.001)
@@ -106,6 +117,23 @@ func _leaf(o: Dictionary) -> void:
 	add_child(b)
 
 
+## The flap and the draught cover travel with the door.
+func _letter_plate(k: Kit, x: float, brass: Material) -> void:
+	for s: float in [-1.0, 1.0]:
+		var face := Kit.put(x, 0.885, THICK * 0.5 * s, 180.0 if s < 0.0 else 0.0)
+		k.extrude(Kit.round_rect(0.274, 0.064, 0.008, 4), 0.006, face * Kit.put(0, 0, 0.0015), brass, 0.0018)
+		k.tint = Color("402c20")
+		k.extrude(Kit.round_rect(0.231, 0.040, 0.004, 3), 0.0015, face * Kit.put(0, -0.002, 0.0047), brass, 0.0)
+		k.tint = Color.WHITE
+		k.extrude(Kit.round_rect(0.226, 0.036, 0.003, 3), 0.0035, face * Kit.put(0, -0.001, 0.0064, 0, -2), brass, 0.001)
+		for j: float in [-1.0, 1.0]:
+			k.tube([Vector3(j * 0.066, 0.018, 0.007), Vector3(j * 0.099, 0.018, 0.007)], 0.0036, face, brass, false, 1, 10)
+			k.sphere(Vector3(0.0035, 0.0035, 0.0016), face * Kit.put(j * 0.126, 0, 0.0045), brass, 10)
+			k.tint = Color("382823")
+			k.box(Vector3(0.0054, 0.0008, 0.00045), face * Kit.put(j * 0.126, 0, 0.0059, 0, 0, j * 37), brass, 0.0)
+			k.tint = Color.WHITE
+
+
 ## Small window lights of the front door.
 func _panes(k: Kit, c: Vector3, size: Vector2, paint: Material) -> void:
 	for y: float in [-1.0 / 6.0, 1.0 / 6.0]: k.box(Vector3(size.x, 0.022, 0.026), c + Vector3(0, y * size.y, 0), paint, 0.002)
@@ -121,7 +149,21 @@ func _handles(k: Kit, x: float, y: float, mat: Material, front: bool) -> void:
 		k.tube(p, [0.0085, 0.0085, 0.0088, 0.0082, 0.0066], Kit.HERE, mat, true, 2)
 		var low := y - 0.075
 		k.lathe([[0.0, 0.0], [0.0145, 0.0], [0.0145, 0.003], [0.0, 0.0045]], Transform3D(Basis(Vector3.RIGHT, PI * 0.5 * s), Vector3(x, low, z)), mat, 0.0008)
-		if front: k.cylinder(0.024, 0.014, Transform3D(Basis(Vector3.RIGHT, PI * 0.5 * s), Vector3(x, y + 0.16, z)), mat, 0.002)
+		if front:
+			var face := Kit.put(x, y + 0.16, z, 180.0 if s < 0.0 else 0.0)
+			k.lathe([[0.024, -0.001], [0.024, 0.005], [0.022, 0.007], [0.020, 0.007],
+					[0.016, 0.012], [0.014, 0.013], [0.0, 0.013]], face * Kit.put(0, 0, 0, 0, 90), mat, 0.0006, 24)
+			k.tint = Color("4f4134")
+			k.lathe([[0.011, 0.012], [0.011, 0.0134], [0, 0.0134]], face * Kit.put(0, 0, 0, 0, 90), mat, 0.0, 20)
+			k.tint = Color.WHITE
+			k.lathe([[0.010, 0.013], [0.010, 0.014], [0.009, 0.015], [0, 0.015]], face * Kit.put(0, 0, 0, 0, 90), mat, 0.0, 20)
+			if s == _side:
+				k.tint = Color("251b14")
+				k.extrude([[-0.002, 0.007], [0.001, 0.007], [0.001, 0.002], [0.003, 0.001],
+						[0.001, -0.001], [0.001, -0.007], [-0.002, -0.007]], 0.0005, face * Kit.put(0, 0, 0.015), mat, 0.0)
+				k.tint = Color.WHITE
+			else:
+				k.extrude(Kit.round_rect(0.036, 0.009, 0.004, 4), 0.013, face * Kit.put(0, 0, 0.021), mat, 0.0024)
 
 
 # =====================================================================  motion
