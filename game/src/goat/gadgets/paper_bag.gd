@@ -175,6 +175,7 @@ func _look_at_clock() -> void:
 	if t < 0 or brought >= t: return
 	if stage != &"counter": _shopping()
 	if stage != &"counter" or World.clock.hour < HOURS[t % 2]: return
+	if RobotVac.now and RobotVac.now.state == RobotVac.RAGE: return          # nobody carries the shopping past red eyes
 	var r := World.human as Human
 	if r and r.mind and r.mind.has_day and r.mind.reached.get(r.mind.row, false) and not r.motion.face.asleep and not (r.mind.scene and r.mind.scene.id in HumanMind.FIRM): r.mind.want(&"drop_bag", HumanMind.REACT, bag, 4.0)          # the bowl of the cat comes first, and nobody turns round on the way to breakfast
 
