@@ -123,6 +123,7 @@ const MORE := {
 	"replay": {"films": [FILM], "next": 0, "shown": 0, "cams": [[0.0]]},
 	"visits": {"visits": {"*": 0}, "last": {"*": 0}, "hairs": 0},
 	"ghosts": {"best": 0, "lives": 0, "known": {"*": 0}},
+	"rival": {"day": 0, "won": false, "wins": 0, "losses": 0, "truces": 0, "sung": 0},
 	"visitor": {"night": 0, "date": "", "visits": 0, "due": false, "prints": [[0.0]], "presents": [[0.0]],
 		"gift": {"gift": ["", 0.0, 0.0, 0.0], "cap": [0.0]}},
 	"gadgets": {

@@ -1,9 +1,9 @@
 extends Bench
-## G12: the other cat. Every part stands on its own, so they run side by side on the second computer:
+## G12: the other cat: Maple behind the glass. Every part stands on its own, so they run side by side on the second computer:
 ##   WITH="src/goat/rival src/goat/boot.gd shaders/goat tests/t_rival.gd" bash tools/hp.sh <<< "x1 200 --auto=t_rival --mods=core,gen,house,props,cat,human,sim,goat --mind --only=body"
-## --only=body,path,sills,duel,choir,robin,night,save,cost          --only=film draws sheets to look at (WIN=1)
+## --only=body,path,sills,duel,peace,choir,robin,night,save,cost          --only=film,play,song draws sheets to look at (WIN=1). cost needs this computer and QUIET=1
 
-const ALL := "body,path"
+const ALL := "body,path,sills,race,duel,peace,choir,robin,night,save"
 
 var cat: Cat
 var bot: CatBot
@@ -12,6 +12,12 @@ var clock := 0.0
 var tricks: Array[StringName] = []
 var said: Array[String] = []
 var guest := false               ## it plays inside of a bench that stays open
+
+
+class Last extends Node:
+	var each: Callable
+	func _init() -> void: process_priority = 1000
+	func _process(_dt: float) -> void: each.call()
 
 
 func _ready() -> void: if not guest: super()
@@ -54,31 +60,26 @@ func duration(seconds: float) -> void:
 
 # =====================================================================  the second body
 
-const LAWN := Vector3(-1.2, 0.0, 7.2)
+const LAWN := Vector3(-0.4, 0.0, 7.4)
 
-static func snow(x: float, z: float) -> float: return Garden.height(x, z) - 0.03
+
+func maple() -> SecondCat:
+	var c := GardenRivals.make(World.stage, 0, Vector3(LAWN.x, RivalWay.snow(LAWN.x, LAWN.z), LAWN.z))
+	c.ground = RivalWay.floor_at
+	return c
 
 
 ## It is there, it moves by itself, it is a stranger to all rules of the game, and it can be switched off.
 func _body() -> void:
 	var before := World.cat
-	var c := SecondCat.make(World.stage, &"rival")
+	var c := maple()
 	await wait(3)
+	var first: CatBody = cat.get_meta("body")
 	expect(World.cat == before and c.cat != before, "the cat of the player is still the cat of the game")
-	expect(c.body.skel.get_bone_count() == CatBodyBones.ORDER.size(), "it has %d bones" % c.body.skel.get_bone_count())
-	expect(not c.body.collar, "nobody owns it: no collar")
-	if World.house: c.ground = snow
-	c.put(Vector3(LAWN.x, snow(LAWN.x, LAWN.z) if World.house else 0.0, LAWN.z), 0.0)
+	expect(c.body.skel.get_bone_count() == CatBodyBones.ORDER.size() and not c.body.collar, "it has %d bones and no collar" % c.body.skel.get_bone_count())
+	var red: Color = c.body.coat.material_override.get_shader_parameter("fur_color")
+	expect(c.body.coat.mesh == first.coat.mesh and red.r > red.b * 2.0 and red != first.coat.material_override.get_shader_parameter("fur_color"), "it is orange and shares the meshes of Smokey")
 	await duration(0.3)
-	# its layers are really fewer, not only hidden by the shader
-	var fat: Array = RivalMake.meshes().get("coat", [])
-	if not fat.is_empty():
-		var mine: int = (c.body.coat.mesh as ArrayMesh).surface_get_array_len(0)
-		var first: CatBody = cat.get_meta("body")
-		expect(fat[2] == 8 and mine == int(fat[1]) * 8, "eight layers of fur: %d points, the coat of Smokey has %d" % [mine, (first.coat.mesh as ArrayMesh).surface_get_array_len(0)])
-		var a := c.body.skin.mesh.get_aabb()
-		var b := first.skin.mesh.get_aabb()
-		expect(a.size.x > b.size.x * 1.15 and a.size.x < b.size.x * 1.6, "it is fat: %.0f mm wide, Smokey is %.0f" % [a.size.x * 1000.0 * c.big, b.size.x * 1000.0])
 	# nothing of the game knows it
 	expect(c.cat.collision_layer == 0 and c.cat.collision_mask == 0 and not c.cat.is_physics_processing() and not c.cat.is_processing_unhandled_input(), "no body in the physics, no keys")
 	var meows := [0]
@@ -112,17 +113,14 @@ func _body() -> void:
 	await duration(0.3)
 	expect(not c.is_visible_in_tree() and not c.motion.can_process() and not c.body.can_process() and not c.can_process(), "switched off it is not drawn and has no script")
 	expect(c.body.skel.get_bone_pose_rotation(c.body.skel.find_bone("head")) == bones, "and does not move")
-	c.release()
-	var d := SecondCat.make(World.stage, &"rival")
-	expect(d == c and d.is_visible_in_tree(), "the next one that is asked for is the same, out of the pool")
-	d.release()
+	c.queue_free()
 	await _copy()
 
 
 ## A copy of Smokey, for the spare lives and the mirror.
 func _copy() -> void:
 	var first: CatBody = cat.get_meta("body")
-	bot.put(Vector3(-3.0, 0.0, 2.6), 0.4)
+	cat.teleport(Vector3(-3.0, 0.0, 2.6), 0.4)
 	cat.acts.rest = &"sit"
 	await duration(1.2)
 	var t0 := Time.get_ticks_usec()
@@ -166,13 +164,13 @@ func _copy() -> void:
 	c.apply_pose(SecondCat.snapshot(first))
 	c.release()
 	var d := SecondCat.make(World.stage, &"smokey", 1 << 15)
-	expect(d == c and not d.is_puppet and d.motion.can_process(), "a puppet out of the pool moves by itself again")
+	expect(d == c and not d.is_puppet and d.motion.can_process(), "the next one that is asked for comes out of the pool, and it moves by itself again")
 	d.release()
 
 
 # =====================================================================  round the house
 
-## The lane touches nothing, and the cat really gets from window to window, on the snow and with paws that hold.
+## The lane touches nothing, and the cat really gets from window to window, over the fences, on the snow and with paws that hold. Also when nobody looks.
 func _path() -> void:
 	var things: Array = []                             # [place, radius]
 	var bushes := (World.house.garden.get_node("Bushes") as MultiMeshInstance3D).multimesh
@@ -182,101 +180,680 @@ func _path() -> void:
 	for t: Array in Garden.BARE_SPOTS: things.append([Vector2(t[0].x, t[0].z), 0.24 * float(t[2])])
 	things.append([Vector2(Garden.FEEDER.x, Garden.FEEDER.z), 0.25])
 	var walls := Plan.BOUNDS.grow(Plan.OUTER)
-	var deck := Rect2(Porch.X0, Porch.Z0, Porch.X1 - Porch.X0, Porch.Z1 - Porch.Z0)
+	var deck := Rect2(Porch.X0, Porch.Z0, Porch.X1 - Porch.X0 + 1.25, Porch.Z1 - Porch.Z0)          # with the ramp
+	var step := Rect2(0.6, 5.3, 1.6, 1.7)
 	var ways := {}
 	for a in RivalWay.WINDOWS:
 		ways["fence to %s" % a] = RivalWay.from_fence(a)
 		for b in RivalWay.WINDOWS: if a != b: ways["%s to %s" % [a, b]] = RivalWay.between(a, b)
 	var tight := INF
 	var where := ""
+	var longest := 0.0
 	for n: String in ways:
-		var w: Array[Vector3] = ways[n]
+		var w: Array[Dictionary] = ways[n]
+		longest = maxf(longest, RivalWay.length(w))
 		for i in range(1, w.size()):
+			if w[i].hop: continue
 			for k in 21:
-				var q := w[i - 1].lerp(w[i], k / 20.0)
+				var q := (w[i - 1].to as Vector3).lerp(w[i].to, k / 20.0)
 				var p := Vector2(q.x, q.z)
 				var room := INF
 				for t: Array in things: room = minf(room, p.distance_to(t[0]) - float(t[1]))
-				if walls.has_point(p) or deck.has_point(p): room = -1.0
+				if walls.has_point(p) or deck.has_point(p) or step.has_point(p) or absf(p.y - Porch.Z0) < 0.12: room = -1.0
 				if room < tight:
 					tight = room
 					where = "%s at %.1f, %.1f" % [n, p.x, p.y]
-	expect(tight > 0.12, "%d ways are free: the narrowest place leaves %.2f m (%s)" % [ways.size(), tight, where])
-	# one of them on foot
-	var c := SecondCat.make(World.stage, &"rival")
-	c.ground = RivalWay.snow
-	var way := RivalWay.between(&"living_south", &"bedroom_south")
-	c.put(way[0], PI)
-	var done := [false]
-	c.arrived.connect(func() -> void: done[0] = true)
-	c.go(way, 1.6)
-	var t0 := clock
-	var off := 0.0
-	var slip := 0.0
-	var was := {}
-	while not done[0] and clock - t0 < 20.0:
-		await get_tree().process_frame
-		off = maxf(off, absf(c.at.y - RivalWay.snow(c.at.x, c.at.z)))
-		for i in 4:
-			var p := c.motion.paws.at[i]
-			if c.motion.paws.state[i] == CatMotionPaws.DOWN and was.has(i): slip = maxf(slip, p.distance_to(was[i]))
-			if c.motion.paws.state[i] == CatMotionPaws.DOWN: was[i] = p
-			else: was.erase(i)
-	expect(done[0] and c.at.distance_to(way[-1]) < 0.12, "it walks %.1f m from the living room to the bedroom in %.1f s" % [RivalWay.length(way), clock - t0])
-	expect(off < 0.06, "on the snow all the way, at most %.0f mm above or below" % (off * 1000.0))
-	expect(slip < 0.012, "no paw slides: %.1f mm" % (slip * 1000.0))
-	# up to the window
-	var spot := RivalWay.spot(&"bedroom_south")
+	expect(tight > 0.12, "%d ways are free, the longest has %.0f m. The narrowest place leaves %.2f m (%s)" % [ways.size(), longest, tight, where])
+	var m := WindowCat.new()
+	World.stage.add_child(m)
+	expect(not m.is_here() and not m.c.is_visible_in_tree() and not m.can_process() or not m.is_processing(), "nobody is there, and there is no script")
+	# seen from the garden: every step is a real one
+	look(Vector3(0.0, 3.0, 13.0), Vector3(0, 0, 5.0))
+	var came := [&""]
+	m.there.connect(func(w: StringName) -> void: came[0] = w)
+	for way: Array in [[&"", &"living_south", 9.0], [&"living_south", &"bedroom_south", 7.0], [&"bedroom_south", &"office_east", 8.0], [&"office_east", &"kitchen_west", 10.0], [&"kitchen_west", &"living_west", 6.0], [&"living_west", &"living_south", 8.0]]:
+		came[0] = &""
+		if way[0] == &"": m.come(way[1], way[2])
+		else: m.run(way[1], way[2])
+		var t0 := clock
+		var off := 0.0
+		var slips := 0
+		var steps := 0
+		var was := {}
+		var cost := 0
+		var n := 0
+		while came[0] == &"" and clock - t0 < 25.0:
+			await get_tree().process_frame
+			if m.c.cat.mode == Cat.Mode.GROUND: off = maxf(off, absf(m.c.at.y - RivalWay.floor_at(m.c.at.x, m.c.at.z)))
+			cost += m.cost_usec + m.c.cost_usec
+			n += 1
+			for i in 4:
+				var p := m.c.motion.paws.at[i]
+				if m.c.motion.paws.state[i] == CatMotionPaws.DOWN and was.has(i):
+					steps += 1
+					if p.distance_to(was[i]) > 0.012: slips += 1
+				if m.c.motion.paws.state[i] == CatMotionPaws.DOWN: was[i] = p
+				else: was.erase(i)
+		var spot := RivalWay.spot(way[1])
+		var took := clock - t0
+		expect(came[0] == way[1] and m.at().distance_to(spot.origin) < 0.02 and absf(took - float(way[2])) < 3.0, "it comes to %s in %.1f s instead of %.1f, %.2f m high (walks at most %.0f mm above the snow, %d of %d steps slide, %d usec)" % [way[1], took, way[2], spot.origin.y - RivalWay.foot(way[1]).y, off * 1000.0, slips, steps, cost / maxi(n, 1)])
+		await duration(0.8)
+		expect(m.c.motion.title == &"sit" and absf(angle_difference(m.c.yaw, spot.basis.get_euler().y)) < 0.3, "and sits there with its face to the room")
+	var gap := 0.0
+	for i in range(1, mini(m.tracks.count, SnowTracks.MOST)): gap = maxf(gap, m.tracks.multimesh.get_instance_transform(i).origin.distance_to(m.tracks.multimesh.get_instance_transform(i - 1).origin))
+	expect(m.tracks.count > 100 and gap < 2.2, "%d prints lead round the house, with no gap wider than a jump (%.2f m)" % [m.tracks.count, gap])
+	# it falls off, and goes home
 	var up := [false]
-	c.landed.connect(func(_p: Vector3) -> void: up[0] = true)
-	c.jump_to(spot.origin)
-	c.ground = func(_x: float, _z: float) -> float: return spot.origin.y
-	expect(await until(func() -> bool: return up[0], 3.0) and c.at.distance_to(spot.origin) < 0.01, "and jumps up to the window, %.2f m" % (spot.origin.y - way[-1].y))
-	c.act(&"sit")
+	m.up_again.connect(func() -> void: up[0] = true)
+	m.tumble(true)
+	expect(await until(func() -> bool: return up[0], 5.0) and m.at().distance_to(RivalWay.foot(&"living_south")) < 0.1, "thrown off it lies in the snow and gets up")
+	var home := [false]
+	m.gone.connect(func() -> void: home[0] = true)
+	m.leave(7.0)
+	expect(await until(func() -> bool: return home[0], 14.0) and not m.is_here() and not m.is_processing() and not m.c.can_process(), "then it goes home over the fence, and everything sleeps")
+	# from inside, where nobody sees it: no body works, and it is as punctual
+	look(Vector3(1.6, 1.0, -3.6), Vector3(1.6, 0.8, 0.0))
+	came[0] = &""
+	m.come(&"living_south", 6.0)
+	var t1 := clock
+	var ran := 0
+	while came[0] == &"" and clock - t1 < 12.0:
+		await get_tree().process_frame
+		if m.c.can_process(): ran += 1
+	expect(came[0] == &"living_south" and absf(clock - t1 - 6.0) < 0.3 and ran == 0, "from the bathroom nobody sees it: it comes after %.1f s, and its body has worked in %d pictures" % [clock - t1, ran])
+	game_view()
+	m.queue_free()
+
+
+# =====================================================================  the five windows from inside
+
+## Smokey gets up to each sill with its own jumps, the game knows that it is there, and Maple is in the picture of the player: beside Smokey, not behind the post.
+const FLOOR := {&"living_south": Vector3(-1.0, 0, 3.6), &"bedroom_south": Vector3(4.9, 0, 4.1), &"office_east": Vector3(5.5, 0, -2.5), &"kitchen_west": Vector3(-6.2, 0, -1.75), &"living_west": Vector3(-5.5, 0, 0.7)}
+
+func _up(w: StringName) -> int:
+	cat.teleport(FLOOR[w], RivalWay.spot(w).basis.get_euler().y + PI)
+	await bot.ticks(20)
+	var sill := RivalWay.before(w, -0.03, float(Plan.OPENINGS[w].sill) + 0.03)
+	for n in 5:
+		if RivalWay.is_at(w, cat.global_position): return n
+		await bot.look_at(sill + Vector3.UP * 0.03)
+		await bot.jump(3.0)
+		await bot.ticks(10)
+	return -1
+
+
+func _sills() -> void:
+	var d := WindowDuel.now
+	if not expect(d != null and not d.is_on() and not d.is_physics_processing(), "the duel is registered and sleeps"): return
+	game_view()
+	for w in RivalWay.WINDOWS:
+		var jumps := await _up(w)
+		expect(jumps >= 0, "%s: up on the sill with %d jumps (%s)" % [w, jumps, cat.global_position.snappedf(0.01)])
+		if jumps < 0: cat.teleport(RivalWay.before(w, -0.03, float(Plan.OPENINGS[w].sill) + 0.03), RivalWay.spot(w).basis.get_euler().y + PI)
+		d.maple.come(w, 5.0)
+		var end := clock + 14.0
+		while not d.maple.is_settled() and clock < end:
+			d.maple.sit_beside(cat)
+			await get_tree().physics_frame
+		await bot.look(RivalWay.spot(w).basis.get_euler().y + PI, CatCamera.RESTING)
+		for i in 90:
+			d.maple.sit_beside(cat)
+			await get_tree().physics_frame
+		await until(func() -> bool: return d.maple.is_settled(), 3.0)
+		await duration(0.6)
+		# from the eye of the player to its face there is only glass, and Smokey is not in the way
+		var eye := World.cam.global_position
+		var face: Vector3 = d.maple.c.motion.head_at() * d.maple.c.big
+		var hit := cat.ray(eye, face, World.SOLID)
+		var free: bool = hit.is_empty() or String(hit.collider.name).begins_with("Glass")
+		var a := (face - eye).normalized()
+		var worst := INF
+		for p: Vector3 in (World.cam as CatCamera).places(): worst = minf(worst, rad_to_deg(a.angle_to((p - eye).normalized())))
+		expect(free and d.maple.shown, "     the player sees its face through the glass (%s)" % ("free" if free else String(hit.collider.name)))
+		expect(worst > 2.5 or eye.distance_to(face) < 0.9, "     and Smokey does not hide it: %.1f degrees beside, seat %.2f" % [worst, d.maple.seat])
+		var nose := RivalWay.local(w, d.maple.c.nose())
+		expect(nose.z < -0.17, "     its nose stays outside: %.0f mm before the pane" % ((-0.165 - nose.z) * 1000.0))
+		if World.args.has("film"): await snap("rival_eye_%s" % w)
+		d.maple.vanish()
+
+
+# =====================================================================  the duel
+
+func _sit_at(w: StringName) -> void:
+	cat.teleport(RivalWay.before(w, -0.03, float(Plan.OPENINGS[w].sill) + 0.03), RivalWay.spot(w).basis.get_euler().y + PI)
+	await bot.ticks(12)
+
+
+## Plays a contest with the keys, as somebody who looks at the cat and not at the numbers: 0.3 s after something begins, the key is down. good: false makes the wrong thing.
+func _fight(d: WindowDuel, good := true, seconds := 40.0) -> void:
+	hold("stalk")
+	var act := -1
+	var since := 0.0
+	var end := clock + seconds
+	var done := false
+	while d.phase == WindowDuel.CONTEST and clock < end:
+		if d.stare.act != act or d.stare._a < since:
+			act = d.stare.act
+			done = false
+		since = d.stare._a
+		if not done and since > (0.30 if act != StareDown.SLAP else d.stare._tell - 0.12) and act != StareDown.STARE:
+			done = true
+			if good: press("paw" if act in [StareDown.SLAP, StareDown.BLINK] else "meow", 0.07)
+		await get_tree().physics_frame
+	release("stalk")
+
+
+func _phase(d: WindowDuel, what: int, seconds: float) -> bool: return await until(func() -> bool: return d.phase == what, seconds)
+
+
+## Three meows, a contest that is won with the keys, two windows where Smokey is first: the house is mine.
+func _duel() -> void:
+	var d := WindowDuel.now
+	game_view()
+	World.clock.set_time(11.0)
+	d.unpack({})
+	await _sit_at(&"living_south")
+	for i in 3:
+		await press("meow", 0.05)
+		await duration(0.5)
+	human.mind.has_day = false
+	expect(await _phase(d, WindowDuel.COMES, 4.0) and d.maple.window == &"living_south", "three meows at the window call it")
+	var t := clock
+	expect(await _phase(d, WindowDuel.WAITS, 12.0), "it comes through the snow in %.1f s" % (clock - t))
+	d._robin = true                                     # Robin has a part of its own
+	expect(await _phase(d, WindowDuel.CONTEST, 5.0), "nose to nose it begins")
+	var t0 := clock
+	var cost := 0
+	var worst := 0
+	var before := d.stare.hers
+	await duration(0.5)
+	expect(d.stare.hers >= before - 0.001, "it does not lose its nerve because somebody is there")
+	await _fight(d)
+	expect(d.mine == 1 and d.theirs == 0, "stare, slap and hiss at the right time win the window in %.1f s, %d high fives" % [clock - t0, d.stare.fives])
+	expect(clock - t0 > 5.0 and clock - t0 < 30.0, "that is not over at once, and not endless")
+	expect(cat.attention == null and cat.wanted_look("puff") < 0.0, "Smokey has its own face back")
+	expect(RivalWay.is_at(&"living_south", cat.global_position), "and is still on the sill, nobody has pounced at the pane")
+	# the race: Smokey is first
+	for w: StringName in [&"bedroom_south", &"office_east"]:
+		if not expect(await until(func() -> bool: return d.maple.doing == WindowCat.RUNS and d.maple.window == w, 6.0), "it runs to %s" % w): return
+		var had := d.mine
+		await _sit_at(w)
+		var t1 := clock
+		while d.mine == had and clock - t1 < 16.0:
+			cost += d.cost_usec + d.maple.cost_usec + (d.maple.c.cost_usec if d.maple.shown else 0)
+			worst = maxi(worst, d.cost_usec + d.maple.cost_usec)
+			await get_tree().process_frame
+		expect(d.mine == had + 1, "Smokey sits there first, after %.1f s it comes and gets a fright" % (clock - t1))
+		expect(await until(func() -> bool: return d.maple.doing in [WindowCat.FALLEN, WindowCat.LEAVES], 2.0), "it falls into the snow")
+	expect(d.wins == 1 and tricks.count(&"duel") == 1 and d.won and d.day == World.clock.day, "three windows: the house is mine, and it counts once")
+	expect(await _phase(d, WindowDuel.NONE, 25.0) and not d.maple.is_here() and not d.is_physics_processing() and not d.maple.is_processing(), "it goes home, and everything sleeps")
+	await _sit_at(&"living_south")
+	for i in 3:
+		await press("meow", 0.05)
+		await duration(0.5)
+	await duration(3.0)
+	expect(d.phase == WindowDuel.NONE, "today it does not come again")
+	# a life that does nothing
+	d.unpack({"day": 0, "wins": 3})
+	expect(d.wins == 3 and not d.won, "a saved life is read")
+	d.visit(&"living_south", 4.0)
+	d._robin = true                                     # nobody helps
+	expect(await _phase(d, WindowDuel.CONTEST, 14.0), "it comes by itself")
+	t0 = clock
+	await _fight(d, false)
+	expect(d.theirs == 1 and d.mine == 0, "who only stares and never answers loses the window in %.0f s (%d - %d)" % [clock - t0, d.mine, d.theirs])
+	cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+	var t2 := clock
+	expect(await _phase(d, WindowDuel.LEAVES, 60.0) and d.theirs == 3 and d.losses == 1 and not d.won, "who stays away loses the house in %.0f s" % (clock - t2))
+	await _phase(d, WindowDuel.NONE, 25.0)
+	# whoever turns away has looked away
+	d.unpack({})
+	await _sit_at(&"living_south")
+	d.visit(&"living_south", 4.0)
+	await _phase(d, WindowDuel.CONTEST, 14.0)
+	cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+	expect(await until(func() -> bool: return d.theirs == 1, 3.0), "who walks away has looked away")
+	d.end()
+	d.end()
+	expect(not d.is_on() and not d.maple.is_here() and not d.is_physics_processing(), "ended twice, nothing is left")
+
+
+## A real run through the house with the keys, from sill to sill: is the time fair? The ways are those of Robin's map.
+func _race() -> void:
+	game_view()
+	human.mind.has_day = false
+	human.mind._cancel()
+	human.teleport(Vector3(1.4, 0, 4.0), 0.0)
+	for k in RivalWay.WINDOWS.size():
+		var a := RivalWay.WINDOWS[k]
+		var b := RivalWay.WINDOWS[(k + 1) % RivalWay.WINDOWS.size()]
+		await _sit_at(a)
+		await bot.look(RivalWay.spot(a).basis.get_euler().y + PI)
+		var t := clock
+		var from: Vector3 = FLOOR[a]
+		var to: Vector3 = FLOOR[b]
+		var r: Variant = human.map.way(human.map.near(from, 1.6), human.map.near(to, 1.6))
+		await bot.go(from, 0.3, true, 6.0)
+		for p: Vector3 in r.points: await bot.go(p, 0.35, true, 5.0)
+		await bot.go(to, 0.2, true, 5.0)
+		var run := clock - t
+		var sill := RivalWay.before(b, -0.03, float(Plan.OPENINGS[b].sill) + 0.03)
+		for n in 5:
+			if RivalWay.is_at(b, cat.global_position): break
+			await bot.look_at(sill + Vector3.UP * 0.03)
+			await bot.jump(3.0)
+		var took := clock - t
+		expect(RivalWay.is_at(b, cat.global_position), "%s to %s: %.1f s on foot, on the sill after %.1f s. Maple needs %.1f s" % [a, b, run, took, WindowDuel.RUN[a]])
+
+
+## The other ends: a flop, a thunder meow, the door to the garden, a pause and the title.
+func _peace() -> void:
+	var d := WindowDuel.now
+	game_view()
+	d.unpack({})
+	await _sit_at(&"living_south")
+	d.visit(&"living_south", 4.0)
+	expect(await _phase(d, WindowDuel.CONTEST, 14.0), "it is there")
+	cat.flop()
+	expect(await _phase(d, WindowDuel.TRUCE, 2.0) and d.truces == 1 and tricks.has(&"truce"), "a flop is peace")
+	await duration(5.0)
+	expect(d.maple.c.motion.title == &"loaf" and d.maple.c.motion.mood_happy > 0.9, "it makes itself comfortable (%s)" % d.maple.c.motion.title)
+	cat.stunt.rise()
+	await duration(1.5)
+	cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+	expect(await _phase(d, WindowDuel.LEAVES, 10.0), "when nobody is there any more it goes")
+	d.end()
+	# snow from above
+	d.unpack({})
+	await _sit_at(&"kitchen_west")
+	d.visit(&"kitchen_west", 4.0)
+	await _phase(d, WindowDuel.CONTEST, 14.0)
+	Bus.cat_meowed.emit(&"thunder", cat.global_position)
+	expect(d.mine == 1, "a thunder meow wins the window")
+	expect(await until(func() -> bool: return d.maple.c.body.powder > 0.9, 2.0) and tricks.has(&"avalanche"), "the snow of the window lies on its head")
+	expect(await _phase(d, WindowDuel.RACE, 1.0) and await until(func() -> bool: return d.maple.window == &"living_west", 6.0), "and it runs on from the snow")
+	# out into the garden: there is only one Maple
+	cat.teleport(Vector3(0.2, World.house.garden.snow_level(0.2, 9.5) + 0.02, 9.5), PI)
+	var both := [0]
+	var lawn := WindowDuel.lawn()
+	var last := Last.new()                             # after everybody has had its turn in this picture
+	last.each = func() -> void: if lawn and lawn.rival and d.maple.is_here(): both[0] += 1
+	add_child(last)
+	await duration(1.5)
+	last.queue_free()
+	expect(lawn != null and lawn.rival != null and both[0] == 0 and not d.is_on(), "in the garden Maple is on the lawn and nowhere else (%d pictures with two)" % both[0])
+	expect(not d.may_come(), "and does not come to a window meanwhile")
+	cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+	await duration(0.5)
+	# everything ends in the same picture
+	for why: StringName in [&"carried", &"title"]:
+		d.unpack({})
+		d.visit(&"living_south", 3.0)
+		await duration(1.0)
+		Bus.spells_end.emit(why)
+		Bus.spells_end.emit(why)
+		expect(not d.is_on() and not d.maple.is_here() and not d.maple.c.can_process(), "%s: it is gone at once" % why)
+
+
+# =====================================================================  the choir
+
+func lights() -> float: return float((World.house.garden._window_mat as ShaderMaterial).get_shader_parameter("lights"))
+
+
+func _meow_times(n: int, gap := 0.35) -> void:
+	for i in n:
+		await press("meow", 0.05)
+		await duration(gap)
+
+
+## Four meows on a sill, five voices, one conductor. Nothing of it is left afterwards.
+func _choir() -> void:
+	var c := Choir.now
+	var d := WindowDuel.now
+	if not expect(c != null and not c.is_on() and not c.is_processing(), "the choir is registered and sleeps"): return
+	game_view()
+	d.unpack({})
+	World.clock.set_time(11.0)
+	World.clock.running = false
+	await duration(0.3)
+	var before := lights()
+	cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+	await bot.ticks(20)
+	await _meow_times(5)
+	expect(not c.is_on(), "in the middle of the room nobody answers")
+	await duration(6.5)
+	await _sit_at(&"living_south")
+	var glass := Props.make(&"glass", Transform3D(Basis.IDENTITY, Vector3(-1.45, 0.46, 4.62)))
+	var heard := [0]
+	var count := func(_k: StringName, _p: Vector3) -> void: heard[0] += 1
+	Bus.cat_meowed.connect(count)
+	await _meow_times(4)
+	expect(c.is_on() and c.window == &"living_south" and d.phase != WindowDuel.CONTEST, "four meows on the sill wake the choir")
+	# alone it drags, and it takes about two minutes
+	var beats := 0.0
+	for n: Array in Choir.SONG: beats += n[1]
+	var whole := beats * Choir.BEAT * Choir.DRAG
+	expect(whole > 90.0 and whole < 130.0, "without a conductor the song takes %.0f s" % whole)
+	expect(await until(func() -> bool: return c.i >= 4, 14.0), "they begin by themselves")
+	var i := c.i
+	await _meow_times(12, 0.45)
+	expect(c.i - i >= 11 and c.beats >= 11, "every meow is a beat: %d notes with 12 meows" % (c.i - i))
+	expect(lights() > before + 0.3, "windows of the neighbours light up: %.2f, before %.2f" % [lights(), before])
+	Bus.hour_passed.emit(11, World.clock.day)
+	await wait(2)
+	expect(lights() > before + 0.3, "and a new hour does not put them out")
+	expect(c._rings > 0, "a glass in the room rings (%d times)" % c._rings)
+	expect(await until(func() -> bool: return d.sings(), 14.0) and d.maple.is_settled(), "Maple has come, sits at the pane and sings along")
+	var open := 0.0
+	for k in 40:
+		open = maxf(open, d.maple.c.body.jaw)
+		await get_tree().physics_frame
+	await _meow_times(3, 0.4)
+	open = maxf(open, d.maple.c.body.jaw)
+	expect(open > 0.15, "with an open mouth (%.2f)" % open)
+	var most := 0
+	var cost := 0
+	while c.stage == Choir.SINGS and c.i < Choir.SONG.size() - 1:
+		press("meow", 0.03)
+		for k in 15:
+			await get_tree().physics_frame
+			most = maxi(most, c._late.size())
+			cost = maxi(cost, c.cost_usec)
+	expect(most == Choir.VOICES.size(), "%d voices come in with one beat, %d usec at most" % [most, cost])
+	expect(await until(func() -> bool: return c.stage == Choir.STOPS, 6.0) and tricks.count(&"choir") == 1 and c.sung == 1, "a snowball ends it, and there is applause")
+	expect(await until(func() -> bool: return not c.is_on(), 6.0) and not c.is_processing(), "then it is quiet")
+	expect(absf(lights() - before) < 0.001, "the neighbours have gone back to bed (%.2f)" % lights())
+	expect(heard[0] > 30 and await until(func() -> bool: return d.phase == WindowDuel.NONE, 20.0), "and Maple goes home")
+	Bus.cat_meowed.disconnect(count)
+	# it falls apart without anybody, and ends at once when it has to
+	await _sit_at(&"living_south")
+	await duration(7.0)
+	await _meow_times(4)
+	expect(c.is_on(), "it can be woken again")
+	cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+	expect(await until(func() -> bool: return not c.is_on(), Choir.LOST + 8.0) and c.sung == 1, "when Smokey goes away they lose heart")
+	d.end()
+	c.start(&"kitchen_west")
+	await duration(2.0)
+	Bus.spells_end.emit(&"carried")
+	Bus.spells_end.emit(&"carried")
+	expect(not c.is_on() and not d.is_on() and absf(lights() - before) < 0.001, "and it ends in the same picture")
+	if is_instance_valid(glass): glass.queue_free()
+	World.clock.running = true
+
+
+# =====================================================================  Robin
+
+func _mind_until(test: Callable, seconds: float) -> bool: return await until(test, seconds)
+
+
+## Robin runs after it from window to window, and the pillow goes round the ears and comes off again.
+func _robin() -> void:
+	var d := WindowDuel.now
+	var c := Choir.now
+	game_view()
+	World.clock.set_time(11.0)
+	human.mind.has_day = false
+	human.mind._cancel()
+	human.teleport(Vector3(-4.6, 0, 0.6), 0.0)
+	d.unpack({})
+	await duration(0.5)
+	await _sit_at(&"living_south")
+	d.visit(&"living_south", 3.0)
+	expect(await _phase(d, WindowDuel.CONTEST, 14.0), "it is there")
+	expect(await _mind_until(func() -> bool: return human.mind.scene != null and human.mind.scene.id == &"rival_shoo", 3.0), "Robin has seen it")
+	d.stare._next = 99.0                                # Maple only stares, and Smokey, too
+	hold("stalk")
+	var t := clock
+	var her := 1.0
+	var jump := 0.0
+	while clock - t < 14.0 and jump < 0.2:
+		await get_tree().physics_frame
+		jump = her - d.stare.hers
+		her = d.stare.hers
+	release("stalk")
+	var far := Vector2(human.global_position.x, human.global_position.z).distance_to(Vector2(-1.0, 4.6))
+	expect(jump > 0.2 and d.phase == WindowDuel.CONTEST and far < 1.6, "Robin comes to the window in %.1f s and claps: Maple winces, and the contest goes on (Robin is %.1f m away)" % [clock - t, far])
+	d.stare.hers = 0.0
+	expect(await until(func() -> bool: return d.maple.doing == WindowCat.RUNS, 4.0), "it has lost and runs on")
+	cat.teleport(Vector3(-3.0, 0, 2.5), 0.0)
+	var score := []
+	Bus.human_reacted.connect(func(kind: StringName, _a: Node) -> void: if kind == &"shoo": score.append([d.maple.window, d.mine]))
+	expect(await until(func() -> bool: return human.mind.scene == null, 80.0) and said.size() > 1, "Robin runs after it and gives up: %s" % " | ".join(said.slice(0, 9)))
+	expect(d.mine <= 2 and d.theirs >= 1, "Robin wins at most one window for Smokey, the others are lost (%d - %d)" % [d.mine, d.theirs])
+	expect(human.motion.plays.title == &"", "nobody claps any more")
+	d.end()
+	# the pillow
+	c.start(&"living_south")
+	c._t = 14.0
+	expect(await until(func() -> bool: return human.mind.scene != null and human.mind.scene.id == &"choir_please", 4.0), "the singing calls Robin")
+	expect(await until(func() -> bool: return human.body.skel.find_child("EarPillow", true, false) != null, 4.0), "with a pillow")
+	await duration(1.6)
+	var head := human.motion.head_at()
+	var hands := []
+	for i in 2: hands.append((human.global_transform * human.motion.rig.grip(i)).distance_to(head))
+	expect(hands[0] < 0.34 and hands[1] < 0.34, "both hands press it to the ears (%.2f and %.2f m from the head)" % hands)
+	t = clock
+	var lines := said.size()
+	expect(await until(func() -> bool: return human.global_position.distance_to(Vector3(-1.0, 0, 4.6)) < 1.9, 30.0), "and comes to the window with it in %.1f s" % (clock - t))
+	expect(await until(func() -> bool: return said.size() > lines, 6.0), "\"%s\"" % said[-1])
+	c._stop(false)
+	expect(await until(func() -> bool: return human.mind.scene == null and human.body.skel.find_child("EarPillow", true, false) == null, 24.0), "when it is quiet the pillow comes off")
+	# broken off in the middle
+	c.start(&"living_south")
+	c._t = 14.0
+	await until(func() -> bool: return human.body.skel.find_child("EarPillow", true, false) != null, 6.0)
+	human.mind.want(&"choir_please", HumanMind.PRATFALL, null, 0.0)
+	human.mind._cancel()
+	await duration(0.3)
+	expect(human.body.skel.find_child("EarPillow", true, false) == null, "and also when somebody calls Robin away")
+	c.end()
+	human.mind.has_day = true
+
+
+## Three in the morning. Robin sleeps, the street is dark.
+func _night() -> void:
+	var d := WindowDuel.now
+	var c := Choir.now
+	game_view()
+	d.unpack({})
+	World.clock.set_time(3.0)
+	var mind := human.mind
+	if not expect(await until(func() -> bool: return mind.acts.asleep() and human.motion.posture == &"lie", 60.0), "Robin sleeps"): return
 	await duration(1.0)
-	expect(c.motion.title == &"sit" and absf(angle_difference(c.yaw, spot.basis.get_euler().y)) < 0.35, "there it sits with its face to the room")
-	c.release()
+	expect(lights() < 0.1, "the street is dark (%.2f)" % lights())
+	d.by_itself = true
+	d._hours(3, World.clock.day)
+	expect(not d.is_on(), "Maple does not come by itself at night")
+	await _sit_at(&"bedroom_south")
+	await _meow_times(4)
+	expect(c.is_on(), "the choir sings at any hour")
+	expect(await until(func() -> bool: return not mind.acts.asleep() and mind.scene != null and mind.scene.id == &"choir_please", 30.0), "it gets Robin out of bed")
+	expect(await until(func() -> bool: return human.body.skel.find_child("EarPillow", true, false) != null, 12.0), "with a pillow")
+	expect(await until(func() -> bool: return lights() > 0.4, 60.0), "one window after the other lights up (%.2f)" % lights())
+	c.end()
+	d.end()
+	expect(lights() < 0.1, "then it is dark again")
+	expect(await until(func() -> bool: return mind.acts.asleep() and human.motion.posture == &"lie", 90.0), "and Robin goes back to bed")
+	# it can be called at night, too
+	await duration(6.5)
+	await _meow_times(3)
+	expect(await _phase(d, WindowDuel.WAITS, 16.0) or d.phase == WindowDuel.CONTEST, "three meows call Maple at night")
+	d.end()
+
+
+## The saved life, a pause, and a life that is opened in the middle of a duel.
+func _save() -> void:
+	var sim := World.sim as Sim
+	var d := WindowDuel.now
+	d.unpack({"day": 3, "won": true, "wins": 4, "losses": 2, "truces": 1, "sung": 5})
+	var life: Dictionary = JSON.parse_string(JSON.stringify(sim._pack()))
+	expect(Save.valid(life) and Save.fault(life.more.rival, Save.MORE.rival) == "", "it fits into the saved life: %s" % life.more.rival)
+	d.unpack({})
+	expect(d.wins == 0 and Choir.now.sung == 0 and not d.won, "a new life knows nothing")
+	d.unpack(life.more.rival)
+	expect(d.day == 3 and d.won and d.wins == 4 and d.losses == 2 and d.truces == 1 and Choir.now.sung == 5, "and it is all there again")
+	d.unpack({})
+	await _sit_at(&"living_south")
+	d.visit(&"living_south", 3.0)
+	await _phase(d, WindowDuel.CONTEST, 14.0)
+	World.set_state(&"paused")
+	await wait(5)
+	World.set_state(&"playing")
+	expect(d.phase == WindowDuel.CONTEST and d.maple.is_here(), "a pause only stops the clock")
+	life = JSON.parse_string(JSON.stringify(sim._pack()))
+	expect(Save.valid(life) and int(life.more.rival.day) == 0, "a duel that is not over is not in the saved life")
+	sim._unpack(life)
+	await wait(3)
+	expect(not d.is_on() and not d.maple.is_here(), "and is gone when it is opened")
+	# the day: once, at a good hour
+	d.by_itself = true
+	d._hour = 10
+	cat.teleport(Vector3(4.5, 0, 2.9), 0.0)
+	await bot.ticks(5)
+	d._hours(9, World.clock.day)
+	expect(not d.is_on(), "too early")
+	d._hours(10, World.clock.day)
+	expect(d.is_on() and d.maple.window == &"bedroom_south", "at its hour it comes to the window of the room where Smokey is")
+	d.mine = 2
+	await _phase(d, WindowDuel.WAITS, 14.0)
+	d._to(WindowDuel.RACE)
+	d._first()
+	expect(d.won and d.day == World.clock.day, "the house is mine")
+	d.end()
+	d._hours(11, World.clock.day)
+	expect(not d.is_on(), "once a day is enough")
+	d.unpack({})
+
+
+# =====================================================================  what it costs (this computer, QUIET=1, 2560 x 1440)
+
+func _cost() -> void:
+	var d := WindowDuel.now
+	game_view()
+	World.clock.set_time(float(World.arg("hour", "11.0")))
+	await World.light.settle()
+	d.unpack({})
+	await _sit_at(&"living_south")
+	await secs(1.0)
+	await perf("the window, nobody there", 3.0)
+	d.visit(&"living_south", 3.0)
+	await _phase(d, WindowDuel.CONTEST, 14.0)
+	d.stare._next = 999.0
+	hold("stalk")
+	await secs(1.0)
+	var r := await perf("both cats in the picture", 3.0)
+	expect(r.fps > 60.0, "living room with both cats: %.0f pictures per second at %s" % [r.fps, get_viewport().get_visible_rect().size])
+	var sum := 0
+	for i in 120:
+		await get_tree().process_frame
+		sum += d.cost_usec + d.maple.cost_usec + d.maple.c.cost_usec
+	print("     rules and body %.2f ms without the motion of the bones" % (sum / 120000.0))
+	release("stalk")
+	# the body at 3 m, seen and not seen
+	get_tree().paused = true
+	var p := d.maple.at()
+	look(p + Vector3(0.9, 0.35, 2.85), p + Vector3.UP * 0.15, 45.0)
+	var vp := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	Engine.max_fps = 0
+	var best := [1e9, 1e9]
+	for k in 10:
+		d.maple.c.body.visible = k % 2 == 0
+		await wait(8)
+		for f in 40:
+			await wait(1)
+			best[k % 2] = minf(best[k % 2], RenderingServer.viewport_get_measured_render_time_gpu(vp))
+	d.maple.c.body.visible = true
+	get_tree().paused = false
+	expect(best[0] - best[1] < 1.5, "at 3 m its body costs %.2f ms of %.2f ms" % [best[0] - best[1], best[0]])
+	game_view()
+	d.end()
+	await wait(3)
+	expect(not d.is_physics_processing() and not d.is_processing() and not d.maple.is_processing() and not d.maple.c.can_process() and not Choir.now.is_processing(), "when nothing happens there is no script at all")
 
 
 # =====================================================================  to look at
 
-## Pictures of the other cat: from the side, from ahead, the face, the ear, and what it does. WIN=1
+## A duel through the eye of the player: the moments that count. WIN=1 --hour= --at=
+func _play() -> void:
+	var d := WindowDuel.now
+	World.clock.set_time(float(World.arg("hour", "11.0")))
+	await World.light.settle()
+	game_view()
+	d.unpack({})
+	var w := StringName(World.arg("at", "living_south"))
+	await _sit_at(w)
+	d.visit(w, 5.0)
+	var list: Array[Image] = []
+	await until(func() -> bool: return d.maple.doing == WindowCat.COMES and d.maple._i >= 2, 8.0)
+	await duration(1.2)
+	list.append(await picture(640))
+	await _phase(d, WindowDuel.CONTEST, 14.0)
+	hold("stalk")
+	await duration(1.0)
+	list.append(await picture(640))
+	d.stare._start(StareDown.SLAP)
+	await until(func() -> bool: return d.stare._a > d.stare._tell - 0.13, 2.0)
+	list.append(await picture(640))
+	press("paw", 0.05)
+	await until(func() -> bool: return d.stare.fives > 0, 1.0)
+	list.append(await picture(640))
+	await duration(1.2)
+	d.stare._start(StareDown.HISS)
+	await until(func() -> bool: return d.stare._a > 0.75, 2.0)
+	list.append(await picture(640))
+	press("meow", 0.05)
+	await duration(1.3)
+	if d.phase == WindowDuel.CONTEST:
+		d.stare._start(StareDown.BLINK)
+		await duration(0.6)
+		list.append(await picture(640))
+	release("stalk")
+	paste("rival_play_a_%s" % w, list, 2)
+	list.clear()
+	if d.phase == WindowDuel.CONTEST: d.stare.hers = 0.0
+	await _phase(d, WindowDuel.BREAK, 2.0)
+	await duration(0.5)
+	list.append(await picture(640))
+	await until(func() -> bool: return d.maple.doing == WindowCat.RUNS and d.maple._i >= 1, 4.0)
+	await duration(0.5)
+	list.append(await picture(640))
+	await _sit_at(d.maple.window)
+	await until(func() -> bool: return d.mine == 2, 14.0)
+	await duration(0.2)
+	list.append(await picture(640))
+	await duration(0.42)
+	list.append(await picture(640))
+	await duration(0.7)
+	list.append(await picture(640))
+	await until(func() -> bool: return d.maple.doing == WindowCat.RUNS, 6.0)
+	await _sit_at(d.maple.window)
+	await until(func() -> bool: return d.phase == WindowDuel.LEAVES, 14.0)
+	await duration(0.3)
+	list.append(await picture(640))
+	paste("rival_play_b_%s" % w, list, 2)
+	d.end()
+
+
+## Pictures of Maple at each window (--at=living_south only that one): from inside, as the player sees it, and from outside. WIN=1 --hour=
 func _film() -> void:
 	World.clock.set_time(float(World.arg("hour", "11.0")))
 	await World.light.settle()
-	var c := SecondCat.make(World.stage, &"rival")
-	c.ground = snow
-	var p := Vector3(1.4, 0.0, 9.6)
-	p.y = snow(p.x, p.z)
-	c.put(p, PI * 0.5)
-	c.look_to(p + Vector3(-1.5, 0.35, 1.2))
-	await secs(1.0)
-	await sheet("rival_a", [[p + Vector3(0.0, 0.35, 1.5), p + Vector3(0, 0.16, 0), 34.0], [p + Vector3(-1.2, 0.30, 0.55), p + Vector3(-0.1, 0.18, 0), 34.0],
-		[p + Vector3(-0.72, 0.34, 0.25), p + Vector3(-0.22, 0.28, 0.0), 30.0], [p + Vector3(-1.1, 0.75, -0.9), p + Vector3(0, 0.16, 0), 36.0]], 2, 640, 20)
-	c.act(&"sit")
-	await secs(1.4)
-	var list: Array[Image] = []
-	look(p + Vector3(-1.05, 0.32, 0.75), p + Vector3(0, 0.17, 0), 32.0)
-	await wait(20)
-	list.append(await picture(640))
-	c.act(&"arch")
-	c.mood(0.0, 0.8, 1.0)
-	c.hiss(2.0)
-	await secs(0.9)
-	look(p + Vector3(-0.55, 0.32, 1.1), p + Vector3(0, 0.18, 0), 36.0)
-	await wait(4)
-	list.append(await picture(640))
-	c.mood(0.5, 0.0, 0.0)
-	c.act(&"groom")
-	await secs(1.8)
-	look(p + Vector3(-1.05, 0.32, 0.55), p + Vector3(0, 0.17, 0), 34.0)
-	await wait(4)
-	list.append(await picture(640))
-	c.act(&"")
-	c.go([p + Vector3(-1.0, 0, 0.0), p + Vector3(-2.4, 0, 0.0)], 0.9)
-	await secs(0.9)
-	look(c.at + Vector3(-0.1, 0.35, 1.5), c.at + Vector3(0, 0.15, 0), 34.0)
-	await wait(2)
-	list.append(await picture(640))
-	paste("rival_b", list, 2)
-	c.release()
+	var m := WindowDuel.now.maple
+	for w in RivalWay.WINDOWS:
+		if World.arg("at", String(w)) != String(w): continue
+		look(RivalWay.before(w, 3.0, 0.8), RivalWay.spot(w).origin)
+		m.come(w, 1.0)
+		var came := [false]
+		m.there.connect(func(_w: StringName) -> void: came[0] = true, CONNECT_ONE_SHOT)
+		await until(func() -> bool: return came[0], 16.0)
+		cat.teleport(RivalWay.before(w, -0.02, float(Plan.OPENINGS[w].sill) + 0.02), RivalWay.spot(w).basis.get_euler().y + PI)
+		cat.acts.rest = &"sit"
+		m.c.look_to(cat)
+		await secs(1.2)
+		var s := m.at()
+		var side := RivalWay.before(w, 0.165, s.y).cross(Vector3.UP).normalized()
+		await sheet("rival_%s" % w, [[RivalWay.before(w, -0.95, s.y + 0.42) + side * 0.25, s + Vector3.UP * 0.18, 52.0], [RivalWay.before(w, 1.3, s.y + 0.35) + side * 0.7, s + Vector3.UP * 0.14, 46.0],
+			[RivalWay.before(w, -0.30, s.y + 0.30) + side * 0.30, s + Vector3.UP * 0.20, 48.0], [RivalWay.before(w, 5.0, s.y + 0.5) - side * 2.0, s + Vector3.UP * 0.1, 50.0]], 2, 640, 20)
+		m.vanish()

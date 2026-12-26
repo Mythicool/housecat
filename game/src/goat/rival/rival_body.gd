@@ -1,16 +1,16 @@
 class_name RivalBody
 extends CatBody
-## The looks of a second cat, see SecondCat. look:
-##   rival     fat, orange, with a notch in the ear and only eight layers of fur (RivalMake). It has no collar, nobody owns it
-##   smokey    the cat of the player exactly as it looks at this moment, with its coat and collar. It shares all meshes, so it is there at once
-## seen: the picture layer of what one sees. casts: the layer of what throws the shadow. Lamps that leave that layer out are not drawn again when this cat moves (Rivals.lamps).
+## The looks of a second cat, see SecondCat. It shares all meshes with the cat of the player and has materials of its own, so it is there at once. look:
+##   smokey      exactly as the cat of the player looks at this moment, with its coat and collar (dress)
+##   any other   the same to begin with. Whoever makes it paints it. COAT and IRIS are the colours of Maple, FAR is good for every cat that is not the first one (GardenRivals.make)
+## seen: the picture layer of what one sees. casts: the layer of what throws the shadow.
 
 const COAT := {fur_color = Color(0.700, 0.420, 0.205), fur_dark = Color(0.500, 0.235, 0.085), fur_pale = Color(0.905, 0.765, 0.585), fur_under = Color(0.840, 0.640, 0.425),
 	stripes = 0.92, white = 0.0, skin = Color(0.300, 0.195, 0.180), nose = Color(0.700, 0.400, 0.350)}
 const IRIS := {iris_inner = Color(0.520, 0.300, 0.075), iris_middle = Color(0.655, 0.430, 0.115), iris_outer = Color(0.415, 0.235, 0.060)}
 const FAR := {"Hairs": 7.0, "Down": 3.0, "Whiskers": 4.0, "Extras": 4.0}          ## metres from which on nobody can see these
 
-var look: StringName = &"rival"
+var look: StringName = &"smokey"
 var seen := 1
 var casts := 1
 
@@ -22,26 +22,14 @@ static func first() -> CatBody:
 
 func build() -> void:
 	var from := first()
-	var fat := RivalMake.meshes() if look == &"rival" else {}
-	if from == null:
-		super()
-		if look == &"rival" and not fat.is_empty(): _fatten(fat)
-	else: _copy(from, fat)
-	if look == &"rival":
-		for s in find_children("Sole_*", "", true, false): s.queue_free()          # its paws stand in the snow
-		collar = false
-		for m in _eye_mats: for k: String in IRIS: m.set_shader_parameter(k, IRIS[k])
-		for title: String in FAR:
-			var g := skel.get_node(title) as GeometryInstance3D
-			g.visibility_range_end = FAR[title]
-			g.visibility_range_end_margin = 0.3
-	_dye()
+	if from == null: super()
+	else: _copy(from)
 	_layers()
 	_process(0.0)
 
 
 ## The same nodes as CatBody.build makes, with the meshes and the materials of a cat that is already there.
-func _copy(from: CatBody, fat: Dictionary) -> void:
+func _copy(from: CatBody) -> void:
 	for c in get_children(): c.free()
 	_mats.clear()
 	skel = CatBodyBones.build()
@@ -87,7 +75,6 @@ func _copy(from: CatBody, fat: Dictionary) -> void:
 		holder.add_child(e)
 		_eyes.append(e)
 		_eye_mats.append(e.material_override as ShaderMaterial)
-	if not fat.is_empty(): _fatten(fat)
 	coat_name = from.coat_name
 	collar = from.collar
 	_wear()
@@ -119,24 +106,9 @@ static func _own(m: Material) -> ShaderMaterial:
 	return n
 
 
-func _fatten(fat: Dictionary) -> void:
-	for t: Array in [["Skin", "skin"], ["Coat", "coat"], ["Shadow", "shadow"], ["Hairs", "hair"], ["Down", "down"]]:
-		var i := skel.get_node(NodePath(t[0])) as MeshInstance3D
-		var part: Array = fat[t[1]]
-		i.mesh = part[0]
-		if t[1] == "hair" or t[1] == "down": _give(i, {"points": part[1], "rows": int(part[2]) / 2})
-	var c := coat.material_override as ShaderMaterial
-	c.shader = RivalMake.fur()
-	_give(coat, {"points": fat.coat[1], "layers": float(RivalMake.LAYERS), "gap": RivalMake.GAP})
-
-
+## A copy has its colours from the materials it was made of.
 func _dye() -> void:
-	if look != &"rival":
-		if first() == null: super()
-		return
-	for m in _mats: for k: String in COAT: m.set_shader_parameter(k, COAT[k])
-	_give(skin, {"skin_dark": COAT.skin, "skin_ear": Color(0.62, 0.44, 0.40)})
-	_give(nose, {"color": COAT.nose, "rim": (COAT.nose as Color).darkened(0.42)})
+	if first() == null: super()
 
 
 func _layers() -> void:

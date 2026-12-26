@@ -70,6 +70,7 @@ const TABLE := [
 	["meow_silent", "meow.call_", 3, -36.0, {"of": "silent"}],                  # the mouth opens, nothing comes out
 	["meow_hiss", "meow.call_", 3, -20.0, {"of": "hiss"}],
 	["meow_growl", "meow.call_", 2, -24.0, {"of": "growl"}],
+	["choir_note", "choir.note", 4, -14.0, {"vary": 0.0}], ["choir_long", "choir.note", 4, -14.0, {"of": "long", "vary": 0.0}],          # one note at 440 Hz, Choir sings with it
 	# --- things hit things. Sfx.impact chooses: s small (spoon), m hand-sized (mug), l big (chair), soft = lands on carpet or a cushion. thud = the answer of what is below
 	["hit_%s", "matter.hit", 5, -16.0, {"each": HITS, "vary": 0.05}],
 	["hit_%s", "matter.hit", 3, -20.0, {"each": HITS_SOFT, "vary": 0.05}],

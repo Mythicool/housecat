@@ -1,9 +1,8 @@
 class_name SecondCat
 extends Node3D
-## Another cat that walks, jumps, sits, washes and puts on a face exactly like the first one, for whoever needs one: the rival behind the glass, a spare life, the cat in the mirror.
+## Another cat that walks, jumps, sits, washes and puts on a face exactly like the first one, for whoever needs one: Maple and Socks (GardenRivals), a spare life, the cat in the mirror.
 ## It is never the cat of the game: no keys, no body in the physics, Robin does not hear it, World.cat stays what it is. Whoever makes one tells it what to do.
 ##
-##   var c := SecondCat.make(World.stage)                          the fat orange one
 ##   var c := SecondCat.make(World.stage, &"smokey", 1 << 15)      a copy of the cat of the player as it looks right now, seen on this picture layer. Ready in the same picture
 ##   var snap := SecondCat.snapshot(body)      how any CatBody looks now: place, bones, face. body: World.cat.get_meta("body") or c.body. Can be kept, also many of them
 ##   c.apply_pose(snap)                        shows exactly that and holds still. Call it in every picture for a film. at: another place than that of the snapshot
@@ -24,15 +23,14 @@ signal landed(at: Vector3)
 signal stepped(at: Vector3, strength: float)               ## a front and a hind paw have come down there, on one side
 
 const FACE: Array[StringName] = [&"pupil", &"lids", &"wink", &"gaze", &"jaw", &"tongue", &"ear_l", &"ear_r", &"whiskers", &"claws", &"puff", &"wet", &"powder", &"breath"]
-const BIG := {&"rival": 1.09, &"smokey": 1.0}
 
 static var _pool: Array[SecondCat] = []
 
-var look: StringName = &"rival"
+var look: StringName = &"smokey"
 var body: RivalBody
 var cat: StandIn                 ## its values may be read as those of the real cat, but places in it are divided by "big"
 var motion: SecondMotion
-var big := 1.0
+var big := 1.0                   ## who changes it changes cat.size, too
 var at := Vector3.ZERO           ## between the paws, in the house
 var yaw := 0.0
 var speed := 0.0
@@ -56,7 +54,7 @@ var _hiss := 0.0
 var _beat := 0
 
 
-static func make(under: Node, how: StringName = &"rival", seen := 1, casts := 0) -> SecondCat:
+static func make(under: Node, how: StringName = &"smokey", seen := 1, casts := 0) -> SecondCat:
 	var c: SecondCat
 	for i in range(_pool.size() - 1, -1, -1):
 		if not is_instance_valid(_pool[i]): _pool.remove_at(i)
@@ -74,10 +72,9 @@ static func make(under: Node, how: StringName = &"rival", seen := 1, casts := 0)
 	return c
 
 
-func _init(how: StringName = &"rival", seen := 1, casts := 1) -> void:
+func _init(how: StringName = &"smokey", seen := 1, casts := 1) -> void:
 	name = "SecondCat"
 	look = how
-	big = BIG.get(how, 1.0)
 	top_level = true
 	process_priority = -10       # before its motion (-5) and its body (0), as the real one
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -87,7 +84,6 @@ func _init(how: StringName = &"rival", seen := 1, casts := 1) -> void:
 	body.seen = seen
 	body.casts = casts
 	cat = StandIn.new()
-	cat.size = big
 	motion = SecondMotion.new()
 	motion.name = "Motion"
 	motion.cat = cat
@@ -200,6 +196,11 @@ func left() -> float:
 		sum += Vector2(_way[i].x - p.x, _way[i].z - p.z).length()
 		p = _way[i]
 	return sum
+
+
+## Places of the way that it has passed, and another pace for the rest of it.
+func passed() -> int: return _next
+func hurry(pace: float) -> void: _pace = pace
 
 
 func turn_to(to_yaw: float) -> void: _face = to_yaw
