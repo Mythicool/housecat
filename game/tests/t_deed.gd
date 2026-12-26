@@ -377,6 +377,7 @@ func do_row(what: StringName) -> void:
 	mind._hour = World.clock.hour                # or a clock that goes back begins the day again
 	mind._hold = 0.0
 	mind._again = false                          # for the first time today
+	robin.dress(World.clock.hour)
 	mind._start(what, HumanMind.DAY, null)
 
 
@@ -674,7 +675,7 @@ func _film_near() -> void:
 	hush(Vector3(-3.4, 0.0, 1.4))
 	take_all()
 	HouseLaw.now.always = true
-	for row: Array in [[&"work", Vector3(4.95, 0.75, -3.00), Vector3(5.80, 0.45, -3.42), 34.0], [&"read", Vector3(-6.05, 0.85, 3.60), Vector3(-5.32, 0.48, 2.90), 40.0], [&"eat", Vector3(-5.35, 1.35, -3.05), Vector3(-6.10, 1.16, -2.15), 44.0]]:
+	for row: Array in [[&"work", Vector3(4.95, 0.75, -3.00), Vector3(5.80, 0.45, -3.42), 34.0], [&"read", Vector3(-6.15, 0.80, 2.45), Vector3(-5.32, 0.55, 2.90), 46.0], [&"eat", Vector3(-5.35, 1.35, -3.05), Vector3(-6.10, 1.16, -2.15), 44.0]]:
 		await put(SEATS[row[0]][2], 0.0)
 		HouseLaw.now.told[StringName("nearly:" + MindDay.ROWS[MindDay.ROWS.find_custom(func(r: Array) -> bool: return r[2] == row[0])][1])] = 1
 		do_row(row[0])

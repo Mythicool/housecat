@@ -55,6 +55,7 @@ func _init(of: Deed) -> void:
 	name = "HouseStaff"
 	now = self
 	process_physics_priority = 2                 # after Human has chosen a gait
+	process_priority = -3                        # after the motion, as everything in a hand
 
 
 func _ready() -> void:
@@ -113,8 +114,11 @@ func off() -> void:
 	_gait(false)
 
 
-func _physics_process(dt: float) -> void:
+func _process(_dt: float) -> void:
 	if is_instance_valid(_saucer): _saucer.global_transform = Transform3D(Basis(Vector3.UP, _robin.yaw), _robin.motion.palm(1).origin + Vector3.UP * 0.026)
+
+
+func _physics_process(dt: float) -> void:
 	if left <= 0.0: return
 	var t0 := Time.get_ticks_usec()
 	left -= dt
