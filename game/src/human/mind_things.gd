@@ -4,7 +4,7 @@ extends Node3D
 ## Robin's mug, and an invisible barrier that keeps the cat inside while the front door stands open.
 
 const LOOKS := {&"cloth": [&"hand_towel", {"size": Vector3(0.13, 0.014, 0.17), "color": Color(0.80, 0.62, 0.30)}], &"phone": [&"phone", {}], &"toothbrush": [&"toothbrush", {}],
-	&"toast": [&"bread", {}],
+	&"toast": [&"bread", {}], &"lens_cloth": [&"hand_towel", {"size": Vector3(0.062, 0.010, 0.080), "color": Color(0.83, 0.86, 0.90)}],
 	&"scoop": [&"mug", {"color": Color(0.82, 0.83, 0.80), "size": 0.075}], &"book": [&"book", {"size": Vector3(0.130, 0.024, 0.195), "color": Color(0.20, 0.34, 0.30)}]}
 const STICK := 0.46              ## metres of the wand before the hand
 const STRING := 0.52

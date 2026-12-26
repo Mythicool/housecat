@@ -100,8 +100,15 @@ func warm_up() -> void:
 	if World.cam == null: return
 	var spare := SecondCat.make(World.stage, &"smokey", NineLives.LAYER)          # it waits in the pool then, and the first life that is lost costs 2 ms instead of 5
 	spare.put(World.cam.global_transform * Vector3(0.0, -0.1, -1.1), 0.0)
+	var glasses: LooseGlasses = null
+	if is_instance_valid(World.human):
+		glasses = LooseGlasses.new(World.human as Human)
+		glasses.process_mode = Node.PROCESS_MODE_DISABLED
+		World.stage.add_child(glasses)
+		glasses.global_transform = World.cam.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.15, 0.0, -0.8))
 	for i in 3:
 		walls.signs.show_all(World.cam.global_transform * Vector3(0.0, 0.0, -0.9))
 		await get_tree().process_frame
 	spare.release()
+	if glasses: glasses.queue_free()
 	walls.signs.clear()

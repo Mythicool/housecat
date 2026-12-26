@@ -156,7 +156,7 @@ func _change(c: Cat) -> void:
 	c.teleport(from + Vector3.UP * 0.003, atan2(-way.x, -way.z))
 	if Hours.me: Hours.me.can._bring(was, c.global_transform)          # what is in the mouth and in the fur
 	var look := _body - _to
-	c.camera.yaw = atan2(-look.x, -look.z)
+	c.camera.yaw = atan2(-look.x, -look.z) + _aside(c, atan2(-look.x, -look.z))
 	c.camera.pitch = -0.22
 	stage = FLIES
 	_t = 0.0
@@ -169,6 +169,14 @@ func _change(c: Cat) -> void:
 	Bus.trick.emit(&"life", "Spare cat", 60, _body)
 	_count()
 	changed.emit(_body, from)
+
+
+## The eye stops a little to the side, so that one sees both of them, and not one behind the other.
+func _aside(c: Cat, straight: float) -> float:
+	for a: float in [0.42, -0.42]:
+		var eye := _to + Basis(Vector3.UP, straight + a) * Vector3(0.0, 0.5, 1.1)
+		if c.ray(eye, _body + Vector3.UP * 0.15, World.SOLID).is_empty() and c.ray(eye, _to + Vector3.UP * 0.3, World.SOLID).is_empty(): return a
+	return 0.0
 
 
 ## The new one walks by itself until the eye has arrived. Who pushes the stick has it earlier.

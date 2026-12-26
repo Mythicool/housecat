@@ -1,6 +1,7 @@
 class_name LifeRobin
 extends RefCounted
-## Robin sees two cats. There is one cat in this house. So the glasses are dirty: they come off, are wiped, and for a quarter of a minute Robin sees nothing at all (Human.sees_nothing), whatever happens there.
+## Robin sees two cats. There is one cat in this house. So the glasses are dirty: they come off, are wiped, held against the light and wiped again (LooseGlasses).
+## For this quarter of a minute Robin sees nothing at all (Human.sees_nothing), whatever happens there. Who is called away meanwhile has them in the pocket until the time is over.
 
 const ID := &"ghosts_two"
 const LONG := 15.0
@@ -13,6 +14,8 @@ const BETTER := ["There. ONE cat. ONE.", "Better. ONE cat."]
 static var _left := 0.0          ## seconds without glasses
 static var _rest := 0.0
 static var _wait := 0.0
+static var _loose: LooseGlasses
+static var _scene: MindScene
 static var _saw := [99.0, 99.0]          ## seconds since Robin has seen the cat, and one that is not it
 
 
@@ -27,6 +30,7 @@ static func tick(dt: float, spares: Array[SpareCat]) -> void:
 	_rest = maxf(_rest - dt, 0.0)
 	if _left > 0.0:
 		_left -= dt
+		if _loose and (_scene == null or _scene.over): _pocket()
 		if _left <= 0.0: _better()
 	_wait -= dt
 	if _wait > 0.0 or spares.is_empty() or _rest > 0.0 or _left > 0.0: return
@@ -69,10 +73,25 @@ static func _play(s: MindScene) -> void:
 	await s.wait(0.55)
 	if s.over: return
 	take_glasses()
-	h.let_go("r")
+	_scene = s
+	_loose = LooseGlasses.new(h)
+	_loose.hold()
+	s.look(_loose)
 	s.mood(&"sleepy")
-	await s.play(&"wipe", 2.2, h.global_transform * Vector3(0.0, 1.12, -0.30))
+	await s.wait(2.4)
 	await _say(s, SLEEP, &"sigh")
+	await s.wait(1.2)
+	if s.over: return
+	_loose.how = &"light"
+	await s.wait(2.0)
+	if s.over: return
+	_loose.how = &"wipe"
+	await s.until(func() -> bool: return _left < 0.7, LONG)
+	if s.over: return
+	_loose.how = &"nose"
+	s.look(null)
+	await s.until(func() -> bool: return _left <= 0.0, 2.0)
+	await s.wait(1.6)
 
 
 static func take_glasses() -> void:
@@ -84,19 +103,25 @@ static func take_glasses() -> void:
 	Ghosts.me.think("blind", ["Robin sees NOTHING now. Whatever you do."])
 
 
+static func _pocket() -> void:
+	if is_instance_valid(_loose): _loose.put_away()
+	_loose = null
+	_scene = null
+
+
 static func _better() -> void:
 	var h := _robin()
 	give_eyes_back()
-	if h and h.mind and not h.motion.face.asleep and (h.mind.scene == null or h.mind.scene.level < HumanMind.REACT): _speak_later(h)
-
-
-static func _speak_later(h: Human) -> void: h.say(BETTER[randi() % BETTER.size()], &"calm")
+	if h == null or h.mind == null or h.motion.face.asleep: return
+	var s := h.mind.scene
+	if s == null or s.level < HumanMind.REACT or s.id == ID: h.say(BETTER[randi() % BETTER.size()], &"calm")
 
 
 static func give_eyes_back() -> void:
 	var h := _robin()
 	_left = 0.0
 	_saw = [99.0, 99.0]
+	_pocket()
 	if h == null or not h.sees_nothing: return
 	h.sees_nothing = false
 	h.body.glasses = h.body.outfit != "pyjama"

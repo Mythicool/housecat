@@ -399,7 +399,7 @@ func _two() -> void:
 	expect(SecondCat._pool.size() + 2 <= 3, "no more bodies than that were made (%d wait)" % SecondCat._pool.size())
 	var one := lives.spares[0]
 	await stand(one.body.at + Vector3(0.45, 0.0, 0.0), PI * 0.5)
-	expect(await until(func() -> bool: return one.stage == SpareCat.SITS, 4.0), "who sniffs at it wakes it")
+	expect(await until(func() -> bool: return one.stage != SpareCat.LIES, 4.0), "who sniffs at it wakes it")
 	await secs(0.6)
 	cat.teleport(one.body.at + Vector3(0.1, 0.0, 0.0), PI * 0.5)
 	expect(await until(func() -> bool: return one.is_gone, 1.0) and tricks.has(&"met"), "who touches it has met themselves: %s" % [words.slice(-1)])
@@ -425,9 +425,25 @@ func _eyes() -> void:
 		return h.mind.scene != null and h.mind.scene.id == LifeRobin.ID, 12.0)
 	expect(seen, "Robin sees both")
 	expect(await until(func() -> bool: return h.sees_nothing, 14.0) and not h.body.glasses, "and takes off the glasses: %s" % [said])
+	await secs(1.2)
+	var loose := LifeRobin._loose
+	expect(loose != null and loose.global_position.distance_to(h.motion.hand_at(1)) < 0.08 and h.motion.hand_at(0).distance_to(loose.global_position) < 0.12 and h.mind.things.holds(0) == LooseGlasses.CLOTH, "they are in one hand, a cloth in the other (%.2f, %.2f m)" % [loose.global_position.distance_to(h.motion.hand_at(1)), h.motion.hand_at(0).distance_to(loose.global_position)])
 	expect(not h.sees(cat, 9.0) and not h.sees_point(h.global_position + h.global_basis * Vector3(0, 1.4, -1.0)) and h.is_blind(), "without them Robin sees nothing")
 	expect(await until(func() -> bool: return said.any(func(s: String) -> bool: return s.contains("SLEEP")), 10.0), "%s" % [said])
 	expect(await until(func() -> bool: return not h.sees_nothing, 16.0) and h.body.glasses, "after %d s the glasses are back on" % LifeRobin.LONG)
+	await ticks(4)
+	expect(LifeRobin._loose == null and not is_instance_valid(loose) and h.mind.things.holds(0) == &"", "and both hands are empty")
+	# somebody calls in the middle of it
+	h.mind._cancel()
+	h.stop()
+	LifeRobin._rest = 0.0
+	h.mind.want(LifeRobin.ID, HumanMind.REACT, lives.spares[0].body if not lives.spares.is_empty() else null, 5.0)
+	await until(func() -> bool: return LifeRobin._loose != null, 14.0)
+	await secs(1.0)
+	h.mind._cancel()
+	await ticks(6)
+	expect(h.sees_nothing and LifeRobin._loose == null and h.motion.arms.job[1] != HumanMotionArms.REACH, "who is called away puts them in the pocket and still sees nothing")
+	expect(await until(func() -> bool: return not h.sees_nothing, 16.0) and h.body.glasses, "until the time is over")
 	lives.stop()
 
 
@@ -613,12 +629,12 @@ func _filmlives() -> void:
 	fall()
 	await film.series("g13_change", 16, 8)
 	await secs(0.5)
-	await film.series("g13_after", 4, 20)
+	await film.series("g13_after", 4, 14)
 	if lives.spares.is_empty(): return
 	var spare := lives.spares[0]
 	var there := spare.body.at
 	await until(func() -> bool: return spare.stage != SpareCat.LIES, 6.0)
-	await film.series("g13_washes", 12, 16, [there + Vector3(0.9, 0.35, 0.9), there + Vector3.UP * 0.12, 42.0])
+	await film.series("g13_washes", 16, 14, [cat.global_position + Vector3.UP * 0.45, there + Vector3.UP * 0.12, 34.0])
 	# and Robin, who sees them both
 	robin().mind._cancel()
 	robin().stop()
@@ -628,4 +644,4 @@ func _filmlives() -> void:
 	await until(func() -> bool: return said.any(func(w: String) -> bool: return w.contains("SMOKEY?") or w.contains("TWO")), 10.0)
 	await secs(1.2)
 	var head := robin().motion.head_at()
-	await film.series("g13_glasses", 12, 24, [head - robin().global_basis.z * 1.5 + robin().global_basis.x * 0.5 + Vector3.DOWN * 0.2, head + Vector3.DOWN * 0.2, 46.0])
+	await film.series("g13_glasses", 16, 46, [head - robin().global_basis.z * 1.5 + robin().global_basis.x * 0.5 + Vector3.DOWN * 0.2, head + Vector3.DOWN * 0.2, 46.0])

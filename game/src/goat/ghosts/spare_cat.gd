@@ -3,7 +3,7 @@ extends RefCounted
 ## The cat that did not survive, for the rest of its visit. It lies there, gets up, sits, washes a paw, thinks about it, and goes round a corner, where it is gone. Nobody has ever seen it vanish.
 ## Whoever sniffs at it wakes it. Whoever touches it afterwards has met themselves, and there is nothing but a little fur.
 
-enum { LIES, SITS, WASHES, JUMPS, GOES }
+enum { LIES, ROLLS, SITS, WASHES, JUMPS, GOES }
 
 const LONG := Vector2(4.0, 5.5)  ## seconds that it lies there
 const SNIFF := 0.55              ## metres
@@ -36,7 +36,8 @@ func tick(dt: float) -> void:
 	var far := body.at.distance_to(World.cat.global_position)
 	match stage:
 		LIES: if _t > _lies or _t > 1.6 and far < SNIFF: _get_up()
-		SITS: if _t > 1.3: _next(WASHES, &"groom")
+		ROLLS: if _t > 0.6: _sit_down()
+		SITS: if _t > 1.7: _next(WASHES, &"groom")
 		WASHES: _wash(dt)
 		JUMPS: if not body.goes(): _go()
 		GOES: _walk(dt)
@@ -49,9 +50,16 @@ func _next(to: int, pose: StringName) -> void:
 	body.act(pose)
 
 
+## First onto the belly, then it turns to the one who is in its place now, and sits down.
 func _get_up() -> void:
-	body.wake(0.7)
+	body.wake(0.45)
 	body.look_to(World.cat)
+	_next(ROLLS, &"lie")
+
+
+func _sit_down() -> void:
+	var to := World.cat.global_position - body.at
+	if Vector2(to.x, to.z).length() > 0.1: body.turn_to(atan2(-to.x, -to.z))
 	Sfx.play(&"meow_question", body.at + Vector3.UP * 0.2, -4.0, 0.94)
 	_next(SITS, &"sit")
 
