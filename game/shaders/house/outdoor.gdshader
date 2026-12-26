@@ -81,29 +81,53 @@ float fence_shade(vec2 p, float pixel) {
 }
 
 #ifdef FIR_NEEDLES
-// The twig follows the middle of the UVs. A lower layer fills the gaps
-// between the new needles. Fade the cut edges before they become subpixel.
+// Return the exposed fraction of the spray in alpha, negative outside it.
 vec4 fir_colour(vec3 leaf, vec2 uv, float variation, float distance_to_eye) {
 	float side = abs(uv.x * 2.0 - 1.0);
 	float growth = smoothstep(0.08, 0.96, uv.y + side * 0.29);
+	// Each shoot has a constant vertex tint. Offset its two flanks separately.
+	float offset = leaf.g * 184.0 + sign(uv.x - 0.5) * 0.63;
 	leaf *= mix(vec3(0.76, 0.83, 0.91), vec3(1.45, 1.32, 1.16), growth);
 	leaf *= 0.74 + 0.56 * variation;
-	float vein = (uv.y - side * (0.21 + 0.09 * uv.y)) * 49.0;
+	// Older needles fan out below the younger, forward-swept row.
+	float sweep = uv.y - side * (0.14 + 0.12 * uv.y + 0.052 * side);
+	vec2 rows = vec2(sweep, sweep + side * (0.09 + 0.025 * side));
+	vec2 pixel = fwidth(rows);
+	float span = max(pixel.x, pixel.y);
 	float nearby = 1.0 - smoothstep(1.5, 6.0, distance_to_eye);
-	float resolved = nearby * (1.0 - smoothstep(0.3, 1.35, fwidth(vein)));
-	if (resolved > 0.0) {
-		float row = vein + sign(uv.x - 0.5) * 0.26 + (variation - 0.5) * 1.4;
-		float fresh = noise(vec2(row * 2.85, side * 3.1));
-		float older = noise(vec2(row * 1.8 + side * 7.0, 6.7));
-		float tips = max(fresh, 0.84 * older);
-		// Round off the end of each twig as well as its outer edges.
-		float edge = max(side, uv.y * uv.y + side * 0.26 * resolved);
-		if (edge > 1.0 + (tips - 0.77) * 0.87 * resolved) return vec4(0.0);
-		leaf *= 1.0 + resolved * (1.05 * fresh + 0.60 * older - 0.82);
+	// Even when a single needle is too fine to resolve, a whole tuft
+	// can still make a notch. Fade each scale at its own pixel width.
+	float detail = nearby * (1.0 - smoothstep(0.038, 0.145, span));
+	float exposure = 0.0;
+	if (detail > 0.0) {
+		float tuft = noise(vec2(sweep * 11.5 + offset, side * 1.55 + offset));
+		float fine = 1.0 - smoothstep(0.007, 0.031, span);
+		float mid = 1.0 - smoothstep(0.026, 0.083, span);
+		float reach = 0.27 + 0.80 * tuft;
+		float ridge = 0.0;
+		if (mid > 0.0) {
+			float row = rows.y * 28.0 + offset + (tuft - 0.5) * 1.4;
+			float needles = noise(vec2(row * 1.55, side * 3.4));
+			float tips = noise(vec2(row * 0.87 + 3.4 * side, offset));
+			reach = mix(reach, 0.13 + 0.25 * tuft + 0.78 * max(needles, 0.76 * tips), mid);
+			ridge = mid * (needles * 1.42 + 0.60 * tips - 1.0);
+		}
+		if (fine > 0.0) {
+			vec2 phase = rows * vec2(57.0, 39.0) + offset + (tuft - 0.5) * vec2(1.4, -0.8);
+			vec2 seed = vec2(hash(vec2(floor(phase.x), 1.0)), hash(vec2(floor(phase.y), 2.0)));
+			vec2 tips = max(vec2(0.0), 1.0 - abs(fract(phase) - 0.5 + (seed - 0.5) * 0.16) * 2.4);
+			tips *= 0.53 + 0.47 * seed;
+			reach += fine * (0.42 * max(tips.x, tips.y * 0.85) - 0.16);
+			ridge += fine * (1.12 * tips.x + 0.61 * tips.y - 0.54);
+		}
+		reach -= 0.30 * smoothstep(0.76, 1.0, uv.y);
+		if (side > mix(1.0, max(0.12, reach), detail)) return vec4(0.0, 0.0, 0.0, -1.0);
+		exposure = detail * smoothstep(0.10, 0.72, side + 0.20 * growth);
+		leaf *= max(0.32, 1.0 + detail * (ridge + 0.86 * (tuft - 0.5)));
 		float stem = (1.0 - smoothstep(0.008, 0.045, side)) * (1.0 - uv.y);
-		leaf = mix(leaf, vec3(0.061, 0.038, 0.02), stem * resolved);
+		leaf = mix(leaf, vec3(0.061, 0.038, 0.02), stem * mid * detail);
 	}
-	return vec4(leaf, 1.0);
+	return vec4(leaf, exposure);
 }
 #endif
 
@@ -290,8 +314,13 @@ void fragment() {
 	float cover = max(smoothstep(0.42, 0.62, wn.y + (n - 0.5) * 0.5) * snow, ground);
 #ifdef FIR_NEEDLES
 	vec4 fir = fir_colour(a, UV, n, length(VERTEX));
-	if (fir.a == 0.0) discard;
+	if (fir.a < 0.0) discard;
 	a = fir.rgb;
+	// The pale undersides catch reflected light above the snow. Direct
+	// sunlight also passes through the thinner edges of each tuft.
+	float underside = 1.0 - smoothstep(-0.65, 0.25, FRONT_FACING ? wn.y : -wn.y);
+	a *= 1.0 + vec3(0.46, 0.56, 0.73) * fir.a * underside;
+	BACKLIGHT = a * (0.35 * fir.a);
 	cover *= smoothstep(0.47, 0.88, n);
 #endif
 	a = mix(a, vec3(0.80, 0.84, 0.90), cover);

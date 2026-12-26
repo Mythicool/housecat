@@ -66,6 +66,8 @@ func go() -> void:
 		expect(not path.is_empty() and path.collider.name == &"Crust", "clear snow in front of the wood at %.2f" % x)
 	var bird := yard.get_node(^"FeederGuest") as Node3D
 	var rail := bird.position
+	var feet := bird.get_node(^"Claws") as MeshInstance3D
+	var grip := feet.mesh
 	expect(bird.visible and absf(rail.y - Garden.height(Garden.FEEDER.x, Garden.FEEDER.z) - 1.435) < 0.003, "bird stands on the landing rail")
 	if World.args.has("pictures"): await _morning()
 	_stand(-1.12, 9.15)
@@ -76,6 +78,8 @@ func go() -> void:
 		await snap("flight")
 	await _ticks(60)
 	expect(absf(bird.position.z - Garden.FENCE.end.y) < 0.02, "bird takes refuge on the pickets")
+	expect(feet.visible and feet.mesh != grip and feet.mesh.get_surface_count() == 1,
+		"the robin spreads its toes on the snow")
 	if World.args.has("pictures"):
 		look(bird.position + Vector3(0.30, 0.075, -0.20), bird.position + Vector3.UP * 0.05, 28)
 		await wait(10)
@@ -83,6 +87,7 @@ func go() -> void:
 	_stand(-0.72, 11.03)
 	await _ticks(236)
 	expect(bird.position.distance_to(rail) < 0.09, "bird comes back to the feeder after the cat leaves")
+	expect(feet.visible and feet.mesh == grip, "the robin grips the rail again")
 	World.clock.set_time(19.0)
 	await _ticks(12)
 	expect(not bird.visible, "no bird left out after dark")
@@ -139,6 +144,29 @@ func _edges(hour: String) -> void:
 	await _threshold(hour)
 	await _lanterns(hour)
 	await _canopy(hour)
+	await _evergreens(hour)
+
+
+func _evergreens(hour: String) -> void:
+	await sheet("firs_" + hour, [
+		[Vector3(10.42, -0.105, 9.89), Vector3(10.96, 0.08, 9.31), 46.0],
+		[Vector3(9.65, 0.01, 8.35), Vector3(11.33, 0.22, 8.77), 49.0],
+		[Vector3(-9.62, -0.04, 13.05), Vector3(-10.96, 0.20, 13.42), 52.0],
+		[Vector3(8.34, -0.04, 10.95), Vector3(11.46, 1.53, 8.65), 61.0],
+		[Vector3(-3.55, 0.23, 6.04), Vector3(-3.84, 0.025, 5.20), 42.0],
+		[Vector3(-3.93, 0.09, 5.68), Vector3(-3.42, -0.005, 5.27), 35.0]], 2, 680, 14)
+	var post := Garden.FEEDER
+	post.y = Garden.height(post.x, post.z)
+	var stand := Transform3D(Basis(Vector3.UP, 0.4), post)
+	var below := Vector3(-1.67, garden.snow_level(-1.67, 8.75), 8.75)
+	var prints := Vector3(-1.70, garden.snow_level(-1.70, 9.04), 9.04)
+	await sheet("table_" + hour, [
+		[stand * Vector3(0.52, 1.45, 0.81), stand * Vector3(0.0, 1.54, 0.03), 37.0],
+		[stand * Vector3(-0.22, 1.47, 0.39), stand * Vector3(0, 1.475, 0.195), 31.0],
+		[stand * Vector3(0.40, 1.58, 0.043), stand * Vector3(0.05, 1.463, 0.048), 36.0],
+		[post + Vector3(0.35, 0.30, 0.85), post + Vector3(0.0, 1.38, 0.0), 34.0],
+		[below + Vector3(0.08, 0.155, 0.16), below, 36.0],
+		[prints + Vector3(0.07, 0.19, 0.23), prints, 43.0]], 2, 680, 14)
 
 
 func _canopy(hour: String) -> void:
@@ -216,6 +244,24 @@ func _ice_and_trees() -> void:
 		expect(trees.mesh.get_surface_count() == 1 and trees.mesh.get_aabb().size.y > 3.0,
 			"bare tree %d has a full crown on one bark surface" % kind)
 	expect(total == Garden.BARE_SPOTS.size(), "all %d bare trees accounted for" % total)
+	# Keep the close folded shoots on the two garden meshes. The distant
+	# copies keep the simpler sprays, with the same three shared surfaces.
+	var near := 0
+	var placed := 0
+	var triangles_drawn := 0
+	for kind in 3:
+		var firs := (garden.get_node("Firs%d" % kind) as MultiMeshInstance3D).multimesh
+		var mesh := firs.mesh as ArrayMesh
+		var count := 0
+		for i in mesh.get_surface_count(): count += mesh.surface_get_array_index_len(i) / 3
+		if kind < 2: near += count
+		placed += firs.instance_count
+		triangles_drawn += count * firs.instance_count
+		expect(firs.instance_count > 0 and mesh.get_surface_count() == 3 and count > 0
+			and (firs.instance_count == 1 if kind < 2 else count * 4 < near),
+			"fir %d shares wood, needles and snow across %d trees (%d tris)" % [kind, firs.instance_count, count])
+	expect(placed == 17 and triangles_drawn < 150000,
+		"all %d firs fit the geometry budget (%d tris before shadows)" % [placed, triangles_drawn])
 
 
 func _scenery() -> void:
@@ -238,7 +284,7 @@ func _scenery() -> void:
 	expect(lamps.instance_count == 76, "76 porch bulbs share a mesh")
 	for row: Array in [["Bushes", shrubs.mesh, 1], ["Winterberry", fruit.mesh, 2],
 			["PotTree", porch.get_node(^"PotTree").mesh, 3], ["Rail", porch.get_node(^"Rail").mesh, 2],
-			["Bench", porch.get_node(^"Bench").mesh, 1], ["BenchSnow", porch.get_node(^"BenchSnow").mesh, 1],
+			["Deck", porch.get_node(^"Deck").mesh, 2], ["Bench", porch.get_node(^"Bench").mesh, 1], ["BenchSnow", porch.get_node(^"BenchSnow").mesh, 1],
 			["Lantern", porch.lights.get_node(^"Lantern").mesh, 1], ["Bulb", porch.lights.get_node(^"Bulb").mesh, 1],
 			["Wire", porch.lights.get_node(^"Wire").mesh, 1], ["Bulbs", lamps.mesh, 1]]:
 		var mesh := row[1] as ArrayMesh

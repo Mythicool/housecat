@@ -364,7 +364,13 @@ func _trees() -> void:
 			[Vector3(-22.0, 0, 25.0), 2.0], [Vector3(-25.5, 0, 31.2), 2.3], [Vector3(1.1, 0, 29.8), 2.1], [Vector3(15.0, 0, 29.0), 2.4], [Vector3(24.5, 0, 16.1), 2.2], [Vector3(-21.6, 0, 11.2), 2.3], [Vector3(22.0, 0, -10.2), 2.0], [Vector3(-24.0, 0, -12.0), 2.2], [Vector3(8.0, 0, -22.0), 2.1], [Vector3(-12.0, 0, -22.0), 1.9]]:
 		var p: Vector3 = s[0]
 		p.y = height(p.x, p.z) - 0.1
-		firs[2 if Vector2(p.x, p.z).length() > 24.0 else firs[0].size() % 2 if firs[0].size() <= firs[1].size() else 1].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(1, _rng.randf_range(0.95, 1.2), 1) * float(s[1])), p))
+		# Only the two trees on the playable side of the house need
+		# three-way shoots. Use the lighter mesh beyond the fence.
+		var batch := 2
+		if p.z > Plan.BOUNDS.end.y and FENCE.has_point(Vector2(p.x, p.z)):
+			batch = 0 if p.x < 0.0 else 1
+		firs[batch].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU)
+				.scaled(Vector3(1, _rng.randf_range(0.95, 1.2), 1) * float(s[1])), p))
 	for i in 3: Kit.spread(self, "Firs%d" % i, fir[i], firs[i])
 
 
@@ -538,6 +544,7 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 		var full := 1.0 + 0.30 * bulge.get_noise_2d(cos(yaw) * 1.3, y * 1.2 + sin(yaw) * 1.3)
 		var len := (1.10 * pow(1.0 - f, 0.95) + 0.09) * _rng.randf_range(0.62, 1.15) * full
 		var upper := smoothstep(0.16, 0.77, f)
+		var low := 1.0 - smoothstep(0.24, 0.49, f) if twigs == 6 else 0.0
 		var lift := lerpf(0.02, 0.80, f * f * f) + 0.13 * upper * sin(yaw * 4.7)
 		var droop := lerpf(0.62, 0.28, f) * _rng.randf_range(0.8, 1.35)
 		var root := Transform3D(Basis(Vector3.UP, yaw), Vector3(0, y, 0))
@@ -548,6 +555,10 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 			var q := j / float(steps)
 			var bend := droop * q * q * (1.0 - 0.16 * q)
 			var lift_tip := 0.055 * smoothstep(0.76, 1.0, q)
+			# The weight sits behind the fresh tip, which turns back
+			# up, sometimes just clear of the snow at ground level.
+			bend += low * 0.044 * smoothstep(0.22, 0.78, q)
+			lift_tip += low * (0.107 + 0.045 * sin(yaw * 1.7)) * smoothstep(0.78, 1.0, q)
 			spine.append(len * Vector3(0.054 * sin(yaw) * q * q, lift * q - bend + lift_tip, -q * (1.0 - 0.18 * droop * q)))
 		var line := func(q: float) -> Vector3:
 			var j := mini(steps - 1, int(q * steps))
@@ -560,9 +571,10 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 		# The short upper branches still carry full-length needles. Let
 		# these sprays hang across the gaps between successive whorls.
 		var breadth := len * 0.13 + 0.023 + 0.023 * upper
-		var fold := 0.44 + 0.14 * upper
+		var fold := 0.44 + 0.14 * upper + 0.10 * low
 		var spread := func(v: float) -> float:
-			return breadth * pow(sin(PI * (0.21 + v * 0.789)), 0.72)
+			var taper := 1.0 - low * (0.10 + 0.29 * smoothstep(0.48, 0.93, v))
+			return breadth * taper * pow(sin(PI * (0.21 + v * 0.789)), 0.72)
 		var centre := func(u: float, v: float) -> Vector3:
 			var s := 1.0 - 2.0 * u
 			var w := float(spread.call(v)) * (0.95 + 0.11 * sin(v * 13.0 + id + s))
@@ -575,30 +587,40 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 			var size := len * (0.56 - 0.34 * v0) * _rng.randf_range(0.8, 1.25)
 			var open := side * _rng.randf_range(0.65, 0.95)
 			var curl := 0.076 + 0.064 * sin(id + 2.3 * t)
+			curl += low * (0.08 + 0.07 * cos(id + 3.5 * t))
 			var tilt := lift * 0.28 + upper * 0.16 * cos(id + 2.8 * t)
 			var way := func(v: float) -> Vector3:
 				var arch := tilt - droop * (0.55 + 0.55 * v) + curl * v * v
 				return from + Vector3(sin(open), arch, -cos(open)) * (size * v)
 			k.tint = tone.lerp(Color("a4c8bb"), 0.17 + 0.16 * sin(id + 4.2 * t))
-			_needles(k, root, way, size * 0.19 + 0.013 + upper * 0.015, needles, _rng.randf() * 9.0, open)
+			var phase := _rng.randf() * 9.0
+			var width := size * 0.19 + 0.013 + upper * 0.015
+			if low > 0.0:
+				_fir_fan(k._bufs[needles], root, way, width, k.tint, phase)
+			else:
+				_needles(k, root, way, width, needles, phase, open)
 		k.tint = Color.WHITE
 		if _rng.randf() < 0.72:
 			var a := _rng.randf_range(0.18, 0.42)
 			var b := _rng.randf_range(0.72, 1.0)
 			var wide := len * _rng.randf_range(0.10, 0.17) + 0.02
 			var pad := func(u: float, v: float) -> Vector3:
+				# Round the corners in both directions, then roll the rim
+				# into the needles along the same bends as the branch.
 				var s := 2.0 * u - 1.0
-				# Pull the corners inward. The rim sinks just beneath the
-				# folded needles, even on a short twig near the crown.
 				var t := 2.0 * v - 1.0
-				var q := lerpf(b, a, 0.5 + 0.5 * t * (1.0 - 0.42 * s * s))
+				var across := s * sqrt(1.0 - 0.5 * t * t)
+				var along := t * sqrt(1.0 - 0.5 * s * s)
+				var q := lerpf(b, a, 0.5 + 0.5 * along)
 				var p: Vector3 = line.call(q)
 				var waist := minf(wide + upper * 0.015, spread.call(q))
-				var w := waist * (1.0 - 0.45 * t * t) * (0.89 + 0.09 * sin(yaw + 9.0 * v + s))
-				var crown := (0.018 + 0.41 * w) * (1.0 - s * s) * (1.0 - t * t)
-				var x := (s + 0.07 * sin(yaw + v * 5.0)) * w
-				return p + Vector3(x, crown - (fold + 0.05) * absf(x) - 0.008, 0)
-			k.sheet(4, 4 if twigs == 6 and len > 0.5 else 3, pad, root, white)
+				var w := waist * (0.80 + 0.10 * sin(yaw + 9.0 * v + s))
+				var x := w * (across + 0.09 * sin(yaw + 5.0 * v))
+				var rim := (1.0 - s * s) * (1.0 - t * t)
+				var crown := (0.016 + 0.41 * w) * sqrt(rim)
+				return p + Vector3(x, crown - (fold + 0.05) * absf(x) - 0.009, 0)
+			var rows := 6 if low > 0.0 else (4 if twigs == 6 and len > 0.5 else 3)
+			k.sheet(4, rows, pad, root, white)
 	# A narrow leader with three ascending shoots breaks up the silhouette
 	# against the sky. Attach the shoots below the tip of the trunk.
 	var top := func(v: float) -> Vector3: return Vector3(0.012 * v * v, 3.24 + 0.29 * v, 0.0)
@@ -611,6 +633,64 @@ func _fir(k: Kit, arms: int, twigs: int) -> void:
 				return Vector3(0, (0.15 - 0.016 * i) * v, -(0.13 - 0.021 * i) * v * (1.3 - 0.3 * v))
 			_needles(k, start, shoot, 0.034 - 0.003 * i, needles, 1.4 * i, 0.0)
 	k.shift = shift
+
+
+## At cat height the flat sides of a single broad spray show through the
+## gaps. Split it into three narrow shoots, six more triangles per twig.
+static func _fir_fan(buf: Kit.Buf, root: Transform3D, line: Callable, width: float, tint: Color, phase: float) -> void:
+	var base: Vector3 = root * line.call(0.0)
+	var elbow: Vector3 = root * line.call(0.5)
+	var tip: Vector3 = root * line.call(1.0)
+	var across := (tip - base).cross(Vector3.UP).normalized()
+	elbow += across * (width * 0.21 * sin(phase))
+	_fir_shoot(buf, base, elbow, tip, width * 0.58, tint, phase)
+	# Stagger the two side shoots along the actual first segment.
+	# The lower of the pair hangs further out below its neighbours.
+	for side: float in [-1.0, 1.0]:
+		var wave := sin(phase + side * 1.37)
+		var start := base.lerp(elbow, 0.66 + 0.28 * wave)
+		var reach := elbow.lerp(tip, 0.51 + 0.19 * cos(phase * 2.1 + side))
+		var out := across * side * width
+		var end := reach + out * (1.02 - 0.19 * wave) - Vector3.UP * width * (0.62 - 0.45 * wave)
+		var mid := start.lerp(end, 0.52) + out * 0.13 - Vector3.UP * width * (0.10 + 0.16 * wave)
+		_fir_shoot(buf, start, mid, end, width * (0.45 - 0.06 * wave), tint, phase + side * 2.3)
+
+
+## A folded, twisting spray around a bent midrib. Each shoot has its own
+## complete needle pattern with the stem at u=0.5 from base to tip.
+static func _fir_shoot(buf: Kit.Buf, base: Vector3, elbow: Vector3, tip: Vector3, width: float, tint: Color, phase: float) -> void:
+	var first := buf.v.size()
+	var axis := base.direction_to(tip)
+	var across := axis.cross(Vector3.UP).normalized().rotated(axis, 0.48 * sin(phase))
+	var up := across.cross(axis)
+	var twist := across.rotated(axis, 0.46 * cos(phase * 1.7))
+	var face := twist.cross(axis)
+	var lower := base.lerp(elbow, 0.68) - up * (width * 0.42)
+	var upper := elbow.lerp(tip, 0.47) - face * (width * 0.36)
+	var wing := across * width
+	var end := twist * (width * (0.72 + 0.14 * sin(phase)))
+	buf.v.append(elbow)
+	buf.v.append(base)
+	buf.v.append(lower - wing)
+	buf.v.append(upper - end)
+	buf.v.append(tip)
+	buf.v.append(upper + end)
+	buf.v.append(lower + wing)
+	buf.uv.append(Vector2(0.5, 0.5))
+	buf.uv.append(Vector2(0.5, 0.0))
+	buf.uv.append(Vector2(0.0, 0.34))
+	buf.uv.append(Vector2(0.0, 0.735))
+	buf.uv.append(Vector2(0.5, 1.0))
+	buf.uv.append(Vector2(1.0, 0.735))
+	buf.uv.append(Vector2(1.0, 0.34))
+	for normal: Vector3 in [up + face, up, up - across * 0.52, face - twist * 0.52, face, face + twist * 0.52, up + across * 0.52]:
+		var n := normal.normalized()
+		var t := axis.cross(n)
+		buf.n.append(n)
+		buf.t.append(Vector4(t.x, t.y, t.z, 1.0))
+		buf.c.append(tint)
+	for j in 6:
+		buf.tri.append(Vector3(first, first + 1 + j, first + 1 + (j + 1) % 6))
 
 
 ## One continuous strip on either side of the stem. The margin dips inward
@@ -849,48 +929,14 @@ func _winterberry(places: Array, hull: PackedVector3Array) -> void:
 	Kit.spread(self, "Winterberry", k.mesh(), places, false)
 
 
-## A little house on a post. The birds of a later task land on it.
+## Keep the landing dowel at the height of the robin's feet and the tray collider.
 func _feeder() -> void:
 	var k := Kit.new()
 	var wood := mat(&"oak", Color(0.79, 0.68, 0.56), 0.0)
 	var finish := mat(&"", Color.WHITE, 0.0)
 	k.frame = Transform3D(Basis(Vector3.UP, 0.4), Vector3(FEEDER.x, height(FEEDER.x, FEEDER.z), FEEDER.z))
-	k.extrude(Kit.round_rect(0.07, 1.45, 0.0), 0.07, Vector3(0, 0.70, 0), wood, 0.003, true)
-	k.tint = Color("495457")
-	k.extrude(Kit.round_rect(0.076, 0.24, 0.0), 0.076, Vector3(0, 0.055, 0), finish, 0.002, true)
-	k.box(Vector3(0.082, 0.014, 0.082), Vector3(0, 0.171, 0), finish, 0.0)
-	# The underside of the table bears on a housed block with paired
-	# curved knees. Keep the top of the tray at the original landing.
-	k.tint = Color("e6c7af")
-	k.extrude(Kit.round_rect(0.108, 0.054, 0.0), 0.099, Vector3(0, 1.384, 0), wood, 0.003)
-	k.tint = Color.WHITE
-	k.extrude(Kit.round_rect(0.40, 0.32, 0.008, 2), 0.02, Kit.put(0, 1.42, 0, 0, -90), wood, 0.002)
+	preload("res://src/house/bird_table.gd").frame(k, wood, finish)
 	for s: float in [-1.0, 1.0]:
-		var knee := []
-		for p: Vector2 in [Vector2(0.032, 1.233), Vector2(0.047, 1.241), Vector2(0.055, 1.267),
-				Vector2(0.075, 1.307), Vector2(0.103, 1.341), Vector2(0.135, 1.366),
-				Vector2(0.174, 1.380), Vector2(0.181, 1.413), Vector2(0.148, 1.413),
-				Vector2(0.089, 1.361), Vector2(0.032, 1.289)]:
-			knee.append(Vector2(s * p.x, p.y))
-		k.extrude(knee, 0.031, Kit.HERE, wood, 0.002)
-		k.extrude(Kit.round_rect(0.32, 0.03, 0.0), 0.016, Kit.put(s * 0.19, 1.44, 0, 90), wood, 0.0015)
-		k.tint = Color("9c412e")
-		k.extrude(Kit.round_rect(0.366, 0.035, 0.0), 0.016, Vector3(0, 1.442, s * 0.15), finish, 0.002)
-		k.tint = Color("dfad74")
-		k.lathe([[0, -0.174], [0.007, -0.172], [0.007, 0.172], [0, 0.174]],
-				Kit.put(0, 1.428, 0.202 * s, 0, 0, 90), finish, 0.0, 8)
-		k.tint = Color.WHITE
-		for x: float in [-0.13, 0.13]:
-			k.extrude([[-0.034, -0.009], [0.014, -0.009], [0.035, -0.004], [0.035, 0.006], [-0.034, 0.006]],
-					0.016, Kit.put(x, 1.418, s * 0.18, -90 * s), wood, 0.001)
-			var post := Vector3(x, 1.429, s * 0.11)
-			k.lathe([[0.016, 0.0], [0.016, 0.032], [0.012, 0.035], [0.012, 0.044],
-					[0.009, 0.049], [0.009, 0.175], [0.012, 0.184], [0.012, 0.194],
-					[0.016, 0.198], [0.016, 0.226]], post, wood, 0.0, 6)
-			k.tint = Color("423c38")
-			k.lathe([[0.005, 0.0], [0.004, 0.002], [0, 0.003]],
-					Kit.put(x, 1.443, s * 0.157, 0, s * 90), finish, 0.0, 6)
-			k.tint = Color.WHITE
 		_feeder_gable(k, s, wood, finish)
 	_seed_tray(k, finish)
 	for s: float in [-1.0, 1.0]:

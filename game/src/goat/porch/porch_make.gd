@@ -39,14 +39,49 @@ static func snow() -> Material: return Garden.mat(&"", Color.WHITE, 1.0)
 static func deck(root: Node3D) -> void:
 	var k := Kit.new()
 	var w := Garden.mat(&"oak", WOOD, 0.9)
-	var d := Garden.mat(&"oak", DARK, 0.8)
+	# The fascia under the boards and the sheltered sill share a dry surface.
+	var d := Garden.mat(&"oak", Color.WHITE, 0.0)
 	var wide := Porch.X1 - Porch.X0
 	var deep := Porch.Z1 - Porch.Z0
 	var mid := Vector3((Porch.X0 + Porch.X1) * 0.5, Porch.DECK, (Porch.Z0 + Porch.Z1) * 0.5)
 	for i in ceili(deep / 0.145): k.box(Vector3(wide + 0.06, 0.028, 0.138), Vector3(mid.x, Porch.DECK - 0.014, Porch.Z0 + 0.07 + i * 0.145), w, 0.004)
+	k.tint = DARK
 	k.box(Vector3(wide + 0.02, 0.20, 0.035), Vector3(mid.x, Porch.DECK - 0.13, Porch.Z1 + 0.02), d)
 	for x: float in [Porch.X0 - 0.01, Porch.X1 + 0.01]: k.box(Vector3(0.035, 0.20, deep), Vector3(x, Porch.DECK - 0.13, mid.z), d)
+	_outer_sill(k, d)
 	k.build(root, "Deck")
+
+
+## Profiles are (distance out from the room, height). The oak threshold
+## ends at 300 mm. Below its nose follow Porch._ground's 90 in 140 slope.
+static func _outer_sill(k: Kit, mat: Material) -> void:
+	var door: Dictionary = Plan.OPENINGS[&"porch"]
+	var half := (float(door.to) - float(door.from)) * 0.5
+	k.frame = Kit.put(float(door.from) + half, 0, door.at)
+	k.tint = Color("86694f")
+	k.extrude([[0.297, -0.008], [0.303, -0.008], [0.303, -0.0205],
+		[0.380, -0.070], [0.380, Porch.DECK - 0.002], [0.297, Porch.DECK - 0.002]],
+		2.0 * half, Kit.put(0, 0, 0, -90), mat, 0.001, true)
+	# A continuous rubber bed shows through the joint between the two
+	# zinc covers. The folded hem kicks water clear of the wood below.
+	k.tint = Color("393737")
+	k.box(Vector3(2.0 * half - 0.002, 0.027, 0.0264), Vector3(0, 0.0035, 0.2892), mat, 0.0007)
+	for side: float in [-1.0, 1.0]:
+		k.tint = Color("a9a5995c") # outdoor.gdshader, galvanised steel
+		k.extrude([[0.280, 0.0165], [0.280, 0.019], [0.301, 0.018],
+			[0.305, 0.014], [0.305, 0.003], [0.309, 0.000], [0.308, -0.002],
+			[0.302, 0.002], [0.302, 0.0165]], half - 0.003,
+			Kit.put(side * half * 0.5, 0, 0, -90), mat, 0.0004)
+		for i in 4:
+			var x := side * lerpf(0.065, half - 0.065, i / 3.0)
+			var at := Kit.put(x, 0.0085, 0.305, 0, 0, side * (25 + 47 * i))
+			k.tint = Color("d5cfc25c")
+			k.lathe([[0.0044, -0.0005], [0.0044, 0.0004], [0.0036, 0.001], [0, 0.001]],
+				at * Kit.put(0, 0, 0, 0, 90), mat, 0.0, 8)
+			k.tint = Color("3c3834")
+			k.box(Vector3(0.006, 0.001, 0.0004), at * Kit.put(0, 0, 0.001), mat, 0.0)
+	k.frame = Kit.HERE
+	k.tint = Color.WHITE
 
 
 ## Keep the gap in the boards, wire, lamps and collisions aligned with the ramp.

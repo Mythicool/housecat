@@ -33,7 +33,7 @@ func go() -> void:
 		if World.args.has("detail-cost"): await _detail_cost()
 
 
-## Compare the home view, winterberry hedge, bench corner and trees in turn.
+## Compare the home view, winterberry hedge, bench corner, bare trees and firs.
 ## Freeze weather and actors for each comparison.
 func _detail_cost() -> void:
 	var yard := porch.get_node(^"BackGarden")
@@ -73,6 +73,14 @@ func _detail_cost() -> void:
 			(shade.multimesh.mesh as ArrayMesh).surface_get_array_index_len(0) / 3, " triangles")
 		print("  bare tree ", kind, ": ", tree.multimesh.instance_count, " copies of ",
 			(tree.multimesh.mesh as ArrayMesh).surface_get_array_index_len(0) / 3, " triangles")
+	var firs: Array[GeometryInstance3D] = []
+	for kind in 3:
+		var fir := garden.get_node("Firs%d" % kind) as MultiMeshInstance3D
+		firs.append(fir)
+		var mesh := fir.multimesh.mesh as ArrayMesh
+		var count := 0
+		for surface in mesh.get_surface_count(): count += mesh.surface_get_array_index_len(surface) / 3
+		print("  fir ", kind, ": ", fir.multimesh.instance_count, " copies of ", count, " triangles")
 	var paused := get_tree().paused
 	var cap := Engine.max_fps
 	var speed := World.clock.speed
@@ -90,6 +98,9 @@ func _detail_cost() -> void:
 	look(Vector3(2.33, -0.09, 10.48), Vector3(2.9, 1.24, 11.8), 79.0)
 	await _paired_cost("trees", trees)
 	if World.args.has("pictures"): await snap("crown")
+	look(Vector3(9.27, -0.065, 10.82), Vector3(11.6, 0.46, 8.6), 61.0)
+	await _paired_cost("firs", firs)
+	if World.args.has("pictures"): await snap("spruce")
 	game_view()
 	Engine.max_fps = cap
 	World.clock.speed = speed

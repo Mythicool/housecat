@@ -321,27 +321,93 @@ static func _feeder(k: Kit, m: Material, garden: Garden, rng: RandomNumberGenera
 	_post_drift(k, m, garden, post)
 	for i in 32:
 		var ray := Vector2.from_angle(rng.randf_range(-0.45, 1.63))
-		var p := post + ray * rng.randf_range(0.135, 0.35)
-		k.frame = _rest(garden, p, rng.randf() * TAU)
-		k.frame.origin.y -= 0.0003 + 0.00015 * (i % 4)
-		var a := Vector3(0, -0.0004, -0.005)
-		var b := Vector3(0, 0.0025, -0.001)
-		var c := Vector3(0, 0.0006, rng.randf_range(0.005, 0.009))
-		var shell := Color("382c26").lerp(Color("947044"), rng.randf())
-		for side: float in [-1.0, 1.0]:
-			k.tint = shell.lightened(0.29 if side > 0 and i % 3 == 0 else 0.0)
-			k.quad(a, Vector3(0.002 * side, 0, -0.003), Vector3(0.003 * side, 0.0005, 0.001), b, m)
-			k.quad(b, Vector3(0.003 * side, 0.0005, 0.001), c + Vector3.RIGHT * side * 0.0004, c, m)
-	# Paired hops toward the seed, three toes forward and one pointing back.
-	for i in 4:
-		var pair := post + Vector2(0.175 + 0.043 * sin(i * 1.4), 0.67 - 0.121 * i)
-		for side: float in [-1.0, 1.0]:
-			var p := pair + Vector2(0.018, 0.006 * sin(1.8 * i)) * side
-			k.frame = _rest(garden, p, 0.24 - 0.18 * side - 0.54 * cos(i * 1.4))
-			for angle: float in [-0.80, 0.0, 0.80, PI]:
-				var d := Vector3.FORWARD.rotated(Vector3.UP, angle)
-				var tip := d * (0.021 if angle == 0.0 else 0.014) + Vector3.UP * 0.00065
-				var w := Vector3.UP.cross(d) * 0.0018
-				var heel := Vector3.UP * 0.0009
-				k.tint = Color("879bb1")
-				k.quad(heel - w, heel + w, tip + w * 0.23, tip - w * 0.23, m)
+		var p := post + ray * rng.randf_range(0.15, 0.35)
+		var pose := Transform2D(-rng.randf() * TAU, p)
+		var span := rng.randf_range(0.010, 0.014)
+		var coat := Color("291f1c").lerp(Color("94613c"), rng.randf())
+		_husk(k, m, garden, pose, span, coat, i)
+	# The robin turns in towards the spill and shortens its last step.
+	for i in 6:
+		var t := (i + 0.14 * sin(1.95 * i)) / 5.0
+		var side := 1.0 if i % 2 == 0 else -1.0
+		var p := post + Vector2(0.17 + 0.045 * sin(3.3 * t), 0.665 - 0.355 * t)
+		var yaw := atan(0.42 * cos(3.3 * t))
+		p += Vector2.RIGHT.rotated(yaw) * side * 0.015
+		var foot := Transform2D(yaw + 0.13 * side, p)
+		_bird_print(k._bufs[m], garden, foot, 0.82 + 0.17 * cos(i * 2.18))
+
+
+## Half shells still joined at the blunt end. The torn edges curl inwards
+## at different heights, exposing a sliver of the light lining.
+static func _husk(k: Kit, m: Material, garden: Garden, pose: Transform2D, span: float, coat: Color, i: int) -> void:
+	var buf: Kit.Buf = k._bufs[m]
+	var width := span * (0.24 + 0.035 * cos(2.3 * i))
+	var split := 0.12 + 0.11 * sin(i * 1.65)
+	var lean := 0.29 * cos(i * 4.7)
+	# A contact shadow just under the exposed shell. SeedSpill casts none.
+	k.tint = Color("e7ecf4")
+	k.sheet(2, 2, func(u: float, v: float) -> Vector3:
+		var p := pose * Vector2((u - 0.5) * width * 3.6, (v - 0.5) * span * 1.45)
+		var h := 0.00045 if u == 0.5 and v == 0.5 else -0.0003
+		return Vector3(p.x, garden.snow_level(p.x, p.y) + h, p.y), Kit.HERE, m)
+	buf.c[buf.c.size() - 5] = Color("788aa2")
+	for side: float in [-1.0, 1.0]:
+		k.tint = coat.darkened(0.32)
+		var first := buf.v.size()
+		k.sheet(2, 4, func(u: float, v: float) -> Vector3:
+			var t := u if side > 0.0 else 1.0 - u
+			var radius := width * (0.08 + (1.18 - 0.54 * v) * sin(PI * pow(v, 0.73)))
+			var gap := split * v * 2.0
+			var x := side * radius * (gap + t * (1.0 - 0.42 * gap))
+			var p := pose * Vector2(x, span * (v - 0.5))
+			var arch := 0.86 + side * lean - 0.73 * t * t - 0.28 * gap
+			var h := radius * arch * (1.0 - t) + radius * 0.57 * sin(PI * t) - 0.00027
+			return Vector3(p.x, garden.snow_level(p.x, p.y) + h, p.y), Kit.HERE, m)
+		for row in 5:
+			var j := first + row * 3
+			var lining := 0.34 + 0.26 * sin(1.9 * i + side + row * 0.7)
+			buf.c[j + (0 if side > 0 else 2)] = coat.lerp(Color("f2d099"), lining)
+			buf.c[j + 1] = coat
+
+
+## The outline of one side in millimetres, heel to middle claw. Each
+## spoke pairs the compressed bed (xy) with the outside of the bank (zw).
+## A single contour keeps snow ridges from crossing at the base of the toes.
+static func _bird_print(buf: Kit.Buf, garden: Garden, foot: Transform2D, depth: float) -> void:
+	var outline: Array[Vector4] = [
+		Vector4(0, 5, 0, 8.5), Vector4(-1.8, 2, -4.7, 4), Vector4(-2.75, -0.6, -5.65, 0.9),
+		Vector4(-7.9, -5.7, -10.5, -3.9), Vector4(-11.7, -10.8, -14.9, -10.8),
+		Vector4(-11.4, -11.5, -12.4, -14.4), Vector4(-6.5, -8.1, -5.3, -11.3),
+		Vector4(-1.3, -3.3, -3.65, -9.6), Vector4(-1.15, -10.8, -3.6, -12.6),
+		Vector4(-0.7, -17, -3.4, -18.3), Vector4(0, -20.2, 0, -22.9)]
+	var base := buf.v.size()
+	var count := 2 * (outline.size() - 1)
+	var snow := Color("e7ecf4")
+	var shade := snow.lerp(Color("667e9e"), depth)
+	_print_point(buf, garden, foot.origin, 0.00044, Vector3.UP, shade.darkened(0.12))
+	for i in count:
+		var q := outline[mini(i, count - i)]
+		var scale := Vector2(-0.001 if i >= outline.size() else 0.001, 0.001)
+		var bed := foot * (Vector2(q.x, q.y) * scale)
+		var edge := foot * (Vector2(q.z, q.w) * scale)
+		var outward := Vector3(edge.x - bed.x, 0.0, edge.y - bed.y).normalized()
+		var lump := sin(i * 2.23 + foot.origin.y * 85.0)
+		var rim := bed.lerp(edge, 0.5 + 0.09 * lump)
+		var crest := 0.00065 + depth * (0.0011 + 0.00048 * lump)
+		_print_point(buf, garden, bed, 0.0005, Vector3.UP - outward * 0.48, shade)
+		_print_point(buf, garden, rim, crest, Vector3.UP + outward * 0.08, snow)
+		_print_point(buf, garden, edge, -0.0006, Vector3.UP + outward * 0.28, snow)
+		var j := base + 1 + i * 3
+		var next := base + 1 + ((i + 1) % count) * 3
+		buf.tri.append(Vector3(base, j, next))
+		for r in 2:
+			buf.tri.append(Vector3(j + r, j + r + 1, next + r + 1))
+			buf.tri.append(Vector3(j + r, next + r + 1, next + r))
+
+
+static func _print_point(buf: Kit.Buf, garden: Garden, p: Vector2, h: float, normal: Vector3, tint: Color) -> void:
+	buf.v.append(Vector3(p.x, garden.snow_level(p.x, p.y) + h, p.y))
+	buf.n.append(normal.normalized())
+	buf.t.append(Vector4(1, 0, 0, 1))
+	buf.uv.append(p)
+	buf.c.append(tint)

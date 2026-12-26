@@ -4,6 +4,7 @@ extends Node3D
 
 const RAIL := 0.202
 const FEEDER_YAW := 0.4
+const POST_YAW := 0.12
 const CROSSING := 1.43
 const NECK := Vector3(0, 0.026, -0.029)
 # Height, half-width, front and back of the same section, in millimetres.
@@ -26,6 +27,8 @@ var _time := 0.0
 var _age := 0.0
 var _hop := 0.0
 var _legs: MeshInstance3D
+var _grip: Mesh
+var _splay: Mesh
 var _body := Node3D.new()
 var _neck := Skeleton3D.new()
 var _wings: Array[MeshInstance3D] = []
@@ -44,6 +47,9 @@ func _ready() -> void:
 	var x := f.position.x + 5.0 * f.size.x / int(f.size.x / Garden.POST_SPAN)
 	_post = Vector3(x, World.house.garden.snow_level(x, f.end.y) + 1.134, f.end.y)
 	_down()
+	_legs = _feet(false).build(self, "Claws")
+	_grip = _legs.mesh
+	_splay = _feet(true).mesh()
 	_make_body()
 	for side: float in [-1.0, 1.0]:
 		_make_wing(side)
@@ -81,21 +87,51 @@ func _down() -> void:
 	_plume.set_shader_parameter("gain", 1.0)
 
 
+## The two slopes on each side of the fifth cap's crown in Garden._fence_bay.
+## Within a toe's reach the diagonal between faces adds less than half a mm.
+func _snow_at(x: float, z: float) -> float:
+	var p := Vector3(x, 0, z).rotated(Vector3.UP, POST_YAW)
+	return 7.32 - maxf(0.34 * p.x, -0.032 * p.x) - maxf(0.086 * p.z, -0.287 * p.z)
+
+
+## Dimensions in millimetres. A short feathered thigh overlaps the moving
+## belly. The hocks bend back and the three long toes fan forwards.
+func _feet(snow: bool) -> Kit:
+	var k := Kit.new()
+	k.frame = Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3.ZERO)
+	for side: float in [-1.0, 1.0]:
+		var x := 11.0 * side
+		var y := _snow_at(x, 0) + 1.15 if snow else 1.15
+		var pad := Vector3(x, y, 0)
+		k.tint = Color("c6b69d")
+		k.tube([Vector3(x, 18, 7.8), Vector3(x, 20, 7.4), Vector3(x, 24, 5.5),
+				Vector3(0.84 * x, 31, 1)], [1.5, 3.2, 5.0, 5.8], Kit.HERE, _plume, false, 0, 8)
+		k.tint = Color("754938")
+		k.tube([pad - Vector3.UP, pad, pad + Vector3(0, 1.6, 0.6), Vector3(x, 15, 7.1),
+				Vector3(x, 17.4, 8.1), Vector3(x, 18.8, 8), Vector3(x, 21, 7)],
+				[0.3, 1.64, 1.2, 1.3, 1.76, 1.68, 1.44], Kit.HERE, _plume, false, 0, 7)
+		for i in range(-1, 3):
+			var path := [pad]
+			var spread := side * (0.2 if i == 2 else i + 0.12)
+			if snow:
+				var reach := 11.5 if i == 2 else (-16.5 if i == 0 else -12.8)
+				for f: float in [0.22, 0.48, 0.71, 0.84, 0.94, 1.0]:
+					var u := x + spread * (8.0 - f) * f
+					var z := reach * f
+					var rise := 0.85 + 0.22 * cos(14.0 * f) - 1.2 * smoothstep(0.83, 1.0, f)
+					path.append(Vector3(u, _snow_at(u, z) + rise, z))
+			else:
+				# Curl around the 7 mm radius rail, with a shorter outside toe.
+				for f: float in [0.18, 0.38, 0.57, 0.73, 0.88, 1.0]:
+					var a := f * (2.20 - 0.31 * absf(spread)) * (1.0 if i == 2 else -1.0)
+					var r := 8.1 - 0.66 * f - 0.64 * smoothstep(0.78, 1.0, f)
+					path.append(Vector3(x + 5.0 * spread * f, r * cos(a) - 7.0, r * sin(a)))
+			k.tube(path, [1.15, 1.02, 0.86, 0.94, 0.72, 0.43, 0.09], Kit.HERE, _plume, false, 0, 5)
+	return k
+
+
 func _make_body() -> void:
 	var k := Kit.new()
-	k.tint = Color("65412e")
-	for side: float in [-1.0, 1.0]:
-		var x := 0.011 * side
-		k.tube([Vector3(x, 0.001, 0), Vector3(x, 0.021, 0.009), Vector3(x, 0.035, 0)],
-				[0.0011, 0.0016, 0.0021], Kit.HERE, _plume, false, 0, 6)
-		for i in range(-1, 3):
-			var z := 0.008 if i == 2 else -0.008
-			var spread := 0.0 if i == 2 else i * 0.004
-			k.tube([Vector3(x, 0.001, 0), Vector3(x + spread, -0.001, z * 0.7),
-					Vector3(x + spread, -0.006, z), Vector3(x + spread, -0.010, z * 0.8)],
-					[0.0011, 0.00095, 0.00068, 0.00016], Kit.HERE, _plume, false, 0, 5)
-	_legs = k.build(self, "Claws")
-	k = Kit.new()
 	k.sheet(44, CONTOUR.size() - 1, func(u: float, v: float) -> Vector3:
 		var s: Vector4 = CONTOUR[roundi(v * (CONTOUR.size() - 1))]
 		return Vector3(s.y * cos(TAU * u), s.x, lerpf(s.z, s.w, 0.5 + 0.5 * sin(TAU * u))) * 0.001,
@@ -103,9 +139,13 @@ func _make_body() -> void:
 	var plumage: Kit.Buf = k._bufs[_plume]
 	_plumage(plumage)
 	var throat := plumage.v.size()
+	# Turn the vane's long axis towards the tail and fan out from the rump.
+	k.frame = Kit.put(0, 0, 0, -90)
 	for i in range(-3, 4):
-		k.tint = Color("4f423d").lerp(Color("8d7454"), absf(i) * 0.22)
-		k.sphere(Vector3(0.0046, 0.0015, 0.036), Kit.put(i * 0.0039, -0.001 - absf(i) * 0.0007, 0.059, i * 2.1, 6), _plume, 10)
+		var outer := absf(i) / 3.0
+		var start := Vector3(26, -1.0 - outer, i * 2.5)
+		var end := Vector3(96 - 7 * outer * outer, -6.2 - 1.8 * outer, i * 4.85)
+		_feather(k, start, end, 4.65, 2.4, Color("493d35").lerp(Color("715a45"), outer), true)
 	var face := plumage.v.size()
 	k.frame = Transform3D(Basis.IDENTITY, NECK)
 	_make_face(k)
@@ -190,54 +230,63 @@ func _make_wing(side: float) -> void:
 	k.frame = Transform3D(Basis.from_scale(Vector3(side, 1, 1)), Vector3.ZERO)
 	# The shoulder rolls out of the mantle. In the folded pose local Y
 	# faces outwards and the long axis draws in towards the tail.
-	k.tint = Color("776149")
-	k.sheet(16, 11, func(u: float, v: float) -> Vector3:
+	k.tint = Color("796348")
+	k.sheet(20, 12, func(u: float, v: float) -> Vector3:
 		var bow := maxf(0.001, sin(PI * v))
 		var span := 0.5 - 0.5 * cos(PI * v)
-		var crown := 0.018 * bow * (1.27 - 0.54 * span)
-		return Vector3(-0.012 + 0.071 * span, -0.001 + cos(TAU * u) * crown,
-				0.002 * span - 0.018 * bow * sin(TAU * u)), Kit.HERE, _plume, Vector2(0.11, 0.071))
+		var crown := 0.0175 * bow * (1.41 - 0.95 * span)
+		return Vector3(-0.012 + 0.065 * span, -0.0014 + cos(TAU * u) * crown,
+				0.002 * span - 0.017 * bow * sin(TAU * u)), Kit.HERE, _plume, Vector2(0.11, 0.065))
 	# Rounded fan, with the longest primaries just behind the leading edge.
 	for i in 8:
 		var t := i / 7.0
-		var reach := 0.084 - 0.036 * (t - 0.22) * (t - 0.22) - 0.009 * t
-		var root := Vector3(0.014, 0.002, -0.009 + 0.017 * t)
-		var tip := Vector3(reach, 0.003 + 0.004 * sin(PI * t), -0.009 + 0.023 * t)
-		_feather(k, root, tip, 0.0049, 0.006, Color("43392f").lerp(Color("735b43"), t))
-	# Staggered coverts start under the shoulder and arc over the quills.
+		var reach := 84.0 - 51.0 * (t - 0.27) * (t - 0.27) - 4.0 * t
+		var root := Vector3(14, 4, -7 + 15 * t)
+		var tip := Vector3(reach, 3.2 + 1.3 * sin(PI * t), -8 + 21 * t)
+		_feather(k, root, tip, 4.35, 6.0, Color("493c33").lerp(Color("685340"), t))
+	# Overlap the long feathers with two staggered rows of shorter coverts.
+	# The roots hide in the shoulder, the tips follow its outer curve.
 	for row in 2:
-		for i in 6:
-			var t := (i + 0.42 * row) / 5.42
+		for i in 5:
+			var t := (i + 0.44 * row) / 4.44
 			var arch := sin(PI * t)
-			var root := Vector3(0.009 - 0.009 * row, 0.003, -0.008 + 0.016 * t)
-			var reach := 0.047 + 0.009 * arch - 0.016 * row - 0.006 * t
-			var tip := Vector3(reach, 0.006 + 0.005 * arch + 0.004 * row, -0.011 + 0.025 * t)
-			var tone := Color("644e37").lerp(Color("887252"), 0.45 + 0.28 * cos(13.0 * t + row))
-			_feather(k, root, tip, 0.0055, 0.005 + 0.004 * arch, tone)
+			var root := Vector3(8 - 5 * row, 6 + 2 * row, -6 + 12 * t)
+			var reach := 49.0 + 8.0 * arch - 17.0 * row - 8.0 * t
+			var tip := Vector3(reach, 11.0 + 4.6 * row + 0.8 * arch, -10 + 22 * t)
+			var tone := Color("64503d").lerp(Color("82694e"), 0.32 + 0.37 * row + 0.18 * cos(13.0 * t))
+			_feather(k, root, tip, 5.05, 6.7 - 1.2 * row, tone)
 	_wings.append(k.build(_body, "Left" if side < 0 else "Right", Kit.put(side * 0.021, 0.006, -0.014)))
 	var tuck := Basis(Vector3.UP, -side * 0.155) * Basis(Vector3.RIGHT, 0.14)
 	_fold.append(tuck * Basis(Vector3.BACK, -side * PI * 0.5) * Basis(Vector3.UP, -side * PI * 0.5))
 
 
-func _feather(k: Kit, root: Vector3, tip: Vector3, width: float, arch: float, colour: Color) -> void:
-	# Spend the final three sections on the short curved end of the vane.
-	const SECTIONS := [0.0, 0.12, 0.34, 0.60, 0.80, 0.94, 0.99, 1.0]
+## Distance along the shaft and half-width of the vane. Millimetres, as
+## for CONTOUR. Roll each edge down to lie against its neighbour.
+func _feather(k: Kit, root: Vector3, tip: Vector3, width: float, arch: float, colour: Color, tail := false) -> void:
+	const PROFILE := [Vector2(0, 0.08), Vector2(0.22, 0.78), Vector2(0.45, 1),
+			Vector2(0.65, 1), Vector2(0.81, 0.91), Vector2(0.92, 0.72),
+			Vector2(0.98, 0.41), Vector2(1, 0.02)]
+	const SIDES := 8
 	k.tint = colour
-	k.sheet(6, 7, func(u: float, v: float) -> Vector3:
-		var s: float = SECTIONS[roundi(7.0 * v)]
-		var p := root.lerp(tip, s)
+	k.sheet(SIDES, PROFILE.size() - 1, func(u: float, v: float) -> Vector3:
+		var section: Vector2 = PROFILE[roundi(v * (PROFILE.size() - 1))]
+		var p := root.lerp(tip, section.x)
 		var a := TAU * u
-		var cap := maxf(0.0, (s - 0.86) / 0.14)
-		var taper := (1.0 - 0.18 * s) * sqrt(maxf(0.0001, 1.0 - cap * cap))
-		p.z += 0.002 * sin(PI * s) - width * taper * sin(a)
-		p.y += arch * sin(PI * s) + 0.00145 * taper * cos(a)
-		return p, Kit.HERE, _plume, Vector2(width * 4, root.distance_to(tip)))
+		var bow := sin(PI * section.x)
+		var edge := section.y * sin(a)
+		p.z -= width * edge
+		p.y += arch * bow + 1.1 * section.y * cos(a) + 0.53 * edge
+		if not tail:
+			p.z += 1.8 * bow
+			p.y -= 0.019 * p.z * p.z
+		return p * 0.001, Kit.HERE, _plume, Vector2(width * 4, root.distance_to(tip)) * 0.001)
 	var buf: Kit.Buf = k._bufs[_plume]
-	var start := buf.c.size() - 7 * SECTIONS.size()
+	var start := buf.c.size() - (SIDES + 1) * PROFILE.size()
 	for i in range(start, buf.c.size()):
 		var q := i - start
-		var edge := 0.13 if q % 7 == 2 else 0.0
-		buf.c[i] = colour.lerp(Color("dbb988"), edge + 0.13 * smoothstep(29, 54, q))
+		var rim := 0.13 if q % (SIDES + 1) == 2 else 0.0
+		var s: Vector2 = PROFILE[q / (SIDES + 1)]
+		buf.c[i] = colour.lerp(Color("d4b181"), rim + 0.12 * smoothstep(0.76, 1.0, s.x))
 
 
 func _physics_process(dt: float) -> void:
@@ -258,6 +307,11 @@ func _physics_process(dt: float) -> void:
 		_place = Place.RETURNING
 		_hop = -0.034
 		_time = 0.0
+	# Change toe pose just clear of the post, before folding the legs.
+	var planted := _place == Place.POST or (_place == Place.LEAVING and _time > CROSSING - 0.06) \
+			or (_place == Place.RETURNING and _time < 0.06)
+	var stance := _splay if planted else _grip
+	if _legs.mesh != stance: _legs.mesh = stance
 	if _place == Place.LEAVING or _place == Place.RETURNING:
 		_fly()
 		return
@@ -273,7 +327,7 @@ func _physics_process(dt: float) -> void:
 		peck = 1.0 - smoothstep(0.022, 0.18, absf(beat - 1.47))
 		if cycle > 3.1: peck += 1.0 - smoothstep(0.01, 0.15, absf(beat - 1.85))
 	else:
-		transform = Transform3D(Basis(Vector3.UP, 0.12), _post)
+		transform = Transform3D(Basis(Vector3.UP, POST_YAW), _post)
 	var turn := clampf(4.0 * sin(4.8 * _age) + 2.0 * cos(6.5 * _age), -1.0, 1.0) * (1.0 - peck)
 	_legs.transform = Kit.HERE
 	_body.position = Vector3(0, 0.055 + 0.0013 * sin(8.2 * _age) - 0.006 * peck, -0.010 * peck)
@@ -295,7 +349,7 @@ func _fly() -> void:
 	var open := smoothstep(0.045, 0.116, t) * (1.0 - smoothstep(0.892, 0.982, t))
 	var flap := sin(75.0 * _time)
 	p.y += 1.24 * lift + 0.021 * flap * open + 0.035 * sin(PI * minf(progress * 10.0, 1.0))
-	var yaw := lerpf(FEEDER_YAW, 0.12, smoothstep(0.0, 0.20, t))
+	var yaw := lerpf(FEEDER_YAW, POST_YAW, smoothstep(0.0, 0.20, t))
 	if out: yaw += PI * (smoothstep(0.0, 0.092, t) - smoothstep(0.91, 1.0, t))
 	transform = Transform3D(Basis(Vector3.UP, yaw), p)
 	# Rotate about the tops of the legs so the feet fold back under the belly.
