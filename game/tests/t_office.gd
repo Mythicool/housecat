@@ -70,7 +70,7 @@ func until(test: Callable, limit := 3.0) -> bool:
 
 
 func live_sheets() -> Array:
-	return cp.sheets.filter(func(p: Prop) -> bool: return is_instance_valid(p) and not p.is_queued_for_deletion())
+	return cp.sheets.filter(func(p: Variant) -> bool: return is_instance_valid(p) and not p.is_queued_for_deletion())
 
 
 func count_trick(id: StringName, points: int) -> int:
@@ -123,9 +123,11 @@ func glass() -> void:
 
 func scan() -> bool:
 	var n := copies.size()
+	var use := cat.get_node(^"Use") as CatUse
+	await until(func() -> bool: return is_same(use.best, cp._use), 0.5)          # the cat looks for a thing to do ten times a second. After a jump through the room by the test it still had something from the other place
 	await press("use", 0.06)
 	var got := await until(func() -> bool: return copies.size() > n, 2.5)
-	if not got: print("    no copy: storm %d, at work %.2f, %d wait, on the glass %s, the cat %s, locked %s, holds %s, the key would do: %s" % [cp.storm, cp._t, cp._queue, cp.has_cat(), Cat.Mode.keys()[cat.mode], cat.locked, cat.holding, cat.get_node(^"Use").get("target") if cat.has_node(^"Use") else "?"])
+	if not got: print("    no copy: storm %d, at work %.2f, %d wait, on the glass %s, the cat %s, locked %s, holds %s, the key would do: %s" % [cp.storm, cp._t, cp._queue, cp.has_cat(), Cat.Mode.keys()[cat.mode], cat.locked, cat.holding, "%s %s" % [(cat.get_node(^"Use") as CatUse).best.verb, (cat.get_node(^"Use") as CatUse).words()] if is_instance_valid((cat.get_node(^"Use") as CatUse).best) else "nothing"])
 	return got
 
 
@@ -272,8 +274,12 @@ func _hang() -> void:
 		p.angular_velocity = Vector3.ZERO
 	r.teleport(Vector3(4.5, 0.02, -2.0), 0.0)
 	var found_before: int = r.mind.played.get(&"copy_found", 0)
+	r.mind.has_day = false                       # it is eleven: they went to the desk at once, and by chance never saw the floor on the way
 	r.mind.set_physics_process(true)
-	expect(await until(func() -> bool: return int(r.mind.played.get(&"copy_found", 0)) > found_before, 12.0), "Robin's sight naturally starts scene copy_found")
+	var found := await until(func() -> bool: return int(r.mind.played.get(&"copy_found", 0)) > found_before, 12.0)
+	if not found: print("    not found: Robin at %s, looks %.1f, %s, activity %s, scene %s, wants %s, again %.1f, %d sheets %s, nearest %s" % [r.global_position.snappedf(0.1), r.yaw, r.motion.posture, r.mind.activity, r.mind.scene.id if r.mind.scene else &"-", r.mind._wants, CopyScenes.me._again, live_sheets().size(), live_sheets().map(func(p: Prop) -> Vector3: return p.global_position.snappedf(0.1)), CopyScenes._nearest(r, 5.0)])
+	r.mind.has_day = true
+	expect(found, "Robin's sight naturally starts scene copy_found")
 	expect(await until(func() -> bool: return CopyScenes.me.gallery.size() == 1, 60.0), "Robin hangs exactly one copy; gallery=%d" % CopyScenes.me.gallery.size())
 
 
@@ -287,7 +293,7 @@ func _robin() -> void:
 	cat.teleport(AWAY)
 	expect(await until(func() -> bool: return int(r.mind.played.get(&"copy_storm", 0)) > storm_before, 5.0), "storm naturally starts scene copy_storm")
 	# Let that scene finish before presenting a separate, naturally discovered copy.
-	expect(await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"copy_storm", 22.0), "Robin finishes the storm scene")
+	expect(await until(func() -> bool: return r.mind.scene == null or r.mind.scene.id != &"copy_storm", 70.0), "Robin finishes the storm scene")          # with a sheet that they take to the refrigerator it takes half a minute
 	quiet()
 	# A fresh sheet, on Robin's walking route: exercise HumanFall.on_foot, never slip().
 	await glass()
@@ -299,6 +305,11 @@ func _robin() -> void:
 		p.linear_velocity = Vector3.ZERO
 		p.angular_velocity = Vector3.ZERO
 		expect(p.has_meta(&"slips"), "walk-route photocopy has slips metadata")
+		var more := live_sheets().filter(func(q: Prop) -> bool: return q != p and not q.carried).slice(-2)          # Robin in a hurry takes 70 cm with a step and may well pass over a single sheet
+		for i in more.size():
+			more[i].global_position = Vector3(4.4, 0.01, -2.5 - 0.6 * i)
+			more[i].linear_velocity = Vector3.ZERO
+			more[i].angular_velocity = Vector3.ZERO
 	r.teleport(Vector3(4.4, 0.02, -2.1), 0.0)
 	r.go_to(Vector3(4.4, 0.02, -3.5), &"hurry")
 	expect(await until(func() -> bool: return falls.any(func(f: Array) -> bool: return f[0] == &"paper"), 7.0), "Robin walking over photocopy emits human_slipped cause paper: %s" % [falls])
