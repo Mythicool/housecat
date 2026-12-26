@@ -55,7 +55,7 @@ static func list() -> void:
 	for i in 8: put.call(&"jar", -2.085 + (i % 3) * 0.132 + 0.008 * (i / 3), [1.676, 1.908, 1.438][i / 3], -4.835 + 0.012 * (i % 2), 180.0 + (i * 37 % 20) - 10.0, {"label": labels[i], "holds": labels[i]})
 	# --- table: somebody left in the middle of breakfast
 	var t := KitchenPlaces.TABLE
-	put.call(&"vase", t.x - 0.10, TABLE_TOP, t.z - 0.14, 0, {"color": Color(0.46, 0.60, 0.66), "holds": "twigs"})
+	put.call(&"vase", t.x - 0.10, TABLE_TOP, t.z - 0.14, 0, {"motif": 2, "color": Color(0.46, 0.60, 0.66), "holds": "twigs"})
 	put.call(&"plate", t.x + 0.10, TABLE_TOP, t.z + 0.27, 0, {"size": 0.21})
 	put.call(&"bread", t.x + 0.10, TABLE_TOP + 0.014, t.z + 0.27, -35, {"title": "toast with a bite", "bitten": true})
 	put.call(&"mug", t.x + 0.31, TABLE_TOP, t.z + 0.10, 80, {"color": Color(0.36, 0.48, 0.52), "holds": "tea"})
@@ -77,7 +77,7 @@ static func list() -> void:
 	for i in 4: put.call(&"jar", -6.44 + i * 0.125, s[1], -1.20 - 0.02 * (i % 2), i * 13.0, {"holds": ["beans", "lentils", "nuts", "corn"][i], "size": 1.25})
 	for i in 2: put.call(&"bottle", -5.90 + i * 0.085, s[1], -1.19 - 0.03 * i, 0, {"color": [Color(0.16, 0.26, 0.12), Color(0.40, 0.20, 0.08)][i]})
 	put.call(&"picture_frame", -6.32, s[4], -1.17, 8, {"picture": "robin and the cat"})
-	put.call(&"vase", -6.02, s[4], -1.20, 0, {"color": Color(0.80, 0.50, 0.36), "holds": "dry flowers"})
+	put.call(&"vase", -6.02, s[4], -1.20, 0, {"motif": 3, "color": Color(0.80, 0.50, 0.36), "holds": "dry flowers"})
 	put.call(&"plant_pot", -5.83, s[4], -1.20, 0, {"plant": "fern", "size": 0.06})
 	put.call(&"toy_mouse", -6.38, s[2], -1.24, 60, {"coat": Color("b5805d")})
 	# --- on the refrigerator, and in it

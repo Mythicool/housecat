@@ -22,21 +22,140 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"sock": _sock(k, c, o)
 		&"headphones": _headphones(k, o.get("hanging", false))
 		&"camera": _camera(k)
-		&"paper_sheet":
-			k.box(Vector3(0.21, 0.0006, 0.29), Vector3(0, 0, 0), Mats.of("paper", Color(0.97, 0.95, 0.89)), 0.0)
-			for i in 40: k.box(Vector3(0.175, 0.0003, 0.0006), Vector3(0, 0.0005, -0.115 + (i / 5) * 0.030 + (i % 5) * 0.0036), Mats.plain(Color(0.2, 0.19, 0.18), 0.8), 0.0)
-			for i in 90: k.box(Vector3(0.0036, 0.0003, 0.0028), Vector3(-0.080 + (i % 12) * 0.0145 + 0.003 * sin(i * 2.3), 0.0006, -0.113 + (i / 12) * 0.030 + 0.0018 * ((i * 7) % 8)), Mats.plain(Color(0.1, 0.1, 0.1), 0.8), 0.0)
+		&"paper_sheet": _score_page(k, int(o.get("page", 0)))
 		&"metronome": _metronome(k)
-		&"record":
-			k.box(Vector3(0.315, 0.0032, 0.315), Vector3(0, 0.0016, 0), Mats.of("paper", Color(0.72, 0.40, 0.22)), 0.0005)
-			k.lathe([[0.095, 0.0034], [0.0, 0.0034]], Kit.HERE, Mats.of("paper", Color(0.93, 0.86, 0.68)), 0.0, 40)
-			k.lathe([[0.050, 0.0036], [0.0, 0.0036]], Kit.put(0.03, 0, 0.03), Mats.of("paper", Color(0.16, 0.26, 0.30)), 0.0, 40)
+		&"record": _record(k)
 		&"controller": _controller(k)
 		&"dice": _dice(k, o.get("show_six", false))
 		&"alarm_clock": _travel_clock(k, o.get("size") is Vector3 and o.size.y < 0.10)
 		&"feather": _feather(k)
 		_: return false
 	return true
+
+
+static func _album_ink(product: int) -> ShaderMaterial:
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/album.gdshader")
+	ink.set_shader_parameter(&"product", product)
+	return ink
+
+
+## On the piano the sheet pitches back towards the wall. Local +Z is the
+## top of the page, and local +X is the reader's left. Leave the foot flat
+## against the music rest while the shoulders curl out towards the reader.
+static func _score_page(k: Kit, page: int) -> void:
+	var ink := _album_ink(page)
+	var phase := page * 2.19
+	var sheet := func(s: float, t: float) -> Vector3:
+		# Put more samples in the last few millimetres of each corner.
+		var u := 0.5 - 0.5 * cos(PI * s)
+		var v := 0.5 - 0.5 * cos(PI * t)
+		var across := 2.0 * u - 1.0
+		var tip := u if page != 1 else 1.0 - u
+		var bow := 0.00016 * across * across * (1.0 + 0.45 * sin(v * 7.1 + phase))
+		var crease := 0.000092 * exp(-pow((u + v * 0.06 - 0.51) / 0.048, 2))
+		var curl := pow(tip, 9) * pow(1.0 - v, 5.0)
+		var lift := lerpf(bow + crease, 0.00083, curl) * (1.0 - smoothstep(0.83, 0.995, v))
+		return Vector3((0.5 - u) * 0.210, -0.00008 + lift, (0.5 - v) * 0.290)
+	k.tint = Color.WHITE
+	var points: PackedVector3Array = k._grid(14, 18, sheet, k.frame, ink, Vector2.ZERO, Vector2.ONE, false)[0]
+	var print_buf: Kit.Buf = k._bufs[ink]
+	for i in points.size():
+		var p := points[i]
+		print_buf.uv[i] = Vector2(0.5 - p.x / 0.210, 0.5 - p.z / 0.290)
+	var thickness := Vector3(0, 0.00022, 0)
+	var reverse := func(u: float, v: float) -> Vector3:
+		return points[roundi(v * 18) * 15 + roundi(u * 14)] - thickness
+	var stock := _finish(k, &"paper", Color(0.953, 0.921, 0.846))
+	k._grid(14, 18, reverse, k.frame, stock, Vector2.ZERO, Vector2(0.210, 0.290), true)
+	var boundary := PackedInt32Array()
+	for i in 14: boundary.append(i)
+	for i in 18: boundary.append(14 + 15 * i)
+	for i in 14: boundary.append(points.size() - 1 - i)
+	for i in 18: boundary.append(15 * (18 - i))
+	k.tint = Color(0.822, 0.746, 0.633)
+	for i in boundary.size():
+		var a := points[boundary[i - 1]]
+		var b := points[boundary[i]]
+		k.quad(b, a, a - thickness, b - thickness, stock)
+	k.tint = Color.WHITE
+
+
+## The jacket is two leaves of board around the disc. Draw the label
+## through a circular die cut and leave the sleeve open on the right.
+static func _jacket_point(t: float, outer: float, front: bool) -> Vector3:
+	var angle := TAU * t
+	var d := (t - 0.5) * 8.0
+	if absf(d) <= 1.0:
+		angle = PI + PI * 0.25 * (0.52 * d + 0.48 * d * d * d)
+	var radial := Vector3(cos(angle), 0, sin(angle))
+	var edge := radial * (0.1569 / maxf(absf(radial.x), absf(radial.z)))
+	if absf(d) <= 1.0:
+		var notch := maxf(0.0, 1.0 - pow(edge.z / 0.047, 2))
+		edge.x = -0.1575 + (0.045 if front else 0.016) * pow(notch, 1.5)
+	return (radial * 0.065).lerp(edge, outer)
+
+
+static func _jacket_leaf(k: Kit, front: bool) -> void:
+	var ink := _album_ink(3 if front else 4)
+	var stock := Mats.of(&"paper")
+	var low := 0.00314 if front else 0.0
+	var thick := 0.00046
+	var surface := func(u: float, v: float) -> Vector3:
+		return _jacket_point(u, v, front)
+	for printed: bool in [true, false]:
+		var top := front == printed
+		var at := k.frame * Kit.put(0, low + (thick if top else 0.0), 0)
+		k.tint = Color.WHITE if printed else Color(0.718, 0.62, 0.496)
+		var points: PackedVector3Array = k._grid(80, 1, surface, at, ink if printed else stock,
+			Vector2.ZERO, Vector2(0.69, 0.087), top)[0]
+		if not printed: continue
+		var buf: Kit.Buf = k._bufs[ink]
+		var direction := -1.0 if front else 1.0
+		var axis := k.frame.basis.x.normalized() * direction
+		for i in points.size():
+			var p := points[i]
+			buf.uv[i] = Vector2(0.5 + direction * p.x / 0.315, 0.5 - p.z / 0.315)
+			buf.t[i] = Vector4(axis.x, axis.y, axis.z, 1)
+	var bore := func(u: float, v: float) -> Vector3:
+		return _jacket_point(u, 0, front) + Vector3.UP * (low + thick * v)
+	var opening := func(u: float, v: float) -> Vector3:
+		return _jacket_point(0.375 + 0.25 * u, 1, front) + Vector3.UP * (low + thick * v)
+	k.tint = Color(0.861, 0.768, 0.626)
+	k._grid(80, 1, bore, k.frame, stock, Vector2.ZERO, Vector2(0.408, thick), true)
+	k._grid(20, 1, opening, k.frame, stock, Vector2.ZERO, Vector2(0.34, thick), false)
+
+
+static func _record(k: Kit) -> void:
+	_jacket_leaf(k, false)
+	_jacket_leaf(k, true)
+	# Three rounded folds join the leaves. The narrower return on the reverse
+	# makes it possible to take the vinyl by the rim through the thumb notch.
+	var fold := [[0.15680, 0.00037], [0.1569, 0.0], [0.15721, 0.00007],
+		[0.15743, 0.00028], [0.1575, 0.00060], [0.1575, 0.0030], [0.15743, 0.00332],
+		[0.15721, 0.00353], [0.1569, 0.0036], [0.15680, 0.00323]]
+	var paper := _finish(k, &"paper", Color("ae5330"))
+	k.extrude(fold, 0.315, Kit.HERE, paper, 0)
+	for s: float in [-1.0, 1.0]:
+		k.tint = Color("a55031")
+		k.extrude(fold, 0.3144, Kit.put(-0.0003, 0, 0, s * 90), paper, 0)
+	# A pressed rim, raised labels and an open spindle hole on both sides.
+	# This is the loose record only. The moving platter has its own pressing.
+	var disc := _album_ink(5)
+	k.tint = Color.WHITE
+	k.lathe([[0.00365, 0.00180], [0.00365, 0.00055], [0.049, 0.00055], [0.04924, 0.00069],
+		[0.147, 0.00069], [0.14955, 0.00046], [0.150, 0.00084], [0.150, 0.00274],
+		[0.14955, 0.00302], [0.147, 0.00279], [0.04924, 0.00279], [0.049, 0.00293],
+		[0.00365, 0.00293], [0.00365, 0.00180]], Kit.HERE, disc, 0.0, 72)
+	var buf: Kit.Buf = k._bufs[disc]
+	var local := k.frame.affine_inverse()
+	var roll := deg_to_rad(-16.0)
+	for i in buf.v.size():
+		var p := local * buf.v[i]
+		var direction := -1.0 if p.y >= 0.0018 else 1.0
+		var axis := (k.frame.basis * Vector3(direction * cos(roll), 0, sin(roll))).normalized()
+		buf.uv[i] = Vector2(0.5, 0.5) + Vector2(direction * p.x, -p.z).rotated(roll) / 0.300
+		buf.t[i] = Vector4(axis.x, axis.y, axis.z, 1)
 
 
 ## Each face owns its four half-round edges and four corner patches.

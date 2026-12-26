@@ -71,7 +71,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		&"vase":
 			var w := PropWalls.of(kind, o)
 			var s: float = w.out[-1][1] / 0.168
-			k.lathe(PropWalls.profile(w), H, P.m(k, &"glazed_ceramic", c), 0.0015, 36)
+			_vase(k, w, c, o.get("motif", 0))
 			if o.has("holds"): twigs(fill, s, o.holds)
 		&"plant_pot":
 			var w := PropWalls.of(kind, o)
@@ -171,10 +171,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		&"sponge":
 			k.slab(Vector3(0.105, 0.022, 0.068), 0.008, Vector3(0, 0.011, 0), P.m(k, &"cork", Color(1.0, 0.92, 0.35)), 0.003)
 			k.slab(Vector3(0.105, 0.007, 0.068), 0.008, Vector3(0, 0.0255, 0), P.m(k, &"carpet", Color(0.20, 0.42, 0.22)), 0.001)
-		&"candle":
-			k.lathe([[0.0, 0.0], [0.046, 0.0], [0.050, 0.004], [0.046, 0.007], [0.018, 0.008], [0.016, 0.022], [0.0135, 0.022], [0.0135, 0.010], [0.0, 0.010]], H, P.brass(k), 0.001, 28)
-			k.lathe([[0.0, 0.010], [0.0115, 0.010], [0.0112, 0.150], [0.008, 0.152], [0.0, 0.149]], H, P.m(k, &"plastic", c), 0.002, 18)
-			k.rod(Vector3(0, 0.149, 0), Vector3(0.001, 0.159, 0), 0.0009, P.dark(k))
+		&"candle": _candle(k, c)
 		&"glasses": preload("res://src/props/frames.gd").glasses(k, o)
 		&"keys": preload("res://src/props/frames.gd").keys(k, o)
 		&"letter": preload("res://src/props/correspondence.gd").letter(k, o)
@@ -194,6 +191,115 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		_: return false
 	k.tint = Color.WHITE
 	return true
+
+
+## Keep the shard profile, including its rolled lip and inner return.
+## Three narrow beads of slip sit on the foot, neck and beneath the rim.
+static func _vase(k: Kit, w: Dictionary, colour: Color, motif: int) -> void:
+	var glaze := ShaderMaterial.new()
+	glaze.shader = preload("res://shaders/house/vase_glaze.gdshader")
+	glaze.set_shader_parameter(&"motif", motif)
+	var height: float = w.out[-1][1]
+	var scale := height / 0.168
+	var sides := 36
+	k.tint = colour
+	k.lathe(PropWalls.profile(w), Kit.HERE, glaze, 0.0015, sides)
+	var clay: Kit.Buf = k._bufs[glaze]
+	var body := clay.v.size()
+	# Each bead starts and ends just inside the glaze. The returned wall
+	# remains continuous behind the shallow relief.
+	for turn: Vector3 in [Vector3(0.007, 0.0342, 0.6), Vector3(0.135, 0.0264, -0.36),
+			Vector3(0.163, 0.024611, 0.27778)]:
+		var foot := turn.x < 0.010
+		var bead := []
+		for p: Vector2 in [Vector2(-1.0, -0.36), Vector2(-0.65, 0.54), Vector2(0, 0.82),
+				Vector2(0.60, 0.53), Vector2(1.0, -0.32)]:
+			var y := p.x * (0.00215 if foot else 0.00147)
+			bead.append(Vector2(turn.y + turn.z * y + p.y * 0.001, turn.x + y) * scale)
+		k.lathe(bead, Kit.HERE, glaze, 0, sides)
+	var inside := false
+	for j in range(0, clay.v.size(), sides + 1):
+		if j == body: inside = false
+		var y := clay.v[j].y
+		if j > 0 and j < body and y < clay.v[j - 1].y - 0.000001: inside = true
+		var tint := colour
+		tint.a = 0.0 if inside else 1.0
+		for i in sides + 1:
+			clay.uv[j + i] = Vector2(float(i) / sides, y / height)
+			clay.c[j + i] = tint
+
+
+## A low turned chamberstick. The drip pan, recessed channel, moulded
+## socket and well are a single brass turning around the original foot.
+static func _candle(k: Kit, colour: Color) -> void:
+	var brass := P.brass(k)
+	k.lathe([[0, 0], [0.0446, 0], [0.046, 0.00032], [0.0469, 0.00107], [0.047, 0.00202],
+		[0.04864, 0.00265], [0.0496835, 0.00398], [0.04954, 0.00523], [0.04861, 0.00658],
+		[0.04735, 0.00696], [0.04548, 0.00571], [0.04355, 0.00498], [0.0264, 0.00536],
+		[0.0241, 0.00584], [0.0222, 0.0074], [0.02092, 0.00761], [0.0203, 0.00848],
+		[0.0209, 0.00954], [0.02041, 0.01047], [0.01828, 0.01151], [0.01523, 0.01676],
+		[0.01546, 0.01848], [0.01705, 0.01986], [0.01708, 0.0211], [0.01612, 0.022],
+		[0.01245, 0.022], [0.01162, 0.02109], [0.01162, 0.010], [0, 0.010]],
+		Kit.HERE, brass, 0.0, 28)
+	var cup: Kit.Buf = k._bufs[brass]
+	for i in cup.v.size():
+		var row := floori(i / 29.0)
+		if row in [4, 11, 16, 21, 26, 27]: cup.c[i] = Color("a0876c")
+		elif row in [7, 9, 17, 23, 24]: cup.c[i] = Color("fff3cb")
+
+	# The cooled wax has pulled down around the wick. Sink the rim a
+	# little at each pour and lean the normal into the scallops.
+	var wax := P.m(k, &"plastic", colour)
+	k.lathe([[0, 0.010], [0.0115, 0.010], [0.01146, 0.0221], [0.01125, 0.137],
+		[0.01118, 0.147], [0.01105, 0.1507], [0.01044, 0.15165], [0.00906, 0.152],
+		[0.0077, 0.15127], [0.00634, 0.14949], [0.00442, 0.14812], [0.0019, 0.14758],
+		[0, 0.14751]], Kit.HERE, wax, 0.0, 24)
+	var stick: Kit.Buf = k._bufs[wax]
+	var phase := fmod(11.0 * colour.r + 17.0 * colour.b, TAU)
+	for i in stick.v.size():
+		var row := floori(i / 25.0)
+		var a := TAU * (i % 25) / 24.0 + phase
+		var weight := smoothstep(3, 6, row) * (1.0 - smoothstep(8, 11, row))
+		var lip := 0.00092 * cos(3 * a) + 0.00042 * sin(5 * a + 0.2) - 0.00189
+		var slope := -0.00276 * sin(3 * a) + 0.0021 * cos(5 * a + 0.2)
+		stick.v[i].y += weight * lip
+		var p := stick.v[i]
+		var tangent := Vector3(p.z, 0, -p.x)
+		var n := stick.n[i]
+		stick.n[i] = (n - tangent * weight * slope * n.y / maxf(0.00001, tangent.length_squared())).normalized()
+		if row in [0, 1, 2, 11, 12]: stick.c[i] = colour.darkened(0.17)
+		elif row >= 5 and row <= 8: stick.c[i] = colour.lightened(0.11)
+	# A narrow runnel with a full bead at its lower end. The roots
+	# disappear into the low points of the uneven lip.
+	for j in 3:
+		var length: float = [0.029, 0.009, 0.0165][j]
+		var pour := (2 * j + 1) * PI / 3.0
+		var edge := 0.14919 + 0.00042 * sin(5 * pour + 0.2)
+		var at := Kit.put(0, edge, 0, rad_to_deg(pour - phase))
+		var fat := 0.84 if j == 1 else 1.0
+		var bend := 0.00074 * sin(phase + 2.26 * j)
+		k.tint = colour.lightened(0.044)
+		k.tube([Vector3(0.00956, -0.00073, 0), Vector3(0.01047, -0.00103, 0),
+			Vector3(0.01096, -0.00265, 0),
+			Vector3(0.01104, -length * 0.52, bend), Vector3(0.01116, -length + 0.002, bend * 0.46),
+			Vector3(0.01131, -length, 0), Vector3(0.01115, -length - 0.00108, 0),
+			Vector3(0.01027, -length - 0.00174, 0)], [0.00037, 0.00115 * fat, 0.00122 * fat, 0.00087 * fat,
+			0.00104 * fat, 0.00142 * fat, 0.00106 * fat, 0.00032 * fat], at, wax, false, 0, 8)
+
+	# The final section retains the measured tip and lean of the old wick.
+	var wick := stick.v.size()
+	k.tint = Color("382a24")
+	k.tube([Vector3(0, 0.1469, 0), Vector3(-0.00066, 0.1505, 0), Vector3(-0.00047, 0.153, 0),
+		Vector3(0.00076, 0.1566, 0), Vector3(0.00093, 0.1583, 0), Vector3(0.001, 0.159, 0)],
+		[0.00104, 0.00094, 0.00077, 0.00067, 0.00098, 0.00090], Kit.HERE, wax, false, 1, 7)
+	for i in range(wick, stick.v.size()):
+		var y := stick.v[i].y
+		if y < 0.1501: stick.c[i] = Color("8c6443")
+		elif y > 0.1581:
+			var fleck := 0.5 + 0.5 * cos((i - wick) % 8 * TAU * 3.0 / 7.0)
+			if i >= stick.v.size() - 8: fleck = 0.28
+			stick.c[i] = Color("30221f").lerp(Color("a69b91"), fleck * 0.72)
+			stick.v[i].y -= 0.00014 * (1.0 - fleck) * (1.0 - smoothstep(0.1591, 0.1593, y))
 
 
 ## The two side panels meet along a tucked, hand-stitched spine. Each
@@ -1342,6 +1448,9 @@ static func twig(k: Kit, i: int, what: String) -> void:
 	var bark := P.m(k, &"bark", Color(1.5, 1.2, 1.0))
 	var side := 1.0 if i % 2 == 0 else -1.0
 	var pts := [Vector3(0, 0.004, 0.21), Vector3(side * 0.012, 0.004, 0.06), Vector3(side * r.randf_range(0.03, 0.05), 0.005, -0.06), Vector3(side * r.randf_range(0.07, 0.12), 0.006, -r.randf_range(0.15, 0.24))]
+	if what.contains("lavender"):
+		_lavender(k, pts, 1.0, i, r)
+		return
 	k.tube(pts, [0.0026, 0.0024, 0.0018, 0.0010], Kit.HERE, bark, true, 0, 5)
 	for j in (18 if what.contains("fir") else 6):
 		var q: Vector3 = (pts[2] as Vector3).lerp(pts[3], j / (17.0 if what.contains("fir") else 5.0))
@@ -1359,9 +1468,59 @@ static func twigs(k: Kit, s: float, what: String) -> void:
 		var d := Vector3(cos(a), 0, sin(a))
 		var pts := [Vector3(0, 0.02, 0) - d * 0.012, d * 0.012 + Vector3(0, 0.165, 0), d * r.randf_range(0.04, 0.08) + Vector3(0, r.randf_range(0.26, 0.32), 0), d * r.randf_range(0.09, 0.15) + Vector3(0, r.randf_range(0.36, 0.50), 0)]
 		for j in 4: pts[j] = (pts[j] as Vector3) * s
+		if what.contains("lavender"):
+			_lavender(k, pts, s, i, r)
+			continue
 		k.tube(pts, [0.0026, 0.0024, 0.0018, 0.0010], Kit.HERE, bark, true, 0, 5)
 		for j in (18 if what.contains("fir") else 6):
 			var q: Vector3 = (pts[2] as Vector3).lerp(pts[3], j / (17.0 if what.contains("fir") else 5.0))
 			if what.contains("fir"):
 				for side: float in [-1.0, 1.0]: k.rod(q, q + (d.rotated(Vector3.UP, side * 1.3) * 0.016 + Vector3(0, 0.010, 0)) * s, [0.0010, 0.0004], P.m(k, &"leaf", Color(0.35, 0.55, 0.38)), 0)
 			else: k.sphere(0.0062 if not what.contains("dry") else 0.0085, q + Vector3(r.randf_range(-0.008, 0.008), 0, r.randf_range(-0.008, 0.008)), P.m(k, &"gloss" if not what.contains("dry") else &"cork", Color(0.72, 0.08, 0.05) if not what.contains("dry") else Color(0.95, 0.80, 0.62)), 8)
+
+
+## A dried spike follows the same four stem anchors as a berry twig.
+## Six pairs of phase/width samples use the original flower jitter so
+## all seven stems keep their authored directions on the shelf.
+static func _lavender(k: Kit, pts: Array, scale: float, index: int, r: RandomNumberGenerator) -> void:
+	var sage := Color("b5bfac") if index % 2 == 0 else Color("c0c3a7")
+	var herb := P.m(k, &"leaf", sage)
+	k.tube(pts, [0.0026, 0.0024, 0.0018, 0.0010], Kit.HERE, herb, true, 0, 5)
+	var reach: Vector3 = pts[2] - pts[1]
+	var axis := reach.normalized()
+	var across := axis.cross(Vector3.RIGHT if absf(axis.x) < 0.9 else Vector3.UP).normalized()
+	for j in 4:
+		var t := 0.16 + 0.23 * j
+		var root := (pts[1] as Vector3).cubic_interpolate(pts[2], pts[0], pts[3], t)
+		var out := across.rotated(axis, index * 1.9 + j * 2.51)
+		var side := axis.cross(out)
+		var length := scale * (0.048 - j * 0.006)
+		var blade := func(u: float, v: float) -> Vector3:
+			var furl := sin(PI * v)
+			return root + length * (axis * v + out * (v * 0.58 - v * v * 0.21
+				+ absf(u - 0.5) * 0.061 * furl) + side * (u - 0.5) * (0.008 + 0.182 * furl))
+		k.tint = sage.lightened(0.05 * j)
+		k.sheet(2, 3, blade, Kit.HERE, herb, Vector2(0.004, length))
+
+	var tip: Vector3 = pts[3]
+	var run: Vector3 = tip - pts[2]
+	var up := run.normalized()
+	var tall := minf(0.059 * scale, run.length() * 0.88)
+	var rose := Color("8466a4").lerp(Color("6663ac"), 0.5 + 0.45 * sin(index * 3.8))
+	var bloom := P.m(k, &"cotton", rose, 0.42)
+	# Opposite buds spring from each node, alternating up the actual
+	# curve of the stalk. The paired petals close in towards the tip.
+	for j in 6:
+		var h := j / 6.0
+		var width := r.randf_range(0.0058, 0.0071) * sqrt(scale) * (1.0 - 0.55 * h * h)
+		var angle := r.randf_range(-0.23, 0.23) + 1.67 * j + index
+		var spoke := across.slide(up).normalized().rotated(up, angle)
+		var t := 1.0 - tall * (1.0 - h) / run.length()
+		var node := (pts[2] as Vector3).cubic_interpolate(tip, pts[1], tip, t)
+		for s: float in [-1.0, 1.0]:
+			var lean := (up + spoke * s * (0.47 - 0.28 * h)).normalized()
+			var at := Transform3D(Basis(Quaternion(Vector3.UP, lean)), node)
+			var size := tall * (0.246 + 0.015 * sin(angle) * s)
+			k.tint = rose.lightened(0.14 + 0.08 * cos(angle) * s)
+			k.lathe([[0, 0], [0.56 * width, 0.47 * size], [0.45 * width, 0.78 * size],
+				[0, size]], at, bloom, 0.0, 4)

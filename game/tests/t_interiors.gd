@@ -5,6 +5,96 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"belllink": [Vector3(0.644, 0.934, 3.918), Vector3(0.585, 0.827, 3.9), 18.0],
+	"lavenderbuds": [Vector3(6.191, 1.577, 3.85), Vector3(6.44, 1.505, 3.91), 36.0],
+	"driedlavender": [Vector3(5.976, 1.502, 3.812), Vector3(6.44, 1.429, 3.91), 37.0],
+	"thumbcut": [Vector3(0.071, 0.867, 0.171), Vector3(0.116, 0.703, 0.152), 25.0],
+	"brasscat": [Vector3(0.665, 0.945, 3.748), Vector3(0.659, 0.803, 3.755), 21.0],
+	"waxrun": [Vector3(-1.211, 0.605, 0.989), Vector3(-1.334, 0.548, 1.042), 21.0],
+	"waxpan": [Vector3(-1.225, 0.457, 1.083), Vector3(-1.333, 0.423, 1.042), 26.0],
+	"willowpot": [Vector3(-5.75, 1.368, 2.546), Vector3(-5.995, 1.35, 2.47), 28.0],
+	"mantlepaw": [Vector3(-5.368, 1.338, 2.077), Vector3(-6, 1.357, 2.6), 32.0],
+	"firedclay": [Vector3(-6.191, 1.829, 4.026), Vector3(-6.375, 1.82, 4.01), 28.0],
+	"claybird": [Vector3(-6.131, 1.786, 4.231), Vector3(-6.38, 1.805, 4.042), 30.0],
+	"poppyglaze": [Vector3(-6.391, 1.33, -0.447), Vector3(-6.44, 1.283, -0.69), 28.0],
+	"redwick": [Vector3(-5.873, 1.461, -0.585), Vector3(-6.02, 1.364, -0.68), 22.0],
+	"seafoot": [Vector3(-0.135, 1.572, 0.096), Vector3(0.22, 1.572, 0.12), 28.0],
+	"jugrim": [Vector3(-5.789, 1.012, -3.004), Vector3(-5.9, 0.895, -2.94), 32.0],
+	"copperred": [Vector3(-4.53, 1.117, -0.902), Vector3(-4.43, 1.078, -1.02), 27.0],
+	"windowwax": [Vector3(-3.561, 1.328, -4.916), Vector3(-3.44, 1.271, -5.02), 25.0],
+	"shelfpetal": [Vector3(-6.047, 1.696, -1.418), Vector3(-6.02, 1.668, -1.2), 32.0],
+	"glazefir": [Vector3(-0.93, 0.64, -1.438), Vector3(-0.94, 0.612, -1.21), 33.0],
+	"birchwick": [Vector3(4.118, 0.824, 4.968), Vector3(4.28, 0.755, 5.02), 21.0],
+	"purpletip": [Vector3(6.165, 1.51, 3.964), Vector3(6.44, 1.412, 3.91), 42.0],
+	"bluepot": [Vector3(6.31, 1.356, 3.87), Vector3(6.44, 1.341, 3.91), 31.0],
+	"bellring": [Vector3(0.657, 0.83, 3.977), Vector3(0.585, 0.801, 3.902), 22.0],
+	"turnedbell": [Vector3(0.674, 0.846, 3.866), Vector3(0.585, 0.822, 3.9), 27.0],
+	"coinedge": [Vector3(0.627, 0.853, 3.801), Vector3(0.64, 0.805, 3.743), 17.0],
+	"coinyear": [Vector3(0.638, 0.886, 3.746), Vector3(0.64, 0.805, 3.742), 17.0],
+	"glint": [Vector3(0.781, 0.91, 3.69), Vector3(0.657, 0.805, 3.751), 27.0],
+	"keybowl": [Vector3(0.766, 0.888, 3.753), Vector3(0.653, 0.802, 3.752), 28.0],
+	"sheetname": [Vector3(-6.021, 1.279, -0.34), Vector3(-6.057, 1.263, -0.566), 30.0],
+	"stave": [Vector3(-5.814, 1.199, -0.336), Vector3(-5.84, 1.172, -0.557), 29.0],
+	"pagecurl": [Vector3(-5.749, 1.296, -0.375), Vector3(-5.949, 1.275, -0.571), 25.0],
+	"ivorypaw": [Vector3(-5.875, 0.717, 0.246), Vector3(-5.84, 0.93, -0.476), 49.0],
+	"jacketprint": [Vector3(-0.138, 1.086, 0.092), Vector3(0.107, 0.702, 0.042), 51.0],
+	"spindlehole": [Vector3(0.069, 0.881, 0.043), Vector3(0.11, 0.703, 0.04), 23.0],
+	"groovecut": [Vector3(-0.012, 0.906, 0.206), Vector3(0.116, 0.702, 0.17), 29.0],
+	"overheadlp": [Vector3(-0.043, 1.278, 0.065), Vector3(0.11, 0.707, 0.04), 37.0],
+	"headsetedge": [Vector3(-0.163, 0.765, -0.075), Vector3(0.075, 0.714, -0.069), 22.0],
+	"winterpiano": [Vector3(-5.531, 1.435, 0.916), Vector3(-5.84, 1.062, -0.571), 40.0],
+	"bellinside": [Vector3(0.607, 0.953, 3.915), Vector3(0.585, 0.834, 3.9), 29.0],
+	"clapper": [Vector3(0.625, 0.958, 3.882), Vector3(0.585, 0.838, 3.9), 21.0],
+	"coffeewax": [Vector3(-1.475, 0.563, 0.781), Vector3(-1.334, 0.491, 1.042), 37.0],
+	"waxbrass": [Vector3(-1.217, 0.474, 0.926), Vector3(-1.334, 0.43, 1.043), 28.0],
+	"waxwick": [Vector3(-1.378, 0.631, 0.947), Vector3(-1.334, 0.564, 1.042), 21.0],
+	"waxpaw": [Vector3(-1.547, 0.484, 0.682), Vector3(-1.334, 0.484, 1.043), 31.0],
+	"mantlepair": [Vector3(-5.58, 1.503, 2.956), Vector3(-6.015, 1.35, 2.886), 35.0],
+	"mantleblue": [Vector3(-5.594, 1.488, 2.682), Vector3(-5.995, 1.382, 2.47), 37.0],
+	"mantlerim": [Vector3(-5.812, 1.608, 2.488), Vector3(-5.993, 1.453, 2.47), 28.0],
+	"mantlefeet": [Vector3(-5.758, 1.301, 2.364), Vector3(-6.001, 1.307, 2.477), 33.0],
+	"bookpot": [Vector3(-5.954, 1.837, 4.168), Vector3(-6.375, 1.831, 4.01), 30.0],
+	"potpiano": [Vector3(-6.123, 1.469, -0.453), Vector3(-6.44, 1.304, -0.69), 37.0],
+	"potpale": [Vector3(-6.244, 1.353, -0.674), Vector3(-6.44, 1.292, -0.69), 31.0],
+	"pianored": [Vector3(-5.834, 1.337, -0.454), Vector3(-6.02, 1.294, -0.68), 36.0],
+	"tablejug": [Vector3(-5.556, 0.978, -2.673), Vector3(-5.9, 0.846, -2.94), 36.0],
+	"breakpot": [Vector3(-5.702, 0.83, -2.838), Vector3(-5.9, 0.812, -2.94), 29.0],
+	"glazepaw": [Vector3(-5.584, 0.789, -2.851), Vector3(-5.9, 0.816, -2.94), 33.0],
+	"sillwick": [Vector3(-3.264, 1.268, -4.739), Vector3(-3.44, 1.202, -5.02), 36.0],
+	"barwax": [Vector3(-4.178, 1.258, -0.824), Vector3(-4.431, 1.14, -1.02), 34.0],
+	"barwick": [Vector3(-4.504, 1.285, -0.896), Vector3(-4.43, 1.211, -1.02), 21.0],
+	"driedpot": [Vector3(-5.789, 1.81, -1.527), Vector3(-6.021, 1.711, -1.2), 40.0],
+	"lidfir": [Vector3(-1.196, 0.721, -1.62), Vector3(-0.94, 0.628, -1.21), 33.0],
+	"lidwax": [Vector3(-0.411, 0.676, -1.491), Vector3(-0.59, 0.578, -1.28), 32.0],
+	"rackwax": [Vector3(1.928, 2.08, 2.31), Vector3(2.204, 1.977, 2.41), 33.0],
+	"bathwax": [Vector3(2.435, 1.55, -4.631), Vector3(2.69, 1.461, -4.85), 34.0],
+	"dresserwax": [Vector3(2.942, 1.122, 4.22), Vector3(2.769, 1.017, 4.49), 36.0],
+	"bedwax": [Vector3(4.091, 0.77, 4.712), Vector3(4.28, 0.69, 5.02), 35.0],
+	"lavender": [Vector3(6.111, 1.49, 3.807), Vector3(6.439, 1.389, 3.91), 36.0],
+	"lavenderpaw": [Vector3(6.191, 1.329, 4.04), Vector3(6.44, 1.336, 3.91), 28.0],
+	"handbell": [Vector3(0.763, 0.904, 3.982), Vector3(0.585, 0.818, 3.9), 25.0],
+	"bellwood": [Vector3(0.66, 0.877, 3.954), Vector3(0.585, 0.831, 3.9), 25.0],
+	"bellskirt": [Vector3(0.686, 0.815, 3.84), Vector3(0.585, 0.804, 3.9), 23.0],
+	"bellpaw": [Vector3(0.812, 0.839, 3.828), Vector3(0.585, 0.817, 3.9), 28.0],
+	"loosechange": [Vector3(0.665, 0.955, 3.763), Vector3(0.661, 0.803, 3.756), 27.0],
+	"coinface": [Vector3(0.631, 0.898, 3.735), Vector3(0.639, 0.801, 3.744), 18.0],
+	"coinband": [Vector3(0.702, 0.849, 3.705), Vector3(0.655, 0.8, 3.744), 25.0],
+	"coinback": [Vector3(0.676, 0.91, 3.741), Vector3(0.66, 0.802, 3.753), 28.0],
+	"winterpages": [Vector3(-5.835, 1.231, 0.132), Vector3(-5.84, 1.15, -0.565), 41.0],
+	"centerpage": [Vector3(-5.84, 1.2, -0.116), Vector3(-5.84, 1.145, -0.565), 40.0],
+	"lefthand": [Vector3(-5.964, 1.194, -0.149), Vector3(-6.049, 1.145, -0.563), 39.0],
+	"righthand": [Vector3(-5.687, 1.199, -0.162), Vector3(-5.633, 1.144, -0.56), 40.0],
+	"pagepaw": [Vector3(-5.164, 0.86, -0.019), Vector3(-5.895, 1.112, -0.567), 38.0],
+	"pageedge": [Vector3(-6.324, 1.238, -0.4), Vector3(-6.13, 1.167, -0.556), 32.0],
+	"playingnow": [Vector3(-0.244, 1.089, 0.234), Vector3(0.112, 0.718, 0.042), 41.0],
+	"sleeveart": [Vector3(-0.013, 1.257, 0.042), Vector3(0.11, 0.703, 0.04), 37.0],
+	"sleeveback": [Vector3(-0.013, 1.257, 0.042), Vector3(0.11, 0.703, 0.04), 37.0],
+	"discface": [Vector3(0.041, 0.977, 0.05), Vector3(0.11, 0.703, 0.04), 31.0],
+	"discpaw": [Vector3(-0.336, 0.742, 0.011), Vector3(0.105, 0.705, 0.043), 25.0],
+	"sleevefold": [Vector3(-0.168, 0.771, -0.145), Vector3(-0.034, 0.701, -0.112), 25.0],
+	"albumtype": [Vector3(0.092, 1.036, -0.016), Vector3(0.217, 0.705, -0.016), 30.0],
+	"newseaglass": [Vector3(-0.154, 1.683, 0.257), Vector3(0.22, 1.582, 0.12), 30.0],
+	"newpaperlip": [Vector3(-5.514, 1.042, -0.334), Vector3(-5.917, 1.021, -0.557), 29.0],
 	"seatmouse": [Vector3(-1.916, 0.11, 0.878), Vector3(-1.72, 0.036, 0.874), 25.0],
 	"rugwhisker": [Vector3(-1.685, 0.093, 1.003), Vector3(-1.729, 0.032, 0.874), 30.0],
 	"plaitjoin": [Vector3(-3.265, 0.105, -4.242), Vector3(-3.28, 0.003, -4.3), 26.0],
@@ -2848,7 +2938,114 @@ func _check_sheath() -> void:
 	expect(checked == 2, "the tape and case are in the office")
 
 
+## A hidden prop still has a silhouette baked into its room's dynamic
+## shadow mesh. Pose only its own vertex range, then put those bytes
+## back before the next photograph. No body or lamp changes rooms.
+func _inspection_shadow(p: Prop, restore: Array[Callable], posed: Node3D = null) -> void:
+	for room in World.house.get_children():
+		if not room is RestingShadows or room.room != p.room: continue
+		for s: Dictionary in room._slots:
+			if s.prop != p or not s.full: continue
+			var caster: MeshInstance3D = s.caster
+			var mesh := caster.mesh as ArrayMesh
+			var offset: int = s.from * 12
+			var original := RestingShadows._place(p) * p.look.dark_v
+			var v := PackedVector3Array()
+			if posed:
+				v = posed.global_transform * p.look.dark_v
+			else:
+				v.resize(s.count)
+				v.fill(RestingShadows.NOWHERE)
+			mesh.surface_update_vertex_region(0, offset, v.to_byte_array())
+			room._fit(caster)
+			restore.append(func() -> void:
+				mesh.surface_update_vertex_region(0, offset, original.to_byte_array())
+				room._fit(caster))
+			return
+
+
+func _check_ceramics() -> void:
+	var finishes := {}
+	var tapers := 0
+	var lavender := false
+	for p in Props.all:
+		if p.kind not in [&"candle", &"vase"]: continue
+		var l: PropLooks.Look = p.look
+		var bounds := l.mesh.get_aabb()
+		expect(absf(bounds.position.y) < 0.00005 and l.shapes[0][0] is CylinderShape3D,
+				"%s stands on its original foot" % p.kind)
+		if p.kind == &"candle":
+			expect(absf(bounds.end.y - 0.159328) < 0.0001 and absf(bounds.end.x - 0.049684) < 0.0001 and
+					l.mesh.get_surface_count() == 2, "wax, wick and socket fit the chamberstick")
+			tapers += 1
+			continue
+		var m := l.mesh.surface_get_material(0) as ShaderMaterial
+		if not expect(m and m.shader == preload("res://shaders/house/vase_glaze.gdshader"),
+				"the glazed body uses one finish"): continue
+		finishes[m.get_shader_parameter(&"motif")] = true
+		var rim := bounds.end.y
+		expect(not _pierces(l.mesh, Vector3.UP * rim * 1.1, Vector3.UP * rim * 0.7, 1000.0),
+				"the vase mouth is open")
+		if p.holds == "dried lavender":
+			lavender = absf(rim - 0.0924) < 0.0002 and l.fill and l.fill.get_aabb().end.y > rim * 1.28
+	expect(tapers >= 10 and finishes.size() == 4 and lavender,
+			"all four glazes, the lavender arrangement and %d tapers are placed" % tapers)
+
+
+func _check_brass() -> void:
+	var change := 0
+	var bell := false
+	for p in Props.all:
+		if p.kind not in [&"coin", &"bell"]: continue
+		var l: PropLooks.Look = p.look
+		expect(l.box.size.distance_to(p.options.size) < 0.0001 and absf(l.box.position.y) < 0.0001 and
+				l.mesh.get_surface_count() == 2, "%s keeps its support, size and two materials" % p.kind)
+		if p.kind == &"bell":
+			bell = l.shapes[0][0] is ConvexPolygonShape3D
+			for x: float in [0.0, 0.009, 0.021]:
+				var hit := _pierces(l.mesh, Vector3(x, -0.002, 0), Vector3(x, 0.015, 0), 1000.0)
+				expect(hit == (x != 0.009), "the clapper hangs clear of the sound bow at %.3f" % x)
+		else:
+			for i in l.mesh.get_surface_count():
+				var mat := l.mesh.surface_get_material(i) as ShaderMaterial
+				if not mat or mat.shader != preload("res://shaders/house/mint.gdshader"): continue
+				var uv: PackedVector2Array = l.mesh.surface_get_arrays(i)[Mesh.ARRAY_TEX_UV]
+				var side := 0
+				for point in uv: side |= 1 if point.x < 1.0 else 2
+				if side == 3 and l.shapes[0][0] is CylinderShape3D: change += 1
+	expect(bell and change == 4, "the handbell and four two-sided coins fit the hall table")
+
+
+func _check_music_paper() -> void:
+	var pages := {}
+	var jacket := false
+	for p in Props.all:
+		if p.kind not in [&"paper_sheet", &"record"]: continue
+		var l: PropLooks.Look = p.look
+		var ink := _printed_products(l.mesh, preload("res://shaders/house/album.gdshader"))
+		expect(l.shapes[0][0] is BoxShape3D, "%s still slides as a single flat object" % p.kind)
+		if p.kind == &"record":
+			ink.sort()
+			jacket = ink == [3, 4, 5] and l.box.size.distance_to(Vector3(0.315, 0.0036, 0.315)) < 0.0001
+			for x: float in [0.0, 0.004, 0.06, 0.12]:
+				var hit := _pierces(l.mesh, Vector3(x, -0.001, 0), Vector3(x, 0.005, 0), 1000.0)
+				expect(hit == (x != 0.0), "the jacket and vinyl leave the spindle clear at %.3f" % x)
+			continue
+		if not expect(ink.size() == 1, "each leaf has one printed face"): continue
+		var page_box: AABB = p.home * l.box
+		for other: AABB in pages.values():
+			expect(not other.intersects(page_box), "the three pages do not cut through each other")
+		pages[ink[0]] = page_box
+		expect(absf(page_box.position.y - 0.998) < 0.00025 and
+				l.box.size.distance_to(Vector3(0.21, 0.00105, 0.29)) < 0.00005,
+				"the bottom of page %d sits on the music ledge" % (ink[0] + 1))
+	expect(jacket and pages.has_all([0, 1, 2]), "three separate leaves and the two jacket faces around the disc")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("coffeewax") or views.has("lavender"): _check_ceramics()
+	if views.has("handbell") or views.has("coinface"): _check_brass()
+	if views.has("winterpages") or views.has("sleeveart"): _check_music_paper()
 	if views.has("mouser") or views.has("toybox") or views.has("pairdice"): _check_playthings()
 	if views.has("beetape") or views.has("snipcase"): _check_sheath()
 	if views.has("kitchenkeys") or views.has("hallcard"): _check_prop_support()
@@ -3198,7 +3395,8 @@ func _geometry() -> void:
 				&"jar", &"box", &"tin_can", &"light_bulb_box", &"camera", &"alarm_clock", &"metronome",
 				&"magazine", &"slipper", &"sock", &"pen_cup", &"stapler", &"sticky_notes", &"calculator",
 				&"glasses", &"keys", &"phone", &"letter", &"pen", &"binder", &"storage_box", &"parcel",
-				&"toy_mouse", &"ball", &"hair_tie", &"spring", &"yarn_ball", &"dice", &"feather", &"tape", &"scissors_case"]: continue
+				&"toy_mouse", &"ball", &"hair_tie", &"spring", &"yarn_ball", &"dice", &"feather", &"tape", &"scissors_case",
+				&"candle", &"vase", &"paper_sheet", &"record", &"coin", &"bell"]: continue
 		var item := str(p.options.get("plant", p.options.get("sundry", p.kind)))
 		if p.kind == &"jar": item = "jar of " + str(p.holds)
 		if p.kind == &"alarm_clock" and p.options.has("size"): item = "alarm_clock bedside"
@@ -3453,19 +3651,29 @@ func go() -> void:
 						top_issue = p
 						top_issue.hide()
 						break
-			# Inspect the back once. Rotate only the picture, leaving the phone,
-			# its support and the call interaction in their original poses.
-			var handset: MeshInstance3D
-			var face_up := Transform3D.IDENTITY
-			if id in ["phoneback", "rearoptic"]:
+			# Inspection-only poses. Restore each mesh before leaving the
+			# camera, without touching rigid bodies, supports or interactions.
+			var restore_shadows: Array[Callable] = []
+			var reverse: Array[Array] = []
+			var bare_sleeve := id in ["sleeveart", "sleeveback", "discface", "sleevefold", "albumtype", "groovecut", "spindlehole", "jacketprint", "thumbcut"]
+			if bare_sleeve or id in ["phoneback", "rearoptic", "coinback", "coinyear", "bellinside", "clapper", "belllink"]:
 				for p in Props.all:
-					if p.kind != &"phone" or p.options.get("post_id") != 0: continue
+					if bare_sleeve and p.kind == &"headphones" and p.room == &"living" and p.visible:
+						top_issue = p
+						top_issue.hide()
+						_inspection_shadow(p, restore_shadows)
+					var flip: bool = (p.kind == &"phone" and p.options.get("post_id") == 0 and id in ["phoneback", "rearoptic"]) or \
+							(p.kind == &"coin" and id in ["coinback", "coinyear"]) or \
+							(p.kind == &"bell" and id in ["bellinside", "clapper", "belllink"]) or \
+							(p.kind == &"record" and id == "sleeveback")
+					if not flip: continue
 					for child in p.get_children():
 						if child is MeshInstance3D and child.mesh == p.look.mesh:
-							handset = child
-							face_up = handset.transform
-							handset.transform = Transform3D(Basis(Vector3.BACK, PI),
-									Vector3.UP * p.look.box.end.y) * face_up
+							reverse.append([child, child.transform])
+							var axis := Vector3.RIGHT if p.kind == &"coin" else Vector3.BACK
+							child.transform = Transform3D(Basis(axis, PI), Vector3.UP *
+									(p.look.box.position.y + p.look.box.end.y)) * child.transform
+							_inspection_shadow(p, restore_shadows, child)
 							break
 			look(v[0], v[1], v[2])
 			await wait(24)
@@ -3479,7 +3687,8 @@ func go() -> void:
 				var press := pile._tread.get_pixelv(cell)
 				expect(press.r > 0.8, "the plush mouse beds into the rug")
 			var frame := await picture(width)
-			if handset: handset.transform = face_up
+			for item in reverse: item[0].transform = item[1]
+			for restore in restore_shadows: restore.call()
 			if top_issue: top_issue.show()
 			if slice: slice.mesh = original_bread
 			if toast: _toast_pose(false)

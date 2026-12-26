@@ -44,7 +44,7 @@ static func list() -> void:
 	put.call(&"lip_balm", 2.95, P.DRESSER_TOP, 4.77, 0)
 	# Small shelf: each photo faces into the room. Books are individually pushable.
 	put.call(&"picture_frame", 6.45, P.SHELF_TOP, 3.48, 90, {"picture": "the cat as a kitten", "size": Vector3(0.13, 0.16, 0.04)})
-	put.call(&"vase", 6.44, P.SHELF_TOP, 3.91, 0, {"size": 0.055, "holds": "dried lavender", "color": P.BLUE})
+	put.call(&"vase", 6.44, P.SHELF_TOP, 3.91, 0, {"motif": 0, "size": 0.55, "holds": "dried lavender", "color": P.BLUE})
 	for i: int in 3:
 		put.call(&"book", 6.41, P.SHELF_TOP + i * 0.022, 3.70, 90 + i * 3, {"title": ["Poems", "Old Gardens", "Home"][i], "size": Vector3(0.16, 0.022, 0.12)})
 	# The shell builds the sills at sill + 8 mm. Neither plant obstructs the radiator.

@@ -31,7 +31,7 @@ static func list() -> void:
 	_on(&"carving", c, 0.39, P.SHELF, 0.14, 195, {"title": "little wooden fox"})
 	_on(&"carving", c, 0.31, P.SHELF, 0.19, 160, {"title": "wooden cub"})
 	var h := P.CHEST
-	_on(&"vase", h, 0.22, P.LID, 0.13, 0, {"size": Vector3(0.10, 0.18, 0.10), "holds": "fir twigs", "color": Color("657966")})
+	_on(&"vase", h, 0.22, P.LID, 0.13, 0, {"motif": 0, "size": Vector3(0.10, 0.18, 0.10), "holds": "fir twigs", "color": Color("657966")})
 	_on(&"picture_frame", h, 0.03, P.LID, 0.10, 180, {"size": Vector3(0.13, 0.17, 0.07), "picture": "a cat in a snowy garden"})
 	_on(&"candle", h, -0.13, P.LID, 0.20, 0, {"size": Vector3(0.055, 0.10, 0.055), "color": P.CREAM})
 	_on(&"carving", h, -0.255, P.LID, 0.08, 195, {"title": "carved wooden hare"})

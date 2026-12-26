@@ -92,8 +92,8 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 				"polish": _household_tin(k, s, false)
 				"sewing": _household_tin(k, s, true)
 				_: _tin_can(k, s, m)
-		&"coin": _coin(k, s, m)
-		&"bell": _bell(k, s, m)
+		&"coin": _coin(k, s, c)
+		&"bell": _bell(k, s, c)
 		&"detergent_bottle": _detergent_bottle(k, s, m)
 		&"spray_bottle": _spray_bottle(k, s, m)
 		&"brush": _brush(k, s, c)
@@ -1208,21 +1208,135 @@ static func _household_tin(k: Kit, s: Vector3, sewing: bool) -> void:
 	_sundries_print(k, s, 3 if sewing else 2)
 
 
-static func _coin(k: Kit, s: Vector3, m: Material) -> void:
-	# A low-sided rim and shallow relief stay below the tiny-object triangle budget.
+static func _coin(k: Kit, s: Vector3, c: Color) -> void:
+	const REEDS := 40
 	var metal := Mats.of("brass")
-	k.lathe([[0, 0], [0.5, 0], [0.5, 1], [0.42, 1], [0.42, 0.8], [0, 0.8]], _at(s), metal, 0.0, 16)
-	k.lathe([[0, 0.8], [0.19, 0.8], [0.19, 0.94], [0, 0.94]], _at(s), metal, 0.0, 8)
-	k.tint = Color(0.62, 0.56, 0.43)
-	for i in 10:
-		var a := TAU * i / 10.0
-		_box(k, s, Vector3(0.035, 0.4, 0.035), Vector3(cos(a) * 0.48, 0.5, sin(a) * 0.48), m)
+	var mint := ShaderMaterial.new()
+	mint.shader = preload("res://shaders/house/mint.gdshader")
+	# The field is recessed below a fine inner bead and a wider, worn
+	# guard rim. The two dies share one surface, in adjacent UV tiles.
+	for face in 2:
+		var sign_y := 1.0 if face == 0 else -1.0
+		var y := s.y * (0.5 + sign_y * 0.428)
+		var center := Vector2(0.5 + face, 0.5)
+		var v := PackedVector3Array([Vector3(0, y, 0)])
+		var uv := PackedVector2Array([center])
+		var tri := PackedVector3Array()
+		for i in REEDS:
+			var a := TAU * i / REEDS
+			v.append(Vector3(0.40 * s.x * cos(a), y, sign_y * 0.40 * s.x * sin(a)))
+			uv.append(center + Vector2(cos(a), sin(a)) * 0.498)
+			tri.append(Vector3(0, i + 1, 1 + (i + 1) % REEDS))
+		var n := PackedVector3Array()
+		n.resize(v.size())
+		n.fill(Vector3.UP * sign_y)
+		var t := PackedVector4Array()
+		t.resize(v.size())
+		t.fill(Vector4(1, 0, 0, 1))
+		k.tint = Color.WHITE
+		k.raw(mint, k.frame, v, n, t, uv, tri)
+		var rim: Array[Vector2] = []
+		for p: Array in [[0.40, 0.428], [0.410, 0.466], [0.423, 0.424],
+				[0.454, 0.495], [0.479, 0.50], [0.50, 0.421]]:
+			rim.append(Vector2(p[0] * s.x, (0.5 + sign_y * p[1]) * s.y))
+		if face == 0: rim.reverse()
+		k.tint = c.lerp(Color.WHITE, 0.80)
+		k.lathe(rim, Kit.HERE, metal, 0, REEDS)
+	# Cut the grooves into a continuous belt. Each end of a groove runs
+	# out into its original flat, matching the rim even at grazing angles.
+	k.tint = c.lerp(Color.WHITE, 0.40)
+	k.sheet(REEDS * 3, 3, func(u: float, v: float) -> Vector3:
+		var j := roundi(u * REEDS * 3)
+		var row := roundi(v * 3)
+		var a := TAU * floorf(j / 3.0) / REEDS
+		var b := a + TAU / REEDS
+		var p := Vector2(cos(a), sin(a)).lerp(Vector2(cos(b), sin(b)), (j % 3) / 3.0)
+		var y: float = [0.079, 0.153, 0.847, 0.921][row]
+		var depth := 0.015 if j % 3 == 1 and row in [1, 2] else 0.0
+		var r := (0.5 - depth) * s.x
+		return Vector3(r * p.x, s.y * y, r * p.y),
+		Kit.HERE, metal, Vector2(PI * s.x, s.y * 0.842))
 
-static func _bell(k: Kit, s: Vector3, m: Material) -> void:
+
+## Preserve all three lands that PropLooks samples for its convex hull:
+## the two 20-sided lip rings and the outer 12-sided edge of the finial.
+static func _bell(k: Kit, s: Vector3, c: Color) -> void:
 	var brass := Mats.of("brass")
-	k.lathe([[0.45, 0], [0.5, 0.04], [0.37, 0.16], [0.25, 0.48], [0.08, 0.58], [0.04, 0.52], [0.21, 0.43], [0.33, 0.12], [0.43, 0]], _at(s), brass, 0.0, 20)
-	k.lathe([[0, 0.54], [0.09, 0.54], [0.12, 0.91], [0.09, 1], [0, 1]], _at(s), m, 0.0, 12)
-	k.sphere(Vector3(0.09, 0.06, 0.09), _at(s, 0, 0.07, 0), brass, 8)
+	var walnut := Mats.of("walnut")
+	var polish := Color("fff2c9")
+	var groove := Color("997455")
+	var turn := func(profile: Array, finish: Color, facets: int) -> void:
+		var curve: Array[Vector2] = []
+		for p: Array in profile:
+			curve.append(Vector2(p[0] * s.x, p[1] * s.y))
+		k.tint = finish
+		k.lathe(curve, Kit.HERE, brass, 0, facets)
+
+	# Sound bow, turned fillet and gently concave waist. The foot is a
+	# narrow level ring, open all the way up to the internal crown.
+	turn.call([[0.43, 0], [0.45, 0], [0.485, 0.029], [0.5, 0.04],
+		[0.493, 0.052], [0.475, 0.061], [0.453, 0.064]], polish, 20)
+	turn.call([[0.453, 0.064], [0.449, 0.069], [0.451, 0.077]], groove, 20)
+	turn.call([[0.451, 0.077], [0.437, 0.087], [0.394, 0.128],
+		[0.359, 0.176], [0.325, 0.225], [0.296, 0.289], [0.273, 0.358],
+		[0.262, 0.412]], Color.WHITE, 20)
+	turn.call([[0.262, 0.412], [0.264, 0.423], [0.265, 0.433],
+		[0.260, 0.438]], polish, 20)
+	turn.call([[0.260, 0.438], [0.249, 0.446]], groove, 20)
+	turn.call([[0.249, 0.446], [0.246, 0.459], [0.231, 0.484], [0.20, 0.511],
+		[0.159, 0.529], [0.105, 0.540], [0.080, 0.542]], Color.WHITE, 20)
+	turn.call([[0, 0.499], [0.084, 0.493], [0.134, 0.482], [0.178, 0.458],
+		[0.205, 0.433], [0.219, 0.404], [0.232, 0.35], [0.254, 0.276],
+		[0.285, 0.207], [0.317, 0.148], [0.359, 0.092], [0.397, 0.053],
+		[0.417, 0.029], [0.43, 0]], Color("c7a989"), 20)
+
+	# The ferrule seats against the crown, covering the walnut tenon.
+	turn.call([[0.118, 0.532], [0.14, 0.539], [0.143, 0.547], [0.139, 0.554],
+		[0.118, 0.558], [0.103, 0.560]], polish, 16)
+	turn.call([[0.103, 0.560], [0.098, 0.58]], groove, 16)
+	turn.call([[0.098, 0.58], [0.112, 0.588], [0.112, 0.594],
+		[0.101, 0.601], [0.067, 0.601]], polish, 16)
+	var grip: Array[Vector2] = []
+	for p: Array in [[0.081, 0.59], [0.092, 0.60], [0.091, 0.618],
+			[0.097, 0.626], [0.104, 0.643], [0.098, 0.653], [0.087, 0.66],
+			[0.074, 0.676], [0.070, 0.70], [0.080, 0.75], [0.098, 0.792],
+			[0.108, 0.831], [0.108, 0.853], [0.103, 0.867], [0.086, 0.883],
+			[0.092, 0.893], [0.113, 0.906], [0.115, 0.929], [0.107, 0.944],
+			[0.091, 0.952], [0.071, 0.966]]:
+		grip.append(Vector2(p[0] * s.x, p[1] * s.y))
+	# Walnut grain runs lengthwise. Rotate its tangent with its UV.
+	var stock := Kit.new()
+	stock.lathe(grip, Kit.HERE, walnut, 0, 16)
+	var wood: Kit.Buf = stock._bufs[walnut]
+	for i in wood.v.size():
+		var old := wood.t[i]
+		var along := wood.n[i].cross(Vector3(old.x, old.y, old.z)).normalized()
+		wood.t[i] = Vector4(along.x, along.y, along.z, old.w)
+		wood.uv[i] = Vector2(-wood.uv[i].y, wood.uv[i].x)
+	k.tint = c.lerp(Color.WHITE, 0.88)
+	k.raw(walnut, k.frame, wood.v, wood.n, wood.t, wood.uv, wood.tri)
+	turn.call([[0.070, 0.955], [0.095, 0.962], [0.097, 0.977], [0.09, 1],
+		[0.059, 1], [0.050, 0.994], [0.038, 0.993], [0.025, 0.999], [0, 0.999]], polish, 12)
+
+	# Two interlocked eyes at right angles suspend the striker. The ball
+	# clears the surface even when the open bell sits on a tabletop.
+	turn.call([[0, 0.49], [0.021, 0.476], [0.053, 0.474], [0.067, 0.484],
+		[0.077, 0.502]], groove, 12)
+	k.tint = polish
+	for eye in 2:
+		var center := 0.452 if eye == 0 else 0.381
+		var rise := 0.048 if eye == 0 else 0.052
+		k.sheet(12, 6, func(u: float, v: float) -> Vector3:
+			var a := TAU * u
+			var wire := Vector3(cos(a) * cos(TAU * v), sin(a) * cos(TAU * v), -sin(TAU * v))
+			return Vector3(0.044 * s.x * cos(a), s.y * (center + rise * sin(a)), 0) + wire * s.x * 0.0093,
+			Kit.put(0, 0, 0, eye * 90), brass, Vector2(s.y * 0.29, s.x * 0.058))
+	# Start tangent to the pole so every meridian of the striker shares
+	# the same normal there, without a pinched highlight at the centre.
+	turn.call([[0, 0.014], [0.021, 0.014], [0.051, 0.025], [0.074, 0.046],
+		[0.084, 0.076], [0.072, 0.107], [0.043, 0.125], [0.031, 0.131],
+		[0.015, 0.16], [0.011, 0.306], [0.026, 0.318], [0.024, 0.341],
+		[0, 0.348]], Color("fff1d7"), 12)
 
 ## Keep the support rings, rear panel corners and upper lands sampled by
 ## PropLooks._hull. Step the label well inwards between the heel and shoulder.

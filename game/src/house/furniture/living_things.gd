@@ -55,10 +55,10 @@ static func list(place: Callable) -> void:
 	# --- mantel shelf: everything precious stands at its edge
 	t = place.call(&"fire")
 	var z := -LivingFire.DEEP - LivingFire.SHELF_DEEP + 0.075
-	put.call(&"vase", t * Kit.put(-0.67, MANTEL, z - 0.01), {"color": Color(0.33, 0.45, 0.50), "holds": "twigs", "size": 1.15, "worth": 40, "title": "grandmother's vase"})
+	put.call(&"vase", t * Kit.put(-0.67, MANTEL, z - 0.01), {"motif": 0, "color": Color(0.33, 0.45, 0.50), "holds": "twigs", "size": 1.15, "worth": 40, "title": "grandmother's vase"})
 	put.call(&"picture_frame", t * Kit.put(-0.47, MANTEL, z + 0.045, 8), {"size": 0.20, "picture": "a holiday"})
 	put.call(&"candle", t * Kit.put(-0.30, MANTEL, z), {"color": Color(0.94, 0.90, 0.82), "size": 1.3})
-	put.call(&"candle", t * Kit.put(-0.205, MANTEL, z + 0.02), {"color": Color(0.94, 0.90, 0.82), "size": 0.9})
+	put.call(&"candle", t * Kit.put(-0.198, MANTEL, z + 0.02), {"color": Color(0.94, 0.90, 0.82), "size": 0.9})
 	put.call(&"snow_globe", t * Kit.put(-0.05, MANTEL, z - 0.02), {"worth": 30})
 	put.call(&"alarm_clock", t * Kit.put(0.13, MANTEL, z + 0.02, -6), {"title": "old travel clock"})
 	put.call(&"figure", t * Kit.put(0.29, MANTEL, z - 0.02, 30), {"title": "china shepherd", "worth": 35})
@@ -70,7 +70,7 @@ static func list(place: Callable) -> void:
 	z = -LivingBooks.DEEP + 0.075
 	put.call(&"jar", t * Kit.put(0.125, LivingBooks.shelf_y(1), z), {"holds": "buttons"})
 	put.call(&"camera", t * Kit.put(0.385, LivingBooks.shelf_y(4), z, 12))
-	put.call(&"vase", t * Kit.put(-0.42, LivingBooks.shelf_y(5), z), {"color": Color(0.80, 0.50, 0.36), "size": 0.8})
+	put.call(&"vase", t * Kit.put(-0.42, LivingBooks.shelf_y(5), z), {"motif": 3, "color": Color(0.80, 0.50, 0.36), "size": 0.8})
 	put.call(&"carving", t * Kit.put(-0.34, LivingBooks.shelf_y(5), z - 0.02, 15), {"title": "wooden duck"})
 	put.call(&"snow_globe", t * Kit.put(0.41, LivingBooks.shelf_y(6), z))
 	put.call(&"plant_pot", t * Kit.put(0.03, LivingBooks.piles.get(LivingBooks.shelf_y(3), LivingBooks.shelf_y(3)), z, 0), {"plant": "cactus", "size": 0.036})
@@ -79,17 +79,21 @@ static func list(place: Callable) -> void:
 	put.call(&"picture_frame", t * Kit.put(-0.56, PIANO, -0.20, 12), {"size": 0.21, "picture": "two people laughing"})
 	put.call(&"picture_frame", t * Kit.put(-0.36, PIANO, -0.24, -6), {"size": 0.15, "picture": "a house by the sea"})
 	put.call(&"metronome", t * Kit.put(0.40, PIANO, -0.22, 10))
-	put.call(&"vase", t * Kit.put(0.60, PIANO, -0.25), {"color": Color(0.86, 0.82, 0.72), "holds": "dry flowers"})
+	put.call(&"vase", t * Kit.put(0.60, PIANO, -0.25), {"motif": 1, "color": Color(0.86, 0.82, 0.72), "holds": "dry flowers"})
 	put.call(&"candle", t * Kit.put(0.18, PIANO, -0.26), {"color": Color(0.62, 0.14, 0.11)})
-	for i in 3: put.call(&"paper_sheet", t * Kit.put(-0.13 + i * 0.13, 1.143, -0.327 - 0.002 * i, [2, -1, 3][i], -84), {"text": "music"})
+	# The fallboard opens below the rail. Stand all three sheets on
+	# the ledge in front of the crown, reading left to right from the seat.
+	for i in 3:
+		put.call(&"paper_sheet", t * Kit.put(-0.217 + i * 0.217, 1.142237, -0.381, 0, -84),
+			{"text": "music", "page": 2 - i})
 	# --- television cabinet and record cabinet
 	t = place.call(&"tv")
 	put.call(&"controller", t * Kit.put(-0.22, TV, -0.150, 25))
 	put.call(&"plant_pot", t * Kit.put(0.63, TV, -0.140), {"plant": "succulent", "size": 0.040})
 	put.call(&"carving", t * Kit.put(0.40, TV, -0.160, 10), {"title": "little robot"})
 	t = place.call(&"records")
-	put.call(&"record", t * Kit.put(0.13, RECORDS, -0.02, 9), {"title": "the record that is playing"})
-	put.call(&"headphones", t * Kit.put(0.16, RECORDS + 0.004, -0.03, 30))
+	put.call(&"record", t * Kit.put(0.144, RECORDS, -0.02, 3), {"title": "the record that is playing"})
+	put.call(&"headphones", t * Kit.put(0.16, RECORDS + 0.00115, -0.03, 30))
 	# --- shelf on the wall
 	t = place.call(&"wall_shelf")
 	put.call(&"jar", t * Kit.put(0.37, 0, -0.09), {"holds": "shells", "size": 0.9})
@@ -97,7 +101,7 @@ static func list(place: Callable) -> void:
 	# version around its cover used to put half of each book under the shelf.
 	for i in 4:
 		put.call(&"book", t * Kit.put(0.20 - i * 0.031, 0, -0.114), {"color": LivingBooks.INKS[i * 3 + 1], "size": Vector3(0.028, 0.19, 0.13), "upright": true, "stands": true})
-	put.call(&"vase", t * Kit.put(-0.02, 0, -0.12), {"color": Color(0.58, 0.66, 0.60), "size": 0.75})
+	put.call(&"vase", t * Kit.put(-0.02, 0, -0.12), {"motif": 2, "color": Color(0.58, 0.66, 0.60), "size": 0.75})
 	# --- windows
 	for i in 3: put.call(&"plant_pot", Kit.put(-2.32 + i * 0.56, SILL_S, 5.055, i * 60.0), {"plant": ["cactus", "succulent", "ivy"][i], "size": [0.050, 0.044, 0.052][i]})
 	put.call(&"plant_pot", Kit.put(-6.655, SILL_W, 0.32, 20), {"plant": "ivy", "size": 0.052})
