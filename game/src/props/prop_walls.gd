@@ -64,7 +64,8 @@ static func of(kind: StringName, o: Dictionary) -> Dictionary:
 				var a := lerpf(-PI * 0.5, PI * 0.5, i / 10.0)
 				out.append([0.026 * cos(a), 0.040 + 0.040 * sin(a)])
 				inside.append([0.0225 * cos(a), 0.040 + 0.0365 * sin(a)])
-			return {"out": out, "in": inside, "mat": "porcelain", "raw": "plaster"}
+			var clear := str(o.get("title", "")).contains("glass")
+			return {"out": out, "in": inside, "mat": "glass" if clear else "porcelain", "raw": "glass" if clear else "plaster"}
 		&"plant_pot":
 			var s: float = v if v is float else 0.05
 			return {"out": [[0, 0], [s * 0.72, 0], [s * 0.95, s * 1.5], [s * 1.05, s * 1.5], [s * 1.05, s * 1.8], [s * 0.95, s * 1.8]], "in": [[0, s * 0.12], [s * 0.62, s * 0.14], [s * 0.86, s * 1.5], [s * 0.93, s * 1.8]], "mat": "glazed_ceramic", "raw": "terracotta"}

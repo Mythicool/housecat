@@ -28,6 +28,8 @@ const COLORS := {
 
 class FittedKit extends Kit:
 	var parts: Array[Dictionary] = []
+	var body: Material                ## white. Parts of it without a tint get the colour of the thing, a tint is a colour of its own: a white label stays white on a red folder
+	var skin := Color.WHITE
 	var low := Vector3(INF, INF, INF)
 	var high := Vector3(-INF, -INF, -INF)
 
@@ -35,7 +37,7 @@ class FittedKit extends Kit:
 		for p: Vector3 in xf * v:
 			low = low.min(p)
 			high = high.max(p)
-		parts.append({"mat": mat, "xf": xf, "v": v, "n": n, "t": t, "uv": uv, "tri": tri, "tint": tint})
+		parts.append({"mat": mat, "xf": xf, "v": v, "n": n, "t": t, "uv": uv, "tri": tri, "tint": skin if mat == body and tint == Color.WHITE else tint})
 
 	func append_to(target: Kit, size: Vector3) -> void:
 		# Fit the actual bevels and seams too, keeping the underside precisely on the floor.
@@ -62,9 +64,11 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 	else:
 		s *= float(requested) / s[s.max_axis_index()]
 	var c: Color = o.get("color", COLORS[kind])
-	var m := Mats.of("plastic", c)
+	var m := Mats.of("plastic")
 	var target := k
 	var fitted := FittedKit.new()
+	fitted.body = m
+	fitted.skin = c
 	k = fitted
 	k.tint = Color.WHITE
 	match kind:
@@ -112,8 +116,13 @@ static func _binder(k: Kit, s: Vector3, m: Material) -> void:
 	k.tint = Color(0.94, 0.91, 0.81)
 	_box(k, s, Vector3(0.80, 0.95, 0.91), Vector3(0, 0.50, 0.02), m)
 	_label(k, s, 0.67, -0.502, m)
-	var metal := Mats.of("brushed_metal")
-	k.lathe([[0.17, 0], [0.23, 0], [0.23, 0.025], [0.17, 0.025], [0.17, 0]], _at(s, 0, 0.2, -0.5) * Kit.put(0, 0, 0, 0, -90), metal, 0.0, 12)
+	# the ring for the finger: round and of its own size, whatever the size of the folder. The hole behind it is dark
+	var r := minf(s.x * 0.24, 0.0135)
+	var at := Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 0.17, -0.5) * s)
+	k.tint = Color(0.06, 0.055, 0.05)
+	k.lathe([[r * 0.80, 0.0004], [0, 0.0004]], at, m, 0.0, 20)
+	k.tint = Color.WHITE
+	k.lathe([[r, 0], [r, 0.0006], [r * 0.93, 0.0020], [r * 0.80, 0.0022], [r * 0.72, 0.0012], [r * 0.72, 0]], at, Mats.of("brushed_metal"), 0.0002, 24)
 
 static func _box_shape(k: Kit, s: Vector3, m: Material) -> void:
 	_box(k, s, Vector3(1, 1, 1), Vector3(0, 0.5, 0), m)
@@ -158,11 +167,18 @@ static func _tape(k: Kit, s: Vector3, m: Material) -> void:
 
 static func _sticky_notes(k: Kit, s: Vector3, m: Material) -> void:
 	_box(k, s, Vector3(1, 1, 1), Vector3(0, 0.5, 0), m)
-	k.tint = Color(0.78, 0.76, 0.65)
+	k.tint = Color(0.74, 0.63, 0.30)
 	for i in 7:
 		_box(k, s, Vector3(0.98, 0.012, 0.003), Vector3(0, 0.10 + i * 0.12, -0.501), m)
-	k.tint = Color(0.98, 0.98, 0.9)
-	_box(k, s, Vector3(1, 0.012, 1), Vector3(0, 0.994, 0), m)
+	# somebody was on the telephone and drew somebody
+	k.tint = Color(0.10, 0.12, 0.30)
+	var face := []
+	for q: Vector2 in [Vector2(-14, -2), Vector2(-16, -16), Vector2(-9, -11), Vector2(0, -12.5), Vector2(9, -11), Vector2(16, -16), Vector2(14, -2), Vector2(9, 8), Vector2(0, 10.5), Vector2(-9, 8), Vector2(-14, -2)]: face.append(Vector3(q.x * 0.001, s.y, -q.y * 0.001))          # upright for whoever sits before it, that is at -z
+	k.tube(face, 0.0005, Kit.HERE, m, false, 0, 4)
+	for side: float in [-1.0, 1.0]:
+		k.cylinder(0.0012, 0.0004, Vector3(side * 0.006, s.y, 0.003), m, 0.0)
+		k.tube([Vector3(0, s.y, -0.0020), Vector3(side * 0.0022, s.y, -0.0046), Vector3(side * 0.0050, s.y, -0.0034)], 0.0004, Kit.HERE, m, true, 0, 4)
+		for z: float in [0.0, 0.0030]: k.rod(Vector3(side * 0.0100, s.y, -0.0010 - z), Vector3(side * 0.0230, s.y, 0.0010 - z * 1.8), 0.0003, m, 0)
 
 static func _calculator(k: Kit, s: Vector3, m: Material) -> void:
 	k.slab(Vector3(1, 0.7, 1), 0.08, _at(s, 0, 0.35, 0), m, 0.02)

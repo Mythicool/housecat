@@ -16,6 +16,7 @@ class Look:
 	var sight := 12.0                ## not drawn from farther away than this (metres)
 
 const NOT_LOOKS := ["title", "worth", "hook", "inner_floor", "stands"]
+const NAMED := [&"figure", &"carving"]          ## the title says which one it is
 const THIN := 0.004              ## nothing collides with less than this thickness, or it falls through
 
 static var _made := {}
@@ -25,7 +26,7 @@ static var _unknown := {}
 static func of(kind: StringName, o: Dictionary) -> Look:
 	var p := {}
 	for n: Variant in o:
-		if not String(n) in NOT_LOOKS: p[n] = o[n]
+		if not String(n) in NOT_LOOKS or n == "title" and kind in NAMED: p[n] = o[n]
 	var key := "%s|%s" % [kind, p]
 	if not _made.has(key): _made[key] = _make(kind, o)
 	return _made[key]
@@ -96,6 +97,7 @@ static func _build(k: Kit, f: Kit, kind: StringName, o: Dictionary) -> bool:
 	if kind == &"plant":
 		PropPlants.grow(k, o.get("plant", "leaves"), o.get("size", 0.05) if not o.get("size") is Vector3 else 0.05, o)
 		return true
+	if PropShapesFigures.build(k, kind, o): return true
 	if PropShapesLiving.build(k, kind, o): return true
 	if PropShapesSecrets.build(k, kind, o): return true
 	if PropShapesGadgets.build(k, kind, o): return true

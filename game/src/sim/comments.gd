@@ -34,6 +34,7 @@ const LINES := {
 	"fell:alarm_clock": ["time flies", "five more minutes", "you have ended Monday"],
 	"fell:camera": ["a moving picture", "smile"],
 	"fell:headphones": ["sound of impact: excellent", "drop the bass"],
+	"fell:carving": ["knock on wood", "it was a tree once. it knows how to fall", "carved by hand. moved by paw"],
 	"fell:apple": ["Newton again", "an apple a day. on the floor"],
 	"fell:candle": ["lights out", "safety first"],
 	"fell:toothbrush": ["Robin does not need to know", "five-second rule"],

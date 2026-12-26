@@ -9,6 +9,7 @@ func go() -> void:
 	if only.has("calm"): await _calm()
 	if only.has("fall"): await _fall()
 	if only.has("looks"): await _looks()
+	if only.has("figures"): await _figures()
 	if only.has("push"): await _push()
 	if only.has("play"): await _play()
 	if only.has("land"): await _land()
@@ -110,6 +111,53 @@ func _looks() -> void:
 			p.queue_free()
 	for i in ceili(pictures.size() / 2.0): paste("looks_%d" % i, pictures.slice(i * 2, i * 2 + 2), 1)
 	expect(true, "%d kinds in %d pictures: %s" % [kinds.size(), pictures.size(), ", ".join(kinds)])
+
+
+## Every small figure of the house beside the others, from the front and from both sides. No two may look the same.
+func _figures() -> void:
+	World.clock.set_time(float(World.arg("hour", "12")))
+	var k := Kit.new()
+	k.box(Vector3(1.3, 0.03, 0.5), Vector3(-3.0, 1.485, 1.6), "oak")
+	k.build(World.stage, "Table")
+	Kit.solid(World.stage, Vector3(1.3, 0.03, 0.5), Vector3(-3.0, 1.485, 1.6), &"wood")
+	var rows: Array = Plan.loose.filter(func(l: Dictionary) -> bool: return l.kind in [&"figure", &"carving"])
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a.options.get("title", "")) < str(b.options.get("title", "")))
+	var seen := {}
+	var most := 0
+	var list: Array[Prop] = []
+	for i in rows.size():
+		var p := Props.make(rows[i].kind, Kit.put(-3.0 + (i - (rows.size() - 1) * 0.5) * 0.092, 1.501, 1.6, 180), rows[i].options, false)
+		list.append(p)
+		seen[p.look] = str(rows[i].options.get("title", ""))
+		var tris := 0
+		for q in p.look.mesh.get_surface_count(): tris += p.look.mesh.surface_get_array_index_len(q) / 3
+		most = maxi(most, tris)
+		print("  %-22s %s  %5d triangles, %d materials, drawn at %s of its own size" % [p.title, p.look.box.size.snappedf(0.001), tris, p.look.mesh.get_surface_count(), p.look.fit.snappedf(0.01)])
+	expect(seen.size() == rows.size() and rows.size() >= 13, "%d figures, %d different ones" % [rows.size(), seen.size()])
+	expect(most < 10000, "the finest one has %d triangles" % most)
+	await wait(90)
+	var tilted := list.filter(func(p: Prop) -> bool: return p.global_basis.y.y < 0.995)
+	expect(tilted.is_empty(), "all of them stand: %s" % [tilted.map(func(p: Prop) -> String: return p.title)])
+	var half := (rows.size() - 1) * 0.046
+	var views := []
+	for part in 4:
+		var x := -3.0 + lerpf(-half, half, (part + 0.5) / 4.0)
+		views.append([Vector3(x - 0.04, 1.585, 2.06), Vector3(x, 1.540, 1.6), 40.0])
+	for part in 4:
+		var x := -3.0 + lerpf(-half, half, (part + 0.5) / 4.0)
+		views.append([Vector3(x + 0.30, 1.63, 1.95), Vector3(x, 1.535, 1.6), 40.0])
+	await sheet("figures", views, 2, 800, 45)
+	for p in list:
+		Props.all.erase(p)
+		p.queue_free()
+	var lying := Props.make(&"headphones", Kit.put(-3.25, 1.501, 1.62, 205), {}, false)
+	var folders: Array[Prop] = []
+	for i in 3: folders.append(Props.make(&"binder", Kit.put(-2.92 + i * 0.078, 1.501, 1.60, 180), {"size": Vector3(0.065, 0.29, 0.245), "color": [Color("4a6660"), Color("975f52"), Color("b8954a")][i]}, false))
+	await wait(60)
+	await sheet("head_and_folders", [[Vector3(-3.42, 1.72, 1.98), Vector3(-3.25, 1.53, 1.66), 40.0], [Vector3(-3.02, 1.72, 1.90), Vector3(-3.25, 1.53, 1.64), 40.0], [Vector3(-2.90, 1.68, 2.25), Vector3(-2.84, 1.63, 1.7), 40.0]], 2, 800, 45)
+	for p: Prop in [lying] + folders:
+		Props.all.erase(p)
+		p.queue_free()
 
 
 ## The edge of the coffee table, cleared.

@@ -44,10 +44,23 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"sock": k.sheet(10, 10, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.085, 0.008 + 0.010 * sin(u * 9.0 + v * 4.0) * sin(v * 7.0) + 0.008, (v - 0.5) * 0.17 + 0.05 * u * v), Kit.HERE, Mats.of("knit", c, 0.35), Vector2(0.1, 0.18), 0.006)
 		&"headphones":
 			var black := Mats.of("plastic", Color(0.07, 0.07, 0.075))
+			var steel := Mats.of("brushed_metal")
+			var hide := Mats.of("leather", Color(0.12, 0.11, 0.11))
+			# they lie on the rims of the cups and on the top of the band, so the band leans down to the table
 			var arc := []
-			for i in 13: arc.append(Vector3(0.082 * cos(PI * i / 12.0), 0.012, -0.095 * sin(PI * i / 12.0) - 0.02))
-			k.tube(arc, 0.007, Kit.HERE, black, true, 1, 8)
-			for s: float in [-1.0, 1.0]: k.cylinder(0.036, 0.030, Kit.put(s * 0.080, 0.036, 0.0, 0, 0, 78.0 * s), Mats.of("leather", Color(0.12, 0.11, 0.11)), 0.009)
+			for i in 13:
+				var a := PI * i / 12.0
+				arc.append(Vector3(0.0835 * cos(a), lerpf(0.0310, 0.012, sin(a)), -0.046 - 0.069 * sin(a)))
+			k.tube(arc, 0.007, Kit.HERE, black, true, 2, 12)
+			for s: float in [-1.0, 1.0]:
+				var cup := Kit.put(s * 0.080, 0.036, 0.0, 0, 0, 78.0 * s)          # its own +y looks to the other ear
+				k.lathe([[0, 0], [0.026, 0], [0.033, 0.0030], [0.036, 0.0080], [0.036, 0.0150], [0.030, 0.0165], [0, 0.0165]], cup, black, 0.0012, 36)
+				k.lathe([[0.0205, 0.0160], [0.0345, 0.0160], [0.0372, 0.0220], [0.0345, 0.0285], [0.0270, 0.0300], [0.0208, 0.0270], [0.0190, 0.0215], [0.0205, 0.0160]], cup, hide, 0.0010, 36)
+				k.lathe([[0.0215, 0.0180], [0, 0.0190]], cup, Mats.of("cotton", Color(0.10, 0.10, 0.11)), 0.0, 24)
+				# the hinge: a bar out of the band, bent over the back of the cup to a pin in its middle
+				var pin := cup * Vector3(0, -0.0030, 0)
+				k.tube([Vector3(s * 0.0835, 0.0310, -0.0520), Vector3(s * 0.0848, 0.0330, -0.0400), pin + Vector3(s * 0.0022, -0.0008, -0.0220), pin], [0.0030, 0.0030, 0.0034, 0.0038], Kit.HERE, steel, true, 2, 10)
+				k.lathe([[0, -0.0046], [0.0085, -0.0046], [0.0100, -0.0030], [0.0100, 0.0004], [0, 0.0004]], cup, steel, 0.0006, 24)
 		&"camera":
 			k.box(Vector3(0.132, 0.078, 0.036), Vector3(0, 0.039, 0), Mats.of("leather", Color(0.10, 0.10, 0.10)), 0.004)
 			for y: float in [0.071, 0.007]: k.box(Vector3(0.134, 0.016, 0.038), Vector3(0, y, 0), Mats.of("brushed_metal"), 0.004)

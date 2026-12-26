@@ -71,7 +71,7 @@ static func list(place: Callable) -> void:
 	put.call(&"jar", t * Kit.put(0.125, LivingBooks.shelf_y(1), z), {"holds": "buttons"})
 	put.call(&"camera", t * Kit.put(0.385, LivingBooks.shelf_y(4), z, 12))
 	put.call(&"vase", t * Kit.put(-0.42, LivingBooks.shelf_y(5), z), {"color": Color(0.80, 0.50, 0.36), "size": 0.8})
-	put.call(&"figure", t * Kit.put(-0.34, LivingBooks.shelf_y(5), z - 0.02, 15), {"title": "wooden duck"})
+	put.call(&"carving", t * Kit.put(-0.34, LivingBooks.shelf_y(5), z - 0.02, 15), {"title": "wooden duck"})
 	put.call(&"snow_globe", t * Kit.put(0.41, LivingBooks.shelf_y(6), z))
 	put.call(&"plant_pot", t * Kit.put(0.03, LivingBooks.piles.get(LivingBooks.shelf_y(3), LivingBooks.shelf_y(3)), z, 0), {"plant": "cactus", "size": 0.036})
 	# --- piano
@@ -86,7 +86,7 @@ static func list(place: Callable) -> void:
 	t = place.call(&"tv")
 	put.call(&"controller", t * Kit.put(-0.22, TV, -0.150, 25))
 	put.call(&"plant_pot", t * Kit.put(0.63, TV, -0.140), {"plant": "succulent", "size": 0.040})
-	put.call(&"figure", t * Kit.put(0.40, TV, -0.160, 10), {"title": "little robot"})
+	put.call(&"carving", t * Kit.put(0.40, TV, -0.160, 10), {"title": "little robot"})
 	t = place.call(&"records")
 	put.call(&"record", t * Kit.put(0.13, RECORDS, -0.02, 9), {"title": "the record that is playing"})
 	put.call(&"headphones", t * Kit.put(0.16, RECORDS + 0.004, -0.03, 30))

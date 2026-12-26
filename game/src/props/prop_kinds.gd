@@ -17,6 +17,7 @@ const LIST := {
 	&"bottle": [0.90, "glass", "round", 3.2, 15, 0.35, 0.10, ""], &"perfume": [0.16, "glass", "box", 3.0, 16, 0.35, 0.10, ""],
 	&"nail_polish": [0.04, "glass", "round", 0.0, 6, 0.40, 0.20, "c"], &"toothbrush_cup": [0.22, "ceramic", "hollow", 2.6, 9, 0.40, 0.08, ""],
 	&"snow_globe": [0.45, "glass", "round", 2.2, 25, 0.45, 0.08, ""], &"figure": [0.18, "ceramic", "hull", 2.2, 18, 0.45, 0.10, ""],
+	&"carving": [0.06, "wood", "hull", 0.0, 9, 0.45, 0.16, "c"],          # looks of both: shapes_figures.gd
 	&"plant_pot": [-900.0, "ceramic", "round", 2.6, 20, 0.55, 0.05, "o"], &"picture_frame": [0.35, "wood", "box", 2.8, 15, 0.45, 0.08, ""],
 	&"egg": [0.06, "ceramic", "ball", 1.1, 6, 0.35, 0.05, ""], &"candle": [0.14, "plastic", "round", 0.0, 6, 0.50, 0.08, ""],
 	&"alarm_clock": [0.25, "metal", "box", 0.0, 10, 0.45, 0.12, ""], &"camera": [0.60, "plastic", "box", 0.0, 30, 0.50, 0.06, ""],
