@@ -183,7 +183,7 @@ func scratch(arm: ToneArm, at: Vector3) -> void:
 	var i := records.find(arm.record)
 	_jerk = JERK
 	speed *= 0.88
-	records[i].hop(2.1)
+	records[i].hop(2.7)
 	dancer.hop(records[i])
 	Sfx.play(&"record", at, 4.0, 0.9)
 	Sfx.impact(&"plastic", &"plastic", 3.0, at, 0.6)
