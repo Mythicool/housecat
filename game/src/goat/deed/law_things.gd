@@ -18,6 +18,7 @@ var _fade := 1.0                 ## 0 .. 1 of the way from the last place to the
 var _from := Transform3D.IDENTITY
 var _food := 0
 var _bits: Array[MeshInstance3D] = []
+var _hold := {}                  ## side -> a point before the chest that goes along with Robin
 
 
 func _init(of: Human) -> void:
@@ -25,6 +26,21 @@ func _init(of: Human) -> void:
 	name = "LawThings"
 	top_level = true
 	process_priority = -3                        # after the motion, as everything in a hand
+
+
+func _exit_tree() -> void:
+	for n: Variant in _hold.values(): if is_instance_valid(n): (n as Node).queue_free()
+
+
+## Where a hand carries something, for Human.reach(): a point in the world would stay behind when Robin walks.
+func before(side: String) -> Node3D:
+	if not is_instance_valid(_hold.get(side)):
+		var n := Node3D.new()
+		n.name = "Hold_" + side
+		n.position = Vector3(-0.15, 1.10, -0.32) if side == "l" else Vector3(0.20, 1.04, -0.34)
+		human.add_child(n)
+		_hold[side] = n
+	return _hold[side]
 
 
 # =====================================================================  the laptop

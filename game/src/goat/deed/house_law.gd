@@ -7,12 +7,12 @@ extends Node
 ##   nobody there   Robin sits down in secret, and jumps up when the cat comes in
 ## However it is done, Robin gets there, the hands find their work, and the day goes on.
 
-## station -> how: floor stand or edge, to: where on the floor (nothing: before the seat itself), look: what Robin looks at from there. The nearest free place counts, furniture moves now and then
+## station -> how: floor stand or edge, to: where on the floor, look: what Robin looks at from there. The nearest free place counts, furniture moves now and then
 const SEATS := {
 	&"desk": {"how": &"floor", "to": Vector3(5.92, 0.0, -3.42), "look": Vector3(4.98, 0.0, -4.20)},
 	&"sofa": {"how": &"floor", "to": Vector3(-2.80, 0.0, 1.98), "look": Vector3(-1.05, 0.0, -0.50)},
 	&"armchair": {"how": &"floor", "to": Vector3(-5.30, 0.0, 2.86), "look": Vector3(-6.30, 0.0, 3.14)},
-	&"table": {"how": &"stand"},
+	&"table": {"how": &"stand", "to": Vector3(-6.15, 0.0, -2.09), "look": Vector3(-5.80, 0.0, -2.80)},
 	&"window": {"how": &"stand", "to": Vector3(-1.95, 0.0, 3.86), "look": Vector3(-1.95, 0.0, 6.00)},
 	&"piano": {"how": &"stand", "to": Vector3(-5.24, 0.0, 0.06), "look": Vector3(-5.24, 0.0, -1.00)},
 	&"bed": {"how": &"edge"},
@@ -166,14 +166,14 @@ func _take_laptop(s: MindScene) -> void:
 
 func _on_two_feet(s: MindScene, station: StringName, way: Dictionary, how: StringName) -> bool:
 	await _nearly(s, station, how)
-	if s.over or not await s.go(free_place(way) if way.has("to") else station, how) or s.over: return false
+	if s.over or not await s.go(free_place(way), how) or s.over: return false
 	_for = s
 	s.arrived()
 	match station:
 		&"table":
 			things.dinner(true)
 			s.instead = _eat
-			s.human.reach("l", s.human.global_transform * Vector3(-0.13, 1.10, -0.30), &"up")
+			s.human.reach("l", things.before("l"), &"up")
 			await s.wait(0.6)
 		&"piano": await s.order(s.human.crouch.bind(27.0, 0.12), 2.0)
 		&"desk": await s.order(s.human.crouch.bind(20.0, 0.10), 2.0)
@@ -294,7 +294,7 @@ func _up(s: MindScene) -> void:
 func _eat(s: MindScene) -> void:
 	var r := s.human
 	if things.plate == null: things.dinner(true)
-	r.reach("l", r.global_transform * Vector3(-0.13, 1.10, -0.30), &"up")
+	r.reach("l", things.before("l"), &"up")
 	s.look(things.plate_at())
 	r.reach("r", things.plate_at() + r.global_basis * Vector3(0.09, 0.07, 0.06), &"down")
 	await s.wait(0.75)

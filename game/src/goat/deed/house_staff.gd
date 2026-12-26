@@ -294,7 +294,7 @@ func _serve(s: MindScene) -> void:
 	await s.wait(0.7)
 	if s.over: return
 	_saucer = _make_saucer()
-	r.reach("r", r.global_transform * Vector3(0.20, 1.02, -0.30), &"up")
+	r.reach("r", HouseLaw.now.things.before("r"), &"up")
 	r.look(cat())
 	var there := await s.near(cat().global_position, 0.75)
 	if s.over or not there: return _put_away(r)

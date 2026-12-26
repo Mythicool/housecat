@@ -2,7 +2,7 @@ extends CatBench
 ## The deed to the house: what the cat has rubbed its cheek on belongs to it, and Robin knows the law. Pictures land in shots/deed.
 ##   bash tools/hp.sh <<< "d1 200 --auto=t_deed --mind --only=rub"
 ## Parts: rub places save law day staff end cost. A whole day in four pieces: --only=day --from=6.6 --to=11.8, 11.7 17.7, 17.6 23.6, 22.6 31.2
-## Films (WIN=1): --film=sofa,leg,robin,nose,seats,staff, one sheet each
+## Films (WIN=1): --film=sofa,leg,robin,nose,seats,near,staff, one sheet each
 
 const T := 1.0 / 60.0
 
@@ -75,6 +75,15 @@ func rub_for(seconds: float) -> void:
 	await ticks(seconds)
 	release("groom")
 	await ticks(0.1)
+
+
+## Waits for the next thing worth a picture and draws nothing meanwhile.
+func skip_to(test: Callable, seconds: float) -> bool:
+	get_viewport().disable_3d = true
+	var came := await until(test, seconds)
+	get_viewport().disable_3d = false
+	await ticks(0.4)
+	return came
 
 
 # =====================================================================  parts
@@ -402,6 +411,21 @@ func _part_law() -> void:
 	mind.has_day = true
 	expect(await until(func() -> bool: return int(tricks.get(&"evict", 0)) == 1, 6.0) and robin.motion.posture == &"stand", "up, as if it were hot (%s, %s)" % [robin.motion.posture, tricks])
 	expect(await until(func() -> bool: return FloorSeat.is_down(robin), 45.0), "and works on the floor then (%s)" % robin.motion.posture)
+	# a dinner on two feet
+	deed.take(&"table")
+	await put(Vector3(-4.99, 0.47, -2.72), 0.0)
+	do_row(&"eat")
+	expect(await until(func() -> bool:
+		nothing_else()
+		return law.things.plate != null and robin.motion.hand_at(0).distance_to(law.things.before("l").global_position) < 0.10, 60.0), "the table belongs to the cat: Robin stands there with a plate in the hand (%s)" % robin.global_position.snappedf(0.01))
+	var food := law.things._food
+	expect(await until(func() -> bool:
+		nothing_else()
+		return law.things._food <= food - 2, 16.0) and robin.motion.posture == &"stand", "and eats, standing")
+	mind._cancel()
+	await ticks(0.2)
+	expect(law.things.plate == null, "when something else happens the plate is gone")
+	mind._last.clear()
 	# signed below them
 	deed.clear()
 	do_row(&"read")
@@ -571,9 +595,9 @@ func shoot(file: String, seconds: float, from: Vector3, count := 12, aim := Vect
 
 func _film_sofa() -> void:
 	hush()
-	await put(Vector3(-2.46, 0.0, 2.85), 0.0)
+	await put(Vector3(-2.46, 0.0, 2.40), 0.0)          # behind it stands the toy basket
 	hold("groom")
-	await shoot("rub_sofa", 2.4, Vector3(-0.75, 0.30, -0.65))
+	await shoot("rub_sofa", 3.6, Vector3(-0.75, 0.30, -0.65))
 	release("groom")
 
 
@@ -597,13 +621,14 @@ func _film_robin() -> void:
 func nothing_else() -> void:
 	mind._wants.clear()
 	mind.senses.findings.clear()
+	if Photograph.me: Photograph.me.day = World.clock.day
 	for what: StringName in [&"answer", &"call_cat", &"check", &"cute", &"extra", &"glance", &"greet", &"look_up", &"pet", &"play", &"pose", &"quiet", &"stir"]: mind._last[what] = INF
 
 
 ## row of the day -> where the eye is, what it looks at, where the cat is
 const SEATS := {
 	&"work": [Vector3(4.35, 0.45, -2.35), Vector3(5.75, 0.62, -3.65), Vector3(4.6, 0.0, -2.9)], &"watch": [Vector3(-3.30, 0.45, 0.30), Vector3(-2.70, 0.55, 2.00), Vector3(-2.2, 0.0, 0.9)],
-	&"read": [Vector3(-5.75, 0.60, 4.40), Vector3(-5.25, 0.50, 2.85), Vector3(-4.3, 0.0, 3.4)], &"eat": [Vector3(-4.30, 0.80, -1.75), Vector3(-5.65, 0.90, -2.65), Vector3(-4.99, 0.47, -2.72)],
+	&"read": [Vector3(-5.75, 0.60, 4.40), Vector3(-5.25, 0.50, 2.85), Vector3(-4.3, 0.0, 3.4)], &"eat": [Vector3(-4.45, 0.95, -3.35), Vector3(-5.90, 0.90, -2.25), Vector3(-4.99, 0.47, -2.72)],
 	&"dream": [Vector3(-3.05, 0.50, 2.95), Vector3(-1.90, 0.80, 3.90), Vector3(-2.8, 0.0, 3.6)], &"music": [Vector3(-3.95, 0.50, 0.95), Vector3(-5.35, 0.75, -0.05), Vector3(-4.3, 0.0, 0.3)],
 	&"sleep": [Vector3(5.60, 1.45, 1.75), Vector3(4.95, 0.60, 0.15), Vector3(4.35, 0.62, 0.35)]}
 
@@ -634,6 +659,39 @@ func _film_seats() -> void:
 	HouseLaw.now.always = false
 
 
+## What Robin has in the hands, from near: the laptop on the knees, the book, the plate, the saucer.
+func _film_near() -> void:
+	hush(Vector3(-3.4, 0.0, 1.4))
+	take_all()
+	HouseLaw.now.always = true
+	for row: Array in [[&"work", Vector3(4.95, 0.75, -3.00), Vector3(5.80, 0.45, -3.42), 34.0], [&"read", Vector3(-6.05, 0.85, 3.60), Vector3(-5.32, 0.48, 2.90), 40.0], [&"eat", Vector3(-5.35, 1.35, -3.05), Vector3(-6.10, 1.16, -2.15), 44.0]]:
+		await put(SEATS[row[0]][2], 0.0)
+		HouseLaw.now.told[StringName("nearly:" + MindDay.ROWS[MindDay.ROWS.find_custom(func(r: Array) -> bool: return r[2] == row[0])][1])] = 1
+		do_row(row[0])
+		var there := func() -> bool:
+			nothing_else()
+			return mind.scene != null and mind.scene.other != &"" and mind.reached.get(mind.row, false) and not robin.busy()
+		await skip_to(there, 45.0)
+		look(row[1], row[2], row[3])
+		await ticks(3.4)
+		await snap("near_" + row[0])
+		mind._cancel()
+	HouseLaw.now.always = false
+	await put(Vector3(-3.4, 0.0, -2.2), 0.6)
+	HouseStaff.now.begin()
+	await skip_to(func() -> bool: return mind.scene == null, 40.0)
+	HouseStaff.now.left = HouseStaff.TREATS[0] - 0.1
+	await skip_to(func() -> bool: return HouseStaff.now._saucer != null, 40.0)
+	await ticks(1.0)
+	var x := robin.global_transform
+	look(x * Vector3(0.75, 1.35, -0.95), x * Vector3(0.10, 1.10, -0.20), 44.0)
+	await snap("near_saucer")
+	await skip_to(func() -> bool: return HouseStaff.now.served > 0, 30.0)
+	await ticks(0.8)
+	look(cat.global_position + (cat.global_position - robin.global_position).slide(Vector3.UP).normalized().rotated(Vector3.UP, 0.8) * 0.75 + Vector3.UP * 0.42, (get_tree().get_first_node_in_group(&"staff_saucer") as Node3D).global_position + Vector3.UP * 0.05, 44.0)
+	await snap("near_served")
+
+
 ## The four minutes: the bow, a treat, a glass, the telephone. With --ui.
 func _film_staff() -> void:
 	hush(Vector3(-3.4, 0.0, 1.4))
@@ -641,16 +699,16 @@ func _film_staff() -> void:
 	await put(Vector3(-2.2, 0.0, 0.2), 1.2)
 	for id: StringName in Belongings.BIG: deed.take(id)
 	await film_robin("staff_1", 12.0)
-	await until(func() -> bool: return mind.scene == null, 20.0)
+	await skip_to(func() -> bool: return mind.scene == null, 20.0)
 	staff.left = HouseStaff.TREATS[0] - 0.1
-	await until(func() -> bool: return staff._saucer != null, 40.0)
+	await skip_to(func() -> bool: return staff._saucer != null, 40.0)
 	await film_robin("staff_2", 18.0)
-	await until(func() -> bool: return mind.scene == null, 20.0)
+	await skip_to(func() -> bool: return mind.scene == null, 20.0)
 	var g := Props.make(&"glass", Transform3D(Basis(), cat.global_position + Vector3(0.5, 0.5, 0.4)), {}, false)
 	g.touch(&"cat")
 	(World.props as Props).smash(g, g.global_position)
 	await film_robin("staff_3", 8.0)
-	await until(func() -> bool: return mind.scene == null, 20.0)
+	await skip_to(func() -> bool: return mind.scene == null, 20.0)
 	staff.left = 0.2
 	await film_robin("staff_4", 14.0)
 
