@@ -12,11 +12,26 @@ const CORD := 0.045
 const LOW := 0.68                          ## height of the first cord, and of the second one
 const HIGH := 1.55
 const FLOOR := 0.42
+const PATH := "res://shaders/under/%s.gdshader"
+const SHADERS: Array[String] = ["vinyl", "vinyl_platter", "vinyl_thread", "coin_sea", "coin_sea_bed"]
 const DYES := [Color(0.60, 0.13, 0.09), Color(0.05, 0.17, 0.19), Color(0.50, 0.30, 0.07)]
 const LABELS := [[Color("c4391d"), Color("f3dfae"), Color("23282e")], [Color("d8a02c"), Color("fbf0cf"), Color("5a2115")], [Color("1f6a66"), Color("f2e3bd"), Color("2a2320")]]
 
 
+static var _shaders := {}
+
+
 # --- materials ---
+
+## Reading a shader takes up to 20 ms, so another core does it.
+static func read_shaders(who: Node, under: Node3D) -> void:
+	Close.need_cracks()
+	for file in SHADERS: ResourceLoader.load_threaded_request(PATH % file)
+	for file in SHADERS:
+		while ResourceLoader.load_threaded_get_status(PATH % file) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: await who.get_tree().process_frame
+		_shaders[file] = ResourceLoader.load_threaded_get(PATH % file)
+	await under.call(&"aside", func() -> void: for file in SHADERS: (_shaders[file] as Shader).get_rid())          # only now the engine really reads them
+
 
 static func vinyl(i: int, radius: float) -> ShaderMaterial:
 	var m := _own("vinyl")
@@ -37,7 +52,7 @@ static func thread(dye: Color, wound := true) -> ShaderMaterial:
 static func _own(file: String) -> ShaderMaterial:
 	Close.need_cracks()
 	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/under/%s.gdshader" % file)
+	m.shader = _shaders[file] if _shaders.has(file) else load(PATH % file)
 	Close.give_maps(m)
 	return m
 

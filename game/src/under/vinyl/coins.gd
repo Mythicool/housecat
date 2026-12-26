@@ -52,14 +52,18 @@ func build(under: Node3D, big: Vector3, second: Vector3) -> void:
 	body.name = "BedBody"
 	body.collision_layer = World.L_WORLD
 	body.collision_mask = 0
-	var c := CollisionShape3D.new()
-	var s := ConcavePolygonShape3D.new()
-	s.set_faces(made.faces)
-	c.shape = s
-	body.add_child(c)
 	Kit.mark(body, &"metal")
 	body.set_meta(&"dust", 0.15)
 	add_child(body)
+	var faces: PackedVector3Array = made.faces
+	var share := ceili(faces.size() / 18.0) * 3          # in six pieces, because the engine sorts all triangles of a shape in one go
+	for i in range(0, faces.size(), share):
+		await under.call(&"breath")
+		var c := CollisionShape3D.new()
+		var s := ConcavePolygonShape3D.new()
+		s.set_faces(faces.slice(i, i + share))
+		c.shape = s
+		body.add_child(c)
 	await under.call(&"breath")
 	for i in 4:
 		_many("Coins%d" % i, made.coin, made.buffers[i])
@@ -68,11 +72,13 @@ func build(under: Node3D, big: Vector3, second: Vector3) -> void:
 	_show = _many("LooseCoins", made.coin, made.loose)
 	lying += LOOSE
 	_first = places.duplicate()
-	for i in POOL: _bodies.append(_body())
 	_who.resize(POOL)
 	_who.fill(-1)
 	_still.resize(POOL)
 	_rest.resize(POOL)
+	for i in POOL:
+		_bodies.append(_body())
+		if i % 5 == 0: await under.call(&"breath")
 
 
 func _many(title: String, coin: Mesh, buffer: PackedFloat32Array) -> MultiMesh:
@@ -239,7 +245,7 @@ func _physics_process(dt: float) -> void:
 	var p := cat.global_position
 	var v := cat.velocity
 	var fast := Vector2(v.x, v.z).length()
-	for k in POOL: if _who[k] >= 0: _run_one(k, p, v, fast, dt)
+	for k in _bodies.size(): if _who[k] >= 0: _run_one(k, p, v, fast, dt)
 	if _tick % 3 == 0 and fast > 0.3 and p.y < 1.6: _wake_near(p + Vector3(v.x, 0.0, v.z) * 0.06)
 
 

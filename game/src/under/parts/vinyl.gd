@@ -45,6 +45,8 @@ var _run := 0.0                        ## metres that the first cord has run
 
 func build(under: Node3D) -> void:
 	process_physics_priority = -20       # the floor moves before the cat goes on it
+	set_physics_process(false)
+	await Looks.read_shaders(self, under)
 	var zone: Node3D = under.call(&"zone", &"vinyl")
 	for i in RECORDS.size():
 		var p := Platter.new()
@@ -69,6 +71,7 @@ func build(under: Node3D) -> void:
 	await _toys(zone, under)
 	dancer = Dancer.new(self)
 	add_child(dancer)
+	set_physics_process(true)
 
 
 ## The plate and the reels do not move for a body: only what turns with a wide floor on it matters, and that is the record.

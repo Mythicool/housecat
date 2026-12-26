@@ -158,9 +158,11 @@ func dress(under: Node3D) -> void:
 	var brass: Material = Giant.old("brass", Color(0.70, 0.64, 0.56), 1.0, {"dust": 0.6, "worn": 0.35, "grime": 1.0})
 	var black: Material = Giant.old("rubber", Color(0.07, 0.07, 0.075), 1.0, {"dust": 0.5})
 	var red: Material = Giant.old("gloss", Color(0.62, 0.09, 0.06), 1.0, {"dust": 0.3})
+	await under.call(&"breath")
 	Work.show(self, "Looks", await Work.mesh(under, func(k: Kit) -> void: _draw(k, walnut, brass, black, red)))
 	var low := _pin.y - 0.5
 	Work.show(get_parent(), String(name) + "Post", await Work.mesh(under, func(k: Kit) -> void: _post(k, brass, black, low))).position = Vector3(_pin.x, 0.42, _pin.z)
+	await under.call(&"breath")
 	var b := StaticBody3D.new()
 	b.collision_layer = World.L_FURNITURE
 	b.collision_mask = 0
