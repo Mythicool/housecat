@@ -1,4 +1,4 @@
-# The Under: handoff of the lead, 26 December 2026, 13:25
+# The Under: handoff of the lead, 26 December 2026, 14:55
 
 The root `HANDOFF.md`, `docs/LOG.md` and `docs/TASKS.md` hold open changes of the user's Codex chats. Do not write there. This file is the handoff of the Under.
 
@@ -13,15 +13,19 @@ Read as: a finished place with new events, made only of new files, started as a 
 
 ## Current state
 - **The foundation is done and accepted** (T0a, T0b): ways in and out, hall, light, giant things. 134 pictures per second at 2560 x 1440. Diary of the lead: `docs/under/LOG.md`.
-- **Wave one** (T1 T3 T4 T5) is accepted: `docs/under/LOG.md` has the verdict, the speed and the pictures. **Wave two** (T2 T6 T7 T8) runs since 13:05, wave three opens its gates by itself.
-- **R1** works on its order (arrival, soft air, earlier building, joints of wave one) as a fifth builder outside of the four places. **R2** has a written order that is not open: measure the time to build when all parts are there, see its brief. **R3** has none.
+- **Waves one and two are built** (T1 to T8). Accepted: T1 to T5, T8, the bunnies of T7. T6 (dunes, organ) is done but not looked at yet by the lead. T7 repairs the open flank of the sleeper. Verdicts: `docs/under/LOG.md`.
+- **Wave three** (T9 T10 T11) runs since 14:51, **R1** works on its order as a fifth builder outside of the gate. T12 begins by itself when T1 to T11 are done. **R2** has a written order that is not open (measure the time to build first), **R3** has none.
+- The five-hour limit was at 80 percent at 14:51 and renews at 18:00. Whoever is under "run" then and idle (R1 and T7 too) needs "Go on from STATE in your brief."
+- **Memory is short on both computers.** Here C: had 1.1 GB free, the page file has grown (it shrinks at a restart), every open session holds about ten helper programs, only archiving ends them, and that needs the yes of the user. The HP restarted at 14:37 with five games at once: everybody uses `JOBS=3` now.
 - Nothing was pushed or published.
 - **A program of its own**: `bash tools/under/export.sh` builds `build/Housecat-Under/Housecat.exe` from the last commit in 90 s, `bash tools/under/play.sh` plays a test in it. It has its own folder for lives, the reason stands in the brief of T12. Its very first start prepares all shaders and takes minutes, do not cut it off.
 - Two lead sessions that should wait for a handover were refused by the auto mode of the app. So the user starts each next lead.
 - The old lead session "Second cat play location" (`local_feb5e30c-135e-4ffd-a0f7-89248fc36f45`) has handed over and does nothing more.
 
 ## Seen by the lead, not ordered yet
+- Next thing to do after the renewal: `t_under_all --only=look,clean` with all parts (see `LEAD.md`), look at the dunes, count draws.
 - The top of the bookcase (T3) is a bare board of pinkish wood without dust.
+- Ideas for R3: a tour from the height of the cat through all finished zones, close up, by somebody who only looks for what is fake; the eye seen from the crown; does one see that the reel of yarn leads to the metronome.
 
 ## Sessions
 | Task | Session | Waits for |
@@ -32,13 +36,13 @@ Read as: a finished place with new events, made only of new files, started as a 
 | T3 cliffs and scale | `local_bdbc468c-ffa5-4b75-aee3-ecd298864dbb` | done |
 | T4 records | `local_cdc984be-8f4b-47cf-9bc6-0dac74eba275` | done |
 | T5 dust and sneeze | `local_e39f1d1a-746c-45db-9d23-56a4b2f118fd` | done |
-| T2 metronome | `local_f674dec7-ee90-4a52-98e4-ae51bb9d0b74` | T1 |
-| T6 dunes and organ | `local_fd799431-03ea-47f0-9939-610f76a45286` | T3 |
-| T7 bunnies and sleeper | `local_65446968-6334-43e1-9bc4-de720e704e23` | T3 T4 |
-| T8 the house above | `local_1d6ef024-df8e-4609-be8d-594274f6d8df` | T5 |
-| T9 lost and home | `local_173f5bcd-6088-4248-8593-d0cf5ac5b39a` | T1 T3 T4 T6 |
-| T10 sound | `local_574b0b12-2202-4487-9e0d-c1c8ebdf1fe5` | T2 T4 T6 T8 |
-| T11 the great suck | `local_1c19fd18-6464-4cc9-930b-03527375417b` | T1 T5 T7 T8 |
+| T2 metronome | `local_f674dec7-ee90-4a52-98e4-ae51bb9d0b74` | done |
+| T6 dunes and organ | `local_fd799431-03ea-47f0-9939-610f76a45286` | done |
+| T7 bunnies and sleeper | `local_65446968-6334-43e1-9bc4-de720e704e23` | repairs the sleeper |
+| T8 the house above | `local_1d6ef024-df8e-4609-be8d-594274f6d8df` | done |
+| T9 lost and home | `local_173f5bcd-6088-4248-8593-d0cf5ac5b39a` | runs |
+| T10 sound | `local_574b0b12-2202-4487-9e0d-c1c8ebdf1fe5` | runs |
+| T11 the great suck | `local_1c19fd18-6464-4cc9-930b-03527375417b` | runs |
 | R1 R2 R3 spare builders | `local_de7cc65d-91c4-425c-bfeb-a73780d5a5a6` `local_b2359055-2aed-4744-b153-1683d04ef7f2` `local_a5381ebc-c10b-41a5-9bd3-dfb2cbccae1b` | an order of the lead |
 | T12 all together, build | `local_d86f711b-5cf2-420a-85d4-265172ca4168` | all |
 
