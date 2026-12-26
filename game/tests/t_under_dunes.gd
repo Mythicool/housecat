@@ -1,6 +1,6 @@
 extends "res://tests/under_bench.gd"
 ## The quiet end of the Under.
-## --only=dunes (one can walk everywhere, through the sleeve, into the mitten), bounce, organ, rise, sun, home, look (pictures, needs a window), cost (QUIET=1, on the good card)
+## --only=dunes (one can walk everywhere, through the sleeve, into the mitten), bounce, organ, rise, sun, keys (the same with the keys of a player), glide (how far the air carries), home, look (pictures, needs a window), cost (QUIET=1, on the good card)
 
 var d: Node
 var cat: Cat
@@ -14,7 +14,7 @@ func go() -> void:
 	if not expect(d != null, "the dunes are there"): return
 	print("  built in %.0f ms, longest bite %.0f ms" % [under.build_ms.get(&"dunes", 0.0), under.bites.get(&"dunes", 0.0)])
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _at: Vector3) -> void: tricks.append([id, words, points]))
-	for id: StringName in [&"dunes", &"bounce", &"organ", &"rise", &"sun", &"home"]: if wants(id): await call("_" + id)
+	for id: StringName in [&"dunes", &"bounce", &"organ", &"rise", &"sun", &"keys", &"glide", &"home"]: if wants(id): await call("_" + id)
 	if World.arg("only").contains("look"): await _look()
 	if World.arg("only").contains("cost"): await _cost()
 	expect(cat.rescues == 0, "the cat was never lost (%d)" % cat.rescues)
@@ -155,6 +155,57 @@ func _sun() -> void:
 	cat.teleport(on_wool(27.0, -9.0))
 	await ticks(180)
 	expect(not d.is_loafing() and is_equal_approx(before, AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Effects"))), "and everything is as loud as before")
+
+
+## What a player does: paw at a tap, jump into the air, use at the cushion.
+func _keys() -> void:
+	var o: Node = d.organ
+	cat.teleport(Vector3(33.2, o.work.base + 0.05, -23.03), 0.0)
+	await ticks(30)
+	for i in 2:
+		await press("paw")
+		await ticks(50)
+	expect(o.open[1] == 2, "two taps of the paw key: %d quarters" % o.open[1])
+	await ticks(60)
+	cat.teleport(o.plume.spots[1] + Vector3(0.2, 0.12, 0.2), PI)
+	await ticks(30)
+	await press("jump")
+	await ticks(200)
+	expect(cat.mode == Cat.Mode.FLOAT and cat.global_position.y > 4.0, "the jump key and the air has it (mode %d, %.1f m)" % [cat.mode, cat.global_position.y])
+	await press("jump")
+	await ticks(20)
+	expect(cat.mode != Cat.Mode.FLOAT, "the jump key lets go (mode %d)" % cat.mode)
+	cat.teleport(d.sun_place() + Vector3(0.1, 0.15, 0.55), 0.0)
+	await ticks(30)
+	await press("use")
+	await ticks(400)
+	expect(d.is_loafing(), "the use key and it sleeps in the sun (%s)" % cat.pose)
+
+
+## From the top of each column with full stick towards the thing it is meant for.
+func _glide() -> void:
+	var o: Node = d.organ
+	for row: Array in [[0, Vector2(23.0, 0.0), "overlook"], [2, Vector2(36.0, 0.0), "spire"], [3, Vector2(45.0, -5.0), "cliffs"]]:
+		o.open.fill(0)
+		o.open[row[0]] = 4
+		await ticks(230)
+		var at: Vector3 = o.plume.spots[row[0]]
+		cat.teleport(at + Vector3(0, 13.8, 0))
+		cat.leap.fall(Vector3.ZERO, 0.0)
+		await ticks(90)
+		var to: Vector2 = (row[1] - Vector2(at.x, at.z)).normalized()
+		cat.camera.yaw = atan2(-to.x, -to.y)
+		hold("forward")
+		var high := cat.global_position.y
+		var t := 0
+		while not cat.is_on_floor() and t < 500:
+			await get_tree().physics_frame
+			t += 1
+		release("forward")
+		var p := cat.global_position
+		print("  %s: from %.1f m, down at %s after %.1f s, %.1f m on the way" % [row[2], high, p, t / 60.0, Vector2(p.x - at.x, p.z - at.z).dot(to)])
+		expect(Vector2(p.x - at.x, p.z - at.z).dot(to) > 4.0, "the air gives it a push")
+		await ticks(30)
 
 
 func _home() -> void:

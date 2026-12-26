@@ -22,6 +22,7 @@ const NECK := Vector2(0.35, -0.937)               ## the way from the hem of the
 const JUMPER := Vector2(40.0, -14.6)
 ## The sleeve that one can go through, from the shoulder to the cuff. wear.gd puts the roof on it.
 const SLEEVE: Array[Vector2] = [Vector2(38.9, -16.7), Vector2(37.2, -16.6), Vector2(35.6, -15.4), Vector2(33.7, -14.6), Vector2(31.9, -14.9), Vector2(30.5, -15.8)]
+const INSIDE: Array[Vector2] = [Vector2(38.9, -16.7), Vector2(37.2, -16.6), Vector2(35.6, -15.4), Vector2(33.7, -14.6), Vector2(32.0, -14.9)]          ## its lower side ends before the cuff
 const ARM: Array[Vector2] = [Vector2(41.9, -15.3), Vector2(42.7, -13.9), Vector2(42.9, -12.3)]
 const FLAT: Array[Vector3] = [Vector3(SUN.x, SUN.z, 0.95), Vector3(33.3, -21.9, 0.8), Vector3(24.4, -11.4, 0.75), Vector3(42.2, -10.4, 0.75), Vector3(34.6, -9.9, 0.75), Vector3(36.6, -12.0, 1.0), Vector3(38.0, -11.45, 0.9)]          ## x, z, radius: here nothing is folded (cushion, nozzles, mitten)
 
@@ -132,6 +133,12 @@ static func _soften(h: PackedFloat32Array) -> void:
 				var s := 1 if back else -1
 				if i + s >= 0 and i + s < N.x and h[k + s] > FLOOR + 0.1: h[k] = minf(h[k], h[k + s] + STEEP * CELL)
 				if j + s >= 0 and j + s < N.y and h[k + s * N.x] > FLOOR + 0.1: h[k] = minf(h[k], h[k + s * N.x] + STEEP * CELL)
+	for turn in 5:          # that alone would leave pyramids, cloth has no edges
+		var was := h.duplicate()
+		for j in range(1, N.y - 1):
+			for i in range(1, N.x - 1):
+				var k := j * N.x + i
+				if minf(minf(was[k - 1], was[k + 1]), minf(was[k - N.x], was[k + N.x])) > FLOOR + 0.2: h[k] = was[k] * 0.4 + (was[k - 1] + was[k + 1] + was[k - N.x] + was[k + N.x]) * 0.15
 
 
 # --- what lies below the blankets ---
@@ -189,7 +196,7 @@ func _jumper(p: Vector2) -> Array:
 	var body := _inside(Vector2(aside + 0.10 * sin(along * 1.6), along), Vector2(2.25 - 0.10 * along, 2.8), 0.55)
 	var neck := Vector2(aside, along - 2.75).length() - 0.80
 	var arm := 0.72 - near(p, ARM)
-	var sleeve := 0.86 - near(p, SLEEVE)
+	var sleeve := 0.68 - near(p, INSIDE)
 	var d := maxf(body, arm)
 	if neck < 0.0: return [maxf(d, 0.05), 0.03, 0.0, 0.0]
 	if sleeve > d: return [sleeve, 0.05, 0.0, 0.0]

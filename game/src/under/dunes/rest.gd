@@ -8,7 +8,7 @@ const Land := preload("res://src/under/dunes/land.gd")
 const WIDE := 0.80
 const HOLLOW := 0.10                           ## the cushion stands so high above the wool in the middle, its rim is higher
 const COMES := 3.5
-const DYES: Array[Color] = [Color(0.34, 0.25, 0.14, 0.0), Color(0.46, 0.27, 0.07, 0.0), Color(0.36, 0.10, 0.05, 0.0)]
+const DYES: Array[Color] = [Color(0.34, 0.25, 0.14, 0.0), Color(0.36, 0.20, 0.07, 0.0), Color(0.36, 0.10, 0.05, 0.0)]
 const REST: Array[StringName] = [&"loaf", &"lie", &"sleep", &"curl", &"groom"]
 const QUIET := -7.0                            ## decibels for everything but the cat
 
