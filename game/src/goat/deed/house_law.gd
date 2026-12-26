@@ -111,9 +111,11 @@ func ask(s: MindScene, station: StringName, how: StringName) -> Variant:
 	return await _on_two_feet(s, station, way, how)
 
 
-## Robin has nearly sat down, and then they remember.
+## Robin has nearly sat down, and then they remember. Once a day at each place, then they know it.
 func _nearly(s: MindScene, station: StringName, how: StringName) -> void:
-	if s.again or not await s.go(station, how) or s.over: return
+	var known := StringName("nearly:" + station)
+	if s.again or told.has(known) or not await s.go(station, how) or s.over: return
+	told[known] = 1
 	var r := s.human
 	await s.order(r.crouch.bind(16.0, 0.42), 1.4)
 	if s.over: return

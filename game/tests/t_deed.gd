@@ -592,6 +592,13 @@ func _film_robin() -> void:
 	release("groom")
 
 
+## For a film: Robin does not greet, pet or photograph the cat, and looks after no noise.
+func nothing_else() -> void:
+	mind._wants.clear()
+	mind.senses.findings.clear()
+	for what: StringName in [&"answer", &"call_cat", &"check", &"cute", &"extra", &"glance", &"greet", &"look_up", &"pet", &"play", &"pose", &"quiet", &"stir"]: mind._last[what] = INF
+
+
 ## row of the day -> where the eye is, what it looks at, where the cat is
 const SEATS := {
 	&"work": [Vector3(4.35, 0.45, -2.35), Vector3(5.75, 0.62, -3.65), Vector3(4.6, 0.0, -2.9)], &"watch": [Vector3(-3.30, 0.45, 0.30), Vector3(-2.70, 0.55, 2.00), Vector3(-2.2, 0.0, 0.9)],
@@ -617,7 +624,9 @@ func _film_seats() -> void:
 			look(eye[0], eye[1], 58.0)
 			await World.drawn()
 			shots.append(await picture(480))
-			await ticks(1.4)
+			for k in 14:
+				nothing_else()
+				await ticks(0.1)
 		print("  %s: %s at %s" % [row, robin.motion.posture, robin.global_position.snappedf(0.01)])
 		paste("law_" + row, shots, 4)
 		mind._cancel()
