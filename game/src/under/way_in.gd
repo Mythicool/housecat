@@ -182,6 +182,9 @@ func come_out() -> void:
 	travel.put(Transform3D(Basis(Vector3.UP, cat.yaw), Vector3(SLEEVE.x, y, SLEEVE.z)), Vector3.ZERO, 0.0)
 	cat.reset_physics_interpolation()
 	if cat.camera: cat.camera.snap()
+	for i in 3:          # the first pictures of the hall take long, nobody has to see that
+		await get_tree().process_frame
+		if not travel.on: return
 	travel.eyes.open(0.28)
 	Sfx.play(&"cloth_whip", cat.global_position, -4.0, 0.9)
 	Grains.burst(&"fluff", cat.global_position + Vector3(0.1, 0.12, 0.0), 8, 0.5, Color(0.62, 0.60, 0.55))

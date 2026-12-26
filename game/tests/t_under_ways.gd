@@ -395,7 +395,12 @@ func _smooth() -> void:
 	_cat().teleport(Vector3(-1.2, 0.02, 1.4), PI)
 	await secs(1.0)
 	print("  in the living room, the place is being built   ", await frames.call(60.0, func() -> bool: return under.is_built))
-	print("  after   ", await frames.call(4.0, func() -> bool: return false))
+	print("  after   ", await frames.call(3.0, func() -> bool: return false))
+	under.way_in._look.visible = false
+	print("  without the crack   ", await frames.call(3.0, func() -> bool: return false))
+	under.way_in._look.visible = true
+	print("  the crack asks %d microseconds in a tick" % under.way_in.cost_usec)
+	print("  the longest bites (ms): ", under.bites)
 	print("  milliseconds of work: ", under.build_ms)
 	var t0 := Time.get_ticks_usec()
 	under._wake_up()

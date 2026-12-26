@@ -31,6 +31,8 @@ Zones have their origin at the origin of the world, so the places of your things
 The bellows (the way home) stand at (24.2, 2.4, -2.35), 0.38 m in radius: keep 0.8 m around them free. The crack in the house is at (-0.83, 0, 2.84). `air` and `shell` are built before the parts, `Under.now.air` is there in your `build`.
 While the cat is in the house, loose things that lie in the place are not in `Props.all`, are hidden and have no body: `things.gd` does that, you do nothing. A thing of the house that is left down here goes back to its place in the house. A thing of the Under that is carried home stays there and counts as a thing of the house.
 A run of tricks down here gets its own record ("Under") and never touches that of the garden. Zoomies are ready again after 30 s.
+**No stutter while the place is built**: it is built while somebody plays in the living room. One bite between two `breath()` should take less than 5 ms on the old computer of the user (that is 2 ms on the HP). What cannot be cut goes `await under.aside(func() -> void: mesh = kit.mesh())`: it runs on another core. In there only arithmetic and meshes, no nodes, no Props, no names of materials. Measure: `QUIET=1 bash tools/gd.sh 150 --resolution 1920x1080 -- --auto=t_under_ways --only=smooth --mods=core,gen,house,props,cat`.
+
 The loose things of the place are ordinary `Prop`s in `Props.all`. Noise is told with `World.noise(pos, loudness, kind, source)` as in the house: the part "above" listens to `Bus.noise`. Tricks are paid with `Bus.trick.emit(id, words, points, pos)`, ids begin with `under_`.
 
 ## A part: `src/under/parts/<id>.gd`

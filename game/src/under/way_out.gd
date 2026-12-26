@@ -35,9 +35,14 @@ func build(under: Node3D) -> void:
 	_look = Node3D.new()
 	_look.name = "Bellows"
 	add_child(_look)
-	_make_boards()
+	_make_foot()
+	await under.breath()
+	_make_lid()
+	await under.breath()
 	_make_folds()
+	await under.breath()
 	_make_lint()
+	await under.breath()
 	body = StaticBody3D.new()
 	body.name = "Lid"
 	body.collision_layer = World.L_FURNITURE
@@ -58,7 +63,7 @@ func build(under: Node3D) -> void:
 func stop() -> void:
 	_pressed = false
 	_high = HIGH
-	if _look: _stand(HIGH)
+	if body: _stand(HIGH)
 	if travel:
 		travel.stop()
 		(World.cat as Cat).look(&"bellows", {})
@@ -66,9 +71,12 @@ func stop() -> void:
 
 # --- how it looks ---
 
-func _make_boards() -> void:
+func _wood() -> Material: return Mats.of("walnut", Color(1.1, 0.95, 0.85))
+
+
+func _make_foot() -> void:
 	var k := Kit.new()
-	var wood := Mats.of("walnut", Color(1.1, 0.95, 0.85))
+	var wood := _wood()
 	k.lathe([[0, 0], [R - 0.006, 0], [R + 0.012, 0.010], [R + 0.012, LOW - 0.012], [R - 0.004, LOW], [0, LOW]], Kit.HERE, wood)
 	# the mouth of the bellows looks at the wall, with a brass pipe
 	k.lathe([[0.050, 0], [0.056, 0.006], [0.050, 0.014], [0.034, 0.050], [0.026, 0.150], [0.034, 0.168], [0.030, 0.172], [0.022, 0.166], [0.020, 0.10]], Kit.put(-R + 0.01, LOW * 0.5 + 0.004, 0.0, 0.0, 0.0, 90.0), "brass")
@@ -76,6 +84,10 @@ func _make_boards() -> void:
 		var a := i * TAU / 10.0 + 0.3
 		k.sphere(Vector3(0.0075, 0.0035, 0.0075), Vector3(cos(a) * (R - 0.022), LOW + 0.001, sin(a) * (R - 0.022)), "brass")
 	k.build(_look, "Foot")
+
+
+func _make_lid() -> void:
+	var wood := _wood()
 	_lid = Node3D.new()
 	_look.add_child(_lid)
 	var l := Kit.new()
@@ -156,7 +168,7 @@ func _stand(high: float) -> void:
 
 
 func _process(dt: float) -> void:
-	if _look == null or _pressed: return
+	if body == null or _pressed: return
 	_time += dt
 	_high = lerpf(_high, HIGH + 0.012 * sin(_time * TAU / BREATH), 1.0 - exp(-dt * 6.0))
 	_stand(_high)

@@ -38,6 +38,7 @@ var way_out: Node
 var things := Things.new()                     ## the loose things of the place, see things.gd
 var visits := 0
 var build_ms := {}                             ## part -> milliseconds of work, for the tests
+var bites := {}                                ## part -> its longest bite between two breaths, in milliseconds
 
 var _away := Away.new()
 var _zones := {}
@@ -50,6 +51,8 @@ var _in_a_hurry := false
 var _since := 0
 var _worked := 0
 var _trip := 0
+var _job := -1
+var _now_builds: StringName = &""
 
 
 func _init() -> void:
@@ -78,6 +81,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if _job >= 0: WorkerThreadPool.wait_for_task_completion(_job)
+	_job = -1
 	if now == self: now = null
 
 
@@ -167,6 +172,7 @@ signal _all_built()
 func _build_one(id: StringName, n: Node) -> void:
 	if n == null or not n.has_method(&"build"): return
 	_worked = 0
+	_now_builds = id
 	_since = Time.get_ticks_usec()
 	await n.call(&"build", self)
 	build_ms[id] = (_worked + Time.get_ticks_usec() - _since) / 1000.0
@@ -177,10 +183,21 @@ func _build_one(id: StringName, n: Node) -> void:
 ## In every long building loop: goes on at once, or waits for the next picture when this one has had its share.
 func breath() -> void:
 	var spent := Time.get_ticks_usec() - _since
+	bites[_now_builds] = maxf(bites.get(_now_builds, 0.0), spent / 1000.0)
 	if spent < (SHARE_DARK if _in_a_hurry or inside else SHARE) * 1000.0: return
 	_worked += spent
 	if not inside: things.put_away()          # nobody in the house may find a thing that lies down here
 	await get_tree().process_frame
+	_since = Time.get_ticks_usec()
+
+
+## One large piece of work beside the game, on another core: await under.aside(func() -> void: mesh = kit.mesh()). For everything that takes more than 5 ms in one go and cannot be cut.
+## In there only arithmetic and meshes: no node of the tree, no Props, no names of materials (Mats.of keeps lists that the game writes too: ask for the materials before).
+func aside(work: Callable) -> void:
+	_job = WorkerThreadPool.add_task(work, false, "The Under builds")
+	while not WorkerThreadPool.is_task_completed(_job): await get_tree().process_frame
+	WorkerThreadPool.wait_for_task_completion(_job)
+	_job = -1
 	_since = Time.get_ticks_usec()
 
 
