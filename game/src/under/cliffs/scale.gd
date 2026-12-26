@@ -8,6 +8,7 @@ extends Node3D
 ## Pan 0 is the north one (z -3.2), pan 1 the south one (z 3.2).
 
 signal threw(pan: int, speed: float, who: Array)
+signal landed(pan: int, push: float, by: Node3D)          ## something has come down on a pan. by: null for wind and for what broke at once
 signal flattened(pan: int)
 
 const Look := preload("res://src/under/cliffs/scale_look.gd")
@@ -246,6 +247,7 @@ func hit(pan: int, push: float, by: Node3D = null) -> void:
 	var cat := World.cat as Cat
 	var ours: bool = by == null or by is Cat or by is CatFlop or by is Prop and (by as Prop).by_cat()
 	var speed := speed_for(push, 4.2)
+	landed.emit(pan, push, by)
 	World.noise(spot(pan), clampf(push / 45.0, 0.05, 1.0), &"scale", cat)
 	if by != null and speed > THROWS and not (by is Cat or by is CatFlop) and _riders(pan).has(cat) and cat.mode == Cat.Mode.GROUND:
 		_flatten(pan, speed)
