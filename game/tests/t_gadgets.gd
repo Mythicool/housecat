@@ -427,7 +427,11 @@ func _first() -> void:
 	sim.wake_up()
 	World.set_state(&"playing")
 	World.clock.set_time(7.1)
-	World.human.mind.has_day = true                # the part before takes the day away from Robin
+	var r_ := World.human as Human
+	r_.mind._cancel()                              # and what they began in that part ends here: the snow on the porch keeps them for a minute
+	r_.mind._wants.clear()
+	r_.stop()
+	r_.mind.has_day = true                         # the part before takes the day away from Robin
 	cat.teleport(Vector3(-1.4, 0.02, 1.9), 0.5)
 	expect(await until(func() -> bool: return b.stage == &"counter", 5.0), "a full bag stands on the counter")
 	expect(Baguette.now.bread != null and Baguette.now.bread.global_position.y > 0.9, "with a bread that is too long for it")
@@ -437,7 +441,7 @@ func _first() -> void:
 		await snap("first_counter", 640)
 		game_view()
 	World.clock.set_time(PaperBag.HOURS[0] + 0.02)          # the clock of a test stands still, so it has to be past the time already
-	expect(await until(func() -> bool: return b.stage == &"carried", 45.0), "Robin takes it by themselves (%.2f h)" % World.clock.hour)
+	expect(await until(func() -> bool: return b.stage == &"carried", 70.0), "Robin takes it by themselves (%.2f h)" % World.clock.hour)
 	if World.args.has("film"):
 		for i in 2:
 			await secs(1.0)

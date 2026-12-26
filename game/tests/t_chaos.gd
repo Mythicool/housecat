@@ -160,6 +160,9 @@ func _part_seeds() -> void:
 		await secs(4.0)
 		await _calm()
 		await secs(26.0)                                  # whatever ends by itself has ended
+		if RobotVac.now and RobotVac.now.cat_on():        # the angry robot has fetched the cat meanwhile. That is its own idea, and not left over from the storms
+			await bot.until(func() -> bool: return RobotVac.now.raging <= 0.0, 25.0)
+			await _calm()
 		var more := _grown(nodes)
 		expect(faults.is_empty(), "seed %d: %d storms, longest way back to the paws %.1f s, %d faults" % [n, storms, slow, faults.size()])
 		expect(is_equal_approx(Engine.time_scale, 1.0), "time runs as always")
@@ -338,7 +341,7 @@ func _left() -> Array:
 	if not faces.is_empty(): l.append("face %s" % [faces])
 	var paces := cat._paces.keys().filter(func(k: Variant) -> bool: return not is_equal_approx(cat._paces[k], 1.0))
 	if not paces.is_empty(): l.append("pace %s" % [paces])
-	if cat.mode != Cat.Mode.GROUND: l.append("mode %d %s" % [cat.mode, cat.pose])
+	if cat.mode != Cat.Mode.GROUND: l.append("mode %d %s on %s" % [cat.mode, cat.pose, cat.stunt.on.name if is_instance_valid(cat.stunt.on) else &"nothing"])
 	if not cat.floating.how.is_empty(): l.append("floats")
 	if absf(cat.global_basis.y.y - 1.0) > 0.01 and cat.mode == Cat.Mode.GROUND: l.append("not upright")
 	if not cat.visible: l.append("not to be seen")

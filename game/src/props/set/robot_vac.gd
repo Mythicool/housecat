@@ -83,6 +83,7 @@ var _blink := 0.0
 var _call := Vector3.INF         ## from there somebody has meowed
 var _call_left := 0.0
 var _hunt := 0.0                 ## seconds until it looks for something else
+var _fear := 0.0                 ## seconds until Robin is asked again to get the feet off the floor
 var _prey := Vector3.INF
 var _swing := 0.0                ## radians that it still turns after a bump
 var _spit := -1.0                ## seconds until the sock flies
@@ -555,8 +556,14 @@ func rage(_by: StringName = &"cat") -> void:
 	for i in _iris: i.visible = true
 	_wobble = 1.0
 	World.noise(global_position, 0.7, &"robot", self)
+	_frighten(14.0)                               # also when they have to get up from the floor first
+
+
+## Robin is asked again as long as it is angry: a thing that hits them in between ends the flight, and then they walked past it as if nothing were wrong.
+func _frighten(seconds: float) -> void:
+	_fear = 3.0
 	var mind: Variant = World.human.get("mind") if World.human else null
-	if mind and World.human.global_position.distance_to(global_position) < 6.0: mind.want(&"robot_rage", HumanMind.REACT, self, 14.0)          # also when they have to get up from the floor first
+	if mind and World.human.global_position.distance_to(global_position) < 6.0: mind.want(&"robot_rage", HumanMind.REACT, self, seconds)
 
 
 const FEARS := [["Not the eyes. NOT the EYES.", &"surprised"], ["It is looking at me.", &"worried"], ["Who made it ANGRY?", &"surprised"], ["Good robot. GOOD robot.", &"worried"]]
@@ -629,6 +636,8 @@ func _find_prey() -> void:
 
 func _rage(dt: float) -> void:
 	raging -= dt
+	_fear -= dt
+	if _fear <= 0.0 and raging > 4.0: _frighten(2.5)
 	var c := World.cat as Cat
 	var on := cat_on()
 	if raging <= 0.0:
