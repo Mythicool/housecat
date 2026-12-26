@@ -37,7 +37,7 @@ WIN=1 SIZE=640x360 WITH=... bash tools/hp.sh <<< "f1 150 --auto=t_under_mine --o
 - Do not play the old tests, the lead does that at the end. Never weaken a check to make it green.
 
 ## Costs
-60 pictures per second at 2560 x 1440 on the RX 6800 XT with an old processor. While the cat is in the place: below 1500 draws, all scripts of the place together below 3 ms, one part below 0.5 ms. While the cat is in the house: nothing at all (`process_mode` disabled, hidden). Merge what stands still into few meshes, move with shaders what only has to look alive, keep loose bodies asleep.
+60 pictures per second at 2560 x 1440 on the RX 6800 XT with an old processor. While the cat is in the place: below 1500 draws, all scripts of the place together below 3 ms, one part below 0.5 ms. While the cat is in the house: nothing at all (`process_mode` disabled, hidden). With wave one (T1 T3 T4 T5) it is 970 draws, 9 ms of the card and 13 million triangles at the worst place, so the seven parts that come share 500 draws and 5 ms: aim at 70 draws for yours, seen from the overlook. Merge what stands still into few meshes, move with shaders what only has to look alive, keep loose bodies asleep.
 
 ## When you are finished
 Everything committed, STATE written: `bash tools/under/gate.sh done <your task>`. Others wait for exactly that. `bash tools/under/gate.sh show` says who runs.
