@@ -62,7 +62,7 @@ func _process(dt: float) -> void:
 	if absf(coat - _shown) > 0.015:
 		_shown = coat
 		dye(b, coat)
-	b.puff = maxf(b.puff, 0.34 * smoothstep(0.4, 1.0, coat))          # a ball with two eyes
+	b.puff = maxf(b.puff, 0.46 * smoothstep(0.4, 1.0, coat))          # a ball with two eyes
 	lint.show(b, coat)
 	var full: float = sneeze.nose
 	var tickle := smoothstep(0.20, 1.0, full)

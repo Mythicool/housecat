@@ -1,12 +1,15 @@
 extends RefCounted
 ## Balls of flock that hang in the fur of a dusty cat, most of them where they really hang: on the brows, the cheeks, the back, the elbows, and one on the tail that nobody has told it about.
 
-## [bone, middle in the rest pose, how far they are spread, how many, the biggest radius]
+## [bone, a place on the skin in the rest pose, the way out of the fur, how many, the biggest radius]
 const PLACES := [
-	["head", Vector3(0.0, 0.332, -0.222), Vector3(0.030, 0.006, 0.016), 5, 0.0085], ["head", Vector3(0.036, 0.276, -0.226), Vector3(0.005, 0.010, 0.012), 3, 0.0070], ["head", Vector3(-0.036, 0.280, -0.226), Vector3(0.005, 0.010, 0.012), 2, 0.0080],
-	["chest", Vector3(0.0, 0.258, -0.060), Vector3(0.034, 0.006, 0.040), 8, 0.0105], ["spine2", Vector3(0.0, 0.262, 0.040), Vector3(0.036, 0.006, 0.050), 8, 0.0110], ["hips", Vector3(0.0, 0.250, 0.125), Vector3(0.038, 0.008, 0.034), 6, 0.0105],
-	["forearm_l", Vector3(-0.040, 0.085, -0.073), Vector3(0.010, 0.026, 0.012), 3, 0.0075], ["forearm_r", Vector3(0.040, 0.085, -0.073), Vector3(0.010, 0.026, 0.012), 3, 0.0075],
-	["hock_l", Vector3(-0.040, 0.060, 0.135), Vector3(0.010, 0.022, 0.012), 3, 0.0080], ["hock_r", Vector3(0.040, 0.060, 0.135), Vector3(0.010, 0.022, 0.012), 3, 0.0080], ["tail6", Vector3(0.0, 0.178, 0.336), Vector3(0.006, 0.006, 0.010), 1, 0.0170]]
+	["head", Vector3(-0.004, 0.312, -0.206), Vector3.UP, 3, 0.0085], ["head", Vector3(0.037, 0.272, -0.229), Vector3(0.88, -0.19, -0.42), 2, 0.0070], ["head", Vector3(-0.040, 0.274, -0.223), Vector3(-0.97, 0.0, -0.21), 2, 0.0075],
+	["chest", Vector3(0.015, 0.254, -0.086), Vector3(0.07, 0.98, 0.15), 3, 0.0105], ["chest", Vector3(-0.031, 0.239, -0.058), Vector3(-0.55, 0.77, 0.31), 3, 0.0090], ["spine2", Vector3(0.004, 0.236, -0.002), Vector3.UP, 3, 0.0100],
+	["spine2", Vector3(0.032, 0.222, 0.032), Vector3(0.71, 0.70, 0.0), 3, 0.0110], ["spine2", Vector3(-0.016, 0.235, 0.065), Vector3(-0.36, 0.93, -0.10), 2, 0.0120], ["hips", Vector3(0.004, 0.243, 0.110), Vector3.UP, 3, 0.0110],
+	["hips", Vector3(0.051, 0.219, 0.121), Vector3(0.89, 0.42, -0.15), 3, 0.0095], ["forearm_r", Vector3(0.052, 0.093, -0.077), Vector3(0.93, -0.18, -0.32), 2, 0.0080], ["forearm_l", Vector3(-0.048, 0.076, -0.077), Vector3(-0.88, -0.34, -0.33), 2, 0.0080],
+	["hock_r", Vector3(0.046, 0.070, 0.141), Vector3(0.98, -0.14, -0.13), 2, 0.0080], ["hock_l", Vector3(-0.044, 0.064, 0.138), Vector3(-0.83, -0.25, -0.49), 2, 0.0080], ["tail6", Vector3(0.001, 0.185, 0.331), Vector3.UP, 1, 0.0165]]
+const FUR := 0.007               ## metres above the skin
+const SPREAD := 0.014
 const LAYERS := 5
 
 var _on: Array[Node3D] = []
@@ -39,7 +42,7 @@ func _make(b: CatBody) -> void:
 		b.skel.add_child(hold)
 		hold.bone_name = l[0]
 		var i := MeshInstance3D.new()
-		i.mesh = _balls(rng, l[1] - CatBodyBones.joint(l[0]), l[2], l[3], l[4])
+		i.mesh = _balls(rng, (l[1] as Vector3) + (l[2] as Vector3) * FUR - CatBodyBones.joint(l[0]), l[2], l[3], l[4])
 		i.material_override = _mat
 		i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		i.layers = b.skin.layers
@@ -47,7 +50,7 @@ func _make(b: CatBody) -> void:
 		_on.append(hold)
 
 
-static func _balls(rng: RandomNumberGenerator, middle: Vector3, wide: Vector3, count: int, most: float) -> ArrayMesh:
+static func _balls(rng: RandomNumberGenerator, middle: Vector3, out_of: Vector3, count: int, most: float) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var ball := SphereMesh.new()
@@ -60,7 +63,8 @@ static func _balls(rng: RandomNumberGenerator, middle: Vector3, wide: Vector3, c
 	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
 	var base := 0
 	for k in count:
-		var at := middle + Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * wide
+		var aside := Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * SPREAD * (0.0 if k == 0 else 1.0)
+		var at := middle + aside - out_of * aside.dot(out_of)
 		var r := most * rng.randf_range(0.55, 1.0)
 		var form := Basis.from_euler(Vector3(rng.randf(), rng.randf(), rng.randf()) * TAU).scaled_local(Vector3(1.3, 0.75, 1.0))
 		var some := rng.randf()

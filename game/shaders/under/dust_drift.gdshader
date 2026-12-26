@@ -31,9 +31,9 @@ void fragment() {
 	vec3 q = place / 1.1;
 	vec4 felt = texture(felt_col, q.xz) * w.y + texture(felt_col, q.zy) * w.x + texture(felt_col, q.xy) * w.z;
 	vec4 fine = texture(felt_col, q.xz * 3.1 + 0.3) * w.y + texture(felt_col, q.zy * 3.1) * w.x + texture(felt_col, q.xy * 3.1) * w.z;
-	vec2 r = (texture(felt_relief, q.xz).xy - 0.5) * 1.5 + (texture(felt_relief, q.xz * 3.1 + 0.3).xy - 0.5) * 1.1;
+	vec2 r = (texture(felt_relief, q.xz).xy - 0.5) * 0.7 + (texture(felt_relief, q.xz * 3.1 + 0.3).xy - 0.5) * 0.6;
 	n = normalize(n + vec3(r.x, 0.0, r.y) * mix(1.0, 1.4, dug));
-	vec3 a = felt.rgb * mix(0.74, 1.24, fine.a) * mix(1.06, 0.84, dug);
+	vec3 a = mix(felt.rgb, vec3(dot(felt.rgb, vec3(0.3, 0.5, 0.2))) * vec3(1.03, 1.0, 0.96), 0.45) * mix(0.88, 1.36, fine.a) * mix(1.06, 0.88, dug);
 	float hollow = clamp(1.0 - dug * 0.42 * (1.0 - smoothstep(0.0, 0.9, length(slope)) * 0.5), 0.0, 1.0);
 	vec3 up = normalize(mat3(INV_VIEW_MATRIX) * NORMAL);
 	NORMAL = normalize(mat3(VIEW_MATRIX) * n);
