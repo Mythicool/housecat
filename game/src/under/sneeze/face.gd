@@ -112,7 +112,7 @@ func _nearly(cat: Cat, b: CatBody, dt: float, full: float) -> void:
 	var up := 0.55 * smoothstep(0.0, 0.16, _ah) + 0.45 * smoothstep(0.42, 0.56, _ah)
 	var let := smoothstep(0.86, 1.15, _ah)
 	var how := up * (1.0 - let) * lerpf(0.7, 1.0, near)
-	_head = maxf(_head, 0.62 * how)
+	_head = maxf(_head, 0.54 * how)
 	b.jaw = maxf(b.jaw, 0.34 * how)
 	b.lids = maxf(b.lids, 0.78 * how)
 	b.breath = maxf(b.breath * (1.0 - how), how)          # it stops where it is
@@ -127,7 +127,7 @@ static func _breath(cat: Cat, pitch: float) -> void: Sfx.play(&"sniff", cat.glob
 
 func _draw_breath(b: CatBody, u: float) -> void:
 	var how := smoothstep(0.0, 0.85, u)
-	_head = maxf(_head, lerpf(0.20, 0.95, how))
+	_head = maxf(_head, lerpf(0.20, 0.78, how))
 	b.jaw = 0.62 * how
 	b.lids = maxf(b.lids, how)
 	b.breath = 1.0
@@ -138,7 +138,7 @@ func _draw_breath(b: CatBody, u: float) -> void:
 
 func _blast(b: CatBody, t: float, power: float) -> void:
 	var out := smoothstep(0.0, 0.05, t) * (1.0 - smoothstep(0.16, 0.45, t))
-	_head = lerpf(0.95, 0.0, smoothstep(0.0, 0.05, t)) - 0.62 * out * lerpf(0.5, 1.0, power)
+	_head = lerpf(0.78, 0.0, smoothstep(0.0, 0.05, t)) - 0.62 * out * lerpf(0.5, 1.0, power)
 	b.jaw = maxf(0.5 * (1.0 - smoothstep(0.02, 0.14, t)), 0.16 * out)
 	b.lids = maxf(b.lids, 1.0 - smoothstep(0.22, 0.45, t))
 	b.whiskers = lerpf(b.whiskers, 1.0, out)

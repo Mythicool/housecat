@@ -11,11 +11,11 @@ static var _balls: ArrayMesh
 
 
 static func blow(parent: Node3D, from: Vector3, way: Vector3, far: float, power: float) -> void:
-	_make(parent, from, way, {"far": far * 0.85, "spread": 0.60, "big": lerpf(0.35, 1.0, power), "thick": lerpf(0.30, 0.62, power)})
+	_make(parent, from, way, {"far": far * 0.85, "spread": 0.60, "big": lerpf(0.35, 1.0, power), "thick": lerpf(0.42, 0.85, power)})
 
 
 static func puff(parent: Node3D, at: Vector3, big: float) -> void:
-	_make(parent, at, Vector3.UP, {"far": 0.85 * big, "ball": 1.0, "big": big, "thick": 0.50})
+	_make(parent, at, Vector3.UP, {"far": 0.85 * big, "ball": 1.0, "big": big, "thick": 0.75})
 
 
 ## Out of sight and long over: only so that the graphics card has its program before the first sneeze.

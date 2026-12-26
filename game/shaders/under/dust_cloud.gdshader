@@ -11,7 +11,7 @@ uniform float big = 1.0;
 uniform float thick = 0.5;
 uniform float ball = 0.0;                // 1 = to all sides instead of ahead
 uniform float floor_y = 0.5;
-const vec3 DUST = vec3(0.36, 0.325, 0.285);
+const vec3 DUST = vec3(0.44, 0.405, 0.36);
 varying vec4 rnd;
 varying float alive;
 varying float round_;
@@ -33,8 +33,8 @@ void vertex() {
 	vec3 out_ = vec3(VERTEX.xy * spread, -1.0);
 	if (ball > 0.5) out_ = normalize(vec3(normalize(VERTEX.xy + 1e-4) * mix(0.35, 1.0, rnd.y), 0.3 - rnd.z * 1.1));
 	vec3 p = (MODEL_MATRIX * vec4(out_ * along, 1.0)).xyz;
-	float size = mix(0.03, mix(0.16, 0.52, rnd.y) * big, 1.0 - exp(-age * 2.4));
-	p.y += (0.10 * age - 0.05 * age * age * rnd.z) * big;
+	float size = mix(0.03, mix(0.30, 0.85, rnd.y) * big * mix(0.55, 1.0, VERTEX.z), 1.0 - exp(-age * 3.4));
+	p.y += (0.26 * age - 0.06 * age * age * rnd.z) * big;
 	p += 0.10 * big * age * vec3(sin(rnd.w * 40.0 + age), 0.0, cos(rnd.z * 40.0 + age * 0.8));
 	p.y = max(p.y, floor_y + size * 0.35);
 	alive = smoothstep(0.0, 0.04, age) * (1.0 - smoothstep(life * 0.18, life, age));
@@ -53,7 +53,8 @@ void vertex() {
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float n = soft(p * 1.9 + rnd.xy * 40.0) * 0.55 + soft(p * 4.7 + rnd.yz * 60.0) * 0.30 + soft(p * 11.0 + rnd.zw * 50.0) * 0.15;
-	float d = smoothstep(1.0, 0.05, length(p) + (n - 0.5) * 0.95);
+	float d = smoothstep(1.0, 0.0, length(p) + (n - 0.5) * 0.70);
+	d *= d;
 	float z = texture(depth_map, SCREEN_UV).r;
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, z, 1.0);
 	float gap = VERTEX.z - behind.z / behind.w;
