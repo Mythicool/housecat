@@ -30,6 +30,7 @@ L
 AT=<the folder that the call before has printed> PATCH="src/under" bash tools/hp.sh piece <<< 't.say(World.cat.global_position)'      # a few lines in 25 s
 WIN=1 SIZE=640x360 WITH=... bash tools/hp.sh <<< "f1 150 --auto=t_under_mine --only=film"                                       # with pictures, they come to shots/
 ```
+- **`JOBS=3` before every call of `tools/hp.sh`** (`JOBS=3 WITH=.. bash tools/hp.sh ..`). On 26 December at 14:37 the HP restarted because its 16 GB of memory were used up: a game with the whole place needs about 3 GB, and five ran at once. `JOBS` counts the games of all sessions, so it only helps when everybody sets it. Load only the parts that your test needs (`await there([&"mine"])`).
 - **Split a test into parts that do not need each other and start them in one call.** Each part should end within about a minute after the start of the game. Give every such call a time limit of 600000 ms.
 - `T0` made `game/tests/under_bench.gd`: extend it, it brings the cat to the place in one line.
 - The live bench on this computer (`BENCH=under_<task> bash tools/live.sh start ..`) only for the last look in full size, for speed with `QUIET=1`, and never longer than you look. Close it.
