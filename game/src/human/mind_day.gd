@@ -170,6 +170,7 @@ func eat(s: MindScene) -> void:
 ## Food at 8 and at 18 o'clock. The most important moment of the day.
 func feed(s: MindScene) -> void:
 	if s.again and _full(): return
+	await _set_mug_down(s, &"counter")           # the breakfast was broken off: here and now it would fall on the floor
 	await s.empty_hands()
 	if not s.over: s.say(&"feed_call", false)
 	await s.use(&"bowl")

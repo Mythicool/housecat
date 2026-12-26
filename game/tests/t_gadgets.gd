@@ -401,8 +401,18 @@ func _robin() -> void:
 	var slips := [0]
 	Bus.human_slipped.connect(func(_c: StringName, _d: Variant, _p: Vector3) -> void: slips[0] += 1)
 	b.wear()
-	await film("robin_bag", 3.5)
-	await until(func() -> bool: return b._robin, 4.0)          # without --film nobody waited
+	hold("forward")                              # it runs in a zigzag of half a metre: without a hand that bends the way it goes past them every second time
+	var aim := func() -> bool:
+		World.cam.yaw = atan2(cat.global_position.x - r.global_position.x, cat.global_position.z - r.global_position.z)
+		return b._robin or not b.on
+	if World.args.has("film"): await film("robin_bag", 3.5)
+	for i in 3:
+		await until(aim, 8.0)
+		if b._robin: break
+		b.bring(Vector3(1.4, 0.2, 0.2))              # torn at the third wall, a player takes the next one
+		await stand(Vector3(1.4, 0.02, 0.0), r.global_position)
+		b.wear()
+	release("forward")
 	expect(b._robin, "the bag meets the ankles of Robin (%d falls)" % slips[0])
 	if b.on: b.strip(Vector3.ZERO)
 	_clear_labels()

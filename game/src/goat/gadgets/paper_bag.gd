@@ -1,6 +1,6 @@
 class_name PaperBag
 extends Node
-## The brown paper bag from the shop. In the morning at about 7:35, and again before dinner, Robin takes it from the counter and lets it fall beside the arch: "Stay out of the bag." Whoever walks in or presses `use` has it on the
+## The brown paper bag from the shop. In the morning at about 7:20, between coffee and breakfast, and again before dinner, Robin takes it from the counter and lets it fall beside the arch: "Stay out of the bag." Whoever walks in or presses `use` has it on the
 ## head and shoulders, and is a blind brown torpedo for 5.5 seconds: a zigzag that the stick bends, everything flies aside, Robin's ankles too. Two walls only dent it, the third one tears it, and a ruff of paper stays on the neck.
 ## flop or use: out of it at once. The bag is a Prop, and while it is worn it belongs to "bag" (Prop.claim).
 ##   PaperBag.now.bag  on  time  dents  hits  ruff     wear()  strip(v)  tear()  bring()
@@ -12,7 +12,7 @@ const STUN := 0.16               ## and so long the world stands still after a w
 const HARD := 3.5                ## a wall that is hit faster than this counts
 const RUFF := 20.0
 const REACH := 0.36              ## what the bag knocks aside
-const HOURS := [7.55, 17.30]     ## Robin has been to the shop
+const HOURS := [7.25, 17.30]     ## Robin has been to the shop. In the morning they stand beside the counter with their coffee then. Later they would get up from the breakfast, miss it, and feed the cat too late
 const UNTIL := [8.35, 18.6]
 const COUNTER := Vector3(-3.335, 0.0, -4.690)
 const FALLS := Vector3(-2.62, 0.0, -0.62)          ## beside the arch, on the side of the living room
@@ -119,7 +119,7 @@ func _day() -> int: return World.clock.day if World.clock else 1
 ## The trip to the shop that belongs to this hour, or -1.
 func _trip() -> int:
 	if World.clock == null: return -1
-	for i in 2: if World.clock.hour >= HOURS[i] - (1.2 if i == 0 else 0.4) and World.clock.hour < UNTIL[i]: return _day() * 2 + i
+	for i in 2: if World.clock.hour >= HOURS[i] - (0.9 if i == 0 else 0.4) and World.clock.hour < UNTIL[i]: return _day() * 2 + i
 	return -1
 
 
@@ -176,7 +176,7 @@ func _look_at_clock() -> void:
 	if stage != &"counter": _shopping()
 	if stage != &"counter" or World.clock.hour < HOURS[t % 2]: return
 	var r := World.human as Human
-	if r and r.mind and r.mind.has_day and not r.motion.face.asleep and not (r.mind.scene and r.mind.scene.id in HumanMind.FIRM): r.mind.want(&"drop_bag", HumanMind.REACT, bag, 4.0)          # the bowl of the cat comes first
+	if r and r.mind and r.mind.has_day and r.mind.reached.get(r.mind.row, false) and not r.motion.face.asleep and not (r.mind.scene and r.mind.scene.id in HumanMind.FIRM): r.mind.want(&"drop_bag", HumanMind.REACT, bag, 4.0)          # the bowl of the cat comes first, and nobody turns round on the way to breakfast
 
 
 static func drop_scene(s: MindScene) -> void:
@@ -186,7 +186,7 @@ static func drop_scene(s: MindScene) -> void:
 	var r := s.human
 	var b := me.bag
 	if not await s.near(b.center(), 0.52) or s.over: return
-	if r.held("r") and r.held("l"): await s.empty_hands()
+	if r.held("r") and r.held("l") or s.mind.row < 0 or MindDay.ROWS[s.mind.row][2] != &"coffee": await s.empty_hands()          # the mug goes along to the breakfast. Later nobody puts it down any more: it fell on the floor and broke
 	if s.over or not is_instance_valid(b): return
 	if not await s.order(r.pick_up.bind(b), 9.0) or s.over: return
 	var side := "r" if r.held("r") == b else "l"
