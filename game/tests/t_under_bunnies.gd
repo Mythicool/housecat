@@ -433,21 +433,28 @@ func _beat() -> void:
 	expect(hits.max() >= 9, "so many hop with the beat: %s" % [hits])
 
 
-## Does the fat hold in every pose that he takes? From both sides, so that no seam of the skin opens unseen.
+## Does the fat hold in every pose that he takes? Each from twelve sides, so that no seam of the skin opens unseen. --pose=loaf,snooze for some of them, --much=0 for a slim one
 func _poses() -> void:
 	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
 	await there([&"cliffs", &"sleeper"])
 	await TexBaker.finish()
 	var s: Node3D = under.part(&"sleeper")
-	var shots: Array[Image] = []
 	_cat().teleport(Vector3(40.9, 0.52, 2.2), -2.2)          # near, or he does not move at all
-	for row: Array in [[&"loaf", 1.0], [&"stand", 1.0], [&"stand", 0.0], [&"curl", 1.0], [&"sit", 1.0], [&"groom", 1.0]]:
-		s.c.act(row[0])
-		Marmalade.fatten(s.c.body.skel, row[1])
-		await secs(1.8)
-		var p: Vector3 = s.c.at + Vector3.UP * 0.10
-		for side: float in [-1.0, 1.0]:
-			look(p + s.c.body.global_basis * Vector3(0.28 * side, 0.16, -0.60), p, 42.0)
-			await wait(4)
+	Marmalade.fatten(s.c.body.skel, float(World.arg("much", "1")))
+	s._storm(true, null)          # the one eye, close, and the edge of his bib on the brass
+	await secs(2.2)
+	look(s.c.at + s.c.body.global_basis * Vector3(0.10, 0.20, -0.62), s.c.at + Vector3.UP * 0.085, 38.0)
+	await wait(4)
+	await snap("under/sleeper_eye", 960)
+	s._storm(false, null)
+	await secs(1.2)
+	for pose: String in World.arg("pose", "snooze,loaf,sit,groom,stand").split(","):
+		s.c.act(StringName(pose))
+		await secs(2.0)
+		var shots: Array[Image] = []
+		var p: Vector3 = s.c.at + Vector3.UP * (0.10 if pose in ["loaf", "snooze", "curl"] else 0.15)
+		for i in 12:
+			look(p + Vector3(0.0, 0.20, 0.62).rotated(Vector3.UP, s.c.yaw + PI + TAU * i / 12.0), p, 44.0)
+			await wait(3)
 			shots.append(await picture(480))
-	paste("under/sleeper_poses", shots, 4)
+		paste("under/sleeper_%s%s" % [pose, World.arg("much", "")], shots, 4)

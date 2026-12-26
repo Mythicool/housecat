@@ -11,6 +11,7 @@ const Marmalade := preload("res://src/under/bunnies/marmalade.gd")
 enum { PAN, RECORD, FLIES, LANDS, WASHES, WALKS, JUMPS, WAITS }
 
 const PAN_NO := 1
+const LOAF_UP := 0.022                            ## metres. The chest of a loaf hangs so much below its elbows, and the brass would cut off the bib in a straight line
 const DISC := 0
 const DISC_AT := Vector3(1.15, 0.0, 0.0)          ## on the label, inside of the needles
 const DISC_FAST := 58.0                           ## turns a minute that are too many, even for him
@@ -117,7 +118,7 @@ func thrown(v: Vector3) -> void:
 	c.at += Vector3.UP * 0.05
 	_begin(FLIES)
 	c.ground = _here
-	c.act(&"curl")
+	c.act(Marmalade.SNOOZE)
 
 
 func _called(_kind: StringName, at: Vector3) -> void:
@@ -131,7 +132,7 @@ func _called(_kind: StringName, at: Vector3) -> void:
 func _storm(on: bool, nozzle: Node3D) -> void:
 	_eye_goal = 1.0 if on else 0.0
 	if not is_processing() or not is_asleep(): return
-	c.act(&"loaf" if on else &"curl")
+	c.act(&"loaf" if on else Marmalade.SNOOZE)
 	c.look_to(nozzle if on else null)
 
 
@@ -165,7 +166,7 @@ func _lie_down(s: int) -> void:
 		_place = _out() * DISC_AT.x
 		c.put(_disc_place(), c.yaw)
 		_too_fast = 0.0
-	c.act(&"curl" if _eye_goal == 0.0 else &"loaf")
+	c.act(Marmalade.SNOOZE if _eye_goal == 0.0 else &"loaf")
 	_soft(true)
 
 
@@ -192,7 +193,7 @@ func _process(delta: float) -> void:
 	var dt := minf(delta, 0.05)
 	since += dt
 	match state:
-		PAN: c.at = _scale.call(&"spot", PAN_NO)
+		PAN: c.at = _scale.call(&"spot", PAN_NO) + Vector3.UP * LOAF_UP * smoothstep(0.0, 0.5, _eye)
 		RECORD: _turns(dt)
 		FLIES: _fly(dt)
 		LANDS:
