@@ -30,16 +30,8 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 				for j in 25: ring.append(Vector3(0, 0.038, 0) + (a * cos(TAU * j / 24.0) + b * sin(TAU * j / 24.0)) * 0.0372 + axis * n.randf_range(-0.004, 0.004))
 				k.tube(ring, 0.0015, Kit.HERE, wool, false, 0, 5)
 			k.tube([Vector3(0.03, 0.01, 0.02), Vector3(0.056, 0.0016, 0.036), Vector3(0.082, 0.0016, 0.018), Vector3(0.105, 0.0016, 0.036)], 0.0015, Kit.HERE, wool, true, 1, 5)
-		&"slipper":
-			var felt := Mats.of("terry", c)
-			k.slab(Vector3(0.088, 0.014, 0.255), 0.042, Vector3(0, 0.007, 0), Mats.of("rubber", Color(0.2, 0.17, 0.15)), 0.004)
-			k.sheet(14, 10, func(u: float, v: float) -> Vector3:
-				var a := PI * u
-				var z := -0.122 + v * 0.135
-				var w := 0.044 * sqrt(clampf(1.0 - pow(maxf(0.35 - v, 0.0) / 0.36, 2.0), 0.0, 1.0))
-				return Vector3(cos(a) * w * 1.02, 0.012 + sin(a) * (0.030 + 0.030 * v), z), Kit.HERE, felt, Vector2(0.14, 0.14), 0.005)
-			k.slab(Vector3(0.080, 0.008, 0.245), 0.038, Vector3(0, 0.017, 0), Mats.of("carpet", Color(0.86, 0.80, 0.70)), 0.003)
-		&"sock": k.sheet(10, 10, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.085, 0.008 + 0.010 * sin(u * 9.0 + v * 4.0) * sin(v * 7.0) + 0.008, (v - 0.5) * 0.17 + 0.05 * u * v), Kit.HERE, Mats.of("knit", c, 0.35), Vector2(0.1, 0.18), 0.006)
+		&"slipper": _slipper(k, c, o)
+		&"sock": _sock(k, c, o)
 		&"headphones": _headphones(k, o.get("hanging", false))
 		&"camera": _camera(k)
 		&"paper_sheet":
@@ -554,3 +546,220 @@ static func _metronome(k: Kit) -> void:
 			bow.append(Vector3(0.0055 * sin(a), 0.0116, s * (0.0075 - 0.0062 * cos(a))))
 		k.tube(bow, 0.00142, key, &"brushed_metal", false, 0, 7)
 	k.tint = Color.WHITE
+
+
+## The fabric colours and the knit coordinates travel with these props.
+## Work in their natural proportions, then return to the old contact box
+## before PropLooks applies the individual laundry and bedroom sizes.
+static func _homespun(product: int) -> ShaderMaterial:
+	var fabric := ShaderMaterial.new()
+	fabric.shader = preload("res://shaders/house/homespun.gdshader")
+	fabric.set_shader_parameter(&"product", product)
+	return fabric
+
+
+static func _cloth_fit(k: Kit, low: Vector3, high: Vector3) -> void:
+	var a := Vector3.INF
+	var b := -Vector3.INF
+	for buf: Kit.Buf in k._bufs.values():
+		for p in buf.v:
+			a = a.min(p)
+			b = b.max(p)
+	var scale := (high - low) / (b - a)
+	var fit := Transform3D(Basis.from_scale(scale), low - a * scale)
+	for buf: Kit.Buf in k._bufs.values():
+		buf.v = fit * buf.v
+		for i in buf.n.size():
+			buf.n[i] = (buf.n[i] / scale).normalized()
+			var t := buf.t[i]
+			var along := (Vector3(t.x, t.y, t.z) * scale).normalized()
+			buf.t[i] = Vector4(along.x, along.y, along.z, t.w)
+
+
+## A stocking laid on its side. The heel has extra material on the
+## outside of the bend, with a few short compression folds on the instep.
+## U starts along the underside. V runs from the closed toe to the cuff.
+static func _sock_point(u: float, v: float, phase: float, lining := false) -> Vector3:
+	var a := TAU * u
+	var x := -sin(a)
+	var toe := sqrt(1.0 - pow(maxf(1.0 - v / 0.145, 0.0), 2.0))
+	var heel := exp(-pow((v - 0.543) / 0.107, 2.0))
+	var bend := smoothstep(0.34, 0.73, v)
+	var cuff := smoothstep(0.79, 0.855, v)
+	var yaw := -0.23 + 0.61 * bend - 0.055 * cuff
+	var centre := Vector3(0.014 - 0.052 * v + 0.13 * pow(maxf(v - 0.43, 0.0), 1.52),
+		0, -0.084 + 0.214 * v)
+	centre.z += smoothstep(0.90, 1.0, v) * (0.0017 * sin(2 * a + phase) + 0.0007 * cos(5 * a))
+	var side := Vector3(cos(yaw), 0, -sin(yaw))
+	var width := 0.0325 + 0.0028 * cos(11.5 * v + phase) - 0.0027 * cuff
+	width += heel * (0.012 * maxf(-x, 0.0) - 0.007 * maxf(x, 0.0))
+	var radius := lerpf(0.004, width, toe)
+	var height := 0.0144 + 0.0038 * heel + 0.0061 * cuff
+	var top := clampf((0.70 - cos(a)) / 1.70, 0, 1)
+	var fold := sin(27.0 * v + 3.3 * x + phase) + 0.43 * cos(47.0 * v - 2.5 * x)
+	var wrinkle := 0.0021 * fold + 0.0048 * heel * sin(49.0 * v - 1.2 * x + phase) * maxf(0.0, x)
+	var y := lerpf(0.0046 - 0.0005 * cos(a), (height + wrinkle) * top, toe)
+	y += toe * (0.00056 * (1.0 + cos(v * 30.0 + 1.2 * x + phase)) + 0.00165 * cuff * x * top)
+	if lining:
+		radius -= 0.0032
+		y += 0.0031 * (1.0 - top * 2.0)
+		# Let the two sides touch at the crease beyond the rib.
+		y = lerpf(0.008, y, smoothstep(0.738, 0.82, v))
+	return centre + side * radius * x + Vector3.UP * y
+
+
+static func _sock(k: Kit, c: Color, o: Dictionary) -> void:
+	var fabric := _homespun(2)
+	var hand := -1.0 if o.get("side", "left") == "right" else 1.0
+	var phase := 0.58 * hand + c.g * 3.2
+	var frame := k.frame
+	var turn := -PI * 0.5 if o.get("size") is Vector3 and o.size.x > o.size.z else 0.0
+	# The short laundry-top instance is laid crosswise before fitting.
+	var facing := Basis(Vector3.UP, turn) * Basis.from_scale(Vector3(hand, 1, 1))
+	k.frame = frame * Transform3D(facing, Vector3.ZERO)
+	# Bunch the first rows at the tight toe radius without adding rings.
+	var outer := func(u: float, v: float) -> Vector3:
+		var along := v * (1.0 - pow(maxf(0, 1.0 - v / 0.20), 2))
+		return _sock_point(u, along, phase)
+	k.tint = c
+	k._grid(20, 30, outer, k.frame, fabric, Vector2.ZERO, Vector2.ONE, false)
+	# Close the toe on the matching flattened ellipse.
+	var toe := Kit.put(0.014, 0.0046, -0.084, rad_to_deg(-0.23), -90)
+	var cap := toe * Transform3D(Basis.from_scale(Vector3(1, 1, 0.125)), Vector3.ZERO)
+	var buf: Kit.Buf = k._bufs[fabric]
+	var first := buf.uv.size()
+	k.lathe([[0.004, 0], [0, 0.00028]], cap, fabric, 0, 20)
+	for i in range(first, buf.uv.size()):
+		buf.uv[i] = Vector2(0.5 + 0.02 * sin(TAU * (i - first) / 20.0), 0)
+	var inside := func(u: float, v: float) -> Vector3: return _sock_point(u, 1.0 - 0.262 * v, phase, true)
+	var lip := func(u: float, v: float) -> Vector3:
+		var p: Vector3 = outer.call(u, 1.0)
+		return p.lerp(inside.call(u, 0.0), v) + Vector3(0.0006, 0, 0.0017) * sin(PI * v)
+	k._grid(20, 3, lip, k.frame, fabric, Vector2(0, 1), Vector2(1, -0.009), false)
+	first = buf.v.size()
+	k._grid(20, 5, inside, k.frame, fabric, Vector2(0, 0.991), Vector2(1, -0.262), false)
+	for i in range(first, buf.v.size()):
+		buf.c[i] = c.darkened(0.84 * (1.0 - smoothstep(0.729, 0.991, buf.uv[i].y)))
+	k.frame = frame
+	k.tint = Color.WHITE
+	_cloth_fit(k, Vector3(-0.0429563, 0.00085214, -0.0868523), Vector3(0.0455642, 0.0257797, 0.135641))
+
+
+## The lasts mirror the broad inner toe and the narrow waist, but the
+## wear creases are different on the two slippers. The toe faces -Z.
+static func _last(t: float, hand: float) -> Vector2:
+	var mid := 0.0048 * exp(-pow((t - 0.073) / 0.14, 2.0)) - 0.0047 * smoothstep(0.28, 0.77, t)
+	var width := 0.0468 - 0.0062 * smoothstep(0.26, 0.66, t)
+	width += 0.0016 * exp(-pow((t - 0.82) / 0.115, 2.0))
+	var end := maxf(maxf(0, 1.0 - t / 0.178), (t - 0.839) / 0.161)
+	return Vector2(hand * mid, width * sqrt(maxf(0, 1.0 - end * end)))
+
+
+static func _upper_point(u: float, v: float, hand: float, inside: bool) -> Vector3:
+	var a := PI * u
+	var x := -cos(a)
+	var arch := pow(maxf(0, sin(a)), 0.81)
+	# Begin on the curved toe welt. The lining starts inside that edge.
+	var toe := 0.178 * (1.0 - sqrt(1.0 - 0.36 * x * x))
+	var t := lerpf(toe, 0.515, v) + 0.086 * v * v * v * x * x + 0.015 * x * hand * v
+	if inside: t += 0.024 * (1.0 - v) * (1.0 - v)
+	var last := _last(t, hand)
+	var h := 0.001 + 0.056 * pow(sin(1.52 * v), 0.53) + 0.0027 * v
+	var fold := sin(15.0 * v + 2.1 * x + hand) + 0.44 * sin(28.0 * v - x * 3.2 + hand)
+	h += 0.00215 * fold * sin(PI * v) + 0.0022 * sin(a * 2.0 + v + hand) * v
+	var width := maxf(0.02808, last.y) - (0.0049 if inside else 0.0002)
+	var y := 0.013 + (h - (0.0049 if inside else 0.0)) * arch
+	return Vector3(last.x + x * width, y, 0.255 * (t - 0.5))
+
+
+## A low rolled rim around the depressed footbed. One continuous mesh
+## includes the side of the felt, the heel cup and its worn centre.
+static func _footbed(k: Kit, rim: PackedVector3Array, plush: Material, wool: Color) -> void:
+	# Relative radius, height, and inclination of the surface normal.
+	var profile := [Vector3(0.97, 0.0107, -0.32), Vector3(0.989, 0.0144, 0.0),
+		Vector3(0.978, 0.0185, 0.34), Vector3(0.932, 0.0218, 0.93), Vector3(0.86, 0.0224, 1.70),
+		Vector3(0.77, 0.0213, 2.03), Vector3(0.63, 0.0195, 1.80), Vector3(0.38, 0.0189, PI * 0.5)]
+	var n := rim.size()
+	var v := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var tangents := PackedVector4Array()
+	var uv := PackedVector2Array()
+	var tris := PackedVector3Array()
+	for j in profile.size():
+		var row: Vector3 = profile[j]
+		for i in n:
+			var p := rim[i]
+			var edge := (rim[(i + 1) % n] - rim[i - 1]).normalized()
+			var outward := Vector3(edge.z, 0, -edge.x)
+			var normal := outward * cos(row.z) + Vector3.UP * sin(row.z)
+			var q := p * row.x + Vector3.UP * row.y
+			# Under the toe the plush is compressed between upper and sole.
+			q.y = lerpf(minf(0.013, q.y), q.y, smoothstep(-0.124, -0.084, q.z))
+			q.y += 0.0038 * smoothstep(0.030, 0.11, p.z) * exp(-pow((row.x - 0.90) / 0.12, 2.0))
+			v.append(q)
+			normals.append(normal)
+			tangents.append(Vector4(edge.x, edge.y, edge.z, 1))
+			uv.append(Vector2(q.x, q.z) + Vector2(outward.x, outward.z) * maxf(0, 0.020 - q.y))
+			var a := n * j + i
+			var b := n * j + (i + 1) % n
+			if j < profile.size() - 1:
+				tris.append(Vector3(a, b, b + n))
+				tris.append(Vector3(a, b + n, a + n))
+			else:
+				tris.append(Vector3(a, b, n * profile.size()))
+	v.append(Vector3(0, 0.0189, 0))
+	normals.append(Vector3.UP)
+	tangents.append(Vector4(1, 0, 0, 1))
+	uv.append(Vector2.ZERO)
+	k.tint = wool
+	k.raw(plush, k.frame, v, normals, tangents, uv, tris)
+
+
+static func _slipper(k: Kit, c: Color, o: Dictionary) -> void:
+	var hand := 1.0 if o.get("side", "left") == "left" else -1.0
+	var plush := _homespun(1)
+	var upper := _homespun(0)
+	var wool := Color("e1d3ba").lerp(c, 0.14)
+	var outline := []
+	var rim := PackedVector3Array()
+	var welt := []
+	for i in 44:
+		var a := TAU * i / 44.0
+		var t := 0.5 - 0.5 * cos(a)
+		var last := _last(t, hand)
+		var x := last.x + last.y * (1.0 if i < 22 else -1.0)
+		var z := 0.255 * (t - 0.5)
+		outline.append(Vector2(x, -z))
+		rim.append(Vector3(x, 0, z))
+		welt.append(Vector3(x, 0.0131 + 0.00035 * sin(3 * a + hand), z))
+	welt.append(welt[0])
+	var rubber := _finish(k, &"rubber", Color("392e28").lerp(c, 0.12))
+	k.extrude(outline, 0.0115, Kit.put(0, 0.00655, 0, 0, -90), rubber, 0.0021)
+	# Flat ridges support the sole. Leave the ends and the arch clear.
+	for t: float in [0.092, 0.15, 0.208, 0.266, 0.324, 0.382, 0.715, 0.78, 0.845, 0.91]:
+		var last := _last(t, hand)
+		k.box(Vector3(last.y * 1.59, 0.00115, 0.0086), Kit.put(last.x, 0.000575, (t - 0.5) * 0.255, hand * 4), rubber, 0)
+	_footbed(k, rim, plush, wool)
+	k.tint = c.lightened(0.21)
+	k.tube(welt, 0.00172, Kit.HERE, plush, false, 0, 6)
+	# The upper disappears into the fleece at the toe. Its lining meets
+	# the rolled binding while the space behind the instep stays hollow.
+	var shell := func(u: float, v: float) -> Vector3: return _upper_point(u, v, hand, false)
+	var lining := func(u: float, v: float) -> Vector3: return _upper_point(u, v, hand, true)
+	k.tint = c
+	k._grid(18, 16, shell, k.frame, upper, Vector2.ZERO, Vector2.ONE, false)
+	k.tint = wool.darkened(0.16)
+	k._grid(16, 12, lining, k.frame, plush, Vector2.ZERO, Vector2(0.15, 0.13), true)
+	var cord := []
+	var widths := []
+	for i in 25:
+		var u := i / 24.0
+		var p: Vector3 = shell.call(u, 1.0)
+		p = p.lerp(lining.call(u, 1.0), 0.50)
+		p.y += 0.0024 * pow(absf(2.0 * u - 1), 7.0)
+		cord.append(p)
+		widths.append(0.0052 + 0.00041 * sin(17.0 * u + hand))
+	k.tint = wool
+	k.tube(cord, widths, Kit.HERE, plush, false, 1, 10)
+	k.tint = Color.WHITE
+	_cloth_fit(k, Vector3(-0.04986234, 0, -0.1275), Vector3(0.04986234, 0.07688094, 0.1275))

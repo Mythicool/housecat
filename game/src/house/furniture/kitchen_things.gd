@@ -62,7 +62,7 @@ static func list() -> void:
 	put.call(&"bowl", t.x + 0.33, TABLE_TOP, t.z - 0.16, 0, {"color": Color(0.93, 0.90, 0.82), "size": 0.075, "holds": "cereal"})
 	put.call(&"spoon", t.x + 0.235, TABLE_TOP, t.z - 0.20, 40)
 	put.call(&"cereal_box", t.x + 0.10, TABLE_TOP, t.z - 0.30, 155)
-	put.call(&"magazine", t.x - 0.25, TABLE_TOP, t.z + 0.17, 18, {"title": "newspaper"})
+	put.call(&"magazine", t.x - 0.25, TABLE_TOP, t.z + 0.17, 18, {"edition": "news", "title": "newspaper"})
 	put.call(&"glasses", t.x - 0.22, TABLE_TOP + 0.006, t.z + 0.15, 40)
 	# --- bar
 	put.call(&"wine_glass", -4.055, BAR, -0.925, 0)

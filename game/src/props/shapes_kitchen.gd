@@ -139,13 +139,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			P.card(k, &"polaroid", f * Kit.put(0, 0, -0.0005, 180), Vector2(wide - bar * 2.0, h - bar * 2.0))
 			fill.box(Vector3(wide - bar * 2.0, h - bar * 2.0, 0.0015), f * Kit.put(0, 0, -0.003), "glass", 0.0)
 			k.box(Vector3(0.028, h * 0.72, 0.003), Kit.put(0, h * 0.35, 0.030, 0, -14), P.m(k, &"cardboard", Color(0.35, 0.30, 0.26)), 0.001)
-		&"magazine":
-			var s: Vector3 = o.size if o.get("size") is Vector3 else Vector3(0.21, 0.007, 0.28)
-			var cover: Color = o.get("color", [Color(0.62, 0.22, 0.17), Color(0.20, 0.33, 0.40), Color(0.80, 0.62, 0.30)][String(o.get("title", "")).length() % 3])
-			for i in 3: k.box(Vector3(s.x, s.y * 0.30, s.z), Kit.put(0.001 * i, s.y * (0.16 + 0.31 * i), 0, i * 0.7 - 0.7), P.m(k, &"paper", Color(0.92, 0.91, 0.87)), 0.0003)
-			k.box(Vector3(s.x, 0.0003, s.z), Kit.put(0.002, s.y * 0.94, 0, 0.7), P.m(k, &"paper", cover), 0.0)
-			k.box(Vector3(s.x * 0.72, 0.0003, s.z * 0.13), Kit.put(0.002, s.y * 0.94 + 0.0003, -s.z * 0.37, 0.7), P.m(k, &"paper", Color(0.95, 0.93, 0.86)), 0.0)
-			for i in 4: k.box(Vector3(s.x * (0.42 - 0.05 * i), 0.0003, 0.005), Kit.put(-s.x * 0.22, s.y * 0.94 + 0.0003, s.z * (0.16 + 0.055 * i), 0.7), P.m(k, &"paper", Color(0.95, 0.93, 0.86)), 0.0)
+		&"magazine": _periodical(k, o)
 		&"bread": _bread(k, o)
 		&"apple": _apple(k)
 		&"cucumber":
@@ -212,6 +206,176 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 		_: return false
 	k.tint = Color.WHITE
 	return true
+
+
+## All five covers are printed upright, with their spines at -x and
+## the top line of the title at -z. Retain the old 0.7 degree skew and
+## support planes of the paper stack, including both sizes in the hall.
+static func _periodical(k: Kit, o: Dictionary) -> void:
+	var s: Vector3 = o.size if o.get("size") is Vector3 else Vector3(0.21, 0.007, 0.28)
+	var id: int = {"winter": 0, "garden": 1, "news": 2, "spring": 3, "walk": 4}.get(o.get("edition", ""), 0)
+	var spine: Color = o.get("color", Color(["233c52", "245341", "c9bda1", "cb694f", "c38a36"][id]))
+	var paper := P.m(k, &"paper", spine)
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/periodical.gdshader")
+	ink.set_shader_parameter(&"product", id)
+	var u := [0.0, 0.011, 0.025, 0.047, 0.77, 0.915, 1.0]
+	var v := [0.0, 0.092, 0.32, 0.73, 0.915, 1.0]
+	if id == 2: v = [0.0, 0.095, 0.29, 0.47, 0.509, 0.527, 0.57, 0.78, 0.94, 1.0]
+	if id == 4:
+		u[-2] = 1.0 - 0.024 / s.x
+		v[-2] = 1.0 - 0.024 / s.z
+	var cols := u.size() - 1
+	var rows := v.size() - 1
+	var coords := PackedVector2Array()
+	for z: float in v:
+		for x: float in u: coords.append(Vector2(x, z))
+	if id == 4: coords[-1] = coords[-2].lerp(coords[-cols - 2], 0.5)
+	# Run the cross-sections closer together at the crease and hinge.
+	var cover := func(x: float, z: float) -> Vector3:
+		var uv := coords[roundi(x * cols) + roundi(z * rows) * (cols + 1)]
+		return _folio(s, id, uv)
+	k.tint = Color.WHITE
+	k._grid(cols, rows, cover, k.frame, ink, Vector2.ZERO, Vector2.ONE, false)
+	var print_face: Kit.Buf = k._bufs[ink]
+	print_face.uv = coords
+	k.tint = spine
+	k.quad(_folio_base(s, 0, 0), _folio_base(s, 0, 1), _folio_base(s, 1, 1), _folio_base(s, 1, 0), paper)
+	for edge in 4:
+		_page_edges(k, paper, s, id, spine, edge, u if edge % 2 == 0 else v)
+	if id != 2: _binding(k, paper, s, id)
+	if id == 4: _turn_down(k, paper, s, id, Vector2(u[-2], v[-2]))
+
+
+static func _folio_base(s: Vector3, u: float, v: float) -> Vector3:
+	var p := Vector3((u - 0.5) * s.x, 0.01 * s.y, (v - 0.5) * s.z)
+	return Vector3.RIGHT * 0.002 + p.rotated(Vector3.UP, deg_to_rad(0.7))
+
+
+static func _folio(s: Vector3, id: int, uv: Vector2) -> Vector3:
+	var u := uv.x
+	var v := uv.y
+	var p := _folio_base(s, u, v)
+	p.y = s.y * 0.94 + 0.00045
+	var toe := smoothstep(0.77, 1.0, u)
+	var curl := toe * smoothstep(0.73, 1.0, v)
+	if id == 2:
+		# The pressed area under the glasses is 6.6 mm high. A faint
+		# second fold crosses it and the uncut outer fold springs back.
+		var press := smoothstep(0, 0.047, u) * (1.0 - smoothstep(0.78, 1.0, v))
+		var crease := maxf(1.0 - absf(v - 0.509) * 26.0, 0.0)
+		crease *= 0.08 + 0.92 * smoothstep(0.56, 1.0, absf(2.0 * u - 1.0))
+		p.y -= 0.00043 * press + 0.00056 * crease + 0.00041 * curl
+		p.x -= toe * (0.0018 + v * 0.0024 + 0.00055 * cos(v * 13.0))
+		p.z -= smoothstep(0.78, 1.0, v) * (0.0037 + u * 0.0018)
+	else:
+		var hinge := maxf(1.0 - absf(u - 0.025) * 71.0, 0.0)
+		p.y -= 0.00048 * (1.0 - smoothstep(0, 0.011, u)) + 0.00034 * hinge
+		# The corner rises off the curled leaf below, without lifting
+		# the centre or intruding into the next issue on the shelf.
+		if id == 4:
+			p.y -= curl * 0.00085
+		else:
+			p.y -= 0.00084 * sin(curl * PI) + 0.00011 * curl
+		p.x -= curl * (0.0004 if id == 4 else 0.0011)
+		p.z -= curl * 0.0012
+	return p
+
+
+## One continuous edge per side. Narrow, recessed lines separate the
+## signatures. The newspaper's two halves are more loosely registered.
+static func _page_edges(k: Kit, paper: Material, s: Vector3, id: int, spine: Color, edge: int, axis: Array) -> void:
+	var levels := [0.0, 0.041, 0.069, 0.254, 0.278, 0.311, 0.50, 0.532, 0.57, 0.79, 0.816, 0.855, 0.947, 0.974, 1.0]
+	var shifts := [0.0, 0.0, 0.42, 0.23, 0.56, 0.16, 0.28, 0.67, 0.33, 0.24, 0.53, 0.27, 0.31, 0.0, 0.0]
+	var folds := [0.0, 0.52, 0.68, 0.99, 1.0, 0.98, 0.45, 0.23, 0.54, 0.93, 0.91, 0.86, 0.51, 0.37, 0.0]
+	var leaf := Color("e2d5b9") if id == 2 else Color("efe6d5")
+	var cols := axis.size() - 1
+	var rows := levels.size() - 1
+	var body: Kit.Buf = k._bufs[paper]
+	var start := body.v.size()
+	var side := func(x: float, y: float) -> Vector3:
+		var col := roundi(x * cols)
+		var row := roundi(y * rows)
+		var along: float = axis[col if edge < 2 else cols - col]
+		var uv := Vector2(along, 0)
+		match edge:
+			1: uv = Vector2(1, along)
+			2: uv = Vector2(along, 1)
+			3: uv = Vector2(0, along)
+		var t: float = levels[row]
+		var low := _folio_base(s, uv.x, uv.y)
+		var high := _folio(s, id, uv)
+		var p := low.lerp(high, t)
+		if id == 2:
+			var overlap := smoothstep(0.49, 0.578, t)
+			p.x = lerpf(low.x, high.x, overlap)
+			p.z = lerpf(low.z, high.z, overlap)
+		var gap := float(shifts[row]) * (0.0018 if id == 2 else 0.00092)
+		var skew := 1.0 + 0.33 * sin(row * 1.12 + uv.y * 2.46 + uv.x + id)
+		p.x -= gap * skew * uv.x
+		p.z += gap * skew * (1.0 - 2.0 * uv.y)
+		# A single stitched spine, or two folded sections with a
+		# narrow recess between them and a pinch at the cross-fold.
+		if uv.x == 0.0:
+			var depth := sqrt(4.0 * t * (1.0 - t))
+			if id == 2:
+				var pinch := 1.0 - smoothstep(0.0, 0.057, absf(uv.y - 0.509))
+				depth = float(folds[row]) * (1.0 - 0.17 * pinch)
+			p.x -= (0.002 - 0.0003 * sin(deg_to_rad(0.7))) * depth
+		return p
+	k._grid(cols, rows, side, k.frame, paper, Vector2.ZERO, Vector2(s.z if edge % 2 else s.x, s.y), false)
+	for j in rows + 1:
+		var c := leaf
+		if edge == 3 and id == 2:
+			c = leaf.lightened(0.14) if j > 7 else leaf
+			if j == 6 or j == 7: c = spine.darkened(0.31)
+		elif j in [0, 1, 13, 14] or edge == 3:
+			c = spine
+		elif j in [4, 7, 10]:
+			c = leaf.darkened(0.39 if j == 7 else 0.23)
+		elif j in [2, 8, 12]:
+			c = leaf.darkened(0.094)
+		for i in cols + 1:
+			var wear := 0.0
+			if i == 0 or i == cols: wear = 0.12 if edge == 3 else 0.04
+			body.c[start + j * (cols + 1) + i] = c.lightened(wear)
+
+
+## Staple ends disappear back through the fold. A light upper facet
+## catches the eye on the otherwise dark edge, even at table height.
+static func _binding(k: Kit, paper: Material, s: Vector3, id: int) -> void:
+	var body: Kit.Buf = k._bufs[paper]
+	var first := body.v.size()
+	for mid: float in [0.24, 0.76]:
+		var wire := []
+		for q: Vector2 in [Vector2(-0.0067, 0.00155), Vector2(-0.0062, 0.00210),
+				Vector2(0.0062, 0.00210), Vector2(0.0067, 0.00155)]:
+			var v := mid + q.x / s.z
+			var p := _folio_base(s, 0, v).lerp(_folio(s, id, Vector2(0, v)), 0.5)
+			wire.append(p - Vector3.RIGHT * q.y)
+		k.tube(wire, 0.00019, Kit.HERE, paper, false, 0, 5)
+	for i in range(first, body.v.size()):
+		body.c[i] = Color("736f67").lerp(Color("e4e0cf"), 0.5 + 0.5 * body.n[i].y)
+
+
+## The exposed page and turned-down corner share a single diagonal.
+static func _turn_down(k: Kit, paper: Material, s: Vector3, id: int, corner: Vector2) -> void:
+	var a := _folio(s, id, Vector2(1, corner.y))
+	var b := _folio(s, id, Vector2(corner.x, 1))
+	var mid := _folio(s, id, corner.lerp(Vector2.ONE, 0.5))
+	var tip := _folio(s, id, corner) + Vector3.UP * 0.00022
+	k.tint = Color("ebdcc0")
+	k.quad(_folio(s, id, Vector2.ONE), b, mid, a, paper)
+	k.tint = Color("f7eddc")
+	k.quad(tip, a, mid, b, paper)
+	# A couple of the lines printed on the inside now face outwards.
+	k.tint = Color("938779")
+	for i in 3:
+		var t := 0.12 + 0.14 * i
+		var start := tip.lerp(b, t).lerp(a, 0.10) + Vector3.UP * 0.00004
+		var end := tip.lerp(b, t).lerp(a, 0.36) + Vector3.UP * 0.00004
+		var down := tip.direction_to(b) * 0.00037
+		k.quad(start, end, end + down, start + down, paper)
 
 
 ## All supplementary print panels use the same upright 0..1 coordinates.

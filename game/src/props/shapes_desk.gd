@@ -82,10 +82,10 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 			if o.get("sundry") == "bulb": _carton(k, s, true)
 			else: _light_bulb_box(k, s, m)
 		&"tape": _tape(k, s, m)
-		&"sticky_notes": _sticky_notes(k, s, m)
-		&"calculator": _calculator(k, s, m)
-		&"stapler": _stapler(k, s, m)
-		&"pen_cup": _pen_cup(k, s, m, clampi(int(o.get("count", 7)), 5, 7))
+		&"sticky_notes": _sticky_notes(k, s, c)
+		&"calculator": _calculator(k, s, c)
+		&"stapler": _stapler(k, s, c)
+		&"pen_cup": _pen_cup(k, s, c, clampi(int(o.get("count", 7)), 5, 7))
 		&"scissors_case": _scissors_case(k, s, m)
 		&"tin_can":
 			match o.get("sundry"):
@@ -173,55 +173,308 @@ static func _tape(k: Kit, s: Vector3, m: Material) -> void:
 	k.tint = Color(0.92, 0.88, 0.74)
 	k.lathe([[0.45, 1], [0.454, 1]], _at(s), m, 0.0, 24)
 
-static func _sticky_notes(k: Kit, s: Vector3, m: Material) -> void:
-	_box(k, s, Vector3(1, 1, 1), Vector3(0, 0.5, 0), m)
-	k.tint = Color(0.74, 0.63, 0.30)
-	for i in 7:
-		_box(k, s, Vector3(0.98, 0.012, 0.003), Vector3(0, 0.10 + i * 0.12, -0.501), m)
-	# somebody was on the telephone and drew somebody
-	k.tint = Color(0.10, 0.12, 0.30)
-	var face := []
-	for q: Vector2 in [Vector2(-14, -2), Vector2(-16, -16), Vector2(-9, -11), Vector2(0, -12.5), Vector2(9, -11), Vector2(16, -16), Vector2(14, -2), Vector2(9, 8), Vector2(0, 10.5), Vector2(-9, 8), Vector2(-14, -2)]: face.append(Vector3(q.x * 0.001, s.y, -q.y * 0.001))          # upright for whoever sits before it, that is at -z
-	k.tube(face, 0.0005, Kit.HERE, m, false, 0, 4)
+## One print surface per object. Keep both ends of U inside the requested
+## legend tile even when the mesh stores the coordinates at half precision.
+static func _stationery_ink() -> ShaderMaterial:
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/stationery.gdshader")
+	return ink
+
+
+static func _printed_face(k: Kit, ink: Material, tile: int, at: Transform3D, w: float, d: float) -> void:
+	var was := k.frame
+	var panel := at
+	panel.basis = panel.basis.scaled_local(Vector3(w / 0.98, 1, d))
+	k.frame = was * panel
+	k.quad(Vector3(-0.49, 0, -0.5), Vector3(0.49, 0, -0.5),
+		Vector3(0.49, 0, 0.5), Vector3(-0.49, 0, 0.5), ink, Vector2(tile + 0.01, 0))
+	k.frame = was
+
+
+static func _sticky_notes(k: Kit, s: Vector3, c: Color) -> void:
+	var paper := Mats.of("paper")
+	k.tint = Color("b59b78")
+	_box(k, s, Vector3(0.989, 0.045, 0.989), Vector3(0, 0.0225, 0), paper)
+	# Little groups of leaves, aligned along the gum at the back. The cut
+	# edges separate by tenths of a millimetre towards the thumbed side.
+	var level := 0.045
+	for i in 22:
+		var t := (i + 1) / 22.0
+		var next := 0.045 + 0.77 * t + 0.012 * sin(t * PI) * sin(i * 1.89)
+		var depth := 0.988 + 0.0025 * t + 0.0014 * sin(i * 0.67) + 0.00045 * cos(i * 2.72)
+		k.tint = c.darkened(0.053 + 0.049 * sin(i * 2.81))
+		_box(k, s, Vector3(0.992, next - level, depth), Vector3(0.0009 * cos(i * 1.6),
+			(level + next) * 0.5, depth * 0.5 - 0.495), paper)
+		level = next
+	# Lift only the near corner of the handwritten top leaf. Match the cut
+	# edges and underside to the same bend, with no air at the glued edge.
+	var leaf := func(u: float, v: float) -> Vector3:
+		var curl := maxf(0, (0.61 * u + v - 1.27) / 0.34)
+		var lip := 0.173 * curl * curl + 0.014 * v * v * (1 - u)
+		return Vector3((u - 0.5) * 0.99 - 0.001 * curl, 0.827 + lip,
+			v * 0.994 - 0.495 - 0.002 * curl * curl) * s
+	k.tint = c
+	# Use the same grid as the unprinted piece of paper. Only its upper
+	# points carry the art; the edges and back are unmarked stock.
+	var stock := Kit.new()
+	stock.shift = false
+	stock.sheet(9, 10, leaf, Kit.HERE, paper, Vector2(0.98, 1))
+	var top: Kit.Buf = stock._bufs[paper]
+	var printed := Transform2D(0, Vector2(21.01, 0)) * top.uv
+	k.raw(_stationery_ink(), k.frame, top.v, top.n, top.t, printed, top.tri)
+	var back := func(u: float, v: float) -> Vector3:
+		return leaf.call(1.0 - u, v) - Vector3.UP * s.y * 0.012
+	k.sheet(9, 10, back, Kit.HERE, paper, Vector2(s.x, s.z))
+	for edge in 4:
+		k.sheet(9 if edge % 2 == 0 else 10, 1, func(u: float, v: float) -> Vector3:
+			var uv: Vector2 = [Vector2(u, 0), Vector2(1, u), Vector2(1 - u, 1), Vector2(0, 1 - u)][edge]
+			return leaf.call(uv.x, uv.y) - Vector3.UP * (1.0 - v) * s.y * 0.012,
+			Kit.HERE, paper, Vector2(s.x, 0.0001))
+
+
+## Cap an even-sided convex ring, ordered clockwise from the outside.
+static func _desk_cap(k: Kit, ring: PackedVector3Array, m: Material) -> void:
+	for i in range(1, ring.size() - 1, 2):
+		k.quad(ring[0], ring[i], ring[i + 1], ring[i + 2], m)
+
+
+static func _calculator(k: Kit, s: Vector3, c: Color) -> void:
+	var plastic := Mats.of("plastic")
+	var ink := _stationery_ink()
+	var dark := Color("151a1b")
+	# Lower pan, parting line and upper moulding. The four feet carry the
+	# case clear of the desk even when the calculator is pushed sideways.
+	k.tint = dark
 	for side: float in [-1.0, 1.0]:
-		k.cylinder(0.0012, 0.0004, Vector3(side * 0.006, s.y, 0.003), m, 0.0)
-		k.tube([Vector3(0, s.y, -0.0020), Vector3(side * 0.0022, s.y, -0.0046), Vector3(side * 0.0050, s.y, -0.0034)], 0.0004, Kit.HERE, m, true, 0, 4)
-		for z: float in [0.0, 0.0030]: k.rod(Vector3(side * 0.0100, s.y, -0.0010 - z), Vector3(side * 0.0230, s.y, 0.0010 - z * 1.8), 0.0003, m, 0)
-
-static func _calculator(k: Kit, s: Vector3, m: Material) -> void:
-	k.slab(Vector3(1, 0.7, 1), 0.08, _at(s, 0, 0.35, 0), m, 0.02)
-	var detail := Mats.of("plastic")
-	k.tint = Color(0.15, 0.22, 0.18)
-	_box(k, s, Vector3(0.79, 0.025, 0.23), Vector3(0, 0.71, -0.31), detail)
-	k.tint = Color(0.04, 0.07, 0.05)
-	for i in 5:
-		for j in 3:
-			_box(k, s, Vector3(0.065, 0.01, 0.008), Vector3(0.29 - i * 0.12, 0.73, -0.37 + j * 0.055), detail)
+		for end: float in [-1.0, 1.0]:
+			k.lathe([[0, 0], [0.039, 0], [0.046, 0.073]], _at(s, side * 0.395, 0, end * 0.421)
+				* Transform3D(Basis.from_scale(Vector3(1, 1, s.x / s.z)), Vector3.ZERO), plastic, 0, 10)
+	k.tint = c.darkened(0.2)
+	k.slab(s * Vector3(0.975, 0.272, 0.983), s.x * 0.074, Vector3.UP * s.y * 0.198, plastic, s.y * 0.087)
+	k.tint = dark
+	k.slab(s * Vector3(0.969, 0.101, 0.977), s.x * 0.07, Vector3.UP * s.y * 0.339, plastic, 0)
+	k.tint = c.lightened(0.052)
+	k.slab(s * Vector3(1, 0.299, 1), s.x * 0.078, Vector3.UP * s.y * 0.502, plastic, s.y * 0.094)
+	# Slightly raked LCD in a dark bezel, above a row of soft keys.
+	var screen := Kit.put(0, s.y * 0.71, -0.302 * s.z, 0, 2.5)
+	k.tint = dark
+	k.slab(s * Vector3(0.889, 0.25, 0.193), s.x * 0.035, screen, plastic, s.y * 0.049)
+	k.tint = Color("53685a")
+	k.slab(s * Vector3(0.817, 0.034, 0.153), s.x * 0.013,
+		screen * Kit.put(0, 0.133 * s.y, 0), plastic, s.y * 0.011)
+	k.tint = Color.WHITE
+	_printed_face(k, ink, 20, screen * Kit.put(0, 0.157 * s.y, 0), 0.781 * s.x, 0.13 * s.z)
+	# Four tiny photovoltaic cells behind a black frame.
+	k.tint = dark
+	_box(k, s, Vector3(0.371, 0.04, 0.051), Vector3(0.234, 0.664, -0.445), plastic)
+	for i in 4:
+		k.tint = Color("563a38").darkened(i * 0.038)
+		_box(k, s, Vector3(0.078, 0.008, 0.036), Vector3(0.106 + i * 0.085, 0.687, -0.445), plastic)
+	# Narrow rollover on each cap and a recessed seat visible all around.
+	var rim := Kit.round_rect(0.179 * s.x, 0.101 * s.z, 0.026 * s.x, 2)
 	for i in 20:
-		k.tint = Color(0.65, 0.64, 0.58) if i < 16 else Color(0.66, 0.24, 0.12)
-		_box(k, s, Vector3(0.16, 0.28, 0.11), Vector3((i % 4 - 1.5) * 0.22, 0.86, -0.08 + (i / 4) * 0.12), detail)
+		var x := (i % 4 - 1.5) * 0.226 * s.x
+		var z := (-0.091 + floori(i / 4.0) * 0.124) * s.z
+		var dye := Color("444746") if i % 4 < 3 and i >= 4 else Color("536768")
+		if i == 0 or i == 19: dye = Color("b14e29")
+		if i == 9 or i == 16: dye = dye.lightened(0.045)
+		var key := func(u: float, v: float) -> Vector3:
+			var q: Vector2 = rim[roundi(u * rim.size()) % rim.size()]
+			var profile: Vector2 = [Vector2(1.12, 0.656), Vector2(1, 0.683),
+				Vector2(0.95, 0.903), Vector2(0.835, 0.989)][roundi(v)]
+			return Vector3(x + q.x * profile.x, profile.y * s.y, z + q.y * profile.x)
+		k.tint = dark
+		k.sheet(rim.size(), 1, key, Kit.HERE, plastic)
+		k.tint = dye
+		k.sheet(rim.size(), 2, func(u: float, v: float) -> Vector3:
+			return key.call(u, 1 + 2 * v), Kit.HERE, plastic)
+		var top := PackedVector3Array()
+		for j in rim.size(): top.append(key.call(j / float(rim.size()), 3.0))
+		_desk_cap(k, top, plastic)
+		_printed_face(k, ink, i, Kit.put(x, s.y, z), 0.123 * s.x, 0.074 * s.z)
+		if i == 9:
+			k.tint = Color("d5c9a8")
+			_box(k, s, Vector3(0.036, 0.011, 0.004), Vector3(x / s.x, 0.993, z / s.z + 0.04), plastic)
 
-static func _stapler(k: Kit, s: Vector3, m: Material) -> void:
-	k.slab(Vector3(1, 0.16, 1), 0.12, _at(s, 0, 0.08, 0), m, 0.02)
+
+static func _stapler(k: Kit, s: Vector3, c: Color) -> void:
+	var housing := Mats.of("plastic")
+	var steel := Mats.of("brushed_metal")
+	var dark := Color("181e20")
+	var was := k.frame
+	# Low rubber shoe and cast base, with the clincher under the nose (-Z).
+	k.tint = dark
+	k.slab(s * Vector3(0.89, 0.066, 0.959), s.x * 0.178, Vector3.UP * s.y * 0.033,
+		housing, 0.00065)
+	k.tint = c
+	k.slab(s * Vector3(1, 0.15, 1), s.x * 0.196, Vector3.UP * s.y * 0.128,
+		housing, 0.0013)
+	k.tint = Color("a9a796")
+	k.slab(s * Vector3(0.604, 0.047, 0.153), s.x * 0.072,
+		Vector3(0, s.y * 0.22, -0.362 * s.z), steel, 0.00048)
+	for side: float in [-1.0, 1.0]:
+		k.tint = dark
+		k.extrude(Kit.round_rect(s.x * 0.182, 0.0018, 0.00075, 2), 0.00028,
+			Kit.put(side * s.x * 0.128, s.y * 0.245, -s.z * 0.366, side * 6.0, -90), housing, 0.00007)
+	# Folded steel magazine. The dark gap between the flanges contains the
+	# follower, staple strip and the driver descending from the palm lever.
+	k.tint = Color("aea997")
+	k.box(s * Vector3(0.573, 0.062, 0.773), Vector3(0, s.y * 0.405, -s.z * 0.012),
+		steel, 0.00068)
+	k.tint = dark
+	_box(k, s, Vector3(0.456, 0.115, 0.689), Vector3(0, 0.492, -0.019), housing)
+	for side: float in [-1.0, 1.0]:
+		k.tint = Color("d3d1c7")
+		k.frame = was * _at(s, side * 0.261, 0, 0) * Kit.put(0, 0, 0, -90)
+		k.extrude([[-0.395, 0.412], [0.369, 0.412], [0.372, 0.60], [0.34, 0.633],
+			[0.23, 0.61], [-0.376, 0.572], [-0.395, 0.551]], 0.048, Kit.HERE, steel, 0.006)
+		# Staple gauge and the last visible ribs of the strip.
+		k.frame = was * _at(s) * Kit.put(0, 0, 0, 90 * side)
+		k.tint = dark
+		k.extrude(Kit.round_rect(0.147, 0.062, 0.021, 2), 0.006,
+			Kit.put(0.248 * side, 0.491, 0.285), housing, 0.001)
+		k.tint = Color("c2b99d")
+		for i in 9:
+			k.box(Vector3(0.003, 0.042, 0.004),
+				Vector3((0.309 - i * 0.006) * side, 0.491, 0.288), steel, 0)
+		# Bent rear ears straddle the magazine. Boss and pin share an axis.
+		k.frame = was * _at(s, side * 0.331, 0, 0) * Kit.put(0, 0, 0, -90)
+		k.tint = c.lightened(0.095)
+		k.extrude([[0.208, 0.191], [0.44, 0.191], [0.44, 0.491],
+			[0.417, 0.571], [0.38, 0.616], [0.324, 0.619], [0.292, 0.575]],
+			0.069, Kit.HERE, housing, 0.012)
+		k.frame = was
+		var axle := Kit.put(side * s.x * 0.348, s.y * 0.482, s.z * 0.36, 0, 0, side * -90.0)
+		k.tint = Color("c8bc9b")
+		k.lathe([[0.0041, 0], [0.0041, 0.0012], [0.0034, 0.0017],
+			[0.00205, 0.0017], [0.0018, 0.0014], [0, 0.0014]], axle, steel, 0, 16)
+	k.tint = Color("676b68")
+	_box(k, s, Vector3(0.443, 0.281, 0.051), Vector3(0, 0.563, -0.367), steel)
+	_box(k, s, Vector3(0.431, 0.266, 0.115), Vector3(0, 0.582, 0.352), steel)
+	# Shallow leaf spring flexing up against the back of the rail.
+	k.sheet(1, 7, func(u: float, v: float) -> Vector3:
+		return Vector3((u - 0.5) * s.x * 0.159,
+			s.y * (0.192 + sin(v * 1.82) * 0.19), s.z * (0.24 - v * 0.293)),
+		Kit.HERE, steel, Vector2(0.006, 0.035), 0.00054)
+	k.tint = dark
+	k.slab(s * Vector3(0.68, 0.087, 0.819), s.x * 0.096, Vector3(0, s.y * 0.685, -0.026 * s.z),
+		housing, 0.00069)
+	# Crown the thumb end and taper the overhang back towards the hinge.
+	var sections: Array[Vector4] = [
+		Vector4(-0.474, 0.055, 0.807, 0.018), Vector4(-0.473, 0.154, 0.807, 0.044),
+		Vector4(-0.469, 0.255, 0.807, 0.071), Vector4(-0.454, 0.397, 0.816, 0.132),
+		Vector4(-0.415, 0.484, 0.83, 0.15), Vector4(-0.311, 0.488, 0.849, 0.151),
+		Vector4(-0.171, 0.451, 0.834, 0.141), Vector4(0.04, 0.413, 0.803, 0.124),
+		Vector4(0.272, 0.41, 0.773, 0.11), Vector4(0.364, 0.398, 0.742, 0.11),
+		Vector4(0.405, 0.35, 0.735, 0.098), Vector4(0.43, 0.213, 0.731, 0.069),
+		Vector4(0.435, 0.128, 0.73, 0.042), Vector4(0.437, 0.044, 0.729, 0.014)]
+	var shell := func(u: float, v: float) -> Vector3:
+		var p := sections[roundi(v * (sections.size() - 1))]
+		var d := Vector2.from_angle(TAU * u)
+		return Vector3(p.y * signf(d.x) * pow(absf(d.x), 0.53),
+			p.z - p.w * signf(d.y) * pow(absf(d.y), 0.51), p.x) * s
+	k.tint = c.lightened(0.083)
+	k.sheet(16, sections.size() - 1, shell, Kit.HERE, housing, Vector2(s.x * 2.4, s.z))
+	var front := PackedVector3Array()
+	var rear := PackedVector3Array()
+	for i in 16:
+		front.append(shell.call((15 - i) / 16.0, 0.0))
+		rear.append(shell.call(i / 16.0, 1.0))
+	_desk_cap(k, front, housing)
+	_desk_cap(k, rear, housing)
+
+
+static func _pen_cup(k: Kit, s: Vector3, c: Color, count: int) -> void:
+	# The stationery is part of this prop's height. Keep the stoneware
+	# below the clips and give it a return all the way to its inner floor.
+	var ceramic := Mats.of("glazed_ceramic")
+	var pot := _at(s)
+	k.tint = Color("be9f79")
+	k.lathe([[0, 0.014], [0.343, 0.014], [0.353, 0], [0.411, 0],
+		[0.42, 0.022], [0.428, 0.03]], pot, ceramic, 0, 24)
+	var jade := Color("466960")
+	k.tint = jade
+	k.lathe([[0.415, 0.024], [0.445, 0.035], [0.466, 0.064], [0.471, 0.148]],
+		pot, ceramic, 0, 24)
+	k.tint = c
+	k.lathe([[0.471, 0.148], [0.491, 0.60], [0.50, 0.625], [0.499, 0.653],
+		[0.488, 0.664], [0.456, 0.664], [0.443, 0.652], [0.439, 0.63],
+		[0.417, 0.142], [0.407, 0.104], [0.37, 0.081], [0, 0.081]], pot, ceramic, 0, 24)
+	k.tint = jade
+	k.lathe([[0.475, 0.173], [0.476, 0.188]], pot, ceramic, 0, 24)
+	k.lathe([[0.491, 0.566], [0.492, 0.582]], pot, ceramic, 0, 24)
+	# Pairs of loose painted leaves applied to the facets, each one
+	# following the flare of the pot.
+	var was := k.frame
+	for i in 12:
+		var y := 0.364 + 0.018 * sin(i * 3.61)
+		var r := (0.471 + (y - 0.148) * 0.02 / 0.452) * cos(PI / 24)
+		k.frame = was * Kit.put(0, 0, 0, 30 * i + 7.5) * Kit.put(0, y * s.y, r * s.x + 0.00015,
+			0, rad_to_deg(atan(0.02 * s.x / (0.452 * s.y))))
+		for side: float in [-1.0, 1.0]:
+			k.tint = jade.lightened(0.105 if side > 0 else 0.01)
+			var d := Vector3(0.048 * s.x * side, (0.08 + 0.006 * sin(i * 4.1)) * s.y, 0)
+			var base := Vector3(0, (side * 0.026 - 0.054) * s.y, 0)
+			k.sheet(2, 4, func(u: float, v: float) -> Vector3:
+				var x := (0.045 + sin(PI * v)) * 0.018 * s.x * (0.5 - u) * 2.0
+				return base + d * v + Vector3.RIGHT * x, Kit.HERE, ceramic, Vector2(0.003, 0.009))
+	k.frame = was
+	var plastic := Mats.of("plastic")
 	var metal := Mats.of("brushed_metal")
-	_box(k, s, Vector3(0.60, 0.12, 0.77), Vector3(0, 0.34, -0.03), metal)
-	_box(k, s, Vector3(0.70, 0.70, 0.16), Vector3(0, 0.50, 0.38), m)
-	k.slab(Vector3(0.94, 0.25, 0.94), 0.13, _at(s, 0, 0.875, 0), m, 0.03)
-	_box(k, s, Vector3(0.50, 0.01, 0.12), Vector3(0, 0.17, -0.34), metal)
-
-static func _pen_cup(k: Kit, s: Vector3, m: Material, count: int) -> void:
-	# The requested box includes the pens, so the cup ends below the tips.
-	k.lathe([[0, 0], [0.45, 0], [0.5, 0.63], [0.46, 0.63], [0.41, 0.06], [0, 0.06]], _at(s), m, 0.0, 20)
-	var pen := Mats.of("plastic")
+	var dyes := [Color("b36037"), Color("395865"), Color("535541"), Color("252d32"),
+		Color("d5a351"), Color("813d37"), Color("566e5c")]
+	var heights := [0.961, 0.923, 1.0, 0.892, 0.94, 0.977, 0.903]
+	var angles: Array[float] = [0.14, 0.383, 0.297, 0.261, -0.135, 0.019, 0.043]
 	for i in count:
-		var a := i * 2.4
-		var x := cos(a) * 0.26
-		var z := sin(a) * 0.26
-		var h := 1.0 - (i % 3) * 0.045
-		k.tint = Color(0.12 + (i % 3) * 0.22, 0.16 + (i % 2) * 0.30, 0.35)
-		k.tube([Vector3(x, 0.15, z), Vector3(x, h, z)], 0.035, _at(s), pen, false, 0, 6)
-		k.tint = Color(0.8, 0.78, 0.70)
-		_box(k, s, Vector3(0.018, 0.14, 0.014), Vector3(x + 0.035, h - 0.1, z), pen)
+		# Lay each shaft from its foot to its contact at the inner lip.
+		var radius := s.x * (0.064 if i == 3 or i == 6 else 0.052)
+		var a := TAU * i / count + angles[i]
+		var floor_r := s.x * (0.30 + 0.032 * cos(i * 1.53))
+		# A pencil flat and the unadorned barrel are narrower than their caps.
+		var contact_r := radius * (0.866 if i == 0 or i == 2 or i == 4 else 0.9)
+		var lean := atan((s.x * 0.437 - contact_r - floor_r) / (s.y * (0.635 - 0.081)))
+		var base := Vector3(floor_r * sin(a), 0.081 * s.y, floor_r * cos(a))
+		var length := (float(heights[i]) - 0.081) * s.y / cos(lean)
+		k.frame = was * Kit.put(base.x, base.y, base.z, rad_to_deg(a), rad_to_deg(lean))
+		var pen := Transform3D(Basis.from_scale(Vector3(radius, length, radius)), Vector3.ZERO)
+		k.tint = dyes[i]
+		if i == 0 or i == 4:
+			# Hexagonal coloured pencils with exposed cedar and a graphite core.
+			k.lathe([[0, 0], [1, 0], [1, 0.875]], pen, plastic, 0, 6)
+			k.tint = Color("dfbc84")
+			k.lathe([[1, 0.875], [0.36, 0.967]], pen, plastic, 0, 6)
+			k.tint = Color("303036")
+			k.lathe([[0.36, 0.967], [0.087, 1], [0, 1]], pen, plastic, 0, 6)
+		elif i == 2:
+			k.lathe([[0, 0], [1, 0], [1, 0.887]], pen, plastic, 0, 6)
+			k.tint = Color("d5c69d")
+			k.lathe([[0.94, 0.879], [1.04, 0.885], [1.04, 0.9], [0.992, 0.906],
+				[1.04, 0.912], [1.04, 0.937], [0.94, 0.943]], pen, metal, 0, 12)
+			k.tint = Color("c47765")
+			k.lathe([[0.956, 0.939], [0.956, 0.989], [0.81, 1], [0, 1]], pen, plastic, 0, 12)
+		else:
+			var marker := i == 3 or i == 6
+			var barrel: Color = dyes[i]
+			k.tint = Color("e6dcbe") if marker else barrel
+			k.lathe([[0, 0], [0.87, 0], [0.91, 0.719], [0.86, 0.748]], pen, plastic, 0, 10)
+			k.tint = Color("d8c8a1")
+			k.lathe([[0.88, 0.722], [1.025, 0.728], [1.025, 0.744]], pen, metal, 0, 10)
+			k.tint = barrel
+			if marker:
+				k.lathe([[1.028, 0.741], [1.06, 0.755], [1.021, 0.971], [0.911, 0.994],
+					[0.74, 1], [0.61, 0.995], [0, 0.995]], pen, plastic, 0, 10)
+			else:
+				k.lathe([[1.02, 0.742], [0.951, 0.927], [0.805, 0.938], [0, 0.938]],
+					pen, plastic, 0, 10)
+				k.tint = Color("d6cbb2")
+				k.lathe([[0.594, 0.93], [0.594, 0.989], [0.5, 1], [0, 1]],
+					pen, metal, 0, 10)
+			# A bent pocket clip turns back towards its barrel at the tip.
+			k.tint = barrel.lightened(0.16) if marker else Color("c6bca4")
+			k.extrude([[0.78, 0.915], [1.15, 0.915], [1.364, 0.899], [1.37, 0.756],
+				[1.14, 0.754], [1.02, 0.765], [1.19, 0.779], [1.19, 0.887],
+				[0.79, 0.897]], 0.53, pen, plastic if marker else metal, 0.004)
+	k.frame = was
 
 static func _scissors_case(k: Kit, s: Vector3, m: Material) -> void:
 	k.extrude([[-0.5, -0.5], [0.5, -0.5], [0.46, -0.1], [0.10, 0.5], [-0.10, 0.5], [-0.46, -0.1]], 1, _at(s, 0, 0.5, 0) * Kit.put(0, 0, 0, 0, -90), m, 0.01)

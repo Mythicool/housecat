@@ -5,6 +5,110 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"walkturn": [Vector3(0.762, 0.314, 3.989), Vector3(0.706, 0.2275, 3.984), 26.0],
+	"bedcord": [Vector3(5.679, 0.09, 0.849), Vector3(5.714, 0.022, 0.704), 28.0],
+	"winterroof": [Vector3(-1.43, 0.589, 1.392), Vector3(-1.429, 0.421, 1.346), 28.0],
+	"penpoints": [Vector3(4.151, 0.885, -4.656), Vector3(4.17, 0.853, -4.81), 19.0],
+	"sofaopening": [Vector3(-1.197, 0.057, 2.94), Vector3(-1.322, 0.012, 2.798), 30.0],
+	"earlyseed": [Vector3(-1.44, 0.303, 1.159), Vector3(-1.589, 0.173, 1.222), 42.0],
+	"bedstar": [Vector3(5.881, 0.205, 0.85), Vector3(5.872, 0.034, 0.807), 25.0],
+	"bluetoe": [Vector3(4.006, 0.115, -0.115), Vector3(4.006, 0.013, 0.035), 30.0],
+	"staplechute": [Vector3(4.233, 0.769, -4.398), Vector3(4.184, 0.778, -4.33), 20.0],
+	"padcurl": [Vector3(5.431, 0.79, -4.476), Vector3(5.392, 0.766, -4.53), 20.0],
+	"snowfield": [Vector3(-1.391, 0.653, 1.403), Vector3(-1.392, 0.422, 1.34), 36.0],
+	"pages": [Vector3(-1.12, 0.49, 1.245), Vector3(-1.27, 0.421, 1.333), 30.0],
+	"winterseat": [Vector3(-1.58, 0.47, 1.718), Vector3(-1.414, 0.426, 1.297), 27.0],
+	"gardenwhole": [Vector3(-1.402, 0.357, 1.217), Vector3(-1.497, 0.171, 1.225), 75.0],
+	"gardenbinding": [Vector3(-1.36, 0.225, 1.014), Vector3(-1.467, 0.17, 1.124), 26.0],
+	"valley": [Vector3(-6.015, 1.213, -2.562), Vector3(-6.05, 0.75, -2.63), 41.0],
+	"halftone": [Vector3(-6.083, 0.976, -2.612), Vector3(-6.095, 0.754, -2.609), 35.0],
+	"newsfold": [Vector3(-6.23, 0.781, -2.49), Vector3(-6.062, 0.757, -2.614), 23.0],
+	"petal": [Vector3(0.675, 0.519, 4.092), Vector3(0.622, 0.231, 4.085), 44.0],
+	"walkissue": [Vector3(0.675, 0.519, 4.09), Vector3(0.62, 0.226, 4.09), 44.0],
+	"walkfold": [Vector3(0.782, 0.374, 4.186), Vector3(0.695, 0.225, 4.182), 39.0],
+	"stapletray": [Vector3(4.254, 0.826, -4.386), Vector3(4.177, 0.772, -4.327), 27.0],
+	"penband": [Vector3(4.05, 0.875, -4.751), Vector3(4.162, 0.845, -4.808), 28.0],
+	"penclip": [Vector3(4.199, 0.918, -4.72), Vector3(4.17, 0.857, -4.81), 29.0],
+	"calctop": [Vector3(4.397, 0.999, -4.271), Vector3(4.39, 0.769, -4.31), 38.0],
+	"memosheet": [Vector3(5.39, 0.946, -4.526), Vector3(5.37, 0.77, -4.56), 35.0],
+	"padleaves": [Vector3(5.288, 0.793, -4.503), Vector3(5.354, 0.765, -4.546), 24.0],
+	"fireside": [Vector3(-5.202, 0.504, 2.635), Vector3(-5.208, 0.034, 2.566), 47.0],
+	"fireborder": [Vector3(-5.221, 0.149, 2.474), Vector3(-5.123, 0.06, 2.613), 35.0],
+	"firelining": [Vector3(-5.291, 0.124, 2.313), Vector3(-5.284, 0.026, 2.435), 34.0],
+	"sofatop": [Vector3(-1.411, 0.109, 2.563), Vector3(-1.4, 0.012, 2.731), 48.0],
+	"bedtrim": [Vector3(5.829, 0.136, 0.739), Vector3(5.718, 0.028, 0.688), 34.0],
+	"bedpair": [Vector3(5.78, 0.512, 0.826), Vector3(5.79, 0.024, 0.73), 49.0],
+	"heels": [Vector3(5.65, 0.162, 3.835), Vector3(5.69, 0.013, 3.655), 41.0],
+	"blueheel": [Vector3(3.891, 0.093, 0.116), Vector3(4.032, 0.012, 0.128), 34.0],
+	"sackedge": [Vector3(-1.179, 0.071, -4.569), Vector3(-1.071, 0.01, -4.717), 26.0],
+	"december": [Vector3(-1.36, 0.889, 1.462), Vector3(-1.409, 0.42, 1.296), 40.0],
+	"reader": [Vector3(-1.524, 0.527, 1.78), Vector3(-1.425, 0.424, 1.286), 30.0],
+	"wintertitle": [Vector3(-1.39, 0.619, 1.225), Vector3(-1.435, 0.423, 1.196), 39.0],
+	"glassesrest": [Vector3(-1.242, 0.495, 1.369), Vector3(-1.414, 0.428, 1.286), 37.0],
+	"winterspine": [Vector3(-1.697, 0.467, 1.214), Vector3(-1.52, 0.42, 1.268), 24.0],
+	"wintercorner": [Vector3(-1.182, 0.519, 1.499), Vector3(-1.291, 0.42, 1.377), 33.0],
+	"winterpaw": [Vector3(-1.847, 0.246, 1.879), Vector3(-1.461, 0.223, 1.245), 29.0],
+	"gardenissue": [Vector3(-1.272, 0.307, 1.19), Vector3(-1.503, 0.17, 1.228), 43.0],
+	"gardenleaf": [Vector3(-1.485, 0.317, 1.23), Vector3(-1.5, 0.175, 1.23), 60.0],
+	"rackpaw": [Vector3(-1.712, 0.245, 1.562), Vector3(-1.52, 0.177, 1.234), 34.0],
+	"gardentype": [Vector3(-1.589, 0.294, 1.214), Vector3(-1.605, 0.17, 1.245), 48.0],
+	"newsprint": [Vector3(-5.924, 1.167, -2.391), Vector3(-6.05, 0.756, -2.63), 41.0],
+	"newspaperpaw": [Vector3(-6.291, 0.883, -2.198), Vector3(-6.061, 0.754, -2.613), 34.0],
+	"frontpage": [Vector3(-6.091, 0.965, -2.698), Vector3(-6.084, 0.754, -2.739), 35.0],
+	"columns": [Vector3(-5.924, 0.957, -2.406), Vector3(-6.024, 0.753, -2.547), 31.0],
+	"broadsheet": [Vector3(-6.303, 0.804, -2.625), Vector3(-6.142, 0.752, -2.62), 27.0],
+	"morningframes": [Vector3(-5.89, 0.822, -2.485), Vector3(-6.02, 0.76, -2.65), 30.0],
+	"hallstack": [Vector3(0.894, 0.434, 4.077), Vector3(0.621, 0.232, 4.085), 43.0],
+	"springissue": [Vector3(0.73, 0.574, 4.077), Vector3(0.62, 0.231, 4.087), 41.0],
+	"hallpage": [Vector3(0.673, 0.449, 4.07), Vector3(0.615, 0.231, 4.082), 42.0],
+	"walkspine": [Vector3(0.68, 0.27, 4.299), Vector3(0.62, 0.224, 4.195), 30.0],
+	"readpaw": [Vector3(1.147, 0.27, 4.209), Vector3(0.637, 0.229, 4.092), 32.0],
+	"deskset": [Vector3(4.31, 1.087, -3.916), Vector3(4.287, 0.78, -4.343), 36.0],
+	"officepaw": [Vector3(4.13, 0.829, -3.932), Vector3(4.346, 0.771, -4.301), 32.0],
+	"sumkeys": [Vector3(4.404, 1.001, -4.209), Vector3(4.39, 0.764, -4.31), 33.0],
+	"sumrow": [Vector3(4.452, 0.823, -4.202), Vector3(4.398, 0.77, -4.302), 29.0],
+	"sumread": [Vector3(4.396, 0.869, -4.29), Vector3(4.387, 0.77, -4.349), 28.0],
+	"sumbank": [Vector3(4.346, 0.829, -4.265), Vector3(4.39, 0.77, -4.294), 33.0],
+	"sumedge": [Vector3(4.491, 0.785, -4.278), Vector3(4.431, 0.768, -4.301), 28.0],
+	"staples": [Vector3(4.325, 0.865, -4.228), Vector3(4.182, 0.778, -4.291), 38.0],
+	"staplejaw": [Vector3(4.219, 0.782, -4.403), Vector3(4.185, 0.777, -4.331), 34.0],
+	"staplearm": [Vector3(4.059, 0.805, -4.302), Vector3(4.18, 0.778, -4.29), 39.0],
+	"staplepin": [Vector3(4.238, 0.8, -4.191), Vector3(4.172, 0.776, -4.245), 31.0],
+	"penholder": [Vector3(4.023, 0.941, -4.589), Vector3(4.17, 0.815, -4.81), 34.0],
+	"penrim": [Vector3(4.211, 1.048, -4.766), Vector3(4.17, 0.839, -4.808), 33.0],
+	"pentips": [Vector3(4.095, 0.895, -4.683), Vector3(4.17, 0.857, -4.808), 32.0],
+	"penfoot": [Vector3(4.266, 0.783, -4.673), Vector3(4.17, 0.79, -4.81), 29.0],
+	"penpaw": [Vector3(4.038, 0.779, -4.585), Vector3(4.17, 0.819, -4.81), 33.0],
+	"memo": [Vector3(5.416, 0.95, -4.492), Vector3(5.37, 0.766, -4.56), 32.0],
+	"memoedge": [Vector3(5.451, 0.803, -4.445), Vector3(5.397, 0.769, -4.533), 28.0],
+	"memodetail": [Vector3(5.399, 0.863, -4.54), Vector3(5.374, 0.77, -4.56), 36.0],
+	"memopaw": [Vector3(5.551, 0.79, -4.403), Vector3(5.37, 0.769, -4.56), 29.0],
+	"fireshoes": [Vector3(-5.54, 0.31, 2.789), Vector3(-5.196, 0.032, 2.574), 44.0],
+	"firetoes": [Vector3(-5.545, 0.09, 2.737), Vector3(-5.25, 0.04, 2.622), 37.0],
+	"fireheel": [Vector3(-4.982, 0.183, 2.414), Vector3(-5.182, 0.034, 2.56), 45.0],
+	"firewool": [Vector3(-5.17, 0.18, 2.718), Vector3(-5.153, 0.047, 2.655), 33.0],
+	"firepaw": [Vector3(-5.775, 0.252, 2.465), Vector3(-5.22, 0.047, 2.602), 39.0],
+	"slipperwelt": [Vector3(-5.037, 0.055, 2.767), Vector3(-5.136, 0.021, 2.638), 27.0],
+	"couchsock": [Vector3(-1.397, 0.083, 2.397), Vector3(-1.4, 0.011, 2.72), 34.0],
+	"couchcuff": [Vector3(-1.252, 0.067, 2.81), Vector3(-1.36, 0.011, 2.777), 31.0],
+	"bedshoes": [Vector3(5.765, 0.346, 1.081), Vector3(5.79, 0.026, 0.734), 41.0],
+	"bedheel": [Vector3(5.846, 0.167, 0.977), Vector3(5.86, 0.023, 0.803), 39.0],
+	"bedtoes": [Vector3(5.779, 0.11, 0.339), Vector3(5.789, 0.02, 0.706), 36.0],
+	"bedwelt": [Vector3(5.543, 0.063, 0.674), Vector3(5.703, 0.016, 0.649), 28.0],
+	"bedupper": [Vector3(5.715, 0.187, 0.577), Vector3(5.724, 0.035, 0.62), 35.0],
+	"shoelevel": [Vector3(5.199, 0.248, 0.517), Vector3(5.782, 0.022, 0.717), 34.0],
+	"creamsocks": [Vector3(5.608, 0.524, 3.71), Vector3(5.671, 0.018, 3.556), 49.0],
+	"creampaw": [Vector3(5.235, 0.169, 3.368), Vector3(5.665, 0.012, 3.511), 37.0],
+	"creamtoe": [Vector3(5.641, 0.099, 3.225), Vector3(5.68, 0.011, 3.364), 31.0],
+	"creamheel": [Vector3(5.546, 0.099, 3.476), Vector3(5.659, 0.015, 3.43), 33.0],
+	"creamcuff": [Vector3(5.754, 0.085, 3.894), Vector3(5.706, 0.013, 3.742), 31.0],
+	"bluesock": [Vector3(4.094, 0.306, 0.275), Vector3(4.04, 0.012, 0.116), 46.0],
+	"bluecuff": [Vector3(4.148, 0.077, 0.295), Vector3(4.091, 0.017, 0.18), 31.0],
+	"sockpaw": [Vector3(3.78, 0.144, 0.378), Vector3(4.039, 0.015, 0.11), 32.0],
+	"washsock": [Vector3(0.151, 1.135, -4.479), Vector3(0.01, 0.906, -4.571), 35.0],
+	"washcuff": [Vector3(0.189, 0.977, -4.449), Vector3(0.008, 0.908, -4.566), 27.0],
+	"sackmate": [Vector3(-1.119, 0.314, -4.617), Vector3(-1.092, 0.008, -4.732), 37.0],
+	"sackpaw": [Vector3(-0.923, 0.133, -4.477), Vector3(-1.094, 0.011, -4.741), 32.0],
 	"bellows": [Vector3(-6.175, 1.473, 4.718), Vector3(-6.346, 1.499, 4.794), 27.0],
 	"timeprofile": [Vector3(-5.859, 1.404, 3.173), Vector3(-6.026, 1.34, 3.271), 38.0],
 	"paperedge": [Vector3(-2.022, 1.73, -4.728), Vector3(-2.062, 1.737, -4.796), 36.0],
@@ -2246,7 +2350,81 @@ func _check_clock_time() -> void:
 			expect(hand and absf(angle_difference(hand.rotation.z, angles[i])) < 0.001, "%s shows the wall clock time" % hand.name)
 
 
+func _check_periodicals() -> void:
+	var editions := ["winter", "garden", "news", "spring", "walk"]
+	var found := {}
+	for p in Props.all:
+		if p.kind != &"magazine": continue
+		var id := editions.find(p.options.get("edition"))
+		if not expect(id >= 0, "each publication has an edition"): continue
+		found[id] = true
+		var l: PropLooks.Look = p.look
+		var cover := _printed_products(l.mesh, preload("res://shaders/house/periodical.gdshader"))
+		expect(cover == [id], "%s has its own print" % editions[id])
+		var size := Vector3(0.2154, 0.00696, 0.282545)
+		if id >= 3: size = Vector3(0.234423, 0.00603 if id == 3 else 0.00789, 0.202795)
+		expect(l.box.size.distance_to(size) < 0.00038 and absf(l.box.position.y) < 0.0001 and
+				l.shapes[0][0] is BoxShape3D, "%s keeps its shelf contact and case %s" % [editions[id], l.box])
+		if id == 0 or id == 2:
+			var y := 0.00703 if id == 0 else 0.0066
+			expect(_pierces(l.mesh, Vector3(0, y - 0.00014, 0), Vector3(0, y + 0.00014, 0), 1000.0),
+					"the %s print supports the glasses" % editions[id])
+	expect(found.size() == editions.size(), "all editions are in the house")
+
+
+func _check_stationery() -> void:
+	var items := {}
+	var panels := {}
+	for p in Props.all:
+		if p.kind not in [&"calculator", &"stapler", &"sticky_notes", &"pen_cup"]: continue
+		items[p.kind] = true
+		var l: PropLooks.Look = p.look
+		expect(l.box.size.distance_to(p.options.size) < 0.00035 and absf(l.box.position.y) < 0.0001,
+				"the %s fits the original desk position %s" % [p.kind, l.box])
+		if p.kind == &"pen_cup":
+			expect(l.shapes.size() > 1 and _pierces(l.mesh, Vector3(0.011, 0.0085, 0.005),
+					Vector3(0.011, 0.0093, 0.005), 1000.0), "the pen cup has a hollow body and an inner floor")
+		else:
+			expect(l.shapes[0][0] is BoxShape3D, "the %s keeps its box shape" % p.kind)
+		for i in l.mesh.get_surface_count():
+			var material := l.mesh.surface_get_material(i) as ShaderMaterial
+			if not material or material.shader != preload("res://shaders/house/stationery.gdshader"): continue
+			for uv: Vector2 in l.mesh.surface_get_arrays(i)[Mesh.ARRAY_TEX_UV]:
+				panels[floori(uv.x)] = p.kind
+	expect(items.size() == 4, "all four office props are on the desk")
+	for i in 22:
+		expect(panels.get(i) == (&"calculator" if i < 21 else &"sticky_notes"),
+				"stationery panel %d is on the right prop" % i)
+
+
+func _check_knits() -> void:
+	var socks := 0
+	var slippers := 0
+	for p in Props.all:
+		if p.kind not in [&"sock", &"slipper"]: continue
+		var l: PropLooks.Look = p.look
+		var parts := _printed_products(l.mesh, preload("res://shaders/house/homespun.gdshader"))
+		parts.sort()
+		var size: Vector3
+		if p.kind == &"sock":
+			size = p.options.get("size", Vector3(0.08852, 0.024928, 0.222493))
+			expect(parts == [2] and l.shapes[0][0] is BoxShape3D and
+					absf(l.box.position.y - 0.000852 * l.fit.y) < 0.00005, "the sock retains its floor contact")
+			socks += 1
+		else:
+			# The bedside length is within the fitter's six percent dead band.
+			size = Vector3(0.09, 0.045, 0.255) if p.options.has("size") else Vector3(0.099725, 0.076881, 0.255)
+			expect(parts == [0, 1] and l.shapes[0][0] is ConvexPolygonShape3D and
+					absf(l.box.position.y) < 0.0001, "the upper and lining share a flat-soled hull")
+			slippers += 1
+		expect(l.box.size.distance_to(size) < 0.00025, "the fitted %s keeps its dimensions %s" % [p.kind, l.box])
+	expect(socks == 6 and slippers == 4, "both pairs of slippers and all six socks are present")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("december"): _check_periodicals()
+	if views.has("deskset"): _check_stationery()
+	if views.has("fireshoes"): _check_knits()
 	if views.has("cupjars"): _check_preserves()
 	if views.has("shelfstock"): _check_sundries()
 	if views.has("rangefinder") or World.args.has("ticking"): _check_instruments()
@@ -2584,10 +2762,13 @@ func _geometry() -> void:
 		if p.kind not in [&"plant_pot", &"cereal_box", &"bottle", &"milk_carton",
 				&"soap", &"toothbrush_cup", &"toothbrush", &"shampoo", &"cotton_jar",
 				&"spray_bottle", &"detergent_bottle", &"brush", &"remote", &"controller", &"headphones",
-				&"jar", &"box", &"tin_can", &"light_bulb_box", &"camera", &"alarm_clock", &"metronome"]: continue
+				&"jar", &"box", &"tin_can", &"light_bulb_box", &"camera", &"alarm_clock", &"metronome",
+				&"magazine", &"slipper", &"sock", &"pen_cup", &"stapler", &"sticky_notes", &"calculator"]: continue
 		var item := str(p.options.get("plant", p.options.get("sundry", p.kind)))
 		if p.kind == &"jar": item = "jar of " + str(p.holds)
 		if p.kind == &"alarm_clock" and p.options.has("size"): item = "alarm_clock bedside"
+		if p.kind == &"magazine": item = "magazine " + str(p.options.get("edition", "plain"))
+		if p.kind in [&"slipper", &"sock"]: item += " " + str(p.options.get("side", "single"))
 		print("LOOSE %s at %s bounds %s fit %s" % [item, p.home.origin, p.look.box, p.look.fit])
 		if item in samples: continue
 		samples[item] = true
@@ -2825,12 +3006,22 @@ func go() -> void:
 				rug = World.house.get_node("Living/Rug") as LivingRug
 				unmarked = rug._tread.duplicate()
 				_tread_sample(rug, id == "rugrest")
+			# Take just the spring issue out of the picture to inspect the
+			# folded page on the magazine below. Leave both bodies at rest.
+			var top_issue: Node3D
+			if id in ["walkissue", "walkfold", "walkturn"]:
+				for p in Props.all:
+					if p.options.get("edition") == "spring" and p.visible:
+						top_issue = p
+						top_issue.hide()
+						break
 			look(v[0], v[1], v[2])
 			await wait(24)
 			if id == "standing": _check_lamp(&"floor_lamp", World.clock.hour)
 			if id == "tablelamp": _check_lamp(&"table_lamp", World.clock.hour)
 			if id == "fireplace": _check_fire()
 			var frame := await picture(width)
+			if top_issue: top_issue.show()
 			if slice: slice.mesh = original_bread
 			if toast: _toast_pose(false)
 			if alert:

@@ -24,8 +24,8 @@ static func list() -> void:
 	# Envelopes have their underside on the preceding envelope, including the small stack offsets.
 	for i in 6:
 		_on(&"letter", c, 0.285 + i * 0.002, P.TOP + i * 0.0006, 0.145, 2.0 - i * 0.7, {"size": Vector3(0.145, 0.0006, 0.18), "text": ["December electricity", "A letter from Mum", "Christmas post", "Water bill", "A neighbour's card", "Opened this morning"][i]})
-	_on(&"magazine", c, -0.29, P.SHELF, 0.145, 0, {"size": Vector3(0.23, 0.008, 0.20), "title": "dog-eared walking magazine", "dog_eared": true})
-	_on(&"magazine", c, -0.285, P.SHELF + 0.008, 0.147, 1.5, {"size": Vector3(0.23, 0.006, 0.20), "title": "last month's gardens"})
+	_on(&"magazine", c, -0.29, P.SHELF, 0.145, 0, {"edition": "walk", "size": Vector3(0.23, 0.008, 0.20), "title": "dog-eared walking magazine", "dog_eared": true})
+	_on(&"magazine", c, -0.285, P.SHELF + 0.008, 0.147, 1.5, {"edition": "spring", "size": Vector3(0.23, 0.006, 0.20), "title": "last month's gardens"})
 	_on(&"book", c, 0.16, P.SHELF, 0.145, 0, {"size": Vector3(0.18, 0.022, 0.19), "title": "Winter walks"})
 	_on(&"book", c, 0.16, P.SHELF + 0.022, 0.145, -2, {"size": Vector3(0.17, 0.018, 0.18), "title": "Local birds"})
 	_on(&"carving", c, 0.39, P.SHELF, 0.14, 195, {"title": "little wooden fox"})
