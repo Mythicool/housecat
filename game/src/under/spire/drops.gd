@@ -13,9 +13,9 @@ const TINS := Vector3(36.6, 0.5, -6.75)            ## on the floor, below the ed
 
 ## kind, place, turn, options. Each stands about ten centimetres from its edge.
 const LIST: Array[Array] = [
-	[&"rubber_duck", Vector3(37.35, 3.20, -4.98), 160, {"times": 2.4}], [&"ball", Vector3(38.9, 3.04, 3.62), 0, {"times": 2.2}], [&"figure", Vector3(35.42, 4.86, -3.98), 200, {"times": 1.8}], [&"coin", Vector3(34.85, 4.86, -3.80), 0, {"times": 2.5}],
+	[&"rubber_duck", Vector3(37.35, 3.20, -4.98), 160, {"times": 2.4}], [&"ball", Vector3(38.9, 3.04, 3.62), 0, {"times": 2.2}], [&"figure", Vector3(35.42, 4.86, -3.98), 200, {}], [&"coin", Vector3(34.85, 4.86, -3.80), 0, {"times": 2.5}],
 	[&"tin_can", Vector3(35.08, 3.98, 2.94), 30, {"times": 1.6}], [&"mug", Vector3(39.48, 4.99, 2.92), 120, {"times": 1.9}], [&"alarm_clock", Vector3(39.82, 5.90, 0.42), 75, {"times": 1.7}], [&"bottle", Vector3(38.55, 7.19, -3.92), 0, {"times": 1.5}],
-	[&"plate", Vector3(37.55, 7.19, -4.02), 0, {"times": 1.3}], [&"jar", Vector3(36.25, 8.10, -3.00), 20, {"times": 1.6}], [&"yarn_ball", Vector3(34.86, 8.10, -2.92), 0, {"times": 2.0, "color": Color(0.70, 0.24, 0.20)}], [&"bowl", Vector3(35.02, 8.10, 2.62), 0, {"times": 1.2}],
+	[&"plate", Vector3(37.55, 7.19, -4.02), 0, {"times": 1.3}], [&"jar", Vector3(36.25, 8.10, -3.00), 20, {"times": 1.6}], [&"yarn_ball", Vector3(34.86, 8.10, -2.92), 0, {}], [&"bowl", Vector3(35.02, 8.10, 2.62), 0, {"times": 1.2}],
 	[&"bell", Vector3(36.55, 8.10, 2.64), 10, {"times": 2.5}], [&"egg", Vector3(37.70, 8.10, 2.64), 90, {"times": 2.2, "holds": ""}], [&"spring", Vector3(40.72, 10.32, -0.42), 0, {"times": 2.5}], [&"wine_glass", Vector3(38.06, 12.66, -1.32), 0, {"times": 1.7}],
 	[&"dice", Vector3(38.05, 12.66, 0.52), 25, {"times": 2.5}], [&"mug", Vector3(37.35, 12.66, 0.76), 200, {"times": 1.6}], [&"snow_globe", Vector3(36.45, 12.94, -3.05), 180, {"times": 1.5, "holds": ""}], [&"vase", Vector3(33.92, 13.88, -1.18), 0, {"times": 1.7}],
 	[&"keys", Vector3(33.95, 13.88, 0.12), 40, {"times": 2.5}], [&"bottle", Vector3(34.78, 14.40, 2.16), 0, {"times": 1.8}], [&"tin_can", Vector3(35.75, 14.40, 2.22), 60, {"times": 2.2}], [&"bauble", Vector3(36.98, 17.81, 0.55), 0, {"size": 0.062}]]
@@ -73,6 +73,8 @@ func build(m: Dictionary, under: Node3D) -> void:
 	await _make_rungs(m, under)
 	for a: Array in LIST: things.append({"kind": a[0], "at": Transform3D(Basis(Vector3.UP, deg_to_rad(a[2])), a[1]), "o": a[3], "prop": null, "paid": false})
 	for d in things:
+		PropLooks.of(d.kind, {})          # first as in the house, then in its own size: two bites
+		await under.call(&"breath")
 		_stand(d)
 		await under.call(&"breath")
 	# a pyramid of six, as at the fair

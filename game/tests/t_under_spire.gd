@@ -20,6 +20,8 @@ func go() -> void:
 	for id: StringName in [&"bridge", &"climb", &"crown", &"things", &"room"]: if wants(id): await call("_" + id)
 	if World.arg("only").contains("probe"): await _probe()
 	if World.arg("only").contains("film"): await _film()
+	if World.arg("only").contains("play"): await _play()
+	if World.arg("only").contains("cost"): await _cost()          # QUIET=1, on the computer with the good card
 
 
 # --- a player with a plan ---
@@ -284,6 +286,44 @@ func _room() -> void:
 		cat.teleport(a[0], 0.0)
 		await secs(0.3)
 		expect(await _climb_up(a[1]), "up the cloth in the %s: %s" % [a[2], cat.global_position])
+
+
+## Through the camera of the game: [where the cat stands, where it looks]
+const PLAY := {"arrive": [Vector3(23.0, 2.42, 0.0), Vector3(36, 6.5, 0)], "on_bridge": [Vector3(28.0, 2.5, 0.05), Vector3(36, 5.5, 0)], "at_foot": [Vector3(33.0, 3.22, 2.2), Vector3(37, 5.6, 0.8)], "uphill": [Vector3(39.3, 5.92, -0.3), Vector3(38.2, 7.6, -3.0)],
+	"on_ruler": [Vector3(40.2, 10.34, -0.42), Vector3(43.0, 6.0, -0.6)], "on_last": [Vector3(35.3, 14.42, 1.4), Vector3(36.0, 17.5, 0.0)], "in_room": [Vector3(34.2, 0.52, 1.6), Vector3(38.0, 1.0, -1.0)]}
+
+
+func _play() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await there([&"spire"])
+	await TexBaker.finish()
+	game_view()
+	for n: String in PLAY:
+		World.cat.teleport(PLAY[n][0], 0.0)
+		for i in 70:
+			_aim(PLAY[n][1])
+			await get_tree().process_frame
+		await snap("under/play_" + n)
+
+
+func _cost() -> void:
+	await there([&"spire"])
+	await TexBaker.finish()
+	game_view()
+	for n: String in ["arrive", "on_bridge", "at_foot", "on_last"]:
+		World.cat.teleport(PLAY[n][0], 0.0)
+		for i in 40:
+			_aim(PLAY[n][1])
+			await get_tree().process_frame
+		if n == "on_bridge": under.part(&"spire").bridge.rock(1.0)
+		var r := await perf(n, 2.0)
+		expect(r.draws < 1000, "%d draws" % r.draws)
+	look(VIEWS.far[0], VIEWS.far[1], VIEWS.far[2])
+	await secs(0.6)
+	await perf("far", 2.0)
+	var t0 := Time.get_ticks_usec()
+	for i in 100: under.part(&"spire").bridge._physics_process(0.0001)
+	print("  one tick of the bridge: %.3f ms" % ((Time.get_ticks_usec() - t0) / 100000.0))
 
 
 func _film() -> void:

@@ -1,42 +1,48 @@
 extends Node3D
 ## The spire: a crooked tower of books, tins and records that somebody has piled up in forty years, and the bridge of clothes-pegs that leads to it. The way to the last step is fun, the crown above it is a riddle.
-## Others use: Pile.CROWN, Pile.LAST and Pile.TOP (heights), bridge and loose.springs to make things swing.
+## Others use: bridge and loose.springs to make things swing. Heights and free places stand at the top of spire/pile.gd.
 
 const ORDER := 20
-const Pile := preload("res://src/under/spire/pile.gd")
 const Work := preload("res://src/under/shell_work.gd")
-const Loose := preload("res://src/under/spire/loose.gd")
-const Bridge := preload("res://src/under/spire/bridge.gd")
-const Drops := preload("res://src/under/spire/drops.gd")
+const DIR := "res://src/under/spire/%s.gd"
+const FILES: Array[String] = ["shapes", "pile", "loose", "bridge", "drops"]
 
-var pile: Pile
-var loose: Loose
-var bridge: Bridge
-var drops: Drops
+var bridge: Node3D               ## bridge.gd: blown(), rock(), swing
+var loose: Node3D                ## loose.gd: springs, the tin, the ruler and the sleeve
+var drops: Node3D                ## drops.gd: things, cans, rungs
+
+var _files: Array[Resource] = []          ## held, so that they are read only once
 
 
 func build(under: Node3D) -> void:
+	await _read(under)
 	var zone: Node3D = under.call(&"zone", &"spire")
-	pile = Pile.new()
+	var pile: RefCounted = load(DIR % "pile").new()
 	await pile.ask(under)
 	Work.show(zone, "Heap", await Work.mesh(under, func(k: Kit) -> void:
 		pile.plinth(k)
 		pile.tower(k)))
 	await under.call(&"breath")
 	await pile.bodies(zone, under)
-	loose = Loose.new()
-	loose.name = "Loose"
-	zone.add_child(loose)
+	loose = _add(zone, "Loose", "loose")
 	await loose.build(pile.m, under)
-	bridge = Bridge.new()
-	bridge.name = "Bridge"
-	zone.add_child(bridge)
+	bridge = _add(zone, "Bridge", "bridge")
 	await bridge.build(pile.m, under)
-	drops = Drops.new()
-	drops.name = "Drops"
-	zone.add_child(drops)
+	drops = _add(zone, "Drops", "drops")
 	await drops.build(pile.m, under)
 	_shine(under)
+
+
+## The files are read beside the game. Read in one go they would stop the living room for a tenth of a second.
+func _read(under: Node3D) -> void:
+	for f in FILES: await under.call(&"aside", func() -> void: _files.append(load(DIR % f)))
+
+
+func _add(zone: Node3D, title: String, file: String) -> Node3D:
+	var n: Node3D = load(DIR % file).new()
+	n.name = title
+	zone.add_child(n)
+	return n
 
 
 ## One lamp with a shadow from the side of the bridge, so that whoever arrives sees the tower glow. The other sides get what the hall gives.

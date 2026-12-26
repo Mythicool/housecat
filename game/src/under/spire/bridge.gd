@@ -8,6 +8,7 @@ const Work := preload("res://src/under/shell_work.gd")
 
 const FROM := Vector3(25.52, 2.40, 0.0)
 const TO := Vector3(30.80, 3.20, 0.0)
+const MIDDLE := Vector3(28.16, 2.80, 0.0)          ## the origin of this node. A number, because the nails are drawn on another core
 const SAG := 0.42
 const PEGS := 16
 const PEG := Vector3(0.262, 0.20, 1.56)
@@ -34,7 +35,7 @@ var _hush := 0.0
 
 
 func _init() -> void:
-	position = (FROM + TO) * 0.5
+	position = MIDDLE
 	add_to_group(&"under_blow")
 
 
@@ -93,7 +94,7 @@ func _nails(k: Kit, m: Dictionary) -> void:
 
 ## Where a cord is tied. e: 0 in the west, 1 in the east.
 func _knot(e: int, s: float) -> Vector3:
-	return (Vector3(25.24, 2.50, 0) if e == 0 else Vector3(31.06, 3.32, 0)) + Vector3(0, 0, s * CORD) - position
+	return (Vector3(25.24, 2.50, 0) if e == 0 else Vector3(31.06, 3.32, 0)) + Vector3(0, 0, s * CORD) - MIDDLE
 
 
 # --- what moves it ---

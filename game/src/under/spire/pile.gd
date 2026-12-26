@@ -79,6 +79,7 @@ func ask(under: Node3D) -> void:
 	Close.need_cracks()
 	var pages := ShaderMaterial.new()
 	pages.shader = load("res://src/under/spire/leaves.gdshader")
+	await under.call(&"breath")
 	Close.give_maps(pages)
 	m["leaves"] = pages
 	await under.call(&"breath")
