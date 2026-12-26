@@ -134,6 +134,12 @@ func _choose() -> void:
 	_begin(WALKS)
 
 
+## A present is more interesting than anything else.
+func _look_for_gift() -> void:
+	for p in Props.near(_f.middle(), 2.0):
+		if p != _seek and _is_gift(p) and not p.carried and not _had.has(p) and Fingers.reaches(p.center()): _seek = p
+
+
 static func _is_gift(p: Prop) -> bool: return p.who == &"cat" and Props.now() - p.who_time < GIFT
 
 
@@ -160,8 +166,7 @@ func _walks(cat: Cat, dt: float) -> void:
 	if _all > LONGEST: return _end(&"nothing")
 	if _seek and (not is_instance_valid(_seek) or _seek.carried or not Fingers.reaches(_seek.center())): return _choose()
 	if _seek: _goal = _seek.center()
-	for p in Props.near(_f.middle(), 2.0):          # a present is more interesting than anything else
-		if p != _seek and _is_gift(p) and not p.carried and not _had.has(p) and Fingers.reaches(p.center()): _seek = p
+	if Engine.get_physics_frames() % 12 == 0: _look_for_gift()
 	if _f.steps(0) or _f.steps(1): return
 	var to := _goal - _f.middle()
 	to.y = 0.0

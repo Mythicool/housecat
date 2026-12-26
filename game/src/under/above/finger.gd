@@ -19,6 +19,8 @@ var knuckle := Vector3.ZERO
 var tip := Vector3.ZERO
 var way := Vector3.DOWN          ## where the last piece points
 
+var _asked := Vector3.ZERO       ## the last tip and root that were asked for
+var _root := Vector3.ZERO
 var _skin: MeshInstance3D
 var _mat: ShaderMaterial
 
@@ -73,14 +75,17 @@ func shove(at: Vector3, _impulse: Vector3, _by: StringName = &"cat") -> void: hi
 
 ## The three pieces curl together. How much, is found by halving: the more, the nearer is the tip to the knuckle.
 func bend(from: Vector3, to: Vector3, root: Vector3, up: Vector3) -> void:
+	if from.distance_squared_to(knuckle) + to.distance_squared_to(_asked) + root.distance_squared_to(_root) < 1e-7: return          # it stands still
 	knuckle = from
+	_asked = to
+	_root = root
 	var d := to - from
 	var far := clampf(d.length(), 0.9, REACH)
 	var lo := 0.0
 	var hi := 1.75
-	for i in 9:
+	for i in 7:
 		var mid := (lo + hi) * 0.5
-		if _far(mid) > far: lo = mid
+		if _end(mid).length() > far: lo = mid
 		else: hi = mid
 	var curl := (lo + hi) * 0.5
 	var ahead := d.normalized()
@@ -115,9 +120,6 @@ static func _end(curl: float) -> Vector2:
 	var p := Vector2(A, 0)
 	p += Vector2(cos(-curl), sin(-curl)) * B
 	return p + Vector2(cos(-curl * 1.72), sin(-curl * 1.72)) * C
-
-
-static func _far(curl: float) -> float: return _end(curl).length()
 
 
 # --- the skin ---
