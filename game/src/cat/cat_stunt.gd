@@ -15,6 +15,8 @@ const HOP_OFF := 2.9             ## speed upwards of a cat that jumps off a ride
 const SAME_WALL := 0.15          ## seconds without a touch after which a wall is a new one
 const SOFTEST := 0.8             ## metres per second into a wall that count as a hit
 
+signal landed_badly(fall_speed: float, height: float, off: float)          ## not on the paws, on something hard. off: how far the cat was turned over, radians. See NineLives
+
 ## Things that hang in the air and can be jumped at. Each is asked with the jump key: func(cat) -> Vector3, the speed that brings the cat there, or ZERO.
 static var catchers: Array[Callable] = []
 
@@ -71,7 +73,7 @@ func before(dt: float) -> void:
 
 
 ## The paws are about to touch a floor. True: something else happens instead of a landing.
-func lands(fall_speed: float, _height: float, what: Object) -> bool:
+func lands(fall_speed: float, height: float, what: Object) -> bool:
 	var soft := CatBounce.of(what)
 	var clean := spin.off() <= deg_to_rad(CatSpin.CLEAN)
 	var first := soft > CatBounce.FUN and fall_speed > 1.0 and cat.has_meta(&"first_bounce")          # so that everybody finds out what a sofa can do (Hud)
@@ -82,6 +84,7 @@ func lands(fall_speed: float, _height: float, what: Object) -> bool:
 	if clean:
 		_new_flight()
 		return false
+	if soft <= 0.0: landed_badly.emit(fall_speed, height, spin.off())
 	var v := cat.leap.flat_speed() * 0.8
 	Bus.trick.emit(&"splat", "Splat", 15, cat.global_position)
 	World.noise(cat.global_position, clampf(0.1 + fall_speed * 0.05, 0.1, 0.5), &"land", cat)

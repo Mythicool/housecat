@@ -58,6 +58,7 @@ var mind: HumanMind              ## null in most tests: then nobody gives orders
 var bed_lamp := false            ## Robin is up at night and has switched it on
 var trip_lost_by_cat := false    ## the last trip ended because the cat did not move
 var shuts_doors := true          ## Robin shuts doors again that were shut before
+var sees_nothing := false        ## the glasses are off. Whoever sets it ends it (NineLives)
 var patience: float:             ## 0 .. 1, see HumanMind
 	get: return mind.patience if mind else 0.85
 var love: float:                 ## 0 .. 1
@@ -278,7 +279,7 @@ func let_all_go() -> void:
 
 
 ## The cat sits on their head: they see nothing.
-func is_blind() -> bool: return rodeo.on or is_covered()
+func is_blind() -> bool: return rodeo.on or is_covered() or sees_nothing
 
 
 ## The hand that is free, the wanted one if it can be. "" = both are full.
@@ -532,7 +533,7 @@ func sees_point(point: Vector3, most := 9.0) -> bool:
 
 
 func _sees_one(points: PackedVector3Array, node: Node3D, most: float) -> bool:
-	if is_covered(): return false
+	if is_covered() or sees_nothing: return false
 	var from := motion.head_at() + Vector3.UP * 0.04
 	var view := motion._x.basis * (Basis(motion.rig.head) * Vector3.FORWARD)
 	for p in points:

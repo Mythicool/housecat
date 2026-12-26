@@ -2,7 +2,8 @@ class_name Ghosts
 extends Node3D
 ## Nobody will believe it. What only a cat can know:
 ##   Ghosts.me.walls   fifteen of something in the walls (WallHunt)
-## In the saved life: the best hunt, and which words the player has read.
+##   Ghosts.me.lives   nine of them, and a spare cat that lies there (NineLives)
+## In the saved life: the best hunt, the lives that are used, and which words the player has read.
 
 const TEASE := Vector2(200.0, 420.0)          ## seconds between two noises in a wall that nobody has asked for
 const STILL := 3.5               ## seconds that the cat has to be still for it
@@ -10,6 +11,7 @@ const STILL := 3.5               ## seconds that the cat has to be still for it
 static var me: Ghosts
 
 var walls := WallHunt.new()
+var lives := NineLives.new()
 var best := 0
 var known := {}                  ## words that need not be said again
 var _tease := 100.0
@@ -23,6 +25,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_child(walls)
+	add_child(lives)
 	if World.sim: (World.sim as Sim).keepers["ghosts"] = self
 	Bus.spells_end.connect(func(why: StringName) -> void: if why != &"paused": stop())
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": stop())
@@ -32,18 +35,22 @@ func _exit_tree() -> void:
 	if me == self: me = null
 
 
-func stop() -> void: walls.stop()
+func stop() -> void:
+	walls.stop()
+	lives.stop()
 
 
 # --- the saved life ---
 
-func pack() -> Dictionary: return {"best": best, "known": known}
+func pack() -> Dictionary: return {"best": best, "lives": lives.used, "known": known}
 
 
 func unpack(d: Dictionary) -> void:
 	stop()
 	walls.rest = 0.0
 	best = int(d.get("best", 0))
+	lives.used = maxi(int(d.get("lives", 0)), 0)
+	lives.rest = 0.0
 	known = d.get("known", {})
 
 

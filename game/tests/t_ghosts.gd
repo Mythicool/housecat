@@ -1,9 +1,10 @@
 extends CatBench
-## What nobody will believe. Parts: walls pounce robin save cost, and film with a window
+## What nobody will believe. Parts: walls pounce robin (things in the walls), lives two eyes (nine lives), save cost, and film filmrobin filmlives with a window
 ##   WITH="src/goat/ghosts src/goat/boot.gd src/house/light.gd src/sim/save.gd src/audio tests/t_ghosts.gd" bash tools/hp.sh <<< "g 200 --auto=t_ghosts --mods=core,gen,house,props,cat,human,sim,goat --mind --only=walls,pounce"
 
 var cat: Cat
 var hunt: WallHunt
+var lives: NineLives
 var tricks := {}                 ## id -> how often
 var words: Array[String] = []    ## of the tricks
 var said: Array[String] = []
@@ -13,6 +14,7 @@ var thoughts: Array[String] = []
 func go() -> void:
 	cat = World.cat as Cat
 	hunt = Ghosts.me.walls
+	lives = Ghosts.me.lives
 	World.set_state(&"playing")
 	(World.sim as Sim).begin_life()
 	Bus.trick.connect(func(id: StringName, w: String, _p: int, _at: Vector3) -> void:
@@ -27,9 +29,11 @@ func go() -> void:
 	World.clock.set_time(14.2)
 	World.clock.running = true
 	await secs(0.5)
-	for part: String in World.arg("only", "walls,pounce,robin,save,cost").split(","):
+	for part: String in World.arg("only", "walls,pounce,robin,lives,two,eyes,save,cost").split(","):
 		Ghosts.me.stop()
 		hunt.rest = 0.0
+		lives.rest = 0.0
+		lives.on = part in ["lives", "two", "eyes", "save", "cost", "filmlives"]
 		tricks.clear()
 		words.clear()
 		said.clear()
@@ -303,6 +307,125 @@ func _robin() -> void:
 	await secs(0.5)
 
 
+# =====================================================================  nine lives
+
+const HIGH := Vector3(-3.0, 2.05, 0.7)          ## the living room, above bare floor
+const PLACES := [HIGH, Vector3(-4.3, 2.05, 1.1), Vector3(-5.0, 2.05, 2.4)]
+
+## Falls from there without bones, and does not survive it.
+func fall(from := HIGH) -> void:
+	cat.teleport(from, 0.6)
+	World.cam.yaw = 0.6
+	cat.flop()
+
+
+func until_changed() -> bool: return await until(func() -> bool: return lives.stage == NineLives.FLIES, 4.0)
+
+
+func _lives() -> void:
+	await stand(Vector3(HIGH.x, 0.0, HIGH.z), 0.6)
+	var spoon := Props.make(&"hair_tie", Kit.put(HIGH.x, 0.02, HIGH.z - 0.2), {}, false)
+	await ticks(20)
+	(cat.get_node(^"Mouth") as CatMouth)._grab(spoon)
+	var guide := (World.cam as CatCamera).guide
+	Bus.trick.emit(&"test", "Something great", 50, cat.global_position)
+	var eye := World.cam.global_position
+	fall()
+	expect(await until(func() -> bool: return lives.stage == NineLives.LIES, 1.5) and cat.locked, "two metres down without bones: %.1f m/s, that was one life" % cat.stunt.limp.fell_at)
+	expect(await until_changed(), "somebody else comes, after %d tries" % lives._tries)
+	eye = lives._old_view.origin
+	var from := cat.global_position
+	expect(lives.spares.size() == 1 and lives.used == 1 and tricks.get(&"life", 0) == 1, "one lies there, one is here, eight are left")
+	if lives.spares.is_empty(): return
+	var spare := lives.spares[0]
+	expect(spare.body.at.distance_to(lives._body) < 0.35 and spare.body.at.y < 0.1 and from.distance_to(lives._body) > 1.0, "the new one starts %.2f m away from it" % from.distance_to(lives._body))
+	expect(not World.ray(eye, from + Vector3.UP * 0.2, World.SOLID).is_empty() or not lives._best.has("good") or float(lives._best.good) < 0.5, "where nobody has seen it: %s" % [lives._best])
+	expect(Tricks.me.run.has(&"test") and Tricks.me.run.has(&"life"), "the run goes on: %s" % [words])
+	expect(cat.holding == null or cat.holding == spoon and spoon.global_position.distance_to(cat.global_position) < 0.5, "what is in the mouth is there too (%s)" % cat.holding)
+	await secs(1.6)
+	expect(lives.stage == NineLives.NONE and not cat.locked and not cat.driver.is_valid() and (World.cam as CatCamera).guide == guide, "the player has it in the hand, and the eye is where it was")
+	expect(cat.global_position.distance_to(from) > 0.45 and cat.mode == Cat.Mode.GROUND and cat.global_position.distance_to(lives._to) < 0.3, "it has walked out by itself, %.2f m" % cat.global_position.distance_to(from))
+	expect(Tricks.me.run.is_on(), "and there is still time for the next trick: %.1f s" % Tricks.me.run.left)
+	fall(PLACES[1])                              # not onto the other one: who touches it has met themselves
+	await secs(1.0)
+	expect(lives.stage == NineLives.NONE and lives.used == 1, "the next life not before %d s" % NineLives.REST)
+	cat.stunt.rise()
+	await stand(lives._to, 0.0)
+	expect(await until(func() -> bool: return spare.stage != SpareCat.LIES, 7.0), "the first one gets up")
+	expect(await until(func() -> bool: return spare.stage == SpareCat.WASHES, 3.0), "sits, and washes a paw")
+	await stand(Vector3(-5.6, 0.0, 4.2), 2.4)
+	expect(await until(func() -> bool: return spare.is_gone, 40.0), "goes round a corner and is gone (%.1f m from there)" % spare.body.at.distance_to(lives._body))
+	expect(not spare.body.visible and SecondCat._pool.has(spare.body), "and waits for the next time")
+	# a bed is soft
+	lives.rest = 0.0
+	var bed := World.ray(Vector3(4.6, 2.0, 2.8), Vector3(4.6, 0.1, 2.8), World.SOLID)
+	if not bed.is_empty() and CatBounce.of(bed.collider) > 0.0:
+		fall((bed.position as Vector3) + Vector3.UP * 1.95)
+		await secs(1.4)
+		expect(lives.stage == NineLives.NONE and lives.used == 1, "on a bed nobody dies")
+		cat.stunt.rise()
+	# from the top of a cupboard onto the head
+	await stand(Vector3(HIGH.x, 0.0, HIGH.z))
+	var floor_ := World.ray(HIGH, HIGH + Vector3.DOWN * 3.0, World.SOLID).collider as Object
+	cat.stunt.spin.q = Quaternion(Vector3.RIGHT, 2.4)
+	cat.stunt.lands(7.4, 1.8, floor_)
+	expect(await until_changed() and lives.used == 2, "from a cupboard onto the head: the second one")
+	await secs(1.5)
+	lives.stop()
+	lives.rest = 0.0
+	lives.used = 8
+	fall()
+	await until_changed()
+	expect(lives.used == 9 and thoughts.any(func(t: String) -> bool: return t.contains("COUNTING")), "after nine nobody is counting: %s" % [thoughts.slice(-2)])
+	await secs(1.4)
+
+
+func _two() -> void:
+	for i in 3:
+		lives.rest = 0.0
+		if lives.stage == NineLives.NONE and cat.mode == Cat.Mode.FLOP: cat.stunt.rise()
+		await stand(PLACES[i] * Vector3(1, 0, 1))
+		fall(PLACES[i])
+		var came := await until_changed()
+		for s in lives.spares: s._lies = 60.0
+		expect(came == (i < 2) and lives.spares.size() == mini(i + 1, 2), "fall number %d: %d others" % [i + 1, lives.spares.size()])
+		await secs(1.4)
+	cat.stunt.rise()
+	expect(SecondCat._pool.size() + 2 <= 3, "no more bodies than that were made (%d wait)" % SecondCat._pool.size())
+	var one := lives.spares[0]
+	await stand(one.body.at + Vector3(0.45, 0.0, 0.0), PI * 0.5)
+	expect(await until(func() -> bool: return one.stage == SpareCat.SITS, 4.0), "who sniffs at it wakes it")
+	await secs(0.6)
+	cat.teleport(one.body.at + Vector3(0.1, 0.0, 0.0), PI * 0.5)
+	expect(await until(func() -> bool: return one.is_gone, 1.0) and tricks.has(&"met"), "who touches it has met themselves: %s" % [words.slice(-1)])
+
+
+func _eyes() -> void:
+	var h := robin()
+	h.stop()
+	h.body.wear("day")
+	h.mind._wear = "day"
+	LifeRobin._rest = 0.0
+	await stand(Vector3(HIGH.x, 0.0, HIGH.z))
+	h.teleport(Vector3(-3.0, 0.0, -1.6), PI)
+	fall()
+	expect(await until_changed(), "there are two")
+	lives.spares[0]._lies = 60.0
+	var seen := await until(func() -> bool:
+		if h.mind.scene == null:
+			var to: Vector3 = lives.spares[0].body.at.lerp(cat.global_position, 0.5) - h.global_position
+			h.yaw = atan2(-to.x, -to.z)
+			h.yaw_goal = h.yaw
+			h.look(lives.spares[0].body.at)
+		return h.mind.scene != null and h.mind.scene.id == LifeRobin.ID, 12.0)
+	expect(seen, "Robin sees both")
+	expect(await until(func() -> bool: return h.sees_nothing, 14.0) and not h.body.glasses, "and takes off the glasses: %s" % [said])
+	expect(not h.sees(cat, 9.0) and not h.sees_point(h.global_position + h.global_basis * Vector3(0, 1.4, -1.0)) and h.is_blind(), "without them Robin sees nothing")
+	expect(await until(func() -> bool: return said.any(func(s: String) -> bool: return s.contains("SLEEP")), 10.0), "%s" % [said])
+	expect(await until(func() -> bool: return not h.sees_nothing, 16.0) and h.body.glasses, "after %d s the glasses are back on" % LifeRobin.LONG)
+	lives.stop()
+
+
 # =====================================================================  the saved life
 
 func _save() -> void:
@@ -334,12 +457,41 @@ func _save() -> void:
 		await ticks(4)
 		if why == "carried": robin().hands.free_cat()
 		expect(not hunt.on and hunt.things.is_empty() and cat.attention == null and World.light._kept.is_empty() and not World.light.is_on(&"ceiling_office"), "%s: nothing is left of it" % why)
+	for why: String in ["paused", "save", "sleep", "carried", "title"]:
+		cat.stunt.rise()
+		lives.rest = 0.0
+		await stand(Vector3(HIGH.x, 0.0, HIGH.z))
+		fall()
+		if why in ["sleep", "title"]: await until(func() -> bool: return lives.stage == NineLives.LIES, 2.0)          # in the middle of it
+		else: expect(await until_changed(), "a spare cat, then %s" % why)
+		LifeRobin.take_glasses()
+		await ticks(6)
+		match why:
+			"paused":
+				World.set_state(&"paused")
+				await wait(5)
+				World.set_state(&"playing")
+				expect(lives.spares.size() == 1, "a pause takes nobody away")
+				await secs(1.5)
+				lives.stop()
+			"save": sim._unpack(JSON.parse_string(JSON.stringify(sim._pack())))
+			"title":
+				World.set_state(&"title")
+				await wait(3)
+				World.set_state(&"playing")
+			"carried": robin().hands.lift_cat()
+			_: Bus.spells_end.emit(StringName(why))
+		await ticks(6)
+		if why == "carried": robin().hands.free_cat()
+		await wait(3)
+		expect(lives.stage == NineLives.NONE and lives.spares.is_empty() and not cat.locked and not cat.driver.is_valid() and not robin().sees_nothing and robin().body.glasses, "%s: nobody else is there" % why)
+	lives.used = 4
 	Ghosts.me.best = 7
 	var kept: Dictionary = JSON.parse_string(JSON.stringify(Ghosts.me.pack()))
 	Ghosts.me.unpack({})
-	expect(Ghosts.me.best == 0, "a new life knows nothing")
+	expect(Ghosts.me.best == 0 and lives.used == 0, "a new life knows nothing")
 	Ghosts.me.unpack(kept)
-	expect(Ghosts.me.best == 7, "the best hunt is kept")
+	expect(Ghosts.me.best == 7 and lives.used == 4, "the best hunt is kept, and the lives that are used")
 	expect(Save.fault(JSON.parse_string(JSON.stringify(Ghosts.me.pack())), Save.MORE.ghosts) == "", "and fits the form of the saved life")
 
 
@@ -364,6 +516,28 @@ func _cost() -> void:
 	print("    fifteen of them: %.3f ms in a tick, %.3f at most, to draw %.3f" % [sum / 1000.0 / n, worst / 1000.0, draw / 1000.0 / n])
 	expect(sum / 1000.0 / n + draw / 1000.0 / n < 1.0, "less than one millisecond")
 	hunt.stop()
+	await stand(Vector3(HIGH.x, 0.0, HIGH.z))
+	await secs(0.5)
+	expect(lives.cost_usec < 60, "without another cat next to nothing: %.3f ms" % (lives.cost_usec / 1000.0))
+	fall()
+	var looks := 0
+	var change := 0
+	for i in 200:
+		await get_tree().physics_frame
+		if lives.stage == NineLives.LIES: looks = maxi(looks, lives.cost_usec)
+		elif lives.stage == NineLives.FLIES and lives._t < 0.05: change = maxi(change, lives.cost_usec)
+	expect(looks < 4000 and change < 14000 and not lives.spares.is_empty(), "to look for a place %.2f ms at most, the change itself %.2f ms" % [looks / 1000.0, change / 1000.0])
+	if lives.spares.is_empty(): return
+	var c := lives.spares[0].body
+	lives.spares[0]._get_up()
+	sum = 0
+	n = 0
+	for i in 200:
+		await get_tree().process_frame
+		sum += c.cost_usec + c.motion.cost_usec + lives.cost_usec
+		n += 1
+	expect(sum / 1000.0 / n < 1.5, "the other cat %.3f ms in a picture" % (sum / 1000.0 / n))
+	lives.stop()
 
 
 # =====================================================================  to look at (needs a window)

@@ -10,6 +10,9 @@ const CORE := Vector3(0.0, 0.185, 0.045)         ## the middle of the trunk of a
 const PULL := 1.633              ## the cat falls with 16 m/s², see CatArc.G
 const SLIP := 0.34               ## friction on wood
 const DEEP := 4.4                ## falls faster than this (0.6 m) make a limp cat bounce
+const HARD := 6.5
+
+signal crashed(speed: float, on: Object)         ## a hit harder than HARD, metres per second, also on things that break. What springs does not count (CatBounce). See NineLives
 
 var cat: Cat
 var struck := {}                 ## things that it has knocked over since start(), by their number
@@ -139,6 +142,7 @@ func _integrate_forces(s: PhysicsDirectBodyState3D) -> void:
 		var n := s.get_contact_local_normal(i)
 		var o := s.get_contact_collider_object(i)
 		var hit := -(_v - s.get_contact_collider_velocity_at_position(i)).dot(n)
+		if hit > HARD and CatBounce.of(o) <= 0.0: crashed.emit.call_deferred(hit, o)
 		if n.y > 0.5: on_floor = true
 		elif n.y > -0.5 and CatStunt.is_wall(o): cat.stunt.meet_wall(n, hit)
 		if o is Prop:
