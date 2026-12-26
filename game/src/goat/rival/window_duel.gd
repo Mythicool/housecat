@@ -195,7 +195,7 @@ func _meow(kind: StringName, _at: Vector3) -> void:
 	if kind == &"thunder" and phase in [WAITS, CONTEST, TRUCE] and is_at():
 		_snow_falls()
 		return
-	if phase != NONE or not may_come(): return
+	if phase != NONE or not may_come() or not Input.is_action_pressed(&"meow"): return         # a hungry Smokey meows by itself, that is no call
 	var w := RivalWay.at_any(cat.global_position)
 	if w == &"": return
 	_calls.append(World._time)

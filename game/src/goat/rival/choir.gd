@@ -76,6 +76,7 @@ static func sill_at(p: Vector3) -> StringName:
 
 
 func _meow(kind: StringName, _at: Vector3) -> void:
+	if not Input.is_action_pressed(&"meow"): return         # only the key counts: a hungry Smokey meows by itself (Needs)
 	if stage == SINGS:
 		if _t > 1.2 and sill_at(_cat.global_position) != &"": _sing(true)
 		return

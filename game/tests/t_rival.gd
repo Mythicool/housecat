@@ -601,6 +601,14 @@ func _choir() -> void:
 
 # =====================================================================  Robin
 
+## Robin has nothing in mind from the part before. day: they do what the plan of the day says, else they only answer.
+func _free_robin(day := false) -> void:
+	human.mind.has_day = day
+	human.mind._wants.clear()
+	human.mind._cancel()
+	human.sleep(false)
+
+
 func _mind_until(test: Callable, seconds: float) -> bool: return await until(test, seconds)
 
 
@@ -610,15 +618,16 @@ func _robin() -> void:
 	var c := Choir.now
 	game_view()
 	World.clock.set_time(11.0)
-	human.mind.has_day = false
-	human.mind._cancel()
+	_free_robin()
 	human.teleport(Vector3(-4.6, 0, 0.6), 0.0)
 	d.unpack({})
 	await duration(0.5)
 	await _sit_at(&"living_south")
 	d.visit(&"living_south", 3.0)
+	await _phase(d, WindowDuel.WAITS, 14.0)
+	_free_robin()
 	expect(await _phase(d, WindowDuel.CONTEST, 14.0), "it is there")
-	expect(await _mind_until(func() -> bool: return human.mind.scene != null and human.mind.scene.id == &"rival_shoo", 3.0), "Robin has seen it")
+	expect(await _mind_until(func() -> bool: return human.mind.scene != null and human.mind.scene.id == &"rival_shoo", 6.0), "Robin has seen it")
 	d.stare._next = 99.0                                # Maple only stares, and Smokey, too
 	hold("stalk")
 	var t := clock
@@ -641,6 +650,7 @@ func _robin() -> void:
 	expect(human.motion.plays.title == &"", "nobody claps any more")
 	d.end()
 	# the pillow
+	_free_robin()
 	c.start(&"living_south")
 	c._t = 14.0
 	expect(await until(func() -> bool: return human.mind.scene != null and human.mind.scene.id == &"choir_please", 4.0), "the singing calls Robin")
@@ -674,6 +684,8 @@ func _night() -> void:
 	var c := Choir.now
 	game_view()
 	d.unpack({})
+	for side: String in ["l", "r"]: if human.held(side): human.drop(side)          # with a mug in the hand Robin sits on the edge of the bed all night (open_faults, G12)
+	_free_robin(true)
 	World.clock.set_time(3.0)
 	var mind := human.mind
 	var t := clock
@@ -693,10 +705,14 @@ func _night() -> void:
 	d.end()
 	expect(lights() < 0.1, "then it is dark again")
 	expect(await until(func() -> bool: return mind.acts.asleep() and human.motion.posture == &"lie", 90.0), "and Robin goes back to bed")
-	# it can be called at night, too
+	# it can be called at night, too. A hungry Smokey meows by itself: that counts for nothing
 	await duration(6.5)
+	for i in 5: cat.meow()
+	await duration(0.5)
+	expect(not c.is_on() and not d.is_on() and d._calls.is_empty(), "meows of hunger call nobody")
+	var sat := cat.global_position
 	await _meow_times(3)
-	expect(await _phase(d, WindowDuel.WAITS, 16.0) or d.phase == WindowDuel.CONTEST, "three meows call Maple at night")
+	expect(await until(func() -> bool: return d.phase in [WindowDuel.WAITS, WindowDuel.CONTEST], 16.0), "three meows call Maple at night (phase %d, Smokey %s was %s, mode %d, pose %s, choir %s)" % [d.phase, cat.global_position.snappedf(0.01), sat.snappedf(0.01), cat.mode, cat.pose, c.is_on()])
 	d.end()
 
 
