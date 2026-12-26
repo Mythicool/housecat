@@ -41,19 +41,12 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 			k.slab(Vector3(0.080, 0.008, 0.245), 0.038, Vector3(0, 0.017, 0), Mats.of("carpet", Color(0.86, 0.80, 0.70)), 0.003)
 		&"sock": k.sheet(10, 10, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.085, 0.008 + 0.010 * sin(u * 9.0 + v * 4.0) * sin(v * 7.0) + 0.008, (v - 0.5) * 0.17 + 0.05 * u * v), Kit.HERE, Mats.of("knit", c, 0.35), Vector2(0.1, 0.18), 0.006)
 		&"headphones": _headphones(k, o.get("hanging", false))
-		&"camera":
-			k.box(Vector3(0.132, 0.078, 0.036), Vector3(0, 0.039, 0), Mats.of("leather", Color(0.10, 0.10, 0.10)), 0.004)
-			for y: float in [0.071, 0.007]: k.box(Vector3(0.134, 0.016, 0.038), Vector3(0, y, 0), Mats.of("brushed_metal"), 0.004)
-			k.lathe([[0.0, 0.0], [0.029, 0.0], [0.029, 0.018], [0.025, 0.020], [0.025, 0.038], [0.021, 0.038], [0.019, 0.030], [0.0, 0.028]], Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 0.038, -0.018)), Mats.of("black_metal"), 0.001)
+		&"camera": _camera(k)
 		&"paper_sheet":
 			k.box(Vector3(0.21, 0.0006, 0.29), Vector3(0, 0, 0), Mats.of("paper", Color(0.97, 0.95, 0.89)), 0.0)
 			for i in 40: k.box(Vector3(0.175, 0.0003, 0.0006), Vector3(0, 0.0005, -0.115 + (i / 5) * 0.030 + (i % 5) * 0.0036), Mats.plain(Color(0.2, 0.19, 0.18), 0.8), 0.0)
 			for i in 90: k.box(Vector3(0.0036, 0.0003, 0.0028), Vector3(-0.080 + (i % 12) * 0.0145 + 0.003 * sin(i * 2.3), 0.0006, -0.113 + (i / 12) * 0.030 + 0.0018 * ((i * 7) % 8)), Mats.plain(Color(0.1, 0.1, 0.1), 0.8), 0.0)
-		&"metronome":
-			var wood := Mats.of("walnut")
-			for i in 1: k.lathe([[0.075, 0.0], [0.080, 0.004], [0.080, 0.018], [0.068, 0.024], [0.034, 0.205], [0.0, 0.222]], Transform3D(Basis(Vector3.UP, PI * 0.25)), wood, 0.002, 4)
-			k.box(Vector3(0.004, 0.15, 0.002), Kit.put(0.012, 0.115, -0.048, 0, 9, -6), Mats.of("chrome"), 0.0005)
-			k.box(Vector3(0.016, 0.014, 0.006), Kit.put(0.019, 0.155, -0.040, 0, 9, -6), Mats.of("brass"), 0.001)
+		&"metronome": _metronome(k)
 		&"record":
 			k.box(Vector3(0.315, 0.0032, 0.315), Vector3(0, 0.0016, 0), Mats.of("paper", Color(0.72, 0.40, 0.22)), 0.0005)
 			k.lathe([[0.095, 0.0034], [0.0, 0.0034]], Kit.HERE, Mats.of("paper", Color(0.93, 0.86, 0.68)), 0.0, 40)
@@ -62,11 +55,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"dice":
 			k.box(Vector3.ONE * 0.016, Vector3(0, 0.008, 0), Mats.of("gloss", Color(0.95, 0.94, 0.90)), 0.0022)
 			for q: Vector2 in [Vector2(-1, -1), Vector2(1, 1), Vector2.ZERO]: k.sphere(Vector3(0.0014, 0.0004, 0.0014), Vector3(q.x * 0.0042, 0.016, q.y * 0.0042), Mats.plain(Color(0.05, 0.05, 0.05)), 6)
-		&"alarm_clock":
-			k.box(Vector3(0.11, 0.115, 0.045), Vector3(0, 0.060, 0), Mats.of("leather", Color(0.45, 0.24, 0.13)), 0.012)
-			k.lathe([[0.0, 0.0], [0.040, 0.0], [0.043, 0.003], [0.043, 0.006], [0.040, 0.007], [0.038, 0.004], [0.0, 0.004]], Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 0.062, -0.0215)), Mats.of("brass"), 0.0005)
-			k.cylinder(0.037, 0.0006, Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 0.062, -0.0258)), Mats.of("paper", Color(0.96, 0.94, 0.86)), 0.0)
-			for a: float in [-0.9, 0.55]: k.box(Vector3(0.0022, 0.026, 0.0008), Transform3D(Basis(Vector3(0, 0, 1), a), Vector3(-sin(a) * 0.012, 0.062 + cos(a) * 0.012, -0.0270)), Mats.plain(Color(0.05, 0.05, 0.05)), 0.0)
+		&"alarm_clock": _travel_clock(k, o.get("size") is Vector3 and o.size.y < 0.10)
 		&"feather":
 			k.tint = Color(0.92, 0.90, 0.86)
 			k.sheet(8, 12, func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * 0.038 * sin(PI * pow(v * 0.92 + 0.06, 0.8)), 0.003 + 0.018 * v * v + 0.004 * absf(u - 0.5) * 2.0, 0.07 - v * 0.16), Kit.HERE, Mats.of("cotton"), Vector2(0.04, 0.16), 0.0006)
@@ -321,4 +310,247 @@ static func _headphones(k: Kit, hanging: bool) -> void:
 	# Finer grain on thin glove leather than on the room upholstery.
 	var leather: Kit.Buf = k._bufs[Mats.of(&"leather")]
 	for i in leather.uv.size(): leather.uv[i] *= 3.4
+	k.tint = Color.WHITE
+
+
+## The optical axis is local +Y after tipping the lathe forward. Remap
+## its rings into a single face-on print, including the curved objective.
+static func _print_stock(k: Kit, product: int) -> ShaderMaterial:
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/precision.gdshader")
+	ink.set_shader_parameter(&"product", product)
+	k.tint = Color.WHITE
+	return ink
+
+
+static func _printed_disk(k: Kit, at: Transform3D, product: int, radius: float, profile: Array) -> void:
+	var ink := _print_stock(k, product)
+	k.lathe(profile, at, ink, 0, 48)
+	var buf: Kit.Buf = k._bufs[ink]
+	var face := k.frame * at
+	var local := face.affine_inverse()
+	for i in buf.uv.size():
+		var p: Vector3 = local * buf.v[i]
+		buf.uv[i] = Vector2(0.5, 0.5) - Vector2(p.x, p.z) / (radius * 2.0)
+		if product == 2:
+			# Across the glass the normals converge on one optical centre.
+			# In particular the triangles meeting at the pole share a normal.
+			buf.n[i] = (face.basis * Vector3(p.x, p.y + 0.00983, p.z)).normalized()
+
+
+## A fine turned grip between smooth shoulders. The tips of the stamped
+## ribs stand proud of the underlying cylinder by a fraction of a millimetre.
+static func _knurl(k: Kit, at: Transform3D, mat: Material, r: float, low: float, high: float, teeth: int) -> void:
+	var ridge := func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var radius := r + (0.00030 if roundi(u * teeth * 3.0) % 3 == 0 else 0.00007)
+		if v <= 0.0 or v >= 1.0:
+			radius = r - 0.00014
+		else:
+			v = 0.09 if v < 0.5 else 0.91
+		return Vector3(cos(a) * radius, lerpf(low, high, v), sin(a) * radius)
+	k.sheet(teeth * 3, 3, ridge, at, mat, Vector2(TAU * r, high - low))
+
+
+static func _camera(k: Kit) -> void:
+	var silver := Color("c7c7bd")
+	var steel := Color("8c8c87")
+	var ink := Color("1c2024")
+	var rubber := Color("252627")
+	var red := Color("bd3f29")
+	var skin := _finish(k, &"leather", Color("252628"))
+	k.slab(Vector3(0.132, 0.056, 0.036), 0.011, Vector3(0, 0.0335, 0), skin, 0.0012)
+	var hide: Kit.Buf = k._bufs[skin]
+	for i in hide.uv.size(): hide.uv[i] *= 3.6
+	# The lower shoe retains the original contact plane, 1 mm below origin.
+	k.slab(Vector3(0.134, 0.0073, 0.038), 0.0114, Vector3(0, 0.00265, 0), _finish(k, &"brushed_metal", silver), 0.001)
+	k.slab(Vector3(0.134, 0.012, 0.0374), 0.0114, Vector3(0, 0.0668, -0.0003), &"brushed_metal", 0.0011)
+	k.extrude(Kit.round_rect(0.133, 0.037, 0.011, 3), 0.0012, Kit.put(0, 0.0605, 0, 0, -90),
+		_finish(k, &"plastic", ink), 0.0002)
+	# Rangefinder and matching rear eyepiece, two strap lugs, hinge and latch.
+	for s: float in [-1.0, 1.0]:
+		var x := s * 0.045
+		var w := 0.017 if s < 0 else 0.011
+		k.slab(Vector3(w + 0.0028, 0.0026, 0.0092), 0.0018, Kit.put(x, 0.067, -0.019, 0, -90),
+			_finish(k, &"plastic", ink), 0.0006)
+		k.box(Vector3(w, 0.0068, 0.0015), Vector3(x, 0.067, -0.0199), _finish(k, &"plastic", Color("466170")), 0.0005)
+		k.box(Vector3(w * 0.77, 0.00061, 0.0002), Vector3(x, 0.0691, -0.02065), _finish(k, &"brushed_metal", steel), 0)
+		k.lathe([[0.0039, 0], [0.0039, 0.0025], [0.002, 0.0027], [0.002, 0.0049], [0.0034, 0.0052],
+			[0.0034, 0.0065], [0.0031, 0.007], [0, 0.007]], Kit.put(s * 0.057, 0.052, -0.0167, 0, -90), &"brushed_metal", 0, 18)
+		k.box(Vector3(0.0028, 0.051, 0.0018), Vector3(s * 0.056, 0.0335, 0.0178), _finish(k, &"plastic", ink), 0.0006)
+	k.slab(Vector3(0.021, 0.003, 0.011), 0.0025, Kit.put(-0.045, 0.066, 0.01725, 0, 90),
+		_finish(k, &"plastic", ink), 0.0005)
+	k.box(Vector3(0.015, 0.0068, 0.00052), Vector3(-0.045, 0.066, 0.01874), _finish(k, &"plastic", Color("395669")), 0.00012)
+	# Shutter speed dial and rewind wheel flank the accessory shoe.
+	for s: float in [-1.0, 1.0]:
+		var dial := Kit.put(0.042 * s, 0.0725, -0.0005)
+		var r := 0.010 if s < 0 else 0.0086
+		k.lathe([[r + 0.001, 0], [r + 0.001, 0.0012], [r, 0.0016], [r, 0.0059], [r - 0.0006, 0.0065], [r - 0.00115, 0.0065], [r - 0.0015, 0.00594], [0, 0.00594]],
+			dial, _finish(k, &"brushed_metal", silver), 0, 24)
+		_knurl(k, dial, Mats.of("brushed_metal"), r, 0.00165, 0.0058, 21)
+		if s > 0:
+			k.box(Vector3(0.011, 0.00075, 0.0029), dial * Kit.put(0, 0.00608, 0, 24), _finish(k, &"plastic", ink), 0)
+		else:
+			for j in 10:
+				k.box(Vector3(0.00062, 0.0003, 0.00175), dial * Kit.put(0, 0, 0, 36 * j) * Kit.put(0, 0.00605, 0.0071),
+					_finish(k, &"plastic", red if j == 0 else ink), 0)
+	k.lathe([[0.0057, 0], [0.0057, 0.0014], [0.0042, 0.0017], [0.0042, 0.0049], [0.0035, 0.0054], [0, 0.0054]],
+		Vector3(0.023, 0.0726, -0.008), _finish(k, &"brushed_metal", steel), 0, 18)
+	k.box(Vector3(0.0205, 0.0019, 0.016), Vector3(0, 0.0735, 0.001), _finish(k, &"plastic", ink), 0.0005)
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(0.0018, 0.0028, 0.015), Vector3(s * 0.0096, 0.0756, 0.001), _finish(k, &"brushed_metal", silver), 0.00042)
+		k.box(Vector3(0.0039, 0.0009, 0.015), Vector3(s * 0.00855, 0.07695, 0.001), &"brushed_metal", 0.00026)
+	# Bayonet, focus ring, thin aperture index and deep coated glass.
+	var lens := Kit.put(0, 0.038, -0.018, 0, -90)
+	k.lathe([[0.0279, -0.0008], [0.029, 0.0006], [0.029, 0.0049], [0.0284, 0.0056], [0.0259, 0.0056]],
+		lens, _finish(k, &"brushed_metal", silver), 0, 40)
+	k.lathe([[0.0266, 0.0053], [0.0266, 0.0082], [0.0275, 0.0088], [0.0275, 0.0201],
+		[0.0261, 0.021], [0.0243, 0.021], [0.0243, 0.0263], [0.025, 0.027], [0.025, 0.0377],
+		[0.0247, 0.038], [0.02425, 0.038], [0.02425, 0.0376]], lens, _finish(k, &"plastic", ink), 0, 48)
+	_knurl(k, lens, _finish(k, &"plastic", rubber), 0.0275, 0.0092, 0.0196, 42)
+	k.lathe([[0.0242, 0.022], [0.0248, 0.0225], [0.0248, 0.0258], [0.0242, 0.0262]],
+		lens, _finish(k, &"brushed_metal", silver), 0, 40)
+	k.lathe([[0.01975, 0.0375], [0.01965, 0.0379], [0.0192, 0.0379], [0.0185, 0.0369], [0.01825, 0.0319]],
+		lens, _finish(k, &"plastic", ink), 0, 48)
+	k.lathe([[0.0018, 0], [0.0018, 0.0007], [0, 0.001]], Vector3(0, 0.0666, -0.021),
+		_finish(k, &"plastic", red), 0, 12)
+	_printed_disk(k, lens, 3, 0.0247, [[0.0246, 0.03776], [0.0194, 0.03776]])
+	_printed_disk(k, lens, 2, 0.0185, [[0.0185, 0.0321], [0.016, 0.0335], [0.011, 0.0349], [0.006, 0.03575], [0, 0.036]])
+
+
+## The bedside version is fitted to a shorter box by PropLooks. Correct
+## that scale outside the moving hands so they stay circular as they turn.
+## In play ClockFace seats its dial forward of the parked hands and spindle.
+static func clock_frame(compact: bool, live := false) -> Transform3D:
+	var size := 0.029 / 0.037 if compact else 1.0
+	var height := size * 0.115 / 0.085 if compact else 1.0
+	return Transform3D(Basis.from_scale(Vector3(size, height, 1)), Vector3(0, 0.062, -0.02655 if live else -0.0238))
+
+
+## 0 dial and bushing, 1 hour, 2 minute, 3 sweep. Each hand is drawn
+## vertically about the local pivot so the house clock can drive it.
+static func clock_part(k: Kit, part: int) -> void:
+	var black := Color("20252d")
+	var brass := Color("d6ae6d")
+	var red := Color("ad3429")
+	var axis := Kit.put(0, 0, 0, 0, -90)
+	if part == 0:
+		_printed_disk(k, axis, 0, 0.037, [[0.037, -0.00014], [0.037, 0], [0, 0]])
+		k.lathe([[0.00077, 0], [0.00077, 0.00144], [0.0022, 0.00148], [0.0022, 0.00162],
+			[0.0018, 0.0018], [0, 0.0018]], axis, _finish(k, &"brushed_metal", brass), 0, 18)
+	elif part == 3:
+		k.box(Vector3(0.00054, 0.0404, 0.00019), Vector3(0, 0.0128, -0.00124), _finish(k, &"plastic", red), 0)
+		k.lathe([[0, 0.00111], [0.0018, 0.00111], [0.0018, 0.00137], [0, 0.00137]],
+			Kit.put(0, -0.0068, 0) * axis, &"plastic", 0, 14)
+	else:
+		var w := 0.0021 if part == 1 else 0.00145
+		var length := 0.0178 if part == 1 else 0.0282
+		var z := -0.00036 if part == 1 else -0.0008
+		k.extrude([[-w * 0.6, -0.004], [-w, 0], [-w * 0.83, length - 0.004], [0, length],
+			[w * 0.83, length - 0.004], [w, 0], [w * 0.6, -0.004]], 0.00028,
+			Vector3(0, 0, z), _finish(k, &"plastic", black), 0.00008)
+		k.box(Vector3(w * 0.59, length - 0.010, 0.00008), Vector3(0, length * 0.5, z - 0.00015),
+			_finish(k, &"brushed_metal", brass), 0)
+	k.tint = Color.WHITE
+
+
+static func _travel_clock(k: Kit, compact: bool) -> void:
+	var gold := Color("d1a361")
+	var dark := Color("56382d")
+	var leather := _finish(k, &"leather", Color("834735"))
+	# A leather clamshell with a narrow brass parting line and rolled welt.
+	k.slab(Vector3(0.110, 0.022, 0.109), 0.011, Kit.put(0, 0.060, -0.011, 0, -90), leather, 0.0038)
+	k.slab(Vector3(0.110, 0.017, 0.109), 0.011, Kit.put(0, 0.060, 0.0094, 0, -90), leather, 0.0038)
+	k.slab(Vector3(0.108, 0.005, 0.107), 0.010, Kit.put(0, 0.060, 0.00045, 0, -90),
+		_finish(k, &"brushed_metal", gold), 0.00055)
+	var seam := []
+	for p: Vector2 in Kit.round_rect(0.097, 0.096, 0.009, 5):
+		seam.append(Vector3(p.x, 0.060 + p.y, -0.02192))
+	k.trim([[0.0009, 0], [0.0004, 0.00038], [-0.0004, 0.00038], [-0.0009, 0]],
+		seam, Vector3.FORWARD, _finish(k, &"leather", Color("ae694a")), true, 0)
+	var skin: Kit.Buf = k._bufs[leather]
+	for i in skin.uv.size(): skin.uv[i] *= 4.6
+	for s: float in [-1.0, 1.0]:
+		k.slab(Vector3(0.019, 0.0038, 0.026), 0.0035, Vector3(s * 0.035, 0.0044, -0.002),
+			_finish(k, &"brushed_metal", gold), 0.0009)
+		var wind := Kit.put(s * 0.017, 0.060, 0.0176, 0, 90)
+		k.lathe([[0.0084, 0], [0.0084, 0.0011], [0.004, 0.00135], [0.004, 0.0021],
+			[0.0063, 0.0024], [0.0063, 0.0045], [0.0059, 0.00478], [0, 0.00478]], wind, &"brushed_metal", 0, 18)
+		k.box(Vector3(0.006, 0.00063, 0.0003), Kit.put(s * 0.017, 0.060, 0.02235, 0, 0, 22 * s),
+			_finish(k, &"plastic", dark), 0)
+	k.slab(Vector3(0.030, 0.003, 0.016), 0.003, Vector3(0, 0.1144, 0), _finish(k, &"brushed_metal", gold), 0.0007)
+	k.slab(Vector3(0.024, 0.0023, 0.0105), 0.0018, Vector3(0, 0.11635, 0), _finish(k, &"plastic", dark), 0.00065)
+	var home := k.frame
+	var dial := clock_frame(compact)
+	var rim := Transform3D(dial.basis, Vector3(0, 0.062, 0)) * Kit.put(0, 0, 0, 0, -90)
+	k.lathe([[0.0435, 0.0217], [0.0433, 0.0231], [0.042, 0.0239], [0.042, 0.0247],
+		[0.0427, 0.0255], [0.0427, 0.0266], [0.0413, 0.028], [0.0402, 0.02838],
+		[0.0388, 0.0282], [0.0375, 0.0275], [0.0365, 0.0269], [0.0365, 0.0235], [0, 0.0235]],
+		rim, _finish(k, &"brushed_metal", gold), 0, 48)
+	k.lathe([[0.042, 0.02383], [0.04225, 0.02405], [0.04225, 0.02455], [0.04197, 0.02475]],
+		rim, _finish(k, &"plastic", dark), 0, 48)
+	# A loose clock without ClockFace shows 10:08:36.
+	var turn := [0.0, (10.0 + 8.6 / 60.0) / 12.0, 8.6 / 60.0, 0.6]
+	for i in 4:
+		k.frame = home * dial * Transform3D(Basis(Vector3.BACK, TAU * turn[i]), Vector3.ZERO)
+		clock_part(k, i)
+	k.frame = home
+
+
+static func _metronome(k: Kit) -> void:
+	var gold := Color("d8ae68")
+	var shadow := Color("573229")
+	var black := Color("2a2422")
+	var walnut := _finish(k, &"walnut", Color.WHITE)
+	# Four flat sides keep the grain and the reflection running straight
+	# up the taper. The same pitch sets the back of the tempo plate.
+	var base := 0.068 / sqrt(2.0)
+	var crown := 0.034 / sqrt(2.0)
+	var pitch := rad_to_deg(atan2(base - crown, 0.181))
+	var home := k.frame
+	for i in 4:
+		k.frame = home * Kit.put(0, 0, 0, 90 * i)
+		k.quad(Vector3(crown, 0.205, -crown), Vector3(-crown, 0.205, -crown),
+			Vector3(-base, 0.024, -base), Vector3(base, 0.024, -base), _finish(k, &"walnut", Color.WHITE))
+		k.tube([Vector3(base, 0.0235, -base), Vector3(crown, 0.2055, -crown)], 0.00115,
+			Kit.HERE, _finish(k, &"walnut", Color("aa896d")), false, 0, 6)
+	k.frame = home
+	var foot := 0.080 * sqrt(2.0)
+	k.slab(Vector3(foot, 0.018, foot), 0.004, Vector3(0, 0.009, 0), _finish(k, &"walnut", Color.WHITE), 0.0024)
+	k.slab(Vector3(0.106, 0.0038, 0.106), 0.003, Vector3(0, 0.0188, 0), _finish(k, &"brushed_metal", gold), 0.00085)
+	k.slab(Vector3(0.102, 0.0054, 0.102), 0.0034, Vector3(0, 0.0224, 0), _finish(k, &"walnut", Color.WHITE), 0.0017)
+	k.slab(Vector3(0.052, 0.0042, 0.052), 0.0018, Vector3(0, 0.204, 0), walnut, 0.00096)
+	k.lathe([[0.034, 0.2055], [0.0315, 0.2085], [0.011, 0.219], [0, 0.222]], Kit.put(0, 0, 0, 45), walnut, 0, 4)
+	var plate := Kit.put(0, 0.115, -base + 0.091 * tan(deg_to_rad(pitch)) - 0.0022, 0, pitch)
+	k.slab(Vector3(0.0485, 0.003, 0.143), 0.004, plate * Kit.put(0, 0, 0.0021, 0, -90),
+		_finish(k, &"walnut", shadow), 0.0011)
+	k.slab(Vector3(0.044, 0.0011, 0.137), 0.0016, plate * Kit.put(0, 0, 0.00071, 0, -90),
+		_finish(k, &"brushed_metal", gold), 0.00035)
+	var scale_card := func(u: float, v: float) -> Vector3: return Vector3((0.5 - u) * 0.041, (0.5 - v) * 0.134, 0)
+	k._grid(1, 1, scale_card, home * plate, _print_stock(k, 1), Vector2.ZERO, Vector2.ONE, false)
+	# Captive stem and sliding weight are aligned to each other. Leave
+	# a real air gap behind the pointer, all the way up the printed ruler.
+	var arm := Kit.put(0.0038, 0.041, -0.055, 0, pitch, -6)
+	k.box(Vector3(0.0035, 0.150, 0.0019), arm * Kit.put(0, 0.074, 0), _finish(k, &"brushed_metal", Color("b9b9af")), 0.00032)
+	var bob := arm * Kit.put(0, 0.105, 0)
+	k.slab(Vector3(0.0165, 0.0066, 0.0147), 0.0021, bob * Kit.put(0, 0, 0, 0, -90),
+		_finish(k, &"brushed_metal", gold), 0.00096)
+	k.box(Vector3(0.0154, 0.0011, 0.00045), bob * Kit.put(0, 0, -0.00324), _finish(k, &"plastic", Color("8a2c1e")), 0)
+	for s: float in [-1.0, 1.0]:
+		k.box(Vector3(0.0115, 0.00054, 0.00043), bob * Kit.put(0, s * 0.0046, -0.0033), _finish(k, &"plastic", shadow), 0)
+	var hub := Kit.put(0.0038, 0.041, 0, 0, -90)
+	k.lathe([[0.0084, 0.044], [0.0084, 0.0485], [0.0074, 0.0494], [0.0032, 0.0496], [0.0032, 0.0569],
+		[0.0054, 0.0574], [0.0054, 0.05935], [0.0045, 0.0601], [0, 0.0601]],
+		hub, _finish(k, &"brushed_metal", gold), 0, 20)
+	k.box(Vector3(0.0058, 0.00083, 0.00068), Kit.put(0.0038, 0.041, -0.060263, 0, 0, -34), _finish(k, &"plastic", black), 0)
+	# Winding key with two open lobes stays inside the width of the foot.
+	var key := Kit.put(-0.041, 0.077, 0, 0, 0, 90)
+	k.lathe([[0.007, -0.002], [0.007, 0.001], [0.0062, 0.002], [0.0026, 0.002], [0.0026, 0.013], [0, 0.013]],
+		key, _finish(k, &"brushed_metal", gold), 0, 16)
+	for s: float in [-1.0, 1.0]:
+		var bow := []
+		for i in 19:
+			var a := TAU * i / 18.0
+			bow.append(Vector3(0.0055 * sin(a), 0.0116, s * (0.0075 - 0.0062 * cos(a))))
+		k.tube(bow, 0.00142, key, &"brushed_metal", false, 0, 7)
 	k.tint = Color.WHITE

@@ -5,6 +5,96 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"bellows": [Vector3(-6.175, 1.473, 4.718), Vector3(-6.346, 1.499, 4.794), 27.0],
+	"timeprofile": [Vector3(-5.859, 1.404, 3.173), Vector3(-6.026, 1.34, 3.271), 38.0],
+	"paperedge": [Vector3(-2.022, 1.73, -4.728), Vector3(-2.062, 1.737, -4.796), 36.0],
+	"seamlid": [Vector3(-0.251, 1.777, -4.726), Vector3(-0.21, 1.689, -4.791), 38.0],
+	"stitchholes": [Vector3(-0.149, 1.631, -4.68), Vector3(-0.191, 1.615, -4.752), 33.0],
+	"jardusk": [Vector3(-6.408, 0.644, -1.573), Vector3(-6.287, 0.56, -1.2), 35.0],
+	"shelledge": [Vector3(-0.86, 1.603, -4.583), Vector3(-0.418, 1.646, -4.799), 37.0],
+	"capshelf": [Vector3(-1.81, 1.712, -4.566), Vector3(-2.029, 1.749, -4.838), 36.0],
+	"oatsjar": [Vector3(-2.084, 1.975, -4.576), Vector3(-2.076, 1.988, -4.82), 39.0],
+	"fillline": [Vector3(-1.817, 2.066, -4.703), Vector3(-1.816, 1.995, -4.829), 33.0],
+	"saltpot": [Vector3(-1.86, 1.545, -4.654), Vector3(-1.936, 1.509, -4.82), 43.0],
+	"driedbeans": [Vector3(-6.481, 0.666, -1.321), Vector3(-6.443, 0.573, -1.196), 35.0],
+	"pantrynuts": [Vector3(-6.23, 0.539, -1.436), Vector3(-6.19, 0.532, -1.201), 44.0],
+	"sodalid": [Vector3(-0.098, 1.832, -4.829), Vector3(-0.05, 1.704, -4.88), 37.0],
+	"shellcatch": [Vector3(0.114, 1.661, -0.218), Vector3(0.225, 1.589, -0.273), 37.0],
+	"buttoncatch": [Vector3(-6.255, 0.589, 4.604), Vector3(-6.353, 0.552, 4.555), 34.0],
+	"washside": [Vector3(-0.44, 1.736, -4.635), Vector3(-0.52, 1.719, -4.844), 61.0],
+	"bulbside": [Vector3(-0.276, 1.707, -4.758), Vector3(-0.338, 1.656, -4.884), 42.0],
+	"bulbpaw": [Vector3(-0.305, 1.599, -4.525), Vector3(-0.384, 1.652, -4.85), 37.0],
+	"redtin": [Vector3(0.071, 1.606, -4.621), Vector3(0.055, 1.62, -4.738), 45.0],
+	"cameraedge": [Vector3(-6.24, 1.523, 4.681), Vector3(-6.351, 1.49, 4.802), 35.0],
+	"cameraeye": [Vector3(-6.23, 1.529, 4.869), Vector3(-6.353, 1.515, 4.852), 26.0],
+	"cameraheel": [Vector3(-6.169, 1.46, 4.861), Vector3(-6.379, 1.481, 4.808), 31.0],
+	"clockfeet": [Vector3(-5.88, 1.286, 3.212), Vector3(-6.024, 1.298, 3.267), 27.0],
+	"secondhand": [Vector3(-5.904, 1.345, 3.266), Vector3(-5.999, 1.339, 3.273), 29.0],
+	"winder": [Vector3(-6.052, 1.305, -0.696), Vector3(-6.186, 1.292, -0.729), 36.0],
+	"tempoface": [Vector3(-6.239, 1.367, -0.445), Vector3(-6.241, 1.336, -0.681), 44.0],
+	"wakecase": [Vector3(3.634, 0.702, -0.399), Vector3(3.53, 0.605, -0.6), 35.0],
+	"alarmcrown": [Vector3(3.563, 0.744, -0.531), Vector3(3.53, 0.638, -0.597), 39.0],
+	"ticktock": [Vector3(3.526, 0.624, -0.504), Vector3(3.526, 0.61, -0.58), 27.0],
+	"cupjars": [Vector3(-1.895, 1.704, -3.98), Vector3(-1.943, 1.738, -4.829), 48.0],
+	"cupjarpaw": [Vector3(-2.137, 1.15, -4.083), Vector3(-1.948, 1.708, -4.822), 48.0],
+	"bakejars": [Vector3(-2.011, 1.742, -4.464), Vector3(-1.952, 1.74, -4.832), 36.0],
+	"flourpot": [Vector3(-2.05, 1.783, -4.628), Vector3(-2.085, 1.737, -4.833), 39.0],
+	"ricelid": [Vector3(-1.86, 1.858, -4.706), Vector3(-1.82, 1.796, -4.83), 29.0],
+	"sugarline": [Vector3(-1.989, 1.748, -4.688), Vector3(-1.952, 1.735, -4.79), 32.0],
+	"upperjars": [Vector3(-1.924, 2.021, -4.485), Vector3(-1.946, 1.967, -4.833), 40.0],
+	"pastapot": [Vector3(-1.912, 1.973, -4.653), Vector3(-1.944, 1.963, -4.823), 38.0],
+	"coffeebeans": [Vector3(-1.872, 1.99, -4.652), Vector3(-1.816, 1.967, -4.835), 38.0],
+	"teaandsalt": [Vector3(-2.015, 1.53, -4.56), Vector3(-2.003, 1.495, -4.831), 39.0],
+	"teatype": [Vector3(-2.07, 1.492, -4.702), Vector3(-2.069, 1.49, -4.796), 32.0],
+	"pulsejars": [Vector3(-6.211, 0.597, -1.836), Vector3(-6.255, 0.544, -1.206), 33.0],
+	"pulsepaw": [Vector3(-6.431, 0.265, -1.814), Vector3(-6.25, 0.536, -1.2), 34.0],
+	"beansglass": [Vector3(-6.483, 0.594, -1.434), Vector3(-6.416, 0.536, -1.203), 42.0],
+	"lentilpot": [Vector3(-6.271, 0.531, -1.459), Vector3(-6.315, 0.528, -1.22), 40.0],
+	"cornjar": [Vector3(-6.011, 0.55, -1.444), Vector3(-6.065, 0.536, -1.22), 42.0],
+	"nutlid": [Vector3(-6.08, 0.757, -1.365), Vector3(-6.192, 0.61, -1.202), 36.0],
+	"buttonglass": [Vector3(-6.07, 0.555, 4.624), Vector3(-6.375, 0.528, 4.555), 32.0],
+	"buttonpaw": [Vector3(-5.854, 0.27, 4.303), Vector3(-6.37, 0.526, 4.555), 31.0],
+	"buttonstack": [Vector3(-6.228, 0.508, 4.517), Vector3(-6.339, 0.517, 4.555), 38.0],
+	"seaglass": [Vector3(-0.073, 1.605, -0.31), Vector3(0.25, 1.575, -0.27), 29.0],
+	"shellpaw": [Vector3(-0.103, 1.548, -0.105), Vector3(0.25, 1.57, -0.27), 29.0],
+	"shellfan": [Vector3(0.104, 1.612, -0.286), Vector3(0.214, 1.563, -0.27), 35.0],
+	"sparebuttons": [Vector3(-0.184, 1.673, -4.525), Vector3(-0.21, 1.64, -4.79), 35.0],
+	"buttonrim": [Vector3(-0.28, 1.627, -4.665), Vector3(-0.21, 1.625, -4.757), 33.0],
+	"sodajar": [Vector3(-0.006, 1.719, -4.581), Vector3(-0.05, 1.649, -4.88), 33.0],
+	"sodaprint": [Vector3(-0.068, 1.641, -4.714), Vector3(-0.05, 1.638, -4.839), 31.0],
+	"shelfstock": [Vector3(-0.45, 1.748, -4.002), Vector3(-0.377, 1.687, -4.826), 36.0],
+	"supplypaw": [Vector3(-0.351, 1.151, -4.049), Vector3(-0.39, 1.693, -4.824), 34.0],
+	"washpowder": [Vector3(-0.554, 1.733, -4.391), Vector3(-0.6, 1.7, -4.85), 39.0],
+	"powderprint": [Vector3(-0.617, 1.713, -4.553), Vector3(-0.6, 1.71, -4.768), 39.0],
+	"powdertop": [Vector3(-0.488, 2.028, -4.689), Vector3(-0.6, 1.818, -4.85), 38.0],
+	"powderspout": [Vector3(-0.469, 1.842, -4.738), Vector3(-0.52, 1.783, -4.85), 36.0],
+	"warmbulb": [Vector3(-0.33, 1.721, -4.572), Vector3(-0.39, 1.68, -4.88), 36.0],
+	"bulbtop": [Vector3(-0.325, 1.868, -4.777), Vector3(-0.39, 1.73, -4.88), 36.0],
+	"bulbemblem": [Vector3(-0.398, 1.697, -4.698), Vector3(-0.39, 1.699, -4.83), 32.0],
+	"polishtin": [Vector3(0.082, 1.663, -4.574), Vector3(0.055, 1.623, -4.77), 34.0],
+	"polishink": [Vector3(0.023, 1.614, -4.651), Vector3(0.055, 1.622, -4.744), 33.0],
+	"polishtop": [Vector3(0.094, 1.764, -4.72), Vector3(0.055, 1.665, -4.77), 35.0],
+	"sewingtin": [Vector3(-0.419, 1.638, -4.58), Vector3(-0.39, 1.617, -4.77), 35.0],
+	"sewingink": [Vector3(-0.357, 1.619, -4.628), Vector3(-0.384, 1.615, -4.739), 34.0],
+	"sewingtop": [Vector3(-0.361, 1.761, -4.725), Vector3(-0.39, 1.655, -4.77), 36.0],
+	"rangefinder": [Vector3(-6.12, 1.53, 4.804), Vector3(-6.37, 1.492, 4.815), 29.0],
+	"lensring": [Vector3(-6.205, 1.5, 4.768), Vector3(-6.328, 1.491, 4.806), 31.0],
+	"lensiris": [Vector3(-6.248, 1.501, 4.791), Vector3(-6.323, 1.491, 4.804), 29.0],
+	"shutterkey": [Vector3(-6.247, 1.611, 4.733), Vector3(-6.37, 1.525, 4.809), 33.0],
+	"camerapaw": [Vector3(-5.966, 1.391, 4.969), Vector3(-6.365, 1.487, 4.803), 27.0],
+	"brassclock": [Vector3(-5.734, 1.366, 3.32), Vector3(-6.025, 1.337, 3.27), 31.0],
+	"brassdial": [Vector3(-5.876, 1.345, 3.286), Vector3(-5.997, 1.337, 3.272), 38.0],
+	"clockedge": [Vector3(-5.926, 1.38, 3.391), Vector3(-6.011, 1.355, 3.284), 32.0],
+	"mantelpaw": [Vector3(-5.742, 1.296, 3.583), Vector3(-6.025, 1.337, 3.27), 33.0],
+	"tempo": [Vector3(-6.032, 1.371, -0.278), Vector3(-6.24, 1.326, -0.72), 34.0],
+	"tempopaw": [Vector3(-6.513, 1.25, -0.352), Vector3(-6.24, 1.326, -0.72), 35.0],
+	"tempoplate": [Vector3(-6.21, 1.397, -0.501), Vector3(-6.24, 1.357, -0.682), 38.0],
+	"tempoweight": [Vector3(-6.19, 1.382, -0.56), Vector3(-6.249, 1.373, -0.679), 33.0],
+	"tempobase": [Vector3(-6.11, 1.262, -0.587), Vector3(-6.234, 1.255, -0.671), 32.0],
+	"wakeclock": [Vector3(3.567, 0.632, -0.408), Vector3(3.53, 0.606, -0.6), 33.0],
+	"wakedial": [Vector3(3.504, 0.608, -0.47), Vector3(3.525, 0.605, -0.575), 37.0],
+	"wakepaw": [Vector3(3.762, 0.575, -0.295), Vector3(3.53, 0.603, -0.6), 31.0],
+	"wakeedge": [Vector3(3.401, 0.635, -0.497), Vector3(3.518, 0.611, -0.586), 34.0],
 	"fernleaflet": [Vector3(6.007, 0.479, -4.27), Vector3(6.125, 0.38, -4.375), 30.0],
 	"trailingivy": [Vector3(3.389, 1.919, -3.564), Vector3(3.25, 1.937, -3.617), 34.0],
 	"jadeedge": [Vector3(-1.539, 0.56, -0.141), Vector3(-1.68, 0.582, -0.39), 30.0],
@@ -2054,7 +2144,112 @@ func _check_devices() -> void:
 	expect(marks.size() == 32 and marks.has(0) and marks.has(31), "all 32 handset graphics are mapped")
 
 
+func _printed_products(mesh: ArrayMesh, shader: Shader) -> Array[int]:
+	var ids: Array[int] = []
+	if mesh:
+		for i in mesh.get_surface_count():
+			var m := mesh.surface_get_material(i) as ShaderMaterial
+			if m and m.shader == shader: ids.append(int(m.get_shader_parameter(&"product")))
+	return ids
+
+
+func _check_preserves() -> void:
+	var kinds := {}
+	for p in Props.all:
+		if p.kind != &"jar": continue
+		var id := PropShapesKitchen.JAR_CONTENTS.find(p.holds)
+		if id < 0: continue
+		kinds[id] = true
+		var l: PropLooks.Look = p.look
+		var nameplate := _printed_products(l.mesh, preload("res://shaders/house/preserve.gdshader"))
+		var contents := _printed_products(l.fill, preload("res://shaders/house/grains.gdshader"))
+		expect((nameplate == [id] if id < 13 else nameplate.is_empty()) and contents == [id],
+				"%s has the correct label and filling" % p.holds)
+		if not expect(l.fill and l.fill.get_surface_count() == 1, "%s can spill separately" % p.holds): continue
+		var w := PropWalls.of(p.kind, p.options)
+		var scale: float = w.out[-1][1] / 0.132
+		var bounds := l.mesh.get_aabb()
+		var cylinder := l.shapes[0][0] as CylinderShape3D
+		expect(cylinder and absf(cylinder.height - l.box.size.y) < 0.0001 and
+				bounds.size.distance_to(Vector3(0.096, 0.153, 0.096) * scale) < 0.0004 and
+				absf(bounds.end.y - float(w.keep[-1][1])) < 0.0001, "%s keeps its walls, lid and contact" % p.holds)
+		var outer := 0.0
+		var high := 0.0
+		for v: Vector3 in l.fill.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			outer = maxf(outer, Vector2(v.x, v.z).length())
+			high = maxf(high, v.y)
+		expect(outer <= scale * 0.0455 and high < scale * 0.11,
+				"%s stays inside the glass (%.2f x %.2f mm)" % [p.holds, outer * 1000.0, high * 1000.0])
+	expect(kinds.size() == 15, "all fifteen types of jar fillings are present")
+
+
+func _check_sundries() -> void:
+	var styles := ["powder", "bulb", "polish", "sewing"]
+	var found := {}
+	for p in Props.all:
+		var style := str(p.options.get("sundry", ""))
+		if style.is_empty(): continue
+		var id := styles.find(style)
+		found[style] = true
+		var ink := _printed_products(p.look.mesh, preload("res://shaders/house/sundries.gdshader"))
+		expect(id >= 0 and ink == [id], "the %s has its own printed panel" % style)
+		var box: AABB = p.look.box
+		expect(box.size.distance_to(p.options.size) < 0.0005 and absf(box.position.y) < 0.0001,
+				"%s keeps its shelf clearance %s" % [style, box])
+		var plain: Dictionary = p.options.duplicate()
+		plain.erase("sundry")
+		var other := PropLooks.of(p.kind, plain)
+		expect(other.shapes[0][0].get_class() == p.look.shapes[0][0].get_class() and
+				_printed_products(other.mesh, preload("res://shaders/house/sundries.gdshader")).is_empty(),
+				"the %s keeps its collision type and other items stay unprinted" % style)
+	expect(found.size() == 4, "all four utility packages are present")
+
+
+func _check_instruments() -> void:
+	var clocks := 0
+	var devices := 0
+	for p in Props.all:
+		if p.kind not in [&"camera", &"metronome", &"alarm_clock"]: continue
+		var shape: Shape3D = p.look.shapes[0][0]
+		var marks := _printed_products(p.look.mesh, preload("res://shaders/house/precision.gdshader"))
+		marks.sort()
+		var box: AABB = p.look.box
+		if p.kind == &"camera":
+			expect(marks == [2, 3] and shape is BoxShape3D and box.size.distance_to(Vector3(0.134, 0.08, 0.075)) < 0.0005
+					and absf(box.position.y + 0.001) < 0.0001, "the camera keeps its lens, engravings and case size %s" % box)
+			devices += 1
+		elif p.kind == &"metronome":
+			expect(marks == [1] and shape is ConvexPolygonShape3D and box.size.distance_to(Vector3(0.113137, 0.222, 0.117171)) < 0.001
+					and absf(box.position.y) < 0.0001, "the scale fits inside the original metronome outline %s" % box)
+			devices += 1
+		else:
+			var size: Vector3 = p.options.get("size", Vector3(0.11, 0.115, 0.050879))
+			expect(marks == [0] and shape is BoxShape3D and box.size.distance_to(size) < 0.0005 and
+					absf(box.position.y - 0.0025 * p.look.fit.y) < 0.0001, "the travel case sits on both feet %s" % box)
+			var dial := PropShapesLiving.clock_frame(p.look.fit.y < 0.95, true)
+			var face := Basis.from_scale(p.look.fit) * dial.basis
+			expect(absf(face.x.length() - face.y.length()) < 0.0005, "the dial remains circular in the fitted case")
+			if World.args.has("ticking") and not p.has_node("Face"): ClockFace.on(p)
+			clocks += 1
+	expect(devices == 2 and clocks == 2, "both clocks, the camera and the metronome are present")
+
+
+func _check_clock_time() -> void:
+	var h := LivingClock.shown()
+	var angles := [TAU * fmod(h, 12.0) / 12.0, TAU * fmod(h, 1.0), TAU * fmod(h * 60.0, 1.0)]
+	for p in Props.all:
+		if p.kind != &"alarm_clock": continue
+		var movement := p.get_node_or_null("Face/Movement") as Node3D
+		if not expect(movement != null, "the alarm clock has a movement"): continue
+		for i in 3:
+			var hand := movement.get_child(i + 1) as Node3D
+			expect(hand and absf(angle_difference(hand.rotation.z, angles[i])) < 0.001, "%s shows the wall clock time" % hand.name)
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("cupjars"): _check_preserves()
+	if views.has("shelfstock"): _check_sundries()
+	if views.has("rangefinder") or World.args.has("ticking"): _check_instruments()
 	if views.has("aloe"): _check_leafy_plants()
 	if views.has("washkit"): _check_laundry_goods()
 	if views.has("remote"): _check_devices()
@@ -2388,8 +2583,11 @@ func _geometry() -> void:
 	for p in Props.all:
 		if p.kind not in [&"plant_pot", &"cereal_box", &"bottle", &"milk_carton",
 				&"soap", &"toothbrush_cup", &"toothbrush", &"shampoo", &"cotton_jar",
-				&"spray_bottle", &"detergent_bottle", &"brush", &"remote", &"controller", &"headphones"]: continue
-		var item := str(p.options.get("plant", p.kind))
+				&"spray_bottle", &"detergent_bottle", &"brush", &"remote", &"controller", &"headphones",
+				&"jar", &"box", &"tin_can", &"light_bulb_box", &"camera", &"alarm_clock", &"metronome"]: continue
+		var item := str(p.options.get("plant", p.options.get("sundry", p.kind)))
+		if p.kind == &"jar": item = "jar of " + str(p.holds)
+		if p.kind == &"alarm_clock" and p.options.has("size"): item = "alarm_clock bedside"
 		print("LOOSE %s at %s bounds %s fit %s" % [item, p.home.origin, p.look.box, p.look.fit])
 		if item in samples: continue
 		samples[item] = true
@@ -2560,6 +2758,7 @@ func go() -> void:
 		var tiles: Array[Image] = []
 		World.clock.set_time(float(h))
 		await World.light.settle()
+		if World.args.has("ticking"): _check_clock_time()
 		if views.has("firroom") and FirTree.now != null:
 			var hour := World.clock.hour
 			expect(World.light.is_on(&"fir") == (hour >= 16.3 and hour < 22.6), "the fir lights follow the winter clock")

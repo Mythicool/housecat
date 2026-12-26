@@ -73,17 +73,25 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 	k.tint = Color.WHITE
 	match kind:
 		&"binder": _binder(k, s, m)
-		&"box": _box_shape(k, s, m)
+		&"box":
+			if o.get("sundry") == "powder": _carton(k, s, false)
+			else: _box_shape(k, s, m)
 		&"storage_box": _storage_box(k, s, m)
 		&"parcel": _parcel(k, s, m)
-		&"light_bulb_box": _light_bulb_box(k, s, m)
+		&"light_bulb_box":
+			if o.get("sundry") == "bulb": _carton(k, s, true)
+			else: _light_bulb_box(k, s, m)
 		&"tape": _tape(k, s, m)
 		&"sticky_notes": _sticky_notes(k, s, m)
 		&"calculator": _calculator(k, s, m)
 		&"stapler": _stapler(k, s, m)
 		&"pen_cup": _pen_cup(k, s, m, clampi(int(o.get("count", 7)), 5, 7))
 		&"scissors_case": _scissors_case(k, s, m)
-		&"tin_can": _tin_can(k, s, m)
+		&"tin_can":
+			match o.get("sundry"):
+				"polish": _household_tin(k, s, false)
+				"sewing": _household_tin(k, s, true)
+				_: _tin_can(k, s, m)
 		&"coin": _coin(k, s, m)
 		&"bell": _bell(k, s, m)
 		&"detergent_bottle": _detergent_bottle(k, s, m)
@@ -233,6 +241,223 @@ static func _tin_can(k: Kit, s: Vector3, m: Material) -> void:
 		k.lathe([[0.47, y], [0.48, y + 0.012], [0.47, y + 0.024]], _at(s), metal, 0.0, 24)
 	k.lathe([[0.47, 0.30], [0.47, 0.70]], _at(s), m, 0.0, 24)
 	k.lathe([[0.37, 1], [0.38, 1]], _at(s), metal, 0.0, 24)
+
+## Shelf goods opt in explicitly. Titles are not part of the PropLooks cache key.
+## The print faces the room (+Z), from UV (0,0) at the top left.
+static func _sundries_print(k: Kit, s: Vector3, product: int) -> void:
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/sundries.gdshader")
+	ink.set_shader_parameter("product", product)
+	var was := k.shift
+	k.shift = false
+	k.tint = Color.WHITE
+	if product < 2:
+		k.sheet(1, 1, func(u: float, v: float) -> Vector3:
+			return Vector3((u - 0.5) * 0.972, 0.972 - v * 0.961, 0.495) * s,
+			Kit.HERE, ink)
+	else:
+		# Exactly twelve of the wall's 32 facets, just outside the lacquer.
+		var height := 0.555 if product == 2 else 0.58
+		k.sheet(12, 1, func(u: float, v: float) -> Vector3:
+			var a := (u - 0.5) * 0.75 * PI
+			return Vector3(0.470 * sin(a), 0.753 - height * v, 0.470 * cos(a)) * s,
+			Kit.HERE, ink)
+	k.shift = was
+
+
+static func _carton(k: Kit, s: Vector3, bulb: bool) -> void:
+	var paper := Mats.of("paper")
+	var dye := Color("324561") if bulb else Color("cf8746")
+	var ink := Color("ecbc69") if bulb else Color("204f40")
+	var edge := Color("b69e77")
+	var was := k.frame
+	# Slightly eased corner folds, with unprinted board showing under the flaps.
+	k.tint = dye
+	k.box(s * Vector3(0.986, 0.976, 0.986), Vector3.UP * s.y * 0.488,
+		paper, s.x * 0.006)
+	k.frame = was * _at(s)
+	k.tint = edge
+	k.box(Vector3(0.984, 0.006, 0.98), Vector3(0, 0.978, 0), paper, 0.002)
+	k.tint = dye.darkened(0.36)
+	k.box(Vector3(0.969, 0.004, 0.971), Vector3(0, 0.982, 0), paper, 0.001)
+	if bulb:
+		# A tucked lid. The thumb cut reveals the darker folded tab below it.
+		var flap := [Vector2(-0.492, -0.478), Vector2(-0.47, -0.494)]
+		for i in 11:
+			var a := i * PI / 10.0
+			flap.append(Vector2(-0.125 * cos(a), -0.494 + 0.117 * sin(a)))
+		flap.append_array([Vector2(0.47, -0.494), Vector2(0.492, -0.478),
+			Vector2(0.492, 0.489), Vector2(-0.492, 0.489)])
+		k.tint = dye
+		k.extrude(flap, 0.016, Kit.put(0, 0.992, 0, 0, -90), paper, 0.002)
+		k.tint = ink
+		k.box(Vector3(0.96, 0.0015, 0.024), Vector3(0, 1.0, -0.364), paper, 0)
+		# Small sun stamped on the lid, echoed on the side of the carton.
+		k.lathe([[0.099, 1.002], [0, 1.002]], Kit.HERE, paper, 0, 20)
+		for i in 12:
+			k.box(Vector3(0.021, 0.002, 0.067 if i % 2 else 0.116),
+				Kit.put(0, 1.001, 0, 30.0 * i) * Kit.put(0, 0, 0.194), paper, 0)
+	else:
+		# Two overlapping flaps, a shadow in the tear strip and its loose end.
+		k.tint = dye
+		k.box(Vector3(0.98, 0.009, 0.527), Vector3(0, 0.988, -0.228), paper, 0.003)
+		k.tint = dye.lightened(0.04)
+		k.box(Vector3(0.98, 0.012, 0.483), Vector3(0, 0.994, 0.25), paper, 0.003)
+		k.tint = ink
+		k.box(Vector3(0.965, 0.002, 0.088), Vector3(0, 1.0, 0.11), paper, 0)
+		k.tint = edge
+		for i in 20:
+			var x := (i - 9.5) * 0.045
+			for z: float in [0.052, 0.169]:
+				k.box(Vector3(0.028, 0.002, 0.007), Vector3(x, 1.0, z), paper, 0)
+		k.tint = Color("f0cb85")
+		var pull := Kit.put(0.393, 1.002, 0.11, 0, 0, 1.5) * Kit.put(0, 0, 0, 0, -90)
+		k.extrude([[-0.083, -0.043], [0.074, -0.043], [0.086, 0.0],
+			[0.074, 0.043], [-0.083, 0.043]], 0.004, pull, paper, 0.001)
+		k.tint = ink
+		for x: float in [-0.024, 0.016]:
+			k.extrude([[0.018, 0.026], [0.002, 0.026], [-0.021, 0],
+				[0.002, -0.026], [0.018, -0.026], [-0.005, 0]], 0.0014,
+				pull * Kit.put(x, 0, 0.0024), paper, 0)
+	# Fold witness and register rules around the three unillustrated faces.
+	for yaw: float in [-90.0, 90.0, 180.0]:
+		k.frame = was * _at(s) * Kit.put(0, 0, 0, yaw)
+		k.tint = ink
+		k.box(Vector3(0.974, 0.075, 0.003), Vector3(0, 0.082, 0.493), paper, 0)
+		k.box(Vector3(0.974, 0.009, 0.003), Vector3(0, 0.139, 0.493), paper, 0)
+		k.box(Vector3(0.974, 0.012, 0.003), Vector3(0, 0.915, 0.493), paper, 0)
+		if yaw != 180.0:
+			# Little line drawings on the side flaps, at a true aspect ratio.
+			var icon := Kit.put(0, 0.51 if bulb else 0.418, 0.4937)
+			icon.basis = icon.basis.scaled_local(Vector3(1, s.x / s.y, 0.32))
+			if bulb:
+				k.tube([Vector3(-0.096, -0.104, 0), Vector3(-0.155, 0.015, 0),
+					Vector3(-0.141, 0.165, 0), Vector3(0, 0.243, 0), Vector3(0.141, 0.165, 0),
+					Vector3(0.155, 0.015, 0), Vector3(0.096, -0.104, 0), Vector3(-0.096, -0.104, 0)],
+					0.01, icon, paper, true, 0, 4)
+				for i in 4:
+					k.box(Vector3(0.174 - i * 0.016, 0.023, 0.005),
+						icon * Kit.put(0, -0.145 - 0.032 * i, 0, 0, 0, 5), paper, 0)
+				for direction: float in [-1.0, 1.0]:
+					k.tube([Vector3(direction * 0.038, -0.106, 0),
+						Vector3(direction * 0.073, 0.066, 0), Vector3(0, 0.03, 0)],
+						0.006, icon, paper, false, 0, 4)
+			else:
+				k.tube([Vector3(-0.264, 0.124, 0), Vector3(-0.214, -0.131, 0),
+					Vector3(0.214, -0.131, 0), Vector3(0.264, 0.124, 0)],
+					0.013, icon, paper, false, 1, 4)
+				var wave := []
+				for i in 37:
+					wave.append(Vector3((i - 18) * 0.014, 0.038 + 0.019 * sin(i * PI / 6.0), 0))
+				k.tube(wave, 0.01, icon, paper, false, 0, 4)
+				for bubble: Vector3 in [Vector3(-0.057, 0.145, 0.056),
+					Vector3(0.051, 0.115, 0.029), Vector3(0.078, 0.217, 0.042)]:
+					k.lathe([[bubble.z, 0.006], [bubble.z - 0.012, 0.006]],
+						icon * Kit.put(bubble.x, bubble.y, 0, 0, 90), paper, 0, 12)
+		if yaw == 90.0 and not bulb:
+			# Perforated pour spout, its two folds and the half-round thumb tab.
+			k.tint = dye.darkened(0.27)
+			k.extrude([[-0.218, 0.83], [-0.146, 0.654], [0.146, 0.654], [0.218, 0.83]],
+				0.004, Kit.put(0, 0, 0.494), paper, 0.001)
+			k.tint = dye.lightened(0.075)
+			k.extrude([[-0.202, 0.823], [-0.135, 0.662], [0.135, 0.662], [0.202, 0.823]],
+				0.005, Kit.put(0, 0, 0.496), paper, 0.001)
+			k.tint = ink
+			k.extrude(Kit.round_rect(0.166, 0.054, 0.018, 3), 0.005,
+				Kit.put(0, 0.824, 0.499), paper, 0.001)
+			for i in 11:
+				k.box(Vector3(0.015, 0.006, 0.004), Vector3((i - 5) * 0.023, 0.679, 0.499), paper, 0)
+			k.tint = Color("f0cb85")
+			k.extrude([[-0.04, -0.012], [0, 0.005], [0.04, -0.012], [0.04, -0.004],
+				[0, 0.013], [-0.04, -0.004]], 0.002, Kit.put(0, 0.824, 0.5018), paper, 0)
+		elif yaw == 180.0:
+			# Barcode and narrow glue seam.
+			k.tint = Color("e6d7b1")
+			k.box(Vector3(0.604, 0.192, 0.004), Vector3(0, 0.344, 0.494), paper, 0)
+			k.tint = Color("243731")
+			for i in 22:
+				var w := 0.005 + 0.002 * ((i * i + 5 * i + 2) % 7)
+				var h := 0.133 if i % 10 < 2 else 0.111
+				k.box(Vector3(w, h, 0.002), Vector3((i - 10.5) * 0.024, 0.362, 0.496), paper, 0)
+			k.tint = dye.lightened(0.105)
+			k.box(Vector3(0.036, 0.952, 0.005), Vector3(-0.461, 0.489, 0.494), paper, 0.001)
+	k.frame = was
+	_sundries_print(k, s, 1 if bulb else 0)
+
+
+static func _household_tin(k: Kit, s: Vector3, sewing: bool) -> void:
+	var tin := Mats.of("brushed_metal")
+	var enamel := Mats.of("gloss")
+	var body := _at(s)
+	var paint := Color("205958") if sewing else Color("702e26")
+	var gold := Color("e9c386")
+	var rim := Color("dbc9a1") if sewing else Color("d5a979")
+	# Concave tinplate bottom and a rolled standing seam with a continuous foot.
+	k.tint = rim
+	k.lathe([[0, 0.034], [0.364, 0.034], [0.406, 0.02], [0.438, 0],
+		[0.484, 0], [0.50, 0.012], [0.50, 0.042], [0.482, 0.055], [0.455, 0.055]],
+		body, tin, 0, 32)
+	k.tint = paint
+	k.lathe([[0.463, 0.049], [0.475, 0.071], [0.467, 0.105],
+		[0.467, 0.79], [0.462, 0.807]], body, enamel, 0, 32)
+	k.tint = gold
+	k.lathe([[0.47, 0.13], [0.47, 0.143]], body, enamel, 0, 32)
+	k.lathe([[0.47, 0.771], [0.47, 0.781]], body, enamel, 0, 32)
+	# Vertical seam on the back of the tin. A dark joint separates the lid.
+	k.tint = paint.lightened(0.12)
+	_box(k, s, Vector3(0.026, 0.682, 0.014), Vector3(0, 0.447, -0.466), enamel)
+	k.tint = paint.darkened(0.62)
+	k.lathe([[0.461, 0.802], [0.472, 0.807], [0.473, 0.83]], body, enamel, 0, 32)
+	k.tint = rim
+	k.lathe([[0.466, 0.819], [0.492, 0.819], [0.50, 0.832], [0.50, 0.849],
+		[0.49, 0.861], [0.481, 0.861]], body, tin, 0, 32)
+	k.tint = paint.lightened(0.055)
+	k.lathe([[0.485, 0.858], [0.485, 0.948], [0.493, 0.963]], body, enamel, 0, 32)
+	k.tint = rim
+	k.lathe([[0.490, 0.955], [0.498, 0.976], [0.486, 0.996], [0.46, 1],
+		[0.426, 0.994], [0.402, 0.967]], body, tin, 0, 32)
+	k.tint = paint
+	k.lathe([[0.412, 0.97], [0.354, 0.964], [0, 0.964]], body, enamel, 0, 32)
+	k.tint = gold
+	k.lathe([[0.369, 0.968], [0.349, 0.967]], body, enamel, 0, 32)
+	# Different pressed motifs on the lids. Keep these below the rolled rim
+	# so the cans can still rest on either end.
+	var was := k.frame
+	k.frame = was * body
+	if sewing:
+		# Raised button and a ring of running stitches.
+		for i in 18:
+			k.box(Vector3(0.064, 0.005, 0.014),
+				Kit.put(0, 0.965, 0, i * 20.0) * Kit.put(0, 0, 0.291), enamel, 0)
+		k.lathe([[0.197, 0.963], [0.188, 0.977], [0.156, 0.978],
+			[0.144, 0.971], [0, 0.971]], Kit.HERE, enamel, 0, 20)
+		k.tint = paint.darkened(0.28)
+		for x: float in [-0.052, 0.052]:
+			for z: float in [-0.052, 0.052]:
+				k.lathe([[0.032, 0.973], [0, 0.973]], Vector3(x, 0, z), enamel, 0, 10)
+		k.tint = Color("f4e5bd")
+		for sign_x: float in [-1.0, 1.0]:
+			k.tube([Vector3(0.052 * sign_x, 0.97, -0.052), Vector3(0, 0.984 + 0.006 * sign_x, 0),
+				Vector3(-0.052 * sign_x, 0.97, 0.052)], 0.008, Kit.HERE, enamel, false, 0, 5)
+	else:
+		# Stamped glints and two concentric rules on a vintage polish tin.
+		k.lathe([[0.326, 0.966], [0.317, 0.966]], Kit.HERE, enamel, 0, 28)
+		for glint: Vector3 in [Vector3(-0.055, 0.014, 0.211), Vector3(0.128, -0.109, 0.083),
+			Vector3(0.142, 0.117, 0.058)]:
+			var outline := []
+			for i in 8:
+				var radius := glint.z * (1.0 if i % 2 == 0 else 0.305)
+				outline.append(Vector2.from_angle(PI * 0.25 * i) * radius)
+			k.extrude(outline, 0.008, Kit.put(glint.x, 0.967, glint.y, 0, -90), enamel, 0.002)
+		# Worn thumb purchase on each side of the lid.
+		k.tint = rim
+		for side: float in [-1.0, 1.0]:
+			for i in 7:
+				k.box(Vector3(0.012, 0.052, 0.018),
+					Kit.put(0, 0.903, 0, 90 * side + (i - 3) * 4.5) * Kit.put(0, 0, 0.483), tin, 0)
+	k.frame = was
+	_sundries_print(k, s, 3 if sewing else 2)
+
 
 static func _coin(k: Kit, s: Vector3, m: Material) -> void:
 	# A low-sided rim and shallow relief stay below the tiny-object triangle budget.

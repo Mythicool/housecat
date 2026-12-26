@@ -37,13 +37,13 @@ static func list() -> void:
 		put(&"button", Vector3(mark.x, P.TOP, mark.y), i * 27, {"size": Vector3(0.007, 0.003, 0.007), "color": buttons[i % buttons.size()]})
 	# Tall objects are at the rear; low jars and loose lids sit near the shelf edge.
 	put(&"detergent_bottle", Vector3(-0.81, P.SHELF, -4.85), 7, {"size": Vector3(0.12, 0.29, 0.10), "color": Color(0.70, 0.73, 0.50), "title": "washing liquid"})
-	put(&"box", Vector3(-0.60, P.SHELF, -4.85), -3, {"size": Vector3(0.16, 0.24, 0.16), "title": "washing powder", "color": Color(0.67, 0.45, 0.29)})
-	put(&"light_bulb_box", Vector3(-0.39, P.SHELF, -4.88), 3, {"size": Vector3(0.10, 0.15, 0.10), "title": "spare warm bulb"})
+	put(&"box", Vector3(-0.60, P.SHELF, -4.85), -3, {"size": Vector3(0.16, 0.24, 0.16), "sundry": "powder", "title": "washing powder", "color": Color(0.67, 0.45, 0.29)})
+	put(&"light_bulb_box", Vector3(-0.39, P.SHELF, -4.88), 3, {"size": Vector3(0.10, 0.15, 0.10), "sundry": "bulb", "title": "spare warm bulb"})
 	put(&"jar", Vector3(-0.21, P.SHELF, -4.79), 0, {"size": Vector3(0.095, 0.12, 0.095), "holds": "buttons", "title": "button jar"})
 	put(&"jar", Vector3(-0.05, P.SHELF, -4.88), 6, {"size": Vector3(0.09, 0.13, 0.09), "holds": "soda crystals"})
 	put(&"plant_pot", Vector3(0.20, P.SHELF, -4.84), -9, {"plant": "small succulent", "size": Vector3(0.10, 0.16, 0.10)})
-	put(&"tin_can", Vector3(0.055, P.SHELF, -4.77), 0, {"size": Vector3(0.07, 0.085, 0.07), "title": "old polish tin"})
-	put(&"tin_can", Vector3(-0.39, P.SHELF, -4.77), 13, {"size": Vector3(0.065, 0.075, 0.065), "title": "sewing tin"})
+	put(&"tin_can", Vector3(0.055, P.SHELF, -4.77), 0, {"size": Vector3(0.07, 0.085, 0.07), "sundry": "polish", "title": "old polish tin"})
+	put(&"tin_can", Vector3(-0.39, P.SHELF, -4.77), 13, {"size": Vector3(0.065, 0.075, 0.065), "sundry": "sewing", "title": "sewing tin"})
 	# A single sock has slipped behind the food sack, outside the west doorway.
 	put(&"sock", Vector3(-1.09, 0, -4.74), 4, {"size": Vector3(0.055, 0.012, 0.14), "color": Color(0.75, 0.71, 0.62)})
 

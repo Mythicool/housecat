@@ -56,14 +56,17 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			var w := PropWalls.of(kind, o)
 			var s: float = w.out[-1][1] / 0.132
 			var inside: String = o.get("holds", "")
-			var color: Color = FILLS.get(inside, Color(0.90, 0.88, 0.82))
-			if inside == "honey":
-				_honey(k, fill, s, not o.has("label"))
+			var id := JAR_CONTENTS.find(inside)
+			if id >= 0:
+				_preserve(k, fill, w, s, id)
 			else:
-				fill.lathe([[0.0, 0.0045 * s], [0.0440 * s, 0.0065 * s], [0.0445 * s, 0.088 * s], [0.0, 0.092 * s]], H, P.m(fill, &"cork" if inside in COARSE else &"plaster", color), 0.002, 28)
-			k.lathe(PropWalls.profile(w), H, "glass", 0.0015, 32)
-			k.lathe(w.keep, H, P.m(k, &"birch"), 0.002, 28)
-			if o.has("label"): P.label(k, StringName("label_" + o.label), 0.0484 * s, 0.040, Vector3(0, 0.036, 0), 140, 220)
+				if inside == "honey":
+					_honey(k, fill, s, not o.has("label"))
+				else:
+					fill.lathe([[0.0, 0.0045 * s], [0.0440 * s, 0.0065 * s], [0.0445 * s, 0.088 * s], [0.0, 0.092 * s]], H, P.m(fill, &"plaster", Color(0.90, 0.88, 0.82)), 0.002, 28)
+				k.lathe(PropWalls.profile(w), H, "glass", 0.0015, 32)
+				k.lathe(w.keep, H, P.m(k, &"birch"), 0.002, 28)
+				if o.has("label"): P.label(k, StringName("label_" + o.label), 0.0484 * s, 0.040, Vector3(0, 0.036, 0), 140, 220)
 		&"bottle": _bottle(k, PropWalls.of(kind, o), c)
 		&"vase":
 			var w := PropWalls.of(kind, o)
@@ -671,9 +674,262 @@ static func _cereal(fill: Kit, r: float) -> void:
 	fill.tint = Color.WHITE
 
 
-const FILLS := {"flour": Color(0.95, 0.93, 0.88), "sugar": Color(0.97, 0.97, 0.95), "rice": Color(0.93, 0.90, 0.80), "oats": Color(0.80, 0.68, 0.48), "pasta": Color(0.90, 0.72, 0.36), "coffee": Color(0.20, 0.11, 0.06), "tea": Color(0.24, 0.17, 0.09),
-	"honey": Color(0.75, 0.42, 0.06), "beans": Color(0.42, 0.13, 0.10), "lentils": Color(0.75, 0.38, 0.16), "nuts": Color(0.60, 0.40, 0.24), "corn": Color(0.93, 0.70, 0.18), "buttons": Color(0.55, 0.45, 0.50), "shells": Color(0.92, 0.84, 0.74)}
-const COARSE := ["oats", "pasta", "nuts", "beans", "lentils", "corn", "coffee", "tea", "buttons", "shells"]
+## Product order is shared by the paper labels and the grain material.
+const JAR_CONTENTS := ["flour", "sugar", "rice", "oats", "pasta", "coffee", "tea", "salt",
+	"beans", "lentils", "nuts", "corn", "soda crystals", "buttons", "shells"]
+const JAR_TINT := ["f0dfc1", "f5ede0", "ecdaba", "d7ae76", "ebb848", "693d28", "675631", "eee6d8",
+	"944730", "db803b", "ba804e", "e8a630", "d2e3e6", "a18a76", "e8cdb0"]
+
+
+## Work in mm inside the original shell. The glaze and paper belong to
+## the vessel. Everything on the other side of the glass uses fill alone.
+static func _preserve(k: Kit, fill: Kit, w: Dictionary, s: float, id: int) -> void:
+	var at := Transform3D(Basis.from_scale(Vector3.ONE * (0.001 * s)), Vector3.ZERO)
+	k.lathe(PropWalls.profile(w), Kit.HERE, "glass", 0.0015, 32)
+	k.lathe([[39.91, 126.0], [41.1, 126.8], [41.35, 128.7], [39.91, 129.6]], at, "glass", 0.0, 32)
+	_jar_lid(k, at, id)
+	if id <= 12:
+		var ink := ShaderMaterial.new()
+		ink.shader = preload("res://shaders/house/preserve.gdshader")
+		ink.set_shader_parameter(&"product", id)
+		# These angles land on the glass facets. The four larger jars
+		# on the open shelf are progressively rotated towards the right.
+		var pantry := id in [8, 9, 10, 11]
+		var yaw := 0.0 if id == 12 else PI
+		if pantry: yaw -= (id - 8) * PI / 16.0
+		var arc := 6 if pantry else 8
+		var height := 30.0 if pantry else (44.0 if id == 12 else 40.0)
+		var wrap := func(u: float, v: float) -> Vector3:
+			var a := yaw + (u - 0.5) * arc * PI / 16.0
+			# The paper sits proud of the facets, within the original box.
+			return Vector3(48.25 * sin(a), 55.0 + (0.5 - v) * height, clampf(48.25 * cos(a), -48.0, 48.0))
+		k._grid(arc * 2, 1, wrap, k.frame * at, ink, Vector2.ZERO, Vector2.ONE, false)
+	_jar_fill(fill, at, id)
+
+
+## Two turned rebates, one stained around the grip, the other a fine
+## dark pinstripe on the crown. The bearing and top match w.keep.
+static func _jar_lid(k: Kit, at: Transform3D, id: int) -> void:
+	var birch := P.m(k, &"birch")
+	var trim := Color(["486678", "ad653e", "6d8258", "c99343"][id % 4])
+	if id >= 12: trim = Color("5c8287") if id < 14 else Color("bd7761")
+	var start := (k._bufs[birch] as Kit.Buf).v.size() if k._bufs.has(birch) else 0
+	k.lathe([[0, 132], [43.75, 132], [45, 134], [45, 136.8], [44.46, 137.4],
+		[44.46, 139.25], [45, 139.85], [45, 149.3], [44.4, 150.9], [42, 153]], at, birch, 0.0, 28)
+	k.lathe([[42, 153], [37.4, 153], [36.75, 152.45], [36, 152.45], [35.35, 153], [0, 153]], at, birch, 0.0, 28)
+	var b: Kit.Buf = k._bufs[birch]
+	for i in range(start, b.v.size()):
+		var row := (i - start) / 29
+		if row in [4, 5]: b.c[i] = trim
+		elif row in [12, 13]: b.c[i] = Color("8c5c38")
+		if row >= 10:
+			var p := b.v[i]
+			b.uv[i] = Vector2(p.x, p.z) * 1.72 + Vector2(0.14 * id, 0.42)
+		else:
+			# Use the same physical grain scale on all jar sizes.
+			b.uv[i] = b.uv[i] * at.basis.x.length() * 1.72
+	k.tint = Color.WHITE
+
+
+## Each batch has a slightly different depth and slope. The same
+## height function seats the individual pieces against the grain bed.
+static func _mound(p: Vector2, id: int) -> float:
+	var plane := 82.0 + 4.0 * sin(1.7 * id) + p.dot(Vector2.from_angle(id * 2.13)) * 0.094
+	var wave := sin(0.117 * p.x - id) * cos(0.112 * p.y + id * 0.47)
+	return plane + 4.3 * (1.0 - p.length_squared() / 1936.0) + wave * (0.68 if id < 2 else 1.5)
+
+
+static func _jar_fill(fill: Kit, at: Transform3D, id: int) -> void:
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/house/grains.gdshader")
+	mat.set_shader_parameter(&"product", id)
+	var colour := Color(JAR_TINT[id])
+	# Leave space for a partial layer of real pieces under the glass.
+	var r: float = [44.1, 44.1, 43.05, 43.05, 40.9, 41.8, 42.8, 44.1,
+		41.5, 42.75, 40.8, 41.6, 42.25, 39.8, 39.65][id]
+	var shoulder := 0.65 + (44.1 - r) * 0.48
+	var crest := r - shoulder
+	fill.tint = colour
+	fill.lathe([[0, 4.4], [r - 0.4, 6.4], [r, 9], [r, 80 - shoulder], [crest, 82]], at, mat, 0.0, 24)
+	fill.tint = Color(colour, 0.75)
+	fill.lathe([[crest, 82], [r * 0.74, 84], [r * 0.4, 85.6], [0, 86.3]], at, mat, 0.0, 24)
+	# UVs run around the sides, then straight across the cut surface.
+	# Duplicate the crest ring at the UV break to keep the two separate.
+	var b: Kit.Buf = fill._bufs[mat]
+	var unit := at.basis.x.length()
+	for i in b.v.size():
+		var p := b.v[i] / unit
+		var xz := Vector2(p.x, p.z)
+		if p.y > 70.0:
+			var a := xz.angle()
+			var rim := (sin(7.0 * a + id) + cos(11.0 * a - id)) * 0.135 * (44.1 - r)
+			xz *= 1.0 + rim * xz.length() / (r * r)
+			p.x = xz.x
+			p.z = xz.y
+		if i >= 125:
+			p.y = _mound(xz, id)
+			var dx := _mound(xz + Vector2.RIGHT, id) - _mound(xz + Vector2.LEFT, id)
+			var dz := _mound(xz + Vector2.DOWN, id) - _mound(xz + Vector2.UP, id)
+			b.n[i] = Vector3(-dx, 2.0, -dz).normalized()
+			b.uv[i] = Vector2.ONE * 0.5 + xz / 88.0
+		else:
+			if p.y > 70.0: p.y += _mound(xz, id) - 82.0
+			b.uv[i] = Vector2((i % 25) / 24.0, clampf((p.y - 6.0) / (_mound(xz, id) - 6.0), 0.0, 1.0))
+		b.v[i] = p * unit
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4207 + id
+	if id >= 13:
+		_keepsakes(fill, at, mat, id, rng, r)
+	else:
+		_kernels(fill, at, mat, id, colour, rng, r)
+	fill.tint = Color.WHITE
+
+
+## At the wall, each piece turns against the packed grains at its own
+## angle. Keep the deep end of the tubes and the underside of the
+## kernels inside the pile. The slight lean is visible from the side.
+static func _kernels(fill: Kit, at: Transform3D, mat: Material, id: int, colour: Color,
+		rng: RandomNumberGenerator, r: float) -> void:
+	if id == 0: return
+	var size: Vector3 = [Vector3.ZERO, Vector3(1.5, 1.3, 1.2), Vector3(1.25, 1.5, 3.9),
+		Vector3(2.8, 1.4, 4.3), Vector3(3, 7.5, 3), Vector3(4.1, 2.9, 5.8),
+		Vector3(1.7, 2.5, 5.5), Vector3(1.2, 1.6, 1.6), Vector3(3.9, 3.5, 6.1),
+		Vector3(3.5, 1.5, 3.4), Vector3(5.6, 4.8, 7.9), Vector3(3.9, 3.1, 5.0),
+		Vector3(2.1, 3.6, 3.5)][id]
+	var count: int = [0, 14, 23, 21, 10, 20, 24, 13, 17, 26, 13, 19, 19][id]
+	var wall: int = [0, 0, 19, 22, 11, 16, 28, 0, 20, 25, 19, 21, 20][id]
+	var scatter := minf(42.0 - size[size.max_axis_index()], r - 3.0)
+	var b: Kit.Buf = fill._bufs[mat]
+	for i in count + wall:
+		var first := b.v.size()
+		var a := i * 2.39996 + rng.randf_range(-0.09, 0.09)
+		var here: Transform3D
+		if i < count:
+			var p := Vector2.from_angle(a) * sqrt((i + 0.43) / count) * scatter
+			var centre := _mound(p, id) - 0.20
+			here = at * Kit.put(p.x, centre, p.y, rng.randf() * 360, rng.randf_range(-16, 16), rng.randf_range(-9, 9))
+		else:
+			# Bias the relief towards the exposed side, above and below the print.
+			var yaw := 180.0 if id != 12 else 0.0
+			if id in [8, 9, 10, 11]: yaw -= (id - 8) * 11.25
+			var turn := rad_to_deg(wrapf(a, -PI, PI)) * 0.58
+			var h: float
+			if absf(turn) < 42.0:
+				h = rng.randf_range(16.5, 31.0) if i % 2 else rng.randf_range(74, 78)
+			else:
+				h = lerpf(16.5, 75.0, fposmod(i * 0.2762, 1.0))
+			var peak := _mound(Vector2.from_angle(PI * 0.5 - deg_to_rad(yaw + turn)) * r, id)
+			h = minf(h, peak - 3.75)
+			here = at * Kit.put(0, h, 0, yaw + turn) * Kit.put(0, 0, r - 0.15, 0, rng.randf_range(79, 101))
+			here *= Kit.put(0, 0, 0, rng.randf() * 360.0)
+		var grain := here * Transform3D(Basis.from_scale(size * rng.randf_range(0.82, 1.13)), Vector3.ZERO)
+		var hue := colour.darkened(rng.randf_range(0.0, 0.16)).lightened(rng.randf_range(0.0, 0.11))
+		fill.tint = Color(hue, 0.25)
+		if id == 4:
+			# Short tubes of pasta, showing the open end above the pile.
+			var tube := here * Kit.put(0, -0.9, 0, 0, rng.randf_range(55, 78))
+			fill.lathe([[3, -6.0], [3, 7.5], [1.86, 7.5]], tube, mat, 0.0, 7)
+			fill.tint = Color(hue.darkened(0.54), 0.25)
+			fill.lathe([[1.86, 7.5], [1.86, -5.0]], tube, mat, 0.0, 7)
+		elif id in [1, 7, 11, 12]:
+			fill.lathe([[0.95, -0.8], [1, 0.42], [0.66, 1], [0, 1]], grain, mat, 0.0, 4)
+		elif id == 6:
+			# Rolled, broken leaves.
+			fill.sheet(2, 2, func(u: float, v: float) -> Vector3:
+				return Vector3((u * 2.0 - 1.0) * (0.41 + sin(PI * v)), 0.53 * u + 0.39 * sin(PI * v) - v, 2.0 * v - 1.0),
+				grain, mat)
+		else:
+			fill.lathe([[1, -0.64], [0.86, 0.45], [0, 1]], grain, mat, 0.0, 6)
+			if id == 5 or id == 8:
+				# A dark crease in roasted coffee, an ivory eye on kidney beans.
+				fill.tint = Color(Color("382017") if id == 5 else Color("f5d597"), 0.25)
+				var length := 0.73 if id == 5 else 0.32
+				fill.sheet(1, 4, func(u: float, v: float) -> Vector3:
+					var z := length * (2.0 * v - 1.0)
+					var x := 0.12 * (u * 2.0 - 1.0) + 0.075 * sin(TAU * v)
+					return Vector3(x, 1.016 - maxf(absf(x) + absf(z) * 0.57735, absf(z) * 1.1547) * 0.6395, z),
+					grain, mat)
+		if i >= count: _under_glass(b, first, at.basis.x.length())
+
+
+## Move the whole piece inward to clear the narrowest facet of the
+## 44.5 mm inner wall. Its tilt and shading stay intact.
+static func _under_glass(b: Kit.Buf, first: int, unit: float) -> void:
+	var outer := 0.0
+	var centre := Vector2.ZERO
+	for i in range(first, b.v.size()):
+		var xz := Vector2(b.v[i].x, b.v[i].z)
+		outer = maxf(outer, xz.length_squared())
+		centre += xz
+	var inset := sqrt(outer) - 44.06 * unit
+	if inset <= 0.0: return
+	var shift := centre.normalized() * inset * 1.055
+	for i in range(first, b.v.size()):
+		b.v[i] -= Vector3(shift.x, 0, shift.y)
+
+
+## Keep a layer of real, overlapping pieces against the glass for parallax.
+## The gap at the back is filled by the same patterned bed as the top.
+static func _keepsakes(fill: Kit, at: Transform3D, mat: Material, id: int, rng: RandomNumberGenerator, r: float) -> void:
+	var buttons := id == 13
+	var count := 45 if buttons else 38
+	var top := 12 if buttons else 10
+	var b: Kit.Buf = fill._bufs[mat]
+	for i in count:
+		var first := b.v.size()
+		var turn := i * 137.508 + rng.randf_range(-4, 4)
+		var size := rng.randf_range(0.81, 1.11)
+		var place: Transform3D
+		if i < top:
+			var p := Vector2.from_angle(deg_to_rad(turn)) * sqrt((i + 0.5) / top) * 32.0
+			var lift := rng.randf_range(-0.35, 0.70) if buttons else 0.68
+			place = Kit.put(p.x, _mound(p, id) + lift, p.y, turn, rng.randf_range(-13, 13))
+		else:
+			var peak := _mound(Vector2.from_angle(PI * 0.5 - deg_to_rad(turn)) * r, id)
+			var t := fposmod(i * 0.2762 + rng.randf_range(-0.03, 0.03), 1.0)
+			var h := lerpf(18.8, peak - 2.5, t)
+			var d := r + rng.randf_range(0.37, 1.25)
+			place = Kit.put(0, h, 0, turn) * Kit.put(0, 0, d, 0, rng.randf_range(72, 108))
+		place = at * place * Kit.put(0, 0, 0, rng.randf() * 360.0)
+		if buttons:
+			var c := Color(["5c8287", "a06946", "e2c49c", "849883", "eddabb", "a34832"][rng.randi_range(0, 5)])
+			fill.tint = Color(c, 0.5)
+			_sewing_button(fill, place, mat, size)
+		else:
+			fill.tint = Color(Color("c08266").lerp(Color("fff0cf"), rng.randf()), 0.25)
+			_scallop(fill, place, mat, size)
+		_under_glass(b, first, at.basis.x.length())
+
+
+static func _sewing_button(fill: Kit, at: Transform3D, mat: Material, size: float) -> void:
+	var b: Kit.Buf = fill._bufs[mat]
+	var first := b.v.size()
+	var radius := size * 7.6
+	fill.lathe([[0, -2.0], [radius * 0.95, -2.0], [radius, 1.97], [radius * 0.77, 1.40], [0, 1.40]], at, mat, 0.0, 10)
+	# The printed holes face the same way as this particular button.
+	for i in range(first, b.uv.size()):
+		var ring := (i - first) / 11
+		var u := (i - first) % 11
+		var r: float = [0.0, 0.95, 1.0, 0.77, 0.0][ring]
+		b.uv[i] = Vector2.ONE * 0.5 + Vector2.from_angle(-TAU * u / 10.0) * (0.5 * r)
+
+
+static func _scallop(fill: Kit, at: Transform3D, mat: Material, size: float) -> void:
+	var b: Kit.Buf = fill._bufs[mat]
+	var first := b.v.size()
+	var fan := func(u: float, v: float) -> Vector3:
+		var rib := cos(TAU * 5 * u)
+		var a := (u - 0.5) * 1.96
+		var row := roundi(v * 3)
+		var r: float = [2.3, 8.2, 12.2 + 0.53 * rib, 11.7 + 0.53 * rib][row]
+		# Fold the fluted lip back into the heap at the sides and front.
+		var arch: float = [-2.4, 2.48 + 0.72 * rib, 0.57 + 0.46 * rib, -3.95][row]
+		arch = lerpf(arch, -3.95, pow(absf(u * 2 - 1), 5.0))
+		return Vector3(sin(a) * r, arch, cos(a) * r - 6.25) * size
+	fill.sheet(10, 3, fan, at, mat)
+	for i in range(first, b.v.size()):
+		var pale := (i - first) / 11 == 2 or (i - first) % 11 % 2 == 0
+		b.c[i] = fill.tint.lightened(0.22) if pale else fill.tint.darkened(0.08)
 
 
 static func _liquid(what: String) -> Material:
