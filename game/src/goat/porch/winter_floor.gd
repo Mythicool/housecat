@@ -23,11 +23,75 @@ static func make(root: Node3D, garden: Garden) -> void:
 			Vector2(10.67, 9.53), Vector2(10.72, 9.67), Vector2(10.81, 9.61)]:
 		k.frame = _rest(garden, p, rng.randf() * TAU)
 		_cone(k, m, garden, rng.randf_range(0.78, 1.13))
+	_under_berries(k, m, garden)
 	k.build(root, "Windfall")
 	k = Kit.new()
 	rng.seed = 2361
 	_feeder(k, m, garden, rng)
 	k.build(root, "SeedSpill", Kit.HERE, false)
+
+
+## Clumps shaken off the snow caps beside the doorstep. Leave gaps between
+## them and the berries that have rolled past the lowest sprays.
+static func _under_berries(k: Kit, m: Material, garden: Garden) -> void:
+	k.frame = Kit.HERE
+	k.tint = Color("e7ecf4")
+	for drift: Vector3 in [Vector3(-0.19, 6.68, 0.12), Vector3(0.12, 6.82, 0.093),
+			Vector3(0.39, 6.74, 0.14), Vector3(2.53, 6.68, 0.11), Vector3(2.88, 6.65, 0.16),
+			Vector3(3.28, 6.91, 0.13), Vector3(3.50, 7.015, 0.074), Vector3(3.87, 6.90, 0.105),
+			Vector3(4.01, 6.79, 0.082)]:
+		var p := Vector2(drift.x, drift.y)
+		var r := drift.z
+		var kick := sin(p.x * 13.0)
+		_powder(k, m, garden, p, r, 6)
+		_powder(k, m, garden, p + Vector2(0.69, 0.69 + 0.29 * kick) * r, 0.37 * r, 4)
+		_powder(k, m, garden, p + Vector2(-0.34 + 0.56 * kick, 0.99) * r, 0.17 * r, 4)
+	for p: Vector2 in [Vector2(-0.015, 6.97), Vector2(0.022, 6.95), Vector2(0.285, 6.936),
+			Vector2(2.63, 6.91), Vector2(3.48, 7.189), Vector2(3.70, 7.226)]:
+		k.frame = _rest(garden, p, 0.0)
+		_fruit(k, m, garden, Vector3.ZERO, p.x * 23.0)
+	k.frame = _rest(garden, Vector2(3.84, 7.122), 0.88)
+	var base := Vector3(-0.082, -0.002, 0.012)
+	var fork := Vector3(-0.008, 0.007, -0.006)
+	var tip := Vector3(0.066, 0.004, -0.005)
+	_nest(k, m, garden, base, tip, 0.014)
+	k.tint = Color("603122")
+	k.tube([base, fork, tip], [0.0036, 0.0024, 0.0008], Kit.HERE, m, false, 0, 5)
+	# A folded leaf still on the broken sprig.
+	k.tint = Color("516237")
+	k.sheet(4, 5, func(u: float, v: float) -> Vector3:
+		var w := (u - 0.5) * (0.001 + 0.032 * sin(PI * v))
+		var lift := 0.36 * absf(w) + 0.007 * sin(PI * v) - 0.008 * v
+		return fork + Vector3(-0.038 * v + w, lift, 0.054 * v + w * 0.7), Kit.HERE, m)
+	for i in 3:
+		var joint := fork.lerp(tip, 0.18 + 0.37 * i)
+		var end := joint + Vector3(0.013, 0.0, 0.024 if i == 1 else -0.022)
+		end.y = 0.004
+		k.tint = Color("71402a")
+		k.tube([joint, end], [0.0017, 0.0009], Kit.HERE, m, false, 0, 4)
+		_fruit(k, m, garden, Vector3(end.x, 0, end.z), 1.2 + 2.37 * i)
+
+
+static func _powder(k: Kit, m: Material, garden: Garden, centre: Vector2, r: float, steps: int) -> void:
+	k.sheet(steps, steps, func(u: float, v: float) -> Vector3:
+		var a := 2.0 * u - 1.0
+		var b := 2.0 * v - 1.0
+		var p := centre + Vector2(a + 0.17 * b, 0.83 * b) * r
+		var crest := 0.28 + 0.07 * sin(6.0 * a + centre.y * 13.0) + 0.05 * cos(8.0 * b + centre.x * 3.0)
+		var rise := r * crest * maxf(0.0, 1.0 - a * a - b * b)
+		return Vector3(p.x, garden.snow_level(p.x, p.y) + rise - 0.002, p.y), Kit.HERE, m)
+
+
+static func _fruit(k: Kit, m: Material, garden: Garden, p: Vector3, phase: float) -> void:
+	var r := 0.009 + 0.0014 * cos(phase)
+	var edge := Vector3.RIGHT * r * 2.25
+	_nest(k, m, garden, p - edge, p + edge, r * 2.18, 0.34)
+	var up := Vector3(cos(phase), 0.84, sin(phase)).normalized()
+	var pose := Transform3D(Basis(Quaternion(Vector3.UP, up)).scaled(Vector3.ONE * r), p + Vector3.UP * r * 0.44)
+	k.tint = Color("821428").lerp(Color("cc251b"), 0.48 + 0.43 * sin(phase))
+	k.lathe([[0, -0.96], [0.81, -0.58], [1, 0.04], [0.68, 0.74], [0.20, 0.91], [0, 0.76]], pose, m, 0.0, 8)
+	var buf: Kit.Buf = k._bufs[m]
+	for i in 9: buf.c[buf.c.size() - 1 - i] = Color("411922")
 
 
 ## A tangent to the triangulated crust. The low points of each object
@@ -42,7 +106,7 @@ static func _rest(garden: Garden, p: Vector2, angle: float) -> Transform3D:
 
 ## Snow rises a few millimetres against the underside of the litter. The
 ## shaded centre follows the crust itself even where the tangent changes.
-static func _nest(k: Kit, m: Material, garden: Garden, a: Vector3, b: Vector3, width: float) -> void:
+static func _nest(k: Kit, m: Material, garden: Garden, a: Vector3, b: Vector3, width: float, core := 0.10) -> void:
 	var along := (b - a) * 0.5
 	var across := Vector3.UP.cross(along).normalized() * width
 	var centre := (a + b) * 0.5
@@ -58,7 +122,7 @@ static func _nest(k: Kit, m: Material, garden: Garden, a: Vector3, b: Vector3, w
 		var rise := 0.0014 + 0.0015 * sin(PI * r) - 0.003 * smoothstep(0.71, 1.0, r)
 		buf.v[i].y = garden.snow_level(p.x, p.z) + rise
 		buf.n[i] = k.frame.basis.y
-		buf.c[i] = Color("8295ad").lerp(Color("e7ecf4"), smoothstep(0.10, 0.87, r))
+		buf.c[i] = Color("8295ad").lerp(Color("e7ecf4"), smoothstep(core, 0.87, r))
 
 
 static func _twig(k: Kit, m: Material, garden: Garden, bend: float) -> void:

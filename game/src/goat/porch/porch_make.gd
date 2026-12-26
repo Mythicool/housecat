@@ -87,7 +87,7 @@ static func rail(root: Node3D) -> void:
 			if i == posts and nr < 2: continue                      # the next side begins with this post
 			var p := a.lerp(b, i / float(posts))
 			var gate := (nr == 2 and i == posts) or (nr == 3 and i == 0)
-			_rail_post(k, Transform3D(turn, p), w, gate)
+			preload("res://src/goat/porch/rail_post.gd").make(k, Transform3D(turn, p), w, gate)
 			cushion(white, Vector3(0.087, 0.025, 0.100), Transform3D(turn, p + Vector3.UP * (top + 0.080)), s, p.x * 3.0 + p.z)
 			if i < posts:
 				var q := a.lerp(b, (i + 1.0) / posts)
@@ -106,39 +106,6 @@ static func rail(root: Node3D) -> void:
 	var bar := Kit.new()
 	bar.box(Vector3(0.034, Porch.RAIL - 0.20, 0.034), Vector3.ZERO, d, 0.004)
 	Kit.spread(root, "Bars", bar.mesh(), bars)
-
-
-## Folded cap over the end grain. Coach screws pass through square washers
-## on the garden face. The two ends at the ramp have longer tie plates.
-static func _rail_post(k: Kit, at: Transform3D, wood: Material, gate: bool) -> void:
-	var top := Porch.DECK + Porch.RAIL
-	var phase := at.origin.x * 8.5 + at.origin.z * 5.7
-	k.frame = at
-	k.tint = Color("d7d9da").lerp(Color.WHITE, 0.56 + 0.42 * sin(phase))
-	var grain: Kit.Buf = k._bufs[wood]
-	var first := grain.v.size()
-	k.shift = false
-	k.box(Vector3(0.092, Porch.RAIL + 0.366, 0.092), Vector3(0, Porch.DECK + (Porch.RAIL - 0.234) * 0.5, 0), wood, 0.005)
-	k.shift = true
-	# Centre one oak stave on the post, with a cooler damp foot.
-	for j in range(first, grain.v.size()):
-		grain.uv[j] += Vector2(fposmod(phase, 1.2), 0.05625)
-		if grain.v[j].y < Porch.DECK: grain.c[j] *= Color("a6aaae")
-	# Alpha selects iron in the opaque outdoor material. The cap fits
-	# inside the original post width, including on the opening side.
-	k.tint = Color("63666766")
-	k.box(Vector3(0.092, 0.015, 0.092), Vector3(0, top + 0.0725, 0), wood, 0.002)
-	for y: float in [top - 0.066, Porch.DECK + 0.13]:
-		var sign_y := -1.0 if y > 0.5 else 1.0
-		var reach := 0.060 if gate else 0.0
-		k.tint = Color("53535966")
-		k.box(Vector3(0.045, 0.045 + reach, 0.004), Vector3(0, y + sign_y * reach * 0.5, 0.047), wood, 0.0)
-		for i in (2 if gate else 1):
-			var bolt := Kit.put(0, y + sign_y * reach * i, 0.049, 0, 90)
-			k.tint = Color("918b8266")
-			k.lathe([[0.011, -0.001], [0.011, 0.004], [0.009, 0.006], [0, 0.006]], bolt, wood, 0.0, 6)
-	k.tint = Color.WHITE
-	k.frame = Kit.HERE
 
 
 ## A garden bench. In summer somebody reads here. at: the middle of its back, on the boards.
@@ -257,18 +224,121 @@ static func _shovel_grip(k: Kit, m: Material) -> void:
 ## A box tree in a clay pot, for the look of the thing.
 static func pot(root: Node3D, at: Vector3, r := 0.17) -> void:
 	var k := Kit.new()
-	k.frame = Transform3D(Basis(Vector3.UP, 0.6), at)
-	var clay := Garden.mat(&"", Color(0.50, 0.255, 0.165), 0.25)
-	k.lathe([[0.0, 0.0], [r * 0.68, 0.0], [r * 0.96, r * 1.55], [r * 1.10, r * 1.56], [r * 1.12, r * 1.86], [r * 1.00, r * 1.88], [r * 0.96, r * 1.70], [0.0, r * 1.66]], Kit.HERE, clay, 0.004, 28)
-	var leaf := Garden.mat(&"leaf", Color(0.42, 0.45, 0.30), 1.0, 2.0)
-	k.sheet(26, 16, func(u: float, v: float) -> Vector3:
-		var t := TAU * u
-		var q := PI * lerpf(0.0, 0.93, v)
-		var d := Vector3(sin(q) * cos(t), cos(q), -sin(q) * sin(t))
-		return d * r * 1.45 * (1.0 + 0.16 * bumps(d * 4.0) + 0.10 * bumps(d * 11.0)) + Vector3.UP * r * 3.05, Kit.HERE, leaf, Vector2(1.6, 0.8))
-	cushion(k, Vector3(r * 2.1, r * 0.55, r * 2.1), Kit.put(0, r * 4.20, 0), snow(), 2.0)
+	# Model in pot radii. The turned foot, deep collar and curled lip are
+	# part of one continuous profile, down to the soil on the inside.
+	k.frame = Transform3D(Basis(Vector3.UP, 0.6).scaled(Vector3.ONE * r), at)
+	k.shift = false
+	var clay := Garden.mat(&"", Color.WHITE, 0.08)
+	k.lathe([[0, 0], [0.63, 0], [0.67, 0.025], [0.685, 0.080], [0.68, 0.11],
+		[0.89, 1.14], [0.917, 1.27], [0.913, 1.30], [0.926, 1.33], [0.96, 1.49],
+		[1.05, 1.50], [1.085, 1.53], [1.10, 1.72], [1.087, 1.74], [1.11, 1.765],
+		[1.125, 1.80], [1.118, 1.84], [1.082, 1.875], [1.012, 1.884], [0.973, 1.86],
+		[0.96, 1.82], [0.925, 1.58]], Kit.HERE, clay, 0.0, 34)
+	var potter: Kit.Buf = k._bufs[clay]
+	for i in potter.v.size():
+		var p := potter.v[i] - at
+		var damp := 1.0 - smoothstep(0.36, 0.94, p.y / r + 0.23 * bumps(p * 19.0))
+		var salt := smoothstep(0.16, 0.67, bumps(p * 33.0)) * damp
+		var shade := Color("983f28").lerp(Color("c69772"), salt * 0.66)
+		# A narrow groove below the rolled rim stays in shade even when
+		# light bounces back from the snow at the foot of the pot.
+		var groove := 1.0 - smoothstep(0.0, 0.028, absf(p.y / r - 1.74))
+		shade = shade.darkened(0.28 * damp + 0.13 * bumps(p * 12.0) + 0.36 * groove)
+		shade.a = 0.28 # fired clay, with wheel marks at the actual height
+		potter.c[i] = shade
+		potter.uv[i].y = -p.y
+	k.tint = Color("402c21")
+	k.lathe([[0.96, 1.66], [0.83, 1.69], [0, 1.73]], Kit.HERE, clay, 0.0, 28)
+	k.tint = Color("614633")
+	k.lathe([[0.16, 1.67], [0.11, 1.83], [0.09, 2.22]], Kit.HERE, clay, 0.0, 10)
+	_boxwood(k, r)
 	k.build(root, "PotTree")
 	Kit.solid(root, Vector3(r * 2.1, r * 4.2, r * 2.1), at + Vector3.UP * r * 2.1, &"plant", null, World.L_WORLD).name = "PotSolid"
+
+
+static func _boxwood_skin(d: Vector3) -> Vector3:
+	var reach := 1.16 + 0.12 * bumps(d * 2.3) + 0.046 * bumps(d * 5.0)
+	return Vector3.UP * 3.13 + d * Vector3(1.03, 0.93, 1.0) * reach
+
+
+static func _boxwood(k: Kit, r: float) -> void:
+	var green := Garden.mat(&"", Color("325438"), 0.018, 1.0, true, Garden.Foliage.SHRUB)
+	k.tint = Color("bbcca3")
+	k.sheet(24, 14, func(u: float, v: float) -> Vector3:
+		var q := PI * v
+		return _boxwood_skin(Vector3(sin(q) * cos(TAU * u), cos(q), -sin(q) * sin(TAU * u))),
+		Kit.HERE, green, Vector2(2.0, 1.42))
+	var leaves: Kit.Buf = k._bufs[green]
+	for i in leaves.v.size(): leaves.uv[i].x -= 4.0 # the shaded inner leaves
+	for i in 25:
+		leaves.n[i] = Vector3.UP
+		leaves.n[i + 14 * 25] = Vector3.DOWN
+		leaves.t[i] = Vector4(1, 0, 0, 1)
+		leaves.t[i + 14 * 25] = Vector4(1, 0, 0, 1)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4509
+	# Stagger little fans of leaves around the crown, with the leading
+	# shoot between a pair of opposite leaves. The top is under snow.
+	const FANS := 164
+	for i in FANS:
+		var y := lerpf(-0.89, 0.83, i / float(FANS - 1))
+		var a := i * 2.39996 + rng.randf_range(-0.07, 0.07)
+		var d := Vector3(cos(a), 0, sin(a)) * sqrt(1.0 - y * y) + Vector3.UP * y
+		var base := k.frame * (_boxwood_skin(d) - d * 0.108)
+		var out := (k.frame.basis * d).normalized()
+		var axis := Vector3.DOWN.slide(out).normalized().rotated(out, rng.randf_range(-1.6, 1.6))
+		for j in [-1, 0, 1]:
+			var aim := axis.rotated(out, j * 1.28)
+			var along := (aim + out * rng.randf_range(0.74, 1.48)).normalized()
+			var shade := Color("a1bea6").lerp(Color("f5e7bc"), rng.randf())
+			_box_leaf(leaves, base, out, along, r * rng.randf_range(0.29, 0.39), shade)
+	_box_snow(k)
+
+
+## A blunt oval, curved over the midrib. The small end starts in the canopy.
+static func _box_leaf(b: Kit.Buf, base: Vector3, out: Vector3, along: Vector3, length: float, shade: Color) -> void:
+	var side := along.cross(out).normalized()
+	var up := side.cross(along)
+	var first := b.v.size()
+	const SHAPE := [Vector2(0.57, 0), Vector2.ZERO, Vector2(0.26, -0.67), Vector2(0.54, -1),
+		Vector2(0.80, -0.91), Vector2(0.95, -0.54), Vector2(1, 0), Vector2(0.95, 0.54),
+		Vector2(0.80, 0.91), Vector2(0.54, 1), Vector2(0.26, 0.67)]
+	for q: Vector2 in SHAPE:
+		var bow := 0.38 * q.x * (1.0 - q.x) - 0.062 * q.y * q.y
+		b.v.append(base + (along * q.x + side * (0.31 * q.y) + up * bow) * length)
+		b.uv.append(Vector2(0.5 + 0.5 * q.y, q.x))
+		b.c.append(shade.darkened(0.25 * (1.0 - q.x)))
+		var n := (up + side * (0.40 * q.y) + along * (0.76 * q.x - 0.38)).normalized()
+		var t := side.slide(n).normalized()
+		b.n.append(n)
+		b.t.append(Vector4(t.x, t.y, t.z, 1.0))
+	var rim := SHAPE.size() - 1
+	for i in rim: b.tri.append(Vector3(first, first + 1 + i, first + 1 + (i + 1) % rim))
+
+
+static func _box_snow(k: Kit) -> void:
+	var frost := Garden.mat(&"", Color.WHITE, 0.0)
+	k.tint = Color("e8eff8")
+	# A lobed mound follows the clipped top and folds under the outer leaves.
+	k.sheet(36, 9, func(u: float, v: float) -> Vector3:
+		var a := TAU * u
+		var rim := 0.93 + 0.19 * sin(3.0 * a) + 0.10 * cos(5.0 * a + 0.6) + 0.052 * sin(8.0 * a)
+		var q := rim * sin(1.74 * v)
+		var d := Vector3(sin(q) * cos(a), cos(q), -sin(q) * sin(a))
+		var depth := 0.29 + 0.058 * bumps(d * 3.8) - 0.46 * smoothstep(0.67, 1.0, v)
+		return _boxwood_skin(d) + d * depth, Kit.HERE, frost)
+	var cap: Kit.Buf = k._bufs[frost]
+	for i in 37:
+		cap.n[i] = Vector3.UP
+		cap.t[i] = Vector4(1, 0, 0, 1)
+		cap.c[i + 7 * 37] = Color("d0dce9")
+		cap.c[i + 8 * 37] = Color("aec1d6")
+	# A few scraps have lodged inside the lip on the exposed side.
+	k.sheet(14, 4, func(u: float, v: float) -> Vector3:
+		var a := 3.65 + 2.4 * u
+		var reach := lerpf(0.53 + 0.11 * sin(6.0 * a), 0.97, v)
+		var y := 1.64 + 0.18 * sin(PI * u) * sin(PI * 0.83 * v) * (1.0 + 0.25 * cos(8.0 * a))
+		return Vector3(reach * cos(a), y, -reach * sin(a)), Kit.HERE, frost)
 
 
 ## The lamp on the wall and the little lights on the rail: one lamp for World.light, "porch".

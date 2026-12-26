@@ -36,6 +36,7 @@ func go() -> void:
 			expect(absf(offset.x) < 0.20 and offset.z < -0.07 and offset.z > -0.28
 				and offset.y > 0.17 and offset.y < 0.55, "marks face the cat on the climbing tree (%s)" % offset)
 	expect(draws <= 20 and detail < 85000, "static yard detail fits budget (%d surfaces, %d tris)" % [draws, detail])
+	_planting()
 	# These pieces live outside BackGarden. Keep the little details on
 	# the existing materials, including each stripe on a shell or scarf.
 	for prop: MeshInstance3D in [garden.get_node(^"Feeder"), Porch.now.shovel.get_node(^"Looks"),
@@ -134,6 +135,48 @@ func _edges(hour: String) -> void:
 			burrow + Vector3.UP * 0.060, 38.0]], 2, 680, 15)
 	await _woodland(hour)
 	await _porch_details(hour)
+	await _threshold(hour)
+
+
+func _planting() -> void:
+	var shrubs := (garden.get_node(^"Bushes") as MultiMeshInstance3D).multimesh
+	var fruit := (garden.get_node(^"Winterberry") as MultiMeshInstance3D).multimesh
+	var matched := 0
+	for i in mini(shrubs.instance_count, fruit.instance_count):
+		var at := shrubs.get_instance_transform(i)
+		if (fruit.get_instance_transform(i).is_equal_approx(at)
+				and (at * shrubs.mesh.get_aabb()).position.y <= garden.snow_level(at.origin.x, at.origin.z)):
+			matched += 1
+	expect(matched == shrubs.instance_count and matched == fruit.instance_count and matched == 15,
+		"all %d shrubs rooted with their own berry sprays" % matched)
+	var porch := Porch.now
+	for row: Array in [["Bushes", shrubs.mesh, 1], ["Winterberry", fruit.mesh, 2],
+			["PotTree", porch.get_node(^"PotTree").mesh, 3], ["Rail", porch.get_node(^"Rail").mesh, 2]]:
+		var mesh := row[1] as ArrayMesh
+		var tris := 0
+		for surface in mesh.get_surface_count(): tris += mesh.surface_get_array_index_len(surface) / 3
+		expect(tris > 0 and mesh.get_surface_count() <= int(row[2]),
+			"%s (%d surfaces, %d tris)" % [row[0], mesh.get_surface_count(), tris])
+
+
+func _threshold(hour: String) -> void:
+	# Use the same eye line through both ends of the day. The shrub near
+	# the door has its own rotation and scale, shared by both plant layers.
+	var bushes := garden.get_node(^"Bushes") as MultiMeshInstance3D
+	var shrub := bushes.global_transform * bushes.multimesh.get_instance_transform(1)
+	var centre := shrub.origin
+	await sheet("garden_" + hour, [
+		[centre + Vector3(-0.76, 0.20, 1.47), centre + Vector3.UP * 0.31, 45.0],
+		[centre + Vector3(-0.11, 0.03, 0.79), centre + Vector3(0.02, 0.05, 0.43), 41.0],
+		[centre + Vector3(-0.05, 0.68, 0.89), centre + Vector3(-0.02, 0.49, 0.29), 38.0],
+		[Vector3(4.19, -0.18, 7.49), Vector3(3.77, garden.snow_level(3.77, 7.12), 7.12), 35.0],
+		[Vector3(0.91, 0.24, 6.39), Vector3(1.28, 0.01, 5.90), 38.0],
+		[Vector3(1.69, 0.16, 7.68), Vector3(1.39, -0.12, 6.42), 41.0]], 2, 680, 14)
+	await sheet("landing_" + hour, [
+		[Vector3(-5.69, 0.23, 6.45), Vector3(-6.18, 0.30, 5.62), 49.0],
+		[Vector3(-5.83, 0.28, 6.03), Vector3(-6.14, 0.28, 5.68), 40.0],
+		[Vector3(-1.97, 0.93, 6.52), Vector3(-2.35, 0.83, 6.84), 36.0],
+		[Vector3(-1.90, 0.16, 6.51), Vector3(-2.35, 0.15, 6.84), 43.0]], 2, 680, 14)
 
 
 func _porch_details(hour: String) -> void:

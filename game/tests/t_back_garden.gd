@@ -33,12 +33,11 @@ func go() -> void:
 		if World.args.has("detail-cost"): await _detail_cost()
 
 
-## Only the static art budget from t_yard_art changes. Pause time, weather
-## and actors on the same frame of the normal home view, without opening UI.
-## The paired timings isolate rendering. The live walk above still measures play.
+## Compare the static yard details in the home view and both layers of the
+## winterberry hedge up close. Freeze weather and actors for each comparison.
 func _detail_cost() -> void:
 	var yard := porch.get_node(^"BackGarden")
-	var pieces: Array[MeshInstance3D] = []
+	var pieces: Array[GeometryInstance3D] = []
 	for piece: String in ["WoodStore", "Doorstep", "Walkway", "WinterBorder", "Windfall",
 			"SeedSpill", "Tracks", "FeederIron", "BarkScars", "Woodline"]:
 		var node := yard.get_node_or_null(piece) as MeshInstance3D
@@ -46,25 +45,39 @@ func _detail_cost() -> void:
 			expect(false, piece + " visible before timing")
 			return
 		pieces.append(node)
+	var bushes: Array[GeometryInstance3D] = []
+	for layer: String in ["Bushes", "Winterberry"]:
+		var hedge := garden.get_node_or_null(layer) as MultiMeshInstance3D
+		if hedge == null or not hedge.is_visible_in_tree():
+			expect(false, layer + " visible before timing")
+			return
+		bushes.append(hedge)
 	var paused := get_tree().paused
 	var cap := Engine.max_fps
 	var speed := World.clock.speed
 	get_tree().paused = true
 	World.clock.speed = 0.0
 	Engine.max_fps = 0
-	print("  yard cost, frozen home view ", World.cam.global_position, " at ", World.clock.text(), ", snow ", garden.snowfall)
+	await _paired_cost("yard", pieces)
+	look(Vector3(-1.03, -0.035, 7.46), Vector3(0.18, -0.03, 6.3), 58.0)
+	await _paired_cost("hedge", bushes)
+	game_view()
+	Engine.max_fps = cap
+	World.clock.speed = speed
+	get_tree().paused = paused
+
+
+func _paired_cost(label: String, pieces: Array[GeometryInstance3D]) -> void:
+	print("  ", label, " cost, frozen view ", get_viewport().get_camera_3d().global_position, " at ", World.clock.text(), ", snow ", garden.snowfall)
 	var samples: Array[PackedFloat64Array] = []
 	for shown: bool in [true, false, false, true]:
 		for node in pieces: node.visible = shown
 		await wait(20) # let shadows, temporal filters and render counters settle
-		samples.append(await _sample_detail("shown" if shown else "hidden"))
-	Engine.max_fps = cap
-	World.clock.speed = speed
-	get_tree().paused = paused
+		samples.append(await _sample_detail(label + (" shown" if shown else " hidden")))
 	var delta := PackedFloat64Array()
 	for i in samples[0].size():
 		delta.append((samples[0][i] + samples[3][i] - samples[1][i] - samples[2][i]) * 0.5)
-	print("  yard cost shown minus hidden: %.3f ms/frame, gpu %.3f ms, render cpu %.3f ms, %.1f draws, %.0f triangles" % Array(delta))
+	print("  ", label, " cost shown minus hidden: %.3f ms/frame, gpu %.3f ms, render cpu %.3f ms, %.1f draws, %.0f triangles" % Array(delta))
 
 
 ## Bench.perf enabled viewport timings above. Average draw and triangle
@@ -86,7 +99,7 @@ func _sample_detail(label: String) -> PackedFloat64Array:
 		n += 1
 	var ms := (Time.get_ticks_usec() - start) / 1000.0
 	var means := PackedFloat64Array([ms / n, gpu / n, cpu / n, draws / n, tris / n])
-	print("  yard %s (%d frames): %.3f ms/frame, gpu %.3f ms, render cpu %.3f ms, %.1f draws, %.0f triangles" % ([label, n] + Array(means)))
+	print("  %s (%d frames): %.3f ms/frame, gpu %.3f ms, render cpu %.3f ms, %.1f draws, %.0f triangles" % ([label, n] + Array(means)))
 	return means
 
 

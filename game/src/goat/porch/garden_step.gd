@@ -47,8 +47,39 @@ static func _flags(k: Kit, stone: Material, mid: Vector3, wide: float, deep: flo
 	for j in count:
 		var pos := mid + Vector3.RIGHT * (span * (j + 0.5) - wide * 0.5)
 		k.tint = Color("96918a").lerp(Color("aca79e"), 0.5 + 0.45 * sin(j * 4.5 + step))
-		k.box(Vector3(span - 0.004, 0.044, deep), pos, stone, 0.005)
+		k.box(Vector3(span - 0.004, 0.038, deep), pos - Vector3.UP * 0.003, stone, 0.002)
+		_flag_face(k, stone, pos, span - 0.004, deep, mid.x, wide)
 	k.tint = Color.WHITE
+
+
+## A close row of samples at each edge rounds over the nose. The rest of
+## the stone stays within a millimetre of the original walking plane.
+static func _flag_axis(t: float, length: float) -> float:
+	if t == 0.0: return 0.001 - length * 0.5
+	if t == 1.0: return length * 0.5 - 0.001
+	return (t - 0.5) * (length - 0.017) / 0.8
+
+
+static func _flag_face(k: Kit, stone: Material, pos: Vector3, width: float, depth: float, centre: float, wide: float) -> void:
+	var buf: Kit.Buf = k._bufs[stone]
+	var first := buf.v.size()
+	k.sheet(10, 10, func(u: float, v: float) -> Vector3:
+		var p := Vector3(_flag_axis(u, width), 0.022, _flag_axis(v, depth))
+		var cleft := PorchMake.bumps((pos + p) * 19.0)
+		var edge := minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
+		if edge == 0.0: p.y -= 0.009
+		elif edge < 0.11: p.y -= 0.0016 + 0.0014 * cleft
+		else: p.y += 0.00065 * cleft
+		return p, pos, stone)
+	# Water spreads out from the two banks and follows the mortar joints.
+	for i in range(first, buf.v.size()):
+		var p := buf.v[i]
+		var mineral := PorchMake.bumps(p * 14.0)
+		var rim := minf(width * 0.5 - absf(p.x - pos.x), depth * 0.5 - absf(p.z - pos.z))
+		var wet := 1.0 - smoothstep(0.15, 0.35, wide * 0.5 - absf(p.x - centre) + mineral * 0.08)
+		var seam := 1.0 - smoothstep(0.0, 0.045, rim)
+		buf.c[i] = k.tint.darkened(0.18 * wet + 0.085 * seam + 0.055 * mineral)
+		buf.uv[i] = Vector2(p.x, p.z)
 
 
 ## A soft ridge with two round ends. Roll the snow out flat where it meets
@@ -75,7 +106,18 @@ static func _bank(k: Kit, snow: Material, corner: Vector3, side: float, step: in
 			for _j in 5:
 				var r := rng.randf_range(0.003, 0.011)
 				var at := corner + Vector3(-side * rng.randf_range(0.212, 0.258), -0.0006, z + rng.randf_range(-0.042, 0.042))
-				k.sphere(Vector3(r, r * 0.55, r * 1.24), at, snow, 6)
+				_slush(k, snow, at, r)
+
+
+## A flattened clump melts into the stone at its ragged edges.
+static func _slush(k: Kit, snow: Material, at: Vector3, r: float) -> void:
+	k.sheet(4, 4, func(u: float, v: float) -> Vector3:
+		var x := u * 2.0 - 1.0
+		var z := v * 2.0 - 1.0
+		var h := (1.0 - x * x) * (1.0 - z * z)
+		var lean := 0.26 * sin(at.z * 110.0 + x * 2.7)
+		return Vector3(1.25 * x + lean * z, 0.58 * h - 0.10, (1.45 + lean) * z) * r,
+		at, snow, Vector2(2.5, 3.0) * r)
 
 
 static func _mat(k: Kit, mat: Vector3) -> void:
@@ -91,6 +133,7 @@ static func _mat(k: Kit, mat: Vector3) -> void:
 	k.shift = false
 	k.tint = Color("dca45e")
 	k.slab(Vector3(0.866, 0.011, 0.496), 0.011, Vector3.UP * 0.0095, coir, 0.0025)
+	_pile(k, coir, mat)
 	k.tint = Color("384b40")
 	for side: float in [-1.0, 1.0]:
 		for band: Vector2 in [Vector2(0.222, 0.014), Vector2(0.202, 0.005)]:
@@ -103,6 +146,36 @@ static func _mat(k: Kit, mat: Vector3) -> void:
 		_pine(k, coir, side * 0.174, 0.11, 0.15)
 
 
+## The middle has been rubbed darker by wet boots. Keep the same texture
+## coordinates across the softer centre and the narrow rim of dry fibres.
+static func _pile(k: Kit, coir: Material, mat: Vector3) -> void:
+	var buf: Kit.Buf = k._bufs[coir]
+	var first := buf.v.size()
+	k.sheet(16, 10, func(u: float, v: float) -> Vector3:
+		return Vector3((u - 0.5) * 0.834, 0.01535, (v - 0.5) * 0.468), Kit.HERE, coir)
+	for i in range(first, buf.v.size()):
+		var q := buf.v[i] - mat
+		var uv := Vector2(q.x, q.z)
+		var fibre := PorchMake.bumps(Vector3(q.x * 15.0, 0.0, q.z * 6.0))
+		var dist := Vector2(q.x - q.z * 0.14, q.z * 1.28).length()
+		var wear := 1.0 - smoothstep(0.06, 0.25, dist + 0.038 * fibre)
+		buf.c[i] = k.tint.darkened(wear * (0.18 + 0.09 * fibre))
+		buf.uv[i] = uv
+	# A few loose handfuls of straw curl out over the front binding.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3922
+	for i in 40:
+		var x := rng.randf_range(-0.412, 0.412)
+		for j in 5:
+			k.tint = Color("876039").lerp(Color("f2c27b"), rng.randf())
+			var root := Vector3(x + 0.002 * j, 0.014, rng.randf_range(0.233, 0.242))
+			var bend := root + Vector3(rng.randf_range(-0.004, 0.004), rng.randf_range(0.002, 0.006), 0.006)
+			var end := Vector3(bend.x + rng.randf_range(-0.005, 0.005), rng.randf_range(0.010, 0.015), rng.randf_range(0.250, 0.258))
+			var w := Vector3.RIGHT * rng.randf_range(0.00055, 0.0011)
+			k.quad(root - w, root + w, bend + w, bend - w, coir)
+			k.quad(bend - w, bend + w, end + w * 0.3, end - w * 0.3, coir)
+
+
 static func _pine(k: Kit, coir: Material, x: float, base: float, h: float) -> void:
 	for j in 3:
 		var z := base - h * (1.0 - j * 0.28)
@@ -112,6 +185,6 @@ static func _pine(k: Kit, coir: Material, x: float, base: float, h: float) -> vo
 
 ## Reuse the exact UVs of the pile so that its relief runs through the ink.
 static func _ink(k: Kit, coir: Material, x: float, back: float, front: float, a: float, b: float) -> void:
-	const Y := 0.0155
+	const Y := 0.0159
 	k.quad(Vector3(x - a, Y, back), Vector3(x + a, Y, back),
 		Vector3(x + b, Y, front), Vector3(x - b, Y, front), coir, Vector2(x - a, back))
