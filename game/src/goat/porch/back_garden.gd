@@ -2,8 +2,6 @@ extends Node3D
 ## The snow beyond the porch. The mouse, the other cats and Smokey share the
 ## same stretched triangles as the view through the window.
 
-const RAMP_RUN := 1.18
-const RAMP_WIDTH := 0.81
 const HOUSE_EDGE := Plan.BOUNDS.end.x + Plan.OUTER
 
 var _garden: Garden
@@ -14,11 +12,15 @@ func _ready() -> void:
 	_garden = World.house.garden
 	_snow()
 	_boundary()
-	_doorstep()
-	_ramp()
-	_trails()
+	preload("res://src/goat/porch/garden_step.gd").make(self, _garden)
+	preload("res://src/goat/porch/garden_ramp.gd").make(self, _garden)
+	preload("res://src/goat/porch/garden_tracks.gd").make(self, _garden)
 	_trees()
 	_feeder()
+	preload("res://src/goat/porch/winter_border.gd").make(self, _garden)
+	preload("res://src/goat/porch/winter_floor.gd").make(self, _garden)
+	preload("res://src/goat/porch/wood_store.gd").make(self, _garden)
+	add_child(preload("res://src/goat/porch/feeder_guest.gd").new())
 
 
 func _snow() -> void:
@@ -52,8 +54,11 @@ func _boundary() -> void:
 	var fence := Garden.FENCE
 	var depth := fence.end.y - Porch.Z0
 	var k := Kit.new()
-	var wood := Garden.mat(&"oak", Color(0.67, 0.67, 0.66), 0.16)
-	var white := PorchMake.snow()
+	# Continue the existing fence around the corners with the same stock.
+	# Reuse its material and both meshes, including the sloping snow caps.
+	var wood := (_garden.get_node(^"Rails") as MeshInstance3D).mesh.surface_get_material(0)
+	var boards := []
+	var caps := []
 	# Close the two runs beside the house. The rear and side pickets already
 	# belong to Garden. Give all five stretches a stop above jumping height.
 	for x: float in [fence.position.x, fence.end.x]:
@@ -68,15 +73,26 @@ func _boundary() -> void:
 			var y := _garden.snow_level(left, Porch.Z0)
 			var rise := _garden.snow_level(right, Porch.Z0) - y
 			k.frame = Kit.put(left, y, Porch.Z0)
-			Garden._fence_bay(k, wood, right - left, rise)
+			Garden._fence_bay(k, wood, Vector2(right - left, rise).length(), rise)
 			var count := roundi((right - left) / Garden.PICKET_PITCH)
 			for j in range(1, count):
 				var offset := (right - left) * j / count
-				var base := _garden.snow_level(left + offset, Porch.Z0) - y
-				k.extrude([[-0.045, -0.07], [0.045, -0.07], [0.045, 0.98], [0.0, 1.06], [-0.045, 0.98]],
-					0.024, Vector3(offset, base, 0.012), wood, 0.002, true)
-				if j % 3 != 0:
-					k.sphere(Vector3(0.031, 0.019, 0.022), Vector3(offset, base + 1.052, 0.012), white, 8)
+				var base := _garden.snow_level(left + offset, Porch.Z0) - 0.065
+				var phase := (left + offset) * 15.3
+				var height := lerpf(y, y + rise, j / float(count)) + 1.04 + 0.012 * cos(phase)
+				var size := Vector3(1.0 + 0.035 * sin(phase), (height - base) / 1.10, 1.0)
+				var tilt := Basis(Vector3.BACK, 0.014 * sin(phase * 1.6))
+				var board := Transform3D(tilt.scaled_local(size), Vector3(left + offset, base, Porch.Z0 + 0.012))
+				boards.append(board)
+				var cover := 0.69 + 0.35 * sin(phase * 0.39) + 0.12 * cos(phase)
+				if cover > 0.44:
+					var pad := Basis.from_scale(Vector3(cover, cover, 0.76 + 0.30 * cover))
+					if sin(phase) > 0.0: pad = Basis(Vector3.UP, PI) * pad
+					caps.append(board * Transform3D(pad, Vector3.UP * 1.10))
+	var pickets := (_garden.get_node(^"Fence") as MultiMeshInstance3D).multimesh.mesh
+	var snow := (_garden.get_node(^"PicketSnow") as MultiMeshInstance3D).multimesh.mesh
+	Kit.spread(self, "SidePickets", pickets, boards)
+	Kit.spread(self, "SideCaps", snow, caps)
 	Kit.solid(self, Vector3(fence.size.x, 6, 0.12), Vector3(fence.get_center().x, 2, fence.end.y), &"wood", null, World.L_WORLD)
 	# Leave the sloping sill clear, including the runners of a box sled.
 	k.frame = Kit.HERE
@@ -88,111 +104,6 @@ func _boundary() -> void:
 		Kit.solid(self, footing, at, &"stone", null, World.L_WORLD).name = "Footing"
 		k.box(footing, at, brick, 0.004)
 	k.build(self, "SideFences")
-
-
-## The visitor path reaches the front door at floor level. Leave the centre
-## clear of snow and keep the raised stone lip outside the leaf's sweep.
-func _doorstep() -> void:
-	var door: Dictionary = Plan.OPENINGS[&"front"]
-	var x := (float(door.from) + float(door.to)) * 0.5
-	var stone := Garden.mat(&"brick", Color("ad9f98"), 0.03, 0.58)
-	var edge := Garden.mat(&"", Color("888682"), 0.0)
-	var snow := PorchMake.snow()
-	var k := Kit.new()
-	for i in 2:
-		var y := -0.006 - 0.18 * i
-		var wide := 1.46 + 0.18 * i
-		var deep := 1.17 + 0.34 * i
-		var mid := Vector3(x, y - 0.105, Porch.Z0 + deep * 0.5)
-		var size := Vector3(wide, 0.21, deep)
-		k.box(Vector3(wide, 0.17, deep), mid - Vector3.UP * 0.02, stone, 0.009)
-		k.box(Vector3(wide + 0.024, 0.044, deep + 0.012), mid + Vector3.UP * 0.083, edge, 0.006)
-		Kit.solid(self, size, mid, &"stone", null, World.L_WORLD)
-		for side: float in [-1.0, 1.0]:
-			var at := Kit.put(x + side * (wide * 0.5 - 0.082), y, Porch.Z0 + deep - 0.16)
-			PorchMake.cushion(k, Vector3(0.215, 0.064, 0.35), at, snow, side + i)
-	var mat := Vector3(x, 0.001, Porch.Z0 + 0.54)
-	var rubber := Garden.mat(&"", Color("383533"), 0.0)
-	var fibre := Garden.mat(&"oak", Color("c29666"), 0.0, 0.12)
-	k.box(Vector3(0.91, 0.014, 0.54), mat, rubber, 0.005)
-	for j in 28:
-		k.tint = Color.WHITE.lerp(Color("bd9664"), 0.35 + 0.22 * sin(7.0 * j))
-		k.box(Vector3(0.856, 0.009, 0.016), mat + Vector3(0, 0.011, (j - 13.5) * 0.017), fibre, 0.002)
-	k.build(self, "Doorstep")
-	Kit.solid(self, Vector3(0.91, 0.022, 0.54), mat + Vector3.UP * 0.004, &"carpet")
-	var nest := Uses.Nest.new()
-	nest.prompt = "Loaf on the doormat"
-	nest.spot = Transform3D(Basis(Vector3.UP, PI), mat + Vector3.UP * 0.015)
-	nest.put_on(self, mat + Vector3.UP * 0.05, 0.25)
-
-
-func _ramp() -> void:
-	var start := Vector3(Porch.X1 - 0.025, Porch.TREAD + 0.014, Porch.GATE)
-	var end := Vector3(Porch.X1 + RAMP_RUN, 0, Porch.GATE)
-	end.y = _garden.snow_level(end.x, end.z) - 0.015
-	var span := start.distance_to(end)
-	var basis := Basis(Vector3.BACK, atan2(end.y - start.y, end.x - start.x))
-	var mid := Transform3D(basis, (start + end) * 0.5)
-	# One plane underneath the planks keeps the paws from snagging in the gaps.
-	Kit.solid(self, Vector3(span, 0.05, RAMP_WIDTH), mid * Kit.put(0, -0.025, 0), &"wood", null, World.L_WORLD).name = "Ramp"
-	var k := Kit.new()
-	k.frame = mid
-	var oak := Garden.mat(&"oak", PorchMake.WOOD, 0.14)
-	var dark := Garden.mat(&"oak", PorchMake.DARK, 0.35)
-	var iron := Garden.mat(&"", Color("494746"), 0.03)
-	var snow := PorchMake.snow()
-	for side: float in [-1.0, 1.0]:
-		k.box(Vector3(span, 0.112, 0.064), Vector3(0, -0.085, side * 0.30), dark, 0.005)
-		k.box(Vector3(span, 0.084, 0.045), Vector3(0, -0.003, side * 0.39), dark, 0.005)
-		PorchMake.cushion(k, Vector3(span, 0.042, 0.066), Kit.put(0, 0.039, side * 0.39), snow, side)
-	for i in 10:
-		var x := span * ((i + 0.5) / 10.0 - 0.5)
-		k.tint = Color.WHITE.lerp(Color("d7cdba"), 0.5 + 0.5 * sin(i * 24.0))
-		k.box(Vector3(span * 0.10 - 0.005, 0.038, 0.74), Vector3(x, -0.019, 0), oak, 0.003)
-		k.tint = Color.WHITE
-		for side: float in [-1.0, 1.0]:
-			k.sphere(Vector3(0.006, 0.002, 0.006), Vector3(x, 0, side * 0.30), iron, 8)
-			var lip := 0.085 + sin(i * 1.4 + side) * 0.042
-			PorchMake.cushion(k, Vector3(span * 0.104, 0.037, lip), Kit.put(x, 0, side * (0.371 - lip * 0.5)), snow, x)
-		# Damp paw marks from a quick visit up the path.
-		var z := -0.13 + 0.07 * sin(i * 0.56)
-		k.tint = Color("746b62")
-		for side: float in [-1.0, 1.0]:
-			k.sphere(Vector3(0.014, 0.001, 0.007), Vector3(x + 0.01, 0.001, z + side * 0.018), oak, 8)
-			k.sphere(Vector3(0.009, 0.001, 0.006), Vector3(x - 0.014, 0.001, z + side * 0.008), oak, 8)
-	k.build(self, "Walkway")
-
-
-## The mouse runs for the feeder. Heavier tracks lead off across the lawn.
-## Use a single batch for both trails. Keep prints off the porch and bushes.
-func _trails() -> void:
-	var k := Kit.new()
-	var ice := Garden.mat(&"", Color("93a2b2"), 0.0)
-	for trail in 2:
-		var last := Vector3(-1.06, 0, Porch.GATE)
-		for i in range(1, 25):
-			var t := i / 24.0
-			var p := Vector3(-1.06 - 0.55 * t + 0.16 * sin(PI * t), 0, Porch.GATE + 3.34 * t)
-			if trail == 1:
-				p = Vector3(-1.06 + 5.5 * t, 0, Porch.GATE + 2.94 * sin(t * 1.48))
-				p.z += 0.042 if i % 2 == 0 else -0.042
-			p.y = _garden.snow_level(p.x, p.z)
-			var d := p - last
-			var x := _garden.snow_level(p.x - 0.03, p.z) - _garden.snow_level(p.x + 0.03, p.z)
-			var z := _garden.snow_level(p.x, p.z - 0.03) - _garden.snow_level(p.x, p.z + 0.03)
-			var up := Vector3(x, 0.06, z).normalized()
-			k.frame = Transform3D(Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, atan2(-d.x, -d.z)), p)
-			k.tint = Color.WHITE.lerp(Color("bdc4d0"), 0.5 + 0.5 * sin(i * 5.3))
-			if trail == 0:
-				for side: float in [-1.0, 1.0]:
-					k.sphere(Vector3(0.008, 0.003, 0.016), Vector3(0.021 * side, -0.001, -0.022), ice, 8)
-					k.sphere(Vector3(0.006, 0.003, 0.008), Vector3(0.010 * side, -0.001, side * 0.012 + 0.021), ice, 8)
-			else:
-				k.sphere(Vector3(0.019, 0.004, 0.015), Vector3(0, -0.001, 0.008), ice, 8)
-				for toe: float in [-1.5, -0.5, 0.5, 1.5]:
-					k.sphere(Vector3(0.006, 0.003, 0.009), Vector3(toe * 0.014, -0.001, absf(toe) * 0.010 - 0.028), ice, 8)
-			last = p
-	k.build(self, "Tracks", Kit.HERE, false)
 
 
 func _trees() -> void:

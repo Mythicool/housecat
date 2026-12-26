@@ -1,0 +1,93 @@
+extends Bench
+## Static scenery and the robin's whole trip from the feeder. --pictures adds
+## fixed views for small shapes that disappear in the normal walk-through.
+
+var garden: Garden
+var yard: Node3D
+
+
+func go() -> void:
+	World.set_state(&"playing")
+	World.clock.set_time(10.0)
+	if not expect(Porch.now != null and World.cat != null, "porch and cat loaded"): return
+	garden = World.house.garden
+	yard = Porch.now.get_node(^"BackGarden")
+	_stand(0.82, 11.2)
+	await _ticks(6)
+	var draws := 0
+	var detail := 0
+	for piece: String in ["WoodStore", "Doorstep", "Walkway", "WinterBorder", "Windfall", "SeedSpill", "Tracks"]:
+		var node := yard.get_node_or_null(piece) as MeshInstance3D
+		if not expect(node != null and node.mesh != null, piece + " has a mesh"): continue
+		var mesh := node.mesh as ArrayMesh
+		var tris := 0
+		draws += mesh.get_surface_count()
+		for i in mesh.get_surface_count():
+			tris += mesh.surface_get_array_index_len(i) / 3
+		detail += tris
+		print("  ", piece, " ", tris, " tris, ", mesh.get_surface_count(), " surfaces")
+	expect(draws <= 20 and detail < 85000, "static yard detail fits budget (%d surfaces, %d tris)" % [draws, detail])
+	var boards := (yard.get_node(^"SidePickets") as MultiMeshInstance3D).multimesh
+	var caps := (yard.get_node(^"SideCaps") as MultiMeshInstance3D).multimesh
+	expect(boards.mesh == (garden.get_node(^"Fence") as MultiMeshInstance3D).multimesh.mesh, "side wings share the rear fence timber")
+	expect(caps.instance_count > 0 and caps.instance_count < boards.instance_count, "snow stays on some pickets")
+	var rack := yard.get_node(^"WoodStore") as MeshInstance3D
+	var top := World.ray(rack.position + Vector3.UP * 1.65, rack.position)
+	expect(not top.is_empty() and top.collider.name == &"StoreRoof" and World.surface(top.collider) == &"snow", "paws can land on the wood store")
+	for x: float in [10.4, 11.45, 12.4]:
+		var path := World.ray(Vector3(x, 0.1, 6.52), Vector3(x, -1.0, 6.52))
+		expect(not path.is_empty() and path.collider.name == &"Crust", "clear snow in front of the wood at %.2f" % x)
+	var bird := yard.get_node(^"FeederGuest") as Node3D
+	var rail := bird.position
+	expect(bird.visible and absf(rail.y - Garden.height(Garden.FEEDER.x, Garden.FEEDER.z) - 1.435) < 0.003, "bird stands on the landing rail")
+	if World.args.has("pictures"): await _morning()
+	_stand(-1.12, 9.15)
+	await _ticks(44)
+	expect(bird.position.y > rail.y + 0.8, "bird clears the eaves in flight")
+	if World.args.has("pictures"):
+		look(bird.position + Vector3(0.43, 0.04, 0.37), bird.position + Vector3(0, 0.06, 0.16), 30)
+		await snap("flight")
+	await _ticks(60)
+	expect(absf(bird.position.z - Garden.FENCE.end.y) < 0.02, "bird takes refuge on the pickets")
+	if World.args.has("pictures"):
+		look(bird.position + Vector3(0.30, 0.075, -0.20), bird.position + Vector3.UP * 0.05, 28)
+		await wait(10)
+		await snap("perch")
+	_stand(-0.72, 11.03)
+	await _ticks(236)
+	expect(bird.position.distance_to(rail) < 0.09, "bird comes back to the feeder after the cat leaves")
+	World.clock.set_time(19.0)
+	await _ticks(12)
+	expect(not bird.visible, "no bird left out after dark")
+	if World.args.has("pictures"):
+		await sheet("evening", [
+			[Vector3(-1.01, 0.06, 11.3), Vector3(-2.95, 0.4, 6.3), 62.0],
+			[Vector3(9.75, -0.03, 7.35), Vector3(11.4, 0.18, 5.98), 47.0],
+			[Vector3(0.47, 0.05, 7.65), Vector3(1.36, 0.33, 5.70), 58.0],
+			[Vector3(-3.23, 0.03, 14.02), Vector3(-3.85, 0.06, 14.92), 57.0]], 2, 640, 18)
+
+
+func _stand(x: float, z: float) -> void:
+	World.cat.teleport(Vector3(x, garden.snow_level(x, z) + 0.012, z), 0.0)
+
+
+func _ticks(n: int) -> void:
+	for i in n: await get_tree().physics_frame
+
+
+func _morning() -> void:
+	var wood := yard.get_node(^"WoodStore").position as Vector3
+	await sheet("details", [
+		[Vector3(0.99, 0.38, 6.65), Vector3(1.40, 0.00, 5.86), 41.0],
+		[Vector3(-1.06, 0.04, 6.61), Vector3(-1.68, -0.22, 6.27), 49.0],
+		[Vector3(-1.15, -0.05, 6.27), Vector3(-0.78, -0.34, 7.0), 55.0],
+		[Vector3(0.08, -0.16, 7.48), Vector3(0.08, -0.35, 7.25), 39.0],
+		[wood + Vector3(-1.42, 0.30, 1.82), wood + Vector3(0, 0.61, 0), 48.0],
+		[wood + Vector3(0.02, 0.46, 0.82), wood + Vector3(0.34, 0.52, 0.2), 42.0]], 2, 650, 12)
+	await sheet("nature", [
+		[Vector3(-1.46, 1.055, 8.75), Vector3(-1.82, 1.00, 8.78), 25.0],
+		[Vector3(-1.55, -0.21, 9.48), Vector3(-1.75, -0.50, 8.91), 44.0],
+		[Vector3(1.74, -0.19, 11.17), Vector3(1.92, -0.52, 11.46), 39.0],
+		[Vector3(10.42, -0.105, 9.89), Vector3(10.73, -0.275, 9.60), 35.0],
+		[Vector3(-3.30, -0.07, 14.15), Vector3(-3.84, -0.02, 14.96), 56.0],
+		[Vector3(-0.42, -0.02, 11.54), Vector3(-4.0, 0.1, 14.7), 54.0]], 2, 650, 12)
