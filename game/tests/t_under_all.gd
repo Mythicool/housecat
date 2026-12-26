@@ -78,8 +78,8 @@ func _bites() -> void:
 
 
 func _look() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))          # a fresh folder on the second computer has none
 	await load_place()
-	World.set_state(&"playing")
 	await under.enter(&"sofa")
 	game_view()
 	await wait(6)
