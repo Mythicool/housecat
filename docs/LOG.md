@@ -1,5 +1,13 @@
 # Diary (newest first)
 
+## 2026-12-26, Yard art · Beneath the firs
+
+**Saved.** `3eb08be` rounds the edges of the cut in the porch snow. Snow gathers on smaller sprays of needles, which shade the lawn beneath the two firs. Five cones have overlapping scales and a scatter of fallen needles. Each log in the wood store shows its own pattern of growth rings. [Compare twelve views](../shots/yard37/index.html).
+
+**Review.** The first pictures showed a white column from one branch to the lawn and spikes in the snow at the gate. The second pass exposed the lower needles and rounded the lip along the trail. Snow in the shade of each fir darkened by 8 to 16 levels out of 255. The foreground changed by fewer than two. [Snow in the shade](../shots/yard37/shade.txt). Scanned 574 scripts and checked all 24 before and after pairs at desktop and phone widths.
+
+**Checks.** [351 passed](../shots/yard37/verification.txt) in a copy of `0407dc1` with the yard changes. The 1440p test looking home measured 51 fps against 49 before. The headless hunt and snow play logged dummy mesh errors. Both passed with the full renderer. The separate porch groups covered Robin’s reaction. The longer combined order from round eleven remains unverified here. Audio shutdown, lost box and replay warnings remain.
+
 ## 2026-12-26, the lead, 03:45: small repairs, a review, and the plan of round five
 - **Sound:** loops that were asked for while the sounds are still being made (clock, fire) are all heard now, before only the first one was (`bd0d273`, 17 of 17 checks).
 - **Things on shelves:** thirteen small figures with shapes of their own, wooden ones fall and do not break, labels stay white on coloured things, rings on the folders, hinges on the headphones (`d753752`).

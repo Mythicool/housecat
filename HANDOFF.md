@@ -55,6 +55,18 @@ bash tools/export.sh && LIMIT=240 bash tools/play_build.sh                      
 
 Below: the notes of the user's Codex chats (yard, interiors, outdoor play, the look of the cat). Each of them keeps its own section.
 
+# Housecat winter yard, round twelve, 2026-12-26
+
+**Continue until stopped.** Check this thread, recent yard notes, local edits, last renders and the shared Godot queue before the next round. Assign six distinct fresh agents, one per task, in batches. One coordinator tests the combined changes. All assets stay procedural and local. No sharing, pushes or deployments.
+
+**Saved.** Local `3eb08be`. Short clumps of snow settle into layered needles on the two firs. Each tree casts soft shade on the ground below its lowest branches. Cones have curved overlapping scales with loose needles beside them. The cut ends of firewood have irregular growth rings, hairline cracks and paler outer wood. The porch snow settles along the lip of the path without changing the simulation. [Compare the route in daylight and at dusk](shots/yard37/index.html). The first pictures showed a white column from one branch to the lawn and spikes in the snow at the gate. The second pass exposed the lower needles and rounded the lip along the trail. Snow in the shade of each fir darkened by 8 to 16 levels out of 255. The foreground changed by fewer than two.
+
+**Checks.** [351 passed](shots/yard37/verification.txt) covering boot, art, porch, snow play, visibility, mouse hunt, rivals and the route out and back. Tested a copy of `0407dc1` with the nine yard files to keep concurrent work on the cat, props, rooms and lighting separate. Scanned 574 scripts and checked all 24 before and after pairs at desktop and phone widths. [Shade measurements](shots/yard37/shade.txt). The headless hunt and snow play logged dummy mesh errors. Both passed with the full renderer. The separate porch groups covered Robin’s reaction. The longer combined order from round eleven remains unverified here. Audio shutdown, lost box and replay warnings remain.
+
+**Costs.** The Radeon RX 6800 XT reported by Godot measured 51 fps looking home at 2560×1440 against 49 before. The target is 60. The nine timing views in `t_back_garden --pictures --measure --detail-cost` use `QUIET=1`. Firewood measures the whole shed from a paw’s length away. Fir shade stays on the ground throughout. Small static meshes used 84,460 triangles on 20 surfaces. The 17 firs used 146,476. The close views measured 0.64 ms GPU for the firs, 0.61 for the wood store and 1.06 for the porch snow and ramp. The first revision ran at 38 fps with more geometry visible. Single samples can vary with load.
+
+**Next.** Use `shots/yard38`. Compare `review/garden_morning.jpg`, `landing_morning.jpg`, `home.jpg` and `crossing.jpg` in `shots/yard37`. From the ramp the bush beside the brick steps has a solid white cap and rows of large flat pointed leaves. Look at the berry stems and the regular leaves on the potted tree too. At dusk a cone face still reads very dark, and the closest snow rim has a few straight stretches. Reuse the latest queue tools. Prioritize the playing camera. Check both hours, rendering cost, routes and animal behaviour. Keep other sessions’ edits intact.
+
 # Housecat winter yard, round eleven, 2026-12-26
 
 **Continue until stopped.** Check this thread, recent yard notes, local edits, last renders and the shared Godot queue before the next round. Assign six distinct fresh agents, one per task, in batches. One coordinator tests the combined changes. All assets stay procedural and local. No sharing, pushes or deployments.

@@ -5,7 +5,7 @@ State: `open`, `running`, `done`, `again` (done, but needs another round). One s
 | Id | Task | Folders | Needs | State |
 |---|---|---|---|---|
 | Yard | Explore the winter garden through the porch, leave tracks, scratch trees and rest on the mat | `src/goat/porch`, `src/house/garden.gd`, `src/props/prints.gd`, `tests/t_back_garden.gd` | H6 | done, 27 garden and 33 porch checks |
-| Yard art | Refine the winter garden from paw height, including bird flight, cut timber, trails and winter planting | `src/goat/porch`, `src/goat/hunt/mouse_run.gd`, `shaders/goat`, `src/house/visible_rooms.gd`, `tests/t_yard_*.gd` | Yard | again, round eleven `0407dc1` passed 350 checks. See `shots/yard36/index.html`. Check the angular edges at the bend by the gate and the snow on lower fir branches. |
+| Yard art | Refine the winter garden from paw height, including bird flight, cut timber, trails and winter planting | `src/goat/porch`, `src/goat/hunt/mouse_run.gd`, `shaders/goat`, `src/house/visible_rooms.gd`, `tests/t_yard_*.gd` | Yard | again, round twelve `3eb08be` passed 351 checks. See `shots/yard37/index.html`. Check the pointed leaves, snow cap and berries on the shrub by the brick steps and the potted tree on the porch. |
 | Hunt | Stalk, pounce on and release field mice | `src/goat/hunt`, `tests/t_garden_hunt.gd` | Yard | done, 27 rendered checks |
 | Duel | Challenge the neighbourhood cats to a contest on the east lawn | `src/goat/duel`, `tests/t_garden_duel.gd` | Yard, G12 | done, 40 rendered checks |
 | T01 | House shell, material library, light, sky, garden | `src/gen` (kit, mats, tex_baker), `src/house`, `shaders/tex` | - | done |
