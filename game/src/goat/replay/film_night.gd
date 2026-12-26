@@ -60,7 +60,7 @@ func _process(dt: float) -> void:
 		_tries = 0
 		given_up = 0
 		seen_tonight.clear()
-	if c.shown_day == day or World.clock.speed > 2.5 or mind.scene == null or mind.scene.id != &"watch" or mind.human.motion.posture != &"sit": return
+	if c.shown_day == day or World.clock.speed > 2.5 or mind.scene == null or mind.scene.id != &"watch" or not mind.human.motion.posture in [&"sit", &"floor"]: return          # on the floor when the sofa belongs to the cat
 	if Television.now.film: return                 # the cat looks at them itself
 	mind.want(&"film_night", HumanMind.SMALL, World.cat, 4.0)
 

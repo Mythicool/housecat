@@ -4,13 +4,15 @@ extends Node3D
 ## The laptop is carried below the left arm, lies on the crossed legs, and stays on the floor until it is needed again.
 
 enum { AWAY, ARM, LAP, FLOOR }
+const SHUT := deg_to_rad(88.0)   ## the lid, when somebody carries it
+const OPEN := deg_to_rad(-18.0)
 
 var human: Human
 var state := AWAY
 var plate: Node3D
 var fork: Node3D
 var _laptop: Node3D
-var _screen: MeshInstance3D
+var _lid: Node3D
 var _to := Transform3D.IDENTITY
 var _fade := 1.0                 ## 0 .. 1 of the way from the last place to the present one
 var _from := Transform3D.IDENTITY
@@ -64,27 +66,27 @@ func _make_laptop() -> void:
 	for row in 4: for col in 11: k.box(Vector3(0.0195, 0.0016, 0.0175), Vector3((col - 5) * 0.0232, 0.0216, -0.069 + row * 0.0228), Mats.of("plastic", Color(0.10, 0.10, 0.11)), 0.0006)
 	k.box(Vector3(0.075, 0.0008, 0.045), Vector3(0, 0.0204, 0.068), Mats.of("plastic", Color(0.20, 0.21, 0.22)), 0.0)
 	k.build(_laptop, "Base")
-	var lid := Node3D.new()
-	lid.position = Vector3(0, 0.021, -0.104)
-	lid.rotation.x = deg_to_rad(-18.0)
-	_laptop.add_child(lid)
+	_lid = Node3D.new()
+	_lid.position = Vector3(0, 0.021, -0.104)
+	_lid.rotation.x = SHUT
+	_laptop.add_child(_lid)
 	k = Kit.new()
 	k.slab(Vector3(0.300, 0.205, 0.008), 0.006, Vector3(0, 0.103, 0), grey, 0.002)
 	k.box(Vector3(0.276, 0.176, 0.001), Vector3(0, 0.106, 0.0043), ink, 0.0)
 	# a sticker on the lid. It has always been there
 	k.cylinder(0.021, 0.0008, Kit.put(0.08, 0.05, -0.0044, 0, 90), Mats.of("plastic", Color(0.86, 0.52, 0.18)), 0.0)
-	k.build(lid, "Lid")
-	_screen = MeshInstance3D.new()
+	k.build(_lid, "Lid")
+	var screen := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2(0.262, 0.164)
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.albedo_color = Color(0.36, 0.46, 0.56)
 	q.material = m
-	_screen.mesh = q
-	_screen.position = Vector3(0, 0.106, 0.0052)
-	_screen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	lid.add_child(_screen)
+	screen.mesh = q
+	screen.position = Vector3(0, 0.106, 0.0052)
+	screen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lid.add_child(screen)
 
 
 # =====================================================================  the plate
@@ -155,5 +157,6 @@ func _process(dt: float) -> void:
 		fork.global_transform = Transform3D(Basis.looking_at(out, Vector3.UP), hand.origin + out * 0.03)
 	if state == AWAY or _laptop == null: return
 	_fade = minf(_fade + dt / 0.45, 1.0)
+	_lid.rotation.x = move_toward(_lid.rotation.x, SHUT if state == ARM else OPEN, dt * 4.5)
 	var at := _place(state)
 	_laptop.global_transform = at if _fade >= 1.0 else _from.interpolate_with(at, smoothstep(0.0, 1.0, _fade))

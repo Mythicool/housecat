@@ -365,6 +365,7 @@ func do_row(what: StringName) -> void:
 	mind._wants.clear()
 	mind.row = MindDay.ROWS.find_custom(func(r: Array) -> bool: return r[2] == what)
 	World.clock.set_time(MindDay.ROWS[mind.row][0] + 0.02)
+	mind._hour = World.clock.hour                # or a clock that goes back begins the day again
 	mind._hold = 0.0
 	mind._again = false                          # for the first time today
 	mind._start(what, HumanMind.DAY, null)
@@ -620,11 +621,11 @@ func _film_seats() -> void:
 		robin.teleport(robin.map.near(goal + Vector3(0.0, 0.0, 1.2), 2.0), 0.0)
 		do_row(StringName(row))
 		var shots: Array[Image] = []
-		for i in 12:
+		for i in 16:
 			look(eye[0], eye[1], 58.0)
 			await World.drawn()
 			shots.append(await picture(480))
-			for k in 14:
+			for k in 17:
 				nothing_else()
 				await ticks(0.1)
 		print("  %s: %s at %s" % [row, robin.motion.posture, robin.global_position.snappedf(0.01)])
