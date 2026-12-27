@@ -1,37 +1,28 @@
-# The Under: state of the lead, 27 December 2026, 01:10
+# The Under: state of 27 December 2026, 06:10
 
-One lead: session "Second cat play location" (`local_feb5e30c-135e-4ffd-a0f7-89248fc36f45`). Everything below the first line of dashes is older and partly out of date.
+Everything below the first line of dashes is older and partly out of date.
 
 ## Goal
-A finished second place "of the same quality of the game currently", made only of new files. All twelve parts are there and committed. What is missing is the quality of the pictures: Gemini marked them blind on 26 December, the house 7 and 7 of 10 for realism, the hall 3 (arrival), 4 (records), 4 (dunes).
-
-## Next 3 steps
-1. Collect the reports of the sessions below. Check each against its files and pictures, then `bash tools/under/guard.sh`.
-2. Repair what the review of the code confirms (workflow `under-integration-review`, run `wf_4558a582-656`: coming home, lives and program, stalls).
-3. All together: `t_under_all`, `t_under_tour --ui --mind`, speed at 2560 x 1440 (`--only=cost`, `QUIET=1`), the ruler `bash tools/under/blind.sh`. Then `bash tools/under/export.sh` (builds from the last commit) and `bash tools/under/play.sh`.
+A finished second place "of the same quality of the game currently", made only of new files. All twelve parts are there and committed. Open: the quality of the pictures, the speed, and the faults in `REVIEW.md`.
 
 ## Who does what
-| Session | Order | Files |
-|---|---|---|
-| R1 `local_de7cc65d-91c4-425c-bfeb-a73780d5a5a6` | walk of a player with keys only, marble, coins, view over the edge | cliffs, vinyl, coin_sea, way_in |
-| R2 `local_b2359055-2aed-4744-b153-1683d04ef7f2` | the hall as real as the house (`briefs/R2.md`) | shell*, air*, cave, stone, floor |
-| R3 `local_a5381ebc-c10b-41a5-9bd3-dfb2cbccae1b` | ten seconds that make one want to play (`briefs/R3.md`) | overlook, welcome, velvet |
-| T9 `local_173f5bcd-6088-4248-8593-d0cf5ac5b39a` | ends its comparison with the brief | lost |
-| T10 `local_574b0b12-2202-4487-9e0d-c1c8ebdf1fe5` | clipping of howl and squeal, beat of the trio, the red ears test | sound |
-| T11 `local_1c19fd18-6464-4cc9-930b-03527375417b` | the storm on film, `back` once | storm |
+- **Codex** (four chats of the user, since 26 December 21:42): "Iterate and improve the visual quality and detail fidelity in the newly added area The Under. Work until you are stopped". It owns the files of The Under now.
+- **Claude**: only checks, commits and builds. The week of Claude is at 86 percent and renews on 28 December at 06:00. R1, R2, R3 and T9 have stopped and are not sent on, so that nobody writes into the files of Codex. T10 and T11 are done.
+- "The Depot" is another place with its own lead and folders.
 
-T1 to T8 and T12 are done. The gates are not used any more, orders come as a message. After a limit the app wakes the sessions by itself, they go on from STATE.
+## Next 3 steps
+1. **Faults**: `docs/under/REVIEW.md`, the ones that lose progress first (`life1` the program can freeze when it is closed soon after the title, `life2` a keepsake in the mouth is lost). Write `DONE` behind the title of what is repaired.
+2. **Speed**: the first round of R2 (`91491c4 9315e37 a248f22 5b08154`) costs 3.5 ms of the card at 2560 x 1440 (arrival 7.8 to 11.3 ms, crown 7.5 to 11.2, east 9.2 to 12.6) and brought nothing in the blind marks. Look first at the FogVolume `Shafts`, the fog grid 192 x 128 (`air.gd`, `_lay_air`), the nine textures of `stone.gdshader`, `light()` in `cave_sun.gdshaderinc`. Limits: 100 pictures per second at the arrival, 105 crown, 80 east.
+3. **Before a new build**: all scripts, `t_under_tour --ui --mind`, `t_under_all`, `t_under_look`, `t_under_ways` (the last two have not run since the new light), speed, the blind ruler `bash tools/under/blind.sh`. Commit, then `bash tools/under/export.sh` and `bash tools/under/play.sh`.
+
+## Open changes in the folder, 27 December, 06:05
+Mixed, so nobody should throw them away: second round of R2, never started by it (`cave.gdshaderinc stone.gdshader air_shafts.gdshader close.gd air.gd`), the velvet of R3, unfinished (`velvet* welcome/ overlook.gd t_under_welcome.gd`), broken things of T9 (`lost/pieces.gd heap.gd relics.gd`), coins, records and marble of R1, and the work of Codex in all parts.
 
 ## Known errors
-- The Windows program in `build/Housecat-Under` is the state of commit 37480dc. Since 267b3ac (sound) the source is newer.
-- `speed vinyl: 115 fps, longest 155.0 ms`, also east 139.9 and dunes 80.5 (`build/final26/finalcost.log`): cause open, the review looks for it. `logic 72.6 ms` in the same log: meaning open.
-- `WARNING: 23 ObjectDB instances were leaked at exit`: only at the end of the program, the house alone has 13.
-- The Mac version (`build/mac26`) has never run on a Mac.
-
-## Decisions
-- The finished parts were committed on the lead's own decision with a private index, tested on top of the last commit (all scripts, return 9, regression 11, home and save 28, lost 32).
-- "As good as the house" is measured: `tools/under/blind.sh`, no view of the hall more than one mark below the house.
-- "The Depot" is another place, ordered by the user in another chat. It has its own lead and folders.
+- The program in `build/Housecat-Under` is the state of 37480dc. The Mac version (`build/mac26`) is the same state and has never run on a Mac.
+- `speed vinyl: 115 fps, longest 155.0 ms`: most likely the engine stores its collection of graphics programs (`stalls1` in `REVIEW.md`).
+- The first start of a program with a new name prepares all shaders and takes 5 to 8 minutes. A test with a time limit cuts it off, and it begins again.
+- HP: at most three games at once (`JOBS=3`).
 
 ---
 
