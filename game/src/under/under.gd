@@ -217,6 +217,7 @@ func breath() -> void:
 ## In there only arithmetic and meshes: no node of the tree, no Props, no names of materials (Mats.of keeps lists that the game writes too: ask for the materials before).
 func aside(work: Callable) -> void:
 	_account()
+	if not inside: things.put_away()          # the wait lasts many ticks, and the floors of this place are switched off meanwhile: a jar would fall through its shelf
 	var start := Time.get_ticks_usec()
 	var frame := Engine.get_process_frames()
 	_job = WorkerThreadPool.add_task(work, false, "The Under builds")

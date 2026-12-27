@@ -5,9 +5,11 @@ extends "res://tests/under_bench.gd"
 ##   early  the place begins to be built in any room, and whoever is at the crack before it is ready sees no black picture. With WIN=1 a sheet of the wait
 ##   smooth does the house lose pictures while the place is built? On the computer of the user, QUIET=1
 ##   air    the soft air belongs to the place: a throw from the record carries the cat about 8 m, and the stick still steers it
-##   joint  pictures of what was weak: the atlas at the foot of the spire, coins in the sun, the grooves (WIN=1)
+##   ledge  the cat beside the step between two atlases, from close up (WIN=1)
+##   shine  coins in the strip of sun, and the colours in the grooves (WIN=1)
+##   jar    what one sees from behind the jars over the pans, and the marble on its ruler (WIN=1)
 ##   tick   what one tick of the records asks, part by part, and its longest
-##   way    from the overlook over bridge, spire, key and cliffs down to the scale and the records, only with keys
+## The way from the sofa to the records, and what the marble is good for, stand in t_under_way.gd
 
 const TRIES := {
 	"straight": {"behind": 1.08, "above": 0.32, "side": 0.0, "up": 0.23, "turn": 0.0, "wide": 74.0},
@@ -17,9 +19,9 @@ const TRIES := {
 
 
 func go() -> void:
-	for part: StringName in [&"lens", &"keys", &"early", &"air", &"way", &"tick", &"smooth", &"joint"]:
-		if part in [&"lens", &"smooth", &"joint"] and World.arg("only") == "": continue          # they need a window
-		if wants(part) and has_method("_" + part): await call("_" + part)
+	for part: StringName in [&"lens", &"keys", &"early", &"air", &"tick", &"smooth", &"ledge", &"shine", &"jar"]:
+		if part in [&"lens", &"smooth", &"ledge", &"shine", &"jar"] and World.arg("only") == "": continue          # they need a window
+		if wants(part): await call("_" + part)
 
 
 func _cat() -> Cat: return World.cat as Cat
@@ -275,42 +277,67 @@ func _air() -> void:
 
 # --- what was weak ---
 
-func _joint() -> void:
+func _ledge() -> void:
 	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
-	await there([&"spire", &"vinyl"])
+	await there([&"spire"])
 	await TexBaker.finish()
 	var cat := _cat()
 	var list: Array[Image] = []
-	for z: float in [2.2, 2.35]:
-		cat.teleport(Vector3(33.0, 3.23, z), -PI * 0.5)
-		await secs(0.8)
-		print("  the cat at the edge of the atlas: %s" % cat.global_position)
-		for v: Array in [[Vector3(-1.0, 0.35, 0.9), 45.0], [Vector3(0.2, 0.25, 1.2), 45.0]]:
-			look(cat.global_position + v[0], cat.global_position + Vector3.UP * 0.10, v[1])
-			await wait(25)
-			list.append(await picture(640))
-	paste("under/joint_atlas", list, 2)
-	cat.teleport(Vector3(30.0, 1.1, 21.6), PI)
-	var coins: Array = under.part(&"vinyl").coins.find_children("*", "MultiMeshInstance3D", true, false)
-	list.clear()
-	for bright: float in [1.0, 0.7, 0.5]:
-		for c: MultiMeshInstance3D in coins: (c.multimesh.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("bright", bright)
-		for v: Array in [[Vector3(30.6, 1.15, 21.0), Vector3(31.6, 0.65, 19.3)], [Vector3(27.5, 1.6, 22.0), Vector3(33.0, 0.7, 18.6)]]:
-			look(v[0], v[1], 55.0)
-			await wait(25)
-			list.append(await picture(640))
-	paste("under/joint_coins", list, 2)
-	list.clear()
-	for rainbow: float in [1.0, 2.0, 3.5]:
-		for p: Node3D in under.part(&"vinyl").records:
-			for m: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
-				var mat := m.mesh.surface_get_material(0) as ShaderMaterial
-				if mat and mat.shader.resource_path.ends_with("vinyl.gdshader"): mat.set_shader_parameter("rainbow", rainbow)
-		for v: Array in [[Vector3(25.2, 1.5, 11.0), Vector3(29.0, 1.1, 15.0)], [Vector3(28.0, 1.35, 17.6), Vector3(29.4, 1.1, 14.0)]]:
-			look(v[0], v[1], 58.0)
-			await wait(25)
-			list.append(await picture(640))
-	paste("under/joint_grooves", list, 2)
+	for row: Array in [[2.20, -PI * 0.5], [2.30, -PI * 0.5], [2.60, -PI * 0.5], [2.20, 0.0], [2.20, PI], [2.05, -PI * 0.5]]:
+		cat.teleport(Vector3(33.0, 3.06 if row[0] > 2.1 else 3.22, row[0]), row[1])
+		await secs(1.2)
+		look(cat.global_position + Vector3(0.25, 0.16, 0.75), cat.global_position + Vector3.UP * 0.12, 40.0)
+		await wait(10)
+		list.append(await picture(426))
+		print("  put at z %.2f, it stands at %s" % [row[0], cat.global_position])
+	# and as a player comes there: down the step, and a stop right below it
+	for stop: float in [2.16, 2.24, 2.32]:
+		cat.teleport(Vector3(33.0, 3.22, 1.5), PI)
+		await secs(0.3)
+		cat.camera.yaw = PI
+		hold("forward")
+		while cat.global_position.z < stop: await get_tree().physics_frame
+		release("forward")
+		await secs(0.7)
+		look(cat.global_position + Vector3(0.55, 0.16, 0.55), cat.global_position + Vector3.UP * 0.12, 40.0)
+		await wait(10)
+		list.append(await picture(426))
+		print("  walked down and stopped at %s" % cat.global_position)
+	paste("under/joint_ledge", list, 3)
+
+
+func _shine() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await there([&"vinyl"])
+	await TexBaker.finish()
+	_cat().teleport(Vector3(30.0, 1.1, 21.6), PI)
+	await sheet("under/joint_shine", [[Vector3(30.4, 1.25, 20.6), Vector3(30.1, 0.6, 18.4), 55.0], [Vector3(27.5, 1.6, 22.0), Vector3(33.0, 0.7, 18.6), 55.0], [Vector3(25.2, 1.5, 11.0), Vector3(29.0, 1.1, 15.0), 55.0], [Vector3(25.4, 1.75, 12.6), Vector3(28.6, 1.1, 14.6), 50.0]], 2, 640, 20)
+
+
+# --- over the pans ---
+
+func _jar() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	await there([&"cliffs"])
+	await TexBaker.finish()
+	var cat := _cat()
+	var part: Node = under.part(&"cliffs")
+	var list: Array[Image] = []
+	game_view()
+	for i: int in [0, 1, 3]:
+		var home_: Vector3 = part.pieces.all[i].home.origin
+		cat.teleport(home_ + Vector3(0.55, 0.02, 0.0), PI * 0.5)
+		_eye().snap()
+		await secs(2.6)
+		list.append(await picture(480))
+		expect(cat.has_meta(&"taste") and _eye()._climb > 0.7, "behind the %s the lens looks down: %.2f" % [part.pieces.all[i].kind, _eye()._climb])
+	cat.teleport(Vector3(45.6, 4.62, -1.0), 0.0)
+	await secs(0.3)
+	expect(not cat.has_meta(&"taste"), "and nowhere else")
+	look(Vector3(45.2, 5.15, 2.35), Vector3(43.9, 4.5, 0.2), 50.0)
+	await wait(20)
+	list.append(await picture(480))
+	paste("under/joint_jar", list, 3)
 
 
 ## Each piece of a tick of the records by itself, on their usual paths.

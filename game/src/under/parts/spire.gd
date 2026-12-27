@@ -5,7 +5,7 @@ extends Node3D
 const ORDER := 20
 const Work := preload("res://src/under/shell_work.gd")
 const DIR := "res://src/under/spire/%s.gd"
-const FILES: Array[String] = ["shapes", "pile", "loose", "bridge", "drops"]
+const FILES: Array[String] = ["shapes", "pile", "give", "pincushion", "loose", "bridge", "drops"]
 
 var bridge: Node3D               ## bridge.gd: blown(), rock(), swing
 var loose: Node3D                ## loose.gd: springs, the tin, the ruler and the sleeve

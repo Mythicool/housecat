@@ -1,10 +1,11 @@
 extends Node3D
-## What moves a little when the cat stands on it: the tin on the two pencils, the ruler, and the record sleeve.
+## What moves a little when the cat stands on it: the tin on the two pencils, the ruler, the record sleeve, and the pincushion below the crown.
 
 const Work := preload("res://src/under/shell_work.gd")
 const Shapes := preload("res://src/under/spire/shapes.gd")
 const Pile := preload("res://src/under/spire/pile.gd")
 const Give := preload("res://src/under/spire/give.gd")
+const Pincushion := preload("res://src/under/spire/pincushion.gd")
 
 var springs: Array[Give] = []
 
@@ -39,14 +40,26 @@ func build(m: Dictionary, under: Node3D) -> void:
 	tin.most = 7.0
 	tin.stiff = 8.0
 	tin.damp = 1.0
+	# the way to the crown
+	var pins := _make("Pincushion", Kit.put(35.75, Pile.LAST, 1.88, 24.0), await Work.mesh(under, func(k: Kit) -> void: Shapes.pincushion(k, m, 0.50, 0.62, Pile.MOSS, [Pile.CREAM, Pile.TEAL, Pile.MUSTARD])), &"fabric", Pincushion.new())
+	var round_ := CylinderShape3D.new()
+	round_.radius = 0.46
+	round_.height = 0.62
+	_shape(pins, round_, Vector3(0, 0.31, 0))
+	pins.set_meta(&"bounce", 0.82)          # as good as a cushion of the house, and it is called one
+	pins.set_meta(&"dust", 0.2)
+	pins.soft = 0.09
+	pins.tips = 5.0
+	pins.stiff = 13.0
+	pins.damp = 2.0
+	pins.voice = &"land_fabric"
 
 
 func still() -> void:
 	for s in springs: s.still()
 
 
-func _make(what: String, at: Transform3D, mesh: ArrayMesh, surf: StringName) -> Give:
-	var g := Give.new()
+func _make(what: String, at: Transform3D, mesh: ArrayMesh, surf: StringName, g := Give.new()) -> Give:
 	g.name = what
 	g.transform = at
 	g.set_meta(&"surf", surf)

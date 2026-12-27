@@ -349,3 +349,30 @@ static func peg(k: Kit, m: Dictionary, size: Vector3, c: Color) -> void:
 		var x := s * size.x * 0.46
 		k.tube([Vector3(x, -y, 0.055 * hz), Vector3(x * 1.13, -y * 0.45, 0.16 * hz), Vector3(x * 1.13, 0.004, 0.22 * hz), Vector3(x * 0.4, 0.006, 0.23 * hz)], 0.011, Kit.HERE, m.gilt, true, 1, 6)
 	k.tint = Color.WHITE
+
+
+## A tomato to stick pins into: velvet, pulled in by eight threads, with a cap of green felt. pearls: the colours of the heads. All pins are in its sides, its top belongs to the paws.
+static func pincushion(k: Kit, m: Dictionary, r: float, high: float, leaf: Color, pearls: Array) -> void:
+	var skin := func(a: float, b: float) -> Vector3:          # a: round it, b: 0 above, PI below
+		var out := pow(maxf(sin(b), 0.0), 0.62)
+		var thread := pow(absf(cos(a * 4.0)), 14.0) * smoothstep(0.15, 0.7, out)
+		var far := r * out * (1.0 - 0.10 * thread)
+		var up := signf(cos(b)) * pow(absf(cos(b)), 0.62)
+		return Vector3(cos(a) * far, high * (0.5 + 0.5 * up) - 0.035 * high * thread * signf(up) - (0.030 * exp(-far * far / 0.004) if up > 0.0 else 0.0), sin(a) * far)
+	k.tint = Color.WHITE
+	k.sheet(96, 36, func(u: float, v: float) -> Vector3: return skin.call(-u * TAU, v * PI), Kit.HERE, m.velvet, Vector2(r * TAU, high * 2.0))
+	k.tint = leaf
+	k.sheet(72, 6, func(u: float, v: float) -> Vector3:
+		var a := -u * TAU
+		var far := v * (0.085 + 0.215 * pow(absf(cos(a * 3.0)), 1.6))
+		return Vector3(cos(a) * far, high + 0.007 - 0.030 * exp(-far * far / 0.004) - 0.10 * far * far, sin(a) * far), Kit.HERE, m.cotton, Vector2(0.6, 0.6), 0.006)
+	for i in 6:
+		var a := 0.35 + i * 0.86 + 0.25 * sin(i * 2.3)
+		var in_: Vector3 = skin.call(a, 1.05 + 0.35 * sin(i * 1.7))
+		var way := Vector3(cos(a + 0.25 * sin(i * 3.1)), 0.42 + 0.30 * cos(i * 1.9), sin(a + 0.25 * sin(i * 3.1))).normalized()
+		var long := 0.20 + 0.07 * sin(i * 2.7)
+		k.tint = Color.WHITE
+		k.tube([in_ - way * 0.06, in_ + way * long], 0.007, Kit.HERE, m.gilt, false, 0, 8)
+		k.tint = pearls[i % pearls.size()]
+		k.sphere(0.036, in_ + way * long, m.paint, 16)
+	k.tint = Color.WHITE

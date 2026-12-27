@@ -18,7 +18,7 @@ const LIST: Array[Array] = [
 	[&"plate", Vector3(37.55, 7.19, -4.02), 0, {"times": 1.3}], [&"jar", Vector3(36.25, 8.10, -3.00), 20, {"times": 1.6}], [&"yarn_ball", Vector3(34.86, 8.10, -2.92), 0, {}], [&"bowl", Vector3(35.02, 8.10, 2.62), 0, {"times": 1.2}],
 	[&"bell", Vector3(36.55, 8.10, 2.64), 10, {"times": 2.5}], [&"egg", Vector3(37.70, 8.10, 2.64), 90, {"times": 2.2, "holds": ""}], [&"spring", Vector3(40.72, 10.32, -0.42), 0, {"times": 2.5}], [&"wine_glass", Vector3(38.06, 12.66, -1.32), 0, {"times": 1.7}],
 	[&"dice", Vector3(38.05, 12.66, 0.52), 25, {"times": 2.5}], [&"mug", Vector3(37.35, 12.66, 0.76), 200, {"times": 1.6}], [&"snow_globe", Vector3(36.45, 12.94, -3.05), 180, {"times": 1.5, "holds": ""}], [&"vase", Vector3(33.92, 13.88, -1.18), 0, {"times": 1.7}],
-	[&"keys", Vector3(33.95, 13.88, 0.12), 40, {"times": 2.5}], [&"bottle", Vector3(34.78, 14.40, 2.16), 0, {"times": 1.8}], [&"tin_can", Vector3(35.75, 14.40, 2.22), 60, {"times": 2.2}], [&"bauble", Vector3(36.98, 17.81, 0.55), 0, {"size": 0.062}]]
+	[&"keys", Vector3(33.95, 13.88, 0.12), 40, {"times": 2.5}], [&"bottle", Vector3(34.78, 14.40, 2.16), 0, {"times": 1.8}], [&"tin_can", Vector3(36.52, 14.40, 2.14), 60, {"times": 2.2}], [&"bauble", Vector3(36.98, 17.81, 0.55), 0, {"size": 0.062}]]
 
 
 class Rung extends Area3D:
