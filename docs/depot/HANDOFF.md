@@ -2,9 +2,17 @@
 
 **Goal.** The user, word for word: "Design a new level area for the cat to play in and populate it with a fun, interactive, environment." Then: "do each task in a new session". Chosen for them: a parcel depot at night, the place where all boxes come from. `IDEA.md` the first idea, `PLAN.md` the plan, `CONTRACTS.md` what the parts promise each other, `COMMON.md` the rules, `CHEATS.md` a dictionary of the old code, `briefs/` one brief for each task.
 
-**State, 27 December, 06:10.** D0a: frame, rules, pulse and voice are committed (`await there()` works), it goes on with the sleeping house and the ways. D0b: cartons, steel and light are written, not committed yet, it was woken at 06:04. Their STATE says more. Nothing is playable yet, nothing was pushed, no old file is changed.
-Sessions: D0a `local_1c0cf176-a32b-463b-a862-a7f801a55195` · D0b `local_e1fa1e09-4cfa-4790-8de1-8f13651f202a`. **D1 to D10 have no session yet**, the user has to begin the turn in which they are started.
-**Two things hold everything up**: the week stood at 87 percent at 06:08 and renews on Monday, 28 December, 06:00 (the sessions of the Under share it), and drive C: had 0.4 GB free. Start no session below 4 GB on C:, and no game on this computer. The large things there belong to the user: `~/.codex` 17.5 GB (sessions 9.6, thread history 6.1, generated images 4.1).
+**State, 27 December, 06:55.** D0a and D0b: all steps are built and committed, their last tests run. The box at the front door posts the cat, the hall stands and looks like a photograph (`shots/depot/hall_first.jpg`, `film_in.jpg`), the van brings it home. The hall is still empty: no machine is built. Nothing was pushed, no old file is changed.
+| Task | Session | |
+|---|---|---|
+| D0a | `local_1c0cf176-a32b-463b-a862-a7f801a55195` | last tests |
+| D0b | `local_e1fa1e09-4cfa-4790-8de1-8f13651f202a` | last tests |
+| D1 | `local_344f60e2-ed5e-4d4b-8d0e-fa8ca7dfcb05` | begins by itself at 11:04 |
+| D3 | `local_ed27cb78-1b82-477d-adfa-e86e45b5003b` | begins by itself at 11:07 |
+
+D2, D4 and all others have no session yet: the user has to begin the turn in which they are started.
+**Limits**: at 06:50 the window stood at 83 percent (renews 11:00) and the week at 92 (renews Monday, 28 December, 06:00). A session that a limit has stopped needs the message "Go on from STATE in your brief".
+**Drive C:** has 8.7 GB free again (0.4 GB at 06:02, the page file has shrunk). Start no session below 4 GB. `~/.codex/generated_images` is a link to D: already, there is nothing to move.
 
 ## Next 3 steps
 1. `bash tools/depot/gate.sh show` says which tasks may begin. For each one start **one new session** in this folder with the prompt below, at most four at once. D0a and D0b come first and work side by side. Write its id down: `bash tools/depot/gate.sh session D1 local_...`.
