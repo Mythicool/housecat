@@ -1,10 +1,13 @@
 extends "res://tests/depot_bench.gd"
-## The rule of the labels and the state of the hall. No window. The parts do not need each other: --only=pass,orders,fuss,stop,voice,labels. They share one game well, labels goes home at its end
+## The rule of the labels and the state of the hall. No window. The parts do not need each other: --only=pass,orders,fuss,stop,voice,lives,labels. They share one game well, labels goes home at its end
+
+
+const Start := preload("res://src/depot/start.gd")
 
 
 func go() -> void:
 	await there([&"none"])
-	for part: StringName in [&"pass", &"orders", &"fuss", &"stop", &"voice", &"labels"]:
+	for part: StringName in [&"pass", &"orders", &"fuss", &"stop", &"voice", &"lives", &"labels"]:
 		if not wants(part): continue
 		depot.tags.sleep()
 		depot.pulse.sleep()
@@ -162,6 +165,34 @@ class Face extends Node:
 	func stare(at_what: Variant, for_seconds: float) -> void:
 		at = at_what
 		seconds = for_seconds
+
+
+## With folders of our own, never with the lives of the player.
+func _lives() -> void:
+	var temp := DirAccess.create_temp("housecat_depot")
+	var all := temp.get_current_dir()
+	var ours := all.path_join(Start.NAME)
+	for f: String in ["Housecat", "Housecat The Under", Start.NAME]: temp.make_dir(f)
+	expect(not Start.take_over(all, ours) and DirAccess.get_files_at(ours).is_empty(), "nobody has lived yet: a new life")
+	_write(all.path_join("Housecat/life.json"), _life(3))
+	expect(Start.take_over(all, ours) and Save._read(ours.path_join("life.json")).day == 3, "the life of the house goes on")
+	_write(all.path_join("Housecat The Under/life.json"), _life(8))
+	expect(not Start.take_over(all, ours) and Save._read(ours.path_join("life.json")).day == 3, "but only once")
+	DirAccess.remove_absolute(ours.path_join("life.json"))
+	expect(Start.take_over(all, ours) and Save._read(ours.path_join("life.json")).day == 8, "the life with the Under comes first")
+	expect(Save._read(all.path_join("Housecat The Under/life.json")).day == 8 and Save._read(all.path_join("Housecat/life.json")).day == 3, "the old ones are as they were")
+	DirAccess.remove_absolute(ours.path_join("life.json"))
+	_write(all.path_join("Housecat The Under/life.json"), "{\"version\":")
+	expect(Start.take_over(all, ours) and Save._read(ours.path_join("life.json")).day == 3, "a broken one is passed over")
+
+
+static func _life(day: int) -> String: return JSON.stringify({"version": Save.VERSION, "day": day, "hour": 9.0})
+
+
+func _write(path: String, words: String) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(words)
+	f.close()
 
 
 func _voice() -> void:

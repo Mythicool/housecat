@@ -20,8 +20,12 @@ TEST `t_depot_ways`, parts that do not need each other: `frame in out carry hous
 DONE WHEN the parts are green on the HP, the film from the box by the door to the hall makes you want to sit in it, and `CONTRACTS.md` says what is true (you may correct your own sections of it).
 
 ## STATE
-27 December, 02:00. Step 1 is committed and green (`t_depot_ways` frame). Others can write `await there()`.
-- Step 2 (`tags.gd`, `pulse.gd`, `voice.gd`, `tests/t_depot_rules.gd`) is written. Next: play all parts of `t_depot_rules` in ONE game (they share it well), then commit.
-- The contract said `pulse.free(who)`. `free` belongs to Godot's Object, so it is `pulse.release(who)`.
-- `HERE` for tests is the free floor at `Depot.at(0, 0, 8.6)`, not the belt.
-- Then step 3 (test `house`), step 4 `way_in.gd` with `shut() -> bool`, `ride()`, `come_out()`, `arrive()`, `stop()`, step 5 `way_out.gd` with `build(depot)`, `drive() -> StringName` (the label worn before RETURN), `stop()`. `depot.gd` calls exactly these.
+27 December, 07:00. All six steps are built and committed. Files: those of the brief, and `way_box.gd` (the box itself), `shaders/depot/way_*` (its cardboard and label in the light of the house, the street at night).
+- **How it works.** `depot.gd` calls `way_in.shut()` (house awake, 2 s to jump out), `ride()` (the house sleeps, the hall is built with 9 ms a picture), `_wake_up()`, `way_in.come_out()`. Home: `way_out.drive()`, `_fall_asleep()`, `way_in.arrive()`. A title, quit or vet breaks off everything within one call. The hall is built in the background 3 s after the start, after the Under.
+- **The box at home** stands at (2.10, 0, 4.10), between the umbrella stand and the small parcel, 10 cm outside of the door leaf. Sit still in it for 0.8 s.
+- **For D1**: the hall box rides at y 2.0 from z 19.4 to z 16 by itself. As soon as part `belts` has `near`, `point` (and `speed_at`), it follows the loop, also with the cat in it. When the cat has left it by 3.5 m, `belts.drop(&"large", s)` puts a parcel in its place and the box goes to the van. Until then it hangs in the air there. `point(s)` is the top of the belt, -z of it is the way.
+- **For D2**: RETURN works already: a cat that wears it and comes nearer than 1.3 m to the van box is taken in.
+- **For D8**: `Depot.now.arrived(label, thing)`. The van box is `way_out.box`, `way_in.home_box.say("..")` changes the words of a label.
+- **For D9**: names in use: `depot_lid_shut` (two flaps of cardboard fold shut, 1.2 s, soft) `depot_van` (loop: an old diesel heard from inside, low, -6 dB) `depot_box_slide` (a cat and cardboard slide 10 cm, 0.2 s) `depot_box_bump` (the box lands on a wooden floor, 0.15 s) `depot_van_stops` (brake, thud, motor dies, 0.8 s) `depot_belt_starts` (motor winds up, rollers begin, 1.2 s) `depot_lid_burst` (tape tears, two flaps fly open, 0.3 s, loud). In the box a low pass of 1100 Hz lies on the buses Voice and Effects.
+- Other than in the contract: `pulse.release(who)` instead of `free`, which belongs to Godot.
+- What the machines of a sort that nobody ends do: after 90 s `pulse` calms down by itself, so the hall works without part `sort`.

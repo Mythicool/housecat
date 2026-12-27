@@ -190,7 +190,6 @@ func build(hurry := false) -> void:
 	await _let_the_under_go_first()
 	await _build_one(&"light", light)
 	shell = _extra("shell", place)
-	if shell == null: shell = _plain_floor()
 	await _build_one(&"shell", shell)
 	await _build_one(&"way_out", way_out)
 	for id in _order: await _build_one(id, _parts[id])
@@ -261,7 +260,7 @@ func aside(work: Callable) -> void:
 	if Engine.get_process_frames() != frame: _frame_start = _since
 
 
-## A file beside this one that may still be missing.
+## A file beside this one. Null when somebody is just writing it and it does not load.
 func _extra(file: String, under: Node) -> Node:
 	var path := "res://src/depot/%s.gd" % file
 	if not ResourceLoader.exists(path): return null
@@ -271,24 +270,6 @@ func _extra(file: String, under: Node) -> Node:
 	n.name = file.to_pascal_case()
 	under.add_child(n)
 	return n
-
-
-## Until shell.gd is there: something to stand on, and one lamp.
-func _plain_floor() -> Node:
-	var root := Node3D.new()
-	root.name = "PlainFloor"
-	place.add_child(root)
-	var body := Kit.solid(root, Vector3(36.0, 0.5, 42.0), at(0.0, -0.25, 0.0), &"tile")
-	var look := MeshInstance3D.new()
-	look.mesh = BoxMesh.new()
-	(look.mesh as BoxMesh).size = Vector3(36.0, 0.5, 42.0)
-	body.add_child(look)
-	var lamp := OmniLight3D.new()
-	lamp.position = at(0.0, 9.0, 5.0)
-	lamp.omni_range = 40.0
-	lamp.light_energy = 6.0
-	root.add_child(lamp)
-	return root
 
 
 # --- coming and going ---

@@ -22,8 +22,8 @@ const SEES := Vector3(-0.045, 0.150, -0.30)
 const WIDE := 88.0
 const RISES := 1.1                             ## seconds until the eye of the game has it again
 const OVER := Vector3(0.05, 1.05, 0.10)        ## it rises over this place, or it would go through the flaps
-const DIM := 0.13                              ## the light in the box between two lamps of the street, 1 = as in the hall
-const LAMP := 0.42                             ## and so much more under a lamp
+const DIM := 0.28                              ## the light in the box between two lamps of the street, 1 = as in the hall
+const LAMP := 0.62                             ## and so much more under a lamp
 const DULL := 1100.0                           ## hertz: more does not come through cardboard
 
 var travel: Travel
@@ -59,7 +59,7 @@ func _ready() -> void:
 	add_child(home_box)
 	home_box.setup(WORDS, true)
 	home_box.position = AT
-	home_box.flaps(1.0)
+	home_box.flaps(Box.OPEN_AT_HOME)
 	if World.house.view: World.house.view.attach(&"entry", home_box)
 	var nest := Uses.Nest.new()
 	nest.prompt = "Sit in the box"
@@ -125,13 +125,13 @@ func shut() -> bool:
 		if home_box.rider == null: return false
 		t += dt
 		if t - dt <= LID and t > LID: Sfx.play(&"depot_lid_shut", home_box.global_position)
-		home_box.flaps(1.0 - smoothstep(0.0, 1.0, (t - LID) / SHUTS))
+		home_box.flaps(Box.OPEN_AT_HOME * (1.0 - smoothstep(0.0, 1.0, (t - LID) / SHUTS)))
 		pushed = pushed + dt if cat.wish.length() > 0.5 else 0.0
 		if pushed > 0.25: cat.get_off(cat.wish.normalized() * 1.1 + Vector3.UP * CatStunt.HOP_OFF)
 		if cat.mode != Cat.Mode.RIDE:
 			home_box.let_go()
 			Sfx.play(&"thud_paper", home_box.global_position, -4.0, 1.3)
-			home_box.swing(1.0, 0.25)
+			home_box.swing(Box.OPEN_AT_HOME, 0.25)
 			return false
 		if t > LID + SHUTS - 0.18 and not travel.eyes.visible: travel.eyes.shut(0.16)
 	Sfx.play(&"thud_paper", home_box.global_position, 2.0, 0.8)
@@ -235,7 +235,7 @@ func arrive() -> void:
 	travel.eyes.open(0.3)
 	Sfx.play(&"depot_lid_burst", home_box.global_position, -6.0)
 	Sfx.play(&"thud_paper", home_box.global_position, 0.0, 1.2)
-	await home_box.swing(1.0, 0.35)
+	await home_box.swing(Box.OPEN_AT_HOME, 0.35)
 	if home_box.rider == null: return
 	home_box.let_go()
 	cat.get_off(Vector3.ZERO)
@@ -252,7 +252,7 @@ func stop() -> void:
 	for b: Node3D in [home_box, hall_box]:
 		if b == null: continue
 		b.let_go()
-	if home_box: home_box.flaps(1.0)
+	if home_box: home_box.flaps(Box.OPEN_AT_HOME)
 	put_away()
 	travel.stop()
 
@@ -320,8 +320,8 @@ func _look_out(yaw: float) -> void:
 	if eye == null: return
 	eye.snap()
 	eye.yaw = yaw
-	eye.pitch = 0.10
-	eye._climb = CatCamera.steep_of(0.10)
+	eye.pitch = Box.STEEP
+	eye._climb = CatCamera.steep_of(Box.STEEP)
 
 
 func _look_away() -> void:
@@ -372,6 +372,10 @@ func drive(on: bool) -> void:
 		_lamp.visible = on
 		_night.visible = on
 	if on: _pass_lamps(0.0)
+	var light: Node = get_parent().light
+	if get_parent().inside and light:          # the way home begins in the hall: its lamps stay behind
+		light.dim(DIM if on else 1.0, 0.5)
+		light.power(&"yard_lamp", 0.04 if on else 1.0)
 
 
 func _make_street() -> void:

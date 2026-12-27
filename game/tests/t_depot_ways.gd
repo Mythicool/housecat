@@ -170,7 +170,7 @@ func _cancel() -> void:
 		await secs(0.2)
 		expect(not depot.is_travelling and not depot.inside and cat.mode != Cat.Mode.RIDE, "%s: it is out again" % key)
 		await secs(1.5)
-		expect(World.house.visible and _home_box().open_share > 0.95, "the box is open again, the cat at %s" % cat.global_position)
+		expect(World.house.visible and _home_box().open_share > 0.45, "the box is open again, the cat at %s" % cat.global_position)
 		cat.teleport(Vector3(1.0, 0.02, 2.6), 0.0)
 		await secs(0.4)
 

@@ -20,6 +20,9 @@ Depot.now.leave(how := &"van")             # await it. Every other word (title, 
 Depot.now.is_travelling                    # on its way in or out: do not touch the cat now
 Depot.now.kept(&"movers") -> Dictionary    # your own saved values, part of the life of the cat. Ask each time, only what JSON knows
 signal entered()   signal left(how)   signal restored()      # restored: another life was loaded, read kept() again
+signal arrived(label, thing)               # at home again after the van, the cat stands in the box at the front door: the label it wore before RETURN (&"" none), the Prop in its mouth or null. D8 begins here
+Depot.HERE                                 # where a test arrives: Depot.at(0, 0, 8.6) on the free floor
+Depot.now.way_in  Depot.now.way_out        # home_box (in the house), hall_box (rides in on the belt, waits in the van afterwards)
 Depot.now.zone(&"grid") -> Node3D          # gate infeed stage tower grid city pool packing fits rack den control roof. Hang what you build below your zone
 Depot.now.part(&"movers") -> Node          # another part, null when it is missing. Ask with has_method before you call it
 await Depot.now.breath()                   # in every long building loop: goes on at once, or waits for the next picture
@@ -55,10 +58,13 @@ KINDS = [&"express", &"fragile", &"dangerous", &"heavy", &"cat", &"return"]
 tags.put(bearer: Node3D, kind: StringName, by_cat := false, at := Vector3.INF, normal := Vector3.UP) -> bool     # false: nothing sticks (peanuts, no bearer, too many)
 tags.of(bearer) -> StringName              # the newest, &"" none
 tags.has(bearer, kind) -> bool
-tags.off(bearer, why := &"done")           # its job is done, or it fell off
+tags.off(bearer, why := &"done", kind := &"")     # its job is done, or it fell off: all of its labels, or only this kind
+tags.kinds(bearer) -> Array[StringName]    # all of them, the oldest first. At most two on one bearer, a third pushes out the oldest
+tags.place_of(bearer, kind) -> Dictionary  # {at, normal, left}: where it sticks, in the space of the bearer (at is INF when nobody said it), and the seconds that are left
+tags.can_wear(bearer) -> bool
 tags.bearers(kind := &"") -> Array[Node3D]
 tags.orders(bearer) -> Dictionary          # {goal: StringName, pace: float, distance: float, crew: int}: the row of PLAN.md, two labels already joined. Empty without a label
-tags.bump(a: Node3D, b: Node3D, speed: float) -> bool      # two things have hit each other: above 1 m/s the label goes over, 1 s lock
+tags.bump(a: Node3D, b: Node3D, speed: float) -> bool      # two things have hit each other: above 1 m/s the label goes over. For 1 s not back to where it came from, but on to a third one at once
 tags.slippery(bearer, on: bool)            # nothing sticks to it (peanuts in the fur)
 signal put_on(bearer, kind, by_cat)   signal taken_off(bearer, kind, why)
 ```
@@ -74,6 +80,7 @@ pulse.step: StringName                     # &"calm" &"busy" &"wild" &"sort" &"t
 signal step_changed(step, before)
 pulse.stop(seconds := 4.0)                 # the red button: everything stands. Calls Depot.now.stare(World.cat, seconds)
 signal stopped(on: bool)
+pulse.is_stopped() -> bool   pulse.goal_speed() -> float      # where the speed is going to
 pulse.hold(who: StringName, speed: float)   pulse.release(who)      # the desk or the sort holds the speed
 ```
 At 100 `pulse` says `sort`, and the part "sort" (D7) plays it and calls `pulse.calm_down()` at its end: `tidy` for 60 s, then `calm`.
@@ -122,7 +129,7 @@ Parts of the same wave are built at the same time: ask with `has_method`, and ha
 ## Words, tricks, sounds
 - Tricks: `Bus.trick.emit(id, words, points, pos)`, ids begin with `depot_`, 10 small to 100 great. Noise: `World.noise(pos, loudness, kind, source)`.
 - Sounds: `Sfx.play(&"depot_beep", pos)` with your own names that begin with `depot_`, also when they do not exist yet. Write each name with one line (what one should hear, how long, how loud) into STATE of your brief: D9 makes them all. Until then use a sound of the house beside it where silence would spoil the test of the joke.
-- The voice of the hall: `Depot.now.voice(words, mood)`, moods `calm` `annoyed` `offended`. D0a shows the subtitle, D9 gives it its three notes.
+- The voice of the hall: `Depot.now.voice(words, mood)`, moods `calm` `annoyed` `offended`. Write words that the cat understands in CAPITALS, the rest becomes blah. One line at a time (2.5 s), only an offended one waits for nobody. D9: the node `Depot/Place/Voice` sends `spoke(words, mood)`.
 
 ## Tests: `tests/depot_bench.gd` (D0a)
 ```
@@ -131,7 +138,7 @@ func go() -> void:
 	await there()                          # loads and builds the whole place, brings the cat there
 	await there([&"belts"])                # only these parts and what D0 made: faster
 	await home()
-	put_cat(Depot.at(0, 0, 5), yaw)        # the cat stands there, everything settled
+	await put_cat(Depot.at(0, 0, 5), yaw)  # the cat stands there, everything settled
 	if wants(&"ride"): ...                 # --only=ride,stop
 ```
 Everything of the normal `Bench` works too: `look snap sheet press hold release mouse expect perf wait`.

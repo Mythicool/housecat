@@ -11,6 +11,8 @@ const SEAT := Vector3(0.0, FLOOR, 0.055)
 const SLIDE := 0.062                           ## so far the cat slides to the side
 const LEAN := 0.13                             ## radians
 const HOLE := Vector3(0.0, 0.272, -0.30)       ## the middle of the hand hole
+const OPEN_AT_HOME := 0.5                      ## the flaps stand up and out. Wide open the long one hangs down before the label
+const STEEP := 0.36                            ## so steep the eye of the game looks into the open box
 const GROPES := 0.7                            ## seconds that a paw feels around out there
 const RED := Color(0.62, 0.05, 0.035)
 const PAPER := Color(0.86, 0.85, 0.80)
@@ -85,11 +87,14 @@ func take(cat: Cat, softly := false) -> void:
 	_from = global_transform.affine_inverse() * cat.global_transform if softly else seat()
 	_settled = 0.0 if softly else 1.0
 	cat.ride(self, _from, &"loaf")
+	cat.set_meta(&"taste", Vector2(0.0, STEEP))
 	carton.body.collision_layer = 0            # the eye of the game would climb straight up to see the cat behind these walls
 
 
 func let_go() -> void:
-	if is_instance_valid(rider): _paw_back(rider)
+	if is_instance_valid(rider):
+		_paw_back(rider)
+		rider.remove_meta(&"taste")
 	rider = null
 	_paw = 0.0
 	carton.body.collision_layer = World.L_FURNITURE
