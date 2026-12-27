@@ -2,17 +2,11 @@
 
 **Goal.** The user, word for word: "Design a new level area for the cat to play in and populate it with a fun, interactive, environment." Then: "do each task in a new session". Chosen for them: a parcel depot at night, the place where all boxes come from. `IDEA.md` the first idea, `PLAN.md` the plan, `CONTRACTS.md` what the parts promise each other, `COMMON.md` the rules, `CHEATS.md` a dictionary of the old code, `briefs/` one brief for each task.
 
-**State, 27 December, 06:55.** D0a and D0b: all steps are built and committed, their last tests run. The box at the front door posts the cat, the hall stands and looks like a photograph (`shots/depot/hall_first.jpg`, `film_in.jpg`), the van brings it home. The hall is still empty: no machine is built. Nothing was pushed, no old file is changed.
-| Task | Session | |
-|---|---|---|
-| D0a | `local_1c0cf176-a32b-463b-a862-a7f801a55195` | last tests |
-| D0b | `local_e1fa1e09-4cfa-4790-8de1-8f13651f202a` | last tests |
-| D1 | `local_344f60e2-ed5e-4d4b-8d0e-fa8ca7dfcb05` | begins by itself at 11:04 |
-| D3 | `local_ed27cb78-1b82-477d-adfa-e86e45b5003b` | begins by itself at 11:07 |
-
-D2, D4 and all others have no session yet: the user has to begin the turn in which they are started.
-**Limits**: at 06:50 the window stood at 83 percent (renews 11:00) and the week at 92 (renews Monday, 28 December, 06:00). A session that a limit has stopped needs the message "Go on from STATE in your brief".
-**Drive C:** has 8.7 GB free again (0.4 GB at 06:02, the page file has shrunk). Start no session below 4 GB. `~/.codex/generated_images` is a link to D: already, there is nothing to move.
+**State, 27 December, 07:02. Codex takes over, the user said so. All Claude sessions of the Depot were told to stop, and none of them goes on.** The part "Next 3 steps", the gates and the sessions below are history.
+- **Committed**: D0a (frame, label rules, pulse, voice, the box at the front door, the van home) and D0b (hall, light, cartons, steel). How to use them: STATE in `briefs/D0a.md` and `briefs/D0b.md`.
+- **Proof**: `t_depot_hall` parts `carton light walk` were green on the HP. The last round of `t_depot_ways` timed out in the queue and was being repeated, so the newest state of the ways, a full start of `res://depot.tscn`, `off`, the number of draws and the speed are **not proven**.
+- **Not built by Claude**: D1 to D10. The files in `game/src/depot/{belts,labels,movers,parts}/`, `wear.gd`, `label_paper.gdshader` and `mover_glow.gdshader` appeared on 27 December and are not from these sessions.
+- Some `.uid` files of the Depot are not committed yet.
 
 ## Next 3 steps
 1. `bash tools/depot/gate.sh show` says which tasks may begin. For each one start **one new session** in this folder with the prompt below, at most four at once. D0a and D0b come first and work side by side. Write its id down: `bash tools/depot/gate.sh session D1 local_...`.
