@@ -3,7 +3,7 @@ extends RefCounted
 ## What the cat carries changes sides, what it has left in the hall goes back to its place in the house. The same idea as src/under/things.gd, with another box.
 
 const BOX := AABB(Vector3(-58.5, -0.5, -22.0), Vector3(38.1, 14.5, 48.0))          ## the same as in depot.gd, which needs this file first
-const BESIDE := Vector3(2.05, 0.02, 3.4)     ## the floor beside the box at the front door
+const BESIDE := Vector3(1.55, 0.02, 3.75)     ## the floor beside the box at the front door
 
 var _sleeping: Array[Prop] = []                ## what waits here
 var _slept := {}                               ## thing -> it lay still when the cat went

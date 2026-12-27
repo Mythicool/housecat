@@ -118,7 +118,7 @@ func stare(at_what: Variant, seconds: float) -> void: get_tree().call_group(&"de
 
 
 ## The voice of the hall says something. moods: calm, annoyed, offended.
-func voice(words: String, mood: StringName = &"calm") -> void: if _voice and inside: _voice.call(&"say", words, mood)
+func voice(words: String, mood: StringName = &"calm") -> void: if inside: _voice.call(&"say", words, mood)
 
 
 # --- what is kept in the life of the cat ---
@@ -299,7 +299,7 @@ func enter(how: StringName = &"box") -> void:
 	is_travelling = true
 	_trip += 1
 	var trip := _trip
-	var show_it := how == &"box" and way_in != null
+	var show_it := how == &"box"
 	if show_it:
 		var stays: bool = await way_in.call(&"shut")          # two seconds in which it can still jump out
 		if trip != _trip: return
@@ -312,6 +312,7 @@ func enter(how: StringName = &"box") -> void:
 	if trip != _trip: return
 	_wake_up()
 	if show_it: await way_in.call(&"come_out")
+	else: way_out.call(&"receive", way_in.call(&"make_hall_box"))
 	if trip != _trip: return
 	is_travelling = false
 	entered.emit()
@@ -323,9 +324,10 @@ func leave(how: StringName = &"van") -> void:
 		if is_travelling and how != &"van":          # on its way here, the hall is not awake yet
 			_break_off()
 			_put_cat(Things.BESIDE, 0.0)
+			if light: light.call(&"off")
 			_away.back()
 		return
-	var show_it := how == &"van" and way_out != null
+	var show_it := how == &"van"
 	if show_it:
 		if is_travelling: return
 		is_travelling = true
@@ -350,7 +352,7 @@ func _break_off() -> void:
 	_trip += 1
 	_in_a_hurry = false
 	is_travelling = false
-	for w: Node in [way_in, way_out]: if w: w.call(&"stop")
+	for w: Node in [way_in, way_out]: w.call(&"stop")
 
 
 func _wake_up() -> void:
@@ -377,7 +379,7 @@ func _fall_asleep() -> void:
 	Bus.spells_end.emit(&"depot")
 	if Tricks.me: Tricks.me.run.finish()          # it belongs to this place as long as inside is true
 	for i in range(_order.size() - 1, -1, -1): if _parts[_order[i]].has_method(&"sleep"): _parts[_order[i]].call(&"sleep")
-	for n: Node in [tags, pulse, _voice]: if n: n.call(&"sleep")
+	for n: Node in [tags, pulse, _voice]: n.call(&"sleep")
 	things.send_home()
 	inside = false
 	disguise = &""
@@ -386,6 +388,7 @@ func _fall_asleep() -> void:
 	if light: light.call(&"off")
 	place.visible = false
 	place.process_mode = Node.PROCESS_MODE_DISABLED
+	way_in.call(&"put_away")
 	_away.back()
 
 
