@@ -320,8 +320,8 @@ func _look_out(yaw: float) -> void:
 	if eye == null: return
 	eye.snap()
 	eye.yaw = yaw
-	eye.pitch = Box.STEEP
-	eye._climb = CatCamera.steep_of(Box.STEEP)
+	eye.pitch = 0.24
+	eye._climb = Box.STEEP
 
 
 func _look_away() -> void:

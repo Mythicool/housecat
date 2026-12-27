@@ -162,6 +162,8 @@ func _cancel() -> void:
 	await load_place([&"none"])
 	await secs(0.5)
 	var cat := _cat()
+	cat.teleport(Vector3(1.0, 0.02, 2.6), 0.0)          # who has just come home in the box is not posted again before it has left it
+	await secs(0.2)
 	for key: String in ["jump", "back"]:
 		await _sit_in(_home_box())
 		expect(await _until(func() -> bool: return depot.is_travelling, 3.0) >= 0.0, "it begins")
