@@ -5,10 +5,13 @@ extends RefCounted
 const Giant := preload("res://src/under/giant.gd")
 const Work := preload("res://src/under/shell_work.gd")
 const Close := preload("res://src/under/close.gd")
+const Velvet := preload("res://src/under/welcome/velvet.gd")
+const Welcome := preload("res://src/under/welcome/welcome.gd")
+const Letters := preload("res://src/under/spire/letters.gd")
 
 const TOP := 2.4
 const DECK := Rect2(18.05, -3.5, 7.45, 7.0)    ## x, z of the cushion
-const MOSS := Color(0.28, 0.36, 0.23)
+const MOSS := Color(0.175, 0.268, 0.178)
 const MOUTH := Vector3(20.45, 4.55, 0.0)       ## the middle of the opening of the sleeve
 
 
@@ -21,11 +24,18 @@ const BOXES := [          ## place, size, turn in degrees, colour
 	[Vector3(21.9, 0.5, -4.52), Vector3(3.6, 1.25, 1.75), 3.0, Color(0.52, 0.58, 0.60)], [Vector3(22.3, 0.5, -6.05), Vector3(2.9, 0.62, 1.55), -5.0, Color(0.74, 0.69, 0.60)],
 	[Vector3(21.8, 0.5, 4.55), Vector3(3.4, 1.25, 1.75), -4.0, Color(0.62, 0.38, 0.31)], [Vector3(22.4, 0.5, 6.10), Vector3(2.8, 0.62, 1.55), 6.0, Color(0.80, 0.77, 0.66)]]
 
+## What has stood on the cushion for years and has sunk into it: x and z, radius, how deep
+const HEAVY := [[Vector2(19.5, 2.55), 0.88, 0.040], [Vector2(24.2, -2.35), 0.38, 0.030], [Vector2(22.75, -2.85), 0.22, 0.045], [Vector2(24.74, 1.46), 0.13, 0.026]]
+
 static var _mats := {}                         ## asked for before the drawing begins, because that happens on another core
 static var _solids: Array[Array] = []          ## [size, place, surface, dust, climb]
 
 
 static func build(zone: Node3D, under: Node3D) -> void:
+	var velvet := Velvet.new()
+	zone.add_child(velvet)
+	await velvet.prepare(MOSS, under)
+	_mats["velvet"] = velvet.plain
 	await _ask(under)
 	_solids.clear()
 	Work.show(zone, "Overlook", await Work.mesh(under, func(k: Kit) -> void:
@@ -38,15 +48,20 @@ static func build(zone: Node3D, under: Node3D) -> void:
 	for b in _solids: Giant.block(zone, b[0], b[1], b[2], b[4]).set_meta(&"dust", b[3])
 	_solids.clear()
 	_mats.clear()
+	for w: Array in HEAVY: velvet.weigh(w[0], w[1], w[2])
+	await velvet.build(under)
 	_shine(zone, under)
 	await under.call(&"breath")
 	await _things(zone, under)
+	var welcome := Welcome.new()
+	zone.add_child(welcome)
+	await welcome.build(under, velvet)
 
 
 static func _ask(under: Node3D) -> void:
 	var list := {
 		"hide": ["leather", Color(0.42, 0.25, 0.14), 2.2, {"dust": 0.8, "worn": 0.9, "grime": 0.8}], "dark": ["leather", Color(0.20, 0.12, 0.08), 1.8, {"dust": 0.7, "worn": 0.9, "grime": 0.6}],
-		"knob": ["leather", Color(0.26, 0.17, 0.10), 1.2, {"dust": 0.7, "worn": 0.8, "grime": 0.6}], "brass": ["brass", Color.WHITE, 2.0, {"dust": 0.7, "worn": 0.8, "grime": 0.8}],
+		"brass": ["brass", Color.WHITE, 2.0, {"dust": 0.7, "worn": 0.8, "grime": 0.8}],
 		"cord": ["sisal", Color(0.72, 0.62, 0.36), 0.8, {"dust": 0.4, "worn": 0.0, "grime": 0.6}], "lining": ["cotton", Color(0.60, 0.47, 0.34), 1.5, {"dust": 0.2, "worn": 0.0, "grime": 0.8}],
 		"label": ["paper", Color(0.88, 0.82, 0.68), 2.0, CARD], "foot": ["brass", Color(0.95, 0.90, 0.82), 2.0, {"dust": 0.55, "worn": 0.8, "grime": 0.8}],
 		"shade": ["gloss", Color(0.10, 0.27, 0.16), 2.0, {"dust": 0.7, "worn": 0.5, "grime": 0.5}]}
@@ -54,9 +69,6 @@ static func _ask(under: Node3D) -> void:
 	for n: String in list:
 		_mats[n] = Giant.old(list[n][0], list[n][1], list[n][2], list[n][3])
 		await under.call(&"breath")
-	_mats["velvet"] = _velvet(MOSS)
-	_mats["roll"] = _velvet(MOSS * Color(1.06, 1.04, 0.98))
-	await under.call(&"breath")
 	_mats["tweed"] = _tweed()
 	_mats["enamel"] = Mats.plain(Color(0.95, 0.92, 0.84), 0.5)
 	await under.call(&"breath")
@@ -72,50 +84,89 @@ static func _suitcase(k: Kit) -> void:
 	var c := Vector3(21.72, 1.0, 0.0)
 	k.box(Vector3(7.1, 1.06, 6.7), c + Vector3(0, 0.02, 0), hide, 0.14)
 	k.box(Vector3(7.16, 0.05, 6.76), c + Vector3(0, 0.14, 0), brass, 0.015)          # the seam where it opens
-	for z: float in [-2.1, 2.1]:
-		k.box(Vector3(0.07, 1.0, 0.42), c + Vector3(3.57, 0.02, z), dark, 0.03)
-		k.box(Vector3(0.05, 0.34, 0.58), c + Vector3(3.62, 0.10, z), brass, 0.02)
-		k.rod(c + Vector3(3.66, 0.10, z - 0.20), c + Vector3(3.66, 0.10, z + 0.20), 0.035, brass)
-	for y: float in [-0.52, 0.55]:
-		for s: float in [-1.0, 1.0]:
-			for i in 15: k.sphere(Vector3(0.022, 0.05, 0.05), c + Vector3(3.55, y * 0.82, s * 3.2 - s * i * 0.12 if i < 5 else (i - 9.5) * 0.52), brass, 12)
-	for s: float in [-1.0, 1.0]: k.box(Vector3(0.62, 0.62, 0.62), c + Vector3(3.29, -0.24, s * 3.09), dark, 0.16)
+	var face := c + Vector3(3.55, 0, 0)
+	# Piping follows the rounded corners. Skip the studs under the straps.
+	for y: float in [-0.37, 0.40]:
+		var welt := []
+		for p: Vector2 in Kit.round_rect(7.112, 6.712, 0.15, 6):
+			welt.append(c + Vector3(p.x, y, p.y))
+		welt.append(welt[0])
+		k.tube(welt, 0.021, Kit.HERE, dark, false, 0, 8)
+		for i in range(-8, 9):
+			if absi(i) == 6: continue
+			k.sphere(Vector3(0.019, 0.029, 0.029), face + Vector3(0.019, y, i * 0.35), brass, 10)
+	for s: float in [-1.0, 1.0]:
+		var corner := c + Vector3(3.29, -0.24, s * 3.09)
+		k.box(Vector3(0.62, 0.62, 0.62), corner, dark, 0.16)
+		for y: float in [-0.10, 0.10]:
+			for d: float in [-0.105, 0.105]:
+				k.sphere(Vector3(0.016, 0.026, 0.026), corner + Vector3(0.31, y, d), brass, 10)
+				k.sphere(Vector3(0.026, 0.026, 0.016), corner + Vector3(d, y, s * 0.31), brass, 10)
+		_clasp(k, face + Vector3(0, 0, s * 2.10))
+	_handle(k, face)
 	_solids.append([Vector3(7.1, 1.1, 6.7), c, &"fabric", 0.4, false])
 
 
+static func _clasp(k: Kit, at: Vector3) -> void:
+	var brass: Material = _mats.brass
+	var dark: Material = _mats.dark
+	k.box(Vector3(0.07, 1.0, 0.42), at + Vector3(0.02, 0.02, 0), dark, 0.03)
+	for s: float in [-1.0, 1.0]:
+		for i in 17:
+			var y := -0.405 + i * 0.052
+			if y > -0.10 and y < 0.36: continue
+			k.box(Vector3(0.007, 0.034, 0.010), at + Vector3(0.055, y, s * 0.155), _mats.cord, 0.0)
+		k.box(Vector3(0.052, 0.201, 0.545), at + Vector3(0.070, 0.14 + s * 0.109, 0), brass, 0.019)
+		for d: float in [-1.0, 1.0]:
+			k.sphere(Vector3(0.010, 0.021, 0.021), at + Vector3(0.096, 0.14 + s * 0.146, d * 0.218), brass, 10)
+	k.rod(at + Vector3(0.108, 0.264, -0.157), at + Vector3(0.108, 0.264, 0.157), 0.035, brass)
+	k.box(Vector3(0.038, 0.296, 0.187), at + Vector3(0.115, 0.116, 0), brass, 0.018)
+	k.sphere(Vector3(0.008, 0.033, 0.033), at + Vector3(0.134, 0.091, 0), dark, 12)
+	k.box(Vector3(0.008, 0.066, 0.024), at + Vector3(0.135, 0.055, 0), dark, 0.003)
+
+
+## A handle hanging from its pivots. The leather clears the floor and sits
+## inside the cushion's lip so it stays out of the way of the bridge.
+static func _handle(k: Kit, at: Vector3) -> void:
+	var brass: Material = _mats.brass
+	for s: float in [-1.0, 1.0]:
+		var pivot := at + Vector3(0, -0.025, s * 0.745)
+		k.box(Vector3(0.055, 0.232, 0.285), pivot, _mats.dark, 0.026)
+		k.box(Vector3(0.041, 0.18, 0.24), pivot + Vector3.RIGHT * 0.045, brass, 0.019)
+		for d: float in [-1.0, 1.0]:
+			k.sphere(Vector3(0.037, 0.058, 0.035), pivot + Vector3(0.081, 0, d * 0.078), brass, 12)
+		k.rod(pivot + Vector3(0.098, 0, -0.085), pivot + Vector3(0.098, 0, 0.085), 0.026, brass)
+		k.tube([pivot + Vector3.RIGHT * 0.098, at + Vector3(0.123, -0.172, s * 0.68),
+			at + Vector3(0.145, -0.252, s * 0.53), at + Vector3(0.145, -0.26, s * 0.425)],
+			[0.044, 0.049, 0.055, 0.055], Kit.HERE, _mats.dark, true, 1, 12)
+		for z: float in [0.449, 0.487]:
+			var mid := at + Vector3(0.145, -0.258, s * z)
+			k.tube([mid + Vector3.FORWARD * 0.010, mid + Vector3.BACK * 0.010], 0.071, Kit.HERE, brass, false, 1, 18)
+	var grip := at + Vector3(0.145, -0.26, 0)
+	k.tube([grip + Vector3.FORWARD * 0.449, grip, grip + Vector3.BACK * 0.449],
+		[0.066, 0.077, 0.066], Kit.HERE, _mats.hide, false, 1, 20)
+	for i in range(-8, 9):
+		var z := i * 0.050
+		k.box(Vector3(0.008, 0.009, 0.033), grip + Vector3(0.075 - absf(z) * 0.025, 0.015, z), _mats.cord, 0.0)
+
+
+## Its sides and the two cords around it. The tufted upper side is welcome/velvet.gd.
 static func _cushion(k: Kit) -> void:
-	var velvet: Material = _mats.velvet
-	var cord: Material = _mats.cord
 	var mid := Vector3(DECK.get_center().x, 0, DECK.get_center().y)
-	# its top is nearly flat, because one walks on it: a shallow hollow at every button, and it rounds off at the rim
-	var half := DECK.size * 0.5
-	var f := func(u: float, v: float) -> Vector3:
-		var p := Vector2(lerpf(-1.0, 1.0, u), lerpf(-1.0, 1.0, v))
-		var x := p.x * half.x
-		var z := p.y * half.y
-		var rim := minf(half.x - absf(x), half.y - absf(z))
-		var y := TOP - 0.42 * pow(1.0 - clampf(rim / 0.42, 0.0, 1.0), 2.4)
-		var cell := Vector2(fposmod(x + 0.62, 1.24) - 0.62, fposmod(z + 0.58, 1.16) - 0.58)
-		y -= 0.085 * exp(-cell.length_squared() * 26.0) + 0.028 * exp(-minf(absf(cell.x), absf(cell.y)) * 16.0) * smoothstep(0.2, 0.8, rim)
-		return Vector3(mid.x + x, y, mid.z + z)
-	k.sheet(96, 90, f, Kit.HERE, velvet, DECK.size)
-	k.extrude(Kit.round_rect(DECK.size.x, DECK.size.y, 0.30, 5), 0.50, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(mid.x, 1.76, mid.z)), velvet, 0.16)
-	var ring := Kit.round_rect(DECK.size.x + 0.02, DECK.size.y + 0.02, 0.30, 6)
-	for y: float in [1.99, 1.56]:
+	k.extrude(Kit.round_rect(DECK.size.x, DECK.size.y, 0.30, 5), 0.50, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(mid.x, 1.76, mid.z)), _mats.velvet, 0.16)
+	# Both cords bite into the bevel, including on the underside seen from the floor.
+	var ring := Kit.round_rect(DECK.size.x, DECK.size.y, 0.30, 6)
+	for y: float in [1.88, 1.64]:
 		var p := []
 		for q: Vector2 in ring: p.append(Vector3(mid.x + q.x, y, mid.z + q.y))
 		p.append(p[0])
-		k.tube(p, 0.055, Kit.HERE, cord, false, 0, 10)
-	for i in range(-2, 3):
-		for j in range(-2, 3):
-			var at := Vector3(mid.x + i * 1.24, TOP - 0.075, mid.z + j * 1.16)
-			k.sphere(Vector3(0.075, 0.034, 0.075), at, _mats.knob, 20)
+		k.tube(p, 0.055, Kit.HERE, _mats.cord, false, 0, 10)
 	_solids.append([Vector3(DECK.size.x - 0.2, 0.9, DECK.size.y - 0.2), Vector3(mid.x, TOP - 0.45, mid.z), &"fabric", 0.2, false])
 
 
 ## The slide. A long roll that leans against the mouth of the sleeve and runs out flat on the cushion. Behind it is an empty corner.
 static func _bolster(k: Kit) -> void:
-	var velvet: Material = _mats.roll
+	var velvet: Material = _mats.velvet
 	var cord: Material = _mats.cord
 	var line: Array[Vector2] = []          # x, y of the top, from the sleeve to the cushion
 	for i in 17:
@@ -148,14 +199,6 @@ static func _bolster(k: Kit) -> void:
 
 static func _slope(u: float) -> float:
 	return smoothstep(-0.18, 1.0, u) * 1.09 - 0.09 if u < 1.0 else 1.0
-
-
-## The velvet of the sofa, but few hands have brushed it: large pale patches would look like a uniform.
-static func _velvet(tint: Color) -> Material:
-	var m := Giant.old("velvet", tint, 1.6, {"dust": 0.30, "worn": 0.0, "grime": 0.35}) as ShaderMaterial
-	m.set_shader_parameter("brushed", 0.38)
-	m.set_shader_parameter("sheen", 0.65)
-	return m
 
 
 # --- the coat ---
@@ -191,8 +234,19 @@ static func _sleeve(k: Kit) -> void:
 			var r := lerpf(wide[i], wide[i + 1], w)
 			var fold := 0.085 * sin(v * 26.0 + 1.6 * sin(turn)) * smoothstep(0.10, 0.35, v) * (0.5 + 0.5 * cos(turn + 0.8)) + 0.035 * sin(turn * 3.0 + v * 9.0) + 0.02 * sin(turn * 7.0 - v * 14.0)
 			r += fold - layer * 0.05
+			# The lining folds shut round the bend before the masonry cuts
+			# through the coat. Keep the open end clear of the sliding cat.
+			if layer == 1:
+				r *= 1.0 - smoothstep(0.18, 0.38, v) * 0.998
 			return at + (x * cos(turn) * 1.08 + y * sin(turn) * 0.90) * r
-		k.sheet(56, 90, f, Kit.HERE, tweed if layer == 0 else lining, Vector2(5.4, 9.5))
+		if layer == 0:
+			k.sheet(56, 90, f, Kit.HERE, tweed, Vector2(5.4, 9.5))
+		else:
+			k.sheet(56, 36, func(u: float, v: float) -> Vector3: return f.call(u, v * 0.4), Kit.HERE, lining, Vector2(5.4, 3.8))
+			var cloth: Kit.Buf = k._bufs[lining]
+			for j in cloth.v.size():
+				var shade := 1.0 - 0.99 * smoothstep(0.68, 2.05, cloth.v[j].distance_to(MOUTH))
+				cloth.c[j] = Color(shade, shade, shade)
 	# the cuff: a second, wider ring of cloth, thick at its edge
 	var out := (way[0] - way[1]).normalized()
 	var right := out.cross(Vector3.UP).normalized()
@@ -202,6 +256,17 @@ static func _sleeve(k: Kit) -> void:
 		var r := 0.87 + 0.075 * sin(v * PI) + 0.03 * sin(turn * 3.0) + 0.02 * sin(turn * 5.0 + 1.0)
 		return way[0] + out * lerpf(0.05, -0.62, v) + (right * cos(turn) * -1.08 + up * sin(turn) * 0.90) * r
 	k.sheet(56, 10, cuff, Kit.HERE, tweed, Vector2(5.4, 0.8), 0.05)
+	# Follow the rolled hem, including the changes of radius in the cuff.
+	var piping := []
+	for i in 113: piping.append(cuff.call(i / 112.0, 0.0))
+	k.tube(piping, 0.018, Kit.HERE, _mats.dark, false, 0, 7)
+	for i in 60:
+		var stitch := []
+		for j in 4:
+			var u := (i + 0.12 + j * 0.24) / 60.0
+			var p: Vector3 = cuff.call(u, 0.105)
+			stitch.append(p + (p - MOUTH).normalized() * (-0.007 if j == 0 or j == 3 else 0.005))
+		k.tube(stitch, 0.005, Kit.HERE, _mats.cord, false, 0, 5)
 	for i in 3:
 		var turn := 0.35 + i * 0.36
 		var n := (right * cos(turn) * 1.08 + up * sin(turn) * 0.90).normalized()
@@ -220,8 +285,41 @@ static func _boxes(k: Kit) -> void:
 		k.box(Vector3(s.x - 0.10, s.y - 0.06, s.z - 0.10), at * Kit.put(0, s.y * 0.5 - 0.03, 0), card, 0.025)
 		k.box(Vector3(s.x, lid, s.z), at * Kit.put(0, s.y - lid * 0.5, 0), card, 0.03)
 		var out := signf((a[0] as Vector3).z)
-		k.box(Vector3(0.95, s.y * 0.30, 0.012), at * Kit.put(s.x * 0.16, s.y * 0.30, out * (s.z * 0.5 - 0.045)), _mats.label, 0.002)
+		_box_finish(k, i, at, s, lid, out)
 		_solids.append([s, at * Kit.put(0, s.y * 0.5, 0), &"paper", 0.5, false])
+
+
+## A folded paper edge, a brass finger pull and the stock ticket on the end
+## facing the stairs. The same old paper takes the ink, so no new draw calls.
+static func _box_finish(k: Kit, i: int, at: Transform3D, s: Vector3, lid: float, out: float) -> void:
+	var paper: Material = _mats.label
+	var front := at * Transform3D(Basis(Vector3.UP, PI if out < 0.0 else 0.0), Vector3(0, 0, out * (s.z * 0.5 - 0.05)))
+	var y := (s.y - lid) * 0.49
+	var h := minf(s.y * 0.36, 0.32)
+	var label := front * Kit.put(s.x * -0.185, y, 0.005, 0.0, 0.0, -1.8 + i)
+	var tint := k.tint
+	k.box(Vector3(0.97, h, 0.013), label, paper, 0.003)
+	k.tint = Color(0.16, 0.085, 0.045)
+	for sign_: float in [-1.0, 1.0]:
+		k.box(Vector3(0.927, 0.007, 0.003), label * Kit.put(0, h * 0.42 * sign_, 0.007), paper, 0.0)
+		k.box(Vector3(0.007, h * 0.84, 0.003), label * Kit.put(0.46 * sign_, 0, 0.007), paper, 0.0)
+	k.box(Vector3(0.008, h * 0.84, 0.003), label * Kit.put(0.138, 0, 0.007), paper, 0.0)
+	Letters.write(k, ["WINTER", "OXFORD", "SUEDE", "LOAFER"][i], 0.075, paper,
+		func(p: Vector2) -> Vector3: return label * Vector3(p.x - 0.16, p.y, 0.009))
+	Letters.write(k, ["38", "42", "39", "41"][i], minf(h * 0.55, 0.15), paper,
+		func(p: Vector2) -> Vector3: return label * Vector3(p.x + 0.297, p.y, 0.009))
+	# Raw card just under the printed wrap. Two folded corners at the short end.
+	k.tint = Color(0.65, 0.52, 0.37)
+	k.box(Vector3(s.x - 0.025, 0.016, s.z - 0.025), at * Kit.put(0, s.y - lid - 0.004, 0), paper, 0.006)
+	for side: float in [-1.0, 1.0]:
+		var x := side * (s.x * 0.5 - 0.082)
+		k.box(Vector3(0.105, lid - 0.044, 0.008), front * Kit.put(x, s.y - lid * 0.5, 0.05), paper, 0.004)
+		k.box(Vector3(0.017, lid - 0.044, s.z - 0.07), at * Kit.put(side * (s.x * 0.5 - 0.006), s.y - lid * 0.5, 0), paper, 0.004)
+	k.tint = Color(0.013, 0.010, 0.008)
+	var eye := front * Kit.put(0.42, y, 0.004, 0, 90)
+	k.lathe([[0.088, 0.0], [0, 0.0]], eye, paper, 0.0, 32)
+	k.tint = tint
+	k.lathe([[0.102, -0.006], [0.098, 0.008], [0.082, 0.010], [0.077, 0.003], [0.077, -0.004]], eye, _mats.brass, 0.002, 32)
 
 
 ## An old desk lamp stands on the cushion as a beacon. Its light falls on the place where the cat lands.
@@ -236,6 +334,14 @@ static func _lamp(k: Kit) -> void:
 	k.lathe([[0.62, -0.44], [0.60, -0.40], [0.47, -0.08], [0.24, 0.14], [0.11, 0.20], [0.10, 0.26], [0, 0.26]], shade, _mats.shade, 0.02, 56)
 	k.lathe([[0, 0.12], [0.20, 0.10], [0.44, -0.10], [0.585, -0.40], [0.62, -0.44]], shade, _mats.enamel, 0.02, 56)
 	k.lathe([[0.60, -0.455], [0.635, -0.455], [0.635, -0.42], [0.60, -0.42]], shade, brass, 0.005, 56)
+	# The socket, a beaded switch chain hanging vertically from the tilted
+	# shade, and the heavy turned end that can be seen from the steps.
+	k.lathe([[0.105, -0.046], [0.14, -0.032], [0.14, 0.09], [0.115, 0.118]], shade, brass, 0.006, 32)
+	var hook := shade * Vector3(0, -0.44, 0.61)
+	k.rod(hook, hook + Vector3.DOWN * 0.91, 0.006, _mats.dark)
+	for i in 23:
+		k.sphere(0.016, hook + Vector3.DOWN * (0.016 + i * 0.039), brass, 8)
+	k.lathe([[0, -0.15], [0.047, -0.13], [0.058, -0.10], [0.036, -0.045], [0.023, -0.014], [0.026, 0.0], [0, 0.0]], hook + Vector3.DOWN * 0.9, brass, 0.006, 18)
 	_solids.append([Vector3(1.3, 0.24, 1.3), foot + Vector3(0, 0.12, 0), &"metal", 0.5, false])
 	_solids.append([Vector3(0.22, 3.6, 0.22), foot + Vector3(-0.08, 1.9, 0.06), &"metal", 0.0, true])
 
@@ -265,13 +371,10 @@ static func _shine(zone: Node3D, under: Node3D) -> void:
 	if air: air.call(&"fill", &"sleeve", Vector3(20.6, 5.7, 2.4), Color(1.0, 0.78, 0.54), 2.2, 7.0)          # what the shade throws back onto the coat
 
 
-## Something near for the first look. The way east stays free, and 0.8 m around the bellows at (24.2, 2.4, -2.35).
+## What stands there for good. The way east stays free, and 0.8 m around the bellows at (24.2, 2.4, -2.35). Everything loose, and the ball of yarn: welcome/welcome.gd.
 static func _things(zone: Node3D, under: Node3D) -> void:
-	for a: Array in [[&"dice", 26.0, Kit.put(22.75, TOP - 0.03, -2.85, 24), {"dust": 0.65}], [&"yarn_ball", 13.0, Kit.put(24.2, TOP - 0.05, 2.5, 200), {"dust": 0.5, "color": Color(0.34, 0.45, 0.48)}],
-			[&"coin", 17.0, Transform3D(Basis.from_euler(Vector3(0.07, 0.6, 0.05)), Vector3(22.3, TOP - 0.01, -1.95)), {"dust": 0.6}], [&"button", 22.0, Kit.put(25.0, TOP - 0.02, 1.35, 40), {"color": Color(0.58, 0.22, 0.17), "dust": 0.6}]]:
+	for a: Array in [[&"dice", 26.0, Kit.put(22.75, TOP - 0.05, -2.85, 24), {"dust": 0.65}],
+			[&"coin", 17.0, Transform3D(Basis.from_euler(Vector3(0.07, 0.6, 0.05)), Vector3(22.3, TOP + 0.005, -1.95)), {"dust": 0.6}], [&"button", 22.0, Transform3D(Basis.from_euler(Vector3(0.05, 0.7, -0.09)), Vector3(25.02, TOP - 0.005, -1.22)), {"color": Color(0.80, 0.72, 0.56), "dust": 0.5}]]:
 		await Giant.prepare(under, a[0], a[1], a[3])
 		Giant.stand(zone, a[0], a[1], a[2], a[3])
-		await under.call(&"breath")
-	for a: Array in [[&"button", 1.0, Vector3(22.4, TOP, 1.9)], [&"coin", 1.5, Vector3(24.7, TOP, -1.2)], [&"hair_tie", 1.0, Vector3(21.6, TOP, -2.2)]]:
-		Giant.thing(a[0], Transform3D(Basis(Vector3.UP, 1.0), a[2]), {"times": a[1]})
 		await under.call(&"breath")
