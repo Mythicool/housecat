@@ -9,6 +9,8 @@ const Trio := preload("res://src/under/sound/trio.gd")
 const MAKERS := {"hall": preload("res://src/under/sound/make_hall.gd"), "above": preload("res://src/under/sound/make_above.gd"), "machines": preload("res://src/under/sound/make_machines.gd"), "things": preload("res://src/under/sound/make_things.gd")}
 const OWN := "res://src/under/sound"
 const HOME := "user://cache/under/"
+const TALL: Array[StringName] = [&"pan", &"fall_wood", &"fall_metal", &"fall_china", &"fall_soft"]          ## the near walls lift the peaks of these to the edge
+const EDGE := 0.88                       ## of full scale
 const AT_ONCE := 22.0                    ## seconds of sound in one job. The trio of the house needs the same thread every quarter of a second
 
 var takes := {}                          ## name -> [[stream, loudness], ...]
@@ -69,10 +71,21 @@ static func _render(y: Synth, s: Score, names: Array[StringName], done: Callable
 		var one := []
 		for i: int in List.ROWS[n][3]:
 			if k >= made.size(): return
-			one.append([Bank.wav(made[k].pcm, made[k].loop), made[k].average if made[k].loop else made[k].loud])
+			var down := _lower(made[k].pcm) if n in TALL else 0.0
+			one.append([Bank.wav(made[k].pcm, made[k].loop), (made[k].average if made[k].loop else made[k].loud) + down])
 			k += 1
 		list[n] = one
 	if done.is_valid(): done.call_deferred(list, (Time.get_ticks_usec() - t0) / 1000.0)
+
+
+## Takes the peak down to EDGE. Returns by how many dB, so that it is played as loud as before.
+static func _lower(pcm: PackedByteArray) -> float:
+	var top := 0
+	for i in range(0, pcm.size() - 1, 2): top = maxi(top, absi(pcm.decode_s16(i)))
+	var much := EDGE * 32767.0 / maxi(top, 1)
+	if much >= 1.0: return 0.0
+	for i in range(0, pcm.size() - 1, 2): pcm.encode_s16(i, int(pcm.decode_s16(i) * much))
+	return linear_to_db(much)
 
 
 func _back(list: Dictionary, ms: float) -> void:

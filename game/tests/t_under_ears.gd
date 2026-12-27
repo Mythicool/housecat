@@ -1,34 +1,56 @@
 extends "res://tests/under_bench.gd"
-## For ears: writes what one hears in the hall as wav files into the folder of the pictures, for tools/ask_gemini.sh, and measures how well the trio keeps the time of the metronome.
-##   QUIET=1 TAG=ears bash tools/gd.sh 100 --audio-driver Dummy --resolution 640x360 -- --auto=t_under_ears --mods=core,gen,house,props,cat,audio --only=hall,trio,things
-##   --only=takes writes every single take instead: ear_<name>_<number>.wav. This one also works on the HP with WIN=1, the others need the speed of real time
-## Refuses to make noise in the room: only with the Dummy driver.
+## For ears. It needs a window for the graphics card and the Dummy driver, so on the HP:
+##   JOBS=3 WIN=1 bash tools/hp.sh <<< "ears 200 --auto=t_under_ears --mods=core,gen,house,props,cat,audio --only=peaks,beat"
+##   peaks                        no take touches full scale
+##   beat                         a minute beside the metronome: is the trio on its beat? Also as ear_beat_music.wav and ear_beat_clock.wav
+##   overlook records storm       what one hears there, ear_<name>.wav, for tools/ask_gemini.sh
+## While it records nothing is drawn, and each picture waits until the driver has played as much sound. So the game and its sound go together, as they do on a real sound card,
+## on a slow graphics card and with fixed steps too. The clock of the Dummy driver is 3 percent slow, and it takes 93 ms of sound at once: beside the clock of the computer a beat would seem to run away.
 
 const CLOCK := Vector3(32.2, 4.6, 0.0)
+const MOST := 32600                            ## of 32767
+const LATE := 0.030                            ## seconds beside the beat that nobody hears
 
 var _sound: Node3D
-var _tape := AudioEffectRecord.new()
+var _tapes: Array[AudioEffectRecord] = []
+var _began := -1.0                             ## seconds of sound that were played when the tapes began
+var _pictures := 0
 
 
 func go() -> void:
 	if not expect(AudioServer.get_driver_name() == "Dummy" and Sfx.ready_, "sound is made, and nobody is woken up"): return
-	await there([&"sound"] if World.arg("only") == "takes" else [&"sound", &"metronome", &"cliffs", &"vinyl"])
+	var parts: Array[StringName] = [&"sound"]
+	if wants(&"beat") or wants(&"overlook") or wants(&"records") or wants(&"storm"): parts.append(&"metronome")
+	if wants(&"records") or wants(&"storm"): parts.append_array([&"vinyl", &"cliffs", &"dunes"])
+	if wants(&"storm"): parts.append(&"storm")
+	await there(parts)
 	_sound = under.part(&"sound")
-	while not _sound.shop.is_full: await wait(5)
-	await wait(5)
-	if World.arg("only") == "takes":
-		_takes()
-		return
+	while not _sound.playing: await wait(5)
+	if wants(&"peaks"): _peaks()
 	AudioServer.set_bus_mute(0, false)
-	_tape.format = AudioStreamWAV.FORMAT_16_BITS
-	AudioServer.add_bus_effect(0, _tape)
 	(World.cat as Cat).set_physics_process(false)
-	if wants(&"hall"): await _record("hall", 20.0, func() -> void: _stand(Under.HERE))
-	if wants(&"trio"): await _trio()
-	if wants(&"things"): await _things()
-	AudioServer.remove_bus_effect(0, AudioServer.get_bus_effect_count(0) - 1)
+	_stand(Under.HERE)
+	get_viewport().disable_3d = true
+	if wants(&"beat"): await _beat()
+	if wants(&"overlook"): await _record([&"Master"], ["overlook"], _wait.bind(Under.HERE, 16.0))
+	if wants(&"records"): await _record([&"Master"], ["records"], _records)
+	if wants(&"storm"): await _record([&"Master"], ["storm"], _storm)
+	get_viewport().disable_3d = false
 	(World.cat as Cat).set_physics_process(true)
 	await home()
+
+
+## Each picture waits until it is its turn.
+func _process(_dt: float) -> void:
+	if _began < 0.0: return
+	_pictures += 1
+	var goal := _began + _pictures / 60.0
+	var least := Time.get_ticks_msec() + 300
+	while _played() < goal and Time.get_ticks_msec() < least: OS.delay_usec(1000)
+
+
+## The player of the trio runs as long as the cat is here, also when it is silent.
+func _played() -> float: return _sound.trio._player.get_playback_position() + AudioServer.get_time_since_last_mix()
 
 
 func _stand(at: Vector3) -> void:
@@ -36,49 +58,81 @@ func _stand(at: Vector3) -> void:
 	look(at + Vector3(-0.6, 0.5, 0.0), at + Vector3.RIGHT * 3.0)
 
 
-func _record(title: String, long: float, what: Callable) -> void:
-	what.call()
-	await secs(0.5)
-	_tape.set_recording_active(true)
-	await secs(long)
-	_tape.set_recording_active(false)
-	expect(_tape.get_recording().save_to_wav(dir.path_join("ear_%s.wav" % title)) == OK, "recorded " + title)
+func _wait(at: Vector3, long: float) -> void:
+	_stand(at)
+	await wait(int(long * 60.0))
 
 
-## Off is told in beats of the trio, two for each tick.
-func _trio() -> void:
-	var clock: Node = under.part(&"metronome")
-	var trio: RefCounted = _sound.trio
-	var off: Array[float] = []
-	var note := func(_side: int) -> void: if trio.playing != Band.REST: off.append(trio.off)
-	clock.connect(&"ticked", note)
-	await _record("trio", 16.0, func() -> void: _stand(CLOCK + Vector3(-1.6, -1.4, 1.0)))
-	clock.disconnect(&"ticked", note)
-	var late := off.slice(off.size() / 2)
-	var worst := 0.0
-	for x in late: worst = maxf(worst, absf(x))
-	print("  trio  %.2f ticks a second, beats beside the tick: %s" % [clock.call(&"beat"), off.map(func(x: float) -> float: return snappedf(x, 0.01))])
-	expect(late.size() >= 4 and worst < 0.12, "the trio is on the beat of the metronome, at most %.2f beats beside it" % worst)
+## All tapes begin in the same moment.
+func _record(buses: Array[StringName], titles: Array[String], what: Callable) -> void:
+	for b in buses:
+		_tapes.append(AudioEffectRecord.new())
+		_tapes.back().format = AudioStreamWAV.FORMAT_16_BITS
+		AudioServer.add_bus_effect(AudioServer.get_bus_index(b), _tapes.back())
+	_pictures = 0
+	_began = _played()
+	AudioServer.lock()
+	for t in _tapes: t.set_recording_active(true)
+	AudioServer.unlock()
+	await what.call()
+	for t in _tapes: t.set_recording_active(false)
+	var pace := _pictures / 60.0 / (_played() - _began)
+	_began = -1.0
+	expect(absf(pace - 1.0) < 0.02, "%s was played with a pace of %.3f" % [titles[0], pace])
+	for i in buses.size():
+		expect(_tapes[i].get_recording().save_to_wav(dir.path_join("ear_%s.wav" % titles[i])) == OK, "recorded " + titles[i])
+		var bus := AudioServer.get_bus_index(buses[i])
+		AudioServer.remove_bus_effect(bus, AudioServer.get_bus_effect_count(bus) - 1)
+	_tapes.clear()
 
 
-## One after the other, as the player sets them off.
-func _things() -> void:
-	_stand(Vector3(38.5, 2.2, 0.0))
-	var row := [[&"pan", 42.5, 2.0], [&"pan_gong", 42.5, 2.6], [&"peg", 37.0, 0.7], [&"peg", 37.0, 0.9], [&"fall_wood", 41.0, 2.0], [&"fall_metal", 41.0, 2.4], [&"fall_china", 41.0, 2.0], [&"fall_soft", 41.0, 1.6], [&"scratch", 41.0, 1.0], [&"bellows", 40.0, 2.2], [&"key_0", 40.0, 0.4], [&"key_4", 40.0, 0.4], [&"key_7", 40.0, 2.5]]
-	var long := 0.0
-	for r: Array in row: long += r[2]
-	var play := func() -> void:
-		await secs(0.6)
-		for r: Array in row:
-			_sound.play(r[0], Vector3(r[1], 2.0, 1.0))
-			await secs(r[2])
-	await _record("things", long + 0.3, play)
-
-
-func _takes() -> void:
-	var n := 0
+func _peaks() -> void:
+	var over := []
 	for id: StringName in _sound.shop.takes:
 		var list: Array = _sound.shop.takes[id]
 		for i in list.size():
-			if (list[i][0] as AudioStreamWAV).save_to_wav(dir.path_join("ear_%s_%d.wav" % [id, i])) == OK: n += 1
-	expect(n > 100, "%d takes are written" % n)
+			var top := _top((list[i][0] as AudioStreamWAV).data)
+			if top > MOST: over.append("%s_%d" % [id, i])
+	expect(over.is_empty(), "no take touches full scale %s" % [over])
+
+
+static func _top(pcm: PackedByteArray) -> int:
+	var top := 0
+	for i in range(0, pcm.size() - 1, 2): top = maxi(top, absi(pcm.decode_s16(i)))
+	return top
+
+
+## The first ten seconds are for finding each other.
+func _beat() -> void:
+	var clock: Node = under.part(&"metronome")
+	var trio: RefCounted = _sound.trio
+	var off: Array[float] = []
+	var note := func(_side: int) -> void: if trio.playing != Band.REST: off.append(trio.off * 60.0 / trio._tempo)
+	clock.connect(&"ticked", note)
+	await _record([&"Music", &"Effects"], ["beat_music", "beat_clock"], _wait.bind(CLOCK + Vector3(-1.6, -1.4, 1.0), 72.0))
+	clock.disconnect(&"ticked", note)
+	print("  trio  %.2f ticks a second, milliseconds beside each: %s" % [clock.call(&"beat"), off.map(func(x: float) -> int: return roundi(x * 1000.0))])
+	var worst := 0.0
+	for x in off.slice(9): worst = maxf(worst, absf(x))
+	expect(off.size() > 55 and worst < LATE, "over %d ticks the trio is at most %.0f ms beside the metronome" % [off.size(), worst * 1000.0])
+
+
+## The trio beside the metronome, then the same trio out of the groove, and a scratch.
+func _records() -> void:
+	var vinyl: Node = under.part(&"vinyl")
+	await _wait(CLOCK + Vector3(-1.6, -1.4, 1.0), 7.0)
+	var arm: Node = vinyl.get(&"arms")[0]
+	vinyl.call(&"spin", 3.5)
+	arm.call(&"shove", arm.call(&"needle"), Vector3.ZERO)
+	await _wait(arm.call(&"needle") + Vector3(0.0, 1.0, 0.0), 8.0)
+	arm.call(&"shove", arm.call(&"needle"), Vector3.ZERO)
+	vinyl.call(&"spin", -5.0)
+	await _wait(arm.call(&"needle") + Vector3(0.0, 1.0, 0.0), 4.0)
+
+
+func _storm() -> void:
+	var storm: Node = under.part(&"storm")
+	_stand(Vector3(33.0, 3.4, -3.0))
+	storm.call(&"begin", &"up")
+	await wait(37 * 60)
+	storm.call(&"over")

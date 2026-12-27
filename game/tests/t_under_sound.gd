@@ -1,4 +1,4 @@
-extends "res://tests/under_bench.gd"
+extends "res://tests/t_under_ears.gd"
 ## Needs a renderer and audio. --audio-driver Dummy -- --auto=t_under_sound --mods=core,gen,house,props,cat,audio
 ## --tape saves the overlook, needles and key ring to the test output directory with the Dummy driver.
 
@@ -14,7 +14,7 @@ func go() -> void:
 	_music = Music.on
 	_air = Ambience.on
 	var parts := [&"sound"]
-	if wants(&"machines") or wants(&"quiet") or wants(&"cost"):
+	if wants(&"machines") or wants(&"quiet") or wants(&"cost") or wants(&"storm"):
 		parts.append_array([&"metronome", &"cliffs", &"vinyl", &"storm", &"dunes"])
 	await there(parts)
 	sound = under.part(&"sound")
@@ -27,6 +27,7 @@ func go() -> void:
 	if wants(&"quiet"): await _quiet()
 	if wants(&"machines"): await _machines()
 	if wants(&"cost"): await _cost()
+	if wants(&"storm"): await _vacuum()
 	game_view()
 	await _leave()
 	if wants(&"loops"):
@@ -133,6 +134,14 @@ func _machines() -> void:
 	expect(not clock.own_sound and sound.heard == n + 2, "clock uses the two hall takes")
 	await secs(1.4)
 	expect(sound.trio.playing != Band.REST and absf(sound.trio._tempo - clock.beat() * 120.0) < 9.0, "the live trio follows the metronome")
+	var handles := sound._loops.duplicate()
+	var wires := sound._wires.size()
+	var fallback := sound._fallback.duplicate()
+	var gain := sound.trio._player.volume_db
+	sound.wake()
+	expect(sound._loops == handles and sound._wires.size() == wires, "a second wake keeps the same loops and callbacks")
+	expect(sound._fallback == fallback, "a second wake preserves the machine settings saved for departure")
+	expect(sound.trio._player.volume_db == gain, "a second wake preserves the live trio's gain")
 	n = sound.heard
 	scale_.landed.emit(0, 10.0, null)
 	scale_.threw.emit(1, 7.0, [])
@@ -165,6 +174,31 @@ func _machines() -> void:
 	cat.global_transform = old
 	cat.reset_physics_interpolation()
 	cat.set_physics_process(moving)
+
+
+## The loudest thing down here, although it is 20 m away. The tape is ear_storm.wav.
+func _vacuum() -> void:
+	_sound = sound
+	var cat := World.cat
+	cat.set_physics_process(false)
+	var mute := AudioServer.is_bus_mute(0)
+	AudioServer.set_bus_mute(0, false)
+	get_viewport().disable_3d = true
+	await _record([&"Master"], ["storm"], _storm)
+	get_viewport().disable_3d = false
+	AudioServer.set_bus_mute(0, mute)
+	cat.set_physics_process(true)
+	var w := AudioStreamWAV.load_from_file(dir.path_join("ear_storm.wav"))
+	var data := w.data
+	var step := 4 if w.stereo else 2
+	var sum := 0.0
+	var n := 0
+	for i in range(10 * w.mix_rate * step, 20 * w.mix_rate * step, step * 7):
+		var y := data.decode_s16(i) / 32768.0
+		sum += y * y
+		n += 1
+	var loud := linear_to_db(sqrt(sum / maxi(n, 1)))
+	expect(loud > -26.0 and loud < -12.0, "the vacuum howls with %.1f dB" % loud)
 
 
 func _cost() -> void:

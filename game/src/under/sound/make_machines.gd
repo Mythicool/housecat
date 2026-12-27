@@ -33,7 +33,7 @@ static func clock(s: Score, of: String) -> void:
 static func brass(s: Score, of: String) -> void:
 	match of:
 		"pan":                                   # something has come down on 1.9 m of brass
-			s.take(3.2, {"room": 0.4, "fade_out": 0.8})
+			s.take(3.2, {"room": 0.12, "fade_out": 0.8})
 			var l := []
 			for m: Array in [[118, 1.9, 0.9], [187, 2.2, 1.0], [271, 2.5, 0.8], [398, 3.1, 0.7], [562, 3.9, 0.55], [771, 5.0, 0.42], [1043, 6.8, 0.32], [1490, 9.5, 0.22], [2130, 14, 0.14]]:
 				var f: float = s.near(m[0], 0.025)
@@ -87,7 +87,7 @@ static func record(s: Score, of: String) -> void:
 			var there := s.r(0.10, 0.15)
 			var back := s.r(0.13, 0.20)
 			var long := there + back
-			s.take(long + 0.30, {"room": 0.35, "fade_out": 0.12, "drive": 0.5})
+			s.take(long + 0.30, {"room": 0.10, "fade_out": 0.12})
 			var top := s.r(1500.0, 2100.0)
 			var way := [0, 320, there * 0.5, top, there, 260, there + back * 0.4, top * 0.72, long, 190]
 			var gain := [0, 0, 0.006, 0.8, there * 0.5, 1, there, 0.12, there + back * 0.35, 0.95, long * 0.94, 0.3, long, 0]

@@ -8,6 +8,7 @@ const TURNS := 100.0 / 3.0               ## turns a minute at which it sounds as
 const BARS := 12
 const AHEAD := 0.26                      ## seconds of music that are ready in advance
 const PULL := 0.22                       ## how fast it finds the beat again when the metronome has moved on
+const KNOCK := 0.057                     ## seconds from the tick to the blow of wood that one hears: 0.045 in the sound itself (make_machines.gd), the rest until a player has begun
 
 var playing := 0                         ## a mode of Band
 var cost_ms := 0.0
@@ -23,6 +24,8 @@ var _near := 0.0
 var _beats := 0.0                        ## beats that were handed over
 var _tempo := 106.0
 var _shift := 0.0
+var _ticked := 0                         ## when the metronome has ticked last, microseconds. 0: not yet
+var _is_new := false                     ## and nobody has compared it with the trio
 
 
 # --- the record ---
@@ -127,6 +130,8 @@ func wake() -> void:
 	_busy = false
 	_shift = 0.0
 	_beats = 0.0
+	_ticked = 0
+	_is_new = false
 
 
 func stop() -> void:
@@ -140,14 +145,36 @@ func stop() -> void:
 	_loaded = false
 
 
-## The trio has played so many beats when the ears hear it now.
-func _heard() -> float: return _beats - (_size - _out.get_frames_available()) / 44100.0 * _tempo / 60.0
+## The trio has played so many beats now. The driver takes its samples in blocks, some of them long: between two of them the clock goes on.
+func _heard() -> float: return _beats + (AudioServer.get_time_since_last_mix() - (_size - _out.get_frames_available()) / 44100.0) * _tempo / 60.0
 
 
 func beaten() -> void:
-	if _out == null or playing == Band.REST: return
-	off = wrapf(_heard(), -0.5, 0.5)
+	_ticked = Time.get_ticks_usec()
+	_is_new = true
+
+
+func _since_tick() -> float: return (Time.get_ticks_usec() - _ticked) / 1e6
+
+
+## Not while half a beat is on its way: then it lies in the buffer already and is not counted yet.
+func _compare() -> void:
+	if not _is_new or _busy or playing == Band.REST: return
+	_is_new = false
+	off = wrapf(_heard() - (_since_tick() - KNOCK) * _tempo / 60.0, -0.5, 0.5)
 	_shift = -off
+
+
+## Silence until the next blow of the metronome, or the one that would lie between two of them. So the first note is on the beat.
+func _count_in() -> void:
+	var one := 60.0 / _tempo
+	var wait := fposmod(KNOCK - _since_tick(), one) - (_size - _out.get_frames_available()) / 44100.0 + AudioServer.get_time_since_last_mix()
+	while wait < 0.08: wait += one
+	var nothing := PackedVector2Array()
+	nothing.resize(int(wait * 44100.0))
+	_out.push_buffer(nothing)
+	_beats = 0.0
+	_is_new = false
 
 
 ## Two beats of the trio for each beat of the metronome. A slow one gives a walk, Presto is more than a drummer can take.
@@ -163,16 +190,20 @@ func tick(near: float, beat: float, dt: float) -> void:
 		_band = Band.new()
 		_band.rng.randomize()
 		Sfx.work(_load.bind(_band, Sfx.bank, _instruments))
+	_compare()
 	if not _loaded or _busy or _size - _out.get_frames_available() > int(AHEAD * 44100.0): return
 	if want == Band.REST and _band.is_silent():
 		playing = Band.REST
 		return
+	var starts := playing == Band.REST and want != Band.REST
+	if starts and _ticked == 0: return
 	_busy = true
 	var goal := maxf(beat, 0.5) * 120.0
 	if want != Band.REST:
-		if playing == Band.REST or absf(goal - _tempo) > 8.0: _shift = 0.0
+		if starts or absf(goal - _tempo) > 8.0: _shift = 0.0
 		_tempo = goal * (1.0 + clampf(_shift * PULL, -0.06, 0.06))
 		_shift *= 0.75
+	if starts: _count_in()
 	Sfx.work(_next.bind(_band, want, _tempo, _out, _ready), true)
 
 
@@ -202,14 +233,16 @@ static func _next(y: Synth, band: Band, want: int, tempo: float, out: AudioStrea
 	if want != Band.REST:
 		band.push = tempo / float(Band.TEMPO[want])
 		band.tempo = tempo                   # at once: a clock does not get faster little by little
-	out.push_buffer(band.next(y, want))
-	if done.is_valid(): done.call_deferred(band, want, band.half, (Time.get_ticks_usec() - t0) / 1000.0)
+	var sound := band.next(y, want)
+	out.push_buffer(sound)
+	if done.is_valid(): done.call_deferred(band, want, band.half, sound.size(), (Time.get_ticks_usec() - t0) / 1000.0)
 
 
-func _ready(band: Band, mode: int, half: int, ms: float) -> void:
+## The two halves of a beat are not equally long, because it swings. So it counts what was really played.
+func _ready(band: Band, mode: int, half: int, frames: int, ms: float) -> void:
 	if band != _band: return              # left and returned before the previous beat arrived
-	if playing == Band.REST and mode != Band.REST: _beats = 0.0
 	playing = mode
 	cost_ms = ms
 	_busy = false
-	_beats = floorf(_beats + 0.5) if half % 2 == 0 else floorf(_beats) + 0.62          # it swings: the first half of a beat is the longer one
+	_beats += frames / 44100.0 * _tempo / 60.0
+	if half % 2 == 0: _beats = roundf(_beats)

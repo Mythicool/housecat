@@ -6,7 +6,7 @@ extends RefCounted
 static func fall(s: Score, of: String) -> void:
 	match of:
 		"wood":
-			s.take(2.6, {"room": 0.55, "fade_out": 0.6, "drive": 0.12})
+			s.take(2.6, {"room": 0.16, "fade_out": 0.6, "drive": 0.12})
 			var plank := [[49, 7, 0.22], [77, 9, 0.45], [122, 13, 0.85], [195, 18, 1.0], [311, 27, 0.85], [503, 43, 0.55], [820, 72, 0.32]]
 			var t := 0.004
 			var g := 1.0
@@ -17,7 +17,7 @@ static func fall(s: Score, of: String) -> void:
 			s.ring(0.0)
 			_weight(s, -15.0)
 		"metal":
-			s.take(3.4, {"room": 0.45, "fade_out": 1.0})
+			s.take(3.4, {"room": 0.13, "fade_out": 1.0})
 			var f := s.near(172.0, 0.15)
 			var l := []
 			for m: Array in [[1.0, 2.0, 0.8], [1.58, 2.3, 1.0], [2.24, 2.8, 0.8], [3.17, 3.6, 0.65], [4.4, 5.0, 0.45], [6.1, 7.5, 0.3], [8.7, 12.0, 0.16]]:
@@ -114,13 +114,13 @@ static func vacuum(s: Score, of: String) -> void:
 			s.hit(0.05, MakeMatter.thick(s, [[131, 24, 0.8], [330, 36, 1.0], [640, 60, 0.6]], 1.1, 3), 0.4, 1.0, 1200.0, 0.0010)
 			s.ring(0.0)
 		"howl":                                  # a motor as large as a room behind a mouth as wide as a bus. Loop
-			s.take(8.0, {"loop": 1.2, "room": 0.4, "rumble": 35.0, "drive": 0.35})
+			s.take(8.0, {"loop": 1.2, "room": 0.12, "rumble": 35.0})
 			s.air(0.0, 9.2, 0.0, {"a": [Score.BAND, 0.55], "gust": 1.7, "wobble": 0.16, "body": [[164, 14, 1.0], [246, 18, 0.8], [411, 26, 0.6], [655, 36, 0.4]]}, {"fa": 520, "gust": 0.35, "dry": 0.8, "body": 0.25})
 			s.air(0.0, 9.2, -4.0, {"kind": Score.PULSES, "jitter": 0.015, "power": 0.15, "colour": 2400, "gust": 1.3, "body": [[328, 40, 1.0], [656, 60, 0.7], [1148, 90, 0.5], [1968, 140, 0.3]]}, {"rate": 164, "dry": 0.25, "gust": 0.25})
 			s.air(0.0, 9.2, -3.0, {"a": [Score.LOW, 1.1], "gust": 2.6}, {"fa": 170, "gust": 0.4})
 			s.air(0.0, 9.2, -13.0, {"a": [Score.BAND, 0.9], "gust": 3.0}, {"fa": 2800, "gust": 0.4})
 		"squeal":                                # a sock is stuck in it. Loop
-			s.take(3.5, {"loop": 0.6, "room": 0.3, "drive": 0.4})
+			s.take(3.5, {"loop": 0.6, "room": 0.09})
 			s.air(0.0, 4.1, 0.0, {"kind": Score.PULSES, "jitter": 0.03, "power": 0.2, "gust": 7.0, "colour": 5000, "body": [[620, 40, 0.8], [1240, 50, 1.0], [1860, 70, 0.7], [2480, 90, 0.4]]}, {"rate": 310, "dry": 0.1, "gust": 0.3})
 			s.air(0.0, 4.1, -5.0, {"a": [Score.BAND, 0.12], "gust": 9.0, "wobble": 0.12}, {"fa": 1500, "gust": 0.5})
 		"plop":                                  # and now it is not

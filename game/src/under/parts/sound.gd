@@ -58,7 +58,7 @@ func build(under: Node3D) -> void:
 
 
 func wake() -> void:
-	if Sfx.bank == null: return
+	if playing or Sfx.bank == null: return
 	set_process(true)
 	if shop.is_full and Sfx.ready_: _start()
 
@@ -301,22 +301,29 @@ func _struck(no: int, loud: float) -> void:
 
 func _phased(phase: int) -> void:
 	if phase == _storm.ANSWER: _answer = 0.0
-	elif phase == _storm.HANG: play(&"click", _storm.nozzle.global_position, -4.0)
+	elif phase == _storm.HANG: _from_sky(&"click", _storm.nozzle.global_position, -4.0)
+
+
+## The vacuum is as large as a house, so 20 m take less from it than from a coin. Right below the nozzle it is still no louder than the ears like.
+func _way(at: Vector3) -> float: return 0.6 * Space.FALL * log(maxf(at.distance_to(Sfx.space.ears), 1.0)) / log(10.0)
+
+
+func _from_sky(id: StringName, at: Vector3, db := 0.0) -> void: play(id, at, db + _way(at))
 
 
 func _motor_tick(dt: float) -> void:
 	if _storm.phase == _storm.ANSWER:
 		var t: float = _storm.answer.time
 		var p: Vector3 = _storm.answer.STANDS
-		if _answer < 9.8 and t >= 9.8: play(&"rattle", p, -4.0)
-		if _answer < 10.75 and t >= 10.75: play(&"plug", p + Vector3.LEFT * 3.0, -3.0)
-		if _answer < 11.25 and t >= 11.25: play(&"click", p, -4.0)
+		if _answer < 9.8 and t >= 9.8: _from_sky(&"rattle", p, -4.0)
+		if _answer < 10.75 and t >= 10.75: _from_sky(&"plug", p + Vector3.LEFT * 3.0, -3.0)
+		if _answer < 11.25 and t >= 11.25: _from_sky(&"click", p, -4.0)
 		_answer = t
 	var active: bool = _storm.nozzle.visible and _storm.phase in [_storm.ANSWER, _storm.STORM]
 	var jam: bool = active and _storm.sock.state == _storm.sock.STUCK
-	if active and _stuck and not jam: play(&"plop", _storm.nozzle.global_position)
+	if active and _stuck and not jam: _from_sky(&"plop", _storm.nozzle.global_position)
 	_stuck = jam
 	_motor = move_toward(_motor, 1.0 if active else 0.0, dt * (0.48 if active else 1.5))
-	var db := linear_to_db(maxf(_motor, 0.0001))
+	var db := linear_to_db(maxf(_motor, 0.0001)) + _way(_storm.nozzle.global_position)
 	Sfx.tune(_howl, db - (5.0 if jam else 0.0), (0.38 + 0.62 * _motor) * (1.26 if jam else 1.0))
 	Sfx.tune(_squeal, db if jam else -80.0, 1.0 + 0.035 * sin(_time * 13.0))
