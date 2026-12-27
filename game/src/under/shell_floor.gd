@@ -58,7 +58,7 @@ static func _material() -> ShaderMaterial:
 	Close.need_cracks()
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/under/floor.gdshader")
-	for a: Array in [["oak", TexBaker.get_set(&"oak")], ["felt", Close.texture(&"tex_felt")]]:
+	for a: Array in [["plank", Close.texture(&"floor_tex")], ["felt", Close.texture(&"tex_felt")]]:
 		if (a[1] as Dictionary).is_empty(): continue
 		m.set_shader_parameter(a[0] + "_col", a[1].albedo)
 		m.set_shader_parameter(a[0] + "_relief", a[1].relief)

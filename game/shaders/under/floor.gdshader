@@ -1,13 +1,16 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
-// The floor of the Under: very old, very wide planks along z, and over them the dust. COLOR.r: how deep it lies here (1 = 40 cm), COLOR.g: how much it has been walked on.
+// The floor of the Under: very old planks 1.75 m wide along z, each with its end, its nails and a gap to the next one, and over them the dust. COLOR.r: how deep it lies here (1 = 40 cm), COLOR.g: how much it has been walked on.
 #include "res://shaders/under/cave.gdshaderinc"
-uniform sampler2D oak_col : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D oak_relief : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D plank_col : source_color, filter_linear_mipmap_anisotropic, repeat_enable;          // floor_tex.gdshaderinc: four planks, 9 x 7 m
+uniform sampler2D plank_relief : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D felt_col : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D felt_relief : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D close_map : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform vec2 plank = vec2(1.75, 9.0);
+uniform sampler2D feet : filter_linear, repeat_disable, hint_default_white;                             // where big things stand, see shell_contact.gd
+uniform float feet_on = 0.0;
+const vec2 PLANK = vec2(1.75, 9.0);
+const float JOIST = 3.0;                          // under the planks lies a beam every 3 m, there they are nailed
 varying vec3 place;
 
 float number(vec2 c) { return fract(sin(dot(c, vec2(127.1, 311.7))) * 43758.5453); }
@@ -16,46 +19,63 @@ void vertex() { place = VERTEX; }
 
 void fragment() {
 	vec2 p = place.xz;
-	float col = floor(p.x / plank.x);
-	float along = p.y / plank.y + number(vec2(col, 7.0)) * 5.0;
-	float nr = floor(along);
-	float id = number(vec2(col, nr));
-	vec2 edge = vec2((0.5 - abs(fract(p.x / plank.x) - 0.5)) * plank.x, (0.5 - abs(fract(along) - 0.5)) * plank.y);
-	float gap = min(edge.x, edge.y);
+	float col = floor(p.x / PLANK.x);
+	float along = p.y / PLANK.y + floor(number(vec2(col, 7.0)) * 3.0) / 3.0;          // the ends meet on a joist
+	float nr = floor(along), id = number(vec2(col, nr)), id2 = number(vec2(nr + 3.0, col));
+	vec2 in_ = vec2(fract(p.x / PLANK.x) - 0.5, fract(along)) * PLANK;                 // metres from the middle of the plank, and from its end
+	float to_side = 0.5 * PLANK.x - abs(in_.x), to_end = min(in_.y, PLANK.y - in_.y);
 	float aa = fwidth(p.x) + fwidth(p.y);
-	vec2 q = vec2(p.y + id * 31.0, p.x + id * 17.0) / vec2(11.0, 4.1);          // the grain runs along the plank
-	vec3 wood = texture(oak_col, q).rgb * mix(0.62, 1.05, id) * vec3(0.80, 0.76, 0.71);
-	vec2 ws = texture(oak_relief, q).xy - 0.5;
-	vec4 near = texture(close_map, p / 0.55);
-	vec4 wide = texture(close_map, p / 5.3 + 0.37);
-	wood *= mix(0.74, 1.10, wide.g) * mix(0.90, 1.10, near.a);
-	wood = mix(wood, wood * 1.3 + 0.02, near.b * 0.5);
-	wood = mix(wood, vec3(dot(wood, vec3(0.3, 0.5, 0.2))) * vec3(1.06, 1.0, 0.92), 0.30);          // old and gray
-	wood *= mix(0.55, 1.0, smoothstep(0.30, 0.52, texture(close_map, p / 2.1 + 0.6).g));          // stains
-	float seam = 1.0 - smoothstep(0.012, 0.034 + aa, gap);
-	wood *= 1.0 - 0.85 * seam;
+	vec4 near = texture(close_map, p / 0.55), wide = texture(close_map, p / 5.3 + 0.37), mild = texture(close_map, p / 2.1 + 0.6);
+	// the plank
+	vec2 uv = vec2(in_.y / 9.0 * (id2 < 0.5 ? 1.0 : -1.0) + id * 7.0, (floor(id * 4.0) + 0.5 + in_.x / PLANK.x * 0.992) / 4.0);
+	vec4 wood_ = texture(plank_col, uv);
+	vec4 ws = texture(plank_relief, uv);
+	vec3 wood = wood_.rgb * mix(0.62, 1.12, id2) * mix(vec3(1.0, 0.96, 0.90), vec3(0.94, 0.98, 1.0), id);
+	wood *= mix(0.72, 1.12, wide.g) * mix(0.92, 1.08, near.a);
+	wood = mix(wood, wood * 1.25 + 0.015, near.b * 0.45);
+	wood *= mix(0.52, 1.0, smoothstep(0.28, 0.52, mild.g));          // stains
+	// gaps: black, a paw wide at some places, and full of dust at others. Their rims are rubbed round
+	float ragged = 0.012 * (near.r - 0.5) + 0.018 * (mild.r - 0.5);
+	float half_ = mix(0.018, 0.055, number(vec2(col + (in_.x > 0.0 ? 1.0 : 0.0), 3.0))) + ragged;
+	float gap = 1.0 - smoothstep(half_, half_ + 0.012 + aa * 0.7, min(to_side, to_end + 0.012));
+	float rim = 1.0 - smoothstep(half_, half_ + 0.075, min(to_side, to_end + 0.012));
+	wood *= 1.0 - 0.45 * rim;
+	// nails, two at each joist: a square head that has sunk in, with rust around it
+	vec2 to_nail = vec2(abs(abs(in_.x) - 0.52), abs(fract(in_.y / JOIST + (in_.y < JOIST * 0.5 ? -0.06 : in_.y > PLANK.y - JOIST * 0.5 ? 0.06 : 0.0) + 0.5) - 0.5) * JOIST);
+	to_nail += 0.05 * vec2(number(vec2(col, floor(in_.y / JOIST + 0.5) + nr * 9.0)) - 0.5, number(vec2(nr * 5.0 + col, 11.0)) - 0.5);
+	float head = max(abs(to_nail.x), abs(to_nail.y));
+	float nail = 1.0 - smoothstep(0.070, 0.074 + aa, head), pit = 1.0 - smoothstep(0.074, 0.115, head);
+	wood = mix(wood, wood * vec3(0.42, 0.33, 0.28), (1.0 - smoothstep(0.06, 0.42, length(to_nail * vec2(1.0, 0.55)) + (mild.g - 0.5) * 0.25)) * 0.75);
+	wood = mix(wood, vec3(0.055, 0.040, 0.032) * mix(0.6, 1.5, near.a) * mix(1.0, 0.55, smoothstep(0.045, 0.072, head)), nail);
+	wood *= 1.0 - 0.6 * pit * (1.0 - nail);
 
+	// the dust
+	vec4 foot = mix(vec4(1.0, 0.0, 0.0, 0.0), texture(feet, (p - vec2(18.0, -28.0)) / vec2(36.0, 56.0)), feet_on);
 	vec2 f = p / 1.5;
 	vec4 felt = texture(felt_col, f);
 	vec4 felt2 = texture(felt_col, mat2(vec2(0.31, 0.12), vec2(-0.12, 0.31)) * f + 0.4);          // the same dust four times as wide hides that it repeats
 	vec2 fs = texture(felt_relief, f).xy - 0.5;
 	float deep = COLOR.r, trod = COLOR.g;
-	float lies = deep * 9.0 + (felt.a - 0.5) * 0.9 + (felt2.a - 0.5) * 0.9 + (wide.g - 0.5) * 1.7 - trod * 0.95 + seam * 0.5;
+	float lies = deep * 9.0 + (felt.a - 0.5) * 0.9 + (felt2.a - 0.5) * 0.9 + (wide.g - 0.5) * 1.7 - trod * 1.05 + gap * 0.35 + foot.g * 0.55 + pit * 0.25 - wood_.a * 0.12;
 	float cover = smoothstep(0.02, 0.62, lies);
-	float thin = 0.34 * smoothstep(-0.9, 0.2, lies) + 0.14;          // where it is trodden a film stays
+	float thin = 0.26 * smoothstep(-0.9, 0.2, lies) + 0.07;          // where it is trodden a film stays
 	vec3 dust = felt.rgb * mix(0.72, 1.22, felt2.a) * mix(vec3(1.0), vec3(0.80, 0.78, 0.76), trod * 0.6);
-	vec3 a = mix(wood, dust, max(cover, thin));
+	float hole = gap * (1.0 - smoothstep(0.25, 0.75, lies));          // only deep dust fills a gap
+	vec3 a = mix(wood, dust, max(cover, thin)) * (1.0 - 0.93 * hole);
 
-	vec3 bump = vec3(ws.y, 0.0, ws.x) * 0.5 * (1.0 - cover) + vec3(fs.x, 0.0, fs.y) * mix(0.10, mix(1.7, 0.7, smoothstep(0.004, 0.02, aa)), cover) * (1.0 - 0.5 * trod);
-	bump.x += (1.0 - smoothstep(0.0, 0.05, edge.x)) * sign(fract(p.x / plank.x) - 0.5) * -0.45 * (1.0 - cover);
+	float solid = 1.0 - cover;
+	vec2 grain = (ws.xy * 2.0 - 1.0) / 1.4 * vec2(id2 < 0.5 ? -1.0 : 1.0, 1.0);
+	vec3 bump = vec3(grain.y, 0.0, grain.x) * 1.1 * solid * (1.0 - nail) + vec3(fs.x, 0.0, fs.y) * mix(0.10, mix(1.7, 0.7, smoothstep(0.004, 0.02, aa)), cover) * (1.0 - 0.5 * trod);
+	bump += vec3(-sign(in_.x) * (to_side < to_end ? 1.0 : 0.0), 0.0, (to_side < to_end ? 0.0 : (in_.y < 1.0 ? 1.0 : -1.0))) * rim * -0.75 * solid;
 	vec3 n = normalize(NORMAL - mat3(VIEW_MATRIX) * bump);
-	float ro = mix(mix(0.40, 0.66, wide.g) + near.b * 0.12, 1.0, clamp(max(cover, thin * 1.5), 0.0, 1.0));
+	float ro = mix(mix(ws.b * 0.62, ws.b, wide.g) + near.b * 0.12, 1.0, clamp(max(cover, thin * 1.6), 0.0, 1.0));
 	ALBEDO = a;
 	NORMAL = n;
-	ROUGHNESS = ro;
-	SPECULAR = mix(0.5, 0.12, cover);
+	ROUGHNESS = mix(ro, 0.55, nail * solid);
+	METALLIC = 0.0;
+	SPECULAR = mix(0.5, 0.12, cover) * (1.0 - hole);
 	vec3 w = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, wn = normalize(mat3(INV_VIEW_MATRIX) * n);
-	float shade = mix(1.0, mix(0.78, 1.06, felt.a), cover) * (1.0 - 0.6 * seam * (1.0 - cover));
+	float shade = mix(ws.a, mix(0.78, 1.06, felt.a), cover) * (1.0 - 0.95 * hole) * foot.r;
 	IRRADIANCE = vec4(cave_light(w, wn) * shade, 1.0);
 	RADIANCE = vec4(cave_mirror(w, reflect(normalize(mat3(INV_VIEW_MATRIX) * VERTEX), wn), ro) * shade, 1.0);
 }
