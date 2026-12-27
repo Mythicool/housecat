@@ -38,8 +38,10 @@ func take_out() -> void:
 
 ## The cat goes home. A thing of the house that it has left somewhere here lies in its place again.
 func send_home() -> void:
-	for p: Prop in Props.all.duplicate():
-		if not is_instance_valid(p) or p.is_broken or p.carried or not BOX.has_point(p.global_position) or not Props.INSIDE.has_point(p.home.origin): continue
+	for thing: Variant in Props.all.duplicate():
+		if not is_instance_valid(thing): continue
+		var p := thing as Prop
+		if p.is_broken or p.carried or not BOX.has_point(p.global_position) or not Props.INSIDE.has_point(p.home.origin): continue
 		p.global_transform = p.home
 		p.linear_velocity = Vector3.ZERO
 		p.angular_velocity = Vector3.ZERO
