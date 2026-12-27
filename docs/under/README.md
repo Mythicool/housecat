@@ -12,7 +12,7 @@ The ticking under the living-room sofa comes from a hall of lost things. Look fo
 
 | Where | What to do |
 | --- | --- |
-| The book tower | Cross the peg bridge, climb the spines and catch the moving metronome. Time your jump as the weight passes the middle. |
+| The book tower | Cross the peg bridge, climb the spines and catch the moving metronome. Time your jump as the weight passes the middle. The fat pincushion on the last step throws you up to the crown. |
 | The shelves | Nudge the marble down its tilted ruler. Race to the opposite pan of the brass scale before the marble lands. Watch for the sleeping cat. |
 | The records | Spin the linked records and swat the needles. A jump from a fast rim can send you across the hall. |
 | The dunes | Play the pipes, nap in a patch of sun or collect dust. Press **Q** when your nose is full. A sneeze scatters dust bunnies and moves nearby toys. |

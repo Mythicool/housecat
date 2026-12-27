@@ -8,6 +8,7 @@ A finished second place "of the same quality of the game currently", made only o
 ## Who does what
 - **Codex** (four chats of the user, since 26 December 21:42): "Iterate and improve the visual quality and detail fidelity in the newly added area The Under. Work until you are stopped". It owns the files of The Under now.
 - **Claude**: only checks, commits and builds. The week of Claude is at 86 percent and renews on 28 December at 06:00. R1, R2, R3 and T9 have stopped and are not sent on, so that nobody writes into the files of Codex. T10 and T11 are done.
+- **Finished on 27 December**: R1 (`2b07562`: the walk with keys only works from the sofa to the records in 38 s and to the crown in 37 s, a pincushion on the last step throws the cat up there), R3 (`340c74f 1f41592 3de9c2e`: velvet, ball of yarn with thread, bunny, small things). Not run since their last repair: `t_under_welcome --only=ball,clean`. Never run with the new cushion: `t_under_ways`, speed, ruler. `t_under_ways` once said that 1 of 66 values of the house differs after a visit and was cut off before it named it.
 - "The Depot" is another place with its own lead and folders.
 
 ## Next 3 steps
