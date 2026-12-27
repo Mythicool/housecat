@@ -2,7 +2,7 @@ extends RefCounted
 ## The hall itself: air under a sky of boards, wood that settles, dust that runs. Written like the recipes in src/audio, see Score.
 
 ## The boards of the sky are 3.2 m wide. Their tones lie an octave below those of a door.
-const BEAM := [[41, 9, 0.8], [66, 12, 1.0], [103, 16, 0.9], [167, 24, 0.7], [262, 36, 0.5], [408, 54, 0.32], [655, 82, 0.18], [1080, 130, 0.09]]
+const BEAM := [[41, 9, 0.16], [66, 12, 0.36], [103, 16, 0.72], [167, 24, 1.0], [262, 36, 0.85], [408, 54, 0.60], [655, 82, 0.36], [1080, 130, 0.18]]
 
 
 static func air(s: Score, of: String) -> void:
@@ -25,10 +25,10 @@ static func wood(s: Score, of: String) -> void:
 		"settle":                                # one beam gives way by a hair, and sometimes the next one answers
 			s.take(1.9, {"room": 0.6, "fade_out": 0.3})
 			var high := s.r(0.75, 1.35)
-			s.hit(0.004, MakeMatter.thick(s, BEAM, high), 1.0, 1.0, 420.0, 0.0022)
+			s.hit(0.004, MakeMatter.thick(s, BEAM, high), 1.0, 1.0, 800.0, 0.0022)
 			if s.turn % 2 == 1:
-				s.hit(s.r(0.16, 0.42), MakeMatter.thick(s, BEAM, high * 1.12), 0.45, 1.0, 380.0, 0.0025)
-				if s.turn > 2: s.hit(s.r(0.55, 0.80), MakeMatter.thick(s, BEAM, high * 0.94), 0.28, 1.0, 300.0, 0.003)
+				s.hit(s.r(0.16, 0.42), MakeMatter.thick(s, BEAM, high * 1.12), 0.45, 1.0, 700.0, 0.0025)
+				if s.turn > 2: s.hit(s.r(0.55, 0.80), MakeMatter.thick(s, BEAM, high * 0.94), 0.28, 1.0, 600.0, 0.003)
 			s.ring(0.0)
 			MakeHouse.click(s, 0.003, -19.0, 950.0, 0.006)
 		"groan":                                 # slow friction between two boards as long as a street

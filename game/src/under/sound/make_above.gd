@@ -71,7 +71,7 @@ static func house(s: Score, of: String) -> void:
 			s.hit(8.16, MakeMatter.thick(s, FLOOR, 1.0), 0.6, 1.0, 300.0, 0.005)
 			s.ring(-2.0)
 			var gain := [0, 0, 0.5, 0.7, 2.0, 1.0, 7.8, 0.9, 8.05, 0]
-			s.air(0.1, 8.0, 0.0, {"kind": Score.PULSES, "jitter": 0.02, "power": 0.1, "colour": 420, "gust": 0.8, "body": [[100, 9, 1.0], [200, 14, 0.6], [150, 14, 0.4], [300, 22, 0.3]]}, {"rate": [0, 43, 0.6, 49.5, 8.0, 50], "dry": 0.02, "gust": 0.2, "gain": gain})
+			s.air(0.1, 8.0, 0.0, {"kind": Score.PULSES, "jitter": 0.02, "power": 0.1, "colour": 420, "gust": 0.8, "body": [[100, 9, 0.45], [200, 14, 1.0], [150, 14, 0.7], [300, 22, 0.5]]}, {"rate": [0, 43, 0.6, 49.5, 8.0, 50], "dry": 0.02, "gust": 0.2, "gain": gain})
 			s.air(0.1, 8.0, -9.0, {"a": [Score.LOW, 1.2], "gust": 1.0}, {"fa": 300, "gust": 0.3, "gain": gain})
 		"door":
 			s.take(1.3, {"room": 0.6, "fade_out": 0.3})

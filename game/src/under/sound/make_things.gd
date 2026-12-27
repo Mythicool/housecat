@@ -7,15 +7,15 @@ static func fall(s: Score, of: String) -> void:
 	match of:
 		"wood":
 			s.take(2.6, {"room": 0.55, "fade_out": 0.6, "drive": 0.12})
-			var plank := [[49, 7, 0.9], [77, 9, 1.0], [122, 13, 0.9], [195, 18, 0.7], [311, 27, 0.5], [503, 43, 0.3], [820, 72, 0.16]]
+			var plank := [[49, 7, 0.22], [77, 9, 0.45], [122, 13, 0.85], [195, 18, 1.0], [311, 27, 0.85], [503, 43, 0.55], [820, 72, 0.32]]
 			var t := 0.004
 			var g := 1.0
 			for i in 4:                          # one end, the other end, and once more
-				s.hit(t, MakeMatter.thick(s, plank, s.near(1.0, 0.08), 3), g, 1.0, 900.0, 0.0025)
+				s.hit(t, MakeMatter.thick(s, plank, s.near(1.0, 0.08), 3), g, 1.0, 1500.0, 0.0025)
 				t += s.r(0.17, 0.30) * pow(0.72, i)
 				g *= s.r(0.35, 0.55)
 			s.ring(0.0)
-			_weight(s, -4.0)
+			_weight(s, -15.0)
 		"metal":
 			s.take(3.4, {"room": 0.45, "fade_out": 1.0})
 			var f := s.near(172.0, 0.15)
@@ -29,7 +29,7 @@ static func fall(s: Score, of: String) -> void:
 				s.hit(t, set_, pow(0.52, i), s.near(1.0, 0.004), 2400.0, 0.0014)
 				t += s.r(0.20, 0.27) * pow(0.80, i)
 			s.ring(0.0)
-			_weight(s, -5.0)
+			_weight(s, -14.0)
 		"china":
 			s.take(2.6, {"room": 0.45, "fade_out": 0.7})
 			var f := s.near(265.0, 0.14)
@@ -39,11 +39,11 @@ static func fall(s: Score, of: String) -> void:
 				s.hit(t, set_, pow(0.45, i), s.near(1.0, 0.006), 3000.0, 0.0010)
 				t += s.r(0.15, 0.24) * pow(0.78, i)
 			s.ring(0.0)
-			_weight(s, -4.0)
+			_weight(s, -14.0)
 		"soft":
 			s.take(1.7, {"room": 0.3, "fade_out": 0.5})
 			s.air(0.0, 0.8, -3.0, {"a": [Score.LOW, 1.2], "gust": 12.0}, {"fa": [0, 1300, 0.1, 700, 0.7, 260], "gust": 0.4, "gain": [0, 0, 0.02, 1, 0.12, 0.45, 0.78, 0]})
-			_weight(s, 0.0)
+			_weight(s, -9.0)
 			s.air(0.15, 1.3, -17.0, {"kind": Score.GRAINS, "burst": 0.0015, "power": 2.2, "a": [Score.BAND, 1.0]}, {"fa": 1700, "rate": [0, 200, 0.3, 120, 1.2, 10], "gain": [0, 0, 0.1, 1, 1.25, 0]})
 
 

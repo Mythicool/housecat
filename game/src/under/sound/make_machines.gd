@@ -2,7 +2,8 @@ extends RefCounted
 ## The machines of the Under: a metronome like a wardrobe, a brass scale, records like dance floors, copper pipes, a bridge of pegs.
 
 ## A box of thin wood, 2 m high: its walls hum below, its front claps above.
-const BOX := [[58, 8, 0.75], [87, 10, 1.0], [131, 13, 0.95], [203, 18, 0.8], [318, 26, 0.6], [486, 40, 0.42], [760, 62, 0.28], [1240, 100, 0.16], [2050, 170, 0.08]]
+## The synthesizer weighs layers as the ear does: a layer below 80 Hz at -5 dB takes all the room a sample has, and small loudspeakers then play nothing. So what is deep is written far lower than it seems to need.
+const BOX := [[58, 8, 0.22], [87, 10, 0.42], [131, 13, 0.75], [203, 18, 1.0], [318, 26, 0.95], [486, 40, 0.75], [760, 62, 0.52], [1240, 100, 0.32], [2050, 170, 0.16]]
 
 
 ## Wood on wood, slow and with a chest. Tock is the other wall of the same box: a little lower, a little shorter.
@@ -19,12 +20,12 @@ static func clock(s: Score, of: String) -> void:
 	var arrive := 0.045                          # the pawl slides off its tooth before the wood gets the blow
 	s.hit(0.004, s.tones([[s.near(1730.0 * high, 0.02), 75, 1.0], [s.near(2810.0 * high, 0.02), 95, 0.7], [s.near(4300.0, 0.03), 140, 0.4]]), 1.0, 1.0, 0.0, 0.0004)
 	s.ring(-17.0)
-	s.hit(arrive, MakeMatter.thick(s, BOX, high, 4, 0.06), 1.0, 1.0, 1500.0, 0.0012)
+	s.hit(arrive, MakeMatter.thick(s, BOX, high, 4, 0.06), 1.0, 1.0, 2600.0, 0.0012)
 	s.hit(arrive + s.r(0.026, 0.034), MakeMatter.thick(s, BOX, high * 1.05, 3, 0.06), 0.30, 1.0, 900.0, 0.002)
 	s.ring(0.0)
-	MakeMatter.rough(s, arrive, BOX.slice(2, 8), -8.0, 1900.0, 0.02, high)
+	MakeMatter.rough(s, arrive, BOX.slice(2, 8), -6.0, 2200.0, 0.02, high)
 	s.hit(arrive, s.tones([[46.0 * high, 4.2, 1.0, 0.0], [69.5 * high, 5.0, 0.6, 0.0], [92.0 * high, 6.0, 0.4, 0.0]]), 1.0, 1.0, 0.0, 0.010)          # the plinth and the books below it
-	s.ring(-5.0)
+	s.ring(-18.0)
 	s.hit(arrive, s.tones([[417.0 * high, 2.6, 1.0], [419.5 * high, 2.8, 0.8], [981.0 * high, 4.4, 0.35]]), 1.0, 1.0, 0.0, 0.004)          # the great spring in there hums a little
 	s.ring(-24.0)
 
