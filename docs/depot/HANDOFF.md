@@ -4,7 +4,11 @@
 
 **State, 27 December, 07:02. Codex takes over, the user said so. All Claude sessions of the Depot were told to stop, and none of them goes on.** The part "Next 3 steps", the gates and the sessions below are history.
 - **Committed**: D0a (frame, label rules, pulse, voice, the box at the front door, the van home) and D0b (hall, light, cartons, steel). How to use them: STATE in `briefs/D0a.md` and `briefs/D0b.md`.
-- **Proof**: `t_depot_hall` parts `carton light walk` were green on the HP. The last round of `t_depot_ways` timed out in the queue and was being repeated, so the newest state of the ways, a full start of `res://depot.tscn`, `off`, the number of draws and the speed are **not proven**.
+- **Tests, from the last reports of D0a and D0b** (HP):
+  - Green: `t_depot_rules` (49 checks), `t_depot_ways` part `in` with the hall, `t_depot_hall` parts `light` and `walk`. `frame out carry house quit` were green only on versions before the hall.
+  - Red at the last run, test changed since and not played again: `many` ("seven visits", 10 counted, probably because other parts ran before it in the same game), `cancel` (after `out`), `carton` (12 of 13, rounding of 1.6 kg), `off` (exposure 4.77 before, 6.88 after, probably measured too early: check that the house really gets its exposure back).
+  - Never played: `t_boot` with `res://depot.tscn`, a full check of all scripts, `cost` (draws and speed), a film of the arrival in the finished hall.
+- **Known faults**: the arrival box hangs in the air at z 16 until a belt is there. The wall of the box hid the cat when the lid opened, `STEEP` 0.60 should cure it and was not looked at. The shadow of the sitting cat is coarse and a little beside it. The sky behind the van is flat orange. The sounds `depot_*` do not exist.
 - **Not built by Claude**: D1 to D10. The files in `game/src/depot/{belts,labels,movers,parts}/`, `wear.gd`, `label_paper.gdshader` and `mover_glow.gdshader` appeared on 27 December and are not from these sessions.
 - Some `.uid` files of the Depot are not committed yet.
 
