@@ -1,6 +1,6 @@
 extends "res://tests/under_bench.gd"
 ## The world of the Under: old things that have grown, the hall, its light and its cost.
-## --only=giant (every kind has a mesh and a body), stands (the cat stands on them), shell, air, cost (QUIET=1, on the computer with the good card), film (pictures: overlook floor above giants)
+## --only=giant (every kind has a mesh and a body), stands (the cat stands on them), shell, air, feet (every shader knows the exact sun, and the floor knows what stands on it), cost (QUIET=1, on the computer with the good card), film (pictures: overlook floor above giants)
 
 const Giant := preload("res://src/under/giant.gd")
 const Close := preload("res://src/under/close.gd")
@@ -14,6 +14,7 @@ func go() -> void:
 	if wants(&"stands"): await _stands()
 	if wants(&"shell"): await _shell()
 	if wants(&"air"): await _air()
+	if wants(&"feet"): await _feet()
 	if World.arg("only").contains("cost"): await _cost()          # only when it is asked for: they need a window
 	if World.arg("only").contains("film"): await _film()
 
@@ -246,6 +247,31 @@ func _air() -> void:
 	for n: String in before: if str(before[n]) != str(after[n]): other.append("%s: %s -> %s" % [n, before[n], after[n]])
 	expect(other.is_empty(), "%d values of the light are as before %s" % [before.size(), other])
 	World.light.set_process(true)
+
+
+const Contact := preload("res://src/under/shell_contact.gd")
+
+
+func _feet() -> void:
+	await there([&"none"])
+	var dull: Array[String] = []
+	var knows := 0
+	for path: String in Close._taught:
+		var code: String = Close._taught[path].code
+		if not code.contains("cave.gdshaderinc") or code.contains("unshaded"): continue
+		if code.contains("cave_here"): knows += 1
+		else: dull.append(path.get_file())
+	expect(knows >= 12, "%d shaders of the place have the soft rim of the sun, without it: %s" % [knows, dull])
+	var ground := under.shell.get_node(^"Ground") as MeshInstance3D
+	var m := ground.mesh.surface_get_material(0) as ShaderMaterial
+	var t0 := Time.get_ticks_msec()
+	while m.get_shader_parameter("feet") == null and Time.get_ticks_msec() - t0 < 20000: await wait(5)
+	var map := m.get_shader_parameter("feet") as Texture2D
+	if not expect(map != null, "the floor has its map of feet after %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0)): return
+	var img := map.get_image()
+	var light := func(x: float, z: float) -> float: return img.get_pixelv(Vector2i((Vector2(x, z) - Contact.FROM) / Contact.CELL)).r
+	expect(light.call(25.6, 0.0) < 0.55 and light.call(30.0, 0.0) > 0.9, "it is dark at the foot of the suitcase (%.2f) and bright in the open (%.2f)" % [light.call(25.6, 0.0), light.call(30.0, 0.0)])
+	await home()
 
 
 # --- what it costs ---

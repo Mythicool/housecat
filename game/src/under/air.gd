@@ -6,12 +6,14 @@ extends Node3D
 
 const Close := preload("res://src/under/close.gd")
 const Motes := preload("res://src/under/air_motes.gd")
+const Contact := preload("res://src/under/shell_contact.gd")
+const HALL := AABB(Vector3(16.5, 0.3, -29.0), Vector3(39.0, 24.6, 58.0))          ## the air in which dust can stand in the sun
 
 const FALL := Vector3(-0.35, -1.0, 0.55)       ## the way of the sun for each metre down. The same numbers stand in cave.gdshaderinc
 const SKY := 24.0
 const FLOOR := 0.5
 const LINES: Array[Vector4] = [Vector4(32.0, 47.5, -3.2, 0.62), Vector4(27.6, 44.4, -22.4, 0.62), Vector4(33.6, 50.4, 6.4, 0.62), Vector4(28.7, 32.4, -12.8, 0.56)]          ## x from, x to, z, width. The last one is short: it shines on the overlook
-const GOLD := Color(1.0, 0.80, 0.54)
+const GOLD := Color(1.0, 0.89, 0.74)           ## a low sun in December, as in the rooms of the house. More yellow, and the whole hall is one brown
 const SUN := 8.0
 const EXPOSURE := 1.55
 const DARK_AT_FIRST := 0.70                    ## the eye comes out of a sleeve
@@ -19,10 +21,12 @@ const SEEING := 1.6                            ## seconds until it is used to th
 const LAMPS_WITH_SHADOW := 4
 const COAT := Vector3(0.70, 0.66, 0.60)         ## so much of the light from all sides reaches the cat and the things from the house. More, and the gray coat is white, as in no room upstairs
 const COAT_LAMP := 0.16                        ## the same for lamps: fur takes the whole light of a lamp, but only a third of a sun
+const OUTLINE := 0.9                           ## energy of the light behind the cat, see _outline()
 const NO_SUN := 1 << 19                        ## picture layer of boards and beams: the sun is behind them, but in their joints it would still draw bright dots
 
 var cracks: Array[Dictionary] = []
 var sun: DirectionalLight3D
+var outline: SpotLight3D
 var env: Environment                           ## ours, a copy of that of the house with other values. null while the cat is in the house
 
 var _lamps := {}
@@ -36,6 +40,7 @@ var _since := 0.0
 var _far: ImageTexture3D
 var _before := {}
 var _is_on := false
+var _has_feet := false
 
 
 func _init() -> void:
@@ -46,14 +51,14 @@ func _init() -> void:
 
 
 func build(under: Node3D) -> void:
-	Close.need_cracks()
+	await Close.teach(under)
 	sun = DirectionalLight3D.new()
 	sun.name = "Sun"
 	sun.light_color = GOLD
 	sun.light_energy = SUN
 	sun.light_angular_distance = 0.0               # a real size makes Godot look for the sky far beyond its shadow picture, and then the sun shines through the boards
-	sun.shadow_blur = 2.2
-	sun.light_volumetric_fog_energy = 2.6
+	sun.shadow_blur = 1.0                          # the soft rim of the cracks is worked out in cave_sun(). This one is only for the shade of things: a wider filter is a raster of dots
+	sun.light_volumetric_fog_energy = 1.0
 	sun.light_cull_mask = 0xFFFFFFFF & ~NO_SUN
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -72,9 +77,34 @@ func build(under: Node3D) -> void:
 	_far.create(Image.FORMAT_RF, 1, 1, 1, false, [white])
 	_make_cracks()
 	await under.call(&"breath")
+	_make_shafts()
+	outline = SpotLight3D.new()
+	outline.name = "Outline"
+	outline.light_color = Color(0.86, 0.92, 1.0)
+	outline.light_energy = OUTLINE
+	outline.light_specular = 0.4
+	outline.light_volumetric_fog_energy = 0.0
+	outline.light_cull_mask = World.SEE_CAT
+	outline.spot_range = 3.2
+	outline.spot_angle = 48.0
+	outline.spot_attenuation = 0.6
+	add_child(outline)
 	var made: Array[ArrayMesh] = []
 	await under.call(&"aside", func() -> void: made.append(Motes.mesh(LINES, FALL)))
 	add_child(Motes.make(made[0]))
+
+
+## The dust that one sees in the sun, thick only where the sun is (shaders/under/air_shafts.gdshader).
+func _make_shafts() -> void:
+	var f := FogVolume.new()
+	f.name = "Shafts"
+	f.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
+	f.size = HALL.size
+	f.position = HALL.get_center()
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/under/air_shafts.gdshader")
+	f.material = m
+	add_child(f)
 
 
 ## The bright room above, seen through the crack, and the sole of whoever stands on it.
@@ -204,6 +234,15 @@ func on() -> void:
 		_lay_air(light)
 	set_process(true)
 	_process(0.0)
+	if not _has_feet: _look_for_feet()
+
+
+## The first time that somebody is here everything stands in its place: now the floor learns what stands on it.
+func _look_for_feet() -> void:
+	var ground := get_parent().find_child("Ground", true, false) as MeshInstance3D
+	if ground == null: return
+	_has_feet = true
+	await Contact.lay(get_parent(), ground.mesh.surface_get_material(0))
 
 
 func off() -> void:
@@ -250,10 +289,10 @@ func _lay_air(light: Node) -> void:
 	env.ssao_power = 1.7
 	env.glow_intensity = 0.55
 	env.glow_hdr_threshold = 1.1
-	env.volumetric_fog_density = 0.010
-	env.volumetric_fog_albedo = Color(1.0, 0.93, 0.82)
-	env.volumetric_fog_emission = Color(0.36, 0.27, 0.19)
-	env.volumetric_fog_emission_energy = 0.028
+	env.volumetric_fog_density = 0.0016            # a breath of haze, so that the far wall stands far away. The shafts have their own dust
+	env.volumetric_fog_albedo = Color(0.94, 0.96, 1.0)
+	env.volumetric_fog_emission = Color(0.30, 0.33, 0.38)
+	env.volumetric_fog_emission_energy = 0.03
 	env.volumetric_fog_anisotropy = 0.55
 	env.volumetric_fog_length = 60.0
 	env.volumetric_fog_detail_spread = 1.6
@@ -284,6 +323,7 @@ func _process(delta: float) -> void:
 		var twin := l.get_node(^"Coat") as Light3D
 		twin.light_energy = l.light_energy * COAT_LAMP
 		twin.light_color = l.light_color
+	_outline()
 	var light: Node = World.light
 	if light == null or env == null: return
 	var seen := EXPOSURE * lerpf(DARK_AT_FIRST, 1.0, smoothstep(0.0, SEEING, _since))
@@ -299,23 +339,32 @@ func _process(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set(&"sun_color", Vector3(g.r, g.g, g.b))
 
 
+## A gray cat in a dark hall is a black hole. A photographer puts a weak cool light behind it: here it stands where the light of the cracks would come from, always on the other side of the cat than the eye, and only the cat knows it.
+func _outline() -> void:
+	var cat: Node3D = World.cat
+	var eye: Camera3D = get_viewport().get_camera_3d()
+	if cat == null or eye == null: return
+	var way := (cat.global_position - eye.global_position) * Vector3(1, 0, 1)
+	way = way.normalized() if way.length() > 0.05 else Vector3.RIGHT
+	var at := cat.global_position + way * 1.15 + Vector3(0, 1.25, 0)
+	outline.look_at_from_position(at, cat.global_position + Vector3(0, 0.12, 0))
+
+
 ## The same as cave_light() in cave.gdshaderinc: how much light comes from all sides onto n at p.
 static func light_at(p: Vector3, n: Vector3, open := Vector4.ONE) -> Vector3:
-	var high := clampf((p.y - FLOOR) / 23.5, 0.0, 1.0)
-	var below := Vector3(0.150, 0.105, 0.066).lerp(Vector3(0.090, 0.066, 0.046), high)
-	var above := Vector3(0.086, 0.097, 0.118).lerp(Vector3(0.120, 0.104, 0.086), high)
-	var all := Vector3(0.084, 0.086, 0.094).lerp(Vector3(0.092, 0.078, 0.062), high).lerp(above if n.y > 0.0 else below, n.y * n.y)
-	var deep := smoothstep(17.0, 24.0, p.x) * (1.0 - smoothstep(44.0, 58.0, p.x)) * (1.0 - smoothstep(17.0, 30.0, absf(p.z)))
-	all *= lerpf(0.42, 1.0, deep)
+	var mid := Vector3(clampf(p.x, 27.0, 45.0), 13.0, clampf(p.z, -15.0, 15.0)) - p
+	var to_mid := n.dot(mid) / sqrt(mid.length_squared() + 9.0)
+	var all := Vector3(0.034, 0.040, 0.052).lerp(Vector3(0.128, 0.122, 0.116), 0.5 + 0.5 * to_mid)
+	all += Vector3(0.020, 0.026, 0.036) * maxf(n.y, 0.0) + Vector3(0.040, 0.027, 0.016) * maxf(-n.y, 0.0)
+	var deep := smoothstep(16.0, 25.0, p.x) * (1.0 - smoothstep(44.0, 60.0, p.x)) * (1.0 - smoothstep(17.0, 32.0, absf(p.z)))
+	all *= lerpf(0.46, 1.0, deep)
 	for i in LINES.size():
 		var c := LINES[i]
 		var share := open[i] * (c.y - c.x) * 0.075
 		var q := Vector3(clampf(p.x, c.x - 8.2, c.y - 8.2), FLOOR, c.z + 12.9) - p
 		var r2 := q.length_squared()
-		var f := 0.5 + 0.5 * q.dot(n) / sqrt(r2 + 0.01)
-		all += Vector3(1.0, 0.70, 0.38) * share * f * f * 3.4 / (r2 + 7.0)
+		all += Vector3(1.0, 0.74, 0.46) * share * maxf(0.22 + 0.78 * q.dot(n) / sqrt(r2 + 0.01), 0.0) * 3.6 / (r2 + 7.0)
 		q = Vector3(clampf(p.x, c.x, c.y), SKY, c.z) - p
 		r2 = q.length_squared()
-		f = maxf(q.dot(n) / sqrt(r2 + 0.01), 0.0)
-		all += Vector3(0.80, 0.86, 1.0) * share * f * 2.6 / (r2 + 12.0)
+		all += Vector3(0.74, 0.86, 1.0) * share * maxf(q.dot(n) / sqrt(r2 + 0.01), 0.0) * 5.2 / (r2 + 12.0)
 	return all * 2.5

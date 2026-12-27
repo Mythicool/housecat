@@ -10,24 +10,25 @@ const WIDE := 3.2
 const THICK := 0.30                            ## thin enough that the low sun still comes through a crack
 const BEAMS: Array[float] = [21.0, 27.0, 33.0, 39.0, 45.0, 51.0]
 const BEAM := Vector3(1.1, 2.6, 57.0)
+const RIM := 0.13                              ## half of the soft rim of the sun on the floor, see _lid
 
 
 static func build(shell: Node3D, under: Node3D) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 16
-	var oak := Giant.old("oak", Color(0.86, 0.70, 0.54), 7.0, {"dust": 0.0, "worn": 0.35, "grime": 0.85})
+	var oak := Giant.old("oak", Color(0.62, 0.55, 0.47), 7.0, {"dust": 0.0, "worn": 0.35, "grime": 1.0})
 	await under.call(&"breath")
-	var dark := Giant.old("oak", Color(0.50, 0.37, 0.27), 5.0, {"dust": 0.0, "worn": 0.6, "grime": 0.9})
+	var dark := Giant.old("oak", Color(0.42, 0.34, 0.27), 5.0, {"dust": 0.0, "worn": 0.6, "grime": 0.9})
 	var iron := Giant.old("black_metal", Color(1.25, 0.95, 0.78), 6.0, {"dust": 0.2, "worn": 0.7, "grime": 0.9})
 	await under.call(&"breath")
 	var felt := Giant.old("cotton", Color(0.60, 0.56, 0.50), 1.0, {"dust": 0.5, "worn": 0.0, "grime": 0.6})
 	var black := Mats.plain(Color(0.02, 0.016, 0.012), 1.0)
 	await under.call(&"breath")
 	Work.show(shell, "Boards", await Work.mesh(under, func(k: Kit) -> void:
-		for row in range(-9, 9): _boards(k, rng, row * WIDE, oak))).layers = Air.NO_SUN
-	Work.show(shell, "Beams", await Work.mesh(under, func(k: Kit) -> void: _beams(k, rng, dark, iron))).layers = Air.NO_SUN
+		for row in range(-9, 9): _boards(k, rng, row * WIDE, oak)), false)
+	Work.show(shell, "Beams", await Work.mesh(under, func(k: Kit) -> void: _beams(k, rng, dark, iron)), false)
 	Work.show(shell, "Cobwebs", await Work.mesh(under, func(k: Kit) -> void: _webs(k, rng, felt)), false)
-	Work.show(shell, "Lid", await Work.mesh(under, func(k: Kit) -> void: _lid(k, black)))
+	Work.show(shell, "Lid", await Work.mesh(under, func(k: Kit) -> void: _lid(k, black))).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
 ## Beams of a darker, older tree. They are split along the grain, and one is mended with iron straps.
@@ -142,18 +143,22 @@ static func _wheel(k: Kit, rng: RandomNumberGenerator, corner: Vector3, up: Vect
 			k.tube([a, a.lerp(b, 0.5) * 1.0 + (corner - a.lerp(b, 0.5)) * 0.07 - Vector3(0, 0.05, 0), b], [0.006, 0.010, 0.006], Kit.HERE, mat, true, 0, 5)
 
 
-## Above the boards it is only dark: this keeps the sun out everywhere but at the cracks. Nobody ever sees it.
+## What the shadow picture of the sun knows of boards and beams. Nobody ever sees it. Its cracks are a paw wider than the real ones and its beams a paw thinner, because the soft rim of the light is worked out exactly (cave_sun in cave.gdshaderinc):
+## the raster of the shadow filter then lies where it is dark already. Things from the house, whose material knows nothing of that, get this wider strip.
 static func _lid(k: Kit, black: Material) -> void:
 	var from := -48.0
 	var lines := Air.LINES.duplicate()
 	lines.sort_custom(func(a: Vector4, b: Vector4) -> bool: return a.z < b.z)
 	for l: Vector4 in lines:
-		_plate(k, 10.0, 70.0, from, l.z - 1.5, black)
-		_plate(k, 10.0, l.x - 0.3, l.z - 1.5, l.z + 1.2, black)
-		_plate(k, l.y + 0.3, 70.0, l.z - 1.5, l.z + 1.2, black)
-		from = l.z + 1.2
+		var a := l.z - l.w * 0.78 + 0.165 - RIM          # the boards are 30 cm thick, and the sun comes through them at a slant
+		var b := l.z + l.w * 0.78 + RIM
+		_plate(k, 10.0, 70.0, from, a, black)
+		_plate(k, 10.0, l.x - 0.4, a, b, black)
+		_plate(k, l.y + 0.4, 70.0, a, b, black)
+		from = b
 	_plate(k, 10.0, 70.0, from, 34.0, black)
+	for x in BEAMS: k.box(Vector3(BEAM.x - 0.40, BEAM.y - 0.20, BEAM.z), Vector3(x, UNDER - (BEAM.y - 0.20) * 0.5, 0.0), black, 0.0)
 
 
 static func _plate(k: Kit, x0: float, x1: float, z0: float, z1: float, mat: Material) -> void:
-	k.box(Vector3(x1 - x0, 0.44, z1 - z0), Vector3((x0 + x1) * 0.5, UNDER + 0.29, (z0 + z1) * 0.5), mat, 0.0)          # it cuts into the boards, or the sun creeps along under it
+	k.box(Vector3(x1 - x0, 0.06, z1 - z0), Vector3((x0 + x1) * 0.5, UNDER + 0.03, (z0 + z1) * 0.5), mat, 0.0)

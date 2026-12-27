@@ -5,5 +5,5 @@ global uniform vec4 under_cracks;
 uniform int number = 0;
 
 void fragment() {
-	ALBEDO = vec3(26.0, 20.0, 13.0) * under_cracks[number];
+	ALBEDO = vec3(26.0, 22.5, 17.5) * under_cracks[number];
 }
