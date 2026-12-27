@@ -10,6 +10,7 @@ const IN := 4.6                  ## metres from the axis in which it is lifted
 const OUT := 6.8                 ## and from here on it falls again
 const SPEED := 6.2               ## of a swimming cat
 const LIFT := 2.9
+const ARM := 15.0                ## metres from which the wind fetches a cat that does nothing: who only looks is never left behind
 const HOLDS := 0.45              ## seconds until the paws let go
 const STROKE := 4.6
 const SEAT := 1.9                ## metres to a seat
@@ -129,7 +130,7 @@ func _lift(cat: Cat, v: Vector3) -> void:
 	cat.floating.v = v.limit_length(7.0) + Vector3.UP * 0.6
 	_lost = 0.0
 	_held = 0.0
-	cat.set_meta(&"taste", Vector2(1.5, 0.05))
+	cat.set_meta(&"taste", Vector2(0.55, 0.05))
 	cat.look(&"storm", {"pupil": 1.0, "puff": 0.55})
 	if not _said.has("up"):
 		_said["up"] = true
@@ -141,13 +142,14 @@ func _swim(cat: Cat, now: float, pull: float, off: Vector3, r: float, dt: float)
 	var fl := cat.floating
 	flown += dt
 	var in_it := smoothstep(OUT, IN - 1.0, r)
-	_lost = _lost + dt if in_it < 0.03 else 0.0
+	var swims := cat.stick.length() > 0.2
+	_lost = _lost + dt if in_it < 0.03 and (swims or r > ARM) else 0.0
 	if _lost > 0.35:
 		_cool = 0.3
 		cat.float_off(fl.v)
 		return
 	var w := Vector3.UP * LIFT * pull + Way.speed(now) + off.cross(Vector3.DOWN) / maxf(r, 0.6) * 0.8 - off / maxf(r, 0.5) * clampf(r - 2.4, 0.0, 2.4) * 0.7
-	var swims := cat.stick.length() > 0.2
+	if not swims and r > IN and r < ARM: fl.v += (Way.speed(now) - off / r * 5.0 - Vector3(fl.v.x, 0.0, fl.v.z)) * 2.6 * dt
 	fl.v += (w - fl.v * (0.35 if swims else 1.0)) * in_it * (0.75 if swims else 2.8) * dt
 	_roof(cat, dt)
 	if cat.global_position.y > 21.0 and not _said.has("sky"):
@@ -203,7 +205,7 @@ func _sit(cat: Cat, p: Prop) -> bool:
 	cat.add_collision_exception_with(p)
 	p.add_collision_exception_with(cat)
 	p.touch(&"cat")
-	cat.set_meta(&"taste", Vector2(1.5, 0.10))
+	cat.set_meta(&"taste", Vector2(0.7, 0.10))
 	Sfx.impact(&"skin", p.surf, 3.0, p.global_position, 0.6)
 	return true
 

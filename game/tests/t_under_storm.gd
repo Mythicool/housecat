@@ -284,6 +284,7 @@ func _rain() -> void:
 	_cat().teleport(Vector3(33.0, 8.0, -22.4), 0.0)
 	await secs(3.8)
 	expect(part.phase == Storm.STORM and part.cat_air.floats(), "still up")
+	expect(part.bits.showered > 150, "%d small things gather over the cat" % part.bits.showered)
 	while part.phase == Storm.STORM: await get_tree().physics_frame
 	await secs(1.0)
 	var slow := 0
@@ -291,6 +292,11 @@ func _rain() -> void:
 	expect(part.phase == Storm.HANG and slow >= part.flock.list.size() - 1, "for one breath %d of %d hang still" % [slow, part.flock.list.size()])
 	while part.phase == Storm.HANG: await get_tree().physics_frame
 	expect(words.has(&"great_suck"), "paid")
+	var under_it := 0
+	for b in part.bits.bits:
+		var p: Vector3 = part.bits.place_at(b, Way.LONG + 1.0)
+		if Vector2(p.x - _cat().global_position.x, p.z - _cat().global_position.z).length() < 8.5: under_it += 1
+	expect(under_it > 200, "it rains on the cat: %d within 8.5 m" % under_it)
 	await secs(7.0)
 	expect(part.bits.landed > 500, "%d small things have landed" % part.bits.landed)
 	expect(_cat().mode == Cat.Mode.GROUND or _cat().mode == Cat.Mode.FLOP, "the cat too, mode %d at %s" % [_cat().mode, _cat().global_position])
@@ -410,30 +416,59 @@ func _look() -> void:
 	await snap("under/storm_nozzle")
 
 
+## The whole event as the player sees it, a picture every half second: storm_ring (swing, peal, answer), storm_fly (everything falls up), storm_rain. Every fourth one also large, storm_big_*.
 func _film() -> void:
-	look(Vector3(24.0, 3.2, 1.5), Vector3(36.0, 9.0, -3.0), 72.0)
-	await wait(30)
-	part.begin(&"up")
-	var shots := {1.5: "a", 5.0: "b", 9.5: "c", 12.8: "d", 18.0: "e", 23.5: "f"}
-	for t: float in shots:
-		while part.now < t: await get_tree().physics_frame
-		var c := Way.lean(t, 8.0)
-		look(Vector3(24.0, 3.2, 1.5) if t < 15.0 else Vector3(26.0, 5.5, -10.0), Vector3(c.x, 10.0, c.z), 72.0)
-		await wait(3)
-		await snap("under/storm_film_" + str(shots[t]))
-	while part.phase != Storm.HANG: await get_tree().physics_frame
-	await secs(0.9)
-	look(Vector3(30.0, 4.0, -11.0), Vector3(39.0, 13.0, -20.0), 72.0)
-	await wait(3)
-	await snap("under/storm_film_g")
-	while part.phase != Storm.RAIN: await get_tree().physics_frame
-	for i in 3:
-		await secs(1.1)
-		await snap("under/storm_film_" + "hij"[i])
-	await secs(8.0)
-	look(Vector3(34.0, 0.85, -14.0), Vector3(38.0, 0.5, -20.0), 60.0)
-	await wait(5)
-	await snap("under/storm_film_k")
+	var cat := _cat()
+	game_view()
+	var film := {"ring": [] as Array[Image], "fly": [] as Array[Image], "rain": [] as Array[Image]}
+	if not await _leap_and_bite(): await _leap_and_bite()
+	var t := 0.0                  # seconds of the film
+	var taken := 0
+	var first := Engine.get_physics_frames()
+	while t < 75.0:
+		var name_ := "ring" if part.phase in [Storm.REST, Storm.ANSWER] else ("fly" if part.phase == Storm.STORM else "rain")
+		if part.phase == Storm.REST and film.rain.size() > 0: break
+		if part.phase == Storm.RAIN and part.gone > 11.0: break
+		var i := await picture(960)
+		var list: Array[Image] = film[name_]
+		if list.size() % 4 == 0: i.save_jpg(dir.path_join("under/storm_big_%s_%02d.jpg" % [name_, list.size() / 4]), 0.86)
+		i.resize(240, 135, Image.INTERPOLATE_LANCZOS)
+		list.append(i)
+		t += 0.5
+		while Engine.get_physics_frames() - first < int(t * 60.0):
+			_play(cat)
+			await get_tree().physics_frame
+		taken += 1
+	for n: String in film: paste("under/storm_" + n, film[n], 4)
+	print("film: %d pictures, cat at %s, rescues %d, landed %d, sock %d" % [taken, cat.global_position, cat.rescues, part.bits.landed, part.sock.hits])
+
+
+## What somebody does who has never seen it: swings, lets go when it is silent, stares, and swims a little.
+func _play(cat: Cat) -> void:
+	match part.phase:
+		Storm.REST:
+			var v: float = part.keys._tv.y * signf(cos(cat.camera.yaw))
+			release("back" if v <= 0.02 else "forward")
+			hold("forward" if v <= 0.02 else "back")
+		Storm.ANSWER:
+			release("forward")
+			release("back")
+			if part.answer.time > 4.0: release("mouth")
+			if part.answer.time > 6.0 and cat.global_position.y < 17.0 and cat.mode == Cat.Mode.GROUND: cat.teleport(CROWN, 0.0)          # the film needs it up there
+			if part.answer.time > 7.0: _turn_to(cat, part.nozzle.global_position if part.nozzle.visible else Vector3(33.0, 24.0, -3.2))
+		Storm.STORM:
+			var p := Way.lean(part.now, cat.global_position.y)
+			_turn_to(cat, Vector3(p.x, 11.0, p.z) if fmod(part.now, 8.0) < 4.0 else Vector3(36.0, 4.0, 0.0))
+			if fmod(part.now, 6.0) > 4.5: hold("forward")
+			else: release("forward")
+		_: release("forward")
+
+
+func _turn_to(cat: Cat, at: Vector3) -> void:
+	var c := cat.camera
+	var d := at - c.aim_from()
+	c.yaw = lerp_angle(c.yaw, atan2(-d.x, -d.z), 0.05)
+	c.pitch = lerpf(c.pitch, clampf(-atan2(d.y, Vector2(d.x, d.z).length()), CatCamera.HIGHEST, CatCamera.LOWEST), 0.05)
 
 
 ## As the player sees it.

@@ -15,6 +15,9 @@ const COINS: Array[Color] = [Color(0.83, 0.60, 0.24), Color(0.80, 0.55, 0.22), C
 const BUTTONS: Array[Color] = [Color(0.52, 0.045, 0.035), Color(0.70, 0.62, 0.47), Color(0.035, 0.10, 0.19), Color(0.05, 0.16, 0.09), Color(0.62, 0.36, 0.06), Color(0.055, 0.045, 0.04), Color(0.64, 0.60, 0.55)]
 const STAYS := 26.0              ## seconds on the floor before the first of them may go
 const ALL_GONE := 62.0
+const SHOWER := 300              ## of them come down around the cat, wherever it is
+const AROUND := 7.0              ## metres
+const FAR := 13.0                ## who is further from the cat than that may be asked
 
 class Bit:
 	var many: int                ## which mesh
@@ -31,6 +34,7 @@ class Bit:
 
 var bits: Array[Bit] = []
 var landed := 0
+var showered := 0                ## how many come down around the cat
 var own_sound := true
 
 var _mats: Array[ShaderMaterial] = []
@@ -38,6 +42,7 @@ var _shows: Array[MultiMeshInstance3D] = []
 var _batches: Array[Array] = []
 var _asked := 0
 var _landed_on := 0
+var _asked_for := 0
 var _order: Array[Bit] = []
 var _heard := 0
 var _quiet := 0.0
@@ -98,6 +103,8 @@ func scatter() -> void:
 	landed = 0
 	_heard = 0
 	_sweep = 0
+	_asked_for = 0
+	showered = 0
 	for n in 3:
 		var batch: Array[Bit] = []
 		_shows[n].multimesh.visible_instance_count = 0
@@ -158,6 +165,32 @@ func _write(b: Bit) -> void:
 	mm.set_instance_transform(b.i, Transform3D(Basis.from_scale(Vector3.ONE * b.size), b.from))
 	mm.set_instance_custom_data(b.i, Color(b.taken, b.follows, b.land, b.no))
 	mm.set_instance_color(b.i, b.dye)
+
+
+## Shortly before the end: whoever rattles along far away comes down around the cat instead, or the player would only hear the rain. Some in each call, true when it is done.
+func shower(at: Vector3, space: PhysicsDirectSpaceState3D) -> bool:
+	var q := PhysicsRayQueryParameters3D.new()
+	q.collision_mask = World.SOLID
+	for _k in RAYS:
+		if _asked_for >= bits.size() or showered >= SHOWER:
+			_order.sort_custom(func(x: Bit, y: Bit) -> bool: return x.rings < y.rings)
+			return true
+		var b := bits[_asked_for]
+		_asked_for += 1
+		var p := place_at(b, Way.LONG + 1.0)
+		if Vector2(p.x - at.x, p.z - at.z).length() < FAR: continue
+		var a := randf() * TAU
+		var r := AROUND * sqrt(randf())
+		# taken long before the storm and carried nowhere: so it hangs right above its own place
+		b.taken = -5.0
+		b.follows = 0.0
+		b.from = Vector3(clampf(at.x + cos(a) * r, 18.6, 53.4), 0.5, clampf(at.z + sin(a) * r, -27.4, 27.4))
+		p = place_at(b, Way.LONG + 1.0)
+		b.land = _below(space, q, p) + 0.004
+		b.rings = late(b) + sqrt(2.0 * maxf(p.y - b.land, 0.01) / FALLS)
+		_write(b)
+		showered += 1
+	return false
 
 
 # --- the same arithmetic as in the shader ---

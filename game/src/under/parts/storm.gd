@@ -24,6 +24,7 @@ enum { REST, ANSWER, STORM, HANG, RAIN }
 
 const BREATH := 1.35             ## seconds in which everything hangs still
 const AGAIN := 180.0             ## seconds until the keys may be rung again
+const GATHERS := 23.0            ## second of the storm from which on the small things gather over the cat
 const RAINS := 64.0              ## seconds until everything has found its way back
 
 var phase := REST
@@ -48,6 +49,7 @@ var _howl := 0.0
 var _ready_bits := false
 var _rumble := 0.0
 var _later := 0
+var _gathered := false
 
 
 func _init() -> void: set_physics_process(false)
@@ -129,6 +131,7 @@ func begin(how: StringName = &"rung") -> void:
 	_rise = 0.0
 	_howl = 0.0
 	gone = 0.0
+	_gathered = false
 	storms += 1
 	if how == &"up":
 		while not bits.prepare_some(get_world_3d().direct_space_state): pass
@@ -219,9 +222,26 @@ func _storm(dt: float) -> void:
 	var c := Way.lean(now, 20.0)
 	var far := Vector2(c.x - Keys.HOOK.x, c.z - Keys.HOOK.z).length()
 	keys.wind(smoothstep(7.5, 3.5, far) * maxf(pull, 0.0))
+	if now > GATHERS: _gather()
 	var cat := World.cat as Cat
 	if now > 1.5 and cat.attention is Node3D and cat.attention == nozzle: cat.attention = null
 	if now >= Way.LONG: _stop_motor()
+
+
+## It has to rain where the cat is, and that is known only at the end.
+func _gather() -> void:
+	if _gathered: return
+	var at := (World.cat as Cat).global_position
+	if cat_air.floats() or cat_air.rides_now(): at += Way.at(Way.LONG) - Way.at(now)
+	_gathered = bits.shower(at, get_world_3d().direct_space_state)
+
+
+## Whoever does not hold the mouse sees what happens: from the floor the eye goes up, from the sky it goes down with everything. A touch of the mouse ends it.
+func _show_it(dt: float) -> void:
+	var cat := World.cat as Cat
+	var c := cat.camera
+	if c == null or c._quiet < 0.4: return
+	c.pitch = lerpf(c.pitch, 0.42 if cat.global_position.y > 9.0 else -0.50, 1.0 - exp(-2.6 * dt))
 
 
 ## Click.
@@ -258,6 +278,8 @@ func _hang(dt: float) -> void:
 	flock.hang(dt)
 	cat_air.hang(dt)
 	others.hang()
+	_gather()
+	_show_it(dt)
 	if gone < BREATH: return
 	gone = 0.0
 	now = Way.LONG + 1.0
@@ -278,6 +300,7 @@ func _rain(dt: float) -> void:
 	cat_air.after(dt)
 	others.snow(gone)
 	sock.rain(gone, dt)
+	if gone < 3.2: _show_it(dt)
 	if gone < 26.0: answer.hush()
 	if _later == 0 and gone > 4.4:
 		_later = 1
