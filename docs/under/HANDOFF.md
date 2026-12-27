@@ -1,3 +1,40 @@
+# The Under: state of the lead, 27 December 2026, 01:10
+
+One lead: session "Second cat play location" (`local_feb5e30c-135e-4ffd-a0f7-89248fc36f45`). Everything below the first line of dashes is older and partly out of date.
+
+## Goal
+A finished second place "of the same quality of the game currently", made only of new files. All twelve parts are there and committed. What is missing is the quality of the pictures: Gemini marked them blind on 26 December, the house 7 and 7 of 10 for realism, the hall 3 (arrival), 4 (records), 4 (dunes).
+
+## Next 3 steps
+1. Collect the reports of the sessions below. Check each against its files and pictures, then `bash tools/under/guard.sh`.
+2. Repair what the review of the code confirms (workflow `under-integration-review`, run `wf_4558a582-656`: coming home, lives and program, stalls).
+3. All together: `t_under_all`, `t_under_tour --ui --mind`, speed at 2560 x 1440 (`--only=cost`, `QUIET=1`), the ruler `bash tools/under/blind.sh`. Then `bash tools/under/export.sh` (builds from the last commit) and `bash tools/under/play.sh`.
+
+## Who does what
+| Session | Order | Files |
+|---|---|---|
+| R1 `local_de7cc65d-91c4-425c-bfeb-a73780d5a5a6` | walk of a player with keys only, marble, coins, view over the edge | cliffs, vinyl, coin_sea, way_in |
+| R2 `local_b2359055-2aed-4744-b153-1683d04ef7f2` | the hall as real as the house (`briefs/R2.md`) | shell*, air*, cave, stone, floor |
+| R3 `local_a5381ebc-c10b-41a5-9bd3-dfb2cbccae1b` | ten seconds that make one want to play (`briefs/R3.md`) | overlook, welcome, velvet |
+| T9 `local_173f5bcd-6088-4248-8593-d0cf5ac5b39a` | ends its comparison with the brief | lost |
+| T10 `local_574b0b12-2202-4487-9e0d-c1c8ebdf1fe5` | clipping of howl and squeal, beat of the trio, the red ears test | sound |
+| T11 `local_1c19fd18-6464-4cc9-930b-03527375417b` | the storm on film, `back` once | storm |
+
+T1 to T8 and T12 are done. The gates are not used any more, orders come as a message. After a limit the app wakes the sessions by itself, they go on from STATE.
+
+## Known errors
+- The Windows program in `build/Housecat-Under` is the state of commit 37480dc. Since 267b3ac (sound) the source is newer.
+- `speed vinyl: 115 fps, longest 155.0 ms`, also east 139.9 and dunes 80.5 (`build/final26/finalcost.log`): cause open, the review looks for it. `logic 72.6 ms` in the same log: meaning open.
+- `WARNING: 23 ObjectDB instances were leaked at exit`: only at the end of the program, the house alone has 13.
+- The Mac version (`build/mac26`) has never run on a Mac.
+
+## Decisions
+- The finished parts were committed on the lead's own decision with a private index, tested on top of the last commit (all scripts, return 9, regression 11, home and save 28, lost 32).
+- "As good as the house" is measured: `tools/under/blind.sh`, no view of the hall more than one mark below the house.
+- "The Depot" is another place, ordered by the user in another chat. It has its own lead and folders.
+
+---
+
 # The Under · Windows completion and Mac handoff · 26 December 2026
 
 The user asked to finish Claude’s unfinished work, then start a new session and provide a macOS version. The dated lead notes below are historical. Do not resume gate jobs. T9, T10, T11 and the standalone integration are now present.
@@ -7,7 +44,7 @@ The user asked to finish Claude’s unfinished work, then start a new session an
 `build/Housecat-Under/Housecat.exe` and `build/Housecat-Under-Windows.zip` have been verified byte for byte. The executable SHA-256 is `086FF3F02697F44BEAA469D7111ADABAF4E099793C22EB2E7BEB7905EF04962F`. The previous foundation is in `build/final26/foundation`. The ordinary game has not been replaced. The complete packaged tour passed 48 checks and exited successfully, including 3,000 frames of random input. Two random jumps used the bellows, confirmed by the exit signal and landing point. The first tour test incorrectly treated going home that way as a failure. The final test requires that signal, re-enters and continues. See `crossing.log`. A repeat-visit count varied with the full UI and sound. A traced rerun had exactly 7,641 nodes and 390 loose things at both endpoints. The reduced-module run passed all 20 checks. The packaged process reported 23 ObjectDB instances at shutdown.
 
 ## Source of truth
-- The exact Windows input is in `build/final26/ship/game` with project name **Housecat The Under** and main scene `res://under.tscn`. The original working tree includes unrelated, uncommitted improvements. The release uses them. HEAD omits the new parts. All 1,941 inputs matched `build/final26/revised.csv`. The prior manifest `ship.csv` predates only the test correction.
+- The exact Windows input is in `build/final26/ship/game` with project name **Housecat The Under** and main scene `res://under.tscn`. The original working tree includes unrelated, uncommitted improvements. The release uses them. HEAD omitted the new parts until 37480dc (26 December, 21:33). All 1,941 inputs matched `build/final26/revised.csv`. The prior manifest `ship.csv` predates only the test correction.
 - For macOS, use a new staged copy of the same files without `.godot` or `override.cfg`. Keep all shaders, script UIDs and procedural synthesis. The ordinary Housecat executable, browser worktree and actual saves must stay separate. The Windows verification script in `build/final26/package.ps1` is local evidence of how the tree was staged.
 - Check `game/src/under/start.gd` for first-launch save import. All 12 parts are discovered from the exported resources. Run `--auto=t_under_tour --ui --mind` on a real renderer. In tests use a disposable profile. Do not change user saves.
 - Player controls and the way home are in [README](README.md). See [T9](briefs/T9.md), [T10](briefs/T10.md) and [T11](briefs/T11.md). No external assets were used.
