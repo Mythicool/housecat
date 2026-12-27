@@ -21,4 +21,17 @@ Compare every picture with what you know of real warehouses at night. Typical fa
 DONE WHEN the first look holds up as a photograph at 960 wide (ask Gemini twice), the hall alone costs less than 260 draws and 4.5 ms of the card at 2560 x 1440, and the others can make a carton in one line.
 
 ## STATE
-(not begun)
+27 December, 06:45. Committed: `f3a5ac3` cartons and steel, `8ad930c` the whole hall with its light. Steps 1 to 5 of the brief stand. Test `t_depot_hall`: `carton light walk` green on the HP, `look` for pictures.
+
+**For the next builders**
+- Cartons, `at` is the middle of the bottom, long side and tape along x:
+  `Carton.loose(Transform3D(Basis.IDENTITY, Depot.at(0, 0, 4)), &"middle")` · `Carton.into(k, Kit.put(-39, 0, 4, 20), Vector3(0.6, 0.45, 0.45), {"worn": 0.8, "words": "NOT A CAT"})` · `var m = Carton.many(zone, &"small", 200)`, `m.set_one(i, at, {"seed": 7})`, later the cheap `m.move_one(i, at)`, `m.hide_one(i)` · `var b = Carton.open(zone, at, size)`, `b.flaps(1.0)`.
+  Give a `seed` when a carton shall look the same again. `loose` has 24 looks for each size, the first of each costs 2 to 4 ms. Before `into` in `depot.aside()` call once `Carton.Shape.board("carton")` on the main core.
+- `Steel.paint(Color.WHITE, 0.5)` with `k.tint = Steel.ORANGE` keeps many colours in one draw. `Steel.sign(parent, "R 1", at, size, ink, back, glow)` is a plate with words, `back = Color.TRANSPARENT` only the letters, `glow = 2` a screen. A screen that changes: `var m = Steel.words(..).duplicate()`, then `Steel.write(m, "BREAD\n4.2 KG")`.
+- An own shader: `Steel.own("file")` (shaders/depot/file.gdshader) gives it wear and concrete, `#include "res://shaders/depot/steel_light.gdshaderinc"` and `IRRADIANCE = vec4(hall_light(place, normal), 1.0); RADIANCE = vec4(hall_mirror(place, mirrored, roughness), 1.0);`. Materials of the house (`Mats.of`) work too, they get the light of the place of the cat.
+- Light: `depot.light.spot(id, from, to, light.kelvin(3000), 20.0, reach, angle)`, without a shadow. Brightness later only with `light.power(id, share)`. A lamp of your own must be made by `spot` or `fill`, or it burns the coat white.
+- The rack is the way up: 1.2 everywhere, 2.4 in the two western bays, 3.6 in the outer bays, then the balcony (x -5 to -4, open at z -17.6 to -16.5). The stair has a slope as its body. The control room is empty for D7, its door is at x -4, z -20.2 to -19.1.
+- The loading floor of the van is solid, top at y 0, x -14.9 to -13.1, z 21.3 to 24.7, 1.95 high.
+
+**Decisions**: walls, roof and floor throw no shadow (all lamps hang inside). The mesh that throws the shadow of the cat gets the layer of the room while the cat is here (`light.gd`, `_shade_of_the_cat`).
+**Open**: does the cat throw a shadow (experiment on the HP)? · test `off`: exposure · draws counted · speed on the good card not measured, drive C: was full (355 MB), the lead stopped all games on this computer.

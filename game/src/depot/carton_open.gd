@@ -54,8 +54,10 @@ func flaps(to: float) -> void:
 func _mesh(p: Dictionary) -> ArrayMesh:
 	var s := Shape.Sheets.new()
 	var high := size.y - 2.0 * Shape.BOARD
+	var whole := p.duplicate()          # the hand holes are only in the short walls, also from inside
+	whole.hole = false
 	var add := func(mid: Vector3, right: Vector3, up: Vector3, face: int, flap := 0, at := Vector3.ZERO) -> void:
-		s.face(mid, right, up, Shape.code(Vector2(right.length(), up.length()), face, p))
+		s.face(mid, right, up, Shape.code(Vector2(right.length(), up.length()), face, p if absf(right.x) < 0.001 else whole))
 		s.hinge(at, flap)
 	for side: float in [1.0, -1.0]:
 		var right := Vector3(size.x * side, 0, 0)
