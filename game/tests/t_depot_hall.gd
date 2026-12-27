@@ -163,8 +163,11 @@ func _walk() -> void:
 
 func _off() -> void:
 	await load_place([&"none"])
-	await secs(3.0)                                # the house opens its eye first
 	var light: Node = World.light
+	for i in 30:                                   # the eye gets used to the house first, that takes some seconds
+		var seen: float = light.exposure
+		await secs(0.5)
+		if absf(light.exposure - seen) < 0.002: break
 	var world: WorldEnvironment
 	for n in light.get_children(): if n is WorldEnvironment: world = n
 	var read := func() -> Dictionary:

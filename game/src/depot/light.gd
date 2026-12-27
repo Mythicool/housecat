@@ -20,8 +20,8 @@ const COAT_LAMP := 0.16                        ## and so much of each lamp: fur 
 
 ## The lamps of the hall itself: from, to, kelvin, energy, reach, angle, shadow, glow of its cone in the haze
 const LAMPS := {
-	&"stage": [Vector3(0.0, 10.5, 7.6), Vector3(0.0, 0.0, 2.2), 4000.0, 62.0, 20.0, 37.0, true, 1.0],
-	&"grid": [Vector3(11.2, 10.5, 1.0), Vector3(11.2, 0.0, -0.2), 5000.0, 58.0, 18.0, 41.0, true, 0.8],
+	&"stage": [Vector3(-4.4, 10.4, 7.2), Vector3(0.5, 0.0, 2.6), 4000.0, 62.0, 20.0, 37.0, true, 1.0],
+	&"grid": [Vector3(8.0, 10.4, 2.6), Vector3(11.6, 0.0, -0.4), 5000.0, 58.0, 18.0, 41.0, true, 0.8],
 	&"packing": [Vector3(9.6, 8.6, -10.6), Vector3(11.0, 0.0, -13.6), 3000.0, 38.0, 15.0, 40.0, true, 1.0],
 	&"yard_lamp": [Vector3(-16.9, 5.6, 28.6), Vector3(-13.7, 0.4, 19.0), 2000.0, 46.0, 22.0, 34.0, true, 1.4],
 	&"city": [Vector3(-11.0, 10.5, 7.0), Vector3(-11.2, 0.0, 4.6), 3800.0, 34.0, 18.0, 33.0, false, 0.6],
@@ -81,9 +81,9 @@ func spot(id: StringName, from: Vector3, to: Vector3, color: Color, energy: floa
 	s.light_size = 0.0
 	s.light_volumetric_fog_energy = 0.5
 	s.shadow_enabled = shadow
-	s.shadow_bias = 0.05
-	s.shadow_normal_bias = 1.2
-	s.shadow_blur = 2.0
+	s.shadow_bias = 0.02
+	s.shadow_normal_bias = 0.35         # more, and the shadow of a cat below a lamp 10 m high is gone
+	s.shadow_blur = 1.2
 	s.look_at_from_position(from, to, Vector3.UP if absf((to - from).normalized().y) < 0.99 else Vector3.RIGHT)
 	_finish(id, s, energy)
 	if shadow and shadows() > LAMPS_WITH_SHADOW: push_warning("The Depot: %s is lamp number %d with a shadow, four are allowed" % [id, shadows()])
@@ -207,6 +207,10 @@ func on() -> void:
 			o.process_mode = Node.PROCESS_MODE_DISABLED
 		_lay_air(light)
 	_shade_of_the_cat(true)
+	# the house has 32 small places of one size for its lamps. Four lamps that shine 12 m far need larger ones
+	var vp := get_viewport()
+	_before.places = [vp.get_positional_shadow_atlas_quadrant_subdiv(0), vp.get_positional_shadow_atlas_quadrant_subdiv(1)]
+	for q in 2: vp.set_positional_shadow_atlas_quadrant_subdiv(q, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_1 if q == 0 else Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4)
 	set_process(true)
 	_process(0.0)
 	for i in 3: _sky[i] = _sky_to[i]
@@ -221,6 +225,7 @@ func off() -> void:
 	_alarm = 0.0
 	_alarm_to = 0.0
 	_shade_of_the_cat(false)
+	for q in (_before.get("places", []) as Array).size(): get_viewport().set_positional_shadow_atlas_quadrant_subdiv(q, _before.places[q])
 	for l: Dictionary in _lamps.values(): _shine(l)
 	RenderingServer.global_shader_parameter_set(&"depot_light", Vector4(1, 0, 0, 0))
 	var light: Node = World.light
