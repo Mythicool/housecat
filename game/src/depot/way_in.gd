@@ -21,6 +21,9 @@ const LENS := Vector3(0.150, 0.300, 0.235)     ## in the box: over the shoulder 
 const SEES := Vector3(-0.045, 0.150, -0.30)
 const WIDE := 88.0
 const RISES := 1.1                             ## seconds until the eye of the game has it again
+const OVER := Vector3(0.05, 1.05, 0.10)        ## it rises over this place, or it would go through the flaps
+const DIM := 0.13                              ## the light in the box between two lamps of the street, 1 = as in the hall
+const LAMP := 0.42                             ## and so much more under a lamp
 const DULL := 1100.0                           ## hertz: more does not come through cardboard
 
 var travel: Travel
@@ -39,6 +42,7 @@ var _eye_out := 0.0                            ## 0 = in the box .. 1 = the eye 
 var _others := Callable()
 var _was_eyes := false
 var _lamp: SpotLight3D
+var _night: MeshInstance3D                     ## the street around the box
 var _street := 0.0
 var _drives := false
 var _motor := 0
@@ -175,6 +179,7 @@ func ride() -> void:
 	while t < 0.55:
 		t += await travel.tick()
 		if _seen_box == null: return
+	if get_parent().light: RenderingServer.global_shader_parameter_set(&"depot_light", Vector4(DIM, 0.0, 0.0, 0.0))
 
 
 ## The thing in the mouth is on this side now.
@@ -260,6 +265,7 @@ func make_hall_box() -> Node3D:
 	hall_box.name = "HallBox"
 	add_child(hall_box)
 	hall_box.setup(WORDS, false)
+	put_away()
 	return hall_box
 
 
@@ -343,7 +349,8 @@ func _guide(dt: float) -> bool:
 		if _eye_out >= 1.0:
 			_look_away()
 			return true
-	eye.global_transform = Transform3D(Basis(there.basis.get_rotation_quaternion().slerp(own.basis.get_rotation_quaternion(), k)), there.origin.lerp(own.origin, k) + Vector3.UP * 0.22 * sin(k * PI))
+	var over := x * OVER
+	eye.global_transform = Transform3D(Basis(there.basis.get_rotation_quaternion().slerp(own.basis.get_rotation_quaternion(), k)), there.origin.lerp(over, k).lerp(over.lerp(own.origin, k), k))
 	eye.fov = lerpf(WIDE, eye.fov, k)
 	eye._show_cat(true)
 	eye._told = Vector3.INF
@@ -360,32 +367,55 @@ func drive(on: bool) -> void:
 	if not on and _motor:
 		Sfx.stop(_motor, 0.4)
 		_motor = 0
-	if on:
-		RenderingServer.global_shader_parameter_set(&"depot_light", Vector4(0.0, 0.0, 0.0, 0.0))
-		for n: StringName in [&"sky_up", &"sky_side", &"sky_down"]: RenderingServer.global_shader_parameter_set(n, Vector3(0.020, 0.017, 0.014))
-	if _lamp == null and on:
-		_lamp = SpotLight3D.new()
-		_lamp.name = "StreetLamp"
-		_lamp.spot_range = 4.0
-		_lamp.spot_angle = 24.0
-		_lamp.spot_attenuation = 0.5
-		_lamp.light_color = Color(1.0, 0.66, 0.34)
-		_lamp.shadow_enabled = true
-		_lamp.shadow_bias = 0.01
-		_lamp.shadow_blur = 0.6
-		add_child(_lamp)
-	if _lamp: _lamp.visible = on
+	if _lamp == null and on: _make_street()
+	if _lamp:
+		_lamp.visible = on
+		_night.visible = on
+	if on: _pass_lamps(0.0)
 
 
+func _make_street() -> void:
+	_lamp = SpotLight3D.new()
+	_lamp.name = "StreetLamp"
+	_lamp.spot_range = 4.0
+	_lamp.spot_angle = 24.0
+	_lamp.spot_attenuation = 0.5
+	_lamp.light_color = Color(1.0, 0.66, 0.34)
+	_lamp.shadow_enabled = true
+	_lamp.shadow_bias = 0.01
+	_lamp.shadow_blur = 0.6
+	add_child(_lamp)
+	_night = MeshInstance3D.new()
+	_night.name = "Street"
+	var ball := SphereMesh.new()
+	ball.radius = 2.4
+	ball.height = 4.8
+	ball.material = ShaderMaterial.new()
+	(ball.material as ShaderMaterial).shader = load("res://shaders/depot/way_street.gdshader")
+	_night.mesh = ball
+	_night.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_night)
+
+
+## A lamp goes by: a patch of light runs over the cardboard and the fur, and for a moment it is lighter in the whole box.
 func _pass_lamps(dt: float) -> void:
 	_street += dt * 0.62
 	var k := fposmod(_street, 1.0)
 	var box := _seen_box if _seen_box else hall_box
 	if box == null or _lamp == null: return
-	var from := Vector3(lerpf(-1.5, 1.5, k), 0.52 + 0.18 * sin(k * PI), -1.25)
-	_lamp.global_position = box.global_transform * from
+	var near := smoothstep(0.0, 0.3, k) * smoothstep(1.0, 0.7, k)
+	_lamp.global_position = box.global_transform * Vector3(lerpf(-1.5, 1.5, k), 0.52 + 0.18 * sin(k * PI), -1.25)
 	_lamp.look_at(box.global_transform * Vector3(0.0, 0.25, -0.28))
-	_lamp.light_energy = 5.0 * smoothstep(0.0, 0.25, k) * smoothstep(1.0, 0.75, k)
+	_lamp.light_energy = 4.0 * near
+	_night.global_position = box.global_position
+	(_night.mesh as SphereMesh).material.set_shader_parameter(&"gone", _street)
+	var much := DIM + LAMP * near
+	RenderingServer.global_shader_parameter_set(&"depot_light", Vector4(much, 0.0, 0.0, 0.0))
+	var light: Node = get_parent().light
+	var at := box.global_position + Vector3.UP * 0.15
+	RenderingServer.global_shader_parameter_set(&"sky_up", light.light_at(at, Vector3.UP, much) * 0.6)
+	RenderingServer.global_shader_parameter_set(&"sky_side", light.light_at(at, Vector3.FORWARD, much) * 0.8)
+	RenderingServer.global_shader_parameter_set(&"sky_down", light.light_at(at, Vector3.DOWN, much) * 0.6)
 
 
 ## Cardboard lets only the low tones through.

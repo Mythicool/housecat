@@ -18,7 +18,9 @@ var _still := 0.0
 var _on := false
 
 
-func build(depot: Node3D) -> void: _depot = depot
+func build(depot: Node3D) -> void:
+	_depot = depot
+	depot.way_in.make_hall_box()
 
 
 ## The box comes here: at the start of a visit, or when the belt has got rid of it.

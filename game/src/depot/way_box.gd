@@ -85,12 +85,14 @@ func take(cat: Cat, softly := false) -> void:
 	_from = global_transform.affine_inverse() * cat.global_transform if softly else seat()
 	_settled = 0.0 if softly else 1.0
 	cat.ride(self, _from, &"loaf")
+	carton.body.collision_layer = 0            # the eye of the game would climb straight up to see the cat behind these walls
 
 
 func let_go() -> void:
 	if is_instance_valid(rider): _paw_back(rider)
 	rider = null
 	_paw = 0.0
+	carton.body.collision_layer = World.L_FURNITURE
 	leans = false
 	_lean = 0.0
 	_lean_v = 0.0

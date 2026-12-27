@@ -349,6 +349,7 @@ func _strip(file: String, at: Array, act := Callable()) -> void:
 
 
 func _film() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("depot"))
 	await load_place()
 	await depot.build(true)
 	_cat().teleport(Vector3(1.35, 0.02, 4.10), -PI * 0.5)
@@ -372,6 +373,7 @@ func _film_out() -> void:
 
 
 func _film_home() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("depot"))
 	await there()
 	await sheet("depot/van", [[depot.way_out.box.global_position + Vector3(-1.2, 0.8, -2.2), depot.way_out.box.global_position, 55.0]], 1, 640)
 	game_view()
