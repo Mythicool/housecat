@@ -2,10 +2,9 @@
 
 **Goal.** The user, word for word: "Design a new level area for the cat to play in and populate it with a fun, interactive, environment." Then: "do each task in a new session". Chosen for them: a parcel depot at night, the place where all boxes come from. `IDEA.md` the first idea, `PLAN.md` the plan, `CONTRACTS.md` what the parts promise each other, `COMMON.md` the rules, `CHEATS.md` a dictionary of the old code, `briefs/` one brief for each task.
 
-**State, 21:49.** Planned and written, nothing is built yet, no test was played. Nothing was pushed. No old file is changed (`bash tools/depot/guard.sh`).
-**Two sessions exist and wait for 01:04 and 01:06**, when the five-hour window has renewed. They begin by themselves (a timer in each):
-D0a `local_1c0cf176-a32b-463b-a862-a7f801a55195` · D0b `local_e1fa1e09-4cfa-4790-8de1-8f13651f202a`. After a restart of the app or the PC their timers are gone: write "Begin, run `bash tools/depot/gate.sh begin D0a`" to them.
-**D1 to D10 have no session yet.** The user has to begin the turn in which they are started. D1 to D4 may start when D0a and D0b are done.
+**State, 27 December, 06:10.** D0a: frame, rules, pulse and voice are committed (`await there()` works), it goes on with the sleeping house and the ways. D0b: cartons, steel and light are written, not committed yet, it was woken at 06:04. Their STATE says more. Nothing is playable yet, nothing was pushed, no old file is changed.
+Sessions: D0a `local_1c0cf176-a32b-463b-a862-a7f801a55195` · D0b `local_e1fa1e09-4cfa-4790-8de1-8f13651f202a`. **D1 to D10 have no session yet**, the user has to begin the turn in which they are started.
+**Two things hold everything up**: the week stood at 87 percent at 06:08 and renews on Monday, 28 December, 06:00 (the sessions of the Under share it), and drive C: had 0.4 GB free. Start no session below 4 GB on C:, and no game on this computer. The large things there belong to the user: `~/.codex` 17.5 GB (sessions 9.6, thread history 6.1, generated images 4.1).
 
 ## Next 3 steps
 1. `bash tools/depot/gate.sh show` says which tasks may begin. For each one start **one new session** in this folder with the prompt below, at most four at once. D0a and D0b come first and work side by side. Write its id down: `bash tools/depot/gate.sh session D1 local_...`.
