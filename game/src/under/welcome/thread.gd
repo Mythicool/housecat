@@ -113,12 +113,17 @@ func hold(end: Vector3) -> void:
 func let_go() -> void: _held = false
 
 
+## The last point is in the ball. It is measured from the one before it: the wool runs out of the ball, the ball does not drag what lies already.
 func pay_out(to: Vector3) -> bool:
 	_end = to
-	while not is_out() and _p[count - 1].distance_to(to) > STEP * 1.15:
-		var next := _p[count - 1] + (to - _p[count - 1]).normalized() * STEP
-		_p[count] = next
-		_was[count] = next
+	while not is_out():
+		var before := _p[count - 2]
+		var way := to - before
+		if way.length() <= STEP: break
+		_p[count - 1] = before + way.normalized() * STEP
+		_was[count - 1] = _p[count - 1]
+		_p[count] = to
+		_was[count] = to
 		count += 1
 		_wake(maxi(count - 42, 0), count - 1)
 	return not is_out()

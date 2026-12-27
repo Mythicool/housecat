@@ -77,6 +77,12 @@ func _ball() -> void:
 	var bad := 0
 	for i in t.count: bad += int(t.at(i).y < 0.49 or t.at(i).y > 2.6 or i > 0 and t.at(i).distance_to(t.at(i - 1)) > 0.16)
 	expect(bad == 0, "none of them has torn or sunk (%d)" % bad)
+	if DisplayServer.get_name() != "headless":
+		DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+		for v: Array in [["road", Vector3(24.6, 3.5, 0.2), Vector3(31.0, 0.6, 4.4), 74.0], ["edge", Vector3(27.2, 1.5, 4.0), Vector3(25.4, 1.6, 2.2), 62.0]]:
+			look(v[1], v[2], v[3])
+			await wait(30)
+			await snap("under/welcome_" + v[0])
 	print("  thread %.2f ms at its worst now, bodies asleep: %s" % [t.cost_usec / 1000.0, b.body.sleeping])
 
 
@@ -161,6 +167,7 @@ func _small() -> void:
 func _clean() -> void:
 	await _open([&"bunnies"])
 	var counts: Array = []
+	var seen := {}
 	for i in 3:
 		await secs(1.2)
 		welcome.ball._swatted(welcome.ball.body, welcome.ball.middle())
@@ -168,7 +175,13 @@ func _clean() -> void:
 		await home()
 		expect(not welcome.is_visible_in_tree() and not welcome.can_process(), "asleep in the house")
 		await secs(5.0)
-		counts.append([get_tree().get_node_count(), Props.all.size(), under.things.count()])
+		var lint := World.props.get_children().filter(func(n: Node) -> bool: return n is Grains).size()          # the game lets it lie for 45 s and takes it away itself
+		counts.append([get_tree().get_node_count() - lint, Props.all.size(), under.things.count()])
+		var now := {}
+		for n in get_tree().root.find_children("*", "", true, false):
+			now[n.get_instance_id()] = n
+			if i > 0 and not seen.has(n.get_instance_id()) and not n is Grains: print("  new since the last visit: ", n.get_path(), "  ", n.get_class())
+		seen = now
 		await under.enter(&"test")
 		await wait(5)
 		expect(welcome.ball.state == Ball.NEST and welcome.ball.middle().distance_to(Ball.LIES + Vector3.UP * Ball.R) < 0.06, "the ball is there again")
