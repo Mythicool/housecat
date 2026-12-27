@@ -20,4 +20,8 @@ TEST `t_depot_ways`, parts that do not need each other: `frame in out carry hous
 DONE WHEN the parts are green on the HP, the film from the box by the door to the hall makes you want to sit in it, and `CONTRACTS.md` says what is true (you may correct your own sections of it).
 
 ## STATE
-(not begun)
+27 December, 02:00. Step 1 is committed and green (`t_depot_ways` frame). Others can write `await there()`.
+- Step 2 (`tags.gd`, `pulse.gd`, `voice.gd`, `tests/t_depot_rules.gd`) is written. Next: play all parts of `t_depot_rules` in ONE game (they share it well), then commit.
+- The contract said `pulse.free(who)`. `free` belongs to Godot's Object, so it is `pulse.release(who)`.
+- `HERE` for tests is the free floor at `Depot.at(0, 0, 8.6)`, not the belt.
+- Then step 3 (test `house`), step 4 `way_in.gd` with `shut() -> bool`, `ride()`, `come_out()`, `arrive()`, `stop()`, step 5 `way_out.gd` with `build(depot)`, `drive() -> StringName` (the label worn before RETURN), `stop()`. `depot.gd` calls exactly these.

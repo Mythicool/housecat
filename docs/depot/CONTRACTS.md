@@ -74,7 +74,7 @@ pulse.step: StringName                     # &"calm" &"busy" &"wild" &"sort" &"t
 signal step_changed(step, before)
 pulse.stop(seconds := 4.0)                 # the red button: everything stands. Calls Depot.now.stare(World.cat, seconds)
 signal stopped(on: bool)
-pulse.hold(who: StringName, speed: float)   pulse.free(who)      # the desk or the sort holds the speed
+pulse.hold(who: StringName, speed: float)   pulse.release(who)      # the desk or the sort holds the speed
 ```
 At 100 `pulse` says `sort`, and the part "sort" (D7) plays it and calls `pulse.calm_down()` at its end: `tidy` for 60 s, then `calm`.
 
