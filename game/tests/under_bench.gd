@@ -8,8 +8,15 @@ extends Bench
 
 const Under := preload("res://src/under/under.gd")
 const Boot := preload("res://src/under/boot.gd")
+const EXPECTED_PARTS := [&"above", &"bunnies", &"cliffs", &"dunes", &"lost", &"metronome",
+		&"sleeper", &"sneeze", &"sound", &"spire", &"storm", &"vinyl"]
 
 var under: Node3D
+
+
+func check_parts() -> void:
+	for id: StringName in EXPECTED_PARTS:
+		expect(under.part(id) != null and under.build_ms.has(id), "loaded and built %s" % id)
 
 
 ## The place is loaded, the cat is still in the house.

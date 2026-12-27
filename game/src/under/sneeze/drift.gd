@@ -29,6 +29,7 @@ var _cell := 0.03
 var _tex: ImageTexture
 var _dirty := false
 var _row := 0
+var _remaining := 0.0
 
 
 func build(under: Node3D, d: Vector4) -> void:
@@ -161,7 +162,8 @@ func press(p: Vector3, r: float, y: float) -> float:
 			if now[i] <= to: continue
 			gone += now[i] - to
 			now[i] = to
-	if gone < 0.002: return 0.0
+	if gone <= 0.0: return 0.0
+	_remaining = INF          # the new mark could be in a row already checked
 	_dirty = true
 	touched = true
 	return gone * _cell * _cell * 1000.0
@@ -180,13 +182,14 @@ func dive(p: Vector3, r: float, fast: float) -> void:
 func blow(from: Vector3, way: Vector3, far: float) -> void:
 	var flat := Vector3(way.x, 0.0, way.z)
 	if Vector2(from.x - position.x, from.z - position.z).length() > far + wide: return
-	var down := maxf(-way.y, 0.0)
-	var most := lerpf(far * 0.75, 0.6, smoothstep(0.2, 0.9, down))
 	var gone := 0.0
 	var d := 0.25
-	while d < most:
-		var p := from + flat.normalized() * d if flat.length() > 0.05 else from
-		gone += press(p, 0.10 + 0.30 * d, FLOOR + 0.02 + 0.06 * d)
+	while d < far:
+		var p := from + way * d
+		var radius := minf(0.10 + 0.30 * d, far - d)
+		if p.y + radius < FLOOR: break
+		if p.y - radius <= FLOOR + high * 1.4:
+			gone += press(p, radius, maxf(p.y - radius, FLOOR + 0.02 + 0.06 * d))
 		d += 0.35
 	if gone > 8.0: Cloud.puff(get_parent() as Node3D, from + flat * 0.8 + Vector3.UP * 0.1, 0.9)
 
@@ -201,10 +204,16 @@ func tick(_dt: float, cat: Vector3) -> void:
 ## Two rows in every tick.
 func _settle_some() -> void:
 	var share := 0.693 / SETTLES * (N / 2.0 / 60.0)
-	for i in range(_row * N, (_row + 2) * N): now[i] = lerpf(now[i], full[i], share)
+	for i in range(_row * N, (_row + 2) * N):
+		now[i] = lerpf(now[i], full[i], share)
+		_remaining = maxf(_remaining, absf(full[i] - now[i]))
 	_row += 2
 	if _row < N: return
 	_row = 0
+	if _remaining < 0.001:
+		now = full.duplicate()
+		touched = false
+	_remaining = 0.0
 	_dirty = true
 
 

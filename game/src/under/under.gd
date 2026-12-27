@@ -5,6 +5,7 @@ extends Node3D
 ##   Under/Place    everything else: air, shell, zones, parts. Hidden and without a body while the cat is in the house
 
 signal entered()                               ## everything is awake, the cat has landed
+signal restored()                              ## keepers have been replaced with a new or resumed life
 signal left(how: StringName)                   ## the cat is in the house again, and the house is awake
 @warning_ignore("unused_signal")
 signal storm(on: bool, nozzle: Node3D)         ## only the part "storm" sends it: things fall up from now on
@@ -40,6 +41,8 @@ var things := Things.new()                     ## the loose things of the place,
 var visits := 0
 var build_ms := {}                             ## part -> milliseconds of work, for the tests
 var bites := {}                                ## part -> its longest bite between two breaths, in milliseconds
+var waits_ms := {}                             ## time waiting for background work, excluded from build_ms
+var _frame_start := 0
 
 var _away := Away.new()
 var _zones := {}
@@ -112,6 +115,7 @@ func pack() -> Dictionary: return _kept.duplicate(true)
 func unpack(d: Dictionary) -> void:
 	_kept.clear()
 	for k: Variant in d: if d[k] is Dictionary: _kept[String(k)] = (d[k] as Dictionary).duplicate(true)
+	restored.emit()
 
 
 # --- building ---
@@ -153,8 +157,8 @@ func _rank(id: StringName) -> int: return int((_parts[id].get_script() as GDScri
 
 ## Builds the place, a little in each picture. hurry: the screen is dark or a test waits, so take larger bites.
 func build(hurry := false) -> void:
-	_in_a_hurry = _in_a_hurry or hurry
 	if is_built: return
+	_in_a_hurry = _in_a_hurry or hurry
 	if _building:
 		await _all_built
 		return
@@ -162,6 +166,7 @@ func build(hurry := false) -> void:
 	_since = Time.get_ticks_usec()
 	if not _known: await know_parts()
 	elif not _listed: await _all_known
+	_frame_start = Time.get_ticks_usec()
 	air = _extra("air", place)
 	await _build_one(&"air", air)
 	shell = _extra("shell", place)
@@ -171,6 +176,8 @@ func build(hurry := false) -> void:
 	for id in _order: await _build_one(id, _parts[id])
 	is_built = true
 	_building = false
+	_in_a_hurry = false
+	_now_builds = &""
 	_all_built.emit()
 signal _all_built()
 
@@ -181,30 +188,45 @@ func _build_one(id: StringName, n: Node) -> void:
 	_now_builds = id
 	_since = Time.get_ticks_usec()
 	await n.call(&"build", self)
-	build_ms[id] = (_worked + Time.get_ticks_usec() - _since) / 1000.0
 	if not inside: things.put_away()
+	_account()
+	build_ms[id] = _worked / 1000.0
 	await breath()
+
+
+func _account() -> void:
+	if _now_builds == &"": return
+	var now_usec := Time.get_ticks_usec()
+	var spent := now_usec - _since
+	_worked += spent
+	bites[_now_builds] = maxf(bites.get(_now_builds, 0.0), spent / 1000.0)
+	_since = now_usec
 
 
 ## In every long building loop: goes on at once, or waits for the next picture when this one has had its share.
 func breath() -> void:
-	var spent := Time.get_ticks_usec() - _since
-	bites[_now_builds] = maxf(bites.get(_now_builds, 0.0), spent / 1000.0)
-	if spent < (SHARE_DARK if _in_a_hurry or inside else SHARE) * 1000.0: return
-	_worked += spent
+	_account()
+	if _since - _frame_start < (SHARE_DARK if _in_a_hurry or inside else SHARE) * 1000.0: return
 	if not inside: things.put_away()          # nobody in the house may find a thing that lies down here
 	await get_tree().process_frame
 	_since = Time.get_ticks_usec()
+	_frame_start = _since
 
 
 ## One large piece of work beside the game, on another core: await under.aside(func() -> void: mesh = kit.mesh()). For everything that takes more than 5 ms in one go and cannot be cut.
 ## In there only arithmetic and meshes: no node of the tree, no Props, no names of materials (Mats.of keeps lists that the game writes too: ask for the materials before).
 func aside(work: Callable) -> void:
+	_account()
+	var start := Time.get_ticks_usec()
+	var frame := Engine.get_process_frames()
 	_job = WorkerThreadPool.add_task(work, false, "The Under builds")
 	while not WorkerThreadPool.is_task_completed(_job): await get_tree().process_frame
 	WorkerThreadPool.wait_for_task_completion(_job)
 	_job = -1
 	_since = Time.get_ticks_usec()
+	if _now_builds != &"":
+		waits_ms[_now_builds] = waits_ms.get(_now_builds, 0.0) + (_since - start) / 1000.0
+	if Engine.get_process_frames() != frame: _frame_start = _since
 
 
 ## A file beside this one that may still be missing.
@@ -293,15 +315,16 @@ func leave(how: StringName = &"bellows") -> void:
 
 func _break_off() -> void:
 	_trip += 1
+	_in_a_hurry = false
 	is_travelling = false
 	for w: Node in [way_in, way_out]: if w and w.has_method(&"stop"): w.call(&"stop")
 
 
 func _wake_up() -> void:
+	_away.go()          # bank the last house run while the room is still the house
 	inside = true
 	visits += 1
 	_in_a_hurry = false
-	_away.go()
 	(World.cat as Cat).light_bones = maxf((World.cat as Cat).light_bones, SOFT_AIR)
 	place.visible = true
 	place.process_mode = Node.PROCESS_MODE_INHERIT
@@ -318,6 +341,7 @@ func _physics_process(dt: float) -> void:
 
 ## Everything in the other order. The cat stands before the sofa afterwards.
 func _fall_asleep() -> void:
+	Bus.spells_end.emit(&"under")          # release Static Fur on this side of the door
 	if Tricks.me: Tricks.me.run.finish()          # it belongs to this place as long as inside is true
 	for i in range(_order.size() - 1, -1, -1): if _parts[_order[i]].has_method(&"sleep"): _parts[_order[i]].call(&"sleep")
 	things.send_home()

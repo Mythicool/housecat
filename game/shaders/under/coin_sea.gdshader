@@ -4,6 +4,7 @@ render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://shaders/under/cave.gdshaderinc"
 #include "res://shaders/house/package_ink.gdshaderinc"
 uniform sampler2D close_map : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float bright = 1.0;          // of the clean metal: with all of it the strip of sun burns the picture off the coins
 varying vec3 place;
 varying float side;
 varying flat vec4 own;
@@ -63,7 +64,7 @@ void fragment() {
 	vec3 old = own.x < 0.62 ? vec3(0.115, 0.078, 0.035) : (own.x < 0.86 ? vec3(0.10, 0.052, 0.034) : vec3(0.10, 0.098, 0.092));
 	float high = mix(0.42, m, fine);
 	float worn = clamp(0.25 + 0.75 * high + (near.r - 0.5) * 0.9 - own.z * 0.55, 0.0, 1.0);
-	vec3 a = mix(old, clean * COLOR.rgb, worn);
+	vec3 a = mix(old, clean * bright * COLOR.rgb, worn);
 	float green = own.x > 0.62 && own.x < 0.86 ? smoothstep(0.55, 0.75, wide.g) * (1.0 - high) * own.z : 0.0;
 	a = mix(a, vec3(0.10, 0.25, 0.20), green * 0.7);
 	float dust = smoothstep(0.45, 0.85, wide.r * 0.6 + own.z * 0.5) * 0.45;

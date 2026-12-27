@@ -7,7 +7,9 @@ const ORDER := 30
 const Scale := preload("res://src/under/cliffs/scale.gd")
 const Case := preload("res://src/under/cliffs/case.gd")
 const Pieces := preload("res://src/under/cliffs/pieces.gd")
+const Marble := preload("res://src/under/cliffs/marble.gd")
 
+var marble: Marble
 var scale_: Scale
 var pieces: Pieces
 var _under: Node3D
@@ -23,6 +25,9 @@ func build(under: Node3D) -> void:
 	pieces = Pieces.new()
 	zone.add_child(pieces)
 	await pieces.build(under, scale_)
+	marble = Marble.new()
+	zone.add_child(marble)
+	await marble.build(under, scale_)
 
 
 func wake() -> void:
@@ -32,5 +37,6 @@ func wake() -> void:
 
 
 func sleep() -> void:
+	marble.lie_down()
 	scale_.let_go()
 	pieces.tidy()

@@ -1,3 +1,29 @@
+# The Under · Windows completion and Mac handoff · 26 December 2026
+
+The user asked to finish Claude’s unfinished work, then start a new session and provide a macOS version. The dated lead notes below are historical. Do not resume gate jobs. T9, T10, T11 and the standalone integration are now present.
+
+## Delivered Windows build
+
+`build/Housecat-Under/Housecat.exe` and `build/Housecat-Under-Windows.zip` have been verified byte for byte. The executable SHA-256 is `086FF3F02697F44BEAA469D7111ADABAF4E099793C22EB2E7BEB7905EF04962F`. The previous foundation is in `build/final26/foundation`. The ordinary game has not been replaced. The complete packaged tour passed 48 checks and exited successfully, including 3,000 frames of random input. Two random jumps used the bellows, confirmed by the exit signal and landing point. The first tour test incorrectly treated going home that way as a failure. The final test requires that signal, re-enters and continues. See `crossing.log`. A repeat-visit count varied with the full UI and sound. A traced rerun had exactly 7,641 nodes and 390 loose things at both endpoints. The reduced-module run passed all 20 checks. The packaged process reported 23 ObjectDB instances at shutdown.
+
+## Source of truth
+- The exact Windows input is in `build/final26/ship/game` with project name **Housecat The Under** and main scene `res://under.tscn`. The original working tree includes unrelated, uncommitted improvements. The release uses them. HEAD omits the new parts. All 1,941 inputs matched `build/final26/revised.csv`. The prior manifest `ship.csv` predates only the test correction.
+- For macOS, use a new staged copy of the same files without `.godot` or `override.cfg`. Keep all shaders, script UIDs and procedural synthesis. The ordinary Housecat executable, browser worktree and actual saves must stay separate. The Windows verification script in `build/final26/package.ps1` is local evidence of how the tree was staged.
+- Check `game/src/under/start.gd` for first-launch save import. All 12 parts are discovered from the exported resources. Run `--auto=t_under_tour --ui --mind` on a real renderer. In tests use a disposable profile. Do not change user saves.
+- Player controls and the way home are in [README](README.md). See [T9](briefs/T9.md), [T10](briefs/T10.md) and [T11](briefs/T11.md). No external assets were used.
+- The Housecat verification skill gained a Windows Under section. Its reviewed offline artifact is in `build/final26/toolkit/housecat.html`. The installed toolkit generator targeted a separate Claude catalog and its artifact publishing tool is unavailable, so no online catalog was overwritten.
+
+## Windows results and remaining limits
+
+The release used the complete working tree, including staged and untracked game files. The timing pass on the packaged build at 2560 × 1440 High, Forward+ on the Radeon RX 6800 XT reported by Godot, gave 107 FPS at the overlook, 116 at the crown, 115 at the records, 139 at the dunes, 86 facing east and 88 in the storm. These are short, uncapped samples. The longest frame at the records was 155 ms. See `build/final26/finalcost.log`. No claim of sustained 60 FPS or Mac performance. The first trip needed nearly five minutes of startup even with some cached data. Later starts are quicker. Normal player profiles were not used to run the tests.
+
+The scripts for reproducibility are in `build/final26`. `test.ps1` runs an editor test. `verify.ps1` uses the first test export. `tools/under/export.sh` builds only from committed files. The integrated test uses player input at the sofa and bellows, direct positioning between machines, and a controlled storm trigger. The separate storm test used jump and bite controls at the tassel. A continuous five-minute keyboard-only climb was not recorded.
+
+## Editor checks
+The project check passed 712 scripts. The normal full game boot passed seven checks. The sofa-to-storm trip passed 38. The lost-item tests passed 59 and the home-only retest passed 24. Sound passed 40, then 12 on cache reuse. The two integration regressions passed 12 and nine. The first failed storm cases were repaired and the rerun passed 16. See the raw logs in `build/final26`. Editor shutdown reported ObjectDB warnings. The isolated lifetime test for the storm timeline passed.
+
+---
+
 # The Under: handoff of the lead, 26 December 2026, 14:55
 
 The root `HANDOFF.md`, `docs/LOG.md` and `docs/TASKS.md` hold open changes of the user's Codex chats. Do not write there. This file is the handoff of the Under.

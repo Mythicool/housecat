@@ -112,6 +112,7 @@ func roll(with: Vector3) -> void:
 
 
 func fly(with: Vector3) -> void:
+	home = false
 	v = with
 	seat = Callable()
 	seat_no = -1

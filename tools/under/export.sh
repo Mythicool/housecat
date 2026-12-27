@@ -32,6 +32,11 @@ run_stage() {
   ! grep -aqE 'ERROR:|SCRIPT ERROR|SHADER ERROR|Parse Error|Compile Error|Failed to load script' "$LOG"
 }
 run_stage import import 170 "$GDEXE" --headless --path "$W/game" --import || exit $?
+run_stage check "check scripts" 280 "$GDEXE" --headless --path "$W/game" -- --auto=t_check --mods=none || exit $?
+grep -aqE '^RESULT ok([,[:space:]]|$)' "$B/under_check.log" || { echo "missing check result" >&2; exit 1; }
+for part in above bunnies cliffs dunes lost metronome sleeper sneeze sound spire storm vinyl; do
+  [ -s "$W/game/src/under/parts/$part.gd" ] || { echo "missing part: $part" >&2; exit 1; }
+done
 run_stage export "export $KIND" 250 "$GDEXE" --headless --path "$W/game" "--export-$KIND" Windows "$NEXT/Housecat.exe" || exit $?
 [ -s "$NEXT/Housecat.exe" ] || { echo "missing or empty Housecat.exe" >&2; exit 1; }
 git -C "$ROOT" log -1 --format='built from %h, %ad: %s' --date=format:'%d %b %H:%M' "$REV" > "$NEXT/version.txt" && [ -s "$NEXT/version.txt" ] || exit 1

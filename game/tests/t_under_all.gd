@@ -28,6 +28,7 @@ func _cat() -> Cat: return World.cat as Cat
 
 func _clean() -> void:
 	await there()
+	check_parts()
 	print("  parts: ", under._order)
 	await _pace("the first visit", 3.0)
 	await home()

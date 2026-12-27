@@ -205,7 +205,7 @@ func _beat(side: int) -> void:
 ## The jump key.
 func _let_go(cat: Cat) -> Vector3:
 	var c := cos(swing.phase)
-	var good := smoothstep(0.35, 0.80, absf(c))
+	var good := smoothstep(0.35, 0.80, absf(c)) * smoothstep(0.05, 1.2, swing.speed_of_weight().length())
 	var side := signf(c) if good > 0.0 else (signf(sin(swing.phase)) if sin(swing.phase) != 0.0 else 1.0)
 	var a := 0.0
 	if cat.camera: a = (Basis(Vector3.UP, cat.camera.yaw).x * cat.stick.x).x * 0.38 * good          # the stick to the side bends the way a little

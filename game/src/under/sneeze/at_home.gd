@@ -80,6 +80,10 @@ func _paws() -> void:
 	while _count < p.count:
 		var n := _count % Prints.MOST
 		_count += 1
+		# Only dust uses the fallback pigment. A fresh milk or soil print keeps its own colour.
+		var ink := p.multimesh.get_instance_custom_data(n)
+		if not p._kind.has(&"dust") or not Vector3(ink.r, ink.g, ink.b).is_equal_approx(Vector3.ONE * 0.1): continue
+		if p.multimesh.get_instance_color(n).a <= 0.30 and p._kind.has(&"water"): continue
 		prints += 1
 		p.multimesh.set_instance_custom_data(n, Color(PAW.r, PAW.g, PAW.b, World._time))
 

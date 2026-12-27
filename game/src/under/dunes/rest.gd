@@ -107,10 +107,12 @@ func _hush(much: float) -> void:
 	if _bus.is_empty():
 		for i in AudioServer.bus_count:
 			var n := AudioServer.get_bus_name(i)
-			if n in ["Effects", "Ambience"]: _bus[n] = AudioServer.get_bus_volume_db(i)
+			if n in ["Effects", "Ambience"]: _bus[n] = true
 	for n: String in _bus:
 		var i := AudioServer.get_bus_index(n)
-		if i >= 0: AudioServer.set_bus_volume_db(i, float(_bus[n]) + QUIET * much)
+		if i >= 0:
+			var level := Space._db(Cfg.v(Space.GROUPS[n]))
+			AudioServer.set_bus_volume_db(i, level + QUIET * much)
 	if much <= 0.0: _bus.clear()
 
 

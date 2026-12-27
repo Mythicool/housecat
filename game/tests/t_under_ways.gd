@@ -380,8 +380,7 @@ func _home() -> void:
 
 func _smooth() -> void:
 	await load_place()
-	_cat().teleport(Vector3(2.0, 0.02, -2.5), 0.0)
-	await secs(3.0)
+	_cat().teleport(Vector3(-1.2, 0.02, 1.4), PI)
 	var frames := func(seconds: float, until: Callable) -> Array:
 		var list := []
 		var last := Time.get_ticks_usec()
@@ -391,14 +390,16 @@ func _smooth() -> void:
 			var now := Time.get_ticks_usec()
 			list.append((now - last) / 1000.0)
 			last = now
+		if list.is_empty(): return [0, 0.0, 0.0, 0.0, 0.0]
 		list.sort()
 		return [list.size(), list[list.size() / 2], list[int(list.size() * 0.99)], list.back(), (last - from) / 1e6]
 	Engine.max_fps = 0
 	print("  pictures, middle, 99 of 100, longest (ms), seconds")
-	print("  before   ", await frames.call(4.0, func() -> bool: return false))
-	_cat().teleport(Vector3(-1.2, 0.02, 1.4), PI)
-	await secs(1.0)
-	print("  in the living room, the place is being built   ", await frames.call(60.0, func() -> bool: return under.is_built))
+	print("  startup   ", await frames.call(5.0, func() -> bool: return under._building or under.is_built))
+	var sample: Array = await frames.call(120.0, func() -> bool: return under.is_built)
+	print("  in the living room, the place is being built   ", sample)
+	if not expect(under.is_built and sample[0] > 0, "captured the background build"): return
+	print("  worker waits (ms): ", under.waits_ms)
 	print("  after   ", await frames.call(3.0, func() -> bool: return false))
 	under.way_in._look.visible = false
 	print("  without the crack   ", await frames.call(3.0, func() -> bool: return false))

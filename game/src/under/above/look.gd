@@ -247,6 +247,9 @@ func _moved() -> void:
 
 
 func _stare(cat: Cat, dt: float) -> void:
+	if time > LONGEST:
+		_end(&"lost", cat)
+		return
 	_slide(cat.global_position, dt, 1.5 if cat.velocity.length() < 3.0 else 0.8)
 	_eye.look_to(cat.global_position)
 	_eye.wide = lerpf(_eye.wide, 1.0, dt * 0.35)
@@ -267,6 +270,10 @@ func _stare(cat: Cat, dt: float) -> void:
 		if time > 0.5: _moved()
 		still = 0.0
 		love = 0.0
+	var facing := calm and _away == 0.0 and Lean.looks_at(_eye.place())
+	if not facing:
+		_blinks = 0
+		love = 0.0
 	if _blinks > 0:
 		if _blinks == 1 and love > 1.5:          # the cat has blinked, now the eye
 			_blinks = 2
@@ -276,7 +283,7 @@ func _stare(cat: Cat, dt: float) -> void:
 		if _blinks == 2 and love > 3.7: _end(&"love", cat)
 		love += dt
 		return
-	love = love + dt if calm and Lean.looks_at(_eye.place()) else 0.0
+	if facing: love += dt
 	if love > LOVE:
 		_blinks = 1
 		love = 0.0
@@ -284,7 +291,6 @@ func _stare(cat: Cat, dt: float) -> void:
 		return
 	if still > 1.4 and still - dt <= 1.4 and not _knows: Loud.say(_part.mouth, THING.pick_random(), &"worried")
 	if still > STILL and not _knows and love <= 0.0: _end(&"cushion", cat)
-	elif time > LONGEST: _end(&"lost", cat)
 
 
 ## The slow blink of a cat: I like you.

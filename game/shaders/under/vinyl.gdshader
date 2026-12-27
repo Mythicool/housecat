@@ -10,6 +10,7 @@ uniform int number = 0;
 uniform vec3 paper : source_color = vec3(0.78, 0.20, 0.09);
 uniform vec3 ink : source_color = vec3(0.96, 0.86, 0.63);
 uniform vec3 second : source_color = vec3(0.13, 0.16, 0.19);
+uniform float rainbow = 1.0;  // how much the grooves split the light
 varying vec3 place;
 varying vec3 up;
 varying vec3 across;          // away from the middle, in the space of the eye
@@ -160,7 +161,7 @@ void fragment() {
 			vec3 m = reflect(look, normalize(wn + wo * lean));
 			m.y = abs(m.y);
 			vec3 seen_there = cave_mirror(w, m, 0.22);
-			fan += seen_there * (0.35 + 1.5 * split(lean * 0.95 + 0.12 * (loud - 0.5)));
+			fan += seen_there * (0.35 + 1.5 * rainbow * split(lean * 0.95 + 0.12 * (loud - 0.5)));
 		}
 		mirror = mix(mirror, fan / 6.0, groove * 0.72);
 	}
@@ -182,7 +183,7 @@ void light() {
 			float t = dot(sum, along), u = dot(sum, across);
 			float line = exp(-t * t * 190.0) + 0.10 * exp(-t * t * 9.0);
 			vec3 colours = 0.16 * exp(-u * u * 7.0) + 1.0 * split(u) * exp(-u * u * 0.7);
-			shine += colours * line * groove * 0.24;
+			shine += colours * line * groove * 0.24 * rainbow;
 		}
 		SPECULAR_LIGHT += shine * lit * ATTENUATION * LIGHT_COLOR;
 	}

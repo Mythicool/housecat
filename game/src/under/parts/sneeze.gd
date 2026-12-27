@@ -74,6 +74,7 @@ func build(under: Node3D) -> void:
 	add_child(face)
 	swept = Swept.new()
 	add_child(swept)
+	await swept.prepare(under)
 	var root: Node3D = under.get("place")
 	for d in DRIFTS:
 		var h := Drift.new()

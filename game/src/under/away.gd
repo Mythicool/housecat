@@ -30,7 +30,6 @@ func go() -> void:
 func back() -> void:
 	if not is_away: return
 	is_away = false
-	Bus.spells_end.emit(&"under")
 	while not _undo.is_empty(): _undo.pop_back().call()
 	if World.house and World.house.view and World.cam: World.house.view.look(World.cam.global_position)
 
@@ -54,6 +53,11 @@ func _stop(root: Node) -> void:
 	var todo: Array[Node] = [root]
 	while not todo.is_empty():
 		var n: Node = todo.pop_back()
+		_deaf(n)
+		if n is OpenCan:
+			# A late noise or swat can still offer a warp while physics is stopped.
+			_suspend(n, [Bus.noise, World.cat.get_node(^"Paw").swatted])
+			_undo.append(n.stop)
 		if n.is_processing():
 			frames.append(n)
 			n.set_process(false)
@@ -68,6 +72,17 @@ func _stop(root: Node) -> void:
 		for n in frames: if is_instance_valid(n): n.set_process(true)
 		for n in ticks: if is_instance_valid(n): n.set_physics_process(true)
 		for n in clocks: if is_instance_valid(n): n.paused = false)
+
+
+## Disconnect only the house listener. The same events still pay tricks in the hall.
+func _suspend(listener: Object, signals: Array) -> void:
+	for event: Signal in signals:
+		for link in event.get_connections():
+			var callback: Callable = link.callable
+			if callback.get_object() != listener: continue
+			event.disconnect(callback)
+			_undo.append(func() -> void:
+				if callback.is_valid() and not event.is_connected(callback): event.connect(callback, link.flags))
 
 
 # --- who and what ---
@@ -103,6 +118,8 @@ func _time() -> void:
 	_set_value(World.clock, &"running", false)
 	if World.sim == null: return
 	var needs: Object = World.sim.get("needs")
+	_suspend(needs, [Bus.cat_did, Bus.spilled])
+	_set_value(needs, &"value", needs.value.duplicate())
 	_set_value(needs, &"frozen", true)
 	_stop(needs)
 	_stop(World.sim.get("wishes"))
@@ -145,12 +162,17 @@ func _modules() -> void:
 		if n is ShockRing or n is ZapFlash: continue
 		_stop(n)
 		if n is Node3D: _set_value(n, &"visible", false)
-		_deaf(n)
 	if PetCams.me: _set_value(PetCams.me, &"_alert", 0.0)
 
 
 ## Keys must not reach them either: a tin can that opens would call the cat home.
 func _deaf(n: Node) -> void:
+	if n.is_processing_shortcut_input():
+		n.set_process_shortcut_input(false)
+		_undo.append(func() -> void: if is_instance_valid(n): n.set_process_shortcut_input(true))
+	if n.is_processing_unhandled_key_input():
+		n.set_process_unhandled_key_input(false)
+		_undo.append(func() -> void: if is_instance_valid(n): n.set_process_unhandled_key_input(true))
 	if n.is_processing_input():
 		n.set_process_input(false)
 		_undo.append(func() -> void: if is_instance_valid(n): n.set_process_input(true))
@@ -175,14 +197,43 @@ func _sounds() -> void:
 			if e: for what: String in HALL: _set_value(e, what, HALL[what])
 
 
-## The note with the wish and the nose know only the house.
+## Keep the colour and hearing effects of Sense. Only its list of house targets changes.
+class HallScents extends Scents:
+	func _smell() -> void: pass
+
+
 func _screen() -> void:
 	var hud: Object = World.ui.get("hud") if World.ui else null
 	if hud == null: return
+	_suspend(hud, [Bus.wish_done])
+	_set_value(hud, &"_note_time", -INF)
 	var note: Variant = hud.get("_note")
 	if is_instance_valid(note): _set_value(note, &"visible", false)
-	var nose: Object = hud.get("scents")
-	if nose: _set_value(nose, &"_again", 1e9)
+	# A wish may finish its animation or be replaced by another while away.
+	var hide_note := func(child: Node) -> void:
+		if child == hud.get("_note"): child.set("visible", false)
+	hud.child_entered_tree.connect(hide_note)
+	_undo.append(func() -> void:
+		hud.child_entered_tree.disconnect(hide_note)
+		if is_instance_valid(hud._note): hud._note.visible = true)
+	var nose := hud.get("scents") as Scents
+	if not nose: return
+	nose._clear()
+	var senses := HallScents.new()
+	senses.hud = hud
+	senses._eyes.free()
+	senses._eyes = nose._eyes
+	senses._mat = nose._mat
+	senses.amount = nose.amount
+	senses.held = nose.held
+	hud.add_child(senses)
+	hud.scents = senses
+	_undo.append(func() -> void:
+		nose.amount = senses.amount
+		nose.held = senses.held
+		nose._again = 0.0
+		hud.scents = nose
+		senses.queue_free())
 
 
 # --- the records of the runs ---

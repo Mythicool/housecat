@@ -13,6 +13,13 @@ var _places: Array[Dictionary] = []          ## {at, r, born, mark}
 func _init() -> void: name = "Swept"
 
 
+func prepare(under: Node3D) -> void:
+	if _fan: return
+	var result: Array[Image] = []
+	await under.aside(func() -> void: result.append(_draw_fan()))
+	_fan = ImageTexture.create_from_image(result[0])
+
+
 func sweep(from: Vector3, way: Vector3, far: float, nose: RefCounted) -> void:
 	var cat := World.cat as Cat
 	var flat := Vector3(way.x, 0.0, way.z)
@@ -54,7 +61,6 @@ func _drop(i: int) -> void:
 
 
 func _mark(at: Vector3, yaw: float, long: float) -> Decal:
-	if _fan == null: _fan = _draw_fan()
 	var d := Decal.new()
 	d.texture_albedo = _fan
 	d.modulate = WOOD
@@ -72,7 +78,7 @@ func _mark(at: Vector3, yaw: float, long: float) -> Decal:
 
 
 ## A fan that opens to the top of the picture, with rays, ragged at its end.
-static func _draw_fan() -> ImageTexture:
+static func _draw_fan() -> Image:
 	const PX := 128
 	var noise := FastNoiseLite.new()
 	noise.seed = 4
@@ -88,4 +94,4 @@ static func _draw_fan() -> ImageTexture:
 			var clean := (1.0 - smoothstep(0.55, 1.05, a + 0.35 * noise.get_noise_2d(p.x * 9.0, p.y * 9.0))) * (1.0 - smoothstep(0.42 + 0.35 * ray, 0.62 + 0.40 * ray, r)) * smoothstep(0.0, 0.10, r)
 			i.set_pixel(x, y, Color(1, 1, 1, clean * lerpf(0.55, 1.0, ray)))
 	i.generate_mipmaps()
-	return ImageTexture.create_from_image(i)
+	return i

@@ -12,10 +12,19 @@ var words := []
 
 
 func go() -> void:
+	var ids := [&"bunnies"]
+	if wants(&"dust"): ids.append(&"sneeze")
+	if wants(&"sleeper") or wants(&"pan") or wants(&"nap") or wants(&"fat") or wants(&"poses") or wants(&"cost"):
+		ids.append_array([&"cliffs", &"sleeper", &"vinyl"])
+	if wants(&"beat"): ids.append_array([&"spire", &"metronome"])
+	await load_place(ids)
 	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: words.append(id))
 	for n: StringName in [&"one", &"herd", &"follow", &"drive", &"dust", &"wash", &"beat", &"duvet", &"far", &"sleeper", &"pan", &"look", &"film", &"nap", &"fat", &"poses", &"cost"]:
 		if n in [&"look", &"film", &"nap", &"fat", &"poses", &"cost"] and World.arg("only") == "": continue
-		if wants(n) and has_method("_" + n): await call("_" + n)
+		if wants(n) and has_method("_" + n):
+			if under.inside: await home()
+			words.clear()
+			await call("_" + n)
 
 
 func _start(more: Array = []) -> void:

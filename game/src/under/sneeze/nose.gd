@@ -98,7 +98,9 @@ func _rate(cat: Cat) -> float:
 
 func dust_at(cat: Cat, p: Vector3) -> float:
 	var d := drift_at(p)
-	if d and d.deep_at(p) > 0.05: return 1.0
+	if d:
+		var depth := d.deep_at(p)
+		if depth > 0.05 and p.y <= d.position.y + depth + 0.04: return 1.0
 	var h := cat.ray(p + Vector3.UP * 0.08, p + Vector3.DOWN * 0.4)
 	if h.is_empty(): return 0.0
 	var low := (h.position as Vector3).y < 0.56

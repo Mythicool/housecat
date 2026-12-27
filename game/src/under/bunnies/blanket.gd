@@ -157,7 +157,9 @@ func _throw(cat: Cat) -> void:
 		var b: Bunny = seated[i]
 		if b == null: continue
 		seated[i] = null
-		if b.state != Bunny.SEAT: continue
+		if b.state != Bunny.SEAT:
+			b.fly(Vector3.UP * 0.3)
+			continue
 		var out := b.global_position - cat.global_position + Vector3(randf_range(-0.12, 0.12), 0, randf_range(-0.12, 0.12))
 		out.y = 0.0
 		b.fly(out.normalized() * randf_range(1.0, 2.3) + Vector3.UP * randf_range(1.6, 2.7) + cat.velocity * 0.25)
