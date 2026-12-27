@@ -13,20 +13,20 @@ const ISLES: Array[Vector4] = [Vector4(0.0, 3.0, 6.0, 1.0), Vector4(11.2, 0.0, 7
 const TINTS: Array[Vector3] = [Vector3(1.0, 0.90, 0.76), Vector3(1.0, 0.96, 0.90), Vector3(1.0, 0.83, 0.62), Vector3(1.0, 0.89, 0.74), Vector3(1.0, 0.87, 0.70),
 	Vector3(1.0, 0.79, 0.55), Vector3(1.0, 0.66, 0.36), Vector3(1.0, 0.60, 0.28), Vector3(0.72, 0.94, 1.0)]
 const GAIN := 1.0
-const EXPOSURE := 1.35
+const EXPOSURE := 1.2
 const LAMPS_WITH_SHADOW := 4
 const COAT := Vector3(0.70, 0.66, 0.60)        ## so much of the light from all sides reaches the cat and the things of the house, as in the Under
 const COAT_LAMP := 0.16                        ## and so much of each lamp: fur takes the whole light of a lamp
 
 ## The lamps of the hall itself: from, to, kelvin, energy, reach, angle, shadow, glow of its cone in the haze
 const LAMPS := {
-	&"stage": [Vector3(0.0, 10.5, 7.6), Vector3(0.0, 0.0, 2.2), 4000.0, 34.0, 20.0, 41.0, true, 1.0],
-	&"grid": [Vector3(11.2, 10.5, 1.0), Vector3(11.2, 0.0, -0.2), 5000.0, 34.0, 18.0, 44.0, true, 0.8],
-	&"packing": [Vector3(9.6, 8.6, -10.6), Vector3(11.0, 0.0, -13.6), 3000.0, 24.0, 15.0, 42.0, true, 1.0],
-	&"yard_lamp": [Vector3(-16.9, 5.6, 28.6), Vector3(-13.7, 0.4, 19.0), 2000.0, 60.0, 22.0, 34.0, true, 1.4],
-	&"city": [Vector3(-11.0, 10.5, 7.0), Vector3(-11.2, 0.0, 4.6), 3800.0, 20.0, 18.0, 36.0, false, 0.6],
-	&"pool": [Vector3(-12.2, 9.9, -7.4), Vector3(-12.6, 0.0, -9.4), 3500.0, 20.0, 16.0, 29.0, false, 0.7],
-	&"fits": [Vector3(11.0, 6.6, 14.6), Vector3(11.0, 0.0, 12.8), 2700.0, 12.0, 11.0, 42.0, false, 0.8],
+	&"stage": [Vector3(0.0, 10.5, 7.6), Vector3(0.0, 0.0, 2.2), 4000.0, 62.0, 20.0, 37.0, true, 1.0],
+	&"grid": [Vector3(11.2, 10.5, 1.0), Vector3(11.2, 0.0, -0.2), 5000.0, 58.0, 18.0, 41.0, true, 0.8],
+	&"packing": [Vector3(9.6, 8.6, -10.6), Vector3(11.0, 0.0, -13.6), 3000.0, 38.0, 15.0, 40.0, true, 1.0],
+	&"yard_lamp": [Vector3(-16.9, 5.6, 28.6), Vector3(-13.7, 0.4, 19.0), 2000.0, 46.0, 22.0, 34.0, true, 1.4],
+	&"city": [Vector3(-11.0, 10.5, 7.0), Vector3(-11.2, 0.0, 4.6), 3800.0, 34.0, 18.0, 33.0, false, 0.6],
+	&"pool": [Vector3(-12.2, 9.9, -7.4), Vector3(-12.6, 0.0, -9.4), 3500.0, 34.0, 16.0, 27.0, false, 0.7],
+	&"fits": [Vector3(11.0, 6.6, 14.6), Vector3(11.0, 0.0, 12.8), 2700.0, 17.0, 11.0, 40.0, false, 0.8],
 }
 
 var env: Environment                           ## ours, a copy of that of the house with other values. null while the cat is in the house
@@ -63,6 +63,7 @@ func build(_depot: Node3D) -> void:
 		s.light_volumetric_fog_energy = a[7]
 	fill(&"den", Depot.at(0.0, 3.5, -18.6), kelvin(1900.0), 1.5, 4.6)
 	fill(&"control", Depot.at(-0.3, 6.7, -18.6), Color(0.62, 0.90, 1.0), 1.3, 4.2)
+	fill(&"snow_door", Depot.at(14.0, 0.55, 20.3), Color(0.70, 0.82, 1.0), 0.6, 3.4).light_specular = 0.0
 	for x: float in [-1.0, 1.0]: beacon(StringName("hall%d" % x), Depot.at(x * 17.4, 5.4, -6.0), Color(1.0, 0.55, 0.05))
 	beacon(&"gate", Depot.at(-11.0, 4.1, 20.7), Color(1.0, 0.55, 0.05))
 
@@ -76,7 +77,7 @@ func spot(id: StringName, from: Vector3, to: Vector3, color: Color, energy: floa
 	s.spot_range = reach
 	s.spot_angle = angle_degrees
 	s.spot_attenuation = 1.3
-	s.spot_angle_attenuation = 1.1
+	s.spot_angle_attenuation = 0.75
 	s.light_size = 0.0
 	s.light_volumetric_fog_energy = 0.5
 	s.shadow_enabled = shadow
@@ -115,7 +116,7 @@ static func kelvin(k: float) -> Color:
 	var r := 1.0 if t <= 66.0 else clampf(1.2929 * pow(t - 60.0, -0.1332), 0.0, 1.0)
 	var g := clampf(0.3901 * log(t) - 0.6318, 0.0, 1.0) if t <= 66.0 else clampf(1.1299 * pow(t - 60.0, -0.0755), 0.0, 1.0)
 	var b := 1.0 if t >= 66.0 else 0.0 if t <= 19.0 else clampf(0.5432 * log(t - 10.0) - 1.1963, 0.0, 1.0)
-	return Color(r, g, b).lerp(Color.WHITE, 0.45 if k > 2300.0 else 0.15)
+	return Color(r, g, b).lerp(Color.WHITE, 0.45 if k > 2300.0 else 0.25)
 
 
 ## A lamp under an orange dome that turns while the alarm is on. at: the middle of its foot, it stands upright.
@@ -205,6 +206,7 @@ func on() -> void:
 			if o is Node3D: (o as Node3D).visible = false
 			o.process_mode = Node.PROCESS_MODE_DISABLED
 		_lay_air(light)
+	_shade_of_the_cat(true)
 	set_process(true)
 	_process(0.0)
 	for i in 3: _sky[i] = _sky_to[i]
@@ -218,6 +220,7 @@ func off() -> void:
 	_dim_to = 1.0
 	_alarm = 0.0
 	_alarm_to = 0.0
+	_shade_of_the_cat(false)
 	for l: Dictionary in _lamps.values(): _shine(l)
 	RenderingServer.global_shader_parameter_set(&"depot_light", Vector4(1, 0, 0, 0))
 	var light: Node = World.light
@@ -239,6 +242,13 @@ func off() -> void:
 	light._follow_clock(true)                      # writes the sky, the sun and the night of the house again
 	light.bounce.hurry()
 	_before = {}
+
+
+## The lamps leave the coat out, and with it the mesh that only throws the shadow of the cat. Here that one mesh is also on the layer of the room, or the cat would float.
+func _shade_of_the_cat(here: bool) -> void:
+	if World.cat == null: return
+	var m := World.cat.find_child("Shadow", true, false) as VisualInstance3D
+	if m: m.layers = m.layers | 1 if here else World.SEE_CAT
 
 
 ## Our own Environment: a copy, so that nothing of the house has to be written back.
@@ -326,8 +336,9 @@ static func light_at(p: Vector3, n: Vector3, lamps_on := 1.0) -> Vector3:
 		var r2 := d.length_squared()
 		var f := maxf(0.30 + 0.70 * d.dot(n) / sqrt(r2 + 0.6), 0.0)
 		lamps += TINTS[i] * (c.w * f * c.z * c.z * 0.34 / (r2 + c.z * c.z * 0.55))
-	lamps += Vector3(0.046, 0.044, 0.041) * (0.60 + 0.40 * n.y)
+	lamps += Vector3(0.030, 0.029, 0.027) * (0.60 + 0.40 * n.y)
+	lamps *= lerpf(1.0, 0.26, smoothstep(2.5, 11.0, q.y))
 	var s := Vector3(clampf(q.x, -1.5, 1.5), 12.5, clampf(q.z, -14.0, 6.0)) - q
 	var s2 := s.length_squared()
-	var sky := Vector3(0.30, 0.48, 0.85) * (maxf(s.dot(n) / sqrt(s2 + 0.01), 0.0) * 1.9 / (s2 + 30.0))
-	return (lamps * lamps_on + sky + Vector3(0.013, 0.016, 0.022)) * GAIN
+	var sky := Vector3(0.34, 0.48, 0.74) * (maxf(s.dot(n) / sqrt(s2 + 0.01), 0.0) * 1.9 / (s2 + 30.0))
+	return (lamps * lamps_on + sky + Vector3(0.007, 0.009, 0.013)) * GAIN

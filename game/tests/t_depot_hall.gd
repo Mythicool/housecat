@@ -1,5 +1,7 @@
 extends "res://tests/depot_bench.gd"
 ## The hall of the Depot: cardboard, steel, building, light.
+##   look          the first look into the hall and views from the height of the cat (--view=first,stage: only these)
+##   walk          the cat climbs the rack and the stair    off   every value of the house is back    light   both files know the same light    cost   draws and time (QUIET=1, on the computer with the good card)
 ##   look_parts    every size of carton, open and shut, new, worn and wet, and the materials of steel.gd
 
 const Carton := preload("res://src/depot/carton.gd")
@@ -9,7 +11,12 @@ const Steel := preload("res://src/depot/steel.gd")
 func go() -> void:
 	DirAccess.make_dir_recursive_absolute(dir.path_join("depot"))
 	if wants(&"carton"): await _carton()
-	if wants(&"look_parts"): await _look_parts()
+	if wants(&"light"): _light()
+	if wants(&"walk"): await _walk()
+	if wants(&"off"): await _off()
+	if World.arg("only").contains("look_parts"): await _look_parts()          # only when they are asked for: they need a window
+	elif World.arg("only").contains("look"): await _look()
+	if World.arg("only").contains("cost"): await _cost()
 
 
 # --- cardboard ---
@@ -81,3 +88,109 @@ func _look_parts() -> void:
 	look(Depot.at(0, 0.7, 10.9), Depot.at(0, 0.35, 9.0), 55.0)
 	await wait(60)
 	await snap("depot/parts_steel")
+
+
+# --- the hall ---
+
+const VIEWS := {
+	"first": [Vector3(0, 2.3, 16.0), Vector3(0, 2.6, 0), 70.0], "stage": [Vector3(3.2, 0.35, 9.6), Vector3(-4.0, 1.6, -4.0), 68.0], "door": [Vector3(-10.6, 0.35, 15.2), Vector3(-14.2, 1.0, 21.5), 62.0], "snow": [Vector3(11.4, 0.35, 17.2), Vector3(14.2, 0.3, 20.8), 58.0],
+	"rack": [Vector3(-5.6, 0.35, -9.6), Vector3(-11.0, 1.7, -16.0), 66.0], "lane": [Vector3(17.2, 0.35, 13.5), Vector3(15.6, 1.0, -8.0), 66.0], "back": [Vector3(-4.5, 5.2, -16.9), Vector3(1.0, 1.5, 6.0), 72.0], "roof": [Vector3(-6.0, 1.2, 9.0), Vector3(4.0, 11.0, -6.0), 72.0],
+	"small": [Vector3(-9.3, 1.25, 19.2), Vector3(-10.9, 1.0, 20.7), 46.0], "den": [Vector3(4.6, 0.35, -11.0), Vector3(-1.0, 2.6, -19.0), 68.0]}
+
+
+func _look() -> void:
+	await there([&"none"])
+	await TexBaker.finish()
+	for n: String in VIEWS:
+		if World.args.has("view") and not World.arg("view").split(",").has(n): continue
+		look(Depot.MIDDLE + VIEWS[n][0], Depot.MIDDLE + VIEWS[n][1], VIEWS[n][2])
+		await wait(45)
+		await snap("depot/hall_" + n)
+	if World.args.has("view") and not World.arg("view").contains("cat"): return
+	for p: Array in [["stage", Vector3(0.6, 0, 4.0), 0.4], ["lane", Vector3(4.9, 0, 10.4), 2.4], ["grid", Vector3(9.8, 0, 2.0), -0.8]]:
+		await put_cat(Depot.MIDDLE + p[1], p[2])
+		game_view()
+		await wait(50)
+		await snap("depot/cat_" + p[0])
+
+
+## Both files count with the same islands.
+func _light() -> void:
+	var Light: GDScript = load("res://src/depot/light.gd")
+	var code := (load("res://shaders/depot/steel_light.gdshaderinc") as ShaderInclude).code
+	var numbers := func(from: String) -> Array:
+		var part := code.substr(code.find(from))
+		part = part.substr(part.find("{") + 1).get_slice("}", 0)
+		return Array(RegEx.create_from_string("-?\\d+\\.\\d+").search_all(part)).map(func(m: RegExMatch) -> float: return m.get_string().to_float())
+	var a: Array = numbers.call("HALL_ISLE[9] =")
+	var b: Array = numbers.call("HALL_TINT[9] =")
+	var same := a.size() == 36 and b.size() == 27
+	for i in 9:
+		for j in 4: same = same and absf(a[i * 4 + j] - Light.ISLES[i][j]) < 0.001
+		for j in 3: same = same and absf(b[i * 3 + j] - Light.TINTS[i][j]) < 0.001
+	expect(same, "shader and script know the same nine islands of light")
+
+
+func _walk() -> void:
+	await there([&"none"])
+	var cat := World.cat as Cat
+	var before: int = cat.rescues
+	await put_cat(Depot.at(-10.4, 0, -20.2), -PI * 0.5)
+	cat.driver = func(c: Cat) -> void:
+		c.wish = Vector3(1, 0, 0)
+		c.running = true
+	for i in 40:
+		await secs(0.1)
+		if cat.global_position.x > -39.0 - 4.7: break
+	cat.driver = Callable()
+	await secs(0.5)
+	expect(cat.global_position.y > 4.4, "the cat walks up the stair to the balcony: %s" % (cat.global_position - Depot.MIDDLE))
+	# floor, three shelves, balcony: with the jump key, as the player does it
+	for w: Array in [[Vector3(-8.0, 0, -12.2), Vector3(-8.0, 1.2, -14.0)], [Vector3(-8.7, 1.2, -14.1), Vector3(-10.4, 2.4, -14.1)], [Vector3(-10.6, 2.4, -14.1), Vector3(-9.0, 3.6, -14.1)], [Vector3(-6.9, 3.6, -15.6), Vector3(-4.7, 4.5, -17.0)]]:
+		var from: Vector3 = Depot.MIDDLE + w[0]
+		var way: Vector3 = w[1] - w[0]
+		var there_ := false
+		for i in 3:
+			await put_cat(from + Vector3(way.x, 0, way.z).normalized() * 0.15 * i, atan2(-way.x, -way.z))
+			await secs(0.3)
+			await press("jump", 0.1)
+			await secs(1.2)
+			there_ = absf(cat.global_position.y - w[1].y) < 0.12
+			if there_: break
+		expect(there_, "from %s one jump up to %.1f: %s" % [w[0], w[1].y, cat.global_position - Depot.MIDDLE])
+	expect(cat.rescues == before, "nobody had to rescue it")
+
+
+func _off() -> void:
+	await load_place([&"none"])
+	await secs(3.0)                                # the house opens its eye first
+	var light: Node = World.light
+	var world: WorldEnvironment
+	for n in light.get_children(): if n is WorldEnvironment: world = n
+	var read := func() -> Dictionary:
+		return {"env": world.environment, "sun": light.sun.visible, "moon": light.moon.visible, "exposure": light.exposure, "paused": light.bounce.paused, "works": light.is_processing()}
+	var before: Dictionary = read.call()
+	await there()
+	expect(depot.light.shadows() == 4, "four lamps have a shadow")
+	expect(world.environment != before.env, "the hall has air of its own")
+	depot.light.dim(0.2, 0.2)
+	depot.light.alarm(true)
+	await secs(0.5)
+	expect(absf(depot.light._lamps[&"stage"].light.light_energy - 0.2 * depot.light._lamps[&"stage"].energy) < 0.01, "dim() reaches the lamps")
+	await home()
+	var after: Dictionary = read.call()
+	for key: Variant in before:
+		var same: bool = absf(before[key] - after[key]) < 0.02 if before[key] is float else before[key] == after[key]
+		expect(same, "%s is back: %s, before %s" % [key, after[key], before[key]])
+
+
+func _cost() -> void:
+	await there([&"none"])
+	await TexBaker.finish()
+	for n: String in ["first", "stage", "back", "door"]:
+		look(Depot.MIDDLE + VIEWS[n][0], Depot.MIDDLE + VIEWS[n][1], VIEWS[n][2])
+		await wait(60)
+		var draws := RenderingServer.viewport_get_render_info(get_viewport().get_viewport_rid(), RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+		var shade := RenderingServer.viewport_get_render_info(get_viewport().get_viewport_rid(), RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+		await perf("depot_" + n)
+		expect(draws + shade < 260, "%s: %d draws and %d for shadows" % [n, draws, shade])

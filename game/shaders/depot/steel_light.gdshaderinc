@@ -24,11 +24,12 @@ vec3 hall_light(vec3 p, vec3 n) {
 		lamps += HALL_TINT[i] * (c.w * f * R2 * 0.34 / (r2 + R2 * 0.55));
 	}
 	// the sheet of the roof throws a little of it back, so what looks up is never the darkest
-	lamps += vec3(0.046, 0.044, 0.041) * (0.60 + 0.40 * n.y);
+	lamps += vec3(0.030, 0.029, 0.027) * (0.60 + 0.40 * n.y);
+	lamps *= mix(1.0, 0.26, smoothstep(2.5, 11.0, q.y));          // the lamps hang below the roof: what is above them gets only what the floor throws back
 	vec3 s = vec3(clamp(q.x, -1.5, 1.5), 12.5, clamp(q.z, -14.0, 6.0)) - q;
 	float s2 = dot(s, s);
-	vec3 sky = vec3(0.30, 0.48, 0.85) * max(dot(s, n) / sqrt(s2 + 0.01), 0.0) * 1.9 / (s2 + 30.0);
-	return (lamps * depot_light.x + sky + vec3(0.013, 0.016, 0.022) + vec3(0.05, 0.026, 0.004) * depot_light.y) * HALL_GAIN;
+	vec3 sky = vec3(0.34, 0.48, 0.74) * max(dot(s, n) / sqrt(s2 + 0.01), 0.0) * 1.9 / (s2 + 30.0);
+	return (lamps * depot_light.x + sky + vec3(0.007, 0.009, 0.013) + vec3(0.05, 0.026, 0.004) * depot_light.y) * HALL_GAIN;
 }
 
 // What a smooth surface sees of the hall when it looks along d: the islands on the floor, the lit window of the control room, the open door, the skylight, dark steel.
@@ -68,7 +69,7 @@ vec3 hall_mirror(vec3 p, vec3 d, float ro) {
 		t = (12.5 - q.y) / max(d.y, 1e-4);
 		h = q + d * t;
 		float s = blur * t + 0.05;
-		seen += vec3(0.10, 0.16, 0.30) * smoothstep(1.5 + s, 1.5 - s, abs(h.x)) * smoothstep(10.0 + s, 10.0 - s, abs(h.z + 4.0));
+		seen += vec3(0.07, 0.10, 0.16) * smoothstep(1.5 + s, 1.5 - s, abs(h.x)) * smoothstep(10.0 + s, 10.0 - s, abs(h.z + 4.0));
 	}
 	return mix(seen * HALL_GAIN, dull, smoothstep(0.36, 0.66, ro));
 }
