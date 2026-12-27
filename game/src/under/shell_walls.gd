@@ -8,24 +8,32 @@ const Close := preload("res://src/under/close.gd")
 const BRICK := Vector3(3.0, 0.92, 0.7)
 const JOINT := 0.16
 
+const WALLS := [["WallWest", [18.0, 0, 0, 90], 56.0], ["WallEast", [54.0, 0, 0, -90], 56.0], ["WallNorth", [36.0, 0, -28.0, 0], 36.0], ["WallSouth", [36.0, 0, 28.0, 180], 36.0]]
+const SOOT := {2: Vector4(-5.4, 11.4, 9.8, 12.2)}          ## wall -> two places where the pipe has smoked, in the frame of the wall
+const BED := -0.17                             ## so deep lies the mortar behind the face of the bricks
+
 static var _forms: Array[Kit.Buf] = []
 
 
 static func build(shell: Node3D, under: Node3D) -> void:
-	var clay := _stone(Color(0.60, 0.44, 0.36), 1.0, 0.8)
-	var mortar := _stone(Color(0.56, 0.51, 0.44), 0.5, 0.2)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
+	var felt := Giant.old("cotton", Color(0.60, 0.56, 0.50), 1.0, {"dust": 0.5, "worn": 0.0, "grime": 0.6})
 	await under.call(&"breath")
-	await under.call(&"aside", func() -> void: _make_forms(rng, clay))
+	await under.call(&"aside", func() -> void: _make_forms(rng, felt))
+	var holes: Array[Transform3D] = []
 	# each wall in its own frame: x along the wall from its middle, z = 0 its face, +z into the hall
-	for w: Array in [["WallWest", Kit.put(18.0, 0, 0, 90), 56.0], ["WallEast", Kit.put(54.0, 0, 0, -90), 56.0], ["WallNorth", Kit.put(36.0, 0, -28.0, 0), 36.0], ["WallSouth", Kit.put(36.0, 0, 28.0, 180), 36.0]]:
-		Work.show(shell, w[0], await Work.mesh(under, func(k: Kit) -> void:
-			k.frame = w[1]
-			_bricks(k, rng, w[2], clay)
-			k.tint = Color.WHITE
-			var end: float = w[2] * 0.5 + 0.6          # past the corner, or light comes in from outside
-			k.quad(Vector3(-end, 25.0, -0.13), Vector3(end, 25.0, -0.13), Vector3(end, 0.0, -0.13), Vector3(-end, 0.0, -0.13), mortar)), false)
+	for i in WALLS.size():
+		var frame: Transform3D = Kit.put.callv(WALLS[i][1])
+		var long: float = WALLS[i][2]
+		var clay := _stone(frame, long, i, false)
+		var mortar := _stone(frame, long, i, true)
+		await under.call(&"breath")
+		Work.show(shell, WALLS[i][0], await Work.mesh(under, func(k: Kit) -> void:
+			k.frame = frame
+			_bricks(k, rng, long, clay, mortar, holes)), false)
+	Work.show(shell, "HoleWebs", await Work.mesh(under, func(k: Kit) -> void:
+		for h in holes: _web(k, rng, h, felt)), false)
 	_forms.clear()
 	var copper := Giant.old("copper", Color(0.62, 0.60, 0.58), 3.0, {"dust": 0.95, "worn": 0.5, "grime": 1.0})
 	var green := Giant.old("copper", Color(0.40, 0.66, 0.60), 3.0, {"dust": 0.8, "worn": 0.5, "grime": 1.0})
@@ -38,34 +46,91 @@ static func build(shell: Node3D, under: Node3D) -> void:
 	Work.show(shell, "Cable", await Work.mesh(under, func(k: Kit) -> void: _cable(k, cloth, white)), false)
 
 
-static func _stone(tint: Color, pits: float, salt: float) -> Material:
+static func _stone(frame: Transform3D, long: float, number: int, mortar: bool) -> Material:
 	Close.need_cracks()
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/under/stone.gdshader")
-	m.set_shader_parameter("tint", tint)
-	m.set_shader_parameter("pits", pits)
-	m.set_shader_parameter("salt", salt)
+	m.set_shader_parameter("mid", frame.origin)
+	m.set_shader_parameter("way", frame.basis.x)
+	m.set_shader_parameter("face", frame.basis.z)
+	m.set_shader_parameter("half_long", long * 0.5)
+	m.set_shader_parameter("number", float(number))
+	m.set_shader_parameter("mortar", mortar)
+	m.set_shader_parameter("soot", SOOT.get(number, Vector4.ZERO))
 	Close.give_maps(m)
+	var t := Close.texture(&"stone_tex")
+	if not t.is_empty():
+		m.set_shader_parameter("stone_map", t.albedo)
+		m.set_shader_parameter("stone_relief", t.relief)
 	return m
 
 
-static func _bricks(k: Kit, rng: RandomNumberGenerator, long: float, clay: Material) -> void:
+## The shader finds row and number of a brick from its place, so the grid here and there has to be the same (CELL in stone.gdshader).
+static func _bricks(k: Kit, rng: RandomNumberGenerator, long: float, clay: Material, mortar: Material, holes: Array[Transform3D]) -> void:
+	var end := long * 0.5 + 0.6          # past the corner, or light comes in from outside
+	_flat(k, mortar, -end, end, 0.0, 0.35)
 	var y := 0.35
 	var row := 0
 	while y < 24.6:
 		var x := -long * 0.5 - (0.0 if row % 2 == 0 else (BRICK.x + JOINT) * 0.5)
+		var from := -end
 		while x < long * 0.5:
-			if rng.randf() > 0.012:
-				var s := rng.randf_range(0.62, 1.12)
-				k.tint = Color(s, s * rng.randf_range(0.88, 1.06), s * rng.randf_range(0.84, 1.10))
-				var out := rng.randf_range(-0.05, 0.03) if rng.randf() > 0.06 else 0.14
+			if rng.randf() < 0.014 and y > 2.4 and y < 21.0 and x > -long * 0.5 + 1.0 and x < long * 0.5 - 4.0:
+				_flat(k, mortar, from, x, y, y + BRICK.y + JOINT)
+				_flat(k, mortar, x, x + BRICK.x, y + BRICK.y, y + BRICK.y + JOINT)
+				from = x + BRICK.x
+				_hole(k, mortar, x, y)
+				holes.append(k.frame * Transform3D(Basis.IDENTITY, Vector3(x + BRICK.x * 0.5, y + BRICK.y * 0.5, -0.1)))
+			else:
+				var pick := rng.randf()
+				var out := rng.randf_range(-0.07, 0.05) if pick > 0.15 else (rng.randf_range(0.09, 0.17) if pick > 0.06 else -0.11)
 				var b := _forms[rng.randi() % _forms.size()]
-				var turn := Basis(Vector3.BACK, PI * float(rng.randi() % 2) + rng.randf_range(-0.012, 0.012))
-				var off := Vector2(rng.randf(), rng.randf()) * 9.0
-				k.raw(clay, k.frame * Transform3D(turn, Vector3(x + BRICK.x * 0.5, y + BRICK.y * 0.5, out)), b.v, b.n, _along(b.v.size(), k.frame.basis * turn.x), Transform2D(0.0, off) * b.uv, b.tri)
+				var turn := Basis.from_euler(Vector3(rng.randf_range(-0.02, 0.02), rng.randf_range(-0.012, 0.012), PI * float(rng.randi() % 2) + rng.randf_range(-0.013, 0.013)))
+				k.raw(clay, k.frame * Transform3D(turn, Vector3(x + BRICK.x * 0.5, y + BRICK.y * 0.5, out)), b.v, b.n, _along(b.v.size(), k.frame.basis * turn.x), b.uv, b.tri)
 			x += BRICK.x + JOINT
+		_flat(k, mortar, from, end, y, y + BRICK.y + JOINT)
 		y += BRICK.y + JOINT
 		row += 1
+
+
+static func _flat(k: Kit, mat: Material, x0: float, x1: float, y0: float, y1: float) -> void:
+	k.quad(Vector3(x0, y1, BED), Vector3(x1, y1, BED), Vector3(x1, y0, BED), Vector3(x0, y0, BED), mat)
+
+
+## A brick is missing: one looks into the wall, and it gets black very soon.
+static func _hole(k: Kit, mat: Material, x: float, y: float) -> void:
+	var x1 := x + BRICK.x
+	var y1 := y + BRICK.y
+	var z := BED
+	for step_: Array in [[-0.42, 0.50], [-0.75, 0.17], [-1.30, 0.045]]:
+		var b: float = step_[0]
+		k.tint = Color.WHITE * float(step_[1])
+		k.quad(Vector3(x, y, b), Vector3(x1, y, b), Vector3(x1, y, z), Vector3(x, y, z), mat)
+		k.quad(Vector3(x, y1, z), Vector3(x1, y1, z), Vector3(x1, y1, b), Vector3(x, y1, b), mat)
+		k.quad(Vector3(x, y1, z), Vector3(x, y1, b), Vector3(x, y, b), Vector3(x, y, z), mat)
+		k.quad(Vector3(x1, y1, b), Vector3(x1, y1, z), Vector3(x1, y, z), Vector3(x1, y, b), mat)
+		z = b
+	k.tint = Color.WHITE * 0.012
+	k.quad(Vector3(x, y1, z), Vector3(x1, y1, z), Vector3(x1, y, z), Vector3(x, y, z), mat)
+	k.tint = Color.WHITE
+
+
+## Somebody with eight legs lives in the hole.
+static func _web(k: Kit, rng: RandomNumberGenerator, at: Transform3D, felt: Material) -> void:
+	k.frame = at
+	var side := 1.0 if rng.randf() < 0.5 else -1.0
+	var corner := Vector3(side * BRICK.x * 0.5, BRICK.y * 0.5, 0.0)
+	var ends: Array[Vector3] = []
+	for i in 6: ends.append(corner + Vector3(-side * lerpf(0.10, 2.1, i / 5.0), -lerpf(0.92, 0.06, i / 5.0), rng.randf_range(-0.12, 0.05)))
+	for e in ends: k.rod(corner, e, 0.007, felt, 0)
+	for ring in 5:
+		for i in 5:
+			if rng.randf() < 0.2: continue
+			var f := (ring + 1.4) / 6.0
+			var a := corner.lerp(ends[i], f)
+			var b := corner.lerp(ends[i + 1], f)
+			k.tube([a, a.lerp(b, 0.5).lerp(corner, 0.08) - Vector3(0, 0.02, 0), b], [0.004, 0.007, 0.004], Kit.HERE, felt, true, 0, 5)
+	k.frame = Transform3D.IDENTITY
 
 
 static func _along(count: int, way: Vector3) -> PackedVector4Array:
@@ -91,7 +156,7 @@ static func _brick(k: Kit, rng: RandomNumberGenerator, at: Vector3, size: Vector
 	var chip := Vector3(1.0 if rng.randf() < 0.5 else 0.0, 1.0 if rng.randf() < 0.5 else 0.0, rng.randf_range(0.0, 0.42) if rng.randf() < 0.35 else 0.0)
 	var f := func(u: float, v: float) -> Vector3:
 		var e := Vector2(minf(u, 1.0 - u) * size.x, minf(v, 1.0 - v) * size.y)          # metres to the edge
-		var deep := 0.20 * pow(1.0 - minf(e.x / 0.13, 1.0), 2.0) + 0.20 * pow(1.0 - minf(e.y / 0.13, 1.0), 2.0)
+		var deep := 0.17 * pow(1.0 - minf(e.x / 0.12, 1.0), 2.0) + 0.17 * pow(1.0 - minf(e.y / 0.12, 1.0), 2.0) if minf(e.x, e.y) > 0.004 else 0.44          # the last row of points makes its sides, so that it may stand out of the wall
 		var c := Vector2((u - chip.x) * size.x, (v - chip.y) * size.y).length()
 		if chip.z > 0.0: deep += 0.22 * smoothstep(chip.z * 1.5, chip.z * 0.5, c + 0.05 * sin(u * 31.0 + seed_))
 		var wave := 0.014 * sin(u * 7.0 + seed_) * sin(v * 5.0 + seed_ * 1.7) + 0.006 * sin(u * 23.0 + seed_ * 2.0) * sin(v * 17.0)
