@@ -40,7 +40,7 @@ vec3 cave_light(vec3 p, vec3 n) {
 	all += vec3(0.020, 0.026, 0.036) * max(n.y, 0.0) + vec3(0.040, 0.027, 0.016) * max(-n.y, 0.0);
 	// it gets darker where the hall ends, and in its corners
 	float deep = smoothstep(16.0, 25.0, p.x) * smoothstep(60.0, 44.0, p.x) * smoothstep(32.0, 17.0, abs(p.z));
-	all *= mix(0.46, 1.0, deep);
+	all *= mix(0.60, 1.0, deep);
 	for (int i = 0; i < CAVE_CRACKS; i++) {
 		vec4 c = CAVE_CRACK[i];
 		float share = under_cracks[i] * (c.y - c.x) * 0.075;

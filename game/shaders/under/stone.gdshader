@@ -56,14 +56,14 @@ void fragment() {
 	vec3 lime_mortar = vec3(0.250, 0.226, 0.190) * mix(0.55, 1.25, skin.g) * mix(0.80, 1.18, fine.a);
 	vec3 a;
 	float open = shape.a, rough = 0.93;
-	float raked = smoothstep(0.34, 0.60, wide.g * 0.75 + mild.g * 0.32);          // 0: the joint is filled to the brim, 1: the weather has eaten it out
+	float raked = smoothstep(0.42, 0.74, wide.g * 0.72 + mild.g * 0.38);          // 0: the joint is filled to the brim, 1: the weather has eaten it out
 	if (mortar) {
 		a = lime_mortar * mix(1.0, 0.62, raked);
 		// deep in a joint it is dark. Light from above falls only on its lower edge
 		bool lying = at.y > BRICK.y - 0.03 || at.y < 0.03;
 		float v = clamp((at.y - BRICK.y) / (CELL.y - BRICK.y), 0.0, 1.0);
-		float in_ = lying ? mix(0.95, 0.09, smoothstep(0.05, 0.80, v)) : 0.20;
-		open *= mix(0.80, in_, mix(0.45, 1.0, raked)) * mix(0.75, 1.1, skin.a);
+		float in_ = lying ? mix(1.0, 0.13, smoothstep(0.05, 0.85, v)) : 0.26;
+		open *= mix(0.88, in_, mix(0.30, 1.0, raked)) * mix(0.75, 1.1, skin.a);
 	} else {
 		a = clay(r);
 		float burnt = smoothstep(0.25, 0.95, abs(at.x / BRICK.x - step(0.5, r.x)) + (skin.g - 0.5) * 0.8) * step(r.y, 0.38);          // the end that lay next to the fire
@@ -82,9 +82,9 @@ void fragment() {
 		rough = mix(0.93, 0.60, burnt * step(0.8, r.w));
 	}
 	// lime: two coats, the lower one yellow. It has kept to the middle of the wall
-	float holds = wide.b * 0.55 + wide.g * 0.75 + 0.20 * smoothstep(3.0, 8.0, p.y) * smoothstep(22.0, 14.0, p.y) - 0.10;
-	float lime = smoothstep(0.0, 0.035, holds - 0.66 - 0.42 * (1.0 - skin.b));
-	float lime_rim = lime * (1.0 - smoothstep(0.035, 0.10, holds - 0.66 - 0.42 * (1.0 - skin.b)));
+	float firm = (wide.g - 0.5) * 1.15 + 0.10 * smoothstep(3.0, 8.0, p.y) * smoothstep(23.0, 15.0, p.y) - 0.12 - 0.15 * (0.5 - skin.b);
+	float lime = smoothstep(0.0, 0.035, firm);
+	float lime_rim = lime * (1.0 - smoothstep(0.035, 0.10, firm));
 	vec3 white = mix(vec3(0.300, 0.262, 0.200), vec3(0.440, 0.420, 0.375), smoothstep(0.35, 0.60, mild.g)) * mix(0.62, 1.10, far.g) * mix(0.90, 1.06, fine.a);
 	a = mix(a, white, lime * 0.93);
 	open = mix(open, max(open, 0.72), lime) * (1.0 - 0.45 * lime_rim);
@@ -92,7 +92,7 @@ void fragment() {
 	// water has run down, and salt has come out where it dries
 	float run = smoothstep(0.56, 0.74, far.g + (mild.g - 0.5) * 0.18);
 	a *= 1.0 - 0.45 * run;
-	a = mix(a, vec3(0.36, 0.35, 0.33), smoothstep(0.62, 0.80, far.b * 0.75 + skin.b * 0.30) * 0.55 * smoothstep(0.25, 0.70, fine.r));
+	a = mix(a, vec3(0.36, 0.35, 0.33), smoothstep(0.60, 0.80, far.g * 0.85 + mild.r * 0.15) * 0.35 * smoothstep(0.30, 0.75, fine.r));
 	float tide = 1.5 + 4.2 * texture(stone_map, vec2(p.x / 31.0 + number * 0.3, 0.31)).g + 0.9 * (mild.g - 0.5);
 	float wet = smoothstep(tide + 0.5, tide - 0.9, p.y);
 	a = mix(a, a * vec3(0.40, 0.42, 0.43), wet);

@@ -357,7 +357,7 @@ static func light_at(p: Vector3, n: Vector3, open := Vector4.ONE) -> Vector3:
 	var all := Vector3(0.034, 0.040, 0.052).lerp(Vector3(0.128, 0.122, 0.116), 0.5 + 0.5 * to_mid)
 	all += Vector3(0.020, 0.026, 0.036) * maxf(n.y, 0.0) + Vector3(0.040, 0.027, 0.016) * maxf(-n.y, 0.0)
 	var deep := smoothstep(16.0, 25.0, p.x) * (1.0 - smoothstep(44.0, 60.0, p.x)) * (1.0 - smoothstep(17.0, 32.0, absf(p.z)))
-	all *= lerpf(0.46, 1.0, deep)
+	all *= lerpf(0.60, 1.0, deep)
 	for i in LINES.size():
 		var c := LINES[i]
 		var share := open[i] * (c.y - c.x) * 0.075
