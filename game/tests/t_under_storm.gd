@@ -1,0 +1,467 @@
+extends "res://tests/under_bench.gd"
+## The great suck. The parts do not need each other:  --only=keys,ring,answer,rise,steer,ride,hold,rain,sock,others,leave,claims,back
+## With a window (WIN=1): look (the keys), film (the whole event), up (from the column). cost: with QUIET=1 on the computer of the user
+
+const Way := preload("res://src/under/storm/way.gd")
+const Storm := preload("res://src/under/parts/storm.gd")
+const CROWN := Vector3(36.0, 18.25, 0.0)
+
+var part: Node3D
+var words := []
+
+
+func go() -> void:
+	Bus.trick.connect(func(id: StringName, _w: String, _p: int, _at: Vector3) -> void: words.append(id))
+	# The bench installs the requested parts once. Ask for every dependency before
+	# entering, then start each case in a fresh visit so one storm cannot leak into another.
+	var ids := [&"spire", &"sneeze", &"storm"]
+	if wants(&"answer"): ids.append(&"above")
+	if wants(&"others"): ids.append_array([&"cliffs", &"bunnies", &"sleeper"])
+	if World.arg("only") != "" and (wants(&"film") or wants(&"up") or wants(&"cost")): ids.clear()
+	await load_place(ids)
+	for n: StringName in [&"keys", &"ring", &"answer", &"rise", &"steer", &"ride", &"hold", &"rain", &"sock", &"others", &"leave", &"claims", &"back", &"look", &"film", &"up", &"cost"]:
+		if n in [&"look", &"film", &"up", &"cost"] and World.arg("only") == "": continue
+		if not wants(n): continue
+		if under.inside: await home()
+		words.clear()
+		await there()
+		part = under.part(&"storm")
+		await call("_" + n)
+
+
+func _claims() -> void:
+	var answer := Storm.Answer.new(null, null)
+	var ref := weakref(answer) as WeakRef
+	answer = null
+	expect(ref.get_ref() == null, "the timeline does not retain its owner")
+	var f: Node = part.flock
+	var mouth := _cat().get_node(^"Mouth") as CatMouth
+	var p := Props.make(&"coin", Transform3D(Basis.IDENTITY, _cat().global_transform * Vector3(0, 0.03, -0.22)), {}, false)
+	var gravity := p.gravity_scale
+	for rain in [false, true]:
+		p.global_position = _cat().global_transform * Vector3(0, 0.03, -0.22)
+		f.again()
+		f.catch(p)
+		if rain: f.fall()
+		expect(not is_equal_approx(p.gravity_scale, gravity), "the wind changed the body's gravity")
+		mouth._grab(p)
+		expect(_cat().holding == p, "the flying coin can be picked up")
+		f.hang(0.5)
+		f.fall()
+		expect(is_equal_approx(p.gravity_scale, gravity), "a claim restores normal gravity immediately")
+		if rain:
+			await under.leave(&"bellows")
+			expect(_cat().holding == p and Props.INSIDE.has_point(p.global_position), "the mouth keeps the coin through the bellows")
+		mouth.drop()
+		expect(is_equal_approx(p.gravity_scale, gravity), "the storm cannot reapply its gravity on drop")
+
+
+func _cat() -> Cat: return World.cat as Cat
+
+
+func ticks(n: int) -> void: for i in n: await get_tree().physics_frame
+
+
+func _put(p: Vector3, yaw := 0.0) -> void:
+	_cat().teleport(p, yaw)
+	await ticks(3)
+	_cat().camera.yaw = yaw
+	await ticks(8)
+
+
+## The eye looks at a place.
+func _aim(at: Vector3) -> void:
+	var c := _cat().camera
+	for i in 30:
+		var d := at - c.aim_from()
+		c.yaw = atan2(-d.x, -d.z)
+		c.pitch = clampf(-atan2(d.y, Vector2(d.x, d.z).length()) if CatCamera.LOWEST > 0.0 else atan2(d.y, Vector2(d.x, d.z).length()), minf(CatCamera.HIGHEST, CatCamera.LOWEST), maxf(CatCamera.HIGHEST, CatCamera.LOWEST))
+		await get_tree().physics_frame
+
+
+## With the keys of a player: jump at the tassel from the crown and bite. True when it hangs.
+func _leap_and_bite() -> bool:
+	await _put(CROWN, 0.0)
+	await _aim(part.keys.end())
+	press("jump", 0.05)
+	await ticks(6)
+	hold("mouth")
+	for i in 90:
+		await get_tree().physics_frame
+		if part.keys.has_cat(): return true
+	return false
+
+
+## Pushes in the direction in which it swings already. Returns the seconds until all keys ring.
+func _swing(most := 20.0) -> float:
+	var t := 0.0
+	while t < most and part.phase == Storm.REST:
+		var v: float = part.keys._tv.y * signf(cos(_cat().camera.yaw))
+		if v <= 0.02:
+			release("back")
+			hold("forward")
+		else:
+			release("forward")
+			hold("back")
+		await get_tree().physics_frame
+		t += 1.0 / 60.0
+	release("forward")
+	release("back")
+	return t
+
+
+func _outside() -> int:
+	var n := 0
+	for p in Props.all: if is_instance_valid(p) and p.global_position.x > 12.0 and not Under.BOX.has_point(p.global_position): n += 1
+	return n
+
+
+# --- the parts ---
+
+func _keys() -> void:
+	expect(is_equal_approx(part.keys.end().y, 20.4), "the tassel ends 2.2 m above the crown: %.2f" % part.keys.end().y)
+	var ok := 0
+	for i in 5:
+		if await _leap_and_bite(): ok += 1
+		await secs(0.8)
+		if ok == 1 and i == 0: expect(_cat().bite.hangs and _cat().global_position.y > 19.3, "it hangs on its teeth, %.2f m high" % _cat().global_position.y)
+		release("mouth")
+		await secs(0.5)
+	expect(ok == 5, "bitten %d of 5 times from the crown" % ok)
+	# past it, without teeth
+	words.clear()
+	_cat().teleport(CROWN + Vector3(0, 1.2, 2.6), 0.0)
+	await ticks(2)
+	_cat().launch(Vector3(0, 3.0, -6.4), &"test")
+	await secs(4.0)
+	expect(words.has(&"under_postponed"), "missed: %s, now at %s" % [words, _cat().global_position])
+	expect(_cat().rescues == 0, "no rescue")
+
+
+func _ring() -> void:
+	expect(await _leap_and_bite(), "it hangs")
+	var t := await _swing()
+	expect(t > 2.0 and t < 14.0 and part.phase == Storm.ANSWER, "all forty ring after %.1f s of swinging" % t)
+	release("mouth")
+	await secs(4.0)
+	expect(words.has(&"under_keys"), "paid")
+	expect(not part.keys.may_ring, "not again at once")
+
+
+func _answer() -> void:
+	var on := []
+	under.connect(&"storm", func(yes: bool, n: Node3D) -> void: on.append([yes, n]))
+	await _put(CROWN)
+	part.begin(&"rung")
+	await secs(11.0)
+	var above: Node = under.part(&"above")
+	expect(above.walk.steps >= 4, "somebody has come: %d steps" % above.walk.steps)
+	expect(part.bits._landed_on == part.bits.bits.size(), "all small things know their places")
+	expect(not part.bits.visible, "no invisible instances submitted during the answer")
+	expect(on.is_empty(), "nothing falls up yet")
+	await secs(3.4)
+	expect(part.phase == Storm.STORM and on.size() == 1 and on[0][0] and on[0][1] == part.nozzle, "now it does")
+	expect(above.level() == 0.0, "the ladder is quiet")
+	expect(under.air._shade[0] > 0.8, "the first crack goes dark")
+	await secs(4.0)
+	expect(above.boards.gaping() > 0.2, "the boards gape: %.2f" % above.boards.gaping())
+
+
+func _rise() -> void:
+	await _put(Vector3(23.0, 2.45, 3.0))
+	part.begin(&"up")
+	var most := 0
+	var top := 0.0
+	for i in 60 * 24:
+		await get_tree().physics_frame
+		most = maxi(most, part.flock.awake())
+		for f in part.flock.list: if is_instance_valid(f.p): top = maxf(top, f.p.global_position.y)
+	expect(part.flock.list.size() >= 8, "%d things fly" % part.flock.list.size())
+	expect(top > 18.0 and top < 24.3, "the highest at %.1f m" % top)
+	expect(most <= 60, "at most %d bodies awake" % most)
+	expect(_outside() == 0, "nobody has left the hall")
+
+
+func _steer() -> void:
+	await _put(Vector3(34.5, 0.6, -8.6))
+	part.begin(&"up")
+	part.now = 1.0
+	await secs(0.1)
+	_cat().teleport(Vector3(35.5, 0.6, -7.6), 0.0)
+	await secs(2.0)
+	expect(part.cat_air.floats(), "the cat falls up, %.1f m high" % _cat().global_position.y)
+	await secs(3.0)
+	var h := _cat().global_position.y
+	expect(h > 6.0, "and up: %.1f m" % h)
+	var most := 0.0
+	var worst := 0.0
+	for i in 60 * 6:
+		await get_tree().physics_frame
+		most = maxf(most, _cat().global_position.y)
+		var a := Way.lean(part.now, _cat().global_position.y)
+		worst = maxf(worst, Vector2(a.x - _cat().global_position.x, a.z - _cat().global_position.z).length())
+	expect(most > 17.0 and most < 24.0, "the sky, %.1f m" % most)
+	expect(part.cat_air.floats(), "whoever does nothing is taken along (at most %.1f m from the axis)" % worst)
+	# swim out of it
+	_cat().camera.yaw = PI * 0.5
+	hold("forward")
+	var t := 0.0
+	while part.cat_air.floats() and t < 5.0:
+		await get_tree().physics_frame
+		t += 1.0 / 60.0
+	release("forward")
+	expect(t < 4.5, "it can leave the wind, after %.1f s" % t)
+	await secs(4.0)
+	expect(_cat().rescues == 0 and Under.BOX.has_point(_cat().global_position), "no rescue, at %s" % _cat().global_position)
+
+
+func _ride() -> void:
+	part.begin(&"up")
+	part.now = 1.0
+	_cat().teleport(Vector3(35.5, 0.6, -6.6), 0.0)
+	await secs(2.5)
+	var p: Prop = part.flock.own[0]
+	if not part.flock.has(p): part.flock.catch(p)
+	p.global_position = _cat().global_position + Vector3(0.6, -0.3, -0.5)
+	await ticks(2)
+	press("jump", 0.05)
+	await ticks(8)
+	expect(part.cat_air.rides_now(), "it sits on the button")
+	var from := _cat().global_position
+	hold("forward")
+	await secs(2.5)
+	release("forward")
+	expect(_cat().global_position.distance_to(from) > 4.0, "and steers it, %.1f m" % _cat().global_position.distance_to(from))
+	expect(words.has(&"under_carpet"), "paid")
+	part.now = Way.LONG - 0.1
+	await secs(9.0)
+	expect(_cat().mode == Cat.Mode.GROUND, "down again and off it (mode %d) at %s" % [_cat().mode, _cat().global_position])
+	expect(_cat().rescues == 0, "no rescue")
+	# the paw
+	part.begin(&"up")
+	part.now = 1.0
+	_cat().teleport(Vector3(35.5, 0.6, -6.6), 0.0)
+	await secs(2.5)
+	var n: int = part.cat_air.swats
+	for i in 6:
+		var q: Prop = part.flock.own[4 + i % 3]
+		if not part.flock.has(q): part.flock.catch(q)
+		q.global_position = _cat().global_position + Vector3.UP * 0.15 + _cat().ahead() * 0.6
+		# Both are rising. Pass the coin towards the paw in the cat's own frame.
+		q.linear_velocity = _cat().velocity - _cat().ahead()
+		await ticks(7)
+		press("paw", 0.05)
+		await ticks(20)
+	expect(part.cat_air.swats - n >= 3, "swatted %d of 6" % (part.cat_air.swats - n))
+
+
+func _hold() -> void:
+	# The first straight has z = -3.2. Keep the paws inside the 4.6 m column
+	# for long enough that letting go of the floor would have lifted the cat.
+	await _put(Vector3(35.5, 0.55, -7.3))
+	hold("sneak")
+	await ticks(3)
+	part.begin(&"up")
+	part.now = 1.0
+	await secs(3.0)
+	expect(_cat().global_position.y < 1.0 and part.cat_air.clung > 1.0, "flat on the floor it stays: %.2f m, %.1f s" % [_cat().global_position.y, part.cat_air.clung])
+	release("sneak")
+	part.over()
+	# below a roof: the round room in the plinth
+	part.begin(&"up")
+	part.now = 1.0
+	_cat().teleport(Vector3(36.0, 0.55, 0.0), 0.0)
+	await secs(4.0)
+	expect(_cat().global_position.y < 1.0, "in the round room nobody is lifted: %.2f m" % _cat().global_position.y)
+
+
+func _rain() -> void:
+	part.begin(&"up")
+	part.now = 1.0
+	_cat().teleport(Vector3(35.5, 0.6, -7.6), 0.0)
+	await secs(3.0)
+	part.now = 21.0
+	_cat().teleport(Vector3(33.0, 8.0, -22.4), 0.0)
+	await secs(3.8)
+	expect(part.phase == Storm.STORM and part.cat_air.floats(), "still up")
+	while part.phase == Storm.STORM: await get_tree().physics_frame
+	await secs(1.0)
+	var slow := 0
+	for f in part.flock.list: slow += int(is_instance_valid(f.p) and f.p.linear_velocity.length() < 0.4)
+	expect(part.phase == Storm.HANG and slow >= part.flock.list.size() - 1, "for one breath %d of %d hang still" % [slow, part.flock.list.size()])
+	while part.phase == Storm.HANG: await get_tree().physics_frame
+	expect(words.has(&"great_suck"), "paid")
+	await secs(7.0)
+	expect(part.bits.landed > 500, "%d small things have landed" % part.bits.landed)
+	expect(_cat().mode == Cat.Mode.GROUND or _cat().mode == Cat.Mode.FLOP, "the cat too, mode %d at %s" % [_cat().mode, _cat().global_position])
+	expect(is_equal_approx(_cat().light_bones, 0.35), "its bones weigh what they did: %.2f" % _cat().light_bones)
+	await secs(5.0)
+	expect(part.bits.landed == part.bits.bits.size(), "after 12 s the last one: %d" % part.bits.landed)
+	expect(_outside() == 0 and _cat().rescues == 0, "nobody is lost")
+	expect(not part.nozzle.visible, "the nozzle is gone")
+	# Skip the quiet wait. The actual cleanup still runs for every instance.
+	part.gone = 50.0
+	await ticks(4)
+	var count := 0
+	for s: MultiMeshInstance3D in part.bits._shows: count += s.multimesh.visible_instance_count
+	expect(count > 0 and count < part.bits.landed, "shrinking batches leave %d visible" % count)
+	await ticks(70)
+	for s: MultiMeshInstance3D in part.bits._shows:
+		expect(s.multimesh.visible_instance_count == 0, "%s are all away" % s.name)
+	part.gone = Storm.RAINS + 31.0
+	await ticks(2)
+	expect(part.phase == Storm.REST and not part.keys.may_ring, "the room has settled, the keys still need a rest")
+	expect(is_equal_approx(roundf(part._wait + part.gone), Storm.AGAIN), "the cooldown includes the rain")
+
+
+func _sock() -> void:
+	await _put(Vector3(30.0, 0.55, 6.0))
+	part.begin(&"up")
+	part.now = Way.SNAG.x - 2.6
+	await secs(3.2)
+	expect(part.sock.state == part.sock.STUCK and part.sock.thing.global_position.y > 22.5, "the sock is stuck at %.1f m" % part.sock.thing.global_position.y)
+	expect(Way.pulls(part.now) < 0.0, "everything sinks")
+	await secs(2.6)
+	expect(part.sock.state == part.sock.INSIDE, "plop")
+	part.now = Way.LONG - 0.1
+	_cat().teleport(Vector3(30.0, 0.55, 6.0), 0.0)
+	await secs(12.0)
+	expect(part.sock.state == part.sock.DOWN and part.sock.hits == 1, "it falls on the cat (state %d), %.1f m away" % [part.sock.state, part.sock.thing.global_position.distance_to(_cat().global_position)])
+
+
+func _others() -> void:
+	await _put(Vector3(23.0, 2.45, 3.0))
+	part.begin(&"up")
+	var most := 0
+	var high := 0.0
+	var nap := 0.0
+	for i in 60 * 24:
+		await get_tree().physics_frame
+		most = maxi(most, part.others.ribbon)
+		for b in under.part(&"bunnies").herd.list: high = maxf(high, b.global_position.y)
+		nap = maxf(nap, under.part(&"sleeper").where().y)
+		if i % 240 == 239: print("wind %.1f s, first bunny %s, sleeper %s" % [part.now, under.part(&"bunnies").herd.list[0].global_position, under.part(&"sleeper").where()])
+	expect(most >= 12, "%d bunnies in the ribbon" % most)
+	expect(high > 15.0, "up to %.1f m" % high)
+	expect(nap > 8.0, "the sleeper sleeps at %.1f m" % nap)
+	while part.phase != Storm.RAIN: await get_tree().physics_frame
+	await secs(20.0)
+	expect(part.others.ribbon == 0, "all of them are down, %d not" % part.others.ribbon)
+	expect(under.part(&"sleeper").state != under.part(&"sleeper").FLIES, "he too")
+
+
+func _leave() -> void:
+	var before := {}
+	for p in Props.all: if Under.is_in(p.global_position): before[p] = p.global_transform
+	part.begin(&"up")
+	part.now = 1.0
+	_cat().teleport(Vector3(35.5, 0.6, -7.6), 0.0)
+	await secs(5.0)
+	expect(part.cat_air.floats(), "in the middle of it")
+	await home()
+	expect(not under.inside and _cat().mode == Cat.Mode.GROUND and not _cat().has_meta(&"taste"), "home, on its paws")
+	await secs(1.0)
+	expect(is_equal_approx(_cat().light_bones, 0.0), "bones as at home")
+	await under.enter(&"test")
+	await ticks(5)
+	var wrong := []
+	for p: Variant in before: if not is_instance_valid(p) or (p as Prop).global_position.distance_to(before[p].origin) > 0.15: wrong.append((p as Prop).kind if is_instance_valid(p) else &"?")
+	expect(wrong.is_empty(), "everything lies where it lay (%d things): %s" % [before.size(), wrong])
+	expect(part.phase == Storm.REST and part.keys.may_ring, "and the keys can be rung")
+
+
+## Five storms one after the other, with a player who presses whatever there is.
+func _back() -> void:
+	var all := Props.all.size()
+	for n in 5:
+		part.begin(&"up")
+		_cat().teleport(Vector3(35.5, 0.6, -7.0), 0.0)
+		while part.phase == Storm.STORM:
+			_cat().camera.yaw += randf_range(-0.7, 0.7)
+			hold(["forward", "back", "left", "right"].pick_random())
+			if randf() < 0.3: press(["jump", "paw", "flop", "meow"].pick_random(), 0.05)
+			await ticks(20)
+			for k: String in ["forward", "back", "left", "right"]: release(k)
+		while part.phase == Storm.HANG: await get_tree().physics_frame
+		await secs(6.0)
+		print("storm %d: %d flown, %d lost outside, rescues %d, cat at %s" % [n + 1, part.flock._moved.size(), _outside(), _cat().rescues, _cat().global_position])
+	expect(_cat().rescues == 0, "the cat was never rescued: %d" % _cat().rescues)
+	expect(_outside() == 0, "no thing has left the hall")
+	expect(Props.all.size() >= all, "none is lost: %d of %d" % [Props.all.size(), all])
+
+
+# --- pictures ---
+
+func _look() -> void:
+	look(Vector3(36.0, 18.6, 4.6), part.keys.end() + Vector3.UP * 0.1, 55.0)
+	await wait(40)
+	await snap("under/storm_keys")
+	look(Vector3(36.9, 19.6, 2.9), Vector3(35.4, 20.2, 1.0), 45.0)
+	await wait(20)
+	await snap("under/storm_keys_near")
+	look(Vector3(25.0, 2.8, 0.0), Vector3(36.0, 14.0, 0.0), 65.0)
+	await wait(20)
+	await snap("under/storm_from_below")
+	part.begin(&"up")
+	part.now = 2.0
+	await secs(0.5)
+	look(Vector3(36.5, 17.5, 1.4), part.nozzle.global_position, 60.0)
+	await wait(8)
+	await snap("under/storm_nozzle")
+
+
+func _film() -> void:
+	look(Vector3(24.0, 3.2, 1.5), Vector3(36.0, 9.0, -3.0), 72.0)
+	await wait(30)
+	part.begin(&"up")
+	var shots := {1.5: "a", 5.0: "b", 9.5: "c", 12.8: "d", 18.0: "e", 23.5: "f"}
+	for t: float in shots:
+		while part.now < t: await get_tree().physics_frame
+		var c := Way.lean(t, 8.0)
+		look(Vector3(24.0, 3.2, 1.5) if t < 15.0 else Vector3(26.0, 5.5, -10.0), Vector3(c.x, 10.0, c.z), 72.0)
+		await wait(3)
+		await snap("under/storm_film_" + str(shots[t]))
+	while part.phase != Storm.HANG: await get_tree().physics_frame
+	await secs(0.9)
+	look(Vector3(30.0, 4.0, -11.0), Vector3(39.0, 13.0, -20.0), 72.0)
+	await wait(3)
+	await snap("under/storm_film_g")
+	while part.phase != Storm.RAIN: await get_tree().physics_frame
+	for i in 3:
+		await secs(1.1)
+		await snap("under/storm_film_" + "hij"[i])
+	await secs(8.0)
+	look(Vector3(34.0, 0.85, -14.0), Vector3(38.0, 0.5, -20.0), 60.0)
+	await wait(5)
+	await snap("under/storm_film_k")
+
+
+## As the player sees it.
+func _up() -> void:
+	part.begin(&"up")
+	_cat().teleport(Vector3(35.0, 0.6, -7.6), 0.0)
+	await secs(2.0)
+	for i in 7:
+		await snap("under/storm_up_%d" % i)
+		await secs(3.4)
+	while part.phase != Storm.HANG: await get_tree().physics_frame
+	await secs(1.0)
+	await snap("under/storm_up_7")
+	while part.phase != Storm.RAIN: await get_tree().physics_frame
+	await secs(1.3)
+	await snap("under/storm_up_8")
+	await secs(6.5)
+	await snap("under/storm_up_9")
+
+
+func _cost() -> void:
+	part.begin(&"up")
+	_cat().teleport(Vector3(35.0, 0.6, -7.6), 0.0)
+	for t: float in [4.0, 12.0, 20.0]:
+		while part.now < t: await get_tree().process_frame
+		await perf("storm %d s" % int(t))
+		print("scripts %d us, flock %d, cat %d, %d fly, %d awake" % [part.cost_usec, part.flock.cost_usec, part.cat_air.cost_usec, part.flock.list.size(), part.flock.awake()])
+	while part.phase != Storm.RAIN: await get_tree().process_frame
+	await secs(1.0)
+	await perf("rain")
+	print("scripts %d us" % part.cost_usec)
