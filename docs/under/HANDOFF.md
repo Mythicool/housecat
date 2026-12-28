@@ -1,9 +1,9 @@
-# The Under: state of 28 December 2026, 10:20
+# The Under: state of 28 December 2026, 13:30
 
 Everything below the first line of dashes is older and partly out of date.
 
 ## Goal
-A finished second place "of the same quality of the game currently", made only of new files. All twelve parts are there and committed. Open: the quality of the pictures, the speed, the rest of `REVIEW.md`.
+A finished second place "of the same quality of the game currently", made only of new files. All twelve parts are there and committed. Every finding of `REVIEW.md` is repaired. Open: the quality of the pictures, and a new finished program.
 
 ## Who does what
 - **Codex** (chats of the user): "Iterate and improve the visual quality and detail fidelity in the newly added area The Under. Work until you are stopped". Its work and the open work of R1, R2 and T9 were read, played and committed on 28 December, 6cfca37 to 42d1bbf, one commit per part. The state before that as patch and archive: `build/under-open/start`.
@@ -11,13 +11,12 @@ A finished second place "of the same quality of the game currently", made only o
 - "The Depot" is another place with its own lead and folders.
 
 ## Next 3 steps
-1. **Faults** in `REVIEW.md`: `exit1` first (crash while the program shuts down, how to replay it stands there), then those without `DONE`. The six that cost progress are repaired, test `t_under_safe`.
-2. **Speed**, pictures per second on a quiet computer on 28 December, `t_under_all --only=cost` at 2560 x 1440, before and after the 17 commits: arrival 86 and 88, east 84 and 85, crown 96 and 103, back 107 and 111, above 80 and 85, a quarter fewer triangles. Wanted are 100 at the arrival, 105 at the crown, 80 east. The full game at 1920 x 1080, `t_under_tour --ui --mind --only=cost`: overlook 108, crown 118, records 141, dunes 144, east 103, storm 93. Longest picture 28 ms. Not measured: `stalls1` and `stalls2` in `start.gd`, they need the exported program.
+1. **Pictures**: the light and the faults are done, see the first two entries of `LOG.md`. What the hall still lacks beside the house: ask the ruler `bash tools/under/blind.sh`, then your own eyes.
+2. **Speed** stands in the table in STATE of `briefs/R2.md`: arrival 107 pictures per second, crown 105, east 95 at 2560 x 1440. While the hall is built, the living room has no picture above 44 ms. Not measured in the finished program: `stalls1` and `stalls2` in `start.gd`.
 3. **A new program**: `bash tools/under/export.sh`, `bash tools/under/play.sh`, and the Mac version anew. The ruler `bash tools/under/blind.sh` against the pictures of before.
 
 ## Known errors
 - The HP is off since 27 December, 19:31. Everything runs on this computer.
-- `t_under_regression --ui --mind` is green and then ends with exit 139 (`exit1` in `REVIEW.md`). The tour with all parts and its own scene ends with exit 0.
 - The program is built from the last commit, but the folder also holds open changes of the old game. A file of The Under that uses one of them works here and not in the program. Test in a copy: `bash tools/copy.sh --with commit game/src/under game/shaders/under game/tests`.
 - The program in `build/Housecat-Under` is the state of 37480dc: without the way to the crown, without the repairs. The Mac version is the same state and has never run on a Mac.
 - The first start of a program with a new name prepares all shaders and takes 5 to 8 minutes.

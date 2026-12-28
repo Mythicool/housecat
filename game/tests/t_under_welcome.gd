@@ -1,6 +1,7 @@
 extends "res://tests/under_bench.gd"
 ## The first ten seconds: the velvet, the ball of yarn and its thread, the bunny, and small things that answer.
 ##   velvet   buttons lie where the folds meet, nobody floats or sinks         ball   one tap: it rolls, falls, and its thread shows the way
+##   stuffed  nobody gets into the slide, from no side
 ##   free1 free2   twenty pushes from all sides: the bridge and the bellows stay free         cat_below   the ball comes down on a cat, and nobody has to rescue it
 ##   bunny    it sits there, gets a fright and is gone after ten seconds       small   a landing lets small things hop          clean   three visits leave nothing behind
 ##   look     pictures of the cushion, --view=held,near.. chooses (WIN=1)      film    the ten seconds, a picture every half second, --who=runs for a player who runs at once (WIN=1)
@@ -31,7 +32,7 @@ func go() -> void:
 	if World.arg("only") != "" and wants(&"look"):
 		await _look()
 		game_view()
-	for part: StringName in [&"velvet", &"ball", &"free1", &"free2", &"cat_below", &"bunny", &"small", &"release", &"clean", &"film"]:
+	for part: StringName in [&"velvet", &"stuffed", &"ball", &"free1", &"free2", &"cat_below", &"bunny", &"small", &"release", &"clean", &"film"]:
 		if part == &"film" and World.arg("only") == "": continue          # needs a window
 		if wants(part): await call("_" + part)
 
@@ -49,6 +50,33 @@ func _until(what: Callable, most: float) -> float:
 		if what.call(): return i / 60.0
 		await get_tree().physics_frame
 	return -1.0
+
+
+## The slide looks like a stuffed roll. When it was hollow, a cat that was thrown back by a sneeze landed in it, and the picture stayed black.
+func _stuffed() -> void:
+	await _open([&"none"])
+	var hollow := []
+	var q := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = 0.08
+	q.shape = ball
+	q.collision_mask = World.SOLID
+	for x: float in [20.7, 21.1, 21.5, 21.9, 22.3]:
+		for z: float in [-1.15, -0.6, 0.0, 0.6, 1.15]:
+			for y: float in [2.52, 2.7, 3.0, 3.3]:
+				if y > lerpf(3.6, 2.6, (x - 20.7) / 1.6): continue          # above it
+				q.transform.origin = Vector3(x, y, z)
+				if under.get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty(): hollow.append(q.transform.origin)
+	expect(hollow.is_empty(), "the slide is solid inside: %d places are free %s" % [hollow.size(), hollow.slice(0, 4)])
+	var cat := _cat()
+	for way: Array in [["the north", Vector3(21.3, 2.42, -2.1), PI], ["the south", Vector3(21.3, 2.42, 2.1), 0.0], ["behind", Vector3(19.8, 2.42, 0.0), Under.EAST]]:
+		cat.teleport(way[1], way[2])
+		await secs(0.4)
+		hold("forward")
+		await secs(1.8)
+		release("forward")
+		var p := cat.global_position
+		expect(p.y > 3.0 or p.x < 20.6 or p.x > 22.9 or absf(p.z) > 1.2, "who walks against it from %s stays outside: %.2f %.2f %.2f" % [way[0], p.x, p.y, p.z])
 
 
 func _velvet() -> void:

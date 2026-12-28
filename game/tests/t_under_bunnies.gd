@@ -247,7 +247,7 @@ func _one() -> void:
 	var rests := {}
 	var elapsed := 0.0
 	var frames := 0
-	while elapsed < 4.0:
+	while elapsed < 10.0:          # after 4 seconds it was 4 to 9 of them, by chance. After 10 it is 11 to 13
 		await wait()
 		elapsed += minf(get_process_delta_time(), 0.05)
 		frames += 1
@@ -269,7 +269,7 @@ func _one() -> void:
 			if gap >= 0.08: print("  bunny %d at %s, gap %.3f" % [b.num, b.global_position, gap])
 			worst = maxf(worst, gap)
 	print("  %.3f seconds in %d pictures, %d found sitting" % [elapsed, frames, rests.size()])
-	expect(hops.size() >= 7, "%d of them have hopped in 4 seconds, though nobody was near" % hops.size())
+	expect(hops.size() >= 9, "%d of them have hopped in 10 seconds, though nobody was near" % hops.size())
 	expect(rests.size() == l.size() and worst < 0.08, "all sit on a surface, %.3f m off at most" % worst)
 	var close := INF
 	for i in 14: for k in i: close = minf(close, l[i].global_position.distance_to(l[k].global_position))

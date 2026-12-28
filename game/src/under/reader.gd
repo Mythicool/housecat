@@ -11,7 +11,7 @@ const Boards := preload("res://src/under/above/boards.gd")
 const AGED: Array[String] = ["res://shaders/house/house.gdshader", "res://shaders/house/cloth.gdshader", "res://shaders/house/velvet.gdshader", "res://shaders/house/mint.gdshader", "res://shaders/house/fibres.gdshader",
 	"res://shaders/house/homespun.gdshader", "res://shaders/house/living_book.gdshader", "res://src/under/cliffs/binding.gdshader"]
 
-## The textures of the place. The house waits for all that were asked for before it shows its first picture (TexBaker.finish), and the card needs a tenth of a second and more for each.
+## The textures of the place. The house waits for all that were asked for before it shows its first picture (TexBaker.finish). Later each of them makes one picture of 40 to 60 ms.
 const TEXTURES: Array[StringName] = [&"tex_close", &"tex_felt", &"floor_tex", &"stone_tex", &"wool_knit", &"velvet_pile"]
 
 static var _job := -1

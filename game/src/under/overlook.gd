@@ -302,11 +302,12 @@ static func _bolster(k: Kit) -> void:
 		var ease_ := pow(absf(s), 3.5)
 		return Vector3(a.x, a.y - 0.03 * sin(u * PI * 6.0) * sin(u * PI * 6.0) - ease_ * minf(a.y - TOP + 0.10, 0.55) - nose.call(u), s * width)
 	k.sheet(64, 28, f, Kit.HERE, velvet, Vector2(3.4, 2.7))
-	# cheeks and back
-	var side := [Vector2(20.55, TOP - 0.1)]
-	for q in line: side.append(Vector2(q.x, maxf(q.y - minf(q.y - TOP + 0.10, 0.40), TOP - 0.10)))          # its upper edge hides below the cloth
-	side.append(Vector2(23.35, TOP - 0.1))
-	k.extrude(side, width * 2.0 - 0.10, Kit.HERE, velvet, 0.05)
+	_back(k, 20.55, 4.02, width - 0.035)
+	# The cheeks. Their upper edge hides below the velvet, and they run out inside of the cushion. There they are still thicker than their rounded edge: running out flat, the outline crossed itself, and then the kit leaves both sides out.
+	var side := [Vector2(20.555, TOP - 0.3)]
+	for q in line: if q.y > TOP + 0.27: side.append(Vector2(maxf(q.x, 20.555), q.y - 0.45))
+	side.append(Vector2(side[-1].x + 0.05, TOP - 0.3))
+	k.extrude(side, width * 2.0 - 0.10, Kit.HERE, _mats.lining, 0.05)
 	for s: float in [-1.0, 1.0]:
 		var p := []
 		for i in line.size(): p.append(Vector3(line[i].x, maxf(line[i].y - minf(line[i].y - TOP + 0.06, 0.5), TOP) + 0.01 - nose.call(i / 16.0), s * (width - 0.005)))
@@ -316,7 +317,30 @@ static func _bolster(k: Kit) -> void:
 		var a := line[i * 2]
 		var b := line[i * 2 + 2]
 		var d := b - a
-		_solids.append([Vector3(d.length() + 0.03, 0.30, width * 1.75), Transform3D(Basis(Vector3.BACK, d.angle()), Vector3((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, 0.0) + Basis(Vector3.BACK, d.angle()) * Vector3(0, -0.17, 0)), &"fabric", 0.2, false])
+		_solids.append([Vector3(d.length() + 0.03, 0.50, width * 1.75), Transform3D(Basis(Vector3.BACK, d.angle()), Vector3((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, 0.0) + Basis(Vector3.BACK, d.angle()) * Vector3(0, -0.27, 0)), &"fabric", 0.2, false])
+		# The roll is stuffed. With nothing below the plate a cat came in through the velvet, from the side or from behind, and saw only black.
+		var stuffed := minf(a.y, b.y) - 0.42 - TOP
+		if stuffed > 0.03: _solids.append([Vector3(b.x - a.x, stuffed, width * 2.0 - 0.10), Vector3((a.x + b.x) * 0.5, TOP + stuffed * 0.5, 0.0), &"fabric", 0.2, false])
+
+
+## The back of the slide, for whoever walks around it: plain cloth like its sides, with a cord around it, and a slit where it was stuffed and sewn up by hand. In velvet it was a black square, because velvet that one looks at from the front takes all light.
+static func _back(k: Kit, x: float, high: float, width: float) -> void:
+	var top := func(s: float) -> float: return high - 0.55 * pow(absf(s), 3.5)
+	k.sheet(28, 20, func(u: float, v: float) -> Vector3:
+		var s := lerpf(1.0, -1.0, u)
+		var y := lerpf(TOP - 0.05, top.call(s), v)
+		var full := (1.0 - pow(absf(s), 4.0)) * pow(sin(PI * clampf(v, 0.0, 1.0)), 0.7)
+		var folds := 0.010 * sin(s * 31.0 + sin(v * 5.0) * 2.0) * pow(absf(v - 0.5) * 2.0, 2.0)          # the cloth is gathered into the seam
+		return Vector3(x - 0.004 - 0.075 * full - folds * (1.0 - pow(absf(s), 8.0)), y, s * (width - 0.012)), Kit.HERE, _mats.lining, Vector2(2.6, 1.6))
+	var seam := [Vector3(x, TOP - 0.02, width)]
+	for i in 25: seam.append(Vector3(x, top.call(lerpf(1.0, -1.0, i / 24.0)), lerpf(width, -width, i / 24.0)))
+	seam.append(Vector3(x, TOP - 0.02, -width))
+	k.tube(seam, 0.042, Kit.HERE, _mats.cord, false, 1, 10)
+	for i in 11:
+		var z := lerpf(-0.42, 0.42, i / 10.0)
+		var y := TOP + 0.80 + 0.03 * sin(i * 1.7)
+		var out := x - 0.004 - 0.075 * 0.98
+		k.tube([Vector3(out + 0.012, y - 0.055, z - 0.012), Vector3(out - 0.010, y - 0.02, z - 0.004), Vector3(out - 0.010, y + 0.02, z + 0.006), Vector3(out + 0.012, y + 0.055, z + 0.014)], 0.0075, Kit.HERE, _mats.dark, true, 1, 6)
 
 
 static func _slope(u: float) -> float:

@@ -64,6 +64,8 @@ func _ladder() -> void:
 	expect(before < 0.3, "what falls in the house does not count")
 	part.raise(-1.0)
 	part.raise(0.12)
+	_cat().acts.rest = &""          # after 11 seconds without a key it sits down by itself, and then the noise sinks faster
+	_cat().acts._idle = 0.0
 	await secs(2.0)
 	expect(absf(part.level() - 0.08) < 0.012, "it sinks by 0.02 a second: %.3f" % part.level())
 	part.raise(0.12)

@@ -1,5 +1,14 @@
 # The Under: diary, newest first
 
+**28 December, 13:30, the faults of the review are repaired.** Every finding in `REVIEW.md` has DONE or CHECKED behind its title, with how it was proven.
+- The program no longer crashes while it closes (`exit1`). A job on another core that nobody had collected kept its script until the script language was gone. All jobs go through `Under.aside()` now. The visit that ended with exit 139 ended five times in a row with exit 0.
+- House and hall no longer keep what belongs to the other: wishes, what Robin and the staff remember, applause, buttons in the pan, the pause page, the ring before the robot. `t_under_return` checks each, 14 of its checks are red with the old code.
+- `t_under_ways` said now and then that a visit changes one value of the house. It was the place of a thing in the air: Robin had just let go of a bag, and afterwards it lay on the floor. Now everything that falls or rolls waits until the cat is back.
+- The longest picture in the living room while the hall is built takes 44 ms, before it was 433 to 916. Its longest stop stood in no list: the scripts of the hall were read on the main core for 0.45 s.
+- The trio loses the beat when the computer is too busy. It took more than ten seconds to find it again. Now it stops and comes in again after about three ticks. `t_under_ears --only=beat,late` is green, also without fixed steps.
+- New, seen in a picture after a sneeze: the slide at the arrival was hollow and had no sides. A cat that was thrown behind it landed inside, and the picture stayed black. Now it is stuffed and has sides and a back of cloth.
+- Four checks were red for reasons of their own, in the old state too. The marks below the porcelain could never be green without a window. The paw got a bunny that was in the middle of a hop. The noise sank faster when the cat had sat down by itself. And 7 of 14 bunnies in 4 seconds was the average, not the least. They measure what they say now.
+
 **28 December, 12:20, the light costs less and shows more.** At 2560 x 1440 on the last commit: arrival 107 pictures a second (was 88), crown 105 (103), east 95 (85), back 119 (111), above 94 (85). No picture took longer than 32 ms.
 - The dear thing was not the walls but the fine grid of the fog. The shafts of light are worked out for each point of the picture now, and the fog has the grid of the house again. Mirror images are only made near the records, and lamps that are out are hidden.
 - The cat and all things throw a soft shade where they touch. The rows of the walls have sunk, every sixth row shows the short sides of its bricks, and the edge of the coins has no black pit any more.
