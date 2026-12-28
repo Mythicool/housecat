@@ -267,6 +267,9 @@ func _eek() -> void: await _bring(&"toy_mouse", &"scream", &"under_scream")
 
 func _bat() -> void:
 	await _to_fingers(Vector3(24.0, 2.42, 0.6))
+	var things := Props.near(Vector3(22.8, 2.4, 0), 4.0)          # they tap at the nearest one, and there the paw takes that and not the finger
+	for i in things.size(): things[i].global_position = Vector3(27.5, 0.6, -0.4 * i)
+	part.feel._choose()
 	await _until(func() -> bool: return part.feel.phase == part.feel.TAPS, 8.0)
 	var tip: Vector3 = part.fingers.tip(1)
 	var at := tip + Vector3(0.62, 0, 0)

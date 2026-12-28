@@ -436,9 +436,13 @@ func _leave() -> void:
 
 ## Five storms one after the other, with a player who presses whatever there is.
 func _back() -> void:
-	var all := Props.all.size()
 	var original := {}
-	for p in Props.all: original[p.get_instance_id()] = p.get_path()
+	var broken := []
+	for p in Props.all: original[p.get_instance_id()] = "%s at %s" % [p.kind, p.global_position.snappedf(0.1)]
+	var breaks := func(p: Prop, at: Vector3, _by: bool) -> void:          # china that the cat knocks down is broken, not lost
+		if original.has(p.get_instance_id()): broken.append("%s, broken at %s" % [original[p.get_instance_id()], at.snappedf(0.1)])
+		original.erase(p.get_instance_id())
+	Bus.prop_broke.connect(breaks)
 	for n in 5:
 		part.begin(&"up")
 		_cat().teleport(Vector3(35.5, 0.6, -7.0), 0.0)
@@ -453,9 +457,10 @@ func _back() -> void:
 		print("storm %d: %d flown, %d lost outside, rescues %d, cat at %s" % [n + 1, part.flock._moved.size(), _outside(), _cat().rescues, _cat().global_position])
 	expect(_cat().rescues == 0, "the cat was never rescued: %d" % _cat().rescues)
 	expect(_outside() == 0, "no thing has left the hall")
+	Bus.prop_broke.disconnect(breaks)
+	print("  broken: ", broken)
 	for p in Props.all: original.erase(p.get_instance_id())
-	if not original.is_empty(): print("  departed props: ", original.values())
-	expect(Props.all.size() >= all, "none is lost: %d of %d" % [Props.all.size(), all])
+	expect(original.is_empty(), "none is lost: %s" % [original.values()])
 
 
 # --- pictures ---

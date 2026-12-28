@@ -1,6 +1,7 @@
 extends "res://tests/under_bench.gd"
 ## For ears. It needs a window for the graphics card and the Dummy driver, so on the HP:
 ##   JOBS=3 WIN=1 bash tools/hp.sh <<< "ears 200 --auto=t_under_ears --mods=core,gen,house,props,cat,audio --only=peaks,beat"
+## Without the HP: FPS=60 TAG=ears bash tools/gd.sh 300 --audio-driver Dummy --resolution 960x540 -- --auto=t_under_ears .. (without fixed steps the trio seems to be 160 ms late)
 ##   peaks                        no take touches full scale
 ##   beat                         a minute beside the metronome: is the trio on its beat? Also as ear_beat_music.wav and ear_beat_clock.wav
 ##   overlook records storm       what one hears there, ear_<name>.wav, for tools/ask_gemini.sh
