@@ -3,6 +3,7 @@ extends Node3D
 ##   prepare()      asks for their places, some in each tick      show_at(seconds)      hang and rain: see the part "storm"
 
 const Way := preload("res://src/under/storm/way.gd")
+const Close := preload("res://src/under/close.gd")
 const Work := preload("res://src/under/shell_work.gd")
 const Under := preload("res://src/under/under.gd")
 
@@ -31,6 +32,8 @@ class Bit:
 	var land := 0.5
 	var rings := 0.0             ## second of the rain in which it lands
 	var there := true
+	var shade := -1
+	var final_at: Vector3
 
 var bits: Array[Bit] = []
 var landed := 0
@@ -39,6 +42,7 @@ var own_sound := true
 
 var _mats: Array[ShaderMaterial] = []
 var _shows: Array[MultiMeshInstance3D] = []
+var _casters: Array[MultiMeshInstance3D] = []
 var _batches: Array[Array] = []
 var _asked := 0
 var _landed_on := 0
@@ -47,47 +51,120 @@ var _order: Array[Bit] = []
 var _heard := 0
 var _quiet := 0.0
 var _sweep := 0
+var _feet: MultiMesh
+var _ink: ShaderMaterial
+var _on_floor: Array[Bit] = []
 
 
 func build(under: Node3D) -> void:
 	name = "Bits"
 	visible = false
+	var wear := Close.texture(&"tex_close")
 	for n in 3:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/under/storm_bits.gdshader")
 		m.set_shader_parameter("kind", n)
+		if not wear.is_empty(): m.set_shader_parameter("close_map", wear.albedo)
 		Way.tell(m)
 		_mats.append(m)
 	await under.call(&"breath")
 	for n in 3:
-		var mesh := await Work.mesh(under, func(k: Kit) -> void: _shape(k, n, _mats[n]))
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		mm.use_custom_data = true
-		mm.mesh = mesh
-		mm.instance_count = COUNTS[n]
-		mm.visible_instance_count = 0
-		var s := MultiMeshInstance3D.new()
-		s.name = NAMES[n]
-		s.multimesh = mm
-		# The shader animates every trajectory. Instance data is only a seed,
-		# and must not blend when a free slot changes hands.
-		s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		s.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		s.custom_aabb = Under.LAND
-		add_child(s)
-		_shows.append(s)
+		# Both meshes use the same vertex animation, including the rise,
+		# spin and bounces. Only the lamps see the simpler silhouettes.
+		_shows.append(_batch(n, await Work.mesh(under, func(k: Kit) -> void: _shape(k, n, _mats[n])), false))
+		_casters.append(_batch(n, await Work.mesh(under, func(k: Kit) -> void: _shape(k, n, _mats[n], true)), true))
 		await under.call(&"breath")
+	# One batch for the soft shadows of all three kinds. Its first
+	# instance appears when a piece actually lands on a floorboard.
+	_ink = ShaderMaterial.new()
+	_ink.shader = load("res://shaders/under/storm_feet.gdshader")
+	_feet = MultiMesh.new()
+	_feet.transform_format = MultiMesh.TRANSFORM_3D
+	_feet.use_custom_data = true
+	_feet.mesh = PlaneMesh.new()
+	_feet.instance_count = COUNTS[0] + COUNTS[1] + COUNTS[2]
+	_feet.visible_instance_count = 0
+	var marks := MultiMeshInstance3D.new()
+	marks.name = "OnTheBoards"
+	marks.multimesh = _feet
+	marks.material_override = _ink
+	marks.custom_aabb = Under.LAND
+	marks.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	marks.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	marks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(marks)
 
 
-static func _shape(k: Kit, n: int, mat: Material) -> void:
+func _batch(n: int, mesh: ArrayMesh, shadow: bool) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = not shadow
+	mm.use_custom_data = true
+	mm.mesh = mesh
+	mm.instance_count = COUNTS[n]
+	mm.visible_instance_count = 0
+	var s := MultiMeshInstance3D.new()
+	s.name = NAMES[n] + ("Shadow" if shadow else "")
+	s.multimesh = mm
+	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The shader animates every trajectory. Instance data is only a seed,
+	# and must not blend when a free slot changes hands.
+	s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	s.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	s.custom_aabb = Under.LAND
+	add_child(s)
+	return s
+
+
+static func _shape(k: Kit, n: int, mat: Material, shadow := false) -> void:
 	match n:
-		0: k.lathe([[0.0, 0.0], [0.96, 0.0], [1.0, 0.02], [1.0, 0.11], [0.96, 0.13], [0.90, 0.13], [0.87, 0.10], [0.0, 0.10]], Kit.HERE, mat, 0.0, 26)
-		1: k.lathe([[0.0, 0.0], [0.80, 0.0], [1.0, 0.10], [0.98, 0.22], [0.84, 0.25], [0.66, 0.15], [0.0, 0.13]], Kit.HERE, mat, 0.02, 24)
+		0:
+			var profile := [[0.0, 0.0], [1.0, 0.0], [1.0, 0.13], [0.0, 0.13]] if shadow else [
+				[0.0, 0.0], [0.96, 0.0], [1.0, 0.02], [1.0, 0.11], [0.96, 0.13], [0.90, 0.13], [0.87, 0.10], [0.0, 0.10]]
+			k.lathe(profile, Kit.HERE, mat, 0.0, 26)
+		1: _button(k, mat, shadow)
 		2:
-			var p := [Vector3(-0.18, 0.05, -0.45), Vector3(-0.18, 0.05, 0.55), Vector3(-0.09, 0.05, 0.72), Vector3(0.10, 0.05, 0.72), Vector3(0.20, 0.05, 0.55), Vector3(0.20, 0.05, -0.72), Vector3(0.10, 0.05, -0.90), Vector3(-0.18, 0.05, -0.90), Vector3(-0.30, 0.05, -0.72), Vector3(-0.30, 0.05, 0.80), Vector3(-0.18, 0.05, 0.98), Vector3(0.18, 0.05, 0.98), Vector3(0.32, 0.05, 0.80), Vector3(0.32, 0.05, -0.50)]
-			k.tube(p, 0.042, Kit.HERE, mat, true, 1, 6)
+			# Bend one continuous wire around three mandrels. Keep the
+			# straight sections straight without any extra rings.
+			var p := [Vector3(-0.18, 0.05, -0.45)]
+			var steps := 6 if shadow else 9
+			for bend: Vector3 in [Vector3(0.01, 0.55, 0.19), Vector3(-0.05, -0.65, -0.25), Vector3(0.01, 0.67, 0.31)]:
+				for i in steps + 1:
+					var a := i * PI / steps
+					p.append(Vector3(bend.x - bend.z * cos(a), 0.05, bend.y + bend.z * sin(a)))
+			p.append(Vector3(0.32, 0.05, -0.50))
+			k.tube(p, 0.042, Kit.HERE, mat, false, 1, 5 if shadow else 7)
+
+
+## Preserve the four through holes even in the shadow. Half of each
+## quadrant's edges meet the turned rim, the rest meet the next quarter.
+static func _button(k: Kit, mat: Material, shadow: bool) -> void:
+	var steps := 2 if shadow else 3
+	var sides := 4 * steps
+	var profile := [[0.66, 0.0], [0.80, 0.0], [1.0, 0.114], [0.943, 0.25], [0.66, 0.15]] if shadow else [
+		[0.66, 0.0], [0.80, 0.0], [1.0, 0.114], [0.983, 0.204], [0.943, 0.242], [0.84, 0.25], [0.66, 0.15]]
+	k.lathe(profile, Kit.HERE, mat, 0.0, 2 * sides)
+	var outside := PackedVector3Array()
+	var inside := PackedVector3Array()
+	for i in sides + 1:
+		var a := TAU * i / (2 * sides)
+		if i <= 2 * steps: outside.append(Vector3(cos(a), 0, sin(a)) * 0.66)
+		elif i <= 3 * steps: outside.append(Vector3.BACK * (0.66 / steps * (3 * steps - i)))
+		else: outside.append(Vector3.RIGHT * (0.66 / steps * (i - 3 * steps)))
+		var angle := i * TAU / sides - PI * 0.25
+		inside.append(Vector3(0.21, 0, 0.21) + Vector3(cos(angle), 0, sin(angle)) * 0.107)
+	var top := func(u: float, v: float) -> Vector3:
+		var j := roundi(u * sides)
+		return outside[j].lerp(inside[j], v) + Vector3.UP * 0.15
+	var wall := func(u: float, v: float) -> Vector3:
+		return inside[roundi(u * sides)] + Vector3.UP * (0.15 * (1.0 - v))
+	var bottom := func(u: float, v: float) -> Vector3:
+		var j := roundi(u * sides)
+		return inside[j].lerp(outside[j], v)
+	for i in 4:
+		var at := Transform3D(Basis(Vector3.UP, i * PI * 0.5), Vector3.ZERO)
+		for surface: Callable in [top, wall, bottom]:
+			k.sheet(sides, 1, surface, at, mat)
 
 
 # --- before the storm ---
@@ -95,6 +172,8 @@ static func _shape(k: Kit, n: int, mat: Material) -> void:
 ## New places. After it prepare_some() asks what lies below, a few in each tick.
 func scatter() -> void:
 	visible = false
+	_on_floor.clear()
+	_feet.visible_instance_count = 0
 	bits.clear()
 	_batches.clear()
 	_order.clear()
@@ -107,7 +186,7 @@ func scatter() -> void:
 	showered = 0
 	for n in 3:
 		var batch: Array[Bit] = []
-		_shows[n].multimesh.visible_instance_count = 0
+		_count(n, 0)
 		for i in COUNTS[n]:
 			var b := Bit.new()
 			b.many = n
@@ -138,13 +217,11 @@ func prepare_some(space: PhysicsDirectSpaceState3D) -> bool:
 			var b := bits[_asked]
 			_asked += 1
 			b.from.y = _below(space, q, b.from) + 0.004
-			_write(b)
 		elif _landed_on < bits.size():
 			var b := bits[_landed_on]
 			_landed_on += 1
 			var p := place_at(b, Way.LONG + 1.0)
-			b.land = _below(space, q, p) + 0.004
-			b.rings = late(b) + sqrt(2.0 * maxf(p.y - b.land, 0.01) / FALLS)
+			_landing(b, p, _below(space, q, p))
 			_write(b)
 			if _landed_on == bits.size():
 				_order = bits.duplicate()
@@ -160,11 +237,18 @@ static func _below(space: PhysicsDirectSpaceState3D, q: PhysicsRayQueryParameter
 	return 0.5 if h.is_empty() else maxf(float(h.position.y), 0.5)
 
 
+func _count(n: int, count: int) -> void:
+	_shows[n].multimesh.visible_instance_count = count
+	_casters[n].multimesh.visible_instance_count = count
+
+
 func _write(b: Bit) -> void:
-	var mm := _shows[b.many].multimesh
-	mm.set_instance_transform(b.i, Transform3D(Basis.from_scale(Vector3.ONE * b.size), b.from))
-	mm.set_instance_custom_data(b.i, Color(b.taken, b.follows, b.land, b.no))
-	mm.set_instance_color(b.i, b.dye)
+	var at := Transform3D(Basis.from_scale(Vector3.ONE * b.size), b.from)
+	var seed_data := Color(b.taken, b.follows, b.land, b.no)
+	for mm: MultiMesh in [_shows[b.many].multimesh, _casters[b.many].multimesh]:
+		mm.set_instance_transform(b.i, at)
+		mm.set_instance_custom_data(b.i, seed_data)
+	_shows[b.many].multimesh.set_instance_color(b.i, b.dye)
 
 
 ## Shortly before the end: whoever rattles along far away comes down around the cat instead, or the player would only hear the rain. Some in each call, true when it is done.
@@ -186,14 +270,24 @@ func shower(at: Vector3, space: PhysicsDirectSpaceState3D) -> bool:
 		b.follows = 0.0
 		b.from = Vector3(clampf(at.x + cos(a) * r, 18.6, 53.4), 0.5, clampf(at.z + sin(a) * r, -27.4, 27.4))
 		p = place_at(b, Way.LONG + 1.0)
-		b.land = _below(space, q, p) + 0.004
-		b.rings = late(b) + sqrt(2.0 * maxf(p.y - b.land, 0.01) / FALLS)
+		_landing(b, p, _below(space, q, p))
 		_write(b)
 		showered += 1
 	return false
 
 
 # --- the same arithmetic as in the shader ---
+
+## Same roll across the board as in storm_bits, when w2 reaches 1.4.
+static func drift(no: int) -> Vector3:
+	return Vector3(_number(no + 3000) - 0.5, 0, _number(no + 23000) - 0.5) * 0.49
+
+
+static func _landing(b: Bit, p: Vector3, below: float) -> void:
+	b.land = below + 0.004
+	b.rings = late(b) + sqrt(2.0 * maxf(p.y - b.land, 0.01) / FALLS)
+	b.final_at = Vector3(p.x, b.land, p.z) + drift(b.no)
+
 
 ## Whole numbers, because a sine of the graphics card is not the sine of the processor.
 static func _number(n: int) -> float:
@@ -235,12 +329,37 @@ func show_at(now: float, gone: float) -> void:
 			var count := mm.visible_instance_count
 			while count < _batches[n].size() and _batches[n][count].taken <= now + 0.9:
 				count += 1
-			if count != mm.visible_instance_count: mm.visible_instance_count = count
+			if count != mm.visible_instance_count: _count(n, count)
 		visible = true
 	if not visible: return
+	if gone >= 0.0: _ink.set_shader_parameter("rain", gone)
 	for m in _mats:
 		m.set_shader_parameter("now", now)
 		m.set_shader_parameter("gone", gone)
+
+
+## Only on the bare boards. On top of a narrow book the shadow
+## would otherwise project into space beyond the edge.
+func _mark(b: Bit) -> void:
+	if b.land > 0.5041: return
+	if b.shade < 0:
+		b.shade = _on_floor.size()
+		_on_floor.append(b)
+		_feet.visible_instance_count = _on_floor.size()
+	var turn := Basis(Vector3.UP, _number(b.no + 23000) * 6.28).scaled(Vector3.ONE * (1.32 * b.size))
+	_feet.set_instance_transform(b.shade, Transform3D(turn, b.final_at + Vector3.UP * 0.001))
+	_feet.set_instance_custom_data(b.shade, Color(b.rings, b.many, 0, 1))
+
+
+func _unmark(b: Bit) -> void:
+	if b.shade < 0: return
+	var last: Bit = _on_floor.pop_back()
+	if last != b:
+		last.shade = b.shade
+		_on_floor[last.shade] = last
+		_mark(last)
+	b.shade = -1
+	_feet.visible_instance_count = _on_floor.size()
 
 
 ## They land one after the other, and those that are near enough are heard. dt: since the last call.
@@ -251,6 +370,7 @@ func ring_down(gone: float, dt: float) -> void:
 		var b := _order[_heard]
 		_heard += 1
 		landed += 1
+		_mark(b)
 		if not own_sound or _quiet > 0.0: continue
 		var p := place_at(b, Way.LONG + 1.0)
 		p.y = b.land
@@ -280,11 +400,12 @@ func tidy(gone: float) -> bool:
 		# Fill the hole with the last visible instance. Its trajectory is seeded by
 		# the custom data, so its new index cannot change where it appears.
 		b.there = false
+		_unmark(b)
 		var batch := _batches[b.many]
 		var last: Bit = batch.pop_back()
 		if last != b:
 			last.i = b.i
 			batch[last.i] = last
 			_write(last)
-		_shows[b.many].multimesh.visible_instance_count = batch.size()
+		_count(b.many, batch.size())
 	return false

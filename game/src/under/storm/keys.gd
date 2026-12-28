@@ -118,11 +118,12 @@ static func _cord(k: Kit, a: Vector3, b: Vector3, r: float, mat: Material) -> vo
 
 static func _cords(k: Kit, red: Material, metal: Material) -> void:
 	for i in 3:
-		var a := i * TAU / 3.0 + 0.16
+		# Leave the keys on either side free to swing past the knot.
+		var a := (roundf(i * Shapes.COUNT / 3.0) + 1.5) * TAU / Shapes.COUNT
 		var foot := Vector3(cos(a) * Shapes.RING, -DEEP, sin(a) * Shapes.RING)
 		_cord(k, Vector3(cos(a) * 0.05, -0.10, sin(a) * 0.05), foot + Vector3.UP * 0.10, 0.040, red)
 		var loop := []
-		for j in 17: loop.append(foot + Vector3(cos(a), 0, sin(a)) * sin(j * TAU / 16.0) * 0.085 + Vector3.UP * cos(j * TAU / 16.0) * 0.085)
+		for j in 17: loop.append(foot + Vector3(cos(a), 0, sin(a)) * sin(j * TAU / 16.0) * 0.075 + Vector3.UP * cos(j * TAU / 16.0) * 0.091)
 		k.tube(loop, 0.034, Kit.HERE, red, false, 0, 9)
 		k.sphere(Vector3(0.075, 0.095, 0.075), foot + Vector3.UP * 0.15, red, 14)
 	k.tint = Color(0.72, 0.50, 0.23, Shapes.NONE)
@@ -135,17 +136,54 @@ static func _velvet(k: Kit, red: Material, metal: Material) -> void:
 	_cord(k, Vector3(0, -0.10, 0), Vector3(0, -2.36, 0), 0.046, red)
 	k.sphere(Vector3(0.135, 0.120, 0.135), Vector3(0, -2.42, 0), red, 24)
 	k.tint = Color(0.72, 0.50, 0.23, Shapes.NONE)
-	k.lathe([[0.03, 0.0], [0.150, 0.0], [0.165, 0.02], [0.150, 0.045], [0.165, 0.07], [0.150, 0.10], [0.03, 0.11]], Vector3(0, -2.62, 0), metal, 0.006, 28)
-	k.tint = Color.WHITE
-	k.lathe([[0.0, 0.0], [0.145, 0.0], [0.165, 0.25], [0.155, 0.55], [0.125, 0.80], [0.0, 0.80]], Vector3(0, -3.42, 0), red, 0.02, 30)
-	for i in 110:          # the fringe
-		var a := i * 2.399963
-		var r := 0.125 + 0.035 * sqrt(rng.randf())
+	k.lathe([[0.03, 0.0], [0.150, 0.0], [0.169, 0.012], [0.169, 0.021], [0.151, 0.029],
+		[0.151, 0.080], [0.167, 0.088], [0.166, 0.097], [0.130, 0.110], [0.03, 0.116]], Vector3(0, -2.62, 0), metal, 0.003, 36)
+	# Interlaced gilt wire on the ferrule. It swings with the tassel.
+	k.tint = Color(0.92, 0.71, 0.36, Shapes.NONE)
+	for side in [-1.0, 1.0]:
+		var wire := []
+		for j in 73:
+			var a := TAU * j / 72.0
+			wire.append(Vector3(0.154 * cos(a), -2.566 + side * 0.023 * cos(a * 12.0), 0.154 * sin(a)))
+		k.tube(wire, 0.006, Kit.HERE, metal, false, 0, 6)
+	# The knot ends well above the loose strands. From the crown the cat
+	# sees into the bundle, including the darker ends inside the fringe.
+	k.tint = Color(0.46, 0.31, 0.32)
+	k.lathe([[0.0, 0.0], [0.066, 0.040], [0.131, 0.19], [0.140, 0.44], [0.118, 0.63]], Vector3(0, -3.24, 0), red, 0.018, 24)
+	for i in 134:
+		var outer := i < 68
+		var a := i * 2.399963 + rng.randf_range(-0.012, 0.012)
 		var out := Vector3(cos(a), 0, sin(a))
-		var long := rng.randf_range(0.80, 0.90)
-		k.tint = Color.WHITE * rng.randf_range(0.72, 1.15)
-		k.tube([Vector3(0, -2.60, 0) + out * r * 0.9, Vector3(0, -2.60 - long * 0.35, 0) + out * (r + 0.035), Vector3(0, -2.60 - long * 0.75, 0) + out * (r + 0.045) + out.cross(Vector3.UP) * rng.randf_range(-0.02, 0.02),
-			Vector3(0, -2.60 - long, 0) + out * (r + rng.randf_range(0.02, 0.06))], [0.015, 0.017, 0.016, 0.013], Kit.HERE, red, true, 1, 5)
+		var tangent := out.cross(Vector3.UP)
+		var r := rng.randf_range(0.171, 0.201) if outer else 0.151 * sqrt((i - 67.5) / 66.0)
+		var long := rng.randf_range(0.79, 0.89) if outer else rng.randf_range(0.80, 0.90)
+		var twist := rng.randf_range(-0.023, 0.023)
+		var curl := rng.randf_range(-0.013, 0.018)
+		var shade := rng.randf_range(0.74, 1.16) if outer else rng.randf_range(0.46, 0.83)
+		k.tint = Color(shade, shade * 0.93, shade * 0.91)
+		var strand := []
+		for j in 7:
+			var f := j / 6.0
+			var radius := lerpf(minf(0.136, r), r, 1.0 - pow(1.0 - f, 3)) + curl * sin(PI * f)
+			var sideways := twist * f + 0.008 * sin(f * 5.0 + i) * f
+			strand.append(Vector3(0, -2.60 - long * f, 0) + out * radius + tangent * sideways)
+		# The cut ends open into smaller yarns. Keep the last fibre at
+		# the bite height, with the others curling away a little sooner.
+		var tip: Vector3 = strand.pop_back()
+		var split := tip.lerp(strand.back(), 0.24 + 0.11 * sin(i * 1.35))
+		strand.append(split)
+		strand.append(split.lerp(tip, 0.54))
+		k.tube(strand, [0.014, 0.016, 0.017, 0.017, 0.017, 0.016, 0.013, 0.002], Kit.HERE, red, false, 0, 6)
+		for j in 3:
+			var turn := TAU * j / 3.0 + i * 0.73
+			var splay := out * cos(turn) + tangent * sin(turn)
+			var bend := splay.cross(Vector3.UP) * sin(i + j * 1.71)
+			var end := tip + splay * (0.013 + 0.006 * cos(i + j)) + bend * 0.009
+			if j > 0: end.y += 0.006 * j + 0.004 * sin(i * 1.1)
+			var gleam := shade * (1.12 + 0.22 * sin(turn))
+			k.tint = Color(gleam, gleam * 0.96, gleam)
+			k.tube([split + splay * 0.005, split.lerp(end, 0.4) - bend * 0.004,
+				split.lerp(end, 0.8) + bend * 0.002, end], [0.0075, 0.0066, 0.0045, 0.0006], Kit.HERE, red, false, 0, 5)
 	k.tint = Color.WHITE
 
 

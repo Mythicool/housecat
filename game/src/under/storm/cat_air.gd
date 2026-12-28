@@ -73,7 +73,9 @@ func floats() -> bool:
 	return cat.mode == Cat.Mode.FLOAT and cat.floating.how.get("who", &"") == &"storm"
 
 
-func rides_now() -> bool: return is_instance_valid(_seat_prop) and (World.cat as Cat).mode == Cat.Mode.RIDE and (World.cat as Cat).stunt.on == _seat
+func rides_now() -> bool:
+	var cat := World.cat as Cat
+	return cat.mode == Cat.Mode.RIDE and cat.stunt.on == _seat
 
 
 # --- wind ---
@@ -87,7 +89,7 @@ func blow(now: float, pull: float, dt: float) -> void:
 	var axis := Way.lean(now, at.y)
 	var off := Vector3(at.x - axis.x, 0.0, at.z - axis.z)
 	var r := off.length()
-	if _seat_prop: _ride(cat, dt)
+	if _seat_prop or rides_now(): _ride(cat, dt)
 	elif floats(): _swim(cat, now, pull, off, r, dt)
 	else:
 		match cat.mode:
@@ -219,7 +221,10 @@ func _place_seat(p: Prop, yaw: float) -> void:
 
 
 func _ride(cat: Cat, dt: float) -> void:
-	if not rides_now() or not is_instance_valid(_seat_prop) or _seat_prop.is_broken:
+	# A claim can take the button away even during the rain. The seat itself
+	# survives, so the cat must leave it before we steer somebody else's prop.
+	if not rides_now() or not is_instance_valid(_seat_prop) or _seat_prop.is_broken or _seat_prop.carried or not _flock.has(_seat_prop):
+		if rides_now(): cat.get_off()
 		_drop_seat()
 		return
 	_rode += dt
@@ -277,7 +282,7 @@ func hang(dt: float) -> void:
 	if floats():
 		cat.floating.how.speed = 0.35
 		cat.floating.v *= exp(-4.5 * dt)
-	elif _seat_prop: _ride(cat, dt)
+	elif _seat_prop or rides_now(): _ride(cat, dt)
 	elif cat.mode == Cat.Mode.FLOP and not cat.stunt.limp.on_floor and cat.global_position.y > 3.0: cat.stunt.limp.linear_velocity *= exp(-6.0 * dt)
 
 
@@ -295,7 +300,7 @@ func fall() -> void:
 ## While it rains.
 func after(dt: float) -> void:
 	var cat := World.cat as Cat
-	if _seat_prop:
+	if _seat_prop or rides_now():
 		_ride(cat, dt)
 		if _seat_prop:
 			var p := _seat_prop

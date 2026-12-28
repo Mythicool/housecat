@@ -4,7 +4,7 @@ extends RefCounted
 
 const COUNT := 40
 const RING := 1.7                ## radius of the ring, metres
-const THICK := 0.055             ## and of the rod that it is made of
+const THICK := 0.055             ## from the pivot to the crown of the wire
 const NONE := 1.0                ## alpha of what is no key
 
 const BRASS := Color(0.80, 0.58, 0.27)
@@ -18,9 +18,16 @@ const METALS: Array[Color] = [BRASS, STEEL, BRASS, IRON, PALE, STEEL, COPPER, IR
 ## Everything that swings as one piece: the ring and its keys. Only arithmetic, for another core.
 static func all(k: Kit, mat: Material) -> void:
 	k.tint = Color(0.72, 0.50, 0.23, NONE)
-	k.tube(_loop(RING, RING, 72), THICK, Kit.HERE, mat, false, 0, 14)
-	# the second turn of a split ring, and the end where a thumb nail goes in
-	k.tube(_loop(RING + 0.012, RING + 0.012, 60, 5.7), THICK * 0.92, Vector3(0, -THICK * 1.55, 0), mat, false, 1, 14)
+	# One continuous length of spring wire, with both cut ends between keys.
+	# Both turns must fit through the little diary keys, even upside down.
+	var wire := THICK * 0.5
+	var coil := []
+	for j in 4 * COUNT - 3:
+		var slot := (j - 1) * 0.5
+		var a := TAU * slot / COUNT
+		var y := wire * (1.0 - 2.0 * smoothstep(COUNT - 2.0, COUNT - 1.0, slot))
+		coil.append(Vector3(cos(a) * RING, y, sin(a) * RING))
+	k.tube(coil, wire, Kit.HERE, mat, false, 1, 14)
 	for i in COUNT:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 900 + i * 17
@@ -46,13 +53,7 @@ static func place(i: int) -> Transform3D:
 	return Transform3D(Basis(out, Vector3.UP, out.cross(Vector3.UP)), out * RING)
 
 
-static func _loop(rx: float, rz: float, n: int, long := TAU) -> Array:
-	var p := []
-	for i in n + 1: p.append(Vector3(cos(i * long / n) * rx, 0.0, sin(i * long / n) * rz))
-	return p
-
-
-## A bent rod in the plane of the key, from angle a to angle b.
+## A bent rod in the plane of the key.
 static func _bow(k: Kit, mat: Material, c: Vector2, r: Vector2, thick: float, n := 28) -> void:
 	var p := []
 	for i in n + 1: p.append(Vector3(c.x + sin(i * TAU / n) * r.x, c.y + cos(i * TAU / n) * r.y, 0.0))
@@ -77,9 +78,12 @@ static func _skeleton(k: Kit, mat: Material, rng: RandomNumberGenerator, i: int)
 			var p := []
 			for j in 41:
 				var a := j * TAU / 40.0
-				p.append(Vector3(0.0115 * 16.0 * pow(sin(a), 3.0) * 0.86, top - 0.16 + 0.0115 * (13.0 * cos(a) - 5.0 * cos(2.0 * a) - 2.0 * cos(3.0 * a) - cos(4.0 * a)) * 0.9 + 0.035, 0.0))
+				# At a = 0 the cleft touches the top wire. At PI the
+				# point meets the shaft, 22 profile units below it.
+				var h := 13.0 * cos(a) - 5.0 * cos(2.0 * a) - 2.0 * cos(3.0 * a) - cos(4.0 * a)
+				p.append(Vector3(0.158 * pow(sin(a), 3.0), top + 0.01035 * (h - 5.0), 0.0))
 			k.tube(p, t * 0.9, Kit.HERE, mat, false, 0, 12)
-			end = top - 0.30
+			end = top - 0.01035 * 22.0
 		3:          # round, with a crown on top of it
 			_bow(k, mat, Vector2(0, top - 0.145), Vector2(0.145, 0.145), t)
 			for s: float in [-1.0, 1.0]: k.sphere(t * 1.25, Vector3(s * 0.165, top - 0.145, 0), mat, 12)
@@ -105,6 +109,51 @@ static func _skeleton(k: Kit, mat: Material, rng: RandomNumberGenerator, i: int)
 	if rng.randf() < 0.5: k.extrude([Vector2(-r * 0.6, y), Vector2(-r - wide * 0.5, y), Vector2(-r - wide * 0.5, y + high * 0.35), Vector2(-r * 0.6, y + high * 0.35)], t * 0.9, Kit.HERE, mat, 0.006)
 
 
+## One unbroken pressing. Each spoke joins the polygonal rim to a round,
+## off-centre eyelet. Both faces use the same planar grain across the middle.
+static func _head(k: Kit, mat: Material, r: float, mid: float, low: float, flat: float, style: int) -> void:
+	var corners: int = [36, 6, 36, 8][style]
+	var steps := 36 if corners == 36 else 24
+	var half := PI / corners
+	var z := flat * 0.5
+	var hole := THICK - mid
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var t := PackedVector4Array()
+	var uv := PackedVector2Array()
+	var tri := PackedVector3Array()
+	var off := Kit.GOLDEN * (k.tint.a * 255.0)
+	# Back edge, rolled outer rim, face, raised lip, bore, then back again.
+	var heights := [-z, -z + 0.008, z - 0.008, z, z, z + 0.006, z - 0.006, -z + 0.006, -z - 0.006, -z]
+	var rows := heights.size()
+	for j in steps:
+		var a := TAU * j / steps
+		var d := Vector2(sin(a), cos(a))
+		var radius := r if corners == 36 else r * 0.98 / cos(fposmod(a, 2.0 * half) - half)
+		var radial := Vector2(d.x * (1.12 if style == 2 else 1.0), d.y)
+		var rim := Vector2(0, low) + radial * radius
+		var face := rim - radial * 0.009
+		var bore := Vector2(0, mid) + d * hole
+		var lip := bore + d * 0.009
+		var flank := bore + d * 0.018
+		var points := [face, rim, rim, face, flank, lip, bore, bore, lip, flank]
+		var out := Vector3(d.x, d.y, 0.0)
+		var normals := [Vector3.FORWARD, out, out, Vector3.BACK, Vector3.BACK, Vector3.BACK, -out, -out, Vector3.FORWARD, Vector3.FORWARD]
+		var tangent := k.frame.basis * Vector3(d.y, -d.x, 0)
+		for m in points.size():
+			var p: Vector2 = points[m]
+			v.append(Vector3(p.x, p.y, heights[m]))
+			n.append(normals[m])
+			uv.append(Vector2(p.x, -p.y) + off)
+			t.append(Vector4(tangent.x, tangent.y, tangent.z, 1.0))
+			var x := j * rows + m
+			var y := ((j + 1) % steps) * rows + m
+			var next := 1 if m < rows - 1 else 1 - rows
+			tri.append(Vector3(x, y, y + next))
+			tri.append(Vector3(x, y + next, x + next))
+	k.raw(mat, k.frame, v, n, t, uv, tri)
+
+
 ## The key of a front door: a flat head with a hole, a blade with teeth and a groove.
 static func _door(k: Kit, mat: Material, rng: RandomNumberGenerator, i: int) -> void:
 	var hole := 0.085
@@ -112,22 +161,22 @@ static func _door(k: Kit, mat: Material, rng: RandomNumberGenerator, i: int) -> 
 	var r := rng.randf_range(0.205, 0.255)
 	var flat := 0.045
 	var low := mid - r * 0.42          # the hole sits near the top of the head
-	var corners: int = [36, 6, 36, 8][i % 4]
-	var turn := PI / corners
-	for s: float in [-1.0, 1.0]:          # two halves around the hole
-		var o := []
-		for j in corners / 2 + 1:
-			var a := PI * j / (corners / 2.0)
-			var far := r if corners == 36 else r / cos(turn) * 0.98
-			o.append(Vector2(s * sin(a) * far * (1.12 if i % 4 == 2 else 1.0), low + cos(a) * far))
-		for j in 13:
-			var a := PI * (1.0 - j / 12.0)
-			o.append(Vector2(s * sin(a) * hole, mid + cos(a) * hole))
-		k.extrude(o, flat, Kit.HERE, mat, 0.008)
-	k.tube(_circle(hole, 24), 0.012, Vector3(0, mid, flat * 0.36), mat, false, 0, 8)
-	# what the locksmith has stamped into it: a bar and two dots
-	k.box(Vector3(r * 0.9, 0.035, flat + 0.008), Vector3(0, low - r * 0.45, 0), mat, 0.004)
-	for s: float in [-0.5, 0.5]: k.sphere(Vector3(0.018, 0.018, flat * 0.62), Vector3(s * r, low - r * 0.12, 0), mat, 10)
+	_head(k, mat, r, mid, low, flat, i % 4)
+	# An oxidised maker's mark pressed on both faces, flanked by stepped wings.
+	var base := k.tint
+	k.tint = Color(base * 0.35, base.a)
+	var stamp := []
+	var rays := 4 + i % 3
+	for j in rays * 2:
+		var a := PI * j / rays
+		stamp.append(Vector2(sin(a), cos(a)) * (0.058 if j % 2 == 0 else 0.027))
+	var mark := low - r * 0.42
+	k.extrude(stamp, flat + 0.005, Vector3(0, mark, 0), mat, 0.002)
+	for s: float in [-1.0, 1.0]:
+		for j in 2:
+			var w := r * (0.32 - j * 0.10)
+			k.box(Vector3(w, 0.014, flat + 0.004), Vector3(s * (0.067 + w * 0.5), mark + 0.013 - j * 0.027, 0), mat, 0.0)
+	k.tint = base
 	var top := low - r * 0.93
 	var long := rng.randf_range(0.50, 0.70)
 	var wide := rng.randf_range(0.055, 0.070)
@@ -143,29 +192,51 @@ static func _door(k: Kit, mat: Material, rng: RandomNumberGenerator, i: int) -> 
 		y += each
 	o.append(Vector2(wide * 1.15, top))
 	k.extrude(o, flat * 0.72, Kit.HERE, mat, 0.005)
-	k.box(Vector3(0.020, long * 0.86, flat * 0.72 + 0.010), Vector3(-wide * 0.55, top - long * 0.46, 0), mat, 0.004)
+	k.tint = Color(base * 0.46, base.a)
+	k.box(Vector3(0.018, long * 0.84, flat * 0.72 + 0.003), Vector3(-wide * 0.55, top - long * 0.46, 0), mat, 0.002)
+	k.tint = base
 	k.box(Vector3(wide * 2.6, 0.05, flat * 1.02), Vector3(0, top - 0.012, 0), mat, 0.008)
 
 
-static func _circle(r: float, n: int) -> Array:
-	var p := []
-	for i in n + 1: p.append(Vector3(sin(i * TAU / n) * r, cos(i * TAU / n) * r, 0.0))
-	return p
-
-
-## A key for a clock: two wings and a square tube.
+## A winged clock key with a deep socket in the end of the barrel.
 static func _clock(k: Kit, mat: Material, rng: RandomNumberGenerator) -> void:
 	_bow(k, mat, Vector2(0, THICK + 0.026 - 0.10), Vector2(0.085, 0.10), 0.026, 24)
 	var y := THICK + 0.026 - 0.20
+	# Stamp both wings out of one blank so the polish runs across the waist.
+	var blank := [Vector2(0, y - 0.012)]
 	for s: float in [-1.0, 1.0]:
-		var o := [Vector2(0.0, y - 0.02)]
-		for j in 15:
-			var a := lerpf(0.15, PI * 0.97, j / 14.0)
-			o.append(Vector2(s * (0.13 + 0.115 * sin(a) * (1.0 + 0.25 * cos(a))) if j > 0 and j < 14 else s * 0.03, y - 0.13 + 0.115 * cos(a)))
-		o.append(Vector2(0.0, y - 0.24))
-		k.extrude(o, 0.040, Kit.HERE, mat, 0.010)
+		for j in 17:
+			var a := PI * (j if s < 0.0 else 16 - j) / 16.0
+			blank.append(Vector2(s * (0.127 + 0.115 * sin(a) * (1.0 + 0.22 * cos(a))), y - 0.13 + 0.115 * cos(a)))
+		if s < 0.0: blank.append(Vector2(0, y - 0.225))
+	k.extrude(blank, 0.040, Kit.HERE, mat, 0.010)
+	_dial(k, mat, y - 0.119)
 	var long := rng.randf_range(0.30, 0.42)
-	k.lathe([[0.045, 0.0], [0.058, 0.004], [0.058, 0.05], [0.040, 0.07], [0.036, long * 0.8], [0.055, long * 0.88], [0.040, long]], Vector3(0, y - 0.22 - long, 0), mat, 0.004, 16)
+	k.lathe([[0, 0.096], [0.022, 0.096], [0.022, 0.005], [0.028, 0.0], [0.045, 0.0],
+		[0.058, 0.004], [0.058, 0.05], [0.040, 0.07], [0.036, long * 0.8], [0.055, long * 0.88],
+		[0.040, long], [0, long]], Vector3(0, y - 0.22 - long, 0), mat, 0.004, 16)
+
+
+## A watchmaker's mark. One stamp through the wing reads on either side.
+static func _dial(k: Kit, mat: Material, y: float) -> void:
+	var base := k.tint
+	var at := Vector3(0, y, 0)
+	k.tint = Color(base * 0.24, base.a)
+	k.cylinder(0.078, 0.044, Kit.put(0, y, -0.022, 0, 90), mat, 0.001)
+	for side: float in [-1.0, 1.0]:
+		for row in 3:
+			var w := 0.115 - row * 0.025
+			k.box(Vector3(w, 0.010, 0.043), at + Vector3(side * (0.093 + w * 0.5), 0.031 - row * 0.029, 0), mat, 0.001)
+	k.tint = Color(PALE, base.a)
+	for j in 12:
+		var xf := Kit.put(0, y, 0, 0, 0, j * 30.0)
+		k.box(Vector3(0.006, 0.019 if j % 3 == 0 else 0.010, 0.047), xf.translated_local(Vector3.UP * 0.063), mat, 0.0)
+	for angle_: float in [-60.0, 54.0]:
+		var hand := 0.050 if angle_ < 0 else 0.038
+		var xf := Kit.put(0, y, 0, 0, 0, angle_)
+		k.box(Vector3(0.008, hand, 0.048), xf.translated_local(Vector3.UP * hand * 0.5), mat, 0.001)
+	k.cylinder(0.009, 0.053, Kit.put(0, y, -0.0265, 0, 90), mat, 0.001)
+	k.tint = base
 
 
 ## Black plastic with three buttons that nobody can press any more, and a blade.
@@ -196,6 +267,6 @@ static func _small(k: Kit, mat: Material, rng: RandomNumberGenerator) -> void:
 	_bow(k, mat, Vector2(0, THICK + 0.024 - r), Vector2(r, r), 0.024, 22)
 	var y := THICK + 0.024 - 2.0 * r
 	var long := rng.randf_range(0.26, 0.38)
-	k.lathe([[0.012, 0.0], [0.026, 0.004], [0.026, long * 0.82], [0.040, long * 0.86], [0.040, long * 0.92], [0.022, long + 0.01]], Vector3(0, y - long, 0), mat, 0.003, 14)
+	k.lathe([[0, 0], [0.012, 0.0], [0.026, 0.004], [0.026, long * 0.82], [0.040, long * 0.86], [0.040, long * 0.92], [0.022, long + 0.01]], Vector3(0, y - long, 0), mat, 0.003, 14)
 	k.box(Vector3(0.085, 0.030, 0.020), Vector3(0.055, y - long + 0.050, 0), mat, 0.004)
 	k.box(Vector3(0.060, 0.030, 0.020), Vector3(0.045, y - long + 0.105, 0), mat, 0.004)
