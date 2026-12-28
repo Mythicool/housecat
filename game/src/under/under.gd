@@ -147,9 +147,7 @@ func know_parts() -> void:
 		if f.ends_with(".gd"): ids.append(StringName(f.get_basename()))
 	for id in ids:
 		if not only.is_empty() and not only.has(id): continue
-		var read: Array[Resource] = []
-		await aside(func() -> void: read.append(load(PARTS + id + ".gd")))
-		var script := read[0] as GDScript
+		var script := (await read(PARTS + id + ".gd")) as GDScript
 		if script == null or not script.can_instantiate():
 			push_error("The part %s of the Under cannot be read" % id)
 			continue
@@ -245,18 +243,31 @@ func breath() -> void:
 ## One large piece of work beside the game, on another core: await under.aside(func() -> void: mesh = kit.mesh()). For everything that takes more than 5 ms in one go and cannot be cut.
 ## In there only arithmetic and meshes: no node of the tree, no Props, no names of materials (Mats.of keeps lists that the game writes too: ask for the materials before).
 ## Several may run at once. Never call WorkerThreadPool yourself: whoever only waits with await is not there any more when the game ends, and then nobody collects the job.
+## No load() in there either, see read().
 func aside(work: Callable) -> void:
+	var job := WorkerThreadPool.add_task(work, false, "The Under builds")
+	_jobs.append(job)
+	await _until(func() -> bool: return not _jobs.has(job) or WorkerThreadPool.is_task_completed(job))
+	if not _jobs.has(job): return          # the game has ended meanwhile
+	WorkerThreadPool.wait_for_task_completion(job)
+	_jobs.erase(job)
+
+
+## A script or a shader, read on another core with everything that it needs: await under.read("res://src/under/shell.gd"). The engine's own readers do it, because they know how to stop. load() inside a job waits for this core when the file includes others, and whoever closed the window at that moment left a program that never ended (reader.gd).
+func read(path: String) -> Resource:
+	ResourceLoader.load_threaded_request(path)
+	await _until(func() -> bool: return ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS)
+	return ResourceLoader.load_threaded_get(path)
+
+
+## Waits for another core, picture by picture, and keeps the books for the builder that asked.
+func _until(is_done: Callable) -> void:
 	_account()
 	if not inside: things.put_away()          # the wait lasts many ticks, and the floors of this place are switched off meanwhile: a jar would fall through its shelf
 	var start := Time.get_ticks_usec()
 	var frame := Engine.get_process_frames()
 	if World.is_test: doing = _where()
-	var job := WorkerThreadPool.add_task(work, false, "The Under builds")
-	_jobs.append(job)
-	while _jobs.has(job) and not WorkerThreadPool.is_task_completed(job): await get_tree().process_frame
-	if not _jobs.has(job): return          # the game has ended meanwhile
-	WorkerThreadPool.wait_for_task_completion(job)
-	_jobs.erase(job)
+	while not is_done.call(): await get_tree().process_frame
 	doing = ""
 	_since = Time.get_ticks_usec()
 	if _now_builds != &"":
@@ -278,8 +289,7 @@ func _extra(file: String, under: Node) -> Node:
 
 ## The same while somebody plays: another core reads the script and all scripts that it needs. For the shell that takes half a second, and the picture stood still for as long.
 func _read_extra(file: String, under: Node) -> Node:
-	var read: Array[Resource] = []
-	await aside(func() -> void: read.append(load("res://src/under/%s.gd" % file)))
+	var _held := await read("res://src/under/%s.gd" % file)
 	return _extra(file, under)
 
 

@@ -1,14 +1,14 @@
 extends "res://tests/under_bench.gd"
 ## What must never cost the player a life or a page of it (docs/under/REVIEW.md: life1 to life5, home1).
 ## --auto=t_under_safe --mods=core,gen,house,props,cat,human,sim,ui,goat --ui --mind --only=door,pictures,mouth,diary
-## Two parts stand alone, because they close the game, and the run has to end by itself with exit 0:
-## --only=closing while the hall is being built, --only=leaving right after a visit, while a job on another core still goes on (exit1)
+## Four parts stand alone, because they close the game, and the run has to end by itself with exit 0 (tools/under/ends.sh runs all of them):
+## --only=reading while the shaders are read (exit2), --only=translating while the job prepares them, --only=closing while the hall is being built, --only=leaving right after a visit, while a job on another core still goes on (exit1)
 
 const Start := preload("res://src/under/start.gd")
 
 
 func go() -> void:
-	if World.arg("only") in ["closing", "leaving"]:
+	if World.arg("only") in ["reading", "translating", "closing", "leaving"]:
 		await call("_" + World.arg("only"))
 		return
 	if wants(&"door"): _door()
@@ -109,7 +109,35 @@ func _closing() -> void:
 		same = under._jobs.duplicate()
 		if n >= 14 or under.is_built: break
 	expect(n >= 14, "the builder on the other core is in the middle of its work")
-	print("RESULT ok, the game closes now. A run that does not end by itself has failed.")
+	_close()
+
+
+## The window is closed while the shaders of the place are read. A job of ours called load() once. That waits for the main core, which waited for the job, and the program stayed for ever.
+func _reading() -> void:
+	await load_place()
+	under.build()
+	var n := 0
+	for i in 6000:
+		await get_tree().process_frame
+		if under._now_builds == &"shaders": n += 1
+		if n >= 2: break
+	expect(n >= 2 and not under.Reader._is_done, "the shaders are being read")
+	_close()
+
+
+## The same a moment later: everything is read, and the job prepares it for the card.
+func _translating() -> void:
+	await load_place()
+	under.build()
+	for i in 6000:
+		if under.Reader._job >= 0: break
+		await get_tree().process_frame
+	expect(under.Reader._job >= 0 and not under.Reader._is_done, "the job works on the shaders")
+	_close()
+
+
+func _close() -> void:
+	print("RESULT ok, the game closes now. A run that does not end by itself with exit 0 has failed.")
 	get_tree().quit()
 	await wait(3)
 
@@ -127,6 +155,4 @@ func _leaving() -> void:
 	await under.enter(&"test")
 	await under.leave(&"test")
 	print("  jobs that still go on: ", under._jobs.size())
-	print("RESULT ok, the game closes now. A run that does not end by itself with exit 0 has failed.")
-	get_tree().quit()
-	await wait(3)
+	_close()

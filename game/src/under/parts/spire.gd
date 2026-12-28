@@ -37,7 +37,7 @@ func build(under: Node3D) -> void:
 
 ## The files are read beside the game. Read in one go they would stop the living room for a tenth of a second.
 func _read(under: Node3D) -> void:
-	for f in FILES: await under.call(&"aside", func() -> void: _files.append(load(DIR % f)))
+	for f in FILES: _files.append(await under.call(&"read", DIR % f))
 
 
 func _add(zone: Node3D, title: String, file: String) -> Node3D:

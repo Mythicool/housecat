@@ -13,6 +13,25 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: every job of The Under goes through `Under.aside()`. It keeps a list, several jobs may run at once, and `_exit_tree` collects all of them. `feet.gd` draws the shade that way, and right after the build instead of at the first visit. The heap of lost things had its own list and could have waited for ever at the end, because its job asks the card for points: it uses `aside()` too.
 - **Proof**: the line above without the repair: exit 139. With it: five clean ends in a row, exit 0. `t_under_regression --ui --mind`: exit 0. New check `t_under_safe --only=leaving`: it leaves right after the build, while the job still runs, and has to end with exit 0.
 
+## exit2 · Whoever closed the window while the shaders of the place were read left a program that never ended. · DONE 28 December
+
+`src/under/reader.gd` · found 28 December, made on the same morning by the repair of the stops · cause proven, repaired
+
+- **Steps**: `bash tools/under/ends.sh check first reading`. The export showed it first: its check of all scripts never ended, so no new program could be built.
+- **Happened**: the window was gone and the program stayed in memory, exit 124 when the time was up. At the start of the program this lasted for about the first ten seconds.
+- **Cause**: the job on another core called `load()` for each shader. When a file includes others, `load()` outside the main core puts a call into the list of the main core and waits until it was made (`ResourceLoader::_load_complete_inner` in the engine). At the end of the program the main core waited for the job, so each waited for the other.
+- **Repair**: the engine's own readers read the files (`ResourceLoader.load_threaded_request`), and the job begins when all are in memory. The scripts of the parts, of the shell and of the spire are read the same way: `await under.read(path)`. When the program ends, the job stops after the shader that it has in its hands. The textures of the place are collected even when the program ends before the module `gen` has begun.
+- **Proof**: `tools/under/ends.sh` closes the program at six moments. Six times exit 0. With the code before, `check` and `reading` end with exit 124.
+
+## exit3 · Whoever closes the window while the kitchen, the hall or the office is being built leaves a program that never ends. · OPEN, a fault of the old game
+
+`src/house/rooms/kitchen.gd:28`, `src/house/rooms/hall.gd:28`, `src/house/rooms/office.gd:27` · found 28 December · cause proven in the kitchen, the other two have the same lines · not repaired, because these files do not belong to The Under
+
+- **Steps**: `BLIND=1 KEEP=1 TAG=x bash tools/gd.sh 24 --audio-driver Dummy --quit-after 60 -- --auto=t_boot --mods=core,gen,house,props,cat`. This is the game without The Under.
+- **Happens**: exit 124. A list of all jobs showed one that nobody had collected: the group job "kitchen".
+- **Cause**: as in `exit1`. The room starts its job and waits with `await` for the next picture. The game ends in between, and nobody collects the job.
+- **Repair, not tested**: keep the number of the job in a static variable, and collect it with `WorkerThreadPool.wait_for_group_task_completion()` in a new `_exit_tree()` of `House`.
+
 ## life1 · Closing the program soon after the title appears can freeze it for good, because the main thread and the builder of the hall wait for each other. · DONE 27 December
 
 `src/under/under.gd:89` · loses progress or breaks the game · confirmed, replayed

@@ -31,8 +31,10 @@ func _ready() -> void:
 			Cfg._ready()
 			Cfg.changed.emit("audio/master")
 	_calm_the_card()
-	Reader.begin()
-	tree_exiting.connect(Reader.end)
+	if _wants_the_place():
+		Reader.begin(self)
+		tree_exiting.connect(Reader.end)
+		tree_exited.connect(func() -> void: TexBaker.close())          # the module gen collects its texture jobs only after its first step. Whoever closes the window before that would leave ours behind, and the program did not end
 	World.booted.connect(_with_the_under, CONNECT_ONE_SHOT)
 	await super()
 
@@ -150,7 +152,11 @@ static func _import_file(original: String, folder: DirAccess, name_: String) -> 
 	return false
 
 
-func _with_the_under() -> void:
+static func _wants_the_place() -> bool:
 	var wanted := World.arg("mods")
-	if wanted != "" and not wanted.split(",").has("under"): return
+	return wanted == "" or wanted.split(",").has("under")
+
+
+func _with_the_under() -> void:
+	if not _wants_the_place(): return
 	for s: Dictionary in Boot.steps(): s.run.call()
