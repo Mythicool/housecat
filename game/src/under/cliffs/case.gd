@@ -36,12 +36,17 @@ static func stairs(shelf: int) -> float: return 1.0 if posmod(shelf, 2) == 1 els
 
 static func build(zone: Node3D, under: Node3D) -> void:
 	for n: Array in [["wood", "walnut", Color(0.92, 0.84, 0.78), 2.6, {"dust": 0.45, "worn": 0.7, "grime": 0.6}], ["cloth", "linen", Color(1.0, 1.0, 1.0), 1.6, {"dust": 0.38, "worn": 0.9, "grime": 0.6}],
-			["pages", "paper", Color(0.86, 0.78, 0.60), 2.0, {"dust": 0.6, "worn": 0.1, "grime": 0.7}], ["gold", "brass", Color(0.95, 0.92, 0.85), 2.0, {"dust": 0.4, "worn": 0.6, "grime": 0.6}],
 			["satin", "velvet", Color(0.40, 0.035, 0.05), 0.5, {"dust": 0.30, "worn": 0.0, "grime": 0.35}], ["key", "brass", Color(0.80, 0.80, 0.82), 2.0, {"dust": 0.45, "worn": 0.9, "grime": 0.8}],
 			["shade", "gloss", Color(0.09, 0.08, 0.07), 2.0, {"dust": 0.5, "worn": 0.4, "grime": 0.5}]]:
 		_mats[n[0]] = Giant.old(n[1], n[2], n[3], n[4])
 		await under.call(&"breath")
 	_mats["enamel"] = Mats.plain(Color(0.95, 0.92, 0.84), 0.5)
+	var binding := ShaderMaterial.new()
+	binding.shader = preload("res://src/under/cliffs/binding.gdshader")
+	_mats["binding"] = Close.of(binding, {"dust": 0.32, "worn": 0.75, "grime": 0.52})
+	var contacts := ShaderMaterial.new()
+	contacts.shader = preload("res://src/under/cliffs/book_feet.gdshader")
+	_mats["contacts"] = contacts
 	_solids.clear()
 	Work.show(zone, "Case", await Work.mesh(under, func(k: Kit) -> void:
 		_boards(k)
@@ -109,30 +114,51 @@ static func _walls(k: Kit) -> void:
 # --- books ---
 
 ## Lies flat: size x along the pages to the back, y thick, z wide. Its spine looks north or south, or to the hall when it stands.
-static func book(k: Kit, size: Vector3, at: Transform3D, color: Color, rng: RandomNumberGenerator) -> void:
+static func book(k: Kit, size: Vector3, at: Transform3D, color: Color, rng: RandomNumberGenerator, series := -1, volume := 0, cover := -1) -> void:
 	var t := k.tint
 	var c := clampf(size.y * 0.09, 0.012, 0.035)
-	k.tint = Color.WHITE
-	k.box(Vector3(size.x - c * 3.0, size.y - c * 2.0, size.z - c * 3.0), at * Transform3D(Basis.IDENTITY, Vector3(c * 1.5, 0, 0)), _mats.pages, 0.004)
+	# Keep the same two draws per book so the gaps and every leaning volume stay put.
+	var title := int(rng.randf() * 8.0) % 8
+	if series >= 0: title = series
+	var paper := lerpf(0.78, 0.98, rng.randf())
+	var grain := k.grain
+	var shift := k.shift
+	k.grain = 0
+	k.shift = false
+	k.tint = Color(paper, paper * 0.91, paper * 0.73, 1.0)
+	k.box(Vector3(size.x - c * 3.0, size.y - c * 2.0, size.z - c * 3.0), at, _mats.binding, 0.004)
+	for s: float in [-1.0, 1.0]:
+		var stamp := s > 0.0 and cover >= 0
+		k.tint = Color(color, (128 + cover * 8 + title) / 255.0) if stamp else color
+		k.box(Vector3(size.x, c, size.z), at * Kit.put(0, s * (size.y - c) * 0.5, 0), _mats.binding if stamp else _mats.cloth, c * 0.4)
+	# A continuous curved face for the gold tooling. Fold the cloth back over both ends.
+	var back := -0.5 * size.x
+	var arc := func(v: float) -> float: return back + 0.5 * c - 0.13 * size.y * sin(v * PI)
+	k.tint = Color(color, (title + 8 * volume) / 255.0)
+	k.sheet(1, 10, func(u: float, v: float) -> Vector3:
+		return Vector3(arc.call(v), 0.5 * (size.y - 0.002) * cos(v * PI), (u - 0.5) * (size.z - 0.004)), at, _mats.binding)
 	k.tint = color
-	for s: float in [-1.0, 1.0]: k.box(Vector3(size.x, c, size.z), at * Transform3D(Basis.IDENTITY, Vector3(0, s * (size.y - c) * 0.5, 0)), _mats.cloth, c * 0.4)
-	# the back is a little round
-	var p := []
-	for i in 9:
-		var a := lerpf(-PI * 0.5, PI * 0.5, i / 8.0)
-		p.append(Vector2(-size.x * 0.5 - cos(a) * size.y * 0.13 + 0.01, sin(a) * size.y * 0.5))
-	p.append(Vector2(-size.x * 0.5 + c * 1.6, size.y * 0.5))
-	p.append(Vector2(-size.x * 0.5 + c * 1.6, -size.y * 0.5))
-	k.extrude(p, size.z, at, _mats.cloth, 0.006)
-	k.tint = Color.WHITE
-	var x := -size.x * 0.5 - size.y * 0.13
-	for u: float in ([0.36, 0.27, -0.36] if rng.randf() < 0.6 else [0.40, 0.38, -0.38, -0.40]):
-		k.tube([Vector3(x + size.y * 0.055, -size.y * 0.36, size.z * u), Vector3(x + 0.004, -size.y * 0.16, size.z * u), Vector3(x + 0.001, 0, size.z * u), Vector3(x + 0.004, size.y * 0.16, size.z * u), Vector3(x + size.y * 0.055, size.y * 0.36, size.z * u)], 0.008, at, _mats.gold, true, 0, 5)
-	if rng.randf() < 0.7:          # a label of darker leather, with a line of gold
-		k.tint = color * 0.45
-		k.box(Vector3(0.02, size.y * 0.46, size.z * 0.17), at * Transform3D(Basis.IDENTITY, Vector3(x + 0.006, 0, size.z * 0.12)), _mats.cloth, 0.004)
-		k.tint = Color.WHITE
-		for u: float in [0.085, 0.120, 0.155]: k.rod(at * Vector3(x - 0.006, -size.y * (0.17 if u == 0.12 else 0.10), size.z * u), at * Vector3(x - 0.006, size.y * (0.17 if u == 0.12 else 0.10), size.z * u), 0.005, _mats.gold, 0)
+	for s: float in [-1.0, 1.0]:
+		k.sheet(1, 10, func(u: float, v: float) -> Vector3:
+			return Vector3(lerpf(arc.call(v), back + c * 1.65, u if s > 0.0 else 1.0 - u), 0.5 * (size.y - 0.002) * cos(v * PI), s * (size.z * 0.5 - 0.002)), at, _mats.cloth, Vector2(c * 3.0, size.y))
+	k.grain = grain
+	k.shift = shift
+	k.tint = t
+
+
+## All the books share one surface of soft shade on the walnut. Clip
+## the protruding books to the edge of the shelf at its first bevel.
+static func _foot(k: Kit, centre: Vector3, depth: float, width: float) -> void:
+	var half := Vector2(depth, width) * 0.5
+	var extent := half + Vector2(0.18, 0.18)
+	var x := maxf(centre.x - extent.x, FRONT + 0.032)
+	var far := centre.x + extent.x
+	var y := centre.y + 0.002
+	var t := k.tint
+	k.tint = Color(half.x * 0.5, half.y * 0.5, 0.0)
+	k.quad(Vector3(x, y, centre.z - extent.y), Vector3(far, y, centre.z - extent.y),
+		Vector3(far, y, centre.z + extent.y), Vector3(x, y, centre.z + extent.y),
+		_mats.contacts, Vector2(x - centre.x, -extent.y))
 	k.tint = t
 
 
@@ -151,6 +177,7 @@ static func _rows(k: Kit) -> void:
 			var color := CLOTH[rng.randi() % CLOTH.size()]
 			var set_ := rng.randf() < 0.4          # volumes of one work
 			var high := room * rng.randf_range(0.72, 0.93)
+			var volume := 0
 			while true:
 				var t := 0.34 if set_ else rng.randf_range(0.20, 0.52)
 				if z + t > stop: break
@@ -159,7 +186,10 @@ static func _rows(k: Kit) -> void:
 				var c := color if set_ else CLOTH[rng.randi() % CLOTH.size()]
 				# x of the book is its depth, y its thickness (along z of the world), z its height
 				var up := Basis(Vector3.RIGHT, Vector3.BACK, Vector3.DOWN)
-				book(k, Vector3(deep, t, h), Transform3D(up, Vector3(ROW + deep * 0.5 + rng.randf_range(0.02, 0.22), y + h * 0.5 + 0.002, z + t * 0.5)), c * rng.randf_range(0.85, 1.1), rng)
+				if set_: volume += 1
+				var base := Vector3(ROW + deep * 0.5 + rng.randf_range(0.02, 0.22), y, z + t * 0.5)
+				book(k, Vector3(deep, t, h), Transform3D(up, base + Vector3.UP * (h * 0.5 + 0.002)), c * rng.randf_range(0.85, 1.1), rng, CLOTH.find(c) if set_ else -1, volume)
+				if i >= 0: _foot(k, base, deep + 0.13 * t, t)
 				least = minf(least, h)
 				z += t + 0.012
 			if z > from + 0.3:
@@ -170,6 +200,7 @@ static func _rows(k: Kit) -> void:
 					var turn := Basis(Vector3.RIGHT, a) * Basis(Vector3.RIGHT, Vector3.BACK, Vector3.DOWN)
 					var at := Vector3(ROW + h * 0.34 + 0.1, y + h * 0.5 * cos(a) + 0.13 * sin(a) + 0.01, z + 0.15 + h * 0.5 * sin(a))
 					book(k, Vector3(h * 0.68, 0.26, h), Transform3D(turn, at), CLOTH[rng.randi() % CLOTH.size()], rng)
+					if i >= 0: _foot(k, Vector3(at.x, y, z + 0.15 + 0.13 * cos(a)), h * 0.68, 0.11)
 					_solid(Vector3(h * 0.68, 0.26, h), Transform3D(turn, at), &"paper", 0.8)
 					z += h * sin(a) + 0.45
 			z = maxf(z, stop) + rng.randf_range(0.1, 0.5)
@@ -189,7 +220,7 @@ static func _stairs(k: Kit) -> void:
 			var t := all / n
 			var size := Vector3(1.75 - j * 0.12, t, 1.95 - j * 0.16)
 			var x := Transform3D(Basis(Vector3.UP, rng.randf_range(-0.10, 0.10) + (PI if j % 2 else 0.0)), at + Vector3(rng.randf_range(-0.05, 0.05), t * (j + 0.5), rng.randf_range(-0.05, 0.05)))
-			book(k, size, x, CLOTH[(i + 1 + j * 3) % CLOTH.size()], rng)
+			book(k, size, x, CLOTH[(i + 1 + j * 3) % CLOTH.size()], rng, -1, 0, j)
 			_solid(size, x, &"paper", 0.5)
 		# a thin one leans against the stack as a ramp, its upper end one small step below the top
 		var h := all - 0.12
@@ -209,7 +240,8 @@ static func _pulled(k: Kit) -> void:
 	for i in BOARDS.size():
 		var b: Array = BOARDS[i]
 		var at := Transform3D(Basis.IDENTITY, Vector3(float(b[2]) + BOARD.x * 0.5, TOPS[b[0]] + BOARD.y * 0.5, b[1]))
-		book(k, BOARD, at, CLOTH[(i * 3 + 2) % CLOTH.size()] * 1.1, rng)
+		book(k, BOARD, at, CLOTH[(i * 3 + 2) % CLOTH.size()] * 1.1, rng, i % 8, 0, 3)
+		_foot(k, at.origin - Vector3.UP * BOARD.y * 0.5, BOARD.x, BOARD.z)
 		_solid(BOARD, at, &"paper", 0.3)
 
 

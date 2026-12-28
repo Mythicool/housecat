@@ -1,6 +1,7 @@
 extends RefCounted
 ## How the scale looks: turned and polished brass that has stood in a cellar, on a walnut foot. A dial with engraved numbers, two dishes that thousands of weights have scratched, chains, and green where two parts meet.
 
+const Letters := preload("res://src/under/spire/letters.gd")
 const Giant := preload("res://src/under/giant.gd")
 const Work := preload("res://src/under/shell_work.gd")
 
@@ -45,13 +46,61 @@ static func _foot(k: Kit) -> void:
 	k.box(Vector3(2.3, 0.26, 3.0), Vector3(X, FLOOR + 0.21, 0), wood, 0.05)
 	k.box(Vector3(2.12, 0.06, 2.82), Vector3(X, FLOOR + 0.35, 0), wood, 0.028)
 	k.box(Vector3(1.7, 0.14, 2.3), Vector3(X, FLOOR + 0.43, 0), wood, 0.05)
-	# a drawer for the small weights, with a knob
-	k.box(Vector3(0.03, 0.17, 1.3), Vector3(X - 1.155, FLOOR + 0.215, 0), wood, 0.012)
-	k.lathe([[0, 0], [0.022, 0], [0.018, 0.04], [0.045, 0.075], [0.040, 0.10], [0, 0.11]], Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3(X - 1.17, FLOOR + 0.215, 0)), _mats.brass)
+	_drawer(k)
 	for x: float in [-0.98, 0.98]:
 		for z: float in [-1.32, 1.32]:
 			k.lathe([[0, 0], [0.13, 0], [0.16, 0.03], [0.15, 0.07], [0.10, 0.10], [0, 0.10]], Vector3(X + x, FLOOR, z), _mats.brass)
 			k.lathe([[0, 0.0], [0.055, 0.0], [0.045, 0.018], [0, 0.024]], Vector3(X + x, FLOOR + 0.38, z), _mats.brass)          # the screw
+
+
+## The weights drawer faces the hall. In this frame +z points out along
+## the pull and zero is the face of the walnut, just proud of the plinth.
+static func _drawer(k: Kit) -> void:
+	var save := k.frame
+	var tint := k.tint
+	k.frame = save * Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3(X - 1.17, FLOOR + 0.215, 0))
+	var brass: Material = _mats.brass
+	k.box(Vector3(1.324, 0.185, 0.013), Vector3(0, 0, -0.016), _mats.ink, 0.006)
+	k.box(Vector3(1.30, 0.166, 0.025), Vector3(0, 0, -0.0125), _mats.wood, 0.010)
+	# Paired stringing stops in a little diamond in the brass.
+	for s: float in [-1.0, 1.0]:
+		k.tint = tint * Color(0.73, 0.50, 0.35)
+		k.box(Vector3(1.23, 0.009, 0.003), Vector3(0, s * 0.058, 0), _mats.wood, 0.0)
+		k.box(Vector3(0.009, 0.116, 0.003), Vector3(s * 0.609, 0, 0), _mats.wood, 0.0)
+		k.tint = tint
+		k.box(Vector3(1.216, 0.003, 0.002), Vector3(0, s * 0.058, 0.0018), brass, 0.0)
+		k.box(Vector3(0.003, 0.119, 0.002), Vector3(s * 0.609, 0, 0.0018), brass, 0.0)
+		k.box(Vector3(0.334, 0.003, 0.002), Vector3(s * 0.343, 0, 0.0008), brass, 0.0)
+		k.extrude([Vector2(-0.046, 0), Vector2(0, 0.021), Vector2(0.046, 0), Vector2(0, -0.021)],
+			0.003, Kit.put(s * 0.538, 0, 0.001), brass, 0.0)
+		k.box(Vector3(0.012, 0.012, 0.002), Kit.put(s * 0.538, 0, 0.003, 0, 0, 45), _mats.wood, 0.0)
+	# The backplate is cut from one piece. The screws hold its narrower ears.
+	var outline := [Vector2(-0.158, 0), Vector2(-0.126, 0.026), Vector2(-0.076, 0.026),
+		Vector2(-0.048, 0.049), Vector2(0, 0.058), Vector2(0.048, 0.049),
+		Vector2(0.076, 0.026), Vector2(0.126, 0.026), Vector2(0.158, 0)]
+	for i in range(outline.size() - 2, 0, -1):
+		outline.append(Vector2(outline[i].x, -outline[i].y))
+	k.extrude(outline, 0.009, Kit.put(0, 0, 0.004), brass, 0.002)
+	for s: float in [-1.0, 1.0]:
+		k.lathe([[0.014, 0.008], [0.014, 0.011], [0.010, 0.014], [0, 0.014]], Kit.put(s * 0.108, 0, 0, 0, 90), _mats.iron, 0.0, 16)
+		k.box(Vector3(0.021, 0.003, 0.002), Kit.put(s * 0.108, 0, 0.014, 0, 0, 16 - 37 * s), _mats.ink, 0.0)
+	var axis := Kit.put(0, 0, 0, 0, 90)
+	k.lathe([[0.046, 0.008], [0.046, 0.012], [0.040, 0.016], [0.031, 0.016],
+		[0.030, 0.021], [0.021, 0.026], [0.017, 0.041], [0.018, 0.052],
+		[0.025, 0.058], [0.041, 0.065], [0.047, 0.073], [0.047, 0.090],
+		[0.042, 0.096], [0.033, 0.098], [0.030, 0.096], [0, 0.096]], axis, brass, 0.0008, 32)
+	# Reeding on the grip, a blue enamel button set inside the rolled lip.
+	for i in 28:
+		var a := i * TAU / 28.0
+		k.box(Vector3(0.0035, 0.003, 0.016), Kit.put(0.047 * cos(a), 0.047 * sin(a), 0.0815, 0, 0, rad_to_deg(a)), brass, 0.0)
+	k.lathe([[0.029, 0.095], [0.028, 0.099], [0.020, 0.104], [0.010, 0.107], [0, 0.108]], axis, _mats.blue, 0.0, 32)
+	# The maker's paw is set into the convex button. The two outer toes
+	# sit further down the curve, splayed to follow its edge.
+	k.sphere(Vector3(0.010, 0.007, 0.002), Vector3(0, -0.006, 0.1072), brass, 14)
+	for s: float in [-1.0, 1.0]:
+		k.sphere(Vector3(0.0035, 0.005, 0.002), Kit.put(s * 0.0047, 0.009, 0.1068, 0, 0, -s * 9), brass, 10)
+		k.sphere(Vector3(0.003, 0.0043, 0.002), Kit.put(s * 0.0124, 0.004, 0.106, 0, 0, -s * 28), brass, 10)
+	k.frame = save
 
 
 static func _column(k: Kit) -> void:
@@ -94,16 +143,43 @@ static func _dial(k: Kit) -> void:
 	k.lathe([[0, 0.028], [0.708, 0.028], [0.705, 0.044], [0, 0.044]], face, _mats.enamel, 0.0, 72)
 	_ring(k, DIAL + Vector3(-0.044, 0, 0), 0.712, 0.012, Basis(Vector3.BACK, PI * 0.5))
 	var x := DIAL.x - 0.046
+	# A printed rule follows the bezel. The shorter arc follows the
+	# sweep of the pointer, whose pivot is below the centre of the dial.
+	k.lathe([[0.672, 0.046], [0.665, 0.046]], face, _mats.ink, 0.0, 88)
+	k.lathe([[0.651, 0.046], [0.648, 0.046]], face, _mats.ink, 0.0, 88)
+	var centre := Vector3(x, DIAL.y - 0.12, 0)
+	var arc := []
+	for i in range(-24, 25):
+		var a := i * (0.82 / 24.0)
+		arc.append(centre + Vector3(0, cos(a), sin(a)) * 0.72)
+	k.tube(arc, 0.004, Kit.HERE, _mats.ink, false, 0, 5)
 	for i in range(-20, 21):
 		var a := i / 20.0 * 0.82
-		var long := 0.12 if i % 10 == 0 else (0.08 if i % 5 == 0 else 0.045)
+		var long := 0.096 if i % 10 == 0 else (0.070 if i % 5 == 0 else 0.036)
 		var up := Vector3(0, cos(a), sin(a))
-		k.rod(Vector3(x, DIAL.y - 0.12, 0) + up * (0.72 - long), Vector3(x, DIAL.y - 0.12, 0) + up * 0.72, 0.0065 if i % 5 == 0 else 0.0035, _mats.ink, 0)
-	for n: Array in [["20", -20], ["10", -10], ["0", 0], ["10", 10], ["20", 20]]:
-		var a: float = n[1] / 20.0 * 0.82
-		number(k, n[0], Vector3(x, DIAL.y - 0.12, 0) + Vector3(0, cos(a), sin(a)) * 0.50, 0.115, _mats.ink)
-	number(k, "120", Vector3(x, DIAL.y - 0.42, 0), 0.07, _mats.ink)
+		var width := 0.007 if i % 5 == 0 else 0.0035
+		k.tube([centre + up * (0.72 - long), centre + up * 0.72], width, Kit.HERE, _mats.ink, false, 0, 6)
+	for i in range(-2, 3):
+		var a := i * 0.41
+		number(k, str(absi(i) * 10), centre + Vector3(0, cos(a), sin(a)) * 0.509, 0.090, _mats.ink)
+	_dial_plate(k, x)
 	k.lathe([[0, 0], [0.05, 0], [0.045, 0.05], [0, 0.06]], Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3(x, DIAL.y - 0.12, 0)), _mats.brass)
+
+
+## Two screw heads secure the enamel. The mark is low enough to stay
+## clear of the counterweight at either stop of the beam.
+static func _dial_plate(k: Kit, x: float) -> void:
+	var save := k.frame
+	k.frame = save * Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3(x, DIAL.y, 0))
+	for side: float in [-1.0, 1.0]:
+		var seat := Kit.put(side * 0.55, -0.081, 0, 0, 90)
+		k.lathe([[0.036, -0.003], [0.036, 0.003], [0.030, 0.011], [0.0, 0.013]], seat, _mats.brass, 0.001, 20)
+		k.box(Vector3(0.050, 0.009, 0.004), Kit.put(side * 0.55, -0.081, 0.013, 0, 0, 15 + side * 47), _mats.iron, 0.0)
+		k.box(Vector3(0.096, 0.005, 0.002), Vector3(side * 0.242, -0.479, 0), _mats.ink, 0.0)
+		k.box(Vector3(0.017, 0.017, 0.002), Kit.put(side * 0.177, -0.479, 0, 0, 0, 45), _mats.ink, 0.0)
+	Letters.stamp(k, "FELIS", 0.069, _mats.ink, Kit.put(0, -0.37, 0), 0.12)
+	Letters.stamp(k, "NO. 120", 0.043, _mats.ink, Kit.put(0, -0.479, 0), 0.13)
+	k.frame = save
 
 
 ## Cut into the metal by hand, readable from the west. at: its middle.
@@ -173,10 +249,34 @@ static func pan(parent: Node3D, under: Node3D) -> void:
 		k.lathe([[0, -0.45], [0.09, -0.45], [0.11, -0.41], [0.07, -0.37], [0.055, -0.30], [0.055, -0.20], [0.09, -0.17], [0.09, -0.15], [0.14, -0.11], [0.26, -0.075], [0.30, -0.060], [0, -0.055]], Kit.HERE, _mats.brass, 0.003, 40)
 		_ring(k, Vector3(0, -0.062, 0), 0.305, 0.018, Basis.IDENTITY)
 		_ring(k, Vector3(0, -0.165, 0), 0.090, 0.012, Basis.IDENTITY)
-		for i in 5:          # it was mended once
-			var a := 2.1 + i * 0.16
-			k.sphere(Vector3(0.016, 0.010, 0.016), Vector3(cos(a) * 0.68, 0.004, sin(a) * 0.68), _mats.brass, 10)
+		_pan_fittings(k)
 		_age(k)))
+
+
+## A retaining nut on the stem, fine turning marks and a crescent of
+## darker metal behind the five rivets visible from inside the pan.
+static func _pan_fittings(k: Kit) -> void:
+	var saved := k.tint
+	var brass: Material = _mats.brass
+	k.lathe([[0.054, -0.260], [0.075, -0.254], [0.075, -0.205], [0.056, -0.199]], Kit.HERE, brass, 0.001, 6)
+	k.tint = saved * Color(0.47, 0.36, 0.28)
+	k.lathe([[0.054, -0.205], [0.081, -0.203], [0.081, -0.195], [0.055, -0.194]], Kit.HERE, brass, 0.0, 32)
+	k.tint = saved * Color(0.94, 0.89, 0.85)
+	for r: float in [0.385, 0.398, 0.562]:
+		var h := -0.060 + (r - 0.45) * (0.024 if r < 0.45 else 0.060)
+		k.lathe([[r - 0.002, h + 0.0003], [r, h - 0.0012], [r + 0.002, h + 0.0003]], Kit.HERE, _mats.dish, 0.0, 96)
+	k.tint = saved * Color(0.91, 0.76, 0.61)
+	k.sheet(20, 6, func(u: float, v: float) -> Vector3:
+		var a := 2.42 + (u - 0.5) * (0.84 - 0.08 * pow(absf(2.0 * v - 1.0), 4.0))
+		var r := 0.62 + 0.12 * v
+		var h := -0.045 + (r - 0.70) * (0.06 if r < 0.70 else 0.35)
+		return Vector3(cos(a) * r, h - 0.010, sin(a) * r), Kit.HERE, brass, Vector2(0.57, 0.12), 0.013)
+	k.tint = saved
+	for i in 5:
+		var a := 2.1 + i * 0.16
+		var at := Vector3(cos(a) * 0.68, 0, sin(a) * 0.68)
+		k.sphere(Vector3(0.016, 0.010, 0.016), at + Vector3.UP * 0.004, brass, 10)
+		k.lathe([[0, -0.068], [0.010, -0.067], [0.017, -0.062], [0.018, -0.055]], at, brass, 0.0, 14)
 
 
 static func needle(parent: Node3D, under: Node3D) -> Node3D:
@@ -184,8 +284,14 @@ static func needle(parent: Node3D, under: Node3D) -> Node3D:
 	n.position = Vector3(DIAL.x - 0.075, DIAL.y - 0.12, 0)
 	parent.add_child(n)
 	Work.show(n, "Needle", await Work.mesh(under, func(k: Kit) -> void:
-		k.extrude([Vector2(-0.028, -0.16), Vector2(0.028, -0.16), Vector2(0.018, 0.02), Vector2(0.0, 0.70), Vector2(-0.018, 0.02)], 0.012, Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3.ZERO), _mats.blue, 0.002)
-		k.lathe([[0, -0.01], [0.055, -0.01], [0.055, 0.012], [0.03, 0.02], [0, 0.02]], Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3.ZERO), _mats.brass)))
+		var front := Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3.ZERO)
+		k.extrude([Vector2(-0.020, -0.128), Vector2(0.020, -0.128), Vector2(0.014, 0.14),
+			Vector2(0.004, 0.699), Vector2(-0.004, 0.699), Vector2(-0.014, 0.14)], 0.012, front, _mats.blue, 0.001)
+		var facing := Basis(Vector3.BACK, PI * 0.5)
+		k.lathe([[0.041, -0.008], [0.041, 0.008], [0.023, 0.008], [0.023, -0.008], [0.041, -0.008]],
+			Transform3D(facing, Vector3(0, -0.144, 0)), _mats.blue, 0.002, 24)
+		k.lathe([[0.063, -0.010], [0.063, 0.009], [0.051, 0.015], [0.044, 0.008]],
+			Transform3D(facing, Vector3.ZERO), _mats.brass, 0.001, 28)))
 	return n
 
 

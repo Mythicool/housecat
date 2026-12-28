@@ -14,21 +14,21 @@ func go() -> void:
 	Bus.trick.connect(func(id: StringName, w: String, _p: int, _at: Vector3) -> void:
 		tricks.append(id)
 		words.append(w))
-	await there([&"cliffs"])
+	await there([&"cliffs", &"spire"] if World.arg("only").contains("china") else [&"cliffs"])
 	scale_ = under.part(&"cliffs").scale_
 	pieces = under.part(&"cliffs").pieces
-	if wants(&"light"): await _light()
-	if wants(&"heavy"): await _heavy()
-	if wants(&"flat"): await _flat()
-	if wants(&"push"): await _push()
-	if wants(&"laugh"): await _laugh()
-	if wants(&"north"): await _many(0)
-	if wants(&"south"): await _many(1)
-	if wants(&"small"): await _small()
-	if wants(&"ribbon"): await _ribbon()
-	if wants(&"cliffs"): await _cliffs()
-	if wants(&"return"): await _return()
-	if wants(&"hand"): await _hand()
+	var many := 0
+	for part: Array in [[&"light", _light], [&"heavy", _heavy], [&"flat", _flat], [&"push", _push], [&"laugh", _laugh], [&"north", _many.bind(0)], [&"south", _many.bind(1)],
+			[&"small", _small], [&"ribbon", _ribbon], [&"cliffs", _cliffs], [&"return", _return], [&"hand", _hand]]:
+		if not wants(part[0]): continue
+		if many > 0:          # a visit of its own: the part before leaves things where it threw them
+			await home()
+			await there()
+		many += 1
+		await (part[1] as Callable).call()
+	if World.arg("only").contains("fittings"): await _fittings()
+	if World.arg("only").contains("glass"): await _glass()
+	if World.arg("only").contains("china"): await _china()
 	if World.arg("only").contains("film"): await _film()
 	if World.arg("only").contains("cost"): await _cost()
 
@@ -86,11 +86,22 @@ func _weights(list: Array, least: float) -> void:
 func _flat() -> void:
 	var cat := World.cat as Cat
 	cat.teleport(scale_.spot(0) + Vector3.UP * 0.02, 0.0)
-	await wait(50)
-	drop(&"vase", 2.2, 0, 8.0)
-	await wait(110)
+	for i in 50: await get_tree().physics_frame
+	expect(cat.mode == Cat.Mode.GROUND, "the cat is standing before the vase drops")
+	var hits := []
+	scale_.landed.connect(func(pan: int, force: float, by: Node3D) -> void:
+		hits.append([pan, snappedf(force, 0.01), by.name if is_instance_valid(by) else "gone", cat.mode]))
+	var vase := drop(&"vase", 2.2, 0, 8.0)
+	# At high frame rates 110 rendered frames can precede impact, while
+	# on a busy machine the cat can recover before that same frame.
+	var tick := 0
+	while tick < 150 and not (tricks.has(&"scale_flat") and cat.mode == Cat.Mode.FLOP):
+		await get_tree().physics_frame
+		tick += 1
+	print("  vase tick %d, cat mode %d, pan hits %s, tricks %s" % [tick, cat.mode, hits, tricks])
+	if is_instance_valid(vase): print("  vase at ", vase.global_position, ", cat at ", cat.global_position)
 	expect(tricks.has(&"scale_flat") and cat.mode == Cat.Mode.FLOP, "under the vase the cat is flat")
-	await wait(400)
+	for i in 400: await get_tree().physics_frame
 	expect(absf(scale_.tilt) < 0.15, "after a while it is nearly level: %.3f" % scale_.tilt)
 
 
@@ -125,6 +136,7 @@ func _push() -> void:
 	(World.cat as Cat).teleport(Vector3(30, 0.5, 12), 0.0)
 	pieces.take_wool()
 	var good := 0
+	var clear := true
 	for i in pieces.ABOVE.size():
 		var p: Object = pieces.all[i]
 		var kg: float = p.thing.mass
@@ -132,7 +144,10 @@ func _push() -> void:
 		good += 1 if pan == (0 if p.home.origin.z < 0.0 else 1) else 0
 		print("  %-10s %.2f kg from %4.1f m  hits pan %d" % [p.kind, kg, p.home.origin.y, pan])
 		await wait(30)
+		if p.foot >= 0 and (pan >= 0 or not pieces.lives(p) or p.thing.global_position.y < p.home.origin.y - 0.05):
+			if pieces._feet.get_instance_color(p.foot).a > 0.0: clear = false
 	expect(good >= pieces.ABOVE.size() - 1, "%d of %d pieces hit the pan below them after a slow push" % [good, pieces.ABOVE.size()])
+	expect(clear, "fallen pieces leave no contact marks above the pans")
 
 
 ## The first laugh: the blue jar from 9.8 m, the cat beside the sleeper in the other pan.
@@ -300,6 +315,124 @@ func _return() -> void:
 	await wait(20)
 	expect(pieces.all.all(func(p: Object) -> bool: return pieces.is_home(p)), "at the next visit all stand there")
 	expect(Props.all.all(func(p: Prop) -> bool: return p.global_position.y > -0.4), "nothing below the floor")
+
+
+## Matched views through the clear rim, up from the ruler and across
+## the knot where the ruler hangs. Then let it leave the hair tie.
+func _glass() -> void:
+	var marble: Node3D = under.part(&"cliffs").marble
+	var at: Vector3 = marble.ball.global_position
+	var end: Vector3 = marble.TO
+	var knot := end + Vector3(0.18, 0.52, 0.37)
+	await sheet("cat_eye", [[at + Vector3(-0.85, 0.10, 0.25), at, 48.0],
+		[at + Vector3(-0.33, 0.14, -0.82), at, 47.0],
+		[at + Vector3(-0.16, -0.06, 0.51), at - Vector3.UP * 0.156, 45.0],
+		[knot + Vector3(-0.81, -0.05, 0.30), knot - Vector3.UP * 0.16, 55.0]], 2, 800)
+	var sweep := []
+	for offset: float in [-0.84, -0.52, 0.52, 0.84]:
+		sweep.append([at + Vector3(-1.18, 0.08, 0.0), at + Vector3.BACK * offset, 49.0])
+	await sheet("glass_edge", sweep, 2, 720, 6)
+	marble.shove(at, (marble.TO - marble.FROM).normalized() * 1.2)
+	look(Vector3(43.0, 5.3, 2.65), at)
+	await wait(14)
+	expect(marble.runs or marble.loose != null, "the marble rolls downhill")
+	await snap("rolling")
+	# Follow the real ball. Sample by distance so a slow render does not
+	# turn the last shot into a picture of the empty ruler.
+	var sequence: Array[Image] = []
+	var start: float = marble.s
+	var deadline := Engine.get_physics_frames() + 210
+	for i in 6:
+		while marble.s < start + i * 0.136 and not marble.loose and Engine.get_physics_frames() < deadline:
+			await get_tree().physics_frame
+		if marble.loose or Engine.get_physics_frames() >= deadline: break
+		var here: Vector3 = marble.ball.global_position
+		look(here + Vector3(-0.78, 0.12, 0.36), here, 46.0)
+		sequence.append(await picture(640))
+	expect(sequence.size() == 6, "six views along the first turn of the marble")
+	paste("glass_turn", sequence, 2)
+
+
+## Inspect the handles and all three snow globes before moving anything.
+func _china() -> void:
+	await TexBaker.finish()
+	var figures := []
+	var castings := {}
+	var contacts := 0
+	for item in pieces.all:
+		if item.foot >= 0 and pieces._feet.get_instance_color(item.foot).a > 0.95:
+			var centre: Vector3 = pieces._feet.get_instance_transform(item.foot).origin
+			if centre.distance_to(item.thing.global_position) < 0.006: contacts += 1
+		if item.kind != &"figure": continue
+		var prop := item.thing as Prop
+		var mesh := item.figure as ArrayMesh
+		for child in prop.get_children():
+			if child is MeshInstance3D and child.mesh == mesh and mesh.get_surface_count() == 1:
+				castings[mesh] = true
+				var box: AABB = child.transform * mesh.get_aabb()
+				var at := prop.to_global(box.get_center())
+				var span := maxf(box.size.y, box.size.z * 0.72)
+				figures.append([at + Vector3(-1.53, 0.41, 0.55) * span, at, 44.0])
+				var margin := INF
+				for v: Vector3 in mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+					if v.y < 0.0001: margin = minf(margin, (child.global_transform * v).x - item.bounds.position.x)
+				expect(is_finite(margin) and margin >= 0.0 and absf(box.position.y) < 0.0001
+					and box.end.y <= prop.look.box.size.y + 0.0001, "%s fits its height and rests behind the bevel (%.1f mm)" % [item.o.title, margin * 1000])
+				print("  %s: %d triangles, %s" % [item.o.title, mesh.surface_get_array_index_len(0) / 3, mesh.get_aabb()])
+	expect(castings.size() == 6, "six different glazed figures with a single surface each")
+	expect(contacts == 27 and pieces._feet.instance_count == 27, "all round feet rest on shelf or cover in one batch")
+	await sheet("cliffs_figures", figures, 2, 720, 12)
+	var cups := []
+	var printed := 0
+	for item in pieces.all:
+		if item.kind != &"mug": continue
+		var cup := item.thing as Prop
+		for child in cup.get_children():
+			if child is MeshInstance3D and child.mesh == cup.look.mesh and child.get_surface_override_material(0) == pieces._china:
+				printed += 1
+		var high := cup.look.box.size.y
+		var at := cup.global_position + Vector3.UP * (high * 0.48)
+		for sign_: float in [-1.0, 1.0]:
+			cups.append([at + Vector3(-1.48, 0.63, 0.74 * sign_) * high, at, 46.0])
+	expect(cups.size() == 6, "three mugs stand on the shelves")
+	expect(printed == 3 and pieces._china != null, "all three prints share a glaze and preserve the prop mesh")
+	await sheet("cliffs_china", cups, 2, 720)
+	var globes := []
+	for item in pieces.all:
+		if item.kind == &"snow_globe": globes.append(item.thing)
+	for item in under.part(&"spire").drops.things:
+		if item.kind == &"snow_globe": globes.append(item.prop)
+	if not expect(globes.size() == 3, "globes on the book, the top shelf and the tin"): return
+	expect(pieces._train != null and pieces._train.get_aabb().is_equal_approx(globes[0].look.fill.get_aabb()),
+		"the train still fits the same glass")
+	var views := []
+	for globe: Prop in globes:
+		var high := globe.look.box.size.y
+		var at := globe.global_position + Vector3.UP * (high * 0.51)
+		var front := Vector3.BACK if globe == globes.back() else Vector3.LEFT
+		views.append([at + high * (front * 1.58 + Vector3.UP * 0.46), at, 43.0])
+		views.append([at + high * (front.rotated(Vector3.UP, 0.62) * 1.1 + Vector3.UP * 0.15), at, 31.0])
+	await sheet("cliffs_globes", views, 2, 720)
+
+
+func _fittings() -> void:
+	var drawer := Vector3(41.33, 0.715, 0)
+	var pan: Vector3 = scale_.spot(1)
+	await sheet("cliffs_fittings", [
+		[drawer + Vector3(-1.17, 0.13, -0.28), drawer, 40.0],
+		[drawer + Vector3(-0.36, 0.08, 0.22), drawer + Vector3.LEFT * 0.054, 34.0],
+		[pan + Vector3(-0.98, -0.91, 0.84), pan - Vector3.UP * 0.18, 58.0],
+		[pan + Vector3(-0.47, -0.74, 0.32), pan + Vector3(-0.31, -0.095, 0.21), 52.0]], 2, 800)
+	await sheet("cliffs_bindings", [
+		[Vector3(46.15, 4.97, -0.43), Vector3(47.72, 5.46, -0.48), 57.0],
+		[Vector3(46.67, 5.13, 2.25), Vector3(47.72, 5.36, 2.64), 59.0],
+		[Vector3(42.81, 4.92, -2.85), Vector3(43.41, 4.69, -3.55), 44.0],
+		[Vector3(44.00, 6.15, 4.33), Vector3(44.98, 4.77, 3.56), 60.0]], 2, 800)
+	await sheet("cliffs_feet", [
+		[Vector3(46.46, 4.97, -0.43), Vector3(47.77, 4.69, -0.48), 47.0],
+		[Vector3(46.96, 4.89, 2.24), Vector3(47.91, 4.66, 2.58), 46.0],
+		[Vector3(44.21, 4.96, 4.35), Vector3(44.79, 4.63, 3.83), 53.0],
+		[Vector3(45.91, 4.90, 4.91), Vector3(46.16, 4.70, 3.55), 48.0]], 2, 800)
 
 
 func _film() -> void:
