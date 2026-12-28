@@ -218,6 +218,12 @@ func _heel() -> void:
 
 func _alone(b: Bunny, at: Vector3) -> void:
 	for o: Bunny in part.herd.list: if o != b: o.global_position = Vector3(48.0, 0.52, -24.0)
+	_sit(b, at)
+
+
+## Whoever is in the middle of a hop would go on with it and land where it wanted to, metres away.
+func _sit(b: Bunny, at: Vector3) -> void:
+	b._begin(Bunny.SIT)
 	b.global_position = at
 
 
@@ -438,7 +444,7 @@ func _dust() -> void:
 	expect(b.state != Bunny.DUST and b.whole > 0.9, "after ten seconds it is there again")
 	expect(b.global_position.distance_to(was) > 0.3, "%.1f m further" % b.global_position.distance_to(was))
 	var c: Bunny = h.list[5]
-	c.global_position = HOME
+	_sit(c, HOME)
 	c.wait = 3.0
 	await _put(HOME + Vector3(0, 0.9, 0.05), 0.0)
 	await secs(1.2)
@@ -446,7 +452,7 @@ func _dust() -> void:
 	var d: Bunny = h.list[6]
 	await _put(HOME + Vector3(2, 0.03, 0.0), 0.0)
 	h.set_process(false)
-	d.global_position = _cat().global_transform * Vector3(0, 0.0, -0.27)
+	_sit(d, _cat().global_transform * Vector3(0, 0.0, -0.27))
 	await wait(2)
 	h.set_process(true)
 	d.wait = 4.0
@@ -462,7 +468,7 @@ func _wash() -> void:
 	await _start()
 	var b: Bunny = part.herd.list[2]
 	await _put(HOME + Vector3(0, 0.03, 0.5), 0.0)
-	b.global_position = _cat().global_transform * Vector3(0.03, 0.0, -0.36)
+	_sit(b, _cat().global_transform * Vector3(0.03, 0.0, -0.36))
 	b.wait = 3.0
 	var r := b.radius()
 	_cat().acts.rest = &"groom"

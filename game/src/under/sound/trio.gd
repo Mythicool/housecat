@@ -8,6 +8,7 @@ const TURNS := 100.0 / 3.0               ## turns a minute at which it sounds as
 const BARS := 12
 const AHEAD := 0.26                      ## seconds of music that are ready in advance
 const PULL := 0.22                       ## how fast it finds the beat again when the metronome has moved on
+const LOST := 0.09                       ## beats. Whoever is so far beside at two ticks in a row stops and comes in again, as musicians do: pulling would take more than ten seconds
 const KNOCK := 0.057                     ## seconds from the tick to the blow of wood that one hears: 0.045 in the sound itself (make_machines.gd), the rest until a player has begun
 
 var playing := 0                         ## a mode of Band
@@ -26,6 +27,8 @@ var _tempo := 106.0
 var _shift := 0.0
 var _ticked := 0                         ## when the metronome has ticked last, microseconds. 0: not yet
 var _is_new := false                     ## and nobody has compared it with the trio
+var _lost := 0                           ## ticks in a row at which it was LOST. That happens when the computer was too busy to make the next notes in time, or a picture took so long that the metronome fell behind
+var _goal := 0.0                         ## the tempo that the metronome wanted last
 
 
 # --- the record ---
@@ -132,6 +135,7 @@ func wake() -> void:
 	_beats = 0.0
 	_ticked = 0
 	_is_new = false
+	_lost = 0
 
 
 func stop() -> void:
@@ -163,6 +167,7 @@ func _compare() -> void:
 	_is_new = false
 	off = wrapf(_heard() - (_since_tick() - KNOCK) * _tempo / 60.0, -0.5, 0.5)
 	_shift = -off
+	_lost = _lost + 1 if absf(off) > LOST else 0
 
 
 ## Silence until the next blow of the metronome, or the one that would lie between two of them. So the first note is on the beat.
@@ -175,6 +180,7 @@ func _count_in() -> void:
 	_out.push_buffer(nothing)
 	_beats = 0.0
 	_is_new = false
+	_lost = 0
 
 
 ## Two beats of the trio for each beat of the metronome. A slow one gives a walk, Presto is more than a drummer can take.
@@ -199,6 +205,9 @@ func tick(near: float, beat: float, dt: float) -> void:
 	if starts and _ticked == 0: return
 	_busy = true
 	var goal := maxf(beat, 0.5) * 120.0
+	# Only between two whole beats, or it would come in on the wrong half. And not while somebody moves the weight: then it follows as well as it can.
+	if _lost > 1 and want != Band.REST and is_equal_approx(goal, _goal) and is_equal_approx(_beats, roundf(_beats)): starts = true
+	_goal = goal
 	if want != Band.REST:
 		if starts or absf(goal - _tempo) > 8.0: _shift = 0.0
 		_tempo = goal * (1.0 + clampf(_shift * PULL, -0.06, 0.06))

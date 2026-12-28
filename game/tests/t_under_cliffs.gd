@@ -145,7 +145,8 @@ func _push() -> void:
 		print("  %-10s %.2f kg from %4.1f m  hits pan %d" % [p.kind, kg, p.home.origin.y, pan])
 		await wait(30)
 		if p.foot >= 0 and (pan >= 0 or not pieces.lives(p) or p.thing.global_position.y < p.home.origin.y - 0.05):
-			if pieces._feet.get_instance_color(p.foot).a > 0.0: clear = false
+			if p.pressure > 0.0: clear = false
+			if DisplayServer.get_name() != "headless" and pieces._feet.get_instance_color(p.foot).a > 0.0: clear = false          # without a window the engine keeps no colours and answers black, which is solid
 	expect(good >= pieces.ABOVE.size() - 1, "%d of %d pieces hit the pan below them after a slow push" % [good, pieces.ABOVE.size()])
 	expect(clear, "fallen pieces leave no contact marks above the pans")
 
