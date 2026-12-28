@@ -30,6 +30,7 @@ var _begins := false
 var _slides := false                 ## the cat is on its way down the slide
 var _tips := PackedVector3Array()
 var _down := PackedByteArray()       ## which paws stand
+var _was_here := false
 var _last := Vector3.ZERO            ## the end of the last stroke of a belly
 var _knead := 0.0
 var _side := 1
@@ -174,8 +175,25 @@ func _dough(cat: Cat, dt: float) -> void:
 ## Paws sink in as long as they stand there, and turn the pile over when they come down.
 func _process(_dt: float) -> void:
 	if not _under.inside: return
+	velvet.detail(get_viewport().get_camera_3d())
 	var cat := World.cat as Cat
-	if not on_cushion(cat.global_position) and not on_cushion(ball.middle()): return
+	var here := on_cushion(cat.global_position)
+	if here:
+		_paws(cat)
+	elif _was_here:
+		_down.fill(0)
+		for i in 7: velvet.lift(i)
+	_was_here = here
+	# The ball can roll off and loose things can land after the cat leaves.
+	# Send the final release to both materials, then skip unchanged frames.
+	for k in small.size():
+		var p := small[k]
+		if is_instance_valid(p) and not p.carried and on_cushion(p.global_position) and p.global_position.y < TOP + 0.03: velvet.press(8 + k, p.global_position + Vector3.DOWN * 0.003, p.look.box.size.x * 0.5)
+		else: velvet.lift(8 + k)
+	velvet.show_dents()
+
+
+func _paws(cat: Cat) -> void:
 	var m := Toys.motion()
 	var x := cat.get_global_transform_interpolated()
 	for i in 4:
@@ -191,8 +209,3 @@ func _process(_dt: float) -> void:
 	for k in 3:
 		if lies and on_cushion(x.origin): velvet.press(4 + k, x * Vector3(0.0, -0.004, -0.11 + 0.11 * k), 0.055)
 		else: velvet.lift(4 + k)
-	for k in small.size():
-		var p := small[k]
-		if is_instance_valid(p) and not p.carried and on_cushion(p.global_position) and p.global_position.y < TOP + 0.03: velvet.press(8 + k, p.global_position + Vector3.DOWN * 0.003, p.look.box.size.x * 0.5)
-		else: velvet.lift(8 + k)
-	velvet.show_dents()

@@ -14,6 +14,7 @@ const Giant := preload("res://src/under/giant.gd")
 const Cloud := preload("res://src/under/sneeze/cloud.gd")
 const YarnThread := preload("res://src/under/welcome/thread.gd")
 const Velvet := preload("res://src/under/welcome/velvet.gd")
+const Winding := preload("res://src/under/welcome/winding.gd")
 
 const KIND := &"yarn_ball"
 const TIMES := 13.0
@@ -41,12 +42,14 @@ var state := NEST
 var pushes := 0
 
 var _velvet: Velvet
+var _wool: MeshInstance3D
 var _since := 0.0
 var _next := 0                       ## the place of ROAD that it rolls to
 var _mark := Vector3.ZERO            ## where the last stroke in the velvet ended
 var _slow := 0.0
 var _calm := 0                       ## ticks without a movement. In the tick of a push its speed still reads as zero, so one is not enough
 var _loose := false                  ## the thread is used up, or the ball was lifted
+static var _rolled: ArrayMesh
 
 
 func _init() -> void:
@@ -58,19 +61,23 @@ func build(under: Node3D, velvet: Velvet) -> void:
 	_velvet = velvet
 	var o := {"color": RED, "dust": 0.25, "worn": 0.0, "grime": 0.25}
 	await Giant.prepare(under, KIND, TIMES, o)
-	var bare: Array[ArrayMesh] = []
 	var whole := Giant.look(KIND, TIMES, o).mesh
-	await under.call(&"aside", func() -> void: bare.append(_without_end(whole)))
+	if _rolled == null:
+		await under.call(&"aside", func() -> void: _rolled = _without_end(whole))
 	o["kg"] = KG
 	body = Giant.loose(null, KIND, TIMES, Transform3D(Basis(Vector3.UP, 2.2), LIES), o)
 	body.name = "RunawayWool"
 	body.collision_mask |= FENCE
 	body.angular_damp = 0.35
-	for c in body.get_children(): if c is MeshInstance3D: (c as MeshInstance3D).mesh = bare[0]
+	for c in body.get_children():
+		if c is MeshInstance3D:
+			_wool = c
+			_wool.mesh = _rolled
 	await under.call(&"breath")
 	thread = YarnThread.new()
 	add_child(thread)
 	await thread.build(under, RED)
+	velvet.drape(thread.material_override as ShaderMaterial)
 	_fence()
 	var cat := World.cat as Cat
 	var paw := cat.get_node_or_null(^"Paw")
@@ -78,22 +85,19 @@ func build(under: Node3D, velvet: Velvet) -> void:
 	home_again()
 
 
-## The loose end of the small ball would stand off this one like a wire. Its own thread takes the place of it.
+## The household prop includes a fixed tail. Draw just its winding at
+## paw height, reusing the prepared wool and cotton, with a moving tail.
 static func _without_end(m: ArrayMesh) -> ArrayMesh:
-	var r := ArrayMesh.new()
-	var mid := Vector3(0.0, R, 0.0)
-	for s in m.get_surface_count():
-		var a := m.surface_get_arrays(s)
-		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
-		var id: PackedInt32Array = a[Mesh.ARRAY_INDEX]
-		var keep := PackedInt32Array()
-		for i in range(0, id.size(), 3):
-			if maxf(v[id[i]].distance_to(mid), maxf(v[id[i + 1]].distance_to(mid), v[id[i + 2]].distance_to(mid))) < R * 1.035: keep.append_array([id[i], id[i + 1], id[i + 2]])
-		if keep.is_empty(): continue
-		a[Mesh.ARRAY_INDEX] = keep
-		r.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-		r.surface_set_material(r.get_surface_count() - 1, m.surface_get_material(s))
-	return r
+	var k := Kit.new()
+	k.shift = false
+	var wool := m.surface_get_material(0)
+	var cotton := m.surface_get_material(1)
+	Winding.draw(k, RED, wool, cotton)
+	var grow := Transform3D(Basis.from_scale(Vector3.ONE * TIMES), Vector3.ZERO)
+	for buf: Kit.Buf in k._bufs.values(): buf.v = grow * buf.v
+	var flyaways: Kit.Buf = k._bufs[cotton]
+	flyaways.uv = Transform2D(0.0, Vector2.ONE * TIMES, 0.0, Vector2.ZERO) * flyaways.uv
+	return k.mesh()
 
 
 ## Air for everybody but the ball: the cushion north of it, and the first metre of the bridge.
@@ -140,7 +144,7 @@ func _first_piece() -> PackedVector3Array:
 	for i in START.size():
 		var way := (START[mini(i + 1, START.size() - 1)] - START[maxi(i - 1, 0)]) / 6.0
 		way.y = 0.0
-		c.add_point(Vector3(START[i].x, YarnThread.ground(START[i].x), START[i].z), -way, way)
+		c.add_point(Vector3(START[i].x, YarnThread.ground(START[i]), START[i].z), -way, way)
 	var r := PackedVector3Array()
 	var n := int(c.get_baked_length() / YarnThread.STEP)
 	for i in n + 1: r.append(c.sample_baked(i * YarnThread.STEP, true))
@@ -266,7 +270,7 @@ func _spare_the_cat(at: Vector3, v: Vector3) -> void:
 func _exit(at: Vector3, v: Vector3) -> Vector3:
 	var flat := Vector3(v.x, 0.0, v.z)
 	var back := -flat.normalized() if flat.length() > 0.05 else Vector3(-1.0, 0.0, 0.0)
-	var low := YarnThread.ground(at.x)
+	var low := YarnThread.ground(at)
 	if at.y - R < low + 0.12: return Vector3(at.x + back.x * 0.14, low, at.z + back.z * 0.14)
 	return at + (back * 0.75 + Vector3.UP * 0.55).normalized() * R * 0.98
 
@@ -280,7 +284,15 @@ func _unwind(at: Vector3, v: Vector3) -> void:
 
 ## The pile lies down below it, all along its way.
 func _brush(at: Vector3, v: Vector3) -> void:
-	_velvet.press(7, Vector3(at.x, at.y - R - SINKS * 0.4, at.z), 0.15) if at.x < EDGE and at.y > 2.0 + R else _velvet.lift(7)
+	# The collision plane is flat. Settle the winding into the hollow
+	# in world down, even while the body turns, and release it at the lip.
+	var seat := (1.0 - smoothstep(EDGE - 0.32, EDGE, at.x)) * smoothstep(2.5, 2.8, at.y)
+	seat *= 1.0 - smoothstep(2.92, 3.08, at.y)
+	if at.x < YarnThread.WEST or absf(at.z) >= YarnThread.SIDE: seat = 0.0
+	if seat > 0.0: _velvet.press(7, Vector3(at.x, at.y - R - SINKS * 0.4, at.z), 0.15)
+	else: _velvet.lift(7)
+	if seat > 0.0 or not _wool.position.is_zero_approx():
+		_wool.position = body.global_basis.transposed() * (Vector3.DOWN * SINKS * seat)
 	if state != ROLLS or at.distance_to(_mark) < 0.05: return
 	_mark = at
 	_velvet.stroke(at, v, 0.34, 0.75)

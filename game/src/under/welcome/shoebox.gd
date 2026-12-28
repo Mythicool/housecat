@@ -34,8 +34,8 @@ func print_lid(k: Kit, paper: Material, at: Transform3D, size: Vector3, lid: flo
 	k.tint = ink
 	_sleeping_cat()
 	k.tint = ink
-	_word("CATNAP", 0.205 if small else 0.236, Vector2(0.484, 0.095), 0.134)
-	_word("SHOES", 0.094, Vector2(0.484, -0.172), 0.13)
+	Letters.stamp(k, "CATNAP", 0.205 if small else 0.236, paper, Kit.put(0.484, 0.095, 0.0015), 0.134)
+	Letters.stamp(k, "SHOES", 0.094, paper, Kit.put(0.484, -0.172, 0.0015), 0.13)
 	k.tint = trim
 	for side: float in [-1.0, 1.0]:
 		_line(Vector2(0.484 + side * 0.295, -0.172), Vector2(0.484 + side * 0.52, -0.172), 0.014)
@@ -98,17 +98,6 @@ func _sleeping_cat() -> void:
 	for i in 4:
 		var p := Vector2(-0.526 + i * 0.04, -0.031 - i * 0.039)
 		_line(p, p + Vector2(-0.067, -0.048), 0.016, 0.003)
-
-
-func _word(word: String, height: float, centre: Vector2, weight: float) -> void:
-	for i in word.length():
-		var offset := centre + Vector2((i - (word.length() - 1) * 0.5) * height * Letters.WIDE, 0)
-		for stroke: Array in Letters._of(word[i]):
-			var last := Vector2.ZERO
-			for j in stroke.size():
-				var p: Vector2 = offset + (stroke[j] - Vector2(1.5, 2.5)) * Vector2(1, -1) * height * 0.2
-				if j > 0: _line(last, p, height * weight)
-				last = p
 
 
 func _star(p: Vector2, radius: float, z := 0.0015) -> void:

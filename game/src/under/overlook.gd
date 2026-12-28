@@ -7,6 +7,7 @@ const Work := preload("res://src/under/shell_work.gd")
 const Close := preload("res://src/under/close.gd")
 const Velvet := preload("res://src/under/welcome/velvet.gd")
 const Welcome := preload("res://src/under/welcome/welcome.gd")
+const Shoebox := preload("res://src/under/welcome/shoebox.gd")
 const Letters := preload("res://src/under/spire/letters.gd")
 
 const TOP := 2.4
@@ -38,12 +39,14 @@ static func build(zone: Node3D, under: Node3D) -> void:
 	_mats["velvet"] = velvet.plain
 	await _ask(under)
 	_solids.clear()
+	var sewing: Array[ArrayMesh] = []
 	Work.show(zone, "Overlook", await Work.mesh(under, func(k: Kit) -> void:
 		_suitcase(k)
-		_cushion(k)
+		_cushion(k, sewing)
 		_bolster(k)
 		_boxes(k)
 		_lamp(k)))
+	velvet.stitches = Work.show(zone, "Stitches", sewing[0], false)
 	Work.show(zone, "Sleeve", await Work.mesh(under, func(k: Kit) -> void: _sleeve(k)))
 	for b in _solids: Giant.block(zone, b[0], b[1], b[2], b[4]).set_meta(&"dust", b[3])
 	_solids.clear()
@@ -115,14 +118,60 @@ static func _clasp(k: Kit, at: Vector3) -> void:
 		for i in 17:
 			var y := -0.405 + i * 0.052
 			if y > -0.10 and y < 0.36: continue
-			k.box(Vector3(0.007, 0.034, 0.010), at + Vector3(0.055, y, s * 0.155), _mats.cord, 0.0)
+			var loop := at + Vector3(0.055, y, s * 0.155)
+			k.tube([loop + Vector3(-0.005, -0.021, -0.002), loop + Vector3(0.003, -0.015, 0),
+				loop + Vector3(0.003, 0.014, 0.002), loop + Vector3(-0.005, 0.021, 0.003)],
+				0.004, Kit.HERE, _mats.cord, false, 0, 5)
 		k.box(Vector3(0.052, 0.201, 0.545), at + Vector3(0.070, 0.14 + s * 0.109, 0), brass, 0.019)
 		for d: float in [-1.0, 1.0]:
-			k.sphere(Vector3(0.010, 0.021, 0.021), at + Vector3(0.096, 0.14 + s * 0.146, d * 0.218), brass, 10)
-	k.rod(at + Vector3(0.108, 0.264, -0.157), at + Vector3(0.108, 0.264, 0.157), 0.035, brass)
-	k.box(Vector3(0.038, 0.296, 0.187), at + Vector3(0.115, 0.116, 0), brass, 0.018)
-	k.sphere(Vector3(0.008, 0.033, 0.033), at + Vector3(0.134, 0.091, 0), dark, 12)
-	k.box(Vector3(0.008, 0.066, 0.024), at + Vector3(0.135, 0.055, 0), dark, 0.003)
+			_case_screw(k, at + Vector3(0.096, 0.14 + s * 0.146, d * 0.218), at.z + 0.72 * s + 1.32 * d)
+	# A pin passes through three barrels. Leave a sliver of it visible
+	# on either side of the moving middle knuckle.
+	var pin := at + Vector3(0.108, 0.264, 0)
+	k.rod(pin + Vector3.FORWARD * 0.169, pin + Vector3.BACK * 0.169, 0.019, brass)
+	for i in range(-1, 2):
+		var h := 0.091 if i == 0 else 0.034
+		var axis := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), pin + Vector3.BACK * i * 0.129)
+		k.lathe([[0.018, -h], [0.032, -h], [0.036, -h + 0.005], [0.036, h - 0.005],
+			[0.032, h], [0.018, h]], axis, brass, 0.001, 24)
+	_keyway(k, at)
+
+
+static func _case_screw(k: Kit, at: Vector3, angle: float) -> void:
+	var face := Transform3D(Basis(Vector3.BACK, -PI * 0.5), at)
+	k.lathe([[0.020, -0.002], [0.021, 0.003], [0.017, 0.009], [0.013, 0.010], [0, 0.010]],
+		face, _mats.brass, 0.001, 16)
+	k.box(Vector3(0.002, 0.0045, 0.032), Transform3D(Basis(Vector3.RIGHT, angle),
+		at + Vector3.RIGHT * 0.0098), _mats.dark, 0.0007)
+
+
+## The hasp is cut through, with a dark recess and a lip across the foot.
+## Facing out of the case, local right runs towards the north shoebox.
+static func _keyway(k: Kit, at: Vector3) -> void:
+	var brass: Material = _mats.brass
+	var face := Transform3D(Basis(Vector3.FORWARD, Vector3.UP, Vector3.RIGHT), at + Vector3.RIGHT * 0.116)
+	var outline := [Vector2(-0.091, 0.011), Vector2(-0.017, 0.011)]
+	for i in 29:
+		var a := lerpf(-2.77, 2.77, i / 28.0)
+		outline.append(Vector2(0.032 * sin(a), 0.094 + 0.032 * cos(a)))
+	outline.append_array([Vector2(0.017, 0.011), Vector2(0.091, 0.011), Vector2(0.091, 0.235),
+		Vector2(0.085, 0.264), Vector2(-0.085, 0.264), Vector2(-0.091, 0.235)])
+	k.box(Vector3(0.013, 0.16, 0.105), at + Vector3(0.101, 0.073, 0), _mats.dark, 0.004)
+	k.extrude(outline, 0.034, face, brass, 0.0035)
+	k.extrude([[-0.091, 0.015], [-0.091, -0.012], [-0.073, -0.032],
+		[0.073, -0.032], [0.091, -0.012], [0.091, 0.015]], 0.040, face, brass, 0.004)
+	for s: float in [-1.0, 1.0]:
+		k.sphere(Vector3(0.005, 0.009, 0.009), at + Vector3(0.136, -0.006, s * 0.063), brass, 10)
+	# Stamped ribs and the small four-point star aligned with the key.
+	for y: float in [0.16, 0.178, 0.196]:
+		for s: float in [-1.0, 1.0]:
+			k.box(Vector3(0.005, 0.006, 0.038), at + Vector3(0.133, y, 0.055 * s), brass, 0.002)
+	var tint := k.tint
+	k.tint = Color("966c3e")
+	k.extrude([[0, 0.144], [0.008, 0.169], [0.03, 0.178], [0.008, 0.187],
+		[0, 0.212], [-0.008, 0.187], [-0.03, 0.178], [-0.008, 0.169]],
+		0.005, face * Kit.put(0, 0, 0.017), brass, 0.001)
+	k.tint = tint
 
 
 ## A handle hanging from its pivots. The leather clears the floor and sits
@@ -136,32 +185,104 @@ static func _handle(k: Kit, at: Vector3) -> void:
 		for d: float in [-1.0, 1.0]:
 			k.sphere(Vector3(0.037, 0.058, 0.035), pivot + Vector3(0.081, 0, d * 0.078), brass, 12)
 		k.rod(pivot + Vector3(0.098, 0, -0.085), pivot + Vector3(0.098, 0, 0.085), 0.026, brass)
-		k.tube([pivot + Vector3.RIGHT * 0.098, at + Vector3(0.123, -0.172, s * 0.68),
+		var hinge := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), pivot + Vector3.RIGHT * 0.098)
+		k.lathe([[0.024, -0.044], [0.041, -0.044], [0.048, -0.039], [0.048, 0.039],
+			[0.041, 0.044], [0.024, 0.044]], hinge, _mats.dark, 0.002, 22)
+		k.tube([pivot + Vector3(0.098, -0.009, 0), at + Vector3(0.123, -0.172, s * 0.68),
 			at + Vector3(0.145, -0.252, s * 0.53), at + Vector3(0.145, -0.26, s * 0.425)],
-			[0.044, 0.049, 0.055, 0.055], Kit.HERE, _mats.dark, true, 1, 12)
-		for z: float in [0.449, 0.487]:
-			var mid := at + Vector3(0.145, -0.258, s * z)
-			k.tube([mid + Vector3.FORWARD * 0.010, mid + Vector3.BACK * 0.010], 0.071, Kit.HERE, brass, false, 1, 18)
+			[0.039, 0.049, 0.055, 0.055], Kit.HERE, _mats.dark, true, 0, 18)
+		var ferrule := Transform3D(Basis(Vector3.RIGHT, s * PI * 0.5), at + Vector3(0.145, -0.26, 0))
+		k.lathe([[0.061, 0.435], [0.071, 0.435], [0.074, 0.440], [0.074, 0.451],
+			[0.067, 0.457], [0.065, 0.478], [0.070, 0.482], [0.070, 0.491],
+			[0.067, 0.496], [0.049, 0.496]], ferrule, brass, 0.001, 24)
 	var grip := at + Vector3(0.145, -0.26, 0)
 	k.tube([grip + Vector3.FORWARD * 0.449, grip, grip + Vector3.BACK * 0.449],
 		[0.066, 0.077, 0.066], Kit.HERE, _mats.hide, false, 1, 20)
+	# Waxed lacing crosses over the join in the wrapped leather. The
+	# stitches follow the grip's taper and turn under at each end.
+	k.tube([grip + Vector3(0.066, 0, -0.439), grip + Vector3(0.077, 0, 0),
+		grip + Vector3(0.066, 0, 0.439)], 0.003, Kit.HERE, _mats.dark, false, 0, 6)
 	for i in range(-8, 9):
-		var z := i * 0.050
-		k.box(Vector3(0.008, 0.009, 0.033), grip + Vector3(0.075 - absf(z) * 0.025, 0.015, z), _mats.cord, 0.0)
+		for slant: float in [-1.0, 1.0]:
+			var lace := []
+			for step: Vector3 in [Vector3(-0.008, -0.018, -0.022), Vector3(0.001, -0.015, -0.017),
+					Vector3(0.0065 + 0.0036 * slant, 0, 0), Vector3(0.001, 0.015, 0.017), Vector3(-0.008, 0.018, 0.022)]:
+				var z := i * 0.050 + step.z
+				var radius := 0.077 - absf(z) * 0.011 / 0.449
+				lace.append(grip + Vector3(radius + step.x, slant * step.y, z))
+			k.tube(lace, 0.0033, Kit.HERE, _mats.cord, false, 0, 6)
 
 
 ## Its sides and the two cords around it. The tufted upper side is welcome/velvet.gd.
-static func _cushion(k: Kit) -> void:
+static func _cushion(k: Kit, sewing: Array[ArrayMesh]) -> void:
 	var mid := Vector3(DECK.get_center().x, 0, DECK.get_center().y)
-	k.extrude(Kit.round_rect(DECK.size.x, DECK.size.y, 0.30, 5), 0.50, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(mid.x, 1.76, mid.z)), _mats.velvet, 0.16)
-	# Both cords bite into the bevel, including on the underside seen from the floor.
-	var ring := Kit.round_rect(DECK.size.x, DECK.size.y, 0.30, 6)
-	for y: float in [1.88, 1.64]:
-		var p := []
-		for q: Vector2 in ring: p.append(Vector3(mid.x + q.x, y, mid.z + q.y))
+	# The top is an open sheet. Meet its hem (velvet_cut at rim zero)
+	# with the straight part of the boxing, before it rounds off into the seat.
+	var hem := TOP + 0.016 - 0.42
+	var bottom := 1.51
+	var cap := hem + 0.13
+	var ring := Kit.round_rect(DECK.size.x, DECK.size.y, 0.115, 6)
+	# The velvet is brushed from above. The upright band is dyed cotton
+	# so that its grain runs down the sides as well as around the seat.
+	var tint := k.tint
+	k.tint = Color(0.30, 0.60, 0.46)
+	k.extrude(ring, cap - bottom, Transform3D(Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP), Vector3(mid.x, (bottom + cap) * 0.5, mid.z)), _mats.lining, 0.105)
+	k.tint = tint
+	for y: float in [hem, 1.64]:
+		# Both ends need the same tangent. Join halfway along the
+		# straight side by the wall, away from the four turns.
+		var p := [Vector3(DECK.position.x, y, mid.z)]
+		for i in ring.size():
+			var q: Vector2 = ring[(i + ring.size() / 2) % ring.size()]
+			p.append(Vector3(mid.x + q.x, y, mid.z + q.y))
 		p.append(p[0])
-		k.tube(p, 0.055, Kit.HERE, _mats.cord, false, 0, 10)
+		const SIDES := 14
+		k.tube(p, 0.055, Kit.HERE, _mats.cord, false, 0, SIDES)
+		# Wind the fibres across the welt. Changing the UVs keeps both
+		# long runs straight without adding a coil of geometry.
+		var cord: Kit.Buf = k._bufs[_mats.cord]
+		for i in range(cord.uv.size() - p.size() * (SIDES + 1), cord.uv.size()):
+			var uv := cord.uv[i]
+			cord.uv[i] = Vector2(uv.x, uv.y * 0.50 + uv.x * 0.29)
+	var thread := Kit.new()
+	_running_stitch(thread, mid, ring, hem, 1.64)
+	Velvet.sew_buttons(thread, _mats.lining)
+	sewing.append(thread.mesh())
 	_solids.append([Vector3(DECK.size.x - 0.2, 0.9, DECK.size.y - 0.2), Vector3(mid.x, TOP - 0.45, mid.z), &"fabric", 0.2, false])
+
+
+## Walk the same rounded outline as the piping, from one end at the
+## brick wall round the front and back to the other end at the wall.
+static func _running_stitch(k: Kit, mid: Vector3, ring: Array, high: float, low: float) -> void:
+	var tint := k.tint
+	var path := PackedVector3Array()
+	var along := PackedFloat32Array([0.0])
+	for i in ring.size():
+		var p: Vector2 = ring[(i + ring.size() / 2) % ring.size()]
+		path.append(mid + Vector3(p.x, 0, p.y))
+		if i > 0: along.append(along[-1] + path[i].distance_to(path[i - 1]))
+	var count := roundi(along[-1] / 0.063)
+	var pitch := along[-1] / count
+	for edge: float in [low + 0.086, high - 0.086]:
+		var thread := []
+		var segment := 0
+		k.tint = Color("374b3d")
+		for i in count:
+			var y := edge + 0.0018 * sin(i * 0.72 + edge)
+			for j in 4:
+				var end := j == 0 or j == 3
+				var dist: float = pitch * (i + 0.5) + [-0.024, -0.016, 0.016, 0.024][j]
+				while dist > along[segment + 1]: segment += 1
+				var dir := (path[segment + 1] - path[segment]).normalized()
+				var out := Vector3.UP.cross(dir)
+				var p := path[segment] + dir * (dist - along[segment]) + Vector3.UP * (y + (j - 1.5) * 0.0008)
+				thread.append(p + out * (-0.006 if end else 0.004))
+				if end:
+					var hole := p + out * 0.0013 + dir * (0.004 if j == 0 else -0.004)
+					k.quad(hole + Vector3.UP * 0.005, hole - dir * 0.0055, hole - Vector3.UP * 0.005, hole + dir * 0.0055, _mats.lining)
+		k.tint = Color("ffdc9b")
+		k.tube(thread, 0.0045, Kit.HERE, _mats.lining, false, 0, 5)
+	k.tint = tint
 
 
 ## The slide. A long roll that leans against the mouth of the sleeve and runs out flat on the cushion. Behind it is an empty corner.
@@ -173,12 +294,13 @@ static func _bolster(k: Kit) -> void:
 		var u := i / 16.0
 		line.append(Vector2(lerpf(20.55, 23.35, u), lerpf(4.02, TOP + 0.01, _slope(u))))
 	var width := 1.32
+	var nose := func(u: float) -> float: return 0.16 * pow(smoothstep(0.86, 1.0, u), 2.0)          # its end rolls down into the cushion. Flat, it lay level with the tufts, and they came through in half moons
 	var f := func(u: float, v: float) -> Vector3:
 		var i := u * 16.0
 		var a := line[int(minf(floorf(i), 15.0))].lerp(line[int(minf(floorf(i), 15.0)) + 1], i - minf(floorf(i), 15.0))
 		var s := lerpf(-1.0, 1.0, v)
 		var ease_ := pow(absf(s), 3.5)
-		return Vector3(a.x, a.y - 0.03 * sin(u * PI * 6.0) * sin(u * PI * 6.0) - ease_ * minf(a.y - TOP + 0.10, 0.55), s * width)
+		return Vector3(a.x, a.y - 0.03 * sin(u * PI * 6.0) * sin(u * PI * 6.0) - ease_ * minf(a.y - TOP + 0.10, 0.55) - nose.call(u), s * width)
 	k.sheet(64, 28, f, Kit.HERE, velvet, Vector2(3.4, 2.7))
 	# cheeks and back
 	var side := [Vector2(20.55, TOP - 0.1)]
@@ -187,7 +309,7 @@ static func _bolster(k: Kit) -> void:
 	k.extrude(side, width * 2.0 - 0.10, Kit.HERE, velvet, 0.05)
 	for s: float in [-1.0, 1.0]:
 		var p := []
-		for q in line: p.append(Vector3(q.x, maxf(q.y - minf(q.y - TOP + 0.06, 0.5), TOP) + 0.01, s * (width - 0.005)))
+		for i in line.size(): p.append(Vector3(line[i].x, maxf(line[i].y - minf(line[i].y - TOP + 0.06, 0.5), TOP) + 0.01 - nose.call(i / 16.0), s * (width - 0.005)))
 		p.append((p[-1] as Vector3) + Vector3(0.10, -0.12, 0.0))          # it ends in the seam of the cushion
 		k.tube(p, 0.045, Kit.HERE, cord, true, 2, 10)
 	for i in 8:
@@ -276,6 +398,7 @@ static func _sleeve(k: Kit) -> void:
 # --- steps, lamp and what lies about ---
 
 static func _boxes(k: Kit) -> void:
+	var printer := Shoebox.new()
 	for i in BOXES.size():
 		var a: Array = BOXES[i]
 		var at := Transform3D(Basis(Vector3.UP, deg_to_rad(a[2])), a[0])
@@ -286,6 +409,7 @@ static func _boxes(k: Kit) -> void:
 		k.box(Vector3(s.x, lid, s.z), at * Kit.put(0, s.y - lid * 0.5, 0), card, 0.03)
 		var out := signf((a[0] as Vector3).z)
 		_box_finish(k, i, at, s, lid, out)
+		printer.print_lid(k, _mats.label, at, s, lid, i)
 		_solids.append([s, at * Kit.put(0, s.y * 0.5, 0), &"paper", 0.5, false])
 
 
@@ -304,10 +428,8 @@ static func _box_finish(k: Kit, i: int, at: Transform3D, s: Vector3, lid: float,
 		k.box(Vector3(0.927, 0.007, 0.003), label * Kit.put(0, h * 0.42 * sign_, 0.007), paper, 0.0)
 		k.box(Vector3(0.007, h * 0.84, 0.003), label * Kit.put(0.46 * sign_, 0, 0.007), paper, 0.0)
 	k.box(Vector3(0.008, h * 0.84, 0.003), label * Kit.put(0.138, 0, 0.007), paper, 0.0)
-	Letters.write(k, ["WINTER", "OXFORD", "SUEDE", "LOAFER"][i], 0.075, paper,
-		func(p: Vector2) -> Vector3: return label * Vector3(p.x - 0.16, p.y, 0.009))
-	Letters.write(k, ["38", "42", "39", "41"][i], minf(h * 0.55, 0.15), paper,
-		func(p: Vector2) -> Vector3: return label * Vector3(p.x + 0.297, p.y, 0.009))
+	Letters.stamp(k, ["WINTER", "OXFORD", "SUEDE", "LOAFER"][i], 0.075, paper, label * Kit.put(-0.16, 0, 0.0085))
+	Letters.stamp(k, ["38", "42", "39", "41"][i], minf(h * 0.55, 0.15), paper, label * Kit.put(0.297, 0, 0.0085))
 	# Raw card just under the printed wrap. Two folded corners at the short end.
 	k.tint = Color(0.65, 0.52, 0.37)
 	k.box(Vector3(s.x - 0.025, 0.016, s.z - 0.025), at * Kit.put(0, s.y - lid - 0.004, 0), paper, 0.006)

@@ -16,17 +16,24 @@ const FOLD := 0.066
 const DENTS := 12
 const PIXELS := Vector2i(1066, 1000)           ## 7 mm each
 const NAP := Vector2(-0.10, 0.20)              ## the way the pile has lain since it was woven
-const BUTTON := Vector3(0.066, 0.030, 0.066)
+const BUTTON_Y := TOP - FOLD - 0.008
 const HAIRS := 420
 const TUFTS := 260                             ## balls of lint
 
 var top: ShaderMaterial                        ## the tufted upper side
 var plain: ShaderMaterial                      ## sides, slide and buttons
+var stitches: MeshInstance3D
+var _cloth: MeshInstance3D
+var _fibres: MeshInstance3D
+var _fine: ArrayMesh
+var _distant: ArrayMesh
 
 var _canvas: SubViewport
 var _hand: _Hand
 var _dents := PackedVector4Array()
+var _dents_changed := true
 var _weights := PackedVector4Array()
+var _yarn: ShaderMaterial
 var _dirty := false
 
 
@@ -96,29 +103,88 @@ func _make_canvas() -> void:
 func build(under: Node3D) -> void:
 	var cloth: Array[ArrayMesh] = []
 	await under.call(&"aside", func() -> void:
-		var flat := PlaneMesh.new()
-		flat.size = HALF * 2.0
-		flat.subdivide_width = 370
-		flat.subdivide_depth = 348
-		var m := ArrayMesh.new()
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, flat.get_mesh_arrays())
-		cloth.append(m))
-	var see := Work.show(self, "Cloth", cloth[0])
-	see.material_override = top
-	see.position = Vector3(MID.x, TOP, MID.y)
-	see.custom_aabb = AABB(Vector3(-HALF.x, -0.55, -HALF.y), Vector3(HALF.x * 2.0, 0.65, HALF.y * 2.0))
+		for grid: Vector2i in [Vector2i(370, 348), Vector2i(185, 174)]:
+			var flat := PlaneMesh.new()
+			flat.size = HALF * 2.0
+			flat.subdivide_width = grid.x
+			flat.subdivide_depth = grid.y
+			var m := ArrayMesh.new()
+			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, flat.get_mesh_arrays())
+			cloth.append(m))
+	_fine = cloth[0]
+	_distant = cloth[1]
+	_cloth = Work.show(self, "Cloth", _fine, false)
+	_cloth.material_override = top
+	_cloth.position = Vector3(MID.x, TOP, MID.y)
+	_cloth.custom_aabb = AABB(Vector3(-HALF.x, -0.55, -HALF.y), Vector3(HALF.x * 2.0, 0.65, HALF.y * 2.0))
+	# The lamps need the displaced contour, including dents from the paws.
+	# Reuse the second grid and the live material at both viewing distances.
+	var shade := Work.show(self, "ClothShade", _distant)
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	shade.material_override = top
+	shade.position = _cloth.position
+	shade.custom_aabb = _cloth.custom_aabb
 	await under.call(&"breath")
 	Work.show(self, "Buttons", await Work.mesh(under, func(k: Kit) -> void:
-		for at in buttons(): k.sphere(BUTTON, Vector3(at.x, TOP - FOLD - 0.008, at.y), plain, 28)))
+		# Cloth rolls round the rim and tucks under the narrow cord.
+		var cap := [[0, -0.030], [0.046, -0.021], [0.063, -0.010], [0.066, 0.0],
+			[0.064, 0.010], [0.058, 0.016], [0.054, 0.015], [0.051, 0.018],
+			[0.045, 0.022], [0.035, 0.027], [0.027, 0.029], [0, 0.029]]
+		for at in buttons(): k.lathe(cap, Vector3(at.x, BUTTON_Y, at.y), plain, 0.0, 24)))
 	var hair := ShaderMaterial.new()
 	hair.shader = load("res://shaders/under/velvet_hair.gdshader")
 	var lint: Array[ArrayMesh] = []
 	await under.call(&"aside", func() -> void: lint.append(_lint()))
-	var lies := Work.show(self, "Lint", lint[0], false)
-	lies.material_override = hair
-	lies.custom_aabb = AABB(Vector3(MID.x - HALF.x, TOP - 0.5, -HALF.y), Vector3(HALF.x * 2.0, 0.7, HALF.y * 2.0))
+	_fibres = Work.show(self, "Lint", lint[0], false)
+	_fibres.material_override = hair
+	_fibres.custom_aabb = AABB(Vector3(MID.x - HALF.x, TOP - 0.5, -HALF.y), Vector3(HALF.x * 2.0, 0.7, HALF.y * 2.0))
 	_give_weights(hair)
 	_history()
+
+
+## Keep the original grid until even the nearest stitch is about one
+## pixel across. Both grids use the same folds, weights, strokes and dents.
+func detail(camera: Camera3D) -> void:
+	var far := false
+	if camera and camera.projection == Camera3D.PROJECTION_PERSPECTIVE:
+		var size := camera.get_viewport().get_visible_rect().size
+		var pixels := size.y if camera.keep_aspect == Camera3D.KEEP_HEIGHT else size.x
+		var limit := maxf(9.0, 0.009 * 0.5 * pixels / tan(deg_to_rad(camera.fov) * 0.5))
+		if _cloth.mesh == _fine: limit *= 1.15
+		var q := _cloth.to_local(camera.global_position)
+		var box := _cloth.custom_aabb
+		far = q.distance_squared_to(q.clamp(box.position, box.end)) > limit * limit
+	var wanted := _distant if far else _fine
+	if _cloth.mesh == wanted: return
+	_cloth.mesh = wanted
+	_fibres.visible = not far
+	if stitches: stitches.visible = not far
+
+
+## The two stitches cross at different heights and disappear into four
+## needle holes. They share the cotton of the seams around the cushion.
+static func sew_buttons(k: Kit, cotton: Material) -> void:
+	var saved := k.frame
+	var tint := k.tint
+	for at in buttons():
+		k.frame = saved * Kit.put(at.x, BUTTON_Y, at.y, 15.0 * sin(at.x * 4.3 + at.y))
+		k.tint = Color("937f48")
+		k.lathe([[0.055, 0.014], [0.0565, 0.017], [0.054, 0.0195], [0.051, 0.019],
+			[0.050, 0.017]], Kit.HERE, cotton, 0.0, 24)
+		for s: float in [-1.0, 1.0]:
+			var dir := Vector3(1.0, 0.0, s).normalized()
+			k.tint = Color("282215")
+			for end: float in [-1.0, 1.0]:
+				k.lathe([[0.006, 0.0295], [0, 0.0295]], dir * 0.020 * end, cotton, 0.0, 10)
+			k.tint = Color("e3c380")
+			var loop := []
+			for q: Vector2 in [Vector2(-0.020, 0.025), Vector2(-0.018, 0.0315),
+					Vector2(-0.009, 0.034 + 0.002 * s), Vector2(0, 0.036 + 0.0033 * s),
+					Vector2(0.009, 0.034 + 0.002 * s), Vector2(0.018, 0.0315), Vector2(0.020, 0.025)]:
+				loop.append(dir * q.x + Vector3.UP * q.y)
+			k.tube(loop, 0.003, Kit.HERE, cotton, false, 0, 6)
+	k.frame = saved
+	k.tint = tint
 
 
 ## x and z of every button, where the folds of velvet_form() meet.
@@ -146,6 +212,13 @@ func weigh(at: Vector2, wide: float, deep: float) -> void:
 
 func _give_weights(also: ShaderMaterial) -> void:
 	for m: ShaderMaterial in [top, also]: m.set_shader_parameter("weights", _weights)
+
+
+## The loose strand drapes over the same folds, including the ball's hollow.
+func drape(yarn: ShaderMaterial) -> void:
+	_yarn = yarn
+	_yarn.set_shader_parameter("weights", _weights)
+	_dents_changed = true
 
 
 ## Hairs of the cat, balls of lint, crumbs. The graphics card puts them onto the cloth: UV2.x says how high above it a point is.
@@ -241,19 +314,32 @@ func _history() -> void:
 # --- what stands on it now ---
 
 ## at: the under side of the paw. wide: its radius.
-func press(i: int, at: Vector3, wide: float) -> void: _dents[i] = Vector4(at.x, at.z, wide, at.y - TOP)
+func press(i: int, at: Vector3, wide: float) -> void:
+	var dent := Vector4(at.x, at.z, wide, at.y - TOP)
+	if _dents[i] == dent: return
+	_dents[i] = dent
+	_dents_changed = true
 
 
-func lift(i: int) -> void: _dents[i] = Vector4.ZERO
+func lift(i: int) -> void:
+	if _dents[i].z == 0.0: return
+	_dents[i] = Vector4.ZERO
+	_dents_changed = true
 
 
 ## Once in each picture, after all press() and lift().
 func show_dents() -> void:
+	if not _dents_changed: return
+	_dents_changed = false
 	var low := Vector2(INF, INF)
 	var most := Vector2(-INF, -INF)
 	for d in _dents:
 		if d.z <= 0.0: continue
 		low = low.min(Vector2(d.x, d.y))
 		most = most.max(Vector2(d.x, d.y))
-	top.set_shader_parameter("pressed_near", Vector3((low.x + most.x) * 0.5, (low.y + most.y) * 0.5, low.distance_to(most) * 0.5 + 0.45) if low.x < INF else Vector3.ZERO)
+	var area := Vector3((low.x + most.x) * 0.5, (low.y + most.y) * 0.5, low.distance_to(most) * 0.5 + 0.45) if low.x < INF else Vector3.ZERO
+	top.set_shader_parameter("pressed_near", area)
 	top.set_shader_parameter("dents", _dents)
+	if _yarn:
+		_yarn.set_shader_parameter("pressed_near", area)
+		_yarn.set_shader_parameter("dents", _dents)

@@ -31,14 +31,16 @@ vec4 velvet_cut(vec2 at, float blunt) {
 	float r = length(b);
 	float inner = smoothstep(0.02, 0.40, rim);
 	float sewn = smoothstep(0.10, 0.34, rim);
-	float some = fract(sin(dot(n, vec2(127.1, 311.7))) * 43758.5453);
 	float y = VELVET_CROWN + (pillow - 1.0) * VELVET_FOLD * inner;
 	y -= 0.042 * exp(-r * r * 150.0) * sewn;
 	// the cloth is gathered at each button, and pulled tight across the folds. A mesh cannot show that
-	if (blunt > 0.0) sewn = 0.0;
-	y += 0.0042 * sin(atan(b.y, b.x) * 9.0 + some * 40.0) * exp(-r * 8.5) * smoothstep(0.045, 0.10, r) * sewn;
-	float fold = min(d.x, d.y), along = d.x < d.y ? g.y : g.x;
-	y += 0.0026 * sin(along * 47.0 + 5.0 * sin(along * 9.0 + n.x)) * exp(-fold * 26.0) * sewn;
+	float fold = min(d.x, d.y);
+	if (blunt == 0.0) {
+		float some = fract(sin(dot(n, vec2(127.1, 311.7))) * 43758.5453);
+		float along = d.x < d.y ? g.y : g.x;
+		y += 0.0042 * sin(atan(b.y, b.x) * 9.0 + some * 40.0) * exp(-r * 8.5) * smoothstep(0.045, 0.10, r) * sewn;
+		y += 0.0026 * sin(along * 47.0 + 5.0 * sin(along * 9.0 + n.x)) * exp(-fold * 26.0) * sewn;
+	}
 	y += 0.011 * sin(p.x * 1.7 + 0.5) * sin(p.y * 1.9 + 1.1) * pillow * inner;
 	y -= 0.42 * pow(1.0 - clamp(rim / 0.42, 0.0, 1.0), 2.4);
 	for (int i = 0; i < 6; i++) {
