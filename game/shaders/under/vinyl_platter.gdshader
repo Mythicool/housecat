@@ -20,26 +20,34 @@ void fragment() {
 	vec4 fine = texture(close_map, p / 0.27), mid = texture(close_map, p / 1.7);
 	vec3 a = vec3(0.56, 0.545, 0.52) * mix(0.82, 1.08, mid.g);
 	float rough = mix(0.30, 0.44, fine.r), metal = 0.95;
+	vec3 n = NORMAL;
+	// Measure before wrapping around the back. The atan seam otherwise cuts
+	// a grey line through the polished rim every time it turns.
+	float along = length(fwidth(place.xz)), down = fwidth(place.y);
 	if (side) {
-		float v = (-place.y - 0.075) / (high - 0.10) * 4.0;
+		float pitch = (high - 0.10) * 0.25;
+		float v = (-place.y - 0.075) / pitch;
 		float row = clamp(floor(v), 0.0, 3.0);
 		float many = 132.0 + 11.0 * row;
-		vec2 cell = vec2(abs(fract(turn / TAU * many) - 0.5) / many * TAU * radius, (abs(fract(v) - 0.5)) * (high - 0.10) / 4.0);
-		float aa = fwidth(place.y) + 0.0008;
-		float dot_ = smoothstep(aa, -aa, max(cell.x - 0.044, cell.y - 0.019)) * step(0.0, v) * step(v, 4.0);
-		float soft = smoothstep(0.35, 0.9, fwidth(turn) / TAU * many);
-		a = mix(a, a * 0.45, soft * 0.5 * step(0.0, v) * step(v, 4.0));
-		dot_ *= 1.0 - soft;
+		float step_x = TAU * radius / many;
+		vec2 cell = vec2((fract(turn / TAU * many) - 0.5) * step_x, (fract(v) - 0.5) * pitch);
+		vec2 bevel = vec2(cell.x - clamp(cell.x, -0.026, 0.026), cell.y);
+		float aa = 0.55 * mix(down, along, abs(bevel.x) / max(length(bevel), 0.001)) + 0.0005;
+		float close = 1.0 - smoothstep(0.28, 0.68, max(along / step_x, down / pitch));
+		float dot_ = 1.0 - smoothstep(0.014 - aa, 0.014 + aa, length(bevel));
 		float hollow = step(0.0, v) * step(v, 4.0);
-		a = mix(a, vec3(0.055, 0.054, 0.052), hollow * (1.0 - dot_) * (1.0 - soft));          // black paint between the polished dots
-		metal = mix(metal, 0.0, hollow * (1.0 - dot_) * (1.0 - soft));
-		rough = mix(rough, 0.55, hollow * (1.0 - dot_));
+		float paint = hollow * (1.0 - mix(0.28, dot_, close));
+		a = mix(a, vec3(0.036, 0.033, 0.030), paint);
+		metal *= 1.0 - paint;
+		rough = mix(rough, 0.55, paint);
+		n = normalize(n + (TANGENT * bevel.x + BINORMAL * bevel.y) * (29.0 * dot_ * hollow * close));
 	}
 	float grime = smoothstep(0.48, 0.75, mid.r) * 0.45;
 	a = mix(a, vec3(0.10, 0.080, 0.058), grime);
 	metal *= 1.0 - grime;
 	rough = mix(rough, 0.8, grime);
 	ALBEDO = a;
+	NORMAL = n;
 	METALLIC = metal;
 	ROUGHNESS = rough;
 	vec3 w = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, wn = normalize(mat3(INV_VIEW_MATRIX) * NORMAL);

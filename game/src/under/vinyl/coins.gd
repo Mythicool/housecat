@@ -1,5 +1,5 @@
 extends Node3D
-## The sea of coins around the records. Some thousand coins lie on a bed of older ones: real forms, one draw for each quarter. A cat walks on it.
+## The sea of coins around the records. Some thousand coins lie on a bed of older ones: real forms, one draw for each visible patch. A cat walks on it.
 ## Two hundred at its shore are loose. They are pictures too, until the cat comes near: then one of a few bodies takes the place of the coin, it slides and rings, and when it lies still it is a picture again.
 
 const Giant := preload("res://src/under/giant.gd")
@@ -10,9 +10,11 @@ const FROM := Vector2(21.6, 8.0)
 const SIZE := Vector2(24.6, 19.0)
 const CELL := 0.5
 const STEP := 0.285                    ## metres between two coins
+const PATCHES := Vector2i(5, 4)        ## roughly five metres across, culled by the renderer
 const R := 0.17
 const THIN := 0.022
 const LOOSE := 210
+const STRIDE := 20                   ## transform, colour and custom data in a MultiMesh buffer
 const POOL := 22
 const NEAR := 0.62
 const FAR := 1.4
@@ -65,12 +67,13 @@ func build(under: Node3D, big: Vector3, second: Vector3) -> void:
 		c.shape = s
 		body.add_child(c)
 	await under.call(&"breath")
-	for i in 4:
+	for i in made.buffers.size():
+		if made.buffers[i].is_empty(): continue
 		_many("Coins%d" % i, made.coin, made.buffers[i])
-		lying += (made.buffers[i] as PackedFloat32Array).size() / 20
-		await under.call(&"breath")
+		lying += (made.buffers[i] as PackedFloat32Array).size() / STRIDE
+		if (i + 1) % PATCHES.x == 0: await under.call(&"breath")
 	_show = _many("LooseCoins", made.coin, made.loose)
-	lying += LOOSE
+	lying += places.size()
 	_first = places.duplicate()
 	_who.resize(POOL)
 	_who.fill(-1)
@@ -87,14 +90,18 @@ func _many(title: String, coin: Mesh, buffer: PackedFloat32Array) -> MultiMesh:
 	m.use_colors = true
 	m.use_custom_data = true
 	m.mesh = coin
-	m.instance_count = buffer.size() / 20
+	m.instance_count = buffer.size() / STRIDE
 	m.buffer = buffer
 	var i := MultiMeshInstance3D.new()
 	i.name = title
+	# The rigid bodies already supply interpolated transforms in _process.
+	# Interpolating those a second time trails the paw by a physics tick.
+	if title.begins_with("Loose"):
+		i.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		i.custom_aabb = AABB(Vector3(18, -0.5, -28), Vector3(36, 10, 56))
 	i.multimesh = m
 	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	if title.begins_with("Loose"): i.custom_aabb = AABB(Vector3(18, -0.5, -28), Vector3(36, 10, 56))
 	add_child(i)
 	return m
 
@@ -158,7 +165,10 @@ static func _coin(mat: Material) -> ArrayMesh:
 func _scatter(made: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	var four: Array[PackedFloat32Array] = [PackedFloat32Array(), PackedFloat32Array(), PackedFloat32Array(), PackedFloat32Array()]
+	# Give each static batch its own tight bounds. Keep the seeded traversal
+	# and all material rolls in the same order, including the loose shore.
+	var patches: Array[PackedFloat32Array] = []
+	for i in PATCHES.x * PATCHES.y: patches.append(PackedFloat32Array())
 	var shore: Array[Vector2] = []
 	var n := Vector2i(int(SIZE.x / STEP), int(SIZE.y / STEP))
 	for j in n.y:
@@ -174,9 +184,10 @@ func _scatter(made: Dictionary) -> void:
 			var b := Basis(Vector3(cos(way), 0, sin(way)), tip) * Basis(Vector3.UP, rng.randf() * TAU)
 			if rng.randf() < 0.5: b = b * Basis(Vector3.RIGHT, PI)
 			var at := _at(p) + Vector3.UP * (0.012 + rng.randf() * 0.030 + sin(tip) * R * 0.45)
-			_put(four[int(i * 2 >= n.x) + 2 * int(j * 2 >= n.y)], Transform3D(b.scaled_local(Vector3.ONE * size), at), rng)
-	made.buffers = four
+			var patch := (i * PATCHES.x / n.x) + PATCHES.x * (j * PATCHES.y / n.y)
+			_put(patches[patch], Transform3D(b.scaled_local(Vector3.ONE * size), at), rng)
 	var loose := PackedFloat32Array()
+	var moving := {}
 	places.clear()
 	for i in LOOSE:
 		if shore.is_empty(): break
@@ -185,8 +196,24 @@ func _scatter(made: Dictionary) -> void:
 		shore.remove_at(k)
 		var at := Transform3D(Basis(Vector3.UP, rng.randf() * TAU), _at(p) + Vector3.UP * (0.045 + rng.randf() * 0.02))
 		places.append(at)
+		moving[p] = true
 		_put(loose, at, rng)
+	# Loose coins are picked from the same grid after all the material rolls.
+	# Replace the fixed one there, otherwise a paw reveals an identical second
+	# coin and a tilted fixed face can cut right through the moving one.
+	for b in patches: _lift_loose(b, moving)
+	made.buffers = patches
 	made.loose = loose
+
+
+static func _lift_loose(b: PackedFloat32Array, moving: Dictionary) -> void:
+	var dst := 0
+	for src in range(0, b.size(), STRIDE):
+		if moving.has(Vector2(b[src + 3], b[src + 11])): continue
+		if dst != src:
+			for k in STRIDE: b[dst + k] = b[src + k]
+		dst += STRIDE
+	b.resize(dst)
 
 
 static func _put(b: PackedFloat32Array, x: Transform3D, rng: RandomNumberGenerator) -> void:

@@ -178,10 +178,15 @@ func dress(under: Node3D) -> void:
 
 
 func _draw(k: Kit, walnut: Material, brass: Material, black: Material, red: Material) -> void:
-	var long := _front + _tail - HEAD
-	var mid := (_tail - _front + HEAD) * 0.5
+	# Follow the collision box right up to the headshell. The retaining band
+	# clamps the brass socket around the end of the wood.
+	var long := _front + _tail - HEAD * 0.5
+	var mid := (_tail - _front + HEAD * 0.5) * 0.5
 	k.box(Vector3(WIDE, THICK, long), Vector3(0, -THICK * 0.5, mid), walnut, 0.035)
 	k.box(Vector3(WIDE * 0.62, 0.07, long * 0.96), Vector3(0, -THICK - 0.025, mid), walnut, 0.03)          # a keel, so that it looks as if it could carry somebody
+	k.box(Vector3(WIDE + 0.008, THICK + 0.008, 0.16), Vector3(0, -THICK * 0.5, -_front + 0.345), brass, 0.012)
+	for x: float in [-0.12, 0.12]:
+		k.box(Vector3(0.009, 0.004, long - 0.24), Vector3(x, 0.0, mid + 0.025), brass, 0.001)
 	for z: float in [-_front + HEAD * 0.62 + 0.05, -_front * 0.5, -0.36, 0.36, _tail - 0.10]:
 		k.box(Vector3(WIDE + 0.014, THICK + 0.014, 0.055), Vector3(0, -THICK * 0.5, z), brass, 0.012)
 		for x: float in [-1.0, 1.0]: k.sphere(Vector3(0.016, 0.007, 0.016), Vector3(x * WIDE * 0.33, 0.008, z), brass, 12)
@@ -189,11 +194,19 @@ func _draw(k: Kit, walnut: Material, brass: Material, black: Material, red: Mate
 	k.box(Vector3(0.38, 0.05, HEAD), Vector3(0, -0.025, -_front), brass, 0.02)
 	for x: float in [-1.0, 1.0]: k.box(Vector3(0.022, 0.09, HEAD - 0.06), Vector3(x * 0.178, -0.075, -_front), brass, 0.008)
 	k.box(Vector3(0.24, 0.13, 0.40), Vector3(0, -0.115, -_front - 0.02), red, 0.022)
-	k.box(Vector3(0.17, 0.05, 0.16), Vector3(0, -0.20, -_front - 0.12), black, 0.015)
-	k.rod(Vector3(0, -0.20, -_front - 0.06), Vector3(0, -0.262, -_front - 0.22), 0.012, brass)
-	k.lathe([[0.0, -0.335], [0.004, -0.332], [0.017, -0.27], [0.017, -0.25], [0.0, -0.25]], Vector3(0, 0, -_front - 0.21), brass, 0.001, 12)
+	# The tip lines up with needle() and reaches the disc 34 cm below the arm.
+	k.box(Vector3(0.17, 0.05, 0.12), Vector3(0, -0.20, -_front + 0.11), black, 0.015)
+	k.rod(Vector3(0, -0.20, -_front + 0.13), Vector3(0, -0.282, -_front), 0.012, brass)
+	k.lathe([[0.0, -0.348], [0.004, -0.344], [0.017, -0.29], [0.017, -0.27], [0.0, -0.27]], Vector3(0, 0, -_front), brass, 0.001, 12)
 	k.tube([Vector3(0.18, -0.03, -_front - 0.16), Vector3(0.30, -0.02, -_front - 0.17), Vector3(0.40, 0.03, -_front - 0.18), Vector3(0.44, 0.10, -_front - 0.18)], [0.017, 0.013], Kit.HERE, brass)
-	for x: float in [-1.0, 1.0]: for z: float in [-0.13, 0.13]: k.lathe([[0.022, 0.0], [0.022, 0.010], [0.018, 0.013], [0.0, 0.013]], Vector3(x * 0.075, 0.0, -_front + z), brass, 0.002, 16)
+	for z: float in [-0.18, -0.12, -0.06, 0.0, 0.06, 0.12, 0.18]:
+		k.box(Vector3(0.08, 0.003, 0.025), Vector3(0, 0.0, -_front + z), black, 0.001)
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-0.13, 0.13]:
+			var bolt := Vector3(x * 0.103, 0.0, -_front + z)
+			k.lathe([[0.026, 0.0], [0.026, 0.004], [0.0, 0.004]], bolt, black, 0.001, 16)
+			k.lathe([[0.022, 0.004], [0.022, 0.010], [0.018, 0.013], [0.0, 0.013]], bolt, brass, 0.002, 16)
+			k.box(Vector3(0.033, 0.002, 0.005), Transform3D(Basis(Vector3.UP, x + z * 9.0), bolt + Vector3.UP * 0.013), black, 0.0007)
 	# the weight hangs below the tail, so the way over it is free
 	k.lathe([[0.0, -0.20], [0.17, -0.20], [0.185, -0.185], [0.185, -0.07], [0.175, -0.06], [0.175, -0.04], [0.185, -0.03], [0.185, 0.185], [0.17, 0.20], [0.0, 0.20]], Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, -THICK - 0.21, minf(_tail * 0.45, 1.1))), brass, 0.004, 40)
 	k.box(Vector3(0.05, 0.10, 0.20), Vector3(0, -THICK - 0.04, minf(_tail * 0.45, 1.1)), brass, 0.01)

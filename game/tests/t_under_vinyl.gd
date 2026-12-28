@@ -13,7 +13,14 @@ func go() -> void:
 	cat = World.cat
 	if not expect(v != null, "the records are there"): return
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _at: Vector3) -> void: tricks.append([id, words, points]))
-	for id: StringName in [&"stand", &"spin", &"fling", &"dice", &"arms", &"coins", &"blow", &"home"]: if wants(id): await call("_" + id)
+	var many := 0
+	for id: StringName in [&"stand", &"spin", &"fling", &"dice", &"arms", &"coins", &"blow", &"home"]:
+		if not wants(id): continue
+		if many > 0:          # a visit of its own: the part before leaves the records turning and coins lying elsewhere
+			await home()
+			await there()
+		many += 1
+		await call("_" + id)
 	if World.arg("only").contains("cost"): await _cost()
 	if World.arg("only").contains("look"): await _look()          # they need a window
 	expect(cat.rescues == 0, "the cat was never lost")
@@ -180,6 +187,34 @@ func _arms() -> void:
 func _coins() -> void:
 	var c: Node3D = v.coins
 	print("  %d coins lie, %d of them are loose" % [c.lying, c.places.size()])
+	var mesh := (c.get_node("LooseCoins") as MultiMeshInstance3D).multimesh.mesh as ArrayMesh
+	var faces := mesh.get_faces()
+	var empty := 0
+	var area := Vector2.ZERO
+	for i in range(0, faces.size(), 3):
+		var normal := (faces[i + 2] - faces[i]).cross(faces[i + 1] - faces[i])
+		if normal.is_zero_approx(): empty += 1
+		area[int(normal.y < 0.0)] += absf(normal.y) * 0.5
+	var footprint: float = PI * c.R * c.R
+	expect(empty == 0 and minf(area.x, area.y) > footprint * 0.97,
+		"both coin faces cover the rim, %d empty triangles in %d, %d vertices" % [empty, faces.size() / 3, mesh.surface_get_array_len(0)])
+	var loose := {}
+	for original: Transform3D in c._first:
+		loose[Vector2(original.origin.x, original.origin.z)] = true
+	var copies := 0
+	var total := 0
+	var span := Vector2.ZERO
+	for patch: MultiMeshInstance3D in c.find_children("Coins*", "MultiMeshInstance3D", false, false):
+		var pile := patch.multimesh
+		var bounds := pile.get_aabb().size
+		span = span.max(Vector2(bounds.x, bounds.z))
+		total += pile.instance_count
+		for j in pile.instance_count:
+			var centre := pile.get_instance_transform(j).origin
+			if loose.has(Vector2(centre.x, centre.z)): copies += 1
+	expect(total == 3700 and total + loose.size() == c.lying and span.x < 6.0 and span.y < 6.0,
+		"%d fixed coins, largest patch spans %.2f by %.2f m" % [total, span.x, span.y])
+	expect(loose.size() == c.LOOSE and copies == 0, "%d loose coins have %d fixed copies below them" % [loose.size(), copies])
 	# through the thickest heap of loose ones, at a run
 	var best := 0
 	var most := 0
@@ -288,9 +323,60 @@ func _look() -> void:
 	v.speed = 20.0 * TAU / 60.0
 	v.arms[0].shove(v.arms[0].needle(), Vector3.UP)
 	await put_on(0, 2.6, 150.0)
+	if World.arg("bearings") != "": await _bearings()
 	var list: Array = []
 	for k: String in World.arg("views", "abcdefgh"): list.append(VIEWS[k])
 	await sheet("under/vinyl_sheet", list, 2, 960)
 	game_view()
 	await wait(40)
 	await snap("under/vinyl_game")
+
+
+## The hub and record share their yaw. In the hub's frame the low
+## and high points of a full revolution are both present at once.
+func _bearings() -> void:
+	for i in v.records.size():
+		var disc: Node3D = v.records[i]
+		var foot: Node3D = v.feet[i]
+		var pad := disc.get_node(^"Mat") as MeshInstance3D
+		var hub := foot.get_node(^"Turns" if i == 0 else ^"Ends") as MeshInstance3D
+		var below := disc.global_transform.affine_inverse() * hub.global_transform
+		var vinyl := (disc.get_node(^"Looks") as MeshInstance3D).mesh
+		var low := vinyl.get_aabb().position.y
+		var high := -INF
+		for j in hub.mesh.get_surface_count():
+			var points: PackedVector3Array = hub.mesh.surface_get_arrays(j)[Mesh.ARRAY_VERTEX]
+			for point in points: high = maxf(high, (below * point).y)
+		var gap := low - high
+		var mat_to_hub := below.affine_inverse()
+		var base := pad.mesh.get_aabb().position.y
+		var far := -INF
+		var rim: PackedVector3Array = pad.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for p in rim:
+			if p.y < base + 0.0001: far = maxf(far, (mat_to_hub * p).y)
+		var overlap := hub.mesh.get_aabb().end.y - far
+		expect(gap > 0.0 and overlap > 0.0 and pad.mesh.get_aabb().end.y >= low,
+			"record %d, %.1f mm clear of the rigid support, mat seated by %.1f mm or more" % [i + 1, gap * 1000.0, overlap * 1000.0])
+	await sheet("under/bearings", [
+		[Vector3(34.65, 2.14, 18.11), Vector3(36.5, 2.16, 19.5), 32.0],
+		[Vector3(36.91, 1.21, 21.74), Vector3(36.63, 1.89, 20.61), 52.0],
+		[Vector3(41.24, 3.47, 12.58), Vector3(43.0, 3.42, 13.0), 36.0],
+		[Vector3(28.1, 0.93, 19.5), Vector3(28.5, 0.89, 18.1), 40.0]
+	], 2, 800, 12)
+	# The tack sits at the UV join. Stop only for these macro shots.
+	v.set_physics_process(false)
+	var views := []
+	for i in [1, 2]:
+		var foot: Node3D = v.feet[i]
+		var spool := foot.get_node(^"Turns") as MeshInstance3D
+		var around: float = spool.mesh.surface_get_material(0).get_shader_parameter("around")
+		var uv: PackedVector2Array = spool.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+		var length := 0.0
+		for st in uv: length = maxf(length, st.x)
+		expect(absf(length - around) < 0.0001, "the winding on reel %d spans one full turn" % (i + 1))
+		var r := around / TAU
+		var high := (foot.get_node(^"Ends") as MeshInstance3D).mesh.get_aabb().end.y - 0.031
+		views.append([foot.to_global(Vector3(r + 0.73, high - 0.52, 0.12)),
+			foot.to_global(Vector3(r, high - 0.32, 0)), 44.0])
+	await sheet("under/winding", views, 2, 750, 12)
+	v.set_physics_process(true)
