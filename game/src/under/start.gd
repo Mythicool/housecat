@@ -5,21 +5,18 @@ extends "res://src/main.gd"
 
 const Boot := preload("res://src/under/boot.gd")
 const Reader := preload("res://src/under/reader.gd")
-const OWN := "Housecat The Under"          ## this name gives the program a folder of its own for lives and settings
-const DOOR := 47261                        ## only on this computer: the first copy listens here and says its name to whoever knocks
-
-static var _door: TCPServer
-static var _guest: StreamPeerTCP
+const OneCopy := preload("res://src/under/one_copy.gd")
+const OWN := OneCopy.OWN          ## this name gives the program a folder of its own for lives and settings
 
 
 func _ready() -> void:
 	World.read_args()
 	if not World.is_test:
-		if is_second(DOOR):
+		if OneCopy.is_second(OneCopy.DOOR):
 			OS.alert("Housecat The Under is open already. Two copies would write over each other's life.", OWN)
 			get_tree().quit()
 			return
-		keep_the_door(self)
+		OneCopy.keep_the_door(self)
 		# Started from source the project has the name of the normal game, and that one throws away what it does not know in a life.
 		var at_home := OS.get_user_data_dir().get_file() == OWN
 		if not at_home:
@@ -48,44 +45,6 @@ func _calm_the_card() -> void:
 	var part: float = Cfg.v("video/render_scale")
 	if part <= 0.0: part = level.scale
 	ProjectSettings.set_setting("rendering/anti_aliasing/quality/msaa_3d", Viewport.MSAA_2X if part < 0.99 else int(level.msaa))
-
-
-## True when another copy of this program answers. A port that somebody else uses or blocks must keep nobody from playing.
-static func is_second(port: int) -> bool:
-	_door = TCPServer.new()
-	if _door.listen(port, "127.0.0.1") == OK: return false
-	_door = null
-	var knock := StreamPeerTCP.new()
-	if knock.connect_to_host("127.0.0.1", port) != OK: return false
-	var until := Time.get_ticks_msec() + 1200
-	while Time.get_ticks_msec() < until:
-		knock.poll()
-		if knock.get_status() == StreamPeerTCP.STATUS_ERROR or knock.get_status() == StreamPeerTCP.STATUS_NONE: return false
-		if knock.get_status() == StreamPeerTCP.STATUS_CONNECTED and knock.get_available_bytes() >= OWN.length(): return knock.get_utf8_string(OWN.length()) == OWN
-		OS.delay_msec(10)
-	return false
-
-
-static func keep_the_door(host: Node) -> void:
-	if _door == null: return
-	var t := Timer.new()
-	t.name = "Door"
-	t.wait_time = 0.2
-	t.autostart = true
-	t.ignore_time_scale = true
-	t.process_mode = Node.PROCESS_MODE_ALWAYS          # the game rests in the background
-	t.timeout.connect(answer)
-	t.tree_exiting.connect(func() -> void:          # not later: at the very end of the program there is no network any more
-		if _door: _door.stop()
-		_door = null
-		_guest = null)
-	host.add_child(t)
-
-
-static func answer() -> void:
-	while _door and _door.is_connection_available():
-		_guest = _door.take_connection()          # kept until the next one comes, or the words are gone with it
-		_guest.put_data(OWN.to_utf8_buffer())
 
 
 ## Only the new program's first start. Never consume, rename or rewrite the original.

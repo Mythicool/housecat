@@ -5,6 +5,7 @@ extends "res://tests/under_bench.gd"
 ## --only=reading while the shaders are read (exit2), --only=translating while the job prepares them, --only=closing while the hall is being built, --only=leaving right after a visit, while a job on another core still goes on (exit1)
 
 const Start := preload("res://src/under/start.gd")
+const OneCopy := preload("res://src/under/one_copy.gd")
 
 
 func go() -> void:
@@ -20,25 +21,25 @@ func go() -> void:
 ## Two copies: the second one must notice the first, and a stranger on the port must keep nobody from playing.
 func _door() -> void:
 	var port := 47300 + randi() % 400
-	expect(not Start.is_second(port), "the first copy plays")
-	var first: TCPServer = Start._door
+	expect(not OneCopy.is_second(port), "the first copy plays")
+	var first: TCPServer = OneCopy._door
 	var host := Thread.new()
 	host.start(func() -> void:
 		var guests: Array[StreamPeerTCP] = []
 		for i in 150:
 			if first.is_connection_available():
 				guests.append(first.take_connection())
-				guests[-1].put_data(Start.OWN.to_utf8_buffer())
+				guests[-1].put_data(OneCopy.OWN.to_utf8_buffer())
 			OS.delay_msec(10))
-	expect(Start.is_second(port), "a second copy is noticed")
+	expect(OneCopy.is_second(port), "a second copy is noticed")
 	host.wait_to_finish()
 	first.stop()
 	var stranger := TCPServer.new()
 	stranger.listen(port + 1, "127.0.0.1")
-	expect(not Start.is_second(port + 1), "a stranger on this port keeps nobody from playing")
+	expect(not OneCopy.is_second(port + 1), "a stranger on this port keeps nobody from playing")
 	stranger.stop()
-	expect(not Start.is_second(port + 2), "and a third port is free")
-	Start.keep_the_door(self)          # stays open until the program ends: it has to end without a crash
+	expect(not OneCopy.is_second(port + 2), "and a third port is free")
+	OneCopy.keep_the_door(self)          # stays open until the program ends: it has to end without a crash
 
 
 func _pictures() -> void:

@@ -23,6 +23,15 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: the engine's own readers read the files (`ResourceLoader.load_threaded_request`), and the job begins when all are in memory. The scripts of the parts, of the shell and of the spire are read the same way: `await under.read(path)`. When the program ends, the job stops after the shader that it has in its hands. The textures of the place are collected even when the program ends before the module `gen` has begun.
 - **Proof**: `tools/under/ends.sh` closes the program at six moments. Six times exit 0. With the code before, `check` and `reading` end with exit 124.
 
+## export1 · `tools/under/export.sh` could build no program from 27 December on. · DONE 28 December
+
+`src/under/start.gd` · found 28 December · place proven by trying, the reason inside the engine is not known · repaired
+
+- **Steps**: `bash tools/under/export.sh`. `exit2` stopped it at the check of the scripts. Behind that lay a second fault: the program was built, but the log had `ERROR: 292 resources still in use at exit`, and the script takes no program with an error in its log.
+- **Cause**: Godot loads each scene while it exports. Since 27 December the functions of `start.gd` used static variables of `start.gd` itself, for the door that keeps a second copy away. One such function was enough to keep 289 files in memory. With all of them emptied, or with the start of 26 December, there was no error.
+- **Repair**: the door has a file of its own, `src/under/one_copy.gd`.
+- **Proof**: a fresh export with all three start scenes ends with exit 0 and without an error. `t_under_safe --only=door` is green.
+
 ## exit3 · Whoever closes the window while the kitchen, the hall or the office is being built leaves a program that never ends. · OPEN, a fault of the old game
 
 `src/house/rooms/kitchen.gd:28`, `src/house/rooms/hall.gd:28`, `src/house/rooms/office.gd:27` · found 28 December · cause proven in the kitchen, the other two have the same lines · not repaired, because these files do not belong to The Under
