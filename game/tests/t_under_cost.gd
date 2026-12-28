@@ -6,7 +6,7 @@ extends "res://tests/under_bench.gd"
 ##   shots      the views as pictures without a word on them, for your own eye and for tools/under/blind.sh
 ##   first      goes in once and looks at everything for the first time, without any wait before: how long does the picture stop? Only start.gd keeps these stops away, so it needs its scene:
 ##              bash tools/gd.sh 500 --audio-driver Dummy --resolution 2560x1440 res://under.tscn -- --auto=t_under_cost --ui --mind --only=first
-## --view=arrival,crown chooses among them, --of=arrival those in which the suspects are switched. shots are 960 wide, --wide=0 keeps every pixel.
+## Soon after its start the game still works beside the picture and the first view looks slow (57 instead of 118 pictures a second), so it waits a minute. --rest=3 does not. --view=arrival,crown chooses among them, --of=arrival those in which the suspects are switched. shots are 960 wide, --wide=0 keeps every pixel.
 
 const Album := preload("res://tests/t_under_all.gd")
 const VIEWS: Array[StringName] = [&"arrival", &"crown", &"vinyl", &"dunes", &"east", &"back", &"above"]
@@ -20,7 +20,7 @@ func go() -> void:
 	await there()
 	check_parts()
 	await TexBaker.finish()
-	await secs(3.0)
+	await secs(float(World.arg("rest", "3" if World.arg("only") == "shots" else "60")))
 	var chosen := views()
 	if World.arg("only").contains("shots"): for v in chosen: await _shot(v)
 	if World.arg("only").contains("views"): for v in chosen: await _speed(v)

@@ -1,5 +1,13 @@
 # The Under: diary, newest first
 
+**28 December, 12:20, the light costs less and shows more.** At 2560 x 1440 on the last commit: arrival 107 pictures a second (was 88), crown 105 (103), east 95 (85), back 119 (111), above 94 (85). No picture took longer than 32 ms.
+- The dear thing was not the walls but the fine grid of the fog. The shafts of light are worked out for each point of the picture now, and the fog has the grid of the house again. Mirror images are only made near the records, and lamps that are out are hidden.
+- The cat and all things throw a soft shade where they touch. The rows of the walls have sunk, every sixth row shows the short sides of its bricks, and the edge of the coins has no black pit any more.
+- Hairs, dust and motes were thinner than a point of the picture, because a number of the engine is negative on this card. They flickered. That is repaired in five shaders.
+- First looks after a real start: at most 50 ms at the very first start and 37 ms later. The first picture of the storm still takes 59 ms, 153 at the very first start.
+- Gemini, before and now in the same call: arrival, east and records now first, the dunes before. The walls and specks it blamed there are repaired, but it has not seen that.
+- The table of all costs is in STATE of `briefs/R2.md`, the test is `t_under_cost`.
+
 **28 December, 10:20, all open work is committed.** The work of Codex, R1, R2 and T9 lay in 81 changed and 18 new files. It was read, played and committed part by part, 6cfca37 to 42d1bbf. All tests ran in a copy "last commit plus The Under", because the program is built from the last commit.
 - Two files used functions of the old game that are not committed there. In the program the cushion and the sounds would not have loaded. The ball has a winding of its own now, and the sounds ask first.
 - Repaired on the way: a dusty cat leaves gray prints again. The end of the slide dips into the cushion. The two fingers find a button again. A giant tumbler has clean facets.
