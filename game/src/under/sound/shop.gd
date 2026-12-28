@@ -30,7 +30,7 @@ func build(under: Node3D) -> void:
 	var found := []
 	await under.call(&"aside", func() -> void:
 		_file = HOME + "sound_%s.bin" % _key()
-		found.append(_read(_file)))
+		found.append(_read(_carried(_file))))
 	if not (found[0] as Dictionary).is_empty():
 		from_cache = true
 		_come_in(found[0], 0.0)
@@ -49,6 +49,12 @@ func build(under: Node3D) -> void:
 		_left += 1
 		Sfx.work(_render.bind(s, now, _back))
 	if Sfx.bank: Sfx.work(Trio.press.bind(Trio.Press.new(Sfx.bank), _pressed))
+
+
+## A finished program can bring its sounds along. Only a newer house knows where they lie, so it is asked by name: with an older one everything comes from the cache, as always.
+static func _carried(file: String) -> String:
+	var keep: GDScript = load("res://src/gen/keep.gd")
+	return keep.call(&"source", file) if keep.has_method(&"source") else file
 
 
 ## Every take has its own fixed chance, so a sound is the same on every computer.

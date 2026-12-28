@@ -14,7 +14,8 @@ func go() -> void:
 	_music = Music.on
 	_air = Ambience.on
 	var parts := [&"sound"]
-	if wants(&"machines") or wants(&"quiet") or wants(&"cost") or wants(&"storm"):
+	var revisit_machines := wants(&"machines") or wants(&"quiet")
+	if revisit_machines or wants(&"cost") or wants(&"storm"):
 		parts.append_array([&"metronome", &"cliffs", &"vinyl", &"storm", &"dunes"])
 	await there(parts)
 	sound = under.part(&"sound")
@@ -22,6 +23,9 @@ func go() -> void:
 	var until := Time.get_ticks_msec() + 40000
 	while not sound.playing and Time.get_ticks_msec() < until: await wait()
 	if not expect(sound.playing, "workshop finished and the hall woke up"): return
+	var loop_count := sound._loops.size()
+	var wires := sound._wires.duplicate()
+	var fallback := sound._fallback.duplicate()
 	if wants(&"make"): _make()
 	if wants(&"loops"): _loops()
 	if wants(&"quiet"): await _quiet()
@@ -29,12 +33,17 @@ func go() -> void:
 	if wants(&"cost"): await _cost()
 	if wants(&"storm"): await _vacuum()
 	game_view()
-	await _leave()
-	if wants(&"loops"):
-		await there()
-		expect(sound.playing, "the second visit starts without rebuilding")
-		_loops()
-		await _leave()
+	await _leave(fallback)
+	if wants(&"loops") or revisit_machines:
+		await _restart(loop_count, wires, "on the second visit")
+		if revisit_machines:
+			_callbacks_once("on return")
+			await _rapid_return()
+		await _leave(fallback, revisit_machines)
+	if revisit_machines:
+		await _restart(loop_count, wires, "after the immediate departure")
+		_callbacks_once("after the immediate departure")
+		await _leave(fallback)
 
 
 func _make() -> void:
@@ -96,8 +105,8 @@ func _loops() -> void:
 	expect(sound.loop(&"unknown_name") == 0 and sound.heard == n, "unknown names are silent")
 	var live := sound._loops.size()
 	for h in sound._loops:
-		if not Sfx.is_on(h): live -= 1
-	expect(live >= 4 and live == sound._loops.size(), "the hall and three bright cracks are playing")
+		if not Sfx.is_on(h) or sound._loops.count(h) != 1: live -= 1
+	expect(live >= 4 and live == sound._loops.size(), "each hall loop has a distinct live handle")
 
 
 func _quiet() -> void:
@@ -210,18 +219,113 @@ func _cost() -> void:
 	await perf("hall sound", 1.0)
 
 
-func _leave() -> void:
-	var held := sound._loops + sound._peal
+func _restart(loop_count: int, wires: Array[Array], stage: String) -> void:
+	await there()
+	expect(sound.playing and sound.is_processing() and sound._peal.is_empty(), "the hall starts cleanly %s" % stage)
+	_loops()
+	expect(sound._loops.size() == loop_count, "one set of loops starts %s" % stage)
+	var connected := sound._wires.size() == wires.size()
+	for link in wires:
+		if link[0].is_null() or not link[0].is_connected(link[1]): connected = false
+	expect(connected, "one set of callbacks is connected %s" % stage)
+	for machine: Node in sound._fallback:
+		expect(not machine.own_sound, "the hall takes over sound for %s %s" % [machine.name, stage])
+
+
+func _callbacks_once(stage: String) -> void:
+	var clock: Node = under.part(&"metronome")
+	var storm: Node = under.part(&"storm")
+	var heard := sound.heard
+	clock.ticked.emit(1)
+	expect(sound.heard == heard + 1, "one clock tick plays once %s" % stage)
+	var tails := sound._peal.size()
+	storm.keys.struck.emit(1, 1.0)
+	expect(sound._peal.size() == tails + 1 and Sfx.is_on(sound._peal.back()), "one key strike rings once %s" % stage)
+
+
+func _rapid_visits(wires: Array[Array] = []) -> Array[int]:
+	var count := sound._loops.size()
+	var fallback := sound._fallback.duplicate()
+	var old: Array[int] = []
+	# Keep all three returns in one frame so even the first 0.16 s fade is still pending.
+	for visit in range(1, 4):
+		old.append_array(sound._loops)
+		# A strike from the previous test can already have finished.
+		for h in sound._peal:
+			if Sfx._loops.has(h): old.append(h)
+		wires.append_array(sound._wires)
+		sound.sleep()
+		sound.wake()
+		var overlap := sound.playing and count > 0 and sound._loops.size() == count and sound._peal.is_empty()
+		for h in old:
+			if not Sfx._loops.has(h) or h in sound._loops: overlap = false
+		for h in sound._loops:
+			if not Sfx.is_on(h) or sound._loops.count(h) != 1: overlap = false
+		expect(overlap, "rapid return %d starts distinct loops while all earlier sounds fade" % visit)
+		expect(sound._fallback == fallback, "rapid return %d keeps the original machine settings" % visit)
+		_callbacks_once("on rapid return %d" % visit)
+	return old
+
+
+func _rapid_return() -> void:
+	var old := _rapid_visits()
+	var fresh := sound._loops.duplicate()
+	await secs(0.45)
+	expect(_handles_stopped(old), "loops and key tails from every earlier visit finish fading")
+	var live := sound.playing and sound._loops == fresh
+	for h in fresh:
+		if not Sfx.is_on(h): live = false
+	expect(live, "only the final visit's loops survive the overlapping fades")
+	_callbacks_once("after all fades")
+
+
+func _handles_stopped(handles: Array) -> bool:
+	for h: int in handles:
+		if Sfx._loops.has(h): return false
+	return true
+
+
+func _check_departure(wires: Array[Array], fallback: Dictionary) -> void:
+	expect(not sound.playing and not sound.is_processing() and sound._loops.is_empty() and sound._peal.is_empty(),
+		"the hall releases its loops and stops processing on departure")
+	var disconnected := sound._wires.is_empty()
+	for link in wires:
+		if not link[0].is_null() and link[0].is_connected(link[1]): disconnected = false
+	expect(disconnected, "the hall disconnects every visit's callbacks on departure")
+	for machine: Node in fallback:
+		expect(machine.own_sound == fallback[machine], "leaving restores the sound setting for %s" % machine.name)
+
+
+func _leave(fallback: Dictionary, rapid := false) -> void:
+	expect(sound._fallback == fallback, "each visit saves the original machine sound settings")
+	var wires: Array[Array] = []
+	var held: Array[int] = []
+	if rapid: held = _rapid_visits(wires)
+	held.append_array(sound._loops)
+	held.append_array(sound._peal)
+	wires.append_array(sound._wires)
+	if wants(&"machines") or wants(&"quiet"):
+		var storm: Node = under.part(&"storm")
+		expect(fallback.has(under.part(&"metronome")) and fallback.has(storm.keys) and fallback.has(storm.nozzle),
+			"the clock, keys and nozzle all have saved sound settings")
 	sound.play(&"far_radio", Hall.CLOCK)
 	var voices := sound._voices.duplicate()
+	if rapid:
+		# Stop the final visit in this frame, before the scene transition can advance any fade.
+		var pending := not held.is_empty()
+		for h in held:
+			if not Sfx._loops.has(h): pending = false
+		expect(pending, "the final departure starts before any visit's fade finishes")
+		sound.sleep()
+		_check_departure(wires, fallback)
 	await under.leave(&"test")
 	await secs(0.45)
+	expect(_handles_stopped(held), "all visits' loops and key tails stop within half a second")
+	_check_departure(wires, fallback)
 	var audible := false
-	for h in held:
-		if Sfx._loops.has(h): audible = true
 	for p: AudioStreamPlayer3D in voices:
 		if p.stream == voices[p] and p.playing: audible = true
-	expect(not audible and not sound.playing and sound._wires.is_empty(), "no sound from the hall remains within half a second")
+	expect(not audible and not sound.playing, "no sound from the hall remains within half a second")
 	expect(Music.on == _music and Ambience.on == _air, "house audio settings restored")
 
 
