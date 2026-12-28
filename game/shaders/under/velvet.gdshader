@@ -62,7 +62,7 @@ void fragment() {
 		vec3 d = -v;
 		float down = max(dot(v, n), 0.16);
 		vec2 slide = (d.xz + n.xz * dot(v, n)) / down * cloth_high;
-		float px = far * 2.0 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
+		float px = far * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
 		float lod = max(log2(px / sqrt(down) / PILE_TILE * 1024.0) - 0.5, 0.0);
 		int steps = int(mix(11.0, 6.0, clamp(down * 1.4 + lod * 0.2, 0.0, 1.0)));
 		float was_h = 1.0, was_t = 0.0;

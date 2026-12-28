@@ -29,7 +29,7 @@ const OUTLINE := 0.9                           ## energy of the light behind the
 const NO_SUN := 1 << 19                        ## picture layer of boards and beams: the sun is behind them, but in their joints it would still draw bright dots
 const LACQUER := AABB(Vector3(26.0, 0.0, 5.0), Vector3(22.0, 9.0, 23.0))          ## only from here one sees what the records mirror: the arm, the dice. Everywhere else mirror images cost 0.5 ms of the card and show nothing
 const OUT := 0.002                             ## a lamp below this energy is switched off
-const BALLS := {&"under_hips": ["hips", 0.028], &"under_chest": ["chest", 0.022]}          ## the body of the cat as two balls for the shade below it: bone, radius squared
+const BALLS := {&"under_hips": ["hips", 0.018], &"under_chest": ["chest", 0.014]}          ## the body of the cat as two balls for the shade below it: bone, radius squared
 
 var cracks: Array[Dictionary] = []
 var sun: DirectionalLight3D

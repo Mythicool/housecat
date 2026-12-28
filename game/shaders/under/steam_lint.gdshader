@@ -18,7 +18,7 @@ void vertex() {
 	vec3 p = VERTEX + vec3(cos(a) * out_, y, sin(a) * out_);
 	vec4 v = VIEW_MATRIX * vec4(p, 1.0);
 	float size = mix(0.010, 0.034, COLOR.g * COLOR.g * COLOR.a);
-	float px = -v.z * 2.0 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
+	float px = -v.z * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
 	float want = max(size, px * 1.4);
 	thin = (size / want) * (size / want) * smoothstep(0.1, 0.4, -v.z) * smoothstep(tall, tall - 0.8, y) * smoothstep(0.0, 0.3, y) * step(0.05, tall);
 	lit = (0.8 + 1.4 * pow(0.5 + 0.5 * sin(now * (1.0 + 2.0 * COLOR.b) + a * 3.0), 3.0)) * (1.0 + swell) + 3.0 * steam_sun(p);

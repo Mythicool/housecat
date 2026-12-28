@@ -17,9 +17,9 @@ void vertex() {
 	p += normalize(away + 1e-4) * 0.16 * exp(-dot(away, away) * 9.0) * cat_pos.w;
 	vec4 v = VIEW_MATRIX * vec4(p, 1.0);
 	float size = mix(0.0016, 0.0062, COLOR.a * COLOR.a * COLOR.a);
-	float px = -v.z * 2.0 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
+	float px = -v.z * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);          // upside down on this card, so it is negative
 	float want = max(size, px * 1.5);
-	thin = pow(size / want, 2.0) * smoothstep(0.05, 0.30, -v.z);
+	thin = pow(size / want, 2.0) * smoothstep(0.15, 1.9, -v.z) * min(px * 3.0 / want, 1.0);          // right before the lens a mote is a blur and not a white ball
 	glint = 0.35 + 1.3 * pow(0.5 + 0.5 * sin(t * (0.6 + 1.7 * COLOR.r) + r.y * 3.0), 3.0);
 	v.xy += (UV - 0.5) * want * 2.0;
 	VERTEX = (inverse(MODELVIEW_MATRIX) * v).xyz;

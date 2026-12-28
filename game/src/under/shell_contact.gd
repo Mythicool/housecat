@@ -9,6 +9,7 @@ const SIZE := Vector2i(288, 448)
 const FLOOR := 0.5
 const TOUCH := 0.16                            ## what hangs lower than that stands on the floor
 const HIGH := 1.7                              ## what hangs higher gives no shade of its own
+const TALL := 0.7                              ## what ends lower than that keeps less light away: the edge of the coins is a finger high and had a black pit around it
 
 
 ## For the material of the floor. It fades in, because the cat is there already.
@@ -39,7 +40,7 @@ static func _low_part(c: CollisionShape3D) -> PackedVector3Array:
 		if h.x > 17.0 or h.z > 17.0: return r
 		var p: Array[Vector3] = []
 		for i in 8: p.append(at * Vector3(h.x if i & 1 else -h.x, h.y if i & 2 else -h.y, h.z if i & 4 else -h.z))
-		if _lowest(p) < FLOOR + HIGH: for q: int in [0, 1, 5, 0, 5, 4, 0, 1, 3, 0, 3, 2, 4, 5, 7, 4, 7, 6, 0, 2, 6, 0, 6, 4, 1, 3, 7, 1, 7, 5]: r.append(p[q])
+		if _lowest(p) < FLOOR + HIGH: for q: int in [0, 1, 5, 0, 5, 4, 0, 1, 3, 0, 3, 2, 4, 5, 7, 4, 7, 6, 0, 2, 6, 0, 6, 4, 1, 3, 7, 1, 7, 5, 2, 3, 7, 2, 7, 6]: r.append(p[q])
 	elif s is ConcavePolygonShape3D: r = (s as ConcavePolygonShape3D).get_faces()
 	elif s is ConvexPolygonShape3D or s is CylinderShape3D or s is SphereShape3D or s is CapsuleShape3D:
 		var p: Array[Vector3] = []
@@ -49,10 +50,13 @@ static func _low_part(c: CollisionShape3D) -> PackedVector3Array:
 			for i in 16: for y: float in [b.position.y, b.end.y]: p.append(at * Vector3(cos(i * TAU / 16.0) * b.size.x * 0.5, y, sin(i * TAU / 16.0) * b.size.z * 0.5))
 		var low := _lowest(p)
 		if low > FLOOR + HIGH: return r
+		var high := low
 		var flat := PackedVector2Array()
-		for v in p: flat.append(Vector2(v.x, v.z))
+		for v in p:
+			flat.append(Vector2(v.x, v.z))
+			high = maxf(high, v.y)
 		var hull := Geometry2D.convex_hull(flat)
-		for i in range(1, hull.size() - 2): for q: int in [0, i, i + 1]: r.append(Vector3(hull[q].x, low, hull[q].y))
+		for y: float in [low, high]: for i in range(1, hull.size() - 2): for q: int in [0, i, i + 1]: r.append(Vector3(hull[q].x, y, hull[q].y))
 	return r
 
 
@@ -66,17 +70,25 @@ static func _draw(list: Array[Array]) -> Image:
 	var air := PackedFloat32Array()          # metres of air between the floor and what is above it
 	air.resize(SIZE.x * SIZE.y)
 	air.fill(9.0)
+	var top := PackedFloat32Array()          # how far it reaches up there, downwards, because _fill() keeps the lowest
+	top.resize(air.size())
 	for a in list:
 		var t: PackedVector3Array = (a[1] as Transform3D) * (a[0] as PackedVector3Array)
 		for i in range(0, t.size() - 2, 3):
 			var low := minf(t[i].y, minf(t[i + 1].y, t[i + 2].y)) - FLOOR
-			if low < HIGH and low > -1.4: _fill(air, (Vector2(t[i].x, t[i].z) - FROM) / CELL, (Vector2(t[i + 1].x, t[i + 1].z) - FROM) / CELL, (Vector2(t[i + 2].x, t[i + 2].z) - FROM) / CELL, maxf(low, 0.0))
-	var foot := air.duplicate()          # cells to the next thing that touches the floor
-	for i in foot.size(): foot[i] = 0.0 if air[i] < TOUCH else 99.0
-	_spread(foot)
+			var high := maxf(t[i].y, maxf(t[i + 1].y, t[i + 2].y)) - FLOOR
+			var on: Array[Vector2] = []
+			for q in 3: on.append((Vector2(t[i + q].x, t[i + q].z) - FROM) / CELL)
+			if low < HIGH and low > -1.4: _fill(air, on[0], on[1], on[2], maxf(low, 0.0))
+			if high > 0.05: _fill(top, on[0], on[1], on[2], -minf(high, TALL))
+	var foot := air.duplicate()          # cells to the next thing that touches the floor, a low one counts as if it were further away
 	var over := PackedFloat32Array()
 	over.resize(air.size())
-	for i in air.size(): over[i] = clampf(1.0 - air[i] / HIGH, 0.0, 1.0)
+	for i in air.size():
+		var tall := -top[i] / TALL
+		foot[i] = (1.0 - tall) * 1.2 / CELL if air[i] < TOUCH else 99.0
+		over[i] = clampf(1.0 - air[i] / HIGH, 0.0, 1.0) * tall
+	_spread(foot)
 	for turn in 2: _blur(over, 3)
 	var bytes := PackedByteArray()
 	bytes.resize(air.size() * 2)

@@ -30,7 +30,7 @@ void vertex() {
 	vec4 e = VIEW_MATRIX * vec4(p, 1.0), e2 = VIEW_MATRIX * vec4(q, 1.0);
 	bool flake = rnd.w > 0.90;
 	float size = flake ? mix(0.16, 0.50, rnd.y) : mix(0.006, 0.020, rnd.y * rnd.y);
-	float px = -e.z * 2.0 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y), want = max(size, px * 1.2);
+	float px = -e.z * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y), want = max(size, px * 1.2);
 	soft_ = flake ? 1.0 : 0.0;
 	float h = (p.y - 0.5) / 23.5;
 	alive = thick * smoothstep(0.25, 1.1, -e.z) * smoothstep(0.0, 0.03, h) * (flake ? 0.17 : min(size / want, 1.0) * 0.85);

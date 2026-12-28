@@ -66,7 +66,7 @@ vec3 cave_light(vec3 p, vec3 n) {
 		f = max(dot(q, n) / sqrt(r2 + 0.01), 0.0);
 		all += vec3(0.74, 0.86, 1.0) * share * f * 5.2 / (r2 + 12.0);
 	}
-	return all * CAVE_GAIN * (0.06 + 0.94 * cave_cat(p, n));
+	return all * CAVE_GAIN * (0.20 + 0.80 * cave_cat(p, n));
 }
 
 // What a smooth surface sees of the hall when it looks along d: boards with the cracks in them, beams, walls, and the strips on the floor.

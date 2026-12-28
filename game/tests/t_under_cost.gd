@@ -49,11 +49,15 @@ func _speed(v: StringName) -> void:
 	await to_view(v)
 	await secs(1.0)
 	await perf(String(v), 3.0)
-	var ms := await _pictures(2.5)
-	print("  even %s: half of the pictures take less than %.1f ms, 95 of 100 less than %.1f, 99 of 100 less than %.1f, the longest %.1f" % [v, ms[ms.size() / 2], ms[ms.size() * 95 / 100], ms[ms.size() * 99 / 100], ms[-1]])
+	var card: Array[float] = []
+	var ms := await _pictures(2.5, card)
+	print("  even %s: half of the pictures take less than %.1f ms, 95 of 100 less than %.1f, 99 of 100 less than %.1f, the longest %.1f. The card needs less than %.1f for half of them, %.1f when nothing disturbs it" % [
+		v, ms[ms.size() / 2], ms[ms.size() * 95 / 100], ms[ms.size() * 99 / 100], ms[-1], card[card.size() / 2], card[card.size() / 10]])
 
 
-func _pictures(seconds: float) -> Array[float]:
+## Milliseconds of each picture, the shortest first, and in card those of the graphics card.
+func _pictures(seconds: float, card: Array[float]) -> Array[float]:
+	var rid := get_viewport().get_viewport_rid()
 	var cap := Engine.max_fps
 	Engine.max_fps = 0
 	await wait(10)
@@ -64,9 +68,11 @@ func _pictures(seconds: float) -> Array[float]:
 		await get_tree().process_frame
 		var t := Time.get_ticks_usec()
 		ms.append((t - last) / 1000.0)
+		card.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
 		last = t
 	Engine.max_fps = cap
 	ms.sort()
+	card.sort()
 	return ms
 
 

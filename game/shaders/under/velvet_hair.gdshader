@@ -13,7 +13,7 @@ void vertex() {
 	float far = length(eye);
 	vec3 way = vec3(COLOR.r * 2.0 - 1.0, 0.0, COLOR.g * 2.0 - 1.0);
 	vec3 side = normalize(cross(way, eye / far));
-	float px = far * 2.0 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
+	float px = far * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
 	float want = (COLOR.a > 0.5 ? 0.00034 : 0.00042) * sin(PI * mix(0.12, 0.92, UV.x));
 	float wide = max(want, px * 0.45);
 	thin = want / wide * smoothstep(5.0, 2.5, far);          // thinner than a pixel it is only a trace

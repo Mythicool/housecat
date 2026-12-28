@@ -12,11 +12,12 @@ uniform vec3 mid = vec3(18.0, 0.0, 0.0);          // the middle of this wall, th
 uniform vec3 way = vec3(0.0, 0.0, -1.0);
 uniform vec3 face = vec3(1.0, 0.0, 0.0);          // where it looks
 uniform float half_long = 28.0;
-uniform float number = 0.0;
+uniform float number = 0.0;                       // of the wall
 uniform bool mortar = false;
 uniform vec4 soot = vec4(0.0);                    // two places on this wall where a fire has smoked: x, y, x, y
 const vec2 BRICK = vec2(3.0, 0.92);
 const vec2 CELL = vec2(3.16, 1.08);
+const float TOP = 24.0;
 varying vec3 place;
 varying vec3 up;
 
@@ -39,12 +40,15 @@ void vertex() {
 
 void fragment() {
 	vec2 p = vec2(dot(place - mid, way), place.y);
-	float row = floor((p.y - 0.35) / CELL.y);
-	float x = p.x + half_long + mod(row, 2.0) * CELL.x * 0.5;
-	float col = floor(x / CELL.x);
-	vec2 at = vec2(x - col * CELL.x, p.y - 0.35 - row * CELL.y);
+	float high = p.y - 0.35 - 0.045 * sin(p.x * 0.23 + number * 1.7) - 0.020 * sin(p.x * 0.61 + number * 4.1);          // the rows have sunk, see sag()
+	float row = floor(high / CELL.y);
+	bool across = abs(mod(row, 6.0) - 3.0) < 0.5;          // every sixth row shows the short sides
+	float cell = across ? CELL.x * 0.5 : CELL.x, long_ = cell - (CELL.x - BRICK.x);
+	float x = p.x + half_long + CELL.x * (across ? 0.25 : mod(row, 2.0) * 0.5);
+	float col = floor(x / cell);
+	vec2 at = vec2(x - col * cell, high - row * CELL.y);
 	vec4 r = luck(vec2(col + 7.0, row + 31.0 * number + 3.0));
-	vec2 rim = min(at, BRICK - at);
+	vec2 rim = min(at, vec2(long_, BRICK.y) - at);
 	float edge = min(rim.x, rim.y);
 
 	vec2 q = p + (mortar ? vec2(2.7, 1.9) : floor(r.xy * 32.0) * 0.2 * vec2(1.0, 1.7));          // each brick has a piece of the skin of its own
@@ -66,7 +70,7 @@ void fragment() {
 		open *= mix(0.88, in_, mix(0.30, 1.0, raked)) * mix(0.75, 1.1, skin.a);
 	} else {
 		a = clay(r);
-		float burnt = smoothstep(0.25, 0.95, abs(at.x / BRICK.x - step(0.5, r.x)) + (skin.g - 0.5) * 0.8) * step(r.y, 0.38);          // the end that lay next to the fire
+		float burnt = smoothstep(0.25, 0.95, abs(at.x / long_ - step(0.5, r.x)) + (skin.g - 0.5) * 0.8) * step(r.y, 0.38);          // the end that lay next to the fire
 		a = mix(a, a * vec3(0.36, 0.35, 0.42), burnt * 0.85);
 		a *= mix(0.62, 1.34, skin.g) * mix(0.86, 1.14, skin.a) * mix(0.90, 1.10, fine.a);
 		a = mix(a, vec3(dot(a, vec3(0.3, 0.55, 0.15))) * vec3(1.08, 1.0, 0.92), 0.16 + 0.24 * mild.g);
@@ -82,7 +86,7 @@ void fragment() {
 		rough = mix(0.95, 0.80, burnt * step(0.8, r.w));
 	}
 	// lime: two coats, the lower one yellow. It has kept to the middle of the wall
-	float firm = (wide.g - 0.5) * 1.15 + 0.10 * smoothstep(3.0, 8.0, p.y) * smoothstep(23.0, 15.0, p.y) - 0.12 - 0.15 * (0.5 - skin.b);
+	float firm = (wide.g - 0.5) * 1.15 + 0.10 * smoothstep(3.0, 8.0, p.y) * smoothstep(23.0, 15.0, p.y) - 0.12 - 0.15 * (0.5 - skin.b) + 0.22 * (mild.g - 0.5);
 	float lime = smoothstep(0.0, 0.035, firm);
 	float lime_rim = lime * (1.0 - smoothstep(0.035, 0.10, firm));
 	vec3 white = mix(vec3(0.300, 0.262, 0.200), vec3(0.440, 0.420, 0.375), smoothstep(0.35, 0.60, mild.g)) * mix(0.62, 1.10, far.g) * mix(0.90, 1.06, fine.a);
@@ -117,6 +121,9 @@ void fragment() {
 	NORMAL = normalize(mat3(VIEW_MATRIX) * wn);
 	ROUGHNESS = rough;
 	SPECULAR = mix(0.16, 0.34, wet);
+	// no light gets into the corners: where wall meets wall, below the boards, at the floor
+	float nook = max(min(half_long - abs(p.x), TOP - p.y), 0.0);
+	open *= (1.0 - 0.50 * exp(-nook / 1.5)) * (1.0 - 0.55 * exp(-max(p.y - 0.55, 0.0) / 0.45));
 	// it is lit from the hall alone, mostly from above: that shows every pit and every ledge
 	float rake = dot(wn - face, normalize(face * 0.35 + vec3(0.0, 1.0, 0.0)));
 	vec3 l = cave_light(place, wn) * clamp(1.0 + 0.85 * rake, 0.18, 1.9) * open * COLOR.r;
