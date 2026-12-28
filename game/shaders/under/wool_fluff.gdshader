@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_lambert_wrap, specular_disabled, cull_back, shadows_disabled;
+render_mode diffuse_lambert_wrap, specular_disabled, cull_back;
 // The fluff over all wool: single fibres that stand off the threads by a centimetre. The second pass of wool.gdshader, only near the eye.
 #include "res://shaders/under/cave.gdshaderinc"
 #include "res://shaders/under/wool_wear.gdshaderinc"
@@ -41,8 +41,11 @@ void fragment() {
 	if (UV2.x > 6.5 || hair < 0.30) discard;
 	if (UV2.x > 5.5 && (wool_hole(UV, 0.5) < 0.0 || wool_ladder(UV))) discard;
 	vec3 wn = normalize(mat3(INV_VIEW_MATRIX) * NORMAL);
-	ALBEDO = COLOR.rgb * 0.40;
+	// Fibres on the shaded side of a dune receive the blanket's shadow too.
+	// Keep their tips fine and let only the grazed edges catch the light.
+	float rim = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	ALBEDO = COLOR.rgb * (0.38 + 0.26 * hair + 0.19 * rim);
 	ROUGHNESS = 1.0;
-	BACKLIGHT = COLOR.rgb * 0.08;
+	BACKLIGHT = COLOR.rgb * (0.012 + 0.055 * rim * rim);
 	IRRADIANCE = vec4(cave_light(place, wn) * 0.8, 1.0);
 }

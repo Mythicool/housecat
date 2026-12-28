@@ -24,6 +24,8 @@ const JUMPER := Vector2(40.0, -14.6)
 const SLEEVE: Array[Vector2] = [Vector2(38.9, -16.7), Vector2(37.2, -16.6), Vector2(35.6, -15.4), Vector2(33.7, -14.6), Vector2(31.9, -14.9), Vector2(30.5, -15.8)]
 const INSIDE: Array[Vector2] = [Vector2(38.9, -16.7), Vector2(37.2, -16.6), Vector2(35.6, -15.4), Vector2(33.7, -14.6), Vector2(32.0, -14.9)]          ## its lower side ends before the cuff
 const ARM: Array[Vector2] = [Vector2(41.9, -15.3), Vector2(42.7, -13.9), Vector2(42.9, -12.3)]
+const VENTS := [Vector2(24.4, -11.4), Vector2(33.3, -21.6), Vector2(34.6, -9.9), Vector2(42.2, -10.4)]
+const SOCKET_RADIUS := 0.522
 const FLAT: Array[Vector3] = [Vector3(SUN.x, SUN.z, 0.95), Vector3(33.3, -21.9, 0.8), Vector3(24.4, -11.4, 0.75), Vector3(42.2, -10.4, 0.75), Vector3(34.6, -9.9, 0.75), Vector3(36.6, -12.0, 1.0), Vector3(38.0, -11.45, 0.9)]          ## x, z, radius: here nothing is folded (cushion, nozzles, mitten)
 
 static var _noise: FastNoiseLite
@@ -67,7 +69,7 @@ func at(x: float, z: float) -> float:
 	return maxf(lerpf(lerpf(high[k], high[k + 1], u), lerpf(high[k + N.x], high[k + N.x + 1], u), w), FLOOR)
 
 
-## One cloth on top of all that is there. f(p) gives [metres to its edge (+ inside), thickness, zone 0..1, ribs 0..1]. ground: it makes the hills itself.
+## One cloth on top of all that is there. f(p) gives [metres to its edge (+ inside), thickness, dye zone (negative for the blanket border), ribs 0..1]. ground: it makes the hills itself.
 func _layer(f: Callable, dye: Color, pattern: int, turn: float, zero: Vector2, ground: bool) -> void:
 	var h := PackedFloat32Array()
 	var more: Array[Vector2] = []
@@ -85,7 +87,20 @@ func _layer(f: Callable, dye: Color, pattern: int, turn: float, zero: Vector2, g
 			more[k] = Vector2(r[2], r[3])
 			var below := _hills(p, d) if ground else high[k]
 			h[k] = below + (float(r[1]) * (1.0 - exp(-d * 0.9 / float(r[1]))) if d > 0.0 else d * 0.9)          # equally steep on both sides of the edge, or the edge would be a saw
-	if ground: _soften(h)
+	if ground:
+		_soften(h)
+		_seat_vents(h)
+	if pattern == 6:
+		# The blanket is in the shade beneath the jumper. It shows through
+		# the dropped stitch and the moth holes, and just beyond the hem.
+		for i in buf.v.size():
+			var v := buf.v[i]
+			if v.x < 29.0 or v.z < -18.8 or v.z > -10.6: continue
+			var cell := Vector2i(((Vector2(v.x, v.z) - FROM) / CELL).round())
+			var gap := h[cell.y * N.x + cell.x] - v.y
+			if gap <= -0.15: continue
+			var light := lerpf(1.0, 0.32, smoothstep(-0.15, 0.08, gap))
+			buf.c[i] *= Color(light, light, light, 1.0)
 	var number := PackedInt32Array()
 	number.resize(N.x * N.y)
 	number.fill(-1)
@@ -109,6 +124,7 @@ func _layer(f: Callable, dye: Color, pattern: int, turn: float, zero: Vector2, g
 			var g := p - zero
 			buf.uv.append(Vector2(g.dot(axis), g.dot(Vector2(-axis.y, axis.x))) / Wool.STITCH)
 			buf.uv2.append(Vector2(pattern, more[k].x))
+	_shade_sockets(number)
 	for j in N.y - 1:
 		for i in N.x - 1:
 			var k := j * N.x + i
@@ -119,6 +135,43 @@ func _layer(f: Callable, dye: Color, pattern: int, turn: float, zero: Vector2, g
 			if a < 0 or b < 0 or c < 0 or d < 0: continue
 			buf.idx.append_array([a, b, c, b, d, c])
 	for k in high.size(): if h[k] != NOTHING: high[k] = maxf(high[k], h[k])
+
+
+## The metal blocks the diffuse light on the few rows of stitches beside
+## it. Tint the two faces of the knit together, keeping the cuff marks.
+func _shade_sockets(number: PackedInt32Array) -> void:
+	for p: Vector2 in VENTS:
+		var grid := (p - FROM) / CELL
+		var cell := Vector2i(grid)
+		for j in range(cell.y - 5, cell.y + 7):
+			for i in range(cell.x - 5, cell.x + 7):
+				var index := number[j * N.x + i]
+				if index < 0: continue
+				var d := (Vector2(i, j) - grid).length() * CELL - SOCKET_RADIUS
+				var shade := lerpf(0.46, 1.0, smoothstep(-0.07, 0.21, d))
+				buf.c[index] *= Color(shade, shade, shade, 1.0)
+
+
+## A heavy vent compresses the uphill side of the quilt. Keep its centre
+## and the downhill folds. The cloth normals, the pipe and the walking
+## surface all sample this same grid, so nothing pokes through the grate.
+func _seat_vents(h: PackedFloat32Array) -> void:
+	for p: Vector2 in VENTS:
+		var grid := (p - FROM) / CELL
+		var cell := Vector2i(grid)
+		var k := cell.y * N.x + cell.x
+		var u := grid.x - cell.x
+		var v := grid.y - cell.y
+		var level := lerpf(lerpf(h[k], h[k + 1], u), lerpf(h[k + N.x], h[k + N.x + 1], u), v)
+		for j in range(cell.y - 10, cell.y + 12):
+			for i in range(cell.x - 10, cell.x + 12):
+				var d := (Vector2(i, j) - grid).length() * CELL
+				# Seat the 62 cm rim inside a smooth depression. Blend out
+				# before the edge of this patch and leave the centre intact.
+				if d < 0.19 or d >= 1.45: continue
+				var a := 1.0 - smoothstep(0.67, 1.45, d)
+				var b := j * N.x + i
+				h[b] = lerpf(h[b], minf(h[b], level + 0.008), a)
 
 
 ## No slope steeper than a cat walks: whatever is too high for its neighbour comes down. Two ways over the grid are enough.
@@ -179,7 +232,7 @@ func _blanket(p: Vector2) -> Array:
 	var q := p - Vector2(33.0, -17.4)
 	q += Vector2(sin(p.y * 0.9) * 0.22 + sin(p.y * 2.3) * 0.08, sin(p.x * 0.55 + 1.0) * 0.34 + sin(p.x * 1.7) * 0.10)
 	var d := _inside(q, Vector2(10.5, 9.85), 1.0)
-	return [d, 0.14, 0.0, smoothstep(0.62, 0.52, d)]
+	return [d, 0.14, minf(d - 0.78, 0.0), smoothstep(0.62, 0.52, d)]
 
 
 func _blue(p: Vector2) -> Array:
