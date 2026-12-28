@@ -47,7 +47,9 @@ void vertex() {
 	float grown = 0.82 + 0.85 * lump + 0.06 * proud;
 	if (UV2.y < 0.5) p += n * UV.x * LONG[part] * mix(0.8, 1.25, proud);
 	if (part < 2) p *= mix(grown, 1.04, 0.45 * proud);
-	if (UV2.y > 1.5 && int(some.x * 7.9) != int(fract(number * 7.13) * 7.0)) p = vec3(0.0 / 0.0);          // each has caught one thing, or none
+	// With Herd's fourteen stable seeds this gives each trinket and
+	// each of the two empty choices exactly twice.
+	if (UV2.y > 1.5 && int(some.x * 7.9) != int(fract(number * 6.0) * 7.0)) p = vec3(0.0 / 0.0);
 	if (part >= 2) {
 		float side = part == 2 ? -1.0 : 1.0;
 		float alone = part == 2 ? COLOR.a : 0.0;
@@ -110,7 +112,12 @@ void fragment() {
 			reach *= mix(0.12, 1.0, gap);
 			dark = mix(0.07, 1.0, smoothstep(0.03, 0.17, length(d)));
 			if (way.z > 0.0) dark = 1.0;
-		} else if (what.x > 1.5) reach *= mix(1.0, 0.30, smoothstep(0.55, 0.88, rest.y));
+		} else if (what.x > 1.5) {
+			reach *= mix(0.95, 0.14, smoothstep(0.22, 0.86, rest.y));
+			// Pale fibres catch on the folded edges of the tufts.
+			float edge = smoothstep(0.035, 0.12, abs(rest.x));
+			mine = mix(mine, pale * 1.55, 0.36 * edge);
+		}
 		float u = h / reach;
 		if (u > 1.0) discard;
 		float stands = hair.r + 0.10 * hair.g;
@@ -118,7 +125,7 @@ void fragment() {
 		if (h > 0.001 && stands < need) discard;
 		if (whole < 0.98 && hair.g * 0.8 + 0.2 * h > whole * 1.1) discard;
 		if (h <= 0.001 && whole < 0.7) discard;
-		dark *= mix(core, 1.0, smoothstep(0.0, 0.6, h)) * mix(0.80, 1.12, smoothstep(need, need + 0.45, stands));
+		dark *= mix(0.84, 1.0, smoothstep(0.0, 0.6, h)) * mix(0.80, 1.12, smoothstep(need, need + 0.45, stands));
 		float tone = hair.g;                                                // every hair has its own gray
 		ALBEDO = mix(gloom, mine, mix(core, 1.0, h)) * mix(0.75, 1.25, tone);
 		n = normalize(n + (vec3(hair.g, curl * 1.6, hair.r) - 0.5) * 0.55);
@@ -129,6 +136,11 @@ void fragment() {
 	} else {
 		int kind = int(some.x * 7.9);
 		ALBEDO = kind == 0 ? vec3(0.50, 0.05, 0.05) : kind == 1 ? vec3(0.52, 0.32, 0.14) : kind == 2 ? vec3(0.76, 0.74, 0.68) : kind == 3 ? vec3(0.62, 0.44, 0.08) : vec3(0.12, 0.21, 0.27);
+		if (kind == 3) {
+			// A crease through a scrap of gold foil catches the light.
+			float ridge = smoothstep(0.62, 0.98, UV.x);
+			ALBEDO = mix(vec3(0.89, 0.40, 0.044), vec3(1.0, 0.86, 0.42), ridge);
+		}
 		if (whole < 0.5) discard;
 	}
 	NORMAL = normalize(mat3(VIEW_MATRIX) * n) * (what.y < 0.5 || FRONT_FACING ? 1.0 : 1.0);

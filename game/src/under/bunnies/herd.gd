@@ -236,7 +236,12 @@ func _at_home(b: Bunny, cat: Cat, d: float, runs: bool) -> void:
 	if b.wait > 0.0: return
 	if d < 0.45 and runs or _party < -1.0 and _party > -50.0 and cat.global_position.distance_to(b.global_position) > 0.6:
 		b.home = false
-		b.hop(b.way_to(slipper.door() + slipper.out() * randf_range(0.2, 0.6) + _any() * 0.3) as Vector3 if b.way_to(slipper.door()) != null else slipper.door(), 0.28, 0.40)
+		var door := slipper.door()
+		var landing := door
+		if b.way_to(door) != null:
+			var beyond: Variant = b.way_to(door + slipper.out() * randf_range(0.2, 0.6) + _any() * 0.3)
+			if beyond != null: landing = beyond
+		b.hop(landing, 0.28, 0.40)
 		return
 	b.wait = randf_range(0.6, 3.0)
 	if randf() < 0.4: b.nibble()

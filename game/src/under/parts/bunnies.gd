@@ -35,6 +35,7 @@ func build(under: Node3D) -> void:
 	looks = Looks.new()
 	await looks.build(self, under, Herd.COUNT)
 	slipper = Slipper.new()
+	slipper.found_place.connect(looks.on_fleece)
 	(under.call(&"zone", &"dunes") as Node3D).add_child(slipper)
 	await slipper.build(under)
 	herd = Herd.new()
@@ -76,7 +77,7 @@ func _process(_dt: float) -> void:
 	for i in herd.list.size():
 		var b := herd.list[i]
 		if b.is_new: looks.show(i, b.place(), b.custom(), b.colour())
-	looks.send()
+	looks.send(get_viewport().get_camera_3d())
 	cost_usec = herd.cost_usec + Time.get_ticks_usec() - t0
 
 

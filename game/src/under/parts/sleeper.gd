@@ -33,6 +33,7 @@ var _under: Node3D
 var _scale: Node3D
 var _vinyl: Node
 var _bed: AnimatableBody3D                        ## what the other cat feels of him: something warm and soft
+var _shade: Marmalade.Contact
 var _shape: CollisionShape3D
 var _v := Vector3.ZERO
 var _to_disc := false
@@ -60,6 +61,8 @@ func _init() -> void:
 func build(under: Node3D) -> void:
 	_under = under
 	c = Marmalade.make(self)
+	_shade = Marmalade.Contact.new(c.body.skel)
+	add_child(_shade)
 	c.set_active(false)
 	c.landed.connect(_down)
 	await under.call(&"breath")
@@ -151,6 +154,7 @@ func _leave_pan() -> void: if _scale: _scale.call(&"leave_seat", self)
 
 func _soft(on: bool) -> void:
 	if _bed: _bed.collision_layer = World.L_FURNITURE if on else 0
+	if not on and _shade: _shade.visible = false
 
 
 func _lie_down(s: int) -> void:
@@ -207,7 +211,15 @@ func _process(delta: float) -> void:
 		WALKS: _walk(dt)
 		JUMPS: if since > 3.0: _arrive()          # he never came down
 		WAITS: _wait()
-	if is_asleep(): _bed.global_transform = Transform3D(Basis.IDENTITY, c.at)
+	if is_asleep():
+		_bed.global_transform = Transform3D(Basis.IDENTITY, c.at)
+		# The raised rings in the pan are 4 mm high. The record label
+		# rises 6 mm and shares the tilt of its rotating playing surface.
+		var surface: Transform3D
+		if state == PAN: surface = Transform3D(Basis.IDENTITY, _scale.spot(PAN_NO) + Vector3.UP * 0.005)
+		else: surface = _disc().global_transform.translated_local(Vector3.UP * 0.007)
+		var camera := get_viewport().get_camera_3d()
+		_shade.follow(c.body.skel, surface, camera.global_position.distance_to(c.at) if camera else INF)
 	_be_still()
 	_face(dt)
 	cost_usec = Time.get_ticks_usec() - t0 + c.cost_usec + c.motion.cost_usec
