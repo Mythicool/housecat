@@ -1,7 +1,7 @@
 extends RefCounted
 ## What sleeps in the house while the cat is in the Under. go() writes down whatever it changes, back() gives it back in the other order.
 ## The light belongs to air.gd, the loose things to things.gd. Why each line is needed: docs/under/gemini/AUDIT_GEMINI.md
-## Nothing of the house leaves the physics: its floors carry 360 sleeping things.
+## The floors and the furniture of the house stay in the physics: they carry 360 sleeping things.
 
 const BOX := AABB(Vector3(14.5, -0.5, -30.0), Vector3(43.5, 29.5, 60.0))          ## the same as in under.gd, which needs this file first
 const DOOR := Vector3(-1.2, 0.02, 1.88)        ## before the front edge of the sofa: here the cat comes out
@@ -142,17 +142,37 @@ func _house() -> void:
 	if World.light:
 		var lamps := World.light.get_node_or_null(^"MoverLamps")
 		if lamps: _stop(lamps)
-	var seen: Array[Prop] = []          # the loose things are no children of the house
-	for p in Props.all:
-		if not is_instance_valid(p) or not p.visible or p.carried or BOX.has_point(p.global_position): continue
-		p.visible = false
-		seen.append(p)
-	_undo.append(func() -> void: for p in seen: if is_instance_valid(p): p.visible = true)
+	_loose_things()
 	var also := Props.also
 	Props.also = BOX if also.size == Vector3.ZERO else also.merge(BOX)
 	_undo.append(func() -> void: Props.also = also)
 	var prints: Node = World.props.get_node_or_null(^"Prints") if World.props else null
 	if prints is MultiMeshInstance3D: _set_value((prints as MultiMeshInstance3D).multimesh, &"custom_aabb", (prints as MultiMeshInstance3D).multimesh.custom_aabb.merge(BOX))
+
+
+## The loose things are no children of the house. What falls or rolls just now waits where it is, like all the rest. It would land while Robin is deaf and nobody writes down who has broken it.
+func _loose_things() -> void:
+	var seen: Array[Prop] = []
+	var falling: Array[Array] = []          # [thing, place, speed, spin]. The place too, because the physics is one step ahead of it
+	for p in Props.all:
+		if not is_instance_valid(p) or p.carried or BOX.has_point(p.global_position): continue
+		if not p.sleeping and not p.freeze:
+			falling.append([p, p.global_transform, p.linear_velocity, p.angular_velocity])
+			p.freeze = true
+		if not p.visible: continue
+		p.visible = false
+		seen.append(p)
+	_undo.append(func() -> void:
+		for p in seen: if is_instance_valid(p): p.visible = true
+		for f in falling:
+			if not is_instance_valid(f[0]): continue
+			var p: Prop = f[0]
+			p.global_transform = f[1]
+			p.reset_physics_interpolation()
+			p.freeze = false
+			p.sleeping = false
+			p.linear_velocity = f[2]
+			p.angular_velocity = f[3])
 
 
 ## Everything that other modules have put beside the house. What is made while the cat is away is not touched, and neither is a second cat that waits to be borrowed.

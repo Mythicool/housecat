@@ -187,10 +187,10 @@ func build(hurry := false) -> void:
 	_now_builds = &"shaders"
 	_since = Time.get_ticks_usec()
 	await Reader.done(self)
-	air = _extra("feet", place)
+	air = await _read_extra("feet", place)
 	if air: air.name = "Air"
 	await _build_one(&"air", air)
-	shell = _extra("shell", place)
+	shell = await _read_extra("shell", place)
 	if shell == null: shell = _plain_floor()
 	await _build_one(&"shell", shell)
 	await _build_one(&"way_out", way_out)
@@ -274,6 +274,13 @@ func _extra(file: String, under: Node) -> Node:
 	n.name = file.to_pascal_case()
 	under.add_child(n)
 	return n
+
+
+## The same while somebody plays: another core reads the script and all scripts that it needs. For the shell that takes half a second, and the picture stood still for as long.
+func _read_extra(file: String, under: Node) -> Node:
+	var read: Array[Resource] = []
+	await aside(func() -> void: read.append(load("res://src/under/%s.gd" % file)))
+	return _extra(file, under)
 
 
 ## Until shell.gd is there: something to stand on, and one lamp.

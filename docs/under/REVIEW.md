@@ -105,7 +105,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Proof**: REPLAY on the HP. The red mug of the cliffs falls and breaks in the hall: HouseMemory.me.today = {mug: {color b33826, title mug}}, and it is still there at home. Next morning at 6:33 a new mug in this colour with Putty stands on the coffee table at (-1.24, 0.42, 1.2). PATH: house_memory.gd:63-72 does not ask for the place, away.gd:158-165 only stops the processing and leaves the connections. The same gap exists by the code for the staff (house_staff.gd:190-193) and the words of a film (pet_cams.gd:458-463). I did not replay these two.
 - **Done**: all three modules rest, as proposed. Checked by `t_under_return --only=mug`, red without the repair.
 
-## stalls3 · While the hall is built beside the game, the living room stops many times for 50 to 120 ms, and for up to 760 ms when the shaders are new.
+## stalls3 · While the hall is built beside the game, the living room stops many times for 50 to 120 ms, and for up to 760 ms when the shaders are new. · DONE 28 December
 
 `src/under/under.gd:170` · clearly visible or audible · confirmed, replayed
 
@@ -116,6 +116,8 @@ bunnies/slipper.gd:16 makes an exact body: giant.gd:188 reads the mesh back from
 - **Should**: No piece on the main core is longer than about 5 ms, and shaders are read on another core.
 - **Repair**: Right, but not complete. I ran the main part: Close.need_cracks() and every .gdshader through aside() with get_rid() before under.gd:170, and the same for Close.aged(shader) in Giant.prepare. Longest pieces on the HP before and after: above 409 to 24, vinyl 102 to 4, sneeze 79 to 0.4, lost 75 to 15, storm 72 to 5, air 21 to 1 ms (stalls4 and stalls7 were repaired in the same copy). Still long: shell 43, spire 63, cliffs 54, dunes 51, bunnies 60 ms. That is about one whole picture of the slow card there, which fits meshes that are read back (giant.gd:188). I did not test the extra breaths. Print get_stack() in _account() to find the next ones. The lead has to measure on this PC with t_under_ways --only=smooth, QUIET=1.
 - **Proof**: Measured by the builder on this PC (shots/gd_du_smooth.log). While the hall is built beside the living room the longest picture takes 115 ms, and 1 of 100 is over 79 ms. After the build the longest is 19 ms. Longest pieces there: sneeze 107, shell 87, bunnies 67, spire 39, air 35 ms. The rule in docs/under/CONTRACTS.md is 5 ms. My run on the HP with a window shows long pieces too: above 409, vinyl 102, sneeze 79, lost 75, storm 72, shell 70, bunnies 59 ms. PATH: breath() (under.gd:207-213) cannot cut a piece, and a shader is translated on the core that first asks for it (engine shader.cpp:56-62). stalls4 and stalls7 are other causes of the same symptom.
+- **Done**: `reader.gd` reads all shaders of the hall, also the aged ones of the house, on another core while the program loads. Points are kept instead of read back, and exact bodies and new skins are made on other cores (`Giant.prepare`, `Giant.age`). The longest stop stood in no list of pieces: `load()` of `shell.gd` with all that it needs took 0.45 s on the main core. It goes through `aside()` now (`_read_extra`).
+- **Measured** on this PC with `QUIET=1`, 1920 x 1080, `res://under.tscn`, `t_under_ways --only=smooth`, before and now: longest picture 433 to 916 and 44 ms, 99 of 100 pictures below 74 to 136 and 35 ms, pictures above 40 ms 36 and 2, and the hall is ready after 15 to 21 and 13 s. The longest pieces of script are still 20 to 31 ms: a lost thing or a piece of porcelain that the house has never drawn before. `t_under_regression` tells when a shader is missing in the list of `reader.gd`.
 
 ## life6 · The robot vacuum swallows the gold ring and the last puzzle piece when they lie on the floor at home. · DONE 28 December
 
@@ -242,7 +244,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Proof**: REPLAY on the HP with a window, with a field of 700 things made like those in coins.gd. add_child takes 66 to 67 ms as it is, one whole picture of the card there, and 0.01 to 0.03 ms with the smoothing off. PATH: coins.gd:91 sets the buffer, line 98 adds the node, project.godot:44 switches the smoothing on. multimesh_instance_3d.cpp:45-67 and mesh_storage.cpp:286-302 then ask for the buffer, and without a local copy it is read back (renderer_rd mesh_storage.cpp:2165-2181). Five times during the build, with a breath between them. Here about 5 to 9 ms each, not measured on this PC.
 - **Done**: as proposed, for all five fields of coins, and for the fluff of the drifts too, which had the same fault. The check in `t_under_regression` looks at every field of small things in the hall.
 
-## stalls8 · The two warm-ups for the sneeze cloud and for the falling dust lie 20 m behind the lens and are normally never drawn.
+## stalls8 · The two warm-ups for the sneeze cloud and for the falling dust lie 20 m behind the lens and are normally never drawn. · CHECKED 28 December, needs nothing
 
 `src/under/sneeze/cloud.gd:23` · small · confirmed, replayed
 
@@ -251,6 +253,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Should**: Both are drawn once in the three dark pictures of way_in.gd:246-248.
 - **Repair**: None of its own: the repair of stalls2 makes it needless (tested, 0 and 0). Only if stalls2 is not repaired: place both at Under.HERE + Vector3(3, 0, 0) instead of at the cat.
 - **Proof**: REPLAY on the HP with a window: a real arrival through the sofa, 12 s of waiting, then the first sneeze. One program is made while drawing, and one more at the first dust from above, although both warm-ups had run. So they do not work. PATH: under.gd:333 wakes the parts, only line 334 moves the cat, so cloud.gd:23 and parts/above.gd:97 use the place of the cat in the house, while the first lens stands near x = 20 and looks east. It is one program each. With stored programs I saw no longer picture at the sneeze. Same cause as stalls2: with that repair both counts are 0.
+- **Checked**: a real start (`res://under.tscn`), the way in through the sofa, 12 s of waiting, the first sneeze with a free view and the first dust from above. No graphics program was made while drawing, 0 at each of these places, and both clouds are in the pictures.
 
 ## stalls10 · On the way home the eyes open before the first slow pictures of the house are over. · DONE 28 December
 

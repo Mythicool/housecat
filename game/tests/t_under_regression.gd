@@ -78,6 +78,8 @@ func _stalls(cat: Cat) -> void:
 	expect(under._jobs.is_empty() and under.Reader._job < 0, "every job on another core comes to its end and is collected")
 	var kept: Array = under.Giant._made.values().filter(func(l: Object) -> bool: return not l.points.is_empty())
 	expect(not under.Giant._made.is_empty() and kept.is_empty(), "nobody keeps the points of the giant things after the build: %d" % kept.size())
+	var late: Array = under.Reader.Close._shaders.keys().map(func(s: Shader) -> String: return s.resource_path).filter(func(path: String) -> bool: return not path in under.Reader.AGED)
+	expect(not under.Reader.Close._shaders.is_empty() and late.is_empty(), "every shader that gets old down here is read while the program loads, not beside the game. Missing in Reader.AGED: %s" % [late])
 	var lint: RefCounted = under.part(&"sneeze").face.lint
 	var body: CatBody = cat.get_meta("body") if cat.has_meta("body") else null
 	if body == null: return

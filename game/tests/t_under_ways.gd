@@ -215,10 +215,21 @@ func _tell_new(before: Dictionary) -> void:
 func _compare(before: Dictionary, after: Dictionary) -> void:
 	var other := []
 	for k: String in before:
-		if str(before[k]) != str(after.get(k)): other.append("%s: %s -> %s" % [k, str(before[k]).left(150), str(after.get(k)).left(150)])
+		if str(before[k]) != str(after.get(k)): other.append("%s: %s" % [k, _what(before[k], after.get(k))])
 	for k: String in after: if not before.has(k): other.append("new: " + k)
 	expect(other.is_empty(), "%d values are the same, %d are not" % [before.size() - other.size(), other.size()])
 	for o: String in other.slice(0, 12): print("        ", o)
+
+
+## Of a long list only what is not the same in it, and the name of the thing when it is a list of all things.
+func _what(a: Variant, b: Variant) -> String:
+	if not a is Array or not b is Array or a.size() != b.size() or a.size() < 20: return "%s -> %s" % [str(a).left(150), str(b).left(150)]
+	var list := []
+	for i in a.size():
+		if str(a[i]) == str(b[i]): continue
+		var p: Prop = Props.all[i] if a.size() == Props.all.size() and is_instance_valid(Props.all[i]) else null
+		list.append("%s %s -> %s" % ["%s '%s' at %s%s" % [p.kind, p.title, p.global_position, ", by " + p.who if p.who else ""] if p else str(i), a[i], b[i]])
+	return "%d of %d: %s" % [list.size(), a.size(), "; ".join(list.slice(0, 6))]
 
 
 func _house() -> void:
@@ -227,7 +238,11 @@ func _house() -> void:
 	await secs(2.0)
 	_cat().teleport(Vector3(-1.2, 0.02, 1.88), 0.0)
 	await secs(2.5)
+	# Something falls just as the cat goes down. That was the one value that differed now and then, when Robin had let go of a bag: it lay on the floor afterwards.
+	var book := Props.make(&"book", Transform3D(Basis(), Vector3(-2.2, 2.2, 0.6)), {}, false)
+	await wait(14)
 	var before := _state()
+	var high := book.global_position.y
 	var names := _names()
 	under.enter(&"test")
 	expect(under.inside, "a built place is there within the same call")
@@ -245,7 +260,10 @@ func _house() -> void:
 	if World.sim: after["rules"][4] = before["rules"][4]          # what was broken down there counts, that is wanted
 	_compare(before, after)
 	_tell_new(names)
+	expect(high > 1.6 and absf(book.global_position.y - high) < 0.001, "a book that fell when the cat went down still hangs in the air, at %.2f m" % high)
 	await secs(3.0)
+	expect(book.global_position.y < high - 0.8, "and lands when the cat is back, at %.2f m" % book.global_position.y)
+	book.queue_free()
 	expect(World.house.visible and _cat().rescues == 0, "the house goes on")
 	if World.human: expect(World.human.is_physics_processing() or World.human.is_processing(), "Robin goes on")
 
@@ -333,6 +351,8 @@ func _many() -> void:
 	await secs(1.5)
 	var count := func() -> int: return World.stage.find_children("*", "", true, false).filter(func(n: Node) -> bool: return not n is Grains and not n is OmniLight3D).size()          # flakes that lie about, and the spare lamps of MoverLamps
 	var nodes: int = count.call()
+	var known := {}
+	for n in World.stage.find_children("*", "", true, false): known[n.get_instance_id()] = true
 	var visits: int = under.visits
 	var things := Props.all.size()
 	for i in 10:
@@ -343,7 +363,8 @@ func _many() -> void:
 		under.leave(&"title")          # twice is not once too often
 		await secs(0.1)
 	await secs(8.0)
-	expect(count.call() <= nodes, "no nodes are left over: %d -> %d" % [nodes, count.call()])
+	if not expect(count.call() <= nodes, "no nodes are left over: %d -> %d" % [nodes, count.call()]):
+		for n in World.stage.find_children("*", "", true, false): if not known.has(n.get_instance_id()) and not n is Grains and not n is OmniLight3D: print("        new: %s (%s)" % [World.stage.get_path_to(n), n.get_class()])
 	print("  heaps of flakes on the floor: ", World.stage.find_children("*", "", true, false).filter(func(n: Node) -> bool: return n is Grains).size())
 	expect(Props.all.size() == things, "no thing is lost: %d" % things)
 	expect(under.visits == visits + 10 and _cat().rescues == 0 and Props.found == 0, "ten more visits, no rescue")
@@ -403,6 +424,9 @@ func _home() -> void:
 func _smooth() -> void:
 	await load_place()
 	_cat().teleport(Vector3(-1.2, 0.02, 1.4), PI)
+	var long := []          # every picture above 40 ms: how long, how many graphics programs and which textures were made in it, which part was being built, and what worked for it on another core
+	var programs := 0
+	var wet := [[]]          # the textures that still wait
 	var frames := func(seconds: float, until: Callable) -> Array:
 		var list := []
 		var last := Time.get_ticks_usec()
@@ -411,6 +435,11 @@ func _smooth() -> void:
 			await get_tree().process_frame
 			var now := Time.get_ticks_usec()
 			list.append((now - last) / 1000.0)
+			var n := 0
+			for m: int in [Performance.PIPELINE_COMPILATIONS_MESH, Performance.PIPELINE_COMPILATIONS_SURFACE, Performance.PIPELINE_COMPILATIONS_DRAW]: n += int(Performance.get_monitor(m))
+			if list.back() > 40.0: long.append("%d ms, %d programs, textures %s, %s %s" % [list.back(), n - programs, wet[0].filter(func(t: StringName) -> bool: return not t in TexBaker._queue), under._now_builds, under.doing])
+			programs = n
+			wet[0] = TexBaker._queue.duplicate()
 			last = now
 		if list.is_empty(): return [0, 0.0, 0.0, 0.0, 0.0]
 		list.sort()
@@ -420,14 +449,20 @@ func _smooth() -> void:
 	print("  startup   ", await frames.call(5.0, func() -> bool: return under._building or under.is_built))
 	var sample: Array = await frames.call(120.0, func() -> bool: return under.is_built)
 	print("  in the living room, the place is being built   ", sample)
+	print("  pictures above 40 ms, and what was being built:\n      ", "\n      ".join(long))
 	if not expect(under.is_built and sample[0] > 0, "captured the background build"): return
 	print("  worker waits (ms): ", under.waits_ms)
-	print("  after   ", await frames.call(3.0, func() -> bool: return false))
+	long.clear()
+	print("  after, for comparison   ", await frames.call(12.0, func() -> bool: return false), "  above 40 ms: ", long)
 	under.way_in._look.visible = false
 	print("  without the crack   ", await frames.call(3.0, func() -> bool: return false))
 	under.way_in._look.visible = true
 	print("  the crack asks %d microseconds in a tick" % under.way_in.cost_usec)
 	print("  the longest bites (ms): ", under.bites)
+	print("  and where: ", under.bitten)
+	var late := []
+	for s: Shader in Under.Reader.Close._shaders: if not s.resource_path in Under.Reader.AGED: late.append(s.resource_path)
+	print("  aged shaders that are not in Reader.AGED: ", late)
 	print("  milliseconds of work: ", under.build_ms)
 	var t0 := Time.get_ticks_usec()
 	under._wake_up()

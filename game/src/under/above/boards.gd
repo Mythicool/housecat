@@ -26,6 +26,8 @@ const MOVE := """
 	}
 """
 
+static var _moving := {}          ## shader of boards that lie still -> the same for boards that give way
+
 var _m: ShaderMaterial
 var _boards: MeshInstance3D
 var _foot := [Vector4.ZERO, Vector4.ZERO]
@@ -40,12 +42,9 @@ func build(shell: Node, under: Node3D) -> void:
 	_boards = shell.get_node_or_null(^"Boards") as MeshInstance3D if shell else null
 	if _boards == null or _boards.mesh.get_surface_count() == 0: return
 	var old := _boards.mesh.surface_get_material(0) as ShaderMaterial
-	if old == null or not old.shader.code.contains("old_place"): return
-	var s := Shader.new()
-	var code := old.shader.code
-	var v := code.find("void vertex()")
-	code = code.insert(Close._end_of(code, v), MOVE)
-	s.code = code.insert(v, HEAD)
+	if old == null: return
+	var s := moving(old.shader)
+	if s == null: return
 	await under.call(&"aside", func() -> void: s.get_rid())
 	_m = old.duplicate() as ShaderMaterial
 	_m.shader = s
@@ -54,6 +53,19 @@ func build(shell: Node, under: Node3D) -> void:
 		if value != null: _m.set_shader_parameter(p.name, value)
 	_boards.set_surface_override_material(0, _m)
 	_tell()
+
+
+## The shader of the boards with the lines above in it. The engine needs 50 ms to read it, so reader.gd asks for it while the program loads.
+static func moving(old: Shader) -> Shader:
+	if _moving.has(old): return _moving[old]
+	var code := old.code
+	if not code.contains("old_place"): return null
+	var v := code.find("void vertex()")
+	var s := Shader.new()
+	code = code.insert(Close._end_of(code, v), MOVE)
+	s.code = code.insert(v, HEAD)
+	_moving[old] = s
+	return s
 
 
 func moves() -> bool: return _m != null

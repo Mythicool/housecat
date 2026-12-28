@@ -6,6 +6,7 @@ extends RefCounted
 ##   Reader.end()        when the program ends: a job that nobody has collected crashes it at its very end (docs/under/REVIEW.md, exit1)
 
 const Close := preload("res://src/under/close.gd")
+const Boards := preload("res://src/under/above/boards.gd")
 ## The shaders that get an aged copy down here (close.gd). One that is missing in this list costs a stop while somebody plays, nothing else: t_under_ways --only=smooth names it.
 const AGED: Array[String] = ["res://shaders/house/house.gdshader", "res://shaders/house/cloth.gdshader", "res://shaders/house/velvet.gdshader", "res://shaders/house/mint.gdshader", "res://shaders/house/fibres.gdshader",
 	"res://shaders/house/homespun.gdshader", "res://shaders/house/living_book.gdshader", "res://src/under/cliffs/binding.gdshader"]
@@ -54,3 +55,5 @@ static func _read() -> void:
 	for path in AGED:
 		var old := Close.aged(load(path)) if ResourceLoader.exists(path) else null
 		if old: old.get_rid()
+	var sky := Boards.moving(Close.aged(load(AGED[0])))
+	if sky: sky.get_rid()
